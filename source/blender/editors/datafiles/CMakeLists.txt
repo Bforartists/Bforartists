@@ -1417,6 +1417,7 @@ if(WITH_BLENDER)
       node_nurbs_order
       node_nurbs_weight
       node_objectinfo
+      node_openpbr
       node_output
       node_particleinfo
       node_pixelated
