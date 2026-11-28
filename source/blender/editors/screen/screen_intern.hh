@@ -102,7 +102,7 @@ enum class AreaDockTarget {
 void ED_area_data_copy(ScrArea *area_dst, ScrArea *area_src, bool do_free);
 void ED_area_data_swap(ScrArea *area_dst, ScrArea *area_src);
 /* for quick toggle, can skip fades */
-void region_toggle_hidden(bContext *C, ARegion *region, bool do_fade);
+void region_toggle_hidden(bContext *C, ScrArea *area, ARegion *region, bool do_fade);
 
 /* `screen_draw.cc` */
 
@@ -246,6 +246,17 @@ bool screen_geom_edge_can_extend(const wmWindow *win, ScrEdge *edge);
  * Merge aligned edges into a single edge.
  */
 void screen_geom_edge_aligned_merge(const wmWindow *win, ScrEdge *edge);
+
+/**
+ * BFA - #7108: the inverse of #screen_geom_edge_aligned_merge. Separate the section of the line
+ * under \a cursor from the aligned edges it is merged with, so that it moves on its own.
+ * With \a test_only nothing changes, and the return value tells if there is anything to separate.
+ */
+bool screen_geom_edge_separate(const wmWindow *win,
+                               bScreen *screen,
+                               ScrEdge *edge,
+                               const int cursor[2],
+                               bool test_only);
 
 /* `screen_context.cc` */
 

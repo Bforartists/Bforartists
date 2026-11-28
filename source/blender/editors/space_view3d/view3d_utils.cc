@@ -154,16 +154,36 @@ Camera *ED_view3d_camera_data_get(View3D *v3d, RegionView3D *rv3d)
   return nullptr;
 }
 
-float ED_view3d_dist_soft_min_get(const View3D *v3d, const bool use_persp_range)
+float ED_view3d_dist_soft_min_get(const View3D *v3d,
+                                  const bool use_persp_range,
+                                  const RegionView3D *rv3d)
 {
+  /* BFA - Auto Clipping: the near clipping plane follows the view distance, so it can not stop
+   * the zoom. Only a minimum depending on float precision is kept: the view is positioned
+   * relative to the origin with a float, so its absolute precision is about 1e-7 of the
+   * coordinates of the pivot. Under 1e-5 of them the view would visibly shake. */
+  if (v3d->flag2 & V3D_AUTO_CLIP) {
+    float dist_min = v3d->grid * 1.0e-4f;
+    if (rv3d) {
+      const float ofs_max = std::max(
+          {fabsf(rv3d->ofs[0]), fabsf(rv3d->ofs[1]), fabsf(rv3d->ofs[2])});
+      dist_min = std::max(dist_min, ofs_max * 1.0e-5f);
+    }
+    return dist_min;
+  }
   return use_persp_range ? (v3d->clip_start * 1.5f) : v3d->grid * 0.001f;
 }
 
-Bounds<float> ED_view3d_dist_soft_range_get(const View3D *v3d, const bool use_persp_range)
+Bounds<float> ED_view3d_dist_soft_range_get(const View3D *v3d,
+                                            const bool use_persp_range,
+                                            const RegionView3D *rv3d)
 {
+  /* BFA - Auto Clipping: same reason as above, the far plane follows the view distance. */
+  const float dist_max = (v3d->flag2 & V3D_AUTO_CLIP) ? (v3d->grid * 1.0e6f) :
+                                                        (v3d->clip_end * 10.0f);
   return {
-      ED_view3d_dist_soft_min_get(v3d, use_persp_range),
-      v3d->clip_end * 10.0f,
+      ED_view3d_dist_soft_min_get(v3d, use_persp_range, rv3d),
+      dist_max,
   };
 }
 
@@ -1440,9 +1460,10 @@ void ED_view3d_distance_set(RegionView3D *rv3d, const float dist)
 #if 0
   mul_mat3_m4_v3(rv3d->viewinv, tvec);
 #else
-  /* Rotate the distance delta by the same rotation the view matrix is built from. */
+  /* Rotate the distance delta by the inverse of the rotation the view matrix is built from. */
   float mat[3][3];
   quat_to_mat3(mat, rv3d->viewquat);
+  invert_m3(mat);
   mul_m3_v3(mat, tvec);
 #endif
   sub_v3_v3(rv3d->ofs, tvec);
@@ -1858,26 +1879,6 @@ bool ED_view3d_camera_to_view_selected_with_set_clipping(Main *bmain,
 /* -------------------------------------------------------------------- */
 /** \name Depth Buffer Utilities
  * \{ */
-
-struct ReadData {
-  int count;
-  int count_max;
-  float r_depth;
-};
-
-static bool depth_read_test_fn(const void *value, void *userdata)
-{
-  ReadData *data = static_cast<ReadData *>(userdata);
-  float depth = *static_cast<float *>(const_cast<void *>(value));
-  data->r_depth = std::min(depth, data->r_depth);
-
-  if ((++data->count) >= data->count_max) {
-    /* Outside the margin. */
-    return true;
-  }
-  return false;
-}
-
 bool ED_view3d_depth_read_cached(const ViewDepths *vd,
                                  const int mval[2],
                                  int margin,
@@ -1898,18 +1899,16 @@ bool ED_view3d_depth_read_cached(const ViewDepths *vd,
 
   float depth = 1.0f;
   if (margin) {
-    int shape[2] = {vd->w, vd->h};
-    int pixel_count = (min_ii(x + margin + 1, shape[1]) - max_ii(x - margin, 0)) *
-                      (min_ii(y + margin + 1, shape[0]) - max_ii(y - margin, 0));
+    const int xmin = max_ii(x - margin, 0);
+    const int xmax = min_ii(x + margin + 1, vd->w);
+    const int ymin = max_ii(y - margin, 0);
+    const int ymax = min_ii(y + margin + 1, vd->h);
 
-    ReadData data;
-    data.count = 0;
-    data.count_max = pixel_count;
-    data.r_depth = 1.0f;
-
-    /* TODO: No need to go spiral. */
-    BLI_array_iter_spiral_square(vd->depths, shape, mval, depth_read_test_fn, &data);
-    depth = data.r_depth;
+    for (int yi = ymin; yi < ymax; yi++) {
+      for (int xi = xmin; xi < xmax; xi++) {
+        depth = std::min(depth, vd->depths[yi * vd->w + xi]);
+      }
+    }
   }
   else {
     depth = vd->depths[y * vd->w + x];

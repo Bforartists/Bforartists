@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'023dcaed86e9')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 11:03+0000\n"
+"POT-Creation-Date: 2026-11-23 08:41+0000\n"
 "PO-Revision-Date: 2026-10-23 06:12+0000\n"
 "Last-Translator: 游博凱 <augustus85918@gmail.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://translate.blender.org/projects/blender-ui/ui/zh_Hant/>\n"
@@ -26395,60 +26395,44 @@ msgid "Write"
 msgstr "寫入"
 
 
-msgid "Viewpoint"
-msgstr "視點"
-
-
-msgid "Navigation"
-msgstr "導覽"
+msgid "Merge"
+msgstr "合併"
 
 
 msgid "Primitives"
 msgstr "原形"
 
 
-msgid "Align View"
-msgstr "對齊檢視"
-
-
 msgid "Import"
 msgstr "匯入"
 
 
-msgid "Align View to Active"
-msgstr "對齊檢視至作用項"
+msgid "Show/Hide"
+msgstr "顯示/隱藏"
 
 
-msgid "View Regions"
-msgstr "檢視範圍"
-
-
-msgid "Select More/Less"
-msgstr "選取更多/更少"
-
-
-msgid "Select Similar"
-msgstr "選取相似者"
+msgid "Clean Up"
+msgstr "清理"
 
 
 msgid "Utilities"
 msgstr "效用"
 
 
-msgid "Select All by Trait"
-msgstr "依特徵全選"
-
-
 msgid "Deprecated"
 msgstr "已棄用"
 
 
-msgid "Select Linked"
-msgstr "選取連結項"
+msgid "Special Characters"
+msgstr "特殊字元"
 
 
-msgid "Select Loops"
-msgstr "選取迴圈"
+msgid "Kerning"
+msgstr "字間微調"
+
+
+msgid "Metaball"
+msgstr "變幻球"
 
 
 msgid "Math"
@@ -26463,6 +26447,10 @@ msgid "Read"
 msgstr "讀取"
 
 
+msgid "Names"
+msgstr "名稱"
+
+
 msgid "Render Preview"
 msgstr "算繪預覽"
 
@@ -26471,16 +26459,120 @@ msgid "Sample"
 msgstr "取樣"
 
 
+msgid "Bone Roll"
+msgstr "骨骼滾動"
+
+
 msgid "Stroke"
 msgstr "筆觸"
 
 
+msgid "Pivot Point"
+msgstr "樞紐點"
+
+
+msgid "Snap"
+msgstr "吸附"
+
+
+msgid "Proportional Editing Falloff"
+msgstr "比例化編輯衰落"
+
+
+msgid "Mask Edit"
+msgstr "遮罩編輯"
+
+
+msgid "Automasking"
+msgstr "自動遮罩"
+
+
+msgid "Face Sets Edit"
+msgstr "面集編輯"
+
+
+msgid "Vertex Group Locks"
+msgstr "頂點群組鎖定"
+
+
+msgid "Linked"
+msgstr "已連結"
+
+
+msgid "Layout"
+msgstr "配置"
+
+
+msgid "Mirror"
+msgstr "鏡像"
+
+
+msgid "UV Mapping"
+msgstr "UV 映射處理"
+
+
+msgid "Local View"
+msgstr "區域檢視"
+
+
+msgid "Viewpoint"
+msgstr "視點"
+
+
+msgid "Navigation"
+msgstr "導覽"
+
+
+msgid "Align View"
+msgstr "對齊檢視"
+
+
+msgid "Align View to Active"
+msgstr "對齊檢視至作用項"
+
+
+msgid "View Regions"
+msgstr "檢視範圍"
+
+
+msgid "Select More/Less"
+msgstr "選取更多/更少"
+
+
+msgid "Adjust"
+msgstr "調整"
+
+
+msgid "Select Similar"
+msgstr "選取相似者"
+
+
+msgid "Select All by Trait"
+msgstr "依特徵全選"
+
+
+msgid "Keying"
+msgstr "鍵處理"
+
+
+msgid "Select Linked"
+msgstr "選取連結項"
+
+
+msgid "Tracking"
+msgstr "跟蹤"
+
+
+msgid "Select Loops"
+msgstr "選取迴圈"
+
+
+msgid "Creative"
+msgstr "創意"
+
+
 msgid "Assign Material"
 msgstr "指派材質"
-
-
-msgid "Metaball"
-msgstr "變幻球"
 
 
 msgid "Light"
@@ -26515,14 +26607,6 @@ msgid "Quick Effects"
 msgstr "快速效果"
 
 
-msgid "Show/Hide"
-msgstr "顯示/隱藏"
-
-
-msgid "Clean Up"
-msgstr "清理"
-
-
 msgid "Asset"
 msgstr "素材"
 
@@ -26539,20 +26623,8 @@ msgid "Link/Transfer Data"
 msgstr "連結/傳輸資料"
 
 
-msgid "Linked"
-msgstr "已連結"
-
-
-msgid "Layout"
-msgstr "配置"
-
-
 msgid "Hooks"
 msgstr "鉤"
-
-
-msgid "Vertex Group Locks"
-msgstr "頂點群組鎖定"
 
 
 msgid "Trim/Add"
@@ -26571,10 +26643,6 @@ msgid "Random Mask"
 msgstr "隨機遮罩"
 
 
-msgid "Adjust"
-msgstr "調整"
-
-
 msgid "Clear Transform"
 msgstr "清除變換"
 
@@ -26583,24 +26651,12 @@ msgid "In-Betweens"
 msgstr "內部之間"
 
 
-msgid "Keying"
-msgstr "鍵處理"
-
-
 msgid "Propagate"
 msgstr "增生"
 
 
-msgid "Tracking"
-msgstr "跟蹤"
-
-
 msgid "Bone Collections"
 msgstr "骨骼集盒"
-
-
-msgid "Names"
-msgstr "名稱"
 
 
 msgid "Toggle Bone Options"
@@ -26615,10 +26671,6 @@ msgid "Disable Bone Options"
 msgstr "停用骨骼設定"
 
 
-msgid "Creative"
-msgstr "創意"
-
-
 msgid "Mesh Select Mode"
 msgstr "網格選取模式"
 
@@ -26627,68 +26679,16 @@ msgid "Face Data"
 msgstr "面資料"
 
 
-msgid "Set Face Strength"
-msgstr "設定面強度"
-
-
-msgid "Merge"
-msgstr "合併"
-
-
-msgid "Special Characters"
-msgstr "特殊字元"
-
-
-msgid "Kerning"
-msgstr "字間微調"
-
-
-msgid "Bone Roll"
-msgstr "骨骼滾動"
-
-
-msgid "Pivot Point"
-msgstr "樞紐點"
-
-
-msgid "Snap"
-msgstr "吸附"
-
-
-msgid "Proportional Editing Falloff"
-msgstr "比例化編輯衰落"
-
-
-msgid "Mask Edit"
-msgstr "遮罩編輯"
-
-
-msgid "Automasking"
-msgstr "自動遮罩"
-
-
-msgid "Face Sets Edit"
-msgstr "面集編輯"
-
-
 msgid "Gizmo"
 msgstr "操縱器"
 
 
-msgid "Mirror"
-msgstr "鏡像"
+msgid "Set Face Strength"
+msgstr "設定面強度"
 
 
 msgid "Instances"
 msgstr "實例化"
-
-
-msgid "UV Mapping"
-msgstr "UV 映射處理"
-
-
-msgid "Local View"
-msgstr "區域檢視"
 
 
 msgid "Keyframe Insert Pie"
@@ -61247,6 +61247,54 @@ msgid "Palette Splines"
 msgstr "調色盤雲型線"
 
 
+msgid "Active Tool"
+msgstr "作用中工具"
+
+
+msgid "View Lock"
+msgstr "視圖鎖定"
+
+
+msgid "Shadow Settings"
+msgstr "陰影設定"
+
+
+msgid "SSAO Settings"
+msgstr "SSAO 設定"
+
+
+msgid "Cavity"
+msgstr "坑腔"
+
+
+msgid "Render Pass"
+msgstr "算繪通道"
+
+
+msgid "Overlays"
+msgstr "疊層"
+
+
+msgid "Guides"
+msgstr "引導"
+
+
+msgid "Viewer Node"
+msgstr "檢視器節點"
+
+
+msgid "Motion Tracking"
+msgstr "運動跟蹤"
+
+
+msgid "Mesh Edit Mode"
+msgstr "網格編輯模式"
+
+
+msgid "Measurement"
+msgstr "測量"
+
+
 msgid "Curve Edit Mode"
 msgstr "曲線編輯模式"
 
@@ -61265,10 +61313,6 @@ msgstr "筆觸放置"
 
 msgid "Drawing Plane"
 msgstr "描繪平面"
-
-
-msgid "Guides"
-msgstr "引導"
 
 
 msgid "Grease Pencil Options"
@@ -61299,14 +61343,6 @@ msgid "Viewport Debug"
 msgstr "視圖除錯"
 
 
-msgid "VR"
-msgstr "VR"
-
-
-msgid "VR Info"
-msgstr "VR 資訊"
-
-
 msgid "glTF Variants"
 msgstr "glTF 變體"
 
@@ -61315,56 +61351,20 @@ msgid "glTF Material Variants"
 msgstr "glTF 材質變體"
 
 
+msgid "VR"
+msgstr "VR"
+
+
+msgid "VR Info"
+msgstr "VR 資訊"
+
+
 msgid "glTF"
 msgstr "glTF"
 
 
 msgid "glTF Animations"
 msgstr "glTF 動畫"
-
-
-msgid "Active Tool"
-msgstr "作用中工具"
-
-
-msgid "View Lock"
-msgstr "視圖鎖定"
-
-
-msgid "Shadow Settings"
-msgstr "陰影設定"
-
-
-msgid "SSAO Settings"
-msgstr "SSAO 設定"
-
-
-msgid "Cavity"
-msgstr "坑腔"
-
-
-msgid "Render Pass"
-msgstr "算繪通道"
-
-
-msgid "Overlays"
-msgstr "疊層"
-
-
-msgid "Viewer Node"
-msgstr "檢視器節點"
-
-
-msgid "Motion Tracking"
-msgstr "運動跟蹤"
-
-
-msgid "Mesh Edit Mode"
-msgstr "網格編輯模式"
-
-
-msgid "Measurement"
-msgstr "測量"
 
 
 msgid "Import Settings"
@@ -112119,9 +112119,10 @@ msgid "Reset Stencil Mask Texture position"
 msgstr "重設模板遮罩紋理位置"
 
 # BFA - machine translated, please review
+# BFA - reworded, Blender: "Adjust Spot Light Size"
 msgctxt "Operator"
-msgid "Adjust Spot Light Size"
-msgstr "調整聚光大小"
+msgid "Adjust Beam Shape Angle"
+msgstr "調整光束形狀角度"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -113381,11 +113382,6 @@ msgstr "顯示或隱藏編輯器區域（工具列、側邊欄、通道）"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Split Area Edge"
-msgstr "切割區域邊緣"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Open Scene Effect Compositor Editor"
 msgstr "開啟場景特效合成器編輯器"
 
@@ -113411,12 +113407,17 @@ msgid "Whether the text strip is in text editing mode"
 msgstr "文字片段是否處於文字編輯模式"
 
 # BFA - machine translated, please review
-msgid "Split the area edge at the cursor, splitting both adjacent areas"
-msgstr "在游標處切割區域邊緣，同時切割相鄰的兩個區域"
+msgctxt "Operator"
+msgid "Separate Area Edge"
+msgstr "分離區域邊緣"
 
 # BFA - machine translated, please review
-msgid "Split Edge"
-msgstr "切割邊緣"
+msgid "Separate the area edge at the cursor from the aligned edges it is merged with, so that it moves on its own"
+msgstr "將游標處的區域邊緣與其合併的對齊邊緣分離，使其可以單獨移動"
+
+# BFA - machine translated, please review
+msgid "Separate Edge"
+msgstr "分離邊緣"
 
 # BFA - machine translated, please review
 msgid "Open dragged blend file?"
@@ -113472,3 +113473,127 @@ msgstr "在作用中的集盒內新增一個集盒"
 # BFA - machine translated, please review
 msgid "Add a new collection inside the active collection and move selected Outliner objects into it"
 msgstr "在作用中的集盒內新增一個集盒並將選取的大綱編輯器物件移動至其中"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Pin to Mode"
+msgstr "固定到模式"
+
+# BFA - machine translated, please review
+msgid "Show the torn-off menu or panel only in one mode, or in all modes"
+msgstr "僅在一個模式或在所有模式下顯示撕下的選單或面板"
+
+# BFA - machine translated, please review
+msgid "Shown only in the mode it is pinned to. Click to show it in all modes"
+msgstr "僅在其固定的模式下顯示。點擊以在所有模式下顯示"
+
+# BFA - machine translated, please review
+msgid "Shown in all modes. Click to show it only in the current mode"
+msgstr "在所有模式下顯示。點擊以僅在目前模式下顯示"
+
+# BFA - machine translated, please review
+msgid "Auto Clipping"
+msgstr "自動裁剪"
+
+# BFA - machine translated, please review
+msgid "Adapt Clip Near and Clip Far to the zoom, to see the selected objects as close as possible. Their own values are kept and used again when this is disabled. Not used when looking through a camera, see the Auto Clipping of the camera"
+msgstr "依縮放調整裁剪起點和終點，以便盡可能近地檢視所選物件。它們本身的值會被保留，停用時將重新使用。透過攝影機觀看時不使用，請參閱攝影機的自動裁剪"
+
+# BFA - machine translated, please review
+msgid "In the 3D Viewport, looking through this camera, adapt the clipping to the nearest and furthest objects it sees. The clipping of the camera is not modified and is still used to render"
+msgstr "在 3D 視圖中透過此攝影機觀看時，依其可見的最近和最遠物件調整裁剪。攝影機的裁剪不會被修改，仍用於算繪"
+
+# BFA - machine translated, please review
+msgid "Auto Clip Start"
+msgstr "自動裁剪起點"
+
+# BFA - machine translated, please review
+msgid "Near clipping distance computed by Auto Clipping (zero when it does not apply)"
+msgstr "由自動裁剪計算出的近裁剪距離（不適用時為零）"
+
+# BFA - machine translated, please review
+msgid "Auto Clip End"
+msgstr "自動裁剪終點"
+
+# BFA - machine translated, please review
+msgid "Far clipping distance computed by Auto Clipping (zero when it does not apply)"
+msgstr "由自動裁剪計算出的遠裁剪距離（不適用時為零）"
+
+# BFA - machine translated, please review
+msgid "Camera view uses the camera clipping"
+msgstr "攝影機視圖使用攝影機的裁剪"
+
+# BFA - machine translated, please review
+msgid "Apply Auto Clipping to Camera"
+msgstr "將自動裁剪套用到攝影機"
+
+# BFA - machine translated, please review
+msgid "Copy the clipping computed by Auto Clipping in the 3D Viewport to the Clip Near and Clip Far of the camera, used to render"
+msgstr "將3D視圖中自動裁剪計算出的裁剪範圍複製到攝影機用於算圖的裁剪起點和裁剪終點"
+
+# BFA - machine translated, please review
+msgid "Whole Animation"
+msgstr "整個動畫"
+
+# BFA - machine translated, please review
+msgid "Use the range computed for the current frame"
+msgstr "使用為目前影格計算出的範圍"
+
+# BFA - machine translated, please review
+msgid "Use the nearest and furthest depth seen over the frames of the scene, so nothing is clipped while rendering it. Slow: the scene is evaluated at every frame"
+msgstr "使用場景各影格中看到的最近和最遠深度，這樣算圖時不會裁剪任何內容。較慢：每個影格都要計算場景"
+
+# BFA - machine translated, please review
+msgid "Frames the range is computed from"
+msgstr "用於計算範圍的影格"
+
+# BFA - machine translated, please review
+msgid "Bake Clipping"
+msgstr "烘培裁剪"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Adjust Spot Light Blend"
+msgctxt "Operator"
+msgid "Adjust Beam Shape Blend"
+msgstr "調整光束形狀混合"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Invalid Bookmarks"
+msgstr "刪除無效書籤"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rip UVs and Move"
+msgstr "撕裂UV並移動"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Pick DOF Distance"
+msgstr "拾取景深距離"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Curve Between Selected"
+msgstr "在所選之間彎曲"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Fit to Annotation"
+msgstr "適配到標註"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Duplicate and Rename..."
+msgctxt "Operator"
+msgid "Duplicate and Rename"
+msgstr "複製並重新命名"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Space Evenly"
+msgstr "均勻間隔"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To Circle"
+msgstr "成圓形"

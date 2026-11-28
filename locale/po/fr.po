@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'023dcaed86e9')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-16 11:03+0000\n"
+"POT-Creation-Date: 2026-11-23 08:41+0000\n"
 "PO-Revision-Date: 2026-11-04 01:08+0000\n"
 "Last-Translator: Damien Picard <dam.pic@free.fr>\n"
 "Language-Team: French <https://translate.blender.org/projects/blender-ui/ui/fr/>\n"
@@ -36716,60 +36716,44 @@ msgid "Write"
 msgstr "Écriture"
 
 
-msgid "Viewpoint"
-msgstr "Point de vue"
-
-
-msgid "Navigation"
-msgstr "Navigation"
+msgid "Merge"
+msgstr "Fusionner"
 
 
 msgid "Primitives"
 msgstr "Primitives"
 
 
-msgid "Align View"
-msgstr "Aligner la vue"
-
-
 msgid "Import"
 msgstr "Importer"
 
 
-msgid "Align View to Active"
-msgstr "Aligner la vue sur l’actif"
+msgid "Show/Hide"
+msgstr "Afficher/cacher"
 
 
-msgid "View Regions"
-msgstr "Régions dans la vue"
-
-
-msgid "Select More/Less"
-msgstr "Sélectionner plus ou moins"
-
-
-msgid "Select Similar"
-msgstr "Sélectionner similaires"
+msgid "Clean Up"
+msgstr "Nettoyer"
 
 
 msgid "Utilities"
 msgstr "Utilitaires"
 
 
-msgid "Select All by Trait"
-msgstr "Tout sélectionner par caractéristiques"
-
-
 msgid "Deprecated"
 msgstr "Obsolète"
 
 
-msgid "Select Linked"
-msgstr "Sélectionner liés"
+msgid "Special Characters"
+msgstr "Caractères spéciaux"
 
 
-msgid "Select Loops"
-msgstr "Sélectionner les boucles"
+msgid "Kerning"
+msgstr "Approche"
+
+
+msgid "Metaball"
+msgstr "Métaballe"
 
 
 msgid "Math"
@@ -36784,6 +36768,10 @@ msgid "Read"
 msgstr "Lecture"
 
 
+msgid "Names"
+msgstr "Noms"
+
+
 msgid "Render Preview"
 msgstr "Rendu de prévisualisation"
 
@@ -36792,16 +36780,120 @@ msgid "Sample"
 msgstr "Échantillonner"
 
 
+msgid "Bone Roll"
+msgstr "Roulis de l’os"
+
+
 msgid "Stroke"
 msgstr "Trait"
 
 
+msgid "Pivot Point"
+msgstr "Point de pivot"
+
+
+msgid "Snap"
+msgstr "Aimanter"
+
+
+msgid "Proportional Editing Falloff"
+msgstr "Atténuation de l’édition proportionnelle"
+
+
+msgid "Mask Edit"
+msgstr "Édition du masque"
+
+
+msgid "Automasking"
+msgstr "Masquage auto"
+
+
+msgid "Face Sets Edit"
+msgstr "Édition des ensembles de faces"
+
+
+msgid "Vertex Group Locks"
+msgstr "Verrouillages des groupes de sommets"
+
+
+msgid "Linked"
+msgstr "Liés"
+
+
+msgid "Layout"
+msgstr "Disposition"
+
+
+msgid "Mirror"
+msgstr "Miroir"
+
+
+msgid "UV Mapping"
+msgstr "Placage UV"
+
+
+msgid "Local View"
+msgstr "Vue locale"
+
+
+msgid "Viewpoint"
+msgstr "Point de vue"
+
+
+msgid "Navigation"
+msgstr "Navigation"
+
+
+msgid "Align View"
+msgstr "Aligner la vue"
+
+
+msgid "Align View to Active"
+msgstr "Aligner la vue sur l’actif"
+
+
+msgid "View Regions"
+msgstr "Régions dans la vue"
+
+
+msgid "Select More/Less"
+msgstr "Sélectionner plus ou moins"
+
+
+msgid "Adjust"
+msgstr "Ajuster"
+
+
+msgid "Select Similar"
+msgstr "Sélectionner similaires"
+
+
+msgid "Select All by Trait"
+msgstr "Tout sélectionner par caractéristiques"
+
+
+msgid "Keying"
+msgstr "Incrustation"
+
+
+msgid "Select Linked"
+msgstr "Sélectionner liés"
+
+
+msgid "Tracking"
+msgstr "Suivi"
+
+
+msgid "Select Loops"
+msgstr "Sélectionner les boucles"
+
+
+msgid "Creative"
+msgstr "Créatif"
+
+
 msgid "Assign Material"
 msgstr "Assigner un matériau"
-
-
-msgid "Metaball"
-msgstr "Métaballe"
 
 
 msgid "Light"
@@ -36836,14 +36928,6 @@ msgid "Quick Effects"
 msgstr "Effets rapides"
 
 
-msgid "Show/Hide"
-msgstr "Afficher/cacher"
-
-
-msgid "Clean Up"
-msgstr "Nettoyer"
-
-
 msgid "Asset"
 msgstr "Asset"
 
@@ -36860,20 +36944,8 @@ msgid "Link/Transfer Data"
 msgstr "Lier/transférer des données"
 
 
-msgid "Linked"
-msgstr "Liés"
-
-
-msgid "Layout"
-msgstr "Disposition"
-
-
 msgid "Hooks"
 msgstr "Crochets"
-
-
-msgid "Vertex Group Locks"
-msgstr "Verrouillages des groupes de sommets"
 
 
 msgid "Trim/Add"
@@ -36892,10 +36964,6 @@ msgid "Random Mask"
 msgstr "Masque aléatoire"
 
 
-msgid "Adjust"
-msgstr "Ajuster"
-
-
 msgid "Clear Transform"
 msgstr "Réinitialiser la transformation"
 
@@ -36904,24 +36972,12 @@ msgid "In-Betweens"
 msgstr "Intervalles"
 
 
-msgid "Keying"
-msgstr "Incrustation"
-
-
 msgid "Propagate"
 msgstr "Propager"
 
 
-msgid "Tracking"
-msgstr "Suivi"
-
-
 msgid "Bone Collections"
 msgstr "Collections d’os"
-
-
-msgid "Names"
-msgstr "Noms"
 
 
 msgid "Toggle Bone Options"
@@ -36936,10 +36992,6 @@ msgid "Disable Bone Options"
 msgstr "Désactiver des options d’os"
 
 
-msgid "Creative"
-msgstr "Créatif"
-
-
 msgid "Mesh Select Mode"
 msgstr "Mode de sélection du maillage"
 
@@ -36952,68 +37004,16 @@ msgid "Select by Face Strength"
 msgstr "Sélectionner par force de face"
 
 
-msgid "Set Face Strength"
-msgstr "Définir la force de face"
-
-
-msgid "Merge"
-msgstr "Fusionner"
-
-
-msgid "Special Characters"
-msgstr "Caractères spéciaux"
-
-
-msgid "Kerning"
-msgstr "Approche"
-
-
-msgid "Bone Roll"
-msgstr "Roulis de l’os"
-
-
-msgid "Pivot Point"
-msgstr "Point de pivot"
-
-
-msgid "Snap"
-msgstr "Aimanter"
-
-
-msgid "Proportional Editing Falloff"
-msgstr "Atténuation de l’édition proportionnelle"
-
-
-msgid "Mask Edit"
-msgstr "Édition du masque"
-
-
-msgid "Automasking"
-msgstr "Masquage auto"
-
-
-msgid "Face Sets Edit"
-msgstr "Édition des ensembles de faces"
-
-
 msgid "Gizmo"
 msgstr "Gizmo"
 
 
-msgid "Mirror"
-msgstr "Miroir"
+msgid "Set Face Strength"
+msgstr "Définir la force de face"
 
 
 msgid "Instances"
 msgstr "Instances"
-
-
-msgid "UV Mapping"
-msgstr "Placage UV"
-
-
-msgid "Local View"
-msgstr "Vue locale"
 
 
 msgid "Keyframe Insert Pie"
@@ -96576,6 +96576,58 @@ msgid "Panel containing UI elements"
 msgstr "Panneau contenant des éléments d’interface"
 
 
+msgid "Active Tool"
+msgstr "Outil actif"
+
+
+msgid "View Lock"
+msgstr "Verrouillage de la vue"
+
+
+msgid "Selectability & Visibility"
+msgstr "Sélectionnabilité et visibilité"
+
+
+msgid "Shadow Settings"
+msgstr "Réglages d’ombre"
+
+
+msgid "SSAO Settings"
+msgstr "Réglages de SSAO"
+
+
+msgid "Cavity"
+msgstr "Cavité"
+
+
+msgid "Render Pass"
+msgstr "Passe de rendu"
+
+
+msgid "Overlays"
+msgstr "Surimpressions"
+
+
+msgid "Guides"
+msgstr "Guides"
+
+
+msgid "Viewer Node"
+msgstr "Nœud visualiseur"
+
+
+msgid "Motion Tracking"
+msgstr "Suivi de mouvement (motion tracking)"
+
+
+msgid "Mesh Edit Mode"
+msgstr "Mode édition maillage"
+
+
+msgid "Measurement"
+msgstr "Mesure"
+
+
 msgid "Curve Edit Mode"
 msgstr "Mode édition courbe"
 
@@ -96594,10 +96646,6 @@ msgstr "Placement de trait"
 
 msgid "Drawing Plane"
 msgstr "Plan de dessin"
-
-
-msgid "Guides"
-msgstr "Guides"
 
 
 msgid "Grease Pencil Options"
@@ -96640,14 +96688,6 @@ msgid "Viewport Debug"
 msgstr "Débugage vue 3D"
 
 
-msgid "VR"
-msgstr "VR"
-
-
-msgid "VR Info"
-msgstr "Infos VR"
-
-
 msgid "glTF Variants"
 msgstr "Variantes glTF"
 
@@ -96656,60 +96696,20 @@ msgid "glTF Material Variants"
 msgstr "Variantes de matériaux glTF"
 
 
+msgid "VR"
+msgstr "VR"
+
+
+msgid "VR Info"
+msgstr "Infos VR"
+
+
 msgid "glTF"
 msgstr "glTF"
 
 
 msgid "glTF Animations"
 msgstr "Animations glTF"
-
-
-msgid "Active Tool"
-msgstr "Outil actif"
-
-
-msgid "View Lock"
-msgstr "Verrouillage de la vue"
-
-
-msgid "Selectability & Visibility"
-msgstr "Sélectionnabilité et visibilité"
-
-
-msgid "Shadow Settings"
-msgstr "Réglages d’ombre"
-
-
-msgid "SSAO Settings"
-msgstr "Réglages de SSAO"
-
-
-msgid "Cavity"
-msgstr "Cavité"
-
-
-msgid "Render Pass"
-msgstr "Passe de rendu"
-
-
-msgid "Overlays"
-msgstr "Surimpressions"
-
-
-msgid "Viewer Node"
-msgstr "Nœud visualiseur"
-
-
-msgid "Motion Tracking"
-msgstr "Suivi de mouvement (motion tracking)"
-
-
-msgid "Mesh Edit Mode"
-msgstr "Mode édition maillage"
-
-
-msgid "Measurement"
-msgstr "Mesure"
 
 
 msgid "Import Settings"
@@ -102260,10 +102260,6 @@ msgid "German - Deutsch"
 msgstr "Allemand – Deutsch"
 
 
-msgid "Locale code: de_DE. Translation progress: 35%"
-msgstr "Identificateur de culture : de_DE. Progrès de la traduction : 35%"
-
-
 msgid "Greek - Ελληνικά"
 msgstr "Grec – Ελληνικά"
 
@@ -102314,10 +102310,6 @@ msgstr "Japonais – 日本語"
 
 msgid "Korean - 한국어"
 msgstr "Coréen – 한국어"
-
-
-msgid "Locale code: ko_KR. Translation progress: 91%"
-msgstr "Identificateur de culture : ko_KR. Progrès de la traduction : 91%"
 
 
 msgid "Kyrgyz - Кыргыз тили"
@@ -102470,10 +102462,6 @@ msgstr "Identificateur de culture : th_TH. Progrès de la traduction : 5%"
 
 msgid "Turkish - Türkçe"
 msgstr "Turc – Türkçe"
-
-
-msgid "Locale code: tr_TR. Translation progress: 73%"
-msgstr "Identificateur de culture : tr_TR. Progrès de la traduction : 73%"
 
 
 msgid "Ukrainian - Українська"
@@ -137128,9 +137116,10 @@ msgid "Beam Angle: %.2f"
 msgstr "Angle du faisceau : %.2f"
 
 
+# BFA - reworded, Blender: "Adjust Spot Light Blend"
 msgctxt "Operator"
-msgid "Adjust Spot Light Blend"
-msgstr "Ajuster le mélange du spot"
+msgid "Adjust Beam Shape Blend"
+msgstr "Ajuster le mélange de la forme de faisceau"
 
 
 msgid "Spot Blend: %.2f"
@@ -144360,6 +144349,10 @@ msgstr "Le chemin est déjà animé"
 
 msgid "Could not find constraint data for ObjectSolver Set Inverse"
 msgstr "Impossible de trouver les données de contrainte pour « Définir inverse » de « Solveur d’objet »"
+
+
+msgid "Indices must be in range"
+msgstr "Les indices doivent être dans la plage"
 
 
 msgid "Applied constraint was not first, result may not be as expected"
@@ -152778,10 +152771,6 @@ msgstr "Utiliser l’attribut de normales personnalisées comme normales finales
 
 msgid "Curve sizes must be greater than zero"
 msgstr "Les tailles des courbes doivent être supérieures à zéro"
-
-
-msgid "Indices must be in range"
-msgstr "Les indices doivent être dans la plage"
 
 
 msgid "Indices must be sorted in ascending order"
@@ -180704,9 +180693,10 @@ msgid "Reset Stencil Mask Texture position"
 msgstr "Réinitialiser la position de la texture de masque pochoir"
 
 # BFA - machine translated, please review
+# BFA - reworded, Blender: "Adjust Spot Light Size"
 msgctxt "Operator"
-msgid "Adjust Spot Light Size"
-msgstr "Ajuster la taille de l’éclairage spot"
+msgid "Adjust Beam Shape Angle"
+msgstr "Ajuster l’angle de la forme de faisceau"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -181961,11 +181951,6 @@ msgstr "Afficher ou masquer les zones de l'éditeur (barre d'outils, barre laté
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Split Area Edge"
-msgstr "Diviser le bord de zone"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Open Scene Effect Compositor Editor"
 msgstr "Ouvrir l’éditeur de compositing de l’effet de scène"
 
@@ -181991,12 +181976,17 @@ msgid "Whether the text strip is in text editing mode"
 msgstr "Indique si la bande texte est en mode d’édition de texte"
 
 # BFA - machine translated, please review
-msgid "Split the area edge at the cursor, splitting both adjacent areas"
-msgstr "Divise le bord de zone au niveau du curseur, en divisant les deux zones adjacentes"
+msgctxt "Operator"
+msgid "Separate Area Edge"
+msgstr "Séparer le bord de zone"
 
 # BFA - machine translated, please review
-msgid "Split Edge"
-msgstr "Diviser le bord"
+msgid "Separate the area edge at the cursor from the aligned edges it is merged with, so that it moves on its own"
+msgstr "Sépare le bord de zone au niveau du curseur des bords alignés avec lesquels il est fusionné, pour qu’il se déplace seul"
+
+# BFA - machine translated, please review
+msgid "Separate Edge"
+msgstr "Séparer le bord"
 
 # BFA - machine translated, please review
 msgid "Open dragged blend file?"
@@ -182052,3 +182042,105 @@ msgstr "Ajoute une nouvelle collection dans la collection active"
 # BFA - machine translated, please review
 msgid "Add a new collection inside the active collection and move selected Outliner objects into it"
 msgstr "Ajoute une nouvelle collection dans la collection active et y déplace les objets sélectionnés du Synoptique"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Pin to Mode"
+msgstr "Épingler au mode"
+
+# BFA - machine translated, please review
+msgid "Show the torn-off menu or panel only in one mode, or in all modes"
+msgstr "Afficher le menu ou le panneau détaché dans un seul mode ou dans tous les modes"
+
+# BFA - machine translated, please review
+msgid "Shown only in the mode it is pinned to. Click to show it in all modes"
+msgstr "Affiché uniquement dans le mode auquel il est épinglé. Cliquer pour l’afficher dans tous les modes"
+
+# BFA - machine translated, please review
+msgid "Shown in all modes. Click to show it only in the current mode"
+msgstr "Affiché dans tous les modes. Cliquer pour l’afficher uniquement dans le mode actuel"
+
+# BFA - machine translated, please review
+msgid "Auto Clipping"
+msgstr "Découpage automatique"
+
+# BFA - machine translated, please review
+msgid "Adapt Clip Near and Clip Far to the zoom, to see the selected objects as close as possible. Their own values are kept and used again when this is disabled. Not used when looking through a camera, see the Auto Clipping of the camera"
+msgstr "Adapte le début et la fin du découpage au zoom, pour voir les objets sélectionnés au plus près. Leurs propres valeurs sont conservées et réutilisées quand l'option est désactivée. Inutilisé en regardant à travers une caméra, voir le découpage automatique de la caméra"
+
+# BFA - machine translated, please review
+msgid "In the 3D Viewport, looking through this camera, adapt the clipping to the nearest and furthest objects it sees. The clipping of the camera is not modified and is still used to render"
+msgstr "Dans la vue 3D, en regardant à travers cette caméra, adapte le découpage aux objets les plus proches et les plus éloignés qu'elle voit. Le découpage de la caméra n'est pas modifié et sert toujours au rendu"
+
+# BFA - machine translated, please review
+msgid "Auto Clip Start"
+msgstr "Début du découpage automatique"
+
+# BFA - machine translated, please review
+msgid "Near clipping distance computed by Auto Clipping (zero when it does not apply)"
+msgstr "Distance de découpage proche calculée par le découpage automatique (zéro s'il ne s'applique pas)"
+
+# BFA - machine translated, please review
+msgid "Auto Clip End"
+msgstr "Fin du découpage automatique"
+
+# BFA - machine translated, please review
+msgid "Far clipping distance computed by Auto Clipping (zero when it does not apply)"
+msgstr "Distance de découpage lointaine calculée par le découpage automatique (zéro s'il ne s'applique pas)"
+
+# BFA - machine translated, please review
+msgid "Camera view uses the camera clipping"
+msgstr "La vue caméra utilise le découpage de la caméra"
+
+# BFA - machine translated, please review
+msgid "Apply Auto Clipping to Camera"
+msgstr "Appliquer le découpage automatique à la caméra"
+
+# BFA - machine translated, please review
+msgid "Copy the clipping computed by Auto Clipping in the 3D Viewport to the Clip Near and Clip Far of the camera, used to render"
+msgstr "Copie le découpage calculé par le découpage automatique dans la vue 3D vers le début et la fin du découpage de la caméra, utilisés pour le rendu"
+
+# BFA - machine translated, please review
+msgid "Whole Animation"
+msgstr "Toute l'animation"
+
+# BFA - machine translated, please review
+msgid "Use the range computed for the current frame"
+msgstr "Utilise la plage calculée pour l'image actuelle"
+
+# BFA - machine translated, please review
+msgid "Use the nearest and furthest depth seen over the frames of the scene, so nothing is clipped while rendering it. Slow: the scene is evaluated at every frame"
+msgstr "Utilise la profondeur la plus proche et la plus éloignée vues sur les images de la scène, pour que rien ne soit coupé pendant son rendu. Lent : la scène est évaluée à chaque image"
+
+# BFA - machine translated, please review
+msgid "Frames the range is computed from"
+msgstr "Images à partir desquelles la plage est calculée"
+
+# BFA - machine translated, please review
+msgid "Bake Clipping"
+msgstr "Précalculer le découpage"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Invalid Bookmarks"
+msgstr "Supprimer les signets invalides"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rip UVs and Move"
+msgstr "Déchirer les UV et déplacer"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Pick DOF Distance"
+msgstr "Prélever la distance de PdC"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Curve Between Selected"
+msgstr "Courber entre la sélection"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Fit to Annotation"
+msgstr "Ajuster à l’annotation"

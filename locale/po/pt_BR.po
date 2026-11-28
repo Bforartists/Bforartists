@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'023dcaed86e9')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
 "Report-Msgid-Bugs-To: Leandro Paganelli <leandrobp@fastmail.com>\n"
-"POT-Creation-Date: 2026-11-16 11:03+0000\n"
+"POT-Creation-Date: 2026-11-23 08:41+0000\n"
 "PO-Revision-Date: 2026-10-20 16:12+0000\n"
 "Last-Translator: Gilberto Rodrigues <gilbertorodrigues@outlook.com>\n"
 "Language-Team: Portuguese (Brazil) <https://translate.blender.org/projects/blender-ui/ui/pt_BR/>\n"
@@ -21195,6 +21195,82 @@ msgid "Material slot name"
 msgstr "Nome do compartimento do material."
 
 
+msgid "Merge"
+msgstr "Fundir"
+
+
+msgid "Import"
+msgstr "Importar"
+
+
+msgid "Show/Hide"
+msgstr "Mostrar ou ocultar"
+
+
+msgid "Clean Up"
+msgstr "Limpeza"
+
+
+msgid "Special Characters"
+msgstr "Caracteres especiais"
+
+
+msgid "Metaball"
+msgstr "Meta-esfera"
+
+
+msgid "Math"
+msgstr "Matemática"
+
+
+msgid "UV"
+msgstr "UV"
+
+
+msgid "Names"
+msgstr "Nomes"
+
+
+msgid "Bone Roll"
+msgstr "Rolagem dos ossos"
+
+
+msgid "Stroke"
+msgstr "Traços"
+
+
+msgid "Pivot Point"
+msgstr "Pontos de pivô"
+
+
+msgid "Snap"
+msgstr "Atrair"
+
+
+msgid "Proportional Editing Falloff"
+msgstr "Tipo de decaimento para edição proporcional"
+
+
+msgid "Linked"
+msgstr "Vinculando"
+
+
+msgid "Layout"
+msgstr "Organizar"
+
+
+msgid "Mirror"
+msgstr "Espelhar"
+
+
+msgid "UV Mapping"
+msgstr "Mapeamento UV"
+
+
+msgid "Local View"
+msgstr "Visão local"
+
+
 msgid "Viewpoint"
 msgstr "Ponto de visualização"
 
@@ -21205,10 +21281,6 @@ msgstr "Navegação"
 
 msgid "Align View"
 msgstr "Alinhar visualização"
-
-
-msgid "Import"
-msgstr "Importar"
 
 
 msgid "Align View to Active"
@@ -21231,28 +21303,20 @@ msgid "Select All by Trait"
 msgstr "Selecionar todos por características..."
 
 
+msgid "Keying"
+msgstr "Inserção de chaves"
+
+
 msgid "Select Linked"
 msgstr "Selecionar vinculados(as)"
 
 
+msgid "Tracking"
+msgstr "Rastreamento"
+
+
 msgid "Select Loops"
 msgstr "Selecionar anéis"
-
-
-msgid "Math"
-msgstr "Matemática"
-
-
-msgid "UV"
-msgstr "UV"
-
-
-msgid "Stroke"
-msgstr "Traços"
-
-
-msgid "Metaball"
-msgstr "Meta-esfera"
 
 
 msgid "Light"
@@ -21287,28 +21351,12 @@ msgid "Quick Effects"
 msgstr "Efeitos instantâneos"
 
 
-msgid "Show/Hide"
-msgstr "Mostrar ou ocultar"
-
-
-msgid "Clean Up"
-msgstr "Limpeza"
-
-
 msgid "Make Single User"
 msgstr "Tornar usuário único"
 
 
 msgid "Convert"
 msgstr "Converter"
-
-
-msgid "Linked"
-msgstr "Vinculando"
-
-
-msgid "Layout"
-msgstr "Organizar"
 
 
 msgid "Hooks"
@@ -21327,20 +21375,8 @@ msgid "In-Betweens"
 msgstr "Entre as continuidades"
 
 
-msgid "Keying"
-msgstr "Inserção de chaves"
-
-
 msgid "Propagate"
 msgstr "Propagar"
-
-
-msgid "Tracking"
-msgstr "Rastreamento"
-
-
-msgid "Names"
-msgstr "Nomes"
 
 
 msgid "Toggle Bone Options"
@@ -21363,44 +21399,8 @@ msgid "Face Data"
 msgstr "Dados das faces"
 
 
-msgid "Merge"
-msgstr "Fundir"
-
-
-msgid "Special Characters"
-msgstr "Caracteres especiais"
-
-
-msgid "Bone Roll"
-msgstr "Rolagem dos ossos"
-
-
-msgid "Pivot Point"
-msgstr "Pontos de pivô"
-
-
-msgid "Snap"
-msgstr "Atrair"
-
-
-msgid "Proportional Editing Falloff"
-msgstr "Tipo de decaimento para edição proporcional"
-
-
-msgid "Mirror"
-msgstr "Espelhar"
-
-
 msgid "Instances"
 msgstr "Instâncias"
-
-
-msgid "UV Mapping"
-msgstr "Mapeamento UV"
-
-
-msgid "Local View"
-msgstr "Visão local"
 
 
 msgid "Basic"
@@ -47964,6 +47964,14 @@ msgid "Active Palette Color"
 msgstr "Cor ativa da paleta"
 
 
+msgid "Render Pass"
+msgstr "Passo de renderização"
+
+
+msgid "Motion Tracking"
+msgstr "Captura de movimentos"
+
+
 msgid "Transform Orientations"
 msgstr "Orientações de transformação"
 
@@ -47974,14 +47982,6 @@ msgstr "Exibição Quadrante"
 
 msgid "Stereoscopy"
 msgstr "Estereoscopia"
-
-
-msgid "Render Pass"
-msgstr "Passo de renderização"
-
-
-msgid "Motion Tracking"
-msgstr "Captura de movimentos"
 
 
 msgid "Bone Constraints"
@@ -61976,9 +61976,10 @@ msgid "Adjust Light Power"
 msgstr "Ajustar Potência da Luz"
 
 
+# BFA - reworded, Blender: "Adjust Spot Light Blend"
 msgctxt "Operator"
-msgid "Adjust Spot Light Blend"
-msgstr "Ajustar Mesclagem da Luz de Spot"
+msgid "Adjust Beam Shape Blend"
+msgstr "Ajustar mesclagem do formato do feixe"
 
 
 msgctxt "Operator"
@@ -80804,9 +80805,10 @@ msgid "Reset Stencil Mask Texture position"
 msgstr "Redefinir posição da textura de máscara estêncil"
 
 # BFA - machine translated, please review
+# BFA - reworded, Blender: "Adjust Spot Light Size"
 msgctxt "Operator"
-msgid "Adjust Spot Light Size"
-msgstr "Ajustar tamanho da luz spot"
+msgid "Adjust Beam Shape Angle"
+msgstr "Ajustar ângulo do formato do feixe"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -82004,11 +82006,6 @@ msgstr "Mostrar ou ocultar as regiões do editor (barra de ferramentas, barra la
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Split Area Edge"
-msgstr "Dividir Margem de Área"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Open Scene Effect Compositor Editor"
 msgstr "Abrir Editor de Composição do Efeito de Cena"
 
@@ -82034,12 +82031,17 @@ msgid "Whether the text strip is in text editing mode"
 msgstr "Se a faixa de texto está em modo de edição de texto"
 
 # BFA - machine translated, please review
-msgid "Split the area edge at the cursor, splitting both adjacent areas"
-msgstr "Divide a margem da área no cursor, dividindo ambas as áreas adjacentes"
+msgctxt "Operator"
+msgid "Separate Area Edge"
+msgstr "Separar Margem de Área"
 
 # BFA - machine translated, please review
-msgid "Split Edge"
-msgstr "Dividir Margem"
+msgid "Separate the area edge at the cursor from the aligned edges it is merged with, so that it moves on its own"
+msgstr "Separa a margem da área no cursor das margens alinhadas com as quais está mesclada, para que se mova sozinha"
+
+# BFA - machine translated, please review
+msgid "Separate Edge"
+msgstr "Separar Margem"
 
 # BFA - machine translated, please review
 msgid "Open dragged blend file?"
@@ -82095,3 +82097,121 @@ msgstr "Adiciona uma nova coleção dentro da coleção ativa"
 # BFA - machine translated, please review
 msgid "Add a new collection inside the active collection and move selected Outliner objects into it"
 msgstr "Adiciona uma nova coleção dentro da coleção ativa e move para ela os objetos selecionados do Esquematizador"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Pin to Mode"
+msgstr "Fixar ao modo"
+
+# BFA - machine translated, please review
+msgid "Show the torn-off menu or panel only in one mode, or in all modes"
+msgstr "Mostra o menu ou painel destacado apenas em um modo ou em todos os modos"
+
+# BFA - machine translated, please review
+msgid "Shown only in the mode it is pinned to. Click to show it in all modes"
+msgstr "Mostrado apenas no modo ao qual está fixado. Clique para mostrá-lo em todos os modos"
+
+# BFA - machine translated, please review
+msgid "Shown in all modes. Click to show it only in the current mode"
+msgstr "Mostrado em todos os modos. Clique para mostrá-lo apenas no modo atual"
+
+# BFA - machine translated, please review
+msgid "Auto Clipping"
+msgstr "Recorte automático"
+
+# BFA - machine translated, please review
+msgid "Adapt Clip Near and Clip Far to the zoom, to see the selected objects as close as possible. Their own values are kept and used again when this is disabled. Not used when looking through a camera, see the Auto Clipping of the camera"
+msgstr "Adapta o início e o fim do recorte ao zoom, para ver os objetos selecionados o mais perto possível. Seus próprios valores são mantidos e voltam a ser usados quando desativado. Não é usado ao olhar através de uma câmera, veja o recorte automático da câmera"
+
+# BFA - machine translated, please review
+msgid "In the 3D Viewport, looking through this camera, adapt the clipping to the nearest and furthest objects it sees. The clipping of the camera is not modified and is still used to render"
+msgstr "Na viewport 3D, ao olhar através desta câmera, adapta o recorte aos objetos mais próximos e mais distantes que ela vê. O recorte da câmera não é modificado e continua sendo usado para renderizar"
+
+# BFA - machine translated, please review
+msgid "Auto Clip Start"
+msgstr "Início do recorte automático"
+
+# BFA - machine translated, please review
+msgid "Near clipping distance computed by Auto Clipping (zero when it does not apply)"
+msgstr "Distância de recorte próxima calculada pelo recorte automático (zero se não se aplicar)"
+
+# BFA - machine translated, please review
+msgid "Auto Clip End"
+msgstr "Fim do recorte automático"
+
+# BFA - machine translated, please review
+msgid "Far clipping distance computed by Auto Clipping (zero when it does not apply)"
+msgstr "Distância de recorte distante calculada pelo recorte automático (zero se não se aplicar)"
+
+# BFA - machine translated, please review
+msgid "Camera view uses the camera clipping"
+msgstr "A visão de câmera usa o recorte da câmera"
+
+# BFA - machine translated, please review
+msgid "Apply Auto Clipping to Camera"
+msgstr "Aplicar recorte automático à câmera"
+
+# BFA - machine translated, please review
+msgid "Copy the clipping computed by Auto Clipping in the 3D Viewport to the Clip Near and Clip Far of the camera, used to render"
+msgstr "Copia o recorte calculado pelo recorte automático na viewport 3D para Clip Near e Clip Far da câmera, usados para renderizar"
+
+# BFA - machine translated, please review
+msgid "Whole Animation"
+msgstr "Toda a animação"
+
+# BFA - machine translated, please review
+msgid "Use the range computed for the current frame"
+msgstr "Usar o intervalo calculado para o quadro atual"
+
+# BFA - machine translated, please review
+msgid "Use the nearest and furthest depth seen over the frames of the scene, so nothing is clipped while rendering it. Slow: the scene is evaluated at every frame"
+msgstr "Usar a profundidade mais próxima e mais distante vistas nos quadros da cena, para que nada seja cortado ao renderizá-la. Lento: a cena é avaliada em cada quadro"
+
+# BFA - machine translated, please review
+msgid "Frames the range is computed from"
+msgstr "Quadros a partir dos quais o intervalo é calculado"
+
+# BFA - machine translated, please review
+msgid "Bake Clipping"
+msgstr "Gerar e gravar recorte"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Delete Invalid Bookmarks"
+msgstr "Excluir favoritos inválidos"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Rip UVs and Move"
+msgstr "Rasgar UVs e mover"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Pick DOF Distance"
+msgstr "Capturar distância de profundidade de campo"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Curve Between Selected"
+msgstr "Curvar entre selecionados"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Fit to Annotation"
+msgstr "Ajustar à anotação"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Duplicate and Rename..."
+msgctxt "Operator"
+msgid "Duplicate and Rename"
+msgstr "Duplicar e renomear"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Space Evenly"
+msgstr "Espaçar uniformemente"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "To Circle"
+msgstr "Para círculo"

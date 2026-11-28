@@ -121,6 +121,10 @@ class MATERIAL_PT_gpencil_surface(GPMaterialButtonsPanel, Panel):
 
 def draw_image_settings(layout, gpcolor, image, image_name, image_user):
     layout.template_ID(gpcolor, image_name, open="image.open")
+    # BFA - a Texture style without an image yet has no image settings to show. Reading them
+    # raised an error on every redraw and cut the rest of the panel off.
+    if image is None:
+        return
     layout.prop(image, "source")
 
     if image.source in ["SEQUENCE", "MOVIE"]:
@@ -288,13 +292,15 @@ class MATERIAL_PT_gpencil_fillcolor(GPMaterialButtonsPanel, Panel):
             # col.prop(gpcolor, "use_fill_holdout") #BFA - shown below
 
         elif gpcolor.fill_style == 'GRADIENT':
+            col.prop(gpcolor, "fill_color", text="Base Color")
+
             col.prop(gpcolor, "gradient_type")
             col.template_color_ramp(gpcolor, "gradient", expand=True)
 
             col.separator()
 
             # col.prop(gpcolor, "use_fill_holdout") # BFA - double entry, Holdout is shown below for all fill styles
-
+            col.prop(gpcolor, "mix_factor", text="Blend", slider=True)
             col.prop(gpcolor, "texture_offset", text="Location")
 
             row = col.row()
