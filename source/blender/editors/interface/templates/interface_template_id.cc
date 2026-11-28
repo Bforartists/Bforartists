@@ -1527,7 +1527,7 @@ static void template_ID(const bContext *C,
     uiTemplateTextureShow(&layout, C, &template_ui.ptr, template_ui.prop);
   }
 
-  /* BFA - open the matching node editor; the helper decides which, or draws nothing. */
+  /* BFA start - node editor window - open the matching node editor; the helper decides which, or draws nothing. */
   const SpaceProperties *sbuts_ctx = CTX_wm_space_properties(C);
   const bool in_properties = (sbuts_ctx != nullptr);
   const bool in_texture_tab = sbuts_ctx && sbuts_ctx->mainb == BCONTEXT_TEXTURE;
@@ -1542,6 +1542,7 @@ static void template_ID(const bContext *C,
                                    in_texture_tab,
                                    (idfrom && !ID_IS_EDITABLE(idfrom)) || !editable);
   }
+  /* BFA end */
   block_align_end(block);
 }
 
