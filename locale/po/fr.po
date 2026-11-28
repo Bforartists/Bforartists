@@ -182045,20 +182045,28 @@ msgstr "Ajoute une nouvelle collection dans la collection active et y déplace l
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Pin to Mode"
-msgstr "Épingler au mode"
+msgid "Pin to All Modes"
+msgstr "Épingler à tous les modes"
 
 # BFA - machine translated, please review
 msgid "Show the torn-off menu or panel only in one mode, or in all modes"
 msgstr "Afficher le menu ou le panneau détaché dans un seul mode ou dans tous les modes"
 
 # BFA - machine translated, please review
-msgid "Shown only in the mode it is pinned to. Click to show it in all modes"
-msgstr "Affiché uniquement dans le mode auquel il est épinglé. Cliquer pour l’afficher dans tous les modes"
+msgid "Shown only in this mode. Click to pin it to all modes"
+msgstr "Affiché uniquement dans ce mode. Cliquer pour l’épingler à tous les modes"
 
 # BFA - machine translated, please review
-msgid "Shown in all modes. Click to show it only in the current mode"
-msgstr "Affiché dans tous les modes. Cliquer pour l’afficher uniquement dans le mode actuel"
+msgid "Pinned to all modes. Click to show it only in the current mode"
+msgstr "Épinglé à tous les modes. Cliquer pour l’afficher uniquement dans le mode actuel"
+
+# BFA - machine translated, please review
+msgid "Collapse the torn-off menu to its header"
+msgstr "Réduire le menu détaché à son en-tête"
+
+# BFA - machine translated, please review
+msgid "Collapse the torn-off panel to its header"
+msgstr "Réduire le panneau détaché à son en-tête"
 
 # BFA - machine translated, please review
 msgid "Auto Clipping"

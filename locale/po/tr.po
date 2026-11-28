@@ -136285,20 +136285,28 @@ msgstr "Etkin koleksiyonun içine yeni bir koleksiyon ekler ve seçili Başlıkl
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Pin to Mode"
-msgstr "Kipe Sabitle"
+msgid "Pin to All Modes"
+msgstr "Tüm Kiplere Sabitle"
 
 # BFA - machine translated, please review
 msgid "Show the torn-off menu or panel only in one mode, or in all modes"
 msgstr "Koparılan menüyü veya paneli yalnızca bir kipte ya da tüm kiplerde gösterir"
 
 # BFA - machine translated, please review
-msgid "Shown only in the mode it is pinned to. Click to show it in all modes"
-msgstr "Yalnızca sabitlendiği kipte gösterilir. Tüm kiplerde göstermek için tıklayın"
+msgid "Shown only in this mode. Click to pin it to all modes"
+msgstr "Yalnızca bu kipte gösterilir. Tüm kiplere sabitlemek için tıklayın"
 
 # BFA - machine translated, please review
-msgid "Shown in all modes. Click to show it only in the current mode"
-msgstr "Tüm kiplerde gösterilir. Yalnızca geçerli kipte göstermek için tıklayın"
+msgid "Pinned to all modes. Click to show it only in the current mode"
+msgstr "Tüm kiplere sabitlendi. Yalnızca geçerli kipte göstermek için tıklayın"
+
+# BFA - machine translated, please review
+msgid "Collapse the torn-off menu to its header"
+msgstr "Koparılan menüyü üstbilgisine daraltır"
+
+# BFA - machine translated, please review
+msgid "Collapse the torn-off panel to its header"
+msgstr "Koparılan paneli üstbilgisine daraltır"
 
 # BFA - machine translated, please review
 msgid "Auto Clipping"

@@ -182793,20 +182793,28 @@ msgstr "Dodaje nową kolekcję wewnątrz aktywnej kolekcji i przenosi do niej wy
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Pin to Mode"
-msgstr "Przypnij do trybu"
+msgid "Pin to All Modes"
+msgstr "Przypnij do wszystkich trybów"
 
 # BFA - machine translated, please review
 msgid "Show the torn-off menu or panel only in one mode, or in all modes"
 msgstr "Pokazuje oderwane menu lub panel tylko w jednym trybie albo we wszystkich trybach"
 
 # BFA - machine translated, please review
-msgid "Shown only in the mode it is pinned to. Click to show it in all modes"
-msgstr "Widoczne tylko w trybie, do którego jest przypięte. Kliknij, aby pokazywać we wszystkich trybach"
+msgid "Shown only in this mode. Click to pin it to all modes"
+msgstr "Widoczne tylko w tym trybie. Kliknij, aby przypiąć do wszystkich trybów"
 
 # BFA - machine translated, please review
-msgid "Shown in all modes. Click to show it only in the current mode"
-msgstr "Widoczne we wszystkich trybach. Kliknij, aby pokazywać tylko w bieżącym trybie"
+msgid "Pinned to all modes. Click to show it only in the current mode"
+msgstr "Przypięte do wszystkich trybów. Kliknij, aby pokazywać tylko w bieżącym trybie"
+
+# BFA - machine translated, please review
+msgid "Collapse the torn-off menu to its header"
+msgstr "Zwija oderwane menu do jego nagłówka"
+
+# BFA - machine translated, please review
+msgid "Collapse the torn-off panel to its header"
+msgstr "Zwija oderwany panel do jego nagłówka"
 
 # BFA - machine translated, please review
 msgid "Auto Clipping"

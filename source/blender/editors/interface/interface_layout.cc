@@ -6501,31 +6501,23 @@ static void block_tear_off_header_tag(Block *block)
   }
 }
 
-/* BFA - Tear-Off Menu/Panel: a narrow shelf has too little room for the grip, the title and the
- * header icons. Give up the grip first, then a clipped title. Below 2.5 units a clipped title says
- * nothing, and the collapsed pin still shows the name. */
-static void tear_off_shelf_title_get(const Block *block,
-                                     const char *label,
-                                     const int reserved,
-                                     int *r_icon,
-                                     const char **r_title)
+/* BFA - Tear-Off Menu/Panel: a narrow shelf has too little room for the title and the header
+ * icons. The title is clipped first. Below 2.5 units a clipped title says nothing, and only the
+ * icons fit in a one column shelf: the margin around them still drags it. */
+static const char *tear_off_shelf_title_get(const Block *block,
+                                            const char *label,
+                                            const int reserved)
 {
-  *r_icon = ICON_GRIP;
-  *r_title = label;
   if (!block_is_tear_off_shelf(block)) {
-    return;
+    return label;
   }
   const bContext *C = static_cast<const bContext *>(block->evil_C);
   const int room = tear_off_layout_width(CTX_wm_window(C), block->handle) - reserved;
   const int text_w = fontstyle_string_width(UI_FSTYLE_WIDGET, label);
-  /* The padding factors of #text_pad_none, with and without the icon. */
-  if (text_w + int(ceilf(UI_UNIT_X * 1.75f)) > room) {
-    const bool show_text = text_w + int(ceilf(UI_UNIT_X * 0.25f)) <= room ||
-                           room >= int(2.5f * UI_UNIT_X);
-    /* Only the two icons fit in a one column shelf. The margin around them still drags it. */
-    *r_icon = (show_text || room < UI_UNIT_X) ? ICON_NONE : ICON_GRIP;
-    *r_title = show_text ? label : "";
-  }
+  /* The padding factor of #text_pad_none. */
+  const bool show_text = text_w + int(ceilf(UI_UNIT_X * 0.25f)) <= room ||
+                         room >= int(2.5f * UI_UNIT_X);
+  return show_text ? label : "";
 }
 
 /* BFA - Tear-Off Menu/Panel: the icon of the mode a tear-off is pinned to, the same one the mode
@@ -6578,12 +6570,18 @@ static bool tear_off_header_has_mode_button(const Block *block)
   return true;
 }
 
+/* BFA - Tear-Off Menu/Panel: the arrow that collapses a tear-off, left of its title, where every
+ * panel has it, #7136. A pin icon at the right did this before, which read as a state the tear-off
+ * is always in. */
+static void tear_off_header_collapse_draw(Layout *row, const char *collapse_op)
+{
+  row->op(collapse_op, "", TEAR_OFF_COLLAPSE_ICON);
+}
+
 /* BFA - Tear-Off Menu/Panel: the icons at the right of a tear-off header. The mode button shows
- * the mode the tear-off is pinned to, or that it shows in all modes, and a click switches between
- * the two, #7114. */
-static void tear_off_header_icons_draw(Layout *row,
-                                       const char *collapse_op,
-                                       const char *close_op)
+ * the mode the tear-off shows in, or a pin when it is pinned to show in all modes, and a click
+ * switches between the two, #7114 and #7136. */
+static void tear_off_header_icons_draw(Layout *row, const char *close_op)
 {
   /* Nested non-expanding row keeps the icons compact together. */
   Layout *icons = &row->row(true);
@@ -6591,18 +6589,17 @@ static void tear_off_header_icons_draw(Layout *row,
   if (tear_off_header_has_mode_button(row->block())) {
     const int mode = row->block()->handle->tear_off_mode;
     PointerRNA opptr = icons->op(
-        "WM_OT_tear_off_mode_toggle", "", (mode >= 0) ? tear_off_mode_icon(mode) : ICON_HAND);
+        "WM_OT_tear_off_mode_toggle", "", (mode >= 0) ? tear_off_mode_icon(mode) : ICON_PINNED);
     if (opptr.data) {
       /* For the tooltip, which has no tear-off in its context. */
-      RNA_boolean_set(&opptr, "is_pinned", mode >= 0);
+      RNA_boolean_set(&opptr, "is_single_mode", mode >= 0);
     }
   }
-  icons->op(collapse_op, "", ICON_UNPINNED);
   icons->op(close_op, "", ICON_PANEL_CLOSE);
 }
 
-/* BFA - Tear-Off Menu/Panel: draw the tear-off header row (menu/panel label on the left,
- * mode + pin + close icons on the right) followed by a separator line. The icons are right-aligned
+/* BFA - Tear-Off Menu/Panel: draw the tear-off header row (collapse arrow and menu/panel label on
+ * the left, mode + close icons on the right) followed by a separator line. The icons are right-aligned
  * to the block content width after layout by #block_tear_off_align_header(); a spacer is not
  * used because #update_flexible_spacing targets the region width, which is meaningless for
  * popup blocks (and would shift the whole block). */
@@ -6621,15 +6618,16 @@ void tear_off_header_draw(Layout *layout,
     row->alignment_set(LayoutAlign::Left);
   }
   /* The reserved room is the header icons. */
-  int title_icon;
-  const char *title;
-  tear_off_shelf_title_get(layout->block(),
-                           CTX_IFACE_(translation_context, label),
-                           (tear_off_header_has_mode_button(layout->block()) ? 3 : 2) * UI_UNIT_X,
-                           &title_icon,
-                           &title);
-  row->label(title, title_icon);
-  tear_off_header_icons_draw(row, collapse_op, close_op);
+  const char *title = tear_off_shelf_title_get(
+      layout->block(),
+      CTX_IFACE_(translation_context, label),
+      (tear_off_header_has_mode_button(layout->block()) ? 3 : 2) * UI_UNIT_X);
+  tear_off_header_collapse_draw(row, collapse_op);
+  /* An empty label would still take up room from the icons. */
+  if (title[0] != '\0') {
+    row->label(title, ICON_NONE);
+  }
+  tear_off_header_icons_draw(row, close_op);
   layout->emboss_set(prev_emboss);
   /* BFA - Tear-Off Menu/Panel: with the panel colors, the header's own color is what ends it. */
   if (!block_has_tear_off_panel_colors(layout->block())) {
@@ -6761,7 +6759,7 @@ static void tear_off_panel_header_draw(bContext *C, PanelType *pt, Panel *panel,
   if (pt->draw_header && has_header) {
     Layout *left = &row->row(true);
     left->fixed_size_set(true);
-    left->label("", ICON_GRIP);
+    tear_off_header_collapse_draw(left, "WM_OT_panel_tear_off_collapse");
     /* Region headers are embossed. Pulldown would make a checkbox look like a menu item. */
     left->emboss_set(EmbossType::Emboss);
     panel->layout = left;
@@ -6773,15 +6771,14 @@ static void tear_off_panel_header_draw(bContext *C, PanelType *pt, Panel *panel,
   }
   else {
     /* The reserved room is the header icons and the preset. */
-    int title_icon;
-    const char *title;
     const int reserved = ((tear_off_header_has_mode_button(layout->block()) ? 3 : 2) +
                           ((pt->draw_header_preset && has_header) ? 1 : 0)) *
                          UI_UNIT_X;
-    tear_off_shelf_title_get(layout->block(), label, reserved, &title_icon, &title);
+    const char *title = tear_off_shelf_title_get(layout->block(), label, reserved);
+    tear_off_header_collapse_draw(row, "WM_OT_panel_tear_off_collapse");
     /* An empty label would still take up room from the icons. */
-    if (title[0] != '\0' || title_icon != ICON_NONE) {
-      row->label(title, title_icon);
+    if (title[0] != '\0') {
+      row->label(title, ICON_NONE);
     }
   }
   if (pt->draw_header_preset && has_header) {
@@ -6792,7 +6789,7 @@ static void tear_off_panel_header_draw(bContext *C, PanelType *pt, Panel *panel,
     pt->draw_header_preset(C, panel);
     panel->layout = nullptr;
   }
-  tear_off_header_icons_draw(row, "WM_OT_panel_tear_off_collapse", "WM_OT_panel_tear_off_close");
+  tear_off_header_icons_draw(row, "WM_OT_panel_tear_off_close");
   layout->emboss_set(prev_emboss);
   /* With the panel colors, the header's own color is what ends it. */
   if (!block_has_tear_off_panel_colors(layout->block())) {
