@@ -82,7 +82,8 @@ elseif(APPLE)
   # The app extension needs to be ad-hoc signed with custom entitlements to be able to generate
   # thumbnails. Skip the linker's ad-hoc signature so codesign can apply the entitlements without
   # printing a "replacing existing signature" message.
-  target_link_options(blender-thumbnailer PRIVATE "LINKER:-no_adhoc_codesign")
+  # BFA - the target is named bforartists-thumbnailer here.
+  target_link_options(bforartists-thumbnailer PRIVATE "LINKER:-no_adhoc_codesign")
   add_custom_command(
     TARGET bforartists-thumbnailer POST_BUILD
     COMMAND codesign --deep --force --sign -
