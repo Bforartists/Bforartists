@@ -6572,10 +6572,14 @@ static bool tear_off_header_has_mode_button(const Block *block)
 
 /* BFA - Tear-Off Menu/Panel: the arrow that collapses a tear-off, left of its title, where every
  * panel has it, #7136. A pin icon at the right did this before, which read as a state the tear-off
- * is always in. */
+ * is always in. It is drawn as the bare icon, without a button back on hover or press, since the
+ * arrow of a panel is never a button either. */
 static void tear_off_header_collapse_draw(Layout *row, const char *collapse_op)
 {
+  const EmbossType prev_emboss = row->emboss_or_undefined();
+  row->emboss_set(EmbossType::None);
   row->op(collapse_op, "", TEAR_OFF_COLLAPSE_ICON);
+  row->emboss_set(prev_emboss);
 }
 
 /* BFA - Tear-Off Menu/Panel: the icons at the right of a tear-off header. The mode button shows
