@@ -1241,6 +1241,7 @@ static void template_id_menu_draw(const bContext *C, Menu *menu)
 
     if (allow_button) {
       if (const char *opname = bfa_template_id_node_editor_op(layout, ptr, idptr, in_texture_tab)) {
+        layout.separator();
         Button *node_but = uiDefIconTextButO(block, ButtonType::But, opname,
                                              wm::OpCallContext::InvokeDefault, ICON_NODETREE,
                                              IFACE_("Open Node Editor"), 0, 0, UI_UNIT_X, UI_UNIT_Y,
