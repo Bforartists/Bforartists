@@ -150,7 +150,7 @@ text-align:center;transition:all .2s;box-shadow:0 2px 3px #00000040}
 background:var(--raised);cursor:pointer;opacity:0;transition:opacity .15s,background .15s}
 .icon .dl img{width:18px;height:18px;display:block;margin:0}.dl:hover{background:var(--hover)}
 .icon:hover .dl,.dl:focus-visible{opacity:1}
-@media (hover:none){.dl{opacity:.85}}
+@media (hover:none){.dl{opacity:0;pointer-events:none}.icon.active .dl{opacity:1;pointer-events:auto}.icon.active{border-color:#5cb4f066}}
 .icon.saved{border-color:#7bd88f}.icon.saved span{color:#7bd88f}
 .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
 .icon img{width:32px;height:32px;display:block}
@@ -186,7 +186,8 @@ function copy(text,el,label){const s=el.querySelector('span'),o=s.textContent;co
 setTimeout(()=>{el.classList.remove('copied');s.textContent=o},1200)};
 navigator.clipboard?navigator.clipboard.writeText(text).then(done,()=>prompt('Copy:',text)):prompt('Copy:',text)}
 grid.addEventListener('click',e=>{const b=e.target.closest('.icon');if(!b)return;const n=b.dataset.n;
-if(e.target.closest('.dl')){save(n,b)}else copy(BASE+'/'+n+'.svg',b,'Link copied')});
+if(e.target.closest('.dl')){save(n,b)}else{items.forEach(x=>x!==b&&x.classList.remove('active'));b.classList.add('active');copy(BASE+'/'+n+'.svg',b,'Link copied')}});
+document.addEventListener('click',e=>{if(!e.target.closest('.icon'))items.forEach(x=>x.classList.remove('active'))});
 function save(n,el){fetch(BASE+'/'+n+'.svg').then(r=>r.blob()).then(blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);
 a.download=n+'.svg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
 const s=el.querySelector('span'),o=s.textContent;el.classList.add('saved');s.textContent='Downloaded';setTimeout(()=>{el.classList.remove('saved');s.textContent=o},1200)},
