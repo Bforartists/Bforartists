@@ -802,6 +802,13 @@ static wmOperatorStatus node_select_invoke(bContext *C, wmOperator *op, const wm
 
   const wmOperatorStatus retval = node_select_exec(C, op);
 
+  /* BFA - our keymap opens context menus on a click, where Blender's opens them on a press. The
+   * right click that selects the node first (`select_passthrough`) has to be a click too, and
+   * must still reach the menu entry after it in the keymap, #7131. */
+  if (event->val == KM_CLICK && RNA_boolean_get(op->ptr, "select_passthrough")) {
+    return retval;
+  }
+
   return WM_operator_flag_only_pass_through_on_press(retval, event);
 }
 
