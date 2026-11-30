@@ -2317,6 +2317,9 @@ class SEQUENCER_PT_source(SequencerButtonsPanel, Panel):
                     split.label(text="Pack")
                     split.operator("sound.pack", icon="UGLYPACKAGE", text="")
 
+                # BFA - Blender added Track Index to STRIP_PT_source (properties_strip.py) in 5.3.
+                # This sidebar copy of the panel has to show it too, #7132.
+                layout.prop(sound, "track_index")
                 layout.use_property_split = False
                 layout.prop(sound, "use_memory_cache")
 
