@@ -854,7 +854,7 @@ bool tear_off_raise_fade_tick(const bContext *C, PopupBlockHandle *handle, const
 }
 
 /* BFA - Tear-Off Menu/Panel: draw the collapsed pin widget for a hidden pinned tear-off. The
- * header's own buttons, so they look the same as when open, apart from the pin icon. Controls of
+ * header's own buttons, so they look the same as when open, apart from the arrow. Controls of
  * the panel's header aren't drawn, because a collapsed pin can't use them, but the text of a
  * header checkbox can be the panel's title. */
 static void tear_off_pin_widget_draw(const bContext *C, ARegion *region, Block *block)
@@ -883,7 +883,7 @@ static void tear_off_pin_widget_draw(const bContext *C, ARegion *region, Block *
   widgetbase_draw_cache_begin();
   for (Button &but : block->buttons()) {
     const bool is_close = but.icon == ICON_PANEL_CLOSE;
-    const bool is_pin = but.icon == ICON_UNPINNED;
+    const bool is_pin = but.icon == TEAR_OFF_COLLAPSE_ICON;
     /* Only shown, #7114: a collapsed pin takes clicks on its pin and close icons alone. */
     const bool is_mode = but_is_tear_off_mode_toggle(but);
     const bool is_checkbox_title = ELEM(but.type, ButtonType::Checkbox, ButtonType::CheckboxN) &&
@@ -911,7 +911,7 @@ static void tear_off_pin_widget_draw(const bContext *C, ARegion *region, Block *
       but.flag |= UI_HOVER;
     }
     if (is_pin) {
-      but.icon = ICON_PINNED;
+      but.icon = TEAR_OFF_EXPAND_ICON;
     }
     draw_button(C, region, &style, &but, &but_px);
     but.icon = icon;
@@ -1422,7 +1422,7 @@ static void tear_off_panel_header_align(Block *block, const float bounds)
   }
 }
 
-/* BFA - Tear-Off Menu/Panel: the pin and close icons are square, which shows when a highlight lights
+/* BFA - Tear-Off Menu/Panel: the header icons are square, which shows when a highlight lights
  * up. They're in an aligned row, and #widget_roundbox_set stitches a button to its left neighbor by
  * making it a pixel wider, which also takes the glyph off center. These have no shared edge to
  * hide, so no alignment. Whole pixels too, because layout leaves them on fractions, and rounding
@@ -1431,7 +1431,7 @@ static void tear_off_header_icons_snap(Block *block)
 {
   for (Button &bt : block->buttons()) {
     if (bt.tear_off_header &&
-        (ELEM(bt.icon, ICON_UNPINNED, ICON_PANEL_CLOSE) || but_is_tear_off_mode_toggle(bt)))
+        (ELEM(bt.icon, TEAR_OFF_COLLAPSE_ICON, ICON_PANEL_CLOSE) || but_is_tear_off_mode_toggle(bt)))
     {
       /* Centered too, as in a menu they'd line up with the icons of its rows, off center here. */
       bt.drawflag &= ~(BUT_ALIGN_ALL | BUT_ICON_LEFT);

@@ -1543,6 +1543,11 @@ void tear_off_pin_widget_rect(const PopupBlockHandle *handle, rctf *r_rect);
  * widget, in the same coordinates. False if the header has no such button.
  */
 bool tear_off_pin_icon_rect(const PopupBlockHandle *handle, int icon, rctf *r_rect);
+/* BFA - Tear-Off Menu/Panel: the icon of the header button that collapses a tear-off, the arrow of
+ * an open panel, #7136. A collapsed one draws #TEAR_OFF_EXPAND_ICON in its place. The button is
+ * found by this icon. */
+constexpr int TEAR_OFF_COLLAPSE_ICON = ICON_DISCLOSURE_TRI_DOWN;
+constexpr int TEAR_OFF_EXPAND_ICON = ICON_DISCLOSURE_TRI_RIGHT;
 
 /**
  * BFA - Tear-Off Menu/Panel: starts this pin's fade if it isn't where it should be. Stops by itself,

@@ -182793,20 +182793,28 @@ msgstr "Agrega una nueva colección dentro de la colección activa y mueve a ell
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Pin to Mode"
-msgstr "Fijar al modo"
+msgid "Pin to All Modes"
+msgstr "Fijar a todos los modos"
 
 # BFA - machine translated, please review
 msgid "Show the torn-off menu or panel only in one mode, or in all modes"
 msgstr "Muestra el menú o panel desprendido solo en un modo o en todos los modos"
 
 # BFA - machine translated, please review
-msgid "Shown only in the mode it is pinned to. Click to show it in all modes"
-msgstr "Se muestra solo en el modo al que está fijado. Clic para mostrarlo en todos los modos"
+msgid "Shown only in this mode. Click to pin it to all modes"
+msgstr "Se muestra solo en este modo. Clic para fijarlo a todos los modos"
 
 # BFA - machine translated, please review
-msgid "Shown in all modes. Click to show it only in the current mode"
-msgstr "Se muestra en todos los modos. Clic para mostrarlo solo en el modo actual"
+msgid "Pinned to all modes. Click to show it only in the current mode"
+msgstr "Fijado a todos los modos. Clic para mostrarlo solo en el modo actual"
+
+# BFA - machine translated, please review
+msgid "Collapse the torn-off menu to its header"
+msgstr "Contrae el menú desprendido a su encabezado"
+
+# BFA - machine translated, please review
+msgid "Collapse the torn-off panel to its header"
+msgstr "Contrae el panel desprendido a su encabezado"
 
 # BFA - machine translated, please review
 msgid "Auto Clipping"

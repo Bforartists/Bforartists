@@ -2802,14 +2802,14 @@ static void WM_OT_menu_tear_off_collapse(wmOperatorType *ot)
 {
   ot->name = "Collapse Menu";
   ot->idname = "WM_OT_menu_tear_off_collapse";
-  ot->description = "Collapse the torn-off menu to a pin";
+  ot->description = "Collapse the torn-off menu to its header";
 
   ot->exec = wm_tear_off_collapse_exec;
   ot->poll = wm_tear_off_poll;
 }
 
-/* BFA - Tear-Off Menu/Panel: pin the tear-off to the current mode, or show it in all modes,
- * #7114. */
+/* BFA - Tear-Off Menu/Panel: show the tear-off only in the current mode, or pin it to all modes,
+ * #7114 and #7136. */
 static wmOperatorStatus wm_tear_off_mode_toggle_exec(bContext *C, wmOperator * /*op*/)
 {
   ui::PopupBlockHandle *menu = tear_off_handle_from_context(C);
@@ -2827,16 +2827,16 @@ static std::string wm_tear_off_mode_toggle_get_description(bContext * /*C*/,
                                                            wmOperatorType * /*ot*/,
                                                            PointerRNA *ptr)
 {
-  if (RNA_boolean_get(ptr, "is_pinned")) {
-    return TIP_("Shown only in the mode it is pinned to. Click to show it in all modes");
+  if (RNA_boolean_get(ptr, "is_single_mode")) {
+    return TIP_("Shown only in this mode. Click to pin it to all modes");
   }
-  return TIP_("Shown in all modes. Click to show it only in the current mode");
+  return TIP_("Pinned to all modes. Click to show it only in the current mode");
 }
 
 /* BFA - Tear-Off Menu/Panel */
 static void WM_OT_tear_off_mode_toggle(wmOperatorType *ot)
 {
-  ot->name = "Pin to Mode";
+  ot->name = "Pin to All Modes";
   ot->idname = "WM_OT_tear_off_mode_toggle";
   ot->description = "Show the torn-off menu or panel only in one mode, or in all modes";
 
@@ -2845,7 +2845,7 @@ static void WM_OT_tear_off_mode_toggle(wmOperatorType *ot)
   ot->get_description = wm_tear_off_mode_toggle_get_description;
 
   /* What the button shows, set when it's drawn. */
-  PropertyRNA *prop = RNA_def_boolean(ot->srna, "is_pinned", false, "Pinned", "");
+  PropertyRNA *prop = RNA_def_boolean(ot->srna, "is_single_mode", false, "Single Mode", "");
   RNA_def_property_flag(prop, PROP_HIDDEN | PROP_SKIP_SAVE);
 }
 
@@ -2987,7 +2987,7 @@ static void WM_OT_panel_tear_off_collapse(wmOperatorType *ot)
 {
   ot->name = "Collapse Panel";
   ot->idname = "WM_OT_panel_tear_off_collapse";
-  ot->description = "Collapse the torn-off panel to a pin";
+  ot->description = "Collapse the torn-off panel to its header";
 
   ot->exec = wm_tear_off_collapse_exec;
   ot->poll = wm_tear_off_poll;

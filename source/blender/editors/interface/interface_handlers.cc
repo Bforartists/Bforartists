@@ -13772,7 +13772,7 @@ static void tear_off_pin_hover_sync(bContext *C, const wmEvent *event)
       rctf icon_rect;
       const bool over_x = tear_off_pin_icon_rect(pin, ICON_PANEL_CLOSE, &icon_rect) &&
                           BLI_rctf_isect_x(&icon_rect, event->xy[0]);
-      const bool over_pin = tear_off_pin_icon_rect(pin, ICON_UNPINNED, &icon_rect) &&
+      const bool over_pin = tear_off_pin_icon_rect(pin, TEAR_OFF_COLLAPSE_ICON, &icon_rect) &&
                             BLI_rctf_isect_x(&icon_rect, event->xy[0]);
       if (!over_x && !over_pin) {
         over_label = pin;
@@ -14446,7 +14446,7 @@ static int popup_handler(bContext *C, const wmEvent *event, void *userdata)
                           tear_off_pin_icon_rect(handle, ICON_PANEL_CLOSE, &icon_rect) &&
                           BLI_rctf_isect_x(&icon_rect, mx);
       const bool over_pin = inside && !over_x &&
-                            tear_off_pin_icon_rect(handle, ICON_UNPINNED, &icon_rect) &&
+                            tear_off_pin_icon_rect(handle, TEAR_OFF_COLLAPSE_ICON, &icon_rect) &&
                             BLI_rctf_isect_x(&icon_rect, mx);
 
       /* The highlight only shows where the cursor can use it. A press still goes by the position,
@@ -14512,7 +14512,7 @@ static int popup_handler(bContext *C, const wmEvent *event, void *userdata)
         return WM_UI_HANDLER_BREAK;
       }
 
-      /* BFA - Tear-Off Menu/Panel: press on the X closes, press on the pin expands the
+      /* BFA - Tear-Off Menu/Panel: press on the X closes, press on the arrow expands the
        * panel again, press elsewhere starts a drag. */
       if (inside && event->type == LEFTMOUSE && event->val == KM_PRESS) {
         if (over_x) {
@@ -14526,7 +14526,7 @@ static int popup_handler(bContext *C, const wmEvent *event, void *userdata)
           return WM_UI_HANDLER_BREAK;
         }
         else if (over_pin) {
-          /* Pin icon toggles back to the full panel. */
+          /* The arrow toggles back to the full panel. */
           tear_off_set_collapsed(handle, false, CTX_wm_window(C));
           WM_cursor_set(CTX_wm_window(C), WM_CURSOR_DEFAULT);
         }

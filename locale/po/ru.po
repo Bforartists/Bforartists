@@ -182895,20 +182895,28 @@ msgstr "Добавить новую коллекцию внутри активн
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Pin to Mode"
-msgstr "Закрепить за режимом"
+msgid "Pin to All Modes"
+msgstr "Закрепить за всеми режимами"
 
 # BFA - machine translated, please review
 msgid "Show the torn-off menu or panel only in one mode, or in all modes"
 msgstr "Показывать оторванное меню или панель только в одном режиме или во всех режимах"
 
 # BFA - machine translated, please review
-msgid "Shown only in the mode it is pinned to. Click to show it in all modes"
-msgstr "Показывается только в режиме, за которым закреплено. Щёлкните, чтобы показывать во всех режимах"
+msgid "Shown only in this mode. Click to pin it to all modes"
+msgstr "Показывается только в этом режиме. Щёлкните, чтобы закрепить за всеми режимами"
 
 # BFA - machine translated, please review
-msgid "Shown in all modes. Click to show it only in the current mode"
-msgstr "Показывается во всех режимах. Щёлкните, чтобы показывать только в текущем режиме"
+msgid "Pinned to all modes. Click to show it only in the current mode"
+msgstr "Закреплено за всеми режимами. Щёлкните, чтобы показывать только в текущем режиме"
+
+# BFA - machine translated, please review
+msgid "Collapse the torn-off menu to its header"
+msgstr "Свернуть оторванное меню до его заголовка"
+
+# BFA - machine translated, please review
+msgid "Collapse the torn-off panel to its header"
+msgstr "Свернуть оторванную панель до её заголовка"
 
 # BFA - machine translated, please review
 msgid "Auto Clipping"
