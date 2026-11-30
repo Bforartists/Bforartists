@@ -29,12 +29,14 @@ import datetime
 import html
 import json
 import re
+import zipfile
 import sys
 from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ICONS_SRC = REPO_ROOT / "release" / "datafiles" / "icons_svg"
 BASE_URL = "https://assets.bforartists.co/icons"
+ZIP_NAME = "bforartists-icons.zip"  # every icon in one download, next to index.json
 
 # ---------------------------------------------------------------------------
 # SVG clean-up
@@ -141,6 +143,16 @@ border:1px solid var(--hair);background:var(--card);color:var(--text-2);cursor:p
 text-align:center;transition:all .2s;box-shadow:0 2px 3px #00000040}
 .icon:hover{background:var(--raised);transform:translateY(-2px);border-color:#5cb4f066;box-shadow:0 2px 3px #0006,4px 10px 14px -6px #0009}
 .icon[hidden]{display:none}
+.icon{position:relative}
+.pick{all:unset;box-sizing:border-box;display:flex;flex-direction:column;align-items:center;gap:10px;width:100%;cursor:pointer}
+.pick:focus-visible{outline:2px solid var(--selected);outline-offset:6px;border-radius:4px}
+.dl{position:absolute;top:6px;right:6px;width:28px;height:28px;padding:4px;border-radius:var(--bevel-tight);border:1px solid var(--hair);
+background:var(--raised);cursor:pointer;opacity:0;transition:opacity .15s,background .15s}
+.icon .dl img{width:18px;height:18px;display:block;margin:0}.dl:hover{background:var(--hover)}
+.icon:hover .dl,.dl:focus-visible{opacity:1}
+@media (hover:none){.dl{opacity:.85}}
+.icon.saved{border-color:#7bd88f}.icon.saved span{color:#7bd88f}
+.hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin:0 0 28px}
 .icon img{width:32px;height:32px;display:block}
 .icon span{display:block;overflow-wrap:anywhere}
 .icon.copied{border-color:var(--orange)}.icon.copied span{color:var(--orange)}
@@ -164,7 +176,12 @@ document.addEventListener('keydown',e=>{if(e.key==='/'&&document.activeElement!=
 function copy(text,el,label){const s=el.querySelector('span'),o=s.textContent;const done=()=>{el.classList.add('copied');s.textContent=label;
 setTimeout(()=>{el.classList.remove('copied');s.textContent=o},1200)};
 navigator.clipboard?navigator.clipboard.writeText(text).then(done,()=>prompt('Copy:',text)):prompt('Copy:',text)}
-grid.addEventListener('click',e=>{const b=e.target.closest('.icon');if(b)copy(BASE+'/'+b.dataset.n+'.svg',b,'Link copied')});
+grid.addEventListener('click',e=>{const b=e.target.closest('.icon');if(!b)return;const n=b.dataset.n;
+if(e.target.closest('.dl')){save(n,b)}else copy(BASE+'/'+n+'.svg',b,'Link copied')});
+function save(n,el){fetch(BASE+'/'+n+'.svg').then(r=>r.blob()).then(blob=>{const a=document.createElement('a');a.href=URL.createObjectURL(blob);
+a.download=n+'.svg';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),4000);
+const s=el.querySelector('span'),o=s.textContent;el.classList.add('saved');s.textContent='Downloaded';setTimeout(()=>{el.classList.remove('saved');s.textContent=o},1200)},
+()=>window.open(BASE+'/'+n+'.svg','_blank'))}
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',()=>copy(document.getElementById(b.dataset.copy).textContent,b,'Copied')));
 document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>{
 b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));
@@ -172,7 +189,7 @@ grid.classList.toggle(b.parentNode.dataset.k,b.dataset.v==='1')}));
 """
 
 
-def gallery(names):
+def gallery(names, zip_bytes=0):
     base = BASE_URL
     e = html.escape
 
@@ -183,8 +200,10 @@ def gallery(names):
         return f'<a class="nav-link{" on" if on else ""}" href="{href}">{ic(icon_name)}<span>{label}</span></a>'
 
     items = "\n".join(
-        f'<button class="icon" data-n="{e(n)}" title="{e(n)}.svg">'
+        f'<div class="icon" data-n="{e(n)}"><button class="pick" title="Copy the link to {e(n)}.svg">'
         f'<img src="{base}/{e(n)}.svg" alt="" loading="lazy" width="32" height="32"><span>{e(n)}</span></button>'
+        f'<button class="dl" title="Download {e(n)}.svg" aria-label="Download {e(n)}.svg">'
+        f'<img src="{base}/import.svg" alt="" width="18" height="18"></button></div>'
         for n in names)
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
     snippet_img = e(f'<img src="{base}/particles.svg" alt="" width="20" height="20">')
@@ -211,7 +230,9 @@ def gallery(names):
 <p class="eyebrow">Shared library</p><h1>Bforartists Icons</h1>
 <p class="lead">Every interface icon of Bforartists, straight from the code. Link them from any website: names never change, so links never break.</p>
 <div class="stats"><span class="chip">{len(names):,} icons</span><span class="chip">SVG</span><span class="chip">Free to link (CORS open)</span><span class="chip">Updated {stamp}</span></div>
-<div class="banner">{ic("info")}<div>Click an icon to copy its link. Press <b>/</b> to search. A search can be shared: the address keeps it.</div></div>
+<div class="hero-actions"><a class="btn primary" href="{base}/{ZIP_NAME}" download>{ic("import")}<span>Download all icons</span></a>
+<a class="btn" href="{base}/index.json">{ic("script")}<span>index.json</span></a><span class="chip">ZIP · {zip_bytes / 1e6:.1f} MB · SVG</span></div>
+<div class="banner">{ic("info")}<div>Click an icon to copy its link, or use its download button to save the SVG. Press <b>/</b> to search. A search can be shared: the address keeps it.</div></div>
 
 <h2>How to use</h2>
 <div class="cards">
@@ -265,9 +286,14 @@ def build(src, out):
         "generated": datetime.datetime.now(datetime.timezone.utc).isoformat(timespec="seconds"),
         "source": "https://github.com/Bforartists/Bforartists/tree/master/release/datafiles/icons_svg",
         "count": len(entries),
+        "zip": f"{BASE_URL}/{ZIP_NAME}",
         "icons": entries,
     }, indent=1) + "\n", encoding="utf-8")
-    (dest / "index.html").write_text(gallery([e["name"] for e in entries]), encoding="utf-8")
+    zip_path = dest / ZIP_NAME
+    with zipfile.ZipFile(zip_path, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+        for entry in entries:
+            z.write(dest / f"{entry['name']}.svg", f"bforartists-icons/{entry['name']}.svg")
+    (dest / "index.html").write_text(gallery([e["name"] for e in entries], zip_path.stat().st_size), encoding="utf-8")
 
     print(f"  ✓ {len(entries)} icons → {dest}")
     print(f"  ✓ size {before / 1e6:.1f} MB → {after / 1e6:.1f} MB")
