@@ -157,10 +157,19 @@ background:var(--raised);cursor:pointer;opacity:0;transition:opacity .15s,backgr
 .icon span{display:block;overflow-wrap:anywhere}
 .icon.copied{border-color:var(--orange)}.icon.copied span{color:var(--orange)}
 .grid.light .icon{background:#d8d8d8;color:#333}.grid.light .icon:hover{background:#e6e6e6}
-.grid.big{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.grid.big .icon img{width:64px;height:64px}
+.grid.big{grid-template-columns:repeat(auto-fill,minmax(150px,1fr))}.grid.big .pick img{width:64px;height:64px}
 .empty{display:none;color:var(--muted);padding:32px;text-align:center;background:var(--panel);border-radius:var(--bevel)}
 footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--hair);color:var(--muted);font-size:13px}
-@media (max-width:700px){h1{font-size:36px}.nav-link span{display:none}.nav-link{padding:.45em}.tools{position:static}}
+@media (max-width:700px){h1{font-size:36px}h2{font-size:24px;margin-top:40px}main{padding:32px 16px 56px}
+.nav>div{flex-wrap:nowrap;gap:2px;padding:8px 12px}.logo img{height:30px}
+.nav-link span{display:none}.nav-link{padding:.45em}.nav .btn.primary{padding:.4em;min-height:0}.nav .btn.primary span{display:none}
+.lead{font-size:16px}.hero-actions .btn{flex:1;justify-content:center}
+.tools{position:static;gap:8px}.search{flex:1 1 100%;min-width:0}.seg button{padding:8px 10px}#count{margin-left:auto}
+pre{font-size:11.5px}
+.grid{grid-template-columns:repeat(auto-fill,minmax(96px,1fr));gap:8px}.icon{padding:14px 6px 8px;font-size:11px}
+.grid.big{grid-template-columns:repeat(auto-fill,minmax(132px,1fr))}.grid.big .pick img{width:56px;height:56px}
+.dl{top:4px;right:4px;width:26px;height:26px;padding:3px}}
+@media (max-width:360px){.logo img{height:26px}.nav-link{padding:.35em}}
 """
 
 JS = """
