@@ -30,6 +30,8 @@
 
 #include "DNA_collection_types.h"
 #include "DNA_scene_types.h"
+#include "DNA_sequence_types.h" // bfa node editor window
+#include "DNA_space_types.h" // bfa node editor window
 #include "DNA_workspace_types.h"
 
 #include "ED_id_management.hh"
@@ -1056,6 +1058,67 @@ static Button *template_id_def_new_but(Block *block,
   return but;
 }
 
+/* BFA - returns the node editor operator for this data-block/owner pair (or nullptr) and sets the
+ * layout context that operator reads. Shared by the inline button and the ID dropdown menu. */
+static const char *bfa_template_id_node_editor_op(Layout &layout,
+                                                  PointerRNA owner_ptr,
+                                                  PointerRNA idptr,
+                                                  const bool in_texture_tab)
+{
+  const ID *id = static_cast<const ID *>(idptr.data);
+  if (!id) {
+    return nullptr;
+  }
+
+  switch (GS(id->name)) {
+    case ID_MA:
+      layout.context_ptr_set("material", &idptr);
+      return "MATERIAL_OT_open_node_editor";
+
+    case ID_WO:
+      layout.context_ptr_set("world", &idptr);
+      return "WORLD_OT_open_node_editor";
+
+    case ID_TE:
+      /* Brush and brush mask only, and only in the Texture tab. */
+      if (!in_texture_tab || !owner_ptr.owner_id || GS(owner_ptr.owner_id->name) != ID_BR) {
+        return nullptr;
+      }
+      layout.context_ptr_set("texture", &idptr);
+      return "TEXTURE_OT_open_node_editor";
+
+    case ID_NT:
+      if (RNA_struct_is_a(owner_ptr.type, RNA_NodesModifier)) {
+        layout.context_ptr_set("modifier", &owner_ptr);
+        return "OBJECT_OT_geometry_nodes_open_editor";
+      }
+      if (RNA_struct_is_a(owner_ptr.type, RNA_SceneCompositorEffect)) {
+        layout.context_ptr_set("effect", &owner_ptr);
+        return "SCENE_OT_effect_compositor_open_editor";
+      }
+      if (RNA_struct_is_a(owner_ptr.type, RNA_StripModifier)) {
+        const StripModifierData *smd = static_cast<const StripModifierData *>(owner_ptr.data);
+        if (!smd || smd->type != eSeqModifierType_Compositor) {
+          return nullptr;
+        }
+        layout.context_ptr_set("modifier", &owner_ptr);
+        return "SEQUENCER_OT_strip_modifier_compositor_open_editor";
+      }
+      if (RNA_struct_is_a(owner_ptr.type, RNA_Strip)) {
+        const Strip *strip = static_cast<const Strip *>(owner_ptr.data);
+        if (!strip || strip->type != STRIP_TYPE_COMPOSITOR || !strip->effectdata) {
+          return nullptr;
+        }
+        layout.context_ptr_set("strip", &owner_ptr);
+        return "SEQUENCER_OT_strip_modifier_compositor_open_editor";
+      }
+      return nullptr;
+
+    default:
+      return nullptr;
+  }
+}
+
 static void template_id_menu_draw(const bContext *C, Menu *menu)
 {
   Layout &layout = *menu->layout;
@@ -1168,6 +1231,25 @@ static void template_id_menu_draw(const bContext *C, Menu *menu)
     }
     else if (id_type->flags & IDTYPE_FLAGS_NEVER_UNUSED) {
       button_disable(but, N_("This ID can't be unlinked"));
+    }
+    
+    /* BFA - open the matching node editor from the ID dropdown. */
+    const std::optional<StringRefNull> scope = CTX_store_string_lookup(
+    CTX_store_get(C), "bfa_node_editor_scope");
+    const bool allow_button = scope.has_value() && !scope->is_empty();
+    const bool in_texture_tab = scope.has_value() && *scope == "TEXTURE_TAB";
+
+    if (allow_button) {
+      if (const char *opname = bfa_template_id_node_editor_op(layout, ptr, idptr, in_texture_tab)) {
+        layout.separator();
+        Button *node_but = uiDefIconTextButO(block, ButtonType::But, opname,
+                                             wm::OpCallContext::InvokeDefault, ICON_NODETREE,
+                                             IFACE_("Open Node Editor"), 0, 0, UI_UNIT_X, UI_UNIT_Y,
+                                             std::nullopt);
+        if ((idfrom && !ID_IS_EDITABLE(idfrom)) || !editable_prop) {
+          button_flag_enable(node_but, BUT_DISABLED);
+        }
+      }
     }
   }
 }
@@ -1572,6 +1654,32 @@ static void template_ID(const bContext *C,
   if (template_ui.idcode == ID_TE) {
     uiTemplateTextureShow(&layout, C, &template_ui.ptr, template_ui.prop);
   }
+
+  /* BFA start - node editor window - open the matching node editor from the ID dropdown. */
+  const SpaceProperties *sbuts_ctx = CTX_wm_space_properties(C);
+  const bool in_properties = (sbuts_ctx != nullptr);
+  const bool in_texture_tab = in_properties && sbuts_ctx->mainb == BCONTEXT_TEXTURE;
+  const bool in_sequencer = CTX_wm_space_seq(C) != nullptr; /* verify name */
+  const bool allow_button = in_properties || (in_sequencer && template_ui.idcode == ID_NT);
+  // set context for inside menu access
+  layout.context_string_set("bfa_node_editor_scope",
+                          in_texture_tab ? "TEXTURE_TAB" : allow_button ? "ALLOWED" : "");
+
+  if (id && !hide_buttons && allow_button && !use_new_datablock_id_selector &&
+    ELEM(template_ui.idcode, ID_MA, ID_WO, ID_TE, ID_NT))
+  {
+    if (const char *opname = bfa_template_id_node_editor_op(
+            layout, template_ui.ptr, idptr, in_texture_tab))
+    {
+      but = uiDefIconButO(block, ButtonType::But, opname, wm::OpCallContext::InvokeDefault,
+                          ICON_NODETREE, 0, 0, UI_UNIT_X, UI_UNIT_Y, std::nullopt);
+      if ((idfrom && !ID_IS_EDITABLE(idfrom)) || !editable) {
+        button_flag_enable(but, BUT_DISABLED);
+      }
+    }
+  }
+  /* BFA end */
+
   if (!hide_buttons && id && use_new_datablock_id_selector) {
     layout.menu("UI_MT_template_id", "", ICON_DOWNARROW_HLT);
     Button *button = block->buttons_ptrs.last().get();
