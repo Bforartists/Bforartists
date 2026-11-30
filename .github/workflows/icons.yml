@@ -1,4 +1,4 @@
-# BFA - Publish the shared icon library to https://assets.bforartists.com/icons/index.html
+# BFA - Publish the shared icon library to https://assets.bforartists.co/icons/index.html
 # (Server 2.0, issue #6935). Bforartists-only workflow, not part of Blender.
 #
 # Runs when icons change on master, or by hand (Actions > Publish icons > Run workflow).
@@ -59,7 +59,7 @@ jobs:
       - name: Install rclone
         run: curl -fsSL https://rclone.org/install.sh | sudo bash
 
-      - name: Upload to assets.bforartists.com/icons
+      - name: Upload to assets.bforartists.co/icons
         run: |
           # Icons + index.json: only changed files are uploaded; browsers may cache for an hour.
           rclone copy build_icons/icons r2:bforartists-assets/icons \
@@ -69,4 +69,4 @@ jobs:
           rclone copyto build_icons/icons/index.html r2:bforartists-assets/icons/index.html \
             --header-upload "Cache-Control: no-cache" -v
           echo "### ✅ Icons published" >> "$GITHUB_STEP_SUMMARY"
-          echo "Gallery: https://assets.bforartists.com/icons/index.html" >> "$GITHUB_STEP_SUMMARY"
+          echo "Gallery: https://assets.bforartists.co/icons/index.html" >> "$GITHUB_STEP_SUMMARY"

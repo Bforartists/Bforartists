@@ -7,7 +7,7 @@
 BFA - Build the shared Bforartists icon library (Server 2.0, issue #6935).
 
 Bforartists-only tool: it publishes the UI icons so the websites
-(www.bforartists.com, trinumedia.com) can link to them directly instead of
+(www.bforartists.co, trinumedia.com) can link to them directly instead of
 hand-uploading copies into each site.
 
     python tools/utils/bforartists_icons_publish.py --out build_icons
@@ -20,7 +20,7 @@ writes:
     build_icons/icons/index.html   searchable gallery with copy-link buttons
 
 The GitHub Action `.github/workflows/icons.yml` runs this on every icon change
-on master and uploads the result to https://assets.bforartists.com/icons/.
+on master and uploads the result to https://assets.bforartists.co/icons/.
 Only the standard library is used, so it runs anywhere Python 3.9+ runs.
 """
 
@@ -34,7 +34,7 @@ from pathlib import Path
 
 REPO_ROOT = Path(__file__).resolve().parents[2]
 ICONS_SRC = REPO_ROOT / "release" / "datafiles" / "icons_svg"
-BASE_URL = "https://assets.bforartists.com/icons"
+BASE_URL = "https://assets.bforartists.co/icons"
 
 # ---------------------------------------------------------------------------
 # SVG clean-up
@@ -73,7 +73,7 @@ def clean_svg(text):
 
 
 # ---------------------------------------------------------------------------
-# Gallery page (same look as downloads.bforartists.com)
+# Gallery page (same look as downloads.bforartists.co)
 # ---------------------------------------------------------------------------
 
 PAGE = """<!doctype html><html lang="en"><head><meta charset="utf-8">
