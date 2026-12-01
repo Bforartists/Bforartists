@@ -460,6 +460,7 @@ class NODES_PT_toolshelf_shader_add_shader(bpy.types.Panel, NodePanel):
                 OperatorEntry("ShaderNodeHoldout", pad=26, poll=is_object),
                 OperatorEntry("ShaderNodeLightAccumulation", pad=7, poll=is_object and is_eevee),  # BFA - new node
                 OperatorEntry("ShaderNodeBsdfMetallic", pad=16, poll=is_object),
+                OperatorEntry("ShaderNodeBsdfOpenPBR", pad=13, poll=is_object),  # BFA - new node, #7129
                 OperatorEntry("ShaderNodeBsdfPrincipled", pad=12, poll=is_object),
                 OperatorEntry("ShaderNodeBsdfHairPrincipled", pad=4, poll=is_object and not is_eevee),
                 OperatorEntry("ShaderNodeBsdfRayPortal", pad=11, poll=is_object and not is_eevee),
