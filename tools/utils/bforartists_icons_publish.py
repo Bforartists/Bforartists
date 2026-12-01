@@ -94,18 +94,19 @@ background:radial-gradient(60rem 30rem at 20% -8rem,rgba(92,180,240,.09),transpa
 a{color:var(--blue)}
 .ic{width:20px;height:20px;flex:none;display:block}
 .nav{position:sticky;top:0;z-index:5;background:var(--glass);border-bottom:1px solid var(--hair);backdrop-filter:blur(8px)}
-.nav>div{max-width:1200px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.nav>div{max-width:1040px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .logo{display:flex;margin-right:auto}.logo img{height:38px;width:auto;display:block}
 .nav-link{display:flex;align-items:center;gap:.45em;padding:.45em .7em;border-radius:var(--bevel-tight);
 color:var(--text-2);font-weight:600;font-size:15px;text-decoration:none;white-space:nowrap;transition:all .2s}
 .nav-link:hover,.nav-link.on{color:var(--text);background:#ffffff0f}
+.nav-link:focus-visible,.btn:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .btn{display:inline-flex;align-items:center;gap:.5em;min-height:2.25em;padding:.45em 1.2em .45em .55em;
 border:2px solid var(--outline);border-radius:var(--bevel-tight);background:var(--raised);color:var(--text);
 font:600 15px/1.2 Inter,sans-serif;text-decoration:none;cursor:pointer;transition:all .2s}
 .btn:hover{background:var(--hover);transform:translateY(-2px);box-shadow:0 2px 3px #0006,4px 10px 14px -6px #0009}
 .btn.primary{background:var(--orange);border-color:var(--orange-edge);color:var(--orange-ink)}.btn.primary:hover{background:#f6ac66}
 .btn.sm{font-size:13px;min-height:2em;padding:.3em .8em .3em .45em}
-main{max-width:1200px;margin:0 auto;padding:56px 16px 72px}
+main{max-width:1040px;margin:0 auto;padding:56px 16px 72px}
 .eyebrow{color:var(--blue);font-size:12px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;margin:0 0 10px}
 h1,h2,h3{font-family:"Titillium Web",Verdana,sans-serif;line-height:1.1}
 h1{font-size:52px;font-weight:700;margin:0 0 14px}h2{font-size:28px;font-weight:600;margin:52px 0 16px}
@@ -162,7 +163,7 @@ background:var(--raised);cursor:pointer;opacity:0;transition:opacity .15s,backgr
 footer{margin-top:64px;padding-top:18px;border-top:1px solid var(--hair);color:var(--muted);font-size:13px}
 @media (max-width:700px){h1{font-size:36px}h2{font-size:24px;margin-top:40px}main{padding:32px 16px 56px}
 .nav>div{flex-wrap:nowrap;gap:2px;padding:8px 12px}.logo img{height:30px}
-.nav-link span{display:none}.nav-link{padding:.45em}.nav .btn.primary{padding:.4em;min-height:0}.nav .btn.primary span{display:none}
+.nav-link span,.nav .btn.primary span{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}.nav-link{padding:.45em}.nav .btn.primary{padding:.4em;min-height:0}
 .lead{font-size:16px}.hero-actions .btn{flex:1;justify-content:center}
 .tools{position:static;gap:8px}.search{flex:1 1 100%;min-width:0}.seg button{padding:8px 10px}#count{margin-left:auto}
 pre{font-size:11.5px}
@@ -207,7 +208,9 @@ def gallery(names, zip_bytes=0):
         return f'<img class="ic" src="{base}/{name}.svg" alt="" width="20" height="20">'
 
     def nav(href, icon_name, label, on=False):
-        return f'<a class="nav-link{" on" if on else ""}" href="{href}">{ic(icon_name)}<span>{label}</span></a>'
+        cur = ' aria-current="page"' if on else ""
+        return (f'<a class="nav-link{" on" if on else ""}" href="{href}" title="{label}"{cur}>'
+                f'{ic(icon_name)}<span>{label}</span></a>')
 
     items = "\n".join(
         f'<div class="icon" data-n="{e(n)}"><button class="pick" title="Copy the link to {e(n)}.svg">'
@@ -230,7 +233,7 @@ def gallery(names, zip_bytes=0):
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Titillium+Web:wght@600;700&display=swap" rel="stylesheet">
 <style>{CSS}</style></head><body>
-<header class="nav"><div><a class="logo" href="{SITE_URL}/"><img src="{DOWNLOADS_URL}/_site/logo.png" alt="Bforartists" width="202" height="38"></a>
+<header class="nav"><div role="navigation" aria-label="Bforartists"><a class="logo" href="{SITE_URL}/"><img src="{DOWNLOADS_URL}/_site/logo.png" alt="Bforartists" width="202" height="38"></a>
 {nav(SITE_URL + "/", "world", "Website")}
 {nav(DOWNLOADS_URL + "/", "package", "All releases")}
 {nav(DEVBUILDS_URL + "/", "script", "Developer builds")}
