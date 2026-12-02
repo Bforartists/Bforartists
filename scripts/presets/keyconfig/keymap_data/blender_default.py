@@ -506,15 +506,25 @@ def _template_items_gizmo_tweak_variants(params):
              {"properties": [("variant", 'DUPLICATE_LINKED')]}),
         )
     else:
+        # BFA - Alt alone duplicates linked, as Alt D does. Blender: Shift Alt.
         items.append(
             ("gizmogroup.gizmo_tweak",
-             {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', **any_except("alt", "shift"), "shift": True, "alt": True},
+             {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', **any_except("alt"), "alt": True},
              {"properties": [("variant", 'DUPLICATE_LINKED')]}),
         )
+    # BFA - Shift on an axis handle is a staple to constrain to the plane, so it keeps that job and
+    # holding D duplicates (or extrudes), as Shift D does. Blender: Shift duplicates.
+    # The D item comes first, so it also runs with Shift held.
+    items.insert(
+        0,
+        ("gizmogroup.gizmo_tweak",
+         {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', **any_except("alt"), "key_modifier": 'D'},
+         {"properties": [("variant", 'DUPLICATE')]}),
+    )
     items.append(
         ("gizmogroup.gizmo_tweak",
          {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', **any_except("alt", "shift"), "shift": True},
-         {"properties": [("variant", 'DUPLICATE')]}),
+         {"properties": [("variant", 'CONSTRAIN_PLANE')]}),
     )
     return items
 

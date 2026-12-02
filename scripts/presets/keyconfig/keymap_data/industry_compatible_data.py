@@ -121,9 +121,17 @@ def _template_items_gizmo_tweak_variants(params):
             ("gizmogroup.gizmo_tweak", {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', "shift": True, "alt": True},
              {"properties": [("variant", 'DUPLICATE_LINKED')]}),
         )
+    # BFA - Shift on an axis handle is a staple to constrain to the plane, so it keeps that job and
+    # holding D duplicates (or extrudes), as in the Bforartists keymap. Blender: Shift duplicates.
+    # Duplicate linked stays on Shift Alt, Alt alone orbits the view in this keymap.
+    items.insert(
+        0,
+        ("gizmogroup.gizmo_tweak", {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', "shift": -1, "key_modifier": 'D'},
+         {"properties": [("variant", 'DUPLICATE')]}),
+    )
     items.append(
         ("gizmogroup.gizmo_tweak", {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', "shift": True},
-         {"properties": [("variant", 'DUPLICATE')]}),
+         {"properties": [("variant", 'CONSTRAIN_PLANE')]}),
     )
     return items
 
@@ -143,7 +151,8 @@ def _template_items_basic_tools(*, connected=False):
         op_tool_cycle("builtin.rotate", {"type": 'E', "value": 'PRESS'}),
         op_tool_cycle("builtin.scale", {"type": 'R', "value": 'PRESS'}),
         op_tool_cycle("builtin.transform", {"type": 'T', "value": 'PRESS'}),
-        op_tool_cycle("builtin.annotate", {"type": 'D', "value": 'PRESS'}),
+        # BFA - on a tap of D and not on press, so D can be held to duplicate with a gizmo.
+        op_tool_cycle("builtin.annotate", {"type": 'D', "value": 'CLICK'}),
         op_tool_cycle("builtin.measure", {"type": 'M', "value": 'PRESS'}),
         op_tool_cycle("builtin.cursor", {"type": 'C', "value": 'PRESS'}),
     ]
@@ -3480,7 +3489,8 @@ def km_curves(params):
          {"properties": [("data_path", "tool_settings.use_proportional_edit")]}),
         # Tools
         *_template_items_basic_tools(),
-        op_tool_cycle("builtin.annotate", {"type": 'D', "value": 'PRESS'}),
+        # BFA - on a tap of D and not on press, so D can be held to duplicate with a gizmo.
+        op_tool_cycle("builtin.annotate", {"type": 'D', "value": 'CLICK'}),
     ])
 
     return keymap
