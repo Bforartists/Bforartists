@@ -2633,7 +2633,14 @@ keyconfig_data = \
   {"space_type": 'EMPTY', "region_type": 'WINDOW'},
   {"items":
    [("gizmogroup.gizmo_tweak",
-     {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', "shift": True, "ctrl": -1, "alt": True, "oskey": -1, "hyper": -1},
+     {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', "shift": -1, "ctrl": -1, "oskey": -1, "hyper": -1, "key_modifier": 'D'},
+     {"properties":
+      [("variant", 'DUPLICATE'),
+       ],
+      },
+     ),
+    ("gizmogroup.gizmo_tweak",
+     {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', "shift": -1, "ctrl": -1, "alt": True, "oskey": -1, "hyper": -1},
      {"properties":
       [("variant", 'DUPLICATE_LINKED'),
        ],
@@ -2642,7 +2649,7 @@ keyconfig_data = \
     ("gizmogroup.gizmo_tweak",
      {"type": 'LEFTMOUSE', "value": 'CLICK_DRAG', "shift": True, "ctrl": -1, "oskey": -1, "hyper": -1},
      {"properties":
-      [("variant", 'DUPLICATE'),
+      [("variant", 'CONSTRAIN_PLANE'),
        ],
       },
      ),
