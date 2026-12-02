@@ -2861,6 +2861,13 @@ static wmOperatorStatus paste_material_exec(bContext *C, wmOperator *op)
     return OPERATOR_CANCELLED;
   }
 
+  if (!BKE_id_is_editable(bmain, &ma->id)) {
+    BKE_report(op->reports,
+               RPT_ERROR,
+               "Cannot paste into a library linked or non-editable override material");
+    return OPERATOR_CANCELLED;
+  }
+
   /* Read copy buffer .blend file. */
   char filepath[FILE_MAX];
   material_copybuffer_filepath_get(filepath);
@@ -2907,7 +2914,6 @@ static wmOperatorStatus paste_material_exec(bContext *C, wmOperator *op)
 
   /* Keep animation by moving local animation to the paste node-tree. */
   if (ma->nodetree && ma_from->nodetree) {
-    BLI_assert(ma_from->nodetree->adt == nullptr);
     std::swap(ma->nodetree->adt, ma_from->nodetree->adt);
   }
 
@@ -2990,6 +2996,7 @@ static wmOperatorStatus paste_material_exec(bContext *C, wmOperator *op)
 
   /* There are some custom updates to the node tree above, better do a full update pass. */
   BKE_ntree_update_tag_all(ma->nodetree);
+  bke::animdata::action_slots_user_cache_invalidate(*bmain);
   BKE_main_ensure_invariants(*bmain);
 
   DEG_id_tag_update(&ma->id, ID_RECALC_SYNC_TO_EVAL);
@@ -3297,11 +3304,11 @@ void WORLD_OT_open_node_editor(wmOperatorType *ot)
 /* -------------------------------------------------------------------- */
 /** \name BFA - Open Texture Node Editor Operator
  * \{ */
-
+// Helper function to limit to brush datablock only
 static bool texture_is_brush_user(bContext *C)
 {
-  const ID *user_id = static_cast<const ID *>(CTX_data_pointer_get(C, "texture_user").data);
-  return user_id && GS(user_id->name) == ID_BR;
+  const PointerRNA user_ptr = CTX_data_pointer_get(C, "texture_user");
+  return user_ptr.owner_id && GS(user_ptr.owner_id->name) == ID_BR;
 }
 
 static wmOperatorStatus texture_open_node_editor_exec(bContext *C, wmOperator *op)
@@ -3347,8 +3354,6 @@ void TEXTURE_OT_open_node_editor(wmOperatorType *ot)
   ot->poll = texture_open_node_editor_poll;
   ot->flag = OPTYPE_REGISTER;
 }
-
-/** \} */
 
 /** \} */
 

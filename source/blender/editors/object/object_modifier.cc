@@ -2666,7 +2666,7 @@ static wmOperatorStatus skin_loose_mark_clear_exec(bContext *C, wmOperator *op)
   PointerRNA ptr = edit_modifier_ptr_get(C, RNA_SkinModifier);
   Object *ob = edit_modifier_object_get(C, ptr);
   BMesh *bm = BKE_editmesh_bmesh_ensure(ob);
-  SkinLooseAction action = static_cast<SkinLooseAction>(RNA_enum_get(op->ptr, "action"));
+  SkinLooseAction action = RNA_enum_get<SkinLooseAction>(op->ptr, "action");
 
   if (!CustomData_has_layer_named(&bm->vdata, CD_PROP_FLOAT2, "skin_modifier_radius")) {
     return OPERATOR_CANCELLED;
@@ -3794,8 +3794,8 @@ static wmOperatorStatus dash_modifier_segment_move_exec(bContext *C, wmOperator 
     return OPERATOR_CANCELLED;
   }
 
-  const DashSegmentMoveDirection direction = DashSegmentMoveDirection(
-      RNA_enum_get(op->ptr, "type"));
+  const DashSegmentMoveDirection direction = RNA_enum_get<DashSegmentMoveDirection>(op->ptr,
+                                                                                    "type");
   switch (direction) {
     case DashSegmentMoveDirection::Up:
       if (dmd->segment_active_index == 0) {
@@ -4028,8 +4028,8 @@ static wmOperatorStatus time_modifier_segment_move_exec(bContext *C, wmOperator 
     return OPERATOR_CANCELLED;
   }
 
-  const TimeSegmentMoveDirection direction = TimeSegmentMoveDirection(
-      RNA_enum_get(op->ptr, "type"));
+  const TimeSegmentMoveDirection direction = RNA_enum_get<TimeSegmentMoveDirection>(op->ptr,
+                                                                                    "type");
   switch (direction) {
     case TimeSegmentMoveDirection::Up:
       if (tmd->segment_active_index == 0) {
@@ -4100,6 +4100,22 @@ void OBJECT_OT_grease_pencil_time_modifier_segment_move(wmOperatorType *ot)
 /** \name BFA - Open Geometry Nodes Editor Operator
  * \{ */
 
+static ModifierData *geometry_nodes_open_editor_modifier_get(bContext *C,
+                                                             wmOperator *op,
+                                                             Object *ob)
+{
+  const std::string modifier_name = RNA_string_get(op->ptr, "modifier");
+  if (!modifier_name.empty()) {
+    return BKE_modifiers_findby_name(ob, modifier_name.c_str());
+  }
+
+  const PointerRNA mod_ptr = CTX_data_pointer_get_type(C, "modifier", RNA_Modifier);
+  if (mod_ptr.data && mod_ptr.owner_id == &ob->id) {
+    return static_cast<ModifierData *>(mod_ptr.data);
+  }
+  return nullptr;
+}
+
 static wmOperatorStatus geometry_nodes_open_editor_exec(bContext *C, wmOperator *op)
 {
   Object *ob = CTX_data_active_object(C);
@@ -4107,9 +4123,7 @@ static wmOperatorStatus geometry_nodes_open_editor_exec(bContext *C, wmOperator 
     return OPERATOR_CANCELLED;
   }
 
-  /* BFA - resolve modifier from operator property */
-  std::string modifier_name = RNA_string_get(op->ptr, "modifier");
-  ModifierData *md = BKE_modifiers_findby_name(ob, modifier_name.c_str());
+  ModifierData *md = geometry_nodes_open_editor_modifier_get(C, op, ob);
   if (!md || md->type != eModifierType_Nodes) {
     return OPERATOR_CANCELLED;
   }

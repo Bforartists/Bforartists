@@ -5208,6 +5208,16 @@ keyconfig_data = \
       },
      ),
     ("node.delete", {"type": 'DEL', "value": 'PRESS'}, None),
+    # BFA - a right click selects the node under the cursor before the context menu opens,
+    # as in Blender's keymap. Otherwise the menu acts on the old selection, #7131. On a click
+    # like the menu, and before it: node.select passes this click on, see node_select_invoke.
+    ("node.select",
+     {"type": 'RIGHTMOUSE', "value": 'CLICK'},
+     {"properties":
+      [("select_passthrough", True),
+       ],
+      },
+     ),
     ("wm.call_menu",
      {"type": 'RIGHTMOUSE', "value": 'CLICK'},
      {"properties":

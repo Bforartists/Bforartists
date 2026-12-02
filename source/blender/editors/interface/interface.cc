@@ -379,15 +379,15 @@ static void update_flexible_spacing(const ARegion *region, Block *block)
   block_bounds_calc(block);
 }
 
-/* BFA - Tear-Off Menu/Panel: the tear-off header icons identify themselves by their operator
- * idnames. */
+/* BFA - Tear-Off Menu/Panel: the icons at the right of a tear-off header identify themselves by
+ * their operator idnames. Not the collapse arrow, which stays left of the title, #7136. */
 static bool but_is_tear_off_header_icon(const Button &but)
 {
-  return but.optype && (strstr(but.optype->idname, "tear_off_collapse") != nullptr ||
-                        strstr(but.optype->idname, "tear_off_close") != nullptr);
+  return but.optype && (strstr(but.optype->idname, "tear_off_close") != nullptr ||
+                        strstr(but.optype->idname, "tear_off_mode_toggle") != nullptr);
 }
 
-/* BFA - Tear-Off Menu/Panel: right-align the pin/close buttons of the tear-off header
+/* BFA - Tear-Off Menu/Panel: right-align the mode/close buttons of the tear-off header
  * row to the block's content width. This runs after layout because a layout-level
  * spacer would rely on #update_flexible_spacing, which targets the region width
  * (meaningless for popup blocks, whose region is sized later) and previously shifted
@@ -412,7 +412,7 @@ static void block_tear_off_align_header(Block *block)
     return;
   }
 
-  /* Move the pin/close icons as a rigid group, flush with the content's right
+  /* Move the mode/close icons as a rigid group, flush with the content's right
    * edge (minus a small padding). */
   float group_xmax = -FLT_MAX;
   for (const Button &but : block->buttons()) {
@@ -7200,6 +7200,11 @@ std::string button_get_link(const Button *button, bContext *C)
 #else
   return "";
 #endif
+}
+
+void menutypes_ui()
+{
+  template_id_menu();
 }
 
 /** \} */

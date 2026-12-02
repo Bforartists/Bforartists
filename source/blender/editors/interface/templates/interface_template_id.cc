@@ -17,8 +17,10 @@
 #include "BKE_main.hh"
 #include "BKE_main_invariants.hh"
 #include "BKE_packedFile.hh"
+#include "BKE_screen.hh"
 
 #include "BLI_listbase.hh"
+#include "BLI_string.hh"
 #include "BLI_string_search.hh"
 #include "BLI_string_utf8.hh"
 
@@ -28,6 +30,8 @@
 
 #include "DNA_collection_types.h"
 #include "DNA_scene_types.h"
+#include "DNA_sequence_types.h" // bfa node editor window
+#include "DNA_space_types.h" // bfa node editor window
 #include "DNA_workspace_types.h"
 
 #include "ED_id_management.hh"
@@ -239,7 +243,7 @@ static void id_search_cb_objects_from_scene(const bContext *C,
     scene = CTX_data_scene(C);
   }
 
-  BKE_main_id_flag_listbase(lb, ID_TAG_DOIT, false);
+  BKE_main_id_tag_listbase(lb, ID_TAG_DOIT, false);
 
   FOREACH_SCENE_OBJECT_BEGIN (scene, ob_iter) {
     ob_iter->id.tag |= ID_TAG_DOIT;
@@ -727,7 +731,7 @@ static void template_id_liboverride_hierarchy_make(bContext *C,
   }
 }
 
-static void template_ui_delete(bContext &C, PropertyPointerRNA &pprop)
+static void template_ui_delete(bContext &C, PropertyPointerRNA &pprop, bool delete_all_users)
 {
   PointerRNA idptr = RNA_property_pointer_get(&pprop.ptr, pprop.prop);
   ID *id = static_cast<ID *>(idptr.data);
@@ -738,7 +742,7 @@ static void template_ui_delete(bContext &C, PropertyPointerRNA &pprop)
   RNA_property_pointer_set(&pprop.ptr, pprop.prop, idptr, nullptr);
   RNA_property_update(&C, &pprop.ptr, pprop.prop);
 
-  if (id && CTX_wm_window(&C)->runtime->eventstate->modifier & KM_SHIFT) {
+  if (id && delete_all_users) {
     /* only way to force-remove data (on save) */
     id_us_clear_real(id);
     id_fake_user_clear(id);
@@ -1054,6 +1058,211 @@ static Button *template_id_def_new_but(Block *block,
   return but;
 }
 
+/* BFA - returns the node editor operator for this data-block/owner pair (or nullptr) and sets the
+ * layout context that operator reads. Shared by the inline button and the ID dropdown menu. */
+static const char *bfa_template_id_node_editor_op(Layout &layout,
+                                                  PointerRNA owner_ptr,
+                                                  PointerRNA idptr,
+                                                  const bool in_texture_tab)
+{
+  const ID *id = static_cast<const ID *>(idptr.data);
+  if (!id) {
+    return nullptr;
+  }
+
+  switch (GS(id->name)) {
+    case ID_MA:
+      layout.context_ptr_set("material", &idptr);
+      return "MATERIAL_OT_open_node_editor";
+
+    case ID_WO:
+      layout.context_ptr_set("world", &idptr);
+      return "WORLD_OT_open_node_editor";
+
+    case ID_TE:
+      /* Brush and brush mask only, and only in the Texture tab. */
+      if (!in_texture_tab || !owner_ptr.owner_id || GS(owner_ptr.owner_id->name) != ID_BR) {
+        return nullptr;
+      }
+      layout.context_ptr_set("texture", &idptr);
+      return "TEXTURE_OT_open_node_editor";
+
+    case ID_NT:
+      if (RNA_struct_is_a(owner_ptr.type, RNA_NodesModifier)) {
+        layout.context_ptr_set("modifier", &owner_ptr);
+        return "OBJECT_OT_geometry_nodes_open_editor";
+      }
+      if (RNA_struct_is_a(owner_ptr.type, RNA_SceneCompositorEffect)) {
+        layout.context_ptr_set("effect", &owner_ptr);
+        return "SCENE_OT_effect_compositor_open_editor";
+      }
+      if (RNA_struct_is_a(owner_ptr.type, RNA_StripModifier)) {
+        const StripModifierData *smd = static_cast<const StripModifierData *>(owner_ptr.data);
+        if (!smd || smd->type != eSeqModifierType_Compositor) {
+          return nullptr;
+        }
+        layout.context_ptr_set("modifier", &owner_ptr);
+        return "SEQUENCER_OT_strip_modifier_compositor_open_editor";
+      }
+      if (RNA_struct_is_a(owner_ptr.type, RNA_Strip)) {
+        const Strip *strip = static_cast<const Strip *>(owner_ptr.data);
+        if (!strip || strip->type != STRIP_TYPE_COMPOSITOR || !strip->effectdata) {
+          return nullptr;
+        }
+        layout.context_ptr_set("strip", &owner_ptr);
+        return "SEQUENCER_OT_strip_modifier_compositor_open_editor";
+      }
+      return nullptr;
+
+    default:
+      return nullptr;
+  }
+}
+
+static void template_id_menu_draw(const bContext *C, Menu *menu)
+{
+  Layout &layout = *menu->layout;
+  Block *block = layout.block();
+
+  PointerRNA ptr;
+  PropertyRNA *prop;
+  context_active_but_prop_get_templateID(C, &ptr, &prop);
+
+  StructRNA *type = RNA_property_pointer_type(&ptr, prop);
+  if (!ptr.has_data() || !RNA_struct_is_ID(type)) {
+    return;
+  }
+  PropertyPointerRNA pprop = {ptr, prop};
+  Button *but = nullptr;
+  const bool editable_prop = RNA_property_editable(&ptr, prop);
+
+  PointerRNA idptr = CTX_data_pointer_get_type(C, "id", RNA_ID);
+  if (idptr.has_data()) {
+    ID *idfrom = ptr.owner_id;
+    ID *id = static_cast<ID *>(idptr.data);
+    const bool prop_flag = RNA_property_flag(pprop.prop);
+    const int real_users = ID_REAL_USERS(id);
+    const bool is_object_mode = (idfrom && GS(idfrom->name) == ID_OB &&
+                                 ((id_cast<Object *>(idfrom))->mode & OB_MODE_EDIT));
+    const bool not_copy_editable_allowed = !BKE_id_copy_is_allowed(id) ||
+                                           (idfrom && !ID_IS_EDITABLE(idfrom)) ||
+                                           (!editable_prop) ||
+                                           /* object in editmode - don't change data */
+                                           (is_object_mode);
+
+    const IDTypeInfo *id_type = BKE_idtype_get_info_from_id(id);
+
+    layout.red_alert_set(id->us <= 0);
+
+    layout.prop(&idptr, "use_fake_user", UI_ITEM_NONE, IFACE_("Fake User"), ICON_NONE);
+
+    but = uiDefIconTextBut(block,
+                           ButtonType::But,
+                           ICON_BLANK1,
+                           IFACE_("Make Single User"),
+                           0,
+                           0,
+                           UI_UNIT_X,
+                           UI_UNIT_Y,
+                           nullptr,
+                           TIP_("Make a copy of the Data-block"));
+    but->flag |= BUT_UNDO;
+    button_func_set(but, [pprop = pprop](bContext &C) mutable { template_ui_alone(C, pprop); });
+
+    if (not_copy_editable_allowed || real_users <= 1) {
+      StringRefNull disable_str =
+          not_copy_editable_allowed ? N_("This property is not editable") :
+          real_users == 1 ? N_("Data-block already has a single user") :
+                            N_("Data-block has zero users. Purge unused data or save and "
+                               "reload the file to remove it completely");
+      button_disable(but, disable_str.c_str());
+    }
+
+    layout.separator();
+    const std::optional<StringRefNull> unlink_opname = CTX_store_string_lookup(
+        CTX_store_get(C), "template_id_unlinkop");
+    if (unlink_opname.has_value()) {
+      layout.op(unlink_opname.value(), {}, ICON_X);
+    }
+    else {
+      but = uiDefIconTextBut(block,
+                             ButtonType::But,
+                             ICON_X,
+                             IFACE_("Unlink"),
+                             0,
+                             0,
+                             UI_UNIT_X,
+                             UI_UNIT_Y,
+                             nullptr,
+                             TIP_("Unlink data-block"));
+      button_func_set(
+          but, [pprop = pprop](bContext &C) mutable { template_ui_delete(C, pprop, false); });
+
+      if (not_copy_editable_allowed) {
+        button_disable(but, N_("This property is not editable"));
+      }
+      else if (prop_flag & (PROP_NEVER_NULL | PROP_NEVER_UNLINK)) {
+        button_disable(but, N_("This property can't be unset"));
+      }
+      else if (real_users < 1) {
+        button_disable(but, N_("Data-block has zero users"));
+      }
+      else if (id_type->flags & IDTYPE_FLAGS_NEVER_UNUSED) {
+        button_disable(but, N_("This ID can't be unlinked"));
+      }
+    }
+
+    but = uiDefIconTextBut(block,
+                           ButtonType::But,
+                           ICON_BLANK1,
+                           IFACE_("Unlink All Users"),
+                           0,
+                           0,
+                           UI_UNIT_X,
+                           UI_UNIT_Y,
+                           nullptr,
+                           TIP_("Unlink All Users"));
+    button_func_set(but,
+                    [pprop = pprop](bContext &C) mutable { template_ui_delete(C, pprop, true); });
+    if (not_copy_editable_allowed || id->us < 1) {
+      StringRefNull disable_str = not_copy_editable_allowed ? N_("This property is not editable") :
+                                                              N_("Data-block has zero users");
+      button_disable(but, disable_str.c_str());
+    }
+    else if (id_type->flags & IDTYPE_FLAGS_NEVER_UNUSED) {
+      button_disable(but, N_("This ID can't be unlinked"));
+    }
+    
+    /* BFA - open the matching node editor from the ID dropdown. */
+    const std::optional<StringRefNull> scope = CTX_store_string_lookup(
+    CTX_store_get(C), "bfa_node_editor_scope");
+    const bool allow_button = scope.has_value() && !scope->is_empty();
+    const bool in_texture_tab = scope.has_value() && *scope == "TEXTURE_TAB";
+
+    if (allow_button) {
+      if (const char *opname = bfa_template_id_node_editor_op(layout, ptr, idptr, in_texture_tab)) {
+        layout.separator();
+        Button *node_but = uiDefIconTextButO(block, ButtonType::But, opname,
+                                             wm::OpCallContext::InvokeDefault, ICON_NODETREE,
+                                             IFACE_("Open Node Editor"), 0, 0, UI_UNIT_X, UI_UNIT_Y,
+                                             std::nullopt);
+        if ((idfrom && !ID_IS_EDITABLE(idfrom)) || !editable_prop) {
+          button_flag_enable(node_but, BUT_DISABLED);
+        }
+      }
+    }
+  }
+}
+
+void template_id_menu()
+{
+  MenuType *mt = MEM_new_zeroed<MenuType>("UI_MT_template_id");
+  STRNCPY_UTF8(mt->idname, "UI_MT_template_id");
+  STRNCPY_UTF8(mt->label, N_("ID menu"));
+  mt->draw = template_id_menu_draw;
+  WM_menutype_add(mt);
+}
+
 static void template_ID(const bContext *C,
                         Layout &layout,
                         TemplateID &template_ui,
@@ -1067,6 +1276,8 @@ static void template_ID(const bContext *C,
                         const bool hide_buttons)
 {
   Button *but;
+  const bool use_new_datablock_id_selector = USER_EXPERIMENTAL_TEST(&U,
+                                                                    use_new_datablock_id_selector);
   const bool editable = RNA_property_editable(&template_ui.ptr, template_ui.prop);
   const bool use_previews = template_ui.preview = (flag & UI_ID_PREVIEWS) != 0;
 
@@ -1085,6 +1296,9 @@ static void template_ID(const bContext *C,
     prop_identifier = RNA_path_name_to_infix(prop_identifier);
   }
   layout.context_string_set("template_id_prop", prop_identifier);
+  if (unlinkop) {
+    layout.context_string_set("template_id_unlinkop", unlinkop);
+  }
 
   Block *block = layout.block();
   block_align_begin(block);
@@ -1247,7 +1461,7 @@ static void template_ID(const bContext *C,
       }
     }
 
-    if ((ID_REAL_USERS(id) > 1) && (hide_buttons == false)) {
+    if ((!use_new_datablock_id_selector) && (ID_REAL_USERS(id) > 1) && (hide_buttons == false)) {
       char numstr[32];
       short numstr_len;
 
@@ -1385,7 +1599,7 @@ static void template_ID(const bContext *C,
 
   /* delete button */
   /* don't use RNA_property_is_unlink here */
-  if (id && (flag & UI_ID_DELETE) && (hide_buttons == false)) {
+  if ((!use_new_datablock_id_selector) && id && (flag & UI_ID_DELETE) && (hide_buttons == false)) {
     /* allow unlink if 'unlinkop' is passed, even when 'PROP_NEVER_UNLINK' is set */
     but = nullptr;
 
@@ -1419,8 +1633,10 @@ static void template_ID(const bContext *C,
                  "\nShift + Click to set users to zero, data will then not be saved"
                  "\nTo delete the file completely make sure it has no Fake User assigned"
                  "\nThen either restart Bforartists, or Purge the file"));
-        button_func_set(but,
-                        [pprop = pprop](bContext &C) mutable { template_ui_delete(C, pprop); });
+        button_func_set(but, [pprop = pprop](bContext &C) mutable {
+          template_ui_delete(
+              C, pprop, CTX_wm_window(&C)->runtime->eventstate->modifier & KM_SHIFT);
+        });
 
         if (RNA_property_flag(template_ui.prop) & PROP_NEVER_NULL) {
           button_flag_enable(but, BUT_DISABLED);
@@ -1437,6 +1653,40 @@ static void template_ID(const bContext *C,
 
   if (template_ui.idcode == ID_TE) {
     uiTemplateTextureShow(&layout, C, &template_ui.ptr, template_ui.prop);
+  }
+
+  /* BFA start - node editor window - open the matching node editor from the ID dropdown. */
+  const SpaceProperties *sbuts_ctx = CTX_wm_space_properties(C);
+  const bool in_properties = (sbuts_ctx != nullptr);
+  const bool in_texture_tab = in_properties && sbuts_ctx->mainb == BCONTEXT_TEXTURE;
+  const bool in_sequencer = CTX_wm_space_seq(C) != nullptr; /* verify name */
+  const bool allow_button = in_properties || (in_sequencer && template_ui.idcode == ID_NT);
+  // set context for inside menu access
+  layout.context_string_set("bfa_node_editor_scope",
+                          in_texture_tab ? "TEXTURE_TAB" : allow_button ? "ALLOWED" : "");
+
+  if (id && !hide_buttons && allow_button && !use_new_datablock_id_selector &&
+    ELEM(template_ui.idcode, ID_MA, ID_WO, ID_TE, ID_NT))
+  {
+    if (const char *opname = bfa_template_id_node_editor_op(
+            layout, template_ui.ptr, idptr, in_texture_tab))
+    {
+      but = uiDefIconButO(block, ButtonType::But, opname, wm::OpCallContext::InvokeDefault,
+                          ICON_NODETREE, 0, 0, UI_UNIT_X, UI_UNIT_Y, std::nullopt);
+      if ((idfrom && !ID_IS_EDITABLE(idfrom)) || !editable) {
+        button_flag_enable(but, BUT_DISABLED);
+      }
+    }
+  }
+  /* BFA end */
+
+  if (!hide_buttons && id && use_new_datablock_id_selector) {
+    layout.menu("UI_MT_template_id", "", ICON_DOWNARROW_HLT);
+    Button *button = block->buttons_ptrs.last().get();
+    if (button->type == ButtonType::Pulldown) {
+      button_type_set_menu_from_pulldown(button);
+    }
+    button->emboss = EmbossType::Emboss;
   }
   block_align_end(block);
 }

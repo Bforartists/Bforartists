@@ -150,6 +150,9 @@ Full guide: https://github.com/Bforartists/Bforartists/wiki/Git-Workflow
 - Type tags: `Fix:`, `Clean:` (cleanup/refactor), `Feat:`, `Icon:`, `Theme:`, `Asset:`, `Merge:`.
   Upstream commits arriving via merges use Blender's own style (`Fix #123:`, `Cleanup:`, `UI:`);
   don't copy that style for BFA commits.
+- **AI-assisted work:** commits, issues and tasks never mention the assistant (no `Co-Authored-By`,
+  session links or tool names). Only PR descriptions say it, with this one closing line and nothing
+  else: `_🤖 Assisted work done with love💙_`
 - Keep history linear when updating a branch (`git pull --rebase`).
 - Issue tracker: https://github.com/Bforartists/Bforartists/issues. Issue templates are in
   `.github/ISSUE_TEMPLATE/`. `.github/pull_request_template.md` is currently empty.
