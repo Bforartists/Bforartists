@@ -84319,3 +84319,47 @@ msgstr "Aggiunge una nuova raccolta all'interno della raccolta attiva"
 # BFA - machine translated, please review
 msgid "Add a new collection inside the active collection and move selected Outliner objects into it"
 msgstr "Aggiunge una nuova raccolta all'interno della raccolta attiva e vi sposta gli oggetti selezionati dell'Outliner"
+
+# BFA - machine translated, please review
+msgid "Gizmo Modes"
+msgstr "Modalità del gizmo"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Constrain to Plane"
+msgstr "Vincola al piano"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Precision"
+msgstr "Precisione"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate / Extrude"
+msgstr "Duplica / Estrudi"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate Linked / Duplicate"
+msgstr "Duplica collegato / Duplica"
+
+# BFA - machine translated, please review
+msgid "Hold the keys while dragging a handle of the Move, Rotate or Scale gizmo"
+msgstr "Tieni premuti i tasti mentre trascini una maniglia del gizmo Sposta, Ruota o Scala"
+
+# BFA - machine translated, please review
+msgid "Duplicate the selection (object mode) or extrude it (edit modes) before transforming"
+msgstr "Duplica la selezione (modalità Oggetto) o la estrude (modalità di modifica) prima di trasformare"
+
+# BFA - machine translated, please review
+msgid "Make a linked duplicate (object mode) or a plain duplicate (edit modes) before transforming"
+msgstr "Crea un duplicato collegato (modalità Oggetto) o un duplicato semplice (modalità di modifica) prima di trasformare"
+
+# BFA - machine translated, please review
+msgid "Transform on the plane perpendicular to the axis handle, instead of along the axis"
+msgstr "Trasforma sul piano perpendicolare alla maniglia dell'asse, invece che lungo l'asse"
+
+# BFA - machine translated, please review
+msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
+msgstr "Avvia la trasformazione in modalità precisione, così il tasto può essere tenuto premuto prima di trascinare il gizmo e non solo dopo"

@@ -27,6 +27,8 @@
 #include "BKE_screen.hh"
 #include "BKE_workspace.hh"
 
+#include "BLT_translation.hh" /* BFA - tooltips of the gizmo tweak variants. */
+
 #include "RNA_access.hh"
 #include "RNA_define.hh"
 
@@ -721,6 +723,25 @@ static wmOperatorStatus gizmo_tweak_invoke(bContext *C, wmOperator *op, const wm
   return OPERATOR_RUNNING_MODAL;
 }
 
+/* BFA - The Navigation > Gizmo Modes menu lists the variants, so the tooltip of each entry says
+ * what the variant does and how to use it instead of the generic "Tweak the active gizmo". */
+static std::string gizmo_tweak_get_description(bContext *C,
+                                               wmOperatorType * /*ot*/,
+                                               PointerRNA *ptr)
+{
+  PropertyRNA *prop = RNA_struct_find_property(ptr, "variant");
+  const int variant = RNA_property_enum_get(ptr, prop);
+  EnumPropertyItem item;
+  if (variant == GIZMO_TWEAK_VARIANT_DEFAULT ||
+      !RNA_property_enum_item_from_value(C, ptr, prop, variant, &item) ||
+      item.description == nullptr)
+  {
+    return "";
+  }
+  return std::string(TIP_(item.description)) + "\n" +
+         TIP_("Hold the keys while dragging a handle of the Move, Rotate or Scale gizmo");
+}
+
 void GIZMOGROUP_OT_gizmo_tweak(wmOperatorType *ot)
 {
   static const EnumPropertyItem tweak_variant_items[] = {
@@ -762,6 +783,7 @@ void GIZMOGROUP_OT_gizmo_tweak(wmOperatorType *ot)
   /* API callbacks. */
   ot->invoke = gizmo_tweak_invoke;
   ot->modal = gizmo_tweak_modal;
+  ot->get_description = gizmo_tweak_get_description; /* BFA - describe the variants. */
   ot->poll = ED_operator_region_gizmo_active;
 
 /* TODO(@ideasman42): This causes problems tweaking settings for operators,

@@ -103122,3 +103122,47 @@ msgstr "Додати нову колекцію всередині активно
 # BFA - machine translated, please review
 msgid "Add a new collection inside the active collection and move selected Outliner objects into it"
 msgstr "Додати нову колекцію всередині активної колекції та перемістити в неї вибрані об'єкти Структуратора"
+
+# BFA - machine translated, please review
+msgid "Gizmo Modes"
+msgstr "Режими маніпулятора"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Constrain to Plane"
+msgstr "Обмежити площиною"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Precision"
+msgstr "Точність"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate / Extrude"
+msgstr "Дублювати / Видавити"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate Linked / Duplicate"
+msgstr "Дублювати пов'язано / Дублювати"
+
+# BFA - machine translated, please review
+msgid "Hold the keys while dragging a handle of the Move, Rotate or Scale gizmo"
+msgstr "Утримуйте клавіші під час перетягування держака маніпулятора переміщення, обертання або масштабу"
+
+# BFA - machine translated, please review
+msgid "Duplicate the selection (object mode) or extrude it (edit modes) before transforming"
+msgstr "Дублювати вибране (режим об'єкта) або видавити його (режими редагування) перед трансформацією"
+
+# BFA - machine translated, please review
+msgid "Make a linked duplicate (object mode) or a plain duplicate (edit modes) before transforming"
+msgstr "Створити пов'язаний дублікат (режим об'єкта) або звичайний дублікат (режими редагування) перед трансформацією"
+
+# BFA - machine translated, please review
+msgid "Transform on the plane perpendicular to the axis handle, instead of along the axis"
+msgstr "Трансформувати у площині, перпендикулярній до держака осі, а не вздовж осі"
+
+# BFA - machine translated, please review
+msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
+msgstr "Почати трансформацію в режимі точності, щоб клавішу можна було утримувати до перетягування маніпулятора, а не лише після"

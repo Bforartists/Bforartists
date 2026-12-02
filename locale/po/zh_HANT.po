@@ -113472,3 +113472,47 @@ msgstr "在作用中的集盒內新增一個集盒"
 # BFA - machine translated, please review
 msgid "Add a new collection inside the active collection and move selected Outliner objects into it"
 msgstr "在作用中的集盒內新增一個集盒並將選取的大綱編輯器物件移動至其中"
+
+# BFA - machine translated, please review
+msgid "Gizmo Modes"
+msgstr "操控器模式"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Constrain to Plane"
+msgstr "約束到平面"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Precision"
+msgstr "精確"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate / Extrude"
+msgstr "複製 / 擠出"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate Linked / Duplicate"
+msgstr "連結複製 / 複製"
+
+# BFA - machine translated, please review
+msgid "Hold the keys while dragging a handle of the Move, Rotate or Scale gizmo"
+msgstr "拖曳移動、旋轉或縮放操控器的控制柄時按住按鍵"
+
+# BFA - machine translated, please review
+msgid "Duplicate the selection (object mode) or extrude it (edit modes) before transforming"
+msgstr "在變換前複製選取項（物體模式）或將其擠出（編輯模式）"
+
+# BFA - machine translated, please review
+msgid "Make a linked duplicate (object mode) or a plain duplicate (edit modes) before transforming"
+msgstr "在變換前建立連結複本（物體模式）或一般複本（編輯模式）"
+
+# BFA - machine translated, please review
+msgid "Transform on the plane perpendicular to the axis handle, instead of along the axis"
+msgstr "在垂直於軸控制柄的平面上變換，而不是沿軸變換"
+
+# BFA - machine translated, please review
+msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
+msgstr "以精確模式開始變換，這樣可以在拖曳操控器之前就按住按鍵，而不只是在之後"

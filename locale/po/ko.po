@@ -166840,3 +166840,47 @@ msgstr "활성 컬렉션 안에 새로운 컬렉션을 추가합니다"
 # BFA - machine translated, please review
 msgid "Add a new collection inside the active collection and move selected Outliner objects into it"
 msgstr "활성 컬렉션 안에 새로운 컬렉션을 추가하고 선택된 아웃라이너 오브젝트를 그 안으로 이동합니다"
+
+# BFA - machine translated, please review
+msgid "Gizmo Modes"
+msgstr "기즈모 모드"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Constrain to Plane"
+msgstr "평면으로 제한"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Precision"
+msgstr "정밀"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate / Extrude"
+msgstr "복제 / 돌출"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate Linked / Duplicate"
+msgstr "연결 복제 / 복제"
+
+# BFA - machine translated, please review
+msgid "Hold the keys while dragging a handle of the Move, Rotate or Scale gizmo"
+msgstr "이동, 회전 또는 축적 기즈모의 핸들을 드래그하는 동안 키를 누르고 있습니다"
+
+# BFA - machine translated, please review
+msgid "Duplicate the selection (object mode) or extrude it (edit modes) before transforming"
+msgstr "변환하기 전에 선택 항목을 복제(오브젝트 모드)하거나 돌출(편집 모드)합니다"
+
+# BFA - machine translated, please review
+msgid "Make a linked duplicate (object mode) or a plain duplicate (edit modes) before transforming"
+msgstr "변환하기 전에 연결된 복제본(오브젝트 모드) 또는 일반 복제본(편집 모드)을 만듭니다"
+
+# BFA - machine translated, please review
+msgid "Transform on the plane perpendicular to the axis handle, instead of along the axis"
+msgstr "축을 따라가는 대신 축 핸들에 수직인 평면에서 변환합니다"
+
+# BFA - machine translated, please review
+msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
+msgstr "정밀 모드로 변환을 시작하여, 기즈모를 드래그한 후뿐만 아니라 드래그하기 전에도 키를 누르고 있을 수 있습니다"

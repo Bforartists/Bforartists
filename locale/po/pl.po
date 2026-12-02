@@ -182210,3 +182210,47 @@ msgstr "Dodaje nową kolekcję wewnątrz aktywnej kolekcji"
 # BFA - machine translated, please review
 msgid "Add a new collection inside the active collection and move selected Outliner objects into it"
 msgstr "Dodaje nową kolekcję wewnątrz aktywnej kolekcji i przenosi do niej wybrane obiekty z Konspektu"
+
+# BFA - machine translated, please review
+msgid "Gizmo Modes"
+msgstr "Tryby gizma"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Constrain to Plane"
+msgstr "Ogranicz do płaszczyzny"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Precision"
+msgstr "Precyzja"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate / Extrude"
+msgstr "Duplikuj / Wytłocz"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate Linked / Duplicate"
+msgstr "Duplikuj z powiązaniem / Duplikuj"
+
+# BFA - machine translated, please review
+msgid "Hold the keys while dragging a handle of the Move, Rotate or Scale gizmo"
+msgstr "Przytrzymaj klawisze podczas przeciągania uchwytu gizma Przesuwania, Obrotu lub Skalowania"
+
+# BFA - machine translated, please review
+msgid "Duplicate the selection (object mode) or extrude it (edit modes) before transforming"
+msgstr "Duplikuje zaznaczenie (tryb obiektu) lub je wytłacza (tryby edycji) przed przekształceniem"
+
+# BFA - machine translated, please review
+msgid "Make a linked duplicate (object mode) or a plain duplicate (edit modes) before transforming"
+msgstr "Tworzy powiązany duplikat (tryb obiektu) lub zwykły duplikat (tryby edycji) przed przekształceniem"
+
+# BFA - machine translated, please review
+msgid "Transform on the plane perpendicular to the axis handle, instead of along the axis"
+msgstr "Przekształca na płaszczyźnie prostopadłej do uchwytu osi zamiast wzdłuż osi"
+
+# BFA - machine translated, please review
+msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
+msgstr "Rozpoczyna przekształcanie w trybie precyzyjnym, dzięki czemu klawisz można przytrzymać przed przeciągnięciem gizma, a nie dopiero po nim"

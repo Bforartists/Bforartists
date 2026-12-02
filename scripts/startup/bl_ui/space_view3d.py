@@ -1988,6 +1988,44 @@ class VIEW3D_MT_view_navigation_legacy(Menu):
         layout.operator("transform.resize", text="Scale", icon="TRANSFORM_SCALE")
 
 
+# BFA - menu. The transform gizmos run other operators when a handle is dragged with keys held
+# (duplicate, extrude, ...). That only shows in the tooltip of a gizmo handle, so the variants are
+# listed here to make their hotkeys and tooltips discoverable in the interface.
+class VIEW3D_MT_view_navigation_gizmo_modes(Menu):
+    bl_label = "Gizmo Modes"
+
+    def draw(self, context):
+        layout = self.layout
+
+        # The variants need a gizmo handle under the mouse, from the menu they do nothing.
+        layout.operator_context = "EXEC_REGION_WIN"
+
+        # What the two duplicate variants do depends on the mode,
+        # see gizmo_mode_variant_ops in transform_gizmo_3d.cc.
+        mode = context.mode
+        if mode == 'OBJECT':
+            duplicate = ("Duplicate", "DUPLICATE")
+            duplicate_linked = ("Duplicate Linked", "DUPLICATE")
+        elif mode in {'EDIT_MESH', 'EDIT_CURVE', 'EDIT_SURFACE', 'EDIT_CURVES', 'EDIT_ARMATURE'}:
+            duplicate = ("Extrude", "EXTRUDE_REGION")
+            duplicate_linked = ("Duplicate", "DUPLICATE")
+        else:
+            duplicate = ("Duplicate / Extrude", "DUPLICATE")
+            duplicate_linked = ("Duplicate Linked / Duplicate", "DUPLICATE")
+
+        text, icon = duplicate
+        layout.operator("gizmogroup.gizmo_tweak", text=text, icon=icon).variant = 'DUPLICATE'
+        text, icon = duplicate_linked
+        layout.operator("gizmogroup.gizmo_tweak", text=text, icon=icon).variant = 'DUPLICATE_LINKED'
+
+        layout.separator()
+
+        layout.operator(
+            "gizmogroup.gizmo_tweak", text="Constrain to Plane", icon="MESH_PLANE",
+        ).variant = 'CONSTRAIN_PLANE'
+        layout.operator("gizmogroup.gizmo_tweak", text="Precision", icon="SNAP_INCREMENT").variant = 'PRECISION'
+
+
 class VIEW3D_MT_view_navigation(Menu):
     bl_label = "Navigation"
 
@@ -1997,6 +2035,7 @@ class VIEW3D_MT_view_navigation(Menu):
         layout = self.layout
 
         layout.menu("VIEW3D_MT_view_navigation_legacy")  # bfa menu
+        layout.menu("VIEW3D_MT_view_navigation_gizmo_modes")  # bfa menu
 
         layout.operator("view3d.view_orbit", text="Orbit Down", icon="ORBIT_DOWN").type = "ORBITDOWN"
         layout.operator("view3d.view_orbit", text="Orbit Up", icon="ORBIT_UP").type = "ORBITUP"
@@ -12484,6 +12523,7 @@ classes = (
     VIEW3D_MT_view_cameras,
     VIEW3D_MT_view_pie_menus,  # bfa menu
     VIEW3D_MT_view_navigation_legacy,  # bfa menu
+    VIEW3D_MT_view_navigation_gizmo_modes,  # bfa menu
     VIEW3D_MT_view_navigation,
     VIEW3D_MT_view_align,
     VIEW3D_MT_view_align_selected,
