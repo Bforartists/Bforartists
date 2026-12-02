@@ -184473,3 +184473,47 @@ msgstr "選択間をカーブ"
 msgctxt "Operator"
 msgid "Fit to Annotation"
 msgstr "アノテーションにフィット"
+
+# BFA - machine translated, please review
+msgid "Gizmo Modes"
+msgstr "ギズモモード"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Constrain to Plane"
+msgstr "平面に拘束"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Precision"
+msgstr "精密"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate / Extrude"
+msgstr "複製 / 押し出し"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate Linked / Duplicate"
+msgstr "リンク複製 / 複製"
+
+# BFA - machine translated, please review
+msgid "Hold the keys while dragging a handle of the Move, Rotate or Scale gizmo"
+msgstr "移動、回転、スケールのギズモのハンドルをドラッグする間、キーを押し続けます"
+
+# BFA - machine translated, please review
+msgid "Duplicate the selection (object mode) or extrude it (edit modes) before transforming"
+msgstr "トランスフォームの前に選択を複製（オブジェクトモード）または押し出し（編集モード）します"
+
+# BFA - machine translated, please review
+msgid "Make a linked duplicate (object mode) or a plain duplicate (edit modes) before transforming"
+msgstr "トランスフォームの前にリンク複製（オブジェクトモード）または通常の複製（編集モード）を作成します"
+
+# BFA - machine translated, please review
+msgid "Transform on the plane perpendicular to the axis handle, instead of along the axis"
+msgstr "軸に沿ってではなく、軸ハンドルに垂直な平面上でトランスフォームします"
+
+# BFA - machine translated, please review
+msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
+msgstr "精密モードでトランスフォームを開始します。キーをギズモのドラッグ後だけでなく、ドラッグ前から押しておけます"

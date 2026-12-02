@@ -136408,3 +136408,47 @@ msgstr "Eşit Aralıkla"
 msgctxt "Operator"
 msgid "To Circle"
 msgstr "Daireye"
+
+# BFA - machine translated, please review
+msgid "Gizmo Modes"
+msgstr "Gizmo Modları"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Constrain to Plane"
+msgstr "Düzleme Kısıtla"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Precision"
+msgstr "Hassasiyet"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate / Extrude"
+msgstr "Çoğalt / Ekstrüzyon"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate Linked / Duplicate"
+msgstr "Bağlantılı Çoğalt / Çoğalt"
+
+# BFA - machine translated, please review
+msgid "Hold the keys while dragging a handle of the Move, Rotate or Scale gizmo"
+msgstr "Taşı, Döndür veya Ölçekle gizmosunun bir tutamacını sürüklerken tuşları basılı tutun"
+
+# BFA - machine translated, please review
+msgid "Duplicate the selection (object mode) or extrude it (edit modes) before transforming"
+msgstr "Dönüştürmeden önce seçimi çoğaltır (nesne modu) veya ekstrüde eder (düzenleme modları)"
+
+# BFA - machine translated, please review
+msgid "Make a linked duplicate (object mode) or a plain duplicate (edit modes) before transforming"
+msgstr "Dönüştürmeden önce bağlantılı bir kopya (nesne modu) veya düz bir kopya (düzenleme modları) oluşturur"
+
+# BFA - machine translated, please review
+msgid "Transform on the plane perpendicular to the axis handle, instead of along the axis"
+msgstr "Eksen boyunca değil, eksen tutamacına dik düzlemde dönüştürür"
+
+# BFA - machine translated, please review
+msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
+msgstr "Dönüştürmeyi hassasiyet modunda başlatır; böylece tuş yalnızca sonrasında değil, gizmoyu sürüklemeden önce de basılı tutulabilir"

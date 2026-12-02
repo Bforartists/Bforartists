@@ -183002,3 +183002,47 @@ msgstr "Изогнуть между выделенными"
 msgctxt "Operator"
 msgid "Fit to Annotation"
 msgstr "Подогнать под аннотацию"
+
+# BFA - machine translated, please review
+msgid "Gizmo Modes"
+msgstr "Режимы манипулятора"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Constrain to Plane"
+msgstr "Ограничить плоскостью"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Precision"
+msgstr "Точность"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate / Extrude"
+msgstr "Дублировать / Экструдировать"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate Linked / Duplicate"
+msgstr "Дублировать со связью / Дублировать"
+
+# BFA - machine translated, please review
+msgid "Hold the keys while dragging a handle of the Move, Rotate or Scale gizmo"
+msgstr "Удерживайте клавиши при перетаскивании рукоятки манипулятора перемещения, вращения или масштаба"
+
+# BFA - machine translated, please review
+msgid "Duplicate the selection (object mode) or extrude it (edit modes) before transforming"
+msgstr "Дублировать выделение (объектный режим) или экструдировать его (режимы редактирования) перед трансформацией"
+
+# BFA - machine translated, please review
+msgid "Make a linked duplicate (object mode) or a plain duplicate (edit modes) before transforming"
+msgstr "Создать связанный дубликат (объектный режим) или обычный дубликат (режимы редактирования) перед трансформацией"
+
+# BFA - machine translated, please review
+msgid "Transform on the plane perpendicular to the axis handle, instead of along the axis"
+msgstr "Трансформировать в плоскости, перпендикулярной рукоятке оси, а не вдоль оси"
+
+# BFA - machine translated, please review
+msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
+msgstr "Начать трансформацию в режиме точности, чтобы клавишу можно было удерживать до перетаскивания манипулятора, а не только после"

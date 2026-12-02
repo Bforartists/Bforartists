@@ -182152,3 +182152,47 @@ msgstr "Courber entre la sélection"
 msgctxt "Operator"
 msgid "Fit to Annotation"
 msgstr "Ajuster à l’annotation"
+
+# BFA - machine translated, please review
+msgid "Gizmo Modes"
+msgstr "Modes du gizmo"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Constrain to Plane"
+msgstr "Contraindre au plan"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Precision"
+msgstr "Précision"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate / Extrude"
+msgstr "Dupliquer / Extruder"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate Linked / Duplicate"
+msgstr "Dupliquer avec liaison / Dupliquer"
+
+# BFA - machine translated, please review
+msgid "Hold the keys while dragging a handle of the Move, Rotate or Scale gizmo"
+msgstr "Maintenez les touches en faisant glisser une poignée du gizmo Déplacer, Tourner ou Redimensionner"
+
+# BFA - machine translated, please review
+msgid "Duplicate the selection (object mode) or extrude it (edit modes) before transforming"
+msgstr "Duplique la sélection (mode Objet) ou l’extrude (modes d’édition) avant la transformation"
+
+# BFA - machine translated, please review
+msgid "Make a linked duplicate (object mode) or a plain duplicate (edit modes) before transforming"
+msgstr "Crée une copie liée (mode Objet) ou une copie simple (modes d’édition) avant la transformation"
+
+# BFA - machine translated, please review
+msgid "Transform on the plane perpendicular to the axis handle, instead of along the axis"
+msgstr "Transforme sur le plan perpendiculaire à la poignée d’axe, au lieu de le long de l’axe"
+
+# BFA - machine translated, please review
+msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
+msgstr "Démarre la transformation en mode précision, pour que la touche puisse être maintenue avant de faire glisser le gizmo et pas seulement après"

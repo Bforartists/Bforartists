@@ -82223,3 +82223,47 @@ msgstr "Espaçar uniformemente"
 msgctxt "Operator"
 msgid "To Circle"
 msgstr "Para círculo"
+
+# BFA - machine translated, please review
+msgid "Gizmo Modes"
+msgstr "Modos do manipulador"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Constrain to Plane"
+msgstr "Restringir ao plano"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Precision"
+msgstr "Precisão"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate / Extrude"
+msgstr "Duplicar / Extrudar"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate Linked / Duplicate"
+msgstr "Duplicar vinculado / Duplicar"
+
+# BFA - machine translated, please review
+msgid "Hold the keys while dragging a handle of the Move, Rotate or Scale gizmo"
+msgstr "Mantenha as teclas pressionadas enquanto arrasta uma alça do manipulador de Mover, Rotacionar ou Escalonar"
+
+# BFA - machine translated, please review
+msgid "Duplicate the selection (object mode) or extrude it (edit modes) before transforming"
+msgstr "Duplica a seleção (modo Objeto) ou a extruda (modos de edição) antes de transformar"
+
+# BFA - machine translated, please review
+msgid "Make a linked duplicate (object mode) or a plain duplicate (edit modes) before transforming"
+msgstr "Cria uma duplicata vinculada (modo Objeto) ou uma duplicata simples (modos de edição) antes de transformar"
+
+# BFA - machine translated, please review
+msgid "Transform on the plane perpendicular to the axis handle, instead of along the axis"
+msgstr "Transforma no plano perpendicular à alça do eixo, em vez de ao longo do eixo"
+
+# BFA - machine translated, please review
+msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
+msgstr "Inicia a transformação no modo de precisão, para que a tecla possa ser mantida antes de arrastar o manipulador e não apenas depois"

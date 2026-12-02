@@ -1590,6 +1590,17 @@ static wmKeyMapItem *wm_keymap_item_find_props(const bContext *C,
     }
   }
 
+  /* BFA - The gizmo key-maps are run by the gizmo-map and never sit in a key-map handler, so the
+   * search above can't see them. Look in the key-map of the transform gizmos too, so the
+   * Navigation > Gizmo Modes menu shows the keys of the gizmo drag variants. */
+  if (found == nullptr && wm && STREQ(opname, "GIZMOGROUP_OT_gizmo_tweak")) {
+    wmKeyMap *keymap = WM_keymap_active(wm, WM_gizmo_keymap_generic_maybe_drag(wm));
+    found = wm_keymap_item_find_in_keymap(keymap, opname, properties, is_strict, params);
+    if (r_keymap) {
+      *r_keymap = found ? keymap : nullptr;
+    }
+  }
+
   return found;
 }
 

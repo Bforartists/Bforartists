@@ -73508,3 +73508,47 @@ msgstr "Gleichmäßig verteilen"
 msgctxt "Operator"
 msgid "To Circle"
 msgstr "Zu Kreis"
+
+# BFA - machine translated, please review
+msgid "Gizmo Modes"
+msgstr "Gizmo-Modi"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Constrain to Plane"
+msgstr "Auf Ebene beschränken"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Precision"
+msgstr "Präzision"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate / Extrude"
+msgstr "Duplizieren / Extrudieren"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate Linked / Duplicate"
+msgstr "Verknüpft duplizieren / Duplizieren"
+
+# BFA - machine translated, please review
+msgid "Hold the keys while dragging a handle of the Move, Rotate or Scale gizmo"
+msgstr "Die Tasten gedrückt halten, während ein Griff des Gizmos für Verschieben, Rotieren oder Skalieren gezogen wird"
+
+# BFA - machine translated, please review
+msgid "Duplicate the selection (object mode) or extrude it (edit modes) before transforming"
+msgstr "Dupliziert die Auswahl (Objektmodus) oder extrudiert sie (Bearbeitungsmodi) vor dem Transformieren"
+
+# BFA - machine translated, please review
+msgid "Make a linked duplicate (object mode) or a plain duplicate (edit modes) before transforming"
+msgstr "Erstellt ein verknüpftes Duplikat (Objektmodus) oder ein einfaches Duplikat (Bearbeitungsmodi) vor dem Transformieren"
+
+# BFA - machine translated, please review
+msgid "Transform on the plane perpendicular to the axis handle, instead of along the axis"
+msgstr "Transformiert auf der Ebene senkrecht zum Achsengriff statt entlang der Achse"
+
+# BFA - machine translated, please review
+msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
+msgstr "Startet die Transformation im Präzisionsmodus, sodass die Taste schon vor dem Ziehen des Gizmos gehalten werden kann und nicht erst danach"

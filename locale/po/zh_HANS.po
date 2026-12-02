@@ -183000,3 +183000,47 @@ msgstr "在所选之间弯曲"
 msgctxt "Operator"
 msgid "Fit to Annotation"
 msgstr "适配到标注"
+
+# BFA - machine translated, please review
+msgid "Gizmo Modes"
+msgstr "操纵件模式"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Constrain to Plane"
+msgstr "约束到平面"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Precision"
+msgstr "精确"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate / Extrude"
+msgstr "复制 / 挤出"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Duplicate Linked / Duplicate"
+msgstr "关联复制 / 复制"
+
+# BFA - machine translated, please review
+msgid "Hold the keys while dragging a handle of the Move, Rotate or Scale gizmo"
+msgstr "拖动移动、旋转或缩放操纵件的手柄时按住按键"
+
+# BFA - machine translated, please review
+msgid "Duplicate the selection (object mode) or extrude it (edit modes) before transforming"
+msgstr "在变换前复制所选项（物体模式）或将其挤出（编辑模式）"
+
+# BFA - machine translated, please review
+msgid "Make a linked duplicate (object mode) or a plain duplicate (edit modes) before transforming"
+msgstr "在变换前创建关联副本（物体模式）或普通副本（编辑模式）"
+
+# BFA - machine translated, please review
+msgid "Transform on the plane perpendicular to the axis handle, instead of along the axis"
+msgstr "在垂直于轴手柄的平面上变换，而不是沿轴变换"
+
+# BFA - machine translated, please review
+msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
+msgstr "以精确模式开始变换，这样可以在拖动操纵件之前就按住按键，而不只是在之后"
