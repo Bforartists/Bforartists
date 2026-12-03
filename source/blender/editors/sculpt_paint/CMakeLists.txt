@@ -26,6 +26,7 @@ set(SRC
   paint_curve_undo.cc
   paint_ops.cc
   paint_sample_color.cc
+  paint_stencil_gizmo.cc # BFA - stencil texture gizmo (#7164)
   paint_stroke.cc
   paint_utils.cc
   palette.cc
