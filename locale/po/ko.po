@@ -19934,8 +19934,10 @@ msgid "Clone"
 msgstr "복제"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
-msgstr "내부 클립보드에 저장된 스트로크의 사본 붙여넣기"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "클릭할 때마다 편집 모드에서 복사한 스트로크의 사본을 마우스 위치에 붙여넣기"
 
 
 msgid "Gpencil Settings"

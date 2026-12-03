@@ -21130,8 +21130,10 @@ msgid "Clone"
 msgstr "Clonar"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
-msgstr "Cola cópias dos traços armazenados na área de transferência"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Cola uma cópia dos traços copiados no modo de edição na posição do rato a cada clique"
 
 
 msgid "Gpencil Settings"

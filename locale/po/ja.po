@@ -21467,8 +21467,10 @@ msgid "Clone"
 msgstr "クローン"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
-msgstr "内部クリップボードに格納されたストロークのコピーを貼り付けます"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "編集モードでコピーしたストロークのコピーを、クリックするたびにマウス位置に貼り付けます"
 
 
 msgid "Gpencil Settings"

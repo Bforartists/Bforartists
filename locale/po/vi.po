@@ -20712,8 +20712,10 @@ msgid "Clone"
 msgstr "Rập Khuôn"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
-msgstr "Dán các bản sao của các nét đã được lưu trữ vào bảng nhớ tạm nội bộ"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Dán một bản sao của các nét vẽ đã sao chép trong Chế Độ Biên Soạn vào vị trí con trỏ chuột sau mỗi lần nhấp"
 
 
 msgid "Gpencil Settings"

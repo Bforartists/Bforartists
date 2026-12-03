@@ -113693,3 +113693,7 @@ msgstr "設定: {:s} 為 {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} 關"
+
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "每次點擊時，在滑鼠位置貼上在編輯模式下複製的筆觸副本"

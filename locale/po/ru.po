@@ -21127,8 +21127,10 @@ msgid "Clone"
 msgstr "Клонирование"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
-msgstr "Вставить копию штрихов из буфера обмена"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Вставлять копию штрихов, скопированных в режиме редактирования, в позицию курсора мыши при каждом щелчке"
 
 
 msgid "Gpencil Settings"
