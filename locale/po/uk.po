@@ -103772,12 +103772,8 @@ msgid "Also change the 1 shortcut that would end up on the same key as another i
 msgstr "Також змінити 1 скорочення, яке опиниться на тій самій клавіші, що й інше, в одному редакторі"
 
 # BFA - machine translated, please review
-msgid "{:d} of them now share the key in the same editor"
-msgstr "{:d} з них тепер ділять клавішу в одному редакторі"
-
-# BFA - machine translated, please review
-msgid "1 of them now shares the key in the same editor"
-msgstr "1 з них тепер ділить клавішу в одному редакторі"
+msgid "{:d} shortcuts of the list share the key in one editor"
+msgstr "{:d} скорочень зі списку використовують клавішу в одному редакторі"
 
 # BFA - machine translated, please review
 msgid "{:d} kept their key, in their editor another shortcut of the list has the new one"
@@ -103786,3 +103782,11 @@ msgstr "{:d} зберегли свою клавішу: у їхньому ред�
 # BFA - machine translated, please review
 msgid "1 kept its key, in its editor another shortcut of the list has the new one"
 msgstr "1 зберегло свою клавішу: в його редакторі інше скорочення зі списку має нову"
+
+# BFA - machine translated, please review
+msgid "{:d} already have this key"
+msgstr "{:d} вже мають цю клавішу"
+
+# BFA - machine translated, please review
+msgid "1 already has this key"
+msgstr "1 вже має цю клавішу"

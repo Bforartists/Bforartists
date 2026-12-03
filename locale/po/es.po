@@ -183414,12 +183414,8 @@ msgid "Also change the 1 shortcut that would end up on the same key as another i
 msgstr "Cambiar también el 1 atajo que acabaría en la misma tecla que otro en un mismo editor"
 
 # BFA - machine translated, please review
-msgid "{:d} of them now share the key in the same editor"
-msgstr "{:d} de ellos ahora comparten la tecla en el mismo editor"
-
-# BFA - machine translated, please review
-msgid "1 of them now shares the key in the same editor"
-msgstr "1 de ellos ahora comparte la tecla en el mismo editor"
+msgid "{:d} shortcuts of the list share the key in one editor"
+msgstr "{:d} atajos de la lista comparten la tecla en un editor"
 
 # BFA - machine translated, please review
 msgid "{:d} kept their key, in their editor another shortcut of the list has the new one"
@@ -183428,3 +183424,11 @@ msgstr "{:d} conservaron su tecla, en su editor otro atajo de la lista tiene la 
 # BFA - machine translated, please review
 msgid "1 kept its key, in its editor another shortcut of the list has the new one"
 msgstr "1 conservó su tecla, en su editor otro atajo de la lista tiene la nueva"
+
+# BFA - machine translated, please review
+msgid "{:d} already have this key"
+msgstr "{:d} ya tienen esta tecla"
+
+# BFA - machine translated, please review
+msgid "1 already has this key"
+msgstr "1 ya tiene esta tecla"

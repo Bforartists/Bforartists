@@ -184991,12 +184991,8 @@ msgid "Also change the 1 shortcut that would end up on the same key as another i
 msgstr "同じエディターで別のショートカットと同じキーになる 1 件のショートカットも変更する"
 
 # BFA - machine translated, please review
-msgid "{:d} of them now share the key in the same editor"
-msgstr "そのうち {:d} 件が同じエディターでキーを共有するようになりました"
-
-# BFA - machine translated, please review
-msgid "1 of them now shares the key in the same editor"
-msgstr "そのうち 1 件が同じエディターでキーを共有するようになりました"
+msgid "{:d} shortcuts of the list share the key in one editor"
+msgstr "一覧の {:d} 件のショートカットが 1 つのエディターで同じキーを共有しています"
 
 # BFA - machine translated, please review
 msgid "{:d} kept their key, in their editor another shortcut of the list has the new one"
@@ -185005,3 +185001,11 @@ msgstr "{:d} 件は元のキーのままです。同じエディターで一覧�
 # BFA - machine translated, please review
 msgid "1 kept its key, in its editor another shortcut of the list has the new one"
 msgstr "1 件は元のキーのままです。同じエディターで一覧の別のショートカットが新しいキーを持っています"
+
+# BFA - machine translated, please review
+msgid "{:d} already have this key"
+msgstr "{:d} 件はすでにこのキーです"
+
+# BFA - machine translated, please review
+msgid "1 already has this key"
+msgstr "1 件はすでにこのキーです"

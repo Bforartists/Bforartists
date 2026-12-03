@@ -2516,6 +2516,7 @@ def draw_set_key_dialog(layout, op):
     split.prop(capture, "type", text="", full_event=True)
     kept = ()
     changes = None
+    already = 0
     if capture.type == 'NONE':
         sub = layout.row()
         sub.active = False
@@ -2531,6 +2532,7 @@ def draw_set_key_dialog(layout, op):
             1 for number, (_km, kmi, event) in enumerate(targets)
             if number not in kept and keymap_event_changes(kmi, event)
         )
+        already = sum(1 for _km, kmi, event in targets if not keymap_event_changes(kmi, event))
         _draw_set_key_clashes(
             layout, [target for number, target in enumerate(targets) if number not in kept], op, len(blocked),
             # BFA - "no other shortcut uses this key" is only said when it is true: something is ticked and the
@@ -2553,6 +2555,13 @@ def draw_set_key_dialog(layout, op):
         text=iface_("{:s}: {:d} of {:d} shortcuts will change").format(iface_(title), used, len(rows)),
         translate=False,
     )
+    # BFA - the ticked shortcuts that have the new key already, they are not counted above (#7154).
+    if already:
+        layout.label(
+            text=iface_("{:d} already have this key").format(already) if already > 1 else
+            iface_("1 already has this key"),
+            translate=False,
+        )
     is_open = op.show_shortcuts
     # An icon-only switch and a plain label, a switch with a text turns green while it is on.
     row = layout.row()

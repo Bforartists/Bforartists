@@ -74034,12 +74034,8 @@ msgid "Also change the 1 shortcut that would end up on the same key as another i
 msgstr "Auch das 1 Tastenkürzel ändern, das im selben Editor auf derselben Taste wie ein anderes landen würde"
 
 # BFA - machine translated, please review
-msgid "{:d} of them now share the key in the same editor"
-msgstr "{:d} davon teilen sich die Taste jetzt im selben Editor"
-
-# BFA - machine translated, please review
-msgid "1 of them now shares the key in the same editor"
-msgstr "1 davon teilt sich die Taste jetzt im selben Editor"
+msgid "{:d} shortcuts of the list share the key in one editor"
+msgstr "{:d} Tastenkürzel der Liste teilen die Taste in einem Editor"
 
 # BFA - machine translated, please review
 msgid "{:d} kept their key, in their editor another shortcut of the list has the new one"
@@ -74048,3 +74044,11 @@ msgstr "{:d} behielten ihre Taste, in ihrem Editor hat ein anderes Tastenkürzel
 # BFA - machine translated, please review
 msgid "1 kept its key, in its editor another shortcut of the list has the new one"
 msgstr "1 behielt seine Taste, in seinem Editor hat ein anderes Tastenkürzel der Liste die neue"
+
+# BFA - machine translated, please review
+msgid "{:d} already have this key"
+msgstr "{:d} haben diese Taste bereits"
+
+# BFA - machine translated, please review
+msgid "1 already has this key"
+msgstr "1 hat diese Taste bereits"
