@@ -73998,12 +73998,8 @@ msgid "Show the shortcut"
 msgstr "Das Tastenkürzel anzeigen"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts would get the same key in the same editor: only one of each would run"
-msgstr "{:d} dieser Tastenkürzel würden im selben Editor dieselbe Taste erhalten: nur eines davon würde ausgeführt"
-
-# BFA - machine translated, please review
-msgid "1 of these shortcuts would get the same key in the same editor: only one of each would run"
-msgstr "1 dieser Tastenkürzel würde im selben Editor dieselbe Taste erhalten: nur eines davon würde ausgeführt"
+msgid "{:d} of these shortcuts get the same key in the same editor: in each editor only one of them runs"
+msgstr "{:d} dieser Tastenkürzel erhalten im selben Editor dieselbe Taste: In jedem Editor wird nur eines davon ausgeführt"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"

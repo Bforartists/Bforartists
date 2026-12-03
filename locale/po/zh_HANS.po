@@ -183478,12 +183478,8 @@ msgid "Show the shortcut"
 msgstr "显示该快捷键"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts would get the same key in the same editor: only one of each would run"
-msgstr "这些快捷键中有 {:d} 个会在同一编辑器中使用同一个键：每对中只有一个会运行"
-
-# BFA - machine translated, please review
-msgid "1 of these shortcuts would get the same key in the same editor: only one of each would run"
-msgstr "这些快捷键中有 1 个会在同一编辑器中使用同一个键：每对中只有一个会运行"
+msgid "{:d} of these shortcuts get the same key in the same editor: in each editor only one of them runs"
+msgstr "这些快捷键中有 {:d} 个在同一编辑器中使用相同的按键:每个编辑器中只有一个会运行"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"

@@ -84942,12 +84942,8 @@ msgid "Show the shortcut"
 msgstr "Mostra la scorciatoia"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts would get the same key in the same editor: only one of each would run"
-msgstr "{:d} di queste scorciatoie avrebbero lo stesso tasto nello stesso editor: ne verrebbe eseguita solo una per coppia"
-
-# BFA - machine translated, please review
-msgid "1 of these shortcuts would get the same key in the same editor: only one of each would run"
-msgstr "1 di queste scorciatoie avrebbe lo stesso tasto nello stesso editor: ne verrebbe eseguita solo una per coppia"
+msgid "{:d} of these shortcuts get the same key in the same editor: in each editor only one of them runs"
+msgstr "{:d} di queste scorciatoie ricevono lo stesso tasto nello stesso editor: in ogni editor ne viene eseguita solo una"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"

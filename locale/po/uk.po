@@ -103736,12 +103736,8 @@ msgid "Show the shortcut"
 msgstr "Показати скорочення"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts would get the same key in the same editor: only one of each would run"
-msgstr "{:d} з цих скорочень отримали б ту саму клавішу в одному редакторі: з кожної пари спрацювало б лише одне"
-
-# BFA - machine translated, please review
-msgid "1 of these shortcuts would get the same key in the same editor: only one of each would run"
-msgstr "1 з цих скорочень отримало б ту саму клавішу в одному редакторі: з кожної пари спрацювало б лише одне"
+msgid "{:d} of these shortcuts get the same key in the same editor: in each editor only one of them runs"
+msgstr "{:d} із цих скорочень отримують ту саму клавішу в тому самому редакторі: у кожному редакторі працює лише одне з них"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"

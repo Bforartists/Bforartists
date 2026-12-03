@@ -136894,12 +136894,8 @@ msgid "Show the shortcut"
 msgstr "Kısayolu göster"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts would get the same key in the same editor: only one of each would run"
-msgstr "Bu kısayollardan {:d} tanesi aynı düzenleyicide aynı tuşu alırdı: her çiftten yalnızca biri çalışırdı"
-
-# BFA - machine translated, please review
-msgid "1 of these shortcuts would get the same key in the same editor: only one of each would run"
-msgstr "Bu kısayollardan 1 tanesi aynı düzenleyicide aynı tuşu alırdı: her çiftten yalnızca biri çalışırdı"
+msgid "{:d} of these shortcuts get the same key in the same editor: in each editor only one of them runs"
+msgstr "Bu kısayollardan {:d} tanesi aynı düzenleyicide aynı tuşu alıyor: her düzenleyicide yalnızca biri çalışır"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"

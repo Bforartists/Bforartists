@@ -183378,12 +183378,8 @@ msgid "Show the shortcut"
 msgstr "Mostrar el atajo"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts would get the same key in the same editor: only one of each would run"
-msgstr "{:d} de estos atajos tendrían la misma tecla en el mismo editor: solo uno de cada par se ejecutaría"
-
-# BFA - machine translated, please review
-msgid "1 of these shortcuts would get the same key in the same editor: only one of each would run"
-msgstr "1 de estos atajos tendría la misma tecla en el mismo editor: solo uno de cada par se ejecutaría"
+msgid "{:d} of these shortcuts get the same key in the same editor: in each editor only one of them runs"
+msgstr "{:d} de estos atajos reciben la misma tecla en el mismo editor: en cada editor solo se ejecuta uno de ellos"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"

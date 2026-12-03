@@ -182634,12 +182634,8 @@ msgid "Show the shortcut"
 msgstr "Afficher le raccourci"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts would get the same key in the same editor: only one of each would run"
-msgstr "{:d} de ces raccourcis auraient la même touche dans le même éditeur : un seul de chaque paire serait exécuté"
-
-# BFA - machine translated, please review
-msgid "1 of these shortcuts would get the same key in the same editor: only one of each would run"
-msgstr "1 de ces raccourcis aurait la même touche dans le même éditeur : un seul de chaque paire serait exécuté"
+msgid "{:d} of these shortcuts get the same key in the same editor: in each editor only one of them runs"
+msgstr "{:d} de ces raccourcis reçoivent la même touche dans le même éditeur : dans chaque éditeur, un seul d'entre eux s'exécute"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
