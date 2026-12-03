@@ -22,6 +22,7 @@ from bl_ui.properties_grease_pencil_common import (
     AnnotationDataPanel,
     AnnotationOnionSkin,
     GreasePencilMaterialsPanel,
+    draw_grease_pencil_snap_pie,  # BFA - Grease Pencil edit mode snap pie
 )
 from bl_ui.space_toolsystem_common import (
     ToolActivePanelHelper,
@@ -8705,9 +8706,14 @@ class VIEW3D_MT_orientations_pie(Menu):
 class VIEW3D_MT_snap_pie(Menu):
     bl_label = "Snap"
 
-    def draw(self, _context):
+    def draw(self, context):
         layout = self.layout
         pie = layout.menu_pie()
+
+        # BFA - Grease Pencil has its own snap operators, the view3d.snap_selected_* ones do not work on it
+        if context.mode == 'EDIT_GREASE_PENCIL':
+            draw_grease_pencil_snap_pie(pie)
+            return
 
         pie.operator("view3d.snap_cursor_to_grid", text="Cursor to Grid", icon="CURSORTOGRID")
         pie.operator(
