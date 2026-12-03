@@ -673,8 +673,8 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
                 ))
             elif held:
                 self.report({'WARNING'}, (
-                    rpt_("{:d} kept their key, another one of the list would have blocked them").format(held) if
-                    held > 1 else rpt_("1 kept its key, another one of the list would have blocked it")
+                    rpt_("{:d} kept their key, they would never have run with the new one").format(held) if
+                    held > 1 else rpt_("1 kept its key, it would never have run with the new one")
                 ))
             else:
                 self.report({'INFO'}, "The shortcuts already have this key, nothing was changed")
@@ -704,8 +704,8 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
             )
         elif held:
             text += ". " + (
-                rpt_("{:d} kept their key, another one of the list would have blocked them").format(held) if
-                held > 1 else rpt_("1 kept its key, another one of the list would have blocked it")
+                rpt_("{:d} kept their key, they would never have run with the new one").format(held) if
+                held > 1 else rpt_("1 kept its key, it would never have run with the new one")
             )
         self.report({'WARNING'} if (others or gone or copies or held or (self.give_blocked and blocked)) else {'INFO'},
                     text)
