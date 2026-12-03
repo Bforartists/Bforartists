@@ -84604,3 +84604,28 @@ msgstr "Non è stato possibile annullare la modifica della scorciatoia, le scorc
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
 msgstr "Non è stato possibile ripetere la modifica della scorciatoia, le scorciatoie di \"{:s}\" sono state reimpostate"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Radius"
+msgstr "Raggio Pennello"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mask Texture Brush Angle"
+msgstr "Angolo Pennello Texture Maschera"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Weight"
+msgstr "Peso Pennello"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Color Picker"
+msgstr "Selettore colore"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Swap Colors"
+msgstr "Scambia colori"

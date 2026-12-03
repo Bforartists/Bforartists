@@ -201,9 +201,22 @@ def draw_modetext(self, context, obj):
                 elif item == 'brush.stencil_control' and km.properties.mode == 'TRANSLATION' and km.properties.texmode == 'SECONDARY':
                     self.stencil_control_translate_sec = handle_keys(km, self.stencil_control_translate_sec)
 
+                # BFA - Scale, Rotate and their secondary variants (#5931): primary keys have no texmode set
                 # ------------- Stencil Brush control Scale
-                elif item == 'brush.stencil_control' and km.properties.mode == 'SCALE' and km.properties.texmode == 'SECONDARY':
+                elif item == 'brush.stencil_control' and km.properties.mode == 'SCALE' and km.properties.texmode == 'PRIMARY':
                     self.stencil_control_scale = handle_keys(km, self.stencil_control_scale)
+
+                # ------------- Stencil Brush control Rotate
+                elif item == 'brush.stencil_control' and km.properties.mode == 'ROTATION' and km.properties.texmode == 'PRIMARY':
+                    self.stencil_control_rotate = handle_keys(km, self.stencil_control_rotate)
+
+                # ------------- Stencil Brush control Scale Secondary
+                elif item == 'brush.stencil_control' and km.properties.mode == 'SCALE' and km.properties.texmode == 'SECONDARY':
+                    self.stencil_control_scale_sec = handle_keys(km, self.stencil_control_scale_sec)
+
+                # ------------- Stencil Brush control Rotate Secondary
+                elif item == 'brush.stencil_control' and km.properties.mode == 'ROTATION' and km.properties.texmode == 'SECONDARY':
+                    self.stencil_control_rotate_sec = handle_keys(km, self.stencil_control_rotate_sec)
 
     # ----------------------------------------- Vertex Paint Section -------------------------------------
     keymaps_VERTEXPAINT = wm.keyconfigs.active.keymaps['Vertex Paint']
@@ -608,8 +621,11 @@ def draw_modetext(self, context, obj):
             "------",
             "Texture, Brush Mapping in Stencil mode:",
             "Move - " + self.stencil_control_translate,
+            "Rotate - " + self.stencil_control_rotate,
+            "Scale - " + self.stencil_control_scale,
             "Move Secondary - " + self.stencil_control_translate_sec,
-            "Scale - " + self.stencil_control_scale
+            "Rotate Secondary - " + self.stencil_control_rotate_sec,
+            "Scale Secondary - " + self.stencil_control_scale_sec
             ]))
     elif mode == 'VERTEX_PAINT':
         texts.append(([
@@ -885,6 +901,9 @@ class IH_OT_DrawImportantHotkeysModal(bpy.types.Operator):
         self.stencil_control_translate = NOT_FOUND_STRING
         self.stencil_control_translate_sec = NOT_FOUND_STRING
         self.stencil_control_scale = NOT_FOUND_STRING
+        self.stencil_control_rotate = NOT_FOUND_STRING
+        self.stencil_control_scale_sec = NOT_FOUND_STRING
+        self.stencil_control_rotate_sec = NOT_FOUND_STRING
         # Vertex Paint
         self.vertexpaint_brush_size = NOT_FOUND_STRING
         self.vertexpaint_brush_strength = NOT_FOUND_STRING

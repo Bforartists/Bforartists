@@ -184625,3 +184625,23 @@ msgstr "ショートカットの変更を元に戻せませんでした。\"{:s}
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
 msgstr "ショートカットの変更をやり直せませんでした。\"{:s}\" のショートカットはリセットされました"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mask Texture Brush Angle"
+msgstr "マスクテクスチャブラシの角度"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Weight"
+msgstr "ブラシのウェイト"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Radius"
+msgstr "ブラシ半径"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Color Picker"
+msgstr "カラーピッカー"

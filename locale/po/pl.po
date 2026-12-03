@@ -183052,3 +183052,23 @@ msgstr "Nie udało się cofnąć zmiany skrótu, skróty w \"{:s}\" zostały zre
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
 msgstr "Nie udało się ponowić zmiany skrótu, skróty w \"{:s}\" zostały zresetowane"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mask Texture Brush Angle"
+msgstr "Kąt pędzla tekstury maski"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Weight"
+msgstr "Waga pędzla"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Radius"
+msgstr "Promień pędzla"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Color Picker"
+msgstr "Selektor kolorów"
