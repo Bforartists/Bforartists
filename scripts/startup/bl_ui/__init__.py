@@ -180,7 +180,6 @@ def register():
         name="Shortcut Conflicts",
         description="Show only the shortcuts that use the same key as another shortcut, "
         "so one of them may never run",
-        options={'SKIP_SAVE'},
     )
 
     WindowManager.addon_search = StringProperty(

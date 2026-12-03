@@ -782,16 +782,18 @@ def draw_kmi(display_keymaps, kc, km, kmi, layout, level, *, title=None):  # BFA
         row.separator()
         row.alert = not kmi.propvalue
         row.prop(kmi, "propvalue", text="")
-        _draw_conflict_marker(row, display_keymaps, km, kmi)  # BFA - (#7152).
+        if _in_keymap_editor:  # BFA - (#7152).
+            _draw_conflict_marker(row, display_keymaps, km, kmi)
     else:
         if is_op_available:
             # BFA - readable title in place of the plain operator name, to tell shortcuts of the same
             # operator apart without expanding them (#7149). The API name stays in the expanded row.
             row.label(text=title or keymap_item_title(km, kmi), translate=False)
-            _draw_conflict_marker(row, display_keymaps, km, kmi)  # BFA - (#7152).
+            if _in_keymap_editor:  # BFA - only in the Keymap editor, add-ons call `draw_kmi` too (#7152).
+                _draw_conflict_marker(row, display_keymaps, km, kmi)
             # BFA - show which add-on a shortcut comes from (#7151).
             # Only in the Keymap editor, add-ons also call `draw_kmi` from their own preferences.
-            if _draw_addon_labels and keymap_item_is_from_addon(km, kmi):
+            if _in_keymap_editor and keymap_item_is_from_addon(km, kmi):
                 subrow = row.row(align=True)
                 subrow.alignment = 'RIGHT'
                 subrow.active = False
@@ -835,7 +837,8 @@ def draw_kmi(display_keymaps, kc, km, kmi, layout, level, *, title=None):  # BFA
     # Add margin to space the buttons from the scroll-bar.
     row.separator(factor=0.25 if kmi.show_expanded else 1.0)
 
-    _draw_conflict_message(display_keymaps, km, kmi, col)  # BFA - (#7152).
+    if _in_keymap_editor:  # BFA - (#7152).
+        _draw_conflict_message(display_keymaps, km, kmi, col)
 
     # Expanded, additional event settings
     if kmi.show_expanded:
@@ -1222,8 +1225,9 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addo
 _kmi_addon_index_cache = {}
 # {(operator idname, name of the menu or panel it opens): add-on name}.
 _kmi_addon_name_cache = {}
-# True only while the Keymap editor draws its list, so `draw_kmi` called by add-ons shows no add-on label.
-_draw_addon_labels = False
+# True only while the Keymap editor draws its list, so `draw_kmi` called by add-ons shows neither the add-on
+# label nor the conflict marker and message, and does not compute the conflicts (#7151, #7152).
+_in_keymap_editor = False
 
 
 def _kmi_properties_signature(kmi):
@@ -1409,6 +1413,28 @@ def _km_conflict_kind(key_a, modal_a, key_b, modal_b, ancestors):
     return None
 
 
+def _kmi_any_fields(kmi):
+    """The parts of an event that this item matches whatever they are."""
+    anything = kmi.any
+    fields = {
+        "shift": anything or kmi.shift == -1,
+        "ctrl": anything or kmi.ctrl == -1,
+        "alt": anything or kmi.alt == -1,
+        "oskey": anything or kmi.oskey == -1,
+        "hyper": anything or getattr(kmi, "hyper", 0) == -1,
+        "value": kmi.value == 'ANY',
+        "direction": kmi.direction == 'ANY',
+    }
+    return {name for name, is_any in fields.items() if is_any}
+
+
+def _kmi_more_specific(kmi, kmi_other):
+    """True if `kmi_other` matches the same events as `kmi` only because it takes "any" of something."""
+    any_a = _kmi_any_fields(kmi)
+    any_b = _kmi_any_fields(kmi_other)
+    return bool(any_b - any_a) and not (any_a - any_b)
+
+
 def keymap_conflicts(display_keymaps=None):
     """
     The shortcuts that share a key: (conflicts, seeds, pairs), see `_kmi_conflict_cache`.
@@ -1431,10 +1457,10 @@ def keymap_conflicts(display_keymaps=None):
         km = km.active()
         key = _km_key(km)
         modal = km.is_modal
-        for kmi in km.keymap_items:
+        for index, kmi in enumerate(km.keymap_items):
             if not kmi.active or kmi.type == 'NONE' or kmi.map_type in {'TIMER', 'TEXTINPUT'}:
                 continue
-            entry = (key, modal, km, kmi)
+            entry = (key, modal, km, kmi, index)
             buckets.setdefault(kmi.type, []).append(entry)
             if kmi.is_user_defined or kmi.is_user_modified or keymap_item_is_from_addon(km, kmi):
                 seeds.append(entry)
@@ -1442,8 +1468,8 @@ def keymap_conflicts(display_keymaps=None):
     conflicts = {}
     seed_keys = set()
     pairs = set()
-    for key, modal, km, kmi in seeds:
-        for key_other, modal_other, km_other, kmi_other in buckets[kmi.type]:
+    for key, modal, km, kmi, index in seeds:
+        for key_other, modal_other, km_other, kmi_other, index_other in buckets[kmi.type]:
             if kmi_other.id == kmi.id and key_other == key:
                 continue
             pair = frozenset(((key, kmi.id), (key_other, kmi_other.id)))
@@ -1458,6 +1484,14 @@ def keymap_conflicts(display_keymaps=None):
                     continue
             elif kmi.idname == kmi_other.idname and _kmi_properties_signature(kmi) == _kmi_properties_signature(kmi_other):
                 continue
+            # Items of a key map are tried in order and the first that runs wins, so a specific shortcut
+            # placed before a catch-all one ("any" modifier or value) is the usual "specific first,
+            # general fallback" and no conflict. In the other order the specific one may never run.
+            if key_other == key and not modal:
+                if index < index_other and _kmi_more_specific(kmi, kmi_other):
+                    continue
+                if index_other < index and _kmi_more_specific(kmi_other, kmi):
+                    continue
             pairs.add(pair)
             certain = kind == 'CERTAIN'
             conflicts.setdefault((key, kmi.id), []).append((key_other, kmi_other.id, certain))
@@ -1600,7 +1634,7 @@ def draw_keymaps(context, layout):
     filter_text = spref.filter_text.strip()
     # BFA - the add-on shortcuts filter lists the shortcuts like a search does (#7151).
     # Names are cleared too, they go stale after a language change or an add-on reload.
-    global _draw_addon_labels
+    global _in_keymap_editor
     _kmi_addon_index_cache.clear()
     _kmi_addon_name_cache.clear()
     filter_addons = wm.keymap_filter_addons
@@ -1610,7 +1644,7 @@ def draw_keymaps(context, layout):
     filter_conflicts = wm.keymap_filter_conflicts
     if not filter_conflicts:
         _kmi_conflict_focus = None
-    _draw_addon_labels = True
+    _in_keymap_editor = True
     try:
         if filter_text or filter_addons or filter_conflicts:
             filter_text = filter_text.lower()
@@ -1622,7 +1656,7 @@ def draw_keymaps(context, layout):
             draw_hierarchy(display_keymaps, layout)
             ok = True
     finally:
-        _draw_addon_labels = False
+        _in_keymap_editor = False
 
     # go back and fill in rowsub
     # BFA - half of the row for the radio buttons, half for the search field and the Filters dropdown (#7151).
@@ -1643,14 +1677,17 @@ def draw_keymaps(context, layout):
     elif spref.filter_type == 'KEY':
         search_placeholder = iface_("Search by Key-Binding")
     searchrow.prop(spref, "filter_text", text="", icon='VIEWZOOM', placeholder=search_placeholder)
-    # BFA - dropdown with the filters, only the icon while none is on, the add-on filter is the only one for now
+    # BFA - dropdown with the filters, only the icon while none is on, the names of the filters that are on
     # (#7151). To add a filter: add its property to `USERPREF_PT_keymap_filters` and a line to `active_filters`.
     active_filters = []
     if filter_addons:
         active_filters.append(iface_("Add-ons"))
+    if filter_conflicts:  # BFA - (#7152).
+        active_filters.append(iface_("Conflicts"))
     filterrow = rowsubsub.row(align=True)
     if active_filters:
-        filterrow.ui_units_x = 5.0  # Room for the names, else the button takes most of the search field.
+        # Room for the names, else the button takes most of the search field.
+        filterrow.ui_units_x = 5.0 if len(active_filters) == 1 else 9.0
     filterrow.popover(
         panel="USERPREF_PT_keymap_filters",
         text=", ".join(active_filters),
