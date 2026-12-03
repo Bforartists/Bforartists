@@ -74004,3 +74004,19 @@ msgstr "{:d} dieser Tastenkürzel würden die Taste im selben Editor teilen"
 # BFA - machine translated, please review
 msgid "1 of these shortcuts would share the key in the same editor"
 msgstr "1 dieser Tastenkürzel würde die Taste im selben Editor teilen"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts stay as they are, they would become copies of another one"
+msgstr "{:d} Tastenkürzel bleiben unverändert, sie würden zu Kopien eines anderen werden"
+
+# BFA - machine translated, please review
+msgid "1 shortcut stays as it is, it would become a copy of another one"
+msgstr "1 Tastenkürzel bleibt unverändert, es würde zur Kopie eines anderen werden"
+
+# BFA - machine translated, please review
+msgid "{:d} left as they are, they would have become copies"
+msgstr "{:d} blieben unverändert, sie wären zu Kopien geworden"
+
+# BFA - machine translated, please review
+msgid "1 left as it is, it would have become a copy"
+msgstr "1 blieb unverändert, es wäre zur Kopie geworden"

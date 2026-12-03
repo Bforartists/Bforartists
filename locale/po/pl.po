@@ -183384,3 +183384,19 @@ msgstr "{:d} z tych skrótów współdzieliłoby klawisz w tym samym edytorze"
 # BFA - machine translated, please review
 msgid "1 of these shortcuts would share the key in the same editor"
 msgstr "1 z tych skrótów współdzieliłby klawisz w tym samym edytorze"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts stay as they are, they would become copies of another one"
+msgstr "Skróty, które pozostają bez zmian, bo stałyby się kopiami innego: {:d}"
+
+# BFA - machine translated, please review
+msgid "1 shortcut stays as it is, it would become a copy of another one"
+msgstr "1 skrót pozostaje bez zmian, bo stałby się kopią innego"
+
+# BFA - machine translated, please review
+msgid "{:d} left as they are, they would have become copies"
+msgstr "Pozostawiono bez zmian (byłyby kopiami): {:d}"
+
+# BFA - machine translated, please review
+msgid "1 left as it is, it would have become a copy"
+msgstr "1 pozostawiono bez zmian, bo byłby kopią"

@@ -82727,3 +82727,19 @@ msgstr "{:d} destes atalhos compartilhariam a tecla no mesmo editor"
 # BFA - machine translated, please review
 msgid "1 of these shortcuts would share the key in the same editor"
 msgstr "1 destes atalhos compartilharia a tecla no mesmo editor"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts stay as they are, they would become copies of another one"
+msgstr "{:d} atalhos ficam como estão, virariam cópias de outro"
+
+# BFA - machine translated, please review
+msgid "1 shortcut stays as it is, it would become a copy of another one"
+msgstr "1 atalho fica como está, viraria uma cópia de outro"
+
+# BFA - machine translated, please review
+msgid "{:d} left as they are, they would have become copies"
+msgstr "{:d} ficaram como estão, teriam virado cópias"
+
+# BFA - machine translated, please review
+msgid "1 left as it is, it would have become a copy"
+msgstr "1 ficou como está, teria virado uma cópia"

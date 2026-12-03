@@ -103742,3 +103742,19 @@ msgstr "{:d} з цих скорочень ділили б клавішу в од
 # BFA - machine translated, please review
 msgid "1 of these shortcuts would share the key in the same editor"
 msgstr "1 з цих скорочень ділило б клавішу в одному редакторі"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts stay as they are, they would become copies of another one"
+msgstr "Скорочень, що залишаються як є, бо стали б копіями іншого: {:d}"
+
+# BFA - machine translated, please review
+msgid "1 shortcut stays as it is, it would become a copy of another one"
+msgstr "1 скорочення залишається як є, бо стало б копією іншого"
+
+# BFA - machine translated, please review
+msgid "{:d} left as they are, they would have become copies"
+msgstr "Залишено без змін (стали б копіями): {:d}"
+
+# BFA - machine translated, please review
+msgid "1 left as it is, it would have become a copy"
+msgstr "1 залишено без змін, бо стало б копією"

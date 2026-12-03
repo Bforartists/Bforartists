@@ -183484,3 +183484,19 @@ msgstr "这些快捷键中有 {:d} 个会在同一编辑器中共用该键"
 # BFA - machine translated, please review
 msgid "1 of these shortcuts would share the key in the same editor"
 msgstr "这些快捷键中有 1 个会在同一编辑器中共用该键"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts stay as they are, they would become copies of another one"
+msgstr "有 {:d} 个快捷键保持原样，因为它们会变成另一个快捷键的副本"
+
+# BFA - machine translated, please review
+msgid "1 shortcut stays as it is, it would become a copy of another one"
+msgstr "有 1 个快捷键保持原样，因为它会变成另一个快捷键的副本"
+
+# BFA - machine translated, please review
+msgid "{:d} left as they are, they would have become copies"
+msgstr "有 {:d} 个保持原样，因为它们会变成副本"
+
+# BFA - machine translated, please review
+msgid "1 left as it is, it would have become a copy"
+msgstr "有 1 个保持原样，因为它会变成副本"

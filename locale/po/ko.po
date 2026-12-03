@@ -167456,3 +167456,19 @@ msgstr "이 단축키 중 {:d}개가 같은 편집기에서 키를 공유하게 
 # BFA - machine translated, please review
 msgid "1 of these shortcuts would share the key in the same editor"
 msgstr "이 단축키 중 1개가 같은 편집기에서 키를 공유하게 됩니다"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts stay as they are, they would become copies of another one"
+msgstr "단축키 {:d}개는 다른 단축키의 복사본이 되므로 그대로 둡니다"
+
+# BFA - machine translated, please review
+msgid "1 shortcut stays as it is, it would become a copy of another one"
+msgstr "단축키 1개는 다른 단축키의 복사본이 되므로 그대로 둡니다"
+
+# BFA - machine translated, please review
+msgid "{:d} left as they are, they would have become copies"
+msgstr "{:d}개는 복사본이 되므로 그대로 두었습니다"
+
+# BFA - machine translated, please review
+msgid "1 left as it is, it would have become a copy"
+msgstr "1개는 복사본이 되므로 그대로 두었습니다"

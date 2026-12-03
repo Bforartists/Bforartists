@@ -640,6 +640,10 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
                 self.report({'INFO'}, "No shortcut was ticked, nothing was changed")
             return {'CANCELLED'}
 
+        # BFA - Blender merges a shortcut that becomes a copy of another one of its key map and the shortcut is
+        # gone, so these are left as they are. The same function as the preview of the dialog, so they agree.
+        copies = rna_keymap_ui.keymap_event_copies(chosen)
+        chosen = [item for number, item in enumerate(chosen) if number not in copies]
         # The same rules as the preview of the dialog, found before the keys change.
         others = len({(km.name, kmi.id) for _n, km, kmi, _c, _w in rna_keymap_ui.keymap_event_clashes(chosen)})
         # All the edits are made here, so the undo of the Keymap editor takes them back in one step.
@@ -647,7 +651,13 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
 
         context.preferences.is_dirty = True
         if not changed:
-            self.report({'INFO'}, "The shortcuts already have this key, nothing was changed")
+            if copies:
+                self.report({'WARNING'}, (
+                    rpt_("{:d} left as they are, they would have become copies").format(len(copies)) if
+                    len(copies) > 1 else rpt_("1 left as it is, it would have become a copy")
+                ))
+            else:
+                self.report({'INFO'}, "The shortcuts already have this key, nothing was changed")
             return {'FINISHED'}
         # One sentence for what was changed, one for each thing to know about it.
         text = rpt_("Changed {:d} shortcuts").format(changed) if changed > 1 else rpt_("Changed 1 shortcut")
@@ -661,7 +671,12 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
                 rpt_("{:d} shortcuts were removed in the meantime").format(gone) if gone > 1 else
                 rpt_("1 shortcut was removed in the meantime")
             )
-        self.report({'WARNING'} if (others or gone) else {'INFO'}, text)
+        if copies:
+            text += ". " + (
+                rpt_("{:d} left as they are, they would have become copies").format(len(copies)) if
+                len(copies) > 1 else rpt_("1 left as it is, it would have become a copy")
+            )
+        self.report({'WARNING'} if (others or gone or copies) else {'INFO'}, text)
         return {'FINISHED'}
 
 

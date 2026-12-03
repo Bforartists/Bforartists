@@ -184961,3 +184961,19 @@ msgstr "これらのショートカットのうち {:d} 件が同じエディタ
 # BFA - machine translated, please review
 msgid "1 of these shortcuts would share the key in the same editor"
 msgstr "これらのショートカットのうち 1 件が同じエディターで同じキーを共有します"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts stay as they are, they would become copies of another one"
+msgstr "{:d} 件のショートカットは、別のショートカットのコピーになってしまうため、そのままにします"
+
+# BFA - machine translated, please review
+msgid "1 shortcut stays as it is, it would become a copy of another one"
+msgstr "1 件のショートカットは、別のショートカットのコピーになってしまうため、そのままにします"
+
+# BFA - machine translated, please review
+msgid "{:d} left as they are, they would have become copies"
+msgstr "{:d} 件はコピーになってしまうため、そのままにしました"
+
+# BFA - machine translated, please review
+msgid "1 left as it is, it would have become a copy"
+msgstr "1 件はコピーになってしまうため、そのままにしました"
