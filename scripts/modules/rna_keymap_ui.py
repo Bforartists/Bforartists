@@ -739,19 +739,33 @@ def draw_keymaps(context, layout):
         ok = True
 
     # go back and fill in rowsub
+    # BFA - half of the row for the radio buttons, half for the search field and the Filters dropdown (#7151).
+    rowsub = rowsub.split(factor=0.5, align=False)
     rowsubsub = rowsub.row(align=True)
     rowsubsub.prop(spref, "filter_type", expand=True)  # bfa - radio buttons instead of dropdown
     rowsubsub = rowsub.row(align=True)
+    searchrow = rowsubsub.row(align=True)
     if not ok:
-        rowsubsub.alert = True
+        searchrow.alert = True
     search_placeholder = ""
     if spref.filter_type == 'NAME':
         search_placeholder = iface_("Search by Name")
     elif spref.filter_type == 'KEY':
         search_placeholder = iface_("Search by Key-Binding")
-    rowsubsub.prop(spref, "filter_text", text="", icon='VIEWZOOM', placeholder=search_placeholder)
-    # BFA - toggle to show only the shortcuts of add-ons (#7151).
-    rowsub.prop(wm, "keymap_filter_addons", text="Add-ons", icon='PLUGIN', toggle=True)
+    searchrow.prop(spref, "filter_text", text="", icon='VIEWZOOM', placeholder=search_placeholder)
+    # BFA - dropdown with the filters, only the icon while none is on, the add-on filter is the only one for now
+    # (#7151). To add a filter: add its property to `USERPREF_PT_keymap_filters` and a line to `active_filters`.
+    active_filters = []
+    if filter_addons:
+        active_filters.append(iface_("Add-ons"))
+    filterrow = rowsubsub.row(align=True)
+    if active_filters:
+        filterrow.ui_units_x = 5.0  # Room for the names, else the button takes most of the search field.
+    filterrow.popover(
+        panel="USERPREF_PT_keymap_filters",
+        text=", ".join(active_filters),
+        icon='FILTER',
+    )
 
     if not (filter_text or filter_addons):  # BFA - also hidden by the add-on shortcuts filter.
         # When the keyconfig defines its own preferences.

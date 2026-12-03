@@ -183,6 +183,22 @@ class USERPREF_PT_save_preferences(Panel):
         USERPREF_HT_header.draw_buttons(layout, context)
 
 
+# BFA - Only a popover, the filters of the Keymap editor (#7151).
+class USERPREF_PT_keymap_filters(Panel):
+    bl_label = "Filters"
+
+    bl_space_type = 'PREFERENCES'
+    bl_region_type = 'HEADER'
+    bl_ui_units_x = 12
+
+    def draw(self, context):
+        layout = self.layout
+        wm = context.window_manager
+
+        # BFA - one line per filter, add new filters here.
+        layout.prop(wm, "keymap_filter_addons")
+
+
 # -----------------------------------------------------------------------------
 # Min-In Helpers
 
@@ -3284,6 +3300,7 @@ classes = (
     USERPREF_HT_header,
     USERPREF_PT_navigation_bar,
     USERPREF_PT_save_preferences,
+    USERPREF_PT_keymap_filters,  # BFA - Keymap filters popover (#7151).
     USERPREF_MT_editor_menus,
     USERPREF_MT_view,
     USERPREF_MT_save_load,
