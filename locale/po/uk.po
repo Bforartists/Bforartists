@@ -103376,3 +103376,11 @@ msgstr "Не вдалося скасувати зміну швидкої кла�
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, nothing was changed"
 msgstr "Не вдалося повторити зміну швидкої клавіші, нічого не змінено"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "Не вдалося скасувати зміну швидкої клавіші, швидкі клавіші \"{:s}\" скинуто"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "Не вдалося повторити зміну швидкої клавіші, швидкі клавіші \"{:s}\" скинуто"

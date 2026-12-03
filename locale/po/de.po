@@ -73634,3 +73634,11 @@ msgstr "Die Änderung des Tastenkürzels konnte nicht rückgängig gemacht werde
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, nothing was changed"
 msgstr "Die Änderung des Tastenkürzels konnte nicht wiederholt werden, es wurde nichts geändert"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "Die Änderung des Tastenkürzels konnte nicht rückgängig gemacht werden, die Tastenkürzel von \"{:s}\" wurden zurückgesetzt"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "Die Änderung des Tastenkürzels konnte nicht wiederholt werden, die Tastenkürzel von \"{:s}\" wurden zurückgesetzt"

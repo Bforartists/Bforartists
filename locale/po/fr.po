@@ -182278,3 +182278,11 @@ msgstr "La modification du raccourci n’a pas pu être annulée, rien n’a ét
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, nothing was changed"
 msgstr "La modification du raccourci n’a pas pu être rétablie, rien n’a été modifié"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "La modification du raccourci n’a pas pu être annulée, les raccourcis de \"{:s}\" ont été réinitialisés"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "La modification du raccourci n’a pas pu être rétablie, les raccourcis de \"{:s}\" ont été réinitialisés"

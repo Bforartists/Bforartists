@@ -473,6 +473,12 @@ class PREFERENCES_OT_keymap_undo(Operator):
                 {'INFO'},
                 rpt_("Add-ons or keymap settings changed the shortcuts, the undo history was cleared"),
             )
+        elif status == 'RESET':
+            # BFA - the rollback of a failed step failed too, the user has to know which keymaps were reset.
+            self.report(
+                {'ERROR'},
+                rpt_("The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset").format(message),
+            )
         else:
             print("Keymap undo failed:", message)
             self.report({'ERROR'}, rpt_("The shortcut change could not be undone, nothing was changed"))
@@ -499,6 +505,12 @@ class PREFERENCES_OT_keymap_redo(Operator):
             self.report(
                 {'INFO'},
                 rpt_("Add-ons or keymap settings changed the shortcuts, the undo history was cleared"),
+            )
+        elif status == 'RESET':
+            # BFA - the rollback of a failed step failed too, the user has to know which keymaps were reset.
+            self.report(
+                {'ERROR'},
+                rpt_("The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset").format(message),
             )
         else:
             print("Keymap redo failed:", message)

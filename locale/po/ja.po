@@ -184599,3 +184599,11 @@ msgstr "ショートカットの変更を元に戻せませんでした。何も
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, nothing was changed"
 msgstr "ショートカットの変更をやり直せませんでした。何も変更されていません"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "ショートカットの変更を元に戻せませんでした。\"{:s}\" のショートカットはリセットされました"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "ショートカットの変更をやり直せませんでした。\"{:s}\" のショートカットはリセットされました"

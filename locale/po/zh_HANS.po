@@ -183126,3 +183126,11 @@ msgstr "无法撤销快捷键更改，未做任何更改"
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, nothing was changed"
 msgstr "无法重做快捷键更改，未做任何更改"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "无法撤销快捷键更改，\"{:s}\" 的快捷键已重置"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "无法重做快捷键更改，\"{:s}\" 的快捷键已重置"

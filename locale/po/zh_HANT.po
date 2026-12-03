@@ -113731,3 +113731,11 @@ msgstr "無法復原快捷鍵變更，未做任何變更"
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, nothing was changed"
 msgstr "無法重做快捷鍵變更，未做任何變更"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "無法復原快捷鍵變更，\"{:s}\" 的快捷鍵已重設"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "無法重做快捷鍵變更，\"{:s}\" 的快捷鍵已重設"

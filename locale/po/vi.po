@@ -180246,3 +180246,11 @@ msgstr "Không thể hoàn tác thay đổi phím tắt, không có gì bị tha
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, nothing was changed"
 msgstr "Không thể làm lại thay đổi phím tắt, không có gì bị thay đổi"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "Không thể hoàn tác thay đổi phím tắt, phím tắt của \"{:s}\" đã được đặt lại"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "Không thể làm lại thay đổi phím tắt, phím tắt của \"{:s}\" đã được đặt lại"

@@ -136534,3 +136534,11 @@ msgstr "Kısayol değişikliği geri alınamadı, hiçbir şey değiştirilmedi"
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, nothing was changed"
 msgstr "Kısayol değişikliği yinelenemedi, hiçbir şey değiştirilmedi"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "Kısayol değişikliği geri alınamadı, \"{:s}\" kısayolları sıfırlandı"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "Kısayol değişikliği yinelenemedi, \"{:s}\" kısayolları sıfırlandı"

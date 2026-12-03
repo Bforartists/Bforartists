@@ -84578,3 +84578,11 @@ msgstr "Non è stato possibile annullare la modifica della scorciatoia, non è s
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, nothing was changed"
 msgstr "Non è stato possibile ripetere la modifica della scorciatoia, non è stato modificato nulla"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "Non è stato possibile annullare la modifica della scorciatoia, le scorciatoie di \"{:s}\" sono state reimpostate"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "Non è stato possibile ripetere la modifica della scorciatoia, le scorciatoie di \"{:s}\" sono state reimpostate"

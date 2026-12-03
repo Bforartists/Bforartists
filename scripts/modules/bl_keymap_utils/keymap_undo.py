@@ -421,8 +421,14 @@ def _check_state(kcs, current, target):
                 raise RestoreError("item {:d} of {:s} does not exist".format(kmi_id, key[0]))
 
 
+_rollback_failed = []
+
+
 def _restore_state(kcs, current, target):
+    """Apply `target`. When that fails the keymaps already changed are put back; the names of those that could not
+    be put back are left in `_rollback_failed`, they are at their defaults then."""
     touched = []
+    _rollback_failed.clear()
     try:
         for key in set(current) | set(target):
             cur = current.get(key)
@@ -437,6 +443,7 @@ def _restore_state(kcs, current, target):
             try:
                 _restore_keymap(kcs.user, key, current.get(key))
             except Exception as ex:
+                _rollback_failed.append(key[0])
                 _report_once(("rollback", key), ex)
         raise
 
@@ -463,10 +470,14 @@ def update(context):
         stale = _rebased(state, hist.current)
         if stale is not None:
             # The keymaps were reloaded: ids of the recorded steps do not apply anymore, the reload is no user change.
+            # Only worth a message when there were steps to lose.
+            had_steps = bool(hist.undo or hist.redo)
             hist.clear()
             hist.identity = identity
-            hist.stale = stale
+            hist.stale = stale if had_steps else None
         elif _changed(state, hist.current):
+            # A new edit after a reload starts a fresh history, the reload message does not apply to it anymore.
+            hist.stale = None
             hist.undo.append(hist.current)
             del hist.undo[:-HISTORY_LIMIT]
             hist.redo.clear()
@@ -491,7 +502,8 @@ def step(context, undo):
     """
     Undo or redo one step. Returns `(status, message)`, status is one of
     `'DONE'`, `'EMPTY'` (nothing to step), `'STALE'` (history cleared, add-ons or keymaps changed) or `'ERROR'`
-    (nothing was changed, history cleared, `message` is the technical detail).
+    (nothing was changed, history cleared, `message` is the technical detail) or `'RESET'` (the step failed and the
+    rollback failed too, `message` lists the keymaps left at their defaults, history cleared).
     """
     hist = _history
     kcs = context.window_manager.keyconfigs
@@ -524,6 +536,8 @@ def step(context, undo):
                 kcs.update()
             except Exception:
                 pass
+            if _rollback_failed:
+                return 'RESET', ", ".join(_rollback_failed)
             return 'ERROR', str(ex)
         source.pop()
         destination.append(current)

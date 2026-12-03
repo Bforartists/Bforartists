@@ -183026,3 +183026,11 @@ msgstr "No se pudo deshacer el cambio de atajo, no se modificó nada"
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, nothing was changed"
 msgstr "No se pudo rehacer el cambio de atajo, no se modificó nada"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "No se pudo deshacer el cambio de atajo, los atajos de \"{:s}\" se restablecieron"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "No se pudo rehacer el cambio de atajo, los atajos de \"{:s}\" se restablecieron"

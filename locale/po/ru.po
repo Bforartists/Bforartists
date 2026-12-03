@@ -183128,3 +183128,11 @@ msgstr "Не удалось отменить изменение сочетани
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, nothing was changed"
 msgstr "Не удалось повторить изменение сочетания клавиш, ничего не изменено"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "Не удалось отменить изменение сочетания клавиш, сочетания клавиш в \"{:s}\" сброшены"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "Не удалось повторить изменение сочетания клавиш, сочетания клавиш в \"{:s}\" сброшены"
