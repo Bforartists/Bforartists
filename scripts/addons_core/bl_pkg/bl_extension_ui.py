@@ -2170,7 +2170,7 @@ class USERPREF_MT_extensions_item(Menu):
                         ).module = addon_module_name
             case "asset-library":
                 if is_installed:
-                    props = layout.operator("extensions.package_asset_library_show", text="View Details", icon='ASSET') #BFA - added icon
+                    props = layout.operator("extensions.package_asset_library_show", text="View Details", icon='ASSET_MANAGER')  # BFA - added icon, same as the Asset Libraries tab
                     props.repo_index = repo_index
                     props.pkg_id = pkg_id
                     del props
