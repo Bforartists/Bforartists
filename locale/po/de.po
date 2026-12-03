@@ -73608,8 +73608,8 @@ msgid "Redo Shortcut Change"
 msgstr "Tastenkürzel-Änderung wiederholen"
 
 # BFA - machine translated, please review
-msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
-msgstr "Die letzte Änderung an den Tastenkürzeln rückgängig machen, etwa eine geänderte oder entfernte Taste, ein wiederhergestelltes oder neues Tastenkürzel"
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "Die letzte Änderung an den Tastenkürzeln rückgängig machen: eine geänderte Taste, ein entferntes, hinzugefügtes oder wiederhergestelltes Tastenkürzel"
 
 # BFA - machine translated, please review
 msgid "Redo the shortcut change that was undone last"
@@ -73624,9 +73624,13 @@ msgid "No shortcut change to redo"
 msgstr "Keine Tastenkürzel-Änderung zum Wiederholen"
 
 # BFA - machine translated, please review
-msgid "The shortcuts changed, the undo history was cleared"
-msgstr "Die Tastenkürzel haben sich geändert, der Rückgängig-Verlauf wurde gelöscht"
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "Add-ons oder Keymap-Einstellungen haben die Tastenkürzel geändert, der Rückgängig-Verlauf wurde gelöscht"
 
 # BFA - machine translated, please review
-msgid "The shortcuts could not be restored, the undo history was cleared: {:s}"
-msgstr "Die Tastenkürzel konnten nicht wiederhergestellt werden, der Rückgängig-Verlauf wurde gelöscht: {:s}"
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "Die Änderung des Tastenkürzels konnte nicht rückgängig gemacht werden, es wurde nichts geändert"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "Die Änderung des Tastenkürzels konnte nicht wiederholt werden, es wurde nichts geändert"

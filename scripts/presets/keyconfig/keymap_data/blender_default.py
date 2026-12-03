@@ -1387,6 +1387,10 @@ def km_preferences_nav(_params):
     items.extend([
         ("preferences.start_filter", {"type": 'F', "value": 'PRESS', "ctrl": True}, None),
         ("preferences.clear_filter", {"type": 'F', "value": 'PRESS', "alt": True}, None),
+        # BFA - Undo and Redo for the shortcut changes (#7153) also over the left navigation of the Preferences, so
+        # Ctrl+Z there does not reach the undo of the scene while the Keymap section is open.
+        ("preferences.keymap_undo", {"type": 'Z', "value": 'PRESS', "ctrl": True, "repeat": True}, None),
+        ("preferences.keymap_redo", {"type": 'Z', "value": 'PRESS', "shift": True, "ctrl": True, "repeat": True}, None),
     ])
 
     return keymap

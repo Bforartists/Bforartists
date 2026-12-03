@@ -103350,8 +103350,8 @@ msgid "Redo Shortcut Change"
 msgstr "Повторити зміну швидкої клавіші"
 
 # BFA - machine translated, please review
-msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
-msgstr "Скасовує останню зміну швидких клавіш, наприклад змінену або видалену клавішу, відновлену або нову швидку клавішу"
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "Скасовує останню зміну швидких клавіш: змінену клавішу, видалену, додану або відновлену швидку клавішу"
 
 # BFA - machine translated, please review
 msgid "Redo the shortcut change that was undone last"
@@ -103366,9 +103366,13 @@ msgid "No shortcut change to redo"
 msgstr "Немає змін швидких клавіш для повторення"
 
 # BFA - machine translated, please review
-msgid "The shortcuts changed, the undo history was cleared"
-msgstr "Швидкі клавіші змінилися, історію скасування очищено"
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "Додатки або налаштування розкладки змінили швидкі клавіші, історію скасування очищено"
 
 # BFA - machine translated, please review
-msgid "The shortcuts could not be restored, the undo history was cleared: {:s}"
-msgstr "Не вдалося відновити швидкі клавіші, історію скасування очищено: {:s}"
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "Не вдалося скасувати зміну швидкої клавіші, нічого не змінено"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "Не вдалося повторити зміну швидкої клавіші, нічого не змінено"

@@ -12,18 +12,20 @@
 # looked at. For each one the *difference to its base* is recorded, never the whole keymap:
 #
 # - `mods`:    the user modified default / add-on items, as `(id, data)`.
-# - `removed`: the ids of the default items the user removed.
+# - `present`: the ids of all default / add-on items that are in the keymap, so removed ones are the missing ones.
 # - `added`:   the user defined items, in order.
 #
 # This relies on the identifiers of default and add-on items being stable and positive (`wm_keymap.cc`: a rebuilt
 # keymap copies the default items with their ids, a modified item takes over the id of the item it replaces), while
 # only user defined items get new negative ones. So a step is restored by `restore_to_default()` followed by matching
 # the positive ids: modified items are changed in place (they keep their position, which is the event priority),
-# removed items are removed again and the user defined items are re-added in order. Add-on shortcuts are never
-# recorded as data, so an add-on registering a shortcut is no change of the user.
+# items that are not in `present` are removed again and the user defined items are re-added in order. Add-on shortcuts
+# are never recorded as data, so an add-on registering a shortcut is no change of the user, but removing one is.
 #
 # The "base" (ids and operators of the preset items, plus the add-on items) is recorded with every step. When it
-# differs when a step is restored, an add-on was enabled or disabled in between and the history is cleared.
+# differs when a step is restored, an add-on was enabled or disabled in between and the history is cleared. The same
+# happens when the keymaps are reloaded (the ids of the preset items change), nothing is touched in that case.
+# A step is checked before anything is changed and, if it still fails half way, the keymaps are put back.
 
 import bpy
 
@@ -44,7 +46,7 @@ class RestoreError(Exception):
 
 
 class _History:
-    __slots__ = ("identity", "current", "undo", "redo", "busy", "base_cache", "reported")
+    __slots__ = ("identity", "current", "undo", "redo", "busy", "base_cache", "reported", "stale")
 
     def __init__(self):
         self.reported = set()
@@ -58,8 +60,10 @@ class _History:
         self.undo = []
         self.redo = []
         self.busy = False
-        # `{keymap key: (item count, (ids))}` of the preset keymaps, they do not change while the preset stays.
+        # `{keymap key: (cheap key, preset part)}`, see `_base`.
         self.base_cache = {}
+        # Name of a keymap whose base changed under the history (reload), reported with the next Undo / Redo.
+        self.stale = None
 
 
 _history = _History()
@@ -158,22 +162,30 @@ def _addon_keymaps(kcs):
     return {_km_key(km): km for km in kcs.addon.keymaps}
 
 
-def _base(hist, key, is_modal, kcs, addon_keymaps):
+def _base(hist, key, is_modal, kcs, addon_keymaps, full=False):
     """
     Fingerprint of the keymap without the user changes: `(ids and operators of the preset items, add-on items)`.
 
     Read from the active key configuration (the preset the user keymap is built from, falling back to the default
     one for keymaps the preset does not define) and from the add-on key configuration, so the user keymap is not
     touched. The ids of the add-on items in the user keymap are assigned when it is rebuilt, so those are compared by
-    operator and key instead. The preset part is looked up once per keymap and kept, it only changes with the active
-    key configuration, which resets the history.
+    operator and key instead. The preset part is kept per keymap while a cheap key stays the same (pointer, item
+    count, first and last id); a reload keeps the pointer but renumbers the ids. `full` always reads it again.
     """
-    preset = hist.base_cache.get(key)
-    if preset is None:
-        km = _find(kcs.active, key) or _find(kcs.default, key)
-        name_attr = "propvalue" if is_modal else "idname"
-        preset = () if km is None else tuple((kmi.id, getattr(kmi, name_attr)) for kmi in km.keymap_items)
-        hist.base_cache[key] = preset
+    km = _find(kcs.active, key) or _find(kcs.default, key)
+    if km is None:
+        preset = ()
+    else:
+        kmis = km.keymap_items
+        count = len(kmis)
+        cheap = (km.as_pointer(), count, kmis[0].id, kmis[count - 1].id) if count else (km.as_pointer(), 0)
+        cached = None if full else hist.base_cache.get(key)
+        if cached is not None and cached[0] == cheap:
+            preset = cached[1]
+        else:
+            name_attr = "propvalue" if is_modal else "idname"
+            preset = tuple((kmi.id, getattr(kmi, name_attr)) for kmi in kmis)
+            hist.base_cache[key] = (cheap, preset)
     addon = addon_keymaps.get(key)
     addon_items = () if addon is None else tuple(
         (kmi.idname, kmi.type, kmi.value, kmi.any, kmi.shift, kmi.ctrl, kmi.alt, kmi.oskey, kmi.hyper)
@@ -183,7 +195,7 @@ def _base(hist, key, is_modal, kcs, addon_keymaps):
 
 
 def _entry(hist, km, kcs, addon_keymaps):
-    """`(base, mods, removed, added)` of a user modified keymap."""
+    """`(base, mods, present, added)` of a user modified keymap."""
     key = _km_key(km)
     is_modal = km.is_modal
     base = _base(hist, key, is_modal, kcs, addon_keymaps)
@@ -198,8 +210,7 @@ def _entry(hist, km, kcs, addon_keymaps):
                 mods.append((kmi_id, _item_data(kmi, is_modal)))
         elif kmi.is_user_modified or kmi.is_user_defined:
             added.append(_item_data(kmi, is_modal))
-    removed = tuple(kmi_id for kmi_id, _name in base[0] if kmi_id not in present)
-    return (base, tuple(mods), removed, tuple(added))
+    return (base, tuple(mods), frozenset(present), tuple(added))
 
 
 def _capture(hist, kcs, previous=None):
@@ -221,10 +232,26 @@ def _capture(hist, kcs, previous=None):
 
 
 def _changed(a, b):
-    """The changes of the user differ, a different base alone (add-on enabled or disabled) is no change."""
+    """
+    The changes of the user differ, a different base alone (add-on enabled or disabled) is no change. The ids that
+    are present are only compared for the same base, enabling an add-on renumbers its items.
+    """
     if a.keys() != b.keys():
         return True
-    return any(a[k][1:] != b[k][1:] for k in a)
+    for k, ea in a.items():
+        eb = b[k]
+        if ea[1] != eb[1] or ea[3] != eb[3] or (ea[0] == eb[0] and ea[2] != eb[2]):
+            return True
+    return False
+
+
+def _rebased(a, b):
+    """Name of the first keymap whose preset items are not the same in both states (keymaps reloaded), if any."""
+    for k, ea in a.items():
+        eb = b.get(k)
+        if eb is not None and ea[0][0] != eb[0][0]:
+            return k[0]
+    return None
 
 
 # -----------------------------------------------------------------------------
@@ -305,40 +332,40 @@ def _restore_keymap(kc_user, key, entry):
     is_modal = km.is_modal
 
     stash = None
-    carried = []
-    if entry is not None:
-        # User defined items of an unregistered operator (add-on disabled) whose properties are not readable keep them
-        # only when they are copied as items, so they are carried over from the current keymap, not rebuilt.
-        wanted = [data for data in entry[3] if _is_opaque(data, is_modal)]
-        if wanted:
-            try:
-                stash = kc_user.keymaps.new(_STASH_NAME, space_type='EMPTY', region_type='WINDOW')
-            except Exception:
-                stash = None
-            if stash is not None:
-                available = [kmi for kmi in km.keymap_items if kmi.id < 0]
-                for data in wanted:
-                    match = next((kmi for kmi in available if kmi.idname == data[0]), None)
-                    if match is not None:
-                        available.remove(match)
-                        carried.append((data, stash.keymap_items.new_from_item(match)))
-
     try:
+        carried = []
+        if entry is not None:
+            # User defined items of an unregistered operator (add-on disabled) whose properties are not readable keep
+            # them only when they are copied as items, so they are carried over from the current keymap, not rebuilt.
+            wanted = [data for data in entry[3] if _is_opaque(data, is_modal)]
+            if wanted:
+                try:
+                    stash = kc_user.keymaps.new(_STASH_NAME, space_type='EMPTY', region_type='WINDOW')
+                except Exception:
+                    stash = None
+                if stash is not None:
+                    available = [kmi for kmi in km.keymap_items if kmi.id < 0]
+                    for data in wanted:
+                        match = next((kmi for kmi in available if kmi.idname == data[0]), None)
+                        if match is not None:
+                            available.remove(match)
+                            carried.append((data, stash.keymap_items.new_from_item(match)))
+
         km.restore_to_default()
         km = _find(kc_user, key)
         if entry is None:
             return
 
-        _base_unused, mods, removed, added = entry
+        _base_unused, mods, present, added = entry
         by_id = {kmi.id: kmi for kmi in km.keymap_items if kmi.id > 0}
         for kmi_id, data in mods:
             kmi = by_id.get(kmi_id)
             if kmi is None:
                 raise RestoreError("item {:d} of {:s} is missing".format(kmi_id, key[0]))
             _apply_data(kmi, data, is_modal)
-        for kmi_id in removed:
-            kmi = by_id.get(kmi_id)
-            if kmi is not None:
+        # Items that were removed (default and add-on ones) are the ones that are not present in the step.
+        for kmi_id, kmi in by_id.items():
+            if kmi_id not in present:
                 km.keymap_items.remove(kmi)
         for data in added:
             source = next((kmi for d, kmi in carried if d is data), None)
@@ -367,19 +394,51 @@ def _stale(kcs, current, target):
         km = _find(kc_user, key)
         if km is None:
             continue
-        if _base(hist, key, km.is_modal, kcs, addon_keymaps) != tgt[0]:
+        # Read again, not from the cache: this is what decides about touching the keymap.
+        if _base(hist, key, km.is_modal, kcs, addon_keymaps, full=True) != tgt[0]:
             return key[0]
     return None
 
 
-def _restore_state(kcs, target):
-    current = _history.current or {}
+def _check_state(kcs, current, target):
+    """Raise `RestoreError` when a step cannot be applied, before anything is changed."""
     for key in set(current) | set(target):
         cur = current.get(key)
         tgt = target.get(key)
-        if cur is not None and tgt is not None and cur[1:] == tgt[1:]:
+        if tgt is None or (cur is not None and cur[1:] == tgt[1:]):
             continue
-        _restore_keymap(kcs.user, key, tgt)
+        km = _find(kcs.user, key)
+        if km is None:
+            continue
+        known = {kmi.id for kmi in km.keymap_items if kmi.id > 0}
+        known.update(kmi_id for kmi_id, _name in tgt[0][0])
+        # The ids of add-on items are not known up front, the base guarantees they are the same as when recorded.
+        has_addon = bool(tgt[0][1])
+        wanted = [kmi_id for kmi_id, _data in tgt[1]]
+        wanted.extend(tgt[2])
+        for kmi_id in wanted:
+            if kmi_id not in known and not has_addon:
+                raise RestoreError("item {:d} of {:s} does not exist".format(kmi_id, key[0]))
+
+
+def _restore_state(kcs, current, target):
+    touched = []
+    try:
+        for key in set(current) | set(target):
+            cur = current.get(key)
+            tgt = target.get(key)
+            if cur is not None and tgt is not None and cur[1:] == tgt[1:]:
+                continue
+            touched.append(key)
+            _restore_keymap(kcs.user, key, tgt)
+    except Exception:
+        # Put the keymaps already changed back to the state before the step, `current` describes it.
+        for key in touched:
+            try:
+                _restore_keymap(kcs.user, key, current.get(key))
+            except Exception as ex:
+                _report_once(("rollback", key), ex)
+        raise
 
 
 # -----------------------------------------------------------------------------
@@ -401,7 +460,13 @@ def update(context):
             hist.current = _capture(hist, kcs)
             return
         state = _capture(hist, kcs, hist.current)
-        if _changed(state, hist.current):
+        stale = _rebased(state, hist.current)
+        if stale is not None:
+            # The keymaps were reloaded: ids of the recorded steps do not apply anymore, the reload is no user change.
+            hist.clear()
+            hist.identity = identity
+            hist.stale = stale
+        elif _changed(state, hist.current):
             hist.undo.append(hist.current)
             del hist.undo[:-HISTORY_LIMIT]
             hist.redo.clear()
@@ -425,7 +490,8 @@ def clear():
 def step(context, undo):
     """
     Undo or redo one step. Returns `(status, message)`, status is one of
-    `'DONE'`, `'EMPTY'` (nothing to step), `'STALE'` (history cleared, add-ons changed) or `'ERROR'`.
+    `'DONE'`, `'EMPTY'` (nothing to step), `'STALE'` (history cleared, add-ons or keymaps changed) or `'ERROR'`
+    (nothing was changed, history cleared, `message` is the technical detail).
     """
     hist = _history
     kcs = context.window_manager.keyconfigs
@@ -433,6 +499,10 @@ def step(context, undo):
     # key configuration has been updated.
     kcs.update()
     update(context)
+    if hist.stale is not None:
+        name = hist.stale
+        hist.stale = None
+        return 'STALE', name
     source, destination = (hist.undo, hist.redo) if undo else (hist.redo, hist.undo)
     if not source:
         return 'EMPTY', ""
@@ -441,22 +511,29 @@ def step(context, undo):
     if stale is not None:
         hist.clear()
         return 'STALE', stale
-    source.pop()
-    destination.append(hist.current)
+    current = hist.current
     hist.busy = True
     try:
-        _restore_state(kcs, target)
-        # Flags such as "user modified" are only up to date after the update, capture the result after it.
-        kcs.update()
-        hist.current = _capture(hist, kcs)
-    except Exception as ex:
-        # The keymaps may be half restored, so the history is of no use anymore.
-        hist.clear()
         try:
+            _check_state(kcs, current, target)
+            _restore_state(kcs, current, target)
+        except Exception as ex:
+            # Nothing is changed (checked first, or put back), the step cannot be applied so the history is dropped.
+            hist.clear()
+            try:
+                kcs.update()
+            except Exception:
+                pass
+            return 'ERROR', str(ex)
+        source.pop()
+        destination.append(current)
+        try:
+            # Flags such as "user modified" are only up to date after the update, capture the result after it.
             kcs.update()
-        except Exception:
-            pass
-        return 'ERROR', str(ex)
+            hist.current = _capture(hist, kcs)
+        except Exception as ex:
+            hist.clear()
+            return 'ERROR', str(ex)
     finally:
         hist.busy = False
     context.preferences.is_dirty = True

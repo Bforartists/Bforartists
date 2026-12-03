@@ -183100,8 +183100,8 @@ msgid "Redo Shortcut Change"
 msgstr "重做快捷键更改"
 
 # BFA - machine translated, please review
-msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
-msgstr "撤销对快捷键的最后一次更改，例如更改或删除的按键、恢复的或新增的快捷键"
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "撤销对快捷键的最后一次更改：更改的按键，删除、新增或恢复的快捷键"
 
 # BFA - machine translated, please review
 msgid "Redo the shortcut change that was undone last"
@@ -183116,9 +183116,13 @@ msgid "No shortcut change to redo"
 msgstr "没有可重做的快捷键更改"
 
 # BFA - machine translated, please review
-msgid "The shortcuts changed, the undo history was cleared"
-msgstr "快捷键已更改，撤销历史已清除"
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "附加组件或键位映射设置更改了快捷键，撤销历史已清除"
 
 # BFA - machine translated, please review
-msgid "The shortcuts could not be restored, the undo history was cleared: {:s}"
-msgstr "无法恢复快捷键，撤销历史已清除：{:s}"
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "无法撤销快捷键更改，未做任何更改"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "无法重做快捷键更改，未做任何更改"

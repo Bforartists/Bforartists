@@ -182252,8 +182252,8 @@ msgid "Redo Shortcut Change"
 msgstr "Rétablir la modification du raccourci"
 
 # BFA - machine translated, please review
-msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
-msgstr "Annule la dernière modification des raccourcis, comme une touche modifiée ou supprimée, un raccourci restauré ou nouveau"
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "Annule la dernière modification des raccourcis : une touche modifiée, un raccourci supprimé, ajouté ou restauré"
 
 # BFA - machine translated, please review
 msgid "Redo the shortcut change that was undone last"
@@ -182268,9 +182268,13 @@ msgid "No shortcut change to redo"
 msgstr "Aucune modification de raccourci à rétablir"
 
 # BFA - machine translated, please review
-msgid "The shortcuts changed, the undo history was cleared"
-msgstr "Les raccourcis ont changé, l’historique d’annulation a été effacé"
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "Des add-ons ou des réglages de la keymap ont modifié les raccourcis, l’historique d’annulation a été effacé"
 
 # BFA - machine translated, please review
-msgid "The shortcuts could not be restored, the undo history was cleared: {:s}"
-msgstr "Les raccourcis n’ont pas pu être restaurés, l’historique d’annulation a été effacé : {:s}"
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "La modification du raccourci n’a pas pu être annulée, rien n’a été modifié"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "La modification du raccourci n’a pas pu être rétablie, rien n’a été modifié"

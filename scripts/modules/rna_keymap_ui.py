@@ -1067,7 +1067,7 @@ def draw_keymaps(context, layout):
     rowsub.operator("wm.keyconfig_preset_add", text="", icon='ADD')
     rowsub.operator("wm.keyconfig_preset_remove", text="", icon='REMOVE')
 
-    # BFA - Undo and Redo for the shortcut changes of this session (#7153), see `bfa_keymap_undo`.
+    # BFA - Undo and Redo for the shortcut changes of this session (#7153), see `bl_keymap_utils.keymap_undo`.
     _draw_keymap_undo_redo(context, row)
 
     rowsub = split.row(align=True)

@@ -84552,8 +84552,8 @@ msgid "Redo Shortcut Change"
 msgstr "Ripeti modifica scorciatoia"
 
 # BFA - machine translated, please review
-msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
-msgstr "Annulla l'ultima modifica alle scorciatoie, come un tasto cambiato o rimosso, una scorciatoia ripristinata o nuova"
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "Annulla l'ultima modifica alle scorciatoie: un tasto cambiato, una scorciatoia rimossa, aggiunta o ripristinata"
 
 # BFA - machine translated, please review
 msgid "Redo the shortcut change that was undone last"
@@ -84568,9 +84568,13 @@ msgid "No shortcut change to redo"
 msgstr "Nessuna modifica alle scorciatoie da ripetere"
 
 # BFA - machine translated, please review
-msgid "The shortcuts changed, the undo history was cleared"
-msgstr "Le scorciatoie sono cambiate, la cronologia di annullamento è stata cancellata"
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "Componenti aggiuntivi o impostazioni della keymap hanno modificato le scorciatoie, la cronologia di annullamento è stata cancellata"
 
 # BFA - machine translated, please review
-msgid "The shortcuts could not be restored, the undo history was cleared: {:s}"
-msgstr "Impossibile ripristinare le scorciatoie, la cronologia di annullamento è stata cancellata: {:s}"
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "Non è stato possibile annullare la modifica della scorciatoia, non è stato modificato nulla"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "Non è stato possibile ripetere la modifica della scorciatoia, non è stato modificato nulla"

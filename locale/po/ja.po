@@ -184573,8 +184573,8 @@ msgid "Redo Shortcut Change"
 msgstr "ショートカット変更をやり直す"
 
 # BFA - machine translated, please review
-msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
-msgstr "変更または削除されたキー、復元または追加されたショートカットなど、ショートカットへの最後の変更を元に戻します"
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "ショートカットへの最後の変更を元に戻します: 変更されたキー、削除、追加、または復元されたショートカット"
 
 # BFA - machine translated, please review
 msgid "Redo the shortcut change that was undone last"
@@ -184589,9 +184589,13 @@ msgid "No shortcut change to redo"
 msgstr "やり直すショートカットの変更はありません"
 
 # BFA - machine translated, please review
-msgid "The shortcuts changed, the undo history was cleared"
-msgstr "ショートカットが変更されたため、元に戻す履歴を消去しました"
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "アドオンまたはキーマップの設定によりショートカットが変更されたため、元に戻す履歴を消去しました"
 
 # BFA - machine translated, please review
-msgid "The shortcuts could not be restored, the undo history was cleared: {:s}"
-msgstr "ショートカットを復元できなかったため、元に戻す履歴を消去しました: {:s}"
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "ショートカットの変更を元に戻せませんでした。何も変更されていません"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "ショートカットの変更をやり直せませんでした。何も変更されていません"

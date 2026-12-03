@@ -183102,8 +183102,8 @@ msgid "Redo Shortcut Change"
 msgstr "Повторить изменение сочетания клавиш"
 
 # BFA - machine translated, please review
-msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
-msgstr "Отменяет последнее изменение сочетаний клавиш, например изменённую или удалённую клавишу, восстановленное или новое сочетание"
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "Отменяет последнее изменение сочетаний клавиш: изменённую клавишу, удалённое, добавленное или восстановленное сочетание"
 
 # BFA - machine translated, please review
 msgid "Redo the shortcut change that was undone last"
@@ -183118,9 +183118,13 @@ msgid "No shortcut change to redo"
 msgstr "Нет изменений сочетаний клавиш для повтора"
 
 # BFA - machine translated, please review
-msgid "The shortcuts changed, the undo history was cleared"
-msgstr "Сочетания клавиш изменились, история отмены очищена"
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "Дополнения или настройки раскладки изменили сочетания клавиш, история отмены очищена"
 
 # BFA - machine translated, please review
-msgid "The shortcuts could not be restored, the undo history was cleared: {:s}"
-msgstr "Не удалось восстановить сочетания клавиш, история отмены очищена: {:s}"
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "Не удалось отменить изменение сочетания клавиш, ничего не изменено"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "Не удалось повторить изменение сочетания клавиш, ничего не изменено"

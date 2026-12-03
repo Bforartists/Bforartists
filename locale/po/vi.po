@@ -180220,8 +180220,8 @@ msgid "Redo Shortcut Change"
 msgstr "Làm lại thay đổi phím tắt"
 
 # BFA - machine translated, please review
-msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
-msgstr "Hoàn tác thay đổi cuối cùng của phím tắt, như phím bị đổi hoặc bị xóa, phím tắt được khôi phục hoặc mới"
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "Hoàn tác thay đổi cuối cùng của phím tắt: phím bị đổi, phím tắt bị xóa, được thêm hoặc được khôi phục"
 
 # BFA - machine translated, please review
 msgid "Redo the shortcut change that was undone last"
@@ -180236,9 +180236,13 @@ msgid "No shortcut change to redo"
 msgstr "Không có thay đổi phím tắt để làm lại"
 
 # BFA - machine translated, please review
-msgid "The shortcuts changed, the undo history was cleared"
-msgstr "Phím tắt đã thay đổi, lịch sử hoàn tác đã được xóa"
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "Add-on hoặc cài đặt keymap đã thay đổi phím tắt, lịch sử hoàn tác đã được xóa"
 
 # BFA - machine translated, please review
-msgid "The shortcuts could not be restored, the undo history was cleared: {:s}"
-msgstr "Không thể khôi phục phím tắt, lịch sử hoàn tác đã được xóa: {:s}"
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "Không thể hoàn tác thay đổi phím tắt, không có gì bị thay đổi"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "Không thể làm lại thay đổi phím tắt, không có gì bị thay đổi"

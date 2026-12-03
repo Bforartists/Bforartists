@@ -453,7 +453,7 @@ class PREFERENCES_OT_keyitem_remove(Operator):
 # They only poll on the Keymap section, so Ctrl+Z over it never falls through to the undo of the scene: with nothing
 # to step they report it and cancel, which also stops the event.
 class PREFERENCES_OT_keymap_undo(Operator):
-    """Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"""
+    """Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"""
     bl_idname = "preferences.keymap_undo"
     bl_label = "Undo Shortcut Change"
 
@@ -469,9 +469,13 @@ class PREFERENCES_OT_keymap_undo(Operator):
         if status == 'EMPTY':
             self.report({'INFO'}, rpt_("No shortcut change to undo"))
         elif status == 'STALE':
-            self.report({'INFO'}, rpt_("The shortcuts changed, the undo history was cleared"))
+            self.report(
+                {'INFO'},
+                rpt_("Add-ons or keymap settings changed the shortcuts, the undo history was cleared"),
+            )
         else:
-            self.report({'ERROR'}, rpt_("The shortcuts could not be restored, the undo history was cleared: {:s}").format(message))
+            print("Keymap undo failed:", message)
+            self.report({'ERROR'}, rpt_("The shortcut change could not be undone, nothing was changed"))
         return {'CANCELLED'}
 
 
@@ -492,9 +496,13 @@ class PREFERENCES_OT_keymap_redo(Operator):
         if status == 'EMPTY':
             self.report({'INFO'}, rpt_("No shortcut change to redo"))
         elif status == 'STALE':
-            self.report({'INFO'}, rpt_("The shortcuts changed, the undo history was cleared"))
+            self.report(
+                {'INFO'},
+                rpt_("Add-ons or keymap settings changed the shortcuts, the undo history was cleared"),
+            )
         else:
-            self.report({'ERROR'}, rpt_("The shortcuts could not be restored, the undo history was cleared: {:s}").format(message))
+            print("Keymap redo failed:", message)
+            self.report({'ERROR'}, rpt_("The shortcut change could not be redone, nothing was changed"))
         return {'CANCELLED'}
 
 

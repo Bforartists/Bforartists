@@ -183000,8 +183000,8 @@ msgid "Redo Shortcut Change"
 msgstr "Rehacer cambio de atajo"
 
 # BFA - machine translated, please review
-msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
-msgstr "Deshace el último cambio en los atajos, como una tecla cambiada o eliminada, un atajo restaurado o uno nuevo"
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "Deshace el último cambio en los atajos: una tecla cambiada, un atajo eliminado, añadido o restaurado"
 
 # BFA - machine translated, please review
 msgid "Redo the shortcut change that was undone last"
@@ -183016,9 +183016,13 @@ msgid "No shortcut change to redo"
 msgstr "No hay cambios de atajos que rehacer"
 
 # BFA - machine translated, please review
-msgid "The shortcuts changed, the undo history was cleared"
-msgstr "Los atajos cambiaron, se borró el historial de deshacer"
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "Los complementos o los ajustes del mapa de teclas cambiaron los atajos, se borró el historial de deshacer"
 
 # BFA - machine translated, please review
-msgid "The shortcuts could not be restored, the undo history was cleared: {:s}"
-msgstr "No se pudieron restaurar los atajos, se borró el historial de deshacer: {:s}"
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "No se pudo deshacer el cambio de atajo, no se modificó nada"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "No se pudo rehacer el cambio de atajo, no se modificó nada"
