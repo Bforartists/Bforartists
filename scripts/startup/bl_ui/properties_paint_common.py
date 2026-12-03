@@ -971,8 +971,11 @@ class ShapePanel(BrushPanel):
 
         if show_falloff_shape:
             col.separator()
+            # BFA - label on its own line and the row at full width, with the split column
+            # the icons pushed "Projected" out of the narrow header popover (#5573).
+            col.label(text="Falloff Shape")
             row = col.row(align=True)
-            row.use_property_split = True
+            row.use_property_split = False
             row.use_property_decorate = False
             row.prop(brush, "falloff_shape", expand=True)
 

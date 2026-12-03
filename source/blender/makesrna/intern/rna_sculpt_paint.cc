@@ -66,15 +66,16 @@ static const EnumPropertyItem rna_enum_gpencil_lock_axis_items[] = {
     {0, nullptr, 0, nullptr, nullptr},
 };
 
+/* BFA - icons for the Material / Color Attribute button row (#5573). */
 static const EnumPropertyItem rna_enum_gpencil_paint_mode[] = {
     {GPPAINT_FLAG_USE_MATERIAL,
      "MATERIAL",
-     0,
+     ICON_MATERIAL,
      "Material",
      "Paint using the active material base color"},
     {GPPAINT_FLAG_USE_VERTEXCOLOR,
      "VERTEXCOLOR",
-     0,
+     ICON_VPAINT_HLT,
      "Color Attribute",
      "Paint the material with a color attribute"},
     {0, nullptr, 0, nullptr, nullptr},
@@ -871,11 +872,12 @@ static void rna_def_unified_paint_settings(BlenderRNA *brna)
   StructRNA *srna;
   PropertyRNA *prop;
 
+  /* BFA - icons for the View / Scene button row, same as the per-brush list (#5573). */
   static const EnumPropertyItem brush_size_unit_items[] = {
-      {0, "VIEW", 0, "View", "Measure brush size relative to the view"},
+      {0, "VIEW", ICON_VIEW, "View", "Measure brush size relative to the view"},
       {UNIFIED_PAINT_BRUSH_LOCK_SIZE,
        "SCENE",
-       0,
+       ICON_SCENE_DATA,
        "Scene",
        "Measure brush size relative to the scene"},
       {0, nullptr, 0, nullptr, nullptr},
@@ -1693,15 +1695,17 @@ static void rna_def_particle_edit(BlenderRNA *brna)
       {0, nullptr, 0, nullptr, nullptr},
   };
 
+  /* BFA - icons for the Add / Sub button row, same as the brush direction rows (#5573). */
   static const EnumPropertyItem puff_mode[] = {
-      {0, "ADD", 0, "Add", "Make hairs more puffy"},
-      {1, "SUB", 0, "Sub", "Make hairs less puffy"},
+      {0, "ADD", ICON_ADD, "Add", "Make hairs more puffy"},
+      {1, "SUB", ICON_REMOVE, "Sub", "Make hairs less puffy"},
       {0, nullptr, 0, nullptr, nullptr},
   };
 
+  /* BFA - icons for the Grow / Shrink button row, same as the brush direction rows (#5573). */
   static const EnumPropertyItem length_mode[] = {
-      {0, "GROW", 0, "Grow", "Make hairs longer"},
-      {1, "SHRINK", 0, "Shrink", "Make hairs shorter"},
+      {0, "GROW", ICON_ADD, "Grow", "Make hairs longer"},
+      {1, "SHRINK", ICON_REMOVE, "Shrink", "Make hairs shorter"},
       {0, nullptr, 0, nullptr, nullptr},
   };
 
