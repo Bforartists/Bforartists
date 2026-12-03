@@ -3,6 +3,7 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 import bpy
+import bfa_keymap_undo  # BFA - Undo and Redo for keymap changes (#7153)
 from bpy.types import (
     Operator,
     OperatorFileListElement,
@@ -1380,4 +1381,5 @@ classes = (
     PREFERENCES_OT_filepaths_show, # BFA
     PREFERENCES_OT_script_directory_new,
     PREFERENCES_OT_script_directory_remove,
+    *bfa_keymap_undo.classes,  # BFA - Undo and Redo for keymap changes (#7153)
 )

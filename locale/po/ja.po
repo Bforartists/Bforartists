@@ -184561,3 +184561,19 @@ msgstr "設定: {:s} を {:s} に"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} オフ"
+
+# BFA - machine translated, please review
+msgid "Undo Shortcut Change"
+msgstr "ショートカット変更を元に戻す"
+
+# BFA - machine translated, please review
+msgid "Redo Shortcut Change"
+msgstr "ショートカット変更をやり直す"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
+msgstr "変更または削除されたキー、復元または追加されたショートカットなど、ショートカットへの最後の変更を元に戻します"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "最後に元に戻したショートカットの変更をやり直します"

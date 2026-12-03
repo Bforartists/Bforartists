@@ -183090,3 +183090,19 @@ msgstr "Задать: {:s} = {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s}: выкл."
+
+# BFA - machine translated, please review
+msgid "Undo Shortcut Change"
+msgstr "Отменить изменение сочетания клавиш"
+
+# BFA - machine translated, please review
+msgid "Redo Shortcut Change"
+msgstr "Повторить изменение сочетания клавиш"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
+msgstr "Отменяет последнее изменение сочетаний клавиш, например изменённую или удалённую клавишу, восстановленное или новое сочетание"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "Повторяет последнее отменённое изменение сочетания клавиш"

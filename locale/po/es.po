@@ -182988,3 +182988,19 @@ msgstr "Establecer: {:s} en {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} desactivado"
+
+# BFA - machine translated, please review
+msgid "Undo Shortcut Change"
+msgstr "Deshacer cambio de atajo"
+
+# BFA - machine translated, please review
+msgid "Redo Shortcut Change"
+msgstr "Rehacer cambio de atajo"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
+msgstr "Deshace el último cambio en los atajos, como una tecla cambiada o eliminada, un atajo restaurado o uno nuevo"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "Rehace el cambio de atajo que se deshizo por última vez"

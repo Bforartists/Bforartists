@@ -183088,3 +183088,19 @@ msgstr "设置: {:s} 为 {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} 关"
+
+# BFA - machine translated, please review
+msgid "Undo Shortcut Change"
+msgstr "撤销快捷键更改"
+
+# BFA - machine translated, please review
+msgid "Redo Shortcut Change"
+msgstr "重做快捷键更改"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
+msgstr "撤销对快捷键的最后一次更改，例如更改或删除的按键、恢复的或新增的快捷键"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "重做最近一次被撤销的快捷键更改"

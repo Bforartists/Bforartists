@@ -84540,3 +84540,19 @@ msgstr "Imposta: {:s} su {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} disattivato"
+
+# BFA - machine translated, please review
+msgid "Undo Shortcut Change"
+msgstr "Annulla modifica scorciatoia"
+
+# BFA - machine translated, please review
+msgid "Redo Shortcut Change"
+msgstr "Ripeti modifica scorciatoia"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
+msgstr "Annulla l'ultima modifica alle scorciatoie, come un tasto cambiato o rimosso, una scorciatoia ripristinata o nuova"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "Ripete l'ultima modifica alle scorciatoie che è stata annullata"

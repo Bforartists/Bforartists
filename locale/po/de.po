@@ -73596,3 +73596,19 @@ msgstr "Setzen: {:s} auf {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} aus"
+
+# BFA - machine translated, please review
+msgid "Undo Shortcut Change"
+msgstr "Shortcut-Änderung rückgängig"
+
+# BFA - machine translated, please review
+msgid "Redo Shortcut Change"
+msgstr "Shortcut-Änderung wiederholen"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
+msgstr "Die letzte Änderung an den Shortcuts rückgängig machen, etwa eine geänderte oder entfernte Taste, einen wiederhergestellten oder neuen Shortcut"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "Die zuletzt rückgängig gemachte Shortcut-Änderung wiederholen"

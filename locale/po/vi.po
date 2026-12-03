@@ -180208,3 +180208,19 @@ msgstr "Đặt: {:s} thành {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} tắt"
+
+# BFA - machine translated, please review
+msgid "Undo Shortcut Change"
+msgstr "Hoàn tác thay đổi phím tắt"
+
+# BFA - machine translated, please review
+msgid "Redo Shortcut Change"
+msgstr "Làm lại thay đổi phím tắt"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
+msgstr "Hoàn tác thay đổi cuối cùng của phím tắt, như phím bị đổi hoặc bị xóa, phím tắt được khôi phục hoặc mới"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "Làm lại thay đổi phím tắt vừa được hoàn tác gần nhất"

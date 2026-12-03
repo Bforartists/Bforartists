@@ -136496,3 +136496,19 @@ msgstr "Ayarla: {:s} → {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} kapalı"
+
+# BFA - machine translated, please review
+msgid "Undo Shortcut Change"
+msgstr "Kısayol Değişikliğini Geri Al"
+
+# BFA - machine translated, please review
+msgid "Redo Shortcut Change"
+msgstr "Kısayol Değişikliğini Yinele"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
+msgstr "Kısayollardaki son değişikliği geri alır; örneğin değiştirilen veya kaldırılan bir tuş, geri yüklenen veya yeni bir kısayol"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "En son geri alınan kısayol değişikliğini yineler"

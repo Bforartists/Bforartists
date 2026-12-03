@@ -167056,3 +167056,19 @@ msgstr "설정: {:s} → {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} 끔"
+
+# BFA - machine translated, please review
+msgid "Undo Shortcut Change"
+msgstr "단축키 변경 실행 취소"
+
+# BFA - machine translated, please review
+msgid "Redo Shortcut Change"
+msgstr "단축키 변경 다시 실행"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
+msgstr "변경되거나 제거된 키, 복원되거나 새로 추가된 단축키 등 단축키의 마지막 변경을 취소합니다"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "마지막으로 취소한 단축키 변경을 다시 실행합니다"

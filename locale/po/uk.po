@@ -103338,3 +103338,19 @@ msgstr "Задати: {:s} = {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s}: вимк."
+
+# BFA - machine translated, please review
+msgid "Undo Shortcut Change"
+msgstr "Скасувати зміну скорочення"
+
+# BFA - machine translated, please review
+msgid "Redo Shortcut Change"
+msgstr "Повторити зміну скорочення"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
+msgstr "Скасовує останню зміну скорочень, наприклад змінену або видалену клавішу, відновлене або нове скорочення"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "Повторює останню скасовану зміну скорочення"

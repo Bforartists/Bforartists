@@ -82311,3 +82311,19 @@ msgstr "Definir: {:s} como {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} desativado"
+
+# BFA - machine translated, please review
+msgid "Undo Shortcut Change"
+msgstr "Desfazer alteração de atalho"
+
+# BFA - machine translated, please review
+msgid "Redo Shortcut Change"
+msgstr "Refazer alteração de atalho"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
+msgstr "Desfaz a última alteração nos atalhos, como uma tecla alterada ou removida, um atalho restaurado ou novo"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "Refaz a alteração de atalho que foi desfeita por último"

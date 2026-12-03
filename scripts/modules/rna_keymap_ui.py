@@ -1029,6 +1029,21 @@ def draw_hierarchy(display_keymaps, layout):
         draw_entry(display_keymaps, entry, layout)
 
 
+def _draw_keymap_undo_redo(context, row):
+    # BFA - Undo and Redo buttons in the top row of the Keymap editor (#7153).
+    try:
+        import bfa_keymap_undo
+        bfa_keymap_undo.update(context)
+        bfa_keymap_undo.keymap_ensure(context)
+    except Exception:
+        import traceback
+        traceback.print_exc()
+        return
+    rowsub = row.row(align=True)
+    rowsub.operator("preferences.keymap_undo", text="", icon='UNDO')
+    rowsub.operator("preferences.keymap_redo", text="", icon='REDO')
+
+
 def draw_keymaps(context, layout):
     from bl_keymap_utils.io import keyconfig_merge
 
@@ -1051,6 +1066,9 @@ def draw_keymaps(context, layout):
     rowsub.menu("USERPREF_MT_keyconfigs", text=text)
     rowsub.operator("wm.keyconfig_preset_add", text="", icon='ADD')
     rowsub.operator("wm.keyconfig_preset_remove", text="", icon='REMOVE')
+
+    # BFA - Undo and Redo for the shortcut changes of this session (#7153), see `bfa_keymap_undo`.
+    _draw_keymap_undo_redo(context, row)
 
     rowsub = split.row(align=True)
     rowsub.operator("preferences.keyconfig_import", text="Import...", icon='IMPORT')
