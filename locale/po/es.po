@@ -183160,3 +183160,163 @@ msgstr "No se pudo deshacer el cambio de atajo, los atajos de \"{:s}\" se restab
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
 msgstr "No se pudo rehacer el cambio de atajo, los atajos de \"{:s}\" se restablecieron"
+
+# BFA - machine translated, please review
+msgid "Quick Shortcuts"
+msgstr "Atajos rápidos"
+
+# BFA - machine translated, please review
+msgid "New Key"
+msgstr "Nueva tecla"
+
+# BFA - machine translated, please review
+msgid "Set Key"
+msgstr "Asignar tecla"
+
+# BFA - machine translated, please review
+msgid "No shortcut to change"
+msgstr "No hay atajo que cambiar"
+
+# BFA - machine translated, please review
+msgid "Click the field, then press the key with its modifiers"
+msgstr "Haz clic en el campo y pulsa la tecla con sus modificadores"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d} of {:d} shortcuts will change"
+msgstr "{:s}: cambiarán {:d} de {:d} atajos"
+
+# BFA - machine translated, please review
+msgid "No other shortcut uses this key"
+msgstr "Ningún otro atajo usa esta tecla"
+
+# BFA - machine translated, please review
+msgid "Also used by {:d} other shortcuts"
+msgstr "También la usan otros {:d} atajos"
+
+# BFA - machine translated, please review
+msgid "and {:d} more"
+msgstr "y {:d} más"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\": {:d}"
+msgstr "Atajos de \"{:s}\": {:d}"
+
+# BFA - machine translated, please review
+msgid "Set Key for \"{:s}\""
+msgstr "Asignar tecla para \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "No key was pressed, nothing was changed"
+msgstr "No se pulsó ninguna tecla, no se cambió nada"
+
+# BFA - machine translated, please review
+msgid "No shortcut was ticked, nothing was changed"
+msgstr "No se marcó ningún atajo, no se cambió nada"
+
+# BFA - machine translated, please review
+msgid "The shortcuts already have this key, nothing was changed"
+msgstr "Los atajos ya tienen esta tecla, no se cambió nada"
+
+# BFA - machine translated, please review
+msgid "Updated {:d} shortcuts, {:d} conflicts with other shortcuts"
+msgstr "{:d} atajos actualizados, {:d} conflictos con otros atajos"
+
+# BFA - machine translated, please review
+msgid "Updated 1 shortcut"
+msgstr "1 atajo actualizado"
+
+# BFA - machine translated, please review
+msgid "Updated {:d} shortcuts"
+msgstr "{:d} atajos actualizados"
+
+# BFA - machine translated, please review
+msgid "The key map has no shortcut for this action"
+msgstr "El mapa de teclas no tiene atajo para esta acción"
+
+# BFA - machine translated, please review
+msgid "Give one key to the ticked shortcuts of the list, and show the clashes that the key would cause"
+msgstr "Asigna una tecla a los atajos marcados de la lista y muestra los conflictos que causaría"
+
+# BFA - machine translated, please review
+msgid "Change the key of this action in every editor and mode that uses it"
+msgstr "Cambia la tecla de esta acción en todos los editores y modos que la usan"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" in all {:d} editors and modes that use it"
+msgstr "Cambia la tecla de \"{:s}\" en los {:d} editores y modos que la usan"
+
+# BFA - machine translated, please review
+msgid "List only the shortcuts of this action, to see which ones have another key"
+msgstr "Muestra solo los atajos de esta acción, para ver cuáles tienen otra tecla"
+
+# BFA - machine translated, please review
+msgid "List all the shortcuts again"
+msgstr "Mostrar todos los atajos de nuevo"
+
+# BFA - machine translated, please review
+msgid "The shortcuts of this action have different keys. Click to list them"
+msgstr "Los atajos de esta acción tienen teclas distintas. Haz clic para listarlos"
+
+# BFA - machine translated, please review
+msgid "Give this shortcut the new key. Untick it to leave it as it is"
+msgstr "Asigna la nueva tecla a este atajo. Desmárcalo para dejarlo como está"
+
+# BFA - machine translated, please review
+msgid "Identifier of the action in the Quick Shortcuts, empty to show all shortcuts again"
+msgstr "Identificador de la acción en los atajos rápidos, vacío para mostrar todos los atajos de nuevo"
+
+# BFA - machine translated, please review
+msgid "Common actions such as Move or Select All, with the key of each. Change a key there to change it in every editor and mode that uses it"
+msgstr "Acciones comunes como Mover o Seleccionar todo, con la tecla de cada una. Cambiar una tecla ahí la cambia en todos los editores y modos que la usan"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show All Shortcuts"
+msgstr "Mostrar todos los atajos"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key"
+msgstr "Asignar tecla"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show Shortcuts"
+msgstr "Mostrar atajos"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Change Quick Shortcut"
+msgstr "Cambiar atajo rápido"
+
+# BFA - machine translated, please review
+msgid "Deselect All"
+msgstr "Deseleccionar todo"
+
+# BFA - machine translated, please review
+msgid "Box Select"
+msgstr "Selección de caja"
+
+# BFA - machine translated, please review
+msgid "Circle Select"
+msgstr "Selección circular"
+
+# BFA - machine translated, please review
+msgid "Select More"
+msgstr "Seleccionar más"
+
+# BFA - machine translated, please review
+msgid "Select Less"
+msgstr "Seleccionar menos"
+
+# BFA - machine translated, please review
+msgid "Hide Unselected"
+msgstr "Ocultar no seleccionados"
+
+# BFA - machine translated, please review
+msgid "Reveal Hidden"
+msgstr "Mostrar ocultos"
+
+# BFA - machine translated, please review
+msgid "Frame All"
+msgstr "Encuadrar todo"

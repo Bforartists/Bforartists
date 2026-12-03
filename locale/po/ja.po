@@ -184733,3 +184733,167 @@ msgstr "ショートカットの変更を元に戻せませんでした。\"{:s}
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
 msgstr "ショートカットの変更をやり直せませんでした。\"{:s}\" のショートカットはリセットされました"
+
+# BFA - machine translated, please review
+msgid "Quick Shortcuts"
+msgstr "クイックショートカット"
+
+# BFA - machine translated, please review
+msgid "New Key"
+msgstr "新しいキー"
+
+# BFA - machine translated, please review
+msgid "Set Key"
+msgstr "キーを設定"
+
+# BFA - machine translated, please review
+msgid "No shortcut to change"
+msgstr "変更するショートカットがありません"
+
+# BFA - machine translated, please review
+msgid "Click the field, then press the key with its modifiers"
+msgstr "フィールドをクリックし、修飾キーと一緒にキーを押してください"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d} of {:d} shortcuts will change"
+msgstr "{:s}: {:d} 件中 {:d} 件のショートカットが変更されます"
+
+# BFA - machine translated, please review
+msgid "No other shortcut uses this key"
+msgstr "このキーを使う他のショートカットはありません"
+
+# BFA - machine translated, please review
+msgid "Also used by {:d} other shortcuts"
+msgstr "他の {:d} 件のショートカットでも使われています"
+
+# BFA - machine translated, please review
+msgid "and {:d} more"
+msgstr "ほか {:d} 件"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\": {:d}"
+msgstr "\"{:s}\" のショートカット: {:d}"
+
+# BFA - machine translated, please review
+msgid "Set Key for \"{:s}\""
+msgstr "\"{:s}\" のキーを設定"
+
+# BFA - machine translated, please review
+msgid "No key was pressed, nothing was changed"
+msgstr "キーが押されなかったため、何も変更されませんでした"
+
+# BFA - machine translated, please review
+msgid "No shortcut was ticked, nothing was changed"
+msgstr "ショートカットにチェックがないため、何も変更されませんでした"
+
+# BFA - machine translated, please review
+msgid "The shortcuts already have this key, nothing was changed"
+msgstr "ショートカットはすでにこのキーです。何も変更されませんでした"
+
+# BFA - machine translated, please review
+msgid "Updated {:d} shortcuts, {:d} conflicts with other shortcuts"
+msgstr "{:d} 件のショートカットを更新しました。他のショートカットと {:d} 件の競合があります"
+
+# BFA - machine translated, please review
+msgid "Updated 1 shortcut"
+msgstr "1 件のショートカットを更新しました"
+
+# BFA - machine translated, please review
+msgid "Updated {:d} shortcuts"
+msgstr "{:d} 件のショートカットを更新しました"
+
+# BFA - machine translated, please review
+msgid "The key map has no shortcut for this action"
+msgstr "このキーマップにはこのアクションのショートカットがありません"
+
+# BFA - machine translated, please review
+msgid "Give one key to the ticked shortcuts of the list, and show the clashes that the key would cause"
+msgstr "リストのチェックしたショートカットに1つのキーを割り当て、そのキーで起こる競合を表示します"
+
+# BFA - machine translated, please review
+msgid "Change the key of this action in every editor and mode that uses it"
+msgstr "このアクションのキーを、使用しているすべてのエディターとモードで変更します"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" in all {:d} editors and modes that use it"
+msgstr "\"{:s}\" のキーを、使用している {:d} 個すべてのエディターとモードで変更します"
+
+# BFA - machine translated, please review
+msgid "List only the shortcuts of this action, to see which ones have another key"
+msgstr "このアクションのショートカットだけを一覧表示し、別のキーのものを確認します"
+
+# BFA - machine translated, please review
+msgid "List all the shortcuts again"
+msgstr "すべてのショートカットを再び一覧表示"
+
+# BFA - machine translated, please review
+msgid "The shortcuts of this action have different keys. Click to list them"
+msgstr "このアクションのショートカットはキーが異なります。クリックで一覧表示"
+
+# BFA - machine translated, please review
+msgid "Give this shortcut the new key. Untick it to leave it as it is"
+msgstr "このショートカットに新しいキーを割り当てます。チェックを外すとそのままにします"
+
+# BFA - machine translated, please review
+msgid "Identifier of the action in the Quick Shortcuts, empty to show all shortcuts again"
+msgstr "クイックショートカット内のアクションの識別子。空にするとすべてのショートカットを再び表示"
+
+# BFA - machine translated, please review
+msgid "Common actions such as Move or Select All, with the key of each. Change a key there to change it in every editor and mode that uses it"
+msgstr "移動やすべて選択などよく使うアクションとそのキー。ここでキーを変えると、そのキーを使うすべてのエディターとモードで変わります"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show All Shortcuts"
+msgstr "すべてのショートカットを表示"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key"
+msgstr "キーを設定"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show Shortcuts"
+msgstr "ショートカットを表示"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Change Quick Shortcut"
+msgstr "クイックショートカットを変更"
+
+# BFA - machine translated, please review
+msgid "Deselect All"
+msgstr "すべて選択解除"
+
+# BFA - machine translated, please review
+msgid "Box Select"
+msgstr "ボックス選択"
+
+# BFA - machine translated, please review
+msgid "Circle Select"
+msgstr "サークル選択"
+
+# BFA - machine translated, please review
+msgid "Select More"
+msgstr "選択範囲を拡大"
+
+# BFA - machine translated, please review
+msgid "Select Less"
+msgstr "選択範囲を縮小"
+
+# BFA - machine translated, please review
+msgid "Hide Unselected"
+msgstr "非選択を非表示"
+
+# BFA - machine translated, please review
+msgid "Reveal Hidden"
+msgstr "非表示を表示"
+
+# BFA - machine translated, please review
+msgid "Frame All"
+msgstr "すべてをフレームに収める"
+
+# BFA - machine translated, please review
+msgid "Mixed"
+msgstr "混在"

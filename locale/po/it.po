@@ -84712,3 +84712,175 @@ msgstr "Non è stato possibile annullare la modifica della scorciatoia, le scorc
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
 msgstr "Non è stato possibile ripetere la modifica della scorciatoia, le scorciatoie di \"{:s}\" sono state reimpostate"
+
+# BFA - machine translated, please review
+msgid "Quick Shortcuts"
+msgstr "Scorciatoie rapide"
+
+# BFA - machine translated, please review
+msgid "New Key"
+msgstr "Nuovo tasto"
+
+# BFA - machine translated, please review
+msgid "Set Key"
+msgstr "Imposta tasto"
+
+# BFA - machine translated, please review
+msgid "No shortcut to change"
+msgstr "Nessuna scorciatoia da modificare"
+
+# BFA - machine translated, please review
+msgid "Click the field, then press the key with its modifiers"
+msgstr "Fai clic sul campo, poi premi il tasto con i suoi modificatori"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d} of {:d} shortcuts will change"
+msgstr "{:s}: cambieranno {:d} scorciatoie su {:d}"
+
+# BFA - machine translated, please review
+msgid "No other shortcut uses this key"
+msgstr "Nessun'altra scorciatoia usa questo tasto"
+
+# BFA - machine translated, please review
+msgid "Also used by {:d} other shortcuts"
+msgstr "Usato anche da altre {:d} scorciatoie"
+
+# BFA - machine translated, please review
+msgid "and {:d} more"
+msgstr "e altre {:d}"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\": {:d}"
+msgstr "Scorciatoie di \"{:s}\": {:d}"
+
+# BFA - machine translated, please review
+msgid "Set Key for \"{:s}\""
+msgstr "Imposta tasto per \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "No key was pressed, nothing was changed"
+msgstr "Nessun tasto premuto, non è stato modificato nulla"
+
+# BFA - machine translated, please review
+msgid "No shortcut was ticked, nothing was changed"
+msgstr "Nessuna scorciatoia selezionata, non è stato modificato nulla"
+
+# BFA - machine translated, please review
+msgid "The shortcuts already have this key, nothing was changed"
+msgstr "Le scorciatoie hanno già questo tasto, non è stato modificato nulla"
+
+# BFA - machine translated, please review
+msgid "Updated {:d} shortcuts, {:d} conflicts with other shortcuts"
+msgstr "{:d} scorciatoie aggiornate, {:d} conflitti con altre scorciatoie"
+
+# BFA - machine translated, please review
+msgid "Updated 1 shortcut"
+msgstr "1 scorciatoia aggiornata"
+
+# BFA - machine translated, please review
+msgid "Updated {:d} shortcuts"
+msgstr "{:d} scorciatoie aggiornate"
+
+# BFA - machine translated, please review
+msgid "The key map has no shortcut for this action"
+msgstr "La mappa dei tasti non ha scorciatoie per questa azione"
+
+# BFA - machine translated, please review
+msgid "Give one key to the ticked shortcuts of the list, and show the clashes that the key would cause"
+msgstr "Assegna un tasto alle scorciatoie spuntate dell'elenco e mostra i conflitti che causerebbe"
+
+# BFA - machine translated, please review
+msgid "Change the key of this action in every editor and mode that uses it"
+msgstr "Cambia il tasto di questa azione in ogni editor e modalità che la usa"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" in all {:d} editors and modes that use it"
+msgstr "Cambia il tasto di \"{:s}\" in tutti i {:d} editor e modalità che la usano"
+
+# BFA - machine translated, please review
+msgid "List only the shortcuts of this action, to see which ones have another key"
+msgstr "Elenca solo le scorciatoie di questa azione, per vedere quali hanno un altro tasto"
+
+# BFA - machine translated, please review
+msgid "List all the shortcuts again"
+msgstr "Elenca di nuovo tutte le scorciatoie"
+
+# BFA - machine translated, please review
+msgid "The shortcuts of this action have different keys. Click to list them"
+msgstr "Le scorciatoie di questa azione hanno tasti diversi. Fai clic per elencarle"
+
+# BFA - machine translated, please review
+msgid "Give this shortcut the new key. Untick it to leave it as it is"
+msgstr "Assegna il nuovo tasto a questa scorciatoia. Deseleziona per lasciarla com'è"
+
+# BFA - machine translated, please review
+msgid "Identifier of the action in the Quick Shortcuts, empty to show all shortcuts again"
+msgstr "Identificatore dell'azione nelle scorciatoie rapide, vuoto per mostrare di nuovo tutte le scorciatoie"
+
+# BFA - machine translated, please review
+msgid "Common actions such as Move or Select All, with the key of each. Change a key there to change it in every editor and mode that uses it"
+msgstr "Azioni comuni come Sposta o Seleziona tutto, con il tasto di ciascuna. Cambiare un tasto qui lo cambia in ogni editor e modalità che la usa"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show All Shortcuts"
+msgstr "Mostra tutte le scorciatoie"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key"
+msgstr "Imposta tasto"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show Shortcuts"
+msgstr "Mostra scorciatoie"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Change Quick Shortcut"
+msgstr "Cambia scorciatoia rapida"
+
+# BFA - machine translated, please review
+msgid "Deselect All"
+msgstr "Deseleziona tutto"
+
+# BFA - machine translated, please review
+msgid "Box Select"
+msgstr "Selezione a riquadro"
+
+# BFA - machine translated, please review
+msgid "Circle Select"
+msgstr "Selezione circolare"
+
+# BFA - machine translated, please review
+msgid "Select More"
+msgstr "Seleziona di più"
+
+# BFA - machine translated, please review
+msgid "Select Less"
+msgstr "Seleziona di meno"
+
+# BFA - machine translated, please review
+msgid "Hide Unselected"
+msgstr "Nascondi non selezionati"
+
+# BFA - machine translated, please review
+msgid "Reveal Hidden"
+msgstr "Mostra nascosti"
+
+# BFA - machine translated, please review
+msgid "Frame All"
+msgstr "Inquadra tutto"
+
+# BFA - machine translated, please review
+msgid "Undo"
+msgstr "Annulla"
+
+# BFA - machine translated, please review
+msgid "Redo"
+msgstr "Ripeti"
+
+# BFA - machine translated, please review
+msgid "Mixed"
+msgstr "Misto"

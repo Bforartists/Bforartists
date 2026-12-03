@@ -182412,3 +182412,167 @@ msgstr "La modification du raccourci n’a pas pu être annulée, les raccourcis
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
 msgstr "La modification du raccourci n’a pas pu être rétablie, les raccourcis de \"{:s}\" ont été réinitialisés"
+
+# BFA - machine translated, please review
+msgid "Quick Shortcuts"
+msgstr "Raccourcis rapides"
+
+# BFA - machine translated, please review
+msgid "New Key"
+msgstr "Nouvelle touche"
+
+# BFA - machine translated, please review
+msgid "Set Key"
+msgstr "Définir la touche"
+
+# BFA - machine translated, please review
+msgid "No shortcut to change"
+msgstr "Aucun raccourci à modifier"
+
+# BFA - machine translated, please review
+msgid "Click the field, then press the key with its modifiers"
+msgstr "Cliquez sur le champ, puis appuyez sur la touche avec ses modificateurs"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d} of {:d} shortcuts will change"
+msgstr "{:s} : {:d} raccourcis sur {:d} vont changer"
+
+# BFA - machine translated, please review
+msgid "No other shortcut uses this key"
+msgstr "Aucun autre raccourci n'utilise cette touche"
+
+# BFA - machine translated, please review
+msgid "Also used by {:d} other shortcuts"
+msgstr "Aussi utilisée par {:d} autres raccourcis"
+
+# BFA - machine translated, please review
+msgid "and {:d} more"
+msgstr "et {:d} de plus"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\": {:d}"
+msgstr "Raccourcis de \"{:s}\" : {:d}"
+
+# BFA - machine translated, please review
+msgid "Set Key for \"{:s}\""
+msgstr "Définir la touche pour \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "No key was pressed, nothing was changed"
+msgstr "Aucune touche n'a été pressée, rien n'a été modifié"
+
+# BFA - machine translated, please review
+msgid "No shortcut was ticked, nothing was changed"
+msgstr "Aucun raccourci n'a été coché, rien n'a été modifié"
+
+# BFA - machine translated, please review
+msgid "The shortcuts already have this key, nothing was changed"
+msgstr "Les raccourcis ont déjà cette touche, rien n'a été modifié"
+
+# BFA - machine translated, please review
+msgid "Updated {:d} shortcuts, {:d} conflicts with other shortcuts"
+msgstr "{:d} raccourcis mis à jour, {:d} conflits avec d'autres raccourcis"
+
+# BFA - machine translated, please review
+msgid "Updated 1 shortcut"
+msgstr "1 raccourci mis à jour"
+
+# BFA - machine translated, please review
+msgid "Updated {:d} shortcuts"
+msgstr "{:d} raccourcis mis à jour"
+
+# BFA - machine translated, please review
+msgid "The key map has no shortcut for this action"
+msgstr "La disposition des touches n'a aucun raccourci pour cette action"
+
+# BFA - machine translated, please review
+msgid "Give one key to the ticked shortcuts of the list, and show the clashes that the key would cause"
+msgstr "Donner une touche aux raccourcis cochés de la liste et afficher les conflits qu'elle causerait"
+
+# BFA - machine translated, please review
+msgid "Change the key of this action in every editor and mode that uses it"
+msgstr "Modifier la touche de cette action dans tous les éditeurs et modes qui l'utilisent"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" in all {:d} editors and modes that use it"
+msgstr "Modifier la touche de \"{:s}\" dans les {:d} éditeurs et modes qui l'utilisent"
+
+# BFA - machine translated, please review
+msgid "List only the shortcuts of this action, to see which ones have another key"
+msgstr "Lister seulement les raccourcis de cette action, pour voir lesquels ont une autre touche"
+
+# BFA - machine translated, please review
+msgid "List all the shortcuts again"
+msgstr "Lister de nouveau tous les raccourcis"
+
+# BFA - machine translated, please review
+msgid "The shortcuts of this action have different keys. Click to list them"
+msgstr "Les raccourcis de cette action ont des touches différentes. Cliquer pour les lister"
+
+# BFA - machine translated, please review
+msgid "Give this shortcut the new key. Untick it to leave it as it is"
+msgstr "Donner la nouvelle touche à ce raccourci. Décocher pour le laisser tel quel"
+
+# BFA - machine translated, please review
+msgid "Identifier of the action in the Quick Shortcuts, empty to show all shortcuts again"
+msgstr "Identifiant de l'action dans les raccourcis rapides, vide pour afficher de nouveau tous les raccourcis"
+
+# BFA - machine translated, please review
+msgid "Common actions such as Move or Select All, with the key of each. Change a key there to change it in every editor and mode that uses it"
+msgstr "Actions courantes comme Déplacer ou Tout sélectionner, avec leur touche. Changer une touche ici la change dans tous les éditeurs et modes qui l'utilisent"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show All Shortcuts"
+msgstr "Afficher tous les raccourcis"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key"
+msgstr "Définir la touche"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show Shortcuts"
+msgstr "Afficher les raccourcis"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Change Quick Shortcut"
+msgstr "Modifier le raccourci rapide"
+
+# BFA - machine translated, please review
+msgid "Deselect All"
+msgstr "Tout désélectionner"
+
+# BFA - machine translated, please review
+msgid "Box Select"
+msgstr "Sélection par boîte"
+
+# BFA - machine translated, please review
+msgid "Circle Select"
+msgstr "Sélection circulaire"
+
+# BFA - machine translated, please review
+msgid "Select More"
+msgstr "Sélectionner plus"
+
+# BFA - machine translated, please review
+msgid "Select Less"
+msgstr "Sélectionner moins"
+
+# BFA - machine translated, please review
+msgid "Hide Unselected"
+msgstr "Masquer les éléments non sélectionnés"
+
+# BFA - machine translated, please review
+msgid "Reveal Hidden"
+msgstr "Afficher les éléments masqués"
+
+# BFA - machine translated, please review
+msgid "Frame All"
+msgstr "Cadrer tout"
+
+# BFA - machine translated, please review
+msgid "Mixed"
+msgstr "Mixte"

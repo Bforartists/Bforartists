@@ -113865,3 +113865,167 @@ msgstr "無法復原快捷鍵變更，\"{:s}\" 的快捷鍵已重設"
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
 msgstr "無法重做快捷鍵變更，\"{:s}\" 的快捷鍵已重設"
+
+# BFA - machine translated, please review
+msgid "Quick Shortcuts"
+msgstr "快速快捷鍵"
+
+# BFA - machine translated, please review
+msgid "New Key"
+msgstr "新按鍵"
+
+# BFA - machine translated, please review
+msgid "Set Key"
+msgstr "設定按鍵"
+
+# BFA - machine translated, please review
+msgid "No shortcut to change"
+msgstr "沒有要變更的快捷鍵"
+
+# BFA - machine translated, please review
+msgid "Click the field, then press the key with its modifiers"
+msgstr "點擊該欄位,然後連同修飾鍵一起按下按鍵"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d} of {:d} shortcuts will change"
+msgstr "{:s}:{:d} 個快捷鍵中的 {:d} 個將被變更"
+
+# BFA - machine translated, please review
+msgid "No other shortcut uses this key"
+msgstr "沒有其他快捷鍵使用此按鍵"
+
+# BFA - machine translated, please review
+msgid "Also used by {:d} other shortcuts"
+msgstr "另有 {:d} 個快捷鍵也在使用"
+
+# BFA - machine translated, please review
+msgid "and {:d} more"
+msgstr "以及另外 {:d} 個"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\": {:d}"
+msgstr "\"{:s}\" 的快捷鍵:{:d}"
+
+# BFA - machine translated, please review
+msgid "Set Key for \"{:s}\""
+msgstr "為 \"{:s}\" 設定按鍵"
+
+# BFA - machine translated, please review
+msgid "No key was pressed, nothing was changed"
+msgstr "未按下任何鍵,未做任何變更"
+
+# BFA - machine translated, please review
+msgid "No shortcut was ticked, nothing was changed"
+msgstr "未勾選任何快捷鍵,未做任何變更"
+
+# BFA - machine translated, please review
+msgid "The shortcuts already have this key, nothing was changed"
+msgstr "這些快捷鍵已是此按鍵,未做任何變更"
+
+# BFA - machine translated, please review
+msgid "Updated {:d} shortcuts, {:d} conflicts with other shortcuts"
+msgstr "已更新 {:d} 個快捷鍵,與其他快捷鍵有 {:d} 個衝突"
+
+# BFA - machine translated, please review
+msgid "Updated 1 shortcut"
+msgstr "已更新 1 個快捷鍵"
+
+# BFA - machine translated, please review
+msgid "Updated {:d} shortcuts"
+msgstr "已更新 {:d} 個快捷鍵"
+
+# BFA - machine translated, please review
+msgid "The key map has no shortcut for this action"
+msgstr "此按鍵對應中沒有該操作的快捷鍵"
+
+# BFA - machine translated, please review
+msgid "Give one key to the ticked shortcuts of the list, and show the clashes that the key would cause"
+msgstr "為清單中勾選的快捷鍵指定同一個按鍵,並顯示該按鍵會造成的衝突"
+
+# BFA - machine translated, please review
+msgid "Change the key of this action in every editor and mode that uses it"
+msgstr "在所有使用該操作的編輯器和模式中變更它的按鍵"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" in all {:d} editors and modes that use it"
+msgstr "在使用 \"{:s}\" 的全部 {:d} 個編輯器和模式中變更它的按鍵"
+
+# BFA - machine translated, please review
+msgid "List only the shortcuts of this action, to see which ones have another key"
+msgstr "只列出此操作的快捷鍵,以便查看哪些使用了其他按鍵"
+
+# BFA - machine translated, please review
+msgid "List all the shortcuts again"
+msgstr "重新列出所有快捷鍵"
+
+# BFA - machine translated, please review
+msgid "The shortcuts of this action have different keys. Click to list them"
+msgstr "此操作的快捷鍵按鍵各不相同。點擊以列出它們"
+
+# BFA - machine translated, please review
+msgid "Give this shortcut the new key. Untick it to leave it as it is"
+msgstr "為此快捷鍵指定新按鍵。取消勾選則保持不變"
+
+# BFA - machine translated, please review
+msgid "Identifier of the action in the Quick Shortcuts, empty to show all shortcuts again"
+msgstr "快速快捷鍵中該操作的識別碼,留空則重新顯示所有快捷鍵"
+
+# BFA - machine translated, please review
+msgid "Common actions such as Move or Select All, with the key of each. Change a key there to change it in every editor and mode that uses it"
+msgstr "移動、全選等常用操作及其按鍵。在此變更按鍵會在所有使用它的編輯器和模式中生效"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show All Shortcuts"
+msgstr "顯示所有快捷鍵"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key"
+msgstr "設定按鍵"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show Shortcuts"
+msgstr "顯示快捷鍵"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Change Quick Shortcut"
+msgstr "變更快速快捷鍵"
+
+# BFA - machine translated, please review
+msgid "Deselect All"
+msgstr "取消全選"
+
+# BFA - machine translated, please review
+msgid "Box Select"
+msgstr "框選"
+
+# BFA - machine translated, please review
+msgid "Circle Select"
+msgstr "圓形選擇"
+
+# BFA - machine translated, please review
+msgid "Select More"
+msgstr "選擇更多"
+
+# BFA - machine translated, please review
+msgid "Select Less"
+msgstr "選擇更少"
+
+# BFA - machine translated, please review
+msgid "Hide Unselected"
+msgstr "隱藏未選取項"
+
+# BFA - machine translated, please review
+msgid "Reveal Hidden"
+msgstr "顯示隱藏項"
+
+# BFA - machine translated, please review
+msgid "Frame All"
+msgstr "框顯全部"
+
+# BFA - machine translated, please review
+msgid "Mixed"
+msgstr "混合"

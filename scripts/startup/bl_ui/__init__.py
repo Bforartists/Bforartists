@@ -182,6 +182,13 @@ def register():
         "so one of them may never run",
     )
 
+    # BFA - the "Quick Shortcuts" section of the Keymap editor is open, only for this session (#7154).
+    WindowManager.keymap_quick_shortcuts_open = BoolProperty(
+        name="Quick Shortcuts",
+        description="Common actions such as Move or Select All, with the key of each. "
+        "Change a key there to change it in every editor and mode that uses it",
+    )
+
     WindowManager.addon_search = StringProperty(
         name="Filter",
         description="Filter by add-on name, author & category",
