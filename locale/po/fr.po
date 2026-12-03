@@ -182255,3 +182255,83 @@ msgstr "Aucune extension n'a ajouté de raccourci"
 # BFA - machine translated, please review
 msgid "No shortcut of an add-on matches the search"
 msgstr "Aucun raccourci d'extension ne correspond à la recherche"
+
+# BFA - machine translated, please review
+msgid "Conflicts"
+msgstr "Conflits"
+
+# BFA - machine translated, please review
+msgid "No conflict matches the search"
+msgstr "Aucun conflit ne correspond à la recherche"
+
+# BFA - machine translated, please review
+msgid "Disable Other"
+msgstr "Désactiver l’autre"
+
+# BFA - machine translated, please review
+msgid "No shortcuts share a key"
+msgstr "Aucun raccourci ne partage une touche"
+
+# BFA - machine translated, please review
+msgid "Show All Conflicts"
+msgstr "Afficher tous les conflits"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\""
+msgstr "Même touche que « {:s} »"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more"
+msgstr "Même touche que « {:s} » et {:d} autre(s)"
+
+# BFA - machine translated, please review
+msgid "Conflicts: {:d}"
+msgstr "Conflits : {:d}"
+
+# BFA - machine translated, please review
+msgid "Show this shortcut and the ones that use the same key"
+msgstr "Afficher ce raccourci et ceux qui utilisent la même touche"
+
+# BFA - machine translated, please review
+msgid "Show Shortcut Conflict"
+msgstr "Afficher le conflit de raccourci"
+
+# BFA - machine translated, please review
+msgid "Disable the other shortcuts of this key map that use the same key, so this one runs"
+msgstr "Désactiver les autres raccourcis de cette carte de touches qui utilisent la même touche, pour que celui-ci s’exécute"
+
+# BFA - machine translated, please review
+msgid "Disable Conflicting Shortcuts"
+msgstr "Désactiver les raccourcis en conflit"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut, -1 to show all conflicts"
+msgstr "Identifiant du raccourci, -1 pour afficher tous les conflits"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut to keep"
+msgstr "Identifiant du raccourci à conserver"
+
+# BFA - machine translated, please review
+msgid "Key map item not found"
+msgstr "Élément de carte de touches introuvable"
+
+# BFA - machine translated, please review
+msgid "No other shortcut uses this key"
+msgstr "Aucun autre raccourci n’utilise cette touche"
+
+# BFA - machine translated, please review
+msgid "Disabled \"{:s}\""
+msgstr "« {:s} » désactivé"
+
+# BFA - machine translated, please review
+msgid "Disabled {:d} shortcuts"
+msgstr "{:d} raccourcis désactivés"
+
+# BFA - machine translated, please review
+msgid "Shortcut Conflicts"
+msgstr "Conflits de raccourcis"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
+msgstr "Afficher uniquement les raccourcis qui utilisent la même touche qu’un autre raccourci, de sorte que l’un des deux risque de ne jamais s’exécuter"

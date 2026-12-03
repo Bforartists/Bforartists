@@ -84555,3 +84555,83 @@ msgstr "Nessun add-on ha aggiunto una scorciatoia"
 # BFA - machine translated, please review
 msgid "No shortcut of an add-on matches the search"
 msgstr "Nessuna scorciatoia di un add-on corrisponde alla ricerca"
+
+# BFA - machine translated, please review
+msgid "Conflicts"
+msgstr "Conflitti"
+
+# BFA - machine translated, please review
+msgid "No conflict matches the search"
+msgstr "Nessun conflitto corrisponde alla ricerca"
+
+# BFA - machine translated, please review
+msgid "Disable Other"
+msgstr "Disattiva l'altro"
+
+# BFA - machine translated, please review
+msgid "No shortcuts share a key"
+msgstr "Nessuna scorciatoia condivide un tasto"
+
+# BFA - machine translated, please review
+msgid "Show All Conflicts"
+msgstr "Mostra tutti i conflitti"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\""
+msgstr "Stesso tasto di \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more"
+msgstr "Stesso tasto di \"{:s}\" e altri {:d}"
+
+# BFA - machine translated, please review
+msgid "Conflicts: {:d}"
+msgstr "Conflitti: {:d}"
+
+# BFA - machine translated, please review
+msgid "Show this shortcut and the ones that use the same key"
+msgstr "Mostra questa scorciatoia e quelle che usano lo stesso tasto"
+
+# BFA - machine translated, please review
+msgid "Show Shortcut Conflict"
+msgstr "Mostra conflitto di scorciatoia"
+
+# BFA - machine translated, please review
+msgid "Disable the other shortcuts of this key map that use the same key, so this one runs"
+msgstr "Disattiva le altre scorciatoie di questa mappa tasti che usano lo stesso tasto, così questa viene eseguita"
+
+# BFA - machine translated, please review
+msgid "Disable Conflicting Shortcuts"
+msgstr "Disattiva scorciatoie in conflitto"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut, -1 to show all conflicts"
+msgstr "Identificatore della scorciatoia, -1 per mostrare tutti i conflitti"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut to keep"
+msgstr "Identificatore della scorciatoia da mantenere"
+
+# BFA - machine translated, please review
+msgid "Key map item not found"
+msgstr "Elemento della mappa tasti non trovato"
+
+# BFA - machine translated, please review
+msgid "No other shortcut uses this key"
+msgstr "Nessun'altra scorciatoia usa questo tasto"
+
+# BFA - machine translated, please review
+msgid "Disabled \"{:s}\""
+msgstr "\"{:s}\" disattivata"
+
+# BFA - machine translated, please review
+msgid "Disabled {:d} shortcuts"
+msgstr "{:d} scorciatoie disattivate"
+
+# BFA - machine translated, please review
+msgid "Shortcut Conflicts"
+msgstr "Conflitti di scorciatoie"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
+msgstr "Mostra solo le scorciatoie che usano lo stesso tasto di un'altra scorciatoia, quindi una delle due potrebbe non essere mai eseguita"

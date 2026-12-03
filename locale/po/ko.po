@@ -167071,3 +167071,83 @@ msgstr "단축키를 추가한 애드온이 없습니다"
 # BFA - machine translated, please review
 msgid "No shortcut of an add-on matches the search"
 msgstr "검색과 일치하는 애드온 단축키가 없습니다"
+
+# BFA - machine translated, please review
+msgid "Conflicts"
+msgstr "충돌"
+
+# BFA - machine translated, please review
+msgid "No conflict matches the search"
+msgstr "검색과 일치하는 충돌이 없습니다"
+
+# BFA - machine translated, please review
+msgid "Disable Other"
+msgstr "다른 항목 비활성화"
+
+# BFA - machine translated, please review
+msgid "No shortcuts share a key"
+msgstr "키를 공유하는 단축키가 없습니다"
+
+# BFA - machine translated, please review
+msgid "Show All Conflicts"
+msgstr "모든 충돌 표시"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\""
+msgstr "\"{:s}\"와(과) 같은 키"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more"
+msgstr "\"{:s}\" 외 {:d}개와 같은 키"
+
+# BFA - machine translated, please review
+msgid "Conflicts: {:d}"
+msgstr "충돌: {:d}"
+
+# BFA - machine translated, please review
+msgid "Show this shortcut and the ones that use the same key"
+msgstr "이 단축키와 같은 키를 사용하는 단축키 표시"
+
+# BFA - machine translated, please review
+msgid "Show Shortcut Conflict"
+msgstr "단축키 충돌 표시"
+
+# BFA - machine translated, please review
+msgid "Disable the other shortcuts of this key map that use the same key, so this one runs"
+msgstr "이 키맵에서 같은 키를 사용하는 다른 단축키를 비활성화하여 이 단축키가 실행되게 합니다"
+
+# BFA - machine translated, please review
+msgid "Disable Conflicting Shortcuts"
+msgstr "충돌하는 단축키 비활성화"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut, -1 to show all conflicts"
+msgstr "단축키의 식별자, -1은 모든 충돌을 표시합니다"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut to keep"
+msgstr "유지할 단축키의 식별자"
+
+# BFA - machine translated, please review
+msgid "Key map item not found"
+msgstr "키맵 항목을 찾을 수 없습니다"
+
+# BFA - machine translated, please review
+msgid "No other shortcut uses this key"
+msgstr "이 키를 사용하는 다른 단축키가 없습니다"
+
+# BFA - machine translated, please review
+msgid "Disabled \"{:s}\""
+msgstr "\"{:s}\" 비활성화됨"
+
+# BFA - machine translated, please review
+msgid "Disabled {:d} shortcuts"
+msgstr "단축키 {:d}개 비활성화됨"
+
+# BFA - machine translated, please review
+msgid "Shortcut Conflicts"
+msgstr "단축키 충돌"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
+msgstr "다른 단축키와 같은 키를 사용하는 단축키만 표시합니다. 둘 중 하나는 실행되지 않을 수 있습니다"

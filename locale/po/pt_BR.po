@@ -82326,3 +82326,83 @@ msgstr "Nenhum complemento adicionou um atalho"
 # BFA - machine translated, please review
 msgid "No shortcut of an add-on matches the search"
 msgstr "Nenhum atalho de complemento corresponde à pesquisa"
+
+# BFA - machine translated, please review
+msgid "Conflicts"
+msgstr "Conflitos"
+
+# BFA - machine translated, please review
+msgid "No conflict matches the search"
+msgstr "Nenhum conflito corresponde à pesquisa"
+
+# BFA - machine translated, please review
+msgid "Disable Other"
+msgstr "Desativar o outro"
+
+# BFA - machine translated, please review
+msgid "No shortcuts share a key"
+msgstr "Nenhum atalho compartilha uma tecla"
+
+# BFA - machine translated, please review
+msgid "Show All Conflicts"
+msgstr "Mostrar todos os conflitos"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\""
+msgstr "Mesma tecla que \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more"
+msgstr "Mesma tecla que \"{:s}\" e mais {:d}"
+
+# BFA - machine translated, please review
+msgid "Conflicts: {:d}"
+msgstr "Conflitos: {:d}"
+
+# BFA - machine translated, please review
+msgid "Show this shortcut and the ones that use the same key"
+msgstr "Mostrar este atalho e os que usam a mesma tecla"
+
+# BFA - machine translated, please review
+msgid "Show Shortcut Conflict"
+msgstr "Mostrar conflito de atalho"
+
+# BFA - machine translated, please review
+msgid "Disable the other shortcuts of this key map that use the same key, so this one runs"
+msgstr "Desativar os outros atalhos deste mapa de teclas que usam a mesma tecla, para que este seja executado"
+
+# BFA - machine translated, please review
+msgid "Disable Conflicting Shortcuts"
+msgstr "Desativar atalhos em conflito"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut, -1 to show all conflicts"
+msgstr "Identificador do atalho, -1 para mostrar todos os conflitos"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut to keep"
+msgstr "Identificador do atalho a manter"
+
+# BFA - machine translated, please review
+msgid "Key map item not found"
+msgstr "Item do mapa de teclas não encontrado"
+
+# BFA - machine translated, please review
+msgid "No other shortcut uses this key"
+msgstr "Nenhum outro atalho usa esta tecla"
+
+# BFA - machine translated, please review
+msgid "Disabled \"{:s}\""
+msgstr "\"{:s}\" desativado"
+
+# BFA - machine translated, please review
+msgid "Disabled {:d} shortcuts"
+msgstr "{:d} atalhos desativados"
+
+# BFA - machine translated, please review
+msgid "Shortcut Conflicts"
+msgstr "Conflitos de atalhos"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
+msgstr "Mostrar somente os atalhos que usam a mesma tecla que outro atalho, então um deles pode nunca ser executado"

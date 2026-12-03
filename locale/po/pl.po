@@ -183003,3 +183003,83 @@ msgstr "Żaden dodatek nie dodał skrótu"
 # BFA - machine translated, please review
 msgid "No shortcut of an add-on matches the search"
 msgstr "Żaden skrót dodatku nie pasuje do wyszukiwania"
+
+# BFA - machine translated, please review
+msgid "Conflicts"
+msgstr "Konflikty"
+
+# BFA - machine translated, please review
+msgid "No conflict matches the search"
+msgstr "Żaden konflikt nie pasuje do wyszukiwania"
+
+# BFA - machine translated, please review
+msgid "Disable Other"
+msgstr "Wyłącz drugi"
+
+# BFA - machine translated, please review
+msgid "No shortcuts share a key"
+msgstr "Żadne skróty nie współdzielą klawisza"
+
+# BFA - machine translated, please review
+msgid "Show All Conflicts"
+msgstr "Pokaż wszystkie konflikty"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\""
+msgstr "Ten sam klawisz co „{:s}”"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more"
+msgstr "Ten sam klawisz co „{:s}” i {:d} więcej"
+
+# BFA - machine translated, please review
+msgid "Conflicts: {:d}"
+msgstr "Konflikty: {:d}"
+
+# BFA - machine translated, please review
+msgid "Show this shortcut and the ones that use the same key"
+msgstr "Pokaż ten skrót i skróty używające tego samego klawisza"
+
+# BFA - machine translated, please review
+msgid "Show Shortcut Conflict"
+msgstr "Pokaż konflikt skrótu"
+
+# BFA - machine translated, please review
+msgid "Disable the other shortcuts of this key map that use the same key, so this one runs"
+msgstr "Wyłącz pozostałe skróty tej mapy klawiszy używające tego samego klawisza, aby ten się wykonywał"
+
+# BFA - machine translated, please review
+msgid "Disable Conflicting Shortcuts"
+msgstr "Wyłącz skróty w konflikcie"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut, -1 to show all conflicts"
+msgstr "Identyfikator skrótu, -1 pokazuje wszystkie konflikty"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut to keep"
+msgstr "Identyfikator skrótu, który zostaje"
+
+# BFA - machine translated, please review
+msgid "Key map item not found"
+msgstr "Nie znaleziono elementu mapy klawiszy"
+
+# BFA - machine translated, please review
+msgid "No other shortcut uses this key"
+msgstr "Żaden inny skrót nie używa tego klawisza"
+
+# BFA - machine translated, please review
+msgid "Disabled \"{:s}\""
+msgstr "Wyłączono „{:s}”"
+
+# BFA - machine translated, please review
+msgid "Disabled {:d} shortcuts"
+msgstr "Wyłączono skróty: {:d}"
+
+# BFA - machine translated, please review
+msgid "Shortcut Conflicts"
+msgstr "Konflikty skrótów"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
+msgstr "Pokaż tylko skróty używające tego samego klawisza co inny skrót, więc jeden z nich może nigdy się nie wykonać"

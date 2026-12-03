@@ -113708,3 +113708,83 @@ msgstr "沒有附加元件加入快捷鍵"
 # BFA - machine translated, please review
 msgid "No shortcut of an add-on matches the search"
 msgstr "沒有符合搜尋的附加元件快捷鍵"
+
+# BFA - machine translated, please review
+msgid "Conflicts"
+msgstr "衝突"
+
+# BFA - machine translated, please review
+msgid "No conflict matches the search"
+msgstr "沒有符合搜尋的衝突"
+
+# BFA - machine translated, please review
+msgid "Disable Other"
+msgstr "停用另一個"
+
+# BFA - machine translated, please review
+msgid "No shortcuts share a key"
+msgstr "沒有快捷鍵共用同一個按鍵"
+
+# BFA - machine translated, please review
+msgid "Show All Conflicts"
+msgstr "顯示所有衝突"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\""
+msgstr "與「{:s}」使用相同的按鍵"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more"
+msgstr "與「{:s}」等 {:d} 個使用相同的按鍵"
+
+# BFA - machine translated, please review
+msgid "Conflicts: {:d}"
+msgstr "衝突:{:d}"
+
+# BFA - machine translated, please review
+msgid "Show this shortcut and the ones that use the same key"
+msgstr "顯示此快捷鍵以及使用相同按鍵的快捷鍵"
+
+# BFA - machine translated, please review
+msgid "Show Shortcut Conflict"
+msgstr "顯示快捷鍵衝突"
+
+# BFA - machine translated, please review
+msgid "Disable the other shortcuts of this key map that use the same key, so this one runs"
+msgstr "停用此鍵位映射中使用相同按鍵的其他快捷鍵,讓此快捷鍵可以執行"
+
+# BFA - machine translated, please review
+msgid "Disable Conflicting Shortcuts"
+msgstr "停用衝突的快捷鍵"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut, -1 to show all conflicts"
+msgstr "快捷鍵的識別碼,-1 表示顯示所有衝突"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut to keep"
+msgstr "要保留的快捷鍵的識別碼"
+
+# BFA - machine translated, please review
+msgid "Key map item not found"
+msgstr "找不到鍵位映射項目"
+
+# BFA - machine translated, please review
+msgid "No other shortcut uses this key"
+msgstr "沒有其他快捷鍵使用此按鍵"
+
+# BFA - machine translated, please review
+msgid "Disabled \"{:s}\""
+msgstr "已停用「{:s}」"
+
+# BFA - machine translated, please review
+msgid "Disabled {:d} shortcuts"
+msgstr "已停用 {:d} 個快捷鍵"
+
+# BFA - machine translated, please review
+msgid "Shortcut Conflicts"
+msgstr "快捷鍵衝突"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
+msgstr "僅顯示與其他快捷鍵使用相同按鍵的快捷鍵,其中一個可能永遠不會執行"

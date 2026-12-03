@@ -73611,3 +73611,83 @@ msgstr "Kein Add-on hat ein Tastenkürzel hinzugefügt"
 # BFA - machine translated, please review
 msgid "No shortcut of an add-on matches the search"
 msgstr "Kein Tastenkürzel eines Add-ons passt zur Suche"
+
+# BFA - machine translated, please review
+msgid "Conflicts"
+msgstr "Konflikte"
+
+# BFA - machine translated, please review
+msgid "No conflict matches the search"
+msgstr "Kein Konflikt passt zur Suche"
+
+# BFA - machine translated, please review
+msgid "Disable Other"
+msgstr "Anderes deaktivieren"
+
+# BFA - machine translated, please review
+msgid "No shortcuts share a key"
+msgstr "Keine Tastenkürzel teilen sich eine Taste"
+
+# BFA - machine translated, please review
+msgid "Show All Conflicts"
+msgstr "Alle Konflikte anzeigen"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\""
+msgstr "Gleiche Taste wie „{:s}“"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more"
+msgstr "Gleiche Taste wie „{:s}“ und {:d} weitere"
+
+# BFA - machine translated, please review
+msgid "Conflicts: {:d}"
+msgstr "Konflikte: {:d}"
+
+# BFA - machine translated, please review
+msgid "Show this shortcut and the ones that use the same key"
+msgstr "Dieses Tastenkürzel und die mit derselben Taste anzeigen"
+
+# BFA - machine translated, please review
+msgid "Show Shortcut Conflict"
+msgstr "Tastenkürzel-Konflikt anzeigen"
+
+# BFA - machine translated, please review
+msgid "Disable the other shortcuts of this key map that use the same key, so this one runs"
+msgstr "Die anderen Tastenkürzel dieser Tastenbelegung mit derselben Taste deaktivieren, damit dieses ausgeführt wird"
+
+# BFA - machine translated, please review
+msgid "Disable Conflicting Shortcuts"
+msgstr "Konfliktierende Tastenkürzel deaktivieren"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut, -1 to show all conflicts"
+msgstr "Kennung des Tastenkürzels, -1 zeigt alle Konflikte"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut to keep"
+msgstr "Kennung des Tastenkürzels, das behalten wird"
+
+# BFA - machine translated, please review
+msgid "Key map item not found"
+msgstr "Tastenbelegungseintrag nicht gefunden"
+
+# BFA - machine translated, please review
+msgid "No other shortcut uses this key"
+msgstr "Kein anderes Tastenkürzel verwendet diese Taste"
+
+# BFA - machine translated, please review
+msgid "Disabled \"{:s}\""
+msgstr "„{:s}“ deaktiviert"
+
+# BFA - machine translated, please review
+msgid "Disabled {:d} shortcuts"
+msgstr "{:d} Tastenkürzel deaktiviert"
+
+# BFA - machine translated, please review
+msgid "Shortcut Conflicts"
+msgstr "Tastenkürzel-Konflikte"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
+msgstr "Nur die Tastenkürzel anzeigen, die dieselbe Taste wie ein anderes Tastenkürzel verwenden, sodass eines davon möglicherweise nie ausgeführt wird"

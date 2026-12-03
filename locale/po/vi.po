@@ -180223,3 +180223,83 @@ msgstr "Không có trình bổ sung nào thêm phím tắt"
 # BFA - machine translated, please review
 msgid "No shortcut of an add-on matches the search"
 msgstr "Không có phím tắt nào của trình bổ sung khớp với tìm kiếm"
+
+# BFA - machine translated, please review
+msgid "Conflicts"
+msgstr "Xung đột"
+
+# BFA - machine translated, please review
+msgid "No conflict matches the search"
+msgstr "Không có xung đột nào khớp với tìm kiếm"
+
+# BFA - machine translated, please review
+msgid "Disable Other"
+msgstr "Tắt phím tắt kia"
+
+# BFA - machine translated, please review
+msgid "No shortcuts share a key"
+msgstr "Không có phím tắt nào dùng chung phím"
+
+# BFA - machine translated, please review
+msgid "Show All Conflicts"
+msgstr "Hiện tất cả xung đột"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\""
+msgstr "Cùng phím với \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more"
+msgstr "Cùng phím với \"{:s}\" và {:d} phím khác"
+
+# BFA - machine translated, please review
+msgid "Conflicts: {:d}"
+msgstr "Xung đột: {:d}"
+
+# BFA - machine translated, please review
+msgid "Show this shortcut and the ones that use the same key"
+msgstr "Hiện phím tắt này và những phím tắt dùng cùng phím"
+
+# BFA - machine translated, please review
+msgid "Show Shortcut Conflict"
+msgstr "Hiện xung đột phím tắt"
+
+# BFA - machine translated, please review
+msgid "Disable the other shortcuts of this key map that use the same key, so this one runs"
+msgstr "Tắt các phím tắt khác của bản đồ phím này dùng cùng phím, để phím tắt này chạy được"
+
+# BFA - machine translated, please review
+msgid "Disable Conflicting Shortcuts"
+msgstr "Tắt các phím tắt xung đột"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut, -1 to show all conflicts"
+msgstr "Mã định danh của phím tắt, -1 để hiện tất cả xung đột"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut to keep"
+msgstr "Mã định danh của phím tắt được giữ lại"
+
+# BFA - machine translated, please review
+msgid "Key map item not found"
+msgstr "Không tìm thấy mục bản đồ phím"
+
+# BFA - machine translated, please review
+msgid "No other shortcut uses this key"
+msgstr "Không có phím tắt nào khác dùng phím này"
+
+# BFA - machine translated, please review
+msgid "Disabled \"{:s}\""
+msgstr "Đã tắt \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "Disabled {:d} shortcuts"
+msgstr "Đã tắt {:d} phím tắt"
+
+# BFA - machine translated, please review
+msgid "Shortcut Conflicts"
+msgstr "Xung đột phím tắt"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
+msgstr "Chỉ hiện các phím tắt dùng cùng phím với phím tắt khác, nên một trong số đó có thể không bao giờ chạy"

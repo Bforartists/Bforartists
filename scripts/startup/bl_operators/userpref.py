@@ -449,6 +449,74 @@ class PREFERENCES_OT_keyitem_remove(Operator):
         return {'FINISHED'}
 
 
+class PREFERENCES_OT_keyitem_conflict_show(Operator):
+    """Show this shortcut and the ones that use the same key"""
+    # BFA - lists the shortcuts of a conflict in the Keymap editor (#7152).
+    bl_idname = "preferences.keyitem_conflict_show"
+    bl_label = "Show Shortcut Conflict"
+
+    item_id: IntProperty(
+        name="Item Identifier",
+        description="Identifier of the shortcut, -1 to show all conflicts",
+        default=-1,
+    )
+
+    def execute(self, context):
+        import rna_keymap_ui
+        wm = context.window_manager
+        km = getattr(context, "keymap", None)
+        kmi = km.keymap_items.from_id(self.item_id) if (km is not None and self.item_id != -1) else None
+
+        wm.keymap_filter_conflicts = True
+        rna_keymap_ui.keymap_conflict_focus_set(km, kmi)
+        return {'FINISHED'}
+
+
+class PREFERENCES_OT_keyitem_conflict_disable(Operator):
+    """Disable the other shortcuts of this key map that use the same key, so this one runs"""
+    # BFA - one-click fix for a shortcut conflict (#7152).
+    bl_idname = "preferences.keyitem_conflict_disable"
+    bl_label = "Disable Conflicting Shortcuts"
+
+    item_id: IntProperty(
+        name="Item Identifier",
+        description="Identifier of the shortcut to keep",
+    )
+
+    @classmethod
+    def poll(cls, context):
+        return getattr(context, "keymap", None) is not None
+
+    def execute(self, context):
+        import rna_keymap_ui
+        km = context.keymap
+        kmi = km.keymap_items.from_id(self.item_id)
+        if kmi is None:
+            self.report({'ERROR'}, "Key map item not found")
+            return {'CANCELLED'}
+
+        # Only the shortcuts of this key map: the ones of other key maps may be needed there.
+        disabled = []
+        for key_other, item_id, certain in rna_keymap_ui.keymap_item_conflicts(km, kmi):
+            if not certain:
+                continue
+            kmi_other = km.keymap_items.from_id(item_id)
+            if kmi_other is not None and kmi_other.active:
+                disabled.append(rna_keymap_ui.keymap_item_title(km, kmi_other) if not km.is_modal else kmi_other.propvalue)
+                kmi_other.active = False
+
+        if not disabled:
+            self.report({'INFO'}, "No other shortcut uses this key")
+            return {'CANCELLED'}
+
+        context.preferences.is_dirty = True
+        if len(disabled) == 1:
+            self.report({'INFO'}, rpt_("Disabled \"{:s}\"").format(disabled[0]))
+        else:
+            self.report({'INFO'}, rpt_("Disabled {:d} shortcuts").format(len(disabled)))
+        return {'FINISHED'}
+
+
 class PREFERENCES_OT_keyconfig_remove(Operator):
     """Remove key config"""
     bl_idname = "preferences.keyconfig_remove"
@@ -1368,6 +1436,8 @@ classes = (
     PREFERENCES_OT_keyconfig_remove,
     PREFERENCES_OT_keyconfig_test,
     PREFERENCES_OT_keyitem_add,
+    PREFERENCES_OT_keyitem_conflict_disable,  # BFA
+    PREFERENCES_OT_keyitem_conflict_show,  # BFA
     PREFERENCES_OT_keyitem_remove,
     PREFERENCES_OT_keyitem_restore,
     PREFERENCES_OT_keymap_restore,
