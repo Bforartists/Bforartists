@@ -30,6 +30,7 @@ __all__ = (
     "keymap_set_key_page",
     "keymap_set_key_page_set",
     "keymap_listed",
+    "keymap_listed_ticked",
     "keymap_set_key_own_titles",
     "keymap_set_key_targets",
     "keymap_set_key_targets_set",
@@ -1238,9 +1239,9 @@ def draw_filtered(
             for kmi in filtered_items:
                 draw_kmi(display_keymaps, kc, km, kmi, col, 1, title=titles.get(kmi.id))
                 # BFA - not a modal item and not one whose operator is missing, those cannot take a key (#7155).
-                # A 3D mouse, text input or timer is no key either: Set Key would turn it into one (#7155).
-                if not km.is_modal and kmi.idname not in {"", "none"} and (
-                        kmi.map_type not in {'NDOF', 'TEXTINPUT', 'TIMER'}):
+                # A 3D mouse, text input, timer, gesture or area corner is no key either: Set Key would turn it
+                # into one (#7155).
+                if not km.is_modal and kmi.idname not in {"", "none"} and _kmi_takes_key(kmi):
                     available = operators.get(kmi.idname)
                     if available is None:
                         available = operators[kmi.idname] = _operator_exists(kmi.idname)
@@ -2045,17 +2046,47 @@ def keymap_shown_set(title, items):
     _kmi_shown_config = (kc_active.name, kc_active.as_pointer())
 
 
-def keymap_set_key_targets_set(title, items, own_titles=False, off_ticked=True):
+# BFA - the events that are no key: a gesture of the mouse or trackpad, an area corner or region edge, a timer,
+# the window losing focus, text input, a VR action and the 3D mouse. They are listed in the editor, but a key
+# would take their place (dragging an area corner would stop splitting the area) (#7155).
+_KMI_NO_KEY_TYPES = frozenset({
+    'MOUSEMOVE', 'INBETWEEN_MOUSEMOVE', 'MOUSEROTATE', 'MOUSESMARTZOOM', 'TEXTINPUT', 'WINDOW_DEACTIVATE',
+    'XR_ACTION',
+})
+_KMI_NO_KEY_PREFIXES = ('ACTIONZONE_', 'TRACKPAD', 'TIMER', 'NDOF_')
+_KMI_NO_KEY_MAP_TYPES = frozenset({'NDOF', 'TEXTINPUT', 'TIMER'})
+# The mouse wheel is a key that works, but one wheel step per press is rarely what a search for a key means.
+_KMI_WHEEL_TYPES = frozenset({
+    'WHEELUPMOUSE', 'WHEELDOWNMOUSE', 'WHEELINMOUSE', 'WHEELOUTMOUSE', 'WHEELLEFTMOUSE', 'WHEELRIGHTMOUSE',
+})
+
+
+def _kmi_takes_key(kmi):
+    """Whether Set Key can give this shortcut a keyboard key: its event is a key or a button, no gesture etc."""
+    event_type = kmi.type
+    return not (
+        kmi.map_type in _KMI_NO_KEY_MAP_TYPES or event_type in _KMI_NO_KEY_TYPES or
+        event_type.startswith(_KMI_NO_KEY_PREFIXES)
+    )
+
+
+def keymap_listed_ticked(_km, kmi):
+    """Whether a shortcut of "Set Key for All Shown" starts ticked: one that is turned off or a wheel does not."""
+    return kmi.active and kmi.type not in _KMI_WHEEL_TYPES
+
+
+def keymap_set_key_targets_set(title, items, own_titles=False, ticked=None):
     """
     Remember the shortcuts ((key map, item) pairs) that the operator "Set Key" is about, `title` is the
     name of what they do together. They are found again by key map and identifier when they are used,
     so a shortcut that was removed in the meantime is just left out.
     `own_titles`: the dialog lists each shortcut by its own title (a list of different actions, or of the
     variants of one), else a title that most of them share is replaced by `title` (#7155).
-    `off_ticked`: whether the shortcuts that are turned off start ticked in the dialog, else they start unticked.
+    `ticked`: a function of (key map, item) that tells whether the shortcut starts ticked in the dialog, all do
+    when it is None.
     """
     global _set_key_targets, _set_key_serial
-    ticks = [off_ticked or kmi.active for _km, kmi in items]
+    ticks = [True if ticked is None else bool(ticked(km, kmi)) for km, kmi in items]
     _set_key_targets = (title, [(_km_key(km), kmi.id) for km, kmi in items], own_titles, ticks)
     # BFA - two Preferences windows can open the dialog, the first one must notice that the list is not its own.
     _set_key_serial += 1

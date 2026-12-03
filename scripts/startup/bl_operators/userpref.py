@@ -779,7 +779,10 @@ class PREFERENCES_OT_keyitems_set_key_shown(Operator):
         title, items = listed
         # Each shortcut keeps its own title in the dialog, since the list mixes actions and variants.
         # The ones that are turned off start unticked: they do not work anyway, and a search finds them by chance.
-        rna_keymap_ui.keymap_set_key_targets_set(title, items, own_titles=True, off_ticked=False)
+        # The mouse wheel too: it is listed, but a key for it is rarely what the search meant.
+        rna_keymap_ui.keymap_set_key_targets_set(
+            title, items, own_titles=True, ticked=rna_keymap_ui.keymap_listed_ticked,
+        )
         bpy.ops.preferences.keyitems_set_key('INVOKE_DEFAULT')
         return {'FINISHED'}
 
