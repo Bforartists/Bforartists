@@ -195,7 +195,12 @@ class VIEW3D_HT_tool_header(Header):
             sub.prop(ob, "use_mesh_mirror_y", icon="MIRROR_Y", toggle=True, icon_only=True)
             sub.prop(ob, "use_mesh_mirror_z", icon="MIRROR_Z", toggle=True, icon_only=True)
             if mode_string == "EDIT_MESH":
-                layout.prop(tool_settings, "use_mesh_automerge", text="")
+                # BFA - Mirror and Auto Merge keep their top level toggles, each with a dropdown for its
+                # extra options, so the Options popover no longer repeats them. #6746
+                row.popover(panel="VIEW3D_PT_mesh_edit_mirror_options", text="")
+                row = layout.row(align=True)
+                row.prop(tool_settings, "use_mesh_automerge", text="")
+                row.popover(panel="VIEW3D_PT_mesh_edit_automerge_options", text="")
             elif mode_string == "PAINT_WEIGHT":
                 row.popover(panel="VIEW3D_PT_tools_weightpaint_symmetry_for_topbar", text="")
             elif mode_string == "SCULPT":
@@ -3020,6 +3025,47 @@ class VIEW3D_MT_select_edit_armature(Menu):
         layout.operator("object.transfer_mode", icon="TRANSFER_MODE")  # BFA - exposed
         layout.separator()
         layout.menu("VIEW3D_MT_select_edit_armature_more_less")  # bfa menu
+
+
+# BFA - dropdown of the Mirror toggles in the Mesh Edit mode Tool Settings header #6746
+class VIEW3D_PT_mesh_edit_mirror_options(Panel):
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "HEADER"
+    bl_label = "Mirror"
+
+    @classmethod
+    def poll(cls, context):
+        # BFA - torn-off copies only check poll, so guard against no object or a non mesh object #6746
+        ob = context.object
+        return ob is not None and ob.type == 'MESH'
+
+    def draw(self, context):
+        layout = self.layout
+        layout.use_property_split = False
+        ob = context.object
+        mesh = ob.data
+
+        # BFA - topology mirror only matters while a mirror axis is on #6746
+        layout.active = ob.use_mesh_mirror_x or ob.use_mesh_mirror_y or ob.use_mesh_mirror_z
+        layout.prop(mesh, "use_mirror_topology")
+
+
+# BFA - dropdown of the Auto Merge toggle in the Mesh Edit mode Tool Settings header #6746
+class VIEW3D_PT_mesh_edit_automerge_options(Panel):
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "HEADER"
+    bl_label = "Auto Merge"
+
+    def draw(self, context):
+        layout = self.layout
+        tool_settings = context.tool_settings
+
+        layout.active = tool_settings.use_mesh_automerge
+        layout.use_property_decorate = False
+        layout.use_property_split = False
+        layout.prop(tool_settings, "use_mesh_automerge_and_split", toggle=False)
+        layout.use_property_split = True
+        layout.prop(tool_settings, "double_threshold", text="Threshold")
 
 
 # bfa menu
@@ -12623,6 +12669,8 @@ classes = (
     VIEW3D_MT_select_edit_armature_more_less,  # BFA - menu
     VIEW3D_MT_select_edit_armature,
     VIEW3D_PT_greasepencil_edit_options,  # BFA - menu
+    VIEW3D_PT_mesh_edit_mirror_options,  # BFA - Mirror dropdown #6746
+    VIEW3D_PT_mesh_edit_automerge_options,  # BFA - Auto Merge dropdown #6746
     VIEW3D_MT_select_greasepencil_legacy,  # BFA - legacy menu
     VIEW3D_MT_select_edit_grease_pencil_more_less,  # BFA - menu
     VIEW3D_MT_select_edit_grease_pencil,
