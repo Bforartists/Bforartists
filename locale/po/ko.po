@@ -167467,12 +167467,8 @@ msgid "Show the shortcut"
 msgstr "단축키 표시"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts would get the same key in the same editor: only one of each would run"
-msgstr "이 단축키 중 {:d}개가 같은 편집기에서 같은 키를 갖게 됩니다. 쌍마다 하나만 실행됩니다"
-
-# BFA - machine translated, please review
-msgid "1 of these shortcuts would get the same key in the same editor: only one of each would run"
-msgstr "이 단축키 중 1개가 같은 편집기에서 같은 키를 갖게 됩니다. 쌍마다 하나만 실행됩니다"
+msgid "{:d} of these shortcuts get the same key in the same editor: in each editor only one of them runs"
+msgstr "이 단축키 중 {:d}개가 같은 편집기에서 같은 키를 갖게 됩니다: 편집기마다 하나만 실행됩니다"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"

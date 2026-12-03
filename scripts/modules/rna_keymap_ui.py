@@ -2520,7 +2520,13 @@ def keymap_event_blocked(targets):
         winner = number if loser == number_other else number_other
         if winner not in held:
             held.add(loser)
-    return held
+    # BFA - a shortcut that has the new event already changes nothing and is no "kept" one, `keymap_event_copies`
+    # skips it the same way, else the checkbox, the summary and the reports counted rows that do not change (#7154).
+    return {
+        number for number in held
+        if _kmi_merge_signature(targets[number][1], targets[number][0].is_modal, targets[number][2]) !=
+        _kmi_merge_signature(targets[number][1], targets[number][0].is_modal)
+    }
 
 
 def keymap_event_plan(targets, give_blocked=False):
@@ -2614,8 +2620,7 @@ def draw_set_key_dialog(layout, op):
         # shortcut of the list would block in the same editor unless asked, as `execute` does it (#7154).
         copies, blocked, kept = keymap_event_plan(targets, op.give_blocked)
         _draw_set_key_clashes(
-            layout, [target for number, target in enumerate(targets) if number not in copies],
-            [target for number, target in enumerate(targets) if number not in kept], op, len(blocked),
+            layout, [target for number, target in enumerate(targets) if number not in kept], op, len(blocked),
         )
         if copies:
             layout.label(
@@ -2685,11 +2690,11 @@ def draw_set_key_dialog(layout, op):
         sub.label(text=key if kmi.active else iface_("{:s} (off)").format(key), translate=False)
 
 
-def _draw_set_key_clashes(layout, targets, changing, op, blocked):
+def _draw_set_key_clashes(layout, changing, op, blocked):
     """
-    The shortcuts that already use the new key (the preview of the dialog), the safety part. `targets` are the
-    shortcuts that would not be removed as duplicates, `changing` the ones that really get the key, `blocked`
-    how many of the first another shortcut of the list would block in the same editor.
+    The shortcuts that already use the new key (the preview of the dialog), the safety part. `changing` are the
+    shortcuts that really get the key (the same editor warning is made of these only), `blocked` how many
+    shortcuts of the list another one would block in the same editor.
     """
     clashes = keymap_event_clashes(changing)
     others = {}
@@ -2698,14 +2703,14 @@ def _draw_set_key_clashes(layout, targets, changing, op, blocked):
         entry[2] = entry[2] or certain
     # BFA - the changed shortcuts that did not share a key by default and would shadow each other (#7154).
     inner = {}
-    for number, number_other, certain in keymap_event_target_clashes(targets):
+    # Only the shortcuts that really change count: the ones that keep their key (held back) share nothing.
+    for number, number_other, certain in keymap_event_target_clashes(changing):
         for member in (number, number_other):
-            km_member, kmi_member, _event = targets[member]
+            km_member, kmi_member, _event = changing[member]
             entry = inner.setdefault((_km_key(km_member), kmi_member.id), [km_member, kmi_member, False])
             entry[2] = entry[2] or certain
     if not others and not inner:
         layout.label(text="No other shortcut uses this key", icon='CHECKMARK')
-        return
     if others:
         _draw_set_key_clash_block(layout, others, (
             iface_("Also used by {:d} other shortcuts").format(len(others)) if len(others) > 1 else
@@ -2714,10 +2719,8 @@ def _draw_set_key_clashes(layout, targets, changing, op, blocked):
     if inner:
         _draw_set_key_clash_block(layout, inner, (
             iface_(
-                "{:d} of these shortcuts would get the same key in the same editor: only one of each would run",
-            ).format(len(inner)) if len(inner) > 1 else iface_(
-                "1 of these shortcuts would get the same key in the same editor: only one of each would run",
-            )
+                "{:d} of these shortcuts get the same key in the same editor: in each editor only one of them runs",
+            ).format(len(inner))
         ))
     if blocked:
         # BFA - left-aligned checkbox: they keep their key unless this is ticked (#7154).
