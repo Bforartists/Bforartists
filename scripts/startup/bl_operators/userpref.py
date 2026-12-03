@@ -605,9 +605,13 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
         title, items = session
 
         self.targets.clear()
-        # BFA - the shortcuts that are turned off start unticked when the list came from a search (#7155).
-        for tick in rna_keymap_ui.keymap_set_key_ticks():
+        # BFA - the shortcuts that are turned off or use the mouse start unticked when the list came from a search,
+        # see `keymap_listed_ticked` (#7155). With none ticked the list is open, to tick the ones to change.
+        ticks = rna_keymap_ui.keymap_set_key_ticks()
+        for tick in ticks:
             self.targets.add().use = tick
+        if ticks and not any(ticks):
+            self.show_shortcuts = True
         rna_keymap_ui.keymap_set_key_page_set(1)
         self.session = rna_keymap_ui.keymap_set_key_serial()
         # The scratch shortcut of the key field, made once and then reused, with no key.
@@ -778,8 +782,7 @@ class PREFERENCES_OT_keyitems_set_key_shown(Operator):
             return {'CANCELLED'}
         title, items = listed
         # Each shortcut keeps its own title in the dialog, since the list mixes actions and variants.
-        # The ones that are turned off start unticked: they do not work anyway, and a search finds them by chance.
-        # The mouse wheel too: it is listed, but a key for it is rarely what the search meant.
+        # Only the keyboard rows that are turned on start ticked, see `keymap_listed_ticked`.
         rna_keymap_ui.keymap_set_key_targets_set(
             title, items, own_titles=True, ticked=rna_keymap_ui.keymap_listed_ticked,
         )

@@ -2056,10 +2056,6 @@ _KMI_NO_KEY_TYPES = frozenset({
 })
 _KMI_NO_KEY_PREFIXES = ('ACTIONZONE_', 'TRACKPAD', 'TIMER', 'NDOF_')
 _KMI_NO_KEY_MAP_TYPES = frozenset({'NDOF', 'TEXTINPUT', 'TIMER'})
-# The mouse wheel is a key that works, but one wheel step per press is rarely what a search for a key means.
-_KMI_WHEEL_TYPES = frozenset({
-    'WHEELUPMOUSE', 'WHEELDOWNMOUSE', 'WHEELINMOUSE', 'WHEELOUTMOUSE', 'WHEELLEFTMOUSE', 'WHEELRIGHTMOUSE',
-})
 
 
 def _kmi_takes_key(kmi):
@@ -2072,8 +2068,13 @@ def _kmi_takes_key(kmi):
 
 
 def keymap_listed_ticked(_km, kmi):
-    """Whether a shortcut of "Set Key for All Shown" starts ticked: one that is turned off or a wheel does not."""
-    return kmi.active and kmi.type not in _KMI_WHEEL_TYPES
+    """
+    Whether a shortcut of "Set Key for All Shown" starts ticked: only a keyboard shortcut that is turned on. The
+    rows of the mouse (buttons, wheel, pen, extra buttons, click and drag) are listed, but a search finds them by
+    chance and a key in their place changes what a click does (tweak tools, moving an area edge), so they start
+    unticked, like the ones that are turned off.
+    """
+    return kmi.active and kmi.map_type == 'KEYBOARD'
 
 
 def keymap_set_key_targets_set(title, items, own_titles=False, ticked=None):
