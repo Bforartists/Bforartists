@@ -180619,25 +180619,57 @@ msgid "Show the shortcut"
 msgstr "Hiện phím tắt"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts would share the key in the same editor"
-msgstr "{:d} trong số các phím tắt này sẽ dùng chung phím trong cùng một trình biên tập"
+msgid "{:d} of these shortcuts would get the same key in the same editor: only one of each would run"
+msgstr "{:d} trong số các phím tắt này sẽ có cùng một phím trong cùng một trình biên tập: mỗi cặp chỉ có một phím tắt chạy"
 
 # BFA - machine translated, please review
-msgid "1 of these shortcuts would share the key in the same editor"
-msgstr "1 trong số các phím tắt này sẽ dùng chung phím trong cùng một trình biên tập"
+msgid "1 of these shortcuts would get the same key in the same editor: only one of each would run"
+msgstr "1 trong số các phím tắt này sẽ có cùng một phím trong cùng một trình biên tập: mỗi cặp chỉ có một phím tắt chạy"
 
 # BFA - machine translated, please review
-msgid "{:d} shortcuts stay as they are, they would become copies of another one"
-msgstr "{:d} phím tắt được giữ nguyên, vì chúng sẽ trở thành bản sao của phím tắt khác"
+msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
+msgstr "{:d} phím tắt giữ nguyên phím của chúng: với phím mới, chúng sẽ bị xóa như bản trùng lặp"
 
 # BFA - machine translated, please review
-msgid "1 shortcut stays as it is, it would become a copy of another one"
-msgstr "1 phím tắt được giữ nguyên, vì nó sẽ trở thành bản sao của phím tắt khác"
+msgid "1 shortcut keeps its key: with the new key it would be removed as a duplicate"
+msgstr "1 phím tắt giữ nguyên phím của nó: với phím mới, nó sẽ bị xóa như bản trùng lặp"
 
 # BFA - machine translated, please review
-msgid "{:d} left as they are, they would have become copies"
-msgstr "{:d} được giữ nguyên, vì chúng sẽ trở thành bản sao"
+msgid "{:d} kept their key, they would have been removed as duplicates"
+msgstr "{:d} đã giữ nguyên phím, chúng sẽ bị xóa như bản trùng lặp"
 
 # BFA - machine translated, please review
-msgid "1 left as it is, it would have become a copy"
-msgstr "1 được giữ nguyên, vì nó sẽ trở thành bản sao"
+msgid "1 kept its key, it would have been removed as a duplicate"
+msgstr "1 đã giữ nguyên phím, nó sẽ bị xóa như bản trùng lặp"
+
+# BFA - machine translated, please review
+msgid "Also Give the Key to Blocked Shortcuts"
+msgstr "Gán phím cả cho các phím tắt bị chặn"
+
+# BFA - machine translated, please review
+msgid "Also give the new key to the shortcuts that another shortcut of the list takes the key from in the same editor, so they never run"
+msgstr "Gán phím mới cả cho các phím tắt bị một phím tắt khác trong danh sách lấy mất phím trong cùng trình biên tập, nên chúng không bao giờ chạy"
+
+# BFA - machine translated, please review
+msgid "Also give the key to the {:d} shortcuts that another one of this list would block"
+msgstr "Gán phím cả cho {:d} phím tắt mà một phím tắt khác trong danh sách này sẽ chặn"
+
+# BFA - machine translated, please review
+msgid "Also give the key to the shortcut that another one of this list would block"
+msgstr "Gán phím cả cho phím tắt mà một phím tắt khác trong danh sách này sẽ chặn"
+
+# BFA - machine translated, please review
+msgid "{:d} of them now share the key in the same editor"
+msgstr "{:d} trong số đó giờ dùng chung phím trong cùng một trình biên tập"
+
+# BFA - machine translated, please review
+msgid "1 of them now shares the key in the same editor"
+msgstr "1 trong số đó giờ dùng chung phím trong cùng một trình biên tập"
+
+# BFA - machine translated, please review
+msgid "{:d} kept their key, another one of the list would have blocked them"
+msgstr "{:d} đã giữ nguyên phím, một phím tắt khác trong danh sách sẽ chặn chúng"
+
+# BFA - machine translated, please review
+msgid "1 kept its key, another one of the list would have blocked it"
+msgstr "1 đã giữ nguyên phím, một phím tắt khác trong danh sách sẽ chặn nó"

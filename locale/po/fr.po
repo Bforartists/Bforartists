@@ -182651,25 +182651,57 @@ msgid "Show the shortcut"
 msgstr "Afficher le raccourci"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts would share the key in the same editor"
-msgstr "{:d} de ces raccourcis partageraient la touche dans le même éditeur"
+msgid "{:d} of these shortcuts would get the same key in the same editor: only one of each would run"
+msgstr "{:d} de ces raccourcis auraient la même touche dans le même éditeur : un seul de chaque paire serait exécuté"
 
 # BFA - machine translated, please review
-msgid "1 of these shortcuts would share the key in the same editor"
-msgstr "1 de ces raccourcis partagerait la touche dans le même éditeur"
+msgid "1 of these shortcuts would get the same key in the same editor: only one of each would run"
+msgstr "1 de ces raccourcis aurait la même touche dans le même éditeur : un seul de chaque paire serait exécuté"
 
 # BFA - machine translated, please review
-msgid "{:d} shortcuts stay as they are, they would become copies of another one"
-msgstr "{:d} raccourcis restent tels quels, ils deviendraient des copies d'un autre"
+msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
+msgstr "{:d} raccourcis gardent leur touche : avec la nouvelle touche, ils seraient supprimés comme doublons"
 
 # BFA - machine translated, please review
-msgid "1 shortcut stays as it is, it would become a copy of another one"
-msgstr "1 raccourci reste tel quel, il deviendrait une copie d'un autre"
+msgid "1 shortcut keeps its key: with the new key it would be removed as a duplicate"
+msgstr "1 raccourci garde sa touche : avec la nouvelle touche, il serait supprimé comme doublon"
 
 # BFA - machine translated, please review
-msgid "{:d} left as they are, they would have become copies"
-msgstr "{:d} laissés tels quels, ils seraient devenus des copies"
+msgid "{:d} kept their key, they would have been removed as duplicates"
+msgstr "{:d} ont gardé leur touche, ils auraient été supprimés comme doublons"
 
 # BFA - machine translated, please review
-msgid "1 left as it is, it would have become a copy"
-msgstr "1 laissé tel quel, il serait devenu une copie"
+msgid "1 kept its key, it would have been removed as a duplicate"
+msgstr "1 a gardé sa touche, il aurait été supprimé comme doublon"
+
+# BFA - machine translated, please review
+msgid "Also Give the Key to Blocked Shortcuts"
+msgstr "Donner aussi la touche aux raccourcis bloqués"
+
+# BFA - machine translated, please review
+msgid "Also give the new key to the shortcuts that another shortcut of the list takes the key from in the same editor, so they never run"
+msgstr "Donner aussi la nouvelle touche aux raccourcis dont un autre raccourci de la liste prend la touche dans le même éditeur, de sorte qu'ils ne sont jamais exécutés"
+
+# BFA - machine translated, please review
+msgid "Also give the key to the {:d} shortcuts that another one of this list would block"
+msgstr "Donner aussi la touche aux {:d} raccourcis qu'un autre de cette liste bloquerait"
+
+# BFA - machine translated, please review
+msgid "Also give the key to the shortcut that another one of this list would block"
+msgstr "Donner aussi la touche au raccourci qu'un autre de cette liste bloquerait"
+
+# BFA - machine translated, please review
+msgid "{:d} of them now share the key in the same editor"
+msgstr "{:d} d'entre eux partagent maintenant la touche dans le même éditeur"
+
+# BFA - machine translated, please review
+msgid "1 of them now shares the key in the same editor"
+msgstr "1 d'entre eux partage maintenant la touche dans le même éditeur"
+
+# BFA - machine translated, please review
+msgid "{:d} kept their key, another one of the list would have blocked them"
+msgstr "{:d} ont gardé leur touche, un autre de la liste les aurait bloqués"
+
+# BFA - machine translated, please review
+msgid "1 kept its key, another one of the list would have blocked it"
+msgstr "1 a gardé sa touche, un autre de la liste l'aurait bloqué"

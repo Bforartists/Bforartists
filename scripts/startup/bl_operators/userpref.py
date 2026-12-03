@@ -569,6 +569,17 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
         default=False,
         options={'SKIP_SAVE'},
     )
+    # BFA - one key for many shortcuts of an editor puts some of them behind another one of the list, which then
+    # never runs: they keep their key unless this is ticked, not remembered between uses (#7154).
+    give_blocked: BoolProperty(
+        name="Also Give the Key to Blocked Shortcuts",
+        description=(
+            "Also give the new key to the shortcuts that another shortcut of the list takes the key from in the "
+            "same editor, so they never run"
+        ),
+        default=False,
+        options={'SKIP_SAVE'},
+    )
     # BFA - the session of the shortcuts the dialog was opened for, see `keymap_set_key_targets_set`.
     session: IntProperty(options={'HIDDEN', 'SKIP_SAVE'})
     page: IntProperty(
@@ -641,20 +652,28 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
             return {'CANCELLED'}
 
         # BFA - Blender merges a shortcut that becomes a copy of another one of its key map and the shortcut is
-        # gone, so these are left as they are. The same function as the preview of the dialog, so they agree.
-        copies = rna_keymap_ui.keymap_event_copies(chosen)
-        chosen = [item for number, item in enumerate(chosen) if number not in copies]
+        # gone, so these are left as they are. The shortcuts that another one of the list blocks in the same
+        # editor are left as they are too, unless asked. The same function as the preview of the dialog, so they
+        # agree.
+        copies, blocked, kept = rna_keymap_ui.keymap_event_plan(chosen, self.give_blocked)
+        chosen = [item for number, item in enumerate(chosen) if number not in kept]
         # The same rules as the preview of the dialog, found before the keys change.
         others = len({(km.name, kmi.id) for _n, km, kmi, _c, _w in rna_keymap_ui.keymap_event_clashes(chosen)})
         # All the edits are made here, so the undo of the Keymap editor takes them back in one step.
         changed = sum(1 for _km, kmi, event in chosen if rna_keymap_ui.keymap_event_apply(kmi, event))
 
         context.preferences.is_dirty = True
+        held = len(kept - copies)
         if not changed:
             if copies:
                 self.report({'WARNING'}, (
-                    rpt_("{:d} left as they are, they would have become copies").format(len(copies)) if
-                    len(copies) > 1 else rpt_("1 left as it is, it would have become a copy")
+                    rpt_("{:d} kept their key, they would have been removed as duplicates").format(len(copies)) if
+                    len(copies) > 1 else rpt_("1 kept its key, it would have been removed as a duplicate")
+                ))
+            elif held:
+                self.report({'WARNING'}, (
+                    rpt_("{:d} kept their key, another one of the list would have blocked them").format(held) if
+                    held > 1 else rpt_("1 kept its key, another one of the list would have blocked it")
                 ))
             else:
                 self.report({'INFO'}, "The shortcuts already have this key, nothing was changed")
@@ -673,10 +692,22 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
             )
         if copies:
             text += ". " + (
-                rpt_("{:d} left as they are, they would have become copies").format(len(copies)) if
-                len(copies) > 1 else rpt_("1 left as it is, it would have become a copy")
+                rpt_("{:d} kept their key, they would have been removed as duplicates").format(len(copies)) if
+                len(copies) > 1 else rpt_("1 kept its key, it would have been removed as a duplicate")
             )
-        self.report({'WARNING'} if (others or gone or copies) else {'INFO'}, text)
+        # BFA - the shortcuts of the list that share the key in one editor now, or that were held back for it.
+        if self.give_blocked and blocked:
+            text += ". " + (
+                rpt_("{:d} of them now share the key in the same editor").format(len(blocked)) if
+                len(blocked) > 1 else rpt_("1 of them now shares the key in the same editor")
+            )
+        elif held:
+            text += ". " + (
+                rpt_("{:d} kept their key, another one of the list would have blocked them").format(held) if
+                held > 1 else rpt_("1 kept its key, another one of the list would have blocked it")
+            )
+        self.report({'WARNING'} if (others or gone or copies or held or (self.give_blocked and blocked)) else {'INFO'},
+                    text)
         return {'FINISHED'}
 
 
