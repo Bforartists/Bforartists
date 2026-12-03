@@ -790,7 +790,8 @@ def draw_kmi(display_keymaps, kc, km, kmi, layout, level, *, title=None):  # BFA
             row.label(text=title or keymap_item_title(km, kmi), translate=False)
             _draw_conflict_marker(row, display_keymaps, km, kmi)  # BFA - (#7152).
             # BFA - show which add-on a shortcut comes from (#7151).
-            if keymap_item_is_from_addon(km, kmi):
+            # Only in the Keymap editor, add-ons also call `draw_kmi` from their own preferences.
+            if _draw_addon_labels and keymap_item_is_from_addon(km, kmi):
                 subrow = row.row(align=True)
                 subrow.alignment = 'RIGHT'
                 subrow.active = False
@@ -1159,7 +1160,7 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addo
 
             return True
 
-    found_any = False  # BFA - (#7151).
+    found_any = False  # BFA - tells an empty result from no result, for the message below (#7151).
     conflict_items = None  # BFA - (#7152).
     if filter_conflicts:
         conflict_items = _draw_conflicts_status(display_keymaps, layout)
@@ -1170,7 +1171,7 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addo
         # BFA - readable titles, shown on the rows and used by the search by name (#7149).
         titles = keymap_item_titles(km)
         filtered_items = [kmi for kmi in km.keymap_items if filter_func(km, kmi, titles)]
-        if filter_addons:  # BFA - (#7151).
+        if filter_addons:  # BFA - keep only the shortcuts added by add-ons (#7151).
             filtered_items = [kmi for kmi in filtered_items if keymap_item_is_from_addon(km, kmi)]
         if conflict_items is not None:  # BFA - (#7152).
             km_key = _km_key(km)
@@ -1194,7 +1195,7 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addo
 
             for kmi in filtered_items:
                 draw_kmi(display_keymaps, kc, km, kmi, col, 1, title=titles.get(kmi.id))
-            found_any = True  # BFA - (#7151).
+            found_any = True  # BFA - at least one key map has a match (#7151).
 
     # BFA - say why the list is empty, the search field only turns red for an unknown key (#7151).
     if filter_conflicts and conflict_items and not found_any:  # BFA - (#7152).
@@ -1221,6 +1222,8 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addo
 _kmi_addon_index_cache = {}
 # {(operator idname, name of the menu or panel it opens): add-on name}.
 _kmi_addon_name_cache = {}
+# True only while the Keymap editor draws its list, so `draw_kmi` called by add-ons shows no add-on label.
+_draw_addon_labels = False
 
 
 def _kmi_properties_signature(kmi):
@@ -1229,12 +1232,17 @@ def _kmi_properties_signature(kmi):
     if props is None:
         return ()
     result = []
-    for key, value in props.items():
-        if hasattr(value, "to_dict"):
-            value = value.to_dict()
-        elif hasattr(value, "to_list"):
-            value = value.to_list()
-        result.append((key, repr(value)))
+    try:
+        for key, value in props.items():
+            if hasattr(value, "to_dict"):
+                value = value.to_dict()
+            elif hasattr(value, "to_list"):
+                value = value.to_list()
+            result.append((key, repr(value)))
+    except Exception:
+        # Upstream marks the idprops access of operator properties as removable in a major release,
+        # drawing the editor must not break when it is gone.
+        return ()
     result.sort()
     return tuple(result)
 
@@ -1277,6 +1285,9 @@ def _kmi_addon_index(km):
 
 def keymap_item_is_from_addon(km, kmi):
     """Whether an add-on added this shortcut."""
+    # BFA - a shortcut the user added with "Add New" is not from an add-on, even for an add-on operator (#7151).
+    if kmi.is_user_defined:
+        return False
     if km.is_modal:
         return False
     from_addons, from_others = _kmi_addon_index(km)
@@ -1588,7 +1599,10 @@ def draw_keymaps(context, layout):
     filter_type = spref.filter_type
     filter_text = spref.filter_text.strip()
     # BFA - the add-on shortcuts filter lists the shortcuts like a search does (#7151).
+    # Names are cleared too, they go stale after a language change or an add-on reload.
+    global _draw_addon_labels
     _kmi_addon_index_cache.clear()
+    _kmi_addon_name_cache.clear()
     filter_addons = wm.keymap_filter_addons
     # BFA - the conflicts are found again for every draw, since keys can change at any time (#7152).
     global _kmi_conflict_cache, _kmi_conflict_focus
@@ -1596,32 +1610,53 @@ def draw_keymaps(context, layout):
     filter_conflicts = wm.keymap_filter_conflicts
     if not filter_conflicts:
         _kmi_conflict_focus = None
-    if filter_text or filter_addons or filter_conflicts:
-        filter_text = filter_text.lower()
-        ok = draw_filtered(
-            display_keymaps, filter_type, filter_text, layout,
-            filter_addons=filter_addons, filter_conflicts=filter_conflicts,
-        )
-    else:
-        draw_hierarchy(display_keymaps, layout)
-        ok = True
+    _draw_addon_labels = True
+    try:
+        if filter_text or filter_addons or filter_conflicts:
+            filter_text = filter_text.lower()
+            ok = draw_filtered(
+                display_keymaps, filter_type, filter_text, layout,
+                filter_addons=filter_addons, filter_conflicts=filter_conflicts,
+            )
+        else:
+            draw_hierarchy(display_keymaps, layout)
+            ok = True
+    finally:
+        _draw_addon_labels = False
 
     # go back and fill in rowsub
+    # BFA - half of the row for the radio buttons, half for the search field and the Filters dropdown (#7151).
+    rowsub = rowsub.split(factor=0.5, align=False)
     rowsubsub = rowsub.row(align=True)
-    rowsubsub.prop(spref, "filter_type", expand=True)  # bfa - radio buttons instead of dropdown
+    # bfa - radio buttons instead of dropdown, with an icon each like the Extensions type row (#7151). The enum has no
+    # icons in RNA, so they are given here and the labels and their translations stay as they are.
+    rowsubsub.prop_enum(spref, "filter_type", 'NAME', icon='SORTALPHA')
+    rowsubsub.prop_enum(spref, "filter_type", 'KEY', icon='EVENT_SPACEKEY')
     rowsubsub = rowsub.row(align=True)
+    # BFA - own row so the red alert colors only the search field, not the Filters button (#7151).
+    searchrow = rowsubsub.row(align=True)
     if not ok:
-        rowsubsub.alert = True
+        searchrow.alert = True
     search_placeholder = ""
     if spref.filter_type == 'NAME':
         search_placeholder = iface_("Search by Name")
     elif spref.filter_type == 'KEY':
         search_placeholder = iface_("Search by Key-Binding")
-    rowsubsub.prop(spref, "filter_text", text="", icon='VIEWZOOM', placeholder=search_placeholder)
-    # BFA - toggle to show only the shortcuts of add-ons (#7151).
-    rowsub.prop(wm, "keymap_filter_addons", text="Add-ons", icon='PLUGIN', toggle=True)
-    # BFA - toggle to show only the shortcuts that share a key with another one (#7152).
-    rowsub.prop(wm, "keymap_filter_conflicts", text="Conflicts", icon='ERROR', toggle=True)
+    searchrow.prop(spref, "filter_text", text="", icon='VIEWZOOM', placeholder=search_placeholder)
+    # BFA - dropdown with the filters, only the icon while none is on, the add-on filter is the only one for now
+    # (#7151). To add a filter: add its property to `USERPREF_PT_keymap_filters` and a line to `active_filters`.
+    active_filters = []
+    if filter_addons:
+        active_filters.append(iface_("Add-ons"))
+    filterrow = rowsubsub.row(align=True)
+    if active_filters:
+        filterrow.ui_units_x = 5.0  # Room for the names, else the button takes most of the search field.
+    filterrow.popover(
+        panel="USERPREF_PT_keymap_filters",
+        text=", ".join(active_filters),
+        translate=False,  # The names are translated above already.
+        icon='FILTER',
+    )
 
     if not (filter_text or filter_addons or filter_conflicts):  # BFA - also hidden by the shortcut filters.
         # When the keyconfig defines its own preferences.
