@@ -183531,12 +183531,8 @@ msgid "Also change the 1 shortcut that would end up on the same key as another i
 msgstr "同时更改在同一编辑器中会与另一个快捷键使用同一按键的 1 个快捷键"
 
 # BFA - machine translated, please review
-msgid "{:d} of them now share the key in the same editor"
-msgstr "其中 {:d} 个现在在同一编辑器中共用该键"
-
-# BFA - machine translated, please review
-msgid "1 of them now shares the key in the same editor"
-msgstr "其中 1 个现在在同一编辑器中共用该键"
+msgid "{:d} shortcuts of the list share the key in one editor"
+msgstr "列表中有 {:d} 个快捷键在一个编辑器中共用此按键"
 
 # BFA - machine translated, please review
 msgid "{:d} kept their key, in their editor another shortcut of the list has the new one"
@@ -183545,3 +183541,11 @@ msgstr "{:d} 个保留了原来的按键,在它们的编辑器中列表里的另
 # BFA - machine translated, please review
 msgid "1 kept its key, in its editor another shortcut of the list has the new one"
 msgstr "1 个保留了原来的按键,在它的编辑器中列表里的另一个快捷键已使用新按键"
+
+# BFA - machine translated, please review
+msgid "{:d} already have this key"
+msgstr "{:d} 个已使用此按键"
+
+# BFA - machine translated, please review
+msgid "1 already has this key"
+msgstr "1 个已使用此按键"

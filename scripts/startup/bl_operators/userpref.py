@@ -554,6 +554,42 @@ def _set_key_page_set(self, value):
     rna_keymap_ui.keymap_set_key_page_set(value)
 
 
+# BFA - the report of Set Key is made from one list of sentences, whether something changed or not (#7154).
+def _set_key_report_notes(others, gone, copies, held, shared):
+    """
+    The sentences of the report of `execute` that tell what else is true: shortcuts that use the new key
+    elsewhere, that were removed in the meantime, that kept their key as duplicates or because another one of
+    the list has the new key in their editor, and the shortcuts of the list that share it in one editor (the
+    number of the block of the dialog, it counts the ones that had the key already).
+    """
+    notes = []
+    if others:
+        notes.append(
+            rpt_("The new key is also used by {:d} other shortcuts").format(others) if others > 1 else
+            rpt_("The new key is also used by 1 other shortcut")
+        )
+    if gone:
+        notes.append(
+            rpt_("{:d} shortcuts were removed in the meantime").format(gone) if gone > 1 else
+            rpt_("1 shortcut was removed in the meantime")
+        )
+    if copies:
+        notes.append(
+            rpt_("{:d} kept their key, they would have been removed as duplicates").format(copies) if
+            copies > 1 else rpt_("1 kept its key, it would have been removed as a duplicate")
+        )
+    if shared:
+        # Two or more by definition, a shortcut shares the key with another one.
+        notes.append(rpt_("{:d} shortcuts of the list share the key in one editor").format(shared))
+    if held:
+        notes.append(
+            rpt_("{:d} kept their key, in their editor another shortcut of the list has the new one").format(
+                held,
+            ) if held > 1 else rpt_("1 kept its key, in its editor another shortcut of the list has the new one")
+        )
+    return notes
+
+
 class PREFERENCES_OT_keyitems_set_key(Operator):
     """Give one key to the ticked shortcuts of the list, and show the other shortcuts that already use it"""
     bl_idname = "preferences.keyitems_set_key"
@@ -669,55 +705,18 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
         changed = sum(1 for _km, kmi, event in chosen if rna_keymap_ui.keymap_event_apply(kmi, event))
 
         context.preferences.is_dirty = True
-        held = len(kept - copies)
+        # BFA - one list of what is worth knowing, for a run that changed something and for one that did not, so the
+        # two cannot drift apart (#7154).
+        notes = _set_key_report_notes(others, gone, len(copies), len(kept - copies), shared)
         if not changed:
-            if copies:
-                self.report({'WARNING'}, (
-                    rpt_("{:d} kept their key, they would have been removed as duplicates").format(len(copies)) if
-                    len(copies) > 1 else rpt_("1 kept its key, it would have been removed as a duplicate")
-                ))
-            elif held:
-                self.report({'WARNING'}, (
-                    rpt_("{:d} kept their key, in their editor another shortcut of the list has the new one").format(
-                        held,
-                    ) if held > 1 else rpt_(
-                        "1 kept its key, in its editor another shortcut of the list has the new one",
-                    )
-                ))
+            if notes:
+                self.report({'WARNING'}, ". ".join(notes))
             else:
                 self.report({'INFO'}, "The shortcuts already have this key, nothing was changed")
             return {'FINISHED'}
         # One sentence for what was changed, one for each thing to know about it.
         text = rpt_("Changed {:d} shortcuts").format(changed) if changed > 1 else rpt_("Changed 1 shortcut")
-        if others:
-            text += ". " + (
-                rpt_("The new key is also used by {:d} other shortcuts").format(others) if others > 1 else
-                rpt_("The new key is also used by 1 other shortcut")
-            )
-        if gone:
-            text += ". " + (
-                rpt_("{:d} shortcuts were removed in the meantime").format(gone) if gone > 1 else
-                rpt_("1 shortcut was removed in the meantime")
-            )
-        if copies:
-            text += ". " + (
-                rpt_("{:d} kept their key, they would have been removed as duplicates").format(len(copies)) if
-                len(copies) > 1 else rpt_("1 kept its key, it would have been removed as a duplicate")
-            )
-        # BFA - the shortcuts of the list that share the key in one editor now (the number of the dialog), or that
-        # were held back for it.
-        if shared:
-            text += ". " + (
-                rpt_("{:d} of them now share the key in the same editor").format(shared) if
-                shared > 1 else rpt_("1 of them now shares the key in the same editor")
-            )
-        if held:
-            text += ". " + (
-                rpt_("{:d} kept their key, in their editor another shortcut of the list has the new one").format(
-                    held,
-                ) if held > 1 else rpt_("1 kept its key, in its editor another shortcut of the list has the new one")
-            )
-        self.report({'WARNING'} if (others or gone or copies or held or shared) else {'INFO'}, text)
+        self.report({'WARNING'} if notes else {'INFO'}, ". ".join([text] + notes))
         return {'FINISHED'}
 
 

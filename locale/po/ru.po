@@ -183533,12 +183533,8 @@ msgid "Also change the 1 shortcut that would end up on the same key as another i
 msgstr "Также изменить 1 сочетание, которое окажется на той же клавише, что и другое, в одном редакторе"
 
 # BFA - machine translated, please review
-msgid "{:d} of them now share the key in the same editor"
-msgstr "{:d} из них теперь используют одну клавишу в одном редакторе"
-
-# BFA - machine translated, please review
-msgid "1 of them now shares the key in the same editor"
-msgstr "1 из них теперь использует ту же клавишу в одном редакторе"
+msgid "{:d} shortcuts of the list share the key in one editor"
+msgstr "{:d} сочетаний из списка используют клавишу в одном редакторе"
 
 # BFA - machine translated, please review
 msgid "{:d} kept their key, in their editor another shortcut of the list has the new one"
@@ -183547,3 +183543,11 @@ msgstr "{:d} сохранили свою клавишу: в их редакто�
 # BFA - machine translated, please review
 msgid "1 kept its key, in its editor another shortcut of the list has the new one"
 msgstr "1 сохранило свою клавишу: в его редакторе другое сочетание из списка получает новую"
+
+# BFA - machine translated, please review
+msgid "{:d} already have this key"
+msgstr "{:d} уже используют эту клавишу"
+
+# BFA - machine translated, please review
+msgid "1 already has this key"
+msgstr "1 уже использует эту клавишу"

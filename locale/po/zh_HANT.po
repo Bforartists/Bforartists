@@ -114140,12 +114140,8 @@ msgid "Also change the 1 shortcut that would end up on the same key as another i
 msgstr "同時變更在同一編輯器中會與另一個快速鍵使用同一按鍵的 1 個快速鍵"
 
 # BFA - machine translated, please review
-msgid "{:d} of them now share the key in the same editor"
-msgstr "其中 {:d} 個現在在同一編輯器中共用該鍵"
-
-# BFA - machine translated, please review
-msgid "1 of them now shares the key in the same editor"
-msgstr "其中 1 個現在在同一編輯器中共用該鍵"
+msgid "{:d} shortcuts of the list share the key in one editor"
+msgstr "清單中有 {:d} 個快速鍵在一個編輯器中共用此按鍵"
 
 # BFA - machine translated, please review
 msgid "{:d} kept their key, in their editor another shortcut of the list has the new one"
@@ -114154,3 +114150,11 @@ msgstr "{:d} 個保留了原來的按鍵,在它們的編輯器中清單裡的另
 # BFA - machine translated, please review
 msgid "1 kept its key, in its editor another shortcut of the list has the new one"
 msgstr "1 個保留了原來的按鍵,在它的編輯器中清單裡的另一個快速鍵已使用新按鍵"
+
+# BFA - machine translated, please review
+msgid "{:d} already have this key"
+msgstr "{:d} 個已使用此按鍵"
+
+# BFA - machine translated, please review
+msgid "1 already has this key"
+msgstr "1 個已使用此按鍵"

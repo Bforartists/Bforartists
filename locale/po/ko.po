@@ -167503,12 +167503,8 @@ msgid "Also change the 1 shortcut that would end up on the same key as another i
 msgstr "같은 편집기에서 다른 단축키와 같은 키가 되는 1개의 단축키도 변경"
 
 # BFA - machine translated, please review
-msgid "{:d} of them now share the key in the same editor"
-msgstr "그중 {:d}개가 이제 같은 편집기에서 키를 공유합니다"
-
-# BFA - machine translated, please review
-msgid "1 of them now shares the key in the same editor"
-msgstr "그중 1개가 이제 같은 편집기에서 키를 공유합니다"
+msgid "{:d} shortcuts of the list share the key in one editor"
+msgstr "목록의 단축키 {:d}개가 한 편집기에서 같은 키를 공유합니다"
 
 # BFA - machine translated, please review
 msgid "{:d} kept their key, in their editor another shortcut of the list has the new one"
@@ -167517,3 +167513,11 @@ msgstr "{:d}개는 키를 유지했습니다. 해당 편집기에서 목록의 �
 # BFA - machine translated, please review
 msgid "1 kept its key, in its editor another shortcut of the list has the new one"
 msgstr "1개는 키를 유지했습니다. 해당 편집기에서 목록의 다른 단축키가 새 키를 갖고 있습니다"
+
+# BFA - machine translated, please review
+msgid "{:d} already have this key"
+msgstr "{:d}개는 이미 이 키입니다"
+
+# BFA - machine translated, please review
+msgid "1 already has this key"
+msgstr "1개는 이미 이 키입니다"
