@@ -28,6 +28,7 @@ __all__ = (
     "keymap_event_copies",
     "keymap_event_blocked",
     "keymap_event_plan",
+    "keymap_event_shared",
     "keymap_set_key_page",
     "keymap_set_key_page_set",
     "keymap_set_key_targets",
@@ -2378,6 +2379,20 @@ def _keymap_event_target_pairs(targets):
     return result
 
 
+def keymap_event_shared(targets):
+    """
+    The shortcuts of `targets` that share a key with another one of them in one key map with the events given,
+    where only one of them runs: the members of the certain pairs of `keymap_event_target_clashes`, as
+    {(key map key, item id)}. The dialog and the report of Set Key both count these.
+    """
+    members = set()
+    for number, number_other, certain in keymap_event_target_clashes(targets):
+        if certain:
+            for member in (number, number_other):
+                members.add((_km_key(targets[member][0]), targets[member][1].id))
+    return members
+
+
 def keymap_event_target_clashes(targets):
     """
     The pairs of `targets` that would share a key with the events given and did not share one by their default
@@ -2390,34 +2405,45 @@ def keymap_event_target_clashes(targets):
 
 def keymap_event_blocked(targets):
     """
-    The positions in `targets` of the shortcuts that would never run with the events given, because another
-    shortcut of the same key map takes the key first (the losers of the certain pairs of
-    `keymap_event_target_clashes`). A shortcut that is held back does not take the key from the ones behind it,
+    The positions in `targets` of the shortcuts that would end up on the same key as another one of their key map
+    with the events given, where only one of them runs: the one that is first in the key map (the certain pairs
+    of `keymap_event_target_clashes`). Only shortcuts that change are in the result. It is the one that comes
+    behind, unless that one has the new event already: then it is the one in front, else it would take the key
+    from a shortcut that works now. A shortcut that is held back does not take the key from the ones behind it,
     so the winners are looked at in the order of their key map. Nothing is changed.
     """
     # BFA - lets Set Key leave these as they are by default: one key for a whole search would put shortcuts of
-    # one editor on the same key, and the later one never runs (#7154).
-    pairs = sorted((pair for pair in _keymap_event_target_pairs(targets) if pair[3] is not None), key=lambda p: p[4])
+    # one editor on the same key, and only one of them runs (#7154).
+    # A shortcut that has the new event already changes nothing and is no "kept" one, `keymap_event_copies` skips
+    # it the same way, else the checkbox, the summary and the reports counted rows that do not change.
+    changes = [
+        _kmi_merge_signature(kmi, km.is_modal, event) != _kmi_merge_signature(kmi, km.is_modal)
+        for km, kmi, event in targets
+    ]
+    pairs = sorted(
+        (pair for pair in _keymap_event_target_pairs(targets) if pair[3] is not None),
+        # The pairs whose loser has the key already first: they hold back a winner that the others count on.
+        key=lambda pair: (pair[4], changes[pair[3]]),
+    )
     held = set()
     for number, number_other, _certain, loser, _rank in pairs:
         winner = number if loser == number_other else number_other
-        if winner not in held:
+        if winner in held:
+            continue
+        if changes[loser]:
             held.add(loser)
-    # BFA - a shortcut that has the new event already changes nothing and is no "kept" one, `keymap_event_copies`
-    # skips it the same way, else the checkbox, the summary and the reports counted rows that do not change (#7154).
-    return {
-        number for number in held
-        if _kmi_merge_signature(targets[number][1], targets[number][0].is_modal, targets[number][2]) !=
-        _kmi_merge_signature(targets[number][1], targets[number][0].is_modal)
-    }
+        elif changes[winner]:
+            # The loser works now and would stop, the winner is the one that changes.
+            held.add(winner)
+    return held
 
 
 def keymap_event_plan(targets, give_blocked=False):
     """
     What Set Key does with `targets`: (copies, blocked, kept), sets of positions in `targets`. `copies` are the
-    shortcuts that would be removed as duplicates (`keymap_event_copies`), `blocked` the ones another shortcut of
-    the list would block in the same editor (`keymap_event_blocked`, found among the others), `kept` the ones
-    that keep their key: the copies and, unless `give_blocked`, the blocked ones.
+    shortcuts that would be removed as duplicates (`keymap_event_copies`), `blocked` the ones that would end up
+    on the same key as another shortcut of the list in the same editor (`keymap_event_blocked`, found among the
+    others), `kept` the ones that keep their key: the copies and, unless `give_blocked`, the blocked ones.
     """
     copies = keymap_event_copies(targets)
     rest = [number for number in range(len(targets)) if number not in copies]
@@ -2498,7 +2524,7 @@ def draw_set_key_dialog(layout, op):
         captured = keymap_capture_event(capture)
         targets = [(km, kmi, keymap_event_for(kmi, captured)) for tick, km, kmi in rows if tick.use]
         # BFA - the shortcuts that would be removed as duplicates keep their key, and so do the ones that another
-        # shortcut of the list would block in the same editor unless asked, as `execute` does it (#7154).
+        # shortcut of the list would put on the same key in one editor unless asked, as `execute` does it (#7154).
         copies, blocked, kept = keymap_event_plan(targets, op.give_blocked)
         # BFA - only the shortcuts whose event really changes are counted, not the ones that have the key already.
         changes = sum(
@@ -2507,6 +2533,9 @@ def draw_set_key_dialog(layout, op):
         )
         _draw_set_key_clashes(
             layout, [target for number, target in enumerate(targets) if number not in kept], op, len(blocked),
+            # BFA - "no other shortcut uses this key" is only said when it is true: something is ticked and the
+            # key is not taken by a shortcut that would be removed as a duplicate (#7154).
+            bool(targets) and not copies,
         )
         if copies:
             layout.label(
@@ -2576,29 +2605,28 @@ def draw_set_key_dialog(layout, op):
         sub.label(text=key if kmi.active else iface_("{:s} (off)").format(key), translate=False)
 
 
-def _draw_set_key_clashes(layout, changing, op, blocked):
+def _draw_set_key_clashes(layout, changing, op, blocked, say_none=True):
     """
     The shortcuts that already use the new key (the preview of the dialog), the safety part. `changing` are the
     shortcuts that really get the key (the same editor warning is made of these only), `blocked` how many
-    shortcuts of the list another one would block in the same editor.
+    shortcuts of the list would end up on the same key as another one in the same editor, `say_none` whether the
+    line that says that nothing else uses the key may be drawn.
     """
     clashes = keymap_event_clashes(changing)
     others = {}
     for _number, km_other, kmi_other, certain, _other_wins in clashes:
         entry = others.setdefault((_km_key(km_other), kmi_other.id), [km_other, kmi_other, False])
         entry[2] = entry[2] or certain
-    # BFA - the shortcuts that get the key and would then shadow each other in one key map (#7154). Only these
+    # BFA - the shortcuts that get the key and would then share it in one key map (#7154). Only these
     # count: a shortcut that keeps its key shares nothing, and a pair of different key maps is only a maybe (it
     # stays under the Conflicts filter), the header says that only one of them runs.
     inner = {}
-    for number, number_other, certain in keymap_event_target_clashes(changing):
-        if not certain:
-            continue
-        for member in (number, number_other):
-            km_member, kmi_member, _event = changing[member]
-            inner.setdefault((_km_key(km_member), kmi_member.id), [km_member, kmi_member, True])
+    shared = keymap_event_shared(changing)
+    for km_member, kmi_member, _event in changing:
+        if (_km_key(km_member), kmi_member.id) in shared:
+            inner[(_km_key(km_member), kmi_member.id)] = [km_member, kmi_member, True]
     # The line that says that nothing else uses the key is no help right above a line that offers to change more.
-    if not others and not inner and not blocked:
+    if say_none and not others and not inner and not blocked:
         layout.label(text="No other shortcut uses this key", icon='CHECKMARK')
     if others:
         _draw_set_key_clash_block(layout, others, (
@@ -2607,17 +2635,18 @@ def _draw_set_key_clashes(layout, changing, op, blocked):
         ))
     if blocked:
         # BFA - left-aligned checkbox, above the block below so that it does not move when ticked: the shortcuts
-        # that would never run keep their key unless this is ticked (#7154).
+        # that would end up on the same key as another one keep their key unless this is ticked (#7154).
         row = layout.row()
         row.use_property_split = False
         row.prop(op, "give_blocked", text=(
-            iface_("Also change the {:d} shortcuts that would then never run").format(blocked) if blocked > 1 else
-            iface_("Also change the 1 shortcut that would then never run")
+            iface_("Also change the {:d} shortcuts that would end up on the same key in one editor").format(blocked)
+            if blocked > 1 else
+            iface_("Also change the 1 shortcut that would end up on the same key as another in one editor")
         ), translate=False)
     if inner:
         _draw_set_key_clash_block(layout, inner, (
             iface_(
-                "{:d} of these shortcuts get the same key in the same editor: in each editor only one of them runs",
+                "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs",
             ).format(len(inner))
         ))
 

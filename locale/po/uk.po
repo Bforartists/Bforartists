@@ -103736,8 +103736,8 @@ msgid "Show the shortcut"
 msgstr "Показати скорочення"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts get the same key in the same editor: in each editor only one of them runs"
-msgstr "{:d} із цих скорочень отримують ту саму клавішу в тому самому редакторі: у кожному редакторі працює лише одне з них"
+msgid "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs"
+msgstr "{:d} із цих скорочень використовують цю клавішу в одному редакторі: у кожному редакторі працює лише одне з них"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
@@ -103756,20 +103756,20 @@ msgid "1 kept its key, it would have been removed as a duplicate"
 msgstr "1 зберегло свою клавішу, його було б видалено як дублікат"
 
 # BFA - machine translated, please review
-msgid "Also Give the Key to Blocked Shortcuts"
-msgstr "Призначити клавішу й заблокованим скороченням"
+msgid "Also Change the Shortcuts on the Same Key in One Editor"
+msgstr "Також змінити скорочення на одній клавіші в одному редакторі"
 
 # BFA - machine translated, please review
-msgid "Also give the new key to the shortcuts that another shortcut of the list takes the key from in the same editor, so they never run"
-msgstr "Призначити нову клавішу й скороченням, у яких інше скорочення списку забирає клавішу в тому самому редакторі, через що вони ніколи не спрацьовують"
+msgid "Also give the new key to the shortcuts that would end up on the same key as another shortcut of the list in one editor, where only one of them runs"
+msgstr "Також призначити нову клавішу скороченням, які опиняться на тій самій клавіші, що й інше скорочення зі списку, в одному редакторі, де працює лише одне з них"
 
 # BFA - machine translated, please review
-msgid "Also change the {:d} shortcuts that would then never run"
-msgstr "Також змінити {:d} скорочень, які тоді ніколи не спрацюють"
+msgid "Also change the {:d} shortcuts that would end up on the same key in one editor"
+msgstr "Також змінити {:d} скорочень, які опиняться на одній клавіші в одному редакторі"
 
 # BFA - machine translated, please review
-msgid "Also change the 1 shortcut that would then never run"
-msgstr "Також змінити 1 скорочення, яке тоді ніколи не спрацює"
+msgid "Also change the 1 shortcut that would end up on the same key as another in one editor"
+msgstr "Також змінити 1 скорочення, яке опиниться на тій самій клавіші, що й інше, в одному редакторі"
 
 # BFA - machine translated, please review
 msgid "{:d} of them now share the key in the same editor"
@@ -103780,9 +103780,9 @@ msgid "1 of them now shares the key in the same editor"
 msgstr "1 з них тепер ділить клавішу в одному редакторі"
 
 # BFA - machine translated, please review
-msgid "{:d} kept their key, they would never have run with the new one"
-msgstr "{:d} зберегли свою клавішу: з новою вони б ніколи не спрацювали"
+msgid "{:d} kept their key, in their editor another shortcut of the list has the new one"
+msgstr "{:d} зберегли свою клавішу: у їхньому редакторі інше скорочення зі списку має нову"
 
 # BFA - machine translated, please review
-msgid "1 kept its key, it would never have run with the new one"
-msgstr "1 зберегло свою клавішу: з новою воно б ніколи не спрацювало"
+msgid "1 kept its key, in its editor another shortcut of the list has the new one"
+msgstr "1 зберегло свою клавішу: в його редакторі інше скорочення зі списку має нову"

@@ -183378,8 +183378,8 @@ msgid "Show the shortcut"
 msgstr "Pokaż skrót"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts get the same key in the same editor: in each editor only one of them runs"
-msgstr "{:d} z tych skrótów dostaje ten sam klawisz w tym samym edytorze: w każdym edytorze działa tylko jeden z nich"
+msgid "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs"
+msgstr "{:d} z tych skrótów dzieli ten klawisz w tym samym edytorze: w każdym edytorze działa tylko jeden z nich"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
@@ -183398,20 +183398,20 @@ msgid "1 kept its key, it would have been removed as a duplicate"
 msgstr "1 zachował swój klawisz, zostałby usunięty jako duplikat"
 
 # BFA - machine translated, please review
-msgid "Also Give the Key to Blocked Shortcuts"
-msgstr "Przypisz klawisz także zablokowanym skrótom"
+msgid "Also Change the Shortcuts on the Same Key in One Editor"
+msgstr "Zmień także skróty na tym samym klawiszu w jednym edytorze"
 
 # BFA - machine translated, please review
-msgid "Also give the new key to the shortcuts that another shortcut of the list takes the key from in the same editor, so they never run"
-msgstr "Przypisz nowy klawisz także skrótom, którym inny skrót z listy odbiera klawisz w tym samym edytorze, przez co nigdy się nie uruchamiają"
+msgid "Also give the new key to the shortcuts that would end up on the same key as another shortcut of the list in one editor, where only one of them runs"
+msgstr "Przypisz nowy klawisz także skrótom, które trafiłyby na ten sam klawisz co inny skrót z listy w jednym edytorze, gdzie działa tylko jeden z nich"
 
 # BFA - machine translated, please review
-msgid "Also change the {:d} shortcuts that would then never run"
-msgstr "Zmień także {:d} skrótów, które wtedy nigdy by się nie wykonały"
+msgid "Also change the {:d} shortcuts that would end up on the same key in one editor"
+msgstr "Zmień także {:d} skrótów, które trafiłyby na ten sam klawisz w jednym edytorze"
 
 # BFA - machine translated, please review
-msgid "Also change the 1 shortcut that would then never run"
-msgstr "Zmień także 1 skrót, który wtedy nigdy by się nie wykonał"
+msgid "Also change the 1 shortcut that would end up on the same key as another in one editor"
+msgstr "Zmień także 1 skrót, który trafiłby na ten sam klawisz co inny w jednym edytorze"
 
 # BFA - machine translated, please review
 msgid "{:d} of them now share the key in the same editor"
@@ -183422,9 +183422,9 @@ msgid "1 of them now shares the key in the same editor"
 msgstr "1 z nich dzieli teraz klawisz w tym samym edytorze"
 
 # BFA - machine translated, please review
-msgid "{:d} kept their key, they would never have run with the new one"
-msgstr "{:d} zachowało swój klawisz, z nowym nigdy by się nie wykonały"
+msgid "{:d} kept their key, in their editor another shortcut of the list has the new one"
+msgstr "{:d} zachowało swój klawisz, w ich edytorze inny skrót z listy ma nowy"
 
 # BFA - machine translated, please review
-msgid "1 kept its key, it would never have run with the new one"
-msgstr "1 zachował swój klawisz, z nowym nigdy by się nie wykonał"
+msgid "1 kept its key, in its editor another shortcut of the list has the new one"
+msgstr "1 zachował swój klawisz, w jego edytorze inny skrót z listy ma nowy"
