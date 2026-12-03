@@ -569,6 +569,8 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
         default=False,
         options={'SKIP_SAVE'},
     )
+    # BFA - the session of the shortcuts the dialog was opened for, see `keymap_set_key_targets_set`.
+    session: IntProperty(options={'HIDDEN', 'SKIP_SAVE'})
     page: IntProperty(
         name="Page",
         description="Page of the list of the shortcuts",
@@ -595,6 +597,7 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
         for _ in items:
             self.targets.add()
         rna_keymap_ui.keymap_set_key_page_set(1)
+        self.session = rna_keymap_ui.keymap_set_key_serial()
         # The scratch shortcut of the key field, made once and then reused, with no key.
         rna_keymap_ui.keymap_capture_item()
         return context.window_manager.invoke_props_dialog(
@@ -613,7 +616,7 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
         import rna_keymap_ui
         session = rna_keymap_ui.keymap_set_key_targets(keep_missing=True)
         capture = rna_keymap_ui.keymap_capture_item(create=False)
-        if session is None:
+        if session is None or self.session != rna_keymap_ui.keymap_set_key_serial():
             self.report({'ERROR'}, "The shortcuts changed in the meantime, nothing was changed")
             return {'CANCELLED'}
         if capture is None or len(session[1]) != len(self.targets):

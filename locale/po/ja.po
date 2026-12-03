@@ -184949,3 +184949,15 @@ msgstr "ショートカット一覧のページ"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "ショートカットを表示"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "ショートカットを表示"
+
+# BFA - machine translated, please review
+msgid "{:d} of these shortcuts would share the key in the same editor"
+msgstr "これらのショートカットのうち {:d} 件が同じエディターで同じキーを共有します"
+
+# BFA - machine translated, please review
+msgid "1 of these shortcuts would share the key in the same editor"
+msgstr "これらのショートカットのうち 1 件が同じエディターで同じキーを共有します"

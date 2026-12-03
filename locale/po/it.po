@@ -84936,3 +84936,15 @@ msgstr "Pagina dell'elenco delle scorciatoie"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "Mostra le scorciatoie"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "Mostra la scorciatoia"
+
+# BFA - machine translated, please review
+msgid "{:d} of these shortcuts would share the key in the same editor"
+msgstr "{:d} di queste scorciatoie condividerebbero il tasto nello stesso editor"
+
+# BFA - machine translated, please review
+msgid "1 of these shortcuts would share the key in the same editor"
+msgstr "1 di queste scorciatoie condividerebbe il tasto nello stesso editor"

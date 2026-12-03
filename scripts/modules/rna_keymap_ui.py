@@ -1983,6 +1983,8 @@ _kmi_shown = None
 _kmi_shown_config = None
 # (title, [(key map key, item id), ...]) the shortcuts the dialog "Set Key" is about, see `keymap_set_key_targets_set`.
 _set_key_targets = None
+# Counts the sessions: a dialog that was opened for an older session must not change the shortcuts of a newer one.
+_set_key_serial = 0
 # The key config that holds the scratch shortcut the dialog captures the new key into.
 _CAPTURE_KEYCONFIG = "BFA Key Capture"
 _CAPTURE_KEYMAP = "Key Capture"
@@ -2005,8 +2007,15 @@ def keymap_set_key_targets_set(title, items):
     name of what they do together. They are found again by key map and identifier when they are used,
     so a shortcut that was removed in the meantime is just left out.
     """
-    global _set_key_targets
+    global _set_key_targets, _set_key_serial
     _set_key_targets = (title, [(_km_key(km), kmi.id) for km, kmi in items])
+    # BFA - two Preferences windows can open the dialog, the first one must notice that the list is not its own.
+    _set_key_serial += 1
+
+
+def keymap_set_key_serial():
+    """The number of the current session of the dialog, see `keymap_set_key_targets_set`."""
+    return _set_key_serial
 
 
 def keymap_set_key_targets(keep_missing=False):
@@ -2166,6 +2175,54 @@ def keymap_event_clashes(targets):
     return result
 
 
+def keymap_event_target_clashes(targets):
+    """
+    The pairs of `targets` that would share a key with the events given and did not share one by their default
+    events: [(number in targets, number in targets, certain), ...]. `keymap_event_clashes` leaves out the pairs
+    among the targets, this is what it leaves out and the Conflicts list shows after the change (same rules,
+    `_kmi_defaults_clashed`): the shortcuts that shared a key by default are meant to share it.
+    """
+    from types import SimpleNamespace
+
+    invert_wheel = bpy.context.preferences.inputs.invert_zoom_wheel
+    operators = {}
+    ancestors = _km_conflict_ancestors()
+    entries = []
+    twins = {}
+    for number, (km, kmi, event_dict) in enumerate(targets):
+        key = _km_key(km)
+        modal = km.is_modal
+        if not _kmi_can_run(modal, kmi, operators):
+            continue
+        index = next((i for i, other in enumerate(km.keymap_items) if other.id == kmi.id), 0)
+        event = _kmi_event(SimpleNamespace(**event_dict), invert_wheel)
+        # Two shortcuts of one key map that are the same operator with the same settings and the same event
+        # after the change are merged into one by Blender: the later one is gone and clashes with nothing.
+        twin = (key, kmi.idname, None if modal else _kmi_properties_signature(kmi), kmi.propvalue if modal else None,
+                event)
+        twins[twin] = min(twins.get(twin, index), index)
+        entries.append((number, key, modal, km, kmi, index, event, twin))
+    entries = [entry[:7] for entry in entries if twins[entry[7]] == entry[5]]
+
+    result = []
+    for position, (number, key, modal, km, kmi, index, event) in enumerate(entries):
+        for (
+                number_other, key_other, modal_other, km_other, kmi_other, index_other, event_other,
+        ) in entries[position + 1:]:
+            if event_other.type != event.type:
+                continue
+            pair = _kmi_pair_clash(
+                key, modal, kmi, index, event, key_other, modal_other, kmi_other, index_other,
+                lambda: event_other, ancestors,
+            )
+            if pair is None:
+                continue
+            if _kmi_defaults_clashed(km, kmi, index, km_other, kmi_other, index_other, pair[0], invert_wheel):
+                continue
+            result.append((number, number_other, pair[0]))
+    return result
+
+
 # Rows of the preview of the dialog that are listed before the rest is folded into a "and N more" line.
 _SET_KEY_CLASHES_SHOWN = 6
 # The list of the shortcuts: two columns of this many rows, more shortcuts than that are on pages.
@@ -2176,7 +2233,9 @@ _set_key_page = 1
 
 def _set_key_pages():
     """The number of pages of the list of the dialog."""
-    count = len(_set_key_targets[1]) if _set_key_targets is not None else 0
+    # BFA - only the shortcuts that are still there are listed, a removed one must not leave an empty last page.
+    session = keymap_set_key_targets(keep_missing=True)
+    count = sum(1 for item in session[1] if item is not None) if session is not None else 0
     return max(1, -(-count // (2 * _SET_KEY_ROWS_PER_COLUMN)))
 
 
@@ -2214,6 +2273,9 @@ def draw_set_key_dialog(layout, op):
     ticks = op.targets
     session = keymap_set_key_targets(keep_missing=True)
     capture = keymap_capture_item(create=False)
+    if op.session != _set_key_serial:
+        layout.label(text="The shortcuts changed in the meantime, nothing was changed", icon='INFO')
+        return
     if session is None or capture is None or len(session[1]) != len(ticks):
         layout.label(text="No shortcut to change", icon='INFO')
         return
@@ -2249,7 +2311,11 @@ def draw_set_key_dialog(layout, op):
         icon='DISCLOSURE_TRI_DOWN' if is_open else 'DISCLOSURE_TRI_RIGHT',
         emboss=False,
     )
-    row.label(text=iface_("Show the {:d} shortcuts").format(len(rows)), translate=False)
+    # BFA - singular form for an action with one shortcut.
+    row.label(
+        text=iface_("Show the {:d} shortcuts").format(len(rows)) if len(rows) != 1 else iface_("Show the shortcut"),
+        translate=False,
+    )
     if not is_open:
         return
 
@@ -2294,14 +2360,31 @@ def _draw_set_key_clashes(layout, targets):
     for _number, km_other, kmi_other, certain, _other_wins in clashes:
         entry = others.setdefault((_km_key(km_other), kmi_other.id), [km_other, kmi_other, False])
         entry[2] = entry[2] or certain
-    if not others:
+    # BFA - the changed shortcuts that did not share a key by default and would shadow each other (#7154).
+    inner = {}
+    for number, number_other, certain in keymap_event_target_clashes(targets):
+        for member in (number, number_other):
+            km_member, kmi_member, _event = targets[member]
+            entry = inner.setdefault((_km_key(km_member), kmi_member.id), [km_member, kmi_member, False])
+            entry[2] = entry[2] or certain
+    if not others and not inner:
         layout.label(text="No other shortcut uses this key", icon='CHECKMARK')
         return
-    layout.label(
-        text=iface_("Also used by {:d} other shortcuts").format(len(others)) if len(others) > 1 else
-        iface_("Also used by 1 other shortcut"),
-        translate=False,
-    )
+    if others:
+        _draw_set_key_clash_block(layout, others, (
+            iface_("Also used by {:d} other shortcuts").format(len(others)) if len(others) > 1 else
+            iface_("Also used by 1 other shortcut")
+        ))
+    if inner:
+        _draw_set_key_clash_block(layout, inner, (
+            iface_("{:d} of these shortcuts would share the key in the same editor").format(len(inner)) if
+            len(inner) > 1 else iface_("1 of these shortcuts would share the key in the same editor")
+        ))
+
+
+def _draw_set_key_clash_block(layout, others, text):
+    """A line of text and the first of the shortcuts under it, `others` is {key: [key map, item, certain]}."""
+    layout.label(text=text, translate=False)
     grid = layout.grid_flow(row_major=True, columns=2, even_columns=True, even_rows=False, align=True)
     for km_other, kmi_other, certain in list(others.values())[:_SET_KEY_CLASHES_SHOWN]:
         split = grid.split(factor=0.5)

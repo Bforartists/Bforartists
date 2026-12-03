@@ -114081,3 +114081,15 @@ msgstr "快捷鍵清單的頁面"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "顯示快捷鍵"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "顯示該快捷鍵"
+
+# BFA - machine translated, please review
+msgid "{:d} of these shortcuts would share the key in the same editor"
+msgstr "這些快捷鍵中有 {:d} 個會在同一編輯器中共用該鍵"
+
+# BFA - machine translated, please review
+msgid "1 of these shortcuts would share the key in the same editor"
+msgstr "這些快捷鍵中有 1 個會在同一編輯器中共用該鍵"

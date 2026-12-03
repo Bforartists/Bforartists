@@ -167444,3 +167444,15 @@ msgstr "단축키 목록의 페이지"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "단축키 표시"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "단축키 표시"
+
+# BFA - machine translated, please review
+msgid "{:d} of these shortcuts would share the key in the same editor"
+msgstr "이 단축키 중 {:d}개가 같은 편집기에서 키를 공유하게 됩니다"
+
+# BFA - machine translated, please review
+msgid "1 of these shortcuts would share the key in the same editor"
+msgstr "이 단축키 중 1개가 같은 편집기에서 키를 공유하게 됩니다"

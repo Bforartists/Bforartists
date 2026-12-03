@@ -180596,3 +180596,15 @@ msgstr "Trang của danh sách phím tắt"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "Hiện các phím tắt"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "Hiện phím tắt"
+
+# BFA - machine translated, please review
+msgid "{:d} of these shortcuts would share the key in the same editor"
+msgstr "{:d} trong số các phím tắt này sẽ dùng chung phím trong cùng một trình biên tập"
+
+# BFA - machine translated, please review
+msgid "1 of these shortcuts would share the key in the same editor"
+msgstr "1 trong số các phím tắt này sẽ dùng chung phím trong cùng một trình biên tập"

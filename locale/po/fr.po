@@ -182628,3 +182628,15 @@ msgstr "Page de la liste des raccourcis"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "Afficher les raccourcis"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "Afficher le raccourci"
+
+# BFA - machine translated, please review
+msgid "{:d} of these shortcuts would share the key in the same editor"
+msgstr "{:d} de ces raccourcis partageraient la touche dans le même éditeur"
+
+# BFA - machine translated, please review
+msgid "1 of these shortcuts would share the key in the same editor"
+msgstr "1 de ces raccourcis partagerait la touche dans le même éditeur"

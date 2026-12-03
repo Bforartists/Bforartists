@@ -103730,3 +103730,15 @@ msgstr "Сторінка списку скорочень"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "Показати скорочення"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "Показати скорочення"
+
+# BFA - machine translated, please review
+msgid "{:d} of these shortcuts would share the key in the same editor"
+msgstr "{:d} з цих скорочень ділили б клавішу в одному редакторі"
+
+# BFA - machine translated, please review
+msgid "1 of these shortcuts would share the key in the same editor"
+msgstr "1 з цих скорочень ділило б клавішу в одному редакторі"

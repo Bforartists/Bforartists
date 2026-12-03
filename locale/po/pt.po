@@ -153866,3 +153866,15 @@ msgstr "Página da lista de atalhos"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "Mostrar os atalhos"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "Mostrar o atalho"
+
+# BFA - machine translated, please review
+msgid "{:d} of these shortcuts would share the key in the same editor"
+msgstr "{:d} destes atalhos partilhariam a tecla no mesmo editor"
+
+# BFA - machine translated, please review
+msgid "1 of these shortcuts would share the key in the same editor"
+msgstr "1 destes atalhos partilharia a tecla no mesmo editor"

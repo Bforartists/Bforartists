@@ -183372,3 +183372,15 @@ msgstr "Strona listy skrótów"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "Pokaż skróty"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "Pokaż skrót"
+
+# BFA - machine translated, please review
+msgid "{:d} of these shortcuts would share the key in the same editor"
+msgstr "{:d} z tych skrótów współdzieliłoby klawisz w tym samym edytorze"
+
+# BFA - machine translated, please review
+msgid "1 of these shortcuts would share the key in the same editor"
+msgstr "1 z tych skrótów współdzieliłby klawisz w tym samym edytorze"

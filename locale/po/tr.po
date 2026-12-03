@@ -136888,3 +136888,15 @@ msgstr "Kısayol listesinin sayfası"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "Kısayolları göster"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "Kısayolu göster"
+
+# BFA - machine translated, please review
+msgid "{:d} of these shortcuts would share the key in the same editor"
+msgstr "Bu kısayollardan {:d} tanesi aynı düzenleyicide tuşu paylaşırdı"
+
+# BFA - machine translated, please review
+msgid "1 of these shortcuts would share the key in the same editor"
+msgstr "Bu kısayollardan 1 tanesi aynı düzenleyicide tuşu paylaşırdı"
