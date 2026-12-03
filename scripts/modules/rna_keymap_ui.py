@@ -742,7 +742,10 @@ def draw_keymaps(context, layout):
     # BFA - half of the row for the radio buttons, half for the search field and the Filters dropdown (#7151).
     rowsub = rowsub.split(factor=0.5, align=False)
     rowsubsub = rowsub.row(align=True)
-    rowsubsub.prop(spref, "filter_type", expand=True)  # bfa - radio buttons instead of dropdown
+    # bfa - radio buttons instead of dropdown, with an icon each like the Extensions type row (#7151). The enum has no
+    # icons in RNA, so they are given here and the labels and their translations stay as they are.
+    rowsubsub.prop_enum(spref, "filter_type", 'NAME', icon='SORTALPHA')
+    rowsubsub.prop_enum(spref, "filter_type", 'KEY', icon='EVENT_SPACEKEY')
     rowsubsub = rowsub.row(align=True)
     searchrow = rowsubsub.row(align=True)
     if not ok:
