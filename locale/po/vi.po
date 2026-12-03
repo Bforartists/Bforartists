@@ -180164,3 +180164,19 @@ msgstr "Biến đổi trên mặt phẳng vuông góc với tay cầm trục, th
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "Bắt đầu biến đổi ở chế độ chính xác, để có thể giữ phím trước khi kéo gizmo thay vì chỉ sau đó"
+
+# BFA - machine translated, please review
+msgid "Shortcuts from Add-ons"
+msgstr "Phím tắt của trình bổ sung"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "Chỉ hiển thị các phím tắt do trình bổ sung thêm vào"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "Không có trình bổ sung nào thêm phím tắt"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "Không có phím tắt nào của trình bổ sung khớp với tìm kiếm"

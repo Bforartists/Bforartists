@@ -136452,3 +136452,19 @@ msgstr "Eksen boyunca değil, eksen tutamacına dik düzlemde dönüştürür"
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "Dönüştürmeyi hassasiyet modunda başlatır; böylece tuş yalnızca sonrasında değil, gizmoyu sürüklemeden önce de basılı tutulabilir"
+
+# BFA - machine translated, please review
+msgid "Shortcuts from Add-ons"
+msgstr "Eklenti kısayolları"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "Yalnızca eklentilerin eklediği kısayolları göster"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "Hiçbir eklenti kısayol eklemedi"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "Aramayla eşleşen bir eklenti kısayolu yok"

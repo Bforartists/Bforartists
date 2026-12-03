@@ -183044,3 +183044,19 @@ msgstr "在垂直于轴手柄的平面上变换，而不是沿轴变换"
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "以精确模式开始变换，这样可以在拖动操纵件之前就按住按键，而不只是在之后"
+
+# BFA - machine translated, please review
+msgid "Shortcuts from Add-ons"
+msgstr "插件的快捷键"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "仅显示由插件添加的快捷键"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "没有插件添加快捷键"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "没有与搜索匹配的插件快捷键"

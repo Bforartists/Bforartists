@@ -153426,3 +153426,19 @@ msgstr "Transforma no plano perpendicular à pega do eixo, em vez de ao longo do
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "Inicia a transformação em modo de precisão, para que a tecla possa ser mantida antes de arrastar o manipulador e não apenas depois"
+
+# BFA - machine translated, please review
+msgid "Shortcuts from Add-ons"
+msgstr "Atalhos de add-ons"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "Mostrar apenas os atalhos adicionados por add-ons"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "Nenhum add-on adicionou um atalho"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "Nenhum atalho de add-on corresponde à pesquisa"

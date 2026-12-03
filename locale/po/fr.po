@@ -182196,3 +182196,19 @@ msgstr "Transforme sur le plan perpendiculaire à la poignée d’axe, au lieu d
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "Démarre la transformation en mode précision, pour que la touche puisse être maintenue avant de faire glisser le gizmo et pas seulement après"
+
+# BFA - machine translated, please review
+msgid "Shortcuts from Add-ons"
+msgstr "Raccourcis des extensions"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "Afficher uniquement les raccourcis ajoutés par des extensions"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "Aucune extension n'a ajouté de raccourci"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "Aucun raccourci d'extension ne correspond à la recherche"

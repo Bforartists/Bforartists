@@ -167012,3 +167012,19 @@ msgstr "축을 따라가는 대신 축 핸들에 수직인 평면에서 변환�
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "정밀 모드로 변환을 시작하여, 기즈모를 드래그한 후뿐만 아니라 드래그하기 전에도 키를 누르고 있을 수 있습니다"
+
+# BFA - machine translated, please review
+msgid "Shortcuts from Add-ons"
+msgstr "애드온의 단축키"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "애드온이 추가한 단축키만 표시합니다"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "단축키를 추가한 애드온이 없습니다"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "검색과 일치하는 애드온 단축키가 없습니다"
