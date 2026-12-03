@@ -182141,7 +182141,7 @@ msgstr "Déchirer les UV et déplacer"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "Prélever la distance de PdC"
+msgstr "Choisir la distance de PdC"
 
 # BFA - machine translated, please review
 msgctxt "Operator"

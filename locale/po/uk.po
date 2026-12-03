@@ -103223,7 +103223,7 @@ msgstr "Розірвати UV та перемістити"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "Вибрати відстань ГРІП"
+msgstr "Вибрати відстань глибини різкості"
 
 # BFA - machine translated, please review
 msgctxt "Operator"

@@ -182984,7 +182984,7 @@ msgstr "删除无效书签"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Rip UVs and Move"
-msgstr "撕裂UV并移动"
+msgstr "断离 UV 并移动"
 
 # BFA - machine translated, please review
 msgctxt "Operator"

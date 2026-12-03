@@ -166936,12 +166936,12 @@ msgstr "잘못된 북마크 삭제"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Rip UVs and Move"
-msgstr "UV 찢고 이동"
+msgstr "UV 떼어내고 이동"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "DOF 거리 선택"
+msgstr "피사계 심도 거리 선택"
 
 # BFA - machine translated, please review
 msgctxt "Operator"

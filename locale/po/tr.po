@@ -136381,7 +136381,7 @@ msgstr "UV'leri Yırt ve Taşı"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "DOF Mesafesini Seç"
+msgstr "Derinlik Alanı Uzaklığını Seç"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -136391,7 +136391,7 @@ msgstr "Seçililer Arasında Eğ"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Fit to Annotation"
-msgstr "Açıklamaya Uydur"
+msgstr "Açıklamaya Sığdır"
 
 # BFA - machine translated, please review
 # BFA - reworded, Blender: "Duplicate and Rename..."

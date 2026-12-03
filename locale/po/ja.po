@@ -184457,7 +184457,7 @@ msgstr "無効なブックマークを削除"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Rip UVs and Move"
-msgstr "UVを裂いて移動"
+msgstr "UVをリップして移動"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
