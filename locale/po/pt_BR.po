@@ -82732,3 +82732,31 @@ msgstr "Atribui uma tecla a todos os atalhos que a pesquisa ou o filtro lista"
 # BFA - machine translated, please review
 msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
 msgstr "Atribui uma tecla aos {:d} atalhos listados aqui, em todos os editores e modos. Uma caixa de diálogo pede a tecla e mostra o que mais a usa"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "Mostrar o atalho"
+
+# BFA - machine translated, please review
+msgid "{:d} of these shortcuts would share the key in the same editor"
+msgstr "{:d} destes atalhos compartilhariam a tecla no mesmo editor"
+
+# BFA - machine translated, please review
+msgid "1 of these shortcuts would share the key in the same editor"
+msgstr "1 destes atalhos compartilharia a tecla no mesmo editor"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts stay as they are, they would become copies of another one"
+msgstr "{:d} atalhos ficam como estão, virariam cópias de outro"
+
+# BFA - machine translated, please review
+msgid "1 shortcut stays as it is, it would become a copy of another one"
+msgstr "1 atalho fica como está, viraria uma cópia de outro"
+
+# BFA - machine translated, please review
+msgid "{:d} left as they are, they would have become copies"
+msgstr "{:d} ficaram como estão, teriam virado cópias"
+
+# BFA - machine translated, please review
+msgid "1 left as it is, it would have become a copy"
+msgstr "1 ficou como está, teria virado uma cópia"

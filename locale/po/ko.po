@@ -167461,3 +167461,31 @@ msgstr "검색 또는 필터로 나열된 모든 단축키에 키 하나를 지�
 # BFA - machine translated, please review
 msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
 msgstr "여기에 나열된 단축키 {:d}개에 모든 에디터와 모드에서 키 하나를 지정합니다. 대화상자에서 키를 입력하면 그 키를 사용하는 다른 항목이 표시됩니다"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "단축키 표시"
+
+# BFA - machine translated, please review
+msgid "{:d} of these shortcuts would share the key in the same editor"
+msgstr "이 단축키 중 {:d}개가 같은 편집기에서 키를 공유하게 됩니다"
+
+# BFA - machine translated, please review
+msgid "1 of these shortcuts would share the key in the same editor"
+msgstr "이 단축키 중 1개가 같은 편집기에서 키를 공유하게 됩니다"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts stay as they are, they would become copies of another one"
+msgstr "단축키 {:d}개는 다른 단축키의 복사본이 되므로 그대로 둡니다"
+
+# BFA - machine translated, please review
+msgid "1 shortcut stays as it is, it would become a copy of another one"
+msgstr "단축키 1개는 다른 단축키의 복사본이 되므로 그대로 둡니다"
+
+# BFA - machine translated, please review
+msgid "{:d} left as they are, they would have become copies"
+msgstr "{:d}개는 복사본이 되므로 그대로 두었습니다"
+
+# BFA - machine translated, please review
+msgid "1 left as it is, it would have become a copy"
+msgstr "1개는 복사본이 되므로 그대로 두었습니다"

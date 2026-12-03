@@ -120,11 +120,12 @@ GROUPS = (
         Action("select_box", "Box Select", 'BORDER_RECT', (
             _entry("wm.tool_set_by_id", skip=("3D View",), name="builtin.select_box"),
             *_entries((
-                "action.select_box", "clip.select_box", "file.select_box", "graph.select_box",
-                "info.select_box", "marker.select_box", "mask.select_box", "nla.select_box",
-                "outliner.select_box", "view3d.select_box", "anim.channels_select_box",
+                "clip.select_box", "file.select_box", "info.select_box", "marker.select_box",
+                "mask.select_box", "outliner.select_box", "view3d.select_box", "anim.channels_select_box",
                 "clip.graph_select_box",
             )),
+            # BFA - the variant on Alt B (`axis_range`) is Box Select (Axis Range), another action (#7154).
+            *_entries(("action.select_box", "graph.select_box", "nla.select_box"), axis_range=False),
         ), count=28),
         Action("select_circle", "Circle Select", 'CIRCLE_SELECT', (
             _tool("builtin.select_circle"),
@@ -143,7 +144,8 @@ GROUPS = (
     ("Transform", (
         Action("move", "Move", 'TRANSFORM_MOVE', (
             _tool("builtin.move"),
-            _entry("transform.translate", skip=("3D View",)),
+            # BFA - the Preview has Move with `translate_origin` on Ctrl Period, another action (#7154).
+            _entry("transform.translate", skip=("3D View",), translate_origin=False),
             _entry("transform.transform", mode='TIME_TRANSLATE'),
             _entry("transform.transform", mode='TRANSLATION'),
             _entry("transform.seq_slide"),
@@ -167,15 +169,15 @@ GROUPS = (
             *_entries((
                 "mesh.dissolve_contextual_bfa", "grease_pencil.dissolve", "armature.delete",
                 "mball.delete_metaelems", "particle.delete", "pointcloud.delete", "action.delete",
-                "graph.delete", "nla.delete", "node.delete", "sequencer.delete", "outliner.delete",
-                "mask.delete", "marker.delete", "clip.delete_track", "paintcurve.delete_point",
+                "graph.delete", "nla.delete", "node.delete", "sequencer.delete", "sequencer.retiming_key_delete",
+                "outliner.delete", "mask.delete", "marker.delete", "clip.delete_track", "paintcurve.delete_point",
                 "anim.channels_delete",
             ), types=_DELETE_KEYS, plain=True),
             _entry("object.delete", types=_DELETE_KEYS, plain=True, use_global=False),
             _entry(
                 "wm.call_menu", keymaps=("Curve",), types=_DELETE_KEYS, plain=True, name="VIEW3D_MT_edit_curve_delete",
             ),
-        ), count=21),
+        ), count=22),
         Action("duplicate", "Duplicate", 'DUPLICATE', (
             *_entries((
                 "action.duplicate_move", "armature.duplicate_move", "curve.duplicate_move",
@@ -197,8 +199,10 @@ GROUPS = (
         Action("paste", "Paste", 'PASTEDOWN', (
             *_entries(("action.paste", "graph.paste", "pose.paste"), flipped=False),
             _entry("grease_pencil.paste", paste_back=False),
+            # BFA - `keep_offset` (Shift Ctrl V) pastes at the original place, another action (#7154).
+            _entry("sequencer.paste", keep_offset=False),
             *_entries((
-                "sequencer.paste", "view3d.pastebuffer", "node.clipboard_paste", "outliner.id_paste",
+                "view3d.pastebuffer", "node.clipboard_paste", "outliner.id_paste",
                 "mask.paste_splines", "clip.paste_tracks",
             )),
         ), count=10),

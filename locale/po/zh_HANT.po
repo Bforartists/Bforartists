@@ -114098,3 +114098,31 @@ msgstr "為搜尋或過濾器列出的所有快捷鍵指定同一個按鍵"
 # BFA - machine translated, please review
 msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
 msgstr "為此處列出的 {:d} 個快捷鍵在所有編輯器和模式中指定同一個按鍵。對話框會詢問按鍵,並顯示還有哪些在使用它"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "顯示該快捷鍵"
+
+# BFA - machine translated, please review
+msgid "{:d} of these shortcuts would share the key in the same editor"
+msgstr "這些快捷鍵中有 {:d} 個會在同一編輯器中共用該鍵"
+
+# BFA - machine translated, please review
+msgid "1 of these shortcuts would share the key in the same editor"
+msgstr "這些快捷鍵中有 1 個會在同一編輯器中共用該鍵"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts stay as they are, they would become copies of another one"
+msgstr "有 {:d} 個快捷鍵保持原樣，因為它們會變成另一個快捷鍵的副本"
+
+# BFA - machine translated, please review
+msgid "1 shortcut stays as it is, it would become a copy of another one"
+msgstr "有 1 個快捷鍵保持原樣，因為它會變成另一個快捷鍵的副本"
+
+# BFA - machine translated, please review
+msgid "{:d} left as they are, they would have become copies"
+msgstr "有 {:d} 個保持原樣，因為它們會變成副本"
+
+# BFA - machine translated, please review
+msgid "1 left as it is, it would have become a copy"
+msgstr "有 1 個保持原樣，因為它會變成副本"

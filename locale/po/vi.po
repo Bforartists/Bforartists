@@ -180613,3 +180613,31 @@ msgstr "Gán một phím cho tất cả phím tắt mà tìm kiếm hoặc bộ 
 # BFA - machine translated, please review
 msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
 msgstr "Gán một phím cho {:d} phím tắt được liệt kê ở đây, trong mọi trình biên tập và chế độ. Hộp thoại sẽ hỏi phím và cho biết còn gì khác dùng phím đó"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "Hiện phím tắt"
+
+# BFA - machine translated, please review
+msgid "{:d} of these shortcuts would share the key in the same editor"
+msgstr "{:d} trong số các phím tắt này sẽ dùng chung phím trong cùng một trình biên tập"
+
+# BFA - machine translated, please review
+msgid "1 of these shortcuts would share the key in the same editor"
+msgstr "1 trong số các phím tắt này sẽ dùng chung phím trong cùng một trình biên tập"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts stay as they are, they would become copies of another one"
+msgstr "{:d} phím tắt được giữ nguyên, vì chúng sẽ trở thành bản sao của phím tắt khác"
+
+# BFA - machine translated, please review
+msgid "1 shortcut stays as it is, it would become a copy of another one"
+msgstr "1 phím tắt được giữ nguyên, vì nó sẽ trở thành bản sao của phím tắt khác"
+
+# BFA - machine translated, please review
+msgid "{:d} left as they are, they would have become copies"
+msgstr "{:d} được giữ nguyên, vì chúng sẽ trở thành bản sao"
+
+# BFA - machine translated, please review
+msgid "1 left as it is, it would have become a copy"
+msgstr "1 được giữ nguyên, vì nó sẽ trở thành bản sao"

@@ -103747,3 +103747,31 @@ msgstr "Призначити одну клавішу всім скороченн
 # BFA - machine translated, please review
 msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
 msgstr "Призначити одну клавішу {:d} показаним тут скороченням в усіх редакторах і режимах. Діалог запитає клавішу і покаже, що ще її використовує"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "Показати скорочення"
+
+# BFA - machine translated, please review
+msgid "{:d} of these shortcuts would share the key in the same editor"
+msgstr "{:d} з цих скорочень ділили б клавішу в одному редакторі"
+
+# BFA - machine translated, please review
+msgid "1 of these shortcuts would share the key in the same editor"
+msgstr "1 з цих скорочень ділило б клавішу в одному редакторі"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts stay as they are, they would become copies of another one"
+msgstr "Скорочень, що залишаються як є, бо стали б копіями іншого: {:d}"
+
+# BFA - machine translated, please review
+msgid "1 shortcut stays as it is, it would become a copy of another one"
+msgstr "1 скорочення залишається як є, бо стало б копією іншого"
+
+# BFA - machine translated, please review
+msgid "{:d} left as they are, they would have become copies"
+msgstr "Залишено без змін (стали б копіями): {:d}"
+
+# BFA - machine translated, please review
+msgid "1 left as it is, it would have become a copy"
+msgstr "1 залишено без змін, бо стало б копією"

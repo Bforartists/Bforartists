@@ -84953,3 +84953,31 @@ msgstr "Assegna un tasto a tutte le scorciatoie elencate dalla ricerca o dal fil
 # BFA - machine translated, please review
 msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
 msgstr "Assegna un tasto alle {:d} scorciatoie elencate qui, in ogni editor e modalità. Una finestra chiede il tasto e mostra cos'altro lo usa"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "Mostra la scorciatoia"
+
+# BFA - machine translated, please review
+msgid "{:d} of these shortcuts would share the key in the same editor"
+msgstr "{:d} di queste scorciatoie condividerebbero il tasto nello stesso editor"
+
+# BFA - machine translated, please review
+msgid "1 of these shortcuts would share the key in the same editor"
+msgstr "1 di queste scorciatoie condividerebbe il tasto nello stesso editor"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts stay as they are, they would become copies of another one"
+msgstr "{:d} scorciatoie restano come sono, diventerebbero copie di un'altra"
+
+# BFA - machine translated, please review
+msgid "1 shortcut stays as it is, it would become a copy of another one"
+msgstr "1 scorciatoia resta com'è, diventerebbe una copia di un'altra"
+
+# BFA - machine translated, please review
+msgid "{:d} left as they are, they would have become copies"
+msgstr "{:d} lasciate come sono, sarebbero diventate copie"
+
+# BFA - machine translated, please review
+msgid "1 left as it is, it would have become a copy"
+msgstr "1 lasciata com'è, sarebbe diventata una copia"
