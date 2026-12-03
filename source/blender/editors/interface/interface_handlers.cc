@@ -13404,6 +13404,8 @@ static int handler_region_menu(bContext *C, const wmEvent *event, void * /*userd
   int retval = WM_UI_HANDLER_CONTINUE;
 
   Button *but = region_find_active_but(region);
+  /* BFA - Remember if the button only waits for a drag, see the pass through below. */
+  const bool was_wait_drag = but && (but->active->state == BUTTON_STATE_WAIT_DRAG);
 
   if (but) {
     bScreen *screen = CTX_wm_screen(C);
@@ -13485,6 +13487,14 @@ static int handler_region_menu(bContext *C, const wmEvent *event, void * /*userd
    * these will be converted into regular clicks which we handle. */
   if (retval == WM_UI_HANDLER_CONTINUE) {
     if (event->val == KM_DBL_CLICK) {
+      return WM_UI_HANDLER_CONTINUE;
+    }
+    /* BFA - Waiting for a drag is a modal state since Blender's fix for #166262, so this handler
+     * swallowed the mouse release that ends the wait without a drag. Key-maps then never got a
+     * click event, and the Bforartists key-map selects files on click: thumbnails in the File
+     * Browser (draggable buttons) could not be selected anymore (#7160). Pass the release on, as
+     * the button handling asks for and as it was before the wait became modal. */
+    if (was_wait_drag) {
       return WM_UI_HANDLER_CONTINUE;
     }
   }
