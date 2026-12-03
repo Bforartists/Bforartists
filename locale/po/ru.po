@@ -183046,3 +183046,47 @@ msgstr "Трансформировать в плоскости, перпенди
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "Начать трансформацию в режиме точности, чтобы клавишу можно было удерживать до перетаскивания манипулятора, а не только после"
+
+# BFA - machine translated, please review
+msgid "Menu: {:s}"
+msgstr "Меню: {:s}"
+
+# BFA - machine translated, please review
+msgid "Pie Menu: {:s}"
+msgstr "Круговое меню: {:s}"
+
+# BFA - machine translated, please review
+msgid "Panel: {:s}"
+msgstr "Панель: {:s}"
+
+# BFA - machine translated, please review
+msgid "Asset Shelf: {:s}"
+msgstr "Полка ассетов: {:s}"
+
+# BFA - machine translated, please review
+msgid "Tool: {:s}"
+msgstr "Инструмент: {:s}"
+
+# BFA - machine translated, please review
+msgid "Toggle: {:s}"
+msgstr "Переключить: {:s}"
+
+# BFA - machine translated, please review
+msgid "Cycle: {:s}"
+msgstr "Переключать по кругу: {:s}"
+
+# BFA - machine translated, please review
+msgid "Scale: {:s}"
+msgstr "Масштабировать: {:s}"
+
+# BFA - machine translated, please review
+msgid "Adjust: {:s}"
+msgstr "Настроить: {:s}"
+
+# BFA - machine translated, please review
+msgid "Set: {:s} to {:s}"
+msgstr "Задать: {:s} = {:s}"
+
+# BFA - machine translated, please review
+msgid "{:s} Off"
+msgstr "{:s}: выкл."

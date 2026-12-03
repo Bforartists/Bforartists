@@ -180164,3 +180164,47 @@ msgstr "Biến đổi trên mặt phẳng vuông góc với tay cầm trục, th
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "Bắt đầu biến đổi ở chế độ chính xác, để có thể giữ phím trước khi kéo gizmo thay vì chỉ sau đó"
+
+# BFA - machine translated, please review
+msgid "Menu: {:s}"
+msgstr "Trình đơn: {:s}"
+
+# BFA - machine translated, please review
+msgid "Pie Menu: {:s}"
+msgstr "Trình đơn rẻ quạt: {:s}"
+
+# BFA - machine translated, please review
+msgid "Panel: {:s}"
+msgstr "Bảng: {:s}"
+
+# BFA - machine translated, please review
+msgid "Asset Shelf: {:s}"
+msgstr "Giá tài sản: {:s}"
+
+# BFA - machine translated, please review
+msgid "Tool: {:s}"
+msgstr "Công cụ: {:s}"
+
+# BFA - machine translated, please review
+msgid "Toggle: {:s}"
+msgstr "Bật/Tắt: {:s}"
+
+# BFA - machine translated, please review
+msgid "Cycle: {:s}"
+msgstr "Xoay vòng: {:s}"
+
+# BFA - machine translated, please review
+msgid "Scale: {:s}"
+msgstr "Đổi tỷ lệ: {:s}"
+
+# BFA - machine translated, please review
+msgid "Adjust: {:s}"
+msgstr "Điều chỉnh: {:s}"
+
+# BFA - machine translated, please review
+msgid "Set: {:s} to {:s}"
+msgstr "Đặt: {:s} thành {:s}"
+
+# BFA - machine translated, please review
+msgid "{:s} Off"
+msgstr "{:s} tắt"

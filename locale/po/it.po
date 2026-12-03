@@ -84496,3 +84496,47 @@ msgstr "Trasforma sul piano perpendicolare alla maniglia dell'asse, invece che l
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "Avvia la trasformazione in modalità precisione, così il tasto può essere tenuto premuto prima di trascinare il gizmo e non solo dopo"
+
+# BFA - machine translated, please review
+msgid "Menu: {:s}"
+msgstr "Menu: {:s}"
+
+# BFA - machine translated, please review
+msgid "Pie Menu: {:s}"
+msgstr "Menu a torta: {:s}"
+
+# BFA - machine translated, please review
+msgid "Panel: {:s}"
+msgstr "Pannello: {:s}"
+
+# BFA - machine translated, please review
+msgid "Asset Shelf: {:s}"
+msgstr "Scaffale delle risorse: {:s}"
+
+# BFA - machine translated, please review
+msgid "Tool: {:s}"
+msgstr "Strumento: {:s}"
+
+# BFA - machine translated, please review
+msgid "Toggle: {:s}"
+msgstr "Attiva/Disattiva: {:s}"
+
+# BFA - machine translated, please review
+msgid "Cycle: {:s}"
+msgstr "Scorri: {:s}"
+
+# BFA - machine translated, please review
+msgid "Scale: {:s}"
+msgstr "Scala: {:s}"
+
+# BFA - machine translated, please review
+msgid "Adjust: {:s}"
+msgstr "Regola: {:s}"
+
+# BFA - machine translated, please review
+msgid "Set: {:s} to {:s}"
+msgstr "Imposta: {:s} su {:s}"
+
+# BFA - machine translated, please review
+msgid "{:s} Off"
+msgstr "{:s} disattivato"
