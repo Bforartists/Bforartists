@@ -174,12 +174,12 @@ void OBJECT_OT_light_linking_receivers_link(wmOperatorType *ot)
   static const EnumPropertyItem link_state_items[] = {
       {COLLECTION_LIGHT_LINKING_STATE_INCLUDE,
        "INCLUDE",
-       ICON_NONE,
+       ICON_CHECKBOX_HLT, /* BFA - icons (#5583), same as the include/exclude toggle in the Light Linking panel */
        "Include",
        "Include selected receivers to receive light from the active emitter"},
       {COLLECTION_LIGHT_LINKING_STATE_EXCLUDE,
        "EXCLUDE",
-       ICON_NONE,
+       ICON_CHECKBOX_DEHLT, /* BFA - icons (#5583), same as the include/exclude toggle in the Light Linking panel */
        "Exclude",
        "Exclude selected receivers from receiving light from the active emitter"},
       {0, nullptr, 0, nullptr, nullptr},
@@ -210,12 +210,12 @@ void OBJECT_OT_light_linking_blockers_link(wmOperatorType *ot)
   static const EnumPropertyItem link_state_items[] = {
       {COLLECTION_LIGHT_LINKING_STATE_INCLUDE,
        "INCLUDE",
-       ICON_NONE,
+       ICON_CHECKBOX_HLT, /* BFA - icons (#5583), same as the include/exclude toggle in the Light Linking panel */
        "Include",
        "Include selected blockers to cast shadows from the active emitter"},
       {COLLECTION_LIGHT_LINKING_STATE_EXCLUDE,
        "EXCLUDE",
-       ICON_NONE,
+       ICON_CHECKBOX_DEHLT, /* BFA - icons (#5583), same as the include/exclude toggle in the Light Linking panel */
        "Exclude",
        "Exclude selected blockers from casting shadows from the active emitter"},
       {0, nullptr, 0, nullptr, nullptr},
