@@ -605,8 +605,9 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
         title, items = session
 
         self.targets.clear()
-        for _ in items:
-            self.targets.add()
+        # BFA - the shortcuts that are turned off start unticked when the list came from a search (#7155).
+        for tick in rna_keymap_ui.keymap_set_key_ticks():
+            self.targets.add().use = tick
         rna_keymap_ui.keymap_set_key_page_set(1)
         self.session = rna_keymap_ui.keymap_set_key_serial()
         # The scratch shortcut of the key field, made once and then reused, with no key.
@@ -760,7 +761,7 @@ class PREFERENCES_OT_keyitems_set_key_shown(Operator):
     @classmethod
     def description(cls, context, properties):
         import rna_keymap_ui
-        listed = rna_keymap_ui.keymap_listed()
+        listed = rna_keymap_ui.keymap_listed(context.space_data)
         if listed is None or len(listed[1]) < 2:
             return tip_("Give one key to all the shortcuts that the search or filter lists")
         return tip_(
@@ -770,14 +771,15 @@ class PREFERENCES_OT_keyitems_set_key_shown(Operator):
 
     def invoke(self, context, event):
         import rna_keymap_ui
-        # The shortcuts of the last draw of the list, the ones the user sees, not a new search.
-        listed = rna_keymap_ui.keymap_listed()
+        # The shortcuts of the last draw of the list of this editor, the ones the user sees, not a new search.
+        listed = rna_keymap_ui.keymap_listed(context.space_data)
         if listed is None or len(listed[1]) < 2:
             self.report({'ERROR'}, "No shortcut to change")
             return {'CANCELLED'}
         title, items = listed
         # Each shortcut keeps its own title in the dialog, since the list mixes actions and variants.
-        rna_keymap_ui.keymap_set_key_targets_set(title, items, own_titles=True)
+        # The ones that are turned off start unticked: they do not work anyway, and a search finds them by chance.
+        rna_keymap_ui.keymap_set_key_targets_set(title, items, own_titles=True, off_ticked=False)
         bpy.ops.preferences.keyitems_set_key('INVOKE_DEFAULT')
         return {'FINISHED'}
 

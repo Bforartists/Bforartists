@@ -1069,9 +1069,11 @@ def _init_search_tables():
 
 # BFA - `filter_addons` added, to list only the shortcuts of add-ons (#7151).
 # `filter_conflicts` added, to list only the shortcuts that share a key with another one (#7152).
-def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addons=False, filter_conflicts=False):
-    global _kmi_listed
-    _kmi_listed = None  # BFA - nothing is listed when the search is not valid (#7155).
+# `title_text` is the search as the user typed it, for the title of the dialog "Set Key for All Shown" (#7155).
+def draw_filtered(
+        display_keymaps, filter_type, filter_text, layout, filter_addons=False, filter_conflicts=False, title_text=None,
+):
+    _kmi_listed_set("", None)  # BFA - nothing is listed when the search is not valid (#7155).
 
     if filter_type == 'NAME':
         # BFA - search the readable title, the keymap name and the API name, and match every word on its own,
@@ -1236,9 +1238,14 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addo
             for kmi in filtered_items:
                 draw_kmi(display_keymaps, kc, km, kmi, col, 1, title=titles.get(kmi.id))
                 # BFA - not a modal item and not one whose operator is missing, those cannot take a key (#7155).
+                # A 3D mouse, text input or timer is no key either: Set Key would turn it into one (#7155).
                 if not km.is_modal and kmi.idname not in {"", "none"} and (
-                        operators.setdefault(kmi.idname, _operator_exists(kmi.idname))):
-                    listed.append((km, kmi))
+                        kmi.map_type not in {'NDOF', 'TEXTINPUT', 'TIMER'}):
+                    available = operators.get(kmi.idname)
+                    if available is None:
+                        available = operators[kmi.idname] = _operator_exists(kmi.idname)
+                    if available:
+                        listed.append((km, kmi))
             found_any = True  # BFA - at least one key map has a match (#7151).
 
     # BFA - say why the list is empty, the search field only turns red for an unknown key (#7151).
@@ -1256,8 +1263,12 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addo
             icon='INFO',
         )
     # BFA - the shortcuts listed that can take a key, and the button for them, on the right of the status row (#7155).
-    _kmi_listed_set(_listed_title(filter_text, filter_addons, filter_conflicts), listed)
-    if len(listed) >= 2 and status_row is not None:
+    _kmi_listed_set(_listed_title(filter_text if title_text is None else title_text, filter_addons, filter_conflicts),
+                    listed)
+    # Giving every shortcut of the conflicts one key can not resolve a conflict: only with a search on top of the
+    # list, and not while one conflict is looked at (#7155).
+    conflicts_only = filter_conflicts and (not filter_text or _kmi_conflict_focus is not None)
+    if len(listed) >= 2 and status_row is not None and not conflicts_only:
         sub = status_row.row()
         sub.alignment = 'RIGHT'
         sub.operator(
@@ -2012,9 +2023,10 @@ _kmi_shown = None
 _kmi_shown_config = None
 # (title, [(key map key, item id), ...]) the shortcuts the dialog "Set Key" is about, see `keymap_set_key_targets_set`.
 _set_key_targets = None
-# (title, [(key map key, item id), ...]) the shortcuts that were listed at the last draw of a search or a filter, and
-# that "Set Key for All Shown" gives a key to (#7155). Filled by `draw_filtered`.
-_kmi_listed = None
+# {pointer of the Preferences editor: (title, [(key map key, item id), ...])}: the shortcuts that were listed at the
+# last draw of a search or a filter, and that "Set Key for All Shown" gives a key to (#7155). One list per editor,
+# since two Preferences editors can show two searches. Filled by `draw_filtered`.
+_kmi_listed = {}
 # Counts the sessions: a dialog that was opened for an older session must not change the shortcuts of a newer one.
 _set_key_serial = 0
 # The key config that holds the scratch shortcut the dialog captures the new key into.
@@ -2033,16 +2045,18 @@ def keymap_shown_set(title, items):
     _kmi_shown_config = (kc_active.name, kc_active.as_pointer())
 
 
-def keymap_set_key_targets_set(title, items, own_titles=False):
+def keymap_set_key_targets_set(title, items, own_titles=False, off_ticked=True):
     """
     Remember the shortcuts ((key map, item) pairs) that the operator "Set Key" is about, `title` is the
     name of what they do together. They are found again by key map and identifier when they are used,
     so a shortcut that was removed in the meantime is just left out.
     `own_titles`: the dialog lists each shortcut by its own title (a list of different actions, or of the
     variants of one), else a title that most of them share is replaced by `title` (#7155).
+    `off_ticked`: whether the shortcuts that are turned off start ticked in the dialog, else they start unticked.
     """
     global _set_key_targets, _set_key_serial
-    _set_key_targets = (title, [(_km_key(km), kmi.id) for km, kmi in items], own_titles)
+    ticks = [off_ticked or kmi.active for _km, kmi in items]
+    _set_key_targets = (title, [(_km_key(km), kmi.id) for km, kmi in items], own_titles, ticks)
     # BFA - two Preferences windows can open the dialog, the first one must notice that the list is not its own.
     _set_key_serial += 1
 
@@ -2050,6 +2064,20 @@ def keymap_set_key_targets_set(title, items, own_titles=False):
 def keymap_set_key_serial():
     """The number of the current session of the dialog, see `keymap_set_key_targets_set`."""
     return _set_key_serial
+
+
+def keymap_set_key_ticks():
+    """Which shortcuts of `keymap_set_key_targets` start ticked in the dialog (the same order and length)."""
+    if _set_key_targets is None:
+        return []
+    keys, ticks = _set_key_targets[1], _set_key_targets[3]
+    kc_user = bpy.context.window_manager.keyconfigs.user
+    result = []
+    for (key, item_id), tick in zip(keys, ticks):
+        km = kc_user.keymaps.find(key[0], space_type=key[1], region_type=key[2])
+        if km is not None and km.keymap_items.from_id(item_id) is not None:
+            result.append(tick)
+    return result
 
 
 def keymap_set_key_own_titles():
@@ -2069,17 +2097,45 @@ def _listed_title(filter_text, filter_addons, filter_conflicts):
     return ", ".join(names)
 
 
+def _preferences_spaces():
+    """The pointers of the Preferences editors that exist, in every window."""
+    pointers = set()
+    for window in bpy.context.window_manager.windows:
+        for area in window.screen.areas:
+            for space in area.spaces:
+                if space.type == 'PREFERENCES':
+                    pointers.add(space.as_pointer())
+    return pointers
+
+
 def _kmi_listed_set(title, items):
-    """Remember the shortcuts ((key map, item) pairs) the list shows, for `keymap_listed`."""
-    global _kmi_listed
-    _kmi_listed = (title, [(_km_key(km), kmi.id) for km, kmi in items])
+    """
+    Remember the shortcuts ((key map, item) pairs) the list of this Preferences editor shows, for `keymap_listed`;
+    None for none. The lists of the editors that do not exist any more are dropped.
+    """
+    space = bpy.context.space_data
+    if space is None:
+        return
+    existing = _preferences_spaces()
+    for pointer in [pointer for pointer in _kmi_listed if pointer not in existing]:
+        del _kmi_listed[pointer]
+    if items is None:
+        _kmi_listed.pop(space.as_pointer(), None)
+    else:
+        _kmi_listed[space.as_pointer()] = (title, [(_km_key(km), kmi.id) for km, kmi in items])
 
 
-def keymap_listed():
-    """(title, [(key map, item), ...]) of the shortcuts the Keymap editor listed at its last draw, or None."""
-    if _kmi_listed is None:
+def keymap_listed(space=None):
+    """
+    (title, [(key map, item), ...]) of the shortcuts the Keymap editor `space` (default: the one of the context)
+    listed at its last draw, or None.
+    """
+    if space is None:
+        space = bpy.context.space_data
+    entry = _kmi_listed.get(space.as_pointer()) if space is not None else None
+    if entry is None:
         return None
-    title, keys = _kmi_listed
+    title, keys = entry
     kc_user = bpy.context.window_manager.keyconfigs.user
     items = []
     for key, item_id in keys:
@@ -2098,7 +2154,7 @@ def keymap_set_key_targets(keep_missing=False):
     """
     if _set_key_targets is None:
         return None
-    title, keys, _own_titles = _set_key_targets
+    title, keys = _set_key_targets[:2]
     kc_user = bpy.context.window_manager.keyconfigs.user
     items = []
     for key, item_id in keys:
@@ -2838,12 +2894,14 @@ def draw_keymaps(context, layout):
     _in_keymap_editor = True
     try:
         if filter_text or filter_addons or filter_conflicts or _kmi_shown is not None:
+            title_text = filter_text  # BFA - as typed, for the title of the dialog "Set Key for All Shown" (#7155).
             filter_text = filter_text.lower()
             ok = draw_filtered(
                 display_keymaps, filter_type, filter_text, layout,
-                filter_addons=filter_addons, filter_conflicts=filter_conflicts,
+                filter_addons=filter_addons, filter_conflicts=filter_conflicts, title_text=title_text,
             )
         else:
+            _kmi_listed_set("", None)  # BFA - nothing is listed here (#7155).
             draw_hierarchy(display_keymaps, layout)
             ok = True
     finally:
