@@ -180229,6 +180229,7 @@ msgid "Conflicts"
 msgstr "Xung đột"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Show All Conflicts"
 msgstr "Hiện tất cả xung đột"
 
@@ -180329,3 +180330,7 @@ msgstr "Xung đột phím tắt"
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
 msgstr "Chỉ hiện các phím tắt dùng cùng phím với phím tắt khác, nên một trong số đó có thể không bao giờ chạy"
+
+# BFA - machine translated, please review
+msgid "Show all the shortcuts that share a key with another one"
+msgstr "Hiện tất cả phím tắt dùng chung phím với một phím tắt khác"

@@ -73617,6 +73617,7 @@ msgid "Conflicts"
 msgstr "Konflikte"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Show All Conflicts"
 msgstr "Alle Konflikte anzeigen"
 
@@ -73634,11 +73635,11 @@ msgstr "Gleiche Taste wie „{:s}“ und {:d} weitere, die weiter oben stehen un
 
 # BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which only runs when this one can't"
-msgstr "Gleiche Taste wie „{:s}“, das nur ausgeführt wird, wenn dieses nicht kann"
+msgstr "Gleiche Taste wie „{:s}“, das nur ausgeführt wird, wenn dieses nicht ausgeführt werden kann"
 
 # BFA - machine translated, please review
 msgid "Same key as \"{:s}\" and {:d} more, which only run when this one can't"
-msgstr "Gleiche Taste wie „{:s}“ und {:d} weitere, die nur ausgeführt werden, wenn dieses nicht können"
+msgstr "Gleiche Taste wie „{:s}“ und {:d} weitere, die nur ausgeführt werden, wenn dieses nicht ausgeführt werden kann"
 
 # BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which runs instead"
@@ -73717,3 +73718,7 @@ msgstr "Tastenkürzel-Konflikte"
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
 msgstr "Nur die Tastenkürzel anzeigen, die dieselbe Taste wie ein anderes Tastenkürzel verwenden, sodass eines davon möglicherweise nie ausgeführt wird"
+
+# BFA - machine translated, please review
+msgid "Show all the shortcuts that share a key with another one"
+msgstr "Alle Tastenkürzel anzeigen, die sich eine Taste mit einem anderen teilen"

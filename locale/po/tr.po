@@ -136517,6 +136517,7 @@ msgid "Conflicts"
 msgstr "Çakışmalar"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Show All Conflicts"
 msgstr "Tüm çakışmaları göster"
 
@@ -136617,3 +136618,7 @@ msgstr "Kısayol Çakışmaları"
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
 msgstr "Başka bir kısayolla aynı tuşu kullanan kısayolları gösterir, bu yüzden bunlardan biri hiç çalışmayabilir"
+
+# BFA - machine translated, please review
+msgid "Show all the shortcuts that share a key with another one"
+msgstr "Başka bir kısayolla tuşu paylaşan tüm kısayolları göster"

@@ -167077,6 +167077,7 @@ msgid "Conflicts"
 msgstr "충돌"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Show All Conflicts"
 msgstr "모든 충돌 표시"
 
@@ -167177,3 +167178,7 @@ msgstr "단축키 충돌"
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
 msgstr "다른 단축키와 같은 키를 사용하는 단축키만 표시합니다. 둘 중 하나는 실행되지 않을 수 있습니다"
+
+# BFA - machine translated, please review
+msgid "Show all the shortcuts that share a key with another one"
+msgstr "다른 단축키와 키를 공유하는 모든 단축키 표시"

@@ -184582,6 +184582,7 @@ msgid "Conflicts"
 msgstr "競合"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Show All Conflicts"
 msgstr "すべての競合を表示"
 
@@ -184682,3 +184683,7 @@ msgstr "ショートカットの競合"
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
 msgstr "他のショートカットと同じキーを使うショートカットだけを表示します。そのうち一方は実行されない可能性があります"
+
+# BFA - machine translated, please review
+msgid "Show all the shortcuts that share a key with another one"
+msgstr "他のショートカットとキーを共有しているショートカットをすべて表示"

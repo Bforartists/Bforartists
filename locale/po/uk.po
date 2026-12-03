@@ -103359,6 +103359,7 @@ msgid "Conflicts"
 msgstr "Конфлікти"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Show All Conflicts"
 msgstr "Показати всі конфлікти"
 
@@ -103459,3 +103460,7 @@ msgstr "Конфлікти скорочень"
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
 msgstr "Показувати лише скорочення з тією самою клавішею, що й в іншого скорочення, тому одне з них може ніколи не спрацювати"
+
+# BFA - machine translated, please review
+msgid "Show all the shortcuts that share a key with another one"
+msgstr "Показати всі скорочення, які мають спільну клавішу з іншим скороченням"

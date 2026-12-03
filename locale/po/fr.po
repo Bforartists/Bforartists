@@ -182261,6 +182261,7 @@ msgid "Conflicts"
 msgstr "Conflits"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Show All Conflicts"
 msgstr "Afficher tous les conflits"
 
@@ -182361,3 +182362,7 @@ msgstr "Conflits de raccourcis"
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
 msgstr "Afficher uniquement les raccourcis qui utilisent la même touche qu’un autre raccourci, de sorte que l’un des deux risque de ne jamais s’exécuter"
+
+# BFA - machine translated, please review
+msgid "Show all the shortcuts that share a key with another one"
+msgstr "Afficher tous les raccourcis qui partagent une touche avec un autre"

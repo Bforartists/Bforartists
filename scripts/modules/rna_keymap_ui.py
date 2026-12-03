@@ -1376,11 +1376,13 @@ _kmi_conflict_cache = None
 # (key map key, item id) when the list shows one shortcut and the ones it clashes with.
 _kmi_conflict_focus = None
 # {"signature": ..., "maps": {key map key: {item id: (name, event)}}}, the events of the key config the
-# user key map is made from. They only change with the key config, so they stay across draws.
+# user key map is made from. Cleared for every draw: a setting of the preset itself ("Select with") rebuilds
+# its key maps in place, with the same name, pointer and number of key maps.
 _kmi_default_events_cache = {"signature": None, "maps": {}}
 
 # Key maps that are active in every editor.
-_KM_WINDOW_LEVEL = {"Window", "Screen", "Screen Editing", "Frames"}
+# "Screen Editing" is left out, its drag shortcuts (action zones, moving areas) let the event through elsewhere.
+_KM_WINDOW_LEVEL = {"Window", "Screen", "Frames"}
 # Key maps that are added to the main region of the 3D viewport next to the key map of the mode, see
 # `view3d_main_region_init` in space_view3d.cc. The ones for a mode are in the hierarchy under "3D View".
 _KM_VIEW3D_ALWAYS = {"3D View Generic", "Object Non-modal"}
@@ -1500,9 +1502,11 @@ def _kmi_clash(first, second, ordered):
         return None
 
     # A key press that an item handles never becomes a click or a drag, in whatever order the items are.
-    if first.value in _PRESS_VALUES and second.value in _CLICK_VALUES:
+    # The same goes for a release, a handled one is not a click either.
+    blocks_click = _PRESS_VALUES | {'RELEASE'}
+    if first.value in blocks_click and second.value in _CLICK_VALUES:
         return 'FIRST' if ordered else 'EITHER'
-    if second.value in _PRESS_VALUES and first.value in _CLICK_VALUES:
+    if second.value in blocks_click and first.value in _CLICK_VALUES:
         return 'SECOND' if ordered else 'EITHER'
 
     if 'value' not in first.wild and 'value' not in second.wild and first.value != second.value:
@@ -1566,6 +1570,19 @@ def _kmi_event_changed(km, kmi, default_events):
     return entry[1] != _kmi_event_raw(kmi)
 
 
+def _operator_exists(idname):
+    """Whether the operator is registered, `_is_operator_available` accepts any "module.name"."""
+    module, _sep, name = idname.partition(".")
+    if not name:
+        return False
+    try:
+        getattr(getattr(bpy.ops, module), name).get_rna_type()
+    except Exception:
+        # KeyError for an operator that is not registered.
+        return False
+    return True
+
+
 def keymap_conflicts(display_keymaps=None, refresh=False):
     """
     The shortcuts that share a key: (conflicts, pairs), see `_kmi_conflict_cache`.
@@ -1576,6 +1593,7 @@ def keymap_conflicts(display_keymaps=None, refresh=False):
     if refresh:
         _kmi_conflict_cache = None
         _kmi_addon_index_cache.clear()
+        _kmi_default_events_cache["signature"] = None
     if _kmi_conflict_cache is not None:
         return _kmi_conflict_cache
 
@@ -1596,7 +1614,7 @@ def keymap_conflicts(display_keymaps=None, refresh=False):
         idname = kmi.idname
         available = operators.get(idname)
         if available is None:
-            available = operators[idname] = idname not in {"", "none"} and _is_operator_available(idname)
+            available = operators[idname] = idname not in {"", "none"} and _operator_exists(idname)
         return available
 
     # The seeds. Only the key maps that were changed or have shortcuts of add-ons are looked into.
@@ -1803,7 +1821,8 @@ def _draw_conflict_message(display_keymaps, km, kmi, layout):
 
     row = layout.row()
     row.separator(factor=2.0)
-    row.label(text=text, icon='ERROR', translate=False)
+    # The shortcut that wins gets a hint, the one that loses a warning.
+    row.label(text=text, icon='ERROR' if winners else 'INFO', translate=False)
 
     blockers = keymap_item_blockers(km, kmi)
     if blockers:
@@ -1910,6 +1929,7 @@ def draw_keymaps(context, layout):
     # BFA - the conflicts are found again for every draw, since keys can change at any time (#7152).
     global _kmi_conflict_cache, _kmi_conflict_focus
     _kmi_conflict_cache = None
+    _kmi_default_events_cache["signature"] = None
     filter_conflicts = wm.keymap_filter_conflicts
     if not filter_conflicts:
         _kmi_conflict_focus = None

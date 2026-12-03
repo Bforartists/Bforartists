@@ -17,6 +17,7 @@ from bpy.props import (
 from bpy.app.translations import (
     pgettext_iface as iface_,
     pgettext_tip as rpt_,
+    pgettext_tip as tip_,  # BFA - tooltips of the shortcut conflicts (#7152).
 )
 
 
@@ -465,9 +466,11 @@ class PREFERENCES_OT_keyitem_conflict_show(Operator):
 
     @classmethod
     def description(cls, context, properties):
+        if properties.item_id == -1:
+            return tip_("Show all the shortcuts that share a key with another one")
         if properties.same_keymap:
-            return rpt_("Same key as another shortcut of this key map. Click to list them")
-        return rpt_(
+            return tip_("Same key as another shortcut of this key map. Click to list them")
+        return tip_(
             "May clash with a shortcut of another key map that is active at the same time. Click to list them"
         )
 
@@ -478,6 +481,11 @@ class PREFERENCES_OT_keyitem_conflict_show(Operator):
         kmi = km.keymap_items.from_id(self.item_id) if (km is not None and self.item_id != -1) else None
 
         wm.keymap_filter_conflicts = True
+        if kmi is not None:
+            # One shortcut and its partners: the search and the add-on filter would hide the partners.
+            wm.keymap_filter_addons = False
+            if getattr(context.space_data, "filter_text", None):
+                context.space_data.filter_text = ""
         rna_keymap_ui.keymap_conflict_focus_set(km, kmi)
         return {'FINISHED'}
 

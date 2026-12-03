@@ -113714,6 +113714,7 @@ msgid "Conflicts"
 msgstr "衝突"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Show All Conflicts"
 msgstr "顯示所有衝突"
 
@@ -113814,3 +113815,7 @@ msgstr "快捷鍵衝突"
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
 msgstr "僅顯示與其他快捷鍵使用相同按鍵的快捷鍵,其中一個可能永遠不會執行"
+
+# BFA - machine translated, please review
+msgid "Show all the shortcuts that share a key with another one"
+msgstr "顯示所有與其他快捷鍵共用同一個按鍵的快捷鍵"
