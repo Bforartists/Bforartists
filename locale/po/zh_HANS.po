@@ -183044,3 +183044,47 @@ msgstr "在垂直于轴手柄的平面上变换，而不是沿轴变换"
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "以精确模式开始变换，这样可以在拖动操纵件之前就按住按键，而不只是在之后"
+
+# BFA - machine translated, please review
+msgid "Menu: {:s}"
+msgstr "菜单: {:s}"
+
+# BFA - machine translated, please review
+msgid "Pie Menu: {:s}"
+msgstr "饼菜单: {:s}"
+
+# BFA - machine translated, please review
+msgid "Panel: {:s}"
+msgstr "面板: {:s}"
+
+# BFA - machine translated, please review
+msgid "Asset Shelf: {:s}"
+msgstr "资产架: {:s}"
+
+# BFA - machine translated, please review
+msgid "Tool: {:s}"
+msgstr "工具: {:s}"
+
+# BFA - machine translated, please review
+msgid "Toggle: {:s}"
+msgstr "切换: {:s}"
+
+# BFA - machine translated, please review
+msgid "Cycle: {:s}"
+msgstr "循环切换: {:s}"
+
+# BFA - machine translated, please review
+msgid "Scale: {:s}"
+msgstr "缩放: {:s}"
+
+# BFA - machine translated, please review
+msgid "Adjust: {:s}"
+msgstr "调整: {:s}"
+
+# BFA - machine translated, please review
+msgid "Set: {:s} to {:s}"
+msgstr "设置: {:s} 为 {:s}"
+
+# BFA - machine translated, please review
+msgid "{:s} Off"
+msgstr "{:s} 关"

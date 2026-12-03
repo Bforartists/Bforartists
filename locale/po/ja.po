@@ -184517,3 +184517,47 @@ msgstr "軸に沿ってではなく、軸ハンドルに垂直な平面上でト
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "精密モードでトランスフォームを開始します。キーをギズモのドラッグ後だけでなく、ドラッグ前から押しておけます"
+
+# BFA - machine translated, please review
+msgid "Menu: {:s}"
+msgstr "メニュー: {:s}"
+
+# BFA - machine translated, please review
+msgid "Pie Menu: {:s}"
+msgstr "パイメニュー: {:s}"
+
+# BFA - machine translated, please review
+msgid "Panel: {:s}"
+msgstr "パネル: {:s}"
+
+# BFA - machine translated, please review
+msgid "Asset Shelf: {:s}"
+msgstr "アセットシェルフ: {:s}"
+
+# BFA - machine translated, please review
+msgid "Tool: {:s}"
+msgstr "ツール: {:s}"
+
+# BFA - machine translated, please review
+msgid "Toggle: {:s}"
+msgstr "切り替え: {:s}"
+
+# BFA - machine translated, please review
+msgid "Cycle: {:s}"
+msgstr "順に切り替え: {:s}"
+
+# BFA - machine translated, please review
+msgid "Scale: {:s}"
+msgstr "スケール: {:s}"
+
+# BFA - machine translated, please review
+msgid "Adjust: {:s}"
+msgstr "調整: {:s}"
+
+# BFA - machine translated, please review
+msgid "Set: {:s} to {:s}"
+msgstr "設定: {:s} を {:s} に"
+
+# BFA - machine translated, please review
+msgid "{:s} Off"
+msgstr "{:s} オフ"
