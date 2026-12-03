@@ -101,8 +101,8 @@ So the feel is excellent and the price is that the rig becomes a FreeIK rig.
 | **Pin ranges.** FreeIK keys the pin itself. Ours cannot leave a live pin in the file, so a pin held across frames is a marked range that the tween bakes into keys | 🎛️ | section 7.2 |
 
 **The lesson for the solver.** FreeIK's Python solver is its stated weak point. That supports doing
-the solver prototype in Tier 0 instead of Tier 3, with a clear number to beat: one heavy biped at
-interactive speed. If the prototype fails, the solver's inner loop goes to the core before Tier 3 starts.
+the solver prototype in Tier 0, with a clear number to beat: one heavy biped at
+interactive speed. If the prototype fails, the solver's inner loop goes to the core before Tier 1 ships it.
 
 **Where ours would differ.** No conversion, no extra channels, no special keying. The solver runs
 only during the drag and writes ordinary rotations to the rig's own controls.
@@ -840,8 +840,8 @@ exactly the parts we plan to build natively, so the order below starts there.
 
 | Step | What we build | Native or addon | Tier |
 |---|---|---|---|
-| 1 | **A pose cache for a frame range.** Fast path for plain skeletons straight from the curves. For rigs with constraints, background evaluation on several cores, the way native motion paths do it today but kept up to date | Native C++ | 2 |
-| 2 | **Live paths and ghosts from that cache.** Ghosts are the real mesh, bent on the graphics card. This is the onion skin already planned, with one shared cache | Native C++ | 2 |
+| 1 | **A pose cache for a frame range.** Fast path for plain skeletons straight from the curves. For rigs with constraints, background evaluation on several cores, the way native motion paths do it today but kept up to date | Native C++ | 1 |
+| 2 | **Live paths and ghosts from that cache.** Ghosts are the real mesh, bent on the graphics card. This is the onion skin already planned, with one shared cache | Native C++ | 1 |
 | 3 | **Proportional editing through time.** Move, rotate and scale in Pose Mode gain a time range and a falloff, beside the proportional editing artists already know. Existing keys in the range are adjusted. An option keys every frame first | Native C++ | 3 |
 | 4 | **Locks for one gesture**: keep these parts where their animation has them while I move that one. This needs our posing solver run once per frame in the range, so it comes with puppet posing | Native solver, addon interface | 3 |
 | 5 | **Motion brush** on the path: grab and smooth | Native C++ | 4 |
@@ -882,7 +882,7 @@ and anything shown but not said.
 
 ## 21. 🧭 What this changes in the plan
 
-Additions by tier. None changes the tier order. The first table (part 1) is accepted and is now in
+Additions by tier. None changes the tier order. Tier numbers follow `anim-rig-06` after the reorder of 25 November 2026: animation is Tier 1, the rigging kit is Tier 2. The first table (part 1) is accepted and is now in
 `anim-rig-06-campaign-2027.md`. The second table (part 2) is proposed.
 
 **From part 1:**
@@ -892,12 +892,12 @@ Additions by tier. None changes the tier order. The first table (part 1) is acce
 | **0 Foundations** | A fifth prototype: the full body solver on the heavy biped, with a speed target. Highlight prototype tested in orthographic views and on subdivided meshes | FreeIK, Skin Selection |
 | **0 Foundations** | Nine white box habits added to the principles | All |
 | **0 Foundations** | One-day hands-on comparisons: SkinKit against native weights, RetargetKit against BoneCraft's retargeter | SkinKit, RetargetKit |
-| **1 Rigging Kit** | Three visible build stages. Report under Build Rig. Test Pose button. Guided weight rules. Rigid Bind. Naming presets. Edges to Bones | SimpleSkelly, SkinKit, Rig It Quick, Lazy Bones |
-| **2 Clips and Motion View** | Ghosts on keys only, ghosts of one part. Shape and Timing locks on the path. Paths for objects and cameras. Batch import through the rig description | Arc Buster, RetargetKit |
+| **2 Rigging Kit** | Three visible build stages. Report under Build Rig. Test Pose button. Guided weight rules. Rigid Bind. Naming presets. Edges to Bones | SimpleSkelly, SkinKit, Rig It Quick, Lazy Bones |
+| **1 Clips, Motion View and Full Body Posing** | Ghosts on keys only, ghosts of one part. Shape and Timing locks on the path. Paths for objects and cameras. Batch import through the rig description | Arc Buster, RetargetKit |
 | **3 Puppet Posing** | Pose root. Pins to other parts and props. Posing modes. One area, several controls. Corrected areas as vertex groups. Temp Pivot | FreeIK, Skin Selection, Animates |
-| **4 Pose Assist and Tweening** | Anchors with scope, shown as key types. Floor path and waypoints. History of proposals. Reduce Keys. Path sculpt and section reshape | Blaze Puppeteer, Arc Buster |
+| **4 Performance, Pose Assist and Tweening** | Anchors with scope, shown as key types. Floor path and waypoints. History of proposals. Reduce Keys. Path sculpt and section reshape | Blaze Puppeteer, Arc Buster |
 | **5 Creatures, Machines, Kits** | Shrink to centre lines. Adopt a skeleton. Live blended kit preview, combined on Build. Joint sharpness gizmo | Lazy Bones, SimpleSkelly, Ultimate Character Kit, SkinKit |
-| **6 Live Puppetry and Optional Intelligence** | Kimodo as a second candidate for the in-between slot, after a licence check | Blaze Puppeteer |
+| **6 More Puppetry Inputs and Optional Intelligence** | Kimodo as a second candidate for the in-between slot, after a licence check | Blaze Puppeteer |
 
 **From part 2:**
 
@@ -907,13 +907,13 @@ Additions by tier. None changes the tier order. The first table (part 1) is acce
 | **0 Foundations** | Test the hidden-scene method for evaluating other frames. Compare Editable Motion Paths with the reduced Ghost Tool | Editable Motion Paths |
 | **0 Foundations** | Retargeting comparison starts with the two free extensions | Retarget, Bulletproof Retarget |
 | **0 Foundations** | "Handling and setup" and the vanilla render check become rules | Maintainer |
-| **1 Rigging Kit** | Parts labelled for export. Rig version and Update. Validator as a log with Fix buttons. Joint at the centre of a selected loop. Push to centre of volume. Protect painted weights. Guide with pictures that frames the view | Auto-Rig Pro, CloudRig, EasyBones, Voxel Heat Diffuse, BlenRig |
-| **1 Rigging Kit** | Make a control by posing, for hand curls and fists | CloudRig |
-| **2 Clips and Motion View** | Path editing with the standard keys and proportional editing. Rotation paths. Colour by speed or jitter. Full, In Place, None on drop | Editable Motion Paths, Bulletproof Retarget |
+| **2 Rigging Kit** | Parts labelled for export. Rig version and Update. Validator as a log with Fix buttons. Joint at the centre of a selected loop. Push to centre of volume. Protect painted weights. Guide with pictures that frames the view | Auto-Rig Pro, CloudRig, EasyBones, Voxel Heat Diffuse, BlenRig |
+| **2 Rigging Kit** | Make a control by posing, for hand curls and fists | CloudRig |
+| **1 Clips, Motion View and Full Body Posing** | Path editing with the standard keys and proportional editing. Rotation paths. Colour by speed or jitter. Full, In Place, None on drop | Editable Motion Paths, Bulletproof Retarget |
 | **3 Puppet Posing** | Snap and Bake over a range. Parent switching without a jump. Handles on bendy bones | CloudRig, Auto-Rig Pro, B-Bone Gizmos |
-| **4 Pose Assist and Tweening** | Clips with sliders | Moveset |
+| **4 Performance, Pose Assist and Tweening** | Clips with sliders | Moveset |
 | **5 Creatures, Machines, Kits** | Bendy parts. Simulated chain from native cloth. Secondary motion parts with presets. Face part that authors the 52 standard shape keys. Drivers by demonstration. Correctives by posing. Bulge helper. Edit control shapes on the rig | CloudRig, Simply Cloth, Faceit, Easy Driver, X-Muscle, Auto-Rig Pro |
-| **6 Live Puppetry** | Face capture connects to the standard shape keys with no mapping. Mix takes by face region | Faceit |
+| **6 More Puppetry Inputs** | Face capture connects to the standard shape keys with no mapping. Mix takes by face region | Faceit |
 
 ## 22. 📣 What this says about the opportunity
 
