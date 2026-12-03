@@ -82715,3 +82715,20 @@ msgstr "Página da lista de atalhos"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "Mostrar os atalhos"
+
+# BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "Definir tecla para todos os {:d} mostrados..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "Definir tecla para todos os mostrados"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "Atribui uma tecla a todos os atalhos que a pesquisa ou o filtro lista"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "Atribui uma tecla aos {:d} atalhos listados aqui, em todos os editores e modos. Uma caixa de diálogo pede a tecla e mostra o que mais a usa"

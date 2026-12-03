@@ -182628,3 +182628,20 @@ msgstr "Page de la liste des raccourcis"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "Afficher les raccourcis"
+
+# BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "Définir la touche pour les {:d} affichés..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "Définir la touche pour tous les affichés"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "Donner une touche à tous les raccourcis que la recherche ou le filtre liste"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "Donner une touche aux {:d} raccourcis listés ici, dans tous les éditeurs et modes. Une boîte de dialogue demande la touche et montre ce qui l'utilise d'autre"

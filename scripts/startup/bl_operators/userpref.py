@@ -698,6 +698,41 @@ class PREFERENCES_OT_quick_shortcut_change(Operator):
         return {'FINISHED'}
 
 
+class PREFERENCES_OT_keyitems_set_key_shown(Operator):
+    """Give one key to all the shortcuts that the search or filter lists"""
+    bl_idname = "preferences.keyitems_set_key_shown"
+    bl_label = "Set Key for All Shown"
+    bl_options = {'INTERNAL'}
+
+    @classmethod
+    def poll(cls, context):
+        return context.space_data is not None and context.space_data.type == 'PREFERENCES'
+
+    @classmethod
+    def description(cls, context, properties):
+        import rna_keymap_ui
+        listed = rna_keymap_ui.keymap_listed()
+        if listed is None or len(listed[1]) < 2:
+            return tip_("Give one key to all the shortcuts that the search or filter lists")
+        return tip_(
+            "Give one key to the {:d} shortcuts listed here, in every editor and mode. "
+            "A dialog asks for the key and shows what else uses it"
+        ).format(len(listed[1]))
+
+    def invoke(self, context, event):
+        import rna_keymap_ui
+        # The shortcuts of the last draw of the list, the ones the user sees, not a new search.
+        listed = rna_keymap_ui.keymap_listed()
+        if listed is None or len(listed[1]) < 2:
+            self.report({'ERROR'}, "No shortcut to change")
+            return {'CANCELLED'}
+        title, items = listed
+        # Each shortcut keeps its own title in the dialog, since the list mixes actions and variants.
+        rna_keymap_ui.keymap_set_key_targets_set(title, items, own_titles=True)
+        bpy.ops.preferences.keyitems_set_key('INVOKE_DEFAULT')
+        return {'FINISHED'}
+
+
 class PREFERENCES_OT_keyitems_show(Operator):
     """List only the shortcuts of this action, to see which ones have another key"""
     bl_idname = "preferences.keyitems_show"
@@ -1731,6 +1766,7 @@ classes = (
     PREFERENCES_OT_keyitem_remove,
     PREFERENCES_OT_keyitem_restore,
     PREFERENCES_OT_keyitems_set_key,  # BFA - Quick Shortcuts (#7154)
+    PREFERENCES_OT_keyitems_set_key_shown,  # BFA - Set Key for All Shown (#7155)
     PREFERENCES_OT_keyitems_show,  # BFA - Quick Shortcuts (#7154)
     PREFERENCES_OT_quick_shortcut_change,  # BFA - Quick Shortcuts (#7154)
     PREFERENCES_OT_keymap_undo,  # BFA - Undo and Redo for keymap changes (#7153)

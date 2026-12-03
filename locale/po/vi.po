@@ -180596,3 +180596,20 @@ msgstr "Trang của danh sách phím tắt"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "Hiện các phím tắt"
+
+# BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "Đặt phím cho cả {:d} phím tắt đang hiện..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "Đặt phím cho tất cả phím tắt đang hiện"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "Gán một phím cho tất cả phím tắt mà tìm kiếm hoặc bộ lọc liệt kê"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "Gán một phím cho {:d} phím tắt được liệt kê ở đây, trong mọi trình biên tập và chế độ. Hộp thoại sẽ hỏi phím và cho biết còn gì khác dùng phím đó"

@@ -136888,3 +136888,20 @@ msgstr "Kısayol listesinin sayfası"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "Kısayolları göster"
+
+# BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "Gösterilen {:d} kısayolun hepsi için tuşu ayarla..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "Gösterilenlerin hepsi için tuşu ayarla"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "Arama veya filtrenin listelediği tüm kısayollara tek bir tuş ver"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "Burada listelenen {:d} kısayola tüm düzenleyicilerde ve kiplerde tek bir tuş ver. Bir iletişim kutusu tuşu sorar ve onu başka neyin kullandığını gösterir"

@@ -73988,3 +73988,20 @@ msgstr "Seite der Liste der Tastenkürzel"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "Die Tastenkürzel anzeigen"
+
+# BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "Taste für alle {:d} angezeigten festlegen..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "Taste für alle angezeigten festlegen"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "Allen Tastenkürzeln, die die Suche oder der Filter auflistet, eine Taste geben"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "Den {:d} hier aufgelisteten Tastenkürzeln eine Taste geben, in jedem Editor und Modus. Ein Dialog fragt nach der Taste und zeigt, was sie sonst noch verwendet"

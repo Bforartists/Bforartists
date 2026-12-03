@@ -114081,3 +114081,20 @@ msgstr "快捷鍵清單的頁面"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "顯示快捷鍵"
+
+# BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "為顯示的 {:d} 個快捷鍵設定按鍵..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "為顯示的全部快捷鍵設定按鍵"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "為搜尋或過濾器列出的所有快捷鍵指定同一個按鍵"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "為此處列出的 {:d} 個快捷鍵在所有編輯器和模式中指定同一個按鍵。對話框會詢問按鍵,並顯示還有哪些在使用它"

@@ -183372,3 +183372,20 @@ msgstr "Strona listy skrótów"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "Pokaż skróty"
+
+# BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "Ustaw klawisz dla wszystkich {:d} widocznych..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "Ustaw klawisz dla wszystkich widocznych"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "Przypisz jeden klawisz wszystkim skrótom z listy wyszukiwania lub filtra"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "Przypisz jeden klawisz {:d} skrótom z listy, w każdym edytorze i trybie. Okno pyta o klawisz i pokazuje, co jeszcze go używa"

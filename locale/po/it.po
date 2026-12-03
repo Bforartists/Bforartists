@@ -84936,3 +84936,20 @@ msgstr "Pagina dell'elenco delle scorciatoie"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "Mostra le scorciatoie"
+
+# BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "Imposta tasto per tutti i {:d} mostrati..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "Imposta tasto per tutti i mostrati"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "Assegna un tasto a tutte le scorciatoie elencate dalla ricerca o dal filtro"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "Assegna un tasto alle {:d} scorciatoie elencate qui, in ogni editor e modalità. Una finestra chiede il tasto e mostra cos'altro lo usa"

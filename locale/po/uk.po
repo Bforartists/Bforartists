@@ -103730,3 +103730,20 @@ msgstr "Сторінка списку скорочень"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "Показати скорочення"
+
+# BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "Задати клавішу для всіх показаних: {:d}..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "Задати клавішу для всіх показаних"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "Призначити одну клавішу всім скороченням, які показує пошук або фільтр"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "Призначити одну клавішу {:d} показаним тут скороченням в усіх редакторах і режимах. Діалог запитає клавішу і покаже, що ще її використовує"

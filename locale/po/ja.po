@@ -184949,3 +184949,20 @@ msgstr "ショートカット一覧のページ"
 # BFA - machine translated, please review
 msgid "Show the Shortcuts"
 msgstr "ショートカットを表示"
+
+# BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "表示中の {:d} 件すべてにキーを設定..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "表示中のすべてにキーを設定"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "検索またはフィルターで一覧表示されているすべてのショートカットに1つのキーを割り当てます"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "ここに一覧表示されている {:d} 件のショートカットに、すべてのエディターとモードで1つのキーを割り当てます。ダイアログでキーを指定すると、そのキーを他に使っているものが表示されます"
