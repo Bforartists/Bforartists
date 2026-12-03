@@ -2576,11 +2576,14 @@ def _draw_set_key_clashes(layout, changing, op, blocked):
     # BFA - the changed shortcuts that did not share a key by default and would shadow each other (#7154).
     inner = {}
     # Only the shortcuts that really change count: the ones that keep their key (held back) share nothing.
+    # Only the certain pairs (one key map, one of them takes the key first): the header says that only one of them
+    # runs, which is not known of a pair across key maps. Those stay under the Conflicts filter.
     for number, number_other, certain in keymap_event_target_clashes(changing):
+        if not certain:
+            continue
         for member in (number, number_other):
             km_member, kmi_member, _event = changing[member]
-            entry = inner.setdefault((_km_key(km_member), kmi_member.id), [km_member, kmi_member, False])
-            entry[2] = entry[2] or certain
+            entry = inner.setdefault((_km_key(km_member), kmi_member.id), [km_member, kmi_member, True])
     if not others and not inner:
         layout.label(text="No other shortcut uses this key", icon='CHECKMARK')
     if others:
