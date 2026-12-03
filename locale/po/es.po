@@ -183395,8 +183395,8 @@ msgid "Show the shortcut"
 msgstr "Mostrar el atajo"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts get the same key in the same editor: in each editor only one of them runs"
-msgstr "{:d} de estos atajos reciben la misma tecla en el mismo editor: en cada editor solo se ejecuta uno de ellos"
+msgid "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs"
+msgstr "{:d} de estos atajos comparten esta tecla en el mismo editor: en cada editor solo se ejecuta uno de ellos"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
@@ -183415,20 +183415,20 @@ msgid "1 kept its key, it would have been removed as a duplicate"
 msgstr "1 conservó su tecla, se habría eliminado como duplicado"
 
 # BFA - machine translated, please review
-msgid "Also Give the Key to Blocked Shortcuts"
-msgstr "Dar también la tecla a los atajos bloqueados"
+msgid "Also Change the Shortcuts on the Same Key in One Editor"
+msgstr "Cambiar también los atajos en la misma tecla en un editor"
 
 # BFA - machine translated, please review
-msgid "Also give the new key to the shortcuts that another shortcut of the list takes the key from in the same editor, so they never run"
-msgstr "Dar también la nueva tecla a los atajos a los que otro atajo de la lista les quita la tecla en el mismo editor, de modo que nunca se ejecutan"
+msgid "Also give the new key to the shortcuts that would end up on the same key as another shortcut of the list in one editor, where only one of them runs"
+msgstr "Dar también la nueva tecla a los atajos que acabarían en la misma tecla que otro atajo de la lista en un editor, donde solo se ejecuta uno de ellos"
 
 # BFA - machine translated, please review
-msgid "Also change the {:d} shortcuts that would then never run"
-msgstr "Cambiar también los {:d} atajos que entonces nunca se ejecutarían"
+msgid "Also change the {:d} shortcuts that would end up on the same key in one editor"
+msgstr "Cambiar también los {:d} atajos que acabarían en la misma tecla en un mismo editor"
 
 # BFA - machine translated, please review
-msgid "Also change the 1 shortcut that would then never run"
-msgstr "Cambiar también el 1 atajo que entonces nunca se ejecutaría"
+msgid "Also change the 1 shortcut that would end up on the same key as another in one editor"
+msgstr "Cambiar también el 1 atajo que acabaría en la misma tecla que otro en un mismo editor"
 
 # BFA - machine translated, please review
 msgid "{:d} of them now share the key in the same editor"
@@ -183439,9 +183439,9 @@ msgid "1 of them now shares the key in the same editor"
 msgstr "1 de ellos ahora comparte la tecla en el mismo editor"
 
 # BFA - machine translated, please review
-msgid "{:d} kept their key, they would never have run with the new one"
-msgstr "{:d} conservaron su tecla, nunca se habrían ejecutado con la nueva"
+msgid "{:d} kept their key, in their editor another shortcut of the list has the new one"
+msgstr "{:d} conservaron su tecla, en su editor otro atajo de la lista tiene la nueva"
 
 # BFA - machine translated, please review
-msgid "1 kept its key, it would never have run with the new one"
-msgstr "1 conservó su tecla, nunca se habría ejecutado con la nueva"
+msgid "1 kept its key, in its editor another shortcut of the list has the new one"
+msgstr "1 conservó su tecla, en su editor otro atajo de la lista tiene la nueva"

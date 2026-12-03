@@ -180619,8 +180619,8 @@ msgid "Show the shortcut"
 msgstr "Hiện phím tắt"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts get the same key in the same editor: in each editor only one of them runs"
-msgstr "{:d} trong số các phím tắt này có cùng phím trong cùng một trình biên tập: trong mỗi trình biên tập chỉ một phím tắt chạy"
+msgid "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs"
+msgstr "{:d} trong số các phím tắt này dùng chung phím này trong cùng một trình biên tập: trong mỗi trình biên tập chỉ một phím tắt chạy"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
@@ -180639,20 +180639,20 @@ msgid "1 kept its key, it would have been removed as a duplicate"
 msgstr "1 đã giữ nguyên phím, nó sẽ bị xóa như bản trùng lặp"
 
 # BFA - machine translated, please review
-msgid "Also Give the Key to Blocked Shortcuts"
-msgstr "Gán phím cả cho các phím tắt bị chặn"
+msgid "Also Change the Shortcuts on the Same Key in One Editor"
+msgstr "Đổi cả các phím tắt cùng một phím trong một trình biên tập"
 
 # BFA - machine translated, please review
-msgid "Also give the new key to the shortcuts that another shortcut of the list takes the key from in the same editor, so they never run"
-msgstr "Gán phím mới cả cho các phím tắt bị một phím tắt khác trong danh sách lấy mất phím trong cùng trình biên tập, nên chúng không bao giờ chạy"
+msgid "Also give the new key to the shortcuts that would end up on the same key as another shortcut of the list in one editor, where only one of them runs"
+msgstr "Gán phím mới cho cả các phím tắt sẽ cùng phím với một phím tắt khác của danh sách trong một trình biên tập, nơi chỉ một trong số chúng chạy"
 
 # BFA - machine translated, please review
-msgid "Also change the {:d} shortcuts that would then never run"
-msgstr "Đổi cả {:d} phím tắt mà khi đó sẽ không bao giờ chạy"
+msgid "Also change the {:d} shortcuts that would end up on the same key in one editor"
+msgstr "Đổi cả {:d} phím tắt sẽ cùng một phím trong một trình biên tập"
 
 # BFA - machine translated, please review
-msgid "Also change the 1 shortcut that would then never run"
-msgstr "Đổi cả 1 phím tắt mà khi đó sẽ không bao giờ chạy"
+msgid "Also change the 1 shortcut that would end up on the same key as another in one editor"
+msgstr "Đổi cả 1 phím tắt sẽ cùng phím với một phím tắt khác trong một trình biên tập"
 
 # BFA - machine translated, please review
 msgid "{:d} of them now share the key in the same editor"
@@ -180663,9 +180663,9 @@ msgid "1 of them now shares the key in the same editor"
 msgstr "1 trong số đó giờ dùng chung phím trong cùng một trình biên tập"
 
 # BFA - machine translated, please review
-msgid "{:d} kept their key, they would never have run with the new one"
-msgstr "{:d} giữ nguyên phím, với phím mới chúng sẽ không bao giờ chạy"
+msgid "{:d} kept their key, in their editor another shortcut of the list has the new one"
+msgstr "{:d} giữ nguyên phím, trong trình biên tập của chúng một phím tắt khác của danh sách có phím mới"
 
 # BFA - machine translated, please review
-msgid "1 kept its key, it would never have run with the new one"
-msgstr "1 giữ nguyên phím, với phím mới nó sẽ không bao giờ chạy"
+msgid "1 kept its key, in its editor another shortcut of the list has the new one"
+msgstr "1 giữ nguyên phím, trong trình biên tập của nó một phím tắt khác của danh sách có phím mới"

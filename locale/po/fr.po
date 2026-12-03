@@ -182651,8 +182651,8 @@ msgid "Show the shortcut"
 msgstr "Afficher le raccourci"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts get the same key in the same editor: in each editor only one of them runs"
-msgstr "{:d} de ces raccourcis reçoivent la même touche dans le même éditeur : dans chaque éditeur, un seul d'entre eux s'exécute"
+msgid "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs"
+msgstr "{:d} de ces raccourcis partagent cette touche dans le même éditeur : dans chaque éditeur, un seul d'entre eux s'exécute"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
@@ -182671,20 +182671,20 @@ msgid "1 kept its key, it would have been removed as a duplicate"
 msgstr "1 a gardé sa touche, il aurait été supprimé comme doublon"
 
 # BFA - machine translated, please review
-msgid "Also Give the Key to Blocked Shortcuts"
-msgstr "Donner aussi la touche aux raccourcis bloqués"
+msgid "Also Change the Shortcuts on the Same Key in One Editor"
+msgstr "Modifier aussi les raccourcis sur la même touche dans un éditeur"
 
 # BFA - machine translated, please review
-msgid "Also give the new key to the shortcuts that another shortcut of the list takes the key from in the same editor, so they never run"
-msgstr "Donner aussi la nouvelle touche aux raccourcis dont un autre raccourci de la liste prend la touche dans le même éditeur, de sorte qu'ils ne sont jamais exécutés"
+msgid "Also give the new key to the shortcuts that would end up on the same key as another shortcut of the list in one editor, where only one of them runs"
+msgstr "Donner aussi la nouvelle touche aux raccourcis qui finiraient sur la même touche qu'un autre raccourci de la liste dans un éditeur, où un seul d'entre eux s'exécute"
 
 # BFA - machine translated, please review
-msgid "Also change the {:d} shortcuts that would then never run"
-msgstr "Modifier aussi les {:d} raccourcis qui ne s'exécuteraient alors jamais"
+msgid "Also change the {:d} shortcuts that would end up on the same key in one editor"
+msgstr "Modifier aussi les {:d} raccourcis qui finiraient sur la même touche dans un même éditeur"
 
 # BFA - machine translated, please review
-msgid "Also change the 1 shortcut that would then never run"
-msgstr "Modifier aussi le 1 raccourci qui ne s'exécuterait alors jamais"
+msgid "Also change the 1 shortcut that would end up on the same key as another in one editor"
+msgstr "Modifier aussi le 1 raccourci qui finirait sur la même touche qu'un autre dans un même éditeur"
 
 # BFA - machine translated, please review
 msgid "{:d} of them now share the key in the same editor"
@@ -182695,9 +182695,9 @@ msgid "1 of them now shares the key in the same editor"
 msgstr "1 d'entre eux partage maintenant la touche dans le même éditeur"
 
 # BFA - machine translated, please review
-msgid "{:d} kept their key, they would never have run with the new one"
-msgstr "{:d} ont gardé leur touche, ils ne se seraient jamais exécutés avec la nouvelle"
+msgid "{:d} kept their key, in their editor another shortcut of the list has the new one"
+msgstr "{:d} ont gardé leur touche, dans leur éditeur un autre raccourci de la liste a la nouvelle"
 
 # BFA - machine translated, please review
-msgid "1 kept its key, it would never have run with the new one"
-msgstr "1 a gardé sa touche, il ne se serait jamais exécuté avec la nouvelle"
+msgid "1 kept its key, in its editor another shortcut of the list has the new one"
+msgstr "1 a gardé sa touche, dans son éditeur un autre raccourci de la liste a la nouvelle"

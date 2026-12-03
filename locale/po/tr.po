@@ -136911,8 +136911,8 @@ msgid "Show the shortcut"
 msgstr "Kısayolu göster"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts get the same key in the same editor: in each editor only one of them runs"
-msgstr "Bu kısayollardan {:d} tanesi aynı düzenleyicide aynı tuşu alıyor: her düzenleyicide yalnızca biri çalışır"
+msgid "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs"
+msgstr "Bu kısayollardan {:d} tanesi aynı düzenleyicide bu tuşu paylaşıyor: her düzenleyicide yalnızca biri çalışır"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
@@ -136931,20 +136931,20 @@ msgid "1 kept its key, it would have been removed as a duplicate"
 msgstr "1 tuşunu korudu, yinelenen olarak kaldırılacaktı"
 
 # BFA - machine translated, please review
-msgid "Also Give the Key to Blocked Shortcuts"
-msgstr "Engellenen kısayollara da tuşu ver"
+msgid "Also Change the Shortcuts on the Same Key in One Editor"
+msgstr "Aynı düzenleyicide aynı tuştaki kısayolları da değiştir"
 
 # BFA - machine translated, please review
-msgid "Also give the new key to the shortcuts that another shortcut of the list takes the key from in the same editor, so they never run"
-msgstr "Aynı düzenleyicide listedeki başka bir kısayolun tuşunu aldığı, bu yüzden hiç çalışmayan kısayollara da yeni tuşu ver"
+msgid "Also give the new key to the shortcuts that would end up on the same key as another shortcut of the list in one editor, where only one of them runs"
+msgstr "Yeni tuşu, bir düzenleyicide listedeki başka bir kısayolla aynı tuşa düşecek kısayollara da ver; bunlardan yalnızca biri çalışır"
 
 # BFA - machine translated, please review
-msgid "Also change the {:d} shortcuts that would then never run"
-msgstr "O zaman hiç çalışmayacak {:d} kısayolu da değiştir"
+msgid "Also change the {:d} shortcuts that would end up on the same key in one editor"
+msgstr "Aynı düzenleyicide aynı tuşa düşecek {:d} kısayolu da değiştir"
 
 # BFA - machine translated, please review
-msgid "Also change the 1 shortcut that would then never run"
-msgstr "O zaman hiç çalışmayacak 1 kısayolu da değiştir"
+msgid "Also change the 1 shortcut that would end up on the same key as another in one editor"
+msgstr "Aynı düzenleyicide başka biriyle aynı tuşa düşecek 1 kısayolu da değiştir"
 
 # BFA - machine translated, please review
 msgid "{:d} of them now share the key in the same editor"
@@ -136955,9 +136955,9 @@ msgid "1 of them now shares the key in the same editor"
 msgstr "Bunlardan 1 tanesi artık aynı düzenleyicide tuşu paylaşıyor"
 
 # BFA - machine translated, please review
-msgid "{:d} kept their key, they would never have run with the new one"
-msgstr "{:d} tanesi tuşunu korudu, yeni tuşla hiç çalışmayacaktı"
+msgid "{:d} kept their key, in their editor another shortcut of the list has the new one"
+msgstr "{:d} tanesi tuşunu korudu, kendi düzenleyicisinde listedeki başka bir kısayol yeni tuşa sahip"
 
 # BFA - machine translated, please review
-msgid "1 kept its key, it would never have run with the new one"
-msgstr "1 tanesi tuşunu korudu, yeni tuşla hiç çalışmayacaktı"
+msgid "1 kept its key, in its editor another shortcut of the list has the new one"
+msgstr "1 tanesi tuşunu korudu, kendi düzenleyicisinde listedeki başka bir kısayol yeni tuşa sahip"

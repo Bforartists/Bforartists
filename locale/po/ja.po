@@ -184972,8 +184972,8 @@ msgid "Show the shortcut"
 msgstr "ショートカットを表示"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts get the same key in the same editor: in each editor only one of them runs"
-msgstr "これらのショートカットのうち {:d} 件が同じエディターで同じキーになります: 各エディターで実行されるのは 1 つだけです"
+msgid "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs"
+msgstr "これらのショートカットのうち {:d} 件が同じエディターでこのキーを共有します: 各エディターで実行されるのは 1 つだけです"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
@@ -184992,20 +184992,20 @@ msgid "1 kept its key, it would have been removed as a duplicate"
 msgstr "1 件はキーを維持しました。重複として削除されるところでした"
 
 # BFA - machine translated, please review
-msgid "Also Give the Key to Blocked Shortcuts"
-msgstr "ブロックされるショートカットにもキーを割り当てる"
+msgid "Also Change the Shortcuts on the Same Key in One Editor"
+msgstr "同じエディターで同じキーになるショートカットも変更"
 
 # BFA - machine translated, please review
-msgid "Also give the new key to the shortcuts that another shortcut of the list takes the key from in the same editor, so they never run"
-msgstr "同じエディター内でリストの別のショートカットにキーを奪われ、実行されなくなるショートカットにも新しいキーを割り当てます"
+msgid "Also give the new key to the shortcuts that would end up on the same key as another shortcut of the list in one editor, where only one of them runs"
+msgstr "同じエディターで一覧の別のショートカットと同じキーになるショートカットにも新しいキーを割り当てます。実行されるのはそのうち 1 つだけです"
 
 # BFA - machine translated, please review
-msgid "Also change the {:d} shortcuts that would then never run"
-msgstr "実行されなくなる {:d} 件のショートカットも変更する"
+msgid "Also change the {:d} shortcuts that would end up on the same key in one editor"
+msgstr "同じエディターで同じキーになる {:d} 件のショートカットも変更する"
 
 # BFA - machine translated, please review
-msgid "Also change the 1 shortcut that would then never run"
-msgstr "実行されなくなる 1 件のショートカットも変更する"
+msgid "Also change the 1 shortcut that would end up on the same key as another in one editor"
+msgstr "同じエディターで別のショートカットと同じキーになる 1 件のショートカットも変更する"
 
 # BFA - machine translated, please review
 msgid "{:d} of them now share the key in the same editor"
@@ -185016,9 +185016,9 @@ msgid "1 of them now shares the key in the same editor"
 msgstr "そのうち 1 件が同じエディターでキーを共有するようになりました"
 
 # BFA - machine translated, please review
-msgid "{:d} kept their key, they would never have run with the new one"
-msgstr "{:d} 件は元のキーのままです。新しいキーでは実行されなかったためです"
+msgid "{:d} kept their key, in their editor another shortcut of the list has the new one"
+msgstr "{:d} 件は元のキーのままです。同じエディターで一覧の別のショートカットが新しいキーを持っています"
 
 # BFA - machine translated, please review
-msgid "1 kept its key, it would never have run with the new one"
-msgstr "1 件は元のキーのままです。新しいキーでは実行されなかったためです"
+msgid "1 kept its key, in its editor another shortcut of the list has the new one"
+msgstr "1 件は元のキーのままです。同じエディターで一覧の別のショートカットが新しいキーを持っています"
