@@ -210,6 +210,12 @@ class VIEW3D_PT_tools_meshedit_options_transform(View3DPanel, Panel):
             row.use_property_split = False
             row.prop(tool_settings, "use_transform_correct_keep_connected")
 
+        # BFA - in the Tool Settings header popover, Mirror and Auto Merge have their own top level
+        # toggles and dropdowns right next to it. The sidebar keeps them so they stay reachable
+        # when the Tool Settings region is hidden. #6746
+        if self.is_popover:
+            return
+
         col = layout.column(align=True)
 
         row = layout.row(heading="Mirror")
