@@ -73596,3 +73596,18 @@ msgstr "Setzen: {:s} auf {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} aus"
+
+msgid "Shortcuts from Add-ons"
+msgstr "Tastenkürzel von Add-ons"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "Nur die Tastenkürzel anzeigen, die von Add-ons hinzugefügt wurden"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "Kein Add-on hat ein Tastenkürzel hinzugefügt"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "Kein Tastenkürzel eines Add-ons passt zur Suche"

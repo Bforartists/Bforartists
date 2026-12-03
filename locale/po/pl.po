@@ -182988,3 +182988,18 @@ msgstr "Ustaw: {:s} na {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} wył."
+
+msgid "Shortcuts from Add-ons"
+msgstr "Skróty dodatków"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "Pokaż tylko skróty dodane przez dodatki"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "Żaden dodatek nie dodał skrótu"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "Żaden skrót dodatku nie pasuje do wyszukiwania"

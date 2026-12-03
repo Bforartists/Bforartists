@@ -180208,3 +180208,18 @@ msgstr "Đặt: {:s} thành {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} tắt"
+
+msgid "Shortcuts from Add-ons"
+msgstr "Phím tắt của trình bổ sung"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "Chỉ hiển thị các phím tắt do trình bổ sung thêm vào"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "Không có trình bổ sung nào thêm phím tắt"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "Không có phím tắt nào của trình bổ sung khớp với tìm kiếm"

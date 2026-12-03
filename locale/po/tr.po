@@ -136496,3 +136496,18 @@ msgstr "Ayarla: {:s} → {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} kapalı"
+
+msgid "Shortcuts from Add-ons"
+msgstr "Eklenti kısayolları"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "Yalnızca eklentilerin eklediği kısayolları göster"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "Hiçbir eklenti kısayol eklemedi"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "Aramayla eşleşen bir eklenti kısayolu yok"

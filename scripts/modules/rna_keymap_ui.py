@@ -784,6 +784,12 @@ def draw_kmi(display_keymaps, kc, km, kmi, layout, level, *, title=None):  # BFA
             # BFA - readable title in place of the plain operator name, to tell shortcuts of the same
             # operator apart without expanding them (#7149). The API name stays in the expanded row.
             row.label(text=title or keymap_item_title(km, kmi), translate=False)
+            # BFA - show which add-on a shortcut comes from (#7151).
+            if keymap_item_is_from_addon(km, kmi):
+                subrow = row.row(align=True)
+                subrow.alignment = 'RIGHT'
+                subrow.active = False
+                subrow.label(text=keymap_item_addon_name(kmi), icon='PLUGIN', translate=False)
         # The default item when adding a new item is "none"
         # so consider this unassigned along with an empty string.
         elif kmi.idname in {"none", ""}:
@@ -1030,7 +1036,8 @@ def _init_search_tables():
     del value_prop, value_enum
 
 
-def draw_filtered(display_keymaps, filter_type, filter_text, layout):
+# BFA - `filter_addons` added, to list only the shortcuts of add-ons (#7151).
+def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addons=False):
 
     if filter_type == 'NAME':
         # BFA - search the readable title, the keymap name and the API name, and match every word on its own,
@@ -1144,6 +1151,7 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout):
 
             return True
 
+    found_any = False  # BFA - (#7151).
     for km, kc in display_keymaps:
         km = km.active()
         layout.context_pointer_set("keymap", km)
@@ -1151,6 +1159,8 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout):
         # BFA - readable titles, shown on the rows and used by the search by name (#7149).
         titles = keymap_item_titles(km)
         filtered_items = [kmi for kmi in km.keymap_items if filter_func(km, kmi, titles)]
+        if filter_addons:  # BFA - (#7151).
+            filtered_items = [kmi for kmi in filtered_items if keymap_item_is_from_addon(km, kmi)]
 
         if filtered_items:
             col = layout.column()
@@ -1170,7 +1180,149 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout):
 
             for kmi in filtered_items:
                 draw_kmi(display_keymaps, kc, km, kmi, col, 1, title=titles.get(kmi.id))
+            found_any = True  # BFA - (#7151).
+
+    # BFA - say why the list is empty, the search field only turns red for an unknown key (#7151).
+    if filter_addons and not found_any:
+        layout.label(
+            text=(
+                "No shortcut of an add-on matches the search" if filter_text else
+                "No add-on has added a shortcut"
+            ),
+            icon='INFO',
+        )
     return True
+
+
+# BFA - Filter for the shortcuts added by add-ons (#7151). Blender has no way to list them, so a
+# shortcut of an add-on that gets in the way can only be found by guessing its name.
+# The items are found by comparing against the add-on key configuration, nothing is stored in the
+# key map items, so key maps and preferences stay as Blender expects them.
+
+# {(key map name, space type, region type): ({idname: [(properties, key), ...]}, {(idname, properties): {key, ...}})}
+# Per key map: the items of the add-on key configuration, and the items of the other key configurations.
+# Cleared on every draw, see `draw_keymaps`.
+_kmi_addon_index_cache = {}
+# {(operator idname, name of the menu or panel it opens): add-on name}.
+_kmi_addon_name_cache = {}
+
+
+def _kmi_properties_signature(kmi):
+    """The operator properties set on the item, in a form that can be compared."""
+    props = kmi.properties
+    if props is None:
+        return ()
+    result = []
+    for key, value in props.items():
+        if hasattr(value, "to_dict"):
+            value = value.to_dict()
+        elif hasattr(value, "to_list"):
+            value = value.to_list()
+        result.append((key, repr(value)))
+    result.sort()
+    return tuple(result)
+
+
+def _kmi_addon_index(km):
+    key = (km.name, km.space_type, km.region_type)
+    index = _kmi_addon_index_cache.get(key)
+    if index is not None:
+        return index
+
+    keyconfigs = bpy.context.window_manager.keyconfigs
+    from_addons = {}
+    from_others = {}
+
+    def keymap_find(kc):
+        if kc is None:
+            return None
+        return kc.keymaps.find(km.name, space_type=km.space_type, region_type=km.region_type)
+
+    km_addon = keymap_find(keyconfigs.addon)
+    if km_addon is not None:
+        for kmi in km_addon.keymap_items:
+            from_addons.setdefault(kmi.idname, []).append(
+                (_kmi_properties_signature(kmi), kmi.to_string()))
+
+    if from_addons:
+        for kc in {keyconfigs.default.name: keyconfigs.default, keyconfigs.active.name: keyconfigs.active}.values():
+            km_other = keymap_find(kc)
+            if km_other is None:
+                continue
+            for kmi in km_other.keymap_items:
+                # Only the operators that add-ons use need to be told apart.
+                if kmi.idname in from_addons:
+                    from_others.setdefault(
+                        (kmi.idname, _kmi_properties_signature(kmi)), set()).add(kmi.to_string())
+
+    index = _kmi_addon_index_cache[key] = (from_addons, from_others)
+    return index
+
+
+def keymap_item_is_from_addon(km, kmi):
+    """Whether an add-on added this shortcut."""
+    if km.is_modal:
+        return False
+    from_addons, from_others = _kmi_addon_index(km)
+    entries = from_addons.get(kmi.idname)
+    if not entries:
+        return False
+
+    signature = _kmi_properties_signature(kmi)
+    # Unchanged since the add-on added it.
+    if (signature, kmi.to_string()) in entries:
+        return True
+    # The key was changed by the user: the settings still match, and no other key configuration has
+    # the operator with these settings in this key map.
+    if any(signature == entry[0] for entry in entries):
+        return (kmi.idname, signature) not in from_others
+    # The settings were changed too: only add-ons use this operator in this key map.
+    return not any(idname == kmi.idname for idname, _signature in from_others)
+
+
+def keymap_item_addon_name(kmi):
+    """Name of the add-on this shortcut belongs to."""
+    idname = kmi.idname
+
+    # A shortcut that opens a menu, pie menu or panel belongs to the add-on of what it opens.
+    ui_name = ""
+    if idname in {"wm.call_menu", "wm.call_menu_pie", "wm.call_panel"} and kmi.properties is not None:
+        ui_name = kmi.properties.name
+
+    cache_key = (idname, ui_name)
+    name = _kmi_addon_name_cache.get(cache_key)
+    if name is not None:
+        return name
+
+    if ui_name:
+        cls = getattr(bpy.types, ui_name, None)
+    else:
+        module, _, operator = idname.partition(".")
+        cls = bpy.types.Operator.bl_rna_get_subclass_py("{:s}_OT_{:s}".format(module.upper(), operator))
+
+    # Shown when the add-on can not be found, a shortcut for a built-in operator for example.
+    name = iface_("Add-on")
+    if cls is not None:
+        import sys
+        import addon_utils
+
+        cls_module = cls.__module__
+        # The longest match, so an add-on inside a package of add-ons gets its own name.
+        addon_best = ""
+        for addon in bpy.context.preferences.addons.keys():
+            if (cls_module == addon or cls_module.startswith(addon + ".")) and len(addon) > len(addon_best):
+                addon_best = addon
+        addon_module = sys.modules.get(addon_best) if addon_best else None
+        if addon_module is not None:
+            try:
+                name = addon_utils.module_bl_info(addon_module).get("name") or name
+            except Exception:
+                # Broken add-on information must not break drawing of the editor.
+                pass
+
+    _kmi_addon_name_cache[cache_key] = name
+    return name
+# BFA - end of the add-on shortcuts filter.
 
 
 def draw_hierarchy(display_keymaps, layout):
@@ -1220,9 +1372,12 @@ def draw_keymaps(context, layout):
     display_keymaps = keyconfig_merge(kc_user, kc_user)
     filter_type = spref.filter_type
     filter_text = spref.filter_text.strip()
-    if filter_text:
+    # BFA - the add-on shortcuts filter lists the shortcuts like a search does (#7151).
+    _kmi_addon_index_cache.clear()
+    filter_addons = wm.keymap_filter_addons
+    if filter_text or filter_addons:
         filter_text = filter_text.lower()
-        ok = draw_filtered(display_keymaps, filter_type, filter_text, layout)
+        ok = draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addons=filter_addons)
     else:
         draw_hierarchy(display_keymaps, layout)
         ok = True
@@ -1239,8 +1394,10 @@ def draw_keymaps(context, layout):
     elif spref.filter_type == 'KEY':
         search_placeholder = iface_("Search by Key-Binding")
     rowsubsub.prop(spref, "filter_text", text="", icon='VIEWZOOM', placeholder=search_placeholder)
+    # BFA - toggle to show only the shortcuts of add-ons (#7151).
+    rowsub.prop(wm, "keymap_filter_addons", text="Add-ons", icon='PLUGIN', toggle=True)
 
-    if not filter_text:
+    if not (filter_text or filter_addons):  # BFA - also hidden by the add-on shortcuts filter.
         # When the keyconfig defines its own preferences.
         kc_prefs = kc_active.preferences
         if kc_prefs is not None:

@@ -183088,3 +183088,18 @@ msgstr "设置: {:s} 为 {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} 关"
+
+msgid "Shortcuts from Add-ons"
+msgstr "插件的快捷键"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "仅显示由插件添加的快捷键"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "没有插件添加快捷键"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "没有与搜索匹配的插件快捷键"

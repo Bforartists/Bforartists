@@ -167056,3 +167056,18 @@ msgstr "설정: {:s} → {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} 끔"
+
+msgid "Shortcuts from Add-ons"
+msgstr "애드온의 단축키"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "애드온이 추가한 단축키만 표시합니다"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "단축키를 추가한 애드온이 없습니다"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "검색과 일치하는 애드온 단축키가 없습니다"
