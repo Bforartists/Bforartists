@@ -183406,12 +183406,12 @@ msgid "Also give the new key to the shortcuts that another shortcut of the list 
 msgstr "Przypisz nowy klawisz także skrótom, którym inny skrót z listy odbiera klawisz w tym samym edytorze, przez co nigdy się nie uruchamiają"
 
 # BFA - machine translated, please review
-msgid "Also give the key to the {:d} shortcuts that another one of this list would block"
-msgstr "Przypisz klawisz także {:d} skrótom, które zablokowałby inny z tej listy"
+msgid "Also change the {:d} shortcuts that would then never run"
+msgstr "Zmień także {:d} skrótów, które wtedy nigdy by się nie wykonały"
 
 # BFA - machine translated, please review
-msgid "Also give the key to the shortcut that another one of this list would block"
-msgstr "Przypisz klawisz także skrótowi, który zablokowałby inny z tej listy"
+msgid "Also change the 1 shortcut that would then never run"
+msgstr "Zmień także 1 skrót, który wtedy nigdy by się nie wykonał"
 
 # BFA - machine translated, please review
 msgid "{:d} of them now share the key in the same editor"
@@ -183422,9 +183422,9 @@ msgid "1 of them now shares the key in the same editor"
 msgstr "1 z nich dzieli teraz klawisz w tym samym edytorze"
 
 # BFA - machine translated, please review
-msgid "{:d} kept their key, another one of the list would have blocked them"
-msgstr "{:d} zachowało swój klawisz, inny z listy by je zablokował"
+msgid "{:d} kept their key, they would never have run with the new one"
+msgstr "{:d} zachowało swój klawisz, z nowym nigdy by się nie wykonały"
 
 # BFA - machine translated, please review
-msgid "1 kept its key, another one of the list would have blocked it"
-msgstr "1 zachował swój klawisz, inny z listy by go zablokował"
+msgid "1 kept its key, it would never have run with the new one"
+msgstr "1 zachował swój klawisz, z nowym nigdy by się nie wykonał"

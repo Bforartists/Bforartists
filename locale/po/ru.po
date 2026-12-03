@@ -183508,12 +183508,12 @@ msgid "Also give the new key to the shortcuts that another shortcut of the list 
 msgstr "Назначить новую клавишу и сочетаниям, у которых другое сочетание списка забирает клавишу в том же редакторе, из-за чего они никогда не срабатывают"
 
 # BFA - machine translated, please review
-msgid "Also give the key to the {:d} shortcuts that another one of this list would block"
-msgstr "Назначить клавишу и {:d} сочетаниям, которые заблокировало бы другое из этого списка"
+msgid "Also change the {:d} shortcuts that would then never run"
+msgstr "Также изменить {:d} сочетаний, которые тогда никогда не сработают"
 
 # BFA - machine translated, please review
-msgid "Also give the key to the shortcut that another one of this list would block"
-msgstr "Назначить клавишу и сочетанию, которое заблокировало бы другое из этого списка"
+msgid "Also change the 1 shortcut that would then never run"
+msgstr "Также изменить 1 сочетание, которое тогда никогда не сработает"
 
 # BFA - machine translated, please review
 msgid "{:d} of them now share the key in the same editor"
@@ -183524,9 +183524,9 @@ msgid "1 of them now shares the key in the same editor"
 msgstr "1 из них теперь использует ту же клавишу в одном редакторе"
 
 # BFA - machine translated, please review
-msgid "{:d} kept their key, another one of the list would have blocked them"
-msgstr "{:d} сохранили свою клавишу, другое сочетание списка заблокировало бы их"
+msgid "{:d} kept their key, they would never have run with the new one"
+msgstr "{:d} сохранили свою клавишу: с новой они бы никогда не сработали"
 
 # BFA - machine translated, please review
-msgid "1 kept its key, another one of the list would have blocked it"
-msgstr "1 сохранило свою клавишу, другое сочетание списка заблокировало бы его"
+msgid "1 kept its key, it would never have run with the new one"
+msgstr "1 сохранило свою клавишу: с новой оно бы никогда не сработало"

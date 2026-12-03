@@ -182662,12 +182662,12 @@ msgid "Also give the new key to the shortcuts that another shortcut of the list 
 msgstr "Donner aussi la nouvelle touche aux raccourcis dont un autre raccourci de la liste prend la touche dans le même éditeur, de sorte qu'ils ne sont jamais exécutés"
 
 # BFA - machine translated, please review
-msgid "Also give the key to the {:d} shortcuts that another one of this list would block"
-msgstr "Donner aussi la touche aux {:d} raccourcis qu'un autre de cette liste bloquerait"
+msgid "Also change the {:d} shortcuts that would then never run"
+msgstr "Modifier aussi les {:d} raccourcis qui ne s'exécuteraient alors jamais"
 
 # BFA - machine translated, please review
-msgid "Also give the key to the shortcut that another one of this list would block"
-msgstr "Donner aussi la touche au raccourci qu'un autre de cette liste bloquerait"
+msgid "Also change the 1 shortcut that would then never run"
+msgstr "Modifier aussi le 1 raccourci qui ne s'exécuterait alors jamais"
 
 # BFA - machine translated, please review
 msgid "{:d} of them now share the key in the same editor"
@@ -182678,9 +182678,9 @@ msgid "1 of them now shares the key in the same editor"
 msgstr "1 d'entre eux partage maintenant la touche dans le même éditeur"
 
 # BFA - machine translated, please review
-msgid "{:d} kept their key, another one of the list would have blocked them"
-msgstr "{:d} ont gardé leur touche, un autre de la liste les aurait bloqués"
+msgid "{:d} kept their key, they would never have run with the new one"
+msgstr "{:d} ont gardé leur touche, ils ne se seraient jamais exécutés avec la nouvelle"
 
 # BFA - machine translated, please review
-msgid "1 kept its key, another one of the list would have blocked it"
-msgstr "1 a gardé sa touche, un autre de la liste l'aurait bloqué"
+msgid "1 kept its key, it would never have run with the new one"
+msgstr "1 a gardé sa touche, il ne se serait jamais exécuté avec la nouvelle"

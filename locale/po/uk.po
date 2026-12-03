@@ -103764,12 +103764,12 @@ msgid "Also give the new key to the shortcuts that another shortcut of the list 
 msgstr "Призначити нову клавішу й скороченням, у яких інше скорочення списку забирає клавішу в тому самому редакторі, через що вони ніколи не спрацьовують"
 
 # BFA - machine translated, please review
-msgid "Also give the key to the {:d} shortcuts that another one of this list would block"
-msgstr "Призначити клавішу й {:d} скороченням, які заблокувало б інше з цього списку"
+msgid "Also change the {:d} shortcuts that would then never run"
+msgstr "Також змінити {:d} скорочень, які тоді ніколи не спрацюють"
 
 # BFA - machine translated, please review
-msgid "Also give the key to the shortcut that another one of this list would block"
-msgstr "Призначити клавішу й скороченню, яке заблокувало б інше з цього списку"
+msgid "Also change the 1 shortcut that would then never run"
+msgstr "Також змінити 1 скорочення, яке тоді ніколи не спрацює"
 
 # BFA - machine translated, please review
 msgid "{:d} of them now share the key in the same editor"
@@ -103780,9 +103780,9 @@ msgid "1 of them now shares the key in the same editor"
 msgstr "1 з них тепер ділить клавішу в одному редакторі"
 
 # BFA - machine translated, please review
-msgid "{:d} kept their key, another one of the list would have blocked them"
-msgstr "{:d} зберегли свою клавішу, інше скорочення списку заблокувало б їх"
+msgid "{:d} kept their key, they would never have run with the new one"
+msgstr "{:d} зберегли свою клавішу: з новою вони б ніколи не спрацювали"
 
 # BFA - machine translated, please review
-msgid "1 kept its key, another one of the list would have blocked it"
-msgstr "1 зберегло свою клавішу, інше скорочення списку заблокувало б його"
+msgid "1 kept its key, it would never have run with the new one"
+msgstr "1 зберегло свою клавішу: з новою воно б ніколи не спрацювало"

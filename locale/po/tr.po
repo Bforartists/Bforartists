@@ -136922,12 +136922,12 @@ msgid "Also give the new key to the shortcuts that another shortcut of the list 
 msgstr "Aynı düzenleyicide listedeki başka bir kısayolun tuşunu aldığı, bu yüzden hiç çalışmayan kısayollara da yeni tuşu ver"
 
 # BFA - machine translated, please review
-msgid "Also give the key to the {:d} shortcuts that another one of this list would block"
-msgstr "Bu listedeki başka bir kısayolun engelleyeceği {:d} kısayola da tuşu ver"
+msgid "Also change the {:d} shortcuts that would then never run"
+msgstr "O zaman hiç çalışmayacak {:d} kısayolu da değiştir"
 
 # BFA - machine translated, please review
-msgid "Also give the key to the shortcut that another one of this list would block"
-msgstr "Bu listedeki başka bir kısayolun engelleyeceği kısayola da tuşu ver"
+msgid "Also change the 1 shortcut that would then never run"
+msgstr "O zaman hiç çalışmayacak 1 kısayolu da değiştir"
 
 # BFA - machine translated, please review
 msgid "{:d} of them now share the key in the same editor"
@@ -136938,9 +136938,9 @@ msgid "1 of them now shares the key in the same editor"
 msgstr "Bunlardan 1 tanesi artık aynı düzenleyicide tuşu paylaşıyor"
 
 # BFA - machine translated, please review
-msgid "{:d} kept their key, another one of the list would have blocked them"
-msgstr "{:d} tuşunu korudu, listedeki başka bir kısayol onları engelleyecekti"
+msgid "{:d} kept their key, they would never have run with the new one"
+msgstr "{:d} tanesi tuşunu korudu, yeni tuşla hiç çalışmayacaktı"
 
 # BFA - machine translated, please review
-msgid "1 kept its key, another one of the list would have blocked it"
-msgstr "1 tuşunu korudu, listedeki başka bir kısayol onu engelleyecekti"
+msgid "1 kept its key, it would never have run with the new one"
+msgstr "1 tanesi tuşunu korudu, yeni tuşla hiç çalışmayacaktı"

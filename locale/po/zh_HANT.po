@@ -114115,12 +114115,12 @@ msgid "Also give the new key to the shortcuts that another shortcut of the list 
 msgstr "同時為在同一編輯器中被清單裡另一個快捷鍵搶走按鍵、因而永遠不會執行的快捷鍵指定新鍵"
 
 # BFA - machine translated, please review
-msgid "Also give the key to the {:d} shortcuts that another one of this list would block"
-msgstr "同時為清單中另一個快捷鍵會阻擋的 {:d} 個快捷鍵指定該鍵"
+msgid "Also change the {:d} shortcuts that would then never run"
+msgstr "同時變更之後將永遠不會執行的 {:d} 個快速鍵"
 
 # BFA - machine translated, please review
-msgid "Also give the key to the shortcut that another one of this list would block"
-msgstr "同時為清單中另一個快捷鍵會阻擋的快捷鍵指定該鍵"
+msgid "Also change the 1 shortcut that would then never run"
+msgstr "同時變更之後將永遠不會執行的 1 個快速鍵"
 
 # BFA - machine translated, please review
 msgid "{:d} of them now share the key in the same editor"
@@ -114131,9 +114131,9 @@ msgid "1 of them now shares the key in the same editor"
 msgstr "其中 1 個現在在同一編輯器中共用該鍵"
 
 # BFA - machine translated, please review
-msgid "{:d} kept their key, another one of the list would have blocked them"
-msgstr "有 {:d} 個保持了原來的鍵，清單中的另一個快捷鍵會阻擋它們"
+msgid "{:d} kept their key, they would never have run with the new one"
+msgstr "{:d} 個保留了原來的按鍵,使用新按鍵時它們永遠不會執行"
 
 # BFA - machine translated, please review
-msgid "1 kept its key, another one of the list would have blocked it"
-msgstr "有 1 個保持了原來的鍵，清單中的另一個快捷鍵會阻擋它"
+msgid "1 kept its key, it would never have run with the new one"
+msgstr "1 個保留了原來的按鍵,使用新按鍵時它永遠不會執行"

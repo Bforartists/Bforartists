@@ -183506,12 +183506,12 @@ msgid "Also give the new key to the shortcuts that another shortcut of the list 
 msgstr "同时为在同一编辑器中被列表里另一个快捷键抢走按键、因而永远不会运行的快捷键指定新键"
 
 # BFA - machine translated, please review
-msgid "Also give the key to the {:d} shortcuts that another one of this list would block"
-msgstr "同时为列表中另一个快捷键会阻挡的 {:d} 个快捷键指定该键"
+msgid "Also change the {:d} shortcuts that would then never run"
+msgstr "同时更改之后将永远不会运行的 {:d} 个快捷键"
 
 # BFA - machine translated, please review
-msgid "Also give the key to the shortcut that another one of this list would block"
-msgstr "同时为列表中另一个快捷键会阻挡的快捷键指定该键"
+msgid "Also change the 1 shortcut that would then never run"
+msgstr "同时更改之后将永远不会运行的 1 个快捷键"
 
 # BFA - machine translated, please review
 msgid "{:d} of them now share the key in the same editor"
@@ -183522,9 +183522,9 @@ msgid "1 of them now shares the key in the same editor"
 msgstr "其中 1 个现在在同一编辑器中共用该键"
 
 # BFA - machine translated, please review
-msgid "{:d} kept their key, another one of the list would have blocked them"
-msgstr "有 {:d} 个保持了原来的键，列表中的另一个快捷键会阻挡它们"
+msgid "{:d} kept their key, they would never have run with the new one"
+msgstr "{:d} 个保留了原来的按键,使用新按键时它们永远不会运行"
 
 # BFA - machine translated, please review
-msgid "1 kept its key, another one of the list would have blocked it"
-msgstr "有 1 个保持了原来的键，列表中的另一个快捷键会阻挡它"
+msgid "1 kept its key, it would never have run with the new one"
+msgstr "1 个保留了原来的按键,使用新按键时它永远不会运行"
