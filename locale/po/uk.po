@@ -103528,8 +103528,8 @@ msgid "No shortcut to change"
 msgstr "Немає скорочень для зміни"
 
 # BFA - machine translated, please review
-msgid "Click the field, then press the key with its modifiers"
-msgstr "Клацніть поле, потім натисніть клавішу разом з модифікаторами"
+msgid "Click the field, then press the new key or key combination (for example Ctrl K)"
+msgstr "Клацніть поле, потім натисніть нову клавішу або комбінацію клавіш (наприклад, Ctrl K)"
 
 # BFA - machine translated, please review
 msgid "{:s}: {:d} of {:d} shortcuts will change"
@@ -103568,32 +103568,28 @@ msgid "The shortcuts already have this key, nothing was changed"
 msgstr "Скорочення вже мають цю клавішу, нічого не змінено"
 
 # BFA - machine translated, please review
-msgid "Updated {:d} shortcuts, {:d} conflicts with other shortcuts"
-msgstr "Оновлено скорочень: {:d}, конфліктів з іншими скороченнями: {:d}"
+msgid "Changed 1 shortcut"
+msgstr "Змінено 1 скорочення"
 
 # BFA - machine translated, please review
-msgid "Updated 1 shortcut"
-msgstr "Оновлено 1 скорочення"
-
-# BFA - machine translated, please review
-msgid "Updated {:d} shortcuts"
-msgstr "Оновлено скорочень: {:d}"
+msgid "Changed {:d} shortcuts"
+msgstr "Змінено скорочень: {:d}"
 
 # BFA - machine translated, please review
 msgid "The key map has no shortcut for this action"
 msgstr "У розкладці немає скорочення для цієї дії"
 
 # BFA - machine translated, please review
-msgid "Give one key to the ticked shortcuts of the list, and show the clashes that the key would cause"
-msgstr "Призначити одну клавішу позначеним скороченням списку та показати конфлікти, які вона спричинить"
+msgid "Give one key to the ticked shortcuts of the list, and show the other shortcuts that already use it"
+msgstr "Призначити одну клавішу позначеним скороченням списку та показати інші скорочення, які її вже використовують"
 
 # BFA - machine translated, please review
 msgid "Change the key of this action in every editor and mode that uses it"
 msgstr "Змінити клавішу цієї дії в усіх редакторах і режимах, що її використовують"
 
 # BFA - machine translated, please review
-msgid "Change the key of \"{:s}\" in all {:d} editors and modes that use it"
-msgstr "Змінити клавішу \"{:s}\" в усіх редакторах і режимах ({:d}), що її використовують"
+msgid "Change the key of \"{:s}\" everywhere it is used ({:d} shortcuts)"
+msgstr "Змінити клавішу \"{:s}\" скрізь, де її використовують (скорочень: {:d})"
 
 # BFA - machine translated, please review
 msgid "List only the shortcuts of this action, to see which ones have another key"
@@ -103678,3 +103674,59 @@ msgstr "Скасувати"
 # BFA - machine translated, please review
 msgid "Mixed"
 msgstr "Змішано"
+
+# BFA - machine translated, please review
+msgid "Also used by 1 other shortcut"
+msgstr "Також використовується в 1 іншому скороченні"
+
+# BFA - machine translated, please review
+msgid "Show the {:d} shortcuts"
+msgstr "Показати скорочення: {:d}"
+
+# BFA - machine translated, please review
+msgid "Shortcuts {:d} to {:d} of {:d}"
+msgstr "Скорочення {:d}–{:d} з {:d}"
+
+# BFA - machine translated, please review
+msgid "Page {:d} of {:d}"
+msgstr "Сторінка {:d} з {:d}"
+
+# BFA - machine translated, please review
+msgid "{:s} (off)"
+msgstr "{:s} (вимк.)"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed in the meantime, nothing was changed"
+msgstr "Скорочення тим часом змінилися, нічого не змінено"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" everywhere it is used (1 shortcut)"
+msgstr "Змінити клавішу \"{:s}\" скрізь, де її використовують (1 скорочення)"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by {:d} other shortcuts"
+msgstr "Нова клавіша також використовується в інших скороченнях: {:d}"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by 1 other shortcut"
+msgstr "Нова клавіша також використовується в 1 іншому скороченні"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts were removed in the meantime"
+msgstr "Тим часом видалено скорочень: {:d}"
+
+# BFA - machine translated, please review
+msgid "1 shortcut was removed in the meantime"
+msgstr "Тим часом видалено 1 скорочення"
+
+# BFA - machine translated, please review
+msgid "List the shortcuts that get the new key, to untick the ones that keep theirs"
+msgstr "Показати скорочення, які отримають нову клавішу, щоб зняти позначку з тих, що збережуть свою"
+
+# BFA - machine translated, please review
+msgid "Page of the list of the shortcuts"
+msgstr "Сторінка списку скорочень"
+
+# BFA - machine translated, please review
+msgid "Show the Shortcuts"
+msgstr "Показати скорочення"

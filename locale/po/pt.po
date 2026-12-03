@@ -153660,8 +153660,8 @@ msgid "No shortcut to change"
 msgstr "Nenhum atalho para alterar"
 
 # BFA - machine translated, please review
-msgid "Click the field, then press the key with its modifiers"
-msgstr "Clique no campo e depois prima a tecla com os seus modificadores"
+msgid "Click the field, then press the new key or key combination (for example Ctrl K)"
+msgstr "Clique no campo e depois prima a nova tecla ou combinação de teclas (por exemplo, Ctrl K)"
 
 # BFA - machine translated, please review
 msgid "{:s}: {:d} of {:d} shortcuts will change"
@@ -153700,32 +153700,28 @@ msgid "The shortcuts already have this key, nothing was changed"
 msgstr "Os atalhos já têm esta tecla, nada foi alterado"
 
 # BFA - machine translated, please review
-msgid "Updated {:d} shortcuts, {:d} conflicts with other shortcuts"
-msgstr "{:d} atalhos atualizados, {:d} conflitos com outros atalhos"
+msgid "Changed 1 shortcut"
+msgstr "1 atalho alterado"
 
 # BFA - machine translated, please review
-msgid "Updated 1 shortcut"
-msgstr "1 atalho atualizado"
-
-# BFA - machine translated, please review
-msgid "Updated {:d} shortcuts"
-msgstr "{:d} atalhos atualizados"
+msgid "Changed {:d} shortcuts"
+msgstr "{:d} atalhos alterados"
 
 # BFA - machine translated, please review
 msgid "The key map has no shortcut for this action"
 msgstr "O mapa de teclas não tem atalho para esta ação"
 
 # BFA - machine translated, please review
-msgid "Give one key to the ticked shortcuts of the list, and show the clashes that the key would cause"
-msgstr "Atribui uma tecla aos atalhos marcados da lista e mostra os conflitos que causaria"
+msgid "Give one key to the ticked shortcuts of the list, and show the other shortcuts that already use it"
+msgstr "Atribui uma tecla aos atalhos marcados da lista e mostra os outros atalhos que já a usam"
 
 # BFA - machine translated, please review
 msgid "Change the key of this action in every editor and mode that uses it"
 msgstr "Altera a tecla desta ação em todos os editores e modos que a usam"
 
 # BFA - machine translated, please review
-msgid "Change the key of \"{:s}\" in all {:d} editors and modes that use it"
-msgstr "Altera a tecla de \"{:s}\" em todos os {:d} editores e modos que a usam"
+msgid "Change the key of \"{:s}\" everywhere it is used ({:d} shortcuts)"
+msgstr "Altera a tecla de \"{:s}\" em todos os locais onde é usada ({:d} atalhos)"
 
 # BFA - machine translated, please review
 msgid "List only the shortcuts of this action, to see which ones have another key"
@@ -153814,3 +153810,59 @@ msgstr "Refazer"
 # BFA - machine translated, please review
 msgid "Mixed"
 msgstr "Misto"
+
+# BFA - machine translated, please review
+msgid "Also used by 1 other shortcut"
+msgstr "Também usada por outro atalho"
+
+# BFA - machine translated, please review
+msgid "Show the {:d} shortcuts"
+msgstr "Mostrar os {:d} atalhos"
+
+# BFA - machine translated, please review
+msgid "Shortcuts {:d} to {:d} of {:d}"
+msgstr "Atalhos {:d} a {:d} de {:d}"
+
+# BFA - machine translated, please review
+msgid "Page {:d} of {:d}"
+msgstr "Página {:d} de {:d}"
+
+# BFA - machine translated, please review
+msgid "{:s} (off)"
+msgstr "{:s} (desligado)"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed in the meantime, nothing was changed"
+msgstr "Os atalhos mudaram entretanto, nada foi alterado"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" everywhere it is used (1 shortcut)"
+msgstr "Altera a tecla de \"{:s}\" em todos os locais onde é usada (1 atalho)"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by {:d} other shortcuts"
+msgstr "A nova tecla também é usada por outros {:d} atalhos"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by 1 other shortcut"
+msgstr "A nova tecla também é usada por outro atalho"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts were removed in the meantime"
+msgstr "{:d} atalhos foram removidos entretanto"
+
+# BFA - machine translated, please review
+msgid "1 shortcut was removed in the meantime"
+msgstr "1 atalho foi removido entretanto"
+
+# BFA - machine translated, please review
+msgid "List the shortcuts that get the new key, to untick the ones that keep theirs"
+msgstr "Lista os atalhos que recebem a nova tecla, para desmarcar os que mantêm a sua"
+
+# BFA - machine translated, please review
+msgid "Page of the list of the shortcuts"
+msgstr "Página da lista de atalhos"
+
+# BFA - machine translated, please review
+msgid "Show the Shortcuts"
+msgstr "Mostrar os atalhos"

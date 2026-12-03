@@ -136686,12 +136686,12 @@ msgid "No shortcut to change"
 msgstr "Değiştirilecek kısayol yok"
 
 # BFA - machine translated, please review
-msgid "Click the field, then press the key with its modifiers"
-msgstr "Alana tıklayın, sonra tuşa değiştiricileriyle birlikte basın"
+msgid "Click the field, then press the new key or key combination (for example Ctrl K)"
+msgstr "Alana tıklayın, sonra yeni tuşa veya tuş birleşimine basın (örneğin Ctrl K)"
 
 # BFA - machine translated, please review
 msgid "{:s}: {:d} of {:d} shortcuts will change"
-msgstr "{:s}: {:d} kısayoldan {:d} tanesi değişecek"
+msgstr "{0:s}: {2:d} kısayoldan {1:d} tanesi değişecek"
 
 # BFA - machine translated, please review
 msgid "No other shortcut uses this key"
@@ -136726,32 +136726,28 @@ msgid "The shortcuts already have this key, nothing was changed"
 msgstr "Kısayollar zaten bu tuşa sahip, hiçbir şey değiştirilmedi"
 
 # BFA - machine translated, please review
-msgid "Updated {:d} shortcuts, {:d} conflicts with other shortcuts"
-msgstr "{:d} kısayol güncellendi, diğer kısayollarla {:d} çakışma"
+msgid "Changed 1 shortcut"
+msgstr "1 kısayol değiştirildi"
 
 # BFA - machine translated, please review
-msgid "Updated 1 shortcut"
-msgstr "1 kısayol güncellendi"
-
-# BFA - machine translated, please review
-msgid "Updated {:d} shortcuts"
-msgstr "{:d} kısayol güncellendi"
+msgid "Changed {:d} shortcuts"
+msgstr "{:d} kısayol değiştirildi"
 
 # BFA - machine translated, please review
 msgid "The key map has no shortcut for this action"
 msgstr "Tuş haritasında bu eylem için kısayol yok"
 
 # BFA - machine translated, please review
-msgid "Give one key to the ticked shortcuts of the list, and show the clashes that the key would cause"
-msgstr "Listedeki işaretli kısayollara tek bir tuş ver ve bu tuşun yaratacağı çakışmaları göster"
+msgid "Give one key to the ticked shortcuts of the list, and show the other shortcuts that already use it"
+msgstr "Listedeki işaretli kısayollara tek bir tuş ver ve bu tuşu zaten kullanan diğer kısayolları göster"
 
 # BFA - machine translated, please review
 msgid "Change the key of this action in every editor and mode that uses it"
 msgstr "Bu eylemin tuşunu onu kullanan tüm düzenleyicilerde ve kiplerde değiştir"
 
 # BFA - machine translated, please review
-msgid "Change the key of \"{:s}\" in all {:d} editors and modes that use it"
-msgstr "\"{:s}\" tuşunu onu kullanan {:d} düzenleyicinin ve kipin tümünde değiştir"
+msgid "Change the key of \"{:s}\" everywhere it is used ({:d} shortcuts)"
+msgstr "\"{:s}\" tuşunu kullanıldığı her yerde değiştir ({:d} kısayol)"
 
 # BFA - machine translated, please review
 msgid "List only the shortcuts of this action, to see which ones have another key"
@@ -136836,3 +136832,59 @@ msgstr "Geri al"
 # BFA - machine translated, please review
 msgid "Mixed"
 msgstr "Karışık"
+
+# BFA - machine translated, please review
+msgid "Also used by 1 other shortcut"
+msgstr "Başka 1 kısayol tarafından da kullanılıyor"
+
+# BFA - machine translated, please review
+msgid "Show the {:d} shortcuts"
+msgstr "{:d} kısayolu göster"
+
+# BFA - machine translated, please review
+msgid "Shortcuts {:d} to {:d} of {:d}"
+msgstr "{2:d} kısayoldan {0:d}–{1:d} arası"
+
+# BFA - machine translated, please review
+msgid "Page {:d} of {:d}"
+msgstr "Sayfa {:d} / {:d}"
+
+# BFA - machine translated, please review
+msgid "{:s} (off)"
+msgstr "{:s} (kapalı)"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed in the meantime, nothing was changed"
+msgstr "Kısayollar bu arada değişti, hiçbir şey değiştirilmedi"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" everywhere it is used (1 shortcut)"
+msgstr "\"{:s}\" tuşunu kullanıldığı her yerde değiştir (1 kısayol)"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by {:d} other shortcuts"
+msgstr "Yeni tuş diğer {:d} kısayol tarafından da kullanılıyor"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by 1 other shortcut"
+msgstr "Yeni tuş başka 1 kısayol tarafından da kullanılıyor"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts were removed in the meantime"
+msgstr "Bu arada {:d} kısayol kaldırıldı"
+
+# BFA - machine translated, please review
+msgid "1 shortcut was removed in the meantime"
+msgstr "Bu arada 1 kısayol kaldırıldı"
+
+# BFA - machine translated, please review
+msgid "List the shortcuts that get the new key, to untick the ones that keep theirs"
+msgstr "Yeni tuşu alacak kısayolları listele, kendi tuşunu koruyacak olanların işaretini kaldırabilmek için"
+
+# BFA - machine translated, please review
+msgid "Page of the list of the shortcuts"
+msgstr "Kısayol listesinin sayfası"
+
+# BFA - machine translated, please review
+msgid "Show the Shortcuts"
+msgstr "Kısayolları göster"

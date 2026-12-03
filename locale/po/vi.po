@@ -180398,8 +180398,8 @@ msgid "No shortcut to change"
 msgstr "Không có phím tắt để thay đổi"
 
 # BFA - machine translated, please review
-msgid "Click the field, then press the key with its modifiers"
-msgstr "Nhấp vào ô, rồi nhấn phím cùng các phím bổ trợ"
+msgid "Click the field, then press the new key or key combination (for example Ctrl K)"
+msgstr "Nhấp vào ô, rồi nhấn phím mới hoặc tổ hợp phím mới (ví dụ Ctrl K)"
 
 # BFA - machine translated, please review
 msgid "{:s}: {:d} of {:d} shortcuts will change"
@@ -180438,32 +180438,28 @@ msgid "The shortcuts already have this key, nothing was changed"
 msgstr "Các phím tắt đã dùng phím này, không có gì thay đổi"
 
 # BFA - machine translated, please review
-msgid "Updated {:d} shortcuts, {:d} conflicts with other shortcuts"
-msgstr "Đã cập nhật {:d} phím tắt, {:d} xung đột với phím tắt khác"
+msgid "Changed 1 shortcut"
+msgstr "Đã đổi 1 phím tắt"
 
 # BFA - machine translated, please review
-msgid "Updated 1 shortcut"
-msgstr "Đã cập nhật 1 phím tắt"
-
-# BFA - machine translated, please review
-msgid "Updated {:d} shortcuts"
-msgstr "Đã cập nhật {:d} phím tắt"
+msgid "Changed {:d} shortcuts"
+msgstr "Đã đổi {:d} phím tắt"
 
 # BFA - machine translated, please review
 msgid "The key map has no shortcut for this action"
 msgstr "Bản đồ phím không có phím tắt cho thao tác này"
 
 # BFA - machine translated, please review
-msgid "Give one key to the ticked shortcuts of the list, and show the clashes that the key would cause"
-msgstr "Gán một phím cho các phím tắt đã đánh dấu trong danh sách và hiện các xung đột mà phím đó gây ra"
+msgid "Give one key to the ticked shortcuts of the list, and show the other shortcuts that already use it"
+msgstr "Gán một phím cho các phím tắt đã đánh dấu trong danh sách và hiện các phím tắt khác đã dùng phím đó"
 
 # BFA - machine translated, please review
 msgid "Change the key of this action in every editor and mode that uses it"
 msgstr "Đổi phím của thao tác này trong mọi trình biên tập và chế độ dùng nó"
 
 # BFA - machine translated, please review
-msgid "Change the key of \"{:s}\" in all {:d} editors and modes that use it"
-msgstr "Đổi phím của \"{:s}\" trong cả {:d} trình biên tập và chế độ dùng nó"
+msgid "Change the key of \"{:s}\" everywhere it is used ({:d} shortcuts)"
+msgstr "Đổi phím của \"{:s}\" ở mọi nơi nó được dùng ({:d} phím tắt)"
 
 # BFA - machine translated, please review
 msgid "List only the shortcuts of this action, to see which ones have another key"
@@ -180544,3 +180540,59 @@ msgstr "Căn khung tất cả"
 # BFA - machine translated, please review
 msgid "Mixed"
 msgstr "Hỗn hợp"
+
+# BFA - machine translated, please review
+msgid "Also used by 1 other shortcut"
+msgstr "Cũng được 1 phím tắt khác dùng"
+
+# BFA - machine translated, please review
+msgid "Show the {:d} shortcuts"
+msgstr "Hiện {:d} phím tắt"
+
+# BFA - machine translated, please review
+msgid "Shortcuts {:d} to {:d} of {:d}"
+msgstr "Phím tắt {:d} đến {:d} trên {:d}"
+
+# BFA - machine translated, please review
+msgid "Page {:d} of {:d}"
+msgstr "Trang {:d} trên {:d}"
+
+# BFA - machine translated, please review
+msgid "{:s} (off)"
+msgstr "{:s} (tắt)"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed in the meantime, nothing was changed"
+msgstr "Các phím tắt đã thay đổi trong lúc đó, không có gì bị đổi"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" everywhere it is used (1 shortcut)"
+msgstr "Đổi phím của \"{:s}\" ở mọi nơi nó được dùng (1 phím tắt)"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by {:d} other shortcuts"
+msgstr "Phím mới cũng được {:d} phím tắt khác dùng"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by 1 other shortcut"
+msgstr "Phím mới cũng được 1 phím tắt khác dùng"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts were removed in the meantime"
+msgstr "Đã có {:d} phím tắt bị xóa trong lúc đó"
+
+# BFA - machine translated, please review
+msgid "1 shortcut was removed in the meantime"
+msgstr "Đã có 1 phím tắt bị xóa trong lúc đó"
+
+# BFA - machine translated, please review
+msgid "List the shortcuts that get the new key, to untick the ones that keep theirs"
+msgstr "Liệt kê các phím tắt sẽ nhận phím mới, để bỏ đánh dấu những phím tắt giữ phím cũ"
+
+# BFA - machine translated, please review
+msgid "Page of the list of the shortcuts"
+msgstr "Trang của danh sách phím tắt"
+
+# BFA - machine translated, please review
+msgid "Show the Shortcuts"
+msgstr "Hiện các phím tắt"

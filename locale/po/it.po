@@ -84730,8 +84730,8 @@ msgid "No shortcut to change"
 msgstr "Nessuna scorciatoia da modificare"
 
 # BFA - machine translated, please review
-msgid "Click the field, then press the key with its modifiers"
-msgstr "Fai clic sul campo, poi premi il tasto con i suoi modificatori"
+msgid "Click the field, then press the new key or key combination (for example Ctrl K)"
+msgstr "Fai clic sul campo, poi premi il nuovo tasto o la nuova combinazione di tasti (ad esempio Ctrl K)"
 
 # BFA - machine translated, please review
 msgid "{:s}: {:d} of {:d} shortcuts will change"
@@ -84770,32 +84770,28 @@ msgid "The shortcuts already have this key, nothing was changed"
 msgstr "Le scorciatoie hanno già questo tasto, non è stato modificato nulla"
 
 # BFA - machine translated, please review
-msgid "Updated {:d} shortcuts, {:d} conflicts with other shortcuts"
-msgstr "{:d} scorciatoie aggiornate, {:d} conflitti con altre scorciatoie"
+msgid "Changed 1 shortcut"
+msgstr "1 scorciatoia modificata"
 
 # BFA - machine translated, please review
-msgid "Updated 1 shortcut"
-msgstr "1 scorciatoia aggiornata"
-
-# BFA - machine translated, please review
-msgid "Updated {:d} shortcuts"
-msgstr "{:d} scorciatoie aggiornate"
+msgid "Changed {:d} shortcuts"
+msgstr "{:d} scorciatoie modificate"
 
 # BFA - machine translated, please review
 msgid "The key map has no shortcut for this action"
 msgstr "La mappa dei tasti non ha scorciatoie per questa azione"
 
 # BFA - machine translated, please review
-msgid "Give one key to the ticked shortcuts of the list, and show the clashes that the key would cause"
-msgstr "Assegna un tasto alle scorciatoie spuntate dell'elenco e mostra i conflitti che causerebbe"
+msgid "Give one key to the ticked shortcuts of the list, and show the other shortcuts that already use it"
+msgstr "Assegna un tasto alle scorciatoie selezionate dell'elenco e mostra le altre scorciatoie che lo usano già"
 
 # BFA - machine translated, please review
 msgid "Change the key of this action in every editor and mode that uses it"
 msgstr "Cambia il tasto di questa azione in ogni editor e modalità che la usa"
 
 # BFA - machine translated, please review
-msgid "Change the key of \"{:s}\" in all {:d} editors and modes that use it"
-msgstr "Cambia il tasto di \"{:s}\" in tutti i {:d} editor e modalità che la usano"
+msgid "Change the key of \"{:s}\" everywhere it is used ({:d} shortcuts)"
+msgstr "Cambia il tasto di \"{:s}\" ovunque sia usata ({:d} scorciatoie)"
 
 # BFA - machine translated, please review
 msgid "List only the shortcuts of this action, to see which ones have another key"
@@ -84884,3 +84880,59 @@ msgstr "Ripeti"
 # BFA - machine translated, please review
 msgid "Mixed"
 msgstr "Misto"
+
+# BFA - machine translated, please review
+msgid "Also used by 1 other shortcut"
+msgstr "Usato anche da un'altra scorciatoia"
+
+# BFA - machine translated, please review
+msgid "Show the {:d} shortcuts"
+msgstr "Mostra le {:d} scorciatoie"
+
+# BFA - machine translated, please review
+msgid "Shortcuts {:d} to {:d} of {:d}"
+msgstr "Scorciatoie da {:d} a {:d} di {:d}"
+
+# BFA - machine translated, please review
+msgid "Page {:d} of {:d}"
+msgstr "Pagina {:d} di {:d}"
+
+# BFA - machine translated, please review
+msgid "{:s} (off)"
+msgstr "{:s} (disattivata)"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed in the meantime, nothing was changed"
+msgstr "Le scorciatoie sono cambiate nel frattempo, non è stato modificato nulla"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" everywhere it is used (1 shortcut)"
+msgstr "Cambia il tasto di \"{:s}\" ovunque sia usata (1 scorciatoia)"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by {:d} other shortcuts"
+msgstr "Il nuovo tasto è usato anche da altre {:d} scorciatoie"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by 1 other shortcut"
+msgstr "Il nuovo tasto è usato anche da un'altra scorciatoia"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts were removed in the meantime"
+msgstr "{:d} scorciatoie sono state rimosse nel frattempo"
+
+# BFA - machine translated, please review
+msgid "1 shortcut was removed in the meantime"
+msgstr "1 scorciatoia è stata rimossa nel frattempo"
+
+# BFA - machine translated, please review
+msgid "List the shortcuts that get the new key, to untick the ones that keep theirs"
+msgstr "Elenca le scorciatoie che ricevono il nuovo tasto, per deselezionare quelle che tengono il proprio"
+
+# BFA - machine translated, please review
+msgid "Page of the list of the shortcuts"
+msgstr "Pagina dell'elenco delle scorciatoie"
+
+# BFA - machine translated, please review
+msgid "Show the Shortcuts"
+msgstr "Mostra le scorciatoie"

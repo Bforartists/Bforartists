@@ -73786,8 +73786,8 @@ msgid "No shortcut to change"
 msgstr "Kein Tastenkürzel zu ändern"
 
 # BFA - machine translated, please review
-msgid "Click the field, then press the key with its modifiers"
-msgstr "Auf das Feld klicken und dann die Taste mit ihren Modifikatoren drücken"
+msgid "Click the field, then press the new key or key combination (for example Ctrl K)"
+msgstr "Auf das Feld klicken, dann die neue Taste oder Tastenkombination drücken (zum Beispiel Strg K)"
 
 # BFA - machine translated, please review
 msgid "{:s}: {:d} of {:d} shortcuts will change"
@@ -73826,32 +73826,28 @@ msgid "The shortcuts already have this key, nothing was changed"
 msgstr "Die Tastenkürzel haben diese Taste bereits, nichts wurde geändert"
 
 # BFA - machine translated, please review
-msgid "Updated {:d} shortcuts, {:d} conflicts with other shortcuts"
-msgstr "{:d} Tastenkürzel aktualisiert, {:d} Konflikte mit anderen Tastenkürzeln"
+msgid "Changed 1 shortcut"
+msgstr "1 Tastenkürzel geändert"
 
 # BFA - machine translated, please review
-msgid "Updated 1 shortcut"
-msgstr "1 Tastenkürzel aktualisiert"
-
-# BFA - machine translated, please review
-msgid "Updated {:d} shortcuts"
-msgstr "{:d} Tastenkürzel aktualisiert"
+msgid "Changed {:d} shortcuts"
+msgstr "{:d} Tastenkürzel geändert"
 
 # BFA - machine translated, please review
 msgid "The key map has no shortcut for this action"
 msgstr "Die Keymap hat kein Tastenkürzel für diese Aktion"
 
 # BFA - machine translated, please review
-msgid "Give one key to the ticked shortcuts of the list, and show the clashes that the key would cause"
-msgstr "Den angehakten Tastenkürzeln der Liste eine Taste geben und die Konflikte anzeigen, die diese Taste verursachen würde"
+msgid "Give one key to the ticked shortcuts of the list, and show the other shortcuts that already use it"
+msgstr "Den angehakten Tastenkürzeln der Liste eine Taste geben und die anderen Tastenkürzel anzeigen, die sie schon verwenden"
 
 # BFA - machine translated, please review
 msgid "Change the key of this action in every editor and mode that uses it"
 msgstr "Die Taste dieser Aktion in jedem Editor und Modus ändern, der sie verwendet"
 
 # BFA - machine translated, please review
-msgid "Change the key of \"{:s}\" in all {:d} editors and modes that use it"
-msgstr "Die Taste von \"{:s}\" in allen {:d} Editoren und Modi ändern, die sie verwenden"
+msgid "Change the key of \"{:s}\" everywhere it is used ({:d} shortcuts)"
+msgstr "Die Taste von \"{:s}\" überall ändern, wo sie verwendet wird ({:d} Tastenkürzel)"
 
 # BFA - machine translated, please review
 msgid "List only the shortcuts of this action, to see which ones have another key"
@@ -73936,3 +73932,59 @@ msgstr "Rückgängig"
 # BFA - machine translated, please review
 msgid "Mixed"
 msgstr "Gemischt"
+
+# BFA - machine translated, please review
+msgid "Also used by 1 other shortcut"
+msgstr "Auch von einem anderen Tastenkürzel verwendet"
+
+# BFA - machine translated, please review
+msgid "Show the {:d} shortcuts"
+msgstr "Die {:d} Tastenkürzel anzeigen"
+
+# BFA - machine translated, please review
+msgid "Shortcuts {:d} to {:d} of {:d}"
+msgstr "Tastenkürzel {:d} bis {:d} von {:d}"
+
+# BFA - machine translated, please review
+msgid "Page {:d} of {:d}"
+msgstr "Seite {:d} von {:d}"
+
+# BFA - machine translated, please review
+msgid "{:s} (off)"
+msgstr "{:s} (aus)"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed in the meantime, nothing was changed"
+msgstr "Die Tastenkürzel haben sich inzwischen verändert, nichts wurde geändert"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" everywhere it is used (1 shortcut)"
+msgstr "Die Taste von \"{:s}\" überall ändern, wo sie verwendet wird (1 Tastenkürzel)"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by {:d} other shortcuts"
+msgstr "Die neue Taste wird auch von {:d} anderen Tastenkürzeln verwendet"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by 1 other shortcut"
+msgstr "Die neue Taste wird auch von einem anderen Tastenkürzel verwendet"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts were removed in the meantime"
+msgstr "{:d} Tastenkürzel wurden inzwischen entfernt"
+
+# BFA - machine translated, please review
+msgid "1 shortcut was removed in the meantime"
+msgstr "1 Tastenkürzel wurde inzwischen entfernt"
+
+# BFA - machine translated, please review
+msgid "List the shortcuts that get the new key, to untick the ones that keep theirs"
+msgstr "Die Tastenkürzel auflisten, die die neue Taste erhalten, um die abzuhaken, die ihre behalten"
+
+# BFA - machine translated, please review
+msgid "Page of the list of the shortcuts"
+msgstr "Seite der Liste der Tastenkürzel"
+
+# BFA - machine translated, please review
+msgid "Show the Shortcuts"
+msgstr "Die Tastenkürzel anzeigen"

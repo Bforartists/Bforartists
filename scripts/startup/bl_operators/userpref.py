@@ -544,21 +544,40 @@ class PREFERENCES_PG_keyitems_target(PropertyGroup):
     )
 
 
-def _keymap_capture_free_later():
-    # Not at once: the buttons of the dialog still point to the scratch shortcut while the dialog closes.
-    def free():
-        import rna_keymap_ui
-        rna_keymap_ui.keymap_capture_free()
+def _set_key_page_get(self):
+    import rna_keymap_ui
+    return rna_keymap_ui.keymap_set_key_page()
 
-    bpy.app.timers.register(free, first_interval=0.1)
+
+def _set_key_page_set(self, value):
+    import rna_keymap_ui
+    rna_keymap_ui.keymap_set_key_page_set(value)
 
 
 class PREFERENCES_OT_keyitems_set_key(Operator):
-    """Give one key to the ticked shortcuts of the list, and show the clashes that the key would cause"""
+    """Give one key to the ticked shortcuts of the list, and show the other shortcuts that already use it"""
     bl_idname = "preferences.keyitems_set_key"
     bl_label = "Set Key"
+    # BFA - it needs the shortcuts that the caller hands over: not for the search or Repeat Last.
+    bl_options = {'INTERNAL'}
 
     targets: CollectionProperty(type=PREFERENCES_PG_keyitems_target, options={'SKIP_SAVE'})
+    # The list of the shortcuts is folded until it is asked for: the dialog must fit in a small window.
+    show_shortcuts: BoolProperty(
+        name="Show the Shortcuts",
+        description="List the shortcuts that get the new key, to untick the ones that keep theirs",
+        default=False,
+        options={'SKIP_SAVE'},
+    )
+    page: IntProperty(
+        name="Page",
+        description="Page of the list of the shortcuts",
+        min=1,
+        default=1,
+        get=_set_key_page_get,
+        set=_set_key_page_set,
+        options={'SKIP_SAVE'},
+    )
 
     @classmethod
     def poll(cls, context):
@@ -575,6 +594,8 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
         self.targets.clear()
         for _ in items:
             self.targets.add()
+        rna_keymap_ui.keymap_set_key_page_set(1)
+        # The scratch shortcut of the key field, made once and then reused, with no key.
         rna_keymap_ui.keymap_capture_item()
         return context.window_manager.invoke_props_dialog(
             self,
@@ -586,51 +607,58 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
 
     def draw(self, context):
         import rna_keymap_ui
-        rna_keymap_ui.draw_set_key_dialog(self.layout, self.targets)
-
-    def cancel(self, context):
-        _keymap_capture_free_later()
+        rna_keymap_ui.draw_set_key_dialog(self.layout, self)
 
     def execute(self, context):
         import rna_keymap_ui
-        session = rna_keymap_ui.keymap_set_key_targets()
+        session = rna_keymap_ui.keymap_set_key_targets(keep_missing=True)
         capture = rna_keymap_ui.keymap_capture_item(create=False)
-        try:
-            if session is None or capture is None or len(session[1]) != len(self.targets):
-                self.report({'ERROR'}, "No shortcut to change")
-                return {'CANCELLED'}
-            if capture.type == 'NONE':
-                self.report({'ERROR'}, "No key was pressed, nothing was changed")
-                return {'CANCELLED'}
+        if session is None:
+            self.report({'ERROR'}, "The shortcuts changed in the meantime, nothing was changed")
+            return {'CANCELLED'}
+        if capture is None or len(session[1]) != len(self.targets):
+            self.report({'ERROR'}, "No shortcut to change")
+            return {'CANCELLED'}
+        if capture.type == 'NONE':
+            self.report({'ERROR'}, "No key was pressed, nothing was changed")
+            return {'CANCELLED'}
 
-            captured = rna_keymap_ui.keymap_capture_event(capture)
-            chosen = [
-                (km, kmi, rna_keymap_ui.keymap_event_for(kmi, captured))
-                for tick, (km, kmi) in zip(self.targets, session[1]) if tick.use
-            ]
-            if not chosen:
+        captured = rna_keymap_ui.keymap_capture_event(capture)
+        # The shortcuts that were removed since the dialog was opened are left out, the others get the key.
+        gone = sum(1 for tick, item in zip(self.targets, session[1]) if tick.use and item is None)
+        chosen = [
+            (item[0], item[1], rna_keymap_ui.keymap_event_for(item[1], captured))
+            for tick, item in zip(self.targets, session[1]) if tick.use and item is not None
+        ]
+        if not chosen:
+            if gone:
+                self.report({'ERROR'}, "The shortcuts changed in the meantime, nothing was changed")
+            else:
                 self.report({'INFO'}, "No shortcut was ticked, nothing was changed")
-                return {'CANCELLED'}
+            return {'CANCELLED'}
 
-            # The same rules as the preview of the dialog, found before the keys change.
-            conflicts = len({(km.name, kmi.id) for _n, km, kmi, _c, _w in rna_keymap_ui.keymap_event_clashes(chosen)})
-            # All the edits are made here, so the undo of the Keymap editor takes them back in one step.
-            changed = sum(1 for _km, kmi, event in chosen if rna_keymap_ui.keymap_event_apply(kmi, event))
-        finally:
-            _keymap_capture_free_later()
+        # The same rules as the preview of the dialog, found before the keys change.
+        others = len({(km.name, kmi.id) for _n, km, kmi, _c, _w in rna_keymap_ui.keymap_event_clashes(chosen)})
+        # All the edits are made here, so the undo of the Keymap editor takes them back in one step.
+        changed = sum(1 for _km, kmi, event in chosen if rna_keymap_ui.keymap_event_apply(kmi, event))
 
         context.preferences.is_dirty = True
         if not changed:
             self.report({'INFO'}, "The shortcuts already have this key, nothing was changed")
-        elif conflicts:
-            self.report(
-                {'WARNING'},
-                rpt_("Updated {:d} shortcuts, {:d} conflicts with other shortcuts").format(changed, conflicts),
+            return {'FINISHED'}
+        # One sentence for what was changed, one for each thing to know about it.
+        text = rpt_("Changed {:d} shortcuts").format(changed) if changed > 1 else rpt_("Changed 1 shortcut")
+        if others:
+            text += ". " + (
+                rpt_("The new key is also used by {:d} other shortcuts").format(others) if others > 1 else
+                rpt_("The new key is also used by 1 other shortcut")
             )
-        elif changed == 1:
-            self.report({'INFO'}, "Updated 1 shortcut")
-        else:
-            self.report({'INFO'}, rpt_("Updated {:d} shortcuts").format(changed))
+        if gone:
+            text += ". " + (
+                rpt_("{:d} shortcuts were removed in the meantime").format(gone) if gone > 1 else
+                rpt_("1 shortcut was removed in the meantime")
+            )
+        self.report({'WARNING'} if (others or gone) else {'INFO'}, text)
         return {'FINISHED'}
 
 
@@ -651,7 +679,9 @@ class PREFERENCES_OT_quick_shortcut_change(Operator):
         count = len(quick_shortcuts.resolve(context.window_manager.keyconfigs.user, [action])[action.id])
         if not count:
             return tip_("The key map has no shortcut for this action")
-        return tip_("Change the key of \"{:s}\" in all {:d} editors and modes that use it").format(
+        if count == 1:
+            return tip_("Change the key of \"{:s}\" everywhere it is used (1 shortcut)").format(tip_(action.label))
+        return tip_("Change the key of \"{:s}\" everywhere it is used ({:d} shortcuts)").format(
             tip_(action.label), count,
         )
 

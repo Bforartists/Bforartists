@@ -182430,8 +182430,8 @@ msgid "No shortcut to change"
 msgstr "Aucun raccourci à modifier"
 
 # BFA - machine translated, please review
-msgid "Click the field, then press the key with its modifiers"
-msgstr "Cliquez sur le champ, puis appuyez sur la touche avec ses modificateurs"
+msgid "Click the field, then press the new key or key combination (for example Ctrl K)"
+msgstr "Cliquez sur le champ, puis appuyez sur la nouvelle touche ou combinaison de touches (par exemple Ctrl K)"
 
 # BFA - machine translated, please review
 msgid "{:s}: {:d} of {:d} shortcuts will change"
@@ -182470,32 +182470,28 @@ msgid "The shortcuts already have this key, nothing was changed"
 msgstr "Les raccourcis ont déjà cette touche, rien n'a été modifié"
 
 # BFA - machine translated, please review
-msgid "Updated {:d} shortcuts, {:d} conflicts with other shortcuts"
-msgstr "{:d} raccourcis mis à jour, {:d} conflits avec d'autres raccourcis"
+msgid "Changed 1 shortcut"
+msgstr "1 raccourci modifié"
 
 # BFA - machine translated, please review
-msgid "Updated 1 shortcut"
-msgstr "1 raccourci mis à jour"
-
-# BFA - machine translated, please review
-msgid "Updated {:d} shortcuts"
-msgstr "{:d} raccourcis mis à jour"
+msgid "Changed {:d} shortcuts"
+msgstr "{:d} raccourcis modifiés"
 
 # BFA - machine translated, please review
 msgid "The key map has no shortcut for this action"
 msgstr "La disposition des touches n'a aucun raccourci pour cette action"
 
 # BFA - machine translated, please review
-msgid "Give one key to the ticked shortcuts of the list, and show the clashes that the key would cause"
-msgstr "Donner une touche aux raccourcis cochés de la liste et afficher les conflits qu'elle causerait"
+msgid "Give one key to the ticked shortcuts of the list, and show the other shortcuts that already use it"
+msgstr "Donner une touche aux raccourcis cochés de la liste et afficher les autres raccourcis qui l'utilisent déjà"
 
 # BFA - machine translated, please review
 msgid "Change the key of this action in every editor and mode that uses it"
 msgstr "Modifier la touche de cette action dans tous les éditeurs et modes qui l'utilisent"
 
 # BFA - machine translated, please review
-msgid "Change the key of \"{:s}\" in all {:d} editors and modes that use it"
-msgstr "Modifier la touche de \"{:s}\" dans les {:d} éditeurs et modes qui l'utilisent"
+msgid "Change the key of \"{:s}\" everywhere it is used ({:d} shortcuts)"
+msgstr "Modifier la touche de \"{:s}\" partout où elle est utilisée ({:d} raccourcis)"
 
 # BFA - machine translated, please review
 msgid "List only the shortcuts of this action, to see which ones have another key"
@@ -182576,3 +182572,59 @@ msgstr "Cadrer tout"
 # BFA - machine translated, please review
 msgid "Mixed"
 msgstr "Mixte"
+
+# BFA - machine translated, please review
+msgid "Also used by 1 other shortcut"
+msgstr "Aussi utilisée par 1 autre raccourci"
+
+# BFA - machine translated, please review
+msgid "Show the {:d} shortcuts"
+msgstr "Afficher les {:d} raccourcis"
+
+# BFA - machine translated, please review
+msgid "Shortcuts {:d} to {:d} of {:d}"
+msgstr "Raccourcis {:d} à {:d} sur {:d}"
+
+# BFA - machine translated, please review
+msgid "Page {:d} of {:d}"
+msgstr "Page {:d} sur {:d}"
+
+# BFA - machine translated, please review
+msgid "{:s} (off)"
+msgstr "{:s} (désactivé)"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed in the meantime, nothing was changed"
+msgstr "Les raccourcis ont changé entre-temps, rien n'a été modifié"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" everywhere it is used (1 shortcut)"
+msgstr "Modifier la touche de \"{:s}\" partout où elle est utilisée (1 raccourci)"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by {:d} other shortcuts"
+msgstr "La nouvelle touche est aussi utilisée par {:d} autres raccourcis"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by 1 other shortcut"
+msgstr "La nouvelle touche est aussi utilisée par 1 autre raccourci"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts were removed in the meantime"
+msgstr "{:d} raccourcis ont été supprimés entre-temps"
+
+# BFA - machine translated, please review
+msgid "1 shortcut was removed in the meantime"
+msgstr "1 raccourci a été supprimé entre-temps"
+
+# BFA - machine translated, please review
+msgid "List the shortcuts that get the new key, to untick the ones that keep theirs"
+msgstr "Lister les raccourcis qui reçoivent la nouvelle touche, pour décocher ceux qui gardent la leur"
+
+# BFA - machine translated, please review
+msgid "Page of the list of the shortcuts"
+msgstr "Page de la liste des raccourcis"
+
+# BFA - machine translated, please review
+msgid "Show the Shortcuts"
+msgstr "Afficher les raccourcis"

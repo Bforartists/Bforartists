@@ -184751,12 +184751,12 @@ msgid "No shortcut to change"
 msgstr "変更するショートカットがありません"
 
 # BFA - machine translated, please review
-msgid "Click the field, then press the key with its modifiers"
-msgstr "フィールドをクリックし、修飾キーと一緒にキーを押してください"
+msgid "Click the field, then press the new key or key combination (for example Ctrl K)"
+msgstr "フィールドをクリックし、新しいキーまたはキーの組み合わせを押してください(例: Ctrl K)"
 
 # BFA - machine translated, please review
 msgid "{:s}: {:d} of {:d} shortcuts will change"
-msgstr "{:s}: {:d} 件中 {:d} 件のショートカットが変更されます"
+msgstr "{0:s}: {2:d} 件中 {1:d} 件のショートカットが変更されます"
 
 # BFA - machine translated, please review
 msgid "No other shortcut uses this key"
@@ -184791,32 +184791,28 @@ msgid "The shortcuts already have this key, nothing was changed"
 msgstr "ショートカットはすでにこのキーです。何も変更されませんでした"
 
 # BFA - machine translated, please review
-msgid "Updated {:d} shortcuts, {:d} conflicts with other shortcuts"
-msgstr "{:d} 件のショートカットを更新しました。他のショートカットと {:d} 件の競合があります"
+msgid "Changed 1 shortcut"
+msgstr "1 件のショートカットを変更しました"
 
 # BFA - machine translated, please review
-msgid "Updated 1 shortcut"
-msgstr "1 件のショートカットを更新しました"
-
-# BFA - machine translated, please review
-msgid "Updated {:d} shortcuts"
-msgstr "{:d} 件のショートカットを更新しました"
+msgid "Changed {:d} shortcuts"
+msgstr "{:d} 件のショートカットを変更しました"
 
 # BFA - machine translated, please review
 msgid "The key map has no shortcut for this action"
 msgstr "このキーマップにはこのアクションのショートカットがありません"
 
 # BFA - machine translated, please review
-msgid "Give one key to the ticked shortcuts of the list, and show the clashes that the key would cause"
-msgstr "リストのチェックしたショートカットに1つのキーを割り当て、そのキーで起こる競合を表示します"
+msgid "Give one key to the ticked shortcuts of the list, and show the other shortcuts that already use it"
+msgstr "リストのチェックしたショートカットに1つのキーを割り当て、そのキーをすでに使っている他のショートカットを表示します"
 
 # BFA - machine translated, please review
 msgid "Change the key of this action in every editor and mode that uses it"
 msgstr "このアクションのキーを、使用しているすべてのエディターとモードで変更します"
 
 # BFA - machine translated, please review
-msgid "Change the key of \"{:s}\" in all {:d} editors and modes that use it"
-msgstr "\"{:s}\" のキーを、使用している {:d} 個すべてのエディターとモードで変更します"
+msgid "Change the key of \"{:s}\" everywhere it is used ({:d} shortcuts)"
+msgstr "\"{:s}\" のキーを、使用されているすべての場所で変更します({:d} 件のショートカット)"
 
 # BFA - machine translated, please review
 msgid "List only the shortcuts of this action, to see which ones have another key"
@@ -184897,3 +184893,59 @@ msgstr "すべてをフレームに収める"
 # BFA - machine translated, please review
 msgid "Mixed"
 msgstr "混在"
+
+# BFA - machine translated, please review
+msgid "Also used by 1 other shortcut"
+msgstr "他の 1 件のショートカットでも使われています"
+
+# BFA - machine translated, please review
+msgid "Show the {:d} shortcuts"
+msgstr "{:d} 件のショートカットを表示"
+
+# BFA - machine translated, please review
+msgid "Shortcuts {:d} to {:d} of {:d}"
+msgstr "{2:d} 件中 {0:d}〜{1:d} 件のショートカット"
+
+# BFA - machine translated, please review
+msgid "Page {:d} of {:d}"
+msgstr "{1:d} ページ中 {0:d} ページ目"
+
+# BFA - machine translated, please review
+msgid "{:s} (off)"
+msgstr "{:s}(オフ)"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed in the meantime, nothing was changed"
+msgstr "ショートカットが変更されたため、何も変更されませんでした"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" everywhere it is used (1 shortcut)"
+msgstr "\"{:s}\" のキーを、使用されているすべての場所で変更します(1 件のショートカット)"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by {:d} other shortcuts"
+msgstr "新しいキーは他の {:d} 件のショートカットでも使われています"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by 1 other shortcut"
+msgstr "新しいキーは他の 1 件のショートカットでも使われています"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts were removed in the meantime"
+msgstr "{:d} 件のショートカットが途中で削除されました"
+
+# BFA - machine translated, please review
+msgid "1 shortcut was removed in the meantime"
+msgstr "1 件のショートカットが途中で削除されました"
+
+# BFA - machine translated, please review
+msgid "List the shortcuts that get the new key, to untick the ones that keep theirs"
+msgstr "新しいキーが割り当てられるショートカットを一覧表示し、キーを維持するものはチェックを外せます"
+
+# BFA - machine translated, please review
+msgid "Page of the list of the shortcuts"
+msgstr "ショートカット一覧のページ"
+
+# BFA - machine translated, please review
+msgid "Show the Shortcuts"
+msgstr "ショートカットを表示"

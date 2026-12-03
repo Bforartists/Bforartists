@@ -183278,12 +183278,12 @@ msgid "No shortcut to change"
 msgstr "没有要更改的快捷键"
 
 # BFA - machine translated, please review
-msgid "Click the field, then press the key with its modifiers"
-msgstr "点击该字段,然后连同修饰键一起按下按键"
+msgid "Click the field, then press the new key or key combination (for example Ctrl K)"
+msgstr "点击该字段,然后按下新的按键或组合键(例如 Ctrl K)"
 
 # BFA - machine translated, please review
 msgid "{:s}: {:d} of {:d} shortcuts will change"
-msgstr "{:s}:{:d} 个快捷键中的 {:d} 个将被更改"
+msgstr "{0:s}:{2:d} 个快捷键中的 {1:d} 个将被更改"
 
 # BFA - machine translated, please review
 msgid "No other shortcut uses this key"
@@ -183318,32 +183318,28 @@ msgid "The shortcuts already have this key, nothing was changed"
 msgstr "这些快捷键已是此按键,未做任何更改"
 
 # BFA - machine translated, please review
-msgid "Updated {:d} shortcuts, {:d} conflicts with other shortcuts"
-msgstr "已更新 {:d} 个快捷键,与其他快捷键有 {:d} 个冲突"
+msgid "Changed 1 shortcut"
+msgstr "已更改 1 个快捷键"
 
 # BFA - machine translated, please review
-msgid "Updated 1 shortcut"
-msgstr "已更新 1 个快捷键"
-
-# BFA - machine translated, please review
-msgid "Updated {:d} shortcuts"
-msgstr "已更新 {:d} 个快捷键"
+msgid "Changed {:d} shortcuts"
+msgstr "已更改 {:d} 个快捷键"
 
 # BFA - machine translated, please review
 msgid "The key map has no shortcut for this action"
 msgstr "此键位映射中没有该操作的快捷键"
 
 # BFA - machine translated, please review
-msgid "Give one key to the ticked shortcuts of the list, and show the clashes that the key would cause"
-msgstr "为列表中勾选的快捷键指定同一个按键,并显示该按键会造成的冲突"
+msgid "Give one key to the ticked shortcuts of the list, and show the other shortcuts that already use it"
+msgstr "为列表中勾选的快捷键指定同一个按键,并显示已在使用该按键的其他快捷键"
 
 # BFA - machine translated, please review
 msgid "Change the key of this action in every editor and mode that uses it"
 msgstr "在所有使用该操作的编辑器和模式中更改它的按键"
 
 # BFA - machine translated, please review
-msgid "Change the key of \"{:s}\" in all {:d} editors and modes that use it"
-msgstr "在使用 \"{:s}\" 的全部 {:d} 个编辑器和模式中更改它的按键"
+msgid "Change the key of \"{:s}\" everywhere it is used ({:d} shortcuts)"
+msgstr "在所有使用 \"{:s}\" 的位置更改它的按键({:d} 个快捷键)"
 
 # BFA - machine translated, please review
 msgid "List only the shortcuts of this action, to see which ones have another key"
@@ -183420,3 +183416,59 @@ msgstr "显示隐藏项"
 # BFA - machine translated, please review
 msgid "Frame All"
 msgstr "框显全部"
+
+# BFA - machine translated, please review
+msgid "Also used by 1 other shortcut"
+msgstr "另有 1 个快捷键也在使用"
+
+# BFA - machine translated, please review
+msgid "Show the {:d} shortcuts"
+msgstr "显示这 {:d} 个快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts {:d} to {:d} of {:d}"
+msgstr "第 {0:d} 至 {1:d} 个快捷键,共 {2:d} 个"
+
+# BFA - machine translated, please review
+msgid "Page {:d} of {:d}"
+msgstr "第 {0:d} 页,共 {1:d} 页"
+
+# BFA - machine translated, please review
+msgid "{:s} (off)"
+msgstr "{:s}(已关闭)"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed in the meantime, nothing was changed"
+msgstr "快捷键在此期间发生了变化,未更改任何内容"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" everywhere it is used (1 shortcut)"
+msgstr "在所有使用 \"{:s}\" 的位置更改它的按键(1 个快捷键)"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by {:d} other shortcuts"
+msgstr "新按键也被另外 {:d} 个快捷键使用"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by 1 other shortcut"
+msgstr "新按键也被另外 1 个快捷键使用"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts were removed in the meantime"
+msgstr "在此期间有 {:d} 个快捷键被移除"
+
+# BFA - machine translated, please review
+msgid "1 shortcut was removed in the meantime"
+msgstr "在此期间有 1 个快捷键被移除"
+
+# BFA - machine translated, please review
+msgid "List the shortcuts that get the new key, to untick the ones that keep theirs"
+msgstr "列出将使用新按键的快捷键,可取消勾选要保留原按键的快捷键"
+
+# BFA - machine translated, please review
+msgid "Page of the list of the shortcuts"
+msgstr "快捷键列表的页面"
+
+# BFA - machine translated, please review
+msgid "Show the Shortcuts"
+msgstr "显示快捷键"

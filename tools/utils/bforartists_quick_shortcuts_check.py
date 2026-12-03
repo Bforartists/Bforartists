@@ -5,9 +5,17 @@
 """
 Check the table of the Quick Shortcuts panel (``scripts/modules/bl_keymap_utils/quick_shortcuts.py``, #7154).
 
-Run it after a weekly Blender merge: it lists the entries of the table that match no shortcut of the
-Bforartists key map any more (an operator that Blender renamed or removed, a setting that changed), so the
-panel does not quietly lose an editor. Exit code 1 when there are stale entries, else 0.
+Run it after a weekly Blender merge, so the panel does not quietly lose an editor. It reports:
+
+- STALE: entries of the table that match no shortcut of the Bforartists key map any more (a key map that was
+  renamed, a setting that changed).
+- UNREGISTERED: operators named in the table that do not exist (Blender renamed or removed them).
+- COUNT: actions with another number of shortcuts than the number stored in the table (``count=`` of the
+  action, the one of the Bforartists key map). It tells a partial loss, for example one editor of twenty
+  that lost its shortcut, which the two checks above do not see. The message reads "expected N, found M": when
+  the change is wanted (a shortcut was added or removed on purpose) set ``count=`` of the action to M.
+
+Exit code 1 when there is anything to report, else 0 (2 when the key map could not be loaded).
 
 Usage::
 
@@ -21,12 +29,21 @@ Why it loads the key map itself: in background mode the key configuration of Bfo
 user key config has about a dozen shortcuts and every entry would be reported as stale. So the script
 loads the presets ``Blender.py`` (the default key config that the Bforartists one is merged into) and
 ``Bforartists.py`` from this repository, and checks the user key config that results, the one the Keymap
-editor shows. The table is read from this repository too, so it is the source that is checked and not the
-scripts that were installed by the last build.
+editor shows. The table (and ``rna_keymap_ui``, which it uses to read the default key of every shortcut) is
+read from this repository too, so it is the source that is checked and not the scripts that were installed by
+the last build.
+
+What is reliable in background mode: the key map and the properties of the shortcuts, so STALE and COUNT are.
+UNREGISTERED looks at the operators of the program that runs the script, plus the Python operators that the
+scripts of the repository define (a build older than the source does not have them yet, for example
+``preferences.keymap_undo``). A Lite build can lack C operators of what it leaves out: an UNREGISTERED entry
+for an operator that is in the C++ source of the repository means "run it with a full build", else it is
+a real removal or rename.
 """
 
 import importlib.util
 import os
+import re
 import sys
 
 import bpy
@@ -40,12 +57,33 @@ def _args():
     return "--list" in argv, presets
 
 
-def _table_load(repo):
-    path = os.path.join(repo, "scripts", "modules", "bl_keymap_utils", "quick_shortcuts.py")
-    spec = importlib.util.spec_from_file_location("bfa_quick_shortcuts_table", path)
+def _module_load(repo, name, *path):
+    path = os.path.join(repo, "scripts", "modules", *path)
+    spec = importlib.util.spec_from_file_location(name, path)
     module = importlib.util.module_from_spec(spec)
+    sys.modules[name] = module
     spec.loader.exec_module(module)
     return module
+
+
+def _table_load(repo):
+    # The table asks `rna_keymap_ui` for the default key of the shortcuts: the one of this repository.
+    import bl_keymap_utils
+    _module_load(repo, "rna_keymap_ui", "rna_keymap_ui.py")
+    module = _module_load(repo, "bl_keymap_utils.quick_shortcuts", "bl_keymap_utils", "quick_shortcuts.py")
+    bl_keymap_utils.quick_shortcuts = module
+    return module
+
+
+def _python_operators(repo):
+    """The operators that the Python scripts of the repository define: the build that runs this may be older."""
+    names = set()
+    folder = os.path.join(repo, "scripts", "startup", "bl_operators")
+    for filename in os.listdir(folder):
+        if filename.endswith(".py"):
+            with open(os.path.join(folder, filename), encoding="utf-8") as fh:
+                names.update(re.findall(r"^\s+bl_idname\s*=\s*\"([a-z0-9_]+\.[a-z0-9_]+)\"", fh.read(), re.MULTILINE))
+    return names
 
 
 def main():
@@ -74,6 +112,7 @@ def main():
             summary = quick_shortcuts.summarize(resolved[action.id])
             print("{:16s} {:3d} shortcuts, key: {!s}".format(action.id, summary.count, summary.text))
 
+    problems = 0
     stale = quick_shortcuts.stale_entries(kc)
     for action, entry in stale:
         where = "in " + ", ".join(entry.keymaps) if entry.keymaps else "in any key map"
@@ -81,8 +120,30 @@ def main():
         print("STALE: action {!r}: {:s} {:s}{:s}".format(
             action.id, entry.idname, where, " ({:s})".format(settings) if settings else "",
         ))
-    print("{:d} actions, {:d} stale entries".format(len(quick_shortcuts.actions()), len(stale)))
-    return 1 if stale else 0
+    problems += len(stale)
+
+    unregistered = quick_shortcuts.unregistered_operators(_python_operators(repo))
+    for action, entry in unregistered:
+        print("UNREGISTERED: action {!r}: the operator {:s} does not exist".format(action.id, entry.idname))
+    problems += len(unregistered)
+
+    if wm.keyconfigs.active.name == "Bforartists":
+        mismatches = quick_shortcuts.count_mismatches(kc)
+        for action, expected, found in mismatches:
+            print(
+                "COUNT: action {!r}: expected {:d}, found {:d} shortcuts. If this is wanted, set count={:d} "
+                "of the action in quick_shortcuts.py".format(action.id, expected, found, found),
+            )
+        problems += len(mismatches)
+    else:
+        print("The active key config is {!r}, not Bforartists: the shortcuts are not counted".format(
+            wm.keyconfigs.active.name,
+        ))
+
+    print("{:d} actions, {:d} problems ({:d} stale, {:d} unregistered)".format(
+        len(quick_shortcuts.actions()), problems, len(stale), len(unregistered),
+    ))
+    return 1 if problems else 0
 
 
 if __name__ == "__main__":
