@@ -1451,6 +1451,32 @@ class VIEW3D_PT_curves_sculpt_symmetry_for_topbar(Panel):
     draw = VIEW3D_PT_curves_sculpt_symmetry.draw
 
 
+# BFA - Options panel of Sculpt Curves mode, #5419. The surface collision settings used to be reachable only in the
+# tool header, so they were lost when the Tool Settings region was hidden.
+class VIEW3D_PT_curves_sculpt_options(Panel, View3DPaintPanel):
+    bl_context = ".curves_sculpt"  # dot on purpose (access from topbar)
+    bl_label = "Options"
+    bl_options = {"DEFAULT_CLOSED"}
+
+    @classmethod
+    def poll(cls, context):
+        ob = context.object
+        return ob and ob.type == "CURVES"
+
+    def draw(self, context):
+        layout = self.layout
+        layout.use_property_split = False
+        layout.use_property_decorate = False
+
+        curves = context.object.data
+
+        layout.prop(curves, "use_sculpt_collision")
+        sub = layout.column()
+        sub.active = curves.use_sculpt_collision
+        sub.use_property_split = True
+        sub.prop(curves, "surface_collision_distance")
+
+
 # ********** default tools for weight-paint ****************
 
 
@@ -1878,6 +1904,23 @@ class VIEW3D_PT_tools_particlemode_options_display(View3DPanel, Panel):
 
 # Grease Pencil drawing brushes
 
+# BFA - shared by the sidebar Options panels of the Grease Pencil modes and the Multi Frame popover of the tool
+# header. These settings used to be reachable only in the Tool Settings region, which can be hidden, #5419.
+def draw_grease_pencil_multi_frame(layout, tool_settings, *, show_falloff=True):
+    layout.use_property_split = False
+    layout.use_property_decorate = False
+
+    layout.prop(tool_settings, "use_grease_pencil_multi_frame_editing")
+    if not show_falloff or not tool_settings.use_grease_pencil_multi_frame_editing:
+        return
+
+    settings = tool_settings.gpencil_sculpt
+    col = layout.column(align=True)
+    col.prop(settings, "use_multiframe_falloff")
+    if settings.use_multiframe_falloff:
+        layout.template_curve_mapping(settings, "multiframe_falloff_curve", brush=True)
+
+
 class GreasePencilSculptPanel:
     bl_context = ".grease_pencil_sculpt"
     bl_category = "Tool"
@@ -1952,6 +1995,59 @@ class VIEW3D_PT_tools_grease_pencil_brush_sculpt_falloff(GreasePencilBrushFallof
         return (settings and settings.brush and settings.brush.curve_distance_falloff)
 
 
+# BFA - Options panel of Grease Pencil Edit mode, #5419. The multi-frame and scale thickness settings used to be
+# reachable only in the tool header, so they were lost when the Tool Settings region was hidden.
+# The tool header shows this same panel as its "Options" popover.
+class VIEW3D_PT_tools_grease_pencil_edit_options(Panel, View3DPanel):
+    bl_category = "Tool"
+    bl_context = ".grease_pencil_edit"  # dot on purpose (access from topbar)
+    bl_label = "Options"
+    bl_options = {"DEFAULT_CLOSED"}
+
+    def draw(self, context):
+        layout = self.layout
+        layout.use_property_split = False
+        layout.use_property_decorate = False
+        tool_settings = context.tool_settings
+
+        # The tool header has the multi-frame toggle and its popover next to this popover.
+        if not self.is_popover:
+            draw_grease_pencil_multi_frame(layout, tool_settings)
+        layout.prop(tool_settings.gpencil_sculpt, "use_scale_thickness", text="Scale Thickness")
+
+
+# BFA - Options panel of Grease Pencil Draw mode, #5419. These toggles used to be reachable only in the tool header.
+class VIEW3D_PT_tools_grease_pencil_paint_options(Panel, View3DPanel):
+    bl_category = "Tool"
+    bl_context = ".grease_pencil_paint"  # dot on purpose (access from topbar)
+    bl_label = "Options"
+    bl_options = {"DEFAULT_CLOSED"}
+
+    def draw(self, context):
+        layout = self.layout
+        layout.use_property_split = False
+        layout.use_property_decorate = False
+        tool_settings = context.tool_settings
+
+        col = layout.column(align=True)
+        col.prop(tool_settings, "use_gpencil_draw_additive")
+        col.prop(tool_settings, "use_gpencil_automerge_strokes")
+        col.prop(tool_settings, "use_gpencil_weight_data_add")
+        col.prop(tool_settings, "use_gpencil_draw_onback")
+        layout.separator()
+        # The tool header shows only the toggle in Draw mode, the falloff applies to the other modes
+        draw_grease_pencil_multi_frame(layout, tool_settings, show_falloff=False)
+
+
+# BFA - Options panel of Grease Pencil Sculpt mode, #5419, so multi-frame editing stays reachable in the sidebar
+class VIEW3D_PT_tools_grease_pencil_sculpt_options(Panel, View3DPanel, GreasePencilSculptPanel):
+    bl_label = "Options"
+    bl_options = {"DEFAULT_CLOSED"}
+
+    def draw(self, context):
+        draw_grease_pencil_multi_frame(self.layout, context.tool_settings)
+
+
 # Grease Pencil weight painting tools
 class GreasePencilWeightPanel:
     bl_context = ".greasepencil_weight"
@@ -2016,6 +2112,12 @@ class VIEW3D_PT_tools_grease_pencil_weight_options(Panel, View3DPanel, GreasePen
         col = layout.column()
         col.prop(tool_settings, "use_auto_normalize", text="Auto Normalize")
 
+        # BFA - multi-frame editing was reachable only in the tool header, #5419
+        # The tool header has the multi-frame toggle and its popover next to this popover.
+        if not self.is_popover:
+            layout.separator()
+            draw_grease_pencil_multi_frame(layout, tool_settings)
+
 
 # Grease Pencil vertex painting tools
 class GreasePencilVertexPanel:
@@ -2048,6 +2150,15 @@ class VIEW3D_PT_tools_grease_pencil_vertex_paint_settings(Panel, View3DPanel, Gr
                 brush_basic_grease_pencil_vertex_settings,
             )
             brush_basic_grease_pencil_vertex_settings(layout, context, brush)
+
+
+# BFA - Options panel of Grease Pencil Vertex Paint mode, #5419, so multi-frame editing stays reachable in the sidebar
+class VIEW3D_PT_tools_grease_pencil_vertex_options(Panel, View3DPanel, GreasePencilVertexPanel):
+    bl_label = "Options"
+    bl_options = {"DEFAULT_CLOSED"}
+
+    def draw(self, context):
+        draw_grease_pencil_multi_frame(self.layout, context.tool_settings)
 
 
 class VIEW3D_PT_tools_grease_pencil_brush_vertex_color(View3DPanel, Panel):
@@ -2838,6 +2949,7 @@ classes = (
 
     VIEW3D_PT_curves_sculpt_symmetry,
     VIEW3D_PT_curves_sculpt_symmetry_for_topbar,
+    VIEW3D_PT_curves_sculpt_options,  # BFA - #5419
 
     VIEW3D_PT_tools_weightpaint_symmetry,
     VIEW3D_PT_tools_weightpaint_symmetry_for_topbar,
@@ -2870,6 +2982,8 @@ classes = (
     VIEW3D_PT_tools_grease_pencil_sculpt_brush_popover,
     VIEW3D_PT_tools_grease_pencil_brush_sculpt_falloff,
     VIEW3D_PT_tools_grease_pencil_sculpt_appearance,
+    VIEW3D_PT_tools_grease_pencil_sculpt_options,  # BFA - #5419
+    VIEW3D_PT_tools_grease_pencil_edit_options,  # BFA - #5419
 
     VIEW3D_PT_tools_grease_pencil_weight_paint_select,
     VIEW3D_PT_tools_grease_pencil_weight_paint_settings,
@@ -2883,6 +2997,7 @@ classes = (
     VIEW3D_PT_tools_grease_pencil_brush_vertex_color,
     VIEW3D_PT_tools_grease_pencil_brush_vertex_palette,
     VIEW3D_PT_tools_grease_pencil_brush_vertex_falloff,
+    VIEW3D_PT_tools_grease_pencil_vertex_options,  # BFA - #5419
 
     VIEW3D_PT_tools_grease_pencil_v3_brush_select,
     VIEW3D_PT_tools_grease_pencil_v3_brush_settings,
@@ -2896,6 +3011,7 @@ classes = (
     VIEW3D_PT_tools_grease_pencil_v3_brush_mix_palette,
     VIEW3D_PT_tools_grease_pencil_v3_brush_gap_closure,
     VIEW3D_PT_tools_grease_pencil_paint_appearance,
+    VIEW3D_PT_tools_grease_pencil_paint_options,  # BFA - #5419
 )
 
 if __name__ == "__main__":  # only for live edit.
