@@ -183111,48 +183111,82 @@ msgid "Conflicts"
 msgstr "Конфликты"
 
 # BFA - machine translated, please review
-msgid "No conflict matches the search"
-msgstr "Нет конфликтов, подходящих под поиск"
-
-# BFA - machine translated, please review
-msgid "Disable Other"
-msgstr "Отключить другое"
-
-# BFA - machine translated, please review
-msgid "No shortcuts share a key"
-msgstr "Нет сочетаний с общей клавишей"
-
-# BFA - machine translated, please review
 msgid "Show All Conflicts"
 msgstr "Показать все конфликты"
-
-# BFA - machine translated, please review
-msgid "Same key as \"{:s}\""
-msgstr "Та же клавиша, что у «{:s}»"
-
-# BFA - machine translated, please review
-msgid "Same key as \"{:s}\" and {:d} more"
-msgstr "Та же клавиша, что у «{:s}» и ещё {:d}"
 
 # BFA - machine translated, please review
 msgid "Conflicts: {:d}"
 msgstr "Конфликты: {:d}"
 
 # BFA - machine translated, please review
-msgid "Show this shortcut and the ones that use the same key"
-msgstr "Показать это сочетание и те, что используют ту же клавишу"
+msgid "Same key as \"{:s}\", which is listed first and runs instead"
+msgstr "Та же клавиша, что у «{:s}», который стоит в списке раньше и срабатывает вместо этого"
 
 # BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which are listed first and run instead"
+msgstr "Та же клавиша, что у «{:s}» и ещё {:d}, которые стоят в списке раньше и срабатывают вместо этого"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which only runs when this one can't"
+msgstr "Та же клавиша, что у «{:s}», который срабатывает, только когда это сочетание не может"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which only run when this one can't"
+msgstr "Та же клавиша, что у «{:s}» и ещё {:d}, которые срабатывают, только когда это сочетание не может"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which runs instead"
+msgstr "Та же клавиша, что у «{:s}», который срабатывает вместо этого"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which run instead"
+msgstr "Та же клавиша, что у «{:s}» и ещё {:d}, которые срабатывают вместо этого"
+
+# BFA - machine translated, please review
+msgid "Disable \"{:s}\""
+msgstr "Отключить «{:s}»"
+
+# BFA - machine translated, please review
+msgid "Disable {:d} Shortcuts"
+msgstr "Отключить сочетания: {:d}"
+
+# BFA - machine translated, please review
+msgid "None of your changed or add-on shortcuts share a key"
+msgstr "Ни одно из ваших изменённых сочетаний или сочетаний дополнений не использует общую клавишу"
+
+# BFA - machine translated, please review
+msgid "No conflicting shortcut matches the filters"
+msgstr "Нет конфликтующих сочетаний, подходящих под фильтры"
+
+# BFA - machine translated, please review
+msgid "Shortcut not found"
+msgstr "Сочетание не найдено"
+
+# BFA - machine translated, please review
+msgid "No shortcut to disable"
+msgstr "Нет сочетаний для отключения"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Show Shortcut Conflict"
 msgstr "Показать конфликт сочетания"
 
 # BFA - machine translated, please review
-msgid "Disable the other shortcuts of this key map that use the same key, so this one runs"
-msgstr "Отключить остальные сочетания этой раскладки с той же клавишей, чтобы это сработало"
-
-# BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Disable Conflicting Shortcuts"
 msgstr "Отключить конфликтующие сочетания"
+
+# BFA - machine translated, please review
+msgid "Same key as another shortcut of this key map. Click to list them"
+msgstr "Та же клавиша, что у другого сочетания этой раскладки. Нажмите, чтобы показать их"
+
+# BFA - machine translated, please review
+msgid "May clash with a shortcut of another key map that is active at the same time. Click to list them"
+msgstr "Может конфликтовать с сочетанием другой раскладки, активной одновременно. Нажмите, чтобы показать их"
+
+# BFA - machine translated, please review
+msgid "Turn off the shortcuts that are listed before this one in its key map and use the same key, so this one runs"
+msgstr "Отключить сочетания этой раскладки, которые стоят в списке раньше этого и используют ту же клавишу, чтобы это сработало"
 
 # BFA - machine translated, please review
 msgid "Identifier of the shortcut, -1 to show all conflicts"
@@ -183161,14 +183195,6 @@ msgstr "Идентификатор сочетания, -1 показывает �
 # BFA - machine translated, please review
 msgid "Identifier of the shortcut to keep"
 msgstr "Идентификатор сочетания, которое остаётся"
-
-# BFA - machine translated, please review
-msgid "Key map item not found"
-msgstr "Элемент раскладки не найден"
-
-# BFA - machine translated, please review
-msgid "No other shortcut uses this key"
-msgstr "Ни одно другое сочетание не использует эту клавишу"
 
 # BFA - machine translated, please review
 msgid "Disabled \"{:s}\""

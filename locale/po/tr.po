@@ -136517,48 +136517,82 @@ msgid "Conflicts"
 msgstr "Çakışmalar"
 
 # BFA - machine translated, please review
-msgid "No conflict matches the search"
-msgstr "Aramayla eşleşen çakışma yok"
-
-# BFA - machine translated, please review
-msgid "Disable Other"
-msgstr "Diğerini devre dışı bırak"
-
-# BFA - machine translated, please review
-msgid "No shortcuts share a key"
-msgstr "Hiçbir kısayol bir tuşu paylaşmıyor"
-
-# BFA - machine translated, please review
 msgid "Show All Conflicts"
 msgstr "Tüm çakışmaları göster"
-
-# BFA - machine translated, please review
-msgid "Same key as \"{:s}\""
-msgstr "\"{:s}\" ile aynı tuş"
-
-# BFA - machine translated, please review
-msgid "Same key as \"{:s}\" and {:d} more"
-msgstr "\"{:s}\" ve {:d} tane daha ile aynı tuş"
 
 # BFA - machine translated, please review
 msgid "Conflicts: {:d}"
 msgstr "Çakışmalar: {:d}"
 
 # BFA - machine translated, please review
-msgid "Show this shortcut and the ones that use the same key"
-msgstr "Bu kısayolu ve aynı tuşu kullananları göster"
+msgid "Same key as \"{:s}\", which is listed first and runs instead"
+msgstr "\"{:s}\" ile aynı tuş; listede daha önce yer alır ve bunun yerine o çalışır"
 
 # BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which are listed first and run instead"
+msgstr "\"{:s}\" ve {:d} tane daha ile aynı tuş; listede daha önce yer alırlar ve bunun yerine onlar çalışır"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which only runs when this one can't"
+msgstr "\"{:s}\" ile aynı tuş; yalnızca bu çalışamadığında çalışır"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which only run when this one can't"
+msgstr "\"{:s}\" ve {:d} tane daha ile aynı tuş; yalnızca bu çalışamadığında çalışırlar"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which runs instead"
+msgstr "\"{:s}\" ile aynı tuş; bunun yerine o çalışır"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which run instead"
+msgstr "\"{:s}\" ve {:d} tane daha ile aynı tuş; bunun yerine onlar çalışır"
+
+# BFA - machine translated, please review
+msgid "Disable \"{:s}\""
+msgstr "\"{:s}\" kısayolunu devre dışı bırak"
+
+# BFA - machine translated, please review
+msgid "Disable {:d} Shortcuts"
+msgstr "{:d} kısayolu devre dışı bırak"
+
+# BFA - machine translated, please review
+msgid "None of your changed or add-on shortcuts share a key"
+msgstr "Değiştirdiğiniz veya eklentilerin kısayollarından hiçbiri bir tuşu paylaşmıyor"
+
+# BFA - machine translated, please review
+msgid "No conflicting shortcut matches the filters"
+msgstr "Filtrelerle eşleşen çakışan kısayol yok"
+
+# BFA - machine translated, please review
+msgid "Shortcut not found"
+msgstr "Kısayol bulunamadı"
+
+# BFA - machine translated, please review
+msgid "No shortcut to disable"
+msgstr "Devre dışı bırakılacak kısayol yok"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Show Shortcut Conflict"
 msgstr "Kısayol çakışmasını göster"
 
 # BFA - machine translated, please review
-msgid "Disable the other shortcuts of this key map that use the same key, so this one runs"
-msgstr "Bu tuş haritasında aynı tuşu kullanan diğer kısayolları devre dışı bırakır, böylece bu çalışır"
-
-# BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Disable Conflicting Shortcuts"
 msgstr "Çakışan kısayolları devre dışı bırak"
+
+# BFA - machine translated, please review
+msgid "Same key as another shortcut of this key map. Click to list them"
+msgstr "Bu tuş haritasındaki başka bir kısayolla aynı tuş. Listelemek için tıklayın"
+
+# BFA - machine translated, please review
+msgid "May clash with a shortcut of another key map that is active at the same time. Click to list them"
+msgstr "Aynı anda etkin olan başka bir tuş haritasındaki bir kısayolla çakışabilir. Listelemek için tıklayın"
+
+# BFA - machine translated, please review
+msgid "Turn off the shortcuts that are listed before this one in its key map and use the same key, so this one runs"
+msgstr "Bu tuş haritasında bunun öncesinde listelenen ve aynı tuşu kullanan kısayolları devre dışı bırakır, böylece bu çalışır"
 
 # BFA - machine translated, please review
 msgid "Identifier of the shortcut, -1 to show all conflicts"
@@ -136567,14 +136601,6 @@ msgstr "Kısayolun kimliği, -1 tüm çakışmaları gösterir"
 # BFA - machine translated, please review
 msgid "Identifier of the shortcut to keep"
 msgstr "Korunacak kısayolun kimliği"
-
-# BFA - machine translated, please review
-msgid "Key map item not found"
-msgstr "Tuş haritası öğesi bulunamadı"
-
-# BFA - machine translated, please review
-msgid "No other shortcut uses this key"
-msgstr "Başka hiçbir kısayol bu tuşu kullanmıyor"
 
 # BFA - machine translated, please review
 msgid "Disabled \"{:s}\""

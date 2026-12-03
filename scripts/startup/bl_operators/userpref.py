@@ -450,7 +450,7 @@ class PREFERENCES_OT_keyitem_remove(Operator):
 
 
 class PREFERENCES_OT_keyitem_conflict_show(Operator):
-    """Show this shortcut and the ones that use the same key"""
+    """Same key as another shortcut of this key map. Click to list them"""
     # BFA - lists the shortcuts of a conflict in the Keymap editor (#7152).
     bl_idname = "preferences.keyitem_conflict_show"
     bl_label = "Show Shortcut Conflict"
@@ -460,6 +460,16 @@ class PREFERENCES_OT_keyitem_conflict_show(Operator):
         description="Identifier of the shortcut, -1 to show all conflicts",
         default=-1,
     )
+    # BFA - only for the tooltip, the two kinds of conflict look the same on the button (#7152).
+    same_keymap: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
+
+    @classmethod
+    def description(cls, context, properties):
+        if properties.same_keymap:
+            return rpt_("Same key as another shortcut of this key map. Click to list them")
+        return rpt_(
+            "May clash with a shortcut of another key map that is active at the same time. Click to list them"
+        )
 
     def execute(self, context):
         import rna_keymap_ui
@@ -473,7 +483,7 @@ class PREFERENCES_OT_keyitem_conflict_show(Operator):
 
 
 class PREFERENCES_OT_keyitem_conflict_disable(Operator):
-    """Disable the other shortcuts of this key map that use the same key, so this one runs"""
+    """Turn off the shortcuts that are listed before this one in its key map and use the same key, so this one runs"""
     # BFA - one-click fix for a shortcut conflict (#7152).
     bl_idname = "preferences.keyitem_conflict_disable"
     bl_label = "Disable Conflicting Shortcuts"
@@ -492,28 +502,25 @@ class PREFERENCES_OT_keyitem_conflict_disable(Operator):
         km = context.keymap
         kmi = km.keymap_items.from_id(self.item_id)
         if kmi is None:
-            self.report({'ERROR'}, "Key map item not found")
+            self.report({'ERROR'}, "Shortcut not found")
             return {'CANCELLED'}
 
-        # Only the shortcuts of this key map: the ones of other key maps may be needed there.
-        disabled = []
-        for key_other, item_id, certain in rna_keymap_ui.keymap_item_conflicts(km, kmi):
-            if not certain:
-                continue
-            kmi_other = km.keymap_items.from_id(item_id)
-            if kmi_other is not None and kmi_other.active:
-                disabled.append(rna_keymap_ui.keymap_item_title(km, kmi_other) if not km.is_modal else kmi_other.propvalue)
-                kmi_other.active = False
-
-        if not disabled:
-            self.report({'INFO'}, "No other shortcut uses this key")
+        # Found again from the key map as it is now, not from what the last draw knew. Only the shortcuts
+        # of this key map that are listed before this one: the ones of other key maps may be needed there.
+        blockers = rna_keymap_ui.keymap_item_blockers(km, kmi, refresh=True)
+        if not blockers:
+            self.report({'INFO'}, "No shortcut to disable")
             return {'CANCELLED'}
+
+        titles = [rna_keymap_ui.keymap_item_conflict_title(km, kmi_other) for kmi_other in blockers]
+        for kmi_other in blockers:
+            kmi_other.active = False
 
         context.preferences.is_dirty = True
-        if len(disabled) == 1:
-            self.report({'INFO'}, rpt_("Disabled \"{:s}\"").format(disabled[0]))
+        if len(titles) == 1:
+            self.report({'INFO'}, rpt_("Disabled \"{:s}\"").format(titles[0]))
         else:
-            self.report({'INFO'}, rpt_("Disabled {:d} shortcuts").format(len(disabled)))
+            self.report({'INFO'}, rpt_("Disabled {:d} shortcuts").format(len(titles)))
         return {'FINISHED'}
 
 
