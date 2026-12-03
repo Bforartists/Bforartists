@@ -173,7 +173,6 @@ def register():
     WindowManager.keymap_filter_addons = BoolProperty(
         name="Shortcuts from Add-ons",
         description="Show only the shortcuts that add-ons have added",
-        options={'SKIP_SAVE'},
     )
 
     WindowManager.addon_search = StringProperty(

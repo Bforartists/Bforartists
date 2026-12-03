@@ -150,7 +150,8 @@ def draw_kmi(display_keymaps, kc, km, kmi, layout, level):
         if is_op_available:
             row.label(text=kmi.name)
             # BFA - show which add-on a shortcut comes from (#7151).
-            if keymap_item_is_from_addon(km, kmi):
+            # Only in the Keymap editor, add-ons also call `draw_kmi` from their own preferences.
+            if _draw_addon_labels and keymap_item_is_from_addon(km, kmi):
                 subrow = row.row(align=True)
                 subrow.alignment = 'RIGHT'
                 subrow.active = False
@@ -509,13 +510,13 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addo
 
             return True
 
-    found_any = False  # BFA - (#7151).
+    found_any = False  # BFA - tells an empty result from no result, for the message below (#7151).
     for km, kc in display_keymaps:
         km = km.active()
         layout.context_pointer_set("keymap", km)
 
         filtered_items = [kmi for kmi in km.keymap_items if filter_func(kmi)]
-        if filter_addons:  # BFA - (#7151).
+        if filter_addons:  # BFA - keep only the shortcuts added by add-ons (#7151).
             filtered_items = [kmi for kmi in filtered_items if keymap_item_is_from_addon(km, kmi)]
 
         if filtered_items:
@@ -536,7 +537,7 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addo
 
             for kmi in filtered_items:
                 draw_kmi(display_keymaps, kc, km, kmi, col, 1)
-            found_any = True  # BFA - (#7151).
+            found_any = True  # BFA - at least one key map has a match (#7151).
 
     # BFA - say why the list is empty, the search field only turns red for an unknown key (#7151).
     if filter_addons and not found_any:
@@ -561,6 +562,8 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addo
 _kmi_addon_index_cache = {}
 # {(operator idname, name of the menu or panel it opens): add-on name}.
 _kmi_addon_name_cache = {}
+# True only while the Keymap editor draws its list, so `draw_kmi` called by add-ons shows no add-on label.
+_draw_addon_labels = False
 
 
 def _kmi_properties_signature(kmi):
@@ -569,12 +572,17 @@ def _kmi_properties_signature(kmi):
     if props is None:
         return ()
     result = []
-    for key, value in props.items():
-        if hasattr(value, "to_dict"):
-            value = value.to_dict()
-        elif hasattr(value, "to_list"):
-            value = value.to_list()
-        result.append((key, repr(value)))
+    try:
+        for key, value in props.items():
+            if hasattr(value, "to_dict"):
+                value = value.to_dict()
+            elif hasattr(value, "to_list"):
+                value = value.to_list()
+            result.append((key, repr(value)))
+    except Exception:
+        # Upstream marks the idprops access of operator properties as removable in a major release,
+        # drawing the editor must not break when it is gone.
+        return ()
     result.sort()
     return tuple(result)
 
@@ -617,6 +625,9 @@ def _kmi_addon_index(km):
 
 def keymap_item_is_from_addon(km, kmi):
     """Whether an add-on added this shortcut."""
+    # BFA - a shortcut the user added with "Add New" is not from an add-on, even for an add-on operator (#7151).
+    if kmi.is_user_defined:
+        return False
     if km.is_modal:
         return False
     from_addons, from_others = _kmi_addon_index(km)
@@ -729,14 +740,21 @@ def draw_keymaps(context, layout):
     filter_type = spref.filter_type
     filter_text = spref.filter_text.strip()
     # BFA - the add-on shortcuts filter lists the shortcuts like a search does (#7151).
+    # Names are cleared too, they go stale after a language change or an add-on reload.
+    global _draw_addon_labels
     _kmi_addon_index_cache.clear()
+    _kmi_addon_name_cache.clear()
     filter_addons = wm.keymap_filter_addons
-    if filter_text or filter_addons:
-        filter_text = filter_text.lower()
-        ok = draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addons=filter_addons)
-    else:
-        draw_hierarchy(display_keymaps, layout)
-        ok = True
+    _draw_addon_labels = True
+    try:
+        if filter_text or filter_addons:
+            filter_text = filter_text.lower()
+            ok = draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addons=filter_addons)
+        else:
+            draw_hierarchy(display_keymaps, layout)
+            ok = True
+    finally:
+        _draw_addon_labels = False
 
     # go back and fill in rowsub
     # BFA - half of the row for the radio buttons, half for the search field and the Filters dropdown (#7151).
@@ -747,6 +765,7 @@ def draw_keymaps(context, layout):
     rowsubsub.prop_enum(spref, "filter_type", 'NAME', icon='SORTALPHA')
     rowsubsub.prop_enum(spref, "filter_type", 'KEY', icon='EVENT_SPACEKEY')
     rowsubsub = rowsub.row(align=True)
+    # BFA - own row so the red alert colors only the search field, not the Filters button (#7151).
     searchrow = rowsubsub.row(align=True)
     if not ok:
         searchrow.alert = True
@@ -767,6 +786,7 @@ def draw_keymaps(context, layout):
     filterrow.popover(
         panel="USERPREF_PT_keymap_filters",
         text=", ".join(active_filters),
+        translate=False,  # The names are translated above already.
         icon='FILTER',
     )
 
