@@ -167450,25 +167450,57 @@ msgid "Show the shortcut"
 msgstr "단축키 표시"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts would share the key in the same editor"
-msgstr "이 단축키 중 {:d}개가 같은 편집기에서 키를 공유하게 됩니다"
+msgid "{:d} of these shortcuts would get the same key in the same editor: only one of each would run"
+msgstr "이 단축키 중 {:d}개가 같은 편집기에서 같은 키를 갖게 됩니다. 쌍마다 하나만 실행됩니다"
 
 # BFA - machine translated, please review
-msgid "1 of these shortcuts would share the key in the same editor"
-msgstr "이 단축키 중 1개가 같은 편집기에서 키를 공유하게 됩니다"
+msgid "1 of these shortcuts would get the same key in the same editor: only one of each would run"
+msgstr "이 단축키 중 1개가 같은 편집기에서 같은 키를 갖게 됩니다. 쌍마다 하나만 실행됩니다"
 
 # BFA - machine translated, please review
-msgid "{:d} shortcuts stay as they are, they would become copies of another one"
-msgstr "단축키 {:d}개는 다른 단축키의 복사본이 되므로 그대로 둡니다"
+msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
+msgstr "단축키 {:d}개는 키를 유지합니다. 새 키를 지정하면 중복으로 제거되기 때문입니다"
 
 # BFA - machine translated, please review
-msgid "1 shortcut stays as it is, it would become a copy of another one"
-msgstr "단축키 1개는 다른 단축키의 복사본이 되므로 그대로 둡니다"
+msgid "1 shortcut keeps its key: with the new key it would be removed as a duplicate"
+msgstr "단축키 1개는 키를 유지합니다. 새 키를 지정하면 중복으로 제거되기 때문입니다"
 
 # BFA - machine translated, please review
-msgid "{:d} left as they are, they would have become copies"
-msgstr "{:d}개는 복사본이 되므로 그대로 두었습니다"
+msgid "{:d} kept their key, they would have been removed as duplicates"
+msgstr "{:d}개는 중복으로 제거될 예정이어서 키를 유지했습니다"
 
 # BFA - machine translated, please review
-msgid "1 left as it is, it would have become a copy"
-msgstr "1개는 복사본이 되므로 그대로 두었습니다"
+msgid "1 kept its key, it would have been removed as a duplicate"
+msgstr "1개는 중복으로 제거될 예정이어서 키를 유지했습니다"
+
+# BFA - machine translated, please review
+msgid "Also Give the Key to Blocked Shortcuts"
+msgstr "차단되는 단축키에도 키 지정"
+
+# BFA - machine translated, please review
+msgid "Also give the new key to the shortcuts that another shortcut of the list takes the key from in the same editor, so they never run"
+msgstr "같은 편집기에서 목록의 다른 단축키에 키를 빼앗겨 실행되지 않는 단축키에도 새 키를 지정합니다"
+
+# BFA - machine translated, please review
+msgid "Also give the key to the {:d} shortcuts that another one of this list would block"
+msgstr "목록의 다른 단축키가 차단하게 될 단축키 {:d}개에도 키 지정"
+
+# BFA - machine translated, please review
+msgid "Also give the key to the shortcut that another one of this list would block"
+msgstr "목록의 다른 단축키가 차단하게 될 단축키에도 키 지정"
+
+# BFA - machine translated, please review
+msgid "{:d} of them now share the key in the same editor"
+msgstr "그중 {:d}개가 이제 같은 편집기에서 키를 공유합니다"
+
+# BFA - machine translated, please review
+msgid "1 of them now shares the key in the same editor"
+msgstr "그중 1개가 이제 같은 편집기에서 키를 공유합니다"
+
+# BFA - machine translated, please review
+msgid "{:d} kept their key, another one of the list would have blocked them"
+msgstr "{:d}개는 목록의 다른 단축키가 차단하게 될 것이어서 키를 유지했습니다"
+
+# BFA - machine translated, please review
+msgid "1 kept its key, another one of the list would have blocked it"
+msgstr "1개는 목록의 다른 단축키가 차단하게 될 것이어서 키를 유지했습니다"

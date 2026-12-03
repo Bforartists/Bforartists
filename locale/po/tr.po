@@ -136894,25 +136894,57 @@ msgid "Show the shortcut"
 msgstr "Kısayolu göster"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts would share the key in the same editor"
-msgstr "Bu kısayollardan {:d} tanesi aynı düzenleyicide tuşu paylaşırdı"
+msgid "{:d} of these shortcuts would get the same key in the same editor: only one of each would run"
+msgstr "Bu kısayollardan {:d} tanesi aynı düzenleyicide aynı tuşu alırdı: her çiftten yalnızca biri çalışırdı"
 
 # BFA - machine translated, please review
-msgid "1 of these shortcuts would share the key in the same editor"
-msgstr "Bu kısayollardan 1 tanesi aynı düzenleyicide tuşu paylaşırdı"
+msgid "1 of these shortcuts would get the same key in the same editor: only one of each would run"
+msgstr "Bu kısayollardan 1 tanesi aynı düzenleyicide aynı tuşu alırdı: her çiftten yalnızca biri çalışırdı"
 
 # BFA - machine translated, please review
-msgid "{:d} shortcuts stay as they are, they would become copies of another one"
-msgstr "{:d} kısayol olduğu gibi kalır, başka bir kısayolun kopyası olurlardı"
+msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
+msgstr "{:d} kısayol tuşunu korur: yeni tuşla yinelenen olarak kaldırılırlardı"
 
 # BFA - machine translated, please review
-msgid "1 shortcut stays as it is, it would become a copy of another one"
-msgstr "1 kısayol olduğu gibi kalır, başka bir kısayolun kopyası olurdu"
+msgid "1 shortcut keeps its key: with the new key it would be removed as a duplicate"
+msgstr "1 kısayol tuşunu korur: yeni tuşla yinelenen olarak kaldırılırdı"
 
 # BFA - machine translated, please review
-msgid "{:d} left as they are, they would have become copies"
-msgstr "{:d} olduğu gibi bırakıldı, kopya olacaklardı"
+msgid "{:d} kept their key, they would have been removed as duplicates"
+msgstr "{:d} tuşunu korudu, yinelenen olarak kaldırılacaklardı"
 
 # BFA - machine translated, please review
-msgid "1 left as it is, it would have become a copy"
-msgstr "1 olduğu gibi bırakıldı, kopya olacaktı"
+msgid "1 kept its key, it would have been removed as a duplicate"
+msgstr "1 tuşunu korudu, yinelenen olarak kaldırılacaktı"
+
+# BFA - machine translated, please review
+msgid "Also Give the Key to Blocked Shortcuts"
+msgstr "Engellenen kısayollara da tuşu ver"
+
+# BFA - machine translated, please review
+msgid "Also give the new key to the shortcuts that another shortcut of the list takes the key from in the same editor, so they never run"
+msgstr "Aynı düzenleyicide listedeki başka bir kısayolun tuşunu aldığı, bu yüzden hiç çalışmayan kısayollara da yeni tuşu ver"
+
+# BFA - machine translated, please review
+msgid "Also give the key to the {:d} shortcuts that another one of this list would block"
+msgstr "Bu listedeki başka bir kısayolun engelleyeceği {:d} kısayola da tuşu ver"
+
+# BFA - machine translated, please review
+msgid "Also give the key to the shortcut that another one of this list would block"
+msgstr "Bu listedeki başka bir kısayolun engelleyeceği kısayola da tuşu ver"
+
+# BFA - machine translated, please review
+msgid "{:d} of them now share the key in the same editor"
+msgstr "Bunlardan {:d} tanesi artık aynı düzenleyicide tuşu paylaşıyor"
+
+# BFA - machine translated, please review
+msgid "1 of them now shares the key in the same editor"
+msgstr "Bunlardan 1 tanesi artık aynı düzenleyicide tuşu paylaşıyor"
+
+# BFA - machine translated, please review
+msgid "{:d} kept their key, another one of the list would have blocked them"
+msgstr "{:d} tuşunu korudu, listedeki başka bir kısayol onları engelleyecekti"
+
+# BFA - machine translated, please review
+msgid "1 kept its key, another one of the list would have blocked it"
+msgstr "1 tuşunu korudu, listedeki başka bir kısayol onu engelleyecekti"

@@ -103736,25 +103736,57 @@ msgid "Show the shortcut"
 msgstr "Показати скорочення"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts would share the key in the same editor"
-msgstr "{:d} з цих скорочень ділили б клавішу в одному редакторі"
+msgid "{:d} of these shortcuts would get the same key in the same editor: only one of each would run"
+msgstr "{:d} з цих скорочень отримали б ту саму клавішу в одному редакторі: з кожної пари спрацювало б лише одне"
 
 # BFA - machine translated, please review
-msgid "1 of these shortcuts would share the key in the same editor"
-msgstr "1 з цих скорочень ділило б клавішу в одному редакторі"
+msgid "1 of these shortcuts would get the same key in the same editor: only one of each would run"
+msgstr "1 з цих скорочень отримало б ту саму клавішу в одному редакторі: з кожної пари спрацювало б лише одне"
 
 # BFA - machine translated, please review
-msgid "{:d} shortcuts stay as they are, they would become copies of another one"
-msgstr "Скорочень, що залишаються як є, бо стали б копіями іншого: {:d}"
+msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
+msgstr "{:d} скорочень зберігають свою клавішу: з новою клавішею їх було б видалено як дублікати"
 
 # BFA - machine translated, please review
-msgid "1 shortcut stays as it is, it would become a copy of another one"
-msgstr "1 скорочення залишається як є, бо стало б копією іншого"
+msgid "1 shortcut keeps its key: with the new key it would be removed as a duplicate"
+msgstr "1 скорочення зберігає свою клавішу: з новою клавішею його було б видалено як дублікат"
 
 # BFA - machine translated, please review
-msgid "{:d} left as they are, they would have become copies"
-msgstr "Залишено без змін (стали б копіями): {:d}"
+msgid "{:d} kept their key, they would have been removed as duplicates"
+msgstr "{:d} зберегли свою клавішу, їх було б видалено як дублікати"
 
 # BFA - machine translated, please review
-msgid "1 left as it is, it would have become a copy"
-msgstr "1 залишено без змін, бо стало б копією"
+msgid "1 kept its key, it would have been removed as a duplicate"
+msgstr "1 зберегло свою клавішу, його було б видалено як дублікат"
+
+# BFA - machine translated, please review
+msgid "Also Give the Key to Blocked Shortcuts"
+msgstr "Призначити клавішу й заблокованим скороченням"
+
+# BFA - machine translated, please review
+msgid "Also give the new key to the shortcuts that another shortcut of the list takes the key from in the same editor, so they never run"
+msgstr "Призначити нову клавішу й скороченням, у яких інше скорочення списку забирає клавішу в тому самому редакторі, через що вони ніколи не спрацьовують"
+
+# BFA - machine translated, please review
+msgid "Also give the key to the {:d} shortcuts that another one of this list would block"
+msgstr "Призначити клавішу й {:d} скороченням, які заблокувало б інше з цього списку"
+
+# BFA - machine translated, please review
+msgid "Also give the key to the shortcut that another one of this list would block"
+msgstr "Призначити клавішу й скороченню, яке заблокувало б інше з цього списку"
+
+# BFA - machine translated, please review
+msgid "{:d} of them now share the key in the same editor"
+msgstr "{:d} з них тепер ділять клавішу в одному редакторі"
+
+# BFA - machine translated, please review
+msgid "1 of them now shares the key in the same editor"
+msgstr "1 з них тепер ділить клавішу в одному редакторі"
+
+# BFA - machine translated, please review
+msgid "{:d} kept their key, another one of the list would have blocked them"
+msgstr "{:d} зберегли свою клавішу, інше скорочення списку заблокувало б їх"
+
+# BFA - machine translated, please review
+msgid "1 kept its key, another one of the list would have blocked it"
+msgstr "1 зберегло свою клавішу, інше скорочення списку заблокувало б його"

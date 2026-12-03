@@ -84942,25 +84942,57 @@ msgid "Show the shortcut"
 msgstr "Mostra la scorciatoia"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts would share the key in the same editor"
-msgstr "{:d} di queste scorciatoie condividerebbero il tasto nello stesso editor"
+msgid "{:d} of these shortcuts would get the same key in the same editor: only one of each would run"
+msgstr "{:d} di queste scorciatoie avrebbero lo stesso tasto nello stesso editor: ne verrebbe eseguita solo una per coppia"
 
 # BFA - machine translated, please review
-msgid "1 of these shortcuts would share the key in the same editor"
-msgstr "1 di queste scorciatoie condividerebbe il tasto nello stesso editor"
+msgid "1 of these shortcuts would get the same key in the same editor: only one of each would run"
+msgstr "1 di queste scorciatoie avrebbe lo stesso tasto nello stesso editor: ne verrebbe eseguita solo una per coppia"
 
 # BFA - machine translated, please review
-msgid "{:d} shortcuts stay as they are, they would become copies of another one"
-msgstr "{:d} scorciatoie restano come sono, diventerebbero copie di un'altra"
+msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
+msgstr "{:d} scorciatoie mantengono il loro tasto: con il nuovo tasto verrebbero rimosse come duplicati"
 
 # BFA - machine translated, please review
-msgid "1 shortcut stays as it is, it would become a copy of another one"
-msgstr "1 scorciatoia resta com'è, diventerebbe una copia di un'altra"
+msgid "1 shortcut keeps its key: with the new key it would be removed as a duplicate"
+msgstr "1 scorciatoia mantiene il suo tasto: con il nuovo tasto verrebbe rimossa come duplicato"
 
 # BFA - machine translated, please review
-msgid "{:d} left as they are, they would have become copies"
-msgstr "{:d} lasciate come sono, sarebbero diventate copie"
+msgid "{:d} kept their key, they would have been removed as duplicates"
+msgstr "{:d} hanno mantenuto il loro tasto, sarebbero state rimosse come duplicati"
 
 # BFA - machine translated, please review
-msgid "1 left as it is, it would have become a copy"
-msgstr "1 lasciata com'è, sarebbe diventata una copia"
+msgid "1 kept its key, it would have been removed as a duplicate"
+msgstr "1 ha mantenuto il suo tasto, sarebbe stata rimossa come duplicato"
+
+# BFA - machine translated, please review
+msgid "Also Give the Key to Blocked Shortcuts"
+msgstr "Assegna il tasto anche alle scorciatoie bloccate"
+
+# BFA - machine translated, please review
+msgid "Also give the new key to the shortcuts that another shortcut of the list takes the key from in the same editor, so they never run"
+msgstr "Assegna il nuovo tasto anche alle scorciatoie a cui un'altra scorciatoia della lista toglie il tasto nello stesso editor, così non vengono mai eseguite"
+
+# BFA - machine translated, please review
+msgid "Also give the key to the {:d} shortcuts that another one of this list would block"
+msgstr "Assegna il tasto anche alle {:d} scorciatoie che un'altra di questa lista bloccherebbe"
+
+# BFA - machine translated, please review
+msgid "Also give the key to the shortcut that another one of this list would block"
+msgstr "Assegna il tasto anche alla scorciatoia che un'altra di questa lista bloccherebbe"
+
+# BFA - machine translated, please review
+msgid "{:d} of them now share the key in the same editor"
+msgstr "{:d} di esse ora condividono il tasto nello stesso editor"
+
+# BFA - machine translated, please review
+msgid "1 of them now shares the key in the same editor"
+msgstr "1 di esse ora condivide il tasto nello stesso editor"
+
+# BFA - machine translated, please review
+msgid "{:d} kept their key, another one of the list would have blocked them"
+msgstr "{:d} hanno mantenuto il loro tasto, un'altra della lista le avrebbe bloccate"
+
+# BFA - machine translated, please review
+msgid "1 kept its key, another one of the list would have blocked it"
+msgstr "1 ha mantenuto il suo tasto, un'altra della lista l'avrebbe bloccata"
