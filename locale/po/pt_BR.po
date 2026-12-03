@@ -82437,3 +82437,49 @@ msgstr "Mostrar somente os atalhos que usam a mesma tecla que outro atalho, ent�
 # BFA - machine translated, please review
 msgid "Show all the shortcuts that share a key with another one"
 msgstr "Mostrar todos os atalhos que compartilham uma tecla com outro"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Shortcut Change"
+msgstr "Desfazer alteração de atalho"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Shortcut Change"
+msgstr "Refazer alteração de atalho"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "Desfaz a última alteração nos atalhos: uma tecla alterada, um atalho removido, adicionado ou restaurado"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "Refaz a alteração de atalho que foi desfeita por último"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "Nenhuma alteração de atalho para desfazer"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "Nenhuma alteração de atalho para refazer"
+
+# BFA - machine translated, please review
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "Add-ons ou configurações do mapa de teclas alteraram os atalhos, o histórico de desfazer foi limpo"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "Não foi possível desfazer a alteração do atalho, nada foi alterado"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "Não foi possível refazer a alteração do atalho, nada foi alterado"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "Não foi possível desfazer a alteração do atalho, os atalhos de \"{:s}\" foram redefinidos"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "Não foi possível refazer a alteração do atalho, os atalhos de \"{:s}\" foram redefinidos"

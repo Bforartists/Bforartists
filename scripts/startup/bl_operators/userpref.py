@@ -532,6 +532,75 @@ class PREFERENCES_OT_keyitem_conflict_disable(Operator):
         return {'FINISHED'}
 
 
+# BFA - Undo and Redo for the keymap changes made in Preferences > Keymap (#7153), see `bl_keymap_utils.keymap_undo`.
+# They only poll on the Keymap section, so Ctrl+Z over it never falls through to the undo of the scene: with nothing
+# to step they report it and cancel, which also stops the event.
+class PREFERENCES_OT_keymap_undo(Operator):
+    """Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"""
+    bl_idname = "preferences.keymap_undo"
+    bl_label = "Undo Shortcut Change"
+
+    @classmethod
+    def poll(cls, context):
+        return context.preferences.active_section == 'KEYMAP'
+
+    def execute(self, context):
+        from bl_keymap_utils import keymap_undo
+        status, message = keymap_undo.step(context, True)
+        if status == 'DONE':
+            return {'FINISHED'}
+        if status == 'EMPTY':
+            self.report({'INFO'}, rpt_("No shortcut change to undo"))
+        elif status == 'STALE':
+            self.report(
+                {'INFO'},
+                rpt_("Add-ons or keymap settings changed the shortcuts, the undo history was cleared"),
+            )
+        elif status == 'RESET':
+            # BFA - the rollback of a failed step failed too, the user has to know which keymaps were reset.
+            self.report(
+                {'ERROR'},
+                rpt_("The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset").format(message),
+            )
+        else:
+            print("Keymap undo failed:", message)
+            self.report({'ERROR'}, rpt_("The shortcut change could not be undone, nothing was changed"))
+        return {'CANCELLED'}
+
+
+class PREFERENCES_OT_keymap_redo(Operator):
+    """Redo the shortcut change that was undone last"""
+    bl_idname = "preferences.keymap_redo"
+    bl_label = "Redo Shortcut Change"
+
+    @classmethod
+    def poll(cls, context):
+        return context.preferences.active_section == 'KEYMAP'
+
+    def execute(self, context):
+        from bl_keymap_utils import keymap_undo
+        status, message = keymap_undo.step(context, False)
+        if status == 'DONE':
+            return {'FINISHED'}
+        if status == 'EMPTY':
+            self.report({'INFO'}, rpt_("No shortcut change to redo"))
+        elif status == 'STALE':
+            self.report(
+                {'INFO'},
+                rpt_("Add-ons or keymap settings changed the shortcuts, the undo history was cleared"),
+            )
+        elif status == 'RESET':
+            # BFA - the rollback of a failed step failed too, the user has to know which keymaps were reset.
+            self.report(
+                {'ERROR'},
+                rpt_("The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset").format(message),
+            )
+        else:
+            print("Keymap redo failed:", message)
+            self.report({'ERROR'}, rpt_("The shortcut change could not be redone, nothing was changed"))
+        return {'CANCELLED'}
+
+
 class PREFERENCES_OT_keyconfig_remove(Operator):
     """Remove key config"""
     bl_idname = "preferences.keyconfig_remove"
@@ -1455,6 +1524,8 @@ classes = (
     PREFERENCES_OT_keyitem_conflict_show,  # BFA
     PREFERENCES_OT_keyitem_remove,
     PREFERENCES_OT_keyitem_restore,
+    PREFERENCES_OT_keymap_undo,  # BFA - Undo and Redo for keymap changes (#7153)
+    PREFERENCES_OT_keymap_redo,  # BFA - Undo and Redo for keymap changes (#7153)
     PREFERENCES_OT_keymap_restore,
     PREFERENCES_OT_theme_install,
     PREFERENCES_OT_studiolight_install,
