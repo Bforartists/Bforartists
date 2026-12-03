@@ -113695,10 +113695,12 @@ msgid "{:s} Off"
 msgstr "{:s} 關"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Undo Shortcut Change"
 msgstr "復原快捷鍵變更"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Redo Shortcut Change"
 msgstr "重做快捷鍵變更"
 
@@ -113709,3 +113711,19 @@ msgstr "復原對快捷鍵的最後一次變更，例如變更或刪除的按鍵
 # BFA - machine translated, please review
 msgid "Redo the shortcut change that was undone last"
 msgstr "重做最近一次被復原的快捷鍵變更"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "沒有可復原的快捷鍵變更"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "沒有可重做的快捷鍵變更"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed, the undo history was cleared"
+msgstr "快捷鍵已變更，復原記錄已清除"
+
+# BFA - machine translated, please review
+msgid "The shortcuts could not be restored, the undo history was cleared: {:s}"
+msgstr "無法還原快捷鍵，復原記錄已清除：{:s}"

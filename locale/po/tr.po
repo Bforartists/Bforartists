@@ -136498,10 +136498,12 @@ msgid "{:s} Off"
 msgstr "{:s} kapalı"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Undo Shortcut Change"
 msgstr "Kısayol Değişikliğini Geri Al"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Redo Shortcut Change"
 msgstr "Kısayol Değişikliğini Yinele"
 
@@ -136512,3 +136514,19 @@ msgstr "Kısayollardaki son değişikliği geri alır; örneğin değiştirilen 
 # BFA - machine translated, please review
 msgid "Redo the shortcut change that was undone last"
 msgstr "En son geri alınan kısayol değişikliğini yineler"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "Geri alınacak kısayol değişikliği yok"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "Yinelenecek kısayol değişikliği yok"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed, the undo history was cleared"
+msgstr "Kısayollar değişti, geri alma geçmişi temizlendi"
+
+# BFA - machine translated, please review
+msgid "The shortcuts could not be restored, the undo history was cleared: {:s}"
+msgstr "Kısayollar geri yüklenemedi, geri alma geçmişi temizlendi: {:s}"

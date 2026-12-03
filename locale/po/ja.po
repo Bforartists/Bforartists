@@ -184563,10 +184563,12 @@ msgid "{:s} Off"
 msgstr "{:s} オフ"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Undo Shortcut Change"
 msgstr "ショートカット変更を元に戻す"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Redo Shortcut Change"
 msgstr "ショートカット変更をやり直す"
 
@@ -184577,3 +184579,19 @@ msgstr "変更または削除されたキー、復元または追加されたシ
 # BFA - machine translated, please review
 msgid "Redo the shortcut change that was undone last"
 msgstr "最後に元に戻したショートカットの変更をやり直します"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "元に戻すショートカットの変更はありません"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "やり直すショートカットの変更はありません"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed, the undo history was cleared"
+msgstr "ショートカットが変更されたため、元に戻す履歴を消去しました"
+
+# BFA - machine translated, please review
+msgid "The shortcuts could not be restored, the undo history was cleared: {:s}"
+msgstr "ショートカットを復元できなかったため、元に戻す履歴を消去しました: {:s}"

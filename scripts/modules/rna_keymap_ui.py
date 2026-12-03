@@ -1030,18 +1030,18 @@ def draw_hierarchy(display_keymaps, layout):
 
 
 def _draw_keymap_undo_redo(context, row):
-    # BFA - Undo and Redo buttons in the top row of the Keymap editor (#7153).
-    try:
-        import bfa_keymap_undo
-        bfa_keymap_undo.update(context)
-        bfa_keymap_undo.keymap_ensure(context)
-    except Exception:
-        import traceback
-        traceback.print_exc()
-        return
+    # BFA - Undo and Redo buttons in the top row of the Keymap editor (#7153), see `bl_keymap_utils.keymap_undo`.
+    # `update` records the edits made since the last draw and never raises.
+    from bl_keymap_utils import keymap_undo
+    keymap_undo.update(context)
     rowsub = row.row(align=True)
-    rowsub.operator("preferences.keymap_undo", text="", icon='UNDO')
-    rowsub.operator("preferences.keymap_redo", text="", icon='REDO')
+    # Greyed out instead of left to the poll, the operators must stay available to catch Ctrl+Z (they report).
+    sub = rowsub.row(align=True)
+    sub.enabled = keymap_undo.can_undo()
+    sub.operator("preferences.keymap_undo", text="", icon='UNDO')
+    sub = rowsub.row(align=True)
+    sub.enabled = keymap_undo.can_redo()
+    sub.operator("preferences.keymap_redo", text="", icon='REDO')
 
 
 def draw_keymaps(context, layout):

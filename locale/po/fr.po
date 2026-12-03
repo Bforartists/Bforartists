@@ -182242,10 +182242,12 @@ msgid "{:s} Off"
 msgstr "{:s} désactivé"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Undo Shortcut Change"
 msgstr "Annuler la modification du raccourci"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Redo Shortcut Change"
 msgstr "Rétablir la modification du raccourci"
 
@@ -182256,3 +182258,19 @@ msgstr "Annule la dernière modification des raccourcis, comme une touche modifi
 # BFA - machine translated, please review
 msgid "Redo the shortcut change that was undone last"
 msgstr "Rétablit la dernière modification de raccourci qui a été annulée"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "Aucune modification de raccourci à annuler"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "Aucune modification de raccourci à rétablir"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed, the undo history was cleared"
+msgstr "Les raccourcis ont changé, l’historique d’annulation a été effacé"
+
+# BFA - machine translated, please review
+msgid "The shortcuts could not be restored, the undo history was cleared: {:s}"
+msgstr "Les raccourcis n’ont pas pu être restaurés, l’historique d’annulation a été effacé : {:s}"

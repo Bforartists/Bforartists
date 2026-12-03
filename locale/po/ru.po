@@ -183092,10 +183092,12 @@ msgid "{:s} Off"
 msgstr "{:s}: выкл."
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Undo Shortcut Change"
 msgstr "Отменить изменение сочетания клавиш"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Redo Shortcut Change"
 msgstr "Повторить изменение сочетания клавиш"
 
@@ -183106,3 +183108,19 @@ msgstr "Отменяет последнее изменение сочетани�
 # BFA - machine translated, please review
 msgid "Redo the shortcut change that was undone last"
 msgstr "Повторяет последнее отменённое изменение сочетания клавиш"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "Нет изменений сочетаний клавиш для отмены"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "Нет изменений сочетаний клавиш для повтора"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed, the undo history was cleared"
+msgstr "Сочетания клавиш изменились, история отмены очищена"
+
+# BFA - machine translated, please review
+msgid "The shortcuts could not be restored, the undo history was cleared: {:s}"
+msgstr "Не удалось восстановить сочетания клавиш, история отмены очищена: {:s}"

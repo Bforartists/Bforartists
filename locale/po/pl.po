@@ -182990,10 +182990,12 @@ msgid "{:s} Off"
 msgstr "{:s} wył."
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Undo Shortcut Change"
 msgstr "Cofnij zmianę skrótu"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Redo Shortcut Change"
 msgstr "Ponów zmianę skrótu"
 
@@ -183004,3 +183006,19 @@ msgstr "Cofa ostatnią zmianę skrótów, na przykład zmieniony lub usunięty k
 # BFA - machine translated, please review
 msgid "Redo the shortcut change that was undone last"
 msgstr "Ponawia ostatnio cofniętą zmianę skrótu"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "Brak zmian skrótów do cofnięcia"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "Brak zmian skrótów do ponowienia"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed, the undo history was cleared"
+msgstr "Skróty zostały zmienione, historię cofania wyczyszczono"
+
+# BFA - machine translated, please review
+msgid "The shortcuts could not be restored, the undo history was cleared: {:s}"
+msgstr "Nie udało się przywrócić skrótów, historię cofania wyczyszczono: {:s}"

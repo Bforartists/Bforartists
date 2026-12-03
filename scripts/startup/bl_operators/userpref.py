@@ -3,7 +3,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 
 import bpy
-import bfa_keymap_undo  # BFA - Undo and Redo for keymap changes (#7153)
 from bpy.types import (
     Operator,
     OperatorFileListElement,
@@ -448,6 +447,55 @@ class PREFERENCES_OT_keyitem_remove(Operator):
 
         context.preferences.is_dirty = True
         return {'FINISHED'}
+
+
+# BFA - Undo and Redo for the keymap changes made in Preferences > Keymap (#7153), see `bl_keymap_utils.keymap_undo`.
+# They only poll on the Keymap section, so Ctrl+Z over it never falls through to the undo of the scene: with nothing
+# to step they report it and cancel, which also stops the event.
+class PREFERENCES_OT_keymap_undo(Operator):
+    """Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"""
+    bl_idname = "preferences.keymap_undo"
+    bl_label = "Undo Shortcut Change"
+
+    @classmethod
+    def poll(cls, context):
+        return context.preferences.active_section == 'KEYMAP'
+
+    def execute(self, context):
+        from bl_keymap_utils import keymap_undo
+        status, message = keymap_undo.step(context, True)
+        if status == 'DONE':
+            return {'FINISHED'}
+        if status == 'EMPTY':
+            self.report({'INFO'}, rpt_("No shortcut change to undo"))
+        elif status == 'STALE':
+            self.report({'INFO'}, rpt_("The shortcuts changed, the undo history was cleared"))
+        else:
+            self.report({'ERROR'}, rpt_("The shortcuts could not be restored, the undo history was cleared: {:s}").format(message))
+        return {'CANCELLED'}
+
+
+class PREFERENCES_OT_keymap_redo(Operator):
+    """Redo the shortcut change that was undone last"""
+    bl_idname = "preferences.keymap_redo"
+    bl_label = "Redo Shortcut Change"
+
+    @classmethod
+    def poll(cls, context):
+        return context.preferences.active_section == 'KEYMAP'
+
+    def execute(self, context):
+        from bl_keymap_utils import keymap_undo
+        status, message = keymap_undo.step(context, False)
+        if status == 'DONE':
+            return {'FINISHED'}
+        if status == 'EMPTY':
+            self.report({'INFO'}, rpt_("No shortcut change to redo"))
+        elif status == 'STALE':
+            self.report({'INFO'}, rpt_("The shortcuts changed, the undo history was cleared"))
+        else:
+            self.report({'ERROR'}, rpt_("The shortcuts could not be restored, the undo history was cleared: {:s}").format(message))
+        return {'CANCELLED'}
 
 
 class PREFERENCES_OT_keyconfig_remove(Operator):
@@ -1371,6 +1419,8 @@ classes = (
     PREFERENCES_OT_keyitem_add,
     PREFERENCES_OT_keyitem_remove,
     PREFERENCES_OT_keyitem_restore,
+    PREFERENCES_OT_keymap_undo,  # BFA - Undo and Redo for keymap changes (#7153)
+    PREFERENCES_OT_keymap_redo,  # BFA - Undo and Redo for keymap changes (#7153)
     PREFERENCES_OT_keymap_restore,
     PREFERENCES_OT_theme_install,
     PREFERENCES_OT_studiolight_install,
@@ -1381,5 +1431,4 @@ classes = (
     PREFERENCES_OT_filepaths_show, # BFA
     PREFERENCES_OT_script_directory_new,
     PREFERENCES_OT_script_directory_remove,
-    *bfa_keymap_undo.classes,  # BFA - Undo and Redo for keymap changes (#7153)
 )

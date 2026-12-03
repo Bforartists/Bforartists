@@ -103340,17 +103340,35 @@ msgid "{:s} Off"
 msgstr "{:s}: вимк."
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Undo Shortcut Change"
-msgstr "Скасувати зміну скорочення"
+msgstr "Скасувати зміну швидкої клавіші"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Redo Shortcut Change"
-msgstr "Повторити зміну скорочення"
+msgstr "Повторити зміну швидкої клавіші"
 
 # BFA - machine translated, please review
 msgid "Undo the last change to the shortcuts, such as a changed or removed key, a restored or a new shortcut"
-msgstr "Скасовує останню зміну скорочень, наприклад змінену або видалену клавішу, відновлене або нове скорочення"
+msgstr "Скасовує останню зміну швидких клавіш, наприклад змінену або видалену клавішу, відновлену або нову швидку клавішу"
 
 # BFA - machine translated, please review
 msgid "Redo the shortcut change that was undone last"
-msgstr "Повторює останню скасовану зміну скорочення"
+msgstr "Повторює останню скасовану зміну швидких клавіш"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "Немає змін швидких клавіш для скасування"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "Немає змін швидких клавіш для повторення"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed, the undo history was cleared"
+msgstr "Швидкі клавіші змінилися, історію скасування очищено"
+
+# BFA - machine translated, please review
+msgid "The shortcuts could not be restored, the undo history was cleared: {:s}"
+msgstr "Не вдалося відновити швидкі клавіші, історію скасування очищено: {:s}"

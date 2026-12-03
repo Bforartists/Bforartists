@@ -153472,10 +153472,12 @@ msgid "{:s} Off"
 msgstr "{:s} desligado"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Undo Shortcut Change"
 msgstr "Desfazer alteração de atalho"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
 msgid "Redo Shortcut Change"
 msgstr "Refazer alteração de atalho"
 
@@ -153486,3 +153488,19 @@ msgstr "Desfaz a última alteração nos atalhos, como uma tecla alterada ou rem
 # BFA - machine translated, please review
 msgid "Redo the shortcut change that was undone last"
 msgstr "Refaz a alteração de atalho que foi desfeita por último"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "Nenhuma alteração de atalho para desfazer"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "Nenhuma alteração de atalho para refazer"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed, the undo history was cleared"
+msgstr "Os atalhos mudaram, o histórico de desfazer foi limpo"
+
+# BFA - machine translated, please review
+msgid "The shortcuts could not be restored, the undo history was cleared: {:s}"
+msgstr "Não foi possível restaurar os atalhos, o histórico de desfazer foi limpo: {:s}"
