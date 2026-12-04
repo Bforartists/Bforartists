@@ -1469,14 +1469,31 @@ class VIEW3D_MT_transform_base:
         layout.operator("transform.push_pull", text="Push/Pull", icon="PUSH_PULL")
 
 
+# BFA - menu. The modal Move, Rotate and Scale entries were hidden in View > Navigation > Legacy,
+# where users could not find them. They live in the Transform menu of the modes now, as Transform > Legacy (#5799).
+# Runs modal (invoke) like the Ctrl W / Ctrl E / Ctrl R hotkeys; the former EXEC context applied a zero transform.
+class VIEW3D_MT_transform_legacy(Menu):
+    bl_label = "Legacy"
+
+    def draw(self, _context):
+        layout = self.layout
+
+        layout.operator("transform.translate", text="Move", icon="TRANSFORM_MOVE")
+        layout.operator("transform.rotate", text="Rotate", icon="TRANSFORM_ROTATE")
+        layout.operator("transform.resize", text="Scale", icon="TRANSFORM_SCALE")
+
+
 # Generic transform menu - geometry types
 class VIEW3D_MT_transform(VIEW3D_MT_transform_base, Menu):
     def draw(self, context):
+        layout = self.layout
+
+        layout.menu("VIEW3D_MT_transform_legacy")  # bfa menu
+
         # base menu
         VIEW3D_MT_transform_base.draw(self, context)
 
         # generic...
-        layout = self.layout
         layout.separator()
         if context.mode == 'EDIT_MESH':
             # BFA - circularize, flatten and the edge loop operators moved upstream into VIEW3D_MT_edit_mesh_loops
@@ -1506,6 +1523,8 @@ class VIEW3D_MT_transform(VIEW3D_MT_transform_base, Menu):
 class VIEW3D_MT_transform_object(VIEW3D_MT_transform_base, Menu):
     def draw(self, context):
         layout = self.layout
+
+        layout.menu("VIEW3D_MT_transform_legacy")  # bfa menu
 
         # base menu
         VIEW3D_MT_transform_base.draw(self, context)
@@ -1537,6 +1556,8 @@ class VIEW3D_MT_transform_object(VIEW3D_MT_transform_base, Menu):
 class VIEW3D_MT_transform_armature(VIEW3D_MT_transform_base, Menu):
     def draw(self, context):
         layout = self.layout
+
+        layout.menu("VIEW3D_MT_transform_legacy")  # bfa menu
 
         # base menu
         VIEW3D_MT_transform_base.draw(self, context)
@@ -1983,20 +2004,6 @@ class VIEW3D_MT_view_viewpoint(Menu):
         ).type = "LEFT"  # BFA - Icon
 
 
-# bfa menu
-class VIEW3D_MT_view_navigation_legacy(Menu):
-    bl_label = "Legacy"
-
-    def draw(self, _context):
-        layout = self.layout
-
-        layout.operator_context = "EXEC_REGION_WIN"
-
-        layout.operator("transform.translate", text="Move", icon="TRANSFORM_MOVE")
-        layout.operator("transform.rotate", text="Rotate", icon="TRANSFORM_ROTATE")
-        layout.operator("transform.resize", text="Scale", icon="TRANSFORM_SCALE")
-
-
 # BFA - menu. The transform gizmos run other operators when a handle is dragged with keys held
 # (duplicate, extrude, ...). That only shows in the tooltip of a gizmo handle, so the variants are
 # listed here to make their hotkeys and tooltips discoverable in the interface.
@@ -2043,7 +2050,6 @@ class VIEW3D_MT_view_navigation(Menu):
 
         layout = self.layout
 
-        layout.menu("VIEW3D_MT_view_navigation_legacy")  # bfa menu
         layout.menu("VIEW3D_MT_view_navigation_gizmo_modes")  # bfa menu
 
         layout.operator("view3d.view_orbit", text="Orbit Down", icon="ORBIT_DOWN").type = "ORBITDOWN"
@@ -12631,7 +12637,7 @@ classes = (
     VIEW3D_MT_view_local,
     VIEW3D_MT_view_cameras,
     VIEW3D_MT_view_pie_menus,  # bfa menu
-    VIEW3D_MT_view_navigation_legacy,  # bfa menu
+    VIEW3D_MT_transform_legacy,  # bfa menu
     VIEW3D_MT_view_navigation_gizmo_modes,  # bfa menu
     VIEW3D_MT_view_navigation,
     VIEW3D_MT_view_align,
