@@ -113713,3 +113713,49 @@ msgstr "沒有附加元件加入快捷鍵"
 # BFA - machine translated, please review
 msgid "No shortcut of an add-on matches the search"
 msgstr "沒有符合搜尋的附加元件快捷鍵"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Shortcut Change"
+msgstr "復原快捷鍵變更"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Shortcut Change"
+msgstr "重做快捷鍵變更"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "復原對快捷鍵的最後一次變更：變更的按鍵，刪除、新增或還原的快捷鍵"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "重做最近一次被復原的快捷鍵變更"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "沒有可復原的快捷鍵變更"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "沒有可重做的快捷鍵變更"
+
+# BFA - machine translated, please review
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "附加元件或鍵位對應設定變更了快捷鍵，復原記錄已清除"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "無法復原快捷鍵變更，未做任何變更"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "無法重做快捷鍵變更，未做任何變更"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "無法復原快捷鍵變更，\"{:s}\" 的快捷鍵已重設"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "無法重做快捷鍵變更，\"{:s}\" 的快捷鍵已重設"

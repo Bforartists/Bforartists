@@ -84558,3 +84558,49 @@ msgstr "Nessun add-on ha aggiunto una scorciatoia"
 # BFA - machine translated, please review
 msgid "No shortcut of an add-on matches the search"
 msgstr "Nessuna scorciatoia di un add-on corrisponde alla ricerca"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Shortcut Change"
+msgstr "Annulla modifica scorciatoia"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Shortcut Change"
+msgstr "Ripeti modifica scorciatoia"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "Annulla l'ultima modifica alle scorciatoie: un tasto cambiato, una scorciatoia rimossa, aggiunta o ripristinata"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "Ripete l'ultima modifica alle scorciatoie che è stata annullata"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "Nessuna modifica alle scorciatoie da annullare"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "Nessuna modifica alle scorciatoie da ripetere"
+
+# BFA - machine translated, please review
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "Componenti aggiuntivi o impostazioni della keymap hanno modificato le scorciatoie, la cronologia di annullamento è stata cancellata"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "Non è stato possibile annullare la modifica della scorciatoia, non è stato modificato nulla"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "Non è stato possibile ripetere la modifica della scorciatoia, non è stato modificato nulla"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "Non è stato possibile annullare la modifica della scorciatoia, le scorciatoie di \"{:s}\" sono state reimpostate"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "Non è stato possibile ripetere la modifica della scorciatoia, le scorciatoie di \"{:s}\" sono state reimpostate"

@@ -73616,3 +73616,49 @@ msgstr "Kein Add-on hat ein Tastenkürzel hinzugefügt"
 # BFA - machine translated, please review
 msgid "No shortcut of an add-on matches the search"
 msgstr "Kein Tastenkürzel eines Add-ons passt zur Suche"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Shortcut Change"
+msgstr "Tastenkürzel-Änderung rückgängig"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Shortcut Change"
+msgstr "Tastenkürzel-Änderung wiederholen"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "Die letzte Änderung an den Tastenkürzeln rückgängig machen: eine geänderte Taste, ein entferntes, hinzugefügtes oder wiederhergestelltes Tastenkürzel"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "Die zuletzt rückgängig gemachte Änderung an den Tastenkürzeln wiederholen"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "Keine Tastenkürzel-Änderung zum Rückgängigmachen"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "Keine Tastenkürzel-Änderung zum Wiederholen"
+
+# BFA - machine translated, please review
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "Add-ons oder Keymap-Einstellungen haben die Tastenkürzel geändert, der Rückgängig-Verlauf wurde gelöscht"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "Die Änderung des Tastenkürzels konnte nicht rückgängig gemacht werden, es wurde nichts geändert"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "Die Änderung des Tastenkürzels konnte nicht wiederholt werden, es wurde nichts geändert"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "Die Änderung des Tastenkürzels konnte nicht rückgängig gemacht werden, die Tastenkürzel von \"{:s}\" wurden zurückgesetzt"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "Die Änderung des Tastenkürzels konnte nicht wiederholt werden, die Tastenkürzel von \"{:s}\" wurden zurückgesetzt"

@@ -183006,3 +183006,49 @@ msgstr "Żaden dodatek nie dodał skrótu"
 # BFA - machine translated, please review
 msgid "No shortcut of an add-on matches the search"
 msgstr "Żaden skrót dodatku nie pasuje do wyszukiwania"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Shortcut Change"
+msgstr "Cofnij zmianę skrótu"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Shortcut Change"
+msgstr "Ponów zmianę skrótu"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "Cofa ostatnią zmianę skrótów: zmieniony klawisz, usunięty, dodany lub przywrócony skrót"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "Ponawia ostatnio cofniętą zmianę skrótu"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "Brak zmian skrótów do cofnięcia"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "Brak zmian skrótów do ponowienia"
+
+# BFA - machine translated, please review
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "Dodatki lub ustawienia mapy klawiszy zmieniły skróty, historię cofania wyczyszczono"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "Nie udało się cofnąć zmiany skrótu, nic nie zostało zmienione"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "Nie udało się ponowić zmiany skrótu, nic nie zostało zmienione"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "Nie udało się cofnąć zmiany skrótu, skróty w \"{:s}\" zostały zresetowane"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "Nie udało się ponowić zmiany skrótu, skróty w \"{:s}\" zostały zresetowane"
