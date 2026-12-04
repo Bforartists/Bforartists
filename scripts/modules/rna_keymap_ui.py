@@ -2800,12 +2800,15 @@ def draw_set_key_dialog(layout, op):
     # above that already have the key the numbers add up to the listed shortcuts (#7155).
     partial = sum(1 for tick, _km, _kmi in rows if tick.partial and not tick.use)
     if partial:
-        layout.label(
-            text=iface_("{:d} shortcuts do not have the searched words as whole words in their name and are unticked").format(
-                partial,
-            ) if partial > 1 else iface_("1 shortcut does not have the searched words as whole words in its name and is unticked"),
-            translate=False,
-        )
+        if partial > 1:
+            text = iface_(
+                "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
+            ).format(partial)
+        else:
+            text = iface_(
+                "1 shortcut does not have the searched words as whole words in its name and is unticked"
+            )
+        layout.label(text=text, translate=False)
     held = sum(1 for tick, _km, _kmi in rows if tick.held and not tick.use)
     if held:
         layout.label(
