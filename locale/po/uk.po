@@ -103342,3 +103342,19 @@ msgstr "{:s}: вимк."
 # BFA - machine translated, please review
 msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
 msgstr "Вставляти копію штрихів, скопійованих у режимі редагування, у позицію курсора миші при кожному клацанні"
+
+# BFA - machine translated, please review
+msgid "Shortcuts from Add-ons"
+msgstr "Скорочення додатків"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "Показувати лише скорочення, додані додатками"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "Жоден додаток не додав скорочення"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "Жодне скорочення додатка не відповідає пошуку"

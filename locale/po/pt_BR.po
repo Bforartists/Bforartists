@@ -82315,3 +82315,19 @@ msgstr "{:s} desativado"
 # BFA - machine translated, please review
 msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
 msgstr "Cola uma cópia dos traços copiados no modo de edição na posição do mouse a cada clique"
+
+# BFA - machine translated, please review
+msgid "Shortcuts from Add-ons"
+msgstr "Atalhos de complementos"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "Mostrar apenas os atalhos adicionados por complementos"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "Nenhum complemento adicionou um atalho"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "Nenhum atalho de complemento corresponde à pesquisa"

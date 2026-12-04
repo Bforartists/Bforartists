@@ -84542,3 +84542,19 @@ msgstr "Imposta: {:s} su {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} disattivato"
+
+# BFA - machine translated, please review
+msgid "Shortcuts from Add-ons"
+msgstr "Scorciatoie degli add-on"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "Mostra solo le scorciatoie aggiunte dagli add-on"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "Nessun add-on ha aggiunto una scorciatoia"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "Nessuna scorciatoia di un add-on corrisponde alla ricerca"

@@ -184563,3 +184563,19 @@ msgstr "設定: {:s} を {:s} に"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} オフ"
+
+# BFA - machine translated, please review
+msgid "Shortcuts from Add-ons"
+msgstr "アドオンのショートカット"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "アドオンが追加したショートカットのみを表示します"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "ショートカットを追加したアドオンはありません"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "検索に一致するアドオンのショートカットはありません"
