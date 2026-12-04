@@ -43,6 +43,7 @@
 
 #include "ED_clip.hh"
 #include "ED_node.hh"
+#include "ED_paint.hh" /* BFA - stencil per editor (#7231). */
 #include "ED_scene.hh"
 #include "ED_screen.hh"
 #include "ED_screen_types.hh"
@@ -1168,6 +1169,15 @@ void ED_screen_set_active_region(bContext *C, wmWindow *win, const int xy[2])
   else {
     screen->active_region = nullptr;
   }
+
+  /* BFA - the paint stencil is independent per editor (paint mode Image Editor, everything else)
+   * and swapped into the brush by the area under the mouse. Done on every call, not only when the
+   * active region changes: `screen->active_region` is per screen and is kept when the mouse leaves
+   * a window, so coming back to the same region would be missed. Callers: unhandled mouse move
+   * (`wm_event_system.cc`, not during modal drags and strokes), screen refresh (`C` is null) and
+   * "ensure button in view" (`interface_handlers.cc`). A null area (mouse on an edge or outside)
+   * keeps the current kind. Cheap: returns early when the kind is unchanged. */
+  ED_paint_stencil_editor_activate(G_MAIN, area);
 
   if (region_prev != screen->active_region || !screen->active_region) {
     WM_window_status_area_tag_redraw(win);
