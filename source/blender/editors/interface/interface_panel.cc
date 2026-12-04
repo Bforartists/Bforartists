@@ -1335,7 +1335,15 @@ static void panel_draw_aligned_backdrop(const ARegion *region,
   if (is_open || !has_header || (is_subpanel && hide_bg && region->regiontype == RGN_TYPE_TOOLS)) {
     float panel_backcolor[4];
     draw_roundbox_corner_set(is_open ? CNR_BOTTOM_RIGHT | CNR_BOTTOM_LEFT : CNR_ALL);
-    if (!has_header) {
+    /* BFA - The file browser import/export options panel has no header and so no panel background
+     * (it used the region color). Opened groups (layout panels) then had no contrast on it, so it
+     * gets the normal panel body color. Other header-less panels are unchanged #5360 */
+    if (!has_header && region->regiontype == RGN_TYPE_TOOL_PROPS && panel->type != nullptr &&
+        STREQ(panel->type->idname, "FILE_PT_operator"))
+    {
+      theme::get_color_4fv(TH_PANEL_BACK, panel_backcolor);
+    }
+    else if (!has_header) {
       theme::get_color_4fv(TH_BACK, panel_backcolor);
     }
     else {
