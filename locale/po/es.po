@@ -183052,3 +183052,114 @@ msgstr "No se pudo deshacer el cambio de atajo, los atajos de \"{:s}\" se restab
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
 msgstr "No se pudo rehacer el cambio de atajo, los atajos de \"{:s}\" se restablecieron"
+
+# BFA - machine translated, please review
+msgid "Conflicts"
+msgstr "Conflictos"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show All Conflicts"
+msgstr "Mostrar todos los conflictos"
+
+# BFA - machine translated, please review
+msgid "Conflicts: {:d}"
+msgstr "Conflictos: {:d}"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which is listed first and runs instead"
+msgstr "Misma tecla que «{:s}», que aparece primero y se ejecuta en su lugar"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which are listed first and run instead"
+msgstr "Misma tecla que «{:s}» y {:d} más, que aparecen primero y se ejecutan en su lugar"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which only runs when this one can't"
+msgstr "Misma tecla que «{:s}», que solo se ejecuta cuando este no puede"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which only run when this one can't"
+msgstr "Misma tecla que «{:s}» y {:d} más, que solo se ejecutan cuando este no puede"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which runs instead"
+msgstr "Misma tecla que «{:s}», que se ejecuta en su lugar"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which run instead"
+msgstr "Misma tecla que «{:s}» y {:d} más, que se ejecutan en su lugar"
+
+# BFA - machine translated, please review
+msgid "Disable \"{:s}\""
+msgstr "Desactivar «{:s}»"
+
+# BFA - machine translated, please review
+msgid "Disable {:d} Shortcuts"
+msgstr "Desactivar {:d} atajos"
+
+# BFA - machine translated, please review
+msgid "None of your changed or add-on shortcuts share a key"
+msgstr "Ninguno de tus atajos modificados o de complementos comparte una tecla"
+
+# BFA - machine translated, please review
+msgid "No conflicting shortcut matches the filters"
+msgstr "Ningún atajo en conflicto coincide con los filtros"
+
+# BFA - machine translated, please review
+msgid "Shortcut not found"
+msgstr "Atajo no encontrado"
+
+# BFA - machine translated, please review
+msgid "No shortcut to disable"
+msgstr "Ningún atajo que desactivar"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show Shortcut Conflict"
+msgstr "Mostrar conflicto de atajo"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Disable Conflicting Shortcuts"
+msgstr "Desactivar atajos en conflicto"
+
+# BFA - machine translated, please review
+msgid "Same key as another shortcut of this key map. Click to list them"
+msgstr "Misma tecla que otro atajo de este mapa de teclas. Clic para mostrarlos"
+
+# BFA - machine translated, please review
+msgid "May clash with a shortcut of another key map that is active at the same time. Click to list them"
+msgstr "Puede chocar con un atajo de otro mapa de teclas que está activo al mismo tiempo. Clic para mostrarlos"
+
+# BFA - machine translated, please review
+msgid "Turn off the shortcuts that are listed before this one in its key map and use the same key, so this one runs"
+msgstr "Desactivar los atajos de este mapa de teclas que aparecen antes que este y usan la misma tecla, para que este se ejecute"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut, -1 to show all conflicts"
+msgstr "Identificador del atajo, -1 para mostrar todos los conflictos"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut to keep"
+msgstr "Identificador del atajo que se conserva"
+
+# BFA - machine translated, please review
+msgid "Disabled \"{:s}\""
+msgstr "«{:s}» desactivado"
+
+# BFA - machine translated, please review
+msgid "Disabled {:d} shortcuts"
+msgstr "{:d} atajos desactivados"
+
+# BFA - machine translated, please review
+msgid "Shortcut Conflicts"
+msgstr "Conflictos de atajos"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
+msgstr "Mostrar solo los atajos que usan la misma tecla que otro atajo, de modo que uno de ellos podría no ejecutarse nunca"
+
+# BFA - machine translated, please review
+msgid "Show all the shortcuts that share a key with another one"
+msgstr "Mostrar todos los atajos que comparten tecla con otro"

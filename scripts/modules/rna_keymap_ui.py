@@ -13,10 +13,15 @@ __all__ = (
     "keymap_item_title",
     "keymap_item_titles",
     "keymap_item_search_text",
+    # BFA - shortcut conflicts (#7152).
+    "keymap_item_blockers",
+    "keymap_item_conflict_title",
 )
 
 
 import bpy
+import collections  # BFA - events of the shortcuts for the conflicts (#7152).
+import operator  # BFA - reads the whole event of a shortcut in one call, for the conflicts (#7152).
 from bpy.app.translations import (
     contexts as i18n_contexts,
     pgettext_iface as iface_,
@@ -777,14 +782,18 @@ def draw_kmi(display_keymaps, kc, km, kmi, layout, level, *, title=None):  # BFA
         row.separator()
         row.alert = not kmi.propvalue
         row.prop(kmi, "propvalue", text="")
+        if _in_keymap_editor:  # BFA - marker of a shortcut conflict, also for the actions of a modal key map (#7152).
+            _draw_conflict_marker(row, display_keymaps, km, kmi)
     else:
         if is_op_available:
             # BFA - readable title in place of the plain operator name, to tell shortcuts of the same
             # operator apart without expanding them (#7149). The API name stays in the expanded row.
             row.label(text=title or keymap_item_title(km, kmi), translate=False)
+            if _in_keymap_editor:  # BFA - only in the Keymap editor, add-ons call `draw_kmi` too (#7152).
+                _draw_conflict_marker(row, display_keymaps, km, kmi)
             # BFA - show which add-on a shortcut comes from (#7151).
             # Only in the Keymap editor, add-ons also call `draw_kmi` from their own preferences.
-            if _draw_addon_labels and keymap_item_is_from_addon(km, kmi):
+            if _in_keymap_editor and keymap_item_is_from_addon(km, kmi):
                 subrow = row.row(align=True)
                 subrow.alignment = 'RIGHT'
                 subrow.active = False
@@ -827,6 +836,9 @@ def draw_kmi(display_keymaps, kc, km, kmi, layout, level, *, title=None):  # BFA
 
     # Add margin to space the buttons from the scroll-bar.
     row.separator(factor=0.25 if kmi.show_expanded else 1.0)
+
+    if _in_keymap_editor:  # BFA - line with the conflict and its fix, only in the Keymap editor (#7152).
+        _draw_conflict_message(display_keymaps, km, kmi, col)
 
     # Expanded, additional event settings
     if kmi.show_expanded:
@@ -1036,7 +1048,8 @@ def _init_search_tables():
 
 
 # BFA - `filter_addons` added, to list only the shortcuts of add-ons (#7151).
-def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addons=False):
+# `filter_conflicts` added, to list only the shortcuts that share a key with another one (#7152).
+def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addons=False, filter_conflicts=False):
 
     if filter_type == 'NAME':
         # BFA - search the readable title, the keymap name and the API name, and match every word on its own,
@@ -1151,6 +1164,10 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addo
             return True
 
     found_any = False  # BFA - tells an empty result from no result, for the message below (#7151).
+    conflict_items = None  # BFA - the shortcuts that share a key, None when not listing them (#7152).
+    if filter_conflicts:
+        conflict_items, conflicts_fill = _draw_conflicts_status(display_keymaps, layout)
+    conflicts_shown = set()
     for km, kc in display_keymaps:
         km = km.active()
         layout.context_pointer_set("keymap", km)
@@ -1160,6 +1177,10 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addo
         filtered_items = [kmi for kmi in km.keymap_items if filter_func(km, kmi, titles)]
         if filter_addons:  # BFA - keep only the shortcuts added by add-ons (#7151).
             filtered_items = [kmi for kmi in filtered_items if keymap_item_is_from_addon(km, kmi)]
+        if conflict_items is not None:  # BFA - keep only the shortcuts that share a key (#7152).
+            km_key = _km_key(km)
+            filtered_items = [kmi for kmi in filtered_items if (km_key, kmi.id) in conflict_items]
+            conflicts_shown.update((km_key, kmi.id) for kmi in filtered_items)
 
         if filtered_items:
             col = layout.column()
@@ -1182,7 +1203,9 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addo
             found_any = True  # BFA - at least one key map has a match (#7151).
 
     # BFA - say why the list is empty, the search field only turns red for an unknown key (#7151).
-    if filter_addons and not found_any:
+    if filter_conflicts:  # BFA - the status line is filled now that the list is known (#7152).
+        conflicts_fill(conflicts_shown, bool(filter_text or filter_addons))
+    elif filter_addons and not filter_conflicts and not found_any:
         layout.label(
             text=(
                 "No shortcut of an add-on matches the search" if filter_text else
@@ -1204,8 +1227,9 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addo
 _kmi_addon_index_cache = {}
 # {(operator idname, name of the menu or panel it opens): add-on name}.
 _kmi_addon_name_cache = {}
-# True only while the Keymap editor draws its list, so `draw_kmi` called by add-ons shows no add-on label.
-_draw_addon_labels = False
+# True only while the Keymap editor draws its list, so `draw_kmi` called by add-ons shows neither the add-on
+# label nor the conflict marker and message, and does not compute the conflicts (#7151, #7152).
+_in_keymap_editor = False
 
 
 def _kmi_properties_signature(kmi):
@@ -1333,6 +1357,519 @@ def keymap_item_addon_name(kmi):
     return name
 # BFA - end of the add-on shortcuts filter.
 
+# BFA - Shortcut conflicts (#7152). Blender never says when two shortcuts use the same key, so one of
+# them silently does not run and the user finds out by trial and error.
+# Found by comparing the events of the items, nothing is stored in the key map items or in the files.
+#
+# The default key map has many pairs of items on the same key that are told apart by what the operator
+# allows at that moment (its poll). Those are not mistakes, so a pair only counts when at least one of
+# the two was added by the user or by an add-on, or had its event changed by the user (the "seed").
+
+# (conflicts, pairs), None until needed and cleared on every draw, see `draw_keymaps`.
+# `conflicts` is {(key map key, item id): [(key map key of the other, id of the other, certain,
+# other_wins, other_first), ...]}: `certain` is a pair in the same key map, `other_wins` that the other
+# one runs when both can, `other_first` that it is listed before this one.
+# `pairs` is [((key map key, item id), (key map key, item id)), ...].
+_kmi_conflict_cache = None
+# (key map key, item id) when the list shows one shortcut and the ones it clashes with.
+_kmi_conflict_focus = None
+# {"signature": ..., "maps": {key map key: {item id: (name, event)}}}, the events of the key config the
+# user key map is made from. Cleared for every draw: a setting of the preset itself ("Select with") rebuilds
+# its key maps in place, with the same name, pointer and number of key maps.
+_kmi_default_events_cache = {"signature": None, "maps": {}}
+
+# Key maps that are active in every editor.
+# "Screen Editing" is left out, its drag shortcuts (action zones, moving areas) let the event through elsewhere.
+_KM_WINDOW_LEVEL = {"Window", "Screen", "Frames"}
+# Key maps that are added to the main region of the 3D viewport next to the key map of the mode, see
+# `view3d_main_region_init` in space_view3d.cc. The ones for a mode are in the hierarchy under "3D View".
+_KM_VIEW3D_ALWAYS = {"3D View Generic", "Object Non-modal"}
+_KM_VIEW3D = ("3D View", 'VIEW_3D', 'WINDOW')
+
+_CLICK_VALUES = {'CLICK', 'CLICK_DRAG'}
+_PRESS_VALUES = {'PRESS', 'ANY'}
+
+# What the matching of an item in `wm_eventmatch` looks at, see `_kmi_event`.
+_KmiEvent = collections.namedtuple(
+    "_KmiEvent", ("map_type", "type", "value", "mods", "key_modifier", "direction", "wild"),
+)
+
+
+# The whole event of an item in one call, to tell if the user changed it. "hyper" is not in every build.
+_kmi_event_raw = operator.attrgetter(
+    "map_type", "type", "value", "shift", "ctrl", "alt", "oskey", "any", "key_modifier", "direction",
+    *(("hyper",) if "hyper" in bpy.types.KeyMapItem.bl_rna.properties else ()),
+)
+
+
+def _km_key(km):
+    return (km.name, km.space_type, km.region_type)
+
+
+def _km_conflict_ancestors():
+    """{key map key: set of the key maps above it in the hierarchy}."""
+    from bl_keymap_utils import keymap_hierarchy
+
+    ancestors = {}
+
+    def walk(entries, chain):
+        for name, space_type, region_type, children in entries:
+            key = (name, space_type, region_type)
+            # BFA - a key map listed more than once adds to what it had, it must not lose the earlier chain.
+            ancestors.setdefault(key, set()).update(chain)
+            walk(children, chain | {key})
+
+    walk(keymap_hierarchy.generate(), frozenset())
+    return ancestors
+
+
+def _km_conflict_kind(key_a, modal_a, key_b, modal_b, ancestors):
+    """None, or whether two key maps can be active together: 'CERTAIN' (the same key map) or 'POSSIBLE'."""
+    if key_a == key_b:
+        return 'CERTAIN'
+    # Modal key maps only work while their operator runs.
+    if modal_a or modal_b:
+        return None
+    if key_a[0] in _KM_WINDOW_LEVEL or key_b[0] in _KM_WINDOW_LEVEL:
+        return 'POSSIBLE'
+    if key_a in ancestors.get(key_b, ()) or key_b in ancestors.get(key_a, ()):
+        return 'POSSIBLE'
+    # The key maps of the 3D viewport that are active in every mode, next to the key map of the mode.
+    # The mode key maps have no space of their own, they are found by the hierarchy.
+    if key_a[0] in _KM_VIEW3D_ALWAYS and key_b[0] in _KM_VIEW3D_ALWAYS:
+        return 'POSSIBLE'
+    for key, key_other in ((key_a, key_b), (key_b, key_a)):
+        if key[0] in _KM_VIEW3D_ALWAYS and (key_other == _KM_VIEW3D or _KM_VIEW3D in ancestors.get(key_other, ())):
+            return 'POSSIBLE'
+    return None
+
+
+def _kmi_event_type(kmi_type, invert_wheel):
+    """The type that an item matches. Mirrors `WM_userdef_event_map`: the setting "invert zoom wheel" decides
+    whether the wheel In and Out events are the Up and Down ones or the other way round."""
+    if kmi_type == 'WHEELINMOUSE':
+        return 'WHEELDOWNMOUSE' if invert_wheel else 'WHEELUPMOUSE'
+    if kmi_type == 'WHEELOUTMOUSE':
+        return 'WHEELUPMOUSE' if invert_wheel else 'WHEELDOWNMOUSE'
+    return kmi_type
+
+
+def _kmi_event(kmi, invert_wheel):
+    """The parts of an item that `wm_eventmatch` looks at, with `wild`: the ones it takes whatever they are."""
+    anything = kmi.any
+    modifiers = ("shift", "ctrl", "alt", "oskey", "hyper")
+    mods = tuple(-1 if anything else getattr(kmi, name, 0) for name in modifiers)
+    value = kmi.value
+    key_modifier = kmi.key_modifier
+    direction = kmi.direction
+    wild = {name for name, mod in zip(modifiers, mods) if mod == -1}
+    if value == 'ANY':
+        wild.add("value")
+    # The direction only counts for a drag.
+    if value == 'CLICK_DRAG' and direction == 'ANY':
+        wild.add("direction")
+    # An item without a key modifier also matches while a key modifier is held.
+    if key_modifier == 'NONE':
+        wild.add("key_modifier")
+    return _KmiEvent(
+        kmi.map_type, _kmi_event_type(kmi.type, invert_wheel), value, mods, key_modifier, direction,
+        frozenset(wild),
+    )
+
+
+def _kmi_clash(first, second, ordered):
+    """
+    Whether two events can both match, so when both items can run one of them gets the event.
+    Mirrors how Blender hands out an event: `wm_eventmatch` (the first item of a key map that matches and
+    whose operator can run handles it) and `wm_handlers_do_keymap_with_keymap_handler` in
+    wm_event_system.cc. `kmi.compare` is not used, it does not model that (`any` modifiers, key modifier,
+    drag direction, the press that cancels a click).
+
+    Returns None for no clash, else who runs: 'FIRST' or 'SECOND' (`ordered`, both in one key map and
+    `first` is listed first) or 'EITHER' (key maps with no known order).
+    Specific before catch-all ("any" modifier, value or direction) is the usual "specific first, general
+    fallback" and no clash.
+    """
+    if first.type != second.type:
+        return None
+    for mod_a, mod_b in zip(first.mods, second.mods):
+        if mod_a != mod_b and mod_a != -1 and mod_b != -1:
+            return None
+    # An item without a key modifier matches while one is held too, only two different ones exclude each other.
+    if first.key_modifier != second.key_modifier and 'NONE' not in {first.key_modifier, second.key_modifier}:
+        return None
+
+    # A key press that an item handles never becomes a click or a drag, in whatever order the items are.
+    # The same goes for a release, a handled one is not a click either.
+    blocks_click = _PRESS_VALUES | {'RELEASE'}
+    if first.value in blocks_click and second.value in _CLICK_VALUES:
+        return 'FIRST' if ordered else 'EITHER'
+    if second.value in blocks_click and first.value in _CLICK_VALUES:
+        return 'SECOND' if ordered else 'EITHER'
+
+    if 'value' not in first.wild and 'value' not in second.wild and first.value != second.value:
+        return None
+    if (
+            first.value == second.value == 'CLICK_DRAG' and
+            first.direction != second.direction and 'ANY' not in {first.direction, second.direction}
+    ):
+        return None
+
+    if not ordered:
+        return 'EITHER'
+    # The first one matches fewer events than the second one only because of what the second takes whatever it is.
+    if (second.wild - first.wild) and not (first.wild - second.wild):
+        return None
+    return 'FIRST'
+
+
+def _kmi_default_events(km):
+    """{item id: (name, event)} of the key map in the key config the user key map is made from."""
+    keyconfigs = bpy.context.window_manager.keyconfigs
+    kc_active = keyconfigs.active
+    kc_default = keyconfigs.default
+    signature = (
+        kc_active.name, kc_active.as_pointer(), kc_default.as_pointer(),
+        len(kc_active.keymaps), len(kc_default.keymaps),
+    )
+    cache = _kmi_default_events_cache
+    if cache["signature"] != signature:
+        cache["signature"] = signature
+        cache["maps"] = {}
+
+    key = _km_key(km)
+    events = cache["maps"].get(key)
+    if events is not None:
+        return events
+
+    # The ids of the items are the same in the user key map and in the key config it is made from. A key
+    # config that has no such key map (the tools of the editors, for the Bforartists one) uses the default one.
+    km_base = None
+    for kc in (kc_active, kc_default):
+        km_base = kc.keymaps.find(km.name, space_type=km.space_type, region_type=km.region_type)
+        if km_base is not None:
+            break
+
+    events = {}
+    if km_base is not None:
+        modal = km_base.is_modal
+        for kmi in km_base.keymap_items:
+            events[kmi.id] = (kmi.propvalue if modal else kmi.idname, _kmi_event_raw(kmi))
+    cache["maps"][key] = events
+    return events
+
+
+def _kmi_event_changed(km, kmi, default_events):
+    """Whether the user changed the event of a shortcut of the default key map."""
+    entry = default_events.get(kmi.id)
+    if entry is None or entry[0] != (kmi.propvalue if km.is_modal else kmi.idname):
+        # Not found, it can not be shown to be unchanged.
+        return True
+    return entry[1] != _kmi_event_raw(kmi)
+
+
+def _operator_exists(idname):
+    """Whether the operator is registered, `_is_operator_available` accepts any "module.name"."""
+    module, _sep, name = idname.partition(".")
+    if not name:
+        return False
+    try:
+        getattr(getattr(bpy.ops, module), name).get_rna_type()
+    except Exception:
+        # KeyError for an operator that is not registered.
+        return False
+    return True
+
+
+def keymap_conflicts(display_keymaps=None, refresh=False):
+    """
+    The shortcuts that share a key: (conflicts, pairs), see `_kmi_conflict_cache`.
+    Computed once per draw, and only when it is needed. A cache for the draw, not for other callers:
+    they get it with `refresh`, or through `keymap_item_blockers`.
+    """
+    global _kmi_conflict_cache
+    if refresh:
+        _kmi_conflict_cache = None
+        _kmi_addon_index_cache.clear()
+        _kmi_default_events_cache["signature"] = None
+    if _kmi_conflict_cache is not None:
+        return _kmi_conflict_cache
+
+    if display_keymaps is None:
+        from bl_keymap_utils.io import keyconfig_merge
+        kc_user = bpy.context.window_manager.keyconfigs.user
+        display_keymaps = keyconfig_merge(kc_user, kc_user)
+
+    invert_wheel = bpy.context.preferences.inputs.invert_zoom_wheel
+    operators = {}
+
+    def can_run(modal, kmi):
+        # An item that is inactive, or has no operator that exists, passes the event on to the next one.
+        if not kmi.active or kmi.type in {'NONE', 'ANY'} or kmi.map_type in {'TIMER', 'TEXTINPUT'}:
+            return False
+        if modal:
+            return bool(kmi.propvalue)
+        idname = kmi.idname
+        available = operators.get(idname)
+        if available is None:
+            available = operators[idname] = idname not in {"", "none"} and _operator_exists(idname)
+        return available
+
+    # The seeds. Only the key maps that were changed or have shortcuts of add-ons are looked into.
+    maps = []
+    seeds = []
+    for km, _kc in display_keymaps:
+        km = km.active()
+        key = _km_key(km)
+        modal = km.is_modal
+        maps.append((key, modal, km))
+        user_modified = km.is_user_modified
+        has_addons = not modal and bool(_kmi_addon_index(km)[0])
+        if not (user_modified or has_addons):
+            continue
+        default_events = None
+        for index, kmi in enumerate(km.keymap_items):
+            if kmi.is_user_defined:
+                seed = True
+            elif has_addons and keymap_item_is_from_addon(km, kmi):
+                seed = True
+            elif user_modified and kmi.is_user_modified:
+                # Only a changed event counts: the other settings (repeat, operator settings) do not change
+                # which shortcuts share a key, and the default key map has many pairs on purpose.
+                if default_events is None:
+                    default_events = _kmi_default_events(km)
+                seed = _kmi_event_changed(km, kmi, default_events)
+            else:
+                continue
+            if seed and can_run(modal, kmi):
+                seeds.append((key, modal, km, kmi, index))
+
+    if not seeds:
+        _kmi_conflict_cache = ({}, [])
+        return _kmi_conflict_cache
+
+    # Items bucketed by the event type they match, only for the types the seeds have.
+    wanted = {_kmi_event_type(entry[3].type, invert_wheel) for entry in seeds}
+    buckets = {}
+    for key, modal, km in maps:
+        for index, kmi in enumerate(km.keymap_items):
+            kmi_type = _kmi_event_type(kmi.type, invert_wheel)
+            if kmi_type in wanted and can_run(modal, kmi):
+                buckets.setdefault(kmi_type, []).append((key, modal, km, kmi, index))
+
+    ancestors = _km_conflict_ancestors()
+    events = {}
+
+    def event_of(key, kmi):
+        item = (key, kmi.id)
+        event = events.get(item)
+        if event is None:
+            event = events[item] = _kmi_event(kmi, invert_wheel)
+        return event
+
+    conflicts = {}
+    pairs = []
+    done = set()
+    for key, modal, km, kmi, index in seeds:
+        event = event_of(key, kmi)
+        item = (key, kmi.id)
+        for key_other, modal_other, km_other, kmi_other, index_other in buckets.get(event.type, ()):
+            item_other = (key_other, kmi_other.id)
+            # A pair of two seeds is looked at once.
+            if item_other == item or item_other in done:
+                continue
+            kind = _km_conflict_kind(key, modal, key_other, modal_other, ancestors)
+            if kind is None:
+                continue
+            certain = kind == 'CERTAIN'
+            event_other = event_of(key_other, kmi_other)
+            if certain:
+                first, second = (event, event_other) if index < index_other else (event_other, event)
+                clash = _kmi_clash(first, second, True)
+            else:
+                clash = _kmi_clash(event, event_other, False)
+            if clash is None:
+                continue
+            # The same operator with the same settings on the same key is not a mistake.
+            if modal:
+                if kmi.propvalue == kmi_other.propvalue:
+                    continue
+            elif (
+                    kmi.idname == kmi_other.idname and
+                    _kmi_properties_signature(kmi) == _kmi_properties_signature(kmi_other)
+            ):
+                continue
+            # Safety net: two shortcuts of the default key map that were not changed are on the same key on
+            # purpose. By how the seeds are chosen one of the two is always changed, this keeps it so.
+            if (
+                    certain and
+                    not (kmi.is_user_defined or kmi_other.is_user_defined) and
+                    not (kmi.is_user_modified or kmi_other.is_user_modified) and
+                    not (keymap_item_is_from_addon(km, kmi) or keymap_item_is_from_addon(km_other, kmi_other))
+            ):
+                continue
+
+            first_listed = index < index_other
+            if certain:
+                # "FIRST" is the one listed first.
+                other_wins = (clash == 'FIRST') != first_listed
+                other_first = not first_listed
+            else:
+                other_wins = other_first = False
+            conflicts.setdefault(item, []).append((key_other, kmi_other.id, certain, other_wins, other_first))
+            conflicts.setdefault(item_other, []).append(
+                (key, kmi.id, certain, certain and not other_wins, first_listed),
+            )
+            pairs.append((item, item_other))
+        done.add(item)
+
+    _kmi_conflict_cache = (conflicts, pairs)
+    return _kmi_conflict_cache
+
+
+def keymap_item_blockers(km, kmi, refresh=False):
+    """
+    The shortcuts of this key map that are listed before this one and use its key, so they run instead of
+    it: the ones to disable to make it run. Empty when there are none, or when one of them is a catch-all
+    ("any" modifier or value): disabling it would turn off every key it takes.
+    """
+    entries = keymap_conflicts(refresh=refresh)[0].get((_km_key(km), kmi.id), ())
+    blockers = []
+    invert_wheel = bpy.context.preferences.inputs.invert_zoom_wheel
+    for _key_other, item_id, certain, other_wins, other_first in entries:
+        if not (certain and other_wins and other_first):
+            continue
+        kmi_other = km.keymap_items.from_id(item_id)
+        if kmi_other is None:
+            continue
+        if _kmi_event(kmi_other, invert_wheel).wild - {"key_modifier"}:
+            return []
+        blockers.append(kmi_other)
+    return blockers
+
+
+def keymap_conflict_focus_set(km, kmi):
+    """List only this shortcut and the ones it clashes with, None for all conflicts."""
+    global _kmi_conflict_focus
+    _kmi_conflict_focus = None if kmi is None else (_km_key(km), kmi.id)
+
+
+def keymap_item_conflict_title(km, kmi):
+    """Name of a shortcut for the messages of the conflicts: for a modal key map the action it does."""
+    if km.is_modal:
+        name = ""
+        try:
+            name = bpy.types.UILayout.enum_item_name(kmi, "propvalue", kmi.propvalue)
+        except Exception:
+            # An action the operator does not have any more, the identifier is all there is.
+            pass
+        return name or kmi.propvalue
+    return keymap_item_title(km, kmi)
+
+
+def _draw_conflict_marker(row, display_keymaps, km, kmi):
+    conflicts = keymap_conflicts(display_keymaps)[0].get((_km_key(km), kmi.id))
+    if not conflicts:
+        return
+    certain = any(entry[2] for entry in conflicts)
+    op = row.operator(
+        "preferences.keyitem_conflict_show",
+        text="",
+        icon='ERROR' if certain else 'INFO',
+        emboss=False,
+    )
+    op.item_id = kmi.id
+    op.same_keymap = certain
+
+
+def _draw_conflict_message(display_keymaps, km, kmi, layout):
+    """The line under a shortcut that has the same key as another one in its key map, and the fix."""
+    conflicts = keymap_conflicts(display_keymaps)[0].get((_km_key(km), kmi.id))
+    if not conflicts:
+        return
+    # (the other item, whether it runs instead of this one, whether it is listed first)
+    others = []
+    for _key_other, item_id, certain, other_wins, other_first in conflicts:
+        kmi_other = km.keymap_items.from_id(item_id) if certain else None
+        if kmi_other is not None:
+            others.append((kmi_other, other_wins, other_first))
+    if not others:
+        return
+
+    winners = [entry for entry in others if entry[1]]
+    if winners:
+        title = keymap_item_conflict_title(km, winners[0][0])
+        if all(entry[2] for entry in winners):
+            one = "Same key as \"{:s}\", which is listed first and runs instead"
+            more = "Same key as \"{:s}\" and {:d} more, which are listed first and run instead"
+        else:
+            # A key press that another shortcut handles never becomes a click or a drag, listed first or not.
+            one = "Same key as \"{:s}\", which runs instead"
+            more = "Same key as \"{:s}\" and {:d} more, which run instead"
+        count = len(winners)
+    else:
+        title = keymap_item_conflict_title(km, others[0][0])
+        one = "Same key as \"{:s}\", which only runs when this one can't"
+        more = "Same key as \"{:s}\" and {:d} more, which only run when this one can't"
+        count = len(others)
+    if count == 1:
+        text = iface_(one).format(title)
+    else:
+        text = iface_(more).format(title, count - 1)
+
+    row = layout.row()
+    row.separator(factor=2.0)
+    # The shortcut that wins gets a hint, the one that loses a warning.
+    row.label(text=text, icon='ERROR' if winners else 'INFO', translate=False)
+
+    blockers = keymap_item_blockers(km, kmi)
+    if blockers:
+        # Same columns as the row above, so the button sits under the key.
+        split = layout.split()
+        split.row()
+        row = split.row()
+        if len(blockers) == 1:
+            label = iface_("Disable \"{:s}\"").format(keymap_item_conflict_title(km, blockers[0]))
+        else:
+            label = iface_("Disable {:d} Shortcuts").format(len(blockers))
+        row.operator("preferences.keyitem_conflict_disable", text=label, translate=False).item_id = kmi.id
+        row.separator(factor=1.0)
+
+
+def _draw_conflicts_status(display_keymaps, layout):
+    """
+    The line above the list of conflicts, and the "show all" button while it shows one shortcut.
+    Returns the set of (key map key, item id) to list, and a function that fills the line once the list
+    is known, with the number of pairs shown or with why there are none.
+    """
+    global _kmi_conflict_focus
+    conflicts, pairs = keymap_conflicts(display_keymaps)
+
+    focus = _kmi_conflict_focus
+    if focus is not None and focus not in conflicts:
+        # Fixed in the meantime.
+        focus = _kmi_conflict_focus = None
+    if focus is None:
+        items = set(conflicts)
+    else:
+        layout.operator("preferences.keyitem_conflict_show", text="Show All Conflicts").item_id = -1
+        items = {focus}
+        items.update((entry[0], entry[1]) for entry in conflicts[focus])
+    row = layout.row()
+
+    def fill(shown, narrowed):
+        """`shown`: the (key map key, item id) that are listed, `narrowed`: a search or filter is on."""
+        count = sum(1 for item_a, item_b in pairs if item_a in shown or item_b in shown)
+        if count:
+            row.label(text=iface_("Conflicts: {:d}").format(count), translate=False)
+        elif narrowed or conflicts:
+            row.label(text="No conflicting shortcut matches the filters", icon='INFO')
+        else:
+            row.label(text="None of your changed or add-on shortcuts share a key", icon='INFO')
+
+    return items, fill
+# BFA - end of the shortcut conflicts.
+
 
 def draw_hierarchy(display_keymaps, layout):
     from bl_keymap_utils import keymap_hierarchy
@@ -1401,20 +1938,30 @@ def draw_keymaps(context, layout):
     filter_text = spref.filter_text.strip()
     # BFA - the add-on shortcuts filter lists the shortcuts like a search does (#7151).
     # Names are cleared too, they go stale after a language change or an add-on reload.
-    global _draw_addon_labels
+    global _in_keymap_editor
     _kmi_addon_index_cache.clear()
     _kmi_addon_name_cache.clear()
     filter_addons = wm.keymap_filter_addons
-    _draw_addon_labels = True
+    # BFA - the conflicts are found again for every draw, since keys can change at any time (#7152).
+    global _kmi_conflict_cache, _kmi_conflict_focus
+    _kmi_conflict_cache = None
+    _kmi_default_events_cache["signature"] = None
+    filter_conflicts = wm.keymap_filter_conflicts
+    if not filter_conflicts:
+        _kmi_conflict_focus = None
+    _in_keymap_editor = True
     try:
-        if filter_text or filter_addons:
+        if filter_text or filter_addons or filter_conflicts:
             filter_text = filter_text.lower()
-            ok = draw_filtered(display_keymaps, filter_type, filter_text, layout, filter_addons=filter_addons)
+            ok = draw_filtered(
+                display_keymaps, filter_type, filter_text, layout,
+                filter_addons=filter_addons, filter_conflicts=filter_conflicts,
+            )
         else:
             draw_hierarchy(display_keymaps, layout)
             ok = True
     finally:
-        _draw_addon_labels = False
+        _in_keymap_editor = False
 
     # go back and fill in rowsub
     # BFA - half of the row for the radio buttons, half for the search field and the Filters dropdown (#7151).
@@ -1435,14 +1982,17 @@ def draw_keymaps(context, layout):
     elif spref.filter_type == 'KEY':
         search_placeholder = iface_("Search by Key-Binding")
     searchrow.prop(spref, "filter_text", text="", icon='VIEWZOOM', placeholder=search_placeholder)
-    # BFA - dropdown with the filters, only the icon while none is on, the add-on filter is the only one for now
+    # BFA - dropdown with the filters, only the icon while none is on, the names of the filters that are on
     # (#7151). To add a filter: add its property to `USERPREF_PT_keymap_filters` and a line to `active_filters`.
     active_filters = []
     if filter_addons:
         active_filters.append(iface_("Add-ons"))
+    if filter_conflicts:  # BFA - name of the conflicts filter in the dropdown button (#7152).
+        active_filters.append(iface_("Conflicts"))
     filterrow = rowsubsub.row(align=True)
     if active_filters:
-        filterrow.ui_units_x = 5.0  # Room for the names, else the button takes most of the search field.
+        # Room for the names, else the button takes most of the search field.
+        filterrow.ui_units_x = 5.0 if len(active_filters) == 1 else 9.0
     filterrow.popover(
         panel="USERPREF_PT_keymap_filters",
         text=", ".join(active_filters),
@@ -1450,7 +2000,7 @@ def draw_keymaps(context, layout):
         icon='FILTER',
     )
 
-    if not (filter_text or filter_addons):  # BFA - also hidden by the add-on shortcuts filter.
+    if not (filter_text or filter_addons or filter_conflicts):  # BFA - also hidden by the shortcut filters.
         # When the keyconfig defines its own preferences.
         kc_prefs = kc_active.preferences
         if kc_prefs is not None:

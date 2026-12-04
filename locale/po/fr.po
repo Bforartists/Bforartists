@@ -182304,3 +182304,114 @@ msgstr "La modification du raccourci n’a pas pu être annulée, les raccourcis
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
 msgstr "La modification du raccourci n’a pas pu être rétablie, les raccourcis de \"{:s}\" ont été réinitialisés"
+
+# BFA - machine translated, please review
+msgid "Conflicts"
+msgstr "Conflits"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show All Conflicts"
+msgstr "Afficher tous les conflits"
+
+# BFA - machine translated, please review
+msgid "Conflicts: {:d}"
+msgstr "Conflits : {:d}"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which is listed first and runs instead"
+msgstr "Même touche que « {:s} », qui est listé en premier et s’exécute à la place"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which are listed first and run instead"
+msgstr "Même touche que « {:s} » et {:d} autre(s), qui sont listés en premier et s’exécutent à la place"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which only runs when this one can't"
+msgstr "Même touche que « {:s} », qui ne s’exécute que lorsque celui-ci ne le peut pas"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which only run when this one can't"
+msgstr "Même touche que « {:s} » et {:d} autre(s), qui ne s’exécutent que lorsque celui-ci ne le peut pas"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which runs instead"
+msgstr "Même touche que « {:s} », qui s’exécute à la place"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which run instead"
+msgstr "Même touche que « {:s} » et {:d} autre(s), qui s’exécutent à la place"
+
+# BFA - machine translated, please review
+msgid "Disable \"{:s}\""
+msgstr "Désactiver « {:s} »"
+
+# BFA - machine translated, please review
+msgid "Disable {:d} Shortcuts"
+msgstr "Désactiver {:d} raccourcis"
+
+# BFA - machine translated, please review
+msgid "None of your changed or add-on shortcuts share a key"
+msgstr "Aucun de vos raccourcis modifiés ou ajoutés par des add-ons ne partage une touche"
+
+# BFA - machine translated, please review
+msgid "No conflicting shortcut matches the filters"
+msgstr "Aucun raccourci en conflit ne correspond aux filtres"
+
+# BFA - machine translated, please review
+msgid "Shortcut not found"
+msgstr "Raccourci introuvable"
+
+# BFA - machine translated, please review
+msgid "No shortcut to disable"
+msgstr "Aucun raccourci à désactiver"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show Shortcut Conflict"
+msgstr "Afficher le conflit de raccourci"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Disable Conflicting Shortcuts"
+msgstr "Désactiver les raccourcis en conflit"
+
+# BFA - machine translated, please review
+msgid "Same key as another shortcut of this key map. Click to list them"
+msgstr "Même touche qu’un autre raccourci de cette carte de touches. Cliquer pour les lister"
+
+# BFA - machine translated, please review
+msgid "May clash with a shortcut of another key map that is active at the same time. Click to list them"
+msgstr "Peut entrer en conflit avec un raccourci d’une autre carte de touches active en même temps. Cliquer pour les lister"
+
+# BFA - machine translated, please review
+msgid "Turn off the shortcuts that are listed before this one in its key map and use the same key, so this one runs"
+msgstr "Désactiver les raccourcis de cette carte de touches qui sont listés avant celui-ci et utilisent la même touche, pour que celui-ci s’exécute"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut, -1 to show all conflicts"
+msgstr "Identifiant du raccourci, -1 pour afficher tous les conflits"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut to keep"
+msgstr "Identifiant du raccourci à conserver"
+
+# BFA - machine translated, please review
+msgid "Disabled \"{:s}\""
+msgstr "« {:s} » désactivé"
+
+# BFA - machine translated, please review
+msgid "Disabled {:d} shortcuts"
+msgstr "{:d} raccourcis désactivés"
+
+# BFA - machine translated, please review
+msgid "Shortcut Conflicts"
+msgstr "Conflits de raccourcis"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
+msgstr "Afficher uniquement les raccourcis qui utilisent la même touche qu’un autre raccourci, de sorte que l’un des deux risque de ne jamais s’exécuter"
+
+# BFA - machine translated, please review
+msgid "Show all the shortcuts that share a key with another one"
+msgstr "Afficher tous les raccourcis qui partagent une touche avec un autre"

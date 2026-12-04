@@ -84604,3 +84604,114 @@ msgstr "Non è stato possibile annullare la modifica della scorciatoia, le scorc
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
 msgstr "Non è stato possibile ripetere la modifica della scorciatoia, le scorciatoie di \"{:s}\" sono state reimpostate"
+
+# BFA - machine translated, please review
+msgid "Conflicts"
+msgstr "Conflitti"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show All Conflicts"
+msgstr "Mostra tutti i conflitti"
+
+# BFA - machine translated, please review
+msgid "Conflicts: {:d}"
+msgstr "Conflitti: {:d}"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which is listed first and runs instead"
+msgstr "Stesso tasto di \"{:s}\", che è elencata per prima e viene eseguita al suo posto"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which are listed first and run instead"
+msgstr "Stesso tasto di \"{:s}\" e altri {:d}, che sono elencate per prime e vengono eseguite al loro posto"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which only runs when this one can't"
+msgstr "Stesso tasto di \"{:s}\", che viene eseguita solo quando questa non può"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which only run when this one can't"
+msgstr "Stesso tasto di \"{:s}\" e altri {:d}, che vengono eseguite solo quando questa non può"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which runs instead"
+msgstr "Stesso tasto di \"{:s}\", che viene eseguita al suo posto"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which run instead"
+msgstr "Stesso tasto di \"{:s}\" e altri {:d}, che vengono eseguite al loro posto"
+
+# BFA - machine translated, please review
+msgid "Disable \"{:s}\""
+msgstr "Disattiva \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "Disable {:d} Shortcuts"
+msgstr "Disattiva {:d} scorciatoie"
+
+# BFA - machine translated, please review
+msgid "None of your changed or add-on shortcuts share a key"
+msgstr "Nessuna delle tue scorciatoie modificate o degli add-on condivide un tasto"
+
+# BFA - machine translated, please review
+msgid "No conflicting shortcut matches the filters"
+msgstr "Nessuna scorciatoia in conflitto corrisponde ai filtri"
+
+# BFA - machine translated, please review
+msgid "Shortcut not found"
+msgstr "Scorciatoia non trovata"
+
+# BFA - machine translated, please review
+msgid "No shortcut to disable"
+msgstr "Nessuna scorciatoia da disattivare"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show Shortcut Conflict"
+msgstr "Mostra conflitto di scorciatoia"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Disable Conflicting Shortcuts"
+msgstr "Disattiva scorciatoie in conflitto"
+
+# BFA - machine translated, please review
+msgid "Same key as another shortcut of this key map. Click to list them"
+msgstr "Stesso tasto di un'altra scorciatoia di questa mappa tasti. Clic per elencarle"
+
+# BFA - machine translated, please review
+msgid "May clash with a shortcut of another key map that is active at the same time. Click to list them"
+msgstr "Può essere in conflitto con una scorciatoia di un'altra mappa tasti attiva nello stesso momento. Clic per elencarle"
+
+# BFA - machine translated, please review
+msgid "Turn off the shortcuts that are listed before this one in its key map and use the same key, so this one runs"
+msgstr "Disattiva le scorciatoie di questa mappa tasti elencate prima di questa che usano lo stesso tasto, così questa viene eseguita"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut, -1 to show all conflicts"
+msgstr "Identificatore della scorciatoia, -1 per mostrare tutti i conflitti"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut to keep"
+msgstr "Identificatore della scorciatoia da mantenere"
+
+# BFA - machine translated, please review
+msgid "Disabled \"{:s}\""
+msgstr "\"{:s}\" disattivata"
+
+# BFA - machine translated, please review
+msgid "Disabled {:d} shortcuts"
+msgstr "{:d} scorciatoie disattivate"
+
+# BFA - machine translated, please review
+msgid "Shortcut Conflicts"
+msgstr "Conflitti di scorciatoie"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
+msgstr "Mostra solo le scorciatoie che usano lo stesso tasto di un'altra scorciatoia, quindi una delle due potrebbe non essere mai eseguita"
+
+# BFA - machine translated, please review
+msgid "Show all the shortcuts that share a key with another one"
+msgstr "Mostra tutte le scorciatoie che condividono un tasto con un'altra"

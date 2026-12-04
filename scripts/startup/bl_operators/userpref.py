@@ -17,6 +17,7 @@ from bpy.props import (
 from bpy.app.translations import (
     pgettext_iface as iface_,
     pgettext_tip as rpt_,
+    pgettext_tip as tip_,  # BFA - tooltips of the shortcut conflicts (#7152).
 )
 
 
@@ -446,6 +447,88 @@ class PREFERENCES_OT_keyitem_remove(Operator):
         km.keymap_items.remove(kmi)
 
         context.preferences.is_dirty = True
+        return {'FINISHED'}
+
+
+class PREFERENCES_OT_keyitem_conflict_show(Operator):
+    """Same key as another shortcut of this key map. Click to list them"""
+    # BFA - lists the shortcuts of a conflict in the Keymap editor (#7152).
+    bl_idname = "preferences.keyitem_conflict_show"
+    bl_label = "Show Shortcut Conflict"
+
+    item_id: IntProperty(
+        name="Item Identifier",
+        description="Identifier of the shortcut, -1 to show all conflicts",
+        default=-1,
+    )
+    # BFA - only for the tooltip, the two kinds of conflict look the same on the button (#7152).
+    same_keymap: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
+
+    @classmethod
+    def description(cls, context, properties):
+        if properties.item_id == -1:
+            return tip_("Show all the shortcuts that share a key with another one")
+        if properties.same_keymap:
+            return tip_("Same key as another shortcut of this key map. Click to list them")
+        return tip_(
+            "May clash with a shortcut of another key map that is active at the same time. Click to list them"
+        )
+
+    def execute(self, context):
+        import rna_keymap_ui
+        wm = context.window_manager
+        km = getattr(context, "keymap", None)
+        kmi = km.keymap_items.from_id(self.item_id) if (km is not None and self.item_id != -1) else None
+
+        wm.keymap_filter_conflicts = True
+        if kmi is not None:
+            # One shortcut and its partners: the search and the add-on filter would hide the partners.
+            wm.keymap_filter_addons = False
+            if getattr(context.space_data, "filter_text", None):
+                context.space_data.filter_text = ""
+        rna_keymap_ui.keymap_conflict_focus_set(km, kmi)
+        return {'FINISHED'}
+
+
+class PREFERENCES_OT_keyitem_conflict_disable(Operator):
+    """Turn off the shortcuts that are listed before this one in its key map and use the same key, so this one runs"""
+    # BFA - one-click fix for a shortcut conflict (#7152).
+    bl_idname = "preferences.keyitem_conflict_disable"
+    bl_label = "Disable Conflicting Shortcuts"
+
+    item_id: IntProperty(
+        name="Item Identifier",
+        description="Identifier of the shortcut to keep",
+    )
+
+    @classmethod
+    def poll(cls, context):
+        return getattr(context, "keymap", None) is not None
+
+    def execute(self, context):
+        import rna_keymap_ui
+        km = context.keymap
+        kmi = km.keymap_items.from_id(self.item_id)
+        if kmi is None:
+            self.report({'ERROR'}, "Shortcut not found")
+            return {'CANCELLED'}
+
+        # Found again from the key map as it is now, not from what the last draw knew. Only the shortcuts
+        # of this key map that are listed before this one: the ones of other key maps may be needed there.
+        blockers = rna_keymap_ui.keymap_item_blockers(km, kmi, refresh=True)
+        if not blockers:
+            self.report({'INFO'}, "No shortcut to disable")
+            return {'CANCELLED'}
+
+        titles = [rna_keymap_ui.keymap_item_conflict_title(km, kmi_other) for kmi_other in blockers]
+        for kmi_other in blockers:
+            kmi_other.active = False
+
+        context.preferences.is_dirty = True
+        if len(titles) == 1:
+            self.report({'INFO'}, rpt_("Disabled \"{:s}\"").format(titles[0]))
+        else:
+            self.report({'INFO'}, rpt_("Disabled {:d} shortcuts").format(len(titles)))
         return {'FINISHED'}
 
 
@@ -1437,6 +1520,8 @@ classes = (
     PREFERENCES_OT_keyconfig_remove,
     PREFERENCES_OT_keyconfig_test,
     PREFERENCES_OT_keyitem_add,
+    PREFERENCES_OT_keyitem_conflict_disable,  # BFA
+    PREFERENCES_OT_keyitem_conflict_show,  # BFA
     PREFERENCES_OT_keyitem_remove,
     PREFERENCES_OT_keyitem_restore,
     PREFERENCES_OT_keymap_undo,  # BFA - Undo and Redo for keymap changes (#7153)

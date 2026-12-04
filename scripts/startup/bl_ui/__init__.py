@@ -175,6 +175,13 @@ def register():
         description="Show only the shortcuts that add-ons have added",
     )
 
+    # BFA - lists the shortcuts that share a key with another one (#7152).
+    WindowManager.keymap_filter_conflicts = BoolProperty(
+        name="Shortcut Conflicts",
+        description="Show only the shortcuts that use the same key as another shortcut, "
+        "so one of them may never run",
+    )
+
     WindowManager.addon_search = StringProperty(
         name="Filter",
         description="Filter by add-on name, author & category",
