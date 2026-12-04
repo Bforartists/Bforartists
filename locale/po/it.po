@@ -85022,12 +85022,12 @@ msgid "Nothing was changed"
 msgstr "Non è stato modificato nulla"
 
 # BFA - machine translated, please review
-msgid "{:d} shortcuts do not have the searched text in their name and are unticked"
-msgstr "{:d} scorciatoie non hanno il testo cercato nel nome e non sono selezionate"
+msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
+msgstr "{:d} scorciatoie non hanno le parole cercate come parole intere nel nome e non sono selezionate"
 
 # BFA - machine translated, please review
-msgid "1 shortcut does not have the searched text in its name and is unticked"
-msgstr "1 scorciatoia non ha il testo cercato nel nome e non è selezionata"
+msgid "1 shortcut does not have the searched words as whole words in its name and is unticked"
+msgstr "1 scorciatoia non ha le parole cercate come parole intere nel nome e non è selezionata"
 
 # BFA - machine translated, please review
 msgid "{:d} mouse or turned off shortcuts are unticked"

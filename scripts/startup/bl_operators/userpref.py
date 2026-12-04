@@ -542,7 +542,7 @@ class PREFERENCES_PG_keyitems_target(PropertyGroup):
         description="Give this shortcut the new key. Untick it to leave it as it is",
         default=True,
     )
-    # BFA - the search matches this shortcut only in part, so it started unticked (#7155).
+    # BFA - the title lacks the searched words as whole words, so it started unticked (#7155).
     partial: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
     # BFA - this shortcut uses the mouse or is turned off, so it started unticked (#7155).
     held: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})

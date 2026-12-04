@@ -82803,12 +82803,12 @@ msgid "Nothing was changed"
 msgstr "Nada foi alterado"
 
 # BFA - machine translated, please review
-msgid "{:d} shortcuts do not have the searched text in their name and are unticked"
-msgstr "{:d} atalhos não têm o texto procurado no nome e não estão marcados"
+msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
+msgstr "{:d} atalhos não têm as palavras procuradas como palavras inteiras no nome e não estão marcados"
 
 # BFA - machine translated, please review
-msgid "1 shortcut does not have the searched text in its name and is unticked"
-msgstr "1 atalho não tem o texto procurado no nome e não está marcado"
+msgid "1 shortcut does not have the searched words as whole words in its name and is unticked"
+msgstr "1 atalho não tem as palavras procuradas como palavras inteiras no nome e não está marcado"
 
 # BFA - machine translated, please review
 msgid "{:d} mouse or turned off shortcuts are unticked"

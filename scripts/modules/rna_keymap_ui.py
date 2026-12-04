@@ -2070,6 +2070,28 @@ def _kmi_takes_key(kmi):
     )
 
 
+# BFA - Han, Hiragana and Katakana: the languages that do not put spaces between words (#7155).
+_UNSPACED_RE = re.compile("[぀-ヿㇰ-ㇿ㐀-䶿一-鿿ｦ-ﾟ𠀀-𪛟]")
+
+
+def _title_has_words(title, words):
+    """See `_kmi_title_has_words`, for a title as text."""
+    # BFA - a translated title of such a language is one long "word" of the word split below, so a search that
+    # holds these characters must be a part of the title as it is typed, else the row is listed but never ticked.
+    text = " ".join(words).strip().lower()
+    if _UNSPACED_RE.search(text):
+        return text in title.lower()
+    phrase = []
+    for word in words:
+        parts = re.findall(r"[^\W_]+", word.lower())
+        if not parts:
+            return False
+        phrase.extend(parts)
+    title_words = re.findall(r"[^\W_]+", title.lower())
+    count = len(phrase)
+    return any(title_words[start:start + count] == phrase for start in range(len(title_words) - count + 1))
+
+
 def _kmi_title_has_words(km, kmi, words):
     """
     Whether the words of the search are whole words of the readable title of the shortcut, next to each other and
@@ -2077,19 +2099,12 @@ def _kmi_title_has_words(km, kmi, words):
     All"), in any case. Punctuation splits words, so "(de)select" is found in "(De)select All". The title is
     `keymap_item_title`: the list adds a bracketed hint to the title of some rows, which is not looked at. Not
     the key map name and not the API name of the operator either: "move" is in "Remove Modifier" and in
-    `text.move`, "all" in "Metaball". A search word that has no letter or digit ("-", ":") matches nothing.
+    `text.move`, "all" in "Metaball". A search word that has no letter or digit ("-", ":") matches nothing. A
+    search with Han, Hiragana or Katakana characters (no spaces between words) must be a part of the title.
     """
     # BFA - a phrase match, not "every word somewhere": a search of two words that sit apart in a long title is
     # not what the user typed, and ticking it by default would give that shortcut a key by chance (#7155).
-    phrase = []
-    for word in words:
-        parts = re.findall(r"[^\W_]+", word.lower())
-        if not parts:
-            return False
-        phrase.extend(parts)
-    title_words = re.findall(r"[^\W_]+", keymap_item_title(km, kmi).lower())
-    count = len(phrase)
-    return any(title_words[start:start + count] == phrase for start in range(len(title_words) - count + 1))
+    return _title_has_words(keymap_item_title(km, kmi), words)
 
 
 def keymap_listed_ticked(km, kmi, words=None):
@@ -2109,7 +2124,7 @@ def keymap_listed_ticked(km, kmi, words=None):
 
 
 def keymap_listed_partial(km, kmi, words=None):
-    """Whether the shortcut starts unticked only because the words of the search match in part, see above."""
+    """Whether the shortcut starts unticked only because its title lacks the searched words as whole words."""
     return bool(words) and kmi.active and kmi.map_type == 'KEYBOARD' and not _kmi_title_has_words(km, kmi, words)
 
 
@@ -2786,12 +2801,12 @@ def draw_set_key_dialog(layout, op):
     partial = sum(1 for tick, _km, _kmi in rows if tick.partial and not tick.use)
     if partial:
         layout.label(
-            text=iface_("{:d} shortcuts do not have the searched text in their name and are unticked").format(
+            text=iface_("{:d} shortcuts do not have the searched words as whole words in their name and are unticked").format(
                 partial,
-            ) if partial > 1 else iface_("1 shortcut does not have the searched text in its name and is unticked"),
+            ) if partial > 1 else iface_("1 shortcut does not have the searched words as whole words in its name and is unticked"),
             translate=False,
         )
-    held = sum(1 for tick, _km, _kmi in rows if getattr(tick, "held", False) and not tick.use)
+    held = sum(1 for tick, _km, _kmi in rows if tick.held and not tick.use)
     if held:
         layout.label(
             text=iface_("{:d} mouse or turned off shortcuts are unticked").format(held) if held > 1 else

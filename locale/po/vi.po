@@ -180682,12 +180682,12 @@ msgid "Nothing was changed"
 msgstr "Không có gì được thay đổi"
 
 # BFA - machine translated, please review
-msgid "{:d} shortcuts do not have the searched text in their name and are unticked"
-msgstr "{:d} phím tắt không có văn bản đã tìm trong tên và không được đánh dấu"
+msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
+msgstr "{:d} phím tắt không có từ đã tìm dưới dạng từ nguyên vẹn trong tên và không được đánh dấu"
 
 # BFA - machine translated, please review
-msgid "1 shortcut does not have the searched text in its name and is unticked"
-msgstr "1 phím tắt không có văn bản đã tìm trong tên và không được đánh dấu"
+msgid "1 shortcut does not have the searched words as whole words in its name and is unticked"
+msgstr "1 phím tắt không có từ đã tìm dưới dạng từ nguyên vẹn trong tên và không được đánh dấu"
 
 # BFA - machine translated, please review
 msgid "{:d} mouse or turned off shortcuts are unticked"
