@@ -183094,6 +183094,22 @@ msgid "{:s} Off"
 msgstr "{:s}: выкл."
 
 # BFA - machine translated, please review
+msgid "Shortcuts from Add-ons"
+msgstr "Горячие клавиши аддонов"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "Показывать только горячие клавиши, добавленные аддонами"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "Ни один аддон не добавил горячих клавиш"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "Ни одна горячая клавиша аддона не соответствует поиску"
+
+# BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Undo Shortcut Change"
 msgstr "Отменить изменение сочетания клавиш"

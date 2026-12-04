@@ -142,6 +142,7 @@ def register():
     properties_paint_common.register()
 
     from bpy.props import (
+        BoolProperty,  # BFA - for the Keymap editor filter.
         EnumProperty,
         StringProperty,
     )
@@ -166,6 +167,13 @@ def register():
 
         items.extend([(cat, cat, "") for cat in sorted(items_unique)])
         return items
+
+    # BFA - filter of the Keymap editor, kept here and not in the editor so nothing new is stored
+    # in files that Blender reads (#7151).
+    WindowManager.keymap_filter_addons = BoolProperty(
+        name="Shortcuts from Add-ons",
+        description="Show only the shortcuts that add-ons have added",
+    )
 
     WindowManager.addon_search = StringProperty(
         name="Filter",

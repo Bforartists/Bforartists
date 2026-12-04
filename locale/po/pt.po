@@ -153474,6 +153474,22 @@ msgid "{:s} Off"
 msgstr "{:s} desligado"
 
 # BFA - machine translated, please review
+msgid "Shortcuts from Add-ons"
+msgstr "Atalhos de add-ons"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that add-ons have added"
+msgstr "Mostrar apenas os atalhos adicionados por add-ons"
+
+# BFA - machine translated, please review
+msgid "No add-on has added a shortcut"
+msgstr "Nenhum add-on adicionou um atalho"
+
+# BFA - machine translated, please review
+msgid "No shortcut of an add-on matches the search"
+msgstr "Nenhum atalho de add-on corresponde à pesquisa"
+
+# BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Undo Shortcut Change"
 msgstr "Desfazer alteração de atalho"
