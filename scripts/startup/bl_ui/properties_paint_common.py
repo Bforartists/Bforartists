@@ -2603,6 +2603,85 @@ def unregister():
     bpy.types.ASSETSHELF_PT_filter.remove(brush_asset_shelf_filter_draw)
 
 
+# BFA - brush controls of the Brush menus (#5931). The menu shows a hotkey only when the operator properties equal
+# the properties of the keymap item exactly, so every property of the radial control items of the keymaps is set here.
+# The keymap presets are versioned on load (bl_keymap_utils/versioning.py): use_secondary and
+# fill_color_override_test_path are rewritten from unified_paint_settings.use_unified_* to brush.use_unified_*,
+# so the menu entries use the rewritten paths.
+def _draw_radial_control(layout, text, icon, paint, prop, *, unified=None, mask=False, color=False, zoom=False):
+    brush_path = "tool_settings.{:s}.brush".format(paint)
+    unified_path = "tool_settings.{:s}.unified_paint_settings".format(paint)
+
+    props = layout.operator("wm.radial_control", text=text, icon=icon)
+    props.data_path_primary = "{:s}.{:s}".format(brush_path, prop)
+    props.data_path_secondary = "{:s}.{:s}".format(unified_path, unified) if unified else ""
+    props.use_secondary = "{:s}.use_unified_{:s}".format(brush_path, unified) if unified else ""
+    props.rotation_path = "{:s}.{:s}.angle".format(brush_path, "mask_texture_slot" if mask else "texture_slot")
+    props.color_path = "{:s}.cursor_color_add".format(brush_path)
+    props.fill_color_path = "{:s}.color".format(brush_path) if color else ""
+    props.fill_color_override_path = "{:s}.color".format(unified_path) if color else ""
+    props.fill_color_override_test_path = "{:s}.use_unified_color".format(brush_path) if color else ""
+    props.zoom_path = "space_data.zoom" if zoom else ""
+    props.image_id = brush_path
+    props.secondary_tex = mask
+    props.release_confirm = True
+
+
+# paint: "image_paint", "vertex_paint", "weight_paint" or "sculpt", the tool_settings member of the mode.
+def draw_brush_radial_controls(layout, paint):
+    # The image paint keymap items also set the zoom path and use the mask texture angle as rotation.
+    is_image = paint == "image_paint"
+    color = paint in {"image_paint", "vertex_paint"}
+
+    _draw_radial_control(layout, "Brush Radius", "BRUSHSIZE", paint, "size",
+                         unified="size", mask=is_image, color=color, zoom=is_image)
+    _draw_radial_control(layout, "Brush Strength", "BRUSHSTRENGTH", paint, "strength",
+                         unified="strength", mask=is_image, color=color)
+    if paint == "weight_paint":
+        _draw_radial_control(layout, "Brush Weight", "MOD_VERTEX_WEIGHT", paint, "weight", unified="weight")
+        return
+    _draw_radial_control(layout, "Texture Brush Angle", "BRUSHANGLE", paint, "texture_slot.angle", color=color)
+    if is_image:
+        _draw_radial_control(layout, "Mask Texture Brush Angle", "BRUSHANGLE", paint, "mask_texture_slot.angle",
+                             mask=True, color=color)
+        layout.operator("paint.brush_colors_flip", icon="FILE_REFRESH")
+
+
+# BFA - shared by VIEW3D_MT_brush and IMAGE_MT_brush, so both show the stencil entries and their hotkeys (#5931).
+# The properties set here must match the keymap items exactly or the menu shows no shortcut.
+def draw_stencil_texture_controls(layout, brush):
+    if brush.texture_slot.map_mode == "STENCIL":
+        layout.separator()
+
+        layout.operator(
+            "brush.stencil_control", text="Move Stencil Texture", icon="TRANSFORM_MOVE"
+        ).mode = "TRANSLATION"
+        layout.operator(
+            "brush.stencil_control", text="Rotate Stencil Texture", icon="TRANSFORM_ROTATE"
+        ).mode = "ROTATION"
+        layout.operator(
+            "brush.stencil_control", text="Scale Stencil Texture", icon="TRANSFORM_SCALE"
+        ).mode = "SCALE"
+        layout.operator("brush.stencil_reset_transform", text="Reset Stencil Texture position", icon="RESET")
+
+    if brush.mask_texture_slot.map_mode == "STENCIL":
+        layout.separator()
+
+        for text, icon, mode in (
+            ("Move Stencil Mask Texture", "TRANSFORM_MOVE", "TRANSLATION"),
+            ("Rotate Stencil Mask Texture", "TRANSFORM_ROTATE", "ROTATION"),
+            ("Scale Stencil Mask Texture", "TRANSFORM_SCALE", "SCALE"),
+        ):
+            props = layout.operator("brush.stencil_control", text=text, icon=icon)
+            props.mode = mode
+            props.texmode = "SECONDARY"
+        layout.operator(
+            "brush.stencil_reset_transform",
+            text="Reset Stencil Mask Texture position",
+            icon="RESET",
+        ).mask = True
+
+
 if __name__ == "__main__":  # only for live edit.
     from bpy.utils import register_class
 

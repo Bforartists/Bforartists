@@ -183154,3 +183154,23 @@ msgstr "Не удалось отменить изменение сочетани
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
 msgstr "Не удалось повторить изменение сочетания клавиш, сочетания клавиш в \"{:s}\" сброшены"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mask Texture Brush Angle"
+msgstr "Угол текстуры маски кисти"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Weight"
+msgstr "Вес кисти"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Radius"
+msgstr "Радиус кисти"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Color Picker"
+msgstr "Цветовая пипетка"

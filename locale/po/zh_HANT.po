@@ -113759,3 +113759,23 @@ msgstr "無法復原快捷鍵變更，\"{:s}\" 的快捷鍵已重設"
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
 msgstr "無法重做快捷鍵變更，\"{:s}\" 的快捷鍵已重設"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mask Texture Brush Angle"
+msgstr "遮罩紋理筆刷角度"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Weight"
+msgstr "筆刷權重"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Radius"
+msgstr "筆刷半徑"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Color Picker"
+msgstr "揀色器"

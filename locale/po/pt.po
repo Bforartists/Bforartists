@@ -153534,3 +153534,23 @@ msgstr "Não foi possível desfazer a alteração do atalho, os atalhos de \"{:s
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
 msgstr "Não foi possível refazer a alteração do atalho, os atalhos de \"{:s}\" foram repostos"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mask Texture Brush Angle"
+msgstr "Ângulo do pincel de textura de máscara"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Weight"
+msgstr "Peso do pincel"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Radius"
+msgstr "Raio do Pincel"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Color Picker"
+msgstr "Selector de Cor"

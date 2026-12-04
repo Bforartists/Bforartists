@@ -182304,3 +182304,23 @@ msgstr "La modification du raccourci n’a pas pu être annulée, les raccourcis
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
 msgstr "La modification du raccourci n’a pas pu être rétablie, les raccourcis de \"{:s}\" ont été réinitialisés"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mask Texture Brush Angle"
+msgstr "Angle de la texture de masque de la brosse"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Weight"
+msgstr "Poids de la brosse"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Radius"
+msgstr "Rayon de la brosse"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Color Picker"
+msgstr "Sélecteur de couleur"
