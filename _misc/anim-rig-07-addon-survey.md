@@ -39,6 +39,7 @@ is marked **(not on the page)**. Prices and sales counts are as listed that day.
 | 🔁 Retargeting | Retarget, Bulletproof Retarget | "The one that moves is the source." Preview live, then bake | None found |
 | 〰️ Paths | Editable Motion Paths | Edit motion with the same keys and falloff as editing a mesh | Hotkey-first |
 | 🎞️ Clips | Moveset | Clips with sliders (tempo, energy, mood) that bake to plain actions | None found |
+| 🚶 Animation toolbar | AnimEasy | Ghosts of the last and next pose. Drag along a path to fix spacing and eases. Props that follow a hand. Walk along a path | Its own Graph Editor layout, and layers on top of Blender's |
 
 ## 1. 🔲 What "white box" means here
 
@@ -880,6 +881,54 @@ and should say where they came from.
 Not checked: whether the T1 prototype is published and under what licence, the speakers' slides,
 and anything shown but not said.
 
+# Part 4. A later look, December 2026
+
+Added 4 December 2026. One more paid add-on, read from its home page and features page on that day.
+Nothing was bought, installed or run. Parts 1 to 3 are unchanged. Sections 21 to 23 below now cover
+all four parts.
+
+## A1. 🚶 AnimEasy: a whole animation toolbar
+
+*Mini $39 a year (one machine, over 60 tools), Pro $59 a year (two machines), Lifetime $119 (two machines). AnimEasy's own Editable Motion Paths (not the free extension in section 20) is $25 on its own. Licence type not stated. Blender 4.0 and newer. AnimEasy's Editable Motion Paths needs Blender 5.0 or newer.*
+
+### What it does
+
+It works with standard armatures and objects, Rigify and custom rigs. From the pages read:
+
+- **Foot Work.** Set a path and the character walks along it. Editing the path changes the route without keying each step again.
+- **Ghosts.** Shows the last and next poses in the 3D View while posing. **Create Ghost Curve** shows previous positions as a curve in the viewport.
+- **Editable Motion Paths + Eases.** Click the motion path and drag to fix the arc. Drag along it to fix spacing and eases. All in the 3D View, without the Graph Editor.
+- **Easy Grab.** Sets up a Child Of constraint so an object follows the hand while held and stays put when released. **Sword Control** animates the tip and the hand follows.
+- **Selection Buttons**, with **Select Opposite**. **Fast IK/FK Switcher**: switches without the limb jumping. The site says it reads the rig structure, not bone names.
+- **Copy and paste.** Paste Pose Flipped, Paste Selected Keys Flipped, Mirror Selected Keys, and **Transfer Motion** (copy motion with its curves from one body part or character to another).
+- **Graph Editor.** Tabbed Splines (curves of arm, spine and head in tabs), Find Animated Curves (hides flat channels), Clean Up Curves, and many key tools (breakdowner, ease, smooth, push and pull, snap, share key times).
+- **Also.** Easy Silhouette, Retiming Tool, Match Key Timing, Animation Layers (a layer with weight, mute, solo and lock), bake tools, and Global Offset (named, not explained).
+- A toolbar in the animation editors. Tools can be hidden.
+
+### How it does it, and what that costs
+
+The pages do not say how ghosts are built or how fast they are, how flipping maps left to right,
+whether it is Python, or what it leaves in the file **(not on the page)**. The maintainer also saw
+collision, shrinkwrap-like and ragdoll-like behaviour in demos. Seen in demos by us, not described on
+the pages read.
+
+### Ideas for our proposal
+
+The maintainer's reading: very close to what we want, a strong add-on, and we go ahead with our plan.
+Nothing here changes the order.
+
+| Idea | Level | Where |
+|---|---|---|
+| **Ghosts of the last and next pose.** Reference only, as a check on the ghost design | 🧩 | Tier 1 Motion View, ghosts |
+| **Drag across the path to fix the arc, along it to fix spacing and eases.** Reference only. Our Shape and Timing locks cover the same ground | 🖐️ | Tier 1 Motion View, editable paths, and section 20 above |
+| **Props that follow a hand while held and stay when released.** Reference only. This matches the existing "Pick Up and Release" idea in section 4 | 🧩 | Tier 3 Puppet Posing, pins to props |
+| **Walk along a path.** Nice to have later. Draw or edit a path, the character walks it, editing the path changes the route. Foot Work is the reference | 🖐️ | Tier 4 Performance, Pose Assist and Tweening, next to the floor path idea |
+| **Collisions with other objects, and controls that stay on a surface.** Nice to have later. Floor and body collisions are already planned as Smart collisions | 🎛️ | Tier 4, under Smart collisions |
+| **Paste flipped.** Already covered: it exists in Blender for poses and keys. Matching and mirror pairs are planned | | Tier 3 Puppet Posing |
+| **Already covered.** Silhouette: the Viewport Silhuette Toggle in the 3D View header, from Power User Tools (`bfa_power_user_tools`). Retiming is planned as native handles | | Tier 1, retiming handles |
+
+**What to leave.** Reorganising the Graph Editor (tabbed curves, hiding flat channels) and animation layers as an add-on feature. The Graph Editor keeps its own channel list and layout. Its only addition is the planned Tool Shelf, which mirrors the header menus. We add gizmos first, starting with the transform box. For layers we use the NLA, which Tier 1 modernises.
+
 ## 21. 🧭 What this changes in the plan
 
 Additions by tier. None changes the tier order. Tier numbers follow `anim-rig-06` after the reorder of 25 November 2026: animation is Tier 1, the rigging kit is Tier 2. The first table (part 1) is accepted and is now in
@@ -915,9 +964,11 @@ Additions by tier. None changes the tier order. Tier numbers follow `anim-rig-06
 | **5 Creatures, Machines, Kits** | Bendy parts. Simulated chain from native cloth. Secondary motion parts with presets. Face part that authors the 52 standard shape keys. Drivers by demonstration. Correctives by posing. Bulge helper. Edit control shapes on the rig | CloudRig, Simply Cloth, Faceit, Easy Driver, X-Muscle, Auto-Rig Pro |
 | **6 More Puppetry Inputs** | Face capture connects to the standard shape keys with no mapping. Mix takes by face region | Faceit |
 
+**From part 4 (4 December 2026, accepted):** nothing changes in the order. The ghost, path and prop ideas are reference for work already planned in Tiers 1 and 3. Two nice to haves are noted in Tier 4, not scheduled: collisions with other objects and controls that stay on a surface, and walking along a path. One decision: the Graph Editor keeps its own layout, and gizmos come first (AnimEasy).
+
 ## 22. 📣 What this says about the opportunity
 
-- Bought separately, the add-ons surveyed here cost about 300 US dollars in total at single-user prices.
+- Bought separately, the add-ons in parts 1 and 2 cost about 300 US dollars in total at single-user prices.
 - Each covers one slice. None joins rigging, posing, ghosts, tweening and clips through one shared
   description of the rig.
 - The two most powerful (FreeIK, Blaze Puppeteer) take over part of the rig or the file. An
@@ -927,7 +978,7 @@ Additions by tier. None changes the tier order. Tier numbers follow `anim-rig-06
   The work for us is to choose, integrate and give them a point-and-click face, more than to invent.
 - Auto-Rig Pro, with over 71,000 sales, shows how large the demand for easier rigging is.
 - Several are one-author tools at a low price. Some authors may welcome their ideas, or their code,
-  landing in a free application. All but the character kit are listed as GPL.
+  landing in a free application. Of parts 1 and 2, all but the character kit are listed as GPL.
 
 ## 23. ❓ Not checked
 
@@ -946,6 +997,9 @@ Additions by tier. None changes the tier order. Tier numbers follow `anim-rig-06
 - How heavy CloudRig's rigs are against the "four levels deep" rule.
 - Several pages contradict themselves on supported Blender versions or licence (Easy Driver, Bone Aligner, BlenRig, X-Muscle).
 - Reviews are thin everywhere: most of these products show fewer than a dozen ratings and no written reviews.
+- Part 4, AnimEasy: only the home and features pages were read, on 4 December 2026. Nothing was installed or run.
+- Collision, shrinkwrap-like and ragdoll-like behaviour were seen in demos by us. They are not described on the pages read, so they are not a stated feature.
+- How its ghosts are built, how flipping maps sides, whether it is Python, what it stores in the file, its licence, and what "Global Offset" does.
 
 ## Sources
 
@@ -981,5 +1035,6 @@ Additions by tier. None changes the tier order. Tier numbers follow `anim-rig-06
 - Bulletproof Retarget: https://extensions.blender.org/add-ons/bulletproof-retarget/
 - Editable Motion Paths: https://extensions.blender.org/add-ons/editable-motion-paths/
 - Moveset: https://extensions.blender.org/add-ons/moveset/
+- AnimEasy (read 4 December 2026): https://animeasy.pro/ and https://animeasy.pro/features/
 
 Part 3, recordings on the Blender channel (captions only): `youtube.com/watch?v=CTX9lB95e40` (Rigify), `youtube.com/watch?v=IgUhwbDrUAI` (CloudRig), `youtube.com/watch?v=WvJKzSva5Xc` (mouth rig), `youtube.com/watch?v=M2J_fQNLDfg` (motion sculpting).
