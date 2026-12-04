@@ -376,16 +376,22 @@ static void wm_usd_export_draw(bContext *C, wmOperator *op)
     }
     sub->prop(ptr, "export_animation", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     if (RNA_boolean_get(ptr, "export_animation")) {
-      sub->prop(ptr, "incremental_frames", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+      ui::Layout &frames = sub->column(true);
+      frames.use_property_split_set(true); /* bfa - number field, label in front */
+      frames.prop(ptr, "incremental_frames", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     }
 
     sub = &col->column(true, IFACE_("Blender Data"));
     sub->use_property_split_set(false);  // bfa
     sub->prop(ptr, "export_custom_properties", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     ui::Layout *props_col = &sub->column(true);
-    props_col->prop(ptr, "custom_properties_namespace", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-    props_col->prop(ptr, "author_blender_name", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     props_col->active_set(RNA_boolean_get(op->ptr, "export_custom_properties"));
+    /* bfa - the namespace text field keeps split on, only the checkbox floats left. */
+    props_col->use_property_split_set(true);
+    props_col->prop(ptr, "custom_properties_namespace", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    ui::Layout &props_checks = props_col->column(true);
+    props_checks.use_property_split_set(false);
+    props_checks.prop(ptr, "author_blender_name", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     sub->prop(ptr, "allow_unicode", UI_ITEM_NONE, std::nullopt, ICON_NONE);
 
     sub = &col->column(true, IFACE_("File References"));
@@ -393,8 +399,11 @@ static void wm_usd_export_draw(bContext *C, wmOperator *op)
     sub->prop(ptr, "relative_paths", UI_ITEM_NONE, std::nullopt, ICON_NONE);
 
     col = &panel->column(false);
-    col->use_property_split_set(false);  // bfa
-    col->prop(ptr, "convert_orientation", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    /* bfa - checkbox floats left, split off for the checkbox only so the dropdowns and the number
+     * field keep their label in front of the field. */
+    ui::Layout &orientation_check = col->column(false);
+    orientation_check.use_property_split_set(false);
+    orientation_check.prop(ptr, "convert_orientation", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     if (RNA_boolean_get(ptr, "convert_orientation")) {
       col->prop(ptr, "export_global_forward_selection", UI_ITEM_NONE, std::nullopt, ICON_NONE);
       col->prop(ptr, "export_global_up_selection", UI_ITEM_NONE, std::nullopt, ICON_NONE);
@@ -431,13 +440,16 @@ static void wm_usd_export_draw(bContext *C, wmOperator *op)
 
   if (ui::Layout *panel = layout.panel(C, "USD_export_geometry", false, IFACE_("Geometry"))) {
     ui::Layout &col = panel->column(false);
-    col.use_property_split_set(false);  // bfa
-    col.prop(ptr, "export_uvmaps", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-    col.prop(ptr, "rename_uvmaps", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-    col.prop(ptr, "export_normals", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    /* bfa - checkboxes float left, split off for the checkboxes only so the dropdowns keep their
+     * label in front of the field. */
+    ui::Layout &checks = col.column(false);
+    checks.use_property_split_set(false);
+    checks.prop(ptr, "export_uvmaps", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    checks.prop(ptr, "rename_uvmaps", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    checks.prop(ptr, "export_normals", UI_ITEM_NONE, std::nullopt, ICON_NONE);
 
-    col.prop(ptr, "merge_parent_xform", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-    col.prop(ptr, "triangulate_meshes", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    checks.prop(ptr, "merge_parent_xform", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    checks.prop(ptr, "triangulate_meshes", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     if (RNA_boolean_get(ptr, "triangulate_meshes")) {
       col.prop(ptr, "quad_method", UI_ITEM_NONE, IFACE_("Method Quads"), ICON_NONE);
       col.prop(ptr, "ngon_method", UI_ITEM_NONE, IFACE_("Polygons"), ICON_NONE);
@@ -480,9 +492,12 @@ static void wm_usd_export_draw(bContext *C, wmOperator *op)
                                                                       "export_textures_mode");
 
       ui::Layout &sub_col = col->column(true);
-      sub_col.use_property_split_set(false);  // bfa changed to false to float left
       sub_col.enabled_set(textures_mode == TexExportMode::NewPath);
-      sub_col.prop(ptr, "overwrite_textures", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+      /* bfa - checkbox floats left, split off for the checkbox only so the dropdown and the number
+       * field keep their label in front of the field. */
+      ui::Layout &overwrite_check = sub_col.column(true);
+      overwrite_check.use_property_split_set(false);
+      overwrite_check.prop(ptr, "overwrite_textures", UI_ITEM_NONE, std::nullopt, ICON_NONE);
       sub_col.prop(ptr, "usdz_downscale_size", UI_ITEM_NONE, std::nullopt, ICON_NONE);
       if (RNA_enum_get<TextureDownscaleSize>(ptr, "usdz_downscale_size") ==
           TextureDownscaleSize::Custom)
@@ -978,12 +993,15 @@ static void wm_usd_import_draw(bContext *C, wmOperator *op)
     sub.prop(ptr, "import_defined_only", UI_ITEM_NONE, std::nullopt, ICON_NONE);
 
     col = &panel->column(false);
-    col->use_property_split_set(false);  // bfa
-    col->prop(ptr, "set_frame_range", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-    col->prop(ptr, "create_collection", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-    col->prop(ptr, "relative_path", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    /* bfa - checkboxes float left, split off for the checkboxes only so the number fields and the
+     * dropdown keep their label in front of the field. */
+    ui::Layout &checks = col->column(false);
+    checks.use_property_split_set(false);
+    checks.prop(ptr, "set_frame_range", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    checks.prop(ptr, "create_collection", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    checks.prop(ptr, "relative_path", UI_ITEM_NONE, std::nullopt, ICON_NONE);
 
-    col->prop(ptr, "apply_unit_conversion_scale", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    checks.prop(ptr, "apply_unit_conversion_scale", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     col->prop(ptr, "scale", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     col->prop(ptr, "light_intensity_scale", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     col->prop(ptr, "property_import_mode", UI_ITEM_NONE, std::nullopt, ICON_NONE);
@@ -1043,13 +1061,16 @@ static void wm_usd_import_draw(bContext *C, wmOperator *op)
 
   if (ui::Layout *panel = layout.panel(C, "USD_import_material", true, IFACE_("Materials"))) {
     ui::Layout &col = panel->column(false);
-    col.use_property_split_set(false);  // bfa
-
-    col.prop(ptr, "import_all_materials", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-    col.prop(ptr, "import_usd_preview", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     col.enabled_set(RNA_boolean_get(ptr, "import_materials"));
 
-    ui::Layout &row = col.row(true);
+    /* bfa - checkboxes float left, split off for the checkboxes only so the dropdown keeps its
+     * label in front of the field. */
+    ui::Layout &checks = col.column(false);
+    checks.use_property_split_set(false);
+    checks.prop(ptr, "import_all_materials", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    checks.prop(ptr, "import_usd_preview", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+
+    ui::Layout &row = checks.row(true);
     row.prop(ptr, "set_material_blend", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     row.enabled_set(RNA_boolean_get(ptr, "import_usd_preview"));
     col.prop(ptr, "mtl_name_collision_mode", UI_ITEM_NONE, std::nullopt, ICON_NONE);

@@ -125,17 +125,15 @@ static void wm_ply_export_draw(bContext *C, wmOperator *op)
   if (ui::Layout *panel = layout.panel(C, "PLY_export_general", false, IFACE_("General"))) {
     ui::Layout &col = panel->column(false);
 
-    blender::ui::Layout &sub = col.column(false, IFACE_("Format"));
-    sub.use_property_split_set(false);  // bfa
-    sub.prop(ptr, "ascii_format", UI_ITEM_NONE, IFACE_("ASCII"), ICON_NONE);
-
     {
       ui::Layout &sub = col.column(false, IFACE_("Format"));
+      sub.use_property_split_set(false); /* bfa - checkboxes float left */
       sub.prop(ptr, "ascii_format", UI_ITEM_NONE, IFACE_("ASCII"), ICON_NONE);
     }
     /* The Selection only options only make sense when using regular export. */
     if (CTX_wm_space_file(C)) {
       ui::Layout &sub = col.column(false, IFACE_("Include"));
+      sub.use_property_split_set(false); /* bfa - checkboxes float left */
       sub.prop(ptr, "export_selected_objects", UI_ITEM_NONE, IFACE_("Selection Only"), ICON_NONE);
     }
 
@@ -147,16 +145,18 @@ static void wm_ply_export_draw(bContext *C, wmOperator *op)
   if (ui::Layout *panel = layout.panel(C, "PLY_export_geometry", false, IFACE_("Geometry"))) {
     ui::Layout &col = panel->column(false);
 
-    col.use_property_split_set(false);  // bfa
+    /* bfa - checkboxes float left, split off for the checkboxes only so the dropdown keeps its
+     * label in front of the field. */
+    ui::Layout &checks = col.column(false);
+    checks.use_property_split_set(false);
+    checks.prop(ptr, "export_uv", UI_ITEM_NONE, IFACE_("UV Coordinates"), ICON_NONE);
+    checks.prop(ptr, "export_normals", UI_ITEM_NONE, IFACE_("Vertex Normals"), ICON_NONE);
+    checks.prop(ptr, "export_attributes", UI_ITEM_NONE, IFACE_("Vertex Attributes"), ICON_NONE);
+    checks.prop(ptr, "export_colors", UI_ITEM_NONE, IFACE_("Vertex Colors"), ICON_NONE);
 
-    col.prop(ptr, "export_uv", UI_ITEM_NONE, IFACE_("UV Coordinates"), ICON_NONE);
-    col.prop(ptr, "export_normals", UI_ITEM_NONE, IFACE_("Vertex Normals"), ICON_NONE);
-    col.prop(ptr, "export_attributes", UI_ITEM_NONE, IFACE_("Vertex Attributes"), ICON_NONE);
-    col.prop(ptr, "export_colors", UI_ITEM_NONE, IFACE_("Vertex Colors"), ICON_NONE);
-
-    col.prop(
+    checks.prop(
         ptr, "export_triangulated_mesh", UI_ITEM_NONE, IFACE_("Triangulated Mesh"), ICON_NONE);
-    col.prop(ptr, "apply_modifiers", UI_ITEM_NONE, IFACE_("Apply Modifiers"), ICON_NONE);
+    checks.prop(ptr, "apply_modifiers", UI_ITEM_NONE, IFACE_("Apply Modifiers"), ICON_NONE);
     col.prop(ptr, "evaluation_mode", UI_ITEM_NONE, IFACE_("Properties"), ICON_NONE);
   }
 }
@@ -316,17 +316,23 @@ static void ui_ply_import_settings(const bContext *C, ui::Layout &layout, Pointe
 
   if (ui::Layout *panel = layout.panel(C, "PLY_import_general", false, IFACE_("General"))) {
     ui::Layout &col = panel->column(false);
-    col.use_property_split_set(false);  // bfa
     col.prop(ptr, "global_scale", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-    col.prop(ptr, "use_scene_unit", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    {
+      ui::Layout &sub = col.column(false);
+      sub.use_property_split_set(false); /* bfa - checkboxes float left */
+      sub.prop(ptr, "use_scene_unit", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    }
     col.prop(ptr, "forward_axis", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     col.prop(ptr, "up_axis", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   }
 
   if (ui::Layout *panel = layout.panel(C, "PLY_import_options", false, IFACE_("Options"))) {
     ui::Layout &col = panel->column(false);
-    col.use_property_split_set(false);  // bfa
-    col.prop(ptr, "merge_verts", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    {
+      ui::Layout &sub = col.column(false);
+      sub.use_property_split_set(false); /* bfa - checkboxes float left */
+      sub.prop(ptr, "merge_verts", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    }
     col.prop(ptr, "import_colors", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   }
 }

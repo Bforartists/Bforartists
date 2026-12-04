@@ -244,7 +244,7 @@ def import_panel_include(layout, operator):
     header, body = layout.panel("FBX_import_include", default_closed=False)
     header.label(text="Include")
     if body:
-        body.use_property_split = False  # BFA
+        body.use_property_split = False  # BFA - checkboxes float left
         body.prop(operator, "use_custom_normals")
         body.prop(operator, "use_subsurf")
         body.prop(operator, "use_custom_props")
@@ -252,6 +252,7 @@ def import_panel_include(layout, operator):
         sub.enabled = operator.use_custom_props
         sub.prop(operator, "use_custom_props_enum_as_string")
         body.prop(operator, "use_image_search")
+        body.use_property_split = True  # BFA - the dropdown keeps its label in front of the field
         body.prop(operator, "colors_type")
 
 
@@ -265,8 +266,9 @@ def import_panel_transform(layout, operator):
         row.use_property_split = False  # BFA
         row.prop(operator, "bake_space_transform")
         row.label(text="", icon='STATUS_ERROR')
-        body.use_property_split = False  # BFA
+        body.use_property_split = False  # BFA - checkboxes float left
         body.prop(operator, "use_prepost_rot")
+        body.use_property_split = True  # BFA - the sub panel below holds dropdowns, keep split on
 
         import_panel_transform_orientation(body, operator)
 
@@ -303,12 +305,13 @@ def import_panel_armature(layout, operator):
     header, body = layout.panel("FBX_import_armature", default_closed=True)
     header.label(text="Armature")
     if body:
-        body.use_property_split = False  # BFA
+        body.use_property_split = False  # BFA - checkboxes float left
         body.prop(operator, "ignore_leaf_bones")
         body.prop(operator, "force_connect_children"),
         body.prop(operator, "automatic_bone_orientation"),
         sub = body.column()
         sub.enabled = not operator.automatic_bone_orientation
+        sub.use_property_split = True  # BFA - the dropdowns keep their label in front of the field
         sub.prop(operator, "primary_bone_axis")
         sub.prop(operator, "secondary_bone_axis")
 
@@ -661,13 +664,13 @@ def export_panel_transform(layout, operator):
     header, body = layout.panel("FBX_export_transform", default_closed=False)
     header.label(text="Transform")
     if body:
-        body.use_property_split = False  # BFA
         body.prop(operator, "global_scale")
         body.prop(operator, "apply_scale_options")
 
         body.prop(operator, "axis_forward")
         body.prop(operator, "axis_up")
 
+        body.use_property_split = False  # BFA - checkboxes float left, the fields above keep split
         body.prop(operator, "apply_unit_scale")
         body.prop(operator, "use_space_transform")
         row = body.row()
@@ -679,8 +682,8 @@ def export_panel_geometry(layout, operator):
     header, body = layout.panel("FBX_export_geometry", default_closed=True)
     header.label(text="Geometry")
     if body:
-        body.use_property_split = False  # BFA
         body.prop(operator, "mesh_smooth_type")
+        body.use_property_split = False  # BFA - checkboxes float left, the dropdowns keep split
         body.prop(operator, "use_subsurf")
         body.prop(operator, "use_mesh_modifiers")
         # sub = body.row()
@@ -691,7 +694,9 @@ def export_panel_geometry(layout, operator):
         sub = body.row()
         # ~ sub.enabled = operator.mesh_smooth_type in {'OFF'}
         sub.prop(operator, "use_tspace")
+        body.use_property_split = True  # BFA - the dropdown keeps its label in front of the field
         body.prop(operator, "colors_type")
+        body.use_property_split = False  # BFA - checkboxes float left
         body.prop(operator, "prioritize_active_color")
 
 
@@ -699,10 +704,10 @@ def export_panel_armature(layout, operator):
     header, body = layout.panel("FBX_export_armature", default_closed=True)
     header.label(text="Armature")
     if body:
-        body.use_property_split = False  # BFA
         body.prop(operator, "primary_bone_axis")
         body.prop(operator, "secondary_bone_axis")
         body.prop(operator, "armature_nodetype")
+        body.use_property_split = False  # BFA - checkboxes float left, the dropdowns above keep split
         body.prop(operator, "use_armature_deform_only")
         body.prop(operator, "add_leaf_bones")
 
@@ -713,12 +718,13 @@ def export_panel_animation(layout, operator):
     header.prop(operator, "bake_anim", text="")
     header.label(text="Animation")
     if body:
-        body.use_property_split = False  # BFA
+        body.use_property_split = False  # BFA - checkboxes float left
         body.enabled = operator.bake_anim
         body.prop(operator, "bake_anim_use_all_bones")
         body.prop(operator, "bake_anim_use_nla_strips")
         body.prop(operator, "bake_anim_use_all_actions")
         body.prop(operator, "bake_anim_force_startend_keying")
+        body.use_property_split = True  # BFA - the number fields keep their label in front
         body.prop(operator, "bake_anim_step")
         body.prop(operator, "bake_anim_simplify_factor")
 
