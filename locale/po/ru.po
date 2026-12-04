@@ -183110,6 +183110,52 @@ msgid "No shortcut of an add-on matches the search"
 msgstr "Ни одна горячая клавиша аддона не соответствует поиску"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Shortcut Change"
+msgstr "Отменить изменение сочетания клавиш"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Shortcut Change"
+msgstr "Повторить изменение сочетания клавиш"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "Отменяет последнее изменение сочетаний клавиш: изменённую клавишу, удалённое, добавленное или восстановленное сочетание"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "Повторяет последнее отменённое изменение сочетания клавиш"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "Нет изменений сочетаний клавиш для отмены"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "Нет изменений сочетаний клавиш для повтора"
+
+# BFA - machine translated, please review
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "Дополнения или настройки раскладки изменили сочетания клавиш, история отмены очищена"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "Не удалось отменить изменение сочетания клавиш, ничего не изменено"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "Не удалось повторить изменение сочетания клавиш, ничего не изменено"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "Не удалось отменить изменение сочетания клавиш, сочетания клавиш в \"{:s}\" сброшены"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "Не удалось повторить изменение сочетания клавиш, сочетания клавиш в \"{:s}\" сброшены"
+
+# BFA - machine translated, please review
 msgid "Conflicts"
 msgstr "Конфликты"
 
@@ -183219,52 +183265,6 @@ msgstr "Показывать только сочетания с той же кл
 # BFA - machine translated, please review
 msgid "Show all the shortcuts that share a key with another one"
 msgstr "Показать все сочетания, которые используют ту же клавишу, что и другое сочетание"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Undo Shortcut Change"
-msgstr "Отменить изменение сочетания клавиш"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Redo Shortcut Change"
-msgstr "Повторить изменение сочетания клавиш"
-
-# BFA - machine translated, please review
-msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
-msgstr "Отменяет последнее изменение сочетаний клавиш: изменённую клавишу, удалённое, добавленное или восстановленное сочетание"
-
-# BFA - machine translated, please review
-msgid "Redo the shortcut change that was undone last"
-msgstr "Повторяет последнее отменённое изменение сочетания клавиш"
-
-# BFA - machine translated, please review
-msgid "No shortcut change to undo"
-msgstr "Нет изменений сочетаний клавиш для отмены"
-
-# BFA - machine translated, please review
-msgid "No shortcut change to redo"
-msgstr "Нет изменений сочетаний клавиш для повтора"
-
-# BFA - machine translated, please review
-msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
-msgstr "Дополнения или настройки раскладки изменили сочетания клавиш, история отмены очищена"
-
-# BFA - machine translated, please review
-msgid "The shortcut change could not be undone, nothing was changed"
-msgstr "Не удалось отменить изменение сочетания клавиш, ничего не изменено"
-
-# BFA - machine translated, please review
-msgid "The shortcut change could not be redone, nothing was changed"
-msgstr "Не удалось повторить изменение сочетания клавиш, ничего не изменено"
-
-# BFA - machine translated, please review
-msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
-msgstr "Не удалось отменить изменение сочетания клавиш, сочетания клавиш в \"{:s}\" сброшены"
-
-# BFA - machine translated, please review
-msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
-msgstr "Не удалось повторить изменение сочетания клавиш, сочетания клавиш в \"{:s}\" сброшены"
 
 # BFA - machine translated, please review
 msgid "Quick Shortcuts"

@@ -76,6 +76,152 @@ def _indented_layout(layout, level):
     return col
 
 
+# BFA - Icons on the key map groups (#7150). Blender draws the groups as plain text, which makes
+# the tree hard to scan for an editor or a mode. The table is kept here, in one block, so the
+# upstream drawing code below only gains an `icon=` argument.
+# Groups without an entry use the icon of their editor, then the icon of their parent group.
+_KEYMAP_ICONS = {
+    "Window": 'WINDOW',
+    "Screen": 'WORKSPACE',
+    "Region Context Menu": 'MENU_PANEL',
+    "View2D": 'VIEW_PAN',
+    "View2D Buttons List": 'VIEW_PAN',
+    "User Interface": 'WINDOW',
+    "Toolbar Popup": 'TOOL_SETTINGS',
+    # Modes.
+    "Object Mode": 'OBJECT_DATAMODE',
+    "Object Non-modal": 'OBJECT_DATAMODE',
+    "Mesh": 'EDITMODE_HLT',
+    "Curve": 'CURVE_DATA',
+    "Curves": 'CURVES_DATA',
+    "Armature": 'ARMATURE_DATA',
+    "Metaball": 'META_DATA',
+    "Lattice": 'LATTICE_DATA',
+    "Font": 'FONT_DATA',
+    "Point Cloud": 'POINTCLOUD_DATA',
+    "Pose": 'POSE_HLT',
+    "Vertex Paint": 'VPAINT_HLT',
+    "Weight Paint": 'WPAINT_HLT',
+    "Image Paint": 'TPAINT_HLT',
+    "Sculpt": 'SCULPTMODE_HLT',
+    "Sculpt Curves": 'SCULPTMODE_HLT',
+    "Particle": 'PARTICLEMODE',
+    "Paint Curve": 'CURVE_BEZCURVE',
+    "Paint Vertex Selection (Weight, Vertex)": 'VERTEXSEL',
+    "Paint Face Mask (Weight, Vertex, Texture)": 'FACESEL',
+    "UV Editor": 'UV',
+    "Mask Editing": 'MOD_MASK',
+    # Tools and navigation.
+    "Primitive Tool Modal Map": 'MESH_CUBE',
+    "Pen Tool Modal Map": 'CURVE_BEZCURVE',
+    "Curve Pen Modal Map": 'CURVE_BEZCURVE',
+    "Knife Tool Modal Map": 'KNIFE',
+    "Custom Normals Modal Map": 'NORMALS_VERTEX_FACE',
+    "Bevel Modal Map": 'MOD_BEVEL',
+    "Paint Stroke Modal": 'BRUSH_DATA',
+    "Sculpt Expand Modal": 'SCULPTMODE_HLT',
+    "Mesh Filter Modal Map": 'SCULPTMODE_HLT',
+    "Fill Tool Modal Map": 'FLOODFILL',
+    "Interpolate Tool Modal Map": 'INTERPOLATE',
+    "View3D Walk Modal": 'WALK_NAVIGATION',
+    "View3D Fly Modal": 'FLY_NAVIGATION',
+    "View3D Rotate Modal": 'GESTURE_ROTATE',
+    "View3D Move Modal": 'GESTURE_PAN',
+    "View3D Zoom Modal": 'GESTURE_ZOOM',
+    "View3D Dolly Modal": 'GESTURE_ZOOM',
+    "Transform Modal Map": 'TRANSFORM_MOVE',
+    "Eyedropper Modal Map": 'EYEDROPPER',
+    "Eyedropper ColorRamp PointSampling Map": 'EYEDROPPER',
+    # Selection gestures.
+    "View3D Gesture Circle": 'CIRCLE_SELECT',
+    "Gesture Box": 'BORDER_RECT',
+    "Gesture Lasso": 'BORDER_LASSO',
+    "Gesture Zoom Border": 'ZOOM_BORDER',
+    # Animation.
+    "Frames": 'TIME',
+    "Time Scrub": 'TIME',
+    "Markers": 'MARKER_HLT',
+    "Animation": 'ANIM',
+    "Animation Channels": 'ANIM_DATA',
+}
+# For groups that share the start of their name.
+_KEYMAP_ICONS_PREFIX = (
+    ("Grease Pencil", 'OUTLINER_DATA_GREASEPENCIL'),
+    ("Generic Gizmo", 'GIZMO'),
+)
+# Shown when nothing fits, as the filtered list did before.
+_KEYMAP_ICON_FALLBACK = 'DOT'
+
+# (icon identifiers that exist, {space type: icon}, {key map name: parent key map name}).
+_keymap_icon_data = None
+# {(key map name, space type): icon}.
+_keymap_icon_cache = {}
+
+
+def _keymap_icon_from_name(name, space_type, icons_all, space_icons):
+    """Icon from the table, the name prefixes or the editor of the key map, else None."""
+    icon = _KEYMAP_ICONS.get(name)
+    if icon is None:
+        for prefix, icon_prefix in _KEYMAP_ICONS_PREFIX:
+            if name.startswith(prefix):
+                icon = icon_prefix
+                break
+    if icon is None and space_type != 'EMPTY':
+        icon = space_icons.get(space_type)
+    # An icon that was renamed or removed must not break drawing of the editor.
+    if icon and icon != 'NONE' and icon in icons_all:
+        return icon
+    return None
+
+
+def _keymap_icon(km):
+    """Icon for the group row of a key map."""
+    global _keymap_icon_data
+
+    key = (km.name, km.space_type)
+    icon = _keymap_icon_cache.get(key)
+    if icon is not None:
+        return icon
+
+    if _keymap_icon_data is None:
+        from bl_keymap_utils import keymap_hierarchy
+
+        icons_all = {
+            item.identifier
+            for item in bpy.types.UILayout.bl_rna.functions["label"].parameters["icon"].enum_items
+        }
+        space_icons = {
+            item.identifier: item.icon
+            for item in bpy.types.KeyMap.bl_rna.properties["space_type"].enum_items
+        }
+        parents = {}
+        spaces = {}
+
+        def walk(entries, parent):
+            for name, space_type, _region_type, children in entries:
+                # A name can be listed twice ("Image Paint"), the first place wins.
+                parents.setdefault(name, parent)
+                spaces.setdefault(name, space_type)
+                walk(children, name)
+
+        walk(keymap_hierarchy.generate(), None)
+        _keymap_icon_data = (icons_all, space_icons, parents, spaces)
+
+    icons_all, space_icons, parents, spaces = _keymap_icon_data
+
+    icon = _keymap_icon_from_name(km.name, km.space_type, icons_all, space_icons)
+    # Nothing of its own: use what the nearest parent group shows.
+    name = km.name
+    while icon is None:
+        name = parents.get(name)
+        if name is None:
+            icon = _KEYMAP_ICON_FALLBACK
+            break
+        icon = _keymap_icon_from_name(name, spaces.get(name, 'EMPTY'), icons_all, space_icons)
+
+    _keymap_icon_cache[key] = icon
+    return icon
+# BFA - end of the key map group icons.
 # ------------------------------------------------------------------------------
 # BFA - Readable shortcut titles (#7149).
 #
@@ -552,154 +698,6 @@ def keymap_item_search_text(km, kmi, title=None):
     )).lower()
 
 # BFA - end of the readable shortcut titles.
-
-
-# BFA - Icons on the key map groups (#7150). Blender draws the groups as plain text, which makes
-# the tree hard to scan for an editor or a mode. The table is kept here, in one block, so the
-# upstream drawing code below only gains an `icon=` argument.
-# Groups without an entry use the icon of their editor, then the icon of their parent group.
-_KEYMAP_ICONS = {
-    "Window": 'WINDOW',
-    "Screen": 'WORKSPACE',
-    "Region Context Menu": 'MENU_PANEL',
-    "View2D": 'VIEW_PAN',
-    "View2D Buttons List": 'VIEW_PAN',
-    "User Interface": 'WINDOW',
-    "Toolbar Popup": 'TOOL_SETTINGS',
-    # Modes.
-    "Object Mode": 'OBJECT_DATAMODE',
-    "Object Non-modal": 'OBJECT_DATAMODE',
-    "Mesh": 'EDITMODE_HLT',
-    "Curve": 'CURVE_DATA',
-    "Curves": 'CURVES_DATA',
-    "Armature": 'ARMATURE_DATA',
-    "Metaball": 'META_DATA',
-    "Lattice": 'LATTICE_DATA',
-    "Font": 'FONT_DATA',
-    "Point Cloud": 'POINTCLOUD_DATA',
-    "Pose": 'POSE_HLT',
-    "Vertex Paint": 'VPAINT_HLT',
-    "Weight Paint": 'WPAINT_HLT',
-    "Image Paint": 'TPAINT_HLT',
-    "Sculpt": 'SCULPTMODE_HLT',
-    "Sculpt Curves": 'SCULPTMODE_HLT',
-    "Particle": 'PARTICLEMODE',
-    "Paint Curve": 'CURVE_BEZCURVE',
-    "Paint Vertex Selection (Weight, Vertex)": 'VERTEXSEL',
-    "Paint Face Mask (Weight, Vertex, Texture)": 'FACESEL',
-    "UV Editor": 'UV',
-    "Mask Editing": 'MOD_MASK',
-    # Tools and navigation.
-    "Primitive Tool Modal Map": 'MESH_CUBE',
-    "Pen Tool Modal Map": 'CURVE_BEZCURVE',
-    "Curve Pen Modal Map": 'CURVE_BEZCURVE',
-    "Knife Tool Modal Map": 'KNIFE',
-    "Custom Normals Modal Map": 'NORMALS_VERTEX_FACE',
-    "Bevel Modal Map": 'MOD_BEVEL',
-    "Paint Stroke Modal": 'BRUSH_DATA',
-    "Sculpt Expand Modal": 'SCULPTMODE_HLT',
-    "Mesh Filter Modal Map": 'SCULPTMODE_HLT',
-    "Fill Tool Modal Map": 'FLOODFILL',
-    "Interpolate Tool Modal Map": 'INTERPOLATE',
-    "View3D Walk Modal": 'WALK_NAVIGATION',
-    "View3D Fly Modal": 'FLY_NAVIGATION',
-    "View3D Rotate Modal": 'GESTURE_ROTATE',
-    "View3D Move Modal": 'GESTURE_PAN',
-    "View3D Zoom Modal": 'GESTURE_ZOOM',
-    "View3D Dolly Modal": 'GESTURE_ZOOM',
-    "Transform Modal Map": 'TRANSFORM_MOVE',
-    "Eyedropper Modal Map": 'EYEDROPPER',
-    "Eyedropper ColorRamp PointSampling Map": 'EYEDROPPER',
-    # Selection gestures.
-    "View3D Gesture Circle": 'CIRCLE_SELECT',
-    "Gesture Box": 'BORDER_RECT',
-    "Gesture Lasso": 'BORDER_LASSO',
-    "Gesture Zoom Border": 'ZOOM_BORDER',
-    # Animation.
-    "Frames": 'TIME',
-    "Time Scrub": 'TIME',
-    "Markers": 'MARKER_HLT',
-    "Animation": 'ANIM',
-    "Animation Channels": 'ANIM_DATA',
-}
-# For groups that share the start of their name.
-_KEYMAP_ICONS_PREFIX = (
-    ("Grease Pencil", 'OUTLINER_DATA_GREASEPENCIL'),
-    ("Generic Gizmo", 'GIZMO'),
-)
-# Shown when nothing fits, as the filtered list did before.
-_KEYMAP_ICON_FALLBACK = 'DOT'
-
-# (icon identifiers that exist, {space type: icon}, {key map name: parent key map name}).
-_keymap_icon_data = None
-# {(key map name, space type): icon}.
-_keymap_icon_cache = {}
-
-
-def _keymap_icon_from_name(name, space_type, icons_all, space_icons):
-    """Icon from the table, the name prefixes or the editor of the key map, else None."""
-    icon = _KEYMAP_ICONS.get(name)
-    if icon is None:
-        for prefix, icon_prefix in _KEYMAP_ICONS_PREFIX:
-            if name.startswith(prefix):
-                icon = icon_prefix
-                break
-    if icon is None and space_type != 'EMPTY':
-        icon = space_icons.get(space_type)
-    # An icon that was renamed or removed must not break drawing of the editor.
-    if icon and icon != 'NONE' and icon in icons_all:
-        return icon
-    return None
-
-
-def _keymap_icon(km):
-    """Icon for the group row of a key map."""
-    global _keymap_icon_data
-
-    key = (km.name, km.space_type)
-    icon = _keymap_icon_cache.get(key)
-    if icon is not None:
-        return icon
-
-    if _keymap_icon_data is None:
-        from bl_keymap_utils import keymap_hierarchy
-
-        icons_all = {
-            item.identifier
-            for item in bpy.types.UILayout.bl_rna.functions["label"].parameters["icon"].enum_items
-        }
-        space_icons = {
-            item.identifier: item.icon
-            for item in bpy.types.KeyMap.bl_rna.properties["space_type"].enum_items
-        }
-        parents = {}
-        spaces = {}
-
-        def walk(entries, parent):
-            for name, space_type, _region_type, children in entries:
-                # A name can be listed twice ("Image Paint"), the first place wins.
-                parents.setdefault(name, parent)
-                spaces.setdefault(name, space_type)
-                walk(children, name)
-
-        walk(keymap_hierarchy.generate(), None)
-        _keymap_icon_data = (icons_all, space_icons, parents, spaces)
-
-    icons_all, space_icons, parents, spaces = _keymap_icon_data
-
-    icon = _keymap_icon_from_name(km.name, km.space_type, icons_all, space_icons)
-    # Nothing of its own: use what the nearest parent group shows.
-    name = km.name
-    while icon is None:
-        name = parents.get(name)
-        if name is None:
-            icon = _KEYMAP_ICON_FALLBACK
-            break
-        icon = _keymap_icon_from_name(name, spaces.get(name, 'EMPTY'), icons_all, space_icons)
-
-    _keymap_icon_cache[key] = icon
-    return icon
-# BFA - end of the key map group icons.
 
 
 def draw_entry(display_keymaps, entry, col, level=0):
