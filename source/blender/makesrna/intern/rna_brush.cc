@@ -301,7 +301,8 @@ const EnumPropertyItem rna_enum_brush_gpencil_sculpt_types_items[] = {
      "CLONE",
      0,
      "Clone",
-     "Paste copies of the strokes stored on the internal clipboard"},
+     /* BFA - explain how the tool works, #5769 */
+     "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"},
     {0, nullptr, 0, nullptr, nullptr}};
 
 const EnumPropertyItem rna_enum_brush_gpencil_weight_types_items[] = {

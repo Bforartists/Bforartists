@@ -82311,3 +82311,7 @@ msgstr "Definir: {:s} como {:s}"
 # BFA - machine translated, please review
 msgid "{:s} Off"
 msgstr "{:s} desativado"
+
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Cola uma cópia dos traços copiados no modo de edição na posição do mouse a cada clique"
