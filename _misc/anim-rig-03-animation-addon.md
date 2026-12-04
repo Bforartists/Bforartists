@@ -79,10 +79,10 @@ See the vision document, section 3.1.
 
 | Shot | With today's tools | With the Puppet tool | Tier |
 |---|---|---|---|
-| ☕ **Reach for a cup** | Select the hand control, move it. Select the chest, rotate. Fix the hips. Fix the feet that slid | Pin both feet. Pull the hand to the cup. Chest and hips follow | 3 |
+| ☕ **Reach for a cup** | Select the hand control, move it. Select the chest, rotate. Fix the hips. Fix the feet that slid | Pin both feet. Pull the hand to the cup. Chest and hips follow | 1 |
 | 🦘 **A jump** | Key the crouch and the landing. Add breakdowns by hand. Fix the arc in the Graph Editor | Key the crouch and the landing. Press Tween. The airborne arc and planted feet are previewed. Accept | 4 |
 | 🐈 **A tail swish** | Key every tail bone, offset the keys one by one for overlap | Drag the tail base. Follow-through is suggested as ghosts. Accept, baked to keys | 4 |
-| 👋 **A wave over a walk** | Find the arm curves in the walk, key around them | Drop a walk clip. Drop a wave clip as a layer. Pull the hand higher on one frame | 2 and 3 |
+| 👋 **A wave over a walk** | Find the arm curves in the walk, key around them | Drop a walk clip. Drop a wave clip as a layer. Pull the hand higher on one frame | 1 |
 
 ## 3. 👆 Posing on the mesh (idea 2)
 
@@ -123,7 +123,7 @@ So the workflow is proven and wanted, and not part of Blender. It is a good plac
 ### 3.4 Open points
 
 - **Highlight cost.** Drawing a deforming mesh area every frame from an addon needs careful caching.
-  This is the first thing to prototype. If it is too slow on heavy characters, the highlight moves
+  This is the first thing to prototype. Updated 2 December 2026: picking and highlight are built natively (section 4.3), and the prototype settles the picking rule and the cost. First draft: if it is too slow on heavy characters, the highlight moves
   into the core overlay code.
 - **Mapping quality on foreign rigs.** The weight-based guess will sometimes pick a helper bone.
   The artist needs a simple way to correct it once and have it remembered on the rig.
@@ -160,7 +160,9 @@ range is done by the tweening tools (section 7), which bake it into keys.
 | **Blender's iTaSC solver** (already built in) | Exists, supports several targets on one skeleton | Old, known for quirks, works as a constraint so it conflicts with 4.2, little upstream attention |
 | **A new solver in the core** | Fastest, could be offered upstream | Most work, must be carried through merges |
 
-**Recommendation:** start with our own solver in the addon and measure. A humanoid has around sixty
+**Decided, 2 December 2026 (maintainer): the pose tools are built natively in C++ wherever that makes them faster.** The solver, pins, picking and highlight on the mesh are core features, integrated in the editors and compatible with Blender files. The addon holds setup and guidance. The Tier 0 prototype settles the method and the speed target, not whether to go native. The first recommendation is kept below.
+
+**First recommendation:** start with our own solver in the addon and measure. A humanoid has around sixty
 bones that matter for posing, which should be workable. Move the inner loop into the core only if
 measurements say so. Do not build on iTaSC.
 
@@ -194,6 +196,8 @@ Native motion paths already solve this: Bforartists builds a small private copy 
 evaluation, containing only what the path needs, and steps *that* through time. The same approach
 can capture the deformed mesh at each ghost frame. This needs core work, because addons cannot create
 such a private evaluation.
+
+**Updated 25 November 2026:** onion skin is built natively in C++ from the start (`anim-rig-06`, Tier 1). The addon-only fallback below is kept as a comparison and a possible interim version, tested in Tier 0.
 
 Until that exists, an addon-only fallback:
 
@@ -392,12 +396,12 @@ the full body solver (section 4) used to turn flat targets into a believable pos
 
 ## 13. 🏁 First milestone
 
-The smallest thing worth shipping (Phase 1 in the roadmap):
+The smallest thing worth shipping (Phase 1 in the first roadmap, now part of Tier 1 in `anim-rig-06`):
 
-- Onion skin drawn in the viewport, filled by capture as you go and refresh on demand.
+- Onion skin drawn in the viewport, filled natively (first draft: by capture as you go and refresh on demand).
 - Live motion paths, with editable points and handles.
 - Controls in the Overlays popover and one sidebar tab.
 - Tested on OpenGL and Vulkan, on a heavy character.
 - Nothing written to the file except keyframes.
 
-Posing on the mesh and pins follow in Phase 2.
+Full body posing with pins ships in the same tier. Posing on the mesh follows in Tier 3.

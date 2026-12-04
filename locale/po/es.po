@@ -21127,8 +21127,10 @@ msgid "Clone"
 msgstr "Clonar"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
-msgstr "Permite pegar copias de los trazos almacenados en el portapapeles interno"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Pega una copia de los trazos copiados en Modo Edición en la posición del ratón con cada clic"
 
 
 msgid "Gpencil Settings"
@@ -182879,17 +182881,17 @@ msgstr "Capturar recorte"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Delete Invalid Bookmarks"
-msgstr "Eliminar marcadores no válidos"
+msgstr "Borrar marcadores inválidos"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Rip UVs and Move"
-msgstr "Rasgar UV y mover"
+msgstr "Arrancar UV y mover"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "Elegir distancia de PdC"
+msgstr "Escoger distancia de PdC"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -182944,6 +182946,50 @@ msgstr "Transforma en el plano perpendicular al asa del eje, en lugar de a lo la
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "Inicia la transformación en modo de precisión, para poder mantener la tecla antes de arrastrar el manipulador y no solo después"
+
+# BFA - machine translated, please review
+msgid "Menu: {:s}"
+msgstr "Menú: {:s}"
+
+# BFA - machine translated, please review
+msgid "Pie Menu: {:s}"
+msgstr "Menú circular: {:s}"
+
+# BFA - machine translated, please review
+msgid "Panel: {:s}"
+msgstr "Panel: {:s}"
+
+# BFA - machine translated, please review
+msgid "Asset Shelf: {:s}"
+msgstr "Estante de recursos: {:s}"
+
+# BFA - machine translated, please review
+msgid "Tool: {:s}"
+msgstr "Herramienta: {:s}"
+
+# BFA - machine translated, please review
+msgid "Toggle: {:s}"
+msgstr "Alternar: {:s}"
+
+# BFA - machine translated, please review
+msgid "Cycle: {:s}"
+msgstr "Recorrer: {:s}"
+
+# BFA - machine translated, please review
+msgid "Scale: {:s}"
+msgstr "Escalar: {:s}"
+
+# BFA - machine translated, please review
+msgid "Adjust: {:s}"
+msgstr "Ajustar: {:s}"
+
+# BFA - machine translated, please review
+msgid "Set: {:s} to {:s}"
+msgstr "Establecer: {:s} en {:s}"
+
+# BFA - machine translated, please review
+msgid "{:s} Off"
+msgstr "{:s} desactivado"
 
 # BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"

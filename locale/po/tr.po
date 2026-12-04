@@ -15863,8 +15863,10 @@ msgid "Clone"
 msgstr "Klonla"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
-msgstr "Dahili panoda saklanan vuruşların kopyalarını yapıştırın"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Düzenleme Kipinde kopyalanan vuruşların bir kopyasını her tıklamada fare konumuna yapıştırır"
 
 
 msgid "Gpencil Settings"
@@ -136381,7 +136383,7 @@ msgstr "UV'leri Yırt ve Taşı"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "DOF Mesafesini Seç"
+msgstr "Derinlik Alanı Uzaklığını Seç"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -136391,7 +136393,7 @@ msgstr "Seçililer Arasında Eğ"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Fit to Annotation"
-msgstr "Açıklamaya Uydur"
+msgstr "Açıklamaya Sığdır"
 
 # BFA - machine translated, please review
 # BFA - reworded, Blender: "Duplicate and Rename..."
@@ -136452,6 +136454,50 @@ msgstr "Eksen boyunca değil, eksen tutamacına dik düzlemde dönüştürür"
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "Dönüştürmeyi hassasiyet modunda başlatır; böylece tuş yalnızca sonrasında değil, gizmoyu sürüklemeden önce de basılı tutulabilir"
+
+# BFA - machine translated, please review
+msgid "Menu: {:s}"
+msgstr "Menü: {:s}"
+
+# BFA - machine translated, please review
+msgid "Pie Menu: {:s}"
+msgstr "Dilim menüsü: {:s}"
+
+# BFA - machine translated, please review
+msgid "Panel: {:s}"
+msgstr "Panel: {:s}"
+
+# BFA - machine translated, please review
+msgid "Asset Shelf: {:s}"
+msgstr "Varlık rafı: {:s}"
+
+# BFA - machine translated, please review
+msgid "Tool: {:s}"
+msgstr "Araç: {:s}"
+
+# BFA - machine translated, please review
+msgid "Toggle: {:s}"
+msgstr "Aç/Kapat: {:s}"
+
+# BFA - machine translated, please review
+msgid "Cycle: {:s}"
+msgstr "Sırayla değiştir: {:s}"
+
+# BFA - machine translated, please review
+msgid "Scale: {:s}"
+msgstr "Ölçekle: {:s}"
+
+# BFA - machine translated, please review
+msgid "Adjust: {:s}"
+msgstr "Ayarla: {:s}"
+
+# BFA - machine translated, please review
+msgid "Set: {:s} to {:s}"
+msgstr "Ayarla: {:s} → {:s}"
+
+# BFA - machine translated, please review
+msgid "{:s} Off"
+msgstr "{:s} kapalı"
 
 # BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"

@@ -20712,8 +20712,10 @@ msgid "Clone"
 msgstr "Rập Khuôn"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
-msgstr "Dán các bản sao của các nét đã được lưu trữ vào bảng nhớ tạm nội bộ"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Dán một bản sao của các nét vẽ đã sao chép trong Chế Độ Biên Soạn vào vị trí con trỏ chuột sau mỗi lần nhấp"
 
 
 msgid "Gpencil Settings"
@@ -180099,27 +180101,27 @@ msgstr "Nướng cắt xén"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Delete Invalid Bookmarks"
-msgstr "Xóa dấu trang không hợp lệ"
+msgstr "Xóa Dấu Trang Không Hợp Lệ"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Rip UVs and Move"
-msgstr "Xé UV và di chuyển"
+msgstr "Tách UV và Di Chuyển"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "Chọn khoảng cách DOF"
+msgstr "Chọn Khoảng Cách Độ Sâu Trường Ảnh"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Curve Between Selected"
-msgstr "Uốn cong giữa các phần đã chọn"
+msgstr "Uốn Cong Giữa các Mục Đã Chọn"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Fit to Annotation"
-msgstr "Khớp với chú thích"
+msgstr "Khít Vừa với Chú Thích"
 
 # BFA - machine translated, please review
 msgid "Gizmo Modes"
@@ -180164,6 +180166,50 @@ msgstr "Biến đổi trên mặt phẳng vuông góc với tay cầm trục, th
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "Bắt đầu biến đổi ở chế độ chính xác, để có thể giữ phím trước khi kéo gizmo thay vì chỉ sau đó"
+
+# BFA - machine translated, please review
+msgid "Menu: {:s}"
+msgstr "Trình đơn: {:s}"
+
+# BFA - machine translated, please review
+msgid "Pie Menu: {:s}"
+msgstr "Trình đơn rẻ quạt: {:s}"
+
+# BFA - machine translated, please review
+msgid "Panel: {:s}"
+msgstr "Bảng: {:s}"
+
+# BFA - machine translated, please review
+msgid "Asset Shelf: {:s}"
+msgstr "Giá tài sản: {:s}"
+
+# BFA - machine translated, please review
+msgid "Tool: {:s}"
+msgstr "Công cụ: {:s}"
+
+# BFA - machine translated, please review
+msgid "Toggle: {:s}"
+msgstr "Bật/Tắt: {:s}"
+
+# BFA - machine translated, please review
+msgid "Cycle: {:s}"
+msgstr "Xoay vòng: {:s}"
+
+# BFA - machine translated, please review
+msgid "Scale: {:s}"
+msgstr "Đổi tỷ lệ: {:s}"
+
+# BFA - machine translated, please review
+msgid "Adjust: {:s}"
+msgstr "Điều chỉnh: {:s}"
+
+# BFA - machine translated, please review
+msgid "Set: {:s} to {:s}"
+msgstr "Đặt: {:s} thành {:s}"
+
+# BFA - machine translated, please review
+msgid "{:s} Off"
+msgstr "{:s} tắt"
 
 # BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"

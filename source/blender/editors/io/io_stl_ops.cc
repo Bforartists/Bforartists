@@ -100,31 +100,36 @@ static void wm_stl_export_draw(bContext *C, wmOperator *op)
 
   if (ui::Layout *panel = layout.panel(C, "STL_export_general", false, IFACE_("General"))) {
     ui::Layout &col = panel->column(false);
-    col.use_property_split_set(false);  // bfa
 
     ui::Layout *sub = &col.column(false, IFACE_("Format"));
-    sub->use_property_split_set(false);  // bfa
+    sub->use_property_split_set(false); /* bfa - checkboxes float left */
     sub->prop(ptr, "ascii_format", UI_ITEM_NONE, IFACE_("ASCII"), ICON_NONE);
 
     /* The Batch mode and Selection only options only make sense when using regular export. */
     if (CTX_wm_space_file(C)) {
-      col.prop(ptr, "use_batch", UI_ITEM_NONE, IFACE_("Batch"), ICON_NONE);
+      sub = &col.column(false);
+      sub->use_property_split_set(false); /* bfa - checkboxes float left */
+      sub->prop(ptr, "use_batch", UI_ITEM_NONE, IFACE_("Batch"), ICON_NONE);
 
       sub = &col.column(false, IFACE_("Include"));
-      sub->use_property_split_set(false);  // bfa
+      sub->use_property_split_set(false); /* bfa - checkboxes float left */
       sub->prop(ptr, "export_selected_objects", UI_ITEM_NONE, IFACE_("Selection Only"), ICON_NONE);
     }
 
-    sub->prop(ptr, "global_scale", UI_ITEM_NONE, IFACE_("Scale"), ICON_NONE);
+    /* bfa - the number and dropdown fields keep split on, only the checkbox is split off. */
+    col.prop(ptr, "global_scale", UI_ITEM_NONE, IFACE_("Scale"), ICON_NONE);
+    sub = &col.column(false);
+    sub->use_property_split_set(false);
     sub->prop(ptr, "use_scene_unit", UI_ITEM_NONE, IFACE_("Scene Unit"), ICON_NONE);
-    sub->prop(ptr, "forward_axis", UI_ITEM_NONE, IFACE_("Forward"), ICON_NONE);
-    sub->prop(ptr, "up_axis", UI_ITEM_NONE, IFACE_("Up"), ICON_NONE);
+    col.prop(ptr, "forward_axis", UI_ITEM_NONE, IFACE_("Forward"), ICON_NONE);
+    col.prop(ptr, "up_axis", UI_ITEM_NONE, IFACE_("Up"), ICON_NONE);
   }
 
   if (ui::Layout *panel = layout.panel(C, "STL_export_geometry", false, IFACE_("Geometry"))) {
     ui::Layout &col = panel->column(false);
-    col.use_property_split_set(false);  // bfa
-    col.prop(ptr, "apply_modifiers", UI_ITEM_NONE, IFACE_("Apply Modifiers"), ICON_NONE);
+    ui::Layout &checks = col.column(false);
+    checks.use_property_split_set(false); /* bfa - checkboxes float left, dropdown keeps split */
+    checks.prop(ptr, "apply_modifiers", UI_ITEM_NONE, IFACE_("Apply Modifiers"), ICON_NONE);
     col.prop(ptr, "evaluation_mode", UI_ITEM_NONE, IFACE_("Properties"), ICON_NONE);
   }
 }
@@ -275,9 +280,12 @@ static void ui_stl_import_settings(const bContext *C, ui::Layout *layout, Pointe
 
   if (ui::Layout *panel = layout->panel(C, "STL_import_general", false, IFACE_("General"))) {
     ui::Layout &col = panel->column(false);
-    col.use_property_split_set(false);  // bfa
     col.prop(ptr, "global_scale", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-    col.prop(ptr, "use_scene_unit", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    {
+      ui::Layout &sub = col.column(false);
+      sub.use_property_split_set(false); /* bfa - checkboxes float left */
+      sub.prop(ptr, "use_scene_unit", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    }
     col.prop(ptr, "forward_axis", UI_ITEM_NONE, IFACE_("Forward Axis"), ICON_NONE);
     col.prop(ptr, "up_axis", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   }

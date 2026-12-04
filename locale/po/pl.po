@@ -21127,8 +21127,10 @@ msgid "Clone"
 msgstr "Klonuj"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
-msgstr "Wklej kopie obrysów zapisanych w wewnętrznym schowku"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Wkleja kopię obrysów skopiowanych w trybie edycji w miejscu kursora myszy przy każdym kliknięciu"
 
 
 msgid "Gpencil Settings"
@@ -182889,12 +182891,12 @@ msgstr "Rozerwij UV i przesuń"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "Pobierz odległość głębi ostrości"
+msgstr "Wybierz odległość głębi ostrości"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Curve Between Selected"
-msgstr "Zakrzyw między zaznaczonymi"
+msgstr "Zakrzyw między wybranymi"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -182944,6 +182946,50 @@ msgstr "Przekształca na płaszczyźnie prostopadłej do uchwytu osi zamiast wzd
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "Rozpoczyna przekształcanie w trybie precyzyjnym, dzięki czemu klawisz można przytrzymać przed przeciągnięciem gizma, a nie dopiero po nim"
+
+# BFA - machine translated, please review
+msgid "Menu: {:s}"
+msgstr "Menu: {:s}"
+
+# BFA - machine translated, please review
+msgid "Pie Menu: {:s}"
+msgstr "Menu kołowe: {:s}"
+
+# BFA - machine translated, please review
+msgid "Panel: {:s}"
+msgstr "Panel: {:s}"
+
+# BFA - machine translated, please review
+msgid "Asset Shelf: {:s}"
+msgstr "Półka zasobów: {:s}"
+
+# BFA - machine translated, please review
+msgid "Tool: {:s}"
+msgstr "Narzędzie: {:s}"
+
+# BFA - machine translated, please review
+msgid "Toggle: {:s}"
+msgstr "Przełącz: {:s}"
+
+# BFA - machine translated, please review
+msgid "Cycle: {:s}"
+msgstr "Przełączaj kolejno: {:s}"
+
+# BFA - machine translated, please review
+msgid "Scale: {:s}"
+msgstr "Skaluj: {:s}"
+
+# BFA - machine translated, please review
+msgid "Adjust: {:s}"
+msgstr "Dostosuj: {:s}"
+
+# BFA - machine translated, please review
+msgid "Set: {:s} to {:s}"
+msgstr "Ustaw: {:s} na {:s}"
+
+# BFA - machine translated, please review
+msgid "{:s} Off"
+msgstr "{:s} wył."
 
 # BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"

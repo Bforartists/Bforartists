@@ -103223,7 +103223,7 @@ msgstr "Розірвати UV та перемістити"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "Вибрати відстань ГРІП"
+msgstr "Вибрати відстань глибини різкості"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -103294,6 +103294,54 @@ msgstr "Трансформувати у площині, перпендикуля
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "Почати трансформацію в режимі точності, щоб клавішу можна було утримувати до перетягування маніпулятора, а не лише після"
+
+# BFA - machine translated, please review
+msgid "Menu: {:s}"
+msgstr "Меню: {:s}"
+
+# BFA - machine translated, please review
+msgid "Pie Menu: {:s}"
+msgstr "Кругове меню: {:s}"
+
+# BFA - machine translated, please review
+msgid "Panel: {:s}"
+msgstr "Панель: {:s}"
+
+# BFA - machine translated, please review
+msgid "Asset Shelf: {:s}"
+msgstr "Полиця активів: {:s}"
+
+# BFA - machine translated, please review
+msgid "Tool: {:s}"
+msgstr "Інструмент: {:s}"
+
+# BFA - machine translated, please review
+msgid "Toggle: {:s}"
+msgstr "Перемкнути: {:s}"
+
+# BFA - machine translated, please review
+msgid "Cycle: {:s}"
+msgstr "Перемикати по колу: {:s}"
+
+# BFA - machine translated, please review
+msgid "Scale: {:s}"
+msgstr "Масштабувати: {:s}"
+
+# BFA - machine translated, please review
+msgid "Adjust: {:s}"
+msgstr "Налаштувати: {:s}"
+
+# BFA - machine translated, please review
+msgid "Set: {:s} to {:s}"
+msgstr "Задати: {:s} = {:s}"
+
+# BFA - machine translated, please review
+msgid "{:s} Off"
+msgstr "{:s}: вимк."
+
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Вставляти копію штрихів, скопійованих у режимі редагування, у позицію курсора миші при кожному клацанні"
 
 # BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"

@@ -115,10 +115,12 @@ static void ui_fbx_import_settings(const bContext *C, ui::Layout &layout, Pointe
   if (ui::Layout *panel = layout.panel(C, "FBX_import_general", false, IFACE_("General"))) {
     ui::Layout &col = panel->column(false);
 
-    col.use_property_split_set(false);  // bfa
     col.prop(ptr, "global_scale", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-    col.prop(ptr, "use_custom_props", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-    ui::Layout &subcol = col.column(false);
+    ui::Layout &checks = col.column(false);
+    /* bfa - checkboxes float left, split off for the checkboxes only. */
+    checks.use_property_split_set(false);
+    checks.prop(ptr, "use_custom_props", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    ui::Layout &subcol = checks.column(false);
     subcol.use_property_split_set(false);  // bfa
     subcol.active_set(RNA_boolean_get(ptr, "use_custom_props"));
     subcol.prop(ptr, "use_custom_props_enum_as_string", UI_ITEM_NONE, std::nullopt, ICON_NONE);
@@ -126,11 +128,16 @@ static void ui_fbx_import_settings(const bContext *C, ui::Layout &layout, Pointe
 
   if (ui::Layout *panel = layout.panel(C, "FBX_import_geometry", false, IFACE_("Geometry"))) {
     ui::Layout &col = panel->column(false);
-    col.use_property_split_set(false);  // bfa
-    col.prop(ptr, "use_custom_normals", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-    col.prop(ptr, "import_subdivision", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    /* bfa - checkboxes float left, split off for the checkboxes only so the dropdown keeps its
+     * label in front of the field. */
+    ui::Layout &checks = col.column(false);
+    checks.use_property_split_set(false);
+    checks.prop(ptr, "use_custom_normals", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    checks.prop(ptr, "import_subdivision", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     col.prop(ptr, "import_colors", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-    col.prop(ptr, "validate_meshes", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    ui::Layout &checks2 = col.column(false);
+    checks2.use_property_split_set(false);
+    checks2.prop(ptr, "validate_meshes", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   }
 
   if (ui::Layout *panel = layout.panel(C, "FBX_import_material", true, IFACE_("Materials"))) {
