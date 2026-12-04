@@ -2253,6 +2253,10 @@ if(WITH_BLENDER)
       user
       uv
       uv_data
+      uv_edge_black
+      uv_edge_dash
+      uv_edge_outline
+      uv_edge_white
       uv_edgesel
       uv_facesel
       uv_islandalign

@@ -22,6 +22,7 @@ from bl_ui.properties_grease_pencil_common import (
     AnnotationDataPanel,
     AnnotationOnionSkin,
     GreasePencilMaterialsPanel,
+    draw_grease_pencil_snap_pie,  # BFA - Grease Pencil edit mode snap pie
 )
 from bl_ui.space_toolsystem_common import (
     ToolActivePanelHelper,
@@ -195,7 +196,12 @@ class VIEW3D_HT_tool_header(Header):
             sub.prop(ob, "use_mesh_mirror_y", icon="MIRROR_Y", toggle=True, icon_only=True)
             sub.prop(ob, "use_mesh_mirror_z", icon="MIRROR_Z", toggle=True, icon_only=True)
             if mode_string == "EDIT_MESH":
-                layout.prop(tool_settings, "use_mesh_automerge", text="")
+                # BFA - Mirror and Auto Merge keep their top level toggles, each with a dropdown for its
+                # extra options, so the Options popover no longer repeats them. #6746
+                row.popover(panel="VIEW3D_PT_mesh_edit_mirror_options", text="")
+                row = layout.row(align=True)
+                row.prop(tool_settings, "use_mesh_automerge", text="")
+                row.popover(panel="VIEW3D_PT_mesh_edit_automerge_options", text="")
             elif mode_string == "PAINT_WEIGHT":
                 row.popover(panel="VIEW3D_PT_tools_weightpaint_symmetry_for_topbar", text="")
             elif mode_string == "SCULPT":
@@ -1464,14 +1470,31 @@ class VIEW3D_MT_transform_base:
         layout.operator("transform.push_pull", text="Push/Pull", icon="PUSH_PULL")
 
 
+# BFA - menu. The modal Move, Rotate and Scale entries were hidden in View > Navigation > Legacy,
+# where users could not find them. They live in the Transform menu of the modes now, as Transform > Legacy (#5799).
+# Runs modal (invoke) like the Ctrl W / Ctrl E / Ctrl R hotkeys; the former EXEC context applied a zero transform.
+class VIEW3D_MT_transform_legacy(Menu):
+    bl_label = "Legacy"
+
+    def draw(self, _context):
+        layout = self.layout
+
+        layout.operator("transform.translate", text="Move", icon="TRANSFORM_MOVE")
+        layout.operator("transform.rotate", text="Rotate", icon="TRANSFORM_ROTATE")
+        layout.operator("transform.resize", text="Scale", icon="TRANSFORM_SCALE")
+
+
 # Generic transform menu - geometry types
 class VIEW3D_MT_transform(VIEW3D_MT_transform_base, Menu):
     def draw(self, context):
+        layout = self.layout
+
+        layout.menu("VIEW3D_MT_transform_legacy")  # bfa menu
+
         # base menu
         VIEW3D_MT_transform_base.draw(self, context)
 
         # generic...
-        layout = self.layout
         layout.separator()
         if context.mode == 'EDIT_MESH':
             # BFA - circularize, flatten and the edge loop operators moved upstream into VIEW3D_MT_edit_mesh_loops
@@ -1501,6 +1524,8 @@ class VIEW3D_MT_transform(VIEW3D_MT_transform_base, Menu):
 class VIEW3D_MT_transform_object(VIEW3D_MT_transform_base, Menu):
     def draw(self, context):
         layout = self.layout
+
+        layout.menu("VIEW3D_MT_transform_legacy")  # bfa menu
 
         # base menu
         VIEW3D_MT_transform_base.draw(self, context)
@@ -1532,6 +1557,8 @@ class VIEW3D_MT_transform_object(VIEW3D_MT_transform_base, Menu):
 class VIEW3D_MT_transform_armature(VIEW3D_MT_transform_base, Menu):
     def draw(self, context):
         layout = self.layout
+
+        layout.menu("VIEW3D_MT_transform_legacy")  # bfa menu
 
         # base menu
         VIEW3D_MT_transform_base.draw(self, context)
@@ -1978,20 +2005,6 @@ class VIEW3D_MT_view_viewpoint(Menu):
         ).type = "LEFT"  # BFA - Icon
 
 
-# bfa menu
-class VIEW3D_MT_view_navigation_legacy(Menu):
-    bl_label = "Legacy"
-
-    def draw(self, _context):
-        layout = self.layout
-
-        layout.operator_context = "EXEC_REGION_WIN"
-
-        layout.operator("transform.translate", text="Move", icon="TRANSFORM_MOVE")
-        layout.operator("transform.rotate", text="Rotate", icon="TRANSFORM_ROTATE")
-        layout.operator("transform.resize", text="Scale", icon="TRANSFORM_SCALE")
-
-
 # BFA - menu. The transform gizmos run other operators when a handle is dragged with keys held
 # (duplicate, extrude, ...). That only shows in the tooltip of a gizmo handle, so the variants are
 # listed here to make their hotkeys and tooltips discoverable in the interface.
@@ -2038,7 +2051,6 @@ class VIEW3D_MT_view_navigation(Menu):
 
         layout = self.layout
 
-        layout.menu("VIEW3D_MT_view_navigation_legacy")  # bfa menu
         layout.menu("VIEW3D_MT_view_navigation_gizmo_modes")  # bfa menu
 
         layout.operator("view3d.view_orbit", text="Orbit Down", icon="ORBIT_DOWN").type = "ORBITDOWN"
@@ -3020,6 +3032,47 @@ class VIEW3D_MT_select_edit_armature(Menu):
         layout.operator("object.transfer_mode", icon="TRANSFER_MODE")  # BFA - exposed
         layout.separator()
         layout.menu("VIEW3D_MT_select_edit_armature_more_less")  # bfa menu
+
+
+# BFA - dropdown of the Mirror toggles in the Mesh Edit mode Tool Settings header #6746
+class VIEW3D_PT_mesh_edit_mirror_options(Panel):
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "HEADER"
+    bl_label = "Mirror"
+
+    @classmethod
+    def poll(cls, context):
+        # BFA - torn-off copies only check poll, so guard against no object or a non mesh object #6746
+        ob = context.object
+        return ob is not None and ob.type == 'MESH'
+
+    def draw(self, context):
+        layout = self.layout
+        layout.use_property_split = False
+        ob = context.object
+        mesh = ob.data
+
+        # BFA - topology mirror only matters while a mirror axis is on #6746
+        layout.active = ob.use_mesh_mirror_x or ob.use_mesh_mirror_y or ob.use_mesh_mirror_z
+        layout.prop(mesh, "use_mirror_topology")
+
+
+# BFA - dropdown of the Auto Merge toggle in the Mesh Edit mode Tool Settings header #6746
+class VIEW3D_PT_mesh_edit_automerge_options(Panel):
+    bl_space_type = "VIEW_3D"
+    bl_region_type = "HEADER"
+    bl_label = "Auto Merge"
+
+    def draw(self, context):
+        layout = self.layout
+        tool_settings = context.tool_settings
+
+        layout.active = tool_settings.use_mesh_automerge
+        layout.use_property_decorate = False
+        layout.use_property_split = False
+        layout.prop(tool_settings, "use_mesh_automerge_and_split", toggle=False)
+        layout.use_property_split = True
+        layout.prop(tool_settings, "double_threshold", text="Threshold")
 
 
 # bfa menu
@@ -8705,9 +8758,14 @@ class VIEW3D_MT_orientations_pie(Menu):
 class VIEW3D_MT_snap_pie(Menu):
     bl_label = "Snap"
 
-    def draw(self, _context):
+    def draw(self, context):
         layout = self.layout
         pie = layout.menu_pie()
+
+        # BFA - Grease Pencil has its own snap operators, the view3d.snap_selected_* ones do not work on it
+        if context.mode == 'EDIT_GREASE_PENCIL':
+            draw_grease_pencil_snap_pie(pie)
+            return
 
         pie.operator("view3d.snap_cursor_to_grid", text="Cursor to Grid", icon="CURSORTOGRID")
         pie.operator(
@@ -12585,7 +12643,7 @@ classes = (
     VIEW3D_MT_view_local,
     VIEW3D_MT_view_cameras,
     VIEW3D_MT_view_pie_menus,  # bfa menu
-    VIEW3D_MT_view_navigation_legacy,  # bfa menu
+    VIEW3D_MT_transform_legacy,  # bfa menu
     VIEW3D_MT_view_navigation_gizmo_modes,  # bfa menu
     VIEW3D_MT_view_navigation,
     VIEW3D_MT_view_align,
@@ -12623,6 +12681,8 @@ classes = (
     VIEW3D_MT_select_edit_armature_more_less,  # BFA - menu
     VIEW3D_MT_select_edit_armature,
     VIEW3D_PT_greasepencil_edit_options,  # BFA - menu
+    VIEW3D_PT_mesh_edit_mirror_options,  # BFA - Mirror dropdown #6746
+    VIEW3D_PT_mesh_edit_automerge_options,  # BFA - Auto Merge dropdown #6746
     VIEW3D_MT_select_greasepencil_legacy,  # BFA - legacy menu
     VIEW3D_MT_select_edit_grease_pencil_more_less,  # BFA - menu
     VIEW3D_MT_select_edit_grease_pencil,

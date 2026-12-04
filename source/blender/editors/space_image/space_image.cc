@@ -682,6 +682,9 @@ static void image_widgets()
   WM_gizmogrouptype_append_and_link(gzmap_type, IMAGE_GGT_compositor_translate);
   WM_gizmogrouptype_append_and_link(gzmap_type, IMAGE_GGT_compositor_transform);
   WM_gizmogrouptype_append_and_link(gzmap_type, IMAGE_GGT_compositor_scale);
+
+  /* BFA - gizmo to move, rotate and scale the paint brush stencil texture (#7164). */
+  WM_gizmogrouptype_append_and_link(gzmap_type, IMAGE_GGT_paint_stencil);
 }
 
 /************************** main region ***************************/

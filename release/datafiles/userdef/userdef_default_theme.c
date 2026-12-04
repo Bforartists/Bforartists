@@ -590,7 +590,7 @@ const bTheme U_theme_default = {
   },
   .space_image = {
     .back = RGBA(0x26262600),
-    .text = RGBA(0x000000ff),
+    .text = RGBA(0xccccccff),
     .text_hi = RGBA(0xffffffff),
     .header = RGBA(0x333333ff),
     .grid = RGBA(0x4e4e4eff),

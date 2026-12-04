@@ -4282,11 +4282,17 @@ const EnumPropertyItem *rna_SpaceProject_active_section_itemf(bContext * /*C*/,
 
 namespace blender {
 
+/* BFA - Icons for the edge display types, so the Display As dropdown is readable at a glance.
+ * Also used by the mask display type. */
 static const EnumPropertyItem dt_uv_items[] = {
-    {SI_UVDT_OUTLINE, "OUTLINE", 0, "Outline", "Display white edges with black outline"},
-    {SI_UVDT_DASH, "DASH", 0, "Dash", "Display dashed black-white edges"},
-    {SI_UVDT_BLACK, "BLACK", 0, "Black", "Display black edges"},
-    {SI_UVDT_WHITE, "WHITE", 0, "White", "Display white edges"},
+    {SI_UVDT_OUTLINE,
+     "OUTLINE",
+     ICON_UV_EDGE_OUTLINE,
+     "Outline",
+     "Display white edges with black outline"},
+    {SI_UVDT_DASH, "DASH", ICON_UV_EDGE_DASH, "Dash", "Display dashed black-white edges"},
+    {SI_UVDT_BLACK, "BLACK", ICON_UV_EDGE_BLACK, "Black", "Display black edges"},
+    {SI_UVDT_WHITE, "WHITE", ICON_UV_EDGE_WHITE, "White", "Display white edges"},
     {0, nullptr, 0, nullptr, nullptr},
 };
 
