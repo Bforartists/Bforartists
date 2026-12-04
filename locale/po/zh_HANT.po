@@ -113697,6 +113697,8 @@ msgstr "{:s} 關"
 # BFA - machine translated, please review
 msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
 msgstr "每次點擊時，在滑鼠位置貼上在編輯模式下複製的筆觸副本"
+
+# BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Undo Shortcut Change"
 msgstr "復原快捷鍵變更"

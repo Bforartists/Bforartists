@@ -103342,6 +103342,8 @@ msgstr "{:s}: вимк."
 # BFA - machine translated, please review
 msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
 msgstr "Вставляти копію штрихів, скопійованих у режимі редагування, у позицію курсора миші при кожному клацанні"
+
+# BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Undo Shortcut Change"
 msgstr "Скасувати зміну швидкої клавіші"
