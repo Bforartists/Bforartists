@@ -958,6 +958,7 @@ if(WITH_BLENDER)
       # letter k
       key_dehlt
       key_hlt
+      keyboard
       keyframe
       keyframe_hlt
       keyframes_clear
