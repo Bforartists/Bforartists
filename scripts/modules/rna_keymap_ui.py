@@ -9,6 +9,10 @@ __all__ = (
     "draw_filtered",
     "draw_hierarchy",
     "draw_keymaps",
+    # BFA - readable shortcut titles (#7149).
+    "keymap_item_title",
+    "keymap_item_titles",
+    "keymap_item_search_text",
 )
 
 
@@ -189,6 +193,482 @@ def _keymap_icon(km):
     _keymap_icon_cache[key] = icon
     return icon
 # BFA - end of the key map group icons.
+# ------------------------------------------------------------------------------
+# BFA - Readable shortcut titles (#7149).
+#
+# Blender shows the operator name on every row, so the many `wm.call_menu_pie`, `wm.call_menu`,
+# `wm.tool_set_by_id` and `wm.context_*` shortcuts all look the same until each one is expanded.
+# The title built here adds the setting that makes a shortcut distinct ("Pie Menu: View",
+# "Select All: Invert"). It is only text for the editor: nothing is stored in the keymap.
+
+# Operators that open a menu or panel class, named by the class in their "name" property.
+_KMI_TITLE_CLASS_OPERATORS = frozenset({
+    "wm.call_menu",
+    "wm.call_menu_pie",
+    "wm.call_panel",
+    "wm.call_asset_shelf_popover",
+})
+
+# Operators that change the setting named by their "data_path" property.
+_KMI_TITLE_CONTEXT_OPERATORS = frozenset({
+    "wm.context_toggle",
+    "wm.context_toggle_enum",
+    "wm.context_cycle_enum",
+    "wm.context_cycle_int",
+    "wm.context_cycle_array",
+    "wm.context_menu_enum",
+    "wm.context_pie_enum",
+    "wm.context_scale_float",
+    "wm.context_scale_int",
+    "wm.context_modal_mouse",
+})
+
+# Operators that set the setting in "data_path" to "value".
+_KMI_TITLE_CONTEXT_SETTERS = frozenset({
+    "wm.context_set_enum",
+    "wm.context_set_value",
+    "wm.context_set_boolean",
+    "wm.context_set_int",
+    "wm.context_set_float",
+    "wm.context_set_string",
+    "wm.context_set_id",
+})
+
+# The most settings a title lists, so a row with many settings stays readable.
+_KMI_TITLE_SUFFIX_MAX = 4
+
+# Types that context members which are not RNA properties of `Context` point to.
+_KMI_TITLE_CONTEXT_TYPES = {
+    "object": "Object",
+    "active_object": "Object",
+    "edit_object": "Object",
+    "active_bone": "Bone",
+    "active_pose_bone": "PoseBone",
+    "gpencil_data": "GreasePencil",
+    "grease_pencil": "GreasePencil",
+    "region_data": "RegionView3D",
+}
+
+_kmi_title_templates = {}
+_kmi_title_cache = {}
+_kmi_title_tool_labels = {}
+_kmi_title_path_cache = {}
+_kmi_title_language = None
+
+
+def _kmi_title_tables_ensure():
+    # The titles are built from translated text, start over when the language changes.
+    global _kmi_title_language
+
+    view = bpy.context.preferences.view
+    language = (view.language, view.use_translate_interface)
+    if _kmi_title_language == language:
+        return
+    _kmi_title_language = language
+
+    _kmi_title_cache.clear()
+    _kmi_title_path_cache.clear()
+    _kmi_title_tool_labels.clear()
+
+    _kmi_title_templates.clear()
+    _kmi_title_templates.update({
+        "wm.call_menu": iface_("Menu: {:s}"),
+        "wm.call_menu_pie": iface_("Pie Menu: {:s}"),
+        "wm.call_panel": iface_("Panel: {:s}"),
+        "wm.call_asset_shelf_popover": iface_("Asset Shelf: {:s}"),
+        "wm.tool_set_by_id": iface_("Tool: {:s}"),
+        "wm.tool_set_by_index": iface_("Tool: {:s}"),
+        "wm.context_toggle": iface_("Toggle: {:s}"),
+        "wm.context_toggle_enum": iface_("Toggle: {:s}"),
+        "wm.context_cycle_enum": iface_("Cycle: {:s}"),
+        "wm.context_cycle_int": iface_("Cycle: {:s}"),
+        "wm.context_cycle_array": iface_("Cycle: {:s}"),
+        "wm.context_menu_enum": iface_("Menu: {:s}"),
+        "wm.context_pie_enum": iface_("Pie Menu: {:s}"),
+        "wm.context_scale_float": iface_("Scale: {:s}"),
+        "wm.context_scale_int": iface_("Scale: {:s}"),
+        "wm.context_modal_mouse": iface_("Adjust: {:s}"),
+        "wm.radial_control": iface_("Adjust: {:s}"),
+        "SET": iface_("Set: {:s} to {:s}"),
+        "OFF": iface_("{:s} Off"),
+    })
+
+
+def _kmi_title_from_identifier(identifier):
+    # `builtin.select_box` -> `Select Box`, for names that have no label to look up.
+    return identifier.rpartition(".")[2].replace("_", " ").strip().title()
+
+
+def _kmi_title_class_label(name):
+    # Label of a menu, panel or asset shelf class.
+    cls = getattr(bpy.types, name, None)
+    label = getattr(cls, "bl_label", "")
+    if label:
+        return iface_(label, getattr(cls, "bl_translation_context", None) or None)
+    # `VIEW3D_MT_edit_mesh_extrude` -> `Edit Mesh Extrude`.
+    return _kmi_title_from_identifier(name.partition("_")[2].partition("_")[2] or name)
+
+
+def _kmi_title_tool_label(tool_id):
+    # Label of a tool of the tool system.
+    if not _kmi_title_tool_labels:
+        from bl_ui.space_toolsystem_common import ToolSelectPanelHelper
+        for cls in ToolSelectPanelHelper.__subclasses__():
+            try:
+                for _mode, tools in cls.tools_all():
+                    for item in ToolSelectPanelHelper._tools_flatten(tools):
+                        if item is not None:
+                            _kmi_title_tool_labels.setdefault(item.idname, item.label)
+            except Exception:
+                # A tool list an add-on broke must not break the editor.
+                pass
+        # Never empty, so the tools are only collected once.
+        _kmi_title_tool_labels.setdefault("", "")
+
+    label = _kmi_title_tool_labels.get(tool_id)
+    if label:
+        return iface_(label)
+    return _kmi_title_from_identifier(tool_id)
+
+
+def _kmi_title_path_property(space_type, data_path):
+    # The property definition a context data path such as "space_data.overlay.show_overlays" names.
+    # Resolved from the types, since the Preferences have no 3D Viewport, scene or object at hand.
+    key = (space_type, data_path)
+    try:
+        return _kmi_title_path_cache[key]
+    except KeyError:
+        pass
+
+    head, _, tail = data_path.partition(".")
+    structs = []
+    if head == "space_data":
+        spaces = bpy.types.Space.__subclasses__()
+        # The editor of the keymap first, then any editor that has the setting.
+        spaces.sort(key=lambda cls: cls.bl_rna.properties["type"].default != space_type)
+        if space_type == 'EMPTY':
+            spaces.sort(key=lambda cls: cls is not bpy.types.SpaceView3D)
+        structs.extend(cls.bl_rna for cls in spaces)
+    elif head in _KMI_TITLE_CONTEXT_TYPES:
+        cls = getattr(bpy.types, _KMI_TITLE_CONTEXT_TYPES[head], None)
+        if cls is not None:
+            structs.append(cls.bl_rna)
+    else:
+        prop = bpy.types.Context.bl_rna.properties.get(head)
+        if prop is not None and prop.type in {'POINTER', 'COLLECTION'} and prop.fixed_type is not None:
+            structs.append(prop.fixed_type)
+
+    result = None
+    for struct in structs:
+        prop = None
+        for part in tail.split("."):
+            if struct is None:
+                prop = None
+                break
+            prop = struct.properties.get(part.partition("[")[0])
+            if prop is None:
+                break
+            struct = prop.fixed_type if prop.type in {'POINTER', 'COLLECTION'} else None
+        if prop is not None:
+            result = prop
+            break
+
+    _kmi_title_path_cache[key] = result
+    return result
+
+
+def _kmi_title_path_label(prop, data_path):
+    if prop is not None and prop.name:
+        return iface_(prop.name, prop.translation_context)
+    return _kmi_title_from_identifier(data_path.partition("[")[0])
+
+
+def _kmi_title_enum_label(prop, identifier):
+    item = prop.enum_items.get(identifier) if (prop is not None and prop.type == 'ENUM') else None
+    if item is not None and item.name:
+        return iface_(item.name, prop.translation_context)
+    return _kmi_title_from_identifier(identifier) if identifier.isupper() else identifier
+
+
+def _kmi_title_property_label(prop):
+    if prop.name:
+        return iface_(prop.name, prop.translation_context)
+    return _kmi_title_from_identifier(prop.identifier)
+
+
+def _kmi_title_number(value):
+    if isinstance(value, float):
+        return "{:.4g}".format(value)
+    return str(value)
+
+
+def _kmi_title_value_parts(properties, skip=(), skip_strings=False):
+    # A short text for every setting of the shortcut that differs from the default of its operator,
+    # and the same settings as plain values: the signature that tells two shortcuts apart.
+    parts = []
+    signature = []
+    for prop in properties.bl_rna.properties:
+        identifier = prop.identifier
+        if identifier == "rna_type":
+            continue
+        if not properties.is_property_set(identifier):
+            continue
+        prop_type = prop.type
+
+        if prop_type == 'POINTER':
+            # The settings of the operators inside a macro, such as Duplicate + Move.
+            value = getattr(properties, identifier, None)
+            if value is not None:
+                sub_parts, sub_signature = _kmi_title_value_parts(value)
+                if sub_signature:
+                    parts.extend(sub_parts)
+                    signature.append((identifier, sub_signature))
+            continue
+        if prop_type == 'COLLECTION':
+            continue
+
+        value = getattr(properties, identifier)
+        part = None
+
+        if prop_type == 'ENUM':
+            if prop.is_enum_flag:
+                if value == prop.default_flag:
+                    continue
+                value = tuple(sorted(value))
+                part = ", ".join(_kmi_title_enum_label(prop, v) for v in value)
+            else:
+                # An enum without items is filled in at run-time, its default is not known here.
+                if value == prop.default and prop.enum_items:
+                    continue
+                part = _kmi_title_enum_label(prop, value)
+        elif prop_type == 'BOOLEAN':
+            if getattr(prop, "is_array", False):
+                value = tuple(value)
+                if value == tuple(prop.default_array):
+                    continue
+            elif value == prop.default:
+                continue
+            elif value is False:
+                part = _kmi_title_templates["OFF"].format(_kmi_title_property_label(prop))
+        elif prop_type in {'INT', 'FLOAT'}:
+            if getattr(prop, "is_array", False):
+                value = tuple(value)
+                if value == tuple(prop.default_array):
+                    continue
+                part = "{:s} ({:s})".format(
+                    _kmi_title_property_label(prop),
+                    ", ".join(_kmi_title_number(v) for v in value),
+                )
+            else:
+                if value == prop.default:
+                    continue
+                part = "{:s} {:s}".format(_kmi_title_property_label(prop), _kmi_title_number(value))
+        elif prop_type == 'STRING':
+            if value == prop.default:
+                continue
+            part = "" if skip_strings else value
+        else:
+            continue
+
+        signature.append((identifier, value))
+        if identifier in skip:
+            continue
+        if part is None:
+            part = _kmi_title_property_label(prop)
+        if part:
+            parts.append(part)
+
+    return parts, tuple(signature)
+
+
+def _kmi_title_build(km, kmi, properties):
+    idname = kmi.idname
+    templates = _kmi_title_templates
+    title = ""
+    skip = ()
+    skip_strings = False
+
+    if properties is not None:
+        if idname in _KMI_TITLE_CLASS_OPERATORS:
+            name = properties.name
+            if name:
+                title = templates[idname].format(_kmi_title_class_label(name))
+                skip = ("name",)
+        elif idname == "wm.tool_set_by_id":
+            name = properties.name
+            if name:
+                title = templates[idname].format(_kmi_title_tool_label(name))
+                skip = ("name",)
+        elif idname == "wm.tool_set_by_index":
+            title = templates[idname].format(str(properties.index))
+            skip = ("index",)
+        elif idname in _KMI_TITLE_CONTEXT_OPERATORS:
+            data_path = getattr(properties, "data_path", "") or getattr(properties, "data_path_iter", "")
+            if data_path:
+                prop = _kmi_title_path_property(km.space_type, data_path)
+                title = templates[idname].format(_kmi_title_path_label(prop, data_path.rpartition(".")[2]))
+                skip = ("data_path", "data_path_iter")
+                if idname == "wm.context_toggle_enum":
+                    title = "{:s} ({:s} / {:s})".format(
+                        title,
+                        _kmi_title_enum_label(prop, properties.value_1),
+                        _kmi_title_enum_label(prop, properties.value_2),
+                    )
+                    skip = ("data_path", "value_1", "value_2")
+        elif idname in _KMI_TITLE_CONTEXT_SETTERS:
+            data_path = properties.data_path
+            if data_path:
+                prop = _kmi_title_path_property(km.space_type, data_path)
+                value = properties.value
+                if isinstance(value, str):
+                    value = _kmi_title_enum_label(prop, value.strip("'\""))
+                elif isinstance(value, bool):
+                    value = iface_("On") if value else iface_("Off")
+                else:
+                    value = _kmi_title_number(value)
+                title = templates["SET"].format(_kmi_title_path_label(prop, data_path.rpartition(".")[2]), value)
+                skip = ("data_path", "value")
+        elif idname == "wm.radial_control":
+            # Named by the setting it changes, its other data paths only say how the circle is drawn.
+            data_path = properties.data_path_primary
+            if data_path:
+                prop = _kmi_title_path_property(km.space_type, data_path)
+                title = templates[idname].format(_kmi_title_path_label(prop, data_path.rpartition(".")[2]))
+                skip = ("release_confirm",)
+                skip_strings = True
+
+    parts = []
+    if properties is not None:
+        parts = _kmi_title_value_parts(properties, skip, skip_strings)[0]
+
+    name = title or kmi.name
+    # Leave out what the name says already, as in "Select Extend: Extend".
+    name_lower = name.lower()
+    parts = [part for part in parts if part.lower() not in name_lower]
+    if len(parts) > _KMI_TITLE_SUFFIX_MAX:
+        parts[_KMI_TITLE_SUFFIX_MAX:] = ["..."]
+
+    if not parts:
+        return name
+    return ("{:s}, {:s}" if title else "{:s}: {:s}").format(name, ", ".join(parts))
+
+
+def _kmi_title_signature(kmi):
+    properties = kmi.properties
+    if properties is None:
+        return ()
+    try:
+        return _kmi_title_value_parts(properties)[1]
+    except Exception:
+        return ()
+
+
+def _kmi_title_from_signature(km, kmi, signature):
+    # Reading the settings is cheap, the look-ups for the labels are not: keep the finished title.
+    key = (kmi.idname, km.space_type, signature)
+    title = _kmi_title_cache.get(key)
+    if title is None:
+        try:
+            title = _kmi_title_build(km, kmi, kmi.properties)
+        except Exception:
+            # Never let an odd add-on operator break the editor, fall back to the operator name.
+            title = kmi.name
+        _kmi_title_cache[key] = title
+    return title
+
+
+def keymap_item_title(km, kmi):
+    """
+    Readable title of a shortcut: the operator name with the setting that makes it distinct.
+    """
+    _kmi_title_tables_ensure()
+    return _kmi_title_from_signature(km, kmi, _kmi_title_signature(kmi))
+
+
+def _kmi_title_signature_flat(signature, path=()):
+    # {path of the setting: value}, with the settings of nested operators at the same level.
+    result = {}
+    for identifier, value in signature:
+        if isinstance(value, tuple) and value and isinstance(value[0], tuple):
+            result.update(_kmi_title_signature_flat(value, (*path, identifier)))
+        else:
+            result[(*path, identifier)] = value
+    return result
+
+
+def _kmi_title_hint_value(value):
+    if not isinstance(value, str):
+        return _kmi_title_number(value) if isinstance(value, (int, float)) else str(value)
+    if " " in value:
+        return value
+    if "_MT_" in value or "_PT_" in value or "_AST_" in value:
+        # `VIEW3D_MT_curve_add` -> `Curve Add`.
+        return _kmi_title_from_identifier(value.partition("_")[2].partition("_")[2])
+    if "." in value:
+        # The end of a data path: `...brush.mask_texture_slot.angle` -> `Mask Texture Slot Angle`.
+        return _kmi_title_from_identifier(" ".join(value.split(".")[-2:]))
+    return _kmi_title_from_identifier(value)
+
+
+def keymap_item_titles(km):
+    """
+    Readable titles of all shortcuts of a keymap, as ``{item id: title}``.
+
+    Shortcuts that do different things never share a title here. Where the labels alone are the same,
+    such as two menus both called "Curve", the part of the API name that differs is added in brackets.
+    """
+    _kmi_title_tables_ensure()
+
+    titles = {}
+    groups = {}
+    for kmi in km.keymap_items:
+        signature = _kmi_title_signature(kmi)
+        title = _kmi_title_from_signature(km, kmi, signature)
+        titles[kmi.id] = title
+        groups.setdefault(title, []).append((kmi, signature))
+
+    for title, items in groups.items():
+        if len(items) == 1:
+            continue
+        behaviours = {(kmi.idname, signature) for kmi, signature in items}
+        if len(behaviours) == 1:
+            continue
+
+        idnames = {idname for idname, _signature in behaviours}
+        for kmi, signature in items:
+            hints = []
+            if len(idnames) > 1:
+                # `paint.face_select_loop` -> `Paint Face Select Loop`.
+                hints.append(kmi.idname.replace(".", " ").replace("_", " ").title())
+            signatures = {s for idname, s in behaviours if idname == kmi.idname}
+            if len(signatures) > 1:
+                # The first setting that is not the same in all of them.
+                flat = _kmi_title_signature_flat(signature)
+                flat_all = [_kmi_title_signature_flat(s) for s in signatures]
+                for path in sorted({path for f in flat_all for path in f}):
+                    if len({f.get(path) for f in flat_all}) > 1:
+                        if path in flat:
+                            hints.append(_kmi_title_hint_value(flat[path]))
+                        break
+            if hints:
+                titles[kmi.id] = "{:s} ({:s})".format(title, ", ".join(hints))
+
+    return titles
+
+
+def keymap_item_search_text(km, kmi, title=None):
+    """
+    Lower case text the search by name looks in: the title, the operator name, the API name and the keymap name.
+    """
+    return "\n".join((
+        keymap_item_title(km, kmi) if title is None else title,
+        kmi.name,
+        kmi.idname,
+        km.name,
+        iface_(km.name, i18n_contexts.id_windowmanager),
+    )).lower()
+
+# BFA - end of the readable shortcut titles.
 
 
 def draw_entry(display_keymaps, entry, col, level=0):
@@ -251,8 +731,9 @@ def draw_km(display_keymaps, kc, km, children, layout, level):
         # Key Map items
         if km.show_expanded_items:
             kmi_level = level + 2 if children else level + 1
+            titles = keymap_item_titles(km)  # BFA - readable titles (#7149).
             for kmi in km.keymap_items:
-                draw_kmi(display_keymaps, kc, km, kmi, col, kmi_level)
+                draw_kmi(display_keymaps, kc, km, kmi, col, kmi_level, title=titles.get(kmi.id))
 
             # "Add New" at end of keymap item list
             subcol = _indented_layout(col, kmi_level)
@@ -273,7 +754,7 @@ def draw_km(display_keymaps, kc, km, children, layout, level):
         col.separator()
 
 
-def draw_kmi(display_keymaps, kc, km, kmi, layout, level):
+def draw_kmi(display_keymaps, kc, km, kmi, layout, level, *, title=None):  # BFA - title: see `keymap_item_titles`.
     map_type = kmi.map_type
     is_op_available = _is_operator_available(kmi.idname)
 
@@ -298,7 +779,9 @@ def draw_kmi(display_keymaps, kc, km, kmi, layout, level):
         row.prop(kmi, "propvalue", text="")
     else:
         if is_op_available:
-            row.label(text=kmi.name)
+            # BFA - readable title in place of the plain operator name, to tell shortcuts of the same
+            # operator apart without expanding them (#7149). The API name stays in the expanded row.
+            row.label(text=title or keymap_item_title(km, kmi), translate=False)
         # The default item when adding a new item is "none"
         # so consider this unassigned along with an empty string.
         elif kmi.idname in {"none", ""}:
@@ -548,9 +1031,16 @@ def _init_search_tables():
 def draw_filtered(display_keymaps, filter_type, filter_text, layout):
 
     if filter_type == 'NAME':
-        def filter_func(kmi):
-            return (filter_text in kmi.idname.lower() or
-                    filter_text in kmi.name.lower())
+        # BFA - search the readable title, the keymap name and the API name, and match every word on its own,
+        # so "pie view" finds "Pie Menu: View" (#7149). Blender: the whole text in the operator or API name.
+        filter_words = filter_text.split()
+
+        def filter_func(km, kmi, titles):
+            text = keymap_item_search_text(km, kmi, titles.get(kmi.id))
+            for word in filter_words:
+                if word not in text:
+                    return False
+            return True
     else:
         _init_search_tables()
 
@@ -633,7 +1123,7 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout):
         kmi_test_type.sort(key=lambda kmi_type_set: len(kmi_type_set))
 
         # main filter func, runs many times
-        def filter_func(kmi):
+        def filter_func(_km, kmi, _titles):  # BFA - same arguments as the search by name above.
             for kk, ki in kmi_test_dict.items():
                 val = getattr(kmi, kk)
                 if val not in ki:
@@ -656,7 +1146,9 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout):
         km = km.active()
         layout.context_pointer_set("keymap", km)
 
-        filtered_items = [kmi for kmi in km.keymap_items if filter_func(kmi)]
+        # BFA - readable titles, shown on the rows and used by the search by name (#7149).
+        titles = keymap_item_titles(km)
+        filtered_items = [kmi for kmi in km.keymap_items if filter_func(km, kmi, titles)]
 
         if filtered_items:
             col = layout.column()
@@ -675,7 +1167,7 @@ def draw_filtered(display_keymaps, filter_type, filter_text, layout):
                 subrow.separator()
 
             for kmi in filtered_items:
-                draw_kmi(display_keymaps, kc, km, kmi, col, 1)
+                draw_kmi(display_keymaps, kc, km, kmi, col, 1, title=titles.get(kmi.id))
     return True
 
 

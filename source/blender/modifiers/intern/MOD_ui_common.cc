@@ -442,13 +442,6 @@ static void modifier_panel_header(const bContext *C, Panel *panel)
             is_pinned ? ICON_PINNED : ICON_UNPINNED);
   buttons_number++;
 
-  /* Delete button. */
-  if (modifier_can_delete(md) && !modifier_is_simulation(md)) {
-    sub->emboss_set(ui::EmbossType::Emboss);          /* bfa - set as emboss */
-    row->op("OBJECT_OT_modifier_remove", "", ICON_X); /* bfa - row */
-    buttons_number++;
-  }
-
   /* Switch context buttons. */
   if (modifier_is_simulation(md) == 1) {
     PointerRNA op_ptr = row->op("WM_OT_properties_context_change", "", ICON_PROPERTIES);
@@ -463,6 +456,15 @@ static void modifier_panel_header(const bContext *C, Panel *panel)
 
   /* Extra operators menu. */
   row->menu_fn("", ICON_DOWNARROW_HLT, modifier_ops_extra_draw, md); /* bfa - our layout */
+
+  /* BFA - Delete button as the right-most item of the header, plain X without button
+   * background, like the constraint, Grease Pencil effect and strip modifier stacks (#6165). */
+  if (modifier_can_delete(md) && !modifier_is_simulation(md)) {
+    sub = &row->row(false);
+    sub->emboss_set(ui::EmbossType::None);
+    sub->op("OBJECT_OT_modifier_remove", "", ICON_X);
+    buttons_number++;
+  }
 
   bool display_name = (panel->sizex / UI_UNIT_X - buttons_number > 5) || (panel->sizex == 0);
   if (display_name) {

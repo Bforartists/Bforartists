@@ -21077,7 +21077,8 @@ msgid "Clone"
 msgstr "კლონირება"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
 msgstr "ჩასვი შიდა გაცვლის ბუფერში შენახული მონასმების ასლები"
 
 

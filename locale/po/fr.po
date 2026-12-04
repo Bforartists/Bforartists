@@ -21089,8 +21089,10 @@ msgid "Clone"
 msgstr "Cloner"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
-msgstr "Coller les copies de traits stockées dans le presse-papier interne"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Colle une copie des traits copiés en mode édition à la position de la souris à chaque clic"
 
 
 msgid "Gpencil Settings"
@@ -182141,7 +182143,7 @@ msgstr "Déchirer les UV et déplacer"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "Prélever la distance de PdC"
+msgstr "Choisir la distance de PdC"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -182196,3 +182198,47 @@ msgstr "Transforme sur le plan perpendiculaire à la poignée d’axe, au lieu d
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "Démarre la transformation en mode précision, pour que la touche puisse être maintenue avant de faire glisser le gizmo et pas seulement après"
+
+# BFA - machine translated, please review
+msgid "Menu: {:s}"
+msgstr "Menu : {:s}"
+
+# BFA - machine translated, please review
+msgid "Pie Menu: {:s}"
+msgstr "Menu circulaire : {:s}"
+
+# BFA - machine translated, please review
+msgid "Panel: {:s}"
+msgstr "Panneau : {:s}"
+
+# BFA - machine translated, please review
+msgid "Asset Shelf: {:s}"
+msgstr "Étagère d’assets : {:s}"
+
+# BFA - machine translated, please review
+msgid "Tool: {:s}"
+msgstr "Outil : {:s}"
+
+# BFA - machine translated, please review
+msgid "Toggle: {:s}"
+msgstr "Basculer : {:s}"
+
+# BFA - machine translated, please review
+msgid "Cycle: {:s}"
+msgstr "Parcourir : {:s}"
+
+# BFA - machine translated, please review
+msgid "Scale: {:s}"
+msgstr "Redimensionner : {:s}"
+
+# BFA - machine translated, please review
+msgid "Adjust: {:s}"
+msgstr "Ajuster : {:s}"
+
+# BFA - machine translated, please review
+msgid "Set: {:s} to {:s}"
+msgstr "Définir : {:s} sur {:s}"
+
+# BFA - machine translated, please review
+msgid "{:s} Off"
+msgstr "{:s} désactivé"

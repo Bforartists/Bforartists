@@ -204,13 +204,14 @@ class BVH_PT_import_animation(bpy.types.Panel):
 
     def draw(self, context):
         layout = self.layout
-        layout.use_property_split = False  # bfa
+        layout.use_property_split = True  # BFA - the number field keeps its label in front
         layout.use_property_decorate = False  # No animation.
 
         sfile = context.space_data
         operator = sfile.active_operator
 
         layout.prop(operator, "frame_start")
+        layout.use_property_split = False  # BFA - checkboxes float left
         layout.prop(operator, "use_fps_scale")
         layout.prop(operator, "use_cyclic")
 
@@ -334,6 +335,7 @@ class BVH_PT_export_transform(bpy.types.Panel):
 
         layout.prop(operator, "global_scale")
         layout.prop(operator, "rotate_mode")
+        layout.use_property_split = False  # BFA - align left
         layout.prop(operator, "root_transform_only")
         layout.prop(operator, "sort_children_by_names")
 

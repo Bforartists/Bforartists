@@ -53,6 +53,7 @@
 #include "ED_info.hh"
 #include "ED_object.hh"
 #include "ED_outliner.hh"
+#include "ED_paint.hh" /* BFA - paint stencil gizmo (#7164) */
 #include "ED_render.hh"
 #include "ED_screen.hh"
 #include "ED_space_api.hh"
@@ -488,6 +489,8 @@ static void view3d_widgets()
   WM_gizmogrouptype_append_and_link(gzmap_type, VIEW3D_GGT_camera_view);
   WM_gizmogrouptype_append_and_link(gzmap_type, VIEW3D_GGT_empty_image);
   WM_gizmogrouptype_append_and_link(gzmap_type, VIEW3D_GGT_geometry_nodes);
+  /* BFA - gizmo to move, rotate and scale the paint brush stencil texture (#7164). */
+  WM_gizmogrouptype_append_and_link(gzmap_type, VIEW3D_GGT_paint_stencil);
   /* TODO(@ideasman42): Not working well enough, disable for now. */
 #if 0
   WM_gizmogrouptype_append_and_link(gzmap_type, VIEW3D_GGT_armature_spline);

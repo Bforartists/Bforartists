@@ -113573,12 +113573,12 @@ msgstr "刪除無效書籤"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Rip UVs and Move"
-msgstr "撕裂UV並移動"
+msgstr "剝離 UV 並移動"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "拾取景深距離"
+msgstr "挑選景深距離"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -113588,13 +113588,13 @@ msgstr "在所選之間彎曲"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Fit to Annotation"
-msgstr "適配到標註"
+msgstr "適應註解"
 
 # BFA - machine translated, please review
 # BFA - reworded, Blender: "Duplicate and Rename..."
 msgctxt "Operator"
 msgid "Duplicate and Rename"
-msgstr "複製並重新命名"
+msgstr "製作複本並重新命名"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -113604,7 +113604,7 @@ msgstr "均勻間隔"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "To Circle"
-msgstr "成圓形"
+msgstr "至圓"
 
 # BFA - machine translated, please review
 msgid "Gizmo Modes"
@@ -113649,3 +113649,51 @@ msgstr "在垂直於軸控制柄的平面上變換，而不是沿軸變換"
 # BFA - machine translated, please review
 msgid "Start transforming in precision mode, so the key can be held before dragging the gizmo instead of only after"
 msgstr "以精確模式開始變換，這樣可以在拖曳操控器之前就按住按鍵，而不只是在之後"
+
+# BFA - machine translated, please review
+msgid "Menu: {:s}"
+msgstr "選單: {:s}"
+
+# BFA - machine translated, please review
+msgid "Pie Menu: {:s}"
+msgstr "圓餅選單: {:s}"
+
+# BFA - machine translated, please review
+msgid "Panel: {:s}"
+msgstr "面板: {:s}"
+
+# BFA - machine translated, please review
+msgid "Asset Shelf: {:s}"
+msgstr "資產架: {:s}"
+
+# BFA - machine translated, please review
+msgid "Tool: {:s}"
+msgstr "工具: {:s}"
+
+# BFA - machine translated, please review
+msgid "Toggle: {:s}"
+msgstr "切換: {:s}"
+
+# BFA - machine translated, please review
+msgid "Cycle: {:s}"
+msgstr "循環切換: {:s}"
+
+# BFA - machine translated, please review
+msgid "Scale: {:s}"
+msgstr "縮放: {:s}"
+
+# BFA - machine translated, please review
+msgid "Adjust: {:s}"
+msgstr "調整: {:s}"
+
+# BFA - machine translated, please review
+msgid "Set: {:s} to {:s}"
+msgstr "設定: {:s} 為 {:s}"
+
+# BFA - machine translated, please review
+msgid "{:s} Off"
+msgstr "{:s} 關"
+
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "每次點擊時，在滑鼠位置貼上在編輯模式下複製的筆觸副本"
