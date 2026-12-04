@@ -183091,6 +183091,7 @@ msgstr "设置: {:s} 为 {:s}"
 msgid "{:s} Off"
 msgstr "{:s} 关"
 
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "插件的快捷键"
 

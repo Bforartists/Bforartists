@@ -182991,6 +182991,7 @@ msgstr "Establecer: {:s} en {:s}"
 msgid "{:s} Off"
 msgstr "{:s} desactivado"
 
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "Atajos de complementos"
 

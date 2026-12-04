@@ -182243,6 +182243,7 @@ msgstr "Définir : {:s} sur {:s}"
 msgid "{:s} Off"
 msgstr "{:s} désactivé"
 
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "Raccourcis des extensions"
 

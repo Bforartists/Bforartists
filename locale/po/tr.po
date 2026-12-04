@@ -136499,6 +136499,7 @@ msgstr "Ayarla: {:s} → {:s}"
 msgid "{:s} Off"
 msgstr "{:s} kapalı"
 
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "Eklenti kısayolları"
 

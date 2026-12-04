@@ -84543,6 +84543,7 @@ msgstr "Imposta: {:s} su {:s}"
 msgid "{:s} Off"
 msgstr "{:s} disattivato"
 
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "Scorciatoie degli add-on"
 

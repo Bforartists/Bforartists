@@ -184564,6 +184564,7 @@ msgstr "設定: {:s} を {:s} に"
 msgid "{:s} Off"
 msgstr "{:s} オフ"
 
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "アドオンのショートカット"
 

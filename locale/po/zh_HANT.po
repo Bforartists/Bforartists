@@ -113698,6 +113698,7 @@ msgstr "{:s} 關"
 msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
 msgstr "每次點擊時，在滑鼠位置貼上在編輯模式下複製的筆觸副本"
 
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "附加元件的快捷鍵"
 

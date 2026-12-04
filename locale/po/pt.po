@@ -153473,6 +153473,7 @@ msgstr "Definir: {:s} como {:s}"
 msgid "{:s} Off"
 msgstr "{:s} desligado"
 
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "Atalhos de add-ons"
 

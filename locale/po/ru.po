@@ -183093,6 +183093,7 @@ msgstr "Задать: {:s} = {:s}"
 msgid "{:s} Off"
 msgstr "{:s}: выкл."
 
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "Горячие клавиши аддонов"
 

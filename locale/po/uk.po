@@ -103343,6 +103343,7 @@ msgstr "{:s}: вимк."
 msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
 msgstr "Вставляти копію штрихів, скопійованих у режимі редагування, у позицію курсора миші при кожному клацанні"
 
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "Скорочення додатків"
 

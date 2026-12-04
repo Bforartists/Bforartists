@@ -167059,6 +167059,7 @@ msgstr "설정: {:s} → {:s}"
 msgid "{:s} Off"
 msgstr "{:s} 끔"
 
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "애드온의 단축키"
 

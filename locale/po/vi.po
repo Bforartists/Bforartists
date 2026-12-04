@@ -180211,6 +180211,7 @@ msgstr "Đặt: {:s} thành {:s}"
 msgid "{:s} Off"
 msgstr "{:s} tắt"
 
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "Phím tắt của trình bổ sung"
 
