@@ -153361,7 +153361,7 @@ msgstr "Ajustar mistura do formato de feixe"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Delete Invalid Bookmarks"
-msgstr "Eliminar marcadores inválidos"
+msgstr "Apagar favoritos inválidos"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -153376,7 +153376,7 @@ msgstr "Escolher distância de profundidade de campo"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Curve Between Selected"
-msgstr "Curvar entre selecionados"
+msgstr "Curvar entre seleccionados"
 
 # BFA - machine translated, please review
 msgctxt "Operator"

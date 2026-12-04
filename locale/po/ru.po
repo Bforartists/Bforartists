@@ -182991,7 +182991,7 @@ msgstr "Разорвать UV и переместить"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "Выбрать расстояние ГРИП"
+msgstr "Выбрать расстояние глубины резкости"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -183001,7 +183001,7 @@ msgstr "Изогнуть между выделенными"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Fit to Annotation"
-msgstr "Подогнать под аннотацию"
+msgstr "Подогнать по аннотации"
 
 # BFA - machine translated, please review
 msgid "Gizmo Modes"

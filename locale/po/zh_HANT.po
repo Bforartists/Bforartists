@@ -113573,12 +113573,12 @@ msgstr "刪除無效書籤"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Rip UVs and Move"
-msgstr "撕裂UV並移動"
+msgstr "剝離 UV 並移動"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "拾取景深距離"
+msgstr "挑選景深距離"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -113588,13 +113588,13 @@ msgstr "在所選之間彎曲"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Fit to Annotation"
-msgstr "適配到標註"
+msgstr "適應註解"
 
 # BFA - machine translated, please review
 # BFA - reworded, Blender: "Duplicate and Rename..."
 msgctxt "Operator"
 msgid "Duplicate and Rename"
-msgstr "複製並重新命名"
+msgstr "製作複本並重新命名"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -113604,7 +113604,7 @@ msgstr "均勻間隔"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "To Circle"
-msgstr "成圓形"
+msgstr "至圓"
 
 # BFA - machine translated, please review
 msgid "Gizmo Modes"
