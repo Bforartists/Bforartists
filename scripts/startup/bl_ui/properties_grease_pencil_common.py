@@ -711,37 +711,43 @@ class GREASE_PENCIL_MT_snap(Menu):
         layout.operator("view3d.snap_cursor_to_grid", text="Cursor to Grid", icon="CURSORTOGRID")
 
 
+def draw_grease_pencil_snap_pie(pie):
+    # BFA - shared by GREASE_PENCIL_MT_snap_pie and VIEW3D_MT_snap_pie, Grease Pencil edit mode needs its own snap operators
+    # BFA - dedicated snap icons
+    pie.operator("view3d.snap_cursor_to_grid", text="Cursor to Grid", icon="CURSORTOGRID")
+    pie.operator(
+        "grease_pencil.snap_to_grid",
+        text="Selection to Grid",
+        icon="SELECTIONTOGRID",
+    )
+    pie.operator(
+        "grease_pencil.snap_cursor_to_selected",
+        text="Cursor to Selected",
+        icon="CURSORTOSELECTION",
+    )
+    pie.operator(
+        "grease_pencil.snap_to_cursor",
+        text="Selection to Cursor",
+        icon="SELECTIONTOCURSOR",
+    ).use_offset = False
+    pie.operator(
+        "grease_pencil.snap_to_cursor",
+        text="Selection to Cursor (Keep Offset)",
+        icon="SELECTIONTOCURSOROFFSET",
+    ).use_offset = True
+    pie.separator()
+    pie.operator("view3d.snap_cursor_to_center", text="Cursor to World Origin", icon="CURSORTOCENTER")
+    pie.separator()
+
+
 class GREASE_PENCIL_MT_snap_pie(Menu):
     bl_label = "Snap"
 
     def draw(self, _context):
         layout = self.layout
         pie = layout.menu_pie()
-
-        pie.operator("view3d.snap_cursor_to_grid", text="Cursor to Grid", icon="CURSOR")
-        pie.operator(
-            "grease_pencil.snap_to_grid",
-            text="Selection to Grid",
-            icon="RESTRICT_SELECT_OFF",
-        )
-        pie.operator(
-            "grease_pencil.snap_cursor_to_selected",
-            text="Cursor to Selected",
-            icon="CURSOR",
-        )
-        pie.operator(
-            "grease_pencil.snap_to_cursor",
-            text="Selection to Cursor",
-            icon="RESTRICT_SELECT_OFF",
-        ).use_offset = False
-        pie.operator(
-            "grease_pencil.snap_to_cursor",
-            text="Selection to Cursor (Keep Offset)",
-            icon="RESTRICT_SELECT_OFF",
-        ).use_offset = True
-        pie.separator()
-        pie.operator("view3d.snap_cursor_to_center", text="Cursor to World Origin", icon="CURSOR")
-        pie.separator()
+        # BFA - drawn by the shared draw_grease_pencil_snap_pie, also used by VIEW3D_MT_snap_pie in Grease Pencil edit mode
+        draw_grease_pencil_snap_pie(pie)
 
 
 class GREASE_PENCIL_MT_draw_delete(Menu):

@@ -687,7 +687,7 @@
           <ThemeSpaceGeneric
             back="#262626"
             header="#333333ff"
-            text="#000000"
+            text="#cccccc"
             text_hi="#ffffff"
             >
           </ThemeSpaceGeneric>

@@ -21089,8 +21089,10 @@ msgid "Clone"
 msgstr "Cloner"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
-msgstr "Coller les copies de traits stockées dans le presse-papier interne"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Colle une copie des traits copiés en mode édition à la position de la souris à chaque clic"
 
 
 msgid "Gpencil Settings"
@@ -182141,7 +182143,7 @@ msgstr "Déchirer les UV et déplacer"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "Prélever la distance de PdC"
+msgstr "Choisir la distance de PdC"
 
 # BFA - machine translated, please review
 msgctxt "Operator"

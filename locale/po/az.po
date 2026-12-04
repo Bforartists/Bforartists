@@ -21032,7 +21032,8 @@ msgid "Clone"
 msgstr "Klon"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
 msgstr "Daxili buferdə saxlanılan cizgilərin surətlərini yapışdır"
 
 

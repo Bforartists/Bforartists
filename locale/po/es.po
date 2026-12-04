@@ -21127,8 +21127,10 @@ msgid "Clone"
 msgstr "Clonar"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
-msgstr "Permite pegar copias de los trazos almacenados en el portapapeles interno"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Pega una copia de los trazos copiados en Modo Edición en la posición del ratón con cada clic"
 
 
 msgid "Gpencil Settings"
@@ -182879,17 +182881,17 @@ msgstr "Capturar recorte"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Delete Invalid Bookmarks"
-msgstr "Eliminar marcadores no válidos"
+msgstr "Borrar marcadores inválidos"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Rip UVs and Move"
-msgstr "Rasgar UV y mover"
+msgstr "Arrancar UV y mover"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "Elegir distancia de PdC"
+msgstr "Escoger distancia de PdC"
 
 # BFA - machine translated, please review
 msgctxt "Operator"

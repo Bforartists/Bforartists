@@ -406,6 +406,20 @@ class VIEW3D_PT_object_tab_snap(ToolsystemPanel):
     def draw(self, context):
         layout = self.layout
 
+        # BFA - Grease Pencil has its own snap operators, the view3d.snap_selected_* ones do not work on it
+        if context.mode == 'EDIT_GREASE_PENCIL':
+            entries = (
+                OperatorEntry("grease_pencil.snap_to_grid", text="Selection to Grid", icon='SELECTIONTOGRID'),
+                OperatorEntry("grease_pencil.snap_to_cursor", text="Selection to Cursor", icon='SELECTIONTOCURSOR', props={"use_offset": False}),
+                OperatorEntry("grease_pencil.snap_to_cursor", text="Selection to Cursor (Keep Offset)", icon='SELECTIONTOCURSOROFFSET', props={"use_offset": True}),
+                Separator,
+                OperatorEntry("grease_pencil.snap_cursor_to_selected", text="Cursor to Selected", icon='CURSORTOSELECTION'),
+                OperatorEntry("view3d.snap_cursor_to_center", text="Cursor to World Origin", icon='CURSORTOCENTER'),
+                OperatorEntry("view3d.snap_cursor_to_grid", text="Cursor to Grid", icon='CURSORTOGRID'),
+            )
+            draw_entries(layout, context, entries)
+            return
+
         entries = (
             OperatorEntry("view3d.snap_selected_to_cursor", text="Selection to Cursor", icon='SELECTIONTOCURSOR', props={"use_offset": False}),
             OperatorEntry("view3d.snap_selected_to_cursor", text="Selection to Cursor (Keep Offset)", icon='SELECTIONTOCURSOROFFSET', props={"use_offset": True}),

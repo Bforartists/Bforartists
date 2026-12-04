@@ -21127,8 +21127,10 @@ msgid "Clone"
 msgstr "Klonuj"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
-msgstr "Wklej kopie obrysów zapisanych w wewnętrznym schowku"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Wkleja kopię obrysów skopiowanych w trybie edycji w miejscu kursora myszy przy każdym kliknięciu"
 
 
 msgid "Gpencil Settings"
@@ -182889,12 +182891,12 @@ msgstr "Rozerwij UV i przesuń"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "Pobierz odległość głębi ostrości"
+msgstr "Wybierz odległość głębi ostrości"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Curve Between Selected"
-msgstr "Zakrzyw między zaznaczonymi"
+msgstr "Zakrzyw między wybranymi"
 
 # BFA - machine translated, please review
 msgctxt "Operator"

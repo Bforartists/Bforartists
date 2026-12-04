@@ -3238,6 +3238,8 @@ class _defs_grease_pencil_sculpt:
         return dict(
             idname="builtin_brush.clone",
             label="Clone",
+            # BFA - explain how the tool works, #5769
+            description="Paste a copy of the strokes copied in Edit Mode at the mouse position with every click",
             icon="ops.gpencil.sculpt_clone",
             options={'USE_BRUSHES'},
             brush_type='CLONE',
