@@ -185033,3 +185033,11 @@ msgstr "1 件はすでにこのキーです"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "何も変更されませんでした"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts only match in part and are unticked"
+msgstr "{:d} 件のショートカットは一部だけ一致しており、チェックされていません"
+
+# BFA - machine translated, please review
+msgid "1 shortcut only matches in part and is unticked"
+msgstr "1 件のショートカットは一部だけ一致しており、チェックされていません"

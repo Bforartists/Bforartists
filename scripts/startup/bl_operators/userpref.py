@@ -542,6 +542,8 @@ class PREFERENCES_PG_keyitems_target(PropertyGroup):
         description="Give this shortcut the new key. Untick it to leave it as it is",
         default=True,
     )
+    # BFA - the search matches this shortcut only in part, so it started unticked (#7155).
+    partial: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
 
 
 def _set_key_page_get(self):
@@ -644,8 +646,10 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
         # BFA - the shortcuts that are turned off or use the mouse start unticked when the list came from a search,
         # see `keymap_listed_ticked` (#7155). With none ticked the list is open, to tick the ones to change.
         ticks = rna_keymap_ui.keymap_set_key_ticks()
-        for tick in ticks:
-            self.targets.add().use = tick
+        for tick, partial in zip(ticks, rna_keymap_ui.keymap_set_key_ticks(partial=True)):
+            target = self.targets.add()
+            target.use = tick
+            target.partial = partial
         if ticks and not any(ticks):
             self.show_shortcuts = True
         rna_keymap_ui.keymap_set_key_page_set(1)
@@ -787,9 +791,13 @@ class PREFERENCES_OT_keyitems_set_key_shown(Operator):
             return {'CANCELLED'}
         title, items = listed
         # Each shortcut keeps its own title in the dialog, since the list mixes actions and variants.
-        # Only the keyboard rows that are turned on start ticked, see `keymap_listed_ticked`.
+        # Only the keyboard rows that are turned on start ticked, and for a search by name the ones that have all
+        # the words of the search as whole words in their title, see `keymap_listed_ticked`.
+        words = rna_keymap_ui.keymap_listed_words(context.space_data)
         rna_keymap_ui.keymap_set_key_targets_set(
-            title, items, own_titles=True, ticked=rna_keymap_ui.keymap_listed_ticked,
+            title, items, own_titles=True,
+            ticked=lambda km, kmi: rna_keymap_ui.keymap_listed_ticked(km, kmi, words),
+            partial=lambda km, kmi: rna_keymap_ui.keymap_listed_partial(km, kmi, words),
         )
         bpy.ops.preferences.keyitems_set_key('INVOKE_DEFAULT')
         return {'FINISHED'}

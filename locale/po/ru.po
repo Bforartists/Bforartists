@@ -183558,3 +183558,11 @@ msgstr "1 уже использует эту клавишу"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Ничего не изменено"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts only match in part and are unticked"
+msgstr "{:d} сочетаний совпадают только частично и не отмечены"
+
+# BFA - machine translated, please review
+msgid "1 shortcut only matches in part and is unticked"
+msgstr "1 сочетание совпадает только частично и не отмечено"

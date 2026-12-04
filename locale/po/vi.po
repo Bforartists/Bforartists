@@ -180680,3 +180680,11 @@ msgstr "1 đã có phím này"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Không có gì được thay đổi"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts only match in part and are unticked"
+msgstr "{:d} phím tắt chỉ khớp một phần và không được đánh dấu"
+
+# BFA - machine translated, please review
+msgid "1 shortcut only matches in part and is unticked"
+msgstr "1 phím tắt chỉ khớp một phần và không được đánh dấu"

@@ -85020,3 +85020,11 @@ msgstr "1 ha già questo tasto"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Non è stato modificato nulla"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts only match in part and are unticked"
+msgstr "{:d} scorciatoie corrispondono solo in parte e non sono selezionate"
+
+# BFA - machine translated, please review
+msgid "1 shortcut only matches in part and is unticked"
+msgstr "1 scorciatoia corrisponde solo in parte e non è selezionata"

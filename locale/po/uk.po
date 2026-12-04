@@ -103816,3 +103816,11 @@ msgstr "1 вже має цю клавішу"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Нічого не змінено"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts only match in part and are unticked"
+msgstr "{:d} скорочень збігаються лише частково й не позначені"
+
+# BFA - machine translated, please review
+msgid "1 shortcut only matches in part and is unticked"
+msgstr "1 скорочення збігається лише частково й не позначене"

@@ -136972,3 +136972,11 @@ msgstr "1 tanesi zaten bu tuşa sahip"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Hiçbir şey değiştirilmedi"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts only match in part and are unticked"
+msgstr "{:d} kısayol yalnızca kısmen eşleşiyor ve işaretli değil"
+
+# BFA - machine translated, please review
+msgid "1 shortcut only matches in part and is unticked"
+msgstr "1 kısayol yalnızca kısmen eşleşiyor ve işaretli değil"

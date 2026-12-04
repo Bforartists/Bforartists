@@ -167528,3 +167528,11 @@ msgstr "1개는 이미 이 키입니다"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "아무것도 변경되지 않았습니다"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts only match in part and are unticked"
+msgstr "단축키 {:d}개는 일부만 일치하며 선택되지 않았습니다"
+
+# BFA - machine translated, please review
+msgid "1 shortcut only matches in part and is unticked"
+msgstr "단축키 1개는 일부만 일치하며 선택되지 않았습니다"

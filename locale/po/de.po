@@ -74078,3 +74078,11 @@ msgstr "1 hat diese Taste bereits"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Nichts wurde geändert"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts only match in part and are unticked"
+msgstr "{:d} Tastenkürzel passen nur teilweise und sind nicht angehakt"
+
+# BFA - machine translated, please review
+msgid "1 shortcut only matches in part and is unticked"
+msgstr "1 Tastenkürzel passt nur teilweise und ist nicht angehakt"

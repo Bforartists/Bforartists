@@ -33,6 +33,8 @@ __all__ = (
     "keymap_set_key_page_set",
     "keymap_listed",
     "keymap_listed_ticked",
+    "keymap_listed_partial",
+    "keymap_listed_words",
     "keymap_set_key_own_titles",
     "keymap_set_key_targets",
     "keymap_set_key_targets_set",
@@ -42,6 +44,7 @@ __all__ = (
 
 import bpy
 import collections  # BFA - events of the shortcuts for the conflicts (#7152).
+import re  # BFA - whole words of a title, for the first ticks of Set Key for All Shown (#7155).
 import operator  # BFA - reads the whole event of a shortcut in one call, for the conflicts (#7152).
 from bpy.app.translations import (
     contexts as i18n_contexts,
@@ -1267,7 +1270,7 @@ def draw_filtered(
         )
     # BFA - the shortcuts listed that can take a key, and the button for them, on the right of the status row (#7155).
     _kmi_listed_set(_listed_title(filter_text if title_text is None else title_text, filter_addons, filter_conflicts),
-                    listed)
+                    listed, tuple(filter_text.lower().split()) if filter_type == 'NAME' else None)
     # Giving every shortcut of the conflicts one key can not resolve a conflict: only with a search on top of the
     # list, and not while one conflict is looked at (#7155).
     conflicts_only = filter_conflicts and (not filter_text or _kmi_conflict_focus is not None)
@@ -2068,17 +2071,37 @@ def _kmi_takes_key(kmi):
     )
 
 
-def keymap_listed_ticked(_km, kmi):
+def _kmi_title_has_words(km, kmi, words):
+    """
+    Whether every word of the search is a whole word of the readable title of the shortcut, in any order and case.
+    A word that has punctuation is split at it, so "(de)select" is found in "(De)select All". Not the key map name
+    and not the API name of the operator: "move" is in "Remove Modifier" and in `text.move`, "all" in "Metaball".
+    """
+    title_words = set(re.findall(r"[^\W_]+", keymap_item_title(km, kmi).lower()))
+    return all(set(re.findall(r"[^\W_]+", word)) <= title_words for word in words)
+
+
+def keymap_listed_ticked(km, kmi, words=None):
     """
     Whether a shortcut of "Set Key for All Shown" starts ticked: only a keyboard shortcut that is turned on. The
     rows of the mouse (buttons, wheel, pen, extra buttons, click and drag) are listed, but a search finds them by
     chance and a key in their place changes what a click does (tweak tools, moving an area edge), so they start
     unticked, like the ones that are turned off.
+    `words`: the words of a search by name (None for a search by key binding or a filter). The search finds parts
+    of words and API names, so a row also needs all of them as whole words in its title (#7155).
     """
-    return kmi.active and kmi.map_type == 'KEYBOARD'
+    return (
+        kmi.active and kmi.map_type == 'KEYBOARD' and
+        (not words or _kmi_title_has_words(km, kmi, words))
+    )
 
 
-def keymap_set_key_targets_set(title, items, own_titles=False, ticked=None):
+def keymap_listed_partial(km, kmi, words=None):
+    """Whether the shortcut starts unticked only because the words of the search match in part, see above."""
+    return bool(words) and kmi.active and kmi.map_type == 'KEYBOARD' and not _kmi_title_has_words(km, kmi, words)
+
+
+def keymap_set_key_targets_set(title, items, own_titles=False, ticked=None, partial=None):
     """
     Remember the shortcuts ((key map, item) pairs) that the operator "Set Key" is about, `title` is the
     name of what they do together. They are found again by key map and identifier when they are used,
@@ -2087,10 +2110,13 @@ def keymap_set_key_targets_set(title, items, own_titles=False, ticked=None):
     variants of one), else a title that most of them share is replaced by `title` (#7155).
     `ticked`: a function of (key map, item) that tells whether the shortcut starts ticked in the dialog, all do
     when it is None.
+    `partial`: the same for the shortcuts that start unticked because the search matches them only in part,
+    the dialog says how many (#7155).
     """
     global _set_key_targets, _set_key_serial
     ticks = [True if ticked is None else bool(ticked(km, kmi)) for km, kmi in items]
-    _set_key_targets = (title, [(_km_key(km), kmi.id) for km, kmi in items], own_titles, ticks)
+    partials = [False if partial is None else bool(partial(km, kmi)) for km, kmi in items]
+    _set_key_targets = (title, [(_km_key(km), kmi.id) for km, kmi in items], own_titles, ticks, partials)
     # BFA - two Preferences windows can open the dialog, the first one must notice that the list is not its own.
     _set_key_serial += 1
 
@@ -2100,11 +2126,14 @@ def keymap_set_key_serial():
     return _set_key_serial
 
 
-def keymap_set_key_ticks():
-    """Which shortcuts of `keymap_set_key_targets` start ticked in the dialog (the same order and length)."""
+def keymap_set_key_ticks(partial=False):
+    """
+    Which shortcuts of `keymap_set_key_targets` start ticked in the dialog (the same order and length), or with
+    `partial` which ones start unticked only because the search matches them in part.
+    """
     if _set_key_targets is None:
         return []
-    keys, ticks = _set_key_targets[1], _set_key_targets[3]
+    keys, ticks = _set_key_targets[1], _set_key_targets[4 if partial else 3]
     kc_user = bpy.context.window_manager.keyconfigs.user
     result = []
     for (key, item_id), tick in zip(keys, ticks):
@@ -2142,10 +2171,11 @@ def _preferences_spaces():
     return pointers
 
 
-def _kmi_listed_set(title, items):
+def _kmi_listed_set(title, items, words=None):
     """
     Remember the shortcuts ((key map, item) pairs) the list of this Preferences editor shows, for `keymap_listed`;
-    None for none. The lists of the editors that do not exist any more are dropped.
+    None for none. The lists of the editors that do not exist any more are dropped. `words`: the words of the search by
+    name that made the list, for `keymap_listed_words`.
     """
     space = bpy.context.space_data
     if space is None:
@@ -2156,7 +2186,7 @@ def _kmi_listed_set(title, items):
     if items is None:
         _kmi_listed.pop(space.as_pointer(), None)
     else:
-        _kmi_listed[space.as_pointer()] = (title, [(_km_key(km), kmi.id) for km, kmi in items])
+        _kmi_listed[space.as_pointer()] = (title, [(_km_key(km), kmi.id) for km, kmi in items], words)
 
 
 def keymap_listed(space=None):
@@ -2169,7 +2199,7 @@ def keymap_listed(space=None):
     entry = _kmi_listed.get(space.as_pointer()) if space is not None else None
     if entry is None:
         return None
-    title, keys = entry
+    title, keys, _words = entry
     kc_user = bpy.context.window_manager.keyconfigs.user
     items = []
     for key, item_id in keys:
@@ -2178,6 +2208,14 @@ def keymap_listed(space=None):
         if kmi is not None:
             items.append((km, kmi))
     return title, items
+
+
+def keymap_listed_words(space=None):
+    """The words of the search by name that made the list of the Keymap editor `space`, None for no such search."""
+    if space is None:
+        space = bpy.context.space_data
+    entry = _kmi_listed.get(space.as_pointer()) if space is not None else None
+    return entry[2] if entry is not None else None
 
 
 def keymap_set_key_targets(keep_missing=False):
@@ -2720,6 +2758,15 @@ def draw_set_key_dialog(layout, op):
         layout.label(
             text=iface_("{:d} already have this key").format(already) if already > 1 else
             iface_("1 already has this key"),
+            translate=False,
+        )
+    # BFA - the shortcuts that the search matches only in part start unticked: say so, else they look forgotten
+    # (#7155).
+    partial = sum(1 for tick, _km, _kmi in rows if tick.partial and not tick.use)
+    if partial:
+        layout.label(
+            text=iface_("{:d} shortcuts only match in part and are unticked").format(partial) if partial > 1 else
+            iface_("1 shortcut only matches in part and is unticked"),
             translate=False,
         )
     is_open = op.show_shortcuts

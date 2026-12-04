@@ -183456,3 +183456,11 @@ msgstr "1 ya tiene esta tecla"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "No se cambió nada"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts only match in part and are unticked"
+msgstr "{:d} atajos solo coinciden en parte y no están marcados"
+
+# BFA - machine translated, please review
+msgid "1 shortcut only matches in part and is unticked"
+msgstr "1 atajo solo coincide en parte y no está marcado"

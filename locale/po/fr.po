@@ -182712,3 +182712,11 @@ msgstr "1 a déjà cette touche"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Rien n'a été modifié"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts only match in part and are unticked"
+msgstr "{:d} raccourcis ne correspondent qu'en partie et ne sont pas cochés"
+
+# BFA - machine translated, please review
+msgid "1 shortcut only matches in part and is unticked"
+msgstr "1 raccourci ne correspond qu'en partie et n'est pas coché"
