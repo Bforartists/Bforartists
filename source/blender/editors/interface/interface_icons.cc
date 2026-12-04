@@ -1616,6 +1616,8 @@ static void svg_replace_color_attributes(std::string &svg,
       {"blender_crease", nullptr, TH_CREASE},
       {"blender_seam", nullptr, TH_SEAM},
       {"blender_sharp", nullptr, TH_SHARP},
+      /* BFA - Freestyle mark colour for the Mark/Clear Freestyle icons, #5913. */
+      {"blender_freestyle", nullptr, TH_FREESTYLE},
       {"blender_ipo_linear", btheme->space_action.anim_interpolation_linear},
       {"blender_ipo_constant", btheme->space_action.anim_interpolation_constant},
       {"blender_ipo_other", btheme->space_action.anim_interpolation_other},
@@ -1652,6 +1654,11 @@ static void svg_replace_color_attributes(std::string &svg,
       else {
         theme::get_color_4ubv(item.colorid, color);
       }
+      /* BFA - The default Freestyle theme colour is mostly transparent (alpha 0x4d), which would
+       * make the icon element almost invisible. Draw it opaque, #5913. */
+      if (item.colorid == TH_FREESTYLE) {
+        color[3] = 255;
+      }
     }
     else {
       continue;
@@ -1681,8 +1688,10 @@ static void svg_replace_color_attributes(std::string &svg,
       if (att_start == std::string::npos || att_start > end) {
         break;
       }
-      const size_t att_end = svg.find(";", att_start + key.size());
-      if (att_end != std::string::npos && att_end - att_start < end) {
+      /* BFA - Stop at the end of the style attribute too: a single-property style such as
+       * `style="fill:#fea900"` has no ';', which made this search run into later elements. */
+      const size_t att_end = svg.find_first_of(";\"", att_start + key.size());
+      if (att_end != std::string::npos && att_end < end) {
         svg.replace(att_start, att_end - att_start, key + "#" + hexcolor);
       }
       att_start += StringRef(key + "#rrggbbaa").size();
