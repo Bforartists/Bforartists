@@ -1500,10 +1500,11 @@ class ExportGLTF2_Base(ConvertGLTF2_Base):
 
 
 def export_main(layout, operator, is_file_browser):
-    layout.use_property_split = False  # BFA
     layout.prop(operator, 'export_format')
     if operator.export_format == 'GLTF_SEPARATE':
+        layout.use_property_split = False  # BFA - checkboxes float left
         layout.prop(operator, 'export_keep_originals')
+        layout.use_property_split = True  # BFA - text and dropdown fields keep their label in front
         if operator.export_keep_originals is False:
             layout.prop(operator, 'export_texture_dir', icon='FILE_FOLDER')
     if operator.export_format == 'GLTF_EMBEDDED':
@@ -1513,7 +1514,9 @@ def export_main(layout, operator, is_file_browser):
 
     layout.prop(operator, 'export_copyright')
     if is_file_browser:
+        layout.use_property_split = False  # BFA - checkboxes float left
         layout.prop(operator, 'will_save_settings')
+        layout.use_property_split = True  # BFA - restore for the panels below, they inherit it
 
 
 def export_panel_collection(layout, operator, is_file_browser, context):
@@ -1619,6 +1622,7 @@ def export_panel_data_mesh(layout, operator):
         header, sub_body = body.panel("GLTF_export_data_material_vertex_color", default_closed=True)
         header.label(text="Vertex Colors")
         if sub_body:
+            sub_body.use_property_split = True  # BFA - dropdown and text field keep their label in front
             row = sub_body.row()
             row.prop(operator, 'export_vertex_color')
             row = sub_body.row()
@@ -1758,6 +1762,7 @@ def export_panel_data_skinning(layout, operator):
         body.active = operator.export_skins
 
         row = body.row()
+        row.use_property_split = True  # BFA - the number field keeps its label in front
         row.prop(operator, 'export_influence_nb')
         row.active = not operator.export_all_influences
         body.prop(operator, 'export_all_influences')
@@ -1881,6 +1886,7 @@ def export_panel_animation_ranges(layout, operator):
         body.prop(operator, 'export_anim_slide_to_zero')
         row = body.row()
         row.active = operator.export_animation_mode in ['ACTIONS', 'ACTIVE_ACTIONS', 'BROADCAST', 'NLA_TRACKS']
+        body.use_property_split = True  # BFA - the dropdown keeps its label in front of the field
         body.prop(operator, 'export_negative_frame')
 
 
@@ -1979,22 +1985,24 @@ def export_panel_gltfpack(layout, operator):
         col.prop(operator, 'export_use_gltfpack')
 
         col = body.column(heading="Textures", align=True)
-        col.use_property_split = False  # BFA
+        col.use_property_split = False  # BFA - checkboxes float left
         col.prop(operator, 'export_gltfpack_tc')
-        col.prop(operator, 'export_gltfpack_tq')
+        sub = col.column(align=True)
+        sub.use_property_split = True  # BFA - the number field keeps its label in front
+        sub.prop(operator, 'export_gltfpack_tq')
+        sub = body.column(align=True)
+        sub.use_property_split = True  # BFA - the number field keeps its label in front
+        sub.prop(operator, 'export_gltfpack_si')
         col = body.column(heading="Simplification", align=True)
-        col.use_property_split = False  # BFA
-        col.prop(operator, 'export_gltfpack_si')
+        col.use_property_split = False  # BFA - checkboxes float left, heading stays on top of them
         col.prop(operator, 'export_gltfpack_sa')
         col.prop(operator, 'export_gltfpack_slb')
         col = body.column(heading="Vertices", align=True)
-        col.use_property_split = False  # BFA
         col.prop(operator, 'export_gltfpack_vp')
         col.prop(operator, 'export_gltfpack_vt')
         col.prop(operator, 'export_gltfpack_vn')
         col.prop(operator, 'export_gltfpack_vc')
         col = body.column(heading="Vertex positions", align=True)
-        col.use_property_split = False  # BFA
         col.prop(operator, 'export_gltfpack_vpi')
         # col = body.column(heading = "Animations", align = True)
         # col = body.column(heading = "Scene", align = True)
@@ -2282,11 +2290,12 @@ def import_bone_panel(layout, operator):
     header, body = layout.panel("GLTF_import_bone", default_closed=False)
     header.label(text="Bones & Skin")
     if body:
-        body.use_property_split = False  # BFA
         body.prop(operator, 'bone_heuristic')
         if operator.bone_heuristic == 'BLENDER':
+            body.use_property_split = False  # BFA - checkboxes float left
             body.prop(operator, 'guess_original_bind_pose')
             body.prop(operator, 'disable_bone_shape')
+            body.use_property_split = True  # BFA - the number field keeps its label in front
             body.prop(operator, 'bone_shape_scale_factor')
 
 

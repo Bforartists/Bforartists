@@ -21127,8 +21127,10 @@ msgid "Clone"
 msgstr "Клонирование"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
-msgstr "Вставить копию штрихов из буфера обмена"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Вставлять копию штрихов, скопированных в режиме редактирования, в позицию курсора мыши при каждом щелчке"
 
 
 msgid "Gpencil Settings"
@@ -182991,7 +182993,7 @@ msgstr "Разорвать UV и переместить"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "Выбрать расстояние ГРИП"
+msgstr "Выбрать расстояние глубины резкости"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -183001,7 +183003,7 @@ msgstr "Изогнуть между выделенными"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Fit to Annotation"
-msgstr "Подогнать под аннотацию"
+msgstr "Подогнать по аннотации"
 
 # BFA - machine translated, please review
 msgid "Gizmo Modes"
@@ -183091,6 +183093,7 @@ msgstr "Задать: {:s} = {:s}"
 msgid "{:s} Off"
 msgstr "{:s}: выкл."
 
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "Горячие клавиши аддонов"
 

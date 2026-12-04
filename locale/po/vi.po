@@ -20712,8 +20712,10 @@ msgid "Clone"
 msgstr "Rập Khuôn"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
-msgstr "Dán các bản sao của các nét đã được lưu trữ vào bảng nhớ tạm nội bộ"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Dán một bản sao của các nét vẽ đã sao chép trong Chế Độ Biên Soạn vào vị trí con trỏ chuột sau mỗi lần nhấp"
 
 
 msgid "Gpencil Settings"
@@ -180099,27 +180101,27 @@ msgstr "Nướng cắt xén"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Delete Invalid Bookmarks"
-msgstr "Xóa dấu trang không hợp lệ"
+msgstr "Xóa Dấu Trang Không Hợp Lệ"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Rip UVs and Move"
-msgstr "Xé UV và di chuyển"
+msgstr "Tách UV và Di Chuyển"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "Chọn khoảng cách DOF"
+msgstr "Chọn Khoảng Cách Độ Sâu Trường Ảnh"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Curve Between Selected"
-msgstr "Uốn cong giữa các phần đã chọn"
+msgstr "Uốn Cong Giữa các Mục Đã Chọn"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Fit to Annotation"
-msgstr "Khớp với chú thích"
+msgstr "Khít Vừa với Chú Thích"
 
 # BFA - machine translated, please review
 msgid "Gizmo Modes"
@@ -180209,6 +180211,7 @@ msgstr "Đặt: {:s} thành {:s}"
 msgid "{:s} Off"
 msgstr "{:s} tắt"
 
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "Phím tắt của trình bổ sung"
 

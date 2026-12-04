@@ -82186,17 +82186,17 @@ msgstr "Gerar e gravar recorte"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Delete Invalid Bookmarks"
-msgstr "Excluir favoritos inválidos"
+msgstr "Apagar favoritos inválidos"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Rip UVs and Move"
-msgstr "Rasgar UVs e mover"
+msgstr "Romper UVs e mover"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "Capturar distância de profundidade de campo"
+msgstr "Escolher distância de profundidade de campo"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -82312,6 +82312,11 @@ msgstr "Definir: {:s} como {:s}"
 msgid "{:s} Off"
 msgstr "{:s} desativado"
 
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Cola uma cópia dos traços copiados no modo de edição na posição do mouse a cada clique"
+
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "Atalhos de complementos"
 

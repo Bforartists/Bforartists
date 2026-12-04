@@ -21467,8 +21467,10 @@ msgid "Clone"
 msgstr "クローン"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
-msgstr "内部クリップボードに格納されたストロークのコピーを貼り付けます"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "編集モードでコピーしたストロークのコピーを、クリックするたびにマウス位置に貼り付けます"
 
 
 msgid "Gpencil Settings"
@@ -184457,7 +184459,7 @@ msgstr "無効なブックマークを削除"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Rip UVs and Move"
-msgstr "UVを裂いて移動"
+msgstr "UVをリップして移動"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -184562,6 +184564,7 @@ msgstr "設定: {:s} を {:s} に"
 msgid "{:s} Off"
 msgstr "{:s} オフ"
 
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "アドオンのショートカット"
 
