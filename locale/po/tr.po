@@ -136974,9 +136974,17 @@ msgid "Nothing was changed"
 msgstr "Hiçbir şey değiştirilmedi"
 
 # BFA - machine translated, please review
-msgid "{:d} shortcuts only match in part and are unticked"
-msgstr "{:d} kısayol yalnızca kısmen eşleşiyor ve işaretli değil"
+msgid "{:d} shortcuts do not have the searched text in their name and are unticked"
+msgstr "{:d} kısayolun adında aranan metin yok ve işaretli değil"
 
 # BFA - machine translated, please review
-msgid "1 shortcut only matches in part and is unticked"
-msgstr "1 kısayol yalnızca kısmen eşleşiyor ve işaretli değil"
+msgid "1 shortcut does not have the searched text in its name and is unticked"
+msgstr "1 kısayolun adında aranan metin yok ve işaretli değil"
+
+# BFA - machine translated, please review
+msgid "{:d} mouse or turned off shortcuts are unticked"
+msgstr "{:d} fare veya kapalı kısayol işaretli değil"
+
+# BFA - machine translated, please review
+msgid "1 mouse or turned off shortcut is unticked"
+msgstr "1 fare veya kapalı kısayol işaretli değil"

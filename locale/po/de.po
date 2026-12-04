@@ -74080,9 +74080,17 @@ msgid "Nothing was changed"
 msgstr "Nichts wurde geändert"
 
 # BFA - machine translated, please review
-msgid "{:d} shortcuts only match in part and are unticked"
-msgstr "{:d} Tastenkürzel passen nur teilweise und sind nicht angehakt"
+msgid "{:d} shortcuts do not have the searched text in their name and are unticked"
+msgstr "{:d} Tastenkürzel haben den gesuchten Text nicht in ihrem Namen und sind nicht angehakt"
 
 # BFA - machine translated, please review
-msgid "1 shortcut only matches in part and is unticked"
-msgstr "1 Tastenkürzel passt nur teilweise und ist nicht angehakt"
+msgid "1 shortcut does not have the searched text in its name and is unticked"
+msgstr "1 Tastenkürzel hat den gesuchten Text nicht in seinem Namen und ist nicht angehakt"
+
+# BFA - machine translated, please review
+msgid "{:d} mouse or turned off shortcuts are unticked"
+msgstr "{:d} Tastenkürzel der Maus oder ausgeschaltete Tastenkürzel sind nicht angehakt"
+
+# BFA - machine translated, please review
+msgid "1 mouse or turned off shortcut is unticked"
+msgstr "1 Tastenkürzel der Maus oder ausgeschaltetes Tastenkürzel ist nicht angehakt"

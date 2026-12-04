@@ -183458,9 +183458,17 @@ msgid "Nothing was changed"
 msgstr "No se cambió nada"
 
 # BFA - machine translated, please review
-msgid "{:d} shortcuts only match in part and are unticked"
-msgstr "{:d} atajos solo coinciden en parte y no están marcados"
+msgid "{:d} shortcuts do not have the searched text in their name and are unticked"
+msgstr "{:d} atajos no tienen el texto buscado en su nombre y no están marcados"
 
 # BFA - machine translated, please review
-msgid "1 shortcut only matches in part and is unticked"
-msgstr "1 atajo solo coincide en parte y no está marcado"
+msgid "1 shortcut does not have the searched text in its name and is unticked"
+msgstr "1 atajo no tiene el texto buscado en su nombre y no está marcado"
+
+# BFA - machine translated, please review
+msgid "{:d} mouse or turned off shortcuts are unticked"
+msgstr "{:d} atajos del ratón o desactivados no están marcados"
+
+# BFA - machine translated, please review
+msgid "1 mouse or turned off shortcut is unticked"
+msgstr "1 atajo del ratón o desactivado no está marcado"

@@ -183560,9 +183560,17 @@ msgid "Nothing was changed"
 msgstr "Ничего не изменено"
 
 # BFA - machine translated, please review
-msgid "{:d} shortcuts only match in part and are unticked"
-msgstr "{:d} сочетаний совпадают только частично и не отмечены"
+msgid "{:d} shortcuts do not have the searched text in their name and are unticked"
+msgstr "{:d} сочетаний не содержат искомый текст в названии и не отмечены"
 
 # BFA - machine translated, please review
-msgid "1 shortcut only matches in part and is unticked"
-msgstr "1 сочетание совпадает только частично и не отмечено"
+msgid "1 shortcut does not have the searched text in its name and is unticked"
+msgstr "1 сочетание не содержит искомый текст в названии и не отмечено"
+
+# BFA - machine translated, please review
+msgid "{:d} mouse or turned off shortcuts are unticked"
+msgstr "{:d} сочетаний мыши или выключенных не отмечены"
+
+# BFA - machine translated, please review
+msgid "1 mouse or turned off shortcut is unticked"
+msgstr "1 сочетание мыши или выключенное не отмечено"

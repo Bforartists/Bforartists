@@ -114169,9 +114169,17 @@ msgid "Nothing was changed"
 msgstr "未變更任何內容"
 
 # BFA - machine translated, please review
-msgid "{:d} shortcuts only match in part and are unticked"
-msgstr "{:d} 個快速鍵僅部分符合，未勾選"
+msgid "{:d} shortcuts do not have the searched text in their name and are unticked"
+msgstr "{:d} 個快速鍵的名稱中沒有所搜尋的文字，未勾選"
 
 # BFA - machine translated, please review
-msgid "1 shortcut only matches in part and is unticked"
-msgstr "1 個快速鍵僅部分符合，未勾選"
+msgid "1 shortcut does not have the searched text in its name and is unticked"
+msgstr "1 個快速鍵的名稱中沒有所搜尋的文字，未勾選"
+
+# BFA - machine translated, please review
+msgid "{:d} mouse or turned off shortcuts are unticked"
+msgstr "{:d} 個滑鼠或已關閉的快速鍵未勾選"
+
+# BFA - machine translated, please review
+msgid "1 mouse or turned off shortcut is unticked"
+msgstr "1 個滑鼠或已關閉的快速鍵未勾選"

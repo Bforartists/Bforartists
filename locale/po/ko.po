@@ -167530,9 +167530,17 @@ msgid "Nothing was changed"
 msgstr "아무것도 변경되지 않았습니다"
 
 # BFA - machine translated, please review
-msgid "{:d} shortcuts only match in part and are unticked"
-msgstr "단축키 {:d}개는 일부만 일치하며 선택되지 않았습니다"
+msgid "{:d} shortcuts do not have the searched text in their name and are unticked"
+msgstr "단축키 {:d}개는 이름에 검색한 텍스트가 없어 선택되지 않았습니다"
 
 # BFA - machine translated, please review
-msgid "1 shortcut only matches in part and is unticked"
-msgstr "단축키 1개는 일부만 일치하며 선택되지 않았습니다"
+msgid "1 shortcut does not have the searched text in its name and is unticked"
+msgstr "단축키 1개는 이름에 검색한 텍스트가 없어 선택되지 않았습니다"
+
+# BFA - machine translated, please review
+msgid "{:d} mouse or turned off shortcuts are unticked"
+msgstr "마우스 또는 꺼진 단축키 {:d}개는 선택되지 않았습니다"
+
+# BFA - machine translated, please review
+msgid "1 mouse or turned off shortcut is unticked"
+msgstr "마우스 또는 꺼진 단축키 1개는 선택되지 않았습니다"

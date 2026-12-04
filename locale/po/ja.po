@@ -185035,9 +185035,17 @@ msgid "Nothing was changed"
 msgstr "何も変更されませんでした"
 
 # BFA - machine translated, please review
-msgid "{:d} shortcuts only match in part and are unticked"
-msgstr "{:d} 件のショートカットは一部だけ一致しており、チェックされていません"
+msgid "{:d} shortcuts do not have the searched text in their name and are unticked"
+msgstr "{:d} 件のショートカットは名前に検索したテキストが含まれておらず、チェックされていません"
 
 # BFA - machine translated, please review
-msgid "1 shortcut only matches in part and is unticked"
-msgstr "1 件のショートカットは一部だけ一致しており、チェックされていません"
+msgid "1 shortcut does not have the searched text in its name and is unticked"
+msgstr "1 件のショートカットは名前に検索したテキストが含まれておらず、チェックされていません"
+
+# BFA - machine translated, please review
+msgid "{:d} mouse or turned off shortcuts are unticked"
+msgstr "マウス操作またはオフのショートカット {:d} 件は、チェックされていません"
+
+# BFA - machine translated, please review
+msgid "1 mouse or turned off shortcut is unticked"
+msgstr "マウス操作またはオフのショートカット 1 件は、チェックされていません"
