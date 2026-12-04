@@ -182260,6 +182260,52 @@ msgid "No shortcut of an add-on matches the search"
 msgstr "Aucun raccourci d'extension ne correspond à la recherche"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Shortcut Change"
+msgstr "Annuler la modification du raccourci"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Shortcut Change"
+msgstr "Rétablir la modification du raccourci"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "Annule la dernière modification des raccourcis : une touche modifiée, un raccourci supprimé, ajouté ou restauré"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "Rétablit la dernière modification de raccourci qui a été annulée"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "Aucune modification de raccourci à annuler"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "Aucune modification de raccourci à rétablir"
+
+# BFA - machine translated, please review
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "Des add-ons ou des réglages de la keymap ont modifié les raccourcis, l’historique d’annulation a été effacé"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "La modification du raccourci n’a pas pu être annulée, rien n’a été modifié"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "La modification du raccourci n’a pas pu être rétablie, rien n’a été modifié"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "La modification du raccourci n’a pas pu être annulée, les raccourcis de \"{:s}\" ont été réinitialisés"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "La modification du raccourci n’a pas pu être rétablie, les raccourcis de \"{:s}\" ont été réinitialisés"
+
+# BFA - machine translated, please review
 msgid "Conflicts"
 msgstr "Conflits"
 

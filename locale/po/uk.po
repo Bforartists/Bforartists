@@ -103360,6 +103360,52 @@ msgid "No shortcut of an add-on matches the search"
 msgstr "Жодне скорочення додатка не відповідає пошуку"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Shortcut Change"
+msgstr "Скасувати зміну швидкої клавіші"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Shortcut Change"
+msgstr "Повторити зміну швидкої клавіші"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "Скасовує останню зміну швидких клавіш: змінену клавішу, видалену, додану або відновлену швидку клавішу"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "Повторює останню скасовану зміну швидких клавіш"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "Немає змін швидких клавіш для скасування"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "Немає змін швидких клавіш для повторення"
+
+# BFA - machine translated, please review
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "Додатки або налаштування розкладки змінили швидкі клавіші, історію скасування очищено"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "Не вдалося скасувати зміну швидкої клавіші, нічого не змінено"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "Не вдалося повторити зміну швидкої клавіші, нічого не змінено"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "Не вдалося скасувати зміну швидкої клавіші, швидкі клавіші \"{:s}\" скинуто"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "Не вдалося повторити зміну швидкої клавіші, швидкі клавіші \"{:s}\" скинуто"
+
+# BFA - machine translated, please review
 msgid "Conflicts"
 msgstr "Конфлікти"
 

@@ -167076,6 +167076,52 @@ msgid "No shortcut of an add-on matches the search"
 msgstr "검색과 일치하는 애드온 단축키가 없습니다"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Shortcut Change"
+msgstr "바로 가기 변경 실행 취소"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Shortcut Change"
+msgstr "바로 가기 변경 다시 실행"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "바로 가기의 마지막 변경을 취소합니다: 변경된 키, 제거, 추가 또는 복원된 바로 가기"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "마지막으로 취소한 바로 가기 변경을 다시 실행합니다"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "실행 취소할 바로 가기 변경이 없습니다"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "다시 실행할 바로 가기 변경이 없습니다"
+
+# BFA - machine translated, please review
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "애드온 또는 키맵 설정이 바로 가기를 변경하여 실행 취소 기록을 지웠습니다"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "바로 가기 변경을 실행 취소할 수 없습니다. 아무것도 변경되지 않았습니다"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "바로 가기 변경을 다시 실행할 수 없습니다. 아무것도 변경되지 않았습니다"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "바로 가기 변경을 실행 취소할 수 없습니다. \"{:s}\"의 바로 가기가 초기화되었습니다"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "바로 가기 변경을 다시 실행할 수 없습니다. \"{:s}\"의 바로 가기가 초기화되었습니다"
+
+# BFA - machine translated, please review
 msgid "Conflicts"
 msgstr "충돌"
 

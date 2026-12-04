@@ -183108,6 +183108,52 @@ msgid "No shortcut of an add-on matches the search"
 msgstr "没有与搜索匹配的插件快捷键"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Shortcut Change"
+msgstr "撤销快捷键更改"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Shortcut Change"
+msgstr "重做快捷键更改"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "撤销对快捷键的最后一次更改：更改的按键，删除、新增或恢复的快捷键"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "重做最近一次被撤销的快捷键更改"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "没有可撤销的快捷键更改"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "没有可重做的快捷键更改"
+
+# BFA - machine translated, please review
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "附加组件或键位映射设置更改了快捷键，撤销历史已清除"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "无法撤销快捷键更改，未做任何更改"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "无法重做快捷键更改，未做任何更改"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "无法撤销快捷键更改，\"{:s}\" 的快捷键已重置"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "无法重做快捷键更改，\"{:s}\" 的快捷键已重置"
+
+# BFA - machine translated, please review
 msgid "Conflicts"
 msgstr "冲突"
 

@@ -288,7 +288,7 @@ class VIEW3D_HT_tool_header(Header):
             }:
                 sub = row.row(align=True)
                 sub.popover(
-                    panel="VIEW3D_PT_greasepencil_edit_options",
+                    panel="VIEW3D_PT_tools_grease_pencil_edit_options",  # BFA - shared with the sidebar Tool tab, #5419
                     text="Options",
                 )
 
@@ -3073,19 +3073,6 @@ class VIEW3D_PT_mesh_edit_automerge_options(Panel):
         layout.prop(tool_settings, "use_mesh_automerge_and_split", toggle=False)
         layout.use_property_split = True
         layout.prop(tool_settings, "double_threshold", text="Threshold")
-
-
-# bfa menu
-class VIEW3D_PT_greasepencil_edit_options(Panel):
-    bl_space_type = "VIEW_3D"
-    bl_region_type = "HEADER"
-    bl_label = "Options"
-
-    def draw(self, context):
-        layout = self.layout
-        settings = context.tool_settings.gpencil_sculpt
-
-        layout.prop(settings, "use_scale_thickness", text="Scale Thickness")
 
 
 # BFA - legacy menu
@@ -12680,7 +12667,6 @@ classes = (
     VIEW3D_MT_select_edit_lattice,
     VIEW3D_MT_select_edit_armature_more_less,  # BFA - menu
     VIEW3D_MT_select_edit_armature,
-    VIEW3D_PT_greasepencil_edit_options,  # BFA - menu
     VIEW3D_PT_mesh_edit_mirror_options,  # BFA - Mirror dropdown #6746
     VIEW3D_PT_mesh_edit_automerge_options,  # BFA - Auto Merge dropdown #6746
     VIEW3D_MT_select_greasepencil_legacy,  # BFA - legacy menu
