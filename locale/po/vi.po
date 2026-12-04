@@ -180228,6 +180228,52 @@ msgid "No shortcut of an add-on matches the search"
 msgstr "Không có phím tắt nào của trình bổ sung khớp với tìm kiếm"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Undo Shortcut Change"
+msgstr "Hoàn tác thay đổi phím tắt"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Redo Shortcut Change"
+msgstr "Làm lại thay đổi phím tắt"
+
+# BFA - machine translated, please review
+msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
+msgstr "Hoàn tác thay đổi cuối cùng của phím tắt: phím bị đổi, phím tắt bị xóa, được thêm hoặc được khôi phục"
+
+# BFA - machine translated, please review
+msgid "Redo the shortcut change that was undone last"
+msgstr "Làm lại thay đổi phím tắt vừa được hoàn tác gần nhất"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to undo"
+msgstr "Không có thay đổi phím tắt để hoàn tác"
+
+# BFA - machine translated, please review
+msgid "No shortcut change to redo"
+msgstr "Không có thay đổi phím tắt để làm lại"
+
+# BFA - machine translated, please review
+msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
+msgstr "Add-on hoặc cài đặt keymap đã thay đổi phím tắt, lịch sử hoàn tác đã được xóa"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, nothing was changed"
+msgstr "Không thể hoàn tác thay đổi phím tắt, không có gì bị thay đổi"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, nothing was changed"
+msgstr "Không thể làm lại thay đổi phím tắt, không có gì bị thay đổi"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
+msgstr "Không thể hoàn tác thay đổi phím tắt, phím tắt của \"{:s}\" đã được đặt lại"
+
+# BFA - machine translated, please review
+msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
+msgstr "Không thể làm lại thay đổi phím tắt, phím tắt của \"{:s}\" đã được đặt lại"
+
+# BFA - machine translated, please review
 msgid "Conflicts"
 msgstr "Xung đột"
 
@@ -180337,52 +180383,6 @@ msgstr "Chỉ hiện các phím tắt dùng cùng phím với phím tắt khác,
 # BFA - machine translated, please review
 msgid "Show all the shortcuts that share a key with another one"
 msgstr "Hiện tất cả phím tắt dùng chung phím với một phím tắt khác"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Undo Shortcut Change"
-msgstr "Hoàn tác thay đổi phím tắt"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Redo Shortcut Change"
-msgstr "Làm lại thay đổi phím tắt"
-
-# BFA - machine translated, please review
-msgid "Undo the last change to the shortcuts: a changed key, a removed, added or restored shortcut"
-msgstr "Hoàn tác thay đổi cuối cùng của phím tắt: phím bị đổi, phím tắt bị xóa, được thêm hoặc được khôi phục"
-
-# BFA - machine translated, please review
-msgid "Redo the shortcut change that was undone last"
-msgstr "Làm lại thay đổi phím tắt vừa được hoàn tác gần nhất"
-
-# BFA - machine translated, please review
-msgid "No shortcut change to undo"
-msgstr "Không có thay đổi phím tắt để hoàn tác"
-
-# BFA - machine translated, please review
-msgid "No shortcut change to redo"
-msgstr "Không có thay đổi phím tắt để làm lại"
-
-# BFA - machine translated, please review
-msgid "Add-ons or keymap settings changed the shortcuts, the undo history was cleared"
-msgstr "Add-on hoặc cài đặt keymap đã thay đổi phím tắt, lịch sử hoàn tác đã được xóa"
-
-# BFA - machine translated, please review
-msgid "The shortcut change could not be undone, nothing was changed"
-msgstr "Không thể hoàn tác thay đổi phím tắt, không có gì bị thay đổi"
-
-# BFA - machine translated, please review
-msgid "The shortcut change could not be redone, nothing was changed"
-msgstr "Không thể làm lại thay đổi phím tắt, không có gì bị thay đổi"
-
-# BFA - machine translated, please review
-msgid "The shortcut change could not be undone, the shortcuts of \"{:s}\" were reset"
-msgstr "Không thể hoàn tác thay đổi phím tắt, phím tắt của \"{:s}\" đã được đặt lại"
-
-# BFA - machine translated, please review
-msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
-msgstr "Không thể làm lại thay đổi phím tắt, phím tắt của \"{:s}\" đã được đặt lại"
 
 # BFA - machine translated, please review
 msgid "Quick Shortcuts"

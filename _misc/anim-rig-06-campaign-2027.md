@@ -64,6 +64,7 @@ From the maintainer, 24 November 2026.
 | Playback speed and caches (25 November 2026) | Allowed, in the addons or in Bforartists itself. Speed counts as handling. The condition: without the speed-up the file falls back and still renders one to one in vanilla Blender |
 | Pose tools native (2 December 2026) | The pose tools are built in C++ wherever that makes them faster: the full body solver, pins, picking and highlight on the mesh. The goal for all of it is performant, integrated and compatible with Blender, gesture first: touch to pose, drag to rig. The Tier 0 solver prototype settles the method and the speed target |
 | Ideas from existing add-ons | Document and use them. See `anim-rig-07-addon-survey.md` |
+| Graph Editor layout (4 December 2026) | The Graph Editor keeps its own channel list and layout. No reorganised channel views or tabbed curves. The only addition is the planned Tool Shelf. Gizmos first: the transform box (Tier 0 interface work). Reference: AnimEasy, `anim-rig-07`, section A1 |
 
 ## 2. 🔁 How every tier is run
 
@@ -255,6 +256,7 @@ From the survey:
 
 - **Pose assist**: joint limits, balance and centre of mass shown while posing.
 - **Smart collisions**: parts stop at the floor and at the body instead of passing through.
+  - *Nice to have, not scheduled (4 December 2026):* collisions with other objects in the scene, and controls that stay on a surface while posing. Seen in AnimEasy demos by us, not described on its pages.
 - **Auto-pose**: move a few parts and the rest of the body settles into a natural pose.
 - **Tweening**: arcs, planted contacts, timing guides, overlap. Previewed as ghosts, written as keys.
 - **Physics suggestions**: ballistic arcs for jumps, follow-through for tails and loose parts.
@@ -264,6 +266,7 @@ From the survey:
 
 - Anchors with scope (feet fixed, arms free), shown with Blender's own key types.
 - Draw the travel path on the floor. Ground waypoints.
+  - *Nice to have, not scheduled (4 December 2026):* walking along a path. Draw or edit a path, the character walks it, and editing the path changes the route. Reference: Foot Work in AnimEasy, `anim-rig-07`, section A1.
 - A short history of tween proposals to flip between.
 - Reduce Keys after every bake. Sculpt the path and reshape a section.
 - Motion brush on the path. Knots over dense keys. Time spread and colour by speed for ghosts. (Motion sculpting, steps 5 to 7.)
