@@ -710,7 +710,8 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
         notes = _set_key_report_notes(others, gone, len(copies), len(kept - copies), shared)
         if not changed:
             if notes:
-                self.report({'WARNING'}, ". ".join(notes))
+                # BFA - the notes alone do not say that nothing changed (#7154).
+                self.report({'WARNING'}, ". ".join([rpt_("Nothing was changed")] + notes))
             else:
                 self.report({'INFO'}, "The shortcuts already have this key, nothing was changed")
             return {'FINISHED'}

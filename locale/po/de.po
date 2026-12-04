@@ -74020,8 +74020,8 @@ msgid "Show the shortcut"
 msgstr "Das Tastenkürzel anzeigen"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs"
-msgstr "{:d} dieser Tastenkürzel teilen diese Taste im selben Editor: In jedem Editor wird nur eines davon ausgeführt"
+msgid "{:d} shortcuts of the list share this key in one editor: in each editor only one of them runs"
+msgstr "{:d} Tastenkürzel der Liste teilen diese Taste in einem Editor: In jedem Editor wird nur eines davon ausgeführt"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
@@ -74074,3 +74074,7 @@ msgstr "{:d} haben diese Taste bereits"
 # BFA - machine translated, please review
 msgid "1 already has this key"
 msgstr "1 hat diese Taste bereits"
+
+# BFA - machine translated, please review
+msgid "Nothing was changed"
+msgstr "Nichts wurde geändert"

@@ -153892,8 +153892,8 @@ msgid "Show the shortcut"
 msgstr "Mostrar o atalho"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs"
-msgstr "{:d} destes atalhos partilham esta tecla no mesmo editor: em cada editor só um deles é executado"
+msgid "{:d} shortcuts of the list share this key in one editor: in each editor only one of them runs"
+msgstr "{:d} atalhos da lista partilham esta tecla num editor: em cada editor só um deles é executado"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
@@ -153946,3 +153946,7 @@ msgstr "{:d} já têm esta tecla"
 # BFA - machine translated, please review
 msgid "1 already has this key"
 msgstr "1 já tem esta tecla"
+
+# BFA - machine translated, please review
+msgid "Nothing was changed"
+msgstr "Nada foi alterado"

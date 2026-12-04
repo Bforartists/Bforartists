@@ -2815,7 +2815,8 @@ def _draw_set_key_clashes(layout, changing, op, blocked, say_none=True):
     if inner:
         _draw_set_key_clash_block(layout, inner, (
             iface_(
-                "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs",
+                # BFA - the same words as the report: "of the list" and "in one editor", not "these" (#7154).
+                "{:d} shortcuts of the list share this key in one editor: in each editor only one of them runs",
             ).format(len(inner))
         ))
 
