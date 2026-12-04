@@ -180605,8 +180605,8 @@ msgid "Show the shortcut"
 msgstr "Hiện phím tắt"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs"
-msgstr "{:d} trong số các phím tắt này dùng chung phím này trong cùng một trình biên tập: trong mỗi trình biên tập chỉ một phím tắt chạy"
+msgid "{:d} shortcuts of the list share this key in one editor: in each editor only one of them runs"
+msgstr "{:d} phím tắt trong danh sách dùng chung phím này trong một trình biên tập: trong mỗi trình biên tập chỉ một phím tắt chạy"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
@@ -180659,3 +180659,7 @@ msgstr "{:d} đã có phím này"
 # BFA - machine translated, please review
 msgid "1 already has this key"
 msgstr "1 đã có phím này"
+
+# BFA - machine translated, please review
+msgid "Nothing was changed"
+msgstr "Không có gì được thay đổi"

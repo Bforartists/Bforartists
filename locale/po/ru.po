@@ -183483,8 +183483,8 @@ msgid "Show the shortcut"
 msgstr "Показать сочетание"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs"
-msgstr "{:d} из этих сочетаний используют эту клавишу в одном редакторе: в каждом редакторе срабатывает только одно из них"
+msgid "{:d} shortcuts of the list share this key in one editor: in each editor only one of them runs"
+msgstr "{:d} сочетаний из списка используют эту клавишу в одном редакторе: в каждом редакторе срабатывает только одно из них"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
@@ -183537,3 +183537,7 @@ msgstr "{:d} уже используют эту клавишу"
 # BFA - machine translated, please review
 msgid "1 already has this key"
 msgstr "1 уже использует эту клавишу"
+
+# BFA - machine translated, please review
+msgid "Nothing was changed"
+msgstr "Ничего не изменено"

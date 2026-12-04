@@ -184958,8 +184958,8 @@ msgid "Show the shortcut"
 msgstr "ショートカットを表示"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs"
-msgstr "これらのショートカットのうち {:d} 件が同じエディターでこのキーを共有します: 各エディターで実行されるのは 1 つだけです"
+msgid "{:d} shortcuts of the list share this key in one editor: in each editor only one of them runs"
+msgstr "一覧の {:d} 件のショートカットが 1 つのエディターでこのキーを共有します: 各エディターで実行されるのは 1 つだけです"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
@@ -185012,3 +185012,7 @@ msgstr "{:d} 件はすでにこのキーです"
 # BFA - machine translated, please review
 msgid "1 already has this key"
 msgstr "1 件はすでにこのキーです"
+
+# BFA - machine translated, please review
+msgid "Nothing was changed"
+msgstr "何も変更されませんでした"

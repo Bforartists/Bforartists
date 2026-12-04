@@ -84945,8 +84945,8 @@ msgid "Show the shortcut"
 msgstr "Mostra la scorciatoia"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs"
-msgstr "{:d} di queste scorciatoie condividono questo tasto nello stesso editor: in ogni editor ne viene eseguita solo una"
+msgid "{:d} shortcuts of the list share this key in one editor: in each editor only one of them runs"
+msgstr "{:d} scorciatoie dell'elenco condividono questo tasto in un editor: in ogni editor ne viene eseguita solo una"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
@@ -84999,3 +84999,7 @@ msgstr "{:d} hanno già questo tasto"
 # BFA - machine translated, please review
 msgid "1 already has this key"
 msgstr "1 ha già questo tasto"
+
+# BFA - machine translated, please review
+msgid "Nothing was changed"
+msgstr "Non è stato modificato nulla"

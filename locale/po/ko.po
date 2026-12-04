@@ -167453,8 +167453,8 @@ msgid "Show the shortcut"
 msgstr "단축키 표시"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs"
-msgstr "이 단축키 중 {:d}개가 같은 편집기에서 이 키를 공유합니다: 편집기마다 하나만 실행됩니다"
+msgid "{:d} shortcuts of the list share this key in one editor: in each editor only one of them runs"
+msgstr "목록의 단축키 {:d}개가 한 편집기에서 이 키를 공유합니다: 편집기마다 하나만 실행됩니다"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
@@ -167507,3 +167507,7 @@ msgstr "{:d}개는 이미 이 키입니다"
 # BFA - machine translated, please review
 msgid "1 already has this key"
 msgstr "1개는 이미 이 키입니다"
+
+# BFA - machine translated, please review
+msgid "Nothing was changed"
+msgstr "아무것도 변경되지 않았습니다"

@@ -183381,8 +183381,8 @@ msgid "Show the shortcut"
 msgstr "Pokaż skrót"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs"
-msgstr "{:d} z tych skrótów dzieli ten klawisz w tym samym edytorze: w każdym edytorze działa tylko jeden z nich"
+msgid "{:d} shortcuts of the list share this key in one editor: in each editor only one of them runs"
+msgstr "{:d} skrótów z listy dzieli ten klawisz w jednym edytorze: w każdym edytorze działa tylko jeden z nich"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
@@ -183435,3 +183435,7 @@ msgstr "Ten klawisz ma już: {:d}"
 # BFA - machine translated, please review
 msgid "1 already has this key"
 msgstr "Ten klawisz ma już: 1"
+
+# BFA - machine translated, please review
+msgid "Nothing was changed"
+msgstr "Nic nie zostało zmienione"

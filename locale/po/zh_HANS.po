@@ -183481,8 +183481,8 @@ msgid "Show the shortcut"
 msgstr "显示该快捷键"
 
 # BFA - machine translated, please review
-msgid "{:d} of these shortcuts share this key in the same editor: in each editor only one of them runs"
-msgstr "这些快捷键中有 {:d} 个在同一编辑器中共用此按键:每个编辑器中只有一个会运行"
+msgid "{:d} shortcuts of the list share this key in one editor: in each editor only one of them runs"
+msgstr "列表中有 {:d} 个快捷键在一个编辑器中共用此按键:每个编辑器中只有一个会运行"
 
 # BFA - machine translated, please review
 msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
@@ -183535,3 +183535,7 @@ msgstr "{:d} 个已使用此按键"
 # BFA - machine translated, please review
 msgid "1 already has this key"
 msgstr "1 个已使用此按键"
+
+# BFA - machine translated, please review
+msgid "Nothing was changed"
+msgstr "未更改任何内容"
