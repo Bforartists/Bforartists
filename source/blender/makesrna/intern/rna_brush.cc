@@ -378,8 +378,17 @@ static EnumPropertyItem rna_enum_gpencil_fill_direction_items[] = {
 };
 
 static EnumPropertyItem rna_enum_gpencil_fill_solver_items[] = {
-    {GP_FILL_SOLVER_DELAUNAY, "DELAUNAY", 0, "Delaunay", "Use the exact geometry to create fills"},
-    {GP_FILL_SOLVER_PIXEL, "PIXEL", 0, "Pixel", "Use pixel based flooding to create fills"},
+    /* bfa - added icons, so the two fill modes can be told apart at a glance (#6643) */
+    {GP_FILL_SOLVER_DELAUNAY,
+     "DELAUNAY",
+     ICON_NODE_DELAUNAY_TRIANGULATION,
+     "Delaunay",
+     "Use the exact geometry to create fills"},
+    {GP_FILL_SOLVER_PIXEL,
+     "PIXEL",
+     ICON_NODE_PIXELATED,
+     "Pixel",
+     "Use pixel based flooding to create fills"},
     {0, nullptr, 0, nullptr, nullptr}};
 
 static EnumPropertyItem rna_enum_gpencil_brush_modes_items[] = {
