@@ -80,11 +80,11 @@ What the finished tools should make possible. The tier that delivers each one is
 
 | Who | What they want | What they do | Tier |
 |---|---|---|---|
-| 🐉 **An illustrator** with a sculpted dragon, who has never rigged | A posed dragon for a book cover | Drops the quadruped rig on the model, drags two wing parts onto the shoulders, draws one stroke down the tail. Presses Build. Pulls the neck round and lifts a claw | 1 and 5 |
+| 🐉 **An illustrator** with a sculpted dragon, who has never rigged | A posed dragon for a book cover | Drops the quadruped rig on the model, drags two wing parts onto the shoulders, draws one stroke down the tail. Presses Build. Pulls the neck round and lifts a claw | 2 and 5 |
 | 🤖 **A solo game developer** with a walking robot | A walk cycle to export | Selects the robot's pieces, turns them into bones, drops pistons on the legs. Each piston is one slider from 0 to 1. Drags a walk clip from the library to check the knees | 1, 2 and 5 |
-| 🎬 **An animator** on a short film | An acting shot, blocked today | Hides every control. Pins both feet, pulls the chest forward, pulls a hand to the table. Turns on ghosts, drags the arc of the hand, presses Tween | 3 and 4 |
-| 📺 **A teacher** who records lessons with a mascot | Thirty seconds of a talking, waving character | Presses Record and moves the head with the mouse while the audio plays. Second take: the arm. Third take: the webcam drives the face | 6 |
-| 🧑‍🔧 **A studio rigger** | A house rig the whole team can use | Opens a kit rig, switches the markers back on, swaps the hand for a four-finger one, adds a custom ear part and saves it as an asset. It is all ordinary bones, so the usual tools work | 1 |
+| 🎬 **An animator** on a short film | An acting shot, blocked today | Hides every control. Pins both feet, pulls the chest forward, pulls a hand to the table. Turns on ghosts, drags the arc of the hand, presses Tween | 1, 3 and 4 |
+| 📺 **A teacher** who records lessons with a mascot | Thirty seconds of a talking, waving character | Presses Record and moves the head with the mouse while the audio plays. Second take: the arm. Third take: the webcam drives the face | 4 |
+| 🧑‍🔧 **A studio rigger** | A house rig the whole team can use | Opens a kit rig, switches the markers back on, swaps the hand for a four-finger one, adds a custom ear part and saves it as an asset. It is all ordinary bones, so the usual tools work | 2 |
 
 The first four never open the Graph Editor. The fifth can open anything, and finds nothing hidden.
 
@@ -127,7 +127,7 @@ Two rules follow:
 2. **Level 4 is never blocked.** A feature that cannot be opened up and edited by hand is not finished either.
 
 "Real-time first" means immediate feedback while dragging. Its fullest form, performing a take live,
-is the last tier of the campaign, because it needs the posing tools underneath it.
+comes in Tier 4 of the campaign, because it needs the posing tools underneath it.
 
 ### 3.2 The nine principles
 
@@ -311,8 +311,8 @@ C++, which costs more and has to survive merges, so it is flagged early.
 | # | Idea | Addon | Reuse from submissions | Core work needed | Difficulty |
 |---|---|---|---|---|---|
 | 1 | Drag and drop rig parts that socket together, with smart placement inside the mesh | Rigging | BoneCraft components, marker detection | No | Medium |
-| 2 | Drag on the mesh to pose, with the part highlighted | Animation | None | No to start, helpful later | Medium |
-| 3 | Full body IK with pins | Animation | Anim Assist matching | No to start, likely later for speed | High |
+| 2 | Drag on the mesh to pose, with the part highlighted | Animation | None | **Yes**, picking and highlight are native (decided 2 December 2026) | Medium |
+| 3 | Full body IK with pins | Animation | Anim Assist matching | **Yes**, the solver is native (decided 2 December 2026) | High |
 | 4 | Fast onion skin and motion paths on both graphics backends | Animation | Ghost Tool (design and UI, not the method) | **Yes** for proper onion skin | High |
 | 5 | Motion prediction and suggested poses | Animation | Ghost Tool Physics Feel | No | Medium, open-ended |
 | 6 | Smart tweening from key poses and guides | Animation | None | No | Medium for the rule-based part, very high for the learned part |

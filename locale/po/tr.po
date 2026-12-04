@@ -15863,8 +15863,10 @@ msgid "Clone"
 msgstr "Klonla"
 
 
-msgid "Paste copies of the strokes stored on the internal clipboard"
-msgstr "Dahili panoda saklanan vuruşların kopyalarını yapıştırın"
+# BFA - reworded, Blender: "Paste copies of the strokes stored on the internal clipboard"
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Düzenleme Kipinde kopyalanan vuruşların bir kopyasını her tıklamada fare konumuna yapıştırır"
 
 
 msgid "Gpencil Settings"
@@ -136381,7 +136383,7 @@ msgstr "UV'leri Yırt ve Taşı"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "DOF Mesafesini Seç"
+msgstr "Derinlik Alanı Uzaklığını Seç"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -136391,7 +136393,7 @@ msgstr "Seçililer Arasında Eğ"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Fit to Annotation"
-msgstr "Açıklamaya Uydur"
+msgstr "Açıklamaya Sığdır"
 
 # BFA - machine translated, please review
 # BFA - reworded, Blender: "Duplicate and Rename..."
@@ -136497,6 +136499,7 @@ msgstr "Ayarla: {:s} → {:s}"
 msgid "{:s} Off"
 msgstr "{:s} kapalı"
 
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "Eklenti kısayolları"
 

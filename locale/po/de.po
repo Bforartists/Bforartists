@@ -73476,17 +73476,17 @@ msgstr "Ungültige Lesezeichen löschen"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Rip UVs and Move"
-msgstr "UVs aufreißen und verschieben"
+msgstr "UVs zerreißen und verschieben"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Pick DOF Distance"
-msgstr "DOF-Abstand aufnehmen"
+msgstr "Abstand der Schärfentiefe auswählen"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "Curve Between Selected"
-msgstr "Zwischen Auswahl krümmen"
+msgstr "Zwischen Ausgewählten krümmen"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -73507,7 +73507,7 @@ msgstr "Gleichmäßig verteilen"
 # BFA - machine translated, please review
 msgctxt "Operator"
 msgid "To Circle"
-msgstr "Zu Kreis"
+msgstr "Zum Kreis"
 
 # BFA - machine translated, please review
 msgid "Gizmo Modes"
@@ -73597,6 +73597,11 @@ msgstr "Setzen: {:s} auf {:s}"
 msgid "{:s} Off"
 msgstr "{:s} aus"
 
+# BFA - machine translated, please review
+msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position with every click"
+msgstr "Fügt bei jedem Klick eine Kopie der im Bearbeitungsmodus kopierten Striche an der Mausposition ein"
+
+# BFA - machine translated, please review
 msgid "Shortcuts from Add-ons"
 msgstr "Tastenkürzel von Add-ons"
 

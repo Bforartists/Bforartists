@@ -62,6 +62,7 @@ From the maintainer, 24 November 2026.
 | Goal | Make animation fun, to the point and about storytelling, whoever or whatever the character is. A beginner can work like a capable technical director and animator |
 | What we may add | Only handling and setup of what Blender already has. The result is compatible with vanilla Blender and renders there one to one |
 | Playback speed and caches (25 November 2026) | Allowed, in the addons or in Bforartists itself. Speed counts as handling. The condition: without the speed-up the file falls back and still renders one to one in vanilla Blender |
+| Pose tools native (2 December 2026) | The pose tools are built in C++ wherever that makes them faster: the full body solver, pins, picking and highlight on the mesh. The goal for all of it is performant, integrated and compatible with Blender, gesture first: touch to pose, drag to rig. The Tier 0 solver prototype settles the method and the speed target |
 | Ideas from existing add-ons | Document and use them. See `anim-rig-07-addon-survey.md` |
 
 ## 2. 🔁 How every tier is run
@@ -122,7 +123,7 @@ From the survey of existing add-ons (`anim-rig-07`):
 
 - A fifth prototype: the full body solver on the heavy biped, with a speed target. Run it on a Rigify rig through a guessed description, because Tier 1 ships before kit rigs exist.
 - The highlight prototype is also tested in orthographic views and on subdivided meshes.
-- The engine trial is three-way: our recipe, Rigify and CloudRig. A fourth measure beside weight and speed: can the result work with no script in the file (vision document, section 4.2.1).
+- The engine trial is four-way: our recipe, Rigify, CloudRig, and our placement and handling on top of an existing engine (`anim-rig-07`, part 3). A fourth measure beside weight and speed: can the result work with no script in the file (vision document, section 4.2.1).
 - A sixth prototype: one arm with an IK and FK switch, a snap button and a parent switch, built with no script in the file. Opened in vanilla Blender with auto-run off, the switch must still work.
 - Test the hidden-scene method for evaluating other frames. Onion skin is now planned as native C++ work, so this is a comparison and a possible interim version, not a replacement.
 - Hands-on comparisons, a day each: SkinKit against native weights. The free Retarget and Bulletproof
@@ -155,8 +156,7 @@ Interface work that needs neither addon, so it can ship before the campaign star
 
 - **Onion skin and motion paths**, with editable paths. Built natively in C++, with Ghost Tool (PR #7087) as the reference for behaviour.
 - **Animation clips as assets**: animation shelf, drag onto rigs and objects, compatibility check, Create Animation Asset. See `anim-rig-05`.
-- Native work: action drop targets in the 3D View and the NLA. Ripple and gap retiming as native Dope Sheet operators.
-- **Test with Animation** in the rig builder, using stock clips.
+- Native work: action drop targets in the 3D View and the NLA. Ripple and gap retiming as native Dope Sheet operators (these need nothing else from this tier, so in the tracker they are built with the Tier 0 interface work).
 - Opt-in starter library of CC0 rigs and clips, if the content passes inspection.
 
 From the survey:
@@ -205,6 +205,7 @@ From the survey:
 - One colour scheme, one set of control shapes, one collection layout on every rig.
 - Bipedal full rig. Light rigs: few or no drivers, four levels deep at most.
 - Validator with a sweep check.
+- **Test with Animation** in the rig builder, using stock clips from Tier 1.
 - Edit Mode helpers: Shapes Assignment, Objects to Bones.
 
 From the survey:
@@ -393,7 +394,7 @@ Ideas noted on 25 November 2026. Not designed, not placed in a tier, not decided
 | Tier | Addon | Lead | Core C++ work | Contributor-friendly parts |
 |---|---|---|---|---|
 | 0 Foundations | Both | Maintainers | For the interface work only: Tool Shelf region and transform box in the animation editors | Prototypes, test characters |
-| 1 Clips, Motion View, Full Body Posing | `bfa_animation` | Maintainers | **Yes**: the full body solver's inner loop if speed needs it, mesh onion skin, live and editable motion paths, action drop targets, NLA strip gizmos, ripple and gap retiming, retiming handles | Clip library, compatibility check, batch import |
+| 1 Clips, Motion View, Full Body Posing | `bfa_animation` | Maintainers | **Yes**: the full body solver and pins, mesh onion skin, live and editable motion paths, action drop targets, NLA strip gizmos, ripple and gap retiming, retiming handles | Clip library, compatibility check, batch import |
 | 2 Rigging Kit | `bfa_rigging` | Maintainers | **Yes**: part and socket highlight while dragging from the asset shelf. Tool Shelf width setting | Part recipes, mechanisms, validator (from BoneCraft) |
 | 3 Puppet Posing | `bfa_animation` | Maintainers | **Yes**: highlight and picking on the mesh | Matching, mirror pairs (from Anim Assist) |
 | 4 Performance, Assist and Tweening | `bfa_animation` | Maintainers | **Yes**: camera input, key sculpting brushes in the Graph Editor | Physics suggestions, proxy bake |
@@ -500,7 +501,7 @@ a news post, and a short call for beta testers before it.
 - **Guessing is now on the critical path.** Tier 1 ships before any kit rig exists, so full body posing and clip drops depend on reading rigs we did not build. If the guess is poor on common rigs, Tier 1 is not fun. The Tier 0 solver prototype is run on a Rigify rig for this reason.
 - **Native work in Tiers 0 to 4** must be carried through the weekly Blender merges. More of
   the plan is native than before, so this risk is larger.
-- **The solver in Tiers 3 and 4** is the hardest single piece. If it is not good enough, Tier 4 slips.
+- **The solver in Tiers 1 and 3** is the hardest single piece. If it is not good enough, full body posing slips out of Tier 1, and Tiers 3 and 4 slip with it. The rest of Tier 1 does not depend on it.
 - **Content.** Rigs, parts, clips and demo characters all need an owner and a quality bar.
 - **Blender overlap.** If Blender ships onion skin, on-mesh posing or full body posing, ours must
   adapt. Plain file results keep that painless for users.

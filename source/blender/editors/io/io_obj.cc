@@ -165,29 +165,35 @@ static void ui_obj_export_settings(const bContext *C, ui::Layout &layout, Pointe
   if (ui::Layout *panel = layout.panel(C, "OBJ_export_geometry", false, IFACE_("Geometry"))) {
     ui::Layout &col = panel->column(false);
 
-    col.use_property_split_set(false);  // bfa
-    col.prop(ptr, "export_uv", UI_ITEM_NONE, IFACE_("UV Coordinates"), ICON_NONE);
-    col.prop(ptr, "export_normals", UI_ITEM_NONE, IFACE_("Normals"), ICON_NONE);
-    col.prop(ptr, "export_colors", UI_ITEM_NONE, IFACE_("Colors"), ICON_NONE);
-    col.prop(ptr, "export_curves_as_nurbs", UI_ITEM_NONE, IFACE_("Curves as NURBS"), ICON_NONE);
+    /* bfa - checkboxes float left, split off for the checkboxes only so the dropdown keeps its
+     * label in front of the field. */
+    ui::Layout &checks = col.column(false);
+    checks.use_property_split_set(false);
+    checks.prop(ptr, "export_uv", UI_ITEM_NONE, IFACE_("UV Coordinates"), ICON_NONE);
+    checks.prop(ptr, "export_normals", UI_ITEM_NONE, IFACE_("Normals"), ICON_NONE);
+    checks.prop(ptr, "export_colors", UI_ITEM_NONE, IFACE_("Colors"), ICON_NONE);
+    checks.prop(ptr, "export_curves_as_nurbs", UI_ITEM_NONE, IFACE_("Curves as NURBS"), ICON_NONE);
 
-    col.prop(
+    checks.prop(
         ptr, "export_triangulated_mesh", UI_ITEM_NONE, IFACE_("Triangulated Mesh"), ICON_NONE);
-    col.prop(ptr, "apply_modifiers", UI_ITEM_NONE, IFACE_("Apply Modifiers"), ICON_NONE);
-    col.prop(ptr, "apply_transform", UI_ITEM_NONE, IFACE_("Apply Transform"), ICON_NONE);
+    checks.prop(ptr, "apply_modifiers", UI_ITEM_NONE, IFACE_("Apply Modifiers"), ICON_NONE);
+    checks.prop(ptr, "apply_transform", UI_ITEM_NONE, IFACE_("Apply Transform"), ICON_NONE);
     col.prop(ptr, "export_eval_mode", UI_ITEM_NONE, IFACE_("Properties"), ICON_NONE);
   }
 
   /* Grouping options. */
   if (ui::Layout *panel = layout.panel(C, "OBJ_export_grouping", false, IFACE_("Grouping"))) {
     ui::Layout &col = panel->column(false);
-    col.use_property_split_set(false);  // bfa
-    col.prop(ptr, "export_object_groups", UI_ITEM_NONE, IFACE_("Object Groups"), ICON_NONE);
-    col.prop(ptr, "export_material_groups", UI_ITEM_NONE, IFACE_("Material Groups"), ICON_NONE);
-    col.prop(ptr, "export_vertex_groups", UI_ITEM_NONE, IFACE_("Vertex Groups"), ICON_NONE);
-    col.prop(ptr, "export_smooth_groups", UI_ITEM_NONE, IFACE_("Smooth Groups"), ICON_NONE);
+    /* bfa - checkboxes float left, split off for the checkboxes only. */
+    ui::Layout &checks = col.column(false);
+    checks.use_property_split_set(false);
+    checks.prop(ptr, "export_object_groups", UI_ITEM_NONE, IFACE_("Object Groups"), ICON_NONE);
+    checks.prop(
+        ptr, "export_material_groups", UI_ITEM_NONE, IFACE_("Material Groups"), ICON_NONE);
+    checks.prop(ptr, "export_vertex_groups", UI_ITEM_NONE, IFACE_("Vertex Groups"), ICON_NONE);
+    checks.prop(ptr, "export_smooth_groups", UI_ITEM_NONE, IFACE_("Smooth Groups"), ICON_NONE);
     ui::Layout &sub = col.column(false);
-    sub.use_property_split_set(false);  // bfa
+    sub.use_property_split_set(false); /* bfa - checkbox floats left */
     sub.enabled_set(export_smooth_groups);
     sub.prop(
         ptr, "smooth_group_bitflags", UI_ITEM_NONE, IFACE_("Smooth Group Bitflags"), ICON_NONE);
@@ -200,10 +206,12 @@ static void ui_obj_export_settings(const bContext *C, ui::Layout &layout, Pointe
   panel.header->label(IFACE_("Materials"), ICON_NONE);
   if (panel.body) {
     ui::Layout &col = panel.body->column(false);
-    col.use_property_split_set(false);  // bfa
     col.enabled_set(export_materials);
 
-    col.prop(ptr, "export_pbr_extensions", UI_ITEM_NONE, IFACE_("PBR Extensions"), ICON_NONE);
+    /* bfa - checkbox floats left, split off for the checkbox only. */
+    ui::Layout &checks = col.column(false);
+    checks.use_property_split_set(false);
+    checks.prop(ptr, "export_pbr_extensions", UI_ITEM_NONE, IFACE_("PBR Extensions"), ICON_NONE);
     col.prop(ptr, "path_mode", UI_ITEM_NONE, IFACE_("Path Mode"), ICON_NONE);
   }
 
@@ -480,7 +488,6 @@ static void ui_obj_import_settings(const bContext *C, ui::Layout &layout, Pointe
 
   if (ui::Layout *panel = layout.panel(C, "OBJ_import_general", false, IFACE_("General"))) {
     ui::Layout &col = panel->column(false);
-    col.use_property_split_set(false);  // bfa
     col.prop(ptr, "global_scale", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     col.prop(ptr, "clamp_size", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     col.prop(ptr, "forward_axis", UI_ITEM_NONE, IFACE_("Forward Axis"), ICON_NONE);
@@ -489,12 +496,14 @@ static void ui_obj_import_settings(const bContext *C, ui::Layout &layout, Pointe
 
   if (ui::Layout *panel = layout.panel(C, "OBJ_import_options", false, IFACE_("Options"))) {
     ui::Layout &col = panel->column(false);
-    col.use_property_split_set(false);  // bfa
-    col.prop(ptr, "use_split_objects", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-    col.prop(ptr, "use_split_groups", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-    col.prop(ptr, "import_vertex_groups", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-    col.prop(ptr, "validate_meshes", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-    col.prop(ptr, "close_spline_loops", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    /* bfa - checkboxes float left, split off for the checkboxes only. */
+    ui::Layout &checks = col.column(false);
+    checks.use_property_split_set(false);
+    checks.prop(ptr, "use_split_objects", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    checks.prop(ptr, "use_split_groups", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    checks.prop(ptr, "import_vertex_groups", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    checks.prop(ptr, "validate_meshes", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    checks.prop(ptr, "close_spline_loops", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     col.prop(ptr, "collection_separator", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   }
 

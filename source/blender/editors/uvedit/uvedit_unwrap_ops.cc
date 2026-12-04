@@ -1933,90 +1933,66 @@ static const EnumPropertyItem pinned_islands_method_items[] = {
 static void uv_pack_islands_ui(bContext * /*C*/, wmOperator *op)
 {
   ui::Layout *layout = op->layout;
-  ui::Layout *col, *row; /*bfa, added *col and *row*/
+  ui::Layout *row, *col; /* bfa - rows/columns for the left aligned checkboxes */
 
-  layout->use_property_decorate_set(true);
+  layout->use_property_split_set(true);
   layout->use_property_decorate_set(false);
   layout->prop(op->ptr, "shape_method", UI_ITEM_NONE, std::nullopt, ICON_NONE);
 
-  col = &layout->column(false);       /*bfa -  added col*/
-  col->use_property_split_set(false); /* bfa - use_property_split = False */
-  col->prop(op->ptr, "scale", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-  {
-    // ------------------ bfa new left aligned prop with triangle button
+  /* bfa - Bool props float left (checkbox before label), so they are drawn with the property
+   * split off. Enum and number props keep the normal split (label left, field right). A
+   * sub-option of a bool sits in an indented row below it, shown only while the bool is on, with
+   * a disclosure triangle next to the checkbox. Replaces the old stacked separators that left big
+   * gaps and the second Margin Method row. One separator stays between the groups, as in
+   * Blender. */
+  layout->use_property_split_set(false);
+  row = &layout->row(true);
+  row->alignment_set(ui::LayoutAlign::Left);
+  row->prop(op->ptr, "scale", UI_ITEM_NONE, std::nullopt, ICON_NONE);
 
-    /* NOTE: split amount here needs to be synced with normal labels */
-    ui::Layout *split = &layout->split(0.385f, true);
-
-    /* FIRST PART ................................................ */
-    row = &split->row(false);
-    row->use_property_decorate_set(false);
-    row->use_property_split_set(false); /* bfa - use_property_split = False */
-    row->prop(op->ptr, "rotate", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-
-    /* SECOND PART ................................................ */
-    row = &split->row(true);
-    if (RNA_boolean_get(op->ptr, "rotate")) {
-      row->label(TIP_(""), ICON_DISCLOSURE_TRI_DOWN);
-    }
-    else {
-      row->label(TIP_(""), ICON_DISCLOSURE_TRI_RIGHT);
-    }
-
-    // ------------------------------- end bfa
-
-    ui::Layout *sub = &layout->row(true);
-    if (RNA_boolean_get(op->ptr, "rotate")) {
-      layout->separator(); /*bfa - separator*/
-      layout->separator(); /*bfa - separator*/
-      layout->separator(); /*bfa - separator*/
-      sub->prop(op->ptr, "rotate_method", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-      layout->separator();
-    }
+  row = &layout->row(true);
+  row->alignment_set(ui::LayoutAlign::Left);
+  row->prop(op->ptr, "rotate", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+  if (RNA_boolean_get(op->ptr, "rotate")) {
+    row->label("", ICON_DISCLOSURE_TRI_DOWN);
+    row = &layout->row(true);
+    row->separator(); /* bfa - indent */
+    col = &row->column(false);
+    col->use_property_split_set(true); /* bfa - label left, dropdown right */
+    col->prop(op->ptr, "rotate_method", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   }
+  else {
+    row->label("", ICON_DISCLOSURE_TRI_RIGHT);
+  }
+  layout->separator();
+
+  layout->use_property_split_set(true); /* bfa - label left, field right */
   layout->prop(op->ptr, "margin_method", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   layout->prop(op->ptr, "margin", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-  blender::ui::Layout *sub = &layout->row(true);
-  layout->separator(); /*bfa - separator*/
-  layout->separator(); /*bfa - separator*/
-  layout->separator(); /*bfa - separator*/
-  sub->prop(op->ptr, "margin_method", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+  layout->separator();
 
-  {
-    // ------------------ bfa new left aligned prop with triangle button
-
-    /* NOTE: split amount here needs to be synced with normal labels */
-    ui::Layout *split = &layout->split(0.385f, true);
-
-    /* FIRST PART ................................................ */
-    row = &split->row(false);
-    row->use_property_decorate_set(false);
-    row->use_property_split_set(false); /* bfa - use_property_split = False */
-    row->prop(op->ptr, "pin", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-
-    /* SECOND PART ................................................ */
-    row = &split->row(false);
-    if (RNA_boolean_get(op->ptr, "pin")) {
-      row->label(TIP_(""), ICON_DISCLOSURE_TRI_DOWN);
-    }
-    else {
-      row->label(TIP_(""), ICON_DISCLOSURE_TRI_RIGHT);
-    }
-
-    // ------------------------------- end bfa
-
-    ui::Layout *sub = &layout->row(true);
-    if (RNA_boolean_get(op->ptr, "pin")) {
-      layout->separator(); /*bfa - separator*/
-      layout->separator(); /*bfa - separator*/
-      layout->separator(); /*bfa - separator*/
-      sub->prop(op->ptr, "pin_method", UI_ITEM_NONE, IFACE_("Lock Method"), ICON_NONE);
-      layout->separator();
-    }
+  layout->use_property_split_set(false); /* bfa - checkbox left */
+  row = &layout->row(true);
+  row->alignment_set(ui::LayoutAlign::Left);
+  row->prop(op->ptr, "pin", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+  if (RNA_boolean_get(op->ptr, "pin")) {
+    row->label("", ICON_DISCLOSURE_TRI_DOWN);
+    row = &layout->row(true);
+    row->separator(); /* bfa - indent */
+    col = &row->column(false);
+    col->use_property_split_set(true); /* bfa - label left, dropdown right */
+    col->prop(op->ptr, "pin_method", UI_ITEM_NONE, IFACE_("Lock Method"), ICON_NONE);
   }
-  layout->use_property_split_set(false); /* bfa - use_property_split = False */
-  layout->prop(op->ptr, "merge_overlap", UI_ITEM_NONE, std::nullopt, ICON_NONE);
-  layout->use_property_decorate_set(true); /* bfa - use_property_split = true */
+  else {
+    row->label("", ICON_DISCLOSURE_TRI_RIGHT);
+  }
+  layout->separator();
+
+  row = &layout->row(true);
+  row->alignment_set(ui::LayoutAlign::Left);
+  row->prop(op->ptr, "merge_overlap", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+
+  layout->use_property_split_set(true); /* bfa - label left, dropdown right */
   layout->prop(op->ptr, "udim_source", UI_ITEM_NONE, std::nullopt, ICON_NONE);
   layout->separator();
 }

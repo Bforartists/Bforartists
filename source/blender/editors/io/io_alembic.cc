@@ -225,8 +225,11 @@ static void ui_alembic_export_settings(const bContext *C, ui::Layout &layout, Po
     sub->prop(ptr, "subdiv_schema", UI_ITEM_NONE, IFACE_("Use Schema"), ICON_NONE);
 
     col = &panel->column(false);
-    col->use_property_split_set(false);  // bfa
-    col->prop(ptr, "triangulate", UI_ITEM_NONE, std::nullopt, ICON_NONE);
+    /* bfa - checkbox floats left, split off for the checkbox only so the dropdowns keep their
+     * label in front of the field. */
+    ui::Layout &triangulate_check = col->column(false);
+    triangulate_check.use_property_split_set(false);
+    triangulate_check.prop(ptr, "triangulate", UI_ITEM_NONE, std::nullopt, ICON_NONE);
     sub = &col->column(false);
     sub->active_set(RNA_boolean_get(ptr, "triangulate"));
     sub->prop(ptr, "quad_method", UI_ITEM_NONE, IFACE_("Method Quads"), ICON_NONE);

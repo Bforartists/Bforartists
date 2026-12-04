@@ -114,9 +114,9 @@ piece, fit themselves, and can then be edited part by part.
 
 | Character | Parts used | How long it should take | Tier |
 |---|---|---|---|
-| 🧍 **Cartoon hero** | Biped full rig, dropped as one piece. Three-finger hands. Face preset, low detail | A few minutes | 1, face in 5 |
+| 🧍 **Cartoon hero** | Biped full rig, dropped as one piece. Three-finger hands. Face preset, low detail | A few minutes | 2, face in 5 |
 | 👽 **Six-legged alien** | Spine. Leg part dropped three times and mirrored. Two tentacles drawn as strokes. Tail | Ten minutes | 5 |
-| 🏗️ **Excavator** | Objects to Bones for the body. Three hinges and three pistons on the arm. Each is one 0 to 1 slider | Ten minutes | 1 and 5 |
+| 🏗️ **Excavator** | Objects to Bones for the body. Three hinges and three pistons on the arm. Each is one 0 to 1 slider | Ten minutes | 2 and 5 |
 | 🦅 **Bird** | Bird full rig. Wing parts fitted by dragging the wrist and tip markers | A few minutes | 5 |
 
 Nothing in the alien or the excavator needed a new kind of rig. They are new combinations of the
