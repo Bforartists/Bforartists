@@ -183557,13 +183557,17 @@ msgid "Orbit View"
 msgstr "环绕视图"
 
 # BFA - machine translated, please review
-msgid "This cannot start a drag, nothing was changed"
-msgstr "这无法开始拖动,未更改任何内容"
+msgid "The wheel and 3D mouse buttons cannot be used for Orbit, Pan and Zoom, nothing was changed"
+msgstr "滚轮和 3D 鼠标按键不能用于环绕、平移和缩放,未更改任何内容"
 
 # BFA - machine translated, please review
-msgid "This cannot start a drag. Press a key or a mouse button, not the wheel or a 3D mouse"
-msgstr "这无法开始拖动。请按键盘按键或鼠标按键,而不是滚轮或 3D 鼠标"
+msgid "Orbit, Pan and Zoom need a key or mouse button that can be held down. The wheel and 3D mouse buttons cannot be used"
+msgstr "环绕、平移和缩放需要可以按住的按键或鼠标按键。不能使用滚轮和 3D 鼠标按键"
 
 # BFA - machine translated, please review
 msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
 msgstr "点击该字段,然后按下新的按键或鼠标按键及其修饰键(例如 Alt 鼠标中键)"
+
+# BFA - machine translated, please review
+msgid "Zoom View"
+msgstr "缩放视图"

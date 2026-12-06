@@ -674,7 +674,9 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
             return {'CANCELLED'}
         if rna_keymap_ui.keymap_set_key_rejects(capture):
             # BFA - the drag navigation cannot be on the wheel or a 3D mouse button, the dialog says so (#7154).
-            self.report({'ERROR'}, "This cannot start a drag, nothing was changed")
+            self.report(
+                {'ERROR'}, "The wheel and 3D mouse buttons cannot be used for Orbit, Pan and Zoom, nothing was changed",
+            )
             return {'CANCELLED'}
 
         captured = rna_keymap_ui.keymap_capture_event(capture)
@@ -695,13 +697,18 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
         # gone, so these are left as they are. The shortcuts that would end up on the same key as another one of the
         # list in the same editor are left as they are too, unless asked. The same function as the preview of the
         # dialog, so they agree.
-        copies, blocked, kept = rna_keymap_ui.keymap_event_plan(chosen, self.give_blocked)
-        chosen = [item for number, item in enumerate(chosen) if number not in kept]
+        # BFA - a navigation action (orbit, pan, zoom) takes a key that a sibling shortcut of its key map has by
+        # swapping with it, see `keymap_event_resolve` (#7154).
+        plan = rna_keymap_ui.keymap_event_resolve(chosen, self.give_blocked)
+        copies, kept = plan.copies, plan.kept
         # The same rules as the preview of the dialog, found before the keys change.
-        shared = len(rna_keymap_ui.keymap_event_shared(chosen))
-        others = len({(km.name, kmi.id) for _n, km, kmi, _c, _w in rna_keymap_ui.keymap_event_clashes(chosen)})
+        shared = len(rna_keymap_ui.keymap_event_shared(plan.clash_targets))
+        others = len({
+            (km.name, kmi.id) for _n, km, kmi, _c, _w in
+            rna_keymap_ui.keymap_event_clashes(plan.clash_targets, plan.ignore)
+        })
         # All the edits are made here, so the undo of the Keymap editor takes them back in one step.
-        changed = sum(1 for _km, kmi, event in chosen if rna_keymap_ui.keymap_event_apply(kmi, event))
+        changed = rna_keymap_ui.keymap_event_apply_all(chosen, plan)
 
         context.preferences.is_dirty = True
         # BFA - one list of what is worth knowing, for a run that changed something and for one that did not, so the

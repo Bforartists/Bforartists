@@ -183457,13 +183457,17 @@ msgid "Orbit View"
 msgstr "Orbituj widok"
 
 # BFA - machine translated, please review
-msgid "This cannot start a drag, nothing was changed"
-msgstr "To nie może rozpocząć przeciągania, nic nie zostało zmienione"
+msgid "The wheel and 3D mouse buttons cannot be used for Orbit, Pan and Zoom, nothing was changed"
+msgstr "Kółka i przycisków myszy 3D nie można używać do Orbity, Panoramowania i Powiększania, nic nie zostało zmienione"
 
 # BFA - machine translated, please review
-msgid "This cannot start a drag. Press a key or a mouse button, not the wheel or a 3D mouse"
-msgstr "To nie może rozpocząć przeciągania. Naciśnij klawisz lub przycisk myszy, nie kółko ani mysz 3D"
+msgid "Orbit, Pan and Zoom need a key or mouse button that can be held down. The wheel and 3D mouse buttons cannot be used"
+msgstr "Orbita, Panoramowanie i Powiększanie wymagają klawisza lub przycisku myszy, który można przytrzymać. Kółka i przycisków myszy 3D nie można używać"
 
 # BFA - machine translated, please review
 msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
 msgstr "Kliknij pole, a następnie naciśnij nowy klawisz lub przycisk myszy z klawiszami modyfikującymi (na przykład Alt Środkowy przycisk myszy)"
+
+# BFA - machine translated, please review
+msgid "Zoom View"
+msgstr "Powiększ widok"

@@ -136973,13 +136973,17 @@ msgid "Orbit View"
 msgstr "Görünümü yörüngele"
 
 # BFA - machine translated, please review
-msgid "This cannot start a drag, nothing was changed"
-msgstr "Bu bir sürüklemeyi başlatamaz, hiçbir şey değiştirilmedi"
+msgid "The wheel and 3D mouse buttons cannot be used for Orbit, Pan and Zoom, nothing was changed"
+msgstr "Tekerlek ve 3B fare düğmeleri Yörünge, Pan ve Yakınlaştırma için kullanılamaz, hiçbir şey değiştirilmedi"
 
 # BFA - machine translated, please review
-msgid "This cannot start a drag. Press a key or a mouse button, not the wheel or a 3D mouse"
-msgstr "Bu bir sürüklemeyi başlatamaz. Tekerlek veya 3D fare yerine bir tuşa veya fare düğmesine basın"
+msgid "Orbit, Pan and Zoom need a key or mouse button that can be held down. The wheel and 3D mouse buttons cannot be used"
+msgstr "Yörünge, Pan ve Yakınlaştırma için basılı tutulabilen bir tuş veya fare düğmesi gerekir. Tekerlek ve 3B fare düğmeleri kullanılamaz"
 
 # BFA - machine translated, please review
 msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
 msgstr "Alana tıklayın, ardından yeni tuşa veya fare düğmesine değiştirici tuşlarıyla birlikte basın (örneğin Alt Orta fare düğmesi)"
+
+# BFA - machine translated, please review
+msgid "Zoom View"
+msgstr "Yakınlaştırma Görünümü"

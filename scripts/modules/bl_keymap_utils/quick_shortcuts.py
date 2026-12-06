@@ -31,6 +31,7 @@ __all__ = (
     "event_of",
     "mouse_only_rejected",
     "resolve",
+    "siblings",
     "count_mismatches",
     "stale_entries",
     "summarize",
@@ -50,12 +51,14 @@ __all__ = (
 # `count` of an action: the number of shortcuts it has in the Bforartists key map, see `stale_entries`.
 # `types`: the event types (keys) the shortcut may have, None for any, and `plain`: it has no modifier key
 # (Shift, Ctrl, Alt, OS key). For the operators that have a second shortcut that is not the action: the Numpad
-# period next to the period, Ctrl Delete next to Delete. `fewest`: of the shortcuts of the operator in one key map
-# only the one with the fewest modifier keys is the action, the others are alternatives (the navigation of the
-# Bforartists key map pans on the middle mouse and on Shift middle mouse, the Blender one on Shift only in the 3D
-# viewport: so the action is the plain one where there is one and the only one elsewhere).
+# period next to the period, Ctrl Delete next to Delete.
+# A mouse entry has "siblings": its shortcuts (the same operator and settings) in one key map, the Bforartists key
+# map pans on the middle mouse and on Shift middle mouse. One sibling per key map is the action (`_choose`: of the
+# active ones the one with the fewest modifier keys, the first of them on a tie), the others are alternatives that
+# are not shown. To give the action a key that a sibling has already, the panel makes that sibling the active one
+# and turns the other off (`siblings`), so no two shortcuts of a key map end up on the same key.
 Entry = collections.namedtuple(
-    "Entry", ("idname", "keymaps", "skip", "value", "settings", "types", "plain", "mouse", "fewest"),
+    "Entry", ("idname", "keymaps", "skip", "value", "settings", "types", "plain", "mouse"),
 )
 Action = collections.namedtuple("Action", ("id", "label", "icon", "entries", "count"), defaults=(None,))
 Summary = collections.namedtuple("Summary", ("text", "mixed", "count", "disabled"))
@@ -69,10 +72,10 @@ MOUSE_BUTTONS = (
 
 
 def _entry(
-    idname, keymaps=None, skip=(), value='PRESS', types=None, plain=False, mouse=False, fewest=False, **settings,
+    idname, keymaps=None, skip=(), value='PRESS', types=None, plain=False, mouse=False, **settings,
 ):
     """An entry of an action: the operator `idname` (always the whole name, there are no wildcards)."""
-    return Entry(idname, keymaps, tuple(skip), value, tuple(sorted(settings.items())), types, plain, mouse, fewest)
+    return Entry(idname, keymaps, tuple(skip), value, tuple(sorted(settings.items())), types, plain, mouse)
 
 
 def _entries(idnames, **kwargs):
@@ -275,12 +278,12 @@ GROUPS = (
         Action("orbit", "Orbit View", 'ORBIT_RIGHT', (
             _entry("view3d.rotate", mouse=True, types=MOUSE_BUTTONS),
         ), count=1),
-        # The Shift middle mouse of the Bforartists key map (the same in every editor) is a second pan, so only
-        # the shortcut with the fewest modifier keys is the action.
+        # The Shift middle mouse of the Bforartists key map (the same in every editor) is a second pan: the
+        # shortcut with the fewest modifier keys is the action, see the siblings above.
         Action("pan", "Pan View", 'VIEW_PAN', (
             *_entries((
                 "view3d.move", "view2d.pan", "image.view_pan", "clip.view_pan",
-            ), mouse=True, types=MOUSE_BUTTONS, fewest=True),
+            ), mouse=True, types=MOUSE_BUTTONS),
         ), count=5),
         Action("zoom", "Zoom View", 'VIEW_ZOOM', (
             *_entries((
@@ -361,8 +364,8 @@ def _index(kc):
     return index
 
 
-def _entry_matches(entry, index):
-    """The (key map, item) of the index that belong to the entry, in key map order."""
+def _entry_candidates(entry, index):
+    """[(key map, item, modifiers), ...] of the index that fit the entry, in key map order."""
     found = []
     for km, kmi, kmi_type, value, modifiers, is_mouse in index.get(entry.idname, ()):
         # A keyboard entry takes keys only, a mouse entry the real mouse buttons only.
@@ -391,14 +394,61 @@ def _entry_matches(entry, index):
                 found.append((km, kmi, modifiers))
             continue
         found.append((km, kmi, modifiers))
-    if entry.fewest:
-        # One key map at a time: the shortcuts of the operator with more modifier keys than another are left out.
-        fewest = {}
-        for km, _kmi, modifiers in found:
-            key = (km.name, km.space_type, km.region_type)
-            fewest[key] = min(modifiers, fewest.get(key, modifiers))
-        found = [item for item in found if item[2] == fewest[(item[0].name, item[0].space_type, item[0].region_type)]]
-    return [(km, kmi) for km, kmi, _modifiers in found]
+    return found
+
+
+def _km_id(km):
+    return (km.name, km.space_type, km.region_type)
+
+
+def _rank(group):
+    """[(item, rank), ...]: the order of `_choose`, lower is better. The rank is (modifiers, place in the key map)."""
+    return [(item, (item[2], place)) for place, item in enumerate(group)]
+
+
+def _choose(group):
+    """
+    The sibling that is the action of a key map: of the active ones the one with the fewest modifier keys, the
+    first in the key map on a tie, so there is always exactly one. When none is active the first of all by the
+    same order (the row then shows as turned off).
+    """
+    ranked = _rank(group)
+    pool = [pair for pair in ranked if pair[0][1].active] or ranked
+    return min(pool, key=lambda pair: pair[1])[0]
+
+
+def _entry_groups(entry, index):
+    """{key map id: [(key map, item, modifiers), ...]} of the candidates of a mouse entry."""
+    groups = {}
+    for item in _entry_candidates(entry, index):
+        groups.setdefault(_km_id(item[0]), []).append(item)
+    return groups
+
+
+def _entry_matches(entry, index):
+    """The (key map, item) of the index that belong to the entry, in key map order."""
+    if not entry.mouse:
+        return [(km, kmi) for km, kmi, _modifiers in _entry_candidates(entry, index)]
+    return [(km, kmi) for km, kmi, _modifiers in (_choose(group) for group in _entry_groups(entry, index).values())]
+
+
+def siblings(kc, action):
+    """
+    {(key map id, item id of the action's shortcut): [(other item, rank), ...]} for the mouse entries of the
+    action, the other items of its key map and entry. Key map id is (name, space type, region type), the rank
+    orders the siblings as `_choose` does (lower first).
+    """
+    index = _index(kc)
+    result = {}
+    for entry in action.entries:
+        if not entry.mouse:
+            continue
+        for group in _entry_groups(entry, index).values():
+            km, chosen, _modifiers = _choose(group)
+            result[(_km_id(km), chosen.id)] = [
+                (item[1], rank) for item, rank in _rank(group) if item[1].id != chosen.id
+            ]
+    return result
 
 
 def resolve(kc, which=None):

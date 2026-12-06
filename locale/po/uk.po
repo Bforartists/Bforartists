@@ -103817,13 +103817,21 @@ msgid "Orbit View"
 msgstr "Орбіта виду"
 
 # BFA - machine translated, please review
-msgid "This cannot start a drag, nothing was changed"
-msgstr "Це не може почати перетягування, нічого не змінено"
+msgid "The wheel and 3D mouse buttons cannot be used for Orbit, Pan and Zoom, nothing was changed"
+msgstr "Колесо та кнопки 3D-миші не можна використовувати для обертання, панорамування та масштабування, нічого не змінено"
 
 # BFA - machine translated, please review
-msgid "This cannot start a drag. Press a key or a mouse button, not the wheel or a 3D mouse"
-msgstr "Це не може почати перетягування. Натисніть клавішу або кнопку миші, а не колесо чи 3D-мишу"
+msgid "Orbit, Pan and Zoom need a key or mouse button that can be held down. The wheel and 3D mouse buttons cannot be used"
+msgstr "Для обертання, панорамування та масштабування потрібна клавіша або кнопка миші, яку можна утримувати. Колесо та кнопки 3D-миші використовувати не можна"
 
 # BFA - machine translated, please review
 msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
 msgstr "Клацніть поле, потім натисніть нову клавішу або кнопку миші з клавішами-модифікаторами (наприклад, Alt Середня кнопка миші)"
+
+# BFA - machine translated, please review
+msgid "Pan View"
+msgstr "Панорама"
+
+# BFA - machine translated, please review
+msgid "Zoom View"
+msgstr "Зумування Огляду"

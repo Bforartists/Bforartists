@@ -167529,13 +167529,17 @@ msgid "Orbit View"
 msgstr "뷰 회전"
 
 # BFA - machine translated, please review
-msgid "This cannot start a drag, nothing was changed"
-msgstr "이것으로는 드래그를 시작할 수 없습니다. 아무것도 변경되지 않았습니다"
+msgid "The wheel and 3D mouse buttons cannot be used for Orbit, Pan and Zoom, nothing was changed"
+msgstr "휠과 3D 마우스 버튼은 오비트, 팬, 줌에 사용할 수 없습니다. 아무것도 변경되지 않았습니다"
 
 # BFA - machine translated, please review
-msgid "This cannot start a drag. Press a key or a mouse button, not the wheel or a 3D mouse"
-msgstr "이것으로는 드래그를 시작할 수 없습니다. 휠이나 3D 마우스가 아닌 키 또는 마우스 버튼을 누르세요"
+msgid "Orbit, Pan and Zoom need a key or mouse button that can be held down. The wheel and 3D mouse buttons cannot be used"
+msgstr "오비트, 팬, 줌에는 누르고 있을 수 있는 키나 마우스 버튼이 필요합니다. 휠과 3D 마우스 버튼은 사용할 수 없습니다"
 
 # BFA - machine translated, please review
 msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
 msgstr "필드를 클릭한 다음 새 키 또는 마우스 버튼을 보조 키와 함께 누르세요 (예: Alt 가운데 마우스 버튼)"
+
+# BFA - machine translated, please review
+msgid "Zoom View"
+msgstr "줌 뷰"

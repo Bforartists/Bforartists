@@ -82802,13 +82802,21 @@ msgid "Orbit View"
 msgstr "Orbitar vista"
 
 # BFA - machine translated, please review
-msgid "This cannot start a drag, nothing was changed"
-msgstr "Isto não pode iniciar um arrasto, nada foi alterado"
+msgid "The wheel and 3D mouse buttons cannot be used for Orbit, Pan and Zoom, nothing was changed"
+msgstr "A roda e os botões do mouse 3D não podem ser usados para Orbitar, Deslocar e Ampliar, nada foi alterado"
 
 # BFA - machine translated, please review
-msgid "This cannot start a drag. Press a key or a mouse button, not the wheel or a 3D mouse"
-msgstr "Isto não pode iniciar um arrasto. Pressione uma tecla ou um botão do mouse, não a roda nem um mouse 3D"
+msgid "Orbit, Pan and Zoom need a key or mouse button that can be held down. The wheel and 3D mouse buttons cannot be used"
+msgstr "Orbitar, Deslocar e Ampliar precisam de uma tecla ou botão do mouse que possa ser mantido pressionado. A roda e os botões do mouse 3D não podem ser usados"
 
 # BFA - machine translated, please review
 msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
 msgstr "Clique no campo e depois pressione a nova tecla ou botão do mouse com suas teclas modificadoras (por exemplo Alt Botão do meio do mouse)"
+
+# BFA - machine translated, please review
+msgid "Pan View"
+msgstr "Panorama de visão"
+
+# BFA - machine translated, please review
+msgid "Zoom View"
+msgstr "Ampliação de visualização"

@@ -182713,13 +182713,17 @@ msgid "Orbit View"
 msgstr "Orbiter la vue"
 
 # BFA - machine translated, please review
-msgid "This cannot start a drag, nothing was changed"
-msgstr "Cela ne peut pas lancer un glissement, rien n'a été modifié"
+msgid "The wheel and 3D mouse buttons cannot be used for Orbit, Pan and Zoom, nothing was changed"
+msgstr "La molette et les boutons de la souris 3D ne peuvent pas être utilisés pour Orbiter, Déplacer et Zoomer, rien n'a été modifié"
 
 # BFA - machine translated, please review
-msgid "This cannot start a drag. Press a key or a mouse button, not the wheel or a 3D mouse"
-msgstr "Cela ne peut pas lancer un glissement. Appuyez sur une touche ou un bouton de souris, pas sur la molette ni un bouton de souris 3D"
+msgid "Orbit, Pan and Zoom need a key or mouse button that can be held down. The wheel and 3D mouse buttons cannot be used"
+msgstr "Orbiter, Déplacer et Zoomer demandent une touche ou un bouton de souris qui peut rester enfoncé. La molette et les boutons de la souris 3D ne peuvent pas être utilisés"
 
 # BFA - machine translated, please review
 msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
 msgstr "Cliquez sur le champ, puis appuyez sur la nouvelle touche ou le nouveau bouton de souris avec ses touches de modification (par exemple Alt Bouton central de la souris)"
+
+# BFA - machine translated, please review
+msgid "Zoom View"
+msgstr "Zoomer la vue"
