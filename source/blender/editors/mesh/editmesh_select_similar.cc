@@ -74,10 +74,10 @@ static const EnumPropertyItem prop_similar_types[] = {
     {SIMEDGE_FACE_ANGLE, "EDGE_FACE_ANGLE", ICON_ANGLE, "Face Angles", ""},
     {SIMEDGE_CREASE, "EDGE_CREASE", ICON_CREASE, "Crease", ""},
     {SIMEDGE_BEVEL, "EDGE_BEVEL", ICON_BEVEL, "Bevel", ""},
-    {SIMEDGE_SEAM, "EDGE_SEAM", ICON_MARK_SEAM, "Seam", ""},
+    {SIMEDGE_SEAM, "EDGE_SEAM", ICON_EDGE_SEAM, "Seam", ""}, /* BFA - neutral icon, the Mark Seam icon now carries an "add" badge, #5913 */
     {SIMEDGE_SHARP, "EDGE_SHARP", ICON_SELECT_SHARPEDGES, "Sharpness", ""},
 #ifdef WITH_FREESTYLE
-    {SIMEDGE_FREESTYLE, "EDGE_FREESTYLE", ICON_MARK_FS_EDGE, "Freestyle Edge Marks", ""},
+    {SIMEDGE_FREESTYLE, "EDGE_FREESTYLE", ICON_EDGE_FREESTYLE, "Freestyle Edge Marks", ""}, /* BFA - neutral icon, the Mark icon now carries an "add" badge, #5913 */
 #endif
 
     {SIMFACE_MATERIAL, "FACE_MATERIAL", ICON_MATERIAL, "Material", ""},
@@ -88,7 +88,7 @@ static const EnumPropertyItem prop_similar_types[] = {
     {SIMFACE_COPLANAR, "FACE_COPLANAR", ICON_MAKE_PLANAR, "Coplanar", ""},
     {SIMFACE_SMOOTH, "FACE_SMOOTH", ICON_SHADING_SMOOTH, "Flat/Smooth", ""},
 #ifdef WITH_FREESTYLE
-    {SIMFACE_FREESTYLE, "FACE_FREESTYLE", ICON_MARKFSFACE, "Freestyle Face Marks", ""},
+    {SIMFACE_FREESTYLE, "FACE_FREESTYLE", ICON_FACE_FREESTYLE, "Freestyle Face Marks", ""}, /* BFA - neutral icon, the Mark icon now carries an "add" badge, #5913 */
 #endif
 
     {0, nullptr, 0, nullptr, nullptr},
