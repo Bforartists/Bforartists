@@ -74213,3 +74213,7 @@ msgstr "Tastenkürzel von \"{:s}\""
 # BFA - machine translated, please review
 msgid "No sections"
 msgstr "Keine Bereiche"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"

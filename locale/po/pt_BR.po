@@ -82940,3 +82940,7 @@ msgstr "Atalhos de \"{:s}\""
 # BFA - machine translated, please review
 msgid "No sections"
 msgstr "Nenhuma seção"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"

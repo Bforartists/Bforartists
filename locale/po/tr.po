@@ -137107,3 +137107,7 @@ msgstr "\"{:s}\" kısayolları"
 # BFA - machine translated, please review
 msgid "No sections"
 msgstr "Bölüm yok"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"

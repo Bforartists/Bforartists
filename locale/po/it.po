@@ -85164,3 +85164,7 @@ msgstr "Scorciatoie di \"{:s}\""
 # BFA - machine translated, please review
 msgid "No sections"
 msgstr "Nessuna sezione"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"

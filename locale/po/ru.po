@@ -183693,3 +183693,7 @@ msgstr "Сочетания \"{:s}\""
 # BFA - machine translated, please review
 msgid "No sections"
 msgstr "Нет разделов"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"

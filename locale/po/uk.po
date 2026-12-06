@@ -103959,3 +103959,7 @@ msgstr "Скорочення \"{:s}\""
 # BFA - machine translated, please review
 msgid "No sections"
 msgstr "Немає розділів"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"

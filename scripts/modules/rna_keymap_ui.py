@@ -1414,8 +1414,10 @@ def draw_filtered(
     if len(listed) >= 2 and status_row is not None and not conflicts_only:
         button_text = iface_("Set Key for All {:d} Shown...").format(len(listed))
         region = bpy.context.region
-        # About the width of the text with its icon and margins, in pixels.
-        need = (6.8 * len(button_text) + 50.0) * bpy.context.preferences.system.ui_scale
+        # About the width of the text with its icon and margins, in pixels. A wide East Asian letter counts double.
+        import unicodedata
+        letters = len(button_text) + sum(unicodedata.east_asian_width(c) in "WF" for c in button_text)
+        need = (6.8 * letters + 50.0) * bpy.context.preferences.system.ui_scale
         factor = 1.0 - need / max(region.width - 40.0, 1.0) if region is not None else 0.8
         split = status_row.split(factor=min(max(factor, 0.2), 0.95), align=False)
         crumb_parent = split.row()
@@ -2262,7 +2264,7 @@ def _draw_conflicts_status(display_keymaps, layout, filter_addons=False, section
         elif count:
             # The name of the list is the one of the entry before the one conflict, with the count.
             name = _filter_list_name(filter_addons, True, sections)
-            _draw_breadcrumb(row_crumb, one, "{:s}: {:d}".format(name, count))
+            _draw_breadcrumb(row_crumb, one, iface_("{:s}: {:d}").format(name, count))
         elif narrowed or conflicts:
             _draw_breadcrumb(row_crumb, one, "No conflicting shortcut matches the filters", 'INFO', True)
         else:

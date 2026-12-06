@@ -114302,3 +114302,7 @@ msgstr "\"{:s}\" 的快捷鍵"
 # BFA - machine translated, please review
 msgid "No sections"
 msgstr "無分區"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}:{:d}"

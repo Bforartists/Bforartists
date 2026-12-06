@@ -180815,3 +180815,7 @@ msgstr "Phím tắt của \"{:s}\""
 # BFA - machine translated, please review
 msgid "No sections"
 msgstr "Không có mục"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"

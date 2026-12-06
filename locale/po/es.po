@@ -183591,3 +183591,7 @@ msgstr "Atajos de \"{:s}\""
 # BFA - machine translated, please review
 msgid "No sections"
 msgstr "Ninguna sección"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"

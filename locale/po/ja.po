@@ -185168,3 +185168,7 @@ msgstr "\"{:s}\" のショートカット"
 # BFA - machine translated, please review
 msgid "No sections"
 msgstr "セクションなし"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"

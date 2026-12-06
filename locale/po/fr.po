@@ -182847,3 +182847,7 @@ msgstr "Raccourcis de \"{:s}\""
 # BFA - machine translated, please review
 msgid "No sections"
 msgstr "Aucune section"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s} : {:d}"

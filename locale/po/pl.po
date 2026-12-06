@@ -183591,3 +183591,7 @@ msgstr "Skróty \"{:s}\""
 # BFA - machine translated, please review
 msgid "No sections"
 msgstr "Brak sekcji"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"

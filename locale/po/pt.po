@@ -154085,3 +154085,7 @@ msgstr "Atalhos de \"{:s}\""
 # BFA - machine translated, please review
 msgid "No sections"
 msgstr "Nenhuma secção"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"
