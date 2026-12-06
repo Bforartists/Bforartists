@@ -2232,7 +2232,7 @@ def _draw_breadcrumb(row, one_conflict, last_text, last_icon='NONE', translate=F
         op = crumb.operator(idname, text=text, emboss=False, translate=False)
         for name, value in props.items():
             setattr(op, name, value)
-        crumb.label(text="", icon='RIGHTARROW_THIN')
+        crumb.label(text="›")
     crumb.label(text=last_text, icon=last_icon, translate=translate)
 # BFA - end of the breadcrumb.
 
@@ -3458,10 +3458,6 @@ def draw_keymaps(context, layout):
     # BFA - the preferences of the key config and the Quick Shortcuts (#7154) stand below the search row, not
     # above it as the preferences do in Blender: a search or a filter hides both, and the search row would jump
     # up under the mouse (#7155).
-    col = layout.column()
-    col_quick = layout.column()
-
-    layout.separator()
     display_keymaps = keyconfig_merge(kc_user, kc_user)
     filter_type = spref.filter_type
     filter_text = spref.filter_text.strip()
@@ -3512,6 +3508,12 @@ def draw_keymaps(context, layout):
         _kmi_conflict_cache = None
         _kmi_addon_index_cache.clear()
         _kmi_default_events_cache["signature"] = None
+    # BFA - the columns of the two boxes stand under the search row, and the gap after them, only where the boxes
+    # can be drawn: the breadcrumb of a filtered list comes right under the search row (#7243).
+    if not (filter_conflicts or filter_addons or sections is not None):
+        col = layout.column()
+        col_quick = layout.column()
+        layout.separator()
     _in_keymap_editor = True
     try:
         if filter_text or filter_addons or filter_conflicts or _kmi_shown is not None:
