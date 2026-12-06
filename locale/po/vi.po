@@ -180675,39 +180675,3 @@ msgstr "1 đã có phím này"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Không có gì được thay đổi"
-
-# BFA - machine translated, please review
-msgid "Orbit View"
-msgstr "Xoay quanh chế độ xem"
-
-# BFA - machine translated, please review
-msgid "The wheel and 3D mouse buttons cannot be used for Orbit, Pan and Zoom, nothing was changed"
-msgstr "Không thể dùng con lăn và các nút của chuột 3D cho Xoay quanh, Lia và Thu phóng, chưa có gì được thay đổi"
-
-# BFA - machine translated, please review
-msgid "Orbit, Pan and Zoom need a key or mouse button that can be held down. The wheel and 3D mouse buttons cannot be used"
-msgstr "Xoay quanh, Lia và Thu phóng cần một phím hoặc nút chuột có thể giữ được. Không thể dùng con lăn và các nút của chuột 3D"
-
-# BFA - machine translated, please review
-msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
-msgstr "Nhấp vào ô, sau đó nhấn phím hoặc nút chuột mới cùng các phím bổ trợ (ví dụ Alt Nút giữa chuột)"
-
-# BFA - machine translated, please review
-msgid "Zoom View"
-msgstr "Thu Phóng Khung Nhìn"
-
-# BFA - machine translated, please review
-msgid "{:d} other shortcuts of these editors will be turned on or off"
-msgstr "{:d} phím tắt khác của các trình biên tập này sẽ được bật hoặc tắt"
-
-# BFA - machine translated, please review
-msgid "1 other shortcut of these editors will be turned on or off"
-msgstr "1 phím tắt khác của các trình biên tập này sẽ được bật hoặc tắt"
-
-# BFA - machine translated, please review
-msgid "{:d} other shortcuts of these editors were turned on or off"
-msgstr "{:d} phím tắt khác của các trình biên tập này đã được bật hoặc tắt"
-
-# BFA - machine translated, please review
-msgid "1 other shortcut of these editors was turned on or off"
-msgstr "1 phím tắt khác của các trình biên tập này đã được bật hoặc tắt"
