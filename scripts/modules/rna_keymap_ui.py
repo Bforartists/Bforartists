@@ -2665,7 +2665,7 @@ def _draw_set_key_clash_block(layout, others, text):
     grid = layout.grid_flow(row_major=True, columns=2, even_columns=True, even_rows=False, align=True)
     for km_other, kmi_other, certain in list(others.values())[:_SET_KEY_CLASHES_SHOWN]:
         split = grid.split(factor=0.5)
-        split.label(text=km_other.name, icon='ERROR' if certain else 'INFO', text_ctxt=i18n_contexts.id_windowmanager)
+        split.label(text=km_other.name, icon='WARNING' if certain else 'INFO', text_ctxt=i18n_contexts.id_windowmanager)
         split.label(text=keymap_item_title(km_other, kmi_other), translate=False)
     if len(others) > _SET_KEY_CLASHES_SHOWN:
         layout.label(text=iface_("and {:d} more").format(len(others) - _SET_KEY_CLASHES_SHOWN), translate=False)
