@@ -103344,10 +103344,6 @@ msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position wit
 msgstr "Вставляти копію штрихів, скопійованих у режимі редагування, у позицію курсора миші при кожному клацанні"
 
 # BFA - machine translated, please review
-msgid "Shortcuts from Add-ons"
-msgstr "Скорочення додатків"
-
-# BFA - machine translated, please review
 msgid "Show only the shortcuts that add-ons have added"
 msgstr "Показувати лише скорочення, додані додатками"
 
@@ -103503,10 +103499,6 @@ msgstr "«{:s}» вимкнено"
 # BFA - machine translated, please review
 msgid "Disabled {:d} shortcuts"
 msgstr "Вимкнено скорочень: {:d}"
-
-# BFA - machine translated, please review
-msgid "Shortcut Conflicts"
-msgstr "Конфлікти скорочень"
 
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"

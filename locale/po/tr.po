@@ -136500,10 +136500,6 @@ msgid "{:s} Off"
 msgstr "{:s} kapalı"
 
 # BFA - machine translated, please review
-msgid "Shortcuts from Add-ons"
-msgstr "Eklenti kısayolları"
-
-# BFA - machine translated, please review
 msgid "Show only the shortcuts that add-ons have added"
 msgstr "Yalnızca eklentilerin eklediği kısayolları göster"
 
@@ -136659,10 +136655,6 @@ msgstr "\"{:s}\" devre dışı bırakıldı"
 # BFA - machine translated, please review
 msgid "Disabled {:d} shortcuts"
 msgstr "{:d} kısayol devre dışı bırakıldı"
-
-# BFA - machine translated, please review
-msgid "Shortcut Conflicts"
-msgstr "Kısayol Çakışmaları"
 
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
