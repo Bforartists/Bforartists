@@ -180698,3 +180698,7 @@ msgstr "{:d} phím tắt của chuột hoặc đã tắt không được đánh 
 # BFA - machine translated, please review
 msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 phím tắt của chuột hoặc đã tắt không được đánh dấu"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "Tắt hoặc bật lại các bộ lọc của danh sách phím tắt"

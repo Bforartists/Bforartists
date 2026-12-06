@@ -103834,3 +103834,7 @@ msgstr "{:d} скорочень миші або вимкнених не позн
 # BFA - machine translated, please review
 msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 скорочення миші або вимкнене не позначене"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "Вимкнути або знову ввімкнути фільтри списку сполучень клавіш"

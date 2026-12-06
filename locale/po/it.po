@@ -85043,3 +85043,7 @@ msgstr "{:d} scorciatoie del mouse o disattivate non sono selezionate"
 # BFA - machine translated, please review
 msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 scorciatoia del mouse o disattivata non è selezionata"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "Disattiva o riattiva i filtri dell'elenco delle scorciatoie"

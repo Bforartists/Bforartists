@@ -153968,3 +153968,7 @@ msgstr "{:d} atalhos do rato ou desativados não estão marcados"
 # BFA - machine translated, please review
 msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 atalho do rato ou desativado não está marcado"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "Desativar ou voltar a ativar os filtros da lista de atalhos"

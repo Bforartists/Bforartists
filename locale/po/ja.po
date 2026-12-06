@@ -185051,3 +185051,7 @@ msgstr "マウス操作またはオフのショートカット {:d} 件は、チ
 # BFA - machine translated, please review
 msgid "1 mouse or turned off shortcut is unticked"
 msgstr "マウス操作またはオフのショートカット 1 件は、チェックされていません"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "ショートカット一覧のフィルターをオフにする、または再びオンにします"

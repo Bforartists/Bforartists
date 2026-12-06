@@ -852,6 +852,21 @@ class PREFERENCES_OT_keyitems_show(Operator):
         return {'FINISHED'}
 
 
+# BFA - the switch in front of the Filters dropdown of the Keymap editor (#7155).
+class PREFERENCES_OT_keymap_filters_toggle(Operator):
+    """Turn the filters of the list of shortcuts off or on again"""
+    bl_idname = "preferences.keymap_filters_toggle"
+    bl_label = "Filters"
+    bl_options = {'INTERNAL'}
+
+    def execute(self, context):
+        import rna_keymap_ui
+        if not rna_keymap_ui.keymap_filters_toggle(context.window_manager):
+            # No filter was on before: show the filters to pick one.
+            bpy.ops.wm.call_panel('INVOKE_DEFAULT', name="USERPREF_PT_keymap_filters", keep_open=True)
+        return {'FINISHED'}
+
+
 # BFA - Undo and Redo for the keymap changes made in Preferences > Keymap (#7153), see `bl_keymap_utils.keymap_undo`.
 # They only poll on the Keymap section, so Ctrl+Z over it never falls through to the undo of the scene: with nothing
 # to step they report it and cancel, which also stops the event.
@@ -1849,6 +1864,7 @@ classes = (
     PREFERENCES_OT_keyitems_set_key_shown,  # BFA - Set Key for All Shown (#7155)
     PREFERENCES_OT_keyitems_show,  # BFA - Quick Shortcuts (#7154)
     PREFERENCES_OT_quick_shortcut_change,  # BFA - Quick Shortcuts (#7154)
+    PREFERENCES_OT_keymap_filters_toggle,  # BFA - switch of the Keymap filters (#7155)
     PREFERENCES_OT_keymap_undo,  # BFA - Undo and Redo for keymap changes (#7153)
     PREFERENCES_OT_keymap_redo,  # BFA - Undo and Redo for keymap changes (#7153)
     PREFERENCES_OT_keymap_restore,

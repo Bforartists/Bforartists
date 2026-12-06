@@ -183474,3 +183474,7 @@ msgstr "Skróty myszy lub wyłączone i niezaznaczone: {:d}"
 # BFA - machine translated, please review
 msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 skrót myszy lub wyłączony nie jest zaznaczony"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "Wyłącz lub ponownie włącz filtry listy skrótów"

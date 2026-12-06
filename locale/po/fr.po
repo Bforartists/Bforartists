@@ -182730,3 +182730,7 @@ msgstr "{:d} raccourcis de la souris ou désactivés ne sont pas cochés"
 # BFA - machine translated, please review
 msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 raccourci de la souris ou désactivé n'est pas coché"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "Désactiver ou réactiver les filtres de la liste des raccourcis"

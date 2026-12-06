@@ -2041,6 +2041,31 @@ _CAPTURE_KEYCONFIG = "BFA Key Capture"
 _CAPTURE_KEYMAP = "Key Capture"
 
 
+# BFA - the filters the switch in front of the Filters dropdown turned off, to turn them on again (#7155).
+_keymap_filters_last = ()
+_KEYMAP_FILTERS = ("keymap_filter_addons", "keymap_filter_conflicts")
+
+
+def keymap_filters_toggle(wm):
+    """
+    Turn the filters of the Keymap editor off, or the ones that were turned off this way on again.
+    Returns False when there is nothing to turn on, the caller then opens the dropdown.
+    """
+    global _keymap_filters_last
+    active = tuple(name for name in _KEYMAP_FILTERS if getattr(wm, name))
+    if active:
+        _keymap_filters_last = active
+        for name in active:
+            setattr(wm, name, False)
+        keymap_conflict_focus_set(None, None)
+        return True
+    if not _keymap_filters_last:
+        return False
+    for name in _keymap_filters_last:
+        setattr(wm, name, True)
+    return True
+
+
 def keymap_shown_set(title, items):
     """List exactly these shortcuts ((key map, item) pairs) in the Keymap editor, None to list all again."""
     global _kmi_shown, _kmi_shown_config
@@ -3131,10 +3156,18 @@ def draw_keymaps(context, layout):
     elif spref.filter_type == 'KEY':
         search_placeholder = iface_("Search by Key-Binding")
     searchrow.prop(spref, "filter_text", text="", icon='VIEWZOOM', placeholder=search_placeholder)
-    # BFA - dropdown with the filters (#7151), to add a filter add its property to `USERPREF_PT_keymap_filters`.
-    # Only the icon, always: a button that grew with the names of the filters was drawn wrong while its
-    # dropdown was open (#7154).
-    rowsubsub.popover(panel="USERPREF_PT_keymap_filters", text="", icon='FILTER')
+    # BFA - dropdown with the filters (#7151), to add a filter add its property to `USERPREF_PT_keymap_filters`
+    # and to `keymap_filters_toggle`. In front of it a switch that is lit while a filter is on, like the filter
+    # of the File Browser (#7155). Both keep their size: a button that grew with the names of the filters was
+    # drawn wrong while its dropdown was open (#7154).
+    filters_on = filter_addons or filter_conflicts
+    rowsubsub.operator(
+        "preferences.keymap_filters_toggle",
+        text="",
+        icon='FILTER' if filters_on else 'FILTER_OFF',
+        depress=filters_on,
+    )
+    rowsubsub.popover(panel="USERPREF_PT_keymap_filters", text="", icon='DOWNARROW_HLT')
 
     if not (filter_text or filter_addons or filter_conflicts):  # BFA - also hidden by the shortcut filters.
         # BFA - the common actions with one key each (#7154). A failure here must not take the editor down.

@@ -183574,3 +183574,7 @@ msgstr "{:d} 个鼠标或已关闭的快捷键未勾选"
 # BFA - machine translated, please review
 msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 个鼠标或已关闭的快捷键未勾选"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "关闭或重新开启快捷键列表的过滤器"

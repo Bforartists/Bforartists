@@ -136990,3 +136990,7 @@ msgstr "{:d} fare veya kapalı kısayol işaretli değil"
 # BFA - machine translated, please review
 msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 fare veya kapalı kısayol işaretli değil"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "Kısayol listesinin filtrelerini kapat veya yeniden aç"
