@@ -451,6 +451,15 @@ def _restore_state(kcs, current, target):
 # -----------------------------------------------------------------------------
 # Public API
 
+def _editor_caches_clear():
+    # The Keymap editor keeps titles, conflicts and the like from one redraw to the next, they are only right for the
+    # keymaps as they were: whatever this module sees change drops them (#7240), see `rna_keymap_ui.caches_clear`.
+    import sys
+    module = sys.modules.get("rna_keymap_ui")
+    if module is not None:
+        module.caches_clear()
+
+
 def update(context):
     """Called on every draw of the keymap editor: records a new history step when a keymap changed. Never raises."""
     hist = _history
@@ -458,6 +467,10 @@ def update(context):
         return
     try:
         kcs = context.window_manager.keyconfigs
+        # An edit that was made by a click is applied by the update that the event handling runs after the redraw
+        # (and only then flagged "user modified"). Run it now, else the redraw right after the edit would still show
+        # what the editor kept from before it (#7240). Nothing to do, and quick, when there is nothing to apply.
+        kcs.update()
         active = kcs.active
         # A keyconfig that is imported again has the same name but is a new one.
         identity = (active.name, active.as_pointer())
@@ -465,8 +478,13 @@ def update(context):
             hist.clear()
             hist.identity = identity
             hist.current = _capture(hist, kcs)
+            _editor_caches_clear()
             return
         state = _capture(hist, kcs, hist.current)
+        # Any difference, also the ones that are no change of the user (a different base after an add-on was turned
+        # on or off, a keymap that is not user modified any more): the shortcuts are not the same then (#7240).
+        if state != hist.current:
+            _editor_caches_clear()
         stale = _rebased(state, hist.current)
         if stale is not None:
             # The keymaps were reloaded: ids of the recorded steps do not apply anymore, the reload is no user change.
@@ -550,6 +568,9 @@ def step(context, undo):
             return 'ERROR', str(ex)
     finally:
         hist.busy = False
+        # The step changes the keymaps, and the editor must not show what it found before it (#7240). Also when the
+        # step fails half way and the keymaps are put back.
+        _editor_caches_clear()
     context.preferences.is_dirty = True
     return 'DONE', ""
 

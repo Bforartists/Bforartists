@@ -13,6 +13,8 @@ __all__ = (
     "keymap_item_title",
     "keymap_item_titles",
     "keymap_item_search_text",
+    "keymap_item_search_text_km",
+    "caches_clear",
     # BFA - shortcut conflicts (#7152).
     "keymap_item_blockers",
     "keymap_item_conflict_title",
@@ -47,6 +49,7 @@ import bpy
 import collections  # BFA - events of the shortcuts for the conflicts (#7152).
 import re  # BFA - whole words of a title, for the first ticks of Set Key for All Shown (#7155).
 import operator  # BFA - reads the whole event of a shortcut in one call, for the conflicts (#7152).
+import sys  # BFA - finds the Quick Shortcuts module when it is loaded, see `caches_clear` (#7240).
 from bpy.app.translations import (
     contexts as i18n_contexts,
     pgettext_iface as iface_,
@@ -284,6 +287,10 @@ _kmi_title_cache = {}
 _kmi_title_tool_labels = {}
 _kmi_title_path_cache = {}
 _kmi_title_language = None
+# BFA - the finished titles of a key map, {key map key: (key map pointer, number of items, {item id: title})}, kept
+# across redraws: building them reads the settings of every shortcut of every key map, 10 to 15 ms per redraw
+# for the whole list. Strings and ids only. Dropped by `caches_clear`, see there for when (#7240).
+_kmi_titles_cache = {}
 
 
 def _kmi_title_tables_ensure():
@@ -297,6 +304,7 @@ def _kmi_title_tables_ensure():
     _kmi_title_language = language
 
     _kmi_title_cache.clear()
+    _kmi_titles_cache.clear()  # BFA - the titles of the key maps are made of these (#7240).
     _kmi_title_path_cache.clear()
     _kmi_title_tool_labels.clear()
 
@@ -587,6 +595,10 @@ def _kmi_title_signature(kmi):
     properties = kmi.properties
     if properties is None:
         return ()
+    # BFA - a shortcut with no setting changed is most of them: no need to look at every property of its operator
+    # (`is_property_set` is true exactly for the properties that have stored data, the same as `keys`) (#7240).
+    if not properties.keys():
+        return ()
     try:
         return _kmi_title_value_parts(properties)[1]
     except Exception:
@@ -646,9 +658,24 @@ def keymap_item_titles(km):
 
     Shortcuts that do different things never share a title here. Where the labels alone are the same,
     such as two menus both called "Curve", the part of the API name that differs is added in brackets.
+    The dictionary is kept for the next redraws and must not be changed, see `_kmi_titles_cache`.
     """
     _kmi_title_tables_ensure()
 
+    # BFA - found again when the key map was replaced or got another number of items; every edit of a shortcut is
+    # told by `caches_clear` (#7240).
+    key = (km.name, km.space_type, km.region_type)
+    pointer = km.as_pointer()
+    count = len(km.keymap_items)
+    cached = _kmi_titles_cache.get(key)
+    if cached is not None and cached[0] == pointer and cached[1] == count:
+        return cached[2]
+    titles = _kmi_titles_build(km)
+    _kmi_titles_cache[key] = (pointer, count, titles)
+    return titles
+
+
+def _kmi_titles_build(km):
     titles = {}
     groups = {}
     for kmi in km.keymap_items:
@@ -686,17 +713,24 @@ def keymap_item_titles(km):
     return titles
 
 
-def keymap_item_search_text(km, kmi, title=None):
+def keymap_item_search_text_km(km):
+    """The part of the text of `keymap_item_search_text` that is the same for all shortcuts of a key map."""
+    return "\n".join((km.name, iface_(km.name, i18n_contexts.id_windowmanager))).lower()
+
+
+def keymap_item_search_text(km, kmi, title=None, km_text=None):
     """
     Lower case text the search by name looks in: the title, the operator name, the API name and the keymap name.
+    `km_text` is `keymap_item_search_text_km` of the key map, to find it once for all of its shortcuts (#7240).
     """
+    if km_text is None:
+        km_text = keymap_item_search_text_km(km)
     return "\n".join((
-        keymap_item_title(km, kmi) if title is None else title,
-        kmi.name,
-        kmi.idname,
-        km.name,
-        iface_(km.name, i18n_contexts.id_windowmanager),
-    )).lower()
+        (keymap_item_title(km, kmi) if title is None else title).lower(),
+        kmi.name.lower(),
+        kmi.idname.lower(),
+        km_text,
+    ))
 
 # BFA - end of the readable shortcut titles.
 
@@ -1084,9 +1118,16 @@ def draw_filtered(
         # BFA - search the readable title, the keymap name and the API name, and match every word on its own,
         # so "pie view" finds "Pie Menu: View" (#7149). Blender: the whole text in the operator or API name.
         filter_words = filter_text.split()
+        # BFA - no word (the filters of the conflicts and add-ons) keeps everything, no text to look in (#7240).
+        km_tail = [None, ""]  # (key map, its part of the text), the same for every item of the key map.
 
         def filter_func(km, kmi, titles):
-            text = keymap_item_search_text(km, kmi, titles.get(kmi.id))
+            if not filter_words:
+                return True
+            if km_tail[0] is not km:
+                km_tail[0] = km
+                km_tail[1] = keymap_item_search_text_km(km)
+            text = keymap_item_search_text(km, kmi, titles.get(kmi.id), km_tail[1])
             for word in filter_words:
                 if word not in text:
                     return False
@@ -1215,7 +1256,9 @@ def draw_filtered(
         layout.context_pointer_set("keymap", km)
 
         # BFA - readable titles, shown on the rows and used by the search by name (#7149).
-        titles = keymap_item_titles(km)
+        # Only a search by name with words looks at the titles of all of them, the other lists only need them for
+        # the key maps that have a row to show (#7240).
+        titles = keymap_item_titles(km) if (filter_type == 'NAME' and filter_text) else None
         filtered_items = [kmi for kmi in km.keymap_items if filter_func(km, kmi, titles)]
         if filter_addons:  # BFA - keep only the shortcuts added by add-ons (#7151).
             filtered_items = [kmi for kmi in filtered_items if keymap_item_is_from_addon(km, kmi)]
@@ -1225,6 +1268,8 @@ def draw_filtered(
             conflicts_shown.update((km_key, kmi.id) for kmi in filtered_items)
 
         if filtered_items:
+            if titles is None:
+                titles = keymap_item_titles(km)
             col = layout.column()
 
             row = col.row(align=True)
@@ -1293,7 +1338,7 @@ def draw_filtered(
 
 # {(key map name, space type, region type): ({idname: [(properties, key), ...]}, {(idname, properties): {key, ...}})}
 # Per key map: the items of the add-on key configuration, and the items of the other key configurations.
-# Cleared on every draw, see `draw_keymaps`.
+# Kept across redraws and dropped by `caches_clear` (#7240).
 _kmi_addon_index_cache = {}
 # {(operator idname, name of the menu or panel it opens): add-on name}.
 _kmi_addon_name_cache = {}
@@ -1435,7 +1480,8 @@ def keymap_item_addon_name(kmi):
 # allows at that moment (its poll). Those are not mistakes, so a pair only counts when at least one of
 # the two was added by the user or by an add-on, or had its event changed by the user (the "seed").
 
-# (conflicts, pairs), None until needed and cleared on every draw, see `draw_keymaps`.
+# (conflicts, pairs), None until needed. Kept across redraws, dropped by `caches_clear` (#7240) and, while the
+# conflicts are listed, found again for every draw, see `draw_keymaps`.
 # `conflicts` is {(key map key, item id): [(key map key of the other, id of the other, certain,
 # other_wins, other_first), ...]}: `certain` is a pair in the same key map, `other_wins` that the other
 # one runs when both can, `other_first` that it is listed before this one.
@@ -1444,8 +1490,9 @@ _kmi_conflict_cache = None
 # (key map key, item id) when the list shows one shortcut and the ones it clashes with.
 _kmi_conflict_focus = None
 # {"signature": ..., "maps": {key map key: {item id: (name, event)}}}, the events of the key config the
-# user key map is made from. Cleared for every draw: a setting of the preset itself ("Select with") rebuilds
-# its key maps in place, with the same name, pointer and number of key maps.
+# user key map is made from. Kept across redraws, dropped by `caches_clear` (#7240): a setting of the preset itself
+# ("Select with") rebuilds its key maps in place, with the same name, pointer and number of key maps, so the
+# signature below does not see it, `keyconfig_init_from_data` tells instead.
 _kmi_default_events_cache = {"signature": None, "maps": {}}
 
 # Key maps that are active in every editor.
@@ -2994,7 +3041,7 @@ def _draw_quick_shortcuts(context, layout):
     if not is_open:
         return
 
-    resolved = quick_shortcuts.resolve(wm.keyconfigs.user)
+    resolved = quick_shortcuts.resolve(wm.keyconfigs.user, cached=True)  # BFA - kept between redraws (#7240).
     # Two columns in a narrow editor, three in a wide one.
     width = context.region.width / max(context.preferences.system.ui_scale, 0.1)
     columns = 3 if width >= 1000 else 2 if width >= 560 else 1
@@ -3049,6 +3096,75 @@ def _draw_keymap_undo_redo(context, row):
     sub.operator("preferences.keymap_redo", text="", icon='REDO')
 
 
+# BFA - What the editor keeps from one redraw to the next (#7240): the titles of the shortcuts, the add-on index and
+# names, the conflicts, the events of the key config the user key map is made from and the shortcuts of the Quick
+# Shortcuts. Finding them again for every redraw cost 15 to 40 ms of the 60 to 120 ms of a search or an opened
+# list. They hold ids, keys and text, never key maps or items: those are invalid once the key maps are rebuilt.
+#
+# Dropped by `caches_clear`, which is called
+# - by `keymap_undo.update` when the user modified key maps are not as they were at the last redraw: any edit of
+#   a key map that is user modified, the first edit of one, its restore, an item added or removed, the steps of
+#   Undo and Redo, and a key config that was loaded again;
+# - by `keyconfig_init_from_data`, which every preset runs to build its key maps: the preset, its settings
+#   ("Select with") and a key config that is imported;
+# - by the operators of the editor that change shortcuts (`bl_operators/userpref.py`), after the change;
+# - at every redraw by `_caches_signature_check`, for what is not a key map edit: the language, add-ons turned on
+#   or off, a shortcut that an add-on adds, removes or changes in the add-on key config, the setting that inverts
+#   the zoom wheel and the key configs themselves. Not seen there: a setting of an operator that an add-on
+#   changes in place, in an item of its own that is otherwise the same.
+# While the conflicts are listed they are found again for every redraw anyway, see `draw_keymaps`.
+_caches_signature = None
+_kmi_addon_state = operator.attrgetter("id", "idname", "active", "propvalue")
+
+
+def caches_clear(*, hard=False):
+    """Drop what the editor keeps between redraws. `hard` also drops the titles built from the operators and tools."""
+    global _kmi_conflict_cache
+    _kmi_titles_cache.clear()
+    _kmi_addon_index_cache.clear()
+    _kmi_addon_name_cache.clear()
+    _kmi_conflict_cache = None
+    _kmi_default_events_cache["signature"] = None
+    quick_shortcuts = sys.modules.get("bl_keymap_utils.quick_shortcuts")
+    if quick_shortcuts is not None:
+        quick_shortcuts.cache_clear()
+    if hard:
+        _kmi_title_cache.clear()
+        _kmi_title_path_cache.clear()
+        _kmi_title_tool_labels.clear()
+
+
+def _caches_signature_get(context):
+    kcs = context.window_manager.keyconfigs
+    prefs = context.preferences
+    active = kcs.active
+    default = kcs.default
+    addon_keymaps = tuple(
+        (km.name, km.space_type, km.region_type,
+         tuple((_kmi_addon_state(kmi), _kmi_event_raw(kmi)) for kmi in km.keymap_items))
+        for km in kcs.addon.keymaps
+    )
+    view = prefs.view
+    return (
+        active.name, active.as_pointer(), default.as_pointer(),
+        len(active.keymaps), len(default.keymaps), len(kcs.user.keymaps),
+        addon_keymaps,
+        tuple(prefs.addons.keys()),
+        len(bpy.types.Operator.__subclasses__()),
+        prefs.inputs.invert_zoom_wheel,
+        (view.language, view.use_translate_interface),
+    )
+
+
+def _caches_signature_check(context):
+    """Drop the caches when something they were made from changed that no key map edit tells, see above."""
+    global _caches_signature
+    signature = _caches_signature_get(context)
+    if signature != _caches_signature:
+        _caches_signature = signature
+        caches_clear(hard=True)
+
+
 def draw_keymaps(context, layout):
     from bl_keymap_utils.io import keyconfig_merge
 
@@ -3099,16 +3215,19 @@ def draw_keymaps(context, layout):
     filter_type = spref.filter_type
     filter_text = spref.filter_text.strip()
     # BFA - the add-on shortcuts filter lists the shortcuts like a search does (#7151).
-    # Names are cleared too, they go stale after a language change or an add-on reload.
     global _in_keymap_editor
-    _kmi_addon_index_cache.clear()
-    _kmi_addon_name_cache.clear()
+    # BFA - the titles, add-on names and conflicts are kept between redraws, see `caches_clear` (#7240).
+    # The undo has looked at the key maps already, in `_draw_keymap_undo_redo`.
+    _caches_signature_check(context)
     filter_addons = wm.keymap_filter_addons
-    # BFA - the conflicts are found again for every draw, since keys can change at any time (#7152).
+    # BFA - the conflicts are found again for every draw while they are listed, since keys can change at any time
+    # (#7152). The list is where they are acted on, it has no use for a cache that could be old (#7240).
     global _kmi_conflict_cache, _kmi_conflict_focus
-    _kmi_conflict_cache = None
-    _kmi_default_events_cache["signature"] = None
     filter_conflicts = wm.keymap_filter_conflicts
+    if filter_conflicts:
+        _kmi_conflict_cache = None
+        _kmi_addon_index_cache.clear()
+        _kmi_default_events_cache["signature"] = None
     if not filter_conflicts:
         _kmi_conflict_focus = None
     global _kmi_shown
