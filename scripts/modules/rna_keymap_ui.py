@@ -2530,8 +2530,11 @@ def _keymap_event_swap_plan(targets):
         if not has:
             for other, rank in others:
                 default = _keymap_default_event_dict(km, other)
-                if default is not None and all(default.get(name) == event.get(name) for name in (
-                        "map_type", "type", "shift", "ctrl", "alt", "oskey", "any", "key_modifier")):
+                # Only a sibling that is off: a key that the user gave to a shortcut that is on is never taken back.
+                if default is not None and not other.active and all(
+                        default.get(name) == event.get(name)
+                        for name in ("map_type", "type", "shift", "ctrl", "alt", "oskey", "any", "key_modifier")
+                ):
                     has.append((other, rank, default))
         if not has:
             continue
