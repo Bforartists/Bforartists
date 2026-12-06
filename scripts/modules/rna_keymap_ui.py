@@ -2470,82 +2470,136 @@ def keymap_event_plan(targets, give_blocked=False):
     return copies, blocked, copies | (set() if give_blocked else blocked)
 
 
-def keymap_event_swaps(targets):
+_KMI_EVENT_NAMES = (
+    "map_type", "type", "value", "shift", "ctrl", "alt", "oskey", "any", "key_modifier", "direction", "hyper",
+)
+
+
+def _keymap_default_event_dict(km, kmi):
+    """The default event of a shortcut as a dict (see `keymap_event_apply`), None for a shortcut of the user."""
+    entry = keymap_default_events(km).get(kmi.id)
+    if kmi.is_user_defined or entry is None or entry[0] != kmi.idname:
+        return None
+    return dict(zip(_KMI_EVENT_NAMES, entry[1]))
+
+
+def _keymap_swap_is_copy(km, kmi, off_ids, event=None):
     """
-    {position in `targets`: (sibling item, [items that go off with it])} for the shortcuts of a navigation action
-    (orbit, pan, zoom) that get the key by a swap: a sibling in their key map has the wanted event already (see
-    `quick_shortcuts.siblings`), so that one is made active and the target turned off, no key changes and no
-    second shortcut gets the same key. The active siblings that the new one would not outrank go off too, else
-    the row would show one of them and not the new key. An active sibling is preferred. Empty for the other
-    actions. Nothing is changed.
+    Whether turning `kmi` on (with the event given, else its own) would make it a copy of another active
+    shortcut of its key map that Blender merges (`keymap_event_copies` does the same for a changed key). The
+    shortcuts that go off in the same swap (`off_ids`) are not counted.
     """
+    modal = km.is_modal
+    signature = _kmi_merge_signature(kmi, modal, event)
+    signature = ((*signature[0][:3], True), *signature[1:])
+    return any(
+        other.id != kmi.id and other.id not in off_ids and other.active
+        and _kmi_merge_signature(other, modal) == signature
+        for other in km.keymap_items
+    )
+
+
+def _keymap_event_swap_plan(targets):
+    """
+    ({position in `targets`: swap}, {positions held back}) for the shortcuts of a navigation action (orbit, pan,
+    zoom) that get the key by a swap: a sibling in their key map has the wanted event already (see
+    `quick_shortcuts.siblings`), so no key changes and no second shortcut gets the same key. A swap has the
+    sibling `sibling`, `on` whether it changes (it is turned on, or it gets its default key back), `restore` the
+    event it gets back (a sibling that has the wanted event by default but was given another key since: Blender
+    would merge the chosen shortcut with it if that one were given the key, so the sibling is the one that
+    takes it), `off` the other active siblings that go off too (they would outrank the sibling, and the row would
+    show one of them and not the new key: the Industry Compatible Buttons List has three pans) and `acts`. The
+    swap hands over the state of the chosen item:
+    when that one is off nothing is turned on (`acts` is False and nothing changes). A sibling that would be
+    turned on and become a copy of an active shortcut is held back, the target keeps its key. Empty for the
+    other actions. Nothing is changed.
+    """
+    from types import SimpleNamespace
+
     if _set_key_action is None or not any(entry.mouse for entry in _set_key_action.entries):
-        return {}
+        return {}, set()
     from bl_keymap_utils import quick_shortcuts
     siblings = quick_shortcuts.siblings(bpy.context.window_manager.keyconfigs.user, _set_key_action)
     result = {}
+    held = set()
     for number, (km, kmi, event) in enumerate(targets):
         if not keymap_event_changes(kmi, event):
             continue
         others = siblings.get((_km_key(km), kmi.id), ())
-        has = [(other, rank) for other, rank in others if not keymap_event_changes(other, event)]
-        if has:
-            new, new_rank = max(has, key=lambda pair: (pair[0].active, tuple(-value for value in pair[1])))
-            result[number] = (new, [other for other, rank in others if other.active and rank < new_rank])
-    return result
+        has = [(other, rank, None) for other, rank in others if not keymap_event_changes(other, event)]
+        if not has:
+            for other, rank in others:
+                default = _keymap_default_event_dict(km, other)
+                if default is not None and all(default.get(name) == event.get(name) for name in (
+                        "map_type", "type", "shift", "ctrl", "alt", "oskey", "any", "key_modifier")):
+                    has.append((other, rank, default))
+        if not has:
+            continue
+        new, new_rank, restore = max(
+            has, key=lambda item: (item[2] is None, item[0].active, tuple(-value for value in item[1])),
+        )
+        if not kmi.active:
+            result[number] = SimpleNamespace(sibling=new, on=False, restore=None, off=[], acts=False)
+            continue
+        off = [other for other, rank in others if other.active and rank < new_rank]
+        if (not new.active or restore) and _keymap_swap_is_copy(
+                km, new, {kmi.id, *(other.id for other in off)}, restore,
+        ):
+            held.add(number)
+            continue
+        result[number] = SimpleNamespace(
+            sibling=new, on=not new.active or restore is not None, restore=restore, off=off, acts=True,
+        )
+    return result, held
 
 
 def keymap_event_resolve(targets, give_blocked=False):
     """
     What Set Key does with `targets` ([(key map, item, event dict), ...]): a namespace with `swaps` (see
-    `keymap_event_swaps`), `copies`, `blocked`, `kept` (as `keymap_event_plan`, for the shortcuts that are not
-    swapped), all as positions in `targets`, `clash_targets` the targets whose new key is looked at for other
-    shortcuts that use it and `ignore` what is left out of those (the siblings that were on the key already).
-    The dialog and the operator both ask this, so the preview and the result agree.
+    `_keymap_event_swap_plan`), `copies`, `blocked`, `kept` (as `keymap_event_plan`, for the shortcuts that are not
+    swapped, a swap that is held back is a copy), all as positions in `targets`, `switched` the number of other
+    shortcuts that a swap turns on or off (not the targets), `clash_targets` the targets whose new key is looked
+    at for other shortcuts that use it and `ignore` what is left out of those (the siblings that were on the key
+    already). The dialog and the operator both ask this, so the preview and the result agree.
     """
     from types import SimpleNamespace
 
-    swaps = keymap_event_swaps(targets)
-    rest = [number for number in range(len(targets)) if number not in swaps]
+    swaps, held = _keymap_event_swap_plan(targets)
+    rest = [number for number in range(len(targets)) if number not in swaps and number not in held]
     copies, blocked, kept = keymap_event_plan([targets[number] for number in rest], give_blocked)
     copies, blocked, kept = ({rest[position] for position in found} for found in (copies, blocked, kept))
+    copies |= held
+    kept |= held
     # A sibling that is turned on gets a key that other shortcuts may use, one that was on already adds nothing.
     clash_targets = [
         target for number, target in enumerate(targets)
-        if (number not in kept and number not in swaps) or (number in swaps and not swaps[number][0].active)
+        if (number not in kept and number not in swaps) or (number in swaps and swaps[number].on)
     ]
-    ignore = {(_km_key(targets[number][0]), sibling.id) for number, (sibling, _off) in swaps.items()}
+    ignore = {(_km_key(targets[number][0]), swap.sibling.id) for number, swap in swaps.items()}
+    switched = sum(int(swap.on) + len(swap.off) for swap in swaps.values() if swap.acts)
     return SimpleNamespace(
         swaps=swaps, copies=copies, blocked=blocked, kept=kept, clash_targets=clash_targets, ignore=ignore,
+        switched=switched,
     )
-
-
-def _keymap_event_restore(km, kmi):
-    """Give a shortcut its default event back (not a shortcut of the user). Returns whether it changed."""
-    entry = keymap_default_events(km).get(kmi.id)
-    if kmi.is_user_defined or entry is None or entry[0] != kmi.idname:
-        return False
-    raw = entry[1]
-    names = ("map_type", "type", "value", "shift", "ctrl", "alt", "oskey", "any", "key_modifier", "direction", "hyper")
-    return keymap_event_apply(kmi, dict(zip(names, raw)))
 
 
 def keymap_event_apply_all(targets, plan):
     """
     Make the changes of `keymap_event_resolve`: the shortcuts that are not kept get their event, the swapped ones
-    swap with their sibling. A shortcut that is turned off by a swap gets its default key back, so it is not lost
-    when the action was on another key before and is on this one again later. Returns how many shortcuts changed.
+    swap with their sibling (the target goes off and keeps the key it has). Returns how many targets changed.
     """
     changed = 0
-    for number, (km, kmi, event) in enumerate(targets):
+    for number, (_km, kmi, event) in enumerate(targets):
         if number in plan.swaps:
-            sibling, off = plan.swaps[number]
-            if kmi.active or not sibling.active or any(other.active for other in off):
+            swap = plan.swaps[number]
+            if swap.acts:
                 changed += 1
-            sibling.active = True
-            for other in (kmi, *off):
-                other.active = False
-                _keymap_event_restore(km, other)
+                if swap.restore:
+                    keymap_event_apply(swap.sibling, swap.restore)
+                swap.sibling.active = True
+                kmi.active = False
+                for other in swap.off:
+                    other.active = False
         elif number not in plan.kept and keymap_event_apply(kmi, event):
             changed += 1
     return changed
@@ -2645,7 +2699,7 @@ def draw_set_key_dialog(layout, op):
         copies, blocked, kept = plan.copies, plan.blocked, plan.kept
         # BFA - only the shortcuts whose event really changes are counted, not the ones that have the key already.
         # A swap with a sibling of the navigation actions is a change.
-        changes = len(plan.swaps) + sum(
+        changes = sum(1 for swap in plan.swaps.values() if swap.acts) + sum(
             1 for number, (_km, kmi, event) in enumerate(targets)
             if number not in kept and number not in plan.swaps and keymap_event_changes(kmi, event)
         )
@@ -2657,7 +2711,8 @@ def draw_set_key_dialog(layout, op):
             layout, plan.clash_targets, op, len(blocked),
             # BFA - "no other shortcut uses this key" is only said when it is true: something is ticked and the
             # key is not taken by a shortcut that would be removed as a duplicate (#7154).
-            bool(targets) and not copies,
+            # BFA - nothing is judged when no shortcut changes: the key is the one they have (#7154).
+            changes > 0 and not copies,
             plan.ignore,
         )
         if copies:
@@ -2667,6 +2722,13 @@ def draw_set_key_dialog(layout, op):
                 ).format(len(copies)) if len(copies) > 1 else iface_(
                     "1 shortcut keeps its key: with the new key it would be removed as a duplicate",
                 ),
+                translate=False,
+            )
+        if plan.switched:
+            # BFA - the shortcuts that a swap of a navigation action turns on or off besides the ones of the list.
+            layout.label(
+                text=iface_("{:d} other shortcuts of these editors will be turned on or off").format(plan.switched)
+                if plan.switched > 1 else iface_("1 other shortcut of these editors will be turned on or off"),
                 translate=False,
             )
 

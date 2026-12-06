@@ -183471,3 +183471,19 @@ msgstr "Haz clic en el campo y pulsa la nueva tecla o botón del ratón con sus 
 # BFA - machine translated, please review
 msgid "Zoom View"
 msgstr "Ampliar vista"
+
+# BFA - machine translated, please review
+msgid "{:d} other shortcuts of these editors will be turned on or off"
+msgstr "{:d} atajos más de estos editores se activarán o desactivarán"
+
+# BFA - machine translated, please review
+msgid "1 other shortcut of these editors will be turned on or off"
+msgstr "1 atajo más de estos editores se activará o desactivará"
+
+# BFA - machine translated, please review
+msgid "{:d} other shortcuts of these editors were turned on or off"
+msgstr "{:d} atajos más de estos editores se activaron o desactivaron"
+
+# BFA - machine translated, please review
+msgid "1 other shortcut of these editors was turned on or off"
+msgstr "1 atajo más de estos editores se activó o desactivó"

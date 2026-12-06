@@ -185048,3 +185048,19 @@ msgstr "フィールドをクリックし、新しいキーまたはマウスボ
 # BFA - machine translated, please review
 msgid "Zoom View"
 msgstr "ビューをズーム"
+
+# BFA - machine translated, please review
+msgid "{:d} other shortcuts of these editors will be turned on or off"
+msgstr "これらのエディターの他の{:d}個のショートカットがオンまたはオフになります"
+
+# BFA - machine translated, please review
+msgid "1 other shortcut of these editors will be turned on or off"
+msgstr "これらのエディターの他の1個のショートカットがオンまたはオフになります"
+
+# BFA - machine translated, please review
+msgid "{:d} other shortcuts of these editors were turned on or off"
+msgstr "これらのエディターの他の{:d}個のショートカットがオンまたはオフになりました"
+
+# BFA - machine translated, please review
+msgid "1 other shortcut of these editors was turned on or off"
+msgstr "これらのエディターの他の1個のショートカットがオンまたはオフになりました"

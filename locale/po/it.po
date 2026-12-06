@@ -85044,3 +85044,19 @@ msgstr "Scorrimento Vista"
 # BFA - machine translated, please review
 msgid "Zoom View"
 msgstr "Zoom Vista"
+
+# BFA - machine translated, please review
+msgid "{:d} other shortcuts of these editors will be turned on or off"
+msgstr "{:d} altre scorciatoie di questi editor verranno attivate o disattivate"
+
+# BFA - machine translated, please review
+msgid "1 other shortcut of these editors will be turned on or off"
+msgstr "1 altra scorciatoia di questi editor verrà attivata o disattivata"
+
+# BFA - machine translated, please review
+msgid "{:d} other shortcuts of these editors were turned on or off"
+msgstr "{:d} altre scorciatoie di questi editor sono state attivate o disattivate"
+
+# BFA - machine translated, please review
+msgid "1 other shortcut of these editors was turned on or off"
+msgstr "1 altra scorciatoia di questi editor è stata attivata o disattivata"

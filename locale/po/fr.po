@@ -182727,3 +182727,19 @@ msgstr "Cliquez sur le champ, puis appuyez sur la nouvelle touche ou le nouveau 
 # BFA - machine translated, please review
 msgid "Zoom View"
 msgstr "Zoomer la vue"
+
+# BFA - machine translated, please review
+msgid "{:d} other shortcuts of these editors will be turned on or off"
+msgstr "{:d} autres raccourcis de ces éditeurs seront activés ou désactivés"
+
+# BFA - machine translated, please review
+msgid "1 other shortcut of these editors will be turned on or off"
+msgstr "1 autre raccourci de ces éditeurs sera activé ou désactivé"
+
+# BFA - machine translated, please review
+msgid "{:d} other shortcuts of these editors were turned on or off"
+msgstr "{:d} autres raccourcis de ces éditeurs ont été activés ou désactivés"
+
+# BFA - machine translated, please review
+msgid "1 other shortcut of these editors was turned on or off"
+msgstr "1 autre raccourci de ces éditeurs a été activé ou désactivé"

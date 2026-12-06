@@ -371,6 +371,9 @@ def _entry_candidates(entry, index):
         # A keyboard entry takes keys only, a mouse entry the real mouse buttons only.
         if entry.mouse != is_mouse or (is_mouse and kmi_type not in MOUSE_BUTTONS):
             continue
+        # A mouse shortcut that the user added is never part of an action: it is not swapped, chosen or turned off.
+        if entry.mouse and kmi.is_user_defined:
+            continue
         if entry.keymaps is not None and km.name not in entry.keymaps:
             continue
         if km.name in entry.skip or value != entry.value:

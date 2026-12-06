@@ -136987,3 +136987,19 @@ msgstr "Alana tıklayın, ardından yeni tuşa veya fare düğmesine değiştiri
 # BFA - machine translated, please review
 msgid "Zoom View"
 msgstr "Yakınlaştırma Görünümü"
+
+# BFA - machine translated, please review
+msgid "{:d} other shortcuts of these editors will be turned on or off"
+msgstr "Bu düzenleyicilerin {:d} kısayolu daha açılacak veya kapatılacak"
+
+# BFA - machine translated, please review
+msgid "1 other shortcut of these editors will be turned on or off"
+msgstr "Bu düzenleyicilerin 1 kısayolu daha açılacak veya kapatılacak"
+
+# BFA - machine translated, please review
+msgid "{:d} other shortcuts of these editors were turned on or off"
+msgstr "Bu düzenleyicilerin {:d} kısayolu daha açıldı veya kapatıldı"
+
+# BFA - machine translated, please review
+msgid "1 other shortcut of these editors was turned on or off"
+msgstr "Bu düzenleyicilerin 1 kısayolu daha açıldı veya kapatıldı"

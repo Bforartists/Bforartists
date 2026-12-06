@@ -153969,3 +153969,19 @@ msgstr "Panorama de visão"
 # BFA - machine translated, please review
 msgid "Zoom View"
 msgstr "Ampliar Vista"
+
+# BFA - machine translated, please review
+msgid "{:d} other shortcuts of these editors will be turned on or off"
+msgstr "{:d} outros atalhos destes editores serão ativados ou desativados"
+
+# BFA - machine translated, please review
+msgid "1 other shortcut of these editors will be turned on or off"
+msgstr "1 outro atalho destes editores será ativado ou desativado"
+
+# BFA - machine translated, please review
+msgid "{:d} other shortcuts of these editors were turned on or off"
+msgstr "{:d} outros atalhos destes editores foram ativados ou desativados"
+
+# BFA - machine translated, please review
+msgid "1 other shortcut of these editors was turned on or off"
+msgstr "1 outro atalho destes editores foi ativado ou desativado"

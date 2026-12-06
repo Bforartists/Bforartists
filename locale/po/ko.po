@@ -167543,3 +167543,19 @@ msgstr "필드를 클릭한 다음 새 키 또는 마우스 버튼을 보조 키
 # BFA - machine translated, please review
 msgid "Zoom View"
 msgstr "줌 뷰"
+
+# BFA - machine translated, please review
+msgid "{:d} other shortcuts of these editors will be turned on or off"
+msgstr "이 편집기들의 다른 단축키 {:d}개가 켜지거나 꺼집니다"
+
+# BFA - machine translated, please review
+msgid "1 other shortcut of these editors will be turned on or off"
+msgstr "이 편집기들의 다른 단축키 1개가 켜지거나 꺼집니다"
+
+# BFA - machine translated, please review
+msgid "{:d} other shortcuts of these editors were turned on or off"
+msgstr "이 편집기들의 다른 단축키 {:d}개가 켜지거나 꺼졌습니다"
+
+# BFA - machine translated, please review
+msgid "1 other shortcut of these editors was turned on or off"
+msgstr "이 편집기들의 다른 단축키 1개가 켜지거나 꺼졌습니다"

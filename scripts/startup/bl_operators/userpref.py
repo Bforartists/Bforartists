@@ -555,7 +555,7 @@ def _set_key_page_set(self, value):
 
 
 # BFA - the report of Set Key is made from one list of sentences, whether something changed or not (#7154).
-def _set_key_report_notes(others, gone, copies, held, shared):
+def _set_key_report_notes(others, gone, copies, held, shared, switched=0):
     """
     The sentences of the report of `execute` that tell what else is true: shortcuts that use the new key
     elsewhere, that were removed in the meantime, that kept their key as duplicates or because another one of
@@ -586,6 +586,12 @@ def _set_key_report_notes(others, gone, copies, held, shared):
             rpt_("{:d} kept their key, in their editor another shortcut of the list has the new one").format(
                 held,
             ) if held > 1 else rpt_("1 kept its key, in its editor another shortcut of the list has the new one")
+        )
+    if switched:
+        # BFA - what a swap of a navigation action turned on or off besides the shortcuts of the list (#7154).
+        notes.append(
+            rpt_("{:d} other shortcuts of these editors were turned on or off").format(switched) if switched > 1 else
+            rpt_("1 other shortcut of these editors was turned on or off")
         )
     return notes
 
@@ -713,7 +719,7 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
         context.preferences.is_dirty = True
         # BFA - one list of what is worth knowing, for a run that changed something and for one that did not, so the
         # two cannot drift apart (#7154).
-        notes = _set_key_report_notes(others, gone, len(copies), len(kept - copies), shared)
+        notes = _set_key_report_notes(others, gone, len(copies), len(kept - copies), shared, plan.switched)
         if not changed:
             if notes:
                 # BFA - the notes alone do not say that nothing changed (#7154).

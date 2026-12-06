@@ -183571,3 +183571,19 @@ msgstr "点击该字段,然后按下新的按键或鼠标按键及其修饰键(�
 # BFA - machine translated, please review
 msgid "Zoom View"
 msgstr "缩放视图"
+
+# BFA - machine translated, please review
+msgid "{:d} other shortcuts of these editors will be turned on or off"
+msgstr "这些编辑器中另外 {:d} 个快捷键将被开启或关闭"
+
+# BFA - machine translated, please review
+msgid "1 other shortcut of these editors will be turned on or off"
+msgstr "这些编辑器中另外 1 个快捷键将被开启或关闭"
+
+# BFA - machine translated, please review
+msgid "{:d} other shortcuts of these editors were turned on or off"
+msgstr "这些编辑器中另外 {:d} 个快捷键已被开启或关闭"
+
+# BFA - machine translated, please review
+msgid "1 other shortcut of these editors was turned on or off"
+msgstr "这些编辑器中另外 1 个快捷键已被开启或关闭"
