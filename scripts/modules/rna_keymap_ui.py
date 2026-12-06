@@ -1979,7 +1979,9 @@ def _draw_conflict_message(display_keymaps, km, kmi, layout):
             label = iface_("Disable \"{:s}\"").format(keymap_item_conflict_title(km, blockers[0]))
         else:
             label = iface_("Disable {:d} Shortcuts").format(len(blockers))
-        row.operator("preferences.keyitem_conflict_disable", text=label, translate=False).item_id = kmi.id
+        row.operator(
+            "preferences.keyitem_conflict_disable", text=label, icon='DISABLE', translate=False,
+        ).item_id = kmi.id
         row.separator(factor=1.0)
 
 
