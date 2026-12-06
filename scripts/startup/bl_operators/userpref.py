@@ -559,7 +559,7 @@ def _set_key_page_set(self, value):
 
 
 # BFA - the report of Set Key is made from one list of sentences, whether something changed or not (#7154).
-def _set_key_report_notes(others, gone, copies, held, shared):
+def _set_key_report_notes(others, gone, copies, held, shared, switched=0):
     """
     The sentences of the report of `execute` that tell what else is true: shortcuts that use the new key
     elsewhere, that were removed in the meantime, that kept their key as duplicates or because another one of
@@ -590,6 +590,12 @@ def _set_key_report_notes(others, gone, copies, held, shared):
             rpt_("{:d} kept their key, in their editor another shortcut of the list has the new one").format(
                 held,
             ) if held > 1 else rpt_("1 kept its key, in its editor another shortcut of the list has the new one")
+        )
+    if switched:
+        # BFA - what a swap of a navigation action turned on or off besides the shortcuts of the list (#7154).
+        notes.append(
+            rpt_("{:d} other shortcuts of these editors were turned on or off").format(switched) if switched > 1 else
+            rpt_("1 other shortcut of these editors was turned on or off")
         )
     return notes
 
@@ -686,6 +692,12 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
         if capture.type == 'NONE':
             self.report({'ERROR'}, "No key was pressed, nothing was changed")
             return {'CANCELLED'}
+        if rna_keymap_ui.keymap_set_key_rejects(capture):
+            # BFA - the drag navigation cannot be on the wheel or a 3D mouse button, the dialog says so (#7154).
+            self.report(
+                {'ERROR'}, "The wheel and 3D mouse buttons cannot be used for Orbit, Pan and Zoom, nothing was changed",
+            )
+            return {'CANCELLED'}
 
         captured = rna_keymap_ui.keymap_capture_event(capture)
         # The shortcuts that were removed since the dialog was opened are left out, the others get the key.
@@ -705,18 +717,23 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
         # gone, so these are left as they are. The shortcuts that would end up on the same key as another one of the
         # list in the same editor are left as they are too, unless asked. The same function as the preview of the
         # dialog, so they agree.
-        copies, blocked, kept = rna_keymap_ui.keymap_event_plan(chosen, self.give_blocked)
-        chosen = [item for number, item in enumerate(chosen) if number not in kept]
+        # BFA - a navigation action (orbit, pan, zoom) takes a key that a sibling shortcut of its key map has by
+        # swapping with it, see `keymap_event_resolve` (#7154).
+        plan = rna_keymap_ui.keymap_event_resolve(chosen, self.give_blocked)
+        copies, kept = plan.copies, plan.kept
         # The same rules as the preview of the dialog, found before the keys change.
-        shared = len(rna_keymap_ui.keymap_event_shared(chosen))
-        others = len({(km.name, kmi.id) for _n, km, kmi, _c, _w in rna_keymap_ui.keymap_event_clashes(chosen)})
+        shared = len(rna_keymap_ui.keymap_event_shared(plan.clash_targets))
+        others = len({
+            (km.name, kmi.id) for _n, km, kmi, _c, _w in
+            rna_keymap_ui.keymap_event_clashes(plan.clash_targets, plan.ignore)
+        })
         # All the edits are made here, so the undo of the Keymap editor takes them back in one step.
-        changed = sum(1 for _km, kmi, event in chosen if rna_keymap_ui.keymap_event_apply(kmi, event))
+        changed = rna_keymap_ui.keymap_event_apply_all(chosen, plan)
 
         context.preferences.is_dirty = True
         # BFA - one list of what is worth knowing, for a run that changed something and for one that did not, so the
         # two cannot drift apart (#7154).
-        notes = _set_key_report_notes(others, gone, len(copies), len(kept - copies), shared)
+        notes = _set_key_report_notes(others, gone, len(copies), len(kept - copies), shared, plan.switched)
         if not changed:
             if notes:
                 # BFA - the notes alone do not say that nothing changed (#7154).
@@ -761,7 +778,7 @@ class PREFERENCES_OT_quick_shortcut_change(Operator):
         if not items:
             self.report({'INFO'}, "The key map has no shortcut for this action")
             return {'CANCELLED'}
-        rna_keymap_ui.keymap_set_key_targets_set(action.label, items)
+        rna_keymap_ui.keymap_set_key_targets_set(action.label, items, action=action)
         bpy.ops.preferences.keyitems_set_key('INVOKE_DEFAULT')
         return {'FINISHED'}
 

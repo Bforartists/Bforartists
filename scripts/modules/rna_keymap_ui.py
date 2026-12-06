@@ -2034,6 +2034,9 @@ _set_key_targets = None
 # last draw of a search or a filter, and that "Set Key for All Shown" gives a key to (#7155). One list per editor,
 # since two Preferences editors can show two searches. Filled by `draw_filtered`.
 _kmi_listed = {}
+# BFA - the action of the Quick Shortcuts the dialog is about, None for another list of shortcuts: the drag
+# navigation takes a key or a mouse button, not the wheel (#7154).
+_set_key_action = None
 # Counts the sessions: a dialog that was opened for an older session must not change the shortcuts of a newer one.
 _set_key_serial = 0
 # The key config that holds the scratch shortcut the dialog captures the new key into.
@@ -2135,10 +2138,11 @@ def keymap_listed_held(km, kmi):
     return not (kmi.active and kmi.map_type == 'KEYBOARD')
 
 
-def keymap_set_key_targets_set(title, items, own_titles=False, ticked=None, partial=None, held=None):
+def keymap_set_key_targets_set(title, items, own_titles=False, ticked=None, partial=None, held=None, action=None):
     """
     Remember the shortcuts ((key map, item) pairs) that the operator "Set Key" is about, `title` is the
-    name of what they do together. They are found again by key map and identifier when they are used,
+    name of what they do together, `action` the action of the Quick Shortcuts they belong to (None for any
+    other list). They are found again by key map and identifier when they are used,
     so a shortcut that was removed in the meantime is just left out.
     `own_titles`: the dialog lists each shortcut by its own title (a list of different actions, or of the
     variants of one), else a title that most of them share is replaced by `title` (#7155).
@@ -2148,13 +2152,25 @@ def keymap_set_key_targets_set(title, items, own_titles=False, ticked=None, part
     text, the dialog says how many (#7155).
     `held`: the same for the shortcuts that start unticked because they use the mouse or are turned off.
     """
-    global _set_key_targets, _set_key_serial
+    global _set_key_targets, _set_key_serial, _set_key_action
     ticks = [True if ticked is None else bool(ticked(km, kmi)) for km, kmi in items]
     partials = [False if partial is None else bool(partial(km, kmi)) for km, kmi in items]
     helds = [False if held is None else bool(held(km, kmi)) for km, kmi in items]
     _set_key_targets = (title, [(_km_key(km), kmi.id) for km, kmi in items], own_titles, ticks, partials, helds)
+    _set_key_action = action
     # BFA - two Preferences windows can open the dialog, the first one must notice that the list is not its own.
     _set_key_serial += 1
+
+
+def keymap_set_key_rejects(capture):
+    """
+    Whether the key captured by the dialog cannot be given to its shortcuts: the drag navigation (orbit, pan,
+    zoom) starts on a key or a real mouse button, not on the wheel or a button of a 3D mouse (#7154).
+    """
+    if _set_key_action is None:
+        return False
+    from bl_keymap_utils import quick_shortcuts
+    return quick_shortcuts.mouse_only_rejected(_set_key_action, capture)
 
 
 def keymap_set_key_serial():
@@ -2507,13 +2523,16 @@ def keymap_event_copies(targets):
     return result
 
 
-def keymap_event_clashes(targets):
+def keymap_event_clashes(targets, ignore=()):
     """
     The shortcuts that would share a key with the shortcuts in `targets` if these had the events given:
     [(key map, item, event dict), ...] gives [(number in targets, key map, item, certain, other_wins), ...].
     Nothing is changed. The rules are the ones of the conflict markers (`keymap_conflicts`): the shortcuts
     that are turned off or have no operator are no clash, the shortcuts that are changed are not compared to
     each other, and `certain`, `other_wins` mean the same as there.
+    BFA - only the targets that change are looked at: one that has the event already shares it with the same
+    shortcuts as before, that is no news (#7154). `ignore`: {(key map key, item id)} that are left out as well (the
+    sibling that a navigation action takes over, see `keymap_event_resolve`).
     """
     from bl_keymap_utils.io import keyconfig_merge
     from types import SimpleNamespace
@@ -2523,7 +2542,7 @@ def keymap_event_clashes(targets):
     invert_wheel = bpy.context.preferences.inputs.invert_zoom_wheel
     operators = {}
 
-    changed = {(_km_key(km), kmi.id) for km, kmi, _event in targets}
+    changed = {(_km_key(km), kmi.id) for km, kmi, _event in targets} | set(ignore)
     wanted = {_kmi_event_type(event["type"], invert_wheel) for _km, _kmi, event in targets}
     buckets = {}
     for km, _kc in display_keymaps:
@@ -2541,7 +2560,7 @@ def keymap_event_clashes(targets):
     for number, (km, kmi, event_dict) in enumerate(targets):
         key = _km_key(km)
         modal = km.is_modal
-        if not _kmi_can_run(modal, kmi, operators):
+        if not _kmi_can_run(modal, kmi, operators) or not keymap_event_changes(kmi, event_dict):
             continue
         event = _kmi_event(SimpleNamespace(**event_dict), invert_wheel)
         if key not in positions:
@@ -2683,6 +2702,144 @@ def keymap_event_plan(targets, give_blocked=False):
     return copies, blocked, copies | (set() if give_blocked else blocked)
 
 
+_KMI_EVENT_NAMES = (
+    "map_type", "type", "value", "shift", "ctrl", "alt", "oskey", "any", "key_modifier", "direction", "hyper",
+)
+
+
+def _keymap_default_event_dict(km, kmi):
+    """The default event of a shortcut as a dict (see `keymap_event_apply`), None for a shortcut of the user."""
+    entry = keymap_default_events(km).get(kmi.id)
+    if kmi.is_user_defined or entry is None or entry[0] != kmi.idname:
+        return None
+    return dict(zip(_KMI_EVENT_NAMES, entry[1]))
+
+
+def _keymap_swap_is_copy(km, kmi, off_ids, event=None):
+    """
+    Whether turning `kmi` on (with the event given, else its own) would make it a copy of another active
+    shortcut of its key map that Blender merges (`keymap_event_copies` does the same for a changed key). The
+    shortcuts that go off in the same swap (`off_ids`) are not counted.
+    """
+    modal = km.is_modal
+    signature = _kmi_merge_signature(kmi, modal, event)
+    signature = ((*signature[0][:3], True), *signature[1:])
+    return any(
+        other.id != kmi.id and other.id not in off_ids and other.active
+        and _kmi_merge_signature(other, modal) == signature
+        for other in km.keymap_items
+    )
+
+
+def _keymap_event_swap_plan(targets):
+    """
+    ({position in `targets`: swap}, {positions held back}) for the shortcuts of a navigation action (orbit, pan,
+    zoom) that get the key by a swap: a sibling in their key map has the wanted event already (see
+    `quick_shortcuts.siblings`), so no key changes and no second shortcut gets the same key. A swap has the
+    sibling `sibling`, `on` whether it changes (it is turned on, or it gets its default key back), `restore` the
+    event it gets back (a sibling that has the wanted event by default but was given another key since: Blender
+    would merge the chosen shortcut with it if that one were given the key, so the sibling is the one that
+    takes it), `off` the other active siblings that go off too (they would outrank the sibling, and the row would
+    show one of them and not the new key: the Industry Compatible Buttons List has three pans) and `acts`. The
+    swap hands over the state of the chosen item:
+    when that one is off nothing is turned on (`acts` is False and nothing changes). A sibling that would be
+    turned on and become a copy of an active shortcut is held back, the target keeps its key. Empty for the
+    other actions. Nothing is changed.
+    """
+    from types import SimpleNamespace
+
+    if _set_key_action is None or not any(entry.mouse for entry in _set_key_action.entries):
+        return {}, set()
+    from bl_keymap_utils import quick_shortcuts
+    siblings = quick_shortcuts.siblings(bpy.context.window_manager.keyconfigs.user, _set_key_action)
+    result = {}
+    held = set()
+    for number, (km, kmi, event) in enumerate(targets):
+        if not keymap_event_changes(kmi, event):
+            continue
+        others = siblings.get((_km_key(km), kmi.id), ())
+        has = [(other, rank, None) for other, rank in others if not keymap_event_changes(other, event)]
+        if not has:
+            for other, rank in others:
+                default = _keymap_default_event_dict(km, other)
+                # Only a sibling that is off: a key that the user gave to a shortcut that is on is never taken back.
+                if default is not None and not other.active and all(
+                        default.get(name) == event.get(name)
+                        for name in ("map_type", "type", "shift", "ctrl", "alt", "oskey", "any", "key_modifier")
+                ):
+                    has.append((other, rank, default))
+        if not has:
+            continue
+        new, new_rank, restore = max(
+            has, key=lambda item: (item[2] is None, item[0].active, tuple(-value for value in item[1])),
+        )
+        if not kmi.active:
+            result[number] = SimpleNamespace(sibling=new, on=False, restore=None, off=[], acts=False)
+            continue
+        off = [other for other, rank in others if other.active and rank < new_rank]
+        if (not new.active or restore) and _keymap_swap_is_copy(
+                km, new, {kmi.id, *(other.id for other in off)}, restore,
+        ):
+            held.add(number)
+            continue
+        result[number] = SimpleNamespace(
+            sibling=new, on=not new.active or restore is not None, restore=restore, off=off, acts=True,
+        )
+    return result, held
+
+
+def keymap_event_resolve(targets, give_blocked=False):
+    """
+    What Set Key does with `targets` ([(key map, item, event dict), ...]): a namespace with `swaps` (see
+    `_keymap_event_swap_plan`), `copies`, `blocked`, `kept` (as `keymap_event_plan`, for the shortcuts that are not
+    swapped, a swap that is held back is a copy), all as positions in `targets`, `switched` the number of other
+    shortcuts that a swap turns on or off (not the targets), `clash_targets` the targets whose new key is looked
+    at for other shortcuts that use it and `ignore` what is left out of those (the siblings that were on the key
+    already). The dialog and the operator both ask this, so the preview and the result agree.
+    """
+    from types import SimpleNamespace
+
+    swaps, held = _keymap_event_swap_plan(targets)
+    rest = [number for number in range(len(targets)) if number not in swaps and number not in held]
+    copies, blocked, kept = keymap_event_plan([targets[number] for number in rest], give_blocked)
+    copies, blocked, kept = ({rest[position] for position in found} for found in (copies, blocked, kept))
+    copies |= held
+    kept |= held
+    # A sibling that is turned on gets a key that other shortcuts may use, one that was on already adds nothing.
+    clash_targets = [
+        target for number, target in enumerate(targets)
+        if (number not in kept and number not in swaps) or (number in swaps and swaps[number].on)
+    ]
+    ignore = {(_km_key(targets[number][0]), swap.sibling.id) for number, swap in swaps.items()}
+    switched = sum(int(swap.on) + len(swap.off) for swap in swaps.values() if swap.acts)
+    return SimpleNamespace(
+        swaps=swaps, copies=copies, blocked=blocked, kept=kept, clash_targets=clash_targets, ignore=ignore,
+        switched=switched,
+    )
+
+
+def keymap_event_apply_all(targets, plan):
+    """
+    Make the changes of `keymap_event_resolve`: the shortcuts that are not kept get their event, the swapped ones
+    swap with their sibling (the target goes off and keeps the key it has). Returns how many targets changed.
+    """
+    changed = 0
+    for number, (_km, kmi, event) in enumerate(targets):
+        if number in plan.swaps:
+            swap = plan.swaps[number]
+            if swap.acts:
+                changed += 1
+                if swap.restore:
+                    keymap_event_apply(swap.sibling, swap.restore)
+                swap.sibling.active = True
+                kmi.active = False
+                for other in swap.off:
+                    other.active = False
+        elif number not in plan.kept and keymap_event_apply(kmi, event):
+            changed += 1
+    return changed
+
+
 # Rows of the preview of the dialog that are listed before the rest is folded into a "and N more" line.
 _SET_KEY_CLASHES_SHOWN = 6
 # The list of the shortcuts: two columns of this many rows, more shortcuts than that are on pages.
@@ -2755,24 +2912,46 @@ def draw_set_key_dialog(layout, op):
     if capture.type == 'NONE':
         sub = layout.row()
         sub.active = False
-        sub.label(text="Click the field, then press the new key or key combination (for example Ctrl K)")
+        if _set_key_action is not None and any(entry.mouse for entry in _set_key_action.entries):
+            # BFA - the drag navigation is on mouse buttons (#7154).
+            sub.label(text="Click the field, then press the new key or mouse button with its modifier keys "
+                      "(for example Alt Middle Mouse)")
+        else:
+            sub.label(text="Click the field, then press the new key or key combination (for example Ctrl K)")
+    elif keymap_set_key_rejects(capture):
+        # BFA - the wheel and the buttons of a 3D mouse cannot be held down for a drag (#7154).
+        layout.label(
+            text=(
+                "Orbit, Pan and Zoom need a key or mouse button that can be held down. "
+                "The wheel and 3D mouse buttons cannot be used"
+            ),
+            icon='WARNING',
+        )
+        changes = 0
     else:
         captured = keymap_capture_event(capture)
         targets = [(km, kmi, keymap_event_for(kmi, captured)) for tick, km, kmi in rows if tick.use]
         # BFA - the shortcuts that would be removed as duplicates keep their key, and so do the ones that another
         # shortcut of the list would put on the same key in one editor unless asked, as `execute` does it (#7154).
-        copies, blocked, kept = keymap_event_plan(targets, op.give_blocked)
+        plan = keymap_event_resolve(targets, op.give_blocked)
+        copies, blocked, kept = plan.copies, plan.blocked, plan.kept
         # BFA - only the shortcuts whose event really changes are counted, not the ones that have the key already.
-        changes = sum(
+        # A swap with a sibling of the navigation actions is a change.
+        changes = sum(1 for swap in plan.swaps.values() if swap.acts) + sum(
             1 for number, (_km, kmi, event) in enumerate(targets)
-            if number not in kept and keymap_event_changes(kmi, event)
+            if number not in kept and number not in plan.swaps and keymap_event_changes(kmi, event)
         )
-        already = sum(1 for _km, kmi, event in targets if not keymap_event_changes(kmi, event))
+        already = sum(
+            1 for number, (_km, kmi, event) in enumerate(targets)
+            if number not in plan.swaps and not keymap_event_changes(kmi, event)
+        )
         _draw_set_key_clashes(
-            layout, [target for number, target in enumerate(targets) if number not in kept], op, len(blocked),
+            layout, plan.clash_targets, op, len(blocked),
             # BFA - "no other shortcut uses this key" is only said when it is true: something is ticked and the
             # key is not taken by a shortcut that would be removed as a duplicate (#7154).
-            bool(targets) and not copies,
+            # BFA - nothing is judged when no shortcut changes: the key is the one they have (#7154).
+            changes > 0 and not copies,
+            plan.ignore,
         )
         if copies:
             layout.label(
@@ -2781,6 +2960,13 @@ def draw_set_key_dialog(layout, op):
                 ).format(len(copies)) if len(copies) > 1 else iface_(
                     "1 shortcut keeps its key: with the new key it would be removed as a duplicate",
                 ),
+                translate=False,
+            )
+        if plan.switched:
+            # BFA - the shortcuts that a swap of a navigation action turns on or off besides the ones of the list.
+            layout.label(
+                text=iface_("{:d} other shortcuts of these editors will be turned on or off").format(plan.switched)
+                if plan.switched > 1 else iface_("1 other shortcut of these editors will be turned on or off"),
                 translate=False,
             )
 
@@ -2842,11 +3028,17 @@ def draw_set_key_dialog(layout, op):
         pages = _set_key_pages()
         page = keymap_set_key_page()
         first = (page - 1) * per_page
-        row = layout.row(align=True)
+        row = layout.row()
         row.label(text=iface_("Shortcuts {:d} to {:d} of {:d}").format(
             first + 1, min(first + per_page, len(rows)), len(rows),
         ), translate=False)
-        row.prop(op, "page", text=iface_("Page {:d} of {:d}").format(page, pages), translate=False)
+        # The label stands in front of the field: inside it, it reads as the value.
+        sub = row.row()
+        sub.alignment = 'RIGHT'
+        sub.label(text=iface_("Page {:d} of {:d}").format(page, pages), translate=False)
+        field = sub.row()
+        field.ui_units_x = 4
+        field.prop(op, "page", text="")
     titles = _set_key_row_titles(rows, title)
     # Two columns for a long list, the dialog must fit in a small window.
     columns = 2 if len(rows) > _SET_KEY_ROWS_PER_COLUMN else 1
@@ -2870,14 +3062,14 @@ def draw_set_key_dialog(layout, op):
         sub.label(text=key if kmi.active else iface_("{:s} (off)").format(key), translate=False)
 
 
-def _draw_set_key_clashes(layout, changing, op, blocked, say_none=True):
+def _draw_set_key_clashes(layout, changing, op, blocked, say_none=True, ignore=()):
     """
     The shortcuts that already use the new key (the preview of the dialog), the safety part. `changing` are the
     shortcuts that really get the key (the same editor warning is made of these only), `blocked` how many
     shortcuts of the list would end up on the same key as another one in the same editor, `say_none` whether the
-    line that says that nothing else uses the key may be drawn.
+    line that says that nothing else uses the key may be drawn, `ignore` see `keymap_event_clashes`.
     """
-    clashes = keymap_event_clashes(changing)
+    clashes = keymap_event_clashes(changing, ignore)
     others = {}
     for _number, km_other, kmi_other, certain, _other_wins in clashes:
         entry = others.setdefault((_km_key(km_other), kmi_other.id), [km_other, kmi_other, False])

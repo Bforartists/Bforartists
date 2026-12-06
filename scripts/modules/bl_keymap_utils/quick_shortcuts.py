@@ -25,10 +25,13 @@ import bpy
 
 __all__ = (
     "GROUPS",
+    "MOUSE_BUTTONS",
     "action_find",
     "actions",
     "event_of",
+    "mouse_only_rejected",
     "resolve",
+    "siblings",
     "count_mismatches",
     "stale_entries",
     "summarize",
@@ -39,21 +42,40 @@ __all__ = (
 # `value`: the event value of the shortcut, so the double click or the release of the same key is not matched.
 # `settings`: ((name, value), ...), the operator settings the shortcut must have, as it reads them (a setting
 # that is not set reads as its default). Only keyboard shortcuts are matched, the buttons of a 3D mouse and the
-# gestures of the tools are not "the key" of an action. A shortcut is tested by the event it has in the key
+# gestures of the tools are not "the key" of an action. The exception is an entry with `mouse` set (the drag
+# navigation of the viewports): it matches the shortcuts that have a real mouse button (`MOUSE_BUTTONS`) and no
+# keyboard key. Never the wheel, the trackpad, the 3D mouse (NDOF) or the mouse move, so they stay out of the
+# action and are never touched. A shortcut is tested by the event it has in the key
 # config the user key map is made from, not by the one it has now: when the user gives a shortcut a mouse
 # button it stays in its action (and shows "Mixed" when the others keep their key).
 # `count` of an action: the number of shortcuts it has in the Bforartists key map, see `stale_entries`.
 # `types`: the event types (keys) the shortcut may have, None for any, and `plain`: it has no modifier key
 # (Shift, Ctrl, Alt, OS key). For the operators that have a second shortcut that is not the action: the Numpad
 # period next to the period, Ctrl Delete next to Delete.
-Entry = collections.namedtuple("Entry", ("idname", "keymaps", "skip", "value", "settings", "types", "plain"))
+# A mouse entry has "siblings": its shortcuts (the same operator and settings) in one key map, the Bforartists key
+# map pans on the middle mouse and on Shift middle mouse. One sibling per key map is the action (`_choose`: of the
+# active ones the one with the fewest modifier keys, the first of them on a tie), the others are alternatives that
+# are not shown. To give the action a key that a sibling has already, the panel makes that sibling the active one
+# and turns the other off (`siblings`), so no two shortcuts of a key map end up on the same key.
+Entry = collections.namedtuple(
+    "Entry", ("idname", "keymaps", "skip", "value", "settings", "types", "plain", "mouse"),
+)
 Action = collections.namedtuple("Action", ("id", "label", "icon", "entries", "count"), defaults=(None,))
 Summary = collections.namedtuple("Summary", ("text", "mixed", "count", "disabled"))
 
 
-def _entry(idname, keymaps=None, skip=(), value='PRESS', types=None, plain=False, **settings):
+# The real mouse buttons: what the drag navigation (orbit, pan, zoom) can have as "the key". Not the wheel, the
+# trackpad, the 3D mouse and the mouse move.
+MOUSE_BUTTONS = (
+    'LEFTMOUSE', 'MIDDLEMOUSE', 'RIGHTMOUSE', 'BUTTON4MOUSE', 'BUTTON5MOUSE', 'BUTTON6MOUSE', 'BUTTON7MOUSE',
+)
+
+
+def _entry(
+    idname, keymaps=None, skip=(), value='PRESS', types=None, plain=False, mouse=False, **settings,
+):
     """An entry of an action: the operator `idname` (always the whole name, there are no wildcards)."""
-    return Entry(idname, keymaps, tuple(skip), value, tuple(sorted(settings.items())), types, plain)
+    return Entry(idname, keymaps, tuple(skip), value, tuple(sorted(settings.items())), types, plain, mouse)
 
 
 def _entries(idnames, **kwargs):
@@ -247,6 +269,28 @@ GROUPS = (
             )),
         ), count=11),
     )),
+    # The drag navigation of the viewports, the same mouse button and modifier keys in every editor that has it.
+    # Not in it on purpose: the wheel and the trackpad (zoom, pan), the 3D mouse, the keys that step the view
+    # (numpad), Dolly, and the second shortcut of an editor that does the same (Shift middle mouse pans too).
+    ("Navigation", (
+        # Only the 3D viewport has an orbit. The Bforartists key map has a second one on a right mouse drag,
+        # it is a drag and not a press, so it stays as it is.
+        Action("orbit", "Orbit View", 'ORBIT_RIGHT', (
+            _entry("view3d.rotate", mouse=True, types=MOUSE_BUTTONS),
+        ), count=1),
+        # The Shift middle mouse of the Bforartists key map (the same in every editor) is a second pan: the
+        # shortcut with the fewest modifier keys is the action, see the siblings above.
+        Action("pan", "Pan View", 'VIEW_PAN', (
+            *_entries((
+                "view3d.move", "view2d.pan", "image.view_pan", "clip.view_pan",
+            ), mouse=True, types=MOUSE_BUTTONS),
+        ), count=5),
+        Action("zoom", "Zoom View", 'VIEW_ZOOM', (
+            *_entries((
+                "view3d.zoom", "view2d.zoom", "image.view_zoom", "clip.view_zoom",
+            ), mouse=True, types=MOUSE_BUTTONS),
+        ), count=5),
+    )),
     ("General", (
         Action("undo", "Undo", 'UNDO', (
             _entry("ed.undo"),
@@ -288,10 +332,11 @@ def event_of(kmi):
 
 def _index(kc):
     """
-    {operator idname: [(key map, item, type, value, plain), ...]} of the keyboard shortcuts of a key config.
-    A shortcut is a keyboard shortcut and has its value by the event it has in the key config the user key map is
-    made from, so one that the user gave a mouse button or another value stays with its action. `type`, `value`
-    and `plain` (no modifier key) are the ones of that event.
+    {operator idname: [(key map, item, type, value, modifiers, is_mouse), ...]} of the keyboard and mouse shortcuts
+    of a key config. A shortcut is a keyboard or a mouse shortcut and has its value by the event it has in the
+    key config the user key map is made from, so one that the user gave a mouse button or another value stays
+    with its action. `type`, `value`, `modifiers` (the number of modifier keys) and `is_mouse` are the ones of that
+    event.
     """
     from rna_keymap_ui import keymap_default_events
 
@@ -304,7 +349,7 @@ def _index(kc):
             map_type = kmi.map_type
             kmi_type = kmi.type
             value = kmi.value
-            plain = not (kmi.shift or kmi.ctrl or kmi.alt or kmi.oskey or getattr(kmi, "hyper", 0))
+            modifiers = sum(1 for flag in (kmi.shift, kmi.ctrl, kmi.alt, kmi.oskey, getattr(kmi, "hyper", 0)) if flag)
             if not kmi.is_user_defined:
                 if defaults is None:
                     defaults = keymap_default_events(km)
@@ -312,23 +357,30 @@ def _index(kc):
                 # An item that is not there (or is another operator there) is judged by what it is now.
                 if entry is not None and entry[0] == kmi.idname:
                     map_type, kmi_type, value = entry[1][:3]
-                    plain = not any(entry[1][3:7])
-            if map_type == 'KEYBOARD':
-                index.setdefault(kmi.idname, []).append((km, kmi, kmi_type, value, plain))
+                    modifiers = sum(1 for flag in entry[1][3:7] if flag)
+            # The wheel, the trackpad and the 3D mouse are in the index too, `_entry_matches` leaves them out.
+            if map_type in {'KEYBOARD', 'MOUSE'}:
+                index.setdefault(kmi.idname, []).append((km, kmi, kmi_type, value, modifiers, map_type == 'MOUSE'))
     return index
 
 
-def _entry_matches(entry, index):
-    """The (key map, item) of the index that belong to the entry, in key map order."""
+def _entry_candidates(entry, index):
+    """[(key map, item, modifiers), ...] of the index that fit the entry, in key map order."""
     found = []
-    for km, kmi, kmi_type, value, plain in index.get(entry.idname, ()):
+    for km, kmi, kmi_type, value, modifiers, is_mouse in index.get(entry.idname, ()):
+        # A keyboard entry takes keys only, a mouse entry the real mouse buttons only.
+        if entry.mouse != is_mouse or (is_mouse and kmi_type not in MOUSE_BUTTONS):
+            continue
+        # A mouse shortcut that the user added is never part of an action: it is not swapped, chosen or turned off.
+        if entry.mouse and kmi.is_user_defined:
+            continue
         if entry.keymaps is not None and km.name not in entry.keymaps:
             continue
         if km.name in entry.skip or value != entry.value:
             continue
         if entry.types is not None and kmi_type not in entry.types:
             continue
-        if entry.plain and not plain:
+        if entry.plain and modifiers:
             continue
         if entry.settings:
             properties = kmi.properties
@@ -342,10 +394,64 @@ def _entry_matches(entry, index):
                     # The operator has no such setting: it is not this variant.
                     break
             else:
-                found.append((km, kmi))
+                found.append((km, kmi, modifiers))
             continue
-        found.append((km, kmi))
+        found.append((km, kmi, modifiers))
     return found
+
+
+def _km_id(km):
+    return (km.name, km.space_type, km.region_type)
+
+
+def _rank(group):
+    """[(item, rank), ...]: the order of `_choose`, lower is better. The rank is (modifiers, place in the key map)."""
+    return [(item, (item[2], place)) for place, item in enumerate(group)]
+
+
+def _choose(group):
+    """
+    The sibling that is the action of a key map: of the active ones the one with the fewest modifier keys, the
+    first in the key map on a tie, so there is always exactly one. When none is active the first of all by the
+    same order (the row then shows as turned off).
+    """
+    ranked = _rank(group)
+    pool = [pair for pair in ranked if pair[0][1].active] or ranked
+    return min(pool, key=lambda pair: pair[1])[0]
+
+
+def _entry_groups(entry, index):
+    """{key map id: [(key map, item, modifiers), ...]} of the candidates of a mouse entry."""
+    groups = {}
+    for item in _entry_candidates(entry, index):
+        groups.setdefault(_km_id(item[0]), []).append(item)
+    return groups
+
+
+def _entry_matches(entry, index):
+    """The (key map, item) of the index that belong to the entry, in key map order."""
+    if not entry.mouse:
+        return [(km, kmi) for km, kmi, _modifiers in _entry_candidates(entry, index)]
+    return [(km, kmi) for km, kmi, _modifiers in (_choose(group) for group in _entry_groups(entry, index).values())]
+
+
+def siblings(kc, action):
+    """
+    {(key map id, item id of the action's shortcut): [(other item, rank), ...]} for the mouse entries of the
+    action, the other items of its key map and entry. Key map id is (name, space type, region type), the rank
+    orders the siblings as `_choose` does (lower first).
+    """
+    index = _index(kc)
+    result = {}
+    for entry in action.entries:
+        if not entry.mouse:
+            continue
+        for group in _entry_groups(entry, index).values():
+            km, chosen, _modifiers = _choose(group)
+            result[(_km_id(km), chosen.id)] = [
+                (item[1], rank) for item, rank in _rank(group) if item[1].id != chosen.id
+            ]
+    return result
 
 
 def resolve(kc, which=None):
@@ -367,6 +473,16 @@ def resolve(kc, which=None):
                     items.append((km, kmi))
         result[action.id] = items
     return result
+
+
+def mouse_only_rejected(action, capture):
+    """
+    Whether the key captured for the action cannot be its key: a drag navigation starts on a key or a real mouse
+    button, the wheel and the buttons of a 3D mouse do not drag. Always False for the other actions.
+    """
+    if not any(entry.mouse for entry in action.entries):
+        return False
+    return capture.map_type == 'NDOF' or (capture.map_type == 'MOUSE' and capture.type not in MOUSE_BUTTONS)
 
 
 def summarize(items):
