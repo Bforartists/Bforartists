@@ -184647,11 +184647,6 @@ msgid "Conflicts"
 msgstr "競合"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Show All Conflicts"
-msgstr "すべての競合を表示"
-
-# BFA - machine translated, please review
 msgid "Conflicts: {:d}"
 msgstr "競合: {:d}"
 

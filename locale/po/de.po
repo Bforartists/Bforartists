@@ -73684,11 +73684,6 @@ msgid "Conflicts"
 msgstr "Konflikte"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Show All Conflicts"
-msgstr "Alle Konflikte anzeigen"
-
-# BFA - machine translated, please review
 msgid "Conflicts: {:d}"
 msgstr "Konflikte: {:d}"
 

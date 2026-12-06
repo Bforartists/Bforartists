@@ -82399,11 +82399,6 @@ msgid "Conflicts"
 msgstr "Conflitos"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Show All Conflicts"
-msgstr "Mostrar todos os conflitos"
-
-# BFA - machine translated, please review
 msgid "Conflicts: {:d}"
 msgstr "Conflitos: {:d}"
 

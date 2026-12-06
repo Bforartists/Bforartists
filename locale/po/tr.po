@@ -136582,11 +136582,6 @@ msgid "Conflicts"
 msgstr "Çakışmalar"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Show All Conflicts"
-msgstr "Tüm çakışmaları göster"
-
-# BFA - machine translated, please review
 msgid "Conflicts: {:d}"
 msgstr "Çakışmalar: {:d}"
 

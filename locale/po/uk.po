@@ -103426,11 +103426,6 @@ msgid "Conflicts"
 msgstr "Конфлікти"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Show All Conflicts"
-msgstr "Показати всі конфлікти"
-
-# BFA - machine translated, please review
 msgid "Conflicts: {:d}"
 msgstr "Конфлікти: {:d}"
 

@@ -180294,11 +180294,6 @@ msgid "Conflicts"
 msgstr "Xung đột"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Show All Conflicts"
-msgstr "Hiện tất cả xung đột"
-
-# BFA - machine translated, please review
 msgid "Conflicts: {:d}"
 msgstr "Xung đột: {:d}"
 

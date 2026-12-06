@@ -167142,11 +167142,6 @@ msgid "Conflicts"
 msgstr "충돌"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Show All Conflicts"
-msgstr "모든 충돌 표시"
-
-# BFA - machine translated, please review
 msgid "Conflicts: {:d}"
 msgstr "충돌: {:d}"
 
