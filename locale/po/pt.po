@@ -153764,11 +153764,6 @@ msgstr "Ações comuns como Mover ou Selecionar tudo, com a tecla de cada uma. A
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Show All Shortcuts"
-msgstr "Mostrar todos os atalhos"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Set Key"
 msgstr "Definir tecla"
 

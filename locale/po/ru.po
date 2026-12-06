@@ -183384,11 +183384,6 @@ msgstr "Частые действия, такие как Переместить 
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Show All Shortcuts"
-msgstr "Показать все сочетания"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Set Key"
 msgstr "Задать клавишу"
 

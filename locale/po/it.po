@@ -84839,11 +84839,6 @@ msgstr "Azioni comuni come Sposta o Seleziona tutto, con il tasto di ciascuna. C
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Show All Shortcuts"
-msgstr "Mostra tutte le scorciatoie"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Set Key"
 msgstr "Imposta tasto"
 

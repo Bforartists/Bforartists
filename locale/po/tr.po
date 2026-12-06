@@ -136790,11 +136790,6 @@ msgstr "Taşı veya Tümünü seç gibi sık kullanılan eylemler ve tuşları. 
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Show All Shortcuts"
-msgstr "Tüm kısayolları göster"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Set Key"
 msgstr "Tuşu ayarla"
 

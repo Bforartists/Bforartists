@@ -183282,11 +183282,6 @@ msgstr "Acciones comunes como Mover o Seleccionar todo, con la tecla de cada una
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Show All Shortcuts"
-msgstr "Mostrar todos los atajos"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Set Key"
 msgstr "Asignar tecla"
 

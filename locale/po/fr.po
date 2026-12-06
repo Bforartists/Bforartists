@@ -182534,11 +182534,6 @@ msgstr "Actions courantes comme Déplacer ou Tout sélectionner, avec leur touch
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Show All Shortcuts"
-msgstr "Afficher tous les raccourcis"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Set Key"
 msgstr "Définir la touche"
 

@@ -183282,11 +183282,6 @@ msgstr "Częste akcje, takie jak Przesuń czy Zaznacz wszystko, z ich klawiszami
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Show All Shortcuts"
-msgstr "Pokaż wszystkie skróty"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Set Key"
 msgstr "Ustaw klawisz"
 
