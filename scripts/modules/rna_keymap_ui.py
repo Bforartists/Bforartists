@@ -3125,8 +3125,9 @@ _caches_signature = None
 # kept is dropped: whatever was done to the key configs meanwhile shows at the first redraw back.
 _CACHES_MAX_IDLE = 0.5
 # Seconds what the editor kept is used at most while it is drawn again and again: bounds how long an edit made from
-# outside the editor can stay unseen. The redraw that finds everything again costs about as much as one before this.
-_CACHES_MAX_AGE = 2.0
+# outside the editor can stay unseen. The redraw that finds everything again costs 20 to 35 ms more than the others,
+# so it is rare on purpose: the pause above already covers the user who went elsewhere and came back.
+_CACHES_MAX_AGE = 10.0
 _caches_last_draw = 0.0
 _caches_hard_cleared = 0.0
 
