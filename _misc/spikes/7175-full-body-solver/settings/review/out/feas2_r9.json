@@ -1,0 +1,234 @@
+[
+ {
+  "rig": "wooden doll",
+  "drag": "D3",
+  "variant": "point",
+  "where": "down",
+  "min_dorsi": -9.2,
+  "dorsi_LR": [
+   -45.4,
+   -45.4
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   0,
+   0
+  ],
+  "knee_fwd_mm": [
+   -269,
+   -269
+  ],
+  "pelvis_rot_deg": 44.4,
+  "active_limits": [
+   "farm_L[0]",
+   "farm_R[0]"
+  ]
+ },
+ {
+  "rig": "wooden doll",
+  "drag": "D3",
+  "variant": "point",
+  "where": "final",
+  "min_dorsi": -9.2,
+  "dorsi_LR": [
+   -43.4,
+   -42.4
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   19.1,
+   18.5
+  ],
+  "knee_lat_mm": [
+   81,
+   80
+  ],
+  "knee_fwd_mm": [
+   -263,
+   -258
+  ],
+  "pelvis_rot_deg": 43.6,
+  "active_limits": [
+   "farm_L[0]",
+   "farm_R[0]"
+  ]
+ },
+ {
+  "rig": "wooden doll",
+  "drag": "D3",
+  "variant": "orient",
+  "where": "down",
+  "min_dorsi": -9.2,
+  "dorsi_LR": [
+   -45.4,
+   -45.4
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   0,
+   0
+  ],
+  "knee_fwd_mm": [
+   -269,
+   -269
+  ],
+  "pelvis_rot_deg": 44.4,
+  "active_limits": [
+   "farm_L[0]",
+   "farm_R[0]"
+  ]
+ },
+ {
+  "rig": "wooden doll",
+  "drag": "D3",
+  "variant": "orient",
+  "where": "final",
+  "min_dorsi": -9.2,
+  "dorsi_LR": [
+   -43.6,
+   -42.1
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   71,
+   72
+  ],
+  "knee_fwd_mm": [
+   -264,
+   -256
+  ],
+  "pelvis_rot_deg": 44.0,
+  "active_limits": [
+   "farm_L[0]",
+   "farm_R[0]"
+  ]
+ },
+ {
+  "rig": "wooden doll",
+  "drag": "D3s",
+  "variant": "point",
+  "where": "down",
+  "min_dorsi": -9.2,
+  "dorsi_LR": [
+   -36.2,
+   -36.2
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   0,
+   0
+  ],
+  "knee_fwd_mm": [
+   -223,
+   -223
+  ],
+  "pelvis_rot_deg": 34.1,
+  "active_limits": [
+   "farm_L[0]",
+   "farm_R[0]"
+  ]
+ },
+ {
+  "rig": "wooden doll",
+  "drag": "D3s",
+  "variant": "point",
+  "where": "final",
+  "min_dorsi": -9.2,
+  "dorsi_LR": [
+   -34.5,
+   -33.0
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   15.3,
+   15.0
+  ],
+  "knee_lat_mm": [
+   74,
+   74
+  ],
+  "knee_fwd_mm": [
+   -216,
+   -208
+  ],
+  "pelvis_rot_deg": 33.4,
+  "active_limits": [
+   "farm_L[0]",
+   "farm_R[0]"
+  ]
+ },
+ {
+  "rig": "wooden doll",
+  "drag": "D3s",
+  "variant": "orient",
+  "where": "down",
+  "min_dorsi": -9.2,
+  "dorsi_LR": [
+   -36.2,
+   -36.2
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   0,
+   0
+  ],
+  "knee_fwd_mm": [
+   -223,
+   -223
+  ],
+  "pelvis_rot_deg": 34.1,
+  "active_limits": [
+   "farm_L[0]",
+   "farm_R[0]"
+  ]
+ },
+ {
+  "rig": "wooden doll",
+  "drag": "D3s",
+  "variant": "orient",
+  "where": "final",
+  "min_dorsi": -9.2,
+  "dorsi_LR": [
+   -34.7,
+   -33.0
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   72,
+   72
+  ],
+  "knee_fwd_mm": [
+   -217,
+   -208
+  ],
+  "pelvis_rot_deg": 33.6,
+  "active_limits": [
+   "farm_L[0]",
+   "farm_R[0]"
+  ]
+ }
+]

@@ -1,0 +1,253 @@
+[
+ {
+  "rig": "Mixamo X Bot",
+  "drag": "D3",
+  "variant": "orient_p20",
+  "where": "down",
+  "min_dorsi": 52.5,
+  "dorsi_LR": [
+   52.5,
+   52.5
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   -173,
+   -111
+  ],
+  "knee_fwd_mm": [
+   283,
+   307
+  ],
+  "pelvis_rot_deg": 20.0,
+  "active_limits": [
+   "farm_L[0]",
+   "foot_L[1]",
+   "farm_R[0]"
+  ]
+ },
+ {
+  "rig": "Mixamo X Bot",
+  "drag": "D3",
+  "variant": "orient_p20",
+  "where": "final",
+  "min_dorsi": 45.9,
+  "dorsi_LR": [
+   45.9,
+   45.9
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   -21,
+   -16
+  ],
+  "knee_fwd_mm": [
+   291,
+   292
+  ],
+  "pelvis_rot_deg": 20.0,
+  "active_limits": [
+   "farm_L[0]",
+   "foot_L[1]",
+   "farm_R[0]",
+   "foot_R[1]"
+  ]
+ },
+ {
+  "rig": "Mixamo X Bot",
+  "drag": "D3",
+  "variant": "back_p20",
+  "where": "down",
+  "min_dorsi": 51.6,
+  "dorsi_LR": [
+   51.6,
+   51.6
+  ],
+  "hips_back_mm": -704,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   0,
+   0
+  ],
+  "knee_fwd_mm": [
+   325,
+   325
+  ],
+  "pelvis_rot_deg": 20.0,
+  "active_limits": [
+   "farm_L[0]",
+   "shin_L[0]",
+   "foot_L[1]",
+   "farm_R[0]",
+   "shin_R[0]",
+   "foot_R[1]"
+  ]
+ },
+ {
+  "rig": "Mixamo X Bot",
+  "drag": "D3",
+  "variant": "back_p20",
+  "where": "final",
+  "min_dorsi": 45.9,
+  "dorsi_LR": [
+   45.9,
+   45.9
+  ],
+  "hips_back_mm": -679,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   93,
+   93
+  ],
+  "knee_fwd_mm": [
+   313,
+   313
+  ],
+  "pelvis_rot_deg": 20.0,
+  "active_limits": [
+   "farm_L[0]",
+   "shin_L[0]",
+   "foot_L[1]",
+   "farm_R[0]",
+   "shin_R[0]",
+   "foot_R[1]"
+  ]
+ },
+ {
+  "rig": "Mixamo X Bot",
+  "drag": "D3s",
+  "variant": "orient_p20",
+  "where": "down",
+  "min_dorsi": 41.2,
+  "dorsi_LR": [
+   41.3,
+   41.3
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   -68,
+   -49
+  ],
+  "knee_fwd_mm": [
+   257,
+   260
+  ],
+  "pelvis_rot_deg": 20.0,
+  "active_limits": [
+   "farm_L[0]",
+   "farm_R[0]"
+  ]
+ },
+ {
+  "rig": "Mixamo X Bot",
+  "drag": "D3s",
+  "variant": "orient_p20",
+  "where": "final",
+  "min_dorsi": 34.7,
+  "dorsi_LR": [
+   34.7,
+   34.7
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   -9,
+   -10
+  ],
+  "knee_fwd_mm": [
+   226,
+   226
+  ],
+  "pelvis_rot_deg": 20.0,
+  "active_limits": [
+   "farm_L[0]",
+   "foot_L[1]",
+   "farm_R[0]",
+   "foot_R[1]"
+  ]
+ },
+ {
+  "rig": "Mixamo X Bot",
+  "drag": "D3s",
+  "variant": "back_p20",
+  "where": "down",
+  "min_dorsi": 40.3,
+  "dorsi_LR": [
+   40.3,
+   40.3
+  ],
+  "hips_back_mm": -579,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   0,
+   0
+  ],
+  "knee_fwd_mm": [
+   262,
+   263
+  ],
+  "pelvis_rot_deg": 20.0,
+  "active_limits": [
+   "farm_L[0]",
+   "shin_L[0]",
+   "farm_R[0]",
+   "shin_R[0]",
+   "foot_R[1]"
+  ]
+ },
+ {
+  "rig": "Mixamo X Bot",
+  "drag": "D3s",
+  "variant": "back_p20",
+  "where": "final",
+  "min_dorsi": 34.7,
+  "dorsi_LR": [
+   34.7,
+   34.7
+  ],
+  "hips_back_mm": -549,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   93,
+   93
+  ],
+  "knee_fwd_mm": [
+   248,
+   247
+  ],
+  "pelvis_rot_deg": 20.0,
+  "active_limits": [
+   "farm_L[0]",
+   "shin_L[0]",
+   "foot_L[1]",
+   "farm_R[0]",
+   "shin_R[0]"
+  ]
+ }
+]

@@ -1,0 +1,70 @@
+[
+ {
+  "rig": "Rigify human (part 1)",
+  "drag": "D3",
+  "variant": "point",
+  "min_dorsi": 51.3,
+  "viol_mm": 0.0,
+  "knee_out_mm": [
+   128,
+   -128
+  ],
+  "hips_moved_back_mm": 0,
+  "hips_drop_m": 0.35,
+  "rest_flex_deg": 5.7
+ },
+ {
+  "rig": "Rigify human (part 1)",
+  "drag": "D3",
+  "variant": "orient",
+  "min_dorsi": null
+ },
+ {
+  "rig": "Rigify human (part 1)",
+  "drag": "D3",
+  "variant": "hips_free_fore_aft",
+  "min_dorsi": 50.3,
+  "viol_mm": 0.0,
+  "knee_out_mm": [
+   133,
+   -134
+  ],
+  "hips_moved_back_mm": 9,
+  "hips_drop_m": 0.35,
+  "rest_flex_deg": 5.7
+ },
+ {
+  "rig": "Rigify human (part 1)",
+  "drag": "D3s",
+  "variant": "point",
+  "min_dorsi": 39.9,
+  "viol_mm": 0.0,
+  "knee_out_mm": [
+   118,
+   -119
+  ],
+  "hips_moved_back_mm": 0,
+  "hips_drop_m": 0.22,
+  "rest_flex_deg": 5.7
+ },
+ {
+  "rig": "Rigify human (part 1)",
+  "drag": "D3s",
+  "variant": "orient",
+  "min_dorsi": null
+ },
+ {
+  "rig": "Rigify human (part 1)",
+  "drag": "D3s",
+  "variant": "hips_free_fore_aft",
+  "min_dorsi": 39.1,
+  "viol_mm": 0.0,
+  "knee_out_mm": [
+   122,
+   -117
+  ],
+  "hips_moved_back_mm": 9,
+  "hips_drop_m": 0.22,
+  "rest_flex_deg": 5.7
+ }
+]

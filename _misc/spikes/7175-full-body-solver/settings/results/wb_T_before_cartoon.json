@@ -1,0 +1,71 @@
+{
+ "key": "cartoon",
+ "setting": "before",
+ "settings": {
+  "limits": "rest46",
+  "class": "M2DLS",
+  "solver": {
+   "w_pin": 300.0,
+   "w_drag": 3.0
+  }
+ },
+ "write_mode": "spike",
+ "blender": "5.4.0 Alpha",
+ "build": "C:\\3D_Stuff\\bfa_build_windows_Release_x64_vc17_Release\\bin\\bforartists.exe",
+ "opened_via": "open_mainfile",
+ "armature": "rig",
+ "K": 1.0,
+ "locked_joints": [
+  "spine3"
+ ],
+ "mesh": {
+  "objects": 1,
+  "vertices_selected": 5092,
+  "vertices_attributed": 9897,
+  "skipped_meshes": [],
+  "n_skipped": 0,
+  "joints_with_dominant_vertices": [
+   "clav_L",
+   "clav_R",
+   "farm_L",
+   "farm_R",
+   "foot_L",
+   "foot_R",
+   "hand_L",
+   "hand_R",
+   "head",
+   "hips",
+   "neck",
+   "shin_L",
+   "shin_R",
+   "spine1",
+   "spine2",
+   "thigh_L",
+   "thigh_R",
+   "toe_L",
+   "toe_R",
+   "uarm_L",
+   "uarm_R"
+  ]
+ },
+ "runs": [
+  {
+   "drag": "D1",
+   "passes_per_step": 5.0,
+   "solver_iters": {
+    "mean": 6.78,
+    "max": 15
+   },
+   "solver_rejected_mean": 3.723,
+   "solver_capped_pct": 0.7,
+   "ms": {
+    "solve_median": 3.099,
+    "write_update_median": 34.567,
+    "total_median": 37.894,
+    "total_p95": 42.402,
+    "total_median_min_of_runs": 37.894,
+    "runs": 5
+   }
+  }
+ ]
+}

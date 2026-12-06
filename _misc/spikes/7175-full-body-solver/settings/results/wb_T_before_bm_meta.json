@@ -1,0 +1,48 @@
+{
+ "key": "bm_meta",
+ "setting": "before",
+ "settings": {
+  "limits": "rest46",
+  "class": "M2DLS",
+  "solver": {
+   "w_pin": 300.0,
+   "w_drag": 3.0
+  }
+ },
+ "write_mode": "spike",
+ "blender": "5.4.0 Alpha",
+ "build": "C:\\3D_Stuff\\bfa_build_windows_Release_x64_vc17_Release\\bin\\bforartists.exe",
+ "opened_via": "open_mainfile (isolated in memory)",
+ "armature": "metarig_jack",
+ "K": "0.087016895",
+ "locked_joints": [],
+ "mesh": {
+  "objects": 0,
+  "vertices_selected": 0,
+  "vertices_attributed": 0,
+  "skipped_meshes": [],
+  "n_skipped": 0,
+  "joints_with_dominant_vertices": [],
+  "note": "no usable vertices"
+ },
+ "runs": [
+  {
+   "drag": "D1",
+   "passes_per_step": 1.0,
+   "solver_iters": {
+    "mean": 6.05,
+    "max": 8
+   },
+   "solver_rejected_mean": 4.983,
+   "solver_capped_pct": 0.0,
+   "ms": {
+    "solve_median": 2.873,
+    "write_update_median": 1.003,
+    "total_median": 3.924,
+    "total_p95": 4.604,
+    "total_median_min_of_runs": 3.919,
+    "runs": 5
+   }
+  }
+ ]
+}

@@ -1,0 +1,26 @@
+[
+ {
+  "rig": "Rigify human (part 1)",
+  "drag": "D3",
+  "variant": "point",
+  "where": "down",
+  "min_dorsi": 30.6,
+  "dorsi_LR": [
+   30.6,
+   30.6
+  ],
+  "hips_back_mm": 0
+ },
+ {
+  "rig": "Rigify human (part 1)",
+  "drag": "D3",
+  "variant": "back",
+  "where": "down",
+  "min_dorsi": -9.2,
+  "dorsi_LR": [
+   -32.0,
+   -32.0
+  ],
+  "hips_back_mm": 664
+ }
+]

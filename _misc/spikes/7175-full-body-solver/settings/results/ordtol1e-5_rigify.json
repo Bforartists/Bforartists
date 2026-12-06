@@ -1,0 +1,328 @@
+{
+ "key": "rigify",
+ "setting": "after_wide",
+ "settings": {
+  "limits": "rest69",
+  "class": "M2DLS2",
+  "solver": {
+   "scheme": "soft",
+   "w_pin": 3000.0,
+   "w_drag": 30.0
+  }
+ },
+ "write_mode": "stable",
+ "blender": "5.4.0 Alpha",
+ "build": "C:\\3D_Stuff\\bfa_build_windows_Release_x64_vc17_Release\\bin\\bforartists.exe",
+ "opened_via": "open_mainfile",
+ "armature": "rig",
+ "K": 1.0,
+ "locked_joints": [],
+ "mesh": {
+  "objects": 1,
+  "vertices_selected": 8601,
+  "vertices_attributed": 40016,
+  "skipped_meshes": [],
+  "n_skipped": 0,
+  "joints_with_dominant_vertices": [
+   "clav_L",
+   "clav_R",
+   "farm_L",
+   "farm_R",
+   "foot_L",
+   "foot_R",
+   "hand_L",
+   "hand_R",
+   "head",
+   "hips",
+   "neck",
+   "shin_L",
+   "shin_R",
+   "spine1",
+   "spine2",
+   "spine3",
+   "thigh_L",
+   "thigh_R",
+   "toe_L",
+   "toe_R",
+   "uarm_L",
+   "uarm_R"
+  ]
+ },
+ "runs": [
+  {
+   "drag": "D1",
+   "passes_per_step": 3.99,
+   "solver_iters": {
+    "mean": 7.88,
+    "max": 15
+   },
+   "solver_rejected_mean": 4.147,
+   "solver_capped_pct": 14.0,
+   "ms": {
+    "solve_median": 3.735,
+    "write_update_median": 18.263,
+    "total_median": 21.789,
+    "total_p95": 27.177,
+    "total_median_min_of_runs": 22.671,
+    "runs": 1
+   },
+   "reach_ratio_max": 0.999,
+   "joint_mm": {
+    "worst_joint": {
+     "mean": 0.0,
+     "p95": 0.0,
+     "max": 0.0
+    },
+    "feet_vs_pin": {
+     "mean": 0.001,
+     "p95": 0.001,
+     "max": 0.001
+    },
+    "drag_vs_target": {
+     "mean": 0.021,
+     "p95": 0.037,
+     "max": 0.037
+    },
+    "hands_vs_pin": null,
+    "solver_drag_vs_target": {
+     "mean": 0.021,
+     "p95": 0.037,
+     "max": 0.037
+    },
+    "solver_feet_vs_pin": {
+     "mean": 0.001,
+     "p95": 0.001,
+     "max": 0.001
+    }
+   },
+   "worst_joint_name": "hand_R",
+   "mesh_worst_joints_mm": {
+    "spine2": 33.88,
+    "spine1": 4.2,
+    "spine3": 2.97,
+    "hips": 2.49,
+    "neck": 1.38
+   },
+   "mesh_mm": {
+    "vs_solver_mean": {
+     "mean": 0.224,
+     "p95": 0.423,
+     "max": 0.424
+    },
+    "vs_solver_max": {
+     "mean": 17.818,
+     "p95": 33.779,
+     "max": 33.88
+    },
+    "rigid95_mean": {
+     "mean": 0.224,
+     "p95": 0.423,
+     "max": 0.424
+    },
+    "rigid95_max": {
+     "mean": 17.818,
+     "p95": 33.779,
+     "max": 33.88
+    },
+    "foot_slip_max": {
+     "mean": 2.739,
+     "p95": 5.563,
+     "max": 5.644
+    },
+    "hand_slip_max": null,
+    "drag_landing_mean": {
+     "mean": 0.021,
+     "p95": 0.037,
+     "max": 0.037
+    },
+    "rest_baseline_all_max": 0.0
+   }
+  },
+  {
+   "drag": "D3",
+   "passes_per_step": 3.99,
+   "solver_iters": {
+    "mean": 4.76,
+    "max": 15
+   },
+   "solver_rejected_mean": 2.59,
+   "solver_capped_pct": 0.0,
+   "ms": {
+    "solve_median": 2.182,
+    "write_update_median": 18.241,
+    "total_median": 20.802,
+    "total_p95": 24.483,
+    "total_median_min_of_runs": 19.685,
+    "runs": 1
+   },
+   "reach_ratio_max": 0.9962,
+   "joint_mm": {
+    "worst_joint": {
+     "mean": 0.0,
+     "p95": 0.0,
+     "max": 0.0
+    },
+    "feet_vs_pin": {
+     "mean": 0.005,
+     "p95": 0.007,
+     "max": 0.009
+    },
+    "drag_vs_target": {
+     "mean": 0.312,
+     "p95": 0.357,
+     "max": 0.737
+    },
+    "hands_vs_pin": null,
+    "solver_drag_vs_target": {
+     "mean": 0.312,
+     "p95": 0.357,
+     "max": 0.737
+    },
+    "solver_feet_vs_pin": {
+     "mean": 0.005,
+     "p95": 0.007,
+     "max": 0.009
+    }
+   },
+   "worst_joint_name": "toe_L",
+   "mesh_worst_joints_mm": {
+    "thigh_L": 2.92,
+    "thigh_R": 2.57,
+    "shin_L": 1.42,
+    "shin_R": 1.25,
+    "neck": 0.6
+   },
+   "mesh_mm": {
+    "vs_solver_mean": {
+     "mean": 0.023,
+     "p95": 0.073,
+     "max": 0.074
+    },
+    "vs_solver_max": {
+     "mean": 0.898,
+     "p95": 2.867,
+     "max": 2.918
+    },
+    "rigid95_mean": {
+     "mean": 0.023,
+     "p95": 0.073,
+     "max": 0.074
+    },
+    "rigid95_max": {
+     "mean": 0.898,
+     "p95": 2.867,
+     "max": 2.918
+    },
+    "foot_slip_max": {
+     "mean": 3.821,
+     "p95": 12.373,
+     "max": 12.611
+    },
+    "hand_slip_max": null,
+    "drag_landing_mean": {
+     "mean": 0.312,
+     "p95": 0.357,
+     "max": 0.737
+    },
+    "rest_baseline_all_max": 0.0
+   }
+  },
+  {
+   "drag": "D5",
+   "passes_per_step": 3.99,
+   "solver_iters": {
+    "mean": 10.62,
+    "max": 15
+   },
+   "solver_rejected_mean": 4.99,
+   "solver_capped_pct": 22.7,
+   "ms": {
+    "solve_median": 4.679,
+    "write_update_median": 17.929,
+    "total_median": 23.168,
+    "total_p95": 27.405,
+    "total_median_min_of_runs": 24.273,
+    "runs": 1
+   },
+   "reach_ratio_max": 0.9995,
+   "joint_mm": {
+    "worst_joint": {
+     "mean": 0.0,
+     "p95": 0.0,
+     "max": 0.0
+    },
+    "feet_vs_pin": {
+     "mean": 0.002,
+     "p95": 0.005,
+     "max": 0.006
+    },
+    "drag_vs_target": {
+     "mean": 0.222,
+     "p95": 0.386,
+     "max": 0.402
+    },
+    "hands_vs_pin": {
+     "mean": 0.001,
+     "p95": 0.005,
+     "max": 0.007
+    },
+    "solver_drag_vs_target": {
+     "mean": 0.222,
+     "p95": 0.386,
+     "max": 0.402
+    },
+    "solver_feet_vs_pin": {
+     "mean": 0.002,
+     "p95": 0.005,
+     "max": 0.006
+    }
+   },
+   "worst_joint_name": "toe_R",
+   "mesh_worst_joints_mm": {
+    "spine2": 6.49,
+    "spine1": 1.34,
+    "hips": 1.06,
+    "thigh_R": 0.99,
+    "thigh_L": 0.97
+   },
+   "mesh_mm": {
+    "vs_solver_mean": {
+     "mean": 0.082,
+     "p95": 0.126,
+     "max": 0.128
+    },
+    "vs_solver_max": {
+     "mean": 4.74,
+     "p95": 6.409,
+     "max": 6.494
+    },
+    "rigid95_mean": {
+     "mean": 0.082,
+     "p95": 0.126,
+     "max": 0.128
+    },
+    "rigid95_max": {
+     "mean": 4.74,
+     "p95": 6.409,
+     "max": 6.494
+    },
+    "foot_slip_max": {
+     "mean": 2.636,
+     "p95": 4.14,
+     "max": 4.192
+    },
+    "hand_slip_max": {
+     "mean": 98.283,
+     "p95": 160.589,
+     "max": 165.161
+    },
+    "drag_landing_mean": {
+     "mean": 0.321,
+     "p95": 0.537,
+     "max": 0.557
+    },
+    "rest_baseline_all_max": 0.0
+   }
+  }
+ ]
+}

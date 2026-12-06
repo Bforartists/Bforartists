@@ -1,0 +1,162 @@
+{
+ "Rigify human (part 1)": {
+  "ratio>=0.98": {
+   "steps_flagged": 228,
+   "steps_drag_over_5mm": 0,
+   "flagged_and_over": 0,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 228
+  },
+  "ratio>=0.995 & elbow at extension limit": {
+   "steps_flagged": 0,
+   "steps_drag_over_5mm": 0,
+   "flagged_and_over": 0,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 0
+  }
+ },
+ "sky": {
+  "ratio>=0.98": {
+   "steps_flagged": 300,
+   "steps_drag_over_5mm": 134,
+   "flagged_and_over": 134,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 166
+  },
+  "ratio>=0.995 & elbow at extension limit": {
+   "steps_flagged": 300,
+   "steps_drag_over_5mm": 134,
+   "flagged_and_over": 134,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 166
+  }
+ },
+ "cartoon character": {
+  "ratio>=0.98": {
+   "steps_flagged": 279,
+   "steps_drag_over_5mm": 0,
+   "flagged_and_over": 0,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 279
+  },
+  "ratio>=0.995 & elbow at extension limit": {
+   "steps_flagged": 0,
+   "steps_drag_over_5mm": 0,
+   "flagged_and_over": 0,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 0
+  }
+ },
+ "Rain v2": {
+  "ratio>=0.98": {
+   "steps_flagged": 300,
+   "steps_drag_over_5mm": 0,
+   "flagged_and_over": 0,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 300
+  },
+  "ratio>=0.995 & elbow at extension limit": {
+   "steps_flagged": 120,
+   "steps_drag_over_5mm": 0,
+   "flagged_and_over": 0,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 120
+  }
+ },
+ "MrBHead": {
+  "ratio>=0.98": {
+   "steps_flagged": 300,
+   "steps_drag_over_5mm": 82,
+   "flagged_and_over": 82,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 218
+  },
+  "ratio>=0.995 & elbow at extension limit": {
+   "steps_flagged": 177,
+   "steps_drag_over_5mm": 82,
+   "flagged_and_over": 82,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 95
+  }
+ },
+ "Mixamo X Bot": {
+  "ratio>=0.98": {
+   "steps_flagged": 300,
+   "steps_drag_over_5mm": 167,
+   "flagged_and_over": 167,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 133
+  },
+  "ratio>=0.995 & elbow at extension limit": {
+   "steps_flagged": 291,
+   "steps_drag_over_5mm": 167,
+   "flagged_and_over": 167,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 124
+  }
+ },
+ "Body Mechanics metarig": {
+  "ratio>=0.98": {
+   "steps_flagged": 300,
+   "steps_drag_over_5mm": 0,
+   "flagged_and_over": 0,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 300
+  },
+  "ratio>=0.995 & elbow at extension limit": {
+   "steps_flagged": 65,
+   "steps_drag_over_5mm": 0,
+   "flagged_and_over": 0,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 65
+  }
+ },
+ "Body Mechanics Jack": {
+  "ratio>=0.98": {
+   "steps_flagged": 300,
+   "steps_drag_over_5mm": 0,
+   "flagged_and_over": 0,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 300
+  },
+  "ratio>=0.995 & elbow at extension limit": {
+   "steps_flagged": 65,
+   "steps_drag_over_5mm": 0,
+   "flagged_and_over": 0,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 65
+  }
+ },
+ "Body Mechanics Jill": {
+  "ratio>=0.98": {
+   "steps_flagged": 300,
+   "steps_drag_over_5mm": 0,
+   "flagged_and_over": 0,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 300
+  },
+  "ratio>=0.995 & elbow at extension limit": {
+   "steps_flagged": 75,
+   "steps_drag_over_5mm": 0,
+   "flagged_and_over": 0,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 75
+  }
+ },
+ "wooden doll": {
+  "ratio>=0.98": {
+   "steps_flagged": 300,
+   "steps_drag_over_5mm": 214,
+   "flagged_and_over": 214,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 86
+  },
+  "ratio>=0.995 & elbow at extension limit": {
+   "steps_flagged": 300,
+   "steps_drag_over_5mm": 214,
+   "flagged_and_over": 214,
+   "over_but_not_flagged": 0,
+   "flagged_but_fine": 86
+  }
+ }
+}

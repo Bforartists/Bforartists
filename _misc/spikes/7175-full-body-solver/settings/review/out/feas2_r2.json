@@ -1,0 +1,208 @@
+[
+ {
+  "rig": "sky",
+  "drag": "D3",
+  "variant": "point",
+  "where": "down",
+  "min_dorsi": ">90 or infeasible",
+  "pin": 56.49,
+  "hip": 113.25,
+  "lim": 0.33
+ },
+ {
+  "rig": "sky",
+  "drag": "D3",
+  "variant": "point",
+  "where": "final",
+  "min_dorsi": ">90 or infeasible",
+  "pin": 55.58,
+  "hip": 64.22,
+  "lim": 0.32
+ },
+ {
+  "rig": "sky",
+  "drag": "D3",
+  "variant": "orient",
+  "where": "down",
+  "min_dorsi": 46.2,
+  "dorsi_LR": [
+   46.3,
+   46.3
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   106,
+   -107
+  ],
+  "knee_fwd_mm": [
+   166,
+   166
+  ],
+  "pelvis_rot_deg": 63.8,
+  "active_limits": [
+   "thigh_L[0]",
+   "foot_L[1]",
+   "foot_R[1]"
+  ]
+ },
+ {
+  "rig": "sky",
+  "drag": "D3",
+  "variant": "orient",
+  "where": "final",
+  "min_dorsi": 39.2,
+  "dorsi_LR": [
+   39.2,
+   39.2
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   -18,
+   18
+  ],
+  "knee_fwd_mm": [
+   158,
+   171
+  ],
+  "pelvis_rot_deg": 74.1,
+  "active_limits": [
+   "foot_L[1]",
+   "thigh_R[2]",
+   "foot_R[1]"
+  ]
+ },
+ {
+  "rig": "sky",
+  "drag": "D3s",
+  "variant": "point",
+  "where": "down",
+  "min_dorsi": 15.0,
+  "dorsi_LR": [
+   15.0,
+   15.0
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   49.5,
+   49.5
+  ],
+  "knee_lat_mm": [
+   113,
+   -113
+  ],
+  "knee_fwd_mm": [
+   96,
+   96
+  ],
+  "pelvis_rot_deg": 82.8,
+  "active_limits": [
+   "thigh_L[0]",
+   "foot_L[1]",
+   "foot_L[2]",
+   "thigh_R[0]",
+   "foot_R[1]",
+   "foot_R[2]"
+  ]
+ },
+ {
+  "rig": "sky",
+  "drag": "D3s",
+  "variant": "point",
+  "where": "final",
+  "min_dorsi": 13.4,
+  "dorsi_LR": [
+   13.4,
+   13.4
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   64.8,
+   32.1
+  ],
+  "knee_lat_mm": [
+   179,
+   -24
+  ],
+  "knee_fwd_mm": [
+   73,
+   98
+  ],
+  "pelvis_rot_deg": 88.4,
+  "active_limits": [
+   "thigh_L[0]",
+   "foot_L[1]",
+   "foot_L[2]",
+   "thigh_R[0]",
+   "foot_R[1]",
+   "foot_R[2]"
+  ]
+ },
+ {
+  "rig": "sky",
+  "drag": "D3s",
+  "variant": "orient",
+  "where": "down",
+  "min_dorsi": 33.8,
+  "dorsi_LR": [
+   33.8,
+   33.8
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   81,
+   -83
+  ],
+  "knee_fwd_mm": [
+   124,
+   124
+  ],
+  "pelvis_rot_deg": 73.2,
+  "active_limits": [
+   "thigh_L[0]",
+   "foot_L[1]",
+   "foot_R[1]"
+  ]
+ },
+ {
+  "rig": "sky",
+  "drag": "D3s",
+  "variant": "orient",
+  "where": "final",
+  "min_dorsi": 25.9,
+  "dorsi_LR": [
+   25.9,
+   25.9
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   4,
+   31
+  ],
+  "knee_fwd_mm": [
+   105,
+   117
+  ],
+  "pelvis_rot_deg": 83.7,
+  "active_limits": [
+   "foot_L[1]",
+   "thigh_R[2]",
+   "foot_R[1]"
+  ]
+ }
+]
