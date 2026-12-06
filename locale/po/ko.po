@@ -167142,11 +167142,6 @@ msgid "Conflicts"
 msgstr "충돌"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Show All Conflicts"
-msgstr "모든 충돌 표시"
-
-# BFA - machine translated, please review
 msgid "Conflicts: {:d}"
 msgstr "충돌: {:d}"
 
@@ -167243,3 +167238,278 @@ msgstr "다른 단축키와 같은 키를 사용하는 단축키만 표시합니
 # BFA - machine translated, please review
 msgid "Show all the shortcuts that share a key with another one"
 msgstr "다른 단축키와 키를 공유하는 모든 단축키 표시"
+
+# BFA - machine translated, please review
+msgid "Quick Shortcuts"
+msgstr "빠른 단축키"
+
+# BFA - machine translated, please review
+msgid "New Key"
+msgstr "새 키"
+
+# BFA - machine translated, please review
+msgid "Set Key"
+msgstr "키 설정"
+
+# BFA - machine translated, please review
+msgid "No shortcut to change"
+msgstr "변경할 단축키가 없습니다"
+
+# BFA - machine translated, please review
+msgid "Click the field, then press the new key or key combination (for example Ctrl K)"
+msgstr "필드를 클릭한 다음 새 키 또는 키 조합을 누르세요(예: Ctrl K)"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d} of {:d} shortcuts will change"
+msgstr "{0:s}: 단축키 {2:d}개 중 {1:d}개가 변경됩니다"
+
+# BFA - machine translated, please review
+msgid "No other shortcut uses this key"
+msgstr "이 키를 사용하는 다른 단축키가 없습니다"
+
+# BFA - machine translated, please review
+msgid "Also used by {:d} other shortcuts"
+msgstr "다른 단축키 {:d}개에서도 사용 중입니다"
+
+# BFA - machine translated, please review
+msgid "and {:d} more"
+msgstr "외 {:d}개"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\": {:d}"
+msgstr "\"{:s}\"의 단축키: {:d}"
+
+# BFA - machine translated, please review
+msgid "Set Key for \"{:s}\""
+msgstr "\"{:s}\"의 키 설정"
+
+# BFA - machine translated, please review
+msgid "No key was pressed, nothing was changed"
+msgstr "키를 누르지 않아 아무것도 변경되지 않았습니다"
+
+# BFA - machine translated, please review
+msgid "No shortcut was ticked, nothing was changed"
+msgstr "선택한 단축키가 없어 아무것도 변경되지 않았습니다"
+
+# BFA - machine translated, please review
+msgid "The shortcuts already have this key, nothing was changed"
+msgstr "단축키가 이미 이 키를 사용하고 있어 아무것도 변경되지 않았습니다"
+
+# BFA - machine translated, please review
+msgid "Changed 1 shortcut"
+msgstr "단축키 1개 변경됨"
+
+# BFA - machine translated, please review
+msgid "Changed {:d} shortcuts"
+msgstr "단축키 {:d}개 변경됨"
+
+# BFA - machine translated, please review
+msgid "The key map has no shortcut for this action"
+msgstr "이 키맵에는 이 동작의 단축키가 없습니다"
+
+# BFA - machine translated, please review
+msgid "Give one key to the ticked shortcuts of the list, and show the other shortcuts that already use it"
+msgstr "목록에서 체크한 단축키에 키 하나를 지정하고, 그 키를 이미 사용하는 다른 단축키를 표시합니다"
+
+# BFA - machine translated, please review
+msgid "Change the key of this action in every editor and mode that uses it"
+msgstr "이 동작의 키를 사용하는 모든 에디터와 모드에서 변경합니다"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" everywhere it is used ({:d} shortcuts)"
+msgstr "\"{:s}\"의 키를 사용되는 모든 곳에서 변경합니다(단축키 {:d}개)"
+
+# BFA - machine translated, please review
+msgid "List only the shortcuts of this action, to see which ones have another key"
+msgstr "이 동작의 단축키만 나열하여 다른 키를 가진 것을 확인합니다"
+
+# BFA - machine translated, please review
+msgid "List all the shortcuts again"
+msgstr "모든 단축키 다시 나열"
+
+# BFA - machine translated, please review
+msgid "The shortcuts of this action have different keys. Click to list them"
+msgstr "이 동작의 단축키들은 키가 서로 다릅니다. 클릭하여 나열"
+
+# BFA - machine translated, please review
+msgid "Give this shortcut the new key. Untick it to leave it as it is"
+msgstr "이 단축키에 새 키를 지정합니다. 체크를 해제하면 그대로 둡니다"
+
+# BFA - machine translated, please review
+msgid "Identifier of the action in the Quick Shortcuts, empty to show all shortcuts again"
+msgstr "빠른 단축키에서 동작의 식별자, 비워 두면 모든 단축키를 다시 표시"
+
+# BFA - machine translated, please review
+msgid "Common actions such as Move or Select All, with the key of each. Change a key there to change it in every editor and mode that uses it"
+msgstr "이동이나 모두 선택 같은 자주 쓰는 동작과 각각의 키. 여기서 키를 바꾸면 그 키를 쓰는 모든 에디터와 모드에서 바뀝니다"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key"
+msgstr "키 설정"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show Shortcuts"
+msgstr "단축키 표시"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Change Quick Shortcut"
+msgstr "빠른 단축키 변경"
+
+# BFA - machine translated, please review
+msgid "Deselect All"
+msgstr "모두 선택 해제"
+
+# BFA - machine translated, please review
+msgid "Box Select"
+msgstr "상자 선택"
+
+# BFA - machine translated, please review
+msgid "Circle Select"
+msgstr "원 선택"
+
+# BFA - machine translated, please review
+msgid "Select More"
+msgstr "더 선택"
+
+# BFA - machine translated, please review
+msgid "Select Less"
+msgstr "덜 선택"
+
+# BFA - machine translated, please review
+msgid "Hide Unselected"
+msgstr "선택 안 한 항목 숨기기"
+
+# BFA - machine translated, please review
+msgid "Reveal Hidden"
+msgstr "숨김 해제"
+
+# BFA - machine translated, please review
+msgid "Frame All"
+msgstr "모두 프레임에 맞춤"
+
+# BFA - machine translated, please review
+msgid "Mixed"
+msgstr "혼합"
+
+# BFA - machine translated, please review
+msgid "Also used by 1 other shortcut"
+msgstr "다른 단축키 1개에서도 사용 중입니다"
+
+# BFA - machine translated, please review
+msgid "Show the {:d} shortcuts"
+msgstr "단축키 {:d}개 표시"
+
+# BFA - machine translated, please review
+msgid "Shortcuts {:d} to {:d} of {:d}"
+msgstr "단축키 {2:d}개 중 {0:d}~{1:d}번째"
+
+# BFA - machine translated, please review
+msgid "Page {:d} of {:d}"
+msgstr "{1:d}페이지 중 {0:d}페이지"
+
+# BFA - machine translated, please review
+msgid "{:s} (off)"
+msgstr "{:s}(꺼짐)"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed in the meantime, nothing was changed"
+msgstr "그동안 단축키가 바뀌어 아무것도 변경되지 않았습니다"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" everywhere it is used (1 shortcut)"
+msgstr "\"{:s}\"의 키를 사용되는 모든 곳에서 변경합니다(단축키 1개)"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by {:d} other shortcuts"
+msgstr "새 키는 다른 단축키 {:d}개에서도 사용 중입니다"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by 1 other shortcut"
+msgstr "새 키는 다른 단축키 1개에서도 사용 중입니다"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts were removed in the meantime"
+msgstr "그동안 단축키 {:d}개가 삭제되었습니다"
+
+# BFA - machine translated, please review
+msgid "1 shortcut was removed in the meantime"
+msgstr "그동안 단축키 1개가 삭제되었습니다"
+
+# BFA - machine translated, please review
+msgid "List the shortcuts that get the new key, to untick the ones that keep theirs"
+msgstr "새 키를 받을 단축키를 나열하여, 기존 키를 유지할 단축키는 체크를 해제할 수 있습니다"
+
+# BFA - machine translated, please review
+msgid "Page of the list of the shortcuts"
+msgstr "단축키 목록의 페이지"
+
+# BFA - machine translated, please review
+msgid "Show the Shortcuts"
+msgstr "단축키 표시"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "단축키 표시"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts of the list share this key in one editor: in each editor only one of them runs"
+msgstr "목록의 단축키 {:d}개가 한 편집기에서 이 키를 공유합니다: 편집기마다 하나만 실행됩니다"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
+msgstr "단축키 {:d}개는 키를 유지합니다. 새 키를 지정하면 중복으로 제거되기 때문입니다"
+
+# BFA - machine translated, please review
+msgid "1 shortcut keeps its key: with the new key it would be removed as a duplicate"
+msgstr "단축키 1개는 키를 유지합니다. 새 키를 지정하면 중복으로 제거되기 때문입니다"
+
+# BFA - machine translated, please review
+msgid "{:d} kept their key, they would have been removed as duplicates"
+msgstr "{:d}개는 중복으로 제거될 예정이어서 키를 유지했습니다"
+
+# BFA - machine translated, please review
+msgid "1 kept its key, it would have been removed as a duplicate"
+msgstr "1개는 중복으로 제거될 예정이어서 키를 유지했습니다"
+
+# BFA - machine translated, please review
+msgid "Also Change the Shortcuts on the Same Key in One Editor"
+msgstr "같은 편집기에서 같은 키가 되는 단축키도 변경"
+
+# BFA - machine translated, please review
+msgid "Also give the new key to the shortcuts that would end up on the same key as another shortcut of the list in one editor, where only one of them runs"
+msgstr "같은 편집기에서 목록의 다른 단축키와 같은 키가 되는 단축키에도 새 키를 지정합니다. 그중 하나만 실행됩니다"
+
+# BFA - machine translated, please review
+msgid "Also change the {:d} shortcuts that would end up on the same key in one editor"
+msgstr "같은 편집기에서 같은 키가 되는 {:d}개의 단축키도 변경"
+
+# BFA - machine translated, please review
+msgid "Also change the 1 shortcut that would end up on the same key as another in one editor"
+msgstr "같은 편집기에서 다른 단축키와 같은 키가 되는 1개의 단축키도 변경"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts of the list share the key in one editor"
+msgstr "목록의 단축키 {:d}개가 한 편집기에서 같은 키를 공유합니다"
+
+# BFA - machine translated, please review
+msgid "{:d} kept their key, in their editor another shortcut of the list has the new one"
+msgstr "{:d}개는 키를 유지했습니다. 해당 편집기에서 목록의 다른 단축키가 새 키를 갖고 있습니다"
+
+# BFA - machine translated, please review
+msgid "1 kept its key, in its editor another shortcut of the list has the new one"
+msgstr "1개는 키를 유지했습니다. 해당 편집기에서 목록의 다른 단축키가 새 키를 갖고 있습니다"
+
+# BFA - machine translated, please review
+msgid "{:d} already have this key"
+msgstr "{:d}개는 이미 이 키입니다"
+
+# BFA - machine translated, please review
+msgid "1 already has this key"
+msgstr "1개는 이미 이 키입니다"
+
+# BFA - machine translated, please review
+msgid "Nothing was changed"
+msgstr "아무것도 변경되지 않았습니다"

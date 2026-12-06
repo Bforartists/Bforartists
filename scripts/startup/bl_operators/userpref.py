@@ -6,6 +6,7 @@ import bpy
 from bpy.types import (
     Operator,
     OperatorFileListElement,
+    PropertyGroup,  # BFA - the ticks of the dialog "Set Key" (#7154).
 )
 from bpy.props import (
     BoolProperty,
@@ -529,6 +530,268 @@ class PREFERENCES_OT_keyitem_conflict_disable(Operator):
             self.report({'INFO'}, rpt_("Disabled \"{:s}\"").format(titles[0]))
         else:
             self.report({'INFO'}, rpt_("Disabled {:d} shortcuts").format(len(titles)))
+        return {'FINISHED'}
+
+
+# BFA - Quick Shortcuts (#7154) and the shared dialog that gives one key to many shortcuts. The shortcuts it is
+# about are handed over by the caller in a session variable of `rna_keymap_ui` (`keymap_set_key_targets_set`),
+# not by properties: the operator only has the ticks.
+class PREFERENCES_PG_keyitems_target(PropertyGroup):
+    use: BoolProperty(
+        name="Change",
+        description="Give this shortcut the new key. Untick it to leave it as it is",
+        default=True,
+    )
+
+
+def _set_key_page_get(self):
+    import rna_keymap_ui
+    return rna_keymap_ui.keymap_set_key_page()
+
+
+def _set_key_page_set(self, value):
+    import rna_keymap_ui
+    rna_keymap_ui.keymap_set_key_page_set(value)
+
+
+# BFA - the report of Set Key is made from one list of sentences, whether something changed or not (#7154).
+def _set_key_report_notes(others, gone, copies, held, shared):
+    """
+    The sentences of the report of `execute` that tell what else is true: shortcuts that use the new key
+    elsewhere, that were removed in the meantime, that kept their key as duplicates or because another one of
+    the list has the new key in their editor, and the shortcuts of the list that share it in one editor (the
+    number of the block of the dialog, it counts the ones that had the key already).
+    """
+    notes = []
+    if others:
+        notes.append(
+            rpt_("The new key is also used by {:d} other shortcuts").format(others) if others > 1 else
+            rpt_("The new key is also used by 1 other shortcut")
+        )
+    if gone:
+        notes.append(
+            rpt_("{:d} shortcuts were removed in the meantime").format(gone) if gone > 1 else
+            rpt_("1 shortcut was removed in the meantime")
+        )
+    if copies:
+        notes.append(
+            rpt_("{:d} kept their key, they would have been removed as duplicates").format(copies) if
+            copies > 1 else rpt_("1 kept its key, it would have been removed as a duplicate")
+        )
+    if shared:
+        # Two or more by definition, a shortcut shares the key with another one.
+        notes.append(rpt_("{:d} shortcuts of the list share the key in one editor").format(shared))
+    if held:
+        notes.append(
+            rpt_("{:d} kept their key, in their editor another shortcut of the list has the new one").format(
+                held,
+            ) if held > 1 else rpt_("1 kept its key, in its editor another shortcut of the list has the new one")
+        )
+    return notes
+
+
+class PREFERENCES_OT_keyitems_set_key(Operator):
+    """Give one key to the ticked shortcuts of the list, and show the other shortcuts that already use it"""
+    bl_idname = "preferences.keyitems_set_key"
+    bl_label = "Set Key"
+    # BFA - it needs the shortcuts that the caller hands over: not for the search or Repeat Last.
+    bl_options = {'INTERNAL'}
+
+    targets: CollectionProperty(type=PREFERENCES_PG_keyitems_target, options={'SKIP_SAVE'})
+    # The list of the shortcuts is folded until it is asked for: the dialog must fit in a small window.
+    show_shortcuts: BoolProperty(
+        name="Show the Shortcuts",
+        description="List the shortcuts that get the new key, to untick the ones that keep theirs",
+        default=False,
+        options={'SKIP_SAVE'},
+    )
+    # BFA - one key for many shortcuts of an editor puts some of them on the same key as another one of the list,
+    # and only one of them runs: they keep their key unless this is ticked, not remembered between uses (#7154).
+    give_blocked: BoolProperty(
+        name="Also Change the Shortcuts on the Same Key in One Editor",
+        description=(
+            "Also give the new key to the shortcuts that would end up on the same key as another shortcut of the "
+            "list in one editor, where only one of them runs"
+        ),
+        default=False,
+        options={'SKIP_SAVE'},
+    )
+    # BFA - the session of the shortcuts the dialog was opened for, see `keymap_set_key_targets_set`.
+    session: IntProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    page: IntProperty(
+        name="Page",
+        description="Page of the list of the shortcuts",
+        min=1,
+        default=1,
+        get=_set_key_page_get,
+        set=_set_key_page_set,
+        options={'SKIP_SAVE'},
+    )
+
+    @classmethod
+    def poll(cls, context):
+        return context.space_data is not None and context.space_data.type == 'PREFERENCES'
+
+    def invoke(self, context, event):
+        import rna_keymap_ui
+        session = rna_keymap_ui.keymap_set_key_targets()
+        if session is None:
+            self.report({'ERROR'}, "No shortcut to change")
+            return {'CANCELLED'}
+        title, items = session
+
+        self.targets.clear()
+        for _ in items:
+            self.targets.add()
+        rna_keymap_ui.keymap_set_key_page_set(1)
+        self.session = rna_keymap_ui.keymap_set_key_serial()
+        # The scratch shortcut of the key field, made once and then reused, with no key.
+        rna_keymap_ui.keymap_capture_item()
+        return context.window_manager.invoke_props_dialog(
+            self,
+            width=int(800 * context.preferences.system.ui_scale),
+            title=iface_("Set Key for \"{:s}\"").format(iface_(title)),
+            confirm_text=iface_("Set Key"),
+            translate=False,
+        )
+
+    def draw(self, context):
+        import rna_keymap_ui
+        rna_keymap_ui.draw_set_key_dialog(self.layout, self)
+
+    def execute(self, context):
+        import rna_keymap_ui
+        session = rna_keymap_ui.keymap_set_key_targets(keep_missing=True)
+        capture = rna_keymap_ui.keymap_capture_item(create=False)
+        if session is None or self.session != rna_keymap_ui.keymap_set_key_serial():
+            self.report({'ERROR'}, "The shortcuts changed in the meantime, nothing was changed")
+            return {'CANCELLED'}
+        if capture is None or len(session[1]) != len(self.targets):
+            self.report({'ERROR'}, "No shortcut to change")
+            return {'CANCELLED'}
+        if capture.type == 'NONE':
+            self.report({'ERROR'}, "No key was pressed, nothing was changed")
+            return {'CANCELLED'}
+
+        captured = rna_keymap_ui.keymap_capture_event(capture)
+        # The shortcuts that were removed since the dialog was opened are left out, the others get the key.
+        gone = sum(1 for tick, item in zip(self.targets, session[1]) if tick.use and item is None)
+        chosen = [
+            (item[0], item[1], rna_keymap_ui.keymap_event_for(item[1], captured))
+            for tick, item in zip(self.targets, session[1]) if tick.use and item is not None
+        ]
+        if not chosen:
+            if gone:
+                self.report({'ERROR'}, "The shortcuts changed in the meantime, nothing was changed")
+            else:
+                self.report({'INFO'}, "No shortcut was ticked, nothing was changed")
+            return {'CANCELLED'}
+
+        # BFA - Blender merges a shortcut that becomes a copy of another one of its key map and the shortcut is
+        # gone, so these are left as they are. The shortcuts that would end up on the same key as another one of the
+        # list in the same editor are left as they are too, unless asked. The same function as the preview of the
+        # dialog, so they agree.
+        copies, blocked, kept = rna_keymap_ui.keymap_event_plan(chosen, self.give_blocked)
+        chosen = [item for number, item in enumerate(chosen) if number not in kept]
+        # The same rules as the preview of the dialog, found before the keys change.
+        shared = len(rna_keymap_ui.keymap_event_shared(chosen))
+        others = len({(km.name, kmi.id) for _n, km, kmi, _c, _w in rna_keymap_ui.keymap_event_clashes(chosen)})
+        # All the edits are made here, so the undo of the Keymap editor takes them back in one step.
+        changed = sum(1 for _km, kmi, event in chosen if rna_keymap_ui.keymap_event_apply(kmi, event))
+
+        context.preferences.is_dirty = True
+        # BFA - one list of what is worth knowing, for a run that changed something and for one that did not, so the
+        # two cannot drift apart (#7154).
+        notes = _set_key_report_notes(others, gone, len(copies), len(kept - copies), shared)
+        if not changed:
+            if notes:
+                # BFA - the notes alone do not say that nothing changed (#7154).
+                self.report({'WARNING'}, ". ".join([rpt_("Nothing was changed")] + notes))
+            else:
+                self.report({'INFO'}, "The shortcuts already have this key, nothing was changed")
+            return {'FINISHED'}
+        # One sentence for what was changed, one for each thing to know about it.
+        text = rpt_("Changed {:d} shortcuts").format(changed) if changed > 1 else rpt_("Changed 1 shortcut")
+        self.report({'WARNING'} if notes else {'INFO'}, ". ".join([text] + notes))
+        return {'FINISHED'}
+
+
+class PREFERENCES_OT_quick_shortcut_change(Operator):
+    """Change the key of this action in every editor and mode that uses it"""
+    bl_idname = "preferences.quick_shortcut_change"
+    bl_label = "Change Quick Shortcut"
+    bl_options = {'INTERNAL'}
+
+    action_id: StringProperty(options={'HIDDEN', 'SKIP_SAVE'})
+
+    @classmethod
+    def description(cls, context, properties):
+        from bl_keymap_utils import quick_shortcuts
+        action = quick_shortcuts.action_find(properties.action_id)
+        if action is None:
+            return tip_("Change the key of this action in every editor and mode that uses it")
+        count = len(quick_shortcuts.resolve(context.window_manager.keyconfigs.user, [action])[action.id])
+        if not count:
+            return tip_("The key map has no shortcut for this action")
+        if count == 1:
+            return tip_("Change the key of \"{:s}\" everywhere it is used (1 shortcut)").format(tip_(action.label))
+        return tip_("Change the key of \"{:s}\" everywhere it is used ({:d} shortcuts)").format(
+            tip_(action.label), count,
+        )
+
+    def invoke(self, context, event):
+        import rna_keymap_ui
+        from bl_keymap_utils import quick_shortcuts
+        action = quick_shortcuts.action_find(self.action_id)
+        items = quick_shortcuts.resolve(context.window_manager.keyconfigs.user, [action])[action.id] if action else []
+        if not items:
+            self.report({'INFO'}, "The key map has no shortcut for this action")
+            return {'CANCELLED'}
+        rna_keymap_ui.keymap_set_key_targets_set(action.label, items)
+        bpy.ops.preferences.keyitems_set_key('INVOKE_DEFAULT')
+        return {'FINISHED'}
+
+
+class PREFERENCES_OT_keyitems_show(Operator):
+    """List only the shortcuts of this action, to see which ones have another key"""
+    bl_idname = "preferences.keyitems_show"
+    bl_label = "Show Shortcuts"
+    bl_options = {'INTERNAL'}
+
+    action_id: StringProperty(
+        name="Action",
+        description="Identifier of the action in the Quick Shortcuts, empty to show all shortcuts again",
+        options={'HIDDEN', 'SKIP_SAVE'},
+    )
+
+    @classmethod
+    def description(cls, context, properties):
+        if not properties.action_id:
+            return tip_("List all the shortcuts again")
+        return tip_("The shortcuts of this action have different keys. Click to list them")
+
+    def execute(self, context):
+        import rna_keymap_ui
+        from bl_keymap_utils import quick_shortcuts
+        action = quick_shortcuts.action_find(self.action_id)
+        if action is None:
+            rna_keymap_ui.keymap_shown_set(None, None)
+            # Also the way out of the filters, see the arrow in front of the search field.
+            context.window_manager.keymap_filter_addons = False
+            context.window_manager.keymap_filter_conflicts = False
+            rna_keymap_ui.keymap_conflict_focus_set(None, None)
+            return {'FINISHED'}
+
+        items = quick_shortcuts.resolve(context.window_manager.keyconfigs.user, [action])[action.id]
+        rna_keymap_ui.keymap_shown_set(action.label, items)
+        # A search or a filter would hide some of them.
+        wm = context.window_manager
+        wm.keymap_filter_addons = False
+        wm.keymap_filter_conflicts = False
+        # The section is folded so the list is in view, it is not hidden.
+        wm.keymap_quick_shortcuts_open = False
+        if getattr(context.space_data, "filter_text", None):
+            context.space_data.filter_text = ""
         return {'FINISHED'}
 
 
@@ -1505,6 +1768,7 @@ class PREFERENCES_OT_filepaths_show(Operator):
 
 
 classes = (
+    PREFERENCES_PG_keyitems_target,  # BFA - before the operator that uses it (#7154).
     PREFERENCES_OT_addon_disable,
     PREFERENCES_OT_addon_enable,
     PREFERENCES_OT_addon_expand,
@@ -1524,6 +1788,9 @@ classes = (
     PREFERENCES_OT_keyitem_conflict_show,  # BFA
     PREFERENCES_OT_keyitem_remove,
     PREFERENCES_OT_keyitem_restore,
+    PREFERENCES_OT_keyitems_set_key,  # BFA - Quick Shortcuts (#7154)
+    PREFERENCES_OT_keyitems_show,  # BFA - Quick Shortcuts (#7154)
+    PREFERENCES_OT_quick_shortcut_change,  # BFA - Quick Shortcuts (#7154)
     PREFERENCES_OT_keymap_undo,  # BFA - Undo and Redo for keymap changes (#7153)
     PREFERENCES_OT_keymap_redo,  # BFA - Undo and Redo for keymap changes (#7153)
     PREFERENCES_OT_keymap_restore,

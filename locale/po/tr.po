@@ -136582,11 +136582,6 @@ msgid "Conflicts"
 msgstr "Çakışmalar"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Show All Conflicts"
-msgstr "Tüm çakışmaları göster"
-
-# BFA - machine translated, please review
 msgid "Conflicts: {:d}"
 msgstr "Çakışmalar: {:d}"
 
@@ -136683,3 +136678,282 @@ msgstr "Başka bir kısayolla aynı tuşu kullanan kısayolları gösterir, bu y
 # BFA - machine translated, please review
 msgid "Show all the shortcuts that share a key with another one"
 msgstr "Başka bir kısayolla tuşu paylaşan tüm kısayolları göster"
+
+# BFA - machine translated, please review
+msgid "Quick Shortcuts"
+msgstr "Hızlı kısayollar"
+
+# BFA - machine translated, please review
+msgid "New Key"
+msgstr "Yeni tuş"
+
+# BFA - machine translated, please review
+msgid "Set Key"
+msgstr "Tuşu ayarla"
+
+# BFA - machine translated, please review
+msgid "No shortcut to change"
+msgstr "Değiştirilecek kısayol yok"
+
+# BFA - machine translated, please review
+msgid "Click the field, then press the new key or key combination (for example Ctrl K)"
+msgstr "Alana tıklayın, sonra yeni tuşa veya tuş birleşimine basın (örneğin Ctrl K)"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d} of {:d} shortcuts will change"
+msgstr "{0:s}: {2:d} kısayoldan {1:d} tanesi değişecek"
+
+# BFA - machine translated, please review
+msgid "No other shortcut uses this key"
+msgstr "Başka hiçbir kısayol bu tuşu kullanmıyor"
+
+# BFA - machine translated, please review
+msgid "Also used by {:d} other shortcuts"
+msgstr "Diğer {:d} kısayol tarafından da kullanılıyor"
+
+# BFA - machine translated, please review
+msgid "and {:d} more"
+msgstr "ve {:d} tane daha"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\": {:d}"
+msgstr "\"{:s}\" kısayolları: {:d}"
+
+# BFA - machine translated, please review
+msgid "Set Key for \"{:s}\""
+msgstr "\"{:s}\" için tuşu ayarla"
+
+# BFA - machine translated, please review
+msgid "No key was pressed, nothing was changed"
+msgstr "Hiçbir tuşa basılmadı, hiçbir şey değiştirilmedi"
+
+# BFA - machine translated, please review
+msgid "No shortcut was ticked, nothing was changed"
+msgstr "Hiçbir kısayol işaretlenmedi, hiçbir şey değiştirilmedi"
+
+# BFA - machine translated, please review
+msgid "The shortcuts already have this key, nothing was changed"
+msgstr "Kısayollar zaten bu tuşa sahip, hiçbir şey değiştirilmedi"
+
+# BFA - machine translated, please review
+msgid "Changed 1 shortcut"
+msgstr "1 kısayol değiştirildi"
+
+# BFA - machine translated, please review
+msgid "Changed {:d} shortcuts"
+msgstr "{:d} kısayol değiştirildi"
+
+# BFA - machine translated, please review
+msgid "The key map has no shortcut for this action"
+msgstr "Tuş haritasında bu eylem için kısayol yok"
+
+# BFA - machine translated, please review
+msgid "Give one key to the ticked shortcuts of the list, and show the other shortcuts that already use it"
+msgstr "Listedeki işaretli kısayollara tek bir tuş ver ve bu tuşu zaten kullanan diğer kısayolları göster"
+
+# BFA - machine translated, please review
+msgid "Change the key of this action in every editor and mode that uses it"
+msgstr "Bu eylemin tuşunu onu kullanan tüm düzenleyicilerde ve kiplerde değiştir"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" everywhere it is used ({:d} shortcuts)"
+msgstr "\"{:s}\" tuşunu kullanıldığı her yerde değiştir ({:d} kısayol)"
+
+# BFA - machine translated, please review
+msgid "List only the shortcuts of this action, to see which ones have another key"
+msgstr "Başka tuşu olanları görmek için yalnızca bu eylemin kısayollarını listele"
+
+# BFA - machine translated, please review
+msgid "List all the shortcuts again"
+msgstr "Tüm kısayolları yeniden listele"
+
+# BFA - machine translated, please review
+msgid "The shortcuts of this action have different keys. Click to list them"
+msgstr "Bu eylemin kısayolları farklı tuşlara sahip. Listelemek için tıklayın"
+
+# BFA - machine translated, please review
+msgid "Give this shortcut the new key. Untick it to leave it as it is"
+msgstr "Bu kısayola yeni tuşu ver. Olduğu gibi bırakmak için işareti kaldırın"
+
+# BFA - machine translated, please review
+msgid "Identifier of the action in the Quick Shortcuts, empty to show all shortcuts again"
+msgstr "Hızlı kısayollardaki eylemin tanımlayıcısı, tüm kısayolları yeniden göstermek için boş bırakın"
+
+# BFA - machine translated, please review
+msgid "Common actions such as Move or Select All, with the key of each. Change a key there to change it in every editor and mode that uses it"
+msgstr "Taşı veya Tümünü seç gibi sık kullanılan eylemler ve tuşları. Buradan bir tuşu değiştirmek, onu kullanan tüm düzenleyicilerde ve kiplerde değiştirir"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key"
+msgstr "Tuşu ayarla"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show Shortcuts"
+msgstr "Kısayolları göster"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Change Quick Shortcut"
+msgstr "Hızlı kısayolu değiştir"
+
+# BFA - machine translated, please review
+msgid "Deselect All"
+msgstr "Tümünün seçimini kaldır"
+
+# BFA - machine translated, please review
+msgid "Box Select"
+msgstr "Kutu seçimi"
+
+# BFA - machine translated, please review
+msgid "Circle Select"
+msgstr "Daire seçimi"
+
+# BFA - machine translated, please review
+msgid "Select More"
+msgstr "Daha fazla seç"
+
+# BFA - machine translated, please review
+msgid "Select Less"
+msgstr "Daha az seç"
+
+# BFA - machine translated, please review
+msgid "Hide Unselected"
+msgstr "Seçilmeyenleri gizle"
+
+# BFA - machine translated, please review
+msgid "Reveal Hidden"
+msgstr "Gizlileri göster"
+
+# BFA - machine translated, please review
+msgid "Frame All"
+msgstr "Tümünü çerçevele"
+
+# BFA - machine translated, please review
+msgid "Undo"
+msgstr "Geri al"
+
+# BFA - machine translated, please review
+msgid "Mixed"
+msgstr "Karışık"
+
+# BFA - machine translated, please review
+msgid "Also used by 1 other shortcut"
+msgstr "Başka 1 kısayol tarafından da kullanılıyor"
+
+# BFA - machine translated, please review
+msgid "Show the {:d} shortcuts"
+msgstr "{:d} kısayolu göster"
+
+# BFA - machine translated, please review
+msgid "Shortcuts {:d} to {:d} of {:d}"
+msgstr "{2:d} kısayoldan {0:d}–{1:d} arası"
+
+# BFA - machine translated, please review
+msgid "Page {:d} of {:d}"
+msgstr "Sayfa {:d} / {:d}"
+
+# BFA - machine translated, please review
+msgid "{:s} (off)"
+msgstr "{:s} (kapalı)"
+
+# BFA - machine translated, please review
+msgid "The shortcuts changed in the meantime, nothing was changed"
+msgstr "Kısayollar bu arada değişti, hiçbir şey değiştirilmedi"
+
+# BFA - machine translated, please review
+msgid "Change the key of \"{:s}\" everywhere it is used (1 shortcut)"
+msgstr "\"{:s}\" tuşunu kullanıldığı her yerde değiştir (1 kısayol)"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by {:d} other shortcuts"
+msgstr "Yeni tuş diğer {:d} kısayol tarafından da kullanılıyor"
+
+# BFA - machine translated, please review
+msgid "The new key is also used by 1 other shortcut"
+msgstr "Yeni tuş başka 1 kısayol tarafından da kullanılıyor"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts were removed in the meantime"
+msgstr "Bu arada {:d} kısayol kaldırıldı"
+
+# BFA - machine translated, please review
+msgid "1 shortcut was removed in the meantime"
+msgstr "Bu arada 1 kısayol kaldırıldı"
+
+# BFA - machine translated, please review
+msgid "List the shortcuts that get the new key, to untick the ones that keep theirs"
+msgstr "Yeni tuşu alacak kısayolları listele, kendi tuşunu koruyacak olanların işaretini kaldırabilmek için"
+
+# BFA - machine translated, please review
+msgid "Page of the list of the shortcuts"
+msgstr "Kısayol listesinin sayfası"
+
+# BFA - machine translated, please review
+msgid "Show the Shortcuts"
+msgstr "Kısayolları göster"
+
+# BFA - machine translated, please review
+msgid "Show the shortcut"
+msgstr "Kısayolu göster"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts of the list share this key in one editor: in each editor only one of them runs"
+msgstr "Listedeki {:d} kısayol bir düzenleyicide bu tuşu paylaşıyor: her düzenleyicide yalnızca biri çalışır"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts keep their key: with the new key they would be removed as duplicates"
+msgstr "{:d} kısayol tuşunu korur: yeni tuşla yinelenen olarak kaldırılırlardı"
+
+# BFA - machine translated, please review
+msgid "1 shortcut keeps its key: with the new key it would be removed as a duplicate"
+msgstr "1 kısayol tuşunu korur: yeni tuşla yinelenen olarak kaldırılırdı"
+
+# BFA - machine translated, please review
+msgid "{:d} kept their key, they would have been removed as duplicates"
+msgstr "{:d} tuşunu korudu, yinelenen olarak kaldırılacaklardı"
+
+# BFA - machine translated, please review
+msgid "1 kept its key, it would have been removed as a duplicate"
+msgstr "1 tuşunu korudu, yinelenen olarak kaldırılacaktı"
+
+# BFA - machine translated, please review
+msgid "Also Change the Shortcuts on the Same Key in One Editor"
+msgstr "Aynı düzenleyicide aynı tuştaki kısayolları da değiştir"
+
+# BFA - machine translated, please review
+msgid "Also give the new key to the shortcuts that would end up on the same key as another shortcut of the list in one editor, where only one of them runs"
+msgstr "Yeni tuşu, bir düzenleyicide listedeki başka bir kısayolla aynı tuşa düşecek kısayollara da ver; bunlardan yalnızca biri çalışır"
+
+# BFA - machine translated, please review
+msgid "Also change the {:d} shortcuts that would end up on the same key in one editor"
+msgstr "Aynı düzenleyicide aynı tuşa düşecek {:d} kısayolu da değiştir"
+
+# BFA - machine translated, please review
+msgid "Also change the 1 shortcut that would end up on the same key as another in one editor"
+msgstr "Aynı düzenleyicide başka biriyle aynı tuşa düşecek 1 kısayolu da değiştir"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts of the list share the key in one editor"
+msgstr "Listedeki {:d} kısayol bir düzenleyicide aynı tuşu paylaşıyor"
+
+# BFA - machine translated, please review
+msgid "{:d} kept their key, in their editor another shortcut of the list has the new one"
+msgstr "{:d} tanesi tuşunu korudu, kendi düzenleyicisinde listedeki başka bir kısayol yeni tuşa sahip"
+
+# BFA - machine translated, please review
+msgid "1 kept its key, in its editor another shortcut of the list has the new one"
+msgstr "1 tanesi tuşunu korudu, kendi düzenleyicisinde listedeki başka bir kısayol yeni tuşa sahip"
+
+# BFA - machine translated, please review
+msgid "{:d} already have this key"
+msgstr "{:d} tanesi zaten bu tuşa sahip"
+
+# BFA - machine translated, please review
+msgid "1 already has this key"
+msgstr "1 tanesi zaten bu tuşa sahip"
+
+# BFA - machine translated, please review
+msgid "Nothing was changed"
+msgstr "Hiçbir şey değiştirilmedi"
