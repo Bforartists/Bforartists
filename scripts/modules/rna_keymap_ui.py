@@ -2614,11 +2614,17 @@ def draw_set_key_dialog(layout, op):
         pages = _set_key_pages()
         page = keymap_set_key_page()
         first = (page - 1) * per_page
-        row = layout.row(align=True)
+        row = layout.row()
         row.label(text=iface_("Shortcuts {:d} to {:d} of {:d}").format(
             first + 1, min(first + per_page, len(rows)), len(rows),
         ), translate=False)
-        row.prop(op, "page", text=iface_("Page {:d} of {:d}").format(page, pages), translate=False)
+        # The label stands in front of the field: inside it, it reads as the value.
+        sub = row.row()
+        sub.alignment = 'RIGHT'
+        sub.label(text=iface_("Page {:d} of {:d}").format(page, pages), translate=False)
+        field = sub.row()
+        field.ui_units_x = 4
+        field.prop(op, "page", text="")
     titles = _set_key_row_titles(rows, title)
     # Two columns for a long list, the dialog must fit in a small window.
     columns = 2 if len(rows) > _SET_KEY_ROWS_PER_COLUMN else 1
