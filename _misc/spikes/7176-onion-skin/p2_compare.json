@@ -1,0 +1,450 @@
+{
+ "S_depth": {
+  "mean_per_channel": [
+   0.0003,
+   0.0001,
+   0.0004,
+   0.0
+  ],
+  "max_per_channel": [
+   68,
+   24,
+   53,
+   0
+  ],
+  "pixels_differing": 14,
+  "pixels_diff_gt8": 14,
+  "pixels_diff_gt32": 9,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": 35.7,
+  "diff_gt8_in_background_pct": 0.0,
+  "bbox_of_diff_gt8": [
+   543,
+   75,
+   671,
+   629
+  ]
+ },
+ "S_naive": {
+  "mean_per_channel": [
+   0.0001,
+   0.0,
+   0.0001,
+   0.0
+  ],
+  "max_per_channel": [
+   26,
+   9,
+   29,
+   0
+  ],
+  "pixels_differing": 9,
+  "pixels_diff_gt8": 6,
+  "pixels_diff_gt32": 0,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": 16.7,
+  "diff_gt8_in_background_pct": 0.0,
+  "bbox_of_diff_gt8": [
+   619,
+   119,
+   660,
+   370
+  ]
+ },
+ "S_xray": {
+  "mean_per_channel": [
+   0.0001,
+   0.0001,
+   0.0002,
+   0.0
+  ],
+  "max_per_channel": [
+   50,
+   22,
+   45,
+   0
+  ],
+  "pixels_differing": 7,
+  "pixels_diff_gt8": 7,
+  "pixels_diff_gt32": 3,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": 42.9,
+  "diff_gt8_in_background_pct": 0.0,
+  "bbox_of_diff_gt8": [
+   543,
+   104,
+   671,
+   629
+  ]
+ },
+ "S_depth_sil": {
+  "mean_per_channel": [
+   0.0013,
+   0.0006,
+   0.0018,
+   0.0013
+  ],
+  "max_per_channel": [
+   217,
+   70,
+   230,
+   172
+  ],
+  "pixels_differing": 26,
+  "pixels_diff_gt8": 26,
+  "pixels_diff_gt32": 22,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": 15.4,
+  "diff_gt8_in_background_pct": 0.0,
+  "bbox_of_diff_gt8": [
+   443,
+   73,
+   723,
+   624
+  ]
+ },
+ "S_skeleton": {
+  "mean_per_channel": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_per_channel": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "pixels_differing": 0,
+  "pixels_diff_gt8": 0,
+  "pixels_diff_gt32": 0,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": null,
+  "diff_gt8_in_background_pct": null,
+  "bbox_of_diff_gt8": null
+ },
+ "S_noghost": {
+  "mean_per_channel": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_per_channel": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "pixels_differing": 0,
+  "pixels_diff_gt8": 0,
+  "pixels_diff_gt32": 0,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": null,
+  "diff_gt8_in_background_pct": null,
+  "bbox_of_diff_gt8": null
+ },
+ "M_depth": {
+  "mean_per_channel": [
+   0.0007,
+   0.0002,
+   0.0005,
+   0.0
+  ],
+  "max_per_channel": [
+   77,
+   32,
+   50,
+   0
+  ],
+  "pixels_differing": 22,
+  "pixels_diff_gt8": 22,
+  "pixels_diff_gt32": 16,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": 18.2,
+  "diff_gt8_in_background_pct": 0.0,
+  "bbox_of_diff_gt8": [
+   592,
+   71,
+   705,
+   694
+  ]
+ },
+ "M_naive": {
+  "mean_per_channel": [
+   0.0001,
+   0.0,
+   0.0001,
+   0.0
+  ],
+  "max_per_channel": [
+   46,
+   11,
+   50,
+   0
+  ],
+  "pixels_differing": 6,
+  "pixels_diff_gt8": 4,
+  "pixels_diff_gt32": 1,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": 0.0,
+  "diff_gt8_in_background_pct": 0.0,
+  "bbox_of_diff_gt8": [
+   611,
+   71,
+   640,
+   537
+  ]
+ },
+ "M_xray": {
+  "mean_per_channel": [
+   0.0003,
+   0.0001,
+   0.0002,
+   0.0
+  ],
+  "max_per_channel": [
+   44,
+   19,
+   40,
+   0
+  ],
+  "pixels_differing": 9,
+  "pixels_diff_gt8": 9,
+  "pixels_diff_gt32": 6,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": 44.4,
+  "diff_gt8_in_background_pct": 0.0,
+  "bbox_of_diff_gt8": [
+   592,
+   100,
+   868,
+   694
+  ]
+ },
+ "M_depth_sil": {
+  "mean_per_channel": [
+   0.0019,
+   0.001,
+   0.0019,
+   0.0014
+  ],
+  "max_per_channel": [
+   167,
+   70,
+   132,
+   223
+  ],
+  "pixels_differing": 35,
+  "pixels_diff_gt8": 35,
+  "pixels_diff_gt32": 32,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": 22.9,
+  "diff_gt8_in_background_pct": 0.0,
+  "bbox_of_diff_gt8": [
+   434,
+   79,
+   881,
+   694
+  ]
+ },
+ "M_skeleton": {
+  "mean_per_channel": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_per_channel": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "pixels_differing": 0,
+  "pixels_diff_gt8": 0,
+  "pixels_diff_gt32": 0,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": null,
+  "diff_gt8_in_background_pct": null,
+  "bbox_of_diff_gt8": null
+ },
+ "M_noghost": {
+  "mean_per_channel": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_per_channel": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "pixels_differing": 0,
+  "pixels_diff_gt8": 0,
+  "pixels_diff_gt32": 0,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": null,
+  "diff_gt8_in_background_pct": null,
+  "bbox_of_diff_gt8": null
+ },
+ "L_depth": {
+  "mean_per_channel": [
+   0.0007,
+   0.0002,
+   0.0006,
+   0.0
+  ],
+  "max_per_channel": [
+   54,
+   23,
+   92,
+   0
+  ],
+  "pixels_differing": 22,
+  "pixels_diff_gt8": 22,
+  "pixels_diff_gt32": 16,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": 18.2,
+  "diff_gt8_in_background_pct": 0.0,
+  "bbox_of_diff_gt8": [
+   422,
+   108,
+   705,
+   373
+  ]
+ },
+ "L_naive": {
+  "mean_per_channel": [
+   0.0001,
+   0.0,
+   0.0001,
+   0.0
+  ],
+  "max_per_channel": [
+   46,
+   11,
+   50,
+   0
+  ],
+  "pixels_differing": 6,
+  "pixels_diff_gt8": 3,
+  "pixels_diff_gt32": 1,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": 0.0,
+  "diff_gt8_in_background_pct": 0.0,
+  "bbox_of_diff_gt8": [
+   611,
+   214,
+   640,
+   430
+  ]
+ },
+ "L_xray": {
+  "mean_per_channel": [
+   0.0002,
+   0.0001,
+   0.0001,
+   0.0
+  ],
+  "max_per_channel": [
+   45,
+   16,
+   45,
+   0
+  ],
+  "pixels_differing": 9,
+  "pixels_diff_gt8": 7,
+  "pixels_diff_gt32": 3,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": 71.4,
+  "diff_gt8_in_background_pct": 0.0,
+  "bbox_of_diff_gt8": [
+   422,
+   116,
+   670,
+   612
+  ]
+ },
+ "L_depth_sil": {
+  "mean_per_channel": [
+   0.0022,
+   0.001,
+   0.0023,
+   0.0013
+  ],
+  "max_per_channel": [
+   217,
+   70,
+   230,
+   185
+  ],
+  "pixels_differing": 39,
+  "pixels_diff_gt8": 39,
+  "pixels_diff_gt32": 37,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": 15.4,
+  "diff_gt8_in_background_pct": 0.0,
+  "bbox_of_diff_gt8": [
+   426,
+   78,
+   816,
+   617
+  ]
+ },
+ "L_skeleton": {
+  "mean_per_channel": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_per_channel": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "pixels_differing": 0,
+  "pixels_diff_gt8": 0,
+  "pixels_diff_gt32": 0,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": null,
+  "diff_gt8_in_background_pct": null,
+  "bbox_of_diff_gt8": null
+ },
+ "L_noghost": {
+  "mean_per_channel": [
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "max_per_channel": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "pixels_differing": 0,
+  "pixels_diff_gt8": 0,
+  "pixels_diff_gt32": 0,
+  "total_pixels": 1024000,
+  "diff_gt8_within_2px_of_silhouette_edge_pct": null,
+  "diff_gt8_in_background_pct": null,
+  "bbox_of_diff_gt8": null
+ },
+ "linewidth": {
+  "mean": 1.53,
+  "max": 255,
+  "pixels_differing": 1536
+ },
+ "linewidth3": {
+  "mean": 1.3388,
+  "max": 255,
+  "pixels_differing": 1344
+ }
+}
