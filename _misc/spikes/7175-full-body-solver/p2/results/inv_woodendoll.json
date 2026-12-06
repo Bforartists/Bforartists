@@ -1,0 +1,98 @@
+{
+ "key": "woodendoll",
+ "running_blender": "5.4.0 Alpha",
+ "file_saved_with": null,
+ "autoexec_pref": false,
+ "autoexec_blocked_this_session": false,
+ "autoexec_message": "",
+ "libraries": [
+  {
+   "name": "woodendoll.blend",
+   "path": "C:\\3D_Stuff\\bfa_spikes\\7175-full-body-solver\\p2\\work\\woodendoll.blend",
+   "exists": true
+  }
+ ],
+ "missing_images": 0,
+ "images": 0,
+ "texts": [],
+ "actions": 0,
+ "armatures": [
+  {
+   "name": "RIG_Woodendoll",
+   "data": "RIG_Woodendoll",
+   "bones": 92,
+   "deform": 69,
+   "non_deform": 23,
+   "with_custom_shape": 57,
+   "likely_controls": 17,
+   "prefixed_helpers": 0,
+   "constraints": 39,
+   "constraint_types": {
+    "IK": 11,
+    "COPY_ROTATION": 26,
+    "LIMIT_LOCATION": 2
+   },
+   "drivers": 6,
+   "drivers_python_expression": 0,
+   "drivers_invalid_without_scripts": 0,
+   "invalid_examples": [],
+   "python_examples": [],
+   "object_props": [],
+   "bone_props": {},
+   "matrix_world_scale": [
+    0.3006,
+    0.3006,
+    0.3006
+   ],
+   "matrix_world_translation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "matrix_world_euler_deg": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "parent": null,
+   "collections": 2,
+   "meshes": [
+    {
+     "name": "Doll char",
+     "base_verts": 20032,
+     "evaluated_verts": 20032,
+     "modifiers": [
+      "ARMATURE",
+      "NODES"
+     ],
+     "subsurf": [],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG_Woodendoll",
+     "armature_mod": true,
+     "vgroups": 69,
+     "shape_keys": 0
+    }
+   ],
+   "mesh_verts_evaluated_total": 20032
+  }
+ ],
+ "objects_total": 27,
+ "mesh_objects": 20,
+ "import_info": {
+  "path": "C:\\3D_Stuff\\bfa_spikes\\7175-full-body-solver\\p2\\work\\woodendoll.blend",
+  "kind": "blend",
+  "open_mainfile_error": "Error: Loading \"C:\\3D_Stuff\\bfa_spikes\\7175-full-body-solver\\p2\\work\\woodendoll.blend\" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data size",
+  "datablocks_in_file": {
+   "objects": 25,
+   "armatures": 1,
+   "meshes": 20,
+   "texts": [],
+   "actions": 0,
+   "collections": 4,
+   "materials": 1,
+   "node_groups": 1
+  },
+  "opened_via": "libraries.load (data blocks only)"
+ }
+}

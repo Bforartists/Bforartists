@@ -1,0 +1,54 @@
+00:01.609  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\woodendoll.blend"
+Error: Loading "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\woodendoll.blend" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data size.
+Error: Loading "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\woodendoll.blend" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data size.
+Error: Loading "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\woodendoll.blend" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data size.
+Error: Loading "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\woodendoll.blend" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, mismatched area space type.
+ABL3 all rules {'agent': 4, 'hips ctrl = waist (deform) instead of waist.001': 3, 'spine3 ctrl = chest instead of None': 4, 'spine2 = mid of body, spine3 = chest head': 5}
+   hips     guess ('waist', 'head')            ctrl waist.001        | agent ('waist', 'head')        waist.001
+   spine1   guess None                         ctrl None             | agent ('body', 'head')         body
+   spine2   guess None                         ctrl None             | agent ('chest', 'head')        chest
+   spine3   guess ('chest', 'head')            ctrl chest            | agent ('chest', 'mid')         None
+   neck     guess ('neck', 'head')             ctrl waist.001        | agent ('neck', 'head')         neck
+   head     guess ('Head', 'head')             ctrl Head             | agent ('Head', 'head')         Head
+   clav_L   guess ('shoulder.L', 'head')       ctrl shoulder.L       | agent ('shoulder.L', 'head')   shoulder.L
+   uarm_L   guess ('arm.L', 'head')            ctrl waist.001        | agent ('arm.L', 'head')        arm.L
+   farm_L   guess ('forearm.L', 'head')        ctrl waist.001        | agent ('forearm.L', 'head')    forearm.L
+   hand_L   guess None                         ctrl None             | agent ('palm.L', 'head')       palm.L
+   thigh_L  guess ('leg.L', 'head')            ctrl waist.001        | agent ('lap.L', 'head')        lap.L
+   shin_L   guess None                         ctrl None             | agent ('leg.L', 'head')        leg.L
+   foot_L   guess ('foot.L', 'head')           ctrl waist.001        | agent ('foot.L', 'head')       foot.L
+   toe_L    guess ('Toe.L', 'head')            ctrl waist.001        | agent ('Toe.L', 'head')        Toe.L
+   clav_R   guess ('shoulder.R.001', 'head')   ctrl shoulder.R.001   | agent ('shoulder.R.001', 'head') shoulder.R.001
+   uarm_R   guess ('arm.R.001', 'head')        ctrl waist.001        | agent ('arm.R.001', 'head')    arm.R.001
+   farm_R   guess ('elbow.R.001', 'head')      ctrl waist.001        | agent ('forearm.R.001', 'head') forearm.R.001
+   hand_R   guess None                         ctrl None             | agent ('palm.R.001', 'head')   palm.R.001
+   thigh_R  guess ('leg.R.001', 'head')        ctrl waist.001        | agent ('lap.R.001', 'head')    lap.R.001
+   shin_R   guess None                         ctrl None             | agent ('leg.R.001', 'head')    leg.R.001
+   foot_R   guess ('foot.R', 'head')           ctrl waist.001        | agent ('foot.R', 'head')       foot.R
+   toe_R    guess ('toe.R', 'head')            ctrl waist.001        | agent ('toe.R', 'head')        toe.R
+ABL3 no added rules {'agent': 11, 'hips ctrl = waist (deform) instead of waist.001': 12, 'spine3 ctrl = chest instead of None': 11, 'spine2 = mid of body, spine3 = chest head': 12}
+   hips     guess ('waist', 'head')            ctrl waist            | agent ('waist', 'head')        waist.001
+   spine1   guess None                         ctrl None             | agent ('body', 'head')         body
+   spine2   guess None                         ctrl None             | agent ('chest', 'head')        chest
+   spine3   guess ('chest', 'head')            ctrl chest            | agent ('chest', 'mid')         None
+   neck     guess ('neck', 'head')             ctrl neck             | agent ('neck', 'head')         neck
+   head     guess ('Head', 'head')             ctrl Head             | agent ('Head', 'head')         Head
+   clav_L   guess ('shoulder.L', 'head')       ctrl shoulder.L       | agent ('shoulder.L', 'head')   shoulder.L
+   uarm_L   guess ('arm.L', 'head')            ctrl arm.L            | agent ('arm.L', 'head')        arm.L
+   farm_L   guess ('forearm.L', 'head')        ctrl forearm.L        | agent ('forearm.L', 'head')    forearm.L
+   hand_L   guess None                         ctrl None             | agent ('palm.L', 'head')       palm.L
+   thigh_L  guess ('leg.L', 'head')            ctrl leg.L            | agent ('lap.L', 'head')        lap.L
+   shin_L   guess None                         ctrl None             | agent ('leg.L', 'head')        leg.L
+   foot_L   guess ('foot.L', 'head')           ctrl foot.L           | agent ('foot.L', 'head')       foot.L
+   toe_L    guess ('Toe.L', 'head')            ctrl Toe.L            | agent ('Toe.L', 'head')        Toe.L
+   clav_R   guess ('shoulder.R.001', 'head')   ctrl shoulder.R.001   | agent ('shoulder.R.001', 'head') shoulder.R.001
+   uarm_R   guess ('arm.R.001', 'head')        ctrl arm.R.001        | agent ('arm.R.001', 'head')    arm.R.001
+   farm_R   guess ('elbow.R.001', 'head')      ctrl elbow.R.001      | agent ('forearm.R.001', 'head') forearm.R.001
+   hand_R   guess None                         ctrl None             | agent ('palm.R.001', 'head')   palm.R.001
+   thigh_R  guess ('leg.R.001', 'head')        ctrl leg.R.001        | agent ('lap.R.001', 'head')    lap.R.001
+   shin_R   guess None                         ctrl None             | agent ('leg.R.001', 'head')    leg.R.001
+   foot_R   guess ('foot.R', 'head')           ctrl foot.R           | agent ('foot.R', 'head')       foot.R
+   toe_R    guess ('toe.R', 'head')            ctrl toe.R            | agent ('toe.R', 'head')        toe.R
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

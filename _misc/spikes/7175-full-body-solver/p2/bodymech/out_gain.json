@@ -1,0 +1,153 @@
+{
+ "key": "bodymech",
+ "src": null,
+ "cfg": "gain",
+ "blender": "5.4.0 Alpha",
+ "open": {
+  "path": "C:\\3D_Stuff\\bfa_spikes\\7175-full-body-solver\\p2\\work\\bodymech.blend",
+  "kind": "blend",
+  "opened_via": "wm.open_mainfile",
+  "isolation": "none (Jill collections are excluded in the file)"
+ },
+ "locks": {},
+ "runs": [
+  {
+   "drag": "D1",
+   "mode": "fix",
+   "updates_per_step": 2.0,
+   "step_ms_median": 8.4,
+   "err_by_iteration": {
+    "0": {
+     "worst": {
+      "mean": 45.59,
+      "max": 81.7
+     },
+     "feet": {
+      "mean": 37.67,
+      "max": 68.12
+     },
+     "dragged": {
+      "mean": 44.85,
+      "max": 81.53
+     }
+    }
+   },
+   "per_joint_max_mm_last": {
+    "hips": 68.1,
+    "spine1": 68.1,
+    "spine2": 68.1,
+    "spine3": 81.7,
+    "neck": 81.7,
+    "head": 73.7,
+    "clav_L": 81.7,
+    "uarm_L": 81.7,
+    "farm_L": 81.7,
+    "hand_L": 81.7,
+    "thigh_L": 68.1,
+    "shin_L": 68.1,
+    "foot_L": 68.1,
+    "toe_L": 68.1,
+    "clav_R": 81.7,
+    "uarm_R": 81.7,
+    "farm_R": 81.7,
+    "hand_R": 81.7,
+    "thigh_R": 68.1,
+    "shin_R": 68.1,
+    "foot_R": 68.1,
+    "toe_R": 68.1
+   }
+  },
+  {
+   "drag": "D3",
+   "mode": "fix",
+   "updates_per_step": 2.0,
+   "step_ms_median": 9.0,
+   "err_by_iteration": {
+    "0": {
+     "worst": {
+      "mean": 0.74,
+      "max": 7.97
+     },
+     "feet": {
+      "mean": 0.39,
+      "max": 2.37
+     },
+     "dragged": {
+      "mean": 7.15,
+      "max": 13.39
+     }
+    }
+   },
+   "per_joint_max_mm_last": {
+    "hips": 0.0,
+    "spine1": 0.0,
+    "spine2": 0.0,
+    "spine3": 0.0,
+    "neck": 0.0,
+    "head": 0.0,
+    "clav_L": 0.0,
+    "uarm_L": 0.0,
+    "farm_L": 4.3,
+    "hand_L": 8.0,
+    "thigh_L": 0.0,
+    "shin_L": 0.0,
+    "foot_L": 0.0,
+    "toe_L": 2.4,
+    "clav_R": 0.0,
+    "uarm_R": 0.0,
+    "farm_R": 2.8,
+    "hand_R": 5.4,
+    "thigh_R": 0.0,
+    "shin_R": 0.0,
+    "foot_R": 0.0,
+    "toe_R": 2.4
+   }
+  },
+  {
+   "drag": "D5",
+   "mode": "fix",
+   "updates_per_step": 2.0,
+   "step_ms_median": 10.9,
+   "err_by_iteration": {
+    "0": {
+     "worst": {
+      "mean": 32.65,
+      "max": 50.01
+     },
+     "feet": {
+      "mean": 27.99,
+      "max": 43.03
+     },
+     "dragged": {
+      "mean": 28.35,
+      "max": 42.9
+     }
+    }
+   },
+   "per_joint_max_mm_last": {
+    "hips": 42.9,
+    "spine1": 42.9,
+    "spine2": 42.9,
+    "spine3": 44.9,
+    "neck": 44.9,
+    "head": 50.0,
+    "clav_L": 44.9,
+    "uarm_L": 44.9,
+    "farm_L": 44.9,
+    "hand_L": 45.0,
+    "thigh_L": 42.9,
+    "shin_L": 42.9,
+    "foot_L": 42.9,
+    "toe_L": 43.0,
+    "clav_R": 44.9,
+    "uarm_R": 44.9,
+    "farm_R": 44.9,
+    "hand_R": 44.9,
+    "thigh_R": 42.9,
+    "shin_R": 42.9,
+    "foot_R": 42.9,
+    "toe_R": 43.0
+   }
+  }
+ ]
+}

@@ -1,0 +1,327 @@
+{
+ "D3 | baseline (spike settings)": {
+  "drag": [
+   48.99,
+   83.31
+  ],
+  "feet": [
+   1.32,
+   2.79
+  ],
+  "hands": null,
+  "last": 71.85,
+  "limit_hits": {
+   "foot_L": 199,
+   "foot_R": 199
+  }
+ },
+ "D3 | no drag clamp": {
+  "drag": [
+   48.99,
+   83.31
+  ],
+  "feet": [
+   1.32,
+   2.79
+  ],
+  "hands": null,
+  "last": 71.85,
+  "limit_hits": {}
+ },
+ "D3 | max_iter 100": {
+  "drag": [
+   48.99,
+   83.31
+  ],
+  "feet": [
+   1.32,
+   2.79
+  ],
+  "hands": null,
+  "last": 71.85,
+  "limit_hits": {}
+ },
+ "D3 | 5 solves per step": {
+  "drag": [
+   48.99,
+   83.31
+  ],
+  "feet": [
+   1.32,
+   2.79
+  ],
+  "hands": null,
+  "last": 71.85,
+  "limit_hits": {}
+ },
+ "D3 | no joint limits at all": {
+  "drag": [
+   7.73,
+   13.68
+  ],
+  "feet": [
+   0.07,
+   0.12
+  ],
+  "hands": null,
+  "last": 4.35,
+  "limit_hits": {}
+ },
+ "D3 | knee limits off only": {
+  "drag": [
+   48.99,
+   83.31
+  ],
+  "feet": [
+   1.32,
+   2.79
+  ],
+  "hands": null,
+  "last": 71.85,
+  "limit_hits": {}
+ },
+ "D3 | w_drag 30": {
+  "drag": [
+   22.21,
+   48.27
+  ],
+  "feet": [
+   5.49,
+   9.45
+  ],
+  "hands": null,
+  "last": 27.32,
+  "limit_hits": {}
+ },
+ "D3 | lam_min 1e-4": {
+  "drag": [
+   46.26,
+   75.23
+  ],
+  "feet": [
+   1.29,
+   2.56
+  ],
+  "hands": null,
+  "last": 63.87,
+  "limit_hits": {}
+ },
+ "D3 | knees pre-bent +5 deg (rest)": {
+  "drag": [
+   36.48,
+   62.44
+  ],
+  "feet": [
+   1.04,
+   2.31
+  ],
+  "hands": null,
+  "last": 50.12,
+  "limit_hits": {}
+ },
+ "D3 | knees pre-bent +10 deg (rest)": {
+  "drag": [
+   25.22,
+   42.87
+  ],
+  "feet": [
+   0.76,
+   1.7
+  ],
+  "hands": null,
+  "last": 35.18,
+  "limit_hits": {}
+ },
+ "D3 | knees pre-bent +20 deg (rest)": {
+  "drag": [
+   6.21,
+   11.2
+  ],
+  "feet": [
+   0.13,
+   0.26
+  ],
+  "hands": null,
+  "last": 4.97,
+  "limit_hits": {}
+ },
+ "D5 | baseline (spike settings)": {
+  "drag": [
+   19.76,
+   43.98
+  ],
+  "feet": [
+   0.03,
+   0.05
+  ],
+  "hands": [
+   0.71,
+   1.8
+  ],
+  "last": 0.01,
+  "limit_hits": {
+   "farm_L": 19,
+   "farm_R": 260
+  }
+ },
+ "D5 | no drag clamp": {
+  "drag": [
+   19.76,
+   43.98
+  ],
+  "feet": [
+   0.03,
+   0.05
+  ],
+  "hands": [
+   0.71,
+   1.8
+  ],
+  "last": 0.01,
+  "limit_hits": {}
+ },
+ "D5 | max_iter 100": {
+  "drag": [
+   19.31,
+   43.84
+  ],
+  "feet": [
+   0.03,
+   0.04
+  ],
+  "hands": [
+   0.7,
+   1.8
+  ],
+  "last": 0.01,
+  "limit_hits": {}
+ },
+ "D5 | 5 solves per step": {
+  "drag": [
+   19.31,
+   43.84
+  ],
+  "feet": [
+   0.03,
+   0.04
+  ],
+  "hands": [
+   0.7,
+   1.8
+  ],
+  "last": 0.01,
+  "limit_hits": {}
+ },
+ "D5 | no joint limits at all": {
+  "drag": [
+   19.04,
+   43.76
+  ],
+  "feet": [
+   0.02,
+   0.04
+  ],
+  "hands": [
+   0.7,
+   1.79
+  ],
+  "last": 0.01,
+  "limit_hits": {}
+ },
+ "D5 | knee limits off only": {
+  "drag": [
+   19.76,
+   43.98
+  ],
+  "feet": [
+   0.03,
+   0.05
+  ],
+  "hands": [
+   0.71,
+   1.8
+  ],
+  "last": 0.01,
+  "limit_hits": {}
+ },
+ "D5 | w_drag 30": {
+  "drag": [
+   5.96,
+   16.6
+  ],
+  "feet": [
+   0.03,
+   0.04
+  ],
+  "hands": [
+   2.03,
+   5.36
+  ],
+  "last": 0.0,
+  "limit_hits": {}
+ },
+ "D5 | lam_min 1e-4": {
+  "drag": [
+   19.99,
+   43.93
+  ],
+  "feet": [
+   0.03,
+   0.07
+  ],
+  "hands": [
+   0.72,
+   1.8
+  ],
+  "last": 0.01,
+  "limit_hits": {}
+ },
+ "D5 | knees pre-bent +5 deg (rest)": {
+  "drag": [
+   19.03,
+   43.62
+  ],
+  "feet": [
+   0.02,
+   0.04
+  ],
+  "hands": [
+   0.71,
+   1.81
+  ],
+  "last": 0.01,
+  "limit_hits": {}
+ },
+ "D5 | knees pre-bent +10 deg (rest)": {
+  "drag": [
+   18.41,
+   43.12
+  ],
+  "feet": [
+   0.02,
+   0.04
+  ],
+  "hands": [
+   0.72,
+   1.8
+  ],
+  "last": 0.01,
+  "limit_hits": {}
+ },
+ "D5 | knees pre-bent +20 deg (rest)": {
+  "drag": [
+   17.3,
+   41.7
+  ],
+  "feet": [
+   0.02,
+   0.03
+  ],
+  "hands": [
+   0.71,
+   1.77
+  ],
+  "last": 0.01,
+  "limit_hits": {}
+ }
+}

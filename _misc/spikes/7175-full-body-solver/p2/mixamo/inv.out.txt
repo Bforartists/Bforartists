@@ -1,0 +1,6 @@
+Error: Version 6100 unsupported, must be 7100 or later
+inventory written C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\results\inv_mixamo.json [('Armature', 67, 67, 0, 0, 24746)]
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+FBX import of 'xbot.fbx' took 11.55 ms
+
+Bforartists quit

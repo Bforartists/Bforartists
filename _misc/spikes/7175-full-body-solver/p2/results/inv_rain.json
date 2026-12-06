@@ -1,0 +1,822 @@
+{
+ "key": "rain",
+ "running_blender": "5.4.0 Alpha",
+ "file_saved_with": null,
+ "autoexec_pref": false,
+ "autoexec_blocked_this_session": false,
+ "autoexec_message": "",
+ "libraries": [
+  {
+   "name": "rain_v2.1.blend",
+   "path": "D:\\LIBRARY\\RIGS\\Rain v2\\rain_v2.1.blend",
+   "exists": true
+  }
+ ],
+ "missing_images": 0,
+ "images": 19,
+ "texts": [
+  {
+   "name": "cloudrig.py",
+   "lines": 1122,
+   "is_module": true,
+   "first": "\"\"\""
+  },
+  {
+   "name": "License",
+   "lines": 3,
+   "is_module": false,
+   "first": "LICENSE"
+  },
+  {
+   "name": "rain.py",
+   "lines": 103,
+   "is_module": true,
+   "first": "# This script has all the features that are exclusive to Rai"
+  }
+ ],
+ "actions": 20,
+ "armatures": [
+  {
+   "name": "RIG-rain",
+   "data": "RIG-Rain_Data",
+   "bones": 2216,
+   "deform": 395,
+   "non_deform": 1821,
+   "with_custom_shape": 1498,
+   "likely_controls": 1490,
+   "prefixed_helpers": 392,
+   "constraints": 2787,
+   "constraint_types": {
+    "ARMATURE": 416,
+    "STRETCH_TO": 335,
+    "COPY_LOCATION": 352,
+    "DAMPED_TRACK": 511,
+    "COPY_ROTATION": 520,
+    "ACTION": 457,
+    "TRANSFORM": 78,
+    "COPY_TRANSFORMS": 35,
+    "IK": 4,
+    "LIMIT_SCALE": 8,
+    "COPY_SCALE": 28,
+    "LIMIT_ROTATION": 11,
+    "LIMIT_LOCATION": 20,
+    "FLOOR": 12
+   },
+   "drivers": 519,
+   "drivers_python_expression": 0,
+   "drivers_invalid_without_scripts": 1,
+   "invalid_examples": [
+    [
+     "pose.bones[\"DEF-Spine3\"].bbone_easeout",
+     "scale-1"
+    ]
+   ],
+   "python_examples": [],
+   "object_props": [
+    "cloud_colors",
+    "cloud_rig",
+    "cycles",
+    "cycles_visibility",
+    "hops",
+    "prev_props",
+    "update"
+   ],
+   "bone_props": {
+    "GRP-Lip_Top.M": [
+     "constraint_active_index"
+    ],
+    "Properties_Character_Rain": [
+     "$Quality",
+     "Dummy_Eyes",
+     "Eye_Dots",
+     "Mask_Arm",
+     "Mask_Leg",
+     "Quality"
+    ],
+    "Properties_Outfit_Default": [
+     "Hair_Ponytail",
+     "Hair_Strand",
+     "Scarf"
+    ],
+    "Properties_IKFK": [
+     "fk_hinge_arm_left",
+     "fk_hinge_arm_right",
+     "fk_hinge_leg_left",
+     "fk_hinge_leg_right",
+     "grab_parent_left",
+     "grab_parent_right",
+     "ik_arm_left",
+     "ik_arm_right",
+     "ik_fingers_left",
+     "ik_fingers_right",
+     "ik_leg_left",
+     "ik_leg_right",
+     "ik_parents_arm_left",
+     "ik_parents_arm_right",
+     "ik_parents_leg_left",
+     "ik_parents_leg_right",
+     "ik_pole_follow_feet",
+     "ik_pole_follow_hands",
+     "ik_spine",
+     "ik_stretch_arms",
+     "ik_stretch_legs",
+     "ik_stretch_spine"
+    ],
+    "Properties_Face": [
+     "eye_target_parents",
+     "head_hinge",
+     "neck_hinge",
+     "rigify_parameters",
+     "sticky_eyelids",
+     "sticky_eyesockets",
+     "teeth_follow_mouth"
+    ],
+    "CT-FK-Thigh.L": [
+     "rot_mode"
+    ],
+    "CT-FK-Thigh.R": [
+     "rot_mode"
+    ],
+    "CT-FK-Upperarm.L": [
+     "rot_mode"
+    ],
+    "CT-FK-Upperarm.R": [
+     "rot_mode"
+    ],
+    "FK-Thigh_Parent.L": [
+     "rot_mode"
+    ],
+    "FK-Thigh.L": [
+     "rot_mode"
+    ],
+    "STR-H-Shin1.L": [
+     "docstring"
+    ],
+    "STR-H-Thigh2.L": [
+     "docstring"
+    ],
+    "DSP-FK-Thigh.L": [
+     "rot_mode"
+    ],
+    "DSP-FK-Thigh_Parent.L": [
+     "rot_mode"
+    ],
+    "FK-Upperarm_Parent.L": [
+     "rot_mode"
+    ],
+    "FK-Upperarm.L": [
+     "rot_mode"
+    ],
+    "STR-H-Forearm2_Tail.L": [
+     "docstring"
+    ],
+    "FK-Hand.L": [
+     "rot_mode"
+    ],
+    "DEF-COR-HLP-Thumb1.L": [
+     "docstring"
+    ],
+    "HLP-Wrist.L": [
+     "docstring"
+    ],
+    "HLP-Wrist2.L": [
+     "docstring"
+    ],
+    "STR-H-Forearm1.L": [
+     "docstring"
+    ],
+    "HLP-Elbow.L": [
+     "docstring"
+    ],
+    "HLP-Elbow2.L": [
+     "docstring"
+    ],
+    "STR-H-Upperarm2.L": [
+     "docstring"
+    ],
+    "P-MCH-Jaw": [
+     "prop"
+    ],
+    "P-MCH-Jaw_Upper": [
+     "docstring"
+    ],
+    "FK-Thigh_Parent.R": [
+     "rot_mode"
+    ],
+    "FK-Thigh.R": [
+     "rot_mode"
+    ],
+    "STR-H-Shin1.R": [
+     "docstring"
+    ],
+    "STR-H-Thigh2.R": [
+     "docstring"
+    ],
+    "DSP-FK-Thigh.R": [
+     "rot_mode"
+    ],
+    "DSP-FK-Thigh_Parent.R": [
+     "rot_mode"
+    ],
+    "FK-Upperarm_Parent.R": [
+     "rot_mode"
+    ],
+    "FK-Upperarm.R": [
+     "rot_mode"
+    ],
+    "STR-H-Forearm2_Tail.R": [
+     "docstring"
+    ],
+    "FK-Hand.R": [
+     "rot_mode"
+    ],
+    "DEF-COR-HLP-Thumb1.R": [
+     "docstring"
+    ],
+    "HLP-Wrist.R": [
+     "docstring"
+    ],
+    "HLP-Wrist2.R": [
+     "docstring"
+    ],
+    "STR-H-Forearm1.R": [
+     "docstring"
+    ],
+    "HLP-Elbow.R": [
+     "docstring"
+    ],
+    "HLP-Elbow2.R": [
+     "docstring"
+    ],
+    "STR-H-Upperarm2.R": [
+     "docstring"
+    ],
+    "IK-P-Hand_Parent.L": [
+     "rot_mode"
+    ],
+    "IK-Hand_Parent.L": [
+     "rot_mode"
+    ],
+    "IK-Hand.L": [
+     "rot_mode"
+    ],
+    "IK-Hand_Loc.L": [
+     "rot_mode"
+    ],
+    "IK-TGT_Stretchy_Foot.L": [
+     "docstring"
+    ],
+    "IK-P-Hand_Parent.R": [
+     "rot_mode"
+    ],
+    "IK-Hand_Parent.R": [
+     "rot_mode"
+    ],
+    "IK-Hand.R": [
+     "rot_mode"
+    ],
+    "IK-Hand_Loc.R": [
+     "rot_mode"
+    ],
+    "IK-TGT_Stretchy_Foot.R": [
+     "docstring"
+    ]
+   },
+   "matrix_world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_translation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "matrix_world_euler_deg": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "parent": null,
+   "collections": 59,
+   "meshes": [
+    {
+     "name": "GEO-rain_body",
+     "base_verts": 10256,
+     "evaluated_verts": 6065,
+     "modifiers": [
+      "MASK",
+      "MASK",
+      "MASK",
+      "ARMATURE",
+      "SUBSURF",
+      "NODES"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 0,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 106,
+     "shape_keys": 72
+    },
+    {
+     "name": "GEO-rain_body_nomask",
+     "base_verts": 10256,
+     "evaluated_verts": 10256,
+     "modifiers": [
+      "ARMATURE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 2,
+       "render": 2,
+       "show_viewport": false
+      }
+     ],
+     "hide_viewport": true,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 109,
+     "shape_keys": 79
+    },
+    {
+     "name": "GEO-rain_eye_cornea",
+     "base_verts": 642,
+     "evaluated_verts": 642,
+     "modifiers": [
+      "MIRROR",
+      "ARMATURE",
+      "LATTICE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 1,
+       "show_viewport": false
+      }
+     ],
+     "hide_viewport": true,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 2,
+     "shape_keys": 3
+    },
+    {
+     "name": "GEO-rain_eye_dots",
+     "base_verts": 32,
+     "evaluated_verts": 32,
+     "modifiers": [
+      "MIRROR",
+      "ARMATURE",
+      "LATTICE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 2,
+       "render": 2,
+       "show_viewport": false
+      }
+     ],
+     "hide_viewport": true,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 2,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-rain_eyebrows",
+     "base_verts": 148,
+     "evaluated_verts": 296,
+     "modifiers": [
+      "MIRROR",
+      "ARMATURE",
+      "LATTICE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 0,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 274,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-rain_eyelashes",
+     "base_verts": 120,
+     "evaluated_verts": 240,
+     "modifiers": [
+      "MIRROR",
+      "ARMATURE",
+      "LATTICE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 0,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 6,
+     "shape_keys": 2
+    },
+    {
+     "name": "GEO-rain_eyes",
+     "base_verts": 1418,
+     "evaluated_verts": 1418,
+     "modifiers": [
+      "ARMATURE",
+      "LATTICE",
+      "SUBSURF",
+      "NODES"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 2,
+       "render": 1,
+       "show_viewport": false
+      }
+     ],
+     "hide_viewport": true,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 2,
+     "shape_keys": 7
+    },
+    {
+     "name": "GEO-rain_eyes_viewport",
+     "base_verts": 1348,
+     "evaluated_verts": 1348,
+     "modifiers": [
+      "ARMATURE",
+      "LATTICE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 0,
+       "render": 1,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 2,
+     "shape_keys": 6
+    },
+    {
+     "name": "GEO-rain_gums_lower",
+     "base_verts": 1542,
+     "evaluated_verts": 3068,
+     "modifiers": [
+      "MIRROR",
+      "ARMATURE",
+      "LATTICE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 0,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 5,
+     "shape_keys": 3
+    },
+    {
+     "name": "GEO-rain_gums_upper",
+     "base_verts": 1542,
+     "evaluated_verts": 3069,
+     "modifiers": [
+      "MIRROR",
+      "ARMATURE",
+      "LATTICE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 0,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 5,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-rain_hair_main",
+     "base_verts": 2204,
+     "evaluated_verts": 2204,
+     "modifiers": [
+      "ARMATURE",
+      "LATTICE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 0,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 279,
+     "shape_keys": 2
+    },
+    {
+     "name": "GEO-rain_hair_ponytail",
+     "base_verts": 579,
+     "evaluated_verts": 579,
+     "modifiers": [
+      "ARMATURE",
+      "LATTICE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 0,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 6,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-rain_hair_strand",
+     "base_verts": 400,
+     "evaluated_verts": 400,
+     "modifiers": [
+      "ARMATURE",
+      "LATTICE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 0,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 3,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-rain_hairband",
+     "base_verts": 480,
+     "evaluated_verts": 480,
+     "modifiers": [
+      "ARMATURE",
+      "LATTICE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 0,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 1,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-rain_head",
+     "base_verts": 6395,
+     "evaluated_verts": 6395,
+     "modifiers": [
+      "ARMATURE",
+      "LATTICE",
+      "CORRECTIVE_SMOOTH",
+      "SUBSURF",
+      "DATA_TRANSFER",
+      "NODES"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 0,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 280,
+     "shape_keys": 25
+    },
+    {
+     "name": "GEO-rain_jeans",
+     "base_verts": 4531,
+     "evaluated_verts": 4531,
+     "modifiers": [
+      "ARMATURE",
+      "CORRECTIVE_SMOOTH",
+      "MASK",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 0,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 46,
+     "shape_keys": 9
+    },
+    {
+     "name": "GEO-rain_scarf",
+     "base_verts": 1285,
+     "evaluated_verts": 1285,
+     "modifiers": [
+      "ARMATURE",
+      "CORRECTIVE_SMOOTH",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 0,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 453,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-rain_shoes",
+     "base_verts": 6634,
+     "evaluated_verts": 6634,
+     "modifiers": [
+      "ARMATURE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 0,
+       "render": 1,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 12,
+     "shape_keys": 9
+    },
+    {
+     "name": "GEO-rain_tongue",
+     "base_verts": 275,
+     "evaluated_verts": 275,
+     "modifiers": [
+      "ARMATURE",
+      "LATTICE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 0,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 2,
+     "shape_keys": 2
+    },
+    {
+     "name": "GEO-rain_top",
+     "base_verts": 1632,
+     "evaluated_verts": 1632,
+     "modifiers": [
+      "ARMATURE",
+      "CORRECTIVE_SMOOTH",
+      "SOLIDIFY",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 0,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-rain",
+     "armature_mod": true,
+     "vgroups": 28,
+     "shape_keys": 17
+    }
+   ],
+   "mesh_verts_evaluated_total": 50849
+  }
+ ],
+ "objects_total": 75,
+ "mesh_objects": 71,
+ "import_info": {
+  "path": "D:\\LIBRARY\\RIGS\\Rain v2\\rain_v2.1.blend",
+  "kind": "blend",
+  "open_mainfile_error": "Error: Loading \"D:\\LIBRARY\\RIGS\\Rain v2\\rain_v2.1.blend\" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data size.",
+  "datablocks_in_file": {
+   "objects": 73,
+   "armatures": 1,
+   "meshes": 71,
+   "texts": [
+    "rain.py",
+    "License",
+    "cloudrig.py"
+   ],
+   "actions": 20,
+   "collections": 13,
+   "materials": 23,
+   "node_groups": 0
+  },
+  "opened_via": "libraries.load (data blocks only)"
+ }
+}

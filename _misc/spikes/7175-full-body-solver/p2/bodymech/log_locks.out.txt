@@ -1,0 +1,20 @@
+00:00.797  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend"
+LK torso              mode QUATERNION lockrot ... lockloc ... lockscale ... ik_lock_rot (False, False, False) limits []
+LK hips               mode QUATERNION lockrot ... lockloc ... lockscale ... ik_lock_rot (False, False, False) limits []
+LK chest              mode QUATERNION lockrot ... lockloc ... lockscale ... ik_lock_rot (False, False, False) limits []
+LK neck               mode QUATERNION lockrot ... lockloc ... lockscale ... ik_lock_rot (False, False, False) limits []
+LK head               mode QUATERNION lockrot ... lockloc ... lockscale ... ik_lock_rot (False, False, False) limits []
+LK shoulder.L         mode YXZ        lockrot ... lockloc ... lockscale ... ik_lock_rot (False, False, False) limits []
+LK upper_arm_fk.L     mode QUATERNION lockrot ... lockloc ... lockscale ... ik_lock_rot (False, False, False) limits []
+LK forearm_fk.L       mode QUATERNION lockrot ... lockloc ... lockscale ... ik_lock_rot (False, False, False) limits []
+LK hand_fk.L          mode QUATERNION lockrot ... lockloc xxx lockscale ... ik_lock_rot (False, False, False) limits []
+LK thigh_fk.L         mode QUATERNION lockrot ... lockloc ... lockscale ... ik_lock_rot (False, False, False) limits []
+LK shin_fk.L          mode QUATERNION lockrot ... lockloc ... lockscale ... ik_lock_rot (False, False, False) limits []
+LK foot_fk.L          mode QUATERNION lockrot ... lockloc xxx lockscale ... ik_lock_rot (False, False, False) limits []
+LK toe.L              mode QUATERNION lockrot ... lockloc ... lockscale ... ik_lock_rot (False, False, False) limits []
+LK tweak_spine        mode ZXY        lockrot x.x lockloc ... lockscale .x. ik_lock_rot (False, False, False) limits []
+LK upper_arm_tweak.L  mode ZXY        lockrot x.x lockloc ... lockscale .x. ik_lock_rot (False, False, False) limits []
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+scripts disabled for "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend", skipping 'rig_ui.py'
+
+Bforartists quit

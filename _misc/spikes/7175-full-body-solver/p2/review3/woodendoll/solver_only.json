@@ -1,0 +1,56 @@
+{
+ "D3 w_drag=3 hand_pins=True": {
+  "miss_mean": 10.03,
+  "miss_max": 17.45,
+  "pin_err_max": 0.26,
+  "feet_pin_err_max": 0.26
+ },
+ "D3 w_drag=30 hand_pins=True": {
+  "miss_mean": 0.61,
+  "miss_max": 1.69,
+  "pin_err_max": 0.24,
+  "feet_pin_err_max": 0.24
+ },
+ "D3 w_drag=300 hand_pins=True": {
+  "miss_mean": 0.04,
+  "miss_max": 0.14,
+  "pin_err_max": 0.13,
+  "feet_pin_err_max": 0.13
+ },
+ "D5 w_drag=3 hand_pins=True": {
+  "miss_mean": 26.28,
+  "miss_max": 49.67,
+  "pin_err_max": 2.11,
+  "feet_pin_err_max": 0.14
+ },
+ "D5 w_drag=3 hand_pins=False": {
+  "miss_mean": 7.93,
+  "miss_max": 15.63,
+  "pin_err_max": 0.18,
+  "feet_pin_err_max": 0.18
+ },
+ "D5 w_drag=30 hand_pins=True": {
+  "miss_mean": 9.56,
+  "miss_max": 21.59,
+  "pin_err_max": 6.0,
+  "feet_pin_err_max": 0.13
+ },
+ "D5 w_drag=30 hand_pins=False": {
+  "miss_mean": 0.6,
+  "miss_max": 1.49,
+  "pin_err_max": 0.13,
+  "feet_pin_err_max": 0.13
+ },
+ "D5 w_drag=300 hand_pins=True": {
+  "miss_mean": 1.66,
+  "miss_max": 4.16,
+  "pin_err_max": 9.44,
+  "feet_pin_err_max": 0.1
+ },
+ "D5 w_drag=300 hand_pins=False": {
+  "miss_mean": 0.04,
+  "miss_max": 0.14,
+  "pin_err_max": 0.08,
+  "feet_pin_err_max": 0.08
+ }
+}

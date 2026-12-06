@@ -1,0 +1,30 @@
+00:00.406  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend"
+L root                       par None                     head (0.000 0.000 0.000) deform 0 shape 1 lockloc ... cons []
+L shoulder.L                 par ORG-spine.003            head (0.183 -0.684 16.058) deform 0 shape 1 lockloc ... cons []
+L shoulder.R                 par ORG-spine.003            head (-0.183 -0.684 16.058) deform 0 shape 1 lockloc ... cons []
+L MCH-torso.parent           par None                     head (0.000 -0.163 10.245) deform 0 shape 0 lockloc xxx cons [('ARMATURE', '', 1.0)]
+L torso                      par MCH-torso.parent         head (0.000 -0.222 10.880) deform 0 shape 1 lockloc ... cons []
+L hips                       par torso                    head (0.000 0.004 12.934) deform 0 shape 1 lockloc ... cons []
+L chest                      par torso                    head (0.000 0.004 12.934) deform 0 shape 1 lockloc ... cons []
+L MCH-spine.001              par torso                    head (0.000 0.004 12.934) deform 0 shape 0 lockloc xxx cons [('COPY_TRANSFORMS', 'hips', 0.5)]
+L MCH-spine                  par MCH-spine.001            head (-0.000 -0.281 11.514) deform 0 shape 0 lockloc xxx cons [('COPY_TRANSFORMS', 'hips', 0.5)]
+L tweak_spine                par MCH-spine                head (0.000 -0.163 10.245) deform 0 shape 1 lockloc ... cons []
+L tweak_spine.001            par MCH-spine                head (-0.000 -0.281 11.514) deform 0 shape 1 lockloc ... cons []
+L MCH-WGT-hips               par MCH-spine                head (0.000 -0.163 10.245) deform 0 shape 0 lockloc xxx cons []
+L MCH-spine.002              par torso                    head (0.000 0.004 12.934) deform 0 shape 0 lockloc xxx cons [('COPY_TRANSFORMS', 'chest', 0.5)]
+L tweak_spine.002            par MCH-pivot                head (0.000 0.004 12.934) deform 0 shape 1 lockloc ... cons []
+L MCH-spine.003              par MCH-spine.002            head (0.000 0.212 14.640) deform 0 shape 0 lockloc xxx cons [('COPY_TRANSFORMS', 'chest', 0.5)]
+L MCH-ROT-neck               par MCH-spine.003            head (0.000 0.114 16.064) deform 0 shape 0 lockloc xxx cons [('COPY_ROTATION', 'torso', 0.5), ('COPY_SCALE', 'torso', 1.0)]
+L neck                       par MCH-ROT-neck             head (0.000 0.114 16.064) deform 0 shape 1 lockloc ... cons []
+L MCH-ROT-head               par neck                     head (0.000 -0.247 16.971) deform 0 shape 0 lockloc xxx cons [('COPY_ROTATION', 'torso', 1.0), ('COPY_SCALE', 'torso', 1.0)]
+L head                       par MCH-ROT-head             head (0.000 -0.247 16.971) deform 0 shape 1 lockloc ... cons []
+L tweak_spine.004            par neck                     head (0.000 0.114 16.064) deform 0 shape 1 lockloc ... cons []
+L MCH-STR-neck               par neck                     head (0.000 0.114 16.064) deform 0 shape 0 lockloc xxx cons [('DAMPED_TRACK', 'head', 1.0), ('STRETCH_TO', 'head', 1.0)]
+L MCH-spine.005              par MCH-STR-neck             head (-0.000 -0.042 16.446) deform 0 shape 0 lockloc xxx cons [('COPY_ROTATION', 'head', 0.5)]
+L tweak_spine.005            par MCH-spine.005            head (-0.000 -0.042 16.446) deform 0 shape 1 lockloc ... cons []
+L tweak_spine.003            par MCH-spine.003            head (0.000 0.212 14.640) deform 0 shape 1 lockloc ... cons []
+L MCH-WGT-chest              par MCH-spine.003            head (0.000 0.212 14.640) deform 0 shape 0 lockloc xxx cons []
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+scripts disabled for "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend", skipping 'rig_ui.py'
+
+Bforartists quit

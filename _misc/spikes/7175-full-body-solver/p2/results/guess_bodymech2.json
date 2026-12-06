@@ -1,0 +1,381 @@
+{
+ "key": "bodymech2",
+ "stage": "guess",
+ "blender": "5.4.0 Alpha",
+ "open": {
+  "path": "C:\\3D_Stuff\\bfa_spikes\\7175-full-body-solver\\p2\\work\\bodymech.blend",
+  "kind": "blend",
+  "opened_via": "wm.open_mainfile"
+ },
+ "armature": "metarig_jack",
+ "guess_seconds": 0.0021468999912030995,
+ "guess": {
+  "skeleton": {
+   "clav_L": {
+    "bone": "shoulder.L",
+    "end": "head",
+    "how": "name"
+   },
+   "uarm_L": {
+    "bone": "upper_arm.L",
+    "end": "head",
+    "how": "name"
+   },
+   "farm_L": {
+    "bone": "forearm.L",
+    "end": "head",
+    "how": "name"
+   },
+   "hand_L": {
+    "bone": "hand.L",
+    "end": "head",
+    "how": "name"
+   },
+   "thigh_L": {
+    "bone": "thigh.L",
+    "end": "head",
+    "how": "name"
+   },
+   "shin_L": {
+    "bone": "shin.L",
+    "end": "head",
+    "how": "name"
+   },
+   "foot_L": {
+    "bone": "foot.L",
+    "end": "head",
+    "how": "name"
+   },
+   "toe_L": {
+    "bone": "toe.L",
+    "end": "head",
+    "how": "name"
+   },
+   "clav_R": {
+    "bone": "shoulder.R",
+    "end": "head",
+    "how": "name"
+   },
+   "uarm_R": {
+    "bone": "upper_arm.R",
+    "end": "head",
+    "how": "name"
+   },
+   "farm_R": {
+    "bone": "forearm.R",
+    "end": "head",
+    "how": "name"
+   },
+   "hand_R": {
+    "bone": "hand.R",
+    "end": "head",
+    "how": "name"
+   },
+   "thigh_R": {
+    "bone": "thigh.R",
+    "end": "head",
+    "how": "name"
+   },
+   "shin_R": {
+    "bone": "shin.R",
+    "end": "head",
+    "how": "name"
+   },
+   "foot_R": {
+    "bone": "foot.R",
+    "end": "head",
+    "how": "name"
+   },
+   "toe_R": {
+    "bone": "toe.R",
+    "end": "head",
+    "how": "name"
+   },
+   "hips": {
+    "bone": "spine",
+    "end": "head",
+    "how": "geometry (spine-like bone nearest to the thighs)"
+   },
+   "head": {
+    "bone": "spine.006",
+    "end": "head",
+    "how": "geometry"
+   },
+   "neck": {
+    "bone": "spine.004",
+    "end": "head",
+    "how": "geometry (first spine-like bone above the shoulders)"
+   },
+   "spine3": {
+    "bone": "spine.003",
+    "end": "head",
+    "how": "geometry (top spine-like bone at or below the shoulder height)"
+   },
+   "spine1": {
+    "bone": "spine.001",
+    "end": "head",
+    "how": "geometry"
+   },
+   "spine2": {
+    "bone": "spine.002",
+    "end": "head",
+    "how": "geometry"
+   }
+  },
+  "controls": {
+   "clav_L": {
+    "control": "shoulder.L",
+    "path": [
+     "shoulder.L"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "uarm_L": {
+    "control": "upper_arm.L",
+    "path": [
+     "upper_arm.L"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "farm_L": {
+    "control": "forearm.L",
+    "path": [
+     "forearm.L"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "hand_L": {
+    "control": "hand.L",
+    "path": [
+     "hand.L"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "thigh_L": {
+    "control": "thigh.L",
+    "path": [
+     "thigh.L"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "shin_L": {
+    "control": "shin.L",
+    "path": [
+     "shin.L"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "foot_L": {
+    "control": "foot.L",
+    "path": [
+     "foot.L"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "toe_L": {
+    "control": "toe.L",
+    "path": [
+     "toe.L"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "clav_R": {
+    "control": "shoulder.R",
+    "path": [
+     "shoulder.R"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "uarm_R": {
+    "control": "upper_arm.R",
+    "path": [
+     "upper_arm.R"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "farm_R": {
+    "control": "forearm.R",
+    "path": [
+     "forearm.R"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "hand_R": {
+    "control": "hand.R",
+    "path": [
+     "hand.R"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "thigh_R": {
+    "control": "thigh.R",
+    "path": [
+     "thigh.R"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "shin_R": {
+    "control": "shin.R",
+    "path": [
+     "shin.R"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "foot_R": {
+    "control": "foot.R",
+    "path": [
+     "foot.R"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "toe_R": {
+    "control": "toe.R",
+    "path": [
+     "toe.R"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "hips": {
+    "control": "spine",
+    "path": [
+     "spine"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "head": {
+    "control": "spine.006",
+    "path": [
+     "spine.006"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "neck": {
+    "control": "spine.004",
+    "path": [
+     "spine.004"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "spine3": {
+    "control": "spine.003",
+    "path": [
+     "spine.003"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "spine1": {
+    "control": "spine.001",
+    "path": [
+     "spine.001"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "spine2": {
+    "control": "spine.002",
+    "path": [
+     "spine.002"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   }
+  },
+  "switches": {},
+  "root": {
+   "rotation_control": "spine",
+   "translation_control": "spine",
+   "world_root": null
+  },
+  "notes": [
+   "head chosen without a 'head' name: spine.006 (highest spine-like bone with the most deform children)",
+   "spine-like bones by height: ['spine.001', 'spine.002', 'spine.003', 'spine.004', 'spine.005']"
+  ]
+ },
+ "unresolved": []
+}

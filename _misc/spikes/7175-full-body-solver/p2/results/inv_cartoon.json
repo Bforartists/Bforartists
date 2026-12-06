@@ -1,0 +1,392 @@
+{
+ "key": "cartoon",
+ "running_blender": "5.4.0 Alpha",
+ "file_saved_with": [
+  2,
+  63,
+  0
+ ],
+ "autoexec_pref": false,
+ "autoexec_blocked_this_session": true,
+ "autoexec_message": "Text 'rig_ui.py'",
+ "libraries": [],
+ "missing_images": 5,
+ "images": 6,
+ "texts": [
+  {
+   "name": "rig_ui.py",
+   "lines": 688,
+   "is_module": true,
+   "first": ""
+  }
+ ],
+ "actions": 4,
+ "armatures": [
+  {
+   "name": "rig",
+   "data": "rig",
+   "bones": 384,
+   "deform": 126,
+   "non_deform": 258,
+   "with_custom_shape": 95,
+   "likely_controls": 77,
+   "prefixed_helpers": 259,
+   "constraints": 221,
+   "constraint_types": {
+    "COPY_TRANSFORMS": 96,
+    "COPY_LOCATION": 48,
+    "COPY_ROTATION": 27,
+    "COPY_SCALE": 16,
+    "DAMPED_TRACK": 18,
+    "LIMIT_ROTATION": 4,
+    "IK": 4,
+    "STRETCH_TO": 8
+   },
+   "drivers": 69,
+   "drivers_python_expression": 0,
+   "drivers_invalid_without_scripts": 0,
+   "invalid_examples": [],
+   "python_examples": [],
+   "object_props": [],
+   "bone_props": {
+    "ORG-hips": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-spine": [
+     "rigify_type"
+    ],
+    "ORG-ribs": [
+     "rigify_type"
+    ],
+    "ORG-neck": [
+     "rigify_type"
+    ],
+    "ORG-head": [
+     "rigify_type"
+    ],
+    "ORG-shoulder.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-upper_arm.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-forearm.L": [
+     "rigify_type"
+    ],
+    "ORG-hand.L": [
+     "rigify_type"
+    ],
+    "ORG-palm.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-finger_index.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-finger_index.02.L": [
+     "rigify_type"
+    ],
+    "ORG-finger_index.03.L": [
+     "rigify_type"
+    ],
+    "ORG-thumb.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-thumb.02.L": [
+     "rigify_type"
+    ],
+    "ORG-thumb.03.L": [
+     "rigify_type"
+    ],
+    "finger_index.L": [
+     "bend_01",
+     "bend_02",
+     "bend_03"
+    ],
+    "thumb.L": [
+     "bend_01",
+     "bend_02",
+     "bend_03"
+    ],
+    "ORG-palm.02.L": [
+     "rigify_type"
+    ],
+    "ORG-finger_middle.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-finger_middle.02.L": [
+     "rigify_type"
+    ],
+    "ORG-finger_middle.03.L": [
+     "rigify_type"
+    ],
+    "finger_middle.L": [
+     "bend_01",
+     "bend_02",
+     "bend_03"
+    ],
+    "ORG-palm.03.L": [
+     "rigify_type"
+    ],
+    "ORG-finger_ring.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-finger_ring.02.L": [
+     "rigify_type"
+    ],
+    "ORG-finger_ring.03.L": [
+     "rigify_type"
+    ],
+    "finger_ring.L": [
+     "bend_01",
+     "bend_02",
+     "bend_03"
+    ],
+    "ORG-palm.04.L": [
+     "rigify_type"
+    ],
+    "ORG-finger_pinky.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-finger_pinky.02.L": [
+     "rigify_type"
+    ],
+    "ORG-finger_pinky.03.L": [
+     "rigify_type"
+    ],
+    "finger_pinky.L": [
+     "bend_01",
+     "bend_02",
+     "bend_03"
+    ],
+    "ORG-shoulder.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-upper_arm.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-forearm.R": [
+     "rigify_type"
+    ],
+    "ORG-hand.R": [
+     "rigify_type"
+    ],
+    "ORG-palm.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-finger_index.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-finger_index.02.R": [
+     "rigify_type"
+    ],
+    "ORG-finger_index.03.R": [
+     "rigify_type"
+    ],
+    "ORG-thumb.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-thumb.02.R": [
+     "rigify_type"
+    ],
+    "ORG-thumb.03.R": [
+     "rigify_type"
+    ],
+    "finger_index.R": [
+     "bend_01",
+     "bend_02",
+     "bend_03"
+    ],
+    "thumb.R": [
+     "bend_01",
+     "bend_02",
+     "bend_03"
+    ],
+    "ORG-palm.02.R": [
+     "rigify_type"
+    ],
+    "ORG-finger_middle.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-finger_middle.02.R": [
+     "rigify_type"
+    ],
+    "ORG-finger_middle.03.R": [
+     "rigify_type"
+    ],
+    "finger_middle.R": [
+     "bend_01",
+     "bend_02",
+     "bend_03"
+    ],
+    "ORG-palm.03.R": [
+     "rigify_type"
+    ],
+    "ORG-finger_ring.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-finger_ring.02.R": [
+     "rigify_type"
+    ],
+    "ORG-finger_ring.03.R": [
+     "rigify_type"
+    ],
+    "finger_ring.R": [
+     "bend_01",
+     "bend_02",
+     "bend_03"
+    ],
+    "ORG-palm.04.R": [
+     "rigify_type"
+    ],
+    "ORG-finger_pinky.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-finger_pinky.02.R": [
+     "rigify_type"
+    ],
+    "ORG-finger_pinky.03.R": [
+     "rigify_type"
+    ],
+    "finger_pinky.R": [
+     "bend_01",
+     "bend_02",
+     "bend_03"
+    ],
+    "ORG-thigh.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-shin.L": [
+     "rigify_type"
+    ],
+    "ORG-foot.L": [
+     "rigify_type"
+    ],
+    "ORG-toe.L": [
+     "rigify_type"
+    ],
+    "ORG-heel.L": [
+     "rigify_type"
+    ],
+    "ORG-heel.02.L": [
+     "rigify_type"
+    ],
+    "ORG-thigh.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-shin.R": [
+     "rigify_type"
+    ],
+    "ORG-foot.R": [
+     "rigify_type"
+    ],
+    "ORG-toe.R": [
+     "rigify_type"
+    ],
+    "ORG-heel.R": [
+     "rigify_type"
+    ],
+    "ORG-heel.02.R": [
+     "rigify_type"
+    ],
+    "hand_ik.R": [
+     "ikfk_switch"
+    ],
+    "upper_arm.R": [
+     "isolate"
+    ],
+    "hand_ik.L": [
+     "ikfk_switch"
+    ],
+    "upper_arm.L": [
+     "isolate"
+    ],
+    "head": [
+     "inf_extent",
+     "isolate",
+     "neck_follow"
+    ],
+    "foot_ik.R": [
+     "ikfk_switch"
+    ],
+    "thigh.R": [
+     "isolate"
+    ],
+    "foot_ik.L": [
+     "ikfk_switch"
+    ],
+    "thigh.L": [
+     "isolate"
+    ],
+    "torso": [
+     "pivot_slide"
+    ],
+    "spine": [
+     "auto_rotate",
+     "bend_alpha"
+    ]
+   },
+   "matrix_world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_translation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "matrix_world_euler_deg": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "parent": null,
+   "collections": 20,
+   "meshes": [
+    {
+     "name": "character",
+     "base_verts": 9897,
+     "evaluated_verts": 10567,
+     "modifiers": [
+      "EDGE_SPLIT",
+      "ARMATURE"
+     ],
+     "subsurf": [],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": null,
+     "armature_mod": true,
+     "vgroups": 157,
+     "shape_keys": 0
+    }
+   ],
+   "mesh_verts_evaluated_total": 10567
+  }
+ ],
+ "objects_total": 92,
+ "mesh_objects": 89,
+ "import_info": {
+  "path": "D:\\LIBRARY\\RIGS\\Fantasy Cartoon Character CC-BY Shadosk\\cartoon_character.blend",
+  "kind": "blend",
+  "opened_via": "wm.open_mainfile"
+ }
+}

@@ -1,0 +1,294 @@
+{
+ "all rules": {
+  "per_joint": {
+   "hips": [
+    [
+     "waist",
+     "head"
+    ],
+    "waist.001"
+   ],
+   "spine1": [
+    null,
+    null
+   ],
+   "spine2": [
+    null,
+    null
+   ],
+   "spine3": [
+    [
+     "chest",
+     "head"
+    ],
+    "chest"
+   ],
+   "neck": [
+    [
+     "neck",
+     "head"
+    ],
+    "waist.001"
+   ],
+   "head": [
+    [
+     "Head",
+     "head"
+    ],
+    "Head"
+   ],
+   "clav_L": [
+    [
+     "shoulder.L",
+     "head"
+    ],
+    "shoulder.L"
+   ],
+   "uarm_L": [
+    [
+     "arm.L",
+     "head"
+    ],
+    "waist.001"
+   ],
+   "farm_L": [
+    [
+     "forearm.L",
+     "head"
+    ],
+    "waist.001"
+   ],
+   "hand_L": [
+    null,
+    null
+   ],
+   "thigh_L": [
+    [
+     "leg.L",
+     "head"
+    ],
+    "waist.001"
+   ],
+   "shin_L": [
+    null,
+    null
+   ],
+   "foot_L": [
+    [
+     "foot.L",
+     "head"
+    ],
+    "waist.001"
+   ],
+   "toe_L": [
+    [
+     "Toe.L",
+     "head"
+    ],
+    "waist.001"
+   ],
+   "clav_R": [
+    [
+     "shoulder.R.001",
+     "head"
+    ],
+    "shoulder.R.001"
+   ],
+   "uarm_R": [
+    [
+     "arm.R.001",
+     "head"
+    ],
+    "waist.001"
+   ],
+   "farm_R": [
+    [
+     "elbow.R.001",
+     "head"
+    ],
+    "waist.001"
+   ],
+   "hand_R": [
+    null,
+    null
+   ],
+   "thigh_R": [
+    [
+     "leg.R.001",
+     "head"
+    ],
+    "waist.001"
+   ],
+   "shin_R": [
+    null,
+    null
+   ],
+   "foot_R": [
+    [
+     "foot.R",
+     "head"
+    ],
+    "waist.001"
+   ],
+   "toe_R": [
+    [
+     "toe.R",
+     "head"
+    ],
+    "waist.001"
+   ]
+  },
+  "scores": {
+   "agent": 4,
+   "hips ctrl = waist (deform) instead of waist.001": 3,
+   "spine3 ctrl = chest instead of None": 4,
+   "spine2 = mid of body, spine3 = chest head": 5
+  }
+ },
+ "no added rules": {
+  "per_joint": {
+   "hips": [
+    [
+     "waist",
+     "head"
+    ],
+    "waist"
+   ],
+   "spine1": [
+    null,
+    null
+   ],
+   "spine2": [
+    null,
+    null
+   ],
+   "spine3": [
+    [
+     "chest",
+     "head"
+    ],
+    "chest"
+   ],
+   "neck": [
+    [
+     "neck",
+     "head"
+    ],
+    "neck"
+   ],
+   "head": [
+    [
+     "Head",
+     "head"
+    ],
+    "Head"
+   ],
+   "clav_L": [
+    [
+     "shoulder.L",
+     "head"
+    ],
+    "shoulder.L"
+   ],
+   "uarm_L": [
+    [
+     "arm.L",
+     "head"
+    ],
+    "arm.L"
+   ],
+   "farm_L": [
+    [
+     "forearm.L",
+     "head"
+    ],
+    "forearm.L"
+   ],
+   "hand_L": [
+    null,
+    null
+   ],
+   "thigh_L": [
+    [
+     "leg.L",
+     "head"
+    ],
+    "leg.L"
+   ],
+   "shin_L": [
+    null,
+    null
+   ],
+   "foot_L": [
+    [
+     "foot.L",
+     "head"
+    ],
+    "foot.L"
+   ],
+   "toe_L": [
+    [
+     "Toe.L",
+     "head"
+    ],
+    "Toe.L"
+   ],
+   "clav_R": [
+    [
+     "shoulder.R.001",
+     "head"
+    ],
+    "shoulder.R.001"
+   ],
+   "uarm_R": [
+    [
+     "arm.R.001",
+     "head"
+    ],
+    "arm.R.001"
+   ],
+   "farm_R": [
+    [
+     "elbow.R.001",
+     "head"
+    ],
+    "elbow.R.001"
+   ],
+   "hand_R": [
+    null,
+    null
+   ],
+   "thigh_R": [
+    [
+     "leg.R.001",
+     "head"
+    ],
+    "leg.R.001"
+   ],
+   "shin_R": [
+    null,
+    null
+   ],
+   "foot_R": [
+    [
+     "foot.R",
+     "head"
+    ],
+    "foot.R"
+   ],
+   "toe_R": [
+    [
+     "toe.R",
+     "head"
+    ],
+    "toe.R"
+   ]
+  },
+  "scores": {
+   "agent": 11,
+   "hips ctrl = waist (deform) instead of waist.001": 12,
+   "spine3 ctrl = chest instead of None": 11,
+   "spine2 = mid of body, spine3 = chest head": 12
+  }
+ }
+}

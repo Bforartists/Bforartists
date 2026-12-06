@@ -1,0 +1,1263 @@
+{
+ "key": "bodymech",
+ "running_blender": "5.4.0 Alpha",
+ "file_saved_with": [
+  2,
+  81,
+  16
+ ],
+ "autoexec_pref": false,
+ "autoexec_blocked_this_session": true,
+ "autoexec_message": "Text 'rig_ui.py'",
+ "libraries": [],
+ "missing_images": 2,
+ "images": 3,
+ "texts": [
+  {
+   "name": "Greetings",
+   "lines": 23,
+   "is_module": false,
+   "first": "Hi Guys."
+  },
+  {
+   "name": "rig_ui.py",
+   "lines": 1721,
+   "is_module": true,
+   "first": "import bpy"
+  }
+ ],
+ "actions": 0,
+ "armatures": [
+  {
+   "name": "Jack Controls",
+   "data": "rig.005",
+   "bones": 346,
+   "deform": 71,
+   "non_deform": 275,
+   "with_custom_shape": 136,
+   "likely_controls": 136,
+   "prefixed_helpers": 215,
+   "constraints": 385,
+   "constraint_types": {
+    "COPY_TRANSFORMS": 153,
+    "DAMPED_TRACK": 67,
+    "STRETCH_TO": 63,
+    "COPY_SCALE": 26,
+    "COPY_ROTATION": 39,
+    "IK": 8,
+    "LIMIT_SCALE": 4,
+    "COPY_LOCATION": 8,
+    "ARMATURE": 9,
+    "LIMIT_ROTATION": 8
+   },
+   "drivers": 114,
+   "drivers_python_expression": 0,
+   "drivers_invalid_without_scripts": 1,
+   "invalid_examples": [
+    [
+     "pass_index",
+     "0"
+    ]
+   ],
+   "python_examples": [],
+   "object_props": [],
+   "bone_props": {
+    "ORG-spine": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-spine.001": [
+     "rigify_type"
+    ],
+    "ORG-spine.002": [
+     "rigify_type"
+    ],
+    "ORG-spine.003": [
+     "rigify_type"
+    ],
+    "ORG-shoulder.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-upper_arm.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-forearm.L": [
+     "rigify_type"
+    ],
+    "ORG-hand.L": [
+     "rigify_type"
+    ],
+    "forearm_tweak.L": [
+     "rubber_tweak"
+    ],
+    "forearm_tweak.L.001": [
+     "rubber_tweak"
+    ],
+    "upper_arm_tweak.L.001": [
+     "rubber_tweak"
+    ],
+    "upper_arm_parent.L": [
+     "FK_limb_follow",
+     "IK_FK",
+     "IK_Stretch",
+     "IK_parent",
+     "pole_parent",
+     "pole_vector"
+    ],
+    "ORG-palm.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_index.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_index.02.L": [
+     "rigify_type"
+    ],
+    "ORG-f_index.03.L": [
+     "rigify_type"
+    ],
+    "ORG-thumb.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-thumb.02.L": [
+     "rigify_type"
+    ],
+    "ORG-thumb.03.L": [
+     "rigify_type"
+    ],
+    "ORG-palm.02.L": [
+     "rigify_type"
+    ],
+    "ORG-f_middle.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_middle.02.L": [
+     "rigify_type"
+    ],
+    "ORG-f_middle.03.L": [
+     "rigify_type"
+    ],
+    "ORG-palm.03.L": [
+     "rigify_type"
+    ],
+    "ORG-f_ring.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_ring.02.L": [
+     "rigify_type"
+    ],
+    "ORG-f_ring.03.L": [
+     "rigify_type"
+    ],
+    "ORG-palm.04.L": [
+     "rigify_type"
+    ],
+    "ORG-f_pinky.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_pinky.02.L": [
+     "rigify_type"
+    ],
+    "ORG-f_pinky.03.L": [
+     "rigify_type"
+    ],
+    "ORG-shoulder.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-upper_arm.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-forearm.R": [
+     "rigify_type"
+    ],
+    "ORG-hand.R": [
+     "rigify_type"
+    ],
+    "forearm_tweak.R": [
+     "rubber_tweak"
+    ],
+    "forearm_tweak.R.001": [
+     "rubber_tweak"
+    ],
+    "upper_arm_tweak.R.001": [
+     "rubber_tweak"
+    ],
+    "upper_arm_parent.R": [
+     "FK_limb_follow",
+     "IK_FK",
+     "IK_Stretch",
+     "IK_parent",
+     "pole_parent",
+     "pole_vector"
+    ],
+    "ORG-palm.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_index.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_index.02.R": [
+     "rigify_type"
+    ],
+    "ORG-f_index.03.R": [
+     "rigify_type"
+    ],
+    "ORG-thumb.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-thumb.02.R": [
+     "rigify_type"
+    ],
+    "ORG-thumb.03.R": [
+     "rigify_type"
+    ],
+    "ORG-palm.02.R": [
+     "rigify_type"
+    ],
+    "ORG-f_middle.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_middle.02.R": [
+     "rigify_type"
+    ],
+    "ORG-f_middle.03.R": [
+     "rigify_type"
+    ],
+    "ORG-palm.03.R": [
+     "rigify_type"
+    ],
+    "ORG-f_ring.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_ring.02.R": [
+     "rigify_type"
+    ],
+    "ORG-f_ring.03.R": [
+     "rigify_type"
+    ],
+    "ORG-palm.04.R": [
+     "rigify_type"
+    ],
+    "ORG-f_pinky.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_pinky.02.R": [
+     "rigify_type"
+    ],
+    "ORG-f_pinky.03.R": [
+     "rigify_type"
+    ],
+    "ORG-pelvis.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-pelvis.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-thigh.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-shin.L": [
+     "rigify_type"
+    ],
+    "ORG-foot.L": [
+     "rigify_type"
+    ],
+    "ORG-toe.L": [
+     "rigify_type"
+    ],
+    "ORG-heel.02.L": [
+     "rigify_type"
+    ],
+    "shin_tweak.L": [
+     "rubber_tweak"
+    ],
+    "shin_tweak.L.001": [
+     "rubber_tweak"
+    ],
+    "thigh_tweak.L.001": [
+     "rubber_tweak"
+    ],
+    "ORG-thigh.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-shin.R": [
+     "rigify_type"
+    ],
+    "ORG-foot.R": [
+     "rigify_type"
+    ],
+    "ORG-toe.R": [
+     "rigify_type"
+    ],
+    "ORG-heel.02.R": [
+     "rigify_type"
+    ],
+    "shin_tweak.R": [
+     "rubber_tweak"
+    ],
+    "shin_tweak.R.001": [
+     "rubber_tweak"
+    ],
+    "thigh_tweak.R.001": [
+     "rubber_tweak"
+    ],
+    "thigh_parent.L": [
+     "FK_limb_follow",
+     "IK_FK",
+     "IK_Stretch",
+     "IK_parent",
+     "pole_parent",
+     "pole_vector"
+    ],
+    "thigh_parent.R": [
+     "FK_limb_follow",
+     "IK_FK",
+     "IK_Stretch",
+     "IK_parent",
+     "pole_parent",
+     "pole_vector"
+    ],
+    "torso": [
+     "head_follow",
+     "neck_follow",
+     "torso_parent"
+    ],
+    "ORG-spine.004": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-spine.005": [
+     "rigify_type"
+    ],
+    "ORG-spine.006": [
+     "rigify_type"
+    ]
+   },
+   "matrix_world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_translation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "matrix_world_euler_deg": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "parent": null,
+   "collections": 26,
+   "meshes": [
+    {
+     "name": "Jack",
+     "base_verts": 2992,
+     "evaluated_verts": 2992,
+     "modifiers": [
+      "ARMATURE"
+     ],
+     "subsurf": [],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "Jack Controls",
+     "armature_mod": true,
+     "vgroups": 71,
+     "shape_keys": 0
+    }
+   ],
+   "mesh_verts_evaluated_total": 2992
+  },
+  {
+   "name": "Jill Controls",
+   "data": "rig.003",
+   "bones": 346,
+   "deform": 71,
+   "non_deform": 275,
+   "with_custom_shape": 136,
+   "likely_controls": 136,
+   "prefixed_helpers": 215,
+   "constraints": 385,
+   "constraint_types": {
+    "COPY_TRANSFORMS": 153,
+    "DAMPED_TRACK": 67,
+    "STRETCH_TO": 63,
+    "COPY_SCALE": 26,
+    "COPY_ROTATION": 39,
+    "IK": 8,
+    "LIMIT_SCALE": 4,
+    "COPY_LOCATION": 8,
+    "ARMATURE": 9,
+    "LIMIT_ROTATION": 8
+   },
+   "drivers": 114,
+   "drivers_python_expression": 0,
+   "drivers_invalid_without_scripts": 0,
+   "invalid_examples": [],
+   "python_examples": [],
+   "object_props": [],
+   "bone_props": {
+    "ORG-spine": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-spine.001": [
+     "rigify_type"
+    ],
+    "ORG-spine.002": [
+     "rigify_type"
+    ],
+    "ORG-spine.003": [
+     "rigify_type"
+    ],
+    "ORG-shoulder.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-upper_arm.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-forearm.L": [
+     "rigify_type"
+    ],
+    "ORG-hand.L": [
+     "rigify_type"
+    ],
+    "forearm_tweak.L": [
+     "rubber_tweak"
+    ],
+    "forearm_tweak.L.001": [
+     "rubber_tweak"
+    ],
+    "upper_arm_tweak.L.001": [
+     "rubber_tweak"
+    ],
+    "upper_arm_parent.L": [
+     "FK_limb_follow",
+     "IK_FK",
+     "IK_Stretch",
+     "IK_parent",
+     "pole_parent",
+     "pole_vector"
+    ],
+    "ORG-palm.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_index.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_index.02.L": [
+     "rigify_type"
+    ],
+    "ORG-f_index.03.L": [
+     "rigify_type"
+    ],
+    "ORG-thumb.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-thumb.02.L": [
+     "rigify_type"
+    ],
+    "ORG-thumb.03.L": [
+     "rigify_type"
+    ],
+    "ORG-palm.02.L": [
+     "rigify_type"
+    ],
+    "ORG-f_middle.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_middle.02.L": [
+     "rigify_type"
+    ],
+    "ORG-f_middle.03.L": [
+     "rigify_type"
+    ],
+    "ORG-palm.03.L": [
+     "rigify_type"
+    ],
+    "ORG-f_ring.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_ring.02.L": [
+     "rigify_type"
+    ],
+    "ORG-f_ring.03.L": [
+     "rigify_type"
+    ],
+    "ORG-palm.04.L": [
+     "rigify_type"
+    ],
+    "ORG-f_pinky.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_pinky.02.L": [
+     "rigify_type"
+    ],
+    "ORG-f_pinky.03.L": [
+     "rigify_type"
+    ],
+    "ORG-shoulder.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-upper_arm.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-forearm.R": [
+     "rigify_type"
+    ],
+    "ORG-hand.R": [
+     "rigify_type"
+    ],
+    "forearm_tweak.R": [
+     "rubber_tweak"
+    ],
+    "forearm_tweak.R.001": [
+     "rubber_tweak"
+    ],
+    "upper_arm_tweak.R.001": [
+     "rubber_tweak"
+    ],
+    "upper_arm_parent.R": [
+     "FK_limb_follow",
+     "IK_FK",
+     "IK_Stretch",
+     "IK_parent",
+     "pole_parent",
+     "pole_vector"
+    ],
+    "ORG-palm.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_index.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_index.02.R": [
+     "rigify_type"
+    ],
+    "ORG-f_index.03.R": [
+     "rigify_type"
+    ],
+    "ORG-thumb.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-thumb.02.R": [
+     "rigify_type"
+    ],
+    "ORG-thumb.03.R": [
+     "rigify_type"
+    ],
+    "ORG-palm.02.R": [
+     "rigify_type"
+    ],
+    "ORG-f_middle.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_middle.02.R": [
+     "rigify_type"
+    ],
+    "ORG-f_middle.03.R": [
+     "rigify_type"
+    ],
+    "ORG-palm.03.R": [
+     "rigify_type"
+    ],
+    "ORG-f_ring.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_ring.02.R": [
+     "rigify_type"
+    ],
+    "ORG-f_ring.03.R": [
+     "rigify_type"
+    ],
+    "ORG-palm.04.R": [
+     "rigify_type"
+    ],
+    "ORG-f_pinky.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-f_pinky.02.R": [
+     "rigify_type"
+    ],
+    "ORG-f_pinky.03.R": [
+     "rigify_type"
+    ],
+    "ORG-pelvis.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-pelvis.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-thigh.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-shin.L": [
+     "rigify_type"
+    ],
+    "ORG-foot.L": [
+     "rigify_type"
+    ],
+    "ORG-toe.L": [
+     "rigify_type"
+    ],
+    "ORG-heel.02.L": [
+     "rigify_type"
+    ],
+    "shin_tweak.L": [
+     "rubber_tweak"
+    ],
+    "shin_tweak.L.001": [
+     "rubber_tweak"
+    ],
+    "thigh_tweak.L.001": [
+     "rubber_tweak"
+    ],
+    "ORG-thigh.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-shin.R": [
+     "rigify_type"
+    ],
+    "ORG-foot.R": [
+     "rigify_type"
+    ],
+    "ORG-toe.R": [
+     "rigify_type"
+    ],
+    "ORG-heel.02.R": [
+     "rigify_type"
+    ],
+    "shin_tweak.R": [
+     "rubber_tweak"
+    ],
+    "shin_tweak.R.001": [
+     "rubber_tweak"
+    ],
+    "thigh_tweak.R.001": [
+     "rubber_tweak"
+    ],
+    "thigh_parent.L": [
+     "FK_limb_follow",
+     "IK_FK",
+     "IK_Stretch",
+     "IK_parent",
+     "pole_parent",
+     "pole_vector"
+    ],
+    "thigh_parent.R": [
+     "FK_limb_follow",
+     "IK_FK",
+     "IK_Stretch",
+     "IK_parent",
+     "pole_parent",
+     "pole_vector"
+    ],
+    "torso": [
+     "head_follow",
+     "neck_follow",
+     "torso_parent"
+    ],
+    "ORG-spine.004": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "ORG-spine.005": [
+     "rigify_type"
+    ],
+    "ORG-spine.006": [
+     "rigify_type"
+    ]
+   },
+   "matrix_world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_translation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "matrix_world_euler_deg": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "parent": null,
+   "collections": 26,
+   "meshes": [
+    {
+     "name": "Jill",
+     "base_verts": 3100,
+     "evaluated_verts": 3100,
+     "modifiers": [
+      "ARMATURE",
+      "ARMATURE"
+     ],
+     "subsurf": [],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "Jill Controls",
+     "armature_mod": true,
+     "vgroups": 71,
+     "shape_keys": 0
+    }
+   ],
+   "mesh_verts_evaluated_total": 3100
+  },
+  {
+   "name": "metarig_jack",
+   "data": "metarig",
+   "bones": 65,
+   "deform": 65,
+   "non_deform": 0,
+   "with_custom_shape": 0,
+   "likely_controls": 0,
+   "prefixed_helpers": 0,
+   "constraints": 0,
+   "constraint_types": {},
+   "drivers": 0,
+   "drivers_python_expression": 0,
+   "drivers_invalid_without_scripts": 0,
+   "invalid_examples": [],
+   "python_examples": [],
+   "object_props": [],
+   "bone_props": {
+    "spine": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "spine.001": [
+     "rigify_type"
+    ],
+    "spine.002": [
+     "rigify_type"
+    ],
+    "spine.003": [
+     "rigify_type"
+    ],
+    "spine.004": [
+     "rigify_type"
+    ],
+    "spine.005": [
+     "rigify_type"
+    ],
+    "spine.006": [
+     "rigify_type"
+    ],
+    "shoulder.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "upper_arm.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "forearm.L": [
+     "rigify_type"
+    ],
+    "hand.L": [
+     "rigify_type"
+    ],
+    "palm.01.L": [
+     "rigify_type"
+    ],
+    "f_index.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "f_index.02.L": [
+     "rigify_type"
+    ],
+    "f_index.03.L": [
+     "rigify_type"
+    ],
+    "thumb.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "thumb.02.L": [
+     "rigify_type"
+    ],
+    "thumb.03.L": [
+     "rigify_type"
+    ],
+    "palm.02.L": [
+     "rigify_type"
+    ],
+    "f_middle.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "f_middle.02.L": [
+     "rigify_type"
+    ],
+    "f_middle.03.L": [
+     "rigify_type"
+    ],
+    "palm.03.L": [
+     "rigify_type"
+    ],
+    "f_ring.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "f_ring.02.L": [
+     "rigify_type"
+    ],
+    "f_ring.03.L": [
+     "rigify_type"
+    ],
+    "palm.04.L": [
+     "rigify_type"
+    ],
+    "f_pinky.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "f_pinky.02.L": [
+     "rigify_type"
+    ],
+    "f_pinky.03.L": [
+     "rigify_type"
+    ],
+    "shoulder.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "upper_arm.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "forearm.R": [
+     "rigify_type"
+    ],
+    "hand.R": [
+     "rigify_type"
+    ],
+    "palm.01.R": [
+     "rigify_type"
+    ],
+    "f_index.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "f_index.02.R": [
+     "rigify_type"
+    ],
+    "f_index.03.R": [
+     "rigify_type"
+    ],
+    "thumb.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "thumb.02.R": [
+     "rigify_type"
+    ],
+    "thumb.03.R": [
+     "rigify_type"
+    ],
+    "palm.02.R": [
+     "rigify_type"
+    ],
+    "f_middle.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "f_middle.02.R": [
+     "rigify_type"
+    ],
+    "f_middle.03.R": [
+     "rigify_type"
+    ],
+    "palm.03.R": [
+     "rigify_type"
+    ],
+    "f_ring.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "f_ring.02.R": [
+     "rigify_type"
+    ],
+    "f_ring.03.R": [
+     "rigify_type"
+    ],
+    "palm.04.R": [
+     "rigify_type"
+    ],
+    "f_pinky.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "f_pinky.02.R": [
+     "rigify_type"
+    ],
+    "f_pinky.03.R": [
+     "rigify_type"
+    ],
+    "pelvis.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "pelvis.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "thigh.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "shin.L": [
+     "rigify_type"
+    ],
+    "foot.L": [
+     "rigify_type"
+    ],
+    "toe.L": [
+     "rigify_type"
+    ],
+    "heel.02.L": [
+     "rigify_type"
+    ],
+    "thigh.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "shin.R": [
+     "rigify_type"
+    ],
+    "foot.R": [
+     "rigify_type"
+    ],
+    "toe.R": [
+     "rigify_type"
+    ],
+    "heel.02.R": [
+     "rigify_type"
+    ]
+   },
+   "matrix_world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_translation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "matrix_world_euler_deg": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "parent": null,
+   "collections": 6,
+   "meshes": [],
+   "mesh_verts_evaluated_total": 0
+  },
+  {
+   "name": "metarig_jill",
+   "data": "metarig.003",
+   "bones": 65,
+   "deform": 65,
+   "non_deform": 0,
+   "with_custom_shape": 0,
+   "likely_controls": 0,
+   "prefixed_helpers": 0,
+   "constraints": 0,
+   "constraint_types": {},
+   "drivers": 0,
+   "drivers_python_expression": 0,
+   "drivers_invalid_without_scripts": 0,
+   "invalid_examples": [],
+   "python_examples": [],
+   "object_props": [],
+   "bone_props": {
+    "spine": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "spine.001": [
+     "rigify_type"
+    ],
+    "spine.002": [
+     "rigify_type"
+    ],
+    "spine.003": [
+     "rigify_type"
+    ],
+    "spine.004": [
+     "rigify_type"
+    ],
+    "spine.005": [
+     "rigify_type"
+    ],
+    "spine.006": [
+     "rigify_type"
+    ],
+    "shoulder.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "upper_arm.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "forearm.L": [
+     "rigify_type"
+    ],
+    "hand.L": [
+     "rigify_type"
+    ],
+    "palm.01.L": [
+     "rigify_type"
+    ],
+    "f_index.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "f_index.02.L": [
+     "rigify_type"
+    ],
+    "f_index.03.L": [
+     "rigify_type"
+    ],
+    "thumb.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "thumb.02.L": [
+     "rigify_type"
+    ],
+    "thumb.03.L": [
+     "rigify_type"
+    ],
+    "palm.02.L": [
+     "rigify_type"
+    ],
+    "f_middle.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "f_middle.02.L": [
+     "rigify_type"
+    ],
+    "f_middle.03.L": [
+     "rigify_type"
+    ],
+    "palm.03.L": [
+     "rigify_type"
+    ],
+    "f_ring.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "f_ring.02.L": [
+     "rigify_type"
+    ],
+    "f_ring.03.L": [
+     "rigify_type"
+    ],
+    "palm.04.L": [
+     "rigify_type"
+    ],
+    "f_pinky.01.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "f_pinky.02.L": [
+     "rigify_type"
+    ],
+    "f_pinky.03.L": [
+     "rigify_type"
+    ],
+    "shoulder.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "upper_arm.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "forearm.R": [
+     "rigify_type"
+    ],
+    "hand.R": [
+     "rigify_type"
+    ],
+    "palm.01.R": [
+     "rigify_type"
+    ],
+    "f_index.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "f_index.02.R": [
+     "rigify_type"
+    ],
+    "f_index.03.R": [
+     "rigify_type"
+    ],
+    "thumb.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "thumb.02.R": [
+     "rigify_type"
+    ],
+    "thumb.03.R": [
+     "rigify_type"
+    ],
+    "palm.02.R": [
+     "rigify_type"
+    ],
+    "f_middle.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "f_middle.02.R": [
+     "rigify_type"
+    ],
+    "f_middle.03.R": [
+     "rigify_type"
+    ],
+    "palm.03.R": [
+     "rigify_type"
+    ],
+    "f_ring.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "f_ring.02.R": [
+     "rigify_type"
+    ],
+    "f_ring.03.R": [
+     "rigify_type"
+    ],
+    "palm.04.R": [
+     "rigify_type"
+    ],
+    "f_pinky.01.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "f_pinky.02.R": [
+     "rigify_type"
+    ],
+    "f_pinky.03.R": [
+     "rigify_type"
+    ],
+    "pelvis.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "pelvis.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "thigh.L": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "shin.L": [
+     "rigify_type"
+    ],
+    "foot.L": [
+     "rigify_type"
+    ],
+    "toe.L": [
+     "rigify_type"
+    ],
+    "heel.02.L": [
+     "rigify_type"
+    ],
+    "thigh.R": [
+     "rigify_parameters",
+     "rigify_type"
+    ],
+    "shin.R": [
+     "rigify_type"
+    ],
+    "foot.R": [
+     "rigify_type"
+    ],
+    "toe.R": [
+     "rigify_type"
+    ],
+    "heel.02.R": [
+     "rigify_type"
+    ]
+   },
+   "matrix_world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_translation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "matrix_world_euler_deg": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "parent": null,
+   "collections": 6,
+   "meshes": [],
+   "mesh_verts_evaluated_total": 0
+  }
+ ],
+ "objects_total": 156,
+ "mesh_objects": 150,
+ "import_info": {
+  "path": "C:\\3D_Stuff\\bfa_spikes\\7175-full-body-solver\\p2\\work\\bodymech.blend",
+  "kind": "blend",
+  "opened_via": "wm.open_mainfile"
+ }
+}

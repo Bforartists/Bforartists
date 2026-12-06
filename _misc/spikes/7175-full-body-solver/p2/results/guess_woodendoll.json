@@ -1,0 +1,471 @@
+{
+ "key": "woodendoll",
+ "stage": "guess",
+ "blender": "5.4.0 Alpha",
+ "open": {
+  "path": "C:\\3D_Stuff\\bfa_spikes\\7175-full-body-solver\\p2\\work\\woodendoll.blend",
+  "kind": "blend",
+  "open_mainfile_error": "Error: Loading \"C:\\3D_Stuff\\bfa_spikes\\7175-full-body-solver\\p2\\work\\woodendoll.blend\" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data size",
+  "datablocks_in_file": {
+   "objects": 25,
+   "armatures": 1,
+   "meshes": 20,
+   "texts": [],
+   "actions": 0,
+   "collections": 4,
+   "materials": 1,
+   "node_groups": 1
+  },
+  "opened_via": "libraries.load (data blocks only)"
+ },
+ "armature": "RIG_Woodendoll",
+ "guess_seconds": 0.0021663999650627375,
+ "guess": {
+  "skeleton": {
+   "clav_L": {
+    "bone": "shoulder.L",
+    "end": "head",
+    "how": "name"
+   },
+   "uarm_L": {
+    "bone": "arm.L",
+    "end": "head",
+    "how": "name"
+   },
+   "farm_L": {
+    "bone": "forearm.L",
+    "end": "head",
+    "how": "name"
+   },
+   "thigh_L": {
+    "bone": "leg.L",
+    "end": "head",
+    "how": "name"
+   },
+   "foot_L": {
+    "bone": "foot.L",
+    "end": "head",
+    "how": "name"
+   },
+   "toe_L": {
+    "bone": "Toe.L",
+    "end": "head",
+    "how": "name"
+   },
+   "clav_R": {
+    "bone": "shoulder.R.001",
+    "end": "head",
+    "how": "name"
+   },
+   "uarm_R": {
+    "bone": "arm.R.001",
+    "end": "head",
+    "how": "name"
+   },
+   "farm_R": {
+    "bone": "elbow.R.001",
+    "end": "head",
+    "how": "name"
+   },
+   "thigh_R": {
+    "bone": "leg.R.001",
+    "end": "head",
+    "how": "name"
+   },
+   "foot_R": {
+    "bone": "foot.R",
+    "end": "head",
+    "how": "name"
+   },
+   "toe_R": {
+    "bone": "toe.R",
+    "end": "head",
+    "how": "name"
+   },
+   "hips": {
+    "bone": "waist",
+    "end": "head",
+    "how": "geometry (spine-like bone nearest to the thighs)"
+   },
+   "head": {
+    "bone": "Head",
+    "end": "head",
+    "how": "name"
+   },
+   "neck": {
+    "bone": "neck",
+    "end": "head",
+    "how": "name"
+   },
+   "spine3": {
+    "bone": "chest",
+    "end": "head",
+    "how": "geometry (top spine-like bone at or below the shoulder height)"
+   }
+  },
+  "controls": {
+   "clav_L": {
+    "control": "shoulder.L",
+    "path": [
+     "shoulder.L"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "uarm_L": {
+    "control": "waist.001",
+    "path": [
+     "arm.L",
+     "waist.001"
+    ],
+    "kind": "parent chain",
+    "ik": {
+     "bone": "arm.L",
+     "target": "elbow.L",
+     "pole": "",
+     "chain": 1,
+     "use_tail": true,
+     "use_rotation": false,
+     "influence": 0.0
+    },
+    "aim": [],
+    "chosen": [
+     [
+      "arm.L",
+      "(ancestor with custom shape)",
+      "waist.001",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "farm_L": {
+    "control": "waist.001",
+    "path": [
+     "forearm.L",
+     "waist.001"
+    ],
+    "kind": "parent chain",
+    "ik": {
+     "bone": "forearm.L",
+     "target": "handIK.L",
+     "pole": "arm.L.001",
+     "chain": 2,
+     "use_tail": true,
+     "use_rotation": false,
+     "influence": 0.0
+    },
+    "aim": [],
+    "chosen": [
+     [
+      "forearm.L",
+      "(ancestor with custom shape)",
+      "waist.001",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "thigh_L": {
+    "control": "waist.001",
+    "path": [
+     "leg.L",
+     "waist.001"
+    ],
+    "kind": "parent chain",
+    "ik": {
+     "bone": "leg.L",
+     "target": "Bone.004",
+     "pole": "Bone.005",
+     "chain": 2,
+     "use_tail": true,
+     "use_rotation": false,
+     "influence": 0.0
+    },
+    "aim": [],
+    "chosen": [
+     [
+      "leg.L",
+      "(ancestor with custom shape)",
+      "waist.001",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "foot_L": {
+    "control": "waist.001",
+    "path": [
+     "foot.L",
+     "waist.001"
+    ],
+    "kind": "parent chain",
+    "ik": {
+     "bone": "foot.L",
+     "target": "IKfoot.L",
+     "pole": "",
+     "chain": 1,
+     "use_tail": true,
+     "use_rotation": false,
+     "influence": 1.0
+    },
+    "aim": [],
+    "chosen": [
+     [
+      "foot.L",
+      "(ancestor with custom shape)",
+      "waist.001",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "toe_L": {
+    "control": "waist.001",
+    "path": [
+     "Toe.L",
+     "waist.001"
+    ],
+    "kind": "parent chain",
+    "ik": {
+     "bone": "Toe.L",
+     "target": "IKtoe.L",
+     "pole": "",
+     "chain": 1,
+     "use_tail": true,
+     "use_rotation": false,
+     "influence": 1.0
+    },
+    "aim": [],
+    "chosen": [
+     [
+      "Toe.L",
+      "(ancestor with custom shape)",
+      "waist.001",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "clav_R": {
+    "control": "shoulder.R.001",
+    "path": [
+     "shoulder.R.001"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "uarm_R": {
+    "control": "waist.001",
+    "path": [
+     "arm.R.001",
+     "waist.001"
+    ],
+    "kind": "parent chain",
+    "ik": {
+     "bone": "arm.R.001",
+     "target": "elbow.R.001",
+     "pole": "",
+     "chain": 1,
+     "use_tail": true,
+     "use_rotation": false,
+     "influence": 0.0
+    },
+    "aim": [],
+    "chosen": [
+     [
+      "arm.R.001",
+      "(ancestor with custom shape)",
+      "waist.001",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "farm_R": {
+    "control": "waist.001",
+    "path": [
+     "elbow.R.001",
+     "waist.001"
+    ],
+    "kind": "parent chain",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "elbow.R.001",
+      "(ancestor with custom shape)",
+      "waist.001",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "thigh_R": {
+    "control": "waist.001",
+    "path": [
+     "leg.R.001",
+     "waist.001"
+    ],
+    "kind": "parent chain",
+    "ik": {
+     "bone": "leg.R.001",
+     "target": "Bone.007",
+     "pole": "Bone.005",
+     "chain": 2,
+     "use_tail": true,
+     "use_rotation": false,
+     "influence": 0.0
+    },
+    "aim": [],
+    "chosen": [
+     [
+      "leg.R.001",
+      "(ancestor with custom shape)",
+      "waist.001",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "foot_R": {
+    "control": "waist.001",
+    "path": [
+     "foot.R",
+     "waist.001"
+    ],
+    "kind": "parent chain",
+    "ik": {
+     "bone": "foot.R",
+     "target": "IKfoot.R.001",
+     "pole": "",
+     "chain": 1,
+     "use_tail": true,
+     "use_rotation": false,
+     "influence": 1.0
+    },
+    "aim": [],
+    "chosen": [
+     [
+      "foot.R",
+      "(ancestor with custom shape)",
+      "waist.001",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "toe_R": {
+    "control": "waist.001",
+    "path": [
+     "toe.R",
+     "waist.001"
+    ],
+    "kind": "parent chain",
+    "ik": {
+     "bone": "toe.R",
+     "target": "IKtoe.R.001",
+     "pole": "",
+     "chain": 1,
+     "use_tail": true,
+     "use_rotation": false,
+     "influence": 1.0
+    },
+    "aim": [],
+    "chosen": [
+     [
+      "toe.R",
+      "(ancestor with custom shape)",
+      "waist.001",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "hips": {
+    "control": "waist.001",
+    "path": [
+     "waist",
+     "waist.001"
+    ],
+    "kind": "parent chain",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "waist",
+      "(ancestor with custom shape)",
+      "waist.001",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "head": {
+    "control": "Head",
+    "path": [
+     "Head"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "neck": {
+    "control": "waist.001",
+    "path": [
+     "neck",
+     "waist.001"
+    ],
+    "kind": "parent chain",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "neck",
+      "(ancestor with custom shape)",
+      "waist.001",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "spine3": {
+    "control": "chest",
+    "path": [
+     "chest"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   }
+  },
+  "switches": {},
+  "root": {
+   "rotation_control": "waist.001",
+   "translation_control": "waist.001",
+   "world_root": null
+  },
+  "notes": [
+   "only one spine bone between hips and chest",
+   "spine-like bones by height: ['chest']"
+  ]
+ },
+ "unresolved": [
+  "spine1",
+  "spine2",
+  "hand_L",
+  "shin_L",
+  "hand_R",
+  "shin_R"
+ ]
+}

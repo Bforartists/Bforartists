@@ -1,0 +1,6 @@
+00:00.422  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend"
+inventory written C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\results\inv_bodymech.json [('Jack Controls', 346, 71, 385, 114, 2992), ('Jill Controls', 346, 71, 385, 114, 3100), ('metarig_jack', 65, 65, 0, 0, 0), ('metarig_jill', 65, 65, 0, 0, 0)]
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+scripts disabled for "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend", skipping 'rig_ui.py'
+
+Bforartists quit

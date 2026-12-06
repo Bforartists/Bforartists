@@ -1,0 +1,4 @@
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+FBX import of 'xbot.fbx' took 11.39 ms
+Error: Version 6100 unsupported, must be 7100 or later
+BLOCKED ['shin_L', 'shin_R']

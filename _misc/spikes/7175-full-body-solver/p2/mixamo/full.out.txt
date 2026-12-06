@@ -1,0 +1,9 @@
+Error: Version 6100 unsupported, must be 7100 or later
+mixamo D1 mesh step 3.7 ms (1 upd) pins 0.01/0.03 drag 0.15/0.77 worst 0.00/0.00 mm
+mixamo D3 mesh step 3.4 ms (1 upd) pins 1.32/2.79 drag 48.99/83.31 worst 0.00/0.00 mm
+mixamo D5 mesh step 7.6 ms (1 upd) pins 0.03/0.05 drag 19.76/43.98 worst 0.00/0.00 mm
+done mixamo 9 s
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+FBX import of 'xbot.fbx' took 11.99 ms
+
+Bforartists quit

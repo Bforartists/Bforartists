@@ -1,0 +1,16 @@
+00:00.718  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend"
+RV sanity orig vs evaluated heads 0.0 matrix_world identity True
+RV bodymech gain_pos5            D1 fix  upd 3.0 ms 14.3 worst 7.09 (mean 3.91) feet 0.05 stretch trunk 1.36 DEF-spine.001 all 1.36 DEF-spine.001 loc {'torso': 52.8, 'hips': 0.0, 'chest': 14.2, 'head': 9.0} top [('spine2', 7.09), ('hand_R', 1.93), ('hand_L', 1.91), ('farm_R', 1.05), ('farm_L', 1.03)] 
+RV bodymech gain_pos5            D3 fix  upd 3.0 ms 15.1 worst 7.97 (mean 0.74) feet 2.37 stretch trunk 0.00 DEF-spine.005 all 0.00 DEF-f_pinky.01.L loc {'torso': 356.2, 'hips': 0.0, 'chest': 0.0, 'head': 0.0} top [('hand_L', 7.97), ('hand_R', 5.43), ('farm_L', 4.27), ('farm_R', 2.75), ('toe_R', 2.4)] 
+RV bodymech gain_pos5            D5 fix  upd 3.0 ms 17.8 worst 1.95 (mean 1.25) feet 0.99 stretch trunk 0.14 DEF-spine.001 all 0.14 DEF-spine.001 loc {'torso': 115.5, 'hips': 0.0, 'chest': 2.4, 'head': 5.3} top [('hand_R', 1.95), ('hand_L', 1.93), ('spine2', 1.18), ('farm_L', 1.07), ('farm_R', 1.06)] 
+RV bodymech gain_pos             D1 fix  upd 3.0 ms 13.3 worst 14.21 (mean 8.15) feet 0.05 stretch trunk 0.00 DEF-spine.004 all 0.00 DEF-f_pinky.01.L loc {'torso': 52.8} top [('hand_L', 14.21), ('farm_L', 14.18), ('hand_R', 14.16), ('farm_R', 14.16), ('uarm_R', 14.16)] 
+RV bodymech gain_pos             D3 fix  upd 3.0 ms 13.4 worst 7.97 (mean 0.74) feet 2.37 stretch trunk 0.00 DEF-spine.002 all 0.00 DEF-f_pinky.01.L loc {'torso': 356.2} top [('hand_L', 7.97), ('hand_R', 5.43), ('farm_L', 4.27), ('farm_R', 2.75), ('toe_R', 2.4)] 
+RV bodymech gain_pos             D5 fix  upd 3.0 ms 18.3 worst 7.15 (mean 4.82) feet 0.99 stretch trunk 0.00 DEF-spine.004 all 0.00 DEF-f_pinky.01.L loc {'torso': 115.5} top [('head', 7.15), ('hand_R', 2.95), ('hand_L', 2.78), ('farm_R', 2.55), ('farm_L', 2.49)] 
+RV bodymech gain                 D1 fix  upd 2.0 ms 11.5 worst 81.70 (mean 45.59) feet 68.12 stretch trunk 0.00 DEF-spine.005 all 0.00 DEF-f_pinky.01.L loc {} top [('hand_L', 81.7), ('farm_L', 81.69), ('hand_R', 81.67), ('farm_R', 81.67), ('uarm_R', 81.67)] 
+RV bodymech gain                 D3 fix  upd 2.0 ms 11.4 worst 7.97 (mean 0.74) feet 2.37 stretch trunk 0.00 DEF-spine.002 all 0.00 DEF-f_pinky.01.L loc {} top [('hand_L', 7.97), ('hand_R', 5.43), ('farm_L', 4.27), ('farm_R', 2.75), ('toe_R', 2.4)] 
+RV bodymech gain                 D5 fix  upd 2.0 ms 14.2 worst 50.01 (mean 32.65) feet 43.03 stretch trunk 0.00 DEF-spine.005 all 0.00 DEF-f_pinky.01.L loc {} top [('head', 50.01), ('hand_L', 45.01), ('hand_R', 44.94), ('clav_L', 44.92), ('neck', 44.92)] 
+done
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+scripts disabled for "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend", skipping 'rig_ui.py'
+
+Bforartists quit

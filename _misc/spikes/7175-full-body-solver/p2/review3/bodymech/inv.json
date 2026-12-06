@@ -1,0 +1,3512 @@
+{
+ "open": "ok",
+ "saved_with": [
+  2,
+  81,
+  16
+ ],
+ "armatures": {
+  "Jack Controls": {
+   "bones": 346,
+   "deform": 71,
+   "constraints": 385,
+   "drivers": 114,
+   "scripted": 50,
+   "scripted_simple": 50,
+   "invalid": [
+    [
+     "pass_index",
+     "0"
+    ]
+   ],
+   "expressions": [
+    "0",
+    "var == 1",
+    "var == 2",
+    "var == 3",
+    "var == 4",
+    "var == 5",
+    "var == 6",
+    "var == 7"
+   ],
+   "zrange": [
+    0.0,
+    20.216720581054688
+   ],
+   "matrix_world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fk_like_trunk": [],
+   "trunk_bones": [
+    {
+     "name": "root",
+     "parent": null,
+     "head": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      9.253,
+      0.0
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "ORG-spine",
+     "parent": "root",
+     "head": [
+      0.0,
+      -0.163,
+      10.245
+     ],
+     "tail": [
+      -0.0,
+      -0.281,
+      11.514
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "tweak_spine",
+       1.0,
+       0.0
+      ],
+      [
+       "DAMPED_TRACK",
+       "tweak_spine.001",
+       1.0,
+       0.0
+      ],
+      [
+       "STRETCH_TO",
+       "tweak_spine.001",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "ORG-spine.001",
+     "parent": "ORG-spine",
+     "head": [
+      -0.0,
+      -0.281,
+      11.514
+     ],
+     "tail": [
+      0.0,
+      0.004,
+      12.934
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "tweak_spine.001",
+       1.0,
+       0.0
+      ],
+      [
+       "DAMPED_TRACK",
+       "tweak_spine.002",
+       1.0,
+       0.0
+      ],
+      [
+       "STRETCH_TO",
+       "tweak_spine.002",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "ORG-spine.002",
+     "parent": "ORG-spine.001",
+     "head": [
+      0.0,
+      0.004,
+      12.934
+     ],
+     "tail": [
+      0.0,
+      0.212,
+      14.64
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "tweak_spine.002",
+       1.0,
+       0.0
+      ],
+      [
+       "DAMPED_TRACK",
+       "tweak_spine.003",
+       1.0,
+       0.0
+      ],
+      [
+       "STRETCH_TO",
+       "tweak_spine.003",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "ORG-spine.003",
+     "parent": "ORG-spine.002",
+     "head": [
+      0.0,
+      0.212,
+      14.64
+     ],
+     "tail": [
+      0.0,
+      0.114,
+      16.064
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "tweak_spine.003",
+       1.0,
+       0.0
+      ],
+      [
+       "DAMPED_TRACK",
+       "tweak_spine.004",
+       1.0,
+       0.0
+      ],
+      [
+       "STRETCH_TO",
+       "tweak_spine.004",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "DEF-spine",
+     "parent": "root",
+     "head": [
+      0.0,
+      -0.163,
+      10.245
+     ],
+     "tail": [
+      -0.0,
+      -0.281,
+      11.514
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "ORG-spine",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 8,
+     "props": {}
+    },
+    {
+     "name": "DEF-spine.001",
+     "parent": "DEF-spine",
+     "head": [
+      -0.0,
+      -0.281,
+      11.514
+     ],
+     "tail": [
+      0.0,
+      0.004,
+      12.934
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "ORG-spine.001",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 8,
+     "props": {}
+    },
+    {
+     "name": "DEF-spine.002",
+     "parent": "DEF-spine.001",
+     "head": [
+      0.0,
+      0.004,
+      12.934
+     ],
+     "tail": [
+      0.0,
+      0.212,
+      14.64
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "ORG-spine.002",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 8,
+     "props": {}
+    },
+    {
+     "name": "DEF-spine.003",
+     "parent": "DEF-spine.002",
+     "head": [
+      0.0,
+      0.212,
+      14.64
+     ],
+     "tail": [
+      0.0,
+      0.114,
+      16.064
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "ORG-spine.003",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 8,
+     "props": {}
+    },
+    {
+     "name": "DEF-spine.004",
+     "parent": "DEF-spine.003",
+     "head": [
+      0.0,
+      0.114,
+      16.064
+     ],
+     "tail": [
+      -0.0,
+      -0.042,
+      16.446
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "ORG-spine.004",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 8,
+     "props": {}
+    },
+    {
+     "name": "DEF-spine.005",
+     "parent": "DEF-spine.004",
+     "head": [
+      -0.0,
+      -0.042,
+      16.446
+     ],
+     "tail": [
+      0.0,
+      -0.247,
+      16.971
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "ORG-spine.005",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 8,
+     "props": {}
+    },
+    {
+     "name": "DEF-spine.006",
+     "parent": "DEF-spine.005",
+     "head": [
+      0.0,
+      -0.247,
+      16.971
+     ],
+     "tail": [
+      0.0,
+      -0.247,
+      20.217
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "ORG-spine.006",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-torso.parent",
+     "parent": null,
+     "head": [
+      0.0,
+      -0.163,
+      10.245
+     ],
+     "tail": [
+      0.0,
+      1.011,
+      10.245
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "ARMATURE",
+       "",
+       1.0,
+       null
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "torso",
+     "parent": "MCH-torso.parent",
+     "head": [
+      0.0,
+      -0.222,
+      10.88
+     ],
+     "tail": [
+      0.0,
+      3.3,
+      10.88
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {
+      "neck_follow": 0.5,
+      "head_follow": 0.0,
+      "torso_parent": 0
+     }
+    },
+    {
+     "name": "hips",
+     "parent": "torso",
+     "head": [
+      0.0,
+      0.004,
+      12.934
+     ],
+     "tail": [
+      0.0,
+      1.471,
+      12.934
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "chest",
+     "parent": "torso",
+     "head": [
+      0.0,
+      0.004,
+      12.934
+     ],
+     "tail": [
+      0.0,
+      1.96,
+      12.934
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-spine.001",
+     "parent": "torso",
+     "head": [
+      0.0,
+      0.004,
+      12.934
+     ],
+     "tail": [
+      0.0,
+      0.591,
+      12.934
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "hips",
+       0.5,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-spine",
+     "parent": "MCH-spine.001",
+     "head": [
+      -0.0,
+      -0.281,
+      11.514
+     ],
+     "tail": [
+      -0.0,
+      0.306,
+      11.514
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "hips",
+       0.5,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "tweak_spine",
+     "parent": "MCH-spine",
+     "head": [
+      0.0,
+      -0.163,
+      10.245
+     ],
+     "tail": [
+      0.0,
+      -0.222,
+      10.88
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "x.x",
+     "lockloc": "...",
+     "mode": "ZXY",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "tweak_spine.001",
+     "parent": "MCH-spine",
+     "head": [
+      -0.0,
+      -0.281,
+      11.514
+     ],
+     "tail": [
+      -0.0,
+      -0.138,
+      12.224
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "x.x",
+     "lockloc": "...",
+     "mode": "ZXY",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-WGT-hips",
+     "parent": "MCH-spine",
+     "head": [
+      0.0,
+      -0.163,
+      10.245
+     ],
+     "tail": [
+      -0.0,
+      -0.281,
+      11.514
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-spine.002",
+     "parent": "torso",
+     "head": [
+      0.0,
+      0.004,
+      12.934
+     ],
+     "tail": [
+      0.0,
+      0.591,
+      12.934
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "chest",
+       0.5,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-pivot",
+     "parent": "MCH-spine.002",
+     "head": [
+      0.0,
+      0.004,
+      12.934
+     ],
+     "tail": [
+      0.0,
+      0.884,
+      12.934
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "MCH-spine.001",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "tweak_spine.002",
+     "parent": "MCH-pivot",
+     "head": [
+      0.0,
+      0.004,
+      12.934
+     ],
+     "tail": [
+      0.0,
+      0.108,
+      13.787
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "x.x",
+     "lockloc": "...",
+     "mode": "ZXY",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-spine.003",
+     "parent": "MCH-spine.002",
+     "head": [
+      0.0,
+      0.212,
+      14.64
+     ],
+     "tail": [
+      0.0,
+      0.798,
+      14.64
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "chest",
+       0.5,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "ORG-spine.004",
+     "parent": "MCH-spine.003",
+     "head": [
+      0.0,
+      0.114,
+      16.064
+     ],
+     "tail": [
+      -0.0,
+      -0.042,
+      16.446
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "tweak_spine.004",
+       1.0,
+       0.0
+      ],
+      [
+       "DAMPED_TRACK",
+       "tweak_spine.005",
+       1.0,
+       0.0
+      ],
+      [
+       "STRETCH_TO",
+       "tweak_spine.005",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "ORG-spine.005",
+     "parent": "ORG-spine.004",
+     "head": [
+      -0.0,
+      -0.042,
+      16.446
+     ],
+     "tail": [
+      0.0,
+      -0.247,
+      16.971
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "tweak_spine.005",
+       1.0,
+       0.0
+      ],
+      [
+       "DAMPED_TRACK",
+       "head",
+       1.0,
+       0.0
+      ],
+      [
+       "STRETCH_TO",
+       "head",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "ORG-spine.006",
+     "parent": "ORG-spine.005",
+     "head": [
+      0.0,
+      -0.247,
+      16.971
+     ],
+     "tail": [
+      0.0,
+      -0.247,
+      20.217
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "head",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-ROT-neck",
+     "parent": "MCH-spine.003",
+     "head": [
+      0.0,
+      0.114,
+      16.064
+     ],
+     "tail": [
+      0.0,
+      0.526,
+      16.064
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_ROTATION",
+       "torso",
+       0.5,
+       null
+      ],
+      [
+       "COPY_SCALE",
+       "torso",
+       1.0,
+       null
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "neck",
+     "parent": "MCH-ROT-neck",
+     "head": [
+      0.0,
+      0.114,
+      16.064
+     ],
+     "tail": [
+      0.0,
+      -0.247,
+      16.971
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-ROT-head",
+     "parent": "neck",
+     "head": [
+      0.0,
+      -0.247,
+      16.971
+     ],
+     "tail": [
+      0.0,
+      2.999,
+      16.971
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_ROTATION",
+       "torso",
+       1.0,
+       null
+      ],
+      [
+       "COPY_SCALE",
+       "torso",
+       1.0,
+       null
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "head",
+     "parent": "MCH-ROT-head",
+     "head": [
+      0.0,
+      -0.247,
+      16.971
+     ],
+     "tail": [
+      0.0,
+      -0.247,
+      20.217
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "tweak_spine.004",
+     "parent": "neck",
+     "head": [
+      0.0,
+      0.114,
+      16.064
+     ],
+     "tail": [
+      -0.0,
+      0.036,
+      16.255
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "x.x",
+     "lockloc": "...",
+     "mode": "ZXY",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-STR-neck",
+     "parent": "neck",
+     "head": [
+      0.0,
+      0.114,
+      16.064
+     ],
+     "tail": [
+      0.0,
+      -0.247,
+      16.971
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "DAMPED_TRACK",
+       "head",
+       1.0,
+       0.0
+      ],
+      [
+       "STRETCH_TO",
+       "head",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-spine.005",
+     "parent": "MCH-STR-neck",
+     "head": [
+      -0.0,
+      -0.042,
+      16.446
+     ],
+     "tail": [
+      -0.0,
+      -0.095,
+      16.577
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_ROTATION",
+       "head",
+       0.5,
+       null
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "tweak_spine.005",
+     "parent": "MCH-spine.005",
+     "head": [
+      -0.0,
+      -0.042,
+      16.446
+     ],
+     "tail": [
+      -0.0,
+      -0.145,
+      16.708
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "x.x",
+     "lockloc": "...",
+     "mode": "ZXY",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "tweak_spine.003",
+     "parent": "MCH-spine.003",
+     "head": [
+      0.0,
+      0.212,
+      14.64
+     ],
+     "tail": [
+      0.0,
+      0.163,
+      15.352
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "x.x",
+     "lockloc": "...",
+     "mode": "ZXY",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-WGT-chest",
+     "parent": "MCH-spine.003",
+     "head": [
+      0.0,
+      0.212,
+      14.64
+     ],
+     "tail": [
+      0.0,
+      0.114,
+      16.064
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    }
+   ],
+   "tweak_locks": {
+    "hand_tweak.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "forearm_tweak.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "forearm_tweak.L.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "upper_arm_tweak.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "upper_arm_tweak.L.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "tweak_f_index.03.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_index.03.L.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_index.02.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_index.01.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_thumb.03.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_thumb.03.L.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_thumb.02.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_thumb.01.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_middle.03.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_middle.03.L.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_middle.02.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_middle.01.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_ring.03.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_ring.03.L.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_ring.02.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_ring.01.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_pinky.03.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_pinky.03.L.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_pinky.02.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_pinky.01.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "hand_tweak.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "forearm_tweak.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "forearm_tweak.R.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "upper_arm_tweak.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "upper_arm_tweak.R.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "tweak_f_index.03.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_index.03.R.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_index.02.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_index.01.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_thumb.03.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_thumb.03.R.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_thumb.02.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_thumb.01.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_middle.03.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_middle.03.R.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_middle.02.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_middle.01.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_ring.03.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_ring.03.R.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_ring.02.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_ring.01.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_pinky.03.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_pinky.03.R.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_pinky.02.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_pinky.01.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "foot_tweak.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "shin_tweak.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "shin_tweak.L.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "thigh_tweak.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "thigh_tweak.L.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "foot_tweak.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "shin_tweak.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "shin_tweak.R.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "thigh_tweak.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "thigh_tweak.R.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "tweak_spine": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "tweak_spine.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "tweak_spine.002": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "tweak_spine.004": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "tweak_spine.005": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "tweak_spine.003": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    }
+   }
+  },
+  "Jill Controls": {
+   "bones": 346,
+   "deform": 71,
+   "constraints": 385,
+   "drivers": 114,
+   "scripted": 50,
+   "scripted_simple": 50,
+   "invalid": [],
+   "expressions": [
+    "0",
+    "var == 1",
+    "var == 2",
+    "var == 3",
+    "var == 4",
+    "var == 5",
+    "var == 6",
+    "var == 7"
+   ],
+   "zrange": [
+    0.0,
+    19.506555557250977
+   ],
+   "matrix_world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fk_like_trunk": [],
+   "trunk_bones": [
+    {
+     "name": "root",
+     "parent": null,
+     "head": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "tail": [
+      0.0,
+      10.17,
+      0.0
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "ORG-spine",
+     "parent": "root",
+     "head": [
+      0.0,
+      0.447,
+      10.327
+     ],
+     "tail": [
+      0.0,
+      -0.615,
+      12.61
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "tweak_spine",
+       1.0,
+       0.0
+      ],
+      [
+       "DAMPED_TRACK",
+       "tweak_spine.001",
+       1.0,
+       0.0
+      ],
+      [
+       "STRETCH_TO",
+       "tweak_spine.001",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "ORG-spine.001",
+     "parent": "ORG-spine",
+     "head": [
+      0.0,
+      -0.615,
+      12.61
+     ],
+     "tail": [
+      0.0,
+      -0.768,
+      13.419
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "tweak_spine.001",
+       1.0,
+       0.0
+      ],
+      [
+       "DAMPED_TRACK",
+       "tweak_spine.002",
+       1.0,
+       0.0
+      ],
+      [
+       "STRETCH_TO",
+       "tweak_spine.002",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "ORG-spine.002",
+     "parent": "ORG-spine.001",
+     "head": [
+      0.0,
+      -0.768,
+      13.419
+     ],
+     "tail": [
+      0.0,
+      -0.645,
+      14.489
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "tweak_spine.002",
+       1.0,
+       0.0
+      ],
+      [
+       "DAMPED_TRACK",
+       "tweak_spine.003",
+       1.0,
+       0.0
+      ],
+      [
+       "STRETCH_TO",
+       "tweak_spine.003",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "ORG-spine.003",
+     "parent": "ORG-spine.002",
+     "head": [
+      0.0,
+      -0.645,
+      14.489
+     ],
+     "tail": [
+      -0.0,
+      0.053,
+      15.784
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "tweak_spine.003",
+       1.0,
+       0.0
+      ],
+      [
+       "DAMPED_TRACK",
+       "tweak_spine.004",
+       1.0,
+       0.0
+      ],
+      [
+       "STRETCH_TO",
+       "tweak_spine.004",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "DEF-spine",
+     "parent": "root",
+     "head": [
+      0.0,
+      0.447,
+      10.327
+     ],
+     "tail": [
+      0.0,
+      -0.615,
+      12.61
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "ORG-spine",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 8,
+     "props": {}
+    },
+    {
+     "name": "DEF-spine.001",
+     "parent": "DEF-spine",
+     "head": [
+      0.0,
+      -0.615,
+      12.61
+     ],
+     "tail": [
+      0.0,
+      -0.768,
+      13.419
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "ORG-spine.001",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 8,
+     "props": {}
+    },
+    {
+     "name": "DEF-spine.002",
+     "parent": "DEF-spine.001",
+     "head": [
+      0.0,
+      -0.768,
+      13.419
+     ],
+     "tail": [
+      0.0,
+      -0.645,
+      14.489
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "ORG-spine.002",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 8,
+     "props": {}
+    },
+    {
+     "name": "DEF-spine.003",
+     "parent": "DEF-spine.002",
+     "head": [
+      0.0,
+      -0.645,
+      14.489
+     ],
+     "tail": [
+      -0.0,
+      0.053,
+      15.784
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "ORG-spine.003",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 8,
+     "props": {}
+    },
+    {
+     "name": "DEF-spine.004",
+     "parent": "DEF-spine.003",
+     "head": [
+      -0.0,
+      0.053,
+      15.784
+     ],
+     "tail": [
+      -0.0,
+      -0.006,
+      16.265
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "ORG-spine.004",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 8,
+     "props": {}
+    },
+    {
+     "name": "DEF-spine.005",
+     "parent": "DEF-spine.004",
+     "head": [
+      -0.0,
+      -0.006,
+      16.265
+     ],
+     "tail": [
+      -0.0,
+      0.067,
+      16.714
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "ORG-spine.005",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 8,
+     "props": {}
+    },
+    {
+     "name": "DEF-spine.006",
+     "parent": "DEF-spine.005",
+     "head": [
+      -0.0,
+      0.067,
+      16.714
+     ],
+     "tail": [
+      0.0,
+      0.067,
+      19.507
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "ORG-spine.006",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-torso.parent",
+     "parent": null,
+     "head": [
+      0.0,
+      0.447,
+      10.327
+     ],
+     "tail": [
+      0.0,
+      1.625,
+      10.327
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "ARMATURE",
+       "",
+       1.0,
+       null
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "torso",
+     "parent": "MCH-torso.parent",
+     "head": [
+      0.0,
+      -0.084,
+      11.468
+     ],
+     "tail": [
+      0.0,
+      3.45,
+      11.468
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {
+      "neck_follow": 0.5,
+      "head_follow": 0.0,
+      "torso_parent": 1
+     }
+    },
+    {
+     "name": "hips",
+     "parent": "torso",
+     "head": [
+      0.0,
+      -0.768,
+      13.419
+     ],
+     "tail": [
+      0.0,
+      0.705,
+      13.419
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "chest",
+     "parent": "torso",
+     "head": [
+      0.0,
+      -0.768,
+      13.419
+     ],
+     "tail": [
+      0.0,
+      1.195,
+      13.419
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-spine.001",
+     "parent": "torso",
+     "head": [
+      0.0,
+      -0.768,
+      13.419
+     ],
+     "tail": [
+      0.0,
+      -0.179,
+      13.419
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "hips",
+       0.5,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-spine",
+     "parent": "MCH-spine.001",
+     "head": [
+      0.0,
+      -0.615,
+      12.61
+     ],
+     "tail": [
+      0.0,
+      -0.026,
+      12.61
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "hips",
+       0.5,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "tweak_spine",
+     "parent": "MCH-spine",
+     "head": [
+      0.0,
+      0.447,
+      10.327
+     ],
+     "tail": [
+      0.0,
+      -0.084,
+      11.468
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "x.x",
+     "lockloc": "...",
+     "mode": "ZXY",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "tweak_spine.001",
+     "parent": "MCH-spine",
+     "head": [
+      0.0,
+      -0.615,
+      12.61
+     ],
+     "tail": [
+      0.0,
+      -0.691,
+      13.014
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "x.x",
+     "lockloc": "...",
+     "mode": "ZXY",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-WGT-hips",
+     "parent": "MCH-spine",
+     "head": [
+      0.0,
+      0.447,
+      10.327
+     ],
+     "tail": [
+      0.0,
+      -0.615,
+      12.61
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-spine.002",
+     "parent": "torso",
+     "head": [
+      0.0,
+      -0.768,
+      13.419
+     ],
+     "tail": [
+      0.0,
+      -0.179,
+      13.419
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "chest",
+       0.5,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-pivot",
+     "parent": "MCH-spine.002",
+     "head": [
+      0.0,
+      -0.768,
+      13.419
+     ],
+     "tail": [
+      0.0,
+      0.116,
+      13.419
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "MCH-spine.001",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "tweak_spine.002",
+     "parent": "MCH-pivot",
+     "head": [
+      0.0,
+      -0.768,
+      13.419
+     ],
+     "tail": [
+      0.0,
+      -0.707,
+      13.954
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "x.x",
+     "lockloc": "...",
+     "mode": "ZXY",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-spine.003",
+     "parent": "MCH-spine.002",
+     "head": [
+      0.0,
+      -0.645,
+      14.489
+     ],
+     "tail": [
+      0.0,
+      -0.056,
+      14.489
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "chest",
+       0.5,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "ORG-spine.004",
+     "parent": "MCH-spine.003",
+     "head": [
+      -0.0,
+      0.053,
+      15.784
+     ],
+     "tail": [
+      -0.0,
+      -0.006,
+      16.265
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "tweak_spine.004",
+       1.0,
+       0.0
+      ],
+      [
+       "DAMPED_TRACK",
+       "tweak_spine.005",
+       1.0,
+       0.0
+      ],
+      [
+       "STRETCH_TO",
+       "tweak_spine.005",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "ORG-spine.005",
+     "parent": "ORG-spine.004",
+     "head": [
+      -0.0,
+      -0.006,
+      16.265
+     ],
+     "tail": [
+      -0.0,
+      0.067,
+      16.714
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "tweak_spine.005",
+       1.0,
+       0.0
+      ],
+      [
+       "DAMPED_TRACK",
+       "head",
+       1.0,
+       0.0
+      ],
+      [
+       "STRETCH_TO",
+       "head",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "ORG-spine.006",
+     "parent": "ORG-spine.005",
+     "head": [
+      -0.0,
+      0.067,
+      16.714
+     ],
+     "tail": [
+      0.0,
+      0.067,
+      19.507
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_TRANSFORMS",
+       "head",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-ROT-neck",
+     "parent": "MCH-spine.003",
+     "head": [
+      -0.0,
+      0.053,
+      15.784
+     ],
+     "tail": [
+      -0.0,
+      0.536,
+      15.784
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_ROTATION",
+       "torso",
+       0.5,
+       null
+      ],
+      [
+       "COPY_SCALE",
+       "torso",
+       1.0,
+       null
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "neck",
+     "parent": "MCH-ROT-neck",
+     "head": [
+      -0.0,
+      0.053,
+      15.784
+     ],
+     "tail": [
+      -0.0,
+      0.067,
+      16.714
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-ROT-head",
+     "parent": "neck",
+     "head": [
+      -0.0,
+      0.067,
+      16.714
+     ],
+     "tail": [
+      -0.0,
+      2.859,
+      16.714
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_ROTATION",
+       "torso",
+       1.0,
+       null
+      ],
+      [
+       "COPY_SCALE",
+       "torso",
+       1.0,
+       null
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "head",
+     "parent": "MCH-ROT-head",
+     "head": [
+      -0.0,
+      0.067,
+      16.714
+     ],
+     "tail": [
+      0.0,
+      0.067,
+      19.507
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "tweak_spine.004",
+     "parent": "neck",
+     "head": [
+      -0.0,
+      0.053,
+      15.784
+     ],
+     "tail": [
+      -0.0,
+      0.023,
+      16.025
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "x.x",
+     "lockloc": "...",
+     "mode": "ZXY",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-STR-neck",
+     "parent": "neck",
+     "head": [
+      -0.0,
+      0.053,
+      15.784
+     ],
+     "tail": [
+      -0.0,
+      0.067,
+      16.714
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "DAMPED_TRACK",
+       "head",
+       1.0,
+       0.0
+      ],
+      [
+       "STRETCH_TO",
+       "head",
+       1.0,
+       0.0
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-spine.005",
+     "parent": "MCH-STR-neck",
+     "head": [
+      -0.0,
+      -0.006,
+      16.265
+     ],
+     "tail": [
+      -0.0,
+      -0.005,
+      16.379
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [
+      [
+       "COPY_ROTATION",
+       "head",
+       0.5,
+       null
+      ]
+     ],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "tweak_spine.005",
+     "parent": "MCH-spine.005",
+     "head": [
+      -0.0,
+      -0.006,
+      16.265
+     ],
+     "tail": [
+      -0.0,
+      0.03,
+      16.489
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "x.x",
+     "lockloc": "...",
+     "mode": "ZXY",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "tweak_spine.003",
+     "parent": "MCH-spine.003",
+     "head": [
+      0.0,
+      -0.645,
+      14.489
+     ],
+     "tail": [
+      0.0,
+      -0.296,
+      15.137
+     ],
+     "deform": false,
+     "shape": true,
+     "lockrot": "x.x",
+     "lockloc": "...",
+     "mode": "ZXY",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "MCH-WGT-chest",
+     "parent": "MCH-spine.003",
+     "head": [
+      0.0,
+      -0.645,
+      14.489
+     ],
+     "tail": [
+      -0.0,
+      0.053,
+      15.784
+     ],
+     "deform": false,
+     "shape": false,
+     "lockrot": "xxx",
+     "lockloc": "xxx",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    }
+   ],
+   "tweak_locks": {
+    "hand_tweak.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "forearm_tweak.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "forearm_tweak.L.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "upper_arm_tweak.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "upper_arm_tweak.L.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "tweak_f_index.03.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_index.03.L.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_index.02.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_index.01.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_thumb.03.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_thumb.03.L.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_thumb.02.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_thumb.01.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_middle.03.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_middle.03.L.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_middle.02.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_middle.01.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_ring.03.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_ring.03.L.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_ring.02.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_ring.01.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_pinky.03.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_pinky.03.L.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_pinky.02.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_pinky.01.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "hand_tweak.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "forearm_tweak.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "forearm_tweak.R.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "upper_arm_tweak.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "upper_arm_tweak.R.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "tweak_f_index.03.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_index.03.R.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_index.02.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_index.01.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_thumb.03.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_thumb.03.R.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_thumb.02.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_thumb.01.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_middle.03.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_middle.03.R.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_middle.02.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_middle.01.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_ring.03.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_ring.03.R.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_ring.02.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_ring.01.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_pinky.03.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_pinky.03.R.001": {
+     "rot": "xxx",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_pinky.02.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "tweak_f_pinky.01.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "QUATERNION"
+    },
+    "foot_tweak.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "shin_tweak.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "shin_tweak.L.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "thigh_tweak.L": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "thigh_tweak.L.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "foot_tweak.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "shin_tweak.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "shin_tweak.R.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "thigh_tweak.R": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "thigh_tweak.R.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "tweak_spine": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "tweak_spine.001": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "tweak_spine.002": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "tweak_spine.004": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "tweak_spine.005": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    },
+    "tweak_spine.003": {
+     "rot": "x.x",
+     "loc": "...",
+     "mode": "ZXY"
+    }
+   }
+  },
+  "metarig_jack": {
+   "bones": 65,
+   "deform": 65,
+   "constraints": 0,
+   "drivers": 0,
+   "scripted": 0,
+   "scripted_simple": 0,
+   "invalid": [],
+   "expressions": [],
+   "zrange": [
+    0.0,
+    20.216720581054688
+   ],
+   "matrix_world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fk_like_trunk": [],
+   "trunk_bones": [
+    {
+     "name": "spine",
+     "parent": null,
+     "head": [
+      0.0,
+      -0.163,
+      10.245
+     ],
+     "tail": [
+      -0.0,
+      -0.281,
+      11.514
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "spine.001",
+     "parent": "spine",
+     "head": [
+      -0.0,
+      -0.281,
+      11.514
+     ],
+     "tail": [
+      0.0,
+      0.004,
+      12.934
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "spine.002",
+     "parent": "spine.001",
+     "head": [
+      0.0,
+      0.004,
+      12.934
+     ],
+     "tail": [
+      0.0,
+      0.212,
+      14.64
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "spine.003",
+     "parent": "spine.002",
+     "head": [
+      0.0,
+      0.212,
+      14.64
+     ],
+     "tail": [
+      0.0,
+      0.114,
+      16.064
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "spine.004",
+     "parent": "spine.003",
+     "head": [
+      0.0,
+      0.114,
+      16.064
+     ],
+     "tail": [
+      -0.0,
+      -0.042,
+      16.446
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "spine.005",
+     "parent": "spine.004",
+     "head": [
+      -0.0,
+      -0.042,
+      16.446
+     ],
+     "tail": [
+      0.0,
+      -0.247,
+      16.971
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "spine.006",
+     "parent": "spine.005",
+     "head": [
+      0.0,
+      -0.247,
+      16.971
+     ],
+     "tail": [
+      0.0,
+      -0.247,
+      20.217
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    }
+   ],
+   "tweak_locks": {}
+  },
+  "metarig_jill": {
+   "bones": 65,
+   "deform": 65,
+   "constraints": 0,
+   "drivers": 0,
+   "scripted": 0,
+   "scripted_simple": 0,
+   "invalid": [],
+   "expressions": [],
+   "zrange": [
+    0.0,
+    19.506555557250977
+   ],
+   "matrix_world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "fk_like_trunk": [],
+   "trunk_bones": [
+    {
+     "name": "spine",
+     "parent": null,
+     "head": [
+      0.0,
+      0.447,
+      10.327
+     ],
+     "tail": [
+      0.0,
+      -0.615,
+      12.61
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": false,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "spine.001",
+     "parent": "spine",
+     "head": [
+      0.0,
+      -0.615,
+      12.61
+     ],
+     "tail": [
+      0.0,
+      -0.768,
+      13.419
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "spine.002",
+     "parent": "spine.001",
+     "head": [
+      0.0,
+      -0.768,
+      13.419
+     ],
+     "tail": [
+      0.0,
+      -0.645,
+      14.489
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "spine.003",
+     "parent": "spine.002",
+     "head": [
+      0.0,
+      -0.645,
+      14.489
+     ],
+     "tail": [
+      -0.0,
+      0.053,
+      15.784
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "spine.004",
+     "parent": "spine.003",
+     "head": [
+      -0.0,
+      0.053,
+      15.784
+     ],
+     "tail": [
+      -0.0,
+      -0.006,
+      16.265
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "spine.005",
+     "parent": "spine.004",
+     "head": [
+      -0.0,
+      -0.006,
+      16.265
+     ],
+     "tail": [
+      -0.0,
+      0.067,
+      16.714
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    },
+    {
+     "name": "spine.006",
+     "parent": "spine.005",
+     "head": [
+      -0.0,
+      0.067,
+      16.714
+     ],
+     "tail": [
+      0.0,
+      0.067,
+      19.507
+     ],
+     "deform": true,
+     "shape": false,
+     "lockrot": "...",
+     "lockloc": "...",
+     "mode": "QUATERNION",
+     "cons": [],
+     "inherit_rot": true,
+     "connect": true,
+     "bbone": 1,
+     "props": {}
+    }
+   ],
+   "tweak_locks": {}
+  }
+ },
+ "meshes": {
+  "Jack": {
+   "base": 2992,
+   "evaluated": 2992,
+   "mods": [
+    [
+     "ARMATURE",
+     "Jack Controls",
+     true
+    ]
+   ],
+   "zmin": -0.005886352155357599,
+   "zmax": 20.032394409179688,
+   "visible": true,
+   "colls": [
+    "Jack Model"
+   ]
+  },
+  "Jill": {
+   "base": 3100,
+   "evaluated": 3100,
+   "mods": [
+    [
+     "ARMATURE",
+     null,
+     true
+    ],
+    [
+     "ARMATURE",
+     "Jill Controls",
+     true
+    ]
+   ],
+   "zmin": -1.4684799909591675,
+   "zmax": 2.229907989501953,
+   "visible": false,
+   "colls": [
+    "Jill Model"
+   ]
+  }
+ }
+}

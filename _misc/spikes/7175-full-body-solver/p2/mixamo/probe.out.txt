@@ -1,0 +1,81 @@
+Error: Version 6100 unsupported, must be 7100 or later
+{'path': 'D:\\LIBRARY\\RIGS\\Mixamo\\xbot.fbx', 'kind': 'fbx', 'import_error_import_scene.fbx': 'Error: Version 6100 unsupported, must be 7100 or later\n', 'fbx_operator': 'wm.fbx_import'}
+OBJ Armature ARMATURE (0.01, 0.01, 0.01) (1.571, -0.0, 0.0) None False False
+OBJ Beta_Joints MESH (1.0, 1.0, 1.0) (0.0, -0.0, 0.0) Armature False False
+OBJ Beta_Surface MESH (1.0, 1.0, 1.0) (0.0, -0.0, 0.0) Armature False False
+Mw [[ 0.01  0.    0.    0.  ]
+ [ 0.    0.   -0.01  0.  ]
+ [ 0.    0.01  0.    0.  ]
+ [ 0.    0.    0.    1.  ]]
+67 67
+mixamorig:Hips None [-0.0, 103.99, 2.08] True
+mixamorig:Spine mixamorig:Hips [0.0, 114.17, 2.21] True
+mixamorig:Spine1 mixamorig:Spine [0.0, 124.26, 1.21] True
+mixamorig:Spine2 mixamorig:Spine1 [0.0, 133.36, -0.17] True
+mixamorig:Neck mixamorig:Spine2 [0.0, 150.03, -2.68] True
+mixamorig:Head mixamorig:Neck [0.0, 159.65, -1.0] True
+mixamorig:HeadTop_End mixamorig:Head [0.0, 177.46, 1.59] True
+mixamorig:LeftEye mixamorig:Head [3.07, 166.06, 8.29] True
+mixamorig:RightEye mixamorig:Head [-3.07, 166.06, 8.29] True
+mixamorig:LeftShoulder mixamorig:Spine2 [4.57, 144.3, -2.79] True
+mixamorig:LeftArm mixamorig:LeftShoulder [15.16, 143.78, -5.03] True
+mixamorig:LeftForeArm mixamorig:LeftArm [43.0, 143.78, -5.03] True
+mixamorig:LeftHand mixamorig:LeftForeArm [71.33, 143.78, -5.03] True
+mixamorig:LeftHandThumb1 mixamorig:LeftHand [73.8, 142.2, -2.34] True
+mixamorig:LeftHandThumb2 mixamorig:LeftHandThumb1 [77.03, 140.34, -0.48] True
+mixamorig:LeftHandThumb3 mixamorig:LeftHandThumb2 [79.68, 138.81, 1.05] True
+mixamorig:LeftHandThumb4 mixamorig:LeftHandThumb3 [81.64, 137.68, 2.18] True
+mixamorig:LeftHandIndex1 mixamorig:LeftHand [80.44, 143.26, -2.77] True
+mixamorig:LeftHandIndex2 mixamorig:LeftHandIndex1 [84.12, 143.26, -2.77] True
+mixamorig:LeftHandIndex3 mixamorig:LeftHandIndex2 [87.0, 143.26, -2.77] True
+mixamorig:LeftHandIndex4 mixamorig:LeftHandIndex3 [89.39, 143.26, -2.77] True
+mixamorig:LeftHandMiddle1 mixamorig:LeftHand [80.87, 143.78, -5.03] True
+mixamorig:LeftHandMiddle2 mixamorig:LeftHandMiddle1 [84.56, 143.78, -5.03] True
+mixamorig:LeftHandMiddle3 mixamorig:LeftHandMiddle2 [87.52, 143.78, -5.03] True
+mixamorig:LeftHandMiddle4 mixamorig:LeftHandMiddle3 [90.35, 143.78, -5.03] True
+mixamorig:LeftHandRing1 mixamorig:LeftHand [80.44, 143.73, -6.89] True
+mixamorig:LeftHandRing2 mixamorig:LeftHandRing1 [83.59, 143.73, -6.89] True
+mixamorig:LeftHandRing3 mixamorig:LeftHandRing2 [86.53, 143.73, -6.89] True
+mixamorig:LeftHandRing4 mixamorig:LeftHandRing3 [89.18, 143.73, -6.89] True
+mixamorig:LeftHandPinky1 mixamorig:LeftHand [79.41, 143.29, -8.83] True
+mixamorig:LeftHandPinky2 mixamorig:LeftHandPinky1 [83.01, 143.29, -8.83] True
+mixamorig:LeftHandPinky3 mixamorig:LeftHandPinky2 [85.13, 143.29, -8.83] True
+mixamorig:LeftHandPinky4 mixamorig:LeftHandPinky3 [87.1, 143.29, -8.83] True
+mixamorig:RightShoulder mixamorig:Spine2 [-4.57, 144.3, -2.79] True
+mixamorig:RightArm mixamorig:RightShoulder [-15.16, 143.78, -5.03] True
+mixamorig:RightForeArm mixamorig:RightArm [-43.0, 143.78, -5.03] True
+mixamorig:RightHand mixamorig:RightForeArm [-71.33, 143.78, -5.03] True
+mixamorig:RightHandPinky1 mixamorig:RightHand [-79.41, 143.29, -8.83] True
+mixamorig:RightHandPinky2 mixamorig:RightHandPinky1 [-83.01, 143.29, -8.83] True
+mixamorig:RightHandPinky3 mixamorig:RightHandPinky2 [-85.12, 143.29, -8.83] True
+mixamorig:RightHandPinky4 mixamorig:RightHandPinky3 [-87.1, 143.29, -8.83] True
+mixamorig:RightHandRing1 mixamorig:RightHand [-80.44, 143.73, -6.89] True
+mixamorig:RightHandRing2 mixamorig:RightHandRing1 [-83.59, 143.73, -6.89] True
+mixamorig:RightHandRing3 mixamorig:RightHandRing2 [-86.53, 143.73, -6.89] True
+mixamorig:RightHandRing4 mixamorig:RightHandRing3 [-89.18, 143.73, -6.89] True
+mixamorig:RightHandMiddle1 mixamorig:RightHand [-80.87, 143.78, -5.03] True
+mixamorig:RightHandMiddle2 mixamorig:RightHandMiddle1 [-84.56, 143.78, -5.03] True
+mixamorig:RightHandMiddle3 mixamorig:RightHandMiddle2 [-87.51, 143.78, -5.03] True
+mixamorig:RightHandMiddle4 mixamorig:RightHandMiddle3 [-90.35, 143.78, -5.03] True
+mixamorig:RightHandIndex1 mixamorig:RightHand [-80.44, 143.26, -2.77] True
+mixamorig:RightHandIndex2 mixamorig:RightHandIndex1 [-84.12, 143.26, -2.77] True
+mixamorig:RightHandIndex3 mixamorig:RightHandIndex2 [-87.0, 143.26, -2.77] True
+mixamorig:RightHandIndex4 mixamorig:RightHandIndex3 [-89.39, 143.26, -2.77] True
+mixamorig:RightHandThumb1 mixamorig:RightHand [-73.8, 142.21, -2.34] True
+mixamorig:RightHandThumb2 mixamorig:RightHandThumb1 [-77.03, 140.34, -0.48] True
+mixamorig:RightHandThumb3 mixamorig:RightHandThumb2 [-79.68, 138.81, 1.05] True
+mixamorig:RightHandThumb4 mixamorig:RightHandThumb3 [-81.63, 137.68, 2.18] True
+mixamorig:LeftUpLeg mixamorig:Hips [8.21, 97.24, 0.48] True
+mixamorig:LeftLeg mixamorig:LeftUpLeg [8.21, 52.87, 0.76] True
+mixamorig:LeftFoot mixamorig:LeftLeg [8.21, 8.44, -2.22] True
+mixamorig:LeftToeBase mixamorig:LeftFoot [8.21, -0.29, 8.49] True
+mixamorig:LeftToe_End mixamorig:LeftToeBase [8.21, -0.29, 17.77] True
+mixamorig:RightUpLeg mixamorig:Hips [-8.21, 97.24, 0.48] True
+mixamorig:RightLeg mixamorig:RightUpLeg [-8.21, 52.87, 0.76] True
+mixamorig:RightFoot mixamorig:RightLeg [-8.21, 8.44, -2.22] True
+mixamorig:RightToeBase mixamorig:RightFoot [-8.21, -0.29, 8.49] True
+mixamorig:RightToe_End mixamorig:RightToeBase [-8.21, -0.29, 17.77] True
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+FBX import of 'xbot.fbx' took 12.03 ms
+
+Bforartists quit

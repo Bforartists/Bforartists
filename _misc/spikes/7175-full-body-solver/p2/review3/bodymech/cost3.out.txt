@@ -1,0 +1,11 @@
+00:00.515  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend"
+OPEN bodymech3 wm.open_mainfile
+  invalid driver pass_index [('rig_ui.py', [('rig_ui.py', '', '')])]
+DRIVERS bodymech3 total 114 invalid 1 scripted 50 of which simple expressions 50 autoexec False
+MESHES bodymech3 attached 1 visible 1 verts(visible, evaluated) 3100
+    Jill 3100 -> 3100 [('ARMATURE', True), ('ARMATURE', True)]
+COST bodymech3 {"A_visible_one_control": 2.025, "F_visible_all_body_controls": 1.789, "E_visible_no_change": 0.001, "B_hide_set_one_control": 1.918, "hidden_mesh_still_deformed_max_shift": 1.9999473989009857, "C_hide_viewport_one_control": 1.768, "D_armature_modifier_off_one_control": 1.849, "A2_visible_one_control_again": 1.822}
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+scripts disabled for "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend", skipping 'rig_ui.py'
+
+Bforartists quit

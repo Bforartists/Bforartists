@@ -1,0 +1,29 @@
+00:00.469  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend"
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+scripts disabled for "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend", skipping 'rig_ui.py'
+guess bodymech2 resolved 22 of 22 unresolved []
+  hips      spine                        geometry (spine-like bone nearest to the thighs) ctrl=spine                    via=plain
+  spine1    spine.001                    geometry  ctrl=spine.001                via=plain
+  spine2    spine.002                    geometry  ctrl=spine.002                via=plain
+  spine3    spine.003                    geometry (top spine-like bone at or below the shoulder height) ctrl=spine.003                via=plain
+  neck      spine.004                    geometry (first spine-like bone above the shoulders) ctrl=spine.004                via=plain
+  head      spine.006                    geometry  ctrl=spine.006                via=plain
+  clav_L    shoulder.L                   name      ctrl=shoulder.L               via=plain
+  uarm_L    upper_arm.L                  name      ctrl=upper_arm.L              via=plain
+  farm_L    forearm.L                    name      ctrl=forearm.L                via=plain
+  hand_L    hand.L                       name      ctrl=hand.L                   via=plain
+  thigh_L   thigh.L                      name      ctrl=thigh.L                  via=plain
+  shin_L    shin.L                       name      ctrl=shin.L                   via=plain
+  foot_L    foot.L                       name      ctrl=foot.L                   via=plain
+  toe_L     toe.L                        name      ctrl=toe.L                    via=plain
+  clav_R    shoulder.R                   name      ctrl=shoulder.R               via=plain
+  uarm_R    upper_arm.R                  name      ctrl=upper_arm.R              via=plain
+  farm_R    forearm.R                    name      ctrl=forearm.R                via=plain
+  hand_R    hand.R                       name      ctrl=hand.R                   via=plain
+  thigh_R   thigh.R                      name      ctrl=thigh.R                  via=plain
+  shin_R    shin.R                       name      ctrl=shin.R                   via=plain
+  foot_R    foot.R                       name      ctrl=foot.R                   via=plain
+  toe_R     toe.R                        name      ctrl=toe.R                    via=plain
+  switches {}
+  root {'rotation_control': 'spine', 'translation_control': 'spine', 'world_root': None}
+  notes ["head chosen without a 'head' name: spine.006 (highest spine-like bone with the most deform children)", "spine-like bones by height: ['spine.001', 'spine.002', 'spine.003', 'spine.004', 'spine.005']"]

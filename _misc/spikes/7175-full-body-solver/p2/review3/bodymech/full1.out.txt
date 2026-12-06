@@ -1,0 +1,12 @@
+00:00.484  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend"
+bodymech D1 mesh step 8.3 ms (2 upd) pins 20.36/36.74 drag 43.90/80.19 worst 59.33/108.67 mm
+bodymech D3 mesh step 8.5 ms (2 upd) pins 0.39/2.37 drag 7.15/13.39 worst 0.74/7.97 mm
+bodymech D5 mesh step 11.2 ms (2 upd) pins 15.03/23.09 drag 14.82/24.42 worst 18.39/28.06 mm
+bodymech IK D1 step 8.3 ms (2 upd) pins 3.90/9.62 drag 0.22/0.46 worst 62.71/108.67 mm
+bodymech IK D3 step 8.4 ms (2 upd) pins 14.32/37.80 drag 7.15/13.39 worst 25.37/37.77 mm
+bodymech IK D5 step 11.2 ms (2 upd) pins 6.67/10.43 drag 14.82/24.42 worst 26.83/37.06 mm
+done bodymech 25 s
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+scripts disabled for "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend", skipping 'rig_ui.py'
+
+Bforartists quit

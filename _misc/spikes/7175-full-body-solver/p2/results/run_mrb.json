@@ -1,0 +1,1822 @@
+{
+ "key": "mrb",
+ "stage": "full",
+ "blender": "5.4.0 Alpha",
+ "open": {
+  "path": "D:\\LIBRARY\\RIGS\\MrBHead.blend",
+  "kind": "blend",
+  "open_mainfile_error": "Error: Loading \"D:\\LIBRARY\\RIGS\\MrBHead.blend\" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data size.",
+  "datablocks_in_file": {
+   "objects": 123,
+   "armatures": 1,
+   "meshes": 31,
+   "texts": [],
+   "actions": 0,
+   "collections": 6,
+   "materials": 9,
+   "node_groups": 1
+  },
+  "opened_via": "libraries.load (data blocks only)"
+ },
+ "armature": "RIG_mrbhead",
+ "guess_seconds": 0.002278600004501641,
+ "guess": {
+  "skeleton": {
+   "uarm_L": {
+    "bone": "L_arm",
+    "end": "head",
+    "how": "name"
+   },
+   "farm_L": {
+    "bone": "L_forearm",
+    "end": "head",
+    "how": "name"
+   },
+   "hand_L": {
+    "bone": "L_hand",
+    "end": "head",
+    "how": "name"
+   },
+   "thigh_L": {
+    "bone": "L_thigh",
+    "end": "head",
+    "how": "name"
+   },
+   "shin_L": {
+    "bone": "L_shin",
+    "end": "head",
+    "how": "name"
+   },
+   "foot_L": {
+    "bone": "L_foot",
+    "end": "head",
+    "how": "name"
+   },
+   "toe_L": {
+    "bone": "L_toe",
+    "end": "head",
+    "how": "name"
+   },
+   "uarm_R": {
+    "bone": "R_arm",
+    "end": "head",
+    "how": "name"
+   },
+   "farm_R": {
+    "bone": "R_forearm",
+    "end": "head",
+    "how": "name"
+   },
+   "hand_R": {
+    "bone": "R_hand",
+    "end": "head",
+    "how": "name"
+   },
+   "thigh_R": {
+    "bone": "R_thigh",
+    "end": "head",
+    "how": "name"
+   },
+   "shin_R": {
+    "bone": "R_shin",
+    "end": "head",
+    "how": "name"
+   },
+   "foot_R": {
+    "bone": "R_foot",
+    "end": "head",
+    "how": "name"
+   },
+   "toe_R": {
+    "bone": "R_toe",
+    "end": "head",
+    "how": "name"
+   },
+   "hips": {
+    "bone": "hips",
+    "end": "head",
+    "how": "name"
+   },
+   "head": {
+    "bone": "head",
+    "end": "head",
+    "how": "name"
+   },
+   "neck": {
+    "bone": "lowerNeck",
+    "end": "head",
+    "how": "name"
+   },
+   "spine3": {
+    "bone": "upperSpine",
+    "end": "head",
+    "how": "geometry (top spine-like bone at or below the shoulder height)"
+   },
+   "spine1": {
+    "bone": "lowerSpine",
+    "end": "head",
+    "how": "geometry"
+   }
+  },
+  "controls": {
+   "uarm_L": {
+    "control": "L_arm",
+    "path": [
+     "L_arm"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "L_arm",
+      "constraint": "Copy Rotation",
+      "target": "L_armIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "L_armIK_FKSwitch",
+        "LOC_Z"
+       ]
+      ]
+     }
+    ]
+   },
+   "farm_L": {
+    "control": "L_forearm",
+    "path": [
+     "L_forearm"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "L_forearm",
+      "constraint": "Copy Rotation",
+      "target": "L_forearmIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "L_armIK_FKSwitch",
+        "LOC_Z"
+       ]
+      ]
+     }
+    ]
+   },
+   "hand_L": {
+    "control": "L_hand",
+    "path": [
+     "L_hand"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "L_hand",
+      "constraint": "Copy Rotation",
+      "target": "L_handIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "L_armIK_FKSwitch",
+        "LOC_Z"
+       ]
+      ]
+     }
+    ]
+   },
+   "thigh_L": {
+    "control": "L_thigh",
+    "path": [
+     "L_thigh"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "L_thigh",
+      "constraint": "Copy Rotation",
+      "target": "L_thighIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "L_legIK_FKSwitch",
+        "LOC_X"
+       ]
+      ]
+     }
+    ]
+   },
+   "shin_L": {
+    "control": "L_shin",
+    "path": [
+     "L_shin"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "L_shin",
+      "constraint": "Copy Rotation",
+      "target": "L_shinIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "L_legIK_FKSwitch",
+        "LOC_X"
+       ]
+      ]
+     }
+    ]
+   },
+   "foot_L": {
+    "control": "L_foot",
+    "path": [
+     "L_foot"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "L_foot",
+      "constraint": "Copy Rotation",
+      "target": "L_footIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "L_legIK_FKSwitch",
+        "LOC_X"
+       ]
+      ]
+     }
+    ]
+   },
+   "toe_L": {
+    "control": "L_toe",
+    "path": [
+     "L_toe"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "L_toe",
+      "constraint": "Copy Rotation",
+      "target": "L_toeIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "L_legIK_FKSwitch",
+        "LOC_X"
+       ]
+      ]
+     }
+    ]
+   },
+   "uarm_R": {
+    "control": "R_arm",
+    "path": [
+     "R_arm"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "R_arm",
+      "constraint": "Copy Rotation",
+      "target": "R_armIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "R_armIK_FKSwitch",
+        "LOC_Z"
+       ]
+      ]
+     }
+    ]
+   },
+   "farm_R": {
+    "control": "R_forearm",
+    "path": [
+     "R_forearm"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "R_forearm",
+      "constraint": "Copy Rotation",
+      "target": "R_forearmIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "R_armIK_FKSwitch",
+        "LOC_Z"
+       ]
+      ]
+     }
+    ]
+   },
+   "hand_R": {
+    "control": "R_hand",
+    "path": [
+     "R_hand"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "R_hand",
+      "constraint": "Copy Rotation",
+      "target": "R_handIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "R_armIK_FKSwitch",
+        "LOC_Z"
+       ]
+      ]
+     }
+    ]
+   },
+   "thigh_R": {
+    "control": "R_thigh",
+    "path": [
+     "R_thigh"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "R_thigh",
+      "constraint": "Copy Rotation",
+      "target": "R_thighIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "R_legIK_FKSwitch",
+        "LOC_X"
+       ]
+      ]
+     }
+    ]
+   },
+   "shin_R": {
+    "control": "R_shin",
+    "path": [
+     "R_shin"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "R_shin",
+      "constraint": "Copy Rotation",
+      "target": "R_shinIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "R_legIK_FKSwitch",
+        "LOC_X"
+       ]
+      ]
+     }
+    ]
+   },
+   "foot_R": {
+    "control": "R_foot",
+    "path": [
+     "R_foot"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "R_foot",
+      "constraint": "Copy Rotation",
+      "target": "R_footIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "R_legIK_FKSwitch",
+        "LOC_X"
+       ]
+      ]
+     }
+    ]
+   },
+   "toe_R": {
+    "control": "R_toe",
+    "path": [
+     "R_toe"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "R_toe",
+      "constraint": "Copy Rotation",
+      "target": "R_toeIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "R_legIK_FKSwitch",
+        "LOC_X"
+       ]
+      ]
+     }
+    ]
+   },
+   "hips": {
+    "control": "hips",
+    "path": [
+     "hips"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "head": {
+    "control": "head",
+    "path": [
+     "head"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "neck": {
+    "control": "lowerNeck",
+    "path": [
+     "lowerNeck"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "spine3": {
+    "control": "lowerSpine",
+    "path": [
+     "upperSpine",
+     "lowerSpine"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "upperSpine",
+      "Copy Rotation",
+      "lowerSpine",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "spine1": {
+    "control": "lowerSpine",
+    "path": [
+     "lowerSpine"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   }
+  },
+  "switches": {},
+  "root": {
+   "rotation_control": "hips",
+   "translation_control": "hips",
+   "world_root": "root"
+  },
+  "notes": [
+   "only 2 spine bones between hips and chest: spine2 missing",
+   "spine-like bones by height: ['lowerSpine', 'upperSpine']"
+  ]
+ },
+ "unresolved": [
+  "spine2",
+  "clav_L",
+  "clav_R"
+ ],
+ "score": {
+  "joints_total": 22,
+  "joints_guessed_without_help": 18,
+  "joints_unresolved_by_guesser": 3,
+  "corrections": [
+   {
+    "joint": "spine2",
+    "what": "deform bone",
+    "guessed": null,
+    "final": [
+     "upperSpine",
+     "head"
+    ],
+    "kind": "name",
+    "why": "upperSpine copies the rotation of lowerSpine: one control for two bones"
+   },
+   {
+    "joint": "spine3",
+    "what": "deform bone",
+    "guessed": [
+     "upperSpine",
+     "head"
+    ],
+    "final": [
+     "upperSpine",
+     "mid"
+    ],
+    "kind": "fewer bones than joints",
+    "why": ""
+   },
+   {
+    "joint": "clav_L",
+    "what": "deform bone",
+    "guessed": null,
+    "final": [
+     "L_clavice",
+     "head"
+    ],
+    "kind": "name",
+    "why": "the bone is spelled 'clavice'"
+   },
+   {
+    "joint": "clav_R",
+    "what": "deform bone",
+    "guessed": null,
+    "final": [
+     "R_clavice",
+     "head"
+    ],
+    "kind": "name",
+    "why": ""
+   },
+   {
+    "joint": "spine2",
+    "what": "control",
+    "guessed": "upperSpine",
+    "final": "lowerSpine",
+    "kind": "fewer controls than joints",
+    "why": "upperSpine copies the rotation of lowerSpine: one control for two bones"
+   },
+   {
+    "joint": "spine3",
+    "what": "control",
+    "guessed": "lowerSpine",
+    "final": null,
+    "kind": "fewer bones than joints",
+    "why": ""
+   },
+   {
+    "joint": "clav_L",
+    "what": "control",
+    "guessed": "L_clavice",
+    "final": "L_clavice",
+    "kind": "name",
+    "why": "the bone is spelled 'clavice'"
+   },
+   {
+    "joint": "clav_R",
+    "what": "control",
+    "guessed": "R_clavice",
+    "final": "R_clavice",
+    "kind": "name",
+    "why": ""
+   }
+  ],
+  "ok_joints": [
+   "hips",
+   "spine1",
+   "neck",
+   "head",
+   "uarm_L",
+   "farm_L",
+   "hand_L",
+   "thigh_L",
+   "shin_L",
+   "foot_L",
+   "toe_L",
+   "uarm_R",
+   "farm_R",
+   "hand_R",
+   "thigh_R",
+   "shin_R",
+   "foot_R",
+   "toe_R"
+  ],
+  "by_kind": {
+   "fewer bones than joints": 2,
+   "fewer controls than joints": 1,
+   "name": 5
+  }
+ },
+ "final": {
+  "bone": {
+   "uarm_L": [
+    "L_arm",
+    "head"
+   ],
+   "farm_L": [
+    "L_forearm",
+    "head"
+   ],
+   "hand_L": [
+    "L_hand",
+    "head"
+   ],
+   "thigh_L": [
+    "L_thigh",
+    "head"
+   ],
+   "shin_L": [
+    "L_shin",
+    "head"
+   ],
+   "foot_L": [
+    "L_foot",
+    "head"
+   ],
+   "toe_L": [
+    "L_toe",
+    "head"
+   ],
+   "uarm_R": [
+    "R_arm",
+    "head"
+   ],
+   "farm_R": [
+    "R_forearm",
+    "head"
+   ],
+   "hand_R": [
+    "R_hand",
+    "head"
+   ],
+   "thigh_R": [
+    "R_thigh",
+    "head"
+   ],
+   "shin_R": [
+    "R_shin",
+    "head"
+   ],
+   "foot_R": [
+    "R_foot",
+    "head"
+   ],
+   "toe_R": [
+    "R_toe",
+    "head"
+   ],
+   "hips": [
+    "hips",
+    "head"
+   ],
+   "head": [
+    "head",
+    "head"
+   ],
+   "neck": [
+    "lowerNeck",
+    "head"
+   ],
+   "spine3": [
+    "upperSpine",
+    "mid"
+   ],
+   "spine1": [
+    "lowerSpine",
+    "head"
+   ],
+   "spine2": [
+    "upperSpine",
+    "head"
+   ],
+   "clav_L": [
+    "L_clavice",
+    "head"
+   ],
+   "clav_R": [
+    "R_clavice",
+    "head"
+   ]
+  },
+  "ctrl": {
+   "uarm_L": "L_arm",
+   "farm_L": "L_forearm",
+   "hand_L": "L_hand",
+   "thigh_L": "L_thigh",
+   "shin_L": "L_shin",
+   "foot_L": "L_foot",
+   "toe_L": "L_toe",
+   "uarm_R": "R_arm",
+   "farm_R": "R_forearm",
+   "hand_R": "R_hand",
+   "thigh_R": "R_thigh",
+   "shin_R": "R_shin",
+   "foot_R": "R_foot",
+   "toe_R": "R_toe",
+   "hips": "hips",
+   "head": "head",
+   "neck": "lowerNeck",
+   "spine3": null,
+   "spine1": "lowerSpine",
+   "spine2": "lowerSpine",
+   "clav_L": "L_clavice",
+   "clav_R": "R_clavice"
+  },
+  "translate": "hips",
+  "switches": {}
+ },
+ "switch_info": {},
+ "file_pose_is_rest": false,
+ "char_meshes": [
+  "BlenderHead",
+  "BlenderHeadEyeBalls",
+  "BlenderHeadTeeth",
+  "BlenderHeadTongue"
+ ],
+ "deform_check_max_vertex_shift": 0.23905956745147705,
+ "cost": {
+  "update_ms": {
+   "with_meshes": {
+    "mean": 7.719667998996253,
+    "median": 7.589949993416667,
+    "p95": 8.66977994737681,
+    "max": 10.357100050896406,
+    "n": 300
+   },
+   "armature_only": {
+    "mean": 6.482661334060443,
+    "median": 6.599199987249449,
+    "p95": 7.22646996146068,
+    "max": 7.658899994567037,
+    "n": 300
+   }
+  },
+  "control_changed": "L_hand",
+  "char_mesh_objects": 4,
+  "char_mesh_visible_evaluated_verts": 9884,
+  "note": "headless: no drawing; view_layer.update() plus first vertex access of every visible character mesh"
+ },
+ "skeleton_build": {
+  "K": 1.0,
+  "height_raw": 1.71161949634552,
+  "object_scale": 1.0,
+  "hinge_checks": {
+   "farm_L": {
+    "rest_bend_deg": 14.999898105427881,
+    "flex_sign": -1.0
+   },
+   "farm_R": {
+    "rest_bend_deg": 14.999898105427881,
+    "flex_sign": 1.0
+   },
+   "shin_L": {
+    "rest_bend_deg": 4.772522442402394,
+    "flex_sign": 1.0
+   },
+   "shin_R": {
+    "rest_bend_deg": 4.772522442402394,
+    "flex_sign": 1.0
+   }
+  },
+  "hinge_how": {
+   "uarm_L": "rest bend plane (15 deg)",
+   "farm_L": "rest bend plane (15 deg)",
+   "thigh_L": "straight limb: limb x forward",
+   "shin_L": "straight limb: limb x forward",
+   "uarm_R": "rest bend plane (15 deg)",
+   "farm_R": "rest bend plane (15 deg)",
+   "thigh_R": "straight limb: limb x forward",
+   "shin_R": "straight limb: limb x forward"
+  }
+ },
+ "ik_limbs_found": {
+  "hand_L": [
+   {
+    "tip": "L_forearmIK",
+    "target": "L_handIK",
+    "pole": "L_armPV",
+    "chain": 2,
+    "use_rotation": false,
+    "use_tail": true,
+    "pole_angle": 3.1415927410125732,
+    "dist": 0.0
+   }
+  ],
+  "hand_R": [
+   {
+    "tip": "R_forearmIK",
+    "target": "R_handIK",
+    "pole": "R_armPV",
+    "chain": 2,
+    "use_rotation": false,
+    "use_tail": true,
+    "pole_angle": 0.0,
+    "dist": 0.0
+   }
+  ],
+  "foot_L": [
+   {
+    "tip": "L_shinIK",
+    "target": "L_legIK_target",
+    "pole": "L_legPV",
+    "chain": 2,
+    "use_rotation": false,
+    "use_tail": true,
+    "pole_angle": -1.5707969665527344,
+    "dist": 0.0
+   }
+  ],
+  "toe_L": [
+   {
+    "tip": "L_footIK",
+    "target": "L_footIK_target",
+    "pole": "",
+    "chain": 1,
+    "use_rotation": true,
+    "use_tail": true,
+    "pole_angle": 0.0,
+    "dist": 0.0
+   },
+   {
+    "tip": "L_toeIK",
+    "target": "L_toeIK_target",
+    "pole": "",
+    "chain": 1,
+    "use_rotation": true,
+    "use_tail": true,
+    "pole_angle": 0.0,
+    "dist": 0.08979886025190353
+   }
+  ],
+  "foot_R": [
+   {
+    "tip": "R_shinIK",
+    "target": "R_legIK_target",
+    "pole": "R_legPV",
+    "chain": 2,
+    "use_rotation": false,
+    "use_tail": true,
+    "pole_angle": -1.5707969665527344,
+    "dist": 0.0
+   }
+  ],
+  "toe_R": [
+   {
+    "tip": "R_footIK",
+    "target": "R_footIK_target",
+    "pole": "",
+    "chain": 1,
+    "use_rotation": true,
+    "use_tail": true,
+    "pole_angle": 0.0,
+    "dist": 0.0
+   },
+   {
+    "tip": "R_toeIK",
+    "target": "R_toeIK_target",
+    "pole": "",
+    "chain": 1,
+    "use_rotation": true,
+    "use_tail": true,
+    "pole_angle": 0.0,
+    "dist": 0.08979886025190353
+   }
+  ]
+ },
+ "writeback": [
+  {
+   "drag": "D1",
+   "with_mesh": true,
+   "mode": "fk",
+   "rig_updates_per_step": 2.0,
+   "rest_baseline_mm_max": 0.00013374777936202466,
+   "rest_baseline_mm_worst_joint": "toe_R",
+   "ms": {
+    "solve": {
+     "mean": 3.0932389985537156,
+     "median": 3.011900029378012,
+     "p95": 3.7013100052718073,
+     "max": 4.372900002636015,
+     "n": 300
+    },
+    "write": {
+     "mean": 0.6561846666348478,
+     "median": 0.6027499912306666,
+     "p95": 0.9079399867914618,
+     "max": 1.1341999634169042,
+     "n": 300
+    },
+    "update": {
+     "mean": 16.66178200005864,
+     "median": 16.60375000210479,
+     "p95": 17.901435011299327,
+     "max": 29.62889999616891,
+     "n": 300
+    },
+    "total": {
+     "mean": 20.411205665247206,
+     "median": 20.37490002112463,
+     "p95": 21.973704971605912,
+     "max": 33.76479999860749,
+     "n": 300
+    }
+   },
+   "steps_per_second_median": 49.07999543375443,
+   "err_mm": {
+    "pinned_feet_and_toes": {
+     "mean": 0.01657937800356963,
+     "median": 0.0131476021591116,
+     "p95": 0.048309723322936045,
+     "max": 0.05293411855284638
+    },
+    "dragged": {
+     "mean": 34.22803086021209,
+     "median": 30.429934797496006,
+     "p95": 81.6946835245158,
+     "max": 83.16845750251736
+    },
+    "worst_joint_vs_solver": {
+     "mean": 40.8715560360697,
+     "median": 38.78968220447462,
+     "p95": 92.51905302743909,
+     "max": 94.07465684495088
+    }
+   },
+   "per_joint_max_mm": {
+    "hips": 0.0,
+    "spine1": 94.075,
+    "spine2": 94.075,
+    "spine3": 86.284,
+    "neck": 78.581,
+    "head": 81.029,
+    "clav_L": 83.38,
+    "uarm_L": 83.38,
+    "farm_L": 83.38,
+    "hand_L": 83.38,
+    "thigh_L": 0.0,
+    "shin_L": 0.0,
+    "foot_L": 0.0,
+    "toe_L": 0.001,
+    "clav_R": 82.261,
+    "uarm_R": 82.261,
+    "farm_R": 82.261,
+    "hand_R": 82.261,
+    "thigh_R": 0.0,
+    "shin_R": 0.0,
+    "foot_R": 0.001,
+    "toe_R": 0.001
+   },
+   "solver_target_err_mm_mean": 1.003540452734118,
+   "drag_info": {
+    "arm_len": 0.44256263920307304,
+    "leg_len": 0.681146455976382,
+    "rest_reach": 0.4387838338265378,
+    "drag_scale": 0.8161124345418569,
+    "fwd": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "lat": [
+     1.0,
+     0.0,
+     -0.0
+    ]
+   }
+  },
+  {
+   "drag": "D3",
+   "with_mesh": true,
+   "mode": "fk",
+   "rig_updates_per_step": 2.0,
+   "rest_baseline_mm_max": 0.00013374777936202466,
+   "rest_baseline_mm_worst_joint": "toe_R",
+   "ms": {
+    "solve": {
+     "mean": 3.0930279998574406,
+     "median": 2.5623499823268503,
+     "p95": 5.368860048474745,
+     "max": 6.683300016447902,
+     "n": 300
+    },
+    "write": {
+     "mean": 0.6492486671777442,
+     "median": 0.6181499920785427,
+     "p95": 0.8652500051539393,
+     "max": 1.0048000258393586,
+     "n": 300
+    },
+    "update": {
+     "mean": 14.444961333065294,
+     "median": 13.558450009441003,
+     "p95": 17.23960000963416,
+     "max": 18.5969999874942,
+     "n": 300
+    },
+    "total": {
+     "mean": 18.18723800010048,
+     "median": 16.761250008130446,
+     "p95": 22.897545021260157,
+     "max": 24.331399996299297,
+     "n": 300
+    }
+   },
+   "steps_per_second_median": 59.66142140442545,
+   "err_mm": {
+    "pinned_feet_and_toes": {
+     "mean": 0.41322707124997565,
+     "median": 0.6033742767498744,
+     "p95": 0.6033742767498744,
+     "max": 0.6033742767498744
+    },
+    "dragged": {
+     "mean": 91.45145145149964,
+     "median": 111.18033922777391,
+     "p95": 181.6101140432185,
+     "max": 183.91094008375794
+    },
+    "worst_joint_vs_solver": {
+     "mean": 140.21586388779818,
+     "median": 175.07106933704225,
+     "p95": 175.07106933704225,
+     "max": 175.07106933704225
+    }
+   },
+   "per_joint_max_mm": {
+    "hips": 0.0,
+    "spine1": 175.071,
+    "spine2": 175.071,
+    "spine3": 150.919,
+    "neck": 130.567,
+    "head": 123.937,
+    "clav_L": 138.464,
+    "uarm_L": 138.464,
+    "farm_L": 138.464,
+    "hand_L": 138.464,
+    "thigh_L": 0.0,
+    "shin_L": 0.0,
+    "foot_L": 0.0,
+    "toe_L": 0.0,
+    "clav_R": 138.464,
+    "uarm_R": 138.464,
+    "farm_R": 138.464,
+    "hand_R": 138.464,
+    "thigh_R": 0.0,
+    "shin_R": 0.0,
+    "foot_R": 0.0,
+    "toe_R": 0.0
+   },
+   "solver_target_err_mm_mean": 183.91091693675034,
+   "drag_info": {
+    "arm_len": 0.44256263920307304,
+    "leg_len": 0.681146455976382,
+    "rest_reach": 0.4387838338265378,
+    "drag_scale": 0.8161124345418569,
+    "fwd": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "lat": [
+     1.0,
+     0.0,
+     -0.0
+    ]
+   }
+  },
+  {
+   "drag": "D5",
+   "with_mesh": true,
+   "mode": "fk",
+   "rig_updates_per_step": 2.0,
+   "rest_baseline_mm_max": 0.00013374777936202466,
+   "rest_baseline_mm_worst_joint": "toe_R",
+   "ms": {
+    "solve": {
+     "mean": 5.244838000119974,
+     "median": 4.950500006088987,
+     "p95": 7.563755009323359,
+     "max": 7.9126000055111945,
+     "n": 300
+    },
+    "write": {
+     "mean": 0.6541426668021207,
+     "median": 0.6209000130183995,
+     "p95": 0.8909650292480364,
+     "max": 0.999600044451654,
+     "n": 300
+    },
+    "update": {
+     "mean": 16.615622666625615,
+     "median": 16.542550001759082,
+     "p95": 18.03221497393679,
+     "max": 21.697599964682013,
+     "n": 300
+    },
+    "total": {
+     "mean": 22.51460333354771,
+     "median": 22.405149997211993,
+     "p95": 25.491885028895922,
+     "max": 27.960299979895353,
+     "n": 300
+    }
+   },
+   "steps_per_second_median": 44.63259563646911,
+   "err_mm": {
+    "pinned_feet_and_toes": {
+     "mean": 0.02768262181186739,
+     "median": 0.032679072314099035,
+     "p95": 0.04427927281834343,
+     "max": 0.0503093132441446
+    },
+    "dragged": {
+     "mean": 9.727501516241349,
+     "median": 9.901493238192963,
+     "p95": 17.72270556644121,
+     "max": 17.988008448302992
+    },
+    "worst_joint_vs_solver": {
+     "mean": 83.57421278486879,
+     "median": 90.93197419599471,
+     "p95": 114.51918295897045,
+     "max": 115.47158504595536
+    },
+    "pinned_hands": {
+     "mean": 77.18423529985567,
+     "median": 85.42390987328231,
+     "p95": 106.39542148411562,
+     "max": 107.27971245924589
+    }
+   },
+   "per_joint_max_mm": {
+    "hips": 0.0,
+    "spine1": 86.63,
+    "spine2": 86.63,
+    "spine3": 96.953,
+    "neck": 115.472,
+    "head": 110.77,
+    "clav_L": 104.564,
+    "uarm_L": 104.564,
+    "farm_L": 104.564,
+    "hand_L": 104.564,
+    "thigh_L": 0.0,
+    "shin_L": 0.0,
+    "foot_L": 0.001,
+    "toe_L": 0.001,
+    "clav_R": 107.261,
+    "uarm_R": 107.261,
+    "farm_R": 107.261,
+    "hand_R": 107.261,
+    "thigh_R": 0.0,
+    "shin_R": 0.0,
+    "foot_R": 0.001,
+    "toe_R": 0.001
+   },
+   "solver_target_err_mm_mean": 0.0604969446071637,
+   "drag_info": {
+    "arm_len": 0.44256263920307304,
+    "leg_len": 0.681146455976382,
+    "rest_reach": 0.4387838338265378,
+    "drag_scale": 0.8161124345418569,
+    "fwd": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "lat": [
+     1.0,
+     0.0,
+     -0.0
+    ]
+   }
+  },
+  {
+   "drag": "D1",
+   "with_mesh": false,
+   "mode": "fk",
+   "rig_updates_per_step": 2.0,
+   "rest_baseline_mm_max": 0.00013374777936202466,
+   "rest_baseline_mm_worst_joint": "toe_R",
+   "ms": {
+    "solve": {
+     "mean": 3.066576334143368,
+     "median": 2.989000000525266,
+     "p95": 3.705515040201135,
+     "max": 4.223799973260611,
+     "n": 300
+    },
+    "write": {
+     "mean": 0.6079656657918046,
+     "median": 0.5977499822620302,
+     "p95": 0.6858349835965782,
+     "max": 0.9735999628901482,
+     "n": 300
+    },
+    "update": {
+     "mean": 13.656596335737655,
+     "median": 13.740249996772036,
+     "p95": 14.67625504010357,
+     "max": 15.107800019904971,
+     "n": 300
+    },
+    "total": {
+     "mean": 17.33113833567283,
+     "median": 17.466899997089058,
+     "p95": 18.52075998322107,
+     "max": 19.31100001093,
+     "n": 300
+    }
+   },
+   "steps_per_second_median": 57.251143601134416,
+   "err_mm": {
+    "pinned_feet_and_toes": {
+     "mean": 0.01657937800356963,
+     "median": 0.0131476021591116,
+     "p95": 0.048309723322936045,
+     "max": 0.05293411855284638
+    },
+    "dragged": {
+     "mean": 34.22803086021209,
+     "median": 30.429934797496006,
+     "p95": 81.6946835245158,
+     "max": 83.16845750251736
+    },
+    "worst_joint_vs_solver": {
+     "mean": 40.8715560360697,
+     "median": 38.78968220447462,
+     "p95": 92.51905302743909,
+     "max": 94.07465684495088
+    }
+   },
+   "per_joint_max_mm": {
+    "hips": 0.0,
+    "spine1": 94.075,
+    "spine2": 94.075,
+    "spine3": 86.284,
+    "neck": 78.581,
+    "head": 81.029,
+    "clav_L": 83.38,
+    "uarm_L": 83.38,
+    "farm_L": 83.38,
+    "hand_L": 83.38,
+    "thigh_L": 0.0,
+    "shin_L": 0.0,
+    "foot_L": 0.0,
+    "toe_L": 0.001,
+    "clav_R": 82.261,
+    "uarm_R": 82.261,
+    "farm_R": 82.261,
+    "hand_R": 82.261,
+    "thigh_R": 0.0,
+    "shin_R": 0.0,
+    "foot_R": 0.001,
+    "toe_R": 0.001
+   },
+   "solver_target_err_mm_mean": 1.003540452734118,
+   "drag_info": {
+    "arm_len": 0.44256263920307304,
+    "leg_len": 0.681146455976382,
+    "rest_reach": 0.4387838338265378,
+    "drag_scale": 0.8161124345418569,
+    "fwd": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "lat": [
+     1.0,
+     0.0,
+     -0.0
+    ]
+   }
+  },
+  {
+   "drag": "D5",
+   "with_mesh": false,
+   "mode": "fk",
+   "rig_updates_per_step": 2.0,
+   "rest_baseline_mm_max": 0.00013374777936202466,
+   "rest_baseline_mm_worst_joint": "toe_R",
+   "ms": {
+    "solve": {
+     "mean": 5.128383665966491,
+     "median": 4.6256500063464046,
+     "p95": 7.489154985523783,
+     "max": 7.92659999569878,
+     "n": 300
+    },
+    "write": {
+     "mean": 0.6261710003794482,
+     "median": 0.6004000024404377,
+     "p95": 0.8216500253183767,
+     "max": 1.0694999946281314,
+     "n": 300
+    },
+    "update": {
+     "mean": 13.629102334186124,
+     "median": 13.736549997702241,
+     "p95": 14.710870003909804,
+     "max": 17.22060004249215,
+     "n": 300
+    },
+    "total": {
+     "mean": 19.383657000532065,
+     "median": 19.082299986621365,
+     "p95": 22.32531000918243,
+     "max": 23.724000027868897,
+     "n": 300
+    }
+   },
+   "steps_per_second_median": 52.404584389780155,
+   "err_mm": {
+    "pinned_feet_and_toes": {
+     "mean": 0.02768262181186739,
+     "median": 0.032679072314099035,
+     "p95": 0.04427927281834343,
+     "max": 0.0503093132441446
+    },
+    "dragged": {
+     "mean": 9.727501516241349,
+     "median": 9.901493238192963,
+     "p95": 17.72270556644121,
+     "max": 17.988008448302992
+    },
+    "worst_joint_vs_solver": {
+     "mean": 83.57421278486879,
+     "median": 90.93197419599471,
+     "p95": 114.51918295897045,
+     "max": 115.47158504595536
+    },
+    "pinned_hands": {
+     "mean": 77.18423529985567,
+     "median": 85.42390987328231,
+     "p95": 106.39542148411562,
+     "max": 107.27971245924589
+    }
+   },
+   "per_joint_max_mm": {
+    "hips": 0.0,
+    "spine1": 86.63,
+    "spine2": 86.63,
+    "spine3": 96.953,
+    "neck": 115.472,
+    "head": 110.77,
+    "clav_L": 104.564,
+    "uarm_L": 104.564,
+    "farm_L": 104.564,
+    "hand_L": 104.564,
+    "thigh_L": 0.0,
+    "shin_L": 0.0,
+    "foot_L": 0.001,
+    "toe_L": 0.001,
+    "clav_R": 107.261,
+    "uarm_R": 107.261,
+    "farm_R": 107.261,
+    "hand_R": 107.261,
+    "thigh_R": 0.0,
+    "shin_R": 0.0,
+    "foot_R": 0.001,
+    "toe_R": 0.001
+   },
+   "solver_target_err_mm_mean": 0.0604969446071637,
+   "drag_info": {
+    "arm_len": 0.44256263920307304,
+    "leg_len": 0.681146455976382,
+    "rest_reach": 0.4387838338265378,
+    "drag_scale": 0.8161124345418569,
+    "fwd": [
+     0.0,
+     -1.0,
+     0.0
+    ],
+    "lat": [
+     1.0,
+     0.0,
+     -0.0
+    ]
+   }
+  }
+ ],
+ "writeback_ik": [
+  {
+   "drag": "D1",
+   "mode": "ik",
+   "with_mesh": true,
+   "rig_updates_per_step": 2.0,
+   "ik_targets": {
+    "hand_L": {
+     "control": "L_handIK",
+     "pole_control": "L_armPV",
+     "tip": "L_forearmIK",
+     "pole_angle": 3.1415927410125732,
+     "use_rotation": false
+    },
+    "hand_R": {
+     "control": "R_handIK",
+     "pole_control": "R_armPV",
+     "tip": "R_forearmIK",
+     "pole_angle": 0.0,
+     "use_rotation": false
+    },
+    "foot_L": {
+     "control": "L_footIK_target",
+     "pole_control": "L_legPV",
+     "tip": "L_shinIK",
+     "pole_angle": -1.5707969665527344,
+     "use_rotation": false
+    },
+    "foot_R": {
+     "control": "R_footIK_target",
+     "pole_control": "R_legPV",
+     "tip": "R_shinIK",
+     "pole_angle": -1.5707969665527344,
+     "use_rotation": false
+    }
+   },
+   "ms": {
+    "solve": {
+     "mean": 3.0538480020671463,
+     "median": 2.9799999902024865,
+     "p95": 3.6649199610110377,
+     "max": 4.400799982249737,
+     "n": 300
+    },
+    "write": {
+     "mean": 0.9247736679390073,
+     "median": 0.8451500325463712,
+     "p95": 1.1947650142246857,
+     "max": 1.482799998484552,
+     "n": 300
+    },
+    "update": {
+     "mean": 16.534698664133128,
+     "median": 16.56935003120452,
+     "p95": 17.80882001912687,
+     "max": 18.474699987564236,
+     "n": 300
+    },
+    "total": {
+     "mean": 20.51332033413928,
+     "median": 20.558849995722994,
+     "p95": 21.961890024249442,
+     "max": 23.178999952506274,
+     "n": 300
+    }
+   },
+   "steps_per_second_median": 48.64085297611672,
+   "err_mm": {
+    "pinned_feet_and_toes": {
+     "mean": 37.589626652549235,
+     "median": 32.56426429101864,
+     "p95": 91.57245408416863,
+     "max": 93.12351943902193
+    },
+    "dragged": {
+     "mean": 124.6690785960071,
+     "median": 112.67097050591829,
+     "p95": 267.55196818740086,
+     "max": 269.64723386933366
+    },
+    "worst_joint_vs_solver": {
+     "mean": 124.47090734120363,
+     "median": 112.5238165075352,
+     "p95": 266.8906983153347,
+     "max": 268.95223950460564
+    }
+   },
+   "per_joint_max_mm": {
+    "hips": 0.0,
+    "spine1": 94.075,
+    "spine2": 94.075,
+    "spine3": 86.284,
+    "neck": 78.581,
+    "head": 81.029,
+    "clav_L": 83.38,
+    "uarm_L": 83.38,
+    "farm_L": 83.38,
+    "hand_L": 83.38,
+    "thigh_L": 0.0,
+    "shin_L": 46.43,
+    "foot_L": 88.476,
+    "toe_L": 93.125,
+    "clav_R": 82.261,
+    "uarm_R": 82.261,
+    "farm_R": 100.554,
+    "hand_R": 268.952,
+    "thigh_R": 0.0,
+    "shin_R": 46.192,
+    "foot_R": 88.015,
+    "toe_R": 92.592
+   }
+  },
+  {
+   "drag": "D3",
+   "mode": "ik",
+   "with_mesh": true,
+   "rig_updates_per_step": 2.0,
+   "ik_targets": {
+    "hand_L": {
+     "control": "L_handIK",
+     "pole_control": "L_armPV",
+     "tip": "L_forearmIK",
+     "pole_angle": 3.1415927410125732,
+     "use_rotation": false
+    },
+    "hand_R": {
+     "control": "R_handIK",
+     "pole_control": "R_armPV",
+     "tip": "R_forearmIK",
+     "pole_angle": 0.0,
+     "use_rotation": false
+    },
+    "foot_L": {
+     "control": "L_footIK_target",
+     "pole_control": "L_legPV",
+     "tip": "L_shinIK",
+     "pole_angle": -1.5707969665527344,
+     "use_rotation": false
+    },
+    "foot_R": {
+     "control": "R_footIK_target",
+     "pole_control": "R_legPV",
+     "tip": "R_shinIK",
+     "pole_angle": -1.5707969665527344,
+     "use_rotation": false
+    }
+   },
+   "ms": {
+    "solve": {
+     "mean": 3.0714633325502896,
+     "median": 2.556249964982271,
+     "p95": 5.401264975080267,
+     "max": 6.9623999879695475,
+     "n": 300
+    },
+    "write": {
+     "mean": 0.90119733591564,
+     "median": 0.8421499805990607,
+     "p95": 1.1898249795194715,
+     "max": 1.390600053127855,
+     "n": 300
+    },
+    "update": {
+     "mean": 14.372282667124333,
+     "median": 13.382600009208545,
+     "p95": 17.424119997303933,
+     "max": 18.695199978537858,
+     "n": 300
+    },
+    "total": {
+     "mean": 18.344943335590262,
+     "median": 16.84890000615269,
+     "p95": 23.146089969668537,
+     "max": 25.27340000960976,
+     "n": 300
+    }
+   },
+   "steps_per_second_median": 59.35105553684996,
+   "err_mm": {
+    "pinned_feet_and_toes": {
+     "mean": 249.18452309111646,
+     "median": 303.8170246260392,
+     "p95": 303.8170246260392,
+     "max": 303.8170246260392
+    },
+    "dragged": {
+     "mean": 91.45145145149964,
+     "median": 111.18033922777391,
+     "p95": 181.6101140432185,
+     "max": 183.91094008375794
+    },
+    "worst_joint_vs_solver": {
+     "mean": 249.90868239864463,
+     "median": 303.7801140788252,
+     "p95": 303.7801140788252,
+     "max": 303.7801140788252
+    }
+   },
+   "per_joint_max_mm": {
+    "hips": 0.0,
+    "spine1": 175.071,
+    "spine2": 175.071,
+    "spine3": 150.919,
+    "neck": 130.567,
+    "head": 123.937,
+    "clav_L": 138.464,
+    "uarm_L": 138.464,
+    "farm_L": 138.464,
+    "hand_L": 138.464,
+    "thigh_L": 0.0,
+    "shin_L": 81.981,
+    "foot_L": 303.78,
+    "toe_L": 288.337,
+    "clav_R": 138.464,
+    "uarm_R": 138.464,
+    "farm_R": 138.464,
+    "hand_R": 138.464,
+    "thigh_R": 0.0,
+    "shin_R": 81.981,
+    "foot_R": 303.78,
+    "toe_R": 288.337
+   }
+  },
+  {
+   "drag": "D5",
+   "mode": "ik",
+   "with_mesh": true,
+   "rig_updates_per_step": 2.0,
+   "ik_targets": {
+    "hand_L": {
+     "control": "L_handIK",
+     "pole_control": "L_armPV",
+     "tip": "L_forearmIK",
+     "pole_angle": 3.1415927410125732,
+     "use_rotation": false
+    },
+    "hand_R": {
+     "control": "R_handIK",
+     "pole_control": "R_armPV",
+     "tip": "R_forearmIK",
+     "pole_angle": 0.0,
+     "use_rotation": false
+    },
+    "foot_L": {
+     "control": "L_footIK_target",
+     "pole_control": "L_legPV",
+     "tip": "L_shinIK",
+     "pole_angle": -1.5707969665527344,
+     "use_rotation": false
+    },
+    "foot_R": {
+     "control": "R_footIK_target",
+     "pole_control": "R_legPV",
+     "tip": "R_shinIK",
+     "pole_angle": -1.5707969665527344,
+     "use_rotation": false
+    }
+   },
+   "ms": {
+    "solve": {
+     "mean": 5.263300999261749,
+     "median": 4.931649978971109,
+     "p95": 7.4399249569978565,
+     "max": 8.270699996501207,
+     "n": 300
+    },
+    "write": {
+     "mean": 0.9170306666055694,
+     "median": 0.86015003034845,
+     "p95": 1.1666599777527153,
+     "max": 1.3216999941505492,
+     "n": 300
+    },
+    "update": {
+     "mean": 16.611730332951993,
+     "median": 16.662900045048445,
+     "p95": 17.86747496225871,
+     "max": 18.81320000393316,
+     "n": 300
+    },
+    "total": {
+     "mean": 22.79206199881931,
+     "median": 22.677550005028024,
+     "p95": 25.69175496173557,
+     "max": 26.71320002991706,
+     "n": 300
+    }
+   },
+   "steps_per_second_median": 44.09647425662304,
+   "err_mm": {
+    "pinned_feet_and_toes": {
+     "mean": 110.9093325881264,
+     "median": 128.78870422638582,
+     "p95": 178.23241290343285,
+     "max": 178.65363248821606
+    },
+    "dragged": {
+     "mean": 9.727501516241349,
+     "median": 9.901493238192963,
+     "p95": 17.72270556644121,
+     "max": 17.988008448302992
+    },
+    "worst_joint_vs_solver": {
+     "mean": 118.21313540917487,
+     "median": 128.78558492426396,
+     "p95": 178.22919514899016,
+     "max": 178.65051671418985
+    },
+    "pinned_hands": {
+     "mean": 79.07360053464161,
+     "median": 84.24384991987169,
+     "p95": 117.89890808690683,
+     "max": 119.49159919404094
+    }
+   },
+   "per_joint_max_mm": {
+    "hips": 0.0,
+    "spine1": 86.63,
+    "spine2": 86.63,
+    "spine3": 96.953,
+    "neck": 115.472,
+    "head": 110.77,
+    "clav_L": 104.564,
+    "uarm_L": 104.564,
+    "farm_L": 106.37,
+    "hand_L": 119.512,
+    "thigh_L": 0.0,
+    "shin_L": 77.939,
+    "foot_L": 178.651,
+    "toe_L": 175.264,
+    "clav_R": 107.261,
+    "uarm_R": 107.261,
+    "farm_R": 110.292,
+    "hand_R": 118.016,
+    "thigh_R": 0.0,
+    "shin_R": 77.028,
+    "foot_R": 175.674,
+    "toe_R": 170.562
+   }
+  }
+ ],
+ "nothing_added": {
+  "before": {
+   "bones": 133,
+   "constraints": 73,
+   "drivers": 15,
+   "collections": 4
+  },
+  "after": {
+   "bones": 133,
+   "constraints": 73,
+   "drivers": 15,
+   "collections": 4
+  },
+  "identical": {
+   "bones": true,
+   "pose_bones": true,
+   "constraints": true,
+   "drivers": true,
+   "bone_names": true,
+   "pose_bone_custom_props": true,
+   "object_props": true,
+   "armature_props": true,
+   "constraint_names": true,
+   "collections": true
+  },
+  "props_restored": true
+ },
+ "seconds": 53.31744074821472
+}

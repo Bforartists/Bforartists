@@ -1,0 +1,12 @@
+00:00.484  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\woodendoll.blend"
+Error: Loading "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\woodendoll.blend" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data size.
+Error: Loading "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\woodendoll.blend" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data size.
+Error: Loading "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\woodendoll.blend" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data size.
+Error: Loading "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\woodendoll.blend" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, mismatched area space type.
+woodendoll D1 mesh step 4.8 ms (1 upd) pins 0.03/0.07 drag 0.25/0.69 worst 0.01/0.02 mm
+woodendoll D3 mesh step 4.9 ms (1 upd) pins 0.16/0.26 drag 10.03/17.45 worst 0.11/0.18 mm
+woodendoll D5 mesh step 7.6 ms (1 upd) pins 0.07/0.14 drag 26.28/49.67 worst 0.03/0.05 mm
+done woodendoll 10 s
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

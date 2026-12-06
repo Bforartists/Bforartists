@@ -1,0 +1,861 @@
+{
+ "key": "sky",
+ "running_blender": "5.4.0 Alpha",
+ "file_saved_with": [
+  2,
+  81,
+  3
+ ],
+ "autoexec_pref": false,
+ "autoexec_blocked_this_session": false,
+ "autoexec_message": "",
+ "libraries": [],
+ "missing_images": 1,
+ "images": 1,
+ "texts": [
+  {
+   "name": "LICENSE",
+   "lines": 6,
+   "is_module": false,
+   "first": "Blender Animation Fundamentals is a Blender Cloud training. "
+  },
+  {
+   "name": "RetopoFlow_log",
+   "lines": 1,
+   "is_module": false,
+   "first": ""
+  }
+ ],
+ "actions": 1,
+ "armatures": [
+  {
+   "name": "RIG-Sky",
+   "data": "RIG-spring.layout",
+   "bones": 151,
+   "deform": 52,
+   "non_deform": 99,
+   "with_custom_shape": 87,
+   "likely_controls": 57,
+   "prefixed_helpers": 18,
+   "constraints": 89,
+   "constraint_types": {
+    "COPY_LOCATION": 6,
+    "COPY_SCALE": 10,
+    "COPY_ROTATION": 17,
+    "IK": 4,
+    "STRETCH_TO": 8,
+    "COPY_TRANSFORMS": 36,
+    "LIMIT_SCALE": 8
+   },
+   "drivers": 41,
+   "drivers_python_expression": 0,
+   "drivers_invalid_without_scripts": 4,
+   "invalid_examples": [
+    [
+     "pose.bones[\"scarf_neck\"].constraints[\"Copy Location\"].influence",
+     "var + 1.0"
+    ],
+    [
+     "pose.bones[\"scarf_neck\"].constraints[\"Copy Scale\"].influence",
+     "var + 1.0"
+    ],
+    [
+     "pose.bones[\"scarf_neck\"].constraints[\"Copy Rotation\"].influence",
+     "var *0.5"
+    ],
+    [
+     "pose.bones[\"scarf_neck\"].constraints[\"Copy Rotation.001\"].influence",
+     "var + 1.0"
+    ]
+   ],
+   "python_examples": [],
+   "object_props": [
+    "active_selection_set",
+    "cycles",
+    "s_curve",
+    "selection_sets"
+   ],
+   "bone_props": {
+    "master": [
+     "Arm - Left",
+     "Arm - Right",
+     "Leg - Left",
+     "Leg - Right",
+     "Scarf"
+    ],
+    "hips": [
+     "hinge"
+    ],
+    "head": [
+     "hinge"
+    ],
+    "shoulder.L": [
+     "hinge"
+    ],
+    "FK_upperarm.L": [
+     "hinge"
+    ],
+    "shoulder.R": [
+     "hinge"
+    ],
+    "FK_upperarm.R": [
+     "hinge"
+    ],
+    "knee_pole.R": [
+     "Master / Torso / Foot"
+    ],
+    "knee_pole.L": [
+     "Master / Torso / Foot"
+    ],
+    "spine": [
+     "influence"
+    ],
+    "neck_twist": [
+     "hinge"
+    ],
+    "elbow_pole.L": [
+     "Master / Torso / Chest"
+    ],
+    "elbow_pole.R": [
+     "Master / Torso / Chest"
+    ],
+    "IK_foot.R": [
+     "IK"
+    ],
+    "IK_foot.L": [
+     "IK"
+    ],
+    "IK_hand.L": [
+     "IK"
+    ],
+    "IK_hand.R": [
+     "IK"
+    ]
+   },
+   "matrix_world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_translation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "matrix_world_euler_deg": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "parent": null,
+   "collections": 16,
+   "meshes": [
+    {
+     "name": "GEO-Elbow.L",
+     "base_verts": 62,
+     "evaluated_verts": 266,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Elbow.R",
+     "base_verts": 62,
+     "evaluated_verts": 266,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Eyes",
+     "base_verts": 532,
+     "evaluated_verts": 2212,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Fingers1.L",
+     "base_verts": 104,
+     "evaluated_verts": 410,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 37,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Fingers1.R",
+     "base_verts": 104,
+     "evaluated_verts": 410,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 37,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Fingers2.L",
+     "base_verts": 92,
+     "evaluated_verts": 362,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 37,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Fingers2.R",
+     "base_verts": 92,
+     "evaluated_verts": 362,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 37,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Foot.L",
+     "base_verts": 90,
+     "evaluated_verts": 354,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Foot.R",
+     "base_verts": 90,
+     "evaluated_verts": 354,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Forearm.L",
+     "base_verts": 82,
+     "evaluated_verts": 322,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 37,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Forearm.R",
+     "base_verts": 74,
+     "evaluated_verts": 290,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 37,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Hand.L",
+     "base_verts": 126,
+     "evaluated_verts": 498,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 37,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Hand.R",
+     "base_verts": 126,
+     "evaluated_verts": 498,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 37,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Head",
+     "base_verts": 78,
+     "evaluated_verts": 306,
+     "modifiers": [
+      "ARMATURE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Knee.L",
+     "base_verts": 62,
+     "evaluated_verts": 266,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Knee.R",
+     "base_verts": 62,
+     "evaluated_verts": 266,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Neck",
+     "base_verts": 50,
+     "evaluated_verts": 194,
+     "modifiers": [
+      "ARMATURE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Scarf.meshcage",
+     "base_verts": 370,
+     "evaluated_verts": 370,
+     "modifiers": [
+      "ARMATURE"
+     ],
+     "subsurf": [],
+     "hide_viewport": true,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 7,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Shin.L",
+     "base_verts": 74,
+     "evaluated_verts": 290,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 37,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Shin.R",
+     "base_verts": 74,
+     "evaluated_verts": 290,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 37,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Thigh.L",
+     "base_verts": 66,
+     "evaluated_verts": 258,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Thigh.R",
+     "base_verts": 66,
+     "evaluated_verts": 258,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Thumb1.L",
+     "base_verts": 82,
+     "evaluated_verts": 322,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Thumb1.R",
+     "base_verts": 82,
+     "evaluated_verts": 322,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Thumb2.L",
+     "base_verts": 58,
+     "evaluated_verts": 226,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Thumb2.R",
+     "base_verts": 58,
+     "evaluated_verts": 226,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Toes.L",
+     "base_verts": 58,
+     "evaluated_verts": 226,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Toes.R",
+     "base_verts": 58,
+     "evaluated_verts": 226,
+     "modifiers": [
+      "SUBSURF",
+      "ARMATURE"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Torso.meshcage",
+     "base_verts": 138,
+     "evaluated_verts": 138,
+     "modifiers": [
+      "ARMATURE"
+     ],
+     "subsurf": [],
+     "hide_viewport": true,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 2
+    },
+    {
+     "name": "GEO-Upperarms.L",
+     "base_verts": 74,
+     "evaluated_verts": 290,
+     "modifiers": [
+      "ARMATURE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    },
+    {
+     "name": "GEO-Upperarms.R",
+     "base_verts": 74,
+     "evaluated_verts": 290,
+     "modifiers": [
+      "ARMATURE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subdivision",
+       "viewport": 1,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "RIG-Sky",
+     "armature_mod": true,
+     "vgroups": 35,
+     "shape_keys": 0
+    }
+   ],
+   "mesh_verts_evaluated_total": 11368
+  }
+ ],
+ "objects_total": 155,
+ "mesh_objects": 153,
+ "import_info": {
+  "path": "D:\\LIBRARY\\RIGS\\animation_fundamental_rigs_release_01\\sky.blend",
+  "kind": "blend",
+  "opened_via": "wm.open_mainfile"
+ }
+}

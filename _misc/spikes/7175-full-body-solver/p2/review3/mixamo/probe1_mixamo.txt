@@ -1,0 +1,37 @@
+skeleton skel_mixamo.json rest bend deg (shin_L, farm_L): 4.21 0.0 flex_sign shin/farm 1.0 1.0
+  hinge shin_L used [ 1. -0. -0.] rest-bend normal [ 1. -0. -0.] angle deg 0.0
+  hinge farm_L used [ 0. -0.  1.]
+  hinge shin_R used [ 1. -0.  0.] rest-bend normal [ 1. -0.  0.] angle deg 0.0
+  hinge farm_R used [-0.  0.  1.]
+== D3
+  baseline (spike settings)          drag mean/max (48.99, 83.31) last 71.85 feet (1.32, 2.79) hands None limit hits {'foot_L': 199, 'foot_R': 199}
+  no drag clamp                      drag mean/max (48.99, 83.31) last 71.85 feet (1.32, 2.79) hands None 
+  max_iter 100                       drag mean/max (48.99, 83.31) last 71.85 feet (1.32, 2.79) hands None 
+  5 solves per step                  drag mean/max (48.99, 83.31) last 71.85 feet (1.32, 2.79) hands None 
+  no joint limits at all             drag mean/max (7.73, 13.68) last 4.35 feet (0.07, 0.12) hands None 
+  knee limits off only               drag mean/max (48.99, 83.31) last 71.85 feet (1.32, 2.79) hands None 
+  w_drag 30                          drag mean/max (22.21, 48.27) last 27.32 feet (5.49, 9.45) hands None 
+  lam_min 1e-4                       drag mean/max (46.26, 75.23) last 63.87 feet (1.29, 2.56) hands None 
+  knees pre-bent +5 deg (rest)       drag mean/max (36.48, 62.44) last 50.12 feet (1.04, 2.31) hands None 
+  knees pre-bent +10 deg (rest)      drag mean/max (25.22, 42.87) last 35.18 feet (0.76, 1.7) hands None 
+  knees pre-bent +20 deg (rest)      drag mean/max (6.21, 11.2) last 4.97 feet (0.13, 0.26) hands None 
+  baseline error at 10/25/40/50/60/75/90/100 %% of the drag: [9.7, 11.4, 55.5, 82.9, 78.5, 71.4, 67.1, 71.8]
+   end pose: shin_L flex 95.0 deg (limits -4.2..145.8), thigh_L rv [-0.326  0.089 -0.048] (lo [-2.  -1.  -1.4] hi [1.2 1.  1.4])
+   end pose: shin_R flex 90.5 deg (limits -4.2..145.8), thigh_R rv [-0.263  0.082 -0.043] (lo [-2.  -1.  -1.4] hi [1.2 1.  1.4])
+   info {'leg_len': 0.889, 'drag_scale': 1.033, 'fwd': [-2.086888126249104e-07, -0.9999999999999782, 0.0]}
+== D5
+  baseline (spike settings)          drag mean/max (19.76, 43.98) last 0.01 feet (0.03, 0.05) hands (0.71, 1.8) limit hits {'farm_L': 19, 'farm_R': 260}
+  no drag clamp                      drag mean/max (19.76, 43.98) last 0.01 feet (0.03, 0.05) hands (0.71, 1.8) 
+  max_iter 100                       drag mean/max (19.31, 43.84) last 0.01 feet (0.03, 0.04) hands (0.7, 1.8) 
+  5 solves per step                  drag mean/max (19.31, 43.84) last 0.01 feet (0.03, 0.04) hands (0.7, 1.8) 
+  no joint limits at all             drag mean/max (19.04, 43.76) last 0.01 feet (0.02, 0.04) hands (0.7, 1.79) 
+  knee limits off only               drag mean/max (19.76, 43.98) last 0.01 feet (0.03, 0.05) hands (0.71, 1.8) 
+  w_drag 30                          drag mean/max (5.96, 16.6) last 0.0 feet (0.03, 0.04) hands (2.03, 5.36) 
+  lam_min 1e-4                       drag mean/max (19.99, 43.93) last 0.01 feet (0.03, 0.07) hands (0.72, 1.8) 
+  knees pre-bent +5 deg (rest)       drag mean/max (19.03, 43.62) last 0.01 feet (0.02, 0.04) hands (0.71, 1.81) 
+  knees pre-bent +10 deg (rest)      drag mean/max (18.41, 43.12) last 0.01 feet (0.02, 0.04) hands (0.72, 1.8) 
+  knees pre-bent +20 deg (rest)      drag mean/max (17.3, 41.7) last 0.01 feet (0.02, 0.03) hands (0.71, 1.77) 
+  baseline error at 10/25/40/50/60/75/90/100 %% of the drag: [9.8, 18.4, 38.8, 44.0, 37.6, 9.8, 2.7, 0.0]
+   end pose: shin_L flex 0.0 deg (limits -4.2..145.8), thigh_L rv [ 0.  0. -0.] (lo [-2.  -1.  -1.4] hi [1.2 1.  1.4])
+   end pose: shin_R flex 0.0 deg (limits -4.2..145.8), thigh_R rv [-0.  0. -0.] (lo [-2.  -1.  -1.4] hi [1.2 1.  1.4])
+   info {'leg_len': 0.889, 'drag_scale': 1.033, 'fwd': [-2.086888126249104e-07, -0.9999999999999782, 0.0]}

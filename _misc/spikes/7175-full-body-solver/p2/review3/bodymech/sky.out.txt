@@ -1,0 +1,21 @@
+00:00.500  blend            | Read blend: "D:\LIBRARY\RIGS\animation_fundamental_rigs_release_01\sky.blend"
+00:00.516  depsgraph        | WARNING Dependency cycle detected:
+                            |   MABLUE.002/MATERIAL_UPDATE() depends on
+                            |   NTShader Nodetree/NTREE_OUTPUT() via 'Material's NTree'
+                            |   MABLUE.002/MATERIAL_UPDATE() via 'Material -> Node'
+                            | 
+00:00.516  depsgraph        | WARNING Detected 1 dependency cycles
+00:00.531  anim.driver      | WARNING Invalid driver on Object 'RIG-Sky' - pose.bones["scarf_neck"].constraints["Copy Rotation"].influence[0]
+00:00.531  anim.driver      | WARNING Invalid driver on Object 'RIG-Sky' - pose.bones["scarf_neck"].constraints["Copy Rotation.001"].influence[0]
+00:00.531  anim.driver      | WARNING Invalid driver on Object 'RIG-Sky' - pose.bones["scarf_neck"].constraints["Copy Location"].influence[0]
+00:00.531  anim.driver      | WARNING Invalid driver on Object 'RIG-Sky' - pose.bones["scarf_neck"].constraints["Copy Scale"].influence[0]
+sky D1 mesh step 14.1 ms (2 upd) pins 0.02/0.07 drag 0.97/1.31 worst 0.70/1.07 mm
+sky D3 mesh step 14.0 ms (2 upd) pins 0.70/1.53 drag 30.40/47.32 worst 0.22/3.06 mm
+sky D5 mesh step 16.4 ms (2 upd) pins 0.04/0.06 drag 13.75/26.42 worst 0.80/1.47 mm
+sky IK D1 step 14.1 ms (2 upd) pins 0.00/0.00 drag 0.32/1.10 worst 0.47/0.85 mm
+sky IK D3 step 14.1 ms (2 upd) pins 0.00/0.00 drag 30.40/47.32 worst 4.59/5.73 mm
+sky IK D5 step 16.4 ms (2 upd) pins 0.00/0.00 drag 13.75/26.42 worst 1.92/3.18 mm
+done sky 39 s
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

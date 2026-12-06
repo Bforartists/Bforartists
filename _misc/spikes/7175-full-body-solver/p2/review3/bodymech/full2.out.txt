@@ -1,0 +1,9 @@
+00:00.484  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend"
+bodymech2 D1 mesh step 4.0 ms (1 upd) pins 0.01/0.02 drag 0.20/0.46 worst 0.00/0.00 mm
+bodymech2 D3 mesh step 4.4 ms (1 upd) pins 0.05/0.08 drag 7.15/13.39 worst 0.01/0.01 mm
+bodymech2 D5 mesh step 6.3 ms (1 upd) pins 0.02/0.04 drag 4.91/11.05 worst 0.00/0.00 mm
+done bodymech2 8 s
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+scripts disabled for "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend", skipping 'rig_ui.py'
+
+Bforartists quit
