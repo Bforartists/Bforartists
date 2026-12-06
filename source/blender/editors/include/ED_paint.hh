@@ -28,6 +28,7 @@ struct PaintModeSettings;
 struct PaintTileMap;
 struct ReportList;
 struct Scene;
+struct ScrArea;
 struct UndoStep;
 struct UndoType;
 struct wmGizmoGroupType;
@@ -40,6 +41,13 @@ void ED_paint_cursor_start(Paint *paint, bool (*poll)(bContext *C));
 
 void VIEW3D_GGT_paint_stencil(wmGizmoGroupType *gzgt);
 void IMAGE_GGT_paint_stencil(wmGizmoGroupType *gzgt);
+/**
+ * The stencil is independent per editor: a paint mode Image Editor has its own, every other area
+ * uses the 3D View one. Called with the area under the mouse: makes its kind the active one and
+ * swaps the texture paint brush stencil fields with the stored ones. A null area changes nothing.
+ * See the header of `paint_stencil_gizmo.cc`.
+ */
+void ED_paint_stencil_editor_activate(Main *bmain, const ScrArea *area);
 
 /* `paint_ops.cc` */
 
