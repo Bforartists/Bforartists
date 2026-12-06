@@ -14,6 +14,7 @@ __all__ = (
     "keymap_item_titles",
     "keymap_item_search_text",
     "keymap_item_search_text_km",
+    # BFA - drops what the editor keeps between redraws (#7240).
     "caches_clear",
     # BFA - shortcut conflicts (#7152).
     "keymap_item_blockers",
@@ -49,6 +50,7 @@ import bpy
 import collections  # BFA - events of the shortcuts for the conflicts (#7152).
 import re  # BFA - whole words of a title, for the first ticks of Set Key for All Shown (#7155).
 import operator  # BFA - reads the whole event of a shortcut in one call, for the conflicts (#7152).
+import time  # BFA - how long the editor keeps what it found, see `_caches_signature_check` (#7240).
 import sys  # BFA - finds the Quick Shortcuts module when it is loaded, see `caches_clear` (#7240).
 from bpy.app.translations import (
     contexts as i18n_contexts,
@@ -3109,12 +3111,24 @@ def _draw_keymap_undo_redo(context, row):
 #   ("Select with") and a key config that is imported;
 # - by the operators of the editor that change shortcuts (`bl_operators/userpref.py`), after the change;
 # - at every redraw by `_caches_signature_check`, for what is not a key map edit: the language, add-ons turned on
-#   or off, a shortcut that an add-on adds, removes or changes in the add-on key config, the setting that inverts
-#   the zoom wheel and the key configs themselves. Not seen there: a setting of an operator that an add-on
-#   changes in place, in an item of its own that is otherwise the same.
+#   or off, the number of key maps and of add-on shortcuts, the key config that is active and the number of its key
+#   maps, and the setting that inverts the zoom wheel.
+# Exact, so shown right at the next redraw: edits made through the editor and its operators, Undo and Redo, loading
+# or importing a preset, add-ons turned on or off and what changes their number of shortcuts, the language and the
+# two settings above. Not seen: a script or add-on that edits an item of a key config in place at run time (the key
+# of a shortcut of the active, default or add-on key config, an operator setting of an add-on item), and a console
+# edit of an operator setting that was not tagged. Those are only bounded in time: nothing is kept longer than
+# `_CACHES_MAX_AGE` seconds, nor across a pause of more than `_CACHES_MAX_IDLE` seconds in the drawing of the editor.
 # While the conflicts are listed they are found again for every redraw anyway, see `draw_keymaps`.
 _caches_signature = None
-_kmi_addon_state = operator.attrgetter("id", "idname", "active", "propvalue")
+# Seconds the editor may be left undrawn (another section of the Preferences, a script, the console) before what it
+# kept is dropped: whatever was done to the key configs meanwhile shows at the first redraw back.
+_CACHES_MAX_IDLE = 0.5
+# Seconds what the editor kept is used at most while it is drawn again and again: bounds how long an edit made from
+# outside the editor can stay unseen. The redraw that finds everything again costs about as much as one before this.
+_CACHES_MAX_AGE = 2.0
+_caches_last_draw = 0.0
+_caches_hard_cleared = 0.0
 
 
 def caches_clear(*, hard=False):
@@ -3139,16 +3153,14 @@ def _caches_signature_get(context):
     prefs = context.preferences
     active = kcs.active
     default = kcs.default
-    addon_keymaps = tuple(
-        (km.name, km.space_type, km.region_type,
-         tuple((_kmi_addon_state(kmi), _kmi_event_raw(kmi)) for kmi in km.keymap_items))
-        for km in kcs.addon.keymaps
-    )
+    # Counts only: walking all the shortcuts of the add-ons took 4 ms with 1000 of them. A shortcut that is changed
+    # in place is left to the time limits above.
+    addon_counts = tuple((km.name, len(km.keymap_items)) for km in kcs.addon.keymaps)
     view = prefs.view
     return (
         active.name, active.as_pointer(), default.as_pointer(),
         len(active.keymaps), len(default.keymaps), len(kcs.user.keymaps),
-        addon_keymaps,
+        addon_counts,
         tuple(prefs.addons.keys()),
         len(bpy.types.Operator.__subclasses__()),
         prefs.inputs.invert_zoom_wheel,
@@ -3158,11 +3170,18 @@ def _caches_signature_get(context):
 
 def _caches_signature_check(context):
     """Drop the caches when something they were made from changed that no key map edit tells, see above."""
-    global _caches_signature
+    global _caches_signature, _caches_last_draw, _caches_hard_cleared
+    now = time.monotonic()
     signature = _caches_signature_get(context)
-    if signature != _caches_signature:
+    if (
+            signature != _caches_signature or
+            now - _caches_last_draw > _CACHES_MAX_IDLE or
+            now - _caches_hard_cleared > _CACHES_MAX_AGE
+    ):
         _caches_signature = signature
+        _caches_hard_cleared = now
         caches_clear(hard=True)
+    _caches_last_draw = now
 
 
 def draw_keymaps(context, layout):
@@ -3228,7 +3247,7 @@ def draw_keymaps(context, layout):
         _kmi_conflict_cache = None
         _kmi_addon_index_cache.clear()
         _kmi_default_events_cache["signature"] = None
-    if not filter_conflicts:
+    else:
         _kmi_conflict_focus = None
     global _kmi_shown
     if filter_text or filter_addons or filter_conflicts:

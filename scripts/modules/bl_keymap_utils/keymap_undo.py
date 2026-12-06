@@ -467,9 +467,10 @@ def update(context):
         return
     try:
         kcs = context.window_manager.keyconfigs
-        # An edit that was made by a click is applied by the update that the event handling runs after the redraw
-        # (and only then flagged "user modified"). Run it now, else the redraw right after the edit would still show
-        # what the editor kept from before it (#7240). Nothing to do, and quick, when there is nothing to apply.
+        # The event handling applies the key map edits it made before it draws, but a redraw that a script, a timer
+        # or a notifier starts can come after something tagged the key maps (and only an applied edit is flagged
+        # "user modified"). Apply them now, so the capture and what the editor kept see the edits (#7240).
+        # Nothing to do, and quick, when there is nothing to apply.
         kcs.update()
         active = kcs.active
         # A keyconfig that is imported again has the same name but is a new one.
