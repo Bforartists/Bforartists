@@ -167060,10 +167060,6 @@ msgid "{:s} Off"
 msgstr "{:s} 끔"
 
 # BFA - machine translated, please review
-msgid "Shortcuts from Add-ons"
-msgstr "애드온의 단축키"
-
-# BFA - machine translated, please review
 msgid "Show only the shortcuts that add-ons have added"
 msgstr "애드온이 추가한 단축키만 표시합니다"
 
@@ -167140,3 +167136,110 @@ msgstr "브러시 반경"
 msgctxt "Operator"
 msgid "Color Picker"
 msgstr "색상 선택기"
+
+# BFA - machine translated, please review
+msgid "Conflicts"
+msgstr "충돌"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show All Conflicts"
+msgstr "모든 충돌 표시"
+
+# BFA - machine translated, please review
+msgid "Conflicts: {:d}"
+msgstr "충돌: {:d}"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which is listed first and runs instead"
+msgstr "\"{:s}\"와(과) 같은 키이며, 목록에서 먼저 나오므로 대신 실행됩니다"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which are listed first and run instead"
+msgstr "\"{:s}\" 외 {:d}개와 같은 키이며, 목록에서 먼저 나오므로 대신 실행됩니다"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which only runs when this one can't"
+msgstr "\"{:s}\"와(과) 같은 키이며, 이 단축키가 실행될 수 없을 때만 실행됩니다"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which only run when this one can't"
+msgstr "\"{:s}\" 외 {:d}개와 같은 키이며, 이 단축키가 실행될 수 없을 때만 실행됩니다"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which runs instead"
+msgstr "\"{:s}\"와(과) 같은 키이며, 대신 실행됩니다"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which run instead"
+msgstr "\"{:s}\" 외 {:d}개와 같은 키이며, 대신 실행됩니다"
+
+# BFA - machine translated, please review
+msgid "Disable \"{:s}\""
+msgstr "\"{:s}\" 비활성화"
+
+# BFA - machine translated, please review
+msgid "Disable {:d} Shortcuts"
+msgstr "단축키 {:d}개 비활성화"
+
+# BFA - machine translated, please review
+msgid "None of your changed or add-on shortcuts share a key"
+msgstr "변경했거나 애드온이 추가한 단축키 중 키를 공유하는 것이 없습니다"
+
+# BFA - machine translated, please review
+msgid "No conflicting shortcut matches the filters"
+msgstr "필터와 일치하는 충돌 단축키가 없습니다"
+
+# BFA - machine translated, please review
+msgid "Shortcut not found"
+msgstr "단축키를 찾을 수 없습니다"
+
+# BFA - machine translated, please review
+msgid "No shortcut to disable"
+msgstr "비활성화할 단축키가 없습니다"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show Shortcut Conflict"
+msgstr "단축키 충돌 표시"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Disable Conflicting Shortcuts"
+msgstr "충돌하는 단축키 비활성화"
+
+# BFA - machine translated, please review
+msgid "Same key as another shortcut of this key map. Click to list them"
+msgstr "이 키맵의 다른 단축키와 같은 키입니다. 클릭하여 목록 보기"
+
+# BFA - machine translated, please review
+msgid "May clash with a shortcut of another key map that is active at the same time. Click to list them"
+msgstr "동시에 활성화되는 다른 키맵의 단축키와 충돌할 수 있습니다. 클릭하여 목록 보기"
+
+# BFA - machine translated, please review
+msgid "Turn off the shortcuts that are listed before this one in its key map and use the same key, so this one runs"
+msgstr "이 키맵에서 이 단축키보다 먼저 나오고 같은 키를 사용하는 단축키를 꺼서 이 단축키가 실행되게 합니다"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut, -1 to show all conflicts"
+msgstr "단축키의 식별자, -1은 모든 충돌을 표시합니다"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut to keep"
+msgstr "유지할 단축키의 식별자"
+
+# BFA - machine translated, please review
+msgid "Disabled \"{:s}\""
+msgstr "\"{:s}\" 비활성화됨"
+
+# BFA - machine translated, please review
+msgid "Disabled {:d} shortcuts"
+msgstr "단축키 {:d}개 비활성화됨"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
+msgstr "다른 단축키와 같은 키를 사용하는 단축키만 표시합니다. 둘 중 하나는 실행되지 않을 수 있습니다"
+
+# BFA - machine translated, please review
+msgid "Show all the shortcuts that share a key with another one"
+msgstr "다른 단축키와 키를 공유하는 모든 단축키 표시"

@@ -103344,10 +103344,6 @@ msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position wit
 msgstr "Вставляти копію штрихів, скопійованих у режимі редагування, у позицію курсора миші при кожному клацанні"
 
 # BFA - machine translated, please review
-msgid "Shortcuts from Add-ons"
-msgstr "Скорочення додатків"
-
-# BFA - machine translated, please review
 msgid "Show only the shortcuts that add-ons have added"
 msgstr "Показувати лише скорочення, додані додатками"
 
@@ -103424,3 +103420,110 @@ msgstr "Радіус Пензля"
 msgctxt "Operator"
 msgid "Color Picker"
 msgstr "Відбірник Кольору"
+
+# BFA - machine translated, please review
+msgid "Conflicts"
+msgstr "Конфлікти"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show All Conflicts"
+msgstr "Показати всі конфлікти"
+
+# BFA - machine translated, please review
+msgid "Conflicts: {:d}"
+msgstr "Конфлікти: {:d}"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which is listed first and runs instead"
+msgstr "Та сама клавіша, що й у «{:s}», яке стоїть у списку раніше й спрацьовує замість цього"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which are listed first and run instead"
+msgstr "Та сама клавіша, що й у «{:s}» та ще {:d}, які стоять у списку раніше й спрацьовують замість цього"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which only runs when this one can't"
+msgstr "Та сама клавіша, що й у «{:s}», яке спрацьовує, лише коли це скорочення не може"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which only run when this one can't"
+msgstr "Та сама клавіша, що й у «{:s}» та ще {:d}, які спрацьовують, лише коли це скорочення не може"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which runs instead"
+msgstr "Та сама клавіша, що й у «{:s}», яке спрацьовує замість цього"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which run instead"
+msgstr "Та сама клавіша, що й у «{:s}» та ще {:d}, які спрацьовують замість цього"
+
+# BFA - machine translated, please review
+msgid "Disable \"{:s}\""
+msgstr "Вимкнути «{:s}»"
+
+# BFA - machine translated, please review
+msgid "Disable {:d} Shortcuts"
+msgstr "Вимкнути скорочення: {:d}"
+
+# BFA - machine translated, please review
+msgid "None of your changed or add-on shortcuts share a key"
+msgstr "Жодне з ваших змінених скорочень чи скорочень додатків не має спільної клавіші"
+
+# BFA - machine translated, please review
+msgid "No conflicting shortcut matches the filters"
+msgstr "Немає конфліктних скорочень, які відповідають фільтрам"
+
+# BFA - machine translated, please review
+msgid "Shortcut not found"
+msgstr "Скорочення не знайдено"
+
+# BFA - machine translated, please review
+msgid "No shortcut to disable"
+msgstr "Немає скорочень для вимкнення"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show Shortcut Conflict"
+msgstr "Показати конфлікт скорочення"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Disable Conflicting Shortcuts"
+msgstr "Вимкнути конфліктні скорочення"
+
+# BFA - machine translated, please review
+msgid "Same key as another shortcut of this key map. Click to list them"
+msgstr "Та сама клавіша, що й в іншого скорочення цієї розкладки. Натисніть, щоб показати їх"
+
+# BFA - machine translated, please review
+msgid "May clash with a shortcut of another key map that is active at the same time. Click to list them"
+msgstr "Може конфліктувати зі скороченням іншої розкладки, яка активна одночасно. Натисніть, щоб показати їх"
+
+# BFA - machine translated, please review
+msgid "Turn off the shortcuts that are listed before this one in its key map and use the same key, so this one runs"
+msgstr "Вимкнути скорочення цієї розкладки, які стоять у списку перед цим і використовують ту саму клавішу, щоб це спрацювало"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut, -1 to show all conflicts"
+msgstr "Ідентифікатор скорочення, -1 показує всі конфлікти"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut to keep"
+msgstr "Ідентифікатор скорочення, яке залишається"
+
+# BFA - machine translated, please review
+msgid "Disabled \"{:s}\""
+msgstr "«{:s}» вимкнено"
+
+# BFA - machine translated, please review
+msgid "Disabled {:d} shortcuts"
+msgstr "Вимкнено скорочень: {:d}"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
+msgstr "Показувати лише скорочення з тією самою клавішею, що й в іншого скорочення, тому одне з них може ніколи не спрацювати"
+
+# BFA - machine translated, please review
+msgid "Show all the shortcuts that share a key with another one"
+msgstr "Показати всі скорочення, які мають спільну клавішу з іншим скороченням"

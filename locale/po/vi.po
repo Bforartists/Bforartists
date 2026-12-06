@@ -180212,10 +180212,6 @@ msgid "{:s} Off"
 msgstr "{:s} tắt"
 
 # BFA - machine translated, please review
-msgid "Shortcuts from Add-ons"
-msgstr "Phím tắt của trình bổ sung"
-
-# BFA - machine translated, please review
 msgid "Show only the shortcuts that add-ons have added"
 msgstr "Chỉ hiển thị các phím tắt do trình bổ sung thêm vào"
 
@@ -180292,3 +180288,110 @@ msgstr "Bán Kính Đầu Bút"
 msgctxt "Operator"
 msgid "Color Picker"
 msgstr "Trình Chọn Màu"
+
+# BFA - machine translated, please review
+msgid "Conflicts"
+msgstr "Xung đột"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show All Conflicts"
+msgstr "Hiện tất cả xung đột"
+
+# BFA - machine translated, please review
+msgid "Conflicts: {:d}"
+msgstr "Xung đột: {:d}"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which is listed first and runs instead"
+msgstr "Cùng phím với \"{:s}\", phím tắt này nằm trước trong danh sách và chạy thay"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which are listed first and run instead"
+msgstr "Cùng phím với \"{:s}\" và {:d} phím khác, những phím tắt này nằm trước trong danh sách và chạy thay"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which only runs when this one can't"
+msgstr "Cùng phím với \"{:s}\", chỉ chạy khi phím tắt này không chạy được"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which only run when this one can't"
+msgstr "Cùng phím với \"{:s}\" và {:d} phím khác, chỉ chạy khi phím tắt này không chạy được"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which runs instead"
+msgstr "Cùng phím với \"{:s}\", chạy thay"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which run instead"
+msgstr "Cùng phím với \"{:s}\" và {:d} phím khác, chạy thay"
+
+# BFA - machine translated, please review
+msgid "Disable \"{:s}\""
+msgstr "Tắt \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "Disable {:d} Shortcuts"
+msgstr "Tắt {:d} phím tắt"
+
+# BFA - machine translated, please review
+msgid "None of your changed or add-on shortcuts share a key"
+msgstr "Không có phím tắt nào bạn đã đổi hoặc của add-on dùng chung phím"
+
+# BFA - machine translated, please review
+msgid "No conflicting shortcut matches the filters"
+msgstr "Không có phím tắt xung đột nào khớp với bộ lọc"
+
+# BFA - machine translated, please review
+msgid "Shortcut not found"
+msgstr "Không tìm thấy phím tắt"
+
+# BFA - machine translated, please review
+msgid "No shortcut to disable"
+msgstr "Không có phím tắt nào để tắt"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show Shortcut Conflict"
+msgstr "Hiện xung đột phím tắt"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Disable Conflicting Shortcuts"
+msgstr "Tắt các phím tắt xung đột"
+
+# BFA - machine translated, please review
+msgid "Same key as another shortcut of this key map. Click to list them"
+msgstr "Cùng phím với một phím tắt khác của bản đồ phím này. Nhấp để liệt kê"
+
+# BFA - machine translated, please review
+msgid "May clash with a shortcut of another key map that is active at the same time. Click to list them"
+msgstr "Có thể xung đột với phím tắt của bản đồ phím khác đang hoạt động cùng lúc. Nhấp để liệt kê"
+
+# BFA - machine translated, please review
+msgid "Turn off the shortcuts that are listed before this one in its key map and use the same key, so this one runs"
+msgstr "Tắt các phím tắt của bản đồ phím này nằm trước phím tắt này và dùng cùng phím, để phím tắt này chạy được"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut, -1 to show all conflicts"
+msgstr "Mã định danh của phím tắt, -1 để hiện tất cả xung đột"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut to keep"
+msgstr "Mã định danh của phím tắt được giữ lại"
+
+# BFA - machine translated, please review
+msgid "Disabled \"{:s}\""
+msgstr "Đã tắt \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "Disabled {:d} shortcuts"
+msgstr "Đã tắt {:d} phím tắt"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
+msgstr "Chỉ hiện các phím tắt dùng cùng phím với phím tắt khác, nên một trong số đó có thể không bao giờ chạy"
+
+# BFA - machine translated, please review
+msgid "Show all the shortcuts that share a key with another one"
+msgstr "Hiện tất cả phím tắt dùng chung phím với một phím tắt khác"

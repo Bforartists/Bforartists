@@ -197,6 +197,7 @@ class USERPREF_PT_keymap_filters(Panel):
 
         # BFA - one line per filter, add new filters here.
         layout.prop(wm, "keymap_filter_addons")
+        layout.prop(wm, "keymap_filter_conflicts")  # BFA - lists the shortcuts that share a key (#7152).
 
 
 # -----------------------------------------------------------------------------

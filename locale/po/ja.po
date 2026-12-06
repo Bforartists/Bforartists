@@ -184565,10 +184565,6 @@ msgid "{:s} Off"
 msgstr "{:s} オフ"
 
 # BFA - machine translated, please review
-msgid "Shortcuts from Add-ons"
-msgstr "アドオンのショートカット"
-
-# BFA - machine translated, please review
 msgid "Show only the shortcuts that add-ons have added"
 msgstr "アドオンが追加したショートカットのみを表示します"
 
@@ -184645,3 +184641,110 @@ msgstr "ブラシ半径"
 msgctxt "Operator"
 msgid "Color Picker"
 msgstr "カラーピッカー"
+
+# BFA - machine translated, please review
+msgid "Conflicts"
+msgstr "競合"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show All Conflicts"
+msgstr "すべての競合を表示"
+
+# BFA - machine translated, please review
+msgid "Conflicts: {:d}"
+msgstr "競合: {:d}"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which is listed first and runs instead"
+msgstr "「{:s}」と同じキー。リストの先頭側にあり、代わりに実行されます"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which are listed first and run instead"
+msgstr "「{:s}」ほか {:d} 件と同じキー。リストの先頭側にあり、代わりに実行されます"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which only runs when this one can't"
+msgstr "「{:s}」と同じキー。これが実行できないときだけ実行されます"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which only run when this one can't"
+msgstr "「{:s}」ほか {:d} 件と同じキー。これが実行できないときだけ実行されます"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which runs instead"
+msgstr "「{:s}」と同じキー。代わりに実行されます"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which run instead"
+msgstr "「{:s}」ほか {:d} 件と同じキー。代わりに実行されます"
+
+# BFA - machine translated, please review
+msgid "Disable \"{:s}\""
+msgstr "「{:s}」を無効にする"
+
+# BFA - machine translated, please review
+msgid "Disable {:d} Shortcuts"
+msgstr "{:d} 件のショートカットを無効にする"
+
+# BFA - machine translated, please review
+msgid "None of your changed or add-on shortcuts share a key"
+msgstr "変更したショートカットやアドオンのショートカットで、キーを共有しているものはありません"
+
+# BFA - machine translated, please review
+msgid "No conflicting shortcut matches the filters"
+msgstr "フィルターに一致する競合ショートカットはありません"
+
+# BFA - machine translated, please review
+msgid "Shortcut not found"
+msgstr "ショートカットが見つかりません"
+
+# BFA - machine translated, please review
+msgid "No shortcut to disable"
+msgstr "無効にするショートカットはありません"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show Shortcut Conflict"
+msgstr "ショートカットの競合を表示"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Disable Conflicting Shortcuts"
+msgstr "競合するショートカットを無効にする"
+
+# BFA - machine translated, please review
+msgid "Same key as another shortcut of this key map. Click to list them"
+msgstr "このキーマップ内の別のショートカットと同じキーです。クリックして一覧表示"
+
+# BFA - machine translated, please review
+msgid "May clash with a shortcut of another key map that is active at the same time. Click to list them"
+msgstr "同時に有効な別のキーマップのショートカットと競合する可能性があります。クリックして一覧表示"
+
+# BFA - machine translated, please review
+msgid "Turn off the shortcuts that are listed before this one in its key map and use the same key, so this one runs"
+msgstr "このキーマップでこれより前に並び、同じキーを使うショートカットを無効にして、これが実行されるようにします"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut, -1 to show all conflicts"
+msgstr "ショートカットの識別子。-1 ですべての競合を表示"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut to keep"
+msgstr "残すショートカットの識別子"
+
+# BFA - machine translated, please review
+msgid "Disabled \"{:s}\""
+msgstr "「{:s}」を無効にしました"
+
+# BFA - machine translated, please review
+msgid "Disabled {:d} shortcuts"
+msgstr "{:d} 件のショートカットを無効にしました"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
+msgstr "他のショートカットと同じキーを使うショートカットだけを表示します。そのうち一方は実行されない可能性があります"
+
+# BFA - machine translated, please review
+msgid "Show all the shortcuts that share a key with another one"
+msgstr "他のショートカットとキーを共有しているショートカットをすべて表示"

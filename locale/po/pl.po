@@ -182992,10 +182992,6 @@ msgid "{:s} Off"
 msgstr "{:s} wył."
 
 # BFA - machine translated, please review
-msgid "Shortcuts from Add-ons"
-msgstr "Skróty dodatków"
-
-# BFA - machine translated, please review
 msgid "Show only the shortcuts that add-ons have added"
 msgstr "Pokaż tylko skróty dodane przez dodatki"
 
@@ -183072,3 +183068,110 @@ msgstr "Promień pędzla"
 msgctxt "Operator"
 msgid "Color Picker"
 msgstr "Selektor kolorów"
+
+# BFA - machine translated, please review
+msgid "Conflicts"
+msgstr "Konflikty"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show All Conflicts"
+msgstr "Pokaż wszystkie konflikty"
+
+# BFA - machine translated, please review
+msgid "Conflicts: {:d}"
+msgstr "Konflikty: {:d}"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which is listed first and runs instead"
+msgstr "Ten sam klawisz co „{:s}”, który jest na liście wcześniej i wykonuje się zamiast tego"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which are listed first and run instead"
+msgstr "Ten sam klawisz co „{:s}” i {:d} więcej, które są na liście wcześniej i wykonują się zamiast tego"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which only runs when this one can't"
+msgstr "Ten sam klawisz co „{:s}”, który wykonuje się tylko wtedy, gdy ten nie może"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which only run when this one can't"
+msgstr "Ten sam klawisz co „{:s}” i {:d} więcej, które wykonują się tylko wtedy, gdy ten nie może"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which runs instead"
+msgstr "Ten sam klawisz co „{:s}”, który wykonuje się zamiast tego"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which run instead"
+msgstr "Ten sam klawisz co „{:s}” i {:d} więcej, które wykonują się zamiast tego"
+
+# BFA - machine translated, please review
+msgid "Disable \"{:s}\""
+msgstr "Wyłącz „{:s}”"
+
+# BFA - machine translated, please review
+msgid "Disable {:d} Shortcuts"
+msgstr "Wyłącz skróty: {:d}"
+
+# BFA - machine translated, please review
+msgid "None of your changed or add-on shortcuts share a key"
+msgstr "Żaden z Twoich zmienionych skrótów ani skrótów dodatków nie współdzieli klawisza"
+
+# BFA - machine translated, please review
+msgid "No conflicting shortcut matches the filters"
+msgstr "Żaden skrót w konflikcie nie pasuje do filtrów"
+
+# BFA - machine translated, please review
+msgid "Shortcut not found"
+msgstr "Nie znaleziono skrótu"
+
+# BFA - machine translated, please review
+msgid "No shortcut to disable"
+msgstr "Brak skrótu do wyłączenia"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show Shortcut Conflict"
+msgstr "Pokaż konflikt skrótu"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Disable Conflicting Shortcuts"
+msgstr "Wyłącz skróty w konflikcie"
+
+# BFA - machine translated, please review
+msgid "Same key as another shortcut of this key map. Click to list them"
+msgstr "Ten sam klawisz co inny skrót tej mapy klawiszy. Kliknij, aby je wyświetlić"
+
+# BFA - machine translated, please review
+msgid "May clash with a shortcut of another key map that is active at the same time. Click to list them"
+msgstr "Może kolidować ze skrótem innej mapy klawiszy aktywnej w tym samym czasie. Kliknij, aby je wyświetlić"
+
+# BFA - machine translated, please review
+msgid "Turn off the shortcuts that are listed before this one in its key map and use the same key, so this one runs"
+msgstr "Wyłącz skróty tej mapy klawiszy, które są na liście przed tym i używają tego samego klawisza, aby ten się wykonywał"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut, -1 to show all conflicts"
+msgstr "Identyfikator skrótu, -1 pokazuje wszystkie konflikty"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut to keep"
+msgstr "Identyfikator skrótu, który zostaje"
+
+# BFA - machine translated, please review
+msgid "Disabled \"{:s}\""
+msgstr "Wyłączono „{:s}”"
+
+# BFA - machine translated, please review
+msgid "Disabled {:d} shortcuts"
+msgstr "Wyłączono skróty: {:d}"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
+msgstr "Pokaż tylko skróty używające tego samego klawisza co inny skrót, więc jeden z nich może nigdy się nie wykonać"
+
+# BFA - machine translated, please review
+msgid "Show all the shortcuts that share a key with another one"
+msgstr "Pokaż wszystkie skróty, które współdzielą klawisz z innym skrótem"
