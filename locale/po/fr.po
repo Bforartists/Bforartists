@@ -182326,10 +182326,6 @@ msgid "Conflicts"
 msgstr "Conflits"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "Conflits : {:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "Même touche que « {:s} », qui est listé en premier et s’exécute à la place"
 
@@ -182846,4 +182842,8 @@ msgstr "Tous les raccourcis"
 
 # BFA - machine translated, please review
 msgid "Shortcuts of \"{:s}\""
-msgstr "Raccourcis de « {:s} »"
+msgstr "Raccourcis de \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "Aucune section"

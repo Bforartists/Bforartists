@@ -183176,10 +183176,6 @@ msgid "Conflicts"
 msgstr "Конфликты"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "Конфликты: {:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "Та же клавиша, что у «{:s}», который стоит в списке раньше и срабатывает вместо этого"
 
@@ -183692,4 +183688,8 @@ msgstr "Все сочетания клавиш"
 
 # BFA - machine translated, please review
 msgid "Shortcuts of \"{:s}\""
-msgstr "Сочетания клавиш «{:s}»"
+msgstr "Сочетания \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "Нет разделов"

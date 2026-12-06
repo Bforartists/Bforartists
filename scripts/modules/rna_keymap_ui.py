@@ -1342,7 +1342,8 @@ def draw_filtered(
     # BFA - the row above the results that holds "Set Key for All N Shown..." on its right (#7155).
     status_row = None
     if filter_conflicts:
-        conflict_items, conflicts_fill, status_row = _draw_conflicts_status(display_keymaps, layout)
+        conflict_items, conflicts_fill, status_row = _draw_conflicts_status(
+            display_keymaps, layout, filter_addons, sections)
     elif _kmi_shown is not None:
         # BFA - list exactly the shortcuts of one action, the same filter as the conflicts list (#7154).
         conflict_items = _kmi_shown[1]
@@ -1402,9 +1403,26 @@ def draw_filtered(
                         listed.append((km, kmi))
             found_any = True  # BFA - at least one key map has a match (#7151).
 
+    # Giving every shortcut of the conflicts one key can not resolve a conflict: only with a search on top of the
+    # list, and not while one conflict is looked at (#7155).
+    conflicts_only = filter_conflicts and (not filter_text or _kmi_conflict_focus is not None)
+    # BFA - the status row is split in the breadcrumb and the button, the button keeps the room its text needs and
+    # the breadcrumb is what gets cut in a narrow editor (#7243).
+    crumb_parent = status_row
+    button_parent = None
+    button_text = ""
+    if len(listed) >= 2 and status_row is not None and not conflicts_only:
+        button_text = iface_("Set Key for All {:d} Shown...").format(len(listed))
+        region = bpy.context.region
+        # About the width of the text with its icon and margins, in pixels.
+        need = (6.8 * len(button_text) + 50.0) * bpy.context.preferences.system.ui_scale
+        factor = 1.0 - need / max(region.width - 40.0, 1.0) if region is not None else 0.8
+        split = status_row.split(factor=min(max(factor, 0.2), 0.95), align=False)
+        crumb_parent = split.row()
+        button_parent = split.row()
     # BFA - say why the list is empty, the search field only turns red for an unknown key (#7151).
     if filter_conflicts:  # BFA - the status line is filled now that the list is known (#7152).
-        conflicts_fill(conflicts_shown, bool(filter_text or filter_addons or sections is not None))
+        conflicts_fill(conflicts_shown, bool(filter_text or filter_addons or sections is not None), crumb_parent)
     elif shown_fill is not None:
         # BFA - the count of the shortcuts of one action that are listed, the status line of the list (#7154).
         shown_fill(len(conflicts_shown))
@@ -1420,20 +1438,17 @@ def draw_filtered(
         )
     if status_row is not None and not filter_conflicts and (filter_addons or sections is not None):
         # BFA - the list of the add-on shortcuts or of some sections has a line with the way back (#7243).
-        _draw_breadcrumb(status_row, False, ", ".join(_filter_names(filter_addons, False, sections)))
+        _draw_breadcrumb(crumb_parent, False, _filter_list_name(filter_addons, False, sections))
     # BFA - the shortcuts listed that can take a key, and the button for them, on the right of the status row (#7155).
     _kmi_listed_set(_listed_title(filter_text if title_text is None else title_text, filter_addons, filter_conflicts,
                                   sections),
                     listed, tuple(filter_text.lower().split()) if filter_type == 'NAME' else None)
-    # Giving every shortcut of the conflicts one key can not resolve a conflict: only with a search on top of the
-    # list, and not while one conflict is looked at (#7155).
-    conflicts_only = filter_conflicts and (not filter_text or _kmi_conflict_focus is not None)
-    if len(listed) >= 2 and status_row is not None and not conflicts_only:
-        sub = status_row.row()
+    if button_parent is not None:
+        sub = button_parent.row()
         sub.alignment = 'RIGHT'
         sub.operator(
             "preferences.keyitems_set_key_shown",
-            text=iface_("Set Key for All {:d} Shown...").format(len(listed)),
+            text=button_text,
             icon='KEYBOARD',  # The icon of the Key-Binding search button (#7232).
             translate=False,
         )
@@ -2198,7 +2213,7 @@ def _breadcrumb_before(one_conflict):
     if len(sections) == len(SECTION_GROUPS):
         sections = None
     if use and (addons or conflicts or sections is not None):
-        text = ", ".join(_filter_names(addons and use, conflicts and use, sections))
+        text = _filter_list_name(addons and use, conflicts and use, sections)
     elif _kmi_shown is not None:
         text = iface_("Shortcuts of \"{:s}\"").format(iface_(_kmi_shown[0]))
     else:
@@ -2220,7 +2235,7 @@ def _draw_breadcrumb(row, one_conflict, last_text, last_icon='NONE', translate=F
 # BFA - end of the breadcrumb.
 
 
-def _draw_conflicts_status(display_keymaps, layout):
+def _draw_conflicts_status(display_keymaps, layout, filter_addons=False, sections=None):
     """
     The line above the list of conflicts.
     Returns the set of (key map key, item id) to list, a function that fills the line once the list
@@ -2233,22 +2248,25 @@ def _draw_conflicts_status(display_keymaps, layout):
         items = set(conflicts)
     else:
         items = {focus}
-        items.update((entry[0], entry[1]) for entry in conflicts[focus])
+        items.update((entry[0], entry[1]) for entry in conflicts.get(focus, ()))
     row = layout.row()
 
-    def fill(shown, narrowed):
+    def fill(shown, narrowed, parent=None):
         """`shown`: the (key map key, item id) that are listed, `narrowed`: a search or filter is on."""
+        row_crumb = parent or row
         count = sum(1 for item_a, item_b in pairs if item_a in shown or item_b in shown)
         one = focus is not None
         if one and shown:
             # BFA - the one conflict that the marker was clicked for, not the list of all of them (#7243).
-            _draw_breadcrumb(row, one, iface_("One conflict: {:d} shortcuts share a key").format(len(shown)))
+            _draw_breadcrumb(row_crumb, one, iface_("One conflict: {:d} shortcuts share a key").format(len(shown)))
         elif count:
-            _draw_breadcrumb(row, one, iface_("Conflicts: {:d}").format(count))
+            # The name of the list is the one of the entry before the one conflict, with the count.
+            name = _filter_list_name(filter_addons, True, sections)
+            _draw_breadcrumb(row_crumb, one, "{:s}: {:d}".format(name, count))
         elif narrowed or conflicts:
-            _draw_breadcrumb(row, one, "No conflicting shortcut matches the filters", 'INFO', True)
+            _draw_breadcrumb(row_crumb, one, "No conflicting shortcut matches the filters", 'INFO', True)
         else:
-            _draw_breadcrumb(row, one, "None of your changed or add-on shortcuts share a key", 'INFO', True)
+            _draw_breadcrumb(row_crumb, one, "None of your changed or add-on shortcuts share a key", 'INFO', True)
 
     return items, fill, row
 # BFA - end of the shortcut conflicts.
@@ -2444,11 +2462,18 @@ def _filter_names(filter_addons, filter_conflicts, sections=None):
     if filter_conflicts:
         names.append(iface_("Conflicts"))
     if sections is not None:  # BFA - the ticked groups of key maps are a filter too, named when few (#7243).
-        if 0 < len(sections) <= 3:
+        if not sections:
+            names.append(iface_("No sections"))
+        elif len(sections) <= 3:
             names.extend(iface_(group[1]) for group in SECTION_GROUPS if group[0] in sections)
         else:
             names.append(iface_("{:d} sections").format(len(sections)))
     return names
+
+
+def _filter_list_name(filter_addons, filter_conflicts, sections=None):
+    """The name of a filtered list: the filters that are on, in the order of the dropdown. One for the breadcrumb."""
+    return ", ".join(_filter_names(filter_addons, filter_conflicts, sections))
 
 
 def _listed_title(filter_text, filter_addons, filter_conflicts, sections=None):
@@ -3273,7 +3298,7 @@ def draw_hierarchy(display_keymaps, layout, sections=None):
             draw_entry(display_keymaps, entry, layout)
         return
     # BFA - the way back, in a line of its own like the one of the filtered lists (#7243).
-    _draw_breadcrumb(layout.row(), False, ", ".join(_filter_names(False, False, sections)))
+    _draw_breadcrumb(layout.row(), False, _filter_list_name(False, False, sections))
     group_of = dict(_sections()[1])
     drawn = False
     for entry in keymap_hierarchy.generate():

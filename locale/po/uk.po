@@ -103426,10 +103426,6 @@ msgid "Conflicts"
 msgstr "Конфлікти"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "Конфлікти: {:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "Та сама клавіша, що й у «{:s}», яке стоїть у списку раніше й спрацьовує замість цього"
 
@@ -103958,4 +103954,8 @@ msgstr "Усі скорочення"
 
 # BFA - machine translated, please review
 msgid "Shortcuts of \"{:s}\""
-msgstr "Скорочення «{:s}»"
+msgstr "Скорочення \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "Немає розділів"

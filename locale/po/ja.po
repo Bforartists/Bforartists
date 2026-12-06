@@ -184647,10 +184647,6 @@ msgid "Conflicts"
 msgstr "競合"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "競合: {:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "「{:s}」と同じキー。リストの先頭側にあり、代わりに実行されます"
 
@@ -185167,4 +185163,8 @@ msgstr "すべてのショートカット"
 
 # BFA - machine translated, please review
 msgid "Shortcuts of \"{:s}\""
-msgstr "「{:s}」のショートカット"
+msgstr "\"{:s}\" のショートカット"
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "セクションなし"

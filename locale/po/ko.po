@@ -167142,10 +167142,6 @@ msgid "Conflicts"
 msgstr "충돌"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "충돌: {:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "\"{:s}\"와(과) 같은 키이며, 목록에서 먼저 나오므로 대신 실행됩니다"
 
@@ -167663,3 +167659,7 @@ msgstr "모든 단축키"
 # BFA - machine translated, please review
 msgid "Shortcuts of \"{:s}\""
 msgstr "\"{:s}\"의 단축키"
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "섹션 없음"

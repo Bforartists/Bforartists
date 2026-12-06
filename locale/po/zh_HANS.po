@@ -183174,10 +183174,6 @@ msgid "Conflicts"
 msgstr "冲突"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "冲突:{:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "与“{:s}”使用相同的键,它排在前面,会代替本快捷键运行"
 
@@ -183690,4 +183686,8 @@ msgstr "所有快捷键"
 
 # BFA - machine translated, please review
 msgid "Shortcuts of \"{:s}\""
-msgstr "“{:s}”的快捷键"
+msgstr "\"{:s}\" 的快捷键"
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "无分区"

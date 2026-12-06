@@ -84631,10 +84631,6 @@ msgid "Conflicts"
 msgstr "Conflitti"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "Conflitti: {:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "Stesso tasto di \"{:s}\", che è elencata per prima e viene eseguita al suo posto"
 
@@ -85163,4 +85159,8 @@ msgstr "Tutte le scorciatoie"
 
 # BFA - machine translated, please review
 msgid "Shortcuts of \"{:s}\""
-msgstr "Scorciatoie di «{:s}»"
+msgstr "Scorciatoie di \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "Nessuna sezione"

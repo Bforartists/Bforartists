@@ -180294,10 +180294,6 @@ msgid "Conflicts"
 msgstr "Xung đột"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "Xung đột: {:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "Cùng phím với \"{:s}\", phím tắt này nằm trước trong danh sách và chạy thay"
 
@@ -180814,4 +180810,8 @@ msgstr "Tất cả phím tắt"
 
 # BFA - machine translated, please review
 msgid "Shortcuts of \"{:s}\""
-msgstr "Phím tắt của “{:s}”"
+msgstr "Phím tắt của \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "Không có mục"

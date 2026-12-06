@@ -82399,10 +82399,6 @@ msgid "Conflicts"
 msgstr "Conflitos"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "Conflitos: {:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "Mesma tecla que \"{:s}\", que está listado primeiro e é executado no lugar"
 
@@ -82939,4 +82935,8 @@ msgstr "Todos os atalhos"
 
 # BFA - machine translated, please review
 msgid "Shortcuts of \"{:s}\""
-msgstr "Atalhos de “{:s}”"
+msgstr "Atalhos de \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "Nenhuma seção"

@@ -73684,10 +73684,6 @@ msgid "Conflicts"
 msgstr "Konflikte"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "Konflikte: {:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "Gleiche Taste wie „{:s}“, das weiter oben steht und stattdessen ausgeführt wird"
 
@@ -74212,4 +74208,8 @@ msgstr "Alle Tastenkürzel"
 
 # BFA - machine translated, please review
 msgid "Shortcuts of \"{:s}\""
-msgstr "Tastenkürzel von „{:s}“"
+msgstr "Tastenkürzel von \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "Keine Bereiche"

@@ -136582,10 +136582,6 @@ msgid "Conflicts"
 msgstr "Çakışmalar"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "Çakışmalar: {:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "\"{:s}\" ile aynı tuş; listede daha önce yer alır ve bunun yerine o çalışır"
 
@@ -137106,4 +137102,8 @@ msgstr "Tüm kısayollar"
 
 # BFA - machine translated, please review
 msgid "Shortcuts of \"{:s}\""
-msgstr "“{:s}” kısayolları"
+msgstr "\"{:s}\" kısayolları"
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "Bölüm yok"
