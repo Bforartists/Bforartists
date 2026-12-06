@@ -113781,11 +113781,6 @@ msgid "Conflicts"
 msgstr "衝突"
 
 # BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Show All Conflicts"
-msgstr "顯示所有衝突"
-
-# BFA - machine translated, please review
 msgid "Conflicts: {:d}"
 msgstr "衝突:{:d}"
 

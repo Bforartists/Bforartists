@@ -1987,7 +1987,7 @@ def _draw_conflict_message(display_keymaps, km, kmi, layout):
 
 def _draw_conflicts_status(display_keymaps, layout):
     """
-    The line above the list of conflicts, and the "show all" button while it shows one shortcut.
+    The line above the list of conflicts.
     Returns the set of (key map key, item id) to list, a function that fills the line once the list
     is known, with the number of pairs shown or with why there are none, and the row of the line.
     """
@@ -2001,7 +2001,6 @@ def _draw_conflicts_status(display_keymaps, layout):
     if focus is None:
         items = set(conflicts)
     else:
-        layout.operator("preferences.keyitem_conflict_show", text="Show All Conflicts").item_id = -1
         items = {focus}
         items.update((entry[0], entry[1]) for entry in conflicts[focus])
     row = layout.row()
@@ -3115,7 +3114,10 @@ def draw_keymaps(context, layout):
     # BFA - own row so the red alert colors only the search field, not the Filters button (#7151).
     # BFA - the way back to the whole list while a filter or the list of one action is on, in front of the
     # search field so the Filters button keeps its place while its dropdown is open (#7154).
-    if filter_addons or filter_conflicts or _kmi_shown is not None:
+    # One step back at a time: from the shortcuts of one conflict to all conflicts, from there to all shortcuts.
+    if filter_conflicts and _kmi_conflict_focus is not None:
+        rowsubsub.operator("preferences.keyitem_conflict_show", text="", icon='BACK').item_id = -1
+    elif filter_addons or filter_conflicts or _kmi_shown is not None:
         rowsubsub.operator("preferences.keyitems_show", text="", icon='BACK').action_id = ""
     searchrow = rowsubsub.row(align=True)
     if not ok:
