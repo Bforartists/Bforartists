@@ -2927,6 +2927,10 @@ def _draw_quick_shortcuts(context, layout):
             op.action_id = action.id
             if summary.mixed:
                 row.operator("preferences.keyitems_show", text="", icon='LONGDISPLAY').action_id = action.id
+        # Empty cells fill the last row: a group of two or four would else get columns of its own width, and
+        # the keys of the groups would not stand under each other.
+        for _index in range(-len(group) % columns):
+            grid.label(text="")
 # BFA - end of Quick Shortcuts.
 
 
