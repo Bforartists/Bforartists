@@ -183094,10 +183094,6 @@ msgid "{:s} Off"
 msgstr "{:s}: выкл."
 
 # BFA - machine translated, please review
-msgid "Shortcuts from Add-ons"
-msgstr "Горячие клавиши аддонов"
-
-# BFA - machine translated, please review
 msgid "Show only the shortcuts that add-ons have added"
 msgstr "Показывать только горячие клавиши, добавленные аддонами"
 
@@ -183253,10 +183249,6 @@ msgstr "«{:s}» отключено"
 # BFA - machine translated, please review
 msgid "Disabled {:d} shortcuts"
 msgstr "Отключено сочетаний: {:d}"
-
-# BFA - machine translated, please review
-msgid "Shortcut Conflicts"
-msgstr "Конфликты сочетаний"
 
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"

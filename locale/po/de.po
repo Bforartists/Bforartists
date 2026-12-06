@@ -73602,10 +73602,6 @@ msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position wit
 msgstr "Fügt bei jedem Klick eine Kopie der im Bearbeitungsmodus kopierten Striche an der Mausposition ein"
 
 # BFA - machine translated, please review
-msgid "Shortcuts from Add-ons"
-msgstr "Tastenkürzel von Add-ons"
-
-# BFA - machine translated, please review
 msgid "Show only the shortcuts that add-ons have added"
 msgstr "Nur die Tastenkürzel anzeigen, die von Add-ons hinzugefügt wurden"
 
@@ -73761,10 +73757,6 @@ msgstr "„{:s}“ deaktiviert"
 # BFA - machine translated, please review
 msgid "Disabled {:d} shortcuts"
 msgstr "{:d} Tastenkürzel deaktiviert"
-
-# BFA - machine translated, please review
-msgid "Shortcut Conflicts"
-msgstr "Tastenkürzel-Konflikte"
 
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"

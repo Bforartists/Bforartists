@@ -180212,10 +180212,6 @@ msgid "{:s} Off"
 msgstr "{:s} tắt"
 
 # BFA - machine translated, please review
-msgid "Shortcuts from Add-ons"
-msgstr "Phím tắt của trình bổ sung"
-
-# BFA - machine translated, please review
 msgid "Show only the shortcuts that add-ons have added"
 msgstr "Chỉ hiển thị các phím tắt do trình bổ sung thêm vào"
 
@@ -180371,10 +180367,6 @@ msgstr "Đã tắt \"{:s}\""
 # BFA - machine translated, please review
 msgid "Disabled {:d} shortcuts"
 msgstr "Đã tắt {:d} phím tắt"
-
-# BFA - machine translated, please review
-msgid "Shortcut Conflicts"
-msgstr "Xung đột phím tắt"
 
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"

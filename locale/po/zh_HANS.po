@@ -183092,10 +183092,6 @@ msgid "{:s} Off"
 msgstr "{:s} 关"
 
 # BFA - machine translated, please review
-msgid "Shortcuts from Add-ons"
-msgstr "插件的快捷键"
-
-# BFA - machine translated, please review
 msgid "Show only the shortcuts that add-ons have added"
 msgstr "仅显示由插件添加的快捷键"
 
@@ -183251,10 +183247,6 @@ msgstr "已停用“{:s}”"
 # BFA - machine translated, please review
 msgid "Disabled {:d} shortcuts"
 msgstr "已停用 {:d} 个快捷键"
-
-# BFA - machine translated, please review
-msgid "Shortcut Conflicts"
-msgstr "快捷键冲突"
 
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"

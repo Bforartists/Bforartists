@@ -153474,10 +153474,6 @@ msgid "{:s} Off"
 msgstr "{:s} desligado"
 
 # BFA - machine translated, please review
-msgid "Shortcuts from Add-ons"
-msgstr "Atalhos de add-ons"
-
-# BFA - machine translated, please review
 msgid "Show only the shortcuts that add-ons have added"
 msgstr "Mostrar apenas os atalhos adicionados por add-ons"
 
@@ -153633,10 +153629,6 @@ msgstr "\"{:s}\" desativado"
 # BFA - machine translated, please review
 msgid "Disabled {:d} shortcuts"
 msgstr "{:d} atalhos desativados"
-
-# BFA - machine translated, please review
-msgid "Shortcut Conflicts"
-msgstr "Conflitos de atalhos"
 
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"

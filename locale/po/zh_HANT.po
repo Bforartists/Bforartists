@@ -113699,10 +113699,6 @@ msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position wit
 msgstr "每次點擊時，在滑鼠位置貼上在編輯模式下複製的筆觸副本"
 
 # BFA - machine translated, please review
-msgid "Shortcuts from Add-ons"
-msgstr "附加元件的快捷鍵"
-
-# BFA - machine translated, please review
 msgid "Show only the shortcuts that add-ons have added"
 msgstr "僅顯示由附加元件加入的快捷鍵"
 
@@ -113858,10 +113854,6 @@ msgstr "已停用「{:s}」"
 # BFA - machine translated, please review
 msgid "Disabled {:d} shortcuts"
 msgstr "已停用 {:d} 個快捷鍵"
-
-# BFA - machine translated, please review
-msgid "Shortcut Conflicts"
-msgstr "快捷鍵衝突"
 
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
