@@ -22,6 +22,16 @@ from bpy.app.translations import (
 )
 
 
+def _keymap_caches_clear(*, hard=False):
+    # BFA - the Keymap editor keeps titles, conflicts and the like between redraws. What it finds by itself (the
+    # undo bookkeeping, the presets) tells it too; this is for the operators that change shortcuts, so it holds
+    # even if one of those ways misses a change (#7240).
+    import sys
+    module = sys.modules.get("rna_keymap_ui")
+    if module is not None:
+        module.caches_clear(hard=hard)
+
+
 def _zipfile_root_namelist(file_to_extract):
     # Return a list of root paths from zipfile.ZipFile.namelist.
     import os
@@ -91,7 +101,9 @@ class PREFERENCES_OT_keyconfig_activate(Operator):
     )
 
     def execute(self, _context):
-        if bpy.utils.keyconfig_set(self.filepath, report=self.report):
+        result = bpy.utils.keyconfig_set(self.filepath, report=self.report)
+        _keymap_caches_clear(hard=True)  # BFA - another key config (#7240).
+        if result:
             return {'FINISHED'}
         else:
             return {'CANCELLED'}
@@ -280,7 +292,9 @@ class PREFERENCES_OT_keyconfig_import(Operator):
             return {'CANCELLED'}
 
         # sneaky way to check we're actually running the code.
-        if bpy.utils.keyconfig_set(path, report=self.report):
+        result = bpy.utils.keyconfig_set(path, report=self.report)
+        _keymap_caches_clear(hard=True)  # BFA - another key config (#7240).
+        if result:
             return {'FINISHED'}
         else:
             return {'CANCELLED'}
@@ -375,6 +389,7 @@ class PREFERENCES_OT_keymap_restore(Operator):
             km = context.keymap
             km.restore_to_default()
 
+        _keymap_caches_clear()  # BFA (#7240)
         context.preferences.is_dirty = True
         return {'FINISHED'}
 
@@ -400,6 +415,7 @@ class PREFERENCES_OT_keyitem_restore(Operator):
 
         if (not kmi.is_user_defined) and kmi.is_user_modified:
             km.restore_item_to_default(kmi)
+            _keymap_caches_clear()  # BFA (#7240)
             context.preferences.is_dirty = True
 
         return {'FINISHED'}
@@ -424,6 +440,7 @@ class PREFERENCES_OT_keyitem_add(Operator):
             km.show_expanded_items = True
             km.show_expanded_children = True
 
+        _keymap_caches_clear()  # BFA (#7240)
         context.preferences.is_dirty = True
         return {'FINISHED'}
 
@@ -447,6 +464,7 @@ class PREFERENCES_OT_keyitem_remove(Operator):
         kmi = km.keymap_items.from_id(self.item_id)
         km.keymap_items.remove(kmi)
 
+        _keymap_caches_clear()  # BFA (#7240)
         context.preferences.is_dirty = True
         return {'FINISHED'}
 
@@ -525,6 +543,7 @@ class PREFERENCES_OT_keyitem_conflict_disable(Operator):
         for kmi_other in blockers:
             kmi_other.active = False
 
+        _keymap_caches_clear()  # BFA (#7240)
         context.preferences.is_dirty = True
         if len(titles) == 1:
             self.report({'INFO'}, rpt_("Disabled \"{:s}\"").format(titles[0]))
@@ -713,6 +732,7 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
         # All the edits are made here, so the undo of the Keymap editor takes them back in one step.
         changed = sum(1 for _km, kmi, event in chosen if rna_keymap_ui.keymap_event_apply(kmi, event))
 
+        _keymap_caches_clear()  # BFA (#7240)
         context.preferences.is_dirty = True
         # BFA - one list of what is worth knowing, for a run that changed something and for one that did not, so the
         # two cannot drift apart (#7154).
@@ -951,6 +971,7 @@ class PREFERENCES_OT_keyconfig_remove(Operator):
         wm = context.window_manager
         keyconfig = wm.keyconfigs.active
         wm.keyconfigs.remove(keyconfig)
+        _keymap_caches_clear(hard=True)  # BFA (#7240)
         return {'FINISHED'}
 
 
@@ -993,6 +1014,7 @@ If you accidentally deactivated it, you will need to reactivate it""" # BFA
         module_name = self.module
 
         mod = addon_utils.enable(module_name, default_set=True, handle_error=err_cb)
+        _keymap_caches_clear(hard=True)  # BFA - its shortcuts, operators and menus (#7240).
 
         if mod:
             bl_info = addon_utils.module_bl_info(mod)
@@ -1051,6 +1073,7 @@ class PREFERENCES_OT_addon_disable(Operator):
 
         module_name = self.module
         addon_utils.disable(module_name, default_set=True, handle_error=err_cb)
+        _keymap_caches_clear(hard=True)  # BFA (#7240)
 
         if err_str:
             self.report({'ERROR'}, err_str)

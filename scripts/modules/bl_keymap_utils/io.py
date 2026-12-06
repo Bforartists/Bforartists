@@ -275,6 +275,14 @@ def keyconfig_init_from_data(kc, keyconfig_data):
         assert type(km_items) is list
         keymap_init_from_data(km, km_items, is_modal=km_args.get("modal", False))
 
+    # BFA - the Keymap editor keeps what it found in the key maps from one redraw to the next. A preset, a setting of
+    # a preset ("Select with") and an imported key config all get here, and give the key maps other shortcuts
+    # that keep their names and pointers, so the editor is told (#7240).
+    import sys
+    rna_keymap_ui = sys.modules.get("rna_keymap_ui")
+    if rna_keymap_ui is not None:
+        rna_keymap_ui.caches_clear(hard=True)
+
 
 def keyconfig_import_from_data(name, keyconfig_data, *, keyconfig_version=(0, 0, 0)):
     # Load data in the format defined above.

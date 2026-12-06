@@ -286,19 +286,41 @@ def event_of(kmi):
     )
 
 
-def _index(kc):
+# {key config pointer: index}, see `_index`. Walking all the shortcuts of all key maps took 15 ms of every redraw of
+# the open panel, so the index is kept between redraws (#7240): it holds keys and ids, no key map or item, which are
+# looked up again when it is used. `rna_keymap_ui.caches_clear` drops it whenever shortcuts change.
+_index_cache = {}
+
+
+def cache_clear():
+    _index_cache.clear()
+
+
+def _index(kc, cached=False):
     """
-    {operator idname: [(key map, item, type, value, plain), ...]} of the keyboard shortcuts of a key config.
+    {operator idname: [(key map key, item id, type, value, plain), ...]} of the keyboard shortcuts of a key config.
     A shortcut is a keyboard shortcut and has its value by the event it has in the key config the user key map is
     made from, so one that the user gave a mouse button or another value stays with its action. `type`, `value`
-    and `plain` (no modifier key) are the ones of that event.
+    and `plain` (no modifier key) are the ones of that event. `cached`: the one of the last call when there is one,
+    only for drawing: what changes shortcuts must find them as they are.
     """
+    pointer = kc.as_pointer()
+    if cached:
+        index = _index_cache.get(pointer)
+        if index is not None:
+            return index
+    index = _index_cache[pointer] = _index_build(kc)
+    return index
+
+
+def _index_build(kc):
     from rna_keymap_ui import keymap_default_events
 
     index = {}
     for km in kc.keymaps:
         if km.is_modal:
             continue
+        km_key = (km.name, km.space_type, km.region_type)
         defaults = None
         for kmi in km.keymap_items:
             map_type = kmi.map_type
@@ -314,22 +336,36 @@ def _index(kc):
                     map_type, kmi_type, value = entry[1][:3]
                     plain = not any(entry[1][3:7])
             if map_type == 'KEYBOARD':
-                index.setdefault(kmi.idname, []).append((km, kmi, kmi_type, value, plain))
+                index.setdefault(kmi.idname, []).append((km_key, kmi.id, kmi_type, value, plain))
     return index
 
 
-def _entry_matches(entry, index):
-    """The (key map, item) of the index that belong to the entry, in key map order."""
+class _Stale(Exception):
+    """An item of a kept index is not there any more."""
+
+
+def _entry_matches(entry, index, kc, found_in):
+    """
+    The (key map, item) of the index that belong to the entry, in key map order. `found_in` is a dict that
+    remembers the key maps found. Raises `_Stale` when a shortcut of the index is not in the key config any more.
+    """
     found = []
-    for km, kmi, kmi_type, value, plain in index.get(entry.idname, ()):
-        if entry.keymaps is not None and km.name not in entry.keymaps:
+    for km_key, kmi_id, kmi_type, value, plain in index.get(entry.idname, ()):
+        km_name = km_key[0]
+        if entry.keymaps is not None and km_name not in entry.keymaps:
             continue
-        if km.name in entry.skip or value != entry.value:
+        if km_name in entry.skip or value != entry.value:
             continue
         if entry.types is not None and kmi_type not in entry.types:
             continue
         if entry.plain and not plain:
             continue
+        km = found_in.get(km_key)
+        if km is None:
+            km = found_in[km_key] = kc.keymaps.find(km_key[0], space_type=km_key[1], region_type=km_key[2])
+        kmi = km.keymap_items.from_id(kmi_id) if km is not None else None
+        if kmi is None:
+            raise _Stale()
         if entry.settings:
             properties = kmi.properties
             if properties is None:
@@ -348,25 +384,37 @@ def _entry_matches(entry, index):
     return found
 
 
-def resolve(kc, which=None):
-    """
-    {action id: [(key map, item), ...]} of the shortcuts of the key config `kc` (the user key config of the
-    Keymap editor) that belong to each action, `which` is a list of actions, None for all. The same shortcut
-    is listed once, inactive ones too.
-    """
-    index = _index(kc)
+def _resolve(kc, which, index):
     result = {}
+    found_in = {}
     for action in (actions() if which is None else which):
         seen = set()
         items = []
         for entry in action.entries:
-            for km, kmi in _entry_matches(entry, index):
+            for km, kmi in _entry_matches(entry, index, kc, found_in):
                 key = (km.name, km.space_type, km.region_type, kmi.id)
                 if key not in seen:
                     seen.add(key)
                     items.append((km, kmi))
         result[action.id] = items
     return result
+
+
+def resolve(kc, which=None, cached=False):
+    """
+    {action id: [(key map, item), ...]} of the shortcuts of the key config `kc` (the user key config of the
+    Keymap editor) that belong to each action, `which` is a list of actions, None for all. The same shortcut
+    is listed once, inactive ones too.
+    `cached` is for drawing, it finds the shortcuts of the actions from the index of the last call (#7240). The
+    shortcuts themselves are read as they are now, and an index that does not fit the key config any more is
+    made again. What changes shortcuts does not use it.
+    """
+    if cached:
+        try:
+            return _resolve(kc, which, _index(kc, True))
+        except _Stale:
+            pass
+    return _resolve(kc, which, _index(kc))
 
 
 def summarize(items):
@@ -390,9 +438,10 @@ def stale_entries(kc):
     """[(action, entry), ...]: the entries that match no shortcut of the key config `kc`."""
     index = _index(kc)
     stale = []
+    found_in = {}
     for action in actions():
         for entry in action.entries:
-            if not _entry_matches(entry, index):
+            if not _entry_matches(entry, index, kc, found_in):
                 stale.append((action, entry))
     return stale
 
