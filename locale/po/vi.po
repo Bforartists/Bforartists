@@ -180368,8 +180368,8 @@ msgid "Turn off the shortcuts that are listed before this one in its key map and
 msgstr "Tắt các phím tắt của bản đồ phím này nằm trước phím tắt này và dùng cùng phím, để phím tắt này chạy được"
 
 # BFA - machine translated, please review
-msgid "Identifier of the shortcut, -1 to show all conflicts"
-msgstr "Mã định danh của phím tắt, -1 để hiện tất cả xung đột"
+msgid "Identifier of the shortcut, -1 to go back to the list you came from"
+msgstr "Mã định danh của phím tắt, -1 để quay lại danh sách trước"
 
 # BFA - machine translated, please review
 msgid "Identifier of the shortcut to keep"
@@ -180388,8 +180388,8 @@ msgid "Show only the shortcuts that use the same key as another shortcut, so one
 msgstr "Chỉ hiện các phím tắt dùng cùng phím với phím tắt khác, nên một trong số đó có thể không bao giờ chạy"
 
 # BFA - machine translated, please review
-msgid "Show all the shortcuts that share a key with another one"
-msgstr "Hiện tất cả phím tắt dùng chung phím với một phím tắt khác"
+msgid "Go back to the list you came from"
+msgstr "Quay lại danh sách bạn đã đến từ đó"
 
 # BFA - machine translated, please review
 msgid "Quick Shortcuts"
@@ -180786,3 +180786,24 @@ msgstr "Phím tắt hoạt động khi một toán tử hoặc cử chỉ đang 
 # BFA - machine translated, please review
 msgid "{:d} sections"
 msgstr "{:d} mục"
+
+# BFA - machine translated, please review
+msgid "Sections"
+msgstr "Các mục"
+
+# BFA - machine translated, please review
+msgid "Tick all sections"
+msgstr "Chọn tất cả các mục"
+
+# BFA - machine translated, please review
+msgid "Untick all sections"
+msgstr "Bỏ chọn tất cả các mục"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tick Sections"
+msgstr "Chọn các mục"
+
+# BFA - machine translated, please review
+msgid "One conflict: {:d} shortcuts share a key"
+msgstr "Một xung đột: {:d} phím tắt dùng chung một phím"

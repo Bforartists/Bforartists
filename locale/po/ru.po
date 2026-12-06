@@ -183250,8 +183250,8 @@ msgid "Turn off the shortcuts that are listed before this one in its key map and
 msgstr "Отключить сочетания этой раскладки, которые стоят в списке раньше этого и используют ту же клавишу, чтобы это сработало"
 
 # BFA - machine translated, please review
-msgid "Identifier of the shortcut, -1 to show all conflicts"
-msgstr "Идентификатор сочетания, -1 показывает все конфликты"
+msgid "Identifier of the shortcut, -1 to go back to the list you came from"
+msgstr "Идентификатор сочетания, -1 — вернуться к предыдущему списку"
 
 # BFA - machine translated, please review
 msgid "Identifier of the shortcut to keep"
@@ -183270,8 +183270,8 @@ msgid "Show only the shortcuts that use the same key as another shortcut, so one
 msgstr "Показывать только сочетания с той же клавишей, что у другого сочетания, поэтому одно из них может никогда не сработать"
 
 # BFA - machine translated, please review
-msgid "Show all the shortcuts that share a key with another one"
-msgstr "Показать все сочетания, которые используют ту же клавишу, что и другое сочетание"
+msgid "Go back to the list you came from"
+msgstr "Вернуться к списку, откуда вы пришли"
 
 # BFA - machine translated, please review
 msgid "Quick Shortcuts"
@@ -183664,3 +183664,24 @@ msgstr "Сочетания клавиш, работающие во время в
 # BFA - machine translated, please review
 msgid "{:d} sections"
 msgstr "Разделов: {:d}"
+
+# BFA - machine translated, please review
+msgid "Sections"
+msgstr "Разделы"
+
+# BFA - machine translated, please review
+msgid "Tick all sections"
+msgstr "Отметить все разделы"
+
+# BFA - machine translated, please review
+msgid "Untick all sections"
+msgstr "Снять отметки со всех разделов"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tick Sections"
+msgstr "Отметить разделы"
+
+# BFA - machine translated, please review
+msgid "One conflict: {:d} shortcuts share a key"
+msgstr "Один конфликт: {:d} сочетаний используют одну клавишу"

@@ -209,7 +209,14 @@ class USERPREF_PT_keymap_filters(Panel):
         row.prop(wm, "keymap_filter_conflicts", toggle=False)  # BFA - lists the shortcuts that share a key (#7152).
 
         # BFA - the groups of editors, all ticked: only the key maps of the ticked ones are listed (#7243).
+        # A plain label with All and None on its right, the column is only greyed out, the buttons stay clickable.
         col.separator()
+        row = col.row()
+        row.label(text="Sections")
+        sub = row.row(align=True)
+        sub.alignment = 'RIGHT'
+        sub.operator("preferences.keymap_sections_set", text="All").tick = True
+        sub.operator("preferences.keymap_sections_set", text="None").tick = False
         grid = col.grid_flow(row_major=True, columns=2, even_columns=True, even_rows=False, align=False)
         for group in rna_keymap_ui.SECTION_GROUPS:
             row = grid.row()

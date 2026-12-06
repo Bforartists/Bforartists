@@ -1343,11 +1343,6 @@ def draw_filtered(
     status_row = None
     if filter_conflicts:
         conflict_items, conflicts_fill, status_row = _draw_conflicts_status(display_keymaps, layout)
-        if _kmi_conflict_focus is not None:
-            # BFA - one conflict is listed with its partners, which can be in another group or from add-ons: the
-            # groups and the add-ons filter are ignored while it is listed, their choices stay (#7243).
-            sections = None
-            filter_addons = False
     elif _kmi_shown is not None:
         # BFA - list exactly the shortcuts of one action, the same filter as the conflicts list (#7154).
         conflict_items = _kmi_shown[1]
@@ -1601,6 +1596,11 @@ def keymap_item_addon_name(kmi):
 _kmi_conflict_cache = None
 # (key map key, item id) when the list shows one shortcut and the ones it clashes with.
 _kmi_conflict_focus = None
+# BFA - the one conflict is a way into a conflict from any list, `keymap_conflict_focus_set` (#7243): what the
+# Keymap editor looked like when it was entered, to tell a change the user makes there (which ends it) and to give
+# the search text back. (switch, Add-ons, Conflicts, the ticks of the sections, search text), and the search text.
+_kmi_conflict_state = None
+_kmi_conflict_text = ""
 # {"signature": ..., "maps": {key map key: {item id: (name, event)}}}, the events of the key config the
 # user key map is made from. Kept across redraws, dropped by `caches_clear` (#7240): a setting of the preset itself
 # ("Select with") rebuilds its key maps in place, with the same name, pointer and number of key maps, so the
@@ -2055,10 +2055,37 @@ def keymap_item_blockers(km, kmi, refresh=False):
     return blockers
 
 
-def keymap_conflict_focus_set(km, kmi):
-    """List only this shortcut and the ones it clashes with, None for all conflicts."""
-    global _kmi_conflict_focus
-    _kmi_conflict_focus = None if kmi is None else (_km_key(km), kmi.id)
+def _keymap_conflict_state(wm, space):
+    """What the user can change in the Filters dropdown and the search, to see that he changed it (#7243)."""
+    return (
+        wm.keymap_use_filter, wm.keymap_filter_addons, wm.keymap_filter_conflicts,
+        tuple(getattr(wm, "keymap_section_" + group[0]) for group in SECTION_GROUPS),
+        space.filter_text if space is not None else "",
+    )
+
+
+def keymap_conflict_focus_set(km, kmi, space=None):
+    """
+    BFA - list only this shortcut and the ones it clashes with, whatever the filters are, or with None leave that
+    view and give the search text back: the list the user came from is drawn again (#7243). Nothing is ticked or
+    switched by this, a change the user makes while it is on ends it, see `draw_keymaps`.
+    """
+    global _kmi_conflict_focus, _kmi_conflict_state, _kmi_conflict_text
+    wm = bpy.context.window_manager
+    if kmi is None:
+        # The text was cleared when the view was entered, it is given back unless the user typed something.
+        if _kmi_conflict_focus is not None and space is not None and not space.filter_text:
+            space.filter_text = _kmi_conflict_text
+        _kmi_conflict_focus = _kmi_conflict_state = None
+        _kmi_conflict_text = ""
+        return
+    if _kmi_conflict_focus is None:
+        # One shortcut and its partners: a search would hide the partners.
+        _kmi_conflict_text = space.filter_text if space is not None else ""
+        if space is not None and _kmi_conflict_text:
+            space.filter_text = ""
+    _kmi_conflict_focus = (_km_key(km), kmi.id)
+    _kmi_conflict_state = _keymap_conflict_state(wm, space)
 
 
 def keymap_item_conflict_title(km, kmi):
@@ -2168,7 +2195,10 @@ def _draw_conflicts_status(display_keymaps, layout):
     def fill(shown, narrowed):
         """`shown`: the (key map key, item id) that are listed, `narrowed`: a search or filter is on."""
         count = sum(1 for item_a, item_b in pairs if item_a in shown or item_b in shown)
-        if count:
+        if focus is not None and shown:
+            # BFA - the one conflict that the marker was clicked for, not the list of all of them (#7243).
+            row.label(text=iface_("One conflict: {:d} shortcuts share a key").format(len(shown)), translate=False)
+        elif count:
             row.label(text=iface_("Conflicts: {:d}").format(count), translate=False)
         elif narrowed or conflicts:
             row.label(text="No conflicting shortcut matches the filters", icon='INFO')
@@ -3361,20 +3391,27 @@ def draw_keymaps(context, layout):
     # BFA - the titles, add-on names and conflicts are kept between redraws, see `caches_clear` (#7240).
     # The undo has looked at the key maps already, in `_draw_keymap_undo_redo`.
     _caches_signature_check(context)
+    global _kmi_conflict_cache, _kmi_conflict_focus
+    if _kmi_conflict_focus is not None:
+        # BFA - the view of one conflict ends when the user changed the switch, a tick or the search text there, and
+        # when that conflict is gone (the shortcut was changed): the list he came from is shown again (#7243).
+        # Conflicts are found again for every draw while they are looked at, see below.
+        _kmi_conflict_cache = None
+        _kmi_addon_index_cache.clear()
+        _kmi_default_events_cache["signature"] = None
+        if (
+                _kmi_conflict_state != _keymap_conflict_state(wm, spref) or
+                _kmi_conflict_focus not in keymap_conflicts(display_keymaps)[0]
+        ):
+            keymap_conflict_focus_set(None, None, spref)
+    filter_text = spref.filter_text.strip()
     # BFA - the filters only count while the switch of the File Browser like filter is on, their ticks stay (#7243).
     use_filter = wm.keymap_use_filter
     filter_addons = use_filter and wm.keymap_filter_addons
     sections = keymap_sections_ticked(wm) if use_filter else None
     # BFA - the conflicts are found again for every draw while they are listed, since keys can change at any time
     # (#7152). The list is where they are acted on, it has no use for a cache that could be old (#7240).
-    global _kmi_conflict_cache, _kmi_conflict_focus
     filter_conflicts = use_filter and wm.keymap_filter_conflicts
-    if filter_conflicts:
-        _kmi_conflict_cache = None
-        _kmi_addon_index_cache.clear()
-        _kmi_default_events_cache["signature"] = None
-    else:
-        _kmi_conflict_focus = None
     global _kmi_shown, _kmi_shown_switch
     if use_filter:
         _kmi_shown_switch = None  # BFA - the switch was turned on by hand in the list of an action, it stands (#7243).
@@ -3384,6 +3421,18 @@ def draw_keymaps(context, layout):
     elif _kmi_shown is not None and _kmi_shown_config != (kc_active.name, kc_active.as_pointer()):
         _kmi_shown = None  # BFA - the shortcuts of another key config are other ones (#7154).
         _kmi_shown_switch = None
+    # BFA - while one conflict is looked at (a way in from any list, also from the list of one action) the filters,
+    # the groups and the search do not count, the ticks stay as they are. The caches are found again for every
+    # draw while the conflicts are listed (#7243).
+    one_conflict = _kmi_conflict_focus is not None
+    if one_conflict:
+        filter_addons = False
+        sections = None
+        filter_conflicts = True
+    if filter_conflicts:
+        _kmi_conflict_cache = None
+        _kmi_addon_index_cache.clear()
+        _kmi_default_events_cache["signature"] = None
     _in_keymap_editor = True
     try:
         if filter_text or filter_addons or filter_conflicts or _kmi_shown is not None:
@@ -3414,11 +3463,11 @@ def draw_keymaps(context, layout):
     rowsubsub = rowsub.row(align=True)
     # BFA - own row so the red alert colors only the search field, not the Filters button (#7151).
     # BFA - the way back out of a narrowed list, in front of the search field so the Filters button keeps its place
-    # while its dropdown is open (#7154). One step back: from the shortcuts of one conflict to all conflicts, from
-    # the list of one action to the normal list. It never changes the filters, the funnel switch does that. It is
+    # while its dropdown is open (#7154). One step back, out of the view of one conflict or of the list of one
+    # action, to the list the user came from. It never changes the filters, the funnel switch does that. It is
     # always there and greyed out when there is nothing to step out of, so the search row does not shift (#7243).
     back = rowsubsub.row(align=True)
-    if filter_conflicts and _kmi_conflict_focus is not None:
+    if one_conflict:
         back.operator("preferences.keyitem_conflict_show", text="", icon='BACK').item_id = -1
     else:
         back.enabled = _kmi_shown is not None

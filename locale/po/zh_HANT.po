@@ -113855,8 +113855,8 @@ msgid "Turn off the shortcuts that are listed before this one in its key map and
 msgstr "停用此鍵位映射中排在本快捷鍵之前且使用相同按鍵的快捷鍵,讓本快捷鍵可以執行"
 
 # BFA - machine translated, please review
-msgid "Identifier of the shortcut, -1 to show all conflicts"
-msgstr "快捷鍵的識別碼,-1 表示顯示所有衝突"
+msgid "Identifier of the shortcut, -1 to go back to the list you came from"
+msgstr "快速鍵識別碼，-1 表示返回上一個清單"
 
 # BFA - machine translated, please review
 msgid "Identifier of the shortcut to keep"
@@ -113875,8 +113875,8 @@ msgid "Show only the shortcuts that use the same key as another shortcut, so one
 msgstr "僅顯示與其他快捷鍵使用相同按鍵的快捷鍵,其中一個可能永遠不會執行"
 
 # BFA - machine translated, please review
-msgid "Show all the shortcuts that share a key with another one"
-msgstr "顯示所有與其他快捷鍵共用同一個按鍵的快捷鍵"
+msgid "Go back to the list you came from"
+msgstr "返回你來自的清單"
 
 # BFA - machine translated, please review
 msgid "Quick Shortcuts"
@@ -114273,3 +114273,24 @@ msgstr "在運算子或手勢執行期間生效的快速鍵、控制器和通用
 # BFA - machine translated, please review
 msgid "{:d} sections"
 msgstr "{:d} 個分區"
+
+# BFA - machine translated, please review
+msgid "Sections"
+msgstr "分區"
+
+# BFA - machine translated, please review
+msgid "Tick all sections"
+msgstr "勾選所有分區"
+
+# BFA - machine translated, please review
+msgid "Untick all sections"
+msgstr "取消勾選所有分區"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tick Sections"
+msgstr "勾選分區"
+
+# BFA - machine translated, please review
+msgid "One conflict: {:d} shortcuts share a key"
+msgstr "1 個衝突：{:d} 個快速鍵使用同一個鍵"

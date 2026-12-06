@@ -103500,8 +103500,8 @@ msgid "Turn off the shortcuts that are listed before this one in its key map and
 msgstr "Вимкнути скорочення цієї розкладки, які стоять у списку перед цим і використовують ту саму клавішу, щоб це спрацювало"
 
 # BFA - machine translated, please review
-msgid "Identifier of the shortcut, -1 to show all conflicts"
-msgstr "Ідентифікатор скорочення, -1 показує всі конфлікти"
+msgid "Identifier of the shortcut, -1 to go back to the list you came from"
+msgstr "Ідентифікатор скорочення, -1 — повернутися до попереднього списку"
 
 # BFA - machine translated, please review
 msgid "Identifier of the shortcut to keep"
@@ -103520,8 +103520,8 @@ msgid "Show only the shortcuts that use the same key as another shortcut, so one
 msgstr "Показувати лише скорочення з тією самою клавішею, що й в іншого скорочення, тому одне з них може ніколи не спрацювати"
 
 # BFA - machine translated, please review
-msgid "Show all the shortcuts that share a key with another one"
-msgstr "Показати всі скорочення, які мають спільну клавішу з іншим скороченням"
+msgid "Go back to the list you came from"
+msgstr "Повернутися до списку, звідки ви прийшли"
 
 # BFA - machine translated, please review
 msgid "Quick Shortcuts"
@@ -103930,3 +103930,24 @@ msgstr "Скорочення, що діють під час виконання �
 # BFA - machine translated, please review
 msgid "{:d} sections"
 msgstr "Розділів: {:d}"
+
+# BFA - machine translated, please review
+msgid "Sections"
+msgstr "Розділи"
+
+# BFA - machine translated, please review
+msgid "Tick all sections"
+msgstr "Позначити всі розділи"
+
+# BFA - machine translated, please review
+msgid "Untick all sections"
+msgstr "Зняти позначки з усіх розділів"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tick Sections"
+msgstr "Позначити розділи"
+
+# BFA - machine translated, please review
+msgid "One conflict: {:d} shortcuts share a key"
+msgstr "Один конфлікт: {:d} скорочень мають одну клавішу"

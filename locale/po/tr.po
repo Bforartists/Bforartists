@@ -136656,8 +136656,8 @@ msgid "Turn off the shortcuts that are listed before this one in its key map and
 msgstr "Bu tuş haritasında bunun öncesinde listelenen ve aynı tuşu kullanan kısayolları devre dışı bırakır, böylece bu çalışır"
 
 # BFA - machine translated, please review
-msgid "Identifier of the shortcut, -1 to show all conflicts"
-msgstr "Kısayolun kimliği, -1 tüm çakışmaları gösterir"
+msgid "Identifier of the shortcut, -1 to go back to the list you came from"
+msgstr "Kısayolun kimliği, -1 önceki listeye döner"
 
 # BFA - machine translated, please review
 msgid "Identifier of the shortcut to keep"
@@ -136676,8 +136676,8 @@ msgid "Show only the shortcuts that use the same key as another shortcut, so one
 msgstr "Başka bir kısayolla aynı tuşu kullanan kısayolları gösterir, bu yüzden bunlardan biri hiç çalışmayabilir"
 
 # BFA - machine translated, please review
-msgid "Show all the shortcuts that share a key with another one"
-msgstr "Başka bir kısayolla tuşu paylaşan tüm kısayolları göster"
+msgid "Go back to the list you came from"
+msgstr "Geldiğin listeye geri dön"
 
 # BFA - machine translated, please review
 msgid "Quick Shortcuts"
@@ -137078,3 +137078,24 @@ msgstr "Bir operatör veya hareket çalışırken geçerli olan kısayollar, giz
 # BFA - machine translated, please review
 msgid "{:d} sections"
 msgstr "{:d} bölüm"
+
+# BFA - machine translated, please review
+msgid "Sections"
+msgstr "Bölümler"
+
+# BFA - machine translated, please review
+msgid "Tick all sections"
+msgstr "Tüm bölümleri işaretle"
+
+# BFA - machine translated, please review
+msgid "Untick all sections"
+msgstr "Tüm bölümlerin işaretini kaldır"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tick Sections"
+msgstr "Bölümleri işaretle"
+
+# BFA - machine translated, please review
+msgid "One conflict: {:d} shortcuts share a key"
+msgstr "Bir çakışma: {:d} kısayol aynı tuşu paylaşıyor"
