@@ -74092,46 +74092,6 @@ msgid "Nothing was changed"
 msgstr "Nichts wurde geändert"
 
 # BFA - machine translated, please review
-msgid "Orbit View"
-msgstr "Ansicht orbitieren"
-
-# BFA - machine translated, please review
-msgid "The wheel and 3D mouse buttons cannot be used for Orbit, Pan and Zoom, nothing was changed"
-msgstr "Mausrad und 3D-Maus-Tasten können für Orbit, Verschieben und Zoomen nicht verwendet werden, nichts wurde geändert"
-
-# BFA - machine translated, please review
-msgid "Orbit, Pan and Zoom need a key or mouse button that can be held down. The wheel and 3D mouse buttons cannot be used"
-msgstr "Orbit, Verschieben und Zoomen brauchen eine Taste oder Maustaste, die gedrückt gehalten werden kann. Mausrad und 3D-Maus-Tasten können nicht verwendet werden"
-
-# BFA - machine translated, please review
-msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
-msgstr "Klicke auf das Feld und drücke dann die neue Taste oder Maustaste mit ihren Modifikatortasten (zum Beispiel Alt Mittlere Maustaste)"
-
-# BFA - machine translated, please review
-msgid "Pan View"
-msgstr "Ansicht verschieben"
-
-# BFA - machine translated, please review
-msgid "Zoom View"
-msgstr "Ansicht zoomen"
-
-# BFA - machine translated, please review
-msgid "{:d} other shortcuts of these editors will be turned on or off"
-msgstr "{:d} weitere Tastenkürzel dieser Editoren werden ein- oder ausgeschaltet"
-
-# BFA - machine translated, please review
-msgid "1 other shortcut of these editors will be turned on or off"
-msgstr "1 weiteres Tastenkürzel dieser Editoren wird ein- oder ausgeschaltet"
-
-# BFA - machine translated, please review
-msgid "{:d} other shortcuts of these editors were turned on or off"
-msgstr "{:d} weitere Tastenkürzel dieser Editoren wurden ein- oder ausgeschaltet"
-
-# BFA - machine translated, please review
-msgid "1 other shortcut of these editors was turned on or off"
-msgstr "1 weiteres Tastenkürzel dieser Editoren wurde ein- oder ausgeschaltet"
-
-# BFA - machine translated, please review
 msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
 msgstr "{:d} Tastenkürzel haben die gesuchten Wörter nicht als ganze Wörter in ihrem Namen und sind nicht angehakt"
 

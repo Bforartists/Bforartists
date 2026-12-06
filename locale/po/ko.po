@@ -167542,42 +167542,6 @@ msgid "Nothing was changed"
 msgstr "아무것도 변경되지 않았습니다"
 
 # BFA - machine translated, please review
-msgid "Orbit View"
-msgstr "뷰 회전"
-
-# BFA - machine translated, please review
-msgid "The wheel and 3D mouse buttons cannot be used for Orbit, Pan and Zoom, nothing was changed"
-msgstr "휠과 3D 마우스 버튼은 오비트, 팬, 줌에 사용할 수 없습니다. 아무것도 변경되지 않았습니다"
-
-# BFA - machine translated, please review
-msgid "Orbit, Pan and Zoom need a key or mouse button that can be held down. The wheel and 3D mouse buttons cannot be used"
-msgstr "오비트, 팬, 줌에는 누르고 있을 수 있는 키나 마우스 버튼이 필요합니다. 휠과 3D 마우스 버튼은 사용할 수 없습니다"
-
-# BFA - machine translated, please review
-msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
-msgstr "필드를 클릭한 다음 새 키 또는 마우스 버튼을 보조 키와 함께 누르세요 (예: Alt 가운데 마우스 버튼)"
-
-# BFA - machine translated, please review
-msgid "Zoom View"
-msgstr "줌 뷰"
-
-# BFA - machine translated, please review
-msgid "{:d} other shortcuts of these editors will be turned on or off"
-msgstr "이 편집기들의 다른 단축키 {:d}개가 켜지거나 꺼집니다"
-
-# BFA - machine translated, please review
-msgid "1 other shortcut of these editors will be turned on or off"
-msgstr "이 편집기들의 다른 단축키 1개가 켜지거나 꺼집니다"
-
-# BFA - machine translated, please review
-msgid "{:d} other shortcuts of these editors were turned on or off"
-msgstr "이 편집기들의 다른 단축키 {:d}개가 켜지거나 꺼졌습니다"
-
-# BFA - machine translated, please review
-msgid "1 other shortcut of these editors was turned on or off"
-msgstr "이 편집기들의 다른 단축키 1개가 켜지거나 꺼졌습니다"
-
-# BFA - machine translated, please review
 msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
 msgstr "단축키 {:d}개는 이름에 검색한 단어가 온전한 단어로 없어 선택되지 않았습니다"
 

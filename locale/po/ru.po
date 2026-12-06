@@ -183572,42 +183572,6 @@ msgid "Nothing was changed"
 msgstr "Ничего не изменено"
 
 # BFA - machine translated, please review
-msgid "Orbit View"
-msgstr "Вращать вид"
-
-# BFA - machine translated, please review
-msgid "The wheel and 3D mouse buttons cannot be used for Orbit, Pan and Zoom, nothing was changed"
-msgstr "Колесо и кнопки 3D-мыши нельзя использовать для вращения, панорамирования и масштабирования, ничего не изменено"
-
-# BFA - machine translated, please review
-msgid "Orbit, Pan and Zoom need a key or mouse button that can be held down. The wheel and 3D mouse buttons cannot be used"
-msgstr "Для вращения, панорамирования и масштабирования нужна клавиша или кнопка мыши, которую можно удерживать. Колесо и кнопки 3D-мыши использовать нельзя"
-
-# BFA - machine translated, please review
-msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
-msgstr "Щёлкните поле, затем нажмите новую клавишу или кнопку мыши с клавишами-модификаторами (например, Alt Средняя кнопка мыши)"
-
-# BFA - machine translated, please review
-msgid "Zoom View"
-msgstr "Масштабировать вид"
-
-# BFA - machine translated, please review
-msgid "{:d} other shortcuts of these editors will be turned on or off"
-msgstr "Ещё {:d} сочетаний клавиш этих редакторов будут включены или выключены"
-
-# BFA - machine translated, please review
-msgid "1 other shortcut of these editors will be turned on or off"
-msgstr "Ещё 1 сочетание клавиш этих редакторов будет включено или выключено"
-
-# BFA - machine translated, please review
-msgid "{:d} other shortcuts of these editors were turned on or off"
-msgstr "Ещё {:d} сочетаний клавиш этих редакторов были включены или выключены"
-
-# BFA - machine translated, please review
-msgid "1 other shortcut of these editors was turned on or off"
-msgstr "Ещё 1 сочетание клавиш этих редакторов было включено или выключено"
-
-# BFA - machine translated, please review
 msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
 msgstr "{:d} сочетаний не содержат искомые слова как целые слова в названии и не отмечены"
 

@@ -103830,46 +103830,6 @@ msgid "Nothing was changed"
 msgstr "Нічого не змінено"
 
 # BFA - machine translated, please review
-msgid "Orbit View"
-msgstr "Орбіта виду"
-
-# BFA - machine translated, please review
-msgid "The wheel and 3D mouse buttons cannot be used for Orbit, Pan and Zoom, nothing was changed"
-msgstr "Колесо та кнопки 3D-миші не можна використовувати для обертання, панорамування та масштабування, нічого не змінено"
-
-# BFA - machine translated, please review
-msgid "Orbit, Pan and Zoom need a key or mouse button that can be held down. The wheel and 3D mouse buttons cannot be used"
-msgstr "Для обертання, панорамування та масштабування потрібна клавіша або кнопка миші, яку можна утримувати. Колесо та кнопки 3D-миші використовувати не можна"
-
-# BFA - machine translated, please review
-msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
-msgstr "Клацніть поле, потім натисніть нову клавішу або кнопку миші з клавішами-модифікаторами (наприклад, Alt Середня кнопка миші)"
-
-# BFA - machine translated, please review
-msgid "Pan View"
-msgstr "Панорама"
-
-# BFA - machine translated, please review
-msgid "Zoom View"
-msgstr "Зумування Огляду"
-
-# BFA - machine translated, please review
-msgid "{:d} other shortcuts of these editors will be turned on or off"
-msgstr "Ще {:d} скорочень цих редакторів буде увімкнено або вимкнено"
-
-# BFA - machine translated, please review
-msgid "1 other shortcut of these editors will be turned on or off"
-msgstr "Ще 1 скорочення цих редакторів буде увімкнено або вимкнено"
-
-# BFA - machine translated, please review
-msgid "{:d} other shortcuts of these editors were turned on or off"
-msgstr "Ще {:d} скорочень цих редакторів було увімкнено або вимкнено"
-
-# BFA - machine translated, please review
-msgid "1 other shortcut of these editors was turned on or off"
-msgstr "Ще 1 скорочення цих редакторів було увімкнено або вимкнено"
-
-# BFA - machine translated, please review
 msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
 msgstr "{:d} скорочень не мають шуканих слів як цілих слів у назві й не позначені"
 

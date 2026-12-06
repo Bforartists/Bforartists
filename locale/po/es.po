@@ -183470,42 +183470,6 @@ msgid "Nothing was changed"
 msgstr "No se cambió nada"
 
 # BFA - machine translated, please review
-msgid "Orbit View"
-msgstr "Orbitar vista"
-
-# BFA - machine translated, please review
-msgid "The wheel and 3D mouse buttons cannot be used for Orbit, Pan and Zoom, nothing was changed"
-msgstr "La rueda y los botones del ratón 3D no se pueden usar para Orbitar, Desplazar y Ampliar, no se cambió nada"
-
-# BFA - machine translated, please review
-msgid "Orbit, Pan and Zoom need a key or mouse button that can be held down. The wheel and 3D mouse buttons cannot be used"
-msgstr "Orbitar, Desplazar y Ampliar necesitan una tecla o un botón del ratón que pueda mantenerse pulsado. La rueda y los botones del ratón 3D no se pueden usar"
-
-# BFA - machine translated, please review
-msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
-msgstr "Haz clic en el campo y pulsa la nueva tecla o botón del ratón con sus teclas modificadoras (por ejemplo Alt Botón central del ratón)"
-
-# BFA - machine translated, please review
-msgid "Zoom View"
-msgstr "Ampliar vista"
-
-# BFA - machine translated, please review
-msgid "{:d} other shortcuts of these editors will be turned on or off"
-msgstr "{:d} atajos más de estos editores se activarán o desactivarán"
-
-# BFA - machine translated, please review
-msgid "1 other shortcut of these editors will be turned on or off"
-msgstr "1 atajo más de estos editores se activará o desactivará"
-
-# BFA - machine translated, please review
-msgid "{:d} other shortcuts of these editors were turned on or off"
-msgstr "{:d} atajos más de estos editores se activaron o desactivaron"
-
-# BFA - machine translated, please review
-msgid "1 other shortcut of these editors was turned on or off"
-msgstr "1 atajo más de estos editores se activó o desactivó"
-
-# BFA - machine translated, please review
 msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
 msgstr "{:d} atajos no tienen las palabras buscadas como palabras completas en su nombre y no están marcados"
 

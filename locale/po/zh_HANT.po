@@ -114181,42 +114181,6 @@ msgid "Nothing was changed"
 msgstr "未變更任何內容"
 
 # BFA - machine translated, please review
-msgid "Orbit View"
-msgstr "環繞檢視"
-
-# BFA - machine translated, please review
-msgid "The wheel and 3D mouse buttons cannot be used for Orbit, Pan and Zoom, nothing was changed"
-msgstr "滾輪和 3D 滑鼠按鍵不能用於環繞、平移和縮放,未變更任何內容"
-
-# BFA - machine translated, please review
-msgid "Orbit, Pan and Zoom need a key or mouse button that can be held down. The wheel and 3D mouse buttons cannot be used"
-msgstr "環繞、平移和縮放需要可以按住的按鍵或滑鼠按鍵。不能使用滾輪和 3D 滑鼠按鍵"
-
-# BFA - machine translated, please review
-msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
-msgstr "點擊該欄位,然後按下新的按鍵或滑鼠按鍵及其修飾鍵(例如 Alt 滑鼠中鍵)"
-
-# BFA - machine translated, please review
-msgid "Zoom View"
-msgstr "調焦檢視"
-
-# BFA - machine translated, please review
-msgid "{:d} other shortcuts of these editors will be turned on or off"
-msgstr "這些編輯器中另外 {:d} 個快速鍵將被開啟或關閉"
-
-# BFA - machine translated, please review
-msgid "1 other shortcut of these editors will be turned on or off"
-msgstr "這些編輯器中另外 1 個快速鍵將被開啟或關閉"
-
-# BFA - machine translated, please review
-msgid "{:d} other shortcuts of these editors were turned on or off"
-msgstr "這些編輯器中另外 {:d} 個快速鍵已被開啟或關閉"
-
-# BFA - machine translated, please review
-msgid "1 other shortcut of these editors was turned on or off"
-msgstr "這些編輯器中另外 1 個快速鍵已被開啟或關閉"
-
-# BFA - machine translated, please review
 msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
 msgstr "{:d} 個快速鍵的名稱中沒有作為完整單字的所搜尋的字詞，未勾選"
 
