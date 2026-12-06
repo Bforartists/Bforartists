@@ -85168,3 +85168,11 @@ msgstr "Nessuna sezione"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}: {:d}"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Stacca pannello"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Stacca pila"

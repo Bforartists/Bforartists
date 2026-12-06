@@ -15,6 +15,7 @@
 #include "DNA_constraint_types.h"
 #include "DNA_modifier_types.h"
 #include "DNA_scene_types.h"
+#include "DNA_screen_types.h" /* BFA - show_expanded: #UI_PANEL_DATA_EXPAND_ROOT. */
 
 #include "RNA_define.hh"
 #include "RNA_enum_types.hh"
@@ -417,6 +418,21 @@ static void rna_ConstraintTargetBone_target_set(PointerRNA *ptr,
     id_lib_extern(id_cast<ID *>(ob));
     tgt->tar = ob;
   }
+}
+
+/* BFA - Tear-Off Menu/Panel: only the main panel's bit. The tear-off of a stack opens and closes
+ * an entry through this property. Written whole, it would close the sub-panels the editor has
+ * open, and report an entry with only a sub-panel open as expanded. Same as for modifiers. */
+static void rna_Constraint_show_expanded_set(PointerRNA *ptr, bool value)
+{
+  bConstraint *con = static_cast<bConstraint *>(ptr->data);
+  SET_FLAG_FROM_TEST(con->ui_expand_flag, value, UI_PANEL_DATA_EXPAND_ROOT);
+}
+
+static bool rna_Constraint_show_expanded_get(PointerRNA *ptr)
+{
+  bConstraint *con = static_cast<bConstraint *>(ptr->data);
+  return con->ui_expand_flag & UI_PANEL_DATA_EXPAND_ROOT;
 }
 
 static void rna_Constraint_name_set(PointerRNA *ptr, const char *value)
@@ -3927,6 +3943,10 @@ void RNA_def_constraint(BlenderRNA *brna)
   prop = RNA_def_property(srna, "show_expanded", PROP_BOOLEAN, PROP_NONE);
   RNA_def_property_flag(prop, PROP_NO_DEG_UPDATE);
   RNA_def_property_boolean_sdna(prop, nullptr, "ui_expand_flag", 0);
+  /* BFA - Tear-Off Menu/Panel: main panel bit only, and a notifier so the editor follows. */
+  RNA_def_property_boolean_funcs(
+      prop, "rna_Constraint_show_expanded_get", "rna_Constraint_show_expanded_set");
+  RNA_def_property_update(prop, NC_OBJECT | ND_CONSTRAINT, nullptr);
   RNA_def_property_ui_text(prop, "Expanded", "Constraint's panel is expanded in UI");
   RNA_def_property_ui_icon(prop, ICON_DISCLOSURE_TRI_RIGHT, 1); /* BFA */
 

@@ -6728,7 +6728,9 @@ void menutype_draw(bContext *C, MenuType *mt, Layout *layout)
   CTX_store_set(C, previous_context_store);
 }
 
-static bool layout_has_panel_label(const Layout *layout, const PanelType *pt)
+/* BFA - Tear-Off Menu/Panel: not static, #instanced_stack_draw draws the headers of stack entries
+ * the way #paneltype_draw_impl does and needs the same check. */
+bool layout_has_panel_label(const Layout *layout, const PanelType *pt)
 {
   for (Item *subitem : layout->items()) {
     if (subitem->type() == ItemType::Button) {
@@ -6847,6 +6849,18 @@ static bool tear_off_panel_available(const bContext *C,
   return true;
 }
 
+/* BFA - Tear-Off Menu/Panel: the layout the draw function of a panel gets in a tear-off, see the
+ * use in #paneltype_draw_impl. */
+Layout *tear_off_body_layout_add(Layout *body)
+{
+  Layout *draw_layout = MEM_new<LayoutColumn>(__func__, ItemType::LayoutTearOffBody, nullptr);
+  LayoutInternal::init_from_parent(draw_layout, body, false);
+  /* Keep the spacing of `body`, because a plain column uses buttonspacey. */
+  LayoutInternal::layout_space_set(draw_layout, LayoutInternal::layout_space_get(body));
+  block_layout_set_current(body->block(), draw_layout);
+  return draw_layout;
+}
+
 static void paneltype_draw_impl(bContext *C, PanelType *pt, Layout *layout, bool show_header)
 {
   Block *block = layout->block();
@@ -6956,11 +6970,7 @@ static void paneltype_draw_impl(bContext *C, PanelType *pt, Layout *layout, bool
        * an expanded enum or a vector on it makes a row, and in a column it would stack. */
       Layout *draw_layout = body;
       if (block->handle && block->handle->is_tear_off) {
-        draw_layout = MEM_new<LayoutColumn>(__func__, ItemType::LayoutTearOffBody, nullptr);
-        LayoutInternal::init_from_parent(draw_layout, body, false);
-        /* Keep the spacing of `body`, because a plain column uses buttonspacey. */
-        LayoutInternal::layout_space_set(draw_layout, LayoutInternal::layout_space_get(body));
-        block_layout_set_current(block, draw_layout);
+        draw_layout = tear_off_body_layout_add(body);
       }
       panel->layout = draw_layout;
       pt->draw(C, panel);

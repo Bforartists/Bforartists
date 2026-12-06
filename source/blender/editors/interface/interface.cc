@@ -2650,6 +2650,7 @@ void block_draw(const bContext *C, Block *block)
   /* BFA - Tear-Off Menu/Panel: after the content, because a grip reaches into its edge. */
   if (block->handle && block->handle->is_tear_off && !block->handle->tear_off_collapsed) {
     draw_tear_off_edges(region, block);
+    draw_tear_off_stack_overlay(region, block);
   }
 
   /* restore matrix */

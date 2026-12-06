@@ -11,6 +11,7 @@
 #include <cstdlib>
 
 #include "DNA_gpencil_legacy_types.h"
+#include "DNA_screen_types.h" /* BFA - show_expanded: #UI_PANEL_DATA_EXPAND_ROOT. */
 #include "DNA_shader_fx_types.h"
 
 #include "BLI_math_rotation_c.hh"
@@ -130,6 +131,19 @@ static StructRNA *rna_ShaderFx_refine(PointerRNA *ptr)
   }
 
   return RNA_ShaderFx;
+}
+
+/* BFA - Tear-Off Menu/Panel: only the main panel's bit, see #rna_Constraint_show_expanded_set. */
+static void rna_ShaderFx_show_expanded_set(PointerRNA *ptr, bool value)
+{
+  ShaderFxData *fx = static_cast<ShaderFxData *>(ptr->data);
+  SET_FLAG_FROM_TEST(fx->ui_expand_flag, value, UI_PANEL_DATA_EXPAND_ROOT);
+}
+
+static bool rna_ShaderFx_show_expanded_get(PointerRNA *ptr)
+{
+  ShaderFxData *fx = static_cast<ShaderFxData *>(ptr->data);
+  return fx->ui_expand_flag & UI_PANEL_DATA_EXPAND_ROOT;
 }
 
 static void rna_ShaderFx_name_set(PointerRNA *ptr, const char *value)
@@ -721,6 +735,10 @@ void RNA_def_shader_fx(BlenderRNA *brna)
   prop = RNA_def_property(srna, "show_expanded", PROP_BOOLEAN, PROP_NONE);
   RNA_def_property_flag(prop, PROP_NO_DEG_UPDATE);
   RNA_def_property_boolean_sdna(prop, nullptr, "ui_expand_flag", 0);
+  /* BFA - Tear-Off Menu/Panel: main panel bit only, and a notifier so the editor follows. */
+  RNA_def_property_boolean_funcs(
+      prop, "rna_ShaderFx_show_expanded_get", "rna_ShaderFx_show_expanded_set");
+  RNA_def_property_update(prop, NC_OBJECT | ND_SHADERFX, nullptr);
   RNA_def_property_override_flag(prop, PROPOVERRIDE_OVERRIDABLE_LIBRARY);
   RNA_def_property_ui_text(prop, "Expanded", "Set effect expansion in the user interface");
   RNA_def_property_ui_icon(prop, ICON_DISCLOSURE_TRI_RIGHT, 1); /* BFA */

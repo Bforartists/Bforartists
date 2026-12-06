@@ -103963,3 +103963,11 @@ msgstr "Немає розділів"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}: {:d}"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Відокремити панель"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Відокремити стек"

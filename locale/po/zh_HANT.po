@@ -114306,3 +114306,11 @@ msgstr "無分區"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}:{:d}"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "分離面板"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "分離堆疊"

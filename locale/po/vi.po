@@ -180819,3 +180819,11 @@ msgstr "Không có mục"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}: {:d}"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Tách bảng điều khiển"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Tách ngăn xếp"

@@ -185172,3 +185172,11 @@ msgstr "セクションなし"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}: {:d}"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "パネルを切り離す"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "スタックを切り離す"

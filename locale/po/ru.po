@@ -183697,3 +183697,11 @@ msgstr "Нет разделов"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}: {:d}"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Отделить панель"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Отделить стек"

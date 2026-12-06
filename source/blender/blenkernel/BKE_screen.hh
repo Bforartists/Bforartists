@@ -603,6 +603,14 @@ struct Panel_Runtime {
   PointerRNA *custom_data_ptr = nullptr;
 
   /**
+   * BFA - Tear-Off Menu/Panel: #PanelType::idname of the panel that drew the template which made
+   * this instanced panel (the "holder", e.g. `DATA_PT_modifiers`). An entry of a stack has no
+   * place of its own to tear off to, the holder is what a tear-off draws. A name, not a pointer,
+   * because Python panel types can be unregistered. Empty for other panels.
+   */
+  std::string tear_off_holder_idname;
+
+  /**
    * Pointer to the panel's block. Useful when changes to panel #ui::Blocks
    * need some context from traversal of the panel "tree".
    */

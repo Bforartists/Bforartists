@@ -715,6 +715,22 @@ enum class BlockAlertLevel : int8_t { None, Info, Success, Warning, Error };
 struct ButStore;
 struct ViewLink;
 
+/**
+ * BFA - Tear-Off Menu/Panel: an entry of a stack (a modifier, a constraint, ...). The templates
+ * give them to `instanced_stack_draw`, which keeps the ones it drew in #Block::tear_off_stack. A
+ * header of the layout panels that has the entry as the owner of its open state is the entry's.
+ */
+struct TearOffStackEntry {
+  /** #PanelType::idname of the entry's panel. */
+  std::string panel_idname;
+  /** The entry's data, which its panels get as their custom data. */
+  PointerRNA ptr;
+  /** Set by the draw: whether dragging the header can move the entry. */
+  bool can_reorder = false;
+  /** Set by the draw: the editor shows the entry as the active one. */
+  bool is_active = false;
+};
+
 struct Block {
   Block *next = nullptr, *prev = nullptr;
 
@@ -819,6 +835,10 @@ struct Block {
   /** BFA - Tear-Off Menu/Panel: bottom of the sticky header in region space, 0 if there is none.
    * Set in #popup_block_refresh. Read it through #block_scroll_top. */
   float tear_off_header_ymin = 0.0f;
+
+  /** BFA - Tear-Off Menu/Panel: the stack drawn into this block, in the order it was drawn. A
+   * block is built new with every layout, so it can't outlive the headers it goes with. */
+  Vector<TearOffStackEntry> tear_off_stack;
 
   /** use so presets can find the operator,
    * across menus and from nested popups which fail for operator context. */
@@ -1245,6 +1265,13 @@ struct PopupBlockHandle {
    * #eSpaceButtons_Context, or -1. The panel stays when the editor changes tab, see
    * #TearOffPropertiesTabScope. */
   int tear_off_properties_tab = -1;
+  /** BFA - Tear-Off Menu/Panel: an entry of a stack is being dragged to a new place, see
+   * `interface_region_tear_off_stack.cc`. Where the insertion line goes, and the extent of the
+   * header of the held entry, both in block space relative to the top of the block, as the
+   * #LayoutPanelHeader ones are. */
+  bool tear_off_stack_drop = false;
+  float tear_off_stack_drop_y = 0.0f;
+  float tear_off_stack_held_y[2] = {0.0f, 0.0f};
 
   /** BFA - Tear-Off Menu/Panel: the panel's current width, without View2D zoom or UI scale, 0 for
    * the width it was designed with. For a shelf panel this starts as the shelf's width, as
@@ -1520,6 +1547,25 @@ class TearOffPropertiesTabScope {
 };
 
 /**
+ * BFA - Tear-Off Menu/Panel: a press on the header of an entry of a stack (a modifier, a
+ * constraint, ...) in a tear-off. The entry is moved by dragging its header, and a press that
+ * isn't followed by a drag opens or closes it as a click on any layout panel header does. Starts a
+ * handler that waits for which one, and returns false when \a header isn't an entry's.
+ */
+bool tear_off_stack_header_press(bContext *C,
+                                 PopupBlockHandle *menu,
+                                 const Block *block,
+                                 const LayoutPanelHeader *header,
+                                 const wmEvent *event);
+/**
+ * BFA - Tear-Off Menu/Panel: over the content of a tear-off with a stack. The outline of the
+ * active entry, and while an entry is dragged, the insertion line and the held header.
+ */
+void draw_tear_off_stack_overlay(const ARegion *region, const Block *block);
+/** BFA - Tear-Off Menu/Panel: the handler of a drag must not keep a region that's being freed. */
+void tear_off_stack_drag_region_exit(wmWindow *win, const ARegion *region);
+
+/**
  * BFA - Tear-Off Menu/Panel: tag the popup a panel was torn off from for closing. Starts at the
  * context popup and walks down open sub-popups, because a nested popover's context popup is its
  * parent. Never tags a tear-off.
@@ -1665,8 +1711,20 @@ int handler_panel_region(bContext *C,
                          const wmEvent *event,
                          ARegion *region,
                          const Button *active_but);
-/* BFA - Tear-Off Menu/Panel: whether the panel header offers tearing off. */
-bool panel_can_be_torn_off(const ARegion *region, const Panel *panel);
+/**
+ * BFA - Tear-Off Menu/Panel: the idname of the panel type a tear-off of this panel shows. That is
+ * the panel's own type, or for an entry of a stack (modifiers, constraints, ...), which has no
+ * place of its own, the holder panel that draws the whole stack. Null when it can't be torn off.
+ */
+const char *panel_tear_off_idname_get(const ARegion *region, const Panel *panel);
+/** BFA - Tear-Off Menu/Panel: used by #instanced_stack_draw, see #paneltype_draw_impl. */
+bool layout_has_panel_label(const Layout *layout, const PanelType *pt);
+/**
+ * BFA - Tear-Off Menu/Panel: add the layout the draw function of a panel gets inside \a body. It
+ * stacks its items as the root of a region's panel does, so an expanded enum or a vector doesn't
+ * run down it.
+ */
+Layout *tear_off_body_layout_add(Layout *body);
 /* BFA - Tear-Off Menu/Panel: the gesture's handler must not keep a region that's being freed. */
 void panel_tear_off_gesture_region_exit(wmWindow *win, const ARegion *region);
 /**

@@ -183695,3 +183695,11 @@ msgstr "无分区"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}:{:d}"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "分离面板"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "分离堆栈"

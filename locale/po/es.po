@@ -183595,3 +183595,11 @@ msgstr "Ninguna sección"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}: {:d}"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Separar panel"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Separar pila"

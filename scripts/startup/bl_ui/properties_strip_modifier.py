@@ -57,6 +57,7 @@ class SEQUENCER_OT_add_asset_modifier_menu(InvokeMenuOperator, Operator):
 class STRIP_PT_modifiers(StripModButtonsPanel, Panel):
     bl_label = "Modifiers"
     bl_options = {'HIDE_HEADER'}
+    bl_ui_units_x = 16  # BFA - Tear-Off Menu/Panel: room for an entry's header buttons.
 
     def draw(self, context):
         layout = self.layout

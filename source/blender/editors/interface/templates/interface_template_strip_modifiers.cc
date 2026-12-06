@@ -24,6 +24,7 @@
 
 #include "UI_interface.hh"
 #include "UI_interface_layout.hh"
+#include "interface_templates_intern.hh" /* BFA - Tear-Off Menu/Panel: instanced stacks. */
 
 namespace blender::ui {
 
@@ -33,8 +34,27 @@ static void strip_modifier_panel_id(void *smd_link, char *r_name)
   seq::modifier_type_panel_id(smd->type, r_name);
 }
 
-void template_strip_modifiers(Layout * /*layout*/, bContext *C)
+void template_strip_modifiers(Layout *layout, bContext *C)
 {
+  /* BFA - Tear-Off Menu/Panel: a tear-off draws the entries itself, the region's panels are the
+   * editor's. */
+  if (instanced_stack_is_inline(layout)) {
+    Scene *scene = CTX_data_sequencer_scene(C);
+    Strip *strip = scene ? seq::select_active_get(scene) : nullptr;
+    instanced_stack_draw_list<StripModifierData>(
+        C,
+        layout,
+        strip ? &strip->modifiers : nullptr,
+        strip_modifier_panel_id,
+        [&](StripModifierData &smd) {
+          return RNA_pointer_create_discrete(&scene->id, RNA_StripModifier, &smd);
+        },
+        [](const StripModifierData &smd) {
+          return seq::modifier_type_info_get(smd.type)->panel_register != nullptr;
+        });
+    return;
+  }
+
   ARegion *region = CTX_wm_region(C);
 
   Scene *sequencer_scene = CTX_data_sequencer_scene(C);
@@ -88,6 +108,8 @@ void template_strip_modifiers(Layout * /*layout*/, bContext *C)
       panel = panel->next;
     }
   }
+  /* BFA - Tear-Off Menu/Panel: an entry's header tears off the stack, which is this panel. */
+  instanced_stack_holder_stamp(layout, region);
 }
 
 }  // namespace blender::ui

@@ -82944,3 +82944,11 @@ msgstr "Nenhuma seção"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}: {:d}"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Destacar painel"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Destacar pilha"

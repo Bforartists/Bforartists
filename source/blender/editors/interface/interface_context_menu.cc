@@ -1438,7 +1438,9 @@ int popup_context_menu_for_panel(bContext *C, ARegion *region, Panel *panel)
   const bool is_subpanel = panel && panel->type->parent != nullptr;
   const bool show_sidebar_items = has_panel_category && !is_subpanel &&
                                   BKE_regiontype_uses_category_tabs(region->runtime->type);
-  const bool show_tear_off = panel_can_be_torn_off(region, panel);
+  /* BFA - Tear-Off Menu/Panel: an entry of a stack tears off the stack that holds it. */
+  const char *tear_off_idname = panel_tear_off_idname_get(region, panel);
+  const bool show_tear_off = tear_off_idname != nullptr;
 
   if (!show_sidebar_items && !show_tear_off) {
     return WM_UI_HANDLER_CONTINUE;
@@ -1483,11 +1485,12 @@ int popup_context_menu_for_panel(bContext *C, ARegion *region, Panel *panel)
     char tmpstr[128];
     SNPRINTF_UTF8(tmpstr,
                   "%s" UI_SEP_CHAR_S "%s",
-                  IFACE_("Tear Off Panel"),
+                  STREQ(tear_off_idname, panel->type->idname) ? IFACE_("Tear Off Panel") :
+                                                                IFACE_("Tear Off Stack"),
                   IFACE_("Shift Left Mouse Drag"));
     PointerRNA op_ptr = layout.op(
         "WM_OT_panel_tear_off", tmpstr, ICON_GRIP, wm::OpCallContext::ExecDefault, UI_ITEM_NONE);
-    RNA_string_set(&op_ptr, "panel_idname", panel->type->idname);
+    RNA_string_set(&op_ptr, "panel_idname", tear_off_idname);
     RNA_boolean_set(&op_ptr, "from_region_panel", true);
     /* evil, force shortcut flag, same as Pin above */
     Button *but = layout.block()->buttons_ptrs.last().get();
