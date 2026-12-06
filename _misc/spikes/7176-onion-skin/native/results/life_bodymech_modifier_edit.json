@@ -1,0 +1,29 @@
+{
+ "key": "bodymech",
+ "case": "modifier_edit",
+ "hooks_off": false,
+ "validate_off": false,
+ "steps": [
+  {
+   "exact_max_diff": 0.0,
+   "step": "baseline"
+  },
+  {
+   "private_fully_evaluated": false,
+   "relations_need_update": true,
+   "step": "status"
+  },
+  {
+   "rebuilt": 1,
+   "exact_max_diff": {
+    "10": 0.0,
+    "15": 0.0,
+    "25": 0.0,
+    "30": 0.0,
+    "35": 0.0
+   },
+   "changed_vs_before": 4.261257171630859,
+   "step": "fill_after_modifier_setting"
+  }
+ ]
+}

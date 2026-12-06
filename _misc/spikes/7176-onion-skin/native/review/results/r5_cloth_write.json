@@ -1,0 +1,44 @@
+{
+ "variant": "cloth_write",
+ "steps": [
+  {
+   "n_files": 20,
+   "files": [
+    "7368656574_000017_00.bphys",
+    "7368656574_000018_00.bphys",
+    "7368656574_000019_00.bphys",
+    "7368656574_000020_00.bphys"
+   ],
+   "cloth_info": "20 frames on disk.",
+   "step": "user_cache_after_main_sim"
+  },
+  {
+   "rebuilt": 0,
+   "new_files": [
+    "7368656574_000021_00.bphys",
+    "7368656574_000022_00.bphys",
+    "7368656574_000023_00.bphys"
+   ],
+   "deleted": [],
+   "changed": [],
+   "step": "after_private_fill_18_to_23"
+  },
+  {
+   "diff": {
+    "18": 0.0,
+    "19": 0.0,
+    "20": 0.0
+   },
+   "step": "private_vs_main_cached_frames"
+  },
+  {
+   "diff": 0.0,
+   "step": "main_frame_21_vs_private_21"
+  },
+  {
+   "new_files": [],
+   "deleted": [],
+   "step": "after_private_fill_35_40_45"
+  }
+ ]
+}

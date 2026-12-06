@@ -1,0 +1,30 @@
+{
+ "size": "L",
+ "version": "5.4.0 Alpha",
+ "build_type": "Release",
+ "mods": [
+  [
+   "ARMATURE",
+   null,
+   true
+  ],
+  [
+   "SUBSURF",
+   1,
+   true
+  ]
+ ],
+ "verts_orig": 124976,
+ "threads": 16,
+ "none_per_ghost_ms_min": 1.6016000066883862,
+ "none_per_ghost_ms_median": 1.8577299953904003,
+ "none_frame_set_part_ms_median": 1.569179998477921,
+ "len_per_ghost_ms_min": 28.130459995009005,
+ "len_per_ghost_ms_median": 29.317469999659806,
+ "len_frame_set_part_ms_median": 14.891480014193803,
+ "to_mesh_per_ghost_ms_min": 38.5995400021784,
+ "to_mesh_per_ghost_ms_median": 40.95279999892227,
+ "to_mesh_frame_set_part_ms_median": 16.25137001974508,
+ "verts_eval": 497344,
+ "no_subsurf_to_mesh_per_ghost_ms_median": 5.404010001802817
+}

@@ -1,0 +1,67 @@
+{
+ "key": "sky",
+ "windows": 1,
+ "steps": {
+  "idle": {
+   "immediately": {
+    "draw": 0,
+    "dg_post": 0,
+    "frame_post": 0
+   },
+   "after_1_5s": {
+    "draw": 0,
+    "dg_post": 0,
+    "frame_post": 0
+   }
+  },
+  "native_fill": {
+   "immediately": {
+    "draw": 0,
+    "dg_post": 0,
+    "frame_post": 0
+   },
+   "after_1_5s": {
+    "draw": 0,
+    "dg_post": 0,
+    "frame_post": 0
+   }
+  },
+  "native_fill_again": {
+   "immediately": {
+    "draw": 0,
+    "dg_post": 0,
+    "frame_post": 0
+   },
+   "after_1_5s": {
+    "draw": 0,
+    "dg_post": 0,
+    "frame_post": 0
+   }
+  },
+  "hidden_scene_fill": {
+   "immediately": {
+    "draw": 0,
+    "dg_post": 0,
+    "frame_post": 5
+   },
+   "after_1_5s": {
+    "draw": 8,
+    "dg_post": 1,
+    "frame_post": 5
+   }
+  },
+  "playhead_fill": {
+   "immediately": {
+    "draw": 0,
+    "dg_post": 0,
+    "frame_post": 6
+   },
+   "after_1_5s": {
+    "draw": 8,
+    "dg_post": 0,
+    "frame_post": 6
+   }
+  }
+ },
+ "note": "redraw counts are POST_PIXEL draws of 3D View regions during the 1.5 s after the step"
+}

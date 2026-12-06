@@ -1,0 +1,29 @@
+{
+ "key": "sky",
+ "case": "modifier_add",
+ "hooks_off": false,
+ "validate_off": false,
+ "steps": [
+  {
+   "exact_max_diff": 0.0,
+   "step": "baseline"
+  },
+  {
+   "private_relations_need_update": true,
+   "private_fully_evaluated": false,
+   "step": "status"
+  },
+  {
+   "rebuilt": 1,
+   "exact_max_diff": {
+    "10": 0.0,
+    "15": 0.0,
+    "25": 0.0,
+    "30": 0.0,
+    "35": 0.0
+   },
+   "verts_per_frame": 25588,
+   "step": "fill_after_modifier_added"
+  }
+ ]
+}

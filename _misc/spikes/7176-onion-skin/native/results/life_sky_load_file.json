@@ -1,0 +1,28 @@
+{
+ "key": "sky",
+ "case": "load_file",
+ "hooks_off": false,
+ "validate_off": false,
+ "steps": [
+  {
+   "exact_max_diff": 0.0,
+   "step": "baseline"
+  },
+  {
+   "caches": 0,
+   "step": "status_after_load"
+  },
+  {
+   "build_ms": 10.5485,
+   "graphs_built": 1,
+   "step": "build_new_file"
+  },
+  {
+   "ms": [
+    9.4003
+   ],
+   "verts": 24976,
+   "step": "fill_new_file"
+  }
+ ]
+}

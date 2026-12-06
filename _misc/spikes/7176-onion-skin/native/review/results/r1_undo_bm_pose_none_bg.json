@@ -1,0 +1,163 @@
+{
+ "key": "bodymech",
+ "variant": "pose",
+ "mode": "none",
+ "windowed": false,
+ "steps": [
+  {
+   "bone": [
+    "root",
+    "rotation_euler",
+    0,
+    0.6
+   ],
+   "build_ms": 8.6954,
+   "fill_ms": [
+    7.4522
+   ],
+   "exact": 0.0,
+   "ptrs": {
+    "main": 1432837959280,
+    "scene": 1432804622464,
+    "view_layer": 1432806243520,
+    "rig": 1432806208000,
+    "rig_data": 1432837709808,
+    "pose": 1432839986160,
+    "pchan0": 1432840180432,
+    "targets": [
+     1432806209360
+    ],
+    "action": 1432879703464
+   },
+   "main_ptr_op": "1432837959280",
+   "step": "built"
+  },
+  {
+   "settle_ms": 0.008100003469735384,
+   "step": "edited"
+  },
+  {
+   "fill_ms": [
+    5.0546
+   ],
+   "rebuilt": 0,
+   "targets": 1,
+   "exact": 0.0,
+   "ptrs": {
+    "main": 1432837959280,
+    "scene": 1432804622464,
+    "view_layer": 1432806243520,
+    "rig": 1432806208000,
+    "rig_data": 1432837709808,
+    "pose": 1432839986160,
+    "pchan0": 1432840180432,
+    "targets": [
+     1432806209360
+    ],
+    "action": 1432879703464
+   },
+   "step": "filled_after_edit"
+  },
+  {
+   "ret": [
+    "FINISHED"
+   ],
+   "undo_op_ms": 25.93679999699816,
+   "settle_ms": 0.014199991710484028,
+   "step": "undone"
+  },
+  {
+   "ptrs": {
+    "main": 1432896359184,
+    "scene": 1432804622464,
+    "view_layer": 1432897345680,
+    "rig": 1432806208000,
+    "rig_data": 1432837709808,
+    "pose": 1432909594896,
+    "pchan0": 1432891738336,
+    "targets": [
+     1432806209360
+    ],
+    "action": 1432879703464
+   },
+   "caches_listed": 1,
+   "validate_all": "valid",
+   "status_validate": null,
+   "status_dead": null,
+   "ride_count": 0,
+   "ride_ms": 0.0,
+   "ride_tagged": 0,
+   "ride_dropped": 0,
+   "build_ms": null,
+   "fill_ms": null,
+   "fill_rebuilt": null,
+   "fill_rebuild_ms": null,
+   "fill_error": "Error: No cache: run BUILD first",
+   "targets": null,
+   "user_felt_ms": 0.0741000403650105,
+   "exact_vs_truth": [
+    "BAD",
+    [
+     null,
+     null
+    ],
+    null
+   ],
+   "per_frame": {
+    "10": null,
+    "15": null,
+    "25": null,
+    "30": null,
+    "35": null
+   },
+   "step": "after_undo"
+  },
+  {
+   "fill_ms": null,
+   "step": "second_fill_after_undo"
+  },
+  {
+   "ret": [
+    "FINISHED"
+   ],
+   "redo_op_ms": 28.544300002977252,
+   "settle_ms": 0.025100016500800848,
+   "step": "redone"
+  },
+  {
+   "fill_ms": null,
+   "rebuilt": null,
+   "targets": null,
+   "user_felt_ms": 0.1756999990902841,
+   "exact_vs_truth": [
+    "BAD",
+    [
+     null,
+     null
+    ],
+    null
+   ],
+   "fill_error": "Error: No cache: run BUILD first",
+   "step": "after_redo"
+  },
+  {
+   "private_relations_need_update": null,
+   "validate": null,
+   "dead": null,
+   "step": "relations_tag_after_undo"
+  },
+  {
+   "rebuilt": null,
+   "error": "Error: No cache: run BUILD first",
+   "exact_vs_truth": [
+    "BAD",
+    [
+     null,
+     null
+    ],
+    null
+   ],
+   "step": "fill_after_relations_tag"
+  }
+ ]
+}

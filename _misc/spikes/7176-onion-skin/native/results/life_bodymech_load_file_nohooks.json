@@ -1,0 +1,28 @@
+{
+ "key": "bodymech",
+ "case": "load_file",
+ "hooks_off": true,
+ "validate_off": false,
+ "steps": [
+  {
+   "exact_max_diff": 0.0,
+   "step": "baseline"
+  },
+  {
+   "caches": 0,
+   "step": "status_after_load"
+  },
+  {
+   "build_ms": 11.913,
+   "graphs_built": 1,
+   "step": "build_new_file"
+  },
+  {
+   "ms": [
+    8.8446
+   ],
+   "verts": 24976,
+   "step": "fill_new_file"
+  }
+ ]
+}

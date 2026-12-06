@@ -1,5 +1,9 @@
 # Spike 7176: onion skin ghosts on OpenGL and Vulkan
 
+> Part 2, the C++ prototype of the chosen method and its review, is in
+> [native/NATIVE_FINDINGS.md](native/NATIVE_FINDINGS.md). It corrects one statement below: Blender
+> does keep two private evaluations alive already (sequencer scene strips, compositor preview).
+
 Run on 6 December 2026 in a Bforartists build of 4 December (5.4.0 Alpha), on one machine with one
 graphics card (RTX 4090, Windows 11). The prototype is Python. It was run once and then rerun and
 probed by an independent review, which also repeated it on four real characters. This file holds

@@ -1,0 +1,51 @@
+{
+ "key": "sky",
+ "case": "churn",
+ "hooks_off": false,
+ "validate_off": false,
+ "steps": [
+  {
+   "exact_max_diff": 0.0,
+   "step": "baseline"
+  },
+  {
+   "mem_before_mib": 32.9869,
+   "mem_after_mib": 33.0042,
+   "fill_ms_first10": [
+    27.4615,
+    29.4926,
+    31.4756,
+    27.901,
+    28.5381,
+    25.1575,
+    26.3519,
+    28.6366,
+    26.123,
+    27.0657
+   ],
+   "fill_ms_last10": [
+    27.4591,
+    26.7918,
+    26.202,
+    31.3591,
+    27.724,
+    26.9018,
+    28.2918,
+    27.4828,
+    25.9853,
+    28.6796
+   ],
+   "graphs_built": 1,
+   "rebuilds": 0,
+   "step": "churn_300_fills_with_edits"
+  },
+  {
+   "mem_after_mib": 33.0044,
+   "step": "100_in_place_rebuilds"
+  },
+  {
+   "mem_after_mib": 32.9869,
+   "step": "50_free_build_fill"
+  }
+ ]
+}

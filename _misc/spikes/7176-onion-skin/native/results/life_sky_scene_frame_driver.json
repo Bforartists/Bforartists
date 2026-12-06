@@ -1,0 +1,23 @@
+{
+ "key": "sky",
+ "case": "scene_frame_driver",
+ "hooks_off": false,
+ "validate_off": false,
+ "steps": [
+  {
+   "exact_max_diff": 0.0,
+   "step": "baseline"
+  },
+  {
+   "exact_max_diff": {
+    "10": 0.10000002384185791,
+    "15": 0.05000007152557373,
+    "25": 0.04999995231628418,
+    "30": 0.10000002384185791,
+    "35": 0.1499999761581421
+   },
+   "rebuilt": 0,
+   "step": "scene_frame_driver_and_frame_var_vs_playhead"
+  }
+ ]
+}

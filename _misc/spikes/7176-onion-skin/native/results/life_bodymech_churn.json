@@ -1,0 +1,51 @@
+{
+ "key": "bodymech",
+ "case": "churn",
+ "hooks_off": false,
+ "validate_off": false,
+ "steps": [
+  {
+   "exact_max_diff": 0.0,
+   "step": "baseline"
+  },
+  {
+   "mem_before_mib": 36.2639,
+   "mem_after_mib": 36.3035,
+   "fill_ms_first10": [
+    5.3378,
+    4.9697,
+    5.1173,
+    4.7925,
+    4.9768,
+    5.1204,
+    4.7573,
+    5.5652,
+    5.1228,
+    4.5363
+   ],
+   "fill_ms_last10": [
+    4.9308,
+    5.7676,
+    6.9247,
+    6.0156,
+    5.3083,
+    5.794,
+    5.4581,
+    5.6716,
+    7.1317,
+    6.17
+   ],
+   "graphs_built": 1,
+   "rebuilds": 0,
+   "step": "churn_300_fills_with_edits"
+  },
+  {
+   "mem_after_mib": 36.3038,
+   "step": "100_in_place_rebuilds"
+  },
+  {
+   "mem_after_mib": 36.2639,
+   "step": "50_free_build_fill"
+  }
+ ]
+}

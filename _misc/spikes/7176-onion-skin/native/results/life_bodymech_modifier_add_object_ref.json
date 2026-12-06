@@ -1,0 +1,27 @@
+{
+ "key": "bodymech",
+ "case": "modifier_add_object_ref",
+ "hooks_off": false,
+ "validate_off": false,
+ "steps": [
+  {
+   "exact_max_diff": 0.0,
+   "step": "baseline"
+  },
+  {
+   "private_relations_need_update": true,
+   "step": "status"
+  },
+  {
+   "rebuilt": 1,
+   "exact_max_diff": {
+    "10": 0.0,
+    "15": 0.0,
+    "25": 0.0,
+    "30": 0.0,
+    "35": 0.0
+   },
+   "step": "fill"
+  }
+ ]
+}

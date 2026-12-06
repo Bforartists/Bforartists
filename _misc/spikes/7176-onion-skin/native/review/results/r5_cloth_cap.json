@@ -1,0 +1,55 @@
+{
+ "variant": "cloth_cap",
+ "steps": [
+  {
+   "n_files": 20,
+   "files": [
+    "7368656574_000017_00.bphys",
+    "7368656574_000018_00.bphys",
+    "7368656574_000019_00.bphys",
+    "7368656574_000020_00.bphys"
+   ],
+   "cloth_info": "20 frames on disk.",
+   "step": "user_cache_after_main_sim"
+  },
+  {
+   "new": [],
+   "deleted": [],
+   "n_files": 20,
+   "step": "after_uncapped_private_fill"
+  },
+  {
+   "verts": 625,
+   "new": [],
+   "deleted": [
+    "7368656574_000001_00.bphys",
+    "7368656574_000002_00.bphys",
+    "7368656574_000003_00.bphys",
+    "7368656574_000004_00.bphys",
+    "7368656574_000005_00.bphys",
+    "7368656574_000006_00.bphys",
+    "7368656574_000007_00.bphys",
+    "7368656574_000008_00.bphys",
+    "7368656574_000009_00.bphys",
+    "7368656574_000011_00.bphys",
+    "7368656574_000012_00.bphys",
+    "7368656574_000013_00.bphys",
+    "7368656574_000014_00.bphys",
+    "7368656574_000015_00.bphys",
+    "7368656574_000016_00.bphys",
+    "7368656574_000017_00.bphys",
+    "7368656574_000018_00.bphys",
+    "7368656574_000019_00.bphys",
+    "7368656574_000020_00.bphys"
+   ],
+   "n_files": 1,
+   "cloth_info_user": "1 frames on disk, not exact since frame 0",
+   "step": "after_capped_private_fill"
+  },
+  {
+   "diff_vs_before": 0.1706136167049408,
+   "cloth_info_user": "1 frames on disk, not exact since frame 0",
+   "step": "main_frame_12_after"
+  }
+ ]
+}
