@@ -43,7 +43,11 @@ __all__ = (
     "keymap_set_key_targets",
     "keymap_set_key_targets_set",
     "keymap_shown_set",
+    # BFA - leaves the list of one action, and the groups of key maps of the section filter (#7243).
     "keymap_shown_leave",
+    "SECTION_GROUPS",
+    "keymap_in_sections",
+    "keymap_sections_ticked",
 )
 
 
@@ -269,6 +273,15 @@ SECTION_GROUPS = (
     ("other", "Other", 'THREE_DOTS', "Key maps that are in no other section", ()),
 )
 SECTION_OTHER = "other"
+# The group of a key map that is not in the tree, by its editor, when that is clear. The ones with no editor of
+# their own stay in "other".
+_SECTION_OF_SPACE = {
+    'VIEW_3D': "view3d", 'IMAGE_EDITOR': "image", 'NODE_EDITOR': "node", 'SEQUENCE_EDITOR': "sequencer",
+    'CLIP_EDITOR': "clip", 'OUTLINER': "outliner", 'PROPERTIES': "properties", 'FILE_BROWSER': "files",
+    'TEXT_EDITOR': "text", 'CONSOLE': "text", 'INFO': "text", 'SPREADSHEET': "spreadsheet",
+    'GRAPH_EDITOR': "animation", 'DOPESHEET_EDITOR': "animation", 'NLA_EDITOR': "animation",
+    'PREFERENCES': "window",
+}
 _SECTION_OF_TOP = {top: group[0] for group in SECTION_GROUPS for top in group[4]}
 # ({key map key: frozenset of the ids of its groups}, [(top level entry, group id), ...] in tree order), None until
 # needed. The tree is the same all the time, it is only read again by `caches_clear(hard=True)`.
@@ -298,10 +311,13 @@ def _sections():
 
 
 def keymap_in_sections(km, sections):
-    """Whether any of the groups (a set of ids) holds the key map: below its top level entry, 'other' in none."""
+    """
+    Whether any of the groups (a set of ids) holds the key map: below its top level entry. One that is in no entry
+    is in the group of its editor, or in 'other'.
+    """
     groups = _sections()[0].get(_km_key(km))
     if groups is None:
-        return SECTION_OTHER in sections
+        return _SECTION_OF_SPACE.get(km.space_type, SECTION_OTHER) in sections
     return not groups.isdisjoint(sections)
 
 
@@ -2354,8 +2370,11 @@ def _listed_title(filter_text, filter_addons, filter_conflicts, sections=None):
         names.append(iface_("Add-ons"))
     if filter_conflicts:
         names.append(iface_("Conflicts"))
-    if sections is not None:  # BFA - the ticked groups of key maps are a filter too (#7243).
-        names.extend(iface_(group[1]) for group in SECTION_GROUPS if group[0] in sections)
+    if sections is not None:  # BFA - the ticked groups of key maps are a filter too, named when few (#7243).
+        if len(sections) <= 3:
+            names.extend(iface_(group[1]) for group in SECTION_GROUPS if group[0] in sections)
+        else:
+            names.append(iface_("{:d} sections").format(len(sections)))
     return ", ".join(names)
 
 
@@ -3166,7 +3185,7 @@ def _draw_quick_shortcuts(context, layout):
 
 
 # BFA - `sections`: the ids of the ticked groups, only the top level entries of the tree in them are drawn, with their
-# children, and the key maps that are in no entry when "other" is ticked (#7243).
+# children (#7243).
 def draw_hierarchy(display_keymaps, layout, sections=None):
     from bl_keymap_utils import keymap_hierarchy
     if sections is None:
@@ -3180,10 +3199,7 @@ def draw_hierarchy(display_keymaps, layout, sections=None):
     for entry in keymap_hierarchy.generate():
         if group_of.get(entry[0]) in sections:
             draw_entry(display_keymaps, entry, layout)
-    if SECTION_OTHER in sections:
-        for km, kc in display_keymaps:
-            if _km_key(km) not in _sections()[0]:
-                draw_km(display_keymaps, kc, km, [], layout, 0)
+    # The key maps that are in no entry are not in the tree, as in Blender, the lists show them.
 
 
 def _draw_keymap_undo_redo(context, row):
@@ -3357,8 +3373,6 @@ def draw_keymaps(context, layout):
         _kmi_default_events_cache["signature"] = None
     else:
         _kmi_conflict_focus = None
-    if _kmi_conflict_focus is not None:
-        filter_addons = False  # BFA - the partners of one conflict are not all from add-ons (#7243).
     global _kmi_shown, _kmi_shown_switch
     if use_filter:
         _kmi_shown_switch = None  # BFA - the switch was turned on by hand in the list of an action, it stands (#7243).

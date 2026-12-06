@@ -85131,3 +85131,7 @@ msgstr "Scorciatoie del Foglio di calcolo"
 # BFA - machine translated, please review
 msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
 msgstr "Scorciatoie attive mentre un operatore o un gesto è in esecuzione, gizmo e strumenti generici"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "{:d} sezioni"

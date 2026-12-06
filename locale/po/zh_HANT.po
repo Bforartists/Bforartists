@@ -114269,3 +114269,7 @@ msgstr "試算表的快速鍵"
 # BFA - machine translated, please review
 msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
 msgstr "在運算子或手勢執行期間生效的快速鍵、控制器和通用工具"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "{:d} 個分區"

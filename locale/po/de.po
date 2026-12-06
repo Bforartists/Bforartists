@@ -74180,3 +74180,7 @@ msgstr "Tastenkürzel der Tabellenansicht"
 # BFA - machine translated, please review
 msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
 msgstr "Tastenkürzel, die während eines Operators oder einer Geste gelten, Gizmos und allgemeine Werkzeuge"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "{:d} Bereiche"

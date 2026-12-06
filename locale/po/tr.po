@@ -137074,3 +137074,7 @@ msgstr "Elektronik Tablo kısayolları"
 # BFA - machine translated, please review
 msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
 msgstr "Bir operatör veya hareket çalışırken geçerli olan kısayollar, gizmolar ve genel araçlar"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "{:d} bölüm"

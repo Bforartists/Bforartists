@@ -180782,3 +180782,7 @@ msgstr "Phím tắt của Bảng tính"
 # BFA - machine translated, please review
 msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
 msgstr "Phím tắt hoạt động khi một toán tử hoặc cử chỉ đang chạy, gizmo và công cụ chung"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "{:d} mục"

@@ -154052,3 +154052,7 @@ msgstr "Atalhos da Folha de cálculo"
 # BFA - machine translated, please review
 msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
 msgstr "Atalhos que funcionam enquanto um operador ou um gesto é executado, gizmos e ferramentas genéricas"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "{:d} secções"

@@ -183658,3 +183658,7 @@ msgstr "电子表格的快捷键"
 # BFA - machine translated, please review
 msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
 msgstr "在运算符或手势运行期间生效的快捷键、控件和通用工具"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "{:d} 个分区"

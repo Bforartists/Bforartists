@@ -167630,3 +167630,7 @@ msgstr "스프레드시트의 단축키"
 # BFA - machine translated, please review
 msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
 msgstr "오퍼레이터나 제스처가 실행되는 동안 작동하는 단축키, 기즈모, 일반 도구"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "{:d}개 섹션"

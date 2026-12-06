@@ -103926,3 +103926,7 @@ msgstr "Скорочення таблиці даних"
 # BFA - machine translated, please review
 msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
 msgstr "Скорочення, що діють під час виконання оператора чи жесту, гізмо та загальні інструменти"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "Розділів: {:d}"

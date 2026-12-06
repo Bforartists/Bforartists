@@ -185135,3 +185135,7 @@ msgstr "スプレッドシートのショートカット"
 # BFA - machine translated, please review
 msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
 msgstr "オペレーターやジェスチャーの実行中に働くショートカット、ギズモ、汎用ツール"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "{:d} セクション"

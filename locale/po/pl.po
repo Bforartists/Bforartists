@@ -183558,3 +183558,7 @@ msgstr "Skróty arkusza kalkulacyjnego"
 # BFA - machine translated, please review
 msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
 msgstr "Skróty działające podczas wykonywania operatora lub gestu, gizma i narzędzia ogólne"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "Sekcje: {:d}"

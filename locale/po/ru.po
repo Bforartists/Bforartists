@@ -183660,3 +183660,7 @@ msgstr "Сочетания клавиш таблицы данных"
 # BFA - machine translated, please review
 msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
 msgstr "Сочетания клавиш, работающие во время выполнения оператора или жеста, гизмо и общие инструменты"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "Разделов: {:d}"

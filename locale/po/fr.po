@@ -182814,3 +182814,7 @@ msgstr "Raccourcis du Tableur"
 # BFA - machine translated, please review
 msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
 msgstr "Raccourcis actifs pendant qu'un opérateur ou un geste s'exécute, manipulateurs et outils génériques"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "{:d} sections"
