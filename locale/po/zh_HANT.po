@@ -113989,11 +113989,6 @@ msgstr "移動、全選等常用操作及其按鍵。在此變更按鍵會在所
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Show All Shortcuts"
-msgstr "顯示所有快捷鍵"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Set Key"
 msgstr "設定按鍵"
 

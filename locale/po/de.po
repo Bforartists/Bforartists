@@ -73892,11 +73892,6 @@ msgstr "Häufige Aktionen wie Verschieben oder Alles auswählen mit ihrer Taste.
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Show All Shortcuts"
-msgstr "Alle Tastenkürzel anzeigen"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Set Key"
 msgstr "Taste festlegen"
 

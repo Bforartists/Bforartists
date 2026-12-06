@@ -180502,11 +180502,6 @@ msgstr "Các thao tác phổ biến như Di chuyển hay Chọn tất cả, kèm
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Show All Shortcuts"
-msgstr "Hiện tất cả phím tắt"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Set Key"
 msgstr "Đặt phím"
 

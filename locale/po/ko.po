@@ -167350,11 +167350,6 @@ msgstr "이동이나 모두 선택 같은 자주 쓰는 동작과 각각의 키.
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Show All Shortcuts"
-msgstr "모든 단축키 표시"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Set Key"
 msgstr "키 설정"
 

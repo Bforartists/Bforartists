@@ -103634,11 +103634,6 @@ msgstr "Поширені дії, як-от Перемістити чи Виді�
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Show All Shortcuts"
-msgstr "Показати всі скорочення"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Set Key"
 msgstr "Задати клавішу"
 

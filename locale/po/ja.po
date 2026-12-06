@@ -184855,11 +184855,6 @@ msgstr "移動やすべて選択などよく使うアクションとそのキー
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Show All Shortcuts"
-msgstr "すべてのショートカットを表示"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Set Key"
 msgstr "キーを設定"
 

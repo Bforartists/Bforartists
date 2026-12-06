@@ -776,7 +776,8 @@ class PREFERENCES_OT_keyitems_show(Operator):
         action = quick_shortcuts.action_find(self.action_id)
         if action is None:
             rna_keymap_ui.keymap_shown_set(None, None)
-            # Also the way out of the list of the conflicts.
+            # Also the way out of the filters, see the arrow in front of the search field.
+            context.window_manager.keymap_filter_addons = False
             context.window_manager.keymap_filter_conflicts = False
             rna_keymap_ui.keymap_conflict_focus_set(None, None)
             return {'FINISHED'}

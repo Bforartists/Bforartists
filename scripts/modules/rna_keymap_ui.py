@@ -1956,15 +1956,12 @@ def _draw_conflicts_status(display_keymaps, layout):
     if focus is not None and focus not in conflicts:
         # Fixed in the meantime.
         focus = _kmi_conflict_focus = None
-    # BFA - the way back to the whole list is next to the list, not only in the Filters dropdown (#7154).
-    buttons = layout.row()
     if focus is None:
         items = set(conflicts)
     else:
-        buttons.operator("preferences.keyitem_conflict_show", text="Show All Conflicts").item_id = -1
+        layout.operator("preferences.keyitem_conflict_show", text="Show All Conflicts").item_id = -1
         items = {focus}
         items.update((entry[0], entry[1]) for entry in conflicts[focus])
-    buttons.operator("preferences.keyitems_show", text="Show All Shortcuts").action_id = ""
     row = layout.row()
 
     def fill(shown, narrowed):
@@ -2684,7 +2681,6 @@ def _draw_set_key_clash_block(layout, others, text):
 
 def _draw_shown_status(layout, shown):
     """The line above a list of exactly the shortcuts of one action. Returns the function that fills it."""
-    layout.operator("preferences.keyitems_show", text="Show All Shortcuts").action_id = ""
     row = layout.row()
 
     def fill(count):
@@ -2859,6 +2855,10 @@ def draw_keymaps(context, layout):
     rowsubsub.prop_enum(spref, "filter_type", 'KEY', icon='EVENT_SPACEKEY')
     rowsubsub = rowsub.row(align=True)
     # BFA - own row so the red alert colors only the search field, not the Filters button (#7151).
+    # BFA - the way back to the whole list while a filter or the list of one action is on, in front of the
+    # search field so the Filters button keeps its place while its dropdown is open (#7154).
+    if filter_addons or filter_conflicts or _kmi_shown is not None:
+        rowsubsub.operator("preferences.keyitems_show", text="", icon='BACK').action_id = ""
     searchrow = rowsubsub.row(align=True)
     if not ok:
         searchrow.alert = True
@@ -2868,23 +2868,10 @@ def draw_keymaps(context, layout):
     elif spref.filter_type == 'KEY':
         search_placeholder = iface_("Search by Key-Binding")
     searchrow.prop(spref, "filter_text", text="", icon='VIEWZOOM', placeholder=search_placeholder)
-    # BFA - dropdown with the filters, only the icon while none is on, the names of the filters that are on
-    # (#7151). To add a filter: add its property to `USERPREF_PT_keymap_filters` and a line to `active_filters`.
-    active_filters = []
-    if filter_addons:
-        active_filters.append(iface_("Add-ons"))
-    if filter_conflicts:  # BFA - name of the conflicts filter in the dropdown button (#7152).
-        active_filters.append(iface_("Conflicts"))
-    filterrow = rowsubsub.row(align=True)
-    if active_filters:
-        # Room for the names, else the button takes most of the search field.
-        filterrow.ui_units_x = 5.0 if len(active_filters) == 1 else 9.0
-    filterrow.popover(
-        panel="USERPREF_PT_keymap_filters",
-        text=", ".join(active_filters),
-        translate=False,  # The names are translated above already.
-        icon='FILTER',
-    )
+    # BFA - dropdown with the filters (#7151), to add a filter add its property to `USERPREF_PT_keymap_filters`.
+    # Only the icon, always: a button that grew with the names of the filters was drawn wrong while its
+    # dropdown was open (#7154).
+    rowsubsub.popover(panel="USERPREF_PT_keymap_filters", text="", icon='FILTER')
 
     if not (filter_text or filter_addons or filter_conflicts):  # BFA - also hidden by the shortcut filters.
         # BFA - the common actions with one key each (#7154). A failure here must not take the editor down.

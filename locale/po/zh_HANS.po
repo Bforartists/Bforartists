@@ -183382,11 +183382,6 @@ msgstr "移动、全选等常用操作及其按键。在此更改按键会在所
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Show All Shortcuts"
-msgstr "显示所有快捷键"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Set Key"
 msgstr "设置按键"
 
