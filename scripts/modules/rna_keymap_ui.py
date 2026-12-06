@@ -3080,8 +3080,6 @@ def draw_keymaps(context, layout):
     rowsub.operator("preferences.keyconfig_export", text="Export...", icon='EXPORT')
 
     row = layout.row()
-    col = layout.column()
-    col_quick = layout.column()  # BFA - the Quick Shortcuts section, below the preferences of the key config (#7154).
 
     # layout.context_pointer_set("keyconfig", wm.keyconfigs.active)
     # row.operator("preferences.keyconfig_remove", text="", icon='X')
@@ -3089,6 +3087,12 @@ def draw_keymaps(context, layout):
     rowsub = layout.row(align=True)  # bfa - put the buttons for the filter_type prop in row
 
     # postpone drawing into rowsub, so we can set alert!
+
+    # BFA - the preferences of the key config and the Quick Shortcuts (#7154) stand below the search row, not
+    # above it as the preferences do in Blender: a search or a filter hides both, and the search row would jump
+    # up under the mouse (#7155).
+    col = layout.column()
+    col_quick = layout.column()
 
     layout.separator()
     display_keymaps = keyconfig_merge(kc_user, kc_user)
