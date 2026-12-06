@@ -1949,7 +1949,7 @@ keyconfig_data = \
        ],
       },
      ),
-    ("paint.face_select_reveal", {"type": 'H', "value": 'PRESS', "alt": True}, None),
+    ("paint.face_vert_reveal", {"type": 'H', "value": 'PRESS', "alt": True}, None),
     ("paint.face_select_linked", {"type": 'L', "value": 'PRESS', "ctrl": True}, None),
     ("paint.face_select_linked_pick",
      {"type": 'L', "value": 'PRESS'},
@@ -3799,7 +3799,6 @@ keyconfig_data = \
      {"type": 'RIGHTMOUSE', "value": 'PRESS', "alt": True},
      {"properties":
       [("mode", 'TRANSLATION'),
-       ("texmode", 'SECONDARY'),
        ],
       },
      ),
@@ -3807,7 +3806,6 @@ keyconfig_data = \
      {"type": 'RIGHTMOUSE', "value": 'PRESS', "shift": True},
      {"properties":
       [("mode", 'SCALE'),
-       ("texmode", 'SECONDARY'),
        ],
       },
      ),
@@ -3815,7 +3813,6 @@ keyconfig_data = \
      {"type": 'RIGHTMOUSE', "value": 'PRESS', "ctrl": True},
      {"properties":
       [("mode", 'ROTATION'),
-       ("texmode", 'SECONDARY'),
        ],
       },
      ),
@@ -6060,7 +6057,7 @@ keyconfig_data = \
        ],
       },
      ),
-    ("paint.face_select_reveal", {"type": 'H', "value": 'PRESS', "alt": True}, None),
+    ("paint.face_vert_reveal", {"type": 'H', "value": 'PRESS', "alt": True}, None),
     ("paint.face_select_linked", {"type": 'L', "value": 'PRESS', "ctrl": True}, None),
     ("paint.face_select_linked_pick",
      {"type": 'L', "value": 'PRESS'},
@@ -7095,10 +7092,9 @@ keyconfig_data = \
       },
      ),
     ("brush.stencil_control",
-     {"type": 'RIGHTMOUSE', "value": 'PRESS'},
+     {"type": 'RIGHTMOUSE', "value": 'PRESS', "alt": True},
      {"properties":
       [("mode", 'TRANSLATION'),
-       ("texmode", 'SECONDARY'),
        ],
       },
      ),
@@ -7106,7 +7102,6 @@ keyconfig_data = \
      {"type": 'RIGHTMOUSE', "value": 'PRESS', "shift": True},
      {"properties":
       [("mode", 'SCALE'),
-       ("texmode", 'SECONDARY'),
        ],
       },
      ),
@@ -7114,7 +7109,6 @@ keyconfig_data = \
      {"type": 'RIGHTMOUSE', "value": 'PRESS', "ctrl": True},
      {"properties":
       [("mode", 'ROTATION'),
-       ("texmode", 'SECONDARY'),
        ],
       },
      ),
@@ -8534,7 +8528,6 @@ keyconfig_data = \
      {"type": 'RIGHTMOUSE', "value": 'PRESS', "shift": True},
      {"properties":
       [("mode", 'SCALE'),
-       ("texmode", 'SECONDARY'),
        ],
       },
      ),
@@ -8542,7 +8535,6 @@ keyconfig_data = \
      {"type": 'RIGHTMOUSE', "value": 'PRESS', "ctrl": True},
      {"properties":
       [("mode", 'ROTATION'),
-       ("texmode", 'SECONDARY'),
        ],
       },
      ),

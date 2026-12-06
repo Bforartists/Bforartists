@@ -11,6 +11,8 @@ import bpy
 from bpy.types import Header, Menu, Panel, SurfaceCurve
 from bl_ui.properties_paint_common import (
     UnifiedPaintPanel,
+    draw_brush_radial_controls,  # BFA - brush control entries shared with the image editor (#5931)
+    draw_stencil_texture_controls,  # BFA - stencil menu entries shared with the image editor (#5931)
     brush_basic_texpaint_settings,
     brush_basic_grease_pencil_weight_settings,
     brush_basic_grease_pencil_vertex_settings,
@@ -1387,9 +1389,11 @@ class VIEW3D_MT_editor_menus(Menu):
             }:
                 layout.menu("VIEW3D_MT_" + mode_string.lower())
             if mode_string in {
+                "SCULPT",
                 "PAINT_VERTEX",
+                "PAINT_WEIGHT",
                 "PAINT_TEXTURE",
-            }:  # BFA - sculpt has brushes but no operators yet.
+            }:  # BFA - brush controls and stencil hotkeys also for sculpt and weight paint (#5931)
                 layout.menu("VIEW3D_MT_brush")  # BFA
             if mode_string == "SCULPT":
                 layout.menu("VIEW3D_MT_mask")
@@ -5137,75 +5141,36 @@ class VIEW3D_MT_brush(Menu):
     def draw(self, context):
         layout = self.layout
 
-        settings = UnifiedPaintPanel.paint_settings(context)
+        # BFA - UnifiedPaintPanel.paint_settings() no longer exists, the menu drew empty (#5931)
+        settings = UnifiedPaintPanel.paint_settings_from_active_tool(context)
         brush = getattr(settings, "brush", None)
         obj = context.active_object
-        mesh = context.object.data  # face selection masking for painting
+        mesh = obj.data  # face selection masking for painting
 
         # skip if no active brush
         if not brush:
             layout.label(text="No Brush selected. Please select a brush first", icon="STATUS_INFO")
             return
 
-        tex_slot = brush.texture_slot
-        mask_tex_slot = brush.mask_texture_slot
+        # BFA - brush controls with their hotkeys, shared with IMAGE_MT_brush (#5931)
+        paint = {
+            "SCULPT": "sculpt",
+            "VERTEX_PAINT": "vertex_paint",
+            "WEIGHT_PAINT": "weight_paint",
+            "TEXTURE_PAINT": "image_paint",
+        }.get(obj.mode)
+        if paint:
+            draw_brush_radial_controls(layout, paint)
 
-        if tex_slot.map_mode == "STENCIL":
-            layout.separator()
-
-            layout.operator(
-                "brush.stencil_control",
-                text="Move Stencil Texture",
-                icon="TRANSFORM_MOVE",
-            ).mode = "TRANSLATION"
-            layout.operator(
-                "brush.stencil_control",
-                text="Rotate Stencil Texture",
-                icon="TRANSFORM_ROTATE",
-            ).mode = "ROTATION"
-            layout.operator(
-                "brush.stencil_control",
-                text="Scale Stencil Texture",
-                icon="TRANSFORM_SCALE",
-            ).mode = "SCALE"
-            layout.operator(
-                "brush.stencil_reset_transform",
-                text="Reset Stencil Texture position",
-                icon="RESET",
-            )
-
-        if mask_tex_slot.map_mode == "STENCIL":
-            layout.separator()
-
-            myvar = layout.operator(
-                "brush.stencil_control",
-                text="Move Stencil Mask Texture",
-                icon="TRANSFORM_MOVE",
-            )
-            myvar.mode = "TRANSLATION"
-            myvar.texmode = "SECONDARY"
-            myvar = layout.operator(
-                "brush.stencil_control",
-                text="Rotate Stencil Mask Texture",
-                icon="TRANSFORM_ROTATE",
-            )
-            myvar.mode = "ROTATION"
-            myvar.texmode = "SECONDARY"
-            myvar = layout.operator(
-                "brush.stencil_control",
-                text="Scale Stencil Mask Texture",
-                icon="TRANSFORM_SCALE",
-            )
-            myvar.mode = "SCALE"
-            myvar.texmode = "SECONDARY"
-            layout.operator(
-                "brush.stencil_reset_transform",
-                text="Reset Stencil Mask Texture position",
-                icon="RESET",
-            ).mask = True
+        # BFA - weight paint brushes have no texture support, so no stencil entries there
+        if obj.mode != "WEIGHT_PAINT":
+            draw_stencil_texture_controls(layout, brush)
 
         # If face selection masking for painting is active
-        if mesh.use_paint_mask:
+        # BFA - the face and vertex mask show/hide menus are not used in sculpt mode, they act on paint selection masks
+        if obj.mode == "SCULPT":
+            pass
+        elif mesh.use_paint_mask:
             layout.separator()
 
             layout.menu("VIEW3D_MT_facemask_showhide")  # bfa - show hide for face mask tool
@@ -5218,7 +5183,8 @@ class VIEW3D_MT_brush(Menu):
         if obj.mode in {"VERTEX_PAINT", "TEXTURE_PAINT"}:
             layout.separator()
 
-            layout.operator("paint.sample_color", text="Color Picker", icon="EYEDROPPER").merged = False
+            # BFA - merged is not set, the keymap item has no properties and a set one hides the hotkey (#5931)
+            layout.operator("paint.sample_color", text="Color Picker", icon="EYEDROPPER")
 
 
 # bfa - show hide menu for face selection masking
@@ -5228,7 +5194,8 @@ class VIEW3D_MT_facemask_showhide(Menu):
     def draw(self, context):
         layout = self.layout
 
-        layout.operator("paint.face_select_reveal", text="Show Hidden", icon="HIDE_OFF")
+        # BFA - paint.face_select_reveal was replaced by paint.face_vert_reveal upstream (#5931)
+        layout.operator("paint.face_vert_reveal", text="Show Hidden", icon="HIDE_OFF")
         layout.operator("paint.face_select_hide", text="Hide Selected", icon="HIDE_ON").unselected = False
         layout.operator("paint.face_select_hide", text="Hide Unselected", icon="HIDE_UNSELECTED").unselected = True
 

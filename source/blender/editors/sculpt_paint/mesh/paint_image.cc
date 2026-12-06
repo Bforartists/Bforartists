@@ -887,6 +887,30 @@ bool image_texture_paint_poll(bContext *C)
   return (texture_paint_object_poll(C) || ED_image_tools_paint_poll(C));
 }
 
+/* BFA - Keymap-only poll for "Image Paint", used so menu entries in the image editor header can
+ * show their hotkeys (#5931). The shortcut lookup polls the keymap with the header region as the
+ * active region, which #image_paint_poll_ex rejects because it requires the window region. This
+ * mirrors that poll for the image editor but without the region test. Events are not affected:
+ * the "Image Paint" keymap handler is only added to the image editor's window region, so the
+ * keymap never receives events from other regions. */
+bool image_texture_paint_keymap_poll(bContext *C)
+{
+  SpaceImage *sima = CTX_wm_space_image(C);
+  if (sima == nullptr) {
+    return image_texture_paint_poll(C);
+  }
+
+  if (!image_paint_brush(C)) {
+    return false;
+  }
+  if (sima->image != nullptr &&
+      (!ID_IS_EDITABLE(sima->image) || ID_IS_OVERRIDE_LIBRARY(sima->image)))
+  {
+    return false;
+  }
+  return sima->mode == SI_MODE_PAINT && WM_toolsystem_active_tool_is_brush(C);
+}
+
 bool facemask_paint_poll(bContext *C)
 {
   return BKE_paint_select_face_test(CTX_data_active_object(C));

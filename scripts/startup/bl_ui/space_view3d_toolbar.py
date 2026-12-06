@@ -391,10 +391,18 @@ class VIEW3D_PT_tools_particlemode(Panel, View3DPaintPanel):
             else:
                 col.prop(brush, "strength", slider=True)
 
+                # BFA - label on its own line and the row at full width, with the split column
+                # the icons truncated the names at the default sidebar width (#5573).
                 if tool == "LENGTH":
-                    layout.row().prop(brush, "length_mode", expand=True)
+                    layout.label(text="Length Mode")
+                    row = layout.row()
+                    row.use_property_split = False
+                    row.prop(brush, "length_mode", expand=True)
                 elif tool == "PUFF":
-                    layout.row().prop(brush, "puff_mode", expand=True)
+                    layout.label(text="Puff Mode")
+                    row = layout.row()
+                    row.use_property_split = False
+                    row.prop(brush, "puff_mode", expand=True)
                     layout.use_property_split = False
                     layout.prop(brush, "use_puff_volume")
                 elif tool == "COMB":
@@ -1213,9 +1221,9 @@ class VIEW3D_PT_sculpt_voxel_remesh(Panel, View3DPaintPanel):
             row.separator()
             row.prop(mesh, "use_remesh_preserve_attributes", text="Attributes")
 
-            layout.operator("object.voxel_remesh", text="Voxel Remesh")
+            layout.operator("object.voxel_remesh", text="Voxel Remesh", icon="MOD_REMESH")  # BFA - Icon Added
         else:
-            col.operator("object.quadriflow_remesh", text="QuadriFlow Remesh")
+            col.operator("object.quadriflow_remesh", text="QuadriFlow Remesh", icon="MOD_REMESH")  # BFA - Icon Added
 
 
 class VIEW3D_PT_sculpt_options(Panel, View3DPaintPanel):
@@ -1407,7 +1415,7 @@ class VIEW3D_PT_sculpt_symmetry(Panel, View3DPaintPanel):
         row.prop(WindowManager.operator_properties_last("sculpt.symmetrize"), "merge_tolerance")
         row = layout.row()
         row.separator()
-        row.operator("sculpt.symmetrize")
+        row.operator("sculpt.symmetrize", icon="SYMMETRIZE")  # BFA - Icon Added
 
 
 class VIEW3D_PT_sculpt_symmetry_for_topbar(Panel):

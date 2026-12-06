@@ -136558,6 +136558,26 @@ msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were r
 msgstr "Kısayol değişikliği yinelenemedi, \"{:s}\" kısayolları sıfırlandı"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mask Texture Brush Angle"
+msgstr "Maske Doku Fırçası Açısı"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Weight"
+msgstr "Fırça Ağırlığı"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Radius"
+msgstr "Fırça Yarıçapı"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Color Picker"
+msgstr "Renk Seçici"
+
+# BFA - machine translated, please review
 msgid "Conflicts"
 msgstr "Çakışmalar"
 

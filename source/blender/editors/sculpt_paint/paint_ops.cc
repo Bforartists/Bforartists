@@ -702,7 +702,8 @@ void ED_keymap_paint(wmKeyConfig *keyconf)
 
   /* Image/Texture Paint mode */
   keymap = WM_keymap_ensure(keyconf, "Image Paint", SPACE_EMPTY, RGN_TYPE_WINDOW);
-  keymap->poll = image_texture_paint_poll;
+  /* BFA - keymap-only poll so the image editor header menus can show the hotkeys (#5931) */
+  keymap->poll = image_texture_paint_keymap_poll;
 
   /* face-mask mode */
   keymap = WM_keymap_ensure(

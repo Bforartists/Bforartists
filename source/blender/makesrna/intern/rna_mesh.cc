@@ -92,8 +92,9 @@ const EnumPropertyItem rna_enum_mesh_walk_delimit_face_loop_items[] = {
 };
 
 static const EnumPropertyItem rna_enum_mesh_remesh_mode_items[] = {
-    {REMESH_VOXEL, "VOXEL", 0, "Voxel", "Use the voxel remesher"},
-    {REMESH_QUAD, "QUAD", 0, "Quad", "Use the quad remesher"},
+    /* BFA - icons for the Voxel / Quad button row (#5573). */
+    {REMESH_VOXEL, "VOXEL", ICON_NODE_VOXELIZEGRID, "Voxel", "Use the voxel remesher"},
+    {REMESH_QUAD, "QUAD", ICON_RETOPO, "Quad", "Use the quad remesher"},
     {0, nullptr, 0, nullptr, nullptr},
 };
 
