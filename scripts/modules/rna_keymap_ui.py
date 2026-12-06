@@ -3192,14 +3192,16 @@ def draw_hierarchy(display_keymaps, layout, sections=None):
         for entry in keymap_hierarchy.generate():
             draw_entry(display_keymaps, entry, layout)
         return
-    if not sections:
-        layout.label(text="No shortcut matches the filters", icon='INFO')
-        return
     group_of = dict(_sections()[1])
+    drawn = False
     for entry in keymap_hierarchy.generate():
         if group_of.get(entry[0]) in sections:
             draw_entry(display_keymaps, entry, layout)
-    # The key maps that are in no entry are not in the tree, as in Blender, the lists show them.
+            drawn = True
+    # The key maps that are in no entry are not in the tree, as in Blender, the lists show them. So the tree is
+    # also empty when only the group "Other" is ticked.
+    if not drawn:
+        layout.label(text="No shortcut matches the filters", icon='INFO')
 
 
 def _draw_keymap_undo_redo(context, row):
