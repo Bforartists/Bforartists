@@ -1748,6 +1748,21 @@ static void direct_link_area(BlendDataReader *reader, ScrArea *area)
    * failed to read, leave the area empty. Files before 2.50 can have areas without space data
    * of their own type (e.g. the info header), which versioning handles. */
   const SpaceLink *sl_active = area->spacedata.first();
+  /* BFA - Older Bforartists files store other space type numbers in the area: the Toolbar was 23
+   * up to 5.0 (30 in some 2021 development builds) and the Spreadsheet 24 up to 5.1, while 23 is
+   * now the Spreadsheet and 24 the Project editor. The space data already got the current number
+   * when read (see #read_data_into_datamap), so the area follows its active space instead of being
+   * refused as a mismatch or taken for another editor. Some old files also hold a Toolbar area
+   * (23) that lost its Toolbar space data and has another editor's space active. Bforartists 5.0
+   * still showed a Toolbar there, but with no Toolbar space data the area can only show its active
+   * space. Any other mismatch is still refused below. */
+  if (sl_active && sl_active->spacetype != area->spacetype &&
+      (sl_active->spacetype == SPACE_TOOLBAR ||
+       (sl_active->spacetype == SPACE_SPREADSHEET && area->spacetype == SPACE_PROJECT) ||
+       area->spacetype == SPACE_SPREADSHEET))
+  {
+    area->spacetype = sl_active->spacetype;
+  }
   if (sl_active == nullptr) {
     /* Space types removed from DNA (e.g. timeline and logic editors) are handled below. */
     if (has_spacedata && BKE_spacetype_exists(area->spacetype)) {

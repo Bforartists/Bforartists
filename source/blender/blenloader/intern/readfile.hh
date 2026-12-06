@@ -136,6 +136,13 @@ struct FileData {
    */
   int library_filepath_offset = 0;
   int library_flag_offset = 0;
+  /**
+   * BFA - Struct numbers of #SpaceToolbar and #SpaceSpreadsheet in the file SDNA (-1 if absent).
+   * Older Bforartists files store other space type numbers for them (Toolbar 23, Spreadsheet 24),
+   * the struct number tells which editor a space data block is, see #read_data_into_datamap.
+   */
+  int bfa_sdna_nr_space_toolbar = -1;
+  int bfa_sdna_nr_space_spreadsheet = -1;
   /** For do_versions patching. */
   int globalf = 0;
   int fileflags = 0;
