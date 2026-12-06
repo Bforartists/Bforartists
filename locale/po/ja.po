@@ -185053,5 +185053,17 @@ msgid "1 mouse or turned off shortcut is unticked"
 msgstr "マウス操作またはオフのショートカット 1 件は、チェックされていません"
 
 # BFA - machine translated, please review
-msgid "Turn the filters of the list of shortcuts off or on again"
-msgstr "ショートカット一覧のフィルターをオフにする、または再びオンにします"
+msgid "Show only the shortcuts that pass the filters of the dropdown next to this button"
+msgstr "このボタンの隣のドロップダウンのフィルターを通過するショートカットだけを表示します"
+
+# BFA - machine translated, please review
+msgid "Section"
+msgstr "セクション"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
+msgstr "エディターやモードなど、キーマップの1つのセクションのショートカットだけを表示します"
+
+# BFA - machine translated, please review
+msgid "Key maps that are not in the other sections, such as those of add-ons"
+msgstr "他のセクションに含まれないキーマップ（アドオンのものなど）"

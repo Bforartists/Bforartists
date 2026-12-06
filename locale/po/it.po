@@ -85045,5 +85045,17 @@ msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 scorciatoia del mouse o disattivata non è selezionata"
 
 # BFA - machine translated, please review
-msgid "Turn the filters of the list of shortcuts off or on again"
-msgstr "Disattiva o riattiva i filtri dell'elenco delle scorciatoie"
+msgid "Show only the shortcuts that pass the filters of the dropdown next to this button"
+msgstr "Mostra solo le scorciatoie che superano i filtri del menu a discesa accanto a questo pulsante"
+
+# BFA - machine translated, please review
+msgid "Section"
+msgstr "Sezione"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
+msgstr "Mostra solo le scorciatoie di una sezione delle mappe tasti, come un editor o una modalità"
+
+# BFA - machine translated, please review
+msgid "Key maps that are not in the other sections, such as those of add-ons"
+msgstr "Mappe tasti che non sono nelle altre sezioni, come quelle degli add-on"

@@ -183476,5 +183476,17 @@ msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 atajo del ratón o desactivado no está marcado"
 
 # BFA - machine translated, please review
-msgid "Turn the filters of the list of shortcuts off or on again"
-msgstr "Desactivar o volver a activar los filtros de la lista de atajos"
+msgid "Show only the shortcuts that pass the filters of the dropdown next to this button"
+msgstr "Mostrar solo los atajos que cumplen los filtros del menú desplegable junto a este botón"
+
+# BFA - machine translated, please review
+msgid "Section"
+msgstr "Sección"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
+msgstr "Mostrar solo los atajos de una sección de los mapas de teclas, como un editor o un modo"
+
+# BFA - machine translated, please review
+msgid "Key maps that are not in the other sections, such as those of add-ons"
+msgstr "Mapas de teclas que no están en las demás secciones, como los de los complementos"

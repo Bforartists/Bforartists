@@ -74098,5 +74098,17 @@ msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 Tastenkürzel der Maus oder ausgeschaltetes Tastenkürzel ist nicht angehakt"
 
 # BFA - machine translated, please review
-msgid "Turn the filters of the list of shortcuts off or on again"
-msgstr "Die Filter der Tastenkürzel-Liste aus- oder wieder einschalten"
+msgid "Show only the shortcuts that pass the filters of the dropdown next to this button"
+msgstr "Nur die Tastenkürzel zeigen, die die Filter des Dropdown-Menüs neben dieser Schaltfläche erfüllen"
+
+# BFA - machine translated, please review
+msgid "Section"
+msgstr "Bereich"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
+msgstr "Nur die Tastenkürzel eines Bereichs der Tastenbelegungen zeigen, zum Beispiel eines Editors oder Modus"
+
+# BFA - machine translated, please review
+msgid "Key maps that are not in the other sections, such as those of add-ons"
+msgstr "Tastenbelegungen, die in keinem anderen Bereich stehen, zum Beispiel die von Add-ons"

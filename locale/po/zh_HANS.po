@@ -183576,5 +183576,17 @@ msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 个鼠标或已关闭的快捷键未勾选"
 
 # BFA - machine translated, please review
-msgid "Turn the filters of the list of shortcuts off or on again"
-msgstr "关闭或重新开启快捷键列表的过滤器"
+msgid "Show only the shortcuts that pass the filters of the dropdown next to this button"
+msgstr "仅显示通过此按钮旁下拉菜单中过滤器的快捷键"
+
+# BFA - machine translated, please review
+msgid "Section"
+msgstr "分区"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
+msgstr "仅显示键位映射中某一分区的快捷键，例如某个编辑器或模式"
+
+# BFA - machine translated, please review
+msgid "Key maps that are not in the other sections, such as those of add-ons"
+msgstr "不在其他分区中的键位映射，例如附加组件的键位映射"

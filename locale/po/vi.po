@@ -180700,5 +180700,17 @@ msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 phím tắt của chuột hoặc đã tắt không được đánh dấu"
 
 # BFA - machine translated, please review
-msgid "Turn the filters of the list of shortcuts off or on again"
-msgstr "Tắt hoặc bật lại các bộ lọc của danh sách phím tắt"
+msgid "Show only the shortcuts that pass the filters of the dropdown next to this button"
+msgstr "Chỉ hiển thị các phím tắt qua được bộ lọc của danh sách thả xuống cạnh nút này"
+
+# BFA - machine translated, please review
+msgid "Section"
+msgstr "Mục"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
+msgstr "Chỉ hiển thị phím tắt của một mục trong các bản đồ phím, ví dụ một trình biên tập hoặc một chế độ"
+
+# BFA - machine translated, please review
+msgid "Key maps that are not in the other sections, such as those of add-ons"
+msgstr "Các bản đồ phím không nằm trong các mục khác, ví dụ của tiện ích bổ sung"

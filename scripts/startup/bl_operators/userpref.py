@@ -499,9 +499,11 @@ class PREFERENCES_OT_keyitem_conflict_show(Operator):
         km = getattr(context, "keymap", None)
         kmi = km.keymap_items.from_id(self.item_id) if (km is not None and self.item_id != -1) else None
 
+        wm.keymap_use_filter = True  # BFA - the conflicts only list while the switch of the filters is on (#7243).
         wm.keymap_filter_conflicts = True
         if kmi is not None:
             # One shortcut and its partners: the search and the add-on filter would hide the partners.
+            # BFA - the section too, but it is only ignored while this list is on, it stays chosen (#7243).
             wm.keymap_filter_addons = False
             if getattr(context.space_data, "filter_text", None):
                 context.space_data.filter_text = ""
@@ -852,38 +854,21 @@ class PREFERENCES_OT_keyitems_show(Operator):
         from bl_keymap_utils import quick_shortcuts
         action = quick_shortcuts.action_find(self.action_id)
         if action is None:
-            rna_keymap_ui.keymap_shown_set(None, None)
-            # Also the way out of the filters, see the arrow in front of the search field.
-            context.window_manager.keymap_filter_addons = False
-            context.window_manager.keymap_filter_conflicts = False
-            rna_keymap_ui.keymap_conflict_focus_set(None, None)
+            # BFA - the arrow in front of the search field only leaves the list of one action, the filters are
+            # not touched, only the switch goes back to what it was before the list (#7243).
+            rna_keymap_ui.keymap_shown_leave(context.window_manager)
             return {'FINISHED'}
 
         items = quick_shortcuts.resolve(context.window_manager.keyconfigs.user, [action])[action.id]
         rna_keymap_ui.keymap_shown_set(action.label, items)
         # A search or a filter would hide some of them.
+        # BFA - all the filters are off with their switch, their ticks stay (#7243).
         wm = context.window_manager
-        wm.keymap_filter_addons = False
-        wm.keymap_filter_conflicts = False
+        wm.keymap_use_filter = False
         # The section is folded so the list is in view, it is not hidden.
         wm.keymap_quick_shortcuts_open = False
         if getattr(context.space_data, "filter_text", None):
             context.space_data.filter_text = ""
-        return {'FINISHED'}
-
-
-# BFA - the switch in front of the Filters dropdown of the Keymap editor (#7155).
-class PREFERENCES_OT_keymap_filters_toggle(Operator):
-    """Turn the filters of the list of shortcuts off or on again"""
-    bl_idname = "preferences.keymap_filters_toggle"
-    bl_label = "Filters"
-    bl_options = {'INTERNAL'}
-
-    def execute(self, context):
-        import rna_keymap_ui
-        if not rna_keymap_ui.keymap_filters_toggle(context.window_manager):
-            # No filter was on before: show the filters to pick one.
-            bpy.ops.wm.call_panel('INVOKE_DEFAULT', name="USERPREF_PT_keymap_filters", keep_open=True)
         return {'FINISHED'}
 
 
@@ -1887,7 +1872,6 @@ classes = (
     PREFERENCES_OT_keyitems_set_key_shown,  # BFA - Set Key for All Shown (#7155)
     PREFERENCES_OT_keyitems_show,  # BFA - Quick Shortcuts (#7154)
     PREFERENCES_OT_quick_shortcut_change,  # BFA - Quick Shortcuts (#7154)
-    PREFERENCES_OT_keymap_filters_toggle,  # BFA - switch of the Keymap filters (#7155)
     PREFERENCES_OT_keymap_undo,  # BFA - Undo and Redo for keymap changes (#7153)
     PREFERENCES_OT_keymap_redo,  # BFA - Undo and Redo for keymap changes (#7153)
     PREFERENCES_OT_keymap_restore,

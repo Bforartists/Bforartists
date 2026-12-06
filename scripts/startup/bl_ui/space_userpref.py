@@ -195,9 +195,20 @@ class USERPREF_PT_keymap_filters(Panel):
         layout = self.layout
         wm = context.window_manager
 
-        # BFA - one line per filter, add new filters here.
-        layout.prop(wm, "keymap_filter_addons")
-        layout.prop(wm, "keymap_filter_conflicts")  # BFA - lists the shortcuts that share a key (#7152).
+        # BFA - one line per filter, add new filters here. An icon and the filter, like the File Browser, greyed out
+        # while the switch in front of the dropdown is off (#7243).
+        col = layout.column()
+        col.active = wm.keymap_use_filter
+
+        row = col.row()
+        row.label(icon='PLUGIN')
+        row.prop(wm, "keymap_filter_addons", toggle=False)
+        row = col.row()
+        row.label(icon='WARNING')
+        row.prop(wm, "keymap_filter_conflicts", toggle=False)  # BFA - lists the shortcuts that share a key (#7152).
+        row = col.row()
+        row.label(icon='GROUP')
+        row.prop(wm, "keymap_filter_section", text="")  # BFA - only the shortcuts of one section (#7243).
 
 
 # -----------------------------------------------------------------------------

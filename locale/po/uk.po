@@ -103836,5 +103836,17 @@ msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 скорочення миші або вимкнене не позначене"
 
 # BFA - machine translated, please review
-msgid "Turn the filters of the list of shortcuts off or on again"
-msgstr "Вимкнути або знову ввімкнути фільтри списку сполучень клавіш"
+msgid "Show only the shortcuts that pass the filters of the dropdown next to this button"
+msgstr "Показувати лише ті скорочення, що проходять фільтри випадного списку поруч із цією кнопкою"
+
+# BFA - machine translated, please review
+msgid "Section"
+msgstr "Розділ"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
+msgstr "Показувати лише скорочення одного розділу мап клавіш, наприклад редактора або режиму"
+
+# BFA - machine translated, please review
+msgid "Key maps that are not in the other sections, such as those of add-ons"
+msgstr "Мапи клавіш, яких немає в інших розділах, наприклад мапи додатків"

@@ -167548,5 +167548,17 @@ msgid "1 mouse or turned off shortcut is unticked"
 msgstr "마우스 또는 꺼진 단축키 1개는 선택되지 않았습니다"
 
 # BFA - machine translated, please review
-msgid "Turn the filters of the list of shortcuts off or on again"
-msgstr "단축키 목록의 필터를 끄거나 다시 켭니다"
+msgid "Show only the shortcuts that pass the filters of the dropdown next to this button"
+msgstr "이 버튼 옆 드롭다운의 필터를 통과한 단축키만 표시합니다"
+
+# BFA - machine translated, please review
+msgid "Section"
+msgstr "섹션"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
+msgstr "편집기나 모드 같은 키맵의 한 섹션의 단축키만 표시합니다"
+
+# BFA - machine translated, please review
+msgid "Key maps that are not in the other sections, such as those of add-ons"
+msgstr "다른 섹션에 없는 키맵(애드온의 키맵 등)"
