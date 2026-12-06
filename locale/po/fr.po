@@ -182244,10 +182244,6 @@ msgid "{:s} Off"
 msgstr "{:s} désactivé"
 
 # BFA - machine translated, please review
-msgid "Shortcuts from Add-ons"
-msgstr "Raccourcis des extensions"
-
-# BFA - machine translated, please review
 msgid "Show only the shortcuts that add-ons have added"
 msgstr "Afficher uniquement les raccourcis ajoutés par des extensions"
 
@@ -182403,10 +182399,6 @@ msgstr "« {:s} » désactivé"
 # BFA - machine translated, please review
 msgid "Disabled {:d} shortcuts"
 msgstr "{:d} raccourcis désactivés"
-
-# BFA - machine translated, please review
-msgid "Shortcut Conflicts"
-msgstr "Conflits de raccourcis"
 
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"

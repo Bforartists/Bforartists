@@ -171,13 +171,13 @@ def register():
     # BFA - filter of the Keymap editor, kept here and not in the editor so nothing new is stored
     # in files that Blender reads (#7151).
     WindowManager.keymap_filter_addons = BoolProperty(
-        name="Shortcuts from Add-ons",
+        name="Add-ons",
         description="Show only the shortcuts that add-ons have added",
     )
 
     # BFA - lists the shortcuts that share a key with another one (#7152).
     WindowManager.keymap_filter_conflicts = BoolProperty(
-        name="Shortcut Conflicts",
+        name="Conflicts",
         description="Show only the shortcuts that use the same key as another shortcut, "
         "so one of them may never run",
     )

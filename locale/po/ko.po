@@ -167060,10 +167060,6 @@ msgid "{:s} Off"
 msgstr "{:s} 끔"
 
 # BFA - machine translated, please review
-msgid "Shortcuts from Add-ons"
-msgstr "애드온의 단축키"
-
-# BFA - machine translated, please review
 msgid "Show only the shortcuts that add-ons have added"
 msgstr "애드온이 추가한 단축키만 표시합니다"
 
@@ -167219,10 +167215,6 @@ msgstr "\"{:s}\" 비활성화됨"
 # BFA - machine translated, please review
 msgid "Disabled {:d} shortcuts"
 msgstr "단축키 {:d}개 비활성화됨"
-
-# BFA - machine translated, please review
-msgid "Shortcut Conflicts"
-msgstr "단축키 충돌"
 
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"

@@ -82317,10 +82317,6 @@ msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position wit
 msgstr "Cola uma cópia dos traços copiados no modo de edição na posição do mouse a cada clique"
 
 # BFA - machine translated, please review
-msgid "Shortcuts from Add-ons"
-msgstr "Atalhos de complementos"
-
-# BFA - machine translated, please review
 msgid "Show only the shortcuts that add-ons have added"
 msgstr "Mostrar apenas os atalhos adicionados por complementos"
 
@@ -82476,10 +82472,6 @@ msgstr "\"{:s}\" desativado"
 # BFA - machine translated, please review
 msgid "Disabled {:d} shortcuts"
 msgstr "{:d} atalhos desativados"
-
-# BFA - machine translated, please review
-msgid "Shortcut Conflicts"
-msgstr "Conflitos de atalhos"
 
 # BFA - machine translated, please review
 msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
