@@ -137099,3 +137099,11 @@ msgstr "Bölümleri işaretle"
 # BFA - machine translated, please review
 msgid "One conflict: {:d} shortcuts share a key"
 msgstr "Bir çakışma: {:d} kısayol aynı tuşu paylaşıyor"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "Tüm kısayollar"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "“{:s}” kısayolları"

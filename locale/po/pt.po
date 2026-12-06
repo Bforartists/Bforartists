@@ -154077,3 +154077,11 @@ msgstr "Marcar secções"
 # BFA - machine translated, please review
 msgid "One conflict: {:d} shortcuts share a key"
 msgstr "Um conflito: {:d} atalhos partilham uma tecla"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "Todos os atalhos"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "Atalhos de «{:s}»"

@@ -183685,3 +183685,11 @@ msgstr "Отметить разделы"
 # BFA - machine translated, please review
 msgid "One conflict: {:d} shortcuts share a key"
 msgstr "Один конфликт: {:d} сочетаний используют одну клавишу"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "Все сочетания клавиш"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "Сочетания клавиш «{:s}»"

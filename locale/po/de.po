@@ -74205,3 +74205,11 @@ msgstr "Bereiche anhaken"
 # BFA - machine translated, please review
 msgid "One conflict: {:d} shortcuts share a key"
 msgstr "Ein Konflikt: {:d} Tastenkürzel teilen eine Taste"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "Alle Tastenkürzel"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "Tastenkürzel von „{:s}“"

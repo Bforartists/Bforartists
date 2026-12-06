@@ -103951,3 +103951,11 @@ msgstr "Позначити розділи"
 # BFA - machine translated, please review
 msgid "One conflict: {:d} shortcuts share a key"
 msgstr "Один конфлікт: {:d} скорочень мають одну клавішу"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "Усі скорочення"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "Скорочення «{:s}»"

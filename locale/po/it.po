@@ -85156,3 +85156,11 @@ msgstr "Seleziona sezioni"
 # BFA - machine translated, please review
 msgid "One conflict: {:d} shortcuts share a key"
 msgstr "Un conflitto: {:d} scorciatoie condividono un tasto"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "Tutte le scorciatoie"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "Scorciatoie di «{:s}»"

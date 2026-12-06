@@ -180807,3 +180807,11 @@ msgstr "Chọn các mục"
 # BFA - machine translated, please review
 msgid "One conflict: {:d} shortcuts share a key"
 msgstr "Một xung đột: {:d} phím tắt dùng chung một phím"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "Tất cả phím tắt"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "Phím tắt của “{:s}”"

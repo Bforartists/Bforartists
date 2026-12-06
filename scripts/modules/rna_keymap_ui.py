@@ -1418,6 +1418,9 @@ def draw_filtered(
             ),
             icon='INFO',
         )
+    if status_row is not None and not filter_conflicts and (filter_addons or sections is not None):
+        # BFA - the list of the add-on shortcuts or of some sections has a line with the way back (#7243).
+        _draw_breadcrumb(status_row, False, ", ".join(_filter_names(filter_addons, False, sections)))
     # BFA - the shortcuts listed that can take a key, and the button for them, on the right of the status row (#7155).
     _kmi_listed_set(_listed_title(filter_text if title_text is None else title_text, filter_addons, filter_conflicts,
                                   sections),
@@ -1599,8 +1602,11 @@ _kmi_conflict_focus = None
 # BFA - the one conflict is a way into a conflict from any list, `keymap_conflict_focus_set` (#7243): what the
 # Keymap editor looked like when it was entered, to tell a change the user makes there (which ends it) and to give
 # the search text back. (switch, Add-ons, Conflicts, the ticks of the sections, search text), and the search text.
+# The search text and the kind of search it was typed for. One of them for all the Preferences editors, as the
+# view itself: two Keymap editors at the same time share it.
 _kmi_conflict_state = None
 _kmi_conflict_text = ""
+_kmi_conflict_type = ""
 # {"signature": ..., "maps": {key map key: {item id: (name, event)}}}, the events of the key config the
 # user key map is made from. Kept across redraws, dropped by `caches_clear` (#7240): a setting of the preset itself
 # ("Select with") rebuilds its key maps in place, with the same name, pointer and number of key maps, so the
@@ -2061,6 +2067,7 @@ def _keymap_conflict_state(wm, space):
         wm.keymap_use_filter, wm.keymap_filter_addons, wm.keymap_filter_conflicts,
         tuple(getattr(wm, "keymap_section_" + group[0]) for group in SECTION_GROUPS),
         space.filter_text if space is not None else "",
+        space.filter_type if space is not None else "",
     )
 
 
@@ -2070,18 +2077,23 @@ def keymap_conflict_focus_set(km, kmi, space=None):
     view and give the search text back: the list the user came from is drawn again (#7243). Nothing is ticked or
     switched by this, a change the user makes while it is on ends it, see `draw_keymaps`.
     """
-    global _kmi_conflict_focus, _kmi_conflict_state, _kmi_conflict_text
+    global _kmi_conflict_focus, _kmi_conflict_state, _kmi_conflict_text, _kmi_conflict_type
     wm = bpy.context.window_manager
     if kmi is None:
-        # The text was cleared when the view was entered, it is given back unless the user typed something.
-        if _kmi_conflict_focus is not None and space is not None and not space.filter_text:
+        # The text was cleared when the view was entered, it is given back unless the user typed something, or
+        # chose the other kind of search, which the text was not typed for.
+        if (
+                _kmi_conflict_focus is not None and space is not None and not space.filter_text and
+                space.filter_type == _kmi_conflict_type
+        ):
             space.filter_text = _kmi_conflict_text
         _kmi_conflict_focus = _kmi_conflict_state = None
-        _kmi_conflict_text = ""
+        _kmi_conflict_text = _kmi_conflict_type = ""
         return
     if _kmi_conflict_focus is None:
         # One shortcut and its partners: a search would hide the partners.
         _kmi_conflict_text = space.filter_text if space is not None else ""
+        _kmi_conflict_type = space.filter_type if space is not None else ""
         if space is not None and _kmi_conflict_text:
             space.filter_text = ""
     _kmi_conflict_focus = (_km_key(km), kmi.id)
@@ -2172,19 +2184,51 @@ def _draw_conflict_message(display_keymaps, km, kmi, layout):
         row.separator(factor=1.0)
 
 
+# BFA - the breadcrumb (#7243): the way to the list that is shown, in the line above it that holds its status. The
+# entries before the last one are buttons that go to that list, the last is the status of this one. At the top level
+# (the tree, a search) there is none.
+def _breadcrumb_before(one_conflict):
+    """The entries before the last: [(text, operator, {property: value})], the first is all the shortcuts."""
+    entries = [(iface_("All Shortcuts"), "preferences.keymap_breadcrumb", {})]
+    if not one_conflict:
+        return entries
+    # The list the one conflict was entered from, its state is the one at the click.
+    use, addons, conflicts, ticks, _text, _type = _kmi_conflict_state
+    sections = frozenset(group[0] for group, tick in zip(SECTION_GROUPS, ticks) if tick)
+    if len(sections) == len(SECTION_GROUPS):
+        sections = None
+    if use and (addons or conflicts or sections is not None):
+        text = ", ".join(_filter_names(addons and use, conflicts and use, sections))
+    elif _kmi_shown is not None:
+        text = iface_("Shortcuts of \"{:s}\"").format(iface_(_kmi_shown[0]))
+    else:
+        return entries
+    entries.append((text, "preferences.keyitem_conflict_show", {"item_id": -1}))
+    return entries
+
+
+def _draw_breadcrumb(row, one_conflict, last_text, last_icon='NONE', translate=False):
+    """The breadcrumb in `row`, left aligned, ending with the label `last_text`."""
+    crumb = row.row(align=True)
+    crumb.alignment = 'LEFT'
+    for text, idname, props in _breadcrumb_before(one_conflict):
+        op = crumb.operator(idname, text=text, emboss=False, translate=False)
+        for name, value in props.items():
+            setattr(op, name, value)
+        crumb.label(text="", icon='RIGHTARROW_THIN')
+    crumb.label(text=last_text, icon=last_icon, translate=translate)
+# BFA - end of the breadcrumb.
+
+
 def _draw_conflicts_status(display_keymaps, layout):
     """
     The line above the list of conflicts.
     Returns the set of (key map key, item id) to list, a function that fills the line once the list
     is known, with the number of pairs shown or with why there are none, and the row of the line.
     """
-    global _kmi_conflict_focus
     conflicts, pairs = keymap_conflicts(display_keymaps)
 
     focus = _kmi_conflict_focus
-    if focus is not None and focus not in conflicts:
-        # Fixed in the meantime.
-        focus = _kmi_conflict_focus = None
     if focus is None:
         items = set(conflicts)
     else:
@@ -2195,15 +2239,16 @@ def _draw_conflicts_status(display_keymaps, layout):
     def fill(shown, narrowed):
         """`shown`: the (key map key, item id) that are listed, `narrowed`: a search or filter is on."""
         count = sum(1 for item_a, item_b in pairs if item_a in shown or item_b in shown)
-        if focus is not None and shown:
+        one = focus is not None
+        if one and shown:
             # BFA - the one conflict that the marker was clicked for, not the list of all of them (#7243).
-            row.label(text=iface_("One conflict: {:d} shortcuts share a key").format(len(shown)), translate=False)
+            _draw_breadcrumb(row, one, iface_("One conflict: {:d} shortcuts share a key").format(len(shown)))
         elif count:
-            row.label(text=iface_("Conflicts: {:d}").format(count), translate=False)
+            _draw_breadcrumb(row, one, iface_("Conflicts: {:d}").format(count))
         elif narrowed or conflicts:
-            row.label(text="No conflicting shortcut matches the filters", icon='INFO')
+            _draw_breadcrumb(row, one, "No conflicting shortcut matches the filters", 'INFO', True)
         else:
-            row.label(text="None of your changed or add-on shortcuts share a key", icon='INFO')
+            _draw_breadcrumb(row, one, "None of your changed or add-on shortcuts share a key", 'INFO', True)
 
     return items, fill, row
 # BFA - end of the shortcut conflicts.
@@ -2391,21 +2436,26 @@ def keymap_set_key_own_titles():
     return _set_key_targets is not None and _set_key_targets[2]
 
 
-def _listed_title(filter_text, filter_addons, filter_conflicts, sections=None):
-    """What the listed shortcuts are, for the dialog: the search text, else the names of the filters."""
-    if filter_text:
-        return filter_text
+def _filter_names(filter_addons, filter_conflicts, sections=None):
+    """The names of the filters that are on, for the dialog "Set Key for All Shown" and the breadcrumb."""
     names = []
     if filter_addons:
         names.append(iface_("Add-ons"))
     if filter_conflicts:
         names.append(iface_("Conflicts"))
     if sections is not None:  # BFA - the ticked groups of key maps are a filter too, named when few (#7243).
-        if len(sections) <= 3:
+        if 0 < len(sections) <= 3:
             names.extend(iface_(group[1]) for group in SECTION_GROUPS if group[0] in sections)
         else:
             names.append(iface_("{:d} sections").format(len(sections)))
-    return ", ".join(names)
+    return names
+
+
+def _listed_title(filter_text, filter_addons, filter_conflicts, sections=None):
+    """What the listed shortcuts are, for the dialog: the search text, else the names of the filters."""
+    if filter_text:
+        return filter_text
+    return ", ".join(_filter_names(filter_addons, filter_conflicts, sections))
 
 
 def _preferences_spaces():
@@ -3151,7 +3201,7 @@ def _draw_shown_status(layout, shown):
     row = layout.row()
 
     def fill(count):
-        row.label(text=iface_("Shortcuts of \"{:s}\": {:d}").format(iface_(shown[0]), count), translate=False)
+        _draw_breadcrumb(row, False, iface_("Shortcuts of \"{:s}\": {:d}").format(iface_(shown[0]), count))
 
     return fill
 
@@ -3222,6 +3272,8 @@ def draw_hierarchy(display_keymaps, layout, sections=None):
         for entry in keymap_hierarchy.generate():
             draw_entry(display_keymaps, entry, layout)
         return
+    # BFA - the way back, in a line of its own like the one of the filtered lists (#7243).
+    _draw_breadcrumb(layout.row(), False, ", ".join(_filter_names(False, False, sections)))
     group_of = dict(_sections()[1])
     drawn = False
     for entry in keymap_hierarchy.generate():
@@ -3429,7 +3481,7 @@ def draw_keymaps(context, layout):
         filter_addons = False
         sections = None
         filter_conflicts = True
-    if filter_conflicts:
+    if filter_conflicts and not one_conflict:  # In the view of one conflict the check above found them just now.
         _kmi_conflict_cache = None
         _kmi_addon_index_cache.clear()
         _kmi_default_events_cache["signature"] = None

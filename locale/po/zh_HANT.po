@@ -114294,3 +114294,11 @@ msgstr "勾選分區"
 # BFA - machine translated, please review
 msgid "One conflict: {:d} shortcuts share a key"
 msgstr "1 個衝突：{:d} 個快速鍵使用同一個鍵"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "所有快速鍵"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "「{:s}」的快速鍵"

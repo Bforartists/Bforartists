@@ -865,6 +865,30 @@ class PREFERENCES_OT_keyitems_show(Operator):
         return {'FINISHED'}
 
 
+# BFA - an entry of the breadcrumb above the filtered lists of the Keymap editor: all the shortcuts (#7243). The entries
+# in between are the back arrow, `keyitem_conflict_show` with the item -1.
+class PREFERENCES_OT_keymap_breadcrumb(Operator):
+    """List all the shortcuts again"""
+    bl_idname = "preferences.keymap_breadcrumb"
+    bl_label = "Show Shortcuts"
+    bl_options = {'INTERNAL'}
+
+    def execute(self, context):
+        import rna_keymap_ui
+        wm = context.window_manager
+        # Out of the view of one conflict and the list of one action. The switch stays as it is, except when a
+        # filter would still narrow the list: it is turned off, the ticks are never changed. The list of one
+        # action has turned it off when it was entered, and it is not turned on again here.
+        rna_keymap_ui.keymap_conflict_focus_set(None, None, context.space_data)
+        rna_keymap_ui.keymap_shown_set(None, None)
+        if wm.keymap_use_filter and (
+                wm.keymap_filter_addons or wm.keymap_filter_conflicts or
+                rna_keymap_ui.keymap_sections_ticked(wm) is not None
+        ):
+            wm.keymap_use_filter = False
+        return {'FINISHED'}
+
+
 # BFA - the buttons All and None of the sections in the Filters dropdown of the Keymap editor (#7243).
 class PREFERENCES_OT_keymap_sections_set(Operator):
     """Tick all sections"""
@@ -1887,6 +1911,7 @@ classes = (
     PREFERENCES_OT_keyitems_set_key_shown,  # BFA - Set Key for All Shown (#7155)
     PREFERENCES_OT_keyitems_show,  # BFA - Quick Shortcuts (#7154)
     PREFERENCES_OT_quick_shortcut_change,  # BFA - Quick Shortcuts (#7154)
+    PREFERENCES_OT_keymap_breadcrumb,  # BFA - breadcrumb of the Keymap lists (#7243)
     PREFERENCES_OT_keymap_sections_set,  # BFA - All and None of the sections (#7243)
     PREFERENCES_OT_keymap_undo,  # BFA - Undo and Redo for keymap changes (#7153)
     PREFERENCES_OT_keymap_redo,  # BFA - Undo and Redo for keymap changes (#7153)

@@ -183583,3 +183583,11 @@ msgstr "Marcar secciones"
 # BFA - machine translated, please review
 msgid "One conflict: {:d} shortcuts share a key"
 msgstr "Un conflicto: {:d} atajos comparten una tecla"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "Todos los atajos"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "Atajos de «{:s}»"

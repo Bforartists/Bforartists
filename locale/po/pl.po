@@ -183583,3 +183583,11 @@ msgstr "Zaznacz sekcje"
 # BFA - machine translated, please review
 msgid "One conflict: {:d} shortcuts share a key"
 msgstr "Jeden konflikt: {:d} skrótów używa tego samego klawisza"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "Wszystkie skróty"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "Skróty „{:s}”"

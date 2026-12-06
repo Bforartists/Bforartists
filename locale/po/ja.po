@@ -185160,3 +185160,11 @@ msgstr "セクションにチェックを入れる"
 # BFA - machine translated, please review
 msgid "One conflict: {:d} shortcuts share a key"
 msgstr "1件の競合: {:d} 個のショートカットが同じキーを使用"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "すべてのショートカット"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "「{:s}」のショートカット"

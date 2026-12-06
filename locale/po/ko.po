@@ -167655,3 +167655,11 @@ msgstr "섹션 선택"
 # BFA - machine translated, please review
 msgid "One conflict: {:d} shortcuts share a key"
 msgstr "충돌 1건: 단축키 {:d}개가 같은 키를 사용"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "모든 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "\"{:s}\"의 단축키"
