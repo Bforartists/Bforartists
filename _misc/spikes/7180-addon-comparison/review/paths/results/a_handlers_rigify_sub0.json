@@ -1,0 +1,231 @@
+{
+ "tag": "rigify",
+ "subdiv": 0,
+ "frames": 100,
+ "note": "machine busy with C++ builds: timings noisy",
+ "mesh_verts_evaluated": 102400,
+ "rig_bones": 706,
+ "baseline_noop_update_ms": [
+  0.027600035537034273,
+  0.002300017513334751,
+  0.001600012183189392
+ ],
+ "update_after_forced_relations_rebuild_ms": [
+  26.19940001750365,
+  11.428500001784414,
+  19.578600011300296
+ ],
+ "update_after_pose_edit_ms": [
+  11.255499965045601,
+  8.229900035075843,
+  6.560000008903444
+ ],
+ "add_paths_2bones_ms": 213.07219995651394,
+ "add_paths_handlers": {
+  "frame_change_pre": {
+   ".Motion Paths Bake": 1
+  },
+  "frame_change_post": {
+   ".Motion Paths Bake": 1
+  },
+  "depsgraph_update_pre": {
+   ".Motion Paths Bake": 99
+  },
+  "depsgraph_update_post": {
+   ".Motion Paths Bake": 99
+  }
+ },
+ "playhead_before_after": [
+  10,
+  10
+ ],
+ "unkeyed_chest_kept": true,
+ "scenes_after": [
+  "Scene"
+ ],
+ "emp_calls_after_add": {
+  "schedule_rebake": 0,
+  "core_bake": 1,
+  "step_aux": 1,
+  "step_scene": 0,
+  "aux_objs": [
+   "rig"
+  ],
+  "dg_objs": [
+   "rig"
+  ],
+  "dg_ids_count": 134
+ },
+ "next_update_after_add_ms": 20.463199994992465,
+ "next_update_handlers": {
+  "depsgraph_update_pre": {
+   "Scene": 1
+  },
+  "depsgraph_update_post": {
+   "Scene": 1
+  }
+ },
+ "second_update_ms": 0.07010000990703702,
+ "api_update_x3": [
+  {
+   "update_ms": 383.0022999900393,
+   "next_user_update_ms": 32.33929997077212,
+   "handlers": {
+    "frame_change_pre": {
+     ".Motion Paths Bake": 1
+    },
+    "frame_change_post": {
+     ".Motion Paths Bake": 1
+    },
+    "depsgraph_update_pre": {
+     ".Motion Paths Bake": 99,
+     "Scene": 1
+    },
+    "depsgraph_update_post": {
+     ".Motion Paths Bake": 99,
+     "Scene": 1
+    }
+   }
+  },
+  {
+   "update_ms": 597.6187000051141,
+   "next_user_update_ms": 45.416300010401756,
+   "handlers": {
+    "frame_change_pre": {
+     ".Motion Paths Bake": 1
+    },
+    "frame_change_post": {
+     ".Motion Paths Bake": 1
+    },
+    "depsgraph_update_pre": {
+     ".Motion Paths Bake": 99,
+     "Scene": 1
+    },
+    "depsgraph_update_post": {
+     ".Motion Paths Bake": 99,
+     "Scene": 1
+    }
+   }
+  },
+  {
+   "update_ms": 563.2082999800332,
+   "next_user_update_ms": 32.59409999009222,
+   "handlers": {
+    "frame_change_pre": {
+     ".Motion Paths Bake": 1
+    },
+    "frame_change_post": {
+     ".Motion Paths Bake": 1
+    },
+    "depsgraph_update_pre": {
+     ".Motion Paths Bake": 99,
+     "Scene": 1
+    },
+    "depsgraph_update_post": {
+     ".Motion Paths Bake": 99,
+     "Scene": 1
+    }
+   }
+  }
+ ],
+ "after_frame_set": {
+  "schedule_rebake": 0,
+  "handlers": {
+   "frame_change_pre": {
+    "Scene": 1
+   },
+   "frame_change_post": {
+    "Scene": 1
+   }
+  }
+ },
+ "after_pose_edit": {
+  "schedule_rebake": 1,
+  "handlers": {
+   "depsgraph_update_pre": {
+    "Scene": 1
+   },
+   "depsgraph_update_post": {
+    "Scene": 1
+   }
+  },
+  "due": 1796590654.220847
+ },
+ "after_key_insert": {
+  "schedule_rebake": 1,
+  "handlers": {
+   "depsgraph_update_pre": {
+    "Scene": 1
+   },
+   "depsgraph_update_post": {
+    "Scene": 1
+   }
+  },
+  "due": 1796590654.2213895
+ },
+ "emp_calls_end": {
+  "schedule_rebake": 6,
+  "core_bake": 4,
+  "step_aux": 4,
+  "step_scene": 0,
+  "aux_objs": [
+   "rig"
+  ],
+  "dg_objs": [
+   "rig"
+  ],
+  "dg_ids_count": 134
+ },
+ "timers_note": "bpy.app.timers do not run in -b script mode: a scheduled rebake is counted, not executed",
+ "native_paths_calculate_x3": [
+  {
+   "ms": 479.8543000360951,
+   "ret": [
+    "FINISHED"
+   ],
+   "handlers": {
+    "depsgraph_update_pre": {
+     "Scene": 2
+    },
+    "depsgraph_update_post": {
+     "Scene": 2
+    }
+   },
+   "next_user_update_ms": 0.016099947970360518
+  },
+  {
+   "ms": 435.1141999941319,
+   "ret": [
+    "FINISHED"
+   ],
+   "handlers": {
+    "depsgraph_update_pre": {
+     "Scene": 1
+    },
+    "depsgraph_update_post": {
+     "Scene": 1
+    }
+   },
+   "next_user_update_ms": 0.012499978765845299
+  },
+  {
+   "ms": 393.8147999579087,
+   "ret": [
+    "FINISHED"
+   ],
+   "handlers": {
+    "depsgraph_update_pre": {
+     "Scene": 1
+    },
+    "depsgraph_update_post": {
+     "Scene": 1
+    }
+   },
+   "next_user_update_ms": 0.010599964298307896
+  }
+ ],
+ "add_paths_repeat_ms": [
+  463.43929995782673,
+  318.5475000063889
+ ]
+}

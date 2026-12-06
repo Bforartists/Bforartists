@@ -1,0 +1,65 @@
+{
+ "file": "D:\\LIBRARY\\RIGS\\Mixamo\\Ch29_nonPBR.fbx",
+ "mode": "droptiny",
+ "app": "5.4.0 Alpha",
+ "hash": "eee8ff2b189a",
+ "objects": [
+  {
+   "name": "Armature",
+   "type": "ARMATURE",
+   "scale": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "rot": [
+    90.0,
+    -0.0,
+    0.0
+   ],
+   "parent": null,
+   "dims": [
+    1.447,
+    1.83,
+    0.232
+   ],
+   "verts": null,
+   "mods": null
+  },
+  {
+   "name": "Ch29",
+   "type": "MESH",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "parent": "Armature",
+   "dims": [
+    1.403,
+    1.6,
+    0.292
+   ],
+   "verts": 18705,
+   "mods": [
+    "ARMATURE"
+   ]
+  }
+ ],
+ "scene_fps": 30,
+ "dissolve_degenerate_removed_verts": 0,
+ "ui_after_dissolve_degenerate": {
+  "label": "after dissolve degenerate",
+  "result": [
+   "FINISHED"
+  ],
+  "weighted": 0,
+  "verts": 18705,
+  "secs": 0.15006249997531995
+ }
+}

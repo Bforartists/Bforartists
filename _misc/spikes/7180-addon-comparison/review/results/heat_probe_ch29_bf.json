@@ -1,0 +1,309 @@
+{
+ "file": "D:\\LIBRARY\\RIGS\\Mixamo\\Ch29_nonPBR.fbx",
+ "mode": "probe",
+ "app": "5.4.0 Alpha",
+ "hash": "eee8ff2b189a",
+ "objects": [
+  {
+   "name": "Armature",
+   "type": "ARMATURE",
+   "scale": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "rot": [
+    90.0,
+    -0.0,
+    0.0
+   ],
+   "parent": null,
+   "dims": [
+    1.447,
+    1.83,
+    0.232
+   ],
+   "verts": null,
+   "mods": null
+  },
+  {
+   "name": "Ch29",
+   "type": "MESH",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "parent": "Armature",
+   "dims": [
+    1.403,
+    1.6,
+    0.292
+   ],
+   "verts": 18705,
+   "mods": [
+    "ARMATURE"
+   ]
+  }
+ ],
+ "scene_fps": 30,
+ "heat_inputs": {
+  "verts": 18705,
+  "tris": 37098,
+  "tiny_tris": 740,
+  "tiny_tri_min_clen": 2.356995079023325e-09,
+  "edge_len_median": 0.006500365204723332,
+  "verts_with_source": 13269,
+  "verts_without_source": 5436,
+  "shells": 33,
+  "shells_without_source": [
+   {
+    "n": 320,
+    "with_source": 0,
+    "in_tris": 320,
+    "zmin": 1.4095162153244019,
+    "zmax": 1.4709699153900146,
+    "center": [
+     0.038,
+     -0.123,
+     1.44
+    ]
+   },
+   {
+    "n": 320,
+    "with_source": 0,
+    "in_tris": 320,
+    "zmin": 1.4095158576965332,
+    "zmax": 1.470969796180725,
+    "center": [
+     -0.038,
+     -0.123,
+     1.44
+    ]
+   },
+   {
+    "n": 82,
+    "with_source": 0,
+    "in_tris": 82,
+    "zmin": 1.4479005336761475,
+    "zmax": 1.4655309915542603,
+    "center": [
+     0.084,
+     -0.067,
+     1.457
+    ]
+   },
+   {
+    "n": 42,
+    "with_source": 0,
+    "in_tris": 42,
+    "zmin": 1.4337350130081177,
+    "zmax": 1.4345940351486206,
+    "center": [
+     -0.0,
+     -0.124,
+     1.434
+    ]
+   },
+   {
+    "n": 41,
+    "with_source": 0,
+    "in_tris": 41,
+    "zmin": 1.410820722579956,
+    "zmax": 1.4697200059890747,
+    "center": [
+     0.038,
+     -0.123,
+     1.44
+    ]
+   },
+   {
+    "n": 41,
+    "with_source": 0,
+    "in_tris": 41,
+    "zmin": 1.410820722579956,
+    "zmax": 1.4697200059890747,
+    "center": [
+     -0.038,
+     -0.123,
+     1.44
+    ]
+   }
+  ],
+  "shells_top": [
+   {
+    "n": 10959,
+    "with_source": 9854,
+    "in_tris": 10959,
+    "zmin": 0.0706929937005043,
+    "zmax": 1.5980420112609863,
+    "center": [
+     0.001,
+     -0.034,
+     1.142
+    ]
+   },
+   {
+    "n": 1198,
+    "with_source": 1067,
+    "in_tris": 1198,
+    "zmin": 1.2182929515838623,
+    "zmax": 1.259588360786438,
+    "center": [
+     -0.639,
+     -0.04,
+     1.244
+    ]
+   },
+   {
+    "n": 1198,
+    "with_source": 1070,
+    "in_tris": 1198,
+    "zmin": 1.2182927131652832,
+    "zmax": 1.259588360786438,
+    "center": [
+     0.639,
+     -0.04,
+     1.244
+    ]
+   },
+   {
+    "n": 536,
+    "with_source": 63,
+    "in_tris": 536,
+    "zmin": 0.5316668748855591,
+    "zmax": 0.6167275309562683,
+    "center": [
+     0.127,
+     -0.039,
+     0.589
+    ]
+   },
+   {
+    "n": 432,
+    "with_source": 257,
+    "in_tris": 432,
+    "zmin": -2.0336472505988468e-09,
+    "zmax": 0.14468689262866974,
+    "center": [
+     0.089,
+     -0.037,
+     0.051
+    ]
+   },
+   {
+    "n": 432,
+    "with_source": 257,
+    "in_tris": 432,
+    "zmin": -1.8319367134367326e-09,
+    "zmax": 0.14493130147457123,
+    "center": [
+     -0.089,
+     -0.037,
+     0.051
+    ]
+   },
+   {
+    "n": 370,
+    "with_source": 70,
+    "in_tris": 370,
+    "zmin": 1.4426180124282837,
+    "zmax": 1.4448301792144775,
+    "center": [
+     0.041,
+     -0.104,
+     1.444
+    ]
+   },
+   {
+    "n": 370,
+    "with_source": 67,
+    "in_tris": 370,
+    "zmin": 1.4426180124282837,
+    "zmax": 1.4448301792144775,
+    "center": [
+     -0.041,
+     -0.104,
+     1.444
+    ]
+   },
+   {
+    "n": 322,
+    "with_source": 74,
+    "in_tris": 322,
+    "zmin": 1.4561927318572998,
+    "zmax": 1.4648469686508179,
+    "center": [
+     -0.043,
+     -0.107,
+     1.461
+    ]
+   },
+   {
+    "n": 322,
+    "with_source": 76,
+    "in_tris": 322,
+    "zmin": 1.456193208694458,
+    "zmax": 1.4648469686508179,
+    "center": [
+     0.043,
+     -0.107,
+     1.461
+    ]
+   },
+   {
+    "n": 320,
+    "with_source": 0,
+    "in_tris": 320,
+    "zmin": 1.4095162153244019,
+    "zmax": 1.4709699153900146,
+    "center": [
+     0.038,
+     -0.123,
+     1.44
+    ]
+   },
+   {
+    "n": 320,
+    "with_source": 0,
+    "in_tris": 320,
+    "zmin": 1.4095158576965332,
+    "zmax": 1.470969796180725,
+    "center": [
+     -0.038,
+     -0.123,
+     1.44
+    ]
+   }
+  ],
+  "loose_verts_not_in_tris": 0,
+  "bones": 65,
+  "bone_len_min": 0.015550599073254978,
+  "world_height": 1.5980420132946336,
+  "secs": 0.5095228999853134
+ },
+ "ui_as_imported": {
+  "label": "as imported, UI path",
+  "result": [
+   "FINISHED"
+  ],
+  "weighted": 0,
+  "verts": 18705,
+  "secs": 0.19888909999281168
+ },
+ "deleted_sourceless_verts": 846,
+ "ui_after_deleting_sourceless_shells": {
+  "label": "after deleting 846 verts of source-less shells",
+  "result": [
+   "FINISHED"
+  ],
+  "weighted": 15315,
+  "verts": 17859,
+  "secs": 1.1042047000373714
+ }
+}

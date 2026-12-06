@@ -1,0 +1,79 @@
+{
+ "file": "D:\\LIBRARY\\RIGS\\Mixamo\\Ch29_nonPBR.fbx",
+ "mode": "largest",
+ "app": "5.4.0 Alpha",
+ "hash": "eee8ff2b189a",
+ "objects": [
+  {
+   "name": "Armature",
+   "type": "ARMATURE",
+   "scale": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "rot": [
+    90.0,
+    -0.0,
+    0.0
+   ],
+   "parent": null,
+   "dims": [
+    1.447,
+    1.83,
+    0.232
+   ],
+   "verts": null,
+   "mods": null
+  },
+  {
+   "name": "Ch29",
+   "type": "MESH",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "parent": "Armature",
+   "dims": [
+    1.403,
+    1.6,
+    0.292
+   ],
+   "verts": 18705,
+   "mods": [
+    "ARMATURE"
+   ]
+  }
+ ],
+ "scene_fps": 30,
+ "largest_only_inputs": {
+  "verts": 10959,
+  "tris": 21878,
+  "tiny_tris": 0,
+  "tiny_tri_min_clen": 6.349191315906293e-07,
+  "edge_len_median": 0.009318956217618954,
+  "verts_with_source": 10055,
+  "verts_without_source": 904,
+  "shells": 1,
+  "shells_without_source": [],
+  "loose_verts_not_in_tris": 0,
+  "bones": 65,
+  "bone_len_min": 0.015550599073254978,
+  "world_height": 1.527349017560482
+ },
+ "ui_largest_only": {
+  "label": "largest shell only (10959 verts)",
+  "result": [
+   "FINISHED"
+  ],
+  "weighted": 10959,
+  "verts": 10959,
+  "secs": 0.49363380001159385
+ }
+}

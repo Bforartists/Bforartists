@@ -1,0 +1,101 @@
+{
+ "char": "ch29",
+ "condition": "clean",
+ "mesh": "Ch29",
+ "verts": 18705,
+ "polys": 18729,
+ "n_shells_original": null,
+ "deform_bones": 65,
+ "height_m": 1.5980420132946336,
+ "verts_after_condition": 18705,
+ "shells": 33,
+ "non_manifold_edges": 200,
+ "methods": {
+  "native_auto": {
+   "info": {
+    "op": [
+     "FINISHED"
+    ],
+    "n_vertex_groups_created": 65,
+    "n_groups_with_any_weight": 0
+   },
+   "seconds": 0.6713353000232019,
+   "weights": {
+    "unweighted_total": 18705,
+    "unweighted_orig_verts": 18705,
+    "unweighted_orig_pct": 100.0,
+    "not_normalised": 0,
+    "avg_influences": 0.0,
+    "l1_mean": 1.0,
+    "dominant_bone_mismatch_pct": 100.0,
+    "finger_dominant_mismatch_pct": 100.0,
+    "finger_verts": 1820,
+    "opposite_side_weight_mean": 0.0,
+    "opposite_side_weight_mean_authored": 0.005449204160967133,
+    "opposite_side_verts_over_0_1_pct": 0.0
+   },
+   "pose_error_vs_authored": {
+    "p1": {
+     "mean_mm": 202.82820817422598,
+     "p95_mm": 479.6422372533471,
+     "max_mm": 556.598465086969,
+     "mean_pct_height": 12.692295101557523,
+     "p95_pct_height": 30.01436966381651,
+     "max_pct_height": 34.83002702409852
+    },
+    "p2": {
+     "mean_mm": 554.5218284525948,
+     "p95_mm": 853.3826152595277,
+     "max_mm": 1024.3853045882654,
+     "mean_pct_height": 34.70007821066947,
+     "p95_pct_height": 53.40176341798019,
+     "max_pct_height": 64.1025264708981
+    }
+   }
+  },
+  "native_fill": {
+   "error": "TypeError('list indices must be integers or slices, not NoneType')",
+   "trace": "Traceback (most recent call last):\n  File \"D:\\bfa_spikes_work\\7180-addon-comparison\\review\\scripts\\w_weights_scaled.py\", line 290, in <module>\n    elif m == 'native_fill': ob, info, dt = method_native_fill()\n                                            ~~~~~~~~~~~~~~~~~~^^\n  File \"D:\\bfa_spikes_work\\7180-addon-comparison\\review\\scripts\\w_weights_scaled.py\", line 202, in method_native_fill\n    for n, x in W[wv[k]].items(): gi[n].add([i], x, 'REPLACE')\n                  ~~^^^\nTypeError: list indices must be integers or slices, not NoneType\n"
+  },
+  "shd": {
+   "info": {
+    "returncode": 0,
+    "stdout_tail": "Diffuse pass: 40\r\nDiffuse pass: 41\r\nDiffuse pass: 42\r\nDiffuse pass: 43\r\nDiffuse pass: 44\r\nDiffuse pass: 45\r\nDiffuse pass: 46\r\nDiffuse pass: 47\r\nDiffuse pass: 48\r\nDiffuse pass: 49\r\nDiffuse pass: 50\r\nGenerating weight for vertices...\r\nExporting bone weights...\r\nRunning Time : 0 minutes and 0 seconds\r\n",
+    "stderr_tail": ""
+   },
+   "seconds": 0.6567295999848284,
+   "weights": {
+    "unweighted_total": 0,
+    "unweighted_orig_verts": 0,
+    "unweighted_orig_pct": 0.0,
+    "not_normalised": 0,
+    "avg_influences": 2.534081796311147,
+    "l1_mean": 0.20186389923755832,
+    "dominant_bone_mismatch_pct": 9.585672280139,
+    "finger_dominant_mismatch_pct": 17.857142857142858,
+    "finger_verts": 1820,
+    "opposite_side_weight_mean": 0.002479718985476355,
+    "opposite_side_weight_mean_authored": 0.005449204160967133,
+    "opposite_side_verts_over_0_1_pct": 0.714196216013031
+   },
+   "pose_error_vs_authored": {
+    "p1": {
+     "mean_mm": 1.0344894906102116,
+     "p95_mm": 5.9800066072228235,
+     "max_mm": 36.084726973182484,
+     "mean_pct_height": 0.0647348118512502,
+     "p95_pct_height": 0.3742083473070917,
+     "max_pct_height": 2.2580587164155794
+    },
+    "p2": {
+     "mean_mm": 1.0196646091852712,
+     "p95_mm": 6.187242472182701,
+     "max_mm": 26.511832585300457,
+     "mean_pct_height": 0.0638071215088432,
+     "p95_pct_height": 0.3871764584853846,
+     "max_pct_height": 1.6590197482131168
+    }
+   }
+  }
+ }
+}

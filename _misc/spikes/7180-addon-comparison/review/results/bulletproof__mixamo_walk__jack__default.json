@@ -1,0 +1,25 @@
+{
+ "tool": "bulletproof",
+ "src": "mixamo_walk",
+ "tgt": "jack",
+ "variant": "default",
+ "app": "5.4.0 Alpha",
+ "fps_before_imports": 24,
+ "fps_after_imports": 30,
+ "frames": [
+  1,
+  42
+ ],
+ "ikfk_before": {
+  "upper_arm_parent.L[\"IK_FK\"]": 0.0,
+  "upper_arm_parent.L[\"IK_parent\"]": 1.0,
+  "upper_arm_parent.R[\"IK_FK\"]": 0.0,
+  "upper_arm_parent.R[\"IK_parent\"]": 1.0,
+  "thigh_parent.L[\"IK_FK\"]": 0.0,
+  "thigh_parent.L[\"IK_parent\"]": 1.0,
+  "thigh_parent.R[\"IK_FK\"]": 0.0,
+  "thigh_parent.R[\"IK_parent\"]": 1.0
+ },
+ "error": "RuntimeError(\"Error: 'TGT_jack' looks like a Rigify rig but lacks the controls spine_fk, spine_fk.001, spine_fk.002, spine_fk.003. Only rigs generated with the standard spine can be retargeted onto.\\n\")",
+ "trace": "Traceback (most recent call last):\n  File \"D:\\bfa_spikes_work\\7180-addon-comparison\\review\\scripts\\rt_probe.py\", line 136, in <module>\n    r = bpy.ops.bpr.retarget(); res['op'] = list(r); res['report'] = s.last_report\nRuntimeError: Error: 'TGT_jack' looks like a Rigify rig but lacks the controls spine_fk, spine_fk.001, spine_fk.002, spine_fk.003. Only rigs generated with the standard spine can be retargeted onto.\n\n"
+}

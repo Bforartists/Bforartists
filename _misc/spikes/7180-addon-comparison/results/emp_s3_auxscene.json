@@ -1,0 +1,23 @@
+{
+ "scenario": "emp_s3_auxscene",
+ "calls": {
+  "aux_scene": 1,
+  "drop_aux": 1,
+  "aux_names": [
+   ".Motion Paths Bake"
+  ],
+  "scenes_seen": [
+   ".Motion Paths Bake",
+   "Scene"
+  ]
+ },
+ "playhead_before_after": [
+  42,
+  42
+ ],
+ "scenes_after": [
+  "Scene"
+ ],
+ "unkeyed_value_kept_after_update": true,
+ "playhead_after_update": 10
+}

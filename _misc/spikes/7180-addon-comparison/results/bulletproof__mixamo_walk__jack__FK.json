@@ -1,0 +1,30 @@
+{
+ "tool": "bulletproof_retarget",
+ "src": "mixamo_walk",
+ "tgt": "jack",
+ "control_mode": "FK",
+ "addon_enabled": true,
+ "frames": [
+  1,
+  42
+ ],
+ "setup_seconds": 0.013031700043939054,
+ "mapping": {
+  "detected_source": "MIXAMO",
+  "detected_target": "RIGIFY",
+  "source_score": 1.0,
+  "target_score": 1.0,
+  "mapped_both": 52,
+  "only_src": 0,
+  "only_tgt": 1,
+  "missing_core": [],
+  "items_total": 68,
+  "items_with_both": 52
+ },
+ "manual_steps": [
+  "select two rigs (or set pointers)",
+  "press Retarget"
+ ],
+ "error": "RuntimeError(\"Error: 'TGT_jack' looks like a Rigify rig but lacks the controls spine_fk, spine_fk.001, spine_fk.002, spine_fk.003. Only rigs generated with the standard spine can be retargeted onto.\\n\")",
+ "trace": "Traceback (most recent call last):\n  File \"D:\\bfa_spikes_work\\7180-addon-comparison\\scripts\\rt_bulletproof.py\", line 37, in <module>\n    r = bpy.ops.bpr.retarget()\nRuntimeError: Error: 'TGT_jack' looks like a Rigify rig but lacks the controls spine_fk, spine_fk.001, spine_fk.002, spine_fk.003. Only rigs generated with the standard spine can be retargeted onto.\n\n"
+}

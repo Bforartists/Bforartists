@@ -1,0 +1,85 @@
+{
+ "app": "5.4.0 Alpha",
+ "max_diff_mm": 0.0,
+ "scene_keys": [],
+ "scene_idprops_emp": null,
+ "scenes": [
+  "Scene"
+ ],
+ "texts": [
+  "rig_ui.py"
+ ],
+ "object_keys": [
+  "rig_ui"
+ ],
+ "data_keys": [
+  "rig_id"
+ ],
+ "action_keys": [
+  "bpr_output"
+ ],
+ "constraints": 533,
+ "drivers": 114,
+ "handlers": {
+  "exit_pre": 1,
+  "load_post": 2,
+  "load_pre": 2,
+  "save_post": 1,
+  "translation_update_post": 1,
+  "version_update": 1
+ },
+ "bone_custom_props": [
+  "eyes_follow",
+  "neck_follow",
+  "head_follow",
+  "torso_parent",
+  "rubber_tweak",
+  "rubber_tweak",
+  "rubber_tweak",
+  "rubber_tweak",
+  "rubber_tweak",
+  "rubber_tweak",
+  "FK_limb_follow",
+  "IK_FK",
+  "IK_Stretch",
+  "pole_vector",
+  "IK_parent",
+  "pole_parent",
+  "FK_limb_follow",
+  "IK_FK",
+  "IK_Stretch",
+  "pole_vector",
+  "IK_parent",
+  "pole_parent",
+  "mouth_lock",
+  "rubber_tweak",
+  "rubber_tweak",
+  "rubber_tweak",
+  "FK_limb_follow",
+  "IK_FK",
+  "IK_Stretch",
+  "pole_vector",
+  "IK_parent",
+  "pole_parent",
+  "finger_curve",
+  "finger_curve",
+  "finger_curve",
+  "finger_curve",
+  "finger_curve",
+  "rubber_tweak",
+  "rubber_tweak",
+  "rubber_tweak",
+  "FK_limb_follow",
+  "IK_FK",
+  "IK_Stretch",
+  "pole_vector",
+  "IK_parent",
+  "pole_parent",
+  "finger_curve",
+  "finger_curve",
+  "finger_curve",
+  "finger_curve",
+  "finger_curve"
+ ],
+ "libs": []
+}

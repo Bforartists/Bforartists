@@ -1,0 +1,111 @@
+{
+ "bulletproof__mixamo_walk__rigify__default": {
+  "app": "5.4.0 Alpha",
+  "hash": "fbe82a461016",
+  "enabled_addons": [
+   "bl_pkg",
+   "cycles",
+   "io_anim_bvh",
+   "io_curve_svg",
+   "io_mesh_uv_layout",
+   "io_scene_fbx",
+   "io_scene_gltf2",
+   "pose_library"
+  ],
+  "autoexec": false,
+  "max_pos_diff": 0.0,
+  "max_pos_diff_pct_of_rig_size": 0.0,
+  "max_rot_diff_deg": 0.0,
+  "samples": 6720,
+  "drivers": 114,
+  "python_expr_drivers": 0,
+  "invalid_drivers": 0,
+  "texts": [
+   "rig_ui.py"
+  ],
+  "action_custom_props": [
+   "bpr_output"
+  ]
+ },
+ "bulletproof__mixamo_walk__rigify__IK_LEGS": {
+  "app": "5.4.0 Alpha",
+  "hash": "fbe82a461016",
+  "enabled_addons": [
+   "bl_pkg",
+   "cycles",
+   "io_anim_bvh",
+   "io_curve_svg",
+   "io_mesh_uv_layout",
+   "io_scene_fbx",
+   "io_scene_gltf2",
+   "pose_library"
+  ],
+  "autoexec": false,
+  "max_pos_diff": 0.0,
+  "max_pos_diff_pct_of_rig_size": 0.0,
+  "max_rot_diff_deg": 0.0,
+  "samples": 6720,
+  "drivers": 114,
+  "python_expr_drivers": 0,
+  "invalid_drivers": 0,
+  "texts": [
+   "rig_ui.py"
+  ],
+  "action_custom_props": [
+   "bpr_output"
+  ]
+ },
+ "retarget__mixamo_walk__rigify__default": {
+  "app": "5.4.0 Alpha",
+  "hash": "fbe82a461016",
+  "enabled_addons": [
+   "bl_pkg",
+   "cycles",
+   "io_anim_bvh",
+   "io_curve_svg",
+   "io_mesh_uv_layout",
+   "io_scene_fbx",
+   "io_scene_gltf2",
+   "pose_library"
+  ],
+  "autoexec": false,
+  "max_pos_diff": 0.0,
+  "max_pos_diff_pct_of_rig_size": 0.0,
+  "max_rot_diff_deg": 0.0,
+  "samples": 6720,
+  "drivers": 114,
+  "python_expr_drivers": 0,
+  "invalid_drivers": 0,
+  "texts": [
+   "rig_ui.py"
+  ],
+  "action_custom_props": []
+ },
+ "retarget__mixamo_walk__jack__default": {
+  "app": "5.4.0 Alpha",
+  "hash": "fbe82a461016",
+  "enabled_addons": [
+   "bl_pkg",
+   "cycles",
+   "io_anim_bvh",
+   "io_curve_svg",
+   "io_mesh_uv_layout",
+   "io_scene_fbx",
+   "io_scene_gltf2",
+   "pose_library"
+  ],
+  "autoexec": false,
+  "max_pos_diff": 0.0,
+  "max_pos_diff_pct_of_rig_size": 0.0,
+  "max_rot_diff_deg": 0.0,
+  "samples": 2982,
+  "drivers": 90,
+  "python_expr_drivers": 0,
+  "invalid_drivers": 1,
+  "texts": [
+   "Greetings",
+   "rig_ui.py"
+  ],
+  "action_custom_props": []
+ }
+}

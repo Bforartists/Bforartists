@@ -1,0 +1,185 @@
+{
+ "subdiv": 0,
+ "note": "busy machine (C++ builds): timings noisy; file units (Jack ~19 units tall)",
+ "jack_mesh_verts_eval": 2992,
+ "rig_height_units": 20.216720581054688,
+ "IK_FK_initial": 0.0,
+ "org_forearm_tail_vs_fk_tail_by_IK_FK": {
+  "0.0": 1.9397811636236506,
+  "1.0": 1.1920928955078125e-07
+ },
+ "FK_value": 1.0,
+ "emp_add_paths_2_ms_x3": [
+  352.7315999963321,
+  124.73029998363927,
+  607.9429999808781
+ ],
+ "emp_add_paths_handlers_last": {
+  "frame_change_pre": {
+   ".Motion Paths Bake": 1
+  },
+  "frame_change_post": {
+   ".Motion Paths Bake": 1
+  },
+  "depsgraph_update_pre": {
+   ".Motion Paths Bake": 99
+  },
+  "depsgraph_update_post": {
+   ".Motion Paths Bake": 99
+  }
+ },
+ "user_update_after_bake_ms": 14.218600001186132,
+ "aux_contents": {
+  "aux_linked": [
+   "Jack Controls",
+   "Camera"
+  ],
+  "aux_dg_objects": [
+   "Camera",
+   "Jack Controls"
+  ],
+  "aux_dg_ids": 144
+ },
+ "native_paths_calculate_x3": [
+  {
+   "ms": 597.4222000222653,
+   "handlers": {
+    "depsgraph_update_pre": {
+     "Scene": 2
+    },
+    "depsgraph_update_post": {
+     "Scene": 2
+    }
+   }
+  },
+  {
+   "ms": 347.20979997655377,
+   "handlers": {
+    "depsgraph_update_pre": {
+     "Scene": 1
+    },
+    "depsgraph_update_post": {
+     "Scene": 1
+    }
+   }
+  },
+  {
+   "ms": 92.08339999895543,
+   "handlers": {
+    "depsgraph_update_pre": {
+     "Scene": 1
+    },
+    "depsgraph_update_post": {
+     "Scene": 1
+    }
+   }
+  }
+ ],
+ "cases": [
+  {
+   "bone": "hand_ik.L",
+   "mode": "LOCATION",
+   "IK_FK": 0.0,
+   "what": "IK control itself (arm in IK)",
+   "locked": null,
+   "emp_point_vs_actual_before": 0.000253523853908807,
+   "move_key_ms": 10.40389999980107,
+   "returned_vs_actual_pct_H": 0.0002581047682418958,
+   "actual_vs_target_pct_H": 5.325307073325099e-06,
+   "emp_path_vs_actual_after_pct_H": 0.0002581047682418958,
+   "requested_move_pct_H": 4.242640756488958,
+   "actual_move_pct_H": 4.242635428609474,
+   "visible_hand_moved_pct_H": 4.242020101332211,
+   "visible_forearm_tip_moved_pct_H": 3.228976225150062
+  },
+  {
+   "bone": "foot_ik.L",
+   "mode": "LOCATION",
+   "IK_FK": 0.0,
+   "what": "IK foot control (leg in IK by file default)",
+   "locked": null,
+   "emp_point_vs_actual_before": 0.00027788876049953,
+   "move_key_ms": 8.878299966454506,
+   "returned_vs_actual_pct_H": 0.00028846941650611347,
+   "actual_vs_target_pct_H": 1.1793138167274626e-06,
+   "emp_path_vs_actual_after_pct_H": 0.00028846941650611347,
+   "requested_move_pct_H": 4.242640756488958,
+   "actual_move_pct_H": 4.242640842422609,
+   "visible_hand_moved_pct_H": 0.0,
+   "visible_forearm_tip_moved_pct_H": 0.0
+  },
+  {
+   "bone": "forearm_fk.L",
+   "mode": "ROTATION",
+   "IK_FK": 1.0,
+   "what": "FK forearm, arm in FK",
+   "locked": null,
+   "emp_point_vs_actual_before": 0.00032253114460349365,
+   "move_key_ms": 20.78570000594482,
+   "returned_vs_actual_pct_H": 0.00027874514063308943,
+   "actual_vs_target_pct_H": 3.54926912801457,
+   "emp_path_vs_actual_after_pct_H": 0.00027874514063308943,
+   "requested_move_pct_H": 4.242640756488958,
+   "actual_move_pct_H": 2.0759203355847022,
+   "visible_hand_moved_pct_H": 2.075920034885736,
+   "visible_forearm_tip_moved_pct_H": 1.0379565335436098
+  },
+  {
+   "bone": "forearm_fk.L",
+   "mode": "ROTATION",
+   "IK_FK": 0.0,
+   "what": "FK forearm, arm in IK (FK control is not what the mesh follows)",
+   "locked": null,
+   "emp_point_vs_actual_before": 0.00027874514063308943,
+   "move_key_ms": 20.323999982792884,
+   "returned_vs_actual_pct_H": 0.00021194228976666144,
+   "actual_vs_target_pct_H": 3.8239729149132367,
+   "emp_path_vs_actual_after_pct_H": 0.00021194228976666144,
+   "requested_move_pct_H": 4.242640756488958,
+   "actual_move_pct_H": 1.6285918941458692,
+   "visible_hand_moved_pct_H": 0.0,
+   "visible_forearm_tip_moved_pct_H": 0.0
+  },
+  {
+   "bone": "DEF-forearm.L",
+   "mode": "ROTATION",
+   "IK_FK": 0.0,
+   "what": "deform bone driven by Copy Transforms + Stretch To",
+   "locked": null,
+   "emp_point_vs_actual_before": 0.00032908132948502173,
+   "move_key_ms": 43.52050001034513,
+   "returned_vs_actual_pct_H": 2.923875672792386,
+   "actual_vs_target_pct_H": 4.242640412754996,
+   "emp_path_vs_actual_after_pct_H": 2.923875672792386,
+   "requested_move_pct_H": 4.242640756488958,
+   "actual_move_pct_H": 0.0,
+   "visible_hand_moved_pct_H": 0.0,
+   "visible_forearm_tip_moved_pct_H": 0.0
+  },
+  {
+   "bone": "MCH-forearm_ik.L",
+   "mode": "ROTATION",
+   "IK_FK": 0.0,
+   "what": "IK-chain bone (IK constraint owner)",
+   "locked": null,
+   "emp_point_vs_actual_before": 0.00024883311938378943,
+   "move_key_ms": 13.991100015118718,
+   "returned_vs_actual_pct_H": 3.377668772646409,
+   "actual_vs_target_pct_H": 4.242643678227992,
+   "emp_path_vs_actual_after_pct_H": 3.377668772646409,
+   "requested_move_pct_H": 4.242640756488958,
+   "actual_move_pct_H": 1.7372377327135512e-05,
+   "visible_hand_moved_pct_H": 1.5331079617457015e-05,
+   "visible_forearm_tip_moved_pct_H": 2.7228169945191777e-05
+  },
+  {
+   "bone": "ORG-hand.L",
+   "mode": "LOCATION",
+   "IK_FK": 0.0,
+   "what": "ORG hand, Copy Transforms (2x) - should be locked",
+   "locked": "Connected bone: its location can't move. Press 2 to edit Rotation",
+   "emp_point_vs_actual_before": 0.00023324862682802525,
+   "error": "RuntimeError(\"The location path of Jack Controls ORG-hand.L is locked: Connected bone: its location can't move. Press 2 to edit Rotation\")"
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+{
+ "file": "D:\\LIBRARY\\RIGS\\Mixamo\\Ch29_nonPBR.fbx",
+ "mode": "eyesonly",
+ "app": "5.4.0 Alpha",
+ "hash": "eee8ff2b189a",
+ "objects": [
+  {
+   "name": "Armature",
+   "type": "ARMATURE",
+   "scale": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "rot": [
+    90.0,
+    -0.0,
+    0.0
+   ],
+   "parent": null,
+   "dims": [
+    1.447,
+    1.83,
+    0.232
+   ],
+   "verts": null,
+   "mods": null
+  },
+  {
+   "name": "Ch29",
+   "type": "MESH",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "parent": "Armature",
+   "dims": [
+    1.403,
+    1.6,
+    0.292
+   ],
+   "verts": 18705,
+   "mods": [
+    "ARMATURE"
+   ]
+  }
+ ],
+ "scene_fps": 30,
+ "one_sourceless_shell_each": [
+  {
+   "label": "only one source-less shell kept (82 verts)",
+   "result": [
+    "FINISHED"
+   ],
+   "weighted": 0,
+   "verts": 17941,
+   "secs": 0.13802920002490282
+  },
+  {
+   "label": "only one source-less shell kept (42 verts)",
+   "result": [
+    "FINISHED"
+   ],
+   "weighted": 15315,
+   "verts": 17901,
+   "secs": 0.7787122000008821
+  },
+  {
+   "label": "only one source-less shell kept (41 verts)",
+   "result": [
+    "FINISHED"
+   ],
+   "weighted": 15315,
+   "verts": 17900,
+   "secs": 0.820472699997481
+  },
+  {
+   "label": "only one source-less shell kept (41 verts)",
+   "result": [
+    "FINISHED"
+   ],
+   "weighted": 15315,
+   "verts": 17900,
+   "secs": 0.7857600999996066
+  },
+  {
+   "label": "only one source-less shell kept (320 verts)",
+   "result": [
+    "FINISHED"
+   ],
+   "weighted": 15315,
+   "verts": 18179,
+   "secs": 0.887230799999088
+  },
+  {
+   "label": "only one source-less shell kept (320 verts)",
+   "result": [
+    "FINISHED"
+   ],
+   "weighted": 15315,
+   "verts": 18179,
+   "secs": 0.8636917999829166
+  }
+ ]
+}
