@@ -113699,10 +113699,6 @@ msgid "Paste a copy of the strokes copied in Edit Mode at the mouse position wit
 msgstr "每次點擊時，在滑鼠位置貼上在編輯模式下複製的筆觸副本"
 
 # BFA - machine translated, please review
-msgid "Shortcuts from Add-ons"
-msgstr "附加元件的快捷鍵"
-
-# BFA - machine translated, please review
 msgid "Show only the shortcuts that add-ons have added"
 msgstr "僅顯示由附加元件加入的快捷鍵"
 
@@ -113759,3 +113755,130 @@ msgstr "無法復原快捷鍵變更，\"{:s}\" 的快捷鍵已重設"
 # BFA - machine translated, please review
 msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were reset"
 msgstr "無法重做快捷鍵變更，\"{:s}\" 的快捷鍵已重設"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mask Texture Brush Angle"
+msgstr "遮罩紋理筆刷角度"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Weight"
+msgstr "筆刷權重"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Radius"
+msgstr "筆刷半徑"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Color Picker"
+msgstr "揀色器"
+
+# BFA - machine translated, please review
+msgid "Conflicts"
+msgstr "衝突"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show All Conflicts"
+msgstr "顯示所有衝突"
+
+# BFA - machine translated, please review
+msgid "Conflicts: {:d}"
+msgstr "衝突:{:d}"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which is listed first and runs instead"
+msgstr "與「{:s}」使用相同的按鍵,它排在前面,會取代本快捷鍵執行"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which are listed first and run instead"
+msgstr "與「{:s}」等 {:d} 個使用相同的按鍵,它們排在前面,會取代本快捷鍵執行"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which only runs when this one can't"
+msgstr "與「{:s}」使用相同的按鍵,僅在本快捷鍵無法執行時才會執行"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which only run when this one can't"
+msgstr "與「{:s}」等 {:d} 個使用相同的按鍵,僅在本快捷鍵無法執行時才會執行"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\", which runs instead"
+msgstr "與「{:s}」使用相同的按鍵,它會取代本快捷鍵執行"
+
+# BFA - machine translated, please review
+msgid "Same key as \"{:s}\" and {:d} more, which run instead"
+msgstr "與「{:s}」等 {:d} 個使用相同的按鍵,它們會取代本快捷鍵執行"
+
+# BFA - machine translated, please review
+msgid "Disable \"{:s}\""
+msgstr "停用「{:s}」"
+
+# BFA - machine translated, please review
+msgid "Disable {:d} Shortcuts"
+msgstr "停用 {:d} 個快捷鍵"
+
+# BFA - machine translated, please review
+msgid "None of your changed or add-on shortcuts share a key"
+msgstr "你變更過或來自附加元件的快捷鍵中,沒有共用同一個按鍵的"
+
+# BFA - machine translated, please review
+msgid "No conflicting shortcut matches the filters"
+msgstr "沒有符合篩選條件的衝突快捷鍵"
+
+# BFA - machine translated, please review
+msgid "Shortcut not found"
+msgstr "找不到快捷鍵"
+
+# BFA - machine translated, please review
+msgid "No shortcut to disable"
+msgstr "沒有可停用的快捷鍵"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Show Shortcut Conflict"
+msgstr "顯示快捷鍵衝突"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Disable Conflicting Shortcuts"
+msgstr "停用衝突的快捷鍵"
+
+# BFA - machine translated, please review
+msgid "Same key as another shortcut of this key map. Click to list them"
+msgstr "與此鍵位映射中的另一個快捷鍵使用相同的按鍵。點擊以列出"
+
+# BFA - machine translated, please review
+msgid "May clash with a shortcut of another key map that is active at the same time. Click to list them"
+msgstr "可能與同時啟用的其他鍵位映射中的快捷鍵衝突。點擊以列出"
+
+# BFA - machine translated, please review
+msgid "Turn off the shortcuts that are listed before this one in its key map and use the same key, so this one runs"
+msgstr "停用此鍵位映射中排在本快捷鍵之前且使用相同按鍵的快捷鍵,讓本快捷鍵可以執行"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut, -1 to show all conflicts"
+msgstr "快捷鍵的識別碼,-1 表示顯示所有衝突"
+
+# BFA - machine translated, please review
+msgid "Identifier of the shortcut to keep"
+msgstr "要保留的快捷鍵的識別碼"
+
+# BFA - machine translated, please review
+msgid "Disabled \"{:s}\""
+msgstr "已停用「{:s}」"
+
+# BFA - machine translated, please review
+msgid "Disabled {:d} shortcuts"
+msgstr "已停用 {:d} 個快捷鍵"
+
+# BFA - machine translated, please review
+msgid "Show only the shortcuts that use the same key as another shortcut, so one of them may never run"
+msgstr "僅顯示與其他快捷鍵使用相同按鍵的快捷鍵,其中一個可能永遠不會執行"
+
+# BFA - machine translated, please review
+msgid "Show all the shortcuts that share a key with another one"
+msgstr "顯示所有與其他快捷鍵共用同一個按鍵的快捷鍵"

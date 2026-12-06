@@ -649,6 +649,7 @@ if(WITH_BLENDER)
       edit_external
       edge_bevel
       edge_crease
+      edge_freestyle
       edge_seam
       edge_sharp
       editmode_hlt
@@ -688,6 +689,7 @@ if(WITH_BLENDER)
 
       # letter f
       face_corner
+      face_freestyle
       face_maps
       face_maps_active
       face_neighbors

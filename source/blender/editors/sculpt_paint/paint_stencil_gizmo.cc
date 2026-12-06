@@ -9,8 +9,27 @@
  * only be moved, rotated and scaled with hotkeys, which are hard to discover. These gizmo groups
  * put a 2D cage on the stencil, one for the brush texture and one for the mask texture, in the
  * 3D View (sculpt, vertex and texture paint) and in the Image Editor (paint mode). They read and
- * write the existing brush settings (`stencil_pos`, `stencil_dimension`, `mtex.rot`), so nothing
- * changes in the file format, and the hotkeys of `BRUSH_OT_stencil_control` keep working.
+ * write the existing brush settings (`stencil_pos`, `stencil_dimension`, `mtex.rot` and the mask
+ * counterparts), so nothing changes in the file format, and the hotkeys of
+ * `BRUSH_OT_stencil_control` keep working.
+ *
+ * Texture paint in the 3D View and paint mode in the Image Editor share one brush, but the stencil
+ * is independent per editor kind (#7231): the Image Editor in paint mode, and everything else
+ * (the 3D View is the default). The brush fields always hold the stencil of the active kind,
+ * which follows the area under the mouse (#ED_paint_stencil_editor_activate), so every consumer
+ * (brush sampling, paint cursor, stencil operators, RNA) reads the brush unchanged. A session
+ * only store, keyed by the brush `session_uid`, holds the stencil of the other kind per texture
+ * paint brush. When the active kind changes the brush fields and the store are swapped. The
+ * store is never saved: a loaded file starts with both editors on the stencil in the brush.
+ *
+ * Known limitations:
+ * - Memfile undo of a local (non-asset) brush can restore the stencil of the other editor into
+ *   the brush, after which both editors show the same stencil.
+ * - What is saved to the file or the brush asset is the 3D View stencil, unless the mouse is in a
+ *   paint mode Image Editor at that moment.
+ * - The angle is only kept per editor while the mapping is Stencil. When the mapping is changed
+ *   to another mode and back, the editor where Stencil is switched on again takes the current
+ *   texture angle, and the other editor the angle it had when it was last entered.
  *
  * The stencil is stored in region pixels (see `paint_draw_tex_overlay`), so the gizmo space is the
  * region space and the view zoom or pan does not move the cage.
@@ -19,6 +38,8 @@
 #include "MEM_guardedalloc.h"
 
 #include "BLI_enum_flags.hh"
+#include "BLI_listbase.hh"
+#include "BLI_map.hh"
 #include "BLI_math_base.hh"
 #include "BLI_math_constants.hh"
 #include "BLI_math_matrix_c.hh"
@@ -31,9 +52,11 @@
 #include "DNA_space_types.h"
 #include "DNA_texture_types.h"
 #include "DNA_view3d_types.h"
+#include "DNA_windowmanager_types.h"
 
 #include "BKE_brush.hh"
 #include "BKE_context.hh"
+#include "BKE_main.hh"
 #include "BKE_paint.hh"
 #include "BKE_paint_types.hh"
 
@@ -69,6 +92,11 @@ struct StencilGizmoGroup {
   /* Refreshed on every refresh / draw preparation, never owned. */
   Brush *brush = nullptr;
   ARegion *region = nullptr;
+  Main *bmain = nullptr;
+  wmWindowManager *wm = nullptr;
+  /** Editor kind of the region (#SPACE_VIEW3D or #SPACE_IMAGE), see the file header. The Image
+   * Editor group only exists in paint mode, see #stencil_poll_image. */
+  int spacetype = SPACE_VIEW3D;
   float area_size[2] = {0.0f, 0.0f};
 
   wmGizmo *gizmo[2] = {nullptr, nullptr};
@@ -167,6 +195,155 @@ bool stencil_any_shown(const StencilContext &stencil_ctx)
 }
 
 /* -------------------------------------------------------------------- */
+/** \name Per Editor Stencil Store
+ * \{ */
+
+/** Stencil transform of one texture slot, the brush fields it mirrors are in region pixels. */
+struct StencilTransform {
+  float pos[2];
+  float dim[2];
+  float rot;
+};
+
+/** Index of an editor kind (#SPACE_VIEW3D or #SPACE_IMAGE) in #StencilInactive::rot_by_kind. */
+int stencil_kind_index(const int kind)
+{
+  return kind == SPACE_IMAGE ? 1 : 0;
+}
+
+/** Stored stencil data per brush, for the brush texture (0) and the mask (1). */
+struct StencilInactive {
+  /** Position and size of the editor kind that is not active (`rot` is not used, see below). */
+  StencilTransform slot[2];
+  /**
+   * Angle of both kinds, `[slot][kind index]`. Kept per kind (not swapped with the position) since
+   * the angle only swaps in Stencil mapping: in the other modes it is a shared texture setting
+   * that must stay untouched. The entry of the active kind is outdated, the brush holds it.
+   */
+  float rot_by_kind[2][2];
+};
+
+/** Editor kind (#SPACE_VIEW3D or #SPACE_IMAGE) whose stencil the brush fields hold. */
+int stencil_active_spacetype = SPACE_VIEW3D;
+
+/** Session only, by `ID::session_uid` (unique per session, so stale entries are harmless). */
+Map<uint, StencilInactive> &stencil_inactive_store()
+{
+  static Map<uint, StencilInactive> store;
+  return store;
+}
+
+StencilTransform stencil_brush_transform_get(const Brush &brush, const bool primary)
+{
+  StencilTransform transform;
+  copy_v2_v2(transform.pos, primary ? brush.stencil_pos : brush.mask_stencil_pos);
+  copy_v2_v2(transform.dim, primary ? brush.stencil_dimension : brush.mask_stencil_dimension);
+  transform.rot = primary ? brush.mtex.rot : brush.mask_mtex.rot;
+  return transform;
+}
+
+void stencil_brush_transform_set(Brush &brush, const bool primary, const StencilTransform &t)
+{
+  copy_v2_v2(primary ? brush.stencil_pos : brush.mask_stencil_pos, t.pos);
+  copy_v2_v2(primary ? brush.stencil_dimension : brush.mask_stencil_dimension, t.dim);
+  (primary ? brush.mtex.rot : brush.mask_mtex.rot) = t.rot;
+}
+
+bool stencil_transform_equal(const StencilTransform &a, const StencilTransform &b)
+{
+  return equals_v2v2(a.pos, b.pos) && equals_v2v2(a.dim, b.dim) && a.rot == b.rot;
+}
+
+/** Swap the brush fields with the stored stencil of the other editor kind, true when changed. */
+bool stencil_swap_brush(Brush &brush, const int old_kind, const int new_kind)
+{
+  StencilInactive &inactive = stencil_inactive_store().lookup_or_add_cb(
+      brush.id.session_uid, [&]() {
+        /* First time this brush is seen: both editors start with the same stencil. */
+        StencilInactive init;
+        for (int i = 0; i < 2; i++) {
+          init.slot[i] = stencil_brush_transform_get(brush, i == 0);
+          init.rot_by_kind[i][0] = init.rot_by_kind[i][1] = init.slot[i].rot;
+        }
+        return init;
+      });
+
+  bool changed = false;
+  for (int i = 0; i < 2; i++) {
+    const bool primary = (i == 0);
+    const MTex &mtex = primary ? brush.mtex : brush.mask_mtex;
+    const StencilTransform current = stencil_brush_transform_get(brush, primary);
+
+    /* Position and size swap in every mapping mode. */
+    StencilTransform next = inactive.slot[i];
+    inactive.slot[i] = current;
+
+    if (mtex.brush_map_mode == MTEX_MAP_MODE_STENCIL) {
+      inactive.rot_by_kind[i][stencil_kind_index(old_kind)] = current.rot;
+      next.rot = inactive.rot_by_kind[i][stencil_kind_index(new_kind)];
+    }
+    else {
+      /* The angle is a normal texture setting for the other mapping modes, shared by both. Leave
+       * it alone in the brush and in the store. */
+      next.rot = current.rot;
+    }
+
+    if (!stencil_transform_equal(current, next)) {
+      stencil_brush_transform_set(brush, primary, next);
+      changed = true;
+    }
+  }
+  return changed;
+}
+
+/** Make \a kind (#SPACE_VIEW3D or #SPACE_IMAGE) the active one, swap texture paint brushes. */
+void stencil_activate_kind(Main *bmain, const int kind)
+{
+  if (kind == stencil_active_spacetype) {
+    return;
+  }
+  if (bmain == nullptr) {
+    return;
+  }
+  const int old_kind = stencil_active_spacetype;
+  stencil_active_spacetype = kind;
+
+  bool changed = false;
+  for (Brush &brush : bmain->brushes) {
+    /* Sculpt and vertex paint brushes are never used in the Image Editor. */
+    if ((brush.ob_mode & OB_MODE_TEXTURE_PAINT) == 0) {
+      continue;
+    }
+    changed |= stencil_swap_brush(brush, old_kind, kind);
+  }
+
+  if (changed) {
+    /* Not an edit, so no unsaved changes tag. Redraws the sidebar fields (Angle). */
+    WM_main_add_notifier(NC_BRUSH | NA_EDITED, nullptr);
+  }
+}
+
+/** The stencil a cage of editor kind \a spacetype shows: the brush when that kind is active. */
+StencilTransform stencil_transform_for_kind(const Brush &brush,
+                                            const bool primary,
+                                            const int spacetype)
+{
+  if (spacetype != stencil_active_spacetype) {
+    if (const StencilInactive *inactive = stencil_inactive_store().lookup_ptr(
+            brush.id.session_uid))
+    {
+      const int slot = primary ? 0 : 1;
+      StencilTransform transform = inactive->slot[slot];
+      transform.rot = inactive->rot_by_kind[slot][stencil_kind_index(spacetype)];
+      return transform;
+    }
+  }
+  return stencil_brush_transform_get(brush, primary);
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
 /** \name Matrix Property Callbacks
  * \{ */
 
@@ -183,15 +360,14 @@ void stencil_prop_matrix_get(const wmGizmo * /*gz*/, wmGizmoProperty *gz_prop, v
     return;
   }
 
-  const float *pos = slot->primary ? brush->stencil_pos : brush->mask_stencil_pos;
-  const float *dim = slot->primary ? brush->stencil_dimension : brush->mask_stencil_dimension;
-  const float angle = slot->primary ? brush->mtex.rot : brush->mask_mtex.rot;
+  const StencilTransform transform = stencil_transform_for_kind(
+      *brush, slot->primary, slot->group->spacetype);
 
   /* The cage has a unit `dimensions`, so the matrix scale is the full size of the stencil. */
-  const float loc[3] = {pos[0], pos[1], 0.0f};
-  const float size[3] = {dim[0] * 2.0f, dim[1] * 2.0f, 1.0f};
+  const float loc[3] = {transform.pos[0], transform.pos[1], 0.0f};
+  const float size[3] = {transform.dim[0] * 2.0f, transform.dim[1] * 2.0f, 1.0f};
   float rot[3][3];
-  axis_angle_to_mat3_single(rot, 'Z', angle);
+  axis_angle_to_mat3_single(rot, 'Z', transform.rot);
   loc_rot_size_to_mat4(matrix, loc, rot, size);
 }
 
@@ -206,6 +382,10 @@ void stencil_prop_matrix_set(const wmGizmo * /*gz*/, wmGizmoProperty *gz_prop, c
   if (!brush) {
     return;
   }
+
+  /* A drag starts under the mouse, which has made this kind active already. Make sure, so the
+   * brush fields hold the stencil that is written. */
+  stencil_activate_kind(group->bmain, group->spacetype);
 
   float loc[3], rot[3][3], size[3];
   mat4_to_loc_rot_size(loc, rot, size, matrix);
@@ -236,16 +416,11 @@ void stencil_prop_matrix_set(const wmGizmo * /*gz*/, wmGizmoProperty *gz_prop, c
     }
   }
 
-  if (slot->primary) {
-    copy_v2_v2(brush->stencil_pos, pos);
-    copy_v2_v2(brush->stencil_dimension, dim);
-    brush->mtex.rot = angle;
-  }
-  else {
-    copy_v2_v2(brush->mask_stencil_pos, pos);
-    copy_v2_v2(brush->mask_stencil_dimension, dim);
-    brush->mask_mtex.rot = angle;
-  }
+  StencilTransform transform;
+  copy_v2_v2(transform.pos, pos);
+  copy_v2_v2(transform.dim, dim);
+  transform.rot = angle;
+  stencil_brush_transform_set(*brush, slot->primary, transform);
 
   BKE_brush_tag_unsaved_changes(brush);
   /* Updates the sidebar fields (e.g. Angle) while dragging. */
@@ -255,6 +430,27 @@ void stencil_prop_matrix_set(const wmGizmo * /*gz*/, wmGizmoProperty *gz_prop, c
    * (as `stencil_control_modal` does). */
   if (group->region) {
     ED_region_tag_redraw(group->region);
+  }
+
+  /* Other regions of the same editor kind (several 3D Views) show the same stencil: redraw them
+   * so their cages follow while dragging. */
+  if (group->wm) {
+    for (wmWindow &win : group->wm->windows) {
+      bScreen *screen = WM_window_get_active_screen(&win);
+      if (screen == nullptr) {
+        continue;
+      }
+      ED_screen_areas_iter (&win, screen, area) {
+        if (area->spacetype != group->spacetype) {
+          continue;
+        }
+        for (ARegion &region : area->regionbase) {
+          if (region.regiontype == RGN_TYPE_WINDOW && &region != group->region) {
+            ED_region_tag_redraw(&region);
+          }
+        }
+      }
+    }
   }
 }
 
@@ -351,6 +547,11 @@ void stencil_update_state(const bContext *C, wmGizmoGroup *gzgroup)
 
   group->brush = stencil_ctx.brush;
   group->region = region;
+  group->bmain = CTX_data_main(C);
+  group->wm = CTX_wm_manager(C);
+  if (const ScrArea *area = CTX_wm_area(C)) {
+    group->spacetype = area->spacetype;
+  }
   if (region) {
     group->area_size[0] = float(region->winx);
     group->area_size[1] = float(region->winy);
@@ -453,6 +654,23 @@ void stencil_gizmo_group_init(wmGizmoGroupType *gzgt)
 /* -------------------------------------------------------------------- */
 /** \name Gizmo Group Types
  * \{ */
+
+void ED_paint_stencil_editor_activate(Main *bmain, const ScrArea *area)
+{
+  if (area == nullptr) {
+    /* The mouse is over no area (e.g. on an edge), keep the current kind. */
+    return;
+  }
+  /* Only an Image Editor in paint mode has a stencil of its own, the same condition as
+   * #stencil_poll_image. Every other area (UV editor, view mode, 3D View, Properties...) uses
+   * the 3D View stencil, which is the one the file and the brush asset keep. */
+  bool use_image = false;
+  if (area->spacetype == SPACE_IMAGE) {
+    const SpaceImage *sima = area->spacedata.first_as<SpaceImage>();
+    use_image = (sima != nullptr && sima->mode == SI_MODE_PAINT);
+  }
+  stencil_activate_kind(bmain, use_image ? SPACE_IMAGE : SPACE_VIEW3D);
+}
 
 void VIEW3D_GGT_paint_stencil(wmGizmoGroupType *gzgt)
 {
