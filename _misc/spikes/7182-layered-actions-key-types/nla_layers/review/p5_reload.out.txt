@@ -1,0 +1,11 @@
+00:00.438  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7182-layered-actions-key-types\nla_layers\review\p5_shot.blend"
+Info: Read library: 'C:\3D_Stuff\bfa_spikes\7182-layered-actions-key-types\nla_layers\review\p5_lib.blend', '//p5_lib.blend', parent '<direct>'
+   strips: [('LibIdle', [('LibIdle', 'LibIdle', 'REPLACE')]), ('ShotBase', [('ShotBase', 'ShotBase', 'REPLACE')]), ('Layer', [('Layer', 'ShotLayer', 'COMBINE')])] blend REPLACE
+reloaded override: Hero tracks: ['LibIdle', 'ShotBase', 'Layer'] tweak: False scene flag: True action: ShotLayer
+   arm rot at 13 after reload: [0.187, -0.6, 0.2] (want 0.3,-0.6,0.2)
+   exit op: {'FINISHED'}
+   after exit: [0.187, -0.6, 0.2]
+   override properties stored: 10
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

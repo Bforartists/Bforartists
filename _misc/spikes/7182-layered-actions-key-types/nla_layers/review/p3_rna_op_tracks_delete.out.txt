@@ -1,0 +1,10 @@
+CASE rna_op_tracks_delete tweak True flag False
+tracks_delete -> {'FINISHED'}
+after delete: tracks ['Base', 'L2'] tweak True
+evaluated
+Error   : EXCEPTION_ACCESS_VIOLATION
+Address : 0x00007FF757B22B53
+Module  : bforartists.exe
+Thread  : 0000d15c
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+Writing: C:\Users\USER\AppData\Local\Temp\bforartists.crash.txt

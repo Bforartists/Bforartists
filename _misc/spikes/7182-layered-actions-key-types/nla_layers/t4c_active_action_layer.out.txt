@@ -1,0 +1,19 @@
+AnimData props: ['action', 'action_extrapolation', 'action_blend_type', 'action_influence', 'action_tweak_storage', 'action_slot_handle_tweak_storage', 'action_slot_handle', 'action_slot', 'action_suitable_slots']
+action_blend_type enum: ['REPLACE', 'COMBINE', 'ADD', 'SUBTRACT', 'MULTIPLY']
+== A. the ACTIVE ACTION above the NLA as a layer (no tweak mode, plain Python)
+PASS A active action COMBINE infl=1.0 keyed (True) final == wanted | measured=[3.0, 2.0, 1.0] predicted=[3.0, 2.0, 1.0]
+      pre-pose [1.0, 0.5, 0.0] key stored in layer action [2.0, 1.5, 1.0]
+PASS A active action COMBINE infl=0.5 keyed (True) final == wanted | measured=[3.0, 2.0, 1.0] predicted=[3.0, 2.0, 1.0]
+      pre-pose [1.0, 0.5, 0.0] key stored in layer action [4.0, 3.0, 2.0]
+PASS A active action ADD infl=1.0 keyed (True) final == wanted | measured=[3.0, 2.0, 1.0] predicted=[3.0, 2.0, 1.0]
+      pre-pose [1.0, 0.5, 0.0] key stored in layer action [2.0, 1.5, 1.0]
+PASS A active action ADD infl=0.5 keyed (True) final == wanted | measured=[3.0, 2.0, 1.0] predicted=[3.0, 2.0, 1.0]
+      pre-pose [1.0, 0.5, 0.0] key stored in layer action [4.0, 3.0, 2.0]
+== B. tweak layer, upper track is REPLACE infl 1.0, operator with upper-stack evaluation: no solution expected
+   pose in tweak with upper evaluated: [9.0, 9.0, 9.0] (9,9,9 since Replace hides everything)
+Warning: Due to the NLA stack setup, 3 keyframe(s) have not been inserted.
+   keyframe_insert returned False
+   layer action key evaluated: [0.0, 0.0, 0.0]
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

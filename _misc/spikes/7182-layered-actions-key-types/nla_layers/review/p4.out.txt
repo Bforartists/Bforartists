@@ -1,0 +1,13 @@
+== 0. t5_workflow.blend: are the 0-user layer actions really gone after save + reload?
+00:00.656  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7182-layered-actions-key-types\nla_layers\t5_workflow.blend"
+   actions in file: [('Action', 1, False)]
+   union of keyed frames: [1, 7, 13, 20, 27, 33, 40]
+   ad.action_blend_type before bake: COMBINE
+   ad.action_blend_type after bake: REPLACE (bake forces REPLACE)
+   baked F-curves: 38 keys per F-curve: 7 interp: {'LINEAR'} paths include constraint influence: False
+   bake on keyed frames only, LINEAR              max err at keyed frames 0.0007 | worst between keys 0.0772 (frame 24) | constraint influence wrong on 32/40 frames
+   same keys switched to BEZIER auto-clamped      max err at keyed frames 0.0007 | worst between keys 0.0314 (frame 24) | constraint influence wrong on 32/40 frames
+   note: do_clean only removes keys whose value equals both neighbours (flat runs); it does not restore the original timing
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

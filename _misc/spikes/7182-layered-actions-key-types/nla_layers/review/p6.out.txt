@@ -1,0 +1,11 @@
+before save, in tweak: [0.3, -0.6, 0.2] tweak True
+Info: Saved as "p6_local_tweak.blend"
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit
+00:00.453  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7182-layered-actions-key-types\nla_layers\review\p6_local_tweak.blend"
+reloaded: tweak True flag True action ShotLayer blend COMBINE arm [0.3, -0.6, 0.2]
+after exit: arm [0.3, -0.6, 0.2] action None
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

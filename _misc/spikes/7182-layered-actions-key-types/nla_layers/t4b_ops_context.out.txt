@@ -1,0 +1,23 @@
+windows in background: 1 screens: ['Animation', 'Assets', 'Main', 'Nodes', 'Scripting']
+areas: ['PROPERTIES', 'OUTLINER', 'DOPESHEET_EDITOR', 'VIEW_3D']
+area switched to NLA_EDITOR region WINDOW
+full stack pose: [2.0, 1.5, 1.0] (expected 2,1.5,1)
+PASS nla.tweakmode_enter(use_upper_stack_evaluation=False) -> {'FINISHED'} | use_tweak_mode True
+   pose while tweaking L1 (upper_eval=False): [1.0, 0.5, 0.0]
+   keyed -> True pose in tweak after key: [5.0, 5.0, 5.0] key in L1: [4.0, 4.5, 5.0]
+   scene.is_nla_tweakmode before exit: True
+FAIL    final stack pose after exit equals wanted (upper_eval=False) | measured=[6.0, 6.0, 6.0] predicted=[5.0, 5.0, 5.0]
+PASS nla.tweakmode_enter(use_upper_stack_evaluation=True) -> {'FINISHED'} | use_tweak_mode True
+   pose while tweaking L1 (upper_eval=True): [2.0, 1.5, 1.0]
+   keyed -> True pose in tweak after key: [5.0, 5.0, 5.0] key in L1: [3.0, 3.5, 4.0]
+   scene.is_nla_tweakmode before exit: True
+PASS    final stack pose after exit equals wanted (upper_eval=True) | measured=[5.0, 5.0, 5.0] predicted=[5.0, 5.0, 5.0]
+== stale flag test: leave tweak with the Python setter, then try the operator again
+   after python exit: ad.use_tweak_mode False scene.is_nla_tweakmode True
+REFUSED re-enter by operator after python exit: 'Operator bpy.ops.nla.tweakmode_enter.poll() failed, context is incorrect'
+== can the exit operator clear the stale scene flag?
+PASS nla.tweakmode_exit -> {'FINISHED'} | scene.is_nla_tweakmode now False
+== python setter does NOT set the upper-stack flag; no RNA property for it: []
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

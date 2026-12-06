@@ -1,0 +1,14 @@
+python 3.13.13 | bones 200 | 3 loc + 4 quat + 3 scale = 10 fcurves/bone/layer (2000 fcurves per layer) | 3 keys each
+RESULT layers=0 (plus 1 base strip): 1.45 ms per frame_set (best of 3 rounds of 100 frames) | setup 0.0 s
+RESULT layers=1 (plus 1 base strip): 1.87 ms per frame_set (best of 3 rounds of 100 frames) | setup 0.0 s
+RESULT layers=3 (plus 1 base strip): 2.38 ms per frame_set (best of 3 rounds of 100 frames) | setup 0.1 s
+RESULT layers=6 (plus 1 base strip): 3.67 ms per frame_set (best of 3 rounds of 100 frames) | setup 0.1 s
+increase per Combine layer vs base only:  [(1, 0.42), (3, 0.93), (6, 2.22)]
+RESULT 3 layers as REPLACE: 2.54 ms per frame_set
+RESULT no animation at all: 0.00 ms per frame_set
+== sanity: evaluation really happens (6 layers)
+b199 original loc.x vs evaluated matrix x at frames 1,50,100: [(-0.01629, -14.89483), (-0.00178, 10.22651), (-0.00076, 6.50122)]
+RESULT 6 layers incl. forcing depsgraph + reading deepest bone matrix: 3.63 ms per frame
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

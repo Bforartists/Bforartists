@@ -1,0 +1,6 @@
+version_string: 5.4.0 Alpha
+build_hash: b'eee8ff2b189a' build_date: b'2026-12-04' b'14:55:10'
+bfa version: 5.3.0
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

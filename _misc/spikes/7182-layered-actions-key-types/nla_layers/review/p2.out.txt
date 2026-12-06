@@ -1,0 +1,38 @@
+== 1. RNA enter: scene flag stays False; which NLA editing operators then run on a tweaked AnimData?
+   use_tweak_mode True scene.is_nla_tweakmode False ad.action L1
+   RAN  nla.tweakmode_enter again (fixes the flag?)        -> {'FINISHED'}
+   after op: scene.is_nla_tweakmode True ad.use_tweak_mode True
+   RAN  nla.tweakmode_exit                                 -> {'FINISHED'}
+   after exit op: flag False tweak False
+   (deleting the tweaked track is tested per case in p3_tweak_delete_crash.py)
+== 2. operator enter + RNA exit: stale scene flag; effects
+   RAN  nla.tweakmode_enter                                -> {'FINISHED'}
+   flag True tweak False
+   POLL nla.tracks_add                                     -> Operator bpy.ops.nla.tracks_add.poll() failed, context is incorrect
+   POLL anim.channels_move UP                              -> Operator bpy.ops.anim.channels_move.poll() failed, context is incorrect
+   POLL nla.tweakmode_enter                                -> Operator bpy.ops.nla.tweakmode_enter.poll() failed, context is incorrect
+00:00.672  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7182-layered-actions-key-types\nla_layers\review\p2_stale.blend"
+Info: Saved as "p2_stale.blend"
+   after save+reload: scene.is_nla_tweakmode True (stale flag is saved)
+   RAN  nla.tweakmode_exit clears it                       -> {'FINISHED'}
+   flag False
+== 3. track reordering with anim.channels_move in an NLA area
+   before ['Base', 'L1', 'L2'] L1 animated influence False
+   RAN  anim.channels_move(direction='UP')                 -> {'FINISHED'}
+   after UP ['Base', 'L2', 'L1'] | L1 strip keeps animated influence F-curve: True 1
+   RAN  anim.channels_move(direction='BOTTOM')             -> {'FINISHED'}
+   after BOTTOM ['L1', 'Base', 'L2']
+   RAN  anim.channels_move(direction='TOP') on Base        -> {'FINISHED'}
+   after TOP ['L1', 'L2', 'Base']
+   NlaTracks RNA functions: ['new', 'remove']
+== 4. push down from Python
+Error: Animation track at index 0 is not a NLA 'Active Action' track
+   nla.action_pushdown(track_index=0) -> Error: Animation track at index 0 is not a NLA 'Active Action' track
+   RAN nla.action_pushdown(track_index=1) -> FINISHED
+   tracks [('Base', 'Base', 'REPLACE', 0.0, False, 'HOLD'), ('L1', 'L1', 'COMBINE', 0.0, False, 'HOLD'), ('L2', 'L2', 'COMBINE', 0.0, False, 'HOLD'), ('Active', 'Active', 'COMBINE', 0.5, True, 'HOLD')] ad.action None
+   POLL action.push_down in Dope Sheet ui_type=ACTION      -> bpy_struct: item.attr = val: enum "ACTION" not found in ('VIEW_3D', 'IMAGE_EDITOR', 'UV', 'GeometryNodeTree', 'Composito
+   POLL action.push_down in Dope Sheet ui_type=DOPESHEET   -> bpy_struct: item.attr = val: enum "DOPESHEET" not found in ('VIEW_3D', 'IMAGE_EDITOR', 'UV', 'GeometryNodeTree', 'Compos
+   tracks ['Base', 'L1', 'L2'] ad.action <bpy_struct, Action("Active") at 0x00000116009B7108>
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

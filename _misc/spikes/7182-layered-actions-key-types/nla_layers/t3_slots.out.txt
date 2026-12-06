@@ -1,0 +1,36 @@
+NlaStrip slot-related props: ['action_slot_handle', 'last_slot_identifier', 'action_slot', 'action_suitable_slots']
+== A. does strips.new assign a slot automatically? (action has exactly one slot, made for this object)
+   strip.action_slot: OBO | action_slot_handle 929201142 | last_slot_identifier OBO
+   suitable slots: ['OBO']
+   evaluated x (4.0 expected if slot auto-assigned, 0.0 if not): 4.0
+== B. action with 2 slots: which does strips.new pick?
+   first strip slot: None suitable: ['OBBase', 'OBLayer']
+   second strip slot (same action): None
+PASS set st1.action_slot = Base -> None
+PASS set st2.action_slot = Layer -> None
+PASS C. two slots of ONE action as base + Combine layer (x = 1 + (10-0)) | measured=[11.0] predicted=[11.0]
+PASS    same with ADD | measured=[11.0] predicted=[11.0]
+PASS    same with REPLACE | measured=[10.0] predicted=[10.0]
+== D. both strips on the SAME slot of the same action
+PASS st2.action_slot = Base -> None
+PASS    x = 1+1 | measured=[2.0] predicted=[2.0]
+== E. two different Actions
+   auto slots: OBO OBO
+PASS    x = 1 + 10 | measured=[11.0] predicted=[11.0]
+== F. wrong id_type slot (a KEY slot on an object strip)
+   strip slot: None suitable: []
+REFUSED/FAIL assign KEY slot to object strip | 'Error: This slot (KEk) is not suitable for this data-block type (OB)\n'
+REFUSED/FAIL assign slot from another action (Base of TwoSlots) on strip of action X | 'Error: This slot (OBBase) does not belong to the assigned Action\n'
+   s1.action still X slot OBO
+== G. change strip.action after creation; slot kept?
+PASS s1.action = a2 -> None
+   s1 slot now None
+== H. two-slot action where one slot identifier equals this object's (OBO): does strips.new pick it?
+   picked: OBO | suitable: ['OBOther', 'OBO']
+== I. strip of an action with ZERO slots
+   picked: None | frame range 1.0 2.0
+== J. single-slot action whose slot name does NOT match the object
+   picked: OBFoo
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

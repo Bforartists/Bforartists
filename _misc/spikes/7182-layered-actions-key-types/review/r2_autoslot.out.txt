@@ -1,0 +1,17 @@
+A name mismatch (Alice): None | last ''
+B name match (Char2) while OBChar1 is free: OBChar2
+C last_slot_identifier=OBChar2 (already used by Char2): OBChar2 users of OBChar2: ['Bob', 'Char2']
+D name match (Char1): OBChar1
+E keyframe_insert on Alice (no slot): True slot OBAlice slots ['OBChar1', 'OBChar2', 'OBAlice']
+F single typed slot OBCube, object Suzanne: None
+Key datablock name: Key
+G1 Key, no KEY slot yet: None
+G2 Key, KEY slot 'KESmile_key' (name differs): None
+G3 Key, KEY slot named after the Key datablock: KEKey
+H Material 'M', slot 'MAM': MAM
+I before keying, Material 'Other': None
+I after keyframe_insert: MAOther
+final slots: [('OBChar1', 'OBJECT'), ('OBChar2', 'OBJECT'), ('OBAlice', 'OBJECT'), ('KESmile_key', 'KEY'), ('KEKey', 'KEY'), ('MAM', 'MATERIAL'), ('MAOther', 'MATERIAL')]
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

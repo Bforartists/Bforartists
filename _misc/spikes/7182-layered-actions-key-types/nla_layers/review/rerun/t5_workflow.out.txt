@@ -1,0 +1,42 @@
+base action: RigAction slot: OBRig range (1.0, 50.0)
+base pose at 25: [[1.0, 0.2, 0.0], [1.0, 0.2, 0.0], [1.0, 0.2, 0.0]]
+== 1. new_layer #1 from plain Python (push down + new action/slot + track + Combine strip + tweak)
+PASS new_layer('Layer 1') -> (bpy.data.objects['Rig'].animation_data.nla_tracks["Layer 1"], bpy.data.objects['Rig'].animation_data.nla_tracks["Layer 1"].strips["Layer 1"])
+   tracks: [('Base', 'COMBINE', 1.0, 50.0, 'HOLD', 'OBRig'), ('Layer 1', 'COMBINE', 1.0, 50.0, 'NOTHING', 'OBRig')]
+   in tweak: True | scene.is_nla_tweakmode: False | ad.action: Layer 1 | slot OBRig
+PASS    pose unchanged by empty layer | measured=[1.0, 0.2, 0.0, 1.0, 0.2, 0.0, 1.0, 0.2, 0.0] predicted=[1.0, 0.2, 0.0, 1.0, 0.2, 0.0, 1.0, 0.2, 0.0]
+== 2. key into layer 1 in tweak mode with Python keyframe_insert (b1 raised +1 in Z at frame 25)
+   keyframe_insert: True
+PASS    pose in tweak mode | measured=[1.0, 0.2, 1.0] predicted=[1.0, 0.2, 1.0]
+   layer action fcurves: [('pose.bones["b1"].location', 0, [(25, 0.0)]), ('pose.bones["b1"].location', 1, [(25, 0.0)]), ('pose.bones["b1"].location', 2, [(25, 1.0)])]
+   strip range after keying: 1.0 50.0 action use_frame_range True (strip keeps scene range)
+== 3. second layer, leaving tweak mode with the Python setter
+PASS new_layer('Layer 2') -> (bpy.data.objects['Rig'].animation_data.nla_tracks["Layer 2"], bpy.data.objects['Rig'].animation_data.nla_tracks["Layer 2"].strips["Layer 2"])
+   pose b0 in tweak L2: [1.0, 0.2, 0.0]
+PASS    L2 key b0 | measured=[5.0, 0.0, 0.0] predicted=[5.0, 0.0, 0.0]
+   after exit: b0 [5.0, 0.0, 0.0] b1 [1.0, 0.2, 1.0] | scene.is_nla_tweakmode (stale?): False
+PASS    stack b1 keeps layer-1 result | measured=[1.0, 0.2, 1.0] predicted=[1.0, 0.2, 1.0]
+PASS    stack b0 has layer 2 result | measured=[5.0, 0.0, 0.0] predicted=[5.0, 0.0, 0.0]
+== 4. mute / solo / influence / strip mute
+PASS    mute L1: b1.z back to base | measured=[0.0] predicted=[0.0]
+   solo L2 (all other tracks, base too, disabled): b0 [4.0, -0.2, 0.0] b1 [1.0, 0.2, 0.0]
+   solo off, flags: L1.is_solo False L2.is_solo False
+PASS    L1 influence 0.5 -> b1.z 0.5 | measured=[0.5] predicted=[0.5]
+PASS    strip mute L1 | measured=[0.0] predicted=[0.0]
+== 5. reorder: no track-move operator or RNA; test strip move_up operator and a data rebuild
+   NlaTracks funcs: ['new', 'remove']
+   operators in bpy.ops.nla matching move/swap/track: ['duplicate_linked_move', 'duplicate_move', 'meta_remove', 'move_down', 'move_up', 'swap', 'tracks_add', 'tracks_delete']
+   order before ['Base', 'Layer 1', 'Layer 2'] after ['Base', 'Layer 2', 'Layer 1']
+   after swap L1/L2 order: b0 [5.0, 0.0, 0.0] b1 [1.0, 0.2, 1.0] (Combine add order does not change location result)
+== 6. merge down: bake visible stack result into one action (anim_utils.bake_action_objects), then replace tracks
+PASS bake_action_objects -> (bpy.data.actions['Action'],)
+   bake time 0.003 s for 50 frames x 3 bones
+   baked action: Action slots: ['OBRig'] | ad.action now: Action | slot OBRig | blend REPLACE
+   baked fcurves: 30 | key types: {'KEYFRAME'} | interpolation: {'LINEAR'} | keys/fcurve: 50
+   with baked action active AND layers still there: b1.z = 1.0 (2x would mean double-applied; baked action is REPLACE on top of NLA)
+PASS merged result equals the stack result at frames [1, 12, 25, 37, 50] mismatches: []
+   actions in file: ['Action', 'Layer 1', 'Layer 2', 'RigAction'] (layer actions stay as orphan data with 0 users unless fake user / purged) [('Action', 1), ('Layer 1', 0), ('Layer 2', 0), ('RigAction', 0)]
+Info: Saved as "t5_workflow.blend"
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

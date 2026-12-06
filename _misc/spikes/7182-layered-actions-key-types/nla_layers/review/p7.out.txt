@@ -1,0 +1,14 @@
+== quaternion constructor wraps the angle: [0.99, -0.1411, -0.0, -0.0] w for 6.0 rad would be -0.99
+== claim 2: plain influence
+   set 0.25 -> read back before eval: 0.25
+   after frame_set: influence 0.25 x 3.0 (0.25 would give 1.5)
+   animated on: F-curve keys [(1.0, 0.25)]
+   animated on, set 0.25 again then eval -> influence 0.25 (F-curve wins; slider edits need a key, as with any animated property)
+== claim 4: two-slot action without a matching name evaluates nothing
+   slot None x = 0.0 (7 would mean evaluated)
+== push down via Dope Sheet action editor operator
+   action.push_down -> {'FINISHED'}
+   tracks ['NlaTrack', 'A'] ad.action None
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

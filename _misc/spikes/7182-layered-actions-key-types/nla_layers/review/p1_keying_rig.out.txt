@@ -1,0 +1,23 @@
+00:01.578  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7182-layered-actions-key-types\nla_layers\review\p1_active_layer.blend"
+== A. full pose keyed into the LOWER layer L1 (L2 above), frame 13
+PASS A tweak via op_full  keyed=True channel max err 0.00069, armature-space matrix max err 0.00000 
+FAIL A tweak via op_lower keyed=True channel max err 0.40615, armature-space matrix max err 0.40255 
+FAIL A tweak via rna      keyed=True channel max err 0.40615, armature-space matrix max err 0.40255 
+== A2. RNA setter after the upper-stack flag was primed once by the operator (flag persists on AnimData)
+PASS A2 primed RNA tweak: final == wanted, err 0.00069, scene.is_nla_tweakmode after=False 
+== B. partial channel keys into L1 (full-stack operator tweak)
+PASS B spine rotation_quaternion only                keyed=[True] err 0.00069 | F-curves that got a key at 13: [('spine', 'rotation_quaternion', 0), ('spine', 'rotation_quaternion', 1), ('spine', 'rotation_quaternion', 2), ('spine', 'rotation_quaternion', 3)] 
+PASS B arm rotation_euler only                       keyed=[True] err 0.00069 | F-curves that got a key at 13: [('arm', 'rotation_euler', 0), ('arm', 'rotation_euler', 1), ('arm', 'rotation_euler', 2)] 
+PASS B root location[2] only (index=2)               keyed=[True] err 0.00069 | F-curves that got a key at 13: [('root', 'location', 2)] 
+PASS B spine rotation_quaternion[1] only (index=1)   keyed=[True] err 0.00069 | F-curves that got a key at 13: [('spine', 'rotation_quaternion', 0), ('spine', 'rotation_quaternion', 1), ('spine', 'rotation_quaternion', 2), ('spine', 'rotation_quaternion', 3)] 
+== C. claim 6: layer as the ACTIVE action above two NLA layers (no tweak mode)
+PASS C active-action layer keyed=True err 0.00069 
+PASS C key at frame 80 (outside scene range) keyed=[True] arm rotation err 0.0396 deg 
+Info: Saved as "p1_active_layer.blend"
+PASS C after save+reload pose identical, err 0.000000 | ad.action=Top slot=OBRig blend=COMBINE infl=0.60 tracks=['Base', 'L1', 'L2'] tweak=False
+== D. C operators: I-key insert (anim.keyframe_insert) and autokey through transform, active-action layer
+PASS D anim.keyframe_insert (I key) -> {'FINISHED'}, arm final loc/rot == set | got loc [0.3, 0.3, 0.3] rot [0.7, -0.5, 0.1]
+PASS D autokey via transform.rotate -> {'FINISHED'}, arm final == transformed | after transform [0.876, -0.592, -0.006], re-evaluated [0.876, -0.592, -0.006]
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

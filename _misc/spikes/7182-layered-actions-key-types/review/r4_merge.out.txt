@@ -1,0 +1,12 @@
+before: [('AAction', 1, [1], ['OBA']), ('BAction', 1, [1], ['OBB']), ('CAction', 1, [1], ['OBC'])]
+Info: Moved 2 slot(s) into the action of the active object
+merge_animation -> {'FINISHED'}
+after merge: ('AAction', 1, [1], ['OBA', 'OBB', 'OBC']) | B uses AAction OBB
+values at 10 after merge: [10.0, 20.0, 30.0]
+Info: Separated AAction into 3 new actions
+separate_slots -> {'FINISHED'}
+after separate: [('AAction.001', 1, [1], ['OBA']), ('BAction.001', 1, [1], ['OBB']), ('CAction.001', 1, [1], ['OBC'])]
+all actions: [('AAction', 1, [1], []), ('AAction.001', 1, [1], ['OBA']), ('BAction', 1, [1], []), ('BAction.001', 1, [1], ['OBB']), ('CAction', 1, [1], []), ('CAction.001', 1, [1], ['OBC'])]
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

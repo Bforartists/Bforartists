@@ -1,0 +1,38 @@
+C:\3D_Stuff\bfa_spikes\7182-layered-actions-key-types\t2_slots.py:71: DeprecationWarning: 'Material.use_nodes' is expected to be removed in Blender 6.0
+  mat = bpy.data.materials.new("M"); mat.use_nodes=False
+PASS slots.new OBJECT 'Char1' -> <bpy_struct, ActionSlot("OBChar1") at 0x000001E75F30BB18>
+PASS slots.new OBJECT 'Char2' -> <bpy_struct, ActionSlot("OBChar2") at 0x000001E75F30BC58>
+slot identifiers: ['OBChar1', 'OBChar2'] handles [929201142, 929201143]
+o1 after action assign: slot= OBChar1 handle 929201142 last_slot_identifier 'OBChar1'
+o1 suitable slots: ['OBChar1', 'OBChar2']
+o1 slot set explicitly: OBChar1 OBChar1
+o2 auto-pick: slot= OBChar2 handle 929201143 last 'OBChar2'
+o2 after unassign: slot None last 'OBChar2'
+o2 reassign with last_slot_identifier=OBChar1 -> slot OBChar1
+PASS o2 set slot to s1 (shared slot) -> None
+s1.users: [bpy.data.objects['Char1'], bpy.data.objects['Char2']] | action.users 2
+slots after keying: ['OBChar1', 'OBChar2']
+  slot OBChar1 channelbag fcurves: [('location', 0), ('location', 1), ('location', 2)]
+  slot OBChar2 channelbag fcurves: [('location', 0), ('location', 1), ('location', 2)]
+PASS pose bone keyframe_insert -> True
+rig channelbag paths: ['pose.bones["b1"].location', 'pose.bones["b1"].location', 'pose.bones["b1"].location']
+Key id_type: KEY animation_data: None
+PASS assign same action to Key -> None
+Key auto slot: None suitable: []
+PASS assign KEY slot to Key -> None
+FAIL assign OBJECT slot to Key (type mismatch) | 'Error: This slot (OBChar1) is not suitable for this data-block type (KE)\n'
+PASS key_blocks keyframe_insert -> True
+slots now: [('OBChar1', 'OBJECT'), ('OBChar2', 'OBJECT'), ('OBRig', 'OBJECT'), ('KESmile_key', 'KEY')]
+PASS assign same action to Material -> None
+mat auto slot: None
+PASS assign MATERIAL slot -> None
+PASS mat keyframe_insert -> True
+hasattr(action,'fcurves'): False hasattr groups: False
+FAIL act.fcurves 'Action' object has no attribute 'fcurves'
+FAIL act.fcurves.new legacy | "'Action' object has no attribute 'fcurves'"
+is_action_legacy False has id_root: False
+api_fcurves_attrs: ['rna_type', 'name', 'name_full', 'id_type', 'session_uid', 'deep_hash', 'is_evaluated', 'original', 'users', 'use_fake_user', 'use_extra_user', 'is_embedded_data', 'is_linked_packed', 'is_missing', 'is_runtime_data', 'is_editable', 'tag', 'is_library_indirect', 'library', 'library_weak_reference', 'asset_data', 'override_library', 'preview', 'is_empty', 'is_action_legacy', 'is_action_layered', 'slots', 'layers', 'pose_markers', 'use_frame_range', 'use_cyclic', 'frame_start', 'frame_end', 'frame_range', 'curve_frame_range']
+slot_handle int on slots: [('OBChar1', 929201142), ('OBChar2', 929201143), ('OBRig', 929201144), ('KESmile_key', 929201145), ('MAMat', 929201146)]
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

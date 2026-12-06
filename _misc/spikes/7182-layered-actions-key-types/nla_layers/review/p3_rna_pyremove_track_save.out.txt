@@ -1,0 +1,12 @@
+CASE rna_pyremove_track_save tweak True flag False
+after delete: tracks ['Base', 'L2'] tweak True
+evaluated
+00:00.562  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7182-layered-actions-key-types\nla_layers\review\p3_rna_pyremove_track_save.blend"
+Info: Saved as "p3_rna_pyremove_track_save.blend"
+reloaded: tweak True tracks ['Base', 'L2']
+evaluated after reload
+rna exit done
+SURVIVED rna_pyremove_track_save
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit
