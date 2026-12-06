@@ -434,6 +434,8 @@ struct ImagePaintPartialRedraw {
 };
 
 bool image_texture_paint_poll(bContext *C);
+/* BFA - keymap-only poll, no region test, so header menus show hotkeys (#5931) */
+bool image_texture_paint_keymap_poll(bContext *C);
 bool image_paint_poll_ignore_tool(bContext *C);
 void imapaint_image_update(ImBuf *ibuf);
 ImagePaintPartialRedraw *get_imapaintpartial();

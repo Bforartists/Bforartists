@@ -2438,39 +2438,56 @@ static void rna_def_brush(BlenderRNA *brna)
       {0, nullptr, 0, nullptr, nullptr},
   };
 
+  /* BFA - icons for the View / Scene button row (#5573). */
   static const EnumPropertyItem brush_size_unit_items[] = {
-      {0, "VIEW", 0, "View", "Measure brush size relative to the view"},
-      {BRUSH_LOCK_SIZE, "SCENE", 0, "Scene", "Measure brush size relative to the scene"},
+      {0, "VIEW", ICON_VIEW, "View", "Measure brush size relative to the view"},
+      {BRUSH_LOCK_SIZE,
+       "SCENE",
+       ICON_SCENE_DATA,
+       "Scene",
+       "Measure brush size relative to the scene"},
       {0, nullptr, 0, nullptr, nullptr},
   };
 
+  /* BFA - icons for the Color / Gradient button row (#5573). */
   static const EnumPropertyItem color_gradient_items[] = {
-      {0, "COLOR", 0, "Color", "Paint with a single color"},
-      {BRUSH_USE_GRADIENT, "GRADIENT", 0, "Gradient", "Paint with a gradient"},
+      {0, "COLOR", ICON_COLOR, "Color", "Paint with a single color"},
+      {BRUSH_USE_GRADIENT, "GRADIENT", ICON_GRADIENT, "Gradient", "Paint with a gradient"},
       {0, nullptr, 0, nullptr, nullptr},
   };
 
+  /* BFA - icons for the View / Scene button row (#5573). */
   static const EnumPropertyItem brush_spacing_unit_items[] = {
-      {0, "VIEW", 0, "View", "Calculate brush spacing relative to the view"},
+      {0, "VIEW", ICON_VIEW, "View", "Calculate brush spacing relative to the view"},
       {BRUSH_SCENE_SPACING,
        "SCENE",
-       0,
+       ICON_SCENE_DATA,
        "Scene",
        "Calculate brush spacing relative to the scene using the stroke location"},
       {0, nullptr, 0, nullptr, nullptr},
   };
 
+  /* BFA - icons for the View / Brush button row, View matches the size and spacing units (#5573). */
   static const EnumPropertyItem brush_jitter_unit_items[] = {
-      {BRUSH_ABSOLUTE_JITTER, "VIEW", 0, "View", "Jittering happens in screen space, in pixels"},
-      {0, "BRUSH", 0, "Brush", "Jittering happens relative to the brush size"},
+      {BRUSH_ABSOLUTE_JITTER,
+       "VIEW",
+       ICON_VIEW,
+       "View",
+       "Jittering happens in screen space, in pixels"},
+      {0, "BRUSH", ICON_BRUSH_DATA, "Brush", "Jittering happens relative to the brush size"},
       {0, nullptr, 0, nullptr, nullptr},
   };
 
+  /* BFA - icons for the Sphere / Projected button row (#5573). */
   static const EnumPropertyItem falloff_shape_unit_items[] = {
-      {0, "SPHERE", 0, "Sphere", "Apply brush influence in a Sphere, outwards from the center"},
+      {0,
+       "SPHERE",
+       ICON_SPHERE,
+       "Sphere",
+       "Apply brush influence in a Sphere, outwards from the center"},
       {PAINT_FALLOFF_SHAPE_TUBE,
        "PROJECTED",
-       0,
+       ICON_CIRCLE,
        "Projected",
        "Apply brush influence in a 2D circle, projected from the view"},
       {0, nullptr, 0, nullptr, nullptr},

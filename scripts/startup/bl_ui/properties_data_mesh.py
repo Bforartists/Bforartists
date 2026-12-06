@@ -448,9 +448,9 @@ class DATA_PT_remesh(MeshButtonsPanel, Panel):
             row.prop(mesh, "use_remesh_preserve_attributes", text="Attributes")
 
             row = col.row()
-            row.operator("object.voxel_remesh", text="Voxel Remesh")
+            row.operator("object.voxel_remesh", text="Voxel Remesh", icon="MOD_REMESH")  # BFA - Icon Added
         else:
-            col.operator("object.quadriflow_remesh", text="QuadriFlow Remesh")
+            col.operator("object.quadriflow_remesh", text="QuadriFlow Remesh", icon="MOD_REMESH")  # BFA - Icon Added
 
 
 class DATA_PT_customdata(MeshButtonsPanel, Panel):
