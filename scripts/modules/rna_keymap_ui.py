@@ -1775,7 +1775,7 @@ def _draw_conflict_marker(row, display_keymaps, km, kmi):
     op = row.operator(
         "preferences.keyitem_conflict_show",
         text="",
-        icon='ERROR' if certain else 'INFO',
+        icon='WARNING' if certain else 'INFO',
         emboss=False,
     )
     op.item_id = kmi.id
@@ -1820,7 +1820,7 @@ def _draw_conflict_message(display_keymaps, km, kmi, layout):
     row = layout.row()
     row.separator(factor=2.0)
     # The shortcut that wins gets a hint, the one that loses a warning.
-    row.label(text=text, icon='ERROR' if winners else 'INFO', translate=False)
+    row.label(text=text, icon='WARNING' if winners else 'INFO', translate=False)
 
     blockers = keymap_item_blockers(km, kmi)
     if blockers:
