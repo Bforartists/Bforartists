@@ -1971,8 +1971,10 @@ def draw_keymaps(context, layout):
     rowsubsub = rowsub.row(align=True)
     # bfa - radio buttons instead of dropdown, with an icon each like the Extensions type row (#7151). The enum has no
     # icons in RNA, so they are given here and the labels and their translations stay as they are.
+    # BFA - the Key-Binding button uses the new KEYBOARD icon instead of the Space key icon, which does not say
+    # "search by key binding" (#7232).
     rowsubsub.prop_enum(spref, "filter_type", 'NAME', icon='SORTALPHA')
-    rowsubsub.prop_enum(spref, "filter_type", 'KEY', icon='EVENT_SPACEKEY')
+    rowsubsub.prop_enum(spref, "filter_type", 'KEY', icon='KEYBOARD')
     rowsubsub = rowsub.row(align=True)
     # BFA - own row so the red alert colors only the search field, not the Filters button (#7151).
     searchrow = rowsubsub.row(align=True)
