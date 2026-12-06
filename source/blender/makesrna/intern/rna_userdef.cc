@@ -3366,7 +3366,8 @@ static void rna_def_userdef_theme_space_view3d(BlenderRNA *brna)
   prop = RNA_def_property(srna, "freestyle", PROP_FLOAT, PROP_COLOR_GAMMA);
   RNA_def_property_array(prop, 4);
   RNA_def_property_ui_text(prop, "Freestyle", "");
-  RNA_def_property_update(prop, 0, "rna_userdef_theme_update");
+  /* BFA - refresh the icon cache, the Mark/Clear Freestyle icons use this colour, #5913 */
+  RNA_def_property_update(prop, 0, "rna_userdef_gpu_update");
 
   prop = RNA_def_property(srna, "extra_edge_len", PROP_FLOAT, PROP_COLOR_GAMMA);
   RNA_def_property_array(prop, 3);

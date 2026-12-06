@@ -1193,7 +1193,8 @@ class VIEW3D_PT_facesets_tab_init_facesets(ToolsystemPanel):
             OperatorEntry("sculpt.face_sets_init", text='By Face Set Boundaries', icon='SELECT_BOUNDARY', props={"mode": 'FACE_SET_BOUNDARIES'}),
             OperatorEntry("sculpt.face_sets_init", text='By Materials', icon='MATERIAL_DATA', props={"mode": 'MATERIALS'}),
             OperatorEntry("sculpt.face_sets_init", text='By Normals', icon='RECALC_NORMALS', props={"mode": 'NORMALS'}),
-            OperatorEntry("sculpt.face_sets_init", text='By UV Seams', icon='MARK_SEAM', props={"mode": 'UV_SEAMS'}),
+            # BFA - neutral seam icon, the Mark Seam icon now carries an "add" badge, #5913
+            OperatorEntry("sculpt.face_sets_init", text='By UV Seams', icon='EDGE_SEAM', props={"mode": 'UV_SEAMS'}),
             OperatorEntry("sculpt.face_sets_init", text='By Edge Creases', icon='CREASE', props={"mode": 'CREASES'}),
             OperatorEntry("sculpt.face_sets_init", text='By Edge Bevel Weight', icon='BEVEL', props={"mode": 'BEVEL_WEIGHT'}),
             OperatorEntry("sculpt.face_sets_init", text='By Sharp Edges', icon='SELECT_SHARPEDGES', props={"mode": 'SHARP_EDGES'}),

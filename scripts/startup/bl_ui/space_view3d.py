@@ -6049,7 +6049,8 @@ class VIEW3D_MT_face_sets_init(Menu):
         ).mode = "FACE_SET_BOUNDARIES"
         layout.operator("sculpt.face_sets_init", text="By Materials", icon="MATERIAL_DATA").mode = "MATERIALS"
         layout.operator("sculpt.face_sets_init", text="By Normals", icon="RECALC_NORMALS").mode = "NORMALS"
-        layout.operator("sculpt.face_sets_init", text="By UV Seams", icon="MARK_SEAM").mode = "UV_SEAMS"
+        # BFA - neutral seam icon, the Mark Seam icon now carries an "add" badge, #5913
+        layout.operator("sculpt.face_sets_init", text="By UV Seams", icon="EDGE_SEAM").mode = "UV_SEAMS"
         layout.operator("sculpt.face_sets_init", text="By Edge Creases", icon="CREASE").mode = "CREASES"
         layout.operator("sculpt.face_sets_init", text="By Edge Bevel Weight", icon="BEVEL").mode = "BEVEL_WEIGHT"
         layout.operator("sculpt.face_sets_init", text="By Sharp Edges", icon="SELECT_SHARPEDGES").mode = "SHARP_EDGES"
@@ -10240,6 +10241,9 @@ class VIEW3D_PT_overlay_edit_mesh(Panel):
         row = sub.row()  # BFA - our layout
         row = col.row(align=True)
         row.separator()  # BFA - our layout
+        # BFA - the overlay toggles use one icon family: a neutral grey cube (roof for Sharp) with one bold edge
+        # that takes the theme colour of that edge (blender_* ids in the SVGs). The Mark/Clear icons are the
+        # same icons plus a plus/minus badge, #5913
         row.prop(overlay, "show_edge_bevel_weight", text="Bevel", icon="EDGE_BEVEL", toggle=True)
         row.prop(overlay, "show_edge_crease", text="Crease", icon="EDGE_CREASE", toggle=True)
         row.prop(overlay, "show_edge_seams", text="Seam", icon="EDGE_SEAM", toggle=True)
