@@ -82375,6 +82375,26 @@ msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were r
 msgstr "Não foi possível refazer a alteração do atalho, os atalhos de \"{:s}\" foram redefinidos"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Radius"
+msgstr "Raio do pincel"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mask Texture Brush Angle"
+msgstr "Ângulo do pincel de textura de máscara"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Weight"
+msgstr "Peso do pincel"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Color Picker"
+msgstr "Seletor de cor"
+
+# BFA - machine translated, please review
 msgid "Conflicts"
 msgstr "Conflitos"
 

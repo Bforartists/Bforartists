@@ -103402,6 +103402,26 @@ msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were r
 msgstr "Не вдалося повторити зміну швидкої клавіші, швидкі клавіші \"{:s}\" скинуто"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mask Texture Brush Angle"
+msgstr "Кут пензля текстури маски"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Weight"
+msgstr "Вагомість пензля"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Radius"
+msgstr "Радіус Пензля"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Color Picker"
+msgstr "Відбірник Кольору"
+
+# BFA - machine translated, please review
 msgid "Conflicts"
 msgstr "Конфлікти"
 

@@ -73660,6 +73660,26 @@ msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were r
 msgstr "Die Änderung des Tastenkürzels konnte nicht wiederholt werden, die Tastenkürzel von \"{:s}\" wurden zurückgesetzt"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Radius"
+msgstr "Pinselradius"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mask Texture Brush Angle"
+msgstr "Maskentextur-Pinselwinkel"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Weight"
+msgstr "Pinselgewicht"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Color Picker"
+msgstr "Farbwähler"
+
+# BFA - machine translated, please review
 msgid "Conflicts"
 msgstr "Konflikte"
 

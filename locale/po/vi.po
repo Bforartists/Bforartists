@@ -180270,6 +180270,26 @@ msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were r
 msgstr "Không thể làm lại thay đổi phím tắt, phím tắt của \"{:s}\" đã được đặt lại"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mask Texture Brush Angle"
+msgstr "Góc Độ Đầu Bút Chất Liệu Mặt Nạ"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Weight"
+msgstr "Trọng Lượng Đầu Bút"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Radius"
+msgstr "Bán Kính Đầu Bút"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Color Picker"
+msgstr "Trình Chọn Màu"
+
+# BFA - machine translated, please review
 msgid "Conflicts"
 msgstr "Xung đột"
 

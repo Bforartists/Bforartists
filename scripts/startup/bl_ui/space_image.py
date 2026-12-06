@@ -16,6 +16,8 @@ from bpy.types import (
 )
 from bl_ui.properties_paint_common import (
     UnifiedPaintPanel,
+    draw_brush_radial_controls,  # BFA - brush control entries shared with the 3D view (#5931)
+    draw_stencil_texture_controls,  # BFA - stencil menu entries shared with the 3D view (#5931)
     brush_texture_settings,
     brush_basic_texpaint_settings,
     brush_settings,
@@ -345,61 +347,18 @@ class IMAGE_MT_brush(Menu):
     def draw(self, context):
         layout = self.layout
 
-        # radial control button brush size
-        myvar = layout.operator("wm.radial_control", text="Brush Radius", icon="BRUSHSIZE")
-        myvar.data_path_primary = "tool_settings.image_paint.brush.size"
-        myvar.data_path_secondary = "tool_settings.unified_paint_settings.size"
-        myvar.use_secondary = "tool_settings.unified_paint_settings.use_unified_size"
-        myvar.rotation_path = "tool_settings.image_paint.brush.mask_texture_slot.angle"
-        myvar.color_path = "tool_settings.image_paint.brush.cursor_color_add"
-        myvar.fill_color_path = "tool_settings.image_paint.brush.color"
-        myvar.fill_color_override_path = "tool_settings.unified_paint_settings.color"
-        myvar.fill_color_override_test_path = "tool_settings.unified_paint_settings.use_unified_color"
-        myvar.zoom_path = "space_data.zoom"
-        myvar.image_id = "tool_settings.image_paint.brush"
-        myvar.secondary_tex = True
+        brush = context.tool_settings.image_paint.brush
 
-        # radial control button brush strength
-        myvar = layout.operator("wm.radial_control", text="Brush Strength", icon="BRUSHSTRENGTH")
-        myvar.data_path_primary = "tool_settings.image_paint.brush.strength"
-        myvar.data_path_secondary = "tool_settings.unified_paint_settings.strength"
-        myvar.use_secondary = "tool_settings.unified_paint_settings.use_unified_strength"
-        myvar.rotation_path = "tool_settings.image_paint.brush.mask_texture_slot.angle"
-        myvar.color_path = "tool_settings.image_paint.brush.cursor_color_add"
-        myvar.fill_color_path = "tool_settings.image_paint.brush.color"
-        myvar.fill_color_override_path = "tool_settings.unified_paint_settings.color"
-        myvar.fill_color_override_test_path = "tool_settings.unified_paint_settings.use_unified_color"
-        myvar.zoom_path = ""
-        myvar.image_id = "tool_settings.image_paint.brush"
-        myvar.secondary_tex = True
+        # BFA - same message as VIEW3D_MT_brush (#5931)
+        if not brush:
+            layout.label(text="No Brush selected. Please select a brush first", icon="STATUS_INFO")
+            return
 
-        # radial control button brush angle
-        myvar = layout.operator("wm.radial_control", text="Texture Brush Angle", icon="BRUSHANGLE")
-        myvar.data_path_primary = "tool_settings.image_paint.brush.texture_slot.angle"
-        myvar.data_path_secondary = ""
-        myvar.use_secondary = ""
-        myvar.rotation_path = "tool_settings.image_paint.brush.texture_slot.angle"
-        myvar.color_path = "tool_settings.image_paint.brush.cursor_color_add"
-        myvar.fill_color_path = "tool_settings.image_paint.brush.color"
-        myvar.fill_color_override_path = "tool_settings.unified_paint_settings.color"
-        myvar.fill_color_override_test_path = "tool_settings.unified_paint_settings.use_unified_color"
-        myvar.zoom_path = ""
-        myvar.image_id = "tool_settings.image_paint.brush"
-        myvar.secondary_tex = False
+        # BFA - brush controls with their hotkeys, shared with VIEW3D_MT_brush (#5931)
+        draw_brush_radial_controls(layout, "image_paint")
+        layout.operator("paint.sample_color", text="Color Picker", icon="EYEDROPPER")
 
-        # radial control button brush angle secondary texture
-        myvar = layout.operator("wm.radial_control", text="Texture Brush Angle", icon="BRUSHANGLE")
-        myvar.data_path_primary = "tool_settings.image_paint.brush.mask_texture_slot.angle"
-        myvar.data_path_secondary = ""
-        myvar.use_secondary = ""
-        myvar.rotation_path = "tool_settings.image_paint.brush.mask_texture_slot.angle"
-        myvar.color_path = "tool_settings.image_paint.brush.cursor_color_add"
-        myvar.fill_color_path = "tool_settings.image_paint.brush.color"
-        myvar.fill_color_override_path = "tool_settings.unified_paint_settings.color"
-        myvar.fill_color_override_test_path = "tool_settings.unified_paint_settings.use_unified_color"
-        myvar.zoom_path = ""
-        myvar.image_id = "tool_settings.image_paint.brush"
-        myvar.secondary_tex = True
+        draw_stencil_texture_controls(layout, brush)
 
 
 class IMAGE_MT_image(Menu):
@@ -1381,6 +1340,10 @@ class IMAGE_MT_editor_menus(Menu):
             layout.menu("IMAGE_MT_image", text="* Image")
         else:
             layout.menu("IMAGE_MT_image", text="Image")
+
+        # BFA - Brush menu in paint mode, it holds the stencil texture controls (#5931)
+        if sima.mode == 'PAINT':
+            layout.menu("IMAGE_MT_brush")
 
         if show_uvedit:
             layout.menu("IMAGE_MT_uvs")
@@ -2394,6 +2357,7 @@ classes = (
     IMAGE_MT_select_linked, # BFA - not used
     IMAGE_MT_select_all_by_trait, # BFA - not used
     IMAGE_MT_select_more_less,  # BFA menu
+    IMAGE_MT_brush,  # BFA - menu, registered so it shows in paint mode (#5931)
     IMAGE_MT_image,
     IMAGE_MT_image_transform,
     IMAGE_MT_image_invert,

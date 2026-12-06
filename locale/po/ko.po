@@ -167118,6 +167118,26 @@ msgid "The shortcut change could not be redone, the shortcuts of \"{:s}\" were r
 msgstr "바로 가기 변경을 다시 실행할 수 없습니다. \"{:s}\"의 바로 가기가 초기화되었습니다"
 
 # BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Mask Texture Brush Angle"
+msgstr "마스크 텍스처 브러시 각도"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Weight"
+msgstr "브러시 웨이트"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Brush Radius"
+msgstr "브러시 반경"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Color Picker"
+msgstr "색상 선택기"
+
+# BFA - machine translated, please review
 msgid "Conflicts"
 msgstr "충돌"
 
