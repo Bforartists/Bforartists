@@ -114191,13 +114191,81 @@ msgid "Show only the shortcuts that pass the filters of the dropdown next to thi
 msgstr "僅顯示通過此按鈕旁下拉選單中篩選器的快速鍵"
 
 # BFA - machine translated, please review
-msgid "Section"
-msgstr "分區"
+msgid "Key maps that are in no other section"
+msgstr "不在任何其他分區中的按鍵對應"
 
 # BFA - machine translated, please review
-msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
-msgstr "僅顯示按鍵對應中某一分區的快速鍵，例如某個編輯器或模式"
+msgid "Image & UV"
+msgstr "影像與UV"
 
 # BFA - machine translated, please review
-msgid "Key maps that are not in the other sections, such as those of add-ons"
-msgstr "不在其他分區中的按鍵對應，例如附加元件的按鍵對應"
+msgid "Window & Interface"
+msgstr "視窗與介面"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "文字與主控台"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "模態與工具"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "沒有快速鍵符合篩選條件"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "視窗、螢幕、介面、視圖導覽和偏好設定的快速鍵"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "3D視圖及其模式和工具的快速鍵"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "圖表編輯器、攝影表、NLA編輯器、時間軸、標記和動畫通道的快速鍵"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "影像編輯器、UV編輯器和影像繪製的快速鍵"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "節點編輯器及其工具的快速鍵"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "影片序列編輯器的快速鍵"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "影片剪輯編輯器和遮罩編輯的快速鍵"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "蠟筆的快速鍵"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "大綱檢視的快速鍵"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "屬性編輯器的快速鍵"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "檔案瀏覽器和資產瀏覽器的快速鍵"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "文字編輯器、Python主控台和資訊編輯器的快速鍵"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "試算表的快速鍵"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "在運算子或手勢執行期間生效的快速鍵、控制器和通用工具"

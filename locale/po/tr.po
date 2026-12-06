@@ -136996,13 +136996,81 @@ msgid "Show only the shortcuts that pass the filters of the dropdown next to thi
 msgstr "Yalnızca bu düğmenin yanındaki açılır menünün filtrelerinden geçen kısayolları göster"
 
 # BFA - machine translated, please review
-msgid "Section"
-msgstr "Bölüm"
+msgid "Key maps that are in no other section"
+msgstr "Başka hiçbir bölümde olmayan tuş haritaları"
 
 # BFA - machine translated, please review
-msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
-msgstr "Yalnızca tuş haritalarının bir bölümündeki kısayolları göster, örneğin bir düzenleyici veya mod"
+msgid "Image & UV"
+msgstr "Görüntü ve UV"
 
 # BFA - machine translated, please review
-msgid "Key maps that are not in the other sections, such as those of add-ons"
-msgstr "Diğer bölümlerde bulunmayan tuş haritaları, örneğin eklentilerinki"
+msgid "Window & Interface"
+msgstr "Pencere ve arayüz"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "Metin ve konsol"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "Kipli ve araçlar"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "Hiçbir kısayol filtrelerle eşleşmiyor"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "Pencere, ekran, arayüz, görünüm gezinmesi ve tercihlerin kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "3B Görünüm'ün, kiplerinin ve araçlarının kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "Grafik Düzenleyici, Dopesheet, NLA Düzenleyici, zaman çizelgesi, işaretçiler ve animasyon kanallarının kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "Görüntü Düzenleyici, UV Düzenleyici ve görüntü boyamanın kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "Düğüm Düzenleyici ve araçlarının kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "Video Sıralayıcı kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "Film Klibi Düzenleyici ve maske düzenlemenin kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "Grease Pencil kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "Outliner kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "Özellikler Düzenleyici kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "Dosya Tarayıcı ve varlık tarayıcılarının kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "Metin Düzenleyici, Python Konsolu ve Bilgi Düzenleyici kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "Elektronik Tablo kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "Bir operatör veya hareket çalışırken geçerli olan kısayollar, gizmolar ve genel araçlar"

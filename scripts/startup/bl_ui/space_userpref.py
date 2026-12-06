@@ -189,9 +189,10 @@ class USERPREF_PT_keymap_filters(Panel):
 
     bl_space_type = 'PREFERENCES'
     bl_region_type = 'HEADER'
-    bl_ui_units_x = 12
+    bl_ui_units_x = 22  # BFA - two columns for the groups of key maps (#7243).
 
     def draw(self, context):
+        import rna_keymap_ui
         layout = self.layout
         wm = context.window_manager
 
@@ -206,9 +207,14 @@ class USERPREF_PT_keymap_filters(Panel):
         row = col.row()
         row.label(icon='WARNING')
         row.prop(wm, "keymap_filter_conflicts", toggle=False)  # BFA - lists the shortcuts that share a key (#7152).
-        row = col.row()
-        row.label(icon='GROUP')
-        row.prop(wm, "keymap_filter_section", text="")  # BFA - only the shortcuts of one section (#7243).
+
+        # BFA - the groups of editors, all ticked: only the key maps of the ticked ones are listed (#7243).
+        col.separator()
+        grid = col.grid_flow(row_major=True, columns=2, even_columns=True, even_rows=False, align=False)
+        for group in rna_keymap_ui.SECTION_GROUPS:
+            row = grid.row()
+            row.label(icon=group[2])
+            row.prop(wm, "keymap_section_" + group[0], toggle=False)
 
 
 # -----------------------------------------------------------------------------

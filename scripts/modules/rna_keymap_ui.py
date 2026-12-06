@@ -53,7 +53,6 @@ import re  # BFA - whole words of a title, for the first ticks of Set Key for Al
 import operator  # BFA - reads the whole event of a shortcut in one call, for the conflicts (#7152).
 import time  # BFA - how long the editor keeps what it found, see `_caches_signature_check` (#7240).
 import sys  # BFA - finds the Quick Shortcuts module when it is loaded, see `caches_clear` (#7240).
-import types  # BFA - a name and an editor are all `_keymap_icon` needs of a key map, for the sections (#7243).
 from bpy.app.translations import (
     contexts as i18n_contexts,
     pgettext_iface as iface_,
@@ -233,17 +232,47 @@ def _keymap_icon(km):
 # ------------------------------------------------------------------------------
 # BFA - Filter by section (#7243).
 #
-# A section is a top level entry of the key map tree (Window, Screen, 3D View, ...) with every key map below it, the
-# modal ones included. The key maps that are in no entry (the ones of add-ons) are the section "Other". The filter
-# is the property `WindowManager.keymap_filter_section`, the identifier of an item is the name of the entry, the
-# names of the top level entries of the tree are unique.
-_SECTION_ALL = 'ALL'
-_SECTION_OTHER = 'OTHER'
-# ({key map key: name of its top level entry}, [(name, space type), ...] of the top level entries in tree order),
-# None until needed. The tree is the same all the time, it is only read again by `caches_clear(hard=True)`.
+# The top level entries of the key map tree (Window, Screen, 3D View, ...) are put into groups of editors, one tick
+# each in the Filters dropdown: `WindowManager.keymap_section_<id>`. A key map is in the groups of the top level
+# entries the tree lists it under, so one the tree lists twice ("Image Paint") is in two groups, and one that is
+# in no entry (such as "Asset Shelf") is in the group "other". It is shown when any of its groups is ticked.
+# (id, name, icon, description, the top level entries of the tree). A top level entry that is in no list goes to
+# "other", so an entry that a new Blender adds is not lost.
+SECTION_GROUPS = (
+    ("window", "Window & Interface", 'WINDOW',
+     "Shortcuts of the window, the screen, the interface, view navigation and the preferences",
+     ("Window", "Screen", "View2D", "View2D Buttons List", "User Interface", "Toolbar Popup", "Preferences")),
+    ("view3d", "3D View", 'VIEW3D', "Shortcuts of the 3D View and its modes and tools", ("3D View",)),
+    ("animation", "Animation", 'ANIM',
+     "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels",
+     ("Graph Editor", "Dopesheet", "NLA Editor", "Frames", "Markers", "Animation", "Animation Channels",
+      "Time Scrub")),
+    ("image", "Image & UV", 'IMAGE', "Shortcuts of the Image Editor, UV Editor and image painting", ("Image",)),
+    ("node", "Node Editor", 'NODETREE', "Shortcuts of the Node Editor and its tools", ("Node Editor",)),
+    ("sequencer", "Video Sequencer", 'SEQUENCE', "Shortcuts of the Video Sequencer", ("Video Sequence Editor",)),
+    ("clip", "Movie Clip", 'TRACKER', "Shortcuts of the Movie Clip Editor and of mask editing",
+     ("Clip", "Mask Editing")),
+    ("gpencil", "Grease Pencil", 'OUTLINER_DATA_GREASEPENCIL', "Shortcuts of Grease Pencil", ("Grease Pencil",)),
+    ("outliner", "Outliner", 'OUTLINER', "Shortcuts of the Outliner", ("Outliner",)),
+    ("properties", "Properties", 'PROPERTIES', "Shortcuts of the Properties Editor", ("Property Editor",)),
+    ("files", "File Browser", 'FILEBROWSER', "Shortcuts of the File Browser and the asset browsers",
+     ("File Browser",)),
+    ("text", "Text & Console", 'TEXT', "Shortcuts of the Text Editor, the Python Console and the Info Editor",
+     ("Text", "Console", "Info")),
+    ("spreadsheet", "Spreadsheet", 'SPREADSHEET', "Shortcuts of the Spreadsheet", ("Spreadsheet Generic",)),
+    ("modal", "Modal & Tools", 'TOOL_SETTINGS',
+     "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools",
+     ("View3D Gesture Circle", "Gesture Straight Line", "Gesture Zoom Border", "Gesture Box", "Gesture Lasso",
+      "Gesture Polyline", "Standard Modal Map", "Transform Modal Map", "Transform Axis Target Modal Map",
+      "Eyedropper Modal Map", "Eyedropper ColorRamp PointSampling Map", "Mesh Filter Modal Map",
+      "Fill Tool Modal Map", "Interpolate Tool Modal Map", "Generic Gizmo", "Generic Tool: Annotate")),
+    ("other", "Other", 'THREE_DOTS', "Key maps that are in no other section", ()),
+)
+SECTION_OTHER = "other"
+_SECTION_OF_TOP = {top: group[0] for group in SECTION_GROUPS for top in group[4]}
+# ({key map key: frozenset of the ids of its groups}, [(top level entry, group id), ...] in tree order), None until
+# needed. The tree is the same all the time, it is only read again by `caches_clear(hard=True)`.
 _section_data = None
-# (language, the items for the dropdown): the strings of the items must stay alive, so one list is kept.
-_section_items = None
 
 
 def _sections():
@@ -254,44 +283,32 @@ def _sections():
         owner = {}
         tops = []
 
-        def walk(entries, top):
+        def walk(entries, group):
             for name, space_type, region_type, children in entries:
-                # A key map listed twice ("Image Paint"): the first place wins.
-                owner.setdefault((name, space_type, region_type), top)
-                walk(children, top)
+                # A key map listed under two entries ("Image Paint") is in both groups.
+                owner.setdefault((name, space_type, region_type), set()).add(group)
+                walk(children, group)
 
         for entry in keymap_hierarchy.generate():
-            if entry[0] not in (name for name, _space_type in tops):
-                tops.append((entry[0], entry[1]))
-            walk([entry], entry[0])
-        _section_data = (owner, tops)
+            group = _SECTION_OF_TOP.get(entry[0], SECTION_OTHER)
+            tops.append((entry[0], group))
+            walk([entry], group)
+        _section_data = ({key: frozenset(groups) for key, groups in owner.items()}, tops)
     return _section_data
 
 
-def keymap_section(km):
-    """Identifier of the section of a key map: the name of its top level entry, else 'OTHER'."""
-    return _sections()[0].get(_km_key(km), _SECTION_OTHER)
+def keymap_in_sections(km, sections):
+    """Whether any of the groups (a set of ids) holds the key map: below its top level entry, 'other' in none."""
+    groups = _sections()[0].get(_km_key(km))
+    if groups is None:
+        return SECTION_OTHER in sections
+    return not groups.isdisjoint(sections)
 
 
-def keymap_filter_section_items(_self, _context):
-    """Items of `WindowManager.keymap_filter_section`: All, the top level entries of the tree, Other."""
-    global _section_items
-    view = bpy.context.preferences.view
-    language = (view.language, view.use_translate_interface)
-    if _section_items is None or _section_items[0] != language:
-        items = [(_SECTION_ALL, "All", "", 'LONGDISPLAY', 0)]
-        for name, space_type in _sections()[1]:
-            # The name is translated here, as the group rows do, the dropdown only knows the default context.
-            items.append((
-                name, iface_(name, i18n_contexts.id_windowmanager), "",
-                _keymap_icon(types.SimpleNamespace(name=name, space_type=space_type)), len(items),
-            ))
-        items.append((
-            _SECTION_OTHER, "Other", "Key maps that are not in the other sections, such as those of add-ons",
-            'THREE_DOTS', len(items),
-        ))
-        _section_items = (language, items)
-    return _section_items[1]
+def keymap_sections_ticked(wm):
+    """The ids of the ticked groups as a frozenset, None when all are ticked: nothing is narrowed then."""
+    ticked = frozenset(group[0] for group in SECTION_GROUPS if getattr(wm, "keymap_section_" + group[0]))
+    return None if len(ticked) == len(SECTION_GROUPS) else ticked
 # BFA - end of the section filter.
 # ------------------------------------------------------------------------------
 # BFA - Readable shortcut titles (#7149).
@@ -1176,10 +1193,10 @@ def _init_search_tables():
 # BFA - `filter_addons` added, to list only the shortcuts of add-ons (#7151).
 # `filter_conflicts` added, to list only the shortcuts that share a key with another one (#7152).
 # `title_text` is the search as the user typed it, for the title of the dialog "Set Key for All Shown" (#7155).
-# `section` is the identifier of the section to list, None for all of them (#7243).
+# `sections` is the set of the ids of the groups of key maps to list, None for all of them (#7243).
 def draw_filtered(
         display_keymaps, filter_type, filter_text, layout, filter_addons=False, filter_conflicts=False, title_text=None,
-        section=None,
+        sections=None,
 ):
     _kmi_listed_set("", None)  # BFA - nothing is listed when the search is not valid (#7155).
 
@@ -1311,8 +1328,10 @@ def draw_filtered(
     if filter_conflicts:
         conflict_items, conflicts_fill, status_row = _draw_conflicts_status(display_keymaps, layout)
         if _kmi_conflict_focus is not None:
-            # BFA - one conflict is listed with its partners, which can be in another section (#7243).
-            section = None
+            # BFA - one conflict is listed with its partners, which can be in another group or from add-ons: the
+            # groups and the add-ons filter are ignored while it is listed, their choices stay (#7243).
+            sections = None
+            filter_addons = False
     elif _kmi_shown is not None:
         # BFA - list exactly the shortcuts of one action, the same filter as the conflicts list (#7154).
         conflict_items = _kmi_shown[1]
@@ -1325,8 +1344,8 @@ def draw_filtered(
     operators = {}
     for km, kc in display_keymaps:
         km = km.active()
-        if section is not None and keymap_section(km) != section:
-            continue  # BFA - only the key maps of the section (#7243).
+        if sections is not None and not keymap_in_sections(km, sections):
+            continue  # BFA - only the key maps of the ticked groups (#7243).
         layout.context_pointer_set("keymap", km)
 
         # BFA - readable titles, shown on the rows and used by the search by name (#7149).
@@ -1374,10 +1393,12 @@ def draw_filtered(
 
     # BFA - say why the list is empty, the search field only turns red for an unknown key (#7151).
     if filter_conflicts:  # BFA - the status line is filled now that the list is known (#7152).
-        conflicts_fill(conflicts_shown, bool(filter_text or filter_addons or section is not None))
+        conflicts_fill(conflicts_shown, bool(filter_text or filter_addons or sections is not None))
     elif shown_fill is not None:
         # BFA - the count of the shortcuts of one action that are listed, the status line of the list (#7154).
         shown_fill(len(conflicts_shown))
+    elif sections is not None and not found_any:
+        layout.label(text="No shortcut matches the filters", icon='INFO')  # BFA - say why the list is empty (#7243).
     elif filter_addons and not filter_conflicts and not found_any:
         layout.label(
             text=(
@@ -1388,7 +1409,7 @@ def draw_filtered(
         )
     # BFA - the shortcuts listed that can take a key, and the button for them, on the right of the status row (#7155).
     _kmi_listed_set(_listed_title(filter_text if title_text is None else title_text, filter_addons, filter_conflicts,
-                                  section),
+                                  sections),
                     listed, tuple(filter_text.lower().split()) if filter_type == 'NAME' else None)
     # Giving every shortcut of the conflicts one key can not resolve a conflict: only with a search on top of the
     # list, and not while one conflict is looked at (#7155).
@@ -2181,9 +2202,10 @@ def keymap_shown_set(title, items):
         _kmi_shown = None
         _kmi_shown_switch = None
         return
-    if _kmi_shown is None:
+    if _kmi_shown is None or _kmi_shown_switch is None:
         # BFA - the switch of the filters as it is now, the caller turns it off for the list. The list of another
-        # action entered from this one keeps the first state (#7243).
+        # action entered from this one keeps the first state, unless the user turned the switch on by hand
+        # in between (#7243).
         _kmi_shown_switch = bpy.context.window_manager.keymap_use_filter
     _kmi_shown = (title, frozenset((_km_key(km), kmi.id) for km, kmi in items))
     kc_active = bpy.context.window_manager.keyconfigs.active
@@ -2323,7 +2345,7 @@ def keymap_set_key_own_titles():
     return _set_key_targets is not None and _set_key_targets[2]
 
 
-def _listed_title(filter_text, filter_addons, filter_conflicts, section=None):
+def _listed_title(filter_text, filter_addons, filter_conflicts, sections=None):
     """What the listed shortcuts are, for the dialog: the search text, else the names of the filters."""
     if filter_text:
         return filter_text
@@ -2332,8 +2354,8 @@ def _listed_title(filter_text, filter_addons, filter_conflicts, section=None):
         names.append(iface_("Add-ons"))
     if filter_conflicts:
         names.append(iface_("Conflicts"))
-    if section is not None:  # BFA - the section is a filter too (#7243).
-        names.append(iface_("Other") if section == _SECTION_OTHER else iface_(section, i18n_contexts.id_windowmanager))
+    if sections is not None:  # BFA - the ticked groups of key maps are a filter too (#7243).
+        names.extend(iface_(group[1]) for group in SECTION_GROUPS if group[0] in sections)
     return ", ".join(names)
 
 
@@ -3143,18 +3165,25 @@ def _draw_quick_shortcuts(context, layout):
 # BFA - end of Quick Shortcuts.
 
 
-# BFA - `section`: only that top level entry of the tree is drawn, with its children, 'OTHER' draws the key maps that
-# are in no entry (#7243).
-def draw_hierarchy(display_keymaps, layout, section=None):
+# BFA - `sections`: the ids of the ticked groups, only the top level entries of the tree in them are drawn, with their
+# children, and the key maps that are in no entry when "other" is ticked (#7243).
+def draw_hierarchy(display_keymaps, layout, sections=None):
     from bl_keymap_utils import keymap_hierarchy
-    if section == _SECTION_OTHER:
-        for km, kc in display_keymaps:
-            if keymap_section(km) == _SECTION_OTHER:
-                draw_km(display_keymaps, kc, km, [], layout, 0)
-        return
-    for entry in keymap_hierarchy.generate():
-        if section is None or entry[0] == section:
+    if sections is None:
+        for entry in keymap_hierarchy.generate():
             draw_entry(display_keymaps, entry, layout)
+        return
+    if not sections:
+        layout.label(text="No shortcut matches the filters", icon='INFO')
+        return
+    group_of = dict(_sections()[1])
+    for entry in keymap_hierarchy.generate():
+        if group_of.get(entry[0]) in sections:
+            draw_entry(display_keymaps, entry, layout)
+    if SECTION_OTHER in sections:
+        for km, kc in display_keymaps:
+            if _km_key(km) not in _sections()[0]:
+                draw_km(display_keymaps, kc, km, [], layout, 0)
 
 
 def _draw_keymap_undo_redo(context, row):
@@ -3317,9 +3346,7 @@ def draw_keymaps(context, layout):
     # BFA - the filters only count while the switch of the File Browser like filter is on, their ticks stay (#7243).
     use_filter = wm.keymap_use_filter
     filter_addons = use_filter and wm.keymap_filter_addons
-    section = wm.keymap_filter_section if use_filter else _SECTION_ALL
-    if section in {_SECTION_ALL, ""}:
-        section = None
+    sections = keymap_sections_ticked(wm) if use_filter else None
     # BFA - the conflicts are found again for every draw while they are listed, since keys can change at any time
     # (#7152). The list is where they are acted on, it has no use for a cache that could be old (#7240).
     global _kmi_conflict_cache, _kmi_conflict_focus
@@ -3330,10 +3357,12 @@ def draw_keymaps(context, layout):
         _kmi_default_events_cache["signature"] = None
     else:
         _kmi_conflict_focus = None
+    if _kmi_conflict_focus is not None:
+        filter_addons = False  # BFA - the partners of one conflict are not all from add-ons (#7243).
     global _kmi_shown, _kmi_shown_switch
     if use_filter:
         _kmi_shown_switch = None  # BFA - the switch was turned on by hand in the list of an action, it stands (#7243).
-    if filter_text or filter_addons or filter_conflicts or section is not None:
+    if filter_text or filter_addons or filter_conflicts or sections is not None:
         _kmi_shown = None
         _kmi_shown_switch = None  # BFA - a search or filter replaces the list of one action (#7154).
     elif _kmi_shown is not None and _kmi_shown_config != (kc_active.name, kc_active.as_pointer()):
@@ -3347,11 +3376,11 @@ def draw_keymaps(context, layout):
             ok = draw_filtered(
                 display_keymaps, filter_type, filter_text, layout,
                 filter_addons=filter_addons, filter_conflicts=filter_conflicts, title_text=title_text,
-                section=section,
+                sections=sections,
             )
         else:
             _kmi_listed_set("", None)  # BFA - nothing is listed here (#7155).
-            draw_hierarchy(display_keymaps, layout, section)  # BFA - one section is one branch of the tree (#7243).
+            draw_hierarchy(display_keymaps, layout, sections)  # BFA - only the ticked groups of the tree (#7243).
             ok = True
     finally:
         _in_keymap_editor = False
@@ -3400,8 +3429,8 @@ def draw_keymaps(context, layout):
     )
     rowsubsub.popover(panel="USERPREF_PT_keymap_filters", text="", icon='DOWNARROW_HLT')
 
-    # BFA - also hidden by the shortcut filters and by a section (#7243).
-    if not (filter_text or filter_addons or filter_conflicts or section is not None):
+    # BFA - also hidden by the shortcut filters and by the groups of key maps (#7243).
+    if not (filter_text or filter_addons or filter_conflicts or sections is not None):
         # BFA - the common actions with one key each (#7154). A failure here must not take the editor down.
         try:
             _draw_quick_shortcuts(context, col_quick)

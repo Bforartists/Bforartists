@@ -193,12 +193,15 @@ def register():
         default=True,
     )
 
-    # BFA - only the shortcuts of one section of the list of key maps, such as an editor (#7243).
-    WindowManager.keymap_filter_section = EnumProperty(
-        name="Section",
-        description="Show only the shortcuts of one section of the key maps, such as an editor or a mode",
-        items=rna_keymap_ui.keymap_filter_section_items,
-    )
+    # BFA - one tick for each group of editors in the key map list, all ticked from the start: only the key maps of
+    # the ticked groups are listed (#7243).
+    for _group in rna_keymap_ui.SECTION_GROUPS:
+        setattr(WindowManager, "keymap_section_" + _group[0], BoolProperty(
+            name=_group[1],
+            description=_group[3],
+            default=True,
+        ))
+    del _group
 
     # BFA - the "Quick Shortcuts" section of the Keymap editor is open, only for this session (#7154).
     WindowManager.keymap_quick_shortcuts_open = BoolProperty(

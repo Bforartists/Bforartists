@@ -85049,13 +85049,85 @@ msgid "Show only the shortcuts that pass the filters of the dropdown next to thi
 msgstr "Mostra solo le scorciatoie che superano i filtri del menu a discesa accanto a questo pulsante"
 
 # BFA - machine translated, please review
-msgid "Section"
-msgstr "Sezione"
+msgid "Key maps that are in no other section"
+msgstr "Mappe tasti che non sono in nessun'altra sezione"
 
 # BFA - machine translated, please review
-msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
-msgstr "Mostra solo le scorciatoie di una sezione delle mappe tasti, come un editor o una modalità"
+msgid "Use Filter"
+msgstr "Usa filtro"
 
 # BFA - machine translated, please review
-msgid "Key maps that are not in the other sections, such as those of add-ons"
-msgstr "Mappe tasti che non sono nelle altre sezioni, come quelle degli add-on"
+msgid "Image & UV"
+msgstr "Immagine e UV"
+
+# BFA - machine translated, please review
+msgid "Window & Interface"
+msgstr "Finestra e interfaccia"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "Testo e console"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "Modali e strumenti"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "Nessuna scorciatoia corrisponde ai filtri"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "Scorciatoie della finestra, dello schermo, dell'interfaccia, della navigazione della vista e delle preferenze"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "Scorciatoie della Vista 3D con le sue modalità e i suoi strumenti"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "Scorciatoie dell'Editor grafico, del Dopesheet, dell'Editor NLA, della timeline, dei marcatori e dei canali di animazione"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "Scorciatoie dell'Editor immagini, dell'Editor UV e della pittura di immagini"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "Scorciatoie dell'Editor nodi e dei suoi strumenti"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "Scorciatoie del Sequencer video"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "Scorciatoie dell'Editor clip filmato e della modifica delle maschere"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "Scorciatoie di Grease Pencil"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "Scorciatoie dell'Outliner"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "Scorciatoie dell'Editor proprietà"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "Scorciatoie del Browser file e dei browser di asset"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "Scorciatoie dell'Editor di testo, della Console Python e dell'Editor info"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "Scorciatoie del Foglio di calcolo"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "Scorciatoie attive mentre un operatore o un gesto è in esecuzione, gizmo e strumenti generici"

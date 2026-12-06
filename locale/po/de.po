@@ -74102,13 +74102,81 @@ msgid "Show only the shortcuts that pass the filters of the dropdown next to thi
 msgstr "Nur die Tastenkürzel zeigen, die die Filter des Dropdown-Menüs neben dieser Schaltfläche erfüllen"
 
 # BFA - machine translated, please review
-msgid "Section"
-msgstr "Bereich"
+msgid "Key maps that are in no other section"
+msgstr "Tastenbelegungen, die in keinem anderen Bereich stehen"
 
 # BFA - machine translated, please review
-msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
-msgstr "Nur die Tastenkürzel eines Bereichs der Tastenbelegungen zeigen, zum Beispiel eines Editors oder Modus"
+msgid "Image & UV"
+msgstr "Bild & UV"
 
 # BFA - machine translated, please review
-msgid "Key maps that are not in the other sections, such as those of add-ons"
-msgstr "Tastenbelegungen, die in keinem anderen Bereich stehen, zum Beispiel die von Add-ons"
+msgid "Window & Interface"
+msgstr "Fenster & Oberfläche"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "Text & Konsole"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "Modal & Werkzeuge"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "Kein Tastenkürzel passt zu den Filtern"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "Tastenkürzel des Fensters, des Bildschirms, der Oberfläche, der Ansichtsnavigation und der Einstellungen"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "Tastenkürzel der 3D-Ansicht mit ihren Modi und Werkzeugen"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "Tastenkürzel des Graph-Editors, des Dopesheets, des NLA-Editors, der Zeitleiste, der Marker und der Animationskanäle"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "Tastenkürzel des Bild-Editors, des UV-Editors und des Bildmalens"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "Tastenkürzel des Node-Editors und seiner Werkzeuge"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "Tastenkürzel des Video-Sequenzers"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "Tastenkürzel des Movie-Clip-Editors und der Maskenbearbeitung"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "Tastenkürzel von Grease Pencil"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "Tastenkürzel des Outliners"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "Tastenkürzel des Eigenschaften-Editors"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "Tastenkürzel des Dateibrowsers und der Asset-Browser"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "Tastenkürzel des Text-Editors, der Python-Konsole und des Info-Editors"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "Tastenkürzel der Tabellenansicht"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "Tastenkürzel, die während eines Operators oder einer Geste gelten, Gizmos und allgemeine Werkzeuge"

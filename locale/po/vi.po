@@ -180704,13 +180704,81 @@ msgid "Show only the shortcuts that pass the filters of the dropdown next to thi
 msgstr "Chỉ hiển thị các phím tắt qua được bộ lọc của danh sách thả xuống cạnh nút này"
 
 # BFA - machine translated, please review
-msgid "Section"
-msgstr "Mục"
+msgid "Key maps that are in no other section"
+msgstr "Các bản đồ phím không nằm trong mục nào khác"
 
 # BFA - machine translated, please review
-msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
-msgstr "Chỉ hiển thị phím tắt của một mục trong các bản đồ phím, ví dụ một trình biên tập hoặc một chế độ"
+msgid "Image & UV"
+msgstr "Hình ảnh & UV"
 
 # BFA - machine translated, please review
-msgid "Key maps that are not in the other sections, such as those of add-ons"
-msgstr "Các bản đồ phím không nằm trong các mục khác, ví dụ của tiện ích bổ sung"
+msgid "Window & Interface"
+msgstr "Cửa sổ & giao diện"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "Văn bản & bảng điều khiển"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "Modal & công cụ"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "Không có phím tắt nào khớp với bộ lọc"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "Phím tắt của cửa sổ, màn hình, giao diện, điều hướng khung nhìn và tùy chọn"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "Phím tắt của Khung nhìn 3D cùng các chế độ và công cụ của nó"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "Phím tắt của Trình biên tập đồ thị, Dopesheet, Trình biên tập NLA, dòng thời gian, điểm đánh dấu và kênh hoạt hình"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "Phím tắt của Trình biên tập hình ảnh, Trình biên tập UV và vẽ lên hình ảnh"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "Phím tắt của Trình biên tập nút và các công cụ của nó"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "Phím tắt của Trình sắp xếp video"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "Phím tắt của Trình biên tập clip phim và chỉnh sửa mặt nạ"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "Phím tắt của Grease Pencil"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "Phím tắt của Outliner"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "Phím tắt của Trình biên tập thuộc tính"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "Phím tắt của Trình duyệt tệp và các trình duyệt tài sản"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "Phím tắt của Trình biên tập văn bản, Bảng điều khiển Python và Trình biên tập thông tin"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "Phím tắt của Bảng tính"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "Phím tắt hoạt động khi một toán tử hoặc cử chỉ đang chạy, gizmo và công cụ chung"

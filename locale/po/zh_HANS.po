@@ -183580,13 +183580,81 @@ msgid "Show only the shortcuts that pass the filters of the dropdown next to thi
 msgstr "仅显示通过此按钮旁下拉菜单中过滤器的快捷键"
 
 # BFA - machine translated, please review
-msgid "Section"
-msgstr "分区"
+msgid "Key maps that are in no other section"
+msgstr "不在任何其他分区中的键位映射"
 
 # BFA - machine translated, please review
-msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
-msgstr "仅显示键位映射中某一分区的快捷键，例如某个编辑器或模式"
+msgid "Image & UV"
+msgstr "图像与UV"
 
 # BFA - machine translated, please review
-msgid "Key maps that are not in the other sections, such as those of add-ons"
-msgstr "不在其他分区中的键位映射，例如附加组件的键位映射"
+msgid "Window & Interface"
+msgstr "窗口与界面"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "文本与控制台"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "模态与工具"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "没有快捷键符合过滤条件"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "窗口、屏幕、界面、视图导航和偏好设置的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "3D视图及其模式和工具的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "图表编辑器、摄影表、NLA编辑器、时间线、标记和动画通道的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "图像编辑器、UV编辑器和图像绘制的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "节点编辑器及其工具的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "视频序列编辑器的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "影片剪辑编辑器和遮罩编辑的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "蜡笔的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "大纲视图的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "属性编辑器的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "文件浏览器和资产浏览器的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "文本编辑器、Python控制台和信息编辑器的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "电子表格的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "在运算符或手势运行期间生效的快捷键、控件和通用工具"

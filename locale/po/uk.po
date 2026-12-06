@@ -103840,13 +103840,89 @@ msgid "Show only the shortcuts that pass the filters of the dropdown next to thi
 msgstr "Показувати лише ті скорочення, що проходять фільтри випадного списку поруч із цією кнопкою"
 
 # BFA - machine translated, please review
-msgid "Section"
-msgstr "Розділ"
+msgid "Key maps that are in no other section"
+msgstr "Мапи клавіш, яких немає в жодному іншому розділі"
 
 # BFA - machine translated, please review
-msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
-msgstr "Показувати лише скорочення одного розділу мап клавіш, наприклад редактора або режиму"
+msgid "Use Filter"
+msgstr "Використовувати фільтр"
 
 # BFA - machine translated, please review
-msgid "Key maps that are not in the other sections, such as those of add-ons"
-msgstr "Мапи клавіш, яких немає в інших розділах, наприклад мапи додатків"
+msgid "Spreadsheet"
+msgstr "Таблиця"
+
+# BFA - machine translated, please review
+msgid "Image & UV"
+msgstr "Зображення та UV"
+
+# BFA - machine translated, please review
+msgid "Window & Interface"
+msgstr "Вікно та інтерфейс"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "Текст і консоль"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "Модальні та інструменти"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "Жодне скорочення не відповідає фільтрам"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "Скорочення вікна, екрана, інтерфейсу, навігації видом і налаштувань"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "Скорочення 3D-виду, його режимів та інструментів"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "Скорочення редактора графіків, Dopesheet, редактора NLA, часової шкали, маркерів і каналів анімації"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "Скорочення редактора зображень, UV-редактора та малювання по зображеннях"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "Скорочення редактора вузлів та його інструментів"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "Скорочення відеосеквенсора"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "Скорочення редактора відеокліпів і редагування масок"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "Скорочення Grease Pencil"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "Скорочення Outliner"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "Скорочення редактора властивостей"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "Скорочення файлового браузера та браузерів ресурсів"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "Скорочення текстового редактора, консолі Python та редактора інформації"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "Скорочення таблиці даних"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "Скорочення, що діють під час виконання оператора чи жесту, гізмо та загальні інструменти"

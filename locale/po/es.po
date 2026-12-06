@@ -183480,13 +183480,81 @@ msgid "Show only the shortcuts that pass the filters of the dropdown next to thi
 msgstr "Mostrar solo los atajos que cumplen los filtros del menú desplegable junto a este botón"
 
 # BFA - machine translated, please review
-msgid "Section"
-msgstr "Sección"
+msgid "Key maps that are in no other section"
+msgstr "Mapas de teclas que no están en ninguna otra sección"
 
 # BFA - machine translated, please review
-msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
-msgstr "Mostrar solo los atajos de una sección de los mapas de teclas, como un editor o un modo"
+msgid "Image & UV"
+msgstr "Imagen y UV"
 
 # BFA - machine translated, please review
-msgid "Key maps that are not in the other sections, such as those of add-ons"
-msgstr "Mapas de teclas que no están en las demás secciones, como los de los complementos"
+msgid "Window & Interface"
+msgstr "Ventana e interfaz"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "Texto y consola"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "Modales y herramientas"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "Ningún atajo coincide con los filtros"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "Atajos de la ventana, la pantalla, la interfaz, la navegación de la vista y las preferencias"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "Atajos de la Vista 3D con sus modos y herramientas"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "Atajos del Editor de gráficos, la Hoja de dopaje, el Editor NLA, la línea de tiempo, los marcadores y los canales de animación"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "Atajos del Editor de imágenes, el Editor UV y la pintura de imágenes"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "Atajos del Editor de nodos y sus herramientas"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "Atajos del Editor de secuencias de vídeo"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "Atajos del Editor de clips de película y de la edición de máscaras"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "Atajos de Grease Pencil"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "Atajos del Esquema"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "Atajos del Editor de propiedades"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "Atajos del Explorador de archivos y de los exploradores de assets"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "Atajos del Editor de texto, la consola de Python y el Editor de información"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "Atajos de la Hoja de cálculo"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "Atajos que funcionan mientras se ejecuta un operador o un gesto, gizmos y herramientas genéricas"

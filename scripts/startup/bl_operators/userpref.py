@@ -502,9 +502,9 @@ class PREFERENCES_OT_keyitem_conflict_show(Operator):
         wm.keymap_use_filter = True  # BFA - the conflicts only list while the switch of the filters is on (#7243).
         wm.keymap_filter_conflicts = True
         if kmi is not None:
-            # One shortcut and its partners: the search and the add-on filter would hide the partners.
-            # BFA - the section too, but it is only ignored while this list is on, it stays chosen (#7243).
-            wm.keymap_filter_addons = False
+            # One shortcut and its partners: the search would hide the partners.
+            # BFA - the add-on filter and the section would too, they are ignored while this list is on and their
+            # choices stay (#7243).
             if getattr(context.space_data, "filter_text", None):
                 context.space_data.filter_text = ""
         rna_keymap_ui.keymap_conflict_focus_set(km, kmi)

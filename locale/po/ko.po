@@ -167552,13 +167552,81 @@ msgid "Show only the shortcuts that pass the filters of the dropdown next to thi
 msgstr "이 버튼 옆 드롭다운의 필터를 통과한 단축키만 표시합니다"
 
 # BFA - machine translated, please review
-msgid "Section"
-msgstr "섹션"
+msgid "Key maps that are in no other section"
+msgstr "다른 어떤 섹션에도 없는 키맵"
 
 # BFA - machine translated, please review
-msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
-msgstr "편집기나 모드 같은 키맵의 한 섹션의 단축키만 표시합니다"
+msgid "Image & UV"
+msgstr "이미지 및 UV"
 
 # BFA - machine translated, please review
-msgid "Key maps that are not in the other sections, such as those of add-ons"
-msgstr "다른 섹션에 없는 키맵(애드온의 키맵 등)"
+msgid "Window & Interface"
+msgstr "창 및 인터페이스"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "텍스트 및 콘솔"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "모달 및 도구"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "필터와 일치하는 단축키가 없습니다"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "창, 화면, 인터페이스, 뷰 탐색, 환경설정의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "3D 뷰와 그 모드, 도구의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "그래프 편집기, 닷시트, NLA 편집기, 타임라인, 마커, 애니메이션 채널의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "이미지 편집기, UV 편집기, 이미지 페인팅의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "노드 편집기와 그 도구의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "비디오 시퀀서의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "동영상 클립 편집기와 마스크 편집의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "그리스 펜슬의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "아웃라이너의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "속성 편집기의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "파일 브라우저와 에셋 브라우저의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "텍스트 편집기, 파이썬 콘솔, 정보 편집기의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "스프레드시트의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "오퍼레이터나 제스처가 실행되는 동안 작동하는 단축키, 기즈모, 일반 도구"

@@ -183582,13 +183582,81 @@ msgid "Show only the shortcuts that pass the filters of the dropdown next to thi
 msgstr "Показывать только те сочетания клавиш, которые проходят фильтры выпадающего списка рядом с этой кнопкой"
 
 # BFA - machine translated, please review
-msgid "Section"
-msgstr "Раздел"
+msgid "Key maps that are in no other section"
+msgstr "Карты клавиш, которых нет ни в одном другом разделе"
 
 # BFA - machine translated, please review
-msgid "Show only the shortcuts of one section of the key maps, such as an editor or a mode"
-msgstr "Показывать только сочетания клавиш одного раздела карт клавиш, например редактора или режима"
+msgid "Image & UV"
+msgstr "Изображение и UV"
 
 # BFA - machine translated, please review
-msgid "Key maps that are not in the other sections, such as those of add-ons"
-msgstr "Карты клавиш, которых нет в других разделах, например карты дополнений"
+msgid "Window & Interface"
+msgstr "Окно и интерфейс"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "Текст и консоль"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "Модальные и инструменты"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "Ни одно сочетание клавиш не подходит под фильтры"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "Сочетания клавиш окна, экрана, интерфейса, навигации по виду и настроек"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "Сочетания клавиш 3D-вида, его режимов и инструментов"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "Сочетания клавиш редактора графиков, таблицы экспозиций, редактора NLA, временной шкалы, маркеров и каналов анимации"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "Сочетания клавиш редактора изображений, UV-редактора и рисования по изображениям"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "Сочетания клавиш редактора узлов и его инструментов"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "Сочетания клавиш видеосеквенсора"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "Сочетания клавиш редактора видеоклипов и редактирования масок"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "Сочетания клавиш Grease Pencil"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "Сочетания клавиш Outliner"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "Сочетания клавиш редактора свойств"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "Сочетания клавиш файлового браузера и браузеров ассетов"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "Сочетания клавиш текстового редактора, консоли Python и редактора информации"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "Сочетания клавиш таблицы данных"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "Сочетания клавиш, работающие во время выполнения оператора или жеста, гизмо и общие инструменты"
