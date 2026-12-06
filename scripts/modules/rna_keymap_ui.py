@@ -1279,6 +1279,7 @@ def draw_filtered(
         sub.operator(
             "preferences.keyitems_set_key_shown",
             text=iface_("Set Key for All {:d} Shown...").format(len(listed)),
+            icon='KEYBOARD',  # The icon of the Key-Binding search button (#7232).
             translate=False,
         )
 
