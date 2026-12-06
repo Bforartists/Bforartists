@@ -1988,6 +1988,9 @@ _kmi_shown = None
 _kmi_shown_config = None
 # (title, [(key map key, item id), ...]) the shortcuts the dialog "Set Key" is about, see `keymap_set_key_targets_set`.
 _set_key_targets = None
+# BFA - the action of the Quick Shortcuts the dialog is about, None for another list of shortcuts: the drag
+# navigation takes a key or a mouse button, not the wheel (#7154).
+_set_key_action = None
 # Counts the sessions: a dialog that was opened for an older session must not change the shortcuts of a newer one.
 _set_key_serial = 0
 # The key config that holds the scratch shortcut the dialog captures the new key into.
@@ -2006,16 +2009,29 @@ def keymap_shown_set(title, items):
     _kmi_shown_config = (kc_active.name, kc_active.as_pointer())
 
 
-def keymap_set_key_targets_set(title, items):
+def keymap_set_key_targets_set(title, items, action=None):
     """
     Remember the shortcuts ((key map, item) pairs) that the operator "Set Key" is about, `title` is the
-    name of what they do together. They are found again by key map and identifier when they are used,
+    name of what they do together, `action` the action of the Quick Shortcuts they belong to (None for any
+    other list). They are found again by key map and identifier when they are used,
     so a shortcut that was removed in the meantime is just left out.
     """
-    global _set_key_targets, _set_key_serial
+    global _set_key_targets, _set_key_serial, _set_key_action
     _set_key_targets = (title, [(_km_key(km), kmi.id) for km, kmi in items])
+    _set_key_action = action
     # BFA - two Preferences windows can open the dialog, the first one must notice that the list is not its own.
     _set_key_serial += 1
+
+
+def keymap_set_key_rejects(capture):
+    """
+    Whether the key captured by the dialog cannot be given to its shortcuts: the drag navigation (orbit, pan,
+    zoom) starts on a key or a real mouse button, not on the wheel or a button of a 3D mouse (#7154).
+    """
+    if _set_key_action is None:
+        return False
+    from bl_keymap_utils import quick_shortcuts
+    return quick_shortcuts.mouse_only_rejected(_set_key_action, capture)
 
 
 def keymap_set_key_serial():
@@ -2520,7 +2536,19 @@ def draw_set_key_dialog(layout, op):
     if capture.type == 'NONE':
         sub = layout.row()
         sub.active = False
-        sub.label(text="Click the field, then press the new key or key combination (for example Ctrl K)")
+        if _set_key_action is not None and any(entry.mouse for entry in _set_key_action.entries):
+            # BFA - the drag navigation is on mouse buttons (#7154).
+            sub.label(text="Click the field, then press the new key or mouse button with its modifier keys "
+                      "(for example Alt Middle Mouse)")
+        else:
+            sub.label(text="Click the field, then press the new key or key combination (for example Ctrl K)")
+    elif keymap_set_key_rejects(capture):
+        # BFA - the wheel and the buttons of a 3D mouse cannot start a drag (#7154).
+        layout.label(
+            text="This cannot start a drag. Press a key or a mouse button, not the wheel or a 3D mouse",
+            icon='WARNING',
+        )
+        changes = 0
     else:
         captured = keymap_capture_event(capture)
         targets = [(km, kmi, keymap_event_for(kmi, captured)) for tick, km, kmi in rows if tick.use]

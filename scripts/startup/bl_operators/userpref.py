@@ -672,6 +672,10 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
         if capture.type == 'NONE':
             self.report({'ERROR'}, "No key was pressed, nothing was changed")
             return {'CANCELLED'}
+        if rna_keymap_ui.keymap_set_key_rejects(capture):
+            # BFA - the drag navigation cannot be on the wheel or a 3D mouse button, the dialog says so (#7154).
+            self.report({'ERROR'}, "This cannot start a drag, nothing was changed")
+            return {'CANCELLED'}
 
         captured = rna_keymap_ui.keymap_capture_event(capture)
         # The shortcuts that were removed since the dialog was opened are left out, the others get the key.
@@ -747,7 +751,7 @@ class PREFERENCES_OT_quick_shortcut_change(Operator):
         if not items:
             self.report({'INFO'}, "The key map has no shortcut for this action")
             return {'CANCELLED'}
-        rna_keymap_ui.keymap_set_key_targets_set(action.label, items)
+        rna_keymap_ui.keymap_set_key_targets_set(action.label, items, action)
         bpy.ops.preferences.keyitems_set_key('INVOKE_DEFAULT')
         return {'FINISHED'}
 

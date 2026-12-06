@@ -183451,3 +183451,19 @@ msgstr "Ten klawisz ma już: 1"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Nic nie zostało zmienione"
+
+# BFA - machine translated, please review
+msgid "Orbit View"
+msgstr "Orbituj widok"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag, nothing was changed"
+msgstr "To nie może rozpocząć przeciągania, nic nie zostało zmienione"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag. Press a key or a mouse button, not the wheel or a 3D mouse"
+msgstr "To nie może rozpocząć przeciągania. Naciśnij klawisz lub przycisk myszy, nie kółko ani mysz 3D"
+
+# BFA - machine translated, please review
+msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
+msgstr "Kliknij pole, a następnie naciśnij nowy klawisz lub przycisk myszy z klawiszami modyfikującymi (na przykład Alt Środkowy przycisk myszy)"

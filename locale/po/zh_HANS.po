@@ -183551,3 +183551,19 @@ msgstr "1 个已使用此按键"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "未更改任何内容"
+
+# BFA - machine translated, please review
+msgid "Orbit View"
+msgstr "环绕视图"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag, nothing was changed"
+msgstr "这无法开始拖动,未更改任何内容"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag. Press a key or a mouse button, not the wheel or a 3D mouse"
+msgstr "这无法开始拖动。请按键盘按键或鼠标按键,而不是滚轮或 3D 鼠标"
+
+# BFA - machine translated, please review
+msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
+msgstr "点击该字段,然后按下新的按键或鼠标按键及其修饰键(例如 Alt 鼠标中键)"

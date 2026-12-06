@@ -182707,3 +182707,19 @@ msgstr "1 a déjà cette touche"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Rien n'a été modifié"
+
+# BFA - machine translated, please review
+msgid "Orbit View"
+msgstr "Orbiter la vue"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag, nothing was changed"
+msgstr "Cela ne peut pas lancer un glissement, rien n'a été modifié"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag. Press a key or a mouse button, not the wheel or a 3D mouse"
+msgstr "Cela ne peut pas lancer un glissement. Appuyez sur une touche ou un bouton de souris, pas sur la molette ni un bouton de souris 3D"
+
+# BFA - machine translated, please review
+msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
+msgstr "Cliquez sur le champ, puis appuyez sur la nouvelle touche ou le nouveau bouton de souris avec ses touches de modification (par exemple Alt Bouton central de la souris)"

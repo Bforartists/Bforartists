@@ -136967,3 +136967,19 @@ msgstr "1 tanesi zaten bu tuşa sahip"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Hiçbir şey değiştirilmedi"
+
+# BFA - machine translated, please review
+msgid "Orbit View"
+msgstr "Görünümü yörüngele"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag, nothing was changed"
+msgstr "Bu bir sürüklemeyi başlatamaz, hiçbir şey değiştirilmedi"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag. Press a key or a mouse button, not the wheel or a 3D mouse"
+msgstr "Bu bir sürüklemeyi başlatamaz. Tekerlek veya 3D fare yerine bir tuşa veya fare düğmesine basın"
+
+# BFA - machine translated, please review
+msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
+msgstr "Alana tıklayın, ardından yeni tuşa veya fare düğmesine değiştirici tuşlarıyla birlikte basın (örneğin Alt Orta fare düğmesi)"

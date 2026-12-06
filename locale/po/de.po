@@ -74073,3 +74073,19 @@ msgstr "1 hat diese Taste bereits"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Nichts wurde geändert"
+
+# BFA - machine translated, please review
+msgid "Orbit View"
+msgstr "Ansicht orbitieren"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag, nothing was changed"
+msgstr "Das kann kein Ziehen starten, nichts wurde geändert"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag. Press a key or a mouse button, not the wheel or a 3D mouse"
+msgstr "Das kann kein Ziehen starten. Drücke eine Taste oder eine Maustaste, nicht das Mausrad oder eine 3D-Maus"
+
+# BFA - machine translated, please review
+msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
+msgstr "Klicke das Feld und drücke dann die neue Taste oder Maustaste mit ihren Modifikatortasten (zum Beispiel Alt Mittlere Maustaste)"

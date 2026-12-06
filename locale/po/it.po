@@ -85020,3 +85020,19 @@ msgstr "1 ha già questo tasto"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Non è stato modificato nulla"
+
+# BFA - machine translated, please review
+msgid "Orbit View"
+msgstr "Orbita vista"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag, nothing was changed"
+msgstr "Questo non può avviare un trascinamento, non è stato modificato nulla"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag. Press a key or a mouse button, not the wheel or a 3D mouse"
+msgstr "Questo non può avviare un trascinamento. Premi un tasto o un pulsante del mouse, non la rotella né un pulsante del mouse 3D"
+
+# BFA - machine translated, please review
+msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
+msgstr "Fai clic sul campo, poi premi il nuovo tasto o pulsante del mouse con i suoi tasti modificatori (per esempio Alt Pulsante centrale del mouse)"

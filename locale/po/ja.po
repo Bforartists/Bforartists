@@ -185028,3 +185028,19 @@ msgstr "1 件はすでにこのキーです"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "何も変更されませんでした"
+
+# BFA - machine translated, please review
+msgid "Orbit View"
+msgstr "ビューを回転"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag, nothing was changed"
+msgstr "これではドラッグを開始できません。何も変更されませんでした"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag. Press a key or a mouse button, not the wheel or a 3D mouse"
+msgstr "これではドラッグを開始できません。ホイールや3Dマウスではなく、キーまたはマウスボタンを押してください"
+
+# BFA - machine translated, please review
+msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
+msgstr "フィールドをクリックし、新しいキーまたはマウスボタンを修飾キーと一緒に押してください(例: Alt 中ボタン)"

@@ -183451,3 +183451,19 @@ msgstr "1 ya tiene esta tecla"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "No se cambió nada"
+
+# BFA - machine translated, please review
+msgid "Orbit View"
+msgstr "Orbitar vista"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag, nothing was changed"
+msgstr "Esto no puede iniciar un arrastre, no se cambió nada"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag. Press a key or a mouse button, not the wheel or a 3D mouse"
+msgstr "Esto no puede iniciar un arrastre. Pulsa una tecla o un botón del ratón, no la rueda ni un ratón 3D"
+
+# BFA - machine translated, please review
+msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
+msgstr "Haz clic en el campo y pulsa la nueva tecla o botón del ratón con sus teclas modificadoras (por ejemplo Alt Botón central del ratón)"

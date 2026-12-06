@@ -183553,3 +183553,19 @@ msgstr "1 уже использует эту клавишу"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Ничего не изменено"
+
+# BFA - machine translated, please review
+msgid "Orbit View"
+msgstr "Орбита вида"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag, nothing was changed"
+msgstr "Это не может начать перетаскивание, ничего не изменено"
+
+# BFA - machine translated, please review
+msgid "This cannot start a drag. Press a key or a mouse button, not the wheel or a 3D mouse"
+msgstr "Это не может начать перетаскивание. Нажмите клавишу или кнопку мыши, а не колесо или 3D-мышь"
+
+# BFA - machine translated, please review
+msgid "Click the field, then press the new key or mouse button with its modifier keys (for example Alt Middle Mouse)"
+msgstr "Щёлкните поле, затем нажмите новую клавишу или кнопку мыши с клавишами-модификаторами (например, Alt Средняя кнопка мыши)"
