@@ -3,7 +3,7 @@ import json, os, glob
 HERE = os.path.dirname(os.path.abspath(__file__))
 OUT = os.path.join(os.path.dirname(HERE), "RIGS_RESULTS.md")
 from rig_notes import NOTES, LICENCE, WALLS, GENERALISED
-ORDER = [("ue4", "UE4 Mannequin_01 (FBX, plain game skeleton)"), ("sky", "animation_fundamental_rigs_release_01 / sky.blend"), ("rain", "Rain v2 / rain_v2.1.blend"),
+ORDER = [("plainskel", "Plain game skeleton (FBX, local measurement only)"), ("sky", "animation_fundamental_rigs_release_01 / sky.blend"), ("rain", "Rain v2 / rain_v2.1.blend"),
          ("cartoon", "Fantasy Cartoon Character / cartoon_character.blend"), ("gamechar", "Game character rig (local measurement only) / game-character.blend"), ("mrb", "MrBHead.blend")]
 def load(p):
     return json.load(open(p)) if os.path.exists(p) else None

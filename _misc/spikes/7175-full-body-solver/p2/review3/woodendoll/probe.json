@@ -1,0 +1,1242 @@
+{
+ "open": {
+  "path": "C:\\3D_Stuff\\bfa_spikes\\7175-full-body-solver\\p2\\work\\woodendoll.blend",
+  "kind": "blend",
+  "open_mainfile_error": "Error: Loading \"C:\\3D_Stuff\\bfa_spikes\\7175-full-body-solver\\p2\\work\\woodendoll.blend\" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data size",
+  "datablocks_in_file": {
+   "objects": 25,
+   "armatures": 1,
+   "meshes": 20,
+   "texts": [],
+   "actions": 0,
+   "collections": 4,
+   "materials": 1,
+   "node_groups": 1
+  },
+  "opened_via": "libraries.load (data blocks only)"
+ },
+ "armatures": [
+  "RIG_Woodendoll"
+ ],
+ "bones": 92,
+ "deform": 69,
+ "constraints_by_type": {
+  "IK": 11,
+  "COPY_ROTATION": 26,
+  "LIMIT_LOCATION": 2
+ },
+ "constraints": 39,
+ "ik": [
+  {
+   "bone": "arm.L",
+   "target": "elbow.L",
+   "pole": "",
+   "pole_exists": null,
+   "chain": 1,
+   "infl": 0.0,
+   "mute": false,
+   "use_tail": true
+  },
+  {
+   "bone": "forearm.L",
+   "target": "handIK.L",
+   "pole": "arm.L.001",
+   "pole_exists": false,
+   "chain": 2,
+   "infl": 0.0,
+   "mute": false,
+   "use_tail": true
+  },
+  {
+   "bone": "arm.R.001",
+   "target": "elbow.R.001",
+   "pole": "",
+   "pole_exists": null,
+   "chain": 1,
+   "infl": 0.0,
+   "mute": false,
+   "use_tail": true
+  },
+  {
+   "bone": "lap.L",
+   "target": "kneetarget.L",
+   "pole": "",
+   "pole_exists": null,
+   "chain": 1,
+   "infl": 0.0,
+   "mute": false,
+   "use_tail": true
+  },
+  {
+   "bone": "leg.L",
+   "target": "Bone.004",
+   "pole": "Bone.005",
+   "pole_exists": false,
+   "chain": 2,
+   "infl": 0.0,
+   "mute": false,
+   "use_tail": true
+  },
+  {
+   "bone": "foot.L",
+   "target": "IKfoot.L",
+   "pole": "",
+   "pole_exists": null,
+   "chain": 1,
+   "infl": 1.0,
+   "mute": false,
+   "use_tail": true
+  },
+  {
+   "bone": "Toe.L",
+   "target": "IKtoe.L",
+   "pole": "",
+   "pole_exists": null,
+   "chain": 1,
+   "infl": 1.0,
+   "mute": false,
+   "use_tail": true
+  },
+  {
+   "bone": "lap.R.001",
+   "target": "kneetarget.R.001",
+   "pole": "",
+   "pole_exists": null,
+   "chain": 1,
+   "infl": 0.0,
+   "mute": false,
+   "use_tail": true
+  },
+  {
+   "bone": "leg.R.001",
+   "target": "Bone.007",
+   "pole": "Bone.005",
+   "pole_exists": false,
+   "chain": 2,
+   "infl": 0.0,
+   "mute": false,
+   "use_tail": true
+  },
+  {
+   "bone": "foot.R",
+   "target": "IKfoot.R.001",
+   "pole": "",
+   "pole_exists": null,
+   "chain": 1,
+   "infl": 1.0,
+   "mute": false,
+   "use_tail": true
+  },
+  {
+   "bone": "toe.R",
+   "target": "IKtoe.R.001",
+   "pole": "",
+   "pole_exists": null,
+   "chain": 1,
+   "infl": 1.0,
+   "mute": false,
+   "use_tail": true
+  }
+ ],
+ "limit_loc": [
+  {
+   "bone": "Bone",
+   "space": "LOCAL",
+   "x": [
+    true,
+    0.0,
+    true,
+    1.0
+   ],
+   "y": [
+    true,
+    0.0,
+    true,
+    0.0
+   ],
+   "z": [
+    true,
+    0.0,
+    true,
+    0.0
+   ]
+  },
+  {
+   "bone": "Bone.008",
+   "space": "LOCAL",
+   "x": [
+    true,
+    0.0,
+    true,
+    1.0
+   ],
+   "y": [
+    true,
+    0.0,
+    true,
+    0.0
+   ],
+   "z": [
+    true,
+    0.0,
+    true,
+    0.0
+   ]
+  }
+ ],
+ "drivers": [
+  {
+   "owner": "RIG_Woodendoll",
+   "path": "pose.bones[\"forearm.L\"].constraints[\"IK\"].influence",
+   "type": "AVERAGE",
+   "expr": "var + 1.0",
+   "valid": true,
+   "vars": [
+    [
+     "var",
+     "TRANSFORMS",
+     [
+      [
+       "Bone",
+       "LOC_X",
+       "LOCAL_SPACE"
+      ]
+     ]
+    ]
+   ],
+   "keys": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "mods": []
+  },
+  {
+   "owner": "RIG_Woodendoll",
+   "path": "pose.bones[\"arm.L\"].constraints[\"IK\"].influence",
+   "type": "AVERAGE",
+   "expr": "var + 1.0",
+   "valid": true,
+   "vars": [
+    [
+     "var",
+     "TRANSFORMS",
+     [
+      [
+       "Bone",
+       "LOC_X",
+       "LOCAL_SPACE"
+      ]
+     ]
+    ]
+   ],
+   "keys": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "mods": []
+  },
+  {
+   "owner": "RIG_Woodendoll",
+   "path": "pose.bones[\"leg.L\"].constraints[\"IK\"].influence",
+   "type": "AVERAGE",
+   "expr": "var + 1.0",
+   "valid": true,
+   "vars": [
+    [
+     "var",
+     "TRANSFORMS",
+     [
+      [
+       "Bone.008",
+       "LOC_X",
+       "LOCAL_SPACE"
+      ]
+     ]
+    ]
+   ],
+   "keys": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "mods": []
+  },
+  {
+   "owner": "RIG_Woodendoll",
+   "path": "pose.bones[\"lap.L\"].constraints[\"IK\"].influence",
+   "type": "AVERAGE",
+   "expr": "var + 1.0",
+   "valid": true,
+   "vars": [
+    [
+     "var",
+     "TRANSFORMS",
+     [
+      [
+       "Bone.008",
+       "LOC_X",
+       "LOCAL_SPACE"
+      ]
+     ]
+    ]
+   ],
+   "keys": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "mods": []
+  },
+  {
+   "owner": "RIG_Woodendoll",
+   "path": "pose.bones[\"lap.R.001\"].constraints[\"IK\"].influence",
+   "type": "AVERAGE",
+   "expr": "var + 1.0",
+   "valid": true,
+   "vars": [
+    [
+     "var",
+     "TRANSFORMS",
+     [
+      [
+       "Bone.008",
+       "LOC_X",
+       "LOCAL_SPACE"
+      ]
+     ]
+    ]
+   ],
+   "keys": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "mods": []
+  },
+  {
+   "owner": "RIG_Woodendoll",
+   "path": "pose.bones[\"leg.R.001\"].constraints[\"IK\"].influence",
+   "type": "AVERAGE",
+   "expr": "var + 1.0",
+   "valid": true,
+   "vars": [
+    [
+     "var",
+     "TRANSFORMS",
+     [
+      [
+       "Bone.008",
+       "LOC_X",
+       "LOCAL_SPACE"
+      ]
+     ]
+    ]
+   ],
+   "keys": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0
+    ]
+   ],
+   "mods": []
+  }
+ ],
+ "meshes": [
+  {
+   "name": "Cube",
+   "verts": 8,
+   "mods": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "Cube.001",
+   "verts": 8,
+   "mods": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "Cube.002",
+   "verts": 8,
+   "mods": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "Cube.003",
+   "verts": 12,
+   "mods": [
+    [
+     "SUBSURF",
+     null
+    ]
+   ],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "Doll char",
+   "verts": 20032,
+   "mods": [
+    [
+     "ARMATURE",
+     "RIG_Woodendoll"
+    ],
+    [
+     "NODES",
+     null
+    ]
+   ],
+   "parent": "RIG_Woodendoll",
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "finger1",
+   "verts": 16,
+   "mods": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "finger2",
+   "verts": 16,
+   "mods": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "finger3",
+   "verts": 20,
+   "mods": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "finger302",
+   "verts": 20,
+   "mods": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "Plane",
+   "verts": 4,
+   "mods": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "Plane.001",
+   "verts": 12,
+   "mods": [
+    [
+     "SUBSURF",
+     null
+    ]
+   ],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "Plane.002",
+   "verts": 13,
+   "mods": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "Plane.003",
+   "verts": 13,
+   "mods": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "Plane.004",
+   "verts": 16,
+   "mods": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "Plane.005",
+   "verts": 13,
+   "mods": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "Plane.006",
+   "verts": 8,
+   "mods": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "Plane.007",
+   "verts": 13,
+   "mods": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "Sphere.001",
+   "verts": 38,
+   "mods": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "Text.000",
+   "verts": 398,
+   "mods": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  },
+  {
+   "name": "Text.001",
+   "verts": 376,
+   "mods": [],
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "visible": true,
+   "in_scene": true
+  }
+ ],
+ "obj": {
+  "scale": [
+   0.3006054759025574,
+   0.3006054759025574,
+   0.3006054759025574
+  ],
+  "loc": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rot": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "parent": null
+ },
+ "file_pose_nonrest": {
+  "finger1ctrl.R.001": {
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.9989,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mode": "QUATERNION"
+  },
+  "finger2ctrl.R.001": {
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.9848,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mode": "QUATERNION"
+  },
+  "finger3ctrl.R.001": {
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.9934,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mode": "QUATERNION"
+  },
+  "finger4ctrl.R.001": {
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "q": [
+    0.9981,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mode": "QUATERNION"
+  }
+ },
+ "file_switch_values": {
+  "Bone": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "Bone.008": [
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "file_ik_influence_evaluated": {
+  "arm.L/IK": 0.0,
+  "forearm.L/IK": 0.0,
+  "arm.R.001/IK": 0.0,
+  "lap.L/IK": 0.0,
+  "leg.L/IK": 0.0,
+  "foot.L/IK": 1.0,
+  "Toe.L/IK": 1.0,
+  "lap.R.001/IK": 0.0,
+  "leg.R.001/IK": 0.0,
+  "foot.R/IK": 1.0,
+  "toe.R/IK": 1.0
+ },
+ "switch_sweep": {
+  "-1.0": {
+   "infl": {
+    "arm.L/IK": 0.0,
+    "forearm.L/IK": 0.0,
+    "arm.R.001/IK": 0.0,
+    "lap.L/IK": 0.0,
+    "leg.L/IK": 0.0,
+    "foot.L/IK": 1.0,
+    "Toe.L/IK": 1.0,
+    "lap.R.001/IK": 0.0,
+    "leg.R.001/IK": 0.0,
+    "foot.R/IK": 1.0,
+    "toe.R/IK": 1.0
+   },
+   "evaluated_switch_loc": {
+    "Bone": [
+     -1.0,
+     0.0,
+     0.0
+    ],
+    "Bone.008": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "evaluated_switch_matrix_x": {
+    "Bone": -0.0,
+    "Bone.008": -0.0
+   }
+  },
+  "-0.5": {
+   "infl": {
+    "arm.L/IK": 0.0,
+    "forearm.L/IK": 0.0,
+    "arm.R.001/IK": 0.0,
+    "lap.L/IK": 0.0,
+    "leg.L/IK": 0.0,
+    "foot.L/IK": 1.0,
+    "Toe.L/IK": 1.0,
+    "lap.R.001/IK": 0.0,
+    "leg.R.001/IK": 0.0,
+    "foot.R/IK": 1.0,
+    "toe.R/IK": 1.0
+   },
+   "evaluated_switch_loc": {
+    "Bone": [
+     -0.5,
+     0.0,
+     0.0
+    ],
+    "Bone.008": [
+     -0.5,
+     0.0,
+     0.0
+    ]
+   },
+   "evaluated_switch_matrix_x": {
+    "Bone": -0.0,
+    "Bone.008": -0.0
+   }
+  },
+  "0.0": {
+   "infl": {
+    "arm.L/IK": 0.0,
+    "forearm.L/IK": 0.0,
+    "arm.R.001/IK": 0.0,
+    "lap.L/IK": 0.0,
+    "leg.L/IK": 0.0,
+    "foot.L/IK": 1.0,
+    "Toe.L/IK": 1.0,
+    "lap.R.001/IK": 0.0,
+    "leg.R.001/IK": 0.0,
+    "foot.R/IK": 1.0,
+    "toe.R/IK": 1.0
+   },
+   "evaluated_switch_loc": {
+    "Bone": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "Bone.008": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "evaluated_switch_matrix_x": {
+    "Bone": -0.0,
+    "Bone.008": -0.0
+   }
+  },
+  "0.5": {
+   "infl": {
+    "arm.L/IK": 0.5,
+    "forearm.L/IK": 0.5,
+    "arm.R.001/IK": 0.0,
+    "lap.L/IK": 0.5,
+    "leg.L/IK": 0.5,
+    "foot.L/IK": 1.0,
+    "Toe.L/IK": 1.0,
+    "lap.R.001/IK": 0.5,
+    "leg.R.001/IK": 0.5,
+    "foot.R/IK": 1.0,
+    "toe.R/IK": 1.0
+   },
+   "evaluated_switch_loc": {
+    "Bone": [
+     0.5,
+     0.0,
+     0.0
+    ],
+    "Bone.008": [
+     0.5,
+     0.0,
+     0.0
+    ]
+   },
+   "evaluated_switch_matrix_x": {
+    "Bone": 0.5,
+    "Bone.008": 0.5
+   }
+  },
+  "1.0": {
+   "infl": {
+    "arm.L/IK": 1.0,
+    "forearm.L/IK": 1.0,
+    "arm.R.001/IK": 0.0,
+    "lap.L/IK": 1.0,
+    "leg.L/IK": 1.0,
+    "foot.L/IK": 1.0,
+    "Toe.L/IK": 1.0,
+    "lap.R.001/IK": 1.0,
+    "leg.R.001/IK": 1.0,
+    "foot.R/IK": 1.0,
+    "toe.R/IK": 1.0
+   },
+   "evaluated_switch_loc": {
+    "Bone": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "Bone.008": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "evaluated_switch_matrix_x": {
+    "Bone": 1.0,
+    "Bone.008": 1.0
+   }
+  },
+  "2.0": {
+   "infl": {
+    "arm.L/IK": 1.0,
+    "forearm.L/IK": 1.0,
+    "arm.R.001/IK": 0.0,
+    "lap.L/IK": 1.0,
+    "leg.L/IK": 1.0,
+    "foot.L/IK": 1.0,
+    "Toe.L/IK": 1.0,
+    "lap.R.001/IK": 1.0,
+    "leg.R.001/IK": 1.0,
+    "foot.R/IK": 1.0,
+    "toe.R/IK": 1.0
+   },
+   "evaluated_switch_loc": {
+    "Bone": [
+     2.0,
+     0.0,
+     0.0
+    ],
+    "Bone.008": [
+     2.0,
+     0.0,
+     0.0
+    ]
+   },
+   "evaluated_switch_matrix_x": {
+    "Bone": 1.0,
+    "Bone.008": 1.0
+   }
+  }
+ },
+ "deform_bones_world_z_range_m": [
+  -0.011540368347918495,
+  1.3411943831531516
+ ],
+ "doll_char_world_bbox_m": {
+  "min": [
+   -0.6232503154529923,
+   -0.12780786710178127,
+   -0.00026323033885799
+  ],
+  "max": [
+   0.6232503871229227,
+   0.09018163739552243,
+   1.2853159185106051
+  ],
+  "height": 1.285579148849463
+ },
+ "doll_char_weighted_groups": {
+  "body": 628,
+  "waist": 723,
+  "chest": 577,
+  "Head": 508,
+  "neck": 72,
+  "shoulder.L": 364,
+  "arm.L": 678,
+  "lap.L": 1062,
+  "leg.L": 766,
+  "forearm.L.001": 210,
+  "forearm.L": 166,
+  "foot.L": 310,
+  "Toe.L": 28,
+  "palm.L": 476,
+  "thumb1.L": 770,
+  "thumb2.L": 196,
+  "thumb3.L": 196,
+  "finger101.L": 496,
+  "finger102.L": 196,
+  "finger103.L": 196,
+  "finger201.L": 496,
+  "finger202.L": 196,
+  "finger203.L": 196,
+  "finger301.L": 496,
+  "finger302.L": 196,
+  "finger303.L": 196,
+  "finger401.L": 496,
+  "finger402.L": 196,
+  "finger403.L": 196,
+  "shoulder.R.001": 364,
+  "arm.R.001": 678,
+  "lap.R.001": 1058,
+  "leg.R.001": 766,
+  "forearm.R.001": 166,
+  "foot.R": 310,
+  "toe.R": 28,
+  "forearm.R.002": 210,
+  "palm.R.001": 466,
+  "thumb1.R.001": 770,
+  "thumb2.R.001": 196,
+  "thumb3.R.001": 196,
+  "finger101.R.001": 496,
+  "finger102.R.001": 196,
+  "finger103.R.001": 196,
+  "finger201.R.001": 496,
+  "finger202.R.001": 196,
+  "finger203.R.001": 196,
+  "finger301.R.001": 496,
+  "finger302.R.001": 196,
+  "finger303.R.001": 196,
+  "finger401.R.001": 496,
+  "finger402.R.001": 196,
+  "finger403.R.001": 196
+ },
+ "doll_char_groups_not_deform_bones": [],
+ "fk_turn_deg_of_25_switch0": {
+  "waist.001": [
+   25.0,
+   25.0
+  ],
+  "body": [
+   25.0,
+   25.0
+  ],
+  "chest": [
+   25.0,
+   25.0
+  ],
+  "neck": [
+   25.0,
+   25.0
+  ],
+  "Head": [
+   25.0,
+   25.0
+  ],
+  "shoulder.L": [
+   25.0,
+   25.0
+  ],
+  "arm.L": [
+   25.0,
+   25.0
+  ],
+  "forearm.L": [
+   25.0,
+   25.0
+  ],
+  "palm.L": [
+   25.0,
+   25.0
+  ],
+  "lap.L": [
+   25.0,
+   25.0
+  ],
+  "leg.L": [
+   25.0,
+   25.0
+  ],
+  "foot.L": [
+   0.0,
+   0.0
+  ],
+  "Toe.L": [
+   0.0,
+   0.0
+  ],
+  "shoulder.R.001": [
+   25.0,
+   25.0
+  ],
+  "arm.R.001": [
+   25.0,
+   25.0
+  ],
+  "forearm.R.001": [
+   25.0,
+   25.0
+  ],
+  "palm.R.001": [
+   25.0,
+   25.0
+  ],
+  "lap.R.001": [
+   25.0,
+   25.0
+  ],
+  "leg.R.001": [
+   25.0,
+   25.0
+  ],
+  "foot.R": [
+   0.0,
+   0.0
+  ],
+  "toe.R": [
+   0.0,
+   0.0
+  ]
+ },
+ "fk_turn_deg_of_25_switch_minus1": {
+  "waist.001": [
+   25.0,
+   25.0
+  ],
+  "body": [
+   25.0,
+   25.0
+  ],
+  "chest": [
+   25.0,
+   25.0
+  ],
+  "neck": [
+   25.0,
+   25.0
+  ],
+  "Head": [
+   25.0,
+   25.0
+  ],
+  "shoulder.L": [
+   25.0,
+   25.0
+  ],
+  "arm.L": [
+   25.0,
+   25.0
+  ],
+  "forearm.L": [
+   25.0,
+   25.0
+  ],
+  "palm.L": [
+   25.0,
+   25.0
+  ],
+  "lap.L": [
+   25.0,
+   25.0
+  ],
+  "leg.L": [
+   25.0,
+   25.0
+  ],
+  "foot.L": [
+   0.0,
+   0.0
+  ],
+  "Toe.L": [
+   0.0,
+   0.0
+  ],
+  "shoulder.R.001": [
+   25.0,
+   25.0
+  ],
+  "arm.R.001": [
+   25.0,
+   25.0
+  ],
+  "forearm.R.001": [
+   25.0,
+   25.0
+  ],
+  "palm.R.001": [
+   25.0,
+   25.0
+  ],
+  "lap.R.001": [
+   25.0,
+   25.0
+  ],
+  "leg.R.001": [
+   25.0,
+   25.0
+  ],
+  "foot.R": [
+   0.0,
+   0.0
+  ],
+  "toe.R": [
+   0.0,
+   0.0
+  ]
+ },
+ "fk_turn_deg_of_25_switch_plus1": {
+  "waist.001": [
+   25.0,
+   25.0
+  ],
+  "body": [
+   25.0,
+   25.0
+  ],
+  "chest": [
+   25.0,
+   25.0
+  ],
+  "neck": [
+   25.0,
+   25.0
+  ],
+  "Head": [
+   25.0,
+   25.0
+  ],
+  "shoulder.L": [
+   25.0,
+   25.0
+  ],
+  "arm.L": [
+   6.61,
+   0.06
+  ],
+  "forearm.L": [
+   1.58,
+   0.25
+  ],
+  "palm.L": [
+   25.0,
+   25.0
+  ],
+  "lap.L": [
+   8.13,
+   0.06
+  ],
+  "leg.L": [
+   0.07,
+   6.98
+  ],
+  "foot.L": [
+   0.06,
+   0.06
+  ],
+  "Toe.L": [
+   0.08,
+   0.08
+  ],
+  "shoulder.R.001": [
+   25.0,
+   25.0
+  ],
+  "arm.R.001": [
+   25.0,
+   25.0
+  ],
+  "forearm.R.001": [
+   25.0,
+   25.0
+  ],
+  "palm.R.001": [
+   25.0,
+   25.0
+  ],
+  "lap.R.001": [
+   8.13,
+   0.06
+  ],
+  "leg.R.001": [
+   0.07,
+   6.98
+  ],
+  "foot.R": [
+   0.04,
+   0.06
+  ],
+  "toe.R": [
+   0.06,
+   0.05
+  ]
+ },
+ "feet_via_foot_controls_rotX25": {
+  "footcontrol.L": {
+   "foot_turn_deg": 3.48,
+   "foot_head_move": 0.0
+  },
+  "footroll.L": {
+   "foot_turn_deg": 0.0,
+   "foot_head_move": 0.0
+  },
+  "toeroll.L": {
+   "foot_turn_deg": 18.97,
+   "foot_head_move": 0.0
+  },
+  "heelroll.L": {
+   "foot_turn_deg": 25.88,
+   "foot_head_move": 0.0
+  },
+  "IKfoot.L": {
+   "foot_turn_deg": 0.0,
+   "foot_head_move": 0.0
+  },
+  "Bone.013": {
+   "foot_turn_deg": 0.0,
+   "foot_head_move": 0.0
+  }
+ }
+}

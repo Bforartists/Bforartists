@@ -7,9 +7,11 @@ Research spike on whether a solver on a reduced body skeleton (about 22 joints) 
 - `FINDINGS.md`: the reviewed findings.
 - `RESULTS.md`, `REPRODUCTION.md`, `CHANGELOG.md`: part 1 report, rerun check, what was done.
 - `RIGS_RESULTS.md`: part 2 report (starts with "Corrections after review").
+- `RIGS_ROUND2.md`: part 3, three more rig files (Mixamo, Body Mechanics, wooden doll), reviewed.
 - top level `*.py`, `run_all.ps1`: part 1 (generated Rigify human).
 - `p2\`: part 2 (six other rigs). `p2\results\` holds the raw numbers.
 - `review\`, `review2\`: the independent checks of part 1 and part 2.
+- `p2odymech`, `p2\mixamo`, `p2\woodendoll`: the part 3 runs. `p2eview3\`: their independent checks.
 
 ## Running part 1 (Rigify human)
 
@@ -21,7 +23,7 @@ It runs these in order, each in background mode: `a1_make_rig.py` (generate the 
 
 ## Running part 2 (six rigs)
 
-The rigs are not included. Their paths are in `p2\rigio.py` and point to a local library, change them. The six used: a UE4 mannequin FBX, the Animation Fundamentals "sky" rig, Rain v2, a cartoon character rig, a game character rig, and MrBHead.
+The rigs are not included. Their paths are in `p2\rigio.py` and point to a local library, change them. The six used: a plain game skeleton FBX, the Animation Fundamentals "sky" rig, Rain v2, a cartoon character rig, a game character rig, and MrBHead.
 
 One script per step, through `p2\run_bf.ps1` (background mode, auto execution off, timeout). The rig keys are listed in `p2\rigio.py`. The docstring of each script gives its arguments; they were not rechecked for this README.
 
@@ -32,6 +34,23 @@ One script per step, through `p2\run_bf.ps1` (background mode, auto execution of
 `guess` stops after the rig description guess. `full` also runs the overrides (`p2\overrides.py`), the cost test, the write-back and the "nothing added" check. `p2\report_rigs.py` rebuilds `RIGS_RESULTS.md`, which overwrites the corrections added after the review, so copy them first.
 
 The review scripts in `review2\` read copies of the rigs from `review2\work\`, which is not part of the record.
+
+## Rigs used and credits
+
+The rig files are not part of this folder. Only names, measurements and scripts are.
+
+| Rig | Author, source | Licence |
+|---|---|---|
+| Animation Fundamentals rigs (`sky`) | Blender Studio, cloud.blender.org | CC-BY-SA 4.0 |
+| Rain v2 | Blender Studio | CC-BY |
+| Fantasy Cartoon Character | Shados, blendswap.com/blends/view/50358 | CC-BY 3.0 |
+| MrBHead | author not recorded with the file | CC0, as named in the file |
+| Body Mechanics Rigs | author not recorded with the file | CC0, as named in the file |
+| Wooden doll character | DUDEgram | CC-BY, as named in the file |
+| X Bot | Mixamo, Adobe | Mixamo terms: free to use, the file is not redistributed |
+
+Two more rigs were measured locally and are named only as "plain game skeleton" and "game character
+rig". Their raw result files are left out.
 
 ## Notes
 

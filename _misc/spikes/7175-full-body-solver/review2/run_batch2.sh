@@ -7,7 +7,7 @@ timeout 1200 "$B" -b --factory-startup --python rv_drive.py -- gamechar "" "$O\g
 timeout 1200 "$B" -b --factory-startup --python rv_drive.py -- gamechar "" "$O\gamechar_fix.json" gamechar_fix > out/gamechar_fix.log 2>&1
 timeout 600 "$B" -b --factory-startup --python rv_guess_ablate.py -- rain "$W\rain_b1.blend" > out/abl_rain.log 2>&1
 timeout 600 "$B" -b --factory-startup --python rv_guess_ablate.py -- gamechar "" > out/abl_gamechar.log 2>&1
-for spec in "ue4|" "sky|$W\sky.blend" "cartoon|$W\cartoon.blend" "mrb|$W\mrb.blend" "rain|$W\rain_b1.blend" "rain|$W\rain.blend" "gamechar|"; do
+for spec in "plainskel|" "sky|$W\sky.blend" "cartoon|$W\cartoon.blend" "mrb|$W\mrb.blend" "rain|$W\rain_b1.blend" "rain|$W\rain.blend" "gamechar|"; do
   IFS='|' read -r k p <<< "$spec"; timeout 900 "$B" -b --factory-startup --python rv_cost.py -- $k "$p" > "out/cost_${k}_$(basename "$p" .blend).log" 2>&1
 done
 echo ALLDONE > out/batch2_done.txt

@@ -1,0 +1,27 @@
+﻿Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+FBX import of 'xbot.fbx' took 34.62 ms
+Error: Version 6100 unsupported, must be 7100 or later
+guess mixamo resolved 20 of 22 unresolved ['shin_L', 'shin_R']
+  hips      mixamorig:Hips               name      ctrl=mixamorig:Hips           via=plain
+  spine1    mixamorig:Spine              geometry  ctrl=mixamorig:Spine          via=plain
+  spine2    mixamorig:Spine1             geometry  ctrl=mixamorig:Spine1         via=plain
+  spine3    mixamorig:Spine2             geometry (top spine-like bone at or below the shoulder height) ctrl=mixamorig:Spine2         via=plain
+  neck      mixamorig:Neck               name      ctrl=mixamorig:Neck           via=plain
+  head      mixamorig:Head               name      ctrl=mixamorig:Head           via=plain
+  clav_L    mixamorig:LeftShoulder       name      ctrl=mixamorig:LeftShoulder   via=plain
+  uarm_L    mixamorig:LeftArm            name      ctrl=mixamorig:LeftArm        via=plain
+  farm_L    mixamorig:LeftForeArm        name      ctrl=mixamorig:LeftForeArm    via=plain
+  hand_L    mixamorig:LeftHand           name      ctrl=mixamorig:LeftHand       via=plain
+  thigh_L   mixamorig:LeftLeg            name      ctrl=mixamorig:LeftLeg        via=plain
+  foot_L    mixamorig:LeftFoot           name      ctrl=mixamorig:LeftFoot       via=plain
+  toe_L     mixamorig:LeftToeBase        name      ctrl=mixamorig:LeftToeBase    via=plain
+  clav_R    mixamorig:RightShoulder      name      ctrl=mixamorig:RightShoulder  via=plain
+  uarm_R    mixamorig:RightArm           name      ctrl=mixamorig:RightArm       via=plain
+  farm_R    mixamorig:RightForeArm       name      ctrl=mixamorig:RightForeArm   via=plain
+  hand_R    mixamorig:RightHand          name      ctrl=mixamorig:RightHand      via=plain
+  thigh_R   mixamorig:RightLeg           name      ctrl=mixamorig:RightLeg       via=plain
+  foot_R    mixamorig:RightFoot          name      ctrl=mixamorig:RightFoot      via=plain
+  toe_R     mixamorig:RightToeBase       name      ctrl=mixamorig:RightToeBase   via=plain
+  switches {}
+  root {'rotation_control': 'mixamorig:Hips', 'translation_control': 'mixamorig:Hips', 'world_root': None}
+  notes ["spine-like bones by height: ['mixamorig:Spine', 'mixamorig:Spine1', 'mixamorig:Spine2']"]

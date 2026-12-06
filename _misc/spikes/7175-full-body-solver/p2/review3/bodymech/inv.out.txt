@@ -1,0 +1,12 @@
+00:01.610  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend"
+ARM Jack Controls {'bones': 346, 'deform': 71, 'constraints': 385, 'drivers': 114, 'scripted': 50, 'scripted_simple': 50, 'zrange': [0.0, 20.216720581054688], 'fk_like_trunk': []} invalid [('pass_index', '0')]
+ARM Jill Controls {'bones': 346, 'deform': 71, 'constraints': 385, 'drivers': 114, 'scripted': 50, 'scripted_simple': 50, 'zrange': [0.0, 19.506555557250977], 'fk_like_trunk': []} invalid []
+ARM metarig_jack {'bones': 65, 'deform': 65, 'constraints': 0, 'drivers': 0, 'scripted': 0, 'scripted_simple': 0, 'zrange': [0.0, 20.216720581054688], 'fk_like_trunk': []} invalid []
+ARM metarig_jill {'bones': 65, 'deform': 65, 'constraints': 0, 'drivers': 0, 'scripted': 0, 'scripted_simple': 0, 'zrange': [0.0, 19.506555557250977], 'fk_like_trunk': []} invalid []
+MESH Jack {'base': 2992, 'evaluated': 2992, 'mods': [('ARMATURE', 'Jack Controls', True)], 'zmin': -0.005886352155357599, 'zmax': 20.032394409179688, 'visible': True, 'colls': ['Jack Model']}
+MESH Jill {'base': 3100, 'evaluated': 3100, 'mods': [('ARMATURE', None, True), ('ARMATURE', 'Jill Controls', True)], 'zmin': -1.4684799909591675, 'zmax': 2.229907989501953, 'visible': False, 'colls': ['Jill Model']}
+OPEN ok [2, 81, 16]
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+scripts disabled for "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend", skipping 'rig_ui.py'
+
+Bforartists quit

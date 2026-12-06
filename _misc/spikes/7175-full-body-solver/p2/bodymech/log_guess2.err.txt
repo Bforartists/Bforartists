@@ -1,0 +1,2 @@
+C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\bodymech\kw.py:3: SyntaxWarning: invalid escape sequence '\L'
+  The file is opened from the working copy p2/work/bodymech.blend (copy of D:\LIBRARY\RIGS\Body Mechanics Rigs CC0.blend), never from D:.

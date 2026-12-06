@@ -1,0 +1,29 @@
+00:00.453  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend"
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+scripts disabled for "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend", skipping 'rig_ui.py'
+guess bodymech resolved 22 of 22 unresolved []
+  hips      DEF-spine                    geometry (spine-like bone nearest to the thighs) ctrl=tweak_spine              via=constraint
+  spine1    DEF-spine.001                geometry  ctrl=tweak_spine.001          via=constraint
+  spine2    DEF-spine.002                geometry  ctrl=tweak_spine.002          via=constraint
+  spine3    DEF-spine.003                geometry (top spine-like bone at or below the shoulder height) ctrl=tweak_spine.003          via=constraint
+  neck      DEF-spine.004                geometry (first spine-like bone above the shoulders) ctrl=tweak_spine.004          via=constraint
+  head      DEF-spine.006                geometry  ctrl=head                     via=constraint
+  clav_L    DEF-shoulder.L               name      ctrl=shoulder.L               via=constraint
+  uarm_L    DEF-upper_arm.L              name      ctrl=upper_arm_tweak.L        via=constraint
+  farm_L    DEF-forearm.L                name      ctrl=forearm_tweak.L          via=constraint
+  hand_L    DEF-hand.L                   name      ctrl=hand_tweak.L             via=constraint
+  thigh_L   DEF-thigh.L                  name      ctrl=thigh_tweak.L            via=constraint
+  shin_L    DEF-shin.L                   name      ctrl=shin_tweak.L             via=constraint
+  foot_L    DEF-foot.L                   name      ctrl=foot_tweak.L             via=constraint
+  toe_L     DEF-toe.L                    name      ctrl=toe.L                    via=constraint
+  clav_R    DEF-shoulder.R               name      ctrl=shoulder.R               via=constraint
+  uarm_R    DEF-upper_arm.R              name      ctrl=upper_arm_tweak.R        via=constraint
+  farm_R    DEF-forearm.R                name      ctrl=forearm_tweak.R          via=constraint
+  hand_R    DEF-hand.R                   name      ctrl=hand_tweak.R             via=constraint
+  thigh_R   DEF-thigh.R                  name      ctrl=thigh_tweak.R            via=constraint
+  shin_R    DEF-shin.R                   name      ctrl=shin_tweak.R             via=constraint
+  foot_R    DEF-foot.R                   name      ctrl=foot_tweak.R             via=constraint
+  toe_R     DEF-toe.R                    name      ctrl=toe.R                    via=constraint
+  switches {'arm_L': {'bone': 'upper_arm_parent.L', 'prop': 'IK_FK', 'votes': 0, 'found_by': 'name'}, 'arm_R': {'bone': 'upper_arm_parent.R', 'prop': 'IK_FK', 'votes': 0, 'found_by': 'name'}, 'leg_L': {'bone': 'thigh_parent.L', 'prop': 'IK_FK', 'votes': 0, 'found_by': 'name'}, 'leg_R': {'bone': 'thigh_parent.R', 'prop': 'IK_FK', 'votes': 0, 'found_by': 'name'}}
+  root {'rotation_control': 'tweak_spine', 'translation_control': 'torso', 'world_root': 'MCH-torso.parent'}
+  notes ["head chosen without a 'head' name: DEF-spine.006 (highest spine-like bone with the most deform children)", "spine-like bones by height: ['DEF-spine.001', 'DEF-spine.002', 'DEF-spine.003', 'DEF-spine.004', 'DEF-spine.005']"]

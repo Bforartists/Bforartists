@@ -1,0 +1,41 @@
+00:00.547  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend"
+PIVOT torso            head [ 0.    -0.222 10.88 ]  distance to hips joint 55.5 mm, to spine2 joint 179.9 mm
+PIVOT hips             head [0.0000e+00 4.0000e-03 1.2934e+01]  distance to hips joint 234.5 mm, to spine2 joint 0.0 mm
+PIVOT chest            head [0.0000e+00 4.0000e-03 1.2934e+01]  distance to hips joint 234.5 mm, to spine2 joint 0.0 mm
+PIVOT neck             head [ 0.     0.114 16.064]  distance to hips joint 507.0 mm, to spine2 joint 272.5 mm
+PIVOT head             head [ 0.    -0.247 16.971]  distance to hips joint 585.3 mm, to spine2 joint 351.9 mm
+PIVOT tweak_spine.001  head [-0.    -0.281 11.514]  distance to hips joint 110.9 mm, to spine2 joint 126.1 mm
+PIVOT tweak_spine.002  head [0.0000e+00 4.0000e-03 1.2934e+01]  distance to hips joint 234.5 mm, to spine2 joint 0.0 mm
+PIVOT tweak_spine.003  head [ 0.     0.212 14.64 ]  distance to hips joint 383.8 mm, to spine2 joint 149.5 mm
+GAIN torso  X: spine 10.0deg/10mm  spine.001 10.0deg/10mm  spine.002 10.0deg/31mm  spine.003 10.0deg/57mm  spine.004 10.0deg/79mm  spine.005 10.0deg/84mm  spine.006 10.0deg/92mm  shoulder.L 10.0deg/79mm  thigh.L 10.0deg/8mm
+GAIN torso  Z: spine 10.0deg/1mm  spine.001 10.0deg/1mm  spine.002 10.0deg/3mm  spine.003 10.0deg/7mm  spine.004 10.0deg/5mm  spine.005 10.0deg/3mm  spine.006 10.0deg/0mm  shoulder.L 10.0deg/8mm  thigh.L 10.0deg/14mm
+GAIN hips   X: spine 10.0deg/30mm  spine.001 5.0deg/11mm  spine.002 0.0deg/0mm  spine.003 0.0deg/0mm  spine.004 0.0deg/0mm  spine.005 0.0deg/0mm  spine.006 0.0deg/0mm  shoulder.L 0.0deg/0mm  thigh.L 10.0deg/29mm
+GAIN hips   Z: spine 10.0deg/0mm  spine.001 9.9deg/2mm  spine.002 5.0deg/0mm  spine.003 0.0deg/0mm  spine.004 0.0deg/0mm  spine.005 0.0deg/0mm  spine.006 0.0deg/0mm  shoulder.L 0.0deg/0mm  thigh.L 10.0deg/14mm
+GAIN chest  X: spine 0.0deg/0mm  spine.001 0.0deg/0mm  spine.002 5.0deg/0mm  spine.003 10.0deg/13mm  spine.004 5.0deg/34mm  spine.005 5.0deg/37mm  spine.006 0.0deg/42mm  shoulder.L 10.0deg/36mm  thigh.L 0.0deg/0mm
+GAIN chest  Z: spine 0.0deg/0mm  spine.001 0.0deg/0mm  spine.002 5.0deg/0mm  spine.003 10.0deg/2mm  spine.004 5.0deg/0mm  spine.005 5.0deg/1mm  spine.006 0.0deg/3mm  shoulder.L 10.0deg/12mm  thigh.L 0.0deg/0mm
+GAIN neck   X: spine 0.0deg/0mm  spine.001 0.0deg/0mm  spine.002 0.0deg/0mm  spine.003 0.0deg/0mm  spine.004 10.0deg/0mm  spine.005 10.0deg/6mm  spine.006 0.0deg/15mm  shoulder.L 0.0deg/0mm  thigh.L 0.0deg/0mm
+GAIN neck   Z: spine 0.0deg/0mm  spine.001 0.0deg/0mm  spine.002 0.0deg/0mm  spine.003 0.0deg/0mm  spine.004 10.0deg/0mm  spine.005 10.0deg/6mm  spine.006 0.0deg/15mm  shoulder.L 0.0deg/0mm  thigh.L 0.0deg/0mm
+GAIN head   X: spine 0.0deg/0mm  spine.001 0.0deg/0mm  spine.002 0.0deg/0mm  spine.003 0.0deg/0mm  spine.004 0.0deg/0mm  spine.005 0.0deg/0mm  spine.006 10.0deg/0mm  shoulder.L 0.0deg/0mm  thigh.L 0.0deg/0mm
+GAIN head   Z: spine 0.0deg/0mm  spine.001 0.0deg/0mm  spine.002 0.0deg/0mm  spine.003 0.0deg/0mm  spine.004 0.0deg/0mm  spine.005 0.0deg/0mm  spine.006 10.0deg/0mm  shoulder.L 0.0deg/0mm  thigh.L 0.0deg/0mm
+SLIDE hips             10mm along local X -> largest deform length changes [('DEF-spine.001', 0.1), ('DEF-spine.002', 0.08), ('DEF-f_pinky.01.L', -0.0)]
+SLIDE hips             10mm along local Y -> largest deform length changes [('DEF-spine.001', -0.89), ('DEF-spine.002', -0.52), ('DEF-f_pinky.01.L', -0.0)]
+SLIDE hips             10mm along local Z -> largest deform length changes [('DEF-spine.002', -4.96), ('DEF-spine.001', -4.9), ('DEF-f_pinky.01.L', -0.0)]
+SLIDE chest            10mm along local X -> largest deform length changes [('DEF-spine.001', 0.1), ('DEF-spine.002', 0.08), ('DEF-f_pinky.01.L', -0.0)]
+SLIDE chest            10mm along local Y -> largest deform length changes [('DEF-spine.001', 1.08), ('DEF-spine.002', 0.69), ('DEF-f_index.02.L', -0.0)]
+SLIDE chest            10mm along local Z -> largest deform length changes [('DEF-spine.002', 4.96), ('DEF-spine.001', 4.91), ('DEF-f_pinky.01.L', -0.0)]
+SLIDE head             10mm along local X -> largest deform length changes [('DEF-spine.005', 0.34), ('DEF-spine.004', 0.25), ('DEF-f_pinky.01.L', -0.0)]
+SLIDE head             10mm along local Y -> largest deform length changes [('DEF-spine.005', 5.4), ('DEF-spine.004', 3.96), ('DEF-f_pinky.01.L', -0.0)]
+SLIDE head             10mm along local Z -> largest deform length changes [('DEF-spine.005', 2.42), ('DEF-spine.004', 1.77), ('DEF-f_pinky.01.L', -0.0)]
+SLIDE neck             10mm along local X -> largest deform length changes [('DEF-spine.003', 0.4), ('DEF-shoulder.L', -0.22), ('DEF-shoulder.R', -0.22)]
+SLIDE neck             10mm along local Y -> largest deform length changes [('DEF-spine.003', 9.56), ('DEF-shoulder.L', -4.98), ('DEF-shoulder.R', -4.98)]
+SLIDE neck             10mm along local Z -> largest deform length changes [('DEF-spine.003', -2.69), ('DEF-shoulder.R', 1.51), ('DEF-shoulder.L', 1.51)]
+SLIDE torso            10mm along local X -> largest deform length changes [('DEF-f_pinky.01.L', -0.0), ('DEF-f_middle.01.R', -0.0), ('DEF-f_index.02.L', -0.0)]
+SLIDE torso            10mm along local Y -> largest deform length changes [('DEF-f_index.02.L', -0.0), ('DEF-f_pinky.01.L', -0.0), ('DEF-f_index.02.R', 0.0)]
+SLIDE torso            10mm along local Z -> largest deform length changes [('DEF-f_pinky.01.L', -0.0), ('DEF-f_index.02.L', -0.0), ('DEF-spine.001', -0.0)]
+SLIDE tweak_spine.002  10mm along local X -> largest deform length changes [('DEF-spine.001', 0.4), ('DEF-spine.002', 0.33), ('DEF-f_pinky.01.L', -0.0)]
+SLIDE tweak_spine.002  10mm along local Y -> largest deform length changes [('DEF-spine.002', -10.0), ('DEF-spine.001', 9.97), ('DEF-f_pinky.01.L', -0.0)]
+SLIDE tweak_spine.002  10mm along local Z -> largest deform length changes [('DEF-spine.001', -0.37), ('DEF-spine.002', 0.33), ('DEF-f_pinky.01.L', -0.0)]
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+scripts disabled for "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend", skipping 'rig_ui.py'
+
+Bforartists quit

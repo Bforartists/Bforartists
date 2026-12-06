@@ -1,0 +1,27 @@
+{
+ "key": "bodymech",
+ "src": null,
+ "open": {
+  "path": "C:\\3D_Stuff\\bfa_spikes\\7175-full-body-solver\\p2\\work\\bodymech.blend",
+  "kind": "blend",
+  "opened_via": "wm.open_mainfile",
+  "isolation": "none (Jill collections are excluded in the file)"
+ },
+ "verts": 2992,
+ "drivers": {
+  "total": 114,
+  "invalid": 1,
+  "scripted": 50,
+  "simple": 50
+ },
+ "cost": {
+  "A_visible_one_control": 1.553,
+  "F_visible_all_body_controls": 1.518,
+  "E_visible_no_change": 0.001,
+  "B_hide_set_one_control": 1.534,
+  "hidden_mesh_still_deformed_max_shift": 2.077510751434602,
+  "C_hide_viewport_one_control": 1.37,
+  "D_armature_modifier_off_one_control": 1.395,
+  "A2_visible_one_control_again": 1.567
+ }
+}

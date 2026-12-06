@@ -1,0 +1,9 @@
+00:01.218  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend"
+OPEN bodymech2 wm.open_mainfile
+DRIVERS bodymech2 total 0 invalid 0 scripted 0 of which simple expressions 0 autoexec False
+MESHES bodymech2 attached 0 visible 0 verts(visible, evaluated) 0
+COST bodymech2 {"A_visible_one_control": 0.29, "F_visible_all_body_controls": 0.292, "E_visible_no_change": 0.001, "B_hide_set_one_control": 0.317, "C_hide_viewport_one_control": 0.307, "D_armature_modifier_off_one_control": 0.312, "A2_visible_one_control_again": 0.303}
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+scripts disabled for "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend", skipping 'rig_ui.py'
+
+Bforartists quit

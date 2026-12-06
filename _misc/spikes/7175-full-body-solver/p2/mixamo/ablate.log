@@ -1,0 +1,13 @@
+Error: Version 6100 unsupported, must be 7100 or later
+ABL mixamo   all rules (spike final code)       right(bone+ctrl) 18  right bone 18  switches 0
+ABL mixamo   without shape_stop                 right(bone+ctrl) 18  right bone 18  switches 0
+ABL mixamo   without ik_overlay                 right(bone+ctrl) 18  right bone 18  switches 0
+ABL mixamo   without parent_tweak               right(bone+ctrl) 18  right bone 18  switches 0
+ABL mixamo   without parent_chain               right(bone+ctrl) 18  right bone 18  switches 0
+ABL mixamo   without nondeform_fallback         right(bone+ctrl) 18  right bone 18  switches 0
+ABL mixamo   without fitted_words               right(bone+ctrl) 18  right bone 18  switches 0
+ABL mixamo   none of the added rules            right(bone+ctrl) 18  right bone 18  switches 0
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+FBX import of 'xbot.fbx' took 12.24 ms
+
+Bforartists quit

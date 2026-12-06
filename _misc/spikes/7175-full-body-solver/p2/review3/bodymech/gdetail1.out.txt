@@ -1,0 +1,11 @@
+00:00.531  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend"
+GD bodymech shape_stop=True desc=agent right 6
+GD bodymech shape_stop=True desc=neck=neck right 5
+GD bodymech shape_stop=True wrong vs agent: [('hips', 'tweak_spine', 'torso'), ('spine1', 'tweak_spine.001', 'hips'), ('spine2', 'tweak_spine.002', 'chest'), ('spine3', 'tweak_spine.003', 'chest'), ('uarm_L', 'upper_arm_tweak.L', 'upper_arm_fk.L'), ('farm_L', 'forearm_tweak.L', 'forearm_fk.L'), ('hand_L', 'hand_tweak.L', 'hand_fk.L'), ('thigh_L', 'thigh_tweak.L', 'thigh_fk.L'), ('shin_L', 'shin_tweak.L', 'shin_fk.L'), ('foot_L', 'foot_tweak.L', 'foot_fk.L'), ('uarm_R', 'upper_arm_tweak.R', 'upper_arm_fk.R'), ('farm_R', 'forearm_tweak.R', 'forearm_fk.R'), ('hand_R', 'hand_tweak.R', 'hand_fk.R'), ('thigh_R', 'thigh_tweak.R', 'thigh_fk.R'), ('shin_R', 'shin_tweak.R', 'shin_fk.R'), ('foot_R', 'foot_tweak.R', 'foot_fk.R')]
+GD bodymech shape_stop=False desc=agent right 19
+GD bodymech shape_stop=False desc=neck=neck right 20
+GD bodymech shape_stop=False wrong vs agent: [('hips', 'hips', 'torso'), ('spine2', 'hips', 'chest'), ('neck', 'neck', 'tweak_spine.004')]
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+scripts disabled for "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend", skipping 'rig_ui.py'
+
+Bforartists quit

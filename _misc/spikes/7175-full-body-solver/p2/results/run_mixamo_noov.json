@@ -1,0 +1,490 @@
+{
+ "key": "mixamo",
+ "stage": "full",
+ "blender": "5.4.0 Alpha",
+ "open": {
+  "path": "D:\\LIBRARY\\RIGS\\Mixamo\\xbot.fbx",
+  "kind": "fbx",
+  "import_error_import_scene.fbx": "Error: Version 6100 unsupported, must be 7100 or later\n",
+  "fbx_operator": "wm.fbx_import"
+ },
+ "armature": "Armature",
+ "guess_seconds": 0.0017105000442825258,
+ "guess": {
+  "skeleton": {
+   "clav_L": {
+    "bone": "mixamorig:LeftShoulder",
+    "end": "head",
+    "how": "name"
+   },
+   "uarm_L": {
+    "bone": "mixamorig:LeftArm",
+    "end": "head",
+    "how": "name"
+   },
+   "farm_L": {
+    "bone": "mixamorig:LeftForeArm",
+    "end": "head",
+    "how": "name"
+   },
+   "hand_L": {
+    "bone": "mixamorig:LeftHand",
+    "end": "head",
+    "how": "name"
+   },
+   "thigh_L": {
+    "bone": "mixamorig:LeftLeg",
+    "end": "head",
+    "how": "name"
+   },
+   "foot_L": {
+    "bone": "mixamorig:LeftFoot",
+    "end": "head",
+    "how": "name"
+   },
+   "toe_L": {
+    "bone": "mixamorig:LeftToeBase",
+    "end": "head",
+    "how": "name"
+   },
+   "clav_R": {
+    "bone": "mixamorig:RightShoulder",
+    "end": "head",
+    "how": "name"
+   },
+   "uarm_R": {
+    "bone": "mixamorig:RightArm",
+    "end": "head",
+    "how": "name"
+   },
+   "farm_R": {
+    "bone": "mixamorig:RightForeArm",
+    "end": "head",
+    "how": "name"
+   },
+   "hand_R": {
+    "bone": "mixamorig:RightHand",
+    "end": "head",
+    "how": "name"
+   },
+   "thigh_R": {
+    "bone": "mixamorig:RightLeg",
+    "end": "head",
+    "how": "name"
+   },
+   "foot_R": {
+    "bone": "mixamorig:RightFoot",
+    "end": "head",
+    "how": "name"
+   },
+   "toe_R": {
+    "bone": "mixamorig:RightToeBase",
+    "end": "head",
+    "how": "name"
+   },
+   "hips": {
+    "bone": "mixamorig:Hips",
+    "end": "head",
+    "how": "name"
+   },
+   "head": {
+    "bone": "mixamorig:Head",
+    "end": "head",
+    "how": "name"
+   },
+   "neck": {
+    "bone": "mixamorig:Neck",
+    "end": "head",
+    "how": "name"
+   },
+   "spine3": {
+    "bone": "mixamorig:Spine2",
+    "end": "head",
+    "how": "geometry (top spine-like bone at or below the shoulder height)"
+   },
+   "spine1": {
+    "bone": "mixamorig:Spine",
+    "end": "head",
+    "how": "geometry"
+   },
+   "spine2": {
+    "bone": "mixamorig:Spine1",
+    "end": "head",
+    "how": "geometry"
+   }
+  },
+  "controls": {
+   "clav_L": {
+    "control": "mixamorig:LeftShoulder",
+    "path": [
+     "mixamorig:LeftShoulder"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "uarm_L": {
+    "control": "mixamorig:LeftArm",
+    "path": [
+     "mixamorig:LeftArm"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "farm_L": {
+    "control": "mixamorig:LeftForeArm",
+    "path": [
+     "mixamorig:LeftForeArm"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "hand_L": {
+    "control": "mixamorig:LeftHand",
+    "path": [
+     "mixamorig:LeftHand"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "thigh_L": {
+    "control": "mixamorig:LeftLeg",
+    "path": [
+     "mixamorig:LeftLeg"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "foot_L": {
+    "control": "mixamorig:LeftFoot",
+    "path": [
+     "mixamorig:LeftFoot"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "toe_L": {
+    "control": "mixamorig:LeftToeBase",
+    "path": [
+     "mixamorig:LeftToeBase"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "clav_R": {
+    "control": "mixamorig:RightShoulder",
+    "path": [
+     "mixamorig:RightShoulder"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "uarm_R": {
+    "control": "mixamorig:RightArm",
+    "path": [
+     "mixamorig:RightArm"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "farm_R": {
+    "control": "mixamorig:RightForeArm",
+    "path": [
+     "mixamorig:RightForeArm"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "hand_R": {
+    "control": "mixamorig:RightHand",
+    "path": [
+     "mixamorig:RightHand"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "thigh_R": {
+    "control": "mixamorig:RightLeg",
+    "path": [
+     "mixamorig:RightLeg"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "foot_R": {
+    "control": "mixamorig:RightFoot",
+    "path": [
+     "mixamorig:RightFoot"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "toe_R": {
+    "control": "mixamorig:RightToeBase",
+    "path": [
+     "mixamorig:RightToeBase"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "hips": {
+    "control": "mixamorig:Hips",
+    "path": [
+     "mixamorig:Hips"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "head": {
+    "control": "mixamorig:Head",
+    "path": [
+     "mixamorig:Head"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "neck": {
+    "control": "mixamorig:Neck",
+    "path": [
+     "mixamorig:Neck"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "spine3": {
+    "control": "mixamorig:Spine2",
+    "path": [
+     "mixamorig:Spine2"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "spine1": {
+    "control": "mixamorig:Spine",
+    "path": [
+     "mixamorig:Spine"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "spine2": {
+    "control": "mixamorig:Spine1",
+    "path": [
+     "mixamorig:Spine1"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   }
+  },
+  "switches": {},
+  "root": {
+   "rotation_control": "mixamorig:Hips",
+   "translation_control": "mixamorig:Hips",
+   "world_root": null
+  },
+  "notes": [
+   "spine-like bones by height: ['mixamorig:Spine', 'mixamorig:Spine1', 'mixamorig:Spine2']"
+  ]
+ },
+ "unresolved": [
+  "shin_L",
+  "shin_R"
+ ],
+ "score": {
+  "joints_total": 22,
+  "joints_guessed_without_help": 20,
+  "joints_unresolved_by_guesser": 2,
+  "corrections": [],
+  "ok_joints": [
+   "hips",
+   "spine1",
+   "spine2",
+   "spine3",
+   "neck",
+   "head",
+   "clav_L",
+   "uarm_L",
+   "farm_L",
+   "hand_L",
+   "thigh_L",
+   "foot_L",
+   "toe_L",
+   "clav_R",
+   "uarm_R",
+   "farm_R",
+   "hand_R",
+   "thigh_R",
+   "foot_R",
+   "toe_R"
+  ],
+  "by_kind": {}
+ },
+ "final": {
+  "bone": {
+   "clav_L": [
+    "mixamorig:LeftShoulder",
+    "head"
+   ],
+   "uarm_L": [
+    "mixamorig:LeftArm",
+    "head"
+   ],
+   "farm_L": [
+    "mixamorig:LeftForeArm",
+    "head"
+   ],
+   "hand_L": [
+    "mixamorig:LeftHand",
+    "head"
+   ],
+   "thigh_L": [
+    "mixamorig:LeftLeg",
+    "head"
+   ],
+   "foot_L": [
+    "mixamorig:LeftFoot",
+    "head"
+   ],
+   "toe_L": [
+    "mixamorig:LeftToeBase",
+    "head"
+   ],
+   "clav_R": [
+    "mixamorig:RightShoulder",
+    "head"
+   ],
+   "uarm_R": [
+    "mixamorig:RightArm",
+    "head"
+   ],
+   "farm_R": [
+    "mixamorig:RightForeArm",
+    "head"
+   ],
+   "hand_R": [
+    "mixamorig:RightHand",
+    "head"
+   ],
+   "thigh_R": [
+    "mixamorig:RightLeg",
+    "head"
+   ],
+   "foot_R": [
+    "mixamorig:RightFoot",
+    "head"
+   ],
+   "toe_R": [
+    "mixamorig:RightToeBase",
+    "head"
+   ],
+   "hips": [
+    "mixamorig:Hips",
+    "head"
+   ],
+   "head": [
+    "mixamorig:Head",
+    "head"
+   ],
+   "neck": [
+    "mixamorig:Neck",
+    "head"
+   ],
+   "spine3": [
+    "mixamorig:Spine2",
+    "head"
+   ],
+   "spine1": [
+    "mixamorig:Spine",
+    "head"
+   ],
+   "spine2": [
+    "mixamorig:Spine1",
+    "head"
+   ]
+  },
+  "ctrl": {
+   "clav_L": "mixamorig:LeftShoulder",
+   "uarm_L": "mixamorig:LeftArm",
+   "farm_L": "mixamorig:LeftForeArm",
+   "hand_L": "mixamorig:LeftHand",
+   "thigh_L": "mixamorig:LeftLeg",
+   "foot_L": "mixamorig:LeftFoot",
+   "toe_L": "mixamorig:LeftToeBase",
+   "clav_R": "mixamorig:RightShoulder",
+   "uarm_R": "mixamorig:RightArm",
+   "farm_R": "mixamorig:RightForeArm",
+   "hand_R": "mixamorig:RightHand",
+   "thigh_R": "mixamorig:RightLeg",
+   "foot_R": "mixamorig:RightFoot",
+   "toe_R": "mixamorig:RightToeBase",
+   "hips": "mixamorig:Hips",
+   "head": "mixamorig:Head",
+   "neck": "mixamorig:Neck",
+   "spine3": "mixamorig:Spine2",
+   "spine1": "mixamorig:Spine",
+   "spine2": "mixamorig:Spine1"
+  },
+  "translate": "mixamorig:Hips",
+  "switches": {}
+ },
+ "blocker": "joints missing after overrides: ['shin_L', 'shin_R']"
+}

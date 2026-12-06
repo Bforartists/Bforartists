@@ -1,0 +1,9 @@
+00:00.500  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend"
+bodymech gain D1 upd/step 2.0 ms 8.4 {"0": {"worst": {"mean": 45.59, "max": 81.7}, "feet": {"mean": 37.67, "max": 68.12}, "dragged": {"mean": 44.85, "max": 81.53}}}
+bodymech gain D3 upd/step 2.0 ms 9.0 {"0": {"worst": {"mean": 0.74, "max": 7.97}, "feet": {"mean": 0.39, "max": 2.37}, "dragged": {"mean": 7.15, "max": 13.39}}}
+bodymech gain D5 upd/step 2.0 ms 10.9 {"0": {"worst": {"mean": 32.65, "max": 50.01}, "feet": {"mean": 27.99, "max": 43.03}, "dragged": {"mean": 28.35, "max": 42.9}}}
+done
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+scripts disabled for "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend", skipping 'rig_ui.py'
+
+Bforartists quit

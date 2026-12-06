@@ -1,0 +1,13 @@
+00:00.984  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend"
+ABL bodymech2 all rules (spike final code)       right(bone+ctrl) 22  right bone 22  switches 0
+ABL bodymech2 without shape_stop                 right(bone+ctrl) 22  right bone 22  switches 0
+ABL bodymech2 without ik_overlay                 right(bone+ctrl) 22  right bone 22  switches 0
+ABL bodymech2 without parent_tweak               right(bone+ctrl) 22  right bone 22  switches 0
+ABL bodymech2 without parent_chain               right(bone+ctrl) 22  right bone 22  switches 0
+ABL bodymech2 without nondeform_fallback         right(bone+ctrl) 22  right bone 22  switches 0
+ABL bodymech2 without fitted_words               right(bone+ctrl) 22  right bone 22  switches 0
+ABL bodymech2 none of the added rules            right(bone+ctrl) 22  right bone 22  switches 0
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+scripts disabled for "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend", skipping 'rig_ui.py'
+
+Bforartists quit

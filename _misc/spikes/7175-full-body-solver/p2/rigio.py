@@ -6,7 +6,7 @@ def args():
 
 LIB = r"D:\LIBRARY\RIGS"
 RIGS = {
-    "ue4":     dict(path=LIB + r"\UE4 Mannequin_01\SK_Mannequin_01.FBX", kind="fbx"),
+    "plainskel":     dict(path=LIB + r"\plain_skeleton\plain_skeleton.fbx", kind="fbx"),
     "sky":     dict(path=LIB + r"\animation_fundamental_rigs_release_01\sky.blend", kind="blend"),
     "rain":    dict(path=LIB + r"\Rain v2\rain_v2.1.blend", kind="blend"),
     "cartoon": dict(path=LIB + r"\Fantasy Cartoon Character CC-BY Shadosk\cartoon_character.blend", kind="blend"),

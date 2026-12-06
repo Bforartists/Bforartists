@@ -20,7 +20,7 @@ Update ms: one rig update after changing one control, meshes hidden with `hide_v
 
 | rig | bones | update ms armature only / with meshes | guess score final / without added rules | error spike D1 / D3 / D5 | error corrected D1 / D3 / D5 | what it took |
 |---|---|---|---|---|---|---|
-| UE4 mannequin (FBX) | 67 | 0.11 / 0.28 | 22 / 22 | 0.0 / 0.0 / 0.0 | none needed | nothing; the deform bone is the control |
+| plain game skeleton (FBX) | 67 | 0.11 / 0.28 | 22 / 22 | 0.0 / 0.0 / 0.0 | none needed | nothing; the deform bone is the control |
 | sky (animation school rig) | 151 | 2.4 / 3.1 | 21 / 17 | 1.1 / 3.1 / 1.5 | not redone | one hierarchy fix: `torso` as hips control |
 | cartoon character rig | 384 | 1.2 / 5.6 (meshes 78%) | 14 / 4 | 4.7 / 117 / 61 | 1.2 / 3.0 / 2.5, feet within 0.7 | move `torso` (unlocked) by the hips residual; `hips` and `ribs` pivot at the torso point, 167 mm from the deform hips; no extra update |
 | Rain v2 (CloudRig style) | 2216 | 12.4 / 16.7 | 13 / 0 | 45 / 46 / 23 | 5.9 / 12.2 / 14.1; trunk 0.0; feet 0.17 / 4.4 / 2.5 | residual on `MSTR-Pelvis`, tweaks `STR-Spine2/3`, `STR-Spine5`, `STR-Head`, `MSTR-Clavicle.L/R`; one extra update in D3 and D5 |
@@ -30,6 +30,23 @@ Update ms: one rig update after changing one control, meshes hidden with `hide_v
 Part 1 for comparison (Rigify, 706 bones): update about 2.5 ms (3.4 ms with a 100k stand-in mesh, 6.3 ms with 500k); solver 2.5 to 6.1 ms; full step 6.0 / 5.8 / 8.2 ms without mesh and 7.6 / 7.2 / 9.3 ms with 100k (D1 / D3 / D5). A rerun reproduced these within about 10% (`REPRODUCTION.md`).
 
 Timing notes: the updates do re-evaluate (0.001 ms with no change; one control costs the same as all). Disabled auto-execution does not matter, all scripted drivers are simple expressions. The spike's "armature only" figures were not armature only (`hide_set()` meshes are still deformed). Two updates per step are not needed during a drag: one update with the previous step's parent matrices gives the same error (cartoon 2.9 vs 2.6 mm, Rain 23.1 vs 24.7 mm mean, MrBHead equal), and Rain falls to about 25 ms per step. Timings depend on machine load (game character rig 12.6 ms on the review day, 18.6 in the spike).
+
+## Added on 6 December: three more rig files
+
+Full text in `RIGS_ROUND2.md`. Reviewed figures:
+
+| rig | bones | update ms armature only / with meshes | guess score | write-back worst joint D1 / D3 / D5 | what it took |
+|---|---|---|---|---|---|
+| Mixamo X Bot (FBX) | 67 | 0.1 / 0.3 | 18 | 0.00 / 0.00 / 0.00 | four name fixes (thigh is `UpLeg`, shin is `Leg`) |
+| Body Mechanics metarig | 65 | 0.3 / no mesh | 22 | 0.00 / 0.01 / 0.00 | nothing |
+| Body Mechanics Jack and Jill (Rigify, Blender 2.81) | 346 | 1.4 to 1.8 / 1.6 to 2.0 | 5 | 0.01 / 0.01 / 0.01 | FK controls named by hand; trunk through `torso`, `neck`, small offsets on `chest` and one spine tweak; three updates per step, about 12 ms |
+| wooden doll | 92 | 0.2 / 1.0 to 1.9 | 4 | joints 0.02 / 0.18 / 0.05, mesh at the feet 6.1 / 11.2 / 2.9 | 18 joints described by hand; feet are held by the rig's IK |
+
+These change three things said above:
+
+- **Measure on the mesh, not on joint positions.** On the wooden doll the joints read 0.02 mm while the feet were up to 19 degrees off.
+- **Part of the solver error in the tables is the test's own settings.** The solver's ankle limit (46 degrees from rest) explains the large crouch error on Mixamo (49 mm down to 7.7 mm with a wider limit) and most of it on `sky` (30 mm down to 12 mm, offline). A soft drag weight and pins at full reach in a T-pose explain other misses.
+- **The guesser does not travel.** 18, 5 and 4 of 22 on rigs it was not written against. A plain skeleton with another naming convention (Mixamo) already breaks it, and the rules added in part 2 make the wooden doll worse (4 against 11).
 
 ## What the rig description has to hold
 
@@ -47,7 +64,7 @@ Derived from what failed and what fixed it. A table with only item 1 is enough f
 
 ## What holds
 
-- The UE4 result: 22 of 22 guessed, exact, one update, about 260 steps/s headless.
+- The plain skeleton result: 22 of 22 guessed, exact, one update, about 260 steps/s headless.
 - Sky at 1 to 3 mm.
 - Part 1: with Levenberg-Marquardt damping the least squares solver keeps pins within 2.0 mm with no jumps. `torso` location plus the four `spine_fk` rotations lands within 0.001 mm.
 - IK/FK polarity and kind differ per rig, so a switch table per rig is real work.
@@ -103,4 +120,5 @@ The plan assumes tools work on existing rigs through a guessed rig description t
 - Part 1: `results.json`, `RESULTS.md`, rerun check in `REPRODUCTION.md`, logs `log_*.txt`.
 - Part 2 spike: `p2\results\run_*.json`, `inv_*.json`, `guess_*.json`; report `RIGS_RESULTS.md`.
 - Reviews: `review\` (part 1 checks), `review2\` (part 2 checks; results in `review2\out\`, cost logs in `review2\out\cost2\`).
+- Part 3: `RIGS_ROUND2.md`, `p2esults\*bodymech*`, `*mixamo*`, `*woodendoll*`; reviews in `p2eview3\`.
 - The reviewers' conclusions are the authority where they differ from `RESULTS.md` or `RIGS_RESULTS.md`.

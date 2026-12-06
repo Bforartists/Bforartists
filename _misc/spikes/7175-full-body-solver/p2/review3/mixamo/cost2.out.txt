@@ -1,0 +1,11 @@
+﻿Error: Version 6100 unsupported, must be 7100 or later
+OPEN mixamo wm.fbx_import
+DRIVERS mixamo total 0 invalid 0 scripted 0 of which simple expressions 0 autoexec False
+MESHES mixamo attached 2 visible 2 verts(visible, evaluated) 24746
+    Beta_Joints 10514 -> 10514 [('ARMATURE', True)]
+    Beta_Surface 14232 -> 14232 [('ARMATURE', True)]
+COST mixamo {"A_visible_one_control": 0.315, "F_visible_all_body_controls": 0.339, "E_visible_no_change": 0.001, "B_hide_set_one_control": 0.341, "hidden_mesh_still_deformed_max_shift": 8.875467300415039, "C_hide_viewport_one_control": 0.071, "D_armature_modifier_off_one_control": 0.077, "A2_visible_one_control_again": 0.317}
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+FBX import of 'xbot.fbx' took 25.57 ms
+
+Bforartists quit

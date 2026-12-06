@@ -1,0 +1,9 @@
+00:00.453  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend"
+bodymech torso_only D1 upd/step 5.0 ms 14.5 {"0": {"worst": {"mean": 41.53, "max": 76.98}, "feet": {"mean": 9.64, "max": 17.41}, "dragged": {"mean": 25.68, "max": 47.55}}, "1": {"worst": {"mean": 41.42, "max": 76.97}, "feet": {"mean": 9.66, "max": 17.41}, "dragged": {"mean": 25.57, "max": 47.55}}, "2": {"worst": {"mean": 41.42, "max": 76.97}, "feet": {"mean": 9.66, "max": 17.41}, "dragged": {"mean": 25.57, "max": 47.55}}, "3": {"worst": {"mean": 41.42, "max": 76.97}, "feet": {"mean": 9.66, "max": 17.41}, "dragged": {"mean": 25.57, "max": 47.55}}}
+bodymech torso_only D3 upd/step 5.0 ms 15.0 {"0": {"worst": {"mean": 0.74, "max": 7.97}, "feet": {"mean": 0.39, "max": 2.37}, "dragged": {"mean": 7.15, "max": 13.39}}, "1": {"worst": {"mean": 0.74, "max": 7.97}, "feet": {"mean": 0.39, "max": 2.37}, "dragged": {"mean": 7.15, "max": 13.39}}, "2": {"worst": {"mean": 0.74, "max": 7.97}, "feet": {"mean": 0.39, "max": 2.37}, "dragged": {"mean": 7.15, "max": 13.39}}, "3": {"worst": {"mean": 0.74, "max": 7.97}, "feet": {"mean": 0.39, "max": 2.37}, "dragged": {"mean": 7.15, "max": 13.39}}}
+bodymech torso_only D5 upd/step 5.0 ms 17.8 {"0": {"worst": {"mean": 9.12, "max": 13.64}, "feet": {"mean": 6.49, "max": 10.58}, "dragged": {"mean": 4.94, "max": 11.02}}, "1": {"worst": {"mean": 9.14, "max": 13.64}, "feet": {"mean": 6.5, "max": 10.58}, "dragged": {"mean": 4.91, "max": 11.05}}, "2": {"worst": {"mean": 9.14, "max": 13.64}, "feet": {"mean": 6.5, "max": 10.58}, "dragged": {"mean": 4.91, "max": 11.05}}, "3": {"worst": {"mean": 9.14, "max": 13.64}, "feet": {"mean": 6.5, "max": 10.58}, "dragged": {"mean": 4.91, "max": 11.05}}}
+done
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+scripts disabled for "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend", skipping 'rig_ui.py'
+
+Bforartists quit

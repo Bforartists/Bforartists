@@ -1,0 +1,294 @@
+{
+ "key": "mixamo",
+ "running_blender": "5.4.0 Alpha",
+ "file_saved_with": null,
+ "autoexec_pref": false,
+ "autoexec_blocked_this_session": false,
+ "autoexec_message": "",
+ "libraries": [],
+ "missing_images": 0,
+ "images": 0,
+ "texts": [],
+ "actions": 0,
+ "armatures": [
+  {
+   "name": "Armature",
+   "data": "Armature",
+   "bones": 67,
+   "deform": 67,
+   "non_deform": 0,
+   "with_custom_shape": 0,
+   "likely_controls": 0,
+   "prefixed_helpers": 0,
+   "constraints": 0,
+   "constraint_types": {},
+   "drivers": 0,
+   "drivers_python_expression": 0,
+   "drivers_invalid_without_scripts": 0,
+   "invalid_examples": [],
+   "python_examples": [],
+   "object_props": [],
+   "bone_props": {
+    "mixamorig:Hips": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:Spine": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:Spine1": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:Spine2": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:Neck": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:Head": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:HeadTop_End": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftEye": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightEye": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftShoulder": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftArm": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftForeArm": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHand": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandThumb1": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandThumb2": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandThumb3": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandThumb4": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandIndex1": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandIndex2": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandIndex3": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandIndex4": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandMiddle1": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandMiddle2": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandMiddle3": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandMiddle4": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandRing1": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandRing2": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandRing3": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandRing4": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandPinky1": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandPinky2": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandPinky3": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftHandPinky4": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightShoulder": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightArm": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightForeArm": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHand": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandPinky1": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandPinky2": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandPinky3": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandPinky4": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandRing1": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandRing2": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandRing3": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandRing4": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandMiddle1": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandMiddle2": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandMiddle3": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandMiddle4": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandIndex1": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandIndex2": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandIndex3": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandIndex4": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandThumb1": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandThumb2": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandThumb3": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightHandThumb4": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftUpLeg": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftLeg": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftFoot": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftToeBase": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:LeftToe_End": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightUpLeg": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightLeg": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightFoot": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightToeBase": [
+     "lockInfluenceWeights"
+    ],
+    "mixamorig:RightToe_End": [
+     "lockInfluenceWeights"
+    ]
+   },
+   "matrix_world_scale": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "matrix_world_translation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "matrix_world_euler_deg": [
+    90.0,
+    -0.0,
+    0.0
+   ],
+   "parent": null,
+   "collections": 0,
+   "meshes": [
+    {
+     "name": "Beta_Joints",
+     "base_verts": 10514,
+     "evaluated_verts": 10514,
+     "modifiers": [
+      "ARMATURE"
+     ],
+     "subsurf": [],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "Armature",
+     "armature_mod": true,
+     "vgroups": 37,
+     "shape_keys": 0
+    },
+    {
+     "name": "Beta_Surface",
+     "base_verts": 14232,
+     "evaluated_verts": 14232,
+     "modifiers": [
+      "ARMATURE"
+     ],
+     "subsurf": [],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "Armature",
+     "armature_mod": true,
+     "vgroups": 50,
+     "shape_keys": 0
+    }
+   ],
+   "mesh_verts_evaluated_total": 24746
+  }
+ ],
+ "objects_total": 3,
+ "mesh_objects": 2,
+ "import_info": {
+  "path": "D:\\LIBRARY\\RIGS\\Mixamo\\xbot.fbx",
+  "kind": "fbx",
+  "import_error_import_scene.fbx": "Error: Version 6100 unsupported, must be 7100 or later\n",
+  "fbx_operator": "wm.fbx_import"
+ }
+}

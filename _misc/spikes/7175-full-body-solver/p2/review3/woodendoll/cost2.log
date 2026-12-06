@@ -1,0 +1,13 @@
+00:01.719  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\woodendoll.blend"
+Error: Loading "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\woodendoll.blend" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data size.
+Error: Loading "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\woodendoll.blend" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data size.
+Error: Loading "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\woodendoll.blend" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data size.
+Error: Loading "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\woodendoll.blend" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, mismatched area space type.
+OPEN woodendoll libraries.load (data blocks only)
+DRIVERS woodendoll total 6 invalid 0 scripted 0 of which simple expressions 0 autoexec False
+MESHES woodendoll attached 1 visible 1 verts(visible, evaluated) 20032
+    Doll char 20032 -> 20032 [('ARMATURE', True), ('NODES', True)]
+COST woodendoll {"A_visible_one_control": 1.687, "F_visible_all_body_controls": 1.522, "E_visible_no_change": 0.001, "B_hide_set_one_control": 1.585, "hidden_mesh_still_deformed_max_shift": 0.45348381996154785, "C_hide_viewport_one_control": 0.208, "D_armature_modifier_off_one_control": 1.304, "A2_visible_one_control_again": 1.636}
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

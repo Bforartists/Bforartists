@@ -1,0 +1,102 @@
+{
+ "spike": {},
+ "torso_only": {
+  "pos": [
+   [
+    "hips",
+    "torso"
+   ]
+  ]
+ },
+ "spine_pos": {
+  "pos": [
+   [
+    "hips",
+    "torso"
+   ],
+   [
+    "spine1",
+    "hips"
+   ],
+   [
+    "spine2",
+    "chest"
+   ]
+  ]
+ },
+ "gain": {
+  "gain_spine": true
+ },
+ "gain_pos": {
+  "gain_spine": true,
+  "pos": [
+   [
+    "hips",
+    "torso"
+   ]
+  ]
+ },
+ "gain_pos3": {
+  "gain_spine": true,
+  "pos": [
+   [
+    "hips",
+    "torso"
+   ],
+   [
+    "spine1",
+    "hips"
+   ],
+   [
+    "spine3",
+    "chest"
+   ]
+  ]
+ },
+ "gain_pos5": {
+  "gain_spine": true,
+  "pos": [
+   [
+    "hips",
+    "torso"
+   ],
+   [
+    "spine1",
+    "hips"
+   ],
+   [
+    "spine3",
+    "chest"
+   ],
+   [
+    "head",
+    "head"
+   ]
+  ]
+ },
+ "gain_pos6": {
+  "gain_spine": true,
+  "pos": [
+   [
+    "hips",
+    "torso"
+   ],
+   [
+    "spine1",
+    "hips"
+   ],
+   [
+    "spine3",
+    "chest"
+   ],
+   [
+    "neck",
+    "neck"
+   ],
+   [
+    "head",
+    "head"
+   ]
+  ]
+ }
+}

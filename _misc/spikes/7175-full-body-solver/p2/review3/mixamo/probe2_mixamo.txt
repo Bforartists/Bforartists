@@ -1,0 +1,10 @@
+skel_mixamo.json: leg 0.889, thigh-foot rest distance 0.888 (slack 0.6 mm), arm 0.562, shoulder-hand rest 0.562 (slack 0.0 mm), drag_scale 1.033
+  D3 final hips offset (m): down 0.362, lateral 0.186; as fraction of leg: 0.407 / 0.209
+  D3 end: thigh_L to foot distance 0.559 (leg 0.889)
+  D3 end: thigh_R to foot distance 0.559 (leg 0.889)
+  D5 elbows pre-bent + 0 deg: drag mean/max (19.76, 43.98), hands max (0.71, 1.8), feet (0.03, 0.05)
+  D5 elbows pre-bent +10 deg: drag mean/max (13.54, 32.27), hands max (0.37, 1.1), feet (0.03, 0.04)
+  D5 elbows pre-bent +20 deg: drag mean/max (6.16, 12.15), hands max (0.03, 0.08), feet (0.03, 0.05)
+  D5 elbows pre-bent +30 deg: drag mean/max (5.73, 11.78), hands max (0.01, 0.03), feet (0.03, 0.05)
+  knees and elbows +10 deg: D5 drag (12.16, 31.39) hands (0.37, 1.1) | D3 drag (25.22, 42.87) feet (0.76, 1.7)
+  knees and elbows +20 deg: D5 drag (3.62, 7.91) hands (0.03, 0.07) | D3 drag (6.21, 11.2) feet (0.13, 0.26)

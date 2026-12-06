@@ -1,0 +1,26 @@
+00:00.421  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend"
+L upper_arm_fk.L             par MCH-upper_arm_parent.L   head (1.587 0.202 15.895) deform 0 shape 1 lockloc ... cons []
+L forearm_fk.L               par upper_arm_fk.L           head (4.631 0.314 14.959) deform 0 shape 1 lockloc ... cons []
+L hand_fk.L                  par MCH-hand_fk.L            head (7.275 -0.061 14.029) deform 0 shape 1 lockloc xxx cons []
+L upper_arm_fk.R             par MCH-upper_arm_parent.R   head (-1.587 0.202 15.895) deform 0 shape 1 lockloc ... cons []
+L forearm_fk.R               par upper_arm_fk.R           head (-4.631 0.314 14.959) deform 0 shape 1 lockloc ... cons []
+L hand_fk.R                  par MCH-hand_fk.R            head (-7.275 -0.061 14.029) deform 0 shape 1 lockloc xxx cons []
+L shoulder.L                 par ORG-spine.003            head (0.183 -0.684 16.058) deform 0 shape 1 lockloc ... cons []
+L shoulder.R                 par ORG-spine.003            head (-0.183 -0.684 16.058) deform 0 shape 1 lockloc ... cons []
+L toe.L                      par MCH-toe.L                head (0.980 -1.387 0.106) deform 0 shape 1 lockloc ... cons []
+L toe.R                      par MCH-toe.R                head (-0.980 -1.387 0.106) deform 0 shape 1 lockloc ... cons []
+L thigh_fk.L                 par MCH-thigh_parent.L       head (0.922 -0.265 10.339) deform 0 shape 1 lockloc ... cons []
+L shin_fk.L                  par thigh_fk.L               head (0.980 -0.286 6.045) deform 0 shape 1 lockloc ... cons []
+L foot_fk.L                  par MCH-foot_fk.L            head (0.980 0.271 0.824) deform 0 shape 1 lockloc xxx cons []
+L thigh_fk.R                 par MCH-thigh_parent.R       head (-0.922 -0.265 10.339) deform 0 shape 1 lockloc ... cons []
+L shin_fk.R                  par thigh_fk.R               head (-0.980 -0.286 6.045) deform 0 shape 1 lockloc ... cons []
+L foot_fk.R                  par MCH-foot_fk.R            head (-0.980 0.271 0.824) deform 0 shape 1 lockloc xxx cons []
+L torso                      par MCH-torso.parent         head (0.000 -0.222 10.880) deform 0 shape 1 lockloc ... cons []
+L hips                       par torso                    head (0.000 0.004 12.934) deform 0 shape 1 lockloc ... cons []
+L chest                      par torso                    head (0.000 0.004 12.934) deform 0 shape 1 lockloc ... cons []
+L neck                       par MCH-ROT-neck             head (0.000 0.114 16.064) deform 0 shape 1 lockloc ... cons []
+L head                       par MCH-ROT-head             head (0.000 -0.247 16.971) deform 0 shape 1 lockloc ... cons []
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+scripts disabled for "C:\3D_Stuff\bfa_spikes\7175-full-body-solver\p2\work\bodymech.blend", skipping 'rig_ui.py'
+
+Bforartists quit

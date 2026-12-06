@@ -1,0 +1,26 @@
+skel_mixamo.json D3 baseline drag (48.99, 83.31) feet (1.32, 2.79) limit hits {'foot_L': 199, 'foot_R': 199}
+  foot_L end rv (frame x,y,z) [-0.8    0.054  0.023]  lo [-0.8 -0.5 -0.6] hi [0.8 0.5 0.6] ; frame axes world: x [ 1. -0.  0.] y [-0.  0.  1.] z [-0. -1.  0.]
+  thigh_L end rv [-0.326  0.089 -0.048], shin flex 95.0 deg, spine1..3 rv [[-0.51, 0.12, -0.13], [0.0, 0.0, 0.0]]
+  shin_L tilt from vertical at end 53.3 deg (rest 3.8)
+  foot_R end rv (frame x,y,z) [-0.8    0.049  0.019]  lo [-0.8 -0.5 -0.6] hi [0.8 0.5 0.6] ; frame axes world: x [ 1. -0.  0.] y [-0.  0.  1.] z [-0. -1.  0.]
+  thigh_R end rv [-0.263  0.082 -0.043], shin flex 90.5 deg, spine1..3 rv [[-0.51, 0.12, -0.13], [0.0, 0.0, 0.0]]
+  shin_R tilt from vertical at end 52.4 deg (rest 3.8)
+  foot limit axis 0 widened to +-1.20: D3 drag (7.73, 13.68) feet (0.07, 0.12) last 4.35
+  foot limit axis 0 widened to +-3.14: D3 drag (7.73, 13.68) feet (0.07, 0.12) last 4.35
+  foot limit axis 1 widened to +-1.20: D3 drag (48.99, 83.31) feet (1.32, 2.79) last 71.85
+  foot limit axis 1 widened to +-3.14: D3 drag (48.99, 83.31) feet (1.32, 2.79) last 71.85
+  foot limit axis 2 widened to +-1.20: D3 drag (48.99, 83.31) feet (1.32, 2.79) last 71.85
+  foot limit axis 2 widened to +-3.14: D3 drag (48.99, 83.31) feet (1.32, 2.79) last 71.85
+skel_plainskel.json D3 baseline drag (7.5, 13.74) feet (0.05, 0.15) limit hits {'foot_L': 12}
+  foot_L end rv (frame x,y,z) [-0.782  0.14  -0.228]  lo [-0.8 -0.5 -0.6] hi [0.8 0.5 0.6] ; frame axes world: x [1.   0.05 0.  ] y [-0.05  1.    0.01] z [-0.   -0.01  1.  ]
+  thigh_L end rv [-0.315 -0.269  0.036], shin flex 96.6 deg, spine1..3 rv [[-0.4, 0.12, 0.18], [0.0, -0.0, 0.0]]
+  shin_L tilt from vertical at end 66.1 deg (rest 9.9)
+  foot_R end rv (frame x,y,z) [-0.745  0.105 -0.172]  lo [-0.8 -0.5 -0.6] hi [0.8 0.5 0.6] ; frame axes world: x [ 1.   -0.05 -0.  ] y [-0.05 -1.   -0.01] z [ 0.    0.01 -1.  ]
+  thigh_R end rv [-0.169 -0.401 -0.137], shin flex 82.1 deg, spine1..3 rv [[-0.4, 0.12, 0.18], [0.0, -0.0, 0.0]]
+  shin_R tilt from vertical at end 52.7 deg (rest 9.9)
+  foot limit axis 0 widened to +-1.20: D3 drag (7.47, 13.74) feet (0.04, 0.08) last 4.12
+  foot limit axis 0 widened to +-3.14: D3 drag (7.47, 13.74) feet (0.04, 0.08) last 4.12
+  foot limit axis 1 widened to +-1.20: D3 drag (7.5, 13.74) feet (0.05, 0.15) last 4.12
+  foot limit axis 1 widened to +-3.14: D3 drag (7.5, 13.74) feet (0.05, 0.15) last 4.12
+  foot limit axis 2 widened to +-1.20: D3 drag (7.5, 13.74) feet (0.05, 0.15) last 4.12
+  foot limit axis 2 widened to +-3.14: D3 drag (7.5, 13.74) feet (0.05, 0.15) last 4.12

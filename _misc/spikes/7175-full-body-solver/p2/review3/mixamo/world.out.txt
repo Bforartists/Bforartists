@@ -1,0 +1,16 @@
+﻿Error: Version 6100 unsupported, must be 7100 or later
+OPEN {'path': 'D:\\LIBRARY\\RIGS\\Mixamo\\xbot.fbx', 'kind': 'fbx', 'import_error_import_scene.fbx': 'Error: Version 6100 unsupported, must be 7100 or later\n', 'fbx_operator': 'wm.fbx_import'}
+OBJECTS [('Armature', 'ARMATURE', None), ('Beta_Joints', 'MESH', 'Armature'), ('Beta_Surface', 'MESH', 'Armature')]
+rig loc/rot/scale (0.0, 0.0, 0.0) (90.0, -0.0, 0.0) (0.009999999776482582, 0.009999999776482582, 0.009999999776482582) delta (0.0, 0.0, 0.0) (0.0, 0.0, 0.0) (1.0, 1.0, 1.0)
+BONES 67 deform 67 constraints 0 drivers 0 custom shapes 0
+MESH Beta_Joints verts 10514 evaluated 10514 mods [('ARMATURE', 'Armature')] world bbox min [-0.8835 -0.1302 -0.0032] max [0.8835 0.1247 1.5936]
+MESH Beta_Surface verts 14232 evaluated 14232 mods [('ARMATURE', 'Armature')] world bbox min [-0.9026 -0.177  -0.0032] max [0.9026 0.1437 1.806 ]
+CHARACTER world height (mesh) 1.8093 m, x span 1.8051, y span 0.3207
+head end world z 1.7344 HeadTop_End head z 1.7746 toe_end tail z 0.0899 foot head z 0.0844
+facing: toe - foot (world) [-0.     -0.1071 -0.0873]
+read_joint formula vs evaluated matrix_world @ head, all bones, random pose: max diff 0.000e+00 m
+done
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+FBX import of 'xbot.fbx' took 111.55 ms
+
+Bforartists quit
