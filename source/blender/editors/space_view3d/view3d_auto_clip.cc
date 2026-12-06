@@ -7,6 +7,9 @@
  *
  * BFA - Auto Clipping.
  *
+ * C++ adaptation of the Blender add-on "Clipping Assistant" by Daniel Grauer (kromar).
+ * https://github.com/kromar/blender_clipping_assistant
+ *
  * The clipping range of each region is computed before every redraw, in two cases:
  *
  * - Free view with #V3D_AUTO_CLIP: the selected objects can be seen as close as possible. The
