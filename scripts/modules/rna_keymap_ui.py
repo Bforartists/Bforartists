@@ -1956,12 +1956,15 @@ def _draw_conflicts_status(display_keymaps, layout):
     if focus is not None and focus not in conflicts:
         # Fixed in the meantime.
         focus = _kmi_conflict_focus = None
+    # BFA - the way back to the whole list is next to the list, not only in the Filters dropdown (#7154).
+    buttons = layout.row()
     if focus is None:
         items = set(conflicts)
     else:
-        layout.operator("preferences.keyitem_conflict_show", text="Show All Conflicts").item_id = -1
+        buttons.operator("preferences.keyitem_conflict_show", text="Show All Conflicts").item_id = -1
         items = {focus}
         items.update((entry[0], entry[1]) for entry in conflicts[focus])
+    buttons.operator("preferences.keyitems_show", text="Show All Shortcuts").action_id = ""
     row = layout.row()
 
     def fill(shown, narrowed):
