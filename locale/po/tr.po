@@ -136895,6 +136895,23 @@ msgid "Show the Shortcuts"
 msgstr "Kısayolları göster"
 
 # BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "Gösterilen {:d} kısayolun hepsi için tuşu ayarla..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "Gösterilenlerin hepsi için tuşu ayarla"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "Arama veya filtrenin listelediği tüm kısayollara tek bir tuş ver"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "Burada listelenen {:d} kısayola tüm düzenleyicilerde ve kiplerde tek bir tuş ver. Bir iletişim kutusu tuşu sorar ve onu başka neyin kullandığını gösterir"
+
+# BFA - machine translated, please review
 msgid "Show the shortcut"
 msgstr "Kısayolu göster"
 
@@ -136957,3 +136974,23 @@ msgstr "1 tanesi zaten bu tuşa sahip"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Hiçbir şey değiştirilmedi"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
+msgstr "{:d} kısayolun adında aranan sözcükler tam sözcük olarak yok ve işaretli değil"
+
+# BFA - machine translated, please review
+msgid "1 shortcut does not have the searched words as whole words in its name and is unticked"
+msgstr "1 kısayolun adında aranan sözcükler tam sözcük olarak yok ve işaretli değil"
+
+# BFA - machine translated, please review
+msgid "{:d} mouse or turned off shortcuts are unticked"
+msgstr "{:d} fare veya kapalı kısayol işaretli değil"
+
+# BFA - machine translated, please review
+msgid "1 mouse or turned off shortcut is unticked"
+msgstr "1 fare veya kapalı kısayol işaretli değil"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "Kısayol listesinin filtrelerini kapat veya yeniden aç"

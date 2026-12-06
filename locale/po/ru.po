@@ -183481,6 +183481,23 @@ msgid "Show the Shortcuts"
 msgstr "Показать сочетания"
 
 # BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "Задать клавишу для всех показанных: {:d}..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "Задать клавишу для всех показанных"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "Назначить одну клавишу всем сочетаниям, которые показывает поиск или фильтр"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "Назначить одну клавишу {:d} показанным здесь сочетаниям во всех редакторах и режимах. Диалог запросит клавишу и покажет, что ещё её использует"
+
+# BFA - machine translated, please review
 msgid "Show the shortcut"
 msgstr "Показать сочетание"
 
@@ -183543,3 +183560,23 @@ msgstr "1 уже использует эту клавишу"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Ничего не изменено"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
+msgstr "{:d} сочетаний не содержат искомые слова как целые слова в названии и не отмечены"
+
+# BFA - machine translated, please review
+msgid "1 shortcut does not have the searched words as whole words in its name and is unticked"
+msgstr "1 сочетание не содержит искомые слова как целые слова в названии и не отмечено"
+
+# BFA - machine translated, please review
+msgid "{:d} mouse or turned off shortcuts are unticked"
+msgstr "{:d} сочетаний мыши или выключенных не отмечены"
+
+# BFA - machine translated, please review
+msgid "1 mouse or turned off shortcut is unticked"
+msgstr "1 сочетание мыши или выключенное не отмечено"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "Выключить или снова включить фильтры списка сочетаний клавиш"

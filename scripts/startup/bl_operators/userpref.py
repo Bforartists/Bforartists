@@ -542,6 +542,10 @@ class PREFERENCES_PG_keyitems_target(PropertyGroup):
         description="Give this shortcut the new key. Untick it to leave it as it is",
         default=True,
     )
+    # BFA - the title lacks the searched words as whole words, so it started unticked (#7155).
+    partial: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
+    # BFA - this shortcut uses the mouse or is turned off, so it started unticked (#7155).
+    held: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'})
 
 
 def _set_key_page_get(self):
@@ -641,8 +645,18 @@ class PREFERENCES_OT_keyitems_set_key(Operator):
         title, items = session
 
         self.targets.clear()
-        for _ in items:
-            self.targets.add()
+        # BFA - the shortcuts that are turned off or use the mouse start unticked when the list came from a search,
+        # see `keymap_listed_ticked` (#7155). With none ticked the list is open, to tick the ones to change.
+        ticks = rna_keymap_ui.keymap_set_key_ticks()
+        partials = rna_keymap_ui.keymap_set_key_ticks(partial=True)
+        helds = rna_keymap_ui.keymap_set_key_ticks(held=True)
+        for tick, partial, held in zip(ticks, partials, helds):
+            target = self.targets.add()
+            target.use = tick
+            target.partial = partial
+            target.held = held
+        if ticks and not any(ticks):
+            self.show_shortcuts = True
         rna_keymap_ui.keymap_set_key_page_set(1)
         self.session = rna_keymap_ui.keymap_set_key_serial()
         # The scratch shortcut of the key field, made once and then reused, with no key.
@@ -752,6 +766,49 @@ class PREFERENCES_OT_quick_shortcut_change(Operator):
         return {'FINISHED'}
 
 
+class PREFERENCES_OT_keyitems_set_key_shown(Operator):
+    """Give one key to all the shortcuts that the search or filter lists"""
+    bl_idname = "preferences.keyitems_set_key_shown"
+    bl_label = "Set Key for All Shown"
+    bl_options = {'INTERNAL'}
+
+    @classmethod
+    def poll(cls, context):
+        return context.space_data is not None and context.space_data.type == 'PREFERENCES'
+
+    @classmethod
+    def description(cls, context, properties):
+        import rna_keymap_ui
+        listed = rna_keymap_ui.keymap_listed(context.space_data)
+        if listed is None or len(listed[1]) < 2:
+            return tip_("Give one key to all the shortcuts that the search or filter lists")
+        return tip_(
+            "Give one key to the {:d} shortcuts listed here, in every editor and mode. "
+            "A dialog asks for the key and shows what else uses it"
+        ).format(len(listed[1]))
+
+    def invoke(self, context, event):
+        import rna_keymap_ui
+        # The shortcuts of the last draw of the list of this editor, the ones the user sees, not a new search.
+        listed = rna_keymap_ui.keymap_listed(context.space_data)
+        if listed is None or len(listed[1]) < 2:
+            self.report({'ERROR'}, "No shortcut to change")
+            return {'CANCELLED'}
+        title, items = listed
+        # Each shortcut keeps its own title in the dialog, since the list mixes actions and variants.
+        # Only the keyboard rows that are turned on start ticked, and for a search by name the ones that have the
+        # words of the search as whole words, adjacent and in order, in their title, see `keymap_listed_ticked`.
+        words = rna_keymap_ui.keymap_listed_words(context.space_data)
+        rna_keymap_ui.keymap_set_key_targets_set(
+            title, items, own_titles=True,
+            ticked=lambda km, kmi: rna_keymap_ui.keymap_listed_ticked(km, kmi, words),
+            partial=lambda km, kmi: rna_keymap_ui.keymap_listed_partial(km, kmi, words),
+            held=rna_keymap_ui.keymap_listed_held,
+        )
+        bpy.ops.preferences.keyitems_set_key('INVOKE_DEFAULT')
+        return {'FINISHED'}
+
+
 class PREFERENCES_OT_keyitems_show(Operator):
     """List only the shortcuts of this action, to see which ones have another key"""
     bl_idname = "preferences.keyitems_show"
@@ -792,6 +849,21 @@ class PREFERENCES_OT_keyitems_show(Operator):
         wm.keymap_quick_shortcuts_open = False
         if getattr(context.space_data, "filter_text", None):
             context.space_data.filter_text = ""
+        return {'FINISHED'}
+
+
+# BFA - the switch in front of the Filters dropdown of the Keymap editor (#7155).
+class PREFERENCES_OT_keymap_filters_toggle(Operator):
+    """Turn the filters of the list of shortcuts off or on again"""
+    bl_idname = "preferences.keymap_filters_toggle"
+    bl_label = "Filters"
+    bl_options = {'INTERNAL'}
+
+    def execute(self, context):
+        import rna_keymap_ui
+        if not rna_keymap_ui.keymap_filters_toggle(context.window_manager):
+            # No filter was on before: show the filters to pick one.
+            bpy.ops.wm.call_panel('INVOKE_DEFAULT', name="USERPREF_PT_keymap_filters", keep_open=True)
         return {'FINISHED'}
 
 
@@ -1789,8 +1861,10 @@ classes = (
     PREFERENCES_OT_keyitem_remove,
     PREFERENCES_OT_keyitem_restore,
     PREFERENCES_OT_keyitems_set_key,  # BFA - Quick Shortcuts (#7154)
+    PREFERENCES_OT_keyitems_set_key_shown,  # BFA - Set Key for All Shown (#7155)
     PREFERENCES_OT_keyitems_show,  # BFA - Quick Shortcuts (#7154)
     PREFERENCES_OT_quick_shortcut_change,  # BFA - Quick Shortcuts (#7154)
+    PREFERENCES_OT_keymap_filters_toggle,  # BFA - switch of the Keymap filters (#7155)
     PREFERENCES_OT_keymap_undo,  # BFA - Undo and Redo for keymap changes (#7153)
     PREFERENCES_OT_keymap_redo,  # BFA - Undo and Redo for keymap changes (#7153)
     PREFERENCES_OT_keymap_restore,

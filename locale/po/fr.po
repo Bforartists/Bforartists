@@ -182635,6 +182635,23 @@ msgid "Show the Shortcuts"
 msgstr "Afficher les raccourcis"
 
 # BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "Définir la touche pour les {:d} affichés..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "Définir la touche pour tous les affichés"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "Donner une touche à tous les raccourcis que la recherche ou le filtre liste"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "Donner une touche aux {:d} raccourcis listés ici, dans tous les éditeurs et modes. Une boîte de dialogue demande la touche et montre ce qui l'utilise d'autre"
+
+# BFA - machine translated, please review
 msgid "Show the shortcut"
 msgstr "Afficher le raccourci"
 
@@ -182697,3 +182714,23 @@ msgstr "1 a déjà cette touche"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Rien n'a été modifié"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
+msgstr "{:d} raccourcis n'ont pas les mots recherchés comme mots entiers dans leur nom et ne sont pas cochés"
+
+# BFA - machine translated, please review
+msgid "1 shortcut does not have the searched words as whole words in its name and is unticked"
+msgstr "1 raccourci n'a pas les mots recherchés comme mots entiers dans son nom et n'est pas coché"
+
+# BFA - machine translated, please review
+msgid "{:d} mouse or turned off shortcuts are unticked"
+msgstr "{:d} raccourcis de la souris ou désactivés ne sont pas cochés"
+
+# BFA - machine translated, please review
+msgid "1 mouse or turned off shortcut is unticked"
+msgstr "1 raccourci de la souris ou désactivé n'est pas coché"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "Désactiver ou réactiver les filtres de la liste des raccourcis"

@@ -103739,6 +103739,23 @@ msgid "Show the Shortcuts"
 msgstr "Показати скорочення"
 
 # BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "Задати клавішу для всіх показаних: {:d}..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "Задати клавішу для всіх показаних"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "Призначити одну клавішу всім скороченням, які показує пошук або фільтр"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "Призначити одну клавішу {:d} показаним тут скороченням в усіх редакторах і режимах. Діалог запитає клавішу і покаже, що ще її використовує"
+
+# BFA - machine translated, please review
 msgid "Show the shortcut"
 msgstr "Показати скорочення"
 
@@ -103801,3 +103818,23 @@ msgstr "1 вже має цю клавішу"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Нічого не змінено"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
+msgstr "{:d} скорочень не мають шуканих слів як цілих слів у назві й не позначені"
+
+# BFA - machine translated, please review
+msgid "1 shortcut does not have the searched words as whole words in its name and is unticked"
+msgstr "1 скорочення не має шуканих слів як цілих слів у назві й не позначене"
+
+# BFA - machine translated, please review
+msgid "{:d} mouse or turned off shortcuts are unticked"
+msgstr "{:d} скорочень миші або вимкнених не позначені"
+
+# BFA - machine translated, please review
+msgid "1 mouse or turned off shortcut is unticked"
+msgstr "1 скорочення миші або вимкнене не позначене"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "Вимкнути або знову ввімкнути фільтри списку сполучень клавіш"

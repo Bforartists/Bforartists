@@ -184956,6 +184956,23 @@ msgid "Show the Shortcuts"
 msgstr "ショートカットを表示"
 
 # BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "表示中の {:d} 件すべてにキーを設定..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "表示中のすべてにキーを設定"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "検索またはフィルターで一覧表示されているすべてのショートカットに1つのキーを割り当てます"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "ここに一覧表示されている {:d} 件のショートカットに、すべてのエディターとモードで1つのキーを割り当てます。ダイアログでキーを指定すると、そのキーを他に使っているものが表示されます"
+
+# BFA - machine translated, please review
 msgid "Show the shortcut"
 msgstr "ショートカットを表示"
 
@@ -185018,3 +185035,23 @@ msgstr "1 件はすでにこのキーです"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "何も変更されませんでした"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
+msgstr "{:d} 件のショートカットは名前に検索した語が単語として含まれておらず、チェックされていません"
+
+# BFA - machine translated, please review
+msgid "1 shortcut does not have the searched words as whole words in its name and is unticked"
+msgstr "1 件のショートカットは名前に検索した語が単語として含まれておらず、チェックされていません"
+
+# BFA - machine translated, please review
+msgid "{:d} mouse or turned off shortcuts are unticked"
+msgstr "マウス操作またはオフのショートカット {:d} 件は、チェックされていません"
+
+# BFA - machine translated, please review
+msgid "1 mouse or turned off shortcut is unticked"
+msgstr "マウス操作またはオフのショートカット 1 件は、チェックされていません"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "ショートカット一覧のフィルターをオフにする、または再びオンにします"

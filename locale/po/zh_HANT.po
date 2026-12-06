@@ -114090,6 +114090,23 @@ msgid "Show the Shortcuts"
 msgstr "顯示快捷鍵"
 
 # BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "為顯示的 {:d} 個快捷鍵設定按鍵..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "為顯示的全部快捷鍵設定按鍵"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "為搜尋或過濾器列出的所有快捷鍵指定同一個按鍵"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "為此處列出的 {:d} 個快捷鍵在所有編輯器和模式中指定同一個按鍵。對話框會詢問按鍵,並顯示還有哪些在使用它"
+
+# BFA - machine translated, please review
 msgid "Show the shortcut"
 msgstr "顯示該快捷鍵"
 
@@ -114152,3 +114169,23 @@ msgstr "1 個已使用此按鍵"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "未變更任何內容"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
+msgstr "{:d} 個快速鍵的名稱中沒有作為完整單字的所搜尋的字詞，未勾選"
+
+# BFA - machine translated, please review
+msgid "1 shortcut does not have the searched words as whole words in its name and is unticked"
+msgstr "1 個快速鍵的名稱中沒有作為完整單字的所搜尋的字詞，未勾選"
+
+# BFA - machine translated, please review
+msgid "{:d} mouse or turned off shortcuts are unticked"
+msgstr "{:d} 個滑鼠或已關閉的快速鍵未勾選"
+
+# BFA - machine translated, please review
+msgid "1 mouse or turned off shortcut is unticked"
+msgstr "1 個滑鼠或已關閉的快速鍵未勾選"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "關閉或重新開啟快捷鍵列表的篩選器"

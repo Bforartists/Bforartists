@@ -82724,6 +82724,23 @@ msgid "Show the Shortcuts"
 msgstr "Mostrar os atalhos"
 
 # BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "Definir tecla para todos os {:d} mostrados..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "Definir tecla para todos os mostrados"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "Atribui uma tecla a todos os atalhos que a pesquisa ou o filtro lista"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "Atribui uma tecla aos {:d} atalhos listados aqui, em todos os editores e modos. Uma caixa de diálogo pede a tecla e mostra o que mais a usa"
+
+# BFA - machine translated, please review
 msgid "Show the shortcut"
 msgstr "Mostrar o atalho"
 
@@ -82786,3 +82803,23 @@ msgstr "1 já tem esta tecla"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Nada foi alterado"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
+msgstr "{:d} atalhos não têm as palavras procuradas como palavras inteiras no nome e não estão marcados"
+
+# BFA - machine translated, please review
+msgid "1 shortcut does not have the searched words as whole words in its name and is unticked"
+msgstr "1 atalho não tem as palavras procuradas como palavras inteiras no nome e não está marcado"
+
+# BFA - machine translated, please review
+msgid "{:d} mouse or turned off shortcuts are unticked"
+msgstr "{:d} atalhos do mouse ou desativados não estão marcados"
+
+# BFA - machine translated, please review
+msgid "1 mouse or turned off shortcut is unticked"
+msgstr "1 atalho do mouse ou desativado não está marcado"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "Desativar ou reativar os filtros da lista de atalhos"

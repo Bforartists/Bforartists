@@ -180603,6 +180603,23 @@ msgid "Show the Shortcuts"
 msgstr "Hiện các phím tắt"
 
 # BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "Đặt phím cho cả {:d} phím tắt đang hiện..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "Đặt phím cho tất cả phím tắt đang hiện"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "Gán một phím cho tất cả phím tắt mà tìm kiếm hoặc bộ lọc liệt kê"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "Gán một phím cho {:d} phím tắt được liệt kê ở đây, trong mọi trình biên tập và chế độ. Hộp thoại sẽ hỏi phím và cho biết còn gì khác dùng phím đó"
+
+# BFA - machine translated, please review
 msgid "Show the shortcut"
 msgstr "Hiện phím tắt"
 
@@ -180665,3 +180682,23 @@ msgstr "1 đã có phím này"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Không có gì được thay đổi"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
+msgstr "{:d} phím tắt không có từ đã tìm dưới dạng từ nguyên vẹn trong tên và không được đánh dấu"
+
+# BFA - machine translated, please review
+msgid "1 shortcut does not have the searched words as whole words in its name and is unticked"
+msgstr "1 phím tắt không có từ đã tìm dưới dạng từ nguyên vẹn trong tên và không được đánh dấu"
+
+# BFA - machine translated, please review
+msgid "{:d} mouse or turned off shortcuts are unticked"
+msgstr "{:d} phím tắt của chuột hoặc đã tắt không được đánh dấu"
+
+# BFA - machine translated, please review
+msgid "1 mouse or turned off shortcut is unticked"
+msgstr "1 phím tắt của chuột hoặc đã tắt không được đánh dấu"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "Tắt hoặc bật lại các bộ lọc của danh sách phím tắt"

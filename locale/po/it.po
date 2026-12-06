@@ -84948,6 +84948,23 @@ msgid "Show the Shortcuts"
 msgstr "Mostra le scorciatoie"
 
 # BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "Imposta tasto per tutti i {:d} mostrati..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "Imposta tasto per tutti i mostrati"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "Assegna un tasto a tutte le scorciatoie elencate dalla ricerca o dal filtro"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "Assegna un tasto alle {:d} scorciatoie elencate qui, in ogni editor e modalità. Una finestra chiede il tasto e mostra cos'altro lo usa"
+
+# BFA - machine translated, please review
 msgid "Show the shortcut"
 msgstr "Mostra la scorciatoia"
 
@@ -85010,3 +85027,23 @@ msgstr "1 ha già questo tasto"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Non è stato modificato nulla"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
+msgstr "{:d} scorciatoie non hanno le parole cercate come parole intere nel nome e non sono selezionate"
+
+# BFA - machine translated, please review
+msgid "1 shortcut does not have the searched words as whole words in its name and is unticked"
+msgstr "1 scorciatoia non ha le parole cercate come parole intere nel nome e non è selezionata"
+
+# BFA - machine translated, please review
+msgid "{:d} mouse or turned off shortcuts are unticked"
+msgstr "{:d} scorciatoie del mouse o disattivate non sono selezionate"
+
+# BFA - machine translated, please review
+msgid "1 mouse or turned off shortcut is unticked"
+msgstr "1 scorciatoia del mouse o disattivata non è selezionata"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "Disattiva o riattiva i filtri dell'elenco delle scorciatoie"

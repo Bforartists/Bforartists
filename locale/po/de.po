@@ -73997,6 +73997,23 @@ msgid "Show the Shortcuts"
 msgstr "Die Tastenkürzel anzeigen"
 
 # BFA - machine translated, please review
+msgid "Set Key for All {:d} Shown..."
+msgstr "Taste für alle {:d} angezeigten festlegen..."
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Set Key for All Shown"
+msgstr "Taste für alle angezeigten festlegen"
+
+# BFA - machine translated, please review
+msgid "Give one key to all the shortcuts that the search or filter lists"
+msgstr "Allen Tastenkürzeln, die die Suche oder der Filter auflistet, eine Taste geben"
+
+# BFA - machine translated, please review
+msgid "Give one key to the {:d} shortcuts listed here, in every editor and mode. A dialog asks for the key and shows what else uses it"
+msgstr "Den {:d} hier aufgelisteten Tastenkürzeln eine Taste geben, in jedem Editor und Modus. Ein Dialog fragt nach der Taste und zeigt, was sie sonst noch verwendet"
+
+# BFA - machine translated, please review
 msgid "Page"
 msgstr "Seite"
 
@@ -74063,3 +74080,23 @@ msgstr "1 hat diese Taste bereits"
 # BFA - machine translated, please review
 msgid "Nothing was changed"
 msgstr "Nichts wurde geändert"
+
+# BFA - machine translated, please review
+msgid "{:d} shortcuts do not have the searched words as whole words in their name and are unticked"
+msgstr "{:d} Tastenkürzel haben die gesuchten Wörter nicht als ganze Wörter in ihrem Namen und sind nicht angehakt"
+
+# BFA - machine translated, please review
+msgid "1 shortcut does not have the searched words as whole words in its name and is unticked"
+msgstr "1 Tastenkürzel hat die gesuchten Wörter nicht als ganze Wörter in seinem Namen und ist nicht angehakt"
+
+# BFA - machine translated, please review
+msgid "{:d} mouse or turned off shortcuts are unticked"
+msgstr "{:d} Tastenkürzel der Maus oder ausgeschaltete Tastenkürzel sind nicht angehakt"
+
+# BFA - machine translated, please review
+msgid "1 mouse or turned off shortcut is unticked"
+msgstr "1 Tastenkürzel der Maus oder ausgeschaltetes Tastenkürzel ist nicht angehakt"
+
+# BFA - machine translated, please review
+msgid "Turn the filters of the list of shortcuts off or on again"
+msgstr "Die Filter der Tastenkürzel-Liste aus- oder wieder einschalten"
