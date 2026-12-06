@@ -1,0 +1,121 @@
+{
+ "key": "ue4",
+ "running_blender": "5.4.0 Alpha",
+ "file_saved_with": null,
+ "autoexec_pref": false,
+ "autoexec_blocked_this_session": false,
+ "autoexec_message": "",
+ "libraries": [],
+ "missing_images": 0,
+ "images": 0,
+ "texts": [],
+ "actions": 0,
+ "armatures": [
+  {
+   "name": "root",
+   "data": "root",
+   "bones": 67,
+   "deform": 67,
+   "non_deform": 0,
+   "with_custom_shape": 0,
+   "likely_controls": 0,
+   "prefixed_helpers": 0,
+   "constraints": 0,
+   "constraint_types": {},
+   "drivers": 0,
+   "drivers_python_expression": 0,
+   "drivers_invalid_without_scripts": 0,
+   "invalid_examples": [],
+   "python_examples": [],
+   "object_props": [],
+   "bone_props": {},
+   "matrix_world_scale": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "matrix_world_translation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "matrix_world_euler_deg": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "parent": "SK_Mannequin",
+   "collections": 0,
+   "meshes": [
+    {
+     "name": "SK_Mannequin_LOD0",
+     "base_verts": 23297,
+     "evaluated_verts": 23297,
+     "modifiers": [
+      "ARMATURE"
+     ],
+     "subsurf": [],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "root",
+     "armature_mod": true,
+     "vgroups": 60,
+     "shape_keys": 0
+    },
+    {
+     "name": "SK_Mannequin_LOD1",
+     "base_verts": 6721,
+     "evaluated_verts": 6721,
+     "modifiers": [
+      "ARMATURE"
+     ],
+     "subsurf": [],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "root",
+     "armature_mod": true,
+     "vgroups": 60,
+     "shape_keys": 0
+    },
+    {
+     "name": "SK_Mannequin_LOD2",
+     "base_verts": 3822,
+     "evaluated_verts": 3822,
+     "modifiers": [
+      "ARMATURE"
+     ],
+     "subsurf": [],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "root",
+     "armature_mod": true,
+     "vgroups": 60,
+     "shape_keys": 0
+    },
+    {
+     "name": "SK_Mannequin_LOD3",
+     "base_verts": 2132,
+     "evaluated_verts": 2132,
+     "modifiers": [
+      "ARMATURE"
+     ],
+     "subsurf": [],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": "root",
+     "armature_mod": true,
+     "vgroups": 60,
+     "shape_keys": 0
+    }
+   ],
+   "mesh_verts_evaluated_total": 35972
+  }
+ ],
+ "objects_total": 7,
+ "mesh_objects": 4,
+ "import_info": {
+  "path": "D:\\LIBRARY\\RIGS\\UE4 Mannequin_01\\SK_Mannequin_01.FBX",
+  "kind": "fbx",
+  "fbx_operator": "import_scene.fbx"
+ }
+}

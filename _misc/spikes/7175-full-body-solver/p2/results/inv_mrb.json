@@ -1,0 +1,185 @@
+{
+ "key": "mrb",
+ "running_blender": "5.4.0 Alpha",
+ "file_saved_with": null,
+ "autoexec_pref": false,
+ "autoexec_blocked_this_session": false,
+ "autoexec_message": "",
+ "libraries": [
+  {
+   "name": "MrBHead.blend",
+   "path": "D:\\LIBRARY\\RIGS\\MrBHead.blend",
+   "exists": true
+  }
+ ],
+ "missing_images": 0,
+ "images": 0,
+ "texts": [],
+ "actions": 0,
+ "armatures": [
+  {
+   "name": "RIG_mrbhead",
+   "data": "RIG_mrbhead",
+   "bones": 133,
+   "deform": 107,
+   "non_deform": 26,
+   "with_custom_shape": 74,
+   "likely_controls": 20,
+   "prefixed_helpers": 1,
+   "constraints": 73,
+   "constraint_types": {
+    "COPY_ROTATION": 30,
+    "LIMIT_LOCATION": 18,
+    "LIMIT_ROTATION": 4,
+    "TRACK_TO": 2,
+    "LIMIT_SCALE": 2,
+    "IK": 17
+   },
+   "drivers": 15,
+   "drivers_python_expression": 0,
+   "drivers_invalid_without_scripts": 1,
+   "invalid_examples": [
+    [
+     "pose.bones[\"R_foot\"].constraints[\"Limit Rotation\"].influence",
+     "0.000"
+    ]
+   ],
+   "python_examples": [],
+   "object_props": [],
+   "bone_props": {},
+   "matrix_world_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "matrix_world_translation": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "matrix_world_euler_deg": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "parent": null,
+   "collections": 4,
+   "meshes": [
+    {
+     "name": "BlenderHead",
+     "base_verts": 1500,
+     "evaluated_verts": 5993,
+     "modifiers": [
+      "ARMATURE",
+      "SUBSURF",
+      "PARTICLE_SYSTEM",
+      "PARTICLE_SYSTEM",
+      "COLLISION"
+     ],
+     "subsurf": [
+      {
+       "name": "Subsurf",
+       "viewport": 1,
+       "render": 3,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": null,
+     "armature_mod": true,
+     "vgroups": 55,
+     "shape_keys": 44
+    },
+    {
+     "name": "BlenderHeadEyeBalls",
+     "base_verts": 230,
+     "evaluated_verts": 3174,
+     "modifiers": [
+      "ARMATURE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subsurf",
+       "viewport": 2,
+       "render": 2,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": null,
+     "armature_mod": true,
+     "vgroups": 4,
+     "shape_keys": 0
+    },
+    {
+     "name": "BlenderHeadTeeth",
+     "base_verts": 500,
+     "evaluated_verts": 500,
+     "modifiers": [
+      "ARMATURE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subsurf",
+       "viewport": 0,
+       "render": 3,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": null,
+     "armature_mod": true,
+     "vgroups": 2,
+     "shape_keys": 0
+    },
+    {
+     "name": "BlenderHeadTongue",
+     "base_verts": 57,
+     "evaluated_verts": 217,
+     "modifiers": [
+      "ARMATURE",
+      "SUBSURF"
+     ],
+     "subsurf": [
+      {
+       "name": "Subsurf",
+       "viewport": 1,
+       "render": 3,
+       "show_viewport": true
+      }
+     ],
+     "hide_viewport": false,
+     "hide_get": false,
+     "parent": null,
+     "armature_mod": true,
+     "vgroups": 3,
+     "shape_keys": 0
+    }
+   ],
+   "mesh_verts_evaluated_total": 9884
+  }
+ ],
+ "objects_total": 125,
+ "mesh_objects": 31,
+ "import_info": {
+  "path": "D:\\LIBRARY\\RIGS\\MrBHead.blend",
+  "kind": "blend",
+  "open_mainfile_error": "Error: Loading \"D:\\LIBRARY\\RIGS\\MrBHead.blend\" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data size.",
+  "datablocks_in_file": {
+   "objects": 123,
+   "armatures": 1,
+   "meshes": 31,
+   "texts": [],
+   "actions": 0,
+   "collections": 6,
+   "materials": 9,
+   "node_groups": 1
+  },
+  "opened_via": "libraries.load (data blocks only)"
+ }
+}

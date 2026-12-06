@@ -1,0 +1,552 @@
+{
+ "key": "mrb",
+ "stage": "guess",
+ "blender": "5.4.0 Alpha",
+ "open": {
+  "path": "D:\\LIBRARY\\RIGS\\MrBHead.blend",
+  "kind": "blend",
+  "open_mainfile_error": "Error: Loading \"D:\\LIBRARY\\RIGS\\MrBHead.blend\" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data size.",
+  "datablocks_in_file": {
+   "objects": 123,
+   "armatures": 1,
+   "meshes": 31,
+   "texts": [],
+   "actions": 0,
+   "collections": 6,
+   "materials": 9,
+   "node_groups": 1
+  },
+  "opened_via": "libraries.load (data blocks only)"
+ },
+ "armature": "RIG_mrbhead",
+ "guess_seconds": 0.0022418000153265893,
+ "guess": {
+  "skeleton": {
+   "uarm_L": {
+    "bone": "L_arm",
+    "end": "head",
+    "how": "name"
+   },
+   "farm_L": {
+    "bone": "L_forearm",
+    "end": "head",
+    "how": "name"
+   },
+   "hand_L": {
+    "bone": "L_hand",
+    "end": "head",
+    "how": "name"
+   },
+   "thigh_L": {
+    "bone": "L_thigh",
+    "end": "head",
+    "how": "name"
+   },
+   "shin_L": {
+    "bone": "L_shin",
+    "end": "head",
+    "how": "name"
+   },
+   "foot_L": {
+    "bone": "L_foot",
+    "end": "head",
+    "how": "name"
+   },
+   "toe_L": {
+    "bone": "L_toe",
+    "end": "head",
+    "how": "name"
+   },
+   "uarm_R": {
+    "bone": "R_arm",
+    "end": "head",
+    "how": "name"
+   },
+   "farm_R": {
+    "bone": "R_forearm",
+    "end": "head",
+    "how": "name"
+   },
+   "hand_R": {
+    "bone": "R_hand",
+    "end": "head",
+    "how": "name"
+   },
+   "thigh_R": {
+    "bone": "R_thigh",
+    "end": "head",
+    "how": "name"
+   },
+   "shin_R": {
+    "bone": "R_shin",
+    "end": "head",
+    "how": "name"
+   },
+   "foot_R": {
+    "bone": "R_foot",
+    "end": "head",
+    "how": "name"
+   },
+   "toe_R": {
+    "bone": "R_toe",
+    "end": "head",
+    "how": "name"
+   },
+   "hips": {
+    "bone": "hips",
+    "end": "head",
+    "how": "name"
+   },
+   "head": {
+    "bone": "head",
+    "end": "head",
+    "how": "name"
+   },
+   "neck": {
+    "bone": "lowerNeck",
+    "end": "head",
+    "how": "name"
+   },
+   "spine3": {
+    "bone": "upperSpine",
+    "end": "head",
+    "how": "geometry (top spine-like bone at or below the shoulder height)"
+   },
+   "spine1": {
+    "bone": "lowerSpine",
+    "end": "head",
+    "how": "geometry"
+   }
+  },
+  "controls": {
+   "uarm_L": {
+    "control": "L_arm",
+    "path": [
+     "L_arm"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "L_arm",
+      "constraint": "Copy Rotation",
+      "target": "L_armIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "L_armIK_FKSwitch",
+        "LOC_Z"
+       ]
+      ]
+     }
+    ]
+   },
+   "farm_L": {
+    "control": "L_forearm",
+    "path": [
+     "L_forearm"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "L_forearm",
+      "constraint": "Copy Rotation",
+      "target": "L_forearmIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "L_armIK_FKSwitch",
+        "LOC_Z"
+       ]
+      ]
+     }
+    ]
+   },
+   "hand_L": {
+    "control": "L_hand",
+    "path": [
+     "L_hand"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "L_hand",
+      "constraint": "Copy Rotation",
+      "target": "L_handIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "L_armIK_FKSwitch",
+        "LOC_Z"
+       ]
+      ]
+     }
+    ]
+   },
+   "thigh_L": {
+    "control": "L_thigh",
+    "path": [
+     "L_thigh"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "L_thigh",
+      "constraint": "Copy Rotation",
+      "target": "L_thighIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "L_legIK_FKSwitch",
+        "LOC_X"
+       ]
+      ]
+     }
+    ]
+   },
+   "shin_L": {
+    "control": "L_shin",
+    "path": [
+     "L_shin"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "L_shin",
+      "constraint": "Copy Rotation",
+      "target": "L_shinIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "L_legIK_FKSwitch",
+        "LOC_X"
+       ]
+      ]
+     }
+    ]
+   },
+   "foot_L": {
+    "control": "L_foot",
+    "path": [
+     "L_foot"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "L_foot",
+      "constraint": "Copy Rotation",
+      "target": "L_footIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "L_legIK_FKSwitch",
+        "LOC_X"
+       ]
+      ]
+     }
+    ]
+   },
+   "toe_L": {
+    "control": "L_toe",
+    "path": [
+     "L_toe"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "L_toe",
+      "constraint": "Copy Rotation",
+      "target": "L_toeIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "L_legIK_FKSwitch",
+        "LOC_X"
+       ]
+      ]
+     }
+    ]
+   },
+   "uarm_R": {
+    "control": "R_arm",
+    "path": [
+     "R_arm"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "R_arm",
+      "constraint": "Copy Rotation",
+      "target": "R_armIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "R_armIK_FKSwitch",
+        "LOC_Z"
+       ]
+      ]
+     }
+    ]
+   },
+   "farm_R": {
+    "control": "R_forearm",
+    "path": [
+     "R_forearm"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "R_forearm",
+      "constraint": "Copy Rotation",
+      "target": "R_forearmIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "R_armIK_FKSwitch",
+        "LOC_Z"
+       ]
+      ]
+     }
+    ]
+   },
+   "hand_R": {
+    "control": "R_hand",
+    "path": [
+     "R_hand"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "R_hand",
+      "constraint": "Copy Rotation",
+      "target": "R_handIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "R_armIK_FKSwitch",
+        "LOC_Z"
+       ]
+      ]
+     }
+    ]
+   },
+   "thigh_R": {
+    "control": "R_thigh",
+    "path": [
+     "R_thigh"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "R_thigh",
+      "constraint": "Copy Rotation",
+      "target": "R_thighIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "R_legIK_FKSwitch",
+        "LOC_X"
+       ]
+      ]
+     }
+    ]
+   },
+   "shin_R": {
+    "control": "R_shin",
+    "path": [
+     "R_shin"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "R_shin",
+      "constraint": "Copy Rotation",
+      "target": "R_shinIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "R_legIK_FKSwitch",
+        "LOC_X"
+       ]
+      ]
+     }
+    ]
+   },
+   "foot_R": {
+    "control": "R_foot",
+    "path": [
+     "R_foot"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "R_foot",
+      "constraint": "Copy Rotation",
+      "target": "R_footIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "R_legIK_FKSwitch",
+        "LOC_X"
+       ]
+      ]
+     }
+    ]
+   },
+   "toe_R": {
+    "control": "R_toe",
+    "path": [
+     "R_toe"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": [
+     {
+      "bone": "R_toe",
+      "constraint": "Copy Rotation",
+      "target": "R_toeIK",
+      "vars": [
+       [
+        "RIG_mrbhead",
+        "",
+        "R_legIK_FKSwitch",
+        "LOC_X"
+       ]
+      ]
+     }
+    ]
+   },
+   "hips": {
+    "control": "hips",
+    "path": [
+     "hips"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "head": {
+    "control": "head",
+    "path": [
+     "head"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "neck": {
+    "control": "lowerNeck",
+    "path": [
+     "lowerNeck"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "spine3": {
+    "control": "lowerSpine",
+    "path": [
+     "upperSpine",
+     "lowerSpine"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "upperSpine",
+      "Copy Rotation",
+      "lowerSpine",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "spine1": {
+    "control": "lowerSpine",
+    "path": [
+     "lowerSpine"
+    ],
+    "kind": "plain (custom shape)",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   }
+  },
+  "switches": {},
+  "root": {
+   "rotation_control": "hips",
+   "translation_control": "hips",
+   "world_root": "root"
+  },
+  "notes": [
+   "only 2 spine bones between hips and chest: spine2 missing",
+   "spine-like bones by height: ['lowerSpine', 'upperSpine']"
+  ]
+ },
+ "unresolved": [
+  "spine2",
+  "clav_L",
+  "clav_R"
+ ]
+}

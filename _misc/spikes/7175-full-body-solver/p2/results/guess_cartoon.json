@@ -1,0 +1,921 @@
+{
+ "key": "cartoon",
+ "stage": "guess",
+ "blender": "5.4.0 Alpha",
+ "open": {
+  "path": "D:\\LIBRARY\\RIGS\\Fantasy Cartoon Character CC-BY Shadosk\\cartoon_character.blend",
+  "kind": "blend",
+  "opened_via": "wm.open_mainfile"
+ },
+ "armature": "rig",
+ "guess_seconds": 0.005912500026170164,
+ "guess": {
+  "skeleton": {
+   "clav_L": {
+    "bone": "DEF-shoulder.L",
+    "end": "head",
+    "how": "name"
+   },
+   "uarm_L": {
+    "bone": "DEF-upper_arm.L.01",
+    "end": "head",
+    "how": "name"
+   },
+   "farm_L": {
+    "bone": "DEF-forearm.L.01",
+    "end": "head",
+    "how": "name"
+   },
+   "hand_L": {
+    "bone": "DEF-hand.L",
+    "end": "head",
+    "how": "name"
+   },
+   "thigh_L": {
+    "bone": "DEF-thigh.L.01",
+    "end": "head",
+    "how": "name"
+   },
+   "shin_L": {
+    "bone": "DEF-shin.L.01",
+    "end": "head",
+    "how": "name"
+   },
+   "foot_L": {
+    "bone": "DEF-foot.L",
+    "end": "head",
+    "how": "name"
+   },
+   "toe_L": {
+    "bone": "DEF-toe.L",
+    "end": "head",
+    "how": "name"
+   },
+   "clav_R": {
+    "bone": "DEF-shoulder.R",
+    "end": "head",
+    "how": "name"
+   },
+   "uarm_R": {
+    "bone": "DEF-upper_arm.R.01",
+    "end": "head",
+    "how": "name"
+   },
+   "farm_R": {
+    "bone": "DEF-forearm.R.01",
+    "end": "head",
+    "how": "name"
+   },
+   "hand_R": {
+    "bone": "DEF-hand.R",
+    "end": "head",
+    "how": "name"
+   },
+   "thigh_R": {
+    "bone": "DEF-thigh.R.01",
+    "end": "head",
+    "how": "name"
+   },
+   "shin_R": {
+    "bone": "DEF-shin.R.01",
+    "end": "head",
+    "how": "name"
+   },
+   "foot_R": {
+    "bone": "DEF-foot.R",
+    "end": "head",
+    "how": "name"
+   },
+   "toe_R": {
+    "bone": "DEF-toe.R",
+    "end": "head",
+    "how": "name"
+   },
+   "hips": {
+    "bone": "DEF-hips",
+    "end": "head",
+    "how": "name"
+   },
+   "head": {
+    "bone": "DEF-head",
+    "end": "head",
+    "how": "name"
+   },
+   "neck": {
+    "bone": "DEF-neck",
+    "end": "head",
+    "how": "name"
+   },
+   "spine3": {
+    "bone": "LOOK-spine",
+    "end": "head",
+    "how": "geometry (top spine-like bone at or below the shoulder height)"
+   },
+   "spine1": {
+    "bone": "DEF-spine",
+    "end": "head",
+    "how": "geometry"
+   }
+  },
+  "controls": {
+   "clav_L": {
+    "control": "shoulder.L",
+    "path": [
+     "DEF-shoulder.L",
+     "shoulder.L"
+    ],
+    "kind": "parent chain",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "DEF-shoulder.L",
+      "(ancestor with custom shape)",
+      "shoulder.L",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "uarm_L": {
+    "control": "upper_arm.L",
+    "path": [
+     "DEF-upper_arm.L.01",
+     "ORG-upper_arm.L",
+     "upper_arm.L"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [
+     [
+      "DEF-upper_arm.L.01",
+      "DAMPED_TRACK",
+      "MCH-upper_arm.L.tip"
+     ]
+    ],
+    "chosen": [
+     [
+      "DEF-upper_arm.L.01",
+      "copy_location",
+      "ORG-upper_arm.L",
+      1
+     ],
+     [
+      "ORG-upper_arm.L",
+      "fk",
+      "upper_arm.L",
+      2
+     ]
+    ],
+    "switches": [
+     {
+      "bone": "ORG-upper_arm.L",
+      "constraint": "ik",
+      "target": "MCH-upper_arm_ik.L",
+      "vars": [
+       [
+        "rig",
+        "pose.bones[\"hand_ik.L\"][\"ikfk_switch\"]",
+        "",
+        null
+       ]
+      ]
+     }
+    ]
+   },
+   "farm_L": {
+    "control": "forearm.L",
+    "path": [
+     "DEF-forearm.L.01",
+     "ORG-forearm.L",
+     "forearm.L"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "DEF-forearm.L.01",
+      "(parent)",
+      "ORG-forearm.L",
+      1
+     ],
+     [
+      "ORG-forearm.L",
+      "fk",
+      "forearm.L",
+      2
+     ]
+    ],
+    "switches": [
+     {
+      "bone": "ORG-forearm.L",
+      "constraint": "ik",
+      "target": "MCH-forearm_ik.L",
+      "vars": [
+       [
+        "rig",
+        "pose.bones[\"hand_ik.L\"][\"ikfk_switch\"]",
+        "",
+        null
+       ]
+      ]
+     }
+    ]
+   },
+   "hand_L": {
+    "control": "hand.L",
+    "path": [
+     "DEF-hand.L",
+     "ORG-hand.L",
+     "hand.L"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "DEF-hand.L",
+      "(parent)",
+      "ORG-hand.L",
+      1
+     ],
+     [
+      "ORG-hand.L",
+      "fk",
+      "hand.L",
+      2
+     ]
+    ],
+    "switches": [
+     {
+      "bone": "ORG-hand.L",
+      "constraint": "ik",
+      "target": "hand_ik.L",
+      "vars": [
+       [
+        "rig",
+        "pose.bones[\"hand_ik.L\"][\"ikfk_switch\"]",
+        "",
+        null
+       ]
+      ]
+     }
+    ]
+   },
+   "thigh_L": {
+    "control": "thigh.L",
+    "path": [
+     "DEF-thigh.L.01",
+     "ORG-thigh.L",
+     "thigh.L"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [
+     [
+      "DEF-thigh.L.01",
+      "DAMPED_TRACK",
+      "MCH-thigh.L.tip"
+     ]
+    ],
+    "chosen": [
+     [
+      "DEF-thigh.L.01",
+      "copy_location",
+      "ORG-thigh.L",
+      1
+     ],
+     [
+      "ORG-thigh.L",
+      "fk",
+      "thigh.L",
+      2
+     ]
+    ],
+    "switches": [
+     {
+      "bone": "ORG-thigh.L",
+      "constraint": "ik",
+      "target": "MCH-thigh_ik.L",
+      "vars": [
+       [
+        "rig",
+        "pose.bones[\"foot_ik.L\"][\"ikfk_switch\"]",
+        "",
+        null
+       ]
+      ]
+     }
+    ]
+   },
+   "shin_L": {
+    "control": "shin.L",
+    "path": [
+     "DEF-shin.L.01",
+     "ORG-shin.L",
+     "shin.L"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "DEF-shin.L.01",
+      "(parent)",
+      "ORG-shin.L",
+      1
+     ],
+     [
+      "ORG-shin.L",
+      "fk",
+      "shin.L",
+      2
+     ]
+    ],
+    "switches": [
+     {
+      "bone": "ORG-shin.L",
+      "constraint": "ik",
+      "target": "MCH-shin_ik.L",
+      "vars": [
+       [
+        "rig",
+        "pose.bones[\"foot_ik.L\"][\"ikfk_switch\"]",
+        "",
+        null
+       ]
+      ]
+     }
+    ]
+   },
+   "foot_L": {
+    "control": "MCH-foot.L",
+    "path": [
+     "DEF-foot.L",
+     "ORG-foot.L",
+     "MCH-foot.L"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "DEF-foot.L",
+      "(parent)",
+      "ORG-foot.L",
+      1
+     ],
+     [
+      "ORG-foot.L",
+      "fk",
+      "MCH-foot.L",
+      2
+     ]
+    ],
+    "switches": [
+     {
+      "bone": "ORG-foot.L",
+      "constraint": "ik",
+      "target": "MCH-foot_ik_target.L",
+      "vars": [
+       [
+        "rig",
+        "pose.bones[\"foot_ik.L\"][\"ikfk_switch\"]",
+        "",
+        null
+       ]
+      ]
+     }
+    ]
+   },
+   "toe_L": {
+    "control": "toe.L",
+    "path": [
+     "DEF-toe.L",
+     "ORG-toe.L",
+     "toe.L"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "DEF-toe.L",
+      "(parent)",
+      "ORG-toe.L",
+      1
+     ],
+     [
+      "ORG-toe.L",
+      "copy_transforms",
+      "toe.L",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "clav_R": {
+    "control": "shoulder.R",
+    "path": [
+     "DEF-shoulder.R",
+     "shoulder.R"
+    ],
+    "kind": "parent chain",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "DEF-shoulder.R",
+      "(ancestor with custom shape)",
+      "shoulder.R",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "uarm_R": {
+    "control": "upper_arm.R",
+    "path": [
+     "DEF-upper_arm.R.01",
+     "ORG-upper_arm.R",
+     "upper_arm.R"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [
+     [
+      "DEF-upper_arm.R.01",
+      "DAMPED_TRACK",
+      "MCH-upper_arm.R.tip"
+     ]
+    ],
+    "chosen": [
+     [
+      "DEF-upper_arm.R.01",
+      "copy_location",
+      "ORG-upper_arm.R",
+      1
+     ],
+     [
+      "ORG-upper_arm.R",
+      "fk",
+      "upper_arm.R",
+      2
+     ]
+    ],
+    "switches": [
+     {
+      "bone": "ORG-upper_arm.R",
+      "constraint": "ik",
+      "target": "MCH-upper_arm_ik.R",
+      "vars": [
+       [
+        "rig",
+        "pose.bones[\"hand_ik.R\"][\"ikfk_switch\"]",
+        "",
+        null
+       ]
+      ]
+     }
+    ]
+   },
+   "farm_R": {
+    "control": "forearm.R",
+    "path": [
+     "DEF-forearm.R.01",
+     "ORG-forearm.R",
+     "forearm.R"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "DEF-forearm.R.01",
+      "(parent)",
+      "ORG-forearm.R",
+      1
+     ],
+     [
+      "ORG-forearm.R",
+      "fk",
+      "forearm.R",
+      2
+     ]
+    ],
+    "switches": [
+     {
+      "bone": "ORG-forearm.R",
+      "constraint": "ik",
+      "target": "MCH-forearm_ik.R",
+      "vars": [
+       [
+        "rig",
+        "pose.bones[\"hand_ik.R\"][\"ikfk_switch\"]",
+        "",
+        null
+       ]
+      ]
+     }
+    ]
+   },
+   "hand_R": {
+    "control": "hand.R",
+    "path": [
+     "DEF-hand.R",
+     "ORG-hand.R",
+     "hand.R"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "DEF-hand.R",
+      "(parent)",
+      "ORG-hand.R",
+      1
+     ],
+     [
+      "ORG-hand.R",
+      "fk",
+      "hand.R",
+      2
+     ]
+    ],
+    "switches": [
+     {
+      "bone": "ORG-hand.R",
+      "constraint": "ik",
+      "target": "hand_ik.R",
+      "vars": [
+       [
+        "rig",
+        "pose.bones[\"hand_ik.R\"][\"ikfk_switch\"]",
+        "",
+        null
+       ]
+      ]
+     }
+    ]
+   },
+   "thigh_R": {
+    "control": "thigh.R",
+    "path": [
+     "DEF-thigh.R.01",
+     "ORG-thigh.R",
+     "thigh.R"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [
+     [
+      "DEF-thigh.R.01",
+      "DAMPED_TRACK",
+      "MCH-thigh.R.tip"
+     ]
+    ],
+    "chosen": [
+     [
+      "DEF-thigh.R.01",
+      "copy_location",
+      "ORG-thigh.R",
+      1
+     ],
+     [
+      "ORG-thigh.R",
+      "fk",
+      "thigh.R",
+      2
+     ]
+    ],
+    "switches": [
+     {
+      "bone": "ORG-thigh.R",
+      "constraint": "ik",
+      "target": "MCH-thigh_ik.R",
+      "vars": [
+       [
+        "rig",
+        "pose.bones[\"foot_ik.R\"][\"ikfk_switch\"]",
+        "",
+        null
+       ]
+      ]
+     }
+    ]
+   },
+   "shin_R": {
+    "control": "shin.R",
+    "path": [
+     "DEF-shin.R.01",
+     "ORG-shin.R",
+     "shin.R"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "DEF-shin.R.01",
+      "(parent)",
+      "ORG-shin.R",
+      1
+     ],
+     [
+      "ORG-shin.R",
+      "fk",
+      "shin.R",
+      2
+     ]
+    ],
+    "switches": [
+     {
+      "bone": "ORG-shin.R",
+      "constraint": "ik",
+      "target": "MCH-shin_ik.R",
+      "vars": [
+       [
+        "rig",
+        "pose.bones[\"foot_ik.R\"][\"ikfk_switch\"]",
+        "",
+        null
+       ]
+      ]
+     }
+    ]
+   },
+   "foot_R": {
+    "control": "MCH-foot.R",
+    "path": [
+     "DEF-foot.R",
+     "ORG-foot.R",
+     "MCH-foot.R"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "DEF-foot.R",
+      "(parent)",
+      "ORG-foot.R",
+      1
+     ],
+     [
+      "ORG-foot.R",
+      "fk",
+      "MCH-foot.R",
+      2
+     ]
+    ],
+    "switches": [
+     {
+      "bone": "ORG-foot.R",
+      "constraint": "ik",
+      "target": "MCH-foot_ik_target.R",
+      "vars": [
+       [
+        "rig",
+        "pose.bones[\"foot_ik.R\"][\"ikfk_switch\"]",
+        "",
+        null
+       ]
+      ]
+     }
+    ]
+   },
+   "toe_R": {
+    "control": "toe.R",
+    "path": [
+     "DEF-toe.R",
+     "ORG-toe.R",
+     "toe.R"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "DEF-toe.R",
+      "(parent)",
+      "ORG-toe.R",
+      1
+     ],
+     [
+      "ORG-toe.R",
+      "copy_transforms",
+      "toe.R",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "hips": {
+    "control": "MCH-hips.flex",
+    "path": [
+     "DEF-hips",
+     "ORG-hips",
+     "MCH-hips.flex"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "DEF-hips",
+      "copy_transforms",
+      "ORG-hips",
+      1
+     ],
+     [
+      "ORG-hips",
+      "copy_transforms",
+      "MCH-hips.flex",
+      5
+     ]
+    ],
+    "switches": [
+     {
+      "bone": "ORG-hips",
+      "constraint": "slide.1",
+      "target": "MCH-hips.reverse",
+      "vars": [
+       [
+        "rig",
+        "pose.bones[\"torso\"][\"pivot_slide\"]",
+        "",
+        null
+       ]
+      ]
+     },
+     {
+      "bone": "ORG-hips",
+      "constraint": "slide.2",
+      "target": "MCH-spine.reverse",
+      "vars": [
+       [
+        "rig",
+        "pose.bones[\"torso\"][\"pivot_slide\"]",
+        "",
+        null
+       ]
+      ]
+     },
+     {
+      "bone": "ORG-hips",
+      "constraint": "slide.3",
+      "target": "MCH-ribs.reverse",
+      "vars": [
+       [
+        "rig",
+        "pose.bones[\"torso\"][\"pivot_slide\"]",
+        "",
+        null
+       ]
+      ]
+     }
+    ]
+   },
+   "head": {
+    "control": "MCH-head.001",
+    "path": [
+     "DEF-head",
+     "ORG-head",
+     "MCH-head.001"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "DEF-head",
+      "copy_transforms",
+      "ORG-head",
+      1
+     ],
+     [
+      "ORG-head",
+      "copy_transforms",
+      "MCH-head.001",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "neck": {
+    "control": "MCH-neck",
+    "path": [
+     "DEF-neck",
+     "ORG-neck",
+     "MCH-neck"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "DEF-neck",
+      "copy_transforms",
+      "ORG-neck",
+      1
+     ],
+     [
+      "ORG-neck",
+      "copy_transforms",
+      "MCH-neck",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "spine3": {
+    "control": "MCH-spine.flex",
+    "path": [
+     "LOOK-spine",
+     "ORG-spine",
+     "MCH-spine.flex"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "LOOK-spine",
+      "copy_transforms",
+      "ORG-spine",
+      1
+     ],
+     [
+      "ORG-spine",
+      "copy_transforms",
+      "MCH-spine.flex",
+      1
+     ]
+    ],
+    "switches": []
+   },
+   "spine1": {
+    "control": "MCH-spine.flex",
+    "path": [
+     "DEF-spine",
+     "ORG-spine",
+     "MCH-spine.flex"
+    ],
+    "kind": "constraint",
+    "ik": null,
+    "aim": [],
+    "chosen": [
+     [
+      "DEF-spine",
+      "copy_transforms",
+      "ORG-spine",
+      1
+     ],
+     [
+      "ORG-spine",
+      "copy_transforms",
+      "MCH-spine.flex",
+      1
+     ]
+    ],
+    "switches": []
+   }
+  },
+  "switches": {
+   "arm_L": {
+    "bone": "hand_ik.L",
+    "prop": "ikfk_switch",
+    "votes": 3
+   },
+   "leg_L": {
+    "bone": "foot_ik.L",
+    "prop": "ikfk_switch",
+    "votes": 3
+   },
+   "arm_R": {
+    "bone": "hand_ik.R",
+    "prop": "ikfk_switch",
+    "votes": 3
+   },
+   "leg_R": {
+    "bone": "foot_ik.R",
+    "prop": "ikfk_switch",
+    "votes": 3
+   }
+  },
+  "root": {
+   "rotation_control": "MCH-hips.flex",
+   "translation_control": "torso",
+   "world_root": "root"
+  },
+  "notes": [
+   "only 2 spine bones between hips and chest: spine2 missing",
+   "spine-like bones by height: ['DEF-spine', 'LOOK-spine']"
+  ]
+ },
+ "unresolved": [
+  "spine2"
+ ]
+}

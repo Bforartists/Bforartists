@@ -1,0 +1,380 @@
+{
+ "key": "ue4",
+ "stage": "guess",
+ "blender": "5.4.0 Alpha",
+ "open": {
+  "path": "D:\\LIBRARY\\RIGS\\UE4 Mannequin_01\\SK_Mannequin_01.FBX",
+  "kind": "fbx",
+  "fbx_operator": "import_scene.fbx"
+ },
+ "armature": "root",
+ "guess_seconds": 0.0012665999820455909,
+ "guess": {
+  "skeleton": {
+   "clav_L": {
+    "bone": "clavicle_l",
+    "end": "head",
+    "how": "name"
+   },
+   "uarm_L": {
+    "bone": "upperarm_l",
+    "end": "head",
+    "how": "name"
+   },
+   "farm_L": {
+    "bone": "lowerarm_l",
+    "end": "head",
+    "how": "name"
+   },
+   "hand_L": {
+    "bone": "hand_l",
+    "end": "head",
+    "how": "name"
+   },
+   "thigh_L": {
+    "bone": "thigh_l",
+    "end": "head",
+    "how": "name"
+   },
+   "shin_L": {
+    "bone": "calf_l",
+    "end": "head",
+    "how": "name"
+   },
+   "foot_L": {
+    "bone": "foot_l",
+    "end": "head",
+    "how": "name"
+   },
+   "toe_L": {
+    "bone": "ball_l",
+    "end": "head",
+    "how": "name"
+   },
+   "clav_R": {
+    "bone": "clavicle_r",
+    "end": "head",
+    "how": "name"
+   },
+   "uarm_R": {
+    "bone": "upperarm_r",
+    "end": "head",
+    "how": "name"
+   },
+   "farm_R": {
+    "bone": "lowerarm_r",
+    "end": "head",
+    "how": "name"
+   },
+   "hand_R": {
+    "bone": "hand_r",
+    "end": "head",
+    "how": "name"
+   },
+   "thigh_R": {
+    "bone": "thigh_r",
+    "end": "head",
+    "how": "name"
+   },
+   "shin_R": {
+    "bone": "calf_r",
+    "end": "head",
+    "how": "name"
+   },
+   "foot_R": {
+    "bone": "foot_r",
+    "end": "head",
+    "how": "name"
+   },
+   "toe_R": {
+    "bone": "ball_r",
+    "end": "head",
+    "how": "name"
+   },
+   "hips": {
+    "bone": "pelvis",
+    "end": "head",
+    "how": "name"
+   },
+   "head": {
+    "bone": "head",
+    "end": "head",
+    "how": "name"
+   },
+   "neck": {
+    "bone": "neck_01",
+    "end": "head",
+    "how": "name"
+   },
+   "spine3": {
+    "bone": "spine_03",
+    "end": "head",
+    "how": "geometry (top spine-like bone at or below the shoulder height)"
+   },
+   "spine1": {
+    "bone": "spine_01",
+    "end": "head",
+    "how": "geometry"
+   },
+   "spine2": {
+    "bone": "spine_02",
+    "end": "head",
+    "how": "geometry"
+   }
+  },
+  "controls": {
+   "clav_L": {
+    "control": "clavicle_l",
+    "path": [
+     "clavicle_l"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "uarm_L": {
+    "control": "upperarm_l",
+    "path": [
+     "upperarm_l"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "farm_L": {
+    "control": "lowerarm_l",
+    "path": [
+     "lowerarm_l"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "hand_L": {
+    "control": "hand_l",
+    "path": [
+     "hand_l"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "thigh_L": {
+    "control": "thigh_l",
+    "path": [
+     "thigh_l"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "shin_L": {
+    "control": "calf_l",
+    "path": [
+     "calf_l"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "foot_L": {
+    "control": "foot_l",
+    "path": [
+     "foot_l"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "toe_L": {
+    "control": "ball_l",
+    "path": [
+     "ball_l"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "clav_R": {
+    "control": "clavicle_r",
+    "path": [
+     "clavicle_r"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "uarm_R": {
+    "control": "upperarm_r",
+    "path": [
+     "upperarm_r"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "farm_R": {
+    "control": "lowerarm_r",
+    "path": [
+     "lowerarm_r"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "hand_R": {
+    "control": "hand_r",
+    "path": [
+     "hand_r"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "thigh_R": {
+    "control": "thigh_r",
+    "path": [
+     "thigh_r"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "shin_R": {
+    "control": "calf_r",
+    "path": [
+     "calf_r"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "foot_R": {
+    "control": "foot_r",
+    "path": [
+     "foot_r"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "toe_R": {
+    "control": "ball_r",
+    "path": [
+     "ball_r"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "hips": {
+    "control": "pelvis",
+    "path": [
+     "pelvis"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "head": {
+    "control": "head",
+    "path": [
+     "head"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "neck": {
+    "control": "neck_01",
+    "path": [
+     "neck_01"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "spine3": {
+    "control": "spine_03",
+    "path": [
+     "spine_03"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "spine1": {
+    "control": "spine_01",
+    "path": [
+     "spine_01"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   },
+   "spine2": {
+    "control": "spine_02",
+    "path": [
+     "spine_02"
+    ],
+    "kind": "plain",
+    "ik": null,
+    "aim": [],
+    "chosen": [],
+    "switches": []
+   }
+  },
+  "switches": {},
+  "root": {
+   "rotation_control": "pelvis",
+   "translation_control": "pelvis",
+   "world_root": null
+  },
+  "notes": [
+   "spine-like bones by height: ['spine_01', 'spine_02', 'spine_03']"
+  ]
+ },
+ "unresolved": []
+}
