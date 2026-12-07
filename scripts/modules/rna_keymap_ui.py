@@ -2247,6 +2247,23 @@ def _breadcrumb_before(one_conflict):
     return entries
 
 
+# BFA - set by `_draw_breadcrumb` while the Keymap editor is drawn: None when no breadcrumb is drawn, else whether it
+# is the one of the view of one conflict. The arrow in front of the search field is made from it (#7243).
+_crumb_state = None
+
+
+def _breadcrumb_back(one_conflict):
+    """
+    The operator and its properties of the arrow in front of the search field: what a click on the entry before the
+    last of the breadcrumb does. The list of one action is left by the operator that gives the switch of the filters
+    back as it was.
+    """
+    if not one_conflict and _kmi_shown is not None:
+        return "preferences.keyitems_show", {"action_id": ""}
+    _text, _icon, idname, props = _breadcrumb_before(one_conflict)[-1]
+    return idname, props
+
+
 def _draw_breadcrumb(row, one_conflict, last_text, last_icon, translate=False):
     """
     The breadcrumb in `row`, left aligned, in the style of the path of the Node Editor (`template_breadcrumbs`,
@@ -2254,6 +2271,8 @@ def _draw_breadcrumb(row, one_conflict, last_text, last_icon, translate=False):
     is as wide as its content. The strip is a box around a row of the normal height, so that the entries are easy
     to hit and their highlight under the mouse has room.
     """
+    global _crumb_state
+    _crumb_state = one_conflict
     crumb = row.row(align=True)
     crumb.alignment = 'LEFT'
     crumb = crumb.box().row(align=True)
@@ -3556,6 +3575,8 @@ def draw_keymaps(context, layout):
         col_quick = layout.column()
         if _kmi_shown is None:
             layout.separator()
+    global _crumb_state
+    _crumb_state = None
     _in_keymap_editor = True
     try:
         if filter_text or filter_addons or filter_conflicts or _kmi_shown is not None:
@@ -3586,15 +3607,18 @@ def draw_keymaps(context, layout):
     rowsubsub = rowsub.row(align=True)
     # BFA - own row so the red alert colors only the search field, not the Filters button (#7151).
     # BFA - the way back out of a narrowed list, in front of the search field so the Filters button keeps its place
-    # while its dropdown is open (#7154). One step back, out of the view of one conflict or of the list of one
-    # action, to the list the user came from. It never changes the filters, the funnel switch does that. It is
-    # always there and greyed out when there is nothing to step out of, so the search row does not shift (#7243).
+    # while its dropdown is open (#7154). One level up the breadcrumb per click: what a click on its entry before the
+    # last does, see `_breadcrumb_back`. It is always there and greyed out at the top level, where no breadcrumb is
+    # drawn, so the search row does not shift (#7243).
     back = rowsubsub.row(align=True)
-    if one_conflict:
-        back.operator("preferences.keyitem_conflict_show", text="", icon='BACK').item_id = -1
+    if _crumb_state is None:
+        back.enabled = False
+        back.operator("preferences.keymap_breadcrumb", text="", icon='BACK')
     else:
-        back.enabled = _kmi_shown is not None
-        back.operator("preferences.keyitems_show", text="", icon='BACK').action_id = ""
+        idname, props = _breadcrumb_back(_crumb_state)
+        op = back.operator(idname, text="", icon='BACK')
+        for name, value in props.items():
+            setattr(op, name, value)
     searchrow = rowsubsub.row(align=True)
     if not ok:
         searchrow.alert = True
