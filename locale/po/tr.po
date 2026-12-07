@@ -136582,10 +136582,6 @@ msgid "Conflicts"
 msgstr "Çakışmalar"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "Çakışmalar: {:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "\"{:s}\" ile aynı tuş; listede daha önce yer alır ve bunun yerine o çalışır"
 
@@ -136656,8 +136652,8 @@ msgid "Turn off the shortcuts that are listed before this one in its key map and
 msgstr "Bu tuş haritasında bunun öncesinde listelenen ve aynı tuşu kullanan kısayolları devre dışı bırakır, böylece bu çalışır"
 
 # BFA - machine translated, please review
-msgid "Identifier of the shortcut, -1 to show all conflicts"
-msgstr "Kısayolun kimliği, -1 tüm çakışmaları gösterir"
+msgid "Identifier of the shortcut, -1 to go back to the list you came from"
+msgstr "Kısayolun kimliği, -1 önceki listeye döner"
 
 # BFA - machine translated, please review
 msgid "Identifier of the shortcut to keep"
@@ -136676,8 +136672,8 @@ msgid "Show only the shortcuts that use the same key as another shortcut, so one
 msgstr "Başka bir kısayolla aynı tuşu kullanan kısayolları gösterir, bu yüzden bunlardan biri hiç çalışmayabilir"
 
 # BFA - machine translated, please review
-msgid "Show all the shortcuts that share a key with another one"
-msgstr "Başka bir kısayolla tuşu paylaşan tüm kısayolları göster"
+msgid "Go back to the list you came from"
+msgstr "Geldiğin listeye geri dön"
 
 # BFA - machine translated, please review
 msgid "Quick Shortcuts"
@@ -136992,5 +136988,126 @@ msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 fare veya kapalı kısayol işaretli değil"
 
 # BFA - machine translated, please review
-msgid "Turn the filters of the list of shortcuts off or on again"
-msgstr "Kısayol listesinin filtrelerini kapat veya yeniden aç"
+msgid "Show only the shortcuts that pass the filters of the dropdown next to this button"
+msgstr "Yalnızca bu düğmenin yanındaki açılır menünün filtrelerinden geçen kısayolları göster"
+
+# BFA - machine translated, please review
+msgid "Key maps that are in no other section"
+msgstr "Başka hiçbir bölümde olmayan tuş haritaları"
+
+# BFA - machine translated, please review
+msgid "Image & UV"
+msgstr "Görüntü ve UV"
+
+# BFA - machine translated, please review
+msgid "Window & Interface"
+msgstr "Pencere ve arayüz"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "Metin ve konsol"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "Kipli ve araçlar"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "Hiçbir kısayol filtrelerle eşleşmiyor"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "Pencere, ekran, arayüz, görünüm gezinmesi ve tercihlerin kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "3B Görünüm'ün, kiplerinin ve araçlarının kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "Grafik Düzenleyici, Dopesheet, NLA Düzenleyici, zaman çizelgesi, işaretçiler ve animasyon kanallarının kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "Görüntü Düzenleyici, UV Düzenleyici ve görüntü boyamanın kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "Düğüm Düzenleyici ve araçlarının kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "Video Sıralayıcı kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "Film Klibi Düzenleyici ve maske düzenlemenin kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "Grease Pencil kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "Outliner kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "Özellikler Düzenleyici kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "Dosya Tarayıcı ve varlık tarayıcılarının kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "Metin Düzenleyici, Python Konsolu ve Bilgi Düzenleyici kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "Elektronik Tablo kısayolları"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "Bir operatör veya hareket çalışırken geçerli olan kısayollar, gizmolar ve genel araçlar"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "{:d} bölüm"
+
+# BFA - machine translated, please review
+msgid "Sections"
+msgstr "Bölümler"
+
+# BFA - machine translated, please review
+msgid "Tick all sections"
+msgstr "Tüm bölümleri işaretle"
+
+# BFA - machine translated, please review
+msgid "Untick all sections"
+msgstr "Tüm bölümlerin işaretini kaldır"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tick Sections"
+msgstr "Bölümleri işaretle"
+
+# BFA - machine translated, please review
+msgid "One conflict: {:d} shortcuts share a key"
+msgstr "Bir çakışma: {:d} kısayol aynı tuşu paylaşıyor"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "Tüm kısayollar"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "\"{:s}\" kısayolları"
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "Bölüm yok"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"

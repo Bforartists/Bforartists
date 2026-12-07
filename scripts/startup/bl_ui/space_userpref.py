@@ -189,15 +189,39 @@ class USERPREF_PT_keymap_filters(Panel):
 
     bl_space_type = 'PREFERENCES'
     bl_region_type = 'HEADER'
-    bl_ui_units_x = 12
+    bl_ui_units_x = 22  # BFA - two columns for the groups of key maps (#7243).
 
     def draw(self, context):
+        import rna_keymap_ui
         layout = self.layout
         wm = context.window_manager
 
-        # BFA - one line per filter, add new filters here.
-        layout.prop(wm, "keymap_filter_addons")
-        layout.prop(wm, "keymap_filter_conflicts")  # BFA - lists the shortcuts that share a key (#7152).
+        # BFA - one line per filter, add new filters here. An icon and the filter, like the File Browser, greyed out
+        # while the switch in front of the dropdown is off (#7243).
+        col = layout.column()
+        col.active = wm.keymap_use_filter
+
+        row = col.row()
+        row.label(icon='PLUGIN')
+        row.prop(wm, "keymap_filter_addons", toggle=False)
+        row = col.row()
+        row.label(icon='WARNING')
+        row.prop(wm, "keymap_filter_conflicts", toggle=False)  # BFA - lists the shortcuts that share a key (#7152).
+
+        # BFA - the groups of editors, all ticked: only the key maps of the ticked ones are listed (#7243).
+        # A plain label with All and None on its right, the column is only greyed out, the buttons stay clickable.
+        col.separator()
+        row = col.row()
+        row.label(text="Sections")
+        sub = row.row(align=True)
+        sub.alignment = 'RIGHT'
+        sub.operator("preferences.keymap_sections_set", text="All").tick = True
+        sub.operator("preferences.keymap_sections_set", text="None").tick = False
+        grid = col.grid_flow(row_major=True, columns=2, even_columns=True, even_rows=False, align=False)
+        for group in rna_keymap_ui.SECTION_GROUPS:
+            row = grid.row()
+            row.label(icon=group[2])
+            row.prop(wm, "keymap_section_" + group[0], toggle=False)
 
 
 # -----------------------------------------------------------------------------

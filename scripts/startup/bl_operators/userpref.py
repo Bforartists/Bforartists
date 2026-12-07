@@ -477,7 +477,7 @@ class PREFERENCES_OT_keyitem_conflict_show(Operator):
 
     item_id: IntProperty(
         name="Item Identifier",
-        description="Identifier of the shortcut, -1 to show all conflicts",
+        description="Identifier of the shortcut, -1 to go back to the list you came from",  # BFA (#7243)
         default=-1,
     )
     # BFA - only for the tooltip, the two kinds of conflict look the same on the button (#7152).
@@ -486,7 +486,7 @@ class PREFERENCES_OT_keyitem_conflict_show(Operator):
     @classmethod
     def description(cls, context, properties):
         if properties.item_id == -1:
-            return tip_("Show all the shortcuts that share a key with another one")
+            return tip_("Go back to the list you came from")  # BFA - the arrow out of one conflict (#7243).
         if properties.same_keymap:
             return tip_("Same key as another shortcut of this key map. Click to list them")
         return tip_(
@@ -495,17 +495,12 @@ class PREFERENCES_OT_keyitem_conflict_show(Operator):
 
     def execute(self, context):
         import rna_keymap_ui
-        wm = context.window_manager
         km = getattr(context, "keymap", None)
         kmi = km.keymap_items.from_id(self.item_id) if (km is not None and self.item_id != -1) else None
 
-        wm.keymap_filter_conflicts = True
-        if kmi is not None:
-            # One shortcut and its partners: the search and the add-on filter would hide the partners.
-            wm.keymap_filter_addons = False
-            if getattr(context.space_data, "filter_text", None):
-                context.space_data.filter_text = ""
-        rna_keymap_ui.keymap_conflict_focus_set(km, kmi)
+        # BFA - the one conflict is a way in from any list: no switch, tick or search is changed, the view ignores
+        # them while it is on, and the item -1 (the arrow) returns to the list the user came from (#7243).
+        rna_keymap_ui.keymap_conflict_focus_set(km, kmi, context.space_data)
         return {'FINISHED'}
 
 
@@ -852,19 +847,17 @@ class PREFERENCES_OT_keyitems_show(Operator):
         from bl_keymap_utils import quick_shortcuts
         action = quick_shortcuts.action_find(self.action_id)
         if action is None:
-            rna_keymap_ui.keymap_shown_set(None, None)
-            # Also the way out of the filters, see the arrow in front of the search field.
-            context.window_manager.keymap_filter_addons = False
-            context.window_manager.keymap_filter_conflicts = False
-            rna_keymap_ui.keymap_conflict_focus_set(None, None)
+            # BFA - the arrow in front of the search field only leaves the list of one action, the filters are
+            # not touched, only the switch goes back to what it was before the list (#7243).
+            rna_keymap_ui.keymap_shown_leave(context.window_manager)
             return {'FINISHED'}
 
         items = quick_shortcuts.resolve(context.window_manager.keyconfigs.user, [action])[action.id]
         rna_keymap_ui.keymap_shown_set(action.label, items)
         # A search or a filter would hide some of them.
+        # BFA - all the filters are off with their switch, their ticks stay (#7243).
         wm = context.window_manager
-        wm.keymap_filter_addons = False
-        wm.keymap_filter_conflicts = False
+        wm.keymap_use_filter = False
         # The section is folded so the list is in view, it is not hidden.
         wm.keymap_quick_shortcuts_open = False
         if getattr(context.space_data, "filter_text", None):
@@ -872,18 +865,49 @@ class PREFERENCES_OT_keyitems_show(Operator):
         return {'FINISHED'}
 
 
-# BFA - the switch in front of the Filters dropdown of the Keymap editor (#7155).
-class PREFERENCES_OT_keymap_filters_toggle(Operator):
-    """Turn the filters of the list of shortcuts off or on again"""
-    bl_idname = "preferences.keymap_filters_toggle"
-    bl_label = "Filters"
+# BFA - an entry of the breadcrumb above the filtered lists of the Keymap editor: all the shortcuts (#7243). The entries
+# in between are the back arrow, `keyitem_conflict_show` with the item -1.
+class PREFERENCES_OT_keymap_breadcrumb(Operator):
+    """List all the shortcuts again"""
+    bl_idname = "preferences.keymap_breadcrumb"
+    bl_label = "Show Shortcuts"
     bl_options = {'INTERNAL'}
 
     def execute(self, context):
         import rna_keymap_ui
-        if not rna_keymap_ui.keymap_filters_toggle(context.window_manager):
-            # No filter was on before: show the filters to pick one.
-            bpy.ops.wm.call_panel('INVOKE_DEFAULT', name="USERPREF_PT_keymap_filters", keep_open=True)
+        wm = context.window_manager
+        # Out of the view of one conflict and the list of one action. The switch stays as it is, except when a
+        # filter would still narrow the list: it is turned off, the ticks are never changed. The list of one
+        # action has turned it off when it was entered, and it is not turned on again here.
+        rna_keymap_ui.keymap_conflict_focus_set(None, None, context.space_data)
+        rna_keymap_ui.keymap_shown_set(None, None)
+        if wm.keymap_use_filter and (
+                wm.keymap_filter_addons or wm.keymap_filter_conflicts or
+                rna_keymap_ui.keymap_sections_ticked(wm) is not None
+        ):
+            wm.keymap_use_filter = False
+        return {'FINISHED'}
+
+
+# BFA - the buttons All and None of the sections in the Filters dropdown of the Keymap editor (#7243).
+class PREFERENCES_OT_keymap_sections_set(Operator):
+    """Tick all sections"""
+    bl_idname = "preferences.keymap_sections_set"
+    bl_label = "Tick Sections"
+    bl_options = {'INTERNAL'}
+
+    tick: BoolProperty(options={'HIDDEN', 'SKIP_SAVE'}, default=True)
+
+    @classmethod
+    def description(cls, context, properties):
+        return tip_("Tick all sections" if properties.tick else "Untick all sections")
+
+    def execute(self, context):
+        import rna_keymap_ui
+        wm = context.window_manager
+        # Only the ticks of the sections, not the switch, Add-ons or Conflicts.
+        for group in rna_keymap_ui.SECTION_GROUPS:
+            setattr(wm, "keymap_section_" + group[0], self.tick)
         return {'FINISHED'}
 
 
@@ -1887,7 +1911,8 @@ classes = (
     PREFERENCES_OT_keyitems_set_key_shown,  # BFA - Set Key for All Shown (#7155)
     PREFERENCES_OT_keyitems_show,  # BFA - Quick Shortcuts (#7154)
     PREFERENCES_OT_quick_shortcut_change,  # BFA - Quick Shortcuts (#7154)
-    PREFERENCES_OT_keymap_filters_toggle,  # BFA - switch of the Keymap filters (#7155)
+    PREFERENCES_OT_keymap_breadcrumb,  # BFA - breadcrumb of the Keymap lists (#7243)
+    PREFERENCES_OT_keymap_sections_set,  # BFA - All and None of the sections (#7243)
     PREFERENCES_OT_keymap_undo,  # BFA - Undo and Redo for keymap changes (#7153)
     PREFERENCES_OT_keymap_redo,  # BFA - Undo and Redo for keymap changes (#7153)
     PREFERENCES_OT_keymap_restore,

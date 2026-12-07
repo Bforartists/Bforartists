@@ -167142,10 +167142,6 @@ msgid "Conflicts"
 msgstr "충돌"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "충돌: {:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "\"{:s}\"와(과) 같은 키이며, 목록에서 먼저 나오므로 대신 실행됩니다"
 
@@ -167216,8 +167212,8 @@ msgid "Turn off the shortcuts that are listed before this one in its key map and
 msgstr "이 키맵에서 이 단축키보다 먼저 나오고 같은 키를 사용하는 단축키를 꺼서 이 단축키가 실행되게 합니다"
 
 # BFA - machine translated, please review
-msgid "Identifier of the shortcut, -1 to show all conflicts"
-msgstr "단축키의 식별자, -1은 모든 충돌을 표시합니다"
+msgid "Identifier of the shortcut, -1 to go back to the list you came from"
+msgstr "단축키 식별자, -1이면 이전 목록으로 돌아갑니다"
 
 # BFA - machine translated, please review
 msgid "Identifier of the shortcut to keep"
@@ -167236,8 +167232,8 @@ msgid "Show only the shortcuts that use the same key as another shortcut, so one
 msgstr "다른 단축키와 같은 키를 사용하는 단축키만 표시합니다. 둘 중 하나는 실행되지 않을 수 있습니다"
 
 # BFA - machine translated, please review
-msgid "Show all the shortcuts that share a key with another one"
-msgstr "다른 단축키와 키를 공유하는 모든 단축키 표시"
+msgid "Go back to the list you came from"
+msgstr "이전 목록으로 돌아갑니다"
 
 # BFA - machine translated, please review
 msgid "Quick Shortcuts"
@@ -167548,5 +167544,126 @@ msgid "1 mouse or turned off shortcut is unticked"
 msgstr "마우스 또는 꺼진 단축키 1개는 선택되지 않았습니다"
 
 # BFA - machine translated, please review
-msgid "Turn the filters of the list of shortcuts off or on again"
-msgstr "단축키 목록의 필터를 끄거나 다시 켭니다"
+msgid "Show only the shortcuts that pass the filters of the dropdown next to this button"
+msgstr "이 버튼 옆 드롭다운의 필터를 통과한 단축키만 표시합니다"
+
+# BFA - machine translated, please review
+msgid "Key maps that are in no other section"
+msgstr "다른 어떤 섹션에도 없는 키맵"
+
+# BFA - machine translated, please review
+msgid "Image & UV"
+msgstr "이미지 및 UV"
+
+# BFA - machine translated, please review
+msgid "Window & Interface"
+msgstr "창 및 인터페이스"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "텍스트 및 콘솔"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "모달 및 도구"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "필터와 일치하는 단축키가 없습니다"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "창, 화면, 인터페이스, 뷰 탐색, 환경설정의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "3D 뷰와 그 모드, 도구의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "그래프 편집기, 닷시트, NLA 편집기, 타임라인, 마커, 애니메이션 채널의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "이미지 편집기, UV 편집기, 이미지 페인팅의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "노드 편집기와 그 도구의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "비디오 시퀀서의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "동영상 클립 편집기와 마스크 편집의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "그리스 펜슬의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "아웃라이너의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "속성 편집기의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "파일 브라우저와 에셋 브라우저의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "텍스트 편집기, 파이썬 콘솔, 정보 편집기의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "스프레드시트의 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "오퍼레이터나 제스처가 실행되는 동안 작동하는 단축키, 기즈모, 일반 도구"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "{:d}개 섹션"
+
+# BFA - machine translated, please review
+msgid "Sections"
+msgstr "섹션"
+
+# BFA - machine translated, please review
+msgid "Tick all sections"
+msgstr "모든 섹션 선택"
+
+# BFA - machine translated, please review
+msgid "Untick all sections"
+msgstr "모든 섹션 선택 해제"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tick Sections"
+msgstr "섹션 선택"
+
+# BFA - machine translated, please review
+msgid "One conflict: {:d} shortcuts share a key"
+msgstr "충돌 1건: 단축키 {:d}개가 같은 키를 사용"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "모든 단축키"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "\"{:s}\"의 단축키"
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "섹션 없음"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"

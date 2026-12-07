@@ -84631,10 +84631,6 @@ msgid "Conflicts"
 msgstr "Conflitti"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "Conflitti: {:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "Stesso tasto di \"{:s}\", che è elencata per prima e viene eseguita al suo posto"
 
@@ -84705,8 +84701,8 @@ msgid "Turn off the shortcuts that are listed before this one in its key map and
 msgstr "Disattiva le scorciatoie di questa mappa tasti elencate prima di questa che usano lo stesso tasto, così questa viene eseguita"
 
 # BFA - machine translated, please review
-msgid "Identifier of the shortcut, -1 to show all conflicts"
-msgstr "Identificatore della scorciatoia, -1 per mostrare tutti i conflitti"
+msgid "Identifier of the shortcut, -1 to go back to the list you came from"
+msgstr "Identificatore della scorciatoia, -1 per tornare all'elenco precedente"
 
 # BFA - machine translated, please review
 msgid "Identifier of the shortcut to keep"
@@ -84725,8 +84721,8 @@ msgid "Show only the shortcuts that use the same key as another shortcut, so one
 msgstr "Mostra solo le scorciatoie che usano lo stesso tasto di un'altra scorciatoia, quindi una delle due potrebbe non essere mai eseguita"
 
 # BFA - machine translated, please review
-msgid "Show all the shortcuts that share a key with another one"
-msgstr "Mostra tutte le scorciatoie che condividono un tasto con un'altra"
+msgid "Go back to the list you came from"
+msgstr "Torna all'elenco da cui provieni"
 
 # BFA - machine translated, please review
 msgid "Quick Shortcuts"
@@ -85045,5 +85041,130 @@ msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 scorciatoia del mouse o disattivata non è selezionata"
 
 # BFA - machine translated, please review
-msgid "Turn the filters of the list of shortcuts off or on again"
-msgstr "Disattiva o riattiva i filtri dell'elenco delle scorciatoie"
+msgid "Show only the shortcuts that pass the filters of the dropdown next to this button"
+msgstr "Mostra solo le scorciatoie che superano i filtri del menu a discesa accanto a questo pulsante"
+
+# BFA - machine translated, please review
+msgid "Key maps that are in no other section"
+msgstr "Mappe tasti che non sono in nessun'altra sezione"
+
+# BFA - machine translated, please review
+msgid "Use Filter"
+msgstr "Usa filtro"
+
+# BFA - machine translated, please review
+msgid "Image & UV"
+msgstr "Immagine e UV"
+
+# BFA - machine translated, please review
+msgid "Window & Interface"
+msgstr "Finestra e interfaccia"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "Testo e console"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "Modali e strumenti"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "Nessuna scorciatoia corrisponde ai filtri"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "Scorciatoie della finestra, dello schermo, dell'interfaccia, della navigazione della vista e delle preferenze"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "Scorciatoie della Vista 3D con le sue modalità e i suoi strumenti"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "Scorciatoie dell'Editor grafico, del Dopesheet, dell'Editor NLA, della timeline, dei marcatori e dei canali di animazione"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "Scorciatoie dell'Editor immagini, dell'Editor UV e della pittura di immagini"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "Scorciatoie dell'Editor nodi e dei suoi strumenti"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "Scorciatoie del Sequencer video"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "Scorciatoie dell'Editor clip filmato e della modifica delle maschere"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "Scorciatoie di Grease Pencil"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "Scorciatoie dell'Outliner"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "Scorciatoie dell'Editor proprietà"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "Scorciatoie del Browser file e dei browser di asset"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "Scorciatoie dell'Editor di testo, della Console Python e dell'Editor info"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "Scorciatoie del Foglio di calcolo"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "Scorciatoie attive mentre un operatore o un gesto è in esecuzione, gizmo e strumenti generici"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "{:d} sezioni"
+
+# BFA - machine translated, please review
+msgid "Sections"
+msgstr "Sezioni"
+
+# BFA - machine translated, please review
+msgid "Tick all sections"
+msgstr "Seleziona tutte le sezioni"
+
+# BFA - machine translated, please review
+msgid "Untick all sections"
+msgstr "Deseleziona tutte le sezioni"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tick Sections"
+msgstr "Seleziona sezioni"
+
+# BFA - machine translated, please review
+msgid "One conflict: {:d} shortcuts share a key"
+msgstr "Un conflitto: {:d} scorciatoie condividono un tasto"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "Tutte le scorciatoie"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "Scorciatoie di \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "Nessuna sezione"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"

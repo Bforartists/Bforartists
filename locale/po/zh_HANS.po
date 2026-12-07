@@ -183174,10 +183174,6 @@ msgid "Conflicts"
 msgstr "冲突"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "冲突:{:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "与“{:s}”使用相同的键,它排在前面,会代替本快捷键运行"
 
@@ -183248,8 +183244,8 @@ msgid "Turn off the shortcuts that are listed before this one in its key map and
 msgstr "停用此键位映射中排在本快捷键之前且使用相同键的快捷键,使本快捷键可以运行"
 
 # BFA - machine translated, please review
-msgid "Identifier of the shortcut, -1 to show all conflicts"
-msgstr "快捷键的标识符,-1 表示显示所有冲突"
+msgid "Identifier of the shortcut, -1 to go back to the list you came from"
+msgstr "快捷键标识符，-1 表示返回上一个列表"
 
 # BFA - machine translated, please review
 msgid "Identifier of the shortcut to keep"
@@ -183268,8 +183264,8 @@ msgid "Show only the shortcuts that use the same key as another shortcut, so one
 msgstr "仅显示与其他快捷键使用相同键的快捷键,其中一个可能永远不会运行"
 
 # BFA - machine translated, please review
-msgid "Show all the shortcuts that share a key with another one"
-msgstr "显示所有与其他快捷键共用同一个键的快捷键"
+msgid "Go back to the list you came from"
+msgstr "返回你来自的列表"
 
 # BFA - machine translated, please review
 msgid "Quick Shortcuts"
@@ -183576,5 +183572,126 @@ msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 个鼠标或已关闭的快捷键未勾选"
 
 # BFA - machine translated, please review
-msgid "Turn the filters of the list of shortcuts off or on again"
-msgstr "关闭或重新开启快捷键列表的过滤器"
+msgid "Show only the shortcuts that pass the filters of the dropdown next to this button"
+msgstr "仅显示通过此按钮旁下拉菜单中过滤器的快捷键"
+
+# BFA - machine translated, please review
+msgid "Key maps that are in no other section"
+msgstr "不在任何其他分区中的键位映射"
+
+# BFA - machine translated, please review
+msgid "Image & UV"
+msgstr "图像与UV"
+
+# BFA - machine translated, please review
+msgid "Window & Interface"
+msgstr "窗口与界面"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "文本与控制台"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "模态与工具"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "没有快捷键符合过滤条件"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "窗口、屏幕、界面、视图导航和偏好设置的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "3D视图及其模式和工具的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "图表编辑器、摄影表、NLA编辑器、时间线、标记和动画通道的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "图像编辑器、UV编辑器和图像绘制的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "节点编辑器及其工具的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "视频序列编辑器的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "影片剪辑编辑器和遮罩编辑的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "蜡笔的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "大纲视图的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "属性编辑器的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "文件浏览器和资产浏览器的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "文本编辑器、Python控制台和信息编辑器的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "电子表格的快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "在运算符或手势运行期间生效的快捷键、控件和通用工具"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "{:d} 个分区"
+
+# BFA - machine translated, please review
+msgid "Sections"
+msgstr "分区"
+
+# BFA - machine translated, please review
+msgid "Tick all sections"
+msgstr "勾选所有分区"
+
+# BFA - machine translated, please review
+msgid "Untick all sections"
+msgstr "取消勾选所有分区"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tick Sections"
+msgstr "勾选分区"
+
+# BFA - machine translated, please review
+msgid "One conflict: {:d} shortcuts share a key"
+msgstr "1 个冲突：{:d} 个快捷键使用同一个键"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "所有快捷键"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "\"{:s}\" 的快捷键"
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "无分区"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}:{:d}"

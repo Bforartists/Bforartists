@@ -168,6 +168,15 @@ def register():
         items.extend([(cat, cat, "") for cat in sorted(items_unique)])
         return items
 
+    import rna_keymap_ui  # BFA - the items of the section filter of the Keymap editor (#7243).
+
+    # BFA - the filters of the Keymap editor act while the switch is on, like the filter of the File Browser: they
+    # can be ticked while it is off and take effect when it is turned on (#7243).
+    WindowManager.keymap_use_filter = BoolProperty(
+        name="Use Filter",
+        description="Show only the shortcuts that pass the filters of the dropdown next to this button",
+    )
+
     # BFA - filter of the Keymap editor, kept here and not in the editor so nothing new is stored
     # in files that Blender reads (#7151).
     WindowManager.keymap_filter_addons = BoolProperty(
@@ -175,12 +184,24 @@ def register():
         description="Show only the shortcuts that add-ons have added",
     )
 
-    # BFA - lists the shortcuts that share a key with another one (#7152).
+    # BFA - lists the shortcuts that share a key with another one (#7152). On from the start, so the first click
+    # on the filter button lists them (#7243).
     WindowManager.keymap_filter_conflicts = BoolProperty(
         name="Conflicts",
         description="Show only the shortcuts that use the same key as another shortcut, "
         "so one of them may never run",
+        default=True,
     )
+
+    # BFA - one tick for each group of editors in the key map list, all ticked from the start: only the key maps of
+    # the ticked groups are listed (#7243).
+    for _group in rna_keymap_ui.SECTION_GROUPS:
+        setattr(WindowManager, "keymap_section_" + _group[0], BoolProperty(
+            name=_group[1],
+            description=_group[3],
+            default=True,
+        ))
+    del _group
 
     # BFA - the "Quick Shortcuts" section of the Keymap editor is open, only for this session (#7154).
     WindowManager.keymap_quick_shortcuts_open = BoolProperty(

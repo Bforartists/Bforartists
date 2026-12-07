@@ -103426,10 +103426,6 @@ msgid "Conflicts"
 msgstr "Конфлікти"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "Конфлікти: {:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "Та сама клавіша, що й у «{:s}», яке стоїть у списку раніше й спрацьовує замість цього"
 
@@ -103500,8 +103496,8 @@ msgid "Turn off the shortcuts that are listed before this one in its key map and
 msgstr "Вимкнути скорочення цієї розкладки, які стоять у списку перед цим і використовують ту саму клавішу, щоб це спрацювало"
 
 # BFA - machine translated, please review
-msgid "Identifier of the shortcut, -1 to show all conflicts"
-msgstr "Ідентифікатор скорочення, -1 показує всі конфлікти"
+msgid "Identifier of the shortcut, -1 to go back to the list you came from"
+msgstr "Ідентифікатор скорочення, -1 — повернутися до попереднього списку"
 
 # BFA - machine translated, please review
 msgid "Identifier of the shortcut to keep"
@@ -103520,8 +103516,8 @@ msgid "Show only the shortcuts that use the same key as another shortcut, so one
 msgstr "Показувати лише скорочення з тією самою клавішею, що й в іншого скорочення, тому одне з них може ніколи не спрацювати"
 
 # BFA - machine translated, please review
-msgid "Show all the shortcuts that share a key with another one"
-msgstr "Показати всі скорочення, які мають спільну клавішу з іншим скороченням"
+msgid "Go back to the list you came from"
+msgstr "Повернутися до списку, звідки ви прийшли"
 
 # BFA - machine translated, please review
 msgid "Quick Shortcuts"
@@ -103836,5 +103832,134 @@ msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 скорочення миші або вимкнене не позначене"
 
 # BFA - machine translated, please review
-msgid "Turn the filters of the list of shortcuts off or on again"
-msgstr "Вимкнути або знову ввімкнути фільтри списку сполучень клавіш"
+msgid "Show only the shortcuts that pass the filters of the dropdown next to this button"
+msgstr "Показувати лише ті скорочення, що проходять фільтри випадного списку поруч із цією кнопкою"
+
+# BFA - machine translated, please review
+msgid "Key maps that are in no other section"
+msgstr "Мапи клавіш, яких немає в жодному іншому розділі"
+
+# BFA - machine translated, please review
+msgid "Use Filter"
+msgstr "Використовувати фільтр"
+
+# BFA - machine translated, please review
+msgid "Spreadsheet"
+msgstr "Таблиця"
+
+# BFA - machine translated, please review
+msgid "Image & UV"
+msgstr "Зображення та UV"
+
+# BFA - machine translated, please review
+msgid "Window & Interface"
+msgstr "Вікно та інтерфейс"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "Текст і консоль"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "Модальні та інструменти"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "Жодне скорочення не відповідає фільтрам"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "Скорочення вікна, екрана, інтерфейсу, навігації видом і налаштувань"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "Скорочення 3D-виду, його режимів та інструментів"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "Скорочення редактора графіків, Dopesheet, редактора NLA, часової шкали, маркерів і каналів анімації"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "Скорочення редактора зображень, UV-редактора та малювання по зображеннях"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "Скорочення редактора вузлів та його інструментів"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "Скорочення відеосеквенсора"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "Скорочення редактора відеокліпів і редагування масок"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "Скорочення Grease Pencil"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "Скорочення Outliner"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "Скорочення редактора властивостей"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "Скорочення файлового браузера та браузерів ресурсів"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "Скорочення текстового редактора, консолі Python та редактора інформації"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "Скорочення таблиці даних"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "Скорочення, що діють під час виконання оператора чи жесту, гізмо та загальні інструменти"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "Розділів: {:d}"
+
+# BFA - machine translated, please review
+msgid "Sections"
+msgstr "Розділи"
+
+# BFA - machine translated, please review
+msgid "Tick all sections"
+msgstr "Позначити всі розділи"
+
+# BFA - machine translated, please review
+msgid "Untick all sections"
+msgstr "Зняти позначки з усіх розділів"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tick Sections"
+msgstr "Позначити розділи"
+
+# BFA - machine translated, please review
+msgid "One conflict: {:d} shortcuts share a key"
+msgstr "Один конфлікт: {:d} скорочень мають одну клавішу"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "Усі скорочення"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "Скорочення \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "Немає розділів"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"

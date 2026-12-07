@@ -183074,10 +183074,6 @@ msgid "Conflicts"
 msgstr "Konflikty"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "Konflikty: {:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "Ten sam klawisz co „{:s}”, który jest na liście wcześniej i wykonuje się zamiast tego"
 
@@ -183148,8 +183144,8 @@ msgid "Turn off the shortcuts that are listed before this one in its key map and
 msgstr "Wyłącz skróty tej mapy klawiszy, które są na liście przed tym i używają tego samego klawisza, aby ten się wykonywał"
 
 # BFA - machine translated, please review
-msgid "Identifier of the shortcut, -1 to show all conflicts"
-msgstr "Identyfikator skrótu, -1 pokazuje wszystkie konflikty"
+msgid "Identifier of the shortcut, -1 to go back to the list you came from"
+msgstr "Identyfikator skrótu, -1 wraca do poprzedniej listy"
 
 # BFA - machine translated, please review
 msgid "Identifier of the shortcut to keep"
@@ -183168,8 +183164,8 @@ msgid "Show only the shortcuts that use the same key as another shortcut, so one
 msgstr "Pokaż tylko skróty używające tego samego klawisza co inny skrót, więc jeden z nich może nigdy się nie wykonać"
 
 # BFA - machine translated, please review
-msgid "Show all the shortcuts that share a key with another one"
-msgstr "Pokaż wszystkie skróty, które współdzielą klawisz z innym skrótem"
+msgid "Go back to the list you came from"
+msgstr "Wróć do listy, z której przyszedłeś"
 
 # BFA - machine translated, please review
 msgid "Quick Shortcuts"
@@ -183476,5 +183472,126 @@ msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 skrót myszy lub wyłączony nie jest zaznaczony"
 
 # BFA - machine translated, please review
-msgid "Turn the filters of the list of shortcuts off or on again"
-msgstr "Wyłącz lub ponownie włącz filtry listy skrótów"
+msgid "Show only the shortcuts that pass the filters of the dropdown next to this button"
+msgstr "Pokaż tylko skróty spełniające filtry z menu rozwijanego obok tego przycisku"
+
+# BFA - machine translated, please review
+msgid "Key maps that are in no other section"
+msgstr "Mapy klawiszy, których nie ma w żadnej innej sekcji"
+
+# BFA - machine translated, please review
+msgid "Image & UV"
+msgstr "Obraz i UV"
+
+# BFA - machine translated, please review
+msgid "Window & Interface"
+msgstr "Okno i interfejs"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "Tekst i konsola"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "Modalne i narzędzia"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "Żaden skrót nie pasuje do filtrów"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "Skróty okna, ekranu, interfejsu, nawigacji widoku i preferencji"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "Skróty widoku 3D wraz z jego trybami i narzędziami"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "Skróty edytora wykresów, Dopesheet, edytora NLA, osi czasu, znaczników i kanałów animacji"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "Skróty edytora obrazów, edytora UV i malowania obrazów"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "Skróty edytora węzłów i jego narzędzi"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "Skróty sekwencera wideo"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "Skróty edytora klipów filmowych i edycji masek"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "Skróty Grease Pencil"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "Skróty Outlinera"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "Skróty edytora właściwości"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "Skróty przeglądarki plików i przeglądarek zasobów"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "Skróty edytora tekstu, konsoli Pythona i edytora informacji"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "Skróty arkusza kalkulacyjnego"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "Skróty działające podczas wykonywania operatora lub gestu, gizma i narzędzia ogólne"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "Sekcje: {:d}"
+
+# BFA - machine translated, please review
+msgid "Sections"
+msgstr "Sekcje"
+
+# BFA - machine translated, please review
+msgid "Tick all sections"
+msgstr "Zaznacz wszystkie sekcje"
+
+# BFA - machine translated, please review
+msgid "Untick all sections"
+msgstr "Odznacz wszystkie sekcje"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tick Sections"
+msgstr "Zaznacz sekcje"
+
+# BFA - machine translated, please review
+msgid "One conflict: {:d} shortcuts share a key"
+msgstr "Jeden konflikt: {:d} skrótów używa tego samego klawisza"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "Wszystkie skróty"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "Skróty \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "Brak sekcji"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"

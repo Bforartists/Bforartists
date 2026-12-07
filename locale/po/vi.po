@@ -180294,10 +180294,6 @@ msgid "Conflicts"
 msgstr "Xung đột"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "Xung đột: {:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "Cùng phím với \"{:s}\", phím tắt này nằm trước trong danh sách và chạy thay"
 
@@ -180368,8 +180364,8 @@ msgid "Turn off the shortcuts that are listed before this one in its key map and
 msgstr "Tắt các phím tắt của bản đồ phím này nằm trước phím tắt này và dùng cùng phím, để phím tắt này chạy được"
 
 # BFA - machine translated, please review
-msgid "Identifier of the shortcut, -1 to show all conflicts"
-msgstr "Mã định danh của phím tắt, -1 để hiện tất cả xung đột"
+msgid "Identifier of the shortcut, -1 to go back to the list you came from"
+msgstr "Mã định danh của phím tắt, -1 để quay lại danh sách trước"
 
 # BFA - machine translated, please review
 msgid "Identifier of the shortcut to keep"
@@ -180388,8 +180384,8 @@ msgid "Show only the shortcuts that use the same key as another shortcut, so one
 msgstr "Chỉ hiện các phím tắt dùng cùng phím với phím tắt khác, nên một trong số đó có thể không bao giờ chạy"
 
 # BFA - machine translated, please review
-msgid "Show all the shortcuts that share a key with another one"
-msgstr "Hiện tất cả phím tắt dùng chung phím với một phím tắt khác"
+msgid "Go back to the list you came from"
+msgstr "Quay lại danh sách bạn đã đến từ đó"
 
 # BFA - machine translated, please review
 msgid "Quick Shortcuts"
@@ -180700,5 +180696,126 @@ msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 phím tắt của chuột hoặc đã tắt không được đánh dấu"
 
 # BFA - machine translated, please review
-msgid "Turn the filters of the list of shortcuts off or on again"
-msgstr "Tắt hoặc bật lại các bộ lọc của danh sách phím tắt"
+msgid "Show only the shortcuts that pass the filters of the dropdown next to this button"
+msgstr "Chỉ hiển thị các phím tắt qua được bộ lọc của danh sách thả xuống cạnh nút này"
+
+# BFA - machine translated, please review
+msgid "Key maps that are in no other section"
+msgstr "Các bản đồ phím không nằm trong mục nào khác"
+
+# BFA - machine translated, please review
+msgid "Image & UV"
+msgstr "Hình ảnh & UV"
+
+# BFA - machine translated, please review
+msgid "Window & Interface"
+msgstr "Cửa sổ & giao diện"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "Văn bản & bảng điều khiển"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "Modal & công cụ"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "Không có phím tắt nào khớp với bộ lọc"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "Phím tắt của cửa sổ, màn hình, giao diện, điều hướng khung nhìn và tùy chọn"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "Phím tắt của Khung nhìn 3D cùng các chế độ và công cụ của nó"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "Phím tắt của Trình biên tập đồ thị, Dopesheet, Trình biên tập NLA, dòng thời gian, điểm đánh dấu và kênh hoạt hình"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "Phím tắt của Trình biên tập hình ảnh, Trình biên tập UV và vẽ lên hình ảnh"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "Phím tắt của Trình biên tập nút và các công cụ của nó"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "Phím tắt của Trình sắp xếp video"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "Phím tắt của Trình biên tập clip phim và chỉnh sửa mặt nạ"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "Phím tắt của Grease Pencil"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "Phím tắt của Outliner"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "Phím tắt của Trình biên tập thuộc tính"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "Phím tắt của Trình duyệt tệp và các trình duyệt tài sản"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "Phím tắt của Trình biên tập văn bản, Bảng điều khiển Python và Trình biên tập thông tin"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "Phím tắt của Bảng tính"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "Phím tắt hoạt động khi một toán tử hoặc cử chỉ đang chạy, gizmo và công cụ chung"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "{:d} mục"
+
+# BFA - machine translated, please review
+msgid "Sections"
+msgstr "Các mục"
+
+# BFA - machine translated, please review
+msgid "Tick all sections"
+msgstr "Chọn tất cả các mục"
+
+# BFA - machine translated, please review
+msgid "Untick all sections"
+msgstr "Bỏ chọn tất cả các mục"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tick Sections"
+msgstr "Chọn các mục"
+
+# BFA - machine translated, please review
+msgid "One conflict: {:d} shortcuts share a key"
+msgstr "Một xung đột: {:d} phím tắt dùng chung một phím"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "Tất cả phím tắt"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "Phím tắt của \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "Không có mục"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"

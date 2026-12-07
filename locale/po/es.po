@@ -183074,10 +183074,6 @@ msgid "Conflicts"
 msgstr "Conflictos"
 
 # BFA - machine translated, please review
-msgid "Conflicts: {:d}"
-msgstr "Conflictos: {:d}"
-
-# BFA - machine translated, please review
 msgid "Same key as \"{:s}\", which is listed first and runs instead"
 msgstr "Misma tecla que «{:s}», que aparece primero y se ejecuta en su lugar"
 
@@ -183148,8 +183144,8 @@ msgid "Turn off the shortcuts that are listed before this one in its key map and
 msgstr "Desactivar los atajos de este mapa de teclas que aparecen antes que este y usan la misma tecla, para que este se ejecute"
 
 # BFA - machine translated, please review
-msgid "Identifier of the shortcut, -1 to show all conflicts"
-msgstr "Identificador del atajo, -1 para mostrar todos los conflictos"
+msgid "Identifier of the shortcut, -1 to go back to the list you came from"
+msgstr "Identificador del atajo, -1 para volver a la lista anterior"
 
 # BFA - machine translated, please review
 msgid "Identifier of the shortcut to keep"
@@ -183168,8 +183164,8 @@ msgid "Show only the shortcuts that use the same key as another shortcut, so one
 msgstr "Mostrar solo los atajos que usan la misma tecla que otro atajo, de modo que uno de ellos podría no ejecutarse nunca"
 
 # BFA - machine translated, please review
-msgid "Show all the shortcuts that share a key with another one"
-msgstr "Mostrar todos los atajos que comparten tecla con otro"
+msgid "Go back to the list you came from"
+msgstr "Volver a la lista de la que vienes"
 
 # BFA - machine translated, please review
 msgid "Quick Shortcuts"
@@ -183476,5 +183472,126 @@ msgid "1 mouse or turned off shortcut is unticked"
 msgstr "1 atajo del ratón o desactivado no está marcado"
 
 # BFA - machine translated, please review
-msgid "Turn the filters of the list of shortcuts off or on again"
-msgstr "Desactivar o volver a activar los filtros de la lista de atajos"
+msgid "Show only the shortcuts that pass the filters of the dropdown next to this button"
+msgstr "Mostrar solo los atajos que cumplen los filtros del menú desplegable junto a este botón"
+
+# BFA - machine translated, please review
+msgid "Key maps that are in no other section"
+msgstr "Mapas de teclas que no están en ninguna otra sección"
+
+# BFA - machine translated, please review
+msgid "Image & UV"
+msgstr "Imagen y UV"
+
+# BFA - machine translated, please review
+msgid "Window & Interface"
+msgstr "Ventana e interfaz"
+
+# BFA - machine translated, please review
+msgid "Text & Console"
+msgstr "Texto y consola"
+
+# BFA - machine translated, please review
+msgid "Modal & Tools"
+msgstr "Modales y herramientas"
+
+# BFA - machine translated, please review
+msgid "No shortcut matches the filters"
+msgstr "Ningún atajo coincide con los filtros"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the window, the screen, the interface, view navigation and the preferences"
+msgstr "Atajos de la ventana, la pantalla, la interfaz, la navegación de la vista y las preferencias"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the 3D View and its modes and tools"
+msgstr "Atajos de la Vista 3D con sus modos y herramientas"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels"
+msgstr "Atajos del Editor de gráficos, la Hoja de dopaje, el Editor NLA, la línea de tiempo, los marcadores y los canales de animación"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Image Editor, UV Editor and image painting"
+msgstr "Atajos del Editor de imágenes, el Editor UV y la pintura de imágenes"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Node Editor and its tools"
+msgstr "Atajos del Editor de nodos y sus herramientas"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Video Sequencer"
+msgstr "Atajos del Editor de secuencias de vídeo"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Movie Clip Editor and of mask editing"
+msgstr "Atajos del Editor de clips de película y de la edición de máscaras"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of Grease Pencil"
+msgstr "Atajos de Grease Pencil"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Outliner"
+msgstr "Atajos del Esquema"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Properties Editor"
+msgstr "Atajos del Editor de propiedades"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the File Browser and the asset browsers"
+msgstr "Atajos del Explorador de archivos y de los exploradores de assets"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Text Editor, the Python Console and the Info Editor"
+msgstr "Atajos del Editor de texto, la consola de Python y el Editor de información"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of the Spreadsheet"
+msgstr "Atajos de la Hoja de cálculo"
+
+# BFA - machine translated, please review
+msgid "Shortcuts that work while an operator or a gesture runs, gizmos and generic tools"
+msgstr "Atajos que funcionan mientras se ejecuta un operador o un gesto, gizmos y herramientas genéricas"
+
+# BFA - machine translated, please review
+msgid "{:d} sections"
+msgstr "{:d} secciones"
+
+# BFA - machine translated, please review
+msgid "Sections"
+msgstr "Secciones"
+
+# BFA - machine translated, please review
+msgid "Tick all sections"
+msgstr "Marcar todas las secciones"
+
+# BFA - machine translated, please review
+msgid "Untick all sections"
+msgstr "Desmarcar todas las secciones"
+
+# BFA - machine translated, please review
+msgctxt "Operator"
+msgid "Tick Sections"
+msgstr "Marcar secciones"
+
+# BFA - machine translated, please review
+msgid "One conflict: {:d} shortcuts share a key"
+msgstr "Un conflicto: {:d} atajos comparten una tecla"
+
+# BFA - machine translated, please review
+msgid "All Shortcuts"
+msgstr "Todos los atajos"
+
+# BFA - machine translated, please review
+msgid "Shortcuts of \"{:s}\""
+msgstr "Atajos de \"{:s}\""
+
+# BFA - machine translated, please review
+msgid "No sections"
+msgstr "Ninguna sección"
+
+# BFA - machine translated, please review
+msgid "{:s}: {:d}"
+msgstr "{:s}: {:d}"
