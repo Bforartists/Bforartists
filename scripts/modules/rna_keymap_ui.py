@@ -154,6 +154,7 @@ _KEYMAP_ICONS = {
     "Markers": 'MARKER_HLT',
     "Animation": 'ANIM',
     "Animation Channels": 'ANIM_DATA',
+    "Asset Shelf": 'ASSET_MANAGER',  # BFA - it is in the tree now, see `keymap_hierarchy` (#7252).
 }
 # For groups that share the start of their name.
 _KEYMAP_ICONS_PREFIX = (
@@ -239,13 +240,15 @@ def _keymap_icon(km):
 # The top level entries of the key map tree (Window, Screen, 3D View, ...) are put into groups of editors, one tick
 # each in the Filters dropdown: `WindowManager.keymap_section_<id>`. A key map is in the groups of the top level
 # entries the tree lists it under, so one the tree lists twice ("Image Paint") is in two groups, and one that is
-# in no entry (such as "Asset Shelf") is in the group "other". It is shown when any of its groups is ticked.
+# in no entry (one added later by Blender or an add-on, the tree lists it under "Other") is in the group of its editor
+# or else in the group "other". It is shown when any of its groups is ticked.
 # (id, name, icon, description, the top level entries of the tree). A top level entry that is in no list goes to
 # "other", so an entry that a new Blender adds is not lost.
 SECTION_GROUPS = (
     ("window", "Window & Interface", 'WINDOW',
      "Shortcuts of the window, the screen, the interface, view navigation and the preferences",
-     ("Window", "Screen", "View2D", "View2D Buttons List", "User Interface", "Toolbar Popup", "Preferences")),
+     ("Window", "Screen", "View2D", "View2D Buttons List", "User Interface", "Toolbar Popup", "Preferences",
+      "Asset Shelf")),  # BFA - "Asset Shelf" is in the tree now (#7252).
     ("view3d", "3D View", 'VIEW3D', "Shortcuts of the 3D View and its modes and tools", ("3D View",)),
     ("animation", "Animation", 'ANIM',
      "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels",
@@ -3348,6 +3351,38 @@ def _draw_quick_shortcuts(context, layout):
 # BFA - end of Quick Shortcuts.
 
 
+# BFA - the entry "Other" at the end of the tree: the key maps of the shown key config that are in no other entry, such
+# as the ones that a new Blender or an add-on has added, so that no key map is hidden. It is a parent row like the
+# groups of the tree, with the key maps below it, and it is not drawn when there is none. With `sections` only the key
+# maps in a ticked group count. Returns whether it was drawn (#7252).
+def _draw_other(display_keymaps, layout, sections):
+    in_tree = _sections()[0]
+    others = [
+        (km, kc) for km, kc in display_keymaps
+        if _km_key(km) not in in_tree and (sections is None or keymap_in_sections(km, sections))
+    ]
+    if not others:
+        return False
+    wm = bpy.context.window_manager
+    is_open = wm.keymap_other_open
+    row = _indented_layout(layout, 0).row(align=True)
+    # Like the arrow of the Quick Shortcuts, since there is no key map to hold the state.
+    row.prop(
+        wm,
+        "keymap_other_open",
+        text="",
+        icon='DISCLOSURE_TRI_DOWN' if is_open else 'DISCLOSURE_TRI_RIGHT',
+        emboss=False,
+    )
+    row.label(text="Other", icon='THREE_DOTS')
+    if is_open:
+        col = layout.column()
+        for km, kc in others:
+            draw_km(display_keymaps, kc, km, [], col, 1)
+        col.separator()
+    return True
+
+
 # BFA - `sections`: the ids of the ticked groups, only the top level entries of the tree in them are drawn, with their
 # children (#7243).
 def draw_hierarchy(display_keymaps, layout, sections=None):
@@ -3355,6 +3390,7 @@ def draw_hierarchy(display_keymaps, layout, sections=None):
     if sections is None:
         for entry in keymap_hierarchy.generate():
             draw_entry(display_keymaps, entry, layout)
+        _draw_other(display_keymaps, layout, None)
         return
     # BFA - the way back, in a line of its own like the one of the filtered lists (#7243).
     _draw_breadcrumb(layout.row(), False, _filter_list_name(False, False, sections), 'FILTER')
@@ -3364,8 +3400,9 @@ def draw_hierarchy(display_keymaps, layout, sections=None):
         if group_of.get(entry[0]) in sections:
             draw_entry(display_keymaps, entry, layout)
             drawn = True
-    # The key maps that are in no entry are not in the tree, as in Blender, the lists show them. So the tree is
-    # also empty when only the group "Other" is ticked.
+    # The entry "Other" is drawn when one of its key maps is in a ticked group.
+    if _draw_other(display_keymaps, layout, sections):
+        drawn = True
     if not drawn:
         layout.label(text="No shortcut matches the filters", icon='INFO')
 

@@ -210,6 +210,12 @@ def register():
         "Change a key there to change it in every editor and mode that uses it",
     )
 
+    # BFA - the entry "Other" at the end of the key map tree is open, only for this session (#7252).
+    WindowManager.keymap_other_open = BoolProperty(
+        name="Other",
+        default=True,
+    )
+
     WindowManager.addon_search = StringProperty(
         name="Filter",
         description="Filter by add-on name, author & category",
