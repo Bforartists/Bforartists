@@ -1,0 +1,37 @@
+{
+ "v1 frozen (as scored in the first report)": {
+  "repro2": [
+   8,
+   23,
+   "x"
+  ]
+ },
+ "v2 as is": {
+  "repro2": [
+   8,
+   23,
+   "x"
+  ]
+ },
+ "plane=estimated, central by tol": {
+  "repro2": [
+   8,
+   23,
+   "x"
+  ]
+ },
+ "central=nearest, x plane": {
+  "repro2": [
+   8,
+   23,
+   "x"
+  ]
+ },
+ "plane=estimated + central=nearest": {
+  "repro2": [
+   8,
+   23,
+   "x"
+  ]
+ }
+}

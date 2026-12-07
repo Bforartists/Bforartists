@@ -1,0 +1,6 @@
+V1                     sky 21 rigify 18 mixamo 22 cartoon 21 bm_jack 20 bm_jill 18 mrb 18 doll 6 rain 14 | dev 61 held 97 all 158
+V1+par                 sky 21 rigify 18 mixamo 22 cartoon 21 bm_jack 20 bm_jill 19 mrb 19 doll 16 rain 14 | dev 61 held 109 all 170
+V1+par+X               sky 21 rigify 18 mixamo 22 cartoon 21 bm_jack 20 bm_jill 19 mrb 19 doll 16 rain 14 | dev 61 held 109 all 170
+V1+helper              sky 21 rigify 18 mixamo 22 cartoon 21 bm_jack 20 bm_jill 18 mrb 18 doll 6 rain 14 | dev 61 held 97 all 158
+V1+helper+par          sky 21 rigify 18 mixamo 22 cartoon 21 bm_jack 20 bm_jill 20 mrb 19 doll 16 rain 14 | dev 61 held 110 all 171
+V1+helper+par+X        sky 21 rigify 19 mixamo 22 cartoon 21 bm_jack 20 bm_jill 20 mrb 19 doll 16 rain 14 | dev 62 held 110 all 172

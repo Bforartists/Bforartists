@@ -1,0 +1,8 @@
+bm_jack even bend spine1-3 (x) relative residual 0.33 controls used: {'head:0': 1.33, 'chest:0': 1.33, 'hips:0': -1.33, 'torso:0': 1.33}
+bm_jack even bend spine1-3 + neck (x) relative residual 0.29 controls used: {'head:0': 2.33, 'neck:0': 1.67, 'chest:0': 1.33, 'hips:0': -1.33}
+bm_jack spine3 only (x) relative residual 0.58 controls used: {'head:0': 1.33, 'chest:0': 1.33, 'neck:0': 0.67, 'hips:0': 0.67}
+bm_jack spine1 only (x) relative residual 0.58 controls used: {'hips:0': -1.33, 'torso:0': 1.33, 'chest:0': -0.67, 'head:0': -0.67}
+bm_jill even bend spine1-3 (x) relative residual 0.33 controls used: {'head:0': 1.33, 'chest:0': 1.33, 'hips:0': -1.33, 'torso:0': 1.33}
+bm_jill even bend spine1-3 + neck (x) relative residual 0.29 controls used: {'head:0': 2.33, 'neck:0': 1.67, 'chest:0': 1.33, 'hips:0': -1.33}
+bm_jill spine3 only (x) relative residual 0.58 controls used: {'head:0': 1.33, 'chest:0': 1.33, 'hips:0': 0.67, 'torso:0': -0.67}
+bm_jill spine1 only (x) relative residual 0.58 controls used: {'hips:0': -1.33, 'torso:0': 1.33, 'chest:0': -0.67, 'head:0': -0.67}

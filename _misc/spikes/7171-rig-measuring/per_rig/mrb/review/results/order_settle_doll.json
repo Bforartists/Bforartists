@@ -1,0 +1,13 @@
+{
+ "rig": "doll",
+ "mode": "settle",
+ "n_new": 383,
+ "n_saved": 383,
+ "n_missing_in_new": 0,
+ "n_diff": 0,
+ "max_rot_diff": 0.0,
+ "evals": 1639,
+ "unchanged": true,
+ "diffs": [],
+ "missing": []
+}

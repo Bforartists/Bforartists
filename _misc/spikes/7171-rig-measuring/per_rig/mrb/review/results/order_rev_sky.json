@@ -1,0 +1,13 @@
+{
+ "rig": "sky",
+ "mode": "rev",
+ "n_new": 3074,
+ "n_saved": 3074,
+ "n_missing_in_new": 0,
+ "n_diff": 0,
+ "max_rot_diff": 0.0,
+ "evals": 4786,
+ "unchanged": true,
+ "diffs": [],
+ "missing": []
+}

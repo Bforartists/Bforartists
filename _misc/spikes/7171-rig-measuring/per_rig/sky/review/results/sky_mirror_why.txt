@@ -1,0 +1,21 @@
+axis_x 0.0 tol 0.023485684394836427
+deform bones whose mirror partner (head+tail) is not the same-named other side: [('fingers2.cup.L', 'fingers2.R'), ('fingers1.cup.L', 'fingers1.R'), ('hand_middle.cup.L', 'hand_middle.R'), ('fingers2.cup.R', 'fingers2.L'), ('fingers1.cup.R', 'fingers1.L'), ('hand_middle.cup.R', 'hand_middle.L')]
+L/R deform rest asymmetry (head, tail distance after mirroring), largest: [('DEF_thigh.L', 0.0, 0.0), ('DEF_shin.L', 0.0, 0.0), ('DEF_shin_cap.L', 0.0, 0.0), ('eye.L', 0.0, 0.0), ('shoulder.L', 0.0, 0.0), ('DEF_upperarm.L', 0.0, 0.0), ('DEF_forearm.L', 0.0, 0.0), ('DEF_hand.L', 0.0, 0.0)]
+clav  shoulder.L     shoulder.R     paired False jaccard 0.77 head-dist 0.0000 (limit 0.0470) | L-set mirrored but not in R-set [] | in R-set only ['fingers2.cup.R', 'fingers1.cup.R', 'hand_middle.cup.R'] | pairs holding them []
+uarm  FK_upperarm.L  FK_upperarm.R  paired False jaccard 0.75 head-dist 0.0000 (limit 0.0470) | L-set mirrored but not in R-set [] | in R-set only ['fingers2.cup.R', 'fingers1.cup.R', 'hand_middle.cup.R'] | pairs holding them []
+farm  FK_forearm.L   FK_forearm.R   paired False jaccard 0.73 head-dist 0.0000 (limit 0.0470) | L-set mirrored but not in R-set [] | in R-set only ['fingers2.cup.R', 'fingers1.cup.R', 'hand_middle.cup.R'] | pairs holding them []
+hand  FK_hand.L      FK_hand.R      paired False jaccard 0.67 head-dist 0.0000 (limit 0.0470) | L-set mirrored but not in R-set [] | in R-set only ['fingers2.cup.R', 'fingers1.cup.R', 'hand_middle.cup.R'] | pairs holding them []
+thigh FK_thigh.L     FK_thigh.R     paired True  jaccard 1.00 head-dist 0.0000 (limit 0.0470) | L-set mirrored but not in R-set [] | in R-set only [] | pairs holding them [['FK_thigh.L', 'FK_thigh.R']]
+shin  FK_shin.L      FK_shin.R      paired True  jaccard 1.00 head-dist 0.0000 (limit 0.0470) | L-set mirrored but not in R-set [] | in R-set only [] | pairs holding them [['FK_shin.L', 'FK_shin.R']]
+foot  FK_foot.L      FK_foot.R      paired True  jaccard 1.00 head-dist 0.0000 (limit 0.0470) | L-set mirrored but not in R-set [] | in R-set only [] | pairs holding them [['FK_foot.L', 'FK_foot.R']]
+toe   toes.L         toes.R         paired True  jaccard 1.00 head-dist 0.0000 (limit 0.0470) | L-set mirrored but not in R-set [] | in R-set only [] | pairs holding them [['toes.L', 'toes.R']]
+
+--- twin-aware mapping: map a deform bone to EVERY bone at the minimal mirrored head+tail distance (+1e-4 m)
+clav  jaccard 1.00
+uarm  jaccard 1.00
+farm  jaccard 1.00
+hand  jaccard 1.00
+thigh jaccard 1.00
+shin  jaccard 1.00
+foot  jaccard 1.00
+toe   jaccard 1.00

@@ -1,0 +1,47 @@
+== mixamo 22
+== rigify 18
+    ('hips', 'DEF-spine', 'hips', 'torso', False)
+    ('spine1', 'DEF-spine.001', None, 'root', False)
+    ('spine2', 'DEF-spine.002', None, 'spine_fk.002', False)
+    ('spine3', 'DEF-spine.003', 'chest', 'spine_fk.003', False)
+== sky 21
+    ('hips', 'hips', 'torso', 'hips', False)
+== bm_jack 20
+    ('spine1', 'DEF-spine.001', 'hips', 'torso', False)
+    ('spine2', 'DEF-spine.002', 'chest', 'torso', False)
+== bm_jill 18
+    ('spine1', 'DEF-spine.001', 'hips', 'torso', False)
+    ('spine2', 'DEF-spine.002', 'chest', 'torso', False)
+    ('spine3', 'DEF-spine.003', 'chest', 'torso', False)
+    ('head', 'DEF-spine.006', 'head', 'torso', False)
+== cartoon 21
+    ('head', 'DEF-head', 'head', 'torso', False)
+== doll 6
+    ('spine1', 'body', 'body', 'waist.001', False)
+    ('neck', 'neck', 'neck', 'chest', False)
+    ('uarm_L', 'arm.L', 'arm.L', 'shoulder.L', False)
+    ('farm_L', 'forearm.L', 'forearm.L', 'shoulder.L', False)
+    ('hand_L', 'palm.L', 'palm.L', 'shoulder.L', False)
+    ('thigh_L', 'lap.L', 'lap.L', 'waist.001', False)
+    ('shin_L', 'leg.L', 'leg.L', 'waist.001', False)
+    ('foot_L', 'foot.L', 'foot.L', 'heelroll.L', False)
+    ('toe_L', 'Toe.L', 'Toe.L', 'Bone.013', False)
+    ('uarm_R', 'arm.R.001', 'arm.R.001', 'shoulder.R.001', False)
+    ('farm_R', 'forearm.R.001', 'forearm.R.001', 'shoulder.R.001', False)
+    ('hand_R', 'palm.R.001', 'palm.R.001', 'shoulder.R.001', False)
+    ('thigh_R', 'lap.R.001', 'lap.R.001', 'waist.001', False)
+    ('shin_R', 'leg.R.001', 'leg.R.001', 'waist.001', False)
+    ('foot_R', 'foot.R', 'foot.R', 'heelroll.R.001', False)
+    ('toe_R', 'toe.R', 'toe.R', 'Bone.014', False)
+== mrb 18
+    ('spine1', 'lowerSpine', 'lowerSpine', 'bodyRoot', False)
+    ('spine2', 'upperSpine', 'lowerSpine', 'root', False)
+    ('neck', 'lowerNeck', 'lowerNeck', 'root', False)
+    ('head', 'head', 'head', 'root', False)
+== rain 16
+    ('hips', 'DEF-Pelvis', 'MSTR-Pelvis', 'STR-Spine1', False)
+    ('spine1', 'DEF-Spine1', 'FK-Spine', 'STR-Spine1', False)
+    ('spine2', 'DEF-Spine2', 'FK-RibCage', 'STR-Spine1', False)
+    ('spine3', 'DEF-Spine3', 'FK-Chest', 'STR-Spine1', False)
+    ('thigh_L', 'DEF-Thigh1.L', 'FK-Thigh.L', 'Root_Leg.L', False)
+    ('thigh_R', 'DEF-Thigh1.R', 'FK-Thigh.R', 'Root_Leg.R', False)

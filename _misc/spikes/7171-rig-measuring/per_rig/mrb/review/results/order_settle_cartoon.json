@@ -1,0 +1,13 @@
+{
+ "rig": "cartoon",
+ "mode": "settle",
+ "n_new": 4584,
+ "n_saved": 4584,
+ "n_missing_in_new": 0,
+ "n_diff": 0,
+ "max_rot_diff": 0.0,
+ "evals": 20611,
+ "unchanged": true,
+ "diffs": [],
+ "missing": []
+}

@@ -1,0 +1,4 @@
+V0 anc_tie(shape)+body_anc         sky 21 rigify 18 mixamo 22 cartoon 5 bm_jack 20 bm_jill 18 mrb 18 doll 17! rain 13!  | dev 61 held 91 all 152  inQ 189  body 7/9
+V0 geo+anc_tie(shape)+body_anc     sky 22 rigify 16 mixamo 22 cartoon 11 bm_jack 20 bm_jill 18 mrb 18 doll 17! rain 10!  | dev 60 held 94 all 154  inQ 189  body 7/9
+V1 anc_tie(shape)+body_anc         sky 21 rigify 18 mixamo 22 cartoon 21 bm_jack 20 bm_jill 18 mrb 18 doll 6! rain 13!  | dev 61 held 96 all 157  inQ 189  body 7/9
+V1 geo+anc_tie(shape)+body_anc     sky 22 rigify 16 mixamo 22 cartoon 17 bm_jack 20 bm_jill 18 mrb 18 doll 6! rain 10!  | dev 60 held 89 all 149  inQ 189  body 7/9

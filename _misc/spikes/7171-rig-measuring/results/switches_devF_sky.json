@@ -1,0 +1,276 @@
+[
+ {
+  "owner": "IK_hand.L",
+  "prop": "IK",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 3,
+  "newly_live": [
+   "IK_hand.L",
+   "IK_hand_assistant.L"
+  ],
+  "n_newly_live": 2,
+  "newly_dead": [
+   "FK_forearm.L",
+   "FK_hand.L",
+   "FK_upperarm.L",
+   "FK_upperarm_point.L"
+  ],
+  "n_newly_dead": 4,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [
+   "IK_hand.L",
+   "IK_hand_assistant.L"
+  ],
+  "classification": "IK/FK-like (IK controls swap with other controls)",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "IK_hand.R",
+  "prop": "IK",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 3,
+  "newly_live": [
+   "IK_hand.R",
+   "IK_hand_assistant.R"
+  ],
+  "n_newly_live": 2,
+  "newly_dead": [
+   "FK_forearm.R",
+   "FK_hand.R",
+   "FK_upperarm.R",
+   "FK_upperarm_point.R"
+  ],
+  "n_newly_dead": 4,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [
+   "IK_hand.R",
+   "IK_hand_assistant.R"
+  ],
+  "classification": "IK/FK-like (IK controls swap with other controls)",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "IK_foot.L",
+  "prop": "IK",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 4,
+  "newly_live": [
+   "FK_foot.L",
+   "FK_instep.L",
+   "FK_shin.L",
+   "FK_thigh.L"
+  ],
+  "n_newly_live": 4,
+  "newly_dead": [
+   "IK_foot.L",
+   "IK_foot_assistant.L",
+   "IK_instep.L",
+   "IK_shin.L",
+   "IK_shin.stretch.L",
+   "IK_thigh.L"
+  ],
+  "n_newly_dead": 6,
+  "ik_controls_dead_when_flipped": [
+   "IK_foot.L",
+   "IK_foot_assistant.L"
+  ],
+  "ik_controls_live_when_flipped": [],
+  "classification": "IK/FK-like (IK controls swap with other controls)",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "IK_foot.R",
+  "prop": "IK",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 4,
+  "newly_live": [
+   "FK_foot.R",
+   "FK_instep.R",
+   "FK_shin.R",
+   "FK_thigh.R"
+  ],
+  "n_newly_live": 4,
+  "newly_dead": [
+   "IK_foot.R",
+   "IK_foot_assistant.R",
+   "IK_instep.R",
+   "IK_shin.R",
+   "IK_shin.stretch.R",
+   "IK_thigh.R"
+  ],
+  "n_newly_dead": 6,
+  "ik_controls_dead_when_flipped": [
+   "IK_foot.R",
+   "IK_foot_assistant.R"
+  ],
+  "ik_controls_live_when_flipped": [],
+  "classification": "IK/FK-like (IK controls swap with other controls)",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "shoulder.L",
+  "prop": "hinge",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 1,
+  "newly_live": [
+   "shoulder_master.L"
+  ],
+  "n_newly_live": 1,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "changes which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "shoulder.R",
+  "prop": "hinge",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 1,
+  "newly_live": [
+   "shoulder_master.R"
+  ],
+  "n_newly_live": 1,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "changes which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "head",
+  "prop": "hinge",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [
+   "head_master"
+  ],
+  "n_newly_dead": 1,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "changes which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "hips",
+  "prop": "hinge",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 1,
+  "newly_live": [
+   "hips_master"
+  ],
+  "n_newly_live": 1,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "changes which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "FK_upperarm.L",
+  "prop": "hinge",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [
+   "FK_upperarm_point.L"
+  ],
+  "n_newly_dead": 1,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "changes which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "FK_upperarm.R",
+  "prop": "hinge",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [
+   "FK_upperarm_point.R"
+  ],
+  "n_newly_dead": 1,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "changes which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "elbow_pole.L",
+  "prop": "Master / Torso / Chest",
+  "default": 3,
+  "alt": 1,
+  "n_driven_constraints": 2,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "elbow_pole.R",
+  "prop": "Master / Torso / Chest",
+  "default": 3,
+  "alt": 1,
+  "n_driven_constraints": 2,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "knee_pole.L",
+  "prop": "Master / Torso / Foot",
+  "default": 3,
+  "alt": 1,
+  "n_driven_constraints": 2,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "knee_pole.R",
+  "prop": "Master / Torso / Foot",
+  "default": 3,
+  "alt": 1,
+  "n_driven_constraints": 2,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": true
+ }
+]

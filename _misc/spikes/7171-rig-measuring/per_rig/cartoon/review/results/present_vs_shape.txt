@@ -1,0 +1,9 @@
+sky      all candidates  129 presented   86 shaped   86 | scored-list candidates  52 presented  34 shaped  34 differ   0
+rigify   all candidates  216 presented  216 shaped  216 | scored-list candidates  57 presented  57 shaped  57 differ   0
+mixamo   all candidates   67 presented   67 shaped    0 | scored-list candidates  22 presented  22 shaped   0 differ  22
+cartoon  all candidates  380 presented  130 shaped   95 | scored-list candidates  81 presented  29 shaped  29 differ   0
+bm_jack  all candidates  132 presented  132 shaped  132 | scored-list candidates  45 presented  45 shaped  45 differ   0
+bm_jill  all candidates  132 presented  132 shaped  132 | scored-list candidates  45 presented  45 shaped  45 differ   0
+mrb      all candidates  121 presented   76 shaped   72 | scored-list candidates  22 presented  22 shaped  22 differ   0
+doll     all candidates   92 presented   92 shaped   57 | scored-list candidates  36 presented  36 shaped  17 differ  19
+rain     all candidates 2204 presented 1494 shaped 1494 | scored-list candidates 115 presented  64 shaped  64 differ   0

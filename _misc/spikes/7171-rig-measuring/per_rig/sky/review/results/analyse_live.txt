@@ -1,0 +1,59 @@
+state 0: responses here 669 frozen 669 common 669, max |rot diff| 0, moved flags equal True
+state 1: responses here 669 frozen 669 common 669, max |rot diff| 0, moved flags equal True
+
+(c) live controls per state vs state 0 (a control is live if any nudged channel moves a deform bone)
+  state  0 []                                                           live 74  newly live []  newly dead []
+  state  1 all flips                                                    live 68  newly live ['FK_foot.L', 'FK_foot.R', 'FK_instep.L', 'FK_instep.R', 'FK_shin.L', 'FK_shin.R', 'FK_thigh.L', 'FK_thigh.R', 'IK_hand.L', 'IK_hand.R', 'IK_hand_assistant.L', 'IK_hand_assistant.R', 'elbow_pole.L', 'elbow_pole.R', 'elbow_pole.parent.L', 'elbow_pole.parent.R', 'hips_master', 'shoulder_master.L', 'shoulder_master.R']  newly dead ['FK_forearm.L', 'FK_forearm.R', 'FK_hand.L', 'FK_hand.R', 'FK_upperarm.L', 'FK_upperarm.R', 'FK_upperarm_point.L', 'FK_upperarm_point.R', 'IK_foot.L', 'IK_foot.R', 'IK_foot_assistant.L', 'IK_foot_assistant.R', 'IK_instep.L', 'IK_instep.R', 'IK_shin.L', 'IK_shin.R', 'IK_shin.stretch.L', 'IK_shin.stretch.R', 'IK_thigh.L', 'IK_thigh.R', 'head_master', 'knee_pole.L', 'knee_pole.R', 'knee_pole.foot.L', 'knee_pole.foot.R']
+  state  2 [['IK_hand.L', 'IK', 1.0]]                                   live 74  newly live ['IK_hand.L', 'IK_hand_assistant.L', 'elbow_pole.L', 'elbow_pole.chest.L']  newly dead ['FK_forearm.L', 'FK_hand.L', 'FK_upperarm.L', 'FK_upperarm_point.L']
+  state  3 [['IK_hand.R', 'IK', 1.0]]                                   live 74  newly live ['IK_hand.R', 'IK_hand_assistant.R', 'elbow_pole.R', 'elbow_pole.chest.R']  newly dead ['FK_forearm.R', 'FK_hand.R', 'FK_upperarm.R', 'FK_upperarm_point.R']
+  state  4 [['IK_foot.L', 'IK', 0.0]]                                   live 70  newly live ['FK_foot.L', 'FK_instep.L', 'FK_shin.L', 'FK_thigh.L']  newly dead ['IK_foot.L', 'IK_foot_assistant.L', 'IK_instep.L', 'IK_shin.L', 'IK_shin.stretch.L', 'IK_thigh.L', 'knee_pole.L', 'knee_pole.foot.L']
+  state  5 [['IK_foot.R', 'IK', 0.0]]                                   live 70  newly live ['FK_foot.R', 'FK_instep.R', 'FK_shin.R', 'FK_thigh.R']  newly dead ['IK_foot.R', 'IK_foot_assistant.R', 'IK_instep.R', 'IK_shin.R', 'IK_shin.stretch.R', 'IK_thigh.R', 'knee_pole.R', 'knee_pole.foot.R']
+  state 20 [['IK_foot.L', 'IK', 0.0], ['IK_foot.R', 'IK', 0.0]]         live 66  newly live ['FK_foot.L', 'FK_foot.R', 'FK_instep.L', 'FK_instep.R', 'FK_shin.L', 'FK_shin.R', 'FK_thigh.L', 'FK_thigh.R']  newly dead ['IK_foot.L', 'IK_foot.R', 'IK_foot_assistant.L', 'IK_foot_assistant.R', 'IK_instep.L', 'IK_instep.R', 'IK_shin.L', 'IK_shin.R', 'IK_shin.stretch.L', 'IK_shin.stretch.R', 'IK_thigh.L', 'IK_thigh.R', 'knee_pole.L', 'knee_pole.R', 'knee_pole.foot.L', 'knee_pole.foot.R']
+  state 21 [['IK_foot.L', 'IK', 0.0], ['IK_foot.R', 'IK', 0.0], ['hips', 'hinge', 0.0]] live 67  newly live ['FK_foot.L', 'FK_foot.R', 'FK_instep.L', 'FK_instep.R', 'FK_shin.L', 'FK_shin.R', 'FK_thigh.L', 'FK_thigh.R', 'hips_master']  newly dead ['IK_foot.L', 'IK_foot.R', 'IK_foot_assistant.L', 'IK_foot_assistant.R', 'IK_instep.L', 'IK_instep.R', 'IK_shin.L', 'IK_shin.R', 'IK_shin.stretch.L', 'IK_shin.stretch.R', 'IK_thigh.L', 'IK_thigh.R', 'knee_pole.L', 'knee_pole.R', 'knee_pole.foot.L', 'knee_pole.foot.R']
+
+(b) per joint, truth control in state 20 (IK_foot.L=0, IK_foot.R=0, everything else default) and in state 1 (all 14 flips)
+  only state 20      A(best==truth) 21/22, truth control qualifies AND carries 22/22, body torso_assistant
+      hips     truth torso           best ('hips', 20, True) truth entries [(20, True, 54)]
+      [twin] hips best ('torso_assistant', 20) | first 5: [('torso_assistant', 20, 54, True), ('torso', 20, 54, True), ('master', 20, 54, True), ('hips', 20, 13, False), ('hips_point', 20, 13, False)] | body torso_assistant
+      [twin+anc_tie+body_anc] hips best ('torso', 20) | first 5: [('torso', 20, 54, True), ('torso_assistant', 20, 54, True), ('master', 20, 54, True), ('hips', 20, 13, False), ('hips_point', 20, 13, False)] | body torso
+      [anc_tie+body_anc] hips best ('hips', 20) | first 5: [('hips', 20, 13, True), ('hips_point', 20, 13, True), ('torso_assistant', 20, 54, True), ('torso', 20, 54, True), ('master', 20, 54, True)] | body torso
+  only state 1       A(best==truth) 13/22, truth control qualifies AND carries 13/22, body master
+      hips     truth torso           best ('hips', 1, True) truth entries []
+      clav_L   truth shoulder.L      best ('master', 1, True) truth entries [(1, False, 4)]
+      uarm_L   truth FK_upperarm.L   best None truth entries []
+      farm_L   truth FK_forearm.L    best None truth entries []
+      hand_L   truth FK_hand.L       best ('IK_hand_assistant.L', 1, True) truth entries []
+      clav_R   truth shoulder.R      best ('master', 1, True) truth entries [(1, False, 4)]
+      uarm_R   truth FK_upperarm.R   best None truth entries []
+      farm_R   truth FK_forearm.R    best None truth entries []
+      hand_R   truth FK_hand.R       best ('IK_hand_assistant.R', 1, True) truth entries []
+      [twin] hips best ('master', 1) | first 5: [('master', 1, 54, True), ('hips', 1, 13, False), ('hips_master', 1, 13, False)] | body master
+      [twin+anc_tie+body_anc] hips best ('master', 1) | first 5: [('master', 1, 54, True), ('hips', 1, 13, False), ('hips_master', 1, 13, False)] | body master
+      [anc_tie+body_anc] hips best ('hips', 1) | first 5: [('hips', 1, 13, True), ('hips_master', 1, 13, True), ('master', 1, 54, True)] | body master
+  only state 0       A(best==truth) 15/22, truth control qualifies AND carries 15/22, body master
+      hips     truth torso           best ('master', 0, True) truth entries [(0, False, 48)]
+      thigh_L  truth FK_thigh.L      best ('master', 0, True) truth entries []
+      shin_L   truth FK_shin.L       best ('IK_shin.stretch.L', 0, True) truth entries []
+      foot_L   truth FK_foot.L       best ('master', 0, True) truth entries []
+      thigh_R  truth FK_thigh.R      best ('master', 0, True) truth entries []
+      shin_R   truth FK_shin.R       best ('IK_shin.stretch.R', 0, True) truth entries []
+      foot_R   truth FK_foot.R       best ('master', 0, True) truth entries []
+      [twin] hips best ('torso_assistant', 0) | first 5: [('torso_assistant', 0, 48, True), ('torso', 0, 48, True), ('master', 0, 54, True), ('hips', 0, 7, False), ('hips_point', 0, 7, False)] | body master
+      [twin+anc_tie+body_anc] hips best ('torso', 0) | first 5: [('torso', 0, 48, True), ('torso_assistant', 0, 48, True), ('master', 0, 54, True), ('hips', 0, 7, False), ('hips_point', 0, 7, False)] | body master
+      [anc_tie+body_anc] hips best ('master', 0) | first 5: [('master', 0, 54, True), ('hips', 0, 7, False), ('hips_point', 0, 7, False), ('torso_assistant', 0, 48, False), ('torso', 0, 48, False)] | body master
+  states 0+20        A(best==truth) 21/22, truth control qualifies AND carries 22/22, body torso_assistant
+      hips     truth torso           best ('hips', 20, True) truth entries [(20, True, 54), (0, False, 48)]
+      [twin] hips best ('torso_assistant', 0) | first 5: [('torso_assistant', 0, 48, True), ('torso', 0, 48, True), ('torso_assistant', 20, 54, True), ('torso', 20, 54, True), ('master', 0, 54, True)] | body torso_assistant
+      [twin+anc_tie+body_anc] hips best ('torso', 0) | first 5: [('torso', 0, 48, True), ('torso_assistant', 0, 48, True), ('torso_assistant', 20, 54, True), ('torso', 20, 54, True), ('master', 0, 54, True)] | body torso
+      [anc_tie+body_anc] hips best ('hips', 20) | first 5: [('hips', 20, 13, True), ('hips_point', 20, 13, True), ('torso_assistant', 20, 54, True), ('torso', 20, 54, True), ('master', 0, 54, True)] | body torso
+  all live states    A(best==truth) 21/22, truth control qualifies AND carries 22/22, body torso_assistant
+      hips     truth torso           best ('hips', 4, True) truth entries [(4, True, 51), (5, True, 51), (20, True, 54), (2, False, 39), (3, False, 39), (0, False, 48)]
+      [twin] hips best ('torso_assistant', 2) | first 5: [('torso_assistant', 2, 39, True), ('torso_assistant', 3, 39, True), ('torso', 2, 39, True), ('torso', 3, 39, True), ('torso_assistant', 0, 48, True)] | body torso_assistant
+      [twin+anc_tie+body_anc] hips best ('torso', 2) | first 5: [('torso', 2, 39, True), ('torso_assistant', 2, 39, True), ('torso_assistant', 3, 39, True), ('torso', 3, 39, True), ('torso_assistant', 0, 48, True)] | body torso
+      [anc_tie+body_anc] hips best ('hips', 4) | first 5: [('hips', 4, 10, True), ('hips', 5, 10, True), ('hips_point', 4, 10, True), ('hips_point', 5, 10, True), ('hips', 1, 13, True)] | body torso
+
+hips bone, state 20, all qualifying: [('hips', 13, True), ('hips_point', 13, True), ('torso_assistant', 54, True), ('torso', 54, True), ('master', 54, True)]
+  state 20 rotX torso            turns with hips: 51 bones, incl. thighs True, spine1 True
+  state 20 rotX torso_assistant  turns with hips: 51 bones, incl. thighs True, spine1 True
+  state 20 rotX hips             turns with hips: 13 bones, incl. thighs True, spine1 False
+  state 20 rotX master           turns with hips: 54 bones, incl. thighs True, spine1 True

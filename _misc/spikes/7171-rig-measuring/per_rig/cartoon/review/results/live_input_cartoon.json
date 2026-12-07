@@ -1,0 +1,279 @@
+{
+ "rows": [
+  {
+   "joint": "hips",
+   "bone": "DEF-hips",
+   "truth": "hips",
+   "V0": "MCH-hips.flex",
+   "V2": "hips",
+   "RC": "hips",
+   "RD": "hips"
+  },
+  {
+   "joint": "spine1",
+   "bone": "DEF-spine",
+   "truth": "spine",
+   "V0": "MCH-spine.flex",
+   "V2": "spine",
+   "RC": "spine",
+   "RD": "spine"
+  },
+  {
+   "joint": "spine2",
+   "bone": "DEF-ribs",
+   "truth": "ribs",
+   "V0": "MCH-ribs.flex",
+   "V2": "ribs",
+   "RC": "ribs",
+   "RD": "MCH-ribs.flex"
+  },
+  {
+   "joint": "neck",
+   "bone": "DEF-neck",
+   "truth": "neck",
+   "V0": "MCH-neck",
+   "V2": "neck",
+   "RC": "neck",
+   "RD": "neck"
+  },
+  {
+   "joint": "head",
+   "bone": "DEF-head",
+   "truth": "head",
+   "V0": "MCH-head.001",
+   "V2": "torso",
+   "RC": "torso",
+   "RD": "MCH-head.001"
+  },
+  {
+   "joint": "clav_L",
+   "bone": "DEF-shoulder.L",
+   "truth": "shoulder.L",
+   "V0": "DEF-shoulder.L",
+   "V2": "shoulder.L",
+   "RC": "shoulder.L",
+   "RD": "shoulder.L"
+  },
+  {
+   "joint": "uarm_L",
+   "bone": "DEF-upper_arm.L.01",
+   "truth": "upper_arm.L",
+   "V0": "upper_arm.L",
+   "V2": "upper_arm.L",
+   "RC": "upper_arm.L",
+   "RD": "upper_arm.L"
+  },
+  {
+   "joint": "farm_L",
+   "bone": "DEF-forearm.L.01",
+   "truth": "forearm.L",
+   "V0": "DEF-forearm.L.01",
+   "V2": "forearm.L",
+   "RC": "forearm.L",
+   "RD": "forearm.L"
+  },
+  {
+   "joint": "hand_L",
+   "bone": "DEF-hand.L",
+   "truth": "hand.L",
+   "V0": "DEF-hand.L",
+   "V2": "hand.L",
+   "RC": "hand.L",
+   "RD": "hand.L"
+  },
+  {
+   "joint": "thigh_L",
+   "bone": "DEF-thigh.L.01",
+   "truth": "thigh.L",
+   "V0": "thigh.L",
+   "V2": "thigh.L",
+   "RC": "thigh.L",
+   "RD": "thigh.L"
+  },
+  {
+   "joint": "shin_L",
+   "bone": "DEF-shin.L.01",
+   "truth": "shin.L",
+   "V0": "DEF-shin.L.01",
+   "V2": "shin.L",
+   "RC": "shin.L",
+   "RD": "shin.L"
+  },
+  {
+   "joint": "foot_L",
+   "bone": "DEF-foot.L",
+   "truth": "foot.L",
+   "V0": "DEF-foot.L",
+   "V2": "foot.L",
+   "RC": "foot.L",
+   "RD": "foot.L"
+  },
+  {
+   "joint": "toe_L",
+   "bone": "DEF-toe.L",
+   "truth": "toe.L",
+   "V0": "DEF-toe.L",
+   "V2": "toe.L",
+   "RC": "toe.L",
+   "RD": "toe.L"
+  },
+  {
+   "joint": "clav_R",
+   "bone": "DEF-shoulder.R",
+   "truth": "shoulder.R",
+   "V0": "DEF-shoulder.R",
+   "V2": "shoulder.R",
+   "RC": "shoulder.R",
+   "RD": "shoulder.R"
+  },
+  {
+   "joint": "uarm_R",
+   "bone": "DEF-upper_arm.R.01",
+   "truth": "upper_arm.R",
+   "V0": "upper_arm.R",
+   "V2": "upper_arm.R",
+   "RC": "upper_arm.R",
+   "RD": "upper_arm.R"
+  },
+  {
+   "joint": "farm_R",
+   "bone": "DEF-forearm.R.01",
+   "truth": "forearm.R",
+   "V0": "DEF-forearm.R.01",
+   "V2": "forearm.R",
+   "RC": "forearm.R",
+   "RD": "forearm.R"
+  },
+  {
+   "joint": "hand_R",
+   "bone": "DEF-hand.R",
+   "truth": "hand.R",
+   "V0": "DEF-hand.R",
+   "V2": "hand.R",
+   "RC": "hand.R",
+   "RD": "hand.R"
+  },
+  {
+   "joint": "thigh_R",
+   "bone": "DEF-thigh.R.01",
+   "truth": "thigh.R",
+   "V0": "thigh.R",
+   "V2": "thigh.R",
+   "RC": "thigh.R",
+   "RD": "thigh.R"
+  },
+  {
+   "joint": "shin_R",
+   "bone": "DEF-shin.R.01",
+   "truth": "shin.R",
+   "V0": "DEF-shin.R.01",
+   "V2": "shin.R",
+   "RC": "shin.R",
+   "RD": "shin.R"
+  },
+  {
+   "joint": "foot_R",
+   "bone": "DEF-foot.R",
+   "truth": "foot.R",
+   "V0": "DEF-foot.R",
+   "V2": "foot.R",
+   "RC": "foot.R",
+   "RD": "foot.R"
+  },
+  {
+   "joint": "toe_R",
+   "bone": "DEF-toe.R",
+   "truth": "toe.R",
+   "V0": "DEF-toe.R",
+   "V2": "toe.R",
+   "RC": "toe.R",
+   "RD": "toe.R"
+  }
+ ],
+ "switches": [
+  {
+   "owner": "spine",
+   "name": "auto_rotate",
+   "value": 1.0,
+   "alt": 0.0
+  },
+  {
+   "owner": "spine",
+   "name": "bend_alpha",
+   "value": 0.5,
+   "alt": 1.0
+  },
+  {
+   "owner": "torso",
+   "name": "pivot_slide",
+   "value": 0.3333333333333333,
+   "alt": 1.0
+  },
+  {
+   "owner": "thigh.L",
+   "name": "isolate",
+   "value": 0.0,
+   "alt": 1.0
+  },
+  {
+   "owner": "foot_ik.L",
+   "name": "ikfk_switch",
+   "value": 1.0,
+   "alt": 0.0
+  },
+  {
+   "owner": "thigh.R",
+   "name": "isolate",
+   "value": 0.0,
+   "alt": 1.0
+  },
+  {
+   "owner": "foot_ik.R",
+   "name": "ikfk_switch",
+   "value": 1.0,
+   "alt": 0.0
+  },
+  {
+   "owner": "head",
+   "name": "neck_follow",
+   "value": 1.0,
+   "alt": 2.0
+  },
+  {
+   "owner": "head",
+   "name": "isolate",
+   "value": 0.0,
+   "alt": 1.0
+  },
+  {
+   "owner": "head",
+   "name": "inf_extent",
+   "value": 0.5,
+   "alt": 1.0
+  },
+  {
+   "owner": "upper_arm.L",
+   "name": "isolate",
+   "value": 0.0,
+   "alt": 1.0
+  },
+  {
+   "owner": "hand_ik.L",
+   "name": "ikfk_switch",
+   "value": 1.0,
+   "alt": 0.0
+  },
+  {
+   "owner": "upper_arm.R",
+   "name": "isolate",
+   "value": 0.0,
+   "alt": 1.0
+  },
+  {
+   "owner": "hand_ik.R",
+   "name": "ikfk_switch",
+   "value": 1.0,
+   "alt": 0.0
+  }
+ ]
+}

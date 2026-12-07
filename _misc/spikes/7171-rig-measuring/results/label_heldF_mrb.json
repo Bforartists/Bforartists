@@ -1,0 +1,142 @@
+{
+ "rig": "mrb",
+ "C": 17,
+ "rows": [
+  {
+   "joint": "hips",
+   "truth": "hips",
+   "labelled": "characterRoot",
+   "ok": true
+  },
+  {
+   "joint": "spine1",
+   "truth": "lowerSpine",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "spine2",
+   "truth": "upperSpine",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "spine3",
+   "truth": "upperSpine",
+   "labelled": "upperSpine",
+   "ok": true
+  },
+  {
+   "joint": "neck",
+   "truth": "lowerNeck",
+   "labelled": "lowerNeck",
+   "ok": true
+  },
+  {
+   "joint": "head",
+   "truth": "head",
+   "labelled": "jaw",
+   "ok": false
+  },
+  {
+   "joint": "clav_L",
+   "truth": "L_clavice",
+   "labelled": "L_clavice",
+   "ok": true
+  },
+  {
+   "joint": "uarm_L",
+   "truth": "L_arm",
+   "labelled": "L_arm",
+   "ok": true
+  },
+  {
+   "joint": "farm_L",
+   "truth": "L_forearm",
+   "labelled": "L_forearm",
+   "ok": true
+  },
+  {
+   "joint": "hand_L",
+   "truth": "L_hand",
+   "labelled": "L_hand",
+   "ok": true
+  },
+  {
+   "joint": "thigh_L",
+   "truth": "L_thigh",
+   "labelled": "L_thigh",
+   "ok": true
+  },
+  {
+   "joint": "shin_L",
+   "truth": "L_shin",
+   "labelled": "L_shin",
+   "ok": true
+  },
+  {
+   "joint": "foot_L",
+   "truth": "L_foot",
+   "labelled": "L_foot",
+   "ok": true
+  },
+  {
+   "joint": "toe_L",
+   "truth": "L_toe",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "clav_R",
+   "truth": "R_clavice",
+   "labelled": "R_clavice",
+   "ok": true
+  },
+  {
+   "joint": "uarm_R",
+   "truth": "R_arm",
+   "labelled": "R_arm",
+   "ok": true
+  },
+  {
+   "joint": "farm_R",
+   "truth": "R_forearm",
+   "labelled": "R_forearm",
+   "ok": true
+  },
+  {
+   "joint": "hand_R",
+   "truth": "R_hand",
+   "labelled": "R_hand",
+   "ok": true
+  },
+  {
+   "joint": "thigh_R",
+   "truth": "R_thigh",
+   "labelled": "R_thigh",
+   "ok": true
+  },
+  {
+   "joint": "shin_R",
+   "truth": "R_shin",
+   "labelled": "R_shin",
+   "ok": true
+  },
+  {
+   "joint": "foot_R",
+   "truth": "R_foot",
+   "labelled": "R_foot",
+   "ok": true
+  },
+  {
+   "joint": "toe_R",
+   "truth": "R_toe",
+   "labelled": null,
+   "ok": false
+  }
+ ],
+ "notes": [
+  "leg L: 3 bones, no toe",
+  "leg R: 3 bones, no toe"
+ ]
+}

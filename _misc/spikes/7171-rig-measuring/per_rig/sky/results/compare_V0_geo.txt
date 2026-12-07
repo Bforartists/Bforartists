@@ -1,0 +1,16 @@
+A                                  sky 21! rigify 18 mixamo 22 cartoon 5 bm_jack 20 bm_jill 18 mrb 18 doll 17! rain 14!  | dev 61 held 92 all 153  inQ 189  body 6/9
+B                                  sky 22 rigify 16 mixamo 22 cartoon 11 bm_jack 20 bm_jill 18 mrb 18 doll 17! rain 10!  | dev 60 held 94 all 154  inQ 189  body 7/9
+  sky      hips      truth torso                  A:hips                   B:torso                   GAIN
+  sky      body torso_assistant -> torso (truth torso)
+  rigify   clav_L    truth shoulder.L             A:shoulder.L             B:root                    LOSS
+  rigify   clav_R    truth shoulder.R             A:shoulder.R             B:root                    LOSS
+  cartoon  farm_L    truth forearm.L              A:DEF-forearm.L.01       B:forearm.L               GAIN
+  cartoon  hand_L    truth hand.L                 A:DEF-hand.L             B:hand.L                  GAIN
+  cartoon  shin_L    truth shin.L                 A:DEF-shin.L.01          B:shin.L                  GAIN
+  cartoon  farm_R    truth forearm.R              A:DEF-forearm.R.01       B:forearm.R               GAIN
+  cartoon  hand_R    truth hand.R                 A:DEF-hand.R             B:hand.R                  GAIN
+  cartoon  shin_R    truth shin.R                 A:DEF-shin.R.01          B:shin.R                  GAIN
+  rain     neck      truth FK-Neck                A:FK-Neck                B:ROOT_Child              LOSS
+  rain     clav_L    truth MSTR-Clavicle.L        A:MSTR-Clavicle.L        B:FK-RibCage              LOSS
+  rain     uarm_L    truth FK-Upperarm.L          A:FK-Upperarm.L          B:FK-Upperarm_Parent.L    LOSS
+  rain     clav_R    truth MSTR-Clavicle.R        A:MSTR-Clavicle.R        B:FK-RibCage              LOSS

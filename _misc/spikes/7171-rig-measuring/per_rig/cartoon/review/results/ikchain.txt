@@ -1,0 +1,45 @@
+== sky  (IK constraints 4)
+   base  ends   8 ['IK_foot.L', 'IK_foot.R', 'IK_foot_assistant.L', 'IK_foot_assistant.R', 'IK_hand.L', 'IK_hand.R', 'IK_hand_assistant.L', 'IK_hand_assistant.R'] | poles   4 ['elbow_pole.L', 'elbow_pole.R', 'elbow_pole.parent.L', 'elbow_pole.parent.R']
+   geo   ends   8 ['IK_foot.L', 'IK_foot.R', 'IK_foot_assistant.L', 'IK_foot_assistant.R', 'IK_hand.L', 'IK_hand.R', 'IK_hand_assistant.L', 'IK_hand_assistant.R'] | poles   4 ['elbow_pole.L', 'elbow_pole.R', 'elbow_pole.parent.L', 'elbow_pole.parent.R']
+   anch  ends   8 ['IK_foot.L', 'IK_foot.R', 'IK_foot_assistant.L', 'IK_foot_assistant.R', 'IK_hand.L', 'IK_hand.R', 'IK_hand_assistant.L', 'IK_hand_assistant.R'] | poles   4 ['elbow_pole.L', 'elbow_pole.R', 'elbow_pole.parent.L', 'elbow_pole.parent.R']
+   cons  ends   4 ['IK_hand.L', 'IK_hand.R', 'IK_instep.L', 'IK_instep.R'] | poles   4 ['elbow_pole.L', 'elbow_pole.R', 'knee_pole.L', 'knee_pole.R']
+== rigify  (IK constraints 8)
+   base  ends  11 ['chest', 'foot_ik.L', 'foot_ik.R', 'foot_spin_ik.L', 'foot_spin_ik.R', 'forearm_tweak.L', 'forearm_tweak.R', 'hand_ik.L', 'hand_ik.R', 'shin_tweak.L'] | poles   0 []
+   geo   ends  11 ['chest', 'foot_ik.L', 'foot_ik.R', 'foot_spin_ik.L', 'foot_spin_ik.R', 'forearm_tweak.L', 'forearm_tweak.R', 'hand_ik.L', 'hand_ik.R', 'shin_tweak.L', 'shin_tweak.R'] | poles   0 []
+   anch  ends   6 ['foot_ik.L', 'foot_ik.R', 'foot_spin_ik.L', 'foot_spin_ik.R', 'hand_ik.L', 'hand_ik.R'] | poles   0 []
+   cons  ends   4 ['foot_spin_ik.L', 'foot_spin_ik.R', 'hand_ik.L', 'hand_ik.R'] | poles   4 ['thigh_ik_target.L', 'thigh_ik_target.R', 'upper_arm_ik_target.L', 'upper_arm_ik_target.R']
+== mixamo  (IK constraints 0)
+   base  ends   0 [] | poles   0 []
+   geo   ends   0 [] | poles   0 []
+   anch  ends   0 [] | poles   0 []
+   cons  ends   0 [] | poles   0 []
+== cartoon  (IK constraints 4)
+   base  ends   0 [] | poles   0 []
+   geo   ends  14 ['MCH-foot.L.rocker.01', 'MCH-foot.L.rocker.02', 'MCH-foot.L.roll.01', 'MCH-foot.L.roll.02', 'MCH-foot.R.rocker.01', 'MCH-foot.R.rocker.02', 'MCH-foot.R.roll.01', 'MCH-foot.R.roll.02', 'MCH-foot_ik_target.L', 'MCH-foot_ik_target.R', 'foot_ik.L', 'foot_ik.R'] | poles   4 ['thigh_pole.L', 'thigh_pole.R', 'upper_arm_pole.L', 'upper_arm_pole.R']
+   anch  ends  14 ['MCH-foot.L.rocker.01', 'MCH-foot.L.rocker.02', 'MCH-foot.L.roll.01', 'MCH-foot.L.roll.02', 'MCH-foot.R.rocker.01', 'MCH-foot.R.rocker.02', 'MCH-foot.R.roll.01', 'MCH-foot.R.roll.02', 'MCH-foot_ik_target.L', 'MCH-foot_ik_target.R', 'foot_ik.L', 'foot_ik.R', 'hand_ik.L', 'hand_ik.R'] | poles   4 ['thigh_pole.L', 'thigh_pole.R', 'upper_arm_pole.L', 'upper_arm_pole.R']
+   cons  ends   4 ['foot_ik.L', 'foot_ik.R', 'hand_ik.L', 'hand_ik.R'] | poles   4 ['thigh_pole.L', 'thigh_pole.R', 'upper_arm_pole.L', 'upper_arm_pole.R']
+== bm_jack  (IK constraints 8)
+   base  ends   9 ['foot_ik.L', 'foot_ik.R', 'forearm_tweak.L', 'forearm_tweak.R', 'hand_ik.L', 'hand_ik.R', 'root', 'shin_tweak.L', 'shin_tweak.R'] | poles   5 ['thigh_ik_target.L', 'thigh_ik_target.R', 'tweak_spine.003', 'upper_arm_ik_target.L', 'upper_arm_ik_target.R']
+   geo   ends   9 ['foot_ik.L', 'foot_ik.R', 'forearm_tweak.L', 'forearm_tweak.R', 'hand_ik.L', 'hand_ik.R', 'root', 'shin_tweak.L', 'shin_tweak.R'] | poles   5 ['thigh_ik_target.L', 'thigh_ik_target.R', 'tweak_spine.003', 'upper_arm_ik_target.L', 'upper_arm_ik_target.R']
+   anch  ends   4 ['foot_ik.L', 'foot_ik.R', 'hand_ik.L', 'hand_ik.R'] | poles   4 ['thigh_ik_target.L', 'thigh_ik_target.R', 'upper_arm_ik_target.L', 'upper_arm_ik_target.R']
+   cons  ends   4 ['foot_heel_ik.L', 'foot_heel_ik.R', 'hand_ik.L', 'hand_ik.R'] | poles   4 ['thigh_ik_target.L', 'thigh_ik_target.R', 'upper_arm_ik_target.L', 'upper_arm_ik_target.R']
+== bm_jill  (IK constraints 8)
+   base  ends   8 ['chest', 'foot_ik.L', 'foot_ik.R', 'forearm_tweak.R', 'hand_ik.L', 'hand_ik.R', 'head', 'shin_tweak.L'] | poles   4 ['thigh_ik_target.L', 'thigh_ik_target.R', 'upper_arm_ik_target.L', 'upper_arm_ik_target.R']
+   geo   ends   8 ['chest', 'foot_ik.L', 'foot_ik.R', 'forearm_tweak.R', 'hand_ik.L', 'hand_ik.R', 'head', 'shin_tweak.L'] | poles   4 ['thigh_ik_target.L', 'thigh_ik_target.R', 'upper_arm_ik_target.L', 'upper_arm_ik_target.R']
+   anch  ends   4 ['foot_ik.L', 'foot_ik.R', 'hand_ik.L', 'hand_ik.R'] | poles   4 ['thigh_ik_target.L', 'thigh_ik_target.R', 'upper_arm_ik_target.L', 'upper_arm_ik_target.R']
+   cons  ends   4 ['foot_heel_ik.L', 'foot_heel_ik.R', 'hand_ik.L', 'hand_ik.R'] | poles   4 ['thigh_ik_target.L', 'thigh_ik_target.R', 'upper_arm_ik_target.L', 'upper_arm_ik_target.R']
+== mrb  (IK constraints 17)
+   base  ends   2 ['jaw', 'tongueRootCont'] | poles   4 ['L_eyeCont', 'R_eyeCont', 'eyesCont', 'tongueMidCont']
+   geo   ends   2 ['jaw', 'tongueRootCont'] | poles   4 ['L_eyeCont', 'R_eyeCont', 'eyesCont', 'tongueMidCont']
+   anch  ends   2 ['jaw', 'tongueRootCont'] | poles   0 []
+   cons  ends  13 ['L_footIK_cont', 'L_footIK_target', 'L_handIK', 'L_index', 'L_pinky', 'L_ring', 'R_footIK_cont', 'R_footIK_target', 'R_handIK', 'R_index', 'R_pinky', 'R_ring', 'jaw'] | poles   4 ['L_armPV', 'L_legPV', 'R_armPV', 'R_legPV']
+== doll  (IK constraints 11)
+   base  ends   1 ['Bone.008'] | poles   0 []
+   geo   ends   1 ['Bone.008'] | poles   0 []
+   anch  ends   0 [] | poles   0 []
+   cons  ends  10 ['Bone.013', 'Bone.014', 'chest', 'footroll.L', 'footroll.R.001', 'kneetarget.L', 'kneetarget.R.001', 'shoulder.L', 'toeroll.L', 'toeroll.R.001'] | poles   2 ['Bone.005', 'arm.L.001']
+== rain  (IK constraints 4)
+   base  ends   2 ['IK-CTR-Spine2', 'IK-Spine3'] | poles  18 ['ACT-Cheek_Outer.L', 'ACT-Eyelid_Lower.L', 'ACT-Lips_Corner.L', 'ACT-Lips_Corner.R', 'FK-Spine_Child', 'IK-CTR-Spine1', 'IK-P-Pole-Forearm.L', 'IK-P-Pole-Forearm.R']
+   geo   ends  50 ['ACT-Lips_Corner.L', 'ACT-Lips_Corner.R', 'FK-Foot.L', 'FK-Foot.R', 'GRP-Jaw_Upper', 'GRP-Lip_Bot_1.L', 'GRP-Lip_Bot_1.R', 'GRP-Lip_Top_1.L', 'GRP-Lip_Top_1.R', 'GRP-Lip_Upper.L', 'GRP-Nose_Front', 'GRP-STR-Nose_Main'] | poles  43 ['ACT-Cheek_Outer.L', 'ACT-Cheek_Outer.R', 'ACT-Eyelid_Lower.L', 'ACT-Sneer.L', 'ACT-Sneer.R', 'BB-Forehead-_1.L', 'BB-Forehead-_1.R', 'CTR-Nose_Bottom']
+   anch  ends  12 ['IK-Foot.L', 'IK-Foot.R', 'IK-Hand.L', 'IK-Hand.R', 'IK-Hand_Parent.L', 'IK-Hand_Parent.R', 'MSTR-Foot.L', 'MSTR-Foot.R', 'MSTR-Foot_Parent.L', 'MSTR-Foot_Parent.R', 'ROLL-Foot_RollBack.L', 'ROLL-Foot_RollBack.R'] | poles   4 ['IK-Pole-Forearm.L', 'IK-Pole-Forearm.R', 'IK-Pole-Shin.L', 'IK-Pole-Shin.R']
+   cons  ends   4 ['IK-Hand.L', 'IK-Hand.R', 'MSTR-Foot.L', 'MSTR-Foot.R'] | poles   4 ['IK-Pole-Forearm.L', 'IK-Pole-Forearm.R', 'IK-Pole-Shin.L', 'IK-Pole-Shin.R']

@@ -1,0 +1,13 @@
+{
+ "rig": "mixamo",
+ "mode": "rev",
+ "n_new": 402,
+ "n_saved": 402,
+ "n_missing_in_new": 0,
+ "n_diff": 0,
+ "max_rot_diff": 0.0,
+ "evals": 496,
+ "unchanged": true,
+ "diffs": [],
+ "missing": []
+}

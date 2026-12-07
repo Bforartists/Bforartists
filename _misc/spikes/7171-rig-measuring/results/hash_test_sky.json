@@ -1,0 +1,30 @@
+{
+ "rig": "sky",
+ "base": "d658f8a7a028",
+ "tests": {
+  "pose location 1e-6": {
+   "differs_after_change": true,
+   "equal_after_restore": true
+  },
+  "pose rotation_euler 1e-6": {
+   "differs_after_change": true,
+   "equal_after_restore": true
+  },
+  "custom prop on pose bone": {
+   "differs_after_change": true,
+   "equal_after_restore": true
+  },
+  "constraint influence": {
+   "differs_after_change": true,
+   "equal_after_restore": true
+  },
+  "mesh hide_viewport": {
+   "differs_after_change": true,
+   "equal_after_restore": true
+  },
+  "object custom prop added": {
+   "differs_after_change": true,
+   "equal_after_restore": true
+  }
+ }
+}

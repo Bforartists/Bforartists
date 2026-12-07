@@ -1,0 +1,13 @@
+{
+ "rig": "mrb",
+ "mode": "fwd",
+ "n_new": 376,
+ "n_saved": 376,
+ "n_missing_in_new": 0,
+ "n_diff": 0,
+ "max_rot_diff": 0.0,
+ "evals": 567,
+ "unchanged": true,
+ "diffs": [],
+ "missing": []
+}

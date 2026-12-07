@@ -1,0 +1,6 @@
+neg-sign records: [('DEF-COR-HLP-Thumb1.L', 'loc', 1, 0), ('DEF-COR-HLP-Thumb2.L', 'loc', 0, 0), ('DEF-COR-HLP-Thumb2.L', 'loc', 2, 0), ('GRP-Jaw_Upper', 'rot', 1, 0), ('GRP-Jaw_Upper', 'rot', 2, 0), ('P-ACT-Lips_Corner.L', 'rot', 2, 0), ('P-ACT-Lips_Corner.R', 'rot', 0, 0), ('P-ACT-Lips_Corner.R', 'rot', 1, 0), ('GRP-STR-Nose_Front', 'rot', 0, 0), ('IK-CTR-Spine2', 'rot', 0, 1), ('DEF-COR-HLP-Thumb1.L', 'loc', 1, 1), ('DEF-COR-HLP-Thumb2.L', 'loc', 0, 1), ('DEF-COR-HLP-Thumb2.L', 'loc', 2, 1), ('P-ACT-Lips_Corner.R', 'rot', 1, 1)]
+live0 994 live1 973 newly live in state1 30 lost in state1 51
+constraint owners of switched influences: 60
+candidate set for state-1 pass: 1237 of 2204 ; newly-live covered: 23 / 30 missing: ['IK-CTR-Spine1', 'IK-CTR-Spine2', 'IK-CTR-Spine3', 'IK-R-Spine2', 'IK-R-Spine3', 'MSTR-Chest', 'MSTR-Chest_Parent']
+never live in 0/1: 1180
+state1 records restricted: 7231 of 13001

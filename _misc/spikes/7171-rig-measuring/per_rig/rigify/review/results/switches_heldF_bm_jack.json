@@ -1,0 +1,318 @@
+[
+ {
+  "owner": "torso",
+  "prop": "neck_follow",
+  "default": 0.5,
+  "alt": 1.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "torso",
+  "prop": "head_follow",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "upper_arm_parent.L",
+  "prop": "FK_limb_follow",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "upper_arm_parent.L",
+  "prop": "IK_Stretch",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": [
+   "Jack Controls",
+   "upper_arm_parent.L"
+  ],
+  "name": "pole_vector",
+  "kind": "prop",
+  "note": "not measured per state (flip changes no constraint influence)",
+  "src": [
+   "prop",
+   "bone",
+   [
+    "Jack Controls",
+    "upper_arm_parent.L"
+   ],
+   "pole_vector"
+  ]
+ },
+ {
+  "owner": "upper_arm_parent.L",
+  "prop": "IK_FK",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 3,
+  "newly_live": [
+   "forearm_fk.L",
+   "hand_fk.L",
+   "upper_arm_fk.L"
+  ],
+  "n_newly_live": 3,
+  "newly_dead": [
+   "hand_ik.L"
+  ],
+  "n_newly_dead": 1,
+  "ik_controls_dead_when_flipped": [
+   "hand_ik.L"
+  ],
+  "ik_controls_live_when_flipped": [],
+  "classification": "IK/FK-like (IK controls swap with other controls)",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "upper_arm_parent.R",
+  "prop": "FK_limb_follow",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "upper_arm_parent.R",
+  "prop": "IK_Stretch",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": [
+   "Jack Controls",
+   "upper_arm_parent.R"
+  ],
+  "name": "pole_vector",
+  "kind": "prop",
+  "note": "not measured per state (flip changes no constraint influence)",
+  "src": [
+   "prop",
+   "bone",
+   [
+    "Jack Controls",
+    "upper_arm_parent.R"
+   ],
+   "pole_vector"
+  ]
+ },
+ {
+  "owner": "upper_arm_parent.R",
+  "prop": "IK_FK",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 3,
+  "newly_live": [
+   "forearm_fk.R",
+   "hand_fk.R",
+   "upper_arm_fk.R"
+  ],
+  "n_newly_live": 3,
+  "newly_dead": [
+   "hand_ik.R"
+  ],
+  "n_newly_dead": 1,
+  "ik_controls_dead_when_flipped": [
+   "hand_ik.R"
+  ],
+  "ik_controls_live_when_flipped": [],
+  "classification": "IK/FK-like (IK controls swap with other controls)",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "thigh_parent.L",
+  "prop": "FK_limb_follow",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "thigh_parent.L",
+  "prop": "IK_FK",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 4,
+  "newly_live": [
+   "foot_fk.L",
+   "shin_fk.L",
+   "thigh_fk.L"
+  ],
+  "n_newly_live": 3,
+  "newly_dead": [
+   "foot_heel_ik.L",
+   "foot_ik.L"
+  ],
+  "n_newly_dead": 2,
+  "ik_controls_dead_when_flipped": [
+   "foot_ik.L"
+  ],
+  "ik_controls_live_when_flipped": [],
+  "classification": "IK/FK-like (IK controls swap with other controls)",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "thigh_parent.L",
+  "prop": "IK_Stretch",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": [
+   "Jack Controls",
+   "thigh_parent.L"
+  ],
+  "name": "pole_vector",
+  "kind": "prop",
+  "note": "not measured per state (flip changes no constraint influence)",
+  "src": [
+   "prop",
+   "bone",
+   [
+    "Jack Controls",
+    "thigh_parent.L"
+   ],
+   "pole_vector"
+  ]
+ },
+ {
+  "owner": "thigh_parent.R",
+  "prop": "FK_limb_follow",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "thigh_parent.R",
+  "prop": "IK_FK",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 4,
+  "newly_live": [
+   "foot_fk.R",
+   "shin_fk.R",
+   "thigh_fk.R"
+  ],
+  "n_newly_live": 3,
+  "newly_dead": [
+   "foot_heel_ik.R",
+   "foot_ik.R"
+  ],
+  "n_newly_dead": 2,
+  "ik_controls_dead_when_flipped": [
+   "foot_ik.R"
+  ],
+  "ik_controls_live_when_flipped": [],
+  "classification": "IK/FK-like (IK controls swap with other controls)",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": "thigh_parent.R",
+  "prop": "IK_Stretch",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": true
+ },
+ {
+  "owner": [
+   "Jack Controls",
+   "thigh_parent.R"
+  ],
+  "name": "pole_vector",
+  "kind": "prop",
+  "note": "not measured per state (flip changes no constraint influence)",
+  "src": [
+   "prop",
+   "bone",
+   [
+    "Jack Controls",
+    "thigh_parent.R"
+   ],
+   "pole_vector"
+  ]
+ }
+]

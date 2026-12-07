@@ -1,0 +1,2 @@
+mrb      saved frozen run   V0 A 18 B 16 | MrB rule A 22 B 19 | mirror truth pairs v1 5 ['uarm', 'farm', 'hand', 'foot', 'toe'] | v2 6
+mrb      settle re-run      V0 A 18 B 16 | MrB rule A 22 B 19 | mirror truth pairs v1 6 ['uarm', 'farm', 'hand', 'thigh', 'foot', 'toe'] | v2 7

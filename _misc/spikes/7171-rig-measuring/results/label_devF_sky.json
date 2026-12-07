@@ -1,0 +1,139 @@
+{
+ "rig": "sky",
+ "C": 7,
+ "rows": [
+  {
+   "joint": "hips",
+   "truth": "hips",
+   "labelled": "hips",
+   "ok": true
+  },
+  {
+   "joint": "spine1",
+   "truth": "spine1",
+   "labelled": "spine2",
+   "ok": false
+  },
+  {
+   "joint": "spine2",
+   "truth": "spine2",
+   "labelled": "scarf4",
+   "ok": false
+  },
+  {
+   "joint": "spine3",
+   "truth": "chest",
+   "labelled": "chest",
+   "ok": true
+  },
+  {
+   "joint": "neck",
+   "truth": "neck",
+   "labelled": "scarf3",
+   "ok": false
+  },
+  {
+   "joint": "head",
+   "truth": "head",
+   "labelled": "head",
+   "ok": true
+  },
+  {
+   "joint": "clav_L",
+   "truth": "shoulder.L",
+   "labelled": "shoulder.L",
+   "ok": true
+  },
+  {
+   "joint": "uarm_L",
+   "truth": "DEF_upperarm.L",
+   "labelled": "DEF_upperarm.L",
+   "ok": true
+  },
+  {
+   "joint": "farm_L",
+   "truth": "DEF_forearm.L",
+   "labelled": "DEF_forearm.L",
+   "ok": true
+  },
+  {
+   "joint": "hand_L",
+   "truth": "DEF_hand.L",
+   "labelled": "DEF_hand.L",
+   "ok": true
+  },
+  {
+   "joint": "thigh_L",
+   "truth": "DEF_thigh.L",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "shin_L",
+   "truth": "DEF_shin.L",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "foot_L",
+   "truth": "DEF_foot.L",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "toe_L",
+   "truth": "toes.L",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "clav_R",
+   "truth": "shoulder.R",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "uarm_R",
+   "truth": "DEF_upperarm.R",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "farm_R",
+   "truth": "DEF_forearm.R",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "hand_R",
+   "truth": "DEF_hand.R",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "thigh_R",
+   "truth": "DEF_thigh.R",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "shin_R",
+   "truth": "DEF_shin.R",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "foot_R",
+   "truth": "DEF_foot.R",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "toe_R",
+   "truth": "toes.R",
+   "labelled": null,
+   "ok": false
+  }
+ ],
+ "notes": []
+}

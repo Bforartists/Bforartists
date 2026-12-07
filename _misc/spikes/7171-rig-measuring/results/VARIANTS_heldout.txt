@@ -1,0 +1,6 @@
+V0 frozen order                    cartoon 5/20  bm_jack 20/21  bm_jill 18/21  mrb 18/20  doll 17/22!  rain 14/19!  total A 92
+V1 shape first                     cartoon 21/22  bm_jack 20/21  bm_jill 18/21  mrb 18/20  doll 6/22!  rain 14/19!  total A 97
+V2 shape first, dof after nmoved   cartoon 21/22  bm_jack 18/21  bm_jill 16/21  mrb 18/20  doll 6/22!  rain 11/19!  total A 90
+V3 shape first, no dof             cartoon 21/22  bm_jack 18/21  bm_jill 16/21  mrb 18/20  doll 6/22!  rain 11/19!  total A 90
+V4 no dof, shape late              cartoon 1/20  bm_jack 18/21  bm_jill 16/21  mrb 18/20  doll 21/22!  rain 11/19!  total A 85
+V5 shape, ik, nmoved, nall         cartoon 21/22  bm_jack 9/21  bm_jill 8/21  mrb 20/20  doll 6/22!  rain 2/19!  total A 66

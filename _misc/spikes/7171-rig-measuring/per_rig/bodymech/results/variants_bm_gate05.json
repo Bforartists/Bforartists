@@ -1,0 +1,211 @@
+{
+ "F gate0": {
+  "sky": {
+   "A": 21,
+   "inQ": 22,
+   "body": false,
+   "misses": [
+    "hips"
+   ]
+  },
+  "rigify": {
+   "A": 18,
+   "inQ": 20,
+   "body": true,
+   "misses": [
+    "hips",
+    "spine1",
+    "spine2",
+    "spine3"
+   ]
+  },
+  "mixamo": {
+   "A": 22,
+   "inQ": 22,
+   "body": true,
+   "misses": []
+  },
+  "cartoon": {
+   "A": 5,
+   "inQ": 20,
+   "body": true,
+   "misses": [
+    "hips",
+    "spine1",
+    "spine2",
+    "neck",
+    "head",
+    "clav_L",
+    "farm_L",
+    "hand_L",
+    "shin_L",
+    "foot_L",
+    "toe_L",
+    "clav_R",
+    "farm_R",
+    "hand_R",
+    "shin_R",
+    "foot_R",
+    "toe_R"
+   ]
+  },
+  "bm_jack": {
+   "A": 20,
+   "inQ": 21,
+   "body": true,
+   "misses": [
+    "spine1",
+    "spine2"
+   ]
+  },
+  "bm_jill": {
+   "A": 20,
+   "inQ": 21,
+   "body": true,
+   "misses": [
+    "spine1",
+    "spine2"
+   ]
+  },
+  "mrb": {
+   "A": 18,
+   "inQ": 20,
+   "body": true,
+   "misses": [
+    "spine1",
+    "spine2",
+    "neck",
+    "head"
+   ]
+  },
+  "doll": {
+   "A": 17,
+   "inQ": 22,
+   "body": false,
+   "misses": [
+    "hips",
+    "foot_L",
+    "toe_L",
+    "foot_R",
+    "toe_R"
+   ]
+  },
+  "rain": {
+   "A": 14,
+   "inQ": 19,
+   "body": false,
+   "misses": [
+    "hips",
+    "spine1",
+    "spine2",
+    "spine3",
+    "hand_L",
+    "thigh_L",
+    "hand_R",
+    "thigh_R"
+   ]
+  }
+ },
+ "V1 gate0": {
+  "sky": {
+   "A": 21,
+   "inQ": 22,
+   "body": false,
+   "misses": [
+    "hips"
+   ]
+  },
+  "rigify": {
+   "A": 18,
+   "inQ": 20,
+   "body": true,
+   "misses": [
+    "hips",
+    "spine1",
+    "spine2",
+    "spine3"
+   ]
+  },
+  "mixamo": {
+   "A": 22,
+   "inQ": 22,
+   "body": true,
+   "misses": []
+  },
+  "cartoon": {
+   "A": 21,
+   "inQ": 22,
+   "body": true,
+   "misses": [
+    "head"
+   ]
+  },
+  "bm_jack": {
+   "A": 20,
+   "inQ": 21,
+   "body": true,
+   "misses": [
+    "spine1",
+    "spine2"
+   ]
+  },
+  "bm_jill": {
+   "A": 20,
+   "inQ": 21,
+   "body": true,
+   "misses": [
+    "spine1",
+    "spine2"
+   ]
+  },
+  "mrb": {
+   "A": 18,
+   "inQ": 20,
+   "body": true,
+   "misses": [
+    "spine1",
+    "spine2",
+    "neck",
+    "head"
+   ]
+  },
+  "doll": {
+   "A": 6,
+   "inQ": 22,
+   "body": false,
+   "misses": [
+    "spine1",
+    "neck",
+    "uarm_L",
+    "farm_L",
+    "hand_L",
+    "thigh_L",
+    "shin_L",
+    "foot_L",
+    "toe_L",
+    "uarm_R",
+    "farm_R",
+    "hand_R",
+    "thigh_R",
+    "shin_R",
+    "foot_R",
+    "toe_R"
+   ]
+  },
+  "rain": {
+   "A": 14,
+   "inQ": 19,
+   "body": false,
+   "misses": [
+    "hips",
+    "spine1",
+    "spine2",
+    "spine3",
+    "hand_L",
+    "thigh_L",
+    "hand_R",
+    "thigh_R"
+   ]
+  }
+ }
+}

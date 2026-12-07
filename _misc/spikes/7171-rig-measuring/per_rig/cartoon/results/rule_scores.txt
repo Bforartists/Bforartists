@@ -1,0 +1,9 @@
+V0 frozen order                            sky 21/22! rigify 18/20 mixamo 22/22 cartoon 5/22 bm_jack 20/21 bm_jill 18/21 mrb 18/20 doll 17/22! rain 14/19! | dev 61 held 92 all 153
+V2 shape first (shipped v2)                sky 21/22! rigify 18/20 mixamo 22/22 cartoon 21/22 bm_jack 20/21 bm_jill 18/21 mrb 18/20 doll 6/22! rain 14/19! | dev 61 held 97 all 158
+R  present first                           sky 21/22! rigify 18/20 mixamo 22/22 cartoon 21/22 bm_jack 20/21 bm_jill 18/21 mrb 18/20 doll 17/22! rain 14/19! | dev 61 held 108 all 169
+R2 present first, shape before nmoved      sky 21/22! rigify 18/20 mixamo 22/22 cartoon 21/22 bm_jack 20/21 bm_jill 18/21 mrb 18/20 doll 18/22! rain 14/19! | dev 61 held 109 all 170
+
+joint-level gains/losses vs V0 (rig: +gains -losses)
+V2 shape first (shipped v2) | sky +0 -0 rigify +0 -0 mixamo +0 -0 cartoon +16 -0 bm_jack +0 -0 bm_jill +0 -0 mrb +0 -0 doll +1 -12 rain +0 -0
+R  present first | sky +0 -0 rigify +0 -0 mixamo +0 -0 cartoon +16 -0 bm_jack +0 -0 bm_jill +0 -0 mrb +0 -0 doll +0 -0 rain +0 -0
+R2 present first, shape before nmoved | sky +0 -0 rigify +0 -0 mixamo +0 -0 cartoon +16 -0 bm_jack +0 -0 bm_jill +0 -0 mrb +0 -0 doll +1 -0 rain +0 -0

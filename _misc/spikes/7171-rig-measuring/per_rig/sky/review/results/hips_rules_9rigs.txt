@@ -1,0 +1,10 @@
+V0_base                      sky 21! rigify 18 mixamo 22 cartoon 5 bm_jack 20 bm_jill 18 mrb 18 doll 17! rain 14!  | total 153 body 6/9
+V0_body_anc                  sky 21 rigify 18 mixamo 22 cartoon 5 bm_jack 20 bm_jill 18 mrb 18 doll 17! rain 14!  | total 153 body 7/9
+V0_twin_ancdef_body          sky 22 rigify 18 mixamo 22 cartoon 5 bm_jack 20 bm_jill 18 mrb 18 doll 17! rain 14!  | total 154 body 7/9
+V0_ancdef_body               sky 21 rigify 18 mixamo 22 cartoon 5 bm_jack 20 bm_jill 18 mrb 18 doll 17! rain 14!  | total 153 body 7/9
+V0_twin_anc_body             sky 22 rigify 18 mixamo 22 cartoon 5 bm_jack 20 bm_jill 18 mrb 18 doll 17! rain 13!  | total 153 body 7/9
+V1_base                      sky 21! rigify 18 mixamo 22 cartoon 21 bm_jack 20 bm_jill 18 mrb 18 doll 6! rain 14!  | total 158 body 6/9
+V1_body_anc                  sky 21 rigify 18 mixamo 22 cartoon 21 bm_jack 20 bm_jill 18 mrb 18 doll 6! rain 14!  | total 158 body 7/9
+V1_twin_ancdef_body          sky 22 rigify 18 mixamo 22 cartoon 21 bm_jack 20 bm_jill 18 mrb 18 doll 6! rain 14!  | total 159 body 7/9
+V1_ancdef_body               sky 21 rigify 18 mixamo 22 cartoon 21 bm_jack 20 bm_jill 18 mrb 18 doll 6! rain 14!  | total 158 body 7/9
+V1_twin_anc_body             sky 22 rigify 18 mixamo 22 cartoon 21 bm_jack 20 bm_jill 18 mrb 18 doll 6! rain 13!  | total 158 body 7/9

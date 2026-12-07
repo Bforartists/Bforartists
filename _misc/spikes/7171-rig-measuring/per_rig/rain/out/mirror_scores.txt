@@ -1,0 +1,10 @@
+mixamo   published v2 8 | +structure tie-break 8 | +near-axis 8  (of 8 truth pairs); pairs found 23/23/23
+rigify   published v2 6 | +structure tie-break 6 | +near-axis 7  (of 8 truth pairs); pairs found 71/71/82
+sky      published v2 2 | +structure tie-break 2 | +near-axis 2  (of 8 truth pairs); pairs found 20/20/21
+bm_jack  published v2 7 | +structure tie-break 7 | +near-axis 8  (of 8 truth pairs); pairs found 53/53/54
+bm_jill  published v2 7 | +structure tie-break 7 | +near-axis 8  (of 8 truth pairs); pairs found 53/53/54
+cartoon  published v2 7 | +structure tie-break 7 | +near-axis 8  (of 8 truth pairs); pairs found 105/105/112
+doll     published v2 8 | +structure tie-break 8 | +near-axis 8  (of 8 truth pairs); pairs found 27/27/28
+mrb      published v2 6 | +structure tie-break 6 | +near-axis 7  (of 8 truth pairs); pairs found 23/23/24
+rain     published v2 5 | +structure tie-break 7 | +near-axis 8  (of 8 truth pairs); pairs found 259/259/338
+total [56, 58, 64]

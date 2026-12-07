@@ -1,0 +1,27 @@
+[
+ {
+  "label": "meshes hidden, view_layer.update",
+  "update_ms": 12.640940000225479,
+  "read_ms": 0.1256800014137601
+ },
+ {
+  "label": "meshes hidden, depsgraph.update",
+  "update_ms": 12.973563340104496,
+  "read_ms": 0.12695332698058337
+ },
+ {
+  "label": "meshes visible, view_layer.update",
+  "update_ms": 19.460279995109886,
+  "read_ms": 0.1648749952437356
+ },
+ {
+  "label": "meshes hidden again",
+  "update_ms": 13.197928335284814,
+  "read_ms": 0.1351283339317888
+ },
+ {
+  "label": "meshes visible, modifiers off",
+  "update_ms": 14.627384996856563,
+  "read_ms": 0.1448400056688115
+ }
+]

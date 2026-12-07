@@ -1,0 +1,410 @@
+{
+ "V0": {
+  "sky": {
+   "A": 21,
+   "A_inq": 22,
+   "body_ok": false,
+   "missed": [
+    "hips"
+   ]
+  },
+  "rigify": {
+   "A": 18,
+   "A_inq": 20,
+   "body_ok": true,
+   "missed": [
+    "hips",
+    "spine1",
+    "spine2",
+    "spine3"
+   ]
+  },
+  "mixamo": {
+   "A": 22,
+   "A_inq": 22,
+   "body_ok": true,
+   "missed": []
+  },
+  "cartoon": {
+   "A": 5,
+   "A_inq": 20,
+   "body_ok": true,
+   "missed": [
+    "hips",
+    "spine1",
+    "spine2",
+    "neck",
+    "head",
+    "clav_L",
+    "farm_L",
+    "hand_L",
+    "shin_L",
+    "foot_L",
+    "toe_L",
+    "clav_R",
+    "farm_R",
+    "hand_R",
+    "shin_R",
+    "foot_R",
+    "toe_R"
+   ]
+  },
+  "bm_jack": {
+   "A": 20,
+   "A_inq": 21,
+   "body_ok": true,
+   "missed": [
+    "spine1",
+    "spine2"
+   ]
+  },
+  "bm_jill": {
+   "A": 18,
+   "A_inq": 21,
+   "body_ok": true,
+   "missed": [
+    "spine1",
+    "spine2",
+    "spine3",
+    "head"
+   ]
+  },
+  "mrb": {
+   "A": 18,
+   "A_inq": 20,
+   "body_ok": true,
+   "missed": [
+    "spine1",
+    "spine2",
+    "neck",
+    "head"
+   ]
+  },
+  "doll": {
+   "A": 17,
+   "A_inq": 22,
+   "body_ok": false,
+   "missed": [
+    "hips",
+    "foot_L",
+    "toe_L",
+    "foot_R",
+    "toe_R"
+   ]
+  },
+  "rain": {
+   "A": 14,
+   "A_inq": 19,
+   "body_ok": false,
+   "missed": [
+    "hips",
+    "spine1",
+    "spine2",
+    "spine3",
+    "hand_L",
+    "thigh_L",
+    "hand_R",
+    "thigh_R"
+   ]
+  }
+ },
+ "V1": {
+  "sky": {
+   "A": 21,
+   "A_inq": 22,
+   "body_ok": false,
+   "missed": [
+    "hips"
+   ]
+  },
+  "rigify": {
+   "A": 18,
+   "A_inq": 20,
+   "body_ok": true,
+   "missed": [
+    "hips",
+    "spine1",
+    "spine2",
+    "spine3"
+   ]
+  },
+  "mixamo": {
+   "A": 22,
+   "A_inq": 22,
+   "body_ok": true,
+   "missed": []
+  },
+  "cartoon": {
+   "A": 21,
+   "A_inq": 22,
+   "body_ok": true,
+   "missed": [
+    "head"
+   ]
+  },
+  "bm_jack": {
+   "A": 20,
+   "A_inq": 21,
+   "body_ok": true,
+   "missed": [
+    "spine1",
+    "spine2"
+   ]
+  },
+  "bm_jill": {
+   "A": 18,
+   "A_inq": 21,
+   "body_ok": true,
+   "missed": [
+    "spine1",
+    "spine2",
+    "spine3",
+    "head"
+   ]
+  },
+  "mrb": {
+   "A": 18,
+   "A_inq": 20,
+   "body_ok": true,
+   "missed": [
+    "spine1",
+    "spine2",
+    "neck",
+    "head"
+   ]
+  },
+  "doll": {
+   "A": 6,
+   "A_inq": 22,
+   "body_ok": false,
+   "missed": [
+    "spine1",
+    "neck",
+    "uarm_L",
+    "farm_L",
+    "hand_L",
+    "thigh_L",
+    "shin_L",
+    "foot_L",
+    "toe_L",
+    "uarm_R",
+    "farm_R",
+    "hand_R",
+    "thigh_R",
+    "shin_R",
+    "foot_R",
+    "toe_R"
+   ]
+  },
+  "rain": {
+   "A": 14,
+   "A_inq": 19,
+   "body_ok": false,
+   "missed": [
+    "hips",
+    "spine1",
+    "spine2",
+    "spine3",
+    "hand_L",
+    "thigh_L",
+    "hand_R",
+    "thigh_R"
+   ]
+  }
+ },
+ "R_on_V0": {
+  "sky": {
+   "A": 21,
+   "A_inq": 22,
+   "body_ok": false,
+   "missed": [
+    "hips"
+   ]
+  },
+  "rigify": {
+   "A": 19,
+   "A_inq": 21,
+   "body_ok": true,
+   "missed": [
+    "hips",
+    "spine2",
+    "spine3"
+   ]
+  },
+  "mixamo": {
+   "A": 22,
+   "A_inq": 22,
+   "body_ok": true,
+   "missed": []
+  },
+  "cartoon": {
+   "A": 5,
+   "A_inq": 20,
+   "body_ok": true,
+   "missed": [
+    "hips",
+    "spine1",
+    "spine2",
+    "neck",
+    "head",
+    "clav_L",
+    "farm_L",
+    "hand_L",
+    "shin_L",
+    "foot_L",
+    "toe_L",
+    "clav_R",
+    "farm_R",
+    "hand_R",
+    "shin_R",
+    "foot_R",
+    "toe_R"
+   ]
+  },
+  "bm_jack": {
+   "A": 20,
+   "A_inq": 21,
+   "body_ok": true,
+   "missed": [
+    "spine1",
+    "spine2"
+   ]
+  },
+  "bm_jill": {
+   "A": 20,
+   "A_inq": 21,
+   "body_ok": true,
+   "missed": [
+    "spine1",
+    "spine2"
+   ]
+  },
+  "mrb": {
+   "A": 19,
+   "A_inq": 20,
+   "body_ok": true,
+   "missed": [
+    "spine1",
+    "spine2",
+    "head"
+   ]
+  },
+  "doll": {
+   "A": 17,
+   "A_inq": 22,
+   "body_ok": false,
+   "missed": [
+    "hips",
+    "foot_L",
+    "toe_L",
+    "foot_R",
+    "toe_R"
+   ]
+  },
+  "rain": {
+   "A": 14,
+   "A_inq": 19,
+   "body_ok": false,
+   "missed": [
+    "hips",
+    "spine1",
+    "spine2",
+    "spine3",
+    "hand_L",
+    "thigh_L",
+    "hand_R",
+    "thigh_R"
+   ]
+  }
+ },
+ "R_on_V1": {
+  "sky": {
+   "A": 21,
+   "A_inq": 22,
+   "body_ok": false,
+   "missed": [
+    "hips"
+   ]
+  },
+  "rigify": {
+   "A": 19,
+   "A_inq": 21,
+   "body_ok": true,
+   "missed": [
+    "hips",
+    "spine2",
+    "spine3"
+   ]
+  },
+  "mixamo": {
+   "A": 22,
+   "A_inq": 22,
+   "body_ok": true,
+   "missed": []
+  },
+  "cartoon": {
+   "A": 21,
+   "A_inq": 22,
+   "body_ok": true,
+   "missed": [
+    "head"
+   ]
+  },
+  "bm_jack": {
+   "A": 20,
+   "A_inq": 21,
+   "body_ok": true,
+   "missed": [
+    "spine1",
+    "spine2"
+   ]
+  },
+  "bm_jill": {
+   "A": 20,
+   "A_inq": 21,
+   "body_ok": true,
+   "missed": [
+    "spine1",
+    "spine2"
+   ]
+  },
+  "mrb": {
+   "A": 19,
+   "A_inq": 20,
+   "body_ok": true,
+   "missed": [
+    "spine1",
+    "spine2",
+    "head"
+   ]
+  },
+  "doll": {
+   "A": 16,
+   "A_inq": 22,
+   "body_ok": false,
+   "missed": [
+    "thigh_L",
+    "foot_L",
+    "toe_L",
+    "thigh_R",
+    "foot_R",
+    "toe_R"
+   ]
+  },
+  "rain": {
+   "A": 14,
+   "A_inq": 19,
+   "body_ok": false,
+   "missed": [
+    "hips",
+    "spine1",
+    "spine2",
+    "spine3",
+    "hand_L",
+    "thigh_L",
+    "hand_R",
+    "thigh_R"
+   ]
+  }
+ }
+}

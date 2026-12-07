@@ -1,0 +1,198 @@
+{
+ "xbot_base": {
+  "plane": "x",
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "counts": {
+   "mirror names (right)": 23
+  },
+  "wrong": []
+ },
+ "xbot_s001_rotz37": {
+  "plane": "estimated",
+  "normal": [
+   0.7998617052173177,
+   0.6001843469861221,
+   4.6472430887232265e-05
+  ],
+  "counts": {
+   "mirror names (right)": 23
+  },
+  "wrong": []
+ },
+ "xbot_pose_s1_rotz200": {
+  "plane": "estimated",
+  "normal": [
+   0.9359654363893137,
+   0.3520910778788043,
+   -0.0007581310593353229
+  ],
+  "counts": {
+   "opposite sides, other names (suspect)": 9,
+   "mirror names (right)": 11
+  },
+  "wrong": [
+   [
+    "mixamorig:LeftHandMiddle3",
+    "mixamorig:RightHandIndex3"
+   ],
+   [
+    "mixamorig:LeftHandRing3",
+    "mixamorig:RightHandMiddle3"
+   ],
+   [
+    "mixamorig:LeftHandPinky3",
+    "mixamorig:RightHandRing3"
+   ],
+   [
+    "mixamorig:LeftHandMiddle2",
+    "mixamorig:RightHandIndex2"
+   ],
+   [
+    "mixamorig:LeftHandRing2",
+    "mixamorig:RightHandMiddle2"
+   ],
+   [
+    "mixamorig:LeftHandPinky2",
+    "mixamorig:RightHandRing2"
+   ],
+   [
+    "mixamorig:LeftHandMiddle1",
+    "mixamorig:RightHandIndex1"
+   ],
+   [
+    "mixamorig:LeftHandRing1",
+    "mixamorig:RightHandMiddle1"
+   ],
+   [
+    "mixamorig:LeftHandPinky1",
+    "mixamorig:RightHandRing1"
+   ]
+  ]
+ },
+ "xbot_yup": {
+  "plane": "x",
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "counts": {
+   "mirror names (right)": 23
+  },
+  "wrong": []
+ },
+ "ch29bd_f1": {
+  "plane": "x",
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "counts": {
+   "mirror names (right)": 29
+  },
+  "wrong": []
+ },
+ "archer_f1": {
+  "plane": "x",
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "counts": {
+   "mirror names (right)": 25
+  },
+  "wrong": []
+ },
+ "rumba_f1": {
+  "plane": "x",
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "counts": {
+   "mirror names (right)": 30
+  },
+  "wrong": []
+ },
+ "rv_nu_up": {
+  "plane": "x",
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "counts": {
+   "mirror names (right)": 23
+  },
+  "wrong": []
+ },
+ "rv_combo": {
+  "plane": "estimated",
+  "normal": [
+   0.873125916668603,
+   0.4874936588702561,
+   -0.001032571015672453
+  ],
+  "counts": {
+   "opposite sides, other names (suspect)": 6,
+   "mirror names (right)": 14
+  },
+  "wrong": [
+   [
+    "mixamorig:RightHandMiddle3",
+    "mixamorig:LeftHandIndex3"
+   ],
+   [
+    "mixamorig:RightHandRing3",
+    "mixamorig:LeftHandMiddle3"
+   ],
+   [
+    "mixamorig:RightHandMiddle2",
+    "mixamorig:LeftHandIndex2"
+   ],
+   [
+    "mixamorig:RightHandRing2",
+    "mixamorig:LeftHandMiddle2"
+   ],
+   [
+    "mixamorig:RightHandMiddle1",
+    "mixamorig:LeftHandIndex1"
+   ],
+   [
+    "mixamorig:RightHandRing1",
+    "mixamorig:LeftHandMiddle1"
+   ]
+  ]
+ },
+ "rv_bigpose1": {
+  "plane": "x",
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "counts": {
+   "mirror names (right)": 23
+  },
+  "wrong": []
+ },
+ "rv_crouch": {
+  "plane": "x",
+  "normal": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "counts": {
+   "mirror names (right)": 23
+  },
+  "wrong": []
+ }
+}

@@ -1,0 +1,359 @@
+[
+ {
+  "prop": "auto_rotate",
+  "owner": "spine",
+  "default": 1.0,
+  "alt": 0.0,
+  "infl_default": [
+   1.0,
+   0.5
+  ],
+  "infl_alt": [
+   0.0,
+   0.0
+  ],
+  "n_newly_live": 1,
+  "newly_live": [
+   "MCH-par_spine"
+  ],
+  "n_newly_dead": 0,
+  "newly_dead": [],
+  "ik_dead": [],
+  "ik_live": []
+ },
+ {
+  "prop": "bend_alpha",
+  "owner": "spine",
+  "default": 0.5,
+  "alt": 1.0,
+  "infl_default": [
+   0.5
+  ],
+  "infl_alt": [
+   1.0
+  ],
+  "n_newly_live": 0,
+  "newly_live": [],
+  "n_newly_dead": 0,
+  "newly_dead": [],
+  "ik_dead": [],
+  "ik_live": []
+ },
+ {
+  "prop": "pivot_slide",
+  "owner": "torso",
+  "default": 0.3333333333333333,
+  "alt": 1.0,
+  "infl_default": [
+   1.0,
+   0.5,
+   0.0,
+   1.0,
+   0.0,
+   0.0
+  ],
+  "infl_alt": [
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "n_newly_live": 2,
+  "newly_live": [
+   "MCH-ribs.reverse",
+   "MCH-spine.reverse"
+  ],
+  "n_newly_dead": 0,
+  "newly_dead": [],
+  "ik_dead": [],
+  "ik_live": []
+ },
+ {
+  "prop": "isolate",
+  "owner": "thigh.L",
+  "default": 0.0,
+  "alt": 1.0,
+  "infl_default": [
+   1.0
+  ],
+  "infl_alt": [
+   0.0
+  ],
+  "n_newly_live": 0,
+  "newly_live": [],
+  "n_newly_dead": 0,
+  "newly_dead": [],
+  "ik_dead": [],
+  "ik_live": []
+ },
+ {
+  "prop": "ikfk_switch",
+  "owner": "foot_ik.L",
+  "default": 1.0,
+  "alt": 0.0,
+  "infl_default": [
+   0.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "infl_alt": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "n_newly_live": 5,
+  "newly_live": [
+   "MCH-foot.L",
+   "MCH-toe.L.socket2",
+   "foot.L",
+   "shin.L",
+   "thigh.L"
+  ],
+  "n_newly_dead": 8,
+  "newly_dead": [
+   "MCH-foot.L.rocker.01",
+   "MCH-foot.L.rocker.02",
+   "MCH-foot.L.roll.01",
+   "MCH-foot.L.roll.02",
+   "MCH-foot_ik_target.L",
+   "MCH-toe.L.socket1",
+   "foot_ik.L",
+   "foot_roll.L"
+  ],
+  "ik_dead": [
+   "MCH-foot.L.rocker.01",
+   "MCH-foot.L.rocker.02",
+   "MCH-foot.L.roll.01",
+   "MCH-foot.L.roll.02",
+   "MCH-foot_ik_target.L",
+   "foot_ik.L"
+  ],
+  "ik_live": []
+ },
+ {
+  "prop": "isolate",
+  "owner": "thigh.R",
+  "default": 0.0,
+  "alt": 1.0,
+  "infl_default": [
+   1.0
+  ],
+  "infl_alt": [
+   0.0
+  ],
+  "n_newly_live": 0,
+  "newly_live": [],
+  "n_newly_dead": 0,
+  "newly_dead": [],
+  "ik_dead": [],
+  "ik_live": []
+ },
+ {
+  "prop": "ikfk_switch",
+  "owner": "foot_ik.R",
+  "default": 1.0,
+  "alt": 0.0,
+  "infl_default": [
+   0.0,
+   1.0,
+   1.0,
+   1.0
+  ],
+  "infl_alt": [
+   1.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "n_newly_live": 5,
+  "newly_live": [
+   "MCH-foot.R",
+   "MCH-toe.R.socket2",
+   "foot.R",
+   "shin.R",
+   "thigh.R"
+  ],
+  "n_newly_dead": 8,
+  "newly_dead": [
+   "MCH-foot.R.rocker.01",
+   "MCH-foot.R.rocker.02",
+   "MCH-foot.R.roll.01",
+   "MCH-foot.R.roll.02",
+   "MCH-foot_ik_target.R",
+   "MCH-toe.R.socket1",
+   "foot_ik.R",
+   "foot_roll.R"
+  ],
+  "ik_dead": [
+   "MCH-foot.R.rocker.01",
+   "MCH-foot.R.rocker.02",
+   "MCH-foot.R.roll.01",
+   "MCH-foot.R.roll.02",
+   "MCH-foot_ik_target.R",
+   "foot_ik.R"
+  ],
+  "ik_live": []
+ },
+ {
+  "prop": "neck_follow",
+  "owner": "head",
+  "default": 1.0,
+  "alt": 2.0,
+  "infl_default": [
+   0.5
+  ],
+  "infl_alt": [
+   1.0
+  ],
+  "n_newly_live": 0,
+  "newly_live": [],
+  "n_newly_dead": 0,
+  "newly_dead": [],
+  "ik_dead": [],
+  "ik_live": []
+ },
+ {
+  "prop": "isolate",
+  "owner": "head",
+  "default": 0.0,
+  "alt": 1.0,
+  "infl_default": [
+   1.0
+  ],
+  "infl_alt": [
+   0.0
+  ],
+  "n_newly_live": 1,
+  "newly_live": [
+   "MCH-head.socket2"
+  ],
+  "n_newly_dead": 1,
+  "newly_dead": [
+   "MCH-head.socket1"
+  ],
+  "ik_dead": [],
+  "ik_live": []
+ },
+ {
+  "prop": "inf_extent",
+  "owner": "head",
+  "default": 0.5,
+  "alt": 1.0,
+  "infl_default": [
+   1.0,
+   0.0,
+   1.0
+  ],
+  "infl_alt": [
+   1.0,
+   0.5,
+   1.0
+  ],
+  "n_newly_live": 0,
+  "newly_live": [],
+  "n_newly_dead": 0,
+  "newly_dead": [],
+  "ik_dead": [],
+  "ik_live": []
+ },
+ {
+  "prop": "isolate",
+  "owner": "upper_arm.L",
+  "default": 0.0,
+  "alt": 1.0,
+  "infl_default": [
+   1.0
+  ],
+  "infl_alt": [
+   0.0
+  ],
+  "n_newly_live": 0,
+  "newly_live": [],
+  "n_newly_dead": 0,
+  "newly_dead": [],
+  "ik_dead": [],
+  "ik_live": []
+ },
+ {
+  "prop": "ikfk_switch",
+  "owner": "hand_ik.L",
+  "default": 1.0,
+  "alt": 0.0,
+  "infl_default": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "infl_alt": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "n_newly_live": 3,
+  "newly_live": [
+   "forearm.L",
+   "hand.L",
+   "upper_arm.L"
+  ],
+  "n_newly_dead": 1,
+  "newly_dead": [
+   "hand_ik.L"
+  ],
+  "ik_dead": [
+   "hand_ik.L"
+  ],
+  "ik_live": []
+ },
+ {
+  "prop": "isolate",
+  "owner": "upper_arm.R",
+  "default": 0.0,
+  "alt": 1.0,
+  "infl_default": [
+   1.0
+  ],
+  "infl_alt": [
+   0.0
+  ],
+  "n_newly_live": 0,
+  "newly_live": [],
+  "n_newly_dead": 0,
+  "newly_dead": [],
+  "ik_dead": [],
+  "ik_live": []
+ },
+ {
+  "prop": "ikfk_switch",
+  "owner": "hand_ik.R",
+  "default": 1.0,
+  "alt": 0.0,
+  "infl_default": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "infl_alt": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "n_newly_live": 3,
+  "newly_live": [
+   "forearm.R",
+   "hand.R",
+   "upper_arm.R"
+  ],
+  "n_newly_dead": 1,
+  "newly_dead": [
+   "hand_ik.R"
+  ],
+  "ik_dead": [
+   "hand_ik.R"
+  ],
+  "ik_live": []
+ }
+]

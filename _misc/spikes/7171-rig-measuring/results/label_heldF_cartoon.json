@@ -1,0 +1,139 @@
+{
+ "rig": "cartoon",
+ "C": 1,
+ "rows": [
+  {
+   "joint": "hips",
+   "truth": "DEF-hips",
+   "labelled": "loincloth.001",
+   "ok": false
+  },
+  {
+   "joint": "spine1",
+   "truth": "DEF-spine",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "spine2",
+   "truth": "DEF-ribs",
+   "labelled": "Tail.005",
+   "ok": false
+  },
+  {
+   "joint": "spine3",
+   "truth": "DEF-ribs",
+   "labelled": "DEF-hips",
+   "ok": false
+  },
+  {
+   "joint": "neck",
+   "truth": "DEF-neck",
+   "labelled": "Tail.004",
+   "ok": false
+  },
+  {
+   "joint": "head",
+   "truth": "DEF-head",
+   "labelled": "DEF-head",
+   "ok": true
+  },
+  {
+   "joint": "clav_L",
+   "truth": "DEF-shoulder.L",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "uarm_L",
+   "truth": "DEF-upper_arm.L.01",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "farm_L",
+   "truth": "DEF-forearm.L.01",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "hand_L",
+   "truth": "DEF-hand.L",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "thigh_L",
+   "truth": "DEF-thigh.L.01",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "shin_L",
+   "truth": "DEF-shin.L.01",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "foot_L",
+   "truth": "DEF-foot.L",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "toe_L",
+   "truth": "DEF-toe.L",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "clav_R",
+   "truth": "DEF-shoulder.R",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "uarm_R",
+   "truth": "DEF-upper_arm.R.01",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "farm_R",
+   "truth": "DEF-forearm.R.01",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "hand_R",
+   "truth": "DEF-hand.R",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "thigh_R",
+   "truth": "DEF-thigh.R.01",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "shin_R",
+   "truth": "DEF-shin.R.01",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "foot_R",
+   "truth": "DEF-foot.R",
+   "labelled": null,
+   "ok": false
+  },
+  {
+   "joint": "toe_R",
+   "truth": "DEF-toe.R",
+   "labelled": null,
+   "ok": false
+  }
+ ],
+ "notes": []
+}

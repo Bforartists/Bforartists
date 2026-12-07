@@ -1,0 +1,22 @@
+joint truth_ctrl : best state rows (state, channels open/passing, ratio, pivot mm, nmoved, carries)
+hips     hips         st0  open [0, 1, 2] pass [1] ratio 1.00 pivot 0.0 mm nmoved 67 qual True
+spine1   spine        st0  open [0, 1, 2] pass [0, 1, 2] ratio 1.00 pivot 0.0 mm nmoved 42 qual True
+spine2   ribs         st0  open [0, 1, 2] pass [0, 1, 2] ratio 1.00 pivot 65.6 mm nmoved 42 qual True
+neck     neck         st0  open [0, 1, 2] pass [0, 1, 2] ratio 1.00 pivot 0.0 mm nmoved 29 qual True
+head     head         st0  open [0, 1, 2] pass [0, 1, 2] ratio 1.00 pivot 41.6 mm nmoved 29 qual True
+clav_L   shoulder.L   st0  open [0, 2] pass [0, 2] ratio 1.00 pivot 0.0 mm nmoved 5 qual True
+uarm_L   upper_arm.L  st1  open [0, 1, 2] pass [0, 2] ratio 1.00 pivot 0.0 mm nmoved 29 qual True
+farm_L   forearm.L    st1  open [0] pass [0] ratio 1.00 pivot 0.0 mm nmoved 27 qual True
+hand_L   hand.L       st1  open [0, 1, 2] pass [0, 1, 2] ratio 1.00 pivot 0.0 mm nmoved 26 qual True
+thigh_L  thigh.L      st1  open [0, 1, 2] pass [0, 2] ratio 1.00 pivot 0.0 mm nmoved 6 qual True
+shin_L   shin.L       st1  open [0] pass [0] ratio 1.00 pivot 0.0 mm nmoved 4 qual True
+foot_L   foot.L       st1  open [0, 1, 2] pass [0, 1, 2] ratio 1.00 pivot 0.0 mm nmoved 3 qual True
+toe_L    toe.L        st0  open [0, 1, 2] pass [0, 1, 2] ratio 1.00 pivot 0.0 mm nmoved 1 qual True
+clav_R   shoulder.R   st0  open [0, 2] pass [0, 2] ratio 1.00 pivot 0.0 mm nmoved 5 qual True
+uarm_R   upper_arm.R  st1  open [0, 1, 2] pass [0, 2] ratio 1.00 pivot 0.0 mm nmoved 29 qual True
+farm_R   forearm.R    st1  open [0] pass [0] ratio 1.00 pivot 0.0 mm nmoved 27 qual True
+hand_R   hand.R       st1  open [0, 1, 2] pass [0, 1, 2] ratio 1.00 pivot 0.0 mm nmoved 26 qual True
+thigh_R  thigh.R      st1  open [0, 1, 2] pass [0, 2] ratio 1.00 pivot 0.0 mm nmoved 6 qual True
+shin_R   shin.R       st1  open [0] pass [0] ratio 1.00 pivot 0.0 mm nmoved 4 qual True
+foot_R   foot.R       st1  open [0, 1, 2] pass [0, 1, 2] ratio 1.00 pivot 0.0 mm nmoved 3 qual True
+toe_R    toe.R        st0  open [0, 1, 2] pass [0, 1, 2] ratio 1.00 pivot 0.0 mm nmoved 1 qual True

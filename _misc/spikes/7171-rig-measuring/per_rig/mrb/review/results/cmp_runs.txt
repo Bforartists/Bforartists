@@ -1,0 +1,15 @@
+heldF nresp 376 rot shape (376, 65, 3) unchanged True hash_parts_changed [] evals 567
+   max|rot-heldF| 0.0 max|dpos-heldF| 0.0
+repF nresp 376 rot shape (376, 65, 3) unchanged True hash_parts_changed [] evals 567
+   max|rot-heldF| 0.0 max|dpos-heldF| 0.0
+fixF nresp 376 rot shape (376, 65, 3) unchanged True hash_parts_changed [] evals 567
+   max|rot-heldF| 0.0 max|dpos-heldF| 0.0
+xfF nresp 1136 rot shape (1136, 65, 3) unchanged True hash_parts_changed [] evals 1349
+heldF 342 R_thigh [('L_thigh', 8.3e-05), ('L_shin', 8.3e-05), ('L_foot', 8.3e-05), ('L_toe', 8.2e-05), ('R_thigh', 0.05), ('R_shin', 0.05), ('R_foot', 0.05), ('R_toe', 0.05)]
+heldF 354 L_thighIK [('R_thigh', 8.3e-05), ('R_shin', 8.2e-05), ('R_foot', 8.2e-05), ('R_toe', 8.2e-05)]
+repF 342 R_thigh [('L_thigh', 8.3e-05), ('L_shin', 8.3e-05), ('L_foot', 8.3e-05), ('L_toe', 8.2e-05), ('R_thigh', 0.05), ('R_shin', 0.05), ('R_foot', 0.05), ('R_toe', 0.05)]
+repF 354 L_thighIK [('R_thigh', 8.3e-05), ('R_shin', 8.2e-05), ('R_foot', 8.2e-05), ('R_toe', 8.2e-05)]
+fixF 342 R_thigh [('L_thigh', 8.3e-05), ('L_shin', 8.3e-05), ('L_foot', 8.3e-05), ('L_toe', 8.2e-05), ('R_thigh', 0.05), ('R_shin', 0.05), ('R_foot', 0.05), ('R_toe', 0.05)]
+fixF 354 L_thighIK [('R_thigh', 8.3e-05), ('R_shin', 8.2e-05), ('R_foot', 8.2e-05), ('R_toe', 8.2e-05)]
+xfF 342 R_thigh [('L_thigh', 8.3e-05), ('L_shin', 8.3e-05), ('L_foot', 8.3e-05), ('L_toe', 8.2e-05), ('R_thigh', 0.05), ('R_shin', 0.05), ('R_foot', 0.05), ('R_toe', 0.05)]
+xfF 354 L_thighIK [('R_thigh', 8.3e-05), ('R_shin', 8.2e-05), ('R_foot', 8.2e-05), ('R_toe', 8.2e-05)]

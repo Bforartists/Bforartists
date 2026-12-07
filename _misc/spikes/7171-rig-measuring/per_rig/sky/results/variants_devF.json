@@ -1,0 +1,44 @@
+{
+ "V0 frozen order": {
+  "sky": [
+   21,
+   22,
+   false
+  ]
+ },
+ "V1 shape first": {
+  "sky": [
+   21,
+   22,
+   false
+  ]
+ },
+ "V2 shape first, dof after nmoved": {
+  "sky": [
+   21,
+   22,
+   false
+  ]
+ },
+ "V3 shape first, no dof": {
+  "sky": [
+   21,
+   22,
+   false
+  ]
+ },
+ "V4 no dof, shape late": {
+  "sky": [
+   21,
+   22,
+   false
+  ]
+ },
+ "V5 shape, ik, nmoved, nall": {
+  "sky": [
+   21,
+   22,
+   false
+  ]
+ }
+}

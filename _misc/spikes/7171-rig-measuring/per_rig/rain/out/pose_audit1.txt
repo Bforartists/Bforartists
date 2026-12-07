@@ -1,0 +1,108 @@
+S0_default   MSTR-Pelvis          r0 ndef=322 nall=1555 | Pelvis:0.01/1.00 Spine1:0.01/1.00 Spine2:0.01/1.00 Spine3:0.03/1.00 Neck:0.04/1.00 Head:0.05/0.00 Clavicle.L:0.04/1.00 Upperarm1.L:0.04/1.20 Forearm1.L:0.02/0.94 Thigh1.L:0.00/0.08 Shin1.L:0.01/0.15 | mesh body 0.38 jeans 0.90 top 0.99 head 1.00
+S0_default   MSTR-Pelvis          r1 ndef=322 nall=1555 | Pelvis:0.00/1.00 Spine1:0.00/1.00 Spine2:0.00/1.00 Spine3:0.00/1.00 Neck:0.00/1.00 Clavicle.L:0.00/1.00 Upperarm1.L:0.01/1.10 Forearm1.L:0.01/0.55 Thigh1.L:0.01/0.92 | mesh body 0.35 jeans 0.49 top 1.00 head 0.98
+S0_default   MSTR-Pelvis          r2 ndef=322 nall=1558 | Pelvis:0.01/1.00 Spine1:0.01/1.00 Spine2:0.01/1.00 Spine3:0.03/1.00 Neck:0.04/1.00 Head:0.05/0.00 Clavicle.L:0.04/1.00 Upperarm1.L:0.04/0.79 Forearm1.L:0.03/0.84 Thigh1.L:0.01/0.12 Shin1.L:0.01/0.14 | mesh body 0.41 jeans 0.95 top 1.00 head 1.00
+S0_default   MSTR-Pelvis_Parent   r0 ndef=322 nall=1556 | Pelvis:0.01/1.00 Spine1:0.01/1.00 Spine2:0.01/1.00 Spine3:0.03/1.00 Neck:0.04/1.00 Head:0.05/0.00 Clavicle.L:0.04/1.00 Upperarm1.L:0.04/1.20 Forearm1.L:0.02/0.94 Thigh1.L:0.00/0.08 Shin1.L:0.01/0.15 | mesh body 0.38 jeans 0.90 top 0.99 head 1.00
+S0_default   MSTR-Pelvis_Parent   r1 ndef=322 nall=1556 | Pelvis:0.00/1.00 Spine1:0.00/1.00 Spine2:0.00/1.00 Spine3:0.00/1.00 Neck:0.00/1.00 Clavicle.L:0.00/1.00 Upperarm1.L:0.01/1.10 Forearm1.L:0.01/0.55 Thigh1.L:0.01/0.92 | mesh body 0.35 jeans 0.49 top 1.00 head 0.98
+S0_default   MSTR-Pelvis_Parent   r2 ndef=322 nall=1559 | Pelvis:0.01/1.00 Spine1:0.01/1.00 Spine2:0.01/1.00 Spine3:0.03/1.00 Neck:0.04/1.00 Head:0.05/0.00 Clavicle.L:0.04/1.00 Upperarm1.L:0.04/0.79 Forearm1.L:0.03/0.84 Thigh1.L:0.01/0.12 Shin1.L:0.01/0.14 | mesh body 0.41 jeans 0.95 top 1.00 head 1.00
+S0_default   MSTR-Hips            r0 ndef=18 nall=66 | Pelvis:0.01/1.00 Spine1:0.01/0.69 Thigh1.L:0.01/0.11 Shin1.L:0.01/0.14 | mesh jeans 0.90 top 0.34
+S0_default   MSTR-Hips            r1 ndef=21 nall=70 | Pelvis:0.00/1.00 Spine1:0.00/1.00 Spine2:0.00/1.00 Spine3:0.00/0.99 Neck:0.00/0.99 Thigh1.L:0.01/0.92 | mesh jeans 0.49 top 0.35
+S0_default   MSTR-Hips            r2 ndef=21 nall=72 | Pelvis:0.01/1.00 Spine1:0.01/0.69 Thigh1.L:0.01/0.16 Shin1.L:0.01/0.21 | mesh body 0.04 jeans 0.98 top 0.35
+S0_default   DEF-Pelvis           r0 ndef=1 nall=1 | Pelvis:0.00/1.00 | mesh jeans 0.23 top 0.34
+S0_default   DEF-Pelvis           r1 ndef=1 nall=1 | Pelvis:0.00/1.00 | mesh jeans 0.25 top 0.31
+S0_default   DEF-Pelvis           r2 ndef=1 nall=1 | Pelvis:0.00/1.00 | mesh jeans 0.24 top 0.34
+S0_default   STR-Spine1           r0 ndef=1 nall=2 | Pelvis:0.00/1.00 | mesh jeans 0.23 top 0.35
+S0_default   STR-Spine1           r1 ndef=5 nall=6 | Pelvis:0.00/1.00 Spine1:0.00/1.00 Spine2:0.00/1.00 Spine3:0.00/0.99 Neck:0.00/0.98 | mesh jeans 0.24 top 0.35
+S0_default   STR-Spine1           r2 ndef=1 nall=2 | Pelvis:0.00/1.00 | mesh jeans 0.24 top 0.35
+S0_default   FK-Spine             r0 ndef=306 nall=1482 | Pelvis:0.00/0.28 Spine1:0.00/0.50 Spine2:0.01/1.00 Spine3:0.02/1.00 Neck:0.04/1.00 Head:0.05/0.00 Clavicle.L:0.03/1.00 Upperarm1.L:0.03/1.17 Forearm1.L:0.02/0.84 | mesh body 0.37 jeans 0.16 top 0.98 head 1.00
+S0_default   FK-Spine             r1 ndef=304 nall=1481 | Spine3:0.00/0.11 Clavicle.L:0.00/1.00 Upperarm1.L:0.01/1.10 Forearm1.L:0.01/0.55 | mesh body 0.35 top 0.87 head 0.98
+S0_default   FK-Spine             r2 ndef=305 nall=1481 | Spine1:0.00/0.36 Spine2:0.01/1.00 Spine3:0.02/1.00 Neck:0.03/1.00 Head:0.04/0.00 Clavicle.L:0.03/1.00 Upperarm1.L:0.03/0.81 Forearm1.L:0.02/0.85 | mesh body 0.38 top 0.82 head 1.00
+S0_default   FK-RibCage           r0 ndef=304 nall=1477 | Spine2:0.00/0.48 Spine3:0.01/1.00 Neck:0.02/1.00 Head:0.03/0.00 Clavicle.L:0.02/1.00 Upperarm1.L:0.02/0.99 Forearm1.L:0.01/0.35 | mesh body 0.35 top 0.56 head 1.00
+S0_default   FK-RibCage           r1 ndef=303 nall=1477 | Spine3:0.00/0.11 Clavicle.L:0.00/1.00 Upperarm1.L:0.01/1.10 Forearm1.L:0.01/0.55 | mesh body 0.35 top 0.54 head 0.98
+S0_default   FK-RibCage           r2 ndef=304 nall=1477 | Spine2:0.00/0.51 Spine3:0.01/1.00 Neck:0.02/1.00 Head:0.03/0.00 Clavicle.L:0.02/1.00 Upperarm1.L:0.02/0.84 Forearm1.L:0.02/0.87 | mesh body 0.38 top 0.53 head 1.00
+S0_default   FK-Chest             r0 ndef=303 nall=1473 | Spine3:0.00/0.64 Neck:0.01/1.00 Head:0.02/0.00 Clavicle.L:0.00/1.00 Upperarm1.L:0.01/0.89 Forearm1.L:0.00/0.14 | mesh body 0.32 top 0.29 head 1.00
+S0_default   FK-Chest             r1 ndef=303 nall=1474 | Spine3:0.00/0.11 Clavicle.L:0.00/1.00 Upperarm1.L:0.01/1.10 Forearm1.L:0.01/0.55 | mesh body 0.35 top 0.47 head 0.98
+S0_default   FK-Chest             r2 ndef=303 nall=1473 | Spine3:0.00/0.63 Neck:0.01/1.00 Head:0.02/0.00 Clavicle.L:0.00/1.00 Upperarm1.L:0.01/0.86 Forearm1.L:0.02/0.87 | mesh body 0.37 top 0.31 head 1.00
+S0_default   FK-Neck              r0 ndef=281 nall=1387 | Neck:0.00/1.00 Head:0.01/0.00 | mesh head 0.97
+S0_default   FK-Neck              r1 ndef=281 nall=1387 |  | mesh 
+S0_default   FK-Neck              r2 ndef=281 nall=1388 | Neck:0.00/1.00 Head:0.01/0.00 | mesh head 0.97
+S0_default   FK-Head              r0 ndef=280 nall=1381 | Head:0.00/1.00 | mesh head 0.89
+S0_default   FK-Head              r1 ndef=280 nall=1382 | Head:0.00/1.00 | mesh head 0.94
+S0_default   FK-Head              r2 ndef=280 nall=1382 | Head:0.00/1.00 | mesh head 0.88
+S0_default   FK-Hand.L            r0 ndef=0 nall=0 |  | mesh 
+S0_default   FK-Hand.L            r1 ndef=0 nall=0 |  | mesh 
+S0_default   FK-Hand.L            r2 ndef=0 nall=0 |  | mesh 
+S0_default   IK-Hand.L            r0 ndef=23 nall=69 | Hand.L:0.00/1.00 | mesh body 0.27
+S0_default   IK-Hand.L            r1 ndef=23 nall=71 | Hand.L:0.00/1.00 | mesh body 0.31
+S0_default   IK-Hand.L            r2 ndef=23 nall=71 | Hand.L:0.00/1.00 | mesh body 0.27
+S0_default   Root_Leg.L           r0 ndef=3 nall=12 |  | mesh 
+S0_default   Root_Leg.L           r1 ndef=4 nall=12 | Thigh1.L:0.00/0.89 | mesh jeans 0.21 top 0.10
+S0_default   Root_Leg.L           r2 ndef=4 nall=17 |  | mesh 
+S0_default   FK-Thigh.L           r0 ndef=0 nall=0 |  | mesh 
+S0_default   FK-Thigh.L           r1 ndef=0 nall=0 |  | mesh 
+S0_default   FK-Thigh.L           r2 ndef=0 nall=0 |  | mesh 
+S0_default   FK-Upperarm.L        r0 ndef=0 nall=0 |  | mesh 
+S0_default   FK-Upperarm.L        r1 ndef=0 nall=0 |  | mesh 
+S0_default   FK-Upperarm.L        r2 ndef=0 nall=0 |  | mesh 
+S0_default   ROOT                 l0 ndef=372 nall=1767 rigid=372 | Pelvis:0.10/0.00 Spine1:0.10/0.00 Spine2:0.10/0.00 Spine3:0.10/0.00 Neck:0.10/0.00 Head:0.10/0.00 Clavicle.L:0.10/0.00 Upperarm1.L:0.10/0.00 Forearm1.L:0.10/0.00 Hand.L:0.10/0.00 Thigh1.L:0.10/0.00 Shin1.L:0.10/0.00 Foot.L:0.10/0.00 Toe.L:0.10/0.00 Hand.R:0.10/0
+S0_default   ROOT                 l1 ndef=372 nall=1767 rigid=372 | Pelvis:0.10/0.00 Spine1:0.10/0.00 Spine2:0.10/0.00 Spine3:0.10/0.00 Neck:0.10/0.00 Head:0.10/0.00 Clavicle.L:0.10/0.00 Upperarm1.L:0.10/0.00 Forearm1.L:0.10/0.00 Hand.L:0.10/0.00 Thigh1.L:0.10/0.00 Shin1.L:0.10/0.00 Foot.L:0.10/0.00 Toe.L:0.10/0.00 Hand.R:0.10/0
+S0_default   ROOT                 l2 ndef=372 nall=1767 rigid=372 | Pelvis:0.10/0.00 Spine1:0.10/0.00 Spine2:0.10/0.00 Spine3:0.10/0.00 Neck:0.10/0.00 Head:0.10/0.00 Clavicle.L:0.10/0.00 Upperarm1.L:0.10/0.00 Forearm1.L:0.10/0.00 Hand.L:0.10/0.00 Thigh1.L:0.10/0.00 Shin1.L:0.10/0.00 Foot.L:0.10/0.00 Toe.L:0.10/0.00 Hand.R:0.10/0
+S0_default   MSTR-Pelvis_Parent   l0 ndef=323 nall=1563 rigid=304 | Pelvis:0.10/0.00 Spine1:0.10/0.00 Spine2:0.10/0.00 Spine3:0.10/0.00 Neck:0.10/0.00 Head:0.10/0.00 Clavicle.L:0.10/0.00 Upperarm1.L:0.10/6.27 Forearm1.L:0.13/6.22 Thigh1.L:0.10/1.27 Shin1.L:0.05/1.74 | mesh body 0.45 jeans 1.00 top 1.00 shoes 0.01 head 1.00
+S0_default   MSTR-Pelvis_Parent   l1 ndef=322 nall=1563 rigid=304 | Pelvis:0.10/0.00 Spine1:0.10/0.00 Spine2:0.10/0.00 Spine3:0.10/0.00 Neck:0.10/0.00 Head:0.10/0.00 Clavicle.L:0.10/0.00 Upperarm1.L:0.10/2.45 Forearm1.L:0.05/2.79 Thigh1.L:0.10/0.13 Shin1.L:0.05/0.27 | mesh body 0.43 jeans 1.00 top 1.00 head 1.00
+S0_default   MSTR-Pelvis_Parent   l2 ndef=322 nall=1563 rigid=304 | Pelvis:0.10/0.00 Spine1:0.10/0.00 Spine2:0.10/0.00 Spine3:0.10/0.00 Neck:0.10/0.00 Head:0.10/0.00 Clavicle.L:0.10/0.00 Upperarm1.L:0.10/1.54 Forearm1.L:0.07/3.18 Thigh1.L:0.10/1.39 Shin1.L:0.05/1.15 | mesh body 0.45 jeans 1.00 top 1.00 head 1.00
+S0_default   MSTR-Pelvis          l0 ndef=323 nall=1562 rigid=304 | Pelvis:0.10/0.00 Spine1:0.10/0.00 Spine2:0.10/0.00 Spine3:0.10/0.00 Neck:0.10/0.00 Head:0.10/0.00 Clavicle.L:0.10/0.00 Upperarm1.L:0.10/6.27 Forearm1.L:0.13/6.22 Thigh1.L:0.10/1.27 Shin1.L:0.05/1.74 | mesh body 0.45 jeans 1.00 top 1.00 shoes 0.01 head 1.00
+S0_default   MSTR-Pelvis          l1 ndef=322 nall=1562 rigid=304 | Pelvis:0.10/0.00 Spine1:0.10/0.00 Spine2:0.10/0.00 Spine3:0.10/0.00 Neck:0.10/0.00 Head:0.10/0.00 Clavicle.L:0.10/0.00 Upperarm1.L:0.10/2.45 Forearm1.L:0.05/2.79 Thigh1.L:0.10/0.13 Shin1.L:0.05/0.27 | mesh body 0.43 jeans 1.00 top 1.00 head 1.00
+S0_default   MSTR-Pelvis          l2 ndef=322 nall=1562 rigid=304 | Pelvis:0.10/0.00 Spine1:0.10/0.00 Spine2:0.10/0.00 Spine3:0.10/0.00 Neck:0.10/0.00 Head:0.10/0.00 Clavicle.L:0.10/0.00 Upperarm1.L:0.10/1.54 Forearm1.L:0.07/3.18 Thigh1.L:0.10/1.39 Shin1.L:0.05/1.15 | mesh body 0.45 jeans 1.00 top 1.00 head 1.00
+S0_default   MSTR-Hips            l0 ndef=22 nall=75 rigid=6 | Pelvis:0.10/0.00 Spine1:0.10/4.79 Spine2:0.00/0.15 Spine3:0.00/0.15 Neck:0.00/0.15 Thigh1.L:0.10/1.29 Shin1.L:0.05/1.74 | mesh body 0.07 jeans 1.00 top 0.49 shoes 0.01
+S0_default   MSTR-Hips            l1 ndef=20 nall=72 rigid=4 | Pelvis:0.10/0.00 Spine1:0.10/0.15 Thigh1.L:0.10/4.99 Shin1.L:0.19/5.02 | mesh body 0.08 jeans 1.00 top 0.57 shoes 0.04
+S0_default   MSTR-Hips            l2 ndef=21 nall=75 rigid=6 | Pelvis:0.10/0.00 Spine1:0.10/4.88 Thigh1.L:0.10/1.39 Shin1.L:0.05/1.15 | mesh body 0.07 jeans 1.00 top 0.47
+S0_default   IK-Hand.L            l0 ndef=30 nall=96 rigid=23 | Upperarm1.L:0.00/2.47 Forearm1.L:0.05/2.66 Hand.L:0.10/0.00 | mesh body 0.41 top 0.01
+S0_default   IK-Hand.L            l1 ndef=30 nall=96 rigid=23 | Upperarm1.L:0.00/0.95 Forearm1.L:0.05/0.58 Hand.L:0.10/0.00 | mesh body 0.41
+S0_default   IK-Hand.L            l2 ndef=30 nall=96 rigid=23 | Upperarm1.L:0.00/3.23 Forearm1.L:0.07/1.59 Hand.L:0.10/0.00 | mesh body 0.42 top 0.04
+S0_default   IK-Foot.L            l0 ndef=9 nall=31 rigid=1 | Thigh1.L:0.00/1.30 Shin1.L:0.05/1.69 Foot.L:0.10/7.17 | mesh body 0.04 jeans 0.47 top 0.10 shoes 0.46
+S0_default   IK-Foot.L            l1 ndef=9 nall=31 rigid=1 | Thigh1.L:0.00/0.09 Shin1.L:0.00/0.33 Foot.L:0.10/8.91 | mesh body 0.04 jeans 0.35 shoes 0.46
+S0_default   IK-Foot.L            l2 ndef=9 nall=31 rigid=1 | Thigh1.L:0.00/1.39 Shin1.L:0.05/1.14 Foot.L:0.10/2.17 | mesh body 0.04 jeans 0.49 top 0.12 shoes 0.46
+S0_default   MSTR-Foot.L          l0 ndef=10 nall=47 rigid=2 | Thigh1.L:0.00/1.29 Shin1.L:0.05/1.74 Foot.L:0.10/0.01 Toe.L:0.10/0.00 | mesh body 0.04 jeans 0.47 top 0.10 shoes 0.50
+S0_default   MSTR-Foot.L          l1 ndef=10 nall=47 rigid=2 | Thigh1.L:0.00/0.13 Shin1.L:0.05/0.27 Foot.L:0.10/0.01 Toe.L:0.10/0.00 | mesh body 0.04 jeans 0.44 top 0.06 shoes 0.50
+S0_default   MSTR-Foot.L          l2 ndef=10 nall=47 rigid=2 | Thigh1.L:0.00/1.39 Shin1.L:0.05/1.15 Foot.L:0.10/0.00 Toe.L:0.10/0.00 | mesh body 0.04 jeans 0.49 top 0.12 shoes 0.50
+S1_limbs_FK  FK-Hand.L            r0 ndef=23 nall=67 | Hand.L:0.00/1.00 | mesh body 0.27
+S1_limbs_FK  FK-Hand.L            r1 ndef=23 nall=69 | Hand.L:0.00/1.00 | mesh body 0.31
+S1_limbs_FK  FK-Hand.L            r2 ndef=23 nall=69 | Hand.L:0.00/1.00 | mesh body 0.27
+S1_limbs_FK  FK-Hand.R            r0 ndef=23 nall=67 | Hand.R:0.00/1.00 | mesh body 0.27
+S1_limbs_FK  FK-Hand.R            r1 ndef=23 nall=69 | Hand.R:0.00/1.00 | mesh body 0.31
+S1_limbs_FK  FK-Hand.R            r2 ndef=23 nall=69 | Hand.R:0.00/1.00 | mesh body 0.27
+S1_limbs_FK  FK-Upperarm.L        r0 ndef=30 nall=89 | Upperarm1.L:0.00/1.00 Forearm1.L:0.02/1.00 Hand.L:0.04/1.00 | mesh body 0.41
+S1_limbs_FK  FK-Upperarm.L        r1 ndef=30 nall=88 | Upperarm1.L:0.00/0.11 Forearm1.L:0.00/1.00 Hand.L:0.00/1.00 | mesh body 0.38
+S1_limbs_FK  FK-Upperarm.L        r2 ndef=30 nall=89 | Upperarm1.L:0.00/1.00 Forearm1.L:0.02/1.00 Hand.L:0.04/1.00 | mesh body 0.41
+S1_limbs_FK  FK-Upperarm_Parent.L r0 ndef=30 nall=91 | Upperarm1.L:0.00/1.00 Forearm1.L:0.02/1.00 Hand.L:0.04/1.00 | mesh body 0.41
+S1_limbs_FK  FK-Upperarm_Parent.L r1 ndef=30 nall=90 | Upperarm1.L:0.00/0.11 Forearm1.L:0.00/1.00 Hand.L:0.00/1.00 | mesh body 0.38
+S1_limbs_FK  FK-Upperarm_Parent.L r2 ndef=30 nall=91 | Upperarm1.L:0.00/1.00 Forearm1.L:0.02/1.00 Hand.L:0.04/1.00 | mesh body 0.41
+S1_limbs_FK  DEF-Hand.L           r0 ndef=23 nall=63 | Hand.L:0.00/1.00 | mesh body 0.27
+S1_limbs_FK  DEF-Hand.L           r1 ndef=23 nall=63 | Hand.L:0.00/1.00 | mesh body 0.26
+S1_limbs_FK  DEF-Hand.L           r2 ndef=23 nall=63 | Hand.L:0.00/1.00 | mesh body 0.27
+S1_limbs_FK  FK-Thigh.L           r0 ndef=10 nall=30 | Thigh1.L:0.00/1.00 Shin1.L:0.04/1.00 Foot.L:0.08/1.00 Toe.L:0.08/1.00 | mesh body 0.04 jeans 0.48 top 0.10 shoes 0.50
+S1_limbs_FK  FK-Thigh.L           r1 ndef=10 nall=30 | Thigh1.L:0.00/0.11 Shin1.L:0.00/1.00 Foot.L:0.00/1.00 Toe.L:0.01/1.00 | mesh body 0.04 jeans 0.39 shoes 0.50
+S1_limbs_FK  FK-Thigh.L           r2 ndef=10 nall=30 | Thigh1.L:0.00/1.00 Shin1.L:0.04/1.00 Foot.L:0.08/1.00 Toe.L:0.08/1.00 | mesh body 0.04 jeans 0.47 top 0.09 shoes 0.50
+S1_limbs_FK  FK-Thigh_Parent.L    r0 ndef=10 nall=32 | Thigh1.L:0.00/1.00 Shin1.L:0.04/1.00 Foot.L:0.08/1.00 Toe.L:0.08/1.00 | mesh body 0.04 jeans 0.48 top 0.10 shoes 0.50
+S1_limbs_FK  FK-Thigh_Parent.L    r1 ndef=10 nall=32 | Thigh1.L:0.00/0.11 Shin1.L:0.00/1.00 Foot.L:0.00/1.00 Toe.L:0.01/1.00 | mesh body 0.04 jeans 0.39 shoes 0.50
+S1_limbs_FK  FK-Thigh_Parent.L    r2 ndef=10 nall=32 | Thigh1.L:0.00/1.00 Shin1.L:0.04/1.00 Foot.L:0.08/1.00 Toe.L:0.08/1.00 | mesh body 0.04 jeans 0.47 top 0.09 shoes 0.50
+S1_limbs_FK  Root_Leg.L           r0 ndef=10 nall=35 | Thigh1.L:0.00/1.00 Shin1.L:0.04/1.00 Foot.L:0.08/1.00 Toe.L:0.08/1.00 | mesh body 0.04 jeans 0.47 top 0.09 shoes 0.50
+S1_limbs_FK  Root_Leg.L           r1 ndef=10 nall=35 | Thigh1.L:0.00/1.00 Shin1.L:0.00/1.00 Foot.L:0.00/1.00 Toe.L:0.01/1.00 | mesh body 0.04 jeans 0.47 top 0.11 shoes 0.50
+S1_limbs_FK  Root_Leg.L           r2 ndef=10 nall=36 | Thigh1.L:0.00/1.00 Shin1.L:0.04/1.00 Foot.L:0.08/1.00 Toe.L:0.08/1.00 | mesh body 0.04 jeans 0.47 top 0.12 shoes 0.50
+S1_limbs_FK  FK-Thigh.R           r0 ndef=10 nall=30 | Foot.R:0.08/1.00 | mesh body 0.04 jeans 0.48 top 0.07 shoes 0.50
+S1_limbs_FK  FK-Thigh.R           r1 ndef=10 nall=30 | Foot.R:0.00/1.00 | mesh body 0.04 jeans 0.38 shoes 0.50
+S1_limbs_FK  FK-Thigh.R           r2 ndef=10 nall=30 | Foot.R:0.08/1.00 | mesh body 0.04 jeans 0.46 top 0.06 shoes 0.50
+S1_limbs_FK  FK-Foot.L            r0 ndef=2 nall=9 | Foot.L:0.00/1.00 Toe.L:0.01/1.00 | mesh body 0.01 shoes 0.50
+S1_limbs_FK  FK-Foot.L            r1 ndef=2 nall=9 | Foot.L:0.00/1.00 Toe.L:0.01/1.00 | mesh body 0.04 jeans 0.08 shoes 0.50
+S1_limbs_FK  FK-Foot.L            r2 ndef=2 nall=9 | Foot.L:0.00/1.00 Toe.L:0.01/1.00 | mesh body 0.01 shoes 0.48
+S1_limbs_FK  DEF-Thigh1.L         r0 ndef=0 nall=0 |  | mesh 
+S1_limbs_FK  DEF-Thigh1.L         r1 ndef=2 nall=2 | Thigh1.L:0.00/1.00 | mesh 
+S1_limbs_FK  DEF-Thigh1.L         r2 ndef=0 nall=0 |  | mesh 
+S1_limbs_FK  ROOT                 l0 ndef=372 nall=1767 rigid=372 | Pelvis:0.10/0.00 Spine1:0.10/0.00 Spine2:0.10/0.00 Spine3:0.10/0.00 Neck:0.10/0.00 Head:0.10/0.00 Clavicle.L:0.10/0.00 Upperarm1.L:0.10/0.00 Forearm1.L:0.10/0.00 Hand.L:0.10/0.00 Thigh1.L:0.10/0.00 Shin1.L:0.10/0.00 Foot.L:0.10/0.00 Toe.L:0.10/0.00 Hand.R:0.10/0
+S1_limbs_FK  ROOT                 l1 ndef=372 nall=1767 rigid=372 | Pelvis:0.10/0.00 Spine1:0.10/0.00 Spine2:0.10/0.00 Spine3:0.10/0.00 Neck:0.10/0.00 Head:0.10/0.00 Clavicle.L:0.10/0.00 Upperarm1.L:0.10/0.00 Forearm1.L:0.10/0.00 Hand.L:0.10/0.00 Thigh1.L:0.10/0.00 Shin1.L:0.10/0.00 Foot.L:0.10/0.00 Toe.L:0.10/0.00 Hand.R:0.10/0
+S1_limbs_FK  ROOT                 l2 ndef=372 nall=1767 rigid=372 | Pelvis:0.10/0.00 Spine1:0.10/0.00 Spine2:0.10/0.00 Spine3:0.10/0.00 Neck:0.10/0.00 Head:0.10/0.00 Clavicle.L:0.10/0.00 Upperarm1.L:0.10/0.00 Forearm1.L:0.10/0.00 Hand.L:0.10/0.00 Thigh1.L:0.10/0.00 Shin1.L:0.10/0.00 Foot.L:0.10/0.00 Toe.L:0.10/0.00 Hand.R:0.10/0
+S1_limbs_FK  MSTR-Pelvis          l0 ndef=372 nall=1707 rigid=372 | Pelvis:0.10/0.00 Spine1:0.10/0.00 Spine2:0.10/0.00 Spine3:0.10/0.00 Neck:0.10/0.00 Head:0.10/0.00 Clavicle.L:0.10/0.00 Upperarm1.L:0.10/0.00 Forearm1.L:0.10/0.00 Hand.L:0.10/0.00 Thigh1.L:0.10/0.00 Shin1.L:0.10/0.00 Foot.L:0.10/0.00 Toe.L:0.10/0.00 Hand.R:0.10/0
+S1_limbs_FK  MSTR-Pelvis          l1 ndef=372 nall=1708 rigid=372 | Pelvis:0.10/0.00 Spine1:0.10/0.00 Spine2:0.10/0.00 Spine3:0.10/0.00 Neck:0.10/0.00 Head:0.10/0.00 Clavicle.L:0.10/0.00 Upperarm1.L:0.10/0.00 Forearm1.L:0.10/0.00 Hand.L:0.10/0.00 Thigh1.L:0.10/0.00 Shin1.L:0.10/0.00 Foot.L:0.10/0.00 Toe.L:0.10/0.00 Hand.R:0.10/0
+S1_limbs_FK  MSTR-Pelvis          l2 ndef=372 nall=1706 rigid=372 | Pelvis:0.10/0.00 Spine1:0.10/0.00 Spine2:0.10/0.00 Spine3:0.10/0.00 Neck:0.10/0.00 Head:0.10/0.00 Clavicle.L:0.10/0.00 Upperarm1.L:0.10/0.00 Forearm1.L:0.10/0.00 Hand.L:0.10/0.00 Thigh1.L:0.10/0.00 Shin1.L:0.10/0.00 Foot.L:0.10/0.00 Toe.L:0.10/0.00 Hand.R:0.10/0
+S1_limbs_FK  MSTR-Hips            l0 ndef=25 nall=87 rigid=22 | Pelvis:0.10/0.00 Spine1:0.10/4.79 Spine2:0.00/0.15 Spine3:0.00/0.15 Neck:0.00/0.15 Thigh1.L:0.10/0.00 Shin1.L:0.10/0.00 Foot.L:0.10/0.00 Toe.L:0.10/0.00 Foot.R:0.10/0.00 | mesh body 0.08 jeans 1.00 top 0.49 shoes 1.00
+S1_limbs_FK  MSTR-Hips            l1 ndef=22 nall=84 rigid=22 | Pelvis:0.10/0.00 Spine1:0.10/0.15 Thigh1.L:0.10/0.00 Shin1.L:0.10/0.00 Foot.L:0.10/0.00 Toe.L:0.10/0.00 Foot.R:0.10/0.00 | mesh body 0.08 jeans 1.00 top 0.57 shoes 1.00
+S1_limbs_FK  MSTR-Hips            l2 ndef=25 nall=87 rigid=22 | Pelvis:0.10/0.00 Spine1:0.10/4.88 Thigh1.L:0.10/0.00 Shin1.L:0.10/0.00 Foot.L:0.10/0.00 Toe.L:0.10/0.00 Foot.R:0.10/0.00 | mesh body 0.08 jeans 1.00 top 0.47 shoes 1.00

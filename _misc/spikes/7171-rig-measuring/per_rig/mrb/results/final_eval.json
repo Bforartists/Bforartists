@@ -1,0 +1,540 @@
+{
+ "sky": {
+  "V0 frozen (reanalysed)": {
+   "A": 21,
+   "Aq": 22,
+   "B": 21,
+   "body_ok": false,
+   "mirror": 2,
+   "mirror_truth": 2,
+   "mirror_den": 8,
+   "miss": [
+    [
+     "hips",
+     "torso",
+     "hips"
+    ]
+   ]
+  },
+  "RULE": {
+   "A": 21,
+   "Aq": 22,
+   "B": 21,
+   "body_ok": false,
+   "mirror": 2,
+   "mirror_truth": 2,
+   "mirror_den": 8,
+   "miss": [
+    [
+     "hips",
+     "torso",
+     "hips"
+    ]
+   ]
+  }
+ },
+ "rigify": {
+  "V0 frozen (reanalysed)": {
+   "A": 18,
+   "Aq": 20,
+   "B": 18,
+   "body_ok": true,
+   "mirror": 6,
+   "mirror_truth": 6,
+   "mirror_den": 8,
+   "miss": [
+    [
+     "hips",
+     "hips",
+     "torso"
+    ],
+    [
+     "spine1",
+     null,
+     "root"
+    ],
+    [
+     "spine2",
+     null,
+     "spine_fk.002"
+    ],
+    [
+     "spine3",
+     "chest",
+     "spine_fk.003"
+    ]
+   ]
+  },
+  "RULE": {
+   "A": 18,
+   "Aq": 20,
+   "B": 18,
+   "body_ok": true,
+   "mirror": 6,
+   "mirror_truth": 6,
+   "mirror_den": 8,
+   "miss": [
+    [
+     "hips",
+     "hips",
+     "torso"
+    ],
+    [
+     "spine1",
+     null,
+     "root"
+    ],
+    [
+     "spine2",
+     null,
+     "spine_fk.002"
+    ],
+    [
+     "spine3",
+     "chest",
+     "spine_fk.003"
+    ]
+   ]
+  }
+ },
+ "mixamo": {
+  "V0 frozen (reanalysed)": {
+   "A": 22,
+   "Aq": 22,
+   "B": 18,
+   "body_ok": true,
+   "mirror": 8,
+   "mirror_truth": 8,
+   "mirror_den": 8,
+   "miss": []
+  },
+  "RULE": {
+   "A": 22,
+   "Aq": 22,
+   "B": 18,
+   "body_ok": true,
+   "mirror": 8,
+   "mirror_truth": 8,
+   "mirror_den": 8,
+   "miss": []
+  }
+ },
+ "cartoon": {
+  "V0 frozen (reanalysed)": {
+   "A": 5,
+   "Aq": 22,
+   "B": 4,
+   "body_ok": true,
+   "mirror": 2,
+   "mirror_truth": 7,
+   "mirror_den": 8,
+   "miss": [
+    [
+     "hips",
+     "hips",
+     "MCH-hips.flex"
+    ],
+    [
+     "spine1",
+     "spine",
+     "MCH-spine.flex"
+    ],
+    [
+     "spine2",
+     "ribs",
+     "MCH-ribs.flex"
+    ],
+    [
+     "neck",
+     "neck",
+     "MCH-neck"
+    ],
+    [
+     "head",
+     "head",
+     "MCH-head.001"
+    ],
+    [
+     "clav_L",
+     "shoulder.L",
+     "DEF-shoulder.L"
+    ],
+    [
+     "farm_L",
+     "forearm.L",
+     "DEF-forearm.L.01"
+    ],
+    [
+     "hand_L",
+     "hand.L",
+     "DEF-hand.L"
+    ],
+    [
+     "shin_L",
+     "shin.L",
+     "DEF-shin.L.01"
+    ],
+    [
+     "foot_L",
+     "foot.L",
+     "DEF-foot.L"
+    ],
+    [
+     "toe_L",
+     "toe.L",
+     "DEF-toe.L"
+    ],
+    [
+     "clav_R",
+     "shoulder.R",
+     "DEF-shoulder.R"
+    ],
+    [
+     "farm_R",
+     "forearm.R",
+     "DEF-forearm.R.01"
+    ],
+    [
+     "hand_R",
+     "hand.R",
+     "DEF-hand.R"
+    ],
+    [
+     "shin_R",
+     "shin.R",
+     "DEF-shin.R.01"
+    ],
+    [
+     "foot_R",
+     "foot.R",
+     "DEF-foot.R"
+    ],
+    [
+     "toe_R",
+     "toe.R",
+     "DEF-toe.R"
+    ]
+   ]
+  },
+  "RULE": {
+   "A": 20,
+   "Aq": 22,
+   "B": 19,
+   "body_ok": true,
+   "mirror": 7,
+   "mirror_truth": 7,
+   "mirror_den": 8,
+   "miss": [
+    [
+     "spine2",
+     "ribs",
+     "MCH-ribs.flex"
+    ],
+    [
+     "head",
+     "head",
+     "MCH-head.001"
+    ]
+   ]
+  }
+ },
+ "bm_jack": {
+  "V0 frozen (reanalysed)": {
+   "A": 20,
+   "Aq": 21,
+   "B": 20,
+   "body_ok": true,
+   "mirror": 7,
+   "mirror_truth": 7,
+   "mirror_den": 8,
+   "miss": [
+    [
+     "spine1",
+     "hips",
+     "torso"
+    ],
+    [
+     "spine2",
+     "chest",
+     "torso"
+    ]
+   ]
+  },
+  "RULE": {
+   "A": 21,
+   "Aq": 22,
+   "B": 21,
+   "body_ok": true,
+   "mirror": 7,
+   "mirror_truth": 7,
+   "mirror_den": 8,
+   "miss": [
+    [
+     "spine1",
+     "hips",
+     "torso"
+    ]
+   ]
+  }
+ },
+ "bm_jill": {
+  "V0 frozen (reanalysed)": {
+   "A": 18,
+   "Aq": 21,
+   "B": 18,
+   "body_ok": true,
+   "mirror": 7,
+   "mirror_truth": 7,
+   "mirror_den": 8,
+   "miss": [
+    [
+     "spine1",
+     "hips",
+     "torso"
+    ],
+    [
+     "spine2",
+     "chest",
+     "torso"
+    ],
+    [
+     "spine3",
+     "chest",
+     "torso"
+    ],
+    [
+     "head",
+     "head",
+     "torso"
+    ]
+   ]
+  },
+  "RULE": {
+   "A": 21,
+   "Aq": 22,
+   "B": 21,
+   "body_ok": true,
+   "mirror": 7,
+   "mirror_truth": 7,
+   "mirror_den": 8,
+   "miss": [
+    [
+     "spine1",
+     "hips",
+     "torso"
+    ]
+   ]
+  }
+ },
+ "mrb": {
+  "V0 frozen (reanalysed)": {
+   "A": 18,
+   "Aq": 20,
+   "B": 16,
+   "body_ok": true,
+   "mirror": 6,
+   "mirror_truth": 6,
+   "mirror_den": 8,
+   "miss": [
+    [
+     "spine1",
+     "lowerSpine",
+     "bodyRoot"
+    ],
+    [
+     "spine2",
+     "lowerSpine",
+     "root"
+    ],
+    [
+     "neck",
+     "lowerNeck",
+     "root"
+    ],
+    [
+     "head",
+     "head",
+     "root"
+    ]
+   ]
+  },
+  "RULE": {
+   "A": 22,
+   "Aq": 22,
+   "B": 19,
+   "body_ok": true,
+   "mirror": 6,
+   "mirror_truth": 6,
+   "mirror_den": 8,
+   "miss": []
+  }
+ },
+ "doll": {
+  "V0 frozen (reanalysed)": {
+   "A": 17,
+   "Aq": 22,
+   "B": 8,
+   "body_ok": false,
+   "mirror": 6,
+   "mirror_truth": 8,
+   "mirror_den": 8,
+   "miss": [
+    [
+     "hips",
+     "waist.001",
+     "waist"
+    ],
+    [
+     "foot_L",
+     "foot.L",
+     "heelroll.L"
+    ],
+    [
+     "toe_L",
+     "Toe.L",
+     "Bone.013"
+    ],
+    [
+     "foot_R",
+     "foot.R",
+     "heelroll.R.001"
+    ],
+    [
+     "toe_R",
+     "toe.R",
+     "Bone.014"
+    ]
+   ]
+  },
+  "RULE": {
+   "A": 18,
+   "Aq": 22,
+   "B": 9,
+   "body_ok": false,
+   "mirror": 6,
+   "mirror_truth": 8,
+   "mirror_den": 8,
+   "miss": [
+    [
+     "foot_L",
+     "foot.L",
+     "heelroll.L"
+    ],
+    [
+     "toe_L",
+     "Toe.L",
+     "Bone.013"
+    ],
+    [
+     "foot_R",
+     "foot.R",
+     "heelroll.R.001"
+    ],
+    [
+     "toe_R",
+     "toe.R",
+     "Bone.014"
+    ]
+   ]
+  }
+ },
+ "rain": {
+  "V0 frozen (reanalysed)": {
+   "A": 14,
+   "Aq": 19,
+   "B": 14,
+   "body_ok": false,
+   "mirror": 4,
+   "mirror_truth": 5,
+   "mirror_den": 8,
+   "miss": [
+    [
+     "hips",
+     "MSTR-Pelvis",
+     "DEF-Pelvis"
+    ],
+    [
+     "spine1",
+     "FK-Spine",
+     "DEF-Spine1"
+    ],
+    [
+     "spine2",
+     "FK-RibCage",
+     "DEF-Spine2"
+    ],
+    [
+     "spine3",
+     "FK-Chest",
+     "DEF-Spine3"
+    ],
+    [
+     "hand_L",
+     "FK-Hand.L",
+     "DEF-Hand.L"
+    ],
+    [
+     "thigh_L",
+     "FK-Thigh.L",
+     "Root_Leg.L"
+    ],
+    [
+     "hand_R",
+     "FK-Hand.R",
+     "DEF-Hand.R"
+    ],
+    [
+     "thigh_R",
+     "FK-Thigh.R",
+     "Root_Leg.R"
+    ]
+   ]
+  },
+  "RULE": {
+   "A": 15,
+   "Aq": 22,
+   "B": 15,
+   "body_ok": false,
+   "mirror": 4,
+   "mirror_truth": 5,
+   "mirror_den": 8,
+   "miss": [
+    [
+     "hips",
+     "MSTR-Pelvis",
+     "STR-Spine1"
+    ],
+    [
+     "spine1",
+     "FK-Spine",
+     "FK-Spine_Child"
+    ],
+    [
+     "spine3",
+     "FK-Chest",
+     "FK-Chest_Child"
+    ],
+    [
+     "hand_L",
+     "FK-Hand.L",
+     "STR-Forearm3.L"
+    ],
+    [
+     "thigh_L",
+     "FK-Thigh.L",
+     "Root_Leg.L"
+    ],
+    [
+     "hand_R",
+     "FK-Hand.R",
+     "STR-Forearm3.R"
+    ],
+    [
+     "thigh_R",
+     "FK-Thigh.R",
+     "Root_Leg.R"
+    ]
+   ]
+  }
+ }
+}

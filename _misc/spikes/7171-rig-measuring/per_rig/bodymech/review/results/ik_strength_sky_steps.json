@@ -1,0 +1,362 @@
+{
+ "loc0.005:sky:D:/bfa_spikes_work/7171-measure/per_rig/bodymech/review/results/": {
+  "IK_foot.R": {
+   "ctrl": "IK_foot.R",
+   "state": 0,
+   "axis": 1,
+   "end": "DEF_shin_cap.R",
+   "nchain": 2,
+   "s_inv": 22.183,
+   "s_rel": 33.433,
+   "end_ratio": 1.0,
+   "nud": 0.005871421098709107
+  },
+  "IK_foot_assistant.R": {
+   "ctrl": "IK_foot_assistant.R",
+   "state": 0,
+   "axis": 1,
+   "end": "DEF_shin_cap.R",
+   "nchain": 2,
+   "s_inv": 6.011,
+   "s_rel": 9.026,
+   "end_ratio": 1.0,
+   "nud": 0.005871421098709107
+  },
+  "IK_foot.L": {
+   "ctrl": "IK_foot.L",
+   "state": 0,
+   "axis": 1,
+   "end": "DEF_shin_cap.L",
+   "nchain": 2,
+   "s_inv": 22.183,
+   "s_rel": 33.433,
+   "end_ratio": 1.0,
+   "nud": 0.005871421098709107
+  },
+  "IK_foot_assistant.L": {
+   "ctrl": "IK_foot_assistant.L",
+   "state": 0,
+   "axis": 1,
+   "end": "DEF_shin_cap.L",
+   "nchain": 2,
+   "s_inv": 6.011,
+   "s_rel": 9.026,
+   "end_ratio": 1.0,
+   "nud": 0.005871421098709107
+  },
+  "IK_hand.L": {
+   "ctrl": "IK_hand.L",
+   "state": 1,
+   "axis": 0,
+   "end": "DEF_hand.L",
+   "nchain": 2,
+   "s_inv": 1.363,
+   "s_rel": 2.005,
+   "end_ratio": 1.0,
+   "nud": 0.005871421098709107
+  },
+  "IK_hand_assistant.L": {
+   "ctrl": "IK_hand_assistant.L",
+   "state": 1,
+   "axis": 1,
+   "end": "DEF_hand.L",
+   "nchain": 2,
+   "s_inv": 1.363,
+   "s_rel": 2.005,
+   "end_ratio": 1.0,
+   "nud": 0.005871421098709107
+  },
+  "IK_hand.R": {
+   "ctrl": "IK_hand.R",
+   "state": 1,
+   "axis": 0,
+   "end": "DEF_forearm_cap.R",
+   "nchain": 2,
+   "s_inv": 19.889,
+   "s_rel": 29.345,
+   "end_ratio": 1.0,
+   "nud": 0.005871421098709107
+  },
+  "IK_hand_assistant.R": {
+   "ctrl": "IK_hand_assistant.R",
+   "state": 1,
+   "axis": 1,
+   "end": "DEF_forearm_cap.R",
+   "nchain": 2,
+   "s_inv": 1.363,
+   "s_rel": 2.006,
+   "end_ratio": 1.0,
+   "nud": 0.005871421098709107
+  }
+ },
+ "loc0.01:sky:D:/bfa_spikes_work/7171-measure/per_rig/bodymech/review/results/": {
+  "IK_foot.R": {
+   "ctrl": "IK_foot.R",
+   "state": 0,
+   "axis": 1,
+   "end": "DEF_shin_cap.R",
+   "nchain": 2,
+   "s_inv": 16.792,
+   "s_rel": 25.298,
+   "end_ratio": 1.0,
+   "nud": 0.011742842197418214
+  },
+  "IK_foot_assistant.R": {
+   "ctrl": "IK_foot_assistant.R",
+   "state": 0,
+   "axis": 1,
+   "end": "DEF_shin_cap.R",
+   "nchain": 2,
+   "s_inv": 3.007,
+   "s_rel": 4.493,
+   "end_ratio": 1.0,
+   "nud": 0.011742842197418214
+  },
+  "IK_foot.L": {
+   "ctrl": "IK_foot.L",
+   "state": 0,
+   "axis": 1,
+   "end": "DEF_shin_cap.L",
+   "nchain": 2,
+   "s_inv": 16.792,
+   "s_rel": 25.298,
+   "end_ratio": 1.0,
+   "nud": 0.011742842197418214
+  },
+  "IK_foot_assistant.L": {
+   "ctrl": "IK_foot_assistant.L",
+   "state": 0,
+   "axis": 1,
+   "end": "DEF_shin_cap.L",
+   "nchain": 2,
+   "s_inv": 3.007,
+   "s_rel": 4.493,
+   "end_ratio": 1.0,
+   "nud": 0.011742842197418214
+  },
+  "IK_hand.L": {
+   "ctrl": "IK_hand.L",
+   "state": 1,
+   "axis": 0,
+   "end": "DEF_hand.L",
+   "nchain": 2,
+   "s_inv": 0.682,
+   "s_rel": 1.002,
+   "end_ratio": 1.0,
+   "nud": 0.011742842197418214
+  },
+  "IK_hand_assistant.L": {
+   "ctrl": "IK_hand_assistant.L",
+   "state": 1,
+   "axis": 1,
+   "end": "DEF_hand.L",
+   "nchain": 2,
+   "s_inv": 0.682,
+   "s_rel": 1.002,
+   "end_ratio": 1.0,
+   "nud": 0.011742842197418214
+  },
+  "IK_hand.R": {
+   "ctrl": "IK_hand.R",
+   "state": 1,
+   "axis": 0,
+   "end": "DEF_forearm_cap.R",
+   "nchain": 2,
+   "s_inv": 14.392,
+   "s_rel": 21.229,
+   "end_ratio": 1.0,
+   "nud": 0.011742842197418214
+  },
+  "IK_hand_assistant.R": {
+   "ctrl": "IK_hand_assistant.R",
+   "state": 1,
+   "axis": 1,
+   "end": "DEF_forearm_cap.R",
+   "nchain": 2,
+   "s_inv": 0.683,
+   "s_rel": 1.002,
+   "end_ratio": 1.0,
+   "nud": 0.011742842197418214
+  }
+ },
+ "loc0.02:sky:D:/bfa_spikes_work/7171-measure/per_rig/bodymech/review/results/": {
+  "IK_foot.R": {
+   "ctrl": "IK_foot.R",
+   "state": 0,
+   "axis": 1,
+   "end": "DEF_shin_cap.R",
+   "nchain": 2,
+   "s_inv": 12.473,
+   "s_rel": 18.781,
+   "end_ratio": 1.0,
+   "nud": 0.023485684394836427
+  },
+  "IK_foot_assistant.R": {
+   "ctrl": "IK_foot_assistant.R",
+   "state": 0,
+   "axis": 1,
+   "end": "DEF_shin_cap.R",
+   "nchain": 2,
+   "s_inv": 1.505,
+   "s_rel": 2.227,
+   "end_ratio": 1.0,
+   "nud": 0.023485684394836427
+  },
+  "IK_foot.L": {
+   "ctrl": "IK_foot.L",
+   "state": 0,
+   "axis": 1,
+   "end": "DEF_shin_cap.L",
+   "nchain": 2,
+   "s_inv": 12.473,
+   "s_rel": 18.781,
+   "end_ratio": 1.0,
+   "nud": 0.023485684394836427
+  },
+  "IK_foot_assistant.L": {
+   "ctrl": "IK_foot_assistant.L",
+   "state": 0,
+   "axis": 1,
+   "end": "DEF_shin_cap.L",
+   "nchain": 2,
+   "s_inv": 1.505,
+   "s_rel": 2.227,
+   "end_ratio": 1.0,
+   "nud": 0.023485684394836427
+  },
+  "IK_hand.L": {
+   "ctrl": "IK_hand.L",
+   "state": 1,
+   "axis": 0,
+   "end": "DEF_hand.L",
+   "nchain": 2,
+   "s_inv": 0.342,
+   "s_rel": 0.5,
+   "end_ratio": 1.0,
+   "nud": 0.023485684394836427
+  },
+  "IK_hand_assistant.L": {
+   "ctrl": "IK_hand_assistant.L",
+   "state": 1,
+   "axis": 1,
+   "end": "DEF_hand.L",
+   "nchain": 2,
+   "s_inv": 0.342,
+   "s_rel": 0.5,
+   "end_ratio": 1.0,
+   "nud": 0.023485684394836427
+  },
+  "IK_hand.R": {
+   "ctrl": "IK_hand.R",
+   "state": 1,
+   "axis": 0,
+   "end": "DEF_forearm_cap.R",
+   "nchain": 2,
+   "s_inv": 10.362,
+   "s_rel": 15.276,
+   "end_ratio": 1.0,
+   "nud": 0.023485684394836427
+  },
+  "IK_hand_assistant.R": {
+   "ctrl": "IK_hand_assistant.R",
+   "state": 1,
+   "axis": 1,
+   "end": "DEF_forearm_cap.R",
+   "nchain": 2,
+   "s_inv": 0.342,
+   "s_rel": 0.5,
+   "end_ratio": 1.0,
+   "nud": 0.023485684394836427
+  }
+ },
+ "loc0.05:sky:D:/bfa_spikes_work/7171-measure/per_rig/bodymech/review/results/": {
+  "IK_foot.R": {
+   "ctrl": "IK_foot.R",
+   "state": 0,
+   "axis": 1,
+   "end": "DEF_shin_cap.R",
+   "nchain": 2,
+   "s_inv": 8.279,
+   "s_rel": 12.451,
+   "end_ratio": 1.0,
+   "nud": 0.058714210987091064
+  },
+  "IK_foot_assistant.R": {
+   "ctrl": "IK_foot_assistant.R",
+   "state": 0,
+   "axis": 1,
+   "end": "DEF_shin_cap.R",
+   "nchain": 2,
+   "s_inv": 0.603,
+   "s_rel": 0.869,
+   "end_ratio": 1.0,
+   "nud": 0.058714210987091064
+  },
+  "IK_foot.L": {
+   "ctrl": "IK_foot.L",
+   "state": 0,
+   "axis": 1,
+   "end": "DEF_shin_cap.L",
+   "nchain": 2,
+   "s_inv": 8.279,
+   "s_rel": 12.451,
+   "end_ratio": 1.0,
+   "nud": 0.058714210987091064
+  },
+  "IK_foot_assistant.L": {
+   "ctrl": "IK_foot_assistant.L",
+   "state": 0,
+   "axis": 1,
+   "end": "DEF_shin_cap.L",
+   "nchain": 2,
+   "s_inv": 0.603,
+   "s_rel": 0.869,
+   "end_ratio": 1.0,
+   "nud": 0.058714210987091064
+  },
+  "IK_hand.L": {
+   "ctrl": "IK_hand.L",
+   "state": 1,
+   "axis": 0,
+   "end": "DEF_hand.L",
+   "nchain": 2,
+   "s_inv": 0.138,
+   "s_rel": 0.198,
+   "end_ratio": 1.0,
+   "nud": 0.058714210987091064
+  },
+  "IK_hand_assistant.L": {
+   "ctrl": "IK_hand_assistant.L",
+   "state": 1,
+   "axis": 1,
+   "end": "DEF_hand.L",
+   "nchain": 2,
+   "s_inv": 0.138,
+   "s_rel": 0.198,
+   "end_ratio": 1.0,
+   "nud": 0.058714210987091064
+  },
+  "IK_hand.R": {
+   "ctrl": "IK_hand.R",
+   "state": 1,
+   "axis": 0,
+   "end": "DEF_forearm_cap.R",
+   "nchain": 2,
+   "s_inv": 6.704,
+   "s_rel": 9.867,
+   "end_ratio": 1.0,
+   "nud": 0.058714210987091064
+  },
+  "IK_hand_assistant.R": {
+   "ctrl": "IK_hand_assistant.R",
+   "state": 1,
+   "axis": 1,
+   "end": "DEF_forearm_cap.R",
+   "nchain": 2,
+   "s_inv": 0.138,
+   "s_rel": 0.198,
+   "end_ratio": 1.0,
+   "nud": 0.058714210987091064
+  }
+ }
+}

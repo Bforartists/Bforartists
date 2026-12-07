@@ -1,0 +1,99 @@
+cartoon switch sources: 14  flipped together in state 1 (changes_influence): 14
+  spine          auto_rotate      value 1.0 alt 0.0 changes_infl True state_id 2 moved_max_pos 0.0051 n_infl 2
+  spine          bend_alpha       value 0.5 alt 1.0 changes_infl True state_id 3 moved_max_pos 0.0159 n_infl 1
+  torso          pivot_slide      value 0.3333333333333333 alt 1.0 changes_infl True state_id 4 moved_max_pos 0.3899 n_infl 6
+  thigh.L        isolate          value 0.0 alt 1.0 changes_infl True state_id 5 moved_max_pos 0.0000 n_infl 1
+  foot_ik.L      ikfk_switch      value 1.0 alt 0.0 changes_infl True state_id 6 moved_max_pos 0.1584 n_infl 4
+  thigh.R        isolate          value 0.0 alt 1.0 changes_infl True state_id 7 moved_max_pos 0.0000 n_infl 1
+  foot_ik.R      ikfk_switch      value 1.0 alt 0.0 changes_infl True state_id 8 moved_max_pos 0.3731 n_infl 4
+  head           neck_follow      value 1.0 alt 2.0 changes_infl True state_id 9 moved_max_pos 0.0109 n_infl 1
+  head           isolate          value 0.0 alt 1.0 changes_infl True state_id 10 moved_max_pos 0.0221 n_infl 1
+  head           inf_extent       value 0.5 alt 1.0 changes_infl True state_id 11 moved_max_pos 0.0055 n_infl 3
+  upper_arm.L    isolate          value 0.0 alt 1.0 changes_infl True state_id 12 moved_max_pos 0.0000 n_infl 1
+  hand_ik.L      ikfk_switch      value 1.0 alt 0.0 changes_infl True state_id 13 moved_max_pos 0.2443 n_infl 3
+  upper_arm.R    isolate          value 0.0 alt 1.0 changes_infl True state_id 14 moved_max_pos 0.0000 n_infl 1
+  hand_ik.R      ikfk_switch      value 1.0 alt 0.0 changes_infl True state_id 15 moved_max_pos 0.3368 n_infl 3
+
+IK discovery from IK constraints (subtarget/pole -> itself if shaped, else nearest shaped ancestor):
+  sky      4 IK constraints
+      owner IK_shin.L                  subtarget IK_ankle.L                 -> control IK_instep.L            chain 2 infl 1.0 driven False owner_deform False
+      owner IK_shin.R                  subtarget IK_ankle.R                 -> control IK_instep.R            chain 2 infl 1.0 driven False owner_deform False
+      owner IK_forearm.L               subtarget IK_hand_assistant.L        -> control IK_hand.L              chain 2 infl 1.0 driven False owner_deform False
+      owner IK_forearm.R               subtarget IK_hand_assistant.R        -> control IK_hand.R              chain 2 infl 1.0 driven False owner_deform False
+      poles -> ['knee_pole.L', 'knee_pole.R', 'elbow_pole.L', 'elbow_pole.R']
+  rigify   8 IK constraints
+      owner MCH-shin_ik.L              subtarget MCH-thigh_ik_target.L      -> control foot_spin_ik.L         chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-shin_ik.L              subtarget MCH-thigh_ik_target.L      -> control foot_spin_ik.L         chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-shin_ik.R              subtarget MCH-thigh_ik_target.R      -> control foot_spin_ik.R         chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-shin_ik.R              subtarget MCH-thigh_ik_target.R      -> control foot_spin_ik.R         chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-forearm_ik.L           subtarget MCH-upper_arm_ik_target.L  -> control hand_ik.L              chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-forearm_ik.L           subtarget MCH-upper_arm_ik_target.L  -> control hand_ik.L              chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-forearm_ik.R           subtarget MCH-upper_arm_ik_target.R  -> control hand_ik.R              chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-forearm_ik.R           subtarget MCH-upper_arm_ik_target.R  -> control hand_ik.R              chain 2 infl 1.0 driven False owner_deform False
+      poles -> ['thigh_ik_target.L', 'thigh_ik_target.R', 'upper_arm_ik_target.L', 'upper_arm_ik_target.R']
+  mixamo   0 IK constraints
+      poles -> []
+  cartoon  4 IK constraints
+      owner MCH-forearm_ik.L           subtarget hand_ik.L                  -> control hand_ik.L              chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-forearm_ik.R           subtarget hand_ik.R                  -> control hand_ik.R              chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-shin_ik.L              subtarget MCH-foot_ik_target.L       -> control foot_ik.L              chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-shin_ik.R              subtarget MCH-foot_ik_target.R       -> control foot_ik.R              chain 2 infl 1.0 driven False owner_deform False
+      poles -> ['upper_arm_pole.L', 'upper_arm_pole.R', 'thigh_pole.L', 'thigh_pole.R']
+  bm_jack  8 IK constraints
+      owner MCH-forearm_ik.L           subtarget MCH-upper_arm_ik_target.L  -> control hand_ik.L              chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-forearm_ik.L           subtarget MCH-upper_arm_ik_target.L  -> control hand_ik.L              chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-forearm_ik.R           subtarget MCH-upper_arm_ik_target.R  -> control hand_ik.R              chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-forearm_ik.R           subtarget MCH-upper_arm_ik_target.R  -> control hand_ik.R              chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-shin_ik.L              subtarget MCH-thigh_ik_target.L      -> control foot_heel_ik.L         chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-shin_ik.L              subtarget MCH-thigh_ik_target.L      -> control foot_heel_ik.L         chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-shin_ik.R              subtarget MCH-thigh_ik_target.R      -> control foot_heel_ik.R         chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-shin_ik.R              subtarget MCH-thigh_ik_target.R      -> control foot_heel_ik.R         chain 2 infl 1.0 driven False owner_deform False
+      poles -> ['upper_arm_ik_target.L', 'upper_arm_ik_target.R', 'thigh_ik_target.L', 'thigh_ik_target.R']
+  bm_jill  8 IK constraints
+      owner MCH-forearm_ik.L           subtarget MCH-upper_arm_ik_target.L  -> control hand_ik.L              chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-forearm_ik.L           subtarget MCH-upper_arm_ik_target.L  -> control hand_ik.L              chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-forearm_ik.R           subtarget MCH-upper_arm_ik_target.R  -> control hand_ik.R              chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-forearm_ik.R           subtarget MCH-upper_arm_ik_target.R  -> control hand_ik.R              chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-shin_ik.L              subtarget MCH-thigh_ik_target.L      -> control foot_heel_ik.L         chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-shin_ik.L              subtarget MCH-thigh_ik_target.L      -> control foot_heel_ik.L         chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-shin_ik.R              subtarget MCH-thigh_ik_target.R      -> control foot_heel_ik.R         chain 2 infl 1.0 driven False owner_deform False
+      owner MCH-shin_ik.R              subtarget MCH-thigh_ik_target.R      -> control foot_heel_ik.R         chain 2 infl 1.0 driven False owner_deform False
+      poles -> ['upper_arm_ik_target.L', 'upper_arm_ik_target.R', 'thigh_ik_target.L', 'thigh_ik_target.R']
+  mrb      17 IK constraints
+      owner tongueRoot                 subtarget tongueRootCont             -> control jaw                    chain 1 infl 1.0 driven False owner_deform True
+      owner tongueMid                  subtarget tongueMidCont              -> control jaw                    chain 1 infl 1.0 driven False owner_deform True
+      owner tongueTip                  subtarget tongueTipCont              -> control jaw                    chain 1 infl 1.0 driven False owner_deform True
+      owner L_ringTip                  subtarget L_ringIK                   -> control L_ring                 chain 3 infl 1.0 driven False owner_deform True
+      owner L_indexTip                 subtarget L_indexIK                  -> control L_index                chain 3 infl 1.0 driven False owner_deform True
+      owner L_pinkyTip                 subtarget L_pinkyIK                  -> control L_pinky                chain 3 infl 1.0 driven False owner_deform True
+      owner L_forearmIK                subtarget L_handIK                   -> control L_handIK               chain 2 infl 1.0 driven False owner_deform True
+      owner R_ringTip                  subtarget R_ringIK                   -> control R_ring                 chain 3 infl 1.0 driven False owner_deform True
+      owner R_indexTip                 subtarget R_indexIK                  -> control R_index                chain 3 infl 1.0 driven False owner_deform True
+      owner R_pinkyTip                 subtarget R_pinkyIK                  -> control R_pinky                chain 3 infl 1.0 driven False owner_deform True
+      owner R_forearmIK                subtarget R_handIK                   -> control R_handIK               chain 2 infl 1.0 driven False owner_deform True
+      owner L_shinIK                   subtarget L_legIK_target             -> control L_footIK_target        chain 2 infl 1.0 driven False owner_deform True
+      owner L_footIK                   subtarget L_footIK_target            -> control L_footIK_target        chain 1 infl 1.0 driven False owner_deform True
+      owner L_toeIK                    subtarget L_toeIK_target             -> control L_footIK_cont          chain 1 infl 1.0 driven False owner_deform True
+      owner R_shinIK                   subtarget R_legIK_target             -> control R_footIK_target        chain 2 infl 1.0 driven False owner_deform True
+      owner R_footIK                   subtarget R_footIK_target            -> control R_footIK_target        chain 1 infl 1.0 driven False owner_deform True
+      owner R_toeIK                    subtarget R_toeIK_target             -> control R_footIK_cont          chain 1 infl 1.0 driven False owner_deform True
+      poles -> ['L_armPV', 'R_armPV', 'L_legPV', 'R_legPV']
+  doll     11 IK constraints
+      owner arm.L                      subtarget elbow.L                    -> control shoulder.L             chain 1 infl 0.0 driven True owner_deform True
+      owner forearm.L                  subtarget handIK.L                   -> control shoulder.L             chain 2 infl 0.0 driven True owner_deform True
+      owner arm.R.001                  subtarget elbow.R.001                -> control chest                  chain 1 infl 0.0 driven False owner_deform True
+      owner lap.L                      subtarget kneetarget.L               -> control kneetarget.L           chain 1 infl 0.0 driven True owner_deform True
+      owner leg.L                      subtarget Bone.004                   -> control footroll.L             chain 2 infl 0.0 driven True owner_deform True
+      owner foot.L                     subtarget IKfoot.L                   -> control toeroll.L              chain 1 infl 1.0 driven False owner_deform True
+      owner Toe.L                      subtarget IKtoe.L                    -> control Bone.013               chain 1 infl 1.0 driven False owner_deform True
+      owner lap.R.001                  subtarget kneetarget.R.001           -> control kneetarget.R.001       chain 1 infl 0.0 driven True owner_deform True
+      owner leg.R.001                  subtarget Bone.007                   -> control footroll.R.001         chain 2 infl 0.0 driven True owner_deform True
+      owner foot.R                     subtarget IKfoot.R.001               -> control toeroll.R.001          chain 1 infl 1.0 driven False owner_deform True
+      owner toe.R                      subtarget IKtoe.R.001                -> control Bone.014               chain 1 infl 1.0 driven False owner_deform True
+      poles -> ['arm.L.001', 'Bone.005', 'Bone.005']
+  rain     4 IK constraints
+      owner IK-Shin.L                  subtarget IK-Foot.L                  -> control MSTR-Foot.L            chain 2 infl 1.0 driven False owner_deform False
+      owner IK-Shin.R                  subtarget IK-Foot.R                  -> control MSTR-Foot.R            chain 2 infl 1.0 driven False owner_deform False
+      owner IK-Forearm.L               subtarget IK-Hand_Loc.L              -> control IK-Hand.L              chain 2 infl 1.0 driven False owner_deform False
+      owner IK-Forearm.R               subtarget IK-Hand_Loc.R              -> control IK-Hand.R              chain 2 infl 1.0 driven False owner_deform False
+      poles -> ['IK-Pole-Shin.L', 'IK-Pole-Shin.R', 'IK-Pole-Forearm.L', 'IK-Pole-Forearm.R']

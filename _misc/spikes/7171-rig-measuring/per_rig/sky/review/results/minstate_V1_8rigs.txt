@@ -1,0 +1,8 @@
+sky      flips-in-state1 14 | A before 21 after 21 controls identical True | joints moved to a cheaper state  9 | joints still needing state 1 (all flips): ['hips']
+rigify   flips-in-state1 16 | A before 18 after 18 controls identical True | joints moved to a cheaper state 10 | joints still needing state 1 (all flips): ['spine2', 'spine3']
+mixamo   flips-in-state1  0 | A before 22 after 22 controls identical True | joints moved to a cheaper state  0 | joints still needing state 1 (all flips): []
+cartoon  flips-in-state1 14 | A before 21 after 21 controls identical True | joints moved to a cheaper state 14 | joints still needing state 1 (all flips): []
+bm_jack  flips-in-state1 14 | A before 20 after 20 controls identical True | joints moved to a cheaper state  8 | joints still needing state 1 (all flips): ['spine3']
+bm_jill  flips-in-state1 14 | A before 18 after 18 controls identical True | joints moved to a cheaper state  8 | joints still needing state 1 (all flips): []
+mrb      flips-in-state1  0 | A before 18 after 18 controls identical True | joints moved to a cheaper state  0 | joints still needing state 1 (all flips): []
+doll     flips-in-state1  0 | A before  6 after  6 controls identical True | joints moved to a cheaper state  0 | joints still needing state 1 (all flips): []

@@ -1,0 +1,244 @@
+[
+ {
+  "owner": "Properties_IKFK",
+  "prop": "ik_spine",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 2,
+  "newly_live": [
+   "IK-CTR-Spine1",
+   "IK-CTR-Spine2",
+   "IK-Spine1",
+   "IK-Spine2",
+   "MSTR-Chest",
+   "MSTR-Chest_Parent"
+  ],
+  "n_newly_live": 6,
+  "newly_dead": [
+   "FK-RibCage",
+   "FK-Spine"
+  ],
+  "n_newly_dead": 2,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [
+   "IK-CTR-Spine2"
+  ],
+  "classification": "IK/FK-like (IK controls swap with other controls)",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "Properties_IKFK",
+  "prop": "ik_arm_left",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 7,
+  "newly_live": [
+   "FK-Forearm.L",
+   "FK-Hand.L",
+   "FK-Upperarm.L",
+   "FK-Upperarm_Parent.L",
+   "HNG-Upperarm_Parent.L"
+  ],
+  "n_newly_live": 5,
+  "newly_dead": [
+   "IK-Forearm.L",
+   "IK-Hand.L",
+   "IK-Hand_Loc.L",
+   "IK-Hand_Parent.L",
+   "IK-P-Hand_Parent.L"
+  ],
+  "n_newly_dead": 5,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "swaps live controls, no IK control involved",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "Properties_IKFK",
+  "prop": "ik_stretch_arms",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 6,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "Properties_IKFK",
+  "prop": "ik_leg_left",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 4,
+  "newly_live": [
+   "FK-Foot.L",
+   "FK-Shin.L",
+   "FK-Thigh.L",
+   "FK-Thigh_Parent.L",
+   "HNG-Thigh.L"
+  ],
+  "n_newly_live": 5,
+  "newly_dead": [
+   "IK-Foot.L",
+   "IK-Shin.L",
+   "IK-TGT-Foot.L",
+   "IK-Thigh.L",
+   "IK-Toe.L",
+   "MSTR-Foot.L",
+   "MSTR-Foot_Parent.L",
+   "MSTR-P-Foot_Parent.L"
+  ],
+  "n_newly_dead": 12,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "swaps live controls, no IK control involved",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "Properties_IKFK",
+  "prop": "ik_stretch_spine",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 2,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "Properties_Face",
+  "prop": "sticky_eyesockets",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 32,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "Properties_Face",
+  "prop": "sticky_eyelids",
+  "default": 0.10000000149011612,
+  "alt": 1.0,
+  "n_driven_constraints": 28,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "Properties_IKFK",
+  "prop": "ik_stretch_legs",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 4,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [
+   "IK-Leg_Stretch.R"
+  ],
+  "n_newly_dead": 1,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "changes which controls are live",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": null,
+  "name": null,
+  "kind": "xform",
+  "note": "not measured per state (transform-channel switch: detected only)",
+  "src": [
+   "xform",
+   "RIG-rain",
+   "ACT-Lips_Corner.L",
+   "LOC_Z"
+  ]
+ },
+ {
+  "owner": null,
+  "name": null,
+  "kind": "xform",
+  "note": "not measured per state (transform-channel switch: detected only)",
+  "src": [
+   "xform",
+   "RIG-rain",
+   "ACT-Lips_Corner.R",
+   "LOC_Z"
+  ]
+ },
+ {
+  "owner": "Properties_IKFK",
+  "prop": "ik_arm_right",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 7,
+  "newly_live": [
+   "FK-Forearm.R",
+   "FK-Hand.R",
+   "FK-Upperarm.R",
+   "FK-Upperarm_Parent.R",
+   "HNG-Upperarm_Parent.R"
+  ],
+  "n_newly_live": 5,
+  "newly_dead": [
+   "IK-Forearm.R",
+   "IK-Hand.R",
+   "IK-Hand_Loc.R",
+   "IK-Hand_Parent.R",
+   "IK-P-Hand_Parent.R"
+  ],
+  "n_newly_dead": 5,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "swaps live controls, no IK control involved",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "Properties_IKFK",
+  "prop": "ik_leg_right",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 4,
+  "newly_live": [
+   "FK-Foot.R",
+   "FK-Shin.R",
+   "FK-Thigh.R",
+   "FK-Thigh_Parent.R",
+   "HNG-Thigh.R"
+  ],
+  "n_newly_live": 5,
+  "newly_dead": [
+   "IK-Foot.R",
+   "IK-Leg_Stretch.R",
+   "IK-Shin.R",
+   "IK-TGT-Foot.R",
+   "IK-Thigh.R",
+   "IK-Toe.R",
+   "MSTR-Foot.R",
+   "MSTR-Foot_Parent.R"
+  ],
+  "n_newly_dead": 13,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "swaps live controls, no IK control involved",
+  "default_state_has_live_ik_controls": false
+ }
+]

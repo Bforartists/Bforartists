@@ -1,0 +1,17 @@
+rigify head DEF-spine.006 truth {'head'} | par_t .50 -> head par 0.4976 | par_t .45 -> None par None
+rigify farm_L DEF-forearm.L truth {'forearm_fk.L'} | par_t .50 -> forearm_fk.L par 0.4956 | par_t .45 -> None par None
+rigify hand_L DEF-hand.L truth {'hand_fk.L'} | par_t .50 -> hand_fk.L par 0.4998 | par_t .45 -> None par None
+rigify shin_L DEF-shin.L truth {'shin_fk.L'} | par_t .50 -> shin_fk.L par 0.499 | par_t .45 -> None par None
+rigify foot_L DEF-foot.L truth {'foot_fk.L'} | par_t .50 -> foot_fk.L par 0.4594 | par_t .45 -> None par None
+rigify farm_R DEF-forearm.R truth {'forearm_fk.R'} | par_t .50 -> forearm_fk.R par 0.4956 | par_t .45 -> None par None
+rigify hand_R DEF-hand.R truth {'hand_fk.R'} | par_t .50 -> hand_fk.R par 0.4998 | par_t .45 -> None par None
+rigify shin_R DEF-shin.R truth {'shin_fk.R'} | par_t .50 -> shin_fk.R par 0.499 | par_t .45 -> None par None
+rigify foot_R DEF-foot.R truth {'foot_fk.R'} | par_t .50 -> foot_fk.R par 0.4594 | par_t .45 -> None par None
+bm_jack spine3 DEF-spine.003 truth {'chest'} | par_t .50 -> chest par 0.5 | par_t .45 -> None par None
+bm_jack head DEF-spine.006 truth {'head'} | par_t .50 -> head par 0.5 | par_t .45 -> None par None
+bm_jack farm_L DEF-forearm.L truth {'forearm_fk.L'} | par_t .50 -> forearm_fk.L par 0.4991 | par_t .45 -> None par None
+bm_jack hand_L DEF-hand.L truth {'hand_fk.L'} | par_t .50 -> hand_fk.L par 0.4996 | par_t .45 -> None par None
+bm_jack shin_L DEF-shin.L truth {'shin_fk.L'} | par_t .50 -> shin_fk.L par 0.4996 | par_t .45 -> None par None
+bm_jack farm_R DEF-forearm.R truth {'forearm_fk.R'} | par_t .50 -> forearm_fk.R par 0.4991 | par_t .45 -> None par None
+bm_jack hand_R DEF-hand.R truth {'hand_fk.R'} | par_t .50 -> hand_fk.R par 0.4996 | par_t .45 -> None par None
+bm_jack shin_R DEF-shin.R truth {'shin_fk.R'} | par_t .50 -> shin_fk.R par 0.4996 | par_t .45 -> None par None

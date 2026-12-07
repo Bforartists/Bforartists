@@ -1,0 +1,275 @@
+{
+ "ik_solver": "LEGACY",
+ "ik_param": null,
+ "ik_constraints": [
+  {
+   "bone": "IK_shin.L",
+   "target": "IK_ankle.L",
+   "pole": "knee_pole.L",
+   "pole_angle": -1.5707963705062866,
+   "chain": 2,
+   "iterations": 500,
+   "use_tail": true,
+   "use_stretch": true,
+   "influence": 1.0
+  },
+  {
+   "bone": "IK_shin.R",
+   "target": "IK_ankle.R",
+   "pole": "knee_pole.R",
+   "pole_angle": -1.5707963705062866,
+   "chain": 2,
+   "iterations": 500,
+   "use_tail": true,
+   "use_stretch": true,
+   "influence": 1.0
+  },
+  {
+   "bone": "IK_forearm.L",
+   "target": "IK_hand_assistant.L",
+   "pole": "elbow_pole.L",
+   "pole_angle": -3.1415927410125732,
+   "chain": 2,
+   "iterations": 500,
+   "use_tail": true,
+   "use_stretch": true,
+   "influence": 1.0
+  },
+  {
+   "bone": "IK_forearm.R",
+   "target": "IK_hand_assistant.R",
+   "pole": "elbow_pole.R",
+   "pole_angle": 0.0,
+   "chain": 2,
+   "iterations": 500,
+   "use_tail": true,
+   "use_stretch": true,
+   "influence": 1.0
+  }
+ ],
+ "rows": [
+  [
+   "knee_pole.L",
+   0.0025,
+   1,
+   0.00433
+  ],
+  [
+   "knee_pole.L",
+   0.0025,
+   -1,
+   0.00433
+  ],
+  [
+   "knee_pole.L",
+   0.005,
+   1,
+   0.00865
+  ],
+  [
+   "knee_pole.L",
+   0.005,
+   -1,
+   0.00865
+  ],
+  [
+   "knee_pole.L",
+   0.01,
+   1,
+   0.0173
+  ],
+  [
+   "knee_pole.L",
+   0.01,
+   -1,
+   0.0173
+  ],
+  [
+   "knee_pole.L",
+   0.01,
+   1,
+   0.0173
+  ],
+  [
+   "knee_pole.L",
+   0.01,
+   -1,
+   0.0173
+  ],
+  [
+   "knee_pole.L",
+   0.01,
+   1,
+   0.0173
+  ],
+  [
+   "knee_pole.L",
+   0.01,
+   -1,
+   0.0173
+  ],
+  [
+   "knee_pole.L",
+   0.02,
+   1,
+   0.03459
+  ],
+  [
+   "knee_pole.L",
+   0.02,
+   -1,
+   0.03459
+  ],
+  [
+   "knee_pole.L",
+   0.03,
+   1,
+   0.05185
+  ],
+  [
+   "knee_pole.L",
+   0.03,
+   -1,
+   0.05187
+  ],
+  [
+   "knee_pole.L",
+   0.05,
+   1,
+   0.08627
+  ],
+  [
+   "knee_pole.L",
+   0.05,
+   -1,
+   0.08632
+  ],
+  [
+   "IK_foot.L",
+   0.0025,
+   1,
+   0.00705
+  ],
+  [
+   "IK_foot.L",
+   0.0025,
+   -1,
+   0.00648
+  ],
+  [
+   "IK_foot.L",
+   0.005,
+   1,
+   0.01513
+  ],
+  [
+   "IK_foot.L",
+   0.005,
+   -1,
+   0.0126
+  ],
+  [
+   "IK_foot.L",
+   0.01,
+   1,
+   0.03858
+  ],
+  [
+   "IK_foot.L",
+   0.01,
+   -1,
+   0.02425
+  ],
+  [
+   "IK_foot.L",
+   0.01,
+   1,
+   0.03858
+  ],
+  [
+   "IK_foot.L",
+   0.01,
+   -1,
+   0.02425
+  ],
+  [
+   "IK_foot.L",
+   0.01,
+   1,
+   0.03858
+  ],
+  [
+   "IK_foot.L",
+   0.01,
+   -1,
+   0.02425
+  ],
+  [
+   "IK_foot.L",
+   0.02,
+   1,
+   0.05544
+  ],
+  [
+   "IK_foot.L",
+   0.02,
+   -1,
+   0.04694
+  ],
+  [
+   "IK_foot.L",
+   0.03,
+   1,
+   0.0757
+  ],
+  [
+   "IK_foot.L",
+   0.03,
+   -1,
+   0.07738
+  ],
+  [
+   "IK_foot.L",
+   0.05,
+   1,
+   0.11916
+  ],
+  [
+   "IK_foot.L",
+   0.05,
+   -1,
+   0.12126
+  ],
+  [
+   "knee_pole.L seq",
+   0,
+   1,
+   0.0173
+  ],
+  [
+   "knee_pole.L seq",
+   1,
+   1,
+   0.00038
+  ],
+  [
+   "knee_pole.L seq",
+   2,
+   1,
+   4e-05
+  ],
+  [
+   "knee_pole.L seq",
+   0,
+   1,
+   0.0173
+  ],
+  [
+   "knee_pole.L seq",
+   0,
+   1,
+   0.0173
+  ]
+ ],
+ "unchanged": true
+}

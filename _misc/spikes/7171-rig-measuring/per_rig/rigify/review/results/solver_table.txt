@@ -1,0 +1,36 @@
+description (anchor) | drag | joint worst mm (max) | worst joint | drag vs target mm (mean) | feet vs pin mm (max) | mesh rigid95 max mm (max) | mesh vs solver max mm (max) | error
+7175ref                | D1 |     0.00 | hand_R     |    0.02 |   0.00 | 33.961 | 33.961 |
+7175ref                | D3 |     0.00 | toe_L      |    0.31 |   0.01 | 2.927 | 2.927 |
+7175ref                | D5 |     0.00 | toe_R      |    0.22 |   0.01 | 6.517 | 6.517 |
+meas_P1_hips           | D1 |    29.66 | farm_L     |   16.09 |   0.00 | 55.139 | 55.139 |
+meas_P1_hips           | D3 |     0.00 | toe_L      |    0.31 |   0.01 | 2.927 | 2.927 |
+meas_P1_hips           | D5 |    12.62 | hand_L     |    0.22 |   0.01 | 15.369 | 15.369 |
+    ctrl spine: {'hips': 'torso', 'spine1': None, 'spine2': 'spine_fk.002', 'spine3': 'spine_fk.003'}  translate torso anchor hips
+meas_P1_spine2         | D1 |    29.66 | foot_R     |    0.02 |  29.66 | 33.961 | 33.961 |
+meas_P1_spine2         | D3 |     0.00 | toe_L      |    0.31 |   0.01 | 2.927 | 2.927 |
+meas_P1_spine2         | D5 |    12.62 | shin_R     |    7.42 |  12.62 | 13.46 | 13.46 |
+    ctrl spine: {'hips': 'torso', 'spine1': None, 'spine2': 'spine_fk.002', 'spine3': 'spine_fk.003'}  translate torso anchor spine2
+meas_V0_hips           | D1 |    29.66 | head       |   16.09 |   0.00 | 55.139 | 55.139 |
+meas_V0_hips           | D3 |     0.00 | toe_L      |    0.31 |   0.01 | 2.927 | 2.927 |
+meas_V0_hips           | D5 |    12.62 | hand_L     |    0.22 |   0.01 | 15.369 | 15.369 |
+    ctrl spine: {'hips': 'torso', 'spine1': 'root', 'spine2': 'spine_fk.002', 'spine3': 'spine_fk.003'}  translate torso anchor hips
+meas_V0_spine2         | D1 |    29.66 | shin_R     |    0.02 |  29.66 | 33.961 | 33.961 |
+meas_V0_spine2         | D3 |     0.00 | toe_L      |    0.31 |   0.01 | 2.927 | 2.927 |
+meas_V0_spine2         | D5 |    12.62 | shin_R     |    7.42 |  12.62 | 13.46 | 13.46 |
+    ctrl spine: {'hips': 'torso', 'spine1': 'root', 'spine2': 'spine_fk.002', 'spine3': 'spine_fk.003'}  translate torso anchor spine2
+rev_hips               | D1 |    51.80 | toe_L      |   26.38 |  51.80 | 76.663 | 76.663 |
+rev_hips               | D3 |   155.92 | hand_L     |  124.54 | 155.92 | 156.218 | 156.218 |
+rev_hips               | D5 |    85.75 | uarm_R     |   49.94 |  85.75 | 87.663 | 87.663 |
+    ctrl spine: {'hips': 'spine_fk', 'spine1': 'spine_fk.001', 'spine2': 'spine_fk.002', 'spine3': 'spine_fk.003'}  translate torso anchor hips
+rev_spine2             | D1 |     0.00 | hand_R     |    0.02 |   0.00 | 33.961 | 33.961 |
+rev_spine2             | D3 |     0.00 | toe_L      |    0.31 |   0.01 | 2.927 | 2.927 |
+rev_spine2             | D5 |     0.00 | toe_R      |    0.22 |   0.01 | 6.517 | 6.517 |
+    ctrl spine: {'hips': 'spine_fk', 'spine1': 'spine_fk.001', 'spine2': 'spine_fk.002', 'spine3': 'spine_fk.003'}  translate torso anchor spine2
+truth_orig_hips        | D1 |    73.70 | hand_R     |   38.21 |  17.51 | 96.205 | 96.205 |
+truth_orig_hips        | D3 |   200.78 | spine3     |   95.51 | 119.64 | 204.301 | 204.301 |
+truth_orig_hips        | D5 |   109.80 | hand_L     |   37.73 |  64.83 | 112.031 | 112.031 |
+    ctrl spine: {'hips': 'hips', 'spine1': None, 'spine2': None, 'spine3': 'chest'}  translate torso anchor hips
+truth_orig_spine2      | D1 |    34.60 | thigh_R    |   12.02 |  34.60 | 46.124 | 46.124 |
+truth_orig_spine2      | D3 |    47.20 | head       |   29.84 |  37.31 | 50.943 | 50.943 |
+truth_orig_spine2      | D5 |    25.09 | head       |   14.67 |  21.25 | 27.387 | 27.387 |
+    ctrl spine: {'hips': 'hips', 'spine1': None, 'spine2': None, 'spine3': 'chest'}  translate torso anchor spine2

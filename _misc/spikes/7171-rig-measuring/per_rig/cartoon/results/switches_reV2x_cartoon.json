@@ -1,0 +1,263 @@
+[
+ {
+  "owner": "spine",
+  "prop": "auto_rotate",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 2,
+  "newly_live": [
+   "MCH-par_spine"
+  ],
+  "n_newly_live": 1,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "changes which controls are live",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "spine",
+  "prop": "bend_alpha",
+  "default": 0.5,
+  "alt": 1.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "torso",
+  "prop": "pivot_slide",
+  "default": 0.3333333333333333,
+  "alt": 1.0,
+  "n_driven_constraints": 6,
+  "newly_live": [
+   "MCH-ribs.reverse",
+   "MCH-spine.reverse"
+  ],
+  "n_newly_live": 2,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "changes which controls are live",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "thigh.L",
+  "prop": "isolate",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "foot_ik.L",
+  "prop": "ikfk_switch",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 4,
+  "newly_live": [
+   "MCH-foot.L",
+   "MCH-toe.L.socket2",
+   "foot.L",
+   "shin.L",
+   "thigh.L"
+  ],
+  "n_newly_live": 5,
+  "newly_dead": [
+   "MCH-foot.L.rocker.01",
+   "MCH-foot.L.rocker.02",
+   "MCH-foot.L.roll.01",
+   "MCH-foot.L.roll.02",
+   "MCH-foot_ik_target.L",
+   "MCH-toe.L.socket1",
+   "foot_ik.L",
+   "foot_roll.L"
+  ],
+  "n_newly_dead": 8,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "swaps live controls, no IK control involved",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "thigh.R",
+  "prop": "isolate",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "foot_ik.R",
+  "prop": "ikfk_switch",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 4,
+  "newly_live": [
+   "MCH-foot.R",
+   "MCH-toe.R.socket2",
+   "foot.R",
+   "shin.R",
+   "thigh.R"
+  ],
+  "n_newly_live": 5,
+  "newly_dead": [
+   "MCH-foot.R.rocker.01",
+   "MCH-foot.R.rocker.02",
+   "MCH-foot.R.roll.01",
+   "MCH-foot.R.roll.02",
+   "MCH-foot_ik_target.R",
+   "MCH-toe.R.socket1",
+   "foot_ik.R",
+   "foot_roll.R"
+  ],
+  "n_newly_dead": 8,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "swaps live controls, no IK control involved",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "head",
+  "prop": "neck_follow",
+  "default": 1.0,
+  "alt": 2.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "head",
+  "prop": "isolate",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 1,
+  "newly_live": [
+   "MCH-head.socket2"
+  ],
+  "n_newly_live": 1,
+  "newly_dead": [
+   "MCH-head.socket1"
+  ],
+  "n_newly_dead": 1,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "swaps live controls, no IK control involved",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "head",
+  "prop": "inf_extent",
+  "default": 0.5,
+  "alt": 1.0,
+  "n_driven_constraints": 3,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "upper_arm.L",
+  "prop": "isolate",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "hand_ik.L",
+  "prop": "ikfk_switch",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 3,
+  "newly_live": [
+   "forearm.L",
+   "hand.L",
+   "upper_arm.L"
+  ],
+  "n_newly_live": 3,
+  "newly_dead": [
+   "hand_ik.L"
+  ],
+  "n_newly_dead": 1,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "swaps live controls, no IK control involved",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "upper_arm.R",
+  "prop": "isolate",
+  "default": 0.0,
+  "alt": 1.0,
+  "n_driven_constraints": 1,
+  "newly_live": [],
+  "n_newly_live": 0,
+  "newly_dead": [],
+  "n_newly_dead": 0,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "no change in which controls are live",
+  "default_state_has_live_ik_controls": false
+ },
+ {
+  "owner": "hand_ik.R",
+  "prop": "ikfk_switch",
+  "default": 1.0,
+  "alt": 0.0,
+  "n_driven_constraints": 3,
+  "newly_live": [
+   "forearm.R",
+   "hand.R",
+   "upper_arm.R"
+  ],
+  "n_newly_live": 3,
+  "newly_dead": [
+   "hand_ik.R"
+  ],
+  "n_newly_dead": 1,
+  "ik_controls_dead_when_flipped": [],
+  "ik_controls_live_when_flipped": [],
+  "classification": "swaps live controls, no IK control involved",
+  "default_state_has_live_ik_controls": false
+ }
+]

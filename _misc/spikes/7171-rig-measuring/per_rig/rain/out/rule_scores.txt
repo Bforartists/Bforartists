@@ -1,0 +1,19 @@
+order                                         mixamo  rigify     sky bm_jack bm_jill cartoon    doll     mrb    rain   dev held  total
+V0 frozen order                                   22      18      21      20      18       5      17      18      14    61  92  153
+V0 frozen order +gate                             22      18      18      20      18       5      17      18      14    58  92  150
+   delta by rig:      +0      +0      -3      +0      +0      +0      +0      +0      +0
+V1 shape first                                    22      18      21      20      18      21       6      18      14    61  97  158
+V1 shape first +gate                              22      18      21      20      18      21       6      18      16    61  99  160
+   delta by rig:      +0      +0      +0      +0      +0      +0      +0      +0      +2
+V2 shape first, dof after nmoved                  22      16      21      18      16      21       6      18      11    59  90  149
+V2 shape first, dof after nmoved +gate            22      16      21      20      18      21       6      18      13    59  96  155
+   delta by rig:      +0      +0      +0      +2      +2      +0      +0      +0      +2
+V3 shape first, no dof                            22      16      21      18      16      21       6      18      11    59  90  149
+V3 shape first, no dof +gate                      22      16      21      20      18      21       6      18      13    59  96  155
+   delta by rig:      +0      +0      +0      +2      +2      +0      +0      +0      +2
+V4 no dof, shape late                             22      16      21      18      16       1      21      18      11    59  85  144
+V4 no dof, shape late +gate                       22      16      18      20      18       1      21      18      11    56  89  145
+   delta by rig:      +0      +0      -3      +2      +2      +0      +0      +0      +0
+V5 shape, ik, nmoved, nall                        22       8      21       9       8      21       6      20       2    51  66  117
+V5 shape, ik, nmoved, nall +gate                  22       8      21      11      10      21       6      20       4    51  72  123
+   delta by rig:      +0      +0      +0      +2      +2      +0      +0      +0      +2

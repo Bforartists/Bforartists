@@ -1,0 +1,2 @@
+MIRROR_FIX=False sky 2/8 rigify 6/8 mixamo 8/8 cartoon 7/8 bm_jack 7/8 bm_jill 7/8 mrb 6/8 doll 8/8 rain 5/8 | total [56, 72]
+MIRROR_FIX=True sky 6/8 rigify 7/8 mixamo 8/8 cartoon 8/8 bm_jack 8/8 bm_jill 8/8 mrb 7/8 doll 8/8 rain 6/8 | total [66, 72]

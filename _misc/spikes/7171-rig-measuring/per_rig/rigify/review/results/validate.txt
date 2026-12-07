@@ -1,0 +1,10 @@
+sky      V0 A=21 bones differing from saved=0 [] | V1 A=21 differing=0 []  (0.3s)
+rigify   V0 A=18 bones differing from saved=0 [] | V1 A=18 differing=0 []  (0.6s)
+mixamo   V0 A=22 bones differing from saved=0 [] | V1 A=22 differing=0 []  (0.1s)
+cartoon  V0 A= 5 bones differing from saved=0 [] | V1 A=21 differing=0 []  (0.5s)
+bm_jack  V0 A=20 bones differing from saved=0 [] | V1 A=20 differing=0 []  (0.3s)
+bm_jill  V0 A=18 bones differing from saved=0 [] | V1 A=18 differing=0 []  (0.2s)
+mrb      V0 A=18 bones differing from saved=0 [] | V1 A=18 differing=0 []  (0.1s)
+doll     V0 A=17 bones differing from saved=0 [] | V1 A= 6 differing=0 []  (0.1s)
+rain     V0 A=14 bones differing from saved=0 [] | V1 A=14 differing=0 []  (2.6s)
+TOTAL V0 153  V1 158

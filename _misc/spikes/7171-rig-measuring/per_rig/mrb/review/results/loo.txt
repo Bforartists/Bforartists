@@ -1,0 +1,61 @@
+in-sample check: MrB rule [21, 18, 22, 20, 21, 21, 22, 18, 15] sum 178
+in-sample best of whole grid: 178 ; number of (cfg,tail,order) reaching it: 9
+
+## A. investigator's setting: thresholds fixed (rel 0.4-2.5, pivot 1%), old tail, 9 folds (Jack and Jill separate)  (search space: 1 threshold configs x 1 tails x 78661 orders)
+  hold out sky              train best 155 (    1 tied) -> test picked 21 / 22  [tied range 21..21, mean 21.0]  picked: rel 0.4-2.5 piv 0.010, tail old, order carry2,pivot,mixed,shape
+  hold out rigify           train best 158 (    1 tied) -> test picked 18 / 22  [tied range 18..18, mean 18.0]  picked: rel 0.4-2.5 piv 0.010, tail old, order carry2,pivot,mixed,shape
+  hold out mixamo           train best 154 (    1 tied) -> test picked 22 / 22  [tied range 22..22, mean 22.0]  picked: rel 0.4-2.5 piv 0.010, tail old, order carry2,pivot,mixed,shape
+  hold out cartoon          train best 157 (    1 tied) -> test picked 16 / 22  [tied range 16..16, mean 16.0]  picked: rel 0.4-2.5 piv 0.010, tail old, order carry2,pivot,dof,shape
+  hold out bm_jack          train best 155 (    1 tied) -> test picked 21 / 22  [tied range 21..21, mean 21.0]  picked: rel 0.4-2.5 piv 0.010, tail old, order carry2,pivot,mixed,shape
+  hold out bm_jill          train best 155 (    1 tied) -> test picked 21 / 22  [tied range 21..21, mean 21.0]  picked: rel 0.4-2.5 piv 0.010, tail old, order carry2,pivot,mixed,shape
+  hold out mrb              train best 155 (    2 tied) -> test picked 20 / 22  [tied range 20..21, mean 20.5]  picked: rel 0.4-2.5 piv 0.010, tail old, order carry,pivot,mixed,shape
+  hold out doll             train best 160 (    3 tied) -> test picked 13 / 22  [tied range 6..13, mean 8.3]  picked: rel 0.4-2.5 piv 0.010, tail old, order carry2,pivot,shape,dof
+  hold out rain             train best 162 (    2 tied) -> test picked 14 / 22  [tied range 2..14, mean 8.0]  picked: rel 0.4-2.5 piv 0.010, tail old, order carry2,pivot,mixed,shape
+  LOO total: picked 166 / 198; over tied choices min 147, mean 155.8, max 167
+
+## B. same, Jack+Jill one fold  (search space: 1 threshold configs x 1 tails x 78661 orders)
+  hold out sky              train best 155 (    1 tied) -> test picked 21 / 22  [tied range 21..21, mean 21.0]  picked: rel 0.4-2.5 piv 0.010, tail old, order carry2,pivot,mixed,shape
+  hold out rigify           train best 158 (    1 tied) -> test picked 18 / 22  [tied range 18..18, mean 18.0]  picked: rel 0.4-2.5 piv 0.010, tail old, order carry2,pivot,mixed,shape
+  hold out mixamo           train best 154 (    1 tied) -> test picked 22 / 22  [tied range 22..22, mean 22.0]  picked: rel 0.4-2.5 piv 0.010, tail old, order carry2,pivot,mixed,shape
+  hold out cartoon          train best 157 (    1 tied) -> test picked 16 / 22  [tied range 16..16, mean 16.0]  picked: rel 0.4-2.5 piv 0.010, tail old, order carry2,pivot,dof,shape
+  hold out bm_jack+bm_jill  train best 134 (    3 tied) -> test picked 42 / 44  [tied range 38..42, mean 39.3]  picked: rel 0.4-2.5 piv 0.010, tail old, order carry2,pivot,mixed,shape
+  hold out mrb              train best 155 (    2 tied) -> test picked 20 / 22  [tied range 20..21, mean 20.5]  picked: rel 0.4-2.5 piv 0.010, tail old, order carry,pivot,mixed,shape
+  hold out doll             train best 160 (    3 tied) -> test picked 13 / 22  [tied range 6..13, mean 8.3]  picked: rel 0.4-2.5 piv 0.010, tail old, order carry2,pivot,shape,dof
+  hold out rain             train best 162 (    2 tied) -> test picked 14 / 22  [tied range 2..14, mean 8.0]  picked: rel 0.4-2.5 piv 0.010, tail old, order carry2,pivot,mixed,shape
+  LOO total: picked 166 / 198; over tied choices min 143, mean 153.2, max 167
+
+## C. thresholds fixed, tail chosen too, Jack+Jill one fold  (search space: 1 threshold configs x 2 tails x 78661 orders)
+  hold out sky              train best 157 (    1 tied) -> test picked 21 / 22  [tied range 21..21, mean 21.0]  picked: rel 0.4-2.5 piv 0.010, tail new, order carry2,pivot,mixed,shape
+  hold out rigify           train best 160 (    1 tied) -> test picked 18 / 22  [tied range 18..18, mean 18.0]  picked: rel 0.4-2.5 piv 0.010, tail new, order carry2,pivot,mixed,shape
+  hold out mixamo           train best 156 (    1 tied) -> test picked 22 / 22  [tied range 22..22, mean 22.0]  picked: rel 0.4-2.5 piv 0.010, tail new, order carry2,pivot,mixed,shape
+  hold out cartoon          train best 158 (    2 tied) -> test picked 16 / 22  [tied range 16..20, mean 18.0]  picked: rel 0.4-2.5 piv 0.010, tail new, order carry2,pivot,dof,shape
+  hold out bm_jack+bm_jill  train best 136 (    2 tied) -> test picked 42 / 44  [tied range 38..42, mean 40.0]  picked: rel 0.4-2.5 piv 0.010, tail new, order carry2,pivot,mixed,shape
+  hold out mrb              train best 156 (    1 tied) -> test picked 22 / 22  [tied range 22..22, mean 22.0]  picked: rel 0.4-2.5 piv 0.010, tail new, order carry2,pivot,mixed,shape
+  hold out doll             train best 161 (    6 tied) -> test picked 13 / 22  [tied range 6..13, mean 8.3]  picked: rel 0.4-2.5 piv 0.010, tail new, order carry2,pivot,shape,dof
+  hold out rain             train best 163 (    1 tied) -> test picked 15 / 22  [tied range 15..15, mean 15.0]  picked: rel 0.4-2.5 piv 0.010, tail new, order carry2,pivot,mixed,shape
+  LOO total: picked 169 / 198; over tied choices min 158, mean 164.3, max 173
+
+## D. thresholds, tail and order all chosen on the training rigs, Jack+Jill one fold  <== the honest number  (search space: 15 threshold configs x 2 tails x 78661 orders)
+  hold out sky              train best 157 (    9 tied) -> test picked 21 / 22  [tied range 21..21, mean 21.0]  picked: rel 0.4-2.5 piv 0.005, tail new, order carry2,pivot,mixed,shape
+  hold out rigify           train best 160 (    9 tied) -> test picked 18 / 22  [tied range 18..18, mean 18.0]  picked: rel 0.4-2.5 piv 0.005, tail new, order carry2,pivot,mixed,shape
+  hold out mixamo           train best 156 (    9 tied) -> test picked 22 / 22  [tied range 22..22, mean 22.0]  picked: rel 0.4-2.5 piv 0.005, tail new, order carry2,pivot,mixed,shape
+  hold out cartoon          train best 158 (   18 tied) -> test picked 16 / 22  [tied range 16..20, mean 18.0]  picked: rel 0.4-2.5 piv 0.005, tail new, order carry2,pivot,dof,shape
+  hold out bm_jack+bm_jill  train best 136 (   18 tied) -> test picked 42 / 44  [tied range 38..42, mean 40.0]  picked: rel 0.4-2.5 piv 0.005, tail new, order carry2,pivot,mixed,shape
+  hold out mrb              train best 156 (    9 tied) -> test picked 22 / 22  [tied range 22..22, mean 22.0]  picked: rel 0.4-2.5 piv 0.005, tail new, order carry2,pivot,mixed,shape
+  hold out doll             train best 162 (   12 tied) -> test picked  6 / 22  [tied range 6..6, mean 6.0]  picked: rel 0.4-2.5 piv 0.005, tail new, order carry2,shape,pivot,dof
+  hold out rain             train best 163 (    9 tied) -> test picked 15 / 22  [tied range 15..15, mean 15.0]  picked: rel 0.4-2.5 piv 0.005, tail new, order carry2,pivot,mixed,shape
+  LOO total: picked 162 / 198; over tied choices min 158, mean 162.0, max 166
+
+## E. as D but 9 folds (Jack and Jill separate, leaks)  (search space: 15 threshold configs x 2 tails x 78661 orders)
+  hold out sky              train best 157 (    9 tied) -> test picked 21 / 22  [tied range 21..21, mean 21.0]  picked: rel 0.4-2.5 piv 0.005, tail new, order carry2,pivot,mixed,shape
+  hold out rigify           train best 160 (    9 tied) -> test picked 18 / 22  [tied range 18..18, mean 18.0]  picked: rel 0.4-2.5 piv 0.005, tail new, order carry2,pivot,mixed,shape
+  hold out mixamo           train best 156 (    9 tied) -> test picked 22 / 22  [tied range 22..22, mean 22.0]  picked: rel 0.4-2.5 piv 0.005, tail new, order carry2,pivot,mixed,shape
+  hold out cartoon          train best 158 (   18 tied) -> test picked 16 / 22  [tied range 16..20, mean 18.0]  picked: rel 0.4-2.5 piv 0.005, tail new, order carry2,pivot,dof,shape
+  hold out bm_jack          train best 157 (    9 tied) -> test picked 21 / 22  [tied range 21..21, mean 21.0]  picked: rel 0.4-2.5 piv 0.005, tail new, order carry2,pivot,mixed,shape
+  hold out bm_jill          train best 157 (    9 tied) -> test picked 21 / 22  [tied range 21..21, mean 21.0]  picked: rel 0.4-2.5 piv 0.005, tail new, order carry2,pivot,mixed,shape
+  hold out mrb              train best 156 (    9 tied) -> test picked 22 / 22  [tied range 22..22, mean 22.0]  picked: rel 0.4-2.5 piv 0.005, tail new, order carry2,pivot,mixed,shape
+  hold out doll             train best 162 (   12 tied) -> test picked  6 / 22  [tied range 6..6, mean 6.0]  picked: rel 0.4-2.5 piv 0.005, tail new, order carry2,shape,pivot,dof
+  hold out rain             train best 163 (    9 tied) -> test picked 15 / 22  [tied range 15..15, mean 15.0]  picked: rel 0.4-2.5 piv 0.005, tail new, order carry2,pivot,mixed,shape
+  LOO total: picked 162 / 198; over tied choices min 162, mean 164.0, max 166
+
+## F. trained on the 3 development rigs only, tested on the 6 held-out rigs: train best 61 (124320 tied), held-out test range 74..117, mean 93.0 of 132 (frozen 92, MrB rule 117)

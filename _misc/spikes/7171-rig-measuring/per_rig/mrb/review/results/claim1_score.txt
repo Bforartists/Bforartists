@@ -1,0 +1,6 @@
+A 18 A_in_qualifying 20 B 16 G 18 body bodyRoot True mirror truth pairs 5 / 8 measured pairs 5
+   spine1 lowerSpine bodyRoot inQ True {'ratio': 1.0, 'pivot_mm': 0.0, 'nmoved': 63, 'state': 0, 'cls': 'FK', 'ties': [], 'n_qualifying': 4}
+   spine2 lowerSpine root inQ False {'ratio': 1.0, 'pivot_mm': 18.5, 'nmoved': 65, 'state': 0, 'cls': 'FK', 'ties': [], 'n_qualifying': 3}
+   neck lowerNeck root inQ True {'ratio': 1.0, 'pivot_mm': 50.5, 'nmoved': 65, 'state': 0, 'cls': 'FK', 'ties': [], 'n_qualifying': 4}
+   head head root inQ False {'ratio': 1.0, 'pivot_mm': 5.9, 'nmoved': 65, 'state': 0, 'cls': 'FK', 'ties': [], 'n_qualifying': 3}
+pairs [('R_ringTip', 'L_ringMid', 1.0), ('R_indexTip', 'L_indexMid', 1.0), ('R_pinkyTip', 'L_pinkyMid', 1.0), ('R_ringMid', 'L_ringRoot', 1.0), ('R_indexMid', 'L_indexRoot', 1.0), ('R_pinkyMid', 'L_pinkyRoot', 1.0), ('R_ringRoot', 'L_ring', 1.0), ('R_indexRoot', 'L_index', 1.0), ('R_pinkyRoot', 'L_pinky', 1.0), ('R_thumbMid', 'L_thumbMid', 1.0), ('R_thumbRoot', 'L_thumbRoot', 1.0), ('R_hand', 'L_hand', 1.0), ('R_forearm', 'L_forearm', 1.0), ('R_armIK_FKSwitch', 'L_armIK_FKSwitch', 1.0), ('R_legIK_FKSwitch', 'L_shin', 1.0), ('R_arm', 'L_arm', 1.0), ('R_eyeCont', 'L_eyeCont', 1.0), ('R_shin', 'L_legIK_FKSwitch', 1.0), ('R_foot', 'L_foot', 1.0), ('R_toe', 'L_toe', 1.0)]

@@ -1,0 +1,24 @@
+poles base(0.02): 18 ['ACT-Cheek_Outer.L', 'ACT-Eyelid_Lower.L', 'ACT-Lips_Corner.L', 'ACT-Lips_Corner.R', 'FK-Spine_Child', 'IK-CTR-Spine1', 'IK-P-Pole-Forearm.L', 'IK-P-Pole-Forearm.R', 'IK-P-Pole-Shin.L', 'IK-P-Pole-Shin.R', 'IK-Pole-Forearm.L', 'IK-Pole-Forearm.R', 'IK-Pole-Shin.L', 'IK-Pole-Shin.R', 'IK-Spine2', 'STR-Head_End', 'STR-Spine2', 'STR-Spine3']
+poles 0.01: 32
+  NEW AIM-Eye.L [(1, 0, 'DEF-Cheek_2_1.L', ('DEF-Cheek_2_0.L',))]
+  NEW AIM-Eye.R [(1, 0, 'DEF-Cheek_2_1.R', ('DEF-Cheek_2_0.R',))]
+  NEW IK-Foot.L [(0, 1, 'DEF-Thigh2.L', ('DEF-Thigh1.L',))]
+  NEW IK-Foot.R [(0, 1, 'DEF-Thigh2.R', ('DEF-Thigh1.R',))]
+  NEW IK-Hand.L [(0, 2, 'DEF-Upperarm2.L', ('DEF-Upperarm1.L',))]
+  NEW IK-Hand.R [(0, 2, 'DEF-Upperarm2.R', ('DEF-Upperarm1.R',))]
+  NEW IK-Hand_Parent.L [(0, 2, 'DEF-Upperarm2.L', ('DEF-Upperarm1.L',))]
+  NEW IK-Hand_Parent.R [(0, 2, 'DEF-Upperarm2.R', ('DEF-Upperarm1.R',))]
+  NEW IK-P-Hand_Parent.L [(0, 2, 'DEF-Upperarm2.L', ('DEF-Upperarm1.L',))]
+  NEW IK-P-Hand_Parent.R [(0, 2, 'DEF-Upperarm2.R', ('DEF-Upperarm1.R',))]
+  NEW P-TGT-Eyes [(1, 1, 'DEF-Cheek_2_1.L', ('DEF-Cheek_2_0.L',))]
+  NEW TGT-Eye.L [(1, 1, 'DEF-Cheek_2_1.L', ('DEF-Cheek_2_0.L',))]
+  NEW TGT-Eye.R [(1, 1, 'DEF-Cheek_2_1.R', ('DEF-Cheek_2_0.R',))]
+  NEW TGT-Eyes [(1, 1, 'DEF-Cheek_2_1.L', ('DEF-Cheek_2_0.L',))]
+
+mirror pairs base 259 (name-consistent 229) | mirror_tail 302 (name-consistent 273)
+new pairs: 49 name-consistent: 46
+   NEW, names do not mirror: ['GRP-Eyebrow_1.R', 'P-BB-Eyebrow_1.L'] 0.83
+   NEW, names do not mirror: ['BB-Eyebrow_1.L', 'P-BB-Eyebrow_1.R'] 1.0
+   NEW, names do not mirror: ['BB-Eyebrow_1.R', 'P-GRP-Eyebrow_1.L'] 0.83
+lost pairs: 6 [['DEF-Forehead_2_1.L', 'STR-Hair_Strand1'], ['GRP-Eyebrow_1.R', 'P-GRP-Eyebrow_1.L'], ['P-BB-Eyebrow_1.L', 'P-BB-Eyebrow_1.R'], ['BB-Eyebrow_1.L', 'BB-Eyebrow_1.R'], ['DEF-Cheek_5_1.L', 'DEF-EyeLid_Crease_10.R'], ['DEF-Eyelid_Bot_2.L', 'DEF-NoseCrease_0.R']]
+base pairs whose names do not mirror: [['IK-Hand_Loc.L', 'STR-Forearm3.R'], ['FK-Hand.L', 'IK-Hand_Loc.R'], ['FK-Hand.R', 'STR-Forearm3.L'], ['DEF-Forearm1.L', 'STR-H-Forearm1.R'], ['DEF-Forearm1.R', 'STR-H-Forearm1.L'], ['IK-Upperarm.R', 'STR-Upperarm1.L'], ['FK-Upperarm_Parent.R', 'HNG-Upperarm_Parent.L'], ['FK-Upperarm_Parent.L', 'HNG-Upperarm_Parent.R'], ['IK-Upperarm.L', 'STR-Upperarm1.R'], ['BB-Cheek_4_1.L', 'P-BB-Cheek_4_1.R'], ['BB-Cheek_4_1.R', 'P-BB-Cheek_4_1.L'], ['BB-Forehead-_1.L', 'P-BB-Forehead-_1.R'], ['BB-Forehead-_1.R', 'P-BB-Forehead-_1.L'], ['DEF-Forehead_2_1.L', 'STR-Hair_Strand1'], ['GRP-Eyebrow_1.L', 'P-GRP-Eyebrow_1.R'], ['GRP-Eyebrow_1.R', 'P-GRP-Eyebrow_1.L'], ['DEF-Cheek_5_1.L', 'DEF-EyeLid_Crease_10.R'], ['BB-Forehead-_Top_1.L', 'P-BB-Forehead-_Top_1.R'], ['BB-Forehead-_Top_1.R', 'P-BB-Forehead-_Top_1.L'], ['FK-Toe.L', 'IK-Toe.R'], ['FK-Toe.R', 'STR-Foot2.L'], ['IK-Toe.L', 'STR-Foot2.R'], ['IK-Foot.R', 'MSTR-P-Foot_Parent.L'], ['MSTR-Foot_Parent.L', 'MSTR-P-Foot_Parent.R'], ['MSTR-Foot.L', 'MSTR-Foot_Parent.R'], ['IK-TGT_Stretchy_Foot.L', 'MSTR-Foot.R'], ['IK-Foot.L', 'IK-TGT_Stretchy_Foot.R'], ['DEF-Eyelid_Bot_2.L', 'DEF-NoseCrease_0.R'], ['BB-Teeth_Top_1.L', 'DEF-Teeth_Top_1.R'], ['BB-Teeth_Top_1.R', 'DEF-Teeth_Top_1.L']]

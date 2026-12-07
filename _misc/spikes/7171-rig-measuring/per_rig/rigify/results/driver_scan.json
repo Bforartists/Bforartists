@@ -1,0 +1,45 @@
+{
+ "n_drivers": 114,
+ "kinds": {
+  "pose.bones[\"*\"].constraints[\"*\"].influence": 29,
+  "pose.bones[\"*\"].hide": 8,
+  "pose.bones[\"*\"].constraints[\"*\"].mute": 8,
+  "pose.bones[\"*\"].rotation_euler": 20,
+  "pose.bones[\"*\"].constraints[\"*\"].targets[n].weight": 49
+ },
+ "examples": {
+  "pose.bones[\"*\"].constraints[\"*\"].influence": "pose.bones[\"MCH-jaw_master\"].constraints[\"Copy Transforms.001\"].influence",
+  "pose.bones[\"*\"].hide": "pose.bones[\"upper_arm_ik_target.L\"].hide",
+  "pose.bones[\"*\"].constraints[\"*\"].mute": "pose.bones[\"MCH-forearm_ik.L\"].constraints[\"IK\"].mute",
+  "pose.bones[\"*\"].rotation_euler": "pose.bones[\"MCH-f_index.02_drv.L\"].rotation_euler",
+  "pose.bones[\"*\"].constraints[\"*\"].targets[n].weight": "pose.bones[\"MCH-torso.parent\"].constraints[\"SWITCH_PARENT\"].targets[0].weight"
+ },
+ "driver_expr_types": {
+  "SUM": 45,
+  "SCRIPTED": 69
+ },
+ "srcprops": {
+  "pb[\"mouth_lock\"]": 4,
+  "pb[\"eyes_follow\"]": 1,
+  "pb[\"FK_limb_follow\"]": 4,
+  "pb[\"pole_vector\"]": 16,
+  "pb[\"IK_Stretch\"]": 4,
+  "pb[\"IK_FK\"]": 14,
+  "pb.scale.y": 20,
+  "pb[\"neck_follow\"]": 1,
+  "pb[\"head_follow\"]": 1,
+  "pb[\"torso_parent\"]": 1,
+  "pb[\"IK_parent\"]": 4,
+  "pb[\"pole_parent\"]": 4
+ },
+ "scripted_exprs": [
+  "(1-sy)*pi",
+  "var == 1",
+  "var == 2",
+  "var == 3",
+  "var == 4",
+  "var == 5",
+  "var == 6",
+  "var == 7"
+ ]
+}
