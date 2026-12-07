@@ -167671,3 +167671,7 @@ msgstr "{:s}: {:d}"
 # BFA - machine translated, please review
 msgid "Show the key maps that are in no other entry of the tree"
 msgstr "트리의 다른 어떤 항목에도 없는 키맵을 표시합니다"
+
+# BFA - machine translated, please review
+msgid "Not used by any tool"
+msgstr "어떤 도구에서도 사용되지 않음"

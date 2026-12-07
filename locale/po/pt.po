@@ -154093,3 +154093,7 @@ msgstr "{:s}: {:d}"
 # BFA - machine translated, please review
 msgid "Show the key maps that are in no other entry of the tree"
 msgstr "Mostrar os mapas de teclas que não estão em nenhuma outra entrada da árvore"
+
+# BFA - machine translated, please review
+msgid "Not used by any tool"
+msgstr "Não é usado por nenhuma ferramenta"

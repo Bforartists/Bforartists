@@ -838,6 +838,30 @@ def keymap_item_search_text(km, kmi, title=None, km_text=None):
 # BFA - end of the readable shortcut titles.
 
 
+# BFA - key maps that no tool uses, they get the note "Not used by any tool" on their row, so that nobody changes a
+# shortcut there and wonders why nothing happens. The same names are skipped by `tests/python/bl_keymap_completeness.py`
+# of Blender (`ALLOW_MISSING_FROM_HIERARCHY`). Remove a name here when Blender makes its tool (#7252).
+_KEYMAPS_NO_TOOL = frozenset({
+    # The "Spin Duplicates" tool was merged into "Spin".
+    "3D View Tool: Edit Mesh, Spin Duplicates",
+    # The mask editor shares the cursor tool of the UV editor, which uses "Image Editor Tool: Uv, Cursor".
+    "Image Editor Tool: Mask, Cursor",
+    # This tool is gizmo only, it has no default action on purpose.
+    "Image Editor Tool: Mask, Transform",
+    # The mask primitive tools are disabled, see the TODO in `space_toolsystem_toolbar.py`.
+    "Image Editor Tool: Mask, Box",
+    "Image Editor Tool: Mask, Circle",
+})
+
+
+def _draw_no_tool_note(row, km):
+    """BFA - the note on the row of a key map that no tool uses, greyed out and right of its name (#7252)."""
+    if km.name in _KEYMAPS_NO_TOOL:
+        note = row.row()
+        note.active = False
+        note.label(text="Not used by any tool")
+
+
 def draw_entry(display_keymaps, entry, col, level=0):
     idname, spaceid, regionid, children = entry
 
@@ -865,7 +889,13 @@ def draw_km(display_keymaps, kc, km, children, layout, level):
     row = subcol.row(align=True)
     row.prop(km, "show_expanded_children", text="", emboss=False)
     # BFA - icon on the group, to find an editor or mode at a glance (#7150).
-    row.label(text=km.name, text_ctxt=i18n_contexts.id_windowmanager, icon=_keymap_icon(km))
+    # BFA - the name and the note of a key map that no tool uses stay together, the other rows are as before (#7252).
+    head = row
+    if km.name in _KEYMAPS_NO_TOOL:
+        head = row.row()
+        head.alignment = 'LEFT'
+    head.label(text=km.name, text_ctxt=i18n_contexts.id_windowmanager, icon=_keymap_icon(km))
+    _draw_no_tool_note(head, km)
 
     if km.is_user_modified or km.is_modal:
         subrow = row.row()
@@ -1381,11 +1411,16 @@ def draw_filtered(
             col = layout.column()
 
             row = col.row(align=True)
-            row.label(
+            head = row
+            if km.name in _KEYMAPS_NO_TOOL:  # BFA - name and note together (#7252).
+                head = row.row()
+                head.alignment = 'LEFT'
+            head.label(
                 text=km.name,
                 icon=_keymap_icon(km),  # BFA - group icon instead of a dot (#7150).
                 text_ctxt=i18n_contexts.id_windowmanager,
             )
+            _draw_no_tool_note(head, km)
             if km.is_user_modified:
                 subrow = row.row()
                 subrow.alignment = 'RIGHT'

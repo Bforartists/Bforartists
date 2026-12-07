@@ -185176,3 +185176,7 @@ msgstr "{:s}: {:d}"
 # BFA - machine translated, please review
 msgid "Show the key maps that are in no other entry of the tree"
 msgstr "ツリーの他のどの項目にも含まれないキーマップを表示します"
+
+# BFA - machine translated, please review
+msgid "Not used by any tool"
+msgstr "どのツールからも使われていません"

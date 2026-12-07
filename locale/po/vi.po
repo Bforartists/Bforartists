@@ -180823,3 +180823,7 @@ msgstr "{:s}: {:d}"
 # BFA - machine translated, please review
 msgid "Show the key maps that are in no other entry of the tree"
 msgstr "Hiển thị các bản đồ phím không nằm trong mục nào khác của cây"
+
+# BFA - machine translated, please review
+msgid "Not used by any tool"
+msgstr "Không công cụ nào sử dụng"

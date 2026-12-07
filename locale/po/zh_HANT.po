@@ -114310,3 +114310,7 @@ msgstr "{:s}:{:d}"
 # BFA - machine translated, please review
 msgid "Show the key maps that are in no other entry of the tree"
 msgstr "顯示不在樹中任何其他項目裡的按鍵對應"
+
+# BFA - machine translated, please review
+msgid "Not used by any tool"
+msgstr "沒有任何工具使用"
