@@ -183697,3 +183697,7 @@ msgstr "Нет разделов"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}: {:d}"
+
+# BFA - machine translated, please review
+msgid "Show the key maps that are in no other entry of the tree"
+msgstr "Показывать карты клавиш, которых нет ни в одной другой записи дерева"

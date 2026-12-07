@@ -213,6 +213,7 @@ def register():
     # BFA - the entry "Other" at the end of the key map tree is open, only for this session (#7252).
     WindowManager.keymap_other_open = BoolProperty(
         name="Other",
+        description="Show the key maps that are in no other entry of the tree",
         default=True,
     )
 

@@ -63,9 +63,6 @@ _km_hierarchy = [
         ]),
         ('Mesh', 'EMPTY', 'WINDOW', [
             _km_expand_from_toolsystem('VIEW_3D', 'EDIT_MESH'),
-            # BFA - no tool uses this key map, so the tool system does not list it, with the other Edit Mesh tools
-            # it is easy to find (#7252).
-            ('3D View Tool: Edit Mesh, Spin Duplicates', 'VIEW_3D', 'WINDOW', []),
         ]),
         ('Curve', 'EMPTY', 'WINDOW', [
             _km_expand_from_toolsystem('VIEW_3D', 'EDIT_CURVE'),
@@ -232,12 +229,6 @@ _km_hierarchy = [
     ]),
     ('Mask Editing', 'EMPTY', 'WINDOW', [
         _km_expand_from_toolsystem('IMAGE_EDITOR', 'MASK'),
-        # BFA - key maps of mask tools that no tool of the toolbar uses (the primitive tools are not made yet), so
-        # the tool system does not list them, with the key maps of the other mask tools (#7252).
-        ('Image Editor Tool: Mask, Cursor', 'IMAGE_EDITOR', 'WINDOW', []),
-        ('Image Editor Tool: Mask, Transform', 'IMAGE_EDITOR', 'WINDOW', []),
-        ('Image Editor Tool: Mask, Circle', 'IMAGE_EDITOR', 'WINDOW', []),
-        ('Image Editor Tool: Mask, Box', 'IMAGE_EDITOR', 'WINDOW', []),
     ]),
     ('Frames', 'EMPTY', 'WINDOW', []),    # frame navigation (per region)
     ('Markers', 'EMPTY', 'WINDOW', []),    # markers (per region)

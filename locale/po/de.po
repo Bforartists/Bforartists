@@ -74217,3 +74217,7 @@ msgstr "Keine Bereiche"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}: {:d}"
+
+# BFA - machine translated, please review
+msgid "Show the key maps that are in no other entry of the tree"
+msgstr "Die Tastenbelegungen anzeigen, die in keinem anderen Eintrag des Baums stehen"

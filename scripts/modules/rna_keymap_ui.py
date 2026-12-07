@@ -240,8 +240,8 @@ def _keymap_icon(km):
 # The top level entries of the key map tree (Window, Screen, 3D View, ...) are put into groups of editors, one tick
 # each in the Filters dropdown: `WindowManager.keymap_section_<id>`. A key map is in the groups of the top level
 # entries the tree lists it under, so one the tree lists twice ("Image Paint") is in two groups, and one that is
-# in no entry (one added later by Blender or an add-on, the tree lists it under "Other") is in the group of its editor
-# or else in the group "other". It is shown when any of its groups is ticked.
+# in no entry (the tree lists it under "Other", see `_draw_other`) is in the group "other" and in the group of its
+# editor when it has one. It is shown when any of its groups is ticked.
 # (id, name, icon, description, the top level entries of the tree). A top level entry that is in no list goes to
 # "other", so an entry that a new Blender adds is not lost.
 SECTION_GROUPS = (
@@ -316,11 +316,11 @@ def _sections():
 def keymap_in_sections(km, sections):
     """
     Whether any of the groups (a set of ids) holds the key map: below its top level entry. One that is in no entry
-    is in the group of its editor, or in 'other'.
+    is in 'other', as the entry "Other" of the tree shows it, and in the group of its editor when it has one.
     """
     groups = _sections()[0].get(_km_key(km))
     if groups is None:
-        return _SECTION_OF_SPACE.get(km.space_type, SECTION_OTHER) in sections
+        return SECTION_OTHER in sections or _SECTION_OF_SPACE.get(km.space_type, SECTION_OTHER) in sections
     return not groups.isdisjoint(sections)
 
 
@@ -3351,10 +3351,15 @@ def _draw_quick_shortcuts(context, layout):
 # BFA - end of Quick Shortcuts.
 
 
-# BFA - the entry "Other" at the end of the tree: the key maps of the shown key config that are in no other entry, such
-# as the ones that a new Blender or an add-on has added, so that no key map is hidden. It is a parent row like the
-# groups of the tree, with the key maps below it, and it is not drawn when there is none. With `sections` only the key
-# maps in a ticked group count. Returns whether it was drawn (#7252).
+# BFA - the entry "Other" at the end of the tree: the key maps of the shown key config that are in no other entry, so
+# that no key map is hidden, for example one that a later Blender adds to the default key config. A key map of an
+# add-on with a name that is new does not get this far, it never reaches the user key config. Today the five key maps
+# of tools that no tool uses are what lands here ("3D View Tool: Edit Mesh, Spin Duplicates" was merged into Spin,
+# "Image Editor Tool: Mask, Cursor/Transform/Circle/Box" belong to tools that are gizmo only or not made yet): they
+# are not put among the tools by hand, so that they are not shown as tools that exist, and not listed twice when
+# Blender makes the tools. It is a parent row like the groups of the tree, with the key maps below it, and it is not
+# drawn when there is none. With `sections` only the key maps in a ticked group count. Returns whether it was drawn
+# (#7252).
 def _draw_other(display_keymaps, layout, sections):
     in_tree = _sections()[0]
     others = [

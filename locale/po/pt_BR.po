@@ -82944,3 +82944,7 @@ msgstr "Nenhuma seção"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}: {:d}"
+
+# BFA - machine translated, please review
+msgid "Show the key maps that are in no other entry of the tree"
+msgstr "Mostrar os mapas de teclas que não estão em nenhuma outra entrada da árvore"
