@@ -2249,13 +2249,13 @@ def _draw_breadcrumb(row, one_conflict, last_text, last_icon, translate=False):
     """
     The breadcrumb in `row`, left aligned, in the style of the path of the Node Editor (`template_breadcrumbs`,
     which Python can not use): an icon and a name for each entry and a small arrow between them, on a strip that
-    is as wide as its content. The strip is a box, made a little lower so that the line stays as high as a row.
+    is as wide as its content. The strip is a box around a row of the normal height, so that the entries are easy
+    to hit and their highlight under the mouse has room.
     """
     crumb = row.row(align=True)
     crumb.alignment = 'LEFT'
     crumb = crumb.box().row(align=True)
     crumb.alignment = 'LEFT'
-    crumb.scale_y = 0.5
     crumb.emboss = 'PULLDOWN_MENU'
     for text, icon, idname, props in _breadcrumb_before(one_conflict):
         op = crumb.operator(idname, text=text, icon=icon, translate=False)
