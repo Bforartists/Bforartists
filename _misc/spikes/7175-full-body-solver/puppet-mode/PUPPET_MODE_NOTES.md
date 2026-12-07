@@ -20,7 +20,8 @@ proposal that came out of it:
 - **After each pull the control rig is fitted to the solved pose and keyed** with ordinary keys.
 
 The idea of posing the whole body at once by dragging the surface goes back to trueSpace. Blaze
-AutoPose is a current add-on that works this way, and it is the inspiration for this work.
+AutoPose and Animatica Marionette are current add-ons that work this way, and both are
+inspirations for this work.
 
 ## The worry: poses that snap and feet that slide
 
@@ -96,7 +97,37 @@ Where it stops:
 - Planting keeps the values of the user's keys but rewrites their handles and interpolation.
 - After Finish the rig stays on FK. Clean Up gives the rig's settings back.
 
-## What we take from it
+## What Animatica Marionette shows (public pages only)
+
+Marionette is a commercial add-on for Blender and Maya by Animatica. Only its product page, its
+getting started page, its pricing and its licence pages were read. The add-on was not bought or
+run, and its detailed documentation pages were not read. It uses a pose model that runs locally,
+under its own licence.
+
+As its pages describe it:
+
+- **The part under the mouse lights up,** and a drag poses the body.
+- **Everything is in the viewport:** a floating bar and a small picker of handles, no sidebar tab.
+- **The feet start pinned.** A dragged foot lifts and stays pinned where it is let go.
+- **The whole body moves from a ring on the ground,** and the pins go along.
+- **Poses land as ordinary keys.** It adds no bones or constraints.
+- **Hands have preset shapes,** such as fist, grip and point.
+- **"Lock in Place" holds a part over a stretch of frames.**
+- **"Motion Check" flags sliding feet and popping joints.**
+
+It names Rigify, Auto-Rig Pro, CloudRig, Mixamo and VRoid rigs and "most other control rigs". It
+poses FK controls and leaves IK targets and poles alone. Faces are not supported, and it states
+that it has no physics simulation. Animals and creatures are not mentioned.
+
+Four ideas to adopt, none of which need a trained model:
+
+1. **Feet pinned by default,** so the first drag already behaves.
+2. **A hold over a frame range as one simple control.** This is the keyed pin from the rules above.
+3. **A check that finds sliding feet and popping joints,** so the user can see the tool checking
+   its own work.
+4. **A ground ring for moving the whole body,** with the pins following.
+
+## What we take from Blaze AutoPose
 
 | Idea | Take it? | Why |
 |---|---|---|
@@ -159,7 +190,8 @@ fresh Auto-Rig Pro rig.
 
 - Nothing here was measured on a solver. The numbers in this note are counts from files and
   constants read from source.
-- Blaze AutoPose and FreeIK were read, not run. What they look like in use is not covered.
+- Blaze AutoPose and FreeIK were read, not run. Marionette is known from its public pages only.
+  What the three look like in use is not covered.
 - What the Blaze model contributes beyond proposing a pose is unknown and was deliberately not
   examined.
 - Whether openly licensed motion data is enough to train a pose model was not looked into.
@@ -167,6 +199,7 @@ fresh Auto-Rig Pro rig.
 ## Credits
 
 - Blaze AutoPose by Blaze: the inspiration for the target. https://superhivemarket.com/products/blaze-autopose
+- Animatica Marionette by Animatica: inspiration for the user experience. https://animatica.ai/marionette
 - FreeIK (public demo, version 1.1.7): read to understand why poses slip.
 - trueSpace: the original idea of full body posing by dragging the surface.
 - Sprite, Rain and the creature rigs: Blender Studio, CC-BY 4.0. sky: Blender Studio (Animation
