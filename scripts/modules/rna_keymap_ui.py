@@ -1450,6 +1450,8 @@ def draw_filtered(
     if button_parent is not None:
         sub = button_parent.row()
         sub.alignment = 'RIGHT'
+        if filter_conflicts or filter_addons or sections is not None:
+            sub.scale_y = 1.5  # BFA - as high as the box of the breadcrumb, with the same top and bottom (#7243).
         sub.operator(
             "preferences.keyitems_set_key_shown",
             text=button_text,
@@ -3546,10 +3548,14 @@ def draw_keymaps(context, layout):
         _kmi_default_events_cache["signature"] = None
     # BFA - the columns of the two boxes stand under the search row, and the gap after them, only where the boxes
     # can be drawn: the breadcrumb of a filtered list comes right under the search row (#7243).
+    # The column of the key config preferences is only there when it has some, an empty one moves the Quick
+    # Shortcuts box down by a gap, and the box stands where the breadcrumb does. The list of one action has the
+    # breadcrumb right under the box, with the normal space between two rows.
     if not (filter_conflicts or filter_addons or sections is not None):
-        col = layout.column()
+        col = layout.column() if kc_active.preferences is not None else None
         col_quick = layout.column()
-        layout.separator()
+        if _kmi_shown is None:
+            layout.separator()
     _in_keymap_editor = True
     try:
         if filter_text or filter_addons or filter_conflicts or _kmi_shown is not None:
