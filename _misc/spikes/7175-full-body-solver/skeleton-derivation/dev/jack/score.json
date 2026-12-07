@@ -1,0 +1,195 @@
+{
+ "truth_joints": 52,
+ "derived_joints": 52,
+ "matched": 40,
+ "missing": 12,
+ "extra": 12,
+ "wrong_parent": 2,
+ "parent_correct_of_matched": 38,
+ "truth_bones_assigned_to_joints": 71,
+ "bones": {
+  "correct": 45,
+  "wrong_joint": 12,
+  "truth_joint_but_derived_ignored": 14,
+  "truth_ignored_but_derived_joint": 0,
+  "ignored_agree": 0,
+  "truth_joint_not_in_derived": 0
+ },
+ "bones_correct_pct": 63.38028169014085,
+ "joint_recall_pct": 76.92307692307692,
+ "joint_precision_pct": 76.92307692307692,
+ "missing_joints": [
+  "f_middle.3.L",
+  "f_ring.1.L",
+  "f_ring.2.L",
+  "f_ring.3.L",
+  "f_pinky.3.L",
+  "thumb.3.L",
+  "f_middle.3.R",
+  "f_ring.1.R",
+  "f_ring.2.R",
+  "f_ring.3.R",
+  "f_pinky.3.R",
+  "thumb.3.R"
+ ],
+ "extra_joints": [
+  "DEF-upper_arm.L.001",
+  "DEF-palm.01.L",
+  "DEF-palm.02.L",
+  "DEF-palm.04.L",
+  "DEF-upper_arm.R.001",
+  "DEF-palm.01.R",
+  "DEF-palm.02.R",
+  "DEF-palm.04.R",
+  "DEF-pelvis.L",
+  "DEF-pelvis.R",
+  "DEF-thigh.L.001",
+  "DEF-thigh.R.001"
+ ],
+ "wrong_parent_detail": [
+  {
+   "truth": "thigh.L",
+   "derived": "DEF-thigh.L",
+   "derived_parent": null,
+   "truth_parent": "pelvis"
+  },
+  {
+   "truth": "thigh.R",
+   "derived": "DEF-thigh.R",
+   "derived_parent": null,
+   "truth_parent": "pelvis"
+  }
+ ],
+ "wrongly_attached_bones": [
+  [
+   "DEF-pelvis.L",
+   "pelvis",
+   "DEF-pelvis.L"
+  ],
+  [
+   "DEF-pelvis.R",
+   "pelvis",
+   "DEF-pelvis.R"
+  ],
+  [
+   "DEF-upper_arm.L.001",
+   "upper_arm.L",
+   "DEF-upper_arm.L.001"
+  ],
+  [
+   "DEF-palm.01.L",
+   "hand.L",
+   "DEF-palm.01.L"
+  ],
+  [
+   "DEF-palm.02.L",
+   "hand.L",
+   "DEF-palm.02.L"
+  ],
+  [
+   "DEF-palm.03.L",
+   "hand.L",
+   "IGNORED"
+  ],
+  [
+   "DEF-palm.04.L",
+   "hand.L",
+   "DEF-palm.04.L"
+  ],
+  [
+   "DEF-f_middle.03.L",
+   "f_middle.3.L",
+   "IGNORED"
+  ],
+  [
+   "DEF-f_ring.01.L",
+   "f_ring.1.L",
+   "IGNORED"
+  ],
+  [
+   "DEF-f_ring.02.L",
+   "f_ring.2.L",
+   "IGNORED"
+  ],
+  [
+   "DEF-f_ring.03.L",
+   "f_ring.3.L",
+   "IGNORED"
+  ],
+  [
+   "DEF-f_pinky.03.L",
+   "f_pinky.3.L",
+   "IGNORED"
+  ],
+  [
+   "DEF-thumb.03.L",
+   "thumb.3.L",
+   "IGNORED"
+  ],
+  [
+   "DEF-thigh.L.001",
+   "thigh.L",
+   "DEF-thigh.L.001"
+  ],
+  [
+   "DEF-upper_arm.R.001",
+   "upper_arm.R",
+   "DEF-upper_arm.R.001"
+  ],
+  [
+   "DEF-palm.01.R",
+   "hand.R",
+   "DEF-palm.01.R"
+  ],
+  [
+   "DEF-palm.02.R",
+   "hand.R",
+   "DEF-palm.02.R"
+  ],
+  [
+   "DEF-palm.03.R",
+   "hand.R",
+   "IGNORED"
+  ],
+  [
+   "DEF-palm.04.R",
+   "hand.R",
+   "DEF-palm.04.R"
+  ],
+  [
+   "DEF-f_middle.03.R",
+   "f_middle.3.R",
+   "IGNORED"
+  ],
+  [
+   "DEF-f_ring.01.R",
+   "f_ring.1.R",
+   "IGNORED"
+  ],
+  [
+   "DEF-f_ring.02.R",
+   "f_ring.2.R",
+   "IGNORED"
+  ],
+  [
+   "DEF-f_ring.03.R",
+   "f_ring.3.R",
+   "IGNORED"
+  ],
+  [
+   "DEF-f_pinky.03.R",
+   "f_pinky.3.R",
+   "IGNORED"
+  ],
+  [
+   "DEF-thumb.03.R",
+   "thumb.3.R",
+   "IGNORED"
+  ],
+  [
+   "DEF-thigh.R.001",
+   "thigh.R",
+   "DEF-thigh.R.001"
+  ]
+ ]
+}

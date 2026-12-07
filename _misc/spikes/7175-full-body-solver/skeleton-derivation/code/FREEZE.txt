@@ -1,0 +1,7 @@
+﻿Frozen 2026-12-07 15:07:22 -05:00
+Frozen scripts for the puppet skeleton spike. Do not edit. sha256:
+96047176d47579c0585aaa0e9200531f34992b8e2907e270534fb4c7e5c3c0ea  derive.py
+121260b0f6096597a261b115860695b74f184907482f8e7da9b0bb7bc4e41ffb  check.py
+de69f7132a7eeb20a781d1a165276ad3b46795d681481af8688735ed38877bbb  score.py
+
+Copied from ..\ (derive.py, check.py, score.py); the frozen copies were run on the three development rigs (dev\variants\frozen_final).

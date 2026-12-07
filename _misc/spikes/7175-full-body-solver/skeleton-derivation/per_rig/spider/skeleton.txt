@@ -1,0 +1,61 @@
+Puppet skeleton for RIG-spider   (joints 50, ignored bones 3, height 0.172)
+format: [id] main bone  kind  | length %% height | vertex share | bones carried | flags
+[0] DEF-Body_Root  <root>  len 23.7%  verts 0.8%  bones 1 ; NOT RIGID (stretch 40.3%, rider off 0.00% h, bbone 1)
+  [1] DEF-Body1  <spine>  len 20.7%  verts 1.5%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 14)
+    [2] DEF-Body2  <spine>  len 19.8%  verts 2.1%  bones 1 ; NOT RIGID (stretch 13.0%, rider off 0.00% h, bbone 5)
+      [3] DEF-Body3  <spine>  len 13.9%  verts 3.0%  bones 1 ; NOT RIGID (stretch 3.7%, rider off 0.00% h, bbone 11)
+        [4] DEF-Moustache1.L  <end>  len 16.3%  verts 1.5%  bones 2 ; NOT RIGID (stretch 32.2%, rider off 2.08% h, bbone 1)
+             carries: DEF-Moustache2.L(helper)
+          [5] DEF-EyeRing.L  <digit>  len 2.2%  verts 7.5%  bones 1 
+          [6] DEF-Leg1_22.L  <digit>  len 12.2%  verts 1.7%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 13)
+        [7] DEF-Moustache1.R  <end>  len 16.3%  verts 1.8%  bones 2 ; NOT RIGID (stretch 46.5%, rider off 2.53% h, bbone 1)
+             carries: DEF-Moustache2.R(helper)
+          [8] DEF-EyeRing.R  <digit>  len 2.2%  verts 7.5%  bones 1 
+          [9] DEF-Leg1_22.R  <digit>  len 12.2%  verts 1.7%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 13)
+        [10] DEF-Eye.L  <limb>  len 4.1%  verts 13.4%  bones 1 
+        [11] DEF-Eye.R  <limb>  len 4.1%  verts 13.4%  bones 1 
+      [12] DEF-Leg1_0.L  <limb>  len 5.0%  verts 1.0%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+        [13] DEF-Leg1_11.L  <limb>  len 11.1%  verts 1.4%  bones 2 ; NOT RIGID (stretch 3.1%, rider off 0.53% h, bbone 6)
+             carries: DEF-Leg1_12.L(twist)
+          [14] DEF-Leg1_21.L  <end>  len 12.2%  verts 1.5%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 13)
+      [15] DEF-Leg1_0.R  <limb>  len 5.0%  verts 0.9%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+        [16] DEF-Leg1_11.R  <limb>  len 11.1%  verts 1.5%  bones 2 ; NOT RIGID (stretch 5.2%, rider off 0.53% h, bbone 6)
+             carries: DEF-Leg1_12.R(twist)
+          [17] DEF-Leg1_21.R  <end>  len 12.2%  verts 1.5%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 13)
+      [18] DEF-Leg2_22.L  <limb>  len 12.2%  verts 1.7%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 13)
+      [19] DEF-Leg2_22.R  <limb>  len 12.2%  verts 1.7%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 13)
+  [20] LTC-Body_Bot  <limb>  len 16.0%  verts 0.5%  bones 1 
+    [21] DEF-Back  <end>  len 19.5%  verts 1.5%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+  [22] DEF-Leg2_0.L  <limb>  len 5.0%  verts 0.8%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+    [23] DEF-Leg2_11.L  <end>  len 5.6%  verts 0.6%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 6)
+  [24] DEF-Leg2_0.R  <limb>  len 5.0%  verts 0.8%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+    [25] DEF-Leg2_11.R  <end>  len 5.6%  verts 0.6%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 6)
+  [26] DEF-Leg3_0.L  <limb>  len 5.0%  verts 1.0%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+    [27] DEF-Leg3_11.L  <end>  len 5.6%  verts 0.4%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 6)
+  [28] DEF-Leg3_0.R  <limb>  len 5.0%  verts 1.0%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+    [29] DEF-Leg3_11.R  <end>  len 5.6%  verts 0.5%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 6)
+  [30] DEF-Leg4_0.L  <limb>  len 5.0%  verts 0.8%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+    [31] DEF-Leg4_11.L  <end>  len 5.6%  verts 0.6%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 6)
+  [32] DEF-Leg4_0.R  <limb>  len 5.0%  verts 0.8%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+    [33] DEF-Leg4_11.R  <end>  len 5.6%  verts 0.6%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 6)
+  [34] DEF-Leg2_12.L  <limb>  len 5.6%  verts 1.0%  bones 1 ; NOT RIGID (stretch 2.7%, rider off 0.00% h, bbone 6)
+    [35] DEF-Leg2_21.L  <end>  len 12.2%  verts 1.5%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 13)
+  [36] DEF-Leg2_12.R  <limb>  len 5.6%  verts 1.0%  bones 1 ; NOT RIGID (stretch 4.4%, rider off 0.00% h, bbone 6)
+    [37] DEF-Leg2_21.R  <end>  len 12.2%  verts 1.5%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 13)
+  [38] DEF-Leg3_22.L  <limb>  len 12.2%  verts 1.7%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 13)
+  [39] DEF-Leg3_12.L  <limb>  len 5.6%  verts 1.0%  bones 1 ; NOT RIGID (stretch 3.1%, rider off 0.00% h, bbone 6)
+    [40] DEF-Leg3_21.L  <end>  len 12.2%  verts 1.5%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 13)
+  [41] DEF-Leg3_22.R  <limb>  len 12.2%  verts 1.7%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 13)
+  [42] DEF-Leg3_12.R  <limb>  len 5.6%  verts 1.0%  bones 1 ; NOT RIGID (stretch 3.5%, rider off 0.00% h, bbone 6)
+    [43] DEF-Leg3_21.R  <end>  len 12.2%  verts 1.5%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 13)
+  [44] DEF-Leg4_22.L  <limb>  len 12.2%  verts 1.7%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 13)
+  [45] DEF-Leg4_12.L  <limb>  len 5.6%  verts 1.0%  bones 1 ; NOT RIGID (stretch 3.7%, rider off 0.00% h, bbone 6)
+    [46] DEF-Leg4_21.L  <end>  len 12.2%  verts 1.5%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 13)
+  [47] DEF-Leg4_22.R  <limb>  len 12.2%  verts 1.7%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 13)
+  [48] DEF-Leg4_12.R  <limb>  len 5.6%  verts 1.0%  bones 1 ; NOT RIGID (stretch 3.3%, rider off 0.00% h, bbone 6)
+    [49] DEF-Leg4_21.R  <end>  len 12.2%  verts 1.5%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 13)
+
+Ignored bones (3):
+  1 x 'detached tiny cluster, no measured parent' -> joint 0: LTC-Body_Top
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 10: DEF-Eye_Highlight.L
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 11: DEF-Eye_Highlight.R

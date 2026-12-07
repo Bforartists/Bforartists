@@ -1,0 +1,54 @@
+Puppet skeleton for RIG-snail   (joints 40, ignored bones 13, height 0.138)
+format: [id] main bone  kind  | length %% height | vertex share | bones carried | flags
+[0] DEF-Shell  <root>  len 31.1%  verts 27.3%  bones 1 ; NOT RIGID (stretch 9.9%, rider off 0.00% h, bbone 10)
+  [1] DEF-Tail1  <spine>  len 9.5%  verts 1.5%  bones 1 ; NOT RIGID (stretch 51.9%, rider off 0.00% h, bbone 8)
+    [2] DEF-Tail2  <limb>  len 29.6%  verts 3.6%  bones 5 ; NOT RIGID (stretch 0.0%, rider off 1.70% h, bbone 12)
+         carries: DEF-Leg0.L(helper), DEF-Leg0.R(helper), DEF-Leg1.R(helper), DEF-Leg_Back(helper)
+    [3] DEF-Body1  <spine>  len 19.2%  verts 0.9%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 13)
+      [4] DEF-Body2  <spine>  len 13.2%  verts 1.2%  bones 1 ; NOT RIGID (stretch 2.4%, rider off 0.00% h, bbone 9)
+        [5] DEF-Tongue1  <limb>  len 5.6%  verts 0.9%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 12)
+          [6] DEF-Tongue2  <limb>  len 5.0%  verts 0.9%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 11)
+            [7] DEF-Tongue3  <end>  len 3.4%  verts 0.6%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 7)
+        [8] DEF-Head1  <spine>  len 13.1%  verts 10.2%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 9)
+          [9] DEF-Head2  <spine>  len 11.7%  verts 5.4%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 9)
+            [10] DEF-Tentacle1.L  <limb>  len 5.9%  verts 0.7%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 6)
+              [11] DEF-Tentacle2.L  <end>  len 8.9%  verts 2.7%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 14)
+                [12] DEF-Eye.L  <digit>  len 6.3%  verts 13.7%  bones 1 
+                [13] DEF-Eyelid_Lower1.L  <digit>  len 4.2%  verts 1.7%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 8)
+                [14] DEF-Eyelid_Upper1.L  <digit>  len 5.1%  verts 0.6%  bones 1 ; NOT RIGID (stretch 23.3%, rider off 0.00% h, bbone 9)
+                  [15] DEF-Eyelid_Upper2.L  <digit>  len 5.7%  verts 0.4%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+                    [16] DEF-Eyelid_Upper3.L  <digit>  len 5.7%  verts 1.2%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+            [17] DEF-Tentacle1.R  <limb>  len 5.9%  verts 0.7%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 6)
+              [18] DEF-Tentacle2.R  <end>  len 8.9%  verts 2.7%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 14)
+                [19] DEF-Eye.R  <digit>  len 6.3%  verts 13.7%  bones 1 
+                [20] DEF-Eyelid_Lower1.R  <digit>  len 4.2%  verts 1.7%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 8)
+                [21] DEF-Eyelid_Upper1.R  <digit>  len 5.1%  verts 0.6%  bones 1 ; NOT RIGID (stretch 24.9%, rider off 0.00% h, bbone 9)
+                  [22] DEF-Eyelid_Upper2.R  <digit>  len 5.7%  verts 0.4%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+                    [23] DEF-Eyelid_Upper3.R  <digit>  len 5.7%  verts 1.2%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+  [24] DEF-Leg2.L  <limb>  len 2.1%  verts 0.1%  bones 1 
+  [25] DEF-Leg2.R  <limb>  len 2.1%  verts 0.1%  bones 1 
+  [26] DEF-Leg3.L  <limb>  len 2.1%  verts 0.1%  bones 1 
+  [27] DEF-Leg3.R  <limb>  len 2.1%  verts 0.1%  bones 1 
+  [28] DEF-Leg4.L  <limb>  len 2.1%  verts 0.1%  bones 1 
+  [29] DEF-Leg4.R  <limb>  len 2.1%  verts 0.1%  bones 1 
+  [30] DEF-Lips  <limb>  len 3.2%  verts 0.4%  bones 1 
+  [31] DEF-Mouth_Lower1.L  <limb>  len 1.8%  verts 0.8%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 6)
+  [32] DEF-Mouth_Lower1.R  <limb>  len 1.8%  verts 0.9%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 6)
+  [33] DEF-Mouth_Upper1.L  <limb>  len 1.9%  verts 0.7%  bones 1 ; NOT RIGID (stretch 16.7%, rider off 0.00% h, bbone 6)
+    [34] DEF-Mouth_Upper2.L  <end>  len 4.3%  verts 0.5%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 14)
+  [35] DEF-Mouth_Upper1.R  <limb>  len 1.9%  verts 0.7%  bones 1 ; NOT RIGID (stretch 15.6%, rider off 0.00% h, bbone 6)
+    [36] DEF-Mouth_Upper2.R  <end>  len 4.3%  verts 0.7%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 14)
+  [37] DEF-Leg_Front  <limb>  len 2.1%  verts 0.0%  bones 1 
+  [38] DEF-Leg5.L  <limb>  len 2.1%  verts 0.1%  bones 1 
+  [39] DEF-Leg5.R  <limb>  len 2.1%  verts 0.1%  bones 1 
+
+Ignored bones (13):
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 11: DEF-Eye_Highlight.L
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 18: DEF-Eye_Highlight.R
+  1 x 'detached tiny cluster, no measured parent' -> joint 0: DEF-Leg1.L
+  3 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 13: DEF-Eyelid_Lower4.L, DEF-Eyelid_Lower3.L, DEF-Eyelid_Lower2.L
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 16: DEF-Eyelid_Upper4.L
+  3 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 20: DEF-Eyelid_Lower4.R, DEF-Eyelid_Lower3.R, DEF-Eyelid_Lower2.R
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 23: DEF-Eyelid_Upper4.R
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 31: DEF-Mouth_Lower2.L
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 32: DEF-Mouth_Lower2.R

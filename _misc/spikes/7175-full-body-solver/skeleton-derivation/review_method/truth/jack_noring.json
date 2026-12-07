@@ -1,0 +1,471 @@
+{
+ "rig": "jack",
+ "note": "Reviewer copy: ring finger and palm.03 carry no weight, moved to ignored",
+ "joints": [
+  {
+   "id": "pelvis",
+   "parent": null,
+   "main": "DEF-spine",
+   "bones": [
+    "DEF-spine",
+    "DEF-pelvis.L",
+    "DEF-pelvis.R"
+   ],
+   "kind": "root"
+  },
+  {
+   "id": "spine1",
+   "parent": "pelvis",
+   "main": "DEF-spine.001",
+   "bones": [
+    "DEF-spine.001"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "spine2",
+   "parent": "spine1",
+   "main": "DEF-spine.002",
+   "bones": [
+    "DEF-spine.002"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "chest",
+   "parent": "spine2",
+   "main": "DEF-spine.003",
+   "bones": [
+    "DEF-spine.003"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "neck",
+   "parent": "chest",
+   "main": "DEF-spine.004",
+   "bones": [
+    "DEF-spine.004",
+    "DEF-spine.005"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "head",
+   "parent": "neck",
+   "main": "DEF-spine.006",
+   "bones": [
+    "DEF-spine.006"
+   ],
+   "kind": "head"
+  },
+  {
+   "id": "shoulder.L",
+   "parent": "chest",
+   "main": "DEF-shoulder.L",
+   "bones": [
+    "DEF-shoulder.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "upper_arm.L",
+   "parent": "shoulder.L",
+   "main": "DEF-upper_arm.L",
+   "bones": [
+    "DEF-upper_arm.L",
+    "DEF-upper_arm.L.001"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "forearm.L",
+   "parent": "upper_arm.L",
+   "main": "DEF-forearm.L",
+   "bones": [
+    "DEF-forearm.L",
+    "DEF-forearm.L.001"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "hand.L",
+   "parent": "forearm.L",
+   "main": "DEF-hand.L",
+   "bones": [
+    "DEF-hand.L",
+    "DEF-palm.01.L",
+    "DEF-palm.02.L",
+    "DEF-palm.04.L"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "f_index.1.L",
+   "parent": "hand.L",
+   "main": "DEF-f_index.01.L",
+   "bones": [
+    "DEF-f_index.01.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "f_index.2.L",
+   "parent": "f_index.1.L",
+   "main": "DEF-f_index.02.L",
+   "bones": [
+    "DEF-f_index.02.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "f_index.3.L",
+   "parent": "f_index.2.L",
+   "main": "DEF-f_index.03.L",
+   "bones": [
+    "DEF-f_index.03.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "f_middle.1.L",
+   "parent": "hand.L",
+   "main": "DEF-f_middle.01.L",
+   "bones": [
+    "DEF-f_middle.01.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "f_middle.2.L",
+   "parent": "f_middle.1.L",
+   "main": "DEF-f_middle.02.L",
+   "bones": [
+    "DEF-f_middle.02.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "f_middle.3.L",
+   "parent": "f_middle.2.L",
+   "main": "DEF-f_middle.03.L",
+   "bones": [
+    "DEF-f_middle.03.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "f_pinky.1.L",
+   "parent": "hand.L",
+   "main": "DEF-f_pinky.01.L",
+   "bones": [
+    "DEF-f_pinky.01.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "f_pinky.2.L",
+   "parent": "f_pinky.1.L",
+   "main": "DEF-f_pinky.02.L",
+   "bones": [
+    "DEF-f_pinky.02.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "f_pinky.3.L",
+   "parent": "f_pinky.2.L",
+   "main": "DEF-f_pinky.03.L",
+   "bones": [
+    "DEF-f_pinky.03.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thumb.1.L",
+   "parent": "hand.L",
+   "main": "DEF-thumb.01.L",
+   "bones": [
+    "DEF-thumb.01.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thumb.2.L",
+   "parent": "thumb.1.L",
+   "main": "DEF-thumb.02.L",
+   "bones": [
+    "DEF-thumb.02.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thumb.3.L",
+   "parent": "thumb.2.L",
+   "main": "DEF-thumb.03.L",
+   "bones": [
+    "DEF-thumb.03.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thigh.L",
+   "parent": "pelvis",
+   "main": "DEF-thigh.L",
+   "bones": [
+    "DEF-thigh.L",
+    "DEF-thigh.L.001"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "shin.L",
+   "parent": "thigh.L",
+   "main": "DEF-shin.L",
+   "bones": [
+    "DEF-shin.L",
+    "DEF-shin.L.001"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "foot.L",
+   "parent": "shin.L",
+   "main": "DEF-foot.L",
+   "bones": [
+    "DEF-foot.L"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "toe.L",
+   "parent": "foot.L",
+   "main": "DEF-toe.L",
+   "bones": [
+    "DEF-toe.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "shoulder.R",
+   "parent": "chest",
+   "main": "DEF-shoulder.R",
+   "bones": [
+    "DEF-shoulder.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "upper_arm.R",
+   "parent": "shoulder.R",
+   "main": "DEF-upper_arm.R",
+   "bones": [
+    "DEF-upper_arm.R",
+    "DEF-upper_arm.R.001"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "forearm.R",
+   "parent": "upper_arm.R",
+   "main": "DEF-forearm.R",
+   "bones": [
+    "DEF-forearm.R",
+    "DEF-forearm.R.001"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "hand.R",
+   "parent": "forearm.R",
+   "main": "DEF-hand.R",
+   "bones": [
+    "DEF-hand.R",
+    "DEF-palm.01.R",
+    "DEF-palm.02.R",
+    "DEF-palm.04.R"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "f_index.1.R",
+   "parent": "hand.R",
+   "main": "DEF-f_index.01.R",
+   "bones": [
+    "DEF-f_index.01.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "f_index.2.R",
+   "parent": "f_index.1.R",
+   "main": "DEF-f_index.02.R",
+   "bones": [
+    "DEF-f_index.02.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "f_index.3.R",
+   "parent": "f_index.2.R",
+   "main": "DEF-f_index.03.R",
+   "bones": [
+    "DEF-f_index.03.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "f_middle.1.R",
+   "parent": "hand.R",
+   "main": "DEF-f_middle.01.R",
+   "bones": [
+    "DEF-f_middle.01.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "f_middle.2.R",
+   "parent": "f_middle.1.R",
+   "main": "DEF-f_middle.02.R",
+   "bones": [
+    "DEF-f_middle.02.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "f_middle.3.R",
+   "parent": "f_middle.2.R",
+   "main": "DEF-f_middle.03.R",
+   "bones": [
+    "DEF-f_middle.03.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "f_pinky.1.R",
+   "parent": "hand.R",
+   "main": "DEF-f_pinky.01.R",
+   "bones": [
+    "DEF-f_pinky.01.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "f_pinky.2.R",
+   "parent": "f_pinky.1.R",
+   "main": "DEF-f_pinky.02.R",
+   "bones": [
+    "DEF-f_pinky.02.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "f_pinky.3.R",
+   "parent": "f_pinky.2.R",
+   "main": "DEF-f_pinky.03.R",
+   "bones": [
+    "DEF-f_pinky.03.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thumb.1.R",
+   "parent": "hand.R",
+   "main": "DEF-thumb.01.R",
+   "bones": [
+    "DEF-thumb.01.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thumb.2.R",
+   "parent": "thumb.1.R",
+   "main": "DEF-thumb.02.R",
+   "bones": [
+    "DEF-thumb.02.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thumb.3.R",
+   "parent": "thumb.2.R",
+   "main": "DEF-thumb.03.R",
+   "bones": [
+    "DEF-thumb.03.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thigh.R",
+   "parent": "pelvis",
+   "main": "DEF-thigh.R",
+   "bones": [
+    "DEF-thigh.R",
+    "DEF-thigh.R.001"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "shin.R",
+   "parent": "thigh.R",
+   "main": "DEF-shin.R",
+   "bones": [
+    "DEF-shin.R",
+    "DEF-shin.R.001"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "foot.R",
+   "parent": "shin.R",
+   "main": "DEF-foot.R",
+   "bones": [
+    "DEF-foot.R"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "toe.R",
+   "parent": "foot.R",
+   "main": "DEF-toe.R",
+   "bones": [
+    "DEF-toe.R"
+   ],
+   "kind": "digit"
+  }
+ ],
+ "ignored": [
+  {
+   "bone": "DEF-f_ring.01.L",
+   "reason": "no vertex weight"
+  },
+  {
+   "bone": "DEF-f_ring.02.L",
+   "reason": "no vertex weight"
+  },
+  {
+   "bone": "DEF-f_ring.03.L",
+   "reason": "no vertex weight"
+  },
+  {
+   "bone": "DEF-palm.03.L",
+   "reason": "no vertex weight"
+  },
+  {
+   "bone": "DEF-f_ring.01.R",
+   "reason": "no vertex weight"
+  },
+  {
+   "bone": "DEF-f_ring.02.R",
+   "reason": "no vertex weight"
+  },
+  {
+   "bone": "DEF-f_ring.03.R",
+   "reason": "no vertex weight"
+  },
+  {
+   "bone": "DEF-palm.03.R",
+   "reason": "no vertex weight"
+  }
+ ]
+}

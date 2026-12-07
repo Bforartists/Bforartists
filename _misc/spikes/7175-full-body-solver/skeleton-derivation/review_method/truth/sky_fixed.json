@@ -1,0 +1,329 @@
+{
+ "rig": "sky",
+ "note": "Reviewer copy of the author truth with fingers2 under fingers1 (the rig parent and the mesh segment order)",
+ "joints": [
+  {
+   "id": "hips",
+   "parent": null,
+   "main": "hips",
+   "bones": [
+    "hips"
+   ],
+   "kind": "root"
+  },
+  {
+   "id": "spine0",
+   "parent": "hips",
+   "main": "torso_assistant",
+   "bones": [
+    "torso_assistant"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "spine1",
+   "parent": "spine0",
+   "main": "spine1",
+   "bones": [
+    "spine1"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "spine2",
+   "parent": "spine1",
+   "main": "spine2",
+   "bones": [
+    "spine2"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "chest",
+   "parent": "spine2",
+   "main": "chest",
+   "bones": [
+    "chest"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "neck",
+   "parent": "chest",
+   "main": "neck",
+   "bones": [
+    "neck"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "head",
+   "parent": "neck",
+   "main": "head",
+   "bones": [
+    "head",
+    "eye.L",
+    "eye.R"
+   ],
+   "kind": "head"
+  },
+  {
+   "id": "shoulder.L",
+   "parent": "chest",
+   "main": "shoulder.L",
+   "bones": [
+    "shoulder.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "upperarm.L",
+   "parent": "shoulder.L",
+   "main": "DEF_upperarm.L",
+   "bones": [
+    "DEF_upperarm.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "forearm.L",
+   "parent": "upperarm.L",
+   "main": "DEF_forearm.L",
+   "bones": [
+    "DEF_forearm.L",
+    "DEF_forearm_cap.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "hand.L",
+   "parent": "forearm.L",
+   "main": "DEF_hand.L",
+   "bones": [
+    "DEF_hand.L",
+    "hand_middle.L",
+    "hand_middle.cup.L"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "thumb1.L",
+   "parent": "hand.L",
+   "main": "thumb1.L",
+   "bones": [
+    "thumb1.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thumb2.L",
+   "parent": "thumb1.L",
+   "main": "thumb2.L",
+   "bones": [
+    "thumb2.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "fingers1.L",
+   "parent": "hand.L",
+   "main": "fingers1.L",
+   "bones": [
+    "fingers1.L",
+    "fingers1.cup.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "fingers2.L",
+   "parent": "fingers1.L",
+   "main": "fingers2.L",
+   "bones": [
+    "fingers2.L",
+    "fingers2.cup.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thigh.L",
+   "parent": "hips",
+   "main": "DEF_thigh.L",
+   "bones": [
+    "DEF_thigh.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "shin.L",
+   "parent": "thigh.L",
+   "main": "DEF_shin.L",
+   "bones": [
+    "DEF_shin.L",
+    "DEF_shin_cap.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "foot.L",
+   "parent": "shin.L",
+   "main": "DEF_instep.L",
+   "bones": [
+    "DEF_instep.L"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "toes.L",
+   "parent": "foot.L",
+   "main": "toes.L",
+   "bones": [
+    "toes.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "shoulder.R",
+   "parent": "chest",
+   "main": "shoulder.R",
+   "bones": [
+    "shoulder.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "upperarm.R",
+   "parent": "shoulder.R",
+   "main": "DEF_upperarm.R",
+   "bones": [
+    "DEF_upperarm.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "forearm.R",
+   "parent": "upperarm.R",
+   "main": "DEF_forearm.R",
+   "bones": [
+    "DEF_forearm.R",
+    "DEF_forearm_cap.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "hand.R",
+   "parent": "forearm.R",
+   "main": "DEF_hand.R",
+   "bones": [
+    "DEF_hand.R",
+    "hand_middle.R",
+    "hand_middle.cup.R"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "thumb1.R",
+   "parent": "hand.R",
+   "main": "thumb1.R",
+   "bones": [
+    "thumb1.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thumb2.R",
+   "parent": "thumb1.R",
+   "main": "thumb2.R",
+   "bones": [
+    "thumb2.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "fingers1.R",
+   "parent": "hand.R",
+   "main": "fingers1.R",
+   "bones": [
+    "fingers1.R",
+    "fingers1.cup.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "fingers2.R",
+   "parent": "fingers1.R",
+   "main": "fingers2.R",
+   "bones": [
+    "fingers2.R",
+    "fingers2.cup.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thigh.R",
+   "parent": "hips",
+   "main": "DEF_thigh.R",
+   "bones": [
+    "DEF_thigh.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "shin.R",
+   "parent": "thigh.R",
+   "main": "DEF_shin.R",
+   "bones": [
+    "DEF_shin.R",
+    "DEF_shin_cap.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "foot.R",
+   "parent": "shin.R",
+   "main": "DEF_instep.R",
+   "bones": [
+    "DEF_instep.R"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "toes.R",
+   "parent": "foot.R",
+   "main": "toes.R",
+   "bones": [
+    "toes.R"
+   ],
+   "kind": "digit"
+  }
+ ],
+ "ignored": [
+  {
+   "bone": "scarf.back",
+   "reason": "cloth (scarf)"
+  },
+  {
+   "bone": "scarf1",
+   "reason": "cloth (scarf)"
+  },
+  {
+   "bone": "scarf2",
+   "reason": "cloth (scarf)"
+  },
+  {
+   "bone": "scarf3",
+   "reason": "cloth (scarf)"
+  },
+  {
+   "bone": "scarf4",
+   "reason": "cloth (scarf)"
+  },
+  {
+   "bone": "scarf.R",
+   "reason": "cloth (scarf)"
+  },
+  {
+   "bone": "scarf.L",
+   "reason": "cloth (scarf)"
+  }
+ ]
+}

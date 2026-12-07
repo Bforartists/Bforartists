@@ -1,0 +1,141 @@
+{
+ "truth_joints": 31,
+ "derived_joints": 50,
+ "matched": 31,
+ "missing": 0,
+ "extra": 19,
+ "wrong_parent": 4,
+ "parent_correct_of_matched": 27,
+ "truth_bones_assigned_to_joints": 45,
+ "bones": {
+  "correct": 31,
+  "wrong_joint": 14,
+  "truth_joint_but_derived_ignored": 0,
+  "truth_ignored_but_derived_joint": 7,
+  "ignored_agree": 0,
+  "truth_joint_not_in_derived": 0
+ },
+ "bones_correct_pct": 68.88888888888889,
+ "joint_recall_pct": 100.0,
+ "joint_precision_pct": 62.0,
+ "missing_joints": [],
+ "extra_joints": [
+  "eye.L",
+  "eye.R",
+  "hand_middle.L",
+  "fingers2.cup.L",
+  "fingers1.cup.L",
+  "hand_middle.cup.L",
+  "DEF_forearm_cap.L",
+  "DEF_forearm_cap.R",
+  "hand_middle.R",
+  "fingers2.cup.R",
+  "fingers1.cup.R",
+  "hand_middle.cup.R",
+  "scarf.back",
+  "scarf1",
+  "scarf2",
+  "scarf3",
+  "scarf4",
+  "scarf.R",
+  "scarf.L"
+ ],
+ "wrong_parent_detail": [
+  {
+   "truth": "fingers1.L",
+   "derived": "fingers1.L",
+   "derived_parent": "forearm.L",
+   "truth_parent": "hand.L"
+  },
+  {
+   "truth": "fingers2.L",
+   "derived": "fingers2.L",
+   "derived_parent": "fingers1.L",
+   "truth_parent": "hand.L"
+  },
+  {
+   "truth": "fingers1.R",
+   "derived": "fingers1.R",
+   "derived_parent": "forearm.R",
+   "truth_parent": "hand.R"
+  },
+  {
+   "truth": "fingers2.R",
+   "derived": "fingers2.R",
+   "derived_parent": "fingers1.R",
+   "truth_parent": "hand.R"
+  }
+ ],
+ "wrongly_attached_bones": [
+  [
+   "eye.L",
+   "head",
+   "eye.L"
+  ],
+  [
+   "eye.R",
+   "head",
+   "eye.R"
+  ],
+  [
+   "DEF_forearm_cap.L",
+   "forearm.L",
+   "DEF_forearm_cap.L"
+  ],
+  [
+   "hand_middle.L",
+   "hand.L",
+   "hand_middle.L"
+  ],
+  [
+   "hand_middle.cup.L",
+   "hand.L",
+   "hand_middle.cup.L"
+  ],
+  [
+   "fingers1.cup.L",
+   "fingers1.L",
+   "fingers1.cup.L"
+  ],
+  [
+   "fingers2.cup.L",
+   "fingers2.L",
+   "fingers2.cup.L"
+  ],
+  [
+   "DEF_shin_cap.L",
+   "shin.L",
+   "DEF_instep.L"
+  ],
+  [
+   "DEF_forearm_cap.R",
+   "forearm.R",
+   "DEF_forearm_cap.R"
+  ],
+  [
+   "hand_middle.R",
+   "hand.R",
+   "hand_middle.R"
+  ],
+  [
+   "hand_middle.cup.R",
+   "hand.R",
+   "hand_middle.cup.R"
+  ],
+  [
+   "fingers1.cup.R",
+   "fingers1.R",
+   "fingers1.cup.R"
+  ],
+  [
+   "fingers2.cup.R",
+   "fingers2.R",
+   "fingers2.cup.R"
+  ],
+  [
+   "DEF_shin_cap.R",
+   "shin.R",
+   "DEF_instep.R"
+  ]
+ ]
+}

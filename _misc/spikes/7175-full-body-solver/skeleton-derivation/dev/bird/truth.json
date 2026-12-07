@@ -1,0 +1,508 @@
+{
+ "rig": "bird",
+ "note": "Hand-made after looking at the rig and at a first derived result, so it is not blind. Judgement calls: twist/helper bones ride on their segment, face collapsed into head, cloth/feathers ignored, all finger/toe segments are joints.",
+ "joints": [
+  {
+   "id": "body",
+   "parent": null,
+   "main": "DEF-Spine1",
+   "bones": [
+    "DEF-Spine1"
+   ],
+   "kind": "root"
+  },
+  {
+   "id": "chest",
+   "parent": "body",
+   "main": "DEF-Spine2",
+   "bones": [
+    "DEF-Spine2"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "neck",
+   "parent": "chest",
+   "main": "DEF-Neck",
+   "bones": [
+    "DEF-Neck"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "head",
+   "parent": "neck",
+   "main": "DEF-Head",
+   "bones": [
+    "DEF-Head",
+    "DEF-Beak_Lower",
+    "DEF-Beak_Upper",
+    "DEF-Eye.L",
+    "DEF-Eye.R",
+    "DEF-Eye_Highlight.L",
+    "DEF-Eye_Highlight.R"
+   ],
+   "kind": "head"
+  },
+  {
+   "id": "tail1",
+   "parent": "body",
+   "main": "DEF-Tail1",
+   "bones": [
+    "DEF-Tail1"
+   ],
+   "kind": "tail"
+  },
+  {
+   "id": "tail2",
+   "parent": "tail1",
+   "main": "DEF-Tail2",
+   "bones": [
+    "DEF-Tail2"
+   ],
+   "kind": "tail"
+  },
+  {
+   "id": "tail3",
+   "parent": "tail2",
+   "main": "DEF-Tail3",
+   "bones": [
+    "DEF-Tail3"
+   ],
+   "kind": "tail"
+  },
+  {
+   "id": "tail4",
+   "parent": "tail3",
+   "main": "DEF-Tail4",
+   "bones": [
+    "DEF-Tail4"
+   ],
+   "kind": "tail"
+  },
+  {
+   "id": "wing1.L",
+   "parent": "chest",
+   "main": "DEF-Wing1.L",
+   "bones": [
+    "DEF-Wing1.L"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "wing2.L",
+   "parent": "wing1.L",
+   "main": "DEF-Wing2.L",
+   "bones": [
+    "DEF-Wing2.L"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "wing3.L",
+   "parent": "wing2.L",
+   "main": "DEF-Wing_Feathers.L",
+   "bones": [
+    "DEF-Wing_Feathers.L"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "thigh.L",
+   "parent": "body",
+   "main": "DEF-Thigh.L",
+   "bones": [
+    "DEF-Thigh.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "shin.L",
+   "parent": "thigh.L",
+   "main": "DEF-Knee.L",
+   "bones": [
+    "DEF-Knee.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "foot.L",
+   "parent": "shin.L",
+   "main": "DEF-Foot.L",
+   "bones": [
+    "DEF-Foot.L",
+    "DEF-Toes.L"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "toe1_1.L",
+   "parent": "foot.L",
+   "main": "DEF-Toe1_1.L",
+   "bones": [
+    "DEF-Toe1_1.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "toe1_2.L",
+   "parent": "toe1_1.L",
+   "main": "DEF-Toe1_2.L",
+   "bones": [
+    "DEF-Toe1_2.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "toe2_1.L",
+   "parent": "foot.L",
+   "main": "DEF-Toe2_1.L",
+   "bones": [
+    "DEF-Toe2_1.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "toe2_2.L",
+   "parent": "toe2_1.L",
+   "main": "DEF-Toe2_2.L",
+   "bones": [
+    "DEF-Toe2_2.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "toe3_1.L",
+   "parent": "foot.L",
+   "main": "DEF-Toe3_1.L",
+   "bones": [
+    "DEF-Toe3_1.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "toe3_2.L",
+   "parent": "toe3_1.L",
+   "main": "DEF-Toe3_2.L",
+   "bones": [
+    "DEF-Toe3_2.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "toe4_1.L",
+   "parent": "foot.L",
+   "main": "DEF-Toe4_1.L",
+   "bones": [
+    "DEF-Toe4_1.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "toe4_2.L",
+   "parent": "toe4_1.L",
+   "main": "DEF-Toe4_2.L",
+   "bones": [
+    "DEF-Toe4_2.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "wing1.R",
+   "parent": "chest",
+   "main": "DEF-Wing1.R",
+   "bones": [
+    "DEF-Wing1.R"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "wing2.R",
+   "parent": "wing1.R",
+   "main": "DEF-Wing2.R",
+   "bones": [
+    "DEF-Wing2.R"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "wing3.R",
+   "parent": "wing2.R",
+   "main": "DEF-Wing_Feathers.R",
+   "bones": [
+    "DEF-Wing_Feathers.R"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "thigh.R",
+   "parent": "body",
+   "main": "DEF-Thigh.R",
+   "bones": [
+    "DEF-Thigh.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "shin.R",
+   "parent": "thigh.R",
+   "main": "DEF-Knee.R",
+   "bones": [
+    "DEF-Knee.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "foot.R",
+   "parent": "shin.R",
+   "main": "DEF-Foot.R",
+   "bones": [
+    "DEF-Foot.R",
+    "DEF-Toes.R"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "toe1_1.R",
+   "parent": "foot.R",
+   "main": "DEF-Toe1_1.R",
+   "bones": [
+    "DEF-Toe1_1.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "toe1_2.R",
+   "parent": "toe1_1.R",
+   "main": "DEF-Toe1_2.R",
+   "bones": [
+    "DEF-Toe1_2.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "toe2_1.R",
+   "parent": "foot.R",
+   "main": "DEF-Toe2_1.R",
+   "bones": [
+    "DEF-Toe2_1.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "toe2_2.R",
+   "parent": "toe2_1.R",
+   "main": "DEF-Toe2_2.R",
+   "bones": [
+    "DEF-Toe2_2.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "toe3_1.R",
+   "parent": "foot.R",
+   "main": "DEF-Toe3_1.R",
+   "bones": [
+    "DEF-Toe3_1.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "toe3_2.R",
+   "parent": "toe3_1.R",
+   "main": "DEF-Toe3_2.R",
+   "bones": [
+    "DEF-Toe3_2.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "toe4_1.R",
+   "parent": "foot.R",
+   "main": "DEF-Toe4_1.R",
+   "bones": [
+    "DEF-Toe4_1.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "toe4_2.R",
+   "parent": "toe4_1.R",
+   "main": "DEF-Toe4_2.R",
+   "bones": [
+    "DEF-Toe4_2.R"
+   ],
+   "kind": "digit"
+  }
+ ],
+ "ignored": [
+  {
+   "bone": "DEF-Wing_Fold.L",
+   "reason": "wing fold helper, deforms nothing"
+  },
+  {
+   "bone": "DEF-SmallFeather1.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-SmallFeather2.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-SmallFeather3.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-SmallFeather4.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-SmallFeather5.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-MediumFeather1.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-MediumFeather2.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-MediumFeather3.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-MediumFeather4.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-MediumFeather5.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-MediumFeather6.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-MediumFeather7.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-LargeFeather1.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-LargeFeather2.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-LargeFeather3.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-LargeFeather4.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-LargeFeather5.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-LargeFeather6.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-LargeFeather7.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-LargeFeather8.L",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-Wing_Fold.R",
+   "reason": "wing fold helper, deforms nothing"
+  },
+  {
+   "bone": "DEF-SmallFeather1.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-SmallFeather2.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-SmallFeather3.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-SmallFeather4.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-SmallFeather5.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-MediumFeather1.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-MediumFeather2.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-MediumFeather3.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-MediumFeather4.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-MediumFeather5.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-MediumFeather6.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-MediumFeather7.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-LargeFeather1.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-LargeFeather2.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-LargeFeather3.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-LargeFeather4.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-LargeFeather5.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-LargeFeather6.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-LargeFeather7.R",
+   "reason": "feather"
+  },
+  {
+   "bone": "DEF-LargeFeather8.R",
+   "reason": "feather"
+  }
+ ]
+}

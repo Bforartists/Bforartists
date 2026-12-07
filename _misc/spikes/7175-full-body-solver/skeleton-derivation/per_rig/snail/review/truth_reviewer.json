@@ -1,0 +1,176 @@
+{
+ "rig": "snail",
+ "note": "REVIEWER truth (written after seeing the derived result; not blind). Same as the tester's truth except: (1) eyes, eye highlights and all eyelid bones ride on Tentacle2 (stated rule 'face collapsed into the head', as the dev truths put eyes on the head; the rig hangs the eyelids on ORG-Tentacle2, not on the eye); (2) the 14 sole pads ride on the body bone their rig binds them to (Armature constraint target: Tail2, Tail1, Body1, Body2) instead of being ignored: they are deforming helpers of that segment. Kept: Body1 root with Tail1, Body2 and Shell under it (in the rig all three hang off the non-deform 'root' bone; any deform-only tree is a choice), Tongue1 under Head1 (rig: ORG-Tongue1 parent ORG-Head1), lips and mouth on Head1 (rig: bound to DEF-Head1).",
+ "joints": [
+  {
+   "id": "body1",
+   "parent": null,
+   "main": "DEF-Body1",
+   "bones": [
+    "DEF-Body1",
+    "DEF-Leg5.L",
+    "DEF-Leg5.R"
+   ],
+   "kind": "root"
+  },
+  {
+   "id": "tail1",
+   "parent": "body1",
+   "main": "DEF-Tail1",
+   "bones": [
+    "DEF-Tail1",
+    "DEF-Leg3.L",
+    "DEF-Leg3.R",
+    "DEF-Leg4.L",
+    "DEF-Leg4.R"
+   ],
+   "kind": "tail"
+  },
+  {
+   "id": "tail2",
+   "parent": "tail1",
+   "main": "DEF-Tail2",
+   "bones": [
+    "DEF-Tail2",
+    "DEF-Leg0.L",
+    "DEF-Leg0.R",
+    "DEF-Leg1.L",
+    "DEF-Leg1.R",
+    "DEF-Leg2.L",
+    "DEF-Leg2.R",
+    "DEF-Leg_Back"
+   ],
+   "kind": "tail"
+  },
+  {
+   "id": "body2",
+   "parent": "body1",
+   "main": "DEF-Body2",
+   "bones": [
+    "DEF-Body2",
+    "DEF-Leg_Front"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "head1",
+   "parent": "body2",
+   "main": "DEF-Head1",
+   "bones": [
+    "DEF-Head1",
+    "DEF-Lips",
+    "DEF-Mouth_Upper1.L",
+    "DEF-Mouth_Upper1.R",
+    "DEF-Mouth_Upper2.L",
+    "DEF-Mouth_Upper2.R",
+    "DEF-Mouth_Lower1.L",
+    "DEF-Mouth_Lower1.R",
+    "DEF-Mouth_Lower2.L",
+    "DEF-Mouth_Lower2.R"
+   ],
+   "kind": "head"
+  },
+  {
+   "id": "head2",
+   "parent": "head1",
+   "main": "DEF-Head2",
+   "bones": [
+    "DEF-Head2"
+   ],
+   "kind": "head"
+  },
+  {
+   "id": "tent1.L",
+   "parent": "head2",
+   "main": "DEF-Tentacle1.L",
+   "bones": [
+    "DEF-Tentacle1.L"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "tent2.L",
+   "parent": "tent1.L",
+   "main": "DEF-Tentacle2.L",
+   "bones": [
+    "DEF-Tentacle2.L",
+    "DEF-Eye.L",
+    "DEF-Eye_Highlight.L",
+    "DEF-Eyelid_Upper1.L",
+    "DEF-Eyelid_Upper2.L",
+    "DEF-Eyelid_Upper3.L",
+    "DEF-Eyelid_Upper4.L",
+    "DEF-Eyelid_Lower1.L",
+    "DEF-Eyelid_Lower2.L",
+    "DEF-Eyelid_Lower3.L",
+    "DEF-Eyelid_Lower4.L"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "tent1.R",
+   "parent": "head2",
+   "main": "DEF-Tentacle1.R",
+   "bones": [
+    "DEF-Tentacle1.R"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "tent2.R",
+   "parent": "tent1.R",
+   "main": "DEF-Tentacle2.R",
+   "bones": [
+    "DEF-Tentacle2.R",
+    "DEF-Eye.R",
+    "DEF-Eye_Highlight.R",
+    "DEF-Eyelid_Upper1.R",
+    "DEF-Eyelid_Upper2.R",
+    "DEF-Eyelid_Upper3.R",
+    "DEF-Eyelid_Upper4.R",
+    "DEF-Eyelid_Lower1.R",
+    "DEF-Eyelid_Lower2.R",
+    "DEF-Eyelid_Lower3.R",
+    "DEF-Eyelid_Lower4.R"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "tongue1",
+   "parent": "head1",
+   "main": "DEF-Tongue1",
+   "bones": [
+    "DEF-Tongue1"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "tongue2",
+   "parent": "tongue1",
+   "main": "DEF-Tongue2",
+   "bones": [
+    "DEF-Tongue2"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "tongue3",
+   "parent": "tongue2",
+   "main": "DEF-Tongue3",
+   "bones": [
+    "DEF-Tongue3"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "shell",
+   "parent": "body1",
+   "main": "DEF-Shell",
+   "bones": [
+    "DEF-Shell"
+   ],
+   "kind": "other"
+  }
+ ],
+ "ignored": []
+}

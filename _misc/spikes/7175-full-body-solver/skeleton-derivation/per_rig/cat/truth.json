@@ -1,0 +1,184 @@
+{
+ "rig": "cat",
+ "note": "BLIND truth, written from bone list, weights and rest positions before running derive. 21 bones, all deform, no constraints, no control bones. Literal parenting is already a sane tree, so the truth follows the bone hierarchy. Judgement calls: GLTF_created_0_rootJoint carries zero weight (import root at origin) so it is ignored, root joint is the pelvis (Butt_19). Mouth_0 (196 weight, 241 verts, child of head) is a jaw/muzzle bone; per the face-collapsed rule it rides on the head, DOUBT: a rigger might keep a jaw joint. Shoulder bones carry weight (30-33 each) and are kept as joints (clavicle). No toes/fingers on the model. Tail is 3 joints (Tail_18, Tail1_17, Tail2_16) as a chain from the pelvis.",
+ "joints": [
+  {
+   "id": "pelvis",
+   "parent": null,
+   "main": "Butt_19",
+   "bones": [
+    "Butt_19"
+   ],
+   "kind": "root"
+  },
+  {
+   "id": "spine",
+   "parent": "pelvis",
+   "main": "Back_9",
+   "bones": [
+    "Back_9"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "neck",
+   "parent": "spine",
+   "main": "Neck_2",
+   "bones": [
+    "Neck_2"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "head",
+   "parent": "neck",
+   "main": "Head_1",
+   "bones": [
+    "Head_1",
+    "Mouth_0"
+   ],
+   "kind": "head"
+  },
+  {
+   "id": "shoulder.L",
+   "parent": "spine",
+   "main": "L_Shoulder_5",
+   "bones": [
+    "L_Shoulder_5"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "arm.L",
+   "parent": "shoulder.L",
+   "main": "L_Arm_4",
+   "bones": [
+    "L_Arm_4"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "frontpaw.L",
+   "parent": "arm.L",
+   "main": "L__FrontPaw_3",
+   "bones": [
+    "L__FrontPaw_3"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "shoulder.R",
+   "parent": "spine",
+   "main": "R_Shoulder_8",
+   "bones": [
+    "R_Shoulder_8"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "arm.R",
+   "parent": "shoulder.R",
+   "main": "R_Arm_7",
+   "bones": [
+    "R_Arm_7"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "frontpaw.R",
+   "parent": "arm.R",
+   "main": "R_FrontPaw_6",
+   "bones": [
+    "R_FrontPaw_6"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "thigh.L",
+   "parent": "pelvis",
+   "main": "L_Thigh_15",
+   "bones": [
+    "L_Thigh_15"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "leg.L",
+   "parent": "thigh.L",
+   "main": "L_Leg_14",
+   "bones": [
+    "L_Leg_14"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "backpaw.L",
+   "parent": "leg.L",
+   "main": "L_BackPaw_13",
+   "bones": [
+    "L_BackPaw_13"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "thigh.R",
+   "parent": "pelvis",
+   "main": "R_Thigh_12",
+   "bones": [
+    "R_Thigh_12"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "leg.R",
+   "parent": "thigh.R",
+   "main": "R_Leg_11",
+   "bones": [
+    "R_Leg_11"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "backpaw.R",
+   "parent": "leg.R",
+   "main": "R_BackPaw_10",
+   "bones": [
+    "R_BackPaw_10"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "tail0",
+   "parent": "pelvis",
+   "main": "Tail_18",
+   "bones": [
+    "Tail_18"
+   ],
+   "kind": "tail"
+  },
+  {
+   "id": "tail1",
+   "parent": "tail0",
+   "main": "Tail1_17",
+   "bones": [
+    "Tail1_17"
+   ],
+   "kind": "tail"
+  },
+  {
+   "id": "tail2",
+   "parent": "tail1",
+   "main": "Tail2_16",
+   "bones": [
+    "Tail2_16"
+   ],
+   "kind": "tail"
+  }
+ ],
+ "ignored": [
+  {
+   "bone": "GLTF_created_0_rootJoint",
+   "reason": "zero weight import root"
+  }
+ ]
+}

@@ -1,0 +1,173 @@
+{
+ "truth_joints": 36,
+ "derived_joints": 30,
+ "matched": 23,
+ "missing": 13,
+ "extra": 7,
+ "wrong_parent": 4,
+ "parent_correct_of_matched": 19,
+ "truth_bones_assigned_to_joints": 44,
+ "bones": {
+  "correct": 24,
+  "wrong_joint": 3,
+  "truth_joint_but_derived_ignored": 17,
+  "truth_ignored_but_derived_joint": 9,
+  "ignored_agree": 33,
+  "truth_joint_not_in_derived": 0
+ },
+ "bones_correct_pct": 54.54545454545455,
+ "joint_recall_pct": 63.888888888888886,
+ "joint_precision_pct": 76.66666666666667,
+ "missing_joints": [
+  "toe1_2.L",
+  "toe3_2.L",
+  "toe4_2.L",
+  "shin.R",
+  "foot.R",
+  "toe1_1.R",
+  "toe1_2.R",
+  "toe2_1.R",
+  "toe2_2.R",
+  "toe3_1.R",
+  "toe3_2.R",
+  "toe4_1.R",
+  "toe4_2.R"
+ ],
+ "extra_joints": [
+  "DEF-Head",
+  "DEF-MediumFeather6.R",
+  "DEF-LargeFeather7.R",
+  "DEF-LargeFeather8.R",
+  "DEF-Eye.L",
+  "DEF-Eye.R",
+  "DEF-Wing_Fold.R"
+ ],
+ "wrong_parent_detail": [
+  {
+   "truth": "wing3.L",
+   "derived": "DEF-Wing_Feathers.L",
+   "derived_parent": "chest",
+   "truth_parent": "wing2.L"
+  },
+  {
+   "truth": "wing3.R",
+   "derived": "DEF-Wing_Feathers.R",
+   "derived_parent": "chest",
+   "truth_parent": "wing2.R"
+  },
+  {
+   "truth": "toe1_1.L",
+   "derived": "DEF-Toe1_1.L",
+   "derived_parent": "toe2_1.L",
+   "truth_parent": "foot.L"
+  },
+  {
+   "truth": "toe4_1.L",
+   "derived": "DEF-Toe4_1.L",
+   "derived_parent": "shin.L",
+   "truth_parent": "foot.L"
+  }
+ ],
+ "wrongly_attached_bones": [
+  [
+   "DEF-Head",
+   "head",
+   "DEF-Head"
+  ],
+  [
+   "DEF-Eye.L",
+   "head",
+   "DEF-Eye.L"
+  ],
+  [
+   "DEF-Eye.R",
+   "head",
+   "DEF-Eye.R"
+  ],
+  [
+   "DEF-Eye_Highlight.L",
+   "head",
+   "IGNORED"
+  ],
+  [
+   "DEF-Eye_Highlight.R",
+   "head",
+   "IGNORED"
+  ],
+  [
+   "DEF-Toes.L",
+   "foot.L",
+   "IGNORED"
+  ],
+  [
+   "DEF-Toe1_2.L",
+   "toe1_2.L",
+   "IGNORED"
+  ],
+  [
+   "DEF-Toe3_2.L",
+   "toe3_2.L",
+   "IGNORED"
+  ],
+  [
+   "DEF-Toe4_2.L",
+   "toe4_2.L",
+   "IGNORED"
+  ],
+  [
+   "DEF-Knee.R",
+   "shin.R",
+   "IGNORED"
+  ],
+  [
+   "DEF-Foot.R",
+   "foot.R",
+   "IGNORED"
+  ],
+  [
+   "DEF-Toes.R",
+   "foot.R",
+   "IGNORED"
+  ],
+  [
+   "DEF-Toe1_1.R",
+   "toe1_1.R",
+   "IGNORED"
+  ],
+  [
+   "DEF-Toe1_2.R",
+   "toe1_2.R",
+   "IGNORED"
+  ],
+  [
+   "DEF-Toe2_1.R",
+   "toe2_1.R",
+   "IGNORED"
+  ],
+  [
+   "DEF-Toe2_2.R",
+   "toe2_2.R",
+   "IGNORED"
+  ],
+  [
+   "DEF-Toe3_1.R",
+   "toe3_1.R",
+   "IGNORED"
+  ],
+  [
+   "DEF-Toe3_2.R",
+   "toe3_2.R",
+   "IGNORED"
+  ],
+  [
+   "DEF-Toe4_1.R",
+   "toe4_1.R",
+   "IGNORED"
+  ],
+  [
+   "DEF-Toe4_2.R",
+   "toe4_2.R",
+   "IGNORED"
+  ]
+ ]
+}

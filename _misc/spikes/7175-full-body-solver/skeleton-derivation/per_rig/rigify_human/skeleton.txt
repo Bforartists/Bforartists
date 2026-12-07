@@ -1,0 +1,149 @@
+Puppet skeleton for rig   (joints 96, ignored bones 54, height 1.982)
+format: [id] main bone  kind  | length %% height | vertex share | bones carried | flags
+[0] DEF-pelvis.L  <root>  len 3.1%  verts 1.9%  bones 1 ; NOT RIGID (stretch 45.1%, rider off 0.00% h, bbone 1)
+  [1] DEF-pelvis.R  <spine>  len 3.1%  verts 1.3%  bones 1 ; NOT RIGID (stretch 18.6%, rider off 0.00% h, bbone 1)
+    [2] DEF-spine  <spine>  len 7.7%  verts 0.6%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 8)
+      [3] DEF-spine.001  <spine>  len 6.9%  verts 1.2%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 8)
+        [4] DEF-spine.002  <spine>  len 10.0%  verts 1.2%  bones 1 ; NOT RIGID (stretch 17.2%, rider off 0.00% h, bbone 8)
+          [5] DEF-spine.003  <spine>  len 8.6%  verts 1.2%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 8)
+            [6] DEF-spine.004  <spine>  len 3.3%  verts 1.0%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 8)
+              [7] DEF-spine.005  <spine>  len 3.7%  verts 1.3%  bones 1 ; NOT RIGID (stretch 36.8%, rider off 0.00% h, bbone 8)
+                [8] DEF-spine.006  <spine>  len 8.0%  verts 1.1%  bones 1 ; NOT RIGID (stretch 15.1%, rider off 0.00% h, bbone 1)
+                  [9] DEF-forehead.R.002  <limb>  len 4.9%  verts 3.2%  bones 3 
+                       carries: DEF-forehead.R(twist), DEF-forehead.R.001(twist)
+                    [10] DEF-forehead.L  <end>  len 3.0%  verts 1.2%  bones 1 
+                  [11] DEF-temple.L  <limb>  len 4.0%  verts 1.2%  bones 1 
+                    [12] DEF-jaw.L  <limb>  len 3.9%  verts 1.1%  bones 1 ; NOT RIGID (stretch 25.6%, rider off 0.00% h, bbone 1)
+                      [13] DEF-jaw.L.001  <end>  len 4.3%  verts 2.4%  bones 2 ; NOT RIGID (stretch 0.0%, rider off 2.30% h, bbone 1)
+                           carries: DEF-chin.L(helper)
+                  [14] DEF-temple.R  <limb>  len 4.0%  verts 1.2%  bones 1 
+                    [15] DEF-jaw.R  <limb>  len 3.9%  verts 1.0%  bones 1 ; NOT RIGID (stretch 27.1%, rider off 0.00% h, bbone 1)
+                      [16] DEF-jaw.R.001  <end>  len 4.3%  verts 2.5%  bones 2 ; NOT RIGID (stretch 0.0%, rider off 3.54% h, bbone 1)
+                           carries: DEF-chin.R(helper)
+                  [17] DEF-ear.L.004  <end>  len 2.1%  verts 0.7%  bones 1 
+                    [18] DEF-ear.L  <digit>  len 2.0%  verts 0.7%  bones 1 
+                    [19] DEF-ear.L.001  <digit>  len 1.7%  verts 1.0%  bones 1 
+                  [20] DEF-ear.R.004  <end>  len 2.1%  verts 0.7%  bones 1 
+                    [21] DEF-ear.R  <digit>  len 2.0%  verts 0.7%  bones 1 
+                    [22] DEF-ear.R.001  <digit>  len 1.7%  verts 1.0%  bones 1 
+                  [23] DEF-tongue  <limb>  len 1.3%  verts 0.0%  bones 1 
+                    [24] DEF-tongue.001  <limb>  len 1.7%  verts 0.0%  bones 1 
+                      [25] DEF-tongue.002  <end>  len 1.8%  verts 0.1%  bones 1 
+                  [26] DEF-nose.004  <spine>  len 1.3%  verts 0.0%  bones 1 ; NOT RIGID (stretch 7.0%, rider off 0.00% h, bbone 1)
+                    [27] DEF-lip.T.L  <wing>  len 1.0%  verts 0.0%  bones 1 
+                      [28] DEF-lip.T.L.001  <wing>  len 1.2%  verts 0.1%  bones 1 ; NOT RIGID (stretch 22.4%, rider off 0.00% h, bbone 1)
+                        [29] DEF-cheek.B.L  <wing>  len 2.5%  verts 0.8%  bones 1 
+                          [30] DEF-cheek.B.L.001  <end>  len 3.5%  verts 0.7%  bones 1 ; NOT RIGID (stretch 10.4%, rider off 0.00% h, bbone 1)
+                            [31] DEF-cheek.T.L  <digit>  len 3.4%  verts 1.4%  bones 1 
+                              [32] DEF-cheek.T.L.001  <digit>  len 2.4%  verts 1.0%  bones 1 
+                                [33] DEF-nose.L  <digit>  len 2.2%  verts 1.1%  bones 1 
+                            [34] DEF-brow.T.L  <digit>  len 1.9%  verts 1.7%  bones 1 ; NOT RIGID (stretch 14.1%, rider off 0.00% h, bbone 1)
+                              [35] DEF-brow.B.L  <digit>  len 0.8%  verts 0.1%  bones 1 
+                              [36] DEF-brow.T.L.001  <digit>  len 1.7%  verts 0.7%  bones 1 
+                                [37] DEF-brow.T.L.002  <digit>  len 2.1%  verts 0.8%  bones 1 
+                    [38] DEF-lip.T.R  <wing>  len 1.0%  verts 0.0%  bones 1 
+                      [39] DEF-lip.T.R.001  <wing>  len 1.2%  verts 0.1%  bones 1 ; NOT RIGID (stretch 27.1%, rider off 0.00% h, bbone 1)
+                        [40] DEF-cheek.B.R  <wing>  len 2.5%  verts 0.9%  bones 1 
+                          [41] DEF-cheek.B.R.001  <end>  len 2.7%  verts 2.1%  bones 2 ; NOT RIGID (stretch 20.9%, rider off 1.51% h, bbone 1)
+                               carries: DEF-cheek.T.R(helper)
+                            [42] DEF-brow.T.R  <digit>  len 2.0%  verts 1.3%  bones 1 
+                              [43] DEF-brow.T.R.001  <digit>  len 2.1%  verts 1.0%  bones 1 ; NOT RIGID (stretch 23.2%, rider off 0.00% h, bbone 1)
+                                [44] DEF-brow.B.R.001  <digit>  len 0.8%  verts 0.1%  bones 1 
+                                [45] DEF-brow.T.R.002  <digit>  len 2.1%  verts 0.7%  bones 1 
+                                [46] DEF-brow.T.R.003  <digit>  len 1.8%  verts 0.1%  bones 1 ; NOT RIGID (stretch 16.8%, rider off 0.00% h, bbone 1)
+                                  [47] DEF-lid.B.R  <digit>  len 0.7%  verts 0.0%  bones 1 
+                                  [48] DEF-brow.T.L.003  <digit>  len 1.4%  verts 1.2%  bones 1 
+                            [49] DEF-cheek.T.R.001  <digit>  len 5.4%  verts 1.2%  bones 1 
+                              [50] DEF-forehead.L.001  <digit>  len 2.9%  verts 2.0%  bones 2 
+                                   carries: DEF-forehead.L.002(twist)
+                              [51] DEF-nose.R  <digit>  len 2.2%  verts 1.0%  bones 1 
+                [52] DEF-jaw  <limb>  len 2.9%  verts 0.6%  bones 1 
+                  [53] DEF-chin  <limb>  len 1.6%  verts 0.6%  bones 1 
+                    [54] DEF-chin.001  <limb>  len 1.5%  verts 0.0%  bones 1 ; NOT RIGID (stretch 10.0%, rider off 0.00% h, bbone 1)
+                      [55] DEF-lip.B.L  <end>  len 0.5%  verts 0.0%  bones 1 ; NOT RIGID (stretch 78.2%, rider off 0.00% h, bbone 1)
+                        [56] DEF-lip.B.R  <digit>  len 1.1%  verts 0.2%  bones 1 
+                        [57] DEF-lip.B.L.001  <digit>  len 1.0%  verts 0.3%  bones 1 
+            [58] DEF-shoulder.L  <wing>  len 10.2%  verts 1.2%  bones 1 
+              [59] DEF-upper_arm.L  <wing>  len 14.6%  verts 2.4%  bones 2 ; NOT RIGID (stretch 18.6%, rider off 2.39% h, bbone 10)
+                   carries: DEF-upper_arm.L.001(twist)
+                [60] DEF-forearm.L  <wing>  len 13.3%  verts 2.4%  bones 2 ; NOT RIGID (stretch 20.2%, rider off 3.11% h, bbone 10)
+                     carries: DEF-forearm.L.001(twist)
+                  [61] DEF-hand.L  <end>  len 2.2%  verts 1.1%  bones 1 
+                    [62] DEF-palm.01.L  <digit>  len 2.4%  verts 1.3%  bones 1 
+                      [63] DEF-f_index.01.L  <digit>  len 2.3%  verts 1.2%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+                      [64] DEF-thumb.01.L  <digit>  len 2.1%  verts 1.2%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+                    [65] DEF-palm.02.L  <digit>  len 3.4%  verts 1.2%  bones 1 
+                      [66] DEF-f_middle.01.L  <digit>  len 2.5%  verts 1.2%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+                    [67] DEF-palm.03.L  <digit>  len 2.2%  verts 1.0%  bones 1 
+                      [68] DEF-f_ring.01.L  <digit>  len 2.3%  verts 1.1%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+                      [69] DEF-palm.04.L  <digit>  len 3.8%  verts 1.4%  bones 1 
+            [70] DEF-shoulder.R  <wing>  len 10.2%  verts 1.2%  bones 1 
+              [71] DEF-upper_arm.R  <wing>  len 14.6%  verts 2.4%  bones 2 ; NOT RIGID (stretch 19.5%, rider off 1.74% h, bbone 10)
+                   carries: DEF-upper_arm.R.001(twist)
+                [72] DEF-forearm.R  <wing>  len 13.3%  verts 2.4%  bones 2 ; NOT RIGID (stretch 21.1%, rider off 1.90% h, bbone 10)
+                     carries: DEF-forearm.R.001(twist)
+                  [73] DEF-hand.R  <end>  len 2.2%  verts 1.4%  bones 1 
+                    [74] DEF-palm.01.R  <digit>  len 2.4%  verts 1.1%  bones 1 
+                      [75] DEF-f_index.01.R  <digit>  len 2.3%  verts 1.2%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+                      [76] DEF-thumb.01.R  <digit>  len 2.1%  verts 1.2%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+                    [77] DEF-palm.02.R  <digit>  len 3.4%  verts 1.2%  bones 1 
+                      [78] DEF-f_middle.01.R  <digit>  len 2.5%  verts 1.2%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+                    [79] DEF-palm.03.R  <digit>  len 3.5%  verts 0.9%  bones 1 
+                      [80] DEF-f_ring.01.R  <digit>  len 2.3%  verts 1.2%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 10)
+                    [81] DEF-palm.04.R  <digit>  len 3.8%  verts 1.2%  bones 1 
+          [82] DEF-breast.L  <limb>  len 7.0%  verts 1.2%  bones 1 
+          [83] DEF-breast.R  <limb>  len 7.0%  verts 1.2%  bones 1 
+    [84] DEF-thigh.R  <limb>  len 13.5%  verts 1.0%  bones 1 ; NOT RIGID (stretch 3.4%, rider off 0.00% h, bbone 10)
+      [85] DEF-thigh.R.001  <limb>  len 13.5%  verts 1.2%  bones 1 ; NOT RIGID (stretch 3.4%, rider off 0.00% h, bbone 10)
+        [86] DEF-shin.R  <limb>  len 11.5%  verts 1.2%  bones 1 ; NOT RIGID (stretch 4.1%, rider off 0.00% h, bbone 10)
+          [87] DEF-shin.R.001  <limb>  len 11.5%  verts 1.4%  bones 1 ; NOT RIGID (stretch 4.1%, rider off 0.00% h, bbone 10)
+            [88] DEF-foot.R  <limb>  len 6.5%  verts 1.0%  bones 1 
+              [89] DEF-toe.R  <end>  len 3.4%  verts 1.2%  bones 1 
+  [90] DEF-thigh.L  <tail>  len 13.5%  verts 1.0%  bones 1 ; NOT RIGID (stretch 3.6%, rider off 0.00% h, bbone 10)
+    [91] DEF-thigh.L.001  <tail>  len 13.5%  verts 1.2%  bones 1 ; NOT RIGID (stretch 3.6%, rider off 0.00% h, bbone 10)
+      [92] DEF-shin.L  <tail>  len 11.5%  verts 1.2%  bones 1 ; NOT RIGID (stretch 4.2%, rider off 0.00% h, bbone 10)
+        [93] DEF-shin.L.001  <tail>  len 11.5%  verts 1.4%  bones 1 ; NOT RIGID (stretch 4.2%, rider off 0.00% h, bbone 10)
+          [94] DEF-foot.L  <tail>  len 6.5%  verts 1.0%  bones 1 
+            [95] DEF-toe.L  <end>  len 3.4%  verts 1.2%  bones 1 
+
+Ignored bones (54):
+  3 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 36: DEF-brow.B.L.001, DEF-lid.T.L.001, DEF-lid.T.L.003
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 35: DEF-brow.B.L.002
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 37: DEF-brow.B.L.003
+  3 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 32: DEF-lid.B.L, DEF-lid.B.L.001, DEF-lid.B.L.002
+  2 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 35: DEF-lid.B.L.003, DEF-lid.T.L.002
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 34: DEF-lid.T.L
+  2 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 42: DEF-brow.B.R, DEF-brow.B.R.002
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 45: DEF-brow.B.R.003
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 49: DEF-lid.B.R.001
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 47: DEF-lid.B.R.002
+  3 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 42: DEF-lid.B.R.003, DEF-lid.T.R, DEF-lid.T.R.002
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 43: DEF-lid.T.R.001
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 44: DEF-lid.T.R.003
+  2 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 19: DEF-ear.L.002, DEF-ear.L.003
+  2 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 22: DEF-ear.R.002, DEF-ear.R.003
+  2 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 48: DEF-nose, DEF-nose.001
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 56: DEF-lip.B.R.001
+  2 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 27: DEF-nose.002, DEF-nose.003
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 33: DEF-nose.L.001
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 51: DEF-nose.R.001
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 63: DEF-f_index.02.L
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 63: DEF-f_index.03.L
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 64: DEF-thumb.02.L
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 64: DEF-thumb.03.L
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 66: DEF-f_middle.02.L
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 66: DEF-f_middle.03.L
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 68: DEF-f_ring.02.L
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 68: DEF-f_ring.03.L
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 69: DEF-f_pinky.01.L
+  2 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 69: DEF-f_pinky.02.L, DEF-f_pinky.03.L
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 75: DEF-f_index.02.R
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 75: DEF-f_index.03.R
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 76: DEF-thumb.02.R
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 76: DEF-thumb.03.R
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 78: DEF-f_middle.02.R
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 78: DEF-f_middle.03.R
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 80: DEF-f_ring.02.R
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 80: DEF-f_ring.03.R
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 81: DEF-f_pinky.01.R
+  2 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 81: DEF-f_pinky.02.R, DEF-f_pinky.03.R

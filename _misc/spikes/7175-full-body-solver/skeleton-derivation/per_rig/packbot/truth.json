@@ -1,0 +1,380 @@
+{
+ "rig": "packbot",
+ "note": "BLIND truth made from bone lists, constraints, rest positions and the object-level Armature constraints (meshes are bound by object constraints to single bones, 1.0 weight, not by modifiers). Machine robot on two wheels. Judgement calls: one joint per moving mesh part with its own pivot, so the hip has 4 joints (tilt, yaw, connector, leg) and each arm has Arm0 (base), Arm1 (rotate), Arm2 (slide, with DT-Arm2 upper slide riding), Arm3 (hand, Fingers holder riding), then 6 finger joints. Arms hang from Head_X in the rig (the arm bases are on the head block), kept that way. Wheel is made a child of the leg end (physically it is mounted there; the rig parents it to the floor chain and glues it by IK). Doubts: Spine1 vs Torso (pivot 1.5 cm apart, Spine1 shares hip_base weight) could be one joint; Eye (sensor lens) put on the head; DEF-Wheel motor bone may be a body separate from the spinning wheel; DT-Arm2 may be its own body; Spine2 is a very long bone (0.4 body heights) that tilts the chain back. Controls, IK targets, hinge bones, sockets ignored.",
+ "joints": [
+  {
+   "id": "torso",
+   "parent": null,
+   "main": "Torso",
+   "bones": [
+    "Torso"
+   ],
+   "kind": "root"
+  },
+  {
+   "id": "spine1",
+   "parent": "torso",
+   "main": "Spine1",
+   "bones": [
+    "Spine1"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "spine2",
+   "parent": "spine1",
+   "main": "Spine2",
+   "bones": [
+    "Spine2"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "spine3",
+   "parent": "spine2",
+   "main": "Spine3",
+   "bones": [
+    "Spine3"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "spine4",
+   "parent": "spine3",
+   "main": "Spine4",
+   "bones": [
+    "Spine4"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "head_y",
+   "parent": "spine4",
+   "main": "Head_Y",
+   "bones": [
+    "Head_Y"
+   ],
+   "kind": "head"
+  },
+  {
+   "id": "head_x",
+   "parent": "head_y",
+   "main": "Head_X",
+   "bones": [
+    "Head_X",
+    "Eye"
+   ],
+   "kind": "head"
+  },
+  {
+   "id": "pelvis.L",
+   "parent": "torso",
+   "main": "Pelvis.L",
+   "bones": [
+    "Pelvis.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "thigh_z.L",
+   "parent": "pelvis.L",
+   "main": "ROBO-Z-Thigh.L",
+   "bones": [
+    "ROBO-Z-Thigh.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "thigh_y.L",
+   "parent": "thigh_z.L",
+   "main": "ROBO-Y-Thigh.L",
+   "bones": [
+    "ROBO-Y-Thigh.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "thigh_x.L",
+   "parent": "thigh_y.L",
+   "main": "ROBO-X-Thigh.L",
+   "bones": [
+    "ROBO-X-Thigh.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "wheel.L",
+   "parent": "thigh_x.L",
+   "main": "Wheel.L",
+   "bones": [
+    "Wheel.L",
+    "CON-Wheel.L",
+    "DEF-Wheel.L"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "arm0.L",
+   "parent": "head_x",
+   "main": "Arm0.L",
+   "bones": [
+    "Arm0.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "arm1.L",
+   "parent": "arm0.L",
+   "main": "Arm1.L",
+   "bones": [
+    "Arm1.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "arm2.L",
+   "parent": "arm1.L",
+   "main": "DEF-Arm2.L",
+   "bones": [
+    "DEF-Arm2.L",
+    "IK-Arm2.L",
+    "DT-Arm2.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "hand.L",
+   "parent": "arm2.L",
+   "main": "Arm3.L",
+   "bones": [
+    "Arm3.L",
+    "CON-Arm3.L",
+    "HLP-Arm3.L",
+    "Fingers.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "finger1_1.L",
+   "parent": "hand.L",
+   "main": "Finger1_1.L",
+   "bones": [
+    "Finger1_1.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "finger1_2.L",
+   "parent": "finger1_1.L",
+   "main": "Finger1_2.L",
+   "bones": [
+    "Finger1_2.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "finger2_1.L",
+   "parent": "hand.L",
+   "main": "Finger2_1.L",
+   "bones": [
+    "Finger2_1.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "finger2_2.L",
+   "parent": "finger2_1.L",
+   "main": "Finger2_2.L",
+   "bones": [
+    "Finger2_2.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "finger3_1.L",
+   "parent": "hand.L",
+   "main": "Finger3_1.L",
+   "bones": [
+    "Finger3_1.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "finger3_2.L",
+   "parent": "finger3_1.L",
+   "main": "Finger3_2.L",
+   "bones": [
+    "Finger3_2.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "pelvis.R",
+   "parent": "torso",
+   "main": "Pelvis.R",
+   "bones": [
+    "Pelvis.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "thigh_z.R",
+   "parent": "pelvis.R",
+   "main": "ROBO-Z-Thigh.R",
+   "bones": [
+    "ROBO-Z-Thigh.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "thigh_y.R",
+   "parent": "thigh_z.R",
+   "main": "ROBO-Y-Thigh.R",
+   "bones": [
+    "ROBO-Y-Thigh.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "thigh_x.R",
+   "parent": "thigh_y.R",
+   "main": "ROBO-X-Thigh.R",
+   "bones": [
+    "ROBO-X-Thigh.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "wheel.R",
+   "parent": "thigh_x.R",
+   "main": "Wheel.R",
+   "bones": [
+    "Wheel.R",
+    "CON-Wheel.R",
+    "DEF-Wheel.R"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "arm0.R",
+   "parent": "head_x",
+   "main": "Arm0.R",
+   "bones": [
+    "Arm0.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "arm1.R",
+   "parent": "arm0.R",
+   "main": "Arm1.R",
+   "bones": [
+    "Arm1.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "arm2.R",
+   "parent": "arm1.R",
+   "main": "DEF-Arm2.R",
+   "bones": [
+    "DEF-Arm2.R",
+    "IK-Arm2.R",
+    "DT-Arm2.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "hand.R",
+   "parent": "arm2.R",
+   "main": "Arm3.R",
+   "bones": [
+    "Arm3.R",
+    "CON-Arm3.R",
+    "HLP-Arm3.R",
+    "Fingers.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "finger1_1.R",
+   "parent": "hand.R",
+   "main": "Finger1_1.R",
+   "bones": [
+    "Finger1_1.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "finger1_2.R",
+   "parent": "finger1_1.R",
+   "main": "Finger1_2.R",
+   "bones": [
+    "Finger1_2.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "finger2_1.R",
+   "parent": "hand.R",
+   "main": "Finger2_1.R",
+   "bones": [
+    "Finger2_1.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "finger2_2.R",
+   "parent": "finger2_1.R",
+   "main": "Finger2_2.R",
+   "bones": [
+    "Finger2_2.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "finger3_1.R",
+   "parent": "hand.R",
+   "main": "Finger3_1.R",
+   "bones": [
+    "Finger3_1.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "finger3_2.R",
+   "parent": "finger3_1.R",
+   "main": "Finger3_2.R",
+   "bones": [
+    "Finger3_2.R"
+   ],
+   "kind": "digit"
+  }
+ ],
+ "ignored": [
+  {
+   "bone": "Neck_Cable",
+   "reason": "cable following the spine, no articulation"
+  },
+  {
+   "bone": "CTR-Arm.L",
+   "reason": "hand control"
+  },
+  {
+   "bone": "CTR-Arm.R",
+   "reason": "hand control"
+  },
+  {
+   "bone": "Wrists",
+   "reason": "hand control"
+  },
+  {
+   "bone": "Socket-Wheel_To_Floor",
+   "reason": "base socket, no weight"
+  },
+  {
+   "bone": "Properties_Curve",
+   "reason": "property holder"
+  }
+ ]
+}

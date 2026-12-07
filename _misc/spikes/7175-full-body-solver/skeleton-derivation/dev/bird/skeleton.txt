@@ -1,0 +1,50 @@
+Puppet skeleton for RIG-bird   (joints 30, ignored bones 50, height 0.245)
+format: [id] main bone  kind  | length %% height | vertex share | bones carried | flags
+[0] DEF-Spine1  <root>  len 8.0%  verts 21.9%  bones 1 ; NOT RIGID (stretch 3.0%, rider off 0.00% h, bbone 20)
+  [1] DEF-Tail1  <tail>  len 13.5%  verts 4.6%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 20)
+    [2] DEF-Tail2  <tail>  len 6.9%  verts 0.0%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 20)
+      [3] DEF-Tail3  <tail>  len 13.4%  verts 0.0%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 21)
+        [4] DEF-Tail4  <end>  len 14.8%  verts 0.0%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 23)
+  [5] DEF-Spine2  <spine>  len 13.4%  verts 19.1%  bones 1 ; NOT RIGID (stretch 11.7%, rider off 0.00% h, bbone 20)
+    [6] DEF-Neck  <spine>  len 3.2%  verts 1.3%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 9)
+      [7] DEF-Head  <spine>  len 10.0%  verts 18.6%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 27)
+        [8] DEF-Beak_Lower  <limb>  len 8.7%  verts 0.6%  bones 2 ; NOT RIGID (stretch 0.0%, rider off 7.92% h, bbone 20)
+             carries: DEF-Beak_Upper(helper)
+        [9] DEF-Eye.L  <limb>  len 8.9%  verts 0.5%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 20)
+        [10] DEF-Eye.R  <limb>  len 8.9%  verts 0.5%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 20)
+    [11] DEF-Wing_Feathers.L  <wing>  len 16.8%  verts 3.5%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 20)
+    [12] DEF-Wing1.L  <limb>  len 6.6%  verts 3.0%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 20)
+      [13] DEF-Wing2.L  <end>  len 14.5%  verts 6.4%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 24)
+    [14] DEF-Wing_Feathers.R  <wing>  len 16.8%  verts 4.0%  bones 5 ; NOT RIGID (stretch 0.0%, rider off 11.47% h, bbone 20)
+         carries: DEF-SmallFeather2.R(helper), DEF-SmallFeather3.R(helper), DEF-MediumFeather3.R(helper), DEF-SmallFeather1.R(helper)
+    [15] DEF-Wing1.R  <limb>  len 6.6%  verts 2.9%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 20)
+      [16] DEF-Wing2.R  <end>  len 14.9%  verts 6.8%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 24)
+        [17] DEF-LargeFeather7.R  <digit>  len 34.7%  verts 0.0%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 20)
+        [18] DEF-LargeFeather8.R  <digit>  len 44.0%  verts 0.1%  bones 2 ; NOT RIGID (stretch 0.0%, rider off 16.85% h, bbone 20)
+             carries: DEF-MediumFeather7.R(helper)
+    [19] DEF-Wing_Fold.R  <limb>  len 11.9%  verts 0.0%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 20)
+      [20] DEF-MediumFeather6.R  <end>  len 18.3%  verts 0.0%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 20)
+  [21] DEF-Thigh.L  <limb>  len 8.1%  verts 2.8%  bones 1 ; NOT RIGID (stretch 13.3%, rider off 0.00% h, bbone 21)
+    [22] DEF-Knee.L  <end>  len 10.5%  verts 0.1%  bones 1 ; NOT RIGID (stretch 13.3%, rider off 0.00% h, bbone 24)
+      [23] DEF-Toe4_1.L  <digit>  len 1.7%  verts 0.1%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 20)
+      [24] DEF-Foot.L  <digit>  len 2.2%  verts 0.1%  bones 1 ; NOT RIGID (stretch 18.7%, rider off 0.00% h, bbone 20)
+        [25] DEF-Toe2_1.L  <digit>  len 3.1%  verts 0.1%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 20)
+          [26] DEF-Toe2_2.L  <digit>  len 4.9%  verts 0.1%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 20)
+          [27] DEF-Toe1_1.L  <digit>  len 4.9%  verts 0.1%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 20)
+        [28] DEF-Toe3_1.L  <digit>  len 5.1%  verts 0.1%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 20)
+  [29] DEF-Thigh.R  <wing>  len 8.1%  verts 2.6%  bones 1 ; NOT RIGID (stretch 0.0%, rider off 0.00% h, bbone 21)
+
+Ignored bones (50):
+  15 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 11: DEF-SmallFeather4.L, DEF-LargeFeather6.L, DEF-SmallFeather2.L, DEF-SmallFeather3.L, DEF-MediumFeather3.L, DEF-MediumFeather4.L, DEF-MediumFeather5.L, DEF-LargeFeather3.L ...
+  4 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 13: DEF-SmallFeather5.L, DEF-MediumFeather7.L, DEF-LargeFeather7.L, DEF-LargeFeather8.L
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 5: DEF-MediumFeather6.L
+  11 x 'fan of 11 similar small leaves (feathers/hair/cloth)' -> joint 14: DEF-SmallFeather4.R, DEF-LargeFeather6.R, DEF-MediumFeather4.R, DEF-MediumFeather5.R, DEF-LargeFeather3.R, DEF-LargeFeather4.R, DEF-LargeFeather5.R, DEF-MediumFeather1.R ...
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 16: DEF-SmallFeather5.R
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 27: DEF-Toe1_2.L
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 28: DEF-Toe3_2.L
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 24: DEF-Toes.L
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 23: DEF-Toe4_2.L
+  10 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 29: DEF-Toe2_1.R, DEF-Toe2_2.R, DEF-Toe1_1.R, DEF-Toe1_2.R, DEF-Toe3_1.R, DEF-Toe3_2.R, DEF-Toes.R, DEF-Toe4_1.R ...
+  1 x 'carries <0.15% of the surface, lone end bone (fingertip, hair, cloth?)' -> joint 29: DEF-Knee.R
+  2 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 7: DEF-Eye_Highlight.L, DEF-Eye_Highlight.R
+  1 x 'detached tiny cluster, no measured parent' -> joint 5: DEF-Wing_Fold.L
