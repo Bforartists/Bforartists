@@ -396,7 +396,10 @@ static void block_tear_off_align_header(Block *block)
 {
   auto is_header_but = but_is_tear_off_header_icon;
 
-  if (!std::any_of(block->buttons().begin(), block->buttons().end(), is_header_but)) {
+  /* BFA - one range for both ends: each call of #Block::buttons makes a new view, and iterators of
+   * two views fail the iterator check of a debug build of MSVC. */
+  const auto buttons = block->buttons();
+  if (!std::any_of(buttons.begin(), buttons.end(), is_header_but)) {
     return;
   }
 
