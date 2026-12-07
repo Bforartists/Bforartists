@@ -31,6 +31,11 @@ def dll_path(lib_name, lib_display_name) -> Path | None:
         base = os.path.dirname(local)
         if sys.platform != 'win32':
             base = os.path.join(base, 'lib')
+        # BFA - our shared library folder is named "bforartists.shared". Blender's name stays as a
+        # fallback. With Blender's name alone the Draco, Meshopt and KTX libraries were not found
+        # on Windows: compressed glTF files failed to import and exports came out uncompressed.
+        elif os.path.isdir(base_shared := os.path.join(base, 'bforartists.shared')):
+            base = base_shared
         elif os.path.isdir(base_shared := os.path.join(base, 'blender.shared')):
             # Absent when built as a Python module, which keeps its libraries in the root directory.
             base = base_shared
