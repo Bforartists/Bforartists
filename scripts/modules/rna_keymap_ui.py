@@ -854,9 +854,15 @@ _KEYMAPS_NO_TOOL = frozenset({
 })
 
 
+def _keymap_no_tool(km):
+    """BFA - whether the key map gets the note: named above and still in no entry of the tree, so the note goes
+    away by itself when Blender makes the tool and lists the key map (#7252)."""
+    return km.name in _KEYMAPS_NO_TOOL and _km_key(km) not in _sections()[0]
+
+
 def _draw_no_tool_note(row, km):
     """BFA - the note on the row of a key map that no tool uses, greyed out and right of its name (#7252)."""
-    if km.name in _KEYMAPS_NO_TOOL:
+    if _keymap_no_tool(km):
         note = row.row()
         note.active = False
         note.label(text="Not used by any tool")
@@ -891,7 +897,7 @@ def draw_km(display_keymaps, kc, km, children, layout, level):
     # BFA - icon on the group, to find an editor or mode at a glance (#7150).
     # BFA - the name and the note of a key map that no tool uses stay together, the other rows are as before (#7252).
     head = row
-    if km.name in _KEYMAPS_NO_TOOL:
+    if _keymap_no_tool(km):
         head = row.row()
         head.alignment = 'LEFT'
     head.label(text=km.name, text_ctxt=i18n_contexts.id_windowmanager, icon=_keymap_icon(km))
@@ -1412,7 +1418,7 @@ def draw_filtered(
 
             row = col.row(align=True)
             head = row
-            if km.name in _KEYMAPS_NO_TOOL:  # BFA - name and note together (#7252).
+            if _keymap_no_tool(km):  # BFA - name and note together (#7252).
                 head = row.row()
                 head.alignment = 'LEFT'
             head.label(
