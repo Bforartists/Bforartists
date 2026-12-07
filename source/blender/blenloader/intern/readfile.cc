@@ -46,6 +46,7 @@
 #include "DNA_packedFile_types.h"
 #include "DNA_screen_types.h"
 #include "DNA_sdna_types.h"
+#include "DNA_space_types.h" /* BFA - space type numbers, see read_data_into_datamap. */
 #include "DNA_userdef_types.h"
 #include "DNA_windowmanager_types.h"
 
@@ -988,6 +989,12 @@ static bool read_file_dna(FileData *fd, const char **r_error_message)
             fd->filesdna.get(), "Library", "char", "filepath[]");
         fd->library_flag_offset = DNA_struct_member_offset_by_name_with_alias(
             fd->filesdna.get(), "Library", "ushort", "flag");
+
+        /* BFA - remember the space structs, to fix the space type of older Bforartists files. */
+        fd->bfa_sdna_nr_space_toolbar = DNA_struct_find_with_alias(fd->filesdna.get(),
+                                                                   "SpaceToolbar");
+        fd->bfa_sdna_nr_space_spreadsheet = DNA_struct_find_with_alias(fd->filesdna.get(),
+                                                                       "SpaceSpreadsheet");
 
         fd->filesubversion = subversion;
 
@@ -3005,6 +3012,18 @@ static BHead *read_data_into_datamap(FileData *fd,
     int64_t alloc_len = 0;
     void *data = read_struct(fd, bhead, allocname, id_type_index, &alloc_len);
     if (data) {
+      /* BFA - Older Bforartists files store other space type numbers: the Toolbar was 23 up to
+       * 5.0 (now 40), the Spreadsheet 24 up to 5.1 (now 23, and 24 is the Project editor).
+       * Nothing converts them, so the files failed to open. The struct of the block still tells
+       * the editor, so set the current number from it. Space data blocks hold one struct. Does
+       * nothing for Blender files, whose Spreadsheet is already 23 and whose Project editor is a
+       * separate struct. */
+      if (bhead->SDNAnr >= 0 && bhead->SDNAnr == fd->bfa_sdna_nr_space_toolbar) {
+        static_cast<SpaceLink *>(data)->spacetype = SPACE_TOOLBAR;
+      }
+      else if (bhead->SDNAnr >= 0 && bhead->SDNAnr == fd->bfa_sdna_nr_space_spreadsheet) {
+        static_cast<SpaceLink *>(data)->spacetype = SPACE_SPREADSHEET;
+      }
       const bool is_new = oldnewmap_insert_no_overwrite(
           fd->datamap, bhead->old, data, 0, alloc_len);
       if (!is_new) {
