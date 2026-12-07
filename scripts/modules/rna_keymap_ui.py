@@ -1440,7 +1440,9 @@ def draw_filtered(
         )
     if status_row is not None and not filter_conflicts and (filter_addons or sections is not None):
         # BFA - the list of the add-on shortcuts or of some sections has a line with the way back (#7243).
-        _draw_breadcrumb(crumb_parent, False, _filter_list_name(filter_addons, False, sections))
+        _draw_breadcrumb(
+            crumb_parent, False, _filter_list_name(filter_addons, False, sections),
+            _filter_list_icon(filter_addons, False, sections))
     # BFA - the shortcuts listed that can take a key, and the button for them, on the right of the status row (#7155).
     _kmi_listed_set(_listed_title(filter_text if title_text is None else title_text, filter_addons, filter_conflicts,
                                   sections),
@@ -2204,9 +2206,26 @@ def _draw_conflict_message(display_keymaps, km, kmi, layout):
 # BFA - the breadcrumb (#7243): the way to the list that is shown, in the line above it that holds its status. The
 # entries before the last one are buttons that go to that list, the last is the status of this one. At the top level
 # (the tree, a search) there is none.
+def _filter_list_icon(filter_addons, filter_conflicts, sections=None):
+    """The icon of a filtered list: the one of its filter, the funnel when there are several."""
+    kinds = [icon for on, icon in ((filter_addons, 'PLUGIN'), (filter_conflicts, 'WARNING'),
+                                   (sections is not None, 'FILTER')) if on]
+    return kinds[0] if len(kinds) == 1 else 'FILTER'
+
+
+def _action_icon(label):
+    """The icon of a Quick Shortcuts action by its label, the list icon when it has none."""
+    from bl_keymap_utils import quick_shortcuts
+    for group in quick_shortcuts.GROUPS:
+        for action in group[1]:
+            if action.label == label:
+                return action.icon or 'LONGDISPLAY'
+    return 'LONGDISPLAY'
+
+
 def _breadcrumb_before(one_conflict):
-    """The entries before the last: [(text, operator, {property: value})], the first is all the shortcuts."""
-    entries = [(iface_("All Shortcuts"), "preferences.keymap_breadcrumb", {})]
+    """The entries before the last: [(text, icon, operator, {property: value})], the first is all the shortcuts."""
+    entries = [(iface_("All Shortcuts"), 'KEYBOARD', "preferences.keymap_breadcrumb", {})]
     if not one_conflict:
         return entries
     # The list the one conflict was entered from, its state is the one at the click.
@@ -2216,23 +2235,33 @@ def _breadcrumb_before(one_conflict):
         sections = None
     if use and (addons or conflicts or sections is not None):
         text = _filter_list_name(addons and use, conflicts and use, sections)
+        icon = _filter_list_icon(addons and use, conflicts and use, sections)
     elif _kmi_shown is not None:
         text = iface_("Shortcuts of \"{:s}\"").format(iface_(_kmi_shown[0]))
+        icon = _action_icon(_kmi_shown[0])
     else:
         return entries
-    entries.append((text, "preferences.keyitem_conflict_show", {"item_id": -1}))
+    entries.append((text, icon, "preferences.keyitem_conflict_show", {"item_id": -1}))
     return entries
 
 
-def _draw_breadcrumb(row, one_conflict, last_text, last_icon='NONE', translate=False):
-    """The breadcrumb in `row`, left aligned, ending with the label `last_text`."""
+def _draw_breadcrumb(row, one_conflict, last_text, last_icon, translate=False):
+    """
+    The breadcrumb in `row`, left aligned, in the style of the path of the Node Editor (`template_breadcrumbs`,
+    which Python can not use): an icon and a name for each entry and a small arrow between them, on a strip that
+    is as wide as its content. The strip is a box, made a little lower so that the line stays as high as a row.
+    """
     crumb = row.row(align=True)
     crumb.alignment = 'LEFT'
-    for text, idname, props in _breadcrumb_before(one_conflict):
-        op = crumb.operator(idname, text=text, emboss=False, translate=False)
+    crumb = crumb.box().row(align=True)
+    crumb.alignment = 'LEFT'
+    crumb.scale_y = 0.5
+    crumb.emboss = 'PULLDOWN_MENU'
+    for text, icon, idname, props in _breadcrumb_before(one_conflict):
+        op = crumb.operator(idname, text=text, icon=icon, translate=False)
         for name, value in props.items():
             setattr(op, name, value)
-        crumb.label(text="›")
+        crumb.label(text="", icon='RIGHTARROW_THIN')
     crumb.label(text=last_text, icon=last_icon, translate=translate)
 # BFA - end of the breadcrumb.
 
@@ -2260,11 +2289,16 @@ def _draw_conflicts_status(display_keymaps, layout, filter_addons=False, section
         one = focus is not None
         if one and shown:
             # BFA - the one conflict that the marker was clicked for, not the list of all of them (#7243).
-            _draw_breadcrumb(row_crumb, one, iface_("One conflict: {:d} shortcuts share a key").format(len(shown)))
+            certain = any(entry[2] for entry in conflicts.get(focus, ()))
+            _draw_breadcrumb(
+                row_crumb, one, iface_("One conflict: {:d} shortcuts share a key").format(len(shown)),
+                'WARNING' if certain else 'INFO')
         elif count:
             # The name of the list is the one of the entry before the one conflict, with the count.
             name = _filter_list_name(filter_addons, True, sections)
-            _draw_breadcrumb(row_crumb, one, iface_("{:s}: {:d}").format(name, count))
+            _draw_breadcrumb(
+                row_crumb, one, iface_("{:s}: {:d}").format(name, count),
+                _filter_list_icon(filter_addons, True, sections))
         elif narrowed or conflicts:
             _draw_breadcrumb(row_crumb, one, "No conflicting shortcut matches the filters", 'INFO', True)
         else:
@@ -3228,7 +3262,9 @@ def _draw_shown_status(layout, shown):
     row = layout.row()
 
     def fill(count):
-        _draw_breadcrumb(row, False, iface_("Shortcuts of \"{:s}\": {:d}").format(iface_(shown[0]), count))
+        _draw_breadcrumb(
+            row, False, iface_("Shortcuts of \"{:s}\": {:d}").format(iface_(shown[0]), count),
+            _action_icon(shown[0]))
 
     return fill
 
@@ -3300,7 +3336,7 @@ def draw_hierarchy(display_keymaps, layout, sections=None):
             draw_entry(display_keymaps, entry, layout)
         return
     # BFA - the way back, in a line of its own like the one of the filtered lists (#7243).
-    _draw_breadcrumb(layout.row(), False, _filter_list_name(False, False, sections))
+    _draw_breadcrumb(layout.row(), False, _filter_list_name(False, False, sections), 'FILTER')
     group_of = dict(_sections()[1])
     drawn = False
     for entry in keymap_hierarchy.generate():
