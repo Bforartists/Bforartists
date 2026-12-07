@@ -4410,10 +4410,8 @@ static void rna_def_modifier(BlenderRNA *brna)
 
   prop = RNA_def_property(srna, "show_expanded", PROP_BOOLEAN, PROP_NONE);
   RNA_def_property_flag(prop, PROP_NO_DEG_UPDATE);
-  /* BFA - Tear-Off Menu/Panel: the editor keeps the open state of the entry in `ui_expand_flag`,
-   * as for the other stacks, since upstream moved it there. This still read an old bit of
-   * `layout_panel_open_flag`, so it didn't follow the editor, and a tear-off needs it to. */
-  RNA_def_property_boolean_sdna(prop, nullptr, "ui_expand_flag", UI_PANEL_DATA_EXPAND_ROOT);
+  RNA_def_property_boolean_sdna(
+      prop, nullptr, "layout_panel_open_flag", UI_PANEL_DATA_EXPAND_ROOT);
   RNA_def_property_ui_text(prop, "Expanded", "Mute expanded settings for the modifier");
   RNA_def_property_update(prop, NC_SCENE | ND_SEQUENCER, nullptr);
 

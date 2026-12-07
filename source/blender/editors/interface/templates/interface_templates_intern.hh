@@ -129,15 +129,6 @@ Block *template_common_search_menu(const bContext *C,
  * `interface_template_instanced_stack.cc`.
  * \{ */
 
-/** Whether the template must draw into \a layout itself, because it belongs to a tear-off. */
-bool instanced_stack_is_inline(const Layout *layout);
-
-/**
- * Remember which panel drew the template on the instanced panels of \a region, so a header of one
- * can tear off the holder. To be called after the template made or updated its panels.
- */
-void instanced_stack_holder_stamp(const Layout *layout, ARegion *region);
-
 /**
  * Draw the entries one after the other, each as a collapsible layout panel with its type's header
  * and body, then the sub-panel types. This doesn't touch the panels of the region. Only

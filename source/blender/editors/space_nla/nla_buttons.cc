@@ -659,7 +659,7 @@ static void nla_panel_modifiers(const bContext *C, Panel *panel)
     sub.op("NLA_OT_fmodifier_paste", "", ICON_PASTEDOWN);
   }
 
-  ANIM_fmodifier_panels(C, strip_ptr.owner_id, &strip->modifiers, nla_fmodifier_panel_id);
+  ANIM_fmodifier_panels(C, panel, strip_ptr.owner_id, &strip->modifiers, nla_fmodifier_panel_id);
 }
 
 /* ******************* general ******************************** */

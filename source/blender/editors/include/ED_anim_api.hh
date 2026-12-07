@@ -32,6 +32,7 @@ struct FModifier;
 struct Main;
 struct NlaStrip;
 struct NlaTrack;
+struct Panel;
 struct PanelType;
 struct ReportList;
 struct ScrArea;
@@ -974,6 +975,7 @@ using uiListPanelIDFromDataFunc = void (*)(void *data_link, char *r_idname);
  * Checks if the panels match the active strip / curve, rebuilds them if they don't.
  */
 void ANIM_fmodifier_panels(const bContext *C,
+                           Panel *panel, /* BFA - Tear-Off Menu/Panel: the one that draws them. */
                            ID *owner_id,
                            ListBaseT<FModifier> *fmodifiers,
                            uiListPanelIDFromDataFunc panel_id_fn);

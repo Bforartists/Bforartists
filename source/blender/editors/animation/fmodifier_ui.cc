@@ -109,6 +109,11 @@ static void fmodifier_reorder(bContext *C, Panel *panel, int new_index)
   ListBaseT<FModifier> *modifiers = fmodifier_list_space_specific(C);
 
   int current_index = BLI_findindex(modifiers, fcm);
+  /* BFA - Tear-Off Menu/Panel: a tear-off can hold the modifier of a stale list, since its data
+   * has no path to find it again by. */
+  if (current_index < 0) {
+    return;
+  }
   BLI_assert(current_index >= 0);
   BLI_assert(new_index >= 0);
 
@@ -924,10 +929,19 @@ static void panel_register_smooth(ARegionType *region_type,
  * \{ */
 
 void ANIM_fmodifier_panels(const bContext *C,
+                           Panel *panel_holder,
                            ID *owner_id,
                            ListBaseT<FModifier> *fmodifiers,
                            uiListPanelIDFromDataFunc panel_id_fn)
 {
+  /* BFA - Tear-Off Menu/Panel: a tear-off draws the entries itself, the region's panels are the
+   * editor's. */
+  if (ui::instanced_stack_is_inline(panel_holder->layout)) {
+    ui::instanced_stack_draw_fmodifiers(
+        const_cast<bContext *>(C), panel_holder->layout, owner_id, fmodifiers, panel_id_fn);
+    return;
+  }
+
   ARegion *region = CTX_wm_region(C);
 
   bool panels_match = ui::panel_list_matches_data(region, fmodifiers, panel_id_fn);
@@ -963,6 +977,8 @@ void ANIM_fmodifier_panels(const bContext *C,
       panel = panel->next;
     }
   }
+  /* BFA - Tear-Off Menu/Panel: an entry's header tears off the stack, which is this panel. */
+  ui::instanced_stack_holder_stamp(panel_holder->layout, region);
 }
 
 void ANIM_modifier_panels_register_graph_and_NLA(ARegionType *region_type,

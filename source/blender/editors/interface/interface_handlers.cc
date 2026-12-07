@@ -11499,6 +11499,14 @@ static void menu_scroll_apply_offset_y(ARegion *region, Block *block, float dy)
   ED_region_tag_redraw(region);
 }
 
+/* BFA - Tear-Off Menu/Panel: see the declaration. */
+void tear_off_scroll_by(ARegion *region, Block *block, const float dy)
+{
+  if (dy != 0.0f) {
+    menu_scroll_apply_offset_y(region, block, dy);
+  }
+}
+
 /** Scroll to activated button. */
 static bool menu_scroll_to_but(ARegion *region, Block *block, Button *but_target)
 {

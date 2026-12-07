@@ -551,18 +551,7 @@ static void set_panels_list_data_expand_flag(const bContext *C, const ARegion *r
       short flag_index = 0;
       get_panel_expand_flag(&panel, &expand_flag, &flag_index);
       if (panel.type->set_list_data_expand_flag) {
-        /* BFA - Tear-Off Menu/Panel: the tear-off of a stack shows this state too, and changing it
-         * here sends no notifier, so it would show the old one until something else refreshes
-         * it. Only the bits #get_panel_expand_flag wrote count, the rest are not set. */
-        const short bits_written = short((2 << flag_index) - 1);
-        const bool changed = !panel.runtime->tear_off_holder_idname.empty() &&
-                             panel.type->get_list_data_expand_flag &&
-                             ((panel.type->get_list_data_expand_flag(C, &panel) ^ expand_flag) &
-                              bits_written) != 0;
         panel.type->set_list_data_expand_flag(C, &panel, expand_flag);
-        if (changed) {
-          WM_event_add_notifier(C, NC_SPACE | ND_SPACE_PROPERTIES, nullptr);
-        }
       }
     }
   }
@@ -1239,17 +1228,28 @@ void draw_layout_panels_backdrop(const ARegion *region,
                                  const Panel *panel,
                                  const float radius,
                                  float subpanel_backcolor[4],
-                                 const float inset) /* BFA - Tear-Off Menu/Panel */
+                                 const float inset,      /* BFA - Tear-Off Menu/Panel */
+                                 const TearOffPass pass) /* BFA - Tear-Off Menu/Panel */
 {
   /* Draw backdrops for layout panels. */
   const float aspect = block_is_popup_any(panel->runtime->block) ? panel->runtime->block->aspect :
                                                                    1.0f;
 
-  for (const LayoutPanelBody &body : panel->runtime->layout_panels.bodies) {
+  for (const int body_index : panel->runtime->layout_panels.bodies.index_range()) {
+    const LayoutPanelBody &body = panel->runtime->layout_panels.bodies[body_index];
+    /* BFA - Tear-Off Menu/Panel: the body of an entry of a stack is the body of a panel, not of a
+     * sub-panel, and has the color of the box. The held entry is drawn in a pass of its own. */
+    if (tear_off_stack_body_is_entry(panel->runtime->block, body) ||
+        !tear_off_stack_body_in_pass(panel->runtime->block, body_index, pass))
+    {
+      continue;
+    }
 
     rctf panel_blockspace = panel->runtime->block->rect;
     panel_blockspace.ymax = panel->runtime->block->rect.ymax + body.end_y;
     panel_blockspace.ymin = panel->runtime->block->rect.ymax + body.start_y;
+    /* BFA - Tear-Off Menu/Panel: a sub-panel of an entry has the extent of a region's. */
+    tear_off_stack_body_backdrop_trim(panel->runtime->block, body, &panel_blockspace);
 
     if (panel_blockspace.ymax <= panel->runtime->block->rect.ymin) {
       /* Layout panels no longer fits in block rectangle, stop drawing backdrops. */

@@ -43,6 +43,7 @@ struct CurveProfile;
 struct ID;
 struct ImBuf;
 struct LayoutPanelHeader;
+struct LayoutPanelBody;
 struct Main;
 struct Scene;
 struct uiListType;
@@ -725,11 +726,44 @@ struct TearOffStackEntry {
   std::string panel_idname;
   /** The entry's data, which its panels get as their custom data. */
   PointerRNA ptr;
+  /** Set by the draw: the #LayoutPanelState the open state of the entry is, which is the owner of
+   * the open state of its header. */
+  const void *state = nullptr;
   /** Set by the draw: whether dragging the header can move the entry. */
   bool can_reorder = false;
   /** Set by the draw: the editor shows the entry as the active one. */
   bool is_active = false;
 };
+
+/** BFA - Tear-Off Menu/Panel: a header #instanced_stack_draw made, see
+ * #Block::tear_off_stack_panels. */
+struct TearOffStackPanel {
+  /** The open state of the header, which is the owner of its open property. */
+  const void *state = nullptr;
+  /** A sub-panel type of an entry, which is in from the box of the entry. */
+  bool nested = false;
+};
+
+/**
+ * BFA - Tear-Off Menu/Panel: how far the entries of a stack are shifted on screen while one is
+ * dragged. Only what is drawn moves, the data and the layout stay. A block is built new with every
+ * layout, so this starts empty and is made again from it, see #tear_off_stack_drag_offsets_apply.
+ */
+struct TearOffStackShift {
+  /** The owners are known: the entry each button, header and body belongs to, -1 for none. */
+  bool mapped = false;
+  /** What was added to the places of each entry so far. */
+  Vector<float> applied;
+  Vector<int> button_owner;
+  Vector<int> header_owner;
+  Vector<int> body_owner;
+  /** The held entry while an entry is dragged and the owners are known, -1 for none. */
+  int held = -1;
+};
+
+/** BFA - Tear-Off Menu/Panel: which entries of a stack a pass draws, the held one is drawn last.
+ */
+enum class TearOffPass { All, Others, Held };
 
 struct Block {
   Block *next = nullptr, *prev = nullptr;
@@ -839,6 +873,12 @@ struct Block {
   /** BFA - Tear-Off Menu/Panel: the stack drawn into this block, in the order it was drawn. A
    * block is built new with every layout, so it can't outlive the headers it goes with. */
   Vector<TearOffStackEntry> tear_off_stack;
+  TearOffStackShift tear_off_stack_shift;
+  /** The headers #instanced_stack_draw made, for the entries and for their sub-panel types. The
+   * layout panels inside the body of an entry are not in it. */
+  Vector<TearOffStackPanel> tear_off_stack_panels;
+  /** Set around the call that makes such a header, see #Layout::panel_prop. */
+  bool tear_off_stack_panel_next = false;
 
   /** use so presets can find the operator,
    * across menus and from nested popups which fail for operator context. */
@@ -1265,13 +1305,10 @@ struct PopupBlockHandle {
    * #eSpaceButtons_Context, or -1. The panel stays when the editor changes tab, see
    * #TearOffPropertiesTabScope. */
   int tear_off_properties_tab = -1;
-  /** BFA - Tear-Off Menu/Panel: an entry of a stack is being dragged to a new place, see
-   * `interface_region_tear_off_stack.cc`. Where the insertion line goes, and the extent of the
-   * header of the held entry, both in block space relative to the top of the block, as the
-   * #LayoutPanelHeader ones are. */
-  bool tear_off_stack_drop = false;
-  float tear_off_stack_drop_y = 0.0f;
-  float tear_off_stack_held_y[2] = {0.0f, 0.0f};
+  /** BFA - Tear-Off Menu/Panel: the drag of an entry of a stack, see
+   * `interface_region_tear_off_stack.cc`, which owns it. Null when none. A raw pointer, because
+   * the handle is copied with memcpy. */
+  struct TearOffStackDrag *tear_off_stack_drag = nullptr;
 
   /** BFA - Tear-Off Menu/Panel: the panel's current width, without View2D zoom or UI scale, 0 for
    * the width it was designed with. For a shelf panel this starts as the shelf's width, as
@@ -1558,10 +1595,54 @@ bool tear_off_stack_header_press(bContext *C,
                                  const LayoutPanelHeader *header,
                                  const wmEvent *event);
 /**
- * BFA - Tear-Off Menu/Panel: over the content of a tear-off with a stack. The outline of the
- * active entry, and while an entry is dragged, the insertion line and the held header.
+ * BFA - Tear-Off Menu/Panel: the backdrop of a sub-panel type of an entry, as a region draws it.
+ * Other layout panels, those inside the body of an entry, keep the extent they have.
  */
-void draw_tear_off_stack_overlay(const ARegion *region, const Block *block);
+void tear_off_stack_body_backdrop_trim(const Block *block,
+                                       const LayoutPanelBody &body,
+                                       rctf *rect);
+/** BFA - Tear-Off Menu/Panel: whether the body is the one directly under the header of an entry.
+ */
+bool tear_off_stack_body_is_entry(const Block *block, const LayoutPanelBody &body);
+/** BFA - Tear-Off Menu/Panel: whether the body \a body_index is drawn in \a pass. */
+bool tear_off_stack_body_in_pass(const Block *block, int body_index, TearOffPass pass);
+/** BFA - Tear-Off Menu/Panel: the held entry while one is dragged, or -1. */
+int tear_off_stack_held(const Block *block);
+/**
+ * BFA - Tear-Off Menu/Panel: under the content of a tear-off with a stack. The boxes of its
+ * entries, a header and a body each, as the panels of a region have.
+ */
+void draw_tear_off_stack_backdrop(const ARegion *region,
+                                  const Block *block,
+                                  TearOffPass pass = TearOffPass::All);
+/**
+ * BFA - Tear-Off Menu/Panel: the collapse arrows and the grips of the entries of a stack, drawn
+ * over its sub-panel backdrops, as a region draws them last.
+ */
+void draw_tear_off_stack_marks(const ARegion *region,
+                               const Block *block,
+                               TearOffPass pass = TearOffPass::All);
+/** BFA - Tear-Off Menu/Panel: whether the button is one of the held entry. */
+bool tear_off_stack_button_is_held(const Block *block, int button_index);
+/**
+ * BFA - Tear-Off Menu/Panel: with an entry held, what it has under its buttons, over everything
+ * the others drew. Called by #block_draw when the first of its buttons comes.
+ */
+void tear_off_stack_draw_held_layer(const ARegion *region, const Block *block);
+/**
+ * BFA - Tear-Off Menu/Panel: over the content of a tear-off with a stack. The outlines of the
+ * entries, the active one in its own color.
+ */
+void draw_tear_off_stack_overlay(const ARegion *region,
+                                 const Block *block,
+                                 TearOffPass pass = TearOffPass::All);
+/**
+ * BFA - Tear-Off Menu/Panel: before the block is drawn, move the entries of its stack to where the
+ * drag has them. Does nothing when there is no drag.
+ */
+void tear_off_stack_drag_offsets_apply(Block *block);
+/** BFA - Tear-Off Menu/Panel: scroll the popup by \a dy, as the wheel does. */
+void tear_off_scroll_by(ARegion *region, Block *block, float dy);
 /** BFA - Tear-Off Menu/Panel: the handler of a drag must not keep a region that's being freed. */
 void tear_off_stack_drag_region_exit(wmWindow *win, const ARegion *region);
 
@@ -1725,6 +1806,34 @@ bool layout_has_panel_label(const Layout *layout, const PanelType *pt);
  * run down it.
  */
 Layout *tear_off_body_layout_add(Layout *body);
+/** BFA - Tear-Off Menu/Panel: a column with no space between its items, in \a layout. */
+Layout *tear_off_stack_column_add(Layout *layout);
+/** BFA - Tear-Off Menu/Panel: a column in the body of an entry, in from the sides of its box. */
+Layout *tear_off_stack_indent_add(Layout *body);
+/** BFA - Tear-Off Menu/Panel: a space of \a height pixels at the end of \a layout. */
+void tear_off_space_add(Layout *layout, int height);
+/** The same for a space of an exact width in a row. */
+void tear_off_space_x_add(Layout *layout, int width);
+/**
+ * BFA - Tear-Off Menu/Panel: what a region leaves between its edge and the box of a panel, in
+ * whole pixels as it is drawn. The box of an entry is in from the edge of the popup by this on
+ * both sides, so it is the same on both, whatever the rounding of the UI scale.
+ */
+int tear_off_stack_margin_x();
+/** How far the box of an entry starts out from the layout of the popup, in whole pixels. */
+int tear_off_stack_layout_gap();
+/**
+ * BFA - Tear-Off Menu/Panel: the width of the room in a header for the collapse arrow, which
+ * #draw_tear_off_stack_backdrop draws as a region does, and so the distance of what follows it
+ * from the box, as in a region. \a nested for the sub-panel type of an entry.
+ */
+int tear_off_stack_arrow_room(bool nested);
+/**
+ * BFA - Tear-Off Menu/Panel: how the header row of an entry of a stack sits in the header a
+ * region's panel has, which is #PNL_HEADER high. What is over and under the row, in pixels, and
+ * the gap to the next entry.
+ */
+void tear_off_stack_header_pads(int *r_top, int *r_bottom, int *r_gap);
 /* BFA - Tear-Off Menu/Panel: the gesture's handler must not keep a region that's being freed. */
 void panel_tear_off_gesture_region_exit(wmWindow *win, const ARegion *region);
 /**
@@ -1737,11 +1846,13 @@ void draw_aligned_panel(const ARegion *region,
                         bool show_pin,
                         bool show_background,
                         bool region_search_filter_active);
-void draw_layout_panels_backdrop(const ARegion *region,
-                                 const Panel *panel,
-                                 const float radius,
-                                 float subpanel_backcolor[4],
-                                 float inset = 0.0f); /* BFA - Tear-Off Menu/Panel */
+void draw_layout_panels_backdrop(
+    const ARegion *region,
+    const Panel *panel,
+    const float radius,
+    float subpanel_backcolor[4],
+    float inset = 0.0f,                   /* BFA - Tear-Off Menu/Panel */
+    TearOffPass pass = TearOffPass::All); /* BFA - Tear-Off Menu/Panel */
 void panel_drag_collapse_handler_add(const bContext *C, const bool was_open);
 void panel_tag_search_filter_match(Panel *panel);
 /** Toggles layout panel open state and returns the new state. */
