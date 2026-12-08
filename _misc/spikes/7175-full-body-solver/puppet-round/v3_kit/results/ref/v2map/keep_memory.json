@@ -1,0 +1,96 @@
+{
+ "keep|keyed_mid_fk": {
+  "controls_written": 23,
+  "controls_changed": 19,
+  "changed": [
+   "torso",
+   "spine_fk.001",
+   "spine_fk.002",
+   "spine_fk",
+   "spine_fk.003",
+   "neck",
+   "shoulder.R",
+   "head",
+   "thigh_fk.L",
+   "thigh_fk.R",
+   "shin_fk.L",
+   "shin_fk.R",
+   "upper_arm_fk.L",
+   "upper_arm_fk.R",
+   "forearm_fk.L",
+   "forearm_fk.R",
+   "foot_fk.L",
+   "foot_fk.R",
+   "toe_fk.R"
+  ],
+  "frame5_untouched_joints_mm": 28.424361818000662,
+  "frame5_mesh_mm": 64.62481044576317,
+  "frame11_untouched_joints_mm": 2.5742800481958077,
+  "frame11_mesh_mm": 240.03134170933762,
+  "frame16_untouched_joints_mm": 38.2049329258025,
+  "frame16_mesh_mm": 138.82287118846995
+ },
+ "keep|keyed_mid_solver_pose": {
+  "controls_written": 23,
+  "controls_changed": 16,
+  "changed": [
+   "torso",
+   "spine_fk.001",
+   "spine_fk.002",
+   "spine_fk",
+   "spine_fk.003",
+   "neck",
+   "shoulder.R",
+   "head",
+   "thigh_fk.L",
+   "thigh_fk.R",
+   "shin_fk.L",
+   "shin_fk.R",
+   "upper_arm_fk.R",
+   "forearm_fk.R",
+   "foot_fk.L",
+   "foot_fk.R"
+  ],
+  "frame5_untouched_joints_mm": 2.7233538489493756,
+  "frame5_mesh_mm": 54.10663783600945,
+  "frame11_untouched_joints_mm": 0.16659677347574747,
+  "frame11_mesh_mm": 137.92810006607178,
+  "frame16_untouched_joints_mm": 3.1848133992315115,
+  "frame16_mesh_mm": 61.62196345230508
+ },
+ "memory|no edit": {
+  "used_remembered_pose": true,
+  "rig_joints_mm": 0.0007251217997429633,
+  "mesh_mm": 0.003948329725665854
+ },
+ "memory|root control moved 200 mm": {
+  "used_remembered_pose": false,
+  "rig_joints_mm": 0.0009830249847454216,
+  "mesh_mm": 0.0023871641629339205
+ },
+ "memory|armature object moved 300 mm": {
+  "used_remembered_pose": false,
+  "rig_joints_mm": 0.0004915124923727108,
+  "mesh_mm": 0.0029102696456274274
+ },
+ "memory|root control turned 30 deg": {
+  "used_remembered_pose": false,
+  "rig_joints_mm": 0.0019253985507716753,
+  "mesh_mm": 0.0038194673114944388
+ },
+ "memory|head_follow 0 -> 1 only": {
+  "used_remembered_pose": true,
+  "rig_joints_mm": 0.0007251217997429633,
+  "mesh_mm": 1.7912630176072835
+ },
+ "memory|FK_limb_follow.R 0 -> 1, then spine_fk.002 not touched": {
+  "used_remembered_pose": true,
+  "rig_joints_mm": 0.000476837158203125,
+  "mesh_mm": 0.0019221920366999028
+ },
+ "memory|tweak bone moved (not written)": {
+  "used_remembered_pose": false,
+  "rig_joints_mm": 0.0004915124923727108,
+  "mesh_mm": 0.0019804534585280598
+ }
+}

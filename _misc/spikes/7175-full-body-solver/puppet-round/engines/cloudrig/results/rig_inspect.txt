@@ -1,0 +1,817 @@
+OBJ CLD BIPED Light type=MESH parent=CLOUD RIG BIPED Light mods=['ARMATURE', 'SUBSURF']
+OBJ CLOUD RIG BIPED Light type=ARMATURE parent=None mods=[]
+OBJ CMETA BIPED Light type=ARMATURE parent=None mods=[]
+RIG CLOUD RIG BIPED Light  (armatures in the file: ['CLOUD RIG BIPED Light', 'CMETA BIPED Light'])
+scale (1.0, 1.0, 1.0) loc (4.5, 24.0, 0.0) rot (0.0, -0.0, 0.0)
+fps 24 frame 1-250
+TEXTS ['cloudrig.py']
+BONE root par=None def=False head=(0.0, 0.0, 0.0) tail=(0.0, 1.0, 0.0) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE Properties_Character_Human par=root def=False head=(0.0, 0.3246, 0.0) tail=(0.0, 0.3246, 0.1996) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    PROPS {'Hairstyle': 1, 'Pants': 1, 'Top': 1, 'Hair_Length': 1.0, 'Hair_Color': '?'}
+BONE Properties par=root def=False head=(0.0, 0.362, 0.0) tail=(0.0, 0.362, 0.362) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    PROPS {'Spine_ik': 1.0, 'squash_Spine': 0.699999988079071, 'fk_hinge_neck': 0.0, 'fk_hinge_head': 0.0, 'fk_hinge_left_arm': 0.0, 'ik_stretch_left_arm': 0.0, 'ik_left_arm': 1.0, 'fk_hinge_right_arm': 0.0, 'ik_stretch_right_arm': 0.0, 'ik_right_arm': 1.0, 'fk_hinge_left_leg': 0.0, 'ik_stretch_left_leg': 0.0, 'ik_left_leg': 1.0, 'fk_hinge_right_leg': 0.0, 'ik_stretch_right_leg': 0.0, 'ik_right_leg': 1.0, 'ik_parents_left_arm': 0, 'ik_pole_follow_left_arm': 0.0, 'ik_parents_right_arm': 0, 'ik_pole_follow_right_arm': 0.0, 'ik_parents_left_leg': 0, 'ik_pole_follow_left_leg': 0.0, 'ik_parents_right_leg': 0, 'ik_pole_follow_right_leg': 0.0}
+BONE TORSO-Spine par=root def=False head=(0.0, 0.0175, 1.025) tail=(0.0, 0.0077, 1.28) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-Spine par=TORSO-Spine def=False head=(0.0, 0.0115, 1.215) tail=(0.0, 0.004, 1.42) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transform (IK) tgt=CLOUD RIG BIPED Light/IK-STR-Spine infl=1.00 mute=False
+BONE Spine par=FK-Spine def=False head=(0.0, 0.015, 1.09) tail=(0.0, 0.008, 1.34) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-Chest par=FK-Spine def=False head=(0.0, 0.004, 1.42) tail=(0.0, 0.0, 1.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transform (IK) tgt=CLOUD RIG BIPED Light/IK-STR-Chest infl=1.00 mute=False
+BONE Chest par=FK-Chest def=False head=(0.0, 0.008, 1.34) tail=(0.0, 0.0, 1.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE Shoulder.L par=Chest def=False head=(0.02, -0.01, 1.45) tail=(0.195, 0.0, 1.415) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/FK-Shoulder.L infl=1.00 mute=False
+BONE ROOT-UpperArm.L par=Shoulder.L def=False head=(0.195, 0.0, 1.415) tail=(0.47, 0.012, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE UpperArm.L par=ROOT-UpperArm.L def=False head=(0.195, 0.0, 1.415) tail=(0.47, 0.012, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/FK-UpperArm.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms IK tgt=CLOUD RIG BIPED Light/IK-M-UpperArm.L infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale tgt=None/ infl=1.00 mute=False
+BONE Forearm.L par=UpperArm.L def=False head=(0.47, 0.012, 1.41) tail=(0.7, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/FK-Forearm.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms IK tgt=CLOUD RIG BIPED Light/IK-M-Forearm.L infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale tgt=None/ infl=1.00 mute=False
+BONE Hand.L par=Forearm.L def=False head=(0.7, -0.003, 1.41) tail=(0.785, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/FK-Hand.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms IK tgt=CLOUD RIG BIPED Light/IK-M-Hand.L infl=1.00 mute=False
+BONE IK-M-UpperArm.L par=ROOT-UpperArm.L def=False head=(0.195, 0.0, 1.415) tail=(0.47, 0.012, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE IK-M-Forearm.L par=IK-M-UpperArm.L def=False head=(0.47, 0.012, 1.41) tail=(0.7, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON IK Ik tgt=CLOUD RIG BIPED Light/IK-M-Hand.L infl=1.00 mute=False chain=2 stretch=True pole=CLOUD RIG BIPED Light
+BONE SCALE-UpperArm.L par=ROOT-UpperArm.L def=False head=(0.195, 0.0, 1.415) tail=(0.47, 0.012, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE SCALE-Forearm.L par=SCALE-UpperArm.L def=False head=(0.47, 0.012, 1.41) tail=(0.7, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE Shoulder.R par=Chest def=False head=(-0.02, -0.01, 1.45) tail=(-0.195, 0.0, 1.415) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/FK-Shoulder.R infl=1.00 mute=False
+BONE ROOT-UpperArm.R par=Shoulder.R def=False head=(-0.195, 0.0, 1.415) tail=(-0.47, 0.012, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE UpperArm.R par=ROOT-UpperArm.R def=False head=(-0.195, 0.0, 1.415) tail=(-0.47, 0.012, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/FK-UpperArm.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms IK tgt=CLOUD RIG BIPED Light/IK-M-UpperArm.R infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale tgt=None/ infl=1.00 mute=False
+BONE Forearm.R par=UpperArm.R def=False head=(-0.47, 0.012, 1.41) tail=(-0.7, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/FK-Forearm.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms IK tgt=CLOUD RIG BIPED Light/IK-M-Forearm.R infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale tgt=None/ infl=1.00 mute=False
+BONE Hand.R par=Forearm.R def=False head=(-0.7, -0.003, 1.41) tail=(-0.785, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/FK-Hand.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms IK tgt=CLOUD RIG BIPED Light/IK-M-Hand.R infl=1.00 mute=False
+BONE IK-M-UpperArm.R par=ROOT-UpperArm.R def=False head=(-0.195, 0.0, 1.415) tail=(-0.47, 0.012, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE IK-M-Forearm.R par=IK-M-UpperArm.R def=False head=(-0.47, 0.012, 1.41) tail=(-0.7, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON IK Ik tgt=CLOUD RIG BIPED Light/IK-M-Hand.R infl=1.00 mute=False chain=2 stretch=True pole=CLOUD RIG BIPED Light
+BONE SCALE-UpperArm.R par=ROOT-UpperArm.R def=False head=(-0.195, 0.0, 1.415) tail=(-0.47, 0.012, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE SCALE-Forearm.R par=SCALE-UpperArm.R def=False head=(-0.47, 0.012, 1.41) tail=(-0.7, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE ROOT-Neck par=Chest def=False head=(0.0, 0.0, 1.5) tail=(0.0, -0.008, 1.59) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE Neck par=ROOT-Neck def=False head=(0.0, 0.0, 1.5) tail=(0.0, -0.008, 1.59) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/FK-Neck infl=1.00 mute=False
+BONE ROOT-Head par=Neck def=False head=(0.0, -0.008, 1.59) tail=(0.0, -0.008, 1.81) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE Head par=ROOT-Head def=False head=(0.0, -0.008, 1.59) tail=(0.0, -0.008, 1.81) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/FK-Head infl=1.00 mute=False
+BONE FK-Shoulder.L par=Chest def=False head=(0.02, -0.01, 1.45) tail=(0.195, 0.0, 1.415) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-Shoulder.R par=Chest def=False head=(-0.02, -0.01, 1.45) tail=(-0.195, 0.0, 1.415) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE STR-Chest1 par=FK-Chest def=False head=(0.0, 0.0, 1.5) tail=(0.0, -0.0027, 1.5533) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE CHST-Spine par=TORSO-Spine def=False head=(0.0, 0.0115, 1.215) tail=(0.0, 0.0, 1.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE IK-Spine par=CHST-Spine def=False head=(0.0, 0.0115, 1.215) tail=(0.0, 0.004, 1.42) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE DSP-IK-Spine par=IK-Spine def=False head=(0.0, 0.0115, 1.215) tail=(0.0, 0.008, 1.34) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=CLOUD RIG BIPED Light/DEF-Spine infl=1.00 mute=False
+BONE IK-STR-Spine par=IK-Spine def=False head=(0.0, 0.0115, 1.215) tail=(0.0, 0.004, 1.42) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/IK-Chest infl=1.00 mute=False
+BONE IK-Chest par=CHST-Spine def=False head=(0.0, 0.004, 1.42) tail=(0.0, 0.0, 1.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE DSP-IK-Chest par=IK-Chest def=False head=(0.0, 0.004, 1.42) tail=(0.0, -0.0, 1.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=CLOUD RIG BIPED Light/DEF-Chest infl=1.00 mute=False
+BONE IK-STR-Chest par=IK-Chest def=False head=(0.0, 0.004, 1.42) tail=(0.0, 0.0, 1.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/IK-Chest1 infl=1.00 mute=False
+BONE IK-Chest1 par=CHST-Spine def=False head=(0.0, 0.0, 1.5) tail=(0.0, -0.004, 1.58) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE DSP-IK-Chest1 par=IK-Chest1 def=False head=(0.0, 0.0, 1.5) tail=(0.0, -0.004, 1.58) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=CLOUD RIG BIPED Light/DEF-Chest infl=1.00 mute=False
+BONE HIP-Spine par=TORSO-Spine def=False head=(0.0, 0.0115, 1.215) tail=(0.0, 0.02, 0.96) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE HIP-FWD-Spine par=HIP-Spine def=False head=(0.0, 0.02, 0.96) tail=(0.0, 0.0115, 1.215) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE IK-STR-Hips par=HIP-FWD-Spine def=False head=(0.0, 0.0175, 1.025) tail=(0.0, 0.0115, 1.215) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/IK-Spine infl=1.00 mute=False
+BONE HipsLower-Spine par=HIP-Spine def=False head=(0.0, 0.015, 1.09) tail=(0.0, 0.02, 0.96) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE Hips par=HipsLower-Spine def=False head=(0.0, 0.02, 0.96) tail=(0.0, 0.015, 1.09) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE ROOT-Thigh.L par=Hips def=False head=(0.092, 0.0, 0.925) tail=(0.094, -0.012, 0.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE Thigh.L par=ROOT-Thigh.L def=False head=(0.092, 0.0, 0.925) tail=(0.094, -0.012, 0.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/FK-Thigh.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms IK tgt=CLOUD RIG BIPED Light/IK-M-Thigh.L infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale tgt=None/ infl=1.00 mute=False
+BONE Knee.L par=Thigh.L def=False head=(0.094, -0.012, 0.5) tail=(0.092, 0.016, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/FK-Knee.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms IK tgt=CLOUD RIG BIPED Light/IK-M-Knee.L infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale tgt=None/ infl=1.00 mute=False
+BONE Foot.L par=Knee.L def=False head=(0.092, 0.016, 0.085) tail=(0.092, -0.135, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/W-FK-Foot.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms IK tgt=CLOUD RIG BIPED Light/IK-M-Foot.L infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale tgt=None/ infl=1.00 mute=False
+BONE Toes.L par=Foot.L def=False head=(0.092, -0.135, 0.022) tail=(0.092, -0.22, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/FK-Toes.L infl=1.00 mute=False
+BONE IK-M-Thigh.L par=ROOT-Thigh.L def=False head=(0.092, 0.0, 0.925) tail=(0.094, -0.012, 0.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE IK-M-Knee.L par=IK-M-Thigh.L def=False head=(0.094, -0.012, 0.5) tail=(0.092, 0.016, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON IK Ik tgt=CLOUD RIG BIPED Light/IK-M-Foot.L infl=1.00 mute=False chain=2 stretch=True pole=CLOUD RIG BIPED Light
+BONE SCALE-Thigh.L par=ROOT-Thigh.L def=False head=(0.092, 0.0, 0.925) tail=(0.094, -0.012, 0.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE SCALE-Knee.L par=SCALE-Thigh.L def=False head=(0.094, -0.012, 0.5) tail=(0.092, 0.016, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE ROOT-Thigh.R par=Hips def=False head=(-0.092, 0.0, 0.925) tail=(-0.094, -0.012, 0.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE Thigh.R par=ROOT-Thigh.R def=False head=(-0.092, 0.0, 0.925) tail=(-0.094, -0.012, 0.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/FK-Thigh.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms IK tgt=CLOUD RIG BIPED Light/IK-M-Thigh.R infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale tgt=None/ infl=1.00 mute=False
+BONE Knee.R par=Thigh.R def=False head=(-0.094, -0.012, 0.5) tail=(-0.092, 0.016, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/FK-Knee.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms IK tgt=CLOUD RIG BIPED Light/IK-M-Knee.R infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale tgt=None/ infl=1.00 mute=False
+BONE Foot.R par=Knee.R def=False head=(-0.092, 0.016, 0.085) tail=(-0.092, -0.135, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/W-FK-Foot.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms IK tgt=CLOUD RIG BIPED Light/IK-M-Foot.R infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale tgt=None/ infl=1.00 mute=False
+BONE Toes.R par=Foot.R def=False head=(-0.092, -0.135, 0.022) tail=(-0.092, -0.22, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms FK tgt=CLOUD RIG BIPED Light/FK-Toes.R infl=1.00 mute=False
+BONE IK-M-Thigh.R par=ROOT-Thigh.R def=False head=(-0.092, 0.0, 0.925) tail=(-0.094, -0.012, 0.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE IK-M-Knee.R par=IK-M-Thigh.R def=False head=(-0.094, -0.012, 0.5) tail=(-0.092, 0.016, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON IK Ik tgt=CLOUD RIG BIPED Light/IK-M-Foot.R infl=1.00 mute=False chain=2 stretch=True pole=CLOUD RIG BIPED Light
+BONE SCALE-Thigh.R par=ROOT-Thigh.R def=False head=(-0.092, 0.0, 0.925) tail=(-0.094, -0.012, 0.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE SCALE-Knee.R par=SCALE-Thigh.R def=False head=(-0.094, -0.012, 0.5) tail=(-0.092, 0.016, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-Hips par=HipsLower-Spine def=False head=(0.0, 0.0175, 1.025) tail=(0.0, 0.0115, 1.215) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transform (IK) tgt=CLOUD RIG BIPED Light/IK-STR-Hips infl=1.00 mute=False
+BONE P-STR-Hips par=None def=False head=(0.0, 0.02, 0.96) tail=(0.0, 0.0183, 1.0033) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'HipsLower-Spine', 1.0)]
+BONE STR-Hips par=P-STR-Hips def=False head=(0.0, 0.02, 0.96) tail=(0.0, 0.0183, 1.0033) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_ROTATION Copy Rotation tgt=CLOUD RIG BIPED Light/HipsLower-Spine infl=0.50 mute=False
+BONE DEF-Hips par=STR-Hips def=True head=(0.0, 0.02, 0.96) tail=(0.0, 0.015, 1.09) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Spine infl=1.00 mute=False
+BONE DEF-Spine par=DEF-Hips def=True head=(0.0, 0.015, 1.09) tail=(0.0, 0.008, 1.34) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Chest infl=1.00 mute=False
+BONE DEF-Chest par=DEF-Spine def=True head=(0.0, 0.008, 1.34) tail=(0.0, 0.0, 1.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Chest1 infl=1.00 mute=False
+BONE P-STR-Spine par=None def=False head=(0.0, 0.015, 1.09) tail=(0.0, 0.0124, 1.1733) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'FK-Hips', 1.0)]
+BONE STR-Spine par=P-STR-Spine def=False head=(0.0, 0.015, 1.09) tail=(0.0, 0.0124, 1.1733) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-Chest par=None def=False head=(0.0, 0.008, 1.34) tail=(0.0, 0.006, 1.3934) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'FK-Spine', 1.0)]
+BONE STR-Chest par=P-STR-Chest def=False head=(0.0, 0.008, 1.34) tail=(0.0, 0.006, 1.3934) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-Chest1 par=None def=False head=(0.0, 0.0, 1.5) tail=(0.0, -0.0027, 1.5533) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'FK-Chest', 1.0)]
+BONE P-STR-Neck par=None def=False head=(0.0, 0.0, 1.5) tail=(0.0, -0.0027, 1.53) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Neck', 1.0)]
+BONE STR-Neck par=P-STR-Neck def=False head=(0.0, 0.0, 1.5) tail=(0.0, -0.0027, 1.53) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE DEF-Neck par=STR-Neck def=True head=(0.0, 0.0, 1.5) tail=(0.0, -0.008, 1.59) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Head infl=1.00 mute=False
+BONE SKP-Neck par=DEF-Neck def=False head=(0.0, -0.008, 1.59) tail=(0.0, -0.0104, 1.617) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=CLOUD RIG BIPED Light/DEF-Neck infl=1.00 mute=False
+BONE SKH-Neck par=SKP-Neck def=False head=(0.0, -0.008, 1.59) tail=(0.0, -0.008, 1.678) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=CLOUD RIG BIPED Light/DEF-Head infl=1.00 mute=False
+BONE FK-HNG-Neck par=None def=False head=(0.0, 0.0, 1.5) tail=(0.0, -0.008, 1.59) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature (FK Hinge) tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'ROOT-Neck', 1.0), ('CLOUD RIG BIPED Light', 'root', 0.0)]
+    CON COPY_LOCATION Copy Location tgt=CLOUD RIG BIPED Light/ROOT-Neck infl=1.00 mute=False
+    CON COPY_SCALE Copy Scale tgt=CLOUD RIG BIPED Light/ROOT-Neck infl=1.00 mute=False
+BONE FK-Neck par=FK-HNG-Neck def=False head=(0.0, 0.0, 1.5) tail=(0.0, -0.008, 1.59) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-Head par=None def=False head=(0.0, -0.008, 1.59) tail=(0.0, -0.0099, 1.6633) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Head', 1.0)]
+BONE STR-Head par=P-STR-Head def=False head=(0.0, -0.008, 1.59) tail=(0.0, -0.0099, 1.6633) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE DEF-Head par=STR-Head def=True head=(0.0, -0.008, 1.59) tail=(0.0, -0.008, 1.81) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Head1 infl=1.00 mute=False
+BONE P-STR-Head1 par=None def=False head=(0.0, -0.008, 1.81) tail=(0.0, -0.008, 1.8833) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Head', 1.0)]
+BONE STR-Head1 par=P-STR-Head1 def=False head=(0.0, -0.008, 1.81) tail=(0.0, -0.008, 1.8833) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-HNG-Head par=None def=False head=(0.0, -0.008, 1.59) tail=(0.0, -0.008, 1.81) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature (FK Hinge) tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'ROOT-Head', 1.0), ('CLOUD RIG BIPED Light', 'root', 0.0)]
+    CON COPY_LOCATION Copy Location tgt=CLOUD RIG BIPED Light/ROOT-Head infl=1.00 mute=False
+    CON COPY_SCALE Copy Scale tgt=CLOUD RIG BIPED Light/ROOT-Head infl=1.00 mute=False
+BONE FK-Head par=FK-HNG-Head def=False head=(0.0, -0.008, 1.59) tail=(0.0, -0.008, 1.81) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-Shoulder.L par=None def=False head=(0.02, -0.01, 1.45) tail=(0.0783, -0.0067, 1.4383) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Shoulder.L', 1.0)]
+BONE STR-Shoulder.L par=P-STR-Shoulder.L def=False head=(0.02, -0.01, 1.45) tail=(0.0783, -0.0067, 1.4383) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE DEF-Shoulder.L par=STR-Shoulder.L def=True head=(0.02, -0.01, 1.45) tail=(0.195, 0.0, 1.415) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Shoulder1.L infl=1.00 mute=False
+BONE P-STR-Shoulder1.L par=None def=False head=(0.195, 0.0, 1.415) tail=(0.2533, 0.0033, 1.4033) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Shoulder.L', 1.0)]
+BONE STR-Shoulder1.L par=P-STR-Shoulder1.L def=False head=(0.195, 0.0, 1.415) tail=(0.2533, 0.0033, 1.4033) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-UpperArm_1.L par=None def=False head=(0.195, 0.0, 1.415) tail=(0.2408, 0.002, 1.4142) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'UpperArm.L', 1.0)]
+BONE STR-UpperArm_1.L par=P-STR-UpperArm_1.L def=False head=(0.195, 0.0, 1.415) tail=(0.2408, 0.002, 1.4142) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON TRANSFORM Transformation (Counter-Rotate) tgt=CLOUD RIG BIPED Light/FK-UpperArm.L infl=0.90 mute=False
+BONE DEF-UpperArm_1.L par=STR-UpperArm_1.L def=True head=(0.195, 0.0, 1.415) tail=(0.3325, 0.006, 1.4125) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-UpperArm_2.L infl=1.00 mute=False
+BONE DEF-UpperArm_2.L par=DEF-UpperArm_1.L def=True head=(0.3325, 0.006, 1.4125) tail=(0.47, 0.012, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Forearm_1.L infl=1.00 mute=False
+BONE DEF-Forearm_1.L par=DEF-UpperArm_2.L def=True head=(0.47, 0.012, 1.41) tail=(0.585, 0.0045, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Forearm_2.L infl=1.00 mute=False
+BONE DEF-Forearm_2.L par=DEF-Forearm_1.L def=True head=(0.585, 0.0045, 1.41) tail=(0.7, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Hand.L infl=1.00 mute=False
+BONE DEF-Hand.L par=DEF-Forearm_2.L def=True head=(0.7, -0.003, 1.41) tail=(0.785, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Hand1.L infl=1.00 mute=False
+BONE P-STR-Forearm_1.L par=None def=False head=(0.47, 0.012, 1.41) tail=(0.5084, 0.0118, 1.4096) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Forearm.L', 1.0)]
+BONE STR-Forearm_1.L par=P-STR-Forearm_1.L def=False head=(0.47, 0.012, 1.41) tail=(0.5084, 0.0118, 1.4096) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-Hand.L par=None def=False head=(0.7, -0.003, 1.41) tail=(0.7142, -0.0037, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Hand.L', 1.0)]
+BONE STR-Hand.L par=P-STR-Hand.L def=False head=(0.7, -0.003, 1.41) tail=(0.7142, -0.0037, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-Hand1.L par=None def=False head=(0.785, -0.003, 1.41) tail=(0.7992, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Hand.L', 1.0)]
+BONE STR-Hand1.L par=P-STR-Hand1.L def=False head=(0.785, -0.003, 1.41) tail=(0.7992, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-HNG-UpperArm.L par=None def=False head=(0.195, 0.0, 1.415) tail=(0.47, 0.012, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature (FK Hinge) tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'ROOT-UpperArm.L', 1.0), ('CLOUD RIG BIPED Light', 'root', 0.0)]
+    CON COPY_LOCATION Copy Location tgt=CLOUD RIG BIPED Light/ROOT-UpperArm.L infl=1.00 mute=False
+    CON COPY_SCALE Copy Scale tgt=CLOUD RIG BIPED Light/ROOT-UpperArm.L infl=1.00 mute=False
+BONE FK-UpperArm.L par=FK-HNG-UpperArm.L def=False head=(0.195, 0.0, 1.415) tail=(0.47, 0.012, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-Forearm.L par=FK-UpperArm.L def=False head=(0.47, 0.012, 1.41) tail=(0.7, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-Hand.L par=FK-Forearm.L def=False head=(0.7, -0.003, 1.41) tail=(0.785, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-IK-Hand.L par=None def=False head=(0.7, -0.003, 1.41) tail=(0.785, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature (Parent Switching) tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'root', 1.0), ('CLOUD RIG BIPED Light', 'TORSO-Spine', 0.0), ('CLOUD RIG BIPED Light', 'CHST-Spine', 0.0), ('CLOUD RIG BIPED Light', 'ROOT-UpperArm.L', 0.0)]
+BONE IK-Hand.L par=P-IK-Hand.L def=False head=(0.7, -0.003, 1.41) tail=(0.785, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE IK-M-Hand.L par=IK-Hand.L def=False head=(0.7, -0.003, 1.41) tail=(0.785, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON LIMIT_DISTANCE Limit Distance tgt=CLOUD RIG BIPED Light/ROOT-UpperArm.L infl=1.00 mute=False
+BONE P-POLE-Arm.L par=None def=False head=(0.4721, 0.5101, 1.3268) tail=(0.4726, 0.6267, 1.3073) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'root', 1.0), ('CLOUD RIG BIPED Light', 'IK-Hand.L', 0.0)]
+BONE POLE-Arm.L par=P-POLE-Arm.L def=False head=(0.4721, 0.5101, 1.3268) tail=(0.4726, 0.6267, 1.3073) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE DSP-POLE-Arm.L par=POLE-Arm.L def=False head=(0.4721, 0.5101, 1.3268) tail=(0.4726, 0.6267, 1.3073) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON DAMPED_TRACK Damped Track tgt=CLOUD RIG BIPED Light/LINE-POLE-Arm.L infl=1.00 mute=False
+BONE LINE-POLE-Arm.L par=POLE-Arm.L def=False head=(0.4721, 0.5101, 1.3268) tail=(0.47, 0.012, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/Forearm.L infl=1.00 mute=False
+BONE STR-H-UpperArm_2.L par=None def=False head=(0.3325, 0.006, 1.4125) tail=(0.4012, 0.009, 1.4112) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms (First) tgt=CLOUD RIG BIPED Light/STR-UpperArm_1.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms (Last) tgt=CLOUD RIG BIPED Light/STR-Forearm_1.L infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=CLOUD RIG BIPED Light/STR-Forearm_1.L infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale: Ignore Y (BBone Easing) tgt=None/ infl=1.00 mute=False
+BONE STR-UpperArm_2.L par=STR-H-UpperArm_2.L def=False head=(0.3325, 0.006, 1.4125) tail=(0.4012, 0.009, 1.4112) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE STR-H-Forearm_2.L par=None def=False head=(0.585, 0.0045, 1.41) tail=(0.6425, 0.0008, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms (First) tgt=CLOUD RIG BIPED Light/STR-Forearm_1.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms (Last) tgt=CLOUD RIG BIPED Light/STR-Hand.L infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=CLOUD RIG BIPED Light/STR-Hand.L infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale: Ignore Y (BBone Easing) tgt=None/ infl=1.00 mute=False
+BONE STR-Forearm_2.L par=STR-H-Forearm_2.L def=False head=(0.585, 0.0045, 1.41) tail=(0.6425, 0.0008, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-Shoulder.R par=None def=False head=(-0.02, -0.01, 1.45) tail=(-0.0783, -0.0067, 1.4383) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Shoulder.R', 1.0)]
+BONE STR-Shoulder.R par=P-STR-Shoulder.R def=False head=(-0.02, -0.01, 1.45) tail=(-0.0783, -0.0067, 1.4383) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE DEF-Shoulder.R par=STR-Shoulder.R def=True head=(-0.02, -0.01, 1.45) tail=(-0.195, 0.0, 1.415) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Shoulder1.R infl=1.00 mute=False
+BONE P-STR-Shoulder1.R par=None def=False head=(-0.195, 0.0, 1.415) tail=(-0.2533, 0.0033, 1.4033) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Shoulder.R', 1.0)]
+BONE STR-Shoulder1.R par=P-STR-Shoulder1.R def=False head=(-0.195, 0.0, 1.415) tail=(-0.2533, 0.0033, 1.4033) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-UpperArm_1.R par=None def=False head=(-0.195, 0.0, 1.415) tail=(-0.2408, 0.002, 1.4142) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'UpperArm.R', 1.0)]
+BONE STR-UpperArm_1.R par=P-STR-UpperArm_1.R def=False head=(-0.195, 0.0, 1.415) tail=(-0.2408, 0.002, 1.4142) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON TRANSFORM Transformation (Counter-Rotate) tgt=CLOUD RIG BIPED Light/FK-UpperArm.R infl=0.90 mute=False
+BONE DEF-UpperArm_1.R par=STR-UpperArm_1.R def=True head=(-0.195, 0.0, 1.415) tail=(-0.3325, 0.006, 1.4125) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-UpperArm_2.R infl=1.00 mute=False
+BONE DEF-UpperArm_2.R par=DEF-UpperArm_1.R def=True head=(-0.3325, 0.006, 1.4125) tail=(-0.47, 0.012, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Forearm_1.R infl=1.00 mute=False
+BONE DEF-Forearm_1.R par=DEF-UpperArm_2.R def=True head=(-0.47, 0.012, 1.41) tail=(-0.585, 0.0045, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Forearm_2.R infl=1.00 mute=False
+BONE DEF-Forearm_2.R par=DEF-Forearm_1.R def=True head=(-0.585, 0.0045, 1.41) tail=(-0.7, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Hand.R infl=1.00 mute=False
+BONE DEF-Hand.R par=DEF-Forearm_2.R def=True head=(-0.7, -0.003, 1.41) tail=(-0.785, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Hand1.R infl=1.00 mute=False
+BONE P-STR-Forearm_1.R par=None def=False head=(-0.47, 0.012, 1.41) tail=(-0.5084, 0.0118, 1.4096) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Forearm.R', 1.0)]
+BONE STR-Forearm_1.R par=P-STR-Forearm_1.R def=False head=(-0.47, 0.012, 1.41) tail=(-0.5084, 0.0118, 1.4096) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-Hand.R par=None def=False head=(-0.7, -0.003, 1.41) tail=(-0.7142, -0.0037, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Hand.R', 1.0)]
+BONE STR-Hand.R par=P-STR-Hand.R def=False head=(-0.7, -0.003, 1.41) tail=(-0.7142, -0.0037, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-Hand1.R par=None def=False head=(-0.785, -0.003, 1.41) tail=(-0.7992, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Hand.R', 1.0)]
+BONE STR-Hand1.R par=P-STR-Hand1.R def=False head=(-0.785, -0.003, 1.41) tail=(-0.7992, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-HNG-UpperArm.R par=None def=False head=(-0.195, 0.0, 1.415) tail=(-0.47, 0.012, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature (FK Hinge) tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'ROOT-UpperArm.R', 1.0), ('CLOUD RIG BIPED Light', 'root', 0.0)]
+    CON COPY_LOCATION Copy Location tgt=CLOUD RIG BIPED Light/ROOT-UpperArm.R infl=1.00 mute=False
+    CON COPY_SCALE Copy Scale tgt=CLOUD RIG BIPED Light/ROOT-UpperArm.R infl=1.00 mute=False
+BONE FK-UpperArm.R par=FK-HNG-UpperArm.R def=False head=(-0.195, 0.0, 1.415) tail=(-0.47, 0.012, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-Forearm.R par=FK-UpperArm.R def=False head=(-0.47, 0.012, 1.41) tail=(-0.7, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-Hand.R par=FK-Forearm.R def=False head=(-0.7, -0.003, 1.41) tail=(-0.785, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-IK-Hand.R par=None def=False head=(-0.7, -0.003, 1.41) tail=(-0.785, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature (Parent Switching) tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'root', 1.0), ('CLOUD RIG BIPED Light', 'TORSO-Spine', 0.0), ('CLOUD RIG BIPED Light', 'CHST-Spine', 0.0), ('CLOUD RIG BIPED Light', 'ROOT-UpperArm.R', 0.0)]
+BONE IK-Hand.R par=P-IK-Hand.R def=False head=(-0.7, -0.003, 1.41) tail=(-0.785, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE IK-M-Hand.R par=IK-Hand.R def=False head=(-0.7, -0.003, 1.41) tail=(-0.785, -0.003, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON LIMIT_DISTANCE Limit Distance tgt=CLOUD RIG BIPED Light/ROOT-UpperArm.R infl=1.00 mute=False
+BONE P-POLE-Arm.R par=None def=False head=(-0.4721, 0.5101, 1.3268) tail=(-0.4726, 0.6267, 1.3073) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'root', 1.0), ('CLOUD RIG BIPED Light', 'IK-Hand.R', 0.0)]
+BONE POLE-Arm.R par=P-POLE-Arm.R def=False head=(-0.4721, 0.5101, 1.3268) tail=(-0.4726, 0.6267, 1.3073) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE DSP-POLE-Arm.R par=POLE-Arm.R def=False head=(-0.4721, 0.5101, 1.3268) tail=(-0.4726, 0.6267, 1.3073) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON DAMPED_TRACK Damped Track tgt=CLOUD RIG BIPED Light/LINE-POLE-Arm.R infl=1.00 mute=False
+BONE LINE-POLE-Arm.R par=POLE-Arm.R def=False head=(-0.4721, 0.5101, 1.3268) tail=(-0.47, 0.012, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/Forearm.R infl=1.00 mute=False
+BONE STR-H-UpperArm_2.R par=None def=False head=(-0.3325, 0.006, 1.4125) tail=(-0.4012, 0.009, 1.4112) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms (First) tgt=CLOUD RIG BIPED Light/STR-UpperArm_1.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms (Last) tgt=CLOUD RIG BIPED Light/STR-Forearm_1.R infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=CLOUD RIG BIPED Light/STR-Forearm_1.R infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale: Ignore Y (BBone Easing) tgt=None/ infl=1.00 mute=False
+BONE STR-UpperArm_2.R par=STR-H-UpperArm_2.R def=False head=(-0.3325, 0.006, 1.4125) tail=(-0.4012, 0.009, 1.4112) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE STR-H-Forearm_2.R par=None def=False head=(-0.585, 0.0045, 1.41) tail=(-0.6425, 0.0008, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms (First) tgt=CLOUD RIG BIPED Light/STR-Forearm_1.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms (Last) tgt=CLOUD RIG BIPED Light/STR-Hand.R infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=CLOUD RIG BIPED Light/STR-Hand.R infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale: Ignore Y (BBone Easing) tgt=None/ infl=1.00 mute=False
+BONE STR-Forearm_2.R par=STR-H-Forearm_2.R def=False head=(-0.585, 0.0045, 1.41) tail=(-0.6425, 0.0008, 1.41) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-Thigh_1.L par=None def=False head=(0.092, 0.0, 0.925) tail=(0.0923, -0.002, 0.8542) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Thigh.L', 1.0)]
+BONE STR-Thigh_1.L par=P-STR-Thigh_1.L def=False head=(0.092, 0.0, 0.925) tail=(0.0923, -0.002, 0.8542) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON TRANSFORM Transformation (Counter-Rotate) tgt=CLOUD RIG BIPED Light/FK-Thigh.L infl=0.90 mute=False
+BONE DEF-Thigh_1.L par=STR-Thigh_1.L def=True head=(0.092, 0.0, 0.925) tail=(0.093, -0.006, 0.7125) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Thigh_2.L infl=1.00 mute=False
+BONE DEF-Thigh_2.L par=DEF-Thigh_1.L def=True head=(0.093, -0.006, 0.7125) tail=(0.094, -0.012, 0.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Knee_1.L infl=1.00 mute=False
+BONE DEF-Knee_1.L par=DEF-Thigh_2.L def=True head=(0.094, -0.012, 0.5) tail=(0.093, 0.002, 0.2925) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Knee_2.L infl=1.00 mute=False
+BONE DEF-Knee_2.L par=DEF-Knee_1.L def=True head=(0.093, 0.002, 0.2925) tail=(0.092, 0.016, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Foot.L infl=1.00 mute=False
+BONE DEF-Foot.L par=DEF-Knee_2.L def=True head=(0.092, 0.016, 0.085) tail=(0.092, -0.135, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Toes.L infl=1.00 mute=False
+BONE DEF-Toes.L par=DEF-Foot.L def=True head=(0.092, -0.135, 0.022) tail=(0.092, -0.22, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Toes1.L infl=1.00 mute=False
+BONE P-STR-Knee_1.L par=None def=False head=(0.094, -0.012, 0.5) tail=(0.094, -0.0107, 0.4307) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Knee.L', 1.0)]
+BONE STR-Knee_1.L par=P-STR-Knee_1.L def=False head=(0.094, -0.012, 0.5) tail=(0.094, -0.0107, 0.4307) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-Foot.L par=None def=False head=(0.092, 0.016, 0.085) tail=(0.0919, 0.0178, 0.0578) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Foot.L', 1.0)]
+    CON COPY_SCALE Copy Scale tgt=CLOUD RIG BIPED Light/FK-Toes.L infl=1.00 mute=False
+BONE STR-Foot.L par=P-STR-Foot.L def=False head=(0.092, 0.016, 0.085) tail=(0.0919, 0.0178, 0.0578) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-Toes.L par=None def=False head=(0.092, -0.135, 0.022) tail=(0.092, -0.1487, 0.0183) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Toes.L', 1.0)]
+BONE STR-Toes.L par=P-STR-Toes.L def=False head=(0.092, -0.135, 0.022) tail=(0.092, -0.1487, 0.0183) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-Toes1.L par=None def=False head=(0.092, -0.22, 0.022) tail=(0.092, -0.2342, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Toes.L', 1.0)]
+BONE STR-Toes1.L par=P-STR-Toes1.L def=False head=(0.092, -0.22, 0.022) tail=(0.092, -0.2342, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-HNG-Thigh.L par=None def=False head=(0.092, 0.0, 0.925) tail=(0.094, -0.012, 0.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature (FK Hinge) tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'ROOT-Thigh.L', 1.0), ('CLOUD RIG BIPED Light', 'root', 0.0)]
+    CON COPY_LOCATION Copy Location tgt=CLOUD RIG BIPED Light/ROOT-Thigh.L infl=1.00 mute=False
+    CON COPY_SCALE Copy Scale tgt=CLOUD RIG BIPED Light/ROOT-Thigh.L infl=1.00 mute=False
+BONE FK-Thigh.L par=FK-HNG-Thigh.L def=False head=(0.092, 0.0, 0.925) tail=(0.094, -0.012, 0.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-Knee.L par=FK-Thigh.L def=False head=(0.094, -0.012, 0.5) tail=(0.092, 0.016, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-Foot.L par=FK-Knee.L def=False head=(0.092, 0.016, 0.085) tail=(0.092, 0.1796, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE W-FK-Foot.L par=FK-Foot.L def=False head=(0.092, 0.016, 0.085) tail=(0.092, -0.135, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-IK-Foot.L par=None def=False head=(0.092, 0.016, 0.085) tail=(0.092, 0.1796, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature (Parent Switching) tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'root', 1.0), ('CLOUD RIG BIPED Light', 'TORSO-Spine', 0.0), ('CLOUD RIG BIPED Light', 'HIP-Spine', 0.0), ('CLOUD RIG BIPED Light', 'ROOT-Thigh.L', 0.0)]
+BONE IK-Foot.L par=P-IK-Foot.L def=False head=(0.092, 0.016, 0.085) tail=(0.092, 0.1796, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE DSP-IK-Foot.L par=IK-Foot.L def=False head=(0.0925, 0.065, 0.0) tail=(0.092, -0.22, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE ROLL-M-Foot.L par=IK-Foot.L def=False head=(0.0919, 0.1008, 0.0907) tail=(0.0921, -0.0624, 0.0797) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON LIMIT_ROTATION Limit Rotation tgt=None/ infl=1.00 mute=False
+BONE FRONT-Foot.L par=IK-Foot.L def=False head=(0.092, -0.22, 0.022) tail=(0.0925, 0.065, 0.0) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON TRANSFORM Transform (Toe Roll) tgt=CLOUD RIG BIPED Light/ROLL-M-Foot.L infl=1.00 mute=False
+BONE OUTER-IK-Foot.L par=FRONT-Foot.L def=False head=(0.13, 0.065, 0.0) tail=(0.13, -0.0098, 0.0058) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON TRANSFORM Transform (Heel Outer Roll) tgt=CLOUD RIG BIPED Light/ROLL-M-Foot.L infl=1.00 mute=False
+BONE HeelPivot.L par=OUTER-IK-Foot.L def=False head=(0.055, 0.065, 0.0) tail=(0.13, 0.065, 0.0) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON TRANSFORM Transform (Heel Roll) tgt=CLOUD RIG BIPED Light/ROLL-M-Foot.L infl=1.00 mute=False
+BONE RIK-Toes.L par=HeelPivot.L def=False head=(0.092, -0.22, 0.022) tail=(0.092, -0.135, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON TRANSFORM Transform (Toe Roll) tgt=CLOUD RIG BIPED Light/ROLL-M-Foot.L infl=1.00 mute=False
+BONE IK-M-Toes.L par=RIK-Toes.L def=False head=(0.092, -0.135, 0.022) tail=(0.092, -0.22, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_LOCATION Copy Location tgt=CLOUD RIG BIPED Light/IK-M-Foot.L infl=1.00 mute=False
+BONE RIK-Foot.L par=HeelPivot.L def=False head=(0.092, -0.135, 0.022) tail=(0.092, 0.016, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_LOCATION Copy Location (RIK) tgt=CLOUD RIG BIPED Light/RIK-Toes.L infl=1.00 mute=False
+    CON TRANSFORM Transformation (Foot Roll) tgt=CLOUD RIG BIPED Light/ROLL-M-Foot.L infl=1.00 mute=False
+BONE IK-M-Foot.L par=RIK-Foot.L def=False head=(0.092, 0.016, 0.085) tail=(0.092, -0.135, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON LIMIT_DISTANCE Limit Distance tgt=CLOUD RIG BIPED Light/ROOT-Thigh.L infl=1.00 mute=False
+BONE DSP-ROLL-M-Foot.L par=IK-M-Foot.L def=False head=(0.0919, 0.1008, 0.0907) tail=(0.0921, -0.0624, 0.0797) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE SNAP-FK-Foot.L par=IK-M-Foot.L def=False head=(0.092, 0.016, 0.085) tail=(0.092, 0.1796, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-POLE-Leg.L par=None def=False head=(0.1772, -0.8479, 0.4841) tail=(0.1988, -1.0647, 0.4799) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'root', 1.0), ('CLOUD RIG BIPED Light', 'IK-Foot.L', 0.0)]
+BONE POLE-Leg.L par=P-POLE-Leg.L def=False head=(0.1772, -0.8479, 0.4841) tail=(0.1988, -1.0647, 0.4799) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE DSP-POLE-Leg.L par=POLE-Leg.L def=False head=(0.1772, -0.8479, 0.4841) tail=(0.1988, -1.0647, 0.4799) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON DAMPED_TRACK Damped Track tgt=CLOUD RIG BIPED Light/LINE-POLE-Leg.L infl=1.00 mute=False
+BONE LINE-POLE-Leg.L par=POLE-Leg.L def=False head=(0.1772, -0.8479, 0.4841) tail=(0.094, -0.012, 0.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/Knee.L infl=1.00 mute=False
+BONE STR-H-Thigh_2.L par=None def=False head=(0.093, -0.006, 0.7125) tail=(0.0935, -0.009, 0.6062) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms (First) tgt=CLOUD RIG BIPED Light/STR-Thigh_1.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms (Last) tgt=CLOUD RIG BIPED Light/STR-Knee_1.L infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=CLOUD RIG BIPED Light/STR-Knee_1.L infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale: Ignore Y (BBone Easing) tgt=None/ infl=1.00 mute=False
+BONE STR-Thigh_2.L par=STR-H-Thigh_2.L def=False head=(0.093, -0.006, 0.7125) tail=(0.0935, -0.009, 0.6062) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE STR-H-Knee_2.L par=None def=False head=(0.093, 0.002, 0.2925) tail=(0.0925, 0.009, 0.1888) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms (First) tgt=CLOUD RIG BIPED Light/STR-Knee_1.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms (Last) tgt=CLOUD RIG BIPED Light/STR-Foot.L infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=CLOUD RIG BIPED Light/STR-Foot.L infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale: Ignore Y (BBone Easing) tgt=None/ infl=1.00 mute=False
+BONE STR-Knee_2.L par=STR-H-Knee_2.L def=False head=(0.093, 0.002, 0.2925) tail=(0.0925, 0.009, 0.1888) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-Toes.L par=None def=False head=(0.092, -0.135, 0.022) tail=(0.092, -0.22, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature (Toe FK/IK) tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'FK-Foot.L', 0.0), ('CLOUD RIG BIPED Light', 'IK-M-Toes.L', 1.0)]
+BONE P-STR-Thigh_1.R par=None def=False head=(-0.092, 0.0, 0.925) tail=(-0.0923, -0.002, 0.8542) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Thigh.R', 1.0)]
+BONE STR-Thigh_1.R par=P-STR-Thigh_1.R def=False head=(-0.092, 0.0, 0.925) tail=(-0.0923, -0.002, 0.8542) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON TRANSFORM Transformation (Counter-Rotate) tgt=CLOUD RIG BIPED Light/FK-Thigh.R infl=0.90 mute=False
+BONE DEF-Thigh_1.R par=STR-Thigh_1.R def=True head=(-0.092, 0.0, 0.925) tail=(-0.093, -0.006, 0.7125) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Thigh_2.R infl=1.00 mute=False
+BONE DEF-Thigh_2.R par=DEF-Thigh_1.R def=True head=(-0.093, -0.006, 0.7125) tail=(-0.094, -0.012, 0.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Knee_1.R infl=1.00 mute=False
+BONE DEF-Knee_1.R par=DEF-Thigh_2.R def=True head=(-0.094, -0.012, 0.5) tail=(-0.093, 0.002, 0.2925) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Knee_2.R infl=1.00 mute=False
+BONE DEF-Knee_2.R par=DEF-Knee_1.R def=True head=(-0.093, 0.002, 0.2925) tail=(-0.092, 0.016, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Foot.R infl=1.00 mute=False
+BONE DEF-Foot.R par=DEF-Knee_2.R def=True head=(-0.092, 0.016, 0.085) tail=(-0.092, -0.135, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Toes.R infl=1.00 mute=False
+BONE DEF-Toes.R par=DEF-Foot.R def=True head=(-0.092, -0.135, 0.022) tail=(-0.092, -0.22, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/STR-Toes1.R infl=1.00 mute=False
+BONE P-STR-Knee_1.R par=None def=False head=(-0.094, -0.012, 0.5) tail=(-0.094, -0.0107, 0.4307) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Knee.R', 1.0)]
+BONE STR-Knee_1.R par=P-STR-Knee_1.R def=False head=(-0.094, -0.012, 0.5) tail=(-0.094, -0.0107, 0.4307) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-Foot.R par=None def=False head=(-0.092, 0.016, 0.085) tail=(-0.0919, 0.0178, 0.0578) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Foot.R', 1.0)]
+    CON COPY_SCALE Copy Scale tgt=CLOUD RIG BIPED Light/FK-Toes.R infl=1.00 mute=False
+BONE STR-Foot.R par=P-STR-Foot.R def=False head=(-0.092, 0.016, 0.085) tail=(-0.0919, 0.0178, 0.0578) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-Toes.R par=None def=False head=(-0.092, -0.135, 0.022) tail=(-0.092, -0.1487, 0.0183) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Toes.R', 1.0)]
+BONE STR-Toes.R par=P-STR-Toes.R def=False head=(-0.092, -0.135, 0.022) tail=(-0.092, -0.1487, 0.0183) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-STR-Toes1.R par=None def=False head=(-0.092, -0.22, 0.022) tail=(-0.092, -0.2342, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'Toes.R', 1.0)]
+BONE STR-Toes1.R par=P-STR-Toes1.R def=False head=(-0.092, -0.22, 0.022) tail=(-0.092, -0.2342, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-HNG-Thigh.R par=None def=False head=(-0.092, 0.0, 0.925) tail=(-0.094, -0.012, 0.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature (FK Hinge) tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'ROOT-Thigh.R', 1.0), ('CLOUD RIG BIPED Light', 'root', 0.0)]
+    CON COPY_LOCATION Copy Location tgt=CLOUD RIG BIPED Light/ROOT-Thigh.R infl=1.00 mute=False
+    CON COPY_SCALE Copy Scale tgt=CLOUD RIG BIPED Light/ROOT-Thigh.R infl=1.00 mute=False
+BONE FK-Thigh.R par=FK-HNG-Thigh.R def=False head=(-0.092, 0.0, 0.925) tail=(-0.094, -0.012, 0.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-Knee.R par=FK-Thigh.R def=False head=(-0.094, -0.012, 0.5) tail=(-0.092, 0.016, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-Foot.R par=FK-Knee.R def=False head=(-0.092, 0.016, 0.085) tail=(-0.092, 0.1796, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE W-FK-Foot.R par=FK-Foot.R def=False head=(-0.092, 0.016, 0.085) tail=(-0.092, -0.135, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-IK-Foot.R par=None def=False head=(-0.092, 0.016, 0.085) tail=(-0.092, 0.1796, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature (Parent Switching) tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'root', 1.0), ('CLOUD RIG BIPED Light', 'TORSO-Spine', 0.0), ('CLOUD RIG BIPED Light', 'HIP-Spine', 0.0), ('CLOUD RIG BIPED Light', 'ROOT-Thigh.R', 0.0)]
+BONE IK-Foot.R par=P-IK-Foot.R def=False head=(-0.092, 0.016, 0.085) tail=(-0.092, 0.1796, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE DSP-IK-Foot.R par=IK-Foot.R def=False head=(-0.0925, 0.065, 0.0) tail=(-0.092, -0.22, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE ROLL-M-Foot.R par=IK-Foot.R def=False head=(-0.0919, 0.1008, 0.0907) tail=(-0.0921, -0.0624, 0.0797) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON LIMIT_ROTATION Limit Rotation tgt=None/ infl=1.00 mute=False
+BONE FRONT-Foot.R par=IK-Foot.R def=False head=(-0.092, -0.22, 0.022) tail=(-0.0925, 0.065, 0.0) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON TRANSFORM Transform (Toe Roll) tgt=CLOUD RIG BIPED Light/ROLL-M-Foot.R infl=1.00 mute=False
+BONE OUTER-IK-Foot.R par=FRONT-Foot.R def=False head=(-0.13, 0.065, 0.0) tail=(-0.13, -0.0098, 0.0058) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON TRANSFORM Transform (Heel Outer Roll) tgt=CLOUD RIG BIPED Light/ROLL-M-Foot.R infl=1.00 mute=False
+BONE HeelPivot.R par=OUTER-IK-Foot.R def=False head=(-0.055, 0.065, 0.0) tail=(-0.13, 0.065, 0.0) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON TRANSFORM Transform (Heel Roll) tgt=CLOUD RIG BIPED Light/ROLL-M-Foot.R infl=1.00 mute=False
+BONE RIK-Toes.R par=HeelPivot.R def=False head=(-0.092, -0.22, 0.022) tail=(-0.092, -0.135, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON TRANSFORM Transform (Toe Roll) tgt=CLOUD RIG BIPED Light/ROLL-M-Foot.R infl=1.00 mute=False
+BONE IK-M-Toes.R par=RIK-Toes.R def=False head=(-0.092, -0.135, 0.022) tail=(-0.092, -0.22, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_LOCATION Copy Location tgt=CLOUD RIG BIPED Light/IK-M-Foot.R infl=1.00 mute=False
+BONE RIK-Foot.R par=HeelPivot.R def=False head=(-0.092, -0.135, 0.022) tail=(-0.092, 0.016, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_LOCATION Copy Location (RIK) tgt=CLOUD RIG BIPED Light/RIK-Toes.R infl=1.00 mute=False
+    CON TRANSFORM Transformation (Foot Roll) tgt=CLOUD RIG BIPED Light/ROLL-M-Foot.R infl=1.00 mute=False
+BONE IK-M-Foot.R par=RIK-Foot.R def=False head=(-0.092, 0.016, 0.085) tail=(-0.092, -0.135, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON LIMIT_DISTANCE Limit Distance tgt=CLOUD RIG BIPED Light/ROOT-Thigh.R infl=1.00 mute=False
+BONE DSP-ROLL-M-Foot.R par=IK-M-Foot.R def=False head=(-0.0919, 0.1008, 0.0907) tail=(-0.0921, -0.0624, 0.0797) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE SNAP-FK-Foot.R par=IK-M-Foot.R def=False head=(-0.092, 0.016, 0.085) tail=(-0.092, 0.1796, 0.085) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE P-POLE-Leg.R par=None def=False head=(-0.1772, -0.8479, 0.4841) tail=(-0.1988, -1.0647, 0.4799) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'root', 1.0), ('CLOUD RIG BIPED Light', 'IK-Foot.R', 0.0)]
+BONE POLE-Leg.R par=P-POLE-Leg.R def=False head=(-0.1772, -0.8479, 0.4841) tail=(-0.1988, -1.0647, 0.4799) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE DSP-POLE-Leg.R par=POLE-Leg.R def=False head=(-0.1772, -0.8479, 0.4841) tail=(-0.1988, -1.0647, 0.4799) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON DAMPED_TRACK Damped Track tgt=CLOUD RIG BIPED Light/LINE-POLE-Leg.R infl=1.00 mute=False
+BONE LINE-POLE-Leg.R par=POLE-Leg.R def=False head=(-0.1772, -0.8479, 0.4841) tail=(-0.094, -0.012, 0.5) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=CLOUD RIG BIPED Light/Knee.R infl=1.00 mute=False
+BONE STR-H-Thigh_2.R par=None def=False head=(-0.093, -0.006, 0.7125) tail=(-0.0935, -0.009, 0.6062) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms (First) tgt=CLOUD RIG BIPED Light/STR-Thigh_1.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms (Last) tgt=CLOUD RIG BIPED Light/STR-Knee_1.R infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=CLOUD RIG BIPED Light/STR-Knee_1.R infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale: Ignore Y (BBone Easing) tgt=None/ infl=1.00 mute=False
+BONE STR-Thigh_2.R par=STR-H-Thigh_2.R def=False head=(-0.093, -0.006, 0.7125) tail=(-0.0935, -0.009, 0.6062) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE STR-H-Knee_2.R par=None def=False head=(-0.093, 0.002, 0.2925) tail=(-0.0925, 0.009, 0.1888) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms (First) tgt=CLOUD RIG BIPED Light/STR-Knee_1.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms (Last) tgt=CLOUD RIG BIPED Light/STR-Foot.R infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=CLOUD RIG BIPED Light/STR-Foot.R infl=1.00 mute=False
+    CON LIMIT_SCALE Limit Scale: Ignore Y (BBone Easing) tgt=None/ infl=1.00 mute=False
+BONE STR-Knee_2.R par=STR-H-Knee_2.R def=False head=(-0.093, 0.002, 0.2925) tail=(-0.0925, 0.009, 0.1888) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+BONE FK-Toes.R par=None def=False head=(-0.092, -0.135, 0.022) tail=(-0.092, -0.22, 0.022) inh_rot=True conn=False rotmode=XYZ local_loc=True ik_stretch=0.0
+    CON ARMATURE Armature (Toe FK/IK) tgt=None/ infl=1.00 mute=False targets=[('CLOUD RIG BIPED Light', 'FK-Foot.R', 0.0), ('CLOUD RIG BIPED Light', 'IK-M-Toes.R', 1.0)]
+--- IK chains
+IK owner=IK-M-Forearm.L chain=[('IK-M-Forearm.L', 0.0), ('IK-M-UpperArm.L', 0.0)] use_stretch=True mute=False
+IK owner=IK-M-Forearm.R chain=[('IK-M-Forearm.R', 0.0), ('IK-M-UpperArm.R', 0.0)] use_stretch=True mute=False
+IK owner=IK-M-Knee.L chain=[('IK-M-Knee.L', 0.0), ('IK-M-Thigh.L', 0.0)] use_stretch=True mute=False
+IK owner=IK-M-Knee.R chain=[('IK-M-Knee.R', 0.0), ('IK-M-Thigh.R', 0.0)] use_stretch=True mute=False
+--- controls without a parent, or with a parent-like constraint (the writer takes their base frame from the evaluated matrix)
+CTRL root parent=None constraints=[]
+CTRL FK-Spine parent=TORSO-Spine constraints=['COPY_TRANSFORMS']
+CTRL FK-Chest parent=FK-Spine constraints=['COPY_TRANSFORMS']
+CTRL Shoulder.L parent=Chest constraints=['COPY_TRANSFORMS']
+CTRL UpperArm.L parent=ROOT-UpperArm.L constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL Forearm.L parent=UpperArm.L constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL Hand.L parent=Forearm.L constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL Shoulder.R parent=Chest constraints=['COPY_TRANSFORMS']
+CTRL UpperArm.R parent=ROOT-UpperArm.R constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL Forearm.R parent=UpperArm.R constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL Hand.R parent=Forearm.R constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL Neck parent=ROOT-Neck constraints=['COPY_TRANSFORMS']
+CTRL Head parent=ROOT-Head constraints=['COPY_TRANSFORMS']
+CTRL DSP-IK-Spine parent=IK-Spine constraints=['COPY_TRANSFORMS']
+CTRL DSP-IK-Chest parent=IK-Chest constraints=['COPY_TRANSFORMS']
+CTRL DSP-IK-Chest1 parent=IK-Chest1 constraints=['COPY_TRANSFORMS']
+CTRL Thigh.L parent=ROOT-Thigh.L constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL Knee.L parent=Thigh.L constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL Foot.L parent=Knee.L constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL Toes.L parent=Foot.L constraints=['COPY_TRANSFORMS']
+CTRL Thigh.R parent=ROOT-Thigh.R constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL Knee.R parent=Thigh.R constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL Foot.R parent=Knee.R constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL Toes.R parent=Foot.R constraints=['COPY_TRANSFORMS']
+CTRL FK-Hips parent=HipsLower-Spine constraints=['COPY_TRANSFORMS']
+CTRL P-STR-Hips parent=None constraints=['ARMATURE']
+CTRL STR-Hips parent=P-STR-Hips constraints=['COPY_ROTATION']
+CTRL P-STR-Spine parent=None constraints=['ARMATURE']
+CTRL P-STR-Chest parent=None constraints=['ARMATURE']
+CTRL P-STR-Chest1 parent=None constraints=['ARMATURE']
+CTRL P-STR-Neck parent=None constraints=['ARMATURE']
+CTRL SKP-Neck parent=DEF-Neck constraints=['COPY_TRANSFORMS']
+CTRL SKH-Neck parent=SKP-Neck constraints=['COPY_TRANSFORMS']
+CTRL FK-HNG-Neck parent=None constraints=['ARMATURE', 'COPY_LOCATION']
+CTRL P-STR-Head parent=None constraints=['ARMATURE']
+CTRL P-STR-Head1 parent=None constraints=['ARMATURE']
+CTRL FK-HNG-Head parent=None constraints=['ARMATURE', 'COPY_LOCATION']
+CTRL P-STR-Shoulder.L parent=None constraints=['ARMATURE']
+CTRL P-STR-Shoulder1.L parent=None constraints=['ARMATURE']
+CTRL P-STR-UpperArm_1.L parent=None constraints=['ARMATURE']
+CTRL P-STR-Forearm_1.L parent=None constraints=['ARMATURE']
+CTRL P-STR-Hand.L parent=None constraints=['ARMATURE']
+CTRL P-STR-Hand1.L parent=None constraints=['ARMATURE']
+CTRL FK-HNG-UpperArm.L parent=None constraints=['ARMATURE', 'COPY_LOCATION']
+CTRL P-IK-Hand.L parent=None constraints=['ARMATURE']
+CTRL P-POLE-Arm.L parent=None constraints=['ARMATURE']
+CTRL STR-H-UpperArm_2.L parent=None constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL STR-H-Forearm_2.L parent=None constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL P-STR-Shoulder.R parent=None constraints=['ARMATURE']
+CTRL P-STR-Shoulder1.R parent=None constraints=['ARMATURE']
+CTRL P-STR-UpperArm_1.R parent=None constraints=['ARMATURE']
+CTRL P-STR-Forearm_1.R parent=None constraints=['ARMATURE']
+CTRL P-STR-Hand.R parent=None constraints=['ARMATURE']
+CTRL P-STR-Hand1.R parent=None constraints=['ARMATURE']
+CTRL FK-HNG-UpperArm.R parent=None constraints=['ARMATURE', 'COPY_LOCATION']
+CTRL P-IK-Hand.R parent=None constraints=['ARMATURE']
+CTRL P-POLE-Arm.R parent=None constraints=['ARMATURE']
+CTRL STR-H-UpperArm_2.R parent=None constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL STR-H-Forearm_2.R parent=None constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL P-STR-Thigh_1.L parent=None constraints=['ARMATURE']
+CTRL P-STR-Knee_1.L parent=None constraints=['ARMATURE']
+CTRL P-STR-Foot.L parent=None constraints=['ARMATURE']
+CTRL P-STR-Toes.L parent=None constraints=['ARMATURE']
+CTRL P-STR-Toes1.L parent=None constraints=['ARMATURE']
+CTRL FK-HNG-Thigh.L parent=None constraints=['ARMATURE', 'COPY_LOCATION']
+CTRL P-IK-Foot.L parent=None constraints=['ARMATURE']
+CTRL IK-M-Toes.L parent=RIK-Toes.L constraints=['COPY_LOCATION']
+CTRL RIK-Foot.L parent=HeelPivot.L constraints=['COPY_LOCATION']
+CTRL P-POLE-Leg.L parent=None constraints=['ARMATURE']
+CTRL STR-H-Thigh_2.L parent=None constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL STR-H-Knee_2.L parent=None constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL FK-Toes.L parent=None constraints=['ARMATURE']
+CTRL P-STR-Thigh_1.R parent=None constraints=['ARMATURE']
+CTRL P-STR-Knee_1.R parent=None constraints=['ARMATURE']
+CTRL P-STR-Foot.R parent=None constraints=['ARMATURE']
+CTRL P-STR-Toes.R parent=None constraints=['ARMATURE']
+CTRL P-STR-Toes1.R parent=None constraints=['ARMATURE']
+CTRL FK-HNG-Thigh.R parent=None constraints=['ARMATURE', 'COPY_LOCATION']
+CTRL P-IK-Foot.R parent=None constraints=['ARMATURE']
+CTRL IK-M-Toes.R parent=RIK-Toes.R constraints=['COPY_LOCATION']
+CTRL RIK-Foot.R parent=HeelPivot.R constraints=['COPY_LOCATION']
+CTRL P-POLE-Leg.R parent=None constraints=['ARMATURE']
+CTRL STR-H-Thigh_2.R parent=None constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL STR-H-Knee_2.R parent=None constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL FK-Toes.R parent=None constraints=['ARMATURE']
+DRV pose.bones["DEF-Hips"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Hips"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Hips"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Hips"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Hips"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Hips"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Spine"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Spine"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Spine"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Spine"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Spine"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Spine"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Chest"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Chest"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Chest"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Chest"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Chest"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Chest"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["FK-Hips"].constraints["Copy Transform (IK)"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["Spine_ik"]')])]
+DRV pose.bones["FK-Spine"].constraints["Copy Transform (IK)"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["Spine_ik"]')])]
+DRV pose.bones["FK-Chest"].constraints["Copy Transform (IK)"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["Spine_ik"]')])]
+DRV pose.bones["IK-STR-Hips"].constraints["Stretch To"].bulge [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["squash_Spine"]')])]
+DRV pose.bones["IK-STR-Spine"].constraints["Stretch To"].bulge [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["squash_Spine"]')])]
+DRV pose.bones["IK-STR-Chest"].constraints["Stretch To"].bulge [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["squash_Spine"]')])]
+DRV pose.bones["DEF-Neck"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Neck"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Neck"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Neck"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Neck"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Neck"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["FK-HNG-Neck"].constraints["Armature (FK Hinge)"].targets[0].weight [0] 1-abs(parent-0) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["fk_hinge_neck"]')])]
+DRV pose.bones["FK-HNG-Neck"].constraints["Armature (FK Hinge)"].targets[1].weight [0] 1-abs(parent-1) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["fk_hinge_neck"]')])]
+DRV pose.bones["DEF-Head"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Head"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Head"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Head"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Head"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Head"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["FK-HNG-Head"].constraints["Armature (FK Hinge)"].targets[0].weight [0] 1-abs(parent-0) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["fk_hinge_head"]')])]
+DRV pose.bones["FK-HNG-Head"].constraints["Armature (FK Hinge)"].targets[1].weight [0] 1-abs(parent-1) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["fk_hinge_head"]')])]
+DRV pose.bones["DEF-Shoulder.L"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Shoulder.L"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Shoulder.L"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Shoulder.L"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Shoulder.L"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Shoulder.L"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_1.L"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_1.L"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_1.L"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_1.L"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_1.L"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_1.L"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_2.L"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_2.L"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_2.L"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_2.L"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_2.L"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_2.L"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_1.L"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_1.L"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_1.L"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_1.L"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_1.L"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_1.L"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_2.L"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_2.L"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_2.L"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_2.L"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_2.L"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_2.L"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Hand.L"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Hand.L"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Hand.L"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Hand.L"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Hand.L"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Hand.L"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["FK-HNG-UpperArm.L"].constraints["Armature (FK Hinge)"].targets[0].weight [0] 1-abs(parent-0) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["fk_hinge_left_arm"]')])]
+DRV pose.bones["FK-HNG-UpperArm.L"].constraints["Armature (FK Hinge)"].targets[1].weight [0] 1-abs(parent-1) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["fk_hinge_left_arm"]')])]
+DRV pose.bones["P-IK-Hand.L"].constraints["Armature (Parent Switching)"].targets[0].weight [0] 1-abs(parent-0) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_parents_left_arm"]')])]
+DRV pose.bones["P-IK-Hand.L"].constraints["Armature (Parent Switching)"].targets[1].weight [0] 1-abs(parent-1) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_parents_left_arm"]')])]
+DRV pose.bones["P-IK-Hand.L"].constraints["Armature (Parent Switching)"].targets[2].weight [0] 1-abs(parent-2) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_parents_left_arm"]')])]
+DRV pose.bones["P-IK-Hand.L"].constraints["Armature (Parent Switching)"].targets[3].weight [0] 1-abs(parent-3) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_parents_left_arm"]')])]
+DRV pose.bones["P-POLE-Arm.L"].constraints["Armature"].targets[0].weight [0] 1-abs(parent-0) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_pole_follow_left_arm"]')])]
+DRV pose.bones["P-POLE-Arm.L"].constraints["Armature"].targets[1].weight [0] 1-abs(parent-1) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_pole_follow_left_arm"]')])]
+DRV pose.bones["UpperArm.L"].constraints["Copy Transforms IK"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_left_arm"]')])]
+DRV pose.bones["UpperArm.L"].constraints["Limit Scale"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_left_arm"]')])]
+DRV pose.bones["Forearm.L"].constraints["Copy Transforms IK"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_left_arm"]')])]
+DRV pose.bones["Forearm.L"].constraints["Limit Scale"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_left_arm"]')])]
+DRV pose.bones["Hand.L"].constraints["Copy Transforms IK"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_left_arm"]')])]
+DRV pose.bones["STR-UpperArm_1.L"].constraints["Transformation (Counter-Rotate)"].to_min_y_rot [0] -var vars=[('var', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["LINE-POLE-Arm.L"].hide [0] False vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["POLE-Arm.L"].hide')])]
+DRV pose.bones["IK-M-UpperArm.L"].ik_stretch [0] var*0.001 if var > 0 else 0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_stretch_left_arm"]')])]
+DRV pose.bones["IK-M-Forearm.L"].ik_stretch [0] var*0.001 if var > 0 else 0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_stretch_left_arm"]')])]
+DRV pose.bones["IK-M-Hand.L"].constraints["Limit Distance"].influence [0] 1-var vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_stretch_left_arm"]')])]
+DRV pose.bones["IK-M-Hand.L"].constraints["Limit Distance"].distance [0] 0.506 vars=[('SCALE_UpperArm_L', [('CLOUD RIG BIPED Light', 'pose.bones["SCALE-UpperArm.L"].length')]), ('SCALE_Forearm_L', [('CLOUD RIG BIPED Light', 'pose.bones["SCALE-Forearm.L"].length')])]
+DRV pose.bones["DEF-Shoulder.R"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Shoulder.R"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Shoulder.R"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Shoulder.R"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Shoulder.R"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Shoulder.R"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_1.R"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_1.R"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_1.R"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_1.R"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_1.R"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_1.R"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_2.R"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_2.R"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_2.R"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_2.R"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_2.R"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-UpperArm_2.R"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_1.R"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_1.R"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_1.R"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_1.R"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_1.R"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_1.R"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_2.R"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_2.R"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_2.R"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_2.R"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_2.R"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Forearm_2.R"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Hand.R"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Hand.R"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Hand.R"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Hand.R"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Hand.R"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Hand.R"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["FK-HNG-UpperArm.R"].constraints["Armature (FK Hinge)"].targets[0].weight [0] 1-abs(parent-0) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["fk_hinge_right_arm"]')])]
+DRV pose.bones["FK-HNG-UpperArm.R"].constraints["Armature (FK Hinge)"].targets[1].weight [0] 1-abs(parent-1) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["fk_hinge_right_arm"]')])]
+DRV pose.bones["P-IK-Hand.R"].constraints["Armature (Parent Switching)"].targets[0].weight [0] 1-abs(parent-0) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_parents_right_arm"]')])]
+DRV pose.bones["P-IK-Hand.R"].constraints["Armature (Parent Switching)"].targets[1].weight [0] 1-abs(parent-1) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_parents_right_arm"]')])]
+DRV pose.bones["P-IK-Hand.R"].constraints["Armature (Parent Switching)"].targets[2].weight [0] 1-abs(parent-2) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_parents_right_arm"]')])]
+DRV pose.bones["P-IK-Hand.R"].constraints["Armature (Parent Switching)"].targets[3].weight [0] 1-abs(parent-3) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_parents_right_arm"]')])]
+DRV pose.bones["P-POLE-Arm.R"].constraints["Armature"].targets[0].weight [0] 1-abs(parent-0) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_pole_follow_right_arm"]')])]
+DRV pose.bones["P-POLE-Arm.R"].constraints["Armature"].targets[1].weight [0] 1-abs(parent-1) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_pole_follow_right_arm"]')])]
+DRV pose.bones["UpperArm.R"].constraints["Copy Transforms IK"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_right_arm"]')])]
+DRV pose.bones["UpperArm.R"].constraints["Limit Scale"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_right_arm"]')])]
+DRV pose.bones["Forearm.R"].constraints["Copy Transforms IK"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_right_arm"]')])]
+DRV pose.bones["Forearm.R"].constraints["Limit Scale"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_right_arm"]')])]
+DRV pose.bones["Hand.R"].constraints["Copy Transforms IK"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_right_arm"]')])]
+DRV pose.bones["STR-UpperArm_1.R"].constraints["Transformation (Counter-Rotate)"].to_min_y_rot [0] -var vars=[('var', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["LINE-POLE-Arm.R"].hide [0] False vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["POLE-Arm.R"].hide')])]
+DRV pose.bones["IK-M-UpperArm.R"].ik_stretch [0] var*0.001 if var > 0 else 0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_stretch_right_arm"]')])]
+DRV pose.bones["IK-M-Forearm.R"].ik_stretch [0] var*0.001 if var > 0 else 0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_stretch_right_arm"]')])]
+DRV pose.bones["IK-M-Hand.R"].constraints["Limit Distance"].influence [0] 1-var vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_stretch_right_arm"]')])]
+DRV pose.bones["IK-M-Hand.R"].constraints["Limit Distance"].distance [0] 0.506 vars=[('SCALE_UpperArm_R', [('CLOUD RIG BIPED Light', 'pose.bones["SCALE-UpperArm.R"].length')]), ('SCALE_Forearm_R', [('CLOUD RIG BIPED Light', 'pose.bones["SCALE-Forearm.R"].length')])]
+DRV pose.bones["DEF-Thigh_1.L"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_1.L"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_1.L"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_1.L"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_1.L"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_1.L"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_2.L"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_2.L"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_2.L"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_2.L"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_2.L"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_2.L"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_1.L"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_1.L"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_1.L"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_1.L"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_1.L"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_1.L"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_2.L"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_2.L"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_2.L"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_2.L"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_2.L"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_2.L"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Foot.L"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Foot.L"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Foot.L"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Foot.L"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Foot.L"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Toes.L"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Toes.L"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Toes.L"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Toes.L"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Toes.L"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Toes.L"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["FK-HNG-Thigh.L"].constraints["Armature (FK Hinge)"].targets[0].weight [0] 1-abs(parent-0) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["fk_hinge_left_leg"]')])]
+DRV pose.bones["FK-HNG-Thigh.L"].constraints["Armature (FK Hinge)"].targets[1].weight [0] 1-abs(parent-1) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["fk_hinge_left_leg"]')])]
+DRV pose.bones["P-IK-Foot.L"].constraints["Armature (Parent Switching)"].targets[0].weight [0] 1-abs(parent-0) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_parents_left_leg"]')])]
+DRV pose.bones["P-IK-Foot.L"].constraints["Armature (Parent Switching)"].targets[1].weight [0] 1-abs(parent-1) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_parents_left_leg"]')])]
+DRV pose.bones["P-IK-Foot.L"].constraints["Armature (Parent Switching)"].targets[2].weight [0] 1-abs(parent-2) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_parents_left_leg"]')])]
+DRV pose.bones["P-IK-Foot.L"].constraints["Armature (Parent Switching)"].targets[3].weight [0] 1-abs(parent-3) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_parents_left_leg"]')])]
+DRV pose.bones["P-POLE-Leg.L"].constraints["Armature"].targets[0].weight [0] 1-abs(parent-0) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_pole_follow_left_leg"]')])]
+DRV pose.bones["P-POLE-Leg.L"].constraints["Armature"].targets[1].weight [0] 1-abs(parent-1) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_pole_follow_left_leg"]')])]
+DRV pose.bones["Thigh.L"].constraints["Copy Transforms IK"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_left_leg"]')])]
+DRV pose.bones["Thigh.L"].constraints["Limit Scale"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_left_leg"]')])]
+DRV pose.bones["Knee.L"].constraints["Copy Transforms IK"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_left_leg"]')])]
+DRV pose.bones["Knee.L"].constraints["Limit Scale"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_left_leg"]')])]
+DRV pose.bones["Foot.L"].constraints["Copy Transforms IK"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_left_leg"]')])]
+DRV pose.bones["Foot.L"].constraints["Limit Scale"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_left_leg"]')])]
+DRV pose.bones["STR-Thigh_1.L"].constraints["Transformation (Counter-Rotate)"].to_min_y_rot [0] -var vars=[('var', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["FK-Toes.L"].constraints["Armature (Toe FK/IK)"].targets[0].weight [0] 1-abs(parent-0) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_left_leg"]')])]
+DRV pose.bones["FK-Toes.L"].constraints["Armature (Toe FK/IK)"].targets[1].weight [0] 1-abs(parent-1) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_left_leg"]')])]
+DRV pose.bones["LINE-POLE-Leg.L"].hide [0] False vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["POLE-Leg.L"].hide')])]
+DRV pose.bones["IK-M-Thigh.L"].ik_stretch [0] var*0.001 if var > 0 else 0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_stretch_left_leg"]')])]
+DRV pose.bones["IK-M-Knee.L"].ik_stretch [0] var*0.001 if var > 0 else 0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_stretch_left_leg"]')])]
+DRV pose.bones["IK-M-Foot.L"].constraints["Limit Distance"].influence [0] 1-var vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_stretch_left_leg"]')])]
+DRV pose.bones["IK-M-Foot.L"].constraints["Limit Distance"].distance [0] 0.841 vars=[('SCALE_Thigh_L', [('CLOUD RIG BIPED Light', 'pose.bones["SCALE-Thigh.L"].length')]), ('SCALE_Knee_L', [('CLOUD RIG BIPED Light', 'pose.bones["SCALE-Knee.L"].length')])]
+DRV pose.bones["DEF-Thigh_1.R"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_1.R"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_1.R"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_1.R"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_1.R"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_1.R"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_2.R"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_2.R"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_2.R"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_2.R"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_2.R"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Thigh_2.R"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_1.R"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_1.R"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_1.R"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_1.R"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_1.R"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_1.R"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_2.R"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_2.R"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_2.R"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_2.R"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_2.R"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Knee_2.R"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Foot.R"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Foot.R"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Foot.R"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Foot.R"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Foot.R"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Toes.R"].bbone_scalein [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Toes.R"].bbone_scalein [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Toes.R"].bbone_scaleout [0] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Toes.R"].bbone_scaleout [2] scale_1 * scale_2 vars=[('scale_1', [('CLOUD RIG BIPED Light', '')]), ('scale_2', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Toes.R"].bbone_easein [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["DEF-Toes.R"].bbone_easeout [0] abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1 vars=[('scale_X', [('CLOUD RIG BIPED Light', '')]), ('scale_Y', [('CLOUD RIG BIPED Light', '')]), ('scale_Z', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["FK-HNG-Thigh.R"].constraints["Armature (FK Hinge)"].targets[0].weight [0] 1-abs(parent-0) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["fk_hinge_right_leg"]')])]
+DRV pose.bones["FK-HNG-Thigh.R"].constraints["Armature (FK Hinge)"].targets[1].weight [0] 1-abs(parent-1) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["fk_hinge_right_leg"]')])]
+DRV pose.bones["P-IK-Foot.R"].constraints["Armature (Parent Switching)"].targets[0].weight [0] 1-abs(parent-0) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_parents_right_leg"]')])]
+DRV pose.bones["P-IK-Foot.R"].constraints["Armature (Parent Switching)"].targets[1].weight [0] 1-abs(parent-1) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_parents_right_leg"]')])]
+DRV pose.bones["P-IK-Foot.R"].constraints["Armature (Parent Switching)"].targets[2].weight [0] 1-abs(parent-2) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_parents_right_leg"]')])]
+DRV pose.bones["P-IK-Foot.R"].constraints["Armature (Parent Switching)"].targets[3].weight [0] 1-abs(parent-3) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_parents_right_leg"]')])]
+DRV pose.bones["P-POLE-Leg.R"].constraints["Armature"].targets[0].weight [0] 1-abs(parent-0) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_pole_follow_right_leg"]')])]
+DRV pose.bones["P-POLE-Leg.R"].constraints["Armature"].targets[1].weight [0] 1-abs(parent-1) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_pole_follow_right_leg"]')])]
+DRV pose.bones["Thigh.R"].constraints["Copy Transforms IK"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_right_leg"]')])]
+DRV pose.bones["Thigh.R"].constraints["Limit Scale"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_right_leg"]')])]
+DRV pose.bones["Knee.R"].constraints["Copy Transforms IK"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_right_leg"]')])]
+DRV pose.bones["Knee.R"].constraints["Limit Scale"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_right_leg"]')])]
+DRV pose.bones["Foot.R"].constraints["Copy Transforms IK"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_right_leg"]')])]
+DRV pose.bones["Foot.R"].constraints["Limit Scale"].influence [0] 1.0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_right_leg"]')])]
+DRV pose.bones["STR-Thigh_1.R"].constraints["Transformation (Counter-Rotate)"].to_min_y_rot [0] -var vars=[('var', [('CLOUD RIG BIPED Light', '')])]
+DRV pose.bones["FK-Toes.R"].constraints["Armature (Toe FK/IK)"].targets[0].weight [0] 1-abs(parent-0) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_right_leg"]')])]
+DRV pose.bones["FK-Toes.R"].constraints["Armature (Toe FK/IK)"].targets[1].weight [0] 1-abs(parent-1) vars=[('parent', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_right_leg"]')])]
+DRV pose.bones["LINE-POLE-Leg.R"].hide [0] False vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["POLE-Leg.R"].hide')])]
+DRV pose.bones["IK-M-Thigh.R"].ik_stretch [0] var*0.001 if var > 0 else 0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_stretch_right_leg"]')])]
+DRV pose.bones["IK-M-Knee.R"].ik_stretch [0] var*0.001 if var > 0 else 0 vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_stretch_right_leg"]')])]
+DRV pose.bones["IK-M-Foot.R"].constraints["Limit Distance"].influence [0] 1-var vars=[('var', [('CLOUD RIG BIPED Light', 'pose.bones["Properties"]["ik_stretch_right_leg"]')])]
+DRV pose.bones["IK-M-Foot.R"].constraints["Limit Distance"].distance [0] 0.841 vars=[('SCALE_Thigh_R', [('CLOUD RIG BIPED Light', 'pose.bones["SCALE-Thigh.R"].length')]), ('SCALE_Knee_R', [('CLOUD RIG BIPED Light', 'pose.bones["SCALE-Knee.R"].length')])]
+RIG PROPS [] (1 names of unrelated add-ons stored in the shared test file left out)
+MESH CLD BIPED Light verts=666 vgroups=29 first=['DEF-Hips', 'DEF-Spine', 'DEF-Chest', 'DEF-Neck', 'DEF-Head', 'DEF-Shoulder.L', 'DEF-UpperArm_1.L', 'DEF-UpperArm_2.L', 'DEF-Forearm_1.L', 'DEF-Forearm_2.L', 'DEF-Hand.L', 'DEF-Shoulder.R', 'DEF-UpperArm_1.R', 'DEF-UpperArm_2.R', 'DEF-Forearm_1.R', 'DEF-Forearm_2.R', 'DEF-Hand.R', 'DEF-Thigh_1.L', 'DEF-Thigh_2.L', 'DEF-Knee_1.L', 'DEF-Knee_2.L', 'DEF-Foot.L', 'DEF-Toes.L', 'DEF-Thigh_1.R', 'DEF-Thigh_2.R', 'DEF-Knee_1.R', 'DEF-Knee_2.R', 'DEF-Foot.R', 'DEF-Toes.R']
+   mods [('ARMATURE', 'CLOUD RIG BIPED Light', True), ('SUBSURF', None, False)] parent=CLOUD RIG BIPED Light ptype=OBJECT

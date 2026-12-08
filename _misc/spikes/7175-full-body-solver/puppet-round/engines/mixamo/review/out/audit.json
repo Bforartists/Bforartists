@@ -1,0 +1,4442 @@
+{
+ "collections": {
+  "DEF": {
+   "visible": false,
+   "n": 25
+  },
+  "CTRL": {
+   "visible": true,
+   "n": 38
+  },
+  "MCH": {
+   "visible": false,
+   "n": 35
+  }
+ },
+ "ik": [
+  {
+   "owner": "Leg_IK_Left",
+   "target": "Foot_IK_target_Left",
+   "pole": "Ctrl_LegPole_IK_Left",
+   "pole_angle_deg": 90.0,
+   "chain": 2,
+   "stretch": false,
+   "iterations": 500
+  },
+  {
+   "owner": "Leg_IK_Right",
+   "target": "Foot_IK_target_Right",
+   "pole": "Ctrl_LegPole_IK_Right",
+   "pole_angle_deg": 90.0,
+   "chain": 2,
+   "stretch": false,
+   "iterations": 500
+  },
+  {
+   "owner": "ForeArm_IK_Left",
+   "target": "Ctrl_Hand_IK_Left",
+   "pole": "Ctrl_ArmPole_IK_Left",
+   "pole_angle_deg": 0.0,
+   "chain": 2,
+   "stretch": false,
+   "iterations": 500
+  },
+  {
+   "owner": "ForeArm_IK_Right",
+   "target": "Ctrl_Hand_IK_Right",
+   "pole": "Ctrl_ArmPole_IK_Right",
+   "pole_angle_deg": 180.0,
+   "chain": 2,
+   "stretch": false,
+   "iterations": 500
+  }
+ ],
+ "limits": [
+  [
+   "FootHeelOut_Left",
+   "LIMIT_ROTATION",
+   "LOCAL"
+  ],
+  [
+   "FootHeelIn_Left",
+   "LIMIT_ROTATION",
+   "LOCAL"
+  ],
+  [
+   "FootHeelMid_Left",
+   "LIMIT_ROTATION",
+   "LOCAL"
+  ],
+  [
+   "ToeEnd_Left",
+   "LIMIT_ROTATION",
+   "LOCAL"
+  ],
+  [
+   "FootHeelOut_Right",
+   "LIMIT_ROTATION",
+   "LOCAL"
+  ],
+  [
+   "FootHeelIn_Right",
+   "LIMIT_ROTATION",
+   "LOCAL"
+  ],
+  [
+   "FootHeelMid_Right",
+   "LIMIT_ROTATION",
+   "LOCAL"
+  ],
+  [
+   "ToeEnd_Right",
+   "LIMIT_ROTATION",
+   "LOCAL"
+  ]
+ ],
+ "bones": [
+  {
+   "bone": "mixamorig:Hips",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": null,
+   "cons": [
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:Spine",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:Hips",
+   "cons": [
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:Spine1",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:Spine",
+   "cons": [
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:Spine2",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:Spine1",
+   "cons": [
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:Neck",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:Spine2",
+   "cons": [
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:Head",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:Neck",
+   "cons": [
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:HeadTop_End",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:Head",
+   "cons": [],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:LeftShoulder",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:Spine2",
+   "cons": [
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:LeftArm",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:LeftShoulder",
+   "cons": [
+    "COPY_TRANSFORMS",
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:LeftForeArm",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:LeftArm",
+   "cons": [
+    "COPY_TRANSFORMS",
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:LeftHand",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:LeftForeArm",
+   "cons": [
+    "COPY_ROTATION",
+    "COPY_ROTATION"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:RightShoulder",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:Spine2",
+   "cons": [
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:RightArm",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:RightShoulder",
+   "cons": [
+    "COPY_TRANSFORMS",
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:RightForeArm",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:RightArm",
+   "cons": [
+    "COPY_TRANSFORMS",
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:RightHand",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:RightForeArm",
+   "cons": [
+    "COPY_ROTATION",
+    "COPY_ROTATION"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:LeftUpLeg",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:Hips",
+   "cons": [
+    "COPY_TRANSFORMS",
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:LeftLeg",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:LeftUpLeg",
+   "cons": [
+    "COPY_TRANSFORMS",
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:LeftFoot",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:LeftLeg",
+   "cons": [
+    "COPY_TRANSFORMS",
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:LeftToeBase",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:LeftFoot",
+   "cons": [
+    "COPY_ROTATION",
+    "COPY_SCALE",
+    "COPY_ROTATION",
+    "COPY_SCALE"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:LeftToe_End",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:LeftToeBase",
+   "cons": [],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:RightUpLeg",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:Hips",
+   "cons": [
+    "COPY_TRANSFORMS",
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:RightLeg",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:RightUpLeg",
+   "cons": [
+    "COPY_TRANSFORMS",
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:RightFoot",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:RightLeg",
+   "cons": [
+    "COPY_TRANSFORMS",
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:RightToeBase",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:RightFoot",
+   "cons": [
+    "COPY_ROTATION",
+    "COPY_SCALE",
+    "COPY_ROTATION",
+    "COPY_SCALE"
+   ],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "mixamorig:RightToe_End",
+   "deform": true,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "DEF"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "mixamorig:RightToeBase",
+   "cons": [],
+   "custom_shape": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Ctrl_Master",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": null,
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 50.01,
+    "turn_X_20": 651.54,
+    "turn_Y_20": 272.63,
+    "turn_Z_20": 651.53
+   },
+   "effect_ik": {
+    "move_up_5cm": 50.01,
+    "turn_X_20": 651.54,
+    "turn_Y_20": 272.63,
+    "turn_Z_20": 651.53
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Hips",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": null,
+   "parent": "Ctrl_Master",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 50.01,
+    "turn_X_20": 340.22,
+    "turn_Y_20": 272.63,
+    "turn_Z_20": 325.03
+   },
+   "effect_ik": {
+    "move_up_5cm": 53.25,
+    "turn_X_20": 318.27,
+    "turn_Y_20": 67.73,
+    "turn_Z_20": 318.26
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Hips_Free",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "hips",
+   "parent": "Ctrl_Hips",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 50.0,
+    "turn_X_20": 383.23,
+    "turn_Y_20": 115.08,
+    "turn_Z_20": 370.02
+   },
+   "effect_ik": {
+    "move_up_5cm": 53.25,
+    "turn_X_20": 57.54,
+    "turn_Y_20": 35.34,
+    "turn_Z_20": 76.67
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Hips_Free_Helper",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Ctrl_Hips_Free",
+   "cons": [],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 50.0,
+    "turn_X_20": 45.18,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 45.18
+   },
+   "effect_ik": {
+    "move_up_5cm": 50.0,
+    "turn_X_20": 45.18,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 45.18
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "UpLeg_IK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Ctrl_Hips_Free",
+   "cons": [],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 53.25,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Leg_IK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "UpLeg_IK_Left",
+   "cons": [
+    "IK"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 40.37,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Ctrl_UpLeg_FK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "thigh_L",
+   "parent": "Ctrl_Hips_Free",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "turn_X_20": 326.59,
+    "turn_Y_20": 82.21,
+    "turn_Z_20": 316.08
+   },
+   "effect_ik": {
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": false,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Leg_FK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "shin_L",
+   "parent": "Ctrl_UpLeg_FK_Left",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "turn_X_20": 187.41,
+    "turn_Y_20": 97.98,
+    "turn_Z_20": 162.74
+   },
+   "effect_ik": {
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": false,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Foot_FK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "foot_L",
+   "parent": "Ctrl_Leg_FK_Left",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "turn_X_20": 99.17,
+    "turn_Y_20": 21.88,
+    "turn_Z_20": 96.72
+   },
+   "effect_ik": {
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": false,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Foot_FK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Ctrl_Foot_FK_Left",
+   "cons": [],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 50.0,
+    "turn_X_20": 99.16,
+    "turn_Y_20": 17.05,
+    "turn_Z_20": 97.69
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Ctrl_Toe_FK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "toe_L",
+   "parent": "Foot_FK_Left",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 44.28,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 44.28
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": false,
+   "animator_selectable": true
+  },
+  {
+   "bone": "UpLeg_IK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Ctrl_Hips_Free",
+   "cons": [],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 53.25,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Leg_IK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "UpLeg_IK_Right",
+   "cons": [
+    "IK"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 40.37,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Ctrl_UpLeg_FK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "thigh_R",
+   "parent": "Ctrl_Hips_Free",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "turn_X_20": 326.59,
+    "turn_Y_20": 82.21,
+    "turn_Z_20": 316.08
+   },
+   "effect_ik": {
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": false,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Leg_FK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "shin_R",
+   "parent": "Ctrl_UpLeg_FK_Right",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "turn_X_20": 187.41,
+    "turn_Y_20": 97.98,
+    "turn_Z_20": 162.74
+   },
+   "effect_ik": {
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": false,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Foot_FK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "foot_R",
+   "parent": "Ctrl_Leg_FK_Right",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "turn_X_20": 99.17,
+    "turn_Y_20": 21.88,
+    "turn_Z_20": 96.72
+   },
+   "effect_ik": {
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": false,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Foot_FK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Ctrl_Foot_FK_Right",
+   "cons": [],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 50.0,
+    "turn_X_20": 99.16,
+    "turn_Y_20": 17.05,
+    "turn_Z_20": 97.69
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Ctrl_Toe_FK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "toe_R",
+   "parent": "Foot_FK_Right",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 44.28,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 44.28
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": false,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Spine",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "spine1",
+   "parent": "Ctrl_Hips",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 50.01,
+    "turn_X_20": 273.09,
+    "turn_Y_20": 272.65,
+    "turn_Z_20": 294.46
+   },
+   "effect_ik": {
+    "move_up_5cm": 50.0,
+    "turn_X_20": 273.09,
+    "turn_Y_20": 67.77,
+    "turn_Z_20": 273.09
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Spine1",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "spine2",
+   "parent": "Ctrl_Spine",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 50.01,
+    "turn_X_20": 231.4,
+    "turn_Y_20": 272.64,
+    "turn_Z_20": 281.37
+   },
+   "effect_ik": {
+    "move_up_5cm": 50.0,
+    "turn_X_20": 231.4,
+    "turn_Y_20": 67.75,
+    "turn_Z_20": 231.4
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Spine2",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "spine3",
+   "parent": "Ctrl_Spine1",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 50.01,
+    "turn_X_20": 186.23,
+    "turn_Y_20": 272.64,
+    "turn_Z_20": 273.72
+   },
+   "effect_ik": {
+    "move_up_5cm": 50.0,
+    "turn_X_20": 186.23,
+    "turn_Y_20": 67.74,
+    "turn_Z_20": 186.2
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Neck",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "neck",
+   "parent": "Ctrl_Spine2",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 50.0,
+    "turn_X_20": 130.61,
+    "turn_Y_20": 8.79,
+    "turn_Z_20": 130.32
+   },
+   "effect_ik": {
+    "move_up_5cm": 50.0,
+    "turn_X_20": 130.61,
+    "turn_Y_20": 8.79,
+    "turn_Z_20": 130.32
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Head",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "head",
+   "parent": "Ctrl_Neck",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 50.0,
+    "turn_X_20": 99.33,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 99.33
+   },
+   "effect_ik": {
+    "move_up_5cm": 50.0,
+    "turn_X_20": 99.33,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 99.33
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Shoulder_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "clav_L",
+   "parent": "Ctrl_Spine2",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 50.01,
+    "turn_X_20": 62.08,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 62.08
+   },
+   "effect_ik": {
+    "move_up_5cm": 50.0,
+    "turn_X_20": 62.08,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 62.08
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Arm_IK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Ctrl_Shoulder_Left",
+   "cons": [],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 50.0,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "ForeArm_IK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Arm_IK_Left",
+   "cons": [
+    "IK"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 68.26,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Ctrl_Arm_FK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "uarm_L",
+   "parent": "Ctrl_Spine2",
+   "cons": [
+    "COPY_LOCATION"
+   ],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 204.67,
+    "turn_Y_20": 10.12,
+    "turn_Z_20": 204.92
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": false,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_ForeArm_FK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "farm_L",
+   "parent": "Ctrl_Arm_FK_Left",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "turn_X_20": 109.5,
+    "turn_Y_20": 1.97,
+    "turn_Z_20": 109.52
+   },
+   "effect_ik": {
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": false,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Hand_FK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "hand_L",
+   "parent": "Ctrl_ForeArm_FK_Left",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "turn_X_20": 29.52,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 29.52
+   },
+   "effect_ik": {
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": false,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Shoulder_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "clav_R",
+   "parent": "Ctrl_Spine2",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 50.0,
+    "turn_X_20": 62.08,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 62.08
+   },
+   "effect_ik": {
+    "move_up_5cm": 50.0,
+    "turn_X_20": 62.08,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 62.08
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Arm_IK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Ctrl_Shoulder_Right",
+   "cons": [],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 50.0,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "ForeArm_IK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Arm_IK_Right",
+   "cons": [
+    "IK"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 72.21,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 27.65
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Ctrl_Arm_FK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "uarm_R",
+   "parent": "Ctrl_Spine2",
+   "cons": [
+    "COPY_LOCATION"
+   ],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 204.67,
+    "turn_Y_20": 10.12,
+    "turn_Z_20": 204.92
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": false,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_ForeArm_FK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "farm_R",
+   "parent": "Ctrl_Arm_FK_Right",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "turn_X_20": 109.5,
+    "turn_Y_20": 1.97,
+    "turn_Z_20": 109.52
+   },
+   "effect_ik": {
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": false,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Hand_FK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": "hand_R",
+   "parent": "Ctrl_ForeArm_FK_Right",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "turn_X_20": 29.52,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 29.52
+   },
+   "effect_ik": {
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": true,
+   "moves_deform_ik": false,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Foot_IK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {
+    "ik_fk_switch": 0.0
+   },
+   "written": true,
+   "fk_joint": null,
+   "parent": null,
+   "cons": [
+    "CHILD_OF"
+   ],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 125.88,
+    "turn_X_20": 99.17,
+    "turn_Y_20": 21.88,
+    "turn_Z_20": 96.72
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Foot_IK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Ctrl_Foot_IK_Left",
+   "cons": [
+    "COPY_LOCATION",
+    "TRACK_TO",
+    "LOCKED_TRACK",
+    "COPY_SCALE"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Foot_Snap_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Foot_IK_Left",
+   "cons": [],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "ToeTrack_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Foot_IK_Left",
+   "cons": [
+    "TRACK_TO"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Toe01_IK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "ToeTrack_Left",
+   "cons": [
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Toe02_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Toe01_IK_Left",
+   "cons": [
+    "COPY_ROTATION"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "FootHeelOut_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Ctrl_Foot_IK_Left",
+   "cons": [
+    "TRANSFORM",
+    "LIMIT_ROTATION"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 125.88,
+    "turn_X_20": 95.72,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 98.21
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "FootHeelIn_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "FootHeelOut_Left",
+   "cons": [
+    "TRANSFORM",
+    "LIMIT_ROTATION"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 125.88,
+    "turn_X_20": 95.72,
+    "turn_Y_20": 21.02,
+    "turn_Z_20": 98.21
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "FootHeelMid_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "FootHeelIn_Left",
+   "cons": [
+    "TRANSFORM",
+    "LIMIT_ROTATION"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 125.88,
+    "turn_X_20": 95.72,
+    "turn_Y_20": 21.95,
+    "turn_Z_20": 96.72
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "ToeEnd_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "FootHeelMid_Left",
+   "cons": [
+    "TRANSFORM",
+    "LIMIT_ROTATION"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 125.88,
+    "turn_X_20": 33.09,
+    "turn_Y_20": 21.95,
+    "turn_Z_20": 81.75
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "ToeEnd_01_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "ToeEnd_Left",
+   "cons": [],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Ctrl_Foot_01_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "lock_rot": [
+    false,
+    true,
+    true
+   ],
+   "lock_scale": [
+    true,
+    true,
+    true
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "ToeEnd_Left",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "turn_X_20": 0.01
+   },
+   "effect_ik": {
+    "turn_X_20": 139.03
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Foot_IK_target_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Ctrl_Foot_01_Left",
+   "cons": [],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 125.88,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Foot_01_Pole_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Ctrl_Foot_01_Left",
+   "cons": [],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Ctrl_Toe_IK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": null,
+   "parent": "ToeEnd_Left",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 44.28,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 44.28
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_FootRoll_Cursor_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    true,
+    false
+   ],
+   "lock_rot": [
+    true,
+    true,
+    true
+   ],
+   "lock_scale": [
+    true,
+    true,
+    true
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Ctrl_Foot_IK_Left",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 142.59
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_LegPole_IK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    true,
+    true,
+    true
+   ],
+   "lock_scale": [
+    true,
+    true,
+    true
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": null,
+   "parent": null,
+   "cons": [
+    "CHILD_OF"
+   ],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": false,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Foot_IK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {
+    "ik_fk_switch": 0.0
+   },
+   "written": true,
+   "fk_joint": null,
+   "parent": null,
+   "cons": [
+    "CHILD_OF"
+   ],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 125.88,
+    "turn_X_20": 99.17,
+    "turn_Y_20": 21.88,
+    "turn_Z_20": 96.72
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Foot_IK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Ctrl_Foot_IK_Right",
+   "cons": [
+    "COPY_LOCATION",
+    "TRACK_TO",
+    "LOCKED_TRACK",
+    "COPY_SCALE"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Foot_Snap_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Foot_IK_Right",
+   "cons": [],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "ToeTrack_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Foot_IK_Right",
+   "cons": [
+    "TRACK_TO"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Toe01_IK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "ToeTrack_Right",
+   "cons": [
+    "COPY_TRANSFORMS"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Toe02_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Toe01_IK_Right",
+   "cons": [
+    "COPY_ROTATION"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "FootHeelOut_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Ctrl_Foot_IK_Right",
+   "cons": [
+    "TRANSFORM",
+    "LIMIT_ROTATION"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 125.88,
+    "turn_X_20": 95.72,
+    "turn_Y_20": 21.02,
+    "turn_Z_20": 98.21
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "FootHeelIn_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "FootHeelOut_Right",
+   "cons": [
+    "TRANSFORM",
+    "LIMIT_ROTATION"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 125.88,
+    "turn_X_20": 95.72,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 98.21
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "FootHeelMid_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "FootHeelIn_Right",
+   "cons": [
+    "TRANSFORM",
+    "LIMIT_ROTATION"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 125.88,
+    "turn_X_20": 95.72,
+    "turn_Y_20": 21.95,
+    "turn_Z_20": 96.72
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "ToeEnd_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "FootHeelMid_Right",
+   "cons": [
+    "TRANSFORM",
+    "LIMIT_ROTATION"
+   ],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 125.88,
+    "turn_X_20": 33.09,
+    "turn_Y_20": 21.95,
+    "turn_Z_20": 81.75
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "ToeEnd_01_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "ToeEnd_Right",
+   "cons": [],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Ctrl_Foot_01_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "lock_rot": [
+    false,
+    true,
+    true
+   ],
+   "lock_scale": [
+    true,
+    true,
+    true
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "ToeEnd_Right",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "turn_X_20": 0.01
+   },
+   "effect_ik": {
+    "turn_X_20": 139.03
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Foot_IK_target_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Ctrl_Foot_01_Right",
+   "cons": [],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 125.88,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Foot_01_Pole_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "MCH"
+   ],
+   "coll_visible": false,
+   "rotmode": "QUATERNION",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Ctrl_Foot_01_Right",
+   "cons": [],
+   "custom_shape": false,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": false,
+   "animator_selectable": false
+  },
+  {
+   "bone": "Ctrl_Toe_IK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": null,
+   "parent": "ToeEnd_Right",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 44.28,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 44.28
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_FootRoll_Cursor_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    true,
+    false
+   ],
+   "lock_rot": [
+    true,
+    true,
+    true
+   ],
+   "lock_scale": [
+    true,
+    true,
+    true
+   ],
+   "props": {},
+   "written": false,
+   "fk_joint": null,
+   "parent": "Ctrl_Foot_IK_Right",
+   "cons": [],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 142.59
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_LegPole_IK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    true,
+    true,
+    true
+   ],
+   "lock_scale": [
+    true,
+    true,
+    true
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": null,
+   "parent": null,
+   "cons": [
+    "CHILD_OF"
+   ],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": false,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_ArmPole_IK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": null,
+   "parent": null,
+   "cons": [
+    "CHILD_OF"
+   ],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 2.36,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Hand_IK_Left",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {
+    "ik_fk_switch": 0.0
+   },
+   "written": true,
+   "fk_joint": null,
+   "parent": null,
+   "cons": [
+    "CHILD_OF"
+   ],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 49.91,
+    "turn_X_20": 29.52,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 29.52
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_ArmPole_IK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {},
+   "written": true,
+   "fk_joint": null,
+   "parent": null,
+   "cons": [
+    "CHILD_OF"
+   ],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 2.37,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  },
+  {
+   "bone": "Ctrl_Hand_IK_Right",
+   "deform": false,
+   "hide": false,
+   "hide_select": false,
+   "collections": [
+    "CTRL"
+   ],
+   "coll_visible": true,
+   "rotmode": "XYZ",
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_scale": [
+    false,
+    false,
+    false
+   ],
+   "props": {
+    "ik_fk_switch": 0.0
+   },
+   "written": true,
+   "fk_joint": null,
+   "parent": null,
+   "cons": [
+    "CHILD_OF"
+   ],
+   "custom_shape": true,
+   "effect_fk": {
+    "move_up_5cm": 0.01,
+    "turn_X_20": 0.01,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 0.01
+   },
+   "effect_ik": {
+    "move_up_5cm": 49.91,
+    "turn_X_20": 29.52,
+    "turn_Y_20": 0.01,
+    "turn_Z_20": 29.52
+   },
+   "moves_deform_fk": false,
+   "moves_deform_ik": true,
+   "animator_selectable": true
+  }
+ ]
+}

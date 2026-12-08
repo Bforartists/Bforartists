@@ -1,0 +1,483 @@
+{
+ "knee": [
+  {
+   "size": 0.25,
+   "target_from_hip_mm": 350.7426848279306,
+   "thigh_mm": 425.17409389766834,
+   "miss_if_hip_fixed_mm": 74.43140906973778,
+   "default (pelvis held, root_w 3)": {
+    "miss_mm": 34.5767428600157,
+    "pelvis_moved_mm": 129.86290199515568,
+    "hip_moved_mm": 129.91050233150992,
+    "pins_mm": 0.1561579282284287
+   },
+   "pelvis free (root_w 0)": {
+    "miss_mm": 0.4710811531212098,
+    "pelvis_moved_mm": 211.98798416743594,
+    "hip_moved_mm": 211.98660183537788,
+    "pins_mm": 0.0023564753921189088
+   },
+   "pelvis free, no hold of hips orientation": {
+    "miss_mm": 0.15140493896940488,
+    "pelvis_moved_mm": 198.4556309170714,
+    "hip_moved_mm": 159.45907855845462,
+    "pins_mm": 0.0007658550402095618
+   }
+  },
+  {
+   "size": 0.5,
+   "target_from_hip_mm": 289.77572880479,
+   "thigh_mm": 425.17409389766834,
+   "miss_if_hip_fixed_mm": 135.39836509287838,
+   "default (pelvis held, root_w 3)": {
+    "miss_mm": 30.006369779668415,
+    "pelvis_moved_mm": 189.47612393937317,
+    "hip_moved_mm": 189.54576064536673,
+    "pins_mm": 0.10636253972893155
+   },
+   "pelvis free (root_w 0)": {
+    "miss_mm": 0.4221039596251022,
+    "pelvis_moved_mm": 235.56922408042368,
+    "hip_moved_mm": 235.56737354319077,
+    "pins_mm": 0.0021144523836489244
+   },
+   "pelvis free, no hold of hips orientation": {
+    "miss_mm": 0.17077737929852524,
+    "pelvis_moved_mm": 281.80249701372634,
+    "hip_moved_mm": 224.52472054669462,
+    "pins_mm": 0.0008614821843226063
+   }
+  },
+  {
+   "size": 1.0,
+   "target_from_hip_mm": 248.94863066253615,
+   "thigh_mm": 425.17409389766834,
+   "miss_if_hip_fixed_mm": 176.22546323513222,
+   "default (pelvis held, root_w 3)": {
+    "miss_mm": 18.637293428754298,
+    "pelvis_moved_mm": 170.29246737030869,
+    "hip_moved_mm": 170.35214273561385,
+    "pins_mm": 0.029553306900097137
+   },
+   "pelvis free (root_w 0)": {
+    "miss_mm": 0.3711804695566106,
+    "pelvis_moved_mm": 190.49684296065632,
+    "hip_moved_mm": 190.49440018837134,
+    "pins_mm": 0.0018574171929939998
+   },
+   "pelvis free, no hold of hips orientation": {
+    "miss_mm": 0.17739552614909807,
+    "pelvis_moved_mm": 306.039949413384,
+    "hip_moved_mm": 233.61122170524598,
+    "pins_mm": 0.0008928678726153562
+   }
+  }
+ ],
+ "euler": [
+  {
+   "case": "body control c_root_master.x Z 150 -> 230 deg (turning around), FK",
+   "kind": "keys only, key inserted at frame 11",
+   "euler_at_11_before": {
+    "c_root_master.x": [
+     0.0,
+     0.0,
+     190.0
+    ]
+   },
+   "euler_at_11_after_key": {
+    "c_root_master.x": [
+     0.0,
+     0.0,
+     190.0
+    ]
+   },
+   "baseline_max_step_deg": 5.980124379653753,
+   "baseline_max_step_mesh_mm": 104.76522750058464,
+   "max_step_deg": 5.980124379653753,
+   "max_step_mesh_mm": 104.76522750058464,
+   "at_frame": 12
+  },
+  {
+   "case": "body control c_root_master.x Z 150 -> 230 deg (turning around), FK",
+   "kind": "zero-length drag at 11, keyed",
+   "euler_at_11_before": {
+    "c_root_master.x": [
+     0.0,
+     0.0,
+     190.0
+    ]
+   },
+   "euler_at_11_after_key": {
+    "c_root_master.x": [
+     2.849776838120821e-12,
+     -5.823769238582654e-19,
+     7.765025651443539e-19
+    ]
+   },
+   "baseline_max_step_deg": 5.980124379653753,
+   "baseline_max_step_mesh_mm": 104.76522750058464,
+   "max_step_deg": 59.20034886097551,
+   "max_step_mesh_mm": 1095.869114797401,
+   "at_frame": 16
+  },
+  {
+   "case": "body control c_root_master.x Z 150 -> 230 deg (turning around), FK",
+   "kind": "hand drag 0.06 H at 11, keyed",
+   "euler_at_11_before": {
+    "c_root_master.x": [
+     0.0,
+     0.0,
+     190.0
+    ]
+   },
+   "euler_at_11_after_key": {
+    "c_root_master.x": [
+     2.849776838120821e-12,
+     -5.823769238582654e-19,
+     7.765025651443539e-19
+    ]
+   },
+   "baseline_max_step_deg": 5.980124379653753,
+   "baseline_max_step_mesh_mm": 104.76522750058464,
+   "max_step_deg": 59.289946296290495,
+   "max_step_mesh_mm": 1095.8346742668973,
+   "at_frame": 17
+  },
+  {
+   "case": "body + both IK feet Z 150 -> 230 deg (turning around), IK",
+   "kind": "keys only, key inserted at frame 11",
+   "euler_at_11_before": {
+    "c_root_master.x": [
+     0.0,
+     0.0,
+     190.0
+    ],
+    "c_foot_ik.l": [
+     0.0,
+     0.0,
+     190.0
+    ],
+    "c_foot_ik.r": [
+     0.0,
+     0.0,
+     190.0
+    ]
+   },
+   "euler_at_11_after_key": {
+    "c_root_master.x": [
+     0.0,
+     0.0,
+     190.0
+    ],
+    "c_foot_ik.l": [
+     0.0,
+     0.0,
+     190.0
+    ],
+    "c_foot_ik.r": [
+     0.0,
+     0.0,
+     190.0
+    ]
+   },
+   "baseline_max_step_deg": 121.24342097172187,
+   "baseline_max_step_mesh_mm": 162.0130039905533,
+   "max_step_deg": 121.24269399442416,
+   "max_step_mesh_mm": 162.01374522680052,
+   "at_frame": 12
+  },
+  {
+   "case": "body + both IK feet Z 150 -> 230 deg (turning around), IK",
+   "kind": "zero-length drag at 11, keyed",
+   "euler_at_11_before": {
+    "c_root_master.x": [
+     0.0,
+     0.0,
+     190.0
+    ],
+    "c_foot_ik.l": [
+     0.0,
+     0.0,
+     190.0
+    ],
+    "c_foot_ik.r": [
+     0.0,
+     0.0,
+     190.0
+    ]
+   },
+   "euler_at_11_after_key": {
+    "c_root_master.x": [
+     2.849776838120821e-12,
+     -5.823769238582654e-19,
+     7.765025651443539e-19
+    ],
+    "c_foot_ik.l": [
+     3.880367435791371e-13,
+     3.3582208194826713e-13,
+     -169.99998474121094
+    ],
+    "c_foot_ik.r": [
+     -4.112391416982719e-12,
+     -1.805867955173568e-12,
+     -169.99998474121094
+    ]
+   },
+   "baseline_max_step_deg": 121.24342097172187,
+   "baseline_max_step_mesh_mm": 162.0130039905533,
+   "max_step_deg": 179.4300739356943,
+   "max_step_mesh_mm": 705.0130802214446,
+   "at_frame": 20
+  },
+  {
+   "case": "body + both IK feet Z 150 -> 230 deg (turning around), IK",
+   "kind": "hand drag 0.06 H at 11, keyed",
+   "euler_at_11_before": {
+    "c_root_master.x": [
+     0.0,
+     0.0,
+     190.0
+    ],
+    "c_foot_ik.l": [
+     0.0,
+     0.0,
+     190.0
+    ],
+    "c_foot_ik.r": [
+     0.0,
+     0.0,
+     190.0
+    ]
+   },
+   "euler_at_11_after_key": {
+    "c_root_master.x": [
+     2.849776838120821e-12,
+     -5.823769238582654e-19,
+     7.765025651443539e-19
+    ],
+    "c_foot_ik.l": [
+     5.144374426890863e-06,
+     3.866302904498298e-06,
+     -169.99998474121094
+    ],
+    "c_foot_ik.r": [
+     9.960210718418239e-07,
+     -1.0240069059364032e-06,
+     -169.99998474121094
+    ]
+   },
+   "baseline_max_step_deg": 121.24342097172187,
+   "baseline_max_step_mesh_mm": 162.0130039905533,
+   "max_step_deg": 179.4314489214046,
+   "max_step_mesh_mm": 700.8550142608507,
+   "at_frame": 20
+  },
+  {
+   "case": "FK hand c_hand_fk.r X 160 -> 200 deg",
+   "kind": "keys only, key inserted at frame 11",
+   "euler_at_11_before": {
+    "c_hand_fk.r": [
+     179.99998474121094,
+     0.0,
+     0.0
+    ]
+   },
+   "euler_at_11_after_key": {
+    "c_hand_fk.r": [
+     179.99998474121094,
+     0.0,
+     0.0
+    ]
+   },
+   "baseline_max_step_deg": 2.9900263387760733,
+   "baseline_max_step_mesh_mm": 10.485303568611105,
+   "max_step_deg": 2.9900263387760733,
+   "max_step_mesh_mm": 10.485303568611105,
+   "at_frame": 11
+  },
+  {
+   "case": "FK hand c_hand_fk.r X 160 -> 200 deg",
+   "kind": "zero-length drag at 11, keyed",
+   "euler_at_11_before": {
+    "c_hand_fk.r": [
+     179.99998474121094,
+     0.0,
+     0.0
+    ]
+   },
+   "euler_at_11_after_key": {
+    "c_hand_fk.r": [
+     179.99998474121094,
+     -2.849776838120821e-12,
+     -8.142217369083715e-13
+    ]
+   },
+   "baseline_max_step_deg": 2.9900263387760733,
+   "baseline_max_step_mesh_mm": 10.485303568611105,
+   "max_step_deg": 2.9900263387760733,
+   "max_step_mesh_mm": 10.485303568611105,
+   "at_frame": 11
+  },
+  {
+   "case": "FK hand c_hand_fk.r X 160 -> 200 deg",
+   "kind": "hand drag 0.06 H at 11, keyed",
+   "euler_at_11_before": {
+    "c_hand_fk.r": [
+     179.99998474121094,
+     0.0,
+     0.0
+    ]
+   },
+   "euler_at_11_after_key": {
+    "c_hand_fk.r": [
+     -179.64532470703125,
+     1.0877656936645508,
+     -6.240602493286133
+    ]
+   },
+   "baseline_max_step_deg": 2.9900263387760733,
+   "baseline_max_step_mesh_mm": 10.485303568611105,
+   "max_step_deg": 56.242909697168336,
+   "max_step_mesh_mm": 190.30980610747469,
+   "at_frame": 16
+  },
+  {
+   "case": "FK head c_head.x Z -170 -> -200 deg",
+   "kind": "keys only, key inserted at frame 11",
+   "euler_at_11_before": {
+    "c_head.x": [
+     0.0,
+     0.0,
+     -185.0
+    ]
+   },
+   "euler_at_11_after_key": {
+    "c_head.x": [
+     0.0,
+     0.0,
+     -185.0
+    ]
+   },
+   "baseline_max_step_deg": 2.2424520500585787,
+   "baseline_max_step_mesh_mm": 88.69909407157483,
+   "max_step_deg": 2.2424520500585787,
+   "max_step_mesh_mm": 88.69909407157483,
+   "at_frame": 11
+  },
+  {
+   "case": "FK head c_head.x Z -170 -> -200 deg",
+   "kind": "zero-length drag at 11, keyed",
+   "euler_at_11_before": {
+    "c_head.x": [
+     0.0,
+     0.0,
+     -185.0
+    ]
+   },
+   "euler_at_11_after_key": {
+    "c_head.x": [
+     7.017703085310245e-10,
+     1.8789368283478325e-08,
+     174.99998474121094
+    ]
+   },
+   "baseline_max_step_deg": 2.2424520500585787,
+   "baseline_max_step_mesh_mm": 88.69909407157483,
+   "max_step_deg": 55.499999090974285,
+   "max_step_mesh_mm": 204.30826453179773,
+   "at_frame": 16
+  },
+  {
+   "case": "FK head c_head.x Z -170 -> -200 deg",
+   "kind": "hand drag 0.06 H at 11, keyed",
+   "euler_at_11_before": {
+    "c_head.x": [
+     0.0,
+     0.0,
+     -185.0
+    ]
+   },
+   "euler_at_11_after_key": {
+    "c_head.x": [
+     1.109671927679301e-07,
+     2.784894093110779e-07,
+     174.99998474121094
+    ]
+   },
+   "baseline_max_step_deg": 2.2424520500585787,
+   "baseline_max_step_mesh_mm": 88.69909407157483,
+   "max_step_deg": 55.729396912767335,
+   "max_step_mesh_mm": 206.45851505281294,
+   "at_frame": 17
+  },
+  {
+   "case": "control far from 180: c_root_master.x Z 10 -> 60",
+   "kind": "keys only, key inserted at frame 11",
+   "euler_at_11_before": {
+    "c_root_master.x": [
+     0.0,
+     0.0,
+     34.999996185302734
+    ]
+   },
+   "euler_at_11_after_key": {
+    "c_root_master.x": [
+     0.0,
+     0.0,
+     34.999996185302734
+    ]
+   },
+   "baseline_max_step_deg": 3.7375882337049213,
+   "baseline_max_step_mesh_mm": 65.49713865605402,
+   "max_step_deg": 3.7375882337049213,
+   "max_step_mesh_mm": 65.49680271878727,
+   "at_frame": 11
+  },
+  {
+   "case": "control far from 180: c_root_master.x Z 10 -> 60",
+   "kind": "zero-length drag at 11, keyed",
+   "euler_at_11_before": {
+    "c_root_master.x": [
+     0.0,
+     0.0,
+     34.999996185302734
+    ]
+   },
+   "euler_at_11_after_key": {
+    "c_root_master.x": [
+     2.849776838120821e-12,
+     -5.823769238582654e-19,
+     7.765025651443539e-19
+    ]
+   },
+   "baseline_max_step_deg": 3.7375882337049213,
+   "baseline_max_step_mesh_mm": 65.49713865605402,
+   "max_step_deg": 3.7000993586424245,
+   "max_step_mesh_mm": 66.28339891323593,
+   "at_frame": 6
+  },
+  {
+   "case": "control far from 180: c_root_master.x Z 10 -> 60",
+   "kind": "hand drag 0.06 H at 11, keyed",
+   "euler_at_11_before": {
+    "c_root_master.x": [
+     0.0,
+     0.0,
+     34.999996185302734
+    ]
+   },
+   "euler_at_11_after_key": {
+    "c_root_master.x": [
+     2.849776838120821e-12,
+     -5.823769238582654e-19,
+     7.765025651443539e-19
+    ]
+   },
+   "baseline_max_step_deg": 3.7375882337049213,
+   "baseline_max_step_mesh_mm": 65.49713865605402,
+   "max_step_deg": 4.074676187856748,
+   "max_step_mesh_mm": 68.78244472336561,
+   "at_frame": 17
+  }
+ ]
+}

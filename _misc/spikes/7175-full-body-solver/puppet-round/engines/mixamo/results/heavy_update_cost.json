@@ -1,0 +1,76 @@
+{
+ "existing_modifiers": [
+  [
+   "Armature",
+   "ARMATURE",
+   true
+  ],
+  [
+   "Subdivision",
+   "SUBSURF",
+   false
+  ]
+ ],
+ "light": {
+  "verts": 666,
+  "update_ms_median": 0.49409999337513,
+  "update_ms_p95": 0.8110999959171749,
+  "write_ms_median": 0.717250004527159,
+  "modifiers": [
+   [
+    "Armature",
+    "ARMATURE"
+   ],
+   [
+    "Subdivision",
+    "SUBSURF"
+   ]
+  ]
+ },
+ "dense_L4": {
+  "verts": 169986,
+  "update_ms_median": 7.889250002335757,
+  "update_ms_p95": 9.07381499346229,
+  "write_ms_median": 0.7770499942125753,
+  "modifiers": [
+   [
+    "Armature",
+    "ARMATURE"
+   ]
+  ],
+  "removed_modifiers": [
+   [
+    "Subdivision",
+    "SUBSURF"
+   ]
+  ]
+ },
+ "dense_L5": {
+  "verts": 679938,
+  "update_ms_median": 29.24044999963371,
+  "update_ms_p95": 30.39104999770643,
+  "write_ms_median": 0.8109999980661087,
+  "modifiers": [
+   [
+    "Armature",
+    "ARMATURE"
+   ]
+  ],
+  "removed_modifiers": []
+ },
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "mixamo__biped_light.blend",
+  "height_m": 1.8539999276399612,
+  "defaults": {
+   "w_pin": 3000.0,
+   "w_drag": 30.0,
+   "orient_w": 3000.0,
+   "mu": 0.003,
+   "max_iter": 15
+  },
+  "default_preset": "press_e",
+  "options": {}
+ }
+}

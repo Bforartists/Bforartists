@@ -1,0 +1,66 @@
+{
+ "fk": {
+  "euler_curves": 66,
+  "max_step_deg": 91.45280113657792,
+  "curves_over_150_deg": [],
+  "top5": [
+   [
+    "pose.bones[\"c_leg_fk.r\"].rotation_euler",
+    2,
+    91.45280113657792
+   ],
+   [
+    "pose.bones[\"c_leg_fk.l\"].rotation_euler",
+    2,
+    88.83184592290146
+   ],
+   [
+    "pose.bones[\"c_spine_01.x\"].rotation_euler",
+    0,
+    69.15562415180067
+   ],
+   [
+    "pose.bones[\"c_root.x\"].rotation_euler",
+    0,
+    68.18280916621734
+   ],
+   [
+    "pose.bones[\"c_foot_fk.r\"].rotation_euler",
+    0,
+    46.44400121330569
+   ]
+  ]
+ },
+ "ik": {
+  "euler_curves": 54,
+  "max_step_deg": 72.2273798548259,
+  "curves_over_150_deg": [],
+  "top5": [
+   [
+    "pose.bones[\"c_hand_ik.l\"].rotation_euler",
+    1,
+    72.2273798548259
+   ],
+   [
+    "pose.bones[\"c_hand_ik.r\"].rotation_euler",
+    1,
+    72.11838156161673
+   ],
+   [
+    "pose.bones[\"c_spine_01.x\"].rotation_euler",
+    0,
+    69.15562415180067
+   ],
+   [
+    "pose.bones[\"c_root.x\"].rotation_euler",
+    0,
+    68.18280916621734
+   ],
+   [
+    "pose.bones[\"c_hand_ik.r\"].rotation_euler",
+    2,
+    42.48390716242457
+   ]
+  ]
+ }
+}

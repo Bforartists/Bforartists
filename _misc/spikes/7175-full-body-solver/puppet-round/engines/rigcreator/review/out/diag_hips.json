@@ -1,0 +1,294 @@
+{
+ "keyed_fk": {
+  "tester map": {
+   "miss_mm": 86.75626699837923,
+   "skel_miss_mm": 86.75584647336488,
+   "pins_mm": 0.888284659496106,
+   "clamp": {
+    "farm_L": 5.9,
+    "shin_L": 4.9,
+    "toe_L": 11.0,
+    "farm_R": 4.2,
+    "shin_R": 0.6
+   }
+  },
+  "feet opened (box 3 rad, no ankle rule)": {
+   "miss_mm": 86.75626699837923,
+   "skel_miss_mm": 86.75584647336488,
+   "pins_mm": 0.888284659496106,
+   "clamp": {
+    "farm_L": 5.9,
+    "shin_L": 4.9,
+    "toe_L": 11.0,
+    "farm_R": 4.2,
+    "shin_R": 0.6
+   }
+  },
+  "toes ball, opened": {
+   "miss_mm": 86.75626699837923,
+   "skel_miss_mm": 86.75584647336488,
+   "pins_mm": 0.888284659496106,
+   "clamp": {
+    "farm_L": 5.9,
+    "shin_L": 4.9,
+    "farm_R": 4.2,
+    "shin_R": 0.6
+   }
+  },
+  "knees -30..179": {
+   "miss_mm": 62.14915400035864,
+   "skel_miss_mm": 62.14931237635958,
+   "pins_mm": 0.3226368328134403,
+   "clamp": {
+    "farm_L": 5.9,
+    "shin_L": 3.7,
+    "toe_L": 11.0,
+    "farm_R": 4.2,
+    "shin_R": 0.6
+   }
+  },
+  "thighs opened": {
+   "miss_mm": 86.75626699837923,
+   "skel_miss_mm": 86.75584647336488,
+   "pins_mm": 0.888284659496106,
+   "clamp": {
+    "farm_L": 5.9,
+    "shin_L": 4.9,
+    "toe_L": 11.0,
+    "farm_R": 4.2,
+    "shin_R": 0.6
+   }
+  },
+  "all four opened": {
+   "miss_mm": 62.14915400035864,
+   "skel_miss_mm": 62.149312376360335,
+   "pins_mm": 0.3226368328134403,
+   "clamp": {
+    "farm_L": 5.9,
+    "shin_L": 3.7,
+    "farm_R": 4.2,
+    "shin_R": 0.6
+   }
+  },
+  "knee_bend_L": 3.178190918475833,
+  "knee_bend_R": 5.504502905529314
+ },
+ "combined_fk_0": {
+  "tester map": {
+   "miss_mm": 1.073285638266325,
+   "skel_miss_mm": 1.0730142348730576,
+   "pins_mm": 0.08150634420101109,
+   "clamp": {
+    "spine3": 1.2,
+    "farm_L": 3.8,
+    "toe_L": 11.1,
+    "shin_R": 8.5
+   }
+  },
+  "feet opened (box 3 rad, no ankle rule)": {
+   "miss_mm": 1.073285638266325,
+   "skel_miss_mm": 1.0730142348730576,
+   "pins_mm": 0.08150634420101109,
+   "clamp": {
+    "spine3": 1.2,
+    "farm_L": 3.8,
+    "toe_L": 11.1,
+    "shin_R": 8.5
+   }
+  },
+  "toes ball, opened": {
+   "miss_mm": 1.073285638266325,
+   "skel_miss_mm": 1.0730142348730576,
+   "pins_mm": 0.08150634420101109,
+   "clamp": {
+    "spine3": 1.2,
+    "farm_L": 3.8,
+    "shin_R": 8.5
+   }
+  },
+  "knees -30..179": {
+   "miss_mm": 1.073285638266325,
+   "skel_miss_mm": 1.0730142348730576,
+   "pins_mm": 0.08150634420101109,
+   "clamp": {
+    "spine3": 1.2,
+    "farm_L": 3.8,
+    "toe_L": 11.1,
+    "shin_R": 8.5
+   }
+  },
+  "thighs opened": {
+   "miss_mm": 1.073285638266325,
+   "skel_miss_mm": 1.0730142348730576,
+   "pins_mm": 0.08150634420101109,
+   "clamp": {
+    "spine3": 1.2,
+    "farm_L": 3.8,
+    "toe_L": 11.1,
+    "shin_R": 8.5
+   }
+  },
+  "all four opened": {
+   "miss_mm": 1.073285638266325,
+   "skel_miss_mm": 1.0730142348730576,
+   "pins_mm": 0.08150634420101109,
+   "clamp": {
+    "spine3": 1.2,
+    "farm_L": 3.8,
+    "shin_R": 8.5
+   }
+  },
+  "knee_bend_L": 18.989089871295473,
+  "knee_bend_R": 2.6257387916349844
+ },
+ "combined_fk_1": {
+  "tester map": {
+   "miss_mm": 1.3302200478010229,
+   "skel_miss_mm": 1.3302271872203988,
+   "pins_mm": 0.007373711298849621,
+   "clamp": {
+    "farm_L": 9.2,
+    "toe_L": 22.3,
+    "clav_R": 4.5,
+    "farm_R": 3.0,
+    "toe_R": 9.7
+   }
+  },
+  "feet opened (box 3 rad, no ankle rule)": {
+   "miss_mm": 1.3302200478010229,
+   "skel_miss_mm": 1.3302271872203988,
+   "pins_mm": 0.007373711298849621,
+   "clamp": {
+    "farm_L": 9.2,
+    "toe_L": 22.3,
+    "clav_R": 4.5,
+    "farm_R": 3.0,
+    "toe_R": 9.7
+   }
+  },
+  "toes ball, opened": {
+   "miss_mm": 1.3302200478010229,
+   "skel_miss_mm": 1.3302271872203988,
+   "pins_mm": 0.007373711298849621,
+   "clamp": {
+    "farm_L": 9.2,
+    "clav_R": 4.5,
+    "farm_R": 3.0
+   }
+  },
+  "knees -30..179": {
+   "miss_mm": 1.3302200478010229,
+   "skel_miss_mm": 1.3302271872203988,
+   "pins_mm": 0.007373711298849621,
+   "clamp": {
+    "farm_L": 9.2,
+    "toe_L": 22.3,
+    "clav_R": 4.5,
+    "farm_R": 3.0,
+    "toe_R": 9.7
+   }
+  },
+  "thighs opened": {
+   "miss_mm": 1.3302200478010229,
+   "skel_miss_mm": 1.3302271872203988,
+   "pins_mm": 0.007373711298849621,
+   "clamp": {
+    "farm_L": 9.2,
+    "toe_L": 22.3,
+    "clav_R": 4.5,
+    "farm_R": 3.0,
+    "toe_R": 9.7
+   }
+  },
+  "all four opened": {
+   "miss_mm": 1.3302200478010229,
+   "skel_miss_mm": 1.3302271872203988,
+   "pins_mm": 0.007373711298849621,
+   "clamp": {
+    "farm_L": 9.2,
+    "clav_R": 4.5,
+    "farm_R": 3.0
+   }
+  },
+  "knee_bend_L": 2.264530469882738,
+  "knee_bend_R": 5.504603298118708
+ },
+ "combined_fk_2": {
+  "tester map": {
+   "miss_mm": 72.46952504707626,
+   "skel_miss_mm": 72.46866359873158,
+   "pins_mm": 1.0229777789723127,
+   "clamp": {
+    "farm_L": 13.3,
+    "shin_L": 7.0,
+    "toe_L": 24.1,
+    "farm_R": 0.8,
+    "shin_R": 4.9,
+    "toe_R": 21.8
+   }
+  },
+  "feet opened (box 3 rad, no ankle rule)": {
+   "miss_mm": 72.46952504707626,
+   "skel_miss_mm": 72.46866359873282,
+   "pins_mm": 1.0229777789723127,
+   "clamp": {
+    "farm_L": 13.3,
+    "shin_L": 7.0,
+    "toe_L": 24.1,
+    "farm_R": 0.8,
+    "shin_R": 4.9,
+    "toe_R": 21.8
+   }
+  },
+  "toes ball, opened": {
+   "miss_mm": 72.46952504707626,
+   "skel_miss_mm": 72.46866359873158,
+   "pins_mm": 1.0229777789723127,
+   "clamp": {
+    "farm_L": 13.3,
+    "shin_L": 7.0,
+    "farm_R": 0.8,
+    "shin_R": 4.9
+   }
+  },
+  "knees -30..179": {
+   "miss_mm": 43.07316243678702,
+   "skel_miss_mm": 43.072276000266996,
+   "pins_mm": 0.43628150986511216,
+   "clamp": {
+    "farm_L": 13.3,
+    "shin_L": 7.0,
+    "toe_L": 24.1,
+    "farm_R": 0.8,
+    "shin_R": 3.3,
+    "toe_R": 21.8
+   }
+  },
+  "thighs opened": {
+   "miss_mm": 72.46952504707626,
+   "skel_miss_mm": 72.46866359873158,
+   "pins_mm": 1.0229777789723127,
+   "clamp": {
+    "farm_L": 13.3,
+    "shin_L": 7.0,
+    "toe_L": 24.1,
+    "farm_R": 0.8,
+    "shin_R": 4.9,
+    "toe_R": 21.8
+   }
+  },
+  "all four opened": {
+   "miss_mm": 43.07316243678702,
+   "skel_miss_mm": 43.072276000267166,
+   "pins_mm": 0.43628150986511216,
+   "clamp": {
+    "farm_L": 13.3,
+    "shin_L": 7.0,
+    "farm_R": 0.8,
+    "shin_R": 3.3
+   }
+  },
+  "knee_bend_L": 27.63749407033563,
+  "knee_bend_R": 3.6836527559894474
+ }
+}

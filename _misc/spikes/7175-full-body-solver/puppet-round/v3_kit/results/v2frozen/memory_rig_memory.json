@@ -1,0 +1,177 @@
+{
+ "rows": [
+  {
+   "edit": "no edit",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 0.0009830249473452568,
+   "mesh_moved_mm": 0.0011922107601943998
+  },
+  {
+   "edit": "unwritten body control #0 moved 0.2 m forward",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 357.6016540527344,
+   "mesh_moved_mm": 357.60123655297366
+  },
+  {
+   "edit": "unwritten body control #0 turned 30 deg about its axis nearest to up",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 410.8055725097656,
+   "mesh_moved_mm": 470.7853392160238
+  },
+  {
+   "edit": "unwritten body control #1 moved 0.2 m forward",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 89.40077209472656,
+   "mesh_moved_mm": 89.40075338538533
+  },
+  {
+   "edit": "unwritten body control #1 turned 30 deg about its axis nearest to up",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 133.8065643310547,
+   "mesh_moved_mm": 141.11673274411697
+  },
+  {
+   "edit": "unwritten body control #2 moved 0.2 m forward",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 89.4012451171875,
+   "mesh_moved_mm": 89.40127119565796
+  },
+  {
+   "edit": "unwritten body control #2 turned 30 deg about its axis nearest to up",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 409.5018310546875,
+   "mesh_moved_mm": 469.5051019814347
+  },
+  {
+   "edit": "armature object moved 0.3 m",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 300.00018310546875,
+   "mesh_moved_mm": 300.0002279877979
+  },
+  {
+   "edit": "armature object turned 30 deg about up",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 4755.6591796875,
+   "mesh_moved_mm": 4755.6594727418005
+  },
+  {
+   "edit": "property neck_follow on a written control, min -> max",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 0.0009830249473452568,
+   "mesh_moved_mm": 0.0011922107601943998
+  },
+  {
+   "edit": "property head_follow on a written control, min -> max",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 0.0009830249473452568,
+   "mesh_moved_mm": 1.7899579825801433
+  },
+  {
+   "edit": "property torso_parent on a written control, min -> max",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 0.0009830249473452568,
+   "mesh_moved_mm": 0.0011922107601943998
+  }
+ ],
+ "worst_rig_mm": 4755.6591796875,
+ "worst_mesh_mm": 4755.6594727418005,
+ "n_edits": 12,
+ "edits_where_remembered_pose_was_still_used": [
+  "unwritten body control #0 moved 0.2 m forward",
+  "unwritten body control #0 turned 30 deg about its axis nearest to up",
+  "unwritten body control #1 moved 0.2 m forward",
+  "unwritten body control #1 turned 30 deg about its axis nearest to up",
+  "unwritten body control #2 moved 0.2 m forward",
+  "unwritten body control #2 turned 30 deg about its axis nearest to up",
+  "armature object moved 0.3 m",
+  "armature object turned 30 deg about up",
+  "property neck_follow on a written control, min -> max",
+  "property head_follow on a written control, min -> max",
+  "property torso_parent on a written control, min -> max"
+ ],
+ "outer_controls": [
+  "root",
+  "hips",
+  "chest"
+ ],
+ "outer_controls_found": [
+  [
+   "root",
+   "move"
+  ],
+  [
+   "root",
+   "turn"
+  ],
+  [
+   "hips",
+   "move"
+  ],
+  [
+   "hips",
+   "turn"
+  ],
+  [
+   "chest",
+   "move"
+  ],
+  [
+   "chest",
+   "turn"
+  ],
+  [
+   "tweak_spine",
+   "move"
+  ],
+  [
+   "tweak_spine",
+   "turn"
+  ],
+  [
+   "foot_tweak.L",
+   "move"
+  ],
+  [
+   "shin_tweak.L",
+   "move"
+  ],
+  [
+   "foot_tweak.R",
+   "move"
+  ],
+  [
+   "shin_tweak.R",
+   "move"
+  ]
+ ],
+ "properties_tried": [
+  [
+   "torso",
+   "neck_follow"
+  ],
+  [
+   "torso",
+   "head_follow"
+  ],
+  [
+   "torso",
+   "torso_parent"
+  ]
+ ],
+ "unwritten_controls_tried": [],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rigify__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/v2/code",
+  "puppet_py_sha256": "6d3847483cf8eac9e53635daac9a9ea0a3d9fda407d5abe914eae26349860072",
+  "rig_tests_py_sha256": "bbe5a33bc56a4c172068544000b3efd1aca71ac0d34b86325410745a6ea81fb9",
+  "map": "rigify__biped_light.json",
+  "map_sha256": "e0a02480950c8e2f9d055895c5c9f8ff385c8e45e8e41385ddaf63be89868534",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": false
+ }
+}

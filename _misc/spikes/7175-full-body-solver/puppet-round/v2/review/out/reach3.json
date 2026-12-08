@@ -1,0 +1,32 @@
+{
+ "hand forward 0.5 H|False": {
+  "step_max": 76.44280529827603,
+  "step_median": 5.235816464937158,
+  "miss": 37.51098887246087
+ },
+ "hand forward 0.5 H|True": {
+  "step_max": 36.80897429757648,
+  "step_median": 5.404197248747105,
+  "miss": 9.833322474091139
+ },
+ "hand up 0.35 H|False": {
+  "step_max": 141.20418477143718,
+  "step_median": 3.4052382268833346,
+  "miss": 157.23425611322511
+ },
+ "hand up 0.35 H|True": {
+  "step_max": 73.20757796458277,
+  "step_median": 4.665021839378284,
+  "miss": 129.34747766257732
+ },
+ "foot forward 0.4 H|False": {
+  "step_max": 5.7958513989860085,
+  "step_median": 4.1064720099959775,
+  "miss": 11.38767622616765
+ },
+ "foot forward 0.4 H|True": {
+  "step_max": 5.557696288699071,
+  "step_median": 4.134316806331482,
+  "miss": 5.149022209380636
+ }
+}

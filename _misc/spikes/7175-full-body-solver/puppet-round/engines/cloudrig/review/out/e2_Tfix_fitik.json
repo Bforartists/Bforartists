@@ -1,0 +1,80 @@
+{
+ "code": "<work>/engines/cloudrig/review/code_fix",
+ "map": "v_T.json",
+ "puppet_sha": "9c9ee5dc70a846c3c40bbbcb4bdfbcdaa1e0d09e9982b5530a11690e9e7c21d1",
+ "fit": [
+  {
+   "scenario": "reach",
+   "size": 0.25,
+   "spine_ik": 0.0,
+   "abs_fit_joint_max_mm": 4.320029396829497,
+   "abs_fit_drag_miss_mm": 0.12344445254323017,
+   "tool_joint_max_mm": 4.315946337411672,
+   "tool_worst_joint": "farm_L",
+   "tool_drag_miss_mm": 0.12344445254323017,
+   "tool_pinned_moved_mm": 5.21540641784668e-05,
+   "puppet_miss_mm": 0.12293581632864672
+  },
+  {
+   "scenario": "reach",
+   "size": 0.5,
+   "spine_ik": 0.0,
+   "abs_fit_joint_max_mm": 13.629447655516248,
+   "abs_fit_drag_miss_mm": 0.19291116944166772,
+   "tool_joint_max_mm": 13.633459786680248,
+   "tool_worst_joint": "farm_L",
+   "tool_drag_miss_mm": 0.19291116944166772,
+   "tool_pinned_moved_mm": 7.450580596923828e-05,
+   "puppet_miss_mm": 0.19251265803786574
+  },
+  {
+   "scenario": "reach",
+   "size": 1.0,
+   "spine_ik": 0.0,
+   "abs_fit_joint_max_mm": 27.48226010383096,
+   "abs_fit_drag_miss_mm": 3.242026688656051,
+   "tool_joint_max_mm": 27.482230699366912,
+   "tool_worst_joint": "farm_L",
+   "tool_drag_miss_mm": 3.242026688656051,
+   "tool_pinned_moved_mm": 0.0019094429444521666,
+   "puppet_miss_mm": 0.20203607942560148
+  },
+  {
+   "scenario": "crouch",
+   "size": 0.5,
+   "spine_ik": 0.0,
+   "abs_fit_joint_max_mm": 0.051923816967494124,
+   "abs_fit_drag_miss_mm": 1.440532768490056,
+   "tool_joint_max_mm": 0.0515271362668938,
+   "tool_worst_joint": "shin_R",
+   "tool_drag_miss_mm": 1.4405674531014616,
+   "tool_pinned_moved_mm": 0.0036284327507019043,
+   "puppet_miss_mm": 1.4405410175971447
+  },
+  {
+   "scenario": "step",
+   "size": 0.5,
+   "spine_ik": 0.0,
+   "abs_fit_joint_max_mm": 0.008522982922282854,
+   "abs_fit_drag_miss_mm": 0.15199614235681638,
+   "tool_joint_max_mm": 0.016230894730212088,
+   "tool_worst_joint": "farm_R",
+   "tool_drag_miss_mm": 0.15238116091441467,
+   "tool_pinned_moved_mm": 0.0038633111398667097,
+   "puppet_miss_mm": 0.15205480465678642
+  },
+  {
+   "scenario": "twist",
+   "size": 0.5,
+   "spine_ik": 0.0,
+   "abs_fit_joint_max_mm": 13.999428459882445,
+   "abs_fit_drag_miss_mm": 4.7307485932683235,
+   "tool_joint_max_mm": 13.999428459882445,
+   "tool_worst_joint": "farm_R",
+   "tool_drag_miss_mm": 4.7307485932683235,
+   "tool_pinned_moved_mm": 0.0019073486328125,
+   "puppet_miss_mm": 0.168876892201946
+  }
+ ],
+ "fitmode": "ik"
+}

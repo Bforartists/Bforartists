@@ -1,0 +1,157 @@
+{
+ "limb": "arm_L",
+ "follower": "IK-Hand.L",
+ "leader": "TORSO-Spine",
+ "rows": [
+  {
+   "variant": "as built (parented)",
+   "pose": "reach",
+   "joint_max_mm": 100.19720490109242,
+   "angle_max_deg": 28.12783935457242,
+   "updates": 4,
+   "settled": true,
+   "control_residual_mm": 4.423073130139125e-05
+  },
+  {
+   "variant": "as built (parented)",
+   "pose": "crouch",
+   "joint_max_mm": 0.05129439697614569,
+   "angle_max_deg": 3.430223692153563,
+   "updates": 2,
+   "settled": true,
+   "control_residual_mm": 1.5741307933272364e-05
+  },
+  {
+   "variant": "as built (parented)",
+   "pose": "twist",
+   "joint_max_mm": 38.57034508999558,
+   "angle_max_deg": 28.153521399624257,
+   "updates": 4,
+   "settled": true,
+   "control_residual_mm": 4.55013728414443e-05
+  },
+  {
+   "variant": "unparented + CHILD_OF (v2 writer)",
+   "pose": "reach",
+   "joint_max_mm": 100.19634390263779,
+   "angle_max_deg": 28.12783935457242,
+   "updates": 4,
+   "settled": true,
+   "control_residual_mm": 0.002593992623637092
+  },
+  {
+   "variant": "unparented + CHILD_OF (v2 writer)",
+   "pose": "crouch",
+   "joint_max_mm": 0.05129439697614569,
+   "angle_max_deg": 3.430223692153563,
+   "updates": 2,
+   "settled": true,
+   "control_residual_mm": 0.0009108655971137793
+  },
+  {
+   "variant": "unparented + CHILD_OF (v2 writer)",
+   "pose": "twist",
+   "joint_max_mm": 38.57034508999558,
+   "angle_max_deg": 28.153521399624257,
+   "updates": 4,
+   "settled": true,
+   "control_residual_mm": 0.0010803706669454277
+  },
+  {
+   "variant": "unparented + CHILD_OF (v1 writer)",
+   "pose": "reach",
+   "joint_max_mm": 844.8504461474092,
+   "angle_max_deg": 120.97345425885034,
+   "updates": 4,
+   "settled": true,
+   "control_residual_mm": 24417.79797563436
+  },
+  {
+   "variant": "unparented + CHILD_OF (v1 writer)",
+   "pose": "crouch",
+   "joint_max_mm": 769.3977507148423,
+   "angle_max_deg": 101.8644517377695,
+   "updates": 2,
+   "settled": true,
+   "control_residual_mm": 24348.660333007003
+  },
+  {
+   "variant": "unparented + CHILD_OF (v1 writer)",
+   "pose": "twist",
+   "joint_max_mm": 759.8099200324923,
+   "angle_max_deg": 105.34213779244195,
+   "updates": 4,
+   "settled": true,
+   "control_residual_mm": 24416.71566625613
+  },
+  {
+   "variant": "unparented + ARMATURE (v2 writer)",
+   "pose": "reach",
+   "joint_max_mm": 100.19720490109242,
+   "angle_max_deg": 28.12783935457242,
+   "updates": 4,
+   "settled": true,
+   "control_residual_mm": 0.00021556802592874967
+  },
+  {
+   "variant": "unparented + ARMATURE (v2 writer)",
+   "pose": "crouch",
+   "joint_max_mm": 0.05129439697614569,
+   "angle_max_deg": 3.430223692153563,
+   "updates": 2,
+   "settled": true,
+   "control_residual_mm": 0.0002965675940654935
+  },
+  {
+   "variant": "unparented + ARMATURE (v2 writer)",
+   "pose": "twist",
+   "joint_max_mm": 38.57034508999558,
+   "angle_max_deg": 28.153521399624257,
+   "updates": 4,
+   "settled": true,
+   "control_residual_mm": 0.000516742789710618
+  },
+  {
+   "variant": "unparented + ARMATURE (v1 writer)",
+   "pose": "reach",
+   "joint_max_mm": 100.19603277354736,
+   "angle_max_deg": 28.12783935457242,
+   "updates": 4,
+   "settled": true,
+   "control_residual_mm": 1.8837162819716837
+  },
+  {
+   "variant": "unparented + ARMATURE (v1 writer)",
+   "pose": "crouch",
+   "joint_max_mm": 195.6382650312628,
+   "angle_max_deg": 24.139054477890287,
+   "updates": 2,
+   "settled": true,
+   "control_residual_mm": 207.95049148729552
+  },
+  {
+   "variant": "unparented + ARMATURE (v1 writer)",
+   "pose": "twist",
+   "joint_max_mm": 38.57034508999558,
+   "angle_max_deg": 28.115574032211875,
+   "updates": 4,
+   "settled": true,
+   "control_residual_mm": 1.6780580196790027
+  }
+ ],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "cloudrig__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "defaults": {
+   "w_pin": 3000.0,
+   "w_drag": 30.0,
+   "orient_w": 3000.0,
+   "mu": 0.003,
+   "max_iter": 15
+  },
+  "default_preset": "press_e",
+  "options": {}
+ }
+}

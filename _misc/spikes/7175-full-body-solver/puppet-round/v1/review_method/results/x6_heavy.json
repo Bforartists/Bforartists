@@ -1,0 +1,43 @@
+{
+ "existing_modifiers": [
+  [
+   "Armature",
+   "ARMATURE",
+   null,
+   null,
+   true
+  ],
+  [
+   "Subdivision",
+   "SUBSURF",
+   1,
+   2,
+   false
+  ]
+ ],
+ "light": {
+  "verts": 666,
+  "update_ms_median": 1.1912999980268069,
+  "update_ms_p95": 1.3634849965455942
+ },
+ "stack_4": {
+  "verts": 169986,
+  "update_ms_median": 10.440150006616022,
+  "update_ms_p95": 12.366605001443528
+ },
+ "dense_4": {
+  "verts": 169986,
+  "update_ms_median": 2.2403499970096163,
+  "update_ms_p95": 2.515074988332344
+ },
+ "stack_5": {
+  "verts": 679938,
+  "update_ms_median": 27.959299994108733,
+  "update_ms_p95": 31.09183499473147
+ },
+ "dense_5": {
+  "verts": 679938,
+  "update_ms_median": 6.586600007722154,
+  "update_ms_p95": 8.520164997753454
+ }
+}

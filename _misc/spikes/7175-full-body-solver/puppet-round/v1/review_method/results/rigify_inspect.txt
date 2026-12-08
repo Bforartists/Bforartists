@@ -1,0 +1,387 @@
+BONE DEF-spine par=root def=True bbseg=8 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1301
+    BBONE handles=AUTO/None AUTO/None ease=0.0/1.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/tweak_spine infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/tweak_spine.001 infl=1.000 mute=False rest_len=0.1301 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-spine.001 par=DEF-spine def=True bbseg=8 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1200
+    BBONE handles=AUTO/None AUTO/None ease=1.0/1.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/tweak_spine.001 infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/tweak_spine.002 infl=1.000 mute=False rest_len=0.1200 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-spine.002 par=DEF-spine.001 def=True bbseg=8 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1301
+    BBONE handles=AUTO/None AUTO/None ease=1.0/1.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/tweak_spine.002 infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/tweak_spine.003 infl=1.000 mute=False rest_len=0.1301 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-spine.003 par=DEF-spine.002 def=True bbseg=8 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1602
+    BBONE handles=AUTO/None AUTO/None ease=1.0/1.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/tweak_spine.003 infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/tweak_spine.004 infl=1.000 mute=False rest_len=0.1602 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-spine.004 par=DEF-spine.003 def=True bbseg=8 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0452
+    BBONE handles=AUTO/None AUTO/None ease=1.0/1.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/ORG-spine.004 infl=1.000 mute=False 
+BONE DEF-spine.005 par=DEF-spine.004 def=True bbseg=8 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0452
+    BBONE handles=AUTO/None AUTO/None ease=1.0/1.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/ORG-spine.005 infl=1.000 mute=False 
+BONE DEF-spine.006 par=DEF-spine.005 def=True bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.2200
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/ORG-spine.006 infl=1.000 mute=False 
+BONE torso par=MCH-torso.parent def=False bbseg=1 inh_rot=True inh_scale=AVERAGE loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.3242
+    PROPS {'neck_follow': 0.5, 'head_follow': 0.0, 'torso_parent': 1}
+BONE hips par=torso def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1351
+BONE chest par=torso def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=XYZ len=0.1801
+BONE spine_fk.001 par=MCH-spine.001 def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1200
+BONE spine_fk par=MCH-spine def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1301
+BONE tweak_spine par=spine_fk def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=ZXY len=0.0650
+BONE ORG-spine par=tweak_spine def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1301
+BONE DEF-pelvis.L par=ORG-pelvis.L def=True bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=YXZ len=0.1775
+BONE DEF-pelvis.R par=ORG-pelvis.R def=True bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=YXZ len=0.1775
+BONE ORG-thigh.L par=ORG-spine def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.4252
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/thigh_fk.L infl=1.000 mute=False 
+    CON COPY_TRANSFORMS 'Copy Transforms.001' tgt=RIG BIPED Light/thigh_ik.L infl=1.000 mute=False 
+BONE ORG-shin.L par=ORG-thigh.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.4159
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/shin_fk.L infl=1.000 mute=False 
+    CON COPY_TRANSFORMS 'Copy Transforms.001' tgt=RIG BIPED Light/MCH-shin_ik.L infl=1.000 mute=False 
+BONE MCH-foot_tweak.L par=ORG-foot.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0205
+BONE MCH-shin_tweak.L par=ORG-shin.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0520
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/MCH-thigh_parent.L infl=1.000 mute=False 
+BONE MCH-shin_tweak.L.001 par=ORG-shin.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0520
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/shin_tweak.L infl=1.000 mute=False 
+    CON COPY_TRANSFORMS 'Copy Transforms.001' tgt=RIG BIPED Light/foot_tweak.L infl=0.500 mute=False 
+    CON DAMPED_TRACK 'Damped Track' tgt=RIG BIPED Light/foot_tweak.L infl=1.000 mute=False 
+BONE MCH-thigh_parent_widget.L par=ORG-thigh.L def=False bbseg=1 inh_rot=True inh_scale=NONE loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0354
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/root infl=1.000 mute=False 
+BONE MCH-thigh_tweak.L.001 par=ORG-thigh.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0531
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/thigh_tweak.L infl=1.000 mute=False 
+    CON COPY_TRANSFORMS 'Copy Transforms.001' tgt=RIG BIPED Light/shin_tweak.L infl=0.500 mute=False 
+    CON DAMPED_TRACK 'Damped Track' tgt=RIG BIPED Light/shin_tweak.L infl=1.000 mute=False 
+BONE ORG-thigh.R par=ORG-spine def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.4252
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/thigh_fk.R infl=1.000 mute=False 
+    CON COPY_TRANSFORMS 'Copy Transforms.001' tgt=RIG BIPED Light/thigh_ik.R infl=1.000 mute=False 
+BONE ORG-shin.R par=ORG-thigh.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.4159
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/shin_fk.R infl=1.000 mute=False 
+    CON COPY_TRANSFORMS 'Copy Transforms.001' tgt=RIG BIPED Light/MCH-shin_ik.R infl=1.000 mute=False 
+BONE MCH-foot_tweak.R par=ORG-foot.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0205
+BONE MCH-shin_tweak.R par=ORG-shin.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0520
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/MCH-thigh_parent.R infl=1.000 mute=False 
+BONE MCH-shin_tweak.R.001 par=ORG-shin.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0520
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/shin_tweak.R infl=1.000 mute=False 
+    CON COPY_TRANSFORMS 'Copy Transforms.001' tgt=RIG BIPED Light/foot_tweak.R infl=0.500 mute=False 
+    CON DAMPED_TRACK 'Damped Track' tgt=RIG BIPED Light/foot_tweak.R infl=1.000 mute=False 
+BONE MCH-thigh_parent_widget.R par=ORG-thigh.R def=False bbseg=1 inh_rot=True inh_scale=NONE loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0354
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/root infl=1.000 mute=False 
+BONE MCH-thigh_tweak.R.001 par=ORG-thigh.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0531
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/thigh_tweak.R infl=1.000 mute=False 
+    CON COPY_TRANSFORMS 'Copy Transforms.001' tgt=RIG BIPED Light/shin_tweak.R infl=0.500 mute=False 
+    CON DAMPED_TRACK 'Damped Track' tgt=RIG BIPED Light/shin_tweak.R infl=1.000 mute=False 
+BONE thigh_parent.L par=ORG-spine def=False bbseg=1 inh_rot=True inh_scale=NONE loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1063
+    PROPS {'FK_limb_follow': 0.0, 'IK_FK': 0.0, 'IK_Stretch': 1.0, 'pole_vector': False, 'IK_parent': 1, 'pole_parent': 3}
+BONE MCH-thigh_parent.L par=ORG-spine def=False bbseg=1 inh_rot=True inh_scale=FIX_SHEAR loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1063
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/root infl=1.000 mute=False 
+    CON COPY_ROTATION 'Copy Rotation' tgt=RIG BIPED Light/root infl=0.000 mute=False 
+BONE MCH-foot_fk.L par=shin_fk.L def=False bbseg=1 inh_rot=True inh_scale=NONE loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0409
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/MCH-thigh_parent.L infl=1.000 mute=False 
+BONE MCH-thigh_ik_swing.L par=MCH-thigh_parent.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1276
+    CON DAMPED_TRACK 'Damped Track' tgt=RIG BIPED Light/MCH-thigh_ik_target.L infl=1.000 mute=False 
+BONE thigh_ik.L par=MCH-thigh_ik_swing.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.100 lock_ik=(False, False, False) rotmode=ZXY len=0.4252
+BONE MCH-shin_ik.L par=thigh_ik.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.100 lock_ik=(False, True, True) rotmode=QUATERNION len=0.4159
+    CON IK 'IK' tgt=RIG BIPED Light/MCH-thigh_ik_target.L infl=1.000 mute=False chain=2 stretch=True pole=None/ pole_angle=0.000 iter=500 use_tail=True
+    CON IK 'IK.001' tgt=RIG BIPED Light/MCH-thigh_ik_target.L infl=1.000 mute=True chain=2 stretch=True pole=RIG BIPED Light/thigh_ik_target.L pole_angle=-1.571 iter=500 use_tail=True
+BONE MCH-thigh_tweak.L par=ORG-spine def=False bbseg=1 inh_rot=True inh_scale=FIX_SHEAR loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0531
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/MCH-thigh_parent.L infl=1.000 mute=False 
+    CON COPY_LOCATION 'Copy Location' tgt=RIG BIPED Light/ORG-thigh.L infl=1.000 mute=False 
+    CON DAMPED_TRACK 'Damped Track' tgt=RIG BIPED Light/ORG-thigh.L infl=1.000 mute=False 
+BONE DEF-thigh.L par=ORG-spine def=True bbseg=10 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.2126
+    BBONE handles=AUTO/None AUTO/None ease=0.0/1.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/thigh_tweak.L infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/thigh_tweak.L.001 infl=1.000 mute=False rest_len=0.2126 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-thigh.L.001 par=DEF-thigh.L def=True bbseg=10 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.2126
+    BBONE handles=AUTO/None AUTO/None ease=1.0/0.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/thigh_tweak.L.001 infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/shin_tweak.L infl=1.000 mute=False rest_len=0.2126 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-shin.L par=DEF-thigh.L.001 def=True bbseg=10 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.2080
+    BBONE handles=AUTO/None AUTO/None ease=0.0/1.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/shin_tweak.L infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/shin_tweak.L.001 infl=1.000 mute=False rest_len=0.2080 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-shin.L.001 par=DEF-shin.L def=True bbseg=10 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.2080
+    BBONE handles=AUTO/None AUTO/None ease=1.0/0.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/shin_tweak.L.001 infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/foot_tweak.L infl=1.000 mute=False rest_len=0.2080 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-foot.L par=DEF-shin.L.001 def=True bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1636
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/foot_tweak.L infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/ORG-toe.L infl=1.000 mute=False rest_len=0.1636 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-toe.L par=DEF-foot.L def=True bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0850
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/ORG-toe.L infl=1.000 mute=False 
+BONE thigh_parent.R par=ORG-spine def=False bbseg=1 inh_rot=True inh_scale=NONE loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1063
+    PROPS {'FK_limb_follow': 0.0, 'IK_FK': 0.0, 'IK_Stretch': 1.0, 'pole_vector': False, 'IK_parent': 1, 'pole_parent': 3}
+BONE MCH-thigh_parent.R par=ORG-spine def=False bbseg=1 inh_rot=True inh_scale=FIX_SHEAR loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1063
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/root infl=1.000 mute=False 
+    CON COPY_ROTATION 'Copy Rotation' tgt=RIG BIPED Light/root infl=0.000 mute=False 
+BONE MCH-foot_fk.R par=shin_fk.R def=False bbseg=1 inh_rot=True inh_scale=NONE loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0409
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/MCH-thigh_parent.R infl=1.000 mute=False 
+BONE MCH-thigh_ik_swing.R par=MCH-thigh_parent.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1276
+    CON DAMPED_TRACK 'Damped Track' tgt=RIG BIPED Light/MCH-thigh_ik_target.R infl=1.000 mute=False 
+BONE thigh_ik.R par=MCH-thigh_ik_swing.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.100 lock_ik=(False, False, False) rotmode=ZXY len=0.4252
+BONE MCH-shin_ik.R par=thigh_ik.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.100 lock_ik=(False, True, True) rotmode=QUATERNION len=0.4159
+    CON IK 'IK' tgt=RIG BIPED Light/MCH-thigh_ik_target.R infl=1.000 mute=False chain=2 stretch=True pole=None/ pole_angle=0.000 iter=500 use_tail=True
+    CON IK 'IK.001' tgt=RIG BIPED Light/MCH-thigh_ik_target.R infl=1.000 mute=True chain=2 stretch=True pole=RIG BIPED Light/thigh_ik_target.R pole_angle=-1.571 iter=500 use_tail=True
+BONE MCH-thigh_tweak.R par=ORG-spine def=False bbseg=1 inh_rot=True inh_scale=FIX_SHEAR loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0531
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/MCH-thigh_parent.R infl=1.000 mute=False 
+    CON COPY_LOCATION 'Copy Location' tgt=RIG BIPED Light/ORG-thigh.R infl=1.000 mute=False 
+    CON DAMPED_TRACK 'Damped Track' tgt=RIG BIPED Light/ORG-thigh.R infl=1.000 mute=False 
+BONE DEF-thigh.R par=ORG-spine def=True bbseg=10 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.2126
+    BBONE handles=AUTO/None AUTO/None ease=0.0/1.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/thigh_tweak.R infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/thigh_tweak.R.001 infl=1.000 mute=False rest_len=0.2126 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-thigh.R.001 par=DEF-thigh.R def=True bbseg=10 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.2126
+    BBONE handles=AUTO/None AUTO/None ease=1.0/0.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/thigh_tweak.R.001 infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/shin_tweak.R infl=1.000 mute=False rest_len=0.2126 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-shin.R par=DEF-thigh.R.001 def=True bbseg=10 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.2080
+    BBONE handles=AUTO/None AUTO/None ease=0.0/1.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/shin_tweak.R infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/shin_tweak.R.001 infl=1.000 mute=False rest_len=0.2080 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-shin.R.001 par=DEF-shin.R def=True bbseg=10 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.2080
+    BBONE handles=AUTO/None AUTO/None ease=1.0/0.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/shin_tweak.R.001 infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/foot_tweak.R infl=1.000 mute=False rest_len=0.2080 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-foot.R par=DEF-shin.R.001 def=True bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1636
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/foot_tweak.R infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/ORG-toe.R infl=1.000 mute=False rest_len=0.1636 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-toe.R par=DEF-foot.R def=True bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0850
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/ORG-toe.R infl=1.000 mute=False 
+BONE tweak_spine.001 par=spine_fk def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=ZXY len=0.0600
+BONE ORG-spine.001 par=tweak_spine.001 def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1200
+BONE spine_fk.002 par=MCH-spine.002 def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1301
+BONE tweak_spine.002 par=MCH-pivot def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=ZXY len=0.0650
+BONE ORG-spine.002 par=tweak_spine.002 def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1301
+BONE spine_fk.003 par=MCH-spine.003 def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1602
+BONE ORG-spine.004 par=spine_fk.003 def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0452
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/tweak_spine.004 infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/tweak_spine.005 infl=1.000 mute=False rest_len=0.0452 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE ORG-spine.005 par=ORG-spine.004 def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0452
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/tweak_spine.005 infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/head infl=1.000 mute=False rest_len=0.0452 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE ORG-spine.006 par=ORG-spine.005 def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.2200
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/head infl=1.000 mute=False 
+BONE tweak_spine.004 par=neck def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=ZXY len=0.0226
+BONE tweak_spine.005 par=MCH-spine.005 def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=ZXY len=0.0226
+BONE tweak_spine.003 par=spine_fk.003 def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=ZXY len=0.0801
+BONE ORG-spine.003 par=tweak_spine.003 def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1602
+BONE MCH-hand_tweak.L par=ORG-hand.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0106
+BONE MCH-forearm_tweak.L par=ORG-forearm.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0288
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/MCH-upper_arm_parent.L infl=1.000 mute=False 
+BONE MCH-forearm_tweak.L.001 par=ORG-forearm.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0288
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/forearm_tweak.L infl=1.000 mute=False 
+    CON COPY_TRANSFORMS 'Copy Transforms.001' tgt=RIG BIPED Light/hand_tweak.L infl=0.500 mute=False 
+    CON DAMPED_TRACK 'Damped Track' tgt=RIG BIPED Light/hand_tweak.L infl=1.000 mute=False 
+BONE MCH-upper_arm_parent_widget.L par=ORG-upper_arm.L def=False bbseg=1 inh_rot=True inh_scale=NONE loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0229
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/root infl=1.000 mute=False 
+BONE MCH-upper_arm_tweak.L.001 par=ORG-upper_arm.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0344
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/upper_arm_tweak.L infl=1.000 mute=False 
+    CON COPY_TRANSFORMS 'Copy Transforms.001' tgt=RIG BIPED Light/forearm_tweak.L infl=0.500 mute=False 
+    CON DAMPED_TRACK 'Damped Track' tgt=RIG BIPED Light/forearm_tweak.L infl=1.000 mute=False 
+BONE DEF-shoulder.L par=ORG-shoulder.L def=True bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=YXZ len=0.1467
+BONE upper_arm_parent.L par=ORG-shoulder.L def=False bbseg=1 inh_rot=True inh_scale=NONE loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0688
+    PROPS {'FK_limb_follow': 0.0, 'IK_FK': 0.0, 'IK_Stretch': 1.0, 'pole_vector': False, 'IK_parent': 1, 'pole_parent': 6}
+BONE MCH-upper_arm_parent.L par=ORG-shoulder.L def=False bbseg=1 inh_rot=True inh_scale=FIX_SHEAR loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0688
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/root infl=1.000 mute=False 
+    CON COPY_ROTATION 'Copy Rotation' tgt=RIG BIPED Light/root infl=0.000 mute=False 
+BONE MCH-hand_fk.L par=forearm_fk.L def=False bbseg=1 inh_rot=True inh_scale=NONE loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0213
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/MCH-upper_arm_parent.L infl=1.000 mute=False 
+BONE MCH-upper_arm_ik_swing.L par=MCH-upper_arm_parent.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0826
+    CON DAMPED_TRACK 'Damped Track' tgt=RIG BIPED Light/MCH-upper_arm_ik_target.L infl=1.000 mute=False 
+BONE upper_arm_ik.L par=MCH-upper_arm_ik_swing.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.100 lock_ik=(False, False, False) rotmode=ZXY len=0.2753
+BONE MCH-forearm_ik.L par=upper_arm_ik.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.100 lock_ik=(False, True, True) rotmode=QUATERNION len=0.2305
+    CON IK 'IK' tgt=RIG BIPED Light/MCH-upper_arm_ik_target.L infl=1.000 mute=False chain=2 stretch=True pole=None/ pole_angle=0.000 iter=500 use_tail=True
+    CON IK 'IK.001' tgt=RIG BIPED Light/MCH-upper_arm_ik_target.L infl=1.000 mute=True chain=2 stretch=True pole=RIG BIPED Light/upper_arm_ik_target.L pole_angle=-1.571 iter=500 use_tail=True
+BONE MCH-upper_arm_tweak.L par=ORG-shoulder.L def=False bbseg=1 inh_rot=True inh_scale=FIX_SHEAR loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0344
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/MCH-upper_arm_parent.L infl=1.000 mute=False 
+    CON COPY_LOCATION 'Copy Location' tgt=RIG BIPED Light/ORG-upper_arm.L infl=1.000 mute=False 
+    CON DAMPED_TRACK 'Damped Track' tgt=RIG BIPED Light/ORG-upper_arm.L infl=1.000 mute=False 
+BONE DEF-upper_arm.L par=ORG-shoulder.L def=True bbseg=10 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1377
+    BBONE handles=AUTO/None AUTO/None ease=0.0/1.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/upper_arm_tweak.L infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/upper_arm_tweak.L.001 infl=1.000 mute=False rest_len=0.1377 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-upper_arm.L.001 par=DEF-upper_arm.L def=True bbseg=10 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1377
+    BBONE handles=AUTO/None AUTO/None ease=1.0/0.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/upper_arm_tweak.L.001 infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/forearm_tweak.L infl=1.000 mute=False rest_len=0.1377 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-forearm.L par=DEF-upper_arm.L.001 def=True bbseg=10 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1152
+    BBONE handles=AUTO/None AUTO/None ease=0.0/1.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/forearm_tweak.L infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/forearm_tweak.L.001 infl=1.000 mute=False rest_len=0.1152 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-forearm.L.001 par=DEF-forearm.L def=True bbseg=10 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1152
+    BBONE handles=AUTO/None AUTO/None ease=1.0/0.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/forearm_tweak.L.001 infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/hand_tweak.L infl=1.000 mute=False rest_len=0.1152 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-hand.L par=DEF-forearm.L.001 def=True bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0850
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/hand_tweak.L infl=1.000 mute=False 
+BONE MCH-hand_tweak.R par=ORG-hand.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0106
+BONE MCH-forearm_tweak.R par=ORG-forearm.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0288
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/MCH-upper_arm_parent.R infl=1.000 mute=False 
+BONE MCH-forearm_tweak.R.001 par=ORG-forearm.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0288
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/forearm_tweak.R infl=1.000 mute=False 
+    CON COPY_TRANSFORMS 'Copy Transforms.001' tgt=RIG BIPED Light/hand_tweak.R infl=0.500 mute=False 
+    CON DAMPED_TRACK 'Damped Track' tgt=RIG BIPED Light/hand_tweak.R infl=1.000 mute=False 
+BONE MCH-upper_arm_parent_widget.R par=ORG-upper_arm.R def=False bbseg=1 inh_rot=True inh_scale=NONE loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0229
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/root infl=1.000 mute=False 
+BONE MCH-upper_arm_tweak.R.001 par=ORG-upper_arm.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0344
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/upper_arm_tweak.R infl=1.000 mute=False 
+    CON COPY_TRANSFORMS 'Copy Transforms.001' tgt=RIG BIPED Light/forearm_tweak.R infl=0.500 mute=False 
+    CON DAMPED_TRACK 'Damped Track' tgt=RIG BIPED Light/forearm_tweak.R infl=1.000 mute=False 
+BONE DEF-shoulder.R par=ORG-shoulder.R def=True bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=YXZ len=0.1467
+BONE upper_arm_parent.R par=ORG-shoulder.R def=False bbseg=1 inh_rot=True inh_scale=NONE loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0688
+    PROPS {'FK_limb_follow': 0.0, 'IK_FK': 0.0, 'IK_Stretch': 1.0, 'pole_vector': False, 'IK_parent': 1, 'pole_parent': 6}
+BONE MCH-upper_arm_parent.R par=ORG-shoulder.R def=False bbseg=1 inh_rot=True inh_scale=FIX_SHEAR loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0688
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/root infl=1.000 mute=False 
+    CON COPY_ROTATION 'Copy Rotation' tgt=RIG BIPED Light/root infl=0.000 mute=False 
+BONE MCH-hand_fk.R par=forearm_fk.R def=False bbseg=1 inh_rot=True inh_scale=NONE loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0213
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/MCH-upper_arm_parent.R infl=1.000 mute=False 
+BONE MCH-upper_arm_ik_swing.R par=MCH-upper_arm_parent.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0826
+    CON DAMPED_TRACK 'Damped Track' tgt=RIG BIPED Light/MCH-upper_arm_ik_target.R infl=1.000 mute=False 
+BONE upper_arm_ik.R par=MCH-upper_arm_ik_swing.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.100 lock_ik=(False, False, False) rotmode=ZXY len=0.2753
+BONE MCH-forearm_ik.R par=upper_arm_ik.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.100 lock_ik=(False, True, True) rotmode=QUATERNION len=0.2305
+    CON IK 'IK' tgt=RIG BIPED Light/MCH-upper_arm_ik_target.R infl=1.000 mute=False chain=2 stretch=True pole=None/ pole_angle=0.000 iter=500 use_tail=True
+    CON IK 'IK.001' tgt=RIG BIPED Light/MCH-upper_arm_ik_target.R infl=1.000 mute=True chain=2 stretch=True pole=RIG BIPED Light/upper_arm_ik_target.R pole_angle=-1.571 iter=500 use_tail=True
+BONE MCH-upper_arm_tweak.R par=ORG-shoulder.R def=False bbseg=1 inh_rot=True inh_scale=FIX_SHEAR loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0344
+    CON COPY_SCALE 'Copy Scale' tgt=RIG BIPED Light/MCH-upper_arm_parent.R infl=1.000 mute=False 
+    CON COPY_LOCATION 'Copy Location' tgt=RIG BIPED Light/ORG-upper_arm.R infl=1.000 mute=False 
+    CON DAMPED_TRACK 'Damped Track' tgt=RIG BIPED Light/ORG-upper_arm.R infl=1.000 mute=False 
+BONE DEF-upper_arm.R par=ORG-shoulder.R def=True bbseg=10 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1377
+    BBONE handles=AUTO/None AUTO/None ease=0.0/1.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/upper_arm_tweak.R infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/upper_arm_tweak.R.001 infl=1.000 mute=False rest_len=0.1377 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-upper_arm.R.001 par=DEF-upper_arm.R def=True bbseg=10 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1377
+    BBONE handles=AUTO/None AUTO/None ease=1.0/0.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/upper_arm_tweak.R.001 infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/forearm_tweak.R infl=1.000 mute=False rest_len=0.1377 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-forearm.R par=DEF-upper_arm.R.001 def=True bbseg=10 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1152
+    BBONE handles=AUTO/None AUTO/None ease=0.0/1.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/forearm_tweak.R infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/forearm_tweak.R.001 infl=1.000 mute=False rest_len=0.1152 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-forearm.R.001 par=DEF-forearm.R def=True bbseg=10 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1152
+    BBONE handles=AUTO/None AUTO/None ease=1.0/0.0 roll=/
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/forearm_tweak.R.001 infl=1.000 mute=False 
+    CON STRETCH_TO 'Stretch To' tgt=RIG BIPED Light/hand_tweak.R infl=1.000 mute=False rest_len=0.1152 volume=VOLUME_XZX keep_axis=SWING_Y
+BONE DEF-hand.R par=DEF-forearm.R.001 def=True bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0850
+    CON COPY_TRANSFORMS 'Copy Transforms' tgt=RIG BIPED Light/hand_tweak.R infl=1.000 mute=False 
+BONE DEF-breast.L par=ORG-breast.L def=True bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=YXZ len=0.0950
+BONE DEF-breast.R par=ORG-breast.R def=True bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=YXZ len=0.0950
+BONE MCH-hand_ik.parent.L par=None def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0283
+    CON ARMATURE 'SWITCH_PARENT' tgt=None/ infl=1.000 mute=False 
+BONE hand_ik.L par=MCH-hand_ik.parent.L def=False bbseg=1 inh_rot=True inh_scale=AVERAGE loc_local=False ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0850
+BONE MCH-upper_arm_ik_target.L par=hand_ik.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0850
+    CON COPY_LOCATION 'Copy Location' tgt=RIG BIPED Light/hand_ik.L infl=1.000 mute=False 
+    CON LIMIT_DISTANCE 'Limit Distance' tgt=RIG BIPED Light/MCH-upper_arm_parent.L infl=0.000 mute=False dist=0.5235 mode=LIMITDIST_INSIDE
+BONE MCH-upper_arm_ik_target.parent.L par=None def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0210
+    CON ARMATURE 'SWITCH_PARENT' tgt=None/ infl=1.000 mute=False 
+BONE upper_arm_ik_target.L par=MCH-upper_arm_ik_target.parent.L def=False bbseg=1 inh_rot=True inh_scale=AVERAGE loc_local=False ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0631
+BONE MCH-hand_ik.parent.R par=None def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0283
+    CON ARMATURE 'SWITCH_PARENT' tgt=None/ infl=1.000 mute=False 
+BONE hand_ik.R par=MCH-hand_ik.parent.R def=False bbseg=1 inh_rot=True inh_scale=AVERAGE loc_local=False ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0850
+BONE MCH-upper_arm_ik_target.R par=hand_ik.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0850
+    CON COPY_LOCATION 'Copy Location' tgt=RIG BIPED Light/hand_ik.R infl=1.000 mute=False 
+    CON LIMIT_DISTANCE 'Limit Distance' tgt=RIG BIPED Light/MCH-upper_arm_parent.R infl=0.000 mute=False dist=0.5235 mode=LIMITDIST_INSIDE
+BONE MCH-upper_arm_ik_target.parent.R par=None def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0210
+    CON ARMATURE 'SWITCH_PARENT' tgt=None/ infl=1.000 mute=False 
+BONE upper_arm_ik_target.R par=MCH-upper_arm_ik_target.parent.R def=False bbseg=1 inh_rot=True inh_scale=AVERAGE loc_local=False ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0631
+BONE MCH-foot_ik.parent.L par=None def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0545
+    CON ARMATURE 'SWITCH_PARENT' tgt=None/ infl=1.000 mute=False 
+BONE foot_ik.L par=MCH-foot_ik.parent.L def=False bbseg=1 inh_rot=True inh_scale=AVERAGE loc_local=False ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1636
+BONE foot_spin_ik.L par=foot_ik.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0818
+BONE foot_heel_ik.L par=foot_spin_ik.L def=False bbseg=1 inh_rot=True inh_scale=AVERAGE loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=ZXY len=0.0818
+BONE MCH-foot_roll.L par=MCH-heel.02_roll1.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=ZXY len=0.0409
+BONE MCH-thigh_ik_target.L par=MCH-foot_roll.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1636
+    CON COPY_LOCATION 'Copy Location' tgt=RIG BIPED Light/MCH-foot_roll.L infl=1.000 mute=False 
+    CON LIMIT_DISTANCE 'Limit Distance' tgt=RIG BIPED Light/MCH-thigh_parent.L infl=0.000 mute=False dist=0.8706 mode=LIMITDIST_INSIDE
+BONE toe_ik.L par=MCH-toe_ik_parent.L def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0850
+BONE MCH-thigh_ik_target.parent.L par=None def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0350
+    CON ARMATURE 'SWITCH_PARENT' tgt=None/ infl=1.000 mute=False 
+BONE thigh_ik_target.L par=MCH-thigh_ik_target.parent.L def=False bbseg=1 inh_rot=True inh_scale=AVERAGE loc_local=False ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1050
+BONE MCH-foot_ik.parent.R par=None def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0545
+    CON ARMATURE 'SWITCH_PARENT' tgt=None/ infl=1.000 mute=False 
+BONE foot_ik.R par=MCH-foot_ik.parent.R def=False bbseg=1 inh_rot=True inh_scale=AVERAGE loc_local=False ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1636
+BONE foot_spin_ik.R par=foot_ik.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0818
+BONE foot_heel_ik.R par=foot_spin_ik.R def=False bbseg=1 inh_rot=True inh_scale=AVERAGE loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=ZXY len=0.0818
+BONE MCH-foot_roll.R par=MCH-heel.02_roll1.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=ZXY len=0.0409
+BONE MCH-thigh_ik_target.R par=MCH-foot_roll.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1636
+    CON COPY_LOCATION 'Copy Location' tgt=RIG BIPED Light/MCH-foot_roll.R infl=1.000 mute=False 
+    CON LIMIT_DISTANCE 'Limit Distance' tgt=RIG BIPED Light/MCH-thigh_parent.R infl=0.000 mute=False dist=0.8706 mode=LIMITDIST_INSIDE
+BONE toe_ik.R par=MCH-toe_ik_parent.R def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0850
+BONE MCH-thigh_ik_target.parent.R par=None def=False bbseg=1 inh_rot=True inh_scale=FULL loc_local=True ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.0350
+    CON ARMATURE 'SWITCH_PARENT' tgt=None/ infl=1.000 mute=False 
+BONE thigh_ik_target.R par=MCH-thigh_ik_target.parent.R def=False bbseg=1 inh_rot=True inh_scale=AVERAGE loc_local=False ik_stretch=0.000 lock_ik=(False, False, False) rotmode=QUATERNION len=0.1050
+DRV pose.bones["MCH-upper_arm_parent.L"].constraints["Copy Rotation"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.L"]["FK_limb_follow"]')])]
+DRV pose.bones["upper_arm_ik_target.L"].hide [0] expr=False vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.L"]["pole_vector"]')])]
+DRV pose.bones["VIS_upper_arm_ik_pole.L"].hide [0] expr=False vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.L"]["pole_vector"]')])]
+DRV pose.bones["MCH-upper_arm_ik_target.L"].constraints["Limit Distance"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.L"]["IK_Stretch"]')])]
+DRV pose.bones["MCH-forearm_ik.L"].constraints["IK"].mute [0] expr=False vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.L"]["pole_vector"]')])]
+DRV pose.bones["MCH-forearm_ik.L"].constraints["IK.001"].mute [0] expr=False vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.L"]["pole_vector"]')])]
+DRV pose.bones["ORG-upper_arm.L"].constraints["Copy Transforms.001"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.L"]["IK_FK"]')])]
+DRV pose.bones["ORG-forearm.L"].constraints["Copy Transforms.001"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.L"]["IK_FK"]')])]
+DRV pose.bones["ORG-hand.L"].constraints["Copy Transforms.001"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.L"]["IK_FK"]')])]
+DRV pose.bones["MCH-upper_arm_parent.R"].constraints["Copy Rotation"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.R"]["FK_limb_follow"]')])]
+DRV pose.bones["upper_arm_ik_target.R"].hide [0] expr=False vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.R"]["pole_vector"]')])]
+DRV pose.bones["VIS_upper_arm_ik_pole.R"].hide [0] expr=False vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.R"]["pole_vector"]')])]
+DRV pose.bones["MCH-upper_arm_ik_target.R"].constraints["Limit Distance"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.R"]["IK_Stretch"]')])]
+DRV pose.bones["MCH-forearm_ik.R"].constraints["IK"].mute [0] expr=False vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.R"]["pole_vector"]')])]
+DRV pose.bones["MCH-forearm_ik.R"].constraints["IK.001"].mute [0] expr=False vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.R"]["pole_vector"]')])]
+DRV pose.bones["ORG-upper_arm.R"].constraints["Copy Transforms.001"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.R"]["IK_FK"]')])]
+DRV pose.bones["ORG-forearm.R"].constraints["Copy Transforms.001"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.R"]["IK_FK"]')])]
+DRV pose.bones["ORG-hand.R"].constraints["Copy Transforms.001"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.R"]["IK_FK"]')])]
+DRV pose.bones["MCH-ROT-neck"].constraints["Copy Rotation"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["torso"]["neck_follow"]')])]
+DRV pose.bones["MCH-ROT-head"].constraints["Copy Rotation"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["torso"]["head_follow"]')])]
+DRV pose.bones["MCH-thigh_parent.L"].constraints["Copy Rotation"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["FK_limb_follow"]')])]
+DRV pose.bones["thigh_ik_target.L"].hide [0] expr=False vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["pole_vector"]')])]
+DRV pose.bones["VIS_thigh_ik_pole.L"].hide [0] expr=False vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["pole_vector"]')])]
+DRV pose.bones["MCH-thigh_ik_target.L"].constraints["Limit Distance"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["IK_Stretch"]')])]
+DRV pose.bones["MCH-shin_ik.L"].constraints["IK"].mute [0] expr=False vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["pole_vector"]')])]
+DRV pose.bones["MCH-shin_ik.L"].constraints["IK.001"].mute [0] expr=False vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["pole_vector"]')])]
+DRV pose.bones["ORG-thigh.L"].constraints["Copy Transforms.001"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["IK_FK"]')])]
+DRV pose.bones["ORG-shin.L"].constraints["Copy Transforms.001"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["IK_FK"]')])]
+DRV pose.bones["ORG-foot.L"].constraints["Copy Transforms.001"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["IK_FK"]')])]
+DRV pose.bones["ORG-toe.L"].constraints["Copy Transforms.001"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["IK_FK"]')])]
+DRV pose.bones["MCH-thigh_parent.R"].constraints["Copy Rotation"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["FK_limb_follow"]')])]
+DRV pose.bones["thigh_ik_target.R"].hide [0] expr=False vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["pole_vector"]')])]
+DRV pose.bones["VIS_thigh_ik_pole.R"].hide [0] expr=False vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["pole_vector"]')])]
+DRV pose.bones["MCH-thigh_ik_target.R"].constraints["Limit Distance"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["IK_Stretch"]')])]
+DRV pose.bones["MCH-shin_ik.R"].constraints["IK"].mute [0] expr=False vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["pole_vector"]')])]
+DRV pose.bones["MCH-shin_ik.R"].constraints["IK.001"].mute [0] expr=False vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["pole_vector"]')])]
+DRV pose.bones["ORG-thigh.R"].constraints["Copy Transforms.001"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["IK_FK"]')])]
+DRV pose.bones["ORG-shin.R"].constraints["Copy Transforms.001"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["IK_FK"]')])]
+DRV pose.bones["ORG-foot.R"].constraints["Copy Transforms.001"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["IK_FK"]')])]
+DRV pose.bones["ORG-toe.R"].constraints["Copy Transforms.001"].influence [0] expr=1.0 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["IK_FK"]')])]
+DRV pose.bones["MCH-upper_arm_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[0].weight [0] expr=var == 1 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-upper_arm_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[1].weight [0] expr=var == 2 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-upper_arm_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[2].weight [0] expr=var == 3 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-upper_arm_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[3].weight [0] expr=var == 4 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-upper_arm_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[4].weight [0] expr=var == 5 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-upper_arm_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[5].weight [0] expr=var == 6 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-upper_arm_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[6].weight [0] expr=var == 7 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-upper_arm_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[0].weight [0] expr=var == 1 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-upper_arm_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[1].weight [0] expr=var == 2 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-upper_arm_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[2].weight [0] expr=var == 3 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-upper_arm_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[3].weight [0] expr=var == 4 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-upper_arm_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[4].weight [0] expr=var == 5 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-upper_arm_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[5].weight [0] expr=var == 6 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-upper_arm_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[6].weight [0] expr=var == 7 vars=[('var', [('RIG BIPED Light', 'pose.bones["upper_arm_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.L"].constraints["SWITCH_PARENT"].targets[0].weight [0] expr=var == 1 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.L"].constraints["SWITCH_PARENT"].targets[1].weight [0] expr=var == 2 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.L"].constraints["SWITCH_PARENT"].targets[2].weight [0] expr=var == 3 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.L"].constraints["SWITCH_PARENT"].targets[3].weight [0] expr=var == 4 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.L"].constraints["SWITCH_PARENT"].targets[4].weight [0] expr=var == 5 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["IK_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[0].weight [0] expr=var == 1 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[1].weight [0] expr=var == 2 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[2].weight [0] expr=var == 3 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[3].weight [0] expr=var == 4 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[4].weight [0] expr=var == 5 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[5].weight [0] expr=var == 6 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.R"].constraints["SWITCH_PARENT"].targets[0].weight [0] expr=var == 1 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.R"].constraints["SWITCH_PARENT"].targets[1].weight [0] expr=var == 2 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.R"].constraints["SWITCH_PARENT"].targets[2].weight [0] expr=var == 3 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.R"].constraints["SWITCH_PARENT"].targets[3].weight [0] expr=var == 4 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.R"].constraints["SWITCH_PARENT"].targets[4].weight [0] expr=var == 5 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["IK_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[0].weight [0] expr=var == 1 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[1].weight [0] expr=var == 2 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[2].weight [0] expr=var == 3 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[3].weight [0] expr=var == 4 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[4].weight [0] expr=var == 5 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[5].weight [0] expr=var == 6 vars=[('var', [('RIG BIPED Light', 'pose.bones["thigh_parent.R"]["pole_parent"]')])]
+IK solver: LEGACY

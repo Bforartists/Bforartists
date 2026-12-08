@@ -1,0 +1,124 @@
+{
+ "same": [
+  {
+   "case": "reach 1.00 fk",
+   "frozen_mm": 0.0011500248326162606,
+   "fixed_mm": 0.0011500248326162606
+  },
+  {
+   "case": "reach 1.00 ik",
+   "frozen_mm": 14.868299581082404,
+   "fixed_mm": 14.868299581082404
+  },
+  {
+   "case": "crouch 1.00 fk",
+   "frozen_mm": 0.002237123925410731,
+   "fixed_mm": 0.002237123925410731
+  },
+  {
+   "case": "crouch 1.00 ik",
+   "frozen_mm": 24.521370002255136,
+   "fixed_mm": 24.521370002255136
+  },
+  {
+   "case": "knee 1.00 ik",
+   "frozen_mm": 22.664996604196826,
+   "fixed_mm": 22.664996604196826
+  }
+ ],
+ "childof": [
+  {
+   "case": "crouch 1.00 ik",
+   "frozen_hand_R_mm": 562.0959827089235,
+   "fixed_hand_R_mm": 0.000782343681566527,
+   "frozen_max": 562.0959873051471,
+   "fixed_max": 24.521370002255136,
+   "fixed_updates": 4,
+   "fixed_settled": true
+  },
+  {
+   "case": "reach 1.00 ik",
+   "frozen_hand_R_mm": 66.54573745418797,
+   "fixed_hand_R_mm": 0.09523412496931198,
+   "frozen_max": 66.54575733496522,
+   "fixed_max": 14.873074646502944,
+   "fixed_updates": 4,
+   "fixed_settled": true
+  },
+  {
+   "case": "twist 1.00 ik",
+   "frozen_hand_R_mm": 160.22912830081572,
+   "fixed_hand_R_mm": 0.0003386202493550257,
+   "frozen_max": 160.22913330160358,
+   "fixed_max": 20.908339752993438,
+   "fixed_updates": 4,
+   "fixed_settled": true
+  }
+ ],
+ "ik_stretch_report": [
+  {
+   "owner": "MCH-shin_ik.L",
+   "constraint": "IK.001",
+   "use_stretch": true,
+   "chain": [
+    [
+     "MCH-shin_ik.L",
+     0.1
+    ],
+    [
+     "thigh_ik.L",
+     0.1
+    ]
+   ],
+   "can_change_length": true
+  },
+  {
+   "owner": "MCH-shin_ik.R",
+   "constraint": "IK.001",
+   "use_stretch": true,
+   "chain": [
+    [
+     "MCH-shin_ik.R",
+     0.1
+    ],
+    [
+     "thigh_ik.R",
+     0.1
+    ]
+   ],
+   "can_change_length": true
+  },
+  {
+   "owner": "MCH-forearm_ik.L",
+   "constraint": "IK.001",
+   "use_stretch": true,
+   "chain": [
+    [
+     "MCH-forearm_ik.L",
+     0.1
+    ],
+    [
+     "upper_arm_ik.L",
+     0.1
+    ]
+   ],
+   "can_change_length": true
+  },
+  {
+   "owner": "MCH-forearm_ik.R",
+   "constraint": "IK.001",
+   "use_stretch": true,
+   "chain": [
+    [
+     "MCH-forearm_ik.R",
+     0.1
+    ],
+    [
+     "upper_arm_ik.R",
+     0.1
+    ]
+   ],
+   "can_change_length": true
+  }
+ ]
+}

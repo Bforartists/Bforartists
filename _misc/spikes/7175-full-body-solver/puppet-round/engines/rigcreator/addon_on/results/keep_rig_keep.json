@@ -1,0 +1,68 @@
+{
+ "cases": {
+  "keys made with the rig's own controls (FK)": {
+   "controls_written": 22,
+   "controls_changed": 8,
+   "frame5_pinned_limb_joints_mm": 0.21905737645040801,
+   "frame5_all_joints_mm": 13.880282676258716,
+   "frame5_mesh_mm": 16.764720304835343,
+   "frame11_pinned_limb_joints_mm": 0.3728018572257628,
+   "frame11_all_joints_mm": 42.34633575053944,
+   "frame11_mesh_mm": 47.39237650275259,
+   "frame16_pinned_limb_joints_mm": 0.5136330860961712,
+   "frame16_all_joints_mm": 22.90024653211504,
+   "frame16_mesh_mm": 24.084321463090745
+  },
+  "same keys, keys inserted at the drag frame, no drag": {
+   "controls_written": 22,
+   "controls_changed": 0,
+   "frame5_pinned_limb_joints_mm": 0.0005331201499700045,
+   "frame5_all_joints_mm": 0.001998311831264521,
+   "frame5_mesh_mm": 0.004045219302405632,
+   "frame11_pinned_limb_joints_mm": 0.0,
+   "frame11_all_joints_mm": 0.0,
+   "frame11_mesh_mm": 0.0,
+   "frame16_pinned_limb_joints_mm": 0.003815744859676044,
+   "frame16_all_joints_mm": 0.003991286526389887,
+   "frame16_mesh_mm": 0.007327539011259289
+  },
+  "keys made by the puppet (FK)": {
+   "controls_written": 22,
+   "controls_changed": 8,
+   "frame5_pinned_limb_joints_mm": 0.09414847509906338,
+   "frame5_all_joints_mm": 24.075770926655174,
+   "frame5_mesh_mm": 25.864844559832207,
+   "frame11_pinned_limb_joints_mm": 0.3505190997114207,
+   "frame11_all_joints_mm": 61.086951224604405,
+   "frame11_mesh_mm": 65.70386005926468,
+   "frame16_pinned_limb_joints_mm": 0.24339676202254348,
+   "frame16_all_joints_mm": 27.866772188082717,
+   "frame16_mesh_mm": 29.853469205410427
+  }
+ },
+ "pinned_limb_joints": [
+  "thigh_L",
+  "shin_L",
+  "foot_L",
+  "toe_L",
+  "thigh_R",
+  "shin_R",
+  "foot_R",
+  "toe_R"
+ ],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rigcreator__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/engines/rigcreator/code_on",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "rig_tests_py_sha256": "bbe5a33bc56a4c172068544000b3efd1aca71ac0d34b86325410745a6ea81fb9",
+  "map": "map_same_as_off.json",
+  "map_sha256": "b26759e5ab508bb15fb07004964eb2e19b420c44f487d0ff032b8cd0b1e72659",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

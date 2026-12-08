@@ -1,0 +1,2 @@
+2026-12-08 16:33  rigcreator__biped_light.json: joint farm_L hinge axis "chain_normal" -> [-0.00165, -0.02536, 0.99968] (the control fk_arm_L.002 turns it about this axis; the old axis was 11.0 deg off)
+2026-12-08 16:33  rigcreator__biped_light.json: joint farm_R hinge axis "chain_normal" -> [0.00165, -0.02537, 0.99968] (the control fk_arm_R.002 turns it about this axis; the old axis was 11.0 deg off)

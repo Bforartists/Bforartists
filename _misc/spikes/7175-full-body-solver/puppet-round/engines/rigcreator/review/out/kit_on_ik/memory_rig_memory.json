@@ -1,0 +1,125 @@
+{
+ "rows": [
+  {
+   "edit": "no edit",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 0.005820539314299822,
+   "mesh_moved_mm": 0.004070124728578734
+  },
+  {
+   "edit": "unwritten body control #0 turned 30 deg about its axis nearest to up",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 0.005820539314299822,
+   "mesh_moved_mm": 0.004070124728578734
+  },
+  {
+   "edit": "unwritten body control #1 turned 30 deg about its axis nearest to up",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 0.005820539314299822,
+   "mesh_moved_mm": 0.004070124728578734
+  },
+  {
+   "edit": "unwritten body control #2 moved 0.2 m forward",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 0.004587622359395027,
+   "mesh_moved_mm": 0.0053738274943409565
+  },
+  {
+   "edit": "unwritten body control #2 turned 30 deg about its axis nearest to up",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 0.0053961132653057575,
+   "mesh_moved_mm": 0.005765286033237441
+  },
+  {
+   "edit": "armature object moved 0.3 m",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 0.005723287351429462,
+   "mesh_moved_mm": 0.003841177157156827
+  },
+  {
+   "edit": "armature object turned 30 deg about up",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 0.01030522771179676,
+   "mesh_moved_mm": 0.008337055288336713
+  }
+ ],
+ "worst_rig_mm": 0.01030522771179676,
+ "worst_mesh_mm": 0.008337055288336713,
+ "n_edits": 7,
+ "edits_where_remembered_pose_was_still_used": [
+  "unwritten body control #0 turned 30 deg about its axis nearest to up",
+  "unwritten body control #1 turned 30 deg about its axis nearest to up"
+ ],
+ "outer_controls": [
+  "rot_ik_leg_L",
+  "rot_ik_leg_R",
+  "Root_move.002"
+ ],
+ "outer_controls_found": [
+  [
+   "rot_ik_leg_L",
+   "turn"
+  ],
+  [
+   "rot_ik_leg_R",
+   "turn"
+  ],
+  [
+   "Root_move.002",
+   "move"
+  ],
+  [
+   "Root_move.002",
+   "turn"
+  ],
+  [
+   "Root_move.001",
+   "move"
+  ],
+  [
+   "Root_move.001",
+   "turn"
+  ],
+  [
+   "root_rotation",
+   "turn"
+  ],
+  [
+   "Root_move",
+   "move"
+  ],
+  [
+   "Root_move",
+   "turn"
+  ],
+  [
+   "shoulders",
+   "move"
+  ],
+  [
+   "shoulders",
+   "turn"
+  ],
+  [
+   "cont_spine.004",
+   "move"
+  ]
+ ],
+ "properties_tried": [],
+ "unwritten_controls_tried": [],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rigcreator__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/engines/rigcreator/review/frozen",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "rig_tests_py_sha256": "bbe5a33bc56a4c172068544000b3efd1aca71ac0d34b86325410745a6ea81fb9",
+  "map": "map_ik.json",
+  "map_sha256": "c13ff4dc0603a23222f638d78b796d3b732e65bb5cb1a0774b70ed46c46ab6e7",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

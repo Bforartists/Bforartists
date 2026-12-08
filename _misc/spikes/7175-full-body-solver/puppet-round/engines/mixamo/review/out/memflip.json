@@ -1,0 +1,278 @@
+{
+ "memory": [
+  {
+   "mode": "IK",
+   "edit": "no edit",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": true,
+   "touch_rig_mm": 0.011631920002400875,
+   "touch_mesh_mm": 0.010864131997547474
+  },
+  {
+   "mode": "IK",
+   "edit": "Ctrl_Foot_01_Left turned X 20",
+   "edit_moved_rig_mm": 139.0890655517578,
+   "remembered_pose_used": false,
+   "touch_rig_mm": 0.01155531033873558,
+   "touch_mesh_mm": 0.008809913815044963
+  },
+  {
+   "mode": "IK",
+   "edit": "Ctrl_FootRoll_Cursor_Left moved forward 50 mm",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": true,
+   "touch_rig_mm": 0.011631920002400875,
+   "touch_mesh_mm": 0.010864131997547474
+  },
+  {
+   "mode": "IK",
+   "edit": "Ctrl_FootRoll_Cursor_Left moved sideways 50 mm",
+   "edit_moved_rig_mm": 25.354595184326172,
+   "remembered_pose_used": false,
+   "touch_rig_mm": 0.01155531033873558,
+   "touch_mesh_mm": 0.008809913815044963
+  },
+  {
+   "mode": "IK",
+   "edit": "Ctrl_Master moved 0.2 m",
+   "edit_moved_rig_mm": 200.02365112304688,
+   "remembered_pose_used": false,
+   "touch_rig_mm": 0.019223397597670555,
+   "touch_mesh_mm": 0.019746776831779573
+  },
+  {
+   "mode": "IK",
+   "edit": "leg switches set to 0.5",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": false,
+   "touch_rig_mm": 0.14107529819011688,
+   "touch_mesh_mm": 0.14404053980601297
+  },
+  {
+   "mode": "IK",
+   "edit": "Ctrl_Hand_IK_Left moved 0.1 m (written control, other arm)",
+   "edit_moved_rig_mm": 98.07862091064453,
+   "remembered_pose_used": false,
+   "touch_rig_mm": 0.0038221406284719706,
+   "touch_mesh_mm": 0.0028490556485949296
+  },
+  {
+   "mode": "IK",
+   "edit": "Ctrl_Arm_FK_Left turned Z 30 (FK control of an IK arm)",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": true,
+   "touch_rig_mm": 0.011631920002400875,
+   "touch_mesh_mm": 0.010864131997547474
+  },
+  {
+   "mode": "FK",
+   "edit": "no edit",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": true,
+   "touch_rig_mm": 0.003814697265625,
+   "touch_mesh_mm": 0.0036658067993366613
+  },
+  {
+   "mode": "FK",
+   "edit": "Ctrl_Foot_01_Left turned X 20",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": true,
+   "touch_rig_mm": 0.000476837158203125,
+   "touch_mesh_mm": 0.0005964653956778477
+  },
+  {
+   "mode": "FK",
+   "edit": "Ctrl_FootRoll_Cursor_Left moved forward 50 mm",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": true,
+   "touch_rig_mm": 0.000476837158203125,
+   "touch_mesh_mm": 0.0005964653956778477
+  },
+  {
+   "mode": "FK",
+   "edit": "Ctrl_FootRoll_Cursor_Left moved sideways 50 mm",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": true,
+   "touch_rig_mm": 0.000476837158203125,
+   "touch_mesh_mm": 0.0005964653956778477
+  },
+  {
+   "mode": "FK",
+   "edit": "Ctrl_Master moved 0.2 m",
+   "edit_moved_rig_mm": 200.00076293945312,
+   "remembered_pose_used": false,
+   "touch_rig_mm": 1.30385160446167e-05,
+   "touch_mesh_mm": 0.0001228781230931777
+  },
+  {
+   "mode": "FK",
+   "edit": "leg switches set to 0.5",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": false,
+   "touch_rig_mm": 0.003933906555175781,
+   "touch_mesh_mm": 0.006242590748617865
+  },
+  {
+   "mode": "FK",
+   "edit": "Ctrl_Hand_IK_Left moved 0.1 m (written control, other arm)",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": true,
+   "touch_rig_mm": 0.000476837158203125,
+   "touch_mesh_mm": 0.0005964653956778477
+  },
+  {
+   "mode": "FK",
+   "edit": "Ctrl_Arm_FK_Left turned Z 30 (FK control of an IK arm)",
+   "edit_moved_rig_mm": 305.419921875,
+   "remembered_pose_used": false,
+   "touch_rig_mm": 1.30385160446167e-05,
+   "touch_mesh_mm": 0.00013328003749250113
+  }
+ ],
+ "flip": [
+  {
+   "case": "FK rest -> write ik",
+   "write_mode": "ik",
+   "switches_flipped": 4,
+   "rig_mm": 0.08068052679300308,
+   "mesh_mm": 0.0717584402248957,
+   "worst_joint_turn": [
+    "hips",
+    0.0
+   ],
+   "clamp": null
+  },
+  {
+   "case": "FK elbow natural 40 -> ik",
+   "write_mode": "ik",
+   "switches_flipped": 4,
+   "rig_mm": 0.08068052679300308,
+   "mesh_mm": 0.09993743904333678,
+   "worst_joint_turn": [
+    "hips",
+    0.0
+   ],
+   "clamp": null
+  },
+  {
+   "case": "FK elbow natural 40 + forearm twist Y 60 -> ik",
+   "write_mode": "ik",
+   "switches_flipped": 4,
+   "rig_mm": 23.52182388305664,
+   "mesh_mm": 94.7102680839549,
+   "worst_joint_turn": [
+    "farm_R",
+    60.1
+   ],
+   "clamp": null
+  },
+  {
+   "case": "FK elbow back-bent 25 -> ik",
+   "write_mode": "ik",
+   "switches_flipped": 4,
+   "rig_mm": 102.37897491455078,
+   "mesh_mm": 139.97443877860843,
+   "worst_joint_turn": [
+    "farm_R",
+    18.8
+   ],
+   "clamp": null
+  },
+  {
+   "case": "FK knee natural 40 -> ik",
+   "write_mode": "ik",
+   "switches_flipped": 4,
+   "rig_mm": 0.10224731266498566,
+   "mesh_mm": 0.09348759308552537,
+   "worst_joint_turn": [
+    "hips",
+    0.0
+   ],
+   "clamp": null
+  },
+  {
+   "case": "FK knee back-bent 20 -> ik",
+   "write_mode": "ik",
+   "switches_flipped": 4,
+   "rig_mm": 136.1672821044922,
+   "mesh_mm": 135.96562694114863,
+   "worst_joint_turn": [
+    "shin_L",
+    14.6
+   ],
+   "clamp": null
+  },
+  {
+   "case": "FK wrist turned X 30 -> ik",
+   "write_mode": "ik",
+   "switches_flipped": 4,
+   "rig_mm": 0.08068052679300308,
+   "mesh_mm": 0.0717584402248957,
+   "worst_joint_turn": [
+    "hips",
+    0.0
+   ],
+   "clamp": null
+  },
+  {
+   "case": "IK rest -> write fk",
+   "write_mode": "fk",
+   "switches_flipped": 4,
+   "rig_mm": 0.08106289803981781,
+   "mesh_mm": 0.07213714467932962,
+   "worst_joint_turn": [
+    "hips",
+    0.0
+   ],
+   "clamp": null
+  },
+  {
+   "case": "IK hand moved, elbow bent -> fk",
+   "write_mode": "fk",
+   "switches_flipped": 4,
+   "rig_mm": 0.08416716754436493,
+   "mesh_mm": 0.11687003048506182,
+   "worst_joint_turn": [
+    "hips",
+    0.0
+   ],
+   "clamp": null
+  },
+  {
+   "case": "IK arm pole in front (elbow forward) -> fk",
+   "write_mode": "fk",
+   "switches_flipped": 4,
+   "rig_mm": 166.37733459472656,
+   "mesh_mm": 272.544428197803,
+   "worst_joint_turn": [
+    "hand_R",
+    83.0
+   ],
+   "clamp": null
+  },
+  {
+   "case": "IK foot roll used -> fk",
+   "write_mode": "fk",
+   "switches_flipped": 4,
+   "rig_mm": 0.08115202933549881,
+   "mesh_mm": 0.07227451753312956,
+   "worst_joint_turn": [
+    "hips",
+    0.0
+   ],
+   "clamp": null
+  },
+  {
+   "case": "IK foot target pulled down 148 mm (gap) -> fk",
+   "write_mode": "fk",
+   "switches_flipped": 4,
+   "rig_mm": 0.08067572116851807,
+   "mesh_mm": 0.07218523534439006,
+   "worst_joint_turn": [
+    "hips",
+    0.0
+   ],
+   "clamp": null
+  }
+ ]
+}

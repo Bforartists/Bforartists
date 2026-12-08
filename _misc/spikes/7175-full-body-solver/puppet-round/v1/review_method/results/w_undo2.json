@@ -1,0 +1,68 @@
+{
+ "info": {
+  "blender": "5.4.0 Alpha"
+ },
+ "control_ops": {
+  "empties_after_ops": [
+   0,
+   1,
+   2,
+   3
+  ],
+  "empties_after_each_undo": [
+   0,
+   "undo failed: Operator bpy.ops.ed.undo.poll() failed, context is incorrect",
+   "undo failed: Operator bpy.ops.ed.undo.poll() failed, context is incorrect"
+  ]
+ },
+ "puppet_undo": [
+  {
+   "undo": 1,
+   "ms": 18.294599998625927,
+   "frame": 1,
+   "vs_expected": {
+    "mm": 0.0,
+    "worst": "hips",
+    "deg": 0.040095181331293056
+   },
+   "vs_after_last_drag": {
+    "mm": 1716.8411334637287,
+    "worst": "hand_end_R",
+    "deg": 125.45823412056976
+   },
+   "keys": 235
+  },
+  {
+   "undo": 2,
+   "ms": 17.619700010982342,
+   "frame": 1,
+   "vs_expected": {
+    "mm": 1866.7580843457258,
+    "worst": "hand_end_R",
+    "deg": 128.98419781167496
+   },
+   "vs_after_last_drag": {
+    "mm": 1716.8411334637287,
+    "worst": "hand_end_R",
+    "deg": 125.45823412056976
+   },
+   "keys": 235
+  },
+  {
+   "undo": 3,
+   "ms": 16.286099998978898,
+   "frame": 1,
+   "vs_expected": {
+    "mm": 866.8809302504164,
+    "worst": "hand_end_R",
+    "deg": 64.82746796110881
+   },
+   "vs_after_last_drag": {
+    "mm": 626.6861863906712,
+    "worst": "hand_end_L",
+    "deg": 50.674096932817186
+   },
+   "keys": 235
+  }
+ ]
+}

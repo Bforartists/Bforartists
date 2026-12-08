@@ -1,0 +1,47 @@
+{
+ "rest IK legs": {
+  "L": {
+   "foot_to_IK_Foot_control_mm": 0.00047736073611304164,
+   "foot_to_IK_M_Foot_mm": 2.2351741790771484e-05
+  },
+  "R": {
+   "foot_to_IK_Foot_control_mm": 0.000479680864373222,
+   "foot_to_IK_M_Foot_mm": 5.21540641784668e-05
+  },
+  "feet_moved_by_rig_alone_mm": {
+   "L": 2.9802322387695312e-05,
+   "R": 0.0
+  },
+  "torso_head_moved_mm": 89.4000015258789
+ },
+ "HIP-Spine X 20, IK spine, IK legs": {
+  "L": {
+   "foot_to_IK_Foot_control_mm": 16.545211791992188,
+   "foot_to_IK_M_Foot_mm": 0.0019080614438280463
+  },
+  "R": {
+   "foot_to_IK_Foot_control_mm": 16.545024871826172,
+   "foot_to_IK_M_Foot_mm": 5.21540641784668e-05
+  },
+  "feet_moved_by_rig_alone_mm": {
+   "L": 16.544958114624023,
+   "R": 16.544958114624023
+  },
+  "torso_head_moved_mm": 89.4000015258789
+ },
+ "HIP-Spine X 20, FK spine, IK legs": {
+  "L": {
+   "foot_to_IK_Foot_control_mm": 16.545211791992188,
+   "foot_to_IK_M_Foot_mm": 0.0019080614438280463
+  },
+  "R": {
+   "foot_to_IK_Foot_control_mm": 16.545024871826172,
+   "foot_to_IK_M_Foot_mm": 5.21540641784668e-05
+  },
+  "feet_moved_by_rig_alone_mm": {
+   "L": 16.544958114624023,
+   "R": 16.544958114624023
+  },
+  "torso_head_moved_mm": 89.4000015258789
+ }
+}

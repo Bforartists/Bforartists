@@ -1,0 +1,1 @@
+No corrections were needed: check_map first run reported problems = [] (all hinge axes within 0.1 deg, no fixed joint with a control). The map was kept as first drafted.

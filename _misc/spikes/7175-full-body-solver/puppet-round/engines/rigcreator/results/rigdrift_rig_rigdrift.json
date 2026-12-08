@@ -1,0 +1,35 @@
+{
+ "rows": {
+  "remembered|hand": {
+   "drift_mm": 51.876310725601684,
+   "rereads": 1
+  },
+  "remembered|foot": {
+   "drift_mm": 16.095140219469478,
+   "rereads": 1
+  },
+  "re-read|hand": {
+   "drift_mm": 52.71243916432977,
+   "rereads": 400
+  },
+  "re-read|foot": {
+   "drift_mm": 16.139591511655336,
+   "rereads": 400
+  }
+ },
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rigcreator__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/engines/rigcreator/code",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "rig_tests_py_sha256": "bbe5a33bc56a4c172068544000b3efd1aca71ac0d34b86325410745a6ea81fb9",
+  "map": "rigcreator__biped_light.json",
+  "map_sha256": "b26759e5ab508bb15fb07004964eb2e19b420c44f487d0ff032b8cd0b1e72659",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

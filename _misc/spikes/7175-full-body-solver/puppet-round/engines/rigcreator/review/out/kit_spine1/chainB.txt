@@ -1,0 +1,2 @@
+exit 0 s_pinned
+exit 0 s_fit

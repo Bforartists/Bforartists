@@ -1,0 +1,72 @@
+{
+ "drag|rest_fk|hand_R": {
+  "drag_joint_miss_rig_mm": 0.01892121743813536,
+  "feet_moved_rig_mm": 0.0009722383208929848,
+  "rig_vs_skeleton_dragged_mm": 0.000378614877882229
+ },
+ "drag|rest_fk|hips": {
+  "drag_joint_miss_rig_mm": 1.327417691512349,
+  "feet_moved_rig_mm": 0.003744611702301819,
+  "rig_vs_skeleton_dragged_mm": 0.0015476420790244594
+ },
+ "drag|rest_ik|hand_R": {
+  "drag_joint_miss_rig_mm": 0.016321952582291143,
+  "feet_moved_rig_mm": 0.0025554758325868478,
+  "rig_vs_skeleton_dragged_mm": 0.034238409164644025
+ },
+ "drag|rest_ik|hips": {
+  "drag_joint_miss_rig_mm": 1.3272984999466797,
+  "feet_moved_rig_mm": 0.09262911194789322,
+  "rig_vs_skeleton_dragged_mm": 0.0015445696728105358
+ },
+ "drag|asym_wrist_fk|hand_R": {
+  "drag_joint_miss_rig_mm": 0.1480774329056503,
+  "feet_moved_rig_mm": 30.850090149083393,
+  "rig_vs_skeleton_dragged_mm": 0.00035353383747975347
+ },
+ "drag|asym_wrist_fk|hips": {
+  "drag_joint_miss_rig_mm": 0.7141844511479511,
+  "feet_moved_rig_mm": 30.85069220673937,
+  "rig_vs_skeleton_dragged_mm": 0.0005846766049372868
+ },
+ "drag|ik_user_pose|hand_R": {
+  "drag_joint_miss_rig_mm": 32.790389492355814,
+  "feet_moved_rig_mm": 32.275881140422484,
+  "rig_vs_skeleton_dragged_mm": 0.1173207601459206
+ },
+ "drag|ik_user_pose|hips": {
+  "drag_joint_miss_rig_mm": 0.5766691621560937,
+  "feet_moved_rig_mm": 32.211747282685955,
+  "rig_vs_skeleton_dragged_mm": 0.0004844368020028808
+ },
+ "drag|keyed_mid_fk|hand_R": {
+  "drag_joint_miss_rig_mm": 0.2336633162843944,
+  "feet_moved_rig_mm": 34.81227753594874,
+  "rig_vs_skeleton_dragged_mm": 0.00024558126645277345
+ },
+ "drag|keyed_mid_fk|hips": {
+  "drag_joint_miss_rig_mm": 0.47719460601042313,
+  "feet_moved_rig_mm": 34.81167591541413,
+  "rig_vs_skeleton_dragged_mm": 0.000935015350239112
+ },
+ "memory|no edit": {
+  "used": true,
+  "rig_mm": 0.0002384422259638086
+ },
+ "memory|root moved 200 mm": {
+  "used": true,
+  "rig_mm": 200.00001525878906
+ },
+ "memory|object moved 300 mm": {
+  "used": true,
+  "rig_mm": 300.0000305175781
+ },
+ "rigdrift|hand": {
+  "mm": 8.650443256429899,
+  "rereads": 1
+ },
+ "rigdrift|foot": {
+  "mm": 16.10262474361596,
+  "rereads": 1
+ }
+}

@@ -1,0 +1,4 @@
+exit 0 k_pinned
+exit 0 k_fit
+exit 0 k_rigdrift
+exit 0 k_drift

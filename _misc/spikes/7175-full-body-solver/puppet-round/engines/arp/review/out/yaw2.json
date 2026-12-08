@@ -1,0 +1,595 @@
+{
+ "bodyrot": [
+  {
+   "mode": "fk",
+   "yaw_deg": 35.0,
+   "mesh_mm": 0.00209720278808584,
+   "controls_changed": {
+    "c_root_master.x": [
+     0.0,
+     35.0
+    ],
+    "c_root.x": [
+     0.0,
+     35.0
+    ],
+    "c_spine_01.x": [
+     0.0,
+     35.0
+    ]
+   }
+  },
+  {
+   "mode": "ik",
+   "yaw_deg": 35.0,
+   "mesh_mm": 0.0021168173370743077,
+   "controls_changed": {
+    "c_root_master.x": [
+     0.0,
+     35.0
+    ],
+    "c_root.x": [
+     0.0,
+     35.0
+    ],
+    "c_spine_01.x": [
+     0.0,
+     35.0
+    ],
+    "c_arms_pole.l": [
+     321.22,
+     0.0
+    ],
+    "c_arms_pole.r": [
+     321.21,
+     0.0
+    ]
+   }
+  },
+  {
+   "mode": "fk",
+   "yaw_deg": 175.0,
+   "mesh_mm": 0.0004339283638763737,
+   "controls_changed": {
+    "c_root_master.x": [
+     0.0,
+     175.0
+    ],
+    "c_root.x": [
+     0.0,
+     175.0
+    ],
+    "c_spine_01.x": [
+     0.0,
+     175.0
+    ]
+   }
+  }
+ ],
+ "euler": [
+  {
+   "case": "turning around: c_root_master.x yaw 150 -> 230 deg, FK",
+   "kind": "keys only",
+   "baseline_step_deg": 5.980648830703506,
+   "baseline_step_mm": 93.98251096656251,
+   "step_deg": 5.980648830703506,
+   "step_mm": 93.98251096656251,
+   "at": 11,
+   "euler_at_11": {
+    "c_root_master.x": [
+     0.0,
+     190.0,
+     0.0
+    ],
+    "c_root.x": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "c_spine_01.x": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "case": "turning around: c_root_master.x yaw 150 -> 230 deg, FK",
+   "kind": "zero-length drag, keyed",
+   "baseline_step_deg": 5.980648830703506,
+   "baseline_step_mm": 93.98251096656251,
+   "step_deg": 59.200595362383794,
+   "step_mm": 890.4008388931883,
+   "at": 16,
+   "euler_at_11": {
+    "c_root_master.x": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "c_root.x": [
+     0.0,
+     170.0,
+     -0.0
+    ],
+    "c_spine_01.x": [
+     -0.2,
+     -170.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "case": "turning around: c_root_master.x yaw 150 -> 230 deg, FK",
+   "kind": "hand drag 0.06 H, keyed",
+   "baseline_step_deg": 5.980648830703506,
+   "baseline_step_mm": 93.98251096656251,
+   "step_deg": 60.449191530939075,
+   "step_mm": 901.4067727262632,
+   "at": 17,
+   "euler_at_11": {
+    "c_root_master.x": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "c_root.x": [
+     -0.0,
+     170.0,
+     -0.0
+    ],
+    "c_spine_01.x": [
+     -2.1,
+     -172.7,
+     1.3
+    ]
+   }
+  },
+  {
+   "case": "turning around: c_root_master.x yaw and both c_foot_ik yaw 150 -> 230, IK",
+   "kind": "keys only",
+   "baseline_step_deg": 24.098462428067723,
+   "baseline_step_mm": 108.44207314846182,
+   "step_deg": 24.098462428067723,
+   "step_mm": 108.44209816479183,
+   "at": 11,
+   "euler_at_11": {
+    "c_root_master.x": [
+     0.0,
+     190.0,
+     0.0
+    ],
+    "c_root.x": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "c_spine_01.x": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "case": "turning around: c_root_master.x yaw and both c_foot_ik yaw 150 -> 230, IK",
+   "kind": "zero-length drag, keyed",
+   "baseline_step_deg": 24.098462428067723,
+   "baseline_step_mm": 108.44207314846182,
+   "step_deg": 144.24804775427188,
+   "step_mm": 243.55011328901125,
+   "at": 19,
+   "euler_at_11": {
+    "c_root_master.x": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "c_root.x": [
+     0.0,
+     170.0,
+     -0.0
+    ],
+    "c_spine_01.x": [
+     -0.2,
+     -170.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "case": "turning around: c_root_master.x yaw and both c_foot_ik yaw 150 -> 230, IK",
+   "kind": "hand drag 0.06 H, keyed",
+   "baseline_step_deg": 24.098462428067723,
+   "baseline_step_mm": 108.44207314846182,
+   "step_deg": 138.71817236145998,
+   "step_mm": 243.55156377156857,
+   "at": 19,
+   "euler_at_11": {
+    "c_root_master.x": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "c_root.x": [
+     -0.0,
+     170.0,
+     0.0
+    ],
+    "c_spine_01.x": [
+     -3.7,
+     -167.5,
+     -3.4
+    ]
+   }
+  },
+  {
+   "case": "small turn: c_root_master.x yaw 10 -> 60, FK",
+   "kind": "keys only",
+   "baseline_step_deg": 3.7380073240412424,
+   "baseline_step_mm": 58.75539849882445,
+   "step_deg": 3.7380073240412424,
+   "step_mm": 58.755438439615894,
+   "at": 12,
+   "euler_at_11": {
+    "c_root_master.x": [
+     0.0,
+     35.0,
+     0.0
+    ],
+    "c_root.x": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "c_spine_01.x": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "case": "small turn: c_root_master.x yaw 10 -> 60, FK",
+   "kind": "zero-length drag, keyed",
+   "baseline_step_deg": 3.7380073240412424,
+   "baseline_step_mm": 58.75539849882445,
+   "step_deg": 3.7004168606928367,
+   "step_mm": 58.169272831675954,
+   "at": 6,
+   "euler_at_11": {
+    "c_root_master.x": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "c_root.x": [
+     -0.0,
+     -35.0,
+     -0.0
+    ],
+    "c_spine_01.x": [
+     0.0,
+     35.0,
+     0.1
+    ]
+   }
+  },
+  {
+   "case": "small turn: c_root_master.x yaw 10 -> 60, FK",
+   "kind": "hand drag 0.06 H, keyed",
+   "baseline_step_deg": 3.7380073240412424,
+   "baseline_step_mm": 58.75539849882445,
+   "step_deg": 4.820198195881774,
+   "step_mm": 74.24136886045135,
+   "at": 6,
+   "euler_at_11": {
+    "c_root_master.x": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "c_root.x": [
+     0.0,
+     -35.0,
+     -0.0
+    ],
+    "c_spine_01.x": [
+     7.3,
+     36.3,
+     9.2
+    ]
+   }
+  },
+  {
+   "case": "head turn: c_head.x yaw (its Y) 60 -> 100, FK",
+   "kind": "keys only",
+   "baseline_step_deg": 2.9900263387760733,
+   "baseline_step_mm": 5.627507279787598,
+   "step_deg": 2.9900263387760733,
+   "step_mm": 5.6274986988187194,
+   "at": 11,
+   "euler_at_11": {
+    "c_root_master.x": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "c_root.x": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "c_spine_01.x": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  {
+   "case": "head turn: c_head.x yaw (its Y) 60 -> 100, FK",
+   "kind": "zero-length drag, keyed",
+   "baseline_step_deg": 2.9900263387760733,
+   "baseline_step_mm": 5.627507279787598,
+   "step_deg": 2.9900263387760733,
+   "step_mm": 5.627514628872656,
+   "at": 12,
+   "euler_at_11": {
+    "c_root_master.x": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "c_root.x": [
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "c_spine_01.x": [
+     0.0,
+     -0.0,
+     -0.0
+    ]
+   }
+  },
+  {
+   "case": "head turn: c_head.x yaw (its Y) 60 -> 100, FK",
+   "kind": "hand drag 0.06 H, keyed",
+   "baseline_step_deg": 2.9900263387760733,
+   "baseline_step_mm": 5.627507279787598,
+   "step_deg": 3.4250840185583837,
+   "step_mm": 15.95059946888067,
+   "at": 9,
+   "euler_at_11": {
+    "c_root_master.x": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "c_root.x": [
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "c_spine_01.x": [
+     1.9,
+     2.6,
+     0.7
+    ]
+   }
+  }
+ ],
+ "yaw": [
+  {
+   "map": "tester",
+   "start": "ik pose (mine)",
+   "yaw": 0,
+   "hips_skeleton_miss_mm": 13.100375214711702,
+   "hand_skeleton_miss_mm": 0.0507279828868984
+  },
+  {
+   "map": "tester",
+   "start": "ik pose (mine)",
+   "yaw": 45,
+   "hips_skeleton_miss_mm": 13.100393263418537,
+   "hand_skeleton_miss_mm": 0.2627874000434843
+  },
+  {
+   "map": "tester",
+   "start": "ik pose (mine)",
+   "yaw": 90,
+   "hips_skeleton_miss_mm": 13.100384154592923,
+   "hand_skeleton_miss_mm": 0.35129023370979956
+  },
+  {
+   "map": "tester",
+   "start": "ik pose (mine)",
+   "yaw": 135,
+   "hips_skeleton_miss_mm": 13.100400041340063,
+   "hand_skeleton_miss_mm": 0.19952988122946055
+  },
+  {
+   "map": "tester",
+   "start": "ik pose (mine)",
+   "yaw": 180,
+   "hips_skeleton_miss_mm": 13.11195476676755,
+   "hand_skeleton_miss_mm": 0.05103192310873702
+  },
+  {
+   "map": "tester",
+   "start": "fk asymmetric (mine)",
+   "yaw": 0,
+   "hips_skeleton_miss_mm": 0.6859246719533467,
+   "hand_skeleton_miss_mm": 0.08911037778044661
+  },
+  {
+   "map": "tester",
+   "start": "fk asymmetric (mine)",
+   "yaw": 45,
+   "hips_skeleton_miss_mm": 0.6859245500297886,
+   "hand_skeleton_miss_mm": 0.16873429267789497
+  },
+  {
+   "map": "tester",
+   "start": "fk asymmetric (mine)",
+   "yaw": 90,
+   "hips_skeleton_miss_mm": 0.6859230296036968,
+   "hand_skeleton_miss_mm": 0.15372797193708954
+  },
+  {
+   "map": "tester",
+   "start": "fk asymmetric (mine)",
+   "yaw": 135,
+   "hips_skeleton_miss_mm": 0.6859229658299366,
+   "hand_skeleton_miss_mm": 0.06333180758850056
+  },
+  {
+   "map": "tester",
+   "start": "fk asymmetric (mine)",
+   "yaw": 180,
+   "hips_skeleton_miss_mm": 0.6858539524179552,
+   "hand_skeleton_miss_mm": 0.0892452382074344
+  },
+  {
+   "map": "tester",
+   "start": "rest",
+   "yaw": 0,
+   "hips_skeleton_miss_mm": 1.3266062071355862,
+   "hand_skeleton_miss_mm": 0.028073087065705802
+  },
+  {
+   "map": "tester",
+   "start": "rest",
+   "yaw": 45,
+   "hips_skeleton_miss_mm": 1.3266063158312755,
+   "hand_skeleton_miss_mm": 0.18049539118878022
+  },
+  {
+   "map": "tester",
+   "start": "rest",
+   "yaw": 90,
+   "hips_skeleton_miss_mm": 1.326605857683856,
+   "hand_skeleton_miss_mm": 0.2665102006617782
+  },
+  {
+   "map": "tester",
+   "start": "rest",
+   "yaw": 135,
+   "hips_skeleton_miss_mm": 1.3266052104875774,
+   "hand_skeleton_miss_mm": 0.1759165502571075
+  },
+  {
+   "map": "tester",
+   "start": "rest",
+   "yaw": 180,
+   "hips_skeleton_miss_mm": 1.326608953989888,
+   "hand_skeleton_miss_mm": 0.028187377655888874
+  },
+  {
+   "map": "no ankle rule",
+   "start": "ik pose (mine)",
+   "yaw": 0,
+   "hips_skeleton_miss_mm": 16.370260284680914,
+   "hand_skeleton_miss_mm": 0.05072798288626576
+  },
+  {
+   "map": "no ankle rule",
+   "start": "ik pose (mine)",
+   "yaw": 45,
+   "hips_skeleton_miss_mm": 16.37028259760004,
+   "hand_skeleton_miss_mm": 0.2627874000416174
+  },
+  {
+   "map": "no ankle rule",
+   "start": "ik pose (mine)",
+   "yaw": 90,
+   "hips_skeleton_miss_mm": 16.370271430171414,
+   "hand_skeleton_miss_mm": 0.35129023371000184
+  },
+  {
+   "map": "no ankle rule",
+   "start": "ik pose (mine)",
+   "yaw": 135,
+   "hips_skeleton_miss_mm": 16.370291096526334,
+   "hand_skeleton_miss_mm": 0.1995298812293723
+  },
+  {
+   "map": "no ankle rule",
+   "start": "ik pose (mine)",
+   "yaw": 180,
+   "hips_skeleton_miss_mm": 16.384617204735036,
+   "hand_skeleton_miss_mm": 0.05103192310911301
+  },
+  {
+   "map": "no ankle rule",
+   "start": "fk asymmetric (mine)",
+   "yaw": 0,
+   "hips_skeleton_miss_mm": 0.6859246719533467,
+   "hand_skeleton_miss_mm": 0.0891103777823333
+  },
+  {
+   "map": "no ankle rule",
+   "start": "fk asymmetric (mine)",
+   "yaw": 45,
+   "hips_skeleton_miss_mm": 0.6859245500297886,
+   "hand_skeleton_miss_mm": 0.16873429267464263
+  },
+  {
+   "map": "no ankle rule",
+   "start": "fk asymmetric (mine)",
+   "yaw": 90,
+   "hips_skeleton_miss_mm": 0.6859230296036968,
+   "hand_skeleton_miss_mm": 0.15372797194075458
+  },
+  {
+   "map": "no ankle rule",
+   "start": "fk asymmetric (mine)",
+   "yaw": 135,
+   "hips_skeleton_miss_mm": 0.6859229658299366,
+   "hand_skeleton_miss_mm": 0.0633318075893586
+  },
+  {
+   "map": "no ankle rule",
+   "start": "fk asymmetric (mine)",
+   "yaw": 180,
+   "hips_skeleton_miss_mm": 0.6858539524179552,
+   "hand_skeleton_miss_mm": 0.08924523820610503
+  },
+  {
+   "map": "no ankle rule",
+   "start": "rest",
+   "yaw": 0,
+   "hips_skeleton_miss_mm": 1.3266062071355862,
+   "hand_skeleton_miss_mm": 0.02807308706171994
+  },
+  {
+   "map": "no ankle rule",
+   "start": "rest",
+   "yaw": 45,
+   "hips_skeleton_miss_mm": 1.3266063158312755,
+   "hand_skeleton_miss_mm": 0.18049539118864996
+  },
+  {
+   "map": "no ankle rule",
+   "start": "rest",
+   "yaw": 90,
+   "hips_skeleton_miss_mm": 1.326605857683856,
+   "hand_skeleton_miss_mm": 0.2665102006618609
+  },
+  {
+   "map": "no ankle rule",
+   "start": "rest",
+   "yaw": 135,
+   "hips_skeleton_miss_mm": 1.3266052104875774,
+   "hand_skeleton_miss_mm": 0.17591655025802944
+  },
+  {
+   "map": "no ankle rule",
+   "start": "rest",
+   "yaw": 180,
+   "hips_skeleton_miss_mm": 1.326608953989888,
+   "hand_skeleton_miss_mm": 0.028187377655888874
+  }
+ ]
+}

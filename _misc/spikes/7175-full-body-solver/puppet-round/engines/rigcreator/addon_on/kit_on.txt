@@ -1,0 +1,23 @@
+exit 0 inspect
+exit 0 c1
+exit 0 r1
+exit 0 h1
+exit 0 t1
+exit 0 f1
+exit 0 t2
+exit 0 q1
+exit 0 d1
+exit 0 d1r
+exit 0 d2
+exit 0 e1
+exit 0 r_touch
+exit 0 d1m
+exit 0 r_memory
+exit 0 r_pinned
+exit 0 r_keep
+exit 0 r_stretch
+exit 0 r_drift
+exit 0 r_rigdrift
+exit 0 r_magnet
+kit finished
+kit total 870 s

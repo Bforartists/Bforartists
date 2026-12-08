@@ -1,0 +1,26 @@
+FROZEN generic code for the puppet mode round trip test (tracker task #7175), frozen 8 December 2026, before anyone runs it on another engine's biped_light.
+Nothing in this list may change. Engine specific facts live only in maps/<engine>__<subject>.json.
+The map for rigify__biped_light is part of the record but is data, not frozen code; it is listed so a reviewer can tell it apart from their own.
+
+sha256 (file, relative to this folder):
+7fac4d8a130a51fb766293e221dbea0e52e6c30bcc67a031bb5b1a5ca495830f *puppet.py
+cc99829afc13fe81b512e5cf7becc9c1ca4e0a9ecffb7a6df36f7d6181176983 *puppet_tests.py
+e18894ec9657ecd509b3b1851fbfe68e401ed01519490242aff2e84bfc8fc0e7 *drag_op.py
+da3b821dc091c83df8c39e3ec351edef601c83a3e47662d2c2279093aa69f856 *drag_run.py
+a60257a82a5b44bc7c2f68734b2ea70d89f99ec990807af7034fc386da8c6266 *run_headless.py
+a219ea7eda163a3a35eb4562f17b8fafcae393f266f135e6c6e0abc5f55fa425 *launch_window.ps1
+fa6f057d1c23695331118f2cd5028dd4a5215578efca246a64ff58afe7422c97 *run_bfa.sh
+ff21490ec43721df697b194e68960a8f868e38b625823394f4f5dc9f0f675622 *inspect_rig.py
+4f2d86830440527b9191d299a2e81979235fe370819e4d0cec8a9306a1a2ee39 *solver/skel.py
+84939558b63dabe51c9b868db8c71e9c9d53e56003b956926179073c4fc0a7d8 *solver/skel2.py
+67b9f112c512c0f3b29064b9bef69fbaf8106f117909cdbb06eead587ac6ef2d *solver/solvers.py
+9f560f04ff4f708b3399e4f7c1023a0f3b38cfcd4a2593fb931d625449fb3ac3 *solver/solver2.py
+aa8cce1c7c29cf057c86e4d9449014365998010f587bb5ea9f4997e396e51cf7 *solver/solver_as.py
+e06be1f0ab9241868a539b42155fb83ff7268e71fa5b20b40b9a235e519e7690 *solver/drags.py
+799f7de6a4819aeb54f94bb1997fd175e062a8a12093ff186c34139bbf59ce3d *solver/drags_gen.py
+
+data (not frozen code):
+4dd4a41109b49bc539e4d72eba7578180e66cd5dc5708172b8a806b1e9c2073b *maps/rigify__biped_light.json
+
+solver/*.py are unmodified copies of the 7175 solver files (branch origin/7175-full-body-solver-settings, settings/code, settings/review/code/solver_as.py, p2/drags_gen.py).
+Not part of the freeze: scratch/ (exploration scripts, contain bone names), make_tables.py (report helper).

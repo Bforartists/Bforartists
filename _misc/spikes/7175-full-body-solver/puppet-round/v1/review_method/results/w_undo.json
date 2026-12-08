@@ -1,0 +1,110 @@
+{
+ "info": {
+  "blender": "5.4.0 Alpha"
+ },
+ "undo_steps": {
+  "steps": [
+   {
+    "tag": "start",
+    "frame": 1,
+    "keys_f1": 0,
+    "keys_f20": 0,
+    "keys_total": 0
+   },
+   {
+    "tag": "after drag hand_R at f1",
+    "frame": 1,
+    "keys_f1": 235,
+    "keys_f20": 0,
+    "keys_total": 235
+   },
+   {
+    "tag": "after drag hips at f20",
+    "frame": 20,
+    "keys_f1": 235,
+    "keys_f20": 235,
+    "keys_total": 470
+   },
+   {
+    "tag": "after drag hand_L at f20",
+    "frame": 20,
+    "keys_f1": 235,
+    "keys_f20": 235,
+    "keys_total": 470
+   },
+   {
+    "tag": "after drag hips at f1",
+    "frame": 1,
+    "keys_f1": 235,
+    "keys_f20": 235,
+    "keys_total": 470
+   }
+  ],
+  "undo": [
+   {
+    "undo": 1,
+    "ms": 16.42439998977352,
+    "frame": 1,
+    "keys_f1": 235,
+    "keys_f20": 235,
+    "keys_total": 470,
+    "expected": {
+     "tag": "after drag hand_L at f20",
+     "keys_f1": 235,
+     "keys_f20": 235,
+     "keys_total": 470
+    },
+    "pose_vs_expected": "frame differs"
+   },
+   {
+    "undo": 2,
+    "ms": 14.028299992787652,
+    "frame": 20,
+    "keys_f1": 235,
+    "keys_f20": 235,
+    "keys_total": 470,
+    "expected": {
+     "tag": "after drag hips at f20",
+     "keys_f1": 235,
+     "keys_f20": 235,
+     "keys_total": 470
+    },
+    "pose_vs_expected": {
+     "mm": 1716.8411351955685,
+     "worst": "hand_end_R",
+     "deg": 125.45823042324166
+    }
+   },
+   {
+    "undo": 3,
+    "ms": 13.315000003785826,
+    "frame": 20,
+    "keys_f1": 235,
+    "keys_f20": 235,
+    "keys_total": 470,
+    "expected": {
+     "tag": "after drag hand_R at f1",
+     "keys_f1": 235,
+     "keys_f20": 0,
+     "keys_total": 235
+    },
+    "pose_vs_expected": "frame differs"
+   },
+   {
+    "undo": 4,
+    "ms": 13.635099996463396,
+    "frame": 20,
+    "keys_f1": 235,
+    "keys_f20": 235,
+    "keys_total": 470,
+    "expected": {
+     "tag": "start",
+     "keys_f1": 0,
+     "keys_f20": 0,
+     "keys_total": 0
+    },
+    "pose_vs_expected": "frame differs"
+   }
+  ]
+ }
+}

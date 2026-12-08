@@ -1,0 +1,59 @@
+{
+ "rows": [
+  {
+   "start": "c_root_master.x turned Z 175 (facing back)",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 3.1179960990584,
+   "clamp_joint": "hips",
+   "touch_mesh_mm": 0.001137184144755537,
+   "touch_rig_mm": 0.0019660498946905136,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.005352483596652746,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.346353301204028,
+    "skeleton_miss_mm": 0.0258712506767026
+   },
+   "hips": {
+    "pinned_feet_mm": 0.8382843732833862,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 87.26954741242992,
+    "skeleton_miss_mm": 87.2695335650696
+   }
+  },
+  {
+   "start": "c_root_master.x turned Z 175 + ik pose",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 109.19330928230971,
+   "clamp_joint": "shin_L",
+   "touch_mesh_mm": 0.0036974102066208896,
+   "touch_rig_mm": 0.003814697265625,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 9.304535865783691,
+    "pinned_feet_deg": 3.029829765233114,
+    "miss_mm": 4.989233119833371,
+    "skeleton_miss_mm": 1.4134682961433236
+   },
+   "hips": {
+    "pinned_feet_mm": 17.575958251953125,
+    "pinned_feet_deg": 5.8155429366044835,
+    "miss_mm": 11.564903491763848,
+    "skeleton_miss_mm": 11.565154498971886
+   }
+  }
+ ],
+ "map": "<work>/engines/arp/review/out/map_var_norule.json"
+}

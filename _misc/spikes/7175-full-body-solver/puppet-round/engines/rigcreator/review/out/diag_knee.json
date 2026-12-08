@@ -1,0 +1,176 @@
+[
+ {
+  "knee_turn_deg": -10.0,
+  "knee_read_clamped_unclamped": {
+   "L": [
+    5.5,
+    10.0
+   ],
+   "R": [
+    5.5,
+    10.0
+   ]
+  },
+  "miss_mm": 89.13095704893861,
+  "skel_miss_mm": 89.13085411731609,
+  "pins_mm": 0.11566711336451223
+ },
+ {
+  "knee_turn_deg": -5.0,
+  "knee_read_clamped_unclamped": {
+   "L": [
+    5.0,
+    5.0
+   ],
+   "R": [
+    5.0,
+    5.0
+   ]
+  },
+  "miss_mm": 1.465567524432603,
+  "skel_miss_mm": 1.4656203703629662,
+  "pins_mm": 0.0021575317141697722
+ },
+ {
+  "knee_turn_deg": -2.0,
+  "knee_read_clamped_unclamped": {
+   "L": [
+    2.0,
+    2.0
+   ],
+   "R": [
+    2.0,
+    2.0
+   ]
+  },
+  "miss_mm": 1.3822950422763824,
+  "skel_miss_mm": 1.3823076838235924,
+  "pins_mm": 0.0023481506828775655
+ },
+ {
+  "knee_turn_deg": -0.5,
+  "knee_read_clamped_unclamped": {
+   "L": [
+    0.5,
+    0.5
+   ],
+   "R": [
+    0.5,
+    0.5
+   ]
+  },
+  "miss_mm": 1.340897031310448,
+  "skel_miss_mm": 1.3410537045742759,
+  "pins_mm": 0.00430733780996057
+ },
+ {
+  "knee_turn_deg": 0.0,
+  "knee_read_clamped_unclamped": {
+   "L": [
+    0.0,
+    0.0
+   ],
+   "R": [
+    0.0,
+    0.0
+   ]
+  },
+  "miss_mm": 1.327417691512349,
+  "skel_miss_mm": 1.3273775086885684,
+  "pins_mm": 0.002110921867724035
+ },
+ {
+  "knee_turn_deg": 0.5,
+  "knee_read_clamped_unclamped": {
+   "L": [
+    0.5,
+    0.5
+   ],
+   "R": [
+    0.5,
+    0.5
+   ]
+  },
+  "miss_mm": 1.313746573648542,
+  "skel_miss_mm": 1.3137754082402093,
+  "pins_mm": 0.0013699346702767854
+ },
+ {
+  "knee_turn_deg": 2.0,
+  "knee_read_clamped_unclamped": {
+   "L": [
+    2.0,
+    2.0
+   ],
+   "R": [
+    2.0,
+    2.0
+   ]
+  },
+  "miss_mm": 1.273207255707544,
+  "skel_miss_mm": 1.2732242554773334,
+  "pins_mm": 0.0009578560996048568
+ },
+ {
+  "knee_turn_deg": 5.0,
+  "knee_read_clamped_unclamped": {
+   "L": [
+    5.0,
+    5.0
+   ],
+   "R": [
+    5.0,
+    5.0
+   ]
+  },
+  "miss_mm": 1.194012115288811,
+  "skel_miss_mm": 1.1937584039712212,
+  "pins_mm": 0.00456364939095328
+ },
+ {
+  "knee_turn_deg": 10.0,
+  "knee_read_clamped_unclamped": {
+   "L": [
+    10.0,
+    10.0
+   ],
+   "R": [
+    10.0,
+    10.0
+   ]
+  },
+  "miss_mm": 1.0670613651520484,
+  "skel_miss_mm": 1.0673008369437207,
+  "pins_mm": 0.004410038872410723
+ },
+ {
+  "start": "rot_feet_L moved up",
+  "knee": {
+   "L": [
+    0.0,
+    0.0
+   ],
+   "R": [
+    0.0,
+    0.0
+   ]
+  },
+  "miss_mm": 56.82701176547739,
+  "skel_miss_mm": 56.82691801957724
+ },
+ {
+  "start": "cont_feet_L.002 moved up",
+  "knee": {
+   "L": [
+    0.0,
+    0.0
+   ],
+   "R": [
+    0.0,
+    0.0
+   ]
+  },
+  "miss_mm": 56.82701176547739,
+  "skel_miss_mm": 56.82691801957724
+ }
+]

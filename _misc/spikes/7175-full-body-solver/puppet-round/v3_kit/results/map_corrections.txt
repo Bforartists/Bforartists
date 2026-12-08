@@ -1,0 +1,4 @@
+2026-12-08 15:42  rigify__biped_light.json: joint shin_L hinge axis "chain_normal" -> [0.99508, 0.09903, 0.00189] (the control shin_fk.L turns it about this axis; the old axis was 5.7 deg off)
+2026-12-08 15:42  rigify__biped_light.json: joint shin_R hinge axis "chain_normal" -> [0.99508, -0.09903, -0.00189] (the control shin_fk.R turns it about this axis; the old axis was 5.7 deg off)
+2026-12-08 15:42  rigify__biped_light.json: joint hand_L kind fixed -> ball, box_rad +-1.2 (its control hand_fk.L turns it by 11.5 deg for 0.2 rad)
+2026-12-08 15:42  rigify__biped_light.json: joint hand_R kind fixed -> ball, box_rad +-1.2 (its control hand_fk.R turns it by 11.5 deg for 0.2 rad)

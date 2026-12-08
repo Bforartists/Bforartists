@@ -1,0 +1,758 @@
+{
+ "_trimmed": "property values of the add-on's property group other than the IK/FK switches were removed (97 of 106)",
+ "addon": true,
+ "group_props": {
+  "tongue_ik_fk": 1.0,
+  "arm_ik_fk_L": 1.0,
+  "arm_ik_fk_R": 1.0,
+  "arm_invert_ik_fk_L": false,
+  "arm_invert_ik_fk_R": false,
+  "leg_ik_fk_L": 1.0,
+  "leg_ik_fk_R": 1.0,
+  "leg_invert_ik_fk_L": false,
+  "leg_invert_ik_fk_R": false,
+  "_trimmed_others": {
+   "items_removed": 97,
+   "sha256_of_removed": "89a4ef003c22a9e2acc3f783f948b9c6ce434d5292a4856bbc2dec8410f683d9",
+   "what": "other property values of the add-on's property group"
+  }
+ },
+ "drivers": {
+  "n": 250,
+  "invalid": 0
+ },
+ "switch_driver_paths": {
+  "RGC_Armature_GrupsProps[0].arm_ik_fk_L": [
+   "pose.bones[\"rot_arm_L.001\"].constraints[\"Copy Transforms.001\"].influence",
+   "pose.bones[\"rot_arm_L.002\"].constraints[\"Copy Transforms.001\"].influence",
+   "pose.bones[\"rot_arm_L.003\"].constraints[\"Copy Transforms.001\"].influence"
+  ],
+  "RGC_Armature_GrupsProps[0].arm_ik_fk_R": [
+   "pose.bones[\"rot_arm_R.001\"].constraints[\"Copy Transforms.001\"].influence",
+   "pose.bones[\"rot_arm_R.002\"].constraints[\"Copy Transforms.001\"].influence",
+   "pose.bones[\"rot_arm_R.003\"].constraints[\"Copy Transforms.001\"].influence"
+  ],
+  "RGC_Armature_GrupsProps[0].tongue_ik_fk": [
+   "pose.bones[\"rot_tongue.003\"].constraints[\"Copy Transforms.001\"].influence",
+   "pose.bones[\"rot_tongue.002\"].constraints[\"Copy Transforms.001\"].influence",
+   "pose.bones[\"rot_tongue.001\"].constraints[\"Copy Transforms.001\"].influence"
+  ],
+  "RGC_Armature_GrupsProps[0].leg_ik_fk_L": [
+   "pose.bones[\"rot_leg_L.001\"].constraints[\"Copy Transforms.001\"].influence",
+   "pose.bones[\"rot_leg_L.002\"].constraints[\"Copy Transforms.001\"].influence",
+   "pose.bones[\"rot_leg_L.003\"].constraints[\"Copy Transforms.001\"].influence",
+   "pose.bones[\"rot_leg_L.004\"].constraints[\"Copy Transforms.001\"].influence"
+  ],
+  "RGC_Armature_GrupsProps[0].leg_ik_fk_R": [
+   "pose.bones[\"rot_leg_R.001\"].constraints[\"Copy Transforms.001\"].influence",
+   "pose.bones[\"rot_leg_R.002\"].constraints[\"Copy Transforms.001\"].influence",
+   "pose.bones[\"rot_leg_R.003\"].constraints[\"Copy Transforms.001\"].influence",
+   "pose.bones[\"rot_leg_R.004\"].constraints[\"Copy Transforms.001\"].influence"
+  ]
+ },
+ "ik_constraints": [
+  {
+   "owner": "ik_leg_L.004",
+   "target": "ik_subleg_L.002",
+   "pole": "",
+   "chain": 2,
+   "stretch": true,
+   "influence": 1.0,
+   "pole_angle": 0.0,
+   "iters": 500
+  },
+  {
+   "owner": "ik_leg_R.004",
+   "target": "ik_subleg_R.002",
+   "pole": "",
+   "chain": 2,
+   "stretch": true,
+   "influence": 1.0,
+   "pole_angle": -180.0,
+   "iters": 500
+  },
+  {
+   "owner": "ik_arm_L.002",
+   "target": "ik_arm_L.003",
+   "pole": "polearm_L",
+   "chain": 2,
+   "stretch": true,
+   "influence": 1.0,
+   "pole_angle": -90.0,
+   "iters": 500
+  },
+  {
+   "owner": "ik_arm_L.002",
+   "target": "ik_arm_L.003",
+   "pole": "",
+   "chain": 2,
+   "stretch": true,
+   "influence": 1.0,
+   "pole_angle": -90.0,
+   "iters": 500
+  },
+  {
+   "owner": "ik_arm_R.002",
+   "target": "ik_arm_R.003",
+   "pole": "polearm_R",
+   "chain": 2,
+   "stretch": true,
+   "influence": 1.0,
+   "pole_angle": -90.0,
+   "iters": 500
+  },
+  {
+   "owner": "ik_arm_R.002",
+   "target": "ik_arm_R.003",
+   "pole": "",
+   "chain": 2,
+   "stretch": true,
+   "influence": 1.0,
+   "pole_angle": -90.0,
+   "iters": 500
+  },
+  {
+   "owner": "ik_leg_L.002",
+   "target": "ik_subleg_L.001",
+   "pole": "poleleg_L",
+   "chain": 2,
+   "stretch": true,
+   "influence": 1.0,
+   "pole_angle": -90.0,
+   "iters": 500
+  },
+  {
+   "owner": "ik_leg_L.002",
+   "target": "ik_subleg_L.001",
+   "pole": "",
+   "chain": 2,
+   "stretch": true,
+   "influence": 1.0,
+   "pole_angle": -90.0,
+   "iters": 500
+  },
+  {
+   "owner": "ik_leg_R.002",
+   "target": "ik_subleg_R.001",
+   "pole": "poleleg_R",
+   "chain": 2,
+   "stretch": true,
+   "influence": 1.0,
+   "pole_angle": -90.0,
+   "iters": 500
+  },
+  {
+   "owner": "ik_leg_R.002",
+   "target": "ik_subleg_R.001",
+   "pole": "",
+   "chain": 2,
+   "stretch": true,
+   "influence": 1.0,
+   "pole_angle": -90.0,
+   "iters": 500
+  }
+ ],
+ "fk_controls_stored (IK)": {
+  "group": {
+   "arm_ik_fk_L": 1.0,
+   "arm_ik_fk_R": 1.0,
+   "leg_ik_fk_L": 1.0,
+   "leg_ik_fk_R": 1.0
+  },
+  "dead": [
+   "fk_arm_L.001",
+   "fk_arm_R.001",
+   "fk_arm_L.002",
+   "fk_leg_L.001",
+   "fk_arm_R.002",
+   "fk_leg_R.001",
+   "fk_arm_L.003",
+   "fk_leg_L.002",
+   "fk_arm_R.003",
+   "fk_leg_R.002",
+   "fk_leg_L.003",
+   "fk_leg_R.003",
+   "fk_leg_L.004",
+   "fk_leg_R.004"
+  ],
+  "effect": {
+   "rot_spine_UP.001": [
+    100.8,
+    "neck"
+   ],
+   "rot_spine_DOWN.002": [
+    57.54,
+    "thigh_L"
+   ],
+   "rot_spine_UP.002": [
+    55.64,
+    "neck"
+   ],
+   "shoulder_L": [
+    34.14,
+    "uarm_L"
+   ],
+   "shoulder_R": [
+    34.14,
+    "uarm_R"
+   ],
+   "neck": [
+    107.7,
+    "head_end"
+   ],
+   "head": [
+    76.41,
+    "head_end"
+   ],
+   "fk_arm_L.001": [
+    0.0,
+    "hips"
+   ],
+   "fk_arm_R.001": [
+    0.0,
+    "hips"
+   ],
+   "fk_arm_L.002": [
+    0.0,
+    "hips"
+   ],
+   "fk_leg_L.001": [
+    0.0,
+    "hips"
+   ],
+   "fk_arm_R.002": [
+    0.0,
+    "hips"
+   ],
+   "fk_leg_R.001": [
+    0.0,
+    "hips"
+   ],
+   "fk_arm_L.003": [
+    0.0,
+    "hips"
+   ],
+   "fk_leg_L.002": [
+    0.0,
+    "hips"
+   ],
+   "fk_arm_R.003": [
+    0.0,
+    "hips"
+   ],
+   "fk_leg_R.002": [
+    0.0,
+    "hips"
+   ],
+   "fk_leg_L.003": [
+    0.0,
+    "hips"
+   ],
+   "fk_leg_R.003": [
+    0.0,
+    "hips"
+   ],
+   "fk_leg_L.004": [
+    0.0,
+    "hips"
+   ],
+   "fk_leg_R.004": [
+    0.0,
+    "hips"
+   ]
+  }
+ },
+ "fk_controls_set to FK through the group": {
+  "group": {
+   "arm_ik_fk_L": 0.0,
+   "arm_ik_fk_R": 0.0,
+   "leg_ik_fk_L": 0.0,
+   "leg_ik_fk_R": 0.0
+  },
+  "dead": [],
+  "effect": {
+   "rot_spine_UP.001": [
+    100.8,
+    "neck"
+   ],
+   "rot_spine_DOWN.002": [
+    379.79,
+    "toe_end_R"
+   ],
+   "rot_spine_UP.002": [
+    55.64,
+    "neck"
+   ],
+   "shoulder_L": [
+    218.58,
+    "hand_end_L"
+   ],
+   "shoulder_R": [
+    218.58,
+    "hand_end_R"
+   ],
+   "neck": [
+    107.7,
+    "head_end"
+   ],
+   "head": [
+    76.41,
+    "head_end"
+   ],
+   "fk_arm_L.001": [
+    185.72,
+    "hand_end_L"
+   ],
+   "fk_arm_R.001": [
+    185.72,
+    "hand_end_R"
+   ],
+   "fk_arm_L.002": [
+    90.36,
+    "hand_end_L"
+   ],
+   "fk_leg_L.001": [
+    322.78,
+    "toe_end_L"
+   ],
+   "fk_arm_R.002": [
+    90.36,
+    "hand_end_R"
+   ],
+   "fk_leg_R.001": [
+    322.78,
+    "toe_end_R"
+   ],
+   "fk_arm_L.003": [
+    10.33,
+    "hand_end_L"
+   ],
+   "fk_leg_L.002": [
+    181.05,
+    "toe_end_L"
+   ],
+   "fk_arm_R.003": [
+    10.33,
+    "hand_end_R"
+   ],
+   "fk_leg_R.002": [
+    181.05,
+    "toe_end_R"
+   ],
+   "fk_leg_L.003": [
+    84.83,
+    "toe_end_L"
+   ],
+   "fk_leg_R.003": [
+    84.83,
+    "toe_end_R"
+   ],
+   "fk_leg_L.004": [
+    29.52,
+    "toe_end_L"
+   ],
+   "fk_leg_R.004": [
+    29.52,
+    "toe_end_R"
+   ]
+  }
+ },
+ "fk_controls_set back to IK": {
+  "group": {
+   "arm_ik_fk_L": 1.0,
+   "arm_ik_fk_R": 1.0,
+   "leg_ik_fk_L": 1.0,
+   "leg_ik_fk_R": 1.0
+  },
+  "dead": [
+   "fk_arm_L.001",
+   "fk_arm_R.001",
+   "fk_arm_L.002",
+   "fk_leg_L.001",
+   "fk_arm_R.002",
+   "fk_leg_R.001",
+   "fk_arm_L.003",
+   "fk_leg_L.002",
+   "fk_arm_R.003",
+   "fk_leg_R.002",
+   "fk_leg_L.003",
+   "fk_leg_R.003",
+   "fk_leg_L.004",
+   "fk_leg_R.004"
+  ],
+  "effect": {
+   "rot_spine_UP.001": [
+    100.8,
+    "neck"
+   ],
+   "rot_spine_DOWN.002": [
+    57.54,
+    "thigh_L"
+   ],
+   "rot_spine_UP.002": [
+    55.64,
+    "neck"
+   ],
+   "shoulder_L": [
+    34.14,
+    "uarm_L"
+   ],
+   "shoulder_R": [
+    34.14,
+    "uarm_R"
+   ],
+   "neck": [
+    107.7,
+    "head_end"
+   ],
+   "head": [
+    76.41,
+    "head_end"
+   ],
+   "fk_arm_L.001": [
+    0.0,
+    "hips"
+   ],
+   "fk_arm_R.001": [
+    0.0,
+    "hips"
+   ],
+   "fk_arm_L.002": [
+    0.0,
+    "hips"
+   ],
+   "fk_leg_L.001": [
+    0.0,
+    "hips"
+   ],
+   "fk_arm_R.002": [
+    0.0,
+    "hips"
+   ],
+   "fk_leg_R.001": [
+    0.0,
+    "hips"
+   ],
+   "fk_arm_L.003": [
+    0.0,
+    "hips"
+   ],
+   "fk_leg_L.002": [
+    0.0,
+    "hips"
+   ],
+   "fk_arm_R.003": [
+    0.0,
+    "hips"
+   ],
+   "fk_leg_R.002": [
+    0.0,
+    "hips"
+   ],
+   "fk_leg_L.003": [
+    0.0,
+    "hips"
+   ],
+   "fk_leg_R.003": [
+    0.0,
+    "hips"
+   ],
+   "fk_leg_L.004": [
+    0.0,
+    "hips"
+   ],
+   "fk_leg_R.004": [
+    0.0,
+    "hips"
+   ]
+  }
+ },
+ "ik_candidates": {
+  "ik_pinky_L.004": {
+   "move_effect": [
+    0.0,
+    "hips"
+   ],
+   "rot_mode": "QUATERNION",
+   "parent": null,
+   "cons": [
+    [
+     "ARMATURE",
+     ""
+    ]
+   ],
+   "colls": [
+    "Hands_IK_L"
+   ]
+  },
+  "ik_pinky_R.004": {
+   "move_effect": [
+    0.0,
+    "hips"
+   ],
+   "rot_mode": "QUATERNION",
+   "parent": null,
+   "cons": [
+    [
+     "ARMATURE",
+     ""
+    ]
+   ],
+   "colls": [
+    "Hands_IK_R"
+   ]
+  },
+  "ik_arm_L.003": {
+   "move_effect": [
+    89.38,
+    "hand_end_L"
+   ],
+   "rot_mode": "QUATERNION",
+   "parent": "ik_arm_L.003.001",
+   "cons": [],
+   "colls": [
+    "Arm_IK_L"
+   ]
+  },
+  "ik_arm_R.003": {
+   "move_effect": [
+    89.38,
+    "hand_R"
+   ],
+   "rot_mode": "QUATERNION",
+   "parent": "ik_arm_R.003.001",
+   "cons": [],
+   "colls": [
+    "Arm_IK_R"
+   ]
+  },
+  "ik_leg_L": {
+   "move_effect": [
+    89.38,
+    "foot_L"
+   ],
+   "rot_mode": "QUATERNION",
+   "parent": "ik_leg_L.005",
+   "cons": [],
+   "colls": [
+    "leg_IK_L"
+   ]
+  },
+  "rot_ik_leg_L": {
+   "move_effect": null,
+   "rot_mode": "XYZ",
+   "parent": "ik_leg_L",
+   "cons": [],
+   "colls": [
+    "leg_IK_L"
+   ]
+  },
+  "ik_leg_R": {
+   "move_effect": [
+    89.38,
+    "foot_R"
+   ],
+   "rot_mode": "QUATERNION",
+   "parent": "ik_leg_R.005",
+   "cons": [],
+   "colls": [
+    "leg_IK_R"
+   ]
+  },
+  "rot_ik_leg_R": {
+   "move_effect": null,
+   "rot_mode": "XYZ",
+   "parent": "ik_leg_R",
+   "cons": [],
+   "colls": [
+    "leg_IK_R"
+   ]
+  },
+  "ik_pinky_L.001": {
+   "move_effect": null,
+   "rot_mode": "QUATERNION",
+   "parent": "root_pinky_L",
+   "cons": [],
+   "colls": [
+    "Control_Bone"
+   ]
+  },
+  "subpolearm_L": {
+   "move_effect": [
+    0.0,
+    "hips"
+   ],
+   "rot_mode": "QUATERNION",
+   "parent": "cont_subarm_L.002",
+   "cons": [
+    [
+     "STRETCH_TO",
+     "polearm_L"
+    ]
+   ],
+   "colls": [
+    "Arm_DEF_R",
+    "SubRoots"
+   ]
+  },
+  "ik_arm_L.001": {
+   "move_effect": null,
+   "rot_mode": "QUATERNION",
+   "parent": "root_arm_L",
+   "cons": [],
+   "colls": [
+    "Arm_IK_L"
+   ]
+  },
+  "polearm_L": {
+   "move_effect": [
+    0.03,
+    "farm_L"
+   ],
+   "rot_mode": "QUATERNION",
+   "parent": "ROOT_POLEARM_L",
+   "cons": [],
+   "colls": [
+    "Arm_IK_L"
+   ]
+  },
+  "ik_pinky_R.001": {
+   "move_effect": null,
+   "rot_mode": "QUATERNION",
+   "parent": "root_pinky_R",
+   "cons": [],
+   "colls": [
+    "Control_Bone"
+   ]
+  },
+  "subpolearm_R": {
+   "move_effect": [
+    0.0,
+    "hips"
+   ],
+   "rot_mode": "QUATERNION",
+   "parent": "cont_subarm_R.002",
+   "cons": [
+    [
+     "STRETCH_TO",
+     "polearm_R"
+    ]
+   ],
+   "colls": [
+    "Arm_DEF_R",
+    "SubRoots"
+   ]
+  },
+  "ik_arm_R.001": {
+   "move_effect": null,
+   "rot_mode": "QUATERNION",
+   "parent": "root_arm_R",
+   "cons": [],
+   "colls": [
+    "Arm_IK_R"
+   ]
+  },
+  "polearm_R": {
+   "move_effect": [
+    0.03,
+    "farm_R"
+   ],
+   "rot_mode": "QUATERNION",
+   "parent": "ROOT_POLEARM_R",
+   "cons": [],
+   "colls": [
+    "Arm_IK_R"
+   ]
+  },
+  "ik_tongue.004": {
+   "move_effect": [
+    0.0,
+    "hips"
+   ],
+   "rot_mode": "QUATERNION",
+   "parent": "root_tongue",
+   "cons": [],
+   "colls": [
+    "Tongue"
+   ]
+  },
+  "subpoleleg_L": {
+   "move_effect": [
+    0.0,
+    "hips"
+   ],
+   "rot_mode": "QUATERNION",
+   "parent": "cont_subleg_L.002",
+   "cons": [
+    [
+     "STRETCH_TO",
+     "poleleg_L"
+    ]
+   ],
+   "colls": [
+    "leg_IK_L",
+    "SubRoots"
+   ]
+  },
+  "ik_leg_L.001": {
+   "move_effect": null,
+   "rot_mode": "QUATERNION",
+   "parent": "root_leg_L",
+   "cons": [],
+   "colls": [
+    "leg_IK_L"
+   ]
+  },
+  "poleleg_L": {
+   "move_effect": [
+    0.0,
+    "shin_L"
+   ],
+   "rot_mode": "QUATERNION",
+   "parent": "ROOT_POLELEG_L",
+   "cons": [],
+   "colls": [
+    "leg_IK_L"
+   ]
+  },
+  "subpoleleg_R": {
+   "move_effect": [
+    0.0,
+    "hips"
+   ],
+   "rot_mode": "QUATERNION",
+   "parent": "cont_subleg_R.002",
+   "cons": [
+    [
+     "STRETCH_TO",
+     "poleleg_R"
+    ]
+   ],
+   "colls": [
+    "leg_IK_R",
+    "SubRoots"
+   ]
+  },
+  "ik_leg_R.001": {
+   "move_effect": null,
+   "rot_mode": "QUATERNION",
+   "parent": "root_leg_R",
+   "cons": [],
+   "colls": [
+    "leg_IK_R"
+   ]
+  },
+  "poleleg_R": {
+   "move_effect": [
+    0.0,
+    "shin_R"
+   ],
+   "rot_mode": "QUATERNION",
+   "parent": "ROOT_POLELEG_R",
+   "cons": [],
+   "colls": [
+    "leg_IK_R"
+   ]
+  }
+ }
+}
