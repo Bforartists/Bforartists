@@ -558,7 +558,7 @@ static bool parent_set_with_depsgraph(ReportList *reports,
         cu_eval->flag |= CU_FOLLOW;
       }
 
-      /* if follow, add F-Curve for ctime (i.e. "eval_time") so that path-follow works */
+      /* if follow, add F-Curve for `ctime` (i.e. "eval_time") so that path-follow works */
       if (partype == PAR_FOLLOW) {
         /* get or create F-Curve */
         bAction *act = animrig::id_action_ensure(bmain, &cu->id);
@@ -1202,7 +1202,9 @@ void OBJECT_OT_parent_no_inverse_set(wmOperatorType *ot)
 
   /* API callbacks. */
   ot->exec = parent_noinv_set_exec;
-  ot->poll = ED_operator_object_active_editable;
+  /* The active object [which will become the parent] does not need to be editable, only other
+   * selected object(s) [which will become the child(ren)] do. */
+  ot->poll = ED_operator_object_active;
 
   /* flags */
   ot->flag = OPTYPE_REGISTER | OPTYPE_UNDO;

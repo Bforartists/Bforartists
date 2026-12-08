@@ -11,8 +11,6 @@
 
 #include "DNA_sequence_types.h"
 
-#include "BLF_api.hh"
-
 #include "BLI_math_matrix.hh"
 #include "BLI_math_vector.hh"
 #include "BLI_string.hh"
@@ -189,7 +187,6 @@ static void text_runtime_update(TextVars &text)
 {
   std::scoped_lock runtime_lock(seq::text_runtime_mutex_get());
   seq::text_effect_update_runtime(nullptr, text, text.runtime->image_size);
-  BLF_disable(text.runtime->font, BLF_BOLD | BLF_ITALIC);
 }
 
 static void delete_selected_text(TextVars *data)
@@ -807,7 +804,7 @@ static wmOperatorStatus sequencer_text_insert_invoke(bContext *C,
   }
 #endif
 
-  char str[6];
+  char str[BLI_UTF8_MAX + 1];
   BLI_strncpy_utf8(str, event->utf8_buf, BLI_str_utf8_size_safe(event->utf8_buf) + 1);
   RNA_string_set(op->ptr, "string", str);
   return sequencer_text_insert_exec(C, op);

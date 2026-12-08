@@ -290,6 +290,7 @@ IDTypeInfo IDType_ID_SCR = {
     .init_data = screen_init_data,
     .copy_data = screen_copy_data,
     .free_data = screen_free_data,
+    .sanitize_data = nullptr,
     .make_local = nullptr,
     .foreach_id = screen_foreach_id,
     .foreach_cache = nullptr,
@@ -502,11 +503,10 @@ ARegion *BKE_area_region_copy(const SpaceType *st, const ARegion *region)
     if (art && art->duplicate) {
       dst->regiondata = art->duplicate(region->regiondata);
     }
-    else if (region->flag & RGN_FLAG_TEMP_REGIONDATA) {
-      dst->regiondata = nullptr;
-    }
     else {
-      dst->regiondata = MEM_dupalloc_void(region->regiondata);
+      /* Region types storing persistent data must have a duplicate callback. */
+      BLI_assert(region->flag & RGN_FLAG_TEMP_REGIONDATA);
+      dst->regiondata = nullptr;
     }
   }
 
@@ -1834,16 +1834,16 @@ static void direct_link_area(BlendDataReader *reader, ScrArea *area)
 
   area->actionzones.clear_no_delete();
 
-  BLO_read_struct(reader, ScrVert, &area->v1);
-  BLO_read_struct(reader, ScrVert, &area->v2);
-  BLO_read_struct(reader, ScrVert, &area->v3);
-  BLO_read_struct(reader, ScrVert, &area->v4);
+  BLO_read_struct_multi_users(reader, ScrVert, &area->v1);
+  BLO_read_struct_multi_users(reader, ScrVert, &area->v2);
+  BLO_read_struct_multi_users(reader, ScrVert, &area->v3);
+  BLO_read_struct_multi_users(reader, ScrVert, &area->v4);
 }
 
 bool BKE_screen_area_map_blend_read_data(BlendDataReader *reader, ScrAreaMap *area_map)
 {
-  BLO_read_struct_list(reader, ScrVert, &area_map->vertbase);
   BLO_read_struct_list(reader, ScrEdge, &area_map->edgebase);
+  BLO_read_struct_list(reader, ScrVert, &area_map->vertbase);
   BLO_read_struct_list(reader, ScrArea, &area_map->areabase);
   for (ScrArea &area : area_map->areabase) {
     direct_link_area(reader, &area);
@@ -1851,8 +1851,8 @@ bool BKE_screen_area_map_blend_read_data(BlendDataReader *reader, ScrAreaMap *ar
 
   /* edges */
   for (ScrEdge &se : area_map->edgebase) {
-    BLO_read_struct(reader, ScrVert, &se.v1);
-    BLO_read_struct(reader, ScrVert, &se.v2);
+    BLO_read_struct_multi_users(reader, ScrVert, &se.v1);
+    BLO_read_struct_multi_users(reader, ScrVert, &se.v2);
 
     if (se.v1 == nullptr || se.v2 == nullptr) {
       BLI_freelinkN(&area_map->edgebase, &se);

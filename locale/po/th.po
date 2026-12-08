@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2026-03-19 12:41+0000\n"
 "Last-Translator: Banditer1483 <pleum.wongvarit@gmail.com>\n"
 "Language-Team: Thai <https://translate.blender.org/projects/blender-ui/ui/th/>\n"
@@ -4937,16 +4937,16 @@ msgid "Mix Color"
 msgstr "ผสมสี"
 
 
-msgid "Merge"
-msgstr "ผสาน"
+msgid "Metaball"
+msgstr "เมตาบอล"
+
+
+msgid "Names"
+msgstr "ชื่อ"
 
 
 msgid "Import"
 msgstr "นำเข้า"
-
-
-msgid "Metaball"
-msgstr "เมตาบอล"
 
 
 msgid "Math"
@@ -4955,10 +4955,6 @@ msgstr "คณิตศาสตร์"
 
 msgid "UV"
 msgstr "UV"
-
-
-msgid "Names"
-msgstr "ชื่อ"
 
 
 msgid "Pivot Point"
@@ -4975,10 +4971,6 @@ msgstr "แก้ไข"
 
 msgid "Mask Edit"
 msgstr "การแก้ไขหน้ากาก"
-
-
-msgid "Layout"
-msgstr "เค้าโครง"
 
 
 msgid "Mirror"
@@ -5009,6 +5001,10 @@ msgid "View Regions"
 msgstr "ขอบเขตมุมมอง"
 
 
+msgid "Layout"
+msgstr "เค้าโครง"
+
+
 msgid "Keying"
 msgstr "คีย์"
 
@@ -5035,6 +5031,10 @@ msgstr "ตะขอ"
 
 msgid "Face Data"
 msgstr "ข้อมูลด้าน"
+
+
+msgid "Merge"
+msgstr "ผสาน"
 
 
 msgid "Zoom"
@@ -6719,6 +6719,10 @@ msgid "Text color"
 msgstr "สีข้อความ"
 
 
+msgid "Release"
+msgstr "ปล่อย"
+
+
 msgid "Text Style"
 msgstr "สไตล์ข้อความ"
 
@@ -6837,10 +6841,6 @@ msgstr "วิธีที่จะแสดง/แรเงาวัตถุ�
 
 msgid "Error Message"
 msgstr "ข้อความแสดงข้อผิดพลาด"
-
-
-msgid "Release"
-msgstr "ปล่อย"
 
 
 msgid "Cancel"
@@ -7094,11 +7094,6 @@ msgstr "ขยาย"
 
 
 msgctxt "Operator"
-msgid "Cleanup"
-msgstr "ล้าง"
-
-
-msgctxt "Operator"
 msgid "Back"
 msgstr "หลัง"
 
@@ -7211,11 +7206,6 @@ msgstr "เสียง"
 
 
 msgctxt "Operator"
-msgid "Rename..."
-msgstr "เปลี่ยนชื่อ..."
-
-
-msgctxt "Operator"
 msgid "Fit"
 msgstr "พอดี"
 
@@ -7243,6 +7233,11 @@ msgstr "ลบคีย์เฟรม..."
 msgctxt "Operator"
 msgid "Clear Keyframes..."
 msgstr "ล้างคีย์เฟรม..."
+
+
+msgctxt "Operator"
+msgid "Rename..."
+msgstr "เปลี่ยนชื่อ..."
 
 
 msgid "Storage"
@@ -7740,11 +7735,6 @@ msgstr "แผ่นผิวใหม่จากขอบ"
 msgctxt "Operator"
 msgid "Delete Edges"
 msgstr "ลบขอบ"
-
-
-msgctxt "Operator"
-msgid "Bridge Faces"
-msgstr "ต่อแผ่นผิว"
 
 
 msgctxt "Operator"

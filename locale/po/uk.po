@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2026-07-22 11:12+0000\n"
 "Last-Translator: Gamfid <gamfid@users.noreply.translate.blender.org>\n"
 "Language-Team: Ukrainian <https://translate.blender.org/projects/blender-ui/ui/uk/>\n"
@@ -9915,10 +9915,6 @@ msgid "True if the curve contributes no animation due to lack of keyframes or us
 msgstr "Вірно, якщо крива не бере участь в анімації через відсутність ключкадрів або корисних модифікаторів, і повинна бути видалена"
 
 
-msgid "False when F-Curve could not be evaluated in past, so should be skipped when evaluating"
-msgstr "Хибність, коли Ф-Крива не може бути розрахована у минулому, тому має бути пропущена при розрахунку"
-
-
 msgid "Keyframes"
 msgstr "Ключкадри"
 
@@ -19245,6 +19241,7 @@ msgid "Display As"
 msgstr "Показ Як"
 
 
+# BFA - reworded, Blender: "How to display object in viewport"
 msgid "How to display object in the viewport (has no effect in Rendered shading)"
 msgstr "Як показувати об'єкт у вікні огляду"
 
@@ -26421,8 +26418,24 @@ msgid "Material slot name"
 msgstr "Назва гнізда матеріалу"
 
 
-msgid "Merge"
-msgstr "Об'єднання"
+msgid "Metaball"
+msgstr "Метакуля"
+
+
+msgid "Show/Hide"
+msgstr "Показати/приховати"
+
+
+msgid "Sample"
+msgstr "Вибірка"
+
+
+msgid "Names"
+msgstr "Назви"
+
+
+msgid "Bone Roll"
+msgstr "Прокручення Кістки"
 
 
 msgid "Primitives"
@@ -26433,28 +26446,16 @@ msgid "Import"
 msgstr "Імпортувати"
 
 
-msgid "Show/Hide"
-msgstr "Показати/приховати"
-
-
 msgid "Clean Up"
 msgstr "Вичищення"
 
 
+msgid "Stroke"
+msgstr "Штрих"
+
+
 msgid "Utilities"
 msgstr "Утиліти"
-
-
-msgid "Special Characters"
-msgstr "Спеціальні символи"
-
-
-msgid "Kerning"
-msgstr "Кернінг"
-
-
-msgid "Metaball"
-msgstr "Метакуля"
 
 
 msgid "Math"
@@ -26463,22 +26464,6 @@ msgstr "Математика"
 
 msgid "UV"
 msgstr "UV"
-
-
-msgid "Names"
-msgstr "Назви"
-
-
-msgid "Sample"
-msgstr "Вибірка"
-
-
-msgid "Bone Roll"
-msgstr "Прокручення Кістки"
-
-
-msgid "Stroke"
-msgstr "Штрих"
 
 
 msgid "Pivot Point"
@@ -26507,14 +26492,6 @@ msgstr "Редагування Наборів Граней"
 
 msgid "Vertex Group Locks"
 msgstr "Блокування Груп Вершин"
-
-
-msgid "Linked"
-msgstr "Пов'язане"
-
-
-msgid "Layout"
-msgstr "Розстановка"
 
 
 msgid "Mirror"
@@ -26561,24 +26538,32 @@ msgid "Select All by Trait"
 msgstr "Вибрати все за рисою"
 
 
-msgid "Keying"
-msgstr "Ключування"
-
-
 msgid "Select Linked"
 msgstr "Виділити пов'язане"
-
-
-msgid "Tracking"
-msgstr "Стеження"
 
 
 msgid "Select Loops"
 msgstr "Виділити петлі"
 
 
+msgid "Linked"
+msgstr "Пов'язане"
+
+
+msgid "Layout"
+msgstr "Розстановка"
+
+
 msgid "Assign Material"
 msgstr "Призначити Матеріал"
+
+
+msgid "Keying"
+msgstr "Ключування"
+
+
+msgid "Tracking"
+msgstr "Стеження"
 
 
 msgid "Light"
@@ -26679,6 +26664,18 @@ msgstr "Вибрати за Силою Грані"
 
 msgid "Set Face Strength"
 msgstr "Задати Силу Грані"
+
+
+msgid "Merge"
+msgstr "Об'єднання"
+
+
+msgid "Special Characters"
+msgstr "Спеціальні символи"
+
+
+msgid "Kerning"
+msgstr "Кернінг"
 
 
 msgid "Basic"
@@ -51721,8 +51718,8 @@ msgid "Nested"
 msgstr "Вкладене"
 
 
-msgid "Add as child of selected collection"
-msgstr "Додати як нащадок вибраної колекції"
+msgid "Rename"
+msgstr "Перейменування"
 
 
 msgctxt "Operator"
@@ -51899,10 +51896,6 @@ msgstr "Забезпечити збереження цього блока дан
 
 msgid "Clear Fake User"
 msgstr "Зчистити фіктивного користувача «Псевдо»"
-
-
-msgid "Rename"
-msgstr "Перейменування"
 
 
 msgctxt "Operator"
@@ -71529,6 +71522,10 @@ msgid "Multiply the intensity of each pixel"
 msgstr "Помножити інтенсивність кожного пікселя"
 
 
+msgid "Release"
+msgstr "Відпущення"
+
+
 msgid "RGB curves modifier for sequence strip"
 msgstr "Модифікатор RGB-кривих для смужки послідовності"
 
@@ -75393,10 +75390,6 @@ msgid "Press"
 msgstr "Натискання"
 
 
-msgid "Release"
-msgstr "Відпущення"
-
-
 msgid "Operator Properties"
 msgstr "Властивості оператора"
 
@@ -78528,8 +78521,8 @@ msgstr "Режим Інтерполяції"
 
 
 msgctxt "Operator"
-msgid "Easing Mode"
-msgstr "Режим Полегшування"
+msgid "Easing Type"
+msgstr "Тип Полегшування"
 
 
 msgctxt "Operator"
@@ -78658,11 +78651,6 @@ msgid "Folders"
 msgstr "Теки"
 
 
-msgctxt "Operator"
-msgid "Cleanup"
-msgstr "Вичищення"
-
-
 msgid "Source List"
 msgstr "Список джерел"
 
@@ -78755,11 +78743,6 @@ msgstr "Перемкнути Аркуш експозицій"
 msgctxt "Operator"
 msgid "Box Select (Include Handles)"
 msgstr "Вибір Коробкою (Включно Держаки)"
-
-
-msgctxt "Operator"
-msgid "Easing Type"
-msgstr "Тип Полегшування"
 
 
 msgctxt "Operator"
@@ -79012,11 +78995,6 @@ msgstr "Вертикальне Розділення"
 msgctxt "Operator"
 msgid "Sound"
 msgstr "Звук"
-
-
-msgctxt "Operator"
-msgid "Rename..."
-msgstr "Перейменування..."
 
 
 # BFA - reworded, Blender: "Stop Tweaking Strip Actions"
@@ -79311,13 +79289,13 @@ msgstr "Інтерактивне Дзеркалення"
 
 
 msgctxt "Operator"
-msgid "Change Path/Files"
-msgstr "Змінити Шлях/Файли"
+msgid "Swap Data"
+msgstr "Обміняти Дані"
 
 
 msgctxt "Operator"
-msgid "Swap Data"
-msgstr "Обміняти Дані"
+msgid "Rename..."
+msgstr "Перейменування..."
 
 
 msgid "Raw"
@@ -79471,13 +79449,13 @@ msgid "Move/Extend from Current Frame"
 msgstr "Перемістити/Розширити з Поточного Кадру"
 
 
-msgid "Add Transition"
-msgstr "Додати Перехід"
-
-
 msgctxt "Operator"
 msgid "Toggle Meta"
 msgstr "Перемкнути Мета"
+
+
+msgid "Add Transition"
+msgstr "Додати Перехід"
 
 
 msgid "Custom Proxy"
@@ -81147,16 +81125,6 @@ msgstr "Гострі Вершини"
 
 
 msgctxt "Operator"
-msgid "Delete Segment"
-msgstr "Видалити Сегмент"
-
-
-msgctxt "Operator"
-msgid "Delete Point"
-msgstr "Видалити Точку"
-
-
-msgctxt "Operator"
 msgid "Decrease Kerning"
 msgstr "Зменшити Кернинг"
 
@@ -81366,11 +81334,6 @@ msgstr "Видалити Ребра"
 
 
 msgctxt "Operator"
-msgid "Bridge Faces"
-msgstr "Міст між Гранями"
-
-
-msgctxt "Operator"
 msgid "Delete Faces"
 msgstr "Видалити Грані"
 
@@ -81444,11 +81407,6 @@ msgstr "Масштаб Відстані Оболонки"
 msgctxt "Operator"
 msgid "Scale Radius"
 msgstr "Масштаб Радіусу"
-
-
-msgctxt "Operator"
-msgid "DOF Distance (Pick)"
-msgstr "Відстань ГР (Підбір)"
 
 
 msgctxt "Operator"
@@ -84224,6 +84182,10 @@ msgid "Modifier is disabled"
 msgstr "Модифікатор вимкнено"
 
 
+msgid "No frames to bake"
+msgstr "Немає кадрів для запікання"
+
+
 msgid "Modifiers cannot be added to object '%s'"
 msgstr "Неможливо додати модифікатори до об'єкта '%s'"
 
@@ -84466,10 +84428,6 @@ msgstr "Об'єм \"%s\" не вдалося завантажити: %s"
 
 msgid "Volume \"%s\" contains points, only voxel grids are supported"
 msgstr "Об'єм \"%s\" містить точки, лише сітки вокселів підтримуються"
-
-
-msgid "No frames to bake"
-msgstr "Немає кадрів для запікання"
 
 
 msgid "Bake failed: no Dynamic Paint modifier found"
@@ -87913,16 +87871,20 @@ msgid "Random Roughness"
 msgstr "Випадкова Шорсткість"
 
 
+msgid "Transmission Depth"
+msgstr "Глибина пропускання"
+
+
 msgid "Subsurface Radius"
 msgstr "Радіус Підповерхні"
 
 
-msgid "Anisotropic Rotation"
-msgstr "Анізотропне обертання"
-
-
 msgid "Emission Color"
 msgstr "Колір випромінювання"
+
+
+msgid "Anisotropic Rotation"
+msgstr "Анізотропне обертання"
 
 
 msgid "View Vector"
@@ -88035,10 +87997,6 @@ msgstr "Глибина глянцю"
 
 msgid "Transparent Depth"
 msgstr "Глибина прозорості"
-
-
-msgid "Transmission Depth"
-msgstr "Глибина пропускання"
 
 
 msgid "Color1"
@@ -103963,3 +103921,239 @@ msgstr "Немає розділів"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}: {:d}"
+
+# BFA - reworded, Blender: "Change Path/Files..."
+msgctxt "Operator"
+msgid "Change Path/Files"
+msgstr "Змінити Шлях/Файли"
+
+# BFA - reworded, Blender: "Pick DOF Distance"
+msgctxt "Operator"
+msgid "DOF Distance (Pick)"
+msgstr "Відстань ГР (Підбір)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_view3d.py
+msgctxt "Operator"
+msgid "Delete Segment"
+msgstr "Видалити Сегмент"
+
+# BFA - reworded, Blender: "Mark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgid "Clear Useless Actions\nMark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgstr "Помітити всі дії без Ф-Кривих для видалення після збереження і перезавантаження файлу, що містить \"бібліотеки дій\""
+
+# BFA - reworded, Blender: "Evaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgid "Console Autocomplete\nEvaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgstr "Оцінити простір назв перед курсором і запропонувати список варіантів назви або доповнити назву, якщо варіант лише один"
+
+# BFA - reworded, Blender: "Print a message when the terminal initializes"
+msgid "Console Banner\nPrint a message when the terminal initializes"
+msgstr "Вивести повідомлення при ініціалізації терміналу"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr "Задати поточну мову для цієї консолі"
+
+# BFA - reworded, Blender: "Edit image in an external application"
+msgid "Image Edit Externally\nEdit image in an external application"
+msgstr "Редагувати зображення у зовнішній програмі"
+
+# BFA - reworded, Blender: "Edit a snapshot of the 3D Viewport in an external image editor"
+msgid "Project Edit\nEdit a snapshot of the 3D Viewport in an external image editor"
+msgstr "Редагувати знімок 3D Оглядвікна у зовнішньому редакторі зображень"
+
+# BFA - reworded, Blender: "Project edited image back onto the object"
+msgid "Project Apply\nProject edited image back onto the object"
+msgstr "Проєктувати редаговане зображення на об'єкт позаду"
+
+# BFA - reworded, Blender: "Sets a Subdivision Surface level (1 to 5)"
+msgid "Subdivision Set\nSets a Subdivision Surface Level (1 to 5)"
+msgstr "Задає рівень Підподілення Поверхні (від 1 до 5)"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "Програти рендерені кадри/фільми з використанням зовнішнього програвача"
+
+# BFA - reworded, Blender: "Deinterlace all selected movie sources"
+msgid "Deinterlace Movies\nDeinterlace all selected movie sources"
+msgstr "Усунути черезрядковість усіх вибраних джерел відео"
+
+# BFA - reworded, Blender: "Follow UVs from active quads along continuous face loops"
+msgid "Follow Active Quads\nFollow UVs from active quads along continuous face loops"
+msgstr "Слідувати за UV-вершинами активних чотирикутників уздовж неперервних петель граней"
+
+# BFA - reworded, Blender: "Extrude each individual face separately along local normals"
+msgid "Extrude Individual\nExtrude each individual face separately along local normals"
+msgstr "Видавити кожну індивідуальну грань окремо уздовж локальних нормалей"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Extrude region together along the average normal"
+msgid "Extrude Region\nExtrude region together along the average normal\nHotkey Only Tool! Please use the hotkey to use this tool"
+msgstr "Видавити Регіон\nВидавити регіон разом уздовж усередненої нормалі\nІнструмент лише для гарячої клавіші! Використовуйте гарячу клавішу, щоб скористатися цим інструментом"
+
+# BFA - reworded, Blender: "Open online reference docs in a web browser"
+msgid "View Documentation\nOpen online reference docs in a web browser"
+msgstr "Відкрити онлайнові довідникові документи у вебоглядачі"
+
+# BFA - reworded, Blender: "F-Curve visibility in Graph Editor"
+msgid "Visibility\nF-Curve visibility in Graph Editor"
+msgstr "Видимість Ф-кривої в Редакторі графів"
+
+# BFA - reworded, Blender: "Grease Pencil layer is visible in the viewport"
+msgid "Visibility\nGrease Pencil layer is visible in the viewport"
+msgstr "Шар Нарисного олівця видимий у вигляді"
+
+# BFA - reworded, Blender: "Enable F-Curve modifiers"
+msgid "Enable F-Curve modifiers\nEnables or disables existing F-Curve modifiers"
+msgstr "Увімкнути модифікатори Ф-Кривої"
+
+# BFA - reworded, Blender: "Make channels grouped under this channel visible"
+msgid "Expand\nMake channels grouped under this channel visible"
+msgstr "Зробити канали, згруповані під цим каналом, видимими"
+
+# BFA - reworded, Blender: "NLA Track is the only one evaluated in this animation data-block, with all others muted"
+msgid "Solo\nNLA Track is the only one evaluated in this animation data, with all others muted"
+msgstr "Доріжка НЛА є єдиним, що розраховується у цьому блоці даних анімації, всі інші приглушені"
+
+# BFA - reworded, Blender: "Does F-Curve contribute to result"
+msgid "Mute Channel\nDoes F-Curve contribute to result"
+msgstr "Чи впливає Ф-крива на результат"
+
+# BFA - reworded, Blender: "Temporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgid "Mute\nTemporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgstr "Тимчасово вимкнути розрахунок стеку НЛА (тобто розраховувати лише активну дію)"
+
+# BFA - reworded, Blender: "Do channels contribute to result (toggle channel muting)"
+msgid "Mute Channel\nDo channels contribute to result (toggle channel muting)"
+msgstr "Увімкнути вплив каналів на результат (перемкнути приглушення каналів)"
+
+# BFA - reworded, Blender: "Display action without any time remapping (when unpinned)"
+msgid "Pin\nDisplay action without any time remapping (when unpinned)"
+msgstr "Показувати дію без перетворення часу (якщо не закріплено)"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "Сполучити вибрані об'єкти в активний об'єкт"
+
+# BFA - reworded, Blender: "Set easing type for the F-Curve segments starting from the selected keyframes"
+msgid "Easing Mode\nSet easing type for the F-Curve segments starting from the selected keyframes"
+msgstr "Задати тип полегшення для сегменту Ф-Кривої, починаючи з вибраного ключкадру"
+
+# BFA - reworded, Blender: "Set type of keyframe for the selected keyframes"
+msgid "Keyframe Type\nSet type of keyframe for the selected keyframes"
+msgstr "Задати тип для вибраних ключових кадрів"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set 2D cursor location"
+msgid "Set 2D cursor location\nHotkey only Tool. Please use the hotkey in the 2D View"
+msgstr "Встановити позицію 2D-курсора\nІнструмент лише для гарячої клавіші. Використовуйте гарячу клавішу у 2D-вигляді"
+
+# BFA - reworded, Blender: "Hide unselected rather than selected curves"
+msgid "Unselected\nHide unselected rather than selected curves"
+msgstr "Приховати невибрані криві замість вибраних"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set the location of the 3D cursor"
+msgid "Set the location of the 3D cursor\nHotkey Only Tool. Please use the hotkey in the 3D View"
+msgstr "Задати розташування 3D-курсора\nІнструмент лише для гарячої клавіші. Використовуйте гарячу клавішу у 3D-вигляді"
+
+# BFA - reworded, Blender: "Transparent scene display. Allow selecting through items"
+msgid "Transparent scene display. Allow selecting through items\nAlternative shortcut: Alt Y"
+msgstr "Прозорий показ сцени. Дозволяється вибирання крізь елементи"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set 2D cursor location"
+msgid "Set 2D cursor location\nHotkey Only Tool. Please use the hotkey in the 2D View"
+msgstr "Встановити позицію 2D-курсора\nІнструмент лише для гарячої клавіші. Використовуйте гарячу клавішу у 2D-вигляді"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Affect only vertices connected to the active vertex under the brush"
+msgid "Affect only vertices connected to the active vertex under the brush \nGlobal Auto Masking from Header will override brush settings"
+msgstr "Впливати лише на вершини, з'єднані з активною вершиною під пензлем\nГлобальне автомаскування із заголовка заміщує устави пензля"
+
+# BFA - reworded, Blender: "Color strength for new strokes (affect alpha factor of color)"
+msgid "Color strength for new strokes (affect alpha factor of color)\nHotkey in the default keymap: C"
+msgstr "Сила кольору для нових штрихів (впливає на фактора альфа для кольору)"
+
+# BFA - reworded, Blender: "Vertex weight when brush is applied"
+msgid "Vertex weight when brush is applied\nHotkey in the default keymap: V"
+msgstr "Вагомість вершини після застосування пензля"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "Наскільки потужним є ефект пензля при застосуванні"
+
+# BFA - reworded, Blender: "Show the parallax correction volume in the 3D view"
+msgid "Show the parallax correction volume in the 3D view\nThe Parallax checkbox turns active when Custom Parallax is activated"
+msgstr "Показ об'єму корекції паралакса в 3D-огляді"
+
+# BFA - reworded, Blender: "Create a simple stroke with basic colors"
+msgid "Create a simple stroke with basic colors\nSwitch to Draw mode to draw grease pencil strokes"
+msgstr "Створити простий штрих з базовими кольорами"
+
+# BFA - reworded, Blender: "Weight to assign in vertex groups"
+msgid "Weight to assign in vertex groups\nHotkey in default keymap: V"
+msgstr "Вагомість для призначення у групах вершин"
+
+# BFA - reworded, Blender: "Maximum edge length for dynamic topology sculpting (in pixels)"
+msgid "Maximum edge length for dynamic topology sculpting (in pixels)\nHotkey in the default keymap: S"
+msgstr "Найбільша довжина ребра для ліплення з динамічною топологією (у пікселях)"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "Радіус пензля у пікселях"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "Сила пензля"
+
+# BFA - reworded, Blender: "Partial overlay on top of the sequencer with a frame offset"
+msgid "Partial overlay on top of the sequencer with a frame offset\nHotkey in the default keymap: Shift o"
+msgstr "Часткова накладка поверх секвенсера зі зсувом кадрів"
+
+# BFA - reworded, Blender: "Show material color"
+msgid "Show material color\nExclusive to Eevee and Cycles, not Workspace"
+msgstr "Показати колір матеріалу"
+
+# BFA - reworded, Blender: "Synchronize the visible timeline range with other time-based editors"
+msgid "Synchronize the visible timeline range with other time-based editors\nEach editor to sync needs to have Sync Visible Range on"
+msgstr "Синхронізувати видимий діапазон часолінії з іншими редакторами, що базуються на часі"
+
+# BFA - reworded, Blender: "Display faces over the image"
+msgid "Display faces over the image\nDoes not work when Display Stretch is active"
+msgstr "Показувати грані над зображенням"
+
+# BFA - reworded, Blender: "Number of subdivisions between grid lines"
+msgid "Number of subdivisions between grid lines\nJust active with a Unit System of None"
+msgstr "Кількість поділок між лініями сітки"
+
+# BFA - reworded, Blender: "Vertex Paint mix factor"
+msgid "Vertex Paint mix factor\nNot in wireframe or render shading mode"
+msgstr "Фактор змішування Малювання Вершин"
+
+# BFA - reworded, Blender: "Refine tangential coefficients of distortion model during camera solving"
+msgid "Refine tangential coefficients of distortion model during camera solving\nActivates with camera lens distortion model Brown\nSee sidebar > Track > Camera > Lens Distortion "
+msgstr "Уточнити тангенціальні коефіцієнти моделі спотворення під час рішання камери"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Select face loop under the cursor"
+msgid "Select face loop under the cursor\nMouse Operator, please use the mouse"
+msgstr "Вибрати петлю граней під курсором\nОперація мишею, будь ласка, використовуйте мишу"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Do not affect vertices on peaks, based on the surface curvature"
+msgid "Do not affect vertices on peaks, based on the surface curvature \nGlobal Auto Masking from Header will override brush settings"
+msgstr "Не впливати на вершини на піках, залежно від кривизни поверхні\nГлобальне автомаскування із заголовка заміщує устави пензля"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Do not affect vertices within crevices, based on the surface curvature"
+msgid "Do not affect vertices within crevices, based on the surface curvature \nGlobal Auto Masking from Header will override brush settings"
+msgstr "Не впливати на вершини в заглибинах, залежно від кривизни поверхні\nГлобальне автомаскування із заголовка заміщує устави пензля"
+
+# BFA - machine translated, please review
+msgid "Remove \nShift + Click to set users to zero, data will then not be saved\nTo delete the file completely make sure it has no Fake User assigned\nThen either restart Bforartists, or Purge the file"
+msgstr "Видалити\nShift + клік встановлює кількість користувачів у нуль, після чого дані не буде збережено\nЩоб повністю видалити файл, переконайтеся, що йому не призначено фейкового користувача\nПотім перезапустіть Bforartists або прочистіть файл"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "Вичищення"

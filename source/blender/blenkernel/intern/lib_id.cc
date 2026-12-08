@@ -98,6 +98,7 @@ IDTypeInfo IDType_ID_LINK_PLACEHOLDER = {
     .init_data = nullptr,
     .copy_data = nullptr,
     .free_data = nullptr,
+    .sanitize_data = nullptr,
     .make_local = nullptr,
     .foreach_id = nullptr,
     .foreach_cache = nullptr,
@@ -105,6 +106,7 @@ IDTypeInfo IDType_ID_LINK_PLACEHOLDER = {
     .foreach_working_space_color = nullptr,
     .foreach_asset_weak_reference = nullptr,
     .owner_pointer_get = nullptr,
+    .foreach_embedded_id = nullptr,
 
     .blend_write = nullptr,
     .blend_read_data = nullptr,
@@ -1023,6 +1025,29 @@ static void id_swap(Main *bmain,
 
   BKE_idtype_id_foreach_embedded_id_pair(id_a, id_b, [&](ID **embedded_a_p, ID **embedded_b_p) {
     id_embedded_swap(bmain, embedded_a_p, embedded_b_p, do_full_id, remapper_id_a, remapper_id_b);
+    /* Manual 'remap' of owner pointer in embedded ID.
+     *
+     * NOTE: This is done unconditionally here, because this 'owner' pointer in embedded IDs is
+     * closer to a 'private internal pointer' than a regular ID pointer. E.g. in readfile code it
+     * will be set directly to the real address of the owner in direct link code (see
+     * `direct_link_id_embedded_id_owner()`), and is therefore not processed by regular lib linking
+     * process later on.
+     *
+     * NOTE: This is done here, and not in `id_embedded_swap`, to ensure that even if embedded ID
+     * swapping does not happen (e.g. because one of the owner ID does not have embedded ID), all
+     * existing embedded IDs _do_ have a valid owner pointer. */
+    for (const std::pair<ID **, ID *> &item :
+         {std::pair<ID **, ID *>{embedded_a_p, id_a}, std::pair<ID **, ID *>{embedded_b_p, id_b}})
+    {
+      ID *embedded_id = *item.first;
+      if (embedded_id == nullptr) {
+        continue;
+      }
+      const IDTypeInfo *idtype = BKE_idtype_get_info_from_id(embedded_id);
+      if (ID **owner_id_p = idtype->owner_pointer_get(embedded_id, false)) {
+        *owner_id_p = item.second;
+      }
+    }
   });
 
   if (remapper_id_a != nullptr) {
@@ -1082,6 +1107,7 @@ static void id_embedded_swap(Main *bmain,
       /* Cannot swap anything if one of the embedded IDs is nullptr. */
       return;
     }
+    BLI_assert((*embedded_id_a)->id_type() == (*embedded_id_b)->id_type());
 
     /* Do not remap internal references to itself here, since embedded IDs pointers also need to be
      * potentially remapped in owner ID's data, which will also handle embedded IDs data. */
@@ -1186,7 +1212,7 @@ void BKE_libblock_management_main_add(Main *bmain, void *idv)
     return;
   }
 
-  /* We cannot allow non-userrefcounting IDs in Main database! */
+  /* We cannot allow non-user-refcounting IDs in Main database! */
   if ((id->tag & ID_TAG_NO_USER_REFCOUNT) != 0) {
     BKE_library_foreach_ID_link(bmain, id, libblock_management_us_plus, nullptr, IDWALK_NOP);
   }
@@ -1227,7 +1253,7 @@ void BKE_libblock_management_main_remove(Main *bmain, void *idv)
     return;
   }
 
-  /* For now, allow userrefcounting IDs to get out of Main - can be handy in some cases... */
+  /* For now, allow user-refcounting IDs to get out of Main - can be handy in some cases... */
 
   ListBaseT<ID> *lb = which_libbase(bmain, id->id_type());
   BKE_main_lock(bmain);
@@ -1255,7 +1281,7 @@ void BKE_libblock_management_usercounts_clear(Main *bmain, void *idv)
 {
   ID *id = static_cast<ID *>(idv);
 
-  /* We do not allow IDs in Main database to not be userrefcounting. */
+  /* We do not allow IDs in Main database to not be user-refcounting. */
   if ((id->tag & ID_TAG_NO_USER_REFCOUNT) != 0 || (id->tag & ID_TAG_NO_MAIN) != 0) {
     return;
   }
@@ -1394,6 +1420,20 @@ void BKE_libblock_link_placeholder_clear_data(ID &id, const bool is_undo)
     temp_id.recalc_up_to_undo_push = id.recalc_up_to_undo_push;
     temp_id.tag = id.tag & ID_TAG_KEEP_ON_UNDO;
   }
+
+  /* Specific liboverride work-around.
+   * Before Blender 5.0, placeholders of linked liboverrides were written 'raw', without writing
+   * any of their sub-data. So `ID::override_library` pointer was non-null, but not resolving to
+   * any written data either. This allows recovering this information before effectively resetting
+   * the `ID::override_library` pointer.
+   * Between Blender 5.0 and 5.3 included, placeholders have been wiped on write, so no information
+   * about it being for a linked liboverrides is available. Starting from 5.4, the new
+   * `ID_FLAG_LIB_OVERRIDE_REAL` is used for this purpose.
+   */
+  if (id.override_library) {
+    temp_id.flag |= ID_FLAG_LIB_OVERRIDE_REAL;
+  }
+
   id = temp_id;
 }
 

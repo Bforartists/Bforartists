@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2026-11-09 06:20+0000\n"
 "Last-Translator: Satoshi Yamasaki <yamyam@yo.rim.or.jp>\n"
 "Language-Team: Japanese <https://translate.blender.org/projects/blender-ui/ui/ja/>\n"
@@ -14302,10 +14302,6 @@ msgid "True if the curve contributes no animation due to lack of keyframes or us
 msgstr "キーフレームや有効なモディファイアーが存在せず，そのカーブが何のアニメーションにも寄与しないため，削除すべき場合に True"
 
 
-msgid "False when F-Curve could not be evaluated in past, so should be skipped when evaluating"
-msgstr "以前に F カーブが評価できず，評価時にスキップされたと思われる場合に False"
-
-
 msgid "Keyframes"
 msgstr "キーフレーム"
 
@@ -27851,6 +27847,7 @@ msgid "Display As"
 msgstr "表示方法"
 
 
+# BFA - reworded, Blender: "How to display object in viewport"
 msgid "How to display object in the viewport (has no effect in Rendered shading)"
 msgstr "ビューポートでのオブジェクトの表示方法"
 
@@ -30655,6 +30652,10 @@ msgstr "この音声データブロックで使用する音声サンプルファ
 
 msgid "Sample rate of the audio in Hz"
 msgstr "音声のサンプルレート（Hz）"
+
+
+msgid "Track Index"
+msgstr "トラックインデックス"
 
 
 msgid "Caching"
@@ -37303,12 +37304,40 @@ msgid "Editor menu containing buttons"
 msgstr "ボタンを含むエディターメニュー"
 
 
+msgid "Gizmo"
+msgstr "ギズモ"
+
+
+msgid "Metaball"
+msgstr "メタボール"
+
+
+msgid "Instances"
+msgstr "インスタンス"
+
+
+msgid "Show/Hide"
+msgstr "表示/隠す"
+
+
+msgid "Read"
+msgstr "読込"
+
+
+msgid "Sample"
+msgstr "サンプル"
+
+
+msgid "Names"
+msgstr "名前"
+
+
 msgid "Write"
 msgstr "書込"
 
 
-msgid "Merge"
-msgstr "マージ"
+msgid "Bone Roll"
+msgstr "ボーンロール"
 
 
 msgid "Primitives"
@@ -37319,12 +37348,12 @@ msgid "Import"
 msgstr "インポート"
 
 
-msgid "Show/Hide"
-msgstr "表示/隠す"
-
-
 msgid "Clean Up"
 msgstr "クリーンアップ"
+
+
+msgid "Stroke"
+msgstr "ストローク"
 
 
 msgid "Utilities"
@@ -37335,48 +37364,12 @@ msgid "Deprecated"
 msgstr "廃止予定"
 
 
-msgid "Special Characters"
-msgstr "特殊文字"
-
-
-msgid "Kerning"
-msgstr "カーニング"
-
-
-msgid "Metaball"
-msgstr "メタボール"
-
-
 msgid "Math"
 msgstr "数式"
 
 
 msgid "UV"
 msgstr "UV"
-
-
-msgid "Read"
-msgstr "読込"
-
-
-msgid "Names"
-msgstr "名前"
-
-
-msgid "Render Preview"
-msgstr "レンダープレビュー"
-
-
-msgid "Sample"
-msgstr "サンプル"
-
-
-msgid "Bone Roll"
-msgstr "ボーンロール"
-
-
-msgid "Stroke"
-msgstr "ストローク"
 
 
 msgid "Pivot Point"
@@ -37395,6 +37388,10 @@ msgid "Mask Edit"
 msgstr "マスク編集"
 
 
+msgid "Render Preview"
+msgstr "レンダープレビュー"
+
+
 msgid "Automasking"
 msgstr "自動マスク"
 
@@ -37405,14 +37402,6 @@ msgstr "面セット編集"
 
 msgid "Vertex Group Locks"
 msgstr "頂点グループのロック"
-
-
-msgid "Linked"
-msgstr "リンク"
-
-
-msgid "Layout"
-msgstr "レイアウト"
 
 
 msgid "Mirror"
@@ -37451,10 +37440,6 @@ msgid "Select More/Less"
 msgstr "選択の拡大縮小"
 
 
-msgid "Adjust"
-msgstr "調整"
-
-
 msgid "Select Similar"
 msgstr "類似選択"
 
@@ -37463,28 +37448,36 @@ msgid "Select All by Trait"
 msgstr "特徴で全選択"
 
 
-msgid "Keying"
-msgstr "キーイング"
-
-
 msgid "Select Linked"
 msgstr "リンク選択"
-
-
-msgid "Tracking"
-msgstr "トラッキング"
 
 
 msgid "Select Loops"
 msgstr "ループ選択"
 
 
-msgid "Creative"
-msgstr "クリエイティブ"
+msgid "Linked"
+msgstr "リンク"
+
+
+msgid "Layout"
+msgstr "レイアウト"
 
 
 msgid "Assign Material"
 msgstr "マテリアルを割り当て"
+
+
+msgid "Adjust"
+msgstr "調整"
+
+
+msgid "Keying"
+msgstr "キーイング"
+
+
+msgid "Tracking"
+msgstr "トラッキング"
 
 
 msgid "Light"
@@ -37493,6 +37486,10 @@ msgstr "ライト"
 
 msgid "Light Probe"
 msgstr "ライトプローブ"
+
+
+msgid "Creative"
+msgstr "クリエイティブ"
 
 
 msgid "Add Image"
@@ -37595,16 +37592,20 @@ msgid "Select by Face Strength"
 msgstr "面の強さで選択"
 
 
-msgid "Gizmo"
-msgstr "ギズモ"
-
-
 msgid "Set Face Strength"
 msgstr "面の強さを設定"
 
 
-msgid "Instances"
-msgstr "インスタンス"
+msgid "Merge"
+msgstr "マージ"
+
+
+msgid "Special Characters"
+msgstr "特殊文字"
+
+
+msgid "Kerning"
+msgstr "カーニング"
 
 
 msgid "Keyframe Insert Pie"
@@ -76355,10 +76356,6 @@ msgid "Push action down onto the top of the NLA stack as a new strip"
 msgstr "アクションを NLA スタックの上に，新規ストリップとして追加します"
 
 
-msgid "Track Index"
-msgstr "トラックインデックス"
-
-
 msgid "Index of NLA action track to perform pushdown operation on"
 msgstr "ストリップ化する NLA アクショントラックのインデックス"
 
@@ -82258,8 +82255,8 @@ msgid "Nested"
 msgstr "入れ子"
 
 
-msgid "Add as child of selected collection"
-msgstr "選択中のコレクションの子を追加します"
+msgid "Rename"
+msgstr "名前を変更"
 
 
 msgctxt "Operator"
@@ -82458,10 +82455,6 @@ msgstr "未使用状態のデータブロックも保存されるようにしま
 
 msgid "Clear Fake User"
 msgstr "フェイクユーザーを解除"
-
-
-msgid "Rename"
-msgstr "名前を変更"
 
 
 # BFA - reworded, Blender: "Embed data-blocks into the .blend file"
@@ -94654,6 +94647,30 @@ msgid "Offset to apply to animation timestamps, in frames"
 msgstr "アニメーションタイムスタンプに適用するオフセット（フレーム数）"
 
 
+msgid "Positive X axis"
+msgstr "正の X 軸"
+
+
+msgid "Positive Y axis"
+msgstr "正の Y 軸"
+
+
+msgid "Positive Z axis"
+msgstr "正の Z 軸"
+
+
+msgid "Negative X axis"
+msgstr "負の X 軸"
+
+
+msgid "Negative Y axis"
+msgstr "負の Y 軸"
+
+
+msgid "Negative Z axis"
+msgstr "負の Z 軸"
+
+
 msgid "Vertex colors in the file are in sRGB color space"
 msgstr "ファイル内の頂点カラーは sRGB 色空間"
 
@@ -94973,30 +94990,6 @@ msgstr "頂点グループをエクスポート"
 
 msgid "Export the name of the vertex group of a face. It is approximated by choosing the vertex group with the most members among the vertices of a face"
 msgstr "面の頂点グループ名をエクスポートします．一つの面の頂点群の中で一番メンバーが多い頂点グループを選びます"
-
-
-msgid "Positive X axis"
-msgstr "正の X 軸"
-
-
-msgid "Positive Y axis"
-msgstr "正の Y 軸"
-
-
-msgid "Positive Z axis"
-msgstr "正の Z 軸"
-
-
-msgid "Negative X axis"
-msgstr "負の X 軸"
-
-
-msgid "Negative Y axis"
-msgstr "負の Y 軸"
-
-
-msgid "Negative Z axis"
-msgstr "負の Z 軸"
 
 
 msgid "Write filename only"
@@ -96325,10 +96318,6 @@ msgstr "スキーム＝なし．細分化後のメッシュをエクスポート
 
 msgid "Best Match"
 msgstr "ベストマッチ"
-
-
-msgid "Scheme = Catmull-Clark, when possible. Reverts to exporting the subdivided mesh for the Simple subdivision type"
-msgstr "可能ならスキーム＝カトマルクラーク，シンプルサブディビジョンタイプは細分化後のメッシュを元に戻してエクスポートします"
 
 
 msgid "Export Textures"
@@ -97887,6 +97876,18 @@ msgid "Panel containing UI elements"
 msgstr "UIの要素を含むパネル"
 
 
+msgid "glTF Material Variants"
+msgstr "glTFマテリアルバリアント"
+
+
+msgid "glTF"
+msgstr "glTF"
+
+
+msgid "glTF Animations"
+msgstr "glTFアニメーション"
+
+
 msgid "Active Tool"
 msgstr "アクティブツール"
 
@@ -97999,14 +98000,6 @@ msgid "Viewport Debug"
 msgstr "ビューポートデバッグ"
 
 
-msgid "glTF Variants"
-msgstr "glTFバリアント"
-
-
-msgid "glTF Material Variants"
-msgstr "glTFマテリアルバリアント"
-
-
 msgid "VR"
 msgstr "VR"
 
@@ -98015,12 +98008,8 @@ msgid "VR Info"
 msgstr "VR情報"
 
 
-msgid "glTF"
-msgstr "glTF"
-
-
-msgid "glTF Animations"
-msgstr "glTFアニメーション"
+msgid "glTF Variants"
+msgstr "glTFバリアント"
 
 
 msgid "Import Settings"
@@ -103658,10 +103647,6 @@ msgid "English (UK)"
 msgstr "英語（UK）"
 
 
-msgid "Locale code: en_GB. Translation progress: 92%"
-msgstr "ロケールコード：en_GB．翻訳の進行状況: 92％"
-
-
 msgid "English (US)"
 msgstr "英語（US）"
 
@@ -103680,10 +103665,6 @@ msgstr "ロケールコード：eo．翻訳の進行状況: 0％"
 
 msgid "Finnish - Suomi"
 msgstr "フィンランド語 - Suomi"
-
-
-msgid "Locale code: fi_FI. Translation progress: 10%"
-msgstr "ロケールコード：fi_FI．翻訳の進行状況: 10％"
 
 
 msgid "French - Français"
@@ -103786,10 +103767,6 @@ msgid "Persian - ﯽﺳﺭﺎﻓ"
 msgstr "ペルシア語 - ﯽﺳﺭﺎﻓ"
 
 
-msgid "Locale code: fa_IR. Translation progress: 3%"
-msgstr "ロケールコード：fa_IR．翻訳の進行状況: 3％"
-
-
 msgid "Polish - Polski"
 msgstr "ポーランド語 - Polski"
 
@@ -103878,10 +103855,6 @@ msgid "Swedish - Svenska"
 msgstr "スウェーデン語 - Svenska"
 
 
-msgid "Locale code: sv_SE. Translation progress: 100%"
-msgstr "ロケールコード：sv_SE．翻訳の進行状況: 100％"
-
-
 msgid "Tamil - தமிழ்"
 msgstr "タミル語 - தமிழ்"
 
@@ -103912,10 +103885,6 @@ msgstr "ロケールコード：uk_UA．翻訳の進行状況: 53％"
 
 msgid "Urdu - وُدرُا"
 msgstr "ウルドゥー語 - وُدرُا"
-
-
-msgid "Locale code: ur. Translation progress: 80%"
-msgstr "ロケールコード：ur．翻訳の進行状況: 80％"
 
 
 msgid "Vietnamese - Tiếng Việt"
@@ -115800,10 +115769,6 @@ msgid "Content Duration"
 msgstr "内容の期間"
 
 
-msgid "Length of the underlying strip source in frames, excluding handles"
-msgstr "ハンドルを除外したストリップソースの長さ（フレーム数）"
-
-
 msgid "Content End"
 msgstr "内容の終了"
 
@@ -116971,6 +116936,10 @@ msgstr "シーケンスストリップ用カラーバランスモディファイ
 
 msgid "Multiply the intensity of each pixel"
 msgstr "各ピクセルの明るさに乗算します"
+
+
+msgid "Release"
+msgstr "リリース"
 
 
 msgid "RGB curves modifier for sequence strip"
@@ -123088,10 +123057,6 @@ msgstr "押下"
 
 msgid "Apply haptics on button press"
 msgstr "ボタン押下にハプティックを適用します"
-
-
-msgid "Release"
-msgstr "リリース"
 
 
 msgid "Apply haptics on button release"
@@ -133987,8 +133952,8 @@ msgstr "補間モード"
 
 
 msgctxt "Operator"
-msgid "Easing Mode"
-msgstr "イージングモード"
+msgid "Easing Type"
+msgstr "イージングタイプ"
 
 
 msgctxt "Operator"
@@ -134125,11 +134090,6 @@ msgstr "並べ替え"
 
 msgid "Folders"
 msgstr "フォルダー"
-
-
-msgctxt "Operator"
-msgid "Cleanup"
-msgstr "クリーンアップ"
 
 
 msgctxt "Operator"
@@ -134332,11 +134292,6 @@ msgstr "スムーズ（ガウシアン）"
 msgctxt "Operator"
 msgid "Smooth (Legacy)"
 msgstr "スムーズ（旧）"
-
-
-msgctxt "Operator"
-msgid "Easing Type"
-msgstr "イージングタイプ"
 
 
 msgctxt "Operator"
@@ -134765,8 +134720,8 @@ msgstr "下に移動"
 
 
 msgctxt "Operator"
-msgid "Rename..."
-msgstr "名前を変更..."
+msgid "Rename Active Strip..."
+msgstr "アクティブストリップ名を変更..."
 
 
 msgctxt "Operator"
@@ -134777,11 +134732,6 @@ msgstr "トラックの順序"
 msgctxt "Operator"
 msgid "Add Above Selected"
 msgstr "選択の上に追加"
-
-
-msgctxt "Operator"
-msgid "Linked Duplicate"
-msgstr "リンク複製"
 
 
 # BFA - reworded, Blender: "Stop Tweaking Strip Actions"
@@ -134853,6 +134803,11 @@ msgstr "グループ入力を統合"
 
 
 msgctxt "Operator"
+msgid "Rename Active Node..."
+msgstr "アクティブノード名を変更..."
+
+
+msgctxt "Operator"
 msgid "Mute"
 msgstr "ミュート"
 
@@ -134865,11 +134820,6 @@ msgstr "ノードオプション"
 msgctxt "Operator"
 msgid "Unconnected Sockets"
 msgstr "ソケットをリンク解除"
-
-
-msgctxt "Operator"
-msgid "Rename Active Node..."
-msgstr "アクティブノード名を変更..."
 
 
 msgid "Custom Label"
@@ -135345,11 +135295,6 @@ msgstr "インタラクティブミラー"
 
 
 msgctxt "Operator"
-msgid "Change Path/Files"
-msgstr "パス/ファイルを変更"
-
-
-msgctxt "Operator"
 msgid "Swap Data"
 msgstr "データを交換"
 
@@ -135367,6 +135312,11 @@ msgstr "リタイミングキーを表示"
 msgctxt "Operator"
 msgid "Ripple Delete"
 msgstr "リップル削除"
+
+
+msgctxt "Operator"
+msgid "Rename..."
+msgstr "名前を変更..."
 
 
 msgid "Raw"
@@ -135586,11 +135536,6 @@ msgid "Stretch To Fill"
 msgstr "ストレッチで全体表示"
 
 
-msgctxt "Operator"
-msgid "Rename Active Strip..."
-msgstr "アクティブストリップ名を変更..."
-
-
 msgctxt "Sequence"
 msgid "Split"
 msgstr "分割"
@@ -135661,17 +135606,17 @@ msgstr "ハード分割"
 
 
 msgctxt "Operator"
+msgid "Toggle Meta"
+msgstr "メタストリップを切り替え"
+
+
+msgctxt "Operator"
 msgid "Delete Strip & Data"
 msgstr "ストリップとデータを削除"
 
 
 msgid "Add Transition"
 msgstr "トランジションを追加"
-
-
-msgctxt "Operator"
-msgid "Toggle Meta"
-msgstr "メタストリップを切り替え"
 
 
 msgid "Custom Proxy"
@@ -137680,6 +137625,11 @@ msgstr "すべてのモーションパスを更新"
 
 
 msgctxt "Operator"
+msgid "Set Attribute..."
+msgstr "属性を設定..."
+
+
+msgctxt "Operator"
 msgid "Sort Elements"
 msgstr "要素をソート"
 
@@ -137858,11 +137808,6 @@ msgstr "タイプを変換"
 msgctxt "Operator"
 msgid "Set Resolution"
 msgstr "解像度を設定"
-
-
-msgctxt "Operator"
-msgid "Set Attribute..."
-msgstr "属性を設定..."
 
 
 msgctxt "Operator"
@@ -138389,16 +138334,6 @@ msgstr "フィルのみ"
 
 
 msgctxt "Operator"
-msgid "Delete Segment"
-msgstr "セグメントを削除"
-
-
-msgctxt "Operator"
-msgid "Delete Point"
-msgstr "ポイントを削除"
-
-
-msgctxt "Operator"
 msgid "Copyright ©"
 msgstr "コピーライト(©)"
 
@@ -138766,11 +138701,6 @@ msgstr "辺を削除"
 
 
 msgctxt "Operator"
-msgid "Bridge Faces"
-msgstr "面をブリッジ"
-
-
-msgctxt "Operator"
 msgid "Delete Faces"
 msgstr "面を削除"
 
@@ -138880,11 +138810,6 @@ msgstr "カメラの焦点距離: %.1fmm"
 
 msgid "Camera Focal Length: %.1f°"
 msgstr "カメラの焦点距離: %.1f°"
-
-
-msgctxt "Operator"
-msgid "DOF Distance (Pick)"
-msgstr "被写界深度（スポイト）"
 
 
 msgctxt "Operator"
@@ -139152,13 +139077,13 @@ msgstr "アセットを複製..."
 
 
 msgctxt "Operator"
-msgid "Delete Asset"
-msgstr "アセットを削除"
+msgid "Save As Asset..."
+msgstr "アセットとして保存..."
 
 
 msgctxt "Operator"
-msgid "Save As Asset..."
-msgstr "アセットとして保存..."
+msgid "Delete Asset"
+msgstr "アセットを削除"
 
 
 msgid "UV Map Needed"
@@ -140843,14 +140768,6 @@ msgstr "読み込みできません"
 
 msgid "Unable to open"
 msgstr "開くことができません"
-
-
-msgid "Data-block '%s' had an invalid embedded node group, which has not been read"
-msgstr "データブロック「%s」に無効な埋め込みが行われたノードグループがあり，読み込みできません"
-
-
-msgid "Scene '%s' had an invalid root collection, which has not been read"
-msgstr "シーン「%s」に無効なルートコレクションがあり，読み込みできません"
 
 
 msgid "Library '%s', '%s' had multiple instances, save and reload!"
@@ -146583,6 +146500,10 @@ msgid "Modifier is disabled"
 msgstr "モディファイアーは無効です"
 
 
+msgid "No frames to bake"
+msgstr "ベイクするフレームがありません"
+
+
 msgid "Modifiers cannot be added to object '%s'"
 msgstr "オブジェクト「%s」にモディファイアーは追加できません"
 
@@ -147157,10 +147078,6 @@ msgstr "ボリューム「%s」の読み込みに失敗：%s"
 
 msgid "Volume \"%s\" contains points, only voxel grids are supported"
 msgstr "ボリューム「%s」にポイントがあります．対応はボクセルグリッドのみです"
-
-
-msgid "No frames to bake"
-msgstr "ベイクするフレームがありません"
 
 
 msgid "Bake failed: no Dynamic Paint modifier found"
@@ -154054,10 +153971,6 @@ msgid "Mesh '%s', Attribute '%s' (domain %d, type %d) cannot be converted to USD
 msgstr "メッシュ「%s」の属性「%s」（ドメイン %d，タイプ %d）が USD に変換できません"
 
 
-msgid "USD export: Simple subdivision not supported, exporting subdivided mesh"
-msgstr "USDエクスポート：シンプルサブディビジョンは未対応です．細分化後のメッシュをエクスポートします"
-
-
 msgid "Instances number '%d' does not match transforms size '%d'"
 msgstr "インスタンスの数（%d）がトランスフォームのサイズ（%d）と合いません"
 
@@ -157908,10 +157821,6 @@ msgstr "グレアの輝度を調整します"
 
 msgid "Adjusts the saturation of the glare"
 msgstr "グレアの彩度を調整します"
-
-
-msgid "Tints the glare. Consider desaturating the glare to more accurate tinting"
-msgstr "グレアに色付けします．色付けを正確にするにはグレアの彩度を減らしてください"
 
 
 msgid "The size of the glare relative to the image. 1 means the glare covers the entire image, 0.5 means the glare covers half the image, and so on"
@@ -163433,12 +163342,20 @@ msgstr ""
 "引き伸ばされたハイライトになります"
 
 
-msgid "Thin Wall"
-msgstr "薄壁"
+msgid "Transmission Weight"
+msgstr "伝播ウェイト"
 
 
-msgid "Diffuse Roughness"
-msgstr "ディフューズの粗さ"
+msgid "Transmission Depth"
+msgstr "伝播の深度"
+
+
+msgid "Transmission Dispersion Scale"
+msgstr "伝播分光スケール"
+
+
+msgid "Transmission Dispersion Abbe Number"
+msgstr "伝播分光アッベ数"
 
 
 msgid "Subsurface Weight"
@@ -163447,6 +163364,42 @@ msgstr "サブサーフェスウェイト"
 
 msgid "Subsurface Radius"
 msgstr "サブサーフェス半径"
+
+
+msgid "Coat Weight"
+msgstr "コートウェイト"
+
+
+msgid "Coat Roughness"
+msgstr "コート粗さ"
+
+
+msgid "Coat IOR"
+msgstr "コートIOR"
+
+
+msgid "Emission Color"
+msgstr "放射色"
+
+
+msgid "Abbe number of the base dielectric medium. Smaller number gives stronger dispersion"
+msgstr "ベース誘電体媒質のアッベ数．小さな値で分光が強くなります"
+
+
+msgid "Color of light emission from the surface"
+msgstr "表面から放射する光の色"
+
+
+msgid "Subsurface"
+msgstr "サブサーフェス"
+
+
+msgid "Thin Wall"
+msgstr "薄壁"
+
+
+msgid "Diffuse Roughness"
+msgstr "ディフューズの粗さ"
 
 
 msgid "Subsurface Scale"
@@ -163465,30 +163418,6 @@ msgid "Anisotropic Rotation"
 msgstr "異方性の回転"
 
 
-msgid "Transmission Weight"
-msgstr "伝播ウェイト"
-
-
-msgid "Transmission Dispersion Scale"
-msgstr "伝播分光スケール"
-
-
-msgid "Transmission Dispersion Abbe Number"
-msgstr "伝播分光アッベ数"
-
-
-msgid "Coat Weight"
-msgstr "コートウェイト"
-
-
-msgid "Coat Roughness"
-msgstr "コート粗さ"
-
-
-msgid "Coat IOR"
-msgstr "コートIOR"
-
-
 msgid "Coat Normal"
 msgstr "コート法線"
 
@@ -163499,10 +163428,6 @@ msgstr "シーンウェイト"
 
 msgid "Sheen Roughness"
 msgstr "シーン粗さ"
-
-
-msgid "Emission Color"
-msgstr "放射色"
 
 
 msgctxt "NodeTree"
@@ -163623,10 +163548,6 @@ msgid "Linearly scales the amount of dispersion"
 msgstr "分光の量を線形にスケーリングします"
 
 
-msgid "Abbe number of the base dielectric medium. Smaller number gives stronger dispersion"
-msgstr "ベース誘電体媒質のアッベ数．小さな値で分光が強くなります"
-
-
 msgid "Controls the intensity of the coat layer, both the reflection and the tinting. Typically should be zero or one for physically-based materials"
 msgstr ""
 "コートレイヤーの反射とチントの強さをコントロールします．\n"
@@ -163660,10 +163581,6 @@ msgid "Color of the sheen reflection"
 msgstr "シーン反射の色"
 
 
-msgid "Color of light emission from the surface"
-msgstr "表面から放射する光の色"
-
-
 msgid "Strength of the emitted light. A value of 1.0 ensures that the object in the image has the exact same color as the Emission Color"
 msgstr ""
 "放射する光の強さ．値が1.0で画像内での，このオブジェクトの色が\n"
@@ -163672,10 +163589,6 @@ msgstr ""
 
 msgid "IOR Level"
 msgstr "IORレベル"
-
-
-msgid "Subsurface"
-msgstr "サブサーフェス"
 
 
 msgid "Sheen"
@@ -163963,10 +163876,6 @@ msgstr "光沢の深度"
 
 msgid "Transparent Depth"
 msgstr "透過の深度"
-
-
-msgid "Transmission Depth"
-msgstr "伝播の深度"
 
 
 msgid "Portal Depth"
@@ -166887,6 +166796,10 @@ msgstr "スクリーン空間の[0, 1]の範囲の2D座標"
 
 msgid "Input 3D coordinates in world space"
 msgstr "ワールド空間の入力3D座標"
+
+
+msgid "Tints the glare. Consider desaturating the glare to more accurate tinting"
+msgstr "グレアに色付けします．色付けを正確にするにはグレアの彩度を減らしてください"
 
 
 msgid "Chromatic Aberration"
@@ -182221,10 +182134,10 @@ msgctxt "Operator"
 msgid "Frame Make Parent"
 msgstr "フレームを親にする"
 
-# BFA - machine translated, please review
+# BFA - reworded, Blender: "Rename Active Node..."
 msgctxt "Operator"
 msgid "Rename Active Node"
-msgstr "アクティブノードの名前を変更"
+msgstr "アクティブノード名を変更..."
 
 # BFA - machine translated, please review
 msgctxt "Operator"
@@ -185172,3 +185085,280 @@ msgstr "セクションなし"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}: {:d}"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_nla.py
+msgctxt "Operator"
+msgid "Linked Duplicate"
+msgstr "リンク複製"
+
+# BFA - reworded, Blender: "Change Path/Files..."
+msgctxt "Operator"
+msgid "Change Path/Files"
+msgstr "パス/ファイルを変更"
+
+# BFA - reworded, Blender: "Pick DOF Distance"
+msgctxt "Operator"
+msgid "DOF Distance (Pick)"
+msgstr "被写界深度（スポイト）"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_view3d.py
+msgctxt "Operator"
+msgid "Delete Segment"
+msgstr "セグメントを削除"
+
+# BFA - reworded, Blender: "Export Keying Set to a Python script"
+msgid "Export Keying Set\nExport Keying Set to a Python script\nImport goes across Text Editor. Open, then run the Python file"
+msgstr "キーイングセットを Python スクリプトへエクスポートします"
+
+# BFA - reworded, Blender: "Mark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgid "Clear Useless Actions\nMark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgstr "F カーブのないアクションをマークし\n「アクションライブラリ」を有するファイルの保存と再読み込み後に削除します"
+
+# BFA - reworded, Blender: "Connect active node to the active output node of the node tree"
+msgid "Connect active node to the active output node of the node tree. \nOnly works under mouse cursor"
+msgstr "アクティブノードをノードツリーのアクティブ出力ノードにつなぎます"
+
+# BFA - reworded, Blender: "Execute the current console line as a Python expression"
+msgid "Console Execute\nExecute the current console line as a Python expression"
+msgstr "現在のコンソール行を Python 式として実行します"
+
+# BFA - reworded, Blender: "Evaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgid "Console Autocomplete\nEvaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgstr "カーソル位置まで名前空間を評価してオプションリスト表示，または一つしかない場合は名前を補完します"
+
+# BFA - reworded, Blender: "Print a message when the terminal initializes"
+msgid "Console Banner\nPrint a message when the terminal initializes"
+msgstr "端末が初期化された時にメッセージを出力します"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr "このコンソールの現在の言語を設定します"
+
+# BFA - reworded, Blender: "Fill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgid "Fill Range by Selection\nFill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgstr "選択中のメッシュオブジェクトと，ソースオブジェクト\n（ユーザー指定のオブジェクトまたはアクティブカメラ）\n間の最小/最大距離により，最小/最大範囲を設定します"
+
+# BFA - reworded, Blender: "Edit image in an external application"
+msgid "Image Edit Externally\nEdit image in an external application"
+msgstr "外部アプリケーションで画像を編集"
+
+# BFA - reworded, Blender: "Edit a snapshot of the 3D Viewport in an external image editor"
+msgid "Project Edit\nEdit a snapshot of the 3D Viewport in an external image editor"
+msgstr "3Dビューポートのスナップショットを外部画像エディターで編集します"
+
+# BFA - reworded, Blender: "Project edited image back onto the object"
+msgid "Project Apply\nProject edited image back onto the object"
+msgstr "編集した画像をオブジェクトに投影します"
+
+# BFA - reworded, Blender: "Sets a Subdivision Surface level (1 to 5)"
+msgid "Subdivision Set\nSets a Subdivision Surface Level (1 to 5)"
+msgstr "サブディビジョンサーフェスレベル（1から5）を設定します"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "レンダリングしたフレーム/動画を外部プレーヤーを使って再生します"
+
+# BFA - reworded, Blender: "Deinterlace all selected movie sources"
+msgid "Deinterlace Movies\nDeinterlace all selected movie sources"
+msgstr "選択した全ムービーソースをインターレース解除します"
+
+# BFA - reworded, Blender: "Follow UVs from active quads along continuous face loops"
+msgid "Follow Active Quads\nFollow UVs from active quads along continuous face loops"
+msgstr "アクティブな四角形面から続く面のループに沿ってUVを作成"
+
+# BFA - reworded, Blender: "Pack each face's UVs into the UV bounds"
+msgid "Lightmap Pack\nPack each face's UV's into the UV bounds"
+msgstr "UV 境界内に各面の UV を詰め込みます"
+
+# BFA - reworded, Blender: "Extrude each individual face separately along local normals"
+msgid "Extrude Individual\nExtrude each individual face separately along local normals"
+msgstr "各面別々にそれぞれの法線方向に押し出します"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Extrude region together along the average normal"
+msgid "Extrude Region\nExtrude region together along the average normal\nHotkey Only Tool! Please use the hotkey to use this tool"
+msgstr "押し出し（領域）\n領域を一緒に法線の平均方向に押し出します\nホットキー専用ツールです！このツールを使うにはホットキーを使用してください"
+
+# BFA - reworded, Blender: "Open online reference docs in a web browser"
+msgid "View Documentation\nOpen online reference docs in a web browser"
+msgstr "オンラインリファレンスを Web ブラウザで開きます"
+
+# BFA - reworded, Blender: "F-Curve visibility in Graph Editor"
+msgid "Visibility\nF-Curve visibility in Graph Editor"
+msgstr "グラフエディター内のFカーブの表示設定"
+
+# BFA - reworded, Blender: "Grease Pencil layer is visible in the viewport"
+msgid "Visibility\nGrease Pencil layer is visible in the viewport"
+msgstr "ビューにグリースペンシルレイヤーを表示します"
+
+# BFA - reworded, Blender: "Toggle visibility of Channels in Graph Editor for editing"
+msgid "Visibility\nToggle visibility of Channels in Graph Editor for editing"
+msgstr "編集用にグラフエディター内のチャンネルの表示を切り替えます"
+
+# BFA - reworded, Blender: "Enable F-Curve modifiers"
+msgid "Enable F-Curve modifiers\nEnables or disables existing F-Curve modifiers"
+msgstr "Fカーブモディファイアーを有効化"
+
+# BFA - reworded, Blender: "Make channels grouped under this channel visible"
+msgid "Expand\nMake channels grouped under this channel visible"
+msgstr "このチャンネルの下のチャンネルグループを表示します"
+
+# BFA - reworded, Blender: "NLA Track is the only one evaluated in this animation data-block, with all others muted"
+msgid "Solo\nNLA Track is the only one evaluated in this animation data, with all others muted"
+msgstr "このアニメデータブロック内の NLA トラックは一つのみが評価され，他はすべて無視されます"
+
+# BFA - reworded, Blender: "Does F-Curve contribute to result"
+msgid "Mute Channel\nDoes F-Curve contribute to result"
+msgstr "Fカーブが結果に寄与するかどうか"
+
+# BFA - reworded, Blender: "Temporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgid "Mute\nTemporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgstr "一時的に NLA スタックの評価を無効にします（要はアクティブアクションのみ評価）"
+
+# BFA - reworded, Blender: "Do channels contribute to result (toggle channel muting)"
+msgid "Mute Channel\nDo channels contribute to result (toggle channel muting)"
+msgstr "チャンネルが結果に影響するかどうか（チャンネルのミュート切り替え）"
+
+# BFA - reworded, Blender: "Display action without any time remapping (when unpinned)"
+msgid "Pin\nDisplay action without any time remapping (when unpinned)"
+msgstr "ピンを外すと，ストリップの拡大縮小に追従しません"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "選択オブジェクトをアクティブオブジェクトに統合します"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Select face loop under the cursor"
+msgid "Select face loop under the cursor\nMouse Operator, please use the mouse"
+msgstr "カーソルの下の面ループを選択します\nマウス操作です．マウスを使用してください"
+
+# BFA - reworded, Blender: "Set easing type for the F-Curve segments starting from the selected keyframes"
+msgid "Easing Mode\nSet easing type for the F-Curve segments starting from the selected keyframes"
+msgstr "F カーブの選択中のキーフレーム以降のイージングタイプ設定"
+
+# BFA - reworded, Blender: "Set type of keyframe for the selected keyframes"
+msgid "Keyframe Type\nSet type of keyframe for the selected keyframes"
+msgstr "選択したキーフレームのタイプを設定します"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set 2D cursor location"
+msgid "Set 2D cursor location\nHotkey only Tool. Please use the hotkey in the 2D View"
+msgstr "2Dカーソル位置設定\nホットキー専用ツールです．2Dビューでホットキーを使用してください"
+
+# BFA - reworded, Blender: "Hide unselected rather than selected curves"
+msgid "Unselected\nHide unselected rather than selected curves"
+msgstr "非選択のカーブを隠します"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set the location of the 3D cursor"
+msgid "Set the location of the 3D cursor\nHotkey Only Tool. Please use the hotkey in the 3D View"
+msgstr "3Dカーソル位置の設定\nホットキー専用ツールです．3Dビューでホットキーを使用してください"
+
+# BFA - reworded, Blender: "Transparent scene display. Allow selecting through items"
+msgid "Transparent scene display. Allow selecting through items\nAlternative shortcut: Alt Y"
+msgstr "シーンの透過表示．アイテムを透過して選択できます"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set 2D cursor location"
+msgid "Set 2D cursor location\nHotkey Only Tool. Please use the hotkey in the 2D View"
+msgstr "2Dカーソル位置設定\nホットキー専用ツールです．2Dビューでホットキーを使用してください"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Affect only vertices connected to the active vertex under the brush"
+msgid "Affect only vertices connected to the active vertex under the brush \nGlobal Auto Masking from Header will override brush settings"
+msgstr "ブラシの下のアクティブ頂点につながる頂点にのみ影響します\nヘッダーのグローバル自動マスクはブラシ設定を上書きします"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Do not affect vertices on peaks, based on the surface curvature"
+msgid "Do not affect vertices on peaks, based on the surface curvature \nGlobal Auto Masking from Header will override brush settings"
+msgstr "表面の曲率を元に，尖った部分の頂点に影響しなくなります\nヘッダーのグローバル自動マスクはブラシ設定を上書きします"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Do not affect vertices within crevices, based on the surface curvature"
+msgid "Do not affect vertices within crevices, based on the surface curvature \nGlobal Auto Masking from Header will override brush settings"
+msgstr "表面の曲率を元に，割れ目部分の頂点に影響しなくなります\nヘッダーのグローバル自動マスクはブラシ設定を上書きします"
+
+# BFA - reworded, Blender: "Color strength for new strokes (affect alpha factor of color)"
+msgid "Color strength for new strokes (affect alpha factor of color)\nHotkey in the default keymap: C"
+msgstr "新規ストロークの色の強さ（色のアルファ係数に影響）"
+
+# BFA - reworded, Blender: "Vertex weight when brush is applied"
+msgid "Vertex weight when brush is applied\nHotkey in the default keymap: V"
+msgstr "ブラシが適用されている頂点ウェイト"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "適用時のブラシの影響力"
+
+# BFA - reworded, Blender: "Show the parallax correction volume in the 3D view"
+msgid "Show the parallax correction volume in the 3D view\nThe Parallax checkbox turns active when Custom Parallax is activated"
+msgstr "3Dビューに視差補正ボリュームを表示します"
+
+# BFA - reworded, Blender: "The node group is used as a tool"
+msgid "The node group is used as a tool\nOnly relevant for marked nodegroups as assets"
+msgstr "このノードグループはツールとして使用されます"
+
+# BFA - reworded, Blender: "The node group is used as a geometry modifier"
+msgid "The node group is used as a geometry modifier\nOnly relevant for marked nodegroups as assets"
+msgstr "このノードグループはジオメトリモディファイアーとして使用されます"
+
+# BFA - reworded, Blender: "Create a simple stroke with basic colors"
+msgid "Create a simple stroke with basic colors\nSwitch to Draw mode to draw grease pencil strokes"
+msgstr "基本カラーのシンプルなストロークを作成します"
+
+# BFA - reworded, Blender: "Weight to assign in vertex groups"
+msgid "Weight to assign in vertex groups\nHotkey in default keymap: V"
+msgstr "頂点グループに割り当てるウェイト"
+
+# BFA - reworded, Blender: "Maximum edge length for dynamic topology sculpting (in pixels)"
+msgid "Maximum edge length for dynamic topology sculpting (in pixels)\nHotkey in the default keymap: S"
+msgstr "ダイナミックトポロジースカルプティング用の辺の最大長(ピクセル)"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "ブラシ半径．ピクセル単位"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "ブラシの強さ"
+
+# BFA - reworded, Blender: "Partial overlay on top of the sequencer with a frame offset"
+msgid "Partial overlay on top of the sequencer with a frame offset\nHotkey in the default keymap: Shift o"
+msgstr "シーケンサー最前面にフレーム数をずらして表示する部分的オーバーレイ"
+
+# BFA - reworded, Blender: "Show material color"
+msgid "Show material color\nExclusive to Eevee and Cycles, not Workspace"
+msgstr "マテリアルカラーを表示します"
+
+# BFA - reworded, Blender: "Synchronize the visible timeline range with other time-based editors"
+msgid "Synchronize the visible timeline range with other time-based editors\nEach editor to sync needs to have Sync Visible Range on"
+msgstr "タイムラインの表示範囲を，他のタイムベースのエディターと同期します"
+
+# BFA - reworded, Blender: "Display faces over the image"
+msgid "Display faces over the image\nDoes not work when Display Stretch is active"
+msgstr "画像に重ねて面を表示します"
+
+# BFA - reworded, Blender: "Show the grid over the image"
+msgid "Show the grid over the image\nRequires an image to be active and loaded"
+msgstr "画像にかぶせてグリッドを表示します"
+
+# BFA - reworded, Blender: "Number of subdivisions between grid lines"
+msgid "Number of subdivisions between grid lines\nJust active with a Unit System of None"
+msgstr "グリッド線の分割数"
+
+# BFA - reworded, Blender: "Vertex Paint mix factor"
+msgid "Vertex Paint mix factor\nNot in wireframe or render shading mode"
+msgstr "頂点ペイントのミックス係数"
+
+# BFA - reworded, Blender: "Refine tangential coefficients of distortion model during camera solving"
+msgid "Refine tangential coefficients of distortion model during camera solving\nActivates with camera lens distortion model Brown\nSee sidebar > Track > Camera > Lens Distortion "
+msgstr "カメラ解析中に接線係数と接線歪みを絞り込みます"
+
+# BFA - machine translated, please review
+msgid "Remove \nShift + Click to set users to zero, data will then not be saved\nTo delete the file completely make sure it has no Fake User assigned\nThen either restart Bforartists, or Purge the file"
+msgstr "削除\nShift + クリックでユーザー数をゼロに設定します．データは保存されなくなります\nファイルを完全に削除するには，フェイクユーザーが割り当てられていないことを確認してください\nその後，Bforartistsを再起動するか，ファイルをパージしてください"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "クリーンアップ"

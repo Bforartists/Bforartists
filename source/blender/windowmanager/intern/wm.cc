@@ -177,7 +177,7 @@ static void window_manager_blend_read_data(BlendDataReader *reader, ID *id)
   BLO_read_struct_list(reader, wmWindow, &wm->windows);
 
   for (wmWindow &win : wm->windows) {
-    BLO_read_struct(reader, wmWindow, &win.parent);
+    BLO_read_struct_multi_users(reader, wmWindow, &win.parent);
 
     WorkSpaceInstanceHook *hook = win.workspace_hook;
     BLO_read_struct(reader, WorkSpaceInstanceHook, &win.workspace_hook);
@@ -260,6 +260,7 @@ IDTypeInfo IDType_ID_WM = {
     .init_data = nullptr,
     .copy_data = nullptr,
     .free_data = window_manager_free_data,
+    .sanitize_data = nullptr,
     .make_local = nullptr,
     .foreach_id = window_manager_foreach_id,
     .foreach_cache = nullptr,

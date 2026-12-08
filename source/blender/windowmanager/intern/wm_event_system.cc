@@ -6389,6 +6389,7 @@ void wm_event_add_ghostevent(wmWindowManager *wm,
       }
 
       /* Might be not null terminated. */
+      static_assert(sizeof(event.utf8_buf) == sizeof(kd->utf8_buf));
       memcpy(event.utf8_buf, kd->utf8_buf, sizeof(event.utf8_buf));
       if (kd->is_repeat) {
         event.flag |= WM_EVENT_IS_REPEAT;
@@ -6432,7 +6433,7 @@ void wm_event_add_ghostevent(wmWindowManager *wm,
         }
 
         const int utf8_buf_len = BLI_str_utf8_size_or_error(event.utf8_buf);
-        if (utf8_buf_len == -1) {
+        if (utf8_buf_len == -1) [[unlikely]] {
           CLOG_ERROR(WM_LOG_EVENTS,
                      "ghost detected an invalid unicode character '%d'",
                      int(uchar(event.utf8_buf[0])));
