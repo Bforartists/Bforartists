@@ -869,6 +869,18 @@ bool tear_off_stack_header_press(bContext *C,
   if (index == -1 || !block->tear_off_stack[index].can_reorder) {
     return false;
   }
+  /* A press on the collapse arrow opens or closes at once and goes on as a drag over the other
+   * headers, as in the editor, so it isn't one to wait on. The arrow is the first unit of the
+   * box, see #stack_arrows_draw. */
+  {
+    int mx = event->xy[0];
+    int my = event->xy[1];
+    window_to_block(menu->region, block, &mx, &my);
+    const float box_xmin = block->rect.xmin + float(tear_off_stack_margin_x()) / block->aspect;
+    if (float(mx) < box_xmin + float(UI_UNIT_X) / block->aspect) {
+      return false;
+    }
+  }
   EntryRef ref;
   if (!entry_ref_make(block->tear_off_stack[index].ptr, ref)) {
     return false;
