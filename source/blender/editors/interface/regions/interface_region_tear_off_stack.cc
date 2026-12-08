@@ -869,9 +869,9 @@ bool tear_off_stack_header_press(bContext *C,
   if (index == -1 || !block->tear_off_stack[index].can_reorder) {
     return false;
   }
-  /* A press on the collapse arrow opens or closes at once and goes on as a drag over the other
-   * headers, as in the editor, so it isn't one to wait on. The arrow is the first unit of the
-   * box, see #stack_arrows_draw. */
+  /* A press on the collapse arrow opens or closes the entry at once and starts the drag-collapse,
+   * as in the editor, instead of waiting for a click or a drag. The arrow and its room are the
+   * first unit of the box, see #stack_arrows_draw and #tear_off_stack_arrow_room. */
   {
     int mx = event->xy[0];
     int my = event->xy[1];
