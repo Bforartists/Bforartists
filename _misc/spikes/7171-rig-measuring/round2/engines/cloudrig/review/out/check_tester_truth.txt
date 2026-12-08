@@ -1,0 +1,37 @@
+ok   hips     fk  primary  TORSO-Spine        axes passing per state {'FK': 3, 'FKo': 3} 
+ok   hips     fk  partial  HIP-Spine          axes passing per state {'FK': 1, 'FKo': 1} 
+ok   hips     ik  primary  TORSO-Spine        axes passing per state {'IK': 3, 'IKo': 3} 
+ok   hips     ik  partial  HIP-Spine          axes passing per state {'IK': 1, 'IKo': 1} 
+ok   spine1   fk  reject   FK-Spine           axes passing per state {'FK': 0, 'FKo': 0} 
+ok   spine1   fk  reject   FK-Chest           axes passing per state {'FK': 0, 'FKo': 0} 
+ok   spine1   fk  reject   HIP-Spine          axes passing per state {'FK': 0, 'FKo': 0} 
+ok   spine1   ik  reject   CHST-Spine         axes passing per state {'IK': 0, 'IKo': 0} 
+ok   spine1   ik  reject   HIP-Spine          axes passing per state {'IK': 0, 'IKo': 0} 
+ok   spine2   fk  reject   FK-Chest           axes passing per state {'FK': 0, 'FKo': 0} 
+ok   spine2   fk  reject   FK-Spine           axes passing per state {'FK': 0, 'FKo': 0} 
+ok   spine2   ik  reject   CHST-Spine         axes passing per state {'IK': 0, 'IKo': 0} 
+ok   neck     fk  primary  FK-Neck            axes passing per state {'IK': 3, 'IKo': 3, 'FK': 3, 'FKo': 3} 
+ok   head     fk  primary  FK-Head            axes passing per state {'IK': 3, 'IKo': 3, 'FK': 3, 'FKo': 3} 
+ok   clav_L   fk  primary  FK-Shoulder.L      axes passing per state {'IK': 3, 'IKo': 3, 'FK': 3, 'FKo': 3} 
+ok   uarm_L   fk  primary  FK-UpperArm.L      axes passing per state {'FK': 2, 'FKo': 2} 
+ok   farm_L   fk  primary  FK-Forearm.L       axes passing per state {'FK': 1, 'FKo': 1} 
+ok   hand_L   fk  primary  FK-Hand.L          axes passing per state {'FK': 2, 'FKo': 2} 
+ok   hand_L   ik  primary  IK-Hand.L          axes passing per state {'IK': 2, 'IKo': 2} 
+ok   thigh_L  fk  primary  FK-Thigh.L         axes passing per state {'FK': 2, 'FKo': 2} 
+ok   shin_L   fk  primary  FK-Knee.L          axes passing per state {'FK': 1, 'FKo': 1} 
+ok   foot_L   fk  primary  FK-Foot.L          axes passing per state {'FK': 2, 'FKo': 2} 
+ok   foot_L   ik  primary  IK-Foot.L          axes passing per state {'IK': 2, 'IKo': 1} 
+ok   toe_L    fk  primary  FK-Toes.L          axes passing per state {'FK': 2, 'FKo': 2} 
+ok   toe_L    ik  primary  FK-Toes.L          axes passing per state {'IK': 2, 'IKo': 2} 
+ok   clav_R   fk  primary  FK-Shoulder.R      axes passing per state {'IK': 3, 'IKo': 3, 'FK': 3, 'FKo': 3} 
+ok   uarm_R   fk  primary  FK-UpperArm.R      axes passing per state {'FK': 2, 'FKo': 2} 
+ok   farm_R   fk  primary  FK-Forearm.R       axes passing per state {'FK': 1, 'FKo': 1} 
+ok   hand_R   fk  primary  FK-Hand.R          axes passing per state {'FK': 2, 'FKo': 2} 
+ok   hand_R   ik  primary  IK-Hand.R          axes passing per state {'IK': 2, 'IKo': 2} 
+ok   thigh_R  fk  primary  FK-Thigh.R         axes passing per state {'FK': 2, 'FKo': 2} 
+ok   shin_R   fk  primary  FK-Knee.R          axes passing per state {'FK': 1, 'FKo': 1} 
+ok   foot_R   fk  primary  FK-Foot.R          axes passing per state {'FK': 2, 'FKo': 2} 
+ok   foot_R   ik  primary  IK-Foot.R          axes passing per state {'IK': 2, 'IKo': 1} 
+ok   toe_R    fk  primary  FK-Toes.R          axes passing per state {'FK': 2, 'FKo': 2} 
+ok   toe_R    ik  primary  FK-Toes.R          axes passing per state {'IK': 2, 'IKo': 2} 
+claims 36 failures 0

@@ -1,0 +1,1130 @@
+{
+ "schema": 1,
+ "engine": "cloudrig",
+ "subject": "quad_dog",
+ "file": "rigs/cloudrig__quad_dog.blend",
+ "rig_object": "CLOUD RIG QUAD Dog",
+ "joint_list": "quad",
+ "joints": {
+  "hips": {
+   "bone": "DEF-Hips",
+   "note": "TORSO-Spine turns the pelvis about its own head on all axes but carries the whole body; HIP-Spine turns it about its own head on one axis only",
+   "design_ctrl": "HIP-Spine",
+   "fk": {
+    "primary": "TORSO-Spine",
+    "valid": [],
+    "partial": [
+     "HIP-Spine"
+    ],
+    "reject": [],
+    "switches": {
+     "Properties[Spine_ik]": 0
+    },
+    "verified": {
+     "TORSO-Spine": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "Y",
+      "all_free_axes_ok": false
+     },
+     "HIP-Spine": {
+      "claimed_as": "partial",
+      "passes": true,
+      "axes_ok": "Y",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": {
+    "primary": "TORSO-Spine",
+    "valid": [],
+    "partial": [
+     "HIP-Spine"
+    ],
+    "reject": [],
+    "switches": {
+     "Properties[Spine_ik]": 1
+    },
+    "verified": {
+     "TORSO-Spine": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "Y",
+      "all_free_axes_ok": false
+     },
+     "HIP-Spine": {
+      "claimed_as": "partial",
+      "passes": true,
+      "axes_ok": "Y",
+      "all_free_axes_ok": false
+     }
+    }
+   }
+  },
+  "spine1": {
+   "bone": "DEF-Spine",
+   "note": "no control turns DEF-Spine 1:1 without also turning DEF-Hips (HIP-Spine, TORSO) or without DEF-Spine being half-turned by the next control (FK-Spine, CHST-Spine: 0.5)",
+   "design_ctrl": "FK-Spine (FK) / HIP-Spine+CHST-Spine blend (IK)",
+   "fk": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FK-Spine",
+     "FK-Chest",
+     "HIP-Spine"
+    ],
+    "switches": {
+     "Properties[Spine_ik]": 0
+    },
+    "verified": {
+     "FK-Spine": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     },
+     "FK-Chest": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     },
+     "HIP-Spine": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "CHST-Spine",
+     "HIP-Spine"
+    ],
+    "switches": {
+     "Properties[Spine_ik]": 1
+    },
+    "verified": {
+     "CHST-Spine": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     },
+     "HIP-Spine": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   }
+  },
+  "spine2": {
+   "bone": "DEF-Chest",
+   "note": "FK-Chest turns DEF-Chest by only 0.5; FK-Spine and CHST-Spine turn it 1:1 but turn DEF-Spine by 0.5",
+   "design_ctrl": "FK-Chest (FK) / CHST-Spine (IK)",
+   "fk": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FK-Chest",
+     "FK-Spine"
+    ],
+    "switches": {
+     "Properties[Spine_ik]": 0
+    },
+    "verified": {
+     "FK-Chest": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     },
+     "FK-Spine": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "CHST-Spine"
+    ],
+    "switches": {
+     "Properties[Spine_ik]": 1
+    },
+    "verified": {
+     "CHST-Spine": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   }
+  },
+  "neck": {
+   "bone": "DEF-Neck",
+   "note": "",
+   "fk": {
+    "primary": "FK-Neck",
+    "valid": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "FK-Neck": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "head": {
+   "bone": "DEF-Head",
+   "note": "",
+   "fk": {
+    "primary": "FK-Head",
+    "valid": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "FK-Head": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "tail1": {
+   "bone": "DEF-Tail1",
+   "note": "",
+   "fk": {
+    "primary": "FK-Tail1",
+    "valid": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "FK-Tail1": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "tail2": {
+   "bone": "DEF-Tail2",
+   "note": "",
+   "fk": {
+    "primary": "FK-Tail2",
+    "valid": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "FK-Tail2": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "tail3": {
+   "bone": "DEF-Tail3",
+   "note": "",
+   "fk": {
+    "primary": "FK-Tail3",
+    "valid": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "FK-Tail3": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "tail4": {
+   "bone": "DEF-Tail4",
+   "note": "",
+   "fk": {
+    "primary": "FK-Tail4",
+    "valid": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "FK-Tail4": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "clav_L": {
+   "bone": "DEF-Shoulder.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Shoulder.L",
+    "valid": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "FK-Shoulder.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "uarm_L": {
+   "bone": "DEF-UpperArm_1.L",
+   "note": "IK route: no own control (draft)",
+   "fk": {
+    "primary": "FK-UpperArm.L",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_left_arm]": 0
+    },
+    "verified": {
+     "FK-UpperArm.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "farm_L": {
+   "bone": "DEF-Forearm_1.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Forearm.L",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_left_arm]": 0
+    },
+    "verified": {
+     "FK-Forearm.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "hand_L": {
+   "bone": "DEF-Hand.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Hand.L",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_left_arm]": 0
+    },
+    "verified": {
+     "FK-Hand.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": {
+    "primary": "IK-Hand.L",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_left_arm]": 1
+    },
+    "verified": {
+     "IK-Hand.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   }
+  },
+  "thigh_L": {
+   "bone": "DEF-Thigh_1.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Thigh.L",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_left_leg]": 0
+    },
+    "verified": {
+     "FK-Thigh.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "shin_L": {
+   "bone": "DEF-Knee_1.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Knee.L",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_left_leg]": 0
+    },
+    "verified": {
+     "FK-Knee.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "foot_L": {
+   "bone": "DEF-Foot.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Foot.L",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_left_leg]": 0
+    },
+    "verified": {
+     "FK-Foot.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XY",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": {
+    "primary": "IK-Foot.L",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_left_leg]": 1
+    },
+    "verified": {
+     "IK-Foot.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XY",
+      "all_free_axes_ok": false
+     }
+    }
+   }
+  },
+  "ftoe_L": {
+   "bone": "DEF-FrontToes.L",
+   "note": "front toes, FK control in the FK Controls collection",
+   "fk": {
+    "primary": "FK-FrontToes.L",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_left_arm]": 0
+    },
+    "verified": {
+     "FK-FrontToes.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": {
+    "primary": "FK-FrontToes.L",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_left_arm]": 1
+    },
+    "verified": {
+     "FK-FrontToes.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   }
+  },
+  "toe_L": {
+   "bone": "DEF-Toes.L",
+   "note": "FK-Toes sits in both Legs FK and Legs IK collections",
+   "fk": {
+    "primary": "FK-Toes.L",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_left_leg]": 0
+    },
+    "verified": {
+     "FK-Toes.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": {
+    "primary": "FK-Toes.L",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_left_leg]": 1
+    },
+    "verified": {
+     "FK-Toes.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   }
+  },
+  "clav_R": {
+   "bone": "DEF-Shoulder.R",
+   "note": "",
+   "fk": {
+    "primary": "FK-Shoulder.R",
+    "valid": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "FK-Shoulder.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "uarm_R": {
+   "bone": "DEF-UpperArm_1.R",
+   "note": "IK route: no own control (draft)",
+   "fk": {
+    "primary": "FK-UpperArm.R",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_right_arm]": 0
+    },
+    "verified": {
+     "FK-UpperArm.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "farm_R": {
+   "bone": "DEF-Forearm_1.R",
+   "note": "",
+   "fk": {
+    "primary": "FK-Forearm.R",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_right_arm]": 0
+    },
+    "verified": {
+     "FK-Forearm.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "hand_R": {
+   "bone": "DEF-Hand.R",
+   "note": "",
+   "fk": {
+    "primary": "FK-Hand.R",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_right_arm]": 0
+    },
+    "verified": {
+     "FK-Hand.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": {
+    "primary": "IK-Hand.R",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_right_arm]": 1
+    },
+    "verified": {
+     "IK-Hand.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   }
+  },
+  "thigh_R": {
+   "bone": "DEF-Thigh_1.R",
+   "note": "",
+   "fk": {
+    "primary": "FK-Thigh.R",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_right_leg]": 0
+    },
+    "verified": {
+     "FK-Thigh.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "shin_R": {
+   "bone": "DEF-Knee_1.R",
+   "note": "",
+   "fk": {
+    "primary": "FK-Knee.R",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_right_leg]": 0
+    },
+    "verified": {
+     "FK-Knee.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "foot_R": {
+   "bone": "DEF-Foot.R",
+   "note": "",
+   "fk": {
+    "primary": "FK-Foot.R",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_right_leg]": 0
+    },
+    "verified": {
+     "FK-Foot.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XY",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": {
+    "primary": "IK-Foot.R",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_right_leg]": 1
+    },
+    "verified": {
+     "IK-Foot.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XY",
+      "all_free_axes_ok": false
+     }
+    }
+   }
+  },
+  "ftoe_R": {
+   "bone": "DEF-FrontToes.R",
+   "note": "front toes, FK control in the FK Controls collection",
+   "fk": {
+    "primary": "FK-FrontToes.R",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_right_arm]": 0
+    },
+    "verified": {
+     "FK-FrontToes.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": {
+    "primary": "FK-FrontToes.R",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_right_arm]": 1
+    },
+    "verified": {
+     "FK-FrontToes.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   }
+  },
+  "toe_R": {
+   "bone": "DEF-Toes.R",
+   "note": "FK-Toes sits in both Legs FK and Legs IK collections",
+   "fk": {
+    "primary": "FK-Toes.R",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_right_leg]": 0
+    },
+    "verified": {
+     "FK-Toes.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": {
+    "primary": "FK-Toes.R",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_right_leg]": 1
+    },
+    "verified": {
+     "FK-Toes.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   }
+  }
+ },
+ "body": {
+  "primary": "TORSO-Spine",
+  "also": [
+   "root"
+  ],
+  "note": "TORSO-Spine is the parent of HIP-Spine, CHST-Spine and FK-Spine; root is the world root"
+ },
+ "ik_limbs": {
+  "arm_L": {
+   "end": "IK-Hand.L",
+   "pole": "POLE-Arm.L",
+   "root": null,
+   "end_bone": "DEF-Hand.L",
+   "chain": [
+    "DEF-UpperArm_1.L",
+    "DEF-Forearm_1.L"
+   ],
+   "switches": {
+    "Properties[ik_left_arm]": 1,
+    "Properties[ik_pole_follow_left_arm]": 0
+   }
+  },
+  "leg_L": {
+   "end": "IK-Foot.L",
+   "pole": "POLE-Leg.L",
+   "root": null,
+   "end_bone": "DEF-Foot.L",
+   "chain": [
+    "DEF-Thigh_1.L",
+    "DEF-Knee_1.L"
+   ],
+   "switches": {
+    "Properties[ik_left_leg]": 1,
+    "Properties[ik_pole_follow_left_leg]": 0
+   }
+  },
+  "arm_R": {
+   "end": "IK-Hand.R",
+   "pole": "POLE-Arm.R",
+   "root": null,
+   "end_bone": "DEF-Hand.R",
+   "chain": [
+    "DEF-UpperArm_1.R",
+    "DEF-Forearm_1.R"
+   ],
+   "switches": {
+    "Properties[ik_right_arm]": 1,
+    "Properties[ik_pole_follow_right_arm]": 0
+   }
+  },
+  "leg_R": {
+   "end": "IK-Foot.R",
+   "pole": "POLE-Leg.R",
+   "root": null,
+   "end_bone": "DEF-Foot.R",
+   "chain": [
+    "DEF-Thigh_1.R",
+    "DEF-Knee_1.R"
+   ],
+   "switches": {
+    "Properties[ik_right_leg]": 1,
+    "Properties[ik_pole_follow_right_leg]": 0
+   }
+  }
+ },
+ "switches": [
+  {
+   "limb": "arm_L",
+   "kind": "ik_fk",
+   "bone": "Properties",
+   "prop": "ik_left_arm",
+   "ik_value": 1,
+   "fk_value": 0,
+   "default": 1,
+   "source": "drivers: Copy Transforms IK influence"
+  },
+  {
+   "limb": "arm_L",
+   "kind": "stretch",
+   "bone": "Properties",
+   "prop": "ik_stretch_left_arm",
+   "default": 0,
+   "source": "drivers: ik_stretch, Limit Distance influence"
+  },
+  {
+   "limb": "arm_L",
+   "kind": "follow",
+   "bone": "Properties",
+   "prop": "ik_pole_follow_left_arm",
+   "default": 0,
+   "source": "drivers: pole parent weights"
+  },
+  {
+   "limb": "arm_L",
+   "kind": "follow",
+   "bone": "Properties",
+   "prop": "fk_hinge_left_arm",
+   "default": 0,
+   "source": "drivers: FK hinge parent weights"
+  },
+  {
+   "limb": "arm_L",
+   "kind": "parent",
+   "bone": "Properties",
+   "prop": "ik_parents_left_arm",
+   "default": 0,
+   "source": "drivers: IK parent weights"
+  },
+  {
+   "limb": "leg_L",
+   "kind": "ik_fk",
+   "bone": "Properties",
+   "prop": "ik_left_leg",
+   "ik_value": 1,
+   "fk_value": 0,
+   "default": 1,
+   "source": "drivers: Copy Transforms IK influence"
+  },
+  {
+   "limb": "leg_L",
+   "kind": "stretch",
+   "bone": "Properties",
+   "prop": "ik_stretch_left_leg",
+   "default": 0,
+   "source": "drivers: ik_stretch, Limit Distance influence"
+  },
+  {
+   "limb": "leg_L",
+   "kind": "follow",
+   "bone": "Properties",
+   "prop": "ik_pole_follow_left_leg",
+   "default": 0,
+   "source": "drivers: pole parent weights"
+  },
+  {
+   "limb": "leg_L",
+   "kind": "follow",
+   "bone": "Properties",
+   "prop": "fk_hinge_left_leg",
+   "default": 0,
+   "source": "drivers: FK hinge parent weights"
+  },
+  {
+   "limb": "leg_L",
+   "kind": "parent",
+   "bone": "Properties",
+   "prop": "ik_parents_left_leg",
+   "default": 0,
+   "source": "drivers: IK parent weights"
+  },
+  {
+   "limb": "arm_R",
+   "kind": "ik_fk",
+   "bone": "Properties",
+   "prop": "ik_right_arm",
+   "ik_value": 1,
+   "fk_value": 0,
+   "default": 1,
+   "source": "drivers: Copy Transforms IK influence"
+  },
+  {
+   "limb": "arm_R",
+   "kind": "stretch",
+   "bone": "Properties",
+   "prop": "ik_stretch_right_arm",
+   "default": 0,
+   "source": "drivers: ik_stretch, Limit Distance influence"
+  },
+  {
+   "limb": "arm_R",
+   "kind": "follow",
+   "bone": "Properties",
+   "prop": "ik_pole_follow_right_arm",
+   "default": 0,
+   "source": "drivers: pole parent weights"
+  },
+  {
+   "limb": "arm_R",
+   "kind": "follow",
+   "bone": "Properties",
+   "prop": "fk_hinge_right_arm",
+   "default": 0,
+   "source": "drivers: FK hinge parent weights"
+  },
+  {
+   "limb": "arm_R",
+   "kind": "parent",
+   "bone": "Properties",
+   "prop": "ik_parents_right_arm",
+   "default": 0,
+   "source": "drivers: IK parent weights"
+  },
+  {
+   "limb": "leg_R",
+   "kind": "ik_fk",
+   "bone": "Properties",
+   "prop": "ik_right_leg",
+   "ik_value": 1,
+   "fk_value": 0,
+   "default": 1,
+   "source": "drivers: Copy Transforms IK influence"
+  },
+  {
+   "limb": "leg_R",
+   "kind": "stretch",
+   "bone": "Properties",
+   "prop": "ik_stretch_right_leg",
+   "default": 0,
+   "source": "drivers: ik_stretch, Limit Distance influence"
+  },
+  {
+   "limb": "leg_R",
+   "kind": "follow",
+   "bone": "Properties",
+   "prop": "ik_pole_follow_right_leg",
+   "default": 0,
+   "source": "drivers: pole parent weights"
+  },
+  {
+   "limb": "leg_R",
+   "kind": "follow",
+   "bone": "Properties",
+   "prop": "fk_hinge_right_leg",
+   "default": 0,
+   "source": "drivers: FK hinge parent weights"
+  },
+  {
+   "limb": "leg_R",
+   "kind": "parent",
+   "bone": "Properties",
+   "prop": "ik_parents_right_leg",
+   "default": 0,
+   "source": "drivers: IK parent weights"
+  },
+  {
+   "limb": "spine",
+   "kind": "ik_fk",
+   "bone": "Properties",
+   "prop": "Spine_ik",
+   "ik_value": 1,
+   "fk_value": 0,
+   "default": 1,
+   "source": "drivers: FK-Hips/Spine/Chest Copy Transform (IK) influence"
+  }
+ ],
+ "ik_limb_checks": {
+  "arm_L|end": {
+   "ctrl": "IK-Hand.L",
+   "passes": true,
+   "best_axis": {
+    "axis": "Z",
+    "end_moves_ratio": 1.0,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.213,
+    "ok": true
+   }
+  },
+  "arm_L|pole": {
+   "ctrl": "POLE-Arm.L",
+   "passes": true,
+   "best_axis": {
+    "note": "bent-limb check (verify_poles.py)",
+    "axis": "X",
+    "sign": 1,
+    "end_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.142,
+    "ok": true
+   }
+  },
+  "leg_L|end": {
+   "ctrl": "IK-Foot.L",
+   "passes": true,
+   "best_axis": {
+    "axis": "X",
+    "end_moves_ratio": 1.0,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.191,
+    "ok": true
+   }
+  },
+  "leg_L|pole": {
+   "ctrl": "POLE-Leg.L",
+   "passes": true,
+   "best_axis": {
+    "note": "bent-limb check (verify_poles.py)",
+    "axis": "X",
+    "sign": 1,
+    "end_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.048,
+    "ok": true
+   }
+  },
+  "arm_R|end": {
+   "ctrl": "IK-Hand.R",
+   "passes": true,
+   "best_axis": {
+    "axis": "Z",
+    "end_moves_ratio": 1.0,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.213,
+    "ok": true
+   }
+  },
+  "arm_R|pole": {
+   "ctrl": "POLE-Arm.R",
+   "passes": true,
+   "best_axis": {
+    "note": "bent-limb check (verify_poles.py)",
+    "axis": "X",
+    "sign": 1,
+    "end_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.142,
+    "ok": true
+   }
+  },
+  "leg_R|end": {
+   "ctrl": "IK-Foot.R",
+   "passes": true,
+   "best_axis": {
+    "axis": "X",
+    "end_moves_ratio": 1.0,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.191,
+    "ok": true
+   }
+  },
+  "leg_R|pole": {
+   "ctrl": "POLE-Leg.R",
+   "passes": true,
+   "best_axis": {
+    "note": "bent-limb check (verify_poles.py)",
+    "axis": "X",
+    "sign": 1,
+    "end_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.048,
+    "ok": true
+   }
+  }
+ },
+ "verification": {
+  "method": "code/verify_truth.py: rotate the control 0.2 rad about each free local axis, switches as stated; turns >=0.8..1.25 of the angle, head within 8 % of height of the axis, deform ancestors < 0.1; IK limbs: translate end/pole 0.05 m",
+  "disagreements": []
+ }
+}

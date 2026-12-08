@@ -1,0 +1,92 @@
+==== state IK
+  hips     mixamorig:Hips           Ctrl_Hips {0: 'all', 1: 'all', 2: 'all'}; Ctrl_Hips_Free {0: 'all', 1: 'all', 2: 'all'}; Ctrl_Master {1: 'all'}; Hips_Free_Helper {0: 'all', 1: 'all', 2: 'all'}
+  spine1   mixamorig:Spine          Ctrl_Spine {0: 'all', 1: 'all', 2: 'all'}
+  spine2   mixamorig:Spine1         Ctrl_Spine1 {0: 'all', 1: 'all', 2: 'all'}
+  spine3   mixamorig:Spine2         Ctrl_Spine2 {0: 'all', 1: 'all', 2: 'all'}
+  neck     mixamorig:Neck           Ctrl_Neck {0: 'all', 1: 'all', 2: 'all'}
+  head     mixamorig:Head           Ctrl_Head {0: 'all', 1: 'all', 2: 'all'}
+  clav_L   mixamorig:LeftShoulder   Ctrl_Shoulder_Left {0: 'all', 1: 'all', 2: 'all'}
+  uarm_L   mixamorig:LeftArm        ForeArm_IK_Left {2: '1/6'}
+  farm_L   mixamorig:LeftForeArm    
+  hand_L   mixamorig:LeftHand       Ctrl_Hand_IK_Left {0: 'all', 1: 'all', 2: 'all'}
+  thigh_L  mixamorig:LeftUpLeg      Ctrl_Foot_01_Left {0: '1/6'}; Ctrl_Foot_IK_Left {2: 'all'}; ToeEnd_Left {0: '1/6', 1: '1/6'}
+  shin_L   mixamorig:LeftLeg        
+  foot_L   mixamorig:LeftFoot       Ctrl_Foot_IK_Left {0: '1/6'}; FootHeelIn_Left {0: '1/6', 1: '1/6', 2: '1/6'}; FootHeelMid_Left {0: '4/6', 2: '1/6'}; FootHeelOut_Left {0: '1/6'}; ToeEnd_Left {1: '1/6'}
+  toe_L    mixamorig:LeftToeBase    Ctrl_Toe_IK_Left {0: 'all', 1: 'all', 2: 'all'}
+  clav_R   mixamorig:RightShoulder  Ctrl_Shoulder_Right {0: 'all', 1: 'all', 2: 'all'}
+  uarm_R   mixamorig:RightArm       ForeArm_IK_Right {2: '1/6'}
+  farm_R   mixamorig:RightForeArm   
+  hand_R   mixamorig:RightHand      Ctrl_Hand_IK_Right {0: 'all', 1: 'all', 2: 'all'}
+  thigh_R  mixamorig:RightUpLeg     Ctrl_Foot_01_Right {0: '1/6'}; Ctrl_Foot_IK_Right {2: 'all'}; ToeEnd_Right {0: '1/6', 1: '1/6'}
+  shin_R   mixamorig:RightLeg       
+  foot_R   mixamorig:RightFoot      Ctrl_Foot_IK_Right {0: '1/6'}; FootHeelIn_Right {0: '1/6', 1: '1/6', 2: '1/6'}; FootHeelMid_Right {0: '4/6', 2: '1/6'}; FootHeelOut_Right {0: '1/6'}; ToeEnd_Right {1: '1/6'}
+  toe_R    mixamorig:RightToeBase   Ctrl_Toe_IK_Right {0: 'all', 1: 'all', 2: 'all'}
+==== state FK
+  hips     mixamorig:Hips           Ctrl_Hips {0: 'all', 1: 'all', 2: 'all'}; Ctrl_Hips_Free {0: 'all', 1: 'all', 2: 'all'}; Ctrl_Master {1: 'all'}; Hips_Free_Helper {0: 'all', 1: 'all', 2: 'all'}
+  spine1   mixamorig:Spine          Ctrl_Spine {0: 'all', 1: 'all', 2: 'all'}
+  spine2   mixamorig:Spine1         Ctrl_Spine1 {0: 'all', 1: 'all', 2: 'all'}
+  spine3   mixamorig:Spine2         Ctrl_Spine2 {0: 'all', 1: 'all', 2: 'all'}
+  neck     mixamorig:Neck           Ctrl_Neck {0: 'all', 1: 'all', 2: 'all'}
+  head     mixamorig:Head           Ctrl_Head {0: 'all', 1: 'all', 2: 'all'}
+  clav_L   mixamorig:LeftShoulder   Ctrl_Shoulder_Left {0: 'all', 1: 'all', 2: 'all'}
+  uarm_L   mixamorig:LeftArm        Ctrl_Arm_FK_Left {0: 'all', 1: 'all', 2: 'all'}
+  farm_L   mixamorig:LeftForeArm    Ctrl_ForeArm_FK_Left {0: 'all', 1: 'all', 2: 'all'}
+  hand_L   mixamorig:LeftHand       Ctrl_Hand_FK_Left {0: 'all', 1: 'all', 2: 'all'}
+  thigh_L  mixamorig:LeftUpLeg      Ctrl_UpLeg_FK_Left {0: 'all', 1: 'all', 2: 'all'}
+  shin_L   mixamorig:LeftLeg        Ctrl_Leg_FK_Left {0: 'all', 1: 'all', 2: 'all'}
+  foot_L   mixamorig:LeftFoot       Ctrl_Foot_FK_Left {0: 'all', 1: 'all', 2: 'all'}; Foot_FK_Left {0: 'all', 1: 'all', 2: 'all'}
+  toe_L    mixamorig:LeftToeBase    Ctrl_Toe_FK_Left {0: 'all', 1: 'all', 2: 'all'}
+  clav_R   mixamorig:RightShoulder  Ctrl_Shoulder_Right {0: 'all', 1: 'all', 2: 'all'}
+  uarm_R   mixamorig:RightArm       Ctrl_Arm_FK_Right {0: 'all', 1: 'all', 2: 'all'}
+  farm_R   mixamorig:RightForeArm   Ctrl_ForeArm_FK_Right {0: 'all', 1: 'all', 2: 'all'}
+  hand_R   mixamorig:RightHand      Ctrl_Hand_FK_Right {0: 'all', 1: 'all', 2: 'all'}
+  thigh_R  mixamorig:RightUpLeg     Ctrl_UpLeg_FK_Right {0: 'all', 1: 'all', 2: 'all'}
+  shin_R   mixamorig:RightLeg       Ctrl_Leg_FK_Right {0: 'all', 1: 'all', 2: 'all'}
+  foot_R   mixamorig:RightFoot      Ctrl_Foot_FK_Right {0: 'all', 1: 'all', 2: 'all'}; Foot_FK_Right {0: 'all', 1: 'all', 2: 'all'}
+  toe_R    mixamorig:RightToeBase   Ctrl_Toe_FK_Right {0: 'all', 1: 'all', 2: 'all'}
+==== state ARMFK
+  hips     mixamorig:Hips           Ctrl_Hips {0: 'all', 1: 'all', 2: 'all'}; Ctrl_Hips_Free {0: 'all', 1: 'all', 2: 'all'}; Ctrl_Master {1: 'all'}; Hips_Free_Helper {0: 'all', 1: 'all', 2: 'all'}
+  spine1   mixamorig:Spine          Ctrl_Spine {0: 'all', 1: 'all', 2: 'all'}
+  spine2   mixamorig:Spine1         Ctrl_Spine1 {0: 'all', 1: 'all', 2: 'all'}
+  spine3   mixamorig:Spine2         Ctrl_Spine2 {0: 'all', 1: 'all', 2: 'all'}
+  neck     mixamorig:Neck           Ctrl_Neck {0: 'all', 1: 'all', 2: 'all'}
+  head     mixamorig:Head           Ctrl_Head {0: 'all', 1: 'all', 2: 'all'}
+  clav_L   mixamorig:LeftShoulder   Ctrl_Shoulder_Left {0: 'all', 1: 'all', 2: 'all'}
+  uarm_L   mixamorig:LeftArm        Ctrl_Arm_FK_Left {0: 'all', 1: 'all', 2: 'all'}
+  farm_L   mixamorig:LeftForeArm    Ctrl_ForeArm_FK_Left {0: 'all', 1: 'all', 2: 'all'}
+  hand_L   mixamorig:LeftHand       Ctrl_Hand_FK_Left {0: 'all', 1: 'all', 2: 'all'}
+  thigh_L  mixamorig:LeftUpLeg      Ctrl_Foot_01_Left {0: '1/6'}; Ctrl_Foot_IK_Left {2: 'all'}; ToeEnd_Left {0: '1/6', 1: '1/6'}
+  shin_L   mixamorig:LeftLeg        
+  foot_L   mixamorig:LeftFoot       Ctrl_Foot_IK_Left {0: '1/6'}; FootHeelIn_Left {0: '1/6', 1: '1/6', 2: '1/6'}; FootHeelMid_Left {0: '4/6', 2: '1/6'}; FootHeelOut_Left {0: '1/6'}; ToeEnd_Left {1: '1/6'}
+  toe_L    mixamorig:LeftToeBase    Ctrl_Toe_IK_Left {0: 'all', 1: 'all', 2: 'all'}
+  clav_R   mixamorig:RightShoulder  Ctrl_Shoulder_Right {0: 'all', 1: 'all', 2: 'all'}
+  uarm_R   mixamorig:RightArm       Ctrl_Arm_FK_Right {0: 'all', 1: 'all', 2: 'all'}
+  farm_R   mixamorig:RightForeArm   Ctrl_ForeArm_FK_Right {0: 'all', 1: 'all', 2: 'all'}
+  hand_R   mixamorig:RightHand      Ctrl_Hand_FK_Right {0: 'all', 1: 'all', 2: 'all'}
+  thigh_R  mixamorig:RightUpLeg     Ctrl_Foot_01_Right {0: '1/6'}; Ctrl_Foot_IK_Right {2: 'all'}; ToeEnd_Right {0: '1/6', 1: '1/6'}
+  shin_R   mixamorig:RightLeg       
+  foot_R   mixamorig:RightFoot      Ctrl_Foot_IK_Right {0: '1/6'}; FootHeelIn_Right {0: '1/6', 1: '1/6', 2: '1/6'}; FootHeelMid_Right {0: '4/6', 2: '1/6'}; FootHeelOut_Right {0: '1/6'}; ToeEnd_Right {1: '1/6'}
+  toe_R    mixamorig:RightToeBase   Ctrl_Toe_IK_Right {0: 'all', 1: 'all', 2: 'all'}
+==== state LEGFK
+  hips     mixamorig:Hips           Ctrl_Hips {0: 'all', 1: 'all', 2: 'all'}; Ctrl_Hips_Free {0: 'all', 1: 'all', 2: 'all'}; Ctrl_Master {1: 'all'}; Hips_Free_Helper {0: 'all', 1: 'all', 2: 'all'}
+  spine1   mixamorig:Spine          Ctrl_Spine {0: 'all', 1: 'all', 2: 'all'}
+  spine2   mixamorig:Spine1         Ctrl_Spine1 {0: 'all', 1: 'all', 2: 'all'}
+  spine3   mixamorig:Spine2         Ctrl_Spine2 {0: 'all', 1: 'all', 2: 'all'}
+  neck     mixamorig:Neck           Ctrl_Neck {0: 'all', 1: 'all', 2: 'all'}
+  head     mixamorig:Head           Ctrl_Head {0: 'all', 1: 'all', 2: 'all'}
+  clav_L   mixamorig:LeftShoulder   Ctrl_Shoulder_Left {0: 'all', 1: 'all', 2: 'all'}
+  uarm_L   mixamorig:LeftArm        ForeArm_IK_Left {2: '1/6'}
+  farm_L   mixamorig:LeftForeArm    
+  hand_L   mixamorig:LeftHand       Ctrl_Hand_IK_Left {0: 'all', 1: 'all', 2: 'all'}
+  thigh_L  mixamorig:LeftUpLeg      Ctrl_UpLeg_FK_Left {0: 'all', 1: 'all', 2: 'all'}
+  shin_L   mixamorig:LeftLeg        Ctrl_Leg_FK_Left {0: 'all', 1: 'all', 2: 'all'}
+  foot_L   mixamorig:LeftFoot       Ctrl_Foot_FK_Left {0: 'all', 1: 'all', 2: 'all'}; Foot_FK_Left {0: 'all', 1: 'all', 2: 'all'}
+  toe_L    mixamorig:LeftToeBase    Ctrl_Toe_FK_Left {0: 'all', 1: 'all', 2: 'all'}
+  clav_R   mixamorig:RightShoulder  Ctrl_Shoulder_Right {0: 'all', 1: 'all', 2: 'all'}
+  uarm_R   mixamorig:RightArm       ForeArm_IK_Right {2: '1/6'}
+  farm_R   mixamorig:RightForeArm   
+  hand_R   mixamorig:RightHand      Ctrl_Hand_IK_Right {0: 'all', 1: 'all', 2: 'all'}
+  thigh_R  mixamorig:RightUpLeg     Ctrl_UpLeg_FK_Right {0: 'all', 1: 'all', 2: 'all'}
+  shin_R   mixamorig:RightLeg       Ctrl_Leg_FK_Right {0: 'all', 1: 'all', 2: 'all'}
+  foot_R   mixamorig:RightFoot      Ctrl_Foot_FK_Right {0: 'all', 1: 'all', 2: 'all'}; Foot_FK_Right {0: 'all', 1: 'all', 2: 'all'}
+  toe_R    mixamorig:RightToeBase   Ctrl_Toe_FK_Right {0: 'all', 1: 'all', 2: 'all'}

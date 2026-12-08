@@ -1,0 +1,32 @@
+leg_single       loc 001  poles 0/1  ends 1/1  extra_pole_ctrls []  max bend per pole (rad) {'thigh.L.004': 0.0091}  body cont_ik_thigh.L.003
+leg_single       loc 002  poles 0/1  ends 1/1  extra_pole_ctrls []  max bend per pole (rad) {'thigh.L.004': 0.0182}  body cont_ik_thigh.L.003
+leg_single       loc 003  poles 1/1  ends 1/1  extra_pole_ctrls ['cont_ik_thigh.L.002']  max bend per pole (rad) {'thigh.L.004': 0.0273}  body cont_ik_thigh.L.003
+leg_single       loc 005  poles 1/1  ends 1/1  extra_pole_ctrls ['cont_ik_thigh.L.002']  max bend per pole (rad) {'thigh.L.004': 0.0456}  body cont_ik_thigh.L.003
+leg_pair         loc 001  poles 0/2  ends 2/2  extra_pole_ctrls []  max bend per pole (rad) {'thigh.L.004': 0.0106, 'thigh.R.004': 0.0106}  body FKhips.001
+leg_pair         loc 002  poles 2/2  ends 2/2  extra_pole_ctrls ['cont_ik_thigh.L.002', 'cont_ik_thigh.R.002']  max bend per pole (rad) {'thigh.L.004': 0.0213, 'thigh.R.004': 0.0212}  body cont_ik_thigh.L.003
+leg_pair         loc 003  poles 2/2  ends 2/2  extra_pole_ctrls ['cont_ik_thigh.L.002', 'cont_ik_thigh.R.002']  max bend per pole (rad) {'thigh.L.004': 0.032, 'thigh.R.004': 0.0318}  body cont_ik_thigh.L.003
+leg_pair         loc 005  poles 2/2  ends 2/2  extra_pole_ctrls ['cont_ik_thigh.L.002', 'cont_ik_thigh.R.002']  max bend per pole (rad) {'thigh.L.004': 0.0534, 'thigh.R.004': 0.0528}  body cont_ik_thigh.L.003
+leg_digitigrade  loc 001  poles 0/1  ends 1/1  extra_pole_ctrls []  max bend per pole (rad) {'thigh.L.004': 0.0095}  body cont_ik_thigh.L.003
+leg_digitigrade  loc 002  poles 0/1  ends 1/1  extra_pole_ctrls []  max bend per pole (rad) {'thigh.L.004': 0.019}  body cont_ik_thigh.L.003
+leg_digitigrade  loc 003  poles 0/1  ends 1/1  extra_pole_ctrls []  max bend per pole (rad) {'thigh.L.004': 0.0285}  body cont_ik_thigh.L.003
+leg_digitigrade  loc 005  poles 0/1  ends 1/1  extra_pole_ctrls []  max bend per pole (rad) {'thigh.L.004': 0.0475}  body cont_ik_thigh.L.003
+quad_dog         loc 001  poles 0/4  ends 4/4  extra_pole_ctrls []  max bend per pole (rad) {'front_thigh.L.004': 0.0086, 'front_thigh.R.004': 0.0086, 'thigh.L.004': 0.009, 'thigh.R.004': 0.009}  body FKspine.01.001
+quad_dog         loc 002  poles 0/4  ends 4/4  extra_pole_ctrls []  max bend per pole (rad) {'front_thigh.L.004': 0.0172, 'front_thigh.R.004': 0.0172, 'thigh.L.004': 0.0179, 'thigh.R.004': 0.0179}  body FKspine.01.001
+quad_dog         loc 003  poles 4/4  ends 4/4  extra_pole_ctrls ['cont_ik_front_thigh.L.002', 'cont_ik_front_thigh.R.002', 'cont_ik_thigh.L.002', 'cont_ik_thigh.R.002']  max bend per pole (rad) {'front_thigh.L.004': 0.0258, 'front_thigh.R.004': 0.0258, 'thigh.L.004': 0.0269, 'thigh.R.004': 0.0269}  body FKspine.01.001
+quad_dog         loc 005  poles 4/4  ends 4/4  extra_pole_ctrls ['cont_ik_front_thigh.L.002', 'cont_ik_front_thigh.R.002', 'cont_ik_thigh.L.002', 'cont_ik_thigh.R.002']  max bend per pole (rad) {'front_thigh.L.004': 0.043, 'front_thigh.R.004': 0.043, 'thigh.L.004': 0.0448, 'thigh.R.004': 0.0448}  body FKspine.01.001
+quad_horse       loc 001  poles 0/4  ends 4/4  extra_pole_ctrls []  max bend per pole (rad) {'front_thigh.L.004': 0.02, 'front_thigh.R.004': 0.02, 'thigh.L.004': 0.0219, 'thigh.R.004': 0.0219}  body FKspine.01.001
+quad_horse       loc 002  poles 2/4  ends 4/4  extra_pole_ctrls ['cont_ik_front_thigh.L.002', 'cont_ik_front_thigh.L.003', 'cont_ik_front_thigh.R.002', 'cont_ik_front_thigh.R.003']  max bend per pole (rad) {'front_thigh.L.004': 0.0399, 'front_thigh.R.004': 0.0399, 'thigh.L.004': 0.0438, 'thigh.R.004': 0.0438}  body FKspine.01.001
+quad_horse       loc 003  poles 2/4  ends 4/4  extra_pole_ctrls ['cont_ik_front_thigh.L.002', 'cont_ik_front_thigh.L.003', 'cont_ik_front_thigh.R.002', 'cont_ik_front_thigh.R.003']  max bend per pole (rad) {'front_thigh.L.004': 0.0598, 'front_thigh.R.004': 0.0598, 'thigh.L.004': 0.0657, 'thigh.R.004': 0.0657}  body FKspine.01.001
+quad_horse       loc 005  poles 2/4  ends 4/4  extra_pole_ctrls ['cont_ik_front_thigh.L.002', 'cont_ik_front_thigh.L.003', 'cont_ik_front_thigh.R.002', 'cont_ik_front_thigh.R.003']  max bend per pole (rad) {'front_thigh.L.004': 0.0995, 'front_thigh.R.004': 0.0995, 'thigh.L.004': 0.1092, 'thigh.R.004': 0.1092}  body FKspine.01.001
+wing_bird        loc 001  poles 0/2  ends 2/2  extra_pole_ctrls []  max bend per pole (rad) {'thigh.L.004': 0.0081, 'thigh.R.004': 0.0081}  body FKspine.01.001
+wing_bird        loc 002  poles 0/2  ends 2/2  extra_pole_ctrls []  max bend per pole (rad) {'thigh.L.004': 0.0162, 'thigh.R.004': 0.0162}  body FKspine.01.001
+wing_bird        loc 003  poles 2/2  ends 2/2  extra_pole_ctrls ['cont_ik_thigh.L.002', 'cont_ik_thigh.R.002']  max bend per pole (rad) {'thigh.L.004': 0.0243, 'thigh.R.004': 0.0243}  body FKspine.01.001
+wing_bird        loc 005  poles 2/2  ends 2/2  extra_pole_ctrls ['cont_ik_thigh.L.002', 'cont_ik_thigh.R.002']  max bend per pole (rad) {'thigh.L.004': 0.0405, 'thigh.R.004': 0.0405}  body FKspine.01.001
+wing_dragon      loc 001  poles 2/4  ends 4/4  extra_pole_ctrls ['cont_ik_front_thigh.L.002', 'cont_ik_front_thigh.R.002']  max bend per pole (rad) {'front_thigh.L.004': 0.0237, 'front_thigh.R.004': 0.0236, 'thigh.L.004': 0.0262, 'thigh.R.004': 0.0262}  body FKspine.01.001
+wing_dragon      loc 002  poles 2/4  ends 4/4  extra_pole_ctrls ['cont_ik_front_thigh.L.002', 'cont_ik_front_thigh.R.002']  max bend per pole (rad) {'front_thigh.L.004': 0.0474, 'front_thigh.R.004': 0.0472, 'thigh.L.004': 0.0525, 'thigh.R.004': 0.0522}  body FKspine.01.001
+wing_dragon      loc 003  poles 2/4  ends 4/4  extra_pole_ctrls ['cont_ik_front_thigh.L.002', 'cont_ik_front_thigh.R.002']  max bend per pole (rad) {'front_thigh.L.004': 0.0711, 'front_thigh.R.004': 0.0706, 'thigh.L.004': 0.0787, 'thigh.R.004': 0.0782}  body FKspine.01.001
+wing_dragon      loc 005  poles 2/4  ends 4/4  extra_pole_ctrls ['cont_ik_front_thigh.L.002', 'cont_ik_front_thigh.R.002']  max bend per pole (rad) {'front_thigh.L.004': 0.1185, 'front_thigh.R.004': 0.1171, 'thigh.L.004': 0.131, 'thigh.R.004': 0.1296}  body FKspine.01.001
+TOTAL loc 001 poles 2/18 ends 18/18
+TOTAL loc 002 poles 6/18 ends 18/18
+TOTAL loc 003 poles 13/18 ends 18/18
+TOTAL loc 005 poles 13/18 ends 18/18

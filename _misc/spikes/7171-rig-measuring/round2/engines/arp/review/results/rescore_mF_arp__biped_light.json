@@ -1,0 +1,522 @@
+{
+ "rig": "arp__biped_light",
+ "tag": "mF",
+ "A": 22,
+ "A_in_qualifying": 22,
+ "A_or_coupled": 22,
+ "B": null,
+ "B_in_qualifying": null,
+ "G": null,
+ "rows": [
+  {
+   "joint": "hips",
+   "truth_bone": "root.x",
+   "mapped_bone": "root.x",
+   "bone_map": "exact",
+   "truth_ctrl": "c_root.x",
+   "measured_ctrl": "c_root.x",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 15,
+    "state": 1,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 8
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "spine1",
+   "truth_bone": "spine_01.x",
+   "mapped_bone": "spine_01.x",
+   "bone_map": "exact",
+   "truth_ctrl": "c_spine_01.x",
+   "measured_ctrl": "c_spine_01.x",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 30,
+    "state": 0,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 8
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "spine2",
+   "truth_bone": "spine_02.x",
+   "mapped_bone": "spine_02.x",
+   "bone_map": "exact",
+   "truth_ctrl": "c_spine_02.x",
+   "measured_ctrl": "c_spine_02.x",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 37,
+    "state": 0,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 10
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "spine3",
+   "truth_bone": "spine_02.x",
+   "mapped_bone": "spine_02.x",
+   "bone_map": "exact",
+   "truth_ctrl": null,
+   "measured_ctrl": null,
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": true
+  },
+  {
+   "joint": "neck",
+   "truth_bone": "neck.x",
+   "mapped_bone": "neck.x",
+   "bone_map": "exact",
+   "truth_ctrl": "c_neck.x",
+   "measured_ctrl": "c_neck.x",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 2,
+    "state": 0,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 12
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "head",
+   "truth_bone": "head.x",
+   "mapped_bone": "head.x",
+   "bone_map": "exact",
+   "truth_ctrl": "c_head.x",
+   "measured_ctrl": "c_head.x",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 1,
+    "state": 0,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 10
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "clav_L",
+   "truth_bone": "shoulder.l",
+   "mapped_bone": "shoulder.l",
+   "bone_map": "exact",
+   "truth_ctrl": "c_shoulder.l",
+   "measured_ctrl": "c_shoulder.l",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 22,
+    "state": 1,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 12
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "uarm_L",
+   "truth_bone": "c_arm_twist_offset.l",
+   "mapped_bone": "c_arm_twist_offset.l",
+   "bone_map": "exact",
+   "truth_ctrl": "c_arm_fk.l",
+   "measured_ctrl": "c_arm_fk.l",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.03,
+    "pivot_mm": 0.0,
+    "nmoved": 21,
+    "state": 2,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 7
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "farm_L",
+   "truth_bone": "forearm_stretch.l",
+   "mapped_bone": "forearm_stretch.l",
+   "bone_map": "exact",
+   "truth_ctrl": "c_forearm_fk.l",
+   "measured_ctrl": "c_forearm_fk.l",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 19,
+    "state": 1,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 4
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "hand_L",
+   "truth_bone": "hand.l",
+   "mapped_bone": "hand.l",
+   "bone_map": "exact",
+   "truth_ctrl": "c_hand_fk.l",
+   "measured_ctrl": "c_hand_fk.l",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 18,
+    "state": 1,
+    "cls": "FK",
+    "ties": [
+     "c_hand_ik.l"
+    ],
+    "n_qualifying": 18
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "thigh_L",
+   "truth_bone": "thigh_twist.l",
+   "mapped_bone": "thigh_twist.l",
+   "bone_map": "exact",
+   "truth_ctrl": "c_thigh_fk.l",
+   "measured_ctrl": "c_thigh_fk.l",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 6,
+    "state": 6,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 11
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "shin_L",
+   "truth_bone": "leg_stretch.l",
+   "mapped_bone": "leg_stretch.l",
+   "bone_map": "exact",
+   "truth_ctrl": "c_leg_fk.l",
+   "measured_ctrl": "c_leg_fk.l",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 4,
+    "state": 1,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 24
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "foot_L",
+   "truth_bone": "foot.l",
+   "mapped_bone": "foot.l",
+   "bone_map": "exact",
+   "truth_ctrl": "c_foot_fk.l",
+   "measured_ctrl": "c_foot_fk.l",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 3,
+    "state": 1,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 24
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "toe_L",
+   "truth_bone": "toes_01.l",
+   "mapped_bone": "toes_01.l",
+   "bone_map": "exact",
+   "truth_ctrl": "c_toes_fk.l",
+   "measured_ctrl": "c_toes_fk.l",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 1,
+    "state": 1,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 37
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "clav_R",
+   "truth_bone": "shoulder.r",
+   "mapped_bone": "shoulder.r",
+   "bone_map": "exact",
+   "truth_ctrl": "c_shoulder.r",
+   "measured_ctrl": "c_shoulder.r",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 13,
+    "state": 0,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 12
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "uarm_R",
+   "truth_bone": "c_arm_twist_offset.r",
+   "mapped_bone": "c_arm_twist_offset.r",
+   "bone_map": "exact",
+   "truth_ctrl": "c_arm_fk.r",
+   "measured_ctrl": "c_arm_fk.r",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.03,
+    "pivot_mm": 0.0,
+    "nmoved": 21,
+    "state": 3,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 7
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "farm_R",
+   "truth_bone": "forearm_stretch.r",
+   "mapped_bone": "forearm_stretch.r",
+   "bone_map": "exact",
+   "truth_ctrl": "c_forearm_fk.r",
+   "measured_ctrl": "c_forearm_fk.r",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 19,
+    "state": 1,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 4
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "hand_R",
+   "truth_bone": "hand.r",
+   "mapped_bone": "hand.r",
+   "bone_map": "exact",
+   "truth_ctrl": "c_hand_fk.r",
+   "measured_ctrl": "c_hand_fk.r",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 18,
+    "state": 1,
+    "cls": "FK",
+    "ties": [
+     "c_hand_ik.r"
+    ],
+    "n_qualifying": 18
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "thigh_R",
+   "truth_bone": "thigh_twist.r",
+   "mapped_bone": "thigh_twist.r",
+   "bone_map": "exact",
+   "truth_ctrl": "c_thigh_fk.r",
+   "measured_ctrl": "c_thigh_fk.r",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 6,
+    "state": 7,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 11
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "shin_R",
+   "truth_bone": "leg_stretch.r",
+   "mapped_bone": "leg_stretch.r",
+   "bone_map": "exact",
+   "truth_ctrl": "c_leg_fk.r",
+   "measured_ctrl": "c_leg_fk.r",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 4,
+    "state": 1,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 24
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "foot_R",
+   "truth_bone": "foot.r",
+   "mapped_bone": "foot.r",
+   "bone_map": "exact",
+   "truth_ctrl": "c_foot_fk.r",
+   "measured_ctrl": "c_foot_fk.r",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 3,
+    "state": 1,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 24
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  },
+  {
+   "joint": "toe_R",
+   "truth_bone": "toes_01.r",
+   "mapped_bone": "toes_01.r",
+   "bone_map": "exact",
+   "truth_ctrl": "c_toes_fk.r",
+   "measured_ctrl": "c_toes_fk.r",
+   "A": true,
+   "A_in_qualifying": true,
+   "A_or_coupled": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 1,
+    "state": 1,
+    "cls": "FK",
+    "ties": [],
+    "n_qualifying": 37
+   },
+   "truth_ctrl_rank_in_qualifying": 0
+  }
+ ],
+ "mirror_truth_pairs_recognised": 0,
+ "mirror_measured_pairs_recognised": 0,
+ "mirror_denominator": 8,
+ "body_truth": [
+  "c_root_master.x",
+  "review truth"
+ ],
+ "body_measured": "c_traj",
+ "body_ranking": [
+  [
+   "c_traj",
+   1.0,
+   263
+  ],
+  [
+   "c_pos",
+   1.0,
+   270
+  ],
+  [
+   "c_root_master.x",
+   0.8095238095238095,
+   223
+  ],
+  [
+   "c_spine_01.x",
+   0.6666666666666666,
+   160
+  ]
+ ],
+ "body_ok": false,
+ "body_in_top3": true
+}

@@ -1,0 +1,299 @@
+{
+ "schema": 1,
+ "engine": "rigcreator",
+ "subject": "foot_realistic",
+ "file": "rigs/rigcreator__foot_realistic.blend",
+ "rig_object": "RC RIG Foot - Realistic",
+ "joint_list": "rc_chain_foot_realistic",
+ "joints": {
+  "shin.L": {
+   "bone": "shin.L",
+   "note": "",
+   "fk": {
+    "primary": "FKshin.L.001",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "verified": {
+     "FKshin.L.001": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "foot.L": {
+   "bone": "foot.L",
+   "note": "",
+   "fk": {
+    "primary": "FKshin.L.002",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKshin.L.001"
+    ],
+    "verified": {
+     "FKshin.L.002": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKshin.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "toe_big.01.L": {
+   "bone": "toe_big.01.L",
+   "note": "",
+   "fk": {
+    "primary": "FKtoe_big.01.L.001",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "verified": {
+     "FKtoe_big.01.L.001": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "toe_big.02.L": {
+   "bone": "toe_big.02.L",
+   "note": "",
+   "fk": {
+    "primary": "FKtoe_big.01.L.002",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKtoe_big.01.L.001"
+    ],
+    "verified": {
+     "FKtoe_big.01.L.002": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKtoe_big.01.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "toe_index.01.L": {
+   "bone": "toe_index.01.L",
+   "note": "",
+   "fk": {
+    "primary": "FKtoe_index.01.L.001",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "verified": {
+     "FKtoe_index.01.L.001": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "toe_index.02.L": {
+   "bone": "toe_index.02.L",
+   "note": "",
+   "fk": {
+    "primary": "FKtoe_index.01.L.002",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKtoe_index.01.L.001"
+    ],
+    "verified": {
+     "FKtoe_index.01.L.002": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKtoe_index.01.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "toe_middle.01.L": {
+   "bone": "toe_middle.01.L",
+   "note": "",
+   "fk": {
+    "primary": "FKtoe_middle.01.L.001",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "verified": {
+     "FKtoe_middle.01.L.001": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "toe_middle.02.L": {
+   "bone": "toe_middle.02.L",
+   "note": "",
+   "fk": {
+    "primary": "FKtoe_middle.01.L.002",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKtoe_middle.01.L.001"
+    ],
+    "verified": {
+     "FKtoe_middle.01.L.002": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKtoe_middle.01.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "toe_ring.01.L": {
+   "bone": "toe_ring.01.L",
+   "note": "",
+   "fk": {
+    "primary": "FKtoe_ring.01.L.001",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "verified": {
+     "FKtoe_ring.01.L.001": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "toe_ring.02.L": {
+   "bone": "toe_ring.02.L",
+   "note": "",
+   "fk": {
+    "primary": "FKtoe_ring.01.L.002",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKtoe_ring.01.L.001"
+    ],
+    "verified": {
+     "FKtoe_ring.01.L.002": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKtoe_ring.01.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "toe_pinky.01.L": {
+   "bone": "toe_pinky.01.L",
+   "note": "",
+   "fk": {
+    "primary": "FKtoe_pinky.01.L.001",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "verified": {
+     "FKtoe_pinky.01.L.001": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "toe_pinky.02.L": {
+   "bone": "toe_pinky.02.L",
+   "note": "",
+   "fk": {
+    "primary": "FKtoe_pinky.01.L.002",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKtoe_pinky.01.L.001"
+    ],
+    "verified": {
+     "FKtoe_pinky.01.L.002": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKtoe_pinky.01.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  }
+ },
+ "body": {
+  "primary": null,
+  "also": [],
+  "note": "no torso in this part; no body control"
+ },
+ "ik_limbs": {},
+ "switches": [],
+ "note": "No IK/FK switch exists in this rig: legs are IK only, the other chains FK only. Pole constraint is always on.",
+ "ik_limb_checks": {},
+ "verification": {
+  "method": "code/verify_truth.py: rotate the control 0.2 rad about each free local axis, switches as stated; turns >=0.8..1.25 of the angle, head within 8 % of height of the axis, deform ancestors < 0.1; IK limbs: translate end/pole 0.05 m",
+  "disagreements": []
+ }
+}

@@ -1,0 +1,534 @@
+{
+ "schema": 1,
+ "engine": "arp",
+ "subject": "hand_realistic",
+ "file": "rigs/arp__hand_realistic.blend",
+ "rig_object": "ARP RIG Hand - Realistic",
+ "joint_list": "hand_realistic",
+ "joints": {
+  "arm_L_clav": {
+   "bone": "shoulder.l",
+   "note": "always live",
+   "fk": {
+    "primary": "c_shoulder.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "c_shoulder.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "arm_L_uarm": {
+   "bone": "c_arm_twist_offset.l",
+   "note": "IK route: no own control",
+   "fk": {
+    "primary": "c_arm_fk.l",
+    "valid": [],
+    "partial": [
+     "c_shoulder.l"
+    ],
+    "reject": [],
+    "switches": {
+     "c_hand_ik.l[ik_fk_switch]": 1
+    },
+    "verified": {
+     "c_arm_fk.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "c_shoulder.l"
+    ],
+    "reject": [
+     "c_arm_ik.l"
+    ],
+    "switches": {
+     "c_hand_ik.l[ik_fk_switch]": 0
+    },
+    "verified": {
+     "c_arm_ik.l": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   }
+  },
+  "arm_L_farm": {
+   "bone": "forearm_stretch.l",
+   "note": "IK route: no own control",
+   "fk": {
+    "primary": "c_forearm_fk.l",
+    "valid": [],
+    "partial": [
+     "c_pos",
+     "c_traj",
+     "c_arm_fk.l"
+    ],
+    "reject": [],
+    "switches": {
+     "c_hand_ik.l[ik_fk_switch]": 1
+    },
+    "verified": {
+     "c_forearm_fk.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "Z",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "arm_L_hand": {
+   "bone": "hand.l",
+   "note": "",
+   "fk": {
+    "primary": "c_hand_fk.l",
+    "valid": [],
+    "partial": [
+     "c_pos",
+     "c_traj",
+     "c_arm_fk.l"
+    ],
+    "reject": [],
+    "switches": {
+     "c_hand_ik.l[ik_fk_switch]": 1
+    },
+    "verified": {
+     "c_hand_fk.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": {
+    "primary": "c_hand_ik.l",
+    "valid": [],
+    "partial": [
+     "c_pos",
+     "c_traj"
+    ],
+    "reject": [],
+    "switches": {
+     "c_hand_ik.l[ik_fk_switch]": 0
+    },
+    "verified": {
+     "c_hand_ik.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   }
+  },
+  "thumb1_L": {
+   "bone": "thumb1.l",
+   "note": "",
+   "fk": {
+    "primary": "c_thumb1.l",
+    "valid": [
+     "c_thumb1_base.l"
+    ],
+    "partial": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "c_thumb1.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "thumb2_L": {
+   "bone": "c_thumb2.l",
+   "note": "the deform bone is its own control",
+   "fk": {
+    "primary": "c_thumb2.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "c_thumb2.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "thumb3_L": {
+   "bone": "c_thumb3.l",
+   "note": "the deform bone is its own control",
+   "fk": {
+    "primary": "c_thumb3.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "c_thumb3.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "index1_L": {
+   "bone": "index1.l",
+   "note": "",
+   "fk": {
+    "primary": "c_index1.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "c_index1.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "index2_L": {
+   "bone": "c_index2.l",
+   "note": "the deform bone is its own control",
+   "fk": {
+    "primary": "c_index2.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "c_index2.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "index3_L": {
+   "bone": "c_index3.l",
+   "note": "the deform bone is its own control",
+   "fk": {
+    "primary": "c_index3.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "c_index3.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "middle1_L": {
+   "bone": "middle1.l",
+   "note": "",
+   "fk": {
+    "primary": "c_middle1.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "c_middle1.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "middle2_L": {
+   "bone": "c_middle2.l",
+   "note": "the deform bone is its own control",
+   "fk": {
+    "primary": "c_middle2.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "c_middle2.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "middle3_L": {
+   "bone": "c_middle3.l",
+   "note": "the deform bone is its own control",
+   "fk": {
+    "primary": "c_middle3.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "c_middle3.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "ring1_L": {
+   "bone": "ring1.l",
+   "note": "",
+   "fk": {
+    "primary": "c_ring1.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "c_ring1.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "ring2_L": {
+   "bone": "c_ring2.l",
+   "note": "the deform bone is its own control",
+   "fk": {
+    "primary": "c_ring2.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "c_ring2.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "ring3_L": {
+   "bone": "c_ring3.l",
+   "note": "the deform bone is its own control",
+   "fk": {
+    "primary": "c_ring3.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "c_ring3.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "pinky1_L": {
+   "bone": "pinky1.l",
+   "note": "",
+   "fk": {
+    "primary": "c_pinky1.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "c_pinky1.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "pinky2_L": {
+   "bone": "c_pinky2.l",
+   "note": "the deform bone is its own control",
+   "fk": {
+    "primary": "c_pinky2.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "c_pinky2.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "pinky3_L": {
+   "bone": "c_pinky3.l",
+   "note": "the deform bone is its own control",
+   "fk": {
+    "primary": "c_pinky3.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {},
+    "verified": {
+     "c_pinky3.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  }
+ },
+ "body": {
+  "primary": null,
+  "also": [],
+  "note": "no torso"
+ },
+ "ik_limbs": {
+  "arm_L": {
+   "end": "c_hand_ik.l",
+   "pole": "c_arms_pole.l",
+   "root": "c_arm_ik.l",
+   "end_bone": "hand.l",
+   "chain": [
+    "c_arm_twist_offset.l",
+    "forearm_stretch.l"
+   ],
+   "switches": {
+    "c_hand_ik.l[ik_fk_switch]": 0
+   }
+  }
+ },
+ "switches": [
+  {
+   "limb": "arm_L",
+   "kind": "ik_fk",
+   "bone": "c_hand_ik.l",
+   "prop": "ik_fk_switch",
+   "ik_value": 0,
+   "fk_value": 1,
+   "default": 0,
+   "source": "driver variable of the IK/FK influences"
+  },
+  {
+   "limb": "arm_L",
+   "kind": "stretch",
+   "bone": "c_hand_ik.l",
+   "prop": "auto_stretch",
+   "source": "custom property"
+  },
+  {
+   "limb": "arm_L",
+   "kind": "stretch",
+   "bone": "c_hand_ik.l",
+   "prop": "stretch_length",
+   "source": "custom property"
+  },
+  {
+   "limb": "arm_L",
+   "kind": "parent",
+   "bone": "c_arms_pole.l",
+   "prop": "pole_parent",
+   "source": "custom property"
+  }
+ ],
+ "ik_limb_checks": {
+  "arm_L|end": {
+   "ctrl": "c_hand_ik.l",
+   "passes": false,
+   "best_axis": {
+    "axis": "Z",
+    "end_moves_ratio": 0.7639999985694885,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.622,
+    "ok": false
+   }
+  },
+  "arm_L|pole": {
+   "ctrl": "c_arms_pole.l",
+   "passes": true,
+   "best_axis": {
+    "axis": "Z",
+    "end_moves_ratio": 0.0,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.742,
+    "ok": true
+   }
+  }
+ },
+ "verification": {
+  "method": "code/verify_truth.py: rotate the control 0.2 rad about each free local axis, switches as stated; turns >=0.8..1.25 of the angle, head within 8 % of height of the axis, deform ancestors < 0.1; IK limbs: translate end/pole 0.05 m",
+  "disagreements": [
+   [
+    "ik_limb",
+    "arm_L|end"
+   ]
+  ]
+ },
+ "scan_merged": "controls found by scan_valid (every control of the Main and Secondary collections posed against every joint) added: 11"
+}

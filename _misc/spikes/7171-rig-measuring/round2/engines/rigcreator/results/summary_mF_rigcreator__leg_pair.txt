@@ -1,0 +1,17 @@
+FILE rigcreator__leg_pair | armature RC RIG LEG Pair | pose bones 26, deform flagged 9, tracked 9, candidates 26 (all locked: 0) | height 1.058 m
+COST evaluations 189, collect 0.05 s (eval 0.03 s, 0.16 ms each), switch candidates 0, flips 0, rig unchanged: True []
+BODY control ranking: [('FKhips.001', 0.33, 24), ('cont_ik_thigh.L.003', 0.22, 9), ('cont_ik_thigh.R.003', 0.22, 9), ('cont_ik_thigh.L.001', 0.11, 9)]
+IK candidates: [('cont_ik_thigh.L.003', 'ik_end', 'foot.L', 0), ('cont_ik_thigh.R.003', 'ik_end', 'foot.R', 0)]
+SWITCHES (changes an influence): []
+SWITCHES (found but no influence change): []
+MIRROR pairs: 6
+FK: deform bone -> best control (state) [n qualifying]
+   hips                     FKhips.001 (state 0, ratio 1.00, pivot 0 mm, helper) [1]
+   thigh.L                  cont_ik_thigh.L.002 (state 0, ratio 1.00, pivot 0 mm, helper) [1]
+   shin.L                   ik_thigh.L.002 (state 0, ratio 1.00, pivot 0 mm, helper) [3]
+   foot.L                   cont_ik_thigh.L.003 (state 0, ratio 1.00, pivot 0 mm, carries) [1]
+   toe.L                    FKtoe.L.001 (state 0, ratio 1.00, pivot 0 mm, carries) [2]
+   thigh.R                  cont_ik_thigh.R.002 (state 0, ratio 1.00, pivot 0 mm, helper) [1]
+   shin.R                   ik_thigh.R.002 (state 0, ratio 1.00, pivot 0 mm, helper) [3]
+   foot.R                   cont_ik_thigh.R.003 (state 0, ratio 1.00, pivot 0 mm, carries) [1]
+   toe.R                    FKtoe.R.001 (state 0, ratio 1.00, pivot 0 mm, carries) [2]

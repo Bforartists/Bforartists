@@ -1,0 +1,202 @@
+{
+ "schema": 1,
+ "engine": "cloudrig",
+ "subject": "leg_single",
+ "file": "rigs/cloudrig__leg_single.blend",
+ "rig_object": "CLOUD RIG LEG Single",
+ "joint_list": "leg_single",
+ "joints": {
+  "thigh": {
+   "bone": "DEF-Thigh_1.L",
+   "note": "IK route: no own control",
+   "fk": {
+    "primary": "FK-Thigh.L",
+    "valid": [],
+    "switches": {
+     "Properties[ik_left_leg]": 0
+    },
+    "verified": {
+     "FK-Thigh.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "shin": {
+   "bone": "DEF-Knee_1.L",
+   "note": "IK route: no own control",
+   "fk": {
+    "primary": "FK-Knee.L",
+    "valid": [],
+    "switches": {
+     "Properties[ik_left_leg]": 0
+    },
+    "verified": {
+     "FK-Knee.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "foot": {
+   "bone": "DEF-Foot.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Foot.L",
+    "valid": [],
+    "switches": {
+     "Properties[ik_left_leg]": 0
+    },
+    "verified": {
+     "FK-Foot.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": {
+    "primary": "IK-Foot.L",
+    "valid": [],
+    "switches": {
+     "Properties[ik_left_leg]": 1
+    },
+    "verified": {
+     "IK-Foot.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   }
+  },
+  "toe": {
+   "bone": "DEF-Toes.L",
+   "note": "FK-Toes sits in Legs FK and Legs IK collections",
+   "fk": {
+    "primary": "FK-Toes.L",
+    "valid": [],
+    "switches": {
+     "Properties[ik_left_leg]": 0
+    },
+    "verified": {
+     "FK-Toes.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": {
+    "primary": "FK-Toes.L",
+    "valid": [],
+    "switches": {
+     "Properties[ik_left_leg]": 1
+    },
+    "verified": {
+     "FK-Toes.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   }
+  }
+ },
+ "body": {
+  "primary": null,
+  "note": "no torso. root is the world root"
+ },
+ "ik_limbs": {
+  "leg_L": {
+   "end": "IK-Foot.L",
+   "pole": "POLE-Leg.L",
+   "root": null,
+   "end_bone": "DEF-Foot.L",
+   "chain": [
+    "DEF-Thigh_1.L",
+    "DEF-Knee_1.L"
+   ],
+   "switches": {
+    "Properties[ik_left_leg]": 1
+   }
+  }
+ },
+ "switches": [
+  {
+   "limb": "leg_L",
+   "kind": "ik_fk",
+   "bone": "Properties",
+   "prop": "ik_left_leg",
+   "ik_value": 1,
+   "fk_value": 0,
+   "default": 1,
+   "source": "driver on Copy Transforms IK influence"
+  },
+  {
+   "limb": "leg_L",
+   "kind": "stretch",
+   "bone": "Properties",
+   "prop": "ik_stretch_left_leg",
+   "default": 0,
+   "source": "drivers"
+  },
+  {
+   "limb": "leg_L",
+   "kind": "follow",
+   "bone": "Properties",
+   "prop": "ik_pole_follow_left_leg",
+   "default": 0,
+   "source": "drivers"
+  },
+  {
+   "limb": "leg_L",
+   "kind": "follow",
+   "bone": "Properties",
+   "prop": "fk_hinge_left_leg",
+   "default": 0,
+   "source": "drivers"
+  }
+ ],
+ "ik_limb_checks": {
+  "leg_L|end": {
+   "ctrl": "IK-Foot.L",
+   "passes": true,
+   "best_axis": {
+    "axis": "Z",
+    "end_moves_ratio": 1.0,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.307,
+    "ok": true
+   }
+  },
+  "leg_L|pole": {
+   "ctrl": "POLE-Leg.L",
+   "passes": true,
+   "best_axis": {
+    "note": "bent-limb check (verify_poles.py)",
+    "axis": "X",
+    "sign": 1,
+    "end_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.042,
+    "ok": true
+   }
+  }
+ },
+ "verification": {
+  "method": "code/verify_truth.py: rotate the control 0.2 rad about each free local axis, switches as stated; turns >=0.8..1.25 of the angle, head within 8 % of height of the axis, deform ancestors < 0.1; IK limbs: translate end/pole 0.05 m",
+  "disagreements": []
+ }
+}

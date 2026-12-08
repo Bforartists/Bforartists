@@ -1,0 +1,428 @@
+{
+ "rig": "rigify__hand_realistic",
+ "tag": "mF",
+ "A": 17,
+ "A_in_qualifying": 17,
+ "rows": [
+  {
+   "joint": "forearm",
+   "truth_bone": "DEF-forearm.L",
+   "mapped_bone": "DEF-forearm.L",
+   "bone_map": "exact",
+   "truth_ctrl": "forearm.L",
+   "measured_ctrl": "forearm.L",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 21,
+    "state": 0,
+    "n_qualifying": 2
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "hand",
+   "truth_bone": "DEF-hand.L",
+   "mapped_bone": "DEF-hand.L",
+   "bone_map": "exact",
+   "truth_ctrl": "hand.L",
+   "measured_ctrl": "hand.L",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 20,
+    "state": 0,
+    "n_qualifying": 3
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "thumb1",
+   "truth_bone": "DEF-thumb.01.L",
+   "mapped_bone": "DEF-thumb.01.L",
+   "bone_map": "exact",
+   "truth_ctrl": "thumb.01.L",
+   "measured_ctrl": "thumb.01.L",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 3,
+    "state": 0,
+    "n_qualifying": 5
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "thumb2",
+   "truth_bone": "DEF-thumb.02.L",
+   "mapped_bone": "DEF-thumb.02.L",
+   "bone_map": "exact",
+   "truth_ctrl": "thumb.02.L",
+   "measured_ctrl": "thumb.02.L",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 2,
+    "state": 0,
+    "n_qualifying": 3
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "thumb3",
+   "truth_bone": "DEF-thumb.03.L",
+   "mapped_bone": "DEF-thumb.03.L",
+   "bone_map": "exact",
+   "truth_ctrl": "thumb.03.L",
+   "measured_ctrl": "thumb.03.L",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 1,
+    "state": 0,
+    "n_qualifying": 4
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "index1",
+   "truth_bone": "DEF-f_index.01.L",
+   "mapped_bone": "DEF-f_index.01.L",
+   "bone_map": "exact",
+   "truth_ctrl": "f_index.01.L",
+   "measured_ctrl": "f_index.01.L",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 3,
+    "state": 0,
+    "n_qualifying": 2
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "index2",
+   "truth_bone": "DEF-f_index.02.L",
+   "mapped_bone": "DEF-f_index.02.L",
+   "bone_map": "exact",
+   "truth_ctrl": "f_index.02.L",
+   "measured_ctrl": "f_index.02.L",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 2,
+    "state": 0,
+    "n_qualifying": 3
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "index3",
+   "truth_bone": "DEF-f_index.03.L",
+   "mapped_bone": "DEF-f_index.03.L",
+   "bone_map": "exact",
+   "truth_ctrl": "f_index.03.L",
+   "measured_ctrl": "f_index.03.L",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 1,
+    "state": 0,
+    "n_qualifying": 4
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "middle1",
+   "truth_bone": "DEF-f_middle.01.L",
+   "mapped_bone": "DEF-f_middle.01.L",
+   "bone_map": "exact",
+   "truth_ctrl": "f_middle.01.L",
+   "measured_ctrl": "f_middle.01.L",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 3,
+    "state": 0,
+    "n_qualifying": 4
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "middle2",
+   "truth_bone": "DEF-f_middle.02.L",
+   "mapped_bone": "DEF-f_middle.02.L",
+   "bone_map": "exact",
+   "truth_ctrl": "f_middle.02.L",
+   "measured_ctrl": "f_middle.02.L",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 2,
+    "state": 0,
+    "n_qualifying": 5
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "middle3",
+   "truth_bone": "DEF-f_middle.03.L",
+   "mapped_bone": "DEF-f_middle.03.L",
+   "bone_map": "exact",
+   "truth_ctrl": "f_middle.03.L",
+   "measured_ctrl": "f_middle.03.L",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 1,
+    "state": 0,
+    "n_qualifying": 5
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "ring1",
+   "truth_bone": "DEF-f_ring.01.L",
+   "mapped_bone": "DEF-f_ring.01.L",
+   "bone_map": "exact",
+   "truth_ctrl": "f_ring.01.L",
+   "measured_ctrl": "f_ring.01.L",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 3,
+    "state": 0,
+    "n_qualifying": 4
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "ring2",
+   "truth_bone": "DEF-f_ring.02.L",
+   "mapped_bone": "DEF-f_ring.02.L",
+   "bone_map": "exact",
+   "truth_ctrl": "f_ring.02.L",
+   "measured_ctrl": "f_ring.02.L",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 2,
+    "state": 0,
+    "n_qualifying": 5
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "ring3",
+   "truth_bone": "DEF-f_ring.03.L",
+   "mapped_bone": "DEF-f_ring.03.L",
+   "bone_map": "exact",
+   "truth_ctrl": "f_ring.03.L",
+   "measured_ctrl": "f_ring.03.L",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 1,
+    "state": 0,
+    "n_qualifying": 6
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "pinky1",
+   "truth_bone": "DEF-f_pinky.01.L",
+   "mapped_bone": "DEF-f_pinky.01.L",
+   "bone_map": "exact",
+   "truth_ctrl": "f_pinky.01.L",
+   "measured_ctrl": "f_pinky.01.L",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 3,
+    "state": 0,
+    "n_qualifying": 3
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "pinky2",
+   "truth_bone": "DEF-f_pinky.02.L",
+   "mapped_bone": "DEF-f_pinky.02.L",
+   "bone_map": "exact",
+   "truth_ctrl": "f_pinky.02.L",
+   "measured_ctrl": "f_pinky.02.L",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 2,
+    "state": 0,
+    "n_qualifying": 4
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "pinky3",
+   "truth_bone": "DEF-f_pinky.03.L",
+   "mapped_bone": "DEF-f_pinky.03.L",
+   "bone_map": "exact",
+   "truth_ctrl": "f_pinky.03.L",
+   "measured_ctrl": "f_pinky.03.L",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 1,
+    "state": 0,
+    "n_qualifying": 5
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  }
+ ],
+ "body_measured": "forearm.L",
+ "body_ranking": [
+  [
+   "forearm.L",
+   1.0,
+   100
+  ],
+  [
+   "root",
+   1.0,
+   101
+  ],
+  [
+   "palm.L",
+   0.19047619047619047,
+   58
+  ],
+  [
+   "f_index.01_master.L",
+   0.14285714285714285,
+   17
+  ]
+ ],
+ "body_truth": [
+  null
+ ],
+ "body_ok": false,
+ "A_any_route": 17,
+ "A_valid": 17,
+ "A_valid_or_partial": 17,
+ "ik": {
+  "rows": [],
+  "ends_found": "0/0",
+  "poles_found": "0/0",
+  "false_ik_end_ctrls": [],
+  "false_pole_ctrls": []
+ },
+ "switches": {
+  "ik_fk": [],
+  "ik_fk_found": "0/0",
+  "other_truth_switches": 0,
+  "other_found": 0,
+  "other_changing_influence": 0,
+  "n_measurer_switches": 0,
+  "n_measurer_flips": 0
+ }
+}

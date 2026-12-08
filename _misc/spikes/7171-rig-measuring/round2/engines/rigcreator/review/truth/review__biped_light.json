@@ -1,0 +1,815 @@
+{
+ "schema": 1,
+ "engine": "rigcreator",
+ "subject": "biped_light",
+ "rig_object": "RC RIG BIPED Light",
+ "joint_list": "human22",
+ "author": "review",
+ "clav_reading": "B",
+ "joints": {
+  "hips": {
+   "bone": "def_spine.001",
+   "note": "rot_spine_DOWN.002 passes on 3 axes, pivot 0.072 H (it turns the pelvis about the pelvis top). The headline control 'hips' gives 1.5 and pivots 0.094 H away. Root_hip/root_rotation turn it 1:1 about its head but carry the whole body.",
+   "fk": {
+    "primary": "rot_spine_DOWN.002",
+    "valid": [],
+    "partial": [
+     "cont_spine.001",
+     "rot_spine_DOWN.001"
+    ],
+    "reject": [
+     "hips"
+    ],
+    "body_like": [
+     "Root_hip",
+     "root_rotation",
+     "Root_move"
+    ],
+    "switches": {}
+   },
+   "ik": {
+    "primary": "rot_spine_DOWN.002",
+    "valid": [],
+    "partial": [
+     "cont_spine.001",
+     "rot_spine_DOWN.001"
+    ],
+    "reject": [
+     "hips"
+    ],
+    "body_like": [
+     "Root_hip",
+     "root_rotation"
+    ],
+    "switches": {}
+   }
+  },
+  "spine1": {
+   "bone": "def_spine.002",
+   "note": "no control turns it without the pelvis",
+   "fk": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "cont_spine.002"
+    ],
+    "reject": [
+     "rot_spine_DOWN.001",
+     "hips",
+     "shoulders",
+     "Root_move"
+    ],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "cont_spine.002"
+    ],
+    "reject": [
+     "rot_spine_DOWN.001",
+     "hips"
+    ],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "spine2": {
+   "bone": "def_spine.003",
+   "note": "rot_spine_UP.001: X,Z 1.0, Y 0.5; shoulders gives 0.5",
+   "fk": {
+    "primary": "rot_spine_UP.001",
+    "valid": [],
+    "partial": [
+     "cont_spine.003"
+    ],
+    "reject": [
+     "shoulders"
+    ],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": "rot_spine_UP.001",
+    "valid": [],
+    "partial": [
+     "cont_spine.003"
+    ],
+    "reject": [
+     "shoulders"
+    ],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "spine3": {
+   "bone": "def_spine.004",
+   "note": "shoulders gives 1.5",
+   "fk": {
+    "primary": "rot_spine_UP.002",
+    "valid": [],
+    "partial": [
+     "cont_spine.004"
+    ],
+    "reject": [
+     "shoulders"
+    ],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": "rot_spine_UP.002",
+    "valid": [],
+    "partial": [
+     "cont_spine.004"
+    ],
+    "reject": [
+     "shoulders"
+    ],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "neck": {
+   "bone": "def_spine.005",
+   "note": "rot_subspine also passes in the stored (no add-on) state only",
+   "fk": {
+    "primary": "neck",
+    "valid": [],
+    "partial": [
+     "cont_spine.006"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": "neck",
+    "valid": [],
+    "partial": [
+     "cont_spine.006"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "head": {
+   "bone": "def_spine.006",
+   "note": "",
+   "fk": {
+    "primary": "head",
+    "valid": [],
+    "partial": [
+     "cont_spine.007"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": "head",
+    "valid": [],
+    "partial": [
+     "cont_spine.007"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "clav_L": {
+   "bone": "def_shoulder_L.002",
+   "note": "segment the engine's clavicle control turns; .001 is a stretch connector from the chest",
+   "fk": {
+    "primary": "shoulder_L",
+    "valid": [],
+    "partial": [
+     "cont_shoulder_L.001"
+    ],
+    "reject": [
+     "rot_spine_UP.002"
+    ],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": "shoulder_L",
+    "valid": [],
+    "partial": [
+     "cont_shoulder_L.001"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "uarm_L": {
+   "bone": "def_arm_UP_L.001",
+   "note": "fk_arm .001: X,Z 1.0, twist 0.5 (split over .001/.002)",
+   "fk": {
+    "primary": "fk_arm_L.001",
+    "valid": [
+     "root_arm_L"
+    ],
+    "partial": [
+     "cont_arm_UP_L.001"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {
+     "arm_ik_fk_L": 0
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "cont_arm_UP_L.001"
+    ],
+    "reject": [
+     "ik_arm_L.001",
+     "root_arm_L"
+    ],
+    "body_like": [],
+    "switches": {
+     "arm_ik_fk_L": 1
+    }
+   }
+  },
+  "farm_L": {
+   "bone": "def_arm_DOWN_L.001",
+   "note": "",
+   "fk": {
+    "primary": "fk_arm_L.002",
+    "valid": [],
+    "partial": [
+     "cont_arm_DOWN_L.001"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "cont_arm_DOWN_L.001",
+     "ik_arm_L.002"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "hand_L": {
+   "bone": "def_hand_L",
+   "note": "def_hand is unweighted; twist goes 0.4 into the forearm",
+   "fk": {
+    "primary": "fk_arm_L.003",
+    "valid": [],
+    "partial": [
+     "cont_hand_L.001"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": "ik_arm_L.003",
+    "valid": [],
+    "partial": [
+     "cont_hand_L.001",
+     "ik_arm_L.003.001"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "thigh_L": {
+   "bone": "def_leg_UP_L.001",
+   "note": "fk_leg .001 twist 0.35",
+   "fk": {
+    "primary": "fk_leg_L.001",
+    "valid": [
+     "root_leg_L"
+    ],
+    "partial": [
+     "cont_leg_UP_L.001"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "cont_leg_UP_L.001"
+    ],
+    "reject": [
+     "ik_leg_L.001",
+     "root_leg_L"
+    ],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "shin_L": {
+   "bone": "def_leg_DOWN_L.001",
+   "note": "",
+   "fk": {
+    "primary": "fk_leg_L.002",
+    "valid": [],
+    "partial": [
+     "cont_leg_DOWN_L.001",
+     "cont_subleg_L.002"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "cont_leg_DOWN_L.001",
+     "cont_subleg_L.002",
+     "ik_leg_L.002"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "foot_L": {
+   "bone": "def_feet_L.001",
+   "note": "fk_leg .003 passes on X; Y/Z also turn the lower shin segment 0.16/0.47 (twist share); ik_leg passes X,Y",
+   "fk": {
+    "primary": "fk_leg_L.003",
+    "valid": [],
+    "partial": [
+     "cont_feet_L.001"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": "ik_leg_L",
+    "valid": [],
+    "partial": [
+     "cont_feet_L.001",
+     "ik_subleg_L.001",
+     "ik_leg_L.005"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "toe_L": {
+   "bone": "def_feet_L.002",
+   "note": "",
+   "fk": {
+    "primary": "fk_leg_L.004",
+    "valid": [
+     "rot_feet_L"
+    ],
+    "partial": [
+     "cont_feet_L.002"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": "rot_feet_L",
+    "valid": [],
+    "partial": [
+     "cont_feet_L.002",
+     "ik_leg_L.004"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "clav_R": {
+   "bone": "def_shoulder_R.002",
+   "note": "segment the engine's clavicle control turns; .001 is a stretch connector from the chest",
+   "fk": {
+    "primary": "shoulder_R",
+    "valid": [],
+    "partial": [
+     "cont_shoulder_R.001"
+    ],
+    "reject": [
+     "rot_spine_UP.002"
+    ],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": "shoulder_R",
+    "valid": [],
+    "partial": [
+     "cont_shoulder_R.001"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "uarm_R": {
+   "bone": "def_arm_UP_R.001",
+   "note": "fk_arm .001: X,Z 1.0, twist 0.5 (split over .001/.002)",
+   "fk": {
+    "primary": "fk_arm_R.001",
+    "valid": [
+     "root_arm_R"
+    ],
+    "partial": [
+     "cont_arm_UP_R.001"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {
+     "arm_ik_fk_R": 0
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "cont_arm_UP_R.001"
+    ],
+    "reject": [
+     "ik_arm_R.001",
+     "root_arm_R"
+    ],
+    "body_like": [],
+    "switches": {
+     "arm_ik_fk_R": 1
+    }
+   }
+  },
+  "farm_R": {
+   "bone": "def_arm_DOWN_R.001",
+   "note": "",
+   "fk": {
+    "primary": "fk_arm_R.002",
+    "valid": [],
+    "partial": [
+     "cont_arm_DOWN_R.001"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "cont_arm_DOWN_R.001",
+     "ik_arm_R.002"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "hand_R": {
+   "bone": "def_hand_R",
+   "note": "def_hand is unweighted; twist goes 0.4 into the forearm",
+   "fk": {
+    "primary": "fk_arm_R.003",
+    "valid": [],
+    "partial": [
+     "cont_hand_R.001"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": "ik_arm_R.003",
+    "valid": [],
+    "partial": [
+     "cont_hand_R.001",
+     "ik_arm_R.003.001"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "thigh_R": {
+   "bone": "def_leg_UP_R.001",
+   "note": "fk_leg .001 twist 0.35",
+   "fk": {
+    "primary": "fk_leg_R.001",
+    "valid": [
+     "root_leg_R"
+    ],
+    "partial": [
+     "cont_leg_UP_R.001"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "cont_leg_UP_R.001"
+    ],
+    "reject": [
+     "ik_leg_R.001",
+     "root_leg_R"
+    ],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "shin_R": {
+   "bone": "def_leg_DOWN_R.001",
+   "note": "",
+   "fk": {
+    "primary": "fk_leg_R.002",
+    "valid": [],
+    "partial": [
+     "cont_leg_DOWN_R.001",
+     "cont_subleg_R.002"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "cont_leg_DOWN_R.001",
+     "cont_subleg_R.002",
+     "ik_leg_R.002"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "foot_R": {
+   "bone": "def_feet_R.001",
+   "note": "fk_leg .003 passes on X; Y/Z also turn the lower shin segment 0.16/0.47 (twist share); ik_leg passes X,Y",
+   "fk": {
+    "primary": "fk_leg_R.003",
+    "valid": [],
+    "partial": [
+     "cont_feet_R.001"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": "ik_leg_R",
+    "valid": [],
+    "partial": [
+     "cont_feet_R.001",
+     "ik_subleg_R.001",
+     "ik_leg_R.005"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   }
+  },
+  "toe_R": {
+   "bone": "def_feet_R.002",
+   "note": "",
+   "fk": {
+    "primary": "fk_leg_R.004",
+    "valid": [
+     "rot_feet_R"
+    ],
+    "partial": [
+     "cont_feet_R.002"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": "rot_feet_R",
+    "valid": [],
+    "partial": [
+     "cont_feet_R.002",
+     "ik_leg_R.004"
+    ],
+    "reject": [],
+    "body_like": [],
+    "switches": {}
+   }
+  }
+ },
+ "body": {
+  "primary": "Root_hip",
+  "also": [
+   "Root_move"
+  ],
+  "note": "Root_hip = hip root (COG): in the add-on state it moves the body and the IK hands while IK feet stay; Root_move = master root, moves IK feet too."
+ },
+ "ik_limbs": {
+  "arm_L": {
+   "end": "ik_arm_L.003",
+   "pole": "polearm_L",
+   "root": "ik_arm_L.001",
+   "end_bone": "def_hand_L",
+   "chain": [
+    "def_arm_UP_L.001",
+    "def_arm_DOWN_L.001"
+   ],
+   "switches": {
+    "RGC_Armature_GrupsProps[0].arm_ik_fk_L": 1,
+    "RGC_Armature_GrupsProps[0].arm_rot_R": 1
+   }
+  },
+  "leg_L": {
+   "end": "ik_leg_L",
+   "pole": "poleleg_L",
+   "root": "ik_leg_L.001",
+   "end_bone": "def_feet_L.001",
+   "chain": [
+    "def_leg_UP_L.001",
+    "def_leg_DOWN_L.001"
+   ],
+   "switches": {
+    "RGC_Armature_GrupsProps[0].leg_ik_fk_L": 1,
+    "RGC_Armature_GrupsProps[0].leg_rot_L": 1
+   }
+  },
+  "arm_R": {
+   "end": "ik_arm_R.003",
+   "pole": "polearm_R",
+   "root": "ik_arm_R.001",
+   "end_bone": "def_hand_R",
+   "chain": [
+    "def_arm_UP_R.001",
+    "def_arm_DOWN_R.001"
+   ],
+   "switches": {
+    "RGC_Armature_GrupsProps[0].arm_ik_fk_R": 1,
+    "RGC_Armature_GrupsProps[0].arm_rot_L": 1
+   }
+  },
+  "leg_R": {
+   "end": "ik_leg_R",
+   "pole": "poleleg_R",
+   "root": "ik_leg_R.001",
+   "end_bone": "def_feet_R.001",
+   "chain": [
+    "def_leg_UP_R.001",
+    "def_leg_DOWN_R.001"
+   ],
+   "switches": {
+    "RGC_Armature_GrupsProps[0].leg_ik_fk_R": 1,
+    "RGC_Armature_GrupsProps[0].leg_rot_R": 1
+   }
+  }
+ },
+ "switches": [
+  {
+   "limb": "arm_L",
+   "kind": "ik_fk",
+   "owner": "object property group RGC_Armature_GrupsProps[0]",
+   "prop": "arm_ik_fk_L",
+   "ik_value": 1,
+   "fk_value": 0,
+   "default": 1,
+   "stored_constraints": "FK"
+  },
+  {
+   "limb": "arm_L",
+   "kind": "pole_on",
+   "prop": "arm_rot_R",
+   "default": 1,
+   "stored_constraints": "off"
+  },
+  {
+   "limb": "arm_L",
+   "kind": "stretch",
+   "prop": "arm_stretch_to_R",
+   "default": 1,
+   "stored_constraints": "off"
+  },
+  {
+   "limb": "arm_L",
+   "kind": "follow",
+   "prop": "arm_followed_L",
+   "default": 4,
+   "stored_value": 1,
+   "stored_constraints": "Root_move"
+  },
+  {
+   "limb": "leg_L",
+   "kind": "ik_fk",
+   "owner": "object property group RGC_Armature_GrupsProps[0]",
+   "prop": "leg_ik_fk_L",
+   "ik_value": 1,
+   "fk_value": 0,
+   "default": 1,
+   "stored_constraints": "FK"
+  },
+  {
+   "limb": "leg_L",
+   "kind": "pole_on",
+   "prop": "leg_rot_L",
+   "default": 1,
+   "stored_constraints": "off"
+  },
+  {
+   "limb": "leg_L",
+   "kind": "stretch",
+   "prop": "leg_stretch_to_L",
+   "default": 1,
+   "stored_constraints": "off"
+  },
+  {
+   "limb": "leg_L",
+   "kind": "follow",
+   "prop": "leg_followed_L",
+   "default": 0,
+   "stored_value": 0,
+   "stored_constraints": "Root_move"
+  },
+  {
+   "limb": "arm_R",
+   "kind": "ik_fk",
+   "owner": "object property group RGC_Armature_GrupsProps[0]",
+   "prop": "arm_ik_fk_R",
+   "ik_value": 1,
+   "fk_value": 0,
+   "default": 1,
+   "stored_constraints": "FK"
+  },
+  {
+   "limb": "arm_R",
+   "kind": "pole_on",
+   "prop": "arm_rot_L",
+   "default": 1,
+   "stored_constraints": "off"
+  },
+  {
+   "limb": "arm_R",
+   "kind": "stretch",
+   "prop": "arm_stretch_to_L",
+   "default": 1,
+   "stored_constraints": "off"
+  },
+  {
+   "limb": "arm_R",
+   "kind": "follow",
+   "prop": "arm_followed_R",
+   "default": 4,
+   "stored_value": 1,
+   "stored_constraints": "Root_move"
+  },
+  {
+   "limb": "leg_R",
+   "kind": "ik_fk",
+   "owner": "object property group RGC_Armature_GrupsProps[0]",
+   "prop": "leg_ik_fk_R",
+   "ik_value": 1,
+   "fk_value": 0,
+   "default": 1,
+   "stored_constraints": "FK"
+  },
+  {
+   "limb": "leg_R",
+   "kind": "pole_on",
+   "prop": "leg_rot_R",
+   "default": 1,
+   "stored_constraints": "off"
+  },
+  {
+   "limb": "leg_R",
+   "kind": "stretch",
+   "prop": "leg_stretch_to_R",
+   "default": 1,
+   "stored_constraints": "off"
+  },
+  {
+   "limb": "leg_R",
+   "kind": "follow",
+   "prop": "leg_followed_R",
+   "default": 0,
+   "stored_value": 0,
+   "stored_constraints": "Root_move"
+  }
+ ]
+}

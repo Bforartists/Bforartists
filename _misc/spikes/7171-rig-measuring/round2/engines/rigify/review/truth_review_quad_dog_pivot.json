@@ -1,0 +1,278 @@
+{
+ "schema": 1,
+ "engine": "rigify",
+ "subject": "quad_dog",
+ "rig_object": "RIG QUAD Dog",
+ "reading": "pivot",
+ "author": "reviewer, from own dump and sweep (out/sw_quad_dog, code/joints_dog_rev.json), before reading the tester's dog table",
+ "joints": {
+  "trunk1": {
+   "bone": "DEF-spine.004",
+   "pivot": "tail",
+   "fk": {
+    "primary": "spine_fk.004",
+    "note": "passes X and Z about the segment's front end"
+   }
+  },
+  "trunk2": {
+   "bone": "DEF-spine.005",
+   "pivot": "tail",
+   "fk": {
+    "primary": "spine_fk.005",
+    "note": "passes X and Z about the segment's front end"
+   }
+  },
+  "trunk3": {
+   "bone": "DEF-spine.006",
+   "pivot": "tail",
+   "fk": {
+    "primary": "spine_fk.006",
+    "note": "passes X and Z about the segment's front end"
+   }
+  },
+  "trunk4": {
+   "bone": "DEF-spine.007",
+   "pivot": "tail",
+   "fk": {
+    "primary": "spine_fk.007",
+    "note": "passes X and Z about the segment's front end"
+   }
+  },
+  "chest": {
+   "bone": "DEF-spine.008",
+   "fk": {
+    "primary": "chest",
+    "valid": [
+     "spine_fk.008"
+    ],
+    "note": "both pass X,Z exactly; chest is the main-collection control (rule 3), spine_fk.008 the Tweak-collection FK control: two valid answers"
+   }
+  },
+  "neck": {
+   "bone": "DEF-spine.009",
+   "fk": {
+    "primary": "neck"
+   }
+  },
+  "neck2": {
+   "bone": "DEF-spine.010",
+   "fk": {
+    "primary": null,
+    "partial": [
+     "tweak_spine.010"
+    ]
+   }
+  },
+  "head": {
+   "bone": "DEF-spine.011",
+   "fk": {
+    "primary": "head"
+   }
+  },
+  "tail1": {
+   "bone": "DEF-spine.003",
+   "pivot": "tail",
+   "fk": {
+    "primary": "spine.003",
+    "partial": [
+     "spine_master.003 (X only)",
+     "spine.002 (twist)",
+     "tweak_spine.003 (twist)"
+    ]
+   }
+  },
+  "tail2": {
+   "bone": "DEF-spine.002",
+   "pivot": "tail",
+   "weighted": false,
+   "fk": {
+    "primary": "spine.002",
+    "note": "passes X only (1 axis): its Y and Z also turn DEF-spine.003 by 0.91 and 0.42. Bone has NO weights in quad_dog."
+   }
+  },
+  "tail3": {
+   "bone": "DEF-spine.001",
+   "pivot": "tail",
+   "fk": {
+    "primary": "spine.001",
+    "note": "X only"
+   }
+  },
+  "tail4": {
+   "bone": "DEF-spine",
+   "pivot": "tail",
+   "fk": {
+    "primary": "spine",
+    "note": "X only"
+   }
+  },
+  "thigh_L": {
+   "bone": "DEF-thigh.L",
+   "fk": {
+    "primary": "thigh_fk.L"
+   },
+   "ik": {
+    "primary": null
+   }
+  },
+  "shin_L": {
+   "bone": "DEF-shin.L",
+   "fk": {
+    "primary": "shin_fk.L"
+   },
+   "ik": {
+    "primary": null
+   }
+  },
+  "foot_L": {
+   "bone": "DEF-foot.L",
+   "fk": {
+    "primary": "foot_fk.L"
+   },
+   "ik": {
+    "primary": null
+   }
+  },
+  "toe_L": {
+   "bone": "DEF-toe.L",
+   "fk": {
+    "primary": "toe.L"
+   },
+   "ik": {
+    "primary": "toe.L"
+   }
+  },
+  "fshoulder_L": {
+   "bone": "DEF-shoulder.L",
+   "fk": {
+    "primary": "shoulder.L"
+   },
+   "ik": {
+    "primary": "shoulder.L"
+   }
+  },
+  "fthigh_L": {
+   "bone": "DEF-front_thigh.L",
+   "fk": {
+    "primary": "front_thigh_fk.L"
+   },
+   "ik": {
+    "primary": null
+   }
+  },
+  "fshin_L": {
+   "bone": "DEF-front_shin.L",
+   "fk": {
+    "primary": "front_shin_fk.L"
+   },
+   "ik": {
+    "primary": null
+   }
+  },
+  "ffoot_L": {
+   "bone": "DEF-front_foot.L",
+   "fk": {
+    "primary": "front_foot_fk.L"
+   },
+   "ik": {
+    "primary": null
+   }
+  },
+  "ftoe_L": {
+   "bone": "DEF-front_toe.L",
+   "fk": {
+    "primary": "front_toe.L"
+   },
+   "ik": {
+    "primary": "front_toe.L"
+   }
+  },
+  "thigh_R": {
+   "bone": "DEF-thigh.R",
+   "fk": {
+    "primary": "thigh_fk.R"
+   },
+   "ik": {
+    "primary": null
+   }
+  },
+  "shin_R": {
+   "bone": "DEF-shin.R",
+   "fk": {
+    "primary": "shin_fk.R"
+   },
+   "ik": {
+    "primary": null
+   }
+  },
+  "foot_R": {
+   "bone": "DEF-foot.R",
+   "fk": {
+    "primary": "foot_fk.R"
+   },
+   "ik": {
+    "primary": null
+   }
+  },
+  "toe_R": {
+   "bone": "DEF-toe.R",
+   "fk": {
+    "primary": "toe.R"
+   },
+   "ik": {
+    "primary": "toe.R"
+   }
+  },
+  "fshoulder_R": {
+   "bone": "DEF-shoulder.R",
+   "fk": {
+    "primary": "shoulder.R"
+   },
+   "ik": {
+    "primary": "shoulder.R"
+   }
+  },
+  "fthigh_R": {
+   "bone": "DEF-front_thigh.R",
+   "fk": {
+    "primary": "front_thigh_fk.R"
+   },
+   "ik": {
+    "primary": null
+   }
+  },
+  "fshin_R": {
+   "bone": "DEF-front_shin.R",
+   "fk": {
+    "primary": "front_shin_fk.R"
+   },
+   "ik": {
+    "primary": null
+   }
+  },
+  "ffoot_R": {
+   "bone": "DEF-front_foot.R",
+   "fk": {
+    "primary": "front_foot_fk.R"
+   },
+   "ik": {
+    "primary": null
+   }
+  },
+  "ftoe_R": {
+   "bone": "DEF-front_toe.R",
+   "fk": {
+    "primary": "front_toe.R"
+   },
+   "ik": {
+    "primary": "front_toe.R"
+   }
+  }
+ },
+ "body": {
+  "primary": "torso",
+  "also": [
+   "root"
+  ]
+ }
+}

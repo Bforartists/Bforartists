@@ -1,0 +1,376 @@
+{
+ "schema": 1,
+ "engine": "rigify",
+ "subject": "hand_realistic",
+ "file": "rigs/rigify__hand_realistic.blend",
+ "rig_object": "RIG Hand - Realistic",
+ "joint_list": "hand",
+ "joints": {
+  "forearm": {
+   "bone": "DEF-forearm.L",
+   "note": "",
+   "fk": {
+    "primary": "forearm.L",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "root"
+    ],
+    "sweep_added": [
+     "root:Z"
+    ],
+    "verified": {
+     "forearm.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "hand": {
+   "bone": "DEF-hand.L",
+   "note": "",
+   "fk": {
+    "primary": "hand.L",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "root",
+     "forearm.L"
+    ],
+    "sweep_added": [
+     "root:Z",
+     "forearm.L:Y"
+    ],
+    "verified": {
+     "hand.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "thumb1": {
+   "bone": "DEF-thumb.01.L",
+   "note": "",
+   "fk": {
+    "primary": "thumb.01.L",
+    "valid": [
+     "thumb.01_master.L"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "thumb.01_master.L:XZ"
+    ],
+    "verified": {
+     "thumb.01.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "thumb2": {
+   "bone": "DEF-thumb.02.L",
+   "note": "",
+   "fk": {
+    "primary": "thumb.02.L",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "thumb.01_master.L",
+     "thumb.01.L"
+    ],
+    "sweep_added": [
+     "thumb.01_master.L:Y",
+     "thumb.01.L:Y"
+    ],
+    "verified": {
+     "thumb.02.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "thumb3": {
+   "bone": "DEF-thumb.03.L",
+   "note": "",
+   "fk": {
+    "primary": "thumb.03.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "thumb.03.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "index1": {
+   "bone": "DEF-f_index.01.L",
+   "note": "",
+   "fk": {
+    "primary": "f_index.01.L",
+    "valid": [
+     "f_index.01_master.L"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "f_index.01_master.L:XZ"
+    ],
+    "verified": {
+     "f_index.01.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "index2": {
+   "bone": "DEF-f_index.02.L",
+   "note": "",
+   "fk": {
+    "primary": "f_index.02.L",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "f_index.01_master.L",
+     "f_index.01.L"
+    ],
+    "sweep_added": [
+     "f_index.01_master.L:Y",
+     "f_index.01.L:Y"
+    ],
+    "verified": {
+     "f_index.02.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "index3": {
+   "bone": "DEF-f_index.03.L",
+   "note": "",
+   "fk": {
+    "primary": "f_index.03.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "f_index.03.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "middle1": {
+   "bone": "DEF-f_middle.01.L",
+   "note": "",
+   "fk": {
+    "primary": "f_middle.01.L",
+    "valid": [
+     "f_middle.01_master.L"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "f_middle.01_master.L:XZ"
+    ],
+    "verified": {
+     "f_middle.01.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "middle2": {
+   "bone": "DEF-f_middle.02.L",
+   "note": "",
+   "fk": {
+    "primary": "f_middle.02.L",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "f_middle.01_master.L",
+     "f_middle.01.L"
+    ],
+    "sweep_added": [
+     "f_middle.01_master.L:Y",
+     "f_middle.01.L:Y"
+    ],
+    "verified": {
+     "f_middle.02.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "middle3": {
+   "bone": "DEF-f_middle.03.L",
+   "note": "",
+   "fk": {
+    "primary": "f_middle.03.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "f_middle.03.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "ring1": {
+   "bone": "DEF-f_ring.01.L",
+   "note": "",
+   "fk": {
+    "primary": "f_ring.01.L",
+    "valid": [
+     "f_ring.01_master.L"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "f_ring.01_master.L:XZ"
+    ],
+    "verified": {
+     "f_ring.01.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "ring2": {
+   "bone": "DEF-f_ring.02.L",
+   "note": "",
+   "fk": {
+    "primary": "f_ring.02.L",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "f_ring.01_master.L",
+     "f_ring.01.L"
+    ],
+    "sweep_added": [
+     "f_ring.01_master.L:Y",
+     "f_ring.01.L:Y"
+    ],
+    "verified": {
+     "f_ring.02.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "ring3": {
+   "bone": "DEF-f_ring.03.L",
+   "note": "",
+   "fk": {
+    "primary": "f_ring.03.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "f_ring.03.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "pinky1": {
+   "bone": "DEF-f_pinky.01.L",
+   "note": "",
+   "fk": {
+    "primary": "f_pinky.01.L",
+    "valid": [
+     "f_pinky.01_master.L"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "f_pinky.01_master.L:XZ",
+     "palm.L:Y"
+    ],
+    "partial": [
+     "palm.L"
+    ],
+    "verified": {
+     "f_pinky.01.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "pinky2": {
+   "bone": "DEF-f_pinky.02.L",
+   "note": "",
+   "fk": {
+    "primary": "f_pinky.02.L",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "f_pinky.01_master.L",
+     "f_pinky.01.L"
+    ],
+    "sweep_added": [
+     "f_pinky.01_master.L:Y",
+     "f_pinky.01.L:Y"
+    ],
+    "verified": {
+     "f_pinky.02.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "pinky3": {
+   "bone": "DEF-f_pinky.03.L",
+   "note": "",
+   "fk": {
+    "primary": "f_pinky.03.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "f_pinky.03.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  }
+ },
+ "body": {
+  "primary": null,
+  "note": "no torso; root is the world root"
+ },
+ "ik_limbs": {},
+ "switches": [],
+ "ik_limb_checks": {},
+ "verification": {
+  "method": "posing check code/verify_truth2.py (rotate 0.2 rad, IK ends/poles translate 0.05) plus sweep of every visible control; see ENGINE_REPORT.md",
+  "sweep_added": 19
+ }
+}

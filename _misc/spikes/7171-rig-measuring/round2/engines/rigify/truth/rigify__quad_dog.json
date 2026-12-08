@@ -1,0 +1,1122 @@
+{
+ "schema": 1,
+ "engine": "rigify",
+ "subject": "quad_dog",
+ "file": "rigs/rigify__quad_dog.blend",
+ "rig_object": "RIG QUAD Dog",
+ "joint_list": "quad",
+ "joints": {
+  "tail4": {
+   "bone": "DEF-spine",
+   "note": "tail control chain, read from names and spans",
+   "fk": {
+    "primary": "spine",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "tweak_spine"
+    ],
+    "sweep_added": [
+     "tweak_spine:Y"
+    ],
+    "verified": {
+     "spine": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   },
+   "pivot": "tail",
+   "upstream": [
+    "DEF-spine.004",
+    "DEF-spine.003",
+    "DEF-spine.002",
+    "DEF-spine.001"
+   ]
+  },
+  "tail3": {
+   "bone": "DEF-spine.001",
+   "note": "tail control chain, read from names and spans",
+   "fk": {
+    "primary": "spine.001",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "spine",
+     "tweak_spine.001"
+    ],
+    "sweep_added": [
+     "spine:Y",
+     "tweak_spine.001:Y"
+    ],
+    "verified": {
+     "spine.001": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   },
+   "pivot": "tail",
+   "upstream": [
+    "DEF-spine.004",
+    "DEF-spine.003",
+    "DEF-spine.002"
+   ]
+  },
+  "tail2": {
+   "bone": "DEF-spine.002",
+   "note": "tail control chain, read from names and spans",
+   "fk": {
+    "primary": "spine.002",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "spine.001",
+     "tweak_spine.002"
+    ],
+    "sweep_added": [
+     "spine.001:Y",
+     "tweak_spine.002:Y"
+    ],
+    "verified": {
+     "spine.002": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   },
+   "pivot": "tail",
+   "upstream": [
+    "DEF-spine.004",
+    "DEF-spine.003"
+   ]
+  },
+  "tail1": {
+   "bone": "DEF-spine.003",
+   "note": "tail control chain, read from names and spans",
+   "fk": {
+    "primary": "spine.003",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "spine.002",
+     "tweak_spine.003",
+     "spine_master.003"
+    ],
+    "sweep_added": [
+     "spine.002:Y",
+     "tweak_spine.003:Y",
+     "spine_master.003:X"
+    ],
+    "verified": {
+     "spine.003": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   },
+   "pivot": "tail",
+   "upstream": [
+    "DEF-spine.004"
+   ]
+  },
+  "spine1": {
+   "bone": "DEF-spine.004",
+   "note": "found by posing; draft said no control",
+   "fk": {
+    "primary": "spine_fk.004",
+    "valid": [],
+    "reject": [],
+    "switches": {},
+    "partial": [
+     "tweak_spine.004"
+    ],
+    "sweep_added": [
+     "tweak_spine.004:Y"
+    ],
+    "verified": {
+     "spine_fk.004": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   },
+   "pivot": "tail",
+   "upstream": [
+    "DEF-spine.005",
+    "DEF-spine.006",
+    "DEF-spine.007",
+    "DEF-spine.008",
+    "DEF-spine.009",
+    "DEF-spine.010",
+    "DEF-spine.011"
+   ]
+  },
+  "spine2": {
+   "bone": "DEF-spine.005",
+   "note": "reversed rear trunk: spine_fk.005 turns DEF-spine.005 about its tail end; found by posing (draft said spine_fk.004)",
+   "fk": {
+    "primary": "spine_fk.005",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "spine_fk.004",
+     "tweak_spine.005"
+    ],
+    "sweep_added": [
+     "spine_fk.004:Y",
+     "tweak_spine.005:Y"
+    ],
+    "verified": {
+     "spine_fk.005": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   },
+   "pivot": "tail",
+   "upstream": [
+    "DEF-spine.006",
+    "DEF-spine.007",
+    "DEF-spine.008",
+    "DEF-spine.009",
+    "DEF-spine.010",
+    "DEF-spine.011"
+   ]
+  },
+  "spine3": {
+   "bone": "DEF-spine.006",
+   "note": "reversed rear trunk: spine_fk.006 turns DEF-spine.006 about its tail end; found by posing (draft said spine_fk.005)",
+   "fk": {
+    "primary": "spine_fk.006",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "spine_fk.005",
+     "tweak_spine.006"
+    ],
+    "sweep_added": [
+     "spine_fk.005:Y",
+     "tweak_spine.006:Y"
+    ],
+    "verified": {
+     "spine_fk.006": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   },
+   "pivot": "tail",
+   "upstream": [
+    "DEF-spine.007",
+    "DEF-spine.008",
+    "DEF-spine.009",
+    "DEF-spine.010",
+    "DEF-spine.011"
+   ]
+  },
+  "spine4": {
+   "bone": "DEF-spine.007",
+   "note": "reversed rear trunk: spine_fk.007 turns DEF-spine.007 about its tail end; found by posing (draft said spine_fk.006)",
+   "fk": {
+    "primary": "spine_fk.007",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "spine_fk.006",
+     "tweak_spine.007"
+    ],
+    "sweep_added": [
+     "spine_fk.006:Y",
+     "tweak_spine.007:Y"
+    ],
+    "verified": {
+     "spine_fk.007": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   },
+   "pivot": "tail",
+   "upstream": [
+    "DEF-spine.008",
+    "DEF-spine.009",
+    "DEF-spine.010",
+    "DEF-spine.011"
+   ]
+  },
+  "spine5": {
+   "bone": "DEF-spine.008",
+   "note": "spine_fk.007 and spine_fk.008 both start at its head; name says .008",
+   "fk": {
+    "primary": "spine_fk.008",
+    "valid": [
+     "chest"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "chest:XZ",
+     "tweak_spine.008:Y"
+    ],
+    "partial": [
+     "tweak_spine.008"
+    ],
+    "verified": {
+     "spine_fk.008": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "neck1": {
+   "bone": "DEF-spine.009",
+   "note": "",
+   "fk": {
+    "primary": "neck",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "tweak_spine.009"
+    ],
+    "sweep_added": [
+     "tweak_spine.009:Y"
+    ],
+    "verified": {
+     "neck": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "neck2": {
+   "bone": "DEF-spine.010",
+   "note": "tweak only",
+   "fk": {
+    "primary": null,
+    "valid": [],
+    "reject": [],
+    "switches": {},
+    "partial": [
+     "tweak_spine.010"
+    ],
+    "sweep_added": [
+     "tweak_spine.010:Y"
+    ],
+    "verified": {}
+   }
+  },
+  "head": {
+   "bone": "DEF-spine.011",
+   "note": "",
+   "fk": {
+    "primary": "head",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "head": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "shoulder_L": {
+   "bone": "DEF-shoulder.L",
+   "note": "",
+   "fk": {
+    "primary": "shoulder.L",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "tweak_spine.008"
+    ],
+    "sweep_added": [
+     "tweak_spine.008:Y"
+    ],
+    "verified": {
+     "shoulder.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "thigh_L": {
+   "bone": "DEF-thigh.L",
+   "note": "",
+   "fk": {
+    "primary": "thigh_fk.L",
+    "valid": [],
+    "switches": {
+     "thigh_parent.L[IK_FK]": 1
+    },
+    "partial": [
+     "thigh_tweak.L"
+    ],
+    "sweep_added": [
+     "thigh_tweak.L:Y"
+    ],
+    "verified": {
+     "thigh_fk.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "reject": [
+     "thigh_ik.L"
+    ],
+    "switches": {
+     "thigh_parent.L[IK_FK]": 0
+    },
+    "partial": [
+     "thigh_tweak.L"
+    ],
+    "sweep_added": [
+     "thigh_tweak.L:Y"
+    ],
+    "verified": {
+     "thigh_ik.L": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": ""
+     }
+    }
+   }
+  },
+  "shin_L": {
+   "bone": "DEF-shin.L",
+   "note": "",
+   "fk": {
+    "primary": "shin_fk.L",
+    "valid": [],
+    "switches": {
+     "thigh_parent.L[IK_FK]": 1
+    },
+    "verified": {
+     "shin_fk.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   }
+  },
+  "foot_L": {
+   "bone": "DEF-foot.L",
+   "note": "IK route: the end control moves the chain, it does not own this joint (posing: ratio 0.4 / upstream moves)",
+   "fk": {
+    "primary": "foot_fk.L",
+    "valid": [],
+    "switches": {
+     "thigh_parent.L[IK_FK]": 1
+    },
+    "verified": {
+     "foot_fk.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "reject": [
+     "foot_ik.L"
+    ],
+    "switches": {
+     "thigh_parent.L[IK_FK]": 0
+    },
+    "verified": {
+     "foot_ik.L": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": ""
+     }
+    }
+   }
+  },
+  "toe_L": {
+   "bone": "DEF-toe.L",
+   "note": "one toe control for both routes (it sits in the FK and the IK collection)",
+   "fk": {
+    "primary": "toe.L",
+    "valid": [],
+    "switches": {
+     "thigh_parent.L[IK_FK]": 1
+    },
+    "verified": {
+     "toe.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   },
+   "ik": {
+    "primary": "toe.L",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "thigh_parent.L[IK_FK]": 0
+    },
+    "verified": {
+     "toe.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   }
+  },
+  "ftoe_L": {
+   "bone": "DEF-front_toe.L",
+   "note": "",
+   "fk": {
+    "primary": "front_toe.L",
+    "valid": [],
+    "switches": {
+     "front_thigh_parent.L[IK_FK]": 1
+    },
+    "verified": {
+     "front_toe.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   },
+   "ik": {
+    "primary": "front_toe.L",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "front_thigh_parent.L[IK_FK]": 0
+    },
+    "verified": {
+     "front_toe.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   }
+  },
+  "ffoot_L": {
+   "bone": "DEF-front_foot.L",
+   "note": "IK route: the end control moves the chain, it does not own this joint (posing: ratio 0.4 / upstream moves)",
+   "fk": {
+    "primary": "front_foot_fk.L",
+    "valid": [],
+    "switches": {
+     "front_thigh_parent.L[IK_FK]": 1
+    },
+    "verified": {
+     "front_foot_fk.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "reject": [
+     "front_foot_ik.L"
+    ],
+    "switches": {
+     "front_thigh_parent.L[IK_FK]": 0
+    },
+    "verified": {
+     "front_foot_ik.L": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": ""
+     }
+    }
+   }
+  },
+  "fshin_L": {
+   "bone": "DEF-front_shin.L",
+   "note": "",
+   "fk": {
+    "primary": "front_shin_fk.L",
+    "valid": [],
+    "switches": {
+     "front_thigh_parent.L[IK_FK]": 1
+    },
+    "verified": {
+     "front_shin_fk.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "fthigh_L": {
+   "bone": "DEF-front_thigh.L",
+   "note": "",
+   "fk": {
+    "primary": "front_thigh_fk.L",
+    "valid": [],
+    "switches": {
+     "front_thigh_parent.L[IK_FK]": 1
+    },
+    "partial": [
+     "front_thigh_tweak.L",
+     "shoulder.L"
+    ],
+    "sweep_added": [
+     "front_thigh_tweak.L:Y",
+     "shoulder.L:Y"
+    ],
+    "verified": {
+     "front_thigh_fk.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "reject": [
+     "front_thigh_ik.L"
+    ],
+    "switches": {
+     "front_thigh_parent.L[IK_FK]": 0
+    },
+    "partial": [
+     "front_thigh_tweak.L",
+     "shoulder.L"
+    ],
+    "sweep_added": [
+     "front_thigh_tweak.L:Y",
+     "shoulder.L:Y"
+    ],
+    "verified": {
+     "front_thigh_ik.L": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": ""
+     }
+    }
+   }
+  },
+  "shoulder_R": {
+   "bone": "DEF-shoulder.R",
+   "note": "",
+   "fk": {
+    "primary": "shoulder.R",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "tweak_spine.008"
+    ],
+    "sweep_added": [
+     "tweak_spine.008:Y"
+    ],
+    "verified": {
+     "shoulder.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "thigh_R": {
+   "bone": "DEF-thigh.R",
+   "note": "",
+   "fk": {
+    "primary": "thigh_fk.R",
+    "valid": [],
+    "switches": {
+     "thigh_parent.R[IK_FK]": 1
+    },
+    "partial": [
+     "thigh_tweak.R"
+    ],
+    "sweep_added": [
+     "thigh_tweak.R:Y"
+    ],
+    "verified": {
+     "thigh_fk.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "reject": [
+     "thigh_ik.R"
+    ],
+    "switches": {
+     "thigh_parent.R[IK_FK]": 0
+    },
+    "partial": [
+     "thigh_tweak.R"
+    ],
+    "sweep_added": [
+     "thigh_tweak.R:Y"
+    ],
+    "verified": {
+     "thigh_ik.R": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": ""
+     }
+    }
+   }
+  },
+  "shin_R": {
+   "bone": "DEF-shin.R",
+   "note": "",
+   "fk": {
+    "primary": "shin_fk.R",
+    "valid": [],
+    "switches": {
+     "thigh_parent.R[IK_FK]": 1
+    },
+    "verified": {
+     "shin_fk.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   }
+  },
+  "foot_R": {
+   "bone": "DEF-foot.R",
+   "note": "IK route: the end control moves the chain, it does not own this joint (posing: ratio 0.4 / upstream moves)",
+   "fk": {
+    "primary": "foot_fk.R",
+    "valid": [],
+    "switches": {
+     "thigh_parent.R[IK_FK]": 1
+    },
+    "verified": {
+     "foot_fk.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "reject": [
+     "foot_ik.R"
+    ],
+    "switches": {
+     "thigh_parent.R[IK_FK]": 0
+    },
+    "verified": {
+     "foot_ik.R": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": ""
+     }
+    }
+   }
+  },
+  "toe_R": {
+   "bone": "DEF-toe.R",
+   "note": "one toe control for both routes (it sits in the FK and the IK collection)",
+   "fk": {
+    "primary": "toe.R",
+    "valid": [],
+    "switches": {
+     "thigh_parent.R[IK_FK]": 1
+    },
+    "verified": {
+     "toe.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   },
+   "ik": {
+    "primary": "toe.R",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "thigh_parent.R[IK_FK]": 0
+    },
+    "verified": {
+     "toe.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   }
+  },
+  "ftoe_R": {
+   "bone": "DEF-front_toe.R",
+   "note": "",
+   "fk": {
+    "primary": "front_toe.R",
+    "valid": [],
+    "switches": {
+     "front_thigh_parent.R[IK_FK]": 1
+    },
+    "verified": {
+     "front_toe.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   },
+   "ik": {
+    "primary": "front_toe.R",
+    "valid": [],
+    "reject": [],
+    "switches": {
+     "front_thigh_parent.R[IK_FK]": 0
+    },
+    "verified": {
+     "front_toe.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   }
+  },
+  "ffoot_R": {
+   "bone": "DEF-front_foot.R",
+   "note": "IK route: the end control moves the chain, it does not own this joint (posing: ratio 0.4 / upstream moves)",
+   "fk": {
+    "primary": "front_foot_fk.R",
+    "valid": [],
+    "switches": {
+     "front_thigh_parent.R[IK_FK]": 1
+    },
+    "verified": {
+     "front_foot_fk.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "reject": [
+     "front_foot_ik.R"
+    ],
+    "switches": {
+     "front_thigh_parent.R[IK_FK]": 0
+    },
+    "verified": {
+     "front_foot_ik.R": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": ""
+     }
+    }
+   }
+  },
+  "fshin_R": {
+   "bone": "DEF-front_shin.R",
+   "note": "",
+   "fk": {
+    "primary": "front_shin_fk.R",
+    "valid": [],
+    "switches": {
+     "front_thigh_parent.R[IK_FK]": 1
+    },
+    "verified": {
+     "front_shin_fk.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "fthigh_R": {
+   "bone": "DEF-front_thigh.R",
+   "note": "",
+   "fk": {
+    "primary": "front_thigh_fk.R",
+    "valid": [],
+    "switches": {
+     "front_thigh_parent.R[IK_FK]": 1
+    },
+    "partial": [
+     "front_thigh_tweak.R",
+     "shoulder.R"
+    ],
+    "sweep_added": [
+     "front_thigh_tweak.R:Y",
+     "shoulder.R:Y"
+    ],
+    "verified": {
+     "front_thigh_fk.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "reject": [
+     "front_thigh_ik.R"
+    ],
+    "switches": {
+     "front_thigh_parent.R[IK_FK]": 0
+    },
+    "partial": [
+     "front_thigh_tweak.R",
+     "shoulder.R"
+    ],
+    "sweep_added": [
+     "front_thigh_tweak.R:Y",
+     "shoulder.R:Y"
+    ],
+    "verified": {
+     "front_thigh_ik.R": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": ""
+     }
+    }
+   }
+  }
+ },
+ "body": {
+  "primary": "torso",
+  "also": [
+   "root"
+  ],
+  "note": "torso carries the trunk (parent of hips and chest)"
+ },
+ "ik_limbs": {
+  "leg_L": {
+   "end": "foot_ik.L",
+   "pole": "thigh_ik_target.L",
+   "root": "thigh_ik.L",
+   "end_bone": "DEF-foot.L",
+   "chain": [
+    "DEF-thigh.L",
+    "DEF-shin.L"
+   ],
+   "switches": {
+    "thigh_parent.L[IK_FK]": 0,
+    "thigh_parent.L[pole_vector]": 1
+   }
+  },
+  "fleg_L": {
+   "end": "front_foot_ik.L",
+   "pole": "front_thigh_ik_target.L",
+   "root": "front_thigh_ik.L",
+   "end_bone": "DEF-front_foot.L",
+   "chain": [
+    "DEF-front_thigh.L",
+    "DEF-front_shin.L"
+   ],
+   "switches": {
+    "front_thigh_parent.L[IK_FK]": 0,
+    "front_thigh_parent.L[pole_vector]": 1
+   }
+  },
+  "leg_R": {
+   "end": "foot_ik.R",
+   "pole": "thigh_ik_target.R",
+   "root": "thigh_ik.R",
+   "end_bone": "DEF-foot.R",
+   "chain": [
+    "DEF-thigh.R",
+    "DEF-shin.R"
+   ],
+   "switches": {
+    "thigh_parent.R[IK_FK]": 0,
+    "thigh_parent.R[pole_vector]": 1
+   }
+  },
+  "fleg_R": {
+   "end": "front_foot_ik.R",
+   "pole": "front_thigh_ik_target.R",
+   "root": "front_thigh_ik.R",
+   "end_bone": "DEF-front_foot.R",
+   "chain": [
+    "DEF-front_thigh.R",
+    "DEF-front_shin.R"
+   ],
+   "switches": {
+    "front_thigh_parent.R[IK_FK]": 0,
+    "front_thigh_parent.R[pole_vector]": 1
+   }
+  }
+ },
+ "switches": [
+  {
+   "limb": "leg_L",
+   "kind": "ik_fk",
+   "bone": "thigh_parent.L",
+   "prop": "IK_FK",
+   "ik_value": 0,
+   "fk_value": 1,
+   "default": 0,
+   "source": "read from the dump: custom property of thigh_parent"
+  },
+  {
+   "limb": "fleg_L",
+   "kind": "ik_fk",
+   "bone": "front_thigh_parent.L",
+   "prop": "IK_FK",
+   "ik_value": 0,
+   "fk_value": 1,
+   "default": 0,
+   "source": "read from the dump: custom property of front_thigh_parent"
+  },
+  {
+   "limb": "leg_R",
+   "kind": "ik_fk",
+   "bone": "thigh_parent.R",
+   "prop": "IK_FK",
+   "ik_value": 0,
+   "fk_value": 1,
+   "default": 0,
+   "source": "read from the dump: custom property of thigh_parent"
+  },
+  {
+   "limb": "fleg_R",
+   "kind": "ik_fk",
+   "bone": "front_thigh_parent.R",
+   "prop": "IK_FK",
+   "ik_value": 0,
+   "fk_value": 1,
+   "default": 0,
+   "source": "read from the dump: custom property of front_thigh_parent"
+  }
+ ],
+ "ik_limb_checks": {
+  "leg_L|end": {
+   "ctrl": "foot_ik.L",
+   "passes": true,
+   "best_axis": {
+    "axis": "Z",
+    "end_moves_ratio": 0.9670000076293945,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.236,
+    "ok": true
+   }
+  },
+  "leg_L|pole": {
+   "ctrl": "thigh_ik_target.L",
+   "passes": true,
+   "best_axis": {
+    "axis": "X",
+    "end_moves_ratio": 0.08900000154972076,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.133,
+    "ok": true
+   }
+  },
+  "fleg_L|end": {
+   "ctrl": "front_foot_ik.L",
+   "passes": true,
+   "best_axis": {
+    "axis": "X",
+    "end_moves_ratio": 1.0,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.178,
+    "ok": true
+   }
+  },
+  "fleg_L|pole": {
+   "ctrl": "front_thigh_ik_target.L",
+   "passes": true,
+   "best_axis": {
+    "axis": "X",
+    "end_moves_ratio": 0.0,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.149,
+    "ok": true
+   }
+  },
+  "leg_R|end": {
+   "ctrl": "foot_ik.R",
+   "passes": true,
+   "best_axis": {
+    "axis": "Z",
+    "end_moves_ratio": 0.9670000076293945,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.236,
+    "ok": true
+   }
+  },
+  "leg_R|pole": {
+   "ctrl": "thigh_ik_target.R",
+   "passes": true,
+   "best_axis": {
+    "axis": "X",
+    "end_moves_ratio": 0.08900000154972076,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.133,
+    "ok": true
+   }
+  },
+  "fleg_R|end": {
+   "ctrl": "front_foot_ik.R",
+   "passes": true,
+   "best_axis": {
+    "axis": "X",
+    "end_moves_ratio": 1.0,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.178,
+    "ok": true
+   }
+  },
+  "fleg_R|pole": {
+   "ctrl": "front_thigh_ik_target.R",
+   "passes": true,
+   "best_axis": {
+    "axis": "X",
+    "end_moves_ratio": 0.0,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.149,
+    "ok": true
+   }
+  }
+ },
+ "verification": {
+  "method": "posing check code/verify_truth2.py (rotate 0.2 rad, IK ends/poles translate 0.05) plus sweep of every visible control; see ENGINE_REPORT.md",
+  "sweep_added": 33
+ }
+}

@@ -1,0 +1,269 @@
+{
+ "height": 1.7879999428987503,
+ "limbs": [
+  {
+   "limb": "upper_arm_parent.L",
+   "pole": "upper_arm_ik_target.L",
+   "pole_vector_False": {
+    "ik_constraints": {
+     "IK": {
+      "mute": false,
+      "influence": 1.0,
+      "pole": ""
+     },
+     "IK.001": {
+      "mute": true,
+      "influence": 1.0,
+      "pole": "upper_arm_ik_target.L"
+     }
+    },
+    "pole_hide": true,
+    "pole_nudge": {
+     "x": {
+      "end_move_pct_of_nudge": 0.0,
+      "root_turn_rad": 0.0,
+      "mid_turn_rad": 0.0
+     },
+     "z": {
+      "end_move_pct_of_nudge": 0.0,
+      "root_turn_rad": 0.0,
+      "mid_turn_rad": 0.0
+     }
+    }
+   },
+   "pole_vector_True": {
+    "ik_constraints": {
+     "IK": {
+      "mute": true,
+      "influence": 1.0,
+      "pole": ""
+     },
+     "IK.001": {
+      "mute": false,
+      "influence": 1.0,
+      "pole": "upper_arm_ik_target.L"
+     }
+    },
+    "pole_hide": false,
+    "pole_nudge": {
+     "x": {
+      "end_move_pct_of_nudge": 0.0,
+      "root_turn_rad": 0.0,
+      "mid_turn_rad": 0.0104
+     },
+     "z": {
+      "end_move_pct_of_nudge": 0.0,
+      "root_turn_rad": 0.0077,
+      "mid_turn_rad": 0.1528
+     }
+    }
+   },
+   "stretch_1.0": {
+    "limb_length_ratio": 1.0117,
+    "target_pull_pct": 15
+   },
+   "stretch_0.0": {
+    "limb_length_ratio": 1.0117,
+    "target_pull_pct": 15
+   }
+  },
+  {
+   "limb": "upper_arm_parent.R",
+   "pole": "upper_arm_ik_target.R",
+   "pole_vector_False": {
+    "ik_constraints": {
+     "IK": {
+      "mute": false,
+      "influence": 1.0,
+      "pole": ""
+     },
+     "IK.001": {
+      "mute": true,
+      "influence": 1.0,
+      "pole": "upper_arm_ik_target.R"
+     }
+    },
+    "pole_hide": true,
+    "pole_nudge": {
+     "x": {
+      "end_move_pct_of_nudge": 0.0,
+      "root_turn_rad": 0.0,
+      "mid_turn_rad": 0.0
+     },
+     "z": {
+      "end_move_pct_of_nudge": 0.0,
+      "root_turn_rad": 0.0,
+      "mid_turn_rad": 0.0
+     }
+    }
+   },
+   "pole_vector_True": {
+    "ik_constraints": {
+     "IK": {
+      "mute": true,
+      "influence": 1.0,
+      "pole": ""
+     },
+     "IK.001": {
+      "mute": false,
+      "influence": 1.0,
+      "pole": "upper_arm_ik_target.R"
+     }
+    },
+    "pole_hide": false,
+    "pole_nudge": {
+     "x": {
+      "end_move_pct_of_nudge": 0.0,
+      "root_turn_rad": 0.0,
+      "mid_turn_rad": 0.0104
+     },
+     "z": {
+      "end_move_pct_of_nudge": 0.0,
+      "root_turn_rad": 0.0077,
+      "mid_turn_rad": 0.1528
+     }
+    }
+   },
+   "stretch_1.0": {
+    "limb_length_ratio": 1.0117,
+    "target_pull_pct": 15
+   },
+   "stretch_0.0": {
+    "limb_length_ratio": 1.0117,
+    "target_pull_pct": 15
+   }
+  },
+  {
+   "limb": "thigh_parent.L",
+   "pole": "thigh_ik_target.L",
+   "pole_vector_False": {
+    "ik_constraints": {
+     "IK": {
+      "mute": false,
+      "influence": 1.0,
+      "pole": ""
+     },
+     "IK.001": {
+      "mute": true,
+      "influence": 1.0,
+      "pole": "thigh_ik_target.L"
+     }
+    },
+    "pole_hide": true,
+    "pole_nudge": {
+     "x": {
+      "end_move_pct_of_nudge": 0.0,
+      "root_turn_rad": 0.0,
+      "mid_turn_rad": 0.0
+     },
+     "z": {
+      "end_move_pct_of_nudge": 0.0,
+      "root_turn_rad": 0.0,
+      "mid_turn_rad": 0.0
+     }
+    }
+   },
+   "pole_vector_True": {
+    "ik_constraints": {
+     "IK": {
+      "mute": true,
+      "influence": 1.0,
+      "pole": ""
+     },
+     "IK.001": {
+      "mute": false,
+      "influence": 1.0,
+      "pole": "thigh_ik_target.L"
+     }
+    },
+    "pole_hide": false,
+    "pole_nudge": {
+     "x": {
+      "end_move_pct_of_nudge": 0.0,
+      "root_turn_rad": 0.0046,
+      "mid_turn_rad": 0.0995
+     },
+     "z": {
+      "end_move_pct_of_nudge": 0.0,
+      "root_turn_rad": 0.0,
+      "mid_turn_rad": 0.0
+     }
+    }
+   },
+   "stretch_1.0": {
+    "limb_length_ratio": 1.1498,
+    "target_pull_pct": 15
+   },
+   "stretch_0.0": {
+    "limb_length_ratio": 1.036,
+    "target_pull_pct": 15
+   }
+  },
+  {
+   "limb": "thigh_parent.R",
+   "pole": "thigh_ik_target.R",
+   "pole_vector_False": {
+    "ik_constraints": {
+     "IK": {
+      "mute": false,
+      "influence": 1.0,
+      "pole": ""
+     },
+     "IK.001": {
+      "mute": true,
+      "influence": 1.0,
+      "pole": "thigh_ik_target.R"
+     }
+    },
+    "pole_hide": true,
+    "pole_nudge": {
+     "x": {
+      "end_move_pct_of_nudge": 0.0,
+      "root_turn_rad": 0.0,
+      "mid_turn_rad": 0.0
+     },
+     "z": {
+      "end_move_pct_of_nudge": 0.0,
+      "root_turn_rad": 0.0,
+      "mid_turn_rad": 0.0
+     }
+    }
+   },
+   "pole_vector_True": {
+    "ik_constraints": {
+     "IK": {
+      "mute": true,
+      "influence": 1.0,
+      "pole": ""
+     },
+     "IK.001": {
+      "mute": false,
+      "influence": 1.0,
+      "pole": "thigh_ik_target.R"
+     }
+    },
+    "pole_hide": false,
+    "pole_nudge": {
+     "x": {
+      "end_move_pct_of_nudge": 0.0,
+      "root_turn_rad": 0.0048,
+      "mid_turn_rad": 0.1036
+     },
+     "z": {
+      "end_move_pct_of_nudge": 0.0,
+      "root_turn_rad": 0.0,
+      "mid_turn_rad": 0.0
+     }
+    }
+   },
+   "stretch_1.0": {
+    "limb_length_ratio": 1.1498,
+    "target_pull_pct": 15
+   },
+   "stretch_0.0": {
+    "limb_length_ratio": 1.036,
+    "target_pull_pct": 15
+   }
+  }
+ ]
+}

@@ -1,0 +1,14 @@
+FILE rigify__leg_single | armature RIG LEG Single | pose bones 49, deform flagged 6, tracked 6, candidates 17 (all locked: 32) | height 0.903 m
+COST evaluations 365, collect 0.16 s (eval 0.12 s, 0.32 ms each), switch candidates 4, flips 3, rig unchanged: True []
+BODY control ranking: [('thigh_fk.L', 1.0, 29), ('root', 1.0, 49), ('foot_ik.L', 0.33, 37), ('foot_spin_ik.L', 0.33, 36)]
+IK candidates: [('foot_ik.L', 'ik_end', 'DEF-toe.L', 0), ('foot_spin_ik.L', 'ik_end', 'DEF-toe.L', 0), ('shin_tweak.L', 'ik_end', 'DEF-shin.L.001', 0), ('shin_tweak.L', 'ik_end', 'DEF-shin.L.001', 1)]
+SWITCHES (changes an influence): [('thigh_parent.L[FK_limb_follow]', 0.0, 2), ('thigh_parent.L[IK_Stretch]', 1.0, 3), ('thigh_parent.L[IK_FK]', 0.0, 4)]
+SWITCHES (found but no influence change): ['thigh_parent.L[pole_vector]']
+MIRROR pairs: 0
+FK: deform bone -> best control (state) [n qualifying]
+   DEF-thigh.L              thigh_fk.L (state 4, ratio 1.00, pivot 0 mm, carries) [6]
+   DEF-thigh.L.001          root (state 0, ratio 1.00, pivot 6 mm, carries) [4]
+   DEF-shin.L               shin_fk.L (state 4, ratio 1.00, pivot 0 mm, carries) [11]
+   DEF-shin.L.001           shin_fk.L (state 4, ratio 1.00, pivot 0 mm, carries) [8]
+   DEF-foot.L               foot_fk.L (state 1, ratio 1.00, pivot 0 mm, carries) [16]
+   DEF-toe.L                toe_ik.L (state 2, ratio 1.00, pivot 0 mm, carries) [18]

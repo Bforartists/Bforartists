@@ -1,0 +1,116 @@
+{
+ "low (ratio .34, 18 evals per candidate)": {
+  "Rigify": {
+   "total_s": 81.7,
+   "max_file": "rigify__body_male_realistic",
+   "max_file_s": 14.3,
+   "n": 18
+  },
+  "Auto-Rig Pro": {
+   "total_s": 59.9,
+   "max_file": "arp__wing_dragon",
+   "max_file_s": 14.1,
+   "n": 18
+  },
+  "CloudRig": {
+   "total_s": 92.7,
+   "max_file": "cloudrig__head_stylized",
+   "max_file_s": 23.4,
+   "n": 18
+  },
+  "Rig Creator": {
+   "total_s": 187.3,
+   "max_file": "rigcreator__biped_heavy",
+   "max_file_s": 26.6,
+   "n": 18
+  },
+  "Mixamo": {
+   "total_s": 4.6,
+   "max_file": "mixamo__biped_heavy",
+   "max_file_s": 0.8,
+   "n": 7
+  },
+  "ALL": {
+   "total_s": 426.2
+  },
+  "ALL_plus_startup_79x2s": {
+   "total_s": 584.2
+  }
+ },
+ "mid (ratio .34, 28)": {
+  "Rigify": {
+   "total_s": 127.1,
+   "max_file": "rigify__body_male_realistic",
+   "max_file_s": 22.3,
+   "n": 18
+  },
+  "Auto-Rig Pro": {
+   "total_s": 93.2,
+   "max_file": "arp__wing_dragon",
+   "max_file_s": 21.9,
+   "n": 18
+  },
+  "CloudRig": {
+   "total_s": 144.2,
+   "max_file": "cloudrig__head_stylized",
+   "max_file_s": 36.3,
+   "n": 18
+  },
+  "Rig Creator": {
+   "total_s": 291.4,
+   "max_file": "rigcreator__biped_heavy",
+   "max_file_s": 41.4,
+   "n": 18
+  },
+  "Mixamo": {
+   "total_s": 7.2,
+   "max_file": "mixamo__biped_heavy",
+   "max_file_s": 1.3,
+   "n": 7
+  },
+  "ALL": {
+   "total_s": 663.1
+  },
+  "ALL_plus_startup_79x2s": {
+   "total_s": 821.1
+  }
+ },
+ "high (ratio 1.0, 28)": {
+  "Rigify": {
+   "total_s": 373.7,
+   "max_file": "rigify__body_male_realistic",
+   "max_file_s": 65.6,
+   "n": 18
+  },
+  "Auto-Rig Pro": {
+   "total_s": 274.0,
+   "max_file": "arp__wing_dragon",
+   "max_file_s": 64.5,
+   "n": 18
+  },
+  "CloudRig": {
+   "total_s": 424.2,
+   "max_file": "cloudrig__head_stylized",
+   "max_file_s": 106.8,
+   "n": 18
+  },
+  "Rig Creator": {
+   "total_s": 856.9,
+   "max_file": "rigcreator__biped_heavy",
+   "max_file_s": 121.8,
+   "n": 18
+  },
+  "Mixamo": {
+   "total_s": 21.1,
+   "max_file": "mixamo__biped_heavy",
+   "max_file_s": 3.7,
+   "n": 7
+  },
+  "ALL": {
+   "total_s": 1949.9
+  },
+  "ALL_plus_startup_79x2s": {
+   "total_s": 2107.9
+  }
+ }
+}

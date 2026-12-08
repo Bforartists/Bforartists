@@ -1,0 +1,121 @@
+   clav_L   fk  c_shoulder.l           tester=primary  review=primary  scan: PASS XYZ
+!! clav_L   fk  c_spine_02.x           tester=-        review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+   clav_R   fk  c_shoulder.r           tester=primary  review=primary  scan: PASS XYZ
+!! clav_R   fk  c_spine_02.x           tester=-        review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+!! farm_L   fk  c_arm_fk.l             tester=partial  review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+   farm_L   fk  c_forearm_fk.l         tester=primary  review=primary  scan: PASS Z
+!! farm_L   fk  c_spine_02.x           tester=partial  review=-        scan: UPFAIL X (ancestor turns up to 1.00)
+!! farm_L   ik  c_arms_pole.l          tester=-        review=reject   scan: NOT-POSABLE/NOT-IN-SCAN
+!! farm_L   ik  c_hand_ik.l            tester=-        review=reject   scan: FAIL
+!! farm_R   fk  c_arm_fk.r             tester=partial  review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+   farm_R   fk  c_forearm_fk.r         tester=primary  review=primary  scan: PASS Z
+!! farm_R   fk  c_spine_02.x           tester=partial  review=-        scan: UPFAIL X (ancestor turns up to 1.00)
+!! farm_R   ik  c_arms_pole.r          tester=-        review=reject   scan: NOT-POSABLE/NOT-IN-SCAN
+!! farm_R   ik  c_hand_ik.r            tester=-        review=reject   scan: FAIL
+   foot_L   fk  c_foot_fk.l            tester=primary  review=primary  scan: PASS XYZ
+!! foot_L   fk  c_root.x               tester=-        review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+!! foot_L   fk  c_thigh_b.l            tester=-        review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+!! foot_L   fk  c_thigh_fk.l           tester=partial  review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+!! foot_L   ik  c_foot_ik.l            tester=primary  review=reject   scan: UPFAIL XYZ (ancestor turns up to 1.02)
+   foot_R   fk  c_foot_fk.r            tester=primary  review=primary  scan: PASS XYZ
+!! foot_R   fk  c_root.x               tester=-        review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+!! foot_R   fk  c_thigh_b.r            tester=-        review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+!! foot_R   fk  c_thigh_fk.r           tester=partial  review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+!! foot_R   ik  c_foot_ik.r            tester=primary  review=reject   scan: UPFAIL XYZ (ancestor turns up to 1.02)
+!! hand_L   fk  c_arm_fk.l             tester=partial  review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+!! hand_L   fk  c_forearm_fk.l         tester=-        review=reject   scan: FAIL
+   hand_L   fk  c_hand_fk.l            tester=primary  review=primary  scan: PASS XYZ
+!! hand_L   fk  c_spine_02.x           tester=partial  review=-        scan: UPFAIL X (ancestor turns up to 1.00)
+   hand_L   ik  c_hand_ik.l            tester=primary  review=primary  scan: PASS XYZ
+!! hand_R   fk  c_arm_fk.r             tester=partial  review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+!! hand_R   fk  c_forearm_fk.r         tester=-        review=reject   scan: FAIL
+   hand_R   fk  c_hand_fk.r            tester=primary  review=primary  scan: PASS XYZ
+!! hand_R   fk  c_spine_02.x           tester=partial  review=-        scan: UPFAIL X (ancestor turns up to 1.00)
+   hand_R   ik  c_hand_ik.r            tester=primary  review=primary  scan: PASS XYZ
+   head     fk  c_head.x               tester=primary  review=primary  scan: PASS XYZ
+!! head     fk  c_neck.x               tester=valid    review=reject   scan: UPFAIL XYZ (ancestor turns up to 1.00)
+!! head     fk  c_pos                  tester=partial  review=-        scan: UPFAIL Z (ancestor turns up to 1.00)
+!! head     fk  c_root_master.x        tester=partial  review=-        scan: UPFAIL Y (ancestor turns up to 1.00)
+!! head     fk  c_spine_01.x           tester=partial  review=-        scan: UPFAIL Y (ancestor turns up to 1.00)
+!! head     fk  c_spine_02.x           tester=partial  review=-        scan: UPFAIL Y (ancestor turns up to 1.00)
+!! head     fk  c_traj                 tester=partial  review=-        scan: UPFAIL Z (ancestor turns up to 1.00)
+   hips     fk  c_pos                  tester=partial  review=partial  scan: PASS Z
+   hips     fk  c_root.x               tester=primary  review=primary  scan: PASS XYZ
+   hips     fk  c_root_master.x        tester=partial  review=partial  scan: PASS Y
+   hips     fk  c_traj                 tester=partial  review=partial  scan: PASS Z
+   neck     fk  c_neck.x               tester=primary  review=primary  scan: PASS XYZ
+!! neck     fk  c_spine_02.x           tester=-        review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+   shin_L   fk  c_leg_fk.l             tester=primary  review=primary  scan: PASS Z
+!! shin_L   fk  c_pos                  tester=partial  review=-        scan: UPFAIL Z (ancestor turns up to 1.00)
+!! shin_L   fk  c_root.x               tester=partial  review=-        scan: UPFAIL Y (ancestor turns up to 1.00)
+!! shin_L   fk  c_root_master.x        tester=partial  review=-        scan: UPFAIL Y (ancestor turns up to 1.00)
+!! shin_L   fk  c_thigh_fk.l           tester=partial  review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+!! shin_L   fk  c_traj                 tester=partial  review=-        scan: UPFAIL Z (ancestor turns up to 1.00)
+!! shin_L   ik  c_foot_ik.l            tester=-        review=reject   scan: UPFAIL YZ (ancestor turns up to 1.02)
+!! shin_L   ik  c_leg_pole.l           tester=-        review=reject   scan: NOT-POSABLE/NOT-IN-SCAN
+   shin_R   fk  c_leg_fk.r             tester=primary  review=primary  scan: PASS Z
+!! shin_R   fk  c_pos                  tester=partial  review=-        scan: UPFAIL Z (ancestor turns up to 1.00)
+!! shin_R   fk  c_root.x               tester=partial  review=-        scan: UPFAIL Y (ancestor turns up to 1.00)
+!! shin_R   fk  c_root_master.x        tester=partial  review=-        scan: UPFAIL Y (ancestor turns up to 1.00)
+!! shin_R   fk  c_thigh_fk.r           tester=partial  review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+!! shin_R   fk  c_traj                 tester=partial  review=-        scan: UPFAIL Z (ancestor turns up to 1.00)
+!! shin_R   ik  c_foot_ik.r            tester=-        review=reject   scan: UPFAIL YZ (ancestor turns up to 1.02)
+!! shin_R   ik  c_leg_pole.r           tester=-        review=reject   scan: NOT-POSABLE/NOT-IN-SCAN
+!! spine1   fk  c_pos                  tester=partial  review=-        scan: UPFAIL Z (ancestor turns up to 1.00)
+!! spine1   fk  c_root.x               tester=-        review=reject   scan: FAIL
+!! spine1   fk  c_root_master.x        tester=partial  review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+   spine1   fk  c_spine_01.x           tester=primary  review=primary  scan: PASS XYZ
+!! spine1   fk  c_traj                 tester=partial  review=-        scan: UPFAIL Z (ancestor turns up to 1.00)
+!! spine2   fk  c_pos                  tester=partial  review=-        scan: UPFAIL Z (ancestor turns up to 1.00)
+!! spine2   fk  c_root_master.x        tester=partial  review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+!! spine2   fk  c_spine_01.x           tester=partial  review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+   spine2   fk  c_spine_02.x           tester=primary  review=primary  scan: PASS XYZ
+!! spine2   fk  c_traj                 tester=partial  review=-        scan: UPFAIL Z (ancestor turns up to 1.00)
+!! thigh_L  fk  c_root.x               tester=-        review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+!! thigh_L  fk  c_thigh_b.l            tester=-        review=valid    scan: PASS XYZ
+   thigh_L  fk  c_thigh_fk.l           tester=primary  review=primary  scan: PASS XZ
+!! thigh_L  ik  c_root.x               tester=-        review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+!! thigh_L  ik  c_thigh_b.l            tester=-        review=partial  scan: PASS Y
+   thigh_L  ik  c_thigh_ik.l           tester=reject   review=reject   scan: FAIL
+!! thigh_R  fk  c_root.x               tester=-        review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+!! thigh_R  fk  c_thigh_b.r            tester=-        review=valid    scan: PASS XYZ
+   thigh_R  fk  c_thigh_fk.r           tester=primary  review=primary  scan: PASS XZ
+!! thigh_R  ik  c_root.x               tester=-        review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+!! thigh_R  ik  c_thigh_b.r            tester=-        review=partial  scan: PASS Y
+   thigh_R  ik  c_thigh_ik.r           tester=reject   review=reject   scan: FAIL
+!! toe_L    fk  c_foot_fk.l            tester=-        review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+   toe_L    fk  c_toes_fk.l            tester=primary  review=primary  scan: PASS XYZ
+!! toe_L    ik  c_foot_ik.l            tester=-        review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+   toe_L    ik  c_toes_ik.l            tester=primary  review=primary  scan: PASS XYZ
+!! toe_R    fk  c_foot_fk.r            tester=-        review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+   toe_R    fk  c_toes_fk.r            tester=primary  review=primary  scan: PASS XYZ
+!! toe_R    ik  c_foot_ik.r            tester=-        review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+   toe_R    ik  c_toes_ik.r            tester=primary  review=primary  scan: PASS XYZ
+   uarm_L   fk  c_arm_fk.l             tester=primary  review=primary  scan: PASS XZ
+!! uarm_L   fk  c_arm_twist_offset.l   tester=-        review=partial  scan: PASS Y
+!! uarm_L   fk  c_shoulder.l           tester=partial  review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+   uarm_L   ik  c_arm_ik.l             tester=reject   review=reject   scan: FAIL
+!! uarm_L   ik  c_arm_twist_offset.l   tester=-        review=partial  scan: PASS Y
+!! uarm_L   ik  c_shoulder.l           tester=partial  review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+   uarm_R   fk  c_arm_fk.r             tester=primary  review=primary  scan: PASS XZ
+!! uarm_R   fk  c_arm_twist_offset.r   tester=-        review=partial  scan: PASS Y
+!! uarm_R   fk  c_shoulder.r           tester=partial  review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+   uarm_R   ik  c_arm_ik.r             tester=reject   review=reject   scan: FAIL
+!! uarm_R   ik  c_arm_twist_offset.r   tester=-        review=partial  scan: PASS Y
+!! uarm_R   ik  c_shoulder.r           tester=partial  review=reject   scan: UPFAIL Y (ancestor turns up to 1.00)
+
+DISAGREEMENT COUNTS (tester role, review role, scan verdict):
+   ('partial', '-', 'UPFAIL') 21
+   ('-', 'reject', 'UPFAIL') 17
+   ('partial', 'reject', 'UPFAIL') 15
+   ('-', 'partial', 'PASS') 6
+   ('-', 'reject', 'FAIL') 5
+   ('-', 'reject', 'NOT-POSABLE/NOT-IN-SCAN') 4
+   ('primary', 'reject', 'UPFAIL') 2
+   ('-', 'valid', 'PASS') 2
+   ('valid', 'reject', 'UPFAIL') 1
+body tester c_root_master.x review c_root_master.x
+ik_limb arm_L end c_hand_ik.l c_hand_ik.l pole c_arms_pole.l c_arms_pole.l chain ['c_arm_twist_offset.l', 'forearm_stretch.l'] ['c_arm_twist_offset.l', 'forearm_stretch.l']
+ik_limb leg_L end c_foot_ik.l c_foot_ik.l pole c_leg_pole.l c_leg_pole.l chain ['thigh_twist.l', 'leg_stretch.l'] ['thigh_twist.l', 'leg_stretch.l']
+ik_limb arm_R end c_hand_ik.r c_hand_ik.r pole c_arms_pole.r c_arms_pole.r chain ['c_arm_twist_offset.r', 'forearm_stretch.r'] ['c_arm_twist_offset.r', 'forearm_stretch.r']
+ik_limb leg_R end c_foot_ik.r c_foot_ik.r pole c_leg_pole.r c_leg_pole.r chain ['thigh_twist.r', 'leg_stretch.r'] ['thigh_twist.r', 'leg_stretch.r']
