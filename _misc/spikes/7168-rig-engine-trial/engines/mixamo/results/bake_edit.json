@@ -1,0 +1,165 @@
+{
+ "scenario": "bake_edit",
+ "baseline_summary": {
+  "bones": 98,
+  "deform": 25,
+  "constraints": 84,
+  "drivers": 100,
+  "objects": 25,
+  "shapes": 23,
+  "switch": {
+   "Ctrl_Hand_IK_Left": 1.0,
+   "Ctrl_Hand_IK_Right": 1.0,
+   "Ctrl_Foot_IK_Left": 1.0,
+   "Ctrl_Foot_IK_Right": 1.0
+  },
+  "mr_control_rig": true
+ },
+ "nla_bake": "manual visual bake of 25 deform bones, frames 1-21",
+ "after_bake_state": {
+  "animation_data": true,
+  "action": "MX RIG BIPED LightAction.001",
+  "actions": {
+   "MX RIG BIPED LightAction": {
+    "users": 0,
+    "fake_user": false,
+    "fcurves": 106
+   },
+   "MX RIG BIPED LightAction.001": {
+    "users": 1,
+    "fake_user": false,
+    "fcurves": 250
+   }
+  }
+ },
+ "baked_action": "MX RIG BIPED LightAction.001",
+ "baked_fcurve_bones": [
+  "mixamorig:Head",
+  "mixamorig:HeadTop_End",
+  "mixamorig:Hips",
+  "mixamorig:LeftArm",
+  "mixamorig:LeftFoot",
+  "mixamorig:LeftForeArm",
+  "mixamorig:LeftHand",
+  "mixamorig:LeftLeg",
+  "mixamorig:LeftShoulder",
+  "mixamorig:LeftToeBase",
+  "mixamorig:LeftToe_End",
+  "mixamorig:LeftUpLeg",
+  "mixamorig:Neck",
+  "mixamorig:RightArm",
+  "mixamorig:RightFoot",
+  "mixamorig:RightForeArm",
+  "mixamorig:RightHand",
+  "mixamorig:RightLeg",
+  "mixamorig:RightShoulder",
+  "mixamorig:RightToeBase",
+  "mixamorig:RightToe_End",
+  "mixamorig:RightUpLeg",
+  "mixamorig:Spine",
+  "mixamorig:Spine1",
+  "mixamorig:Spine2"
+ ],
+ "baked_fcurve_count": 250,
+ "baked_action_fcurves": 250,
+ "edit": {
+  "bone": "mixamorig:LeftUpLeg",
+  "factor": 1.1,
+  "delta_m": 0.0425
+ },
+ "plain_skeleton_with_baked_action_vs_control_pose": {
+  "max_translation_mm": 42.518,
+  "max_rotation_deg": 0.0,
+  "missing": []
+ },
+ "make_rig_apply_animation": {
+  "result": "{'FINISHED'}",
+  "ms_rough": 143.5
+ },
+ "after_summary": {
+  "bones": 98,
+  "deform": 25,
+  "constraints": 86,
+  "drivers": 100,
+  "objects": 33,
+  "shapes": 31,
+  "switch": {
+   "Ctrl_Hand_IK_Left": 0.0,
+   "Ctrl_Hand_IK_Right": 0.0,
+   "Ctrl_Foot_IK_Left": 0.0,
+   "Ctrl_Foot_IK_Right": 0.0
+  },
+  "mr_control_rig": true
+ },
+ "after_state": {
+  "animation_data": true,
+  "action": "Action",
+  "actions": {
+   "Action": {
+    "users": 1,
+    "fake_user": false,
+    "fcurves": 163
+   },
+   "MX RIG BIPED LightAction": {
+    "users": 0,
+    "fake_user": false,
+    "fcurves": 106
+   },
+   "MX RIG BIPED LightAction.001": {
+    "users": 0,
+    "fake_user": false,
+    "fcurves": 250
+   }
+  }
+ },
+ "new_action_curve_bones": [
+  "Ctrl_ArmPole_IK_Left",
+  "Ctrl_ArmPole_IK_Right",
+  "Ctrl_Foot_IK_Left",
+  "Ctrl_Foot_IK_Right",
+  "Ctrl_Hand_IK_Left",
+  "Ctrl_Hand_IK_Right",
+  "Ctrl_Head",
+  "Ctrl_Hips",
+  "Ctrl_LegPole_IK_Left",
+  "Ctrl_LegPole_IK_Right",
+  "Ctrl_Neck",
+  "Ctrl_Shoulder_Left",
+  "Ctrl_Shoulder_Right",
+  "Ctrl_Spine",
+  "Ctrl_Spine1",
+  "Ctrl_Spine2",
+  "Ctrl_Toe_IK_Left",
+  "Ctrl_Toe_IK_Right",
+  "mixamorig:Hips"
+ ],
+ "new_action_switch_curves": [],
+ "fcurves_resolve_ok_bad": [
+  163,
+  0
+ ],
+ "deform_diff_vs_original_control_pose": {
+  "max_translation_mm": 81.454,
+  "max_rotation_deg": 20.356,
+  "missing": []
+ },
+ "left_foot_world_frame21_orig_vs_new_mm": [
+  -4.9,
+  19.6,
+  -37.4
+ ],
+ "right_foot_world_frame21_orig_vs_new_mm": [
+  -0.0,
+  0.0,
+  -0.0
+ ],
+ "hips_frame21_shift_mm": [
+  0.0,
+  0.0,
+  -0.0
+ ],
+ "weights_vs_baseline": {
+  "max_weight_diff": 0.0,
+  "n_entries_changed": 0
+ }
+}

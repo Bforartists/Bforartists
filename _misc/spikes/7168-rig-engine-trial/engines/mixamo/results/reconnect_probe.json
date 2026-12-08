@@ -1,0 +1,335 @@
+{
+ "pose_rest_max_mm": 0.0,
+ "pose_rest_worst": [
+  [
+   "mixamorig:Hips",
+   0.0
+  ],
+  [
+   "mixamorig:Spine",
+   0.0
+  ],
+  [
+   "mixamorig:Spine1",
+   0.0
+  ],
+  [
+   "mixamorig:Spine2",
+   0.0
+  ],
+  [
+   "mixamorig:Neck",
+   0.0
+  ]
+ ],
+ "pose_ik_max_mm": 0.0,
+ "pose_ik_worst": [
+  [
+   "mixamorig:Hips",
+   0.0
+  ],
+  [
+   "mixamorig:Spine",
+   0.0
+  ],
+  [
+   "mixamorig:Spine1",
+   0.0
+  ],
+  [
+   "mixamorig:Spine2",
+   0.0
+  ],
+  [
+   "mixamorig:Neck",
+   0.0
+  ]
+ ],
+ "pose_fk_max_mm": 867.48,
+ "pose_fk_worst": [
+  [
+   "mixamorig:LeftToe_End",
+   867.48
+  ],
+  [
+   "mixamorig:LeftToeBase",
+   850.81
+  ],
+  [
+   "mixamorig:RightToe_End",
+   823.25
+  ],
+  [
+   "mixamorig:RightToeBase",
+   808.02
+  ],
+  [
+   "mixamorig:LeftFoot",
+   700.58
+  ]
+ ],
+ "constraint_changes": 20,
+ "constraint_change_sample": [
+  {
+   "key": "mixamorig:RightArm#1",
+   "before": {
+    "type": "COPY_TRANSFORMS",
+    "name": "FK_Follow",
+    "influence": 1.0,
+    "mute": false,
+    "subtarget": "Ctrl_Arm_FK_Right",
+    "target_space": "WORLD",
+    "owner_space": "WORLD",
+    "head_tail": 0.0,
+    "mix_mode": "REPLACE"
+   },
+   "after": {
+    "influence": 0.0
+   },
+   "beforediff": {
+    "influence": 1.0
+   }
+  },
+  {
+   "key": "mixamorig:RightToeBase#2",
+   "before": {
+    "type": "COPY_ROTATION",
+    "name": "FK_Rot_follow",
+    "influence": 1.0,
+    "mute": false,
+    "subtarget": "Ctrl_Toe_FK_Right",
+    "target_space": "WORLD",
+    "owner_space": "WORLD",
+    "use_x": true,
+    "use_y": true,
+    "use_z": true,
+    "mix_mode": "REPLACE",
+    "euler_order": "AUTO"
+   },
+   "after": {
+    "influence": 0.0
+   },
+   "beforediff": {
+    "influence": 1.0
+   }
+  },
+  {
+   "key": "mixamorig:RightForeArm#1",
+   "before": {
+    "type": "COPY_TRANSFORMS",
+    "name": "FK_Follow",
+    "influence": 1.0,
+    "mute": false,
+    "subtarget": "Ctrl_ForeArm_FK_Right",
+    "target_space": "WORLD",
+    "owner_space": "WORLD",
+    "head_tail": 0.0,
+    "mix_mode": "REPLACE"
+   },
+   "after": {
+    "influence": 0.0
+   },
+   "beforediff": {
+    "influence": 1.0
+   }
+  },
+  {
+   "key": "Leg_IK_Right#0",
+   "before": {
+    "type": "IK",
+    "name": "IK",
+    "influence": 1.0,
+    "mute": false,
+    "subtarget": "Foot_IK_target_Right",
+    "pole_subtarget": "Ctrl_LegPole_IK_Right",
+    "target_space": "WORLD",
+    "owner_space": "WORLD",
+    "chain_count": 2,
+    "pole_angle": 1.570858359336853,
+    "iterations": 500,
+    "use_stretch": false
+   },
+   "after": {
+    "pole_angle": 1.5708582401275635
+   },
+   "beforediff": {
+    "pole_angle": 1.570858359336853
+   }
+  },
+  {
+   "key": "Toe02_Right#0",
+   "before": {
+    "type": "COPY_ROTATION",
+    "name": "Copy CopyRotation",
+    "influence": 1.0,
+    "mute": false,
+    "subtarget": "Ctrl_Toe_IK_Right",
+    "target_space": "WORLD",
+    "owner_space": "WORLD",
+    "use_x": true,
+    "use_y": true,
+    "use_z": true,
+    "mix_mode": "REPLACE",
+    "euler_order": "AUTO"
+   },
+   "after": {
+    "name": "FK_Rot_follow"
+   },
+   "beforediff": {
+    "name": "Copy CopyRotation"
+   }
+  },
+  {
+   "key": "mixamorig:RightLeg#1",
+   "before": {
+    "type": "COPY_TRANSFORMS",
+    "name": "FK_follow",
+    "influence": 1.0,
+    "mute": false,
+    "subtarget": "Ctrl_Leg_FK_Right",
+    "target_space": "WORLD",
+    "owner_space": "WORLD",
+    "head_tail": 0.0,
+    "mix_mode": "REPLACE"
+   },
+   "after": {
+    "influence": 0.0
+   },
+   "beforediff": {
+    "influence": 1.0
+   }
+  },
+  {
+   "key": "Toe02_Left#0",
+   "before": {
+    "type": "COPY_ROTATION",
+    "name": "Copy CopyRotation",
+    "influence": 1.0,
+    "mute": false,
+    "subtarget": "Ctrl_Toe_IK_Left",
+    "target_space": "WORLD",
+    "owner_space": "WORLD",
+    "use_x": true,
+    "use_y": true,
+    "use_z": true,
+    "mix_mode": "REPLACE",
+    "euler_order": "AUTO"
+   },
+   "after": {
+    "name": "FK_Rot_follow"
+   },
+   "beforediff": {
+    "name": "Copy CopyRotation"
+   }
+  },
+  {
+   "key": "mixamorig:LeftToeBase#2",
+   "before": {
+    "type": "COPY_ROTATION",
+    "name": "FK_Rot_follow",
+    "influence": 1.0,
+    "mute": false,
+    "subtarget": "Ctrl_Toe_FK_Left",
+    "target_space": "WORLD",
+    "owner_space": "WORLD",
+    "use_x": true,
+    "use_y": true,
+    "use_z": true,
+    "mix_mode": "REPLACE",
+    "euler_order": "AUTO"
+   },
+   "after": {
+    "influence": 0.0
+   },
+   "beforediff": {
+    "influence": 1.0
+   }
+  },
+  {
+   "key": "mixamorig:LeftHand#1",
+   "before": {
+    "type": "COPY_ROTATION",
+    "name": "FK_Follow",
+    "influence": 1.0,
+    "mute": false,
+    "subtarget": "Ctrl_Hand_FK_Left",
+    "target_space": "WORLD",
+    "owner_space": "WORLD",
+    "use_x": true,
+    "use_y": true,
+    "use_z": true,
+    "mix_mode": "REPLACE",
+    "euler_order": "AUTO"
+   },
+   "after": {
+    "influence": 0.0
+   },
+   "beforediff": {
+    "influence": 1.0
+   }
+  },
+  {
+   "key": "Leg_IK_Left#0",
+   "before": {
+    "type": "IK",
+    "name": "IK",
+    "influence": 1.0,
+    "mute": false,
+    "subtarget": "Foot_IK_target_Left",
+    "pole_subtarget": "Ctrl_LegPole_IK_Left",
+    "target_space": "WORLD",
+    "owner_space": "WORLD",
+    "chain_count": 2,
+    "pole_angle": 1.570733666419983,
+    "iterations": 500,
+    "use_stretch": false
+   },
+   "after": {
+    "pole_angle": 1.5707335472106934
+   },
+   "beforediff": {
+    "pole_angle": 1.570733666419983
+   }
+  },
+  {
+   "key": "mixamorig:RightFoot#1",
+   "before": {
+    "type": "COPY_TRANSFORMS",
+    "name": "FK_follow",
+    "influence": 1.0,
+    "mute": false,
+    "subtarget": "Foot_FK_Right",
+    "target_space": "WORLD",
+    "owner_space": "WORLD",
+    "head_tail": 0.0,
+    "mix_mode": "REPLACE"
+   },
+   "after": {
+    "influence": 0.0
+   },
+   "beforediff": {
+    "influence": 1.0
+   }
+  },
+  {
+   "key": "mixamorig:LeftFoot#1",
+   "before": {
+    "type": "COPY_TRANSFORMS",
+    "name": "FK_follow",
+    "influence": 1.0,
+    "mute": false,
+    "subtarget": "Foot_FK_Left",
+    "target_space": "WORLD",
+    "owner_space": "WORLD",
+    "head_tail": 0.0,
+    "mix_mode": "REPLACE"
+   },
+   "after": {
+    "influence": 0.0
+   },
+   "beforediff": {
+    "influence": 1.0
+   }
+  }
+ ]
+}

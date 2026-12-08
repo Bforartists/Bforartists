@@ -1,0 +1,34 @@
+Timing commands for the engine "mixamo" (harness_v2.py, sha256 66dd189c2e8fdd181565ad74d14bd2468806311134bf383f2a966b68eb09f87f).
+No timing from my own runs is reported. Run one process at a time on an idle machine, single thread (-t 1), five rounds,
+files interleaved by round (rotate the engine order by one each round). Round 1 is the full run (A-F, includes the plain Blender
+check); rounds 2-5 are section C only. Repeat a run when reference_chain.drift_between_before_and_after_percent is over 10.
+
+Common environment (bash, forward slashes):
+  W=<work>/engines/mixamo
+  H=<work>/method/harness_v2.py
+  S=<rigs>/
+  PLAIN="<blender>/blender.exe"
+  export BLENDER_USER_RESOURCES=<a fresh empty folder>   TEMP=<folder in the work area>   TMP=$TEMP
+  BF="<bforartists>/bin/bforartists.exe"
+  (the add-on is NOT installed in these resources; the files are timed as they are, add-on off)
+
+Files (the leg file is the isolated left leg of mixamo__biped_light, built by scripts/isolate_leg.py, checked equal to the
+original at 0.0 mm in five poses):
+  1. $W/mixamo__leg_isolated.blend   config $W/configs/mixamo__leg_isolated.json   id mixamo__leg_isolated
+  2. $S/mixamo__biped_light.blend    config $W/configs/mixamo__biped_light.json    id mixamo__biped_light
+  3. $S/mixamo__biped_heavy.blend    config $W/configs/mixamo__biped_heavy.json    id mixamo__biped_heavy
+
+Round 1 (full):
+  "$BF" -b -t 1 --factory-startup <file> --python-exit-code 1 --python $H -- <config> $W/results/<id>.json --work $W/work --plain-blender "$PLAIN"
+Rounds 2-5 (C only), k = 2..5:
+  "$BF" -b -t 1 --factory-startup <file> --python-exit-code 1 --python $H -- <config> $W/results/<id>__run<k>.json --work $W/work --only C
+
+Concrete first round, in order:
+  "$BF" -b -t 1 --factory-startup "$W/mixamo__leg_isolated.blend" --python-exit-code 1 --python "$H" -- "$W/configs/mixamo__leg_isolated.json" "$W/results/mixamo__leg_isolated.json" --work "$W/work" --plain-blender "$PLAIN"
+  "$BF" -b -t 1 --factory-startup "$S/mixamo__biped_light.blend" --python-exit-code 1 --python "$H" -- "$W/configs/mixamo__biped_light.json" "$W/results/mixamo__biped_light.json" --work "$W/work" --plain-blender "$PLAIN"
+  "$BF" -b -t 1 --factory-startup "$S/mixamo__biped_heavy.blend" --python-exit-code 1 --python "$H" -- "$W/configs/mixamo__biped_heavy.json" "$W/results/mixamo__biped_heavy.json" --work "$W/work" --plain-blender "$PLAIN"
+(wrapper: $W/run.sh <file> $H <args>, with BEXTRA="-t 1")
+
+Rebuild time (add-on registered, private resources $W/addon/res; not a timing-critical run, rough numbers only):
+  ADDON=1 $W/run.sh $S/mixamo__biped_light.blend $W/scripts/rebuild_probe.py time3 $W/results/time3.json
+Last run already done here under load: 54.1, 51.1, 53.8 ms per Create Control Rig press (25-bone skeleton to 98 bones), not idle.

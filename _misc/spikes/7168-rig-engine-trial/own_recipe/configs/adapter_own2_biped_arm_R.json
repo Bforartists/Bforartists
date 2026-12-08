@@ -1,0 +1,261 @@
+{
+ "armature": "own2 biped",
+ "deform": [
+  "DEF-upper_arm.R",
+  "DEF-upper_arm.twist.R",
+  "DEF-forearm.R",
+  "DEF-forearm.twist.R",
+  "DEF-hand.R"
+ ],
+ "hip": "DEF-upper_arm.R",
+ "knee": "DEF-forearm.R",
+ "ankle": "DEF-hand.R",
+ "pole": "ik_arm_pole.R",
+ "ik_control": "ik_hand.R",
+ "ik_target": "ik_hand.R",
+ "ik_end": "DEF-hand.R",
+ "fk_controls": [
+  "fk_upper_arm.R",
+  "fk_forearm.R",
+  "fk_hand.R"
+ ],
+ "fk_twist": [
+  [
+   "fk_upper_arm.R",
+   1,
+   15
+  ],
+  [
+   "fk_hand.R",
+   1,
+   15
+  ]
+ ],
+ "modes": {
+  "ik": [
+   {
+    "path": "pose.bones[\"ik_hand.R\"][\"ik\"]",
+    "value": 1.0
+   }
+  ],
+  "fk": [
+   {
+    "path": "pose.bones[\"ik_hand.R\"][\"ik\"]",
+    "value": 0.0
+   }
+  ]
+ },
+ "stretch": {
+  "on": [
+   {
+    "path": "pose.bones[\"ik_forearm.R\"].constraints[\"IK\"].use_stretch",
+    "value": true
+   }
+  ],
+  "off": [
+   {
+    "path": "pose.bones[\"ik_forearm.R\"].constraints[\"IK\"].use_stretch",
+    "value": false
+   }
+  ]
+ },
+ "moves": [
+  [
+   "in0.15_up0.15",
+   [
+    -0.15,
+    0,
+    0.15
+   ],
+   null
+  ],
+  [
+   "in0.15_fwd0.15",
+   [
+    -0.15,
+    -0.15,
+    0
+   ],
+   null
+  ],
+  [
+   "in0.1_down0.1",
+   [
+    -0.1,
+    0,
+    -0.1
+   ],
+   null
+  ],
+  [
+   "in0.15_yaw30",
+   [
+    -0.15,
+    0,
+    0
+   ],
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    30
+   ]
+  ],
+  [
+   "in0.15_roll30_about_arm_axis",
+   [
+    -0.15,
+    0,
+    0
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    30
+   ]
+  ],
+  [
+   "in0.15_pitch25",
+   [
+    -0.15,
+    0,
+    0
+   ],
+   [
+    [
+     0,
+     1,
+     0
+    ],
+    25
+   ]
+  ]
+ ],
+ "stretch_moves": [
+  [
+   "reachable_in_up",
+   [
+    -0.15,
+    0,
+    0.15
+   ]
+  ],
+  [
+   "reachable_in_fwd",
+   [
+    -0.15,
+    -0.15,
+    0
+   ]
+  ],
+  [
+   "beyond_out_0.10",
+   [
+    0.1,
+    0,
+    0
+   ]
+  ],
+  [
+   "beyond_out_0.30",
+   [
+    0.3,
+    0,
+    0
+   ]
+  ]
+ ],
+ "sweeps": [
+  [
+   "sweep_front_to_back_hand_near_body",
+   1,
+   [
+    -0.15,
+    0,
+    0
+   ],
+   [
+    -8,
+    8
+   ]
+  ],
+  [
+   "sweep_up_down_hand_near_body",
+   2,
+   [
+    -0.15,
+    0,
+    0
+   ],
+   [
+    -8,
+    8
+   ]
+  ],
+  [
+   "sweep_front_to_back_hand_at_shoulder",
+   1,
+   [
+    -0.35,
+    0,
+    0
+   ],
+   [
+    -8,
+    8
+   ]
+  ]
+ ],
+ "switch_move": [
+  [
+   -0.15,
+   -0.1,
+   0.08
+  ],
+  [
+   [
+    0,
+    0,
+    1
+   ],
+   20
+  ]
+ ],
+ "snap": {
+  "ik_to_fk": [
+   [
+    "fk_upper_arm.R",
+    "DEF-upper_arm.R"
+   ],
+   [
+    "fk_forearm.R",
+    "DEF-forearm.R"
+   ],
+   [
+    "fk_hand.R",
+    "DEF-hand.R"
+   ]
+  ],
+  "fk_to_ik": {
+   "matrix": [
+    [
+     "ik_hand.R",
+     "fk_hand.R",
+     null
+    ]
+   ],
+   "zero": [],
+   "pole": {
+    "control": "ik_arm_pole.R",
+    "knee": "fk_forearm.R",
+    "hip": "fk_upper_arm.R",
+    "ankle": "fk_hand.R"
+   }
+  }
+ }
+}

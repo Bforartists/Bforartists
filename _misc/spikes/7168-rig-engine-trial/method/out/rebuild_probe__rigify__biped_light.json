@@ -1,0 +1,53 @@
+{
+ "id": "rigify__biped_light",
+ "operator_ms": [
+  171.2,
+  150.0,
+  161.6
+ ],
+ "operator_result": "{'FINISHED'}",
+ "keyed_props": {
+  "action": "RIG BIPED LightAction",
+  "fake_user_before": false,
+  "users_before": 1,
+  "fcurves_before": 80,
+  "operator_ms": 150.7,
+  "same_object": true,
+  "action_assigned_after": false,
+  "action_users_after": 0,
+  "props_after": {
+   "pose.bones[\"upper_arm_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"upper_arm_parent.R\"][\"pole_vector\"]": false,
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"thigh_parent.R\"][\"pole_vector\"]": false
+  },
+  "saved_copy_size_kb": 367.5,
+  "saved_copy_path": "rebuild_probe_keyed_props.blend",
+  "after_reassign_mm_deg": [
+   0.0,
+   0.0
+  ]
+ },
+ "static_props": {
+  "action": "RIG BIPED LightAction.001",
+  "fake_user_before": false,
+  "users_before": 1,
+  "fcurves_before": 76,
+  "operator_ms": 165.0,
+  "same_object": true,
+  "action_assigned_after": false,
+  "action_users_after": 0,
+  "props_after": {
+   "pose.bones[\"upper_arm_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"upper_arm_parent.R\"][\"pole_vector\"]": false,
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"thigh_parent.R\"][\"pole_vector\"]": false
+  },
+  "saved_copy_size_kb": 367.5,
+  "saved_copy_path": "rebuild_probe_static_props.blend",
+  "after_reassign_mm_deg": [
+   26.92,
+   8.2972
+  ]
+ }
+}

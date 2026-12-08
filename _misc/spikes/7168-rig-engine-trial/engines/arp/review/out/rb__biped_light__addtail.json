@@ -1,0 +1,134 @@
+{
+ "id": "arp__biped_light",
+ "case": "add_limb:tail",
+ "variant": "ik",
+ "addon_enabled": true,
+ "enable_ms": 84.4,
+ "before": {
+  "counts": {
+   "bones": 338,
+   "deform": 72,
+   "ref": 65,
+   "constraints": 256,
+   "ik": 8,
+   "drivers": 194,
+   "bbone_bones": 18
+  },
+  "action": "ARP RIG BIPED LightAction",
+  "users": 1,
+  "fcurves": 58
+ },
+ "steps": [
+  {
+   "step": "add_limb",
+   "result": "{'FINISHED'}",
+   "error": null,
+   "ms": 80.1
+  }
+ ],
+ "new_ref_bones": [
+  "tail_00_ref.x",
+  "tail_01_ref.x",
+  "tail_02_ref.x",
+  "tail_03_ref.x"
+ ],
+ "press": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 602.7
+ },
+ "after": {
+  "same_object": true,
+  "action_assigned": true,
+  "action_users": 1,
+  "counts": {
+   "bones": 347,
+   "deform": 76,
+   "ref": 69,
+   "constraints": 260,
+   "ik": 8,
+   "drivers": 194,
+   "bbone_bones": 18
+  },
+  "fcurves_total_unresolved": [
+   58,
+   0,
+   []
+  ],
+  "switch_at_f21_before_after": {
+   "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ],
+   "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ],
+   "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ],
+   "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ]
+  },
+  "deform_gone": [],
+  "deform_new": [
+   "c_tail_00.x",
+   "c_tail_01.x",
+   "c_tail_02.x",
+   "c_tail_03.x"
+  ],
+  "deform_pose_vs_before": {
+   "max_mm": 0.002,
+   "max_deg": 0.056,
+   "names_missing_or_new": [],
+   "n_missing_or_new": 0,
+   "worst": [
+    [
+     "middle1.l",
+     0,
+     0.056
+    ],
+    [
+     "pinky1.r",
+     0,
+     0.056
+    ],
+    [
+     "index1.r",
+     0,
+     0.056
+    ],
+    [
+     "forearm_stretch.l",
+     0,
+     0.056
+    ],
+    [
+     "c_middle1_base.l",
+     0,
+     0.056
+    ]
+   ]
+  },
+  "mesh_vs_before_f21_mm": 0.005,
+  "weights": {
+   "ARP BIPED Light": {
+    "entries_before": 1694,
+    "entries_after": 1694,
+    "changed": 0,
+    "groups_before": 55,
+    "groups_after": 55,
+    "groups_gone": [],
+    "groups_new": []
+   }
+  },
+  "actions_in_saved_copy": [
+   "ARP RIG BIPED LightAction"
+  ],
+  "rest_deform_joint_move_mm_max": 0.0
+ },
+ "bones_new": 9
+}

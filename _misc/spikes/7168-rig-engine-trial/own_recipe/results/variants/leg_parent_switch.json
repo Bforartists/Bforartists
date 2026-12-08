@@ -1,0 +1,14 @@
+{
+ "kind": "parent_switch",
+ "parent_switch": {
+  "foot_pop_on_switch_without_keeping_transform_mm": 141.4,
+  "foot_pop_with_plain_matrix_copy_after_switch_mm": 141.407,
+  "foot_pop_with_constraint_aware_copy_after_switch_mm": 0.001,
+  "foot_follows_body_when_parent_1_mm_for_0.1_m_body_move": 223.6,
+  "foot_follows_body_when_parent_0_mm_for_0.1_m_body_move": 0.0,
+  "weights_at_parent_0.5": [
+   0.5,
+   0.5
+  ]
+ }
+}

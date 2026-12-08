@@ -1,0 +1,141 @@
+{
+ "id": "rigcreator__hand_realistic",
+ "armature": "RC RIG Hand - Realistic",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "fk",
+   "drag": 0,
+   "set": [],
+   "controls": [
+    {
+     "bone": "FKforearm.L.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKforearm.L.002",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "FKpalm.01.L.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "FKpalm.01.L.002",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKpalm.01.L.003",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKpalm.01.L.004",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKpalm.02.L.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "FKpalm.02.L.002",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKpalm.02.L.003",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKpalm.02.L.004",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKpalm.03.L.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "FKpalm.03.L.002",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKpalm.03.L.003",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKpalm.03.L.004",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKpalm.04.L.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "FKpalm.04.L.002",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKpalm.04.L.003",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKpalm.04.L.004",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKthumb.01.L.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKthumb.01.L.002",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKthumb.01.L.003",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  }
+ ]
+}

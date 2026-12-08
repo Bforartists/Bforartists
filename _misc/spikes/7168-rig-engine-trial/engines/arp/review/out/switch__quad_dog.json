@@ -1,0 +1,462 @@
+{
+ "leg_deform": [
+  "c_thigh_b.l",
+  "c_thigh_b_dupli_001.l",
+  "foot.l",
+  "foot_dupli_001.l",
+  "foot_heel_h.l",
+  "foot_heel_h_dupli_001.l",
+  "leg_stretch.l",
+  "leg_stretch_dupli_001.l",
+  "leg_twist.l",
+  "leg_twist_dupli_001.l",
+  "thigh_stretch.l",
+  "thigh_stretch_dupli_001.l",
+  "thigh_twist.l",
+  "thigh_twist_dupli_001.l",
+  "toes_01.l",
+  "toes_01_dupli_001.l"
+ ],
+ "rows": [
+  {
+   "switch": 0.0,
+   "ik_control_moved__deform_change_mm_deg": [
+    149.999,
+    33.166
+   ],
+   "fk_thigh_turned_30__deform_change_mm_deg": [
+    0,
+    0.079
+   ],
+   "influences_after_eval": {
+    "thigh.l": [
+     [
+      "rotIK",
+      "COPY_ROTATION",
+      1.0
+     ],
+     [
+      "scaleIK",
+      "COPY_SCALE",
+      1.0
+     ],
+     [
+      "rotFK",
+      "COPY_ROTATION",
+      0.0
+     ],
+     [
+      "scaleFK",
+      "COPY_SCALE",
+      0.0
+     ]
+    ],
+    "leg.l": [
+     [
+      "rotIK",
+      "COPY_ROTATION",
+      1.0
+     ],
+     [
+      "locIK",
+      "COPY_LOCATION",
+      1.0
+     ],
+     [
+      "Stretch To",
+      "STRETCH_TO",
+      1.0
+     ],
+     [
+      "rotFK",
+      "COPY_ROTATION",
+      0.0
+     ],
+     [
+      "locFK",
+      "COPY_LOCATION",
+      0.0
+     ],
+     [
+      "scaleFK",
+      "COPY_SCALE",
+      0.0
+     ]
+    ],
+    "foot.l": [
+     [
+      "rotIK",
+      "COPY_ROTATION",
+      1.0
+     ],
+     [
+      "rotFK",
+      "COPY_ROTATION",
+      0.0
+     ],
+     [
+      "scaleIK",
+      "COPY_SCALE",
+      1.0
+     ],
+     [
+      "scaleFK",
+      "COPY_SCALE",
+      0.0
+     ],
+     [
+      "locIK",
+      "COPY_LOCATION",
+      1.0
+     ]
+    ],
+    "toes_01.l": [
+     [
+      "ik_rot",
+      "COPY_ROTATION",
+      1.0
+     ],
+     [
+      "ik_scale",
+      "COPY_SCALE",
+      1.0
+     ],
+     [
+      "fk_rot",
+      "COPY_ROTATION",
+      0.0
+     ],
+     [
+      "fk_scale",
+      "COPY_SCALE",
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "switch": 0.5,
+   "ik_control_moved__deform_change_mm_deg": [
+    94.123,
+    31.917
+   ],
+   "fk_thigh_turned_30__deform_change_mm_deg": [
+    79.504,
+    18.219
+   ],
+   "influences_after_eval": {
+    "thigh.l": [
+     [
+      "rotIK",
+      "COPY_ROTATION",
+      1.0
+     ],
+     [
+      "scaleIK",
+      "COPY_SCALE",
+      0.5
+     ],
+     [
+      "rotFK",
+      "COPY_ROTATION",
+      0.5
+     ],
+     [
+      "scaleFK",
+      "COPY_SCALE",
+      0.5
+     ]
+    ],
+    "leg.l": [
+     [
+      "rotIK",
+      "COPY_ROTATION",
+      1.0
+     ],
+     [
+      "locIK",
+      "COPY_LOCATION",
+      1.0
+     ],
+     [
+      "Stretch To",
+      "STRETCH_TO",
+      0.5
+     ],
+     [
+      "rotFK",
+      "COPY_ROTATION",
+      0.5
+     ],
+     [
+      "locFK",
+      "COPY_LOCATION",
+      0.5
+     ],
+     [
+      "scaleFK",
+      "COPY_SCALE",
+      0.5
+     ]
+    ],
+    "foot.l": [
+     [
+      "rotIK",
+      "COPY_ROTATION",
+      1.0
+     ],
+     [
+      "rotFK",
+      "COPY_ROTATION",
+      0.5
+     ],
+     [
+      "scaleIK",
+      "COPY_SCALE",
+      0.5
+     ],
+     [
+      "scaleFK",
+      "COPY_SCALE",
+      0.5
+     ],
+     [
+      "locIK",
+      "COPY_LOCATION",
+      0.5
+     ]
+    ],
+    "toes_01.l": [
+     [
+      "ik_rot",
+      "COPY_ROTATION",
+      1.0
+     ],
+     [
+      "ik_scale",
+      "COPY_SCALE",
+      0.5
+     ],
+     [
+      "fk_rot",
+      "COPY_ROTATION",
+      0.5
+     ],
+     [
+      "fk_scale",
+      "COPY_SCALE",
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "switch": 1.0,
+   "ik_control_moved__deform_change_mm_deg": [
+    0,
+    0.079
+   ],
+   "fk_thigh_turned_30__deform_change_mm_deg": [
+    158.135,
+    30.001
+   ],
+   "influences_after_eval": {
+    "thigh.l": [
+     [
+      "rotIK",
+      "COPY_ROTATION",
+      1.0
+     ],
+     [
+      "scaleIK",
+      "COPY_SCALE",
+      0.0
+     ],
+     [
+      "rotFK",
+      "COPY_ROTATION",
+      1.0
+     ],
+     [
+      "scaleFK",
+      "COPY_SCALE",
+      1.0
+     ]
+    ],
+    "leg.l": [
+     [
+      "rotIK",
+      "COPY_ROTATION",
+      1.0
+     ],
+     [
+      "locIK",
+      "COPY_LOCATION",
+      1.0
+     ],
+     [
+      "Stretch To",
+      "STRETCH_TO",
+      0.0
+     ],
+     [
+      "rotFK",
+      "COPY_ROTATION",
+      1.0
+     ],
+     [
+      "locFK",
+      "COPY_LOCATION",
+      1.0
+     ],
+     [
+      "scaleFK",
+      "COPY_SCALE",
+      1.0
+     ]
+    ],
+    "foot.l": [
+     [
+      "rotIK",
+      "COPY_ROTATION",
+      1.0
+     ],
+     [
+      "rotFK",
+      "COPY_ROTATION",
+      1.0
+     ],
+     [
+      "scaleIK",
+      "COPY_SCALE",
+      0.0
+     ],
+     [
+      "scaleFK",
+      "COPY_SCALE",
+      1.0
+     ],
+     [
+      "locIK",
+      "COPY_LOCATION",
+      0.0
+     ]
+    ],
+    "toes_01.l": [
+     [
+      "ik_rot",
+      "COPY_ROTATION",
+      1.0
+     ],
+     [
+      "ik_scale",
+      "COPY_SCALE",
+      0.0
+     ],
+     [
+      "fk_rot",
+      "COPY_ROTATION",
+      1.0
+     ],
+     [
+      "fk_scale",
+      "COPY_SCALE",
+      1.0
+     ]
+    ]
+   }
+  }
+ ],
+ "ik_influence_drivers": [
+  {
+   "path": "pose.bones[\"thigh.l\"].constraints[\"rotIK\"].influence",
+   "expr": "0",
+   "curve": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0
+    ]
+   ],
+   "extrapolation": "LINEAR"
+  },
+  {
+   "path": "pose.bones[\"leg.l\"].constraints[\"rotIK\"].influence",
+   "expr": "0",
+   "curve": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0
+    ]
+   ],
+   "extrapolation": "LINEAR"
+  },
+  {
+   "path": "pose.bones[\"leg.l\"].constraints[\"locIK\"].influence",
+   "expr": "0",
+   "curve": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0
+    ]
+   ],
+   "extrapolation": "LINEAR"
+  },
+  {
+   "path": "pose.bones[\"foot.l\"].constraints[\"rotIK\"].influence",
+   "expr": "0",
+   "curve": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0
+    ]
+   ],
+   "extrapolation": "LINEAR"
+  },
+  {
+   "path": "pose.bones[\"foot.l\"].constraints[\"locIK\"].influence",
+   "expr": "var",
+   "curve": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0
+    ]
+   ],
+   "extrapolation": "LINEAR"
+  },
+  {
+   "path": "pose.bones[\"toes_01.l\"].constraints[\"ik_rot\"].influence",
+   "expr": "0",
+   "curve": [
+    [
+     0.0,
+     1.0
+    ],
+    [
+     1.0,
+     0.0
+    ]
+   ],
+   "extrapolation": "LINEAR"
+  }
+ ]
+}

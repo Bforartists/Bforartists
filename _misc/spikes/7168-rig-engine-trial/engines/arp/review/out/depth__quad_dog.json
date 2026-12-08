@@ -1,0 +1,1012 @@
+{
+ "_trimmed": "Trimmed before publication: bulky raw data or add-on rig structure removed, see README.md 'Not included'. Removed blocks are replaced by their item count and the sha256 of the block as canonical JSON (json.dumps(block, sort_keys=True, separators=(',', ':'))). All other keys are unchanged.",
+ "file": "<rigs>/arp__quad_dog.blend",
+ "armature": "ARP RIG QUAD Dog",
+ "counts": {
+  "bones": 500,
+  "deform": 128,
+  "ref": 117,
+  "constraints": 310,
+  "ik": 15,
+  "drivers": 271,
+  "bbone_bones": 40
+ },
+ "object_props": {
+  "cycles": "<bpy id prop: owner=\"OBARP RIG QUAD Dog\", name=\"cycles\", address=0x000001B9CD984EA0>",
+  "rig_spine_count": 4,
+  "arp_rig_type": 1
+ },
+ "data_props": {
+  "Quick_Select": "{}",
+  "Quick_Select_Name": "",
+  "rig_id": "",
+  "stitch_settings": "<bpy id prop: owner=\"ARrig.007\", name=\"stitch_settings\", address=0x000001B9CD26FA20>",
+  "arp_updated": "3.72.30",
+  "has_match_to_rig": true,
+  "arp_updated_3.0": true,
+  "arp_updated_4.0": true
+ },
+ "B_parents_free": {
+  "max": 7,
+  "median": 2.0,
+  "over4": 38,
+  "n_deform": 128,
+  "hist": {
+   "0": 36,
+   "1": 4,
+   "2": 35,
+   "3": 4,
+   "4": 11,
+   "5": 2,
+   "6": 16,
+   "7": 20
+  },
+  "worst_bone": "c_lips_bot.l",
+  "worst_path": [
+   "c_lips_bot.l",
+   "-parent()-> c_lips_bot_offset.l",
+   "-cns(COPY_LOCATION)-> c_lips_smile.l",
+   "-parent()-> c_lips_smile_offset.l",
+   "-cns(COPY_TRANSFORMS)-> c_lips_smile_retain.l",
+   "-parent()-> jaw_ret_bone.x",
+   "-cns(COPY_TRANSFORMS)-> jawbone.x",
+   "-cns(COPY_ROTATION)-> jawbone_track.x",
+   "-cns(COPY_ROTATION)-> c_jawbone.x",
+   "-parent()-> c_skull_01.x",
+   "-parent()-> head.x",
+   "-parent()-> c_head.x",
+   "-parent()-> head_scale_fix.x",
+   "-cns(CHILD_OF)-> c_neck.x",
+   "-parent()-> spine_03.x",
+   "-parent()-> c_spine_03.x",
+   "-parent()-> c_spine_02.x",
+   "-parent()-> c_spine_01.x",
+   "-parent()-> c_root_master.x",
+   "-cns(COPY_SCALE)-> c_traj"
+  ],
+  "cycles": 0,
+  "cycle_detail": [],
+  "per_bone": {
+   "c_cheek_inflate.l": 2,
+   "c_cheek_inflate.r": 2,
+   "c_cheek_smile.l": 2,
+   "c_cheek_smile.r": 2,
+   "c_chin_01.x": 4,
+   "c_chin_02.x": 4,
+   "c_ear_01.l": 2,
+   "c_ear_01.r": 2,
+   "c_ear_02.l": 2,
+   "c_ear_02.r": 2,
+   "c_eye.l": 4,
+   "c_eye.r": 4,
+   "c_eye_offset.l": 2,
+   "c_eye_offset.r": 2,
+   "c_eye_ref_track.l": 5,
+   "c_eye_ref_track.r": 5,
+   "c_eyebrow_01.l": 2,
+   "c_eyebrow_01.r": 2,
+   "c_eyebrow_01_end.l": 2,
+   "c_eyebrow_01_end.r": 2,
+   "c_eyebrow_02.l": 2,
+   "c_eyebrow_02.r": 2,
+   "c_eyebrow_03.l": 2,
+   "c_eyebrow_03.r": 2,
+   "c_eyelid_corner_01.l": 2,
+   "c_eyelid_corner_01.r": 2,
+   "c_lips_bot.l": 7,
+   "c_lips_bot.r": 7,
+   "c_lips_bot.x": 6,
+   "c_lips_bot_01.l": 7,
+   "c_lips_bot_01.r": 7,
+   "c_lips_corner_mini.l": 6,
+   "c_lips_corner_mini.r": 6,
+   "c_lips_top.l": 7,
+   "c_lips_top.r": 7,
+   "c_lips_top.x": 6,
+   "c_lips_top_01.l": 7,
+   "c_lips_top_01.r": 7,
+   "c_nose_01.x": 2,
+   "c_nose_02.x": 2,
+   "c_nose_03.x": 2,
+   "c_skull_01.x": 2,
+   "c_skull_02.x": 2,
+   "c_skull_03.x": 2,
+   "c_tail_00.x": 2,
+   "c_tail_01.x": 2,
+   "c_tail_02.x": 2,
+   "c_tail_03.x": 2,
+   "c_teeth_bot.l": 4,
+   "c_teeth_bot.r": 4,
+   "c_teeth_bot.x": 4,
+   "c_teeth_top.l": 2,
+   "c_teeth_top.r": 2,
+   "c_teeth_top.x": 2,
+   "c_thigh_b.l": 3,
+   "c_thigh_b.r": 3,
+   "c_thigh_b_dupli_001.l": 3,
+   "c_thigh_b_dupli_001.r": 3,
+   "eyelid_h_bot_00.l": 0,
+   "eyelid_h_bot_00.r": 0,
+   "eyelid_h_bot_01.l": 0,
+   "eyelid_h_bot_01.r": 0,
+   "eyelid_h_bot_01_01.l": 0,
+   "eyelid_h_bot_01_01.r": 0,
+   "eyelid_h_bot_02.l": 0,
+   "eyelid_h_bot_02.r": 0,
+   "eyelid_h_bot_02_01.l": 0,
+   "eyelid_h_bot_02_01.r": 0,
+   "eyelid_h_bot_03.l": 0,
+   "eyelid_h_bot_03.r": 0,
+   "eyelid_h_bot_03_01.l": 0,
+   "eyelid_h_bot_03_01.r": 0,
+   "eyelid_h_bot_04.l": 0,
+   "eyelid_h_bot_04.r": 0,
+   "eyelid_h_top_00.l": 0,
+   "eyelid_h_top_00.r": 0,
+   "eyelid_h_top_01.l": 0,
+   "eyelid_h_top_01.r": 0,
+   "eyelid_h_top_01_01.l": 0,
+   "eyelid_h_top_01_01.r": 0,
+   "eyelid_h_top_02.l": 0,
+   "eyelid_h_top_02.r": 0,
+   "eyelid_h_top_02_01.l": 0,
+   "eyelid_h_top_02_01.r": 0,
+   "eyelid_h_top_03.l": 0,
+   "eyelid_h_top_03.r": 0,
+   "eyelid_h_top_03_01.l": 0,
+   "eyelid_h_top_03_01.r": 0,
+   "eyelid_h_top_04.l": 0,
+   "eyelid_h_top_04.r": 0,
+   "foot.l": 6,
+   "foot.r": 6,
+   "foot_dupli_001.l": 6,
+   "foot_dupli_001.r": 6,
+   "foot_heel_h.l": 0,
+   "foot_heel_h.r": 0,
+   "foot_heel_h_dupli_001.l": 0,
+   "foot_heel_h_dupli_001.r": 0,
+   "head.x": 2,
+   "jawbone.x": 4,
+   "leg_stretch.l": 7,
+   "leg_stretch.r": 7,
+   "leg_stretch_dupli_001.l": 7,
+   "leg_stretch_dupli_001.r": 7,
+   "leg_twist.l": 7,
+   "leg_twist.r": 7,
+   "leg_twist_dupli_001.l": 7,
+   "leg_twist_dupli_001.r": 7,
+   "neck.x": 1,
+   "root.x": 2,
+   "spine_01.x": 1,
+   "spine_02.x": 1,
+   "spine_03.x": 1,
+   "thigh_stretch.l": 7,
+   "thigh_stretch.r": 7,
+   "thigh_stretch_dupli_001.l": 7,
+   "thigh_stretch_dupli_001.r": 7,
+   "thigh_twist.l": 6,
+   "thigh_twist.r": 6,
+   "thigh_twist_dupli_001.l": 6,
+   "thigh_twist_dupli_001.r": 6,
+   "toes_01.l": 6,
+   "toes_01.r": 6,
+   "toes_01_dupli_001.l": 6,
+   "toes_01_dupli_001.r": 6,
+   "tong_01.x": 4,
+   "tong_02.x": 4,
+   "tong_03.x": 4
+  },
+  "n_edges": {
+   "parent": 422,
+   "cns": 298,
+   "ik_chain": 28,
+   "space": 0,
+   "drv_bone": 0,
+   "drv_prop": 286
+  }
+ },
+ "B_plus_custom_space": {
+  "max": 7,
+  "median": 2.0,
+  "over4": 38,
+  "n_deform": 128,
+  "hist": {
+   "0": 36,
+   "1": 4,
+   "2": 35,
+   "3": 4,
+   "4": 11,
+   "5": 2,
+   "6": 16,
+   "7": 20
+  },
+  "worst_bone": "c_lips_bot.l",
+  "worst_path": [
+   "c_lips_bot.l",
+   "-parent()-> c_lips_bot_offset.l",
+   "-cns(COPY_LOCATION)-> c_lips_smile.l",
+   "-parent()-> c_lips_smile_offset.l",
+   "-cns(COPY_TRANSFORMS)-> c_lips_smile_retain.l",
+   "-parent()-> jaw_ret_bone.x",
+   "-cns(COPY_TRANSFORMS)-> jawbone.x",
+   "-cns(COPY_ROTATION)-> jawbone_track.x",
+   "-cns(COPY_ROTATION)-> c_jawbone.x",
+   "-parent()-> c_skull_01.x",
+   "-parent()-> head.x",
+   "-parent()-> c_head.x",
+   "-parent()-> head_scale_fix.x",
+   "-cns(CHILD_OF)-> c_neck.x",
+   "-parent()-> spine_03.x",
+   "-parent()-> c_spine_03.x",
+   "-parent()-> c_spine_02.x",
+   "-parent()-> c_spine_01.x",
+   "-parent()-> c_root_master.x",
+   "-cns(COPY_SCALE)-> c_traj"
+  ],
+  "cycles": 0,
+  "cycle_detail": [],
+  "n_edges": {
+   "parent": 422,
+   "cns": 298,
+   "ik_chain": 28,
+   "space": 0,
+   "drv_bone": 0,
+   "drv_prop": 286
+  }
+ },
+ "B0_no_ik_chain": {
+  "max": 7,
+  "median": 2.0,
+  "over4": 34,
+  "n_deform": 128,
+  "hist": {
+   "0": 36,
+   "1": 8,
+   "2": 35,
+   "4": 15,
+   "5": 6,
+   "6": 12,
+   "7": 16
+  },
+  "worst_bone": "c_lips_bot.l",
+  "worst_path": [
+   "c_lips_bot.l",
+   "-parent()-> c_lips_bot_offset.l",
+   "-cns(COPY_LOCATION)-> c_lips_smile.l",
+   "-parent()-> c_lips_smile_offset.l",
+   "-cns(COPY_TRANSFORMS)-> c_lips_smile_retain.l",
+   "-parent()-> jaw_ret_bone.x",
+   "-cns(COPY_TRANSFORMS)-> jawbone.x",
+   "-cns(COPY_ROTATION)-> jawbone_track.x",
+   "-cns(COPY_ROTATION)-> c_jawbone.x",
+   "-parent()-> c_skull_01.x",
+   "-parent()-> head.x",
+   "-parent()-> c_head.x",
+   "-parent()-> head_scale_fix.x",
+   "-cns(CHILD_OF)-> c_neck.x",
+   "-parent()-> spine_03.x",
+   "-parent()-> c_spine_03.x",
+   "-parent()-> c_spine_02.x",
+   "-parent()-> c_spine_01.x",
+   "-parent()-> c_root_master.x",
+   "-cns(COPY_SCALE)-> c_traj"
+  ],
+  "cycles": 0,
+  "cycle_detail": [],
+  "n_edges": {
+   "parent": 422,
+   "cns": 298,
+   "ik_chain": 28,
+   "space": 0,
+   "drv_bone": 0,
+   "drv_prop": 286
+  }
+ },
+ "ref_bones": {
+  "n": 117,
+  "with_constraints": 2,
+  "depended_on_by_non_ref": [],
+  "deform": 2,
+  "collections": [
+   "Deform",
+   "Reference",
+   "Secondary",
+   "color_body.l",
+   "color_body.r",
+   "color_body.x",
+   "mch_01"
+  ],
+  "in_Reference_collection": 113,
+  "named_ref_not_in_Reference": [
+   "c_eye_ref.l",
+   "c_eye_ref.r",
+   "c_eye_ref_track.l",
+   "c_eye_ref_track.r"
+  ]
+ },
+ "classes": {
+  "control": 167,
+  "deform": 70,
+  "control+deform": 58,
+  "mechanism": 92,
+  "reference": 113
+ },
+ "drv_bone_edges": [],
+ "drivers": {
+  "trimmed": "full driver list (path, expression, variables, curve keys) of the generated rig",
+  "n": 271,
+  "sha256": "c053a005efa3c5b5be70626ae5ae301a123e5cdfa97542ca4faf41e5dd3a1940",
+  "kept_cited_entries": [
+   {
+    "path": "pose.bones[\"thigh.l\"].constraints[\"rotIK\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"leg.l\"].constraints[\"rotIK\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"leg.l\"].constraints[\"locIK\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"foot.l\"].constraints[\"rotIK\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"thigh.r\"].constraints[\"rotIK\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"leg.r\"].constraints[\"rotIK\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"leg.r\"].constraints[\"locIK\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"foot.r\"].constraints[\"rotIK\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"toes_01.r\"].constraints[\"ik_rot\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"toes_01.l\"].constraints[\"ik_rot\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"thigh_dupli_001.l\"].constraints[\"rotIK\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik_dupli_001.l\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"leg_dupli_001.l\"].constraints[\"rotIK\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik_dupli_001.l\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"leg_dupli_001.l\"].constraints[\"locIK\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik_dupli_001.l\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"foot_dupli_001.l\"].constraints[\"rotIK\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik_dupli_001.l\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"toes_01_dupli_001.l\"].constraints[\"ik_rot\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik_dupli_001.l\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"thigh_dupli_001.r\"].constraints[\"rotIK\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik_dupli_001.r\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"leg_dupli_001.r\"].constraints[\"rotIK\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik_dupli_001.r\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"leg_dupli_001.r\"].constraints[\"locIK\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik_dupli_001.r\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"foot_dupli_001.r\"].constraints[\"rotIK\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik_dupli_001.r\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   },
+   {
+    "path": "pose.bones[\"toes_01_dupli_001.r\"].constraints[\"ik_rot\"].influence",
+    "idx": 0,
+    "type": "SCRIPTED",
+    "expr": "0",
+    "vars": [
+     [
+      "var",
+      "SINGLE_PROP",
+      [
+       [
+        "ARP RIG QUAD Dog",
+        "pose.bones[\"c_foot_ik_dupli_001.r\"][\"ik_fk_switch\"]"
+       ]
+      ]
+     ]
+    ],
+    "valid": true,
+    "mute": false,
+    "kp": 2,
+    "kp_vals": [
+     [
+      0.0,
+      1.0
+     ],
+     [
+      1.0,
+      0.0
+     ]
+    ],
+    "mods": [],
+    "mod_detail": []
+   }
+  ],
+  "kept_rule": "entries cited by review R6 / Changes 4 (expression '0') kept; all others removed"
+ },
+ "driver_expressions": {
+  "0": 20,
+  "var": 111,
+  "var + autolips": 10,
+  "max(0.05, 1 - (jaw_rot / 0.1453) * stretch_value)": 1,
+  "1 - var": 4,
+  "1-var": 121,
+  "inf * (1-switch)": 4
+ }
+}

@@ -1,0 +1,46 @@
+{
+ "armature": "own2 arm_bendy_tangent",
+ "bones": 12,
+ "deform": 3,
+ "constraints": 8,
+ "parents_free": {
+  "max": 2,
+  "median": 2,
+  "over4": 0,
+  "deform_count": 3,
+  "worst_bone": "DEF-upper_arm",
+  "worst_path": "DEF-upper_arm -COPY_TRANSFORMS:IKFK(1)-> ik_upper_arm -IK:IK(chain)(1)-> ik_hand",
+  "any_bone_max": [
+   2,
+   "DEF-upper_arm"
+  ],
+  "per_deform": {
+   "DEF-upper_arm": 2,
+   "DEF-forearm": 2,
+   "DEF-hand": 2
+  },
+  "cycles": []
+ },
+ "drivers": 3,
+ "parents_free_bbone_handles_count": {
+  "max": 4,
+  "median": 3,
+  "over4": 0,
+  "deform_count": 3,
+  "worst_bone": "DEF-upper_arm",
+  "worst_path": "DEF-upper_arm -bbone_handle(1)-> DEF-forearm -bbone_handle(1)-> DEF-hand -COPY_TRANSFORMS:IKFK(1)-> ik_hand_m -parent(0)-> ik_forearm -parent(0)-> ik_upper_arm -IK:IK(chain)(1)-> ik_hand",
+  "any_bone_max": [
+   4,
+   "DEF-upper_arm"
+  ],
+  "per_deform": {
+   "DEF-upper_arm": 4,
+   "DEF-forearm": 3,
+   "DEF-hand": 2
+  },
+  "cycles": [
+   "DEF-upper_arm",
+   "DEF-forearm"
+  ]
+ }
+}

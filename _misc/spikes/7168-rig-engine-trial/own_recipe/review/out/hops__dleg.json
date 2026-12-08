@@ -1,0 +1,45 @@
+{
+ "armature": "own2r dleg",
+ "bones": 17,
+ "deform": 4,
+ "constraints": 10,
+ "parents_free": {
+  "max": 2,
+  "median": 2.0,
+  "over4": 0,
+  "deform_count": 4,
+  "worst_bone": "DEF-thigh",
+  "worst_path": "DEF-thigh -COPY_TRANSFORMS:IKFK(1)-> ik_thigh -IK:IK(chain)(1)-> ik_hock",
+  "any_bone_max": [
+   2,
+   "DEF-toe"
+  ],
+  "per_deform": {
+   "DEF-thigh": 2,
+   "DEF-shin": 2,
+   "DEF-tarsus": 2,
+   "DEF-toe": 2
+  },
+  "cycles": []
+ },
+ "drivers": 4,
+ "parents_free_bbone_handles_count": {
+  "max": 2,
+  "median": 2.0,
+  "over4": 0,
+  "deform_count": 4,
+  "worst_bone": "DEF-thigh",
+  "worst_path": "DEF-thigh -COPY_TRANSFORMS:IKFK(1)-> ik_thigh -IK:IK(chain)(1)-> ik_hock",
+  "any_bone_max": [
+   2,
+   "DEF-toe"
+  ],
+  "per_deform": {
+   "DEF-thigh": 2,
+   "DEF-shin": 2,
+   "DEF-tarsus": 2,
+   "DEF-toe": 2
+  },
+  "cycles": []
+ }
+}

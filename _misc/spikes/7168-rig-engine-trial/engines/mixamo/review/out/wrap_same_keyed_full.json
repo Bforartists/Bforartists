@@ -1,0 +1,95 @@
+{
+ "mode": [
+  "wrap",
+  "same",
+  "keyed",
+  "full",
+  "out/wrap_same_keyed_full.json"
+ ],
+ "addon": true,
+ "stripped": {
+  "bones": 25,
+  "constraints": 0,
+  "drivers": 0,
+  "action": "MX RIG BIPED LightAction",
+  "widget_objects": 0,
+  "objects": 2,
+  "mr_control_rig": false
+ },
+ "poll_before_press": true,
+ "press": [
+  "FINISHED"
+ ],
+ "press_ms": 42.5,
+ "right_after_press": {
+  "bones": 98,
+  "constraints": 84,
+  "drivers": 100,
+  "action": null,
+  "widget_objects": 31,
+  "objects": 33,
+  "mr_control_rig": true
+ },
+ "action_users_after_press": 0,
+ "switch_after_press": {
+  "Ctrl_Hand_IK_Left": 0.0,
+  "Ctrl_Hand_IK_Right": 0.0,
+  "Ctrl_Foot_IK_Left": 0.0,
+  "Ctrl_Foot_IK_Right": 0.0
+ },
+ "wrapper_total_ms": 46.2,
+ "after": {
+  "bones": 98,
+  "constraints": 84,
+  "drivers": 100,
+  "action": "MX RIG BIPED LightAction",
+  "widget_objects": 31,
+  "objects": 33,
+  "mr_control_rig": true
+ },
+ "settings_differences_after": {},
+ "new_bones": [],
+ "weight_entries_changed": 0,
+ "deform_error": {
+  "mm": 0.0077,
+  "deg": 0.0,
+  "worst": [
+   [
+    "mixamorig:LeftForeArm",
+    0.008
+   ],
+   [
+    "mixamorig:LeftHand",
+    0.004
+   ],
+   [
+    "mixamorig:RightForeArm",
+    0.004
+   ]
+  ]
+ },
+ "reloaded": {
+  "action": "MX RIG BIPED LightAction",
+  "actions_in_file": [
+   "MX RIG BIPED LightAction"
+  ]
+ },
+ "deform_error_after_reload_vs_before_rebuild": {
+  "mm": 0.0077,
+  "deg": 0.0,
+  "worst": [
+   [
+    "mixamorig:LeftForeArm",
+    0.008
+   ],
+   [
+    "mixamorig:LeftHand",
+    0.004
+   ],
+   [
+    "mixamorig:RightForeArm",
+    0.004
+   ]
+  ]
+ }
+}

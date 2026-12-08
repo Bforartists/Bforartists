@@ -1,0 +1,912 @@
+{
+ "c_arm_fk.l": {
+  "locX": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotX_tip": [
+   -0.036,
+   0.08,
+   0.132
+  ],
+  "rotX_yaxis": [
+   -0.116,
+   0.26,
+   0.432
+  ],
+  "locY": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_tip": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_yaxis": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "locZ": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotZ_tip": [
+   -0.051,
+   0.128,
+   -0.078
+  ],
+  "rotZ_yaxis": [
+   -0.168,
+   0.418,
+   -0.255
+  ],
+  "locks": {
+   "loc": [
+    true,
+    true,
+    true
+   ],
+   "rot": [
+    false,
+    false,
+    false
+   ],
+   "scale": [
+    true,
+    true,
+    true
+   ]
+  },
+  "rotmode": "XYZ"
+ },
+ "c_forearm_fk.l": {
+  "locX": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotX_tip": [
+   -0.027,
+   0.063,
+   0.098
+  ],
+  "rotX_yaxis": [
+   -0.116,
+   0.274,
+   0.423
+  ],
+  "locY": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_tip": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_yaxis": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "locZ": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotZ_tip": [
+   -0.024,
+   0.099,
+   -0.061
+  ],
+  "rotZ_yaxis": [
+   -0.106,
+   0.431,
+   -0.266
+  ],
+  "locks": {
+   "loc": [
+    true,
+    true,
+    true
+   ],
+   "rot": [
+    true,
+    true,
+    false
+   ],
+   "scale": [
+    true,
+    true,
+    true
+   ]
+  },
+  "rotmode": "XYZ"
+ },
+ "c_hand_fk.l": {
+  "locX": [
+   0.0,
+   -0.1,
+   0.001
+  ],
+  "rotX_tip": [
+   -0.011,
+   0.0,
+   0.042
+  ],
+  "rotX_yaxis": [
+   -0.134,
+   0.003,
+   0.5
+  ],
+  "locY": [
+   0.1,
+   0.0,
+   0.0
+  ],
+  "rotY_tip": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_yaxis": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "locZ": [
+   0.0,
+   0.001,
+   0.1
+  ],
+  "rotZ_tip": [
+   -0.011,
+   0.042,
+   -0.0
+  ],
+  "rotZ_yaxis": [
+   -0.134,
+   0.5,
+   -0.003
+  ],
+  "locks": {
+   "loc": [
+    true,
+    true,
+    true
+   ],
+   "rot": [
+    false,
+    false,
+    false
+   ],
+   "scale": [
+    false,
+    false,
+    false
+   ]
+  },
+  "rotmode": "XYZ"
+ },
+ "c_arm_fk.r": {
+  "locX": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotX_tip": [
+   0.036,
+   0.08,
+   0.132
+  ],
+  "rotX_yaxis": [
+   0.116,
+   0.26,
+   0.432
+  ],
+  "locY": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_tip": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_yaxis": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "locZ": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotZ_tip": [
+   0.03,
+   -0.131,
+   0.083
+  ],
+  "rotZ_yaxis": [
+   0.1,
+   -0.428,
+   0.273
+  ],
+  "locks": {
+   "loc": [
+    true,
+    true,
+    true
+   ],
+   "rot": [
+    false,
+    false,
+    false
+   ],
+   "scale": [
+    true,
+    true,
+    true
+   ]
+  },
+  "rotmode": "XYZ"
+ },
+ "c_forearm_fk.r": {
+  "locX": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotX_tip": [
+   0.027,
+   0.063,
+   0.098
+  ],
+  "rotX_yaxis": [
+   0.116,
+   0.274,
+   0.423
+  ],
+  "locY": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_tip": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_yaxis": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "locZ": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotZ_tip": [
+   0.037,
+   -0.095,
+   0.061
+  ],
+  "rotZ_yaxis": [
+   0.161,
+   -0.414,
+   0.266
+  ],
+  "locks": {
+   "loc": [
+    true,
+    true,
+    true
+   ],
+   "rot": [
+    true,
+    true,
+    false
+   ],
+   "scale": [
+    true,
+    true,
+    true
+   ]
+  },
+  "rotmode": "XYZ"
+ },
+ "c_hand_fk.r": {
+  "locX": [
+   0.0,
+   0.1,
+   -0.001
+  ],
+  "rotX_tip": [
+   0.011,
+   0.0,
+   0.042
+  ],
+  "rotX_yaxis": [
+   0.134,
+   0.003,
+   0.5
+  ],
+  "locY": [
+   -0.1,
+   0.0,
+   0.0
+  ],
+  "rotY_tip": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_yaxis": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "locZ": [
+   0.0,
+   0.001,
+   0.1
+  ],
+  "rotZ_tip": [
+   0.011,
+   -0.042,
+   0.0
+  ],
+  "rotZ_yaxis": [
+   0.134,
+   -0.5,
+   0.003
+  ],
+  "locks": {
+   "loc": [
+    true,
+    true,
+    true
+   ],
+   "rot": [
+    false,
+    false,
+    false
+   ],
+   "scale": [
+    false,
+    false,
+    false
+   ]
+  },
+  "rotmode": "XYZ"
+ },
+ "c_thigh_fk.l": {
+  "locX": [
+   0.01,
+   -0.099,
+   0.003
+  ],
+  "rotX_tip": [
+   0.211,
+   0.023,
+   0.057
+  ],
+  "rotX_yaxis": [
+   0.497,
+   0.053,
+   0.135
+  ],
+  "locY": [
+   0.0,
+   -0.003,
+   -0.1
+  ],
+  "rotY_tip": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_yaxis": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "locZ": [
+   0.1,
+   0.01,
+   0.0
+  ],
+  "rotZ_tip": [
+   -0.021,
+   0.213,
+   0.051
+  ],
+  "rotZ_yaxis": [
+   -0.05,
+   0.501,
+   0.12
+  ],
+  "locks": {
+   "loc": [
+    true,
+    true,
+    true
+   ],
+   "rot": [
+    false,
+    false,
+    false
+   ],
+   "scale": [
+    true,
+    true,
+    true
+   ]
+  },
+  "rotmode": "XYZ"
+ },
+ "c_leg_fk.l": {
+  "locX": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotX_tip": [
+   0.207,
+   0.017,
+   0.056
+  ],
+  "rotX_yaxis": [
+   0.498,
+   0.04,
+   0.135
+  ],
+  "locY": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_tip": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_yaxis": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "locZ": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotZ_tip": [
+   -0.02,
+   0.203,
+   0.07
+  ],
+  "rotZ_yaxis": [
+   -0.049,
+   0.487,
+   0.167
+  ],
+  "locks": {
+   "loc": [
+    false,
+    false,
+    false
+   ],
+   "rot": [
+    true,
+    true,
+    false
+   ],
+   "scale": [
+    true,
+    true,
+    true
+   ]
+  },
+  "rotmode": "XYZ"
+ },
+ "c_foot_fk.l": {
+  "locX": [
+   -0.1,
+   0.0,
+   -0.0
+  ],
+  "rotX_tip": [
+   -0.0,
+   0.013,
+   0.048
+  ],
+  "rotX_yaxis": [
+   -0.0,
+   0.134,
+   0.5
+  ],
+  "locY": [
+   0.0,
+   -0.1,
+   -0.0
+  ],
+  "rotY_tip": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_yaxis": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "locZ": [
+   -0.0,
+   0.0,
+   0.1
+  ],
+  "rotZ_tip": [
+   0.048,
+   0.013,
+   0.0
+  ],
+  "rotZ_yaxis": [
+   0.5,
+   0.134,
+   0.0
+  ],
+  "locks": {
+   "loc": [
+    true,
+    true,
+    true
+   ],
+   "rot": [
+    false,
+    false,
+    false
+   ],
+   "scale": [
+    false,
+    false,
+    false
+   ]
+  },
+  "rotmode": "XYZ"
+ },
+ "c_toes_fk.l": {
+  "locX": [
+   0.1,
+   0.0,
+   0.0
+  ],
+  "rotX_tip": [
+   0.0,
+   0.011,
+   -0.043
+  ],
+  "rotX_yaxis": [
+   0.0,
+   0.134,
+   -0.5
+  ],
+  "locY": [
+   0.0,
+   -0.1,
+   -0.0
+  ],
+  "rotY_tip": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_yaxis": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "locZ": [
+   0.0,
+   0.0,
+   -0.1
+  ],
+  "rotZ_tip": [
+   -0.043,
+   0.011,
+   -0.0
+  ],
+  "rotZ_yaxis": [
+   -0.5,
+   0.134,
+   -0.0
+  ],
+  "locks": {
+   "loc": [
+    true,
+    true,
+    true
+   ],
+   "rot": [
+    false,
+    false,
+    false
+   ],
+   "scale": [
+    false,
+    false,
+    false
+   ]
+  },
+  "rotmode": "XYZ"
+ },
+ "c_thigh_fk.r": {
+  "locX": [
+   0.01,
+   0.099,
+   -0.003
+  ],
+  "rotX_tip": [
+   -0.211,
+   0.023,
+   0.057
+  ],
+  "rotX_yaxis": [
+   -0.497,
+   0.053,
+   0.135
+  ],
+  "locY": [
+   -0.0,
+   -0.003,
+   -0.1
+  ],
+  "rotY_tip": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_yaxis": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "locZ": [
+   -0.1,
+   0.01,
+   0.0
+  ],
+  "rotZ_tip": [
+   -0.021,
+   -0.21,
+   0.063
+  ],
+  "rotZ_yaxis": [
+   -0.049,
+   -0.494,
+   0.148
+  ],
+  "locks": {
+   "loc": [
+    true,
+    true,
+    true
+   ],
+   "rot": [
+    false,
+    false,
+    false
+   ],
+   "scale": [
+    true,
+    true,
+    true
+   ]
+  },
+  "rotmode": "XYZ"
+ },
+ "c_leg_fk.r": {
+  "locX": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotX_tip": [
+   -0.207,
+   0.017,
+   0.056
+  ],
+  "rotX_yaxis": [
+   -0.498,
+   0.04,
+   0.135
+  ],
+  "locY": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_tip": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_yaxis": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "locZ": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotZ_tip": [
+   -0.021,
+   -0.21,
+   0.042
+  ],
+  "rotZ_yaxis": [
+   -0.05,
+   -0.505,
+   0.1
+  ],
+  "locks": {
+   "loc": [
+    false,
+    false,
+    false
+   ],
+   "rot": [
+    true,
+    true,
+    false
+   ],
+   "scale": [
+    true,
+    true,
+    true
+   ]
+  },
+  "rotmode": "XYZ"
+ },
+ "c_foot_fk.r": {
+  "locX": [
+   -0.1,
+   0.0,
+   0.0
+  ],
+  "rotX_tip": [
+   0.0,
+   0.013,
+   0.048
+  ],
+  "rotX_yaxis": [
+   0.0,
+   0.134,
+   0.5
+  ],
+  "locY": [
+   0.0,
+   -0.1,
+   -0.0
+  ],
+  "rotY_tip": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_yaxis": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "locZ": [
+   0.0,
+   0.0,
+   0.1
+  ],
+  "rotZ_tip": [
+   0.048,
+   0.013,
+   -0.0
+  ],
+  "rotZ_yaxis": [
+   0.5,
+   0.134,
+   -0.0
+  ],
+  "locks": {
+   "loc": [
+    true,
+    true,
+    true
+   ],
+   "rot": [
+    false,
+    false,
+    false
+   ],
+   "scale": [
+    false,
+    false,
+    false
+   ]
+  },
+  "rotmode": "XYZ"
+ },
+ "c_toes_fk.r": {
+  "locX": [
+   0.1,
+   0.0,
+   -0.0
+  ],
+  "rotX_tip": [
+   0.0,
+   0.011,
+   -0.042
+  ],
+  "rotX_yaxis": [
+   -0.0,
+   0.134,
+   -0.5
+  ],
+  "locY": [
+   0.0,
+   -0.1,
+   0.0
+  ],
+  "rotY_tip": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rotY_yaxis": [
+   0.0,
+   0.0,
+   0.0
+  ],
+  "locZ": [
+   0.0,
+   0.0,
+   -0.1
+  ],
+  "rotZ_tip": [
+   -0.043,
+   0.011,
+   0.0
+  ],
+  "rotZ_yaxis": [
+   -0.5,
+   0.134,
+   0.0
+  ],
+  "locks": {
+   "loc": [
+    true,
+    true,
+    true
+   ],
+   "rot": [
+    false,
+    false,
+    false
+   ],
+   "scale": [
+    false,
+    false,
+    false
+   ]
+  },
+  "rotmode": "XYZ"
+ }
+}

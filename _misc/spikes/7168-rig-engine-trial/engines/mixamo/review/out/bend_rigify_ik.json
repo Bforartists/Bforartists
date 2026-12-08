@@ -1,0 +1,26 @@
+{
+ "DEF-forearm.L": {
+  "rest_bend_deg": 6.3,
+  "posed_bend_deg": 0.0,
+  "posed_side_vs_rest_side_cos": null,
+  "verdict": "opposite side (bends the other way)"
+ },
+ "DEF-forearm.R": {
+  "rest_bend_deg": 6.3,
+  "posed_bend_deg": 0.0,
+  "posed_side_vs_rest_side_cos": null,
+  "verdict": "opposite side (bends the other way)"
+ },
+ "DEF-shin.L": {
+  "rest_bend_deg": 5.5,
+  "posed_bend_deg": 58.7,
+  "posed_side_vs_rest_side_cos": 0.918,
+  "verdict": "same side as rest (natural)"
+ },
+ "DEF-shin.R": {
+  "rest_bend_deg": 5.5,
+  "posed_bend_deg": 31.8,
+  "posed_side_vs_rest_side_cos": 0.918,
+  "verdict": "same side as rest (natural)"
+ }
+}

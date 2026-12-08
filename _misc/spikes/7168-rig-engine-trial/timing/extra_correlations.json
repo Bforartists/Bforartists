@@ -1,0 +1,90 @@
+{
+ "all 24 rows | ik frame": {
+  "n": 24,
+  "hops vs time per bone": 0.34,
+  "depsgraph vs time per bone": 0.39,
+  "bones vs time": 0.99,
+  "constraints+drivers vs time": 0.95,
+  "drivers vs time per bone": 0.42,
+  "hops vs time, bones held fixed (partial)": 0.21,
+  "drivers vs time, bones held fixed (partial)": 0.37,
+  "constraints+drivers vs time, bones held fixed": 0.48
+ },
+ "all 24 rows | ik full": {
+  "n": 24,
+  "hops vs time per bone": 0.72,
+  "depsgraph vs time per bone": 0.68,
+  "bones vs time": 0.97,
+  "constraints+drivers vs time": 0.96,
+  "drivers vs time per bone": 0.78,
+  "hops vs time, bones held fixed (partial)": 0.42,
+  "drivers vs time, bones held fixed (partial)": 0.71,
+  "constraints+drivers vs time, bones held fixed": 0.63
+ },
+ "all 24 rows | fk frame": {
+  "n": 24,
+  "hops vs time per bone": 0.42,
+  "depsgraph vs time per bone": 0.47,
+  "bones vs time": 0.99,
+  "constraints+drivers vs time": 0.96,
+  "drivers vs time per bone": 0.57,
+  "hops vs time, bones held fixed (partial)": 0.2,
+  "drivers vs time, bones held fixed (partial)": 0.44,
+  "constraints+drivers vs time, bones held fixed": 0.56
+ },
+ "all 24 rows | fk full": {
+  "n": 24,
+  "hops vs time per bone": 0.74,
+  "depsgraph vs time per bone": 0.7,
+  "bones vs time": 0.97,
+  "constraints+drivers vs time": 0.97,
+  "drivers vs time per bone": 0.79,
+  "hops vs time, bones held fixed (partial)": 0.42,
+  "drivers vs time, bones held fixed (partial)": 0.72,
+  "constraints+drivers vs time, bones held fixed": 0.64
+ },
+ "13 as-built, one row per file | ik frame": {
+  "n": 13,
+  "hops vs time per bone": 0.33,
+  "depsgraph vs time per bone": 0.38,
+  "bones vs time": 0.99,
+  "constraints+drivers vs time": 0.94,
+  "drivers vs time per bone": 0.35,
+  "hops vs time, bones held fixed (partial)": 0.2,
+  "drivers vs time, bones held fixed (partial)": -0.21,
+  "constraints+drivers vs time, bones held fixed": -0.18
+ },
+ "13 as-built, one row per file | ik full": {
+  "n": 13,
+  "hops vs time per bone": 0.71,
+  "depsgraph vs time per bone": 0.75,
+  "bones vs time": 0.97,
+  "constraints+drivers vs time": 0.97,
+  "drivers vs time per bone": 0.84,
+  "hops vs time, bones held fixed (partial)": 0.39,
+  "drivers vs time, bones held fixed (partial)": 0.7,
+  "constraints+drivers vs time, bones held fixed": 0.67
+ },
+ "13 as-built, one row per file | fk frame": {
+  "n": 13,
+  "hops vs time per bone": 0.5,
+  "depsgraph vs time per bone": 0.54,
+  "bones vs time": 1.0,
+  "constraints+drivers vs time": 0.95,
+  "drivers vs time per bone": 0.59,
+  "hops vs time, bones held fixed (partial)": NaN,
+  "drivers vs time, bones held fixed (partial)": NaN,
+  "constraints+drivers vs time, bones held fixed": NaN
+ },
+ "13 as-built, one row per file | fk full": {
+  "n": 13,
+  "hops vs time per bone": 0.73,
+  "depsgraph vs time per bone": 0.77,
+  "bones vs time": 0.97,
+  "constraints+drivers vs time": 0.97,
+  "drivers vs time per bone": 0.85,
+  "hops vs time, bones held fixed (partial)": 0.39,
+  "drivers vs time, bones held fixed (partial)": 0.7,
+  "constraints+drivers vs time, bones held fixed": 0.67
+ }
+}

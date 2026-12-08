@@ -1,0 +1,246 @@
+{
+ "adapter": "adapter_rigify_arm.json",
+ "rest_check_ik_vs_file_rest_mm_deg": [
+  0.001,
+  0.0
+ ],
+ "rest_check_fk_vs_file_rest_mm_deg": [
+  0.001,
+  0.0
+ ],
+ "T1_knee_off_pole_plane": {
+  "in0.15_up0.15": {
+   "knee_off_pole_plane_mm": 0.0,
+   "ankle_to_target_mm": 0.02
+  },
+  "in0.15_fwd0.15": {
+   "knee_off_pole_plane_mm": 0.0,
+   "ankle_to_target_mm": 0.01
+  },
+  "in0.1_down0.1": {
+   "knee_off_pole_plane_mm": 0.0,
+   "ankle_to_target_mm": 0.01
+  },
+  "in0.15_yaw30": {
+   "knee_off_pole_plane_mm": 0.0,
+   "ankle_to_target_mm": 0.02,
+   "end_bone_orientation_error_deg": 0.0
+  },
+  "in0.15_roll30_about_arm_axis": {
+   "knee_off_pole_plane_mm": 0.0,
+   "ankle_to_target_mm": 0.02,
+   "end_bone_orientation_error_deg": 0.0
+  },
+  "in0.15_pitch25": {
+   "knee_off_pole_plane_mm": 0.0,
+   "ankle_to_target_mm": 0.02,
+   "end_bone_orientation_error_deg": 0.0
+  }
+ },
+ "T3_fk_rotation_30deg_with_ik_on_deform_change_mm_deg": {
+  "upper_arm_fk.L rotX 30": [
+   0.0,
+   0.0
+  ],
+  "upper_arm_fk.L rotY 30": [
+   0.0,
+   0.0
+  ],
+  "upper_arm_fk.L rotZ 30": [
+   0.0,
+   0.0
+  ],
+  "forearm_fk.L rotX 30": [
+   0.0,
+   0.0
+  ],
+  "forearm_fk.L rotY 30": [
+   0.0,
+   0.0
+  ],
+  "forearm_fk.L rotZ 30": [
+   0.0,
+   0.0
+  ],
+  "hand_fk.L rotX 30": [
+   0.0,
+   0.0
+  ],
+  "hand_fk.L rotY 30": [
+   0.0,
+   0.0
+  ],
+  "hand_fk.L rotZ 30": [
+   0.0,
+   0.0
+  ]
+ },
+ "T3_max_mm_deg": [
+  0.0,
+  0.0
+ ],
+ "T4_switch_pop": {
+  "IK_to_FK_pop_without_copy_mm_deg": [
+   197.222,
+   58.663
+  ],
+  "IK_to_FK_pop_with_copy_mm_deg": [
+   0.001,
+   0.0
+  ],
+  "FK_to_IK_pop_without_copy_mm_deg": [
+   397.203,
+   89.999
+  ],
+  "FK_to_IK_pop_with_copy_mm_deg": [
+   14.854,
+   3.477
+  ],
+  "FK_to_IK_pop_with_copy_per_bone_mm": {
+   "DEF-upper_arm.L": 0.0,
+   "DEF-upper_arm.L.001": 7.43,
+   "DEF-forearm.L": 14.85,
+   "DEF-forearm.L.001": 7.43,
+   "DEF-hand.L": 0.06
+  },
+  "FK_to_IK_ik_segment_scale_y_after_copy_upper_lower": [
+   0.9803,
+   0.9764
+  ],
+  "FK_to_IK_pole_plane_after_copy_mm": 0.0,
+  "FK_to_IK_twisted_pop_without_copy_mm_deg": [
+   397.988,
+   94.224
+  ],
+  "FK_to_IK_twisted_pop_with_copy_mm_deg": [
+   14.854,
+   3.477
+  ],
+  "FK_to_IK_twisted_pop_with_copy_per_bone_mm": {
+   "DEF-upper_arm.L": 0.0,
+   "DEF-upper_arm.L.001": 7.43,
+   "DEF-forearm.L": 14.85,
+   "DEF-forearm.L.001": 7.43,
+   "DEF-hand.L": 0.06
+  },
+  "FK_to_IK_twisted_ik_segment_scale_y_after_copy_upper_lower": [
+   0.9803,
+   0.9764
+  ],
+  "FK_to_IK_twisted_pole_plane_after_copy_mm": 0.0
+ },
+ "T5_stretch": {
+  "stretch_off": {
+   "reachable_in_up": {
+    "ankle_short_of_control_position_mm": 0.02,
+    "ankle_to_ik_target_bone_mm": 0.02,
+    "ankle_moved_mm": [
+     -150.0,
+     -0.0,
+     150.0
+    ],
+    "upper_scale_y": 0.965,
+    "lower_scale_y": 0.9576
+   },
+   "reachable_in_fwd": {
+    "ankle_short_of_control_position_mm": 0.02,
+    "ankle_to_ik_target_bone_mm": 0.01,
+    "ankle_moved_mm": [
+     -150.0,
+     -150.0,
+     0.0
+    ],
+    "upper_scale_y": 0.9652,
+    "lower_scale_y": 0.9579
+   },
+   "beyond_out_0.10": {
+    "ankle_short_of_control_position_mm": 81.64,
+    "ankle_to_ik_target_bone_mm": 0.11,
+    "ankle_moved_mm": [
+     18.4,
+     0.4,
+     0.7
+    ],
+    "upper_scale_y": 1.0319,
+    "lower_scale_y": 1.0382
+   },
+   "beyond_out_0.30": {
+    "ankle_short_of_control_position_mm": 281.63,
+    "ankle_to_ik_target_bone_mm": 0.11,
+    "ankle_moved_mm": [
+     18.4,
+     1.1,
+     1.7
+    ],
+    "upper_scale_y": 1.032,
+    "lower_scale_y": 1.0382
+   }
+  },
+  "stretch_on": {
+   "reachable_in_up": {
+    "ankle_short_of_control_position_mm": 0.02,
+    "ankle_to_ik_target_bone_mm": 0.02,
+    "ankle_moved_mm": [
+     -150.0,
+     -0.0,
+     150.0
+    ],
+    "upper_scale_y": 0.965,
+    "lower_scale_y": 0.9576
+   },
+   "reachable_in_fwd": {
+    "ankle_short_of_control_position_mm": 0.02,
+    "ankle_to_ik_target_bone_mm": 0.01,
+    "ankle_moved_mm": [
+     -150.0,
+     -150.0,
+     0.0
+    ],
+    "upper_scale_y": 0.9652,
+    "lower_scale_y": 0.9579
+   },
+   "beyond_out_0.10": {
+    "ankle_short_of_control_position_mm": 0.12,
+    "ankle_to_ik_target_bone_mm": 0.11,
+    "ankle_moved_mm": [
+     99.9,
+     0.0,
+     0.0
+    ],
+    "upper_scale_y": 1.18,
+    "lower_scale_y": 1.215
+   },
+   "beyond_out_0.30": {
+    "ankle_short_of_control_position_mm": 0.12,
+    "ankle_to_ik_target_bone_mm": 0.11,
+    "ankle_moved_mm": [
+     299.9,
+     0.0,
+     0.0
+    ],
+    "upper_scale_y": 1.5432,
+    "lower_scale_y": 1.6489
+   }
+  }
+ },
+ "T6_pole_flip_sweeps": {
+  "sweep_front_to_back_hand_near_body": {
+   "max_knee_direction_jump_deg_per_5cm": 0.02,
+   "max_abs_knee_angle_from_pole_deg": 0.02,
+   "max_knee_off_pole_plane_mm": 0.0,
+   "samples": 17
+  },
+  "sweep_up_down_hand_near_body": {
+   "max_knee_direction_jump_deg_per_5cm": 0.04,
+   "max_abs_knee_angle_from_pole_deg": 0.04,
+   "max_knee_off_pole_plane_mm": 0.0,
+   "samples": 17
+  },
+  "sweep_front_to_back_hand_at_shoulder": {
+   "max_knee_direction_jump_deg_per_5cm": 0.0,
+   "max_abs_knee_angle_from_pole_deg": 0.0,
+   "max_knee_off_pole_plane_mm": 0.0,
+   "samples": 17
+  }
+ }
+}

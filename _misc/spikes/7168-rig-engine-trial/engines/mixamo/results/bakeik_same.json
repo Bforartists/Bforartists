@@ -1,0 +1,321 @@
+{
+ "scenario": "bakeik_same",
+ "baseline_summary": {
+  "bones": 98,
+  "deform": 25,
+  "constraints": 84,
+  "drivers": 100,
+  "objects": 25,
+  "shapes": 23,
+  "switch": {
+   "Ctrl_Hand_IK_Left": 0.0,
+   "Ctrl_Hand_IK_Right": 0.0,
+   "Ctrl_Foot_IK_Left": 0.0,
+   "Ctrl_Foot_IK_Right": 0.0
+  },
+  "mr_control_rig": true
+ },
+ "nla_bake": "manual visual bake of 25 deform bones, frames 1-21",
+ "after_bake_state": {
+  "animation_data": true,
+  "action": "MX RIG BIPED LightAction.001",
+  "actions": {
+   "MX RIG BIPED LightAction": {
+    "users": 0,
+    "fake_user": false,
+    "fcurves": 60
+   },
+   "MX RIG BIPED LightAction.001": {
+    "users": 1,
+    "fake_user": false,
+    "fcurves": 250
+   }
+  }
+ },
+ "baked_action": "MX RIG BIPED LightAction.001",
+ "baked_fcurve_bones": [
+  "mixamorig:Head",
+  "mixamorig:HeadTop_End",
+  "mixamorig:Hips",
+  "mixamorig:LeftArm",
+  "mixamorig:LeftFoot",
+  "mixamorig:LeftForeArm",
+  "mixamorig:LeftHand",
+  "mixamorig:LeftLeg",
+  "mixamorig:LeftShoulder",
+  "mixamorig:LeftToeBase",
+  "mixamorig:LeftToe_End",
+  "mixamorig:LeftUpLeg",
+  "mixamorig:Neck",
+  "mixamorig:RightArm",
+  "mixamorig:RightFoot",
+  "mixamorig:RightForeArm",
+  "mixamorig:RightHand",
+  "mixamorig:RightLeg",
+  "mixamorig:RightShoulder",
+  "mixamorig:RightToeBase",
+  "mixamorig:RightToe_End",
+  "mixamorig:RightUpLeg",
+  "mixamorig:Spine",
+  "mixamorig:Spine1",
+  "mixamorig:Spine2"
+ ],
+ "baked_fcurve_count": 250,
+ "baked_action_fcurves": 250,
+ "plain_skeleton_with_baked_action_vs_control_pose": {
+  "max_translation_mm": 0.004,
+  "max_rotation_deg": 0.0,
+  "missing": []
+ },
+ "make_rig_apply_animation": {
+  "result": "{'FINISHED'}",
+  "ms_rough": 148.8
+ },
+ "after_summary": {
+  "bones": 98,
+  "deform": 25,
+  "constraints": 86,
+  "drivers": 100,
+  "objects": 33,
+  "shapes": 31,
+  "switch": {
+   "Ctrl_Hand_IK_Left": 0.0,
+   "Ctrl_Hand_IK_Right": 0.0,
+   "Ctrl_Foot_IK_Left": 0.0,
+   "Ctrl_Foot_IK_Right": 0.0
+  },
+  "mr_control_rig": true
+ },
+ "after_state": {
+  "animation_data": true,
+  "action": "Action",
+  "actions": {
+   "Action": {
+    "users": 1,
+    "fake_user": false,
+    "fcurves": 163
+   },
+   "MX RIG BIPED LightAction": {
+    "users": 0,
+    "fake_user": false,
+    "fcurves": 60
+   },
+   "MX RIG BIPED LightAction.001": {
+    "users": 0,
+    "fake_user": false,
+    "fcurves": 250
+   }
+  }
+ },
+ "new_action_curve_bones": [
+  "Ctrl_ArmPole_IK_Left",
+  "Ctrl_ArmPole_IK_Right",
+  "Ctrl_Foot_IK_Left",
+  "Ctrl_Foot_IK_Right",
+  "Ctrl_Hand_IK_Left",
+  "Ctrl_Hand_IK_Right",
+  "Ctrl_Head",
+  "Ctrl_Hips",
+  "Ctrl_LegPole_IK_Left",
+  "Ctrl_LegPole_IK_Right",
+  "Ctrl_Neck",
+  "Ctrl_Shoulder_Left",
+  "Ctrl_Shoulder_Right",
+  "Ctrl_Spine",
+  "Ctrl_Spine1",
+  "Ctrl_Spine2",
+  "Ctrl_Toe_IK_Left",
+  "Ctrl_Toe_IK_Right",
+  "mixamorig:Hips"
+ ],
+ "new_action_switch_curves": [],
+ "fcurves_resolve_ok_bad": [
+  163,
+  0
+ ],
+ "deform_diff_vs_original_control_pose": {
+  "max_translation_mm": 0.055,
+  "max_rotation_deg": 0.0,
+  "missing": []
+ },
+ "per_frame_worst_bones": {
+  "1": [
+   [
+    "mixamorig:Hips",
+    0.0
+   ],
+   [
+    "mixamorig:Spine",
+    0.0
+   ],
+   [
+    "mixamorig:Spine1",
+    0.0
+   ],
+   [
+    "mixamorig:Spine2",
+    0.0
+   ]
+  ],
+  "11": [
+   [
+    "mixamorig:Hips",
+    0.0
+   ],
+   [
+    "mixamorig:Spine",
+    0.0
+   ],
+   [
+    "mixamorig:Spine1",
+    0.0
+   ],
+   [
+    "mixamorig:Spine2",
+    0.0
+   ]
+  ],
+  "21": [
+   [
+    "mixamorig:RightForeArm",
+    0.1
+   ],
+   [
+    "mixamorig:Hips",
+    0.0
+   ],
+   [
+    "mixamorig:Spine",
+    0.0
+   ],
+   [
+    "mixamorig:Spine1",
+    0.0
+   ]
+  ]
+ },
+ "per_frame_diff": {
+  "1": {
+   "max_translation_mm": 0.008,
+   "max_rotation_deg": 0.0,
+   "missing": []
+  },
+  "11": {
+   "max_translation_mm": 0.04,
+   "max_rotation_deg": 0.0,
+   "missing": []
+  },
+  "21": {
+   "max_translation_mm": 0.055,
+   "max_rotation_deg": 0.0,
+   "missing": []
+  }
+ },
+ "weights_vs_baseline": {
+  "max_weight_diff": 0.0,
+  "n_entries_changed": 0
+ },
+ "constraints_on_deform_hips": [
+  [
+   "COPY_TRANSFORMS",
+   "Copy Transforms",
+   "Hips_Free_Helper",
+   1.0
+  ]
+ ],
+ "non_shape_objects_after": [
+  "MX BIPED Light",
+  "MX RIG BIPED Light"
+ ],
+ "hips_curve_paths": [
+  "pose.bones[\"mixamorig:Hips\"].rotation_euler[0]"
+ ],
+ "all_constraints": [
+  "Ctrl_ArmPole_IK_Left:Child Of:CHILD_OF",
+  "Ctrl_ArmPole_IK_Right:Child Of:CHILD_OF",
+  "Ctrl_Arm_FK_Left:Copy Location:COPY_LOCATION",
+  "Ctrl_Arm_FK_Right:Copy Location:COPY_LOCATION",
+  "Ctrl_Foot_IK_Left:Child Of:CHILD_OF",
+  "Ctrl_Foot_IK_Right:Child Of:CHILD_OF",
+  "Ctrl_Hand_IK_Left:Child Of:CHILD_OF",
+  "Ctrl_Hand_IK_Right:Child Of:CHILD_OF",
+  "Ctrl_LegPole_IK_Left:Child Of:CHILD_OF",
+  "Ctrl_LegPole_IK_Right:Child Of:CHILD_OF",
+  "FootHeelIn_Left:Limit Rotation:LIMIT_ROTATION",
+  "FootHeelIn_Left:Transformation:TRANSFORM",
+  "FootHeelIn_Right:Limit Rotation:LIMIT_ROTATION",
+  "FootHeelIn_Right:Transformation:TRANSFORM",
+  "FootHeelMid_Left:Limit Rotation:LIMIT_ROTATION",
+  "FootHeelMid_Left:Transformation:TRANSFORM",
+  "FootHeelMid_Right:Limit Rotation:LIMIT_ROTATION",
+  "FootHeelMid_Right:Transformation:TRANSFORM",
+  "FootHeelOut_Left:Limit Rotation:LIMIT_ROTATION",
+  "FootHeelOut_Left:Transformation:TRANSFORM",
+  "FootHeelOut_Right:Limit Rotation:LIMIT_ROTATION",
+  "FootHeelOut_Right:Transformation:TRANSFORM",
+  "Foot_IK_Left:Copy Location:COPY_LOCATION",
+  "Foot_IK_Left:Copy Scale:COPY_SCALE",
+  "Foot_IK_Left:Locked Track:LOCKED_TRACK",
+  "Foot_IK_Left:TrackTo:TRACK_TO",
+  "Foot_IK_Right:Copy Location:COPY_LOCATION",
+  "Foot_IK_Right:Copy Scale:COPY_SCALE",
+  "Foot_IK_Right:Locked Track:LOCKED_TRACK",
+  "Foot_IK_Right:TrackTo:TRACK_TO",
+  "ForeArm_IK_Left:IK:IK",
+  "ForeArm_IK_Right:IK:IK",
+  "Leg_IK_Left:IK:IK",
+  "Leg_IK_Right:IK:IK",
+  "Toe01_IK_Left:Copy Transforms:COPY_TRANSFORMS",
+  "Toe01_IK_Right:Copy Transforms:COPY_TRANSFORMS",
+  "Toe02_Left:Copy CopyRotation:COPY_ROTATION",
+  "Toe02_Left:FK_Rot_follow:COPY_ROTATION",
+  "Toe02_Right:Copy CopyRotation:COPY_ROTATION",
+  "Toe02_Right:FK_Rot_follow:COPY_ROTATION",
+  "ToeEnd_Left:Limit Rotation:LIMIT_ROTATION",
+  "ToeEnd_Left:Transformation:TRANSFORM",
+  "ToeEnd_Right:Limit Rotation:LIMIT_ROTATION",
+  "ToeEnd_Right:Transformation:TRANSFORM",
+  "ToeTrack_Left:TrackTo:TRACK_TO",
+  "ToeTrack_Right:TrackTo:TRACK_TO",
+  "mixamorig:Head:Copy Transforms:COPY_TRANSFORMS",
+  "mixamorig:Hips:Copy Transforms:COPY_TRANSFORMS",
+  "mixamorig:LeftArm:FK_Follow:COPY_TRANSFORMS",
+  "mixamorig:LeftArm:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:LeftFoot:FK_follow:COPY_TRANSFORMS",
+  "mixamorig:LeftFoot:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:LeftForeArm:FK_Follow:COPY_TRANSFORMS",
+  "mixamorig:LeftForeArm:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:LeftHand:FK_Follow:COPY_ROTATION",
+  "mixamorig:LeftHand:IK_follow:COPY_ROTATION",
+  "mixamorig:LeftLeg:FK_follow:COPY_TRANSFORMS",
+  "mixamorig:LeftLeg:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:LeftShoulder:Copy Transforms:COPY_TRANSFORMS",
+  "mixamorig:LeftToeBase:FK_Rot_follow:COPY_ROTATION",
+  "mixamorig:LeftToeBase:FK_Scale_follow:COPY_SCALE",
+  "mixamorig:LeftToeBase:IK_Rot_follow:COPY_ROTATION",
+  "mixamorig:LeftToeBase:IK_Scale_follow:COPY_SCALE",
+  "mixamorig:LeftUpLeg:FK_follow:COPY_TRANSFORMS",
+  "mixamorig:LeftUpLeg:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:Neck:Copy Transforms:COPY_TRANSFORMS",
+  "mixamorig:RightArm:FK_Follow:COPY_TRANSFORMS",
+  "mixamorig:RightArm:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:RightFoot:FK_follow:COPY_TRANSFORMS",
+  "mixamorig:RightFoot:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:RightForeArm:FK_Follow:COPY_TRANSFORMS",
+  "mixamorig:RightForeArm:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:RightHand:FK_Follow:COPY_ROTATION",
+  "mixamorig:RightHand:IK_follow:COPY_ROTATION",
+  "mixamorig:RightLeg:FK_follow:COPY_TRANSFORMS",
+  "mixamorig:RightLeg:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:RightShoulder:Copy Transforms:COPY_TRANSFORMS",
+  "mixamorig:RightToeBase:FK_Rot_follow:COPY_ROTATION",
+  "mixamorig:RightToeBase:FK_Scale_follow:COPY_SCALE",
+  "mixamorig:RightToeBase:IK_Rot_follow:COPY_ROTATION",
+  "mixamorig:RightToeBase:IK_Scale_follow:COPY_SCALE",
+  "mixamorig:RightUpLeg:FK_follow:COPY_TRANSFORMS",
+  "mixamorig:RightUpLeg:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:Spine1:Copy Transforms:COPY_TRANSFORMS",
+  "mixamorig:Spine2:Copy Transforms:COPY_TRANSFORMS",
+  "mixamorig:Spine:Copy Transforms:COPY_TRANSFORMS"
+ ]
+}

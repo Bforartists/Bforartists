@@ -1,0 +1,67 @@
+{
+ "rebind_weights": false,
+ "before": {
+  "action": "own2 legAction",
+  "drivers": 4,
+  "ik_value_now": 0.0
+ },
+ "constraints_copied": 15,
+ "drivers_left_after_constraint_replace": 0,
+ "drivers_recreated": 4,
+ "after": {
+  "same_object": true,
+  "action": "own2 legAction",
+  "drivers": 4,
+  "ik_value_now": 0.0,
+  "fcurves": 24,
+  "fcurves_unresolved": 0
+ },
+ "frames": {
+  "1": {
+   "ik_slider_before_after": [
+    0.0,
+    0.0
+   ],
+   "ik_foot_control_moved_mm": 0.0,
+   "deform_head_moved_mm": {
+    "DEF-thigh": 0.0,
+    "DEF-thigh.twist": 21.26,
+    "DEF-shin": 42.52,
+    "DEF-shin.twist": 21.28,
+    "DEF-foot": 1.48,
+    "DEF-toe": 1.48
+   }
+  },
+  "10": {
+   "ik_slider_before_after": [
+    0.0,
+    0.0
+   ],
+   "ik_foot_control_moved_mm": 0.0,
+   "deform_head_moved_mm": {
+    "DEF-thigh": 0.0,
+    "DEF-thigh.twist": 21.26,
+    "DEF-shin": 42.52,
+    "DEF-shin.twist": 23.68,
+    "DEF-foot": 14.77,
+    "DEF-toe": 14.77
+   }
+  },
+  "20": {
+   "ik_slider_before_after": [
+    0.0,
+    0.0
+   ],
+   "ik_foot_control_moved_mm": 0.0,
+   "deform_head_moved_mm": {
+    "DEF-thigh": 0.0,
+    "DEF-thigh.twist": 21.26,
+    "DEF-shin": 42.52,
+    "DEF-shin.twist": 29.58,
+    "DEF-foot": 29.08,
+    "DEF-toe": 29.08
+   }
+  }
+ },
+ "vertex_groups": 6
+}

@@ -1,0 +1,151 @@
+{
+ "_trimmed": "Trimmed before publication: bulky raw data or add-on rig structure removed, see README.md 'Not included'. Removed blocks are replaced by their item count and the sha256 of the block as canonical JSON (json.dumps(block, sort_keys=True, separators=(',', ':'))). All other keys are unchanged.",
+ "enabled": true,
+ "enable_ms": 83.3,
+ "arp_secondary_type": "NONE",
+ "arp_rig_type": "biped",
+ "arp_init_scale": "True",
+ "arp_master_fly": "False",
+ "rig_fingers_rot": "scale_2_phalanges",
+ "arp_fingers_shape_style": "circle",
+ "scale": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "parent": "char_grp.014",
+ "ref_props": {
+  "shoulder_ref.l": {
+   "arp_duplicate": 1.0
+  },
+  "arm_ref.l": {
+   "arp_duplicate": 1.0,
+   "twist_bones_amount": 1,
+   "arp_bbones_ease_out": 1
+  },
+  "forearm_ref.l": {
+   "arp_duplicate": 1.0
+  },
+  "hand_ref.l": {
+   "arp_duplicate": 1.0,
+   "thumb": 1,
+   "index": 1,
+   "middle": 1,
+   "ring": 1,
+   "pinky": 1,
+   "ik_offset": 0
+  }
+ },
+ "rotation_modes": {
+  "XYZ": [
+   47,
+   [
+    "c_pos",
+    "c_traj",
+    "c_pinky1_base.l",
+    "c_pinky1_rot.l",
+    "c_pinky1.l",
+    "c_pinky2_rot.l",
+    "c_pinky2.l",
+    "c_pinky3_rot.l",
+    "c_pinky3.l",
+    "c_ring1_base.l",
+    "c_ring1_rot.l",
+    "c_ring1.l"
+   ]
+  ],
+  "ZXY": [
+   1,
+   [
+    "c_arm_ik.l"
+   ]
+  ]
+ },
+ "bone_names": {
+  "trimmed": "complete bone name list of the generated rig",
+  "n": 102,
+  "sha256": "fa894a3344fc944c39d109ef4b65a7fa932b7db9cc7bf2fb654c4d32adca85f6"
+ },
+ "collections": {
+  "Main": [
+   30,
+   true
+  ],
+  "Secondary": [
+   2,
+   true
+  ],
+  "Deform": [
+   25,
+   false
+  ],
+  "Reference": [
+   23,
+   false
+  ],
+  "body_mid": [
+   0,
+   true
+  ],
+  "internal": [
+   0,
+   true
+  ],
+  "color_body.l": [
+   92,
+   false
+  ],
+  "color_body.r": [
+   0,
+   false
+  ],
+  "color_body.x": [
+   2,
+   false
+  ],
+  "mch_01": [
+   28,
+   false
+  ],
+  "mch_base": [
+   4,
+   false
+  ],
+  "mch_fk": [
+   5,
+   false
+  ],
+  "mch_ik": [
+   2,
+   false
+  ],
+  "mch_ik_nostr": [
+   3,
+   false
+  ],
+  "mch_stretch": [
+   2,
+   false
+  ],
+  "mch_twist": [
+   5,
+   false
+  ]
+ },
+ "handlers": {
+  "frame_change_pre": [],
+  "frame_change_post": [
+   "on_frame_changed",
+   "rig_layers_anim_update"
+  ],
+  "load_post": [
+   "_on_blendfile_load_post",
+   "_on_blendfile_load_post",
+   "on_load_post",
+   "enable_markers_fx"
+  ],
+  "depsgraph_update_post": [],
+  "depsgraph_update_pre": []
+ },
+ "screen_has_v3d": true
+}

@@ -1,0 +1,120 @@
+{
+ "id": "arp__biped_light",
+ "case": "unchanged",
+ "variant": "fk",
+ "addon_enabled": true,
+ "enable_ms": 77.3,
+ "before": {
+  "counts": {
+   "bones": 338,
+   "deform": 72,
+   "ref": 65,
+   "constraints": 256,
+   "ik": 8,
+   "drivers": 194,
+   "bbone_bones": 18
+  },
+  "action": "ARP RIG BIPED LightAction",
+  "users": 1,
+  "fcurves": 58
+ },
+ "steps": [],
+ "press": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 559.7
+ },
+ "after": {
+  "same_object": true,
+  "action_assigned": true,
+  "action_users": 1,
+  "counts": {
+   "bones": 338,
+   "deform": 72,
+   "ref": 65,
+   "constraints": 256,
+   "ik": 8,
+   "drivers": 194,
+   "bbone_bones": 18
+  },
+  "fcurves_total_unresolved": [
+   58,
+   0,
+   []
+  ],
+  "switch_at_f21_before_after": {
+   "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": [
+    1.0,
+    1.0
+   ],
+   "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]": [
+    1.0,
+    1.0
+   ],
+   "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": [
+    1.0,
+    1.0
+   ],
+   "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]": [
+    1.0,
+    1.0
+   ]
+  },
+  "deform_gone": [],
+  "deform_new": [],
+  "deform_pose_vs_before": {
+   "max_mm": 0.002,
+   "max_deg": 0.056,
+   "names_missing_or_new": [],
+   "n_missing_or_new": 0,
+   "worst": [
+    [
+     "leg_twist.l",
+     0,
+     0.056
+    ],
+    [
+     "leg_stretch.l",
+     0,
+     0.056
+    ],
+    [
+     "forearm_twist.l",
+     0.0,
+     0.04
+    ],
+    [
+     "middle1.r",
+     0,
+     0.04
+    ],
+    [
+     "c_index3.r",
+     0,
+     0.04
+    ]
+   ]
+  },
+  "mesh_vs_before_f21_mm": 0.008,
+  "weights": {
+   "ARP BIPED Light": {
+    "entries_before": 1694,
+    "entries_after": 1694,
+    "changed": 0,
+    "groups_before": 55,
+    "groups_after": 55,
+    "groups_gone": [],
+    "groups_new": []
+   }
+  },
+  "actions_in_saved_copy": [
+   "ARP RIG BIPED LightAction"
+  ],
+  "rest_deform_joint_move_mm_max": 0.0
+ },
+ "presses_ms": [
+  550.5,
+  555.0,
+  553.1
+ ]
+}

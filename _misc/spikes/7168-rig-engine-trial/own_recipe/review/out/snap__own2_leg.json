@@ -1,0 +1,59 @@
+{
+ "adapter": "adapter_own2_leg_drv.json",
+ "variants": {
+  "as_is (stretch off)": {
+   "fk_to_ik_mm_deg_worstbone": [
+    0.051,
+    0,
+    "DEF-shin"
+   ],
+   "per_bone_mm": {
+    "DEF-thigh": 0.0,
+    "DEF-thigh.twist": 0.03,
+    "DEF-shin": 0.05,
+    "DEF-shin.twist": 0.04,
+    "DEF-foot": 0.04,
+    "DEF-toe": 0.0
+   },
+   "ankle_vs_fk_ankle_mm": 0.04,
+   "knee_vs_fk_knee_mm": 0.05,
+   "ik_target_vs_fk_ankle_mm": 0.0,
+   "upper_lower_scale_y": [
+    1.0,
+    1.0
+   ],
+   "ik_to_fk_mm_deg_worstbone": [
+    0.038,
+    0,
+    "DEF-toe"
+   ]
+  },
+  "stretch on (use_stretch True)": {
+   "fk_to_ik_mm_deg_worstbone": [
+    27.216,
+    3.542,
+    "DEF-shin"
+   ],
+   "per_bone_mm": {
+    "DEF-thigh": 0.0,
+    "DEF-thigh.twist": 13.61,
+    "DEF-shin": 27.22,
+    "DEF-shin.twist": 13.61,
+    "DEF-foot": 0.09,
+    "DEF-toe": 0.0
+   },
+   "ankle_vs_fk_ankle_mm": 0.09,
+   "knee_vs_fk_knee_mm": 27.22,
+   "ik_target_vs_fk_ankle_mm": 0.0,
+   "upper_lower_scale_y": [
+    0.9772,
+    0.9765
+   ],
+   "ik_to_fk_mm_deg_worstbone": [
+    0.091,
+    0,
+    "DEF-toe"
+   ]
+  }
+ }
+}

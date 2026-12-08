@@ -1,0 +1,27 @@
+{
+ "as_saved": {
+  "max_deform_bone_head_or_tail_off_rest_mm": [
+   0.0082,
+   "DEF-UpperArm_2.L"
+  ],
+  "max_bone_head_or_tail_off_rest_mm": [
+   1.6182,
+   "DSP-IK-Spine"
+  ],
+  "max_vertex_off_rest_mm": 0.0087,
+  "mesh": "CLD QUAD Dog"
+ },
+ "fk_mode": {
+  "max_deform_bone_head_or_tail_off_rest_mm": [
+   0.0028,
+   "DEF-Tail3"
+  ],
+  "max_bone_head_or_tail_off_rest_mm": [
+   1.6182,
+   "DSP-IK-Spine"
+  ],
+  "max_vertex_off_rest_mm": 0.0029,
+  "mesh": "CLD QUAD Dog"
+ },
+ "bones_rest_pose_nonzero": 0
+}

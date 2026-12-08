@@ -1,0 +1,48 @@
+{
+ "armature": "own2 leg_bendy_parent_switch",
+ "bones": 21,
+ "deform": 4,
+ "constraints": 14,
+ "parents_free": {
+  "max": 4,
+  "median": 4.0,
+  "over4": 0,
+  "deform_count": 4,
+  "worst_bone": "DEF-thigh",
+  "worst_path": "DEF-thigh -COPY_TRANSFORMS:IKFK(1)-> ik_thigh -IK:IK(chain)(1)-> ik_ankle -parent(0)-> mch_ball -parent(0)-> mch_heel -parent(0)-> mch_tip -TRANSFORM:roll(1)-> foot_roll -parent(0)-> ik_foot -ARMATURE:parent_switch(1)-> root",
+  "any_bone_max": [
+   4,
+   "DEF-toe"
+  ],
+  "per_deform": {
+   "DEF-thigh": 4,
+   "DEF-shin": 4,
+   "DEF-foot": 4,
+   "DEF-toe": 4
+  },
+  "cycles": []
+ },
+ "drivers": 6,
+ "parents_free_bbone_handles_count": {
+  "max": 6,
+  "median": 4.5,
+  "over4": 2,
+  "deform_count": 4,
+  "worst_bone": "DEF-thigh",
+  "worst_path": "DEF-thigh -bbone_handle(1)-> DEF-shin -bbone_handle(1)-> DEF-foot -COPY_TRANSFORMS:IKFK(1)-> ik_foot_m -parent(0)-> ik_shin -parent(0)-> ik_thigh -IK:IK(chain)(1)-> ik_ankle -parent(0)-> mch_ball -parent(0)-> mch_heel -parent(0)-> mch_tip -TRANSFORM:roll(1)-> foot_roll -parent(0)-> ik_foot -ARMATURE:parent_switch(1)-> root",
+  "any_bone_max": [
+   6,
+   "DEF-thigh"
+  ],
+  "per_deform": {
+   "DEF-thigh": 6,
+   "DEF-shin": 5,
+   "DEF-foot": 4,
+   "DEF-toe": 4
+  },
+  "cycles": [
+   "DEF-thigh",
+   "DEF-shin"
+  ]
+ }
+}

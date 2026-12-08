@@ -1,0 +1,87 @@
+{
+ "_trimmed": "Trimmed before publication: bulky raw data or add-on rig structure removed, see README.md 'Not included'. Removed blocks are replaced by their item count and the sha256 of the block as canonical JSON (json.dumps(block, sort_keys=True, separators=(',', ':'))). All other keys are unchanged.",
+ "mode": "off",
+ "arp_ops": 0,
+ "frame_handlers": [
+  "on_frame_changed"
+ ],
+ "frames": {
+  "1": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 21,
+    "sha256": "bda9039aeb07669c7e5dae2a68a0195ab866aa26f3b7bdf814ebe637b9ed120a"
+   },
+   "mesh": {
+    "ARP LEG Single": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 138,
+     "sha256": "60c62dbf14c8236d1720102896eec19959fa4d951a29d83c519df8f500884036"
+    }
+   }
+  },
+  "6": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 21,
+    "sha256": "f09e0d330702c4516c9546b085cdca76d8c567356a8d03f729a5f5f3c15ad009"
+   },
+   "mesh": {
+    "ARP LEG Single": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 138,
+     "sha256": "2662d3a94e399d15e7186fcb99b17e1012ffcf1205e70ee68bc228627382399e"
+    }
+   }
+  },
+  "11": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 21,
+    "sha256": "b4665ad7a700d19a72ead4a4c1ebc767ebf90b0917a14db94e19b54ca9dc4fb8"
+   },
+   "mesh": {
+    "ARP LEG Single": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 138,
+     "sha256": "4c8ff4f5ca80f4774096836d6377f99f3632cad5d1a7f3e035863c8af85b166b"
+    }
+   }
+  },
+  "16": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 21,
+    "sha256": "9b76bc2db0c1a698d373efa5972c654decdb97e661ab9bfef2be07c7810a3c6e"
+   },
+   "mesh": {
+    "ARP LEG Single": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 138,
+     "sha256": "49ec9f5a49d0bb9282b09630d254cc3e16c3334e4b4aed1225f76cd20b6885aa"
+    }
+   }
+  },
+  "21": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 21,
+    "sha256": "72567788ae22f0a3f7b4ac7f71558ae3c5702fb8097757cf77d9655d86109c7d"
+   },
+   "mesh": {
+    "ARP LEG Single": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 138,
+     "sha256": "9598d329cfe252e479aec95716c9eaeb55da93b93ec3cac1905931ddc6e5f05e"
+    }
+   }
+  }
+ },
+ "invalid_drivers": 0,
+ "pair_check": {
+  "on_vs_off_deform_matrix_max_entry_diff": 0.0,
+  "on_vs_off_mesh_coordinate_max_diff": 0.0,
+  "mesh_max_vertex_travel_from_first_frame_mm": 238.1,
+  "computed_when_trimmed": true
+ }
+}

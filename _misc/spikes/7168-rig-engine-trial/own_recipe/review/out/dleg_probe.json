@@ -1,0 +1,47 @@
+{
+ "rest_error_mm": 0.0004,
+ "moves": {
+  "up0.10": {
+   "knee_off_pole_plane_mm": 0.0,
+   "paw_to_control_mm": 0.0,
+   "hock_to_target_mm": 0.0,
+   "tarsus_length_ratio": 1.0
+  },
+  "fwd0.15": {
+   "knee_off_pole_plane_mm": 0.0,
+   "paw_to_control_mm": 0.0,
+   "hock_to_target_mm": 0.0,
+   "tarsus_length_ratio": 1.0
+  },
+  "side0.10": {
+   "knee_off_pole_plane_mm": 0.0,
+   "paw_to_control_mm": 0.0,
+   "hock_to_target_mm": 0.0,
+   "tarsus_length_ratio": 1.0
+  },
+  "back0.10": {
+   "knee_off_pole_plane_mm": 0.0,
+   "paw_to_control_mm": 0.0,
+   "hock_to_target_mm": 0.0,
+   "tarsus_length_ratio": 1.0
+  },
+  "heel_up20": {
+   "knee_off_pole_plane_mm": 0.0,
+   "paw_to_control_mm": 0.0,
+   "hock_to_target_mm": 0.0,
+   "tarsus_length_ratio": 1.0
+  },
+  "heel_down20": {
+   "knee_off_pole_plane_mm": 0.0,
+   "paw_to_control_mm": 0.0,
+   "hock_to_target_mm": 65.351,
+   "tarsus_length_ratio": 1.0
+  },
+  "up0.2_heel_up30": {
+   "knee_off_pole_plane_mm": 0.0,
+   "paw_to_control_mm": 0.0,
+   "hock_to_target_mm": 0.001,
+   "tarsus_length_ratio": 1.0
+  }
+ }
+}

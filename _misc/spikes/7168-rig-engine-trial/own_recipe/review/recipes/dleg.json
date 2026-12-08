@@ -1,0 +1,60 @@
+{"part": "dleg", "format": 2,
+ "doc": "Reviewer's part: digitigrade leg (thigh, shin, tarsus, toe). IK on thigh+shin to a hock target that hangs from a heel control under the paw control; the tarsus aims at the paw. FK chain, IK/FK blend on the deform bones. No roll, no twist bones.",
+ "landmarks": ["hip", "knee", "hock", "paw", "toe_tip"],
+ "sockets": {"hip": "limb root"},
+ "derive": {
+  "wx": "V(1,0,0)",
+  "axis": "norm(hock - hip)",
+  "bend": "norm((knee - hip) - axis * dot(knee - hip, axis))",
+  "hinge": "norm(cross(bend, axis))",
+  "L": "length(knee - hip) + length(hock - knee)",
+  "pole": "knee + bend * 0.55 * L"
+ },
+ "bones": [
+  {"name": "root", "shared": true, "head": "ground(paw)", "tail": "ground(paw) + V(0,0.1,0)", "parent": null, "x": "wx", "coll": "Controls"},
+  {"name": "fk_thigh{s}", "head": "hip", "tail": "knee", "parent": "@hip", "coll": "FK"},
+  {"name": "fk_shin{s}", "head": "knee", "tail": "hock", "parent": "fk_thigh{s}", "connect": true, "coll": "FK"},
+  {"name": "fk_tarsus{s}", "head": "hock", "tail": "paw", "parent": "fk_shin{s}", "connect": true, "coll": "FK"},
+  {"name": "fk_toe{s}", "head": "paw", "tail": "toe_tip", "parent": "fk_tarsus{s}", "connect": true, "coll": "FK"},
+  {"name": "ik_thigh{s}", "head": "hip", "tail": "knee", "parent": "@hip", "coll": "Mechanism"},
+  {"name": "ik_shin{s}", "head": "knee", "tail": "hock", "parent": "ik_thigh{s}", "connect": true, "coll": "Mechanism"},
+  {"name": "ik_tarsus{s}", "head": "hock", "tail": "paw", "parent": "ik_shin{s}", "connect": true, "coll": "Mechanism"},
+  {"name": "ik_leg_pole{s}", "head": "pole", "tail": "pole + V(0,0,0.05)", "parent": "root", "x": "wx", "coll": "IK"},
+  {"name": "ik_foot{s}", "head": "paw", "tail": "toe_tip", "parent": "root", "coll": "IK"},
+  {"name": "ik_heel{s}", "head": "paw", "tail": "hock", "parent": "ik_foot{s}", "coll": "IK"},
+  {"name": "ik_hock{s}", "head": "hock", "tail": "hock + V(0,0,0.05)", "parent": "ik_heel{s}", "x": "wx", "coll": "Mechanism"},
+  {"name": "ik_toe{s}", "head": "paw", "tail": "toe_tip", "parent": "ik_foot{s}", "coll": "Mechanism"},
+  {"name": "DEF-thigh{s}", "head": "hip", "tail": "knee", "parent": "@hip", "deform": true, "coll": "Deform"},
+  {"name": "DEF-shin{s}", "head": "knee", "tail": "hock", "parent": "DEF-thigh{s}", "deform": true, "coll": "Deform"},
+  {"name": "DEF-tarsus{s}", "head": "hock", "tail": "paw", "parent": "DEF-shin{s}", "deform": true, "coll": "Deform"},
+  {"name": "DEF-toe{s}", "head": "paw", "tail": "toe_tip", "parent": "DEF-tarsus{s}", "deform": true, "coll": "Deform"}
+ ],
+ "pose": {
+  "ik_shin{s}": {"lock_ik_y": true, "lock_ik_z": true, "use_ik_limit_x": true, "ik_min_x": {"deg": 0}, "ik_max_x": {"deg": 160}}
+ },
+ "constraints": [
+  {"bone": "ik_shin{s}", "type": "IK", "name": "IK", "subtarget": "ik_hock{s}", "pole_subtarget": "ik_leg_pole{s}",
+   "set": {"chain_count": 2, "use_tail": true, "use_stretch": false, "use_rotation": false, "iterations": 500}},
+  {"bone": "ik_tarsus{s}", "type": "DAMPED_TRACK", "name": "aim_paw", "subtarget": "ik_foot{s}"},
+  {"bone": "DEF-thigh{s}", "type": "COPY_TRANSFORMS", "name": "FK", "subtarget": "fk_thigh{s}"},
+  {"bone": "DEF-thigh{s}", "type": "COPY_TRANSFORMS", "name": "IKFK", "subtarget": "ik_thigh{s}", "switch": true},
+  {"bone": "DEF-shin{s}", "type": "COPY_TRANSFORMS", "name": "FK", "subtarget": "fk_shin{s}"},
+  {"bone": "DEF-shin{s}", "type": "COPY_TRANSFORMS", "name": "IKFK", "subtarget": "ik_shin{s}", "switch": true},
+  {"bone": "DEF-tarsus{s}", "type": "COPY_TRANSFORMS", "name": "FK", "subtarget": "fk_tarsus{s}"},
+  {"bone": "DEF-tarsus{s}", "type": "COPY_TRANSFORMS", "name": "IKFK", "subtarget": "ik_tarsus{s}", "switch": true},
+  {"bone": "DEF-toe{s}", "type": "COPY_TRANSFORMS", "name": "FK", "subtarget": "fk_toe{s}"},
+  {"bone": "DEF-toe{s}", "type": "COPY_TRANSFORMS", "name": "IKFK", "subtarget": "ik_toe{s}", "switch": true}
+ ],
+ "props": [{"bone": "ik_foot{s}", "name": "ik", "value": 1.0, "min": 0.0, "max": 1.0, "doc": "IK/FK slider", "only": "driver"}],
+ "drivers": [
+  {"bone": "DEF-thigh{s}", "constraint": "IKFK", "path": "influence", "prop_bone": "ik_foot{s}", "prop": "ik", "only": "driver"},
+  {"bone": "DEF-shin{s}", "constraint": "IKFK", "path": "influence", "prop_bone": "ik_foot{s}", "prop": "ik", "only": "driver"},
+  {"bone": "DEF-tarsus{s}", "constraint": "IKFK", "path": "influence", "prop_bone": "ik_foot{s}", "prop": "ik", "only": "driver"},
+  {"bone": "DEF-toe{s}", "constraint": "IKFK", "path": "influence", "prop_bone": "ik_foot{s}", "prop": "ik", "only": "driver"}
+ ],
+ "fit": [{"kind": "pole_angle", "bone": "ik_shin{s}", "constraint": "IK", "match": [["ik_shin{s}", "head", "knee"], ["ik_tarsus{s}", "head", "hock"]]}],
+ "snap": {
+  "ik_to_fk": [["fk_thigh{s}", "DEF-thigh{s}"], ["fk_shin{s}", "DEF-shin{s}"], ["fk_tarsus{s}", "DEF-tarsus{s}"], ["fk_toe{s}", "DEF-toe{s}"]],
+  "fk_to_ik": {"matrix": [["ik_foot{s}", "fk_toe{s}", null], ["ik_heel{s}", "fk_tarsus{s}", null], ["ik_toe{s}", "fk_toe{s}", null]], "zero": [],
+               "pole": {"control": "ik_leg_pole{s}", "knee": "fk_shin{s}", "hip": "fk_thigh{s}", "ankle": "fk_tarsus{s}"}}
+ }}

@@ -1,0 +1,36 @@
+{
+ "armature": "RIG LEG Single",
+ "mesh": "RGF LEG Single",
+ "poses": "<work>/own_recipe/review/configs/poses_leg.json",
+ "hips": [
+  0,
+  0,
+  0.925
+ ],
+ "settings": [
+  {
+   "path": "pose.bones[\"thigh_parent.L\"][\"IK_FK\"]",
+   "value": 0.0
+  },
+  {
+   "path": "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]",
+   "value": true
+  },
+  {
+   "path": "pose.bones[\"thigh_parent.L\"][\"IK_Stretch\"]",
+   "value": 0.0
+  }
+ ],
+ "settings_fk": [],
+ "ctrl": {
+  "foot.L": "foot_ik.L",
+  "pole_leg.L": "thigh_ik_target.L",
+  "roll.L": "foot_heel_ik.L"
+ },
+ "bank": {
+  "ctrl": "foot_heel_ik.{S}",
+  "how": "local",
+  "axis": 1,
+  "sign": 1
+ }
+}

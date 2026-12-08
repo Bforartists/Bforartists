@@ -1,0 +1,404 @@
+{
+ "ik": {
+  "controls": {
+   "Ctrl_Hips.locY": [
+    0.0,
+    -1.9,
+    50.0
+   ],
+   "Ctrl_Hips_Free.rotY": {
+    "deg": 15.0,
+    "world_axis": [
+     0.0,
+     -1.0,
+     -0.0
+    ]
+   },
+   "Ctrl_Spine2.rotX": {
+    "deg": 15.0,
+    "world_axis": [
+     1.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "Ctrl_Neck.rotX": {
+    "deg": 20.0,
+    "world_axis": [
+     1.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "Ctrl_Head.rotX": {
+    "deg": 20.0,
+    "world_axis": [
+     1.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "Ctrl_Shoulder_Left.rotZ": {
+    "deg": 15.0,
+    "world_axis": [
+     -0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "Ctrl_Shoulder_Right.rotZ": {
+    "deg": 15.0,
+    "world_axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ]
+   },
+   "Ctrl_Hand_IK_Left.locZ": [
+    0.0,
+    0.0,
+    100.0
+   ],
+   "Ctrl_Hand_IK_Left.locY": [
+    -100.0,
+    0.0,
+    0.0
+   ],
+   "Ctrl_Hand_IK_Left.rotX": {
+    "deg": 25.0,
+    "world_axis": [
+     -1.0,
+     -0.0,
+     -0.0
+    ]
+   },
+   "Ctrl_ArmPole_IK_Left.locY": [
+    0.0,
+    0.0,
+    100.0
+   ],
+   "Ctrl_Hand_IK_Right.locZ": [
+    0.0,
+    0.0,
+    100.0
+   ],
+   "Ctrl_Hand_IK_Right.locY": [
+    100.0,
+    0.0,
+    0.0
+   ],
+   "Ctrl_Hand_IK_Right.rotX": {
+    "deg": 25.0,
+    "world_axis": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "Ctrl_ArmPole_IK_Right.locY": [
+    0.0,
+    0.0,
+    100.0
+   ],
+   "Ctrl_Foot_IK_Left.locZ": [
+    0.0,
+    0.0,
+    150.0
+   ],
+   "Ctrl_Foot_IK_Left.rotX": {
+    "deg": 335.0,
+    "world_axis": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "Ctrl_LegPole_IK_Left.locX": [
+    100.0,
+    0.0,
+    0.0
+   ],
+   "Ctrl_Toe_IK_Left.rotX": {
+    "deg": 30.0,
+    "world_axis": [
+     1.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "Ctrl_Foot_IK_Right.locZ": [
+    0.0,
+    0.0,
+    100.0
+   ],
+   "Ctrl_LegPole_IK_Right.locX": [
+    -100.0,
+    0.0,
+    0.0
+   ],
+   "Ctrl_Toe_IK_Right.rotX": {
+    "deg": 30.0,
+    "world_axis": [
+     1.0,
+     -0.0,
+     0.0
+    ]
+   }
+  },
+  "chain": {
+   "mixamorig:Hips": {
+    "head_move_mm": [
+     0.0,
+     -1.9,
+     50.0
+    ],
+    "angle_deg": 0.0,
+    "pitch_about_world_X_deg": 0.0
+   },
+   "mixamorig:Spine2": {
+    "head_move_mm": [
+     0.0,
+     -1.9,
+     50.0
+    ],
+    "angle_deg": 15.0,
+    "pitch_about_world_X_deg": 15.0
+   },
+   "mixamorig:Neck": {
+    "head_move_mm": [
+     0.0,
+     -43.1,
+     42.4
+    ],
+    "angle_deg": 35.0,
+    "pitch_about_world_X_deg": 35.0
+   },
+   "mixamorig:Head": {
+    "head_move_mm": [
+     0.0,
+     -93.2,
+     21.6
+    ],
+    "angle_deg": 55.0,
+    "pitch_about_world_X_deg": 55.0
+   }
+  },
+  "joint_change_deg_sagittal": {
+   "knee": 15.0,
+   "ankle": 20.0,
+   "toe": 20.0
+  }
+ },
+ "fk": {
+  "controls": {
+   "Ctrl_Hips.locY": [
+    0.0,
+    -1.9,
+    50.0
+   ],
+   "Ctrl_Hips_Free.rotY": {
+    "deg": 15.0,
+    "world_axis": [
+     0.0,
+     -1.0,
+     -0.0
+    ]
+   },
+   "Ctrl_Spine2.rotX": {
+    "deg": 15.0,
+    "world_axis": [
+     1.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "Ctrl_Neck.rotX": {
+    "deg": 20.0,
+    "world_axis": [
+     1.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "Ctrl_Head.rotX": {
+    "deg": 20.0,
+    "world_axis": [
+     1.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "Ctrl_Shoulder_Left.rotZ": {
+    "deg": 15.0,
+    "world_axis": [
+     -0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "Ctrl_Shoulder_Right.rotZ": {
+    "deg": 15.0,
+    "world_axis": [
+     -0.0,
+     -0.0,
+     -1.0
+    ]
+   },
+   "Ctrl_Arm_FK_Left.rotZ": {
+    "deg": 25.0,
+    "world_axis": [
+     0.0,
+     -0.0,
+     -1.0
+    ]
+   },
+   "Ctrl_ForeArm_FK_Left.rotZ": {
+    "deg": 25.0,
+    "world_axis": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "Ctrl_Hand_FK_Left.rotZ": {
+    "deg": 25.0,
+    "world_axis": [
+     -0.0,
+     0.0,
+     1.0
+    ]
+   },
+   "Ctrl_Arm_FK_Right.rotZ": {
+    "deg": 25.0,
+    "world_axis": [
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   },
+   "Ctrl_ForeArm_FK_Right.rotZ": {
+    "deg": 25.0,
+    "world_axis": [
+     -0.0,
+     -0.0,
+     1.0
+    ]
+   },
+   "Ctrl_Hand_FK_Right.rotZ": {
+    "deg": 25.0,
+    "world_axis": [
+     0.0,
+     0.0,
+     -1.0
+    ]
+   },
+   "Ctrl_UpLeg_FK_Left.rotX": {
+    "deg": 30.0,
+    "world_axis": [
+     -1.0,
+     -0.0,
+     0.0
+    ]
+   },
+   "Ctrl_Leg_FK_Left.rotX": {
+    "deg": 40.0,
+    "world_axis": [
+     -1.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "Ctrl_Foot_FK_Left.rotX": {
+    "deg": 20.0,
+    "world_axis": [
+     -1.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "Ctrl_Toe_FK_Left.rotX": {
+    "deg": 30.0,
+    "world_axis": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "Ctrl_UpLeg_FK_Right.rotX": {
+    "deg": 30.0,
+    "world_axis": [
+     -1.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "Ctrl_Leg_FK_Right.rotX": {
+    "deg": 40.0,
+    "world_axis": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "Ctrl_Foot_FK_Right.rotX": {
+    "deg": 20.0,
+    "world_axis": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "Ctrl_Toe_FK_Right.rotX": {
+    "deg": 30.0,
+    "world_axis": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "chain": {
+   "mixamorig:Hips": {
+    "head_move_mm": [
+     0.0,
+     -1.9,
+     50.0
+    ],
+    "angle_deg": 0.0,
+    "pitch_about_world_X_deg": 0.0
+   },
+   "mixamorig:Spine2": {
+    "head_move_mm": [
+     0.0,
+     -1.9,
+     50.0
+    ],
+    "angle_deg": 15.0,
+    "pitch_about_world_X_deg": 15.0
+   },
+   "mixamorig:Neck": {
+    "head_move_mm": [
+     0.0,
+     -43.1,
+     42.4
+    ],
+    "angle_deg": 35.0,
+    "pitch_about_world_X_deg": 35.0
+   },
+   "mixamorig:Head": {
+    "head_move_mm": [
+     0.0,
+     -93.2,
+     21.6
+    ],
+    "angle_deg": 55.0,
+    "pitch_about_world_X_deg": 55.0
+   }
+  },
+  "joint_change_deg_sagittal": {
+   "knee": 15.0,
+   "ankle": 20.0,
+   "toe": 20.0
+  }
+ }
+}

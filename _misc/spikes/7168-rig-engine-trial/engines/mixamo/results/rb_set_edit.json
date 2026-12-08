@@ -1,0 +1,140 @@
+{
+ "scenario": "rb_set_edit",
+ "baseline_summary": {
+  "bones": 98,
+  "deform": 25,
+  "constraints": 84,
+  "drivers": 100,
+  "objects": 25,
+  "shapes": 23,
+  "switch": {
+   "Ctrl_Hand_IK_Left": 1.0,
+   "Ctrl_Hand_IK_Right": 1.0,
+   "Ctrl_Foot_IK_Left": 1.0,
+   "Ctrl_Foot_IK_Right": 1.0
+  },
+  "mr_control_rig": true
+ },
+ "baseline_state": {
+  "animation_data": true,
+  "action": "MX RIG BIPED LightAction",
+  "actions": {
+   "MX RIG BIPED LightAction": {
+    "users": 1,
+    "fake_user": false,
+    "fcurves": 102
+   }
+  }
+ },
+ "stripped_summary": {
+  "bones": 25,
+  "deform": 25,
+  "constraints": 0,
+  "drivers": 0,
+  "objects": 2,
+  "shapes": 0,
+  "switch": {
+   "Ctrl_Hand_IK_Left": null,
+   "Ctrl_Hand_IK_Right": null,
+   "Ctrl_Foot_IK_Left": null,
+   "Ctrl_Foot_IK_Right": null
+  },
+  "mr_control_rig": false
+ },
+ "edit": {
+  "bone": "mixamorig:LeftUpLeg",
+  "factor": 1.1,
+  "delta_m": 0.0425,
+  "moved_children": [
+   "mixamorig:LeftLeg",
+   "mixamorig:LeftFoot",
+   "mixamorig:LeftToeBase",
+   "mixamorig:LeftToe_End"
+  ],
+  "mesh_rest_shift_mm_after_edit_before_rebuild": 0.027
+ },
+ "make_rig": {
+  "result": "{'FINISHED'}",
+  "ms_rough": 55.3
+ },
+ "after_summary": {
+  "bones": 98,
+  "deform": 25,
+  "constraints": 84,
+  "drivers": 100,
+  "objects": 33,
+  "shapes": 31,
+  "switch": {
+   "Ctrl_Hand_IK_Left": 0.0,
+   "Ctrl_Hand_IK_Right": 0.0,
+   "Ctrl_Foot_IK_Left": 0.0,
+   "Ctrl_Foot_IK_Right": 0.0
+  },
+  "mr_control_rig": true
+ },
+ "after_state": {
+  "animation_data": true,
+  "action": null,
+  "actions": {
+   "MX RIG BIPED LightAction": {
+    "users": 0,
+    "fake_user": false,
+    "fcurves": 102
+   }
+  }
+ },
+ "same_object": true,
+ "geometry_vs_baseline": {
+  "only_in_first": [],
+  "only_in_second": [],
+  "max_head_tail_mm": 84.6902
+ },
+ "weights_vs_baseline": {
+  "max_weight_diff": 0.0,
+  "n_entries_changed": 0
+ },
+ "action_datablock_still_in_session": true,
+ "reassigned": true,
+ "fcurves_resolve_ok_bad": [
+  102,
+  0
+ ],
+ "switch_values_after_rebuild_before_frame_eval": {
+  "Ctrl_Hand_IK_Left": 0.0,
+  "Ctrl_Hand_IK_Right": 0.0,
+  "Ctrl_Foot_IK_Left": 0.0,
+  "Ctrl_Foot_IK_Right": 0.0
+ },
+ "deform_diff_vs_baseline_after_reassign": {
+  "max_translation_mm": 838.679,
+  "max_rotation_deg": 90.98,
+  "missing": []
+ },
+ "action_state_after_reassign": {
+  "animation_data": true,
+  "action": "MX RIG BIPED LightAction",
+  "actions": {
+   "MX RIG BIPED LightAction": {
+    "users": 1,
+    "fake_user": false,
+    "fcurves": 102
+   }
+  }
+ },
+ "posed_mesh_vs_baseline_mm_frame11_frame21": [
+  451.731,
+  853.762
+ ],
+ "mesh_rest_shift_mm_vs_original_rest": 0.03,
+ "deform_rest_shift_mm_vs_original": {
+  "max_translation_mm": 42.518,
+  "max_rotation_deg": 0.0,
+  "missing": []
+ },
+ "after_save_reload_state": {
+  "animation_data": true,
+  "action": null,
+  "actions": {}
+ },
+ "action_in_file_after_reload": false
+}

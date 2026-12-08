@@ -1,0 +1,26 @@
+{
+ "mixamorig:LeftForeArm": {
+  "rest_bend_deg": 6.3,
+  "posed_bend_deg": 18.7,
+  "posed_side_vs_rest_side_cos": -0.776,
+  "verdict": "opposite side (bends the other way)"
+ },
+ "mixamorig:RightForeArm": {
+  "rest_bend_deg": 6.3,
+  "posed_bend_deg": 18.7,
+  "posed_side_vs_rest_side_cos": -0.776,
+  "verdict": "opposite side (bends the other way)"
+ },
+ "mixamorig:LeftLeg": {
+  "rest_bend_deg": 5.5,
+  "posed_bend_deg": 45.5,
+  "posed_side_vs_rest_side_cos": 0.623,
+  "verdict": "same side as rest (natural)"
+ },
+ "mixamorig:RightLeg": {
+  "rest_bend_deg": 5.5,
+  "posed_bend_deg": 45.5,
+  "posed_side_vs_rest_side_cos": 0.623,
+  "verdict": "same side as rest (natural)"
+ }
+}

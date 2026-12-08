@@ -1,0 +1,24 @@
+{
+ "addon_registered": false,
+ "checks": [
+  {
+   "driver": "pose.bones[\"STR-Thigh_1.L\"].constraints[\"Transformation (Counter-Rotate)\"].to_min_y_rot",
+   "switch": "ik_left_leg",
+   "fk_rest": -0.0,
+   "fk_first_control_rotY_0.4rad": -0.4,
+   "ik_rest": 0.0,
+   "pole": "POLE-Leg.L",
+   "ik_pole_x_0.1m": -0.11559,
+   "ik_pole_x_0.3m": -0.33515
+  },
+  {
+   "driver": "pose.bones[\"IK-M-Foot.L\"].constraints[\"Limit Distance\"].distance",
+   "reads": [
+    "SCALE-Thigh.L",
+    "SCALE-Knee.L"
+   ],
+   "rest": 0.84112,
+   "after_scaleY_1.1": 0.97059
+  }
+ ]
+}

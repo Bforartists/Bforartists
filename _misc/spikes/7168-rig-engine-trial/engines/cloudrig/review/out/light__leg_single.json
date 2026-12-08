@@ -1,0 +1,707 @@
+{
+ "kind": "leg",
+ "limbs": [
+  "Thigh.L"
+ ],
+ "chains": [
+  "Thigh.L"
+ ],
+ "steps": [
+  {
+   "step": "as_file",
+   "result": "{'FINISHED'}",
+   "ms": 104.0,
+   "size": {
+    "bones": 53,
+    "deform": 6,
+    "bendy_deform": 6,
+    "constraints": 48,
+    "drivers": 53,
+    "drivers_reading_bone_transform": 38,
+    "drivers_reading_props_only": 15
+   },
+   "constraint_types": {
+    "COPY_TRANSFORMS": 11,
+    "ARMATURE": 8,
+    "STRETCH_TO": 7,
+    "TRANSFORM": 6,
+    "LIMIT_SCALE": 5,
+    "COPY_LOCATION": 3,
+    "DAMPED_TRACK": 3,
+    "COPY_SCALE": 2,
+    "IK": 1,
+    "LIMIT_ROTATION": 1,
+    "LIMIT_DISTANCE": 1
+   },
+   "driver_targets": {
+    "bbone_scalein": 12,
+    "bbone_scaleout": 12,
+    "constraint.influence": 7,
+    "bbone_easeout": 6,
+    "constraint.weight": 6,
+    "bbone_easein": 5,
+    "ik_stretch": 2,
+    "constraint.to_min_y_rot": 1,
+    "hide": 1,
+    "constraint.distance": 1
+   },
+   "hops_max": 7,
+   "hops_median": 7.0,
+   "deform_over4": 6,
+   "n_deform": 6,
+   "hist": {
+    "7": 6
+   },
+   "deepest_path": "DEF-Thigh_1.L -con:STRETCH_TO:Stretch To-> STR-Thigh_2.L -parent-> STR-H-Thigh_2.L -con:COPY_TRANSFORMS:Copy Transforms (Last)-> STR-Knee_1.L -parent-> P-STR-Knee_1.L -con:ARMATURE:Armature-> Knee.L -parent-> Thigh.L -con:COPY_TRANSFORMS:Copy Transforms IK-> IK-M-Thigh.L -ikchain:IK-M-Knee.L-> IK-M-Foot.L -parent-> RIK-Foot.L -con:COPY_LOCATION:Copy Location (RIK)-> RIK-Toes.L -parent-> HeelPivot.L -parent-> OUTER-IK-Foot.L -parent-> FRONT-Foot.L -con:TRANSFORM:Transform (Toe Roll)-> ROLL-M-Foot.L -parent-> IK-Foot.L -parent-> root",
+   "warnings": [
+    "Bad Bone Colors",
+    "Missing Parent",
+    "Python Auto-Run Disabled",
+    "Unused Bone Collection"
+   ],
+   "warning_details": [
+    [
+     "Missing Parent",
+     "Thigh.L",
+     "Parent switch target not found: \"TORSO-Spine\". Specify a parent bone in the Parenting parameters."
+    ],
+    [
+     "Python Auto-Run Disabled",
+     "",
+     "The rig's drivers and UI require Python execution to be allowed."
+    ]
+   ],
+   "rest": {
+    "deform_rest_max_mm": 0.0049,
+    "deform_rest_max_deg": 0.0,
+    "worst": "DEF-Knee_1.L"
+   },
+   "motion": {
+    "ankle_to_ik_control_mm": 0.001,
+    "ankle_rest_to_control_rest_mm": 0.0,
+    "ankle_moved_mm": 150.0,
+    "foot_turned_deg": 25.14
+   },
+   "properties": [
+    "fk_hinge_left_leg",
+    "ik_left_leg",
+    "ik_pole_follow_left_leg",
+    "ik_stretch_left_leg"
+   ],
+   "deform_names": [
+    "DEF-Thigh_1.L",
+    "DEF-Thigh_2.L",
+    "DEF-Knee_1.L",
+    "DEF-Knee_2.L",
+    "DEF-Foot.L",
+    "DEF-Toes.L"
+   ],
+   "visible_bones": 8,
+   "saved": "<work>/engines/cloudrig/review/tmp/light_leg_0.blend"
+  },
+  {
+   "step": "stretch_segments_1",
+   "result": "{'FINISHED'}",
+   "ms": 54.8,
+   "size": {
+    "bones": 47,
+    "deform": 4,
+    "bendy_deform": 4,
+    "constraints": 38,
+    "drivers": 41,
+    "drivers_reading_bone_transform": 26,
+    "drivers_reading_props_only": 15
+   },
+   "constraint_types": {
+    "ARMATURE": 8,
+    "COPY_TRANSFORMS": 7,
+    "TRANSFORM": 6,
+    "STRETCH_TO": 5,
+    "LIMIT_SCALE": 3,
+    "COPY_LOCATION": 3,
+    "COPY_SCALE": 2,
+    "IK": 1,
+    "LIMIT_ROTATION": 1,
+    "LIMIT_DISTANCE": 1,
+    "DAMPED_TRACK": 1
+   },
+   "driver_targets": {
+    "bbone_scalein": 8,
+    "bbone_scaleout": 8,
+    "constraint.influence": 7,
+    "constraint.weight": 6,
+    "bbone_easeout": 4,
+    "bbone_easein": 3,
+    "ik_stretch": 2,
+    "constraint.to_min_y_rot": 1,
+    "hide": 1,
+    "constraint.distance": 1
+   },
+   "hops_max": 7,
+   "hops_median": 6.5,
+   "deform_over4": 4,
+   "n_deform": 4,
+   "hist": {
+    "6": 2,
+    "7": 2
+   },
+   "deepest_path": "DEF-Foot.L -con:STRETCH_TO:Stretch To-> STR-Toes.L -parent-> P-STR-Toes.L -con:ARMATURE:Armature-> Toes.L -con:COPY_TRANSFORMS:Copy Transforms FK-> FK-Toes.L -con:ARMATURE:Armature (Toe FK/IK)-> IK-M-Toes.L -con:COPY_LOCATION:Copy Location-> IK-M-Foot.L -parent-> RIK-Foot.L -con:COPY_LOCATION:Copy Location (RIK)-> RIK-Toes.L -parent-> HeelPivot.L -parent-> OUTER-IK-Foot.L -parent-> FRONT-Foot.L -con:TRANSFORM:Transform (Toe Roll)-> ROLL-M-Foot.L -parent-> IK-Foot.L -parent-> root",
+   "warnings": [
+    "Bad Bone Colors",
+    "Missing Parent",
+    "Python Auto-Run Disabled",
+    "Unused Bone Collection"
+   ],
+   "warning_details": [
+    [
+     "Missing Parent",
+     "Thigh.L",
+     "Parent switch target not found: \"TORSO-Spine\". Specify a parent bone in the Parenting parameters."
+    ],
+    [
+     "Python Auto-Run Disabled",
+     "",
+     "The rig's drivers and UI require Python execution to be allowed."
+    ]
+   ],
+   "rest": {
+    "deform_rest_max_mm": 0.0049,
+    "deform_rest_max_deg": 0.0,
+    "worst": "DEF-Knee.L"
+   },
+   "motion": {
+    "ankle_to_ik_control_mm": 0.001,
+    "ankle_rest_to_control_rest_mm": 0.0,
+    "ankle_moved_mm": 150.0,
+    "foot_turned_deg": 25.14
+   },
+   "properties": [
+    "fk_hinge_left_leg",
+    "ik_left_leg",
+    "ik_pole_follow_left_leg",
+    "ik_stretch_left_leg"
+   ],
+   "deform_names": [
+    "DEF-Thigh.L",
+    "DEF-Knee.L",
+    "DEF-Foot.L",
+    "DEF-Toes.L"
+   ],
+   "visible_bones": 8,
+   "saved": "<work>/engines/cloudrig/review/tmp/light_leg_1.blend"
+  },
+  {
+   "step": "bbone_density_0 (no bendy segments)",
+   "result": "{'FINISHED'}",
+   "ms": 52.8,
+   "size": {
+    "bones": 43,
+    "deform": 4,
+    "bendy_deform": 0,
+    "constraints": 41,
+    "drivers": 18,
+    "drivers_reading_bone_transform": 3,
+    "drivers_reading_props_only": 15
+   },
+   "constraint_types": {
+    "COPY_TRANSFORMS": 7,
+    "COPY_SCALE": 6,
+    "TRANSFORM": 6,
+    "STRETCH_TO": 5,
+    "COPY_ROTATION": 4,
+    "LIMIT_SCALE": 3,
+    "COPY_LOCATION": 3,
+    "ARMATURE": 3,
+    "IK": 1,
+    "LIMIT_ROTATION": 1,
+    "LIMIT_DISTANCE": 1,
+    "DAMPED_TRACK": 1
+   },
+   "driver_targets": {
+    "constraint.influence": 7,
+    "constraint.weight": 6,
+    "ik_stretch": 2,
+    "constraint.to_min_y_rot": 1,
+    "hide": 1,
+    "constraint.distance": 1
+   },
+   "hops_max": 6,
+   "hops_median": 6.0,
+   "deform_over4": 4,
+   "n_deform": 4,
+   "hist": {
+    "6": 4
+   },
+   "deepest_path": "DEF-Thigh.L -con:COPY_SCALE:Copy Scale-> STR-Thigh.L -drv:to_min_y_rot[0]-> Thigh.L -con:COPY_TRANSFORMS:Copy Transforms IK-> IK-M-Thigh.L -ikchain:IK-M-Knee.L-> IK-M-Foot.L -parent-> RIK-Foot.L -con:COPY_LOCATION:Copy Location (RIK)-> RIK-Toes.L -parent-> HeelPivot.L -parent-> OUTER-IK-Foot.L -parent-> FRONT-Foot.L -con:TRANSFORM:Transform (Toe Roll)-> ROLL-M-Foot.L -parent-> IK-Foot.L -parent-> root",
+   "warnings": [
+    "Bad Bone Colors",
+    "Missing Parent",
+    "Python Auto-Run Disabled",
+    "Unused Bone Collection"
+   ],
+   "warning_details": [
+    [
+     "Missing Parent",
+     "Thigh.L",
+     "Parent switch target not found: \"TORSO-Spine\". Specify a parent bone in the Parenting parameters."
+    ],
+    [
+     "Python Auto-Run Disabled",
+     "",
+     "The rig's drivers and UI require Python execution to be allowed."
+    ]
+   ],
+   "rest": {
+    "deform_rest_max_mm": 0.003,
+    "deform_rest_max_deg": 3.865,
+    "worst": "DEF-Foot.L"
+   },
+   "motion": {
+    "ankle_to_ik_control_mm": 0.001,
+    "ankle_rest_to_control_rest_mm": 0.0,
+    "ankle_moved_mm": 150.0,
+    "foot_turned_deg": 25.29
+   },
+   "properties": [
+    "fk_hinge_left_leg",
+    "ik_left_leg",
+    "ik_pole_follow_left_leg",
+    "ik_stretch_left_leg"
+   ],
+   "deform_names": [
+    "DEF-Thigh.L",
+    "DEF-Knee.L",
+    "DEF-Foot.L",
+    "DEF-Toes.L"
+   ],
+   "visible_bones": 8,
+   "saved": "<work>/engines/cloudrig/review/tmp/light_leg_2.blend"
+  },
+  {
+   "step": "parent_switching_off",
+   "result": "{'FINISHED'}",
+   "ms": 51.4,
+   "size": {
+    "bones": 43,
+    "deform": 4,
+    "bendy_deform": 0,
+    "constraints": 41,
+    "drivers": 18,
+    "drivers_reading_bone_transform": 3,
+    "drivers_reading_props_only": 15
+   },
+   "constraint_types": {
+    "COPY_TRANSFORMS": 7,
+    "COPY_SCALE": 6,
+    "TRANSFORM": 6,
+    "STRETCH_TO": 5,
+    "COPY_ROTATION": 4,
+    "LIMIT_SCALE": 3,
+    "COPY_LOCATION": 3,
+    "ARMATURE": 3,
+    "IK": 1,
+    "LIMIT_ROTATION": 1,
+    "LIMIT_DISTANCE": 1,
+    "DAMPED_TRACK": 1
+   },
+   "driver_targets": {
+    "constraint.influence": 7,
+    "constraint.weight": 6,
+    "ik_stretch": 2,
+    "constraint.to_min_y_rot": 1,
+    "hide": 1,
+    "constraint.distance": 1
+   },
+   "hops_max": 6,
+   "hops_median": 6.0,
+   "deform_over4": 4,
+   "n_deform": 4,
+   "hist": {
+    "6": 4
+   },
+   "deepest_path": "DEF-Thigh.L -con:COPY_SCALE:Copy Scale-> STR-Thigh.L -drv:to_min_y_rot[0]-> Thigh.L -con:COPY_TRANSFORMS:Copy Transforms IK-> IK-M-Thigh.L -ikchain:IK-M-Knee.L-> IK-M-Foot.L -parent-> RIK-Foot.L -con:COPY_LOCATION:Copy Location (RIK)-> RIK-Toes.L -parent-> HeelPivot.L -parent-> OUTER-IK-Foot.L -parent-> FRONT-Foot.L -con:TRANSFORM:Transform (Toe Roll)-> ROLL-M-Foot.L -parent-> IK-Foot.L -parent-> root",
+   "warnings": [
+    "Bad Bone Colors",
+    "Python Auto-Run Disabled",
+    "Unused Bone Collection"
+   ],
+   "warning_details": [
+    [
+     "Python Auto-Run Disabled",
+     "",
+     "The rig's drivers and UI require Python execution to be allowed."
+    ]
+   ],
+   "rest": {
+    "deform_rest_max_mm": 0.003,
+    "deform_rest_max_deg": 3.865,
+    "worst": "DEF-Foot.L"
+   },
+   "motion": {
+    "ankle_to_ik_control_mm": 0.001,
+    "ankle_rest_to_control_rest_mm": 0.0,
+    "ankle_moved_mm": 150.0,
+    "foot_turned_deg": 25.29
+   },
+   "properties": [
+    "fk_hinge_left_leg",
+    "ik_left_leg",
+    "ik_pole_follow_left_leg",
+    "ik_stretch_left_leg"
+   ],
+   "deform_names": [
+    "DEF-Thigh.L",
+    "DEF-Knee.L",
+    "DEF-Foot.L",
+    "DEF-Toes.L"
+   ],
+   "visible_bones": 8,
+   "saved": "<work>/engines/cloudrig/review/tmp/light_leg_3.blend"
+  },
+  {
+   "step": "fk_hinge_off_and_no_fk_root",
+   "result": "{'FINISHED'}",
+   "ms": 51.3,
+   "size": {
+    "bones": 42,
+    "deform": 4,
+    "bendy_deform": 0,
+    "constraints": 38,
+    "drivers": 16,
+    "drivers_reading_bone_transform": 3,
+    "drivers_reading_props_only": 13
+   },
+   "constraint_types": {
+    "COPY_TRANSFORMS": 7,
+    "TRANSFORM": 6,
+    "COPY_SCALE": 5,
+    "STRETCH_TO": 5,
+    "COPY_ROTATION": 4,
+    "LIMIT_SCALE": 3,
+    "COPY_LOCATION": 2,
+    "ARMATURE": 2,
+    "IK": 1,
+    "LIMIT_ROTATION": 1,
+    "LIMIT_DISTANCE": 1,
+    "DAMPED_TRACK": 1
+   },
+   "driver_targets": {
+    "constraint.influence": 7,
+    "constraint.weight": 4,
+    "ik_stretch": 2,
+    "constraint.to_min_y_rot": 1,
+    "hide": 1,
+    "constraint.distance": 1
+   },
+   "hops_max": 6,
+   "hops_median": 6.0,
+   "deform_over4": 4,
+   "n_deform": 4,
+   "hist": {
+    "6": 4
+   },
+   "deepest_path": "DEF-Thigh.L -con:COPY_SCALE:Copy Scale-> STR-Thigh.L -drv:to_min_y_rot[0]-> Thigh.L -con:COPY_TRANSFORMS:Copy Transforms IK-> IK-M-Thigh.L -ikchain:IK-M-Knee.L-> IK-M-Foot.L -parent-> RIK-Foot.L -con:COPY_LOCATION:Copy Location (RIK)-> RIK-Toes.L -parent-> HeelPivot.L -parent-> OUTER-IK-Foot.L -parent-> FRONT-Foot.L -con:TRANSFORM:Transform (Toe Roll)-> ROLL-M-Foot.L -parent-> IK-Foot.L -parent-> root",
+   "warnings": [
+    "Bad Bone Colors",
+    "Python Auto-Run Disabled",
+    "Unused Bone Collection"
+   ],
+   "warning_details": [
+    [
+     "Python Auto-Run Disabled",
+     "",
+     "The rig's drivers and UI require Python execution to be allowed."
+    ]
+   ],
+   "rest": {
+    "deform_rest_max_mm": 0.003,
+    "deform_rest_max_deg": 3.865,
+    "worst": "DEF-Foot.L"
+   },
+   "motion": {
+    "ankle_to_ik_control_mm": 0.001,
+    "ankle_rest_to_control_rest_mm": 0.0,
+    "ankle_moved_mm": 150.0,
+    "foot_turned_deg": 25.29
+   },
+   "properties": [
+    "ik_left_leg",
+    "ik_pole_follow_left_leg",
+    "ik_stretch_left_leg"
+   ],
+   "deform_names": [
+    "DEF-Thigh.L",
+    "DEF-Knee.L",
+    "DEF-Foot.L",
+    "DEF-Toes.L"
+   ],
+   "visible_bones": 8,
+   "saved": "<work>/engines/cloudrig/review/tmp/light_leg_4.blend"
+  },
+  {
+   "step": "foot_roll_off",
+   "result": "{'FINISHED'}",
+   "ms": 49.0,
+   "size": {
+    "bones": 35,
+    "deform": 4,
+    "bendy_deform": 0,
+    "constraints": 30,
+    "drivers": 16,
+    "drivers_reading_bone_transform": 3,
+    "drivers_reading_props_only": 13
+   },
+   "constraint_types": {
+    "COPY_TRANSFORMS": 7,
+    "COPY_SCALE": 5,
+    "STRETCH_TO": 5,
+    "COPY_ROTATION": 4,
+    "LIMIT_SCALE": 3,
+    "ARMATURE": 2,
+    "TRANSFORM": 1,
+    "IK": 1,
+    "LIMIT_DISTANCE": 1,
+    "DAMPED_TRACK": 1
+   },
+   "driver_targets": {
+    "constraint.influence": 7,
+    "constraint.weight": 4,
+    "ik_stretch": 2,
+    "constraint.to_min_y_rot": 1,
+    "hide": 1,
+    "constraint.distance": 1
+   },
+   "hops_max": 5,
+   "hops_median": 5.0,
+   "deform_over4": 4,
+   "n_deform": 4,
+   "hist": {
+    "5": 4
+   },
+   "deepest_path": "DEF-Thigh.L -con:COPY_SCALE:Copy Scale-> STR-Thigh.L -drv:to_min_y_rot[0]-> Thigh.L -con:COPY_TRANSFORMS:Copy Transforms IK-> IK-M-Thigh.L -ikchain:IK-M-Knee.L-> IK-M-Foot.L -drv:distance[0]-> SCALE-Knee.L -parent-> SCALE-Thigh.L -parent-> ROOT-Thigh.L -parent-> root",
+   "warnings": [
+    "Bad Bone Colors",
+    "Python Auto-Run Disabled",
+    "Unused Bone Collection",
+    "Unused Custom Shape"
+   ],
+   "warning_details": [
+    [
+     "Unused Custom Shape",
+     "",
+     "Custom Shape \"WGT-Heel\" is not used by any bones."
+    ],
+    [
+     "Python Auto-Run Disabled",
+     "",
+     "The rig's drivers and UI require Python execution to be allowed."
+    ]
+   ],
+   "rest": {
+    "deform_rest_max_mm": 0.0011,
+    "deform_rest_max_deg": 3.865,
+    "worst": "DEF-Foot.L"
+   },
+   "motion": {
+    "ankle_to_ik_control_mm": 0.001,
+    "ankle_rest_to_control_rest_mm": 0.0,
+    "ankle_moved_mm": 150.0,
+    "foot_turned_deg": 25.29
+   },
+   "properties": [
+    "ik_left_leg",
+    "ik_pole_follow_left_leg",
+    "ik_stretch_left_leg"
+   ],
+   "deform_names": [
+    "DEF-Thigh.L",
+    "DEF-Knee.L",
+    "DEF-Foot.L",
+    "DEF-Toes.L"
+   ],
+   "visible_bones": 8,
+   "saved": "<work>/engines/cloudrig/review/tmp/light_leg_5.blend"
+  },
+  {
+   "step": "single_axis_joint_off",
+   "result": "{'FINISHED'}",
+   "ms": 49.8,
+   "size": {
+    "bones": 35,
+    "deform": 4,
+    "bendy_deform": 0,
+    "constraints": 30,
+    "drivers": 16,
+    "drivers_reading_bone_transform": 3,
+    "drivers_reading_props_only": 13
+   },
+   "constraint_types": {
+    "COPY_TRANSFORMS": 7,
+    "COPY_SCALE": 5,
+    "STRETCH_TO": 5,
+    "COPY_ROTATION": 4,
+    "LIMIT_SCALE": 3,
+    "ARMATURE": 2,
+    "TRANSFORM": 1,
+    "IK": 1,
+    "LIMIT_DISTANCE": 1,
+    "DAMPED_TRACK": 1
+   },
+   "driver_targets": {
+    "constraint.influence": 7,
+    "constraint.weight": 4,
+    "ik_stretch": 2,
+    "constraint.to_min_y_rot": 1,
+    "hide": 1,
+    "constraint.distance": 1
+   },
+   "hops_max": 5,
+   "hops_median": 5.0,
+   "deform_over4": 4,
+   "n_deform": 4,
+   "hist": {
+    "5": 4
+   },
+   "deepest_path": "DEF-Thigh.L -con:COPY_SCALE:Copy Scale-> STR-Thigh.L -drv:to_min_y_rot[0]-> Thigh.L -con:COPY_TRANSFORMS:Copy Transforms IK-> IK-M-Thigh.L -ikchain:IK-M-Knee.L-> IK-M-Foot.L -drv:distance[0]-> SCALE-Knee.L -parent-> SCALE-Thigh.L -parent-> ROOT-Thigh.L -parent-> root",
+   "warnings": [
+    "Bad Bone Colors",
+    "Python Auto-Run Disabled",
+    "Unused Bone Collection",
+    "Unused Custom Shape"
+   ],
+   "warning_details": [
+    [
+     "Unused Custom Shape",
+     "",
+     "Custom Shape \"WGT-Heel\" is not used by any bones."
+    ],
+    [
+     "Python Auto-Run Disabled",
+     "",
+     "The rig's drivers and UI require Python execution to be allowed."
+    ]
+   ],
+   "rest": {
+    "deform_rest_max_mm": 0.003,
+    "deform_rest_max_deg": 3.865,
+    "worst": "DEF-Foot.L"
+   },
+   "motion": {
+    "ankle_to_ik_control_mm": 0.001,
+    "ankle_rest_to_control_rest_mm": 0.0,
+    "ankle_moved_mm": 150.0,
+    "foot_turned_deg": 25.29
+   },
+   "properties": [
+    "ik_left_leg",
+    "ik_pole_follow_left_leg",
+    "ik_stretch_left_leg"
+   ],
+   "deform_names": [
+    "DEF-Thigh.L",
+    "DEF-Knee.L",
+    "DEF-Foot.L",
+    "DEF-Toes.L"
+   ],
+   "visible_bones": 8,
+   "saved": "<work>/engines/cloudrig/review/tmp/light_leg_6.blend"
+  },
+  {
+   "step": "no_ik_pole",
+   "result": "{'FINISHED'}",
+   "ms": 50.5,
+   "size": {
+    "bones": 31,
+    "deform": 4,
+    "bendy_deform": 0,
+    "constraints": 27,
+    "drivers": 13,
+    "drivers_reading_bone_transform": 2,
+    "drivers_reading_props_only": 11
+   },
+   "constraint_types": {
+    "COPY_TRANSFORMS": 7,
+    "COPY_SCALE": 5,
+    "COPY_ROTATION": 4,
+    "STRETCH_TO": 4,
+    "LIMIT_SCALE": 3,
+    "TRANSFORM": 1,
+    "IK": 1,
+    "LIMIT_DISTANCE": 1,
+    "ARMATURE": 1
+   },
+   "driver_targets": {
+    "constraint.influence": 7,
+    "constraint.weight": 2,
+    "ik_stretch": 2,
+    "constraint.to_min_y_rot": 1,
+    "constraint.distance": 1
+   },
+   "hops_max": 5,
+   "hops_median": 5.0,
+   "deform_over4": 4,
+   "n_deform": 4,
+   "hist": {
+    "5": 4
+   },
+   "deepest_path": "DEF-Thigh.L -con:COPY_SCALE:Copy Scale-> STR-Thigh.L -drv:to_min_y_rot[0]-> Thigh.L -con:COPY_TRANSFORMS:Copy Transforms IK-> IK-M-Thigh.L -ikchain:IK-M-Knee.L-> IK-M-Foot.L -drv:distance[0]-> SCALE-Knee.L -parent-> SCALE-Thigh.L -parent-> ROOT-Thigh.L -parent-> root",
+   "warnings": [
+    "Bad Bone Colors",
+    "IK without Pole or Axis Locks",
+    "Python Auto-Run Disabled",
+    "Unused Bone Collection",
+    "Unused Custom Shape"
+   ],
+   "warning_details": [
+    [
+     "IK without Pole or Axis Locks",
+     "Thigh.L",
+     "An IK chain without an IK pole must use rotation axis locks."
+    ],
+    [
+     "Unused Custom Shape",
+     "",
+     "Custom Shape \"WGT-Heel\" is not used by any bones."
+    ],
+    [
+     "Unused Custom Shape",
+     "",
+     "Custom Shape \"WGT-Line\" is not used by any bones."
+    ],
+    [
+     "Unused Custom Shape",
+     "",
+     "Custom Shape \"WGT-Pole\" is not used by any bones."
+    ],
+    [
+     "Python Auto-Run Disabled",
+     "",
+     "The rig's drivers and UI require Python execution to be allowed."
+    ]
+   ],
+   "rest": {
+    "deform_rest_max_mm": 0.003,
+    "deform_rest_max_deg": 3.865,
+    "worst": "DEF-Foot.L"
+   },
+   "motion": {
+    "ankle_to_ik_control_mm": 0.001,
+    "ankle_rest_to_control_rest_mm": 0.0,
+    "ankle_moved_mm": 150.0,
+    "foot_turned_deg": 25.29
+   },
+   "properties": [
+    "ik_left_leg",
+    "ik_stretch_left_leg"
+   ],
+   "deform_names": [
+    "DEF-Thigh.L",
+    "DEF-Knee.L",
+    "DEF-Foot.L",
+    "DEF-Toes.L"
+   ],
+   "visible_bones": 6,
+   "saved": "<work>/engines/cloudrig/review/tmp/light_leg_7.blend"
+  }
+ ]
+}

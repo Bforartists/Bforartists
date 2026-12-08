@@ -1,0 +1,219 @@
+{
+ "scenario": "rb_keyed_same",
+ "baseline_summary": {
+  "bones": 98,
+  "deform": 25,
+  "constraints": 84,
+  "drivers": 100,
+  "objects": 25,
+  "shapes": 23,
+  "switch": {
+   "Ctrl_Hand_IK_Left": 1.0,
+   "Ctrl_Hand_IK_Right": 1.0,
+   "Ctrl_Foot_IK_Left": 1.0,
+   "Ctrl_Foot_IK_Right": 1.0
+  },
+  "mr_control_rig": true
+ },
+ "baseline_state": {
+  "animation_data": true,
+  "action": "MX RIG BIPED LightAction",
+  "actions": {
+   "MX RIG BIPED LightAction": {
+    "users": 1,
+    "fake_user": false,
+    "fcurves": 106
+   }
+  }
+ },
+ "stripped_summary": {
+  "bones": 25,
+  "deform": 25,
+  "constraints": 0,
+  "drivers": 0,
+  "objects": 2,
+  "shapes": 0,
+  "switch": {
+   "Ctrl_Hand_IK_Left": null,
+   "Ctrl_Hand_IK_Right": null,
+   "Ctrl_Foot_IK_Left": null,
+   "Ctrl_Foot_IK_Right": null
+  },
+  "mr_control_rig": false
+ },
+ "make_rig": {
+  "result": "{'FINISHED'}",
+  "ms_rough": 53.2
+ },
+ "after_summary": {
+  "bones": 98,
+  "deform": 25,
+  "constraints": 84,
+  "drivers": 100,
+  "objects": 33,
+  "shapes": 31,
+  "switch": {
+   "Ctrl_Hand_IK_Left": 0.0,
+   "Ctrl_Hand_IK_Right": 0.0,
+   "Ctrl_Foot_IK_Left": 0.0,
+   "Ctrl_Foot_IK_Right": 0.0
+  },
+  "mr_control_rig": true
+ },
+ "after_state": {
+  "animation_data": true,
+  "action": null,
+  "actions": {
+   "MX RIG BIPED LightAction": {
+    "users": 0,
+    "fake_user": false,
+    "fcurves": 106
+   }
+  }
+ },
+ "same_object": true,
+ "geometry_vs_baseline": {
+  "only_in_first": [],
+  "only_in_second": [],
+  "max_head_tail_mm": 0.0
+ },
+ "geometry_vs_baseline_deform_only": {
+  "only_in_first": [],
+  "only_in_second": null,
+  "max_head_tail_mm": 0.0
+ },
+ "weights_vs_baseline": {
+  "max_weight_diff": 0.0,
+  "n_entries_changed": 0
+ },
+ "action_datablock_still_in_session": true,
+ "reassigned": true,
+ "fcurves_resolve_ok_bad": [
+  106,
+  0
+ ],
+ "switch_values_after_rebuild_before_frame_eval": {
+  "Ctrl_Hand_IK_Left": 0.0,
+  "Ctrl_Hand_IK_Right": 0.0,
+  "Ctrl_Foot_IK_Left": 0.0,
+  "Ctrl_Foot_IK_Right": 0.0
+ },
+ "deform_diff_vs_baseline_after_reassign": {
+  "max_translation_mm": 0.008,
+  "max_rotation_deg": 0.0,
+  "missing": []
+ },
+ "action_state_after_reassign": {
+  "animation_data": true,
+  "action": "MX RIG BIPED LightAction",
+  "actions": {
+   "MX RIG BIPED LightAction": {
+    "users": 1,
+    "fake_user": false,
+    "fcurves": 106
+   }
+  }
+ },
+ "posed_mesh_vs_baseline_mm_frame11_frame21": [
+  0.001,
+  0.0
+ ],
+ "mesh_rest_shift_mm_vs_original_rest": 0.0,
+ "deform_rest_shift_mm_vs_original": {
+  "max_translation_mm": 0.0,
+  "max_rotation_deg": 0.0,
+  "missing": []
+ },
+ "after_save_reload_state": {
+  "animation_data": true,
+  "action": null,
+  "actions": {}
+ },
+ "action_in_file_after_reload": false,
+ "all_constraints": [
+  "Ctrl_ArmPole_IK_Left:Child Of:CHILD_OF",
+  "Ctrl_ArmPole_IK_Right:Child Of:CHILD_OF",
+  "Ctrl_Arm_FK_Left:Copy Location:COPY_LOCATION",
+  "Ctrl_Arm_FK_Right:Copy Location:COPY_LOCATION",
+  "Ctrl_Foot_IK_Left:Child Of:CHILD_OF",
+  "Ctrl_Foot_IK_Right:Child Of:CHILD_OF",
+  "Ctrl_Hand_IK_Left:Child Of:CHILD_OF",
+  "Ctrl_Hand_IK_Right:Child Of:CHILD_OF",
+  "Ctrl_LegPole_IK_Left:Child Of:CHILD_OF",
+  "Ctrl_LegPole_IK_Right:Child Of:CHILD_OF",
+  "FootHeelIn_Left:Limit Rotation:LIMIT_ROTATION",
+  "FootHeelIn_Left:Transformation:TRANSFORM",
+  "FootHeelIn_Right:Limit Rotation:LIMIT_ROTATION",
+  "FootHeelIn_Right:Transformation:TRANSFORM",
+  "FootHeelMid_Left:Limit Rotation:LIMIT_ROTATION",
+  "FootHeelMid_Left:Transformation:TRANSFORM",
+  "FootHeelMid_Right:Limit Rotation:LIMIT_ROTATION",
+  "FootHeelMid_Right:Transformation:TRANSFORM",
+  "FootHeelOut_Left:Limit Rotation:LIMIT_ROTATION",
+  "FootHeelOut_Left:Transformation:TRANSFORM",
+  "FootHeelOut_Right:Limit Rotation:LIMIT_ROTATION",
+  "FootHeelOut_Right:Transformation:TRANSFORM",
+  "Foot_IK_Left:Copy Location:COPY_LOCATION",
+  "Foot_IK_Left:Copy Scale:COPY_SCALE",
+  "Foot_IK_Left:Locked Track:LOCKED_TRACK",
+  "Foot_IK_Left:TrackTo:TRACK_TO",
+  "Foot_IK_Right:Copy Location:COPY_LOCATION",
+  "Foot_IK_Right:Copy Scale:COPY_SCALE",
+  "Foot_IK_Right:Locked Track:LOCKED_TRACK",
+  "Foot_IK_Right:TrackTo:TRACK_TO",
+  "ForeArm_IK_Left:IK:IK",
+  "ForeArm_IK_Right:IK:IK",
+  "Leg_IK_Left:IK:IK",
+  "Leg_IK_Right:IK:IK",
+  "Toe01_IK_Left:Copy Transforms:COPY_TRANSFORMS",
+  "Toe01_IK_Right:Copy Transforms:COPY_TRANSFORMS",
+  "Toe02_Left:Copy CopyRotation:COPY_ROTATION",
+  "Toe02_Right:Copy CopyRotation:COPY_ROTATION",
+  "ToeEnd_Left:Limit Rotation:LIMIT_ROTATION",
+  "ToeEnd_Left:Transformation:TRANSFORM",
+  "ToeEnd_Right:Limit Rotation:LIMIT_ROTATION",
+  "ToeEnd_Right:Transformation:TRANSFORM",
+  "ToeTrack_Left:TrackTo:TRACK_TO",
+  "ToeTrack_Right:TrackTo:TRACK_TO",
+  "mixamorig:Head:Copy Transforms:COPY_TRANSFORMS",
+  "mixamorig:Hips:Copy Transforms:COPY_TRANSFORMS",
+  "mixamorig:LeftArm:FK_Follow:COPY_TRANSFORMS",
+  "mixamorig:LeftArm:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:LeftFoot:FK_follow:COPY_TRANSFORMS",
+  "mixamorig:LeftFoot:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:LeftForeArm:FK_Follow:COPY_TRANSFORMS",
+  "mixamorig:LeftForeArm:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:LeftHand:FK_Follow:COPY_ROTATION",
+  "mixamorig:LeftHand:IK_follow:COPY_ROTATION",
+  "mixamorig:LeftLeg:FK_follow:COPY_TRANSFORMS",
+  "mixamorig:LeftLeg:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:LeftShoulder:Copy Transforms:COPY_TRANSFORMS",
+  "mixamorig:LeftToeBase:FK_Rot_follow:COPY_ROTATION",
+  "mixamorig:LeftToeBase:FK_Scale_follow:COPY_SCALE",
+  "mixamorig:LeftToeBase:IK_Rot_follow:COPY_ROTATION",
+  "mixamorig:LeftToeBase:IK_Scale_follow:COPY_SCALE",
+  "mixamorig:LeftUpLeg:FK_follow:COPY_TRANSFORMS",
+  "mixamorig:LeftUpLeg:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:Neck:Copy Transforms:COPY_TRANSFORMS",
+  "mixamorig:RightArm:FK_Follow:COPY_TRANSFORMS",
+  "mixamorig:RightArm:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:RightFoot:FK_follow:COPY_TRANSFORMS",
+  "mixamorig:RightFoot:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:RightForeArm:FK_Follow:COPY_TRANSFORMS",
+  "mixamorig:RightForeArm:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:RightHand:FK_Follow:COPY_ROTATION",
+  "mixamorig:RightHand:IK_follow:COPY_ROTATION",
+  "mixamorig:RightLeg:FK_follow:COPY_TRANSFORMS",
+  "mixamorig:RightLeg:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:RightShoulder:Copy Transforms:COPY_TRANSFORMS",
+  "mixamorig:RightToeBase:FK_Rot_follow:COPY_ROTATION",
+  "mixamorig:RightToeBase:FK_Scale_follow:COPY_SCALE",
+  "mixamorig:RightToeBase:IK_Rot_follow:COPY_ROTATION",
+  "mixamorig:RightToeBase:IK_Scale_follow:COPY_SCALE",
+  "mixamorig:RightUpLeg:FK_follow:COPY_TRANSFORMS",
+  "mixamorig:RightUpLeg:IK_follow:COPY_TRANSFORMS",
+  "mixamorig:Spine1:Copy Transforms:COPY_TRANSFORMS",
+  "mixamorig:Spine2:Copy Transforms:COPY_TRANSFORMS",
+  "mixamorig:Spine:Copy Transforms:COPY_TRANSFORMS"
+ ]
+}

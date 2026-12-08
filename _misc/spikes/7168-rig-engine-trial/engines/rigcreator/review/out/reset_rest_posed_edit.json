@@ -1,0 +1,15 @@
+{
+ "how": "posed",
+ "edit": "edit",
+ "file_rest_fidelity_mm_scale": [
+  0.445,
+  0.00036,
+  "def_arm_DOWN_R.001"
+ ],
+ "after_press_rest_fidelity_mm_scale": [
+  9.069,
+  0.04867,
+  "def_leg_DOWN_L.002"
+ ],
+ "action_assigned": true
+}

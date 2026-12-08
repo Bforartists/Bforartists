@@ -1,0 +1,22 @@
+{
+ "pressed_at_frame_1": {
+  "max_translation_mm": 0.0,
+  "max_rotation_deg": 0.0,
+  "missing": []
+ },
+ "pressed_at_frame_11": {
+  "max_translation_mm": 21.37,
+  "max_rotation_deg": 11.807,
+  "missing": []
+ },
+ "pressed_at_frame_21": {
+  "max_translation_mm": 42.891,
+  "max_rotation_deg": 23.827,
+  "missing": []
+ },
+ "pressed_at_zeroed_pose_no_action": {
+  "max_translation_mm": 0.0,
+  "max_rotation_deg": 0.0,
+  "missing": []
+ }
+}

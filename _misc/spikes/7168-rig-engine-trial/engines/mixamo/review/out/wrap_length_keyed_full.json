@@ -1,0 +1,119 @@
+{
+ "mode": [
+  "wrap",
+  "length",
+  "keyed",
+  "full",
+  "out/wrap_length_keyed_full.json"
+ ],
+ "addon": true,
+ "stripped": {
+  "bones": 25,
+  "constraints": 0,
+  "drivers": 0,
+  "action": "MX RIG BIPED LightAction",
+  "widget_objects": 0,
+  "objects": 2,
+  "mr_control_rig": false
+ },
+ "length_edit_mm": 42.52,
+ "poll_before_press": true,
+ "press": [
+  "FINISHED"
+ ],
+ "press_ms": 41.2,
+ "right_after_press": {
+  "bones": 98,
+  "constraints": 84,
+  "drivers": 100,
+  "action": null,
+  "widget_objects": 31,
+  "objects": 33,
+  "mr_control_rig": true
+ },
+ "action_users_after_press": 0,
+ "switch_after_press": {
+  "Ctrl_Hand_IK_Left": 0.0,
+  "Ctrl_Hand_IK_Right": 0.0,
+  "Ctrl_Foot_IK_Left": 0.0,
+  "Ctrl_Foot_IK_Right": 0.0
+ },
+ "wrapper_total_ms": 45.3,
+ "after": {
+  "bones": 98,
+  "constraints": 84,
+  "drivers": 100,
+  "action": "MX RIG BIPED LightAction",
+  "widget_objects": 31,
+  "objects": 33,
+  "mr_control_rig": true
+ },
+ "settings_differences_after": {},
+ "new_bones": [],
+ "weight_entries_changed": 0,
+ "deform_error_outside_left_leg": {
+  "mm": 0.0115,
+  "deg": 0.0,
+  "worst": [
+   [
+    "mixamorig:LeftForeArm",
+    0.011
+   ],
+   [
+    "mixamorig:RightLeg",
+    0.008
+   ],
+   [
+    "mixamorig:LeftHand",
+    0.004
+   ]
+  ]
+ },
+ "deform_error_left_leg": {
+  "mm": 43.7361,
+  "deg": 1.3411,
+  "worst": [
+   [
+    "mixamorig:LeftLeg",
+    43.736
+   ],
+   [
+    "mixamorig:LeftFoot",
+    42.521
+   ],
+   [
+    "mixamorig:LeftToeBase",
+    42.519
+   ]
+  ]
+ },
+ "left_leg_rotation_error_only": {
+  "1": 0.0,
+  "11": 1.3411,
+  "21": 0.0
+ },
+ "reloaded": {
+  "action": "MX RIG BIPED LightAction",
+  "actions_in_file": [
+   "MX RIG BIPED LightAction"
+  ]
+ },
+ "deform_error_after_reload_vs_before_rebuild": {
+  "mm": 0.0115,
+  "deg": 0.0,
+  "worst": [
+   [
+    "mixamorig:LeftForeArm",
+    0.011
+   ],
+   [
+    "mixamorig:RightLeg",
+    0.008
+   ],
+   [
+    "mixamorig:LeftHand",
+    0.004
+   ]
+  ]
+ }
+}

@@ -1,0 +1,8542 @@
+[
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hips\"].bbone_scalein",
+"bone": "DEF-Hips",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hips",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Hips",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hips\"].bbone_scalein",
+"bone": "DEF-Hips",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hips",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Hips",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hips\"].bbone_scaleout",
+"bone": "DEF-Hips",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Spine",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Spine",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hips\"].bbone_scaleout",
+"bone": "DEF-Hips",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Spine",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Spine",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hips\"].bbone_easein",
+"bone": "DEF-Hips",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hips",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hips",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hips",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hips\"].bbone_easeout",
+"bone": "DEF-Hips",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Spine",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Spine",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Spine",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Spine\"].bbone_scalein",
+"bone": "DEF-Spine",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Spine",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Spine",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Spine\"].bbone_scalein",
+"bone": "DEF-Spine",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Spine",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Spine",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Spine\"].bbone_scaleout",
+"bone": "DEF-Spine",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Chest",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Chest",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Spine\"].bbone_scaleout",
+"bone": "DEF-Spine",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Chest",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Chest",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Spine\"].bbone_easein",
+"bone": "DEF-Spine",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Spine",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Spine",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Spine",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Spine\"].bbone_easeout",
+"bone": "DEF-Spine",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Chest",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Chest",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Chest",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Chest\"].bbone_scalein",
+"bone": "DEF-Chest",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Chest",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Chest",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Chest\"].bbone_scalein",
+"bone": "DEF-Chest",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Chest",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Chest",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Chest\"].bbone_scaleout",
+"bone": "DEF-Chest",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Chest1",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Chest1",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Chest\"].bbone_scaleout",
+"bone": "DEF-Chest",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Chest1",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Chest1",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Chest\"].bbone_easein",
+"bone": "DEF-Chest",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Chest",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Chest",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Chest",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Chest\"].bbone_easeout",
+"bone": "DEF-Chest",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Chest1",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Chest1",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Chest1",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-Hips\"].constraints[\"Copy Transform (IK)\"].influence",
+"bone": "FK-Hips",
+"con": "Copy Transform (IK)",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"Spine_ik\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-Spine\"].constraints[\"Copy Transform (IK)\"].influence",
+"bone": "FK-Spine",
+"con": "Copy Transform (IK)",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"Spine_ik\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-Chest\"].constraints[\"Copy Transform (IK)\"].influence",
+"bone": "FK-Chest",
+"con": "Copy Transform (IK)",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"Spine_ik\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-STR-Hips\"].constraints[\"Stretch To\"].bulge",
+"bone": "IK-STR-Hips",
+"con": "Stretch To",
+"prop": "bulge",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"squash_Spine\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-STR-Spine\"].constraints[\"Stretch To\"].bulge",
+"bone": "IK-STR-Spine",
+"con": "Stretch To",
+"prop": "bulge",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"squash_Spine\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-STR-Chest\"].constraints[\"Stretch To\"].bulge",
+"bone": "IK-STR-Chest",
+"con": "Stretch To",
+"prop": "bulge",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"squash_Spine\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Neck\"].bbone_scalein",
+"bone": "DEF-Neck",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Neck",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Neck",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Neck\"].bbone_scalein",
+"bone": "DEF-Neck",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Neck",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Neck",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Neck\"].bbone_scaleout",
+"bone": "DEF-Neck",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Head",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Head",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Neck\"].bbone_scaleout",
+"bone": "DEF-Neck",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Head",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Head",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Neck\"].bbone_easein",
+"bone": "DEF-Neck",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Neck",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Neck",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Neck",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Neck\"].bbone_easeout",
+"bone": "DEF-Neck",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Head",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Head",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Head",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-HNG-Neck\"].constraints[\"Armature (FK Hinge)\"].targets[0].weight",
+"bone": "FK-HNG-Neck",
+"con": "Armature (FK Hinge)",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"fk_hinge_neck\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-HNG-Neck\"].constraints[\"Armature (FK Hinge)\"].targets[1].weight",
+"bone": "FK-HNG-Neck",
+"con": "Armature (FK Hinge)",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"fk_hinge_neck\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Head\"].bbone_scalein",
+"bone": "DEF-Head",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Head",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Head",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Head\"].bbone_scalein",
+"bone": "DEF-Head",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Head",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Head",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Head\"].bbone_scaleout",
+"bone": "DEF-Head",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Head1",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Head1",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Head\"].bbone_scaleout",
+"bone": "DEF-Head",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Head1",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Head1",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Head\"].bbone_easein",
+"bone": "DEF-Head",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Head",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Head",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Head",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Head\"].bbone_easeout",
+"bone": "DEF-Head",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Head1",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Head1",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Head1",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-HNG-Head\"].constraints[\"Armature (FK Hinge)\"].targets[0].weight",
+"bone": "FK-HNG-Head",
+"con": "Armature (FK Hinge)",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"fk_hinge_head\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-HNG-Head\"].constraints[\"Armature (FK Hinge)\"].targets[1].weight",
+"bone": "FK-HNG-Head",
+"con": "Armature (FK Hinge)",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"fk_hinge_head\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail1\"].bbone_scalein",
+"bone": "DEF-Tail1",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail1",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Tail1",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail1\"].bbone_scalein",
+"bone": "DEF-Tail1",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail1",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Tail1",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail1\"].bbone_scaleout",
+"bone": "DEF-Tail1",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail2",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Tail2",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail1\"].bbone_scaleout",
+"bone": "DEF-Tail1",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail2",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Tail2",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail1\"].bbone_easein",
+"bone": "DEF-Tail1",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail1",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail1",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail1",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail1\"].bbone_easeout",
+"bone": "DEF-Tail1",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail2",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail2",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail2",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail2\"].bbone_scalein",
+"bone": "DEF-Tail2",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail2",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Tail2",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail2\"].bbone_scalein",
+"bone": "DEF-Tail2",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail2",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Tail2",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail2\"].bbone_scaleout",
+"bone": "DEF-Tail2",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail3",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Tail3",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail2\"].bbone_scaleout",
+"bone": "DEF-Tail2",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail3",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Tail3",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail2\"].bbone_easein",
+"bone": "DEF-Tail2",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail2",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail2",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail2",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail2\"].bbone_easeout",
+"bone": "DEF-Tail2",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail3",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail3",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail3",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail3\"].bbone_scalein",
+"bone": "DEF-Tail3",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail3",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Tail3",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail3\"].bbone_scalein",
+"bone": "DEF-Tail3",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail3",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Tail3",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail3\"].bbone_scaleout",
+"bone": "DEF-Tail3",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail4",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Tail4",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail3\"].bbone_scaleout",
+"bone": "DEF-Tail3",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail4",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Tail4",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail3\"].bbone_easein",
+"bone": "DEF-Tail3",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail3",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail3",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail3",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail3\"].bbone_easeout",
+"bone": "DEF-Tail3",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail4",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail4",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail4",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail4\"].bbone_scalein",
+"bone": "DEF-Tail4",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail4",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Tail4",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail4\"].bbone_scalein",
+"bone": "DEF-Tail4",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail4",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Tail4",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail4\"].bbone_scaleout",
+"bone": "DEF-Tail4",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail5",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Tail5",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail4\"].bbone_scaleout",
+"bone": "DEF-Tail4",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail5",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Tail5",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail4\"].bbone_easein",
+"bone": "DEF-Tail4",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail4",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail4",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail4",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Tail4\"].bbone_easeout",
+"bone": "DEF-Tail4",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail5",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail5",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Tail5",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Shoulder.L\"].bbone_scalein",
+"bone": "DEF-Shoulder.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Shoulder.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Shoulder.L\"].bbone_scalein",
+"bone": "DEF-Shoulder.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Shoulder.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Shoulder.L\"].bbone_scaleout",
+"bone": "DEF-Shoulder.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Shoulder1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Shoulder.L\"].bbone_scaleout",
+"bone": "DEF-Shoulder.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Shoulder1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Shoulder.L\"].bbone_easein",
+"bone": "DEF-Shoulder.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Shoulder.L\"].bbone_easeout",
+"bone": "DEF-Shoulder.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.L\"].bbone_scalein",
+"bone": "DEF-UpperArm_1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-UpperArm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.L\"].bbone_scalein",
+"bone": "DEF-UpperArm_1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-UpperArm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.L\"].bbone_scaleout",
+"bone": "DEF-UpperArm_1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.L\"].bbone_scaleout",
+"bone": "DEF-UpperArm_1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.L\"].bbone_easein",
+"bone": "DEF-UpperArm_1.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.L\"].bbone_easeout",
+"bone": "DEF-UpperArm_1.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.L\"].bbone_scalein",
+"bone": "DEF-UpperArm_2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.L\"].bbone_scalein",
+"bone": "DEF-UpperArm_2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.L\"].bbone_scaleout",
+"bone": "DEF-UpperArm_2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.L\"].bbone_scaleout",
+"bone": "DEF-UpperArm_2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.L\"].bbone_easein",
+"bone": "DEF-UpperArm_2.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.L\"].bbone_easeout",
+"bone": "DEF-UpperArm_2.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.L\"].bbone_scalein",
+"bone": "DEF-Forearm_1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.L\"].bbone_scalein",
+"bone": "DEF-Forearm_1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.L\"].bbone_scaleout",
+"bone": "DEF-Forearm_1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.L\"].bbone_scaleout",
+"bone": "DEF-Forearm_1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.L\"].bbone_easein",
+"bone": "DEF-Forearm_1.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.L\"].bbone_easeout",
+"bone": "DEF-Forearm_1.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.L\"].bbone_scalein",
+"bone": "DEF-Forearm_2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.L\"].bbone_scalein",
+"bone": "DEF-Forearm_2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.L\"].bbone_scaleout",
+"bone": "DEF-Forearm_2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Hand.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.L\"].bbone_scaleout",
+"bone": "DEF-Forearm_2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Hand.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.L\"].bbone_easein",
+"bone": "DEF-Forearm_2.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.L\"].bbone_easeout",
+"bone": "DEF-Forearm_2.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.L\"].bbone_scalein",
+"bone": "DEF-Hand.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Hand.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.L\"].bbone_scalein",
+"bone": "DEF-Hand.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Hand.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.L\"].bbone_scaleout",
+"bone": "DEF-Hand.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Hand1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.L\"].bbone_scaleout",
+"bone": "DEF-Hand.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Hand1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.L\"].bbone_easein",
+"bone": "DEF-Hand.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.L\"].bbone_easeout",
+"bone": "DEF-Hand.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-HNG-UpperArm.L\"].constraints[\"Armature (FK Hinge)\"].targets[0].weight",
+"bone": "FK-HNG-UpperArm.L",
+"con": "Armature (FK Hinge)",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"fk_hinge_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-HNG-UpperArm.L\"].constraints[\"Armature (FK Hinge)\"].targets[1].weight",
+"bone": "FK-HNG-UpperArm.L",
+"con": "Armature (FK Hinge)",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"fk_hinge_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-IK-Hand.L\"].constraints[\"Armature (Parent Switching)\"].targets[0].weight",
+"bone": "P-IK-Hand.L",
+"con": "Armature (Parent Switching)",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_parents_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-IK-Hand.L\"].constraints[\"Armature (Parent Switching)\"].targets[1].weight",
+"bone": "P-IK-Hand.L",
+"con": "Armature (Parent Switching)",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_parents_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-IK-Hand.L\"].constraints[\"Armature (Parent Switching)\"].targets[2].weight",
+"bone": "P-IK-Hand.L",
+"con": "Armature (Parent Switching)",
+"prop": "targets[2].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-2)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_parents_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-IK-Hand.L\"].constraints[\"Armature (Parent Switching)\"].targets[3].weight",
+"bone": "P-IK-Hand.L",
+"con": "Armature (Parent Switching)",
+"prop": "targets[3].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-3)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_parents_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-POLE-Arm.L\"].constraints[\"Armature\"].targets[0].weight",
+"bone": "P-POLE-Arm.L",
+"con": "Armature",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_pole_follow_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-POLE-Arm.L\"].constraints[\"Armature\"].targets[1].weight",
+"bone": "P-POLE-Arm.L",
+"con": "Armature",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_pole_follow_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"UpperArm.L\"].constraints[\"Copy Transforms IK\"].influence",
+"bone": "UpperArm.L",
+"con": "Copy Transforms IK",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"UpperArm.L\"].constraints[\"Limit Scale\"].influence",
+"bone": "UpperArm.L",
+"con": "Limit Scale",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Forearm.L\"].constraints[\"Copy Transforms IK\"].influence",
+"bone": "Forearm.L",
+"con": "Copy Transforms IK",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Forearm.L\"].constraints[\"Limit Scale\"].influence",
+"bone": "Forearm.L",
+"con": "Limit Scale",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Hand.L\"].constraints[\"Copy Transforms IK\"].influence",
+"bone": "Hand.L",
+"con": "Copy Transforms IK",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"STR-UpperArm_1.L\"].constraints[\"Transformation (Counter-Rotate)\"].to_min_y_rot",
+"bone": "STR-UpperArm_1.L",
+"con": "Transformation (Counter-Rotate)",
+"prop": "to_min_y_rot",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "-var",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "UpperArm.L",
+"path": "",
+"ttype": "ROT_Y",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"LINE-POLE-Arm.L\"].hide",
+"bone": "LINE-POLE-Arm.L",
+"con": null,
+"prop": "hide",
+"index": 0,
+"type": "SUM",
+"expr": "False",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"POLE-Arm.L\"].hide",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-UpperArm.L\"].ik_stretch",
+"bone": "IK-M-UpperArm.L",
+"con": null,
+"prop": "ik_stretch",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "var*0.001 if var > 0 else 0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_stretch_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-Forearm.L\"].ik_stretch",
+"bone": "IK-M-Forearm.L",
+"con": null,
+"prop": "ik_stretch",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "var*0.001 if var > 0 else 0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_stretch_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-Hand.L\"].constraints[\"Limit Distance\"].influence",
+"bone": "IK-M-Hand.L",
+"con": "Limit Distance",
+"prop": "influence",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-var",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_stretch_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-Hand.L\"].constraints[\"Limit Distance\"].distance",
+"bone": "IK-M-Hand.L",
+"con": "Limit Distance",
+"prop": "distance",
+"index": 0,
+"type": "SUM",
+"expr": "0.313",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"SCALE-UpperArm.L\"].length",
+"ttype": null,
+"space": null
+},
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"SCALE-Forearm.L\"].length",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-FrontToes.L\"].bbone_scalein",
+"bone": "DEF-FrontToes.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-FrontToes.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-FrontToes.L\"].bbone_scalein",
+"bone": "DEF-FrontToes.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-FrontToes.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-FrontToes.L\"].bbone_scaleout",
+"bone": "DEF-FrontToes.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-FrontToes1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-FrontToes.L\"].bbone_scaleout",
+"bone": "DEF-FrontToes.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-FrontToes1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-FrontToes.L\"].bbone_easein",
+"bone": "DEF-FrontToes.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-FrontToes.L\"].bbone_easeout",
+"bone": "DEF-FrontToes.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Shoulder.R\"].bbone_scalein",
+"bone": "DEF-Shoulder.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Shoulder.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Shoulder.R\"].bbone_scalein",
+"bone": "DEF-Shoulder.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Shoulder.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Shoulder.R\"].bbone_scaleout",
+"bone": "DEF-Shoulder.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Shoulder1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Shoulder.R\"].bbone_scaleout",
+"bone": "DEF-Shoulder.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Shoulder1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Shoulder.R\"].bbone_easein",
+"bone": "DEF-Shoulder.R",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Shoulder.R\"].bbone_easeout",
+"bone": "DEF-Shoulder.R",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder1.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Shoulder1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.R\"].bbone_scalein",
+"bone": "DEF-UpperArm_1.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-UpperArm_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.R\"].bbone_scalein",
+"bone": "DEF-UpperArm_1.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-UpperArm_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.R\"].bbone_scaleout",
+"bone": "DEF-UpperArm_1.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-UpperArm_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.R\"].bbone_scaleout",
+"bone": "DEF-UpperArm_1.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-UpperArm_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.R\"].bbone_easein",
+"bone": "DEF-UpperArm_1.R",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_1.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.R\"].bbone_easeout",
+"bone": "DEF-UpperArm_1.R",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.R\"].bbone_scalein",
+"bone": "DEF-UpperArm_2.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-UpperArm_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.R\"].bbone_scalein",
+"bone": "DEF-UpperArm_2.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-UpperArm_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.R\"].bbone_scaleout",
+"bone": "DEF-UpperArm_2.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Forearm_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.R\"].bbone_scaleout",
+"bone": "DEF-UpperArm_2.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Forearm_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.R\"].bbone_easein",
+"bone": "DEF-UpperArm_2.R",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-UpperArm_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.R\"].bbone_easeout",
+"bone": "DEF-UpperArm_2.R",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.R\"].bbone_scalein",
+"bone": "DEF-Forearm_1.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Forearm_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.R\"].bbone_scalein",
+"bone": "DEF-Forearm_1.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Forearm_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.R\"].bbone_scaleout",
+"bone": "DEF-Forearm_1.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Forearm_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.R\"].bbone_scaleout",
+"bone": "DEF-Forearm_1.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Forearm_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.R\"].bbone_easein",
+"bone": "DEF-Forearm_1.R",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.R\"].bbone_easeout",
+"bone": "DEF-Forearm_1.R",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.R\"].bbone_scalein",
+"bone": "DEF-Forearm_2.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Forearm_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.R\"].bbone_scalein",
+"bone": "DEF-Forearm_2.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Forearm_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.R\"].bbone_scaleout",
+"bone": "DEF-Forearm_2.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Hand.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.R\"].bbone_scaleout",
+"bone": "DEF-Forearm_2.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Hand.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.R\"].bbone_easein",
+"bone": "DEF-Forearm_2.R",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Forearm_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.R\"].bbone_easeout",
+"bone": "DEF-Forearm_2.R",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.R\"].bbone_scalein",
+"bone": "DEF-Hand.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Hand.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.R\"].bbone_scalein",
+"bone": "DEF-Hand.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Hand.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.R\"].bbone_scaleout",
+"bone": "DEF-Hand.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Hand1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.R\"].bbone_scaleout",
+"bone": "DEF-Hand.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Hand1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.R\"].bbone_easein",
+"bone": "DEF-Hand.R",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.R\"].bbone_easeout",
+"bone": "DEF-Hand.R",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand1.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Hand1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-HNG-UpperArm.R\"].constraints[\"Armature (FK Hinge)\"].targets[0].weight",
+"bone": "FK-HNG-UpperArm.R",
+"con": "Armature (FK Hinge)",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"fk_hinge_right_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-HNG-UpperArm.R\"].constraints[\"Armature (FK Hinge)\"].targets[1].weight",
+"bone": "FK-HNG-UpperArm.R",
+"con": "Armature (FK Hinge)",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"fk_hinge_right_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-IK-Hand.R\"].constraints[\"Armature (Parent Switching)\"].targets[0].weight",
+"bone": "P-IK-Hand.R",
+"con": "Armature (Parent Switching)",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_parents_right_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-IK-Hand.R\"].constraints[\"Armature (Parent Switching)\"].targets[1].weight",
+"bone": "P-IK-Hand.R",
+"con": "Armature (Parent Switching)",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_parents_right_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-IK-Hand.R\"].constraints[\"Armature (Parent Switching)\"].targets[2].weight",
+"bone": "P-IK-Hand.R",
+"con": "Armature (Parent Switching)",
+"prop": "targets[2].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-2)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_parents_right_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-IK-Hand.R\"].constraints[\"Armature (Parent Switching)\"].targets[3].weight",
+"bone": "P-IK-Hand.R",
+"con": "Armature (Parent Switching)",
+"prop": "targets[3].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-3)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_parents_right_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-POLE-Arm.R\"].constraints[\"Armature\"].targets[0].weight",
+"bone": "P-POLE-Arm.R",
+"con": "Armature",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_pole_follow_right_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-POLE-Arm.R\"].constraints[\"Armature\"].targets[1].weight",
+"bone": "P-POLE-Arm.R",
+"con": "Armature",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_pole_follow_right_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"UpperArm.R\"].constraints[\"Copy Transforms IK\"].influence",
+"bone": "UpperArm.R",
+"con": "Copy Transforms IK",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_right_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"UpperArm.R\"].constraints[\"Limit Scale\"].influence",
+"bone": "UpperArm.R",
+"con": "Limit Scale",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_right_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Forearm.R\"].constraints[\"Copy Transforms IK\"].influence",
+"bone": "Forearm.R",
+"con": "Copy Transforms IK",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_right_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Forearm.R\"].constraints[\"Limit Scale\"].influence",
+"bone": "Forearm.R",
+"con": "Limit Scale",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_right_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Hand.R\"].constraints[\"Copy Transforms IK\"].influence",
+"bone": "Hand.R",
+"con": "Copy Transforms IK",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_right_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"STR-UpperArm_1.R\"].constraints[\"Transformation (Counter-Rotate)\"].to_min_y_rot",
+"bone": "STR-UpperArm_1.R",
+"con": "Transformation (Counter-Rotate)",
+"prop": "to_min_y_rot",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "-var",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "UpperArm.R",
+"path": "",
+"ttype": "ROT_Y",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"LINE-POLE-Arm.R\"].hide",
+"bone": "LINE-POLE-Arm.R",
+"con": null,
+"prop": "hide",
+"index": 0,
+"type": "SUM",
+"expr": "False",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"POLE-Arm.R\"].hide",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-UpperArm.R\"].ik_stretch",
+"bone": "IK-M-UpperArm.R",
+"con": null,
+"prop": "ik_stretch",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "var*0.001 if var > 0 else 0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_stretch_right_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-Forearm.R\"].ik_stretch",
+"bone": "IK-M-Forearm.R",
+"con": null,
+"prop": "ik_stretch",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "var*0.001 if var > 0 else 0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_stretch_right_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-Hand.R\"].constraints[\"Limit Distance\"].influence",
+"bone": "IK-M-Hand.R",
+"con": "Limit Distance",
+"prop": "influence",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-var",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_stretch_right_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-Hand.R\"].constraints[\"Limit Distance\"].distance",
+"bone": "IK-M-Hand.R",
+"con": "Limit Distance",
+"prop": "distance",
+"index": 0,
+"type": "SUM",
+"expr": "0.313",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"SCALE-UpperArm.R\"].length",
+"ttype": null,
+"space": null
+},
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"SCALE-Forearm.R\"].length",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-FrontToes.R\"].bbone_scalein",
+"bone": "DEF-FrontToes.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-FrontToes.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-FrontToes.R\"].bbone_scalein",
+"bone": "DEF-FrontToes.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-FrontToes.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-FrontToes.R\"].bbone_scaleout",
+"bone": "DEF-FrontToes.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-FrontToes1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-FrontToes.R\"].bbone_scaleout",
+"bone": "DEF-FrontToes.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-FrontToes1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-FrontToes.R\"].bbone_easein",
+"bone": "DEF-FrontToes.R",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-FrontToes.R\"].bbone_easeout",
+"bone": "DEF-FrontToes.R",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes1.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-FrontToes1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_1.L\"].bbone_scalein",
+"bone": "DEF-Thigh_1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Thigh_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_1.L\"].bbone_scalein",
+"bone": "DEF-Thigh_1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Thigh_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_1.L\"].bbone_scaleout",
+"bone": "DEF-Thigh_1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Thigh_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_1.L\"].bbone_scaleout",
+"bone": "DEF-Thigh_1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Thigh_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_1.L\"].bbone_easein",
+"bone": "DEF-Thigh_1.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_1.L\"].bbone_easeout",
+"bone": "DEF-Thigh_1.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_2.L\"].bbone_scalein",
+"bone": "DEF-Thigh_2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Thigh_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_2.L\"].bbone_scalein",
+"bone": "DEF-Thigh_2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Thigh_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_2.L\"].bbone_scaleout",
+"bone": "DEF-Thigh_2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Knee_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_2.L\"].bbone_scaleout",
+"bone": "DEF-Thigh_2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Knee_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_2.L\"].bbone_easein",
+"bone": "DEF-Thigh_2.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_2.L\"].bbone_easeout",
+"bone": "DEF-Thigh_2.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_1.L\"].bbone_scalein",
+"bone": "DEF-Knee_1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Knee_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_1.L\"].bbone_scalein",
+"bone": "DEF-Knee_1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Knee_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_1.L\"].bbone_scaleout",
+"bone": "DEF-Knee_1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Knee_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_1.L\"].bbone_scaleout",
+"bone": "DEF-Knee_1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Knee_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_1.L\"].bbone_easein",
+"bone": "DEF-Knee_1.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_1.L\"].bbone_easeout",
+"bone": "DEF-Knee_1.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_2.L\"].bbone_scalein",
+"bone": "DEF-Knee_2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Knee_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_2.L\"].bbone_scalein",
+"bone": "DEF-Knee_2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Knee_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_2.L\"].bbone_scaleout",
+"bone": "DEF-Knee_2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Foot.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Foot.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_2.L\"].bbone_scaleout",
+"bone": "DEF-Knee_2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Foot.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Foot.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_2.L\"].bbone_easein",
+"bone": "DEF-Knee_2.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_2.L\"].bbone_easeout",
+"bone": "DEF-Knee_2.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Foot.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Foot.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Foot.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Foot.L\"].bbone_scalein",
+"bone": "DEF-Foot.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Foot.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Foot.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Foot.L\"].bbone_scalein",
+"bone": "DEF-Foot.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Foot.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Foot.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Foot.L\"].bbone_scaleout",
+"bone": "DEF-Foot.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Toes.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Foot.L\"].bbone_scaleout",
+"bone": "DEF-Foot.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Toes.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Foot.L\"].bbone_easeout",
+"bone": "DEF-Foot.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Toes.L\"].bbone_scalein",
+"bone": "DEF-Toes.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Toes.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Toes.L\"].bbone_scalein",
+"bone": "DEF-Toes.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Toes.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Toes.L\"].bbone_scaleout",
+"bone": "DEF-Toes.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Toes1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Toes.L\"].bbone_scaleout",
+"bone": "DEF-Toes.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Toes1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Toes.L\"].bbone_easein",
+"bone": "DEF-Toes.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Toes.L\"].bbone_easeout",
+"bone": "DEF-Toes.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-HNG-Thigh.L\"].constraints[\"Armature (FK Hinge)\"].targets[0].weight",
+"bone": "FK-HNG-Thigh.L",
+"con": "Armature (FK Hinge)",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"fk_hinge_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-HNG-Thigh.L\"].constraints[\"Armature (FK Hinge)\"].targets[1].weight",
+"bone": "FK-HNG-Thigh.L",
+"con": "Armature (FK Hinge)",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"fk_hinge_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-IK-Foot.L\"].constraints[\"Armature (Parent Switching)\"].targets[0].weight",
+"bone": "P-IK-Foot.L",
+"con": "Armature (Parent Switching)",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_parents_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-IK-Foot.L\"].constraints[\"Armature (Parent Switching)\"].targets[1].weight",
+"bone": "P-IK-Foot.L",
+"con": "Armature (Parent Switching)",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_parents_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-IK-Foot.L\"].constraints[\"Armature (Parent Switching)\"].targets[2].weight",
+"bone": "P-IK-Foot.L",
+"con": "Armature (Parent Switching)",
+"prop": "targets[2].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-2)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_parents_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-IK-Foot.L\"].constraints[\"Armature (Parent Switching)\"].targets[3].weight",
+"bone": "P-IK-Foot.L",
+"con": "Armature (Parent Switching)",
+"prop": "targets[3].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-3)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_parents_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-POLE-Leg.L\"].constraints[\"Armature\"].targets[0].weight",
+"bone": "P-POLE-Leg.L",
+"con": "Armature",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_pole_follow_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-POLE-Leg.L\"].constraints[\"Armature\"].targets[1].weight",
+"bone": "P-POLE-Leg.L",
+"con": "Armature",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_pole_follow_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Thigh.L\"].constraints[\"Copy Transforms IK\"].influence",
+"bone": "Thigh.L",
+"con": "Copy Transforms IK",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Thigh.L\"].constraints[\"Limit Scale\"].influence",
+"bone": "Thigh.L",
+"con": "Limit Scale",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Knee.L\"].constraints[\"Copy Transforms IK\"].influence",
+"bone": "Knee.L",
+"con": "Copy Transforms IK",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Knee.L\"].constraints[\"Limit Scale\"].influence",
+"bone": "Knee.L",
+"con": "Limit Scale",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Foot.L\"].constraints[\"Copy Transforms IK\"].influence",
+"bone": "Foot.L",
+"con": "Copy Transforms IK",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Foot.L\"].constraints[\"Limit Scale\"].influence",
+"bone": "Foot.L",
+"con": "Limit Scale",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"STR-Thigh_1.L\"].constraints[\"Transformation (Counter-Rotate)\"].to_min_y_rot",
+"bone": "STR-Thigh_1.L",
+"con": "Transformation (Counter-Rotate)",
+"prop": "to_min_y_rot",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "-var",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "Thigh.L",
+"path": "",
+"ttype": "ROT_Y",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-Toes.L\"].constraints[\"Armature (Toe FK/IK)\"].targets[0].weight",
+"bone": "FK-Toes.L",
+"con": "Armature (Toe FK/IK)",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-Toes.L\"].constraints[\"Armature (Toe FK/IK)\"].targets[1].weight",
+"bone": "FK-Toes.L",
+"con": "Armature (Toe FK/IK)",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"LINE-POLE-Leg.L\"].hide",
+"bone": "LINE-POLE-Leg.L",
+"con": null,
+"prop": "hide",
+"index": 0,
+"type": "SUM",
+"expr": "False",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"POLE-Leg.L\"].hide",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-Thigh.L\"].ik_stretch",
+"bone": "IK-M-Thigh.L",
+"con": null,
+"prop": "ik_stretch",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "var*0.001 if var > 0 else 0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_stretch_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-Knee.L\"].ik_stretch",
+"bone": "IK-M-Knee.L",
+"con": null,
+"prop": "ik_stretch",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "var*0.001 if var > 0 else 0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_stretch_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-Foot.L\"].constraints[\"Limit Distance\"].influence",
+"bone": "IK-M-Foot.L",
+"con": "Limit Distance",
+"prop": "influence",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-var",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_stretch_left_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-Foot.L\"].constraints[\"Limit Distance\"].distance",
+"bone": "IK-M-Foot.L",
+"con": "Limit Distance",
+"prop": "distance",
+"index": 0,
+"type": "SUM",
+"expr": "0.351",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"SCALE-Thigh.L\"].length",
+"ttype": null,
+"space": null
+},
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"SCALE-Knee.L\"].length",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_1.R\"].bbone_scalein",
+"bone": "DEF-Thigh_1.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Thigh_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_1.R\"].bbone_scalein",
+"bone": "DEF-Thigh_1.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Thigh_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_1.R\"].bbone_scaleout",
+"bone": "DEF-Thigh_1.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Thigh_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_1.R\"].bbone_scaleout",
+"bone": "DEF-Thigh_1.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Thigh_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_1.R\"].bbone_easein",
+"bone": "DEF-Thigh_1.R",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_1.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_1.R\"].bbone_easeout",
+"bone": "DEF-Thigh_1.R",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_2.R\"].bbone_scalein",
+"bone": "DEF-Thigh_2.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Thigh_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_2.R\"].bbone_scalein",
+"bone": "DEF-Thigh_2.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Thigh_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_2.R\"].bbone_scaleout",
+"bone": "DEF-Thigh_2.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Knee_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_2.R\"].bbone_scaleout",
+"bone": "DEF-Thigh_2.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Knee_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_2.R\"].bbone_easein",
+"bone": "DEF-Thigh_2.R",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Thigh_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Thigh_2.R\"].bbone_easeout",
+"bone": "DEF-Thigh_2.R",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_1.R\"].bbone_scalein",
+"bone": "DEF-Knee_1.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Knee_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_1.R\"].bbone_scalein",
+"bone": "DEF-Knee_1.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Knee_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_1.R\"].bbone_scaleout",
+"bone": "DEF-Knee_1.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Knee_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_1.R\"].bbone_scaleout",
+"bone": "DEF-Knee_1.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Knee_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_1.R\"].bbone_easein",
+"bone": "DEF-Knee_1.R",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_1.R\"].bbone_easeout",
+"bone": "DEF-Knee_1.R",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_2.R\"].bbone_scalein",
+"bone": "DEF-Knee_2.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Knee_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_2.R\"].bbone_scalein",
+"bone": "DEF-Knee_2.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-H-Knee_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_2.R\"].bbone_scaleout",
+"bone": "DEF-Knee_2.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Foot.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Foot.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_2.R\"].bbone_scaleout",
+"bone": "DEF-Knee_2.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Foot.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Foot.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_2.R\"].bbone_easein",
+"bone": "DEF-Knee_2.R",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Knee_2.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Knee_2.R\"].bbone_easeout",
+"bone": "DEF-Knee_2.R",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Foot.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Foot.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Foot.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Foot.R\"].bbone_scalein",
+"bone": "DEF-Foot.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Foot.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Foot.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Foot.R\"].bbone_scalein",
+"bone": "DEF-Foot.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Foot.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Foot.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Foot.R\"].bbone_scaleout",
+"bone": "DEF-Foot.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Toes.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Foot.R\"].bbone_scaleout",
+"bone": "DEF-Foot.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Toes.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Foot.R\"].bbone_easeout",
+"bone": "DEF-Foot.R",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Toes.R\"].bbone_scalein",
+"bone": "DEF-Toes.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Toes.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Toes.R\"].bbone_scalein",
+"bone": "DEF-Toes.R",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Toes.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Toes.R\"].bbone_scaleout",
+"bone": "DEF-Toes.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Toes1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Toes.R\"].bbone_scaleout",
+"bone": "DEF-Toes.R",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "P-STR-Toes1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Toes.R\"].bbone_easein",
+"bone": "DEF-Toes.R",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Toes.R\"].bbone_easeout",
+"bone": "DEF-Toes.R",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes1.R",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes1.R",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "STR-Toes1.R",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-HNG-Thigh.R\"].constraints[\"Armature (FK Hinge)\"].targets[0].weight",
+"bone": "FK-HNG-Thigh.R",
+"con": "Armature (FK Hinge)",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"fk_hinge_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-HNG-Thigh.R\"].constraints[\"Armature (FK Hinge)\"].targets[1].weight",
+"bone": "FK-HNG-Thigh.R",
+"con": "Armature (FK Hinge)",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"fk_hinge_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-IK-Foot.R\"].constraints[\"Armature (Parent Switching)\"].targets[0].weight",
+"bone": "P-IK-Foot.R",
+"con": "Armature (Parent Switching)",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_parents_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-IK-Foot.R\"].constraints[\"Armature (Parent Switching)\"].targets[1].weight",
+"bone": "P-IK-Foot.R",
+"con": "Armature (Parent Switching)",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_parents_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-IK-Foot.R\"].constraints[\"Armature (Parent Switching)\"].targets[2].weight",
+"bone": "P-IK-Foot.R",
+"con": "Armature (Parent Switching)",
+"prop": "targets[2].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-2)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_parents_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-IK-Foot.R\"].constraints[\"Armature (Parent Switching)\"].targets[3].weight",
+"bone": "P-IK-Foot.R",
+"con": "Armature (Parent Switching)",
+"prop": "targets[3].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-3)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_parents_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-POLE-Leg.R\"].constraints[\"Armature\"].targets[0].weight",
+"bone": "P-POLE-Leg.R",
+"con": "Armature",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_pole_follow_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-POLE-Leg.R\"].constraints[\"Armature\"].targets[1].weight",
+"bone": "P-POLE-Leg.R",
+"con": "Armature",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_pole_follow_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Thigh.R\"].constraints[\"Copy Transforms IK\"].influence",
+"bone": "Thigh.R",
+"con": "Copy Transforms IK",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Thigh.R\"].constraints[\"Limit Scale\"].influence",
+"bone": "Thigh.R",
+"con": "Limit Scale",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Knee.R\"].constraints[\"Copy Transforms IK\"].influence",
+"bone": "Knee.R",
+"con": "Copy Transforms IK",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Knee.R\"].constraints[\"Limit Scale\"].influence",
+"bone": "Knee.R",
+"con": "Limit Scale",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Foot.R\"].constraints[\"Copy Transforms IK\"].influence",
+"bone": "Foot.R",
+"con": "Copy Transforms IK",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Foot.R\"].constraints[\"Limit Scale\"].influence",
+"bone": "Foot.R",
+"con": "Limit Scale",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"STR-Thigh_1.R\"].constraints[\"Transformation (Counter-Rotate)\"].to_min_y_rot",
+"bone": "STR-Thigh_1.R",
+"con": "Transformation (Counter-Rotate)",
+"prop": "to_min_y_rot",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "-var",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "Thigh.R",
+"path": "",
+"ttype": "ROT_Y",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-Toes.R\"].constraints[\"Armature (Toe FK/IK)\"].targets[0].weight",
+"bone": "FK-Toes.R",
+"con": "Armature (Toe FK/IK)",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-Toes.R\"].constraints[\"Armature (Toe FK/IK)\"].targets[1].weight",
+"bone": "FK-Toes.R",
+"con": "Armature (Toe FK/IK)",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"LINE-POLE-Leg.R\"].hide",
+"bone": "LINE-POLE-Leg.R",
+"con": null,
+"prop": "hide",
+"index": 0,
+"type": "SUM",
+"expr": "False",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"POLE-Leg.R\"].hide",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-Thigh.R\"].ik_stretch",
+"bone": "IK-M-Thigh.R",
+"con": null,
+"prop": "ik_stretch",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "var*0.001 if var > 0 else 0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_stretch_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-Knee.R\"].ik_stretch",
+"bone": "IK-M-Knee.R",
+"con": null,
+"prop": "ik_stretch",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "var*0.001 if var > 0 else 0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_stretch_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-Foot.R\"].constraints[\"Limit Distance\"].influence",
+"bone": "IK-M-Foot.R",
+"con": "Limit Distance",
+"prop": "influence",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-var",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_stretch_right_leg\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-Foot.R\"].constraints[\"Limit Distance\"].distance",
+"bone": "IK-M-Foot.R",
+"con": "Limit Distance",
+"prop": "distance",
+"index": 0,
+"type": "SUM",
+"expr": "0.351",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"SCALE-Thigh.R\"].length",
+"ttype": null,
+"space": null
+},
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG QUAD Dog",
+"bone": "",
+"path": "pose.bones[\"SCALE-Knee.R\"].length",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+}
+]

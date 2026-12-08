@@ -1,0 +1,196 @@
+{
+ "id": "own__leg_single",
+ "threads": 16,
+ "threads_mode": "AUTO",
+ "bpy_threads_arg": [],
+ "N_frame": 1000,
+ "N_drag": 500,
+ "blocks": 5,
+ "empty_scene_frame_set": {
+  "median_ms": 0.00368,
+  "min_ms": 0.00362,
+  "max_ms": 0.00402,
+  "blocks": [
+   0.00368,
+   0.00402,
+   0.00363,
+   0.00362,
+   0.0037
+  ]
+ },
+ "depsgraph_objects_isolated": [
+  "own leg"
+ ],
+ "rig_no_action": {
+  "median_ms": 0.00422,
+  "min_ms": 0.00362,
+  "max_ms": 0.01224,
+  "blocks": [
+   0.00507,
+   0.00422,
+   0.00364,
+   0.00362,
+   0.01224
+  ]
+ },
+ "first_5_frame_set_after_keying_ms": [
+  0.6443,
+  0.1665,
+  0.1734,
+  0.1803,
+  0.1873
+ ],
+ "eval_proof_config_keyed_deform_move_mm": 313.79,
+ "config_keyed": {
+  "median_ms": 0.23361,
+  "min_ms": 0.20277,
+  "max_ms": 0.24539,
+  "blocks": [
+   0.23361,
+   0.23925,
+   0.23218,
+   0.20277,
+   0.24539
+  ]
+ },
+ "all_bones_keyed": {
+  "median_ms": 0.28561,
+  "min_ms": 0.26065,
+  "max_ms": 0.33762,
+  "blocks": [
+   0.28561,
+   0.33762,
+   0.27838,
+   0.26065,
+   0.32534
+  ]
+ },
+ "depsgraph_objects_with_meshes": [
+  "own leg",
+  "own leg mesh"
+ ],
+ "all_bones_keyed_meshes": {
+  "median_ms": 0.31835,
+  "min_ms": 0.30801,
+  "max_ms": 0.34906,
+  "blocks": [
+   0.31806,
+   0.34906,
+   0.3198,
+   0.31835,
+   0.30801
+  ]
+ },
+ "depsgraph_objects_nothing_hidden": 2,
+ "all_bones_keyed_novis": {
+  "median_ms": 0.31841,
+  "min_ms": 0.29949,
+  "max_ms": 0.34157,
+  "blocks": [
+   0.34157,
+   0.32576,
+   0.31841,
+   0.31298,
+   0.29949
+  ]
+ },
+ "drag_config": {
+  "median_ms": 0.26782,
+  "min_ms": 0.2479,
+  "max_ms": 0.361,
+  "blocks": [
+   0.361,
+   0.2479,
+   0.26782,
+   0.26283,
+   0.27642
+  ]
+ },
+ "drag_config_bone": "ik_foot",
+ "drag_leaf_bone": "toe",
+ "drag_root_bone": "root",
+ "drag_leaf": {
+  "median_ms": 0.43629,
+  "min_ms": 0.41437,
+  "max_ms": 0.48369,
+  "blocks": [
+   0.48235,
+   0.43629,
+   0.41437,
+   0.42782,
+   0.48369
+  ]
+ },
+ "drag_root": {
+  "median_ms": 0.41603,
+  "min_ms": 0.37996,
+  "max_ms": 0.46397,
+  "blocks": [
+   0.46397,
+   0.42505,
+   0.37996,
+   0.41041,
+   0.41603
+  ]
+ },
+ "full_tag": {
+  "median_ms": 0.12609,
+  "min_ms": 0.10774,
+  "max_ms": 0.13845,
+  "blocks": [
+   0.13845,
+   0.11668,
+   0.12609,
+   0.12706,
+   0.10774
+  ]
+ },
+ "ref20_frame": {
+  "median_ms": 0.03361,
+  "min_ms": 0.03105,
+  "max_ms": 0.03566,
+  "blocks": [
+   0.03105,
+   0.03346,
+   0.03365,
+   0.03361,
+   0.03566
+  ]
+ },
+ "ref20_full_tag": {
+  "median_ms": 0.03189,
+  "min_ms": 0.02605,
+  "max_ms": 0.03427,
+  "blocks": [
+   0.03427,
+   0.02605,
+   0.03294,
+   0.03189,
+   0.02608
+  ]
+ },
+ "ref200_frame": {
+  "median_ms": 0.38291,
+  "min_ms": 0.36151,
+  "max_ms": 0.44201,
+  "blocks": [
+   0.44201,
+   0.38291,
+   0.36151,
+   0.38405,
+   0.3676
+  ]
+ },
+ "ref200_full_tag": {
+  "median_ms": 0.335,
+  "min_ms": 0.27156,
+  "max_ms": 0.352,
+  "blocks": [
+   0.352,
+   0.34595,
+   0.335,
+   0.27156,
+   0.31233
+  ]
+ }
+}

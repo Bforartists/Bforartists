@@ -1,0 +1,308 @@
+{
+ "id": "own2__biped__drv",
+ "armature": "own2 biped",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "ik",
+   "drag": 0,
+   "set": [
+    {
+     "path": "pose.bones[\"ik_foot.L\"][\"ik\"]",
+     "value": 1.0
+    },
+    {
+     "path": "pose.bones[\"ik_foot.R\"][\"ik\"]",
+     "value": 1.0
+    },
+    {
+     "path": "pose.bones[\"ik_hand.L\"][\"ik\"]",
+     "value": 1.0
+    },
+    {
+     "path": "pose.bones[\"ik_hand.R\"][\"ik\"]",
+     "value": 1.0
+    }
+   ],
+   "controls": [
+    {
+     "bone": "ik_foot.L",
+     "channel": "location",
+     "axis": "Z",
+     "amount": -0.15
+    },
+    {
+     "bone": "ik_foot.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "foot_roll.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 50
+    },
+    {
+     "bone": "ik_leg_pole.L",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "ik_toe.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "ik_foot.R",
+     "channel": "location",
+     "axis": "Z",
+     "amount": -0.15
+    },
+    {
+     "bone": "ik_foot.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "foot_roll.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 50
+    },
+    {
+     "bone": "ik_leg_pole.R",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "ik_toe.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "ik_hand.L",
+     "channel": "location",
+     "axis": "Y",
+     "amount": -0.15
+    },
+    {
+     "bone": "ik_hand.L",
+     "channel": "location",
+     "axis": "X",
+     "amount": -0.1
+    },
+    {
+     "bone": "ik_hand.L",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 25
+    },
+    {
+     "bone": "ik_arm_pole.L",
+     "channel": "location",
+     "axis": "Y",
+     "amount": 0.1
+    },
+    {
+     "bone": "ik_hand.R",
+     "channel": "location",
+     "axis": "Y",
+     "amount": -0.15
+    },
+    {
+     "bone": "ik_hand.R",
+     "channel": "location",
+     "axis": "X",
+     "amount": -0.1
+    },
+    {
+     "bone": "ik_hand.R",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 25
+    },
+    {
+     "bone": "ik_arm_pole.R",
+     "channel": "location",
+     "axis": "Y",
+     "amount": 0.1
+    },
+    {
+     "bone": "spine_1",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "spine_2",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "spine_3",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "neck",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "head",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    }
+   ]
+  },
+  {
+   "name": "fk",
+   "drag": 0,
+   "set": [
+    {
+     "path": "pose.bones[\"ik_foot.L\"][\"ik\"]",
+     "value": 0.0
+    },
+    {
+     "path": "pose.bones[\"ik_foot.R\"][\"ik\"]",
+     "value": 0.0
+    },
+    {
+     "path": "pose.bones[\"ik_hand.L\"][\"ik\"]",
+     "value": 0.0
+    },
+    {
+     "path": "pose.bones[\"ik_hand.R\"][\"ik\"]",
+     "value": 0.0
+    }
+   ],
+   "controls": [
+    {
+     "bone": "fk_thigh.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "fk_shin.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "fk_foot.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "fk_toe.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "fk_thigh.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "fk_shin.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "fk_foot.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "fk_toe.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "fk_upper_arm.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "fk_forearm.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "fk_hand.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "fk_upper_arm.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "fk_forearm.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "fk_hand.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "spine_1",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "spine_2",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "spine_3",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "neck",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "head",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    }
+   ]
+  }
+ ]
+}

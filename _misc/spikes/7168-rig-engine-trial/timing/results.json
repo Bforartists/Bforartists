@@ -1,0 +1,8049 @@
+{
+ "rows": {
+  "rigify_leg": {
+   "facts": {
+    "label": "Rigify leg",
+    "bones": 49,
+    "cns": 50,
+    "drv": 19,
+    "hops": 9,
+    "dg": 20,
+    "kind": "leg"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.24222,
+      "min": 0.23965,
+      "max": 0.25131,
+      "spread_percent": 4.813805631244314,
+      "values": [
+       0.24142,
+       0.23965,
+       0.25056,
+       0.24222,
+       0.25131
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.17412,
+      "min": 0.17039,
+      "max": 0.18123,
+      "spread_percent": 6.225591546060182,
+      "values": [
+       0.17148,
+       0.17039,
+       0.18123,
+       0.17412,
+       0.18087
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.17629,
+      "min": 0.17336,
+      "max": 0.18717,
+      "spread_percent": 7.833683135742252,
+      "values": [
+       0.17424,
+       0.17336,
+       0.1806,
+       0.17629,
+       0.18717
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.10797,
+      "min": 0.10689,
+      "max": 0.11153,
+      "spread_percent": 4.297490043530615,
+      "values": [
+       0.10797,
+       0.10719,
+       0.11129,
+       0.10689,
+       0.11153
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.16666,
+      "min": 0.16411,
+      "max": 0.17592,
+      "spread_percent": 7.086283451338046,
+      "values": [
+       0.16411,
+       0.16491,
+       0.17283,
+       0.16666,
+       0.17592
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.265,
+      "min": 0.2638,
+      "max": 0.27468,
+      "spread_percent": 4.1056603773584905,
+      "values": [
+       0.2641,
+       0.2638,
+       0.27339,
+       0.265,
+       0.27468
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.3603586045605143,
+      "min": 2.3235803657362846,
+      "max": 2.423199305756436,
+      "spread_percent": 4.220500216690589,
+      "values": [
+       2.3235803657362846,
+       2.3580635639082947,
+       2.4199343248985903,
+       2.3603586045605143,
+       2.423199305756436
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 4.019390581717452,
+      "min": 3.76713532513181,
+      "max": 4.137954701441318,
+      "spread_percent": 9.225761188679007,
+      "values": [
+       3.76713532513181,
+       3.8884071200365136,
+       4.0579937304075235,
+       4.019390581717452,
+       4.137954701441318
+      ]
+     },
+     "controls_keyed": 6,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 260.629
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.23231,
+      "min": 0.23212,
+      "max": 0.24264,
+      "spread_percent": 4.528431836769834,
+      "values": [
+       0.23226,
+       0.23231,
+       0.23811,
+       0.23212,
+       0.24264
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.16561,
+      "min": 0.16481,
+      "max": 0.17298,
+      "spread_percent": 4.933276976028007,
+      "values": [
+       0.16481,
+       0.16561,
+       0.16954,
+       0.16546,
+       0.17298
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.17368,
+      "min": 0.17136,
+      "max": 0.17757,
+      "spread_percent": 3.5755412252418206,
+      "values": [
+       0.17136,
+       0.17233,
+       0.1763,
+       0.17368,
+       0.17757
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.09577,
+      "min": 0.09462,
+      "max": 0.09784,
+      "spread_percent": 3.362221990184819,
+      "values": [
+       0.09577,
+       0.09485,
+       0.09784,
+       0.09462,
+       0.09732
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.16604,
+      "min": 0.16468,
+      "max": 0.17601,
+      "spread_percent": 6.823656950132502,
+      "values": [
+       0.16604,
+       0.16468,
+       0.16751,
+       0.16491,
+       0.17601
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.25291,
+      "min": 0.25033,
+      "max": 0.26054,
+      "spread_percent": 4.037009212763432,
+      "values": [
+       0.25291,
+       0.25188,
+       0.26054,
+       0.25033,
+       0.26032
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.2858407950408344,
+      "min": 2.2354186717998075,
+      "max": 2.3396008099508245,
+      "spread_percent": 4.557716284399236,
+      "values": [
+       2.2354186717998075,
+       2.2858407950408344,
+       2.2996909406992465,
+       2.26193724420191,
+       2.3396008099508245
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 3.7962382445141065,
+      "min": 3.62060632688928,
+      "max": 3.9574468085106385,
+      "spread_percent": 8.873006906458574,
+      "values": [
+       3.62060632688928,
+       3.7793245093564587,
+       3.7962382445141065,
+       3.819482917820868,
+       3.9574468085106385
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 882.695
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "rigify_light_leg": {
+   "facts": {
+    "label": "Rigify lightest IK leg",
+    "bones": 42,
+    "cns": 40,
+    "drv": 15,
+    "hops": 8,
+    "dg": 17,
+    "kind": "leg"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.19592,
+      "min": 0.19403,
+      "max": 0.19856,
+      "spread_percent": 2.3121682319313894,
+      "values": [
+       0.19592,
+       0.19403,
+       0.19856,
+       0.19534,
+       0.19822
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.13447,
+      "min": 0.13359,
+      "max": 0.14139,
+      "spread_percent": 5.800550308619023,
+      "values": [
+       0.13359,
+       0.13447,
+       0.137,
+       0.13431,
+       0.14139
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.13846,
+      "min": 0.13733,
+      "max": 0.14195,
+      "spread_percent": 3.336703741152669,
+      "values": [
+       0.13733,
+       0.13762,
+       0.13971,
+       0.13846,
+       0.14195
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.07986,
+      "min": 0.0798,
+      "max": 0.08245,
+      "spread_percent": 3.318307037315301,
+      "values": [
+       0.07985,
+       0.07986,
+       0.08245,
+       0.0798,
+       0.08237
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.13506,
+      "min": 0.13187,
+      "max": 0.13659,
+      "spread_percent": 3.494743077150897,
+      "values": [
+       0.13187,
+       0.13506,
+       0.13595,
+       0.1347,
+       0.13659
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.21204,
+      "min": 0.21179,
+      "max": 0.21826,
+      "spread_percent": 3.0513110733823825,
+      "values": [
+       0.21179,
+       0.21192,
+       0.21412,
+       0.21204,
+       0.21826
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.2003855749603085,
+      "min": 2.1473038141166154,
+      "max": 2.239314311492049,
+      "spread_percent": 4.181562468981972,
+      "values": [
+       2.1473038141166154,
+       2.2003855749603085,
+       2.239314311492049,
+       2.201758340847611,
+       2.194884287454324
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 3.5983409151725985,
+      "min": 3.321481849825957,
+      "max": 3.6563227307990687,
+      "spread_percent": 9.305424051435399,
+      "values": [
+       3.321481849825957,
+       3.5983409151725985,
+       3.6205073995771673,
+       3.564490445859873,
+       3.6563227307990687
+      ]
+     },
+     "controls_keyed": 5,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 273.746
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.19195,
+      "min": 0.1872,
+      "max": 0.19682,
+      "spread_percent": 5.011721802552742,
+      "values": [
+       0.19169,
+       0.19376,
+       0.19195,
+       0.1872,
+       0.19682
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.13384,
+      "min": 0.13261,
+      "max": 0.13545,
+      "spread_percent": 2.121936640765079,
+      "values": [
+       0.13261,
+       0.13342,
+       0.13474,
+       0.13384,
+       0.13545
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.14016,
+      "min": 0.13709,
+      "max": 0.14173,
+      "spread_percent": 3.310502283105026,
+      "values": [
+       0.13709,
+       0.14016,
+       0.13924,
+       0.14082,
+       0.14173
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.07442,
+      "min": 0.07394,
+      "max": 0.07628,
+      "spread_percent": 3.144316044074167,
+      "values": [
+       0.07394,
+       0.07442,
+       0.07628,
+       0.07424,
+       0.07583
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.13333,
+      "min": 0.13084,
+      "max": 0.13673,
+      "spread_percent": 4.41761044026099,
+      "values": [
+       0.13084,
+       0.13333,
+       0.13673,
+       0.13275,
+       0.13631
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.20852,
+      "min": 0.20444,
+      "max": 0.2108,
+      "spread_percent": 3.0500671398426897,
+      "values": [
+       0.2051,
+       0.21,
+       0.20852,
+       0.20444,
+       0.2108
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.1647682417954215,
+      "min": 2.1009425690486627,
+      "max": 2.197323656157859,
+      "spread_percent": 4.4522589184539925,
+      "values": [
+       2.1009425690486627,
+       2.197323656157859,
+       2.1647682417954215,
+       2.110009017132552,
+       2.1793821282250025
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 3.552016985138004,
+      "min": 3.2971158627548487,
+      "max": 3.5702435108375705,
+      "spread_percent": 7.689367737415539,
+      "values": [
+       3.2971158627548487,
+       3.5702435108375705,
+       3.5607822410147993,
+       3.552016985138004,
+       3.502715283165244
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 882.694
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "rigify_biped": {
+   "facts": {
+    "label": "Rigify light biped",
+    "bones": 222,
+    "cns": 209,
+    "drv": 113,
+    "hops": 13,
+    "dg": 30,
+    "kind": "biped",
+    "arms": "same as Rigify"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 1.33099,
+      "min": 1.32571,
+      "max": 1.37273,
+      "spread_percent": 3.532708735602827,
+      "values": [
+       1.33099,
+       1.32571,
+       1.37266,
+       1.32964,
+       1.37273
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 1.10528,
+      "min": 1.09557,
+      "max": 1.14686,
+      "spread_percent": 4.640453097857562,
+      "values": [
+       1.09557,
+       1.10005,
+       1.14686,
+       1.10528,
+       1.12166
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.8901,
+      "min": 0.87933,
+      "max": 0.91605,
+      "spread_percent": 4.125379170879686,
+      "values": [
+       0.87933,
+       0.8813,
+       0.90751,
+       0.8901,
+       0.91605
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.6517,
+      "min": 0.64584,
+      "max": 0.66814,
+      "spread_percent": 3.4218198557618518,
+      "values": [
+       0.64584,
+       0.65015,
+       0.66488,
+       0.6517,
+       0.66814
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.87846,
+      "min": 0.8655,
+      "max": 0.90115,
+      "spread_percent": 4.058238280627457,
+      "values": [
+       0.8655,
+       0.87689,
+       0.90115,
+       0.87846,
+       0.88993
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 1.40145,
+      "min": 1.38866,
+      "max": 1.42656,
+      "spread_percent": 2.704341931570876,
+      "values": [
+       1.39203,
+       1.38866,
+       1.42215,
+       1.40145,
+       1.42656
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.800067388282862,
+      "min": 2.713315937538223,
+      "max": 2.8885334904568505,
+      "spread_percent": 6.257619143447803,
+      "values": [
+       2.713315937538223,
+       2.787037231694242,
+       2.8885334904568505,
+       2.800067388282862,
+       2.8440931504578795
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 5.653606138107417,
+      "min": 5.3216592995579735,
+      "max": 5.782876159741831,
+      "spread_percent": 8.157923437133052,
+      "values": [
+       5.3216592995579735,
+       5.666563642919693,
+       5.782876159741831,
+       5.653606138107417,
+       5.513197345785206
+      ]
+     },
+     "controls_keyed": 22,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 248.102
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 1.29673,
+      "min": 1.28029,
+      "max": 1.32912,
+      "spread_percent": 3.7656258434678116,
+      "values": [
+       1.29317,
+       1.28029,
+       1.32912,
+       1.29673,
+       1.31644
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 1.12118,
+      "min": 1.10393,
+      "max": 1.15577,
+      "spread_percent": 4.623700030325183,
+      "values": [
+       1.10925,
+       1.10393,
+       1.1522,
+       1.12118,
+       1.15577
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.84493,
+      "min": 0.82741,
+      "max": 0.85963,
+      "spread_percent": 3.8133336489413354,
+      "values": [
+       0.82741,
+       0.83666,
+       0.85963,
+       0.84493,
+       0.84813
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.61679,
+      "min": 0.60855,
+      "max": 0.63513,
+      "spread_percent": 4.3094083885925425,
+      "values": [
+       0.60855,
+       0.61538,
+       0.62945,
+       0.61679,
+       0.63513
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.87432,
+      "min": 0.86875,
+      "max": 0.89569,
+      "spread_percent": 3.081251715618991,
+      "values": [
+       0.86875,
+       0.87432,
+       0.89209,
+       0.87409,
+       0.89569
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 1.35186,
+      "min": 1.34862,
+      "max": 1.41635,
+      "spread_percent": 5.010134185492586,
+      "values": [
+       1.35186,
+       1.34862,
+       1.39824,
+       1.35151,
+       1.41635
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.72746861144491,
+      "min": 2.636217229991438,
+      "max": 2.7969108394183624,
+      "spread_percent": 5.89167584743697,
+      "values": [
+       2.636217229991438,
+       2.6915508650955493,
+       2.7969108394183624,
+       2.730762751126648,
+       2.72746861144491
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 5.686550249832587,
+      "min": 5.388109000825764,
+      "max": 5.809802339653086,
+      "spread_percent": 7.415626703373207,
+      "values": [
+       5.388109000825764,
+       5.686550249832587,
+       5.809802339653086,
+       5.734936061381075,
+       5.680855246989433
+      ]
+     },
+     "controls_keyed": 21,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 772.698
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "rigify_light_biped": {
+   "facts": {
+    "label": "Rigify lightest IK biped",
+    "bones": 176,
+    "cns": 154,
+    "drv": 66,
+    "hops": 9,
+    "dg": 17,
+    "kind": "biped",
+    "arms": "same as Rigify"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.97793,
+      "min": 0.96955,
+      "max": 1.02304,
+      "spread_percent": 5.469716646385725,
+      "values": [
+       0.97793,
+       0.97705,
+       0.98849,
+       0.96955,
+       1.02304
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.80821,
+      "min": 0.79116,
+      "max": 0.85213,
+      "spread_percent": 7.543831429950147,
+      "values": [
+       0.79116,
+       0.80821,
+       0.81203,
+       0.79458,
+       0.85213
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.60184,
+      "min": 0.59342,
+      "max": 0.64522,
+      "spread_percent": 8.60693872125483,
+      "values": [
+       0.59855,
+       0.60184,
+       0.61089,
+       0.59342,
+       0.64522
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.45723,
+      "min": 0.4548,
+      "max": 0.47661,
+      "spread_percent": 4.770028213371825,
+      "values": [
+       0.45513,
+       0.45723,
+       0.45744,
+       0.4548,
+       0.47661
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.5879,
+      "min": 0.57868,
+      "max": 0.62341,
+      "spread_percent": 7.6084368089811285,
+      "values": [
+       0.57868,
+       0.5879,
+       0.59996,
+       0.57986,
+       0.62341
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 1.01703,
+      "min": 1.01435,
+      "max": 1.05348,
+      "spread_percent": 3.847477458875341,
+      "values": [
+       1.01703,
+       1.01552,
+       1.03967,
+       1.01435,
+       1.05348
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.65195578687557,
+      "min": 2.603994141925176,
+      "max": 2.754550350026925,
+      "spread_percent": 5.677176401161953,
+      "values": [
+       2.603994141925176,
+       2.679345143421269,
+       2.65195578687557,
+       2.6110901648174085,
+       2.754550350026925
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 5.250162400935429,
+      "min": 5.067315698456414,
+      "max": 5.386750110626462,
+      "spread_percent": 6.0842767856692115,
+      "values": [
+       5.067315698456414,
+       5.250162400935429,
+       5.278749268673211,
+       5.144577533182259,
+       5.386750110626462
+      ]
+     },
+     "controls_keyed": 21,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 430.267
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.94604,
+      "min": 0.94054,
+      "max": 1.02482,
+      "spread_percent": 8.908714219271916,
+      "values": [
+       0.94495,
+       0.94054,
+       0.95191,
+       0.94604,
+       1.02482
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.75732,
+      "min": 0.73693,
+      "max": 0.80867,
+      "spread_percent": 9.472878043627531,
+      "values": [
+       0.73693,
+       0.75067,
+       0.76208,
+       0.75732,
+       0.80867
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.5537,
+      "min": 0.54692,
+      "max": 0.5835,
+      "spread_percent": 6.606465595087603,
+      "values": [
+       0.54692,
+       0.5537,
+       0.56508,
+       0.54983,
+       0.5835
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.42934,
+      "min": 0.42465,
+      "max": 0.44325,
+      "spread_percent": 4.33223086598033,
+      "values": [
+       0.42507,
+       0.42465,
+       0.42934,
+       0.43672,
+       0.44325
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.58748,
+      "min": 0.57829,
+      "max": 0.6173,
+      "spread_percent": 6.640226050248517,
+      "values": [
+       0.57829,
+       0.58667,
+       0.59634,
+       0.58748,
+       0.6173
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.9865,
+      "min": 0.98115,
+      "max": 1.02801,
+      "spread_percent": 4.750126710593018,
+      "values": [
+       0.98115,
+       0.9865,
+       1.00459,
+       0.98322,
+       1.02801
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.553817674518431,
+      "min": 2.5161762747969645,
+      "max": 2.759343026386645,
+      "spread_percent": 9.521695852290405,
+      "values": [
+       2.5161762747969645,
+       2.5792244830801296,
+       2.553817674518431,
+       2.5477755036087473,
+       2.759343026386645
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 4.9033344124312075,
+      "min": 4.71997694229168,
+      "max": 5.112017194512927,
+      "spread_percent": 7.995380678652568,
+      "values": [
+       4.71997694229168,
+       4.8763804079511495,
+       4.954040174218293,
+       4.9033344124312075,
+       5.112017194512927
+      ]
+     },
+     "controls_keyed": 21,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 815.745
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "arp_leg": {
+   "facts": {
+    "label": "Auto-Rig Pro leg",
+    "bones": 85,
+    "cns": 59,
+    "drv": 53,
+    "hops": 7,
+    "dg": 17,
+    "kind": "leg"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.37669,
+      "min": 0.37029,
+      "max": 0.38628,
+      "spread_percent": 4.2448697868273655,
+      "values": [
+       0.37297,
+       0.38628,
+       0.37669,
+       0.37029,
+       0.38582
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.30715,
+      "min": 0.29898,
+      "max": 0.31551,
+      "spread_percent": 5.381735308481195,
+      "values": [
+       0.29898,
+       0.31551,
+       0.30721,
+       0.29953,
+       0.30715
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.29942,
+      "min": 0.29128,
+      "max": 0.32019,
+      "spread_percent": 9.655333645047087,
+      "values": [
+       0.29218,
+       0.29942,
+       0.32019,
+       0.29128,
+       0.30697
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.14232,
+      "min": 0.14035,
+      "max": 0.14501,
+      "spread_percent": 3.2743114109050007,
+      "values": [
+       0.14239,
+       0.14232,
+       0.14117,
+       0.14035,
+       0.14501
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.29366,
+      "min": 0.28609,
+      "max": 0.29499,
+      "spread_percent": 3.030715793775102,
+      "values": [
+       0.28761,
+       0.29366,
+       0.29424,
+       0.28609,
+       0.29499
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.40125,
+      "min": 0.39254,
+      "max": 0.41145,
+      "spread_percent": 4.712772585669778,
+      "values": [
+       0.39546,
+       0.41145,
+       0.40125,
+       0.39254,
+       0.40685
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.1232737726171016,
+      "min": 2.0373081335008467,
+      "max": 2.1963950645363055,
+      "spread_percent": 7.492530312724188,
+      "values": [
+       2.0373081335008467,
+       2.1963950645363055,
+       2.1232737726171016,
+       2.097960339943343,
+       2.1430872632339053
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 4.083015267175573,
+      "min": 3.93809272918862,
+      "max": 4.344072697232549,
+      "spread_percent": 9.943141072915108,
+      "values": [
+       3.93809272918862,
+       4.344072697232549,
+       4.1286117457330995,
+       4.083015267175573,
+       4.053715190708723
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 238.052
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.37619,
+      "min": 0.36475,
+      "max": 0.37949,
+      "spread_percent": 3.9182328078896234,
+      "values": [
+       0.36475,
+       0.37619,
+       0.37949,
+       0.36581,
+       0.37938
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.30253,
+      "min": 0.28949,
+      "max": 0.30868,
+      "spread_percent": 6.343172577926151,
+      "values": [
+       0.29123,
+       0.30853,
+       0.30868,
+       0.28949,
+       0.30253
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.29787,
+      "min": 0.28875,
+      "max": 0.31844,
+      "spread_percent": 9.967435458421456,
+      "values": [
+       0.2928,
+       0.31844,
+       0.30389,
+       0.28875,
+       0.29787
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.13713,
+      "min": 0.13514,
+      "max": 0.14049,
+      "spread_percent": 3.9014074236126253,
+      "values": [
+       0.13713,
+       0.13839,
+       0.13628,
+       0.13514,
+       0.14049
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.29834,
+      "min": 0.29002,
+      "max": 0.31109,
+      "spread_percent": 7.062412013139364,
+      "values": [
+       0.29002,
+       0.31109,
+       0.29936,
+       0.29132,
+       0.29834
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.39242,
+      "min": 0.3873,
+      "max": 0.4047,
+      "spread_percent": 4.434024769379754,
+      "values": [
+       0.39092,
+       0.39541,
+       0.39242,
+       0.3873,
+       0.4047
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.107315447425429,
+      "min": 1.9924072759053915,
+      "max": 2.1390564229750293,
+      "spread_percent": 6.959050542186436,
+      "values": [
+       1.9924072759053915,
+       2.139023142093592,
+       2.1390564229750293,
+       2.0725779036827197,
+       2.107315447425429
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 3.992741190444767,
+      "min": 3.8360115911485773,
+      "max": 4.247969158749828,
+      "spread_percent": 10.317662677138385,
+      "values": [
+       3.8360115911485773,
+       4.247969158749828,
+       4.148367154952291,
+       3.9461559432933484,
+       3.992741190444767
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 963.425
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "arp_light_leg": {
+   "facts": {
+    "label": "Auto-Rig Pro lightest leg",
+    "bones": 57,
+    "cns": 59,
+    "drv": 53,
+    "hops": 7,
+    "dg": null,
+    "kind": "leg"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.2903,
+      "min": 0.28503,
+      "max": 0.30617,
+      "spread_percent": 7.282121942817772,
+      "values": [
+       0.2903,
+       0.30617,
+       0.28714,
+       0.28503,
+       0.29735
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.26454,
+      "min": 0.25587,
+      "max": 0.28745,
+      "spread_percent": 11.937703182883496,
+      "values": [
+       0.26571,
+       0.28745,
+       0.25697,
+       0.25587,
+       0.26454
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.26258,
+      "min": 0.25261,
+      "max": 0.275,
+      "spread_percent": 8.526925127580174,
+      "values": [
+       0.26379,
+       0.275,
+       0.26052,
+       0.25261,
+       0.26258
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.13189,
+      "min": 0.1304,
+      "max": 0.13904,
+      "spread_percent": 6.550913640154681,
+      "values": [
+       0.13189,
+       0.13904,
+       0.1304,
+       0.13042,
+       0.13702
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.25101,
+      "min": 0.24449,
+      "max": 0.26277,
+      "spread_percent": 7.2825783833313364,
+      "values": [
+       0.25101,
+       0.26277,
+       0.24449,
+       0.24525,
+       0.25114
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.32,
+      "min": 0.30528,
+      "max": 0.32416,
+      "spread_percent": 5.900000000000002,
+      "values": [
+       0.32383,
+       0.32,
+       0.30975,
+       0.30528,
+       0.32416
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.3538690230407133,
+      "min": 2.306714342471196,
+      "max": 2.536199469847581,
+      "spread_percent": 9.749273435780955,
+      "values": [
+       2.306714342471196,
+       2.536199469847581,
+       2.3284138825819007,
+       2.3538690230407133,
+       2.417479674796748
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 5.140452698781195,
+      "min": 4.985836243694218,
+      "max": 5.742109468637635,
+      "spread_percent": 14.71219110960266,
+      "values": [
+       5.140452698781195,
+       5.742109468637635,
+       4.985836243694218,
+       5.0200117716303705,
+       5.1406917994558885
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 238.052
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.28341,
+      "min": 0.28256,
+      "max": 0.2964,
+      "spread_percent": 4.883384495959923,
+      "values": [
+       0.28341,
+       0.2964,
+       0.28281,
+       0.28256,
+       0.29366
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.25185,
+      "min": 0.24475,
+      "max": 0.26365,
+      "spread_percent": 7.504466944609886,
+      "values": [
+       0.24475,
+       0.26365,
+       0.25185,
+       0.24725,
+       0.25887
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.2596,
+      "min": 0.24996,
+      "max": 0.26445,
+      "spread_percent": 5.581664098613262,
+      "values": [
+       0.2603,
+       0.26445,
+       0.24996,
+       0.25075,
+       0.2596
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.12674,
+      "min": 0.12515,
+      "max": 0.13212,
+      "spread_percent": 5.499447688180509,
+      "values": [
+       0.12614,
+       0.13056,
+       0.12674,
+       0.12515,
+       0.13212
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.24951,
+      "min": 0.24633,
+      "max": 0.26078,
+      "spread_percent": 5.791351048054193,
+      "values": [
+       0.24951,
+       0.26078,
+       0.24942,
+       0.24633,
+       0.25658
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.30829,
+      "min": 0.30135,
+      "max": 0.32714,
+      "spread_percent": 8.365500016218489,
+      "values": [
+       0.30829,
+       0.32714,
+       0.30539,
+       0.30135,
+       0.31696
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.333470972004294,
+      "min": 2.25196662693683,
+      "max": 2.4552683896620278,
+      "spread_percent": 8.712418760048914,
+      "values": [
+       2.25196662693683,
+       2.4552683896620278,
+       2.29330197859228,
+       2.333470972004294,
+       2.3874796747967477
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 4.886495925494762,
+      "min": 4.734958405881215,
+      "max": 5.266679984019177,
+      "spread_percent": 10.881449329851334,
+      "values": [
+       4.734958405881215,
+       5.266679984019177,
+       4.886495925494762,
+       4.850892681969786,
+       5.030509133307423
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 875.023
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "arp_biped": {
+   "facts": {
+    "label": "Auto-Rig Pro light biped",
+    "bones": 338,
+    "cns": 256,
+    "drv": 194,
+    "hops": 7,
+    "dg": 17,
+    "kind": "biped",
+    "arms": "differ"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 1.53642,
+      "min": 1.51174,
+      "max": 1.56168,
+      "spread_percent": 3.250413298447031,
+      "values": [
+       1.52142,
+       1.53908,
+       1.53642,
+       1.51174,
+       1.56168
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 1.31908,
+      "min": 1.30016,
+      "max": 1.35646,
+      "spread_percent": 4.268126269824425,
+      "values": [
+       1.30016,
+       1.35646,
+       1.31908,
+       1.31397,
+       1.34045
+      ]
+     },
+     "drag_step_ms": {
+      "median": 1.20802,
+      "min": 1.19621,
+      "max": 1.23169,
+      "spread_percent": 2.937037466267111,
+      "values": [
+       1.20802,
+       1.22862,
+       1.20506,
+       1.19621,
+       1.23169
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.55531,
+      "min": 0.5489,
+      "max": 0.56845,
+      "spread_percent": 3.5205560857899116,
+      "values": [
+       0.55526,
+       0.5597,
+       0.55531,
+       0.5489,
+       0.56845
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 1.27659,
+      "min": 1.26273,
+      "max": 1.30355,
+      "spread_percent": 3.197581055781424,
+      "values": [
+       1.26854,
+       1.29834,
+       1.27659,
+       1.26273,
+       1.30355
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 1.59881,
+      "min": 1.58862,
+      "max": 1.64054,
+      "spread_percent": 3.2474152651034323,
+      "values": [
+       1.58862,
+       1.62659,
+       1.59881,
+       1.59244,
+       1.64054
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.0732174664003886,
+      "min": 1.9842710697237655,
+      "max": 2.097553662691652,
+      "spread_percent": 5.4640960151938565,
+      "values": [
+       1.9842710697237655,
+       2.097553662691652,
+       2.0732174664003886,
+       2.041319524150317,
+       2.0944436248541503
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 4.1410256410256405,
+      "min": 3.926433726935041,
+      "max": 4.319386065469367,
+      "spread_percent": 9.489251518785595,
+      "values": [
+       3.926433726935041,
+       4.319386065469367,
+       4.101744457228148,
+       4.144623537204682,
+       4.1410256410256405
+      ]
+     },
+     "controls_keyed": 20,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 294.236
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 1.537,
+      "min": 1.51787,
+      "max": 1.66037,
+      "spread_percent": 9.271307742355228,
+      "values": [
+       1.5338,
+       1.55041,
+       1.537,
+       1.51787,
+       1.66037
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 1.31977,
+      "min": 1.31144,
+      "max": 1.35388,
+      "spread_percent": 3.215711828576193,
+      "values": [
+       1.31144,
+       1.35388,
+       1.31436,
+       1.31977,
+       1.34456
+      ]
+     },
+     "drag_step_ms": {
+      "median": 1.21229,
+      "min": 1.19948,
+      "max": 1.23564,
+      "spread_percent": 2.982784647237869,
+      "values": [
+       1.21229,
+       1.23327,
+       1.19948,
+       1.20345,
+       1.23564
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.56077,
+      "min": 0.55298,
+      "max": 0.57543,
+      "spread_percent": 4.003423863616094,
+      "values": [
+       0.56156,
+       0.56077,
+       0.55372,
+       0.55298,
+       0.57543
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 1.28052,
+      "min": 1.27326,
+      "max": 1.31537,
+      "spread_percent": 3.2885077937087956,
+      "values": [
+       1.27326,
+       1.31537,
+       1.27952,
+       1.28052,
+       1.31211
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 1.61833,
+      "min": 1.58881,
+      "max": 1.72072,
+      "spread_percent": 8.150995161679013,
+      "values": [
+       1.59476,
+       1.62846,
+       1.61833,
+       1.58881,
+       1.72072
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.0740001079505586,
+      "min": 2.000417351383781,
+      "max": 2.226801496720894,
+      "spread_percent": 10.915339129891194,
+      "values": [
+       2.000417351383781,
+       2.112994889267462,
+       2.0740001079505586,
+       2.0495969320928475,
+       2.226801496720894
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 4.153722582638245,
+      "min": 3.960498897713889,
+      "max": 4.311170551522099,
+      "spread_percent": 8.442346517650202,
+      "values": [
+       3.960498897713889,
+       4.311170551522099,
+       4.087067383936068,
+       4.162918335804183,
+       4.153722582638245
+      ]
+     },
+     "controls_keyed": 18,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 974.514
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "arp_light_biped": {
+   "facts": {
+    "label": "Auto-Rig Pro lightest biped (no fingers)",
+    "bones": 210,
+    "cns": 208,
+    "drv": 184,
+    "hops": 7,
+    "dg": null,
+    "kind": "biped",
+    "arms": "differ"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 1.06866,
+      "min": 1.04688,
+      "max": 1.08561,
+      "spread_percent": 3.6241648419515964,
+      "values": [
+       1.04688,
+       1.08561,
+       1.06866,
+       1.05125,
+       1.07956
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.99687,
+      "min": 0.9937,
+      "max": 1.0393,
+      "spread_percent": 4.57431761413222,
+      "values": [
+       0.99452,
+       1.0393,
+       0.99687,
+       0.9937,
+       1.02448
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.94981,
+      "min": 0.94699,
+      "max": 0.9606,
+      "spread_percent": 1.4329181625798855,
+      "values": [
+       0.94699,
+       0.9606,
+       0.94779,
+       0.94981,
+       0.95677
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.46254,
+      "min": 0.45241,
+      "max": 0.47384,
+      "spread_percent": 4.633112811864921,
+      "values": [
+       0.46119,
+       0.47384,
+       0.46254,
+       0.45241,
+       0.46718
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.99027,
+      "min": 0.96572,
+      "max": 0.99525,
+      "spread_percent": 2.982015006008457,
+      "values": [
+       0.9743,
+       0.99525,
+       0.96572,
+       0.99027,
+       0.99363
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 1.12516,
+      "min": 1.10925,
+      "max": 1.15086,
+      "spread_percent": 3.6981407088769536,
+      "values": [
+       1.1159,
+       1.13532,
+       1.12516,
+       1.10925,
+       1.15086
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.3316550592201573,
+      "min": 2.2584458730638133,
+      "max": 2.446500202821472,
+      "spread_percent": 8.065272305782448,
+      "values": [
+       2.2584458730638133,
+       2.446500202821472,
+       2.3231234103606444,
+       2.3316550592201573,
+       2.3608292512246325
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 5.2887327691734525,
+      "min": 5.225789501339919,
+      "max": 5.602091418714963,
+      "spread_percent": 7.115162247720343,
+      "values": [
+       5.225789501339919,
+       5.602091418714963,
+       5.234287214491992,
+       5.2887327691734525,
+       5.504701520606093
+      ]
+     },
+     "controls_keyed": 20,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 294.236
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 1.07659,
+      "min": 1.05589,
+      "max": 1.08544,
+      "spread_percent": 2.7447774918957046,
+      "values": [
+       1.05589,
+       1.08544,
+       1.07659,
+       1.06508,
+       1.08199
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 1.01978,
+      "min": 0.99642,
+      "max": 1.02696,
+      "spread_percent": 2.9947635764576797,
+      "values": [
+       0.99642,
+       1.01978,
+       1.01218,
+       1.02696,
+       1.02032
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.95001,
+      "min": 0.94514,
+      "max": 0.95748,
+      "spread_percent": 1.2989336954347868,
+      "values": [
+       0.95059,
+       0.9497,
+       0.94514,
+       0.95001,
+       0.95748
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.46561,
+      "min": 0.46052,
+      "max": 0.47748,
+      "spread_percent": 3.6425334507420435,
+      "values": [
+       0.4611,
+       0.47235,
+       0.46561,
+       0.46052,
+       0.47748
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.98656,
+      "min": 0.96981,
+      "max": 0.99653,
+      "spread_percent": 2.7084009082063005,
+      "values": [
+       0.96981,
+       0.98656,
+       0.97728,
+       0.99609,
+       0.99653
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 1.13574,
+      "min": 1.12668,
+      "max": 1.15309,
+      "spread_percent": 2.3253561554581195,
+      "values": [
+       1.12668,
+       1.14156,
+       1.13574,
+       1.13211,
+       1.15309
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.3623297697733223,
+      "min": 2.2778832463217844,
+      "max": 2.44611709559652,
+      "spread_percent": 7.12152263529569,
+      "values": [
+       2.2778832463217844,
+       2.44611709559652,
+       2.340362166039869,
+       2.3623297697733223,
+       2.366143282015395
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 5.465751237426154,
+      "min": 5.235773212127581,
+      "max": 5.496873652436395,
+      "spread_percent": 4.777027511258757,
+      "values": [
+       5.235773212127581,
+       5.496873652436395,
+       5.3146757679180885,
+       5.465751237426154,
+       5.482349148353124
+      ]
+     },
+     "controls_keyed": 18,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 974.514
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "cloudrig_leg": {
+   "facts": {
+    "label": "CloudRig leg",
+    "bones": 53,
+    "cns": 48,
+    "drv": 53,
+    "hops": 7,
+    "dg": 18,
+    "kind": "leg"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.269,
+      "min": 0.26668,
+      "max": 0.29563,
+      "spread_percent": 10.762081784386627,
+      "values": [
+       0.26668,
+       0.27438,
+       0.26695,
+       0.269,
+       0.29563
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.31245,
+      "min": 0.30847,
+      "max": 0.3651,
+      "spread_percent": 18.124499919987183,
+      "values": [
+       0.31245,
+       0.3185,
+       0.31156,
+       0.30847,
+       0.3651
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.3128,
+      "min": 0.31019,
+      "max": 0.32926,
+      "spread_percent": 6.096547314577997,
+      "values": [
+       0.3128,
+       0.32447,
+       0.31149,
+       0.31019,
+       0.32926
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.13574,
+      "min": 0.13208,
+      "max": 0.14278,
+      "spread_percent": 7.88271695889199,
+      "values": [
+       0.13574,
+       0.136,
+       0.13208,
+       0.13487,
+       0.14278
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.30182,
+      "min": 0.30039,
+      "max": 0.35108,
+      "spread_percent": 16.79477834470877,
+      "values": [
+       0.30182,
+       0.32128,
+       0.3008,
+       0.30039,
+       0.35108
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.29937,
+      "min": 0.29216,
+      "max": 0.30367,
+      "spread_percent": 3.844740621972816,
+      "values": [
+       0.29937,
+       0.30231,
+       0.29216,
+       0.29464,
+       0.30367
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.390261240447841,
+      "min": 2.304129946431657,
+      "max": 2.579443329552395,
+      "spread_percent": 11.518129418738976,
+      "values": [
+       2.304129946431657,
+       2.44045183669839,
+       2.3322558098899178,
+       2.390261240447841,
+       2.579443329552395
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 6.596654668642811,
+      "min": 6.505309181761398,
+      "max": 7.66211962224554,
+      "spread_percent": 17.536319522424577,
+      "values": [
+       6.505309181761398,
+       6.847989679638787,
+       6.596654668642811,
+       6.594057289439932,
+       7.66211962224554
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 236.543
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.26253,
+      "min": 0.25933,
+      "max": 0.26698,
+      "spread_percent": 2.913952691121011,
+      "values": [
+       0.26253,
+       0.26556,
+       0.25933,
+       0.26117,
+       0.26698
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.30341,
+      "min": 0.29785,
+      "max": 0.31344,
+      "spread_percent": 5.138261758017202,
+      "values": [
+       0.29785,
+       0.31021,
+       0.30341,
+       0.29996,
+       0.31344
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.30684,
+      "min": 0.30536,
+      "max": 0.31808,
+      "spread_percent": 4.145482987876402,
+      "values": [
+       0.3058,
+       0.31808,
+       0.30684,
+       0.30536,
+       0.31388
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.12633,
+      "min": 0.12486,
+      "max": 0.12804,
+      "spread_percent": 2.517216813108516,
+      "values": [
+       0.12633,
+       0.12804,
+       0.12486,
+       0.12591,
+       0.12738
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.29951,
+      "min": 0.29745,
+      "max": 0.30993,
+      "spread_percent": 4.166805782778535,
+      "values": [
+       0.29811,
+       0.30993,
+       0.29951,
+       0.29745,
+       0.30558
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.29133,
+      "min": 0.28557,
+      "max": 0.29628,
+      "spread_percent": 3.676243435279579,
+      "values": [
+       0.29133,
+       0.29628,
+       0.28557,
+       0.28758,
+       0.29452
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.3206859783188203,
+      "min": 2.265682334439979,
+      "max": 2.362003024103887,
+      "spread_percent": 4.150526635821964,
+      "values": [
+       2.2682737169517884,
+       2.362003024103887,
+       2.265682334439979,
+       2.3206859783188203,
+       2.3294651426577087
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 6.424094854965064,
+      "min": 6.2013325005205076,
+      "max": 6.669748441195441,
+      "spread_percent": 7.291547700496729,
+      "values": [
+       6.2013325005205076,
+       6.669748441195441,
+       6.424094854965064,
+       6.412141941000427,
+       6.577964323189927
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 963.487
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "cloudrig_light_leg": {
+   "facts": {
+    "label": "CloudRig lightest leg",
+    "bones": 35,
+    "cns": 30,
+    "drv": 16,
+    "hops": 5,
+    "dg": 10,
+    "kind": "leg"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.15422,
+      "min": 0.15065,
+      "max": 0.15566,
+      "spread_percent": 3.248605887692898,
+      "values": [
+       0.15065,
+       0.15422,
+       0.15181,
+       0.15566,
+       0.155
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.18851,
+      "min": 0.18516,
+      "max": 0.19227,
+      "spread_percent": 3.7716831998302505,
+      "values": [
+       0.18719,
+       0.18851,
+       0.18516,
+       0.18892,
+       0.19227
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.19218,
+      "min": 0.19122,
+      "max": 0.19704,
+      "spread_percent": 3.0284108648142327,
+      "values": [
+       0.19218,
+       0.19157,
+       0.19122,
+       0.19704,
+       0.19578
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.06537,
+      "min": 0.06471,
+      "max": 0.06615,
+      "spread_percent": 2.2028453418999496,
+      "values": [
+       0.06471,
+       0.06537,
+       0.06532,
+       0.06615,
+       0.06574
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.18285,
+      "min": 0.17861,
+      "max": 0.18533,
+      "spread_percent": 3.6751435602953255,
+      "values": [
+       0.18085,
+       0.18285,
+       0.17861,
+       0.18466,
+       0.18533
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.17245,
+      "min": 0.16896,
+      "max": 0.1749,
+      "spread_percent": 3.4444766599014214,
+      "values": [
+       0.17191,
+       0.17245,
+       0.16896,
+       0.1749,
+       0.17342
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.0763563295378433,
+      "min": 1.9736669723568716,
+      "max": 2.101241900647948,
+      "spread_percent": 6.144173159308944,
+      "values": [
+       1.9736669723568716,
+       2.0795577130528584,
+       2.025753936482519,
+       2.101241900647948,
+       2.0763563295378433
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 5.739402985074626,
+      "min": 5.558691083758631,
+      "max": 5.77031154551008,
+      "spread_percent": 3.6871511253308142,
+      "values": [
+       5.574449076831447,
+       5.770125497398225,
+       5.558691083758631,
+       5.77031154551008,
+       5.739402985074626
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 180.804
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.14993,
+      "min": 0.14655,
+      "max": 0.15294,
+      "spread_percent": 4.261988928166463,
+      "values": [
+       0.14701,
+       0.15021,
+       0.14655,
+       0.15294,
+       0.14993
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.18405,
+      "min": 0.18218,
+      "max": 0.18632,
+      "spread_percent": 2.2493887530562375,
+      "values": [
+       0.18405,
+       0.18379,
+       0.18218,
+       0.18632,
+       0.18467
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.19176,
+      "min": 0.1899,
+      "max": 0.19433,
+      "spread_percent": 2.310179390905293,
+      "values": [
+       0.19176,
+       0.19041,
+       0.1899,
+       0.19433,
+       0.19358
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.06072,
+      "min": 0.05927,
+      "max": 0.06216,
+      "spread_percent": 4.759552042160732,
+      "values": [
+       0.05927,
+       0.06132,
+       0.0605,
+       0.06216,
+       0.06072
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.18329,
+      "min": 0.17979,
+      "max": 0.18959,
+      "spread_percent": 5.3467183152381486,
+      "values": [
+       0.18141,
+       0.18329,
+       0.17979,
+       0.18959,
+       0.18683
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.16683,
+      "min": 0.16571,
+      "max": 0.16976,
+      "spread_percent": 2.4276209314871413,
+      "values": [
+       0.16571,
+       0.16683,
+       0.16664,
+       0.16901,
+       0.16976
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.008439383791025,
+      "min": 1.9259793004061314,
+      "max": 2.064524838012959,
+      "spread_percent": 6.898168733642156,
+      "values": [
+       1.9259793004061314,
+       2.025485436893204,
+       1.955564451561249,
+       2.064524838012959,
+       2.008439383791025
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 5.512537313432835,
+      "min": 5.469228459921946,
+      "max": 5.690897984117289,
+      "spread_percent": 4.0211886394888054,
+      "values": [
+       5.480941036331149,
+       5.625650443832263,
+       5.469228459921946,
+       5.690897984117289,
+       5.512537313432835
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 883.463
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "cloudrig_biped": {
+   "facts": {
+    "label": "CloudRig light biped",
+    "bones": 242,
+    "cns": 208,
+    "drv": 264,
+    "hops": 10,
+    "dg": 20,
+    "kind": "biped",
+    "arms": "same as Rigify"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 1.29983,
+      "min": 1.28711,
+      "max": 1.32745,
+      "spread_percent": 3.1034827631305664,
+      "values": [
+       1.28711,
+       1.31713,
+       1.29499,
+       1.29983,
+       1.32745
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 1.50247,
+      "min": 1.47137,
+      "max": 1.54366,
+      "spread_percent": 4.811410543970926,
+      "values": [
+       1.47137,
+       1.51775,
+       1.48516,
+       1.50247,
+       1.54366
+      ]
+     },
+     "drag_step_ms": {
+      "median": 1.43389,
+      "min": 1.41142,
+      "max": 1.4575,
+      "spread_percent": 3.2136356345326433,
+      "values": [
+       1.41142,
+       1.45216,
+       1.42456,
+       1.43389,
+       1.4575
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.62553,
+      "min": 0.61753,
+      "max": 0.64231,
+      "spread_percent": 3.9614406982878556,
+      "values": [
+       0.62553,
+       0.6412,
+       0.61753,
+       0.62323,
+       0.64231
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 1.45384,
+      "min": 1.43938,
+      "max": 1.49652,
+      "spread_percent": 3.93028118637539,
+      "values": [
+       1.43938,
+       1.4938,
+       1.45183,
+       1.45384,
+       1.49652
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 1.38866,
+      "min": 1.38066,
+      "max": 1.41672,
+      "spread_percent": 2.59674794406118,
+      "values": [
+       1.38066,
+       1.40451,
+       1.38866,
+       1.38835,
+       1.41672
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.5005867528520036,
+      "min": 2.3489980654816223,
+      "max": 2.53992710723721,
+      "spread_percent": 7.635369640258494,
+      "values": [
+       2.3489980654816223,
+       2.53992710723721,
+       2.4714964597209765,
+       2.5005867528520036,
+       2.5237651621734667
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 6.905685526497218,
+      "min": 6.600143542816131,
+      "max": 7.104240778880359,
+      "spread_percent": 7.29974213465122,
+      "values": [
+       6.600143542816131,
+       7.104240778880359,
+       6.814223445744437,
+       6.905685526497218,
+       7.045458694659973
+      ]
+     },
+     "controls_keyed": 21,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 376.238
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 1.29889,
+      "min": 1.28362,
+      "max": 1.3194,
+      "spread_percent": 2.7546597479386183,
+      "values": [
+       1.28362,
+       1.3102,
+       1.29889,
+       1.28408,
+       1.3194
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 1.51183,
+      "min": 1.47323,
+      "max": 1.51455,
+      "spread_percent": 2.7331115270896875,
+      "values": [
+       1.47323,
+       1.51183,
+       1.51442,
+       1.47773,
+       1.51455
+      ]
+     },
+     "drag_step_ms": {
+      "median": 1.45106,
+      "min": 1.39244,
+      "max": 1.52284,
+      "spread_percent": 8.986533982054503,
+      "values": [
+       1.39244,
+       1.45106,
+       1.45234,
+       1.52284,
+       1.43716
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.61977,
+      "min": 0.61344,
+      "max": 0.63402,
+      "spread_percent": 3.320586669248276,
+      "values": [
+       0.61753,
+       0.62866,
+       0.61977,
+       0.61344,
+       0.63402
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 1.45771,
+      "min": 1.42545,
+      "max": 1.47557,
+      "spread_percent": 3.4382696146695806,
+      "values": [
+       1.42545,
+       1.46888,
+       1.45771,
+       1.43951,
+       1.47557
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 1.39539,
+      "min": 1.36717,
+      "max": 1.47688,
+      "spread_percent": 7.862318061617181,
+      "values": [
+       1.36717,
+       1.39539,
+       1.381,
+       1.47688,
+       1.40238
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.4789396339485084,
+      "min": 2.3426287549731724,
+      "max": 2.5265634340590473,
+      "spread_percent": 7.419893432132504,
+      "values": [
+       2.3426287549731724,
+       2.5265634340590473,
+       2.4789396339485084,
+       2.4702872203305057,
+       2.508460397733754
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 6.912596987676861,
+      "min": 6.608486969003724,
+      "max": 7.076530612244898,
+      "spread_percent": 6.770879946792208,
+      "values": [
+       6.608486969003724,
+       7.076530612244898,
+       6.948474420738702,
+       6.791974996552833,
+       6.912596987676861
+      ]
+     },
+     "controls_keyed": 22,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 981.167
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "cloudrig_light_biped": {
+   "facts": {
+    "label": "CloudRig lightest biped",
+    "bones": 160,
+    "cns": 138,
+    "drv": 58,
+    "hops": 8,
+    "dg": 12,
+    "kind": "biped",
+    "arms": "same as Rigify"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.72196,
+      "min": 0.70786,
+      "max": 0.74016,
+      "spread_percent": 4.4739320737991015,
+      "values": [
+       0.70786,
+       0.72196,
+       0.71327,
+       0.74016,
+       0.72638
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.87417,
+      "min": 0.84581,
+      "max": 0.9025,
+      "spread_percent": 6.485008636764018,
+      "values": [
+       0.84581,
+       0.88641,
+       0.8569,
+       0.9025,
+       0.87417
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.83322,
+      "min": 0.80587,
+      "max": 0.87444,
+      "spread_percent": 8.229519214613191,
+      "values": [
+       0.80587,
+       0.84737,
+       0.80713,
+       0.87444,
+       0.83322
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.30213,
+      "min": 0.2941,
+      "max": 0.30843,
+      "spread_percent": 4.742991427531198,
+      "values": [
+       0.2941,
+       0.30213,
+       0.29499,
+       0.30843,
+       0.3023
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.83754,
+      "min": 0.80718,
+      "max": 0.8624,
+      "spread_percent": 6.593117940635677,
+      "values": [
+       0.80718,
+       0.84297,
+       0.81386,
+       0.8624,
+       0.83754
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.7655,
+      "min": 0.74928,
+      "max": 0.77828,
+      "spread_percent": 3.788373612018292,
+      "values": [
+       0.74928,
+       0.7655,
+       0.75928,
+       0.77828,
+       0.76911
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.1456887129648776,
+      "min": 2.0521845012031426,
+      "max": 2.2308086440218213,
+      "spread_percent": 8.324792955258587,
+      "values": [
+       2.0521845012031426,
+       2.178844122529048,
+       2.126815159376211,
+       2.2308086440218213,
+       2.1456887129648776
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 6.196846977147817,
+      "min": 5.898256624825662,
+      "max": 6.461659626261904,
+      "spread_percent": 9.091768822336732,
+      "values": [
+       5.898256624825662,
+       6.36926061651218,
+       6.196846977147817,
+       6.461659626261904,
+       6.183560868642569
+      ]
+     },
+     "controls_keyed": 21,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 280.729
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.71855,
+      "min": 0.71001,
+      "max": 0.75546,
+      "spread_percent": 6.325238327186694,
+      "values": [
+       0.71025,
+       0.71855,
+       0.71001,
+       0.75546,
+       0.72696
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.86589,
+      "min": 0.83754,
+      "max": 0.89226,
+      "spread_percent": 6.3195094065066115,
+      "values": [
+       0.83754,
+       0.87421,
+       0.84006,
+       0.89226,
+       0.86589
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.82659,
+      "min": 0.8016,
+      "max": 0.84513,
+      "spread_percent": 5.266214205349698,
+      "values": [
+       0.80467,
+       0.83757,
+       0.8016,
+       0.84513,
+       0.82659
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.29462,
+      "min": 0.29083,
+      "max": 0.30969,
+      "spread_percent": 6.401466295567186,
+      "values": [
+       0.29335,
+       0.29462,
+       0.29083,
+       0.30969,
+       0.29858
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.83127,
+      "min": 0.81456,
+      "max": 0.85413,
+      "spread_percent": 4.760186221083402,
+      "values": [
+       0.81456,
+       0.84121,
+       0.81699,
+       0.85413,
+       0.83127
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.7662,
+      "min": 0.75035,
+      "max": 0.77999,
+      "spread_percent": 3.8684416601409555,
+      "values": [
+       0.75492,
+       0.7662,
+       0.75035,
+       0.77999,
+       0.77424
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.1474020027767113,
+      "min": 2.059113443307338,
+      "max": 2.276922149552428,
+      "spread_percent": 10.142893876575105,
+      "values": [
+       2.059113443307338,
+       2.1685528896936774,
+       2.1170945522855353,
+       2.276922149552428,
+       2.1474020027767113
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 6.124991157954305,
+      "min": 5.840585774058577,
+      "max": 6.3883439536049265,
+      "spread_percent": 8.943003596584715,
+      "values": [
+       5.840585774058577,
+       6.281598045555796,
+       6.0750650853341055,
+       6.3883439536049265,
+       6.124991157954305
+      ]
+     },
+     "controls_keyed": 22,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 593.792
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [
+    1.0
+   ],
+   "repeated_runs": [
+    4
+   ]
+  },
+  "rigcreator_leg": {
+   "facts": {
+    "label": "Rig Creator generator leg (bare IK chain + toe FK)",
+    "bones": 12,
+    "cns": 6,
+    "drv": 0,
+    "hops": 3,
+    "dg": 6,
+    "kind": "leg"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.06769,
+      "min": 0.06754,
+      "max": 0.06885,
+      "spread_percent": 1.935293248633464,
+      "values": [
+       0.06754,
+       0.06835,
+       0.06769,
+       0.06768,
+       0.06885
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.03791,
+      "min": 0.03736,
+      "max": 0.03822,
+      "spread_percent": 2.2685307306779205,
+      "values": [
+       0.03736,
+       0.03822,
+       0.03763,
+       0.03815,
+       0.03791
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.04816,
+      "min": 0.04656,
+      "max": 0.04875,
+      "spread_percent": 4.547342192691039,
+      "values": [
+       0.04656,
+       0.04875,
+       0.0478,
+       0.04816,
+       0.04816
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.03949,
+      "min": 0.03856,
+      "max": 0.04122,
+      "spread_percent": 6.735882501899222,
+      "values": [
+       0.03856,
+       0.04122,
+       0.03872,
+       0.03951,
+       0.03949
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.03672,
+      "min": 0.03651,
+      "max": 0.03851,
+      "spread_percent": 5.4466230936819215,
+      "values": [
+       0.03661,
+       0.03851,
+       0.03651,
+       0.03672,
+       0.03676
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.0806,
+      "min": 0.08027,
+      "max": 0.08153,
+      "spread_percent": 1.5632754342431898,
+      "values": [
+       0.08027,
+       0.08084,
+       0.08029,
+       0.0806,
+       0.08153
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.3767556179775284,
+      "min": 2.297278911564626,
+      "max": 2.424618659098971,
+      "spread_percent": 5.357713118301301,
+      "values": [
+       2.297278911564626,
+       2.424618659098971,
+       2.3767556179775284,
+       2.4008513657325294,
+       2.374956881683339
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 2.5307076101468624,
+      "min": 2.4692663582286847,
+      "max": 2.610655737704918,
+      "spread_percent": 5.586950420875693,
+      "values": [
+       2.4692663582286847,
+       2.610655737704918,
+       2.490403706154864,
+       2.5707547169811322,
+       2.5307076101468624
+      ]
+     },
+     "controls_keyed": 5,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 218.81
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.06075,
+      "min": 0.0597,
+      "max": 0.0614,
+      "spread_percent": 2.798353909465021,
+      "values": [
+       0.05991,
+       0.06084,
+       0.0597,
+       0.06075,
+       0.0614
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.03675,
+      "min": 0.03669,
+      "max": 0.03751,
+      "spread_percent": 2.2312925170068065,
+      "values": [
+       0.03674,
+       0.03739,
+       0.03669,
+       0.03675,
+       0.03751
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.03998,
+      "min": 0.03946,
+      "max": 0.04042,
+      "spread_percent": 2.401200600300139,
+      "values": [
+       0.03946,
+       0.04018,
+       0.03998,
+       0.04042,
+       0.03986
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.02949,
+      "min": 0.02906,
+      "max": 0.02979,
+      "spread_percent": 2.475415395049174,
+      "values": [
+       0.02906,
+       0.02949,
+       0.02979,
+       0.02911,
+       0.02949
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.03686,
+      "min": 0.0365,
+      "max": 0.03723,
+      "spread_percent": 1.9804666304937644,
+      "values": [
+       0.0365,
+       0.03711,
+       0.03664,
+       0.03686,
+       0.03723
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.07289,
+      "min": 0.07235,
+      "max": 0.07353,
+      "spread_percent": 1.6188777610097416,
+      "values": [
+       0.07239,
+       0.07329,
+       0.07289,
+       0.07235,
+       0.07353
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.1179717143842707,
+      "min": 2.0377551020408164,
+      "max": 2.1582121319616885,
+      "spread_percent": 5.687376705873095,
+      "values": [
+       2.0377551020408164,
+       2.1582121319616885,
+       2.0962078651685396,
+       2.1550195104647036,
+       2.1179717143842707
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 2.4764150943396226,
+      "min": 2.42819324950364,
+      "max": 2.55396174863388,
+      "spread_percent": 5.078651774402078,
+      "values": [
+       2.4282881692002647,
+       2.55396174863388,
+       2.42819324950364,
+       2.4764150943396226,
+       2.5040053404539386
+      ]
+     },
+     "controls_keyed": 1,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 49.584
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "rigcreator_biped_addon_off": {
+   "facts": {
+    "label": "Rig Creator human template, add-on off",
+    "bones": 962,
+    "cns": 848,
+    "drv": 250,
+    "hops": 12,
+    "dg": 23,
+    "kind": "biped",
+    "arms": "differ"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 7.35034,
+      "min": 7.01046,
+      "max": 8.5341,
+      "spread_percent": 20.728837033388935,
+      "values": [
+       7.3953,
+       7.01046,
+       8.5341,
+       7.35034,
+       7.21698
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 5.57688,
+      "min": 5.47708,
+      "max": 6.78703,
+      "spread_percent": 23.488940052502468,
+      "values": [
+       5.54308,
+       5.47708,
+       5.93515,
+       6.78703,
+       5.57688
+      ]
+     },
+     "drag_step_ms": {
+      "median": 3.69154,
+      "min": 3.66813,
+      "max": 4.49259,
+      "spread_percent": 22.333768562713658,
+      "values": [
+       3.66813,
+       3.67262,
+       4.09245,
+       4.49259,
+       3.69154
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 3.81226,
+      "min": 3.67459,
+      "max": 4.25733,
+      "spread_percent": 15.285945869379313,
+      "values": [
+       3.67459,
+       3.74296,
+       3.81226,
+       4.25733,
+       3.83542
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 3.91762,
+      "min": 3.85463,
+      "max": 4.46146,
+      "spread_percent": 15.489761640996319,
+      "values": [
+       3.86213,
+       3.85463,
+       4.1098,
+       4.46146,
+       3.91762
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 7.493,
+      "min": 7.20705,
+      "max": 9.06415,
+      "spread_percent": 24.784465501134388,
+      "values": [
+       7.56114,
+       7.4401,
+       9.06415,
+       7.20705,
+       7.493
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 3.0971490692128127,
+      "min": 2.9210858559553325,
+      "max": 3.4710511866268074,
+      "spread_percent": 17.75714756962786,
+      "values": [
+       3.0360243857380382,
+       2.9210858559553325,
+       3.4710511866268074,
+       3.0971490692128127,
+       3.1737358012638692
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 4.916236181879088,
+      "min": 4.746375492872308,
+      "max": 5.879066906898583,
+      "spread_percent": 23.039808750468467,
+      "values": [
+       4.767871734661402,
+       4.746375492872308,
+       5.136834543581932,
+       5.879066906898583,
+       4.916236181879088
+      ]
+     },
+     "controls_keyed": 21,
+     "controls_without_effect": [
+      "ik_arm_L.003",
+      "ik_arm_R.003",
+      "ik_arm_L.003",
+      "ik_arm_R.003",
+      "ik_leg_L",
+      "ik_leg_R",
+      "ik_leg_L",
+      "rot_ik_leg_L",
+      "polearm_L",
+      "polearm_R",
+      "poleleg_L",
+      "poleleg_R"
+     ],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 280.727
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 8.62781,
+      "min": 8.38284,
+      "max": 9.18189,
+      "spread_percent": 9.261330511450755,
+      "values": [
+       8.4887,
+       9.11441,
+       9.18189,
+       8.38284,
+       8.62781
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 7.66655,
+      "min": 7.57574,
+      "max": 8.40027,
+      "spread_percent": 10.754902791999022,
+      "values": [
+       7.66655,
+       7.57574,
+       8.40027,
+       7.57777,
+       7.74839
+      ]
+     },
+     "drag_step_ms": {
+      "median": 3.72485,
+      "min": 3.68257,
+      "max": 4.03709,
+      "spread_percent": 9.51769869927648,
+      "values": [
+       3.72485,
+       3.70817,
+       4.03709,
+       3.68257,
+       3.81598
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 4.90293,
+      "min": 4.79377,
+      "max": 5.045,
+      "spread_percent": 5.124078867126385,
+      "values": [
+       4.79377,
+       4.90293,
+       5.045,
+       4.92011,
+       4.87668
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 3.97886,
+      "min": 3.88324,
+      "max": 4.52882,
+      "spread_percent": 16.225250448620958,
+      "values": [
+       3.97886,
+       3.88324,
+       4.52882,
+       3.90237,
+       3.98197
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 8.62276,
+      "min": 8.51816,
+      "max": 9.259,
+      "spread_percent": 8.59168062198183,
+      "values": [
+       8.56752,
+       9.10888,
+       9.259,
+       8.51816,
+       8.62276
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 3.73452504423159,
+      "min": 3.4849026007348565,
+      "max": 3.7977499531240233,
+      "spread_percent": 8.37716573550353,
+      "values": [
+       3.4849026007348565,
+       3.7977499531240233,
+       3.73452504423159,
+       3.532204646772793,
+       3.7941617523538134
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 6.59437118846713,
+      "min": 6.564022383146808,
+      "max": 7.270380211353546,
+      "spread_percent": 10.711526664469298,
+      "values": [
+       6.59437118846713,
+       6.5650504787902415,
+       7.270380211353546,
+       6.564022383146808,
+       6.830506532202613
+      ]
+     },
+     "controls_keyed": 21,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 926.95
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [
+    0.5
+   ],
+   "repeated_runs": []
+  },
+  "rigcreator_biped_addon_on": {
+   "facts": {
+    "label": "Rig Creator human template, add-on on",
+    "bones": 962,
+    "cns": 848,
+    "drv": 250,
+    "hops": 12,
+    "dg": 23,
+    "kind": "biped",
+    "arms": "differ"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 7.27343,
+      "min": 6.60015,
+      "max": 7.74629,
+      "spread_percent": 15.757902392681306,
+      "values": [
+       7.74629,
+       7.27343,
+       7.52718,
+       6.60015,
+       6.6324
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 4.68015,
+      "min": 4.43128,
+      "max": 6.52282,
+      "spread_percent": 44.68959328226659,
+      "values": [
+       4.43128,
+       4.68015,
+       4.8155,
+       4.44499,
+       6.52282
+      ]
+     },
+     "drag_step_ms": {
+      "median": 4.36674,
+      "min": 4.16588,
+      "max": 5.16642,
+      "spread_percent": 22.912744976801918,
+      "values": [
+       4.16588,
+       4.36674,
+       4.53515,
+       4.1849,
+       5.16642
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 3.17988,
+      "min": 3.14082,
+      "max": 3.25908,
+      "spread_percent": 3.7190082644628046,
+      "values": [
+       3.14082,
+       3.17988,
+       3.25908,
+       3.15314,
+       3.25875
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 4.58287,
+      "min": 4.39833,
+      "max": 4.91262,
+      "spread_percent": 11.222007170179403,
+      "values": [
+       4.39833,
+       4.58287,
+       4.7659,
+       4.42123,
+       4.91262
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 7.49579,
+      "min": 6.77712,
+      "max": 8.52369,
+      "spread_percent": 23.300679448063512,
+      "values": [
+       8.52369,
+       7.49579,
+       7.99816,
+       6.95324,
+       6.77712
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 3.030658972061918,
+      "min": 2.7810480099104185,
+      "max": 3.1801178233470866,
+      "spread_percent": 13.16775714837885,
+      "values": [
+       3.1801178233470866,
+       3.030658972061918,
+       3.0615093648953695,
+       2.7810480099104185,
+       2.916661169672423
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 4.055764981151697,
+      "min": 3.81155867502731,
+      "max": 5.750119007739912,
+      "spread_percent": 47.79764956109754,
+      "values": [
+       3.81155867502731,
+       4.055764981151697,
+       4.167784595944297,
+       3.8503430234572606,
+       5.750119007739912
+      ]
+     },
+     "controls_keyed": 21,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 254.625
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 7.2763,
+      "min": 6.61415,
+      "max": 7.70793,
+      "spread_percent": 15.032090485548972,
+      "values": [
+       7.2763,
+       7.29612,
+       7.70793,
+       6.61415,
+       6.61888
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 4.70135,
+      "min": 4.49382,
+      "max": 5.12373,
+      "spread_percent": 13.398491922532884,
+      "values": [
+       5.12373,
+       4.70135,
+       4.95008,
+       4.59426,
+       4.49382
+      ]
+     },
+     "drag_step_ms": {
+      "median": 4.35229,
+      "min": 4.18187,
+      "max": 4.85452,
+      "spread_percent": 15.455082267036433,
+      "values": [
+       4.85452,
+       4.35229,
+       4.614,
+       4.22317,
+       4.18187
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 3.15881,
+      "min": 3.0959,
+      "max": 3.23827,
+      "spread_percent": 4.5070770321735125,
+      "values": [
+       3.12523,
+       3.15881,
+       3.23827,
+       3.22646,
+       3.0959
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 4.59191,
+      "min": 4.36643,
+      "max": 4.78537,
+      "spread_percent": 9.123436652721853,
+      "values": [
+       4.59191,
+       4.53893,
+       4.78537,
+       4.71933,
+       4.36643
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 7.37737,
+      "min": 6.68462,
+      "max": 8.33112,
+      "spread_percent": 22.31825162625706,
+      "values": [
+       7.37737,
+       7.43221,
+       8.33112,
+       6.68462,
+       6.69078
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.9871708027998443,
+      "min": 2.786947068589198,
+      "max": 3.135025318772497,
+      "spread_percent": 11.65243881792929,
+      "values": [
+       2.9871708027998443,
+       3.040113335694494,
+       3.135025318772497,
+       2.786947068589198,
+       2.910715620698602
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 4.07413666103384,
+      "min": 3.9614767538214712,
+      "max": 4.407168477279178,
+      "spread_percent": 10.939537883459456,
+      "values": [
+       4.407168477279178,
+       4.07413666103384,
+       4.284262729247626,
+       3.9796438099857947,
+       3.9614767538214712
+      ]
+     },
+     "controls_keyed": 21,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 926.95
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [
+    0.9
+   ],
+   "repeated_runs": [
+    5
+   ]
+  },
+  "mixamo_leg_cut": {
+   "facts": {
+    "label": "Mixamo control rig, leg cut from biped",
+    "bones": 29,
+    "cns": 26,
+    "drv": 32,
+    "hops": 5,
+    "dg": 13,
+    "kind": "leg"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.15971,
+      "min": 0.15601,
+      "max": 0.16376,
+      "spread_percent": 4.852545238244305,
+      "values": [
+       0.15601,
+       0.16008,
+       0.16376,
+       0.15971,
+       0.15724
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.12545,
+      "min": 0.12199,
+      "max": 0.12665,
+      "spread_percent": 3.7146273415703557,
+      "values": [
+       0.12199,
+       0.12535,
+       0.12545,
+       0.12559,
+       0.12665
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.1227,
+      "min": 0.12133,
+      "max": 0.12371,
+      "spread_percent": 1.939690301548498,
+      "values": [
+       0.12133,
+       0.12306,
+       0.1227,
+       0.12371,
+       0.12253
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.07844,
+      "min": 0.07663,
+      "max": 0.0789,
+      "spread_percent": 2.893931667516566,
+      "values": [
+       0.07663,
+       0.07844,
+       0.07836,
+       0.07873,
+       0.0789
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.11385,
+      "min": 0.11112,
+      "max": 0.1151,
+      "spread_percent": 3.495827843653928,
+      "values": [
+       0.11112,
+       0.11385,
+       0.1151,
+       0.11289,
+       0.1148
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.17248,
+      "min": 0.17037,
+      "max": 0.18038,
+      "spread_percent": 5.8035714285714395,
+      "values": [
+       0.17057,
+       0.17037,
+       0.17248,
+       0.18038,
+       0.17433
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.5293095275714963,
+      "min": 2.3862037320281435,
+      "max": 2.5878634639696583,
+      "spread_percent": 7.9729163134548156,
+      "values": [
+       2.3862037320281435,
+       2.5293095275714963,
+       2.5878634639696583,
+       2.534274833386226,
+       2.4431323803604723
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 4.505514051938812,
+      "min": 4.2152729785763645,
+      "max": 4.560275962236747,
+      "spread_percent": 7.657350075557325,
+      "values": [
+       4.2152729785763645,
+       4.549909255898366,
+       4.4915861081274615,
+       4.560275962236747,
+       4.505514051938812
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 134,
+      "max_vertex_move_between_frame_1_and_21_mm": 236.588
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.15095,
+      "min": 0.15021,
+      "max": 0.15397,
+      "spread_percent": 2.4908910235177117,
+      "values": [
+       0.15021,
+       0.1506,
+       0.15095,
+       0.15397,
+       0.15224
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.11474,
+      "min": 0.11351,
+      "max": 0.11693,
+      "spread_percent": 2.98065190866307,
+      "values": [
+       0.11368,
+       0.11351,
+       0.11474,
+       0.1162,
+       0.11693
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.11968,
+      "min": 0.11812,
+      "max": 0.12434,
+      "spread_percent": 5.197192513368987,
+      "values": [
+       0.11812,
+       0.11887,
+       0.11968,
+       0.12434,
+       0.12208
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.07161,
+      "min": 0.07117,
+      "max": 0.07266,
+      "spread_percent": 2.0807149839407977,
+      "values": [
+       0.07117,
+       0.07161,
+       0.0714,
+       0.07266,
+       0.07204
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.11505,
+      "min": 0.11307,
+      "max": 0.11542,
+      "spread_percent": 2.042590178183391,
+      "values": [
+       0.11307,
+       0.1146,
+       0.11522,
+       0.11505,
+       0.11542
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.16821,
+      "min": 0.16556,
+      "max": 0.17125,
+      "spread_percent": 3.3826764163842817,
+      "values": [
+       0.16556,
+       0.16742,
+       0.16906,
+       0.17125,
+       0.16821
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.3795228314109655,
+      "min": 2.2974915876414808,
+      "max": 2.443192637258013,
+      "spread_percent": 6.123120471600474,
+      "values": [
+       2.2974915876414808,
+       2.3795228314109655,
+       2.3854298356510744,
+       2.443192637258013,
+       2.36544437538844
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 4.120145190562613,
+      "min": 3.9281271596406357,
+      "max": 4.219317356572259,
+      "spread_percent": 7.067474165682515,
+      "values": [
+       3.9281271596406357,
+       4.120145190562613,
+       4.10812746151092,
+       4.219317356572259,
+       4.159729633582355
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 134,
+      "max_vertex_move_between_frame_1_and_21_mm": 881.963
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "mixamo_leg_engine_made": {
+   "facts": {
+    "label": "Mixamo control rig, leg built by the engine",
+    "bones": 31,
+    "cns": 28,
+    "drv": 32,
+    "hops": 5,
+    "dg": 13,
+    "kind": "leg"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.16413,
+      "min": 0.16101,
+      "max": 0.16649,
+      "spread_percent": 3.338816791567668,
+      "values": [
+       0.16101,
+       0.16411,
+       0.16413,
+       0.16649,
+       0.1654
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.12534,
+      "min": 0.12399,
+      "max": 0.12599,
+      "spread_percent": 1.5956598053294941,
+      "values": [
+       0.12399,
+       0.12497,
+       0.12534,
+       0.12599,
+       0.12563
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.12295,
+      "min": 0.12241,
+      "max": 0.12397,
+      "spread_percent": 1.2688084587230517,
+      "values": [
+       0.12241,
+       0.12295,
+       0.12277,
+       0.12327,
+       0.12397
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.07929,
+      "min": 0.0788,
+      "max": 0.08026,
+      "spread_percent": 1.84134190944634,
+      "values": [
+       0.0788,
+       0.079,
+       0.07929,
+       0.07971,
+       0.08026
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.11473,
+      "min": 0.11223,
+      "max": 0.11634,
+      "spread_percent": 3.5823237165519064,
+      "values": [
+       0.11223,
+       0.11434,
+       0.11574,
+       0.11473,
+       0.11634
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.18088,
+      "min": 0.17746,
+      "max": 0.18394,
+      "spread_percent": 3.5824856258292708,
+      "values": [
+       0.17746,
+       0.1786,
+       0.18088,
+       0.18394,
+       0.18247
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.4341441708691787,
+      "min": 2.3539473684210526,
+      "max": 2.4905011219147344,
+      "spread_percent": 5.6099287432478375,
+      "values": [
+       2.3539473684210526,
+       2.4341441708691787,
+       2.427240461401952,
+       2.4905011219147344,
+       2.4536418928942294
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 4.260825093760655,
+      "min": 4.214479945615228,
+      "max": 4.315699072483683,
+      "spread_percent": 2.3755757310168675,
+      "values": [
+       4.214479945615228,
+       4.260825093760655,
+       4.247373771602846,
+       4.289751447054818,
+       4.315699072483683
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 134,
+      "max_vertex_move_between_frame_1_and_21_mm": 236.588
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.15972,
+      "min": 0.15572,
+      "max": 0.16164,
+      "spread_percent": 3.7064863511144552,
+      "values": [
+       0.15572,
+       0.16164,
+       0.15972,
+       0.15966,
+       0.16059
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.11546,
+      "min": 0.1141,
+      "max": 0.11784,
+      "spread_percent": 3.239217044864029,
+      "values": [
+       0.1141,
+       0.11546,
+       0.11493,
+       0.11769,
+       0.11784
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.12012,
+      "min": 0.11733,
+      "max": 0.12216,
+      "spread_percent": 4.020979020979022,
+      "values": [
+       0.11733,
+       0.11827,
+       0.12012,
+       0.12171,
+       0.12216
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.07291,
+      "min": 0.07202,
+      "max": 0.07409,
+      "spread_percent": 2.8391167192429054,
+      "values": [
+       0.07202,
+       0.07291,
+       0.07289,
+       0.07401,
+       0.07409
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.11571,
+      "min": 0.11431,
+      "max": 0.11703,
+      "spread_percent": 2.350704347074583,
+      "values": [
+       0.11431,
+       0.11565,
+       0.11571,
+       0.11673,
+       0.11703
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.17494,
+      "min": 0.17211,
+      "max": 0.17922,
+      "spread_percent": 4.064250600205772,
+      "values": [
+       0.17211,
+       0.17494,
+       0.17407,
+       0.17663,
+       0.17922
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.3822874944370276,
+      "min": 2.276608187134503,
+      "max": 2.397508157816672,
+      "spread_percent": 5.074953000613368,
+      "values": [
+       2.276608187134503,
+       2.397508157816672,
+       2.3620230700976044,
+       2.3883320867614057,
+       2.3822874944370276
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 3.936583702693488,
+      "min": 3.8783140720598226,
+      "max": 4.048093438680866,
+      "spread_percent": 4.312860577685078,
+      "values": [
+       3.8783140720598226,
+       3.936583702693488,
+       3.8946119959335816,
+       4.007150153217569,
+       4.048093438680866
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 134,
+      "max_vertex_move_between_frame_1_and_21_mm": 881.963
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "mixamo_lt123_leg": {
+   "facts": {
+    "label": "Mixamo leg, 3 hand edits (lightened)",
+    "bones": 31,
+    "cns": 25,
+    "drv": 5,
+    "hops": 3,
+    "dg": 9,
+    "kind": "leg"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.1399,
+      "min": 0.13876,
+      "max": 0.14159,
+      "spread_percent": 2.022873481057898,
+      "values": [
+       0.13876,
+       0.1399,
+       0.14118,
+       0.13895,
+       0.14159
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.08807,
+      "min": 0.08711,
+      "max": 0.09032,
+      "spread_percent": 3.6448279777449653,
+      "values": [
+       0.08748,
+       0.08807,
+       0.09027,
+       0.08711,
+       0.09032
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.08589,
+      "min": 0.08484,
+      "max": 0.08775,
+      "spread_percent": 3.3880544882989825,
+      "values": [
+       0.08484,
+       0.08565,
+       0.08775,
+       0.08589,
+       0.0872
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.05672,
+      "min": 0.05629,
+      "max": 0.05845,
+      "spread_percent": 3.8081805359661534,
+      "values": [
+       0.05662,
+       0.05672,
+       0.05719,
+       0.05629,
+       0.05845
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.07768,
+      "min": 0.07724,
+      "max": 0.08017,
+      "spread_percent": 3.771884654994853,
+      "values": [
+       0.07768,
+       0.07756,
+       0.08017,
+       0.07724,
+       0.07867
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.15668,
+      "min": 0.1547,
+      "max": 0.15908,
+      "spread_percent": 2.795506765381666,
+      "values": [
+       0.1547,
+       0.15668,
+       0.15759,
+       0.15604,
+       0.15908
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.078534031413612,
+      "min": 2.028654970760234,
+      "max": 2.1004302032339415,
+      "spread_percent": 3.4531660963421014,
+      "values": [
+       2.028654970760234,
+       2.0750519133788194,
+       2.087843833185448,
+       2.078534031413612,
+       2.1004302032339415
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 3.00272758267985,
+      "min": 2.96595165134491,
+      "max": 3.1027138440398487,
+      "spread_percent": 4.554598741617523,
+      "values": [
+       2.973487423521414,
+       3.00272758267985,
+       3.0589630633683496,
+       2.96595165134491,
+       3.1027138440398487
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 134,
+      "max_vertex_move_between_frame_1_and_21_mm": 236.589
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.13459,
+      "min": 0.13382,
+      "max": 0.13639,
+      "spread_percent": 1.9095029348391537,
+      "values": [
+       0.13382,
+       0.13462,
+       0.13459,
+       0.13419,
+       0.13639
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.07841,
+      "min": 0.07695,
+      "max": 0.08118,
+      "spread_percent": 5.394720061216679,
+      "values": [
+       0.07695,
+       0.07838,
+       0.07887,
+       0.07841,
+       0.08118
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.08288,
+      "min": 0.08081,
+      "max": 0.08306,
+      "spread_percent": 2.7147683397683258,
+      "values": [
+       0.08081,
+       0.08288,
+       0.08284,
+       0.08291,
+       0.08306
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.05048,
+      "min": 0.0501,
+      "max": 0.05108,
+      "spread_percent": 1.9413629160063426,
+      "values": [
+       0.05048,
+       0.0501,
+       0.05098,
+       0.05044,
+       0.05108
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.07901,
+      "min": 0.07685,
+      "max": 0.08022,
+      "spread_percent": 4.265282875585367,
+      "values": [
+       0.07685,
+       0.07913,
+       0.07901,
+       0.07854,
+       0.08022
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.14918,
+      "min": 0.14807,
+      "max": 0.15259,
+      "spread_percent": 3.0298967690038854,
+      "values": [
+       0.14807,
+       0.14903,
+       0.15196,
+       0.14918,
+       0.15259
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 1.9967368733313557,
+      "min": 1.9564327485380115,
+      "max": 2.0232903130099396,
+      "spread_percent": 3.348341254417908,
+      "values": [
+       1.9564327485380115,
+       1.9967368733313557,
+       1.9903874593315585,
+       2.007329842931937,
+       2.0232903130099396
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 2.672349130583021,
+      "min": 2.615567641060503,
+      "max": 2.788732394366197,
+      "spread_percent": 6.4798701383720445,
+      "values": [
+       2.615567641060503,
+       2.672349130583021,
+       2.6726533378515756,
+       2.6697310180456246,
+       2.788732394366197
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 134,
+      "max_vertex_move_between_frame_1_and_21_mm": 881.963
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [
+    0.8
+   ],
+   "repeated_runs": [
+    1
+   ]
+  },
+  "mixamo_biped": {
+   "facts": {
+    "label": "Mixamo control rig biped",
+    "bones": 98,
+    "cns": 84,
+    "drv": 100,
+    "hops": 5,
+    "dg": 13,
+    "kind": "biped",
+    "arms": "differ (FK elbows bend backwards)"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.53415,
+      "min": 0.52565,
+      "max": 0.55503,
+      "spread_percent": 5.500327623326794,
+      "values": [
+       0.52901,
+       0.52565,
+       0.53837,
+       0.55503,
+       0.53415
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.42429,
+      "min": 0.41531,
+      "max": 0.42677,
+      "spread_percent": 2.700982818355363,
+      "values": [
+       0.41614,
+       0.41531,
+       0.42569,
+       0.42677,
+       0.42429
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.3888,
+      "min": 0.37897,
+      "max": 0.3895,
+      "spread_percent": 2.7083333333333437,
+      "values": [
+       0.3895,
+       0.37897,
+       0.3888,
+       0.38936,
+       0.38313
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.26164,
+      "min": 0.25592,
+      "max": 0.26683,
+      "spread_percent": 4.169851704632331,
+      "values": [
+       0.2597,
+       0.25592,
+       0.26164,
+       0.26683,
+       0.26446
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.38449,
+      "min": 0.37724,
+      "max": 0.3936,
+      "spread_percent": 4.254987125803008,
+      "values": [
+       0.37944,
+       0.37724,
+       0.38931,
+       0.3936,
+       0.38449
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.58448,
+      "min": 0.56816,
+      "max": 0.59031,
+      "spread_percent": 3.789693402682727,
+      "values": [
+       0.56816,
+       0.5853,
+       0.58223,
+       0.59031,
+       0.58448
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.603000891353867,
+      "min": 2.4954478984857773,
+      "max": 2.7266162310866577,
+      "spread_percent": 8.88083954825869,
+      "values": [
+       2.4954478984857773,
+       2.603000891353867,
+       2.6456828345373236,
+       2.7266162310866577,
+       2.594850619383046
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 4.8785387055092215,
+      "min": 4.6862612612612615,
+      "max": 5.028824571766096,
+      "spread_percent": 7.021842629187006,
+      "values": [
+       4.6862612612612615,
+       4.8785387055092215,
+       5.028824571766096,
+       4.965906446357923,
+       4.852355901189386
+      ]
+     },
+     "controls_keyed": 22,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 282.595
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.54791,
+      "min": 0.52955,
+      "max": 0.55486,
+      "spread_percent": 4.619371794637815,
+      "values": [
+       0.53926,
+       0.52955,
+       0.54791,
+       0.55486,
+       0.5513
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.4184,
+      "min": 0.41439,
+      "max": 0.4256,
+      "spread_percent": 2.67925430210325,
+      "values": [
+       0.41707,
+       0.41439,
+       0.41947,
+       0.4256,
+       0.4184
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.38698,
+      "min": 0.37852,
+      "max": 0.39518,
+      "spread_percent": 4.305132048167852,
+      "values": [
+       0.38025,
+       0.37852,
+       0.38698,
+       0.39518,
+       0.3904
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.26869,
+      "min": 0.26392,
+      "max": 0.27469,
+      "spread_percent": 4.0083367449477105,
+      "values": [
+       0.26392,
+       0.26436,
+       0.26869,
+       0.27469,
+       0.27153
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.38872,
+      "min": 0.38112,
+      "max": 0.40519,
+      "spread_percent": 6.192117719695405,
+      "values": [
+       0.38399,
+       0.38112,
+       0.38872,
+       0.40519,
+       0.39824
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.58638,
+      "min": 0.57279,
+      "max": 0.59577,
+      "spread_percent": 3.918960401105086,
+      "values": [
+       0.58638,
+       0.57279,
+       0.58278,
+       0.59577,
+       0.58906
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.6781637114403694,
+      "min": 2.54379923581301,
+      "max": 2.72578109648261,
+      "spread_percent": 6.795023765433912,
+      "values": [
+       2.54379923581301,
+       2.6223135584827175,
+       2.692564745196324,
+       2.72578109648261,
+       2.6781637114403694
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 4.867731704452014,
+      "min": 4.696734234234234,
+      "max": 4.955345540460721,
+      "spread_percent": 5.312768285687598,
+      "values": [
+       4.696734234234234,
+       4.867731704452014,
+       4.955345540460721,
+       4.952292296951361,
+       4.784995425434583
+      ]
+     },
+     "controls_keyed": 21,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 917.711
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "mixamo_lt123_biped": {
+   "facts": {
+    "label": "Mixamo biped, 3 hand edits (lightened)",
+    "bones": 98,
+    "cns": 74,
+    "drv": 16,
+    "hops": 3,
+    "dg": 9,
+    "kind": "biped",
+    "arms": "differ (FK elbows bend backwards)"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.46079,
+      "min": 0.459,
+      "max": 0.47188,
+      "spread_percent": 2.7951995486013157,
+      "values": [
+       0.47188,
+       0.459,
+       0.46079,
+       0.45976,
+       0.46618
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.2899,
+      "min": 0.2895,
+      "max": 0.29891,
+      "spread_percent": 3.245946878233884,
+      "values": [
+       0.29891,
+       0.2895,
+       0.28951,
+       0.2899,
+       0.29791
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.25912,
+      "min": 0.25456,
+      "max": 0.26523,
+      "spread_percent": 4.117783266440264,
+      "values": [
+       0.26101,
+       0.25456,
+       0.25912,
+       0.257,
+       0.26523
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.18858,
+      "min": 0.18798,
+      "max": 0.19237,
+      "spread_percent": 2.3279244882808383,
+      "values": [
+       0.19122,
+       0.18798,
+       0.18845,
+       0.18858,
+       0.19237
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.25627,
+      "min": 0.25349,
+      "max": 0.26693,
+      "spread_percent": 5.244468724392245,
+      "values": [
+       0.26693,
+       0.25494,
+       0.25349,
+       0.25627,
+       0.26157
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.50199,
+      "min": 0.50024,
+      "max": 0.50944,
+      "spread_percent": 1.832705830793439,
+      "values": [
+       0.50171,
+       0.50229,
+       0.50199,
+       0.50024,
+       0.50944
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.2644355988009237,
+      "min": 2.22595405443653,
+      "max": 2.2729523620877488,
+      "spread_percent": 2.0754976505450364,
+      "values": [
+       2.22595405443653,
+       2.2729523620877488,
+       2.2644355988009237,
+       2.2585969738651994,
+       2.2646587320864704
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 3.400681310936215,
+      "min": 3.3661036036036034,
+      "max": 3.420082693443591,
+      "spread_percent": 1.5873022169527227,
+      "values": [
+       3.3661036036036034,
+       3.400681310936215,
+       3.420082693443591,
+       3.373283686292762,
+       3.407021957913998
+      ]
+     },
+     "controls_keyed": 22,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 282.595
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.4688,
+      "min": 0.46221,
+      "max": 0.47421,
+      "spread_percent": 2.5597269624573404,
+      "values": [
+       0.46221,
+       0.46975,
+       0.4688,
+       0.46276,
+       0.47421
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.28821,
+      "min": 0.28735,
+      "max": 0.292,
+      "spread_percent": 1.6134068908087809,
+      "values": [
+       0.28792,
+       0.28858,
+       0.28821,
+       0.28735,
+       0.292
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.25835,
+      "min": 0.25409,
+      "max": 0.25998,
+      "spread_percent": 2.279852912715311,
+      "values": [
+       0.25409,
+       0.25634,
+       0.25835,
+       0.25923,
+       0.25998
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.19545,
+      "min": 0.19482,
+      "max": 0.19851,
+      "spread_percent": 1.887950882578664,
+      "values": [
+       0.19482,
+       0.19528,
+       0.19545,
+       0.19681,
+       0.19851
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.25988,
+      "min": 0.25863,
+      "max": 0.26366,
+      "spread_percent": 1.935508696321371,
+      "values": [
+       0.25863,
+       0.25943,
+       0.25988,
+       0.26055,
+       0.26366
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.50832,
+      "min": 0.50669,
+      "max": 0.51595,
+      "spread_percent": 1.8216871262197132,
+      "values": [
+       0.50669,
+       0.50832,
+       0.50866,
+       0.50678,
+       0.51595
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.3036677192130193,
+      "min": 2.1803386952214727,
+      "max": 2.3261859958403486,
+      "spread_percent": 6.331091042448618,
+      "values": [
+       2.1803386952214727,
+       2.3261859958403486,
+       2.303798712467443,
+       2.2733346433483987,
+       2.3036677192130193
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 3.343611822201536,
+      "min": 3.2423423423423423,
+      "max": 3.4047253396337864,
+      "spread_percent": 4.856514629276738,
+      "values": [
+       3.2423423423423423,
+       3.3898743098790085,
+       3.4047253396337864,
+       3.343611822201536,
+       3.33943275388838
+      ]
+     },
+     "controls_keyed": 21,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 917.711
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "own_leg_zero": {
+   "facts": {
+    "label": "Own recipe v2 leg (zero drivers)",
+    "bones": 22,
+    "cns": 15,
+    "drv": 0,
+    "hops": 4,
+    "dg": 8,
+    "kind": "leg"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.09437,
+      "min": 0.09399,
+      "max": 0.09806,
+      "spread_percent": 4.312811274769514,
+      "values": [
+       0.09399,
+       0.09429,
+       0.09437,
+       0.09491,
+       0.09806
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.0585,
+      "min": 0.05776,
+      "max": 0.05936,
+      "spread_percent": 2.735042735042742,
+      "values": [
+       0.05831,
+       0.05776,
+       0.05885,
+       0.0585,
+       0.05936
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.05927,
+      "min": 0.05881,
+      "max": 0.06114,
+      "spread_percent": 3.9311624768010778,
+      "values": [
+       0.05881,
+       0.05927,
+       0.05901,
+       0.0594,
+       0.06114
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.04499,
+      "min": 0.04481,
+      "max": 0.04676,
+      "spread_percent": 4.334296510335631,
+      "values": [
+       0.04481,
+       0.04521,
+       0.04493,
+       0.04499,
+       0.04676
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.05855,
+      "min": 0.05792,
+      "max": 0.05928,
+      "spread_percent": 2.3228010247651585,
+      "values": [
+       0.05792,
+       0.05817,
+       0.05855,
+       0.05865,
+       0.05928
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.10924,
+      "min": 0.10912,
+      "max": 0.1126,
+      "spread_percent": 3.185646283412679,
+      "values": [
+       0.10912,
+       0.10923,
+       0.10924,
+       0.10951,
+       0.1126
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 1.9788037775445961,
+      "min": 1.908813972380179,
+      "max": 1.9866288492706643,
+      "spread_percent": 3.9324200698182503,
+      "values": [
+       1.908813972380179,
+       1.9788037775445961,
+       1.9369868637110015,
+       1.985980330613099,
+       1.9866288492706643
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 2.54458460200087,
+      "min": 2.4802211824755425,
+      "max": 2.5879507475813543,
+      "spread_percent": 4.233679832107034,
+      "values": [
+       2.4802211824755425,
+       2.5355575065847233,
+       2.5879507475813543,
+       2.54458460200087,
+       2.5465465465465464
+      ]
+     },
+     "controls_keyed": 5,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 325.351
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.09783,
+      "min": 0.09689,
+      "max": 0.10196,
+      "spread_percent": 5.1824593682919255,
+      "values": [
+       0.09929,
+       0.09745,
+       0.09783,
+       0.09689,
+       0.10196
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.0582,
+      "min": 0.05771,
+      "max": 0.05905,
+      "spread_percent": 2.3024054982817885,
+      "values": [
+       0.05817,
+       0.05771,
+       0.05905,
+       0.0582,
+       0.05831
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.05967,
+      "min": 0.05936,
+      "max": 0.06165,
+      "spread_percent": 3.8377744260097204,
+      "values": [
+       0.05967,
+       0.05956,
+       0.05936,
+       0.06013,
+       0.06165
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.04705,
+      "min": 0.04667,
+      "max": 0.04835,
+      "spread_percent": 3.5706695005313365,
+      "values": [
+       0.04759,
+       0.04667,
+       0.04705,
+       0.04683,
+       0.04835
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.05872,
+      "min": 0.05777,
+      "max": 0.05953,
+      "spread_percent": 2.997275204359669,
+      "values": [
+       0.05866,
+       0.05777,
+       0.05909,
+       0.05872,
+       0.05953
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.11296,
+      "min": 0.1128,
+      "max": 0.1146,
+      "spread_percent": 1.5934844192634527,
+      "values": [
+       0.11439,
+       0.11296,
+       0.11292,
+       0.1128,
+       0.1146
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.027411592383344,
+      "min": 2.0080049261083746,
+      "max": 2.065640194489465,
+      "spread_percent": 2.8428005737767754,
+      "values": [
+       2.0164500406173844,
+       2.0451206715634838,
+       2.0080049261083746,
+       2.027411592383344,
+       2.065640194489465
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 2.5315354501957374,
+      "min": 2.47426626967248,
+      "max": 2.5967458223394897,
+      "spread_percent": 4.838152776313665,
+      "values": [
+       2.47426626967248,
+       2.5333625987708515,
+       2.5967458223394897,
+       2.5315354501957374,
+       2.5015015015015014
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 963.502
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "own_leg_drv": {
+   "facts": {
+    "label": "Own recipe v2 leg (slider drivers)",
+    "bones": 22,
+    "cns": 15,
+    "drv": 4,
+    "hops": 4,
+    "dg": 8,
+    "kind": "leg"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.10154,
+      "min": 0.10044,
+      "max": 0.10264,
+      "spread_percent": 2.1666338388812227,
+      "values": [
+       0.10154,
+       0.10044,
+       0.10264,
+       0.10055,
+       0.10189
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.06767,
+      "min": 0.06683,
+      "max": 0.06823,
+      "spread_percent": 2.0688636027781864,
+      "values": [
+       0.0676,
+       0.06767,
+       0.06823,
+       0.06683,
+       0.06767
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.0691,
+      "min": 0.06876,
+      "max": 0.07047,
+      "spread_percent": 2.4746743849493535,
+      "values": [
+       0.07047,
+       0.06896,
+       0.0691,
+       0.06876,
+       0.06981
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.05139,
+      "min": 0.05086,
+      "max": 0.05226,
+      "spread_percent": 2.7242654212881856,
+      "values": [
+       0.05226,
+       0.05086,
+       0.05139,
+       0.05108,
+       0.05149
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.06689,
+      "min": 0.06638,
+      "max": 0.06872,
+      "spread_percent": 3.498280759455836,
+      "values": [
+       0.06689,
+       0.06676,
+       0.06693,
+       0.06638,
+       0.06872
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.11815,
+      "min": 0.11588,
+      "max": 0.1201,
+      "spread_percent": 3.571730850613628,
+      "values": [
+       0.1201,
+       0.11622,
+       0.11815,
+       0.11588,
+       0.11908
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.103996652019251,
+      "min": 2.062144597887896,
+      "max": 2.1078698845750266,
+      "spread_percent": 2.173258528869186,
+      "values": [
+       2.062144597887896,
+       2.1078698845750266,
+       2.106732348111658,
+       2.103996652019251,
+       2.064222042139384
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 2.9069160504567204,
+      "min": 2.875372182050191,
+      "max": 3.000439753737907,
+      "spread_percent": 4.302414294629041,
+      "values": [
+       2.875372182050191,
+       2.9705882352941173,
+       3.000439753737907,
+       2.9069160504567204,
+       2.9030459030459026
+      ]
+     },
+     "controls_keyed": 5,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 325.351
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.1046,
+      "min": 0.10323,
+      "max": 0.10542,
+      "spread_percent": 2.093690248565963,
+      "values": [
+       0.10536,
+       0.10323,
+       0.1046,
+       0.10367,
+       0.10542
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.06656,
+      "min": 0.06622,
+      "max": 0.06903,
+      "spread_percent": 4.221754807692298,
+      "values": [
+       0.06903,
+       0.06622,
+       0.06654,
+       0.06656,
+       0.06712
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.06967,
+      "min": 0.06917,
+      "max": 0.07094,
+      "spread_percent": 2.540548299124455,
+      "values": [
+       0.07094,
+       0.06967,
+       0.06917,
+       0.06919,
+       0.07077
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.05342,
+      "min": 0.05227,
+      "max": 0.05401,
+      "spread_percent": 3.2572070385623464,
+      "values": [
+       0.05369,
+       0.05227,
+       0.05401,
+       0.05278,
+       0.05342
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.06662,
+      "min": 0.06566,
+      "max": 0.06806,
+      "spread_percent": 3.602521765235664,
+      "values": [
+       0.06806,
+       0.06662,
+       0.06664,
+       0.06566,
+       0.06651
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.12132,
+      "min": 0.11871,
+      "max": 0.12234,
+      "spread_percent": 2.9920870425321535,
+      "values": [
+       0.12204,
+       0.11871,
+       0.12132,
+       0.11901,
+       0.12234
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.1469622331691296,
+      "min": 2.135737439222042,
+      "max": 2.1692822766269093,
+      "spread_percent": 1.562432579698979,
+      "values": [
+       2.1397238017871647,
+       2.1664218258132215,
+       2.1469622331691296,
+       2.1692822766269093,
+       2.135737439222042
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 2.906935908691835,
+      "min": 2.8794508794508795,
+      "max": 2.93619736282433,
+      "spread_percent": 1.9521064500863845,
+      "values": [
+       2.93619736282433,
+       2.906935908691835,
+       2.9261213720316626,
+       2.8951718138321008,
+       2.8794508794508795
+      ]
+     },
+     "controls_keyed": 4,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 963.502
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "own_biped_zero": {
+   "facts": {
+    "label": "Own recipe v2 biped (zero drivers)",
+    "bones": 74,
+    "cns": 50,
+    "drv": 0,
+    "hops": 4,
+    "dg": 8,
+    "kind": "biped",
+    "arms": "differ"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.34987,
+      "min": 0.34481,
+      "max": 0.35164,
+      "spread_percent": 1.952153657072628,
+      "values": [
+       0.34987,
+       0.34858,
+       0.35021,
+       0.34481,
+       0.35164
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.21284,
+      "min": 0.20974,
+      "max": 0.21689,
+      "spread_percent": 3.3593309528284108,
+      "values": [
+       0.21689,
+       0.20974,
+       0.21284,
+       0.21139,
+       0.21422
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.16882,
+      "min": 0.16498,
+      "max": 0.17107,
+      "spread_percent": 3.6073924890415903,
+      "values": [
+       0.17107,
+       0.16699,
+       0.16882,
+       0.16498,
+       0.17033
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.17249,
+      "min": 0.17186,
+      "max": 0.17345,
+      "spread_percent": 0.9217925676850718,
+      "values": [
+       0.17333,
+       0.17186,
+       0.17345,
+       0.17213,
+       0.17249
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.16391,
+      "min": 0.16239,
+      "max": 0.16756,
+      "spread_percent": 3.1541699713257154,
+      "values": [
+       0.16756,
+       0.16239,
+       0.16391,
+       0.16284,
+       0.16674
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.39094,
+      "min": 0.38546,
+      "max": 0.39943,
+      "spread_percent": 3.573438379290935,
+      "values": [
+       0.38817,
+       0.39111,
+       0.39094,
+       0.38546,
+       0.39943
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.2512163892445582,
+      "min": 2.1973998241426957,
+      "max": 2.268810205675605,
+      "spread_percent": 3.1720798530998913,
+      "values": [
+       2.1973998241426957,
+       2.268810205675605,
+       2.252009517072857,
+       2.23279155604481,
+       2.2512163892445582
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 3.2639277933395583,
+      "min": 3.2040083757104396,
+      "max": 3.2723295111647555,
+      "spread_percent": 2.0932183485717246,
+      "values": [
+       3.2723295111647555,
+       3.2639277933395583,
+       3.266922486569455,
+       3.2491546264986164,
+       3.2040083757104396
+      ]
+     },
+     "controls_keyed": 23,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 492.124
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.33057,
+      "min": 0.32507,
+      "max": 0.33381,
+      "spread_percent": 2.643918080890574,
+      "values": [
+       0.33222,
+       0.33035,
+       0.33057,
+       0.32507,
+       0.33381
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.1875,
+      "min": 0.18639,
+      "max": 0.19286,
+      "spread_percent": 3.4506666666666685,
+      "values": [
+       0.18729,
+       0.18899,
+       0.1875,
+       0.18639,
+       0.19286
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.16099,
+      "min": 0.15821,
+      "max": 0.16179,
+      "spread_percent": 2.223740605006522,
+      "values": [
+       0.16022,
+       0.16179,
+       0.16099,
+       0.15821,
+       0.16156
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.15259,
+      "min": 0.14722,
+      "max": 0.15415,
+      "spread_percent": 4.5415820171702075,
+      "values": [
+       0.14938,
+       0.15415,
+       0.15259,
+       0.14722,
+       0.15281
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.16205,
+      "min": 0.16076,
+      "max": 0.16414,
+      "spread_percent": 2.0857759950632655,
+      "values": [
+       0.16359,
+       0.16205,
+       0.16194,
+       0.16076,
+       0.16414
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.37402,
+      "min": 0.36983,
+      "max": 0.37758,
+      "spread_percent": 2.0720817068606046,
+      "values": [
+       0.37589,
+       0.37402,
+       0.36983,
+       0.37041,
+       0.37758
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.125715388077937,
+      "min": 2.0865469162165557,
+      "max": 2.1501562093204893,
+      "spread_percent": 2.9923711076603183,
+      "values": [
+       2.0865469162165557,
+       2.1501562093204893,
+       2.125715388077937,
+       2.1049666515573398,
+       2.137067861715749
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 2.8779739063699155,
+      "min": 2.8257392878696437,
+      "max": 2.9410208527855586,
+      "spread_percent": 4.00565010894499,
+      "values": [
+       2.8257392878696437,
+       2.9410208527855586,
+       2.8779739063699155,
+       2.8648939440516443,
+       2.8845348489380793
+      ]
+     },
+     "controls_keyed": 19,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 1112.402
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "own_biped_drv": {
+   "facts": {
+    "label": "Own recipe v2 biped (slider drivers)",
+    "bones": 74,
+    "cns": 50,
+    "drv": 14,
+    "hops": 4,
+    "dg": 8,
+    "kind": "biped",
+    "arms": "differ"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.3699,
+      "min": 0.3631,
+      "max": 0.37207,
+      "spread_percent": 2.4249797242498063,
+      "values": [
+       0.37189,
+       0.3631,
+       0.3699,
+       0.36706,
+       0.37207
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.23818,
+      "min": 0.23717,
+      "max": 0.24404,
+      "spread_percent": 2.8843731631539233,
+      "values": [
+       0.24219,
+       0.23717,
+       0.23782,
+       0.23818,
+       0.24404
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.19345,
+      "min": 0.19238,
+      "max": 0.2016,
+      "spread_percent": 4.766089428792973,
+      "values": [
+       0.2016,
+       0.19238,
+       0.19345,
+       0.19333,
+       0.19596
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.18843,
+      "min": 0.18662,
+      "max": 0.19155,
+      "spread_percent": 2.616356206548846,
+      "values": [
+       0.19152,
+       0.18662,
+       0.18843,
+       0.18731,
+       0.19155
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.18842,
+      "min": 0.18718,
+      "max": 0.19296,
+      "spread_percent": 3.0676149028765414,
+      "values": [
+       0.19296,
+       0.18842,
+       0.18828,
+       0.18718,
+       0.19161
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.40747,
+      "min": 0.40497,
+      "max": 0.42133,
+      "spread_percent": 4.015019510638817,
+      "values": [
+       0.42133,
+       0.40497,
+       0.40747,
+       0.407,
+       0.41427
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.3768697791879814,
+      "min": 2.335699032784826,
+      "max": 2.3820102432778487,
+      "spread_percent": 1.9484117682225002,
+      "values": [
+       2.335699032784826,
+       2.363316844571726,
+       2.378625168799434,
+       2.3768697791879814,
+       2.3820102432778487
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 3.6540434520217255,
+      "min": 3.6500149566257853,
+      "max": 3.6907874260815436,
+      "spread_percent": 1.115817860162542,
+      "values": [
+       3.6540434520217255,
+       3.6907874260815436,
+       3.6503453568687645,
+       3.6609283738087917,
+       3.6500149566257853
+      ]
+     },
+     "controls_keyed": 23,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 492.124
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.35262,
+      "min": 0.34349,
+      "max": 0.35553,
+      "spread_percent": 3.414440474164822,
+      "values": [
+       0.35553,
+       0.34349,
+       0.35364,
+       0.34504,
+       0.35262
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.21181,
+      "min": 0.21127,
+      "max": 0.21563,
+      "spread_percent": 2.058448609602934,
+      "values": [
+       0.21181,
+       0.21127,
+       0.21518,
+       0.21135,
+       0.21563
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.18643,
+      "min": 0.18611,
+      "max": 0.18858,
+      "spread_percent": 1.3248940621144665,
+      "values": [
+       0.18643,
+       0.18635,
+       0.18731,
+       0.18611,
+       0.18858
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.16681,
+      "min": 0.16552,
+      "max": 0.16988,
+      "spread_percent": 2.613752173131109,
+      "values": [
+       0.16988,
+       0.16612,
+       0.16681,
+       0.16552,
+       0.16951
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.18779,
+      "min": 0.18521,
+      "max": 0.19112,
+      "spread_percent": 3.147132435166941,
+      "values": [
+       0.18779,
+       0.18521,
+       0.19112,
+       0.18613,
+       0.1909
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.38978,
+      "min": 0.38537,
+      "max": 0.3937,
+      "spread_percent": 2.1371029811688653,
+      "values": [
+       0.3937,
+       0.38978,
+       0.3887,
+       0.38537,
+       0.39278
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.2356808122884666,
+      "min": 2.2329481220952143,
+      "max": 2.274065976464536,
+      "spread_percent": 1.8391647923673475,
+      "values": [
+       2.2329481220952143,
+       2.2356808122884666,
+       2.274065976464536,
+       2.234280903969436,
+       2.2574903969270164
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 3.2485398094067013,
+      "min": 3.195684972842486,
+      "max": 3.3028396009209517,
+      "spread_percent": 3.29854748180032,
+      "values": [
+       3.195684972842486,
+       3.287737317149082,
+       3.3028396009209517,
+       3.2485398094067013,
+       3.225097218067604
+      ]
+     },
+     "controls_keyed": 19,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 666,
+      "max_vertex_move_between_frame_1_and_21_mm": 1112.402
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  },
+  "own_prod_curl": {
+   "facts": {
+    "label": "Own recipe production-like biped (fingers, switches, curl)",
+    "bones": 123,
+    "cns": 90,
+    "drv": 22,
+    "hops": 5,
+    "dg": 12,
+    "kind": "biped",
+    "arms": "differ"
+   },
+   "rounds": [
+    1,
+    2,
+    3,
+    4,
+    5
+   ],
+   "variants": {
+    "ik": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.57046,
+      "min": 0.56064,
+      "max": 0.59471,
+      "spread_percent": 5.972373172527423,
+      "values": [
+       0.59471,
+       0.56064,
+       0.57046,
+       0.56356,
+       0.58198
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.34955,
+      "min": 0.33928,
+      "max": 0.37284,
+      "spread_percent": 9.600915462737799,
+      "values": [
+       0.37284,
+       0.33928,
+       0.34955,
+       0.346,
+       0.35137
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.32119,
+      "min": 0.31275,
+      "max": 0.33976,
+      "spread_percent": 8.409352719574095,
+      "values": [
+       0.33976,
+       0.31275,
+       0.32119,
+       0.31782,
+       0.32449
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.25019,
+      "min": 0.24533,
+      "max": 0.25733,
+      "spread_percent": 4.796354770374519,
+      "values": [
+       0.25733,
+       0.24533,
+       0.25019,
+       0.24725,
+       0.25294
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.32165,
+      "min": 0.31496,
+      "max": 0.33235,
+      "spread_percent": 5.40649774599719,
+      "values": [
+       0.33235,
+       0.31496,
+       0.32165,
+       0.31521,
+       0.32553
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.77386,
+      "min": 0.7598,
+      "max": 0.79396,
+      "spread_percent": 4.414235132969783,
+      "values": [
+       0.79318,
+       0.7598,
+       0.77386,
+       0.76394,
+       0.79396
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.195005579283543,
+      "min": 2.1669758812615956,
+      "max": 2.236004060608339,
+      "spread_percent": 3.144783776325278,
+      "values": [
+       2.236004060608339,
+       2.1669758812615956,
+       2.195005579283543,
+       2.1865445798091097,
+       2.211926570635856
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 3.244384629664006,
+      "min": 3.207108422346158,
+      "max": 3.4164757628516447,
+      "spread_percent": 6.453221932788197,
+      "values": [
+       3.4164757628516447,
+       3.207108422346158,
+       3.244384629664006,
+       3.248216297408937,
+       3.213260173754001
+      ]
+     },
+     "controls_keyed": 23,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 4466,
+      "max_vertex_move_between_frame_1_and_21_mm": 379.251
+     }
+    },
+    "fk": {
+     "frame_step_all_bones_keyed_ms": {
+      "median": 0.55039,
+      "min": 0.53699,
+      "max": 0.57016,
+      "spread_percent": 6.026635658351356,
+      "values": [
+       0.55984,
+       0.54089,
+       0.55039,
+       0.53699,
+       0.57016
+      ]
+     },
+     "full_reevaluation_ms": {
+      "median": 0.31853,
+      "min": 0.31604,
+      "max": 0.32791,
+      "spread_percent": 3.726493579882583,
+      "values": [
+       0.32629,
+       0.31604,
+       0.31853,
+       0.31656,
+       0.32791
+      ]
+     },
+     "drag_step_ms": {
+      "median": 0.30737,
+      "min": 0.30545,
+      "max": 0.32093,
+      "spread_percent": 5.036275498584765,
+      "values": [
+       0.31295,
+       0.30599,
+       0.30737,
+       0.30545,
+       0.32093
+      ]
+     },
+     "frame_step_config_keyed_ms": {
+      "median": 0.23114,
+      "min": 0.22368,
+      "max": 0.2349,
+      "spread_percent": 4.854200917193046,
+      "values": [
+       0.23473,
+       0.22368,
+       0.23114,
+       0.2248,
+       0.2349
+      ]
+     },
+     "full_reevaluation_file_pose_ms": {
+      "median": 0.31727,
+      "min": 0.30833,
+      "max": 0.32885,
+      "spread_percent": 6.46767737258486,
+      "values": [
+       0.32185,
+       0.30833,
+       0.31727,
+       0.31216,
+       0.32885
+      ]
+     },
+     "frame_step_with_meshes_armature_modifier_only_ms": {
+      "median": 0.76164,
+      "min": 0.74218,
+      "max": 0.78145,
+      "spread_percent": 5.155979202772968,
+      "values": [
+       0.78145,
+       0.74218,
+       0.76164,
+       0.74631,
+       0.7675
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_frame_step": {
+      "median": 2.1048990487648984,
+      "min": 2.0834561961666793,
+      "max": 2.1670023944357872,
+      "spread_percent": 3.9691308862594012,
+      "values": [
+       2.1048990487648984,
+       2.0906385281385282,
+       2.1177805994843975,
+       2.0834561961666793,
+       2.1670023944357872
+      ]
+     },
+     "ratio_to_plain_chain_same_bones_full_reevaluation": {
+      "median": 2.987427923244163,
+      "min": 2.956469277891219,
+      "max": 2.9987197073616825,
+      "spread_percent": 1.4142744379446632,
+      "values": [
+       2.989920278566847,
+       2.987427923244163,
+       2.956469277891219,
+       2.971836274877957,
+       2.9987197073616825
+      ]
+     },
+     "controls_keyed": 19,
+     "controls_without_effect": [],
+     "controls_locked_in_ui": [],
+     "mesh_check": {
+      "evaluated_vertices": 4466,
+      "max_vertex_move_between_frame_1_and_21_mm": 1252.818
+     }
+    }
+   },
+   "reference_200_drift_percent_per_run": [],
+   "repeated_runs": []
+  }
+ },
+ "rounds_found": {
+  "arp_biped": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "arp_leg": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "arp_light_biped": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "arp_light_leg": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "cloudrig_biped": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "cloudrig_leg": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "cloudrig_light_biped": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "cloudrig_light_leg": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mixamo_biped": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mixamo_leg_cut": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mixamo_leg_engine_made": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mixamo_lt123_biped": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "mixamo_lt123_leg": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "own_biped_drv": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "own_biped_zero": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "own_leg_drv": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "own_leg_zero": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "own_prod_curl": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "ref_chains": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "rigcreator_biped_addon_off": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "rigcreator_biped_addon_on": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "rigcreator_leg": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "rigify_biped": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "rigify_leg": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "rigify_light_biped": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ],
+  "rigify_light_leg": [
+   1,
+   2,
+   3,
+   4,
+   5
+  ]
+ },
+ "plain_chains": {
+  "12": {
+   "frame": {
+    "median": 0.02848,
+    "min": 0.02819,
+    "max": 0.0294,
+    "spread_percent": 4.248595505617976,
+    "values": [
+     0.0294,
+     0.02819,
+     0.02848,
+     0.02819,
+     0.02899
+    ]
+   },
+   "full": {
+    "median": 0.01498,
+    "min": 0.01464,
+    "max": 0.01513,
+    "spread_percent": 3.2710280373831715,
+    "values": [
+     0.01513,
+     0.01464,
+     0.01511,
+     0.01484,
+     0.01498
+    ]
+   }
+  },
+  "22": {
+   "frame": {
+    "median": 0.04872,
+    "min": 0.04765,
+    "max": 0.04936,
+    "spread_percent": 3.5098522167487753,
+    "values": [
+     0.04924,
+     0.04765,
+     0.04872,
+     0.04779,
+     0.04936
+    ]
+   },
+   "full": {
+    "median": 0.02299,
+    "min": 0.02274,
+    "max": 0.02351,
+    "spread_percent": 3.349282296650717,
+    "values": [
+     0.02351,
+     0.02278,
+     0.02274,
+     0.02299,
+     0.02331
+    ]
+   }
+  },
+  "29": {
+   "frame": {
+    "median": 0.06329,
+    "min": 0.06302,
+    "max": 0.06538,
+    "spread_percent": 3.728867119608133,
+    "values": [
+     0.06538,
+     0.06329,
+     0.06328,
+     0.06302,
+     0.06436
+    ]
+   },
+   "full": {
+    "median": 0.02793,
+    "min": 0.02754,
+    "max": 0.02894,
+    "spread_percent": 5.012531328320809,
+    "values": [
+     0.02894,
+     0.02755,
+     0.02793,
+     0.02754,
+     0.02811
+    ]
+   }
+  },
+  "31": {
+   "frame": {
+    "median": 0.06742,
+    "min": 0.06685,
+    "max": 0.0684,
+    "spread_percent": 2.299021061999401,
+    "values": [
+     0.0684,
+     0.06742,
+     0.06762,
+     0.06685,
+     0.06741
+    ]
+   },
+   "full": {
+    "median": 0.02937,
+    "min": 0.02911,
+    "max": 0.02951,
+    "spread_percent": 1.3619339462036129,
+    "values": [
+     0.02942,
+     0.02933,
+     0.02951,
+     0.02937,
+     0.02911
+    ]
+   }
+  },
+  "35": {
+   "frame": {
+    "median": 0.07465,
+    "min": 0.07408,
+    "max": 0.07633,
+    "spread_percent": 3.0140656396517107,
+    "values": [
+     0.07633,
+     0.07416,
+     0.07494,
+     0.07408,
+     0.07465
+    ]
+   },
+   "full": {
+    "median": 0.03331,
+    "min": 0.03267,
+    "max": 0.03358,
+    "spread_percent": 2.7319123386370494,
+    "values": [
+     0.03358,
+     0.03267,
+     0.03331,
+     0.03274,
+     0.0335
+    ]
+   }
+  },
+  "42": {
+   "frame": {
+    "median": 0.08872,
+    "min": 0.08818,
+    "max": 0.09124,
+    "spread_percent": 3.449053201082064,
+    "values": [
+     0.09124,
+     0.08818,
+     0.08867,
+     0.08872,
+     0.09031
+    ]
+   },
+   "full": {
+    "median": 0.03784,
+    "min": 0.03737,
+    "max": 0.04022,
+    "spread_percent": 7.531712473572935,
+    "values": [
+     0.04022,
+     0.03737,
+     0.03784,
+     0.03768,
+     0.03867
+    ]
+   }
+  },
+  "49": {
+   "frame": {
+    "median": 0.10354,
+    "min": 0.10163,
+    "max": 0.1039,
+    "spread_percent": 2.1923894147189573,
+    "values": [
+     0.1039,
+     0.10163,
+     0.10354,
+     0.10262,
+     0.10371
+    ]
+   },
+   "full": {
+    "median": 0.04382,
+    "min": 0.04332,
+    "max": 0.04552,
+    "spread_percent": 5.020538566864447,
+    "values": [
+     0.04552,
+     0.04382,
+     0.04466,
+     0.04332,
+     0.04371
+    ]
+   }
+  },
+  "53": {
+   "frame": {
+    "median": 0.11446,
+    "min": 0.11243,
+    "max": 0.11574,
+    "spread_percent": 2.891839944085264,
+    "values": [
+     0.11574,
+     0.11243,
+     0.11446,
+     0.11254,
+     0.11461
+    ]
+   },
+   "full": {
+    "median": 0.04723,
+    "min": 0.04651,
+    "max": 0.04803,
+    "spread_percent": 3.218293457548169,
+    "values": [
+     0.04803,
+     0.04651,
+     0.04723,
+     0.04678,
+     0.04765
+    ]
+   }
+  },
+  "57": {
+   "frame": {
+    "median": 0.123,
+    "min": 0.12072,
+    "max": 0.12585,
+    "spread_percent": 4.17073170731707,
+    "values": [
+     0.12585,
+     0.12072,
+     0.12332,
+     0.12109,
+     0.123
+    ]
+   },
+   "full": {
+    "median": 0.05146,
+    "min": 0.05006,
+    "max": 0.05169,
+    "spread_percent": 3.1675087446560424,
+    "values": [
+     0.05169,
+     0.05006,
+     0.05154,
+     0.05097,
+     0.05146
+    ]
+   }
+  },
+  "74": {
+   "frame": {
+    "median": 0.15551,
+    "min": 0.15364,
+    "max": 0.15922,
+    "spread_percent": 3.588193685293551,
+    "values": [
+     0.15922,
+     0.15364,
+     0.15551,
+     0.15443,
+     0.1562
+    ]
+   },
+   "full": {
+    "median": 0.06515,
+    "min": 0.06426,
+    "max": 0.06686,
+    "spread_percent": 3.990790483499624,
+    "values": [
+     0.06628,
+     0.06426,
+     0.06515,
+     0.06506,
+     0.06686
+    ]
+   }
+  },
+  "85": {
+   "frame": {
+    "median": 0.17741,
+    "min": 0.17587,
+    "max": 0.18307,
+    "spread_percent": 4.05839580632434,
+    "values": [
+     0.18307,
+     0.17587,
+     0.17741,
+     0.1765,
+     0.18003
+    ]
+   },
+   "full": {
+    "median": 0.07441,
+    "min": 0.07263,
+    "max": 0.07592,
+    "spread_percent": 4.421448730009408,
+    "values": [
+     0.07592,
+     0.07263,
+     0.07441,
+     0.07336,
+     0.07577
+    ]
+   }
+  },
+  "98": {
+   "frame": {
+    "median": 0.20356,
+    "min": 0.20194,
+    "max": 0.21199,
+    "spread_percent": 4.9371192768716865,
+    "values": [
+     0.21199,
+     0.20194,
+     0.20349,
+     0.20356,
+     0.20585
+    ]
+   },
+   "full": {
+    "median": 0.08594,
+    "min": 0.08465,
+    "max": 0.0888,
+    "spread_percent": 4.828950430532931,
+    "values": [
+     0.0888,
+     0.08513,
+     0.08465,
+     0.08594,
+     0.08744
+    ]
+   }
+  },
+  "123": {
+   "frame": {
+    "median": 0.25989,
+    "min": 0.25774,
+    "max": 0.26597,
+    "spread_percent": 3.166724383392958,
+    "values": [
+     0.26597,
+     0.25872,
+     0.25989,
+     0.25774,
+     0.26311
+    ]
+   },
+   "full": {
+    "median": 0.10774,
+    "min": 0.10579,
+    "max": 0.10935,
+    "spread_percent": 3.3042509745684123,
+    "values": [
+     0.10913,
+     0.10579,
+     0.10774,
+     0.10652,
+     0.10935
+    ]
+   }
+  },
+  "160": {
+   "frame": {
+    "median": 0.33537,
+    "min": 0.33135,
+    "max": 0.34493,
+    "spread_percent": 4.049259027342946,
+    "values": [
+     0.34493,
+     0.33135,
+     0.33537,
+     0.33179,
+     0.33853
+    ]
+   },
+   "full": {
+    "median": 0.13967,
+    "min": 0.13828,
+    "max": 0.1434,
+    "spread_percent": 3.6657836328488678,
+    "values": [
+     0.1434,
+     0.13917,
+     0.13828,
+     0.13967,
+     0.14137
+    ]
+   }
+  },
+  "176": {
+   "frame": {
+    "median": 0.3714,
+    "min": 0.36466,
+    "max": 0.37555,
+    "spread_percent": 2.9321486268174506,
+    "values": [
+     0.37555,
+     0.36466,
+     0.37274,
+     0.37132,
+     0.3714
+    ]
+   },
+   "full": {
+    "median": 0.15445,
+    "min": 0.15383,
+    "max": 0.15819,
+    "spread_percent": 2.822920038847525,
+    "values": [
+     0.15613,
+     0.15394,
+     0.15383,
+     0.15445,
+     0.15819
+    ]
+   }
+  },
+  "200": {
+   "frame": {
+    "median": 0.42161,
+    "min": 0.41433,
+    "max": 0.42667,
+    "spread_percent": 2.926875548492687,
+    "values": [
+     0.42667,
+     0.41433,
+     0.42168,
+     0.41843,
+     0.42161
+    ]
+   },
+   "full": {
+    "median": 0.17596,
+    "min": 0.17467,
+    "max": 0.18261,
+    "spread_percent": 4.512389179358946,
+    "values": [
+     0.17967,
+     0.17537,
+     0.17596,
+     0.17467,
+     0.18261
+    ]
+   }
+  },
+  "210": {
+   "frame": {
+    "median": 0.45728,
+    "min": 0.44374,
+    "max": 0.46354,
+    "spread_percent": 4.329951014695588,
+    "values": [
+     0.46354,
+     0.44374,
+     0.46001,
+     0.45086,
+     0.45728
+    ]
+   },
+   "full": {
+    "median": 0.18789,
+    "min": 0.18552,
+    "max": 0.19045,
+    "spread_percent": 2.623875671935717,
+    "values": [
+     0.19031,
+     0.18552,
+     0.19045,
+     0.18789,
+     0.18611
+    ]
+   }
+  },
+  "222": {
+   "frame": {
+    "median": 0.47567,
+    "min": 0.47486,
+    "max": 0.49054,
+    "spread_percent": 3.296402968444504,
+    "values": [
+     0.49054,
+     0.47567,
+     0.47521,
+     0.47486,
+     0.48266
+    ]
+   },
+   "full": {
+    "median": 0.19832,
+    "min": 0.19413,
+    "max": 0.20587,
+    "spread_percent": 5.919725695845099,
+    "values": [
+     0.20587,
+     0.19413,
+     0.19832,
+     0.1955,
+     0.20345
+    ]
+   }
+  },
+  "242": {
+   "frame": {
+    "median": 0.52397,
+    "min": 0.51857,
+    "max": 0.54794,
+    "spread_percent": 5.605282745195336,
+    "values": [
+     0.54794,
+     0.51857,
+     0.52397,
+     0.51981,
+     0.52598
+    ]
+   },
+   "full": {
+    "median": 0.21795,
+    "min": 0.21364,
+    "max": 0.22293,
+    "spread_percent": 4.2624455150263785,
+    "values": [
+     0.22293,
+     0.21364,
+     0.21795,
+     0.21757,
+     0.2191
+    ]
+   }
+  },
+  "338": {
+   "frame": {
+    "median": 0.74108,
+    "min": 0.73375,
+    "max": 0.76674,
+    "spread_percent": 4.451611162087759,
+    "values": [
+     0.76674,
+     0.73375,
+     0.74108,
+     0.74057,
+     0.74563
+    ]
+   },
+   "full": {
+    "median": 0.32159,
+    "min": 0.31404,
+    "max": 0.33113,
+    "spread_percent": 5.314219969526414,
+    "values": [
+     0.33113,
+     0.31404,
+     0.32159,
+     0.31703,
+     0.3237
+    ]
+   }
+  },
+  "962": {
+   "frame": {
+    "median": 2.39995,
+    "min": 2.27397,
+    "max": 2.45865,
+    "spread_percent": 7.69516031583992,
+    "values": [
+     2.43585,
+     2.39995,
+     2.45865,
+     2.37326,
+     2.27397
+    ]
+   },
+   "full": {
+    "median": 1.15444,
+    "min": 1.13438,
+    "max": 1.16259,
+    "spread_percent": 2.443609022556397,
+    "values": [
+     1.16259,
+     1.15395,
+     1.15541,
+     1.15444,
+     1.13438
+    ]
+   }
+  },
+  "empty_scene": {
+   "frame": {
+    "median": 0.00349,
+    "min": 0.00336,
+    "max": 0.0036,
+    "spread_percent": 6.876790830945552,
+    "values": [
+     0.00349,
+     0.00336,
+     0.00352,
+     0.00346,
+     0.0036
+    ]
+   }
+  }
+ },
+ "correlations": {
+  "ik | frame step, every bone keyed | all (n=24)": {
+   "worst hops": {
+    "vs_time": 0.6444151357938273,
+    "vs_time_per_bone": 0.3406948873664086,
+    "vs_ratio_to_plain_chain": 0.43313148471388385,
+    "ci_vs_time": [
+     0.2836073940028565,
+     0.8588546806054281
+    ],
+    "ci_vs_time_per_bone": [
+     -0.12098705904263193,
+     0.6935832672829891
+    ]
+   },
+   "bones": {
+    "vs_time": 0.9930377999403075,
+    "vs_time_per_bone": 0.25630993171114863,
+    "vs_ratio_to_plain_chain": 0.31418636790398863,
+    "ci_vs_time": [
+     0.9607453472274904,
+     0.9997816355471292
+    ],
+    "ci_vs_time_per_bone": [
+     -0.2627546001532509,
+     0.6703105144503713
+    ]
+   },
+   "constraints": {
+    "vs_time": 0.9897681862897247,
+    "vs_time_per_bone": 0.2926195429769886,
+    "vs_ratio_to_plain_chain": 0.34051857530953134,
+    "ci_vs_time": [
+     0.951142534314483,
+     0.9993413107200546
+    ],
+    "ci_vs_time_per_bone": [
+     -0.22188236927788704,
+     0.694985784122571
+    ]
+   },
+   "drivers": {
+    "vs_time": 0.8318102529683264,
+    "vs_time_per_bone": 0.4161229919249616,
+    "vs_ratio_to_plain_chain": 0.47146081388775757,
+    "ci_vs_time": [
+     0.5932088685632124,
+     0.948869893375301
+    ],
+    "ci_vs_time_per_bone": [
+     -0.05361505745306894,
+     0.7487925593768561
+    ]
+   },
+   "constraints + drivers": {
+    "vs_time": 0.95300297189714,
+    "vs_time_per_bone": 0.3716276429224464,
+    "vs_ratio_to_plain_chain": 0.4351611743822557,
+    "ci_vs_time": [
+     0.8425664178247579,
+     0.9905930814278265
+    ],
+    "ci_vs_time_per_bone": [
+     -0.1253823108571699,
+     0.7491814192906595
+    ]
+   },
+   "depsgraph steps": {
+    "vs_time": 0.6304595671792393,
+    "vs_time_per_bone": 0.3931837192426484,
+    "n": 22,
+    "vs_ratio_to_plain_chain": 0.5024330305228054,
+    "ci_vs_time": [
+     0.2641661798795473,
+     0.8762506586026441
+    ],
+    "ci_vs_time_per_bone": [
+     -0.08786414876125433,
+     0.7556685968684241
+    ]
+   }
+  },
+  "ik | frame step, every bone keyed | leg (n=12)": {
+   "worst hops": {
+    "vs_time": 0.847109202052897,
+    "vs_time_per_bone": 0.04271138833880153,
+    "vs_ratio_to_plain_chain": 0.27406474184064317,
+    "ci_vs_time": [
+     0.5111111111111111,
+     0.9601587170383664
+    ],
+    "ci_vs_time_per_bone": [
+     -0.5967928413171606,
+     0.600099198148979
+    ]
+   },
+   "bones": {
+    "vs_time": 0.9543918399186053,
+    "vs_time_per_bone": -0.13333415410627575,
+    "vs_ratio_to_plain_chain": 0.07368466411136292,
+    "ci_vs_time": [
+     0.7445255474452555,
+     1.0000000000000002
+    ],
+    "ci_vs_time_per_bone": [
+     -0.7701191544576447,
+     0.6291574681123315
+    ]
+   },
+   "constraints": {
+    "vs_time": 0.9684270140350554,
+    "vs_time_per_bone": -0.04912310940757528,
+    "vs_ratio_to_plain_chain": 0.15789570881006337,
+    "ci_vs_time": [
+     0.8214285714285714,
+     1.0
+    ],
+    "ci_vs_time_per_bone": [
+     -0.6879432624113475,
+     0.6629935441317959
+    ]
+   },
+   "drivers": {
+    "vs_time": 0.9117120056348831,
+    "vs_time_per_bone": 0.23322865260427242,
+    "vs_ratio_to_plain_chain": 0.47705860759964813,
+    "ci_vs_time": [
+     0.6190207635995347,
+     0.9926198253344826
+    ],
+    "ci_vs_time_per_bone": [
+     -0.46702985072287345,
+     0.877347797421019
+    ]
+   },
+   "constraints + drivers": {
+    "vs_time": 0.977234423331993,
+    "vs_time_per_bone": 0.15411582303443616,
+    "vs_ratio_to_plain_chain": 0.3922948222694739,
+    "ci_vs_time": [
+     0.8254545454545453,
+     1.0000000000000002
+    ],
+    "ci_vs_time_per_bone": [
+     -0.5491490039593182,
+     0.8411552346570397
+    ]
+   },
+   "depsgraph steps": {
+    "vs_time": 0.9473907456633613,
+    "vs_time_per_bone": 0.118995939068828,
+    "n": 11,
+    "vs_ratio_to_plain_chain": 0.3981787191918475,
+    "ci_vs_time": [
+     0.6604434884411229,
+     0.9999999999999999
+    ],
+    "ci_vs_time_per_bone": [
+     -0.5817912859873503,
+     0.7511008842977747
+    ]
+   }
+  },
+  "ik | frame step, every bone keyed | biped (n=12)": {
+   "worst hops": {
+    "vs_time": 0.8471119499577373,
+    "vs_time_per_bone": 0.5553680003872302,
+    "vs_ratio_to_plain_chain": 0.5272481016334465,
+    "ci_vs_time": [
+     0.47831110441326985,
+     0.9784946236559142
+    ],
+    "ci_vs_time_per_bone": [
+     -0.17756537162995867,
+     0.8873115259187525
+    ]
+   },
+   "bones": {
+    "vs_time": 0.9894797752097305,
+    "vs_time_per_bone": 0.32982659173657686,
+    "vs_ratio_to_plain_chain": 0.26315951468343896,
+    "ci_vs_time": [
+     0.9214032544001846,
+     1.0000000000000002
+    ],
+    "ci_vs_time_per_bone": [
+     -0.41218637992831547,
+     0.8360482501245272
+    ]
+   },
+   "constraints": {
+    "vs_time": 0.9964973622679556,
+    "vs_time_per_bone": 0.36491452702770205,
+    "vs_ratio_to_plain_chain": 0.2912298629163391,
+    "ci_vs_time": [
+     0.9727469142278402,
+     1.0000000000000002
+    ],
+    "ci_vs_time_per_bone": [
+     -0.3734296862036415,
+     0.8676293600256345
+    ]
+   },
+   "drivers": {
+    "vs_time": 0.9020979020979021,
+    "vs_time_per_bone": 0.42657342657342656,
+    "vs_ratio_to_plain_chain": 0.35664335664335667,
+    "ci_vs_time": [
+     0.6462093862815884,
+     1.0
+    ],
+    "ci_vs_time_per_bone": [
+     -0.2029520295202952,
+     0.7785977859778598
+    ]
+   },
+   "constraints + drivers": {
+    "vs_time": 0.958041958041958,
+    "vs_time_per_bone": 0.40559440559440557,
+    "vs_ratio_to_plain_chain": 0.34265734265734266,
+    "ci_vs_time": [
+     0.7785977859778598,
+     1.0000000000000002
+    ],
+    "ci_vs_time_per_bone": [
+     -0.24187725631768953,
+     0.8222222222222222
+    ]
+   },
+   "depsgraph steps": {
+    "vs_time": 0.9107766105652604,
+    "vs_time_per_bone": 0.5858261615696148,
+    "n": 11,
+    "vs_ratio_to_plain_chain": 0.5720958609078268,
+    "ci_vs_time": [
+     0.6361508505754785,
+     0.992762269164639
+    ],
+    "ci_vs_time_per_bone": [
+     -0.13625667124388288,
+     0.8598130841121494
+    ]
+   }
+  },
+  "ik | full re-evaluation, posed | all (n=24)": {
+   "worst hops": {
+    "vs_time": 0.6866718660098159,
+    "vs_time_per_bone": 0.7152831937602249,
+    "vs_ratio_to_plain_chain": 0.703398488386978,
+    "ci_vs_time": [
+     0.34283544400547056,
+     0.8715639670264077
+    ],
+    "ci_vs_time_per_bone": [
+     0.4241022373707341,
+     0.8478020724205222
+    ]
+   },
+   "bones": {
+    "vs_time": 0.973455547093106,
+    "vs_time_per_bone": 0.5000001893652118,
+    "vs_ratio_to_plain_chain": 0.5435163068034373,
+    "ci_vs_time": [
+     0.8929012737751086,
+     0.9921190893169876
+    ],
+    "ci_vs_time_per_bone": [
+     0.10593127852755355,
+     0.7660138143877375
+    ]
+   },
+   "constraints": {
+    "vs_time": 0.9684313446143193,
+    "vs_time_per_bone": 0.5255830184125375,
+    "vs_ratio_to_plain_chain": 0.5643376900270494,
+    "ci_vs_time": [
+     0.87746170678337,
+     0.9934172571658172
+    ],
+    "ci_vs_time_per_bone": [
+     0.13920704845814977,
+     0.7872336249119372
+    ]
+   },
+   "drivers": {
+    "vs_time": 0.885840882286332,
+    "vs_time_per_bone": 0.7843155868742733,
+    "vs_ratio_to_plain_chain": 0.7803940089399019,
+    "ci_vs_time": [
+     0.6863906808928248,
+     0.9675595762648541
+    ],
+    "ci_vs_time_per_bone": [
+     0.5146482072864479,
+     0.9164268103251385
+    ]
+   },
+   "constraints + drivers": {
+    "vs_time": 0.9643171624310787,
+    "vs_time_per_bone": 0.6588340180147352,
+    "vs_ratio_to_plain_chain": 0.6753701426412608,
+    "ci_vs_time": [
+     0.8630978499341817,
+     0.9914644290855034
+    ],
+    "ci_vs_time_per_bone": [
+     0.3234720295981393,
+     0.8656716417910447
+    ]
+   },
+   "depsgraph steps": {
+    "vs_time": 0.6566338813401104,
+    "vs_time_per_bone": 0.6765491203755556,
+    "n": 22,
+    "vs_ratio_to_plain_chain": 0.6879292569672386,
+    "ci_vs_time": [
+     0.30106579416235085,
+     0.8765425863694297
+    ],
+    "ci_vs_time_per_bone": [
+     0.3711482237813678,
+     0.8221967195097917
+    ]
+   }
+  },
+  "ik | full re-evaluation, posed | leg (n=12)": {
+   "worst hops": {
+    "vs_time": 0.7688049900984275,
+    "vs_time_per_bone": 0.5125366600656184,
+    "vs_ratio_to_plain_chain": 0.5267737895118856,
+    "ci_vs_time": [
+     0.3090990837202271,
+     0.9513652501417034
+    ],
+    "ci_vs_time_per_bone": [
+     -0.2779322274854459,
+     0.8234537577215484
+    ]
+   },
+   "bones": {
+    "vs_time": 0.9333390787439302,
+    "vs_time_per_bone": 0.5824597258326782,
+    "vs_ratio_to_plain_chain": 0.6561443899440411,
+    "ci_vs_time": [
+     0.7194244604316549,
+     0.9926739926739925
+    ],
+    "ci_vs_time_per_bone": [
+     0.032200409305581885,
+     0.8351254480286741
+    ]
+   },
+   "constraints": {
+    "vs_time": 0.9193039046274801,
+    "vs_time_per_bone": 0.6210564546529159,
+    "vs_ratio_to_plain_chain": 0.6736883575896038,
+    "ci_vs_time": [
+     0.6544800699187135,
+     0.9946091251481444
+    ],
+    "ci_vs_time_per_bone": [
+     0.053860745321054115,
+     0.8461873656887342
+    ]
+   },
+   "drivers": {
+    "vs_time": 0.8763743309978721,
+    "vs_time_per_bone": 0.8056989817238501,
+    "vs_ratio_to_plain_chain": 0.8410366563608611,
+    "ci_vs_time": [
+     0.5109489051094891,
+     0.9872837696818765
+    ],
+    "ci_vs_time_per_bone": [
+     0.3371945557755848,
+     0.9777777777777777
+    ]
+   },
+   "constraints + drivers": {
+    "vs_time": 0.8791607177646245,
+    "vs_time_per_bone": 0.6830133066298876,
+    "vs_ratio_to_plain_chain": 0.7320501594135718,
+    "ci_vs_time": [
+     0.5190839694656488,
+     0.9926739926739925
+    ],
+    "ci_vs_time_per_bone": [
+     0.0996309963099631,
+     0.9208633093525181
+    ]
+   },
+   "depsgraph steps": {
+    "vs_time": 0.8467018741435838,
+    "vs_time_per_bone": 0.5904029284568774,
+    "n": 11,
+    "vs_ratio_to_plain_chain": 0.6590544317658166,
+    "ci_vs_time": [
+     0.38866487905382047,
+     0.9953379699471956
+    ],
+    "ci_vs_time_per_bone": [
+     -0.043373619897468026,
+     0.8492077756084468
+    ]
+   }
+  },
+  "ik | full re-evaluation, posed | biped (n=12)": {
+   "worst hops": {
+    "vs_time": 0.8506269373019603,
+    "vs_time_per_bone": 0.8365669879250683,
+    "vs_ratio_to_plain_chain": 0.7768122030732778,
+    "ci_vs_time": [
+     0.4756826250708517,
+     0.9711191335740073
+    ],
+    "ci_vs_time_per_bone": [
+     0.5369378085191857,
+     0.9391634980988594
+    ]
+   },
+   "bones": {
+    "vs_time": 0.971935807564168,
+    "vs_time_per_bone": 0.6982499122933914,
+    "vs_ratio_to_plain_chain": 0.5719333452453407,
+    "ci_vs_time": [
+     0.8248175182481752,
+     1.0
+    ],
+    "ci_vs_time_per_bone": [
+     0.1552346570397112,
+     0.9442192493845816
+    ]
+   },
+   "constraints": {
+    "vs_time": 0.9543918399186053,
+    "vs_time_per_bone": 0.6736883575896038,
+    "vs_ratio_to_plain_chain": 0.5578981711288906,
+    "ci_vs_time": [
+     0.7886435232500554,
+     1.0
+    ],
+    "ci_vs_time_per_bone": [
+     0.13357400722021662,
+     0.9211148726481824
+    ]
+   },
+   "drivers": {
+    "vs_time": 0.958041958041958,
+    "vs_time_per_bone": 0.7622377622377622,
+    "vs_ratio_to_plain_chain": 0.6503496503496503,
+    "ci_vs_time": [
+     0.7722419928825625,
+     1.0
+    ],
+    "ci_vs_time_per_bone": [
+     0.22580645161290328,
+     0.9563636363636362
+    ]
+   },
+   "constraints + drivers": {
+    "vs_time": 0.986013986013986,
+    "vs_time_per_bone": 0.7902097902097902,
+    "vs_ratio_to_plain_chain": 0.6643356643356644,
+    "ci_vs_time": [
+     0.8909090909090908,
+     1.0000000000000002
+    ],
+    "ci_vs_time_per_bone": [
+     0.2981132075471698,
+     0.9562043795620438
+    ]
+   },
+   "depsgraph steps": {
+    "vs_time": 0.89246954301621,
+    "vs_time_per_bone": 0.7322827019620184,
+    "n": 11,
+    "vs_ratio_to_plain_chain": 0.6682079655403418,
+    "ci_vs_time": [
+     0.6015707727066536,
+     0.9999999999999999
+    ],
+    "ci_vs_time_per_bone": [
+     0.2838858713517655,
+     0.9191919191919192
+    ]
+   }
+  },
+  "fk | frame step, every bone keyed | all (n=24)": {
+   "worst hops": {
+    "vs_time": 0.6426544387014944,
+    "vs_time_per_bone": 0.42124677934063703,
+    "vs_ratio_to_plain_chain": 0.554179409811768,
+    "ci_vs_time": [
+     0.2826041212020821,
+     0.8519652093404086
+    ],
+    "ci_vs_time_per_bone": [
+     -0.023358562226278804,
+     0.7226034291755958
+    ]
+   },
+   "bones": {
+    "vs_time": 0.993908122289072,
+    "vs_time_per_bone": 0.3572673241678319,
+    "vs_ratio_to_plain_chain": 0.4360314967310202,
+    "ci_vs_time": [
+     0.9631417288284335,
+     1.0
+    ],
+    "ci_vs_time_per_bone": [
+     -0.09804364212874694,
+     0.6871996505024028
+    ]
+   },
+   "constraints": {
+    "vs_time": 0.9884618490442918,
+    "vs_time_per_bone": 0.398868305605538,
+    "vs_ratio_to_plain_chain": 0.4794257690739054,
+    "ci_vs_time": [
+     0.9475417877035991,
+     0.9989086540457038
+    ],
+    "ci_vs_time_per_bone": [
+     -0.05267778753292362,
+     0.7215414324968222
+    ]
+   },
+   "drivers": {
+    "vs_time": 0.835296100021101,
+    "vs_time_per_bone": 0.5721146475366227,
+    "vs_ratio_to_plain_chain": 0.6252738150914345,
+    "ci_vs_time": [
+     0.5932088685632124,
+     0.9558390745451273
+    ],
+    "ci_vs_time_per_bone": [
+     0.19723945925706565,
+     0.8097766854179249
+    ]
+   },
+   "constraints + drivers": {
+    "vs_time": 0.9556139389434335,
+    "vs_time_per_bone": 0.5073979293297102,
+    "vs_ratio_to_plain_chain": 0.5822456513234581,
+    "ci_vs_time": [
+     0.8436746530339626,
+     0.9914718949584242
+    ],
+    "ci_vs_time_per_bone": [
+     0.08274828230447892,
+     0.7837661107370668
+    ]
+   },
+   "depsgraph steps": {
+    "vs_time": 0.6276145330313186,
+    "vs_time_per_bone": 0.46544758659983554,
+    "n": 22,
+    "vs_ratio_to_plain_chain": 0.5917671027675171,
+    "ci_vs_time": [
+     0.2641661798795473,
+     0.8669963732453859
+    ],
+    "ci_vs_time_per_bone": [
+     0.051273031937109685,
+     0.7747071784250202
+    ]
+   }
+  },
+  "fk | frame step, every bone keyed | leg (n=12)": {
+   "worst hops": {
+    "vs_time": 0.847109202052897,
+    "vs_time_per_bone": 0.0035592823615667943,
+    "vs_ratio_to_plain_chain": 0.45202885991898284,
+    "ci_vs_time": [
+     0.5111111111111111,
+     0.9601587170383664
+    ],
+    "ci_vs_time_per_bone": [
+     -0.5625984543742413,
+     0.5343273670146155
+    ]
+   },
+   "bones": {
+    "vs_time": 0.9543918399186053,
+    "vs_time_per_bone": -0.23859795997965133,
+    "vs_ratio_to_plain_chain": 0.18245726351385103,
+    "ci_vs_time": [
+     0.7445255474452555,
+     1.0000000000000002
+    ],
+    "ci_vs_time_per_bone": [
+     -0.6605166051660517,
+     0.41379923686142717
+    ]
+   },
+   "constraints": {
+    "vs_time": 0.9684270140350554,
+    "vs_time_per_bone": -0.12982536057716323,
+    "vs_ratio_to_plain_chain": 0.30526503703278923,
+    "ci_vs_time": [
+     0.8214285714285714,
+     1.0
+    ],
+    "ci_vs_time_per_bone": [
+     -0.6140124966600169,
+     0.47330960854092535
+    ]
+   },
+   "drivers": {
+    "vs_time": 0.9117120056348831,
+    "vs_time_per_bone": 0.22262735021316912,
+    "vs_ratio_to_plain_chain": 0.5548014918010723,
+    "ci_vs_time": [
+     0.6190207635995347,
+     0.9926198253344826
+    ],
+    "ci_vs_time_per_bone": [
+     -0.380024327402112,
+     0.7449654149306016
+    ]
+   },
+   "constraints + drivers": {
+    "vs_time": 0.977234423331993,
+    "vs_time_per_bone": 0.13310002898428577,
+    "vs_ratio_to_plain_chain": 0.5183895865703763,
+    "ci_vs_time": [
+     0.8254545454545453,
+     1.0000000000000002
+    ],
+    "ci_vs_time_per_bone": [
+     -0.456231726574434,
+     0.6889314168321888
+    ]
+   },
+   "depsgraph steps": {
+    "vs_time": 0.9473907456633613,
+    "vs_time_per_bone": 0.03661413509810092,
+    "n": 11,
+    "vs_ratio_to_plain_chain": 0.4897140569370998,
+    "ci_vs_time": [
+     0.6604434884411229,
+     0.9999999999999999
+    ],
+    "ci_vs_time_per_bone": [
+     -0.539773139851143,
+     0.5755741590235028
+    ]
+   }
+  },
+  "fk | frame step, every bone keyed | biped (n=12)": {
+   "worst hops": {
+    "vs_time": 0.8330520005808454,
+    "vs_time_per_bone": 0.6221527599274668,
+    "vs_ratio_to_plain_chain": 0.5764579244525682,
+    "ci_vs_time": [
+     0.4359242881596485,
+     0.9707220205569821
+    ],
+    "ci_vs_time_per_bone": [
+     0.03942652329749105,
+     0.8936783459395319
+    ]
+   },
+   "bones": {
+    "vs_time": 0.9964973622679556,
+    "vs_time_per_bone": 0.5052662681922028,
+    "vs_ratio_to_plain_chain": 0.3368441787948019,
+    "ci_vs_time": [
+     0.9724464889715235,
+     1.0000000000000002
+    ],
+    "ci_vs_time_per_bone": [
+     -0.13012591126216708,
+     0.9126574214274651
+    ]
+   },
+   "constraints": {
+    "vs_time": 0.985970981680618,
+    "vs_time_per_bone": 0.5368454099542155,
+    "vs_ratio_to_plain_chain": 0.36842332055681454,
+    "ci_vs_time": [
+     0.8924731182795701,
+     1.0000000000000002
+    ],
+    "ci_vs_time_per_bone": [
+     -0.08394663768969586,
+     0.9338118698618747
+    ]
+   },
+   "drivers": {
+    "vs_time": 0.9300699300699301,
+    "vs_time_per_bone": 0.6153846153846154,
+    "vs_ratio_to_plain_chain": 0.45454545454545453,
+    "ci_vs_time": [
+     0.6945454545454544,
+     1.0
+    ],
+    "ci_vs_time_per_bone": [
+     0.039711191335740074,
+     0.9139784946236561
+    ]
+   },
+   "constraints + drivers": {
+    "vs_time": 0.9790209790209791,
+    "vs_time_per_bone": 0.5874125874125874,
+    "vs_ratio_to_plain_chain": 0.43356643356643354,
+    "ci_vs_time": [
+     0.8709677419354841,
+     1.0000000000000002
+    ],
+    "ci_vs_time_per_bone": [
+     -0.021897810218978103,
+     0.9148936170212766
+    ]
+   },
+   "depsgraph steps": {
+    "vs_time": 0.89246954301621,
+    "vs_time_per_bone": 0.736859468849281,
+    "n": 11,
+    "vs_ratio_to_plain_chain": 0.5995564622314026,
+    "ci_vs_time": [
+     0.5804175147998415,
+     0.9905213270142179
+    ],
+    "ci_vs_time_per_bone": [
+     0.22861290406234722,
+     0.93492943215364
+    ]
+   }
+  },
+  "fk | full re-evaluation, posed | all (n=24)": {
+   "worst hops": {
+    "vs_time": 0.6866718660098159,
+    "vs_time_per_bone": 0.735971384595136,
+    "vs_ratio_to_plain_chain": 0.7821896832688736,
+    "ci_vs_time": [
+     0.34283544400547056,
+     0.8715639670264077
+    ],
+    "ci_vs_time_per_bone": [
+     0.4533661921786935,
+     0.8614239191406472
+    ]
+   },
+   "bones": {
+    "vs_time": 0.9747610306162527,
+    "vs_time_per_bone": 0.4891211600056554,
+    "vs_ratio_to_plain_chain": 0.6401220875162982,
+    "ci_vs_time": [
+     0.8937809794635571,
+     0.9927785781361186
+    ],
+    "ci_vs_time_per_bone": [
+     0.08421059921280788,
+     0.759484778404513
+    ]
+   },
+   "constraints": {
+    "vs_time": 0.9693022361112746,
+    "vs_time_per_bone": 0.5251475726640599,
+    "vs_ratio_to_plain_chain": 0.6631838749314786,
+    "ci_vs_time": [
+     0.8782180814137086,
+     0.9944927436754875
+    ],
+    "ci_vs_time_per_bone": [
+     0.13612716541194525,
+     0.7848567285236157
+    ]
+   },
+   "drivers": {
+    "vs_time": 0.885840882286332,
+    "vs_time_per_bone": 0.7939016662694033,
+    "vs_ratio_to_plain_chain": 0.8614399529169101,
+    "ci_vs_time": [
+     0.6863906808928248,
+     0.9675595762648541
+    ],
+    "ci_vs_time_per_bone": [
+     0.5437031377125817,
+     0.9161377058676682
+    ]
+   },
+   "constraints + drivers": {
+    "vs_time": 0.9651874847798432,
+    "vs_time_per_bone": 0.6570933733172061,
+    "vs_ratio_to_plain_chain": 0.7702352786565926,
+    "ci_vs_time": [
+     0.8682545015616634,
+     0.9921465968586387
+    ],
+    "ci_vs_time_per_bone": [
+     0.3277606687197536,
+     0.8591050066459901
+    ]
+   },
+   "depsgraph steps": {
+    "vs_time": 0.6566338813401104,
+    "vs_time_per_bone": 0.6964643594110009,
+    "n": 22,
+    "vs_ratio_to_plain_chain": 0.7727112745752771,
+    "ci_vs_time": [
+     0.30106579416235085,
+     0.8765425863694297
+    ],
+    "ci_vs_time_per_bone": [
+     0.39957753298196796,
+     0.850121730616379
+    ]
+   }
+  },
+  "fk | full re-evaluation, posed | leg (n=12)": {
+   "worst hops": {
+    "vs_time": 0.7688049900984275,
+    "vs_time_per_bone": 0.5267737895118856,
+    "vs_ratio_to_plain_chain": 0.5623666131275535,
+    "ci_vs_time": [
+     0.3090990837202271,
+     0.9513652501417034
+    ],
+    "ci_vs_time_per_bone": [
+     -0.2779322274854459,
+     0.8496617760555312
+    ]
+   },
+   "bones": {
+    "vs_time": 0.9438654593312678,
+    "vs_time_per_bone": 0.5614069646580031,
+    "vs_ratio_to_plain_chain": 0.6807059446478289,
+    "ci_vs_time": [
+     0.7730496453900709,
+     0.9982126884730385
+    ],
+    "ci_vs_time_per_bone": [
+     0.02508960573476703,
+     0.8175182481751825
+    ]
+   },
+   "constraints": {
+    "vs_time": 0.9263214916857052,
+    "vs_time_per_bone": 0.6105300740655785,
+    "vs_ratio_to_plain_chain": 0.7017587058225039,
+    "ci_vs_time": [
+     0.6581818181818181,
+     1.0
+    ],
+    "ci_vs_time_per_bone": [
+     0.04770714479851144,
+     0.8216336251223801
+    ]
+   },
+   "drivers": {
+    "vs_time": 0.8763743309978721,
+    "vs_time_per_bone": 0.7880301444053447,
+    "vs_ratio_to_plain_chain": 0.8516379587519644,
+    "ci_vs_time": [
+     0.5109489051094891,
+     0.9872837696818765
+    ],
+    "ci_vs_time_per_bone": [
+     0.32133314391140205,
+     0.9675657727021416
+    ]
+   },
+   "constraints + drivers": {
+    "vs_time": 0.8861659824480079,
+    "vs_time_per_bone": 0.6690027772631206,
+    "vs_ratio_to_plain_chain": 0.7495633211220305,
+    "ci_vs_time": [
+     0.5350553505535055,
+     0.9982126884730385
+    ],
+    "ci_vs_time_per_bone": [
+     0.09608540925266906,
+     0.8928571428571429
+    ]
+   },
+   "depsgraph steps": {
+    "vs_time": 0.8467018741435838,
+    "vs_time_per_bone": 0.5766726277950894,
+    "n": 11,
+    "vs_ratio_to_plain_chain": 0.6636311986530792,
+    "ci_vs_time": [
+     0.38866487905382047,
+     0.9953379699471956
+    ],
+    "ci_vs_time_per_bone": [
+     -0.04347826086956522,
+     0.8183436998901047
+    ]
+   }
+  },
+  "fk | full re-evaluation, posed | biped (n=12)": {
+   "worst hops": {
+    "vs_time": 0.8506269373019603,
+    "vs_time_per_bone": 0.8471119499577373,
+    "vs_ratio_to_plain_chain": 0.8400819752692913,
+    "ci_vs_time": [
+     0.4756826250708517,
+     0.9711191335740073
+    ],
+    "ci_vs_time_per_bone": [
+     0.5617182512195952,
+     0.9564648214655675
+    ]
+   },
+   "bones": {
+    "vs_time": 0.971935807564168,
+    "vs_time_per_bone": 0.7508818152300792,
+    "vs_ratio_to_plain_chain": 0.7368466411136291,
+    "ci_vs_time": [
+     0.8248175182481752,
+     1.0
+    ],
+    "ci_vs_time_per_bone": [
+     0.19708029197080293,
+     0.9871709192922752
+    ]
+   },
+   "constraints": {
+    "vs_time": 0.9543918399186053,
+    "vs_time_per_bone": 0.7333378475845166,
+    "vs_ratio_to_plain_chain": 0.708776292880729,
+    "ci_vs_time": [
+     0.7886435232500554,
+     1.0
+    ],
+    "ci_vs_time_per_bone": [
+     0.1753133395526125,
+     0.9781021897810219
+    ]
+   },
+   "drivers": {
+    "vs_time": 0.958041958041958,
+    "vs_time_per_bone": 0.7832167832167832,
+    "vs_ratio_to_plain_chain": 0.7902097902097902,
+    "ci_vs_time": [
+     0.7722419928825625,
+     1.0
+    ],
+    "ci_vs_time_per_bone": [
+     0.23357664233576642,
+     0.955719557195572
+    ]
+   },
+   "constraints + drivers": {
+    "vs_time": 0.986013986013986,
+    "vs_time_per_bone": 0.8251748251748252,
+    "vs_ratio_to_plain_chain": 0.8181818181818182,
+    "ci_vs_time": [
+     0.8909090909090908,
+     1.0000000000000002
+    ],
+    "ci_vs_time_per_bone": [
+     0.309090909090909,
+     0.9927797833935018
+    ]
+   },
+   "depsgraph steps": {
+    "vs_time": 0.89246954301621,
+    "vs_time_per_bone": 0.7826271377219072,
+    "n": 11,
+    "vs_ratio_to_plain_chain": 0.773473603947382,
+    "ci_vs_time": [
+     0.6015707727066536,
+     0.9999999999999999
+    ],
+    "ci_vs_time_per_bone": [
+     0.3512890195457146,
+     0.9718309859154928
+    ]
+   }
+  }
+ },
+ "per_round_correlations_ik_frame_step": {
+  "1": {
+   "n": 24,
+   "hops_vs_time_per_bone": 0.3327717504509108,
+   "hops_vs_time": 0.6444151357938273,
+   "bones_vs_time": 0.9930377999403075,
+   "constraints_vs_time": 0.9897681862897247,
+   "drivers_vs_time": 0.8318102529683264
+  },
+  "2": {
+   "n": 24,
+   "hops_vs_time_per_bone": 0.36446429811290226,
+   "hops_vs_time": 0.6444151357938273,
+   "bones_vs_time": 0.9930377999403075,
+   "constraints_vs_time": 0.9897681862897247,
+   "drivers_vs_time": 0.8318102529683264
+  },
+  "3": {
+   "n": 24,
+   "hops_vs_time_per_bone": 0.36534464665906874,
+   "hops_vs_time": 0.6444151357938273,
+   "bones_vs_time": 0.9930377999403075,
+   "constraints_vs_time": 0.9897681862897247,
+   "drivers_vs_time": 0.8318102529683264
+  },
+  "4": {
+   "n": 24,
+   "hops_vs_time_per_bone": 0.3561009869243212,
+   "hops_vs_time": 0.6444151357938273,
+   "bones_vs_time": 0.9930377999403075,
+   "constraints_vs_time": 0.9897681862897247,
+   "drivers_vs_time": 0.8318102529683264
+  },
+  "5": {
+   "n": 24,
+   "hops_vs_time_per_bone": 0.38383196612856374,
+   "hops_vs_time": 0.6444151357938273,
+   "bones_vs_time": 0.9930377999403075,
+   "constraints_vs_time": 0.9897681862897247,
+   "drivers_vs_time": 0.8318102529683264
+  }
+ }
+}

@@ -1,0 +1,87 @@
+{
+ "_trimmed": "Trimmed before publication: bulky raw data or add-on rig structure removed, see README.md 'Not included'. Removed blocks are replaced by their item count and the sha256 of the block as canonical JSON (json.dumps(block, sort_keys=True, separators=(',', ':'))). All other keys are unchanged.",
+ "mode": "off",
+ "arp_ops": 0,
+ "frame_handlers": [
+  "on_frame_changed"
+ ],
+ "frames": {
+  "1": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 72,
+    "sha256": "fb8629d92fff1f7e82bb508a431faeb041ad437bcd9eeae9eed5ef0740d3d6a2"
+   },
+   "mesh": {
+    "ARP BIPED Light": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 666,
+     "sha256": "08eeeca1c8daa7fd58d70e47e0adf2ad0f8ba7084e47e4477043f776fb81f186"
+    }
+   }
+  },
+  "6": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 72,
+    "sha256": "59471cb49622b773a100a7f68132b9ffb483ff6877382b7b87bf1df066d4b2f0"
+   },
+   "mesh": {
+    "ARP BIPED Light": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 666,
+     "sha256": "6ae6cda6e44c1e1445e2befca545be87a3823f08f9a10dba605c44a6cbb93f37"
+    }
+   }
+  },
+  "11": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 72,
+    "sha256": "e64ab102a8671d93e5df452fb9a315747c01c24ccaac5e188e509db551a33068"
+   },
+   "mesh": {
+    "ARP BIPED Light": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 666,
+     "sha256": "75b4bc6278b282c0242a3d499f2c6e326c98711e5b25e580149808ddc52a3aff"
+    }
+   }
+  },
+  "16": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 72,
+    "sha256": "a76bed8bd8026cf953e5beb69c66b9abe67e5877c690cbaad5d84861b0ebcca5"
+   },
+   "mesh": {
+    "ARP BIPED Light": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 666,
+     "sha256": "cfe366739b2bdd244c5d02bc75c52508c789c417aa16c769d313c975c262553c"
+    }
+   }
+  },
+  "21": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 72,
+    "sha256": "1f4c9dfb0401b3741ecab7b1e98a63552dc5943bc2ef124ff066eb6b315b182b"
+   },
+   "mesh": {
+    "ARP BIPED Light": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 666,
+     "sha256": "5e538f5b55f08eba8c46268133ab4bfd4a787bb65a87acd67ba744871666fb30"
+    }
+   }
+  }
+ },
+ "invalid_drivers": 0,
+ "pair_check": {
+  "on_vs_off_deform_matrix_max_entry_diff": 0.0,
+  "on_vs_off_mesh_coordinate_max_diff": 0.0,
+  "mesh_max_vertex_travel_from_first_frame_mm": 294.2,
+  "computed_when_trimmed": true
+ }
+}

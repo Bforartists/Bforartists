@@ -1,0 +1,82 @@
+{
+ "armature": "RIG LEG Single",
+ "bones_with_non_rest_pose_as_saved": {
+  "count": 0,
+  "sample": []
+ },
+ "harness_reset_pose_moves_deform_bones_mm_deg": [
+  0.0,
+  0.0
+ ],
+ "saved_pose_vs_rest_deform_mm": 0.001,
+ "rotation_modes": {
+  "QUATERNION": 37,
+  "ZXY": 12
+ },
+ "bones_with_locked_channels": 40,
+ "custom_shapes": 18,
+ "constraint_types": {
+  "COPY_TRANSFORMS": 19,
+  "COPY_SCALE": 5,
+  "DAMPED_TRACK": 4,
+  "COPY_ROTATION": 5,
+  "IK": 2,
+  "COPY_LOCATION": 3,
+  "STRETCH_TO": 6,
+  "ARMATURE": 2,
+  "LIMIT_ROTATION": 3,
+  "LIMIT_DISTANCE": 1
+ },
+ "object_level": {
+  "rig_parent": null,
+  "rig_constraints": [],
+  "rig_object_drivers": 0
+ },
+ "driver_owner_kinds": {
+  "bone": 19
+ },
+ "driver_variable_types": {
+  "SINGLE_PROP": 19
+ },
+ "driver_targets_outside_rig": {},
+ "objects_depending_on_rig": [
+  {
+   "name": "RGF LEG Single",
+   "type": "MESH",
+   "why": [
+    "parent_OBJECT",
+    "armature_mod"
+   ],
+   "in_view_layer": true
+  }
+ ],
+ "bound_meshes": [
+  {
+   "name": "RGF LEG Single",
+   "verts": 138,
+   "evaluated_verts": 138,
+   "shape_keys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     true,
+     null,
+     false
+    ],
+    [
+     "SUBSURF",
+     false,
+     1,
+     null
+    ]
+   ]
+  }
+ ],
+ "view_layer_objects": 3,
+ "rig_action_as_saved": null,
+ "rig_nla_tracks": 0,
+ "actions_in_file": 0,
+ "texts": [
+  "RIG LEG Single_ui.py"
+ ]
+}

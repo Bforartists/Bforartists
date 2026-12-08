@@ -1,0 +1,12 @@
+{
+ "round": 1,
+ "row": "mixamo_lt123_leg",
+ "pid": 43424,
+ "returncode": 0,
+ "wall_s": 16.7,
+ "cpu_percent_before": 4.5,
+ "started": "12:26:39",
+ "output_exists": true,
+ "repeat_after_drift_over_10": 10.9,
+ "ref_drift_percent": 0.8
+}

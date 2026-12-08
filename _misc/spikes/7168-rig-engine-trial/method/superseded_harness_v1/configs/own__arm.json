@@ -1,0 +1,68 @@
+{
+ "id": "own__arm",
+ "armature": "own arm",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "ik",
+   "drag": 0,
+   "set": [
+    {
+     "path": "pose.bones[\"hand\"].constraints[\"IK\"].influence",
+     "value": 1.0
+    }
+   ],
+   "controls": [
+    {
+     "bone": "ik_target",
+     "channel": "location",
+     "axis": "Y",
+     "amount": -0.08
+    },
+    {
+     "bone": "ik_target",
+     "channel": "rotation",
+     "axis": "Y",
+     "amount": 25
+    },
+    {
+     "bone": "ik_pole",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "name": "fk",
+   "drag": 1,
+   "set": [
+    {
+     "path": "pose.bones[\"hand\"].constraints[\"IK\"].influence",
+     "value": 0.0
+    }
+   ],
+   "controls": [
+    {
+     "bone": "upper_arm",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "forearm",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "hand",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    }
+   ]
+  }
+ ]
+}

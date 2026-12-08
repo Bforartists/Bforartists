@@ -1,0 +1,134 @@
+{
+ "addon": true,
+ "drivers_before": {
+  "pose.bones[\"mixamorig:LeftUpLeg\"].constraints[\"FK_follow\"].influence": [
+   true,
+   0.0
+  ],
+  "pose.bones[\"mixamorig:LeftLeg\"].constraints[\"FK_follow\"].influence": [
+   true,
+   0.0
+  ],
+  "pose.bones[\"mixamorig:LeftFoot\"].constraints[\"FK_follow\"].influence": [
+   true,
+   0.0
+  ]
+ },
+ "drivers_invalid_after": 0,
+ "drivers_after_sample": {
+  "pose.bones[\"mixamorig:LeftUpLeg\"].constraints[\"FK_follow\"].influence": [
+   true,
+   0.0
+  ],
+  "pose.bones[\"mixamorig:LeftLeg\"].constraints[\"FK_follow\"].influence": [
+   true,
+   0.0
+  ],
+  "pose.bones[\"mixamorig:LeftFoot\"].constraints[\"FK_follow\"].influence": [
+   true,
+   0.0
+  ]
+ },
+ "deform_change": {
+  "mm": 0.0002,
+  "deg": 0.0,
+  "worst": [
+   [
+    "mixamorig:Hips",
+    0
+   ],
+   [
+    "mixamorig:Spine",
+    0
+   ],
+   [
+    "mixamorig:Spine1",
+    0
+   ]
+  ]
+ },
+ "deform_change_after_revalidating_drivers": {
+  "mm": 0.0002,
+  "deg": 0.0,
+  "worst": [
+   [
+    "mixamorig:Hips",
+    0
+   ],
+   [
+    "mixamorig:Spine",
+    0
+   ],
+   [
+    "mixamorig:Spine1",
+    0
+   ]
+  ]
+ },
+ "constraint_changes": [
+  [
+   "new",
+   [
+    "Toe02_Left",
+    "FK_Rot_follow"
+   ]
+  ],
+  [
+   "childof_inverse",
+   [
+    "Ctrl_LegPole_IK_Left",
+    "Child Of"
+   ],
+   0.0
+  ],
+  [
+   "new",
+   [
+    "Toe02_Right",
+    "FK_Rot_follow"
+   ]
+  ],
+  [
+   "childof_inverse",
+   [
+    "Ctrl_LegPole_IK_Right",
+    "Child Of"
+   ],
+   0.0
+  ],
+  [
+   "childof_inverse",
+   [
+    "Ctrl_ArmPole_IK_Left",
+    "Child Of"
+   ],
+   0.0
+  ],
+  [
+   "childof_inverse",
+   [
+    "Ctrl_ArmPole_IK_Right",
+    "Child Of"
+   ],
+   0.0
+  ]
+ ],
+ "deform_change_after_restoring_pole_angles_and_childof_inverses": {
+  "mm": 0.0,
+  "deg": 0.0,
+  "worst": [
+   [
+    "mixamorig:Hips",
+    0
+   ],
+   [
+    "mixamorig:Spine",
+    0
+   ],
+   [
+    "mixamorig:Spine1",
+    0
+   ]
+  ]
+ }
+}

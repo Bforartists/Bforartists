@@ -1,0 +1,87 @@
+{
+ "id": "arp__leg_single",
+ "armature": "ARP RIG LEG Single",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "ik",
+   "drag": 0,
+   "set": [
+    {
+     "path": "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]",
+     "value": 0.0
+    }
+   ],
+   "controls": [
+    {
+     "bone": "c_foot_ik.l",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.15
+    },
+    {
+     "bone": "c_foot_ik.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -25
+    },
+    {
+     "bone": "c_leg_pole.l",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.1
+    },
+    {
+     "bone": "c_toes_ik.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  },
+  {
+   "name": "fk",
+   "drag": 0,
+   "set": [
+    {
+     "path": "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]",
+     "value": 1.0
+    }
+   ],
+   "controls": [
+    {
+     "bone": "c_thigh_fk.l",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 30
+    },
+    {
+     "bone": "c_leg_fk.l",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 40
+    },
+    {
+     "bone": "c_foot_fk.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -20
+    },
+    {
+     "bone": "c_toes_fk.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  }
+ ],
+ "rebuild": {
+  "engine": "arp",
+  "ref_bone": "thigh_ref.l",
+  "factor": 1.1
+ },
+ "adapted_from": "arp__leg_single.json",
+ "adapted_removed": []
+}

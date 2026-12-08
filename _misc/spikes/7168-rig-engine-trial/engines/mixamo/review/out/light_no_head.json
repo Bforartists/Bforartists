@@ -1,0 +1,20 @@
+{
+ "variant": "no_head",
+ "addon": true,
+ "skeleton_bones": 22,
+ "press": [
+  "FINISHED"
+ ],
+ "press_ms": 37.2,
+ "bones": 93,
+ "deform": 22,
+ "constraints": 82,
+ "drivers": 100,
+ "control_rig_flag": true,
+ "switch_values": {
+  "Ctrl_Hand_IK_Left": 0.0,
+  "Ctrl_Hand_IK_Right": 0.0,
+  "Ctrl_Foot_IK_Left": 0.0,
+  "Ctrl_Foot_IK_Right": 0.0
+ }
+}

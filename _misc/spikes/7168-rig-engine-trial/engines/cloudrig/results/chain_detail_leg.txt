@@ -1,0 +1,35 @@
+== parents-free (levels) path
+   DEF-Thigh_1.L -> STR-Thigh_2.L : con STRETCH_TO [Stretch To] on DEF-Thigh_1.L(target); driver bbone_scaleout on DEF-Thigh_1.L reads STR-Thigh_2.L (TRANSFORMS); driver bbone_scaleout on DEF-Thigh_1.L reads STR-Thigh_2.L (TRANSFORMS); driver bbone_easeout on DEF-Thigh_1.L reads STR-Thigh_2.L (TRANSFORMS); driver bbone_easeout on DEF-Thigh_1.L reads STR-Thigh_2.L (TRANSFORMS); driver bbone_easeout on DEF-Thigh_1.L reads STR-Thigh_2.L (TRANSFORMS)
+   STR-Thigh_2.L -> STR-H-Thigh_2.L : parent
+   STR-H-Thigh_2.L -> STR-Thigh_1.L : con COPY_TRANSFORMS [Copy Transforms (First)] on STR-H-Thigh_2.L(target)
+   STR-Thigh_1.L -> P-STR-Thigh_1.L : parent
+   P-STR-Thigh_1.L -> Thigh.L : con ARMATURE [Armature] on P-STR-Thigh_1.L(arm-target)
+   Thigh.L -> IK-M-Thigh.L : con COPY_TRANSFORMS [Copy Transforms IK] on Thigh.L(target) influence-driver
+   IK-M-Thigh.L -> IK-M-Foot.L : (ik chain / other)
+   IK-M-Foot.L -> RIK-Foot.L : parent
+   RIK-Foot.L -> RIK-Toes.L : con COPY_LOCATION [Copy Location (RIK)] on RIK-Foot.L(target)
+   RIK-Toes.L -> HeelPivot.L : parent
+   HeelPivot.L -> OUTER-IK-Foot.L : parent
+   OUTER-IK-Foot.L -> FRONT-Foot.L : parent
+   FRONT-Foot.L -> ROLL-M-Foot.L : con TRANSFORM [Transform (Toe Roll)] on FRONT-Foot.L(target)
+== strict path to DEF-Toes.L
+   DEF-Toes.L -> DEF-Foot.L : parent
+   DEF-Foot.L -> DEF-Knee_2.L : parent
+   DEF-Knee_2.L -> DEF-Knee_1.L : parent
+   DEF-Knee_1.L -> DEF-Thigh_2.L : parent
+   DEF-Thigh_2.L -> DEF-Thigh_1.L : parent
+   DEF-Thigh_1.L -> STR-Thigh_2.L : con STRETCH_TO [Stretch To] on DEF-Thigh_1.L(target); driver bbone_scaleout on DEF-Thigh_1.L reads STR-Thigh_2.L (TRANSFORMS); driver bbone_scaleout on DEF-Thigh_1.L reads STR-Thigh_2.L (TRANSFORMS); driver bbone_easeout on DEF-Thigh_1.L reads STR-Thigh_2.L (TRANSFORMS); driver bbone_easeout on DEF-Thigh_1.L reads STR-Thigh_2.L (TRANSFORMS); driver bbone_easeout on DEF-Thigh_1.L reads STR-Thigh_2.L (TRANSFORMS)
+   STR-Thigh_2.L -> STR-H-Thigh_2.L : parent
+   STR-H-Thigh_2.L -> STR-Knee_1.L : con COPY_TRANSFORMS [Copy Transforms (Last)] on STR-H-Thigh_2.L(target); con DAMPED_TRACK [Damped Track] on STR-H-Thigh_2.L(target)
+   STR-Knee_1.L -> P-STR-Knee_1.L : parent
+   P-STR-Knee_1.L -> Knee.L : con ARMATURE [Armature] on P-STR-Knee_1.L(arm-target)
+   Knee.L -> IK-M-Knee.L : con COPY_TRANSFORMS [Copy Transforms IK] on Knee.L(target) influence-driver
+   IK-M-Knee.L -> IK-M-Foot.L : con IK [Ik] on IK-M-Knee.L(target)
+   IK-M-Foot.L -> RIK-Foot.L : parent
+   RIK-Foot.L -> RIK-Toes.L : con COPY_LOCATION [Copy Location (RIK)] on RIK-Foot.L(target)
+   RIK-Toes.L -> HeelPivot.L : parent
+   HeelPivot.L -> OUTER-IK-Foot.L : parent
+   OUTER-IK-Foot.L -> FRONT-Foot.L : parent
+   FRONT-Foot.L -> ROLL-M-Foot.L : con TRANSFORM [Transform (Toe Roll)] on FRONT-Foot.L(target)
+   ROLL-M-Foot.L -> IK-Foot.L : parent
+   IK-Foot.L -> root : parent

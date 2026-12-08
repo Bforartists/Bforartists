@@ -1,0 +1,41 @@
+{
+ "case": "wrap_add",
+ "before": {
+  "bones": 12,
+  "fcurves_resolving": [
+   21,
+   21
+  ]
+ },
+ "new_bones": [
+  "cont_ik_thigh.L.001",
+  "cont_ik_thigh.L.002",
+  "cont_ik_thigh.L.003",
+  "cont_ik_thigh.L.004",
+  "ik_thigh.L.001",
+  "ik_thigh.L.002",
+  "ik_thigh.L.003",
+  "FKtoe.L.001",
+  "FKtoe.L.002"
+ ],
+ "after": {
+  "bones": 14,
+  "same_names": false,
+  "added": [
+   "FKtoe.L.002",
+   "toe_end.L"
+  ],
+  "removed": [],
+  "fcurves_resolving": [
+   21,
+   21
+  ],
+  "action_assigned": true
+ },
+ "deform_vs_before_mm_deg_missing": [
+  0,
+  0,
+  0
+ ],
+ "mesh_frame21_vs_before_mm": 0.0
+}

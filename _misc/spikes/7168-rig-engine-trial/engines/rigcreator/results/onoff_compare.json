@@ -1,0 +1,392 @@
+{
+ "biped_light": {
+  "group_registered_off_on": [
+   false,
+   true
+  ],
+  "drivers_off": {
+   "total": 250,
+   "target_resolves": 229,
+   "target_missing": 21,
+   "driver_is_valid": 250,
+   "vars_unresolved": 250
+  },
+  "drivers_on": {
+   "total": 250,
+   "target_resolves": 229,
+   "target_missing": 21,
+   "driver_is_valid": 250,
+   "vars_unresolved": 0
+  },
+  "influences_at_load_off": {
+   "rot_leg_L.001": [
+    [
+     "Copy Transforms",
+     1.0
+    ],
+    [
+     "Copy Transforms.001",
+     0.0
+    ]
+   ],
+   "rot_leg_L.002": [
+    [
+     "Copy Transforms",
+     1.0
+    ],
+    [
+     "Copy Transforms.001",
+     0.0
+    ]
+   ],
+   "rot_arm_L.001": [
+    [
+     "Copy Transforms",
+     1.0
+    ],
+    [
+     "Copy Transforms.001",
+     0.0
+    ]
+   ],
+   "ik_leg_L.002": [
+    [
+     "IK",
+     0.0
+    ],
+    [
+     "IK.001",
+     1.0
+    ]
+   ],
+   "ik_arm_L.002": [
+    [
+     "IK.001",
+     0.0
+    ],
+    [
+     "IK",
+     1.0
+    ]
+   ]
+  },
+  "influences_at_load_on": {
+   "rot_leg_L.001": [
+    [
+     "Copy Transforms",
+     1.0
+    ],
+    [
+     "Copy Transforms.001",
+     1.0
+    ]
+   ],
+   "rot_leg_L.002": [
+    [
+     "Copy Transforms",
+     1.0
+    ],
+    [
+     "Copy Transforms.001",
+     1.0
+    ]
+   ],
+   "rot_arm_L.001": [
+    [
+     "Copy Transforms",
+     1.0
+    ],
+    [
+     "Copy Transforms.001",
+     1.0
+    ]
+   ],
+   "ik_leg_L.002": [
+    [
+     "IK",
+     1.0
+    ],
+    [
+     "IK.001",
+     1.0
+    ]
+   ],
+   "ik_arm_L.002": [
+    [
+     "IK.001",
+     1.0
+    ],
+    [
+     "IK",
+     1.0
+    ]
+   ]
+  },
+  "pose:rest_as_loaded": {
+   "deform_bones": 188,
+   "max_mm": 0.44,
+   "max_deg": 1.84,
+   "bones_over_0.1mm": 8,
+   "bones_over_0.01deg": 16,
+   "worst_bone": "def_arm_DOWN_R.001"
+  },
+  "pose:pose_ik": {
+   "deform_bones": 188,
+   "max_mm": 254.61,
+   "max_deg": 81.78,
+   "bones_over_0.1mm": 173,
+   "bones_over_0.01deg": 178,
+   "worst_bone": "def_arm_DOWN_R.001"
+  },
+  "pose:pose_fk": {
+   "deform_bones": 188,
+   "max_mm": 72.94,
+   "max_deg": 81.78,
+   "bones_over_0.1mm": 115,
+   "bones_over_0.01deg": 116,
+   "worst_bone": "def_subeyebrows_L.003"
+  },
+  "moved_from_rest_off:pose_ik": {
+   "deform_bones": 188,
+   "max_mm": 241.49,
+   "max_deg": 61.14,
+   "bones_over_0.1mm": 188,
+   "bones_over_0.01deg": 188,
+   "worst_bone": "def_subeyebrows_L.003"
+  },
+  "moved_from_rest_off:pose_fk": {
+   "deform_bones": 188,
+   "max_mm": 881.55,
+   "max_deg": 92.21,
+   "bones_over_0.1mm": 188,
+   "bones_over_0.01deg": 188,
+   "worst_bone": "def_feet_L.002"
+  },
+  "moved_from_rest_on:pose_ik": {
+   "deform_bones": 188,
+   "max_mm": 230.76,
+   "max_deg": 45.88,
+   "bones_over_0.1mm": 188,
+   "bones_over_0.01deg": 186,
+   "worst_bone": "def_feet_L.003"
+  },
+  "moved_from_rest_on:pose_fk": {
+   "deform_bones": 188,
+   "max_mm": 881.55,
+   "max_deg": 92.21,
+   "bones_over_0.1mm": 188,
+   "bones_over_0.01deg": 188,
+   "worst_bone": "def_feet_L.002"
+  }
+ },
+ "leg_single": {
+  "group_registered_off_on": [
+   false,
+   true
+  ],
+  "drivers_off": {
+   "total": 0,
+   "target_resolves": 0,
+   "target_missing": 0,
+   "driver_is_valid": 0,
+   "vars_unresolved": 0
+  },
+  "drivers_on": {
+   "total": 0,
+   "target_resolves": 0,
+   "target_missing": 0,
+   "driver_is_valid": 0,
+   "vars_unresolved": 0
+  },
+  "influences_at_load_off": {},
+  "influences_at_load_on": {},
+  "pose:rest_as_loaded": {
+   "deform_bones": 4,
+   "max_mm": 0,
+   "max_deg": 0,
+   "bones_over_0.1mm": 0,
+   "bones_over_0.01deg": 0,
+   "worst_bone": null
+  },
+  "pose:pose_ik": {
+   "deform_bones": 4,
+   "max_mm": 0,
+   "max_deg": 0,
+   "bones_over_0.1mm": 0,
+   "bones_over_0.01deg": 0,
+   "worst_bone": null
+  },
+  "pose:pose_fk": {
+   "deform_bones": 4,
+   "max_mm": 0,
+   "max_deg": 0,
+   "bones_over_0.1mm": 0,
+   "bones_over_0.01deg": 0,
+   "worst_bone": null
+  },
+  "moved_from_rest_off:pose_ik": {
+   "deform_bones": 4,
+   "max_mm": 203.03,
+   "max_deg": 30.02,
+   "bones_over_0.1mm": 3,
+   "bones_over_0.01deg": 4,
+   "worst_bone": "shin.L"
+  },
+  "moved_from_rest_off:pose_fk": {
+   "deform_bones": 4,
+   "max_mm": 0,
+   "max_deg": 30.0,
+   "bones_over_0.1mm": 0,
+   "bones_over_0.01deg": 1,
+   "worst_bone": null
+  },
+  "moved_from_rest_on:pose_ik": {
+   "deform_bones": 4,
+   "max_mm": 203.03,
+   "max_deg": 30.02,
+   "bones_over_0.1mm": 3,
+   "bones_over_0.01deg": 4,
+   "worst_bone": "shin.L"
+  },
+  "moved_from_rest_on:pose_fk": {
+   "deform_bones": 4,
+   "max_mm": 0,
+   "max_deg": 30.0,
+   "bones_over_0.1mm": 0,
+   "bones_over_0.01deg": 1,
+   "worst_bone": null
+  }
+ },
+ "quad_dog": {
+  "group_registered_off_on": [
+   false,
+   true
+  ],
+  "drivers_off": {
+   "total": 0,
+   "target_resolves": 0,
+   "target_missing": 0,
+   "driver_is_valid": 0,
+   "vars_unresolved": 0
+  },
+  "drivers_on": {
+   "total": 0,
+   "target_resolves": 0,
+   "target_missing": 0,
+   "driver_is_valid": 0,
+   "vars_unresolved": 0
+  },
+  "influences_at_load_off": {},
+  "influences_at_load_on": {},
+  "pose:rest_as_loaded": {
+   "deform_bones": 30,
+   "max_mm": 0,
+   "max_deg": 0,
+   "bones_over_0.1mm": 0,
+   "bones_over_0.01deg": 0,
+   "worst_bone": null
+  },
+  "pose:pose_ik": {
+   "deform_bones": 30,
+   "max_mm": 0,
+   "max_deg": 0,
+   "bones_over_0.1mm": 0,
+   "bones_over_0.01deg": 0,
+   "worst_bone": null
+  },
+  "pose:pose_fk": {
+   "deform_bones": 30,
+   "max_mm": 0,
+   "max_deg": 0,
+   "bones_over_0.1mm": 0,
+   "bones_over_0.01deg": 0,
+   "worst_bone": null
+  },
+  "moved_from_rest_off:pose_ik": {
+   "deform_bones": 30,
+   "max_mm": 172.37,
+   "max_deg": 55.44,
+   "bones_over_0.1mm": 30,
+   "bones_over_0.01deg": 26,
+   "worst_bone": "front_toe.L"
+  },
+  "moved_from_rest_off:pose_fk": {
+   "deform_bones": 30,
+   "max_mm": 247.17,
+   "max_deg": 60.0,
+   "bones_over_0.1mm": 20,
+   "bones_over_0.01deg": 25,
+   "worst_bone": "head"
+  },
+  "moved_from_rest_on:pose_ik": {
+   "deform_bones": 30,
+   "max_mm": 172.37,
+   "max_deg": 55.44,
+   "bones_over_0.1mm": 30,
+   "bones_over_0.01deg": 26,
+   "worst_bone": "front_toe.L"
+  },
+  "moved_from_rest_on:pose_fk": {
+   "deform_bones": 30,
+   "max_mm": 247.17,
+   "max_deg": 60.0,
+   "bones_over_0.1mm": 20,
+   "bones_over_0.01deg": 25,
+   "worst_bone": "head"
+  }
+ },
+ "hand_realistic": {
+  "group_registered_off_on": [
+   false,
+   true
+  ],
+  "drivers_off": {
+   "total": 0,
+   "target_resolves": 0,
+   "target_missing": 0,
+   "driver_is_valid": 0,
+   "vars_unresolved": 0
+  },
+  "drivers_on": {
+   "total": 0,
+   "target_resolves": 0,
+   "target_missing": 0,
+   "driver_is_valid": 0,
+   "vars_unresolved": 0
+  },
+  "influences_at_load_off": {},
+  "influences_at_load_on": {},
+  "pose:rest_as_loaded": {
+   "deform_bones": 21,
+   "max_mm": 0,
+   "max_deg": 0,
+   "bones_over_0.1mm": 0,
+   "bones_over_0.01deg": 0,
+   "worst_bone": null
+  },
+  "pose:pose_fk": {
+   "deform_bones": 21,
+   "max_mm": 0,
+   "max_deg": 0,
+   "bones_over_0.1mm": 0,
+   "bones_over_0.01deg": 0,
+   "worst_bone": null
+  },
+  "moved_from_rest_off:pose_fk": {
+   "deform_bones": 21,
+   "max_mm": 234.94,
+   "max_deg": 145.01,
+   "bones_over_0.1mm": 20,
+   "bones_over_0.01deg": 21,
+   "worst_bone": "f_middle.03.L"
+  },
+  "moved_from_rest_on:pose_fk": {
+   "deform_bones": 21,
+   "max_mm": 234.94,
+   "max_deg": 145.01,
+   "bones_over_0.1mm": 20,
+   "bones_over_0.01deg": 21,
+   "worst_bone": "f_middle.03.L"
+  }
+ }
+}

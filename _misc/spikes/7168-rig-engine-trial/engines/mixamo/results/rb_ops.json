@@ -1,0 +1,200 @@
+{
+ "scenario": "ops",
+ "before": {
+  "bones": 98,
+  "deform": 25,
+  "constraints": 84,
+  "drivers": 100,
+  "objects": 25,
+  "shapes": 23,
+  "switch": {
+   "Ctrl_Hand_IK_Left": 1.0,
+   "Ctrl_Hand_IK_Right": 1.0,
+   "Ctrl_Foot_IK_Left": 1.0,
+   "Ctrl_Foot_IK_Right": 1.0
+  },
+  "mr_control_rig": true,
+  "animation_data": true,
+  "action": "MX RIG BIPED LightAction",
+  "actions": {
+   "MX RIG BIPED LightAction": {
+    "users": 1,
+    "fake_user": false,
+    "fcurves": 106
+   }
+  }
+ },
+ "ops": {
+  "make_rig": {
+   "poll": false,
+   "result": "not run",
+   "after": {
+    "bones": 98,
+    "deform": 25,
+    "constraints": 84,
+    "drivers": 100,
+    "objects": 25,
+    "shapes": 23,
+    "switch": {
+     "Ctrl_Hand_IK_Left": 1.0,
+     "Ctrl_Hand_IK_Right": 1.0,
+     "Ctrl_Foot_IK_Left": 1.0,
+     "Ctrl_Foot_IK_Right": 1.0
+    },
+    "mr_control_rig": true
+   },
+   "state": {
+    "animation_data": true,
+    "action": "MX RIG BIPED LightAction",
+    "actions": {
+     "MX RIG BIPED LightAction": {
+      "users": 1,
+      "fake_user": false,
+      "fcurves": 106
+     }
+    }
+   },
+   "deform_diff_vs_before": {
+    "max_translation_mm": 0.0,
+    "max_rotation_deg": 0.0,
+    "missing": []
+   }
+  },
+  "reconnect_rig": {
+   "poll": true,
+   "result": "{'FINISHED'}",
+   "after": {
+    "bones": 98,
+    "deform": 25,
+    "constraints": 84,
+    "drivers": 100,
+    "objects": 31,
+    "shapes": 29,
+    "switch": {
+     "Ctrl_Hand_IK_Left": 1.0,
+     "Ctrl_Hand_IK_Right": 1.0,
+     "Ctrl_Foot_IK_Left": 1.0,
+     "Ctrl_Foot_IK_Right": 1.0
+    },
+    "mr_control_rig": true
+   },
+   "state": {
+    "animation_data": true,
+    "action": "MX RIG BIPED LightAction",
+    "actions": {
+     "MX RIG BIPED LightAction": {
+      "users": 1,
+      "fake_user": false,
+      "fcurves": 106
+     }
+    }
+   },
+   "deform_diff_vs_before": {
+    "max_translation_mm": 42.891,
+    "max_rotation_deg": 23.827,
+    "missing": []
+   }
+  },
+  "fix_fk_foot_setup": {
+   "poll": true,
+   "result": "{'FINISHED'}",
+   "after": {
+    "bones": 98,
+    "deform": 25,
+    "constraints": 84,
+    "drivers": 100,
+    "objects": 31,
+    "shapes": 29,
+    "switch": {
+     "Ctrl_Hand_IK_Left": 1.0,
+     "Ctrl_Hand_IK_Right": 1.0,
+     "Ctrl_Foot_IK_Left": 1.0,
+     "Ctrl_Foot_IK_Right": 1.0
+    },
+    "mr_control_rig": true
+   },
+   "state": {
+    "animation_data": true,
+    "action": "MX RIG BIPED LightAction",
+    "actions": {
+     "MX RIG BIPED LightAction": {
+      "users": 1,
+      "fake_user": false,
+      "fcurves": 106
+     }
+    }
+   },
+   "deform_diff_vs_before": {
+    "max_translation_mm": 42.891,
+    "max_rotation_deg": 23.827,
+    "missing": []
+   }
+  },
+  "update": {
+   "poll": true,
+   "result": "{'FINISHED'}",
+   "after": {
+    "bones": 98,
+    "deform": 25,
+    "constraints": 84,
+    "drivers": 100,
+    "objects": 31,
+    "shapes": 29,
+    "switch": {
+     "Ctrl_Hand_IK_Left": 1.0,
+     "Ctrl_Hand_IK_Right": 1.0,
+     "Ctrl_Foot_IK_Left": 1.0,
+     "Ctrl_Foot_IK_Right": 1.0
+    },
+    "mr_control_rig": true
+   },
+   "state": {
+    "animation_data": true,
+    "action": "MX RIG BIPED LightAction",
+    "actions": {
+     "MX RIG BIPED LightAction": {
+      "users": 1,
+      "fake_user": false,
+      "fcurves": 106
+     }
+    }
+   },
+   "deform_diff_vs_before": {
+    "max_translation_mm": 42.891,
+    "max_rotation_deg": 23.827,
+    "missing": []
+   }
+  },
+  "zero_out": {
+   "poll": true,
+   "result": "{'FINISHED'}",
+   "after": {
+    "bones": 98,
+    "deform": 25,
+    "constraints": 84,
+    "drivers": 0,
+    "objects": 31,
+    "shapes": 29,
+    "switch": {
+     "Ctrl_Hand_IK_Left": 1.0,
+     "Ctrl_Hand_IK_Right": 1.0,
+     "Ctrl_Foot_IK_Left": 1.0,
+     "Ctrl_Foot_IK_Right": 1.0
+    },
+    "mr_control_rig": true
+   },
+   "state": {
+    "animation_data": false,
+    "action": null,
+    "actions": {
+     "MX RIG BIPED LightAction": {
+      "users": 0,
+      "fake_user": false,
+      "fcurves": 106
+     }
+    }
+   },
+   "deform_diff_vs_before": "no action assigned"
+  }
+ }
+}

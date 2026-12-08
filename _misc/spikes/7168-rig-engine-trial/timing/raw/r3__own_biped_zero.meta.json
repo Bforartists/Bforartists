@@ -1,0 +1,10 @@
+{
+ "round": 3,
+ "row": "own_biped_zero",
+ "pid": 57608,
+ "returncode": 0,
+ "wall_s": 29.2,
+ "cpu_percent_before": 6.2,
+ "started": "13:26:20",
+ "output_exists": true
+}

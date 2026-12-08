@@ -1,0 +1,4 @@
+FK mode: counter-rotate driven value at rest -1.8189894035458565e-12
+FK-Thigh.L rot Y 0.4 rad -> driven value -0.3999999761581421 Thigh.L local rotY via bone: (0.0, 0.0, 0.0)
+distance at rest 0.8411223888397217
+SCALE-Thigh.L scale Y 1.1 -> distance 0.9248692989349365

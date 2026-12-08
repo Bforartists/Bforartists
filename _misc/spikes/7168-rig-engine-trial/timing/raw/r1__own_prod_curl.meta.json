@@ -1,0 +1,10 @@
+{
+ "round": 1,
+ "row": "own_prod_curl",
+ "pid": 54044,
+ "returncode": 0,
+ "wall_s": 49.8,
+ "cpu_percent_before": 7.4,
+ "started": "12:29:27",
+ "output_exists": true
+}

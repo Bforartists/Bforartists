@@ -1,0 +1,22 @@
+Timing commands for the Rigify files (harness_v2.py sha256 66dd189c2e8fdd181565ad74d14bd2468806311134bf383f2a966b68eb09f87f).
+No timings from these files were taken as results: the runs in results/ were made to check that the configs run cleanly
+(controls_without_effect empty, controls_locked_in_ui empty, mesh_check above 0, reference drift under 10 percent).
+Run one process at a time on an idle machine. Section C only for runs 2 to 5. Interleave files and engines by round.
+
+Environment (set once per shell):
+  export W=<work>/engines/rigify
+  export BLENDER_USER_RESOURCES=$W/userres TEMP=$W/tmp TMP=$W/tmp
+  export B="<bforartists>/bin/bforartists.exe"
+
+One call (id in: rigify__leg_single rigify__biped_light rigify__hand_realistic rigify__quad_dog):
+  "$B" -b -t 1 --factory-startup <rigs>/<id>.blend --python-exit-code 1 --python $W/harness_v2.py -- $W/configs/<id>.json $W/results/<id>__run<k>.json --work $W/work --only C
+
+Round 1 (everything, plain Blender check included):
+  ... same call with --only A,B,C,D,E,F --plain-blender "<blender>/blender.exe"
+Wrapper used here (single call, output suffix as second argument):
+  $W/scripts/run.sh <id> "" [extra harness args]
+Expected run time on the development machine, all sections: leg 30 s, biped 110 s, hand 160 s, dog 145 s (section C only is shorter).
+
+Rebuild timing (operator press, 3 presses on the unchanged metarig, in scripts/rebuild_rigify_op.py):
+  $W/scripts/run_rebuild.sh <id> base_keyed
+  (the press times in results/rebuild__<id>.json were taken with other programs running; repeat on the idle machine)

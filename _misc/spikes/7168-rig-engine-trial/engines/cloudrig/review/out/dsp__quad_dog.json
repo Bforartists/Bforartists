@@ -1,0 +1,128 @@
+[
+ {
+  "bone": "DSP-IK-Spine",
+  "target": "DEF-Spine",
+  "users_as_shape_transform": [
+   "IK-Spine"
+  ],
+  "rest_head_dsp_vs_target_mm": 103.7911,
+  "rest_tail_dsp_vs_target_mm": 0.0,
+  "pose_head_vs_target_pose_head_mm": 103.8024,
+  "target_bbone_segments": 10,
+  "copy_transforms_follow_bbone": true,
+  "target_pose_vs_rest_head_mm": 0.0006,
+  "target_pose_vs_rest_tail_mm": 0.0004,
+  "pose_vs_rest_head_mm": 1.6182,
+  "pose_vs_rest_tail_mm": 1.5761
+ },
+ {
+  "bone": "DSP-IK-Chest",
+  "target": "DEF-Chest",
+  "users_as_shape_transform": [
+   "IK-Chest"
+  ],
+  "rest_head_dsp_vs_target_mm": 103.8156,
+  "rest_tail_dsp_vs_target_mm": 0.0001,
+  "pose_head_vs_target_pose_head_mm": 103.815,
+  "target_bbone_segments": 10,
+  "copy_transforms_follow_bbone": true,
+  "target_pose_vs_rest_head_mm": 0.0004,
+  "target_pose_vs_rest_tail_mm": 0.0007,
+  "pose_vs_rest_head_mm": 0.7879,
+  "pose_vs_rest_tail_mm": 0.0068
+ },
+ {
+  "bone": "DSP-IK-Chest1",
+  "target": "DEF-Chest",
+  "users_as_shape_transform": [
+   "IK-Chest1"
+  ],
+  "rest_head_dsp_vs_target_mm": 207.6312,
+  "rest_tail_dsp_vs_target_mm": 103.8156,
+  "pose_head_vs_target_pose_head_mm": 207.6301,
+  "target_bbone_segments": 10,
+  "copy_transforms_follow_bbone": true,
+  "target_pose_vs_rest_head_mm": 0.0004,
+  "target_pose_vs_rest_tail_mm": 0.0007,
+  "pose_vs_rest_head_mm": 0.0008,
+  "pose_vs_rest_tail_mm": 0.0014
+ },
+ {
+  "bone": "DSP-POLE-Arm.L",
+  "target": null,
+  "users_as_shape_transform": [
+   "P-POLE-Arm.L",
+   "POLE-Arm.L"
+  ],
+  "pose_vs_rest_head_mm": 0.0009,
+  "pose_vs_rest_tail_mm": 0.0009
+ },
+ {
+  "bone": "DSP-POLE-Arm.R",
+  "target": null,
+  "users_as_shape_transform": [
+   "P-POLE-Arm.R",
+   "POLE-Arm.R"
+  ],
+  "pose_vs_rest_head_mm": 0.0009,
+  "pose_vs_rest_tail_mm": 0.0009
+ },
+ {
+  "bone": "DSP-IK-Foot.L",
+  "target": null,
+  "users_as_shape_transform": [
+   "P-IK-Foot.L",
+   "IK-Foot.L"
+  ],
+  "pose_vs_rest_head_mm": 0.0001,
+  "pose_vs_rest_tail_mm": 0.0001
+ },
+ {
+  "bone": "DSP-ROLL-M-Foot.L",
+  "target": null,
+  "users_as_shape_transform": [
+   "ROLL-M-Foot.L"
+  ],
+  "pose_vs_rest_head_mm": 0.0021,
+  "pose_vs_rest_tail_mm": 0.002
+ },
+ {
+  "bone": "DSP-POLE-Leg.L",
+  "target": null,
+  "users_as_shape_transform": [
+   "P-POLE-Leg.L",
+   "POLE-Leg.L"
+  ],
+  "pose_vs_rest_head_mm": 0.0001,
+  "pose_vs_rest_tail_mm": 0.0006
+ },
+ {
+  "bone": "DSP-IK-Foot.R",
+  "target": null,
+  "users_as_shape_transform": [
+   "P-IK-Foot.R",
+   "IK-Foot.R"
+  ],
+  "pose_vs_rest_head_mm": 0.0001,
+  "pose_vs_rest_tail_mm": 0.0001
+ },
+ {
+  "bone": "DSP-ROLL-M-Foot.R",
+  "target": null,
+  "users_as_shape_transform": [
+   "ROLL-M-Foot.R"
+  ],
+  "pose_vs_rest_head_mm": 0.0021,
+  "pose_vs_rest_tail_mm": 0.002
+ },
+ {
+  "bone": "DSP-POLE-Leg.R",
+  "target": null,
+  "users_as_shape_transform": [
+   "P-POLE-Leg.R",
+   "POLE-Leg.R"
+  ],
+  "pose_vs_rest_head_mm": 0.0001,
+  "pose_vs_rest_tail_mm": 0.0005
+ }
+]

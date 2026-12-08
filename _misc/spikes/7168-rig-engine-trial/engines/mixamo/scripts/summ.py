@@ -1,0 +1,16 @@
+import json, sys
+r = json.load(open(sys.argv[1]))
+print(list(r.keys()))
+A = r.get("A_size")
+if A: print("A", json.dumps({k: v for k, v in A.items() if k not in ("drivers_other",)} , default=str)[:3000])
+B = r.get("B_levels_summary"); print("B", B)
+bd = r.get("B_depth", {})
+lp = bd.get("levels_parents_free", {}); print("LP", {k: v for k, v in lp.items() if k not in ("histogram",)} if lp else None)
+D = r.get("D_no_script")
+if D: print("D", json.dumps(D.get("driver_tests",{}).get("summary", D.get("driver_tests",{})), default=str)[:1500])
+C = r.get("C_cost")
+if C:
+    print("Ckeys", list(C.keys()))
+    for v in C.get("variants", []): print("Cvar", json.dumps(v, default=str)[:2500])
+    print("ref", json.dumps(C.get("reference_chain"), default=str)[:600])
+E = r.get("E_F_roundtrip"); print("E", json.dumps(E, default=str)[:800])

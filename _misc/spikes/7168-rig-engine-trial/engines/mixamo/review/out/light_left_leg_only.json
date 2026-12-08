@@ -1,0 +1,17 @@
+{
+ "variant": "left_leg_only",
+ "addon": true,
+ "skeleton_bones": 6,
+ "press": [
+  "FINISHED"
+ ],
+ "press_ms": 11.5,
+ "bones": 31,
+ "deform": 6,
+ "constraints": 28,
+ "drivers": 32,
+ "control_rig_flag": true,
+ "switch_values": {
+  "Ctrl_Foot_IK_Left": 0.0
+ }
+}

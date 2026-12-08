@@ -1,0 +1,289 @@
+{
+ "id": "arp__biped_light",
+ "armature": "ARP RIG BIPED Light",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "ik",
+   "drag": 12,
+   "set": [
+    {
+     "path": "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]",
+     "value": 0.0
+    },
+    {
+     "path": "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]",
+     "value": 0.0
+    },
+    {
+     "path": "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]",
+     "value": 0.0
+    },
+    {
+     "path": "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]",
+     "value": 0.0
+    }
+   ],
+   "controls": [
+    {
+     "bone": "c_root_master.x",
+     "channel": "location",
+     "axis": "Y",
+     "amount": 0.05
+    },
+    {
+     "bone": "c_spine_02.x",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 15
+    },
+    {
+     "bone": "c_neck.x",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "c_head.x",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "c_hand_ik.l",
+     "channel": "location",
+     "axis": "Y",
+     "amount": -0.1
+    },
+    {
+     "bone": "c_hand_ik.l",
+     "channel": "location",
+     "axis": "Z",
+     "amount": -0.1
+    },
+    {
+     "bone": "c_hand_ik.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "c_arms_pole.l",
+     "channel": "location",
+     "axis": "Z",
+     "amount": -0.1
+    },
+    {
+     "bone": "c_hand_ik.r",
+     "channel": "location",
+     "axis": "Y",
+     "amount": -0.1
+    },
+    {
+     "bone": "c_hand_ik.r",
+     "channel": "location",
+     "axis": "Z",
+     "amount": -0.1
+    },
+    {
+     "bone": "c_hand_ik.r",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "c_arms_pole.r",
+     "channel": "location",
+     "axis": "Z",
+     "amount": -0.1
+    },
+    {
+     "bone": "c_foot_ik.l",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.15
+    },
+    {
+     "bone": "c_foot_ik.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -25
+    },
+    {
+     "bone": "c_leg_pole.l",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.1
+    },
+    {
+     "bone": "c_toes_ik.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "c_foot_ik.r",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.15
+    },
+    {
+     "bone": "c_foot_ik.r",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -25
+    },
+    {
+     "bone": "c_leg_pole.r",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.1
+    },
+    {
+     "bone": "c_toes_ik.r",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  },
+  {
+   "name": "fk",
+   "drag": 8,
+   "set": [
+    {
+     "path": "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]",
+     "value": 1.0
+    },
+    {
+     "path": "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]",
+     "value": 1.0
+    },
+    {
+     "path": "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]",
+     "value": 1.0
+    },
+    {
+     "path": "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]",
+     "value": 1.0
+    }
+   ],
+   "controls": [
+    {
+     "bone": "c_root_master.x",
+     "channel": "location",
+     "axis": "Y",
+     "amount": 0.05
+    },
+    {
+     "bone": "c_spine_02.x",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 15
+    },
+    {
+     "bone": "c_neck.x",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "c_head.x",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "c_arm_fk.l",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 25
+    },
+    {
+     "bone": "c_forearm_fk.l",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 25
+    },
+    {
+     "bone": "c_hand_fk.l",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 25
+    },
+    {
+     "bone": "c_arm_fk.r",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": -25
+    },
+    {
+     "bone": "c_forearm_fk.r",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": -25
+    },
+    {
+     "bone": "c_hand_fk.r",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": -25
+    },
+    {
+     "bone": "c_thigh_fk.l",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 30
+    },
+    {
+     "bone": "c_leg_fk.l",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 40
+    },
+    {
+     "bone": "c_foot_fk.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -20
+    },
+    {
+     "bone": "c_toes_fk.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "c_thigh_fk.r",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": -30
+    },
+    {
+     "bone": "c_leg_fk.r",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": -40
+    },
+    {
+     "bone": "c_foot_fk.r",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -20
+    },
+    {
+     "bone": "c_toes_fk.r",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  }
+ ],
+ "rebuild": {
+  "engine": "arp",
+  "ref_bone": "thigh_ref.l",
+  "factor": 1.1
+ }
+}

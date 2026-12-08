@@ -1,0 +1,400 @@
+{
+ "id": "rigify__hand_realistic",
+ "variant_used": "fingers_master",
+ "blender": "5.4.0 Alpha",
+ "pre_pressed_once_before_keying": true,
+ "base_keyed": {
+  "action_before": {
+   "name": "RIG Hand - RealisticAction",
+   "users": 1,
+   "fake_user": false,
+   "nla_tracks": 0
+  },
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG Hand - RealisticAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {},
+  "operator_ms_first_press_after_edit": 193.4,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 28,
+   "resolve": 28
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "operator_ms_3_presses_unchanged_metarig": [
+   204.2,
+   197.2,
+   197.0
+  ],
+  "actions_in_saved_file": []
+ },
+ "base_static": {
+  "action_before": {
+   "name": "RIG Hand - RealisticAction",
+   "users": 1,
+   "fake_user": false,
+   "nla_tracks": 0
+  },
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG Hand - RealisticAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {},
+  "operator_ms_first_press_after_edit": 197.2,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 28,
+   "resolve": 28
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "actions_in_saved_file": []
+ },
+ "fake_user": {
+  "action_before": {
+   "name": "RIG Hand - RealisticAction",
+   "users": 2,
+   "fake_user": true,
+   "nla_tracks": 0
+  },
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG Hand - RealisticAction"
+  ],
+  "action_users": 1,
+  "action_fake_user": true,
+  "props_now": {},
+  "operator_ms_first_press_after_edit": 198.7,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 28,
+   "resolve": 28
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "actions_in_saved_file": [
+   "RIG Hand - RealisticAction"
+  ]
+ },
+ "nla_strip": {
+  "action_before": {
+   "name": "RIG Hand - RealisticAction",
+   "users": 1,
+   "fake_user": false,
+   "nla_tracks": 1
+  },
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG Hand - RealisticAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {},
+  "operator_ms_first_press_after_edit": 202.6,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 28,
+   "resolve": 28
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "actions_in_saved_file": []
+ },
+ "nla_fake": {
+  "action_before": {
+   "name": "RIG Hand - RealisticAction",
+   "users": 2,
+   "fake_user": true,
+   "nla_tracks": 1
+  },
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG Hand - RealisticAction"
+  ],
+  "action_users": 1,
+  "action_fake_user": true,
+  "props_now": {},
+  "operator_ms_first_press_after_edit": 207.4,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 28,
+   "resolve": 28
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "actions_in_saved_file": [
+   "RIG Hand - RealisticAction"
+  ]
+ },
+ "weights_painted": {
+  "painted_group": "DEF-f_index.01.L",
+  "painted_verts": 30,
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG Hand - RealisticAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {},
+  "operator_ms_first_press_after_edit": 209.8,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 28,
+   "resolve": 28
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "weights_before_vs_after": {
+   "RGF Hand - Realistic": {
+    "entries_before": 2201,
+    "entries_after": 2201,
+    "entries_different": 0,
+    "groups_same_list": true
+   }
+  },
+  "actions_in_saved_file": []
+ },
+ "length_edit": {
+  "metarig_bone_length_m": [
+   0.0364,
+   0.04
+  ],
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG Hand - RealisticAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {},
+  "operator_ms_first_press_after_edit": 201.3,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 28,
+   "resolve": 28
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 3.637,
+   "deform_deg": 3.468,
+   "mesh_mm": 0.001
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 3.637,
+   "deform_deg": 3.468,
+   "mesh_mm": 0.001
+  },
+  "bone_names_identical": true,
+  "weights_before_vs_after": {
+   "RGF Hand - Realistic": {
+    "entries_before": 2201,
+    "entries_after": 2201,
+    "entries_different": 0,
+    "groups_same_list": true
+   }
+  },
+  "actions_in_saved_file": []
+ },
+ "rename_bone": {
+  "renamed": [
+   "f_index.01.L",
+   "f_idx.01.L"
+  ],
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG Hand - RealisticAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {},
+  "operator_ms_first_press_after_edit": 205.7,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 28,
+   "resolve": 24
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 40.207,
+   "deform_deg": 40.001,
+   "mesh_mm": 58.596
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 40.207,
+   "deform_deg": 40.001,
+   "mesh_mm": 58.596
+  },
+  "bones_removed": [
+   "DEF-f_index.01.L",
+   "MCH-f_index.01.L",
+   "MCH-f_index.01_drv.L",
+   "ORG-f_index.01.L",
+   "f_index.01.L",
+   "f_index.01.L.001",
+   "f_index.01_master.L"
+  ],
+  "bones_added": [
+   "DEF-f_idx.01.L",
+   "MCH-f_idx.01.L",
+   "MCH-f_idx.01_drv.L",
+   "ORG-f_idx.01.L",
+   "f_idx.01.L",
+   "f_idx.01.L.001",
+   "f_idx.01_master.L"
+  ],
+  "n_removed": 7,
+  "n_added": 7,
+  "orphan_vertex_groups": {
+   "RGF Hand - Realistic": {
+    "groups_without_bone": [
+     "DEF-f_index.01.L"
+    ],
+    "weight_entries_lost": 95
+   }
+  },
+  "weights_before_vs_after": {
+   "RGF Hand - Realistic": {
+    "entries_before": 2201,
+    "entries_after": 2201,
+    "entries_different": 0,
+    "groups_same_list": true
+   }
+  },
+  "actions_in_saved_file": []
+ },
+ "add_bone": {
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG Hand - RealisticAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {},
+  "operator_ms_first_press_after_edit": 202.7,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 28,
+   "resolve": 28
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "bones_added": [
+   "DEF-extra_bone",
+   "ORG-extra_bone",
+   "extra_bone"
+  ],
+  "bones_removed": [],
+  "weights_before_vs_after": {
+   "RGF Hand - Realistic": {
+    "entries_before": 2201,
+    "entries_after": 2201,
+    "entries_different": 0,
+    "groups_same_list": true
+   }
+  },
+  "new_bone_has_vertex_group": [
+   false
+  ],
+  "new_bone_deform": {
+   "DEF-extra_bone": true,
+   "ORG-extra_bone": false,
+   "extra_bone": false
+  },
+  "actions_in_saved_file": []
+ }
+}

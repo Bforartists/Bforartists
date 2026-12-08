@@ -1,0 +1,159 @@
+{
+ "off_rest": [
+  {
+   "bone": "DSP-IK-Chest",
+   "deform": false,
+   "mm": 0.2651,
+   "deg": 0.1856,
+   "scale_diff": 0.0,
+   "length_m": 0.0801,
+   "parent": "IK-Chest",
+   "constraints": [
+    [
+     "COPY_TRANSFORMS",
+     "Copy Transforms",
+     "DEF-Chest",
+     1.0
+    ]
+   ],
+   "collections": [
+    "Mechanism Bones"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "DSP-IK-Spine",
+   "deform": false,
+   "mm": 0.1559,
+   "deg": 0.1769,
+   "scale_diff": 0.0,
+   "length_m": 0.125,
+   "parent": "IK-Spine",
+   "constraints": [
+    [
+     "COPY_TRANSFORMS",
+     "Copy Transforms",
+     "DEF-Spine",
+     1.0
+    ]
+   ],
+   "collections": [
+    "Mechanism Bones"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "DEF-Toes.L",
+   "deform": true,
+   "mm": 0.0022,
+   "deg": 360.0,
+   "scale_diff": 3e-05,
+   "length_m": 0.085,
+   "parent": "DEF-Foot.L",
+   "constraints": [
+    [
+     "STRETCH_TO",
+     "Stretch To",
+     "STR-Toes1.L",
+     1.0
+    ]
+   ],
+   "collections": [
+    "Deform Bones"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "STR-Knee_2.R",
+   "deform": false,
+   "mm": 0.0009,
+   "deg": 0.0396,
+   "scale_diff": 0.0,
+   "length_m": 0.104,
+   "parent": "STR-H-Knee_2.R",
+   "constraints": [],
+   "collections": [
+    "Legs Tweak"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "P-STR-Toes1.L",
+   "deform": false,
+   "mm": 0.0008,
+   "deg": 360.0,
+   "scale_diff": 0.0,
+   "length_m": 0.0142,
+   "parent": null,
+   "constraints": [
+    [
+     "ARMATURE",
+     "Armature",
+     "",
+     1.0
+    ]
+   ],
+   "collections": [
+    "Mechanism Bones"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "STR-Toes1.L",
+   "deform": false,
+   "mm": 0.0008,
+   "deg": 360.0,
+   "scale_diff": 0.0,
+   "length_m": 0.0142,
+   "parent": "P-STR-Toes1.L",
+   "constraints": [],
+   "collections": [
+    "Legs Tweak"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "P-STR-Toes1.R",
+   "deform": false,
+   "mm": 0.0008,
+   "deg": 360.0,
+   "scale_diff": 0.0,
+   "length_m": 0.0142,
+   "parent": null,
+   "constraints": [
+    [
+     "ARMATURE",
+     "Armature",
+     "",
+     1.0
+    ]
+   ],
+   "collections": [
+    "Mechanism Bones"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "STR-Toes1.R",
+   "deform": false,
+   "mm": 0.0008,
+   "deg": 360.0,
+   "scale_diff": 0.0,
+   "length_m": 0.0142,
+   "parent": "P-STR-Toes1.R",
+   "constraints": [],
+   "collections": [
+    "Legs Tweak"
+   ],
+   "custom_shape": null
+  }
+ ],
+ "n_off_rest": 8,
+ "deform_off_rest_max_mm": 0.0022,
+ "mesh": [
+  {
+   "mesh": "CLD BIPED Light",
+   "max_mm": 0.0366
+  }
+ ]
+}

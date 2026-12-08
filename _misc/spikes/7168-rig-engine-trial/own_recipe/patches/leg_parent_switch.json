@@ -1,0 +1,67 @@
+{
+ "only_parts": [
+  "leg_L"
+ ],
+ "add_bones": [
+  {
+   "name": "body{s}",
+   "head": "hip",
+   "tail": "hip + V(0,0.1,0)",
+   "parent": "root",
+   "x": "wx",
+   "coll": "Controls"
+  }
+ ],
+ "set_bone": {
+  "ik_foot{s}": {
+   "parent": null
+  }
+ },
+ "add_constraints": [
+  {
+   "bone": "ik_foot{s}",
+   "type": "ARMATURE",
+   "name": "parent_switch",
+   "targets": [
+    {
+     "subtarget": "root",
+     "weight": 1.0
+    },
+    {
+     "subtarget": "body{s}",
+     "weight": 0.0
+    }
+   ]
+  }
+ ],
+ "add_props": [
+  {
+   "bone": "ik_foot{s}",
+   "name": "parent",
+   "value": 0,
+   "min": 0,
+   "max": 1,
+   "doc": "IK foot parent: 0 = root, 1 = body",
+   "only": "driver"
+  }
+ ],
+ "add_drivers": [
+  {
+   "bone": "ik_foot{s}",
+   "constraint": "parent_switch",
+   "path": "targets[0].weight",
+   "prop_bone": "ik_foot{s}",
+   "prop": "parent",
+   "expression": "1 - v",
+   "only": "driver"
+  },
+  {
+   "bone": "ik_foot{s}",
+   "constraint": "parent_switch",
+   "path": "targets[1].weight",
+   "prop_bone": "ik_foot{s}",
+   "prop": "parent",
+   "only": "driver"
+  }
+ ]
+}

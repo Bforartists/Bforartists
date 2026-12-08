@@ -1,0 +1,315 @@
+{
+ "addon": false,
+ "res": {
+  "ik_to_fk_plain_flip": [
+   197.1304,
+   36.8792
+  ],
+  "ik_to_fk_generic_copy_then_flip": [
+   0.0038,
+   0.0
+  ],
+  "generic_ik_to_fk_ms": 65.36,
+  "fk_to_ik_plain_flip": [
+   867.4793,
+   77.1966
+  ],
+  "fk_to_ik_generic_copy_then_flip": [
+   0.0568,
+   179.9993
+  ],
+  "generic_fk_to_ik_ms": 30.27,
+  "fk_to_ik_generic_per_bone_mm": {
+   "mixamorig:RightForeArm": 0.021,
+   "mixamorig:LeftLeg": 0.046,
+   "mixamorig:LeftFoot": 0.034,
+   "mixamorig:LeftToeBase": 0.028,
+   "mixamorig:LeftToe_End": 0.028,
+   "mixamorig:RightLeg": 0.057,
+   "mixamorig:RightFoot": 0.037,
+   "mixamorig:RightToeBase": 0.03,
+   "mixamorig:RightToe_End": 0.03
+  },
+  "fk_to_ik_generic_per_bone_deg": {
+   "mixamorig:LeftArm": 179.985,
+   "mixamorig:LeftForeArm": 179.984,
+   "mixamorig:RightArm": 179.999,
+   "mixamorig:RightForeArm": 179.999
+  },
+  "fk_natural_elbows_to_ik_plain_flip": [
+   867.4793,
+   77.1966
+  ],
+  "fk_natural_elbows_to_ik_plain_flip_worst": [
+   [
+    "mixamorig:LeftToe_End",
+    867.479
+   ],
+   [
+    "mixamorig:LeftToeBase",
+    850.811
+   ],
+   [
+    "mixamorig:RightToe_End",
+    823.248
+   ]
+  ],
+  "fk_natural_elbows_to_ik_generic": [
+   0.0568,
+   0.0
+  ],
+  "fk_config_to_ik_plain_flip_worst": [
+   [
+    "mixamorig:LeftToe_End",
+    867.479
+   ],
+   [
+    "mixamorig:LeftToeBase",
+    850.811
+   ],
+   [
+    "mixamorig:RightToe_End",
+    823.248
+   ]
+  ],
+  "fk_config_to_ik_plain_flip_worst_deg": [
+   [
+    "mixamorig:LeftFoot",
+    77.197
+   ],
+   [
+    "mixamorig:RightFoot",
+    76.962
+   ],
+   [
+    "mixamorig:RightHand",
+    76.367
+   ]
+  ],
+  "fit": {
+   "config_ik_pose__fit_FK": {
+    "err": [
+     0.0038,
+     0.0
+    ],
+    "worst_bones_mm": [
+     [
+      "mixamorig:LeftArm",
+      0.004
+     ],
+     [
+      "mixamorig:RightArm",
+      0.004
+     ],
+     [
+      "mixamorig:Hips",
+      0.0
+     ],
+     [
+      "mixamorig:Spine",
+      0.0
+     ]
+    ],
+    "rot_err_deg": {},
+    "ms": 63.6
+   },
+   "config_ik_pose__fit_IK": {
+    "err": [
+     0.027,
+     0.0
+    ],
+    "worst_bones_mm": [
+     [
+      "mixamorig:LeftLeg",
+      0.027
+     ],
+     [
+      "mixamorig:LeftForeArm",
+      0.026
+     ],
+     [
+      "mixamorig:RightForeArm",
+      0.026
+     ],
+     [
+      "mixamorig:LeftHand",
+      0.025
+     ]
+    ],
+    "rot_err_deg": {},
+    "ms": 71.9
+   },
+   "config_fk_pose__fit_FK": {
+    "err": [
+     0.0038,
+     0.0
+    ],
+    "worst_bones_mm": [
+     [
+      "mixamorig:LeftArm",
+      0.004
+     ],
+     [
+      "mixamorig:RightArm",
+      0.004
+     ],
+     [
+      "mixamorig:Hips",
+      0.0
+     ],
+     [
+      "mixamorig:Spine",
+      0.0
+     ]
+    ],
+    "rot_err_deg": {},
+    "ms": 65.4
+   },
+   "config_fk_pose__fit_IK": {
+    "err": [
+     0.0535,
+     179.9994
+    ],
+    "worst_bones_mm": [
+     [
+      "mixamorig:RightLeg",
+      0.053
+     ],
+     [
+      "mixamorig:LeftLeg",
+      0.05
+     ],
+     [
+      "mixamorig:LeftFoot",
+      0.037
+     ],
+     [
+      "mixamorig:RightFoot",
+      0.037
+     ]
+    ],
+    "rot_err_deg": {
+     "mixamorig:LeftArm": 179.985,
+     "mixamorig:LeftForeArm": 179.984,
+     "mixamorig:RightArm": 179.999,
+     "mixamorig:RightForeArm": 179.999
+    },
+    "ms": 69.9
+   },
+   "random_3axis_fk_pose__fit_FK": {
+    "err": [
+     0.0005,
+     0.0
+    ],
+    "worst_bones_mm": [
+     [
+      "mixamorig:RightArm",
+      0.001
+     ],
+     [
+      "mixamorig:Hips",
+      0.0
+     ],
+     [
+      "mixamorig:Spine",
+      0.0
+     ],
+     [
+      "mixamorig:Spine1",
+      0.0
+     ]
+    ],
+    "rot_err_deg": {},
+    "ms": 65.0
+   },
+   "random_3axis_fk_pose__fit_IK": {
+    "err": [
+     0.0109,
+     65.3403
+    ],
+    "worst_bones_mm": [
+     [
+      "mixamorig:LeftForeArm",
+      0.011
+     ],
+     [
+      "mixamorig:RightForeArm",
+      0.01
+     ],
+     [
+      "mixamorig:LeftLeg",
+      0.01
+     ],
+     [
+      "mixamorig:RightHand",
+      0.006
+     ]
+    ],
+    "rot_err_deg": {
+     "mixamorig:LeftArm": 45.236,
+     "mixamorig:LeftForeArm": 39.707,
+     "mixamorig:RightArm": 24.629,
+     "mixamorig:RightForeArm": 27.566,
+     "mixamorig:LeftUpLeg": 65.34,
+     "mixamorig:LeftLeg": 47.622,
+     "mixamorig:RightUpLeg": 9.093,
+     "mixamorig:RightLeg": 24.599
+    },
+    "ms": 68.4
+   },
+   "random_hinge_fk_pose__fit_FK": {
+    "err": [
+     0.0005,
+     0.0
+    ],
+    "worst_bones_mm": [
+     [
+      "mixamorig:RightArm",
+      0.001
+     ],
+     [
+      "mixamorig:Hips",
+      0.0
+     ],
+     [
+      "mixamorig:Spine",
+      0.0
+     ],
+     [
+      "mixamorig:Spine1",
+      0.0
+     ]
+    ],
+    "rot_err_deg": {},
+    "ms": 65.2
+   },
+   "random_hinge_fk_pose__fit_IK": {
+    "err": [
+     0.0172,
+     0.0
+    ],
+    "worst_bones_mm": [
+     [
+      "mixamorig:LeftForeArm",
+      0.017
+     ],
+     [
+      "mixamorig:LeftHand",
+      0.008
+     ],
+     [
+      "mixamorig:LeftLeg",
+      0.008
+     ],
+     [
+      "mixamorig:LeftFoot",
+      0.008
+     ]
+    ],
+    "rot_err_deg": {},
+    "ms": 69.1
+   }
+  },
+  "max_joint_distance_change_mm_over_target_poses": null
+ }
+}

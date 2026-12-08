@@ -1,0 +1,81 @@
+{
+ "addon_registered": false,
+ "checks": [
+  {
+   "driver": "pose.bones[\"STR-UpperArm_1.L\"].constraints[\"Transformation (Counter-Rotate)\"].to_min_y_rot",
+   "switch": "ik_left_arm",
+   "fk_rest": -0.0,
+   "fk_first_control_rotY_0.4rad": -0.4,
+   "ik_rest": -0.0,
+   "pole": "POLE-Arm.L",
+   "ik_pole_x_0.1m": -0.19016,
+   "ik_pole_x_0.3m": -0.5236
+  },
+  {
+   "driver": "pose.bones[\"IK-M-Hand.L\"].constraints[\"Limit Distance\"].distance",
+   "reads": [
+    "SCALE-UpperArm.L",
+    "SCALE-Forearm.L"
+   ],
+   "rest": 0.5058,
+   "after_scaleY_1.1": 0.58144
+  },
+  {
+   "driver": "pose.bones[\"STR-UpperArm_1.R\"].constraints[\"Transformation (Counter-Rotate)\"].to_min_y_rot",
+   "switch": "ik_right_arm",
+   "fk_rest": 0.0,
+   "fk_first_control_rotY_0.4rad": -0.4,
+   "ik_rest": 0.0,
+   "pole": "POLE-Arm.R",
+   "ik_pole_x_0.1m": -0.19015,
+   "ik_pole_x_0.3m": -0.5236
+  },
+  {
+   "driver": "pose.bones[\"IK-M-Hand.R\"].constraints[\"Limit Distance\"].distance",
+   "reads": [
+    "SCALE-UpperArm.R",
+    "SCALE-Forearm.R"
+   ],
+   "rest": 0.5058,
+   "after_scaleY_1.1": 0.58144
+  },
+  {
+   "driver": "pose.bones[\"STR-Thigh_1.L\"].constraints[\"Transformation (Counter-Rotate)\"].to_min_y_rot",
+   "switch": "ik_left_leg",
+   "fk_rest": -0.0,
+   "fk_first_control_rotY_0.4rad": -0.4,
+   "ik_rest": -0.0,
+   "pole": "POLE-Leg.L",
+   "ik_pole_x_0.1m": -0.11559,
+   "ik_pole_x_0.3m": -0.33515
+  },
+  {
+   "driver": "pose.bones[\"IK-M-Foot.L\"].constraints[\"Limit Distance\"].distance",
+   "reads": [
+    "SCALE-Thigh.L",
+    "SCALE-Knee.L"
+   ],
+   "rest": 0.84112,
+   "after_scaleY_1.1": 0.97059
+  },
+  {
+   "driver": "pose.bones[\"STR-Thigh_1.R\"].constraints[\"Transformation (Counter-Rotate)\"].to_min_y_rot",
+   "switch": "ik_right_leg",
+   "fk_rest": 0.0,
+   "fk_first_control_rotY_0.4rad": -0.4,
+   "ik_rest": 0.0,
+   "pole": "POLE-Leg.R",
+   "ik_pole_x_0.1m": -0.11558,
+   "ik_pole_x_0.3m": -0.33515
+  },
+  {
+   "driver": "pose.bones[\"IK-M-Foot.R\"].constraints[\"Limit Distance\"].distance",
+   "reads": [
+    "SCALE-Thigh.R",
+    "SCALE-Knee.R"
+   ],
+   "rest": 0.84112,
+   "after_scaleY_1.1": 0.97059
+  }
+ ]
+}

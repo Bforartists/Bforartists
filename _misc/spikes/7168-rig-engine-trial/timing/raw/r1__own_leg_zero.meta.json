@@ -1,0 +1,10 @@
+{
+ "round": 1,
+ "row": "own_leg_zero",
+ "pid": 27452,
+ "returncode": 0,
+ "wall_s": 14.6,
+ "cpu_percent_before": 4.1,
+ "started": "12:27:40",
+ "output_exists": true
+}

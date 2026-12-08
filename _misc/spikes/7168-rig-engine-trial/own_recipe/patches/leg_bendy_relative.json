@@ -1,0 +1,29 @@
+{
+ "only_parts": [
+  "leg_L"
+ ],
+ "remove_bones": [
+  "DEF-thigh.twist{s}",
+  "DEF-shin.twist{s}"
+ ],
+ "set_bone": {
+  "DEF-thigh{s}": {
+   "tail": "knee",
+   "set": {
+    "bbone_segments": 8,
+    "bbone_handle_type_end": "RELATIVE",
+    "bbone_custom_handle_end": "bone:DEF-shin{s}",
+    "bbone_handle_use_ease_end": false
+   }
+  },
+  "DEF-shin{s}": {
+   "tail": "ankle",
+   "set": {
+    "bbone_segments": 8,
+    "bbone_handle_type_end": "RELATIVE",
+    "bbone_custom_handle_end": "bone:DEF-foot{s}",
+    "bbone_handle_use_ease_end": false
+   }
+  }
+ }
+}

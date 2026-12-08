@@ -1,0 +1,12 @@
+{
+ "round": 5,
+ "row": "rigcreator_biped_addon_on",
+ "pid": 23980,
+ "returncode": 0,
+ "wall_s": 441.3,
+ "cpu_percent_before": 17.9,
+ "started": "14:47:07",
+ "output_exists": true,
+ "repeat_after_drift_over_10": 15.0,
+ "ref_drift_percent": 0.9
+}

@@ -1,0 +1,46 @@
+{
+ "pose_values_in_file": [],
+ "armature_modifiers": [
+  [
+   "ARP Hand - Realistic",
+   [
+    [
+     "ARMATURE",
+     true,
+     true
+    ],
+    [
+     "MULTIRES",
+     null,
+     true
+    ]
+   ]
+  ]
+ ],
+ "deform_without_weights": [
+  "shoulder.l"
+ ],
+ "weighted_not_deform": [],
+ "weighted_groups_not_bones": [],
+ "control_deform_with_weights": [
+  "c_arm_twist_offset.l",
+  "c_index1_base.l",
+  "c_index2.l",
+  "c_index3.l",
+  "c_middle1_base.l",
+  "c_middle2.l",
+  "c_middle3.l",
+  "c_pinky1_base.l",
+  "c_pinky2.l",
+  "c_pinky3.l",
+  "c_ring1_base.l",
+  "c_ring2.l",
+  "c_ring3.l",
+  "c_thumb2.l",
+  "c_thumb3.l"
+ ],
+ "match_without_stand_ins": {
+  "bare": "{'FINISHED'}",
+  "viewport_only": "{'FINISHED'}"
+ }
+}

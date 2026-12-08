@@ -1,0 +1,156 @@
+{
+ "id": "arp__biped_light",
+ "case": "opt:root_ref.x:spine_count=4",
+ "variant": "ik",
+ "addon_enabled": true,
+ "enable_ms": 85.5,
+ "before": {
+  "counts": {
+   "bones": 338,
+   "deform": 72,
+   "ref": 65,
+   "constraints": 256,
+   "ik": 8,
+   "drivers": 194,
+   "bbone_bones": 18
+  },
+  "action": "ARP RIG BIPED LightAction",
+  "users": 1,
+  "fcurves": 58
+ },
+ "steps": [
+  {
+   "step": "edit_ref",
+   "result": "EDIT_ARMATURE",
+   "error": null,
+   "ms": 8.1
+  },
+  {
+   "step": "limb_options_unpatched",
+   "result": "None",
+   "error": "RuntimeError('Error: Python: TypeError: ARP_OT_show_limb_params.__init__() takes 1 positional argument but 2 were given\\nLocation: <work>/engines/arp/review/scripts/rv_common.py:84/n')",
+   "ms": 0.9
+  },
+  {
+   "step": "limb_options_with_init_stand_in",
+   "result": "{'FINISHED'}",
+   "error": null,
+   "ms": 3.2
+  }
+ ],
+ "option_change": {
+  "bone": "root_ref.x",
+  "changes": {
+   "spine_count": [
+    3,
+    4
+   ]
+  }
+ },
+ "counts_after_limb_options": {
+  "bones": 338,
+  "deform": 72,
+  "ref": 65,
+  "constraints": 256,
+  "ik": 8,
+  "drivers": 194,
+  "bbone_bones": 18
+ },
+ "new_ref_bones": [],
+ "press": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 608.9
+ },
+ "after": {
+  "same_object": true,
+  "action_assigned": true,
+  "action_users": 1,
+  "counts": {
+   "bones": 338,
+   "deform": 72,
+   "ref": 65,
+   "constraints": 256,
+   "ik": 8,
+   "drivers": 194,
+   "bbone_bones": 18
+  },
+  "fcurves_total_unresolved": [
+   58,
+   0,
+   []
+  ],
+  "switch_at_f21_before_after": {
+   "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ],
+   "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ],
+   "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ],
+   "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ]
+  },
+  "deform_gone": [],
+  "deform_new": [],
+  "deform_pose_vs_before": {
+   "max_mm": 0.002,
+   "max_deg": 0.056,
+   "names_missing_or_new": [],
+   "n_missing_or_new": 0,
+   "worst": [
+    [
+     "middle1.l",
+     0,
+     0.056
+    ],
+    [
+     "c_middle1_base.l",
+     0,
+     0.056
+    ],
+    [
+     "forearm_stretch.l",
+     0,
+     0.056
+    ],
+    [
+     "pinky1.r",
+     0,
+     0.056
+    ],
+    [
+     "index1.r",
+     0,
+     0.056
+    ]
+   ]
+  },
+  "mesh_vs_before_f21_mm": 0.005,
+  "weights": {
+   "ARP BIPED Light": {
+    "entries_before": 1694,
+    "entries_after": 1694,
+    "changed": 0,
+    "groups_before": 55,
+    "groups_after": 55,
+    "groups_gone": [],
+    "groups_new": []
+   }
+  },
+  "actions_in_saved_copy": [
+   "ARP RIG BIPED LightAction"
+  ],
+  "rest_deform_joint_move_mm_max": 0.0
+ },
+ "bones_gone": [],
+ "bones_new": [],
+ "new_deform_without_vertex_group": []
+}

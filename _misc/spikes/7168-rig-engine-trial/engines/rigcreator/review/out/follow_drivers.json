@@ -1,0 +1,1244 @@
+{
+ "drivers": {
+  "pose.bones[\"subeyes\"].constraints[\"Armature\"].targets[1].weight": {
+   "resolves": false,
+   "expr": "eyes",
+   "vars": [
+    [
+     "eyes",
+     "RGC_Armature_GrupsProps[0].eyes"
+    ]
+   ]
+  },
+  "pose.bones[\"subeyes\"].constraints[\"Armature\"].targets[0].weight": {
+   "resolves": false,
+   "expr": "eyes",
+   "vars": [
+    [
+     "eyes",
+     "RGC_Armature_GrupsProps[0].eyes"
+    ]
+   ]
+  },
+  "pose.bones[\"subeyes\"].constraints[\"Armature\"].targets[2].weight": {
+   "resolves": false,
+   "expr": "eyes",
+   "vars": [
+    [
+     "eyes",
+     "RGC_Armature_GrupsProps[0].eyes"
+    ]
+   ]
+  },
+  "pose.bones[\"subeyes\"].constraints[\"Copy Transforms.001\"].influence": {
+   "resolves": true,
+   "expr": "eyes-1",
+   "vars": [
+    [
+     "eyes",
+     "RGC_Armature_GrupsProps[0].eyes"
+    ]
+   ]
+  },
+  "pose.bones[\"subeyes\"].constraints[\"Copy Transforms\"].influence": {
+   "resolves": true,
+   "expr": "eyes",
+   "vars": [
+    [
+     "eyes",
+     "RGC_Armature_GrupsProps[0].eyes"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_L.003\"].constraints[\"Armature\"].targets[4].weight": {
+   "resolves": false,
+   "expr": "arm_followed_L == 4",
+   "vars": [
+    [
+     "arm_followed_L",
+     "RGC_Armature_GrupsProps[0].arm_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_L.003\"].constraints[\"Armature\"].targets[3].weight": {
+   "resolves": false,
+   "expr": "arm_followed_L == 3",
+   "vars": [
+    [
+     "arm_followed_L",
+     "RGC_Armature_GrupsProps[0].arm_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_L.003\"].constraints[\"Armature\"].targets[2].weight": {
+   "resolves": false,
+   "expr": "arm_followed_L == 2",
+   "vars": [
+    [
+     "arm_followed_L",
+     "RGC_Armature_GrupsProps[0].arm_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_L.003\"].constraints[\"Armature\"].targets[1].weight": {
+   "resolves": false,
+   "expr": "arm_followed_L == 1",
+   "vars": [
+    [
+     "arm_followed_L",
+     "RGC_Armature_GrupsProps[0].arm_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_L.003\"].constraints[\"Armature\"].targets[0].weight": {
+   "resolves": false,
+   "expr": "arm_followed_L == 0",
+   "vars": [
+    [
+     "arm_followed_L",
+     "RGC_Armature_GrupsProps[0].arm_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_thumb_L.002\"].constraints[\"IK\"].use_stretch": {
+   "resolves": false,
+   "expr": "thumb_stretch_t_L",
+   "vars": [
+    [
+     "thumb_stretch_t_L",
+     "RGC_Armature_GrupsProps[0].thumb_stretch_t_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_thumb_L.004\"].constraints[\"Armature\"].targets[5].weight": {
+   "resolves": true,
+   "expr": "thumb_followed_L == 5",
+   "vars": [
+    [
+     "thumb_followed_L",
+     "RGC_Armature_GrupsProps[0].thumb_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_thumb_L.004\"].constraints[\"Armature\"].targets[4].weight": {
+   "resolves": true,
+   "expr": "thumb_followed_L == 4",
+   "vars": [
+    [
+     "thumb_followed_L",
+     "RGC_Armature_GrupsProps[0].thumb_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_thumb_L.004\"].constraints[\"Armature\"].targets[3].weight": {
+   "resolves": true,
+   "expr": "thumb_followed_L == 3",
+   "vars": [
+    [
+     "thumb_followed_L",
+     "RGC_Armature_GrupsProps[0].thumb_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_thumb_L.004\"].constraints[\"Armature\"].targets[2].weight": {
+   "resolves": true,
+   "expr": "thumb_followed_L == 2",
+   "vars": [
+    [
+     "thumb_followed_L",
+     "RGC_Armature_GrupsProps[0].thumb_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_thumb_L.004\"].constraints[\"Armature\"].targets[1].weight": {
+   "resolves": true,
+   "expr": "thumb_followed_L == 1",
+   "vars": [
+    [
+     "thumb_followed_L",
+     "RGC_Armature_GrupsProps[0].thumb_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_thumb_L.004\"].constraints[\"Armature\"].targets[0].weight": {
+   "resolves": true,
+   "expr": "thumb_followed_L == 0",
+   "vars": [
+    [
+     "thumb_followed_L",
+     "RGC_Armature_GrupsProps[0].thumb_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_R.003\"].constraints[\"Armature\"].targets[4].weight": {
+   "resolves": false,
+   "expr": "arm_followed_R == 4",
+   "vars": [
+    [
+     "arm_followed_R",
+     "RGC_Armature_GrupsProps[0].arm_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_R.003\"].constraints[\"Armature\"].targets[3].weight": {
+   "resolves": false,
+   "expr": "arm_followed_R == 3",
+   "vars": [
+    [
+     "arm_followed_R",
+     "RGC_Armature_GrupsProps[0].arm_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_R.003\"].constraints[\"Armature\"].targets[2].weight": {
+   "resolves": false,
+   "expr": "arm_followed_R == 2",
+   "vars": [
+    [
+     "arm_followed_R",
+     "RGC_Armature_GrupsProps[0].arm_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_R.003\"].constraints[\"Armature\"].targets[1].weight": {
+   "resolves": false,
+   "expr": "arm_followed_R == 1",
+   "vars": [
+    [
+     "arm_followed_R",
+     "RGC_Armature_GrupsProps[0].arm_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_R.003\"].constraints[\"Armature\"].targets[0].weight": {
+   "resolves": false,
+   "expr": "arm_followed_R == 0",
+   "vars": [
+    [
+     "arm_followed_R",
+     "RGC_Armature_GrupsProps[0].arm_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_thumb_L.003\"].constraints[\"IK\"].use_stretch": {
+   "resolves": true,
+   "expr": "thumb_stretch_t_R",
+   "vars": [
+    [
+     "thumb_stretch_t_R",
+     "RGC_Armature_GrupsProps[0].thumb_stretch_t_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_R.002\"].constraints[\"IK\"].influence": {
+   "resolves": true,
+   "expr": "leg_rot_R",
+   "vars": [
+    [
+     "leg_rot_R",
+     "RGC_Armature_GrupsProps[0].leg_rot_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_L.002\"].constraints[\"IK\"].influence": {
+   "resolves": true,
+   "expr": "leg_rot_L",
+   "vars": [
+    [
+     "leg_rot_L",
+     "RGC_Armature_GrupsProps[0].leg_rot_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_L.002\"].constraints[\"IK\"].use_stretch": {
+   "resolves": true,
+   "expr": "leg_stretch_to_L",
+   "vars": [
+    [
+     "leg_stretch_to_L",
+     "RGC_Armature_GrupsProps[0].leg_stretch_to_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_L.002\"].constraints[\"IK.001\"].use_stretch": {
+   "resolves": true,
+   "expr": "leg_stretch_to_L",
+   "vars": [
+    [
+     "leg_stretch_to_L",
+     "RGC_Armature_GrupsProps[0].leg_stretch_to_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_R.002\"].constraints[\"IK\"].use_stretch": {
+   "resolves": true,
+   "expr": "leg_stretch_to_R",
+   "vars": [
+    [
+     "leg_stretch_to_R",
+     "RGC_Armature_GrupsProps[0].leg_stretch_to_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_R.002\"].constraints[\"IK.001\"].use_stretch": {
+   "resolves": true,
+   "expr": "leg_stretch_to_R",
+   "vars": [
+    [
+     "leg_stretch_to_R",
+     "RGC_Armature_GrupsProps[0].leg_stretch_to_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_L\"].constraints[\"Armature\"].targets[2].weight": {
+   "resolves": false,
+   "expr": "leg_followed_L == 2",
+   "vars": [
+    [
+     "leg_followed_L",
+     "RGC_Armature_GrupsProps[0].leg_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_L\"].constraints[\"Armature\"].targets[1].weight": {
+   "resolves": false,
+   "expr": "leg_followed_L == 1",
+   "vars": [
+    [
+     "leg_followed_L",
+     "RGC_Armature_GrupsProps[0].leg_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_L\"].constraints[\"Armature\"].targets[0].weight": {
+   "resolves": false,
+   "expr": "leg_followed_L == 0",
+   "vars": [
+    [
+     "leg_followed_L",
+     "RGC_Armature_GrupsProps[0].leg_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_R\"].constraints[\"Armature\"].targets[2].weight": {
+   "resolves": false,
+   "expr": "leg_followed_R == 2",
+   "vars": [
+    [
+     "leg_followed_R",
+     "RGC_Armature_GrupsProps[0].leg_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_R\"].constraints[\"Armature\"].targets[1].weight": {
+   "resolves": false,
+   "expr": "leg_followed_R == 1",
+   "vars": [
+    [
+     "leg_followed_R",
+     "RGC_Armature_GrupsProps[0].leg_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_R\"].constraints[\"Armature\"].targets[0].weight": {
+   "resolves": false,
+   "expr": "leg_followed_R == 0",
+   "vars": [
+    [
+     "leg_followed_R",
+     "RGC_Armature_GrupsProps[0].leg_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_L.003.001\"].constraints[\"Armature\"].targets[0].weight": {
+   "resolves": true,
+   "expr": "arm_followed_L == 0",
+   "vars": [
+    [
+     "arm_followed_L",
+     "RGC_Armature_GrupsProps[0].arm_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_L.003.001\"].constraints[\"Armature\"].targets[1].weight": {
+   "resolves": true,
+   "expr": "arm_followed_L == 1",
+   "vars": [
+    [
+     "arm_followed_L",
+     "RGC_Armature_GrupsProps[0].arm_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_L.003.001\"].constraints[\"Armature\"].targets[2].weight": {
+   "resolves": true,
+   "expr": "arm_followed_L == 2",
+   "vars": [
+    [
+     "arm_followed_L",
+     "RGC_Armature_GrupsProps[0].arm_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_L.003.001\"].constraints[\"Armature\"].targets[3].weight": {
+   "resolves": true,
+   "expr": "arm_followed_L == 3",
+   "vars": [
+    [
+     "arm_followed_L",
+     "RGC_Armature_GrupsProps[0].arm_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_L.003.001\"].constraints[\"Armature\"].targets[4].weight": {
+   "resolves": true,
+   "expr": "arm_followed_L == 4",
+   "vars": [
+    [
+     "arm_followed_L",
+     "RGC_Armature_GrupsProps[0].arm_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_R.003.001\"].constraints[\"Armature\"].targets[0].weight": {
+   "resolves": true,
+   "expr": "arm_followed_R == 0",
+   "vars": [
+    [
+     "arm_followed_R",
+     "RGC_Armature_GrupsProps[0].arm_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_R.003.001\"].constraints[\"Armature\"].targets[1].weight": {
+   "resolves": true,
+   "expr": "arm_followed_R == 1",
+   "vars": [
+    [
+     "arm_followed_R",
+     "RGC_Armature_GrupsProps[0].arm_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_R.003.001\"].constraints[\"Armature\"].targets[2].weight": {
+   "resolves": true,
+   "expr": "arm_followed_R == 2",
+   "vars": [
+    [
+     "arm_followed_R",
+     "RGC_Armature_GrupsProps[0].arm_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_R.003.001\"].constraints[\"Armature\"].targets[3].weight": {
+   "resolves": true,
+   "expr": "arm_followed_R == 3",
+   "vars": [
+    [
+     "arm_followed_R",
+     "RGC_Armature_GrupsProps[0].arm_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_arm_R.003.001\"].constraints[\"Armature\"].targets[4].weight": {
+   "resolves": true,
+   "expr": "arm_followed_R == 4",
+   "vars": [
+    [
+     "arm_followed_R",
+     "RGC_Armature_GrupsProps[0].arm_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_L.005\"].constraints[\"Armature\"].targets[0].weight": {
+   "resolves": true,
+   "expr": "leg_followed_L == 0",
+   "vars": [
+    [
+     "leg_followed_L",
+     "RGC_Armature_GrupsProps[0].leg_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_L.005\"].constraints[\"Armature\"].targets[1].weight": {
+   "resolves": true,
+   "expr": "leg_followed_L == 1",
+   "vars": [
+    [
+     "leg_followed_L",
+     "RGC_Armature_GrupsProps[0].leg_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_L.005\"].constraints[\"Armature\"].targets[2].weight": {
+   "resolves": true,
+   "expr": "leg_followed_L == 2",
+   "vars": [
+    [
+     "leg_followed_L",
+     "RGC_Armature_GrupsProps[0].leg_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_R.005\"].constraints[\"Armature\"].targets[0].weight": {
+   "resolves": true,
+   "expr": "leg_followed_R == 0",
+   "vars": [
+    [
+     "leg_followed_R",
+     "RGC_Armature_GrupsProps[0].leg_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_R.005\"].constraints[\"Armature\"].targets[1].weight": {
+   "resolves": true,
+   "expr": "leg_followed_R == 1",
+   "vars": [
+    [
+     "leg_followed_R",
+     "RGC_Armature_GrupsProps[0].leg_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ik_leg_R.005\"].constraints[\"Armature\"].targets[2].weight": {
+   "resolves": true,
+   "expr": "leg_followed_R == 2",
+   "vars": [
+    [
+     "leg_followed_R",
+     "RGC_Armature_GrupsProps[0].leg_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ROOT_POLEARM_R\"].constraints[\"Copy Transforms\"].influence": {
+   "resolves": true,
+   "expr": "1.0",
+   "vars": [
+    [
+     "ctrl",
+     "RGC_Armature_GrupsProps[0].arm_pole_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ROOT_POLELEG_R\"].constraints[\"Copy Transforms\"].influence": {
+   "resolves": true,
+   "expr": "1.0",
+   "vars": [
+    [
+     "ctrl",
+     "RGC_Armature_GrupsProps[0].leg_pole_followed_R"
+    ]
+   ]
+  },
+  "pose.bones[\"ROOT_POLELEG_L\"].constraints[\"Copy Transforms\"].influence": {
+   "resolves": true,
+   "expr": "1.0",
+   "vars": [
+    [
+     "ctrl",
+     "RGC_Armature_GrupsProps[0].leg_pole_followed_L"
+    ]
+   ]
+  },
+  "pose.bones[\"ROOT_POLEARM_L\"].constraints[\"Copy Transforms\"].influence": {
+   "resolves": true,
+   "expr": "1.0",
+   "vars": [
+    [
+     "ctrl",
+     "RGC_Armature_GrupsProps[0].arm_pole_followed_L"
+    ]
+   ]
+  }
+ },
+ "armature_constraints": {
+  "ik_pinky_L.004/Armature": [
+   [
+    "Root_move",
+    0.0
+   ],
+   [
+    "Root_hip",
+    0.0
+   ],
+   [
+    "rot_spine_UP.002",
+    0.0
+   ],
+   [
+    "shoulder_L",
+    0.0
+   ],
+   [
+    "root_arm_L",
+    0.0
+   ],
+   [
+    "root_pinky_L",
+    1.0
+   ]
+  ],
+  "ik_ring_finger_L.004/Armature": [
+   [
+    "Root_move",
+    0.0
+   ],
+   [
+    "Root_hip",
+    0.0
+   ],
+   [
+    "rot_spine_UP.002",
+    0.0
+   ],
+   [
+    "shoulder_L",
+    0.0
+   ],
+   [
+    "root_arm_L",
+    0.0
+   ],
+   [
+    "root_ring_finger_L",
+    1.0
+   ]
+  ],
+  "ik_middle_finger_L.004/Armature": [
+   [
+    "Root_move",
+    0.0
+   ],
+   [
+    "Root_hip",
+    0.0
+   ],
+   [
+    "rot_spine_UP.002",
+    0.0
+   ],
+   [
+    "shoulder_L",
+    0.0
+   ],
+   [
+    "root_arm_L",
+    0.0
+   ],
+   [
+    "root_middle_finger_L",
+    1.0
+   ]
+  ],
+  "ik_index_finger_L.004/Armature": [
+   [
+    "Root_move",
+    0.0
+   ],
+   [
+    "Root_hip",
+    0.0
+   ],
+   [
+    "rot_spine_UP.002",
+    0.0
+   ],
+   [
+    "shoulder_L",
+    0.0
+   ],
+   [
+    "root_arm_L",
+    0.0
+   ],
+   [
+    "root_index_finger_L",
+    1.0
+   ]
+  ],
+  "ik_thumb_L.004/Armature": [
+   [
+    "Root_move",
+    0.0
+   ],
+   [
+    "Root_hip",
+    0.0
+   ],
+   [
+    "rot_spine_UP.002",
+    0.0
+   ],
+   [
+    "shoulder_L",
+    0.0
+   ],
+   [
+    "root_arm_L",
+    0.0
+   ],
+   [
+    "root_thumb_L",
+    1.0
+   ]
+  ],
+  "cont_submouth_UP/Armature": [
+   [
+    "rot_mouth_UP",
+    1.0
+   ]
+  ],
+  "cont_submouth_DOWN/Armature": [
+   [
+    "rot_mouth_DOWN",
+    1.0
+   ]
+  ],
+  "cont_submouth_UP_L.001/Armature": [
+   [
+    "rot_mouth_UP",
+    1.0
+   ]
+  ],
+  "cont_submouth_UP_L.002/Armature": [
+   [
+    "rot_mouth_UP",
+    1.0
+   ],
+   [
+    "submouth_L.002",
+    0.0
+   ]
+  ],
+  "cont_submouth_UP_L.003/Armature": [
+   [
+    "rot_mouth_UP",
+    0.988
+   ],
+   [
+    "submouth_L.003",
+    0.012
+   ]
+  ],
+  "cont_submouth_DOWN_L.001/Armature": [
+   [
+    "rot_mouth_DOWN",
+    1.0
+   ]
+  ],
+  "cont_submouth_DOWN_L.002/Armature": [
+   [
+    "rot_mouth_DOWN",
+    1.0
+   ],
+   [
+    "submouth_L.002",
+    0.0
+   ]
+  ],
+  "cont_submouth_DOWN_L.003/Armature": [
+   [
+    "rot_mouth_DOWN",
+    0.988
+   ],
+   [
+    "submouth_L.003",
+    0.012
+   ]
+  ],
+  "cont_submouth_UP_R.001/Armature": [
+   [
+    "rot_mouth_UP",
+    1.0
+   ]
+  ],
+  "cont_submouth_UP_R.002/Armature": [
+   [
+    "rot_mouth_UP",
+    1.0
+   ],
+   [
+    "submouth_R.002",
+    0.0
+   ]
+  ],
+  "cont_submouth_UP_R.003/Armature": [
+   [
+    "rot_mouth_UP",
+    1.0
+   ],
+   [
+    "submouth_R.003",
+    0.0
+   ]
+  ],
+  "cont_submouth_DOWN_R.001/Armature": [
+   [
+    "rot_mouth_DOWN",
+    1.0
+   ]
+  ],
+  "cont_submouth_DOWN_R.002/Armature": [
+   [
+    "rot_mouth_DOWN",
+    1.0
+   ],
+   [
+    "submouth_R.002",
+    0.0
+   ]
+  ],
+  "cont_submouth_DOWN_R.003/Armature": [
+   [
+    "rot_mouth_DOWN",
+    1.0
+   ],
+   [
+    "submouth_R.003",
+    0.0
+   ]
+  ],
+  "cont_leg_UP_L.001/Armature": [
+   [
+    "subleg_L.001",
+    1.0
+   ],
+   [
+    "C_subleg_L.001",
+    0.0
+   ]
+  ],
+  "cont_leg_UP_R.001/Armature": [
+   [
+    "subleg_R.001",
+    1.0
+   ],
+   [
+    "C_subleg_R.001",
+    0.0
+   ]
+  ],
+  "cont_leg_DOWN_L.001/Armature": [
+   [
+    "subleg_L.002",
+    1.0
+   ],
+   [
+    "C_subleg_L.002",
+    0.0
+   ]
+  ],
+  "cont_arm_UP_R.001/Armature": [
+   [
+    "subarm_R.001",
+    1.0
+   ],
+   [
+    "C_subarm_R.001",
+    0.0
+   ]
+  ],
+  "cont_arm_DOWN_R.001/Armature": [
+   [
+    "subarm_R.002",
+    1.0
+   ],
+   [
+    "C_subarm_R.002",
+    0.0
+   ]
+  ],
+  "cont_arm_UP_L.001/Armature": [
+   [
+    "subarm_L.001",
+    1.0
+   ],
+   [
+    "C_subarm_L.001",
+    0.0
+   ]
+  ],
+  "cont_arm_DOWN_L.001/Armature": [
+   [
+    "subarm_L.002",
+    1.0
+   ],
+   [
+    "C_subarm_L.002",
+    0.0
+   ]
+  ],
+  "cont_arm_UP_L.002/Armature": [
+   [
+    "subarm_L.001",
+    1.0
+   ],
+   [
+    "C_subarm_L.001",
+    0.0
+   ]
+  ],
+  "cont_arm_UP_L.003/Armature": [
+   [
+    "subarm_L.001",
+    1.0
+   ],
+   [
+    "C_subarm_L.001",
+    0.0
+   ]
+  ],
+  "cont_arm_UP_R.002/Armature": [
+   [
+    "subarm_R.001",
+    1.0
+   ],
+   [
+    "C_subarm_R.001",
+    0.0
+   ]
+  ],
+  "cont_arm_UP_R.003/Armature": [
+   [
+    "subarm_R.001",
+    1.0
+   ],
+   [
+    "C_subarm_R.001",
+    0.0
+   ]
+  ],
+  "cont_arm_DOWN_L.002/Armature": [
+   [
+    "subarm_L.002",
+    1.0
+   ],
+   [
+    "C_subarm_L.002",
+    0.0
+   ]
+  ],
+  "cont_arm_DOWN_L.003/Armature": [
+   [
+    "subarm_L.002",
+    1.0
+   ],
+   [
+    "C_subarm_L.002",
+    0.0
+   ]
+  ],
+  "cont_arm_DOWN_R.002/Armature": [
+   [
+    "subarm_R.002",
+    1.0
+   ],
+   [
+    "C_subarm_R.002",
+    0.0
+   ]
+  ],
+  "cont_arm_DOWN_R.003/Armature": [
+   [
+    "subarm_R.002",
+    1.0
+   ],
+   [
+    "C_subarm_R.002",
+    0.0
+   ]
+  ],
+  "ik_pinky_R.004/Armature": [
+   [
+    "Root_move",
+    0.0
+   ],
+   [
+    "Root_hip",
+    0.0
+   ],
+   [
+    "rot_spine_UP.002",
+    0.0
+   ],
+   [
+    "shoulder_R",
+    0.0
+   ],
+   [
+    "root_arm_R",
+    0.0
+   ],
+   [
+    "root_pinky_R",
+    1.0
+   ]
+  ],
+  "ik_ring_finger_R.004/Armature": [
+   [
+    "Root_move",
+    0.0
+   ],
+   [
+    "Root_hip",
+    0.0
+   ],
+   [
+    "rot_spine_UP.002",
+    0.0
+   ],
+   [
+    "shoulder_R",
+    0.0
+   ],
+   [
+    "root_arm_R",
+    0.0
+   ],
+   [
+    "root_ring_finger_R",
+    1.0
+   ]
+  ],
+  "ik_middle_finger_R.004/Armature": [
+   [
+    "Root_move",
+    0.0
+   ],
+   [
+    "Root_hip",
+    0.0
+   ],
+   [
+    "rot_spine_UP.002",
+    0.0
+   ],
+   [
+    "shoulder_R",
+    0.0
+   ],
+   [
+    "root_arm_R",
+    0.0
+   ],
+   [
+    "root_middle_finger_R",
+    1.0
+   ]
+  ],
+  "ik_index_finger_R.004/Armature": [
+   [
+    "Root_move",
+    0.0
+   ],
+   [
+    "Root_hip",
+    0.0
+   ],
+   [
+    "rot_spine_UP.002",
+    0.0
+   ],
+   [
+    "shoulder_R",
+    0.0
+   ],
+   [
+    "root_arm_R",
+    0.0
+   ],
+   [
+    "root_index_finger_R",
+    1.0
+   ]
+  ],
+  "ik_thumb_R.004/Armature": [
+   [
+    "Root_move",
+    0.0
+   ],
+   [
+    "Root_hip",
+    0.0
+   ],
+   [
+    "rot_spine_UP.002",
+    0.0
+   ],
+   [
+    "shoulder_R",
+    0.0
+   ],
+   [
+    "root_arm_R",
+    0.0
+   ],
+   [
+    "root_thumb_R",
+    1.0
+   ]
+  ],
+  "cont_leg_UP_L.002/Armature": [
+   [
+    "subleg_L.001",
+    1.0
+   ],
+   [
+    "C_subleg_L.001",
+    0.0
+   ]
+  ],
+  "cont_leg_UP_L.003/Armature": [
+   [
+    "subleg_L.001",
+    1.0
+   ],
+   [
+    "C_subleg_L.001",
+    0.0
+   ]
+  ],
+  "cont_leg_DOWN_L.002/Armature": [
+   [
+    "subleg_L.002",
+    1.0
+   ],
+   [
+    "C_subleg_L.002",
+    0.0
+   ]
+  ],
+  "cont_leg_DOWN_L.003/Armature": [
+   [
+    "subleg_L.002",
+    1.0
+   ],
+   [
+    "C_subleg_L.002",
+    0.0
+   ]
+  ],
+  "cont_leg_DOWN_R.001/Armature": [
+   [
+    "subleg_R.002",
+    1.0
+   ],
+   [
+    "C_subleg_R.002",
+    0.0
+   ]
+  ],
+  "cont_leg_UP_R.002/Armature": [
+   [
+    "subleg_R.001",
+    1.0
+   ],
+   [
+    "C_subleg_R.001",
+    0.0
+   ]
+  ],
+  "cont_leg_UP_R.003/Armature": [
+   [
+    "subleg_R.001",
+    1.0
+   ],
+   [
+    "C_subleg_R.001",
+    0.0
+   ]
+  ],
+  "cont_leg_DOWN_R.002/Armature": [
+   [
+    "subleg_R.002",
+    1.0
+   ],
+   [
+    "C_subleg_R.002",
+    0.0
+   ]
+  ],
+  "cont_leg_DOWN_R.003/Armature": [
+   [
+    "subleg_R.002",
+    1.0
+   ],
+   [
+    "C_subleg_R.002",
+    0.0
+   ]
+  ],
+  "ik_arm_L.003.001/Armature": [
+   [
+    "Root_move",
+    0.0
+   ],
+   [
+    "Root_hip",
+    1.0
+   ],
+   [
+    "rot_spine_UP.002",
+    0.0
+   ],
+   [
+    "shoulder_L",
+    0.0
+   ],
+   [
+    "root_arm_L",
+    0.0
+   ]
+  ],
+  "ik_arm_R.003.001/Armature": [
+   [
+    "Root_move",
+    0.0
+   ],
+   [
+    "Root_hip",
+    1.0
+   ],
+   [
+    "rot_spine_UP.002",
+    0.0
+   ],
+   [
+    "shoulder_R",
+    0.0
+   ],
+   [
+    "root_arm_R",
+    0.0
+   ]
+  ],
+  "ik_leg_L.005/Armature": [
+   [
+    "Root_move",
+    1.0
+   ],
+   [
+    "Root_hip",
+    0.0
+   ],
+   [
+    "root_leg_L",
+    0.0
+   ]
+  ],
+  "ik_leg_R.005/Armature": [
+   [
+    "Root_move",
+    1.0
+   ],
+   [
+    "Root_hip",
+    0.0
+   ],
+   [
+    "root_leg_R",
+    0.0
+   ]
+  ]
+ }
+}

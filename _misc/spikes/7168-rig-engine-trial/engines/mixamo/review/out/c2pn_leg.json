@@ -1,0 +1,33 @@
+{
+ "converted": [
+  [
+   "Ctrl_Foot_IK_Left",
+   "Ctrl_Master"
+  ],
+  [
+   "Ctrl_LegPole_IK_Left",
+   "Ctrl_Foot_IK_Left"
+  ]
+ ],
+ "shape_drivers_removed": true,
+ "drivers_left": 5,
+ "deform_change_per_state": [
+  [
+   0.0012,
+   0.0
+  ],
+  [
+   0.001,
+   0.0
+  ],
+  [
+   0.0,
+   0.0
+  ]
+ ],
+ "states": [
+  "IK config",
+  "IK config + master and hips moved",
+  "FK config + master and hips moved"
+ ]
+}

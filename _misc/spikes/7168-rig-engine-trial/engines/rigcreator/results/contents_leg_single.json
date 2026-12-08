@@ -1,0 +1,40 @@
+{
+ "armature": "RC RIG LEG Single",
+ "bone_collections": {},
+ "bones_by_purpose": {
+  "body deform": 4,
+  "body control": 5,
+  "body mechanism": 3
+ },
+ "constraints_by_purpose": {
+  "body deform": 4,
+  "body control": 0,
+  "body mechanism": 2
+ },
+ "bendy_bones": 0,
+ "named_counts": {
+  "finger_deform": 0,
+  "toe_bones": 2,
+  "twist_like_def_UP_DOWN": 0,
+  "stretch_to_constraints": 0,
+  "ik_constraints": 1,
+  "armature_constraints": 0
+ },
+ "drivers_by_group_and_target": {},
+ "meshes": [
+  [
+   "RC LEG Single",
+   [
+    [
+     "ARMATURE",
+     true
+    ],
+    [
+     "SUBSURF",
+     false
+    ]
+   ],
+   138
+  ]
+ ]
+}

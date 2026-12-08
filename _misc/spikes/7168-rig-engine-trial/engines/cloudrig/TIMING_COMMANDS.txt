@@ -1,0 +1,17 @@
+CloudRig timing commands (section C only). Run when the machine is idle, one Bforartists process at a time,
+5 rounds, files interleaved with the other engines. Report the median of the 5 process medians, min-max, and the ratio to the
+200-bone chain of the same process; repeat a run when reference_chain.drift_between_before_and_after_percent is over 10.
+Do not use the timing numbers inside results/*.json: they were taken while other work was running.
+
+Environment (private user resources; the add-on is not needed for timing, files are opened as saved):
+  export BLENDER_USER_RESOURCES=<work>/engines/cloudrig/userres
+  export TEMP=<work>/engines/cloudrig/tmp TMP=<work>/engines/cloudrig/tmp
+
+For ID in cloudrig__leg_single cloudrig__biped_light cloudrig__hand_realistic cloudrig__quad_dog ; round R = 1..5 -> out ID__timing_rR.json :
+
+"<bforartists>/bin/bforartists.exe" -b -t 1 --factory-startup "<rigs>/ID.blend" --python-exit-code 1 --python "<work>/method/harness_v2.py" -- "<work>/engines/cloudrig/configs/ID.json" "<work>/engines/cloudrig/results/timing/ID__timing_rR.json" --only C --work "<work>/engines/cloudrig/tmp"
+
+Shell helper: <work>/engines/cloudrig/run_h.sh ID results/timing/ID__timing_rR.json --only C
+(create results/timing first). harness_v2.py sha256 66dd189c2e8fdd181565ad74d14bd2468806311134bf383f2a966b68eb09f87f (checked).
+Rebuild operator timing (3 presses) is in results/rebuild__ID.json (operator_ms); repeat it on the idle machine:
+  <work>/engines/cloudrig/run_rb.sh ID

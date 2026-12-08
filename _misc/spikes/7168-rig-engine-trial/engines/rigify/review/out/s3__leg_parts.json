@@ -1,0 +1,282 @@
+{
+ "file": "<rigs>/rigify__leg_single.blend",
+ "variants": {
+  "L0 as in file (segments 2, B-Bone segments 10, foot pivot ANKLE_TOE)": {
+   "op": "{'FINISHED'}",
+   "press_ms": 29.7,
+   "size": {
+    "bones": 49,
+    "deform": 6,
+    "bendy_deform": 4,
+    "by_purpose": {
+     "control": 17,
+     "ORG": 5,
+     "MCH": 20,
+     "VIS": 1,
+     "DEF": 6
+    },
+    "constraints": 50,
+    "constraints_by_type": {
+     "COPY_TRANSFORMS": 19,
+     "STRETCH_TO": 6,
+     "COPY_SCALE": 5,
+     "COPY_ROTATION": 5,
+     "DAMPED_TRACK": 4,
+     "COPY_LOCATION": 3,
+     "LIMIT_ROTATION": 3,
+     "IK": 2,
+     "ARMATURE": 2,
+     "LIMIT_DISTANCE": 1
+    },
+    "drivers": 19,
+    "custom_props": 9,
+    "controls": [
+     "foot_fk.L",
+     "foot_heel_ik.L",
+     "foot_ik.L",
+     "foot_spin_ik.L",
+     "foot_tweak.L",
+     "root",
+     "shin_fk.L",
+     "shin_tweak.L",
+     "shin_tweak.L.001",
+     "thigh_fk.L",
+     "thigh_ik.L",
+     "thigh_ik_target.L",
+     "thigh_parent.L",
+     "thigh_tweak.L",
+     "thigh_tweak.L.001",
+     "toe_fk.L",
+     "toe_ik.L"
+    ]
+   },
+   "hops": {
+    "max": 9,
+    "median": 9.0,
+    "over_4": 6,
+    "deform": 6,
+    "histogram": {
+     "9": 6
+    },
+    "deepest_bone": "DEF-thigh.L",
+    "deepest_path_counted_hops": [
+     "DEF-thigh.L -[STRETCH_TO]-> thigh_tweak.L.001",
+     "MCH-thigh_tweak.L.001 -[COPY_TRANSFORMS]-> thigh_tweak.L",
+     "MCH-thigh_tweak.L -[COPY_LOCATION]-> ORG-thigh.L",
+     "ORG-thigh.L -[COPY_TRANSFORMS]-> thigh_ik.L",
+     "thigh_ik.L -[ik:IK.001(chain)]-> thigh_ik_target.L",
+     "MCH-thigh_ik_target.parent.L -[ARMATURE]-> MCH-thigh_ik_target.L",
+     "MCH-thigh_ik_target.L -[COPY_LOCATION]-> MCH-foot_roll.L",
+     "MCH-heel.02_rock2.L -[COPY_ROTATION]-> foot_heel_ik.L",
+     "MCH-foot_ik.parent.L -[ARMATURE]-> root"
+    ],
+    "cycle_hits": 0
+   },
+   "d1": {
+    "max": 20,
+    "median": 17.5,
+    "ops_in_rig": 346
+   },
+   "ik_foot_up_0.15m_moves_DEF-foot.L_mm": 150.0,
+   "bendy_deform": 4,
+   "hops_per_part": {
+    "thigh": 9,
+    "shin": 9,
+    "foot": 9,
+    "toe": 9,
+    "upper_arm": 0,
+    "forearm": 0,
+    "hand": 0,
+    "spine": 0,
+    "pelvis": 0,
+    "shoulder": 0,
+    "breast": 0
+   },
+   "properties": [
+    "FK_limb_follow",
+    "IK_FK",
+    "IK_Stretch",
+    "IK_parent",
+    "pole_parent",
+    "pole_vector",
+    "rubber_tweak"
+   ],
+   "drivers_by_target": {
+    "influence": 6,
+    "hide": 2,
+    "mute": 2,
+    "weight": 3,
+    "bbone_easeout": 3,
+    "bbone_easein": 3
+   }
+  },
+  "L4 L3 + foot pivot ANKLE": {
+   "op": "{'FINISHED'}",
+   "press_ms": 27.3,
+   "size": {
+    "bones": 42,
+    "deform": 4,
+    "bendy_deform": 0,
+    "by_purpose": {
+     "control": 14,
+     "ORG": 5,
+     "MCH": 18,
+     "VIS": 1,
+     "DEF": 4
+    },
+    "constraints": 40,
+    "constraints_by_type": {
+     "COPY_TRANSFORMS": 13,
+     "COPY_SCALE": 5,
+     "COPY_ROTATION": 5,
+     "STRETCH_TO": 4,
+     "COPY_LOCATION": 3,
+     "LIMIT_ROTATION": 3,
+     "DAMPED_TRACK": 2,
+     "IK": 2,
+     "ARMATURE": 2,
+     "LIMIT_DISTANCE": 1
+    },
+    "drivers": 15,
+    "custom_props": 7,
+    "controls": [
+     "foot_fk.L",
+     "foot_heel_ik.L",
+     "foot_ik.L",
+     "foot_tweak.L",
+     "root",
+     "shin_fk.L",
+     "shin_tweak.L",
+     "thigh_fk.L",
+     "thigh_ik.L",
+     "thigh_ik_target.L",
+     "thigh_parent.L",
+     "thigh_tweak.L",
+     "toe_fk.L",
+     "toe_ik.L"
+    ]
+   },
+   "hops": {
+    "max": 8,
+    "median": 8.0,
+    "over_4": 4,
+    "deform": 4,
+    "histogram": {
+     "8": 4
+    },
+    "deepest_bone": "DEF-thigh.L",
+    "deepest_path_counted_hops": [
+     "DEF-thigh.L -[COPY_TRANSFORMS]-> thigh_tweak.L",
+     "MCH-thigh_tweak.L -[COPY_LOCATION]-> ORG-thigh.L",
+     "ORG-thigh.L -[COPY_TRANSFORMS]-> thigh_ik.L",
+     "thigh_ik.L -[ik:IK.001(chain)]-> thigh_ik_target.L",
+     "MCH-thigh_ik_target.parent.L -[ARMATURE]-> MCH-thigh_ik_target.L",
+     "MCH-thigh_ik_target.L -[COPY_LOCATION]-> MCH-foot_roll.L",
+     "MCH-heel.02_rock2.L -[COPY_ROTATION]-> foot_heel_ik.L",
+     "MCH-foot_ik.parent.L -[ARMATURE]-> root"
+    ],
+    "cycle_hits": 0
+   },
+   "d1": {
+    "max": 17,
+    "median": 15.5,
+    "ops_in_rig": 295
+   },
+   "ik_foot_up_0.15m_moves_DEF-foot.L_mm": 150.0,
+   "bendy_deform": 0,
+   "hops_per_part": {
+    "thigh": 8,
+    "shin": 8,
+    "foot": 8,
+    "toe": 8,
+    "upper_arm": 0,
+    "forearm": 0,
+    "hand": 0,
+    "spine": 0,
+    "pelvis": 0,
+    "shoulder": 0,
+    "breast": 0
+   },
+   "properties": [
+    "FK_limb_follow",
+    "IK_FK",
+    "IK_Stretch",
+    "IK_parent",
+    "pole_parent",
+    "pole_vector",
+    "rubber_tweak"
+   ],
+   "drivers_by_target": {
+    "influence": 6,
+    "hide": 2,
+    "mute": 2,
+    "weight": 3,
+    "bbone_easeout": 1,
+    "bbone_easein": 1
+   }
+  },
+  "L6 FK only: basic.copy_chain": {
+   "op": "{'FINISHED'}",
+   "press_ms": 12.8,
+   "size": {
+    "bones": 14,
+    "deform": 4,
+    "bendy_deform": 0,
+    "by_purpose": {
+     "control": 5,
+     "ORG": 5,
+     "DEF": 4
+    },
+    "constraints": 8,
+    "constraints_by_type": {
+     "COPY_TRANSFORMS": 8
+    },
+    "drivers": 0,
+    "custom_props": 0,
+    "controls": [
+     "foot.L",
+     "root",
+     "shin.L",
+     "thigh.L",
+     "toe.L"
+    ]
+   },
+   "hops": {
+    "max": 2,
+    "median": 2.0,
+    "over_4": 0,
+    "deform": 4,
+    "histogram": {
+     "2": 4
+    },
+    "deepest_bone": "DEF-thigh.L",
+    "deepest_path_counted_hops": [
+     "DEF-thigh.L -[COPY_TRANSFORMS]-> ORG-thigh.L",
+     "ORG-thigh.L -[COPY_TRANSFORMS]-> thigh.L"
+    ],
+    "cycle_hits": 0
+   },
+   "d1": {
+    "max": 5,
+    "median": 3.5,
+    "ops_in_rig": 113
+   },
+   "bendy_deform": 0,
+   "hops_per_part": {
+    "thigh": 2,
+    "shin": 2,
+    "foot": 2,
+    "toe": 2,
+    "upper_arm": 0,
+    "forearm": 0,
+    "hand": 0,
+    "spine": 0,
+    "pelvis": 0,
+    "shoulder": 0,
+    "breast": 0
+   },
+   "properties": [],
+   "drivers_by_target": {}
+  }
+ }
+}

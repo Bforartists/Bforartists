@@ -1,0 +1,84 @@
+{
+ "id": "mixamo__leg_isolated",
+ "armature": "MX RIG BIPED Light",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "ik",
+   "set": [
+    {
+     "path": "pose.bones[\"Ctrl_Foot_IK_Left\"][\"ik_fk_switch\"]",
+     "value": 0.0
+    }
+   ],
+   "drag": 0,
+   "controls": [
+    {
+     "bone": "Ctrl_Foot_IK_Left",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.15
+    },
+    {
+     "bone": "Ctrl_Foot_IK_Left",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -25
+    },
+    {
+     "bone": "Ctrl_LegPole_IK_Left",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "Ctrl_Toe_IK_Left",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  },
+  {
+   "name": "fk",
+   "set": [
+    {
+     "path": "pose.bones[\"Ctrl_Foot_IK_Left\"][\"ik_fk_switch\"]",
+     "value": 1.0
+    }
+   ],
+   "drag": 0,
+   "controls": [
+    {
+     "bone": "Ctrl_UpLeg_FK_Left",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -30
+    },
+    {
+     "bone": "Ctrl_Leg_FK_Left",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -40
+    },
+    {
+     "bone": "Ctrl_Foot_FK_Left",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -20
+    },
+    {
+     "bone": "Ctrl_Toe_FK_Left",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  }
+ ],
+ "rebuild": {
+  "engine": "mixamo",
+  "operator": "mr.make_rig"
+ }
+}

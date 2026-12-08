@@ -1,0 +1,66 @@
+{
+ "steps": "12",
+ "changes": [
+  {
+   "childof_to_parent": [
+    [
+     "Ctrl_Foot_IK_Left",
+     "Ctrl_Master"
+    ],
+    [
+     "Ctrl_LegPole_IK_Left",
+     "Ctrl_Foot_IK_Left"
+    ],
+    [
+     "Ctrl_Foot_IK_Right",
+     "Ctrl_Master"
+    ],
+    [
+     "Ctrl_LegPole_IK_Right",
+     "Ctrl_Foot_IK_Right"
+    ],
+    [
+     "Ctrl_ArmPole_IK_Left",
+     "Ctrl_Hips"
+    ],
+    [
+     "Ctrl_Hand_IK_Left",
+     "Ctrl_Master"
+    ],
+    [
+     "Ctrl_ArmPole_IK_Right",
+     "Ctrl_Hips"
+    ],
+    [
+     "Ctrl_Hand_IK_Right",
+     "Ctrl_Master"
+    ]
+   ]
+  },
+  {
+   "shape_drivers_removed": 84
+  }
+ ],
+ "deform_change_per_state": [
+  [
+   0.0038,
+   0.0
+  ],
+  [
+   0.0043,
+   0.0
+  ],
+  [
+   0.0005,
+   0.0
+  ]
+ ],
+ "states": [
+  "IK config",
+  "IK config + master moved/turned + foot roll + foot turned and scaled 1.1",
+  "FK config + same extras"
+ ],
+ "bones": 98,
+ "constraints": 76,
+ "drivers": 16
+}

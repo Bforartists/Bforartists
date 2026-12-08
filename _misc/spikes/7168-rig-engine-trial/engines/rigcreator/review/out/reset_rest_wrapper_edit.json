@@ -1,0 +1,15 @@
+{
+ "how": "wrapper",
+ "edit": "edit",
+ "file_rest_fidelity_mm_scale": [
+  0.445,
+  0.00036,
+  "def_arm_DOWN_R.001"
+ ],
+ "after_press_rest_fidelity_mm_scale": [
+  0.445,
+  0.0,
+  "def_arm_DOWN_R.001"
+ ],
+ "action_assigned": true
+}

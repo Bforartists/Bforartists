@@ -1,0 +1,147 @@
+{
+ "press1": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 967.4
+ },
+ "press2": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 950.7
+ },
+ "file_vs_press1_deform": {
+  "n_moved": 35,
+  "worst": [
+   [
+    "c_lips_top_01.l",
+    27.02,
+    107.878
+   ],
+   [
+    "c_lips_top_01.r",
+    27.02,
+    107.878
+   ],
+   [
+    "c_lips_bot.x",
+    14.318,
+    120.37
+   ],
+   [
+    "c_lips_top.x",
+    13.852,
+    120.376
+   ],
+   [
+    "c_lips_bot.r",
+    21.293,
+    111.645
+   ],
+   [
+    "c_lips_bot.l",
+    21.293,
+    111.644
+   ],
+   [
+    "c_lips_top.r",
+    13.852,
+    116.525
+   ],
+   [
+    "c_lips_top.l",
+    13.828,
+    116.523
+   ],
+   [
+    "c_lips_bot_01.l",
+    21.293,
+    103.568
+   ],
+   [
+    "c_lips_bot_01.r",
+    21.293,
+    103.568
+   ],
+   [
+    "toes_01.r",
+    0.0,
+    0.105
+   ],
+   [
+    "toes_01.l",
+    0.0,
+    0.097
+   ]
+  ]
+ },
+ "press1_vs_press2_deform": {
+  "n_moved": 25,
+  "worst": [
+   [
+    "toes_01.r",
+    0.0,
+    0.097
+   ],
+   [
+    "toes_01.l",
+    0.0,
+    0.097
+   ],
+   [
+    "c_lips_corner_mini.r",
+    0.0,
+    0.097
+   ],
+   [
+    "c_lips_corner_mini.l",
+    0.0,
+    0.079
+   ],
+   [
+    "toes_01_dupli_001.l",
+    0.0,
+    0.056
+   ],
+   [
+    "toes_01_dupli_001.r",
+    0.0,
+    0.056
+   ],
+   [
+    "c_ear_02.r",
+    0.0,
+    0.056
+   ],
+   [
+    "c_ear_02.l",
+    0.0,
+    0.056
+   ],
+   [
+    "leg_twist.l",
+    0.0,
+    0.056
+   ],
+   [
+    "thigh_stretch_dupli_001.r",
+    0.0,
+    0.056
+   ],
+   [
+    "spine_02.x",
+    0.0,
+    0.04
+   ],
+   [
+    "head.x",
+    0.0,
+    0.04
+   ]
+  ]
+ },
+ "file_vs_press1_all_bones": 107,
+ "weight_sum_of_moved_bones": {
+  "toes_01.l": 24.124,
+  "toes_01.r": 24.124
+ }
+}

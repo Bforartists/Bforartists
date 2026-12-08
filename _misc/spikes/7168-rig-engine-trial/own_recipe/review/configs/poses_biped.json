@@ -1,0 +1,73 @@
+{
+ "doc": "Animator poses, left side defined, '__mirrored' = same pose mirrored to the right side. Offsets in rig space, metres; rotations [axis, deg] in rig space. 'to' = control head goes to rest landmark + off. Body faces -Y, left = +X, feet on z = 0.",
+ "poses": {
+  "walk_contact": {"mirror": true, "ops": [
+    {"op": "move", "ctrl": "torso", "off": [0, -0.05, -0.04]},
+    {"op": "move", "ctrl": "foot.L", "off": [0, -0.28, 0.02], "rot": [[1, 0, 0], -20], "pivot": "ankle.L"},
+    {"op": "move", "ctrl": "foot.R", "off": [0, 0.25, 0]},
+    {"op": "roll", "side": "R", "deg": 30},
+    {"op": "to", "ctrl": "pole_leg.L", "base": "knee.L", "off": [0, -0.6, 0]},
+    {"op": "to", "ctrl": "pole_leg.R", "base": "knee.R", "off": [0, -0.5, 0]},
+    {"op": "to", "ctrl": "hand.L", "base": "shoulder.L", "off": [0.08, 0.12, -0.42], "rot": [[0, 1, 0], 80]},
+    {"op": "to", "ctrl": "pole_arm.L", "base": "elbow.L", "off": [0, 0.4, -0.1]},
+    {"op": "to", "ctrl": "hand.R", "base": "shoulder.R", "off": [-0.08, -0.15, -0.40], "rot": [[0, 1, 0], -80]},
+    {"op": "to", "ctrl": "pole_arm.R", "base": "elbow.R", "off": [0, 0.4, -0.1]}
+  ]},
+  "walk_passing": {"mirror": true, "ops": [
+    {"op": "move", "ctrl": "torso", "off": [0, -0.02, 0.02]},
+    {"op": "move", "ctrl": "foot.L", "off": [0, -0.05, 0.15], "rot": [[1, 0, 0], 15], "pivot": "ankle.L"},
+    {"op": "to", "ctrl": "pole_leg.L", "base": "knee.L", "off": [0, -0.6, 0.1]},
+    {"op": "to", "ctrl": "pole_leg.R", "base": "knee.R", "off": [0, -0.6, 0]}
+  ]},
+  "crouch_deep": {"mirror": false, "ops": [
+    {"op": "move", "ctrl": "torso", "off": [0, -0.08, -0.42], "rot": [[1, 0, 0], 25], "pivot": "hips"},
+    {"op": "to", "ctrl": "pole_leg.L", "base": "knee.L", "off": [0.15, -0.7, 0]},
+    {"op": "to", "ctrl": "pole_leg.R", "base": "knee.R", "off": [-0.15, -0.7, 0]},
+    {"op": "to", "ctrl": "hand.L", "base": "shoulder.L", "off": [-0.045, -0.65, -0.565]},
+    {"op": "to", "ctrl": "hand.R", "base": "shoulder.R", "off": [0.045, -0.65, -0.565]},
+    {"op": "to", "ctrl": "pole_arm.L", "base": "elbow.L", "off": [0.2, -0.3, -0.6]},
+    {"op": "to", "ctrl": "pole_arm.R", "base": "elbow.R", "off": [-0.2, -0.3, -0.6]}
+  ]},
+  "leg_high_turned_out": {"mirror": true, "ops": [
+    {"op": "move", "ctrl": "foot.L", "off": [0.2, -0.45, 0.55], "rot": [[0, 0, 1], 45], "pivot": "ankle.L"},
+    {"op": "to", "ctrl": "pole_leg.L", "base": "knee.L", "off": [0.45, -0.35, 0.25]}
+  ]},
+  "arm_overhead": {"mirror": true, "ops": [
+    {"op": "to", "ctrl": "hand.L", "base": "shoulder.L", "off": [0.03, -0.05, 0.44], "rot": [[0, 1, 0], -90]},
+    {"op": "to", "ctrl": "pole_arm.L", "base": "elbow.L", "off": [0, 0.25, 0.25]}
+  ]},
+  "arm_across_chest": {"mirror": true, "ops": [
+    {"op": "to", "ctrl": "hand.L", "base": "shoulder.L", "off": [-0.33, -0.22, -0.12], "rot": [[0, 0, 1], 160]},
+    {"op": "to", "ctrl": "pole_arm.L", "base": "elbow.L", "off": [0, -0.25, -0.45]}
+  ]},
+  "hand_behind_back": {"mirror": true, "ops": [
+    {"op": "to", "ctrl": "hand.L", "base": "shoulder.L", "off": [-0.12, 0.2, -0.38], "rot": [[0, 1, 0], 70]},
+    {"op": "to", "ctrl": "pole_arm.L", "base": "elbow.L", "off": [0.1, 0.25, -0.3]}
+  ]},
+  "roll_fwd30": {"mirror": true, "ops": [{"op": "roll", "side": "L", "deg": 30}]},
+  "roll_fwd80": {"mirror": true, "ops": [{"op": "roll", "side": "L", "deg": 80}]},
+  "roll_back30": {"mirror": true, "ops": [{"op": "roll", "side": "L", "deg": -30}]},
+  "roll_back80": {"mirror": true, "ops": [{"op": "roll", "side": "L", "deg": -80}]},
+  "bank_posY30": {"mirror": true, "ops": [{"op": "bank", "side": "L", "deg": 30}]},
+  "bank_negY30": {"mirror": true, "ops": [{"op": "bank", "side": "L", "deg": -30}]},
+  "bank_posY80": {"mirror": true, "ops": [{"op": "bank", "side": "L", "deg": 80}]},
+  "bank_negY80": {"mirror": true, "ops": [{"op": "bank", "side": "L", "deg": -80}]}
+ },
+ "sweeps": {
+  "arm_ik_hand_twist_L": {"kind": "ik", "ctrl": "hand.L", "from": -180, "to": 270, "step": 15,
+    "base_ops": [{"op": "to", "ctrl": "hand.L", "base": "shoulder.L", "off": [0.27, -0.2, 0]},
+                 {"op": "to", "ctrl": "pole_arm.L", "base": "elbow.L", "off": [0, 0.3, 0]}],
+    "axis_bones": ["DEF-forearm.L", "DEF-hand.L"], "ref_bone": "DEF-upper_arm.L",
+    "rings": {"forearm25": [0.5275, 0.008, 1.47], "forearm50": [0.585, 0.0045, 1.47], "forearm75": [0.6425, 0.001, 1.47], "hand": [0.75, -0.003, 1.45]}},
+  "arm_fk_hand_twist_L": {"kind": "fk", "mode": "fk", "ctrl": "fk_hand.L", "axis": 1, "from": -180, "to": 270, "step": 15,
+    "base_ops": [], "axis_bones": ["DEF-forearm.L", "DEF-hand.L"], "ref_vec": [0, 0, 1],
+    "rings": {"forearm25": [0.5275, 0.008, 1.47], "forearm50": [0.585, 0.0045, 1.47], "forearm75": [0.6425, 0.001, 1.47], "hand": [0.75, -0.003, 1.45]}},
+  "arm_fk_forearm_twist_L": {"kind": "fk", "mode": "fk", "ctrl": "fk_forearm.L", "axis": 1, "from": -180, "to": 270, "step": 15,
+    "base_ops": [], "axis_bones": ["DEF-upper_arm.L", "DEF-forearm.L"], "ref_vec": [0, 0, 1],
+    "rings": {"upper25": [0.264, 0.0015, 1.47], "upper50": [0.3325, 0.006, 1.47], "upper75": [0.40, 0.009, 1.47], "forearm50": [0.585, 0.0045, 1.47]}},
+  "leg_ik_foot_yaw_L": {"kind": "ik", "ctrl": "foot.L", "from": -150, "to": 150, "step": 15,
+    "base_ops": [{"op": "move", "ctrl": "foot.L", "off": [0, 0, 0.1]}],
+    "axis_bones": ["DEF-shin.L", "DEF-foot.L"], "ref_vec": [0, -1, 0],
+    "rings": {"shin25": [0.094, -0.07, 0.396], "shin50": [0.093, -0.06, 0.29], "shin75": [0.093, -0.05, 0.19]}}
+ }
+}

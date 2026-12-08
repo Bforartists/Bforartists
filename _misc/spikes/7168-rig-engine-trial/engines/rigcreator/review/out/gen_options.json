@@ -1,0 +1,39 @@
+{
+ "defaults": {
+  "use_stretch_to_ik": true,
+  "use_pole_target": true
+ },
+ "stretch=True pole=True": {
+  "bones": 12,
+  "constraints": 6,
+  "ik": [
+   [
+    "ik_thigh.L.002",
+    true,
+    "cont_ik_thigh.L.004"
+   ]
+  ]
+ },
+ "stretch=False pole=True": {
+  "bones": 12,
+  "constraints": 6,
+  "ik": [
+   [
+    "ik_thigh.L.002",
+    false,
+    "cont_ik_thigh.L.004"
+   ]
+  ]
+ },
+ "stretch=False pole=False": {
+  "bones": 12,
+  "constraints": 6,
+  "ik": [
+   [
+    "ik_thigh.L.002",
+    false,
+    "cont_ik_thigh.L.004"
+   ]
+  ]
+ }
+}

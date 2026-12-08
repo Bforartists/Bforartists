@@ -1,0 +1,25 @@
+{
+ "kind": "tweaks",
+ "tweaks": {
+  "knee_tweak_moved_forward_50mm__mm_moved": {
+   "DEF-thigh": 0.0,
+   "DEF-thigh.twist": 0.0,
+   "DEF-shin": 50.0,
+   "DEF-shin.twist": 25.0,
+   "DEF-foot": 0.0,
+   "DEF-toe": 0.0
+  },
+  "knee_tweak_moved__tail_of_DEF-thigh.twist_mm": 50.0,
+  "ankle_tweak_moved_forward_50mm__mm_moved": {
+   "DEF-thigh": 0.0,
+   "DEF-thigh.twist": 0.0,
+   "DEF-shin": 0.0,
+   "DEF-shin.twist": 25.0,
+   "DEF-foot": 0.0,
+   "DEF-toe": 0.0
+  },
+  "ankle_tweak_moved__tail_of_DEF-shin.twist_mm": 50.0,
+  "mesh_vertex_nearest_knee_moved_mm_for_50mm_tweak": 50.05,
+  "mesh_max_vertex_moved_mm": 51.44
+ }
+}

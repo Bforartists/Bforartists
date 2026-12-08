@@ -1,0 +1,675 @@
+{
+ "id": "rigify__leg_single",
+ "variant": "ik",
+ "blender": "5.4.0 Alpha",
+ "user_keyed": {
+  "press": [
+   "{'FINISHED'}",
+   30.0
+  ],
+  "right_after": {
+   "action_assigned": false,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG LEG SingleAction": [
+     0,
+     false
+    ]
+   },
+   "switch_values": {
+    "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false
+   }
+  },
+  "reassigned_vs_before": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.001,
+   "deform_bones_unmatched": []
+  },
+  "saved_file": {
+   "actions_in_reloaded_file": 0,
+   "action_assigned": false,
+   "nla_tracks": 0,
+   "actions": {},
+   "switch_values": {
+    "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": true
+   },
+   "user_driver_present": false,
+   "user_constraint_present": false
+  }
+ },
+ "user_unkeyed": {
+  "press": [
+   "{'FINISHED'}",
+   29.0
+  ],
+  "right_after": {
+   "action_assigned": false,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG LEG SingleAction": [
+     0,
+     false
+    ]
+   },
+   "switch_values": {
+    "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false
+   }
+  },
+  "reassigned_vs_before": {
+   "deform_mm": 35.393,
+   "deform_deg": 8.867,
+   "mesh_mm": 42.841,
+   "deform_bones_unmatched": []
+  },
+  "saved_file": {
+   "actions_in_reloaded_file": 0,
+   "action_assigned": false,
+   "nla_tracks": 0,
+   "actions": {},
+   "switch_values": {
+    "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false
+   },
+   "user_driver_present": false,
+   "user_constraint_present": false
+  }
+ },
+ "user_nla": {
+  "press": [
+   "{'FINISHED'}",
+   27.6
+  ],
+  "right_after": {
+   "action_assigned": false,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG LEG SingleAction": [
+     0,
+     false
+    ]
+   },
+   "switch_values": {
+    "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false
+   }
+  },
+  "reassigned_vs_before": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.001,
+   "deform_bones_unmatched": []
+  },
+  "saved_file": {
+   "actions_in_reloaded_file": 0,
+   "action_assigned": false,
+   "nla_tracks": 0,
+   "actions": {},
+   "switch_values": {
+    "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": true
+   },
+   "user_driver_present": false,
+   "user_constraint_present": false
+  }
+ },
+ "wrap_same": {
+  "user_edits": {
+   "driver_on": "thigh_parent.L",
+   "constraint_on": "foot_ik.L"
+  },
+  "wrapper": {
+   "had_baseline": false,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 28.1,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 2,
+   "restored_examples": [
+    [
+     "prop",
+     "thigh_parent.L",
+     "FK_limb_follow"
+    ],
+    [
+     "prop",
+     "thigh_parent.L",
+     "pole_vector"
+    ]
+   ],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 1,
+   "user_constraints_recreated": 1,
+   "wrapper_total_ms": 33.1
+  },
+  "wrapper_ms_outer": 33.3,
+  "right_after": {
+   "action_assigned": true,
+   "nla_tracks": 1,
+   "actions": {
+    "RIG LEG SingleAction": [
+     1,
+     false
+    ],
+    "user_layer": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {
+    "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": true
+   }
+  },
+  "vs_before_press": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.001,
+   "deform_bones_unmatched": []
+  },
+  "nla_strip_after": [
+   [
+    "user_layer",
+    "user_layer",
+    30.0,
+    0.5
+   ]
+  ],
+  "baseline_json_kb": 38.2,
+  "saved_file": {
+   "actions_in_reloaded_file": 2,
+   "action_assigned": true,
+   "nla_tracks": 1,
+   "actions": {
+    "RIG LEG SingleAction": [
+     1,
+     false
+    ],
+    "user_layer": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {
+    "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": true
+   },
+   "curves": {
+    "fcurves": 21,
+    "resolve": 21,
+    "unresolved": []
+   },
+   "pose_vs_before_press": {
+    "deform_mm": 0.0,
+    "deform_deg": 0.0,
+    "mesh_mm": 0.001,
+    "deform_bones_unmatched": []
+   },
+   "user_driver_present": true,
+   "user_constraint_present": true
+  },
+  "wrapper_second_press": {
+   "had_baseline": true,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 26.8,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 2,
+   "restored_examples": [
+    [
+     "prop",
+     "thigh_parent.L",
+     "FK_limb_follow"
+    ],
+    [
+     "prop",
+     "thigh_parent.L",
+     "pole_vector"
+    ]
+   ],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 1,
+   "user_constraints_recreated": 1,
+   "wrapper_total_ms": 32.2
+  },
+  "second_press_vs_before": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0,
+   "deform_bones_unmatched": []
+  },
+  "press_and_wrapper_ms_x3": [
+   [
+    27.7,
+    32.5
+   ],
+   [
+    28.8,
+    33.8
+   ],
+   [
+    26.9,
+    32.5
+   ]
+  ]
+ },
+ "wrap_length": {
+  "wrapper_first": {
+   "had_baseline": false,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 28.7,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 0,
+   "restored_examples": [],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 32.7
+  },
+  "length_m": [
+   0.4252,
+   0.4677
+  ],
+  "wrapper": {
+   "had_baseline": true,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 30.0,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 1,
+   "restored_examples": [
+    [
+     "prop",
+     "thigh_parent.L",
+     "pole_vector"
+    ]
+   ],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 34.8
+  },
+  "right_after": {
+   "action_assigned": true,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG LEG SingleAction": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {
+    "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": true
+   }
+  },
+  "curves": {
+   "fcurves": 21,
+   "resolve": 21,
+   "unresolved": []
+  },
+  "vs_before_press": {
+   "deform_mm": 51.541,
+   "deform_deg": 4.785,
+   "mesh_mm": 25.007,
+   "deform_bones_unmatched": []
+  },
+  "weights_changed": 0,
+  "saved_file": {
+   "actions_in_reloaded_file": 1,
+   "action_assigned": true,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG LEG SingleAction": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {
+    "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": true
+   },
+   "curves": {
+    "fcurves": 21,
+    "resolve": 21,
+    "unresolved": []
+   },
+   "user_driver_present": false,
+   "user_constraint_present": false
+  }
+ },
+ "wrap_rename": {
+  "wrapper_first": {
+   "had_baseline": false,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 31.5,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 0,
+   "restored_examples": [],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 35.7
+  },
+  "wrapper": {
+   "had_baseline": true,
+   "metarig_renames": {
+    "thigh.L": "upper_leg.L"
+   },
+   "generated_bones_pre_renamed": 17,
+   "derived_map": {
+    "ORG-thigh.L": "ORG-upper_leg.L",
+    "MCH-thigh_parent_widget.L": "MCH-upper_leg_parent_widget.L",
+    "MCH-thigh_tweak.L.001": "MCH-upper_leg_tweak.L.001",
+    "thigh_tweak.L.001": "upper_leg_tweak.L.001",
+    "thigh_parent.L": "upper_leg_parent.L",
+    "MCH-thigh_parent.L": "MCH-upper_leg_parent.L",
+    "thigh_fk.L": "upper_leg_fk.L",
+    "MCH-thigh_ik_swing.L": "MCH-upper_leg_ik_swing.L",
+    "thigh_ik.L": "upper_leg_ik.L",
+    "VIS_thigh_ik_pole.L": "VIS_upper_leg_ik_pole.L",
+    "MCH-thigh_tweak.L": "MCH-upper_leg_tweak.L",
+    "thigh_tweak.L": "upper_leg_tweak.L",
+    "DEF-thigh.L": "DEF-upper_leg.L",
+    "DEF-thigh.L.001": "DEF-upper_leg.L.001",
+    "MCH-thigh_ik_target.L": "MCH-upper_leg_ik_target.L",
+    "MCH-thigh_ik_target.parent.L": "MCH-upper_leg_ik_target.parent.L",
+    "thigh_ik_target.L": "upper_leg_ik_target.L"
+   },
+   "press_ms": 27.7,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 1,
+   "restored_examples": [
+    [
+     "prop",
+     "upper_leg_parent.L",
+     "pole_vector"
+    ]
+   ],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 32.9
+  },
+  "right_after": {
+   "action_assigned": true,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG LEG SingleAction": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {
+    "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": "unresolved"
+   }
+  },
+  "curves": {
+   "fcurves": 21,
+   "resolve": 21,
+   "unresolved": []
+  },
+  "vs_before_press": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0,
+   "deform_bones_unmatched": []
+  },
+  "orphan_vertex_groups": {
+   "RGF LEG Single": []
+  },
+  "weights_changed": 0,
+  "saved_file": {
+   "actions_in_reloaded_file": 1,
+   "action_assigned": true,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG LEG SingleAction": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {
+    "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": "unresolved"
+   },
+   "curves": {
+    "fcurves": 21,
+    "resolve": 21,
+    "unresolved": []
+   },
+   "pose_vs_before_press": {
+    "deform_mm": 0.0,
+    "deform_deg": 0.0,
+    "mesh_mm": 0.0,
+    "deform_bones_unmatched": []
+   },
+   "user_driver_present": false,
+   "user_constraint_present": false
+  }
+ },
+ "wrap_add": {
+  "wrapper_first": {
+   "had_baseline": false,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 31.0,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 0,
+   "restored_examples": [],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 35.1
+  },
+  "wrapper": {
+   "had_baseline": true,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 33.5,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 1,
+   "restored_examples": [
+    [
+     "prop",
+     "thigh_parent.L",
+     "pole_vector"
+    ]
+   ],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 38.7
+  },
+  "right_after": {
+   "action_assigned": true,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG LEG SingleAction": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {
+    "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": true
+   }
+  },
+  "vs_before_press": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0,
+   "deform_bones_unmatched": []
+  },
+  "weights_changed": 0,
+  "new_def_has_group": [
+   false
+  ],
+  "saved_file": {
+   "actions_in_reloaded_file": 1,
+   "action_assigned": true,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG LEG SingleAction": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {
+    "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": true
+   },
+   "curves": {
+    "fcurves": 21,
+    "resolve": 21,
+    "unresolved": []
+   },
+   "pose_vs_before_press": {
+    "deform_mm": 0.0,
+    "deform_deg": 0.0,
+    "mesh_mm": 0.0,
+    "deform_bones_unmatched": []
+   },
+   "user_driver_present": false,
+   "user_constraint_present": false
+  }
+ },
+ "wrap_threeway": {
+  "wrapper_first": {
+   "had_baseline": false,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 28.2,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 0,
+   "restored_examples": [],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 32.1
+  },
+  "before": {
+   "DEF-thigh.L": 10,
+   "DEF-shin.L": 2
+  },
+  "wrapper": {
+   "had_baseline": true,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 28.0,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 2,
+   "restored_examples": [
+    [
+     "bone",
+     "DEF-shin.L",
+     "bbone_segments"
+    ],
+    [
+     "prop",
+     "thigh_parent.L",
+     "pole_vector"
+    ]
+   ],
+   "conflicts_kept_user_value": [
+    [
+     "bone",
+     "DEF-shin.L",
+     "bbone_segments"
+    ]
+   ],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 32.8
+  },
+  "after": {
+   "DEF-thigh.L": 4,
+   "DEF-shin.L": 2
+  },
+  "expected": {
+   "DEF-thigh.L": 4,
+   "DEF-shin.L": 2
+  }
+ },
+ "wrap_twoway_param_change": {
+  "wrapper_first": {
+   "had_baseline": false,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 29.7,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 0,
+   "restored_examples": [],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 33.7
+  },
+  "before": {
+   "DEF-thigh.L": 10,
+   "DEF-shin.L": 2
+  },
+  "wrapper": {
+   "had_baseline": false,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 27.9,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 5,
+   "restored_examples": [
+    [
+     "bone",
+     "DEF-thigh.L",
+     "bbone_segments"
+    ],
+    [
+     "bone",
+     "DEF-thigh.L.001",
+     "bbone_segments"
+    ],
+    [
+     "bone",
+     "DEF-shin.L",
+     "bbone_segments"
+    ],
+    [
+     "bone",
+     "DEF-shin.L.001",
+     "bbone_segments"
+    ],
+    [
+     "prop",
+     "thigh_parent.L",
+     "pole_vector"
+    ]
+   ],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 32.4
+  },
+  "after": {
+   "DEF-thigh.L": 10,
+   "DEF-shin.L": 2
+  },
+  "expected": {
+   "DEF-thigh.L": 4,
+   "DEF-shin.L": 2
+  }
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "stretch_to_constraints": 207,
+ "zero_rest_length_in_file": 0,
+ "press_at_frame_1": {
+  "changed": 204,
+  "deform_vs_before": [
+   0.006,
+   0,
+   [
+    11,
+    "def_mouth_DOWN_R.002"
+   ]
+  ],
+  "largest_changes_mm": [
+   [
+    "def_mouth_UP_L.003/Stretch To",
+    12.488,
+    12.492
+   ],
+   [
+    "def_subeyelids_UP_R.001/Stretch To",
+    16.633,
+    16.631
+   ],
+   [
+    "def_subeyelids_UP_L.001/Stretch To",
+    16.633,
+    16.631
+   ],
+   [
+    "def_mouth_UP_L.002/Stretch To",
+    12.432,
+    12.43
+   ],
+   [
+    "def_mouth_DOWN_L.002/Stretch To",
+    11.988,
+    11.989
+   ],
+   [
+    "def_medface_DOWN.001/Stretch To",
+    54.036,
+    54.035
+   ],
+   [
+    "def_ear_R.004/Stretch To",
+    21.62,
+    21.622
+   ],
+   [
+    "def_ear_L.004/Stretch To",
+    21.62,
+    21.622
+   ]
+  ]
+ },
+ "press_at_frame_21": {
+  "changed": 206,
+  "deform_vs_before": [
+   9.084,
+   0,
+   [
+    1,
+    "def_leg_DOWN_L.002"
+   ]
+  ],
+  "largest_changes_mm": [
+   [
+    "subpoleleg_R/Stretch To",
+    636.988,
+    477.676
+   ],
+   [
+    "subpoleleg_L/Stretch To",
+    636.988,
+    480.654
+   ],
+   [
+    "subpolearm_R/Stretch To",
+    498.983,
+    372.923
+   ],
+   [
+    "subpolearm_L/Stretch To",
+    498.983,
+    386.408
+   ],
+   [
+    "C_subleg_L.002/Stretch To",
+    415.948,
+    398.543
+   ],
+   [
+    "subleg_L.002/Stretch To",
+    415.948,
+    398.543
+   ],
+   [
+    "subleg_L.001/Stretch To",
+    425.174,
+    408.155
+   ],
+   [
+    "C_subleg_L.001/Stretch To",
+    425.174,
+    408.155
+   ]
+  ]
+ },
+ "press_at_frame_11": {
+  "changed": 207,
+  "deform_vs_before": [
+   5.717,
+   0,
+   [
+    1,
+    "def_leg_DOWN_L.002"
+   ]
+  ],
+  "largest_changes_mm": [
+   [
+    "subpoleleg_L/Stretch To",
+    636.988,
+    520.839
+   ],
+   [
+    "subpoleleg_R/Stretch To",
+    636.988,
+    534.573
+   ],
+   [
+    "subpolearm_L/Stretch To",
+    498.983,
+    404.918
+   ],
+   [
+    "subpolearm_R/Stretch To",
+    498.983,
+    407.539
+   ],
+   [
+    "C_subleg_L.002/Stretch To",
+    415.948,
+    404.821
+   ],
+   [
+    "subleg_L.002/Stretch To",
+    415.948,
+    404.821
+   ],
+   [
+    "subleg_L.001/Stretch To",
+    425.174,
+    414.158
+   ],
+   [
+    "C_subleg_L.001/Stretch To",
+    425.174,
+    414.158
+   ]
+  ]
+ }
+}

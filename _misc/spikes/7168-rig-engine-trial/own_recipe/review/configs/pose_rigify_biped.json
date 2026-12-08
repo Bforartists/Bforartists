@@ -1,0 +1,93 @@
+{
+ "armature": "RIG BIPED Light",
+ "mesh": "RGF BIPED Light",
+ "poses": "<work>/own_recipe/review/configs/poses_biped.json",
+ "hips": [
+  0,
+  0.02,
+  0.96
+ ],
+ "settings": [
+  {
+   "path": "pose.bones[\"thigh_parent.L\"][\"IK_FK\"]",
+   "value": 0.0
+  },
+  {
+   "path": "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]",
+   "value": true
+  },
+  {
+   "path": "pose.bones[\"thigh_parent.L\"][\"IK_Stretch\"]",
+   "value": 0.0
+  },
+  {
+   "path": "pose.bones[\"upper_arm_parent.L\"][\"IK_FK\"]",
+   "value": 0.0
+  },
+  {
+   "path": "pose.bones[\"upper_arm_parent.L\"][\"pole_vector\"]",
+   "value": true
+  },
+  {
+   "path": "pose.bones[\"upper_arm_parent.L\"][\"IK_Stretch\"]",
+   "value": 0.0
+  },
+  {
+   "path": "pose.bones[\"thigh_parent.R\"][\"IK_FK\"]",
+   "value": 0.0
+  },
+  {
+   "path": "pose.bones[\"thigh_parent.R\"][\"pole_vector\"]",
+   "value": true
+  },
+  {
+   "path": "pose.bones[\"thigh_parent.R\"][\"IK_Stretch\"]",
+   "value": 0.0
+  },
+  {
+   "path": "pose.bones[\"upper_arm_parent.R\"][\"IK_FK\"]",
+   "value": 0.0
+  },
+  {
+   "path": "pose.bones[\"upper_arm_parent.R\"][\"pole_vector\"]",
+   "value": true
+  },
+  {
+   "path": "pose.bones[\"upper_arm_parent.R\"][\"IK_Stretch\"]",
+   "value": 0.0
+  }
+ ],
+ "settings_fk": [
+  {
+   "path": "pose.bones[\"upper_arm_parent.L\"][\"IK_FK\"]",
+   "value": 1.0
+  },
+  {
+   "path": "pose.bones[\"upper_arm_parent.R\"][\"IK_FK\"]",
+   "value": 1.0
+  }
+ ],
+ "ctrl": {
+  "torso": "torso",
+  "foot.L": "foot_ik.L",
+  "pole_leg.L": "thigh_ik_target.L",
+  "roll.L": "foot_heel_ik.L",
+  "hand.L": "hand_ik.L",
+  "pole_arm.L": "upper_arm_ik_target.L",
+  "fk_hand.L": "hand_fk.L",
+  "fk_forearm.L": "forearm_fk.L",
+  "foot.R": "foot_ik.R",
+  "pole_leg.R": "thigh_ik_target.R",
+  "roll.R": "foot_heel_ik.R",
+  "hand.R": "hand_ik.R",
+  "pole_arm.R": "upper_arm_ik_target.R",
+  "fk_hand.R": "hand_fk.R",
+  "fk_forearm.R": "forearm_fk.R"
+ },
+ "bank": {
+  "ctrl": "foot_heel_ik.{S}",
+  "how": "local",
+  "axis": 1,
+  "sign": 1
+ }
+}

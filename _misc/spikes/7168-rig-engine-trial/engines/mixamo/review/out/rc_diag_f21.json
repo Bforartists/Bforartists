@@ -1,0 +1,152 @@
+{
+ "addon": true,
+ "drivers_before": {
+  "pose.bones[\"mixamorig:LeftUpLeg\"].constraints[\"FK_follow\"].influence": [
+   true,
+   0.0
+  ],
+  "pose.bones[\"mixamorig:LeftLeg\"].constraints[\"FK_follow\"].influence": [
+   true,
+   0.0
+  ],
+  "pose.bones[\"mixamorig:LeftFoot\"].constraints[\"FK_follow\"].influence": [
+   true,
+   0.0
+  ]
+ },
+ "drivers_invalid_after": 0,
+ "drivers_after_sample": {
+  "pose.bones[\"mixamorig:LeftUpLeg\"].constraints[\"FK_follow\"].influence": [
+   true,
+   0.0
+  ],
+  "pose.bones[\"mixamorig:LeftLeg\"].constraints[\"FK_follow\"].influence": [
+   true,
+   0.0
+  ],
+  "pose.bones[\"mixamorig:LeftFoot\"].constraints[\"FK_follow\"].influence": [
+   true,
+   0.0
+  ]
+ },
+ "deform_change": {
+  "mm": 59.7132,
+  "deg": 23.915,
+  "worst": [
+   [
+    "mixamorig:RightLeg",
+    59.713
+   ],
+   [
+    "mixamorig:LeftLeg",
+    30.281
+   ],
+   [
+    "mixamorig:LeftForeArm",
+    24.473
+   ]
+  ]
+ },
+ "deform_change_after_revalidating_drivers": {
+  "mm": 59.7132,
+  "deg": 23.915,
+  "worst": [
+   [
+    "mixamorig:RightLeg",
+    59.713
+   ],
+   [
+    "mixamorig:LeftLeg",
+    30.281
+   ],
+   [
+    "mixamorig:LeftForeArm",
+    24.473
+   ]
+  ]
+ },
+ "constraint_changes": [
+  [
+   "pole_angle",
+   [
+    "Leg_IK_Left",
+    "IK"
+   ],
+   89.996,
+   82.086
+  ],
+  [
+   "pole_angle",
+   [
+    "Leg_IK_Right",
+    "IK"
+   ],
+   90.004,
+   66.253
+  ],
+  [
+   "new",
+   [
+    "Toe02_Left",
+    "FK_Rot_follow"
+   ]
+  ],
+  [
+   "childof_inverse",
+   [
+    "Ctrl_LegPole_IK_Left",
+    "Child Of"
+   ],
+   155.77
+  ],
+  [
+   "new",
+   [
+    "Toe02_Right",
+    "FK_Rot_follow"
+   ]
+  ],
+  [
+   "childof_inverse",
+   [
+    "Ctrl_LegPole_IK_Right",
+    "Child Of"
+   ],
+   100.0
+  ],
+  [
+   "childof_inverse",
+   [
+    "Ctrl_ArmPole_IK_Left",
+    "Child Of"
+   ],
+   50.0
+  ],
+  [
+   "childof_inverse",
+   [
+    "Ctrl_ArmPole_IK_Right",
+    "Child Of"
+   ],
+   50.0
+  ]
+ ],
+ "deform_change_after_restoring_pole_angles_and_childof_inverses": {
+  "mm": 0.0038,
+  "deg": 0.0,
+  "worst": [
+   [
+    "mixamorig:LeftLeg",
+    0.004
+   ],
+   [
+    "mixamorig:Hips",
+    0
+   ],
+   [
+    "mixamorig:Spine",
+    0
+   ]
+  ]
+ }
+}

@@ -1,0 +1,197 @@
+{
+ "id": "arp__leg_single",
+ "case": "rename_ref:thigh_ref.l",
+ "variant": "ik",
+ "addon_enabled": true,
+ "enable_ms": 81.9,
+ "before": {
+  "counts": {
+   "bones": 85,
+   "deform": 21,
+   "ref": 21,
+   "constraints": 59,
+   "ik": 2,
+   "drivers": 53,
+   "bbone_bones": 7
+  },
+  "action": "ARP RIG LEG SingleAction",
+  "users": 1,
+  "fcurves": 13
+ },
+ "steps": [],
+ "renamed": [
+  "thigh_ref.l",
+  "thigh_ref_RENAMED.l"
+ ],
+ "fcurves_after_rename_before_press": [
+  13,
+  0
+ ],
+ "press": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 48.0
+ },
+ "after": {
+  "same_object": true,
+  "action_assigned": true,
+  "action_users": 1,
+  "counts": {
+   "bones": 85,
+   "deform": 21,
+   "ref": 21,
+   "constraints": 59,
+   "ik": 2,
+   "drivers": 53,
+   "bbone_bones": 7
+  },
+  "fcurves_total_unresolved": [
+   13,
+   0,
+   []
+  ],
+  "switch_at_f21_before_after": {
+   "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ]
+  },
+  "deform_gone": [],
+  "deform_new": [],
+  "deform_pose_vs_before": {
+   "max_mm": 0.0,
+   "max_deg": 0.0396,
+   "names_missing_or_new": [],
+   "n_missing_or_new": 0,
+   "worst": [
+    [
+     "c_toes_ring2.l",
+     0,
+     0.04
+    ],
+    [
+     "c_toes_ring3.l",
+     0,
+     0.04
+    ],
+    [
+     "c_toes_ring1.l",
+     0,
+     0.04
+    ],
+    [
+     "leg_twist.l",
+     0.0,
+     0
+    ],
+    [
+     "thigh_stretch.l",
+     0,
+     0
+    ]
+   ]
+  },
+  "mesh_vs_before_f21_mm": 0.001,
+  "weights": {
+   "ARP LEG Single": {
+    "entries_before": 374,
+    "entries_after": 374,
+    "changed": 0,
+    "groups_before": 18,
+    "groups_after": 18,
+    "groups_gone": [],
+    "groups_new": []
+   }
+  },
+  "actions_in_saved_copy": [
+   "ARP RIG LEG SingleAction"
+  ],
+  "rest_deform_joint_move_mm_max": 0.0,
+  "old_name_back": false,
+  "renamed_still_there": true,
+  "renamed_bone_constraints": [],
+  "renamed_bone_parent": null,
+  "renamed_used_by": []
+ },
+ "wrapper_press": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 63.9
+ },
+ "after_wrapper": {
+  "same_object": true,
+  "action_assigned": true,
+  "action_users": 1,
+  "counts": {
+   "bones": 85,
+   "deform": 21,
+   "ref": 21,
+   "constraints": 59,
+   "ik": 2,
+   "drivers": 53,
+   "bbone_bones": 7
+  },
+  "fcurves_total_unresolved": [
+   13,
+   0,
+   []
+  ],
+  "switch_at_f21_before_after": {
+   "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ]
+  },
+  "deform_gone": [],
+  "deform_new": [],
+  "deform_pose_vs_before": {
+   "max_mm": 0.0,
+   "max_deg": 0.0396,
+   "names_missing_or_new": [],
+   "n_missing_or_new": 0,
+   "worst": [
+    [
+     "c_toes_ring2.l",
+     0,
+     0.04
+    ],
+    [
+     "c_toes_ring3.l",
+     0,
+     0.04
+    ],
+    [
+     "c_toes_ring1.l",
+     0,
+     0.04
+    ],
+    [
+     "leg_twist.l",
+     0.0,
+     0
+    ],
+    [
+     "thigh_stretch.l",
+     0,
+     0
+    ]
+   ]
+  },
+  "mesh_vs_before_f21_mm": 0.001,
+  "weights": {
+   "ARP LEG Single": {
+    "entries_before": 374,
+    "entries_after": 374,
+    "changed": 0,
+    "groups_before": 18,
+    "groups_after": 18,
+    "groups_gone": [],
+    "groups_new": []
+   }
+  },
+  "actions_in_saved_copy": [
+   "ARP RIG LEG SingleAction"
+  ],
+  "rest_deform_joint_move_mm_max": 0.0
+ }
+}

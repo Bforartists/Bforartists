@@ -1,0 +1,23 @@
+{
+ "rotation_mode": [
+  [
+   "chest",
+   "XYZ",
+   "QUATERNION"
+  ],
+  [
+   "head",
+   "XYZ",
+   "QUATERNION"
+  ]
+ ],
+ "bbone_segments": [],
+ "head_tail_moved_mm": [],
+ "deform": [],
+ "lock_rot": [],
+ "custom_shape": [],
+ "only_before": [],
+ "only_after": [],
+ "rest_mesh_max_move_mm": 0.001,
+ "rest_mesh_verts_moved": 0
+}

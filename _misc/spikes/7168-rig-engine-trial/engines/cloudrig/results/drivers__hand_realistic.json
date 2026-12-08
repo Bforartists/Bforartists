@@ -1,0 +1,4885 @@
+[
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.L\"].bbone_scalein",
+"bone": "DEF-UpperArm_1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-UpperArm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-UpperArm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.L\"].bbone_scalein",
+"bone": "DEF-UpperArm_1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-UpperArm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-UpperArm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.L\"].bbone_scaleout",
+"bone": "DEF-UpperArm_1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-H-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.L\"].bbone_scaleout",
+"bone": "DEF-UpperArm_1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-H-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.L\"].bbone_easein",
+"bone": "DEF-UpperArm_1.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-UpperArm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-UpperArm_1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-UpperArm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_1.L\"].bbone_easeout",
+"bone": "DEF-UpperArm_1.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.L\"].bbone_scalein",
+"bone": "DEF-UpperArm_2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-H-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.L\"].bbone_scalein",
+"bone": "DEF-UpperArm_2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-H-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.L\"].bbone_scaleout",
+"bone": "DEF-UpperArm_2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.L\"].bbone_scaleout",
+"bone": "DEF-UpperArm_2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.L\"].bbone_easein",
+"bone": "DEF-UpperArm_2.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-UpperArm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-UpperArm_2.L\"].bbone_easeout",
+"bone": "DEF-UpperArm_2.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.L\"].bbone_scalein",
+"bone": "DEF-Forearm_1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.L\"].bbone_scalein",
+"bone": "DEF-Forearm_1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.L\"].bbone_scaleout",
+"bone": "DEF-Forearm_1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-H-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.L\"].bbone_scaleout",
+"bone": "DEF-Forearm_1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-H-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.L\"].bbone_easein",
+"bone": "DEF-Forearm_1.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_1.L\"].bbone_easeout",
+"bone": "DEF-Forearm_1.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.L\"].bbone_scalein",
+"bone": "DEF-Forearm_2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-H-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.L\"].bbone_scalein",
+"bone": "DEF-Forearm_2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-H-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.L\"].bbone_scaleout",
+"bone": "DEF-Forearm_2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Hand.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.L\"].bbone_scaleout",
+"bone": "DEF-Forearm_2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Hand.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.L\"].bbone_easein",
+"bone": "DEF-Forearm_2.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Forearm_2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Forearm_2.L\"].bbone_easeout",
+"bone": "DEF-Forearm_2.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.L\"].bbone_scalein",
+"bone": "DEF-Hand.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Hand.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.L\"].bbone_scalein",
+"bone": "DEF-Hand.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Hand.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.L\"].bbone_scaleout",
+"bone": "DEF-Hand.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Hand1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Hand1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.L\"].bbone_scaleout",
+"bone": "DEF-Hand.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Hand1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Hand1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.L\"].bbone_easein",
+"bone": "DEF-Hand.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Hand.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Hand.L\"].bbone_easeout",
+"bone": "DEF-Hand.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Hand1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Hand1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Hand1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-HNG-UpperArm.L\"].constraints[\"Armature (FK Hinge)\"].targets[0].weight",
+"bone": "FK-HNG-UpperArm.L",
+"con": "Armature (FK Hinge)",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"fk_hinge_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"FK-HNG-UpperArm.L\"].constraints[\"Armature (FK Hinge)\"].targets[1].weight",
+"bone": "FK-HNG-UpperArm.L",
+"con": "Armature (FK Hinge)",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"fk_hinge_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-POLE-Arm.L\"].constraints[\"Armature\"].targets[0].weight",
+"bone": "P-POLE-Arm.L",
+"con": "Armature",
+"prop": "targets[0].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-0)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_pole_follow_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"P-POLE-Arm.L\"].constraints[\"Armature\"].targets[1].weight",
+"bone": "P-POLE-Arm.L",
+"con": "Armature",
+"prop": "targets[1].weight",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-abs(parent-1)",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_pole_follow_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"UpperArm.L\"].constraints[\"Copy Transforms IK\"].influence",
+"bone": "UpperArm.L",
+"con": "Copy Transforms IK",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"UpperArm.L\"].constraints[\"Limit Scale\"].influence",
+"bone": "UpperArm.L",
+"con": "Limit Scale",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Forearm.L\"].constraints[\"Copy Transforms IK\"].influence",
+"bone": "Forearm.L",
+"con": "Copy Transforms IK",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Forearm.L\"].constraints[\"Limit Scale\"].influence",
+"bone": "Forearm.L",
+"con": "Limit Scale",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"Hand.L\"].constraints[\"Copy Transforms IK\"].influence",
+"bone": "Hand.L",
+"con": "Copy Transforms IK",
+"prop": "influence",
+"index": 0,
+"type": "SUM",
+"expr": "1.0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"STR-UpperArm_1.L\"].constraints[\"Transformation (Counter-Rotate)\"].to_min_y_rot",
+"bone": "STR-UpperArm_1.L",
+"con": "Transformation (Counter-Rotate)",
+"prop": "to_min_y_rot",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "-var",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "UpperArm.L",
+"path": "",
+"ttype": "ROT_Y",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"LINE-POLE-Arm.L\"].hide",
+"bone": "LINE-POLE-Arm.L",
+"con": null,
+"prop": "hide",
+"index": 0,
+"type": "SUM",
+"expr": "False",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "",
+"path": "pose.bones[\"POLE-Arm.L\"].hide",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-UpperArm.L\"].ik_stretch",
+"bone": "IK-M-UpperArm.L",
+"con": null,
+"prop": "ik_stretch",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "var*0.001 if var > 0 else 0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_stretch_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-Forearm.L\"].ik_stretch",
+"bone": "IK-M-Forearm.L",
+"con": null,
+"prop": "ik_stretch",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "var*0.001 if var > 0 else 0",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_stretch_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-Hand.L\"].constraints[\"Limit Distance\"].influence",
+"bone": "IK-M-Hand.L",
+"con": "Limit Distance",
+"prop": "influence",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "1-var",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "",
+"path": "pose.bones[\"Properties\"][\"ik_stretch_left_arm\"]",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"IK-M-Hand.L\"].constraints[\"Limit Distance\"].distance",
+"bone": "IK-M-Hand.L",
+"con": "Limit Distance",
+"prop": "distance",
+"index": 0,
+"type": "SUM",
+"expr": "0.078",
+"vars": [
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "",
+"path": "pose.bones[\"SCALE-UpperArm.L\"].length",
+"ttype": null,
+"space": null
+},
+{
+"type": "SINGLE_PROP",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "",
+"path": "pose.bones[\"SCALE-Forearm.L\"].length",
+"ttype": null,
+"space": null
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb1.L\"].bbone_scalein",
+"bone": "DEF-Finger_Thumb1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Thumb1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb1.L\"].bbone_scalein",
+"bone": "DEF-Finger_Thumb1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Thumb1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb1.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Thumb1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Thumb2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb1.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Thumb1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Thumb2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb1.L\"].bbone_easein",
+"bone": "DEF-Finger_Thumb1.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb1.L\"].bbone_easeout",
+"bone": "DEF-Finger_Thumb1.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb2.L\"].bbone_scalein",
+"bone": "DEF-Finger_Thumb2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Thumb2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb2.L\"].bbone_scalein",
+"bone": "DEF-Finger_Thumb2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Thumb2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb2.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Thumb2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Thumb3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb2.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Thumb2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Thumb3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb2.L\"].bbone_easein",
+"bone": "DEF-Finger_Thumb2.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb2.L\"].bbone_easeout",
+"bone": "DEF-Finger_Thumb2.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb3.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb3.L\"].bbone_scalein",
+"bone": "DEF-Finger_Thumb3.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Thumb3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb3.L\"].bbone_scalein",
+"bone": "DEF-Finger_Thumb3.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Thumb3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb3.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Thumb3.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb4.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Thumb4.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb3.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Thumb3.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb4.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Thumb4.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb3.L\"].bbone_easein",
+"bone": "DEF-Finger_Thumb3.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb3.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Thumb3.L\"].bbone_easeout",
+"bone": "DEF-Finger_Thumb3.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb4.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb4.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Thumb4.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index_Carpal.L\"].bbone_scalein",
+"bone": "DEF-Finger_Index_Carpal.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index_Carpal.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Index_Carpal.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index_Carpal.L\"].bbone_scalein",
+"bone": "DEF-Finger_Index_Carpal.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index_Carpal.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Index_Carpal.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index_Carpal.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Index_Carpal.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Index1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index_Carpal.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Index_Carpal.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Index1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index_Carpal.L\"].bbone_easein",
+"bone": "DEF-Finger_Index_Carpal.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index_Carpal.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index_Carpal.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index_Carpal.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index_Carpal.L\"].bbone_easeout",
+"bone": "DEF-Finger_Index_Carpal.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index1.L\"].bbone_scalein",
+"bone": "DEF-Finger_Index1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Index1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index1.L\"].bbone_scalein",
+"bone": "DEF-Finger_Index1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Index1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index1.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Index1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Index2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index1.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Index1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Index2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index1.L\"].bbone_easein",
+"bone": "DEF-Finger_Index1.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index1.L\"].bbone_easeout",
+"bone": "DEF-Finger_Index1.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index2.L\"].bbone_scalein",
+"bone": "DEF-Finger_Index2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Index2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index2.L\"].bbone_scalein",
+"bone": "DEF-Finger_Index2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Index2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index2.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Index2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Index3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index2.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Index2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Index3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index2.L\"].bbone_easein",
+"bone": "DEF-Finger_Index2.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index2.L\"].bbone_easeout",
+"bone": "DEF-Finger_Index2.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index3.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index3.L\"].bbone_scalein",
+"bone": "DEF-Finger_Index3.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Index3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index3.L\"].bbone_scalein",
+"bone": "DEF-Finger_Index3.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Index3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index3.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Index3.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index4.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Index4.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index3.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Index3.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index4.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Index4.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index3.L\"].bbone_easein",
+"bone": "DEF-Finger_Index3.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index3.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Index3.L\"].bbone_easeout",
+"bone": "DEF-Finger_Index3.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index4.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index4.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Index4.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle_Carpal.L\"].bbone_scalein",
+"bone": "DEF-Finger_Middle_Carpal.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle_Carpal.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Middle_Carpal.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle_Carpal.L\"].bbone_scalein",
+"bone": "DEF-Finger_Middle_Carpal.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle_Carpal.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Middle_Carpal.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle_Carpal.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Middle_Carpal.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Middle1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle_Carpal.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Middle_Carpal.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Middle1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle_Carpal.L\"].bbone_easein",
+"bone": "DEF-Finger_Middle_Carpal.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle_Carpal.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle_Carpal.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle_Carpal.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle_Carpal.L\"].bbone_easeout",
+"bone": "DEF-Finger_Middle_Carpal.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle1.L\"].bbone_scalein",
+"bone": "DEF-Finger_Middle1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Middle1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle1.L\"].bbone_scalein",
+"bone": "DEF-Finger_Middle1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Middle1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle1.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Middle1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Middle2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle1.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Middle1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Middle2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle1.L\"].bbone_easein",
+"bone": "DEF-Finger_Middle1.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle1.L\"].bbone_easeout",
+"bone": "DEF-Finger_Middle1.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle2.L\"].bbone_scalein",
+"bone": "DEF-Finger_Middle2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Middle2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle2.L\"].bbone_scalein",
+"bone": "DEF-Finger_Middle2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Middle2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle2.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Middle2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Middle3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle2.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Middle2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Middle3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle2.L\"].bbone_easein",
+"bone": "DEF-Finger_Middle2.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle2.L\"].bbone_easeout",
+"bone": "DEF-Finger_Middle2.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle3.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle3.L\"].bbone_scalein",
+"bone": "DEF-Finger_Middle3.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Middle3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle3.L\"].bbone_scalein",
+"bone": "DEF-Finger_Middle3.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Middle3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle3.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Middle3.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle4.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Middle4.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle3.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Middle3.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle4.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Middle4.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle3.L\"].bbone_easein",
+"bone": "DEF-Finger_Middle3.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle3.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Middle3.L\"].bbone_easeout",
+"bone": "DEF-Finger_Middle3.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle4.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle4.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Middle4.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring_Carpal.L\"].bbone_scalein",
+"bone": "DEF-Finger_Ring_Carpal.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring_Carpal.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Ring_Carpal.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring_Carpal.L\"].bbone_scalein",
+"bone": "DEF-Finger_Ring_Carpal.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring_Carpal.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Ring_Carpal.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring_Carpal.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Ring_Carpal.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Ring1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring_Carpal.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Ring_Carpal.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Ring1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring_Carpal.L\"].bbone_easein",
+"bone": "DEF-Finger_Ring_Carpal.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring_Carpal.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring_Carpal.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring_Carpal.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring_Carpal.L\"].bbone_easeout",
+"bone": "DEF-Finger_Ring_Carpal.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring1.L\"].bbone_scalein",
+"bone": "DEF-Finger_Ring1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Ring1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring1.L\"].bbone_scalein",
+"bone": "DEF-Finger_Ring1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Ring1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring1.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Ring1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Ring2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring1.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Ring1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Ring2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring1.L\"].bbone_easein",
+"bone": "DEF-Finger_Ring1.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring1.L\"].bbone_easeout",
+"bone": "DEF-Finger_Ring1.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring2.L\"].bbone_scalein",
+"bone": "DEF-Finger_Ring2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Ring2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring2.L\"].bbone_scalein",
+"bone": "DEF-Finger_Ring2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Ring2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring2.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Ring2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Ring3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring2.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Ring2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Ring3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring2.L\"].bbone_easein",
+"bone": "DEF-Finger_Ring2.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring2.L\"].bbone_easeout",
+"bone": "DEF-Finger_Ring2.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring3.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring3.L\"].bbone_scalein",
+"bone": "DEF-Finger_Ring3.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Ring3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring3.L\"].bbone_scalein",
+"bone": "DEF-Finger_Ring3.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Ring3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring3.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Ring3.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring4.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Ring4.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring3.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Ring3.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring4.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Ring4.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring3.L\"].bbone_easein",
+"bone": "DEF-Finger_Ring3.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring3.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Ring3.L\"].bbone_easeout",
+"bone": "DEF-Finger_Ring3.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring4.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring4.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Ring4.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky_Carpal.L\"].bbone_scalein",
+"bone": "DEF-Finger_Pinky_Carpal.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky_Carpal.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Pinky_Carpal.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky_Carpal.L\"].bbone_scalein",
+"bone": "DEF-Finger_Pinky_Carpal.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky_Carpal.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Pinky_Carpal.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky_Carpal.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Pinky_Carpal.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Pinky1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky_Carpal.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Pinky_Carpal.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Pinky1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky_Carpal.L\"].bbone_easein",
+"bone": "DEF-Finger_Pinky_Carpal.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky_Carpal.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky_Carpal.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky_Carpal.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky_Carpal.L\"].bbone_easeout",
+"bone": "DEF-Finger_Pinky_Carpal.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky1.L\"].bbone_scalein",
+"bone": "DEF-Finger_Pinky1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Pinky1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky1.L\"].bbone_scalein",
+"bone": "DEF-Finger_Pinky1.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Pinky1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky1.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Pinky1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Pinky2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky1.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Pinky1.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Pinky2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky1.L\"].bbone_easein",
+"bone": "DEF-Finger_Pinky1.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky1.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky1.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky1.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky1.L\"].bbone_easeout",
+"bone": "DEF-Finger_Pinky1.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky2.L\"].bbone_scalein",
+"bone": "DEF-Finger_Pinky2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Pinky2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky2.L\"].bbone_scalein",
+"bone": "DEF-Finger_Pinky2.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Pinky2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky2.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Pinky2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Pinky3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky2.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Pinky2.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Pinky3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky2.L\"].bbone_easein",
+"bone": "DEF-Finger_Pinky2.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky2.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky2.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky2.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky2.L\"].bbone_easeout",
+"bone": "DEF-Finger_Pinky2.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky3.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky3.L\"].bbone_scalein",
+"bone": "DEF-Finger_Pinky3.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Pinky3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky3.L\"].bbone_scalein",
+"bone": "DEF-Finger_Pinky3.L",
+"con": null,
+"prop": "bbone_scalein",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Pinky3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky3.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Pinky3.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky4.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Pinky4.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky3.L\"].bbone_scaleout",
+"bone": "DEF-Finger_Pinky3.L",
+"con": null,
+"prop": "bbone_scaleout",
+"index": 2,
+"type": "SCRIPTED",
+"expr": "scale_1 * scale_2",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky4.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "P-STR-Finger_Pinky4.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky3.L\"].bbone_easein",
+"bone": "DEF-Finger_Pinky3.L",
+"con": null,
+"prop": "bbone_easein",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky3.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky3.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky3.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+},
+{
+"where": "object",
+"data_path": "pose.bones[\"DEF-Finger_Pinky3.L\"].bbone_easeout",
+"bone": "DEF-Finger_Pinky3.L",
+"con": null,
+"prop": "bbone_easeout",
+"index": 0,
+"type": "SCRIPTED",
+"expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+"vars": [
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky4.L",
+"path": "",
+"ttype": "SCALE_X",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky4.L",
+"path": "",
+"ttype": "SCALE_Y",
+"space": "LOCAL_SPACE"
+},
+{
+"type": "TRANSFORMS",
+"id": "CLOUD RIG Hand - Realistic",
+"bone": "STR-Finger_Pinky4.L",
+"path": "",
+"ttype": "SCALE_Z",
+"space": "LOCAL_SPACE"
+}
+],
+"mods": 0
+}
+]

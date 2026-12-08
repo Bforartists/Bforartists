@@ -1,0 +1,200 @@
+{
+ "ik": [
+  {
+   "ctl": "c_foot_ik.l locZ 0.15",
+   "moved": {
+    "thigh_twist.l": {
+     "rot_deg_world": [
+      -31.3,
+      -3.1,
+      -0.1
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    },
+    "leg_stretch.l": {
+     "rot_deg_world": [
+      32.6,
+      3.2,
+      0.1
+     ],
+     "move_mm": [
+      22,
+      -219,
+      69
+     ]
+    },
+    "foot.l": {
+     "rot_deg_world": [
+      -0.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      150
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_foot_ik.l rotX -25",
+   "moved": {
+    "leg_stretch.l": {
+     "rot_deg_world": [
+      0.0,
+      0.0,
+      -1.3
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    },
+    "foot.l": {
+     "rot_deg_world": [
+      25.0,
+      0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_leg_pole.l locZ 0.1",
+   "moved": {
+    "thigh_twist.l": {
+     "rot_deg_world": [
+      0.1,
+      -0.6,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    },
+    "leg_stretch.l": {
+     "rot_deg_world": [
+      -0.0,
+      -0.2,
+      12.3
+     ],
+     "move_mm": [
+      4,
+      1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_toes_ik.l rotX 30",
+   "moved": {}
+  }
+ ],
+ "fk": [
+  {
+   "ctl": "c_thigh_fk.l rotZ 30",
+   "moved": {
+    "thigh_twist.l": {
+     "rot_deg_world": [
+      29.9,
+      3.0,
+      0.1
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    },
+    "leg_stretch.l": {
+     "rot_deg_world": [
+      29.9,
+      3.0,
+      0.1
+     ],
+     "move_mm": [
+      -21,
+      213,
+      51
+     ]
+    },
+    "foot.l": {
+     "rot_deg_world": [
+      29.9,
+      3.0,
+      0.1
+     ],
+     "move_mm": [
+      -42,
+      416,
+      120
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_leg_fk.l rotZ 40",
+   "moved": {
+    "leg_stretch.l": {
+     "rot_deg_world": [
+      39.8,
+      4.0,
+      0.1
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    },
+    "foot.l": {
+     "rot_deg_world": [
+      39.8,
+      4.0,
+      0.1
+     ],
+     "move_mm": [
+      -26,
+      259,
+      115
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_foot_fk.l rotX -20",
+   "moved": {
+    "foot.l": {
+     "rot_deg_world": [
+      20.0,
+      0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_toes_fk.l rotX 30",
+   "moved": {}
+  }
+ ]
+}

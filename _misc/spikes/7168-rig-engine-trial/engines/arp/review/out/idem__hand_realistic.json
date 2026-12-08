@@ -1,0 +1,47 @@
+{
+ "press1": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 113.4
+ },
+ "press2": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 103.0
+ },
+ "file_vs_press1_deform": {
+  "n_moved": 2,
+  "worst": [
+   [
+    "ring1.l",
+    0.0,
+    0.04
+   ],
+   [
+    "c_middle3.l",
+    0.0,
+    0.04
+   ]
+  ]
+ },
+ "press1_vs_press2_deform": {
+  "n_moved": 2,
+  "worst": [
+   [
+    "ring1.l",
+    0.0,
+    0.04
+   ],
+   [
+    "c_middle3.l",
+    0.0,
+    0.04
+   ]
+  ]
+ },
+ "file_vs_press1_all_bones": 7,
+ "weight_sum_of_moved_bones": {
+  "c_middle3.l": 40.866,
+  "ring1.l": 27.197
+ }
+}

@@ -1,0 +1,113 @@
+{
+ "adapter": "adapter_rigify_leg.json",
+ "variants": {
+  "as_is (IK_Stretch 0)": {
+   "fk_to_ik_mm_deg_worstbone": [
+    27.216,
+    3.542,
+    "DEF-shin.L"
+   ],
+   "per_bone_mm": {
+    "DEF-thigh.L": 0.0,
+    "DEF-thigh.L.001": 13.61,
+    "DEF-shin.L": 27.22,
+    "DEF-shin.L.001": 13.61,
+    "DEF-foot.L": 0.09,
+    "DEF-toe.L": 0.0
+   },
+   "ankle_vs_fk_ankle_mm": 0.09,
+   "knee_vs_fk_knee_mm": 27.22,
+   "ik_target_vs_fk_ankle_mm": 0.0,
+   "upper_lower_scale_y": [
+    0.9772,
+    0.9765
+   ],
+   "ik_to_fk_mm_deg_worstbone": [
+    0.002,
+    0,
+    "DEF-foot.L"
+   ]
+  },
+  "IK_Stretch 1": {
+   "fk_to_ik_mm_deg_worstbone": [
+    27.216,
+    3.542,
+    "DEF-shin.L"
+   ],
+   "per_bone_mm": {
+    "DEF-thigh.L": 0.0,
+    "DEF-thigh.L.001": 13.61,
+    "DEF-shin.L": 27.22,
+    "DEF-shin.L.001": 13.61,
+    "DEF-foot.L": 0.09,
+    "DEF-toe.L": 0.0
+   },
+   "ankle_vs_fk_ankle_mm": 0.09,
+   "knee_vs_fk_knee_mm": 27.22,
+   "ik_target_vs_fk_ankle_mm": 0.0,
+   "upper_lower_scale_y": [
+    0.9772,
+    0.9765
+   ],
+   "ik_to_fk_mm_deg_worstbone": [
+    0.002,
+    0,
+    "DEF-foot.L"
+   ]
+  },
+  "IK constraint use_stretch off": {
+   "fk_to_ik_mm_deg_worstbone": [
+    0.051,
+    0,
+    "DEF-shin.L"
+   ],
+   "per_bone_mm": {
+    "DEF-thigh.L": 0.0,
+    "DEF-thigh.L.001": 0.03,
+    "DEF-shin.L": 0.05,
+    "DEF-shin.L.001": 0.04,
+    "DEF-foot.L": 0.04,
+    "DEF-toe.L": 0.0
+   },
+   "ankle_vs_fk_ankle_mm": 0.04,
+   "knee_vs_fk_knee_mm": 0.05,
+   "ik_target_vs_fk_ankle_mm": 0.0,
+   "upper_lower_scale_y": [
+    1.0,
+    1.0
+   ],
+   "ik_to_fk_mm_deg_worstbone": [
+    0.001,
+    0,
+    "DEF-foot.L"
+   ]
+  },
+  "bone ik_stretch 0": {
+   "fk_to_ik_mm_deg_worstbone": [
+    0.051,
+    0,
+    "DEF-shin.L"
+   ],
+   "per_bone_mm": {
+    "DEF-thigh.L": 0.0,
+    "DEF-thigh.L.001": 0.03,
+    "DEF-shin.L": 0.05,
+    "DEF-shin.L.001": 0.04,
+    "DEF-foot.L": 0.04,
+    "DEF-toe.L": 0.0
+   },
+   "ankle_vs_fk_ankle_mm": 0.04,
+   "knee_vs_fk_knee_mm": 0.05,
+   "ik_target_vs_fk_ankle_mm": 0.0,
+   "upper_lower_scale_y": [
+    1.0,
+    1.0
+   ],
+   "ik_to_fk_mm_deg_worstbone": [
+    0.001,
+    0,
+    "DEF-foot.L"
+   ]
+  }
+ }
+}

@@ -1,0 +1,24 @@
+{
+ "ik0": {
+  "file_rig_toe_rest_err_deg": 0.0,
+  "new_rig_toe_rest_err_deg": 0.0,
+  "toe_posed_file_vs_new_deg": 177.029,
+  "toe_tail_posed_file_vs_new_mm": 84.97,
+  "fk_toes_rest_axes_angle_file_vs_new_deg": 177.029,
+  "rot_mode": [
+   "XYZ",
+   "XYZ"
+  ]
+ },
+ "ik1": {
+  "file_rig_toe_rest_err_deg": 0.0,
+  "new_rig_toe_rest_err_deg": 0.0,
+  "toe_posed_file_vs_new_deg": 177.029,
+  "toe_tail_posed_file_vs_new_mm": 84.97,
+  "fk_toes_rest_axes_angle_file_vs_new_deg": 177.029,
+  "rot_mode": [
+   "XYZ",
+   "XYZ"
+  ]
+ }
+}

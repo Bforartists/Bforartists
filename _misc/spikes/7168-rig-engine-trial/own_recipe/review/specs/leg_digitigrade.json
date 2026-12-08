@@ -1,0 +1,4 @@
+{"subject": "leg_digitigrade", "armature_name": "own2r dleg", "source": {"rig_prefix": "RIG ", "mesh_prefix": "RGF"},
+ "parts": [{"id": "dleg_L", "recipe": "review/recipes/dleg.json", "suffix": "", "S": "L",
+   "landmarks": {"hip": "head('DEF-thigh.L')", "knee": "head('DEF-shin.L')", "hock": "head('DEF-foot.L')", "paw": "head('DEF-toe.L')", "toe_tip": "tail('DEF-toe.L')"}}],
+ "mesh": {"mode": "all"}}

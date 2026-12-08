@@ -1,0 +1,39 @@
+{
+ "rest_vs_zero_pose_IK": [
+  0.0064,
+  0.0
+ ],
+ "rest_vs_zero_pose_FK": [
+  0.0038,
+  0.0
+ ],
+ "rotation_modes": {
+  "DEF:QUATERNION": 25,
+  "other:XYZ": 38,
+  "other:QUATERNION": 35
+ },
+ "meshes": [
+  {
+   "name": "MX BIPED Light",
+   "verts": 666,
+   "parent_type": "OBJECT",
+   "mods": [
+    [
+     "ARMATURE",
+     true,
+     false
+    ],
+    [
+     "SUBSURF",
+     false,
+     null
+    ]
+   ]
+  }
+ ],
+ "text_blocks": [],
+ "custom_props_on_armature_data": [
+  "mixamo_prefix",
+  "mr_control_rig"
+ ]
+}

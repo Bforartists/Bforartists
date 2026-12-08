@@ -1,0 +1,29 @@
+Rig Creator (engine: rigcreator). Timing is NOT reported from my runs. Commands for the one sequential timing pass.
+Harness: <work>/method/harness_v2.py (sha256 66dd189c2e8fdd181565ad74d14bd2468806311134bf383f2a966b68eb09f87f, unchanged)
+Add-on state for these runs: NOT registered (the file as shipped). A second set with the add-on registered is listed at the end (human template only; the chain files have no add-on dependence).
+Each run: one process, single thread (-t 1), Section C only, add-on OFF. Configs: <work>/engines/rigcreator/configs/<id>.json
+Run 5 rounds; each round = every file of every engine once, order rotating by one engine per round; repeat a run when
+reference_chain.drift_between_before_and_after_percent is over 10.
+
+Environment (set before each command; use a fresh folder of your own for the resources, the folder below is mine and has no add-on in it):
+  BLENDER_USER_RESOURCES=<work>/engines/rigcreator/userres
+  TEMP=TMP=<work>/engines/rigcreator/tmp
+
+Bash (Git Bash), one line each, <N> = round number 1..5:
+  scripts/harness.sh rigcreator__leg_single      <work>/engines/rigcreator/results/timing/rigcreator__leg_single__run<N>.json      OFF --only C
+  scripts/harness.sh rigcreator__hand_realistic  <work>/engines/rigcreator/results/timing/rigcreator__hand_realistic__run<N>.json  OFF --only C
+  scripts/harness.sh rigcreator__quad_dog        <work>/engines/rigcreator/results/timing/rigcreator__quad_dog__run<N>.json        OFF --only C
+  scripts/harness.sh rigcreator__biped_light     <work>/engines/rigcreator/results/timing/rigcreator__biped_light__run<N>.json     OFF --only C
+(run from <work>/engines/rigcreator; create results/timing first)
+
+What scripts/harness.sh expands to (OFF), for one file, e.g. leg_single:
+  "<bforartists>/bin/bforartists.exe" -b -t 1 --factory-startup
+     "<rigs>/rigcreator__leg_single.blend" --python-exit-code 1
+     --python <work>/method/harness_v2.py --
+     <work>/engines/rigcreator/configs/rigcreator__leg_single.json <out.json>
+     --work <work>/engines/rigcreator/work/h_rigcreator__leg_single --only C
+
+Second set, biped_light only, add-on registered (add-on in userres_on, loaded at start with --addons so the drivers resolve when the file loads):
+  CFGDIR=<work>/engines/rigcreator/configs_on scripts/harness.sh rigcreator__biped_light <work>/engines/rigcreator/results/timing/rigcreator__biped_light__addon_on__run<N>.json ON --only C
+Note: the biped OFF run keys controls the file does not use without the add-on (IK hand and foot controls do nothing); its config-keyed row is therefore smaller than with the add-on.
+Note: the hand_realistic harness run took about 70 s here (21 controls, 831-vertex mesh); the biped about 10+ minutes for all sections (section D tests 250 drivers).

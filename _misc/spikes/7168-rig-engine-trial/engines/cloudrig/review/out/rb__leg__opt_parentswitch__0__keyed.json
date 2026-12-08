@@ -1,0 +1,113 @@
+{
+ "case": "opt_parentswitch",
+ "wrap": false,
+ "switches": "keyed",
+ "file": "cloudrig__leg_single",
+ "addon": true,
+ "switches_set": [
+  [
+   "pose.bones[\"Properties\"][\"ik_left_leg\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"fk_hinge_left_leg\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_pole_follow_left_leg\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_stretch_left_leg\"]",
+   0.5
+  ]
+ ],
+ "hand_painted": "DEF-Foot.L weights halved",
+ "action_name": "CLOUD RIG LEG SingleAction",
+ "before": {
+  "action": "CLOUD RIG LEG SingleAction",
+  "nla_tracks": 0,
+  "nla_strips": 0,
+  "users": 1,
+  "fake_user": false,
+  "slot": "OBCLOUD RIG LEG Single",
+  "fcurves": 16,
+  "unresolved": 0,
+  "unresolved_paths": []
+ },
+ "props_before": {
+  "fk_hinge_left_leg": 1.0,
+  "ik_stretch_left_leg": 0.5,
+  "ik_left_leg": 1.0,
+  "ik_pole_follow_left_leg": 1.0
+ },
+ "press": {
+  "result": "{'FINISHED'}",
+  "ms": 99.7,
+  "warnings": 14,
+  "warning_kinds": [
+   "Bad Bone Colors",
+   "Python Auto-Run Disabled",
+   "Unused Bone Collection"
+  ]
+ },
+ "same_object": null,
+ "after": {
+  "action": "CLOUD RIG LEG SingleAction",
+  "nla_tracks": 0,
+  "nla_strips": 0,
+  "users": 1,
+  "fake_user": false,
+  "slot": "OBCLOUD RIG LEG Single",
+  "fcurves": 16,
+  "unresolved": 0,
+  "unresolved_paths": []
+ },
+ "props_after": {
+  "fk_hinge_left_leg": 1.0,
+  "ik_stretch_left_leg": 0.5,
+  "ik_left_leg": 1.0,
+  "ik_pole_follow_left_leg": 1.0
+ },
+ "switch_values_changed": {},
+ "deform_vs_before": {
+  "mm": 0.0,
+  "deg": 0.0,
+  "deform_bones_missing": []
+ },
+ "mesh_vs_before_mm_f21": 0.0,
+ "unbound_vertices": 0,
+ "weights_unchanged": true,
+ "children_vs_before_mm": {
+  "CHILD_on_DEF-Knee": 0.0,
+  "CHILD_on_FK-Toes": 0.0,
+  "CHILDOF_IK-Foot": 0.0
+ },
+ "children_parent": {
+  "CHILD_on_DEF-Knee": [
+   "CLOUD RIG LEG Single",
+   "DEF-Knee_2.L"
+  ],
+  "CHILD_on_FK-Toes": [
+   "CLOUD RIG LEG Single",
+   "FK-Toes.L"
+  ],
+  "CHILDOF_IK-Foot": [
+   null,
+   ""
+  ]
+ },
+ "childof_target_ok": true,
+ "childof_vs_before_mm": null,
+ "user_edits_after": {},
+ "actions_in_saved_copy": [
+  "OTHER_fake_user",
+  "CLOUD RIG LEG SingleAction"
+ ],
+ "counts_after": {
+  "bones": 53,
+  "deform": 6,
+  "constraints": 48,
+  "drivers": 53
+ }
+}

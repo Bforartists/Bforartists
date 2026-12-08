@@ -1,0 +1,328 @@
+{
+ "id": "rigify__quad_dog",
+ "armature": "RIG QUAD Dog",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "ik",
+   "drag": 5,
+   "set": [
+    {
+     "path": "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]",
+     "value": true
+    },
+    {
+     "path": "pose.bones[\"thigh_parent.R\"][\"pole_vector\"]",
+     "value": true
+    },
+    {
+     "path": "pose.bones[\"front_thigh_parent.L\"][\"pole_vector\"]",
+     "value": true
+    },
+    {
+     "path": "pose.bones[\"front_thigh_parent.R\"][\"pole_vector\"]",
+     "value": true
+    }
+   ],
+   "controls": [
+    {
+     "bone": "torso",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.05
+    },
+    {
+     "bone": "hips",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 15
+    },
+    {
+     "bone": "chest",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 15
+    },
+    {
+     "bone": "neck",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "head",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "foot_ik.L",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.15
+    },
+    {
+     "bone": "front_foot_ik.L",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.15
+    },
+    {
+     "bone": "foot_ik.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "toe.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "front_toe.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "foot_heel_ik.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "front_foot_heel_ik.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "thigh_ik_target.L",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "front_thigh_ik_target.L",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "foot_ik.R",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.1
+    },
+    {
+     "bone": "front_foot_ik.R",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.1
+    },
+    {
+     "bone": "foot_ik.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "toe.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "front_toe.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "foot_heel_ik.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "front_foot_heel_ik.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "thigh_ik_target.R",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "front_thigh_ik_target.R",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "name": "fk",
+   "drag": 5,
+   "set": [
+    {
+     "path": "pose.bones[\"thigh_parent.L\"][\"IK_FK\"]",
+     "value": 1.0
+    },
+    {
+     "path": "pose.bones[\"thigh_parent.R\"][\"IK_FK\"]",
+     "value": 1.0
+    },
+    {
+     "path": "pose.bones[\"front_thigh_parent.L\"][\"IK_FK\"]",
+     "value": 1.0
+    },
+    {
+     "path": "pose.bones[\"front_thigh_parent.R\"][\"IK_FK\"]",
+     "value": 1.0
+    }
+   ],
+   "controls": [
+    {
+     "bone": "torso",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.05
+    },
+    {
+     "bone": "hips",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 15
+    },
+    {
+     "bone": "chest",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 15
+    },
+    {
+     "bone": "neck",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "head",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "thigh_fk.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "front_thigh_fk.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "shin_fk.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "front_shin_fk.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "foot_fk.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "front_foot_fk.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "toe.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "front_toe.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "thigh_fk.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "front_thigh_fk.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "shin_fk.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "front_shin_fk.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "foot_fk.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "front_foot_fk.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "toe.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "front_toe.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    }
+   ]
+  }
+ ],
+ "rebuild": {
+  "engine": "rigify",
+  "metarig": "META QUAD Dog",
+  "lengthen_bone": "thigh.L",
+  "factor": 1.1,
+  "rename_to": "upper_leg.L",
+  "add_parent": "spine.004"
+ }
+}

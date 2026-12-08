@@ -1,0 +1,61 @@
+{
+ "IK_Stretch_default": 1.0,
+ "IK_FK": 0.0,
+ "reach": {
+  "up_0.15": {
+   "knee_off_pole_plane_mm": 0.0,
+   "thigh_scale_y": 0.9634,
+   "shin_scale_y": 0.9619,
+   "ankle_to_foot_ik_mm": 0.0
+  },
+  "side_0.10": {
+   "knee_off_pole_plane_mm": 0.0,
+   "thigh_scale_y": 0.9729,
+   "shin_scale_y": 0.972,
+   "ankle_to_foot_ik_mm": 0.1
+  },
+  "up0.1_yaw30": {
+   "knee_off_pole_plane_mm": 0.0,
+   "thigh_scale_y": 0.9719,
+   "shin_scale_y": 0.971,
+   "ankle_to_foot_ik_mm": 0.1
+  },
+  "up0.1_roll20": {
+   "knee_off_pole_plane_mm": 0.0,
+   "thigh_scale_y": 0.9719,
+   "shin_scale_y": 0.971,
+   "ankle_to_foot_ik_mm": 0.1
+  },
+  "up0.1_pitch25": {
+   "knee_off_pole_plane_mm": 0.0,
+   "thigh_scale_y": 0.9719,
+   "shin_scale_y": 0.971,
+   "ankle_to_foot_ik_mm": 0.1
+  }
+ },
+ "beyond_down_0.10": {
+  "thigh_scale_y": 1.1162,
+  "ankle_to_target_mm": 0.2
+ },
+ "foot_roll_foot_heel_ik": {
+  "30": {
+   "ankle_z_mm": 151.9,
+   "toe_tip_z_mm": 22.0,
+   "ball_z_mm": 22.0
+  },
+  "-30": {
+   "ankle_z_mm": 97.9,
+   "toe_tip_z_mm": 161.6,
+   "ball_z_mm": 119.1
+  },
+  "60": {
+   "ankle_z_mm": 184.2,
+   "toe_tip_z_mm": 22.0,
+   "ball_z_mm": 22.0
+  },
+  "rest": {
+   "ankle_z_mm": 85.0,
+   "toe_tip_z_mm": 22.0
+  }
+ }
+}

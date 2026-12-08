@@ -1,0 +1,27 @@
+{
+ "as_saved": {
+  "max_deform_bone_head_or_tail_off_rest_mm": [
+   0.0049,
+   "DEF-Thigh_2.L"
+  ],
+  "max_bone_head_or_tail_off_rest_mm": [
+   0.0049,
+   "DEF-Thigh_2.L"
+  ],
+  "max_vertex_off_rest_mm": 0.0547,
+  "mesh": "CLD LEG Single"
+ },
+ "fk_mode": {
+  "max_deform_bone_head_or_tail_off_rest_mm": [
+   0.004,
+   "DEF-Toes.L"
+  ],
+  "max_bone_head_or_tail_off_rest_mm": [
+   0.004,
+   "STR-Toes.L"
+  ],
+  "max_vertex_off_rest_mm": 0.0548,
+  "mesh": "CLD LEG Single"
+ },
+ "bones_rest_pose_nonzero": 0
+}

@@ -1,0 +1,176 @@
+{
+ "_trimmed": "Trimmed before publication: bulky raw data or add-on rig structure removed, see README.md 'Not included'. Removed blocks are replaced by their item count and the sha256 of the block as canonical JSON (json.dumps(block, sort_keys=True, separators=(',', ':'))). All other keys are unchanged.",
+ "enabled": true,
+ "enable_ms": 486.3,
+ "arp_secondary_type": "NONE",
+ "arp_rig_type": "biped",
+ "arp_init_scale": "True",
+ "arp_master_fly": "False",
+ "rig_fingers_rot": "scale_2_phalanges",
+ "arp_fingers_shape_style": "circle",
+ "scale": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "parent": "char_grp.011",
+ "ref_props": {
+  "thigh_ref.l": {
+   "arp_duplicate": 1.0,
+   "twist_bones_amount": 1,
+   "three_bones_leg": 0,
+   "toes_thumb": 1,
+   "toes_index": 1,
+   "toes_middle": 1,
+   "toes_ring": 1,
+   "toes_pinky": 1,
+   "toes_pivot": 0,
+   "ik_offset": 0,
+   "arp_bbones_ease_out": 1
+  },
+  "leg_ref.l": {
+   "arp_duplicate": 1.0
+  },
+  "foot_ref.l": {
+   "arp_duplicate": 1.0
+  },
+  "toes_pinky1_ref.l": {
+   "arp_parent": "toes_ref.l"
+  },
+  "toes_ring1_ref.l": {
+   "arp_parent": "toes_ref.l"
+  },
+  "toes_middle1_ref.l": {
+   "arp_parent": "toes_ref.l"
+  },
+  "toes_index1_ref.l": {
+   "arp_parent": "toes_ref.l"
+  },
+  "toes_thumb1_ref.l": {
+   "arp_parent": "toes_ref.l"
+  }
+ },
+ "rotation_modes": {
+  "XYZ": [
+   36,
+   [
+    "c_pos",
+    "c_traj",
+    "c_thigh_b.l",
+    "c_thigh_fk.l",
+    "c_leg_fk.l",
+    "c_toes_pinky1.l",
+    "c_toes_pinky2.l",
+    "c_toes_pinky3.l",
+    "c_toes_ring1.l",
+    "c_toes_ring2.l",
+    "c_toes_ring3.l",
+    "c_toes_middle1.l"
+   ]
+  ],
+  "ZXY": [
+   1,
+   [
+    "c_thigh_ik.l"
+   ]
+  ],
+  "QUATERNION": [
+   2,
+   [
+    "c_toes_track.l",
+    "c_foot_roll.l"
+   ]
+  ]
+ },
+ "bone_names": {
+  "trimmed": "complete bone name list of the generated rig",
+  "n": 85,
+  "sha256": "f94e0d4c18b88c8edbf5d77b018dfdb8c09d82554386fe0f1650da288444d3c9"
+ },
+ "collections": {
+  "Main": [
+   26,
+   true
+  ],
+  "Secondary": [
+   3,
+   true
+  ],
+  "Deform": [
+   19,
+   false
+  ],
+  "Reference": [
+   21,
+   false
+  ],
+  "body_mid": [
+   0,
+   true
+  ],
+  "internal": [
+   0,
+   true
+  ],
+  "color_body.l": [
+   70,
+   false
+  ],
+  "color_body.r": [
+   0,
+   false
+  ],
+  "color_body.x": [
+   2,
+   false
+  ],
+  "mch_01": [
+   1,
+   false
+  ],
+  "mch_base": [
+   4,
+   false
+  ],
+  "mch_cs_transf": [
+   2,
+   false
+  ],
+  "mch_fk": [
+   6,
+   false
+  ],
+  "mch_ik": [
+   14,
+   false
+  ],
+  "mch_ik_nostr": [
+   2,
+   false
+  ],
+  "mch_stretch": [
+   2,
+   false
+  ],
+  "mch_twist": [
+   3,
+   false
+  ]
+ },
+ "handlers": {
+  "frame_change_pre": [],
+  "frame_change_post": [
+   "on_frame_changed",
+   "rig_layers_anim_update"
+  ],
+  "load_post": [
+   "_on_blendfile_load_post",
+   "_on_blendfile_load_post",
+   "on_load_post",
+   "enable_markers_fx"
+  ],
+  "depsgraph_update_post": [],
+  "depsgraph_update_pre": []
+ },
+ "screen_has_v3d": true
+}

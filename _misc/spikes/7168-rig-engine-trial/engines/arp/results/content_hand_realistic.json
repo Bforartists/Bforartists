@@ -1,0 +1,78 @@
+{
+ "armature": "ARP RIG Hand - Realistic",
+ "bones_total": 102,
+ "bones_by_purpose": {
+  "control": 17,
+  "deform_only": 10,
+  "mechanism": 37,
+  "control_and_deform": 15,
+  "reference": 23
+ },
+ "constraints_total": 66,
+ "constraints_by_owner_purpose": {
+  "deform_only": 24,
+  "mechanism": 34,
+  "control_and_deform": 2,
+  "control": 6
+ },
+ "drivers_by_owner_purpose": {
+  "mechanism": 16,
+  "deform_only": 3,
+  "control": 24
+ },
+ "features": {
+  "fingers_bones": 20,
+  "toe_bones_c_toes_digits": 0,
+  "face_bones_name_search": 0,
+  "twist_bones": [
+   "arm_twist.l",
+   "arm_twist_twk.l",
+   "c_arm_twist_offset.l",
+   "forearm_twist.l",
+   "hand_rot_twist.l"
+  ],
+  "stretch_bones": [
+   "arm_stretch.l",
+   "c_stretch_arm.l",
+   "c_stretch_arm_pin.l",
+   "forearm_stretch.l"
+  ],
+  "bendy_bones_segments_gt1": 0,
+  "foot_roll_bones": [],
+  "ik_fk_switch_props": [
+   "c_hand_ik.l"
+  ],
+  "other_pose_bone_props": [
+   "arm_twist",
+   "arp_custom_shape",
+   "auto_stretch",
+   "bend_all",
+   "elbow_pin",
+   "fingers_grasp",
+   "ik_fk_switch",
+   "pole_parent",
+   "stretch_length"
+  ],
+  "parent_switch_props": [
+   "c_arms_pole.l"
+  ],
+  "tweak_bones": [
+   "arm_ik_nostr.l",
+   "arm_ik_nostr_scale_fix.l",
+   "forearm_ik_nostr.l"
+  ],
+  "collections_visible_by_default": [
+   "Main",
+   "Secondary",
+   "body_mid",
+   "internal"
+  ],
+  "control_shape_bones": 47
+ },
+ "armature_object_props": {
+  "rig_spine_count": "3",
+  "rig_fingers_rot": "0",
+  "arp_fingers_shape_style": "1",
+  "arp_rig_type": "0"
+ }
+}

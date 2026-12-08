@@ -1,0 +1,199 @@
+{
+ "press1": [
+  "FINISHED"
+ ],
+ "changed_total": 206,
+ "changed_driven": 0,
+ "changed_not_driven": 206,
+ "changed_not_driven_by_property": [
+  [
+   "rest_length",
+   206
+  ]
+ ],
+ "changed_not_driven_examples": [
+  [
+   "pose.bones[\"def_mouth_UP_L.001\"].constraints[\"Stretch To\"].rest_length",
+   0.011913880705833435,
+   0.011913754045963287
+  ],
+  [
+   "pose.bones[\"def_mouth_UP_L.002\"].constraints[\"Stretch To\"].rest_length",
+   0.012431813403964043,
+   0.012432241812348366
+  ],
+  [
+   "pose.bones[\"def_mouth_UP_L.003\"].constraints[\"Stretch To\"].rest_length",
+   0.012487564235925674,
+   0.01248959731310606
+  ],
+  [
+   "pose.bones[\"def_mouth_UP_R.001\"].constraints[\"Stretch To\"].rest_length",
+   0.011913862079381943,
+   0.011914204806089401
+  ],
+  [
+   "pose.bones[\"def_mouth_UP_R.002\"].constraints[\"Stretch To\"].rest_length",
+   0.012431846000254154,
+   0.012431456707417965
+  ],
+  [
+   "pose.bones[\"def_mouth_UP_R.003\"].constraints[\"Stretch To\"].rest_length",
+   0.012487566098570824,
+   0.01248837262392044
+  ],
+  [
+   "pose.bones[\"def_mouth_DOWN_L.001\"].constraints[\"Stretch To\"].rest_length",
+   0.012349190190434456,
+   0.0123483557254076
+  ],
+  [
+   "pose.bones[\"def_mouth_DOWN_L.002\"].constraints[\"Stretch To\"].rest_length",
+   0.011987660080194473,
+   0.011989732272922993
+  ],
+  [
+   "pose.bones[\"def_mouth_DOWN_L.003\"].constraints[\"Stretch To\"].rest_length",
+   0.011493805795907974,
+   0.011495576240122318
+  ],
+  [
+   "pose.bones[\"def_mouth_DOWN_R.001\"].constraints[\"Stretch To\"].rest_length",
+   0.012349183671176434,
+   0.012348821386694908
+  ],
+  [
+   "pose.bones[\"def_mouth_DOWN_R.002\"].constraints[\"Stretch To\"].rest_length",
+   0.011987623758614063,
+   0.011989300139248371
+  ],
+  [
+   "pose.bones[\"def_mouth_DOWN_R.003\"].constraints[\"Stretch To\"].rest_length",
+   0.011493849568068981,
+   0.011493682861328125
+  ],
+  [
+   "pose.bones[\"def_leg_UP_L.001\"].constraints[\"Stretch To\"].rest_length",
+   0.21258708834648132,
+   0.21258772909641266
+  ],
+  [
+   "pose.bones[\"def_leg_UP_L.002\"].constraints[\"Stretch To\"].rest_length",
+   0.21258708834648132,
+   0.2125845104455948
+  ],
+  [
+   "pose.bones[\"def_leg_UP_R.001\"].constraints[\"Stretch To\"].rest_length",
+   0.21258705854415894,
+   0.2125869244337082
+  ],
+  [
+   "pose.bones[\"def_leg_UP_R.002\"].constraints[\"Stretch To\"].rest_length",
+   0.21258708834648132,
+   0.2125871479511261
+  ],
+  [
+   "pose.bones[\"def_leg_DOWN_L.001\"].constraints[\"Stretch To\"].rest_length",
+   0.2079741656780243,
+   0.20797312259674072
+  ],
+  [
+   "pose.bones[\"def_leg_DOWN_L.002\"].constraints[\"Stretch To\"].rest_length",
+   0.2079746276140213,
+   0.2079755663871765
+  ],
+  [
+   "pose.bones[\"def_arm_UP_R.001\"].constraints[\"Stretch To\"].rest_length",
+   0.13765357434749603,
+   0.13765335083007812
+  ],
+  [
+   "pose.bones[\"def_arm_UP_R.002\"].constraints[\"Stretch To\"].rest_length",
+   0.13765352964401245,
+   0.13765348494052887
+  ],
+  [
+   "pose.bones[\"def_arm_DOWN_R.001\"].constraints[\"Stretch To\"].rest_length",
+   0.1152442917227745,
+   0.11524616926908493
+  ],
+  [
+   "pose.bones[\"def_arm_DOWN_R.002\"].constraints[\"Stretch To\"].rest_length",
+   0.11524435877799988,
+   0.11524467170238495
+  ],
+  [
+   "pose.bones[\"def_arm_UP_L.001\"].constraints[\"Stretch To\"].rest_length",
+   0.13765355944633484,
+   0.1376548409461975
+  ],
+  [
+   "pose.bones[\"def_arm_UP_L.002\"].constraints[\"Stretch To\"].rest_length",
+   0.13765351474285126,
+   0.13765187561511993
+  ],
+  [
+   "pose.bones[\"def_arm_DOWN_L.001\"].constraints[\"Stretch To\"].rest_length",
+   0.11524423956871033,
+   0.1152477115392685
+  ]
+ ],
+ "deform_after_press1_vs_before": [
+  9.084,
+  0,
+  [
+   1,
+   "def_leg_DOWN_L.002"
+  ]
+ ],
+ "deform_after_press1_plus_restore_vs_before": [
+  0,
+  0,
+  null
+ ],
+ "restore_one_family_only": {
+  "rest_length": [
+   0,
+   0,
+   null
+  ]
+ },
+ "press2": [
+  "FINISHED"
+ ],
+ "press2_changed_not_driven": 206,
+ "deform_after_press2_vs_before": [
+  9.084,
+  0,
+  [
+   1,
+   "def_leg_DOWN_L.002"
+  ]
+ ],
+ "deform_after_press2_plus_restore_vs_before": [
+  0,
+  0,
+  null
+ ],
+ "press_edit": [
+  "FINISHED"
+ ],
+ "edit_changed_not_driven": 206,
+ "deform_after_edit_vs_before": [
+  51.551,
+  360.0,
+  [
+   1,
+   "def_leg_DOWN_L.002"
+  ]
+ ],
+ "deform_after_edit_plus_restore_vs_before": [
+  70.366,
+  360.0,
+  [
+   1,
+   "def_leg_UP_L.002"
+  ]
+ ],
+ "action_assigned": true
+}

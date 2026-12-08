@@ -1,0 +1,208 @@
+{
+ "_trimmed": "Trimmed before publication: bulky raw data or add-on rig structure removed, see README.md 'Not included'. Removed blocks are replaced by their item count and the sha256 of the block as canonical JSON (json.dumps(block, sort_keys=True, separators=(',', ':'))). All other keys are unchanged.",
+ "file": "<rigs>/arp__leg_single.blend",
+ "armature": "ARP RIG LEG Single",
+ "counts": {
+  "bones": 85,
+  "deform": 21,
+  "ref": 21,
+  "constraints": 59,
+  "ik": 2,
+  "drivers": 53,
+  "bbone_bones": 7
+ },
+ "object_props": {
+  "cycles": "<bpy id prop: owner=\"OBARP RIG LEG Single\", name=\"cycles\", address=0x0000027BCBA51020>",
+  "rig_spine_count": 3,
+  "rig_fingers_rot": 0,
+  "arp_fingers_shape_style": 1,
+  "arp_rig_type": 0
+ },
+ "data_props": {
+  "Quick_Select": "{}",
+  "Quick_Select_Name": "",
+  "rig_id": "",
+  "stitch_settings": "<bpy id prop: owner=\"ARrig.011\", name=\"stitch_settings\", address=0x0000027BCB54A9A0>",
+  "arp_rig_type": "free",
+  "arp_updated": "3.72.30",
+  "arp_updated_3.0": true,
+  "arp_updated_4.0": true,
+  "has_match_to_rig": true
+ },
+ "B_parents_free": {
+  "max": 7,
+  "median": 6,
+  "over4": 19,
+  "n_deform": 21,
+  "hist": {
+   "0": 2,
+   "6": 16,
+   "7": 3
+  },
+  "worst_bone": "leg_stretch.l",
+  "worst_path": [
+   "leg_stretch.l",
+   "-cns(STRETCH_TO)-> foot.l",
+   "-cns(COPY_ROTATION)-> foot_ik.l",
+   "-cns(COPY_LOCATION)-> leg_ik.l",
+   "-parent()-> thigh_ik.l",
+   "-cns(COPY_ROTATION)-> thigh_ik_nostr.l",
+   "-ik_chain(IK)-> foot_ik_target.l",
+   "-parent()-> c_foot_01.l",
+   "-parent()-> c_toes_end.l",
+   "-parent()-> c_foot_heel.l",
+   "-parent()-> c_foot_bank_02.l",
+   "-parent()-> c_foot_bank_01.l",
+   "-cns(TRANSFORM)-> c_foot_roll_cursor.l",
+   "-parent()-> c_foot_roll.l",
+   "-parent()-> c_foot_ik.l",
+   "-cns(CHILD_OF)-> c_traj"
+  ],
+  "cycles": 0,
+  "cycle_detail": [],
+  "per_bone": {
+   "c_thigh_b.l": 0,
+   "c_toes_index1.l": 6,
+   "c_toes_index2.l": 6,
+   "c_toes_index3.l": 6,
+   "c_toes_middle1.l": 6,
+   "c_toes_middle2.l": 6,
+   "c_toes_middle3.l": 6,
+   "c_toes_pinky1.l": 6,
+   "c_toes_pinky2.l": 6,
+   "c_toes_pinky3.l": 6,
+   "c_toes_ring1.l": 6,
+   "c_toes_ring2.l": 6,
+   "c_toes_ring3.l": 6,
+   "c_toes_thumb1.l": 6,
+   "c_toes_thumb2.l": 6,
+   "foot.l": 6,
+   "foot_heel_h.l": 0,
+   "leg_stretch.l": 7,
+   "leg_twist.l": 7,
+   "thigh_stretch.l": 7,
+   "thigh_twist.l": 6
+  },
+  "n_edges": {
+   "parent": 80,
+   "cns": 55,
+   "ik_chain": 3,
+   "space": 0,
+   "drv_bone": 0,
+   "drv_prop": 53
+  }
+ },
+ "B_plus_custom_space": {
+  "max": 7,
+  "median": 6,
+  "over4": 19,
+  "n_deform": 21,
+  "hist": {
+   "0": 2,
+   "6": 16,
+   "7": 3
+  },
+  "worst_bone": "leg_stretch.l",
+  "worst_path": [
+   "leg_stretch.l",
+   "-cns(STRETCH_TO)-> foot.l",
+   "-cns(COPY_ROTATION)-> foot_ik.l",
+   "-cns(COPY_LOCATION)-> leg_ik.l",
+   "-parent()-> thigh_ik.l",
+   "-cns(COPY_ROTATION)-> thigh_ik_nostr.l",
+   "-ik_chain(IK)-> foot_ik_target.l",
+   "-parent()-> c_foot_01.l",
+   "-parent()-> c_toes_end.l",
+   "-parent()-> c_foot_heel.l",
+   "-parent()-> c_foot_bank_02.l",
+   "-parent()-> c_foot_bank_01.l",
+   "-cns(TRANSFORM)-> c_foot_roll_cursor.l",
+   "-parent()-> c_foot_roll.l",
+   "-parent()-> c_foot_ik.l",
+   "-cns(CHILD_OF)-> c_traj"
+  ],
+  "cycles": 0,
+  "cycle_detail": [],
+  "n_edges": {
+   "parent": 80,
+   "cns": 55,
+   "ik_chain": 3,
+   "space": 0,
+   "drv_bone": 0,
+   "drv_prop": 53
+  }
+ },
+ "B0_no_ik_chain": {
+  "max": 7,
+  "median": 6,
+  "over4": 18,
+  "n_deform": 21,
+  "hist": {
+   "0": 2,
+   "4": 1,
+   "5": 1,
+   "6": 15,
+   "7": 2
+  },
+  "worst_bone": "leg_stretch.l",
+  "worst_path": [
+   "leg_stretch.l",
+   "-cns(STRETCH_TO)-> foot.l",
+   "-cns(COPY_ROTATION)-> foot_ik.l",
+   "-cns(COPY_LOCATION)-> leg_ik.l",
+   "-cns(COPY_SCALE)-> leg_ik_nostr.l",
+   "-cns(IK)-> foot_ik_target.l",
+   "-parent()-> c_foot_01.l",
+   "-parent()-> c_toes_end.l",
+   "-parent()-> c_foot_heel.l",
+   "-parent()-> c_foot_bank_02.l",
+   "-parent()-> c_foot_bank_01.l",
+   "-cns(TRANSFORM)-> c_foot_roll_cursor.l",
+   "-parent()-> c_foot_roll.l",
+   "-parent()-> c_foot_ik.l",
+   "-cns(CHILD_OF)-> c_traj"
+  ],
+  "cycles": 0,
+  "cycle_detail": [],
+  "n_edges": {
+   "parent": 80,
+   "cns": 55,
+   "ik_chain": 3,
+   "space": 0,
+   "drv_bone": 0,
+   "drv_prop": 53
+  }
+ },
+ "ref_bones": {
+  "n": 21,
+  "with_constraints": 0,
+  "depended_on_by_non_ref": [],
+  "deform": 0,
+  "collections": [
+   "Reference",
+   "color_body.l"
+  ],
+  "in_Reference_collection": 21,
+  "named_ref_not_in_Reference": []
+ },
+ "classes": {
+  "control": 24,
+  "deform": 6,
+  "control+deform": 15,
+  "mechanism": 19,
+  "reference": 21
+ },
+ "drv_bone_edges": [],
+ "drivers": {
+  "trimmed": "full driver list (path, expression, variables, curve keys) of the generated rig",
+  "n": 53,
+  "sha256": "ba96169736a4c30d9579d38dd0c12d916bd41f3523af33d3322a73523f007bf1",
+  "kept_cited_entries": [],
+  "kept_rule": "none cited individually"
+ },
+ "driver_expressions": {
+  "var": 22,
+  "1 - var": 1,
+  "1-var": 30
+ }
+}

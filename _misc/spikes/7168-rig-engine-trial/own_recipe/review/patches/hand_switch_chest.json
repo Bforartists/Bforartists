@@ -1,0 +1,7 @@
+{"only_parts": ["arm_L", "arm_R"],
+ "set_bone": {"ik_hand{s}": {"parent": null}},
+ "add_constraints": [{"bone": "ik_hand{s}", "type": "ARMATURE", "name": "parent_switch", "targets": [{"subtarget": "root", "weight": 1.0}, {"subtarget": "chest", "weight": 0.0}]}],
+ "add_props": [{"bone": "ik_hand{s}", "name": "parent", "value": 0, "min": 0, "max": 1, "doc": "IK hand parent: 0 = root, 1 = chest", "only": "driver"}],
+ "add_drivers": [
+  {"bone": "ik_hand{s}", "constraint": "parent_switch", "path": "targets[0].weight", "prop_bone": "ik_hand{s}", "prop": "parent", "expression": "1 - v", "only": "driver"},
+  {"bone": "ik_hand{s}", "constraint": "parent_switch", "path": "targets[1].weight", "prop_bone": "ik_hand{s}", "prop": "parent", "only": "driver"}]}

@@ -1,0 +1,29 @@
+{
+ "armature": "own2 leg",
+ "mesh": "own2 leg mesh",
+ "poses": "<work>/own_recipe/review/configs/poses_leg.json",
+ "hips": [
+  0,
+  0,
+  0.925
+ ],
+ "settings": [
+  {
+   "path": "pose.bones[\"ik_foot\"][\"ik\"]",
+   "value": 1.0
+  }
+ ],
+ "settings_fk": [],
+ "ctrl": {
+  "foot.L": "ik_foot",
+  "pole_leg.L": "ik_leg_pole",
+  "roll.L": "foot_roll"
+ },
+ "bank": {
+  "ctrl": "ik_foot",
+  "how": "world"
+ },
+ "sfx": {
+  "L": ""
+ }
+}

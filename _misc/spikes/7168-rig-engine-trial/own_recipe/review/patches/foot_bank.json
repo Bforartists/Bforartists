@@ -1,0 +1,12 @@
+{"only_parts": ["leg_L", "leg_R"],
+ "add_bones": [
+  {"name": "mch_rock_a{s}", "head": "rock_a", "tail": "rock_a + V(0,-0.05,0)", "parent": "ik_foot{s}", "coll": "Mechanism"},
+  {"name": "mch_rock_b{s}", "head": "rock_b", "tail": "rock_b + V(0,-0.05,0)", "parent": "mch_rock_a{s}", "coll": "Mechanism"}],
+ "set_bone": {"mch_tip{s}": {"parent": "mch_rock_b{s}"}},
+ "add_constraints": [
+  {"bone": "mch_rock_a{s}", "type": "TRANSFORM", "name": "bank", "subtarget": "foot_roll{s}",
+   "set": {"target_space": "LOCAL", "owner_space": "LOCAL", "map_from": "ROTATION", "map_to": "ROTATION", "map_to_y_from": "Z",
+           "from_min_z_rot": {"deg": 0}, "from_max_z_rot": {"deg": 90}, "to_min_y_rot": {"deg": 0}, "to_max_y_rot": {"deg": 90}, "mix_mode_rot": "ADD"}},
+  {"bone": "mch_rock_b{s}", "type": "TRANSFORM", "name": "bank", "subtarget": "foot_roll{s}",
+   "set": {"target_space": "LOCAL", "owner_space": "LOCAL", "map_from": "ROTATION", "map_to": "ROTATION", "map_to_y_from": "Z",
+           "from_min_z_rot": {"deg": -90}, "from_max_z_rot": {"deg": 0}, "to_min_y_rot": {"deg": -90}, "to_max_y_rot": {"deg": 0}, "mix_mode_rot": "ADD"}}]}

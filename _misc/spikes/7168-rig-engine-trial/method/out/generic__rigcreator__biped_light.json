@@ -1,0 +1,90 @@
+{
+ "armature": "RC RIG BIPED Light",
+ "bones_with_non_rest_pose_as_saved": {
+  "count": 10,
+  "sample": [
+   "rot_ik_leg_L",
+   "mov_eyebrows_L",
+   "cont_ear_L",
+   "cont_ear_R",
+   "ik_tongue.004",
+   "mouth_DOWN",
+   "submouth_DOWN",
+   "mouth_UP",
+   "submouth_UP",
+   "mouth"
+  ]
+ },
+ "harness_reset_pose_moves_deform_bones_mm_deg": [
+  0.004,
+  0.0
+ ],
+ "saved_pose_vs_rest_deform_mm": 0.006,
+ "rotation_modes": {
+  "QUATERNION": 959,
+  "XYZ": 3
+ },
+ "bones_with_locked_channels": 87,
+ "custom_shapes": 420,
+ "constraint_types": {
+  "ARMATURE": 52,
+  "COPY_LOCATION": 61,
+  "TRANSFORM": 64,
+  "COPY_TRANSFORMS": 312,
+  "STRETCH_TO": 207,
+  "COPY_ROTATION": 46,
+  "IK": 21,
+  "COPY_SCALE": 59,
+  "DAMPED_TRACK": 26
+ },
+ "object_level": {
+  "rig_parent": null,
+  "rig_constraints": [],
+  "rig_object_drivers": 0
+ },
+ "driver_owner_kinds": {
+  "bone": 250
+ },
+ "driver_variable_types": {
+  "SINGLE_PROP": 250
+ },
+ "driver_targets_outside_rig": {},
+ "objects_depending_on_rig": [
+  {
+   "name": "RC BIPED Light",
+   "type": "MESH",
+   "why": [
+    "parent_OBJECT",
+    "armature_mod"
+   ],
+   "in_view_layer": true
+  }
+ ],
+ "bound_meshes": [
+  {
+   "name": "RC BIPED Light",
+   "verts": 666,
+   "evaluated_verts": 666,
+   "shape_keys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     true,
+     null,
+     false
+    ],
+    [
+     "SUBSURF",
+     false,
+     1,
+     null
+    ]
+   ]
+  }
+ ],
+ "view_layer_objects": 6,
+ "rig_action_as_saved": null,
+ "rig_nla_tracks": 0,
+ "actions_in_file": 0,
+ "texts": []
+}

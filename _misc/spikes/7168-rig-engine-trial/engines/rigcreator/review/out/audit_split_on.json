@@ -1,0 +1,260 @@
+{
+ "file": "<rigs>/rigcreator__biped_light.blend",
+ "group_registered": true,
+ "armatures": {
+  "RC RIG BIPED Light": {
+   "bones": 962,
+   "drivers": 250,
+   "driven_missing": [
+    "pose.bones[\"subeyes\"].constraints[\"Armature\"].targets[1].weight",
+    "pose.bones[\"subeyes\"].constraints[\"Armature\"].targets[0].weight",
+    "pose.bones[\"subeyes\"].constraints[\"Armature\"].targets[2].weight",
+    "pose.bones[\"ik_arm_L.003\"].constraints[\"Armature\"].targets[4].weight",
+    "pose.bones[\"ik_arm_L.003\"].constraints[\"Armature\"].targets[3].weight",
+    "pose.bones[\"ik_arm_L.003\"].constraints[\"Armature\"].targets[2].weight",
+    "pose.bones[\"ik_arm_L.003\"].constraints[\"Armature\"].targets[1].weight",
+    "pose.bones[\"ik_arm_L.003\"].constraints[\"Armature\"].targets[0].weight",
+    "pose.bones[\"ik_thumb_L.002\"].constraints[\"IK\"].use_stretch",
+    "pose.bones[\"ik_thumb_R.002\"].constraints[\"IK\"].use_stretch",
+    "pose.bones[\"ik_arm_R.003\"].constraints[\"Armature\"].targets[4].weight",
+    "pose.bones[\"ik_arm_R.003\"].constraints[\"Armature\"].targets[3].weight",
+    "pose.bones[\"ik_arm_R.003\"].constraints[\"Armature\"].targets[2].weight",
+    "pose.bones[\"ik_arm_R.003\"].constraints[\"Armature\"].targets[1].weight",
+    "pose.bones[\"ik_arm_R.003\"].constraints[\"Armature\"].targets[0].weight",
+    "pose.bones[\"ik_leg_L\"].constraints[\"Armature\"].targets[2].weight",
+    "pose.bones[\"ik_leg_L\"].constraints[\"Armature\"].targets[1].weight",
+    "pose.bones[\"ik_leg_L\"].constraints[\"Armature\"].targets[0].weight",
+    "pose.bones[\"ik_leg_R\"].constraints[\"Armature\"].targets[2].weight",
+    "pose.bones[\"ik_leg_R\"].constraints[\"Armature\"].targets[1].weight",
+    "pose.bones[\"ik_leg_R\"].constraints[\"Armature\"].targets[0].weight"
+   ],
+   "var_unresolved": 0,
+   "is_valid": 250,
+   "driven_missing_n": 21,
+   "missing_detail": {
+    "subeyes / Armature": {
+     "bone_exists": true,
+     "bone_constraints": [
+      "Copy Transforms",
+      "Copy Transforms.001"
+     ],
+     "bones_with_that_constraint_name_and_similar_name": []
+    },
+    "ik_arm_L.003 / Armature": {
+     "bone_exists": true,
+     "bone_constraints": [],
+     "bones_with_that_constraint_name_and_similar_name": [
+      "ik_arm_L.003.001"
+     ]
+    },
+    "ik_thumb_L.002 / IK": {
+     "bone_exists": true,
+     "bone_constraints": [],
+     "bones_with_that_constraint_name_and_similar_name": [
+      "ik_thumb_L.003"
+     ]
+    },
+    "ik_thumb_R.002 / IK": {
+     "bone_exists": true,
+     "bone_constraints": [],
+     "bones_with_that_constraint_name_and_similar_name": [
+      "ik_thumb_R.003"
+     ]
+    },
+    "ik_arm_R.003 / Armature": {
+     "bone_exists": true,
+     "bone_constraints": [],
+     "bones_with_that_constraint_name_and_similar_name": [
+      "ik_arm_R.003.001"
+     ]
+    },
+    "ik_leg_L / Armature": {
+     "bone_exists": true,
+     "bone_constraints": [],
+     "bones_with_that_constraint_name_and_similar_name": [
+      "ik_leg_L.005"
+     ]
+    },
+    "ik_leg_R / Armature": {
+     "bone_exists": true,
+     "bone_constraints": [],
+     "bones_with_that_constraint_name_and_similar_name": [
+      "ik_leg_R.005"
+     ]
+    }
+   },
+   "stored_group": {
+    "arc_L": 0.5,
+    "arc_R": 0.5,
+    "corner_mouth_L": 0.9884393215179443,
+    "corner_mouth_R": 1.0,
+    "leg_invert_ik_fk_R": 0,
+    "head": 1.0,
+    "elbow_cartoon_L": 0.0,
+    "elbow_cartoon_R": 0.0,
+    "arm_ik_fk_R": 1.0,
+    "eyes": 2.0,
+    "leg_rot_R": 1,
+    "arm_rot_R": 1,
+    "arm_followed_L": 1,
+    "arm_followed_R": 1,
+    "thumb_followed_R": 5,
+    "thumb_enum_R": 5,
+    "thumb_followed_L": 5,
+    "thumb_enum_L": 5,
+    "arm_followed_enum_R": 1,
+    "arm_followed_enum_L": 1,
+    "arm_rot_L": 1,
+    "arm_stretch_to_L": 1,
+    "arm_stretch_to_R": 1,
+    "leg_stretch_to_L": 1,
+    "leg_rot_L": 1,
+    "thumb_fk_a_ik_L": 0.0,
+    "indexfinger_fk_a_ik_L": 0.0,
+    "middlefinger_fk_a_ik_L": 0.0,
+    "ringfinger_fk_a_ik_L": 0.0,
+    "pinky_fk_a_ik_L": 0.0,
+    "thumb_fk_a_ik_R": 0.0,
+    "indexfinger_fk_a_ik_R": 0.0,
+    "middlefinger_fk_a_ik_R": 0.0,
+    "ringfinger_fk_a_ik_R": 0.0,
+    "pinky_fk_a_ik_R": 0.0,
+    "thumb_stretch_t_L": 1,
+    "indexfinger_stretch_t_L": 1,
+    "middlefinger_stretch_t_L": 1,
+    "ringfinger_stretch_t_L": 1,
+    "pinky_stretch_t_L": 1,
+    "thumb_stretch_t_R": 1,
+    "indexfinger_stretch_t_R": 1,
+    "middlefinger_stretch_t_R": 1,
+    "ringfinger_stretch_t_R": 1,
+    "pinky_stretch_t_R": 1,
+    "indexfinger_followed_L": 5,
+    "indexfinger_enum_L": 5,
+    "indexfinger_followed_R": 5,
+    "indexfinger_enum_R": 5,
+    "middlefinger_followed_R": 5,
+    "middlefinger_enum_R": 5,
+    "middlefinger_followed_L": 5,
+    "middlefinger_enum_L": 5,
+    "ringfinger_followed_L": 5,
+    "ringfinger_enum_L": 5,
+    "ringfinger_followed_R": 5,
+    "ringfinger_enum_R": 5,
+    "pinky_followed_R": 5,
+    "pinky_enum_R": 5,
+    "pinky_followed_L": 5,
+    "pinky_enum_L": 5,
+    "fingers_fk_a_ik_R": 0.0,
+    "fingers_fk_a_ik_L": 0.0,
+    "fingers_stretch_to_R": 1,
+    "fingers_stretch_to_L": 1,
+    "fingers_enum_R": 5,
+    "fingers_followed_R": 0,
+    "fingers_followed_L": 5,
+    "fingers_enum_L": 5,
+    "leg_ik_fk_L": 1.0,
+    "leg_stretch_to_R": 1,
+    "arm_ik_fk_L": 1.0,
+    "pinky_rot_L": 1,
+    "middlefinger_rot_L": 1,
+    "indexfinger_rot_L": 1,
+    "thumb_rot_L": 1,
+    "ringfinger_rot_L": 1,
+    "tongue_ik_fk": 1.0,
+    "tongue_stretch_to": 1,
+    "leg_elbow_cartoon_L": 0.0,
+    "leg_elbow_cartoon_R": 0.0,
+    "leg_ik_fk_R": 1.0,
+    "leg_followed_enum_R": 0,
+    "leg_followed_R": 0,
+    "leg_followed_enum_L": 0,
+    "leg_followed_L": 0,
+    "leg_invert_ik_fk_L": 0,
+    "arm_pole_followed_R": 1,
+    "leg_pole_followed_R": 1,
+    "leg_pole_followed_L": 1,
+    "arm_pole_followed_L": 1
+   },
+   "constraint_state": {
+    "rot_arm_L.001": [
+     [
+      "Copy Transforms",
+      "COPY_TRANSFORMS",
+      1.0,
+      null
+     ],
+     [
+      "Copy Transforms.001",
+      "COPY_TRANSFORMS",
+      1.0,
+      null
+     ]
+    ],
+    "rot_leg_L.001": [
+     [
+      "Copy Transforms",
+      "COPY_TRANSFORMS",
+      1.0,
+      null
+     ],
+     [
+      "Copy Transforms.001",
+      "COPY_TRANSFORMS",
+      1.0,
+      null
+     ]
+    ],
+    "ik_arm_L.002": [
+     [
+      "IK.001",
+      "IK",
+      1.0,
+      true
+     ],
+     [
+      "IK",
+      "IK",
+      1.0,
+      true
+     ]
+    ],
+    "ik_leg_L.002": [
+     [
+      "IK",
+      "IK",
+      1.0,
+      true
+     ],
+     [
+      "IK.001",
+      "IK",
+      1.0,
+      true
+     ]
+    ],
+    "ROOT_POLEARM_L": [
+     [
+      "Copy Transforms",
+      "COPY_TRANSFORMS",
+      1.0,
+      null
+     ]
+    ],
+    "ROOT_POLELEG_L": [
+     [
+      "Copy Transforms",
+      "COPY_TRANSFORMS",
+      1.0,
+      null
+     ]
+    ]
+   }
+  }
+ },
+ "collections": [
+  "RC BIPED Light",
+  "RC BIPED Light rig",
+  "RC BIPED Light shapes"
+ ]
+}

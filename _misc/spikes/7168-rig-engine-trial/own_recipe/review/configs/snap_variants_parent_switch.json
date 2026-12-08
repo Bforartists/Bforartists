@@ -1,0 +1,2 @@
+[{"name": "foot parent = root", "set": []},
+ {"name": "foot parent = body, body moved 0.1/-0.05/0.05", "set": [{"path": "pose.bones[\"ik_foot\"][\"parent\"]", "value": 1}, {"path": "pose.bones[\"body\"].location", "value": [0.1, -0.05, 0.05]}]}]

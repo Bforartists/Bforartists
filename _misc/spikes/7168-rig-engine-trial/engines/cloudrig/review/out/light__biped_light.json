@@ -1,0 +1,1219 @@
+{
+ "kind": "biped",
+ "limbs": [
+  "Thigh.L",
+  "Thigh.R",
+  "UpperArm.L",
+  "UpperArm.R"
+ ],
+ "chains": [
+  "Hips",
+  "Thigh.L",
+  "Thigh.R",
+  "Neck",
+  "Head",
+  "Shoulder.L",
+  "UpperArm.L",
+  "Shoulder.R",
+  "UpperArm.R"
+ ],
+ "steps": [
+  {
+   "step": "as_file",
+   "result": "{'FINISHED'}",
+   "ms": 218.7,
+   "size": {
+    "bones": 242,
+    "deform": 29,
+    "bendy_deform": 29,
+    "constraints": 208,
+    "drivers": 264,
+    "drivers_reading_bone_transform": 184,
+    "drivers_reading_props_only": 80
+   },
+   "constraint_types": {
+    "COPY_TRANSFORMS": 54,
+    "ARMATURE": 45,
+    "STRETCH_TO": 36,
+    "LIMIT_SCALE": 18,
+    "TRANSFORM": 14,
+    "DAMPED_TRACK": 12,
+    "COPY_LOCATION": 10,
+    "COPY_SCALE": 8,
+    "IK": 4,
+    "LIMIT_DISTANCE": 4,
+    "LIMIT_ROTATION": 2,
+    "COPY_ROTATION": 1
+   },
+   "driver_targets": {
+    "bbone_scalein": 58,
+    "bbone_scaleout": 58,
+    "constraint.weight": 40,
+    "bbone_easeout": 29,
+    "constraint.influence": 29,
+    "bbone_easein": 27,
+    "ik_stretch": 8,
+    "constraint.to_min_y_rot": 4,
+    "hide": 4,
+    "constraint.distance": 4,
+    "constraint.bulge": 3
+   },
+   "hops_max": 10,
+   "hops_median": 8.0,
+   "deform_over4": 26,
+   "n_deform": 29,
+   "hist": {
+    "4": 3,
+    "5": 2,
+    "8": 14,
+    "10": 10
+   },
+   "deepest_path": "DEF-UpperArm_1.L -con:STRETCH_TO:Stretch To-> STR-UpperArm_2.L -parent-> STR-H-UpperArm_2.L -con:COPY_TRANSFORMS:Copy Transforms (Last)-> STR-Forearm_1.L -parent-> P-STR-Forearm_1.L -con:ARMATURE:Armature-> Forearm.L -parent-> UpperArm.L -con:COPY_TRANSFORMS:Copy Transforms IK-> IK-M-UpperArm.L -ikchain:IK-M-Forearm.L-> POLE-Arm.L -parent-> P-POLE-Arm.L -con:ARMATURE:Armature-> IK-Hand.L -parent-> P-IK-Hand.L -con:ARMATURE:Armature (Parent Switching)-> ROOT-UpperArm.L -parent-> Shoulder.L -con:COPY_TRANSFORMS:Copy Transforms FK-> FK-Shoulder.L -parent-> Chest -parent-> FK-Chest -parent-> FK-Spine -con:COPY_TRANSFORMS:Copy Transform (IK)-> IK-STR-Spine -con:STRETCH_TO:Stretch To-> IK-Chest -parent-> CHST-Spine -parent-> TORSO-Spine -parent-> root",
+   "warnings": [
+    "Bad Bone Colors",
+    "IK mismatched with FK",
+    "Python Auto-Run Disabled",
+    "Unused Bone Collection"
+   ],
+   "warning_details": [
+    [
+     "IK mismatched with FK",
+     "UpperArm.L",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "IK mismatched with FK",
+     "UpperArm.R",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "Python Auto-Run Disabled",
+     "",
+     "The rig's drivers and UI require Python execution to be allowed."
+    ]
+   ],
+   "rest": {
+    "deform_rest_max_mm": 0.0025,
+    "deform_rest_max_deg": 0.0,
+    "worst": "DEF-Spine"
+   },
+   "motion": {
+    "ankle_to_ik_control_mm": 0.001,
+    "ankle_rest_to_control_rest_mm": 0.0,
+    "ankle_moved_mm": 150.0,
+    "foot_turned_deg": 25.14
+   },
+   "properties": [
+    "Spine_ik",
+    "fk_hinge_head",
+    "fk_hinge_left_arm",
+    "fk_hinge_left_leg",
+    "fk_hinge_neck",
+    "fk_hinge_right_arm",
+    "fk_hinge_right_leg",
+    "ik_left_arm",
+    "ik_left_leg",
+    "ik_parents_left_arm",
+    "ik_parents_left_leg",
+    "ik_parents_right_arm",
+    "ik_parents_right_leg",
+    "ik_pole_follow_left_arm",
+    "ik_pole_follow_left_leg",
+    "ik_pole_follow_right_arm",
+    "ik_pole_follow_right_leg",
+    "ik_right_arm",
+    "ik_right_leg",
+    "ik_stretch_left_arm",
+    "ik_stretch_left_leg",
+    "ik_stretch_right_arm",
+    "ik_stretch_right_leg",
+    "squash_Spine"
+   ],
+   "deform_names": [
+    "DEF-Hips",
+    "DEF-Spine",
+    "DEF-Chest",
+    "DEF-Neck",
+    "DEF-Head",
+    "DEF-Shoulder.L",
+    "DEF-UpperArm_1.L",
+    "DEF-UpperArm_2.L",
+    "DEF-Forearm_1.L",
+    "DEF-Forearm_2.L",
+    "DEF-Hand.L",
+    "DEF-Shoulder.R",
+    "DEF-UpperArm_1.R",
+    "DEF-UpperArm_2.R",
+    "DEF-Forearm_1.R",
+    "DEF-Forearm_2.R",
+    "DEF-Hand.R",
+    "DEF-Thigh_1.L",
+    "DEF-Thigh_2.L",
+    "DEF-Knee_1.L",
+    "DEF-Knee_2.L",
+    "DEF-Foot.L",
+    "DEF-Toes.L",
+    "DEF-Thigh_1.R",
+    "DEF-Thigh_2.R",
+    "DEF-Knee_1.R",
+    "DEF-Knee_2.R",
+    "DEF-Foot.R",
+    "DEF-Toes.R"
+   ],
+   "visible_bones": 39,
+   "saved": "<work>/engines/cloudrig/review/tmp/light_biped_0.blend"
+  },
+  {
+   "step": "stretch_segments_1",
+   "result": "{'FINISHED'}",
+   "ms": 153.3,
+   "size": {
+    "bones": 218,
+    "deform": 21,
+    "bendy_deform": 21,
+    "constraints": 168,
+    "drivers": 216,
+    "drivers_reading_bone_transform": 136,
+    "drivers_reading_props_only": 80
+   },
+   "constraint_types": {
+    "ARMATURE": 45,
+    "COPY_TRANSFORMS": 38,
+    "STRETCH_TO": 28,
+    "TRANSFORM": 14,
+    "LIMIT_SCALE": 10,
+    "COPY_LOCATION": 10,
+    "COPY_SCALE": 8,
+    "IK": 4,
+    "LIMIT_DISTANCE": 4,
+    "DAMPED_TRACK": 4,
+    "LIMIT_ROTATION": 2,
+    "COPY_ROTATION": 1
+   },
+   "driver_targets": {
+    "bbone_scalein": 42,
+    "bbone_scaleout": 42,
+    "constraint.weight": 40,
+    "constraint.influence": 29,
+    "bbone_easeout": 21,
+    "bbone_easein": 19,
+    "ik_stretch": 8,
+    "constraint.to_min_y_rot": 4,
+    "hide": 4,
+    "constraint.distance": 4,
+    "constraint.bulge": 3
+   },
+   "hops_max": 9,
+   "hops_median": 8.0,
+   "deform_over4": 18,
+   "n_deform": 21,
+   "hist": {
+    "4": 3,
+    "5": 2,
+    "7": 4,
+    "8": 6,
+    "9": 6
+   },
+   "deepest_path": "DEF-UpperArm.L -con:STRETCH_TO:Stretch To-> STR-Forearm.L -parent-> P-STR-Forearm.L -con:ARMATURE:Armature-> Forearm.L -parent-> UpperArm.L -con:COPY_TRANSFORMS:Copy Transforms IK-> IK-M-UpperArm.L -ikchain:IK-M-Forearm.L-> POLE-Arm.L -parent-> P-POLE-Arm.L -con:ARMATURE:Armature-> IK-Hand.L -parent-> P-IK-Hand.L -con:ARMATURE:Armature (Parent Switching)-> ROOT-UpperArm.L -parent-> Shoulder.L -con:COPY_TRANSFORMS:Copy Transforms FK-> FK-Shoulder.L -parent-> Chest -parent-> FK-Chest -parent-> FK-Spine -con:COPY_TRANSFORMS:Copy Transform (IK)-> IK-STR-Spine -con:STRETCH_TO:Stretch To-> IK-Chest -parent-> CHST-Spine -parent-> TORSO-Spine -parent-> root",
+   "warnings": [
+    "Bad Bone Colors",
+    "IK mismatched with FK",
+    "Python Auto-Run Disabled",
+    "Unused Bone Collection"
+   ],
+   "warning_details": [
+    [
+     "IK mismatched with FK",
+     "UpperArm.L",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "IK mismatched with FK",
+     "UpperArm.R",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "Python Auto-Run Disabled",
+     "",
+     "The rig's drivers and UI require Python execution to be allowed."
+    ]
+   ],
+   "rest": {
+    "deform_rest_max_mm": 0.0025,
+    "deform_rest_max_deg": 0.0,
+    "worst": "DEF-Spine"
+   },
+   "motion": {
+    "ankle_to_ik_control_mm": 0.001,
+    "ankle_rest_to_control_rest_mm": 0.0,
+    "ankle_moved_mm": 150.0,
+    "foot_turned_deg": 25.14
+   },
+   "properties": [
+    "Spine_ik",
+    "fk_hinge_head",
+    "fk_hinge_left_arm",
+    "fk_hinge_left_leg",
+    "fk_hinge_neck",
+    "fk_hinge_right_arm",
+    "fk_hinge_right_leg",
+    "ik_left_arm",
+    "ik_left_leg",
+    "ik_parents_left_arm",
+    "ik_parents_left_leg",
+    "ik_parents_right_arm",
+    "ik_parents_right_leg",
+    "ik_pole_follow_left_arm",
+    "ik_pole_follow_left_leg",
+    "ik_pole_follow_right_arm",
+    "ik_pole_follow_right_leg",
+    "ik_right_arm",
+    "ik_right_leg",
+    "ik_stretch_left_arm",
+    "ik_stretch_left_leg",
+    "ik_stretch_right_arm",
+    "ik_stretch_right_leg",
+    "squash_Spine"
+   ],
+   "deform_names": [
+    "DEF-Hips",
+    "DEF-Spine",
+    "DEF-Chest",
+    "DEF-Neck",
+    "DEF-Head",
+    "DEF-Shoulder.L",
+    "DEF-UpperArm.L",
+    "DEF-Forearm.L",
+    "DEF-Hand.L",
+    "DEF-Shoulder.R",
+    "DEF-UpperArm.R",
+    "DEF-Forearm.R",
+    "DEF-Hand.R",
+    "DEF-Thigh.L",
+    "DEF-Knee.L",
+    "DEF-Foot.L",
+    "DEF-Toes.L",
+    "DEF-Thigh.R",
+    "DEF-Knee.R",
+    "DEF-Foot.R",
+    "DEF-Toes.R"
+   ],
+   "visible_bones": 39,
+   "saved": "<work>/engines/cloudrig/review/tmp/light_biped_1.blend"
+  },
+  {
+   "step": "bbone_density_0 (no bendy segments)",
+   "result": "{'FINISHED'}",
+   "ms": 136.6,
+   "size": {
+    "bones": 191,
+    "deform": 21,
+    "bendy_deform": 0,
+    "constraints": 181,
+    "drivers": 92,
+    "drivers_reading_bone_transform": 12,
+    "drivers_reading_props_only": 80
+   },
+   "constraint_types": {
+    "COPY_TRANSFORMS": 38,
+    "COPY_SCALE": 29,
+    "STRETCH_TO": 28,
+    "COPY_ROTATION": 22,
+    "ARMATURE": 16,
+    "TRANSFORM": 14,
+    "LIMIT_SCALE": 10,
+    "COPY_LOCATION": 10,
+    "IK": 4,
+    "LIMIT_DISTANCE": 4,
+    "DAMPED_TRACK": 4,
+    "LIMIT_ROTATION": 2
+   },
+   "driver_targets": {
+    "constraint.weight": 40,
+    "constraint.influence": 29,
+    "ik_stretch": 8,
+    "constraint.to_min_y_rot": 4,
+    "hide": 4,
+    "constraint.distance": 4,
+    "constraint.bulge": 3
+   },
+   "hops_max": 9,
+   "hops_median": 7.0,
+   "deform_over4": 16,
+   "n_deform": 21,
+   "hist": {
+    "3": 3,
+    "4": 2,
+    "7": 10,
+    "9": 6
+   },
+   "deepest_path": "DEF-UpperArm.L -con:COPY_SCALE:Copy Scale-> STR-UpperArm.L -drv:to_min_y_rot[0]-> UpperArm.L -con:COPY_TRANSFORMS:Copy Transforms IK-> IK-M-UpperArm.L -ikchain:IK-M-Forearm.L-> POLE-Arm.L -parent-> P-POLE-Arm.L -con:ARMATURE:Armature-> IK-Hand.L -parent-> P-IK-Hand.L -con:ARMATURE:Armature (Parent Switching)-> ROOT-UpperArm.L -parent-> Shoulder.L -con:COPY_TRANSFORMS:Copy Transforms FK-> FK-Shoulder.L -parent-> Chest -parent-> FK-Chest -parent-> FK-Spine -con:COPY_TRANSFORMS:Copy Transform (IK)-> IK-STR-Spine -con:STRETCH_TO:Stretch To-> IK-Chest -parent-> CHST-Spine -parent-> TORSO-Spine -parent-> root",
+   "warnings": [
+    "Bad Bone Colors",
+    "IK mismatched with FK",
+    "Python Auto-Run Disabled",
+    "Unused Bone Collection"
+   ],
+   "warning_details": [
+    [
+     "IK mismatched with FK",
+     "UpperArm.L",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "IK mismatched with FK",
+     "UpperArm.R",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "Python Auto-Run Disabled",
+     "",
+     "The rig's drivers and UI require Python execution to be allowed."
+    ]
+   ],
+   "rest": {
+    "deform_rest_max_mm": 0.003,
+    "deform_rest_max_deg": 3.838,
+    "worst": "DEF-Foot.L"
+   },
+   "motion": {
+    "ankle_to_ik_control_mm": 0.0,
+    "ankle_rest_to_control_rest_mm": 0.0,
+    "ankle_moved_mm": 150.0,
+    "foot_turned_deg": 25.29
+   },
+   "properties": [
+    "Spine_ik",
+    "fk_hinge_head",
+    "fk_hinge_left_arm",
+    "fk_hinge_left_leg",
+    "fk_hinge_neck",
+    "fk_hinge_right_arm",
+    "fk_hinge_right_leg",
+    "ik_left_arm",
+    "ik_left_leg",
+    "ik_parents_left_arm",
+    "ik_parents_left_leg",
+    "ik_parents_right_arm",
+    "ik_parents_right_leg",
+    "ik_pole_follow_left_arm",
+    "ik_pole_follow_left_leg",
+    "ik_pole_follow_right_arm",
+    "ik_pole_follow_right_leg",
+    "ik_right_arm",
+    "ik_right_leg",
+    "ik_stretch_left_arm",
+    "ik_stretch_left_leg",
+    "ik_stretch_right_arm",
+    "ik_stretch_right_leg",
+    "squash_Spine"
+   ],
+   "deform_names": [
+    "DEF-Shoulder.L",
+    "DEF-UpperArm.L",
+    "DEF-Forearm.L",
+    "DEF-Hand.L",
+    "DEF-Shoulder.R",
+    "DEF-UpperArm.R",
+    "DEF-Forearm.R",
+    "DEF-Hand.R",
+    "DEF-Neck",
+    "DEF-Head",
+    "DEF-Thigh.L",
+    "DEF-Knee.L",
+    "DEF-Foot.L",
+    "DEF-Toes.L",
+    "DEF-Thigh.R",
+    "DEF-Knee.R",
+    "DEF-Foot.R",
+    "DEF-Toes.R",
+    "DEF-Hips",
+    "DEF-Spine",
+    "DEF-Chest"
+   ],
+   "visible_bones": 39,
+   "saved": "<work>/engines/cloudrig/review/tmp/light_biped_2.blend"
+  },
+  {
+   "step": "parent_switching_off",
+   "result": "{'FINISHED'}",
+   "ms": 130.7,
+   "size": {
+    "bones": 187,
+    "deform": 21,
+    "bendy_deform": 0,
+    "constraints": 177,
+    "drivers": 76,
+    "drivers_reading_bone_transform": 12,
+    "drivers_reading_props_only": 64
+   },
+   "constraint_types": {
+    "COPY_TRANSFORMS": 38,
+    "COPY_SCALE": 29,
+    "STRETCH_TO": 28,
+    "COPY_ROTATION": 22,
+    "TRANSFORM": 14,
+    "ARMATURE": 12,
+    "LIMIT_SCALE": 10,
+    "COPY_LOCATION": 10,
+    "IK": 4,
+    "LIMIT_DISTANCE": 4,
+    "DAMPED_TRACK": 4,
+    "LIMIT_ROTATION": 2
+   },
+   "driver_targets": {
+    "constraint.influence": 29,
+    "constraint.weight": 24,
+    "ik_stretch": 8,
+    "constraint.to_min_y_rot": 4,
+    "hide": 4,
+    "constraint.distance": 4,
+    "constraint.bulge": 3
+   },
+   "hops_max": 8,
+   "hops_median": 6.0,
+   "deform_over4": 16,
+   "n_deform": 21,
+   "hist": {
+    "3": 3,
+    "4": 2,
+    "6": 8,
+    "7": 2,
+    "8": 6
+   },
+   "deepest_path": "DEF-UpperArm.L -con:COPY_SCALE:Copy Scale-> STR-UpperArm.L -drv:to_min_y_rot[0]-> UpperArm.L -con:COPY_TRANSFORMS:Copy Transforms IK-> IK-M-UpperArm.L -ikchain:IK-M-Forearm.L-> IK-M-Hand.L -drv:distance[0]-> SCALE-Forearm.L -parent-> SCALE-UpperArm.L -parent-> ROOT-UpperArm.L -parent-> Shoulder.L -con:COPY_TRANSFORMS:Copy Transforms FK-> FK-Shoulder.L -parent-> Chest -parent-> FK-Chest -parent-> FK-Spine -con:COPY_TRANSFORMS:Copy Transform (IK)-> IK-STR-Spine -con:STRETCH_TO:Stretch To-> IK-Chest -parent-> CHST-Spine -parent-> TORSO-Spine -parent-> root",
+   "warnings": [
+    "Bad Bone Colors",
+    "IK mismatched with FK",
+    "Python Auto-Run Disabled",
+    "Unused Bone Collection"
+   ],
+   "warning_details": [
+    [
+     "IK mismatched with FK",
+     "UpperArm.L",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "IK mismatched with FK",
+     "UpperArm.R",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "Python Auto-Run Disabled",
+     "",
+     "The rig's drivers and UI require Python execution to be allowed."
+    ]
+   ],
+   "rest": {
+    "deform_rest_max_mm": 0.003,
+    "deform_rest_max_deg": 3.838,
+    "worst": "DEF-Foot.L"
+   },
+   "motion": {
+    "ankle_to_ik_control_mm": 0.001,
+    "ankle_rest_to_control_rest_mm": 0.0,
+    "ankle_moved_mm": 150.0,
+    "foot_turned_deg": 25.29
+   },
+   "properties": [
+    "Spine_ik",
+    "fk_hinge_head",
+    "fk_hinge_left_arm",
+    "fk_hinge_left_leg",
+    "fk_hinge_neck",
+    "fk_hinge_right_arm",
+    "fk_hinge_right_leg",
+    "ik_left_arm",
+    "ik_left_leg",
+    "ik_pole_follow_left_arm",
+    "ik_pole_follow_left_leg",
+    "ik_pole_follow_right_arm",
+    "ik_pole_follow_right_leg",
+    "ik_right_arm",
+    "ik_right_leg",
+    "ik_stretch_left_arm",
+    "ik_stretch_left_leg",
+    "ik_stretch_right_arm",
+    "ik_stretch_right_leg",
+    "squash_Spine"
+   ],
+   "deform_names": [
+    "DEF-Shoulder.L",
+    "DEF-UpperArm.L",
+    "DEF-Forearm.L",
+    "DEF-Hand.L",
+    "DEF-Shoulder.R",
+    "DEF-UpperArm.R",
+    "DEF-Forearm.R",
+    "DEF-Hand.R",
+    "DEF-Neck",
+    "DEF-Head",
+    "DEF-Thigh.L",
+    "DEF-Knee.L",
+    "DEF-Foot.L",
+    "DEF-Toes.L",
+    "DEF-Thigh.R",
+    "DEF-Knee.R",
+    "DEF-Foot.R",
+    "DEF-Toes.R",
+    "DEF-Hips",
+    "DEF-Spine",
+    "DEF-Chest"
+   ],
+   "visible_bones": 39,
+   "saved": "<work>/engines/cloudrig/review/tmp/light_biped_3.blend"
+  },
+  {
+   "step": "fk_hinge_off_and_no_fk_root",
+   "result": "{'FINISHED'}",
+   "ms": 128.1,
+   "size": {
+    "bones": 179,
+    "deform": 21,
+    "bendy_deform": 0,
+    "constraints": 159,
+    "drivers": 64,
+    "drivers_reading_bone_transform": 12,
+    "drivers_reading_props_only": 52
+   },
+   "constraint_types": {
+    "COPY_TRANSFORMS": 38,
+    "STRETCH_TO": 28,
+    "COPY_SCALE": 23,
+    "COPY_ROTATION": 22,
+    "TRANSFORM": 14,
+    "LIMIT_SCALE": 10,
+    "ARMATURE": 6,
+    "IK": 4,
+    "LIMIT_DISTANCE": 4,
+    "COPY_LOCATION": 4,
+    "DAMPED_TRACK": 4,
+    "LIMIT_ROTATION": 2
+   },
+   "driver_targets": {
+    "constraint.influence": 29,
+    "constraint.weight": 12,
+    "ik_stretch": 8,
+    "constraint.to_min_y_rot": 4,
+    "hide": 4,
+    "constraint.distance": 4,
+    "constraint.bulge": 3
+   },
+   "hops_max": 8,
+   "hops_median": 6.0,
+   "deform_over4": 16,
+   "n_deform": 21,
+   "hist": {
+    "3": 3,
+    "4": 2,
+    "5": 2,
+    "6": 8,
+    "8": 6
+   },
+   "deepest_path": "DEF-UpperArm.L -con:COPY_SCALE:Copy Scale-> STR-UpperArm.L -drv:to_min_y_rot[0]-> UpperArm.L -con:COPY_TRANSFORMS:Copy Transforms IK-> IK-M-UpperArm.L -ikchain:IK-M-Forearm.L-> IK-M-Hand.L -drv:distance[0]-> SCALE-Forearm.L -parent-> SCALE-UpperArm.L -parent-> ROOT-UpperArm.L -parent-> Shoulder.L -con:COPY_TRANSFORMS:Copy Transforms FK-> FK-Shoulder.L -parent-> Chest -parent-> FK-Chest -parent-> FK-Spine -con:COPY_TRANSFORMS:Copy Transform (IK)-> IK-STR-Spine -con:STRETCH_TO:Stretch To-> IK-Chest -parent-> CHST-Spine -parent-> TORSO-Spine -parent-> root",
+   "warnings": [
+    "Bad Bone Colors",
+    "IK mismatched with FK",
+    "Python Auto-Run Disabled",
+    "Unused Bone Collection"
+   ],
+   "warning_details": [
+    [
+     "IK mismatched with FK",
+     "UpperArm.L",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "IK mismatched with FK",
+     "UpperArm.R",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "Python Auto-Run Disabled",
+     "",
+     "The rig's drivers and UI require Python execution to be allowed."
+    ]
+   ],
+   "rest": {
+    "deform_rest_max_mm": 0.003,
+    "deform_rest_max_deg": 3.838,
+    "worst": "DEF-Foot.L"
+   },
+   "motion": {
+    "ankle_to_ik_control_mm": 0.001,
+    "ankle_rest_to_control_rest_mm": 0.0,
+    "ankle_moved_mm": 150.0,
+    "foot_turned_deg": 25.29
+   },
+   "properties": [
+    "Spine_ik",
+    "ik_left_arm",
+    "ik_left_leg",
+    "ik_pole_follow_left_arm",
+    "ik_pole_follow_left_leg",
+    "ik_pole_follow_right_arm",
+    "ik_pole_follow_right_leg",
+    "ik_right_arm",
+    "ik_right_leg",
+    "ik_stretch_left_arm",
+    "ik_stretch_left_leg",
+    "ik_stretch_right_arm",
+    "ik_stretch_right_leg",
+    "squash_Spine"
+   ],
+   "deform_names": [
+    "DEF-Head",
+    "DEF-Neck",
+    "DEF-Shoulder.L",
+    "DEF-UpperArm.L",
+    "DEF-Forearm.L",
+    "DEF-Hand.L",
+    "DEF-Shoulder.R",
+    "DEF-UpperArm.R",
+    "DEF-Forearm.R",
+    "DEF-Hand.R",
+    "DEF-Thigh.L",
+    "DEF-Knee.L",
+    "DEF-Foot.L",
+    "DEF-Toes.L",
+    "DEF-Thigh.R",
+    "DEF-Knee.R",
+    "DEF-Foot.R",
+    "DEF-Toes.R",
+    "DEF-Hips",
+    "DEF-Spine",
+    "DEF-Chest"
+   ],
+   "visible_bones": 39,
+   "saved": "<work>/engines/cloudrig/review/tmp/light_biped_4.blend"
+  },
+  {
+   "step": "foot_roll_off",
+   "result": "{'FINISHED'}",
+   "ms": 119.9,
+   "size": {
+    "bones": 165,
+    "deform": 21,
+    "bendy_deform": 0,
+    "constraints": 143,
+    "drivers": 64,
+    "drivers_reading_bone_transform": 12,
+    "drivers_reading_props_only": 52
+   },
+   "constraint_types": {
+    "COPY_TRANSFORMS": 38,
+    "STRETCH_TO": 28,
+    "COPY_SCALE": 23,
+    "COPY_ROTATION": 22,
+    "LIMIT_SCALE": 10,
+    "ARMATURE": 6,
+    "TRANSFORM": 4,
+    "IK": 4,
+    "LIMIT_DISTANCE": 4,
+    "DAMPED_TRACK": 4
+   },
+   "driver_targets": {
+    "constraint.influence": 29,
+    "constraint.weight": 12,
+    "ik_stretch": 8,
+    "constraint.to_min_y_rot": 4,
+    "hide": 4,
+    "constraint.distance": 4,
+    "constraint.bulge": 3
+   },
+   "hops_max": 8,
+   "hops_median": 5.0,
+   "deform_over4": 16,
+   "n_deform": 21,
+   "hist": {
+    "3": 3,
+    "4": 2,
+    "5": 10,
+    "8": 6
+   },
+   "deepest_path": "DEF-UpperArm.L -con:COPY_SCALE:Copy Scale-> STR-UpperArm.L -drv:to_min_y_rot[0]-> UpperArm.L -con:COPY_TRANSFORMS:Copy Transforms IK-> IK-M-UpperArm.L -ikchain:IK-M-Forearm.L-> IK-M-Hand.L -drv:distance[0]-> SCALE-Forearm.L -parent-> SCALE-UpperArm.L -parent-> ROOT-UpperArm.L -parent-> Shoulder.L -con:COPY_TRANSFORMS:Copy Transforms FK-> FK-Shoulder.L -parent-> Chest -parent-> FK-Chest -parent-> FK-Spine -con:COPY_TRANSFORMS:Copy Transform (IK)-> IK-STR-Spine -con:STRETCH_TO:Stretch To-> IK-Chest -parent-> CHST-Spine -parent-> TORSO-Spine -parent-> root",
+   "warnings": [
+    "Bad Bone Colors",
+    "IK mismatched with FK",
+    "Python Auto-Run Disabled",
+    "Unused Bone Collection",
+    "Unused Custom Shape"
+   ],
+   "warning_details": [
+    [
+     "IK mismatched with FK",
+     "UpperArm.L",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "IK mismatched with FK",
+     "UpperArm.R",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "Unused Custom Shape",
+     "",
+     "Custom Shape \"WGT-Heel\" is not used by any bones."
+    ],
+    [
+     "Python Auto-Run Disabled",
+     "",
+     "The rig's drivers and UI require Python execution to be allowed."
+    ]
+   ],
+   "rest": {
+    "deform_rest_max_mm": 0.003,
+    "deform_rest_max_deg": 3.838,
+    "worst": "DEF-Foot.L"
+   },
+   "motion": {
+    "ankle_to_ik_control_mm": 0.001,
+    "ankle_rest_to_control_rest_mm": 0.0,
+    "ankle_moved_mm": 150.0,
+    "foot_turned_deg": 25.29
+   },
+   "properties": [
+    "Spine_ik",
+    "ik_left_arm",
+    "ik_left_leg",
+    "ik_pole_follow_left_arm",
+    "ik_pole_follow_left_leg",
+    "ik_pole_follow_right_arm",
+    "ik_pole_follow_right_leg",
+    "ik_right_arm",
+    "ik_right_leg",
+    "ik_stretch_left_arm",
+    "ik_stretch_left_leg",
+    "ik_stretch_right_arm",
+    "ik_stretch_right_leg",
+    "squash_Spine"
+   ],
+   "deform_names": [
+    "DEF-Head",
+    "DEF-Neck",
+    "DEF-Shoulder.L",
+    "DEF-UpperArm.L",
+    "DEF-Forearm.L",
+    "DEF-Hand.L",
+    "DEF-Shoulder.R",
+    "DEF-UpperArm.R",
+    "DEF-Forearm.R",
+    "DEF-Hand.R",
+    "DEF-Thigh.L",
+    "DEF-Knee.L",
+    "DEF-Foot.L",
+    "DEF-Toes.L",
+    "DEF-Thigh.R",
+    "DEF-Knee.R",
+    "DEF-Foot.R",
+    "DEF-Toes.R",
+    "DEF-Hips",
+    "DEF-Spine",
+    "DEF-Chest"
+   ],
+   "visible_bones": 39,
+   "saved": "<work>/engines/cloudrig/review/tmp/light_biped_5.blend"
+  },
+  {
+   "step": "spine_cartoon_to_simple",
+   "result": "{'FINISHED'}",
+   "ms": 120.1,
+   "size": {
+    "bones": 160,
+    "deform": 21,
+    "bendy_deform": 0,
+    "constraints": 138,
+    "drivers": 58,
+    "drivers_reading_bone_transform": 12,
+    "drivers_reading_props_only": 46
+   },
+   "constraint_types": {
+    "COPY_TRANSFORMS": 36,
+    "STRETCH_TO": 25,
+    "COPY_SCALE": 23,
+    "COPY_ROTATION": 22,
+    "LIMIT_SCALE": 10,
+    "ARMATURE": 6,
+    "TRANSFORM": 4,
+    "IK": 4,
+    "LIMIT_DISTANCE": 4,
+    "DAMPED_TRACK": 4
+   },
+   "driver_targets": {
+    "constraint.influence": 26,
+    "constraint.weight": 12,
+    "ik_stretch": 8,
+    "constraint.to_min_y_rot": 4,
+    "hide": 4,
+    "constraint.distance": 4
+   },
+   "hops_max": 8,
+   "hops_median": 6.0,
+   "deform_over4": 16,
+   "n_deform": 21,
+   "hist": {
+    "2": 1,
+    "4": 4,
+    "5": 2,
+    "6": 8,
+    "8": 6
+   },
+   "deepest_path": "DEF-UpperArm.L -con:COPY_SCALE:Copy Scale-> STR-UpperArm.L -drv:to_min_y_rot[0]-> UpperArm.L -con:COPY_TRANSFORMS:Copy Transforms IK-> IK-M-UpperArm.L -ikchain:IK-M-Forearm.L-> IK-M-Hand.L -drv:distance[0]-> SCALE-Forearm.L -parent-> SCALE-UpperArm.L -parent-> ROOT-UpperArm.L -parent-> Shoulder.L -con:COPY_TRANSFORMS:Copy Transforms FK-> FK-Shoulder.L -parent-> Chest -con:COPY_TRANSFORMS:Copy Transforms FK-> FK-Chest -parent-> MCH-Chest -con:COPY_TRANSFORMS:Copy Transforms-> CHST-Spine -parent-> TORSO-Spine -parent-> root",
+   "warnings": [
+    "Bad Bone Colors",
+    "IK mismatched with FK",
+    "Python Auto-Run Disabled",
+    "Unused Bone Collection",
+    "Unused Custom Shape"
+   ],
+   "warning_details": [
+    [
+     "IK mismatched with FK",
+     "UpperArm.L",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "IK mismatched with FK",
+     "UpperArm.R",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "Unused Custom Shape",
+     "",
+     "Custom Shape \"WGT-Heel\" is not used by any bones."
+    ],
+    [
+     "Python Auto-Run Disabled",
+     "",
+     "The rig's drivers and UI require Python execution to be allowed."
+    ]
+   ],
+   "rest": {
+    "deform_rest_max_mm": 0.0015,
+    "deform_rest_max_deg": 3.838,
+    "worst": "DEF-Foot.L"
+   },
+   "motion": {
+    "ankle_to_ik_control_mm": 0.001,
+    "ankle_rest_to_control_rest_mm": 0.0,
+    "ankle_moved_mm": 150.0,
+    "foot_turned_deg": 25.29
+   },
+   "properties": [
+    "ik_left_arm",
+    "ik_left_leg",
+    "ik_pole_follow_left_arm",
+    "ik_pole_follow_left_leg",
+    "ik_pole_follow_right_arm",
+    "ik_pole_follow_right_leg",
+    "ik_right_arm",
+    "ik_right_leg",
+    "ik_stretch_left_arm",
+    "ik_stretch_left_leg",
+    "ik_stretch_right_arm",
+    "ik_stretch_right_leg"
+   ],
+   "deform_names": [
+    "DEF-Head",
+    "DEF-Neck",
+    "DEF-Shoulder.L",
+    "DEF-UpperArm.L",
+    "DEF-Forearm.L",
+    "DEF-Hand.L",
+    "DEF-Shoulder.R",
+    "DEF-UpperArm.R",
+    "DEF-Forearm.R",
+    "DEF-Hand.R",
+    "DEF-Hips",
+    "DEF-Spine",
+    "DEF-Chest",
+    "DEF-Thigh.L",
+    "DEF-Knee.L",
+    "DEF-Foot.L",
+    "DEF-Toes.L",
+    "DEF-Thigh.R",
+    "DEF-Knee.R",
+    "DEF-Foot.R",
+    "DEF-Toes.R"
+   ],
+   "visible_bones": 39,
+   "saved": "<work>/engines/cloudrig/review/tmp/light_biped_6.blend"
+  },
+  {
+   "step": "single_axis_joint_off",
+   "result": "{'FINISHED'}",
+   "ms": 120.9,
+   "size": {
+    "bones": 160,
+    "deform": 21,
+    "bendy_deform": 0,
+    "constraints": 138,
+    "drivers": 58,
+    "drivers_reading_bone_transform": 12,
+    "drivers_reading_props_only": 46
+   },
+   "constraint_types": {
+    "COPY_TRANSFORMS": 36,
+    "STRETCH_TO": 25,
+    "COPY_SCALE": 23,
+    "COPY_ROTATION": 22,
+    "LIMIT_SCALE": 10,
+    "ARMATURE": 6,
+    "TRANSFORM": 4,
+    "IK": 4,
+    "LIMIT_DISTANCE": 4,
+    "DAMPED_TRACK": 4
+   },
+   "driver_targets": {
+    "constraint.influence": 26,
+    "constraint.weight": 12,
+    "ik_stretch": 8,
+    "constraint.to_min_y_rot": 4,
+    "hide": 4,
+    "constraint.distance": 4
+   },
+   "hops_max": 8,
+   "hops_median": 6.0,
+   "deform_over4": 16,
+   "n_deform": 21,
+   "hist": {
+    "2": 1,
+    "4": 4,
+    "5": 2,
+    "6": 8,
+    "8": 6
+   },
+   "deepest_path": "DEF-UpperArm.L -con:COPY_SCALE:Copy Scale-> STR-UpperArm.L -drv:to_min_y_rot[0]-> UpperArm.L -con:COPY_TRANSFORMS:Copy Transforms IK-> IK-M-UpperArm.L -ikchain:IK-M-Forearm.L-> IK-M-Hand.L -drv:distance[0]-> SCALE-Forearm.L -parent-> SCALE-UpperArm.L -parent-> ROOT-UpperArm.L -parent-> Shoulder.L -con:COPY_TRANSFORMS:Copy Transforms FK-> FK-Shoulder.L -parent-> Chest -con:COPY_TRANSFORMS:Copy Transforms FK-> FK-Chest -parent-> MCH-Chest -con:COPY_TRANSFORMS:Copy Transforms-> CHST-Spine -parent-> TORSO-Spine -parent-> root",
+   "warnings": [
+    "Bad Bone Colors",
+    "IK mismatched with FK",
+    "Python Auto-Run Disabled",
+    "Unused Bone Collection",
+    "Unused Custom Shape"
+   ],
+   "warning_details": [
+    [
+     "IK mismatched with FK",
+     "UpperArm.L",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "IK mismatched with FK",
+     "UpperArm.R",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "Unused Custom Shape",
+     "",
+     "Custom Shape \"WGT-Heel\" is not used by any bones."
+    ],
+    [
+     "Python Auto-Run Disabled",
+     "",
+     "The rig's drivers and UI require Python execution to be allowed."
+    ]
+   ],
+   "rest": {
+    "deform_rest_max_mm": 0.0015,
+    "deform_rest_max_deg": 3.838,
+    "worst": "DEF-Foot.L"
+   },
+   "motion": {
+    "ankle_to_ik_control_mm": 0.001,
+    "ankle_rest_to_control_rest_mm": 0.0,
+    "ankle_moved_mm": 150.0,
+    "foot_turned_deg": 25.29
+   },
+   "properties": [
+    "ik_left_arm",
+    "ik_left_leg",
+    "ik_pole_follow_left_arm",
+    "ik_pole_follow_left_leg",
+    "ik_pole_follow_right_arm",
+    "ik_pole_follow_right_leg",
+    "ik_right_arm",
+    "ik_right_leg",
+    "ik_stretch_left_arm",
+    "ik_stretch_left_leg",
+    "ik_stretch_right_arm",
+    "ik_stretch_right_leg"
+   ],
+   "deform_names": [
+    "DEF-Head",
+    "DEF-Neck",
+    "DEF-Shoulder.L",
+    "DEF-UpperArm.L",
+    "DEF-Forearm.L",
+    "DEF-Hand.L",
+    "DEF-Shoulder.R",
+    "DEF-UpperArm.R",
+    "DEF-Forearm.R",
+    "DEF-Hand.R",
+    "DEF-Hips",
+    "DEF-Spine",
+    "DEF-Chest",
+    "DEF-Thigh.L",
+    "DEF-Knee.L",
+    "DEF-Foot.L",
+    "DEF-Toes.L",
+    "DEF-Thigh.R",
+    "DEF-Knee.R",
+    "DEF-Foot.R",
+    "DEF-Toes.R"
+   ],
+   "visible_bones": 39,
+   "saved": "<work>/engines/cloudrig/review/tmp/light_biped_7.blend"
+  },
+  {
+   "step": "no_ik_pole",
+   "result": "{'FINISHED'}",
+   "ms": 121.9,
+   "size": {
+    "bones": 144,
+    "deform": 21,
+    "bendy_deform": 0,
+    "constraints": 126,
+    "drivers": 46,
+    "drivers_reading_bone_transform": 8,
+    "drivers_reading_props_only": 38
+   },
+   "constraint_types": {
+    "COPY_TRANSFORMS": 36,
+    "COPY_SCALE": 23,
+    "COPY_ROTATION": 22,
+    "STRETCH_TO": 21,
+    "LIMIT_SCALE": 10,
+    "TRANSFORM": 4,
+    "IK": 4,
+    "LIMIT_DISTANCE": 4,
+    "ARMATURE": 2
+   },
+   "driver_targets": {
+    "constraint.influence": 26,
+    "ik_stretch": 8,
+    "constraint.to_min_y_rot": 4,
+    "constraint.distance": 4,
+    "constraint.weight": 4
+   },
+   "hops_max": 8,
+   "hops_median": 6.0,
+   "deform_over4": 16,
+   "n_deform": 21,
+   "hist": {
+    "2": 1,
+    "4": 4,
+    "5": 2,
+    "6": 8,
+    "8": 6
+   },
+   "deepest_path": "DEF-UpperArm.L -con:COPY_SCALE:Copy Scale-> STR-UpperArm.L -drv:to_min_y_rot[0]-> UpperArm.L -con:COPY_TRANSFORMS:Copy Transforms IK-> IK-M-UpperArm.L -ikchain:IK-M-Forearm.L-> IK-M-Hand.L -drv:distance[0]-> SCALE-Forearm.L -parent-> SCALE-UpperArm.L -parent-> ROOT-UpperArm.L -parent-> Shoulder.L -con:COPY_TRANSFORMS:Copy Transforms FK-> FK-Shoulder.L -parent-> Chest -con:COPY_TRANSFORMS:Copy Transforms FK-> FK-Chest -parent-> MCH-Chest -con:COPY_TRANSFORMS:Copy Transforms-> CHST-Spine -parent-> TORSO-Spine -parent-> root",
+   "warnings": [
+    "Bad Bone Colors",
+    "IK mismatched with FK",
+    "IK without Pole or Axis Locks",
+    "Python Auto-Run Disabled",
+    "Unused Bone Collection",
+    "Unused Custom Shape"
+   ],
+   "warning_details": [
+    [
+     "IK mismatched with FK",
+     "UpperArm.L",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "IK without Pole or Axis Locks",
+     "UpperArm.L",
+     "An IK chain without an IK pole must use rotation axis locks."
+    ],
+    [
+     "IK mismatched with FK",
+     "UpperArm.R",
+     "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. "
+    ],
+    [
+     "IK without Pole or Axis Locks",
+     "UpperArm.R",
+     "An IK chain without an IK pole must use rotation axis locks."
+    ],
+    [
+     "IK without Pole or Axis Locks",
+     "Thigh.L",
+     "An IK chain without an IK pole must use rotation axis locks."
+    ],
+    [
+     "IK without Pole or Axis Locks",
+     "Thigh.R",
+     "An IK chain without an IK pole must use rotation axis locks."
+    ],
+    [
+     "Unused Custom Shape",
+     "",
+     "Custom Shape \"WGT-Line\" is not used by any bones."
+    ],
+    [
+     "Unused Custom Shape",
+     "",
+     "Custom Shape \"WGT-Pole\" is not used by any bones."
+    ],
+    [
+     "Unused Custom Shape",
+     "",
+     "Custom Shape \"WGT-Heel\" is not used by any bones."
+    ],
+    [
+     "Python Auto-Run Disabled",
+     "",
+     "The rig's drivers and UI require Python execution to be allowed."
+    ]
+   ],
+   "rest": {
+    "deform_rest_max_mm": 0.0015,
+    "deform_rest_max_deg": 3.838,
+    "worst": "DEF-Foot.L"
+   },
+   "motion": {
+    "ankle_to_ik_control_mm": 0.001,
+    "ankle_rest_to_control_rest_mm": 0.0,
+    "ankle_moved_mm": 150.0,
+    "foot_turned_deg": 25.29
+   },
+   "properties": [
+    "ik_left_arm",
+    "ik_left_leg",
+    "ik_right_arm",
+    "ik_right_leg",
+    "ik_stretch_left_arm",
+    "ik_stretch_left_leg",
+    "ik_stretch_right_arm",
+    "ik_stretch_right_leg"
+   ],
+   "deform_names": [
+    "DEF-Head",
+    "DEF-Neck",
+    "DEF-Shoulder.L",
+    "DEF-UpperArm.L",
+    "DEF-Forearm.L",
+    "DEF-Hand.L",
+    "DEF-Shoulder.R",
+    "DEF-UpperArm.R",
+    "DEF-Forearm.R",
+    "DEF-Hand.R",
+    "DEF-Hips",
+    "DEF-Spine",
+    "DEF-Chest",
+    "DEF-Thigh.L",
+    "DEF-Knee.L",
+    "DEF-Foot.L",
+    "DEF-Toes.L",
+    "DEF-Thigh.R",
+    "DEF-Knee.R",
+    "DEF-Foot.R",
+    "DEF-Toes.R"
+   ],
+   "visible_bones": 31,
+   "saved": "<work>/engines/cloudrig/review/tmp/light_biped_8.blend"
+  }
+ ]
+}

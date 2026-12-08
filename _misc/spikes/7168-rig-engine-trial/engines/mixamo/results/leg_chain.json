@@ -1,0 +1,131 @@
+[
+ {
+  "from": "mixamorig:LeftFoot",
+  "to": "Foot_IK_Left",
+  "link": [
+   {
+    "constraint": "COPY_TRANSFORMS",
+    "name": "IK_follow",
+    "target": [
+     "Foot_IK_Left",
+     null
+    ],
+    "influence": 1.0,
+    "driver_on_influence": null,
+    "space": [
+     "WORLD",
+     "WORLD"
+    ],
+    "mute": false,
+    "extra": {}
+   }
+  ]
+ },
+ {
+  "from": "Foot_IK_Left",
+  "to": "Leg_IK_Left",
+  "link": [
+   {
+    "constraint": "COPY_LOCATION",
+    "name": "Copy Location",
+    "target": [
+     "Leg_IK_Left",
+     null
+    ],
+    "influence": 1.0,
+    "driver_on_influence": null,
+    "space": [
+     "WORLD",
+     "WORLD"
+    ],
+    "mute": false,
+    "extra": {
+     "use_x": true,
+     "use_y": true,
+     "use_z": true
+    }
+   }
+  ]
+ },
+ {
+  "from": "Leg_IK_Left",
+  "to": "UpLeg_IK_Left",
+  "link": [
+   "parent"
+  ]
+ },
+ {
+  "from": "UpLeg_IK_Left",
+  "to": "Foot_IK_target_Left",
+  "link": []
+ },
+ {
+  "from": "Foot_IK_target_Left",
+  "to": "Ctrl_Foot_01_Left",
+  "link": [
+   "parent"
+  ]
+ },
+ {
+  "from": "Ctrl_Foot_01_Left",
+  "to": "ToeEnd_Left",
+  "link": [
+   "parent"
+  ]
+ },
+ {
+  "from": "ToeEnd_Left",
+  "to": "FootHeelMid_Left",
+  "link": [
+   "parent"
+  ]
+ },
+ {
+  "from": "FootHeelMid_Left",
+  "to": "FootHeelIn_Left",
+  "link": [
+   "parent"
+  ]
+ },
+ {
+  "from": "FootHeelIn_Left",
+  "to": "FootHeelOut_Left",
+  "link": [
+   "parent"
+  ]
+ },
+ {
+  "from": "FootHeelOut_Left",
+  "to": "Ctrl_FootRoll_Cursor_Left",
+  "link": [
+   {
+    "constraint": "TRANSFORM",
+    "name": "Transformation",
+    "target": [
+     "Ctrl_FootRoll_Cursor_Left",
+     null
+    ],
+    "influence": 1.0,
+    "driver_on_influence": null,
+    "space": [
+     "LOCAL",
+     "LOCAL"
+    ],
+    "mute": false,
+    "extra": {
+     "map_from": "LOCATION",
+     "map_to": "ROTATION",
+     "from_min_x_rot": 0.0,
+     "from_max_x_rot": 0.0
+    }
+   }
+  ]
+ },
+ {
+  "from": "Ctrl_FootRoll_Cursor_Left",
+  "to": "Ctrl_Foot_IK_Left",
+  "link": [
+   "parent"
+  ]
+ }
+]

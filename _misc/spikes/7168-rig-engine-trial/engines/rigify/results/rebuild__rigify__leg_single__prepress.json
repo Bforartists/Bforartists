@@ -1,0 +1,439 @@
+{
+ "id": "rigify__leg_single",
+ "variant_used": "ik",
+ "blender": "5.4.0 Alpha",
+ "pre_pressed_once_before_keying": true,
+ "base_keyed": {
+  "action_before": {
+   "name": "RIG LEG SingleAction",
+   "users": 1,
+   "fake_user": false,
+   "nla_tracks": 0
+  },
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG LEG SingleAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false
+  },
+  "operator_ms_first_press_after_edit": 31.3,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 22,
+   "resolve": 22
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "operator_ms_3_presses_unchanged_metarig": [
+   28.1,
+   30.3,
+   29.3
+  ],
+  "actions_in_saved_file": []
+ },
+ "base_static": {
+  "action_before": {
+   "name": "RIG LEG SingleAction",
+   "users": 1,
+   "fake_user": false,
+   "nla_tracks": 0
+  },
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG LEG SingleAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false
+  },
+  "operator_ms_first_press_after_edit": 29.7,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 21,
+   "resolve": 21
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 35.393,
+   "deform_deg": 8.867,
+   "mesh_mm": 42.841
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "actions_in_saved_file": []
+ },
+ "fake_user": {
+  "action_before": {
+   "name": "RIG LEG SingleAction",
+   "users": 2,
+   "fake_user": true,
+   "nla_tracks": 0
+  },
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG LEG SingleAction"
+  ],
+  "action_users": 1,
+  "action_fake_user": true,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false
+  },
+  "operator_ms_first_press_after_edit": 30.1,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 22,
+   "resolve": 22
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "actions_in_saved_file": [
+   "RIG LEG SingleAction"
+  ]
+ },
+ "nla_strip": {
+  "action_before": {
+   "name": "RIG LEG SingleAction",
+   "users": 1,
+   "fake_user": false,
+   "nla_tracks": 1
+  },
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG LEG SingleAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false
+  },
+  "operator_ms_first_press_after_edit": 29.8,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 22,
+   "resolve": 22
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "actions_in_saved_file": []
+ },
+ "nla_fake": {
+  "action_before": {
+   "name": "RIG LEG SingleAction",
+   "users": 2,
+   "fake_user": true,
+   "nla_tracks": 1
+  },
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG LEG SingleAction"
+  ],
+  "action_users": 1,
+  "action_fake_user": true,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false
+  },
+  "operator_ms_first_press_after_edit": 27.9,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 22,
+   "resolve": 22
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "actions_in_saved_file": [
+   "RIG LEG SingleAction"
+  ]
+ },
+ "weights_painted": {
+  "painted_group": "DEF-thigh.L",
+  "painted_verts": 30,
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG LEG SingleAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false
+  },
+  "operator_ms_first_press_after_edit": 33.5,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 22,
+   "resolve": 22
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "weights_before_vs_after": {
+   "RGF LEG Single": {
+    "entries_before": 240,
+    "entries_after": 240,
+    "entries_different": 0,
+    "groups_same_list": true
+   }
+  },
+  "actions_in_saved_file": []
+ },
+ "length_edit": {
+  "metarig_bone_length_m": [
+   0.4252,
+   0.4677
+  ],
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG LEG SingleAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false
+  },
+  "operator_ms_first_press_after_edit": 31.4,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 22,
+   "resolve": 22
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 51.541,
+   "deform_deg": 4.785,
+   "mesh_mm": 25.007
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 51.541,
+   "deform_deg": 4.785,
+   "mesh_mm": 25.007
+  },
+  "bone_names_identical": true,
+  "weights_before_vs_after": {
+   "RGF LEG Single": {
+    "entries_before": 240,
+    "entries_after": 240,
+    "entries_different": 0,
+    "groups_same_list": true
+   }
+  },
+  "actions_in_saved_file": []
+ },
+ "rename_bone": {
+  "renamed": [
+   "thigh.L",
+   "upper_leg.L"
+  ],
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG LEG SingleAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": "ERR"
+  },
+  "operator_ms_first_press_after_edit": 34.6,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 22,
+   "resolve": 18
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 35.393,
+   "deform_deg": 8.867,
+   "mesh_mm": 229.54
+  },
+  "mode_property_paths_unresolved": 1,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 35.393,
+   "deform_deg": 8.867,
+   "mesh_mm": 229.54
+  },
+  "bones_removed": [
+   "DEF-thigh.L",
+   "DEF-thigh.L.001",
+   "MCH-thigh_ik_swing.L",
+   "MCH-thigh_ik_target.L",
+   "MCH-thigh_ik_target.parent.L",
+   "MCH-thigh_parent.L",
+   "MCH-thigh_parent_widget.L",
+   "MCH-thigh_tweak.L",
+   "MCH-thigh_tweak.L.001",
+   "ORG-thigh.L",
+   "VIS_thigh_ik_pole.L",
+   "thigh_fk.L",
+   "thigh_ik.L",
+   "thigh_ik_target.L",
+   "thigh_parent.L",
+   "thigh_tweak.L",
+   "thigh_tweak.L.001"
+  ],
+  "bones_added": [
+   "DEF-upper_leg.L",
+   "DEF-upper_leg.L.001",
+   "MCH-upper_leg_ik_swing.L",
+   "MCH-upper_leg_ik_target.L",
+   "MCH-upper_leg_ik_target.parent.L",
+   "MCH-upper_leg_parent.L",
+   "MCH-upper_leg_parent_widget.L",
+   "MCH-upper_leg_tweak.L",
+   "MCH-upper_leg_tweak.L.001",
+   "ORG-upper_leg.L",
+   "VIS_upper_leg_ik_pole.L",
+   "upper_leg_fk.L",
+   "upper_leg_ik.L",
+   "upper_leg_ik_target.L",
+   "upper_leg_parent.L",
+   "upper_leg_tweak.L",
+   "upper_leg_tweak.L.001"
+  ],
+  "n_removed": 17,
+  "n_added": 17,
+  "orphan_vertex_groups": {
+   "RGF LEG Single": {
+    "groups_without_bone": [
+     "DEF-thigh.L",
+     "DEF-thigh.L.001"
+    ],
+    "weight_entries_lost": 73
+   }
+  },
+  "weights_before_vs_after": {
+   "RGF LEG Single": {
+    "entries_before": 240,
+    "entries_after": 240,
+    "entries_different": 0,
+    "groups_same_list": true
+   }
+  },
+  "actions_in_saved_file": []
+ },
+ "add_bone": {
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG LEG SingleAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false
+  },
+  "operator_ms_first_press_after_edit": 32.0,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 22,
+   "resolve": 22
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0
+  },
+  "bones_added": [
+   "DEF-extra_bone",
+   "ORG-extra_bone",
+   "extra_bone"
+  ],
+  "bones_removed": [],
+  "weights_before_vs_after": {
+   "RGF LEG Single": {
+    "entries_before": 240,
+    "entries_after": 240,
+    "entries_different": 0,
+    "groups_same_list": true
+   }
+  },
+  "new_bone_has_vertex_group": [
+   false
+  ],
+  "new_bone_deform": {
+   "DEF-extra_bone": true,
+   "ORG-extra_bone": false,
+   "extra_bone": false
+  },
+  "actions_in_saved_file": []
+ }
+}

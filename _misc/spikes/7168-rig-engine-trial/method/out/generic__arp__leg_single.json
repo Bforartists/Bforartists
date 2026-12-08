@@ -1,0 +1,84 @@
+{
+ "armature": "ARP RIG LEG Single",
+ "bones_with_non_rest_pose_as_saved": {
+  "count": 0,
+  "sample": []
+ },
+ "harness_reset_pose_moves_deform_bones_mm_deg": [
+  0.0,
+  0.0
+ ],
+ "saved_pose_vs_rest_deform_mm": 0.002,
+ "rotation_modes": {
+  "XYZ": 62,
+  "QUATERNION": 22,
+  "ZXY": 1
+ },
+ "bones_with_locked_channels": 53,
+ "custom_shapes": 29,
+ "constraint_types": {
+  "COPY_LOCATION": 9,
+  "COPY_ROTATION": 14,
+  "STRETCH_TO": 5,
+  "COPY_SCALE": 12,
+  "IK": 2,
+  "DAMPED_TRACK": 1,
+  "CHILD_OF": 3,
+  "TRACK_TO": 2,
+  "LOCKED_TRACK": 1,
+  "COPY_TRANSFORMS": 1,
+  "TRANSFORM": 4,
+  "LIMIT_ROTATION": 4,
+  "LIMIT_LOCATION": 1
+ },
+ "object_level": {
+  "rig_parent": "char_grp.011",
+  "rig_constraints": [],
+  "rig_object_drivers": 0
+ },
+ "driver_owner_kinds": {
+  "bone": 53
+ },
+ "driver_variable_types": {
+  "SINGLE_PROP": 53
+ },
+ "driver_targets_outside_rig": {},
+ "objects_depending_on_rig": [
+  {
+   "name": "ARP LEG Single",
+   "type": "MESH",
+   "why": [
+    "parent_OBJECT",
+    "armature_mod"
+   ],
+   "in_view_layer": true
+  }
+ ],
+ "bound_meshes": [
+  {
+   "name": "ARP LEG Single",
+   "verts": 138,
+   "evaluated_verts": 138,
+   "shape_keys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     true,
+     null,
+     true
+    ],
+    [
+     "SUBSURF",
+     false,
+     1,
+     null
+    ]
+   ]
+  }
+ ],
+ "view_layer_objects": 136,
+ "rig_action_as_saved": null,
+ "rig_nla_tracks": 0,
+ "actions_in_file": 0,
+ "texts": []
+}

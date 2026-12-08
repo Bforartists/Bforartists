@@ -1,0 +1,1708 @@
+{
+ "harness_version": "2.0 (review fixes, see review_method/REVIEW.md)",
+ "harness_sha256": "66dd189c2e8fdd181565ad74d14bd2468806311134bf383f2a966b68eb09f87f",
+ "id": "cloudrig__hand_realistic",
+ "armature": "CLOUD RIG Hand - Realistic",
+ "when": "2026-12-08T10:19:29",
+ "blender": "5.4.0 Alpha",
+ "build_hash": "daac4b00d943",
+ "machine": "one desktop PC, other programs running (Windows-11-10.0.26320-SP0)",
+ "scripts_auto_execute": false,
+ "config": {
+  "id": "cloudrig__hand_realistic",
+  "armature": "CLOUD RIG Hand - Realistic",
+  "meshes": null,
+  "n_controls": null,
+  "variants": [
+   {
+    "name": "ik",
+    "set": [
+     {
+      "path": "pose.bones[\"Properties\"][\"ik_left_arm\"]",
+      "value": 1.0
+     }
+    ],
+    "drag": 0,
+    "controls": [
+     {
+      "bone": "IK-Hand.L",
+      "channel": "location",
+      "axis": "X",
+      "amount": 0.15
+     },
+     {
+      "bone": "IK-Hand.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 25
+     },
+     {
+      "bone": "POLE-Arm.L",
+      "channel": "location",
+      "axis": "X",
+      "amount": 0.1
+     },
+     {
+      "bone": "FK-Finger_Index1.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Index2.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Index3.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Middle1.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Middle2.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Middle3.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Ring1.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Ring2.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Ring3.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Pinky1.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Pinky2.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Pinky3.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Thumb1.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Thumb2.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Thumb3.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     }
+    ]
+   },
+   {
+    "name": "fk",
+    "set": [
+     {
+      "path": "pose.bones[\"Properties\"][\"ik_left_arm\"]",
+      "value": 0.0
+     }
+    ],
+    "drag": 0,
+    "controls": [
+     {
+      "bone": "FK-UpperArm.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 25
+     },
+     {
+      "bone": "FK-Forearm.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 25
+     },
+     {
+      "bone": "FK-Hand.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 25
+     },
+     {
+      "bone": "FK-Finger_Index1.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Index2.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Index3.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Middle1.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Middle2.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Middle3.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Ring1.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Ring2.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Ring3.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Pinky1.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Pinky2.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Pinky3.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Thumb1.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Thumb2.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Finger_Thumb3.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     }
+    ]
+   }
+  ],
+  "rebuild": {
+   "engine": "cloudrig",
+   "metarig": "CMETA Hand - Realistic",
+   "lengthen_bone": "Forearm.L",
+   "factor": 1.1
+  }
+ },
+ "A_size": {
+  "bones": 142,
+  "deform_bones": 24,
+  "bendy_bones_segments_gt1": 24,
+  "constraints_total": 96,
+  "constraints_by_type": {
+   "ARMATURE": 30,
+   "COPY_TRANSFORMS": 29,
+   "STRETCH_TO": 25,
+   "LIMIT_SCALE": 4,
+   "DAMPED_TRACK": 3,
+   "IK": 1,
+   "LIMIT_DISTANCE": 1,
+   "TRANSFORM": 1,
+   "COPY_LOCATION": 1,
+   "COPY_SCALE": 1
+  },
+  "bones_with_constraints": 83,
+  "drivers": {
+   "total": 159,
+   "on_object": 159,
+   "on_armature_data": 0,
+   "by_driver_type": {
+    "SCRIPTED": 152,
+    "SUM": 7
+   },
+   "simple_expression_or_builtin": 159,
+   "python_expression_needs_script": 0,
+   "invalid_with_scripts_disabled": 0,
+   "with_fcurve_modifiers": 0,
+   "variable_types": {
+    "TRANSFORMS": 337,
+    "SINGLE_PROP": 15
+   },
+   "variables_total": 352,
+   "python_expressions_sample": []
+  },
+  "drivers_on_other_datablocks": [],
+  "custom_properties_on_bones": {
+   "pose_bone_properties": 4,
+   "pose_bones_with_properties": 1,
+   "bone_data_properties": 0
+  },
+  "bone_collections": 21,
+  "widget_objects": 4,
+  "bones_with_custom_shape": 4,
+  "text_blocks_in_file": [
+   {
+    "name": "cloudrig.py",
+    "chars": 130179,
+    "use_module": true
+   }
+  ],
+  "text_blocks_count": 1,
+  "ik_constraints": 1,
+  "rig_nla_tracks": 0,
+  "action_constraints": 0,
+  "actions_in_file": 0
+ },
+ "bones_with_non_rest_pose_in_file": {
+  "count": 0,
+  "sample": [],
+  "note": "v2 keeps these values as the base pose"
+ },
+ "B_depth": {
+  "definition": "Graph nodes are the armature's bones. Edge X->Y means 'X depends on Y'. Strict edges: (1) Y is the parent of X; (2) Y is the target/subtarget or pole target/subtarget of a constraint on X (Armature constraint: any of its targets); (3) Y owns a variable of a driver whose data path is on X (its pose bone, a constraint of it, or a bone property), either as bone_target of a Transforms/Rotation Diff/Location Diff variable or as the bone in a single-property data path (custom property or channel read). Full edges add: (4) the bones above the tip of an IK constraint chain depend on the IK target/pole too; (5) custom bendy-bone handles. Targets that are not this armature (other objects) and object-level (no bone) references are not edges and are counted as external. 'all_edges': for each deform bone D the longest path D -> ... -> root along dependency edges, counted in bones (D included; edges = bones - 1); split into parent edges and non-parent edges along that path (a pair that is both parent and constraint counts as parent; ties prefer the path with more non-parent edges). 'non_parent_edges_only': same, but the graph keeps only constraint/driver (and, for 'full', ik_chain/bbone_handle) edges, i.e. the levels of constraint and driver dependency, parent links ignored. Cycles (strongly connected groups) are reported and contracted to one node for the path length. The third view 'strict_property_reads_are_leaves' is 'strict' except that a driver reading a property of bone Y ends its chain at Y (it does not inherit Y's own parent/constraint chain), which is closer to how Blender orders the evaluation. v2: 'non_parent_edges_only' deletes parent edges, so any chain stops at the first parent link; it is kept for comparison with v1 only. The view for the four-level rule is 'levels_parents_free': every edge is kept, parent edges weigh 0, constraint/driver/IK-chain edges weigh 1, a custom-property read is one hop to a leaf; the number is the most constraint/driver hops between a deform bone and anything it depends on. 'depsgraph_serial_ops' reads Blender's own operation graph and counts constraint-stack, IK-solver and driver operations that must run one after the other before a deform bone is done.",
+  "external_references": {},
+  "drivers_without_bone_owner": 0,
+  "strict": {
+   "edge_counts_by_kind": {
+    "parent": 109,
+    "driver": 108,
+    "constraint": 91
+   },
+   "edges_distinct_pairs": 277,
+   "all_edges": {
+    "deform_bones": 24,
+    "max_chain_bones": 17,
+    "max_chain_edges": 16,
+    "median_chain_bones": 15.0,
+    "mean_chain_bones": 15.125,
+    "longest_chain_example": {
+     "deform_bone": "DEF-Finger_Index3.L",
+     "chain_bones": 17,
+     "parent_edges": 10,
+     "non_parent_edges": 6,
+     "path": [
+      "DEF-Finger_Index3.L",
+      "DEF-Finger_Index2.L",
+      "STR-Finger_Index3.L",
+      "P-STR-Finger_Index3.L",
+      "Finger_Index3.L",
+      "FK-Finger_Index3.L",
+      "FK-Finger_Index2.L",
+      "FK-Finger_Index1.L",
+      "FK-Finger_Index_Carpal.L",
+      "Hand.L",
+      "Forearm.L",
+      "IK-M-Forearm.L",
+      "IK-M-Hand.L",
+      "SCALE-Forearm.L",
+      "SCALE-UpperArm.L",
+      "ROOT-UpperArm.L",
+      "root"
+     ],
+     "through_cycle": false
+    },
+    "histogram_chain_bones": {
+     "12": 1,
+     "13": 1,
+     "14": 6,
+     "15": 6,
+     "16": 6,
+     "17": 4
+    },
+    "deform_bones_whose_chain_passes_a_cycle": 0,
+    "cycles_found": 0,
+    "cycles": []
+   },
+   "non_parent_edges_only__DO_NOT_USE_for_levels": {
+    "deform_bones": 24,
+    "max_chain_bones": 6,
+    "max_chain_edges": 5,
+    "median_chain_bones": 4.0,
+    "mean_chain_bones": 4.333,
+    "longest_chain_example": {
+     "deform_bone": "DEF-UpperArm_1.L",
+     "chain_bones": 6,
+     "parent_edges": 0,
+     "non_parent_edges": 5,
+     "path": [
+      "DEF-UpperArm_1.L",
+      "STR-H-UpperArm_2.L",
+      "STR-UpperArm_1.L",
+      "UpperArm.L",
+      "IK-M-UpperArm.L",
+      "Properties"
+     ],
+     "through_cycle": false
+    },
+    "histogram_chain_bones": {
+     "4": 19,
+     "5": 2,
+     "6": 3
+    },
+    "deform_bones_whose_chain_passes_a_cycle": 0,
+    "cycles_found": 0,
+    "cycles": []
+   }
+  },
+  "full": {
+   "edge_counts_by_kind": {
+    "parent": 109,
+    "driver": 108,
+    "bbone_handle": 48,
+    "constraint": 91,
+    "ik_chain": 2
+   },
+   "edges_distinct_pairs": 279,
+   "all_edges": {
+    "deform_bones": 24,
+    "max_chain_bones": 18,
+    "max_chain_edges": 17,
+    "median_chain_bones": 16.0,
+    "mean_chain_bones": 16.125,
+    "longest_chain_example": {
+     "deform_bone": "DEF-Finger_Index3.L",
+     "chain_bones": 18,
+     "parent_edges": 11,
+     "non_parent_edges": 6,
+     "path": [
+      "DEF-Finger_Index3.L",
+      "DEF-Finger_Index2.L",
+      "STR-Finger_Index3.L",
+      "P-STR-Finger_Index3.L",
+      "Finger_Index3.L",
+      "FK-Finger_Index3.L",
+      "FK-Finger_Index2.L",
+      "FK-Finger_Index1.L",
+      "FK-Finger_Index_Carpal.L",
+      "Hand.L",
+      "Forearm.L",
+      "IK-M-Forearm.L",
+      "IK-M-UpperArm.L",
+      "IK-M-Hand.L",
+      "SCALE-Forearm.L",
+      "SCALE-UpperArm.L",
+      "ROOT-UpperArm.L",
+      "root"
+     ],
+     "through_cycle": false
+    },
+    "histogram_chain_bones": {
+     "13": 1,
+     "14": 1,
+     "15": 6,
+     "16": 6,
+     "17": 6,
+     "18": 4
+    },
+    "deform_bones_whose_chain_passes_a_cycle": 0,
+    "cycles_found": 0,
+    "cycles": []
+   },
+   "non_parent_edges_only__DO_NOT_USE_for_levels": {
+    "deform_bones": 24,
+    "max_chain_bones": 7,
+    "max_chain_edges": 6,
+    "median_chain_bones": 4.0,
+    "mean_chain_bones": 4.417,
+    "longest_chain_example": {
+     "deform_bone": "DEF-UpperArm_1.L",
+     "chain_bones": 7,
+     "parent_edges": 0,
+     "non_parent_edges": 6,
+     "path": [
+      "DEF-UpperArm_1.L",
+      "STR-H-UpperArm_2.L",
+      "STR-UpperArm_1.L",
+      "UpperArm.L",
+      "IK-M-UpperArm.L",
+      "IK-M-Hand.L",
+      "ROOT-UpperArm.L"
+     ],
+     "through_cycle": false
+    },
+    "histogram_chain_bones": {
+     "4": 19,
+     "5": 2,
+     "6": 1,
+     "7": 2
+    },
+    "deform_bones_whose_chain_passes_a_cycle": 0,
+    "cycles_found": 0,
+    "cycles": []
+   }
+  },
+  "strict_property_reads_are_leaves": {
+   "edge_counts_by_kind": {
+    "parent": 109,
+    "driver": 108,
+    "constraint": 91
+   },
+   "edges_distinct_pairs": 278,
+   "all_edges": {
+    "deform_bones": 24,
+    "max_chain_bones": 16,
+    "max_chain_edges": 15,
+    "median_chain_bones": 14.0,
+    "mean_chain_bones": 14.125,
+    "longest_chain_example": {
+     "deform_bone": "DEF-Finger_Index3.L",
+     "chain_bones": 16,
+     "parent_edges": 10,
+     "non_parent_edges": 5,
+     "path": [
+      "DEF-Finger_Index3.L",
+      "DEF-Finger_Index2.L",
+      "STR-Finger_Index3.L",
+      "P-STR-Finger_Index3.L",
+      "Finger_Index3.L",
+      "FK-Finger_Index3.L",
+      "FK-Finger_Index2.L",
+      "FK-Finger_Index1.L",
+      "FK-Finger_Index_Carpal.L",
+      "Hand.L",
+      "FK-Hand.L",
+      "FK-Forearm.L",
+      "FK-UpperArm.L",
+      "FK-HNG-UpperArm.L",
+      "ROOT-UpperArm.L",
+      "root"
+     ],
+     "through_cycle": false
+    },
+    "histogram_chain_bones": {
+     "11": 1,
+     "12": 1,
+     "13": 6,
+     "14": 6,
+     "15": 6,
+     "16": 4
+    },
+    "deform_bones_whose_chain_passes_a_cycle": 0,
+    "cycles_found": 0,
+    "cycles": []
+   },
+   "non_parent_edges_only__DO_NOT_USE_for_levels": {
+    "deform_bones": 24,
+    "max_chain_bones": 6,
+    "max_chain_edges": 5,
+    "median_chain_bones": 4.0,
+    "mean_chain_bones": 4.333,
+    "longest_chain_example": {
+     "deform_bone": "DEF-UpperArm_1.L",
+     "chain_bones": 6,
+     "parent_edges": 0,
+     "non_parent_edges": 5,
+     "path": [
+      "DEF-UpperArm_1.L",
+      "STR-H-UpperArm_2.L",
+      "STR-UpperArm_1.L",
+      "UpperArm.L",
+      "IK-M-UpperArm.L",
+      "Properties@property"
+     ],
+     "through_cycle": false
+    },
+    "histogram_chain_bones": {
+     "4": 19,
+     "5": 2,
+     "6": 3
+    },
+    "deform_bones_whose_chain_passes_a_cycle": 0,
+    "cycles_found": 0,
+    "cycles": []
+   }
+  },
+  "levels_parents_free": {
+   "max_hops": 6,
+   "median_hops": 6.0,
+   "histogram_hops": {
+    "6": 24
+   },
+   "deform_bones_over_4_hops": 24,
+   "longest_example": {
+    "deform_bone": "DEF-UpperArm_1.L",
+    "path": [
+     "DEF-UpperArm_1.L",
+     "-constraint-> STR-UpperArm_2.L",
+     "-parent-> STR-H-UpperArm_2.L",
+     "-constraint-> STR-UpperArm_1.L",
+     "-parent-> P-STR-UpperArm_1.L",
+     "-constraint-> UpperArm.L",
+     "-constraint-> IK-M-UpperArm.L",
+     "-ik_chain-> IK-M-Hand.L",
+     "-constraint-> ROOT-UpperArm.L"
+    ]
+   },
+   "cycles_contracted": 0
+  },
+  "levels_parents_free_no_ik_chain": {
+   "max_hops": 6,
+   "median_hops": 6.0,
+   "histogram_hops": {
+    "6": 24
+   },
+   "deform_bones_over_4_hops": 24,
+   "longest_example": {
+    "deform_bone": "DEF-UpperArm_1.L",
+    "path": [
+     "DEF-UpperArm_1.L",
+     "-constraint-> STR-UpperArm_2.L",
+     "-parent-> STR-H-UpperArm_2.L",
+     "-constraint-> STR-Forearm_1.L",
+     "-parent-> P-STR-Forearm_1.L",
+     "-constraint-> Forearm.L",
+     "-constraint-> IK-M-Forearm.L",
+     "-constraint-> IK-M-Hand.L",
+     "-constraint-> ROOT-UpperArm.L"
+    ]
+   },
+   "cycles_contracted": 0
+  },
+  "depsgraph_serial_ops": {
+   "ops_in_rig": 1035,
+   "constraint_ik_driver_ops": {
+    "max_ops": 13,
+    "median_ops": 11.0,
+    "example_deform_bone": "DEF-Finger_Middle3.L",
+    "example_chain_last_first": [
+     "BONE_CONSTRAINTS() @DEF-Finger_Middle3.L",
+     "BONE_CONSTRAINTS() @DEF-Finger_Middle2.L",
+     "BONE_CONSTRAINTS() @P-STR-Finger_Middle3.L",
+     "BONE_CONSTRAINTS() @Finger_Middle3.L",
+     "BONE_CONSTRAINTS() @Finger_Middle2.L",
+     "BONE_CONSTRAINTS() @Finger_Middle1.L",
+     "BONE_CONSTRAINTS() @Finger_Middle_Carpal.L",
+     "BONE_CONSTRAINTS() @Hand.L",
+     "BONE_CONSTRAINTS() @Forearm.L",
+     "BONE_CONSTRAINTS() @UpperArm.L",
+     "POSE_IK_SOLVER()",
+     "BONE_CONSTRAINTS() @IK-M-Hand.L",
+     "DRIVER(pose.bones[\\"
+    ],
+    "cycle_hits": 0
+   },
+   "bone_eval_ops": {
+    "max_ops": 26,
+    "median_ops": 22.0,
+    "example_deform_bone": "DEF-Finger_Middle3.L",
+    "example_chain_last_first": [
+     "BONE_CONSTRAINTS() @DEF-Finger_Middle3.L",
+     "BONE_POSE_PARENT() @DEF-Finger_Middle3.L",
+     "BONE_CONSTRAINTS() @DEF-Finger_Middle2.L",
+     "BONE_POSE_PARENT() @STR-Finger_Middle3.L",
+     "BONE_CONSTRAINTS() @P-STR-Finger_Middle3.L",
+     "BONE_CONSTRAINTS() @Finger_Middle3.L",
+     "BONE_POSE_PARENT() @Finger_Middle3.L",
+     "BONE_CONSTRAINTS() @Finger_Middle2.L",
+     "BONE_POSE_PARENT() @Finger_Middle2.L",
+     "BONE_CONSTRAINTS() @Finger_Middle1.L",
+     "BONE_POSE_PARENT() @Finger_Middle1.L",
+     "BONE_CONSTRAINTS() @Finger_Middle_Carpal.L",
+     "BONE_POSE_PARENT() @FK-Finger_Middle_Carpal.L",
+     "BONE_CONSTRAINTS() @Hand.L",
+     "BONE_POSE_PARENT() @Hand.L",
+     "BONE_CONSTRAINTS() @Forearm.L",
+     "BONE_POSE_PARENT() @Forearm.L",
+     "BONE_CONSTRAINTS() @UpperArm.L",
+     "POSE_IK_SOLVER()",
+     "BONE_CONSTRAINTS() @IK-M-Hand.L",
+     "BONE_POSE_PARENT() @IK-M-Hand.L",
+     "DRIVER(pose.bones[\\",
+     "BONE_POSE_PARENT() @SCALE-Forearm.L",
+     "BONE_POSE_PARENT() @SCALE-UpperArm.L",
+     "BONE_POSE_PARENT() @ROOT-UpperArm.L",
+     "BONE_POSE_PARENT() @root"
+    ],
+    "cycle_hits": 0
+   }
+  }
+ },
+ "B_levels_summary": {
+  "constraint_driver_hops_parents_free_max": 6,
+  "constraint_driver_hops_parents_free_median": 6.0,
+  "deform_bones_over_4_hops": 24,
+  "depsgraph_serial_constraint_ik_driver_ops_max": 13,
+  "depsgraph_serial_constraint_ik_driver_ops_median": 11.0,
+  "evaluation_order_bones_edges_max": 15,
+  "use": "the four-level rule is read on constraint_driver_hops_parents_free_max (see REVIEW.md)"
+ },
+ "D_no_script": {
+  "driver_tests": {
+   "verdicts": {
+    "works_without_scripts": 157,
+    "no_response": 2
+   },
+   "summary": {
+    "responds": 157,
+    "no_response": 2
+   },
+   "total_drivers": 159,
+   "works_without_scripts": 157,
+   "note": "verdict works_without_scripts = valid, all inputs resolve, no Python, and changing an input changed the driven value with scripts disabled. It does not prove the value is the one the engine's add-on would produce (an add-on handler may also write the inputs): compare a posed frame with the add-on enabled and disabled for that. status is the raw response test.",
+   "not_working": [
+    {
+     "owner": "object",
+     "data_path": "pose.bones[\"STR-UpperArm_1.L\"].constraints[\"Transformation (Counter-Rotate)\"].to_min_y_rot",
+     "index": 0,
+     "type": "SCRIPTED",
+     "expression": "-var",
+     "simple": true,
+     "is_valid": true,
+     "value": -4.522503786574816e-06,
+     "status": "no_response",
+     "unresolved_variables": 0,
+     "verdict": "no_response"
+    },
+    {
+     "owner": "object",
+     "data_path": "pose.bones[\"IK-M-Hand.L\"].constraints[\"Limit Distance\"].distance",
+     "index": 0,
+     "type": "SUM",
+     "expression": null,
+     "simple": true,
+     "is_valid": true,
+     "value": 0.0781431794166565,
+     "errors": [
+      "bpy_struct: attribute \"length\" from \"PoseBone\" is read-only",
+      "bpy_struct: attribute \"length\" from \"PoseBone\" is read-only"
+     ],
+     "status": "no_response",
+     "unresolved_variables": 0,
+     "verdict": "no_response"
+    }
+   ],
+   "not_working_count": 2
+  },
+  "text_blocks": [
+   {
+    "name": "cloudrig.py",
+    "lines": 3419,
+    "use_module": true,
+    "classes_by_kind": {
+     "other": 5,
+     "operator": 14,
+     "panel": 2,
+     "propertygroup": 2,
+     "uilist": 1,
+     "menu": 2
+    },
+    "classes": [
+     {
+      "class": "SnappingOpMixin",
+      "kind": "other",
+      "bases": []
+     },
+     {
+      "class": "SnapBakeOpMixin",
+      "kind": "other",
+      "bases": [
+       "SnappingOpMixin"
+      ]
+     },
+     {
+      "class": "POSE_OT_cloudrig_snap_bake",
+      "kind": "operator",
+      "bases": [
+       "SnapBakeOpMixin",
+       "Operator"
+      ],
+      "bl_idname": "'pose.cloudrig_snap_bake'",
+      "bl_label": "'Snap & Bake Bones'"
+     },
+     {
+      "class": "POSE_OT_cloudrig_switch_parent_bake",
+      "kind": "operator",
+      "bases": [
+       "POSE_OT_cloudrig_snap_bake",
+       "Operator"
+      ],
+      "bl_idname": "'pose.cloudrig_switch_parent_bake'",
+      "bl_label": "'Switch Parents & Preserve Transforms'"
+     },
+     {
+      "class": "POSE_OT_cloudrig_toggle_ikfk_bake",
+      "kind": "operator",
+      "bases": [
+       "SnapBakeOpMixin",
+       "Operator"
+      ],
+      "bl_idname": "'pose.cloudrig_toggle_ikfk_bake'",
+      "bl_label": "'Snap & Bake'"
+     },
+     {
+      "class": "POSE_OT_cloudrig_keyframe_all_settings",
+      "kind": "operator",
+      "bases": [
+       "Operator"
+      ],
+      "bl_idname": "'pose.cloudrig_keyframe_all_settings'",
+      "bl_label": "'Keyframe CloudRig Settings'"
+     },
+     {
+      "class": "POSE_OT_armature_reset",
+      "kind": "operator",
+      "bases": [
+       "Operator"
+      ],
+      "bl_idname": "'pose.armature_reset'",
+      "bl_label": "'Reset Armature'"
+     },
+     {
+      "class": "CLOUDRIG_PT_base",
+      "kind": "panel",
+      "bases": [
+       "Panel"
+      ],
+      "bl_space_type": "'VIEW_3D'",
+      "bl_region_type": "'UI'",
+      "bl_category": "'CloudRig'"
+     },
+     {
+      "class": "CLOUDRIG_PT_settings",
+      "kind": "other",
+      "bases": [
+       "CLOUDRIG_PT_base"
+      ],
+      "bl_idname": "'CLOUDRIG_PT_settings'",
+      "bl_label": "'Settings'"
+     },
+     {
+      "class": "CloudRig_RigPreferences",
+      "kind": "propertygroup",
+      "bases": [
+       "PropertyGroup"
+      ]
+     },
+     {
+      "class": "CloudRigBoneCollection",
+      "kind": "propertygroup",
+      "bases": [
+       "PropertyGroup"
+      ]
+     },
+     {
+      "class": "CLOUDRIG_UL_collections",
+      "kind": "uilist",
+      "bases": [
+       "UIList"
+      ]
+     },
+     {
+      "class": "CLOUDRIG_PT_collections_sidebar",
+      "kind": "other",
+      "bases": [
+       "CLOUDRIG_PT_base"
+      ],
+      "bl_idname": "'CLOUDRIG_PT_collections_sidebar'",
+      "bl_label": "'Bone Collections'"
+     },
+     {
+      "class": "CLOUDRIG_PT_collections_filter",
+      "kind": "panel",
+      "bases": [
+       "Panel"
+      ],
+      "bl_space_type": "'VIEW_3D'",
+      "bl_region_type": "'WINDOW'",
+      "bl_label": "'Filter'"
+     },
+     {
+      "class": "CLOUDRIG_MT_collections_specials",
+      "kind": "menu",
+      "bases": [
+       "Menu"
+      ],
+      "bl_label": "'Collection Operators'",
+      "bl_idname": "'CLOUDRIG_MT_collections_specials'"
+     },
+     {
+      "class": "CLOUDRIG_MT_collections_quick_select",
+      "kind": "menu",
+      "bases": [
+       "Menu"
+      ],
+      "bl_label": "iface_('Quick Select')",
+      "bl_idname": "'CLOUDRIG_MT_collections_quick_select'"
+     },
+     {
+      "class": "POSE_OT_cloudrig_collections_reveal_all",
+      "kind": "operator",
+      "bases": [
+       "Operator"
+      ],
+      "bl_idname": "'pose.cloudrig_collections_reveal_all'",
+      "bl_label": "'Show All Collections'"
+     },
+     {
+      "class": "POSE_OT_cloudrig_collection_select",
+      "kind": "operator",
+      "bases": [
+       "Operator"
+      ],
+      "bl_idname": "'pose.cloudrig_collection_select'",
+      "bl_label": "'Select Bones of Collection'"
+     },
+     {
+      "class": "POSE_OT_cloudrig_collection_delete",
+      "kind": "operator",
+      "bases": [
+       "Operator"
+      ],
+      "bl_idname": "'pose.cloudrig_collection_delete'",
+      "bl_label": "'Remove Bone Collection'"
+     },
+     {
+      "class": "POSE_OT_cloudrig_collection_add",
+      "kind": "operator",
+      "bases": [
+       "Operator"
+      ],
+      "bl_idname": "'pose.cloudrig_collection_add'",
+      "bl_label": "'Add Bone Collection'"
+     },
+     {
+      "class": "POSE_OT_cloudrig_reorder_collections",
+      "kind": "operator",
+      "bases": [
+       "Operator"
+      ],
+      "bl_idname": "'pose.cloudrig_reorder_collections'",
+      "bl_label": "'Reorder Collections'"
+     },
+     {
+      "class": "POSE_OT_cloudrig_collection_assign",
+      "kind": "operator",
+      "bases": [
+       "Operator"
+      ],
+      "bl_idname": "'pose.cloudrig_collection_assign'",
+      "bl_label": "'(Un)Assign Bones to Collection'"
+     },
+     {
+      "class": "POSE_OT_cloudrig_collection_clipboard_copy",
+      "kind": "operator",
+      "bases": [
+       "Operator"
+      ],
+      "bl_idname": "'pose.cloudrig_collection_clipboard_copy'",
+      "bl_label": "'Copy Visible Collections To Clipboard'"
+     },
+     {
+      "class": "POSE_OT_cloudrig_collection_clipboard_paste",
+      "kind": "operator",
+      "bases": [
+       "Operator"
+      ],
+      "bl_idname": "'pose.cloudrig_collection_clipboard_paste'",
+      "bl_label": "'Paste Collections From Clipboard'"
+     },
+     {
+      "class": "ARMATURE_OT_bone_collections_popup",
+      "kind": "operator",
+      "bases": [
+       "Operator"
+      ],
+      "bl_idname": "'armature.bone_collections_popup'",
+      "bl_label": "'Bone Collections'"
+     },
+     {
+      "class": "CLOUDRIG_PT_hotkeys_panel",
+      "kind": "other",
+      "bases": [
+       "CLOUDRIG_PT_base"
+      ],
+      "bl_idname": "'CLOUDRIG_PT_hotkeys_panel'",
+      "bl_label": "'Hotkeys'"
+     }
+    ],
+    "registers_driver_namespace_functions": false,
+    "registers_handlers": true,
+    "defines_register_function": true
+   }
+  ]
+ },
+ "C_cost": {
+  "machine_note": "one desktop PC, other programs running; compare within one run, report the spread",
+  "threads": {
+   "scene_render_threads": 1,
+   "threads_mode": "FIXED",
+   "command_line": [
+    "-t"
+   ]
+  },
+  "block_frame_steps": 1000,
+  "block_drag_steps": 500,
+  "blocks": 5,
+  "meshes_used": [
+   {
+    "name": "CLD Hand - Realistic",
+    "vertices": 831,
+    "shape_keys": 0,
+    "modifiers": [
+     {
+      "type": "ARMATURE",
+      "viewport": true,
+      "levels": null,
+      "preserve_volume": false
+     },
+     {
+      "type": "MULTIRES",
+      "viewport": true,
+      "levels": 1,
+      "preserve_volume": null
+     }
+    ]
+   }
+  ],
+  "empty_scene_frame_step": {
+   "median_ms": 0.00352,
+   "min_ms": 0.0035,
+   "max_ms": 0.00365,
+   "spread_percent": 4.4,
+   "blocks_ms": [
+    0.00365,
+    0.00352,
+    0.00352,
+    0.0035,
+    0.00357
+   ],
+   "steps_per_block": 1000
+  },
+  "reference_chain": {
+   "description": "plain chain of 200 bones, no constraints, no drivers, every bone keyed, own scene",
+   "before": {
+    "label": "before",
+    "bones": 200,
+    "frame_step_all_bones_keyed": {
+     "median_ms": 0.43647,
+     "min_ms": 0.42802,
+     "max_ms": 0.46082,
+     "spread_percent": 7.5,
+     "blocks_ms": [
+      0.42802,
+      0.43647,
+      0.46082,
+      0.45898,
+      0.43551
+     ],
+     "steps_per_block": 1000
+    },
+    "full_reevaluation_step": {
+     "median_ms": 0.18054,
+     "min_ms": 0.17843,
+     "max_ms": 0.18632,
+     "spread_percent": 4.4,
+     "blocks_ms": [
+      0.18117,
+      0.18014,
+      0.17843,
+      0.18632,
+      0.18054
+     ],
+     "steps_per_block": 500
+    }
+   },
+   "after": {
+    "label": "after",
+    "bones": 200,
+    "frame_step_all_bones_keyed": {
+     "median_ms": 0.4196,
+     "min_ms": 0.41627,
+     "max_ms": 0.42684,
+     "spread_percent": 2.5,
+     "blocks_ms": [
+      0.4196,
+      0.41627,
+      0.41846,
+      0.4197,
+      0.42684
+     ],
+     "steps_per_block": 1000
+    },
+    "full_reevaluation_step": {
+     "median_ms": 0.17845,
+     "min_ms": 0.17725,
+     "max_ms": 0.22694,
+     "spread_percent": 27.8,
+     "blocks_ms": [
+      0.19198,
+      0.22694,
+      0.17725,
+      0.17834,
+      0.17845
+     ],
+     "steps_per_block": 500
+    }
+   },
+   "mean_frame_step_ms": 0.42803,
+   "mean_full_reevaluation_ms": 0.1795,
+   "drift_between_before_and_after_percent": {
+    "frame_step": 3.9,
+    "full_reevaluation": 1.2,
+    "note": "over 10 percent: the machine load changed during the run; repeat it"
+   }
+  },
+  "variants": [
+   {
+    "name": "ik",
+    "controls_keyed": 18,
+    "controls_effect": [
+     {
+      "bone": "IK-Hand.L",
+      "channel": "location",
+      "deform_bones_moved": 24,
+      "max_deform_translation_mm": 114.244
+     },
+     {
+      "bone": "IK-Hand.L",
+      "channel": "rotation",
+      "deform_bones_moved": 20,
+      "max_deform_translation_mm": 94.657
+     },
+     {
+      "bone": "POLE-Arm.L",
+      "channel": "location",
+      "deform_bones_moved": 5,
+      "max_deform_translation_mm": 2.357
+     },
+     {
+      "bone": "FK-Finger_Index1.L",
+      "channel": "rotation",
+      "deform_bones_moved": 3,
+      "max_deform_translation_mm": 30.426
+     },
+     {
+      "bone": "FK-Finger_Index2.L",
+      "channel": "rotation",
+      "deform_bones_moved": 2,
+      "max_deform_translation_mm": 12.042
+     },
+     {
+      "bone": "FK-Finger_Index3.L",
+      "channel": "rotation",
+      "deform_bones_moved": 1,
+      "max_deform_translation_mm": 0.004
+     },
+     {
+      "bone": "FK-Finger_Middle1.L",
+      "channel": "rotation",
+      "deform_bones_moved": 3,
+      "max_deform_translation_mm": 33.334
+     },
+     {
+      "bone": "FK-Finger_Middle2.L",
+      "channel": "rotation",
+      "deform_bones_moved": 2,
+      "max_deform_translation_mm": 12.96
+     },
+     {
+      "bone": "FK-Finger_Middle3.L",
+      "channel": "rotation",
+      "deform_bones_moved": 1,
+      "max_deform_translation_mm": 0.002
+     },
+     {
+      "bone": "FK-Finger_Ring1.L",
+      "channel": "rotation",
+      "deform_bones_moved": 3,
+      "max_deform_translation_mm": 29.052
+     },
+     {
+      "bone": "FK-Finger_Ring2.L",
+      "channel": "rotation",
+      "deform_bones_moved": 2,
+      "max_deform_translation_mm": 12.024
+     },
+     {
+      "bone": "FK-Finger_Ring3.L",
+      "channel": "rotation",
+      "deform_bones_moved": 1,
+      "max_deform_translation_mm": 0.0
+     },
+     {
+      "bone": "FK-Finger_Pinky1.L",
+      "channel": "rotation",
+      "deform_bones_moved": 3,
+      "max_deform_translation_mm": 22.56
+     },
+     {
+      "bone": "FK-Finger_Pinky2.L",
+      "channel": "rotation",
+      "deform_bones_moved": 2,
+      "max_deform_translation_mm": 8.599
+     },
+     {
+      "bone": "FK-Finger_Pinky3.L",
+      "channel": "rotation",
+      "deform_bones_moved": 1,
+      "max_deform_translation_mm": 0.001
+     },
+     {
+      "bone": "FK-Finger_Thumb1.L",
+      "channel": "rotation",
+      "deform_bones_moved": 3,
+      "max_deform_translation_mm": 56.17
+     },
+     {
+      "bone": "FK-Finger_Thumb2.L",
+      "channel": "rotation",
+      "deform_bones_moved": 2,
+      "max_deform_translation_mm": 11.576
+     },
+     {
+      "bone": "FK-Finger_Thumb3.L",
+      "channel": "rotation",
+      "deform_bones_moved": 1,
+      "max_deform_translation_mm": 0.0
+     }
+    ],
+    "controls_without_effect": [],
+    "controls_locked_in_ui": [],
+    "armature_only": {
+     "objects_in_depsgraph": [
+      "CLOUD RIG Hand - Realistic"
+     ],
+     "drag_step": {
+      "median_ms": 0.90798,
+      "min_ms": 0.90181,
+      "max_ms": 0.93866,
+      "spread_percent": 4.1,
+      "blocks_ms": [
+       0.90181,
+       0.90798,
+       0.90486,
+       0.93866,
+       0.91451
+      ],
+      "steps_per_block": 500
+     },
+     "full_reevaluation_step": {
+      "median_ms": 0.95795,
+      "min_ms": 0.93592,
+      "max_ms": 1.02429,
+      "spread_percent": 9.2,
+      "blocks_ms": [
+       0.93695,
+       0.93592,
+       1.02429,
+       0.95795,
+       0.97263
+      ],
+      "steps_per_block": 500
+     },
+     "full_reevaluation_step_file_pose": {
+      "median_ms": 0.98189,
+      "min_ms": 0.96239,
+      "max_ms": 1.0141,
+      "spread_percent": 5.3,
+      "blocks_ms": [
+       0.98189,
+       0.98232,
+       0.97159,
+       1.0141,
+       0.96239
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_config_keyed": {
+      "median_ms": 0.35129,
+      "min_ms": 0.34775,
+      "max_ms": 0.35822,
+      "spread_percent": 3.0,
+      "blocks_ms": [
+       0.34775,
+       0.3549,
+       0.34896,
+       0.35822,
+       0.35129
+      ],
+      "steps_per_block": 1000
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.81093,
+      "min_ms": 0.78966,
+      "max_ms": 0.8361,
+      "spread_percent": 5.7,
+      "blocks_ms": [
+       0.81093,
+       0.79588,
+       0.78966,
+       0.81931,
+       0.8361
+      ],
+      "steps_per_block": 1000
+     },
+     "ratio_to_reference_200_bone_chain": {
+      "frame_step_all_bones_keyed": 1.895,
+      "full_reevaluation_step": 5.337
+     }
+    },
+    "with_meshes": {
+     "objects_in_depsgraph": [
+      "CLD Hand - Realistic",
+      "CLOUD RIG Hand - Realistic"
+     ],
+     "drag_step": {
+      "median_ms": 8.87981,
+      "min_ms": 8.75228,
+      "max_ms": 9.14147,
+      "spread_percent": 4.4,
+      "blocks_ms": [
+       9.14147,
+       8.87981,
+       8.80185,
+       8.93306,
+       8.75228
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 8.1343,
+      "min_ms": 7.93694,
+      "max_ms": 8.27263,
+      "spread_percent": 4.1,
+      "blocks_ms": [
+       8.27263,
+       8.15165,
+       7.93694,
+       8.06871,
+       8.1343
+      ],
+      "steps_per_block": 1000
+     },
+     "mesh_check": {
+      "evaluated_vertices": 3300,
+      "max_vertex_move_between_frame_1_and_21_mm": 229.941
+     }
+    },
+    "with_meshes_armature_modifier_only": {
+     "objects_in_depsgraph": [
+      "CLD Hand - Realistic",
+      "CLOUD RIG Hand - Realistic"
+     ],
+     "drag_step": {
+      "median_ms": 1.02473,
+      "min_ms": 1.00716,
+      "max_ms": 1.12767,
+      "spread_percent": 11.8,
+      "blocks_ms": [
+       1.02473,
+       1.01073,
+       1.00716,
+       1.09338,
+       1.12767
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.90955,
+      "min_ms": 0.9035,
+      "max_ms": 0.9615,
+      "spread_percent": 6.4,
+      "blocks_ms": [
+       0.94903,
+       0.9615,
+       0.9035,
+       0.90442,
+       0.90955
+      ],
+      "steps_per_block": 1000
+     },
+     "mesh_check": {
+      "evaluated_vertices": 831,
+      "max_vertex_move_between_frame_1_and_21_mm": 229.949
+     }
+    }
+   },
+   {
+    "name": "fk",
+    "controls_keyed": 18,
+    "controls_effect": [
+     {
+      "bone": "FK-UpperArm.L",
+      "channel": "rotation",
+      "deform_bones_moved": 24,
+      "max_deform_translation_mm": 116.718
+     },
+     {
+      "bone": "FK-Forearm.L",
+      "channel": "rotation",
+      "deform_bones_moved": 22,
+      "max_deform_translation_mm": 100.457
+     },
+     {
+      "bone": "FK-Hand.L",
+      "channel": "rotation",
+      "deform_bones_moved": 20,
+      "max_deform_translation_mm": 94.659
+     },
+     {
+      "bone": "FK-Finger_Index1.L",
+      "channel": "rotation",
+      "deform_bones_moved": 3,
+      "max_deform_translation_mm": 30.426
+     },
+     {
+      "bone": "FK-Finger_Index2.L",
+      "channel": "rotation",
+      "deform_bones_moved": 2,
+      "max_deform_translation_mm": 12.042
+     },
+     {
+      "bone": "FK-Finger_Index3.L",
+      "channel": "rotation",
+      "deform_bones_moved": 1,
+      "max_deform_translation_mm": 0.004
+     },
+     {
+      "bone": "FK-Finger_Middle1.L",
+      "channel": "rotation",
+      "deform_bones_moved": 3,
+      "max_deform_translation_mm": 33.335
+     },
+     {
+      "bone": "FK-Finger_Middle2.L",
+      "channel": "rotation",
+      "deform_bones_moved": 2,
+      "max_deform_translation_mm": 12.961
+     },
+     {
+      "bone": "FK-Finger_Middle3.L",
+      "channel": "rotation",
+      "deform_bones_moved": 1,
+      "max_deform_translation_mm": 0.002
+     },
+     {
+      "bone": "FK-Finger_Ring1.L",
+      "channel": "rotation",
+      "deform_bones_moved": 3,
+      "max_deform_translation_mm": 29.053
+     },
+     {
+      "bone": "FK-Finger_Ring2.L",
+      "channel": "rotation",
+      "deform_bones_moved": 2,
+      "max_deform_translation_mm": 12.024
+     },
+     {
+      "bone": "FK-Finger_Ring3.L",
+      "channel": "rotation",
+      "deform_bones_moved": 1,
+      "max_deform_translation_mm": 0.001
+     },
+     {
+      "bone": "FK-Finger_Pinky1.L",
+      "channel": "rotation",
+      "deform_bones_moved": 3,
+      "max_deform_translation_mm": 22.56
+     },
+     {
+      "bone": "FK-Finger_Pinky2.L",
+      "channel": "rotation",
+      "deform_bones_moved": 2,
+      "max_deform_translation_mm": 8.6
+     },
+     {
+      "bone": "FK-Finger_Pinky3.L",
+      "channel": "rotation",
+      "deform_bones_moved": 1,
+      "max_deform_translation_mm": 0.001
+     },
+     {
+      "bone": "FK-Finger_Thumb1.L",
+      "channel": "rotation",
+      "deform_bones_moved": 3,
+      "max_deform_translation_mm": 56.17
+     },
+     {
+      "bone": "FK-Finger_Thumb2.L",
+      "channel": "rotation",
+      "deform_bones_moved": 2,
+      "max_deform_translation_mm": 11.576
+     },
+     {
+      "bone": "FK-Finger_Thumb3.L",
+      "channel": "rotation",
+      "deform_bones_moved": 1,
+      "max_deform_translation_mm": 0.002
+     }
+    ],
+    "controls_without_effect": [],
+    "controls_locked_in_ui": [],
+    "armature_only": {
+     "objects_in_depsgraph": [
+      "CLOUD RIG Hand - Realistic"
+     ],
+     "drag_step": {
+      "median_ms": 0.9221,
+      "min_ms": 0.88271,
+      "max_ms": 0.94979,
+      "spread_percent": 7.3,
+      "blocks_ms": [
+       0.94816,
+       0.94979,
+       0.91127,
+       0.88271,
+       0.9221
+      ],
+      "steps_per_block": 500
+     },
+     "full_reevaluation_step": {
+      "median_ms": 0.93474,
+      "min_ms": 0.90802,
+      "max_ms": 0.9885,
+      "spread_percent": 8.6,
+      "blocks_ms": [
+       0.90802,
+       0.93474,
+       0.9885,
+       0.94637,
+       0.92119
+      ],
+      "steps_per_block": 500
+     },
+     "full_reevaluation_step_file_pose": {
+      "median_ms": 0.90815,
+      "min_ms": 0.87657,
+      "max_ms": 0.92623,
+      "spread_percent": 5.5,
+      "blocks_ms": [
+       0.90815,
+       0.90913,
+       0.87657,
+       0.87888,
+       0.92623
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_config_keyed": {
+      "median_ms": 0.35018,
+      "min_ms": 0.34757,
+      "max_ms": 0.37227,
+      "spread_percent": 7.1,
+      "blocks_ms": [
+       0.37227,
+       0.34757,
+       0.34998,
+       0.35018,
+       0.36334
+      ],
+      "steps_per_block": 1000
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.78629,
+      "min_ms": 0.78176,
+      "max_ms": 0.7893,
+      "spread_percent": 1.0,
+      "blocks_ms": [
+       0.78802,
+       0.78176,
+       0.78629,
+       0.78419,
+       0.7893
+      ],
+      "steps_per_block": 1000
+     },
+     "ratio_to_reference_200_bone_chain": {
+      "frame_step_all_bones_keyed": 1.837,
+      "full_reevaluation_step": 5.208
+     }
+    },
+    "with_meshes": {
+     "objects_in_depsgraph": [
+      "CLD Hand - Realistic",
+      "CLOUD RIG Hand - Realistic"
+     ],
+     "drag_step": {
+      "median_ms": 8.49638,
+      "min_ms": 8.42015,
+      "max_ms": 8.62,
+      "spread_percent": 2.4,
+      "blocks_ms": [
+       8.62,
+       8.42015,
+       8.54662,
+       8.43938,
+       8.49638
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 7.28188,
+      "min_ms": 7.15578,
+      "max_ms": 7.52358,
+      "spread_percent": 5.1,
+      "blocks_ms": [
+       7.44689,
+       7.52358,
+       7.23024,
+       7.28188,
+       7.15578
+      ],
+      "steps_per_block": 1000
+     },
+     "mesh_check": {
+      "evaluated_vertices": 3300,
+      "max_vertex_move_between_frame_1_and_21_mm": 275.628
+     }
+    },
+    "with_meshes_armature_modifier_only": {
+     "objects_in_depsgraph": [
+      "CLD Hand - Realistic",
+      "CLOUD RIG Hand - Realistic"
+     ],
+     "drag_step": {
+      "median_ms": 0.9758,
+      "min_ms": 0.97195,
+      "max_ms": 0.99704,
+      "spread_percent": 2.6,
+      "blocks_ms": [
+       0.99704,
+       0.97459,
+       0.97195,
+       0.9758,
+       0.98421
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.86047,
+      "min_ms": 0.8522,
+      "max_ms": 0.86941,
+      "spread_percent": 2.0,
+      "blocks_ms": [
+       0.86941,
+       0.85912,
+       0.86847,
+       0.8522,
+       0.86047
+      ],
+      "steps_per_block": 1000
+     },
+     "mesh_check": {
+      "evaluated_vertices": 831,
+      "max_vertex_move_between_frame_1_and_21_mm": 274.367
+     }
+    }
+   }
+  ]
+ },
+ "E_F_roundtrip": {
+  "variants": [
+   {
+    "name": "ik",
+    "file_size_kb": 664.8,
+    "frames_compared": [
+     1,
+     6,
+     11
+    ],
+    "same_session_vs_reloaded": {
+     "max_translation_mm": 0.0,
+     "max_rotation_deg": 0.0,
+     "max_scale_rel": 0.0
+    },
+    "action_present_after_reload": true,
+    "plain_blender": {
+     "binary_version": "5.4.0 Alpha",
+     "hash": "4fbd8b2332fd",
+     "max_translation_mm": 0.0,
+     "max_rotation_deg": 0.0,
+     "max_scale_rel": 0.0
+    }
+   },
+   {
+    "name": "fk",
+    "file_size_kb": 664.8,
+    "frames_compared": [
+     1,
+     6,
+     11
+    ],
+    "same_session_vs_reloaded": {
+     "max_translation_mm": 0.0,
+     "max_rotation_deg": 0.0,
+     "max_scale_rel": 0.0
+    },
+    "action_present_after_reload": true,
+    "plain_blender": {
+     "binary_version": "5.4.0 Alpha",
+     "hash": "4fbd8b2332fd",
+     "max_translation_mm": 0.0,
+     "max_rotation_deg": 0.0,
+     "max_scale_rel": 0.0
+    }
+   }
+  ],
+  "method": "pose controls (0.5 and 1.0 of the config amount) keyed at frames 1 and 11, matrices of all deform bones (world space) recorded at frames 1, 6, 11, file saved, reloaded, matrices recorded again and compared; the saved file is also evaluated by the plain Blender binary if given."
+ },
+ "run_seconds": 207.0
+}

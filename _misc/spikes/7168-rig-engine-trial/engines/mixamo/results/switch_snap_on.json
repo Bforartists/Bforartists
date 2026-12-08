@@ -1,0 +1,32 @@
+{
+ "mode": "on",
+ "res": {
+  "switch_to_0.3": {
+   "max_translation_mm": 0.004,
+   "max_rotation_deg": 0.0,
+   "missing": []
+  },
+  "switch_to_1.0": {
+   "max_translation_mm": 0.004,
+   "max_rotation_deg": 0.0,
+   "missing": []
+  },
+  "fk_controls_after_switch_to_1_nonzero": {
+   "Ctrl_UpLeg_FK_Left": [
+    0.465,
+    0.144,
+    -0.019
+   ],
+   "Ctrl_Leg_FK_Left": [
+    -0.89,
+    0.0,
+    0.0
+   ],
+   "Ctrl_Arm_FK_Left": [
+    -0.004,
+    0.204,
+    -0.385
+   ]
+  }
+ }
+}

@@ -1,0 +1,139 @@
+{
+ "armature": "ARP RIG BIPED Light",
+ "bones_total": 338,
+ "bones_by_purpose": {
+  "control": 62,
+  "deform_only": 40,
+  "mechanism": 139,
+  "control_and_deform": 32,
+  "reference": 65
+ },
+ "constraints_total": 256,
+ "constraints_by_owner_purpose": {
+  "deform_only": 85,
+  "mechanism": 145,
+  "control": 22,
+  "control_and_deform": 4
+ },
+ "drivers_by_owner_purpose": {
+  "mechanism": 56,
+  "deform_only": 18,
+  "control": 120
+ },
+ "features": {
+  "fingers_bones": 40,
+  "toe_bones_c_toes_digits": 0,
+  "face_bones_name_search": 1,
+  "twist_bones": [
+   "arm_twist.l",
+   "arm_twist.r",
+   "arm_twist_twk.l",
+   "arm_twist_twk.r",
+   "c_arm_twist_offset.l",
+   "c_arm_twist_offset.r",
+   "forearm_twist.l",
+   "forearm_twist.r",
+   "hand_rot_twist.l",
+   "hand_rot_twist.r",
+   "leg_twist.l",
+   "leg_twist.r",
+   "neck_twist.x",
+   "thigh_twist.l",
+   "thigh_twist.r"
+  ],
+  "stretch_bones": [
+   "arm_stretch.l",
+   "arm_stretch.r",
+   "c_stretch_arm.l",
+   "c_stretch_arm.r",
+   "c_stretch_arm_pin.l",
+   "c_stretch_arm_pin.r",
+   "c_stretch_leg.l",
+   "c_stretch_leg.r",
+   "c_stretch_leg_pin.l",
+   "c_stretch_leg_pin.r",
+   "forearm_stretch.l",
+   "forearm_stretch.r",
+   "leg_stretch.l",
+   "leg_stretch.r",
+   "thigh_stretch.l",
+   "thigh_stretch.r"
+  ],
+  "bendy_bones_segments_gt1": 18,
+  "foot_roll_bones": [
+   "c_foot_01.l",
+   "c_foot_01.r",
+   "c_foot_bank_01.l",
+   "c_foot_bank_01.r",
+   "c_foot_bank_02.l",
+   "c_foot_bank_02.r",
+   "c_foot_heel.l",
+   "c_foot_heel.r",
+   "c_foot_roll.l",
+   "c_foot_roll.r",
+   "c_foot_roll_cursor.l",
+   "c_foot_roll_cursor.r",
+   "foot_01_pole.l",
+   "foot_01_pole.r",
+   "foot_bank_01_ref.l",
+   "foot_bank_01_ref.r",
+   "foot_bank_02_ref.l",
+   "foot_bank_02_ref.r",
+   "foot_heel_h.l",
+   "foot_heel_h.r",
+   "foot_heel_ref.l",
+   "foot_heel_ref.r"
+  ],
+  "ik_fk_switch_props": [
+   "c_foot_ik.l",
+   "c_foot_ik.r",
+   "c_hand_ik.l",
+   "c_hand_ik.r"
+  ],
+  "other_pose_bone_props": [
+   "arm_twist",
+   "auto_stretch",
+   "bend_all",
+   "elbow_pin",
+   "fingers_grasp",
+   "fix_roll",
+   "head_free",
+   "ik_fk_switch",
+   "leg_pin",
+   "pole_parent",
+   "stretch_length",
+   "thigh_twist"
+  ],
+  "parent_switch_props": [
+   "c_arms_pole.l",
+   "c_arms_pole.r",
+   "c_head.x",
+   "c_leg_pole.l",
+   "c_leg_pole.r"
+  ],
+  "tweak_bones": [
+   "arm_ik_nostr.l",
+   "arm_ik_nostr.r",
+   "arm_ik_nostr_scale_fix.l",
+   "arm_ik_nostr_scale_fix.r",
+   "forearm_ik_nostr.l",
+   "forearm_ik_nostr.r",
+   "leg_ik_nostr.l",
+   "leg_ik_nostr.r",
+   "thigh_ik_nostr.l",
+   "thigh_ik_nostr.r"
+  ],
+  "collections_visible_by_default": [
+   "Main",
+   "Secondary",
+   "internal"
+  ],
+  "control_shape_bones": 125
+ },
+ "armature_object_props": {
+  "rig_spine_count": "3",
+  "rig_fingers_rot": "0",
+  "arp_fingers_shape_style": "1",
+  "arp_rig_type": "0"
+ }
+}

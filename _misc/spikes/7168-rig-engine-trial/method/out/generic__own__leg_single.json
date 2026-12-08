@@ -1,0 +1,68 @@
+{
+ "armature": "own leg",
+ "bones_with_non_rest_pose_as_saved": {
+  "count": 0,
+  "sample": []
+ },
+ "harness_reset_pose_moves_deform_bones_mm_deg": [
+  0.0,
+  0.0
+ ],
+ "saved_pose_vs_rest_deform_mm": 0.0,
+ "rotation_modes": {
+  "XYZ": 16
+ },
+ "bones_with_locked_channels": 0,
+ "custom_shapes": 0,
+ "constraint_types": {
+  "IK": 1,
+  "TRANSFORM": 4,
+  "COPY_ROTATION": 1
+ },
+ "object_level": {
+  "rig_parent": null,
+  "rig_constraints": [],
+  "rig_object_drivers": 0
+ },
+ "driver_owner_kinds": {},
+ "driver_variable_types": {},
+ "driver_targets_outside_rig": {},
+ "objects_depending_on_rig": [
+  {
+   "name": "own leg mesh",
+   "type": "MESH",
+   "why": [
+    "parent_OBJECT",
+    "armature_mod"
+   ],
+   "in_view_layer": true
+  }
+ ],
+ "bound_meshes": [
+  {
+   "name": "own leg mesh",
+   "verts": 138,
+   "evaluated_verts": 546,
+   "shape_keys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     true,
+     null,
+     false
+    ],
+    [
+     "SUBSURF",
+     true,
+     1,
+     null
+    ]
+   ]
+  }
+ ],
+ "view_layer_objects": 2,
+ "rig_action_as_saved": null,
+ "rig_nla_tracks": 0,
+ "actions_in_file": 0,
+ "texts": []
+}

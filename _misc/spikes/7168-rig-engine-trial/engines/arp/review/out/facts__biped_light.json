@@ -1,0 +1,82 @@
+{
+ "pose_values_in_file": [
+  [
+   "forearm_ik.l",
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "XYZ"
+  ]
+ ],
+ "armature_modifiers": [
+  [
+   "ARP BIPED Light",
+   [
+    [
+     "ARMATURE",
+     true,
+     true
+    ],
+    [
+     "SUBSURF",
+     null,
+     false
+    ]
+   ]
+  ]
+ ],
+ "deform_without_weights": [
+  "c_index3.l",
+  "c_index3.r",
+  "c_middle1_base.l",
+  "c_middle1_base.r",
+  "c_pinky2.l",
+  "c_pinky2.r",
+  "c_pinky3.l",
+  "c_pinky3.r",
+  "c_ring1_base.l",
+  "c_ring1_base.r",
+  "c_thigh_b.l",
+  "c_thigh_b.r",
+  "foot_heel_h.l",
+  "foot_heel_h.r",
+  "jaw_h_helper.x",
+  "ring1.l",
+  "ring1.r"
+ ],
+ "weighted_not_deform": [],
+ "weighted_groups_not_bones": [],
+ "control_deform_with_weights": [
+  "c_arm_twist_offset.l",
+  "c_arm_twist_offset.r",
+  "c_index1_base.l",
+  "c_index1_base.r",
+  "c_index2.l",
+  "c_index2.r",
+  "c_middle2.l",
+  "c_middle2.r",
+  "c_middle3.l",
+  "c_middle3.r",
+  "c_pinky1_base.l",
+  "c_pinky1_base.r",
+  "c_ring2.l",
+  "c_ring2.r",
+  "c_ring3.l",
+  "c_ring3.r",
+  "c_thumb2.l",
+  "c_thumb2.r",
+  "c_thumb3.l",
+  "c_thumb3.r"
+ ],
+ "match_without_stand_ins": {
+  "bare": "{'FINISHED'}",
+  "viewport_only": "{'FINISHED'}"
+ }
+}

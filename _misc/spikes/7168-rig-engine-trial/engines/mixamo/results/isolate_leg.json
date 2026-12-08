@@ -1,0 +1,43 @@
+{
+ "kept_bones": [
+  "Ctrl_FootRoll_Cursor_Left",
+  "Ctrl_Foot_01_Left",
+  "Ctrl_Foot_FK_Left",
+  "Ctrl_Foot_IK_Left",
+  "Ctrl_Hips",
+  "Ctrl_Hips_Free",
+  "Ctrl_LegPole_IK_Left",
+  "Ctrl_Leg_FK_Left",
+  "Ctrl_Master",
+  "Ctrl_Toe_FK_Left",
+  "Ctrl_Toe_IK_Left",
+  "Ctrl_UpLeg_FK_Left",
+  "FootHeelIn_Left",
+  "FootHeelMid_Left",
+  "FootHeelOut_Left",
+  "Foot_01_Pole_Left",
+  "Foot_FK_Left",
+  "Foot_IK_Left",
+  "Foot_IK_target_Left",
+  "Hips_Free_Helper",
+  "Leg_IK_Left",
+  "ToeEnd_Left",
+  "UpLeg_IK_Left",
+  "mixamorig:Hips",
+  "mixamorig:LeftFoot",
+  "mixamorig:LeftLeg",
+  "mixamorig:LeftToeBase",
+  "mixamorig:LeftToe_End",
+  "mixamorig:LeftUpLeg"
+ ],
+ "n_bones": 29,
+ "n_mesh_verts": 134,
+ "removed_vgroup_remaining": [
+  "mixamorig:Hips",
+  "mixamorig:LeftUpLeg",
+  "mixamorig:LeftLeg",
+  "mixamorig:LeftFoot",
+  "mixamorig:LeftToeBase",
+  "mixamorig:LeftToe_End"
+ ]
+}

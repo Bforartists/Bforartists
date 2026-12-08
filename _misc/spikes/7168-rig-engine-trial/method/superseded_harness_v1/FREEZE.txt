@@ -1,0 +1,12 @@
+Harness frozen: 2026-12-08 09:25:04 -0500
+Do not edit these files after this line; later phases only add configs/<file id>.json.
+
+133a6b28b2fb406e7987d11e6f5a8bbb6a56194c5c269bf0faf989576da8ff84 *harness.py
+8bd0358f3c3376f58a38df767a28663c7cd54776fe48a1023f5d0a448d627564 *run.sh
+995cdd39814467dc04b4f427b92fc6a568fa1baa7304fcb33711b52850db4a33 *rebuild_rigify.py
+
+Development configs (used for the results in ../results):
+011bb2f70da44aa7a7ef87c249216489a3e8c910265c40ceb24df9abbe5169f1 *configs/own__arm.json
+f96e4d4521f4c007f334aff0cd4e344b544dc93b7c97d11280e8aaf59cb93e5c *configs/own__leg_single.json
+abc1169a0961ecf0a36edd0b6bde58a873491d2e90ca2006c3820efbb1a604b3 *configs/rigify__biped_light.json
+54b160726dcd6405c706d1f546e3a14cbd2c5d8972d9820a3ab82767f19ace5d *configs/rigify__leg_single.json

@@ -1,0 +1,37 @@
+== leg_single 53 drivers; reading a bone transform: 36 ; reading a custom property or other property: 17
+   24 1 bendy-bone end scale (reads tweak bone scale)
+   11 2 bendy-bone ease (reads tweak bone Y/XZ scale)
+   6 3 IK/FK blend (constraint influence = ik_<limb>)
+   4 4 space switch weights (pole follow, FK hinge, IK parents)
+   2 4a toe FK/IK weight
+   4 5 IK stretch on/off (ik_stretch, Limit Distance)
+   1 6 twist counter-rotation (reads a bone rotation)
+   1 7 hide pole line with pole bone
+== biped_light 264 drivers; reading a bone transform: 176 ; reading a custom property or other property: 88
+   116 1 bendy-bone end scale (reads tweak bone scale)
+   56 2 bendy-bone ease (reads tweak bone Y/XZ scale)
+   25 3 IK/FK blend (constraint influence = ik_<limb>)
+   36 4 space switch weights (pole follow, FK hinge, IK parents)
+   4 4a toe FK/IK weight
+   16 5 IK stretch on/off (ik_stretch, Limit Distance)
+   4 6 twist counter-rotation (reads a bone rotation)
+   4 7 hide pole line with pole bone
+   3 8 other (Stretch To.bulge)
+== hand_realistic 159 drivers; reading a bone transform: 145 ; reading a custom property or other property: 14
+   96 1 bendy-bone end scale (reads tweak bone scale)
+   48 2 bendy-bone ease (reads tweak bone Y/XZ scale)
+   5 3 IK/FK blend (constraint influence = ik_<limb>)
+   4 4 space switch weights (pole follow, FK hinge, IK parents)
+   4 5 IK stretch on/off (ik_stretch, Limit Distance)
+   1 6 twist counter-rotation (reads a bone rotation)
+   1 7 hide pole line with pole bone
+== quad_dog 300 drivers; reading a bone transform: 212 ; reading a custom property or other property: 88
+   140 1 bendy-bone end scale (reads tweak bone scale)
+   68 2 bendy-bone ease (reads tweak bone Y/XZ scale)
+   25 3 IK/FK blend (constraint influence = ik_<limb>)
+   36 4 space switch weights (pole follow, FK hinge, IK parents)
+   4 4a toe FK/IK weight
+   16 5 IK stretch on/off (ik_stretch, Limit Distance)
+   4 6 twist counter-rotation (reads a bone rotation)
+   4 7 hide pole line with pole bone
+   3 8 other (Stretch To.bulge)

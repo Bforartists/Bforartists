@@ -1,0 +1,97 @@
+{
+ "id": "rigify__quad_dog",
+ "texts": {
+  "RIG QUAD Dog_ui.py": {
+   "use_module": true,
+   "lines": 1863
+  }
+ },
+ "autoexec_in_this_session": false,
+ "rigify_registered_at_start": false,
+ "variants": {
+  "ik": {
+   "pose_vs_rest_mm": 178.089,
+   "on_vs_off": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "unmatched": []
+   },
+   "off_again_vs_off": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "unmatched": []
+   },
+   "control_moves_world_mm": {
+    "torso Z": [
+     0.0,
+     0.0,
+     50.0
+    ],
+    "foot_ik.L Z": [
+     0.0,
+     0.0,
+     150.0
+    ],
+    "front_foot_ik.L Z": [
+     0.0,
+     0.0,
+     150.0
+    ],
+    "thigh_ik_target.L X": [
+     120.3,
+     55.9,
+     50.0
+    ],
+    "front_thigh_ik_target.L X": [
+     89.8,
+     40.8,
+     90.7
+    ],
+    "foot_ik.R Z": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "front_foot_ik.R Z": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "thigh_ik_target.R X": [
+     126.6,
+     8.3,
+     50.0
+    ],
+    "front_thigh_ik_target.R X": [
+     89.9,
+     34.8,
+     90.3
+    ]
+   },
+   "locked_channels_keyed": [],
+   "controls_without_effect": []
+  },
+  "fk": {
+   "pose_vs_rest_mm": 413.55,
+   "on_vs_off": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "unmatched": []
+   },
+   "off_again_vs_off": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "unmatched": []
+   },
+   "control_moves_world_mm": {
+    "torso Z": [
+     0.0,
+     0.0,
+     50.0
+    ]
+   },
+   "locked_channels_keyed": [],
+   "controls_without_effect": []
+  }
+ }
+}
