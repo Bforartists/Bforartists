@@ -1,0 +1,153 @@
+{
+ "baseline": {
+  "upper_arm.L": {
+   "bone": "b0101",
+   "pose": "b0101"
+  },
+  "forearm.L": {
+   "bone": "b0102",
+   "pose": "b0102"
+  },
+  "hand.L": {
+   "bone": "b0103",
+   "pose": "b0103"
+  }
+ },
+ "edit_roundtrip": {
+  "error": null,
+  "bones": {
+   "upper_arm.L": {
+    "bone": "b0101",
+    "pose": "b0101"
+   },
+   "forearm.L": {
+    "bone": "b0102",
+    "pose": "b0102"
+   },
+   "hand.L": {
+    "bone": "b0103",
+    "pose": "b0103"
+   }
+  }
+ },
+ "duplicate": {
+  "error": null,
+  "bones": {
+   "upper_arm.L": {
+    "bone": "b0101",
+    "pose": "b0101"
+   },
+   "forearm.L": {
+    "bone": "b0102",
+    "pose": "b0102"
+   },
+   "hand.L": {
+    "bone": "b0103",
+    "pose": "b0103"
+   }
+  }
+ },
+ "subdivide": {
+  "error": null,
+  "bones": {
+   "upper_arm.L": {
+    "bone": "b0101",
+    "pose": "b0101"
+   },
+   "forearm.L": {
+    "bone": "b0102",
+    "pose": "b0102"
+   },
+   "forearm.L.001": {
+    "bone": null,
+    "pose": null
+   },
+   "hand.L": {
+    "bone": "b0103",
+    "pose": "b0103"
+   }
+  }
+ },
+ "symmetrize": {
+  "error": null,
+  "bones": {
+   "upper_arm.L": {
+    "bone": "b0101",
+    "pose": "b0101"
+   },
+   "forearm.L": {
+    "bone": "b0102",
+    "pose": "b0102"
+   },
+   "hand.L": {
+    "bone": "b0103",
+    "pose": "b0103"
+   },
+   "upper_arm.R": {
+    "bone": "b0101",
+    "pose": "b0101"
+   },
+   "forearm.R": {
+    "bone": "b0102",
+    "pose": "b0102"
+   },
+   "hand.R": {
+    "bone": "b0103",
+    "pose": "b0103"
+   }
+  }
+ },
+ "extrude": {
+  "error": null,
+  "bones": {
+   "upper_arm.L": {
+    "bone": "b0101",
+    "pose": "b0101"
+   },
+   "forearm.L": {
+    "bone": "b0102",
+    "pose": "b0102"
+   },
+   "hand.L": {
+    "bone": "b0103",
+    "pose": "b0103"
+   },
+   "hand.L.001": {
+    "bone": null,
+    "pose": null
+   }
+  }
+ },
+ "rename_in_edit": {
+  "error": null,
+  "bones": {
+   "upper_arm.L": {
+    "bone": "b0101",
+    "pose": "b0101"
+   },
+   "lower_arm.L": {
+    "bone": "b0102",
+    "pose": "b0102"
+   },
+   "hand.L": {
+    "bone": "b0103",
+    "pose": "b0103"
+   }
+  }
+ },
+ "data_path_after_rename": {
+  "path": "pose.bones[\"upper_arm.L\"][\"ik\"]",
+  "before": 1.0,
+  "after": "FAILS: ValueError('Object.path_resolve(\"pose.bones[\"upper_arm.L\"][\"ik\"]\") could not be resolved')"
+ },
+ "json_reload_equal": true,
+ "big_string_len_after_reload": 500011,
+ "json_type": "str",
+ "reader_out": [
+  "arm.L limb",
+  "  arm.L.shoulder read=upper_arm.L deform=['upper_arm.L']",
+  "  arm.L.elbow read=forearm.L deform=['forearm.L']",
+  "  arm.L.wrist read=hand.L deform=['hand.L']"
+ ],
+ "json_truncated": "whole description unreadable: JSONDecodeError"
+}
