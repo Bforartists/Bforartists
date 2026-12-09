@@ -1,0 +1,163 @@
+{
+ "key_edit": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "pose_edit": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "time_tag": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "modifier_edit": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "constraint_add": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "constraint_add_target": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "modifier_add": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "modifier_add_object_ref": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "new_dependent": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "unrelated_object": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "hide_target": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "delete_mesh": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "delete_armature": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": [
+   "Error: Needs an armature object",
+   "STEP {\"ret\": [\"ERROR\"], \"error\": \"Error: Needs an armature object\", \"step\": \"fill_object_gone\"}"
+  ]
+ },
+ "delete_scene": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": [
+   "Error: No cache: run BUILD first"
+  ]
+ },
+ "undo": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "undo_pose_with_cache": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "load_file": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "new_file": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "scene_frame_driver": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "exit_alive": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "churn": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "constraint_noguard": {
+  "exit": 3221226505,
+  "case_done": false,
+  "asserts_or_errors": [
+   "BLI_assert failed: D:\\bfa_spikes_work\\7176-native\\src\\source\\blender\\depsgraph\\intern\\depsgraph_eval.cc:33, deg_flush_updates_and_refresh(), at '!deg_graph->need_update_relations'"
+  ]
+ },
+ "delete_mesh:noval": {
+  "exit": 3221226505,
+  "case_done": false,
+  "asserts_or_errors": [
+   "BLI_assert failed: D:\\bfa_spikes_work\\7176-native\\src\\source\\blender\\depsgraph\\intern\\depsgraph_eval.cc:33, deg_flush_updates_and_refresh(), at '!deg_graph->need_update_relations'"
+  ]
+ },
+ "delete_scene:noval": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "delete_armature:noval": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": [
+   "Error: Needs an armature object",
+   "STEP {\"ret\": [\"ERROR\"], \"error\": \"Error: Needs an armature object\", \"step\": \"fill_object_gone\"}"
+  ]
+ },
+ "undo:nohooks": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "load_file:nohooks": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": [
+   "Error: Not freed memory blocks: 52721, total unfreed memory 11.263584 MB"
+  ]
+ },
+ "new_file:nohooks": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": []
+ },
+ "exit_alive:nohooks": {
+  "exit": 0,
+  "case_done": true,
+  "asserts_or_errors": [
+   "Error: Not freed memory blocks: 23175, total unfreed memory 6.329540 MB"
+  ]
+ }
+}

@@ -1,0 +1,16 @@
+{
+ "key": "bodymech",
+ "case": "new_file",
+ "hooks_off": false,
+ "validate_off": false,
+ "steps": [
+  {
+   "exact_max_diff": 0.0,
+   "step": "baseline"
+  },
+  {
+   "caches": 0,
+   "step": "status_after_new"
+  }
+ ]
+}

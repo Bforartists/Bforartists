@@ -1,0 +1,15 @@
+{
+ "key": "bodymech",
+ "case": "exit_alive",
+ "hooks_off": false,
+ "validate_off": false,
+ "steps": [
+  {
+   "exact_max_diff": 0.0,
+   "step": "baseline"
+  },
+  {
+   "step": "exiting_with_cache_alive"
+  }
+ ]
+}

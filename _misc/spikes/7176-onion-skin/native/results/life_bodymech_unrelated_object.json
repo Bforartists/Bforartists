@@ -1,0 +1,35 @@
+{
+ "key": "bodymech",
+ "case": "unrelated_object",
+ "hooks_off": false,
+ "validate_off": false,
+ "steps": [
+  {
+   "exact_max_diff": 0.0,
+   "step": "baseline"
+  },
+  {
+   "relations_need_update": true,
+   "validate": "needs_rebuild",
+   "main_relations_need_update": false,
+   "step": "status_after_adding_unrelated_empty"
+  },
+  {
+   "rebuilt": 1,
+   "rebuild_ms": [
+    7.5206
+   ],
+   "step": "fill"
+  },
+  {
+   "relations_need_update": false,
+   "fully_evaluated": true,
+   "step": "status_after_moving_unrelated_empty"
+  },
+  {
+   "relations_need_update": false,
+   "fully_evaluated": true,
+   "step": "status_after_playhead_move"
+  }
+ ]
+}

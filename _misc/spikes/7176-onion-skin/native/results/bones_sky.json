@@ -1,0 +1,22 @@
+{
+ "key": "sky",
+ "bones": 151,
+ "full_graph_max_diff_vs_real_pose": {
+  "10": 0.0,
+  "15": 0.0,
+  "25": 0.0,
+  "30": 0.0,
+  "35": 0.0
+ },
+ "full_graph_fill_5_ghosts_ms_median": 19.2702,
+ "full_graph_fill_5_ghosts_ms_min": 16.8126,
+ "armature_graph_max_diff_vs_real_pose": {
+  "10": 0.0,
+  "15": 0.0,
+  "25": 0.0,
+  "30": 0.0,
+  "35": 0.0
+ },
+ "armature_graph_fill_5_ghosts_ms_median": 1.2653,
+ "armature_graph_fill_5_ghosts_ms_min": 1.149
+}

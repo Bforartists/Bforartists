@@ -1,0 +1,17 @@
+{
+ "key": "sky",
+ "case": "time_tag",
+ "hooks_off": false,
+ "validate_off": false,
+ "steps": [
+  {
+   "exact_max_diff": 0.0,
+   "step": "baseline"
+  },
+  {
+   "before": true,
+   "after": true,
+   "step": "fully_evaluated_before_after_playhead_move"
+  }
+ ]
+}

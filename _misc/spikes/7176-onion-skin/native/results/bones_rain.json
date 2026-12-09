@@ -1,0 +1,22 @@
+{
+ "key": "rain",
+ "bones": 2216,
+ "full_graph_max_diff_vs_real_pose": {
+  "10": 0.0,
+  "15": 0.0,
+  "25": 0.0,
+  "30": 0.0,
+  "35": 0.0
+ },
+ "full_graph_fill_5_ghosts_ms_median": 66.1868,
+ "full_graph_fill_5_ghosts_ms_min": 55.931,
+ "armature_graph_max_diff_vs_real_pose": {
+  "10": 0.0,
+  "15": 0.0,
+  "25": 0.0,
+  "30": 0.0,
+  "35": 0.0
+ },
+ "armature_graph_fill_5_ghosts_ms_median": 11.6856,
+ "armature_graph_fill_5_ghosts_ms_min": 9.1348
+}

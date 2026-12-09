@@ -1,0 +1,346 @@
+{
+ "key": "rain",
+ "file": "rain.blend",
+ "open_error": "Error: Loading \"C:\\3D_Stuff\\bfa_spikes\\7176-onion-skin\\review\\real\\rain.blend\" failed: A critical error happened (the blend file is likely corrupted): Corrupt .",
+ "opened_via": "libraries.load",
+ "rig": "RIG-rain",
+ "bones": 2216,
+ "targets": [],
+ "main_catchup_baseline_ms": 0.006499991286545992,
+ "build_first_detail": {
+  "action": 0,
+  "purged_dead_caches": 0,
+  "build_ms": 27.1168,
+  "mem_mib": 8.6109,
+  "ids_in_graph_request": 17,
+  "cache_exists": true,
+  "graph_alive": true,
+  "mem_in_use_mib": 102.5157,
+  "targets": 16,
+  "graphs_built": 1,
+  "rebuilds_in_place": 0,
+  "topology_changes": 0,
+  "hidden_skipped": 0,
+  "last_collect_ms": 0.0671,
+  "frames_cached": 0,
+  "private_relations_need_update": false,
+  "private_fully_evaluated": false,
+  "private_update_count": 0,
+  "cached_frame_bytes": 0,
+  "triangle_bytes": 0,
+  "main_graph_exists": true,
+  "main_graph_update_count": 2,
+  "main_graph_relations_need_update": false,
+  "main_graph_fully_evaluated": true,
+  "_wall_ms": 28.086000005714595,
+  "_ret": [
+   "FINISHED"
+  ]
+ },
+ "build_ms_first": 27.1168,
+ "build_ms_median_rest": 25.7399,
+ "build_ms_all": [
+  27.1168,
+  27.5617,
+  25.7399,
+  24.1231,
+  25.6904,
+  26.5594
+ ],
+ "build_mem_mib": 8.6109,
+ "first_fill": {
+  "action": 1,
+  "purged_dead_caches": 0,
+  "total_ms": [
+   73.1547
+  ],
+  "evaluate_ms": [
+   71.9484
+  ],
+  "extract_ms": [
+   1.1971
+  ],
+  "rebuild_ms": [
+   0.0
+  ],
+  "rebuilt": 0,
+  "dbg_cap_after_apply": -1,
+  "dbg_cap_after_eval": 0,
+  "verts_per_frame": 38501,
+  "ghosts": 5,
+  "scene_frame_unchanged": true,
+  "main_update_count_delta": 0,
+  "main_relations_need_update_before": false,
+  "main_relations_need_update_after": false,
+  "cache_exists": true,
+  "graph_alive": true,
+  "mem_in_use_mib": 133.3467,
+  "targets": 16,
+  "graphs_built": 1,
+  "rebuilds_in_place": 0,
+  "topology_changes": 0,
+  "hidden_skipped": 0,
+  "last_collect_ms": 0.0882,
+  "frames_cached": 5,
+  "private_relations_need_update": false,
+  "private_fully_evaluated": true,
+  "private_update_count": 7,
+  "private_scene_simplify": false,
+  "private_scene_simplify_subsurf": 6,
+  "private_scene_frame": 20.0,
+  "cached_frame_bytes": 2310060,
+  "triangle_bytes": 886680,
+  "_wall_ms": 74.60170000558719,
+  "_ret": [
+   "FINISHED"
+  ]
+ },
+ "later_fills_total_ms": [
+  63.3239,
+  72.1666,
+  70.3964,
+  62.182,
+  59.129,
+  58.9633,
+  57.2864,
+  59.7174,
+  60.0423,
+  57.4092,
+  57.9212,
+  59.1517
+ ],
+ "later_fills_median_ms": 59.43455,
+ "later_fill_eval_median_ms": 59.083650000000006,
+ "later_fill_extract_median_ms": 0.32335,
+ "later_fill_detail": {
+  "action": 1,
+  "purged_dead_caches": 0,
+  "rebuild_ms": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rebuilt": 0,
+  "dbg_cap_after_apply": -1,
+  "dbg_cap_after_eval": 0,
+  "verts_per_frame": 38501,
+  "ghosts": 5,
+  "scene_frame_unchanged": true,
+  "main_update_count_delta": 0,
+  "main_relations_need_update_before": false,
+  "main_relations_need_update_after": false,
+  "cache_exists": true,
+  "graph_alive": true,
+  "mem_in_use_mib": 133.3475,
+  "targets": 16,
+  "graphs_built": 1,
+  "rebuilds_in_place": 0,
+  "topology_changes": 0,
+  "hidden_skipped": 0,
+  "last_collect_ms": 0.0882,
+  "frames_cached": 5,
+  "private_relations_need_update": false,
+  "private_fully_evaluated": true,
+  "private_update_count": 67,
+  "private_scene_simplify": false,
+  "private_scene_simplify_subsurf": 6,
+  "private_scene_frame": 20.0,
+  "cached_frame_bytes": 2310060,
+  "triangle_bytes": 886680,
+  "_wall_ms": 739.7584000136703,
+  "_ret": [
+   "FINISHED"
+  ]
+ },
+ "scrub_fill_ms": [
+  59.6202,
+  59.3917,
+  59.602,
+  61.8566,
+  63.2816,
+  61.2921,
+  62.4374,
+  62.3505
+ ],
+ "scrub_fill_median_ms": 61.574349999999995,
+ "bones_only_median_ms": 60.1149,
+ "handlers_during_fills": {
+  "pre": 0,
+  "post": 0,
+  "dg_pre": 0,
+  "dg_post": 0
+ },
+ "main_catchup_after_fills_ms": 0.013100041542202234,
+ "main_info_after_fill": {
+  "scene_frame_unchanged": true,
+  "main_update_count_delta": 0,
+  "main_relations_need_update_before": false,
+  "main_relations_need_update_after": false
+ },
+ "scene_frame_after": 20,
+ "exact_vs_playhead_max_diff": {
+  "10": "shape (38501, 3) vs (0, 3)",
+  "15": "shape (38501, 3) vs (0, 3)",
+  "25": "shape (38501, 3) vs (0, 3)",
+  "30": "shape (38501, 3) vs (0, 3)",
+  "35": "shape (38501, 3) vs (0, 3)"
+ },
+ "pose_edit_pick_error": "need at least one array to concatenate",
+ "pose_edit_bone": [
+  "FK-Toe.L",
+  0.0,
+  "location",
+  1,
+  0.3
+ ],
+ "status_after_pose_edit": {
+  "private_fully_evaluated": false,
+  "private_relations_need_update": false,
+  "validate": "valid"
+ },
+ "fill_after_pose_edit_ms": 73.8002,
+ "fill_after_pose_edit_rebuilt": 0,
+ "pose_edit_seen_by_cache_max_diff": {
+  "10": "shape (38501, 3) vs (0, 3)",
+  "15": "shape (38501, 3) vs (0, 3)",
+  "25": "shape (38501, 3) vs (0, 3)",
+  "30": "shape (38501, 3) vs (0, 3)",
+  "35": "shape (38501, 3) vs (0, 3)"
+ },
+ "fresh": {
+  "action": 2,
+  "purged_dead_caches": 0,
+  "build_ms": [
+   29.3985,
+   30.2841,
+   27.6951,
+   27.9762,
+   28.99,
+   27.7596
+  ],
+  "evaluate_ms": [
+   72.7729,
+   72.1675,
+   75.5445,
+   74.6155,
+   75.067,
+   67.6606
+  ],
+  "extract_ms": [
+   1.1869,
+   1.2789,
+   1.2411,
+   1.1018,
+   1.1189,
+   1.2506
+  ],
+  "free_ms": [
+   13.6222,
+   13.9464,
+   13.3366,
+   13.6935,
+   13.1372,
+   12.4474
+  ],
+  "total_ms": [
+   117.0703,
+   117.7745,
+   117.9163,
+   117.486,
+   118.414,
+   109.2129
+  ],
+  "mem_mib": [
+   39.4416,
+   39.4416,
+   39.4416,
+   39.4416,
+   39.4416,
+   39.4416
+  ],
+  "verts_per_frame": 38501,
+  "ghosts": 5,
+  "main_graph_exists": true,
+  "main_graph_update_count": 191,
+  "main_graph_relations_need_update": false,
+  "main_graph_fully_evaluated": true,
+  "_wall_ms": 699.6013000025414,
+  "_ret": [
+   "FINISHED"
+  ]
+ },
+ "fresh_total_median_ms": 117.7745,
+ "fresh_total_first_ms": 117.0703,
+ "fresh_build_median_ms": 27.9762,
+ "fresh_fill_median_ms": 75.7173,
+ "fresh_mem_mib": 39.4416,
+ "rebuild_in_place_ms": [
+  29.728,
+  29.2024,
+  27.0027,
+  29.2539,
+  25.9483
+ ],
+ "rebuild_in_place_median_ms": 29.2024,
+ "rebuild_from_scratch_ms": [
+  40.0324,
+  30.5714,
+  26.4223,
+  25.7663,
+  29.8385
+ ],
+ "nocap_median_ms": 60.307900000000004,
+ "nocap_verts_per_frame": 38501,
+ "cap0_first_ms": 59.0763,
+ "cap0_median_ms": 58.9343,
+ "cap0_verts_per_frame": 38501,
+ "cap0_private_scene": {
+  "private_scene_simplify": false,
+  "private_scene_simplify_subsurf": 6
+ },
+ "user_scene_simplify_untouched": [
+  false,
+  6
+ ],
+ "cap0_vs_uncapped_truth": {
+  "10": "shape (38501, 3) vs (0, 3)",
+  "15": "shape (38501, 3) vs (0, 3)",
+  "25": "shape (38501, 3) vs (0, 3)",
+  "30": "shape (38501, 3) vs (0, 3)",
+  "35": "shape (38501, 3) vs (0, 3)"
+ },
+ "cap0_vs_simplified_truth_max_diff": {
+  "10": "shape",
+  "15": "shape",
+  "25": "shape",
+  "30": "shape",
+  "35": "shape"
+ },
+ "cap_removed_median_ms": 57.92829999999999,
+ "cap_removed_verts": 38501,
+ "private_scene_after_user_scene_edit": {
+  "private_scene_simplify": false,
+  "private_scene_simplify_subsurf": 0
+ },
+ "cap_reapplied_after_scene_edit": {
+  "private_scene_simplify": false,
+  "private_scene_simplify_subsurf": 0,
+  "verts_per_frame": 38501
+ },
+ "fill_after_scene_edit_with_cap_ms": 57.2164,
+ "cache_state": {
+  "cached_frame_bytes": 15512316,
+  "triangle_bytes": 886680,
+  "frames_cached": 33,
+  "targets": 16
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "key": "sky",
+ "steps": [
+  {
+   "frame": 1,
+   "step": "playback_frames_reached"
+  },
+  {
+   "fills": 82,
+   "errors": [],
+   "n_errors": 0,
+   "fill_ms_median": 34.8736000014469,
+   "draws": 92,
+   "step": "playback_with_fill_in_frame_change_post"
+  },
+  {
+   "fills": 12,
+   "errors": [],
+   "n_errors": 0,
+   "fill_ms_median": 34.987399994861335,
+   "draws": 104,
+   "step": "pose_edits_with_fill_in_depsgraph_update_post"
+  },
+  {
+   "fills": 12,
+   "errors": [],
+   "n_errors": 0,
+   "fill_ms_median": 34.52454999205656,
+   "draws": 12,
+   "step": "redraws_with_fill_in_draw_callback"
+  },
+  {
+   "exact": 0.0,
+   "step": "final_exactness"
+  }
+ ]
+}

@@ -1,0 +1,40 @@
+{
+ "key": "bodymech",
+ "case": "hide_target",
+ "hooks_off": false,
+ "validate_off": false,
+ "steps": [
+  {
+   "exact_max_diff": 0.0,
+   "step": "baseline"
+  },
+  {
+   "validate": "valid",
+   "relations_need_update": false,
+   "fully_evaluated": false,
+   "step": "status_after_hide"
+  },
+  {
+   "rebuilt": 0,
+   "hidden_skipped": 5,
+   "verts": 0,
+   "step": "fill_with_hidden_target"
+  },
+  {
+   "rebuilt": 0,
+   "verts": 2992,
+   "step": "fill_after_unhide"
+  },
+  {
+   "validate": "needs_rebuild",
+   "relations_need_update": true,
+   "step": "status_after_hide_viewport"
+  },
+  {
+   "rebuilt": 1,
+   "hidden_skipped": 5,
+   "verts": 0,
+   "step": "fill_hide_viewport"
+  }
+ ]
+}

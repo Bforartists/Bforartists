@@ -1,0 +1,150 @@
+{
+ "key": "bodymech",
+ "variant": "pose",
+ "mode": "ride",
+ "windowed": false,
+ "steps": [
+  {
+   "bone": [
+    "root",
+    "rotation_euler",
+    0,
+    0.6
+   ],
+   "build_ms": 8.7652,
+   "fill_ms": [
+    5.9389
+   ],
+   "exact": 0.0,
+   "ptrs": {
+    "main": 2255688383680,
+    "scene": 2255673937184,
+    "view_layer": 2255674336016,
+    "rig": 2255707055616,
+    "rig_data": 2255703998608,
+    "pose": 2255708978592,
+    "pchan0": 2255709066416,
+    "targets": [
+     2255707070576
+    ],
+    "action": 2255673886008
+   },
+   "main_ptr_op": "2255688383680",
+   "step": "built"
+  },
+  {
+   "settle_ms": 0.010299962013959885,
+   "step": "edited"
+  },
+  {
+   "fill_ms": [
+    5.8548
+   ],
+   "rebuilt": 0,
+   "targets": 1,
+   "exact": 0.0,
+   "ptrs": {
+    "main": 2255688383680,
+    "scene": 2255673937184,
+    "view_layer": 2255674336016,
+    "rig": 2255707055616,
+    "rig_data": 2255703998608,
+    "pose": 2255708978592,
+    "pchan0": 2255709066416,
+    "targets": [
+     2255707070576
+    ],
+    "action": 2255673886008
+   },
+   "step": "filled_after_edit"
+  },
+  {
+   "ret": [
+    "FINISHED"
+   ],
+   "undo_op_ms": 22.25199999520555,
+   "settle_ms": 0.019200029782950878,
+   "step": "undone"
+  },
+  {
+   "ptrs": {
+    "main": 2255761749344,
+    "scene": 2255673937184,
+    "view_layer": 2255764145776,
+    "rig": 2255707055616,
+    "rig_data": 2255703998608,
+    "pose": 2255778401520,
+    "pchan0": 2255774082736,
+    "targets": [
+     2255707070576
+    ],
+    "action": 2255673886008
+   },
+   "caches_listed": 1,
+   "validate_all": "needs_rebuild",
+   "status_validate": "needs_rebuild",
+   "status_dead": null,
+   "ride_count": 1,
+   "ride_ms": 0.0319,
+   "ride_tagged": 14,
+   "ride_dropped": 0,
+   "build_ms": null,
+   "fill_ms": [
+    14.1581
+   ],
+   "fill_rebuilt": 1,
+   "fill_rebuild_ms": [
+    8.8651
+   ],
+   "fill_error": null,
+   "targets": 1,
+   "user_felt_ms": 20.543600025121123,
+   "exact_vs_truth": 0.0,
+   "per_frame": {
+    "10": 0.0,
+    "15": 0.0,
+    "25": 0.0,
+    "30": 0.0,
+    "35": 0.0
+   },
+   "step": "after_undo"
+  },
+  {
+   "fill_ms": [
+    3.4527
+   ],
+   "step": "second_fill_after_undo"
+  },
+  {
+   "ret": [
+    "FINISHED"
+   ],
+   "redo_op_ms": 22.4004999618046,
+   "settle_ms": 0.01179997343569994,
+   "step": "redone"
+  },
+  {
+   "fill_ms": [
+    12.3005
+   ],
+   "rebuilt": 1,
+   "targets": 1,
+   "user_felt_ms": 18.951899954117835,
+   "exact_vs_truth": 0.0,
+   "fill_error": null,
+   "step": "after_redo"
+  },
+  {
+   "private_relations_need_update": true,
+   "validate": "needs_rebuild",
+   "dead": null,
+   "step": "relations_tag_after_undo"
+  },
+  {
+   "rebuilt": 1,
+   "error": null,
+   "exact_vs_truth": 0.0,
+   "step": "fill_after_relations_tag"
+  }
+ ]
+}

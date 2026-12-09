@@ -1,0 +1,2364 @@
+{
+ "build_S": {
+  "base_verts": 24976,
+  "base_faces": 23696,
+  "def_bones": 160,
+  "bones": 706,
+  "eval_verts": 24976,
+  "eval_tris": 47392,
+  "modifiers": [
+   "ARMATURE"
+  ]
+ },
+ "build_M": {
+  "base_verts": 24976,
+  "base_faces": 23696,
+  "def_bones": 160,
+  "bones": 706,
+  "eval_verts": 97344,
+  "eval_tris": 189568,
+  "modifiers": [
+   "ARMATURE",
+   "SUBSURF"
+  ]
+ },
+ "build_L": {
+  "base_verts": 124976,
+  "base_faces": 123696,
+  "def_bones": 160,
+  "bones": 706,
+  "eval_verts": 497344,
+  "eval_tris": 989568,
+  "modifiers": [
+   "ARMATURE",
+   "SUBSURF"
+  ]
+ },
+ "p1_F1_S": {
+  "max_abs_diff_vs_real_frame_set": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": "S",
+  "method": "F1",
+  "verts": 24976,
+  "tris": 47392,
+  "runs": 6,
+  "first_run": {
+   "restore_ms": 0.7775999838486314,
+   "total_ms": 10.52680000429973,
+   "frame_set_ms": 4.446899984031916,
+   "read_ms": 5.292799964081496
+  },
+  "median_total_ms": 11.459700006525964,
+  "per_ghost_ms_median": 2.2919400013051927,
+  "first_run_per_ghost_ms": 2.105360000859946,
+  "all_runs_total_ms": [
+   10.52680000429973,
+   10.381200001575053,
+   11.459700006525964,
+   11.520800006110221,
+   10.398700018413365,
+   14.740300015546381
+  ],
+  "ws_before_mb": 227.17578125,
+  "ws_after_mb": 229.171875,
+  "peak_before_mb": 227.17578125,
+  "peak_after_mb": 229.171875,
+  "peak_extra_mb": 1.99609375,
+  "tris_read_ms": 7.028400024864823,
+  "hits_counts": {
+   "frame_change_pre": 42,
+   "frame_change_post": 42,
+   "by_scene": [
+    "Scene"
+   ],
+   "depsgraph_update_post": 1,
+   "depsgraph_update_pre": 1
+  },
+  "unkeyed_before": 0.2562890946865082,
+  "unkeyed_after": -0.043710894882678986,
+  "fingerprint_diff": [
+   [
+    "orig_pose_sum",
+    "2824.500767",
+    "2824.200767"
+   ],
+   [
+    "rig_pose_hash",
+    "600.5552368164062",
+    "605.4935302734375"
+   ],
+   [
+    "char_eval_sum",
+    "33447.20967005496",
+    "32655.06627568294"
+   ]
+  ],
+  "single_fresh_ghost_ms": null,
+  "median_frame_set_ms_each": 1.0693400166928768,
+  "median_read_ms_each": 0.9607000043615699
+ },
+ "p1_F2a_S": {
+  "max_abs_diff_vs_real_frame_set": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": "S",
+  "method": "F2a",
+  "verts": 24976,
+  "tris": 47392,
+  "runs": 6,
+  "first_run": {
+   "create_link_ms": 0.09929999941959977,
+   "frame_set_ms_each": [
+    17.192200000863522,
+    0.998099974822253,
+    0.9740999666973948,
+    0.8640999440103769,
+    0.8354000165127218
+   ],
+   "read_ms_each": [
+    1.0145999840460718,
+    0.8934999932534993,
+    0.8456000359728932,
+    0.8410000009462237,
+    0.838099978864193
+   ],
+   "remove_ms": 2.058700018096715,
+   "total_ms": 27.46890002163127,
+   "ids_in_graph": null
+  },
+  "median_total_ms": 27.348099974915385,
+  "per_ghost_ms_median": 5.469619994983077,
+  "first_run_per_ghost_ms": 5.493780004326254,
+  "all_runs_total_ms": [
+   27.46890002163127,
+   28.95199996419251,
+   26.61120000993833,
+   28.29300001030788,
+   27.20060001593083,
+   27.348099974915385
+  ],
+  "ws_before_mb": 227.28125,
+  "ws_after_mb": 246.0859375,
+  "peak_before_mb": 227.28125,
+  "peak_after_mb": 249.0390625,
+  "peak_extra_mb": 21.7578125,
+  "tris_read_ms": 20.571000000927597,
+  "hits_counts": {
+   "frame_change_pre": 41,
+   "frame_change_post": 41,
+   "by_scene": [
+    "Scene",
+    "_g1",
+    "_ghost_tmp"
+   ],
+   "depsgraph_update_post": 2,
+   "depsgraph_update_pre": 2
+  },
+  "unkeyed_before": 0.2562890946865082,
+  "unkeyed_after": 0.2562890946865082,
+  "fingerprint_diff": [],
+  "single_fresh_ghost_ms": {
+   "first": 18.01040000282228,
+   "median_rest": 19.21309996396303
+  },
+  "median_create_link_ms": 0.10830000974237919,
+  "median_remove_ms": 2.7472000219859183,
+  "median_first_frame_set_ms": 15.588299953378737,
+  "median_next_frame_set_ms": 0.9455999825149775,
+  "median_read_ms_each": 0.9482399909757078,
+  "first_run_first_frame_set_ms": 17.192200000863522
+ },
+ "p1_F1_M": {
+  "max_abs_diff_vs_real_frame_set": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": "M",
+  "method": "F1",
+  "verts": 97344,
+  "tris": 189568,
+  "runs": 6,
+  "first_run": {
+   "restore_ms": 5.244700005277991,
+   "total_ms": 63.31669999053702,
+   "frame_set_ms": 25.519299844745547,
+   "read_ms": 32.53310010768473
+  },
+  "median_total_ms": 59.97950001619756,
+  "per_ghost_ms_median": 11.995900003239512,
+  "first_run_per_ghost_ms": 12.663339998107404,
+  "all_runs_total_ms": [
+   63.31669999053702,
+   58.194999990519136,
+   59.97950001619756,
+   62.6164999557659,
+   59.2803000472486,
+   60.826600005384535
+  ],
+  "ws_before_mb": 263.76953125,
+  "ws_after_mb": 303.78125,
+  "peak_before_mb": 263.76953125,
+  "peak_after_mb": 303.78125,
+  "peak_extra_mb": 40.01171875,
+  "tris_read_ms": 36.37960000196472,
+  "hits_counts": {
+   "frame_change_pre": 42,
+   "frame_change_post": 42,
+   "by_scene": [
+    "Scene"
+   ],
+   "depsgraph_update_post": 1,
+   "depsgraph_update_pre": 1
+  },
+  "unkeyed_before": 0.2562890946865082,
+  "unkeyed_after": -0.043710894882678986,
+  "fingerprint_diff": [
+   [
+    "orig_pose_sum",
+    "2824.500767",
+    "2824.200767"
+   ],
+   [
+    "rig_pose_hash",
+    "600.5552368164062",
+    "605.4935302734375"
+   ],
+   [
+    "char_eval_sum",
+    "129834.37452296878",
+    "126770.9069780971"
+   ]
+  ],
+  "single_fresh_ghost_ms": null,
+  "median_frame_set_ms_each": 4.816859995480627,
+  "median_read_ms_each": 6.097639992367476
+ },
+ "p1_F1_L": {
+  "max_abs_diff_vs_real_frame_set": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": "L",
+  "method": "F1",
+  "verts": 497344,
+  "tris": 989568,
+  "runs": 6,
+  "first_run": {
+   "restore_ms": 20.77810000628233,
+   "total_ms": 273.17399997264147,
+   "frame_set_ms": 104.73930003354326,
+   "read_ms": 147.63219992164522
+  },
+  "median_total_ms": 237.99749999307096,
+  "per_ghost_ms_median": 47.59949999861419,
+  "first_run_per_ghost_ms": 54.634799994528294,
+  "all_runs_total_ms": [
+   273.17399997264147,
+   237.99749999307096,
+   228.78740000305697,
+   236.5894999820739,
+   248.0028999852948,
+   257.45909998659045
+  ],
+  "ws_before_mb": 423.8359375,
+  "ws_after_mb": 482.515625,
+  "peak_before_mb": 423.8359375,
+  "peak_after_mb": 482.515625,
+  "peak_extra_mb": 58.6796875,
+  "tris_read_ms": 145.5710000009276,
+  "hits_counts": {
+   "frame_change_pre": 42,
+   "frame_change_post": 42,
+   "by_scene": [
+    "Scene"
+   ],
+   "depsgraph_update_post": 1,
+   "depsgraph_update_pre": 1
+  },
+  "unkeyed_before": 0.2562890946865082,
+  "unkeyed_after": -0.043710894882678986,
+  "fingerprint_diff": [
+   [
+    "orig_pose_sum",
+    "2824.500767",
+    "2824.200767"
+   ],
+   [
+    "rig_pose_hash",
+    "600.5552368164062",
+    "605.4935302734375"
+   ],
+   [
+    "char_eval_sum",
+    "665310.072879255",
+    "649668.2129841191"
+   ]
+  ],
+  "single_fresh_ghost_ms": null,
+  "median_frame_set_ms_each": 16.45149999530986,
+  "median_read_ms_each": 27.400719991419464
+ },
+ "p1_F2a_M": {
+  "max_abs_diff_vs_real_frame_set": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": "M",
+  "method": "F2a",
+  "verts": 97344,
+  "tris": 189568,
+  "runs": 6,
+  "first_run": {
+   "create_link_ms": 0.11249998351559043,
+   "frame_set_ms_each": [
+    20.224799984134734,
+    3.8203999865800142,
+    4.343000007793307,
+    5.278600030578673,
+    5.287899984978139
+   ],
+   "read_ms_each": [
+    13.90940003329888,
+    5.763400055002421,
+    6.4697000198066235,
+    6.236999994143844,
+    6.5323999733664095
+   ],
+   "remove_ms": 6.255499960388988,
+   "total_ms": 84.25379998516291,
+   "ids_in_graph": null
+  },
+  "median_total_ms": 79.66440002201125,
+  "per_ghost_ms_median": 15.93288000440225,
+  "first_run_per_ghost_ms": 16.850759997032583,
+  "all_runs_total_ms": [
+   84.25379998516291,
+   77.33840000582859,
+   73.56150000123307,
+   92.91279996978119,
+   79.7135999891907,
+   79.66440002201125
+  ],
+  "ws_before_mb": 268.484375,
+  "ws_after_mb": 345.98828125,
+  "peak_before_mb": 268.484375,
+  "peak_after_mb": 345.98828125,
+  "peak_extra_mb": 77.50390625,
+  "tris_read_ms": 42.33560001011938,
+  "hits_counts": {
+   "frame_change_pre": 41,
+   "frame_change_post": 41,
+   "by_scene": [
+    "Scene",
+    "_g1",
+    "_ghost_tmp"
+   ],
+   "depsgraph_update_post": 2,
+   "depsgraph_update_pre": 2
+  },
+  "unkeyed_before": 0.2562890946865082,
+  "unkeyed_after": 0.2562890946865082,
+  "fingerprint_diff": [],
+  "single_fresh_ghost_ms": {
+   "first": 36.3128999597393,
+   "median_rest": 33.97854999639094
+  },
+  "median_create_link_ms": 0.10000000474974513,
+  "median_remove_ms": 7.056100002955645,
+  "median_first_frame_set_ms": 13.962900033220649,
+  "median_next_frame_set_ms": 5.523049985640682,
+  "median_read_ms_each": 7.230799994431436,
+  "first_run_first_frame_set_ms": 20.224799984134734
+ },
+ "p1_F2a_L": {
+  "max_abs_diff_vs_real_frame_set": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": "L",
+  "method": "F2a",
+  "verts": 497344,
+  "tris": 989568,
+  "runs": 6,
+  "first_run": {
+   "create_link_ms": 0.15380000695586205,
+   "frame_set_ms_each": [
+    18.679499975405633,
+    10.903000016696751,
+    13.883000006899238,
+    16.205299994908273,
+    15.192100021522492
+   ],
+   "read_ms_each": [
+    63.435600022785366,
+    26.324399979785085,
+    26.812300027813762,
+    25.937500002328306,
+    25.106599961873144
+   ],
+   "remove_ms": 17.00279995566234,
+   "total_ms": 259.66099998913705,
+   "ids_in_graph": null
+  },
+  "median_total_ms": 270.96689998870715,
+  "per_ghost_ms_median": 54.19337999774143,
+  "first_run_per_ghost_ms": 51.93219999782741,
+  "all_runs_total_ms": [
+   259.66099998913705,
+   280.5928000016138,
+   268.54229997843504,
+   276.09899995150045,
+   270.96689998870715,
+   266.9278000248596
+  ],
+  "ws_before_mb": 420.24609375,
+  "ws_after_mb": 612.72265625,
+  "peak_before_mb": 420.24609375,
+  "peak_after_mb": 612.72265625,
+  "peak_extra_mb": 192.4765625,
+  "tris_read_ms": 148.09269999386743,
+  "hits_counts": {
+   "frame_change_pre": 41,
+   "frame_change_post": 41,
+   "by_scene": [
+    "Scene",
+    "_g1",
+    "_ghost_tmp"
+   ],
+   "depsgraph_update_post": 2,
+   "depsgraph_update_pre": 2
+  },
+  "unkeyed_before": 0.2562890946865082,
+  "unkeyed_after": 0.2562890946865082,
+  "fingerprint_diff": [],
+  "single_fresh_ghost_ms": {
+   "first": 99.76489999098703,
+   "median_rest": 91.48794997599907
+  },
+  "median_create_link_ms": 0.10259996633976698,
+  "median_remove_ms": 19.88440001150593,
+  "median_first_frame_set_ms": 16.394899983424693,
+  "median_next_frame_set_ms": 17.87952498125378,
+  "median_read_ms_each": 32.70314000546932,
+  "first_run_first_frame_set_ms": 18.679499975405633
+ },
+ "p1_F2b_S": {
+  "max_abs_diff_vs_real_frame_set": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": "S",
+  "method": "F2b",
+  "verts": 24976,
+  "tris": 47392,
+  "runs": 6,
+  "first_run": {
+   "driver_targets_repointed": 0,
+   "create_link_ms": 1.4646999770775437,
+   "frame_set_ms_each": [
+    28.584100014995784,
+    1.513299997895956,
+    1.4516999945044518,
+    1.2933999532833695,
+    1.1823000386357307
+   ],
+   "read_ms_each": [
+    0.9389999904669821,
+    0.894600001629442,
+    0.8658000151626766,
+    0.847000046633184,
+    0.874199962709099
+   ],
+   "remove_ms": 4.258600005414337,
+   "total_ms": 44.18730002362281,
+   "ids_in_graph": null
+  },
+  "median_total_ms": 46.45130003336817,
+  "per_ghost_ms_median": 9.290260006673634,
+  "first_run_per_ghost_ms": 8.837460004724562,
+  "all_runs_total_ms": [
+   44.18730002362281,
+   47.66119999112561,
+   61.88240001210943,
+   46.45130003336817,
+   36.15569998510182,
+   33.38700003223494
+  ],
+  "ws_before_mb": 226.90234375,
+  "ws_after_mb": 251.5390625,
+  "peak_before_mb": 226.90234375,
+  "peak_after_mb": 251.5390625,
+  "peak_extra_mb": 24.63671875,
+  "tris_read_ms": 19.45490000071004,
+  "hits_counts": {
+   "frame_change_pre": 41,
+   "frame_change_post": 41,
+   "by_scene": [
+    "Scene",
+    "_g1",
+    "_ghost_tmp"
+   ],
+   "depsgraph_update_post": 2,
+   "depsgraph_update_pre": 2
+  },
+  "unkeyed_before": 0.2562890946865082,
+  "unkeyed_after": 0.2562890946865082,
+  "fingerprint_diff": [],
+  "single_fresh_ghost_ms": null,
+  "median_create_link_ms": 1.4157999539747834,
+  "median_remove_ms": 4.8343000235036016,
+  "median_first_frame_set_ms": 27.37869997508824,
+  "median_next_frame_set_ms": 1.071724997018464,
+  "median_read_ms_each": 0.8647600072436035,
+  "first_run_first_frame_set_ms": 28.584100014995784
+ },
+ "p1_F2b_M": {
+  "max_abs_diff_vs_real_frame_set": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": "M",
+  "method": "F2b",
+  "verts": 97344,
+  "tris": 189568,
+  "runs": 6,
+  "first_run": {
+   "driver_targets_repointed": 0,
+   "create_link_ms": 1.596399990376085,
+   "frame_set_ms_each": [
+    22.528599947690964,
+    4.571799945551902,
+    5.821899976581335,
+    5.669499980285764,
+    4.66410000808537
+   ],
+   "read_ms_each": [
+    13.32700002240017,
+    5.847100052051246,
+    6.121000042185187,
+    6.282599992118776,
+    6.454800022765994
+   ],
+   "remove_ms": 6.380599981639534,
+   "total_ms": 89.2875999561511,
+   "ids_in_graph": null
+  },
+  "median_total_ms": 80.06040001055226,
+  "per_ghost_ms_median": 16.01208000211045,
+  "first_run_per_ghost_ms": 17.85751999123022,
+  "all_runs_total_ms": [
+   89.2875999561511,
+   80.06040001055226,
+   79.01480002328753,
+   78.13540002098307,
+   80.51290002185851,
+   83.65769998636097
+  ],
+  "ws_before_mb": 272.56640625,
+  "ws_after_mb": 360.3125,
+  "peak_before_mb": 272.56640625,
+  "peak_after_mb": 360.3125,
+  "peak_extra_mb": 87.74609375,
+  "tris_read_ms": 37.35679999226704,
+  "hits_counts": {
+   "frame_change_pre": 41,
+   "frame_change_post": 41,
+   "by_scene": [
+    "Scene",
+    "_g1",
+    "_ghost_tmp"
+   ],
+   "depsgraph_update_post": 2,
+   "depsgraph_update_pre": 2
+  },
+  "unkeyed_before": 0.2562890946865082,
+  "unkeyed_after": 0.2562890946865082,
+  "fingerprint_diff": [],
+  "single_fresh_ghost_ms": null,
+  "median_create_link_ms": 1.1209000367671251,
+  "median_remove_ms": 7.557499979157001,
+  "median_first_frame_set_ms": 16.669799981173128,
+  "median_next_frame_set_ms": 5.395899992436171,
+  "median_read_ms_each": 6.563179998192936,
+  "first_run_first_frame_set_ms": 22.528599947690964
+ },
+ "p1_F2b_L": {
+  "max_abs_diff_vs_real_frame_set": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": "L",
+  "method": "F2b",
+  "verts": 497344,
+  "tris": 989568,
+  "runs": 6,
+  "first_run": {
+   "driver_targets_repointed": 0,
+   "create_link_ms": 1.7691999673843384,
+   "frame_set_ms_each": [
+    27.583399962168187,
+    13.332800008356571,
+    16.483400017023087,
+    18.87979998718947,
+    16.24259998789057
+   ],
+   "read_ms_each": [
+    61.98310002218932,
+    26.583900034893304,
+    25.486200000159442,
+    28.09880004497245,
+    26.086300029419363
+   ],
+   "remove_ms": 20.193699980154634,
+   "total_ms": 282.75099996244535,
+   "ids_in_graph": null
+  },
+  "median_total_ms": 279.0313999867067,
+  "per_ghost_ms_median": 55.806279997341335,
+  "first_run_per_ghost_ms": 56.55019999248907,
+  "all_runs_total_ms": [
+   282.75099996244535,
+   275.1730000018142,
+   280.2201000158675,
+   276.60380001179874,
+   282.4206000077538,
+   279.0313999867067
+  ],
+  "ws_before_mb": 418.6953125,
+  "ws_after_mb": 622.64453125,
+  "peak_before_mb": 418.6953125,
+  "peak_after_mb": 622.64453125,
+  "peak_extra_mb": 203.94921875,
+  "tris_read_ms": 186.8739000055939,
+  "hits_counts": {
+   "frame_change_pre": 41,
+   "frame_change_post": 41,
+   "by_scene": [
+    "Scene",
+    "_g1",
+    "_ghost_tmp"
+   ],
+   "depsgraph_update_post": 2,
+   "depsgraph_update_pre": 2
+  },
+  "unkeyed_before": 0.2562890946865082,
+  "unkeyed_after": 0.2562890946865082,
+  "fingerprint_diff": [],
+  "single_fresh_ghost_ms": null,
+  "median_create_link_ms": 1.1950000189244747,
+  "median_remove_ms": 20.47020004829392,
+  "median_first_frame_set_ms": 21.054299955721945,
+  "median_next_frame_set_ms": 18.693100006203167,
+  "median_read_ms_each": 32.09657999686897,
+  "first_run_first_frame_set_ms": 27.583399962168187
+ },
+ "p1_F2arm_S": {
+  "max_abs_diff_vs_real_frame_set": null,
+  "size": "S",
+  "method": "F2arm",
+  "verts": 24976,
+  "tris": 47392,
+  "runs": 6,
+  "first_run": {
+   "create_link_ms": 0.09670003782957792,
+   "frame_set_ms_each": [
+    13.442799972835928,
+    0.5288000102154911,
+    0.48369995784014463,
+    0.47289999201893806,
+    0.5280000041238964
+   ],
+   "read_ms_each": [
+    0.01880002673715353,
+    0.006499991286545992,
+    0.003300025127828121,
+    0.003200024366378784,
+    0.0035999692045152187
+   ],
+   "remove_ms": 1.6919999616220593,
+   "total_ms": 17.29190000332892,
+   "ids_in_graph": null
+  },
+  "median_total_ms": 16.892899991944432,
+  "per_ghost_ms_median": 3.3785799983888865,
+  "first_run_per_ghost_ms": 3.458380000665784,
+  "all_runs_total_ms": [
+   17.29190000332892,
+   21.6000999789685,
+   15.30489994911477,
+   16.892899991944432,
+   17.397999996319413,
+   16.116299957502633
+  ],
+  "ws_before_mb": 225.5390625,
+  "ws_after_mb": 244.81640625,
+  "peak_before_mb": 225.5390625,
+  "peak_after_mb": 244.81640625,
+  "peak_extra_mb": 19.27734375,
+  "tris_read_ms": 15.772499958984554,
+  "hits_counts": {
+   "frame_change_pre": 36,
+   "frame_change_post": 36,
+   "by_scene": [
+    "Scene",
+    "_ghost_tmp"
+   ],
+   "depsgraph_update_post": 2,
+   "depsgraph_update_pre": 2
+  },
+  "unkeyed_before": 0.2562890946865082,
+  "unkeyed_after": 0.2562890946865082,
+  "fingerprint_diff": [],
+  "single_fresh_ghost_ms": null,
+  "median_create_link_ms": 0.08629995863884687,
+  "median_remove_ms": 2.0420000073499978,
+  "median_first_frame_set_ms": 12.338400003500283,
+  "median_next_frame_set_ms": 0.5102999857626855,
+  "median_read_ms_each": 0.006400002166628838,
+  "first_run_first_frame_set_ms": 13.442799972835928
+ },
+ "p1_F2arm_M": {
+  "max_abs_diff_vs_real_frame_set": null,
+  "size": "M",
+  "method": "F2arm",
+  "verts": 97344,
+  "tris": 189568,
+  "runs": 6,
+  "first_run": {
+   "create_link_ms": 0.12529996456578374,
+   "frame_set_ms_each": [
+    20.044200005941093,
+    0.9454999817535281,
+    0.6263999966904521,
+    0.6397999823093414,
+    0.6257000495679677
+   ],
+   "read_ms_each": [
+    0.021099986042827368,
+    0.011499971151351929,
+    0.006799993570894003,
+    0.006399990525096655,
+    0.004999979864805937
+   ],
+   "remove_ms": 2.1207999670878053,
+   "total_ms": 25.19289997871965,
+   "ids_in_graph": null
+  },
+  "median_total_ms": 19.325500004924834,
+  "per_ghost_ms_median": 3.8651000009849668,
+  "first_run_per_ghost_ms": 5.03857999574393,
+  "all_runs_total_ms": [
+   25.19289997871965,
+   26.232599979266524,
+   19.325500004924834,
+   22.242299979552627,
+   18.189899972639978,
+   18.94979999633506
+  ],
+  "ws_before_mb": 266.04296875,
+  "ws_after_mb": 283.54296875,
+  "peak_before_mb": 266.04296875,
+  "peak_after_mb": 283.54296875,
+  "peak_extra_mb": 17.5,
+  "tris_read_ms": 44.85100001329556,
+  "hits_counts": {
+   "frame_change_pre": 36,
+   "frame_change_post": 36,
+   "by_scene": [
+    "Scene",
+    "_ghost_tmp"
+   ],
+   "depsgraph_update_post": 2,
+   "depsgraph_update_pre": 2
+  },
+  "unkeyed_before": 0.2562890946865082,
+  "unkeyed_after": 0.2562890946865082,
+  "fingerprint_diff": [],
+  "single_fresh_ghost_ms": null,
+  "median_create_link_ms": 0.10599999222904444,
+  "median_remove_ms": 2.3910999880172312,
+  "median_first_frame_set_ms": 14.230099972337484,
+  "median_next_frame_set_ms": 0.6007499905535951,
+  "median_read_ms_each": 0.00871999654918909,
+  "first_run_first_frame_set_ms": 20.044200005941093
+ },
+ "p1_F2arm_L": {
+  "max_abs_diff_vs_real_frame_set": null,
+  "size": "L",
+  "method": "F2arm",
+  "verts": 497344,
+  "tris": 989568,
+  "runs": 6,
+  "first_run": {
+   "create_link_ms": 0.12580002658069134,
+   "frame_set_ms_each": [
+    13.738600013311952,
+    0.5732999998144805,
+    0.4875999875366688,
+    0.506600015796721,
+    0.47480000648647547
+   ],
+   "read_ms_each": [
+    0.018300022929906845,
+    0.005599984433501959,
+    0.003700028173625469,
+    0.0030999653972685337,
+    0.003100023604929447
+   ],
+   "remove_ms": 1.678000029642135,
+   "total_ms": 17.62980001512915,
+   "ids_in_graph": null
+  },
+  "median_total_ms": 16.67859998997301,
+  "per_ghost_ms_median": 3.3357199979946017,
+  "first_run_per_ghost_ms": 3.52596000302583,
+  "all_runs_total_ms": [
+   17.62980001512915,
+   16.67859998997301,
+   15.37760003702715,
+   15.232899982947856,
+   19.147599989082664,
+   17.671699984930456
+  ],
+  "ws_before_mb": 413.546875,
+  "ws_after_mb": 437.48046875,
+  "peak_before_mb": 413.546875,
+  "peak_after_mb": 437.48046875,
+  "peak_extra_mb": 23.93359375,
+  "tris_read_ms": 161.11459996318445,
+  "hits_counts": {
+   "frame_change_pre": 36,
+   "frame_change_post": 36,
+   "by_scene": [
+    "Scene",
+    "_ghost_tmp"
+   ],
+   "depsgraph_update_post": 2,
+   "depsgraph_update_pre": 2
+  },
+  "unkeyed_before": 0.2562890946865082,
+  "unkeyed_after": 0.2562890946865082,
+  "fingerprint_diff": [],
+  "single_fresh_ghost_ms": null,
+  "median_create_link_ms": 0.07509998977184296,
+  "median_remove_ms": 1.854600035585463,
+  "median_first_frame_set_ms": 12.762200029101223,
+  "median_next_frame_set_ms": 0.5041499971412122,
+  "median_read_ms_each": 0.006099999882280827,
+  "first_run_first_frame_set_ms": 13.738600013311952
+ },
+ "p1_F2bcage_S": {
+  "max_abs_diff_vs_real_frame_set": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "size": "S",
+  "method": "F2bcage",
+  "verts": 24976,
+  "tris": 47392,
+  "runs": 6,
+  "first_run": {
+   "driver_targets_repointed": 0,
+   "create_link_ms": 1.6066000098362565,
+   "frame_set_ms_each": [
+    25.98129998659715,
+    1.0291000362485647,
+    0.9340000106021762,
+    0.934499956201762,
+    1.3373000547289848
+   ],
+   "read_ms_each": [
+    1.115799997933209,
+    0.8771999855525792,
+    0.8174999966286123,
+    0.8601000299677253,
+    0.8211999665945768
+   ],
+   "remove_ms": 3.257200005464256,
+   "total_ms": 39.586400031112134,
+   "ids_in_graph": null
+  },
+  "median_total_ms": 30.51650000270456,
+  "per_ghost_ms_median": 6.103300000540912,
+  "first_run_per_ghost_ms": 7.917280006222427,
+  "all_runs_total_ms": [
+   39.586400031112134,
+   32.25599997676909,
+   40.8568000420928,
+   30.51650000270456,
+   28.822099964600056,
+   29.574699990916997
+  ],
+  "ws_before_mb": 227.35546875,
+  "ws_after_mb": 261.08203125,
+  "peak_before_mb": 227.35546875,
+  "peak_after_mb": 261.08203125,
+  "peak_extra_mb": 33.7265625,
+  "tris_read_ms": 15.78810001956299,
+  "hits_counts": {
+   "frame_change_pre": 41,
+   "frame_change_post": 41,
+   "by_scene": [
+    "Scene",
+    "_g1",
+    "_ghost_tmp"
+   ],
+   "depsgraph_update_post": 2,
+   "depsgraph_update_pre": 2
+  },
+  "unkeyed_before": 0.2562890946865082,
+  "unkeyed_after": 0.2562890946865082,
+  "fingerprint_diff": [],
+  "single_fresh_ghost_ms": null,
+  "median_create_link_ms": 1.145399990491569,
+  "median_remove_ms": 3.272400004789233,
+  "median_first_frame_set_ms": 18.13810004387051,
+  "median_next_frame_set_ms": 0.9164499933831394,
+  "median_read_ms_each": 0.8703399915248156,
+  "first_run_first_frame_set_ms": 25.98129998659715
+ },
+ "p1_F2bcage_M": {
+  "max_abs_diff_vs_real_frame_set": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "size": "M",
+  "method": "F2bcage",
+  "verts": 97344,
+  "tris": 189568,
+  "runs": 6,
+  "first_run": {
+   "driver_targets_repointed": 0,
+   "create_link_ms": 2.7774000191129744,
+   "frame_set_ms_each": [
+    32.76770003139973,
+    1.8748999573290348,
+    1.8165999790653586,
+    1.8005999736487865,
+    1.9126000115647912
+   ],
+   "read_ms_each": [
+    1.4775999588891864,
+    1.1897000367753208,
+    1.1055999784730375,
+    0.8669000235386193,
+    1.2029999634250998
+   ],
+   "remove_ms": 4.523899988271296,
+   "total_ms": 53.3346000011079,
+   "ids_in_graph": null
+  },
+  "median_total_ms": 41.37280001305044,
+  "per_ghost_ms_median": 8.274560002610087,
+  "first_run_per_ghost_ms": 10.66692000022158,
+  "all_runs_total_ms": [
+   53.3346000011079,
+   37.463000044226646,
+   36.95069998502731,
+   41.37280001305044,
+   57.193799992091954,
+   46.76090000430122
+  ],
+  "ws_before_mb": 269.16015625,
+  "ws_after_mb": 305.71484375,
+  "peak_before_mb": 269.16015625,
+  "peak_after_mb": 305.71484375,
+  "peak_extra_mb": 36.5546875,
+  "tris_read_ms": 41.34830000111833,
+  "hits_counts": {
+   "frame_change_pre": 41,
+   "frame_change_post": 41,
+   "by_scene": [
+    "Scene",
+    "_g1",
+    "_ghost_tmp"
+   ],
+   "depsgraph_update_post": 2,
+   "depsgraph_update_pre": 2
+  },
+  "unkeyed_before": 0.2562890946865082,
+  "unkeyed_after": 0.2562890946865082,
+  "fingerprint_diff": [],
+  "single_fresh_ghost_ms": null,
+  "median_create_link_ms": 1.3756999978795648,
+  "median_remove_ms": 4.220700007863343,
+  "median_first_frame_set_ms": 23.103700019419193,
+  "median_next_frame_set_ms": 1.5519000007770956,
+  "median_read_ms_each": 1.0674600140191615,
+  "first_run_first_frame_set_ms": 32.76770003139973
+ },
+ "p1_F2bcage_L": {
+  "max_abs_diff_vs_real_frame_set": [
+   null,
+   null,
+   null,
+   null,
+   null
+  ],
+  "size": "L",
+  "method": "F2bcage",
+  "verts": 497344,
+  "tris": 989568,
+  "runs": 6,
+  "first_run": {
+   "driver_targets_repointed": 0,
+   "create_link_ms": 1.6583999968133867,
+   "frame_set_ms_each": [
+    26.2362000066787,
+    2.4007000029087067,
+    2.735000045504421,
+    3.319900017231703,
+    3.1773000373505056
+   ],
+   "read_ms_each": [
+    4.844699986279011,
+    4.224500036798418,
+    4.731499997433275,
+    4.182400007266551,
+    5.766499962192029
+   ],
+   "remove_ms": 4.3806000030599535,
+   "total_ms": 67.67920003039762,
+   "ids_in_graph": null
+  },
+  "median_total_ms": 61.11290003173053,
+  "per_ghost_ms_median": 12.222580006346107,
+  "first_run_per_ghost_ms": 13.535840006079525,
+  "all_runs_total_ms": [
+   67.67920003039762,
+   70.56590000865981,
+   64.09030000213534,
+   59.41799998981878,
+   61.11290003173053,
+   58.226399996783584
+  ],
+  "ws_before_mb": 419.421875,
+  "ws_after_mb": 440.265625,
+  "peak_before_mb": 419.421875,
+  "peak_after_mb": 453.01953125,
+  "peak_extra_mb": 33.59765625,
+  "tris_read_ms": 150.39069997146726,
+  "hits_counts": {
+   "frame_change_pre": 41,
+   "frame_change_post": 41,
+   "by_scene": [
+    "Scene",
+    "_g1",
+    "_ghost_tmp"
+   ],
+   "depsgraph_update_post": 2,
+   "depsgraph_update_pre": 2
+  },
+  "unkeyed_before": 0.2562890946865082,
+  "unkeyed_after": 0.2562890946865082,
+  "fingerprint_diff": [],
+  "single_fresh_ghost_ms": null,
+  "median_create_link_ms": 1.244500046595931,
+  "median_remove_ms": 4.442899953573942,
+  "median_first_frame_set_ms": 24.144700029864907,
+  "median_next_frame_set_ms": 2.492500003427267,
+  "median_read_ms_each": 4.315080004744232,
+  "first_run_first_frame_set_ms": 26.2362000066787
+ },
+ "p1_paths_S": {
+  "runs": [
+   {
+    "label": "1 bone hand_ik.L",
+    "frames": 41,
+    "bones_with_path": 1,
+    "result": "{'FINISHED'}",
+    "first_ms": 45.08839995833114,
+    "median_ms": 43.01209998084232,
+    "ms_per_frame": 1.0490756092888371,
+    "ms_per_frame_per_path": 1.0490756092888371
+   },
+   {
+    "label": "DEF bones (160)",
+    "frames": 41,
+    "bones_with_path": 160,
+    "result": "{'FINISHED'}",
+    "first_ms": 44.55019999295473,
+    "median_ms": 43.336300004739314,
+    "ms_per_frame": 1.0569829269448614,
+    "ms_per_frame_per_path": 0.006606143293405383
+   },
+   {
+    "label": "all bones (706)",
+    "frames": 41,
+    "bones_with_path": 698,
+    "result": "{'FINISHED'}",
+    "first_ms": 46.88209999585524,
+    "median_ms": 47.09730000467971,
+    "ms_per_frame": 1.1487146342604808,
+    "ms_per_frame_per_path": 0.0016457229717198865
+   },
+   {
+    "label": "1 bone hand_ik.L",
+    "frames": 21,
+    "bones_with_path": 1,
+    "result": "{'FINISHED'}",
+    "first_ms": 31.896299973595887,
+    "median_ms": 29.60669994354248,
+    "ms_per_frame": 1.409842854454404,
+    "ms_per_frame_per_path": 1.409842854454404
+   },
+   {
+    "label": "DEF bones (160)",
+    "frames": 21,
+    "bones_with_path": 160,
+    "result": "{'FINISHED'}",
+    "first_ms": 27.42429997306317,
+    "median_ms": 31.046500022057444,
+    "ms_per_frame": 1.4784047629551165,
+    "ms_per_frame_per_path": 0.009240029768469478
+   },
+   {
+    "label": "all bones (706)",
+    "frames": 21,
+    "bones_with_path": 698,
+    "result": "{'FINISHED'}",
+    "first_ms": 32.97569998539984,
+    "median_ms": 32.485000032465905,
+    "ms_per_frame": 1.5469047634507573,
+    "ms_per_frame_per_path": 0.00221619593617587
+   }
+  ],
+  "fingerprint_diff": [],
+  "frame_unchanged": true
+ },
+ "p1_deps_M": {
+  "baseline_hidden": {
+   "first_frame_set_ms": 26.335900009144098,
+   "next_frame_set_ms": 7.185675000073388,
+   "ids_by_type": {
+    "Scene": 1,
+    "Object": 2,
+    "Armature": 1,
+    "Mesh": 130,
+    "Action": 1,
+    "Collection": 1
+   },
+   "objects_in_graph": 2,
+   "extra_objects": []
+  },
+  "baseline_real_ms_per_frame_set": 7.386879995465279,
+  "monkey_eval_verts": null,
+  "scene_with_20_animated_monkeys_real_ms_per_frame_set": 52.72826000582427,
+  "scene_with_20_animated_monkeys_hidden": {
+   "first_frame_set_ms": 24.940500035881996,
+   "next_frame_set_ms": 7.718925000517629,
+   "ids_by_type": {
+    "Scene": 1,
+    "Object": 2,
+    "Armature": 1,
+    "Mesh": 130,
+    "Action": 1,
+    "Collection": 1
+   },
+   "objects_in_graph": 2,
+   "extra_objects": []
+  },
+  "env_eval_verts": 245762,
+  "B_copy_location_target_transform_only_hidden": {
+   "first_frame_set_ms": 24.544899992179126,
+   "next_frame_set_ms": 8.090150004136376,
+   "ids_by_type": {
+    "Scene": 1,
+    "Object": 2,
+    "Armature": 1,
+    "Mesh": 131,
+    "Action": 1,
+    "Collection": 1
+   },
+   "objects_in_graph": 2,
+   "extra_objects": []
+  },
+  "C_shrinkwrap_target_geometry_hidden": {
+   "first_frame_set_ms": 13971.820700040553,
+   "next_frame_set_ms": 7.735199993476272,
+   "ids_by_type": {
+    "Scene": 1,
+    "Object": 2,
+    "Armature": 1,
+    "Mesh": 131,
+    "Action": 1,
+    "Collection": 1
+   },
+   "objects_in_graph": 2,
+   "extra_objects": []
+  },
+  "C_shrinkwrap_real_ms_per_frame_set": 52.88299999665469,
+  "C2_shrinkwrap_env_linked_hidden": {
+   "first_frame_set_ms": 14101.612100028433,
+   "next_frame_set_ms": 8.194400012143888,
+   "ids_by_type": {
+    "Scene": 1,
+    "Object": 3,
+    "Armature": 1,
+    "Mesh": 131,
+    "Action": 1,
+    "Collection": 1
+   },
+   "objects_in_graph": 3,
+   "extra_objects": [
+    "env_ground"
+   ]
+  },
+  "D_driver_reads_other_object_hidden": {
+   "first_frame_set_ms": 42.15630004182458,
+   "next_frame_set_ms": 9.497999999439344,
+   "ids_by_type": {
+    "Scene": 1,
+    "Object": 2,
+    "Armature": 1,
+    "Mesh": 131,
+    "Action": 1,
+    "Collection": 1
+   },
+   "objects_in_graph": 2,
+   "extra_objects": []
+  }
+ },
+ "p1_F4_S": {
+  "size": "S",
+  "cage_verts": 24976,
+  "python_read_split_ms_median": {
+   "to_mesh": 0.0048999791033566,
+   "foreach_get": 0.6188499974086881,
+   "world_transform_numpy": 0.1940000511240214,
+   "loop_triangles_once": 0.0006999762263149023,
+   "verts": 24976
+  },
+  "skin_setup_ms": 71.8199000111781,
+  "skin_setup_verts": 24976,
+  "skin_groups": 160,
+  "skin_setup_note": "reads vertex group weights with a Python loop over mesh.vertices: one-time, native code would read the deform verts directly",
+  "hidden_arm_first_frame_set_ms": 17.150299972854555,
+  "skin_per_ghost_ms_median": 5.947480001486838,
+  "skin_first_run_per_ghost_ms": 6.666619994211942,
+  "skin_split_per_ghost_ms": {
+   "rig_eval": 0.9413799969479442,
+   "read_matrices": 0.2406999934464693,
+   "numpy_skin": 4.783539997879416
+  },
+  "skin_error_vs_real_cage_m": {
+   "max": 0.001578117604367435,
+   "mean": 8.958579564932734e-05,
+   "p99": 0.0011778442421928048
+  },
+  "character_height_m": 1.9477243423461914,
+  "bones_only_per_ghost_ms_median": 0.7499399944208562,
+  "bones_only_first_run_per_ghost_ms": 0.8491599932312965,
+  "bones_only_segments": 160,
+  "refill_one_ghost_numpy_persistent_graph_ms": 6.478650000644848,
+  "refill_one_ghost_numpy_fresh_scene_ms": 22.830400004750118,
+  "refill_first_ms": 26.831199997104704,
+  "cache_copy_5_cage_ghosts_ms": 0.039584998739883304,
+  "cache_5_ghosts_MB_cage_float32": 1.42913818359375,
+  "cache_5_ghosts_MB_full_eval_float32": 1.42913818359375,
+  "cache_5_ghosts_MB_full_eval_float32_plus_tris_once": 1.42913818359375,
+  "eval_verts": 24976,
+  "fingerprint_diff": []
+ },
+ "p1_F4_M": {
+  "size": "M",
+  "cage_verts": 24976,
+  "python_read_split_ms_median": {
+   "to_mesh": 0.007800001185387373,
+   "foreach_get": 2.354850003030151,
+   "world_transform_numpy": 0.7174499914981425,
+   "loop_triangles_once": 0.0012500095181167126,
+   "verts": 97344
+  },
+  "skin_setup_ms": 69.44870000006631,
+  "skin_setup_verts": 24976,
+  "skin_groups": 160,
+  "skin_setup_note": "reads vertex group weights with a Python loop over mesh.vertices: one-time, native code would read the deform verts directly",
+  "hidden_arm_first_frame_set_ms": 15.347200038377196,
+  "skin_per_ghost_ms_median": 7.093679998070002,
+  "skin_first_run_per_ghost_ms": 5.874839995522052,
+  "skin_split_per_ghost_ms": {
+   "rig_eval": 1.2646600021980703,
+   "read_matrices": 0.2692999900318682,
+   "numpy_skin": 5.277800001204014
+  },
+  "skin_error_vs_real_cage_m": {
+   "max": 0.001578117604367435,
+   "mean": 8.958579564932734e-05,
+   "p99": 0.0011778442421928048
+  },
+  "character_height_m": 1.9477243423461914,
+  "bones_only_per_ghost_ms_median": 0.8578000008128583,
+  "bones_only_first_run_per_ghost_ms": 1.1810799944214523,
+  "bones_only_segments": 160,
+  "refill_one_ghost_numpy_persistent_graph_ms": 6.380850012646988,
+  "refill_one_ghost_numpy_fresh_scene_ms": 23.265750001883134,
+  "refill_first_ms": 26.056599977891892,
+  "cache_copy_5_cage_ghosts_ms": 0.0453799992101267,
+  "cache_5_ghosts_MB_cage_float32": 1.42913818359375,
+  "cache_5_ghosts_MB_full_eval_float32": 5.570068359375,
+  "cache_5_ghosts_MB_full_eval_float32_plus_tris_once": 5.570068359375,
+  "eval_verts": 97344,
+  "fingerprint_diff": []
+ },
+ "p1_F4_L": {
+  "size": "L",
+  "cage_verts": 124976,
+  "python_read_split_ms_median": {
+   "to_mesh": 0.037949997931718826,
+   "foreach_get": 12.86695001181215,
+   "world_transform_numpy": 4.112499998882413,
+   "loop_triangles_once": 0.012750038877129555,
+   "verts": 497344
+  },
+  "skin_setup_ms": 353.87120000086725,
+  "skin_setup_verts": 124976,
+  "skin_groups": 160,
+  "skin_setup_note": "reads vertex group weights with a Python loop over mesh.vertices: one-time, native code would read the deform verts directly",
+  "hidden_arm_first_frame_set_ms": 22.874999966006726,
+  "skin_per_ghost_ms_median": 27.385940006934106,
+  "skin_first_run_per_ghost_ms": 27.387160004582256,
+  "skin_split_per_ghost_ms": {
+   "rig_eval": 1.5357999945990741,
+   "read_matrices": 0.28731999918818474,
+   "numpy_skin": 25.40451999520883
+  },
+  "skin_error_vs_real_cage_m": {
+   "max": 0.0016040364280343056,
+   "mean": 9.009510540636256e-05,
+   "p99": 0.0011791640426963568
+  },
+  "character_height_m": 1.9477243423461914,
+  "bones_only_per_ghost_ms_median": 0.7574599934741855,
+  "bones_only_first_run_per_ghost_ms": 1.1536399950273335,
+  "bones_only_segments": 160,
+  "refill_one_ghost_numpy_persistent_graph_ms": 26.080099982209504,
+  "refill_one_ghost_numpy_fresh_scene_ms": 45.811350020812824,
+  "refill_first_ms": 44.03639998054132,
+  "cache_copy_5_cage_ghosts_ms": 0.23290500103030354,
+  "cache_5_ghosts_MB_cage_float32": 7.15118408203125,
+  "cache_5_ghosts_MB_full_eval_float32": 28.458251953125,
+  "cache_5_ghosts_MB_full_eval_float32_plus_tris_once": 28.458251953125,
+  "eval_verts": 497344,
+  "fingerprint_diff": []
+ },
+ "p1_paths_M": {
+  "runs": [
+   {
+    "label": "1 bone hand_ik.L",
+    "frames": 41,
+    "bones_with_path": 1,
+    "result": "{'FINISHED'}",
+    "first_ms": 49.67209999449551,
+    "median_ms": 39.719699998386204,
+    "ms_per_frame": 0.9687731706923465,
+    "ms_per_frame_per_path": 0.9687731706923465
+   },
+   {
+    "label": "DEF bones (160)",
+    "frames": 41,
+    "bones_with_path": 160,
+    "result": "{'FINISHED'}",
+    "first_ms": 41.867799998726696,
+    "median_ms": 40.3154999949038,
+    "ms_per_frame": 0.983304877924483,
+    "ms_per_frame_per_path": 0.0061456554870280185
+   },
+   {
+    "label": "all bones (706)",
+    "frames": 41,
+    "bones_with_path": 698,
+    "result": "{'FINISHED'}",
+    "first_ms": 39.79460004484281,
+    "median_ms": 48.08659997070208,
+    "ms_per_frame": 1.172843901724441,
+    "ms_per_frame_per_path": 0.0016802921228143853
+   },
+   {
+    "label": "1 bone hand_ik.L",
+    "frames": 21,
+    "bones_with_path": 1,
+    "result": "{'FINISHED'}",
+    "first_ms": 32.471699989400804,
+    "median_ms": 33.53210003115237,
+    "ms_per_frame": 1.5967666681501127,
+    "ms_per_frame_per_path": 1.5967666681501127
+   },
+   {
+    "label": "DEF bones (160)",
+    "frames": 21,
+    "bones_with_path": 160,
+    "result": "{'FINISHED'}",
+    "first_ms": 31.04989998973906,
+    "median_ms": 30.74779995949939,
+    "ms_per_frame": 1.4641809504523517,
+    "ms_per_frame_per_path": 0.009151130940327198
+   },
+   {
+    "label": "all bones (706)",
+    "frames": 21,
+    "bones_with_path": 698,
+    "result": "{'FINISHED'}",
+    "first_ms": 34.03590002562851,
+    "median_ms": 41.68490000301972,
+    "ms_per_frame": 1.9849952382390343,
+    "ms_per_frame_per_path": 0.0028438327195401637
+   }
+  ],
+  "fingerprint_diff": [],
+  "frame_unchanged": true
+ },
+ "p1_paths_L": {
+  "runs": [
+   {
+    "label": "1 bone hand_ik.L",
+    "frames": 41,
+    "bones_with_path": 1,
+    "result": "{'FINISHED'}",
+    "first_ms": 41.29129997454584,
+    "median_ms": 42.52229997655377,
+    "ms_per_frame": 1.0371292677208237,
+    "ms_per_frame_per_path": 1.0371292677208237
+   },
+   {
+    "label": "DEF bones (160)",
+    "frames": 41,
+    "bones_with_path": 160,
+    "result": "{'FINISHED'}",
+    "first_ms": 41.91890003858134,
+    "median_ms": 42.53219999372959,
+    "ms_per_frame": 1.0373707315543803,
+    "ms_per_frame_per_path": 0.006483567072214877
+   },
+   {
+    "label": "all bones (706)",
+    "frames": 41,
+    "bones_with_path": 698,
+    "result": "{'FINISHED'}",
+    "first_ms": 45.635699992999434,
+    "median_ms": 42.71960002370179,
+    "ms_per_frame": 1.0419414639927265,
+    "ms_per_frame_per_path": 0.0014927528137431611
+   },
+   {
+    "label": "1 bone hand_ik.L",
+    "frames": 21,
+    "bones_with_path": 1,
+    "result": "{'FINISHED'}",
+    "first_ms": 30.914000002667308,
+    "median_ms": 29.318999964743853,
+    "ms_per_frame": 1.396142855463993,
+    "ms_per_frame_per_path": 1.396142855463993
+   },
+   {
+    "label": "DEF bones (160)",
+    "frames": 21,
+    "bones_with_path": 160,
+    "result": "{'FINISHED'}",
+    "first_ms": 34.800399967934936,
+    "median_ms": 31.141100043896586,
+    "ms_per_frame": 1.4829095258998375,
+    "ms_per_frame_per_path": 0.009268184536873985
+   },
+   {
+    "label": "all bones (706)",
+    "frames": 21,
+    "bones_with_path": 698,
+    "result": "{'FINISHED'}",
+    "first_ms": 32.573900010902435,
+    "median_ms": 30.732500017620623,
+    "ms_per_frame": 1.4634523817914582,
+    "ms_per_frame_per_path": 0.002096636650131029
+   }
+  ],
+  "fingerprint_diff": [],
+  "frame_unchanged": true
+ },
+ "p1_shrink_M": {
+  "hidden_first_frame_set_ms": 14283.55819999706,
+  "hidden_second_frame_set_ms": 2.1026000031270087,
+  "real_first_frame_set_ms": 13901.650599960703,
+  "real_second_frame_set_ms": 1.922599971294403,
+  "hidden_armature_only_first_ms": 13836.787899956107
+ },
+ "p2_opengl_S": {
+  "backend": "opengl",
+  "reported_backend": "OPENGL",
+  "renderer": "NVIDIA GeForce RTX 4090/PCIe/SSE2",
+  "size": "S",
+  "fill_5_ghosts_with_skeleton_ms": 33.45059999264777,
+  "verts": 24976,
+  "tris": 47392,
+  "cur_shading_cpu_ms": 3.7834999966435134,
+  "edge_adjacency_once_ms": 4.021400003693998,
+  "build_current_char_batch_ms": 0.5792000447399914,
+  "build_ghost_batch_ms_each_median": 0.3046999918296933,
+  "silhouette_cpu_plus_batch_ms_each_median": 1.8099000444635749,
+  "silhouette_edges_each": [
+   8598,
+   8597,
+   8592,
+   8620,
+   8624
+  ],
+  "first_three_draws_ms_depth_style": [
+   25.93519998481497,
+   0.1962999813258648,
+   0.15729997539892793
+  ],
+  "redraw_100x": {
+   "character_only": {
+    "synced_median_ms": 0.08945001172833145,
+    "synced_mean_ms": 0.09834099852014333,
+    "synced_p95_ms": 0.13687999453395605,
+    "throughput_ms_per_redraw": 0.0101200002245605,
+    "cpu_submit_median_ms": 0.00100000761449337,
+    "fullframe_readback_ms": 1.0679999832063913
+   },
+   "depth": {
+    "synced_median_ms": 0.17985000158660114,
+    "synced_mean_ms": 0.23953600029926747,
+    "synced_p95_ms": 0.5453050136566162,
+    "throughput_ms_per_redraw": 0.07052900036796927,
+    "cpu_submit_median_ms": 0.005400041118264198,
+    "fullframe_readback_ms": 0.9646999533288181,
+    "added_ms_synced": 0.09039998985826969,
+    "added_ms_throughput": 0.060409000143408775
+   },
+   "naive": {
+    "synced_median_ms": 0.1723000023048371,
+    "synced_mean_ms": 0.2676590025657788,
+    "synced_p95_ms": 0.702959977206774,
+    "throughput_ms_per_redraw": 0.02473900036420673,
+    "cpu_submit_median_ms": 0.003800028935074806,
+    "fullframe_readback_ms": 1.0357999708503485,
+    "added_ms_synced": 0.08284999057650566,
+    "added_ms_throughput": 0.014619000139646232
+   },
+   "xray": {
+    "synced_median_ms": 0.1616500085219741,
+    "synced_mean_ms": 0.23758499999530613,
+    "synced_p95_ms": 0.7272299961186944,
+    "throughput_ms_per_redraw": 0.037627999554388225,
+    "cpu_submit_median_ms": 0.006399990525096655,
+    "fullframe_readback_ms": 0.923300045542419,
+    "added_ms_synced": 0.07219999679364264,
+    "added_ms_throughput": 0.027507999329827726
+   },
+   "depth_sil": {
+    "synced_median_ms": 0.1794499985408038,
+    "synced_mean_ms": 0.2242399990791455,
+    "synced_p95_ms": 0.5419800407253205,
+    "throughput_ms_per_redraw": 0.04650499962735921,
+    "cpu_submit_median_ms": 0.009599956683814526,
+    "fullframe_readback_ms": 0.9405000018887222,
+    "added_ms_synced": 0.08999998681247234,
+    "added_ms_throughput": 0.03638499940279871
+   },
+   "skeleton": {
+    "synced_median_ms": 0.14630000805482268,
+    "synced_mean_ms": 0.23582400113809854,
+    "synced_p95_ms": 0.6030049844412132,
+    "throughput_ms_per_redraw": 0.015509999939240515,
+    "cpu_submit_median_ms": 0.00500003807246685,
+    "fullframe_readback_ms": 0.9961000178009272,
+    "added_ms_synced": 0.05684999632649124,
+    "added_ms_throughput": 0.005389999714680016
+   }
+  },
+  "new_vbo_and_batch_ms": 0.2614000113680959,
+  "replace_ghost_batch_incl_first_draw_ms_median": 1.9432999833952636,
+  "in_place_update": {
+   "error": "ValueError: Can't fill, static buffer already in use"
+  },
+  "line_width": {
+   "plain_requested_widths": [
+    1,
+    4,
+    8,
+    16
+   ],
+   "plain_measured_px": [
+    1,
+    4,
+    8,
+    10
+   ],
+   "polyline_requested_widths": [
+    1,
+    4,
+    8,
+    16
+   ],
+   "polyline_measured_px": [
+    2,
+    5,
+    9,
+    17
+   ]
+  },
+  "fingerprint_diff": []
+ },
+ "p2_vulkan_S": {
+  "backend": "vulkan",
+  "reported_backend": "VULKAN",
+  "renderer": "NVIDIA GeForce RTX 4090",
+  "size": "S",
+  "fill_5_ghosts_with_skeleton_ms": 24.582600046414882,
+  "verts": 24976,
+  "tris": 47392,
+  "cur_shading_cpu_ms": 3.490000031888485,
+  "edge_adjacency_once_ms": 3.188600006978959,
+  "build_current_char_batch_ms": 0.3651000442914665,
+  "build_ghost_batch_ms_each_median": 0.29260001610964537,
+  "silhouette_cpu_plus_batch_ms_each_median": 1.7775999731384218,
+  "silhouette_edges_each": [
+   8598,
+   8597,
+   8592,
+   8620,
+   8624
+  ],
+  "first_three_draws_ms_depth_style": [
+   11.743400013074279,
+   0.2052999916486442,
+   0.17600000137463212
+  ],
+  "redraw_100x": {
+   "character_only": {
+    "synced_median_ms": 0.07755000842735171,
+    "synced_mean_ms": 0.08789599931333214,
+    "synced_p95_ms": 0.11044002021662887,
+    "throughput_ms_per_redraw": 0.011408000136725605,
+    "cpu_submit_median_ms": 0.001800013706088066,
+    "fullframe_readback_ms": 1.0003999923355877
+   },
+   "depth": {
+    "synced_median_ms": 0.10569998994469643,
+    "synced_mean_ms": 0.11431400198489428,
+    "synced_p95_ms": 0.15008003392722458,
+    "throughput_ms_per_redraw": 0.047210000338964164,
+    "cpu_submit_median_ms": 0.00825000461190939,
+    "fullframe_readback_ms": 0.9943000040948391,
+    "added_ms_synced": 0.028149981517344713,
+    "added_ms_throughput": 0.03580200020223856
+   },
+   "naive": {
+    "synced_median_ms": 0.08354999590665102,
+    "synced_mean_ms": 0.09001199970953166,
+    "synced_p95_ms": 0.12262499949429183,
+    "throughput_ms_per_redraw": 0.026604000013321638,
+    "cpu_submit_median_ms": 0.004900037311017513,
+    "fullframe_readback_ms": 0.9933999972417951,
+    "added_ms_synced": 0.005999987479299307,
+    "added_ms_throughput": 0.015195999876596034
+   },
+   "xray": {
+    "synced_median_ms": 0.14245000784285367,
+    "synced_mean_ms": 0.14510099892504513,
+    "synced_p95_ms": 0.17468004371039567,
+    "throughput_ms_per_redraw": 0.06933500000741333,
+    "cpu_submit_median_ms": 0.00890000956133008,
+    "fullframe_readback_ms": 0.9673999738879502,
+    "added_ms_synced": 0.06489999941550195,
+    "added_ms_throughput": 0.05792699987068772
+   },
+   "depth_sil": {
+    "synced_median_ms": 0.1365500211250037,
+    "synced_mean_ms": 0.14602000126615167,
+    "synced_p95_ms": 0.1734349818434566,
+    "throughput_ms_per_redraw": 0.059866999508813024,
+    "cpu_submit_median_ms": 0.014199991710484028,
+    "fullframe_readback_ms": 1.0121000232174993,
+    "added_ms_synced": 0.05900001269765198,
+    "added_ms_throughput": 0.04845899937208742
+   },
+   "skeleton": {
+    "synced_median_ms": 0.09305001003667712,
+    "synced_mean_ms": 0.09907299827318639,
+    "synced_p95_ms": 0.11462499969638883,
+    "throughput_ms_per_redraw": 0.019809999503195286,
+    "cpu_submit_median_ms": 0.007499998901039362,
+    "fullframe_readback_ms": 0.9891000227071345,
+    "added_ms_synced": 0.015500001609325409,
+    "added_ms_throughput": 0.008401999366469681
+   }
+  },
+  "new_vbo_and_batch_ms": 0.34170004073530436,
+  "replace_ghost_batch_incl_first_draw_ms_median": 0.46004998148418963,
+  "in_place_update": {
+   "error": "ValueError: Can't fill, static buffer already in use"
+  },
+  "line_width": {
+   "plain_requested_widths": [
+    1,
+    4,
+    8,
+    16
+   ],
+   "plain_measured_px": [
+    1,
+    4,
+    8,
+    16
+   ],
+   "polyline_requested_widths": [
+    1,
+    4,
+    8,
+    16
+   ],
+   "polyline_measured_px": [
+    2,
+    5,
+    9,
+    17
+   ]
+  },
+  "fingerprint_diff": []
+ },
+ "g2_lines_opengl": {
+  "backend": "opengl",
+  "reported": "OPENGL",
+  "requested_px": [
+   1,
+   4,
+   8,
+   16
+  ],
+  "plain_builtin_UNIFORM_COLOR_measured_px": [
+   1,
+   4,
+   8,
+   10
+  ],
+  "builtin_POLYLINE_UNIFORM_COLOR_measured_px": [
+   2,
+   5,
+   9,
+   17
+  ],
+  "custom_plain_shader_measured_px": [
+   1,
+   4,
+   8,
+   10
+  ],
+  "warnings": [
+   "Calling GPUBatch.draw to draw wide or smooth lines with GPU_SHADER_3D_UNIFORM_COLOR is deprecated. Use GPU_SHADER_3D_POLYLINE_UNIFORM_COLOR instead."
+  ]
+ },
+ "g2_lines_vulkan": {
+  "backend": "vulkan",
+  "reported": "VULKAN",
+  "requested_px": [
+   1,
+   4,
+   8,
+   16
+  ],
+  "plain_builtin_UNIFORM_COLOR_measured_px": [
+   1,
+   4,
+   8,
+   16
+  ],
+  "builtin_POLYLINE_UNIFORM_COLOR_measured_px": [
+   2,
+   5,
+   9,
+   17
+  ],
+  "custom_plain_shader_measured_px": [
+   1,
+   4,
+   8,
+   16
+  ],
+  "warnings": [
+   "Calling GPUBatch.draw to draw wide or smooth lines with GPU_SHADER_3D_UNIFORM_COLOR is deprecated. Use GPU_SHADER_3D_POLYLINE_UNIFORM_COLOR instead."
+  ]
+ },
+ "p2_opengl_M": {
+  "backend": "opengl",
+  "reported_backend": "OPENGL",
+  "renderer": "NVIDIA GeForce RTX 4090/PCIe/SSE2",
+  "size": "M",
+  "fill_5_ghosts_with_skeleton_ms": 85.6459999922663,
+  "verts": 97344,
+  "tris": 189568,
+  "cur_shading_cpu_ms": 12.151399976573884,
+  "edge_adjacency_once_ms": 34.14970001904294,
+  "build_current_char_batch_ms": 1.906600024085492,
+  "build_ghost_batch_ms_each_median": 1.0439999750815332,
+  "silhouette_cpu_plus_batch_ms_each_median": 8.327799965627491,
+  "silhouette_edges_each": [
+   17199,
+   17116,
+   17102,
+   17234,
+   17181
+  ],
+  "first_three_draws_ms_depth_style": [
+   11.45719998748973,
+   0.5010999739170074,
+   0.44350000098347664
+  ],
+  "redraw_100x": {
+   "character_only": {
+    "synced_median_ms": 0.08899997919797897,
+    "synced_mean_ms": 0.0890630012145266,
+    "synced_p95_ms": 0.11038002267014232,
+    "throughput_ms_per_redraw": 0.03821900056209415,
+    "cpu_submit_median_ms": 0.001100008375942707,
+    "fullframe_readback_ms": 0.8677999721840024
+   },
+   "depth": {
+    "synced_median_ms": 0.42019999818876386,
+    "synced_mean_ms": 0.44943399843759835,
+    "synced_p95_ms": 0.48367000417783845,
+    "throughput_ms_per_redraw": 0.3609770000912249,
+    "cpu_submit_median_ms": 0.005399982910603285,
+    "fullframe_readback_ms": 0.8620999869890511,
+    "added_ms_synced": 0.3312000189907849,
+    "added_ms_throughput": 0.32275799952913076
+   },
+   "naive": {
+    "synced_median_ms": 0.2607499773148447,
+    "synced_mean_ms": 0.26725900068413466,
+    "synced_p95_ms": 0.2802900300594046,
+    "throughput_ms_per_redraw": 0.19415299990214407,
+    "cpu_submit_median_ms": 0.0035999692045152187,
+    "fullframe_readback_ms": 0.8782999939285219,
+    "added_ms_synced": 0.17174999811686575,
+    "added_ms_throughput": 0.15593399934004992
+   },
+   "xray": {
+    "synced_median_ms": 0.4595500067807734,
+    "synced_mean_ms": 0.4634900006931275,
+    "synced_p95_ms": 0.5106999858980998,
+    "throughput_ms_per_redraw": 0.3562690003309399,
+    "cpu_submit_median_ms": 0.01379998866468668,
+    "fullframe_readback_ms": 1.130599994212389,
+    "added_ms_synced": 0.37055002758279443,
+    "added_ms_throughput": 0.31804999976884574
+   },
+   "depth_sil": {
+    "synced_median_ms": 0.48134999815374613,
+    "synced_mean_ms": 0.49090399872511625,
+    "synced_p95_ms": 0.6188849976751953,
+    "throughput_ms_per_redraw": 0.3629889996955171,
+    "cpu_submit_median_ms": 0.009650015272200108,
+    "fullframe_readback_ms": 0.8681000326760113,
+    "added_ms_synced": 0.39235001895576715,
+    "added_ms_throughput": 0.32476999913342297
+   },
+   "skeleton": {
+    "synced_median_ms": 0.11684998753480613,
+    "synced_mean_ms": 0.11961899988818914,
+    "synced_p95_ms": 0.15206999087240544,
+    "throughput_ms_per_redraw": 0.03832199960015714,
+    "cpu_submit_median_ms": 0.00500003807246685,
+    "fullframe_readback_ms": 0.8725000079721212,
+    "added_ms_synced": 0.02785000833682716,
+    "added_ms_throughput": 0.00010299903806298971
+   }
+  },
+  "new_vbo_and_batch_ms": 1.1490999604575336,
+  "replace_ghost_batch_incl_first_draw_ms_median": 3.2992499764077365,
+  "in_place_update": {
+   "error": "ValueError: Can't fill, static buffer already in use"
+  },
+  "line_width": {
+   "plain_requested_widths": [
+    1,
+    4,
+    8,
+    16
+   ],
+   "plain_measured_px": [
+    1,
+    4,
+    8,
+    10
+   ],
+   "polyline_requested_widths": [
+    1,
+    4,
+    8,
+    16
+   ],
+   "polyline_measured_px": [
+    2,
+    5,
+    9,
+    17
+   ]
+  },
+  "fingerprint_diff": []
+ },
+ "p2_vulkan_M": {
+  "backend": "vulkan",
+  "reported_backend": "VULKAN",
+  "renderer": "NVIDIA GeForce RTX 4090",
+  "size": "M",
+  "fill_5_ghosts_with_skeleton_ms": 81.23449998674914,
+  "verts": 97344,
+  "tris": 189568,
+  "cur_shading_cpu_ms": 13.573299976997077,
+  "edge_adjacency_once_ms": 35.40500003146008,
+  "build_current_char_batch_ms": 1.7003000248223543,
+  "build_ghost_batch_ms_each_median": 1.0151999886147678,
+  "silhouette_cpu_plus_batch_ms_each_median": 9.239800041541457,
+  "silhouette_edges_each": [
+   17199,
+   17116,
+   17102,
+   17234,
+   17181
+  ],
+  "first_three_draws_ms_depth_style": [
+   13.630600005853921,
+   0.6951000541448593,
+   1.0746000334620476
+  ],
+  "redraw_100x": {
+   "character_only": {
+    "synced_median_ms": 0.11340001947246492,
+    "synced_mean_ms": 0.1154729985864833,
+    "synced_p95_ms": 0.14253497938625515,
+    "throughput_ms_per_redraw": 0.03835399926174432,
+    "cpu_submit_median_ms": 0.0019999570213258266,
+    "fullframe_readback_ms": 1.013200031593442
+   },
+   "depth": {
+    "synced_median_ms": 0.4414999857544899,
+    "synced_mean_ms": 0.4413290013326332,
+    "synced_p95_ms": 0.4595800070092082,
+    "throughput_ms_per_redraw": 0.37542699952609837,
+    "cpu_submit_median_ms": 0.008650007657706738,
+    "fullframe_readback_ms": 1.0376000427640975,
+    "added_ms_synced": 0.328099966282025,
+    "added_ms_throughput": 0.33707300026435405
+   },
+   "naive": {
+    "synced_median_ms": 0.2917999809142202,
+    "synced_mean_ms": 0.29400600120425224,
+    "synced_p95_ms": 0.316145017859526,
+    "throughput_ms_per_redraw": 0.2023279998684302,
+    "cpu_submit_median_ms": 0.0052000104915350676,
+    "fullframe_readback_ms": 0.9971000254154205,
+    "added_ms_synced": 0.1783999614417553,
+    "added_ms_throughput": 0.16397400060668588
+   },
+   "xray": {
+    "synced_median_ms": 0.4946499830111861,
+    "synced_mean_ms": 0.4964119987562299,
+    "synced_p95_ms": 0.5109399906359613,
+    "throughput_ms_per_redraw": 0.3874649998033419,
+    "cpu_submit_median_ms": 0.008799979696050286,
+    "fullframe_readback_ms": 1.1023000115528703,
+    "added_ms_synced": 0.3812499635387212,
+    "added_ms_throughput": 0.3491110005415976
+   },
+   "depth_sil": {
+    "synced_median_ms": 0.4870999837294221,
+    "synced_mean_ms": 0.4920910007786006,
+    "synced_p95_ms": 0.521510004182346,
+    "throughput_ms_per_redraw": 0.37574300018604845,
+    "cpu_submit_median_ms": 0.014199991710484028,
+    "fullframe_readback_ms": 1.0550000006332994,
+    "added_ms_synced": 0.3736999642569572,
+    "added_ms_throughput": 0.3373890009243041
+   },
+   "skeleton": {
+    "synced_median_ms": 0.13775000115856528,
+    "synced_mean_ms": 0.1472150010522455,
+    "synced_p95_ms": 0.18032997031696135,
+    "throughput_ms_per_redraw": 0.04599700041580945,
+    "cpu_submit_median_ms": 0.008150003850460052,
+    "fullframe_readback_ms": 1.0204999707639217,
+    "added_ms_synced": 0.024349981686100364,
+    "added_ms_throughput": 0.007643001154065132
+   }
+  },
+  "new_vbo_and_batch_ms": 1.113500038627535,
+  "replace_ghost_batch_incl_first_draw_ms_median": 1.7072500195354223,
+  "in_place_update": {
+   "error": "ValueError: Can't fill, static buffer already in use"
+  },
+  "line_width": {
+   "plain_requested_widths": [
+    1,
+    4,
+    8,
+    16
+   ],
+   "plain_measured_px": [
+    1,
+    4,
+    8,
+    16
+   ],
+   "polyline_requested_widths": [
+    1,
+    4,
+    8,
+    16
+   ],
+   "polyline_measured_px": [
+    2,
+    5,
+    9,
+    17
+   ]
+  },
+  "fingerprint_diff": []
+ },
+ "p2_opengl_L": {
+  "backend": "opengl",
+  "reported_backend": "OPENGL",
+  "renderer": "NVIDIA GeForce RTX 4090/PCIe/SSE2",
+  "size": "L",
+  "fill_5_ghosts_with_skeleton_ms": 265.72379999561235,
+  "verts": 497344,
+  "tris": 989568,
+  "cur_shading_cpu_ms": 87.19040005235001,
+  "edge_adjacency_once_ms": 333.27150001423433,
+  "build_current_char_batch_ms": 12.334900035057217,
+  "build_ghost_batch_ms_each_median": 5.590799963101745,
+  "silhouette_cpu_plus_batch_ms_each_median": 50.299800001084805,
+  "silhouette_edges_each": [
+   68182,
+   68007,
+   68086,
+   68179,
+   68214
+  ],
+  "first_three_draws_ms_depth_style": [
+   55.05149997770786,
+   2.148200001101941,
+   1.9803000031970441
+  ],
+  "redraw_100x": {
+   "character_only": {
+    "synced_median_ms": 0.23534998763352633,
+    "synced_mean_ms": 0.23836399777792394,
+    "synced_p95_ms": 0.27316498453728855,
+    "throughput_ms_per_redraw": 0.17731999978423119,
+    "cpu_submit_median_ms": 0.001100008375942707,
+    "fullframe_readback_ms": 0.8690999820828438
+   },
+   "depth": {
+    "synced_median_ms": 1.9881500047631562,
+    "synced_mean_ms": 1.9740440009627491,
+    "synced_p95_ms": 2.026039978954941,
+    "throughput_ms_per_redraw": 1.8245740002021194,
+    "cpu_submit_median_ms": 0.006499991286545992,
+    "fullframe_readback_ms": 0.8592000231146812,
+    "added_ms_synced": 1.7528000171296299,
+    "added_ms_throughput": 1.6472540004178882
+   },
+   "naive": {
+    "synced_median_ms": 1.0660499974619597,
+    "synced_mean_ms": 1.0711600026115775,
+    "synced_p95_ms": 1.1061050376156345,
+    "throughput_ms_per_redraw": 0.9894320002058521,
+    "cpu_submit_median_ms": 0.004299974534660578,
+    "fullframe_readback_ms": 0.8510000188834965,
+    "added_ms_synced": 0.8307000098284334,
+    "added_ms_throughput": 0.8121120004216209
+   },
+   "xray": {
+    "synced_median_ms": 1.8989000236615539,
+    "synced_mean_ms": 1.9063880026806146,
+    "synced_p95_ms": 1.9563349924283102,
+    "throughput_ms_per_redraw": 1.8097769998712465,
+    "cpu_submit_median_ms": 0.0072499969974160194,
+    "fullframe_readback_ms": 0.8429000154137611,
+    "added_ms_synced": 1.6635500360280275,
+    "added_ms_throughput": 1.6324570000870153
+   },
+   "depth_sil": {
+    "synced_median_ms": 2.0320499897934496,
+    "synced_mean_ms": 2.0440619997680187,
+    "synced_p95_ms": 2.153719967463985,
+    "throughput_ms_per_redraw": 1.878591999411583,
+    "cpu_submit_median_ms": 0.009500014130026102,
+    "fullframe_readback_ms": 0.9331000037491322,
+    "added_ms_synced": 1.7967000021599233,
+    "added_ms_throughput": 1.7012719996273518
+   },
+   "skeleton": {
+    "synced_median_ms": 0.27784996200352907,
+    "synced_mean_ms": 0.2860529988538474,
+    "synced_p95_ms": 0.31993004377000034,
+    "throughput_ms_per_redraw": 0.17111400025896728,
+    "cpu_submit_median_ms": 0.005099980626255274,
+    "fullframe_readback_ms": 0.9688999853096902,
+    "added_ms_synced": 0.04249997437000275,
+    "added_ms_throughput": -0.0062059995252639055
+   }
+  },
+  "new_vbo_and_batch_ms": 6.675600016023964,
+  "replace_ghost_batch_incl_first_draw_ms_median": 15.618300007190555,
+  "in_place_update": {
+   "error": "ValueError: Can't fill, static buffer already in use"
+  },
+  "line_width": {
+   "plain_requested_widths": [
+    1,
+    4,
+    8,
+    16
+   ],
+   "plain_measured_px": [
+    1,
+    4,
+    8,
+    10
+   ],
+   "polyline_requested_widths": [
+    1,
+    4,
+    8,
+    16
+   ],
+   "polyline_measured_px": [
+    2,
+    5,
+    9,
+    17
+   ]
+  },
+  "fingerprint_diff": []
+ },
+ "p2_vulkan_L": {
+  "backend": "vulkan",
+  "reported_backend": "VULKAN",
+  "renderer": "NVIDIA GeForce RTX 4090",
+  "size": "L",
+  "fill_5_ghosts_with_skeleton_ms": 264.6985999890603,
+  "verts": 497344,
+  "tris": 989568,
+  "cur_shading_cpu_ms": 86.60019998205826,
+  "edge_adjacency_once_ms": 314.8897999781184,
+  "build_current_char_batch_ms": 12.401300016790628,
+  "build_ghost_batch_ms_each_median": 5.666599958203733,
+  "silhouette_cpu_plus_batch_ms_each_median": 48.206100007519126,
+  "silhouette_edges_each": [
+   68182,
+   68007,
+   68086,
+   68179,
+   68214
+  ],
+  "first_three_draws_ms_depth_style": [
+   98.99420000147074,
+   16.563800047151744,
+   2.222699986305088
+  ],
+  "redraw_100x": {
+   "character_only": {
+    "synced_median_ms": 0.2715500013437122,
+    "synced_mean_ms": 0.2742920006858185,
+    "synced_p95_ms": 0.2934050193289295,
+    "throughput_ms_per_redraw": 0.18121899978723377,
+    "cpu_submit_median_ms": 0.0018999562598764896,
+    "fullframe_readback_ms": 1.0156999924220145
+   },
+   "depth": {
+    "synced_median_ms": 2.029600029345602,
+    "synced_mean_ms": 2.0336530008353293,
+    "synced_p95_ms": 2.136640012031421,
+    "throughput_ms_per_redraw": 1.828825999982655,
+    "cpu_submit_median_ms": 0.008300004992634058,
+    "fullframe_readback_ms": 1.0936000035144389,
+    "added_ms_synced": 1.7580500280018896,
+    "added_ms_throughput": 1.6476070001954213
+   },
+   "naive": {
+    "synced_median_ms": 1.09629996586591,
+    "synced_mean_ms": 1.1029539996525273,
+    "synced_p95_ms": 1.121144977514632,
+    "throughput_ms_per_redraw": 0.9955079999053851,
+    "cpu_submit_median_ms": 0.0052000104915350676,
+    "fullframe_readback_ms": 1.0891000274568796,
+    "added_ms_synced": 0.8247499645221978,
+    "added_ms_throughput": 0.8142890001181513
+   },
+   "xray": {
+    "synced_median_ms": 1.9511499849613756,
+    "synced_mean_ms": 1.9641490001231432,
+    "synced_p95_ms": 2.009664988145232,
+    "throughput_ms_per_redraw": 1.8495010008336976,
+    "cpu_submit_median_ms": 0.008700008038431406,
+    "fullframe_readback_ms": 0.9964999626390636,
+    "added_ms_synced": 1.6795999836176634,
+    "added_ms_throughput": 1.6682820010464638
+   },
+   "depth_sil": {
+    "synced_median_ms": 2.016299986280501,
+    "synced_mean_ms": 2.028575998265296,
+    "synced_p95_ms": 2.1007349831052125,
+    "throughput_ms_per_redraw": 1.9262849999358878,
+    "cpu_submit_median_ms": 0.014649995137006044,
+    "fullframe_readback_ms": 1.031799998600036,
+    "added_ms_synced": 1.7447499849367887,
+    "added_ms_throughput": 1.745066000148654
+   },
+   "skeleton": {
+    "synced_median_ms": 0.27409999165683985,
+    "synced_mean_ms": 0.2828090009279549,
+    "synced_p95_ms": 0.3050300379982217,
+    "throughput_ms_per_redraw": 0.1782680005999282,
+    "cpu_submit_median_ms": 0.007700000423938036,
+    "fullframe_readback_ms": 1.0200999677181244,
+    "added_ms_synced": 0.002549990313127637,
+    "added_ms_throughput": -0.0029509991873055696
+   }
+  },
+  "new_vbo_and_batch_ms": 5.6517000193707645,
+  "replace_ghost_batch_incl_first_draw_ms_median": 12.128250004025176,
+  "in_place_update": {
+   "error": "ValueError: Can't fill, static buffer already in use"
+  },
+  "line_width": {
+   "plain_requested_widths": [
+    1,
+    4,
+    8,
+    16
+   ],
+   "plain_measured_px": [
+    1,
+    4,
+    8,
+    16
+   ],
+   "polyline_requested_widths": [
+    1,
+    4,
+    8,
+    16
+   ],
+   "polyline_measured_px": [
+    2,
+    5,
+    9,
+    17
+   ]
+  },
+  "fingerprint_diff": []
+ },
+ "w1_opengl": {
+  "backend": "opengl",
+  "reported_backend": "OPENGL",
+  "renderer": "NVIDIA GeForce RTX 4090/PCIe/SSE2",
+  "window_size": [
+   1280,
+   800
+  ],
+  "region_size": [
+   1063,
+   693
+  ],
+  "fill_5_ghosts_ms": 75.70549997035414,
+  "build_batches_ms": 5.338600021786988,
+  "verts": 97344,
+  "redraw_ms_per_redraw_100x": {
+   "off": [
+    1.7447919998085126,
+    1.638152000377886,
+    1.7013739998219535,
+    1.642780999536626
+   ],
+   "on": [
+    1.8249189999187365,
+    1.7141429998446256,
+    1.7485940002370626,
+    1.3899360003415495
+   ]
+  },
+  "redraw_median_off": 1.642780999536626,
+  "redraw_median_on": 1.7141429998446256,
+  "redraw_added_ms": 0.07136200030799955,
+  "handler_calls": 420,
+  "handler_cpu_ms_median": 0.06609997944906354,
+  "fingerprint_diff": [],
+  "handler_calls_after_removal": 0
+ },
+ "w1_vulkan": {
+  "backend": "vulkan",
+  "reported_backend": "VULKAN",
+  "renderer": "NVIDIA GeForce RTX 4090",
+  "window_size": [
+   1280,
+   800
+  ],
+  "region_size": [
+   1063,
+   693
+  ],
+  "fill_5_ghosts_ms": 75.54560003336519,
+  "build_batches_ms": 5.271199974231422,
+  "verts": 97344,
+  "redraw_ms_per_redraw_100x": {
+   "off": [
+    0.9762259997660294,
+    1.3221900002099574,
+    3.4179060003953055,
+    1.8586700002197176
+   ],
+   "on": [
+    1.9177869998384267,
+    1.4488650002749637,
+    1.7257579998113215,
+    2.066315999836661
+   ]
+  },
+  "redraw_median_off": 1.8586700002197176,
+  "redraw_median_on": 1.7257579998113215,
+  "redraw_added_ms": -0.13291200040839612,
+  "handler_calls": 420,
+  "handler_cpu_ms_median": 0.016499980119988322,
+  "fingerprint_diff": [],
+  "handler_calls_after_removal": 0
+ }
+}

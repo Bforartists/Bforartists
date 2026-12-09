@@ -1,0 +1,1190 @@
+diff --git a/source/blender/editors/animation/CMakeLists.txt b/source/blender/editors/animation/CMakeLists.txt
+index 2b86af970f8b..b865aa40442f 100644
+--- a/source/blender/editors/animation/CMakeLists.txt
++++ b/source/blender/editors/animation/CMakeLists.txt
+@@ -23,6 +23,7 @@ set(SRC
+   anim_deps.cc
+   anim_draw.cc
+   anim_filter.cc
++  anim_ghost_cache.cc  # BFA - onion skin prototype #7176
+   anim_ipo_utils.cc
+   anim_markers.cc
+   anim_motion_paths.cc
+diff --git a/source/blender/editors/animation/anim_ghost_cache.cc b/source/blender/editors/animation/anim_ghost_cache.cc
+new file mode 100644
+index 000000000000..facc5309d123
+--- /dev/null
++++ b/source/blender/editors/animation/anim_ghost_cache.cc
+@@ -0,0 +1,1121 @@
++/* SPDX-FileCopyrightText: 2026 Bforartists Authors
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later */
++
++/** \file
++ * \ingroup edanimation
++ *
++ * BFA - Prototype for #7176 (onion skin). See ED_anim_ghost_cache.hh.
++ *
++ * Why this file exists: ghosts need the character's shape at other frames. Moving the playhead
++ * is destructive, a hidden scene disturbs the session (handlers, redraws, relation rebuilds), and
++ * a graph built and freed every time (how native motion paths work) pays the full graph build on
++ * every fill. This prototype keeps a private depsgraph alive per character and measures what that
++ * costs and what it takes to keep it correct.
++ */
++
++#include <algorithm>
++#include <cstdarg>
++#include <cstdio>
++#include <cstdlib>
++#include <cstring>
++#include <memory>
++#include <string>
++
++#include "MEM_guardedalloc.h"
++
++#include "BLI_array.hh"
++#include "BLI_listbase.hh"
++#include "BLI_map.hh"
++#include "BLI_math_base_c.hh"
++#include "BLI_math_matrix.hh"
++#include "BLI_math_vector_types.hh"
++#include "BLI_set.hh"
++#include "BLI_string.hh"
++#include "BLI_time.hh"
++#include "BLI_vector.hh"
++
++#include "DNA_action_types.h"
++#include "DNA_armature_types.h"
++#include "DNA_layer_types.h"
++#include "DNA_mesh_types.h"
++#include "DNA_modifier_types.h"
++#include "DNA_object_types.h"
++#include "DNA_scene_types.h"
++
++#include "BKE_blender.hh"
++#include "BKE_callbacks.hh"
++#include "BKE_context.hh"
++#include "BKE_layer.hh"
++#include "BKE_lib_query.hh"
++#include "BKE_main.hh"
++#include "BKE_mesh.hh"
++#include "BKE_mesh_wrapper.hh"
++#include "BKE_modifier.hh"
++#include "BKE_object.hh"
++#include "BKE_report.hh"
++#include "BKE_scene.hh"
++
++#include "DEG_depsgraph.hh"
++#include "DEG_depsgraph_build.hh"
++#include "DEG_depsgraph_query.hh"
++
++#include "RNA_access.hh"
++#include "RNA_define.hh"
++
++#include "WM_api.hh"
++#include "WM_types.hh"
++
++#include "ED_anim_ghost_cache.hh"
++
++namespace blender {
++
++namespace {
++
++/* -------------------------------------------------------------------- */
++/** \name Data
++ * \{ */
++
++struct GhostTarget {
++  Object *ob = nullptr;
++  uint session_uid = 0;
++  std::string name;
++};
++
++/** What a ghost needs of one mesh object at one frame (object space, plus the matrix). */
++struct GhostMeshFrame {
++  float4x4 object_to_world = float4x4::identity();
++  Array<float3> positions;
++};
++
++struct GhostFrame {
++  int frame = 0;
++  Array<GhostMeshFrame> meshes;
++  /** World space bone lines, evaluated pose. */
++  Array<float3> bone_heads;
++  Array<float3> bone_tails;
++};
++
++enum GhostFillMode {
++  GHOST_FILL_MESH = 1,
++  GHOST_FILL_BONES = 2,
++  GHOST_FILL_BOTH = 3,
++};
++
++struct GhostCache {
++  Main *bmain = nullptr;
++  Scene *scene = nullptr;
++  uint scene_uid = 0;
++  ViewLayer *view_layer = nullptr;
++  Object *armature = nullptr;
++  uint armature_uid = 0;
++  std::string armature_name;
++  /** Bone lines only: the private graph holds just the armature, no meshes. */
++  bool armature_only = false;
++
++  Vector<GhostTarget> targets;
++  Vector<ID *> ids;
++
++  /** The private evaluation. Kept alive between fills. */
++  Depsgraph *graph = nullptr;
++
++  /** Triangles per target (vertex indices), built once per topology. */
++  Vector<Array<int3>> tris;
++  Vector<int3> tri_topology_key; /* verts, corners, faces */
++
++  /** Cache by absolute frame. */
++  Map<int, GhostFrame> frames;
++
++  /** Subdivision cap currently applied to the private scene copy, -1 for "none". */
++  int applied_subdiv_cap = -1;
++
++  int64_t build_count = 0;
++  int64_t rebuild_in_place_count = 0;
++  int64_t topology_changes = 0;
++  double last_build_ms = 0.0;
++  double last_collect_ms = 0.0;
++  int64_t hidden_skipped = 0;
++};
++
++/** Registry of live caches (runtime only, never saved). */
++static Vector<std::unique_ptr<GhostCache>> &caches()
++{
++  static Vector<std::unique_ptr<GhostCache>> g_caches;
++  return g_caches;
++}
++
++/* Test switches, only to demonstrate what happens without a safety measure. */
++static bool env_flag(const char *name)
++{
++  const char *v = getenv(name);
++  return v && v[0] == '1';
++}
++
++/** \} */
++
++/* -------------------------------------------------------------------- */
++/** \name JSON output helper
++ * \{ */
++
++struct Json {
++  std::string s;
++  bool first = true;
++  void sep()
++  {
++    if (!first) {
++      s += ",";
++    }
++    first = false;
++  }
++  void raw(const char *key, const std::string &value)
++  {
++    sep();
++    s += "\"" + std::string(key) + "\":" + value;
++  }
++  void num(const char *key, double v)
++  {
++    char b[64];
++    snprintf(b, sizeof(b), "%.4f", v);
++    raw(key, b);
++  }
++  void integer(const char *key, int64_t v)
++  {
++    raw(key, std::to_string(v));
++  }
++  void boolean(const char *key, bool v)
++  {
++    raw(key, v ? "true" : "false");
++  }
++  void str(const char *key, const std::string &v)
++  {
++    raw(key, "\"" + v + "\"");
++  }
++  void list(const char *key, const Vector<double> &v)
++  {
++    std::string a = "[";
++    for (int64_t i : v.index_range()) {
++      char b[64];
++      snprintf(b, sizeof(b), "%s%.4f", i ? "," : "", v[i]);
++      a += b;
++    }
++    raw(key, a + "]");
++  }
++  std::string done() const
++  {
++    return "{" + s + "}";
++  }
++};
++
++static void write_text(const char *filepath, const std::string &text)
++{
++  printf("GHOSTCACHE %s\n", text.c_str());
++  fflush(stdout);
++  if (filepath && filepath[0]) {
++    FILE *f = fopen(filepath, "wb");
++    if (f) {
++      fwrite(text.data(), 1, text.size(), f);
++      fclose(f);
++    }
++  }
++}
++
++/** \} */
++
++/* -------------------------------------------------------------------- */
++/** \name Cache lifetime
++ * \{ */
++
++static void cache_free_graph(GhostCache &cache)
++{
++  if (cache.graph) {
++    DEG_graph_free(cache.graph);
++    cache.graph = nullptr;
++  }
++}
++
++/**
++ * Free every cache. Called from the load / undo / redo / exit hooks, while the Main they were
++ * built for is still alive (so the depsgraph destructor never sees freed data).
++ */
++static void ghost_cache_free_all()
++{
++  Vector<std::unique_ptr<GhostCache>> &list = caches();
++  for (std::unique_ptr<GhostCache> &c : list) {
++    cache_free_graph(*c);
++  }
++  list.clear();
++}
++
++static void ghost_hook_free_all(Main * /*bmain*/,
++                                PointerRNA ** /*pointers*/,
++                                const int /*num*/,
++                                void * /*arg*/)
++{
++  ghost_cache_free_all();
++}
++
++static void ghost_atexit(void * /*user_data*/)
++{
++  ghost_cache_free_all();
++}
++
++static bCallbackFuncStore hook_stores[5];
++static const eCbEvent hook_events[5] = {BKE_CB_EVT_LOAD_PRE,
++                                        BKE_CB_EVT_UNDO_PRE,
++                                        BKE_CB_EVT_REDO_PRE,
++                                        BKE_CB_EVT_EXIT_PRE,
++                                        BKE_CB_EVT_LOAD_FACTORY_STARTUP_POST};
++static bool hooks_registered = false;
++
++/** Registered lazily, the first time a cache is created (no startup code touched). */
++static void ensure_hooks()
++{
++  if (hooks_registered) {
++    return;
++  }
++  hooks_registered = true;
++  if (env_flag("BFA_GHOST_NO_HOOKS")) {
++    return; /* Test switch: show what happens without the hooks. */
++  }
++  for (int i = 0; i < 5; i++) {
++    hook_stores[i].alloc = false;
++    hook_stores[i].func = ghost_hook_free_all;
++    hook_stores[i].arg = nullptr;
++    BKE_callback_add(&hook_stores[i], hook_events[i]);
++  }
++  BKE_blender_atexit_register(ghost_atexit, nullptr);
++}
++
++/** \} */
++
++/* -------------------------------------------------------------------- */
++/** \name Target discovery
++ * \{ */
++
++/** Objects whose evaluation depends on \a armature (transitively), like the Python spike. */
++static void find_dependent_objects(Main *bmain, Object *armature, Vector<Object *> &r_deps)
++{
++  Set<const ID *> dep;
++  dep.add(&armature->id);
++  bool changed = true;
++  while (changed) {
++    changed = false;
++    for (Object &ob : bmain->objects) {
++      if (dep.contains(&ob.id)) {
++        continue;
++      }
++      bool uses_dep = false;
++      BKE_library_foreach_ID_link(
++          bmain,
++          &ob.id,
++          [&](LibraryIDLinkCallbackData *cb_data) -> int {
++            ID *id = *cb_data->id_pointer;
++            if (id && dep.contains(id)) {
++              uses_dep = true;
++              return IDWALK_RET_STOP_ITER;
++            }
++            return IDWALK_RET_NOP;
++          },
++          nullptr,
++          IDWALK_READONLY);
++      if (uses_dep) {
++        dep.add(&ob.id);
++        r_deps.append(&ob);
++        changed = true;
++      }
++    }
++  }
++}
++
++static void cache_collect_targets(GhostCache &cache)
++{
++  const double collect_t0 = BLI_time_now_seconds();
++  cache.targets.clear();
++  Vector<Object *> deps;
++  if (!cache.armature_only) {
++    find_dependent_objects(cache.bmain, cache.armature, deps);
++  }
++  for (Object *ob : deps) {
++    if (ob->type != OB_MESH) {
++      continue;
++    }
++    Base *base = BKE_view_layer_base_find(cache.view_layer, ob);
++    if (!base || !(base->flag & BASE_ENABLED_AND_VISIBLE_IN_DEFAULT_VIEWPORT)) {
++      continue; /* Same filter as the Python spike: visible meshes are ghost targets. */
++    }
++    GhostTarget t;
++    t.ob = ob;
++    t.session_uid = ob->id.session_uid;
++    t.name = ob->id.name + 2;
++    cache.targets.append(t);
++  }
++  std::sort(cache.targets.begin(),
++            cache.targets.end(),
++            [](const GhostTarget &a, const GhostTarget &b) { return a.name < b.name; });
++  cache.tris.clear();
++  cache.tri_topology_key.clear();
++  for (int64_t i = 0; i < cache.targets.size(); i++) {
++    cache.tris.append({});
++    cache.tri_topology_key.append(int3(-1));
++  }
++  cache.last_collect_ms = (BLI_time_now_seconds() - collect_t0) * 1e3;
++}
++
++static void cache_collect_ids(GhostCache &cache)
++{
++  cache.ids.clear();
++  cache.ids.append(&cache.armature->id);
++  for (const GhostTarget &t : cache.targets) {
++    cache.ids.append(&t.ob->id);
++  }
++}
++
++/** \} */
++
++/* -------------------------------------------------------------------- */
++/** \name Build, validate, apply settings
++ * \{ */
++
++/** Build (or rebuild in place) the private graph. */
++static double cache_build_graph(GhostCache &cache, const bool in_place)
++{
++  const double t0 = BLI_time_now_seconds();
++  cache_collect_ids(cache);
++  if (!in_place || !cache.graph) {
++    cache_free_graph(cache);
++    cache.graph = DEG_graph_new(cache.bmain, cache.scene, cache.view_layer, DAG_EVAL_VIEWPORT);
++    /* Without this, hidden objects and disabled modifiers are not evaluated, exactly the objects
++     * and settings a ghost still needs. Same call as the one used for modifier dependencies. */
++    DEG_disable_visibility_optimization(cache.graph);
++    cache.build_count++;
++  }
++  else {
++    cache.rebuild_in_place_count++;
++  }
++  DEG_graph_build_from_ids(cache.graph, cache.ids);
++  cache.applied_subdiv_cap = -1;
++  cache.last_build_ms = (BLI_time_now_seconds() - t0) * 1e3;
++  return cache.last_build_ms;
++}
++
++enum ValidateResult {
++  VALID = 0,
++  NEEDS_REBUILD = 1,
++  DEAD = 2,
++};
++
++static const char *validate_name(const ValidateResult r)
++{
++  return r == VALID ? "valid" : r == NEEDS_REBUILD ? "needs_rebuild" : "dead";
++}
++
++/**
++ * Check the cache against the current Main without touching any pointer that might be freed
++ * (everything is looked up by session uid first). Removes deleted targets.
++ */
++static ValidateResult cache_validate(GhostCache &cache, Main *bmain, bool apply)
++{
++  if (env_flag("BFA_GHOST_NO_VALIDATE")) {
++    return VALID; /* Test switch. */
++  }
++  if (bmain != cache.bmain) {
++    return DEAD;
++  }
++  Scene *scene = nullptr;
++  for (Scene &s : bmain->scenes) {
++    if (&s == cache.scene && s.id.session_uid == cache.scene_uid) {
++      scene = &s;
++    }
++  }
++  if (!scene) {
++    return DEAD;
++  }
++  if (BLI_findindex(&scene->view_layers, cache.view_layer) == -1) {
++    return DEAD;
++  }
++  Map<uint, Object *> objects;
++  for (Object &ob : bmain->objects) {
++    objects.add(ob.id.session_uid, &ob);
++  }
++  Object *arm = objects.lookup_default(cache.armature_uid, nullptr);
++  if (arm != cache.armature || arm == nullptr) {
++    return DEAD;
++  }
++  ValidateResult result = VALID;
++  for (int64_t i = cache.targets.size() - 1; i >= 0; i--) {
++    Object *ob = objects.lookup_default(cache.targets[i].session_uid, nullptr);
++    if (ob != cache.targets[i].ob || ob == nullptr) {
++      result = NEEDS_REBUILD;
++      if (apply) {
++        cache.targets.remove(i);
++        cache.tris.remove(i);
++        cache.tri_topology_key.remove(i);
++      }
++    }
++  }
++  if (cache.graph && DEG_relations_need_update(cache.graph)) {
++    result = NEEDS_REBUILD;
++  }
++  if (!cache.graph) {
++    result = NEEDS_REBUILD;
++  }
++  return result;
++}
++
++/**
++ * Subdivision cap on the evaluated modifiers of the private graph only (the original data is
++ * never touched). Returns true when something changed and the geometry must be re-evaluated.
++ */
++static int cache_apply_cap_on_modifiers(GhostCache &cache, const int cap, const bool tag)
++{
++  int changed_objects = 0;
++  for (const GhostTarget &t : cache.targets) {
++    Object *ob_eval = DEG_get_evaluated(cache.graph, t.ob);
++    if (!ob_eval || ob_eval == t.ob) {
++      continue;
++    }
++    bool changed = false;
++    for (ModifierData &md_eval : ob_eval->modifiers) {
++      if (md_eval.type != eModifierType_Subsurf) {
++        continue;
++      }
++      const ModifierData *md_orig = BKE_modifiers_findby_name(t.ob, md_eval.name);
++      if (!md_orig) {
++        continue;
++      }
++      const short orig_levels = reinterpret_cast<const SubsurfModifierData *>(md_orig)->levels;
++      const short want = cap < 0 ? orig_levels : std::min<short>(orig_levels, short(cap));
++      SubsurfModifierData *smd_eval = reinterpret_cast<SubsurfModifierData *>(&md_eval);
++      if (smd_eval->levels != want) {
++        smd_eval->levels = want;
++        changed = true;
++      }
++    }
++    if (changed) {
++      changed_objects++;
++      if (tag) {
++        DEG_graph_id_tag_update(cache.bmain, cache.graph, &t.ob->id, ID_RECALC_GEOMETRY);
++      }
++    }
++  }
++  return changed_objects;
++}
++
++/**
++ * Subdivision cap on the private scene copy only. The evaluated Scene of this graph is its own
++ * copy, so the user's Scene is never touched. It is rebuilt from the original whenever the
++ * original Scene is tagged, so the setting is re-applied (and the targets re-tagged) when lost.
++ */
++static void cache_apply_subdiv_cap(GhostCache &cache, const int cap, const int first_frame, double &r_evaluate_ms)
++{
++  if (DEG_get_update_count(cache.graph) == 0) {
++    /* The evaluated Scene only exists once the graph has been evaluated: a graph that never was
++     * needs one evaluation first (uncapped), which is the price of the first capped fill. */
++    if (cap < 0) {
++      return;
++    }
++    const double t0 = BLI_time_now_seconds();
++    DEG_evaluate_on_framechange(cache.graph, float(first_frame));
++    r_evaluate_ms += (BLI_time_now_seconds() - t0) * 1e3;
++  }
++  if (!env_flag("BFA_GHOST_CAP_SCENE")) {
++    /* Default: cap the evaluated Subdivision modifiers of the private objects. No tag on
++     * purpose: tagging the geometry makes the depsgraph re-copy the object from the original,
++     * which brings the old level back before the modifiers run (measured). Every fill moves the
++     * time, so the objects a ghost cares about (the ones that deform with the pose) re-evaluate
++     * their modifier stack anyway, with the capped level. Objects whose geometry does not depend
++     * on time keep the level they were last evaluated with. */
++    cache_apply_cap_on_modifiers(cache, cap, false);
++    return;
++  }
++  Scene *scene_eval = DEG_get_evaluated_scene(cache.graph);
++  if (!scene_eval) {
++    return;
++  }
++  const bool wanted = cap >= 0;
++  const bool now = (scene_eval->r.mode & R_SIMPLIFY) != 0;
++  const bool same = (wanted == now) && (!wanted || scene_eval->r.simplify_subsurf == cap) &&
++                    (cache.applied_subdiv_cap == cap);
++  if (same) {
++    return;
++  }
++  if (wanted) {
++    scene_eval->r.mode |= R_SIMPLIFY;
++    scene_eval->r.simplify_subsurf = cap;
++  }
++  else {
++    scene_eval->r.mode &= ~R_SIMPLIFY;
++  }
++  cache.applied_subdiv_cap = cap;
++  /* The meshes were evaluated with the previous setting: re-evaluate their geometry. */
++  for (const GhostTarget &t : cache.targets) {
++    DEG_graph_id_tag_update(cache.bmain, cache.graph, &t.ob->id, ID_RECALC_GEOMETRY);
++  }
++}
++
++/** \} */
++
++/* -------------------------------------------------------------------- */
++/** \name Fill
++ * \{ */
++
++struct FillTimes {
++  double evaluate_ms = 0.0;
++  double extract_ms = 0.0;
++  double build_ms = 0.0;
++  bool rebuilt = false;
++  int64_t verts = 0;
++  /* Debug: was the cap still on the private Scene copy after applying it / after evaluating? */
++  int cap_flag_after_apply = -1;
++  int cap_flag_after_eval = -1;
++};
++
++static void extract_frame(GhostCache &cache, const int frame, const int mode, FillTimes &times)
++{
++  GhostFrame &gf = cache.frames.lookup_or_add_default(frame);
++  gf.frame = frame;
++
++  if (mode & GHOST_FILL_MESH) {
++    gf.meshes = Array<GhostMeshFrame>(cache.targets.size());
++    for (int64_t i : cache.targets.index_range()) {
++      /* Hidden objects stay in the graph (visibility optimization is off) but are not ghosted. */
++      const Base *base = BKE_view_layer_base_find(cache.view_layer, cache.targets[i].ob);
++      if (!base || !(base->flag & BASE_ENABLED_AND_VISIBLE_IN_DEFAULT_VIEWPORT)) {
++        cache.hidden_skipped++;
++        continue;
++      }
++      Object *ob_eval = DEG_get_evaluated(cache.graph, cache.targets[i].ob);
++      Mesh *mesh = ob_eval ? BKE_object_get_evaluated_mesh(ob_eval) : nullptr;
++      if (!mesh) {
++        continue;
++      }
++      BKE_mesh_wrapper_ensure_mdata(mesh);
++      GhostMeshFrame &gm = gf.meshes[i];
++      gm.object_to_world = ob_eval->object_to_world();
++      gm.positions = Array<float3>(mesh->vert_positions());
++      times.verts += gm.positions.size();
++      /* Triangles once per topology (Mask and Geometry Nodes can change it per frame). */
++      const int3 key(int(mesh->verts_num), int(mesh->corners_num), int(mesh->faces_num));
++      if (cache.tri_topology_key[i] != key) {
++        if (cache.tri_topology_key[i].x != -1) {
++          cache.topology_changes++;
++        }
++        const Span<int3> corner_tris = mesh->corner_tris();
++        const Span<int> corner_verts = mesh->corner_verts();
++        Array<int3> vt(corner_tris.size());
++        for (int64_t t : corner_tris.index_range()) {
++          vt[t] = int3(corner_verts[corner_tris[t].x],
++                       corner_verts[corner_tris[t].y],
++                       corner_verts[corner_tris[t].z]);
++        }
++        cache.tris[i] = std::move(vt);
++        cache.tri_topology_key[i] = key;
++      }
++    }
++  }
++
++  if (mode & GHOST_FILL_BONES) {
++    Object *arm_eval = DEG_get_evaluated(cache.graph, cache.armature);
++    if (arm_eval && arm_eval->pose) {
++      const int64_t n = BLI_listbase_count(&arm_eval->pose->chanbase);
++      gf.bone_heads = Array<float3>(n);
++      gf.bone_tails = Array<float3>(n);
++      const float4x4 &mat = arm_eval->object_to_world();
++      int64_t i = 0;
++      for (const bPoseChannel &pchan : arm_eval->pose->chanbase) {
++        gf.bone_heads[i] = math::transform_point(mat, float3(pchan.pose_head));
++        gf.bone_tails[i] = math::transform_point(mat, float3(pchan.pose_tail));
++        i++;
++      }
++    }
++  }
++}
++
++/**
++ * Evaluate the private graph at each frame and store what a ghost needs. Never changes the scene
++ * frame and never touches the main depsgraph.
++ */
++static FillTimes cache_fill(GhostCache &cache,
++                            Main *bmain,
++                            const Span<int> frames,
++                            const int mode,
++                            const int subdiv_cap,
++                            const bool allow_rebuild)
++{
++  FillTimes times;
++  const ValidateResult v = cache_validate(cache, bmain, allow_rebuild);
++  if (v == NEEDS_REBUILD && allow_rebuild) {
++    /* Relations changed (or something was deleted): the set of dependent meshes may have changed
++     * too, so look for them again before rebuilding the graph. */
++    cache_collect_targets(cache);
++    times.build_ms = cache_build_graph(cache, true) + cache.last_collect_ms;
++    times.rebuilt = true;
++    cache.frames.clear();
++  }
++  cache_apply_subdiv_cap(cache, subdiv_cap, frames.is_empty() ? 0 : frames[0], times.evaluate_ms);
++  for (const int frame : frames) {
++    const double t0 = BLI_time_now_seconds();
++    DEG_evaluate_on_framechange(cache.graph, float(frame));
++    const double t1 = BLI_time_now_seconds();
++    extract_frame(cache, frame, mode, times);
++    const double t2 = BLI_time_now_seconds();
++    times.evaluate_ms += (t1 - t0) * 1e3;
++    times.extract_ms += (t2 - t1) * 1e3;
++  }
++  /* Debug: after evaluating, how many objects lost the cap again (their copy was re-made)? */
++  times.cap_flag_after_eval = cache_apply_cap_on_modifiers(cache, subdiv_cap, false);
++  return times;
++}
++
++static GhostCache *cache_find(Main *bmain, const Object *armature, const bool armature_only)
++{
++  for (std::unique_ptr<GhostCache> &c : caches()) {
++    if (c->bmain == bmain && c->armature == armature && c->armature_only == armature_only) {
++      return c.get();
++    }
++  }
++  return nullptr;
++}
++
++static std::unique_ptr<GhostCache> cache_create(Main *bmain,
++                                                Scene *scene,
++                                                ViewLayer *view_layer,
++                                                Object *armature,
++                                                const bool armature_only)
++{
++  std::unique_ptr<GhostCache> c = std::make_unique<GhostCache>();
++  c->armature_only = armature_only;
++  c->bmain = bmain;
++  c->scene = scene;
++  c->scene_uid = scene->id.session_uid;
++  c->view_layer = view_layer;
++  c->armature = armature;
++  c->armature_uid = armature->id.session_uid;
++  c->armature_name = armature->id.name + 2;
++  cache_collect_targets(*c);
++  return c;
++}
++
++/** \} */
++
++/* -------------------------------------------------------------------- */
++/** \name Test operator
++ * \{ */
++
++enum {
++  ACT_BUILD = 0,
++  ACT_FILL = 1,
++  ACT_FRESH = 2,
++  ACT_STATUS = 3,
++  ACT_DUMP = 4,
++  ACT_FREE = 5,
++  ACT_REBUILD = 6,
++};
++
++static const EnumPropertyItem action_items[] = {
++    {ACT_BUILD, "BUILD", 0, "Build", "Create the cache and build its private graph (once)"},
++    {ACT_FILL, "FILL", 0, "Fill", "Evaluate the ghost frames with the graph kept alive"},
++    {ACT_FRESH,
++     "FRESH",
++     0,
++     "Fresh",
++     "Build, fill and free a new graph every time (the motion path way)"},
++    {ACT_STATUS, "STATUS", 0, "Status", "Report the state of the cache and of the main graph"},
++    {ACT_DUMP, "DUMP", 0, "Dump", "Write the cached frames as raw float32 world positions"},
++    {ACT_FREE, "FREE", 0, "Free", "Free this cache, or all caches"},
++    {ACT_REBUILD, "REBUILD", 0, "Rebuild", "Rebuild the graph (in place or from scratch)"},
++    {0, nullptr, 0, nullptr, nullptr},
++};
++
++static const EnumPropertyItem fill_mode_items[] = {
++    {GHOST_FILL_MESH, "MESH", 0, "Mesh", ""},
++    {GHOST_FILL_BONES, "BONES", 0, "Bones", ""},
++    {GHOST_FILL_BOTH, "BOTH", 0, "Both", ""},
++    {0, nullptr, 0, nullptr, nullptr},
++};
++
++static Vector<int> parse_offsets(const std::string &text, const int frame)
++{
++  Vector<int> out;
++  const char *p = text.c_str();
++  while (*p) {
++    char *end = nullptr;
++    const long v = strtol(p, &end, 10);
++    if (end == p) {
++      p++;
++      continue;
++    }
++    out.append(frame + int(v));
++    p = end;
++  }
++  return out;
++}
++
++static void main_graph_info(Json &j, Main * /*bmain*/, Scene *scene, ViewLayer *view_layer)
++{
++  Depsgraph *main_graph = BKE_scene_get_depsgraph(scene, view_layer);
++  j.boolean("main_graph_exists", main_graph != nullptr);
++  if (main_graph) {
++    j.integer("main_graph_update_count", int64_t(DEG_get_update_count(main_graph)));
++    j.boolean("main_graph_relations_need_update", DEG_relations_need_update(main_graph));
++    j.boolean("main_graph_fully_evaluated", DEG_is_fully_evaluated(main_graph));
++  }
++}
++
++static void cache_state_info(Json &j, GhostCache *c)
++{
++  j.boolean("cache_exists", c != nullptr);
++  if (!c) {
++    return;
++  }
++  j.boolean("graph_alive", c->graph != nullptr);
++  j.num("mem_in_use_mib", double(MEM_get_memory_in_use()) / (1024.0 * 1024.0));
++  j.integer("targets", c->targets.size());
++  j.integer("graphs_built", c->build_count);
++  j.integer("rebuilds_in_place", c->rebuild_in_place_count);
++  j.integer("topology_changes", c->topology_changes);
++  j.integer("hidden_skipped", c->hidden_skipped);
++  j.num("last_collect_ms", c->last_collect_ms);
++  j.integer("frames_cached", c->frames.size());
++  if (c->graph) {
++    j.boolean("private_relations_need_update", DEG_relations_need_update(c->graph));
++    j.boolean("private_fully_evaluated", DEG_is_fully_evaluated(c->graph));
++    j.integer("private_update_count", int64_t(DEG_get_update_count(c->graph)));
++    Scene *scene_eval = DEG_get_update_count(c->graph) ? DEG_get_evaluated_scene(c->graph) : nullptr;
++    if (scene_eval) {
++      j.boolean("private_scene_simplify", (scene_eval->r.mode & R_SIMPLIFY) != 0);
++      j.integer("private_scene_simplify_subsurf", scene_eval->r.simplify_subsurf);
++      j.num("private_scene_frame", scene_eval->r.cfra);
++    }
++  }
++  int64_t bytes = 0;
++  for (const GhostFrame &f : c->frames.values()) {
++    for (const GhostMeshFrame &m : f.meshes) {
++      bytes += m.positions.size() * sizeof(float3);
++    }
++    bytes += (f.bone_heads.size() + f.bone_tails.size()) * sizeof(float3);
++  }
++  j.integer("cached_frame_bytes", bytes);
++  int64_t tri_bytes = 0;
++  for (const Array<int3> &t : c->tris) {
++    tri_bytes += t.size() * sizeof(int3);
++  }
++  j.integer("triangle_bytes", tri_bytes);
++}
++
++static void dump_frames(GhostCache &c, const char *filepath, Json &j)
++{
++  Vector<int> keys;
++  for (const int k : c.frames.keys()) {
++    keys.append(k);
++  }
++  for (const int k : keys) {
++    const GhostFrame &gf = c.frames.lookup(k);
++    std::string path = std::string(filepath) + "." + std::to_string(k) + ".bin";
++    FILE *f = fopen(path.c_str(), "wb");
++    if (!f) {
++      continue;
++    }
++    for (const GhostMeshFrame &gm : gf.meshes) {
++      const float4x4 &m = gm.object_to_world;
++      for (const float3 &co : gm.positions) {
++        /* Same arithmetic as the Python reference: double precision, then float32. */
++        float out[3];
++        for (int r = 0; r < 3; r++) {
++          const double v = double(m[0][r]) * double(co.x) + double(m[1][r]) * double(co.y) +
++                           double(m[2][r]) * double(co.z) + double(m[3][r]);
++          out[r] = float(v);
++        }
++        fwrite(out, sizeof(float), 3, f);
++      }
++    }
++    fclose(f);
++    if (!gf.bone_heads.is_empty()) {
++      std::string bpath = std::string(filepath) + "." + std::to_string(k) + ".bones.bin";
++      FILE *fb = fopen(bpath.c_str(), "wb");
++      if (fb) {
++        fwrite(gf.bone_heads.data(), sizeof(float3), gf.bone_heads.size(), fb);
++        fwrite(gf.bone_tails.data(), sizeof(float3), gf.bone_tails.size(), fb);
++        fclose(fb);
++      }
++    }
++  }
++  std::string names = "[";
++  for (int64_t i : c.targets.index_range()) {
++    names += (i ? ",\"" : "\"") + c.targets[i].name + "\"";
++  }
++  j.raw("target_order", names + "]");
++  std::string counts = "[";
++  if (!keys.is_empty()) {
++    const GhostFrame &gf = c.frames.lookup(keys[0]);
++    for (int64_t i : gf.meshes.index_range()) {
++      counts += (i ? "," : "") + std::to_string(gf.meshes[i].positions.size());
++    }
++  }
++  j.raw("vertex_counts", counts + "]");
++}
++
++static wmOperatorStatus ghost_cache_test_exec(bContext *C, wmOperator *op)
++{
++  Main *bmain = CTX_data_main(C);
++  Scene *scene = CTX_data_scene(C);
++  ViewLayer *view_layer = CTX_data_view_layer(C);
++  const int action = RNA_enum_get(op->ptr, "action");
++  const std::string obname = RNA_string_get(op->ptr, "object");
++  const std::string filepath = RNA_string_get(op->ptr, "filepath");
++  const std::string offsets_text = RNA_string_get(op->ptr, "offsets");
++  const int frame = RNA_int_get(op->ptr, "frame");
++  const int mode = RNA_enum_get(op->ptr, "mode");
++  const int reps = max_ii(1, RNA_int_get(op->ptr, "reps"));
++  const int subdiv_cap = RNA_int_get(op->ptr, "subdiv_cap");
++  const bool allow_rebuild = !RNA_boolean_get(op->ptr, "no_rebuild_guard");
++  const bool in_place = RNA_boolean_get(op->ptr, "in_place");
++  const bool armature_only = RNA_boolean_get(op->ptr, "armature_only");
++
++  /* Sweep first: a cache whose character, scene or view layer is gone is freed on the next use
++   * (this is the lazy half of the lifetime handling, the hooks are the eager half). */
++  int purged = 0;
++  for (int64_t i = caches().size() - 1; i >= 0; i--) {
++    if (cache_validate(*caches()[i], bmain, false) == DEAD) {
++      cache_free_graph(*caches()[i]);
++      caches().remove_and_reorder(i);
++      purged++;
++    }
++  }
++
++  Object *armature = nullptr;
++  if (obname == "*") {
++    /* List mode: no object. */
++  }
++  else if (!obname.empty()) {
++    for (Object &ob : bmain->objects) {
++      if (obname == ob.id.name + 2) {
++        armature = &ob;
++      }
++    }
++  }
++  else {
++    armature = CTX_data_active_object(C);
++  }
++
++  Json j;
++  j.integer("action", action);
++  j.integer("purged_dead_caches", purged);
++
++  if (action == ACT_FREE) {
++    const bool all = (obname.empty() || obname == "*") && !armature;
++    int64_t n = caches().size();
++    if (all || !armature) {
++      ghost_cache_free_all();
++    }
++    else {
++      for (int64_t i = caches().size() - 1; i >= 0; i--) {
++        if (caches()[i]->armature == armature) {
++          cache_free_graph(*caches()[i]);
++          caches().remove_and_reorder(i);
++        }
++      }
++    }
++    j.integer("caches_before", n);
++    j.integer("caches_after", caches().size());
++    write_text(filepath.c_str(), j.done());
++    return OPERATOR_FINISHED;
++  }
++
++  if (action == ACT_STATUS && !armature) {
++    /* The armature may be gone: still report on every cache without touching freed data. */
++    j.integer("caches", caches().size());
++    for (std::unique_ptr<GhostCache> &c : caches()) {
++      j.str("validate_all", validate_name(cache_validate(*c, bmain, false)));
++    }
++    main_graph_info(j, bmain, scene, view_layer);
++    write_text(filepath.c_str(), j.done());
++    return OPERATOR_FINISHED;
++  }
++
++  if (!armature || armature->type != OB_ARMATURE) {
++    BKE_report(op->reports, RPT_ERROR, "Needs an armature object");
++    return OPERATOR_CANCELLED;
++  }
++
++  const Vector<int> frames = parse_offsets(offsets_text, frame);
++  GhostCache *cache = cache_find(bmain, armature, armature_only);
++
++  if (action == ACT_FRESH) {
++    /* The motion path way: new cache and graph, fill, free, every time. */
++    Vector<double> build, fill_eval, fill_extract, free_ms, total;
++    Vector<double> mem;
++    int64_t verts = 0;
++    for (int r = 0; r < reps; r++) {
++      const size_t mem0 = MEM_get_memory_in_use();
++      const double t0 = BLI_time_now_seconds();
++      std::unique_ptr<GhostCache> tmp = cache_create(bmain, scene, view_layer, armature, armature_only);
++      const double tb = cache_build_graph(*tmp, false);
++      FillTimes ft = cache_fill(*tmp, bmain, frames, mode, subdiv_cap, true);
++      const size_t mem1 = MEM_get_memory_in_use();
++      const double t1 = BLI_time_now_seconds();
++      cache_free_graph(*tmp);
++      const double t2 = BLI_time_now_seconds();
++      verts = ft.verts / max_ii(1, int(frames.size()));
++      build.append(tb);
++      fill_eval.append(ft.evaluate_ms);
++      fill_extract.append(ft.extract_ms);
++      free_ms.append((t2 - t1) * 1e3);
++      total.append((t1 - t0) * 1e3 + (t2 - t1) * 1e3);
++      mem.append(double(mem1 - mem0) / (1024.0 * 1024.0));
++    }
++    j.list("build_ms", build);
++    j.list("evaluate_ms", fill_eval);
++    j.list("extract_ms", fill_extract);
++    j.list("free_ms", free_ms);
++    j.list("total_ms", total);
++    j.list("mem_mib", mem);
++    j.integer("verts_per_frame", verts);
++    j.integer("ghosts", frames.size());
++    main_graph_info(j, bmain, scene, view_layer);
++    write_text(filepath.c_str(), j.done());
++    return OPERATOR_FINISHED;
++  }
++
++  if (action == ACT_BUILD || action == ACT_REBUILD) {
++    ensure_hooks();
++    const size_t mem0 = MEM_get_memory_in_use();
++    if (!cache) {
++      caches().append(cache_create(bmain, scene, view_layer, armature, armature_only));
++      cache = caches().last().get();
++    }
++    else if (action == ACT_BUILD) {
++      cache_collect_targets(*cache);
++    }
++    const double ms = cache_build_graph(*cache, action == ACT_REBUILD && in_place);
++    j.num("build_ms", ms);
++    j.num("mem_mib", double(MEM_get_memory_in_use() - mem0) / (1024.0 * 1024.0));
++    j.integer("ids_in_graph_request", cache->ids.size());
++    cache_state_info(j, cache);
++    main_graph_info(j, bmain, scene, view_layer);
++    write_text(filepath.c_str(), j.done());
++    return OPERATOR_FINISHED;
++  }
++
++  if (!cache) {
++    BKE_report(op->reports, RPT_ERROR, "No cache: run BUILD first");
++    return OPERATOR_CANCELLED;
++  }
++
++  {
++    /* The character, scene or view layer may be gone: free the cache instead of using it. */
++    const ValidateResult v0 = cache_validate(*cache, bmain, false);
++    if (v0 == DEAD) {
++      cache_free_graph(*cache);
++      for (int64_t i = caches().size() - 1; i >= 0; i--) {
++        if (caches()[i].get() == cache) {
++          caches().remove_and_reorder(i);
++        }
++      }
++      j.boolean("dead", true);
++      j.integer("caches_after", caches().size());
++      write_text(filepath.c_str(), j.done());
++      return OPERATOR_FINISHED;
++    }
++  }
++
++  if (action == ACT_STATUS) {
++    ValidateResult v = cache_validate(*cache, bmain, false);
++    j.str("validate", validate_name(v));
++    cache_state_info(j, cache);
++    main_graph_info(j, bmain, scene, view_layer);
++    write_text(filepath.c_str(), j.done());
++    return OPERATOR_FINISHED;
++  }
++
++  if (action == ACT_DUMP) {
++    dump_frames(*cache, filepath.c_str(), j);
++    cache_state_info(j, cache);
++    write_text((filepath + ".json").c_str(), j.done());
++    return OPERATOR_FINISHED;
++  }
++
++  /* ACT_FILL */
++  Depsgraph *main_graph = BKE_scene_get_depsgraph(scene, view_layer);
++  const int64_t main_count0 = main_graph ? int64_t(DEG_get_update_count(main_graph)) : -1;
++  const bool main_rel0 = main_graph ? DEG_relations_need_update(main_graph) : false;
++  const int frame0 = scene->r.cfra;
++  Vector<double> total, eval, extract, build;
++  int rebuilt_count = 0;
++  int64_t verts = 0;
++  FillTimes last_ft;
++  for (int r = 0; r < reps; r++) {
++    const double t0 = BLI_time_now_seconds();
++    FillTimes ft = cache_fill(*cache, bmain, frames, mode, subdiv_cap, allow_rebuild);
++    total.append((BLI_time_now_seconds() - t0) * 1e3);
++    eval.append(ft.evaluate_ms);
++    extract.append(ft.extract_ms);
++    build.append(ft.build_ms);
++    rebuilt_count += ft.rebuilt ? 1 : 0;
++    last_ft = ft;
++    verts = ft.verts / max_ii(1, int(frames.size()));
++  }
++  j.list("total_ms", total);
++  j.list("evaluate_ms", eval);
++  j.list("extract_ms", extract);
++  j.list("rebuild_ms", build);
++  j.integer("rebuilt", rebuilt_count);
++  j.integer("dbg_cap_after_apply", last_ft.cap_flag_after_apply);
++  j.integer("dbg_cap_after_eval", last_ft.cap_flag_after_eval);
++  j.integer("verts_per_frame", verts);
++  j.integer("ghosts", frames.size());
++  j.boolean("scene_frame_unchanged", scene->r.cfra == frame0);
++  j.integer("main_update_count_delta",
++            main_graph ? int64_t(DEG_get_update_count(main_graph)) - main_count0 : -1);
++  j.boolean("main_relations_need_update_before", main_rel0);
++  j.boolean("main_relations_need_update_after",
++            main_graph ? DEG_relations_need_update(main_graph) : false);
++  cache_state_info(j, cache);
++  write_text(filepath.c_str(), j.done());
++  return OPERATOR_FINISHED;
++}
++
++/** \} */
++
++}  // namespace
++
++void ANIM_OT_bfa_ghost_cache_test(wmOperatorType *ot)
++{
++  ot->name = "Ghost Cache Test";
++  ot->idname = "ANIM_OT_bfa_ghost_cache_test";
++  ot->description =
++      "Prototype for onion skin ghosts (#7176): build, fill and measure a private depsgraph that "
++      "is kept alive per character";
++  ot->exec = ghost_cache_test_exec;
++  ot->flag = OPTYPE_INTERNAL;
++
++  RNA_def_enum(ot->srna, "action", action_items, ACT_STATUS, "Action", "");
++  RNA_def_string(ot->srna, "object", nullptr, 64, "Armature", "Armature object name (default: active)");
++  RNA_def_string_file_path(ot->srna, "filepath", nullptr, 1024, "Result File", "JSON result file");
++  RNA_def_string(ot->srna, "offsets", "-10 -5 5 10 15", 128, "Offsets", "Ghost frame offsets");
++  RNA_def_int(ot->srna, "frame", 20, -100000, 100000, "Frame", "Reference frame", 0, 1000);
++  RNA_def_enum(ot->srna, "mode", fill_mode_items, GHOST_FILL_MESH, "Mode", "What to store");
++  RNA_def_int(ot->srna, "reps", 1, 1, 1000, "Repeats", "Repeat the fill this many times", 1, 20);
++  RNA_def_int(ot->srna,
++              "subdiv_cap",
++              -1,
++              -1,
++              10,
++              "Subdivision Cap",
++              "Cap viewport subdivision on the private copy (-1: none)",
++              -1,
++              6);
++  RNA_def_boolean(ot->srna,
++                  "no_rebuild_guard",
++                  false,
++                  "No Rebuild Guard",
++                  "Test only: evaluate even when the graph needs a rebuild");
++  RNA_def_boolean(ot->srna,
++                  "armature_only",
++                  false,
++                  "Armature Only",
++                  "Private graph with the armature only (bone lines, no meshes)");
++  RNA_def_boolean(ot->srna, "in_place", true, "In Place", "REBUILD: rebuild the live graph in place");
++}
++
++}  // namespace blender
+diff --git a/source/blender/editors/animation/anim_ops.cc b/source/blender/editors/animation/anim_ops.cc
+index 5f37ca21f646..c857e49c65ce 100644
+--- a/source/blender/editors/animation/anim_ops.cc
++++ b/source/blender/editors/animation/anim_ops.cc
+@@ -48,6 +48,7 @@
+ #include "WM_types.hh"
+ 
+ #include "ED_anim_api.hh"
++#include "ED_anim_ghost_cache.hh" /* BFA - onion skin prototype #7176 */
+ #include "ED_anim_transformable.hh"
+ #include "ED_keyframes_keylist.hh"
+ #include "ED_markers.hh"
+@@ -1892,6 +1893,9 @@ void ED_operatortypes_anim()
+ 
+   WM_operatortype_append(ANIM_OT_scene_range_frame);
+ 
++  /* BFA - onion skin prototype #7176: test operator for the kept-alive ghost cache. */
++  WM_operatortype_append(ANIM_OT_bfa_ghost_cache_test);
++
+ #ifndef NDEBUG
+   WM_operatortype_append(ANIM_OT_debug_channel_list);
+ #endif
+diff --git a/source/blender/editors/include/ED_anim_ghost_cache.hh b/source/blender/editors/include/ED_anim_ghost_cache.hh
+new file mode 100644
+index 000000000000..80be8bd311f7
+--- /dev/null
++++ b/source/blender/editors/include/ED_anim_ghost_cache.hh
+@@ -0,0 +1,23 @@
++/* SPDX-FileCopyrightText: 2026 Bforartists Authors
++ *
++ * SPDX-License-Identifier: GPL-2.0-or-later */
++
++/** \file
++ * \ingroup edanimation
++ *
++ * BFA - Prototype for #7176 (onion skin): a runtime-only "ghost cache" per character. It owns a
++ * private depsgraph that is built once and kept alive between fills, so the shape of a character
++ * at other frames can be evaluated without moving the scene frame and without a hidden scene.
++ * Nothing is added to Main and nothing is saved to the file.
++ */
++
++#pragma once
++
++namespace blender {
++
++struct wmOperatorType;
++
++/** Test/benchmark operator (`bpy.ops.anim.bfa_ghost_cache_test`) for the prototype. */
++void ANIM_OT_bfa_ghost_cache_test(wmOperatorType *ot);
++
++}  // namespace blender

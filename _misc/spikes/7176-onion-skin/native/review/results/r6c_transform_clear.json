@@ -1,0 +1,145 @@
+{
+ "steps": [
+  {
+   "diff": 0.0,
+   "eval_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "eval_mat_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "eval_recalc": 0,
+   "orig_scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "step": "baseline"
+  },
+  {
+   "diff": 0.0,
+   "eval_scale": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "eval_mat_scale": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "eval_recalc": 0,
+   "orig_scale": [
+    1.2000000476837158,
+    1.2000000476837158,
+    1.2000000476837158
+   ],
+   "step": "wrap_target_scale_edit_animated_target"
+  },
+  {
+   "diff": 0.0,
+   "eval_scale": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "eval_mat_scale": [
+    1.2,
+    1.2,
+    1.2
+   ],
+   "eval_recalc": 0,
+   "orig_scale": [
+    1.2000000476837158,
+    1.2000000476837158,
+    1.2000000476837158
+   ],
+   "step": "after_removing_target_animation"
+  },
+  {
+   "diff": 0.0,
+   "eval_scale": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "eval_mat_scale": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "eval_recalc": 0,
+   "orig_scale": [
+    1.399999976158142,
+    1.399999976158142,
+    1.399999976158142
+   ],
+   "step": "wrap_target_scale_edit_static_target"
+  },
+  {
+   "diff": 0.0,
+   "eval_scale": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "eval_mat_scale": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "eval_recalc": 0,
+   "orig_scale": [
+    1.399999976158142,
+    1.399999976158142,
+    1.399999976158142
+   ],
+   "step": "wrap_target_location_edit_static_target"
+  },
+  {
+   "diff": 0.0,
+   "eval_scale": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "eval_mat_scale": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "eval_recalc": 0,
+   "orig_scale": [
+    1.399999976158142,
+    1.399999976158142,
+    1.399999976158142
+   ],
+   "step": "rig_object_location_edit"
+  },
+  {
+   "diff": 0.0,
+   "eval_scale": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "eval_mat_scale": [
+    1.4,
+    1.4,
+    1.4
+   ],
+   "eval_recalc": 0,
+   "orig_scale": [
+    1.399999976158142,
+    1.399999976158142,
+    1.399999976158142
+   ],
+   "step": "body_object_scale_edit"
+  }
+ ],
+ "clear_recalc": "1"
+}

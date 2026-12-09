@@ -1,0 +1,27 @@
+{
+ "key": "bodymech",
+ "case": "delete_armature",
+ "hooks_off": false,
+ "validate_off": false,
+ "steps": [
+  {
+   "exact_max_diff": 0.0,
+   "step": "baseline"
+  },
+  {
+   "caches": 0,
+   "step": "status_no_armature"
+  },
+  {
+   "ret": [
+    "ERROR"
+   ],
+   "error": "Error: Needs an armature object",
+   "step": "fill_object_gone"
+  },
+  {
+   "caches": 0,
+   "step": "status_after"
+  }
+ ]
+}

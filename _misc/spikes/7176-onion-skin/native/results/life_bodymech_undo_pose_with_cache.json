@@ -1,0 +1,27 @@
+{
+ "key": "bodymech",
+ "case": "undo_pose_with_cache",
+ "hooks_off": false,
+ "validate_off": false,
+ "steps": [
+  {
+   "exact_max_diff": 0.0,
+   "step": "baseline"
+  },
+  {
+   "caches": 0,
+   "step": "undo_0"
+  },
+  {
+   "caches": 0,
+   "step": "undo_1"
+  },
+  {
+   "caches": 0,
+   "step": "undo_2"
+  },
+  {
+   "step": "done"
+  }
+ ]
+}

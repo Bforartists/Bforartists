@@ -1,0 +1,30 @@
+{
+ "key": "sky",
+ "case": "key_edit",
+ "hooks_off": false,
+ "validate_off": false,
+ "steps": [
+  {
+   "exact_max_diff": 0.0,
+   "step": "baseline"
+  },
+  {
+   "private_fully_evaluated": false,
+   "validate": "valid",
+   "relations_need_update": false,
+   "step": "after_key_edit_status"
+  },
+  {
+   "rebuilt": 0,
+   "exact_max_diff": {
+    "10": 0.0,
+    "15": 0.0,
+    "25": 0.0,
+    "30": 0.0,
+    "35": 0.0
+   },
+   "changed_vs_before": 0.017534149810671806,
+   "step": "fill_after_key_edit"
+  }
+ ]
+}

@@ -1,0 +1,23 @@
+{
+ "key": "bodymech",
+ "case": "new_dependent",
+ "hooks_off": false,
+ "validate_off": false,
+ "steps": [
+  {
+   "exact_max_diff": 0.0,
+   "step": "baseline"
+  },
+  {
+   "targets": 1,
+   "relations_need_update": true,
+   "step": "status_after_new_dependent"
+  },
+  {
+   "rebuilt": 1,
+   "targets": 2,
+   "collect_ms": 0.2663,
+   "step": "fill"
+  }
+ ]
+}

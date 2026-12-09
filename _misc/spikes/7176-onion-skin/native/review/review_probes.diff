@@ -1,0 +1,376 @@
+--- review/anim_ghost_cache.cc.orig	2026-12-06 17:02:12.043755800 -0500
++++ src/source/blender/editors/animation/anim_ghost_cache.cc	2026-12-06 17:11:52.889823200 -0500
+@@ -33,9 +33,11 @@
+ #include "BLI_set.hh"
+ #include "BLI_string.hh"
+ #include "BLI_time.hh"
++#include "BLI_utildefines.hh"
+ #include "BLI_vector.hh"
+ 
+ #include "DNA_action_types.h"
++#include "DNA_anim_types.h"
+ #include "DNA_armature_types.h"
+ #include "DNA_layer_types.h"
+ #include "DNA_mesh_types.h"
+@@ -107,6 +109,10 @@
+   Scene *scene = nullptr;
+   uint scene_uid = 0;
+   ViewLayer *view_layer = nullptr;
++  /* REVIEW probe: name kept so the view layer can be found again after memfile undo. */
++  std::string view_layer_name;
++  /* REVIEW probe: several caches per character, to measure the cost of N kept graphs. */
++  int slot = 0;
+   Object *armature = nullptr;
+   uint armature_uid = 0;
+   std::string armature_name;
+@@ -259,7 +265,96 @@
+   ghost_cache_free_all();
+ }
+ 
+-static bCallbackFuncStore hook_stores[5];
++/* REVIEW probe: statistics of the "ride the undo" variant. */
++static int64_t g_ride_count = 0;
++static double g_ride_last_ms = 0.0;
++static int64_t g_ride_last_tagged = 0;
++static int64_t g_ride_last_freed = 0;
++static int64_t g_ride_last_targets_dropped = 0;
++
++/**
++ * REVIEW probe (BFA_GHOST_RIDE_UNDO=1): keep the graph across memfile undo instead of freeing it,
++ * the way the window depsgraphs survive undo (BKE_scene_undo_depsgraphs_extract/restore +
++ * DEG_graph_replace_owners + DEG_graph_tag_relations_update). Memfile undo keeps every ID that
++ * exists in both states at its address and session uid, but always makes a new Main, and the
++ * scene's sub-data (view layers) is re-allocated when the scene changed. The undo-time update tags
++ * were sent to the graphs registered under the NEW Main while this graph was still registered
++ * under the old one, so they are replayed here from the original IDs' recalc flags.
++ */
++static void ghost_hook_undo_post(Main *bmain,
++                                 PointerRNA ** /*pointers*/,
++                                 const int /*num*/,
++                                 void * /*arg*/)
++{
++  const double t0 = BLI_time_now_seconds();
++  g_ride_last_tagged = 0;
++  g_ride_last_freed = 0;
++  g_ride_last_targets_dropped = 0;
++  Vector<std::unique_ptr<GhostCache>> &list = caches();
++  Map<uint, Object *> objects;
++  for (Object &ob : bmain->objects) {
++    objects.add(ob.id.session_uid, &ob);
++  }
++  for (int64_t i = list.size() - 1; i >= 0; i--) {
++    GhostCache &c = *list[i];
++    Scene *scene = nullptr;
++    for (Scene &s : bmain->scenes) {
++      if (s.id.session_uid == c.scene_uid) {
++        scene = &s;
++      }
++    }
++    ViewLayer *view_layer = scene ? BKE_view_layer_find(scene, c.view_layer_name.c_str()) :
++                                    nullptr;
++    Object *arm = objects.lookup_default(c.armature_uid, nullptr);
++    if (!scene || !view_layer || !arm || !c.graph) {
++      /* Freeing is safe: the depsgraph destructor never reads the original IDs. */
++      cache_free_graph(c);
++      list.remove_and_reorder(i);
++      g_ride_last_freed++;
++      continue;
++    }
++    for (int64_t t = c.targets.size() - 1; t >= 0; t--) {
++      Object *ob = objects.lookup_default(c.targets[t].session_uid, nullptr);
++      if (ob == nullptr) {
++        c.targets.remove(t);
++        c.tris.remove(t);
++        c.tri_topology_key.remove(t);
++        g_ride_last_targets_dropped++;
++      }
++      else {
++        c.targets[t].ob = ob;
++      }
++    }
++    c.bmain = bmain;
++    c.scene = scene;
++    c.view_layer = view_layer;
++    c.armature = arm;
++    DEG_graph_replace_owners(c.graph, bmain, scene, view_layer);
++    DEG_graph_tag_relations_update(c.graph);
++    /* Replay the undo-time tags. Original IDs keep their user-edit recalc flags until an active
++     * graph clears them, which has not happened yet at UNDO_POST. */
++    ID *id;
++    FOREACH_MAIN_ID_BEGIN (bmain, id) {
++      if (id->recalc != 0 && !env_flag("BFA_GHOST_RIDE_NO_REPLAY")) {
++        DEG_graph_id_tag_update(bmain, c.graph, id, id->recalc | ID_RECALC_SYNC_TO_EVAL);
++        g_ride_last_tagged++;
++      }
++    }
++    FOREACH_MAIN_ID_END;
++    c.frames.clear();
++  }
++  g_ride_count++;
++  g_ride_last_ms = (BLI_time_now_seconds() - t0) * 1e3;
++}
++
++static void ghost_hook_noop(Main * /*bmain*/,
++                            PointerRNA ** /*pointers*/,
++                            const int /*num*/,
++                            void * /*arg*/)
++{
++}
++
++static bCallbackFuncStore hook_stores[7];
+ static const eCbEvent hook_events[5] = {BKE_CB_EVT_LOAD_PRE,
+                                         BKE_CB_EVT_UNDO_PRE,
+                                         BKE_CB_EVT_REDO_PRE,
+@@ -277,12 +372,24 @@
+   if (env_flag("BFA_GHOST_NO_HOOKS")) {
+     return; /* Test switch: show what happens without the hooks. */
+   }
++  const bool ride = env_flag("BFA_GHOST_RIDE_UNDO");
+   for (int i = 0; i < 5; i++) {
+     hook_stores[i].alloc = false;
+-    hook_stores[i].func = ghost_hook_free_all;
++    const bool is_undo_pre = ELEM(hook_events[i], BKE_CB_EVT_UNDO_PRE, BKE_CB_EVT_REDO_PRE);
++    hook_stores[i].func = (ride && is_undo_pre) ? ghost_hook_noop : ghost_hook_free_all;
+     hook_stores[i].arg = nullptr;
+     BKE_callback_add(&hook_stores[i], hook_events[i]);
+   }
++  if (ride) {
++    hook_stores[5].alloc = false;
++    hook_stores[5].func = ghost_hook_undo_post;
++    hook_stores[5].arg = nullptr;
++    BKE_callback_add(&hook_stores[5], BKE_CB_EVT_UNDO_POST);
++    hook_stores[6].alloc = false;
++    hook_stores[6].func = ghost_hook_undo_post;
++    hook_stores[6].arg = nullptr;
++    BKE_callback_add(&hook_stores[6], BKE_CB_EVT_REDO_POST);
++  }
+   BKE_blender_atexit_register(ghost_atexit, nullptr);
+ }
+ 
+@@ -568,8 +675,56 @@
+   /* Debug: was the cap still on the private Scene copy after applying it / after evaluating? */
+   int cap_flag_after_apply = -1;
+   int cap_flag_after_eval = -1;
++  /* REVIEW probes, one entry per ghost frame. */
++  Vector<double> dbg_scene_cfra;
++  Vector<double> dbg_scene_simplify;
++  Vector<double> dbg_verts;
++  Vector<double> dbg_eval_ms;
++  /* Which scene the first driver variable of the first target points to, in the private graph:
++   * "eval" (this graph's scene copy), "orig" (the user's scene), "other", or "none". */
++  std::string dbg_driver_scene = "none";
++  double dbg_driver_value = 0.0;
++  int64_t dbg_prewarm = 0;
+ };
+ 
++static void debug_after_frame(GhostCache &cache, FillTimes &times)
++{
++  if (DEG_get_update_count(cache.graph) == 0) {
++    return;
++  }
++  Scene *scene_eval = DEG_get_evaluated_scene(cache.graph);
++  times.dbg_scene_cfra.append(scene_eval ? double(scene_eval->r.cfra) : -1.0);
++  times.dbg_scene_simplify.append(scene_eval ? double((scene_eval->r.mode & R_SIMPLIFY) != 0) :
++                                               -1.0);
++  int64_t verts = 0;
++  for (const GhostTarget &t : cache.targets) {
++    Object *ob_eval = DEG_get_evaluated(cache.graph, t.ob);
++    if (!ob_eval) {
++      continue;
++    }
++    if (const Mesh *mesh = BKE_object_get_evaluated_mesh(ob_eval)) {
++      verts += mesh->verts_num;
++    }
++    if (times.dbg_driver_scene == "none" && ob_eval->adt) {
++      for (FCurve &fcu : ob_eval->adt->drivers) {
++        if (!fcu.driver) {
++          continue;
++        }
++        for (DriverVar &dvar : fcu.driver->variables) {
++          ID *tid = dvar.targets[0].id;
++          if (tid && GS(tid->name) == ID_SCE) {
++            times.dbg_driver_scene = (tid == &scene_eval->id)  ? "eval" :
++                                     (tid == &cache.scene->id) ? "orig" :
++                                                                 "other";
++            times.dbg_driver_value = double(reinterpret_cast<Scene *>(tid)->r.cfra);
++          }
++        }
++      }
++    }
++  }
++  times.dbg_verts.append(double(verts));
++}
++
+ static void extract_frame(GhostCache &cache, const int frame, const int mode, FillTimes &times)
+ {
+   GhostFrame &gf = cache.frames.lookup_or_add_default(frame);
+@@ -653,24 +808,58 @@
+     cache.frames.clear();
+   }
+   cache_apply_subdiv_cap(cache, subdiv_cap, frames.is_empty() ? 0 : frames[0], times.evaluate_ms);
++  /* REVIEW probe (BFA_GHOST_CLEAR_RECALC=1): nobody clears the evaluated IDs' recalc flags of an
++   * inactive graph, so depsgraph_ensure_view_layer() re-copies the Scene from the original on
++   * every evaluation (its ID_RECALC_SYNC_TO_EVAL bit never goes away), which puts the user's frame
++   * back into the private scene copy after DEG_evaluate_on_framechange() set the ghost frame.
++   * Clearing the flags after each evaluation, plus one extra evaluation whenever the scene copy is
++   * about to be re-made, keeps the ghost frame in the private scene copy. */
++  const bool clear_recalc = env_flag("BFA_GHOST_CLEAR_RECALC");
+   for (const int frame : frames) {
+     const double t0 = BLI_time_now_seconds();
++    if (clear_recalc) {
++      const bool never = DEG_get_update_count(cache.graph) == 0;
++      if (never || (DEG_get_evaluated_scene(cache.graph)->id.recalc & ID_RECALC_SYNC_TO_EVAL)) {
++        DEG_evaluate_on_framechange(cache.graph, float(frame));
++        DEG_ids_clear_recalc(cache.graph, false);
++        times.dbg_prewarm++;
++        if (env_flag("BFA_GHOST_CAP_SCENE")) {
++          double dummy = 0.0;
++          cache_apply_subdiv_cap(cache, subdiv_cap, frame, dummy);
++        }
++      }
++    }
+     DEG_evaluate_on_framechange(cache.graph, float(frame));
++    if (clear_recalc) {
++      DEG_ids_clear_recalc(cache.graph, false);
++    }
+     const double t1 = BLI_time_now_seconds();
+     extract_frame(cache, frame, mode, times);
+     const double t2 = BLI_time_now_seconds();
+     times.evaluate_ms += (t1 - t0) * 1e3;
+     times.extract_ms += (t2 - t1) * 1e3;
++    times.dbg_eval_ms.append((t1 - t0) * 1e3);
++    if (env_flag("BFA_GHOST_DEBUG_FRAMES")) {
++      debug_after_frame(cache, times);
++    }
+   }
+   /* Debug: after evaluating, how many objects lost the cap again (their copy was re-made)? */
+   times.cap_flag_after_eval = cache_apply_cap_on_modifiers(cache, subdiv_cap, false);
+   return times;
+ }
+ 
+-static GhostCache *cache_find(Main *bmain, const Object *armature, const bool armature_only)
+-{
++static GhostCache *cache_find(Main *bmain,
++                              const Object *armature,
++                              const bool armature_only,
++                              const int slot)
++{
++  /* REVIEW probe: BFA_GHOST_FIND_ANY_MAIN=1 finds a cache built for a Main that is gone, to show
++   * what a kept graph does when nothing re-owns or frees it. */
++  const bool any_main = env_flag("BFA_GHOST_FIND_ANY_MAIN");
+   for (std::unique_ptr<GhostCache> &c : caches()) {
+-    if (c->bmain == bmain && c->armature == armature && c->armature_only == armature_only) {
++    if ((any_main || c->bmain == bmain) && c->armature == armature &&
++        c->armature_only == armature_only && c->slot == slot)
++    {
+       return c.get();
+     }
+   }
+@@ -681,14 +870,17 @@
+                                                 Scene *scene,
+                                                 ViewLayer *view_layer,
+                                                 Object *armature,
+-                                                const bool armature_only)
++                                                const bool armature_only,
++                                                const int slot = 0)
+ {
+   std::unique_ptr<GhostCache> c = std::make_unique<GhostCache>();
+   c->armature_only = armature_only;
++  c->slot = slot;
+   c->bmain = bmain;
+   c->scene = scene;
+   c->scene_uid = scene->id.session_uid;
+   c->view_layer = view_layer;
++  c->view_layer_name = view_layer->name;
+   c->armature = armature;
+   c->armature_uid = armature->id.session_uid;
+   c->armature_name = armature->id.name + 2;
+@@ -871,6 +1063,7 @@
+   const bool allow_rebuild = !RNA_boolean_get(op->ptr, "no_rebuild_guard");
+   const bool in_place = RNA_boolean_get(op->ptr, "in_place");
+   const bool armature_only = RNA_boolean_get(op->ptr, "armature_only");
++  const int slot = RNA_int_get(op->ptr, "slot");
+ 
+   /* Sweep first: a cache whose character, scene or view layer is gone is freed on the next use
+    * (this is the lazy half of the lifetime handling, the hooks are the eager half). */
+@@ -901,6 +1094,13 @@
+   Json j;
+   j.integer("action", action);
+   j.integer("purged_dead_caches", purged);
++  j.integer("caches_total", caches().size());
++  j.integer("ride_count", g_ride_count);
++  j.num("ride_last_ms", g_ride_last_ms);
++  j.integer("ride_last_tagged", g_ride_last_tagged);
++  j.integer("ride_last_freed", g_ride_last_freed);
++  j.integer("ride_last_targets_dropped", g_ride_last_targets_dropped);
++  j.str("main_ptr", std::to_string(uintptr_t(bmain)));
+ 
+   if (action == ACT_FREE) {
+     const bool all = (obname.empty() || obname == "*") && !armature;
+@@ -939,7 +1139,7 @@
+   }
+ 
+   const Vector<int> frames = parse_offsets(offsets_text, frame);
+-  GhostCache *cache = cache_find(bmain, armature, armature_only);
++  GhostCache *cache = cache_find(bmain, armature, armature_only, slot);
+ 
+   if (action == ACT_FRESH) {
+     /* The motion path way: new cache and graph, fill, free, every time. */
+@@ -981,7 +1181,7 @@
+     ensure_hooks();
+     const size_t mem0 = MEM_get_memory_in_use();
+     if (!cache) {
+-      caches().append(cache_create(bmain, scene, view_layer, armature, armature_only));
++      caches().append(cache_create(bmain, scene, view_layer, armature, armature_only, slot));
+       cache = caches().last().get();
+     }
+     else if (action == ACT_BUILD) {
+@@ -1022,6 +1222,24 @@
+   if (action == ACT_STATUS) {
+     ValidateResult v = cache_validate(*cache, bmain, false);
+     j.str("validate", validate_name(v));
++    /* REVIEW probe: evaluated state of any object in the private graph. */
++    const std::string dbg_name = RNA_string_get(op->ptr, "debug_object");
++    if (!dbg_name.empty() && cache->graph && DEG_get_update_count(cache->graph)) {
++      for (Object &ob : bmain->objects) {
++        if (dbg_name == ob.id.name + 2) {
++          Object *ob_eval = DEG_get_evaluated(cache->graph, &ob);
++          j.boolean("dbg_obj_in_graph", ob_eval != nullptr && ob_eval != &ob);
++          if (ob_eval && ob_eval != &ob) {
++            const float4x4 m = ob_eval->object_to_world();
++            j.list("dbg_obj_eval_loc", {m[3][0], m[3][1], m[3][2]});
++            j.list("dbg_obj_eval_scale_prop", {ob_eval->scale[0], ob_eval->scale[1], ob_eval->scale[2]});
++            j.list("dbg_obj_eval_matrix_scale",
++                   {math::length(m.x_axis()), math::length(m.y_axis()), math::length(m.z_axis())});
++            j.integer("dbg_obj_eval_recalc", ob_eval->id.recalc);
++          }
++        }
++      }
++    }
+     cache_state_info(j, cache);
+     main_graph_info(j, bmain, scene, view_layer);
+     write_text(filepath.c_str(), j.done());
+@@ -1062,6 +1280,13 @@
+   j.integer("rebuilt", rebuilt_count);
+   j.integer("dbg_cap_after_apply", last_ft.cap_flag_after_apply);
+   j.integer("dbg_cap_after_eval", last_ft.cap_flag_after_eval);
++  j.list("dbg_scene_cfra", last_ft.dbg_scene_cfra);
++  j.list("dbg_scene_simplify", last_ft.dbg_scene_simplify);
++  j.list("dbg_verts", last_ft.dbg_verts);
++  j.list("dbg_eval_ms", last_ft.dbg_eval_ms);
++  j.str("dbg_driver_scene", last_ft.dbg_driver_scene);
++  j.num("dbg_driver_scene_cfra", last_ft.dbg_driver_value);
++  j.integer("dbg_prewarm", last_ft.dbg_prewarm);
+   j.integer("verts_per_frame", verts);
+   j.integer("ghosts", frames.size());
+   j.boolean("scene_frame_unchanged", scene->r.cfra == frame0);
+@@ -1116,6 +1341,9 @@
+                   "Armature Only",
+                   "Private graph with the armature only (bone lines, no meshes)");
+   RNA_def_boolean(ot->srna, "in_place", true, "In Place", "REBUILD: rebuild the live graph in place");
++  RNA_def_int(ot->srna, "slot", 0, 0, 64, "Slot", "REVIEW: extra caches per character", 0, 64);
++  RNA_def_string(
++      ot->srna, "debug_object", nullptr, 64, "Debug Object", "REVIEW: STATUS reports this object");
+ }
+ 
+ }  // namespace blender

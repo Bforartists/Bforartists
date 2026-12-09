@@ -1,0 +1,283 @@
+{
+ "key": "sky",
+ "case": "cap_scene",
+ "steps": [
+  {
+   "total_ms": [
+    85.7446
+   ],
+   "rebuilt": 0,
+   "verts_per_frame": 24796,
+   "dbg_scene_cfra": [
+    10.0,
+    15.0,
+    25.0,
+    30.0,
+    35.0
+   ],
+   "dbg_scene_simplify": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "dbg_verts": [
+    24796.0,
+    24796.0,
+    24796.0,
+    24796.0,
+    24796.0
+   ],
+   "dbg_eval_ms": [
+    49.0603,
+    4.2304,
+    3.715,
+    5.6588,
+    3.9329
+   ],
+   "dbg_driver_scene": "none",
+   "dbg_driver_scene_cfra": 0.0,
+   "_error": null,
+   "step": "uncapped"
+  },
+  {
+   "total_ms": [
+    6.7325
+   ],
+   "rebuilt": 0,
+   "verts_per_frame": 3739,
+   "dbg_scene_cfra": [
+    10.0,
+    15.0,
+    25.0,
+    30.0,
+    35.0
+   ],
+   "dbg_scene_simplify": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "dbg_verts": [
+    3739.0,
+    3739.0,
+    3739.0,
+    3739.0,
+    3739.0
+   ],
+   "dbg_eval_ms": [
+    1.9428,
+    0.7755,
+    1.7532,
+    1.0365,
+    0.5858
+   ],
+   "dbg_driver_scene": "none",
+   "dbg_driver_scene_cfra": 0.0,
+   "_error": null,
+   "step": "capped_1"
+  },
+  {
+   "total_ms": [
+    3.7475
+   ],
+   "rebuilt": 0,
+   "verts_per_frame": 3739,
+   "dbg_scene_cfra": [
+    10.0,
+    15.0,
+    25.0,
+    30.0,
+    35.0
+   ],
+   "dbg_scene_simplify": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "dbg_verts": [
+    3739.0,
+    3739.0,
+    3739.0,
+    3739.0,
+    3739.0
+   ],
+   "dbg_eval_ms": [
+    1.1249,
+    0.6168,
+    0.5345,
+    0.56,
+    0.6917
+   ],
+   "dbg_driver_scene": "none",
+   "dbg_driver_scene_cfra": 0.0,
+   "_error": null,
+   "step": "capped_2"
+  },
+  {
+   "n": 31,
+   "step": "targets_with_subsurf"
+  },
+  {
+   "total_ms": [
+    3.8584
+   ],
+   "rebuilt": 0,
+   "verts_per_frame": 3739,
+   "dbg_scene_cfra": [
+    10.0,
+    15.0,
+    25.0,
+    30.0,
+    35.0
+   ],
+   "dbg_scene_simplify": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "dbg_verts": [
+    3739.0,
+    3739.0,
+    3739.0,
+    3739.0,
+    3739.0
+   ],
+   "dbg_eval_ms": [
+    1.1373,
+    0.5995,
+    0.5606,
+    0.5894,
+    0.7393
+   ],
+   "dbg_driver_scene": "none",
+   "dbg_driver_scene_cfra": 0.0,
+   "_error": null,
+   "step": "capped_after_object_tag"
+  },
+  {
+   "total_ms": [
+    3.6341
+   ],
+   "rebuilt": 0,
+   "verts_per_frame": 3739,
+   "dbg_scene_cfra": [
+    10.0,
+    15.0,
+    25.0,
+    30.0,
+    35.0
+   ],
+   "dbg_scene_simplify": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "dbg_verts": [
+    3739.0,
+    3739.0,
+    3739.0,
+    3739.0,
+    3739.0
+   ],
+   "dbg_eval_ms": [
+    0.9628,
+    0.6391,
+    0.5578,
+    0.5337,
+    0.7333
+   ],
+   "dbg_driver_scene": "none",
+   "dbg_driver_scene_cfra": 0.0,
+   "_error": null,
+   "step": "capped_next_fill"
+  },
+  {
+   "total_ms": [
+    4.4928
+   ],
+   "rebuilt": 0,
+   "verts_per_frame": 3739,
+   "dbg_scene_cfra": [
+    10.0,
+    15.0,
+    25.0,
+    30.0,
+    35.0
+   ],
+   "dbg_scene_simplify": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "dbg_verts": [
+    3739.0,
+    3739.0,
+    3739.0,
+    3739.0,
+    3739.0
+   ],
+   "dbg_eval_ms": [
+    1.4125,
+    0.6489,
+    0.5848,
+    0.9934,
+    0.6329
+   ],
+   "dbg_driver_scene": "none",
+   "dbg_driver_scene_cfra": 0.0,
+   "_error": null,
+   "step": "capped_after_modifier_ui_flag_edit"
+  },
+  {
+   "total_ms": [
+    5.9193
+   ],
+   "rebuilt": 0,
+   "verts_per_frame": 3739,
+   "dbg_scene_cfra": [
+    10.0,
+    15.0,
+    25.0,
+    30.0,
+    35.0
+   ],
+   "dbg_scene_simplify": [
+    1.0,
+    1.0,
+    1.0,
+    1.0,
+    1.0
+   ],
+   "dbg_verts": [
+    3739.0,
+    3739.0,
+    3739.0,
+    3739.0,
+    3739.0
+   ],
+   "dbg_eval_ms": [
+    2.5177,
+    0.9859,
+    0.8359,
+    0.6613,
+    0.6241
+   ],
+   "dbg_driver_scene": "none",
+   "dbg_driver_scene_cfra": 0.0,
+   "_error": null,
+   "step": "capped_after_scene_tag"
+  }
+ ]
+}

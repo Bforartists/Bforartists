@@ -1,0 +1,345 @@
+{
+ "key": "S",
+ "file": "char_S.blend",
+ "rig": "rig",
+ "bones": 706,
+ "targets": [
+  "character"
+ ],
+ "main_catchup_baseline_ms": 0.009600014891475439,
+ "build_first_detail": {
+  "action": 0,
+  "purged_dead_caches": 0,
+  "build_ms": 17.6615,
+  "mem_mib": 6.3816,
+  "ids_in_graph_request": 2,
+  "cache_exists": true,
+  "graph_alive": true,
+  "mem_in_use_mib": 31.7496,
+  "targets": 1,
+  "graphs_built": 1,
+  "rebuilds_in_place": 0,
+  "topology_changes": 0,
+  "hidden_skipped": 0,
+  "last_collect_ms": 0.0896,
+  "frames_cached": 0,
+  "private_relations_need_update": false,
+  "private_fully_evaluated": false,
+  "private_update_count": 0,
+  "cached_frame_bytes": 0,
+  "triangle_bytes": 0,
+  "main_graph_exists": true,
+  "main_graph_update_count": 3,
+  "main_graph_relations_need_update": false,
+  "main_graph_fully_evaluated": true,
+  "_wall_ms": 18.84759997483343,
+  "_ret": [
+   "FINISHED"
+  ]
+ },
+ "build_ms_first": 17.6615,
+ "build_ms_median_rest": 16.6808,
+ "build_ms_all": [
+  17.6615,
+  16.2158,
+  18.5958,
+  17.1078,
+  15.7757,
+  16.6808
+ ],
+ "build_mem_mib": 6.3816,
+ "first_fill": {
+  "action": 1,
+  "purged_dead_caches": 0,
+  "total_ms": [
+   16.9816
+  ],
+  "evaluate_ms": [
+   16.1883
+  ],
+  "extract_ms": [
+   0.788
+  ],
+  "rebuild_ms": [
+   0.0
+  ],
+  "rebuilt": 0,
+  "dbg_cap_after_apply": -1,
+  "dbg_cap_after_eval": 0,
+  "verts_per_frame": 24976,
+  "ghosts": 5,
+  "scene_frame_unchanged": true,
+  "main_update_count_delta": 0,
+  "main_relations_need_update_before": false,
+  "main_relations_need_update_after": false,
+  "cache_exists": true,
+  "graph_alive": true,
+  "mem_in_use_mib": 36.0763,
+  "targets": 1,
+  "graphs_built": 1,
+  "rebuilds_in_place": 0,
+  "topology_changes": 0,
+  "hidden_skipped": 0,
+  "last_collect_ms": 0.0698,
+  "frames_cached": 5,
+  "private_relations_need_update": false,
+  "private_fully_evaluated": true,
+  "private_update_count": 8,
+  "private_scene_simplify": false,
+  "private_scene_simplify_subsurf": 6,
+  "private_scene_frame": 20.0,
+  "cached_frame_bytes": 1498560,
+  "triangle_bytes": 568704,
+  "_wall_ms": 18.583299999590963,
+  "_ret": [
+   "FINISHED"
+  ]
+ },
+ "later_fills_total_ms": [
+  6.0329,
+  5.9704,
+  5.5355,
+  5.6079,
+  5.5083,
+  5.4425,
+  5.6308,
+  5.3941,
+  5.4117,
+  5.5117,
+  7.2498,
+  5.2996
+ ],
+ "later_fills_median_ms": 5.5236,
+ "later_fill_eval_median_ms": 5.39755,
+ "later_fill_extract_median_ms": 0.09425,
+ "later_fill_detail": {
+  "action": 1,
+  "purged_dead_caches": 0,
+  "rebuild_ms": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "rebuilt": 0,
+  "dbg_cap_after_apply": -1,
+  "dbg_cap_after_eval": 0,
+  "verts_per_frame": 24976,
+  "ghosts": 5,
+  "scene_frame_unchanged": true,
+  "main_update_count_delta": 0,
+  "main_relations_need_update_before": false,
+  "main_relations_need_update_after": false,
+  "cache_exists": true,
+  "graph_alive": true,
+  "mem_in_use_mib": 36.077,
+  "targets": 1,
+  "graphs_built": 1,
+  "rebuilds_in_place": 0,
+  "topology_changes": 0,
+  "hidden_skipped": 0,
+  "last_collect_ms": 0.0698,
+  "frames_cached": 5,
+  "private_relations_need_update": false,
+  "private_fully_evaluated": true,
+  "private_update_count": 68,
+  "private_scene_simplify": false,
+  "private_scene_simplify_subsurf": 6,
+  "private_scene_frame": 20.0,
+  "cached_frame_bytes": 1498560,
+  "triangle_bytes": 568704,
+  "_wall_ms": 70.62949996907264,
+  "_ret": [
+   "FINISHED"
+  ]
+ },
+ "scrub_fill_ms": [
+  8.441,
+  10.3855,
+  8.0361,
+  8.3574,
+  6.5647,
+  6.654,
+  7.0916,
+  7.7138
+ ],
+ "scrub_fill_median_ms": 7.87495,
+ "bones_only_median_ms": 6.226,
+ "handlers_during_fills": {
+  "pre": 0,
+  "post": 0,
+  "dg_pre": 0,
+  "dg_post": 0
+ },
+ "main_catchup_after_fills_ms": 0.03190001007169485,
+ "main_info_after_fill": {
+  "scene_frame_unchanged": true,
+  "main_update_count_delta": 0,
+  "main_relations_need_update_before": false,
+  "main_relations_need_update_after": false
+ },
+ "scene_frame_after": 20,
+ "exact_vs_playhead_max_diff": {
+  "10": 0.0,
+  "15": 0.0,
+  "25": 0.0,
+  "30": 0.0,
+  "35": 0.0
+ },
+ "pose_edit_bone": [
+  "hand_ik.L",
+  0.2669100761413574,
+  "location",
+  1,
+  0.3
+ ],
+ "status_after_pose_edit": {
+  "private_fully_evaluated": false,
+  "private_relations_need_update": false,
+  "validate": "valid"
+ },
+ "fill_after_pose_edit_ms": 12.3942,
+ "fill_after_pose_edit_rebuilt": 0,
+ "pose_edit_seen_by_cache_max_diff": {
+  "10": 0.0,
+  "15": 0.0,
+  "25": 0.0,
+  "30": 0.0,
+  "35": 0.0
+ },
+ "fresh": {
+  "action": 2,
+  "purged_dead_caches": 0,
+  "build_ms": [
+   17.7728,
+   14.726,
+   16.0673,
+   15.7219,
+   19.7947,
+   18.3221
+  ],
+  "evaluate_ms": [
+   12.7474,
+   9.706,
+   10.4765,
+   11.1907,
+   20.3073,
+   13.3743
+  ],
+  "extract_ms": [
+   1.4869,
+   0.6509,
+   0.6021,
+   0.7482,
+   0.5427,
+   0.4206
+  ],
+  "free_ms": [
+   4.4382,
+   3.2909,
+   4.2182,
+   4.6143,
+   4.4491,
+   4.2113
+  ],
+  "total_ms": [
+   36.5482,
+   28.4756,
+   31.4664,
+   32.3724,
+   45.2139,
+   36.4542
+  ],
+  "mem_mib": [
+   10.708,
+   10.708,
+   10.708,
+   10.708,
+   10.708,
+   10.708
+  ],
+  "verts_per_frame": 24976,
+  "ghosts": 5,
+  "main_graph_exists": true,
+  "main_graph_update_count": 194,
+  "main_graph_relations_need_update": false,
+  "main_graph_fully_evaluated": true,
+  "_wall_ms": 211.88790001906455,
+  "_ret": [
+   "FINISHED"
+  ]
+ },
+ "fresh_total_median_ms": 32.3724,
+ "fresh_total_first_ms": 36.5482,
+ "fresh_build_median_ms": 16.0673,
+ "fresh_fill_median_ms": 11.9389,
+ "fresh_mem_mib": 10.708,
+ "rebuild_in_place_ms": [
+  20.3848,
+  18.5414,
+  17.4328,
+  18.9609,
+  16.8839
+ ],
+ "rebuild_in_place_median_ms": 18.5414,
+ "rebuild_from_scratch_ms": [
+  22.6402,
+  18.6738,
+  19.8098,
+  22.5656,
+  17.6332
+ ],
+ "nocap_median_ms": 9.85125,
+ "nocap_verts_per_frame": 24976,
+ "cap0_first_ms": 13.0065,
+ "cap0_median_ms": 9.4929,
+ "cap0_verts_per_frame": 24976,
+ "cap0_private_scene": {
+  "private_scene_simplify": false,
+  "private_scene_simplify_subsurf": 6
+ },
+ "user_scene_simplify_untouched": [
+  false,
+  6
+ ],
+ "cap0_vs_uncapped_truth": {
+  "10": 0.0,
+  "15": 0.0,
+  "25": 0.0,
+  "30": 0.0,
+  "35": 0.0
+ },
+ "cap0_vs_simplified_truth_max_diff": {
+  "10": 0.0,
+  "15": 0.0,
+  "25": 0.0,
+  "30": 0.0,
+  "35": 0.0
+ },
+ "cap_removed_median_ms": 7.84675,
+ "cap_removed_verts": 24976,
+ "private_scene_after_user_scene_edit": {
+  "private_scene_simplify": false,
+  "private_scene_simplify_subsurf": 0
+ },
+ "cap_reapplied_after_scene_edit": {
+  "private_scene_simplify": false,
+  "private_scene_simplify_subsurf": 0,
+  "verts_per_frame": 24976
+ },
+ "fill_after_scene_edit_with_cap_ms": 7.8828,
+ "cache_state": {
+  "cached_frame_bytes": 9975216,
+  "triangle_bytes": 568704,
+  "frames_cached": 33,
+  "targets": 1
+ }
+}
