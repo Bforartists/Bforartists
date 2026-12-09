@@ -1,0 +1,408 @@
+{
+ "run": true,
+ "chains": [
+  {
+   "owner": "Leg_IK_Left",
+   "constraint": "IK",
+   "use_stretch": false,
+   "chain": [
+    [
+     "Leg_IK_Left",
+     0.0
+    ],
+    [
+     "UpLeg_IK_Left",
+     0.0
+    ]
+   ],
+   "can_change_length": false
+  },
+  {
+   "owner": "Leg_IK_Right",
+   "constraint": "IK",
+   "use_stretch": false,
+   "chain": [
+    [
+     "Leg_IK_Right",
+     0.0
+    ],
+    [
+     "UpLeg_IK_Right",
+     0.0
+    ]
+   ],
+   "can_change_length": false
+  },
+  {
+   "owner": "ForeArm_IK_Left",
+   "constraint": "IK",
+   "use_stretch": false,
+   "chain": [
+    [
+     "ForeArm_IK_Left",
+     0.0
+    ],
+    [
+     "Arm_IK_Left",
+     0.0
+    ]
+   ],
+   "can_change_length": false
+  },
+  {
+   "owner": "ForeArm_IK_Right",
+   "constraint": "IK",
+   "use_stretch": false,
+   "chain": [
+    [
+     "ForeArm_IK_Right",
+     0.0
+    ],
+    [
+     "Arm_IK_Right",
+     0.0
+    ]
+   ],
+   "can_change_length": false
+  }
+ ],
+ "any_can_change_length": false,
+ "how_off": "Mixamo control rig: no stretch. IK constraints have use_stretch off, chain 2, ik_stretch 0 on every bone; nothing to switch off.",
+ "animations": {
+  "moderate (targets moved up to 0.04 height)": {
+   "joints_mm_max": 0.0,
+   "worst_frame": 1,
+   "mesh_mm_max": 0.0,
+   "frames_changed_over_1mm": 0,
+   "frames": 30,
+   "restored_difference_mm": 0.0,
+   "per_frame": [
+    {
+     "frame": 1,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 2,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 3,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 4,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 5,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 6,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 7,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 8,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 9,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 10,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 11,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 12,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 13,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 14,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 15,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 16,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 17,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 18,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 19,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 20,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 21,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 22,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 23,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 24,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 25,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 26,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 27,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 28,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 29,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 30,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    }
+   ]
+  },
+  "large (targets moved up to 0.08 height)": {
+   "joints_mm_max": 0.0,
+   "worst_frame": 1,
+   "mesh_mm_max": 0.0,
+   "frames_changed_over_1mm": 0,
+   "frames": 30,
+   "restored_difference_mm": 0.0,
+   "per_frame": [
+    {
+     "frame": 1,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 2,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 3,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 4,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 5,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 6,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 7,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 8,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 9,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 10,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 11,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 12,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 13,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 14,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 15,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 16,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 17,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 18,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 19,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 20,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 21,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 22,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 23,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 24,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 25,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 26,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 27,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 28,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 29,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 30,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    }
+   ]
+  }
+ },
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "mixamo__biped_light.blend",
+  "height_m": 1.8539999276399612,
+  "height_rig_m": 1.8539999276399612,
+  "code_dir": "<work>/engines/mixamo/code",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "rig_tests_py_sha256": "bbe5a33bc56a4c172068544000b3efd1aca71ac0d34b86325410745a6ea81fb9",
+  "map": "mixamo__biped_light.json",
+  "map_sha256": "a4f445103b8a37bafbd6c31b8d61659d5b95589430d3dc4949ca6a8fde3a5263",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

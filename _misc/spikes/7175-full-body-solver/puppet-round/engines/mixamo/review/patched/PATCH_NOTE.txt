@@ -1,0 +1,2 @@
+patched copy of frozen puppet.py: REVIEW lines only, enabled by RV_FIX_TR / RV_FIX_LOC env vars
+2b9863ee0ef5052885cc54abe78a6a5690df526eaef9e1f808f4f062476c2617 *puppet.py

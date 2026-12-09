@@ -1,0 +1,76 @@
+check for Jack Controls: 24 poses, 48 joints, height 20.038
+  joints_pos_err_median_pct      17.4616
+  joints_pos_err_p90_pct         29.8018
+  joints_pos_err_max_pct         30.9942
+  joints_over_1pct               36
+  joints_over_3pct               30
+  rot_err_median_deg             32.3573
+  rot_err_max_deg                174.2781
+  vertex_err_max_pct             31.95
+  vertex_err_p99_pct             30.7119
+  vertex_err_mean_pct            1.4004
+  ignored_bones_max_stray_pct    30.3684
+  evaluations                    52
+  restore_error_world_units      0.0
+  seconds                        0.38
+  worst vertex: {'index': 847, 'pose': 20, 'joint': 39, 'joint_name': 'DEF-palm.04.R'}
+  group random amp 0.10    {'poses': 8, 'joint_pos_err_median_pct': 1.454320691419075, 'joint_pos_err_max_pct': 4.5594696741304, 'joints_over_1pct': 29}
+  group random amp 0.20    {'poses': 8, 'joint_pos_err_median_pct': 5.026750562942212, 'joint_pos_err_max_pct': 14.499177493254622, 'joints_over_1pct': 32}
+  group random amp 0.35    {'poses': 8, 'joint_pos_err_median_pct': 17.461583336318103, 'joint_pos_err_max_pct': 30.994207751528368, 'joints_over_1pct': 36}
+  median_pose_worst_joint_err_pct                      2.222
+  poses_with_any_joint_over_1pct                       14
+  poses_with_any_joint_over_3pct                       10
+  joint_err_median_over_poses__median_over_joints_pct  0.379
+  joint_err_median_over_poses__max_over_joints_pct     0.991
+  joints_median_err_over_1pct                          0
+  vertex_err_median_pose_max_pct                       2.678
+  worst-joint error per pose (% h): [0.57, 0.88, 8.59, 0.9, 5.48, 17.38, 0.26, 1.19, 12.76, 1.68, 14.5, 18.59, 4.56, 2.76, 6.49, 0.13, 0.36, 2.99, 0.71, 0.65, 30.99, 0.46, 0.7, 7.13]
+joint, kind, bones, pos err max/mean (%% height), pivot err max, rot err max/mean (deg), flagged non-rigid
+  [39] DEF-palm.04.R              digit   1   30.99   2.04    30.99    174.3   11.5   
+  [29] DEF-hand.R                 end     3   30.65   2.07    30.33     81.2    8.8   NR
+  [40] DEF-f_pinky.01.R           digit   1   30.42   1.94    30.42    105.9    7.3   
+  [28] DEF-forearm.R              limb    2   30.33   2.00    15.14     17.6    3.5   NR
+  [41] DEF-f_pinky.02.R           digit   1   29.91   1.93    29.91    102.3    7.2   
+  [36] DEF-palm.02.R              digit   1   29.76   1.96    29.76    118.7   10.2   
+  [37] DEF-f_middle.01.R          digit   1   29.66   1.90    29.42     31.5    7.0   
+  [38] DEF-f_middle.02.R          digit   1   29.33   1.90    29.19     24.2    4.8   
+  [30] DEF-palm.01.R              digit   1   29.09   1.98    29.09     51.6    8.9   
+  [31] DEF-f_index.01.R           digit   1   29.04   1.92    28.91     35.2    9.1   
+  [32] DEF-f_index.02.R           digit   1   28.92   1.93    28.89     51.0    6.5   
+  [34] DEF-thumb.01.R             digit   1   28.87   1.97    28.23     73.6   11.4   
+  [33] DEF-f_index.03.R           digit   1   28.85   1.94    28.84     60.0    7.6   
+  [35] DEF-thumb.02.R             digit   1   26.03   1.65    25.61     76.4    7.3   
+  [23] DEF-palm.04.L              digit   1   18.59   4.03    18.36     43.8   11.0   
+  [24] DEF-f_pinky.01.L           digit   1   18.37   3.97    18.27     56.8   12.5   
+  [25] DEF-f_pinky.02.L           digit   1   18.21   3.97    18.16     72.3   13.6   
+  [12] DEF-forearm.L              limb    2   17.81   3.89     8.88     23.0    4.0   NR
+  [13] DEF-hand.L                 end     3   17.81   3.92    17.81     74.9   13.5   NR
+  [18] DEF-thumb.01.L             digit   1   17.73   4.18    17.13     71.7   30.7   
+  [22] DEF-f_middle.02.L          digit   1   17.68   3.90    17.63     33.8    9.0   
+  [21] DEF-f_middle.01.L          digit   1   17.63   3.88    17.55     39.9   14.0   
+  [20] DEF-palm.02.L              digit   1   17.62   3.92    17.53     53.9   13.3   
+  [17] DEF-f_index.03.L           digit   1   17.46   3.94    17.46     71.1   13.4   
+  [16] DEF-f_index.02.L           digit   1   17.46   3.91    17.45     60.5   14.1   
+  [15] DEF-f_index.01.L           digit   1   17.45   3.89    17.23     33.2   13.1   
+  [14] DEF-palm.01.L              digit   1   17.26   3.93    17.18     73.7   13.5   
+  [19] DEF-thumb.02.L             digit   1   16.01   3.45    15.98     59.9   18.1   
+  [27] DEF-upper_arm.R            limb    2   15.14   1.02     0.00      2.2    0.2   NR
+  [11] DEF-upper_arm.L            limb    2    8.88   1.94     0.00      1.7    0.4   NR
+  [4] DEF-foot.L                 limb    1    2.99   0.80     2.89     18.3    5.6   
+  [3] DEF-shin.L                 limb    2    2.89   0.71     1.44      5.1    1.8   NR
+  [46] DEF-foot.R                 tail    1    2.84   0.56     2.45     20.4    4.5   
+  [45] DEF-shin.R                 tail    2    2.45   0.49     1.22      6.6    2.0   NR
+  [2] DEF-thigh.L                limb    2    1.44   0.34     0.00      0.3    0.1   NR
+  [44] DEF-thigh.R                tail    2    1.22   0.23     0.00      0.3    0.1   NR
+  [5] DEF-toe.L                  end     1    0.78   0.22     0.73     17.0    4.0   
+  [47] DEF-toe.R                  end     1    0.63   0.12     0.59     11.3    1.9   
+  [42] DEF-spine.004              spine   2    0.05   0.01     0.00      4.2    1.1   NR
+  [43] DEF-spine.006              head    1    0.01   0.00     0.01      0.1    0.0   
+  [9] DEF-spine.003              spine   1    0.00   0.00     0.00      0.0    0.0   NR
+  [10] DEF-shoulder.L             limb    1    0.00   0.00     0.00      0.0    0.0   
+  [26] DEF-shoulder.R             limb    1    0.00   0.00     0.00      0.0    0.0   
+  [8] DEF-spine.002              spine   1    0.00   0.00     0.00      0.0    0.0   NR
+  [7] DEF-spine.001              spine   1    0.00   0.00     0.00      0.0    0.0   NR
+  [1] DEF-pelvis.L               spine   1    0.00   0.00     0.00      0.0    0.0   NR
+  [6] DEF-spine                  spine   1    0.00   0.00     0.00      0.0    0.0   NR
+  [0] DEF-pelvis.R               root    1    0.00   0.00     0.00      0.0    0.0   NR

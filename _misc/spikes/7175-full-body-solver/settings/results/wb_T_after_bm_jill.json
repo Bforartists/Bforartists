@@ -1,0 +1,73 @@
+{
+ "key": "bm_jill",
+ "setting": "after",
+ "settings": {
+  "limits": "anat_ankle",
+  "ankle_dorsi": 45.0,
+  "class": "M2DLS2",
+  "solver": {
+   "scheme": "soft",
+   "w_pin": 3000.0,
+   "w_drag": 30.0
+  }
+ },
+ "write_mode": "stable",
+ "blender": "5.4.0 Alpha",
+ "build": "C:\\3D_Stuff\\bfa_build_windows_Release_x64_vc17_Release\\bin\\bforartists.exe",
+ "opened_via": "open_mainfile (isolated in memory)",
+ "armature": "Jill Controls",
+ "K": "0.090272814",
+ "locked_joints": [],
+ "mesh": {
+  "objects": 1,
+  "vertices_selected": 3068,
+  "vertices_attributed": 3100,
+  "skipped_meshes": [],
+  "n_skipped": 0,
+  "joints_with_dominant_vertices": [
+   "clav_L",
+   "clav_R",
+   "farm_L",
+   "farm_R",
+   "foot_L",
+   "foot_R",
+   "hand_L",
+   "hand_R",
+   "head",
+   "hips",
+   "neck",
+   "shin_L",
+   "shin_R",
+   "spine1",
+   "spine2",
+   "spine3",
+   "thigh_L",
+   "thigh_R",
+   "toe_L",
+   "toe_R",
+   "uarm_L",
+   "uarm_R"
+  ]
+ },
+ "runs": [
+  {
+   "drag": "D1",
+   "passes_per_step": 4.0,
+   "solver_iters": {
+    "mean": 6.37,
+    "max": 8
+   },
+   "solver_rejected_mean": 5.127,
+   "solver_capped_pct": 0.0,
+   "ms": {
+    "solve_median": 3.191,
+    "write_update_median": 11.031,
+    "total_median": 14.355,
+    "total_p95": 16.137,
+    "total_median_min_of_runs": 14.355,
+    "runs": 5
+   },
+   "reach_ratio_max": 0.9993
+  }
+ ]
+}

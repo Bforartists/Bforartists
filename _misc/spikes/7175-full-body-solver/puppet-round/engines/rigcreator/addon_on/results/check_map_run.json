@@ -1,0 +1,476 @@
+{
+ "problems": [
+  "FK control rot_spine_DOWN.002 for joint hips: the deform joint toe_end_R ends 289.4 mm from the puppet (wrong control, gain or axis)",
+  "FK control rot_spine_UP.001 for joint spine2: the deform joint hand_end_R ends 226.2 mm from the puppet (wrong control, gain or axis)",
+  "FK control rot_spine_UP.002 for joint spine3: the deform joint hand_end_R ends 219.1 mm from the puppet (wrong control, gain or axis)",
+  "FK control shoulder_L for joint clav_L: the deform joint hand_end_L ends 188.4 mm from the puppet (wrong control, gain or axis)",
+  "FK control fk_arm_L.001 for joint uarm_L: the deform joint hand_end_L ends 159.8 mm from the puppet (wrong control, gain or axis)",
+  "FK control fk_arm_L.002 for joint farm_L: the deform joint hand_end_L ends 28.7 mm from the puppet (wrong control, gain or axis)",
+  "FK control fk_arm_L.003 for joint hand_L: the deform joint hand_end_L ends 8.9 mm from the puppet (wrong control, gain or axis)",
+  "FK control fk_leg_L.001 for joint thigh_L: the deform joint toe_end_L ends 277.8 mm from the puppet (wrong control, gain or axis)",
+  "FK control fk_leg_L.002 for joint shin_L: the deform joint toe_end_L ends 155.8 mm from the puppet (wrong control, gain or axis)",
+  "FK control fk_leg_L.003 for joint foot_L: the deform joint toe_end_L ends 73.0 mm from the puppet (wrong control, gain or axis)",
+  "FK control fk_leg_L.004 for joint toe_L: the deform joint toe_end_L ends 25.4 mm from the puppet (wrong control, gain or axis)",
+  "FK control shoulder_R for joint clav_R: the deform joint hand_end_R ends 188.4 mm from the puppet (wrong control, gain or axis)",
+  "FK control fk_arm_R.001 for joint uarm_R: the deform joint hand_end_R ends 159.8 mm from the puppet (wrong control, gain or axis)",
+  "FK control fk_arm_R.002 for joint farm_R: the deform joint hand_end_R ends 77.8 mm from the puppet (wrong control, gain or axis)",
+  "FK control fk_arm_R.003 for joint hand_R: the deform joint hand_end_R ends 8.9 mm from the puppet (wrong control, gain or axis)",
+  "FK control fk_leg_R.001 for joint thigh_R: the deform joint toe_end_R ends 277.8 mm from the puppet (wrong control, gain or axis)",
+  "FK control fk_leg_R.002 for joint shin_R: the deform joint toe_end_R ends 155.8 mm from the puppet (wrong control, gain or axis)",
+  "FK control fk_leg_R.003 for joint foot_R: the deform joint toe_end_R ends 73.0 mm from the puppet (wrong control, gain or axis)",
+  "FK control fk_leg_R.004 for joint toe_R: the deform joint toe_end_R ends 25.4 mm from the puppet (wrong control, gain or axis)",
+  "FK fit reach: 367.7 mm at hand_end_L (expect < 1 mm)",
+  "FK fit crouch: 38.2 mm at shin_R (expect < 1 mm)",
+  "FK fit step: 225.0 mm at toe_end_L (expect < 1 mm)"
+ ],
+ "notes": [
+  "hinge joint farm_L: its control fk_arm_L.002 does not turn it",
+  "hinge joint shin_L: its control fk_leg_L.002 does not turn it",
+  "hinge joint toe_L: its control fk_leg_L.004 does not turn it",
+  "hinge joint farm_R: its control fk_arm_R.002 does not turn it",
+  "hinge joint shin_R: its control fk_leg_R.002 does not turn it",
+  "hinge joint toe_R: its control fk_leg_R.004 does not turn it",
+  "limb arm_L: no pole enable property in the map (optional)",
+  "limb leg_L: no pole enable property in the map (optional)",
+  "limb arm_R: no pole enable property in the map (optional)",
+  "limb leg_R: no pole enable property in the map (optional)"
+ ],
+ "skeleton": {
+  "n_joints": 27,
+  "dof": 57,
+  "height_m": 1.7879999428987503,
+  "scale": 0.9459459217819007,
+  "K": 1.0,
+  "forward": [
+   0.0,
+   -0.9999999999978814,
+   0.0
+  ],
+  "lateral": [
+   0.9999999999978814,
+   0.0,
+   -0.0
+  ],
+  "tips": [
+   "head_end",
+   "hand_end_L",
+   "toe_end_L",
+   "hand_end_R",
+   "toe_end_R"
+  ],
+  "hinges": [
+   "farm_L",
+   "shin_L",
+   "toe_L",
+   "farm_R",
+   "shin_R",
+   "toe_R"
+  ]
+ },
+ "rest_vs_deform_mm": {
+  "max": 0.4444590558277897,
+  "worst": "farm_L"
+ },
+ "fk_single_joint": [
+  {
+   "joint": "hips",
+   "control": "rot_spine_DOWN.002",
+   "gain": 1.0,
+   "worst_mm": 289.3601642001021,
+   "worst_joint": "toe_end_R"
+  },
+  {
+   "joint": "spine2",
+   "control": "rot_spine_UP.001",
+   "gain": 1.0,
+   "worst_mm": 226.17811811092696,
+   "worst_joint": "hand_end_R"
+  },
+  {
+   "joint": "spine3",
+   "control": "rot_spine_UP.002",
+   "gain": 1.0,
+   "worst_mm": 219.13727443616384,
+   "worst_joint": "hand_end_R"
+  },
+  {
+   "joint": "neck",
+   "control": "neck",
+   "gain": 1.0,
+   "worst_mm": 0.4446999738382023,
+   "worst_joint": "farm_L"
+  },
+  {
+   "joint": "head",
+   "control": "head",
+   "gain": 1.0,
+   "worst_mm": 0.4446999738382023,
+   "worst_joint": "farm_L"
+  },
+  {
+   "joint": "clav_L",
+   "control": "shoulder_L",
+   "gain": 1.0,
+   "worst_mm": 188.43946878595466,
+   "worst_joint": "hand_end_L"
+  },
+  {
+   "joint": "uarm_L",
+   "control": "fk_arm_L.001",
+   "gain": 1.0,
+   "worst_mm": 159.8277631186681,
+   "worst_joint": "hand_end_L"
+  },
+  {
+   "joint": "farm_L",
+   "control": "fk_arm_L.002",
+   "gain": 1.0,
+   "worst_mm": 28.666841472251352,
+   "worst_joint": "hand_end_L"
+  },
+  {
+   "joint": "hand_L",
+   "control": "fk_arm_L.003",
+   "gain": 1.0,
+   "worst_mm": 8.891928881812404,
+   "worst_joint": "hand_end_L"
+  },
+  {
+   "joint": "thigh_L",
+   "control": "fk_leg_L.001",
+   "gain": 1.0,
+   "worst_mm": 277.7797617836352,
+   "worst_joint": "toe_end_L"
+  },
+  {
+   "joint": "shin_L",
+   "control": "fk_leg_L.002",
+   "gain": 1.0,
+   "worst_mm": 155.80558365371652,
+   "worst_joint": "toe_end_L"
+  },
+  {
+   "joint": "foot_L",
+   "control": "fk_leg_L.003",
+   "gain": 1.0,
+   "worst_mm": 73.00591092027312,
+   "worst_joint": "toe_end_L"
+  },
+  {
+   "joint": "toe_L",
+   "control": "fk_leg_L.004",
+   "gain": 1.0,
+   "worst_mm": 25.40482023284942,
+   "worst_joint": "toe_end_L"
+  },
+  {
+   "joint": "clav_R",
+   "control": "shoulder_R",
+   "gain": 1.0,
+   "worst_mm": 188.4400465412247,
+   "worst_joint": "hand_end_R"
+  },
+  {
+   "joint": "uarm_R",
+   "control": "fk_arm_R.001",
+   "gain": 1.0,
+   "worst_mm": 159.82714533223754,
+   "worst_joint": "hand_end_R"
+  },
+  {
+   "joint": "farm_R",
+   "control": "fk_arm_R.002",
+   "gain": 1.0,
+   "worst_mm": 77.7621826158999,
+   "worst_joint": "hand_end_R"
+  },
+  {
+   "joint": "hand_R",
+   "control": "fk_arm_R.003",
+   "gain": 1.0,
+   "worst_mm": 8.89168362236571,
+   "worst_joint": "hand_end_R"
+  },
+  {
+   "joint": "thigh_R",
+   "control": "fk_leg_R.001",
+   "gain": 1.0,
+   "worst_mm": 277.77977866607677,
+   "worst_joint": "toe_end_R"
+  },
+  {
+   "joint": "shin_R",
+   "control": "fk_leg_R.002",
+   "gain": 1.0,
+   "worst_mm": 155.80563257494657,
+   "worst_joint": "toe_end_R"
+  },
+  {
+   "joint": "foot_R",
+   "control": "fk_leg_R.003",
+   "gain": 1.0,
+   "worst_mm": 73.00608509519571,
+   "worst_joint": "toe_end_R"
+  },
+  {
+   "joint": "toe_R",
+   "control": "fk_leg_R.004",
+   "gain": 1.0,
+   "worst_mm": 25.405008085775165,
+   "worst_joint": "toe_end_R"
+  }
+ ],
+ "hinge_axes": [
+  {
+   "joint": "farm_L",
+   "control": "fk_arm_L.002",
+   "per_axis": [
+    {
+     "control_axis": "X",
+     "joint_turn_deg": 0.0,
+     "world_axis": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "control_axis": "Y",
+     "locked": true
+    },
+    {
+     "control_axis": "Z",
+     "locked": true
+    }
+   ],
+   "note": "the control does not turn this joint (shared or wrong control)"
+  },
+  {
+   "joint": "shin_L",
+   "control": "fk_leg_L.002",
+   "per_axis": [
+    {
+     "control_axis": "X",
+     "joint_turn_deg": 0.0,
+     "world_axis": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "control_axis": "Y",
+     "locked": true
+    },
+    {
+     "control_axis": "Z",
+     "locked": true
+    }
+   ],
+   "note": "the control does not turn this joint (shared or wrong control)"
+  },
+  {
+   "joint": "toe_L",
+   "control": "fk_leg_L.004",
+   "per_axis": [
+    {
+     "control_axis": "X",
+     "joint_turn_deg": 0.0,
+     "world_axis": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "control_axis": "Y",
+     "joint_turn_deg": 0.0,
+     "world_axis": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "control_axis": "Z",
+     "joint_turn_deg": 0.0,
+     "world_axis": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "note": "the control does not turn this joint (shared or wrong control)"
+  },
+  {
+   "joint": "farm_R",
+   "control": "fk_arm_R.002",
+   "per_axis": [
+    {
+     "control_axis": "X",
+     "joint_turn_deg": 0.0,
+     "world_axis": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "control_axis": "Y",
+     "locked": true
+    },
+    {
+     "control_axis": "Z",
+     "locked": true
+    }
+   ],
+   "note": "the control does not turn this joint (shared or wrong control)"
+  },
+  {
+   "joint": "shin_R",
+   "control": "fk_leg_R.002",
+   "per_axis": [
+    {
+     "control_axis": "X",
+     "joint_turn_deg": 0.0,
+     "world_axis": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "control_axis": "Y",
+     "locked": true
+    },
+    {
+     "control_axis": "Z",
+     "locked": true
+    }
+   ],
+   "note": "the control does not turn this joint (shared or wrong control)"
+  },
+  {
+   "joint": "toe_R",
+   "control": "fk_leg_R.004",
+   "per_axis": [
+    {
+     "control_axis": "X",
+     "joint_turn_deg": 0.0,
+     "world_axis": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "control_axis": "Y",
+     "joint_turn_deg": 0.0,
+     "world_axis": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    {
+     "control_axis": "Z",
+     "joint_turn_deg": 0.0,
+     "world_axis": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   ],
+   "note": "the control does not turn this joint (shared or wrong control)"
+  }
+ ],
+ "fixed_joints_with_control": [],
+ "switches": [],
+ "fit_fk": [
+  {
+   "pose": "reach",
+   "joint_max_mm": 367.6504836658888,
+   "worst": "hand_end_L",
+   "angle_max": 53.976558314752864,
+   "updates": 2,
+   "settled": true,
+   "ratio_min": 0.9792464965288895,
+   "control_residual_max_mm": 0.004198674423872314,
+   "residual_worst": "fk_leg_L.004"
+  },
+  {
+   "pose": "crouch",
+   "joint_max_mm": 38.245948609395235,
+   "worst": "shin_R",
+   "angle_max": 4.8399463613092095,
+   "updates": 2,
+   "settled": true,
+   "ratio_min": 0.9563150068296958,
+   "control_residual_max_mm": 0.0014127051041436087,
+   "residual_worst": "fk_leg_L.003"
+  },
+  {
+   "pose": "step",
+   "joint_max_mm": 225.04591027843506,
+   "worst": "toe_end_L",
+   "angle_max": 16.17903041516761,
+   "updates": 2,
+   "settled": true,
+   "ratio_min": 0.9999966373436987,
+   "control_residual_max_mm": 0.003993820442638973,
+   "residual_worst": "fk_leg_L.004"
+  }
+ ],
+ "written_controls_without_parent_or_with_constraints": [
+  {
+   "control": "rot_spine_DOWN.002",
+   "parent": "rot_spine_DOWN.001",
+   "constraints": [
+    "COPY_ROTATION"
+   ],
+   "local_location": true,
+   "parent_like": [
+    "COPY_ROTATION"
+   ]
+  },
+  {
+   "control": "rot_spine_UP.001",
+   "parent": "shoulders",
+   "constraints": [
+    "COPY_ROTATION"
+   ],
+   "local_location": true,
+   "parent_like": [
+    "COPY_ROTATION"
+   ]
+  },
+  {
+   "control": "rot_spine_UP.002",
+   "parent": "rot_spine_UP.001",
+   "constraints": [
+    "COPY_ROTATION"
+   ],
+   "local_location": true,
+   "parent_like": [
+    "COPY_ROTATION"
+   ]
+  }
+ ],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rigcreator__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "defaults": {
+   "w_pin": 3000.0,
+   "w_drag": 30.0,
+   "orient_w": 3000.0,
+   "mu": 0.003,
+   "max_iter": 15
+  },
+  "default_preset": "press_e",
+  "options": {}
+ }
+}

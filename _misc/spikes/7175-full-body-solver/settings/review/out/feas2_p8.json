@@ -1,0 +1,216 @@
+[
+ {
+  "rig": "Body Mechanics Jill",
+  "drag": "D3",
+  "variant": "orient_p20",
+  "where": "down",
+  "min_dorsi": 45.9,
+  "dorsi_LR": [
+   45.9,
+   45.9
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   -155,
+   155
+  ],
+  "knee_fwd_mm": [
+   239,
+   239
+  ],
+  "pelvis_rot_deg": 20.0,
+  "active_limits": [
+   "foot_L[1]",
+   "foot_R[1]"
+  ]
+ },
+ {
+  "rig": "Body Mechanics Jill",
+  "drag": "D3",
+  "variant": "orient_p20",
+  "where": "final",
+  "min_dorsi": 41.2,
+  "dorsi_LR": [
+   41.3,
+   41.3
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   -75,
+   -65
+  ],
+  "knee_fwd_mm": [
+   237,
+   222
+  ],
+  "pelvis_rot_deg": 20.0,
+  "active_limits": []
+ },
+ {
+  "rig": "Body Mechanics Jill",
+  "drag": "D3",
+  "variant": "back_p20",
+  "where": "down",
+  "min_dorsi": -29.1,
+  "dorsi_LR": [
+   -39.9,
+   -39.9
+  ],
+  "hips_back_mm": 618,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   2,
+   -2
+  ],
+  "knee_fwd_mm": [
+   -308,
+   -308
+  ],
+  "pelvis_rot_deg": 20.0,
+  "active_limits": []
+ },
+ {
+  "rig": "Body Mechanics Jill",
+  "drag": "D3",
+  "variant": "back_p20",
+  "where": "final",
+  "min_dorsi": -29.1,
+  "dorsi_LR": [
+   -38.8,
+   -38.2
+  ],
+  "hips_back_mm": 599,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   86,
+   84
+  ],
+  "knee_fwd_mm": [
+   -298,
+   -296
+  ],
+  "pelvis_rot_deg": 20.0,
+  "active_limits": []
+ },
+ {
+  "rig": "Body Mechanics Jill",
+  "drag": "D3s",
+  "variant": "orient_p20",
+  "where": "down",
+  "min_dorsi": 35.6,
+  "dorsi_LR": [
+   35.6,
+   35.6
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   -131,
+   131
+  ],
+  "knee_fwd_mm": [
+   187,
+   187
+  ],
+  "pelvis_rot_deg": 20.0,
+  "active_limits": [
+   "foot_L[1]",
+   "foot_R[1]"
+  ]
+ },
+ {
+  "rig": "Body Mechanics Jill",
+  "drag": "D3s",
+  "variant": "orient_p20",
+  "where": "final",
+  "min_dorsi": 30.9,
+  "dorsi_LR": [
+   30.9,
+   30.9
+  ],
+  "hips_back_mm": 0,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   -56,
+   -54
+  ],
+  "knee_fwd_mm": [
+   180,
+   160
+  ],
+  "pelvis_rot_deg": 20.0,
+  "active_limits": []
+ },
+ {
+  "rig": "Body Mechanics Jill",
+  "drag": "D3s",
+  "variant": "back_p20",
+  "where": "down",
+  "min_dorsi": -29.1,
+  "dorsi_LR": [
+   -29.1,
+   -29.1
+  ],
+  "hips_back_mm": 502,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   1,
+   -1
+  ],
+  "knee_fwd_mm": [
+   -242,
+   -242
+  ],
+  "pelvis_rot_deg": 20.0,
+  "active_limits": []
+ },
+ {
+  "rig": "Body Mechanics Jill",
+  "drag": "D3s",
+  "variant": "back_p20",
+  "where": "final",
+  "min_dorsi": -29.1,
+  "dorsi_LR": [
+   -29.1,
+   -29.1
+  ],
+  "hips_back_mm": 483,
+  "foot_rot_deg": [
+   0.0,
+   0.0
+  ],
+  "knee_lat_mm": [
+   83,
+   82
+  ],
+  "knee_fwd_mm": [
+   -238,
+   -240
+  ],
+  "pelvis_rot_deg": 20.0,
+  "active_limits": []
+ }
+]

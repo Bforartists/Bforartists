@@ -1,0 +1,83 @@
+{
+ "exact|hand": {
+  "drift_mm": 0.0,
+  "pose_is_bitwise_the_stored_start": true,
+  "solver_alone_on_last_back_leg_mm": 0.0698751317928259,
+  "trail": 2
+ },
+ "exact|foot": {
+  "drift_mm": 0.0,
+  "pose_is_bitwise_the_stored_start": true,
+  "solver_alone_on_last_back_leg_mm": 0.08526146090530552,
+  "trail": 2
+ },
+ "offset|3": {
+  "drift_mm": 0.0,
+  "back_target_miss_mm_max": 2.9999999999934523,
+  "pins_err_mm_max": 1.8396685117029998e-07
+ },
+ "offset|10": {
+  "drift_mm": 0.0,
+  "back_target_miss_mm_max": 8.807413602828976,
+  "pins_err_mm_max": 3.1048032629700663e-06
+ },
+ "offset|15": {
+  "drift_mm": 0.0,
+  "back_target_miss_mm_max": 8.673212804206237,
+  "pins_err_mm_max": 1.541489658155223e-05
+ },
+ "offset|20": {
+  "drift_mm": 52.543390176098164,
+  "back_target_miss_mm_max": 4.831434501959148,
+  "pins_err_mm_max": 2.0104529589559915e-05
+ },
+ "offset|30": {
+  "drift_mm": 103.13162538237447,
+  "back_target_miss_mm_max": 0.05536215117936896,
+  "pins_err_mm_max": 1.60060253109062e-06
+ },
+ "engage|hand|False": {
+  "step_median": 0.6018066724290266,
+  "step_max": 0.6041349012801923,
+  "pin_err_max": 2.3818411562411251e-07,
+  "miss_max": 0.008662696896693309,
+  "miss_last": 0.008240322815821493
+ },
+ "engage|hand|True": {
+  "step_median": 0.6039514027659586,
+  "step_max": 1.1981560084575826,
+  "pin_err_max": 4.855258796217265e-07,
+  "miss_max": 9.275780990340888,
+  "miss_last": 0.0
+ },
+ "engage|chest|False": {
+  "step_median": 0.4372340339644172,
+  "step_max": 7.266007563781122,
+  "pin_err_max": 0.0003986138413077462,
+  "miss_max": 8.08478766499034,
+  "miss_last": 8.08478766499034
+ },
+ "engage|chest|True": {
+  "step_median": 0.43722578890668196,
+  "step_max": 1.0984624413981596,
+  "pin_err_max": 0.13781824858733227,
+  "miss_max": 9.579432526853186,
+  "miss_last": 0.0
+ },
+ "tour|hand|cap24": {
+  "after_100_returns_mm": 2.2228818967157187,
+  "first_nonzero_return": 27
+ },
+ "tour|hand|cap100000": {
+  "after_100_returns_mm": 0.0,
+  "first_nonzero_return": null
+ },
+ "tour|chest|cap24": {
+  "after_100_returns_mm": 5.371607160175204,
+  "first_nonzero_return": 28
+ },
+ "tour|chest|cap100000": {
+  "after_100_returns_mm": 0.0,
+  "first_nonzero_return": null
+ }
+}

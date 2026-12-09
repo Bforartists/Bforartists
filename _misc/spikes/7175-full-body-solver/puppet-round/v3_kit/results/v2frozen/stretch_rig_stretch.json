@@ -1,0 +1,408 @@
+{
+ "run": true,
+ "chains": [
+  {
+   "owner": "MCH-shin_ik.L",
+   "constraint": "IK",
+   "use_stretch": true,
+   "chain": [
+    [
+     "MCH-shin_ik.L",
+     0.1
+    ],
+    [
+     "thigh_ik.L",
+     0.1
+    ]
+   ],
+   "can_change_length": true
+  },
+  {
+   "owner": "MCH-shin_ik.R",
+   "constraint": "IK",
+   "use_stretch": true,
+   "chain": [
+    [
+     "MCH-shin_ik.R",
+     0.1
+    ],
+    [
+     "thigh_ik.R",
+     0.1
+    ]
+   ],
+   "can_change_length": true
+  },
+  {
+   "owner": "MCH-forearm_ik.L",
+   "constraint": "IK",
+   "use_stretch": true,
+   "chain": [
+    [
+     "MCH-forearm_ik.L",
+     0.1
+    ],
+    [
+     "upper_arm_ik.L",
+     0.1
+    ]
+   ],
+   "can_change_length": true
+  },
+  {
+   "owner": "MCH-forearm_ik.R",
+   "constraint": "IK",
+   "use_stretch": true,
+   "chain": [
+    [
+     "MCH-forearm_ik.R",
+     0.1
+    ],
+    [
+     "upper_arm_ik.R",
+     0.1
+    ]
+   ],
+   "can_change_length": true
+  }
+ ],
+ "any_can_change_length": true,
+ "how_off": "Rigify: every IK chain bone has ik_stretch 0.1 and the IK constraint has use_stretch on; both switched off in memory (the IK_Stretch property on the limb parent bone only drives a Limit Distance and does not remove the shortening)",
+ "animations": {
+  "moderate (targets moved up to 0.04 height)": {
+   "joints_mm_max": 96.76565572785088,
+   "worst_frame": 30,
+   "mesh_mm_max": 98.05121757612226,
+   "frames_changed_over_1mm": 30,
+   "frames": 30,
+   "restored_difference_mm": 0.0,
+   "per_frame": [
+    {
+     "frame": 1,
+     "joints_mm": 89.97465301932132,
+     "mesh_mm": 91.1707640405804
+    },
+    {
+     "frame": 2,
+     "joints_mm": 86.72096662199013,
+     "mesh_mm": 87.87418266718538
+    },
+    {
+     "frame": 3,
+     "joints_mm": 78.29243570842786,
+     "mesh_mm": 79.33462290079027
+    },
+    {
+     "frame": 4,
+     "joints_mm": 66.92525970252267,
+     "mesh_mm": 67.8175655302959
+    },
+    {
+     "frame": 5,
+     "joints_mm": 54.774095580827876,
+     "mesh_mm": 55.506237254319046
+    },
+    {
+     "frame": 6,
+     "joints_mm": 45.87141201754887,
+     "mesh_mm": 46.58352969038016
+    },
+    {
+     "frame": 7,
+     "joints_mm": 43.19131198330772,
+     "mesh_mm": 43.86301058960717
+    },
+    {
+     "frame": 8,
+     "joints_mm": 41.009844113499426,
+     "mesh_mm": 41.648721097477356
+    },
+    {
+     "frame": 9,
+     "joints_mm": 39.46293413805437,
+     "mesh_mm": 40.07841480269003
+    },
+    {
+     "frame": 10,
+     "joints_mm": 38.70861027373706,
+     "mesh_mm": 39.312683754781794
+    },
+    {
+     "frame": 11,
+     "joints_mm": 37.32774164781667,
+     "mesh_mm": 37.91063521686015
+    },
+    {
+     "frame": 12,
+     "joints_mm": 34.12956644306102,
+     "mesh_mm": 34.663104964859635
+    },
+    {
+     "frame": 13,
+     "joints_mm": 29.6647139097067,
+     "mesh_mm": 30.945878994738937
+    },
+    {
+     "frame": 14,
+     "joints_mm": 27.92014939335296,
+     "mesh_mm": 30.178761128219218
+    },
+    {
+     "frame": 15,
+     "joints_mm": 26.76659988682735,
+     "mesh_mm": 28.796546792003582
+    },
+    {
+     "frame": 16,
+     "joints_mm": 27.04088696020207,
+     "mesh_mm": 29.119873591517404
+    },
+    {
+     "frame": 17,
+     "joints_mm": 27.46732626044177,
+     "mesh_mm": 29.629181642004113
+    },
+    {
+     "frame": 18,
+     "joints_mm": 27.763213196241328,
+     "mesh_mm": 29.972566564725916
+    },
+    {
+     "frame": 19,
+     "joints_mm": 28.1628519487131,
+     "mesh_mm": 30.10273361669287
+    },
+    {
+     "frame": 20,
+     "joints_mm": 28.29374358111648,
+     "mesh_mm": 30.13003593730596
+    },
+    {
+     "frame": 21,
+     "joints_mm": 28.14087350306337,
+     "mesh_mm": 30.001070579827726
+    },
+    {
+     "frame": 22,
+     "joints_mm": 27.817087252530797,
+     "mesh_mm": 29.530658199211498
+    },
+    {
+     "frame": 23,
+     "joints_mm": 34.970721759610306,
+     "mesh_mm": 35.44021838983618
+    },
+    {
+     "frame": 24,
+     "joints_mm": 46.09547987000874,
+     "mesh_mm": 46.71198464654914
+    },
+    {
+     "frame": 25,
+     "joints_mm": 57.829472135425064,
+     "mesh_mm": 58.60104256185916
+    },
+    {
+     "frame": 26,
+     "joints_mm": 69.40115124190196,
+     "mesh_mm": 70.32558054980886
+    },
+    {
+     "frame": 27,
+     "joints_mm": 79.98710596737509,
+     "mesh_mm": 81.05123342462423
+    },
+    {
+     "frame": 28,
+     "joints_mm": 88.69653178135994,
+     "mesh_mm": 89.87567171435079
+    },
+    {
+     "frame": 29,
+     "joints_mm": 94.59408594575368,
+     "mesh_mm": 95.85096722354922
+    },
+    {
+     "frame": 30,
+     "joints_mm": 96.76565572785088,
+     "mesh_mm": 98.05121757612226
+    }
+   ]
+  },
+  "large (targets moved up to 0.08 height)": {
+   "joints_mm_max": 150.34617161000648,
+   "worst_frame": 1,
+   "mesh_mm_max": 152.65750709844028,
+   "frames_changed_over_1mm": 30,
+   "frames": 30,
+   "restored_difference_mm": 0.0,
+   "per_frame": [
+    {
+     "frame": 1,
+     "joints_mm": 150.34617161000648,
+     "mesh_mm": 152.65750709844028
+    },
+    {
+     "frame": 2,
+     "joints_mm": 146.57619646713172,
+     "mesh_mm": 148.82992991135967
+    },
+    {
+     "frame": 3,
+     "joints_mm": 136.49895723474214,
+     "mesh_mm": 138.5984864843783
+    },
+    {
+     "frame": 4,
+     "joints_mm": 122.0292785416015,
+     "mesh_mm": 123.90771379515083
+    },
+    {
+     "frame": 5,
+     "joints_mm": 106.4843127570973,
+     "mesh_mm": 107.89798548409638
+    },
+    {
+     "frame": 6,
+     "joints_mm": 100.38765239141034,
+     "mesh_mm": 101.72089372091568
+    },
+    {
+     "frame": 7,
+     "joints_mm": 96.2173235296079,
+     "mesh_mm": 97.49555710303135
+    },
+    {
+     "frame": 8,
+     "joints_mm": 93.91870916592352,
+     "mesh_mm": 95.16658564246472
+    },
+    {
+     "frame": 9,
+     "joints_mm": 93.13145297893233,
+     "mesh_mm": 94.36880237811792
+    },
+    {
+     "frame": 10,
+     "joints_mm": 93.54526542486643,
+     "mesh_mm": 94.7879526118075
+    },
+    {
+     "frame": 11,
+     "joints_mm": 90.16922219801998,
+     "mesh_mm": 91.36725276534429
+    },
+    {
+     "frame": 12,
+     "joints_mm": 79.82007862486738,
+     "mesh_mm": 80.88147077027251
+    },
+    {
+     "frame": 13,
+     "joints_mm": 65.31078774195318,
+     "mesh_mm": 66.18063840526939
+    },
+    {
+     "frame": 14,
+     "joints_mm": 54.05027954963224,
+     "mesh_mm": 54.888620098577746
+    },
+    {
+     "frame": 15,
+     "joints_mm": 59.75013293668775,
+     "mesh_mm": 60.67565199525038
+    },
+    {
+     "frame": 16,
+     "joints_mm": 65.84202779639168,
+     "mesh_mm": 66.86072616404996
+    },
+    {
+     "frame": 17,
+     "joints_mm": 71.46783678702478,
+     "mesh_mm": 72.57268679487422
+    },
+    {
+     "frame": 18,
+     "joints_mm": 75.6309951308006,
+     "mesh_mm": 76.79979457673255
+    },
+    {
+     "frame": 19,
+     "joints_mm": 77.25149881934796,
+     "mesh_mm": 78.445367846325
+    },
+    {
+     "frame": 20,
+     "joints_mm": 75.3698497232152,
+     "mesh_mm": 76.53508901958706
+    },
+    {
+     "frame": 21,
+     "joints_mm": 68.98408228552967,
+     "mesh_mm": 70.05180192320903
+    },
+    {
+     "frame": 22,
+     "joints_mm": 58.970234926633644,
+     "mesh_mm": 59.88483745463735
+    },
+    {
+     "frame": 23,
+     "joints_mm": 47.51322073731572,
+     "mesh_mm": 48.252545532060665
+    },
+    {
+     "frame": 24,
+     "joints_mm": 51.0829824261079,
+     "mesh_mm": 51.76504322695281
+    },
+    {
+     "frame": 25,
+     "joints_mm": 69.76800039212861,
+     "mesh_mm": 70.69672121738336
+    },
+    {
+     "frame": 26,
+     "joints_mm": 89.62120702814894,
+     "mesh_mm": 90.81189021264585
+    },
+    {
+     "frame": 27,
+     "joints_mm": 108.85368200602196,
+     "mesh_mm": 110.29819982734261
+    },
+    {
+     "frame": 28,
+     "joints_mm": 125.34875508484822,
+     "mesh_mm": 127.01079767500941
+    },
+    {
+     "frame": 29,
+     "joints_mm": 136.86025042656013,
+     "mesh_mm": 138.67417781068582
+    },
+    {
+     "frame": 30,
+     "joints_mm": 141.14534985614966,
+     "mesh_mm": 143.01565235134714
+    }
+   ]
+  }
+ },
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rigify__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/v2/code",
+  "puppet_py_sha256": "6d3847483cf8eac9e53635daac9a9ea0a3d9fda407d5abe914eae26349860072",
+  "rig_tests_py_sha256": "bbe5a33bc56a4c172068544000b3efd1aca71ac0d34b86325410745a6ea81fb9",
+  "map": "rigify__biped_light.json",
+  "map_sha256": "e0a02480950c8e2f9d055895c5c9f8ff385c8e45e8e41385ddaf63be89868534",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": false
+ }
+}

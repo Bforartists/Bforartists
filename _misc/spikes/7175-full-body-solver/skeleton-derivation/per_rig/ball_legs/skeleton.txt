@@ -1,0 +1,20 @@
+Puppet skeleton for RIG-Ball.legs   (joints 16, ignored bones 0, height 0.768)
+format: [id] main bone  kind  | length %% height | vertex share | bones carried | flags
+[0] DEF-torso.Bottom  <root>  len 35.7%  verts 9.4%  bones 1 ; NOT RIGID (stretch 13.1%, rider off 0.00% h, bbone 1)
+  [1] DEF_instep.L  <limb>  len 0.0%  verts 6.3%  bones 1 ; NOT RIGID (stretch 12.6%, rider off 0.00% h, bbone 1)
+    [2] toe.L  <end>  len 5.6%  verts 5.0%  bones 1 
+  [3] DEF_instep.R  <limb>  len 0.0%  verts 6.3%  bones 1 ; NOT RIGID (stretch 13.2%, rider off 0.00% h, bbone 1)
+    [4] toe.R  <end>  len 5.6%  verts 5.0%  bones 1 
+  [5] DEF_thigh.L  <limb>  len 23.6%  verts 8.9%  bones 1 
+    [6] DEF_shin.L  <limb>  len 23.7%  verts 3.4%  bones 1 ; NOT RIGID (stretch 16.7%, rider off 0.00% h, bbone 1)
+      [7] DEF_shin_cap.L  <end>  len 5.1%  verts 1.2%  bones 1 
+  [8] DEF_thigh.R  <limb>  len 23.6%  verts 8.9%  bones 1 
+    [9] DEF_shin.R  <limb>  len 23.7%  verts 2.3%  bones 1 ; NOT RIGID (stretch 12.1%, rider off 0.00% h, bbone 1)
+      [10] DEF_shin_cap.R  <end>  len 5.1%  verts 1.2%  bones 1 
+  [11] DEF-torso.Top  <limb>  len 6.9%  verts 9.4%  bones 1 
+  [12] DEF-torso.R  <limb>  len 6.9%  verts 8.0%  bones 1 
+  [13] DEF-torso.L  <limb>  len 6.9%  verts 8.0%  bones 1 
+  [14] DEF-torso.Back  <limb>  len 6.9%  verts 8.3%  bones 1 
+  [15] DEF-torso.Front  <limb>  len 6.9%  verts 8.3%  bones 1 
+
+Ignored bones (0):

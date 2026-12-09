@@ -1,0 +1,76 @@
+{
+ "existing_modifiers": [
+  [
+   "rig",
+   "ARMATURE",
+   true
+  ],
+  [
+   "Subdivision",
+   "SUBSURF",
+   false
+  ]
+ ],
+ "light": {
+  "verts": 666,
+  "update_ms_median": 1.479299993661698,
+  "update_ms_p95": 2.414030003274092,
+  "write_ms_median": 0.9227499976987019,
+  "modifiers": [
+   [
+    "rig",
+    "ARMATURE"
+   ],
+   [
+    "Subdivision",
+    "SUBSURF"
+   ]
+  ]
+ },
+ "dense_L4": {
+  "verts": 169986,
+  "update_ms_median": 14.885150005284231,
+  "update_ms_p95": 17.564159992616624,
+  "write_ms_median": 1.0553000029176474,
+  "modifiers": [
+   [
+    "rig",
+    "ARMATURE"
+   ]
+  ],
+  "removed_modifiers": [
+   [
+    "Subdivision",
+    "SUBSURF"
+   ]
+  ]
+ },
+ "dense_L5": {
+  "verts": 679938,
+  "update_ms_median": 50.85980000876589,
+  "update_ms_p95": 53.827659993839916,
+  "write_ms_median": 1.039650000166148,
+  "modifiers": [
+   [
+    "rig",
+    "ARMATURE"
+   ]
+  ],
+  "removed_modifiers": []
+ },
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "arp__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "defaults": {
+   "w_pin": 3000.0,
+   "w_drag": 30.0,
+   "orient_w": 3000.0,
+   "mu": 0.003,
+   "max_iter": 15
+  },
+  "default_preset": "press_e",
+  "options": {}
+ }
+}

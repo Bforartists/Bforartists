@@ -1,0 +1,1052 @@
+{
+ "enum": {
+  "upper_arm_parent.L": {
+   "IK_parent": 2147483647,
+   "pole_parent": 2147483647
+  },
+  "upper_arm_parent.R": {
+   "IK_parent": 2147483647,
+   "pole_parent": 2147483647
+  },
+  "thigh_parent.L": {
+   "IK_parent": 2147483647,
+   "pole_parent": 2147483647
+  },
+  "thigh_parent.R": {
+   "IK_parent": 2147483647,
+   "pole_parent": 2147483647
+  },
+  "torso": {
+   "torso_parent": 2147483647
+  }
+ },
+ "found": {
+  "upper_arm_parent.L": {
+   "FK_limb_follow": 0.0,
+   "IK_FK": 0.0,
+   "IK_Stretch": 1.0,
+   "pole_vector": false,
+   "IK_parent": 1,
+   "pole_parent": 6
+  },
+  "upper_arm_parent.R": {
+   "FK_limb_follow": 0.0,
+   "IK_FK": 0.0,
+   "IK_Stretch": 1.0,
+   "pole_vector": false,
+   "IK_parent": 1,
+   "pole_parent": 6
+  },
+  "thigh_parent.L": {
+   "FK_limb_follow": 0.0,
+   "IK_FK": 0.0,
+   "IK_Stretch": 1.0,
+   "pole_vector": false,
+   "IK_parent": 1,
+   "pole_parent": 3
+  },
+  "thigh_parent.R": {
+   "FK_limb_follow": 0.0,
+   "IK_FK": 0.0,
+   "IK_Stretch": 1.0,
+   "pole_vector": false,
+   "IK_parent": 1,
+   "pole_parent": 3
+  },
+  "torso": {
+   "neck_follow": 0.5,
+   "head_follow": 0.0,
+   "torso_parent": 1
+  }
+ },
+ "rows": {
+  "ik|as_found": {
+   "reach": {
+    "fit_mm": 0.00527070425864909,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 17.679122710221773
+   },
+   "crouch": {
+    "fit_mm": 0.05591445861915888,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.3118164305708587
+   },
+   "step": {
+    "fit_mm": 0.006296891628961038,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.011159148210524798
+   },
+   "twist": {
+    "fit_mm": 0.004311348136267592,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 6.409520697677769
+   }
+  },
+  "ik|IK_parent=0": {
+   "reach": {
+    "fit_mm": 0.00527070425864909,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 17.679122710221773
+   },
+   "crouch": {
+    "fit_mm": 0.05591445861915888,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.3118164305708587
+   },
+   "step": {
+    "fit_mm": 0.006296891628961038,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.011159148210524798
+   },
+   "twist": {
+    "fit_mm": 0.004311348136267592,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 6.409520697677769
+   }
+  },
+  "ik|IK_parent=1": {
+   "reach": {
+    "fit_mm": 0.00527070425864909,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 17.679122710221773
+   },
+   "crouch": {
+    "fit_mm": 0.05591445861915888,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.3118164305708587
+   },
+   "step": {
+    "fit_mm": 0.006296891628961038,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.011159148210524798
+   },
+   "twist": {
+    "fit_mm": 0.004311348136267592,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 6.409520697677769
+   }
+  },
+  "ik|IK_parent=2": {
+   "reach": {
+    "fit_mm": 0.0071162632788727325,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 15.549356157499165
+   },
+   "crouch": {
+    "fit_mm": 0.05591445861915888,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 20.37352424240048
+   },
+   "step": {
+    "fit_mm": 0.01087750792713132,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 1.597807989984835
+   },
+   "twist": {
+    "fit_mm": 0.008698945059194723,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 4.330782572615307
+   }
+  },
+  "ik|IK_parent=3": {
+   "reach": {
+    "fit_mm": 0.002920812502360047,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 17.792704010590676
+   },
+   "crouch": {
+    "fit_mm": 0.05592922154170448,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 20.373533460565476
+   },
+   "step": {
+    "fit_mm": 0.015715513902312975,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 1.5957415973533993
+   },
+   "twist": {
+    "fit_mm": 0.005973408572290864,
+    "updates": 6,
+    "settled": true,
+    "per_move_max_mm": 7.593259254418691
+   }
+  },
+  "ik|IK_parent=4": {
+   "reach": {
+    "fit_mm": 0.006103640910421296,
+    "updates": 6,
+    "settled": true,
+    "per_move_max_mm": 31.729283411717706
+   },
+   "crouch": {
+    "fit_mm": 0.05591445861915888,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 20.373533460565476
+   },
+   "step": {
+    "fit_mm": 0.01087750792713132,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 1.5909491112938772
+   },
+   "twist": {
+    "fit_mm": 0.0030420026680306384,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 31.953333653861474
+   }
+  },
+  "ik|IK_parent=5": {
+   "reach": {
+    "fit_mm": 0.002920812502360047,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 31.157359983951462
+   },
+   "crouch": {
+    "fit_mm": 0.05560445428151486,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 20.37206355695239
+   },
+   "step": {
+    "fit_mm": 0.01087750792713132,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 1.5963291553634797
+   },
+   "twist": {
+    "fit_mm": 0.005973408572290864,
+    "updates": 6,
+    "settled": true,
+    "per_move_max_mm": 31.623271421428942
+   }
+  },
+  "ik|IK_parent=6": {
+   "reach": {
+    "fit_mm": 0.0029690521802872567,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 24.92539622150981
+   },
+   "crouch": {
+    "fit_mm": 0.05591445861915888,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 13.625802557712449
+   },
+   "step": {
+    "fit_mm": 0.01087750792713132,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.1603267439155497
+   },
+   "twist": {
+    "fit_mm": 0.0034385480977510707,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 18.135040468258808
+   }
+  },
+  "ik|pole_parent=0": {
+   "reach": {
+    "fit_mm": 0.00527070425864909,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 17.679280966044296
+   },
+   "crouch": {
+    "fit_mm": 0.05591445861915888,
+    "updates": 2,
+    "settled": true,
+    "per_move_max_mm": 0.055103839686519704
+   },
+   "step": {
+    "fit_mm": 0.006296891628961038,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.010514762262652237
+   },
+   "twist": {
+    "fit_mm": 0.004311348136267592,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 6.409356305718219
+   }
+  },
+  "ik|pole_parent=1": {
+   "reach": {
+    "fit_mm": 0.00527070425864909,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 17.679280966044296
+   },
+   "crouch": {
+    "fit_mm": 0.05591445861915888,
+    "updates": 2,
+    "settled": true,
+    "per_move_max_mm": 0.055103839686519704
+   },
+   "step": {
+    "fit_mm": 0.006296891628961038,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.010514762262652237
+   },
+   "twist": {
+    "fit_mm": 0.004311348136267592,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 6.409356305718219
+   }
+  },
+  "ik|pole_parent=2": {
+   "reach": {
+    "fit_mm": 0.00527070425864909,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 17.679280966044296
+   },
+   "crouch": {
+    "fit_mm": 0.05591445861915888,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.3118164305708587
+   },
+   "step": {
+    "fit_mm": 0.006296891628961038,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.011203719690383914
+   },
+   "twist": {
+    "fit_mm": 0.004311348136267592,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 6.40957175965978
+   }
+  },
+  "ik|pole_parent=3": {
+   "reach": {
+    "fit_mm": 0.00527070425864909,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 17.67917545910474
+   },
+   "crouch": {
+    "fit_mm": 0.05591445861915888,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.3118164305708587
+   },
+   "step": {
+    "fit_mm": 0.006296891628961038,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.011159148210524798
+   },
+   "twist": {
+    "fit_mm": 0.004311348136267592,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 6.409614876184397
+   }
+  },
+  "ik|pole_parent=4": {
+   "reach": {
+    "fit_mm": 0.00527070425864909,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 17.679444081535006
+   },
+   "crouch": {
+    "fit_mm": 0.05591445861915888,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.3118164305708587
+   },
+   "step": {
+    "fit_mm": 0.006296891628961038,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.011159148210524798
+   },
+   "twist": {
+    "fit_mm": 0.004311348136267592,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 6.4097129289364805
+   }
+  },
+  "ik|pole_parent=5": {
+   "reach": {
+    "fit_mm": 0.009994917245933212,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 17.67970826166891
+   },
+   "crouch": {
+    "fit_mm": 0.05592922154170448,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.3118164305708587
+   },
+   "step": {
+    "fit_mm": 0.006296891628961038,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.011159148210524798
+   },
+   "twist": {
+    "fit_mm": 0.005973408572290864,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 6.410264484019968
+   }
+  },
+  "ik|pole_parent=6": {
+   "reach": {
+    "fit_mm": 0.00527070425864909,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 17.679122710221773
+   },
+   "crouch": {
+    "fit_mm": 0.05591445861915888,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.3118164305708587
+   },
+   "step": {
+    "fit_mm": 0.006296891628961038,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.03234672429621612
+   },
+   "twist": {
+    "fit_mm": 0.004311348136267592,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 6.409520697677769
+   }
+  },
+  "ik|FK_limb_follow=1": {
+   "reach": {
+    "fit_mm": 0.003968902008910745,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 17.679201834692936
+   },
+   "crouch": {
+    "fit_mm": 0.05564682332860649,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.3117935905384661
+   },
+   "step": {
+    "fit_mm": 0.008221398889725989,
+    "updates": 2,
+    "settled": true,
+    "per_move_max_mm": 0.010675378905418479
+   },
+   "twist": {
+    "fit_mm": 0.006614227700773174,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 6.386414504210155
+   }
+  },
+  "ik|neck_follow=1,head_follow=1": {
+   "reach": {
+    "fit_mm": 0.009994917245933212,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 17.679122710221773
+   },
+   "crouch": {
+    "fit_mm": 0.05591445861915888,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 0.3118164305708587
+   },
+   "step": {
+    "fit_mm": 0.006296891628961038,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.011159148210524798
+   },
+   "twist": {
+    "fit_mm": 0.005973408572290864,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 10.498751484963883
+   }
+  },
+  "ik|neck_follow=0": {
+   "reach": {
+    "fit_mm": 0.00527070425864909,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 17.679122710221773
+   },
+   "crouch": {
+    "fit_mm": 0.05591445861915888,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.3118164305708587
+   },
+   "step": {
+    "fit_mm": 0.006296891628961038,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.011159148210524798
+   },
+   "twist": {
+    "fit_mm": 0.004311348136267592,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 6.409520697677769
+   }
+  },
+  "ik|torso_parent=0": {
+   "reach": {
+    "fit_mm": 0.00527070425864909,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 17.679122710221773
+   },
+   "crouch": {
+    "fit_mm": 0.05591445861915888,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.3118164305708587
+   },
+   "step": {
+    "fit_mm": 0.006296891628961038,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 0.011159148210524798
+   },
+   "twist": {
+    "fit_mm": 0.004311348136267592,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 6.409520697677769
+   }
+  },
+  "fk|as_found": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 9.980317334583674
+   }
+  },
+  "fk|IK_parent=0": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 9.980317334583674
+   }
+  },
+  "fk|IK_parent=1": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 9.980317334583674
+   }
+  },
+  "fk|IK_parent=2": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 9.980317334583674
+   }
+  },
+  "fk|IK_parent=3": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 9.980317334583674
+   }
+  },
+  "fk|IK_parent=4": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 9.980317334583674
+   }
+  },
+  "fk|IK_parent=5": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 9.980317334583674
+   }
+  },
+  "fk|IK_parent=6": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 9.980317334583674
+   }
+  },
+  "fk|pole_parent=0": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 9.980317334583674
+   }
+  },
+  "fk|pole_parent=1": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 9.980317334583674
+   }
+  },
+  "fk|pole_parent=2": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 9.980317334583674
+   }
+  },
+  "fk|pole_parent=3": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 9.980317334583674
+   }
+  },
+  "fk|pole_parent=4": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 9.980317334583674
+   }
+  },
+  "fk|pole_parent=5": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 9.980317334583674
+   }
+  },
+  "fk|pole_parent=6": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 9.980317334583674
+   }
+  },
+  "fk|FK_limb_follow=1": {
+   "reach": {
+    "fit_mm": 0.0012514230892891152,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 6.94725141013304
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 10.734500780044524
+   },
+   "step": {
+    "fit_mm": 0.0011241861848532543,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944489553109
+   },
+   "twist": {
+    "fit_mm": 0.002301939143220123,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 3.806123321345361
+   }
+  },
+  "fk|neck_follow=1,head_follow=1": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 10.498751484963883
+   }
+  },
+  "fk|neck_follow=0": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 9.980317334583674
+   }
+  },
+  "fk|torso_parent=0": {
+   "reach": {
+    "fit_mm": 0.0012406760821654136,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 22.79335195951329
+   },
+   "crouch": {
+    "fit_mm": 0.0010176617054325602,
+    "updates": 4,
+    "settled": true,
+    "per_move_max_mm": 10.734393782408702
+   },
+   "step": {
+    "fit_mm": 0.0012501813183399461,
+    "updates": 3,
+    "settled": true,
+    "per_move_max_mm": 5.749944508771462
+   },
+   "twist": {
+    "fit_mm": 0.0016399634990102625,
+    "updates": 5,
+    "settled": true,
+    "per_move_max_mm": 9.980317334583674
+   }
+  }
+ }
+}

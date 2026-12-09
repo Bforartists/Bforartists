@@ -1,0 +1,25 @@
+Puppet skeleton for GLTF_created_0   (joints 21, ignored bones 0, height 0.705)
+format: [id] main bone  kind  | length %% height | vertex share | bones carried | flags
+[0] GLTF_created_0_rootJoint  <root>  len 35.1%  verts 0.0%  bones 1 
+  [1] Butt_19  <spine>  len 13.5%  verts 7.1%  bones 1 
+    [2] Back_9  <end>  len 21.7%  verts 5.8%  bones 1 
+      [3] Neck_2  <digit>  len 13.0%  verts 5.9%  bones 1 
+        [4] Head_1  <digit>  len 7.6%  verts 26.8%  bones 1 
+          [5] Mouth_0  <digit>  len 7.6%  verts 9.3%  bones 1 
+      [6] L_Shoulder_5  <digit>  len 6.9%  verts 1.6%  bones 1 
+        [7] L_Arm_4  <digit>  len 15.9%  verts 2.3%  bones 1 
+          [8] L__FrontPaw_3  <digit>  len 15.9%  verts 3.3%  bones 1 
+      [9] R_Shoulder_8  <digit>  len 6.9%  verts 1.5%  bones 1 
+        [10] R_Arm_7  <digit>  len 15.9%  verts 2.2%  bones 1 
+          [11] R_FrontPaw_6  <digit>  len 15.9%  verts 3.2%  bones 1 
+    [12] R_Thigh_12  <limb>  len 16.4%  verts 2.9%  bones 1 
+      [13] R_Leg_11  <limb>  len 10.4%  verts 1.5%  bones 1 
+        [14] R_BackPaw_10  <end>  len 10.4%  verts 2.7%  bones 1 
+    [15] L_Thigh_15  <limb>  len 16.4%  verts 2.3%  bones 1 
+      [16] L_Leg_14  <limb>  len 10.4%  verts 1.8%  bones 1 
+        [17] L_BackPaw_13  <end>  len 10.4%  verts 2.7%  bones 1 
+    [18] Tail_18  <limb>  len 7.7%  verts 2.7%  bones 1 
+      [19] Tail1_17  <limb>  len 16.8%  verts 7.0%  bones 1 
+        [20] Tail2_16  <end>  len 16.8%  verts 7.3%  bones 1 
+
+Ignored bones (0):

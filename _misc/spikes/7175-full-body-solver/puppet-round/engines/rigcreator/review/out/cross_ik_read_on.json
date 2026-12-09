@@ -1,0 +1,35 @@
+{
+ "addon": true,
+ "group": {
+  "arm_ik_fk_L": 0.0,
+  "arm_ik_fk_R": 1.0,
+  "leg_ik_fk_L": 1.0,
+  "leg_ik_fk_R": 1.0
+ },
+ "per_frame_mesh_mm": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "max_mm": 0.0,
+ "frames_over_1mm": 0,
+ "fcurves_not_resolving": []
+}

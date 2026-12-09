@@ -1,0 +1,106 @@
+{
+ "light idle redraw": {
+  "n": 35,
+  "total_median": 3.1156000040937215,
+  "total_p95": 13.775829992664512,
+  "handler_median": 0.0,
+  "update_median": 0.0,
+  "verts": 666
+ },
+ "light (a) FK": {
+  "n": 35,
+  "total_median": 24.080799994408153,
+  "total_p95": 25.260449989582412,
+  "handler_median": 19.936900003813207,
+  "update_median": 2.049299990176223,
+  "verts": 666
+ },
+ "light (b) skeleton": {
+  "n": 35,
+  "total_median": 20.95930000359658,
+  "total_p95": 21.61103999533225,
+  "handler_median": 17.175599990878254,
+  "update_median": 0.0,
+  "verts": 666
+ },
+ "light (a) sync swap": {
+  "n": 35,
+  "total_median": 27.57479999854695,
+  "total_p95": 29.009220011357684,
+  "handler_median": 20.50020000024233,
+  "update_median": 2.066400003968738,
+  "verts": 666
+ },
+ "light (b) sync swap": {
+  "n": 35,
+  "total_median": 26.0295999905793,
+  "total_p95": 36.82867000316036,
+  "handler_median": 18.69480000459589,
+  "update_median": 0.0,
+  "verts": 666
+ },
+ "170k (a) FK": {
+  "n": 35,
+  "total_median": 54.57760000717826,
+  "total_p95": 65.88076000625732,
+  "handler_median": 31.143700005486608,
+  "update_median": 12.545999998110346,
+  "verts": 169986
+ },
+ "170k (b) skeleton": {
+  "n": 35,
+  "total_median": 20.886300000711344,
+  "total_p95": 22.062130000267643,
+  "handler_median": 17.29920000070706,
+  "update_median": 0.0,
+  "verts": 169986
+ },
+ "170k (a) sync swap": {
+  "n": 35,
+  "total_median": 58.02589999802876,
+  "total_p95": 65.73652999359183,
+  "handler_median": 30.81959999690298,
+  "update_median": 12.392000004183501,
+  "verts": 169986
+ },
+ "170k (b) sync swap": {
+  "n": 35,
+  "total_median": 23.160400000051595,
+  "total_p95": 24.506449996260926,
+  "handler_median": 17.23939999646973,
+  "update_median": 0.0,
+  "verts": 169986
+ },
+ "680k (a) FK": {
+  "n": 35,
+  "total_median": 127.75580000015907,
+  "total_p95": 136.89760999695864,
+  "handler_median": 63.14320000819862,
+  "update_median": 44.676899997284636,
+  "verts": 679938
+ },
+ "680k (b) skeleton": {
+  "n": 35,
+  "total_median": 21.08020000741817,
+  "total_p95": 22.02298000192968,
+  "handler_median": 17.673599999397993,
+  "update_median": 0.0,
+  "verts": 679938
+ },
+ "680k (a) sync swap": {
+  "n": 35,
+  "total_median": 136.28740000422113,
+  "total_p95": 143.22841999819502,
+  "handler_median": 62.91300000157207,
+  "update_median": 44.464599995990284,
+  "verts": 679938
+ },
+ "680k (b) sync swap": {
+  "n": 35,
+  "total_median": 23.742999997921288,
+  "total_p95": 25.135940006293822,
+  "handler_median": 18.00379999622237,
+  "update_median": 0.0,
+  "verts": 679938
+ }
+}

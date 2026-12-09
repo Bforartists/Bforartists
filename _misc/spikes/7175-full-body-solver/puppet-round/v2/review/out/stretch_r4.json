@@ -1,0 +1,248 @@
+{
+ "fit": {
+  "found|reach|0.25": 2.060760312325865,
+  "found|reach|0.5": 4.2968864493095085,
+  "found|reach|1": 7.0319280013337355,
+  "found|crouch|0.25": 26.75393556582743,
+  "found|crouch|0.5": 28.288918921670522,
+  "found|crouch|1": 24.162172850978404,
+  "found|step|0.25": 22.472202093435655,
+  "found|step|0.5": 4.583137471651341,
+  "found|step|1": 27.97277030998505,
+  "found|twist|0.25": 0.28384790956560446,
+  "found|twist|0.5": 0.037055528626146965,
+  "found|twist|1": 1.8623196079633246,
+  "found|knee|0.25": 17.418134794130086,
+  "found|knee|0.5": 17.217437325156332,
+  "found|knee|1": 16.449807883290315,
+  "off|reach|0.25": 0.005979733339916163,
+  "off|reach|0.5": 0.004509403328923864,
+  "off|reach|1": 0.009854803612504338,
+  "off|crouch|0.25": 0.024249083683556806,
+  "off|crouch|0.5": 0.05539799372554498,
+  "off|crouch|1": 0.024601758871900158,
+  "off|step|0.25": 0.0034374779021058882,
+  "off|step|0.5": 0.0047018667942786705,
+  "off|step|1": 1.8439284158943678,
+  "off|twist|0.25": 0.008836116970826239,
+  "off|twist|0.5": 0.002757466204056787,
+  "off|twist|1": 0.007837157278929996,
+  "off|knee|0.25": 2.1092009261023805,
+  "off|knee|0.5": 2.0340713648600404,
+  "off|knee|1": 1.8728943686899842
+ },
+ "anim": {
+  "1": {
+   "joints_mm": 0.004864264908576766,
+   "mesh_mm": 0.004911205862315126
+  },
+  "2": {
+   "joints_mm": 26.710167445792646,
+   "mesh_mm": 27.38877275266448
+  },
+  "3": {
+   "joints_mm": 28.304843710285272,
+   "mesh_mm": 29.525286904824767
+  },
+  "4": {
+   "joints_mm": 27.15632968837187,
+   "mesh_mm": 28.858679216398826
+  },
+  "5": {
+   "joints_mm": 28.73131182366296,
+   "mesh_mm": 31.243229672401863
+  },
+  "6": {
+   "joints_mm": 28.63057018516747,
+   "mesh_mm": 31.09632187657295
+  },
+  "7": {
+   "joints_mm": 30.281976829944863,
+   "mesh_mm": 31.067316765827364
+  },
+  "8": {
+   "joints_mm": 42.356092761750766,
+   "mesh_mm": 43.01690232790612
+  },
+  "9": {
+   "joints_mm": 51.70921881338602,
+   "mesh_mm": 52.51340524802734
+  },
+  "10": {
+   "joints_mm": 55.390463444891864,
+   "mesh_mm": 56.251026657235045
+  },
+  "11": {
+   "joints_mm": 55.10546417540367,
+   "mesh_mm": 55.961845056057435
+  },
+  "12": {
+   "joints_mm": 54.77962929641404,
+   "mesh_mm": 55.63105869918418
+  },
+  "13": {
+   "joints_mm": 55.494991740258634,
+   "mesh_mm": 56.35756854957767
+  },
+  "14": {
+   "joints_mm": 58.24621762048392,
+   "mesh_mm": 59.15102660857325
+  },
+  "15": {
+   "joints_mm": 63.57358864183521,
+   "mesh_mm": 64.56021426647223
+  },
+  "16": {
+   "joints_mm": 71.26899209973419,
+   "mesh_mm": 72.3738843119857
+  },
+  "17": {
+   "joints_mm": 80.33066407830886,
+   "mesh_mm": 81.57453917996047
+  },
+  "18": {
+   "joints_mm": 89.18029147876308,
+   "mesh_mm": 90.56019285486708
+  },
+  "19": {
+   "joints_mm": 95.86883443049499,
+   "mesh_mm": 97.35147556861267
+  },
+  "20": {
+   "joints_mm": 98.46004778729898,
+   "mesh_mm": 99.98231092655817
+  },
+  "21": {
+   "joints_mm": 92.8599349773885,
+   "mesh_mm": 94.29640909681083
+  },
+  "22": {
+   "joints_mm": 78.5368024701423,
+   "mesh_mm": 79.75343005562208
+  },
+  "23": {
+   "joints_mm": 59.938203884050345,
+   "mesh_mm": 60.86917700913488
+  },
+  "24": {
+   "joints_mm": 41.76255510813018,
+   "mesh_mm": 42.41437924890675
+  },
+  "25": {
+   "joints_mm": 46.54710183455072,
+   "mesh_mm": 47.170689848465116
+  },
+  "26": {
+   "joints_mm": 64.99416786182069,
+   "mesh_mm": 65.86089631914452
+  },
+  "27": {
+   "joints_mm": 83.57139228469191,
+   "mesh_mm": 84.68305746798679
+  },
+  "28": {
+   "joints_mm": 99.9287584715529,
+   "mesh_mm": 101.2558914663891
+  },
+  "29": {
+   "joints_mm": 111.54269314347773,
+   "mesh_mm": 113.02306167571925
+  },
+  "30": {
+   "joints_mm": 115.91763388161787,
+   "mesh_mm": 117.45556621941623
+  }
+ },
+ "after_off_report": {
+  "chains": [
+   {
+    "owner": "MCH-shin_ik.L",
+    "constraint": "IK.001",
+    "use_stretch": false,
+    "chain": [
+     [
+      "MCH-shin_ik.L",
+      0.0
+     ],
+     [
+      "thigh_ik.L",
+      0.0
+     ]
+    ],
+    "can_change_length": false
+   },
+   {
+    "owner": "MCH-shin_ik.R",
+    "constraint": "IK.001",
+    "use_stretch": false,
+    "chain": [
+     [
+      "MCH-shin_ik.R",
+      0.0
+     ],
+     [
+      "thigh_ik.R",
+      0.0
+     ]
+    ],
+    "can_change_length": false
+   },
+   {
+    "owner": "MCH-forearm_ik.L",
+    "constraint": "IK.001",
+    "use_stretch": false,
+    "chain": [
+     [
+      "MCH-forearm_ik.L",
+      0.0
+     ],
+     [
+      "upper_arm_ik.L",
+      0.0
+     ]
+    ],
+    "can_change_length": false
+   },
+   {
+    "owner": "MCH-forearm_ik.R",
+    "constraint": "IK.001",
+    "use_stretch": false,
+    "chain": [
+     [
+      "MCH-forearm_ik.R",
+      0.0
+     ],
+     [
+      "upper_arm_ik.R",
+      0.0
+     ]
+    ],
+    "can_change_length": false
+   }
+  ],
+  "props": [
+   {
+    "bone": "upper_arm_parent.L",
+    "prop": "IK_Stretch",
+    "value": 1.0
+   },
+   {
+    "bone": "upper_arm_parent.R",
+    "prop": "IK_Stretch",
+    "value": 1.0
+   },
+   {
+    "bone": "thigh_parent.L",
+    "prop": "IK_Stretch",
+    "value": 1.0
+   },
+   {
+    "bone": "thigh_parent.R",
+    "prop": "IK_Stretch",
+    "value": 1.0
+   }
+  ],
+  "any_can_change_length": false,
+  "how_off": "Rigify: every IK chain bone has ik_stretch 0.1 and the IK constraint has use_stretch on; both switched off in memory (the IK_Stretch property on the limb parent bone only drives a Limit Distance and does not remove the shortening)"
+ }
+}

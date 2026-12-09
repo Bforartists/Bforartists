@@ -1,0 +1,243 @@
+{
+ "legacy|hips": {
+  "form": "legacy",
+  "role": "hips",
+  "magnet": false,
+  "start": "crouch:0.4",
+  "rows": [
+   {
+    "returns": 1,
+    "mm": 81.15690816887079,
+    "worst": "head_end",
+    "deg": 5.467779591741084,
+    "root_tilt_deg": 5.467779591740416,
+    "max_local_deg": 6.002932227000929,
+    "target_miss_mm": 0.30114798736524867
+   },
+   {
+    "returns": 10,
+    "mm": 81.17727156151216,
+    "worst": "head_end",
+    "deg": 5.469150106837619,
+    "root_tilt_deg": 5.4691501068368185,
+    "max_local_deg": 6.001539310442686,
+    "target_miss_mm": 0.30113807039037177
+   },
+   {
+    "returns": 50,
+    "mm": 81.26269837485214,
+    "worst": "head_end",
+    "deg": 5.47491118582362,
+    "root_tilt_deg": 5.474911185822821,
+    "max_local_deg": 6.001893769917611,
+    "target_miss_mm": 0.3010963349851093
+   },
+   {
+    "returns": 100,
+    "mm": 80.91323051135097,
+    "worst": "head_end",
+    "deg": 5.4513697895299,
+    "root_tilt_deg": 5.451369789529097,
+    "max_local_deg": 5.977688853035423,
+    "target_miss_mm": 0.30109143509674946
+   }
+  ]
+ },
+ "press|hips": {
+  "form": "press",
+  "role": "hips",
+  "magnet": false,
+  "start": "crouch:0.4",
+  "rows": [
+   {
+    "returns": 1,
+    "mm": 0.40176510804503357,
+    "worst": "hand_end_L",
+    "deg": 0.039432900879206444,
+    "root_tilt_deg": 0.024323014565438957,
+    "max_local_deg": 0.03943300493289337,
+    "target_miss_mm": 0.07594710963894057
+   },
+   {
+    "returns": 10,
+    "mm": 1.7154028201898468,
+    "worst": "head_end",
+    "deg": 0.15920944818367816,
+    "root_tilt_deg": 0.1260700102777723,
+    "max_local_deg": 0.15920923999744782,
+    "target_miss_mm": 0.08682889265551416
+   },
+   {
+    "returns": 50,
+    "mm": 41.476690733958485,
+    "worst": "head_end",
+    "deg": 2.808130244114719,
+    "root_tilt_deg": 2.808130244113161,
+    "max_local_deg": 3.112048938247344,
+    "target_miss_mm": 0.14785073705934038
+   },
+   {
+    "returns": 100,
+    "mm": 72.305192866996,
+    "worst": "head_end",
+    "deg": 4.8754966118451195,
+    "root_tilt_deg": 4.875496611844222,
+    "max_local_deg": 5.396694002019709,
+    "target_miss_mm": 0.025506148838041264
+   }
+  ]
+ },
+ "press_e|hips": {
+  "form": "press_e",
+  "role": "hips",
+  "magnet": false,
+  "start": "crouch:0.4",
+  "rows": [
+   {
+    "returns": 1,
+    "mm": 0.08487796302341019,
+    "worst": "hand_end_R",
+    "deg": 0.010930769749264553,
+    "root_tilt_deg": 2.9575586669421963e-06,
+    "max_local_deg": 0.018171584223266955,
+    "target_miss_mm": 0.08487591396323745
+   },
+   {
+    "returns": 10,
+    "mm": 0.11022490142376028,
+    "worst": "thigh_L",
+    "deg": 0.014128741728628581,
+    "root_tilt_deg": 1.2372355563799738e-05,
+    "max_local_deg": 0.026343743406861027,
+    "target_miss_mm": 0.11021506375868682
+   },
+   {
+    "returns": 50,
+    "mm": 0.214247956747455,
+    "worst": "thigh_R",
+    "deg": 0.033549135147959756,
+    "root_tilt_deg": 0.0002808227521949394,
+    "max_local_deg": 0.05232023854207728,
+    "target_miss_mm": 0.21405922895330484
+   },
+   {
+    "returns": 100,
+    "mm": 0.03693849964350598,
+    "worst": "shin_L",
+    "deg": 0.006307042575020991,
+    "root_tilt_deg": 0.0005247604268818427,
+    "max_local_deg": 0.006323560493256337,
+    "target_miss_mm": 0.02580593271186932
+   }
+  ]
+ },
+ "press_d|hips": {
+  "form": "press_d",
+  "role": "hips",
+  "magnet": false,
+  "start": "crouch:0.4",
+  "rows": [
+   {
+    "returns": 1,
+    "mm": 1.2884703866615184,
+    "worst": "hips",
+    "deg": 0.1799038046555543,
+    "root_tilt_deg": 0.016871744103489246,
+    "max_local_deg": 0.19975802558795494,
+    "target_miss_mm": 1.2884703866615184
+   },
+   {
+    "returns": 10,
+    "mm": 2.9386362132030475,
+    "worst": "shin_L",
+    "deg": 0.6211219817412629,
+    "root_tilt_deg": 0.1329218266815614,
+    "max_local_deg": 0.6316455968762871,
+    "target_miss_mm": 1.278962395644854
+   },
+   {
+    "returns": 50,
+    "mm": 6.931359468319947,
+    "worst": "hand_end_R",
+    "deg": 3.711978780356593,
+    "root_tilt_deg": 3.711978780356593,
+    "max_local_deg": 4.46071140757408,
+    "target_miss_mm": 2.5034635636214975
+   },
+   {
+    "returns": 100,
+    "mm": 15.717988815755646,
+    "worst": "uarm_L",
+    "deg": 6.93587888028574,
+    "root_tilt_deg": 6.93587888028574,
+    "max_local_deg": 7.720569866611685,
+    "target_miss_mm": 0.6719530033966231
+   }
+  ]
+ },
+ "press_de|hips": {
+  "form": "press_de",
+  "role": "hips",
+  "magnet": false,
+  "start": "crouch:0.4",
+  "rows": [
+   {
+    "returns": 1,
+    "mm": 1.2952491233342107,
+    "worst": "thigh_R",
+    "deg": 0.18047827446754613,
+    "root_tilt_deg": 8.79013768592829e-06,
+    "max_local_deg": 0.20397706285334397,
+    "target_miss_mm": 1.2952473258577126
+   },
+   {
+    "returns": 10,
+    "mm": 2.8793548401240936,
+    "worst": "shin_L",
+    "deg": 0.6128827637096455,
+    "root_tilt_deg": 8.315422213378757e-05,
+    "max_local_deg": 0.6128698765841131,
+    "target_miss_mm": 1.3019127026906014
+   },
+   {
+    "returns": 50,
+    "mm": 2.582832684454856,
+    "worst": "thigh_R",
+    "deg": 0.3876337079125805,
+    "root_tilt_deg": 0.002288905205722506,
+    "max_local_deg": 0.5577734714236997,
+    "target_miss_mm": 2.5812534958214037
+   },
+   {
+    "returns": 100,
+    "mm": 2.9415479631841,
+    "worst": "shin_R",
+    "deg": 0.6699681981363339,
+    "root_tilt_deg": 0.004449787814328492,
+    "max_local_deg": 0.6700099521332745,
+    "target_miss_mm": 0.6692790497780989
+   }
+  ]
+ },
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rigify__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "defaults": {
+   "w_pin": 3000.0,
+   "w_drag": 30.0,
+   "orient_w": 3000.0,
+   "mu": 0.003,
+   "max_iter": 15
+  },
+  "default_preset": "press_e",
+  "options": {
+   "roles": "hips",
+   "tag": "hips_",
+   "ndrags": "200",
+   "start": "crouch:0.4",
+   "forms": "legacy,press,press_e,press_d,press_de"
+  }
+ }
+}

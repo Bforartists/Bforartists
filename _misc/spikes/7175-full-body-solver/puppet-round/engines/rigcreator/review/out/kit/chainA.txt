@@ -1,0 +1,4 @@
+exit 0 k_check
+exit 0 k_touch
+exit 0 k_memory
+exit 0 k_keep

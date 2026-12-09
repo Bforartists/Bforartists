@@ -1,0 +1,199 @@
+{
+ "rows": [
+  {
+   "case": "fk knee X+30 (back-bent 24.5)",
+   "read_error_clamped_mm": 228.95550706132784,
+   "at": "toe_end_L",
+   "read_error_unclamped_mm": 0.0027197009064629163,
+   "clamp": {
+    "shin_L": 24.5
+   },
+   "foot_pitch_deg": 17.3,
+   "foot_rv_deg": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "hips": {
+    "pins_mm": {
+     "foot_L": 82.57508425726928,
+     "foot_R": 0.0033676624298095703
+    },
+    "pin_max_mm": 82.57508425726928,
+    "orient_deg": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "miss_mm": 1.4055755220559012,
+    "skel_miss_mm": 1.405604361280264,
+    "skel_pin_mm": 0.003710043001644632
+   }
+  },
+  {
+   "case": "fk knee Z+30 (off hinge)",
+   "read_error_clamped_mm": 242.5273323704869,
+   "at": "toe_L",
+   "read_error_unclamped_mm": 0.0027197009064629163,
+   "clamp": {
+    "shin_L": 30.0
+   },
+   "foot_pitch_deg": -11.6,
+   "foot_rv_deg": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "hips": {
+    "pins_mm": {
+     "foot_L": 23.905865016482682,
+     "foot_R": 0.003427267074584961
+    },
+    "pin_max_mm": 23.905865016482682,
+    "orient_deg": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "miss_mm": 1.331231362784922,
+    "skel_miss_mm": 1.33118073179793,
+    "skel_pin_mm": 0.003333659608544747
+   }
+  },
+  {
+   "case": "fk knee natural X-30",
+   "read_error_clamped_mm": 0.09496380948207093,
+   "at": "toe_end_L",
+   "read_error_unclamped_mm": 0.0027197009064629163,
+   "clamp": {},
+   "foot_pitch_deg": -42.7,
+   "foot_rv_deg": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "hips": {
+    "pins_mm": {
+     "foot_L": 0.004225733915909876,
+     "foot_R": 0.005188343815156374
+    },
+    "pin_max_mm": 0.005188343815156374,
+    "orient_deg": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "miss_mm": 0.9931153606246681,
+    "skel_miss_mm": 0.9933880073324558,
+    "skel_pin_mm": 0.003334697530995206
+   }
+  },
+  {
+   "case": "fk knee natural X-40 + twist Y40",
+   "read_error_clamped_mm": 198.17597060871418,
+   "at": "toe_end_L",
+   "read_error_unclamped_mm": 0.0027197009064629163,
+   "clamp": {
+    "shin_L": 40.8
+   },
+   "foot_pitch_deg": -55.4,
+   "foot_rv_deg": [
+    -0.0,
+    -0.0,
+    -0.0
+   ],
+   "hips": {
+    "pins_mm": {
+     "foot_L": 3.191448556702578,
+     "foot_R": 0.0033080577850341797
+    },
+    "pin_max_mm": 3.191448556702578,
+    "orient_deg": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "miss_mm": 0.9301361728268622,
+    "skel_miss_mm": 0.9299110064929684,
+    "skel_pin_mm": 0.003334885074037238
+   }
+  },
+  {
+   "case": "fk foot X+30",
+   "read_error_clamped_mm": 0.08082372828545399,
+   "at": "toe_end_R",
+   "read_error_unclamped_mm": 0.0027197009064629163,
+   "clamp": {},
+   "foot_pitch_deg": 17.3,
+   "foot_rv_deg": [
+    -30.0,
+    -0.0,
+    -0.0
+   ],
+   "hips": {
+    "pins_mm": {
+     "foot_L": 0.23694174244991265,
+     "foot_R": 0.0031888484954833984
+    },
+    "pin_max_mm": 0.23694174244991265,
+    "orient_deg": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "miss_mm": 49.407310098884174,
+    "skel_miss_mm": 49.40702333488127,
+    "skel_pin_mm": 0.2508681254650175
+   }
+  },
+  {
+   "case": "fk foot X-30",
+   "read_error_clamped_mm": 0.08082372828545399,
+   "at": "toe_end_R",
+   "read_error_unclamped_mm": 0.0027197009064629163,
+   "clamp": {},
+   "foot_pitch_deg": -42.7,
+   "foot_rv_deg": [
+    30.0,
+    -0.0,
+    -0.0
+   ],
+   "hips": {
+    "pins_mm": {
+     "foot_L": 0.0033676624298095703,
+     "foot_R": 0.0033676624298095703
+    },
+    "pin_max_mm": 0.0033676624298095703,
+    "orient_deg": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "miss_mm": 1.331350548091994,
+    "skel_miss_mm": 1.3312566964192845,
+    "skel_pin_mm": 0.0033336593690475804
+   }
+  },
+  {
+   "case": "ik foot X+30",
+   "read_error_clamped_mm": 0.08083327504467346,
+   "at": "toe_end_R",
+   "read_error_unclamped_mm": 0.002779562270208922,
+   "clamp": {},
+   "foot_pitch_deg": 17.3,
+   "foot_rv_deg": [
+    -30.0,
+    -0.0,
+    -0.0
+   ],
+   "hips": {
+    "pins_mm": {
+     "foot_L": 0.25321268175535927,
+     "foot_R": 0.021594019170787616
+    },
+    "pin_max_mm": 0.25321268175535927,
+    "orient_deg": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "miss_mm": 49.405762845010436,
+    "skel_miss_mm": 49.40687313823604,
+    "skel_pin_mm": 0.25086732935743467
+   }
+  }
+ ]
+}

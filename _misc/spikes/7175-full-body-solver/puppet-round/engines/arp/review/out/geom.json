@@ -1,0 +1,858 @@
+{
+ "bones": {
+  "root.x": {
+   "head": [
+    0.0,
+    0.015,
+    1.09
+   ],
+   "tail": [
+    0.0,
+    0.02,
+    0.96
+   ],
+   "length_mm": 130.1,
+   "deform": true,
+   "parent": "c_root.x",
+   "vgroup": true
+  },
+  "spine_01.x": {
+   "head": [
+    0.0,
+    0.015,
+    1.09
+   ],
+   "tail": [
+    0.0,
+    0.0075,
+    1.295
+   ],
+   "length_mm": 205.1,
+   "deform": true,
+   "parent": "c_spine_01.x",
+   "vgroup": true
+  },
+  "spine_02.x": {
+   "head": [
+    0.0,
+    0.0075,
+    1.295
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    1.5
+   ],
+   "length_mm": 205.1,
+   "deform": true,
+   "parent": "c_spine_02.x",
+   "vgroup": true
+  },
+  "thigh_twist.l": {
+   "head": [
+    0.092,
+    0.0,
+    0.925
+   ],
+   "tail": [
+    0.093,
+    -0.006,
+    0.7125
+   ],
+   "length_mm": 212.6,
+   "deform": true,
+   "parent": "c_thigh_b.l",
+   "vgroup": true
+  },
+  "thigh_stretch.l": {
+   "head": [
+    0.093,
+    -0.006,
+    0.7125
+   ],
+   "tail": [
+    0.094,
+    -0.012,
+    0.5
+   ],
+   "length_mm": 212.6,
+   "deform": true,
+   "parent": "c_traj",
+   "vgroup": true
+  },
+  "leg_twist.l": {
+   "head": [
+    0.093,
+    0.002,
+    0.2925
+   ],
+   "tail": [
+    0.092,
+    0.016,
+    0.085
+   ],
+   "length_mm": 208.0,
+   "deform": true,
+   "parent": "leg_stretch.l",
+   "vgroup": true
+  },
+  "leg_stretch.l": {
+   "head": [
+    0.094,
+    -0.012,
+    0.5
+   ],
+   "tail": [
+    0.093,
+    0.002,
+    0.2925
+   ],
+   "length_mm": 208.0,
+   "deform": true,
+   "parent": "c_traj",
+   "vgroup": true
+  },
+  "foot.l": {
+   "head": [
+    0.092,
+    0.016,
+    0.085
+   ],
+   "tail": [
+    0.092,
+    -0.135,
+    0.022
+   ],
+   "length_mm": 163.6,
+   "deform": true,
+   "parent": "leg_fk.l",
+   "vgroup": true
+  },
+  "c_thigh_b.l": {
+   "head": [
+    0.0917,
+    0.0017,
+    0.9857
+   ],
+   "tail": [
+    0.092,
+    0.0,
+    0.925
+   ],
+   "length_mm": 60.7,
+   "deform": true,
+   "parent": "root.x",
+   "vgroup": false
+  },
+  "c_arm_twist_offset.l": {
+   "head": [
+    0.165,
+    0.0,
+    1.43
+   ],
+   "tail": [
+    0.3175,
+    0.006,
+    1.42
+   ],
+   "length_mm": 152.9,
+   "deform": true,
+   "parent": "arm_twist.l",
+   "vgroup": true
+  },
+  "arm_stretch.l": {
+   "head": [
+    0.3175,
+    0.006,
+    1.42
+   ],
+   "tail": [
+    0.47,
+    0.012,
+    1.41
+   ],
+   "length_mm": 152.9,
+   "deform": true,
+   "parent": "c_traj",
+   "vgroup": true
+  },
+  "forearm_twist.l": {
+   "head": [
+    0.585,
+    0.0045,
+    1.41
+   ],
+   "tail": [
+    0.7,
+    -0.003,
+    1.41
+   ],
+   "length_mm": 115.2,
+   "deform": true,
+   "parent": "forearm_stretch.l",
+   "vgroup": true
+  },
+  "forearm_stretch.l": {
+   "head": [
+    0.47,
+    0.012,
+    1.41
+   ],
+   "tail": [
+    0.585,
+    0.0045,
+    1.41
+   ],
+   "length_mm": 115.2,
+   "deform": true,
+   "parent": "c_traj",
+   "vgroup": true
+  },
+  "hand.l": {
+   "head": [
+    0.7,
+    -0.003,
+    1.41
+   ],
+   "tail": [
+    0.785,
+    -0.003,
+    1.41
+   ],
+   "length_mm": 85.0,
+   "deform": true,
+   "parent": "forearm.l",
+   "vgroup": true
+  },
+  "shoulder.l": {
+   "head": [
+    0.02,
+    -0.01,
+    1.45
+   ],
+   "tail": [
+    0.165,
+    0.0,
+    1.43
+   ],
+   "length_mm": 146.7,
+   "deform": true,
+   "parent": "c_shoulder.l",
+   "vgroup": true
+  }
+ },
+ "twist": [
+  {
+   "test": "c_arm_fk.l Y 30 (fk)",
+   "twist_swing": {
+    "c_arm_twist_offset.l": [
+     0.0,
+     0.0
+    ],
+    "arm_stretch.l": [
+     30.0,
+     0.0
+    ],
+    "forearm_twist.l": [
+     29.78,
+     3.64
+    ],
+    "forearm_stretch.l": [
+     29.78,
+     3.64
+    ],
+    "thigh_twist.l": [
+     -0.0,
+     0.0
+    ],
+    "thigh_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "leg_twist.l": [
+     0.0,
+     0.0
+    ],
+    "leg_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "foot.l": [
+     -0.0,
+     0.0
+    ],
+    "c_thigh_b.l": [
+     -0.0,
+     0.0
+    ]
+   },
+   "clamp_deg": 30.000134214964174,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "test": "c_arm_fk.l X 40 then Y 30 (fk)",
+   "twist_swing": {
+    "c_arm_twist_offset.l": [
+     3.92,
+     40.0
+    ],
+    "arm_stretch.l": [
+     30.0,
+     40.0
+    ],
+    "forearm_twist.l": [
+     34.51,
+     36.22
+    ],
+    "forearm_stretch.l": [
+     34.51,
+     36.22
+    ],
+    "thigh_twist.l": [
+     -0.0,
+     0.0
+    ],
+    "thigh_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "leg_twist.l": [
+     0.0,
+     0.0
+    ],
+    "leg_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "foot.l": [
+     -0.0,
+     0.0
+    ],
+    "c_thigh_b.l": [
+     -0.0,
+     0.0
+    ]
+   },
+   "clamp_deg": 26.080985509165178,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "test": "c_hand_ik.l turned Y 30 (ik)",
+   "twist_swing": {
+    "c_arm_twist_offset.l": [
+     0.0,
+     0.0
+    ],
+    "arm_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "forearm_twist.l": [
+     29.93,
+     0.0
+    ],
+    "forearm_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "thigh_twist.l": [
+     0.0,
+     0.0
+    ],
+    "thigh_stretch.l": [
+     0.0,
+     0.0
+    ],
+    "leg_twist.l": [
+     0.0,
+     0.0
+    ],
+    "leg_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "foot.l": [
+     0.0,
+     0.0
+    ],
+    "c_thigh_b.l": [
+     -0.0,
+     0.0
+    ]
+   },
+   "clamp_deg": 0.00022084430742870507,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "test": "c_arms_pole.l moved 0.1 m back (ik)",
+   "twist_swing": {
+    "c_arm_twist_offset.l": [
+     0.0,
+     0.39
+    ],
+    "arm_stretch.l": [
+     7.43,
+     0.39
+    ],
+    "forearm_twist.l": [
+     -0.0,
+     0.52
+    ],
+    "forearm_stretch.l": [
+     7.42,
+     0.52
+    ],
+    "thigh_twist.l": [
+     0.0,
+     0.0
+    ],
+    "thigh_stretch.l": [
+     0.0,
+     0.0
+    ],
+    "leg_twist.l": [
+     0.0,
+     0.0
+    ],
+    "leg_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "foot.l": [
+     0.0,
+     0.0
+    ],
+    "c_thigh_b.l": [
+     -0.0,
+     0.0
+    ]
+   },
+   "clamp_deg": 7.405407805849148,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "test": "arm_twist 0.5 (fk)",
+   "twist_swing": {
+    "c_arm_twist_offset.l": [
+     28.65,
+     0.0
+    ],
+    "arm_stretch.l": [
+     0.0,
+     0.0
+    ],
+    "forearm_twist.l": [
+     0.0,
+     0.0
+    ],
+    "forearm_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "thigh_twist.l": [
+     -0.0,
+     0.0
+    ],
+    "thigh_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "leg_twist.l": [
+     0.0,
+     0.0
+    ],
+    "leg_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "foot.l": [
+     -0.0,
+     0.0
+    ],
+    "c_thigh_b.l": [
+     -0.0,
+     0.0
+    ]
+   },
+   "clamp_deg": 28.647784940934507,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "test": "c_thigh_fk.l Y 30 (fk)",
+   "twist_swing": {
+    "c_arm_twist_offset.l": [
+     0.0,
+     0.0
+    ],
+    "arm_stretch.l": [
+     0.0,
+     0.0
+    ],
+    "forearm_twist.l": [
+     0.0,
+     0.0
+    ],
+    "forearm_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "thigh_twist.l": [
+     -0.0,
+     0.0
+    ],
+    "thigh_stretch.l": [
+     30.0,
+     0.0
+    ],
+    "leg_twist.l": [
+     29.87,
+     2.85
+    ],
+    "leg_stretch.l": [
+     29.87,
+     2.85
+    ],
+    "foot.l": [
+     12.57,
+     27.3
+    ],
+    "c_thigh_b.l": [
+     -0.0,
+     0.0
+    ]
+   },
+   "clamp_deg": 30.000000095192078,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "test": "c_foot_ik.l turned Y 30 (ik)",
+   "twist_swing": {
+    "c_arm_twist_offset.l": [
+     0.0,
+     0.0
+    ],
+    "arm_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "forearm_twist.l": [
+     0.0,
+     0.0
+    ],
+    "forearm_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "thigh_twist.l": [
+     -0.0,
+     1.23
+    ],
+    "thigh_stretch.l": [
+     26.08,
+     1.23
+    ],
+    "leg_twist.l": [
+     -2.02,
+     1.26
+    ],
+    "leg_stretch.l": [
+     26.08,
+     1.26
+    ],
+    "foot.l": [
+     27.78,
+     11.44
+    ],
+    "c_thigh_b.l": [
+     -0.0,
+     0.0
+    ]
+   },
+   "clamp_deg": 26.081255421479,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "test": "c_foot_ik.l turned Z 30 (ik)",
+   "twist_swing": {
+    "c_arm_twist_offset.l": [
+     0.0,
+     0.0
+    ],
+    "arm_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "forearm_twist.l": [
+     0.0,
+     0.0
+    ],
+    "forearm_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "thigh_twist.l": [
+     0.0,
+     1.43
+    ],
+    "thigh_stretch.l": [
+     -30.45,
+     1.43
+    ],
+    "leg_twist.l": [
+     -29.94,
+     1.46
+    ],
+    "leg_stretch.l": [
+     -30.45,
+     1.46
+    ],
+    "foot.l": [
+     -11.78,
+     27.64
+    ],
+    "c_thigh_b.l": [
+     -0.0,
+     0.0
+    ]
+   },
+   "clamp_deg": 30.452828253906564,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "test": "c_leg_pole.l moved 0.1 m sideways (ik)",
+   "twist_swing": {
+    "c_arm_twist_offset.l": [
+     0.0,
+     0.0
+    ],
+    "arm_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "forearm_twist.l": [
+     0.0,
+     0.0
+    ],
+    "forearm_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "thigh_twist.l": [
+     0.0,
+     0.58
+    ],
+    "thigh_stretch.l": [
+     -12.32,
+     0.58
+    ],
+    "leg_twist.l": [
+     0.0,
+     0.6
+    ],
+    "leg_stretch.l": [
+     -12.31,
+     0.6
+    ],
+    "foot.l": [
+     -0.0,
+     0.0
+    ],
+    "c_thigh_b.l": [
+     -0.0,
+     0.0
+    ]
+   },
+   "clamp_deg": 12.315715427407389,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "test": "c_thigh_b.l Y 25 (fk)",
+   "twist_swing": {
+    "c_arm_twist_offset.l": [
+     0.0,
+     0.0
+    ],
+    "arm_stretch.l": [
+     0.0,
+     0.0
+    ],
+    "forearm_twist.l": [
+     0.0,
+     0.0
+    ],
+    "forearm_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "thigh_twist.l": [
+     25.0,
+     0.0
+    ],
+    "thigh_stretch.l": [
+     25.0,
+     0.0
+    ],
+    "leg_twist.l": [
+     24.89,
+     2.38
+    ],
+    "leg_stretch.l": [
+     24.89,
+     2.38
+    ],
+    "foot.l": [
+     10.41,
+     22.76
+    ],
+    "c_thigh_b.l": [
+     25.0,
+     0.0
+    ]
+   },
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "test": "c_thigh_b.l X 25 (fk)",
+   "twist_swing": {
+    "c_arm_twist_offset.l": [
+     0.0,
+     0.0
+    ],
+    "arm_stretch.l": [
+     0.0,
+     0.0
+    ],
+    "forearm_twist.l": [
+     0.0,
+     0.0
+    ],
+    "forearm_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "thigh_twist.l": [
+     0.0,
+     25.0
+    ],
+    "thigh_stretch.l": [
+     -0.0,
+     25.0
+    ],
+    "leg_twist.l": [
+     -2.44,
+     24.88
+    ],
+    "leg_stretch.l": [
+     -2.44,
+     24.88
+    ],
+    "foot.l": [
+     22.74,
+     10.46
+    ],
+    "c_thigh_b.l": [
+     0.0,
+     25.0
+    ]
+   },
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "test": "c_thigh_b.l X 25 (ik)",
+   "twist_swing": {
+    "c_arm_twist_offset.l": [
+     0.0,
+     0.0
+    ],
+    "arm_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "forearm_twist.l": [
+     0.0,
+     0.0
+    ],
+    "forearm_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "thigh_twist.l": [
+     -0.57,
+     3.1
+    ],
+    "thigh_stretch.l": [
+     1.58,
+     3.1
+    ],
+    "leg_twist.l": [
+     0.0,
+     3.17
+    ],
+    "leg_stretch.l": [
+     1.66,
+     3.17
+    ],
+    "foot.l": [
+     0.0,
+     1.64
+    ],
+    "c_thigh_b.l": [
+     0.0,
+     25.0
+    ]
+   },
+   "clamp_deg": 2.146523769268959,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "test": "thigh_twist 0.5 (fk)",
+   "twist_swing": {
+    "c_arm_twist_offset.l": [
+     0.0,
+     0.0
+    ],
+    "arm_stretch.l": [
+     0.0,
+     0.0
+    ],
+    "forearm_twist.l": [
+     0.0,
+     0.0
+    ],
+    "forearm_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "thigh_twist.l": [
+     28.65,
+     0.0
+    ],
+    "thigh_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "leg_twist.l": [
+     0.0,
+     0.0
+    ],
+    "leg_stretch.l": [
+     -0.0,
+     0.0
+    ],
+    "foot.l": [
+     -0.0,
+     0.0
+    ],
+    "c_thigh_b.l": [
+     -0.0,
+     0.0
+    ]
+   },
+   "clamp_deg": 28.647882904510176,
+   "clamp_joint": "shin_L"
+  }
+ ],
+ "hips_spine1_mm": 0.0
+}

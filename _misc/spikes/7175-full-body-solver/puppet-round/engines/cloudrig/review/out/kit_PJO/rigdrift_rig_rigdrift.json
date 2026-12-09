@@ -1,0 +1,35 @@
+{
+ "rows": {
+  "remembered|hand": {
+   "drift_mm": 157.14573345163643,
+   "rereads": 1
+  },
+  "remembered|foot": {
+   "drift_mm": 16.12289458019575,
+   "rereads": 1
+  },
+  "re-read|hand": {
+   "drift_mm": 157.16600411133368,
+   "rereads": 400
+  },
+  "re-read|foot": {
+   "drift_mm": 16.124385741589972,
+   "rereads": 400
+  }
+ },
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rig_copy.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/engines/cloudrig/review/frozen",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "rig_tests_py_sha256": "bbe5a33bc56a4c172068544000b3efd1aca71ac0d34b86325410745a6ea81fb9",
+  "map": "v_PJO.json",
+  "map_sha256": "249c68ef5039881e90e55c5db2f440fcbdaa65be9e5f8c650118e5ba7f0228a4",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

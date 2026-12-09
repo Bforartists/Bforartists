@@ -1,0 +1,493 @@
+{
+ "code": "<work>/engines/cloudrig/review/frozen",
+ "map": "v_LIKO.json",
+ "puppet_sha": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+ "touch": [
+  {
+   "start": "rest, FK state",
+   "mesh_mm": 0.000784032016314567,
+   "deform_mm": 0.0007251218194141984,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "rest, stored state (all IK, Spine_ik 1)",
+   "mesh_mm": 0.0022691911038956775,
+   "deform_mm": 0.0019660498946905136,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "FK-Spine X 30",
+   "mesh_mm": 0.000602714670185944,
+   "deform_mm": 0.000476837158203125,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "FK-Spine Y 30",
+   "mesh_mm": 0.0014220328984545399,
+   "deform_mm": 0.0019073486328125,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "FK-Spine Z 30",
+   "mesh_mm": 0.002167571612588384,
+   "deform_mm": 0.0020370492711663246,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "FK-Chest X 30",
+   "mesh_mm": 0.0019029197085314478,
+   "deform_mm": 0.0019073486328125,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "FK-Chest Y 30",
+   "mesh_mm": 0.004030371585585576,
+   "deform_mm": 0.0038165594451129436,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "FK-Chest Z 30",
+   "mesh_mm": 0.006447783416064368,
+   "deform_mm": 0.003829569322988391,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "HipsLower-Spine X 30",
+   "mesh_mm": 0.0025079256349137763,
+   "deform_mm": 0.0021391860209405422,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "HipsLower-Spine Y 30",
+   "mesh_mm": 0.004848034169547733,
+   "deform_mm": 0.0026974908541888,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "HipsLower-Spine Z 30",
+   "mesh_mm": 0.002135654051986198,
+   "deform_mm": 0.00202304869890213,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "CHST-Spine X 30 (IK spine)",
+   "mesh_mm": 0.003939210460024788,
+   "deform_mm": 0.0038165594451129436,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "CHST-Spine Y 30 (IK spine)",
+   "mesh_mm": 0.003864776382159388,
+   "deform_mm": 0.004266627132892609,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "CHST-Spine Z 30 (IK spine)",
+   "mesh_mm": 0.004118068742468437,
+   "deform_mm": 0.003873843466863036,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "HIP-Spine X 20 (FK)",
+   "mesh_mm": 0.0022869406649500927,
+   "deform_mm": 0.0021391860209405422,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "HIP-Spine X 20 (IK spine)",
+   "mesh_mm": 0.0022691911038956775,
+   "deform_mm": 0.0019660498946905136,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "TORSO-Spine Z 30 (turn)",
+   "mesh_mm": 65.43066896533377,
+   "deform_mm": 64.72701263427734,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "FK-Thigh.L X 30, FK-Knee.L X 40",
+   "mesh_mm": 0.0022054347829926968,
+   "deform_mm": 0.0019073486328125,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "FK-UpperArm.L Y 30 + FK-Forearm.L X 60",
+   "mesh_mm": 0.000784032016314567,
+   "deform_mm": 0.0007251218194141984,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "IK-Foot.L down 0.08 H (beyond reach)",
+   "mesh_mm": 0.00441387008726735,
+   "deform_mm": 0.003844384104013443,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "combined FK spine",
+   "mesh_mm": 0.0027567148208618164,
+   "deform_mm": 0.0026973981875926256,
+   "worst_grab": "hips"
+  },
+  {
+   "start": "combined IK spine (stored)",
+   "mesh_mm": 0.002414172071347074,
+   "deform_mm": 0.002162260701879859,
+   "worst_grab": "hips"
+  }
+ ],
+ "drag": [
+  {
+   "start": "rest, FK state",
+   "role": "hand",
+   "rig_miss_mm": 0.2517747544969204,
+   "puppet_miss_mm": 0.030736051965659362,
+   "feet_moved_mm": 0.0019075814634561539,
+   "read_error_mm": 0.0009906428833926205
+  },
+  {
+   "start": "rest, FK state",
+   "role": "hips",
+   "rig_miss_mm": 1.3265580355358806,
+   "puppet_miss_mm": 1.32660502017906,
+   "feet_moved_mm": 0.0038962475955486298,
+   "read_error_mm": 0.0009906428833926205
+  },
+  {
+   "start": "rest, stored state (all IK, Spine_ik 1)",
+   "role": "hand",
+   "rig_miss_mm": 0.030125622862009642,
+   "puppet_miss_mm": 0.03073537317080278,
+   "feet_moved_mm": 1.4901161193847656e-05,
+   "read_error_mm": 0.004873799227117276
+  },
+  {
+   "start": "rest, stored state (all IK, Spine_ik 1)",
+   "role": "hips",
+   "rig_miss_mm": 1.326677224000989,
+   "puppet_miss_mm": 1.3265957221795917,
+   "feet_moved_mm": 0.0038056352641433477,
+   "read_error_mm": 0.004873799227117276
+  },
+  {
+   "start": "FK-Spine X 30",
+   "role": "hand",
+   "rig_miss_mm": 2.475747070440991,
+   "puppet_miss_mm": 0.04946853044675001,
+   "feet_moved_mm": 0.0004915124736726284,
+   "read_error_mm": 8.522435406560787
+  },
+  {
+   "start": "FK-Spine X 30",
+   "role": "hips",
+   "rig_miss_mm": 1.3265580355358806,
+   "puppet_miss_mm": 1.32660502017906,
+   "feet_moved_mm": 0.0038962475955486298,
+   "read_error_mm": 8.522435406560787
+  },
+  {
+   "start": "FK-Spine Y 30",
+   "role": "hand",
+   "rig_miss_mm": 12.736271336188153,
+   "puppet_miss_mm": 0.6005120933892437,
+   "feet_moved_mm": 0.0004470348358154297,
+   "read_error_mm": 96.86565859119547
+  },
+  {
+   "start": "FK-Spine Y 30",
+   "role": "hips",
+   "rig_miss_mm": 1.3265580355358806,
+   "puppet_miss_mm": 1.32660502017906,
+   "feet_moved_mm": 0.0038962475955486298,
+   "read_error_mm": 96.86565859119547
+  },
+  {
+   "start": "FK-Spine Z 30",
+   "role": "hand",
+   "rig_miss_mm": 1.8007693876597386,
+   "puppet_miss_mm": 0.028358924846239433,
+   "feet_moved_mm": 0.00011920928955078125,
+   "read_error_mm": 8.521622551332433
+  },
+  {
+   "start": "FK-Spine Z 30",
+   "role": "hips",
+   "rig_miss_mm": 1.3265580355358806,
+   "puppet_miss_mm": 1.32660502017906,
+   "feet_moved_mm": 0.0038962475955486298,
+   "read_error_mm": 8.521622551332433
+  },
+  {
+   "start": "FK-Chest X 30",
+   "role": "hand",
+   "rig_miss_mm": 1.9991230259419301,
+   "puppet_miss_mm": 0.032800221627357,
+   "feet_moved_mm": 0.001969660632312298,
+   "read_error_mm": 14.964247333205968
+  },
+  {
+   "start": "FK-Chest X 30",
+   "role": "hips",
+   "rig_miss_mm": 1.3265580355358806,
+   "puppet_miss_mm": 1.32660502017906,
+   "feet_moved_mm": 0.0038962475955486298,
+   "read_error_mm": 14.964247333205968
+  },
+  {
+   "start": "FK-Chest Y 30",
+   "role": "hand",
+   "rig_miss_mm": 12.701047106820555,
+   "puppet_miss_mm": 0.5975031561865793,
+   "feet_moved_mm": 0.00195903517305851,
+   "read_error_mm": 96.93924754680286
+  },
+  {
+   "start": "FK-Chest Y 30",
+   "role": "hips",
+   "rig_miss_mm": 1.3265580355358806,
+   "puppet_miss_mm": 1.32660502017906,
+   "feet_moved_mm": 0.0038962475955486298,
+   "read_error_mm": 96.93924754680286
+  },
+  {
+   "start": "FK-Chest Z 30",
+   "role": "hand",
+   "rig_miss_mm": 2.5576874435393453,
+   "puppet_miss_mm": 0.03103901615121433,
+   "feet_moved_mm": 0.0019082797225564718,
+   "read_error_mm": 16.178412513414084
+  },
+  {
+   "start": "FK-Chest Z 30",
+   "role": "hips",
+   "rig_miss_mm": 1.3265580355358806,
+   "puppet_miss_mm": 1.32660502017906,
+   "feet_moved_mm": 0.0038962475955486298,
+   "read_error_mm": 16.178412513414084
+  },
+  {
+   "start": "HipsLower-Spine X 30",
+   "role": "hand",
+   "rig_miss_mm": 0.8285634700926525,
+   "puppet_miss_mm": 0.031016732238553595,
+   "feet_moved_mm": 0.0012218952178955078,
+   "read_error_mm": 53.00418445575728
+  },
+  {
+   "start": "HipsLower-Spine X 30",
+   "role": "hips",
+   "rig_miss_mm": 1.3064640485904953,
+   "puppet_miss_mm": 1.3061090390408354,
+   "feet_moved_mm": 0.004680483136326075,
+   "read_error_mm": 53.00418445575728
+  },
+  {
+   "start": "HipsLower-Spine Y 30",
+   "role": "hand",
+   "rig_miss_mm": 0.8820642608724868,
+   "puppet_miss_mm": 0.02955547477557803,
+   "feet_moved_mm": 0.0019075814634561539,
+   "read_error_mm": 24.65471210570267
+  },
+  {
+   "start": "HipsLower-Spine Y 30",
+   "role": "hips",
+   "rig_miss_mm": 1.3265331829620328,
+   "puppet_miss_mm": 1.3265814170959045,
+   "feet_moved_mm": 0.004551176447421312,
+   "read_error_mm": 24.65471210570267
+  },
+  {
+   "start": "HipsLower-Spine Z 30",
+   "role": "hand",
+   "rig_miss_mm": 0.7220844307613526,
+   "puppet_miss_mm": 0.6046898990720144,
+   "feet_moved_mm": 0.0020038599614053965,
+   "read_error_mm": 62.386855324441996
+  },
+  {
+   "start": "HipsLower-Spine Z 30",
+   "role": "hips",
+   "rig_miss_mm": 1.3065431842868527,
+   "puppet_miss_mm": 1.3065878003797924,
+   "feet_moved_mm": 0.0036800741218030453,
+   "read_error_mm": 62.386855324441996
+  },
+  {
+   "start": "CHST-Spine X 30 (IK spine)",
+   "role": "hand",
+   "rig_miss_mm": 1.272826505806828,
+   "puppet_miss_mm": 0.02785741903726409,
+   "feet_moved_mm": 2.2351741790771484e-05,
+   "read_error_mm": 8.525576931738605
+  },
+  {
+   "start": "CHST-Spine X 30 (IK spine)",
+   "role": "hips",
+   "rig_miss_mm": 1.326677224000989,
+   "puppet_miss_mm": 1.3265957221795917,
+   "feet_moved_mm": 0.0038056352641433477,
+   "read_error_mm": 8.525576931738605
+  },
+  {
+   "start": "CHST-Spine Y 30 (IK spine)",
+   "role": "hand",
+   "rig_miss_mm": 12.274227875725435,
+   "puppet_miss_mm": 0.03167517567900727,
+   "feet_moved_mm": 0.0,
+   "read_error_mm": 93.2072614378716
+  },
+  {
+   "start": "CHST-Spine Y 30 (IK spine)",
+   "role": "hips",
+   "rig_miss_mm": 1.326677224000989,
+   "puppet_miss_mm": 1.3265957221795917,
+   "feet_moved_mm": 0.0038056352641433477,
+   "read_error_mm": 93.2072614378716
+  },
+  {
+   "start": "CHST-Spine Z 30 (IK spine)",
+   "role": "hand",
+   "rig_miss_mm": 0.024712685397036447,
+   "puppet_miss_mm": 0.02555521931786197,
+   "feet_moved_mm": 2.2351741790771484e-05,
+   "read_error_mm": 8.530627336892309
+  },
+  {
+   "start": "CHST-Spine Z 30 (IK spine)",
+   "role": "hips",
+   "rig_miss_mm": 1.326677224000989,
+   "puppet_miss_mm": 1.3265957221795917,
+   "feet_moved_mm": 0.0038056352641433477,
+   "read_error_mm": 8.530627336892309
+  },
+  {
+   "start": "HIP-Spine X 20 (FK)",
+   "role": "hand",
+   "rig_miss_mm": 1.4278358420374326,
+   "puppet_miss_mm": 0.03341122394459002,
+   "feet_moved_mm": 0.0004777675785589963,
+   "read_error_mm": 3.799592407725987
+  },
+  {
+   "start": "HIP-Spine X 20 (FK)",
+   "role": "hips",
+   "rig_miss_mm": 1.3184454573033937,
+   "puppet_miss_mm": 1.3176350421206995,
+   "feet_moved_mm": 0.0034137647598981857,
+   "read_error_mm": 3.799592407725987
+  },
+  {
+   "start": "HIP-Spine X 20 (IK spine)",
+   "role": "hand",
+   "rig_miss_mm": 0.033467501281904656,
+   "puppet_miss_mm": 0.03336109620105768,
+   "feet_moved_mm": 0.005420669913291931,
+   "read_error_mm": 3.799578140836277
+  },
+  {
+   "start": "HIP-Spine X 20 (IK spine)",
+   "role": "hips",
+   "rig_miss_mm": 1.4700322558753602,
+   "puppet_miss_mm": 1.4703591245271586,
+   "feet_moved_mm": 16.54836654663086,
+   "read_error_mm": 3.799578140836277
+  },
+  {
+   "start": "TORSO-Spine Z 30 (turn)",
+   "role": "hand",
+   "rig_miss_mm": 64.9485840412422,
+   "puppet_miss_mm": 0.02742061676844636,
+   "feet_moved_mm": 0.0019770869985222816,
+   "read_error_mm": 0.002184733344151313
+  },
+  {
+   "start": "TORSO-Spine Z 30 (turn)",
+   "role": "hips",
+   "rig_miss_mm": 1.3068969986916397,
+   "puppet_miss_mm": 1.3065877797773104,
+   "feet_moved_mm": 0.003803972154855728,
+   "read_error_mm": 0.002184733344151313
+  },
+  {
+   "start": "FK-Thigh.L X 30, FK-Knee.L X 40",
+   "role": "hand",
+   "rig_miss_mm": 0.25136424486493336,
+   "puppet_miss_mm": 0.03073871015682638,
+   "feet_moved_mm": 0.0019662759732455015,
+   "read_error_mm": 0.004871427130345099
+  },
+  {
+   "start": "FK-Thigh.L X 30, FK-Knee.L X 40",
+   "role": "hips",
+   "rig_miss_mm": 0.8097020716238305,
+   "puppet_miss_mm": 0.8097939237192969,
+   "feet_moved_mm": 0.0033080577850341797,
+   "read_error_mm": 0.004871427130345099
+  },
+  {
+   "start": "FK-UpperArm.L Y 30 + FK-Forearm.L X 60",
+   "role": "hand",
+   "rig_miss_mm": 0.2517747544969204,
+   "puppet_miss_mm": 0.030736051965659362,
+   "feet_moved_mm": 0.0019075814634561539,
+   "read_error_mm": 0.0016600639425582014
+  },
+  {
+   "start": "FK-UpperArm.L Y 30 + FK-Forearm.L X 60",
+   "role": "hips",
+   "rig_miss_mm": 1.3265580355358806,
+   "puppet_miss_mm": 1.32660502017906,
+   "feet_moved_mm": 0.0038962475955486298,
+   "read_error_mm": 0.0016600639425582014
+  },
+  {
+   "start": "IK-Foot.L down 0.08 H (beyond reach)",
+   "role": "hand",
+   "rig_miss_mm": 0.030125622862009642,
+   "puppet_miss_mm": 0.030737530089691333,
+   "feet_moved_mm": 0.04445910081267357,
+   "read_error_mm": 0.004367355440012248
+  },
+  {
+   "start": "IK-Foot.L down 0.08 H (beyond reach)",
+   "role": "hips",
+   "rig_miss_mm": 1.398694788837936,
+   "puppet_miss_mm": 1.398698431877301,
+   "feet_moved_mm": 87.9878921508789,
+   "read_error_mm": 0.004367355440012248
+  },
+  {
+   "start": "combined FK spine",
+   "role": "hand",
+   "rig_miss_mm": 3.551653585454012,
+   "puppet_miss_mm": 0.1717439482428053,
+   "feet_moved_mm": 0.0006258487701416016,
+   "read_error_mm": 11.800632866283415
+  },
+  {
+   "start": "combined FK spine",
+   "role": "hips",
+   "rig_miss_mm": 1.301422857572133,
+   "puppet_miss_mm": 1.3014988900579882,
+   "feet_moved_mm": 0.003899551695212722,
+   "read_error_mm": 11.800632866283415
+  },
+  {
+   "start": "combined IK spine (stored)",
+   "role": "hand",
+   "rig_miss_mm": 5.047257808305162,
+   "puppet_miss_mm": 0.05881305212146369,
+   "feet_moved_mm": 7.450580596923828e-06,
+   "read_error_mm": 1.4643053418445402
+  },
+  {
+   "start": "combined IK spine (stored)",
+   "role": "hips",
+   "rig_miss_mm": 0.595644938953273,
+   "puppet_miss_mm": 0.5955152522637007,
+   "feet_moved_mm": 0.0014975666999816895,
+   "read_error_mm": 1.4643053418445402
+  }
+ ]
+}

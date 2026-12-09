@@ -1,0 +1,235 @@
+{
+ "rig": "snail",
+ "note": "BLIND truth, made from bone/weight/rest-position listing only, before running derive. Judgement calls: Body1 and Tail1 start at the same point; I made Body1 root with Tail1 as child (tail chain Tail1-Tail2). Body2, Head1, Head2 chain up the front. Tentacles (ocular, 2 segments) are limb-like chains on Head2, the eyeballs are joints at the tentacle tips (child of Tentacle2), eyelids and highlights ride on the eyeball. Mouth, lips ride on Head1 (face collapsed into head). Tongue is a 3-joint chain on Head1 (Tongue1 starts at Head1 head). Shell is a heavy single bone on the back: one joint on Body1. The 14 Leg* bones are 3 mm single pads on the sole with tiny weight: ignored (a snail has no legs), each rides on the body. Doubts: shell as joint vs prop; eyes as joints vs riding on tentacle tip; pads maybe wanted as sole joints; tongue parent Head1 vs Body2.",
+ "joints": [
+  {
+   "id": "body1",
+   "parent": null,
+   "main": "DEF-Body1",
+   "bones": [
+    "DEF-Body1"
+   ],
+   "kind": "root"
+  },
+  {
+   "id": "tail1",
+   "parent": "body1",
+   "main": "DEF-Tail1",
+   "bones": [
+    "DEF-Tail1"
+   ],
+   "kind": "tail"
+  },
+  {
+   "id": "tail2",
+   "parent": "tail1",
+   "main": "DEF-Tail2",
+   "bones": [
+    "DEF-Tail2"
+   ],
+   "kind": "tail"
+  },
+  {
+   "id": "body2",
+   "parent": "body1",
+   "main": "DEF-Body2",
+   "bones": [
+    "DEF-Body2"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "head1",
+   "parent": "body2",
+   "main": "DEF-Head1",
+   "bones": [
+    "DEF-Head1",
+    "DEF-Lips",
+    "DEF-Mouth_Upper1.L",
+    "DEF-Mouth_Upper1.R",
+    "DEF-Mouth_Upper2.L",
+    "DEF-Mouth_Upper2.R",
+    "DEF-Mouth_Lower1.L",
+    "DEF-Mouth_Lower1.R",
+    "DEF-Mouth_Lower2.L",
+    "DEF-Mouth_Lower2.R"
+   ],
+   "kind": "head"
+  },
+  {
+   "id": "head2",
+   "parent": "head1",
+   "main": "DEF-Head2",
+   "bones": [
+    "DEF-Head2"
+   ],
+   "kind": "head"
+  },
+  {
+   "id": "tent1.L",
+   "parent": "head2",
+   "main": "DEF-Tentacle1.L",
+   "bones": [
+    "DEF-Tentacle1.L"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "tent2.L",
+   "parent": "tent1.L",
+   "main": "DEF-Tentacle2.L",
+   "bones": [
+    "DEF-Tentacle2.L"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "eye.L",
+   "parent": "tent2.L",
+   "main": "DEF-Eye.L",
+   "bones": [
+    "DEF-Eye.L",
+    "DEF-Eye_Highlight.L",
+    "DEF-Eyelid_Upper1.L",
+    "DEF-Eyelid_Upper2.L",
+    "DEF-Eyelid_Upper3.L",
+    "DEF-Eyelid_Upper4.L",
+    "DEF-Eyelid_Lower1.L",
+    "DEF-Eyelid_Lower2.L",
+    "DEF-Eyelid_Lower3.L",
+    "DEF-Eyelid_Lower4.L"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "tent1.R",
+   "parent": "head2",
+   "main": "DEF-Tentacle1.R",
+   "bones": [
+    "DEF-Tentacle1.R"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "tent2.R",
+   "parent": "tent1.R",
+   "main": "DEF-Tentacle2.R",
+   "bones": [
+    "DEF-Tentacle2.R"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "eye.R",
+   "parent": "tent2.R",
+   "main": "DEF-Eye.R",
+   "bones": [
+    "DEF-Eye.R",
+    "DEF-Eye_Highlight.R",
+    "DEF-Eyelid_Upper1.R",
+    "DEF-Eyelid_Upper2.R",
+    "DEF-Eyelid_Upper3.R",
+    "DEF-Eyelid_Upper4.R",
+    "DEF-Eyelid_Lower1.R",
+    "DEF-Eyelid_Lower2.R",
+    "DEF-Eyelid_Lower3.R",
+    "DEF-Eyelid_Lower4.R"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "tongue1",
+   "parent": "head1",
+   "main": "DEF-Tongue1",
+   "bones": [
+    "DEF-Tongue1"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "tongue2",
+   "parent": "tongue1",
+   "main": "DEF-Tongue2",
+   "bones": [
+    "DEF-Tongue2"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "tongue3",
+   "parent": "tongue2",
+   "main": "DEF-Tongue3",
+   "bones": [
+    "DEF-Tongue3"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "shell",
+   "parent": "body1",
+   "main": "DEF-Shell",
+   "bones": [
+    "DEF-Shell"
+   ],
+   "kind": "other"
+  }
+ ],
+ "ignored": [
+  {
+   "bone": "DEF-Leg0.L",
+   "reason": "sole ripple pad of the foot (3 mm bone, tiny weight), not a leg"
+  },
+  {
+   "bone": "DEF-Leg0.R",
+   "reason": "sole ripple pad of the foot (3 mm bone, tiny weight), not a leg"
+  },
+  {
+   "bone": "DEF-Leg1.L",
+   "reason": "sole ripple pad of the foot (3 mm bone, tiny weight), not a leg"
+  },
+  {
+   "bone": "DEF-Leg1.R",
+   "reason": "sole ripple pad of the foot (3 mm bone, tiny weight), not a leg"
+  },
+  {
+   "bone": "DEF-Leg2.L",
+   "reason": "sole ripple pad of the foot (3 mm bone, tiny weight), not a leg"
+  },
+  {
+   "bone": "DEF-Leg2.R",
+   "reason": "sole ripple pad of the foot (3 mm bone, tiny weight), not a leg"
+  },
+  {
+   "bone": "DEF-Leg3.L",
+   "reason": "sole ripple pad of the foot (3 mm bone, tiny weight), not a leg"
+  },
+  {
+   "bone": "DEF-Leg3.R",
+   "reason": "sole ripple pad of the foot (3 mm bone, tiny weight), not a leg"
+  },
+  {
+   "bone": "DEF-Leg4.L",
+   "reason": "sole ripple pad of the foot (3 mm bone, tiny weight), not a leg"
+  },
+  {
+   "bone": "DEF-Leg4.R",
+   "reason": "sole ripple pad of the foot (3 mm bone, tiny weight), not a leg"
+  },
+  {
+   "bone": "DEF-Leg5.L",
+   "reason": "sole ripple pad of the foot (3 mm bone, tiny weight), not a leg"
+  },
+  {
+   "bone": "DEF-Leg5.R",
+   "reason": "sole ripple pad of the foot (3 mm bone, tiny weight), not a leg"
+  },
+  {
+   "bone": "DEF-Leg_Back",
+   "reason": "sole ripple pad of the foot (3 mm bone, tiny weight), not a leg"
+  },
+  {
+   "bone": "DEF-Leg_Front",
+   "reason": "sole ripple pad of the foot (3 mm bone, tiny weight), not a leg"
+  }
+ ]
+}

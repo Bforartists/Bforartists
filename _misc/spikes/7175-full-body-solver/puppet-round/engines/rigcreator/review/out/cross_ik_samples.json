@@ -1,0 +1,6 @@
+{
+ "_trimmed": "raw sample points (21 frames x 666 points x 3 values); the read-back results are in cross_*_read_*.json; items removed 13986, sha256 of the removed array (canonical JSON) 9c8e488ff17a72cbefe9b12da9af2f393347fe7c492bcbce845eb5cb01d8f9a7",
+ "frames": 21,
+ "points_per_frame": 666,
+ "values_per_point": 3
+}

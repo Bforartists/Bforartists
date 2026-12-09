@@ -1,0 +1,79 @@
+check for RIG-Sky: 26 poses, 50 joints, height 1.257
+  joints_pos_err_median_pct      0.0
+  joints_pos_err_p90_pct         1.4656
+  joints_pos_err_max_pct         6.9324
+  joints_over_1pct               8
+  joints_over_3pct               4
+  rot_err_median_deg             0.0209
+  rot_err_max_deg                133.3635
+  vertex_err_max_pct             11.1636
+  vertex_err_p99_pct             7.7345
+  vertex_err_mean_pct            0.1388
+  ignored_bones_max_stray_pct    0.0
+  evaluations                    56
+  restore_error_world_units      0.0
+  seconds                        0.41
+  worst vertex: {'index': 2904, 'pose': 10, 'joint': 8, 'joint_name': 'toes.R'}
+  group action             {'poses': 2, 'joint_pos_err_median_pct': 1.1037453511203051e-05, 'joint_pos_err_max_pct': 0.012471530459690718, 'joints_over_1pct': 0}
+  group random amp 0.10    {'poses': 8, 'joint_pos_err_median_pct': 1.8883914248852346e-05, 'joint_pos_err_max_pct': 2.227236445448227, 'joints_over_1pct': 4}
+  group random amp 0.20    {'poses': 8, 'joint_pos_err_median_pct': 1.81218951256834e-05, 'joint_pos_err_max_pct': 5.672451932471115, 'joints_over_1pct': 5}
+  group random amp 0.35    {'poses': 8, 'joint_pos_err_median_pct': 1.9723236401083443e-05, 'joint_pos_err_max_pct': 6.9324341621991845, 'joints_over_1pct': 8}
+  median_pose_worst_joint_err_pct                      1.867
+  poses_with_any_joint_over_1pct                       18
+  poses_with_any_joint_over_3pct                       6
+  joint_err_median_over_poses__median_over_joints_pct  0.0
+  joint_err_median_over_poses__max_over_joints_pct     1.341
+  joints_median_err_over_1pct                          3
+  vertex_err_median_pose_max_pct                       3.082
+  worst-joint error per pose (% h): [0.01, 0.01, 0.81, 1.65, 0.58, 0.63, 2.29, 3.32, 0.85, 1.76, 6.93, 0.87, 1.9, 3.19, 0.66, 2.24, 2.48, 2.23, 5.67, 2.79, 1.42, 1.83, 3.24, 1.32, 2.7, 4.17]
+joint, kind, bones, pos err max/mean (%% height), pivot err max, rot err max/mean (deg), flagged non-rigid
+  [7] DEF_instep.R               limb    2    6.93   1.56     6.31     49.8   12.3   NR
+  [8] toes.R                     end     1    6.31   1.50     6.31    133.4   32.1   
+  [3] DEF_instep.L               limb    2    5.67   1.50     4.73     47.3   13.0   NR
+  [4] toes.L                     end     1    4.73   1.50     4.73     98.6   26.0   
+  [2] DEF_shin.L                 limb    1    2.17   0.32     0.00      0.0    0.0   NR
+  [48] scarf.R                    limb    1    1.39   0.19     1.24     44.3    6.5   
+  [6] DEF_shin.R                 limb    1    1.39   0.23     0.00      0.0    0.0   NR
+  [49] scarf.L                    limb    1    1.26   0.19     1.26     63.4    9.4   
+  [43] scarf.back                 limb    1    0.91   0.14     0.91     73.4    6.4   
+  [44] scarf1                     limb    1    0.81   0.12     0.68     11.0    1.8   
+  [45] scarf2                     limb    1    0.37   0.06     0.32      4.7    0.6   
+  [47] scarf4                     end     1    0.23   0.04     0.21      0.9    0.1   
+  [46] scarf3                     limb    1    0.23   0.05     0.21      1.4    0.2   
+  [5] DEF_thigh.R                limb    1    0.00   0.00     0.00      0.0    0.0   
+  [1] DEF_thigh.L                limb    1    0.00   0.00     0.00      0.0    0.0   
+  [31] thumb1.R                   digit   1    0.00   0.00     0.00      0.0    0.0   
+  [17] thumb1.L                   digit   1    0.00   0.00     0.00      0.0    0.0   
+  [19] hand_middle.L              digit   1    0.00   0.00     0.00      0.0    0.0   
+  [18] thumb2.L                   digit   1    0.00   0.00     0.00      0.0    0.0   
+  [42] eye.R                      limb    1    0.00   0.00     0.00      0.0    0.0   
+  [14] DEF_upperarm.L             limb    1    0.00   0.00     0.00      0.0    0.0   
+  [39] neck                       spine   1    0.00   0.00     0.00      0.0    0.0   NR
+  [41] eye.L                      limb    1    0.00   0.00     0.00      0.0    0.0   
+  [22] fingers2.cup.L             digit   1    0.00   0.00     0.00      0.0    0.0   
+  [32] thumb2.R                   digit   1    0.00   0.00     0.00      0.0    0.0   
+  [21] fingers2.L                 digit   1    0.00   0.00     0.00      0.0    0.0   
+  [24] hand_middle.cup.L          digit   1    0.00   0.00     0.00      0.0    0.0   
+  [23] fingers1.cup.L             digit   1    0.00   0.00     0.00      0.0    0.0   
+  [12] chest                      spine   1    0.00   0.00     0.00      0.0    0.0   NR
+  [16] DEF_hand.L                 digit   1    0.00   0.00     0.00      0.0    0.0   
+  [36] fingers2.cup.R             digit   1    0.00   0.00     0.00      0.0    0.0   
+  [27] DEF_upperarm.R             limb    1    0.00   0.00     0.00      0.0    0.0   
+  [29] DEF_forearm_cap.R          digit   1    0.00   0.00     0.00      0.0    0.0   
+  [28] DEF_forearm.R              end     1    0.00   0.00     0.00      0.0    0.0   NR
+  [20] fingers1.L                 digit   1    0.00   0.00     0.00      0.0    0.0   
+  [35] fingers2.R                 digit   1    0.00   0.00     0.00      0.0    0.0   
+  [38] hand_middle.cup.R          digit   1    0.00   0.00     0.00      0.0    0.0   
+  [30] DEF_hand.R                 digit   1    0.00   0.00     0.00      0.0    0.0   
+  [37] fingers1.cup.R             digit   1    0.00   0.00     0.00      0.0    0.0   
+  [15] DEF_forearm.L              end     1    0.00   0.00     0.00      0.0    0.0   NR
+  [34] fingers1.R                 digit   1    0.00   0.00     0.00      0.0    0.0   
+  [13] shoulder.L                 limb    1    0.00   0.00     0.00      0.0    0.0   
+  [33] hand_middle.R              digit   1    0.00   0.00     0.00      0.0    0.0   
+  [26] shoulder.R                 limb    1    0.00   0.00     0.00      0.0    0.0   
+  [40] head                       spine   1    0.00   0.00     0.00      0.0    0.0   
+  [25] DEF_forearm_cap.L          digit   1    0.00   0.00     0.00      0.0    0.0   
+  [11] spine2                     spine   1    0.00   0.00     0.00      0.0    0.0   
+  [10] spine1                     spine   1    0.00   0.00     0.00      0.0    0.0   
+  [9] torso_assistant            spine   1    0.00   0.00     0.00      0.0    0.0   
+  [0] hips                       root    1    0.00   0.00     0.00      0.0    0.0   NR

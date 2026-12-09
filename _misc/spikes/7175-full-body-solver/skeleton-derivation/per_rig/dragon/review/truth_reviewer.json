@@ -1,0 +1,717 @@
+{
+ "rig": "dragon",
+ "note": "REVIEWER truth: same joints, parents and ignored bones as the tester's original blind truth.json (sha256 7ffd6f8f...). I keep the original parents (thighs and tail on Bip01Pelvis_2, clavicles on Bip01Spine3_6) and reject truth_revised.json: in all 40 of the rig's own actions the thigh/tail heads stay fixed in the pelvis frame (drift <=0.71 units in 36 actions; in the 4 land/takeoff actions <=3.3 thighs / 9.4 tail) but drift up to 25 (thighs) and 74 (tail) units in the Spine_3 frame; clavicle heads stay within 0.06 units in the Spine3_6 frame but drift up to 4.1 units in the Neck_7 frame. The Biped export keeps them pinned with location keys. The tree with these parents carries the actions to <=0.3% (frozen check.py, Bip01_1 as root); the rig-hierarchy parents leave 9-10% in fly/land. Judgement call kept: Bip01_1 (zero weight, carries all root translation) ignored, pelvis is root; a derived Bip01_1 joint is a tolerable extra. Toes stay joints: they rotate up to 74 deg against the foot in the actions. Original tester note follows: Blind truth written from bone list, rest positions and summed vertex weights only, before running derive. Judgement calls: root = Bip01Pelvis_2 (first weighted bone; Bip01_1 and the three scene root bones above it carry no weight). Rig parents the thighs and the tail on Bip01Spine_3, not on the pelvis; I draw them on the pelvis (they pivot at the pelvis head). Clavicles hang on Neck_7 in the rig; I draw them on the last spine bone (Spine3_6), same place as the wings. Jaw kept as a joint (231 weight share, big on a dragon) although the rule says face collapses into the head: doubt. Each wing: 5 chain bones (wing1..5), then four wing fingers of 3-4 bones each, all joints, hanging on wing5. Hind leg: thigh, calf, HorseLink (hock-like), foot, toe0, all joints. Finger0 on each hand is one claw/finger joint. Doubt: the bone head/tail positions of several bones look odd (glTF import, bones not chained head to tail), so the geometry may disagree with the tree.",
+ "joints": [
+  {
+   "id": "Bip01Pelvis_2",
+   "parent": null,
+   "main": "Bip01Pelvis_2",
+   "bones": [
+    "Bip01Pelvis_2"
+   ],
+   "kind": "root"
+  },
+  {
+   "id": "Bip01Spine_3",
+   "parent": "Bip01Pelvis_2",
+   "main": "Bip01Spine_3",
+   "bones": [
+    "Bip01Spine_3"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "Bip01Spine1_4",
+   "parent": "Bip01Spine_3",
+   "main": "Bip01Spine1_4",
+   "bones": [
+    "Bip01Spine1_4"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "Bip01Spine2_5",
+   "parent": "Bip01Spine1_4",
+   "main": "Bip01Spine2_5",
+   "bones": [
+    "Bip01Spine2_5"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "Bip01Spine3_6",
+   "parent": "Bip01Spine2_5",
+   "main": "Bip01Spine3_6",
+   "bones": [
+    "Bip01Spine3_6"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "Bip01Neck_7",
+   "parent": "Bip01Spine3_6",
+   "main": "Bip01Neck_7",
+   "bones": [
+    "Bip01Neck_7"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "Bip01Neck1_8",
+   "parent": "Bip01Neck_7",
+   "main": "Bip01Neck1_8",
+   "bones": [
+    "Bip01Neck1_8"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "Bip01Neck2_9",
+   "parent": "Bip01Neck1_8",
+   "main": "Bip01Neck2_9",
+   "bones": [
+    "Bip01Neck2_9"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "Bip01Neck3_10",
+   "parent": "Bip01Neck2_9",
+   "main": "Bip01Neck3_10",
+   "bones": [
+    "Bip01Neck3_10"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "Bip01Neck4_11",
+   "parent": "Bip01Neck3_10",
+   "main": "Bip01Neck4_11",
+   "bones": [
+    "Bip01Neck4_11"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "Bip01Head_12",
+   "parent": "Bip01Neck4_11",
+   "main": "Bip01Head_12",
+   "bones": [
+    "Bip01Head_12"
+   ],
+   "kind": "head"
+  },
+  {
+   "id": "HV_BONE_Lowerjaw01_13",
+   "parent": "Bip01Head_12",
+   "main": "HV_BONE_Lowerjaw01_13",
+   "bones": [
+    "HV_BONE_Lowerjaw01_13"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "Bip01LClavicle_14",
+   "parent": "Bip01Spine3_6",
+   "main": "Bip01LClavicle_14",
+   "bones": [
+    "Bip01LClavicle_14"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01LUpperArm_15",
+   "parent": "Bip01LClavicle_14",
+   "main": "Bip01LUpperArm_15",
+   "bones": [
+    "Bip01LUpperArm_15"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01LForearm_16",
+   "parent": "Bip01LUpperArm_15",
+   "main": "Bip01LForearm_16",
+   "bones": [
+    "Bip01LForearm_16"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01LHand_17",
+   "parent": "Bip01LForearm_16",
+   "main": "Bip01LHand_17",
+   "bones": [
+    "Bip01LHand_17"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01LFinger0_18",
+   "parent": "Bip01LHand_17",
+   "main": "Bip01LFinger0_18",
+   "bones": [
+    "Bip01LFinger0_18"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01RClavicle_19",
+   "parent": "Bip01Spine3_6",
+   "main": "Bip01RClavicle_19",
+   "bones": [
+    "Bip01RClavicle_19"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01RUpperArm_20",
+   "parent": "Bip01RClavicle_19",
+   "main": "Bip01RUpperArm_20",
+   "bones": [
+    "Bip01RUpperArm_20"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01RForearm_21",
+   "parent": "Bip01RUpperArm_20",
+   "main": "Bip01RForearm_21",
+   "bones": [
+    "Bip01RForearm_21"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01RHand_22",
+   "parent": "Bip01RForearm_21",
+   "main": "Bip01RHand_22",
+   "bones": [
+    "Bip01RHand_22"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01RFinger0_23",
+   "parent": "Bip01RHand_22",
+   "main": "Bip01RFinger0_23",
+   "bones": [
+    "Bip01RFinger0_23"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "HV_BONE_Rwing1_24",
+   "parent": "Bip01Spine3_6",
+   "main": "HV_BONE_Rwing1_24",
+   "bones": [
+    "HV_BONE_Rwing1_24"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing2_25",
+   "parent": "HV_BONE_Rwing1_24",
+   "main": "HV_BONE_Rwing2_25",
+   "bones": [
+    "HV_BONE_Rwing2_25"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing3_26",
+   "parent": "HV_BONE_Rwing2_25",
+   "main": "HV_BONE_Rwing3_26",
+   "bones": [
+    "HV_BONE_Rwing3_26"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing4_27",
+   "parent": "HV_BONE_Rwing3_26",
+   "main": "HV_BONE_Rwing4_27",
+   "bones": [
+    "HV_BONE_Rwing4_27"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing5_28",
+   "parent": "HV_BONE_Rwing4_27",
+   "main": "HV_BONE_Rwing5_28",
+   "bones": [
+    "HV_BONE_Rwing5_28"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing10_29",
+   "parent": "HV_BONE_Rwing5_28",
+   "main": "HV_BONE_Rwing10_29",
+   "bones": [
+    "HV_BONE_Rwing10_29"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing17_30",
+   "parent": "HV_BONE_Rwing10_29",
+   "main": "HV_BONE_Rwing17_30",
+   "bones": [
+    "HV_BONE_Rwing17_30"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing21_31",
+   "parent": "HV_BONE_Rwing17_30",
+   "main": "HV_BONE_Rwing21_31",
+   "bones": [
+    "HV_BONE_Rwing21_31"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing9_32",
+   "parent": "HV_BONE_Rwing5_28",
+   "main": "HV_BONE_Rwing9_32",
+   "bones": [
+    "HV_BONE_Rwing9_32"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing13_33",
+   "parent": "HV_BONE_Rwing9_32",
+   "main": "HV_BONE_Rwing13_33",
+   "bones": [
+    "HV_BONE_Rwing13_33"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing16_34",
+   "parent": "HV_BONE_Rwing13_33",
+   "main": "HV_BONE_Rwing16_34",
+   "bones": [
+    "HV_BONE_Rwing16_34"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing20_35",
+   "parent": "HV_BONE_Rwing16_34",
+   "main": "HV_BONE_Rwing20_35",
+   "bones": [
+    "HV_BONE_Rwing20_35"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing8_36",
+   "parent": "HV_BONE_Rwing5_28",
+   "main": "HV_BONE_Rwing8_36",
+   "bones": [
+    "HV_BONE_Rwing8_36"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing12_37",
+   "parent": "HV_BONE_Rwing8_36",
+   "main": "HV_BONE_Rwing12_37",
+   "bones": [
+    "HV_BONE_Rwing12_37"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing15_38",
+   "parent": "HV_BONE_Rwing12_37",
+   "main": "HV_BONE_Rwing15_38",
+   "bones": [
+    "HV_BONE_Rwing15_38"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing19_39",
+   "parent": "HV_BONE_Rwing15_38",
+   "main": "HV_BONE_Rwing19_39",
+   "bones": [
+    "HV_BONE_Rwing19_39"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing7_40",
+   "parent": "HV_BONE_Rwing5_28",
+   "main": "HV_BONE_Rwing7_40",
+   "bones": [
+    "HV_BONE_Rwing7_40"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing11_41",
+   "parent": "HV_BONE_Rwing7_40",
+   "main": "HV_BONE_Rwing11_41",
+   "bones": [
+    "HV_BONE_Rwing11_41"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing14_42",
+   "parent": "HV_BONE_Rwing11_41",
+   "main": "HV_BONE_Rwing14_42",
+   "bones": [
+    "HV_BONE_Rwing14_42"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Rwing18_43",
+   "parent": "HV_BONE_Rwing14_42",
+   "main": "HV_BONE_Rwing18_43",
+   "bones": [
+    "HV_BONE_Rwing18_43"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing1_44",
+   "parent": "Bip01Spine3_6",
+   "main": "HV_BONE_Lwing1_44",
+   "bones": [
+    "HV_BONE_Lwing1_44"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing2_45",
+   "parent": "HV_BONE_Lwing1_44",
+   "main": "HV_BONE_Lwing2_45",
+   "bones": [
+    "HV_BONE_Lwing2_45"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing3_46",
+   "parent": "HV_BONE_Lwing2_45",
+   "main": "HV_BONE_Lwing3_46",
+   "bones": [
+    "HV_BONE_Lwing3_46"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing4_47",
+   "parent": "HV_BONE_Lwing3_46",
+   "main": "HV_BONE_Lwing4_47",
+   "bones": [
+    "HV_BONE_Lwing4_47"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing5_48",
+   "parent": "HV_BONE_Lwing4_47",
+   "main": "HV_BONE_Lwing5_48",
+   "bones": [
+    "HV_BONE_Lwing5_48"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing10_49",
+   "parent": "HV_BONE_Lwing5_48",
+   "main": "HV_BONE_Lwing10_49",
+   "bones": [
+    "HV_BONE_Lwing10_49"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing17_50",
+   "parent": "HV_BONE_Lwing10_49",
+   "main": "HV_BONE_Lwing17_50",
+   "bones": [
+    "HV_BONE_Lwing17_50"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing21_51",
+   "parent": "HV_BONE_Lwing17_50",
+   "main": "HV_BONE_Lwing21_51",
+   "bones": [
+    "HV_BONE_Lwing21_51"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing9_52",
+   "parent": "HV_BONE_Lwing5_48",
+   "main": "HV_BONE_Lwing9_52",
+   "bones": [
+    "HV_BONE_Lwing9_52"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing13_53",
+   "parent": "HV_BONE_Lwing9_52",
+   "main": "HV_BONE_Lwing13_53",
+   "bones": [
+    "HV_BONE_Lwing13_53"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing16_54",
+   "parent": "HV_BONE_Lwing13_53",
+   "main": "HV_BONE_Lwing16_54",
+   "bones": [
+    "HV_BONE_Lwing16_54"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing20_55",
+   "parent": "HV_BONE_Lwing16_54",
+   "main": "HV_BONE_Lwing20_55",
+   "bones": [
+    "HV_BONE_Lwing20_55"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing8_56",
+   "parent": "HV_BONE_Lwing5_48",
+   "main": "HV_BONE_Lwing8_56",
+   "bones": [
+    "HV_BONE_Lwing8_56"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing12_57",
+   "parent": "HV_BONE_Lwing8_56",
+   "main": "HV_BONE_Lwing12_57",
+   "bones": [
+    "HV_BONE_Lwing12_57"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing15_58",
+   "parent": "HV_BONE_Lwing12_57",
+   "main": "HV_BONE_Lwing15_58",
+   "bones": [
+    "HV_BONE_Lwing15_58"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing19_59",
+   "parent": "HV_BONE_Lwing15_58",
+   "main": "HV_BONE_Lwing19_59",
+   "bones": [
+    "HV_BONE_Lwing19_59"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing7_60",
+   "parent": "HV_BONE_Lwing5_48",
+   "main": "HV_BONE_Lwing7_60",
+   "bones": [
+    "HV_BONE_Lwing7_60"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing11_61",
+   "parent": "HV_BONE_Lwing7_60",
+   "main": "HV_BONE_Lwing11_61",
+   "bones": [
+    "HV_BONE_Lwing11_61"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing14_62",
+   "parent": "HV_BONE_Lwing11_61",
+   "main": "HV_BONE_Lwing14_62",
+   "bones": [
+    "HV_BONE_Lwing14_62"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "HV_BONE_Lwing18_63",
+   "parent": "HV_BONE_Lwing14_62",
+   "main": "HV_BONE_Lwing18_63",
+   "bones": [
+    "HV_BONE_Lwing18_63"
+   ],
+   "kind": "wing"
+  },
+  {
+   "id": "Bip01LThigh_64",
+   "parent": "Bip01Pelvis_2",
+   "main": "Bip01LThigh_64",
+   "bones": [
+    "Bip01LThigh_64"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01LCalf_65",
+   "parent": "Bip01LThigh_64",
+   "main": "Bip01LCalf_65",
+   "bones": [
+    "Bip01LCalf_65"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01LHorseLink_66",
+   "parent": "Bip01LCalf_65",
+   "main": "Bip01LHorseLink_66",
+   "bones": [
+    "Bip01LHorseLink_66"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01LFoot_67",
+   "parent": "Bip01LHorseLink_66",
+   "main": "Bip01LFoot_67",
+   "bones": [
+    "Bip01LFoot_67"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01LToe0_68",
+   "parent": "Bip01LFoot_67",
+   "main": "Bip01LToe0_68",
+   "bones": [
+    "Bip01LToe0_68"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01RThigh_69",
+   "parent": "Bip01Pelvis_2",
+   "main": "Bip01RThigh_69",
+   "bones": [
+    "Bip01RThigh_69"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01RCalf_70",
+   "parent": "Bip01RThigh_69",
+   "main": "Bip01RCalf_70",
+   "bones": [
+    "Bip01RCalf_70"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01RHorseLink_71",
+   "parent": "Bip01RCalf_70",
+   "main": "Bip01RHorseLink_71",
+   "bones": [
+    "Bip01RHorseLink_71"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01RFoot_72",
+   "parent": "Bip01RHorseLink_71",
+   "main": "Bip01RFoot_72",
+   "bones": [
+    "Bip01RFoot_72"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01RToe0_73",
+   "parent": "Bip01RFoot_72",
+   "main": "Bip01RToe0_73",
+   "bones": [
+    "Bip01RToe0_73"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "Bip01Tail_74",
+   "parent": "Bip01Pelvis_2",
+   "main": "Bip01Tail_74",
+   "bones": [
+    "Bip01Tail_74"
+   ],
+   "kind": "tail"
+  },
+  {
+   "id": "Bip01Tail1_75",
+   "parent": "Bip01Tail_74",
+   "main": "Bip01Tail1_75",
+   "bones": [
+    "Bip01Tail1_75"
+   ],
+   "kind": "tail"
+  },
+  {
+   "id": "Bip01Tail2_76",
+   "parent": "Bip01Tail1_75",
+   "main": "Bip01Tail2_76",
+   "bones": [
+    "Bip01Tail2_76"
+   ],
+   "kind": "tail"
+  },
+  {
+   "id": "Bip01Tail3_77",
+   "parent": "Bip01Tail2_76",
+   "main": "Bip01Tail3_77",
+   "bones": [
+    "Bip01Tail3_77"
+   ],
+   "kind": "tail"
+  },
+  {
+   "id": "Bip01Tail4_78",
+   "parent": "Bip01Tail3_77",
+   "main": "Bip01Tail4_78",
+   "bones": [
+    "Bip01Tail4_78"
+   ],
+   "kind": "tail"
+  }
+ ],
+ "ignored": [
+  {
+   "bone": "GLTF_created_0_rootJoint",
+   "reason": "unweighted root/scene node chain above the pelvis"
+  },
+  {
+   "bone": "Root_79",
+   "reason": "unweighted root/scene node chain above the pelvis"
+  },
+  {
+   "bone": "Scene Root_0",
+   "reason": "unweighted root/scene node chain above the pelvis"
+  },
+  {
+   "bone": "Bip01_1",
+   "reason": "unweighted root/scene node chain above the pelvis"
+  }
+ ]
+}

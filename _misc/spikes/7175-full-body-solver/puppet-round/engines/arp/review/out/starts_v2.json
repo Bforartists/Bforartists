@@ -1,0 +1,950 @@
+{
+ "rows": [
+  {
+   "start": "rest fk",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L",
+   "touch_mesh_mm": 1.0658141036401503e-11,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.0019084624946117401,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.029455352790939818,
+    "skeleton_miss_mm": 0.028073087065705802
+   },
+   "hips": {
+    "pinned_feet_mm": 0.003285706043243408,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.326617629767967,
+    "skeleton_miss_mm": 1.3266062071355862
+   }
+  },
+  {
+   "start": "rest ik",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 0.00022084430742870507,
+   "clamp_joint": "farm_L",
+   "touch_mesh_mm": 0.0,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": null,
+   "hand": {
+    "pinned_feet_mm": 0.0020267770159989595,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.0280571100479182,
+    "skeleton_miss_mm": 0.028072646680671665
+   },
+   "hips": {
+    "pinned_feet_mm": 0.015148494392633438,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.326617629767967,
+    "skeleton_miss_mm": 1.3265987487957365
+   }
+  },
+  {
+   "start": "fk asymmetric (mine)",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 8.347277359184428,
+   "clamp_joint": "farm_L",
+   "touch_mesh_mm": 0.0010913511171102854,
+   "touch_rig_mm": 0.0010662403656169772,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.0004915124736726284,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.33261181513668625,
+    "skeleton_miss_mm": 0.08911037778044661
+   },
+   "hips": {
+    "pinned_feet_mm": 0.0023481505922973156,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.685748670000528,
+    "skeleton_miss_mm": 0.6859246719533467
+   }
+  },
+  {
+   "start": "ik pose (mine)",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 15.198820734695952,
+   "clamp_joint": "shin_L",
+   "touch_mesh_mm": 0.0019221920366999028,
+   "touch_rig_mm": 0.0019405866041779518,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.002497889567166567,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 13.32783736245889,
+    "skeleton_miss_mm": 0.04894664334778484
+   },
+   "hips": {
+    "pinned_feet_mm": 0.0932859405875206,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 13.100552890797728,
+    "skeleton_miss_mm": 13.100375214711702
+   }
+  },
+  {
+   "start": "auto_stretch 1, IK feet 0.08 H down, hands pulled out",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 0.9067175665564173,
+   "clamp_joint": "farm_R",
+   "touch_mesh_mm": 0.0,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": null,
+   "hand": {
+    "pinned_feet_mm": 0.002021786058321595,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.02843979286444216,
+    "skeleton_miss_mm": 0.03000304372299792
+   },
+   "hips": {
+    "pinned_feet_mm": 0.004655485972762108,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.4708072255391116,
+    "skeleton_miss_mm": 1.4708456466821977
+   }
+  },
+  {
+   "start": "auto_stretch 1, IK pose (mine)",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 15.198875251167008,
+   "clamp_joint": "shin_L",
+   "touch_mesh_mm": 0.001353957258653706,
+   "touch_rig_mm": 0.0020921144168823957,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.0021457672119140625,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.04893563485649726,
+    "skeleton_miss_mm": 0.048958986062539865
+   },
+   "hips": {
+    "pinned_feet_mm": 0.07145417481660843,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 13.100552890797728,
+    "skeleton_miss_mm": 13.100359227917977
+   }
+  },
+  {
+   "start": "IK/FK switch 0.5 all limbs, FK and IK posed differently",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 37.750993286583245,
+   "clamp_joint": "farm_R",
+   "touch_mesh_mm": 0.0014349284377521464,
+   "touch_rig_mm": 0.0010728836059570312,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.053704265505075455,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 75.93663925337634,
+    "skeleton_miss_mm": 0.0719957671341061
+   },
+   "hips": {
+    "pinned_feet_mm": 10.28222942352295,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.5422509766583001,
+    "skeleton_miss_mm": 0.5422678532204471
+   }
+  },
+  {
+   "start": "IK/FK switch 0.5 all limbs, rest",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 0.0001775035038887912,
+   "clamp_joint": "farm_R",
+   "touch_mesh_mm": 2.8421709430404007e-11,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.001910198712721467,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 80.4496430152133,
+    "skeleton_miss_mm": 0.028072652165276192
+   },
+   "hips": {
+    "pinned_feet_mm": 0.007748603820800781,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.326617629767967,
+    "skeleton_miss_mm": 1.3266059597159439
+   }
+  },
+  {
+   "start": "IK/FK switch 0.3 legs, IK pose (mine)",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 13.884235608563898,
+   "clamp_joint": "farm_R",
+   "touch_mesh_mm": 0.0019221920366999028,
+   "touch_rig_mm": 0.0019405866041779518,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.14225879311561584,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 13.328035537014195,
+    "skeleton_miss_mm": 0.048955035667458215
+   },
+   "hips": {
+    "pinned_feet_mm": 26.654338836669922,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.6133639059842628,
+    "skeleton_miss_mm": 0.6133399682119062
+   }
+  },
+  {
+   "start": "c_thigh_b.l turned X 25 (fk)",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L",
+   "touch_mesh_mm": 3.003425057343598e-05,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.0019082797225564718,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.02934417855162644,
+    "skeleton_miss_mm": 0.028129589823874417
+   },
+   "hips": {
+    "pinned_feet_mm": 0.0033210963010787964,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.2841754366977427,
+    "skeleton_miss_mm": 1.2841459729852478
+   }
+  },
+  {
+   "start": "c_thigh_b.l turned X 25 (ik)",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 2.146523769268959,
+   "clamp_joint": "shin_L",
+   "touch_mesh_mm": 0.0,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": null,
+   "hand": {
+    "pinned_feet_mm": 0.002230997895821929,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.02616109600660521,
+    "skeleton_miss_mm": 0.028073115718147974
+   },
+   "hips": {
+    "pinned_feet_mm": 5.1338276863098145,
+    "pinned_feet_deg": 1.6499564271746394,
+    "miss_mm": 1.3985729631884753,
+    "skeleton_miss_mm": 1.398500014709653
+   }
+  },
+  {
+   "start": "c_thigh_b.l turned Y 25 (ik)",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 25.00006913715629,
+   "clamp_joint": "shin_L",
+   "touch_mesh_mm": 0.0,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": null,
+   "hand": {
+    "pinned_feet_mm": 0.0020267770159989595,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.027944695661290674,
+    "skeleton_miss_mm": 0.02807320618460959
+   },
+   "hips": {
+    "pinned_feet_mm": 0.015390584245324135,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.3264170513715348,
+    "skeleton_miss_mm": 1.3265162495449583
+   }
+  },
+  {
+   "start": "c_root_bend.x turned X 15 (hidden control)",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L",
+   "touch_mesh_mm": 1.0658141036401503e-11,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.0019084624946117401,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.029455352790939818,
+    "skeleton_miss_mm": 0.028073087065705802
+   },
+   "hips": {
+    "pinned_feet_mm": 0.003285706043243408,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.326617629767967,
+    "skeleton_miss_mm": 1.3266062071355862
+   }
+  },
+  {
+   "start": "foot roll: c_foot_roll_cursor.l moved",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 0.11684851907146605,
+   "clamp_joint": "shin_L",
+   "touch_mesh_mm": 0.0,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": null,
+   "hand": {
+    "pinned_feet_mm": 0.0020267770159989595,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.027202968437695287,
+    "skeleton_miss_mm": 0.028072391503373
+   },
+   "hips": {
+    "pinned_feet_mm": 0.01929948292672634,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.9935002539782702,
+    "skeleton_miss_mm": 0.9935306337790037
+   }
+  },
+  {
+   "start": "foot roll: c_foot_roll_cursor.l turned X 20",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 0.00022084430742870507,
+   "clamp_joint": "farm_L",
+   "touch_mesh_mm": 0.0,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": null,
+   "hand": {
+    "pinned_feet_mm": 0.0020267770159989595,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.0280571100479182,
+    "skeleton_miss_mm": 0.028072646680671665
+   },
+   "hips": {
+    "pinned_feet_mm": 0.015148494392633438,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.326617629767967,
+    "skeleton_miss_mm": 1.3265987487957365
+   }
+  },
+  {
+   "start": "foot bank: c_foot_01.l turned Y 20",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 19.99999121416091,
+   "clamp_joint": "toe_L",
+   "touch_mesh_mm": 0.0,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": null,
+   "hand": {
+    "pinned_feet_mm": 0.0020267770159989595,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.0280571100479182,
+    "skeleton_miss_mm": 0.02807264668330533
+   },
+   "hips": {
+    "pinned_feet_mm": 0.015148494392633438,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.326617629767967,
+    "skeleton_miss_mm": 1.3265987487957365
+   }
+  },
+  {
+   "start": "c_traj moved 0.1 H fwd and turned Z 30 (fk)",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 0.0003967671253020956,
+   "clamp_joint": "farm_L",
+   "touch_mesh_mm": 0.000303925246810483,
+   "touch_rig_mm": 0.0002665600914042443,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.0010766023769974709,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.1274967496313618,
+    "skeleton_miss_mm": 0.1277755939994006
+   },
+   "hips": {
+    "pinned_feet_mm": 0.003951938357204199,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.32662080054444,
+    "skeleton_miss_mm": 1.326602263426022
+   }
+  },
+  {
+   "start": "c_traj moved 0.1 H fwd and turned Z 30 (ik)",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 0.0006197488112116015,
+   "clamp_joint": "farm_L",
+   "touch_mesh_mm": 0.00025255160416183314,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.002070148941129446,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.1262923363018648,
+    "skeleton_miss_mm": 0.12777454241334354
+   },
+   "hips": {
+    "pinned_feet_mm": 0.01523714978247881,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.3266097456422663,
+    "skeleton_miss_mm": 1.326590977732237
+   }
+  },
+  {
+   "start": "c_pos turned Z 90 + ik pose",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 25.470342545185403,
+   "clamp_joint": "farm_R",
+   "touch_mesh_mm": 0.000150678667546486,
+   "touch_rig_mm": 0.000476837158203125,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.018257711082696915,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 7.529018213247509,
+    "skeleton_miss_mm": 0.7776286450987228
+   },
+   "hips": {
+    "pinned_feet_mm": 0.3233333230018616,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 59.13234885196766,
+    "skeleton_miss_mm": 59.13243980528786
+   }
+  },
+  {
+   "start": "c_arm_twist_offset.l turned Y 30",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 29.999902116206997,
+   "clamp_joint": "farm_L",
+   "touch_mesh_mm": 1.0658141036401503e-11,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.0019084624946117401,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.029455352790939818,
+    "skeleton_miss_mm": 0.028073087065705802
+   },
+   "hips": {
+    "pinned_feet_mm": 0.003285706043243408,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.326617629767967,
+    "skeleton_miss_mm": 1.3266062071355862
+   }
+  },
+  {
+   "start": "arm_twist 0.5 (c_shoulder.l), thigh_twist 0.5 (c_thigh_b.l)",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 28.647882904510176,
+   "clamp_joint": "shin_L",
+   "touch_mesh_mm": 1.0658141036401503e-11,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.002696081530302763,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.02934417855162644,
+    "skeleton_miss_mm": 0.02807371669795561
+   },
+   "hips": {
+    "pinned_feet_mm": 2.0927927494049072,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.326531694219912,
+    "skeleton_miss_mm": 1.3264944749029457
+   }
+  },
+  {
+   "start": "c_thigh_ik.l and c_arm_ik.r turned Y 30 (pole angle)",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 47.1086389987422,
+   "clamp_joint": "shin_L",
+   "touch_mesh_mm": 0.0,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": null,
+   "hand": {
+    "pinned_feet_mm": 0.0021376805379986763,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.029787530964235937,
+    "skeleton_miss_mm": 0.031452384276949547
+   },
+   "hips": {
+    "pinned_feet_mm": 0.015148494392633438,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.3263170873013201,
+    "skeleton_miss_mm": 1.32627936773283
+   }
+  },
+  {
+   "start": "c_stretch_leg.l moved fwd 0.03 H",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 1.4343315984321172,
+   "clamp_joint": "shin_L",
+   "touch_mesh_mm": 1.0658141036401503e-11,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.005765420384705067,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.029444736888470532,
+    "skeleton_miss_mm": 0.028072745479253522
+   },
+   "hips": {
+    "pinned_feet_mm": 32.48716354370117,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.1464694051540958,
+    "skeleton_miss_mm": 1.1463833842828406
+   }
+  },
+  {
+   "start": "c_stretch_leg.l moved fwd 0.03 H (ik)",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 1.433570966992515,
+   "clamp_joint": "shin_L",
+   "touch_mesh_mm": 0.0,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": null,
+   "hand": {
+    "pinned_feet_mm": 0.0020267770159989595,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.027983317628881472,
+    "skeleton_miss_mm": 0.028072305173364266
+   },
+   "hips": {
+    "pinned_feet_mm": 0.0152587890625,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.1463528952374447,
+    "skeleton_miss_mm": 1.1463764140147314
+   }
+  },
+  {
+   "start": "c_leg_fk.r Z +15 (knee bent backwards 15 deg)",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 9.49563635347843,
+   "clamp_joint": "shin_R",
+   "touch_mesh_mm": 5.9604644775390625e-05,
+   "touch_rig_mm": 2.9802322387695312e-05,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.020819775760173798,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.02901985452046726,
+    "skeleton_miss_mm": 0.028072803385157167
+   },
+   "hips": {
+    "pinned_feet_mm": 31.635589599609375,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.402374087024303,
+    "skeleton_miss_mm": 1.4022677715833922
+   }
+  },
+  {
+   "start": "c_leg_fk.r Z -15 (knee bent 15 deg)",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L",
+   "touch_mesh_mm": 5.686408848491962e-05,
+   "touch_rig_mm": 2.9802322387695312e-05,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.0004812730476260185,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.028618119961808453,
+    "skeleton_miss_mm": 0.02807420098032826
+   },
+   "hips": {
+    "pinned_feet_mm": 0.003927145153284073,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.1351981228020551,
+    "skeleton_miss_mm": 1.1352622904643153
+   }
+  },
+  {
+   "start": "pole_parent 0 (legs, arms) + body moved + IK pose",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 15.133532902535318,
+   "clamp_joint": "shin_L",
+   "touch_mesh_mm": 0.001130918619692938,
+   "touch_rig_mm": 0.0010728836059570312,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.0022492362186312675,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 13.329312633432863,
+    "skeleton_miss_mm": 0.048887994879185534
+   },
+   "hips": {
+    "pinned_feet_mm": 0.09332909435033798,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 13.097902456814047,
+    "skeleton_miss_mm": 13.097924802048608
+   }
+  },
+  {
+   "start": "head_free 0 + neck turned",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L",
+   "touch_mesh_mm": 8.940727032747253e-05,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.0019084624946117401,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.029455352790939818,
+    "skeleton_miss_mm": 0.028073087065705802
+   },
+   "hips": {
+    "pinned_feet_mm": 0.003285706043243408,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.326617629767967,
+    "skeleton_miss_mm": 1.3266062071355862
+   }
+  },
+  {
+   "start": "leg_pin 1 + elbow_pin 1, fk pose",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 58.32617056993233,
+   "clamp_joint": "shin_L",
+   "touch_mesh_mm": 0.0010913511171102854,
+   "touch_rig_mm": 0.0009830249473452568,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.19091418385505676,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 20.397660138524383,
+    "skeleton_miss_mm": 0.056503636813147184
+   },
+   "hips": {
+    "pinned_feet_mm": 4.667022705078125,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.7513790070344185,
+    "skeleton_miss_mm": 0.7514459900068883
+   }
+  },
+  {
+   "start": "stretch_length 1.3 on c_hand_fk.r and c_foot_fk.l (fk)",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 8.347277359184428,
+   "clamp_joint": "farm_L",
+   "touch_mesh_mm": 0.0010913511171102854,
+   "touch_rig_mm": 0.0009830249473452568,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.26465466618537903,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 16.783031501134687,
+    "skeleton_miss_mm": 0.08911909772242374
+   },
+   "hips": {
+    "pinned_feet_mm": 26.632156372070312,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.685748670000528,
+    "skeleton_miss_mm": 0.6859240174096312
+   }
+  },
+  {
+   "start": "stretch_length 1.3 on c_foot_ik.l (ik)",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 16.51025272059239,
+   "clamp_joint": "shin_L",
+   "touch_mesh_mm": 0.0019221920366999028,
+   "touch_rig_mm": 0.0019405866041779518,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.0023123223800212145,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 13.332858357631276,
+    "skeleton_miss_mm": 0.0496142551711319
+   },
+   "hips": {
+    "pinned_feet_mm": 0.26270437240600586,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 50.10579887236844,
+    "skeleton_miss_mm": 50.10545685607087
+   }
+  },
+  {
+   "start": "fingers_grasp 1 + bend_all",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L",
+   "touch_mesh_mm": 1.0658141036401503e-11,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.0019084624946117401,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.029455352790939818,
+    "skeleton_miss_mm": 0.028073087065705802
+   },
+   "hips": {
+    "pinned_feet_mm": 0.003285706043243408,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.326617629767967,
+    "skeleton_miss_mm": 1.3266062071355862
+   }
+  },
+  {
+   "start": "c_hand_fk.r scaled 1.3",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L",
+   "touch_mesh_mm": 1.0658141036401503e-11,
+   "touch_rig_mm": 0.0,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.0019084624946117401,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.029455352790939818,
+    "skeleton_miss_mm": 0.028073087063059707
+   },
+   "hips": {
+    "pinned_feet_mm": 0.003285706043243408,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 1.326617629767967,
+    "skeleton_miss_mm": 1.3266062071355862
+   }
+  },
+  {
+   "start": "c_root_master.x turned Z 175 (facing back)",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "clamp_deg": 3.1179960990584,
+   "clamp_joint": "hips",
+   "touch_mesh_mm": 0.001137184144755537,
+   "touch_rig_mm": 0.0019660498946905136,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 0.005352483596652746,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 0.346353301204028,
+    "skeleton_miss_mm": 0.025871250678331615
+   },
+   "hips": {
+    "pinned_feet_mm": 0.8382843732833862,
+    "pinned_feet_deg": 0.0,
+    "miss_mm": 87.26954741242992,
+    "skeleton_miss_mm": 87.2695335650696
+   }
+  },
+  {
+   "start": "c_root_master.x turned Z 175 + ik pose",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "clamp_deg": 109.19330928230971,
+   "clamp_joint": "shin_L",
+   "touch_mesh_mm": 0.0036974102066208896,
+   "touch_rig_mm": 0.003814697265625,
+   "touch_worst_grab": "hips",
+   "hand": {
+    "pinned_feet_mm": 9.304535865783691,
+    "pinned_feet_deg": 3.029829765233114,
+    "miss_mm": 4.989233119833371,
+    "skeleton_miss_mm": 1.4134682961450031
+   },
+   "hips": {
+    "pinned_feet_mm": 17.575958251953125,
+    "pinned_feet_deg": 5.8155429366044835,
+    "miss_mm": 11.564903491763848,
+    "skeleton_miss_mm": 11.565154498971886
+   }
+  }
+ ],
+ "map": "<work>/engines/arp/review/out/map_tester.json"
+}

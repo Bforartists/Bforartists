@@ -1,0 +1,64 @@
+{
+ "key": "sky",
+ "setting": "before",
+ "settings": {
+  "limits": "rest46",
+  "class": "M2DLS",
+  "solver": {
+   "w_pin": 300.0,
+   "w_drag": 3.0
+  }
+ },
+ "write_mode": "spike",
+ "blender": "5.4.0 Alpha",
+ "build": "C:\\3D_Stuff\\bfa_build_windows_Release_x64_vc17_Release\\bin\\bforartists.exe",
+ "opened_via": "open_mainfile",
+ "armature": "RIG-Sky",
+ "K": 1.0,
+ "locked_joints": [],
+ "mesh": {
+  "objects": 29,
+  "vertices_selected": 2712,
+  "vertices_attributed": 2712,
+  "skipped_meshes": [],
+  "n_skipped": 0,
+  "joints_with_dominant_vertices": [
+   "farm_L",
+   "farm_R",
+   "foot_L",
+   "foot_R",
+   "hand_L",
+   "hand_R",
+   "head",
+   "neck",
+   "shin_L",
+   "shin_R",
+   "thigh_L",
+   "thigh_R",
+   "toe_L",
+   "toe_R",
+   "uarm_L",
+   "uarm_R"
+  ]
+ },
+ "runs": [
+  {
+   "drag": "D1",
+   "passes_per_step": 2.0,
+   "solver_iters": {
+    "mean": 6.28,
+    "max": 8
+   },
+   "solver_rejected_mean": 5.19,
+   "solver_capped_pct": 0.0,
+   "ms": {
+    "solve_median": 3.223,
+    "write_update_median": 8.096,
+    "total_median": 11.33,
+    "total_p95": 12.745,
+    "total_median_min_of_runs": 11.316,
+    "runs": 5
+   }
+  }
+ ]
+}

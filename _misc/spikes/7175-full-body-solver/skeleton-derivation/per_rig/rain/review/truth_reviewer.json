@@ -1,0 +1,796 @@
+{
+ "rig": "rain",
+ "note": "REVIEWER revision of truth.json (tester file unchanged). Changes: finger metacarpals Index1/Middle1/Ring1/Pinky1 ride on the hand (palm bones, as in the dev truth of Jack); fingers are 3 phalanx joints from the knuckle; zero-weight bones removed (27). Everything else as the tester wrote it. Blind truth made before running derive.py. One joint per main articulation. Pelvis is root, Spine1 is its child (both start at the same point; rig has them as siblings, I chose the hierarchy a rigger draws). Jaw is a joint (face otherwise collapsed into head); lower lip, lower teeth, tongue, chin jawline bones ride on the jaw; eyes, eyelids, brows, nose, cheeks, ears, upper teeth, head-top cap ride on the head (eyes are rotating bones but I follow sky and keep them on the head). Two-part bbone limb segments (Upperarm1/2, Forearm1/2, Thigh1/2, Shin1/2) are one joint each; corrective COR bones ride on their segment. COR-Thumb_1/2/3 ride on the hand (guess; they are parented oddly, COR-Thumb_3 under Index1). All finger segments are joints: thumb 3, other fingers 4 (Index1 starts inside the hand, so it may be a proximal phalanx; doubt). Hair ponytail/strand and scarf are ignored. Bones with zero weight (IK/FK, properties, control bones, right teeth, EyeDot.R, HLP) are not listed anywhere. Doubt: DEF-Pelvis vs Spine1 order, eyes as joints, tongue as a joint.",
+ "joints": [
+  {
+   "id": "pelvis",
+   "parent": null,
+   "main": "DEF-Pelvis",
+   "bones": [
+    "DEF-Pelvis"
+   ],
+   "kind": "root"
+  },
+  {
+   "id": "spine1",
+   "parent": "pelvis",
+   "main": "DEF-Spine1",
+   "bones": [
+    "DEF-Spine1"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "spine2",
+   "parent": "spine1",
+   "main": "DEF-Spine2",
+   "bones": [
+    "DEF-Spine2"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "spine3",
+   "parent": "spine2",
+   "main": "DEF-Spine3",
+   "bones": [
+    "DEF-Spine3"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "neck",
+   "parent": "spine3",
+   "main": "DEF-Neck",
+   "bones": [
+    "DEF-Neck"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "head",
+   "parent": "neck",
+   "main": "DEF-Head",
+   "bones": [
+    "DEF-Head",
+    "DEF-Teeth_Top_1.L",
+    "DEF-Teeth_Top_2.L",
+    "DEF-Teeth_Top_2.R",
+    "DEF-Lip_Top_Across.M",
+    "DEF-Cheek_1_4.L",
+    "DEF-LaughLine_5.L",
+    "DEF-LaughLine_5.R",
+    "DEF-LaughLine_4.L",
+    "DEF-JawLine_3.L",
+    "DEF-Nose_4.M",
+    "DEF-FaceRing_4.L",
+    "DEF-NoseCrease_2.L",
+    "DEF-Cheek_Cheek_Across_2.L",
+    "DEF-Cheek_Jawline_Across_3.L",
+    "DEF-Cheek_Cheek_Across_1.L",
+    "DEF-Cheek_2_3.L",
+    "DEF-Cheek_1_1.L",
+    "DEF-NoseRing_4.L",
+    "DEF-Nose_Lip_Across.L",
+    "DEF-NoseRing_2.L",
+    "DEF-NoseFront_2.L",
+    "DEF-NoseMidLine_1.L",
+    "DEF-NoseRing_5.L",
+    "DEF-NoseMidLine_2.L",
+    "DEF-LaughLine_3.L",
+    "DEF-LaughLine_1.L",
+    "DEF-LaughLine_Cheek_Across_1_1.L",
+    "DEF-FaceRing_5.L",
+    "DEF-Cheek_2_2.L",
+    "DEF-FaceRing_6.L",
+    "DEF-Cheek_3_2.L",
+    "DEF-JawLine_2.L",
+    "DEF-LaughLine_2.L",
+    "DEF-Cheek_1_3.L",
+    "DEF-LaughLine_Cheek_Across_2_2.L",
+    "DEF-Cheek_Jawline_Across.L",
+    "DEF-Cheek_4_3.L",
+    "DEF-Cheek_1_2.L",
+    "DEF-LaughLine_Cheek_Across_1_2.L",
+    "DEF-Lip_Top_Top_2.L",
+    "DEF-Lip_Top_Bot_2.L",
+    "DEF-LaughLine_Lip_Across_1.L",
+    "DEF-LaughLine_Lip_Across_2.L",
+    "DEF-Nose_Lip_Across.M",
+    "DEF-NoseRing_1.L",
+    "DEF-NoseRing_1.R",
+    "DEF-Forehead_1.M",
+    "DEF-Forehead_2_1.L",
+    "DEF-Forehead_1_1.L",
+    "DEF-Forehead_4_1.L",
+    "DEF-Forehead_3_1.L",
+    "DEF-Temple_1.L",
+    "DEF-Eyebrow_Across_3.L",
+    "DEF-FaceRing_1.L",
+    "DEF-Brow_Crease_Across_4.L",
+    "DEF-Eyebrow_Lower_4.L",
+    "DEF-Eyebrow_Upper_3.L",
+    "DEF-Eyebrow_Across_2.L",
+    "DEF-Brow_Crease_Across_3.L",
+    "DEF-Eyebrow_Lower_3.L",
+    "DEF-Eyebrow_Across_1.L",
+    "DEF-Eyebrow_Upper_2.L",
+    "DEF-Brow_Crease_Across_2.L",
+    "DEF-Eyebrow_Lower_2.L",
+    "DEF-Eyebrow_Upper_1.L",
+    "DEF-Eyebrow_Lower_1.L",
+    "DEF-Temple_2.L",
+    "DEF-Nose_1.M",
+    "DEF-Eyebrow_Across.M",
+    "DEF-FaceRing_8.L",
+    "DEF-Cheek_5_2.L",
+    "DEF-Head_Top",
+    "DEF-EyeLid_Crease_5.L",
+    "DEF-EyeLid_Crease_9.L",
+    "DEF-EyeLid_Crease_10.L",
+    "DEF-Crease_Lid_Across_1.L",
+    "DEF-EyeLid_Crease_1.L",
+    "DEF-EyeLid_Crease_3.L",
+    "DEF-EyeLid_Crease_4.L",
+    "DEF-NoseBridge_1_2.L",
+    "DEF-EyeLid_Crease_2.L",
+    "DEF-EyeLid_Crease_6.L",
+    "DEF-EyeLid_Crease_7.L",
+    "DEF-EyeLid_Crease_8.L",
+    "DEF-Eye.L",
+    "DEF-NoseCrease_0.L",
+    "DEF-Eyelid_Bot_2.L",
+    "DEF-Eyelid_Top_3.L",
+    "DEF-Eyelid_Top_4.L",
+    "DEF-Eyelid_Top_2.L",
+    "DEF-Eyelid_Bot_1.L",
+    "DEF-Eyelid_Bot_3.L",
+    "DEF-Cheek_2_0.L",
+    "DEF-Cheek_2_1.L",
+    "DEF-Eyelid_Bot_4.L",
+    "DEF-Eyelid_Top_1.L",
+    "DEF-Forehead_2_1.R",
+    "DEF-Forehead_1_1.R",
+    "DEF-Forehead_4_1.R",
+    "DEF-Forehead_3_1.R",
+    "DEF-Temple_1.R",
+    "DEF-FaceRing_1.R",
+    "DEF-Brow_Crease_Across_4.R",
+    "DEF-Eyebrow_Lower_4.R",
+    "DEF-Eyebrow_Upper_3.R",
+    "DEF-Eyebrow_Across_2.R",
+    "DEF-Brow_Crease_Across_3.R",
+    "DEF-Eyebrow_Lower_3.R",
+    "DEF-Eyebrow_Upper_2.R",
+    "DEF-Brow_Crease_Across_2.R",
+    "DEF-Eyebrow_Lower_2.R",
+    "DEF-Eyebrow_Upper_1.R",
+    "DEF-Eyebrow_Lower_1.R",
+    "DEF-Temple_2.R",
+    "DEF-FaceRing_8.R",
+    "DEF-Cheek_5_2.R",
+    "DEF-EyeLid_Crease_5.R",
+    "DEF-EyeLid_Crease_9.R",
+    "DEF-EyeLid_Crease_10.R",
+    "DEF-Crease_Lid_Across_1.R",
+    "DEF-EyeLid_Crease_1.R",
+    "DEF-EyeLid_Crease_3.R",
+    "DEF-EyeLid_Crease_4.R",
+    "DEF-NoseBridge_1_2.R",
+    "DEF-EyeLid_Crease_2.R",
+    "DEF-EyeLid_Crease_6.R",
+    "DEF-EyeLid_Crease_7.R",
+    "DEF-EyeLid_Crease_8.R",
+    "DEF-Eye.R",
+    "DEF-NoseCrease_0.R",
+    "DEF-Eyelid_Bot_2.R",
+    "DEF-Eyelid_Top_3.R",
+    "DEF-Eyelid_Top_4.R",
+    "DEF-Eyelid_Top_2.R",
+    "DEF-Eyelid_Bot_1.R",
+    "DEF-Eyelid_Bot_3.R",
+    "DEF-Cheek_2_0.R",
+    "DEF-Cheek_2_1.R",
+    "DEF-Eyelid_Bot_4.R",
+    "DEF-Eyelid_Top_1.R",
+    "DEF-Lip_Top_Across.L",
+    "DEF-Lip_Top_Top_1.L",
+    "DEF-Lip_Top_Bot_1.L",
+    "DEF-Lip_Top_Across.R",
+    "DEF-Lip_Top_Top_1.R",
+    "DEF-Lip_Top_Bot_1.R",
+    "DEF-FaceRing_7.L",
+    "DEF-Cheek_Jawline_Across_1.L",
+    "DEF-Cheek_4_2.L",
+    "DEF-JawLine_1.L",
+    "DEF-Forehead_2.M",
+    "DEF-FaceRing_3.L",
+    "DEF-NoseBridge_2_3.L",
+    "DEF-NoseMidLine_3.L",
+    "DEF-Nose_3.M",
+    "DEF-FaceRing_3.R",
+    "DEF-NoseBridge_2_3.R",
+    "DEF-NoseMidLine_3.R",
+    "DEF-Forehead_2_2.L",
+    "DEF-Forehead_4_2.L",
+    "DEF-Forehead_3_2.L",
+    "DEF-Forehead_1_2.L",
+    "DEF-Cheek_1_4.R",
+    "DEF-LaughLine_4.R",
+    "DEF-JawLine_3.R",
+    "DEF-FaceRing_4.R",
+    "DEF-NoseCrease_2.R",
+    "DEF-Cheek_Jawline_Across_3.R",
+    "DEF-Cheek_Cheek_Across_2.R",
+    "DEF-Cheek_2_3.R",
+    "DEF-Cheek_Cheek_Across_1.R",
+    "DEF-NoseRing_4.R",
+    "DEF-Cheek_1_1.R",
+    "DEF-NoseRing_2.R",
+    "DEF-Nose_Lip_Across.R",
+    "DEF-NoseFront_2.R",
+    "DEF-NoseMidLine_1.R",
+    "DEF-NoseRing_5.R",
+    "DEF-NoseMidLine_2.R",
+    "DEF-LaughLine_3.R",
+    "DEF-LaughLine_1.R",
+    "DEF-LaughLine_Cheek_Across_1_1.R",
+    "DEF-FaceRing_5.R",
+    "DEF-Cheek_2_2.R",
+    "DEF-FaceRing_6.R",
+    "DEF-Cheek_3_2.R",
+    "DEF-JawLine_2.R",
+    "DEF-LaughLine_2.R",
+    "DEF-Cheek_1_3.R",
+    "DEF-LaughLine_Cheek_Across_2_2.R",
+    "DEF-Cheek_Jawline_Across.R",
+    "DEF-Cheek_4_3.R",
+    "DEF-Cheek_1_2.R",
+    "DEF-LaughLine_Cheek_Across_1_2.R",
+    "DEF-Lip_Top_Top_2.R",
+    "DEF-Lip_Top_Bot_2.R",
+    "DEF-LaughLine_Lip_Across_1.R",
+    "DEF-LaughLine_Lip_Across_2.R",
+    "DEF-FaceRing_7.R",
+    "DEF-Cheek_Jawline_Across_1.R",
+    "DEF-Cheek_4_2.R",
+    "DEF-JawLine_1.R",
+    "DEF-Forehead_2_2.R",
+    "DEF-Forehead_4_2.R",
+    "DEF-Forehead_3_2.R",
+    "DEF-Forehead_1_2.R",
+    "DEF-FaceRing_2.L",
+    "DEF-NoseBridge_1_1.L",
+    "DEF-Nose_2.M",
+    "DEF-FaceRing_2.R",
+    "DEF-NoseBridge_1_1.R",
+    "DEF-Nose_5.M",
+    "DEF-NoseFront_1.L",
+    "DEF-NoseFront_1.R",
+    "DEF-NoseRing_3.L",
+    "DEF-NoseRing_3.R",
+    "DEF-Ear_Bot.L",
+    "DEF-Ear_Top.L",
+    "DEF-Ear_Bot.R",
+    "DEF-Ear_Top.R"
+   ],
+   "kind": "head"
+  },
+  {
+   "id": "jaw",
+   "parent": "head",
+   "main": "DEF-Jaw",
+   "bones": [
+    "DEF-Jaw",
+    "DEF-Teeth_Bot_1.L",
+    "DEF-Teeth_Bot_2.L",
+    "DEF-Lip_Bot_Bot_1.L",
+    "DEF-Lip_Bot_Across.M",
+    "DEF-Lip_Bot_Bot_1.R",
+    "DEF-Lip_Bot_Top_1.L",
+    "DEF-Lip_Bot_Top_1.R",
+    "DEF-Tongue1",
+    "DEF-Tongue2",
+    "DEF-JawLine_5.L",
+    "DEF-JawLine_4.L",
+    "DEF-JawLine_5.R",
+    "DEF-JawLine_4.R",
+    "DEF-Lip_Bot_Bot_2.L",
+    "DEF-Lip_Bot_Across.L",
+    "DEF-Lip_Bot_Top_2.L",
+    "DEF-Lip_Bot_Bot_2.R",
+    "DEF-Lip_Bot_Across.R",
+    "DEF-Lip_Bot_Top_2.R"
+   ],
+   "kind": "other"
+  },
+  {
+   "id": "clavicle.L",
+   "parent": "spine3",
+   "main": "DEF-Clavicle.L",
+   "bones": [
+    "DEF-Clavicle.L",
+    "DEF-COR-Clavicle_Front.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "upperarm.L",
+   "parent": "clavicle.L",
+   "main": "DEF-Upperarm1.L",
+   "bones": [
+    "DEF-Upperarm1.L",
+    "DEF-Upperarm2.L",
+    "DEF-COR-Upperarm_Bot.L",
+    "DEF-COR-Upperarm_Top.L",
+    "DEF-COR-Upperarm_Front.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "forearm.L",
+   "parent": "upperarm.L",
+   "main": "DEF-Forearm1.L",
+   "bones": [
+    "DEF-Forearm1.L",
+    "DEF-Forearm2.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "hand.L",
+   "parent": "forearm.L",
+   "main": "DEF-Hand.L",
+   "bones": [
+    "DEF-Hand.L",
+    "DEF-COR-Thumb_3.L",
+    "DEF-COR-Thumb_1.L",
+    "DEF-Index1.L",
+    "DEF-Middle1.L",
+    "DEF-Ring1.L",
+    "DEF-Pinky1.L"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "thumb1.L",
+   "parent": "hand.L",
+   "main": "DEF-Thumb1.L",
+   "bones": [
+    "DEF-Thumb1.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thumb2.L",
+   "parent": "thumb1.L",
+   "main": "DEF-Thumb2.L",
+   "bones": [
+    "DEF-Thumb2.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thumb3.L",
+   "parent": "thumb2.L",
+   "main": "DEF-Thumb3.L",
+   "bones": [
+    "DEF-Thumb3.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "index1.L",
+   "parent": "hand.L",
+   "main": "DEF-Index2.L",
+   "bones": [
+    "DEF-Index2.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "index2.L",
+   "parent": "index1.L",
+   "main": "DEF-Index3.L",
+   "bones": [
+    "DEF-Index3.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "index3.L",
+   "parent": "index2.L",
+   "main": "DEF-Index4.L",
+   "bones": [
+    "DEF-Index4.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "middle1.L",
+   "parent": "hand.L",
+   "main": "DEF-Middle2.L",
+   "bones": [
+    "DEF-Middle2.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "middle2.L",
+   "parent": "middle1.L",
+   "main": "DEF-Middle3.L",
+   "bones": [
+    "DEF-Middle3.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "middle3.L",
+   "parent": "middle2.L",
+   "main": "DEF-Middle4.L",
+   "bones": [
+    "DEF-Middle4.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "ring1.L",
+   "parent": "hand.L",
+   "main": "DEF-Ring2.L",
+   "bones": [
+    "DEF-Ring2.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "ring2.L",
+   "parent": "ring1.L",
+   "main": "DEF-Ring3.L",
+   "bones": [
+    "DEF-Ring3.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "ring3.L",
+   "parent": "ring2.L",
+   "main": "DEF-Ring4.L",
+   "bones": [
+    "DEF-Ring4.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "pinky1.L",
+   "parent": "hand.L",
+   "main": "DEF-Pinky2.L",
+   "bones": [
+    "DEF-Pinky2.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "pinky2.L",
+   "parent": "pinky1.L",
+   "main": "DEF-Pinky3.L",
+   "bones": [
+    "DEF-Pinky3.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "pinky3.L",
+   "parent": "pinky2.L",
+   "main": "DEF-Pinky4.L",
+   "bones": [
+    "DEF-Pinky4.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thigh.L",
+   "parent": "pelvis",
+   "main": "DEF-Thigh1.L",
+   "bones": [
+    "DEF-Thigh1.L",
+    "DEF-Thigh2.L",
+    "DEF-COR-Thigh_Back.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "shin.L",
+   "parent": "thigh.L",
+   "main": "DEF-Shin1.L",
+   "bones": [
+    "DEF-Shin1.L",
+    "DEF-COR-Shin_Top.L",
+    "DEF-COR-Shin_Bot.L",
+    "DEF-COR-ShinCap.L",
+    "DEF-Shin2.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "foot.L",
+   "parent": "shin.L",
+   "main": "DEF-Foot.L",
+   "bones": [
+    "DEF-Foot.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "toe.L",
+   "parent": "foot.L",
+   "main": "DEF-Toe.L",
+   "bones": [
+    "DEF-Toe.L"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "clavicle.R",
+   "parent": "spine3",
+   "main": "DEF-Clavicle.R",
+   "bones": [
+    "DEF-Clavicle.R",
+    "DEF-COR-Clavicle_Front.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "upperarm.R",
+   "parent": "clavicle.R",
+   "main": "DEF-Upperarm1.R",
+   "bones": [
+    "DEF-Upperarm1.R",
+    "DEF-Upperarm2.R",
+    "DEF-COR-Upperarm_Bot.R",
+    "DEF-COR-Upperarm_Top.R",
+    "DEF-COR-Upperarm_Front.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "forearm.R",
+   "parent": "upperarm.R",
+   "main": "DEF-Forearm1.R",
+   "bones": [
+    "DEF-Forearm1.R",
+    "DEF-Forearm2.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "hand.R",
+   "parent": "forearm.R",
+   "main": "DEF-Hand.R",
+   "bones": [
+    "DEF-Hand.R",
+    "DEF-COR-Thumb_3.R",
+    "DEF-COR-Thumb_1.R",
+    "DEF-Index1.R",
+    "DEF-Middle1.R",
+    "DEF-Ring1.R",
+    "DEF-Pinky1.R"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "thumb1.R",
+   "parent": "hand.R",
+   "main": "DEF-Thumb1.R",
+   "bones": [
+    "DEF-Thumb1.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thumb2.R",
+   "parent": "thumb1.R",
+   "main": "DEF-Thumb2.R",
+   "bones": [
+    "DEF-Thumb2.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thumb3.R",
+   "parent": "thumb2.R",
+   "main": "DEF-Thumb3.R",
+   "bones": [
+    "DEF-Thumb3.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "index1.R",
+   "parent": "hand.R",
+   "main": "DEF-Index2.R",
+   "bones": [
+    "DEF-Index2.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "index2.R",
+   "parent": "index1.R",
+   "main": "DEF-Index3.R",
+   "bones": [
+    "DEF-Index3.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "index3.R",
+   "parent": "index2.R",
+   "main": "DEF-Index4.R",
+   "bones": [
+    "DEF-Index4.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "middle1.R",
+   "parent": "hand.R",
+   "main": "DEF-Middle2.R",
+   "bones": [
+    "DEF-Middle2.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "middle2.R",
+   "parent": "middle1.R",
+   "main": "DEF-Middle3.R",
+   "bones": [
+    "DEF-Middle3.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "middle3.R",
+   "parent": "middle2.R",
+   "main": "DEF-Middle4.R",
+   "bones": [
+    "DEF-Middle4.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "ring1.R",
+   "parent": "hand.R",
+   "main": "DEF-Ring2.R",
+   "bones": [
+    "DEF-Ring2.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "ring2.R",
+   "parent": "ring1.R",
+   "main": "DEF-Ring3.R",
+   "bones": [
+    "DEF-Ring3.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "ring3.R",
+   "parent": "ring2.R",
+   "main": "DEF-Ring4.R",
+   "bones": [
+    "DEF-Ring4.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "pinky1.R",
+   "parent": "hand.R",
+   "main": "DEF-Pinky2.R",
+   "bones": [
+    "DEF-Pinky2.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "pinky2.R",
+   "parent": "pinky1.R",
+   "main": "DEF-Pinky3.R",
+   "bones": [
+    "DEF-Pinky3.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "pinky3.R",
+   "parent": "pinky2.R",
+   "main": "DEF-Pinky4.R",
+   "bones": [
+    "DEF-Pinky4.R"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thigh.R",
+   "parent": "pelvis",
+   "main": "DEF-Thigh1.R",
+   "bones": [
+    "DEF-Thigh1.R",
+    "DEF-Thigh2.R",
+    "DEF-COR-Thigh_Back.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "shin.R",
+   "parent": "thigh.R",
+   "main": "DEF-Shin1.R",
+   "bones": [
+    "DEF-Shin1.R",
+    "DEF-COR-Shin_Top.R",
+    "DEF-COR-Shin_Bot.R",
+    "DEF-COR-ShinCap.R",
+    "DEF-Shin2.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "foot.R",
+   "parent": "shin.R",
+   "main": "DEF-Foot.R",
+   "bones": [
+    "DEF-Foot.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "toe.R",
+   "parent": "foot.R",
+   "main": "DEF-Toe.R",
+   "bones": [
+    "DEF-Toe.R"
+   ],
+   "kind": "end"
+  }
+ ],
+ "ignored": [
+  {
+   "bone": "DEF-Scarf1",
+   "reason": "cloth (scarf)"
+  },
+  {
+   "bone": "DEF-Scarf3",
+   "reason": "cloth (scarf)"
+  },
+  {
+   "bone": "DEF-Scarf2",
+   "reason": "cloth (scarf)"
+  },
+  {
+   "bone": "DEF-Hair_Ponytail1",
+   "reason": "hair"
+  },
+  {
+   "bone": "DEF-Hair_Ponytail2",
+   "reason": "hair"
+  },
+  {
+   "bone": "DEF-Hair_Ponytail4",
+   "reason": "hair"
+  },
+  {
+   "bone": "DEF-Hair_Ponytail3",
+   "reason": "hair"
+  },
+  {
+   "bone": "DEF-Hair_Strand1",
+   "reason": "hair"
+  },
+  {
+   "bone": "DEF-Hair_Strand2",
+   "reason": "hair"
+  }
+ ]
+}

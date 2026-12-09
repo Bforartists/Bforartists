@@ -1,0 +1,292 @@
+{
+ "rig": "spider",
+ "note": "BLIND, made from bone lists, weights and rest positions only. Thorax (DEF-Body1, carries the 8 leg roots) is the root; DEF-Body_Root has zero weight and is only the rig root, so not a joint. Abdomen = DEF-Back (own bone from the thorax head). Body2 = neck (there is a neck mesh), Body3 = head; moustache, eye ring, eyes collapsed into head (face rule). Each leg = 3 joints (coxa Leg_0, femur Leg_11+12 same direction, tibia Leg_21+22 same direction); the tip has no joint. LTC-Body_Top/Bot are weighted non-deform lattice-like helpers, ride on thorax. Doubt: whether Body2 is a real joint or a bit of thorax; whether coxa should be a joint (8.6 mm long, small).",
+ "joints": [
+  {
+   "id": "thorax",
+   "parent": null,
+   "main": "DEF-Body1",
+   "bones": [
+    "DEF-Body1",
+    "LTC-Body_Top",
+    "LTC-Body_Bot"
+   ],
+   "kind": "root"
+  },
+  {
+   "id": "abdomen",
+   "parent": "thorax",
+   "main": "DEF-Back",
+   "bones": [
+    "DEF-Back"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "neck",
+   "parent": "thorax",
+   "main": "DEF-Body2",
+   "bones": [
+    "DEF-Body2"
+   ],
+   "kind": "spine"
+  },
+  {
+   "id": "head",
+   "parent": "neck",
+   "main": "DEF-Body3",
+   "bones": [
+    "DEF-Body3",
+    "DEF-Moustache1.L",
+    "DEF-Moustache1.R",
+    "DEF-Moustache2.L",
+    "DEF-Moustache2.R",
+    "DEF-EyeRing.L",
+    "DEF-EyeRing.R",
+    "DEF-Eye.L",
+    "DEF-Eye.R",
+    "DEF-Eye_Highlight.L",
+    "DEF-Eye_Highlight.R"
+   ],
+   "kind": "head"
+  },
+  {
+   "id": "coxa1.L",
+   "parent": "thorax",
+   "main": "DEF-Leg1_0.L",
+   "bones": [
+    "DEF-Leg1_0.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "femur1.L",
+   "parent": "coxa1.L",
+   "main": "DEF-Leg1_11.L",
+   "bones": [
+    "DEF-Leg1_11.L",
+    "DEF-Leg1_12.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "tibia1.L",
+   "parent": "femur1.L",
+   "main": "DEF-Leg1_21.L",
+   "bones": [
+    "DEF-Leg1_21.L",
+    "DEF-Leg1_22.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "coxa1.R",
+   "parent": "thorax",
+   "main": "DEF-Leg1_0.R",
+   "bones": [
+    "DEF-Leg1_0.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "femur1.R",
+   "parent": "coxa1.R",
+   "main": "DEF-Leg1_11.R",
+   "bones": [
+    "DEF-Leg1_11.R",
+    "DEF-Leg1_12.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "tibia1.R",
+   "parent": "femur1.R",
+   "main": "DEF-Leg1_21.R",
+   "bones": [
+    "DEF-Leg1_21.R",
+    "DEF-Leg1_22.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "coxa2.L",
+   "parent": "thorax",
+   "main": "DEF-Leg2_0.L",
+   "bones": [
+    "DEF-Leg2_0.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "femur2.L",
+   "parent": "coxa2.L",
+   "main": "DEF-Leg2_11.L",
+   "bones": [
+    "DEF-Leg2_11.L",
+    "DEF-Leg2_12.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "tibia2.L",
+   "parent": "femur2.L",
+   "main": "DEF-Leg2_21.L",
+   "bones": [
+    "DEF-Leg2_21.L",
+    "DEF-Leg2_22.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "coxa2.R",
+   "parent": "thorax",
+   "main": "DEF-Leg2_0.R",
+   "bones": [
+    "DEF-Leg2_0.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "femur2.R",
+   "parent": "coxa2.R",
+   "main": "DEF-Leg2_11.R",
+   "bones": [
+    "DEF-Leg2_11.R",
+    "DEF-Leg2_12.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "tibia2.R",
+   "parent": "femur2.R",
+   "main": "DEF-Leg2_21.R",
+   "bones": [
+    "DEF-Leg2_21.R",
+    "DEF-Leg2_22.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "coxa3.L",
+   "parent": "thorax",
+   "main": "DEF-Leg3_0.L",
+   "bones": [
+    "DEF-Leg3_0.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "femur3.L",
+   "parent": "coxa3.L",
+   "main": "DEF-Leg3_11.L",
+   "bones": [
+    "DEF-Leg3_11.L",
+    "DEF-Leg3_12.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "tibia3.L",
+   "parent": "femur3.L",
+   "main": "DEF-Leg3_21.L",
+   "bones": [
+    "DEF-Leg3_21.L",
+    "DEF-Leg3_22.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "coxa3.R",
+   "parent": "thorax",
+   "main": "DEF-Leg3_0.R",
+   "bones": [
+    "DEF-Leg3_0.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "femur3.R",
+   "parent": "coxa3.R",
+   "main": "DEF-Leg3_11.R",
+   "bones": [
+    "DEF-Leg3_11.R",
+    "DEF-Leg3_12.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "tibia3.R",
+   "parent": "femur3.R",
+   "main": "DEF-Leg3_21.R",
+   "bones": [
+    "DEF-Leg3_21.R",
+    "DEF-Leg3_22.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "coxa4.L",
+   "parent": "thorax",
+   "main": "DEF-Leg4_0.L",
+   "bones": [
+    "DEF-Leg4_0.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "femur4.L",
+   "parent": "coxa4.L",
+   "main": "DEF-Leg4_11.L",
+   "bones": [
+    "DEF-Leg4_11.L",
+    "DEF-Leg4_12.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "tibia4.L",
+   "parent": "femur4.L",
+   "main": "DEF-Leg4_21.L",
+   "bones": [
+    "DEF-Leg4_21.L",
+    "DEF-Leg4_22.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "coxa4.R",
+   "parent": "thorax",
+   "main": "DEF-Leg4_0.R",
+   "bones": [
+    "DEF-Leg4_0.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "femur4.R",
+   "parent": "coxa4.R",
+   "main": "DEF-Leg4_11.R",
+   "bones": [
+    "DEF-Leg4_11.R",
+    "DEF-Leg4_12.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "tibia4.R",
+   "parent": "femur4.R",
+   "main": "DEF-Leg4_21.R",
+   "bones": [
+    "DEF-Leg4_21.R",
+    "DEF-Leg4_22.R"
+   ],
+   "kind": "limb"
+  }
+ ],
+ "ignored": [
+  {
+   "bone": "DEF-Body_Root",
+   "reason": "zero weight, rig root only"
+  }
+ ]
+}

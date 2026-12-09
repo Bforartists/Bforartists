@@ -1,0 +1,46 @@
+{
+ "info": {
+  "file": "rigcreator__biped_light.blend",
+  "bones": 962,
+  "deform": 188,
+  "constraints": 848,
+  "drivers": 250,
+  "addon_group": true,
+  "controls_written": 22,
+  "meshes": {
+   "RC BIPED Light": {
+    "verts": 666,
+    "modifiers": [
+     [
+      "ARMATURE",
+      true
+     ],
+     [
+      "SUBSURF",
+      false
+     ]
+    ]
+   }
+  }
+ },
+ "as_loaded": {
+  "median_ms": 4.69860000157496,
+  "p90_ms": 5.633709998801351,
+  "min_ms": 4.201999996439554
+ },
+ "mesh_without_other_modifiers": {
+  "median_ms": 4.788949991052505,
+  "p90_ms": 5.591629995615222,
+  "min_ms": 4.263399998308159
+ },
+ "mesh_modifiers_all_off": {
+  "median_ms": 4.640750004909933,
+  "p90_ms": 5.563550004444551,
+  "min_ms": 4.254100000252947
+ },
+ "armature_only": {
+  "median_ms": 4.599450003297534,
+  "p90_ms": 5.084309999074321,
+  "min_ms": 4.169900013948791
+ }
+}

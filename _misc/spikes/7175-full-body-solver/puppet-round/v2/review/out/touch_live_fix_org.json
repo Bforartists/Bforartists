@@ -1,0 +1,1082 @@
+{
+ "rest_fk": {
+  "rewrite_once": {
+   "def_mm": 0.0010728836059570312,
+   "mesh_mm": 0.0011760137291811305
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0009610960260033607,
+    "mesh_mm": 0.0010881164205228675
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0009610960260033607,
+    "mesh_mm": 0.0010881164205228675
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0009610960260033607,
+    "mesh_mm": 0.0010881164205228675
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0009610960260033607,
+    "mesh_mm": 0.0010881164205228675
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0009610960260033607,
+    "mesh_mm": 0.0010881164205228675
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0009610960260033607,
+    "mesh_mm": 0.0010881164205228675
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0009610960260033607,
+    "mesh_mm": 0.0010881164205228675
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0009610960260033607,
+    "mesh_mm": 0.0010881164205228675
+   }
+  ],
+  "worst_mesh_mm": 0.0010881164205228675,
+  "worst_grab": "hips",
+  "worst_def_mm": 0.0009610960260033607,
+  "worst_skeleton_mm": 0.0
+ },
+ "rest_ik": {
+  "rewrite_once": {
+   "def_mm": 0.001969660632312298,
+   "mesh_mm": 0.002079106676291675
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0019804532639682293,
+    "mesh_mm": 0.002116020636974286
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0019804532639682293,
+    "mesh_mm": 0.002116020636974286
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0019804532639682293,
+    "mesh_mm": 0.002116020636974286
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0019804532639682293,
+    "mesh_mm": 0.002116020636974286
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0019804532639682293,
+    "mesh_mm": 0.002116020636974286
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0019804532639682293,
+    "mesh_mm": 0.002116020636974286
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0019804532639682293,
+    "mesh_mm": 0.002116020636974286
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0019804532639682293,
+    "mesh_mm": 0.002116020636974286
+   }
+  ],
+  "worst_mesh_mm": 0.002116020636974286,
+  "worst_grab": "hips",
+  "worst_def_mm": 0.0019804532639682293,
+  "worst_skeleton_mm": 0.0
+ },
+ "asym_fk": {
+  "rewrite_once": {
+   "def_mm": 37.41702651977539,
+   "mesh_mm": 39.30407071621212
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 37.41702651977539,
+    "mesh_mm": 39.30407071621212
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 37.41702651977539,
+    "mesh_mm": 39.30407071621212
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 37.41702651977539,
+    "mesh_mm": 39.30407071621212
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 37.41702651977539,
+    "mesh_mm": 39.30407071621212
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 37.41702651977539,
+    "mesh_mm": 39.30407071621212
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 37.41702651977539,
+    "mesh_mm": 39.30407071621212
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 37.41702651977539,
+    "mesh_mm": 39.30407071621212
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 37.41702651977539,
+    "mesh_mm": 39.30407071621212
+   }
+  ],
+  "worst_mesh_mm": 39.30407071621212,
+  "worst_grab": "hips",
+  "worst_def_mm": 37.41702651977539,
+  "worst_skeleton_mm": 0.0
+ },
+ "asym_wrist_fk": {
+  "rewrite_once": {
+   "def_mm": 53.97111129760742,
+   "mesh_mm": 131.59517364142428
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 53.97111129760742,
+    "mesh_mm": 131.59517364142428
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 53.97111129760742,
+    "mesh_mm": 131.59517364142428
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 53.97111129760742,
+    "mesh_mm": 131.59517364142428
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 53.97111129760742,
+    "mesh_mm": 131.59517364142428
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 53.97111129760742,
+    "mesh_mm": 131.59517364142428
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 53.97111129760742,
+    "mesh_mm": 131.59517364142428
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 53.97111129760742,
+    "mesh_mm": 131.59517364142428
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 53.97111129760742,
+    "mesh_mm": 131.59517364142428
+   }
+  ],
+  "worst_mesh_mm": 131.59517364142428,
+  "worst_grab": "hips",
+  "worst_def_mm": 53.97111129760742,
+  "worst_skeleton_mm": 0.0
+ },
+ "asym_forearm_twist_fk": {
+  "rewrite_once": {
+   "def_mm": 37.41702651977539,
+   "mesh_mm": 61.95916056828335
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 37.41702651977539,
+    "mesh_mm": 61.95916056828335
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 37.41702651977539,
+    "mesh_mm": 61.95916056828335
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 37.41702651977539,
+    "mesh_mm": 61.95916056828335
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 37.41702651977539,
+    "mesh_mm": 61.95916056828335
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 37.41702651977539,
+    "mesh_mm": 61.95916056828335
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 37.41702651977539,
+    "mesh_mm": 61.95916056828335
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 37.41702651977539,
+    "mesh_mm": 61.95916056828335
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 37.41702651977539,
+    "mesh_mm": 61.95916056828335
+   }
+  ],
+  "worst_mesh_mm": 61.95916056828335,
+  "worst_grab": "hips",
+  "worst_def_mm": 37.41702651977539,
+  "worst_skeleton_mm": 0.0
+ },
+ "near_limits_fk": {
+  "rewrite_once": {
+   "def_mm": 68.73262023925781,
+   "mesh_mm": 70.62940032859629
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 68.73262023925781,
+    "mesh_mm": 70.62940032859629
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 68.73262023925781,
+    "mesh_mm": 70.62940032859629
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 68.73262023925781,
+    "mesh_mm": 70.62940032859629
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 68.73262023925781,
+    "mesh_mm": 70.62940032859629
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 68.73262023925781,
+    "mesh_mm": 70.62940032859629
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 68.73262023925781,
+    "mesh_mm": 70.62940032859629
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 68.73262023925781,
+    "mesh_mm": 70.62940032859629
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 68.73262023925781,
+    "mesh_mm": 70.62940032859629
+   }
+  ],
+  "worst_mesh_mm": 70.62940032859629,
+  "worst_grab": "hips",
+  "worst_def_mm": 68.73262023925781,
+  "worst_skeleton_mm": 0.0
+ },
+ "beyond_box_fk": {
+  "rewrite_once": {
+   "def_mm": 0.22861544787883759,
+   "mesh_mm": 17.24248753369389
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.22861544787883759,
+    "mesh_mm": 17.24248753369389
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.22861544787883759,
+    "mesh_mm": 17.24248753369389
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.22861544787883759,
+    "mesh_mm": 17.24248753369389
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.22861544787883759,
+    "mesh_mm": 17.24248753369389
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.22861544787883759,
+    "mesh_mm": 17.24248753369389
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.22861544787883759,
+    "mesh_mm": 17.24248753369389
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.22861544787883759,
+    "mesh_mm": 17.24248753369389
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.22861544787883759,
+    "mesh_mm": 17.24248753369389
+   }
+  ],
+  "worst_mesh_mm": 17.24248753369389,
+  "worst_grab": "hips",
+  "worst_def_mm": 0.22861544787883759,
+  "worst_skeleton_mm": 0.0
+ },
+ "straight_arm_fk": {
+  "rewrite_once": {
+   "def_mm": 0.0019073486328125,
+   "mesh_mm": 0.0019333790084872671
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   }
+  ],
+  "worst_mesh_mm": 0.0007471784578885823,
+  "worst_grab": "hips",
+  "worst_def_mm": 0.0004915124736726284,
+  "worst_skeleton_mm": 0.0
+ },
+ "ik_user_pose": {
+  "rewrite_once": {
+   "def_mm": 76.92744445800781,
+   "mesh_mm": 173.98101744436752
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 76.92744445800781,
+    "mesh_mm": 173.98101744436752
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 76.92744445800781,
+    "mesh_mm": 173.98101744436752
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 76.92744445800781,
+    "mesh_mm": 173.98101744436752
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 76.92744445800781,
+    "mesh_mm": 173.98101744436752
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 76.92744445800781,
+    "mesh_mm": 173.98101744436752
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 76.92744445800781,
+    "mesh_mm": 173.98101744436752
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 76.92744445800781,
+    "mesh_mm": 173.98101744436752
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 76.92744445800781,
+    "mesh_mm": 173.98101744436752
+   }
+  ],
+  "worst_mesh_mm": 173.98101744436752,
+  "worst_grab": "hips",
+  "worst_def_mm": 76.92744445800781,
+  "worst_skeleton_mm": 0.0
+ },
+ "ik_user_pose_wrist": {
+  "rewrite_once": {
+   "def_mm": 71.81536865234375,
+   "mesh_mm": 164.79970046172255
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 71.81536865234375,
+    "mesh_mm": 164.79970046172255
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 71.81536865234375,
+    "mesh_mm": 164.79970046172255
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 71.81536865234375,
+    "mesh_mm": 164.79970046172255
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 71.81536865234375,
+    "mesh_mm": 164.79970046172255
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 71.81536865234375,
+    "mesh_mm": 164.79970046172255
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 71.81536865234375,
+    "mesh_mm": 164.79970046172255
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 71.81536865234375,
+    "mesh_mm": 164.79970046172255
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 71.81536865234375,
+    "mesh_mm": 164.79970046172255
+   }
+  ],
+  "worst_mesh_mm": 164.79970046172255,
+  "worst_grab": "hips",
+  "worst_def_mm": 71.81536865234375,
+  "worst_skeleton_mm": 0.0
+ },
+ "keyed_mid_fk": {
+  "rewrite_once": {
+   "def_mm": 58.300235748291016,
+   "mesh_mm": 60.044373375022126
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 58.300235748291016,
+    "mesh_mm": 60.044373375022126
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 58.300235748291016,
+    "mesh_mm": 60.044373375022126
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 58.300235748291016,
+    "mesh_mm": 60.044373375022126
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 58.300235748291016,
+    "mesh_mm": 60.044373375022126
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 58.300235748291016,
+    "mesh_mm": 60.044373375022126
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 58.300235748291016,
+    "mesh_mm": 60.044373375022126
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 58.300235748291016,
+    "mesh_mm": 60.044373375022126
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 58.300235748291016,
+    "mesh_mm": 60.044373375022126
+   }
+  ],
+  "worst_mesh_mm": 60.044373375022126,
+  "worst_grab": "hips",
+  "worst_def_mm": 58.300235748291016,
+  "worst_skeleton_mm": 0.0
+ },
+ "only_elbow_70_fk": {
+  "rewrite_once": {
+   "def_mm": 0.0019073486328125,
+   "mesh_mm": 0.0019045671889451794
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   }
+  ],
+  "worst_mesh_mm": 0.0007471784578885823,
+  "worst_grab": "hips",
+  "worst_def_mm": 0.0004915124736726284,
+  "worst_skeleton_mm": 0.0
+ },
+ "only_elbow_30_fk": {
+  "rewrite_once": {
+   "def_mm": 0.0019073486328125,
+   "mesh_mm": 0.0019333790084872671
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007471784578885823
+   }
+  ],
+  "worst_mesh_mm": 0.0007471784578885823,
+  "worst_grab": "hips",
+  "worst_def_mm": 0.0004915124736726284,
+  "worst_skeleton_mm": 0.0
+ },
+ "only_knee_50_fk": {
+  "rewrite_once": {
+   "def_mm": 43.64626693725586,
+   "mesh_mm": 45.168528999003684
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 43.64626693725586,
+    "mesh_mm": 45.168528999003684
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 43.64626693725586,
+    "mesh_mm": 45.168528999003684
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 43.64626693725586,
+    "mesh_mm": 45.168528999003684
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 43.64626693725586,
+    "mesh_mm": 45.168528999003684
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 43.64626693725586,
+    "mesh_mm": 45.168528999003684
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 43.64626693725586,
+    "mesh_mm": 45.168528999003684
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 43.64626693725586,
+    "mesh_mm": 45.168528999003684
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 43.64626693725586,
+    "mesh_mm": 45.168528999003684
+   }
+  ],
+  "worst_mesh_mm": 45.168528999003684,
+  "worst_grab": "hips",
+  "worst_def_mm": 43.64626693725586,
+  "worst_skeleton_mm": 0.0
+ },
+ "only_wrist_30_fk": {
+  "rewrite_once": {
+   "def_mm": 44.00010299682617,
+   "mesh_mm": 103.95818866052238
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 43.999176025390625,
+    "mesh_mm": 103.95725974382138
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 43.999176025390625,
+    "mesh_mm": 103.95725974382138
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 43.999176025390625,
+    "mesh_mm": 103.95725974382138
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 43.999176025390625,
+    "mesh_mm": 103.95725974382138
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 43.999176025390625,
+    "mesh_mm": 103.95725974382138
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 43.999176025390625,
+    "mesh_mm": 103.95725974382138
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 43.999176025390625,
+    "mesh_mm": 103.95725974382138
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 43.999176025390625,
+    "mesh_mm": 103.95725974382138
+   }
+  ],
+  "worst_mesh_mm": 103.95725974382138,
+  "worst_grab": "hips",
+  "worst_def_mm": 43.999176025390625,
+  "worst_skeleton_mm": 0.0
+ },
+ "only_head_turn_30_fk": {
+  "rewrite_once": {
+   "def_mm": 0.0019073486328125,
+   "mesh_mm": 0.0019333790084872671
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007516321333393875
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007516321333393875
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007516321333393875
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007516321333393875
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007516321333393875
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007516321333393875
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007516321333393875
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 0.0004915124736726284,
+    "mesh_mm": 0.0007516321333393875
+   }
+  ],
+  "worst_mesh_mm": 0.0007516321333393875,
+  "worst_grab": "hips",
+  "worst_def_mm": 0.0004915124736726284,
+  "worst_skeleton_mm": 0.0
+ },
+ "only_ik_hand_moved_ik": {
+  "rewrite_once": {
+   "def_mm": 14.556771278381348,
+   "mesh_mm": 29.816197997300012
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 14.556112289428711,
+    "mesh_mm": 29.81559263467625
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 14.556112289428711,
+    "mesh_mm": 29.81559263467625
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 14.556112289428711,
+    "mesh_mm": 29.81559263467625
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 14.556112289428711,
+    "mesh_mm": 29.81559263467625
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 14.556112289428711,
+    "mesh_mm": 29.81559263467625
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 14.556112289428711,
+    "mesh_mm": 29.81559263467625
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 14.556112289428711,
+    "mesh_mm": 29.81559263467625
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 14.556112289428711,
+    "mesh_mm": 29.81559263467625
+   }
+  ],
+  "worst_mesh_mm": 29.81559263467625,
+  "worst_grab": "hips",
+  "worst_def_mm": 14.556112289428711,
+  "worst_skeleton_mm": 0.0
+ },
+ "only_ik_foot_raised_ik": {
+  "rewrite_once": {
+   "def_mm": 35.29611587524414,
+   "mesh_mm": 37.71017265466775
+  },
+  "rows": [
+   {
+    "grab": "hips",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 35.29611587524414,
+    "mesh_mm": 37.71017265466775
+   },
+   {
+    "grab": "spine2",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 35.29611587524414,
+    "mesh_mm": 37.71017265466775
+   },
+   {
+    "grab": "head",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 35.29611587524414,
+    "mesh_mm": 37.71017265466775
+   },
+   {
+    "grab": "uarm_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 35.29611587524414,
+    "mesh_mm": 37.71017265466775
+   },
+   {
+    "grab": "hand_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 35.29611587524414,
+    "mesh_mm": 37.71017265466775
+   },
+   {
+    "grab": "shin_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 35.29611587524414,
+    "mesh_mm": 37.71017265466775
+   },
+   {
+    "grab": "foot_L",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 35.29611587524414,
+    "mesh_mm": 37.71017265466775
+   },
+   {
+    "grab": "thigh_R",
+    "skeleton_mm": 0.0,
+    "rig_def_mm": 35.29611587524414,
+    "mesh_mm": 37.71017265466775
+   }
+  ],
+  "worst_mesh_mm": 37.71017265466775,
+  "worst_grab": "hips",
+  "worst_def_mm": 35.29611587524414,
+  "worst_skeleton_mm": 0.0
+ }
+}

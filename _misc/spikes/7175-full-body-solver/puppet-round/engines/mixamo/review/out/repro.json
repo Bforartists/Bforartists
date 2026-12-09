@@ -1,0 +1,332 @@
+{
+ "drift": {
+  "rest|hand": {
+   "1": 0.804099003080051,
+   "10": 7.709495008926412,
+   "200": 91.81810668156614
+  },
+  "rest|hips": {
+   "1": 25.911921609805308,
+   "10": 26.14144350598502,
+   "200": 30.189655213247605
+  },
+  "rest|foot": {
+   "1": 28.156717696837916,
+   "10": 67.8022512705429,
+   "200": 128.3733061347874
+  },
+  "rest|chest": {
+   "1": 31.346069562391207,
+   "10": 31.814743517518977,
+   "200": 33.49078083832952
+  },
+  "crouch:0.4|hand": {
+   "1": 0.5925636249990492,
+   "10": 5.766174050908463,
+   "200": 81.67424978925379
+  },
+  "crouch:0.4|hips": {
+   "1": 0.35348327393241935,
+   "10": 0.3535488198220291,
+   "200": 0.35478812639938573
+  },
+  "crouch:0.4|foot": {
+   "1": 0.0910038043323281,
+   "10": 0.8671816404214783,
+   "200": 17.04053986519705
+  },
+  "crouch:0.4|chest": {
+   "1": 8.348948707686803,
+   "10": 8.419892687399242,
+   "200": 8.427536529457111
+  },
+  "reach:0.4+crouch:0.3|hand": {
+   "1": 3.97104254052443,
+   "10": 38.52412922920703,
+   "200": 394.69724271890175
+  },
+  "reach:0.4+crouch:0.3|hips": {
+   "1": 0.4597116868159366,
+   "10": 0.4618077335029113,
+   "200": 0.7857057901317435
+  },
+  "reach:0.4+crouch:0.3|foot": {
+   "1": 0.10105270451395594,
+   "10": 1.0063724217196226,
+   "200": 19.177856558156353
+  },
+  "reach:0.4+crouch:0.3|chest": {
+   "1": 8.353595751921153,
+   "10": 8.424589578768149,
+   "200": 8.432280850372795
+  }
+ },
+ "magnet": {
+  "rest|hand": {
+   "bit_for_bit": true,
+   "drift_with_magnet": 0.0,
+   "solver_alone_last_leg": 0.804099003080051,
+   "offpath30_drift": 102.70795149299724
+  },
+  "rest|hips": {
+   "bit_for_bit": true,
+   "drift_with_magnet": 0.0,
+   "solver_alone_last_leg": 25.911921609805308,
+   "offpath30_drift": 30.13543023716359
+  },
+  "crouch:0.4|hand": {
+   "bit_for_bit": true,
+   "drift_with_magnet": 0.0,
+   "solver_alone_last_leg": 0.5925636249990492,
+   "offpath30_drift": 102.80609945645283
+  },
+  "crouch:0.4|hips": {
+   "bit_for_bit": true,
+   "drift_with_magnet": 0.0,
+   "solver_alone_last_leg": 0.35348327393241935,
+   "offpath30_drift": 29.962697840941583
+  }
+ },
+ "fit": [
+  {
+   "mode": "fk",
+   "pose": "reach",
+   "size": 0.5,
+   "joint_max": 0.003612695432576194,
+   "worst": "hand_end_R",
+   "angle_max": 0.013950695586016509,
+   "updates": 3,
+   "settled": true,
+   "last_change": 0.0038517700246342443
+  },
+  {
+   "mode": "fk",
+   "pose": "reach",
+   "size": 1.0,
+   "joint_max": 0.003070397554946181,
+   "worst": "hips",
+   "angle_max": 0.01165644376136857,
+   "updates": 3,
+   "settled": true,
+   "last_change": 0.0038165594562487894
+  },
+  {
+   "mode": "fk",
+   "pose": "crouch",
+   "size": 0.5,
+   "joint_max": 0.002569579127561044,
+   "worst": "uarm_L",
+   "angle_max": 0.011745540168913963,
+   "updates": 2,
+   "settled": true,
+   "last_change": 0.003818885917578065
+  },
+  {
+   "mode": "fk",
+   "pose": "crouch",
+   "size": 1.0,
+   "joint_max": 0.0032355705724329475,
+   "worst": "hand_L",
+   "angle_max": 0.0,
+   "updates": 2,
+   "settled": true,
+   "last_change": 0.00763777183515613
+  },
+  {
+   "mode": "fk",
+   "pose": "step",
+   "size": 0.5,
+   "joint_max": 0.002900994870336843,
+   "worst": "thigh_R",
+   "angle_max": 0.0076650578874701905,
+   "updates": 2,
+   "settled": true,
+   "last_change": 0.003814697265625
+  },
+  {
+   "mode": "fk",
+   "pose": "step",
+   "size": 1.0,
+   "joint_max": 0.0029448362191455543,
+   "worst": "hand_L",
+   "angle_max": 0.01770272266224355,
+   "updates": 3,
+   "settled": true,
+   "last_change": 0.0038517700246342443
+  },
+  {
+   "mode": "fk",
+   "pose": "twist",
+   "size": 0.5,
+   "joint_max": 0.002742996421492516,
+   "worst": "thigh_R",
+   "angle_max": 0.020411239039690582,
+   "updates": 3,
+   "settled": true,
+   "last_change": 0.0038165594562487894
+  },
+  {
+   "mode": "fk",
+   "pose": "twist",
+   "size": 1.0,
+   "joint_max": 0.002868768912091472,
+   "worst": "farm_L",
+   "angle_max": 0.0027943389301958313,
+   "updates": 3,
+   "settled": true,
+   "last_change": 0.0038165594562487894
+  },
+  {
+   "mode": "fk",
+   "pose": "knee",
+   "size": 0.5,
+   "joint_max": 0.0032167017684715925,
+   "worst": "foot_L",
+   "angle_max": 0.0174552132395679,
+   "updates": 3,
+   "settled": true,
+   "last_change": 0.0038165594562487894
+  },
+  {
+   "mode": "fk",
+   "pose": "knee",
+   "size": 1.0,
+   "joint_max": 0.004363488868207106,
+   "worst": "farm_L",
+   "angle_max": 0.014924198604153472,
+   "updates": 3,
+   "settled": true,
+   "last_change": 0.0038443840733998055
+  },
+  {
+   "mode": "ik",
+   "pose": "reach",
+   "size": 0.5,
+   "joint_max": 0.5535130539804379,
+   "worst": "farm_R",
+   "angle_max": 0.14117320848876888,
+   "updates": 10,
+   "settled": false,
+   "last_change": 0.1727500145535414
+  },
+  {
+   "mode": "ik",
+   "pose": "reach",
+   "size": 1.0,
+   "joint_max": 0.6825963140065636,
+   "worst": "farm_R",
+   "angle_max": 0.1687175490106651,
+   "updates": 10,
+   "settled": false,
+   "last_change": 0.32605309771173296
+  },
+  {
+   "mode": "ik",
+   "pose": "crouch",
+   "size": 0.5,
+   "joint_max": 0.06179529593340437,
+   "worst": "foot_L",
+   "angle_max": 0.021180736211217764,
+   "updates": 2,
+   "settled": true,
+   "last_change": 0.007667483678286553
+  },
+  {
+   "mode": "ik",
+   "pose": "crouch",
+   "size": 1.0,
+   "joint_max": 0.028014343353755303,
+   "worst": "shin_L",
+   "angle_max": 0.022416789151163144,
+   "updates": 2,
+   "settled": true,
+   "last_change": 0.00763777183515613
+  },
+  {
+   "mode": "ik",
+   "pose": "step",
+   "size": 0.5,
+   "joint_max": 0.01662234479084707,
+   "worst": "farm_L",
+   "angle_max": 0.012852060409570229,
+   "updates": 4,
+   "settled": true,
+   "last_change": 0.0038165594562487894
+  },
+  {
+   "mode": "ik",
+   "pose": "step",
+   "size": 1.0,
+   "joint_max": 0.0813804386605159,
+   "worst": "shin_L",
+   "angle_max": 0.022489321236041377,
+   "updates": 10,
+   "settled": false,
+   "last_change": 0.02106499319919621
+  },
+  {
+   "mode": "ik",
+   "pose": "twist",
+   "size": 0.5,
+   "joint_max": 0.015284590308075335,
+   "worst": "farm_L",
+   "angle_max": 0.008522728966106199,
+   "updates": 2,
+   "settled": true,
+   "last_change": 0.004319589360235557
+  },
+  {
+   "mode": "ik",
+   "pose": "twist",
+   "size": 1.0,
+   "joint_max": 0.014382045344011024,
+   "worst": "farm_L",
+   "angle_max": 0.025408151640931315,
+   "updates": 2,
+   "settled": true,
+   "last_change": 0.0038609825946573366
+  },
+  {
+   "mode": "ik",
+   "pose": "knee",
+   "size": 0.5,
+   "joint_max": 0.03582344541278768,
+   "worst": "shin_R",
+   "angle_max": 0.014049093471937724,
+   "updates": 10,
+   "settled": false,
+   "last_change": 0.17556281003569632
+  },
+  {
+   "mode": "ik",
+   "pose": "knee",
+   "size": 1.0,
+   "joint_max": 0.03968248788436632,
+   "worst": "shin_R",
+   "angle_max": 0.01647381068242695,
+   "updates": 10,
+   "settled": false,
+   "last_change": 0.019314204332245517
+  }
+ ],
+ "hold": {
+  "fk": {
+   "slip_mm": 0.0049948016608226615,
+   "frame": 1
+  },
+  "ik": {
+   "slip_mm": 0.03664198870480896,
+   "frame": 1
+  }
+ },
+ "hand_drag_rest_joint_moves": {
+  "hand_end_R": 111.2,
+  "hand_R": 111.2,
+  "farm_R": 88.0,
+  "hand_end_L": 82.7,
+  "hand_L": 72.4,
+  "head_end": 49.2,
+  "farm_L": 45.1,
+  "uarm_R": 44.9
+ }
+}

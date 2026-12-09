@@ -1,0 +1,46 @@
+{
+ "info": {
+  "file": "rigify__biped_light.blend",
+  "bones": 222,
+  "deform": 35,
+  "constraints": 209,
+  "drivers": 89,
+  "addon_group": false,
+  "controls_written": 23,
+  "meshes": {
+   "RGF BIPED Light": {
+    "verts": 666,
+    "modifiers": [
+     [
+      "ARMATURE",
+      true
+     ],
+     [
+      "SUBSURF",
+      false
+     ]
+    ]
+   }
+  }
+ },
+ "as_loaded": {
+  "median_ms": 0.8936499943956733,
+  "p90_ms": 0.9672299958765507,
+  "min_ms": 0.8699000027263537
+ },
+ "mesh_without_other_modifiers": {
+  "median_ms": 0.894299999345094,
+  "p90_ms": 0.9427399971173145,
+  "min_ms": 0.8682000043336302
+ },
+ "mesh_modifiers_all_off": {
+  "median_ms": 0.8319500047946349,
+  "p90_ms": 0.8819000009680167,
+  "min_ms": 0.8151999936671928
+ },
+ "armature_only": {
+  "median_ms": 0.8315500017488375,
+  "p90_ms": 0.9278200042899698,
+  "min_ms": 0.8046000002650544
+ }
+}

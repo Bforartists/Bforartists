@@ -1,0 +1,33 @@
+Note in place of the reviewer's full kit rerun (engines/arp/review/kitrun/results/).
+
+REVIEW.md (table row 'all kit result files') says this rerun of run_kit.sh with the tester's map is identical
+to the tester's results in all 22 result files, numbers other than timings, tolerance 1e-6. Before publication
+the folder was compared again against engines/arp/results/: every file below is bytes equal or equal field by
+field with timing fields left out. The files were therefore not kept; the tester's files in engines/arp/results/
+hold the same numbers. The rerun's logs were not part of the record. Size removed: 539665 bytes in 23 files.
+The rerun's rig_inspect.txt was the same trimmed text as engines/arp/results/rig_inspect.txt.
+
+Removed files (name, size, sha256 of the file as it was in the record, how it compared):
+check_map.json  17315 bytes  sha256 1de170fec09a5af0a8d8d0adaa55b945293ff6b24aac1b25a2c566d8b56bb0de  bytes equal to `engines/arp/results/check_map.json`
+check_map_run.json  17315 bytes  sha256 1de170fec09a5af0a8d8d0adaa55b945293ff6b24aac1b25a2c566d8b56bb0de  bytes equal to `engines/arp/results/check_map_run.json`
+drift_drift_crouch.json  18263 bytes  sha256 165ef7cb0858e314ed49015e5605c11faaf34b6464f99131cfe3b27bf536203c  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)
+drift_drift_magnet.json  16698 bytes  sha256 0caafd865e432eaa61dad5d8581cf5b3193c015b5297c1306512ff36258b22b2  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)
+drift_drift_rest.json  18129 bytes  sha256 0f49fbe9909db562e21a25fba8b486c57abb971186cc12eb574e69a2212984c6  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)
+drift_rig_drift.json  4121 bytes  sha256 fb4580b5a2fb87204d295599ed3efe3cda753ed713f6a7d75d0534b928f481f5  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)
+drift_rig_fk.json  6105 bytes  sha256 33e97bba2ffa8c0e2629da9ae362f5772f781201c99b02521a15caac402c27c7  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)
+heavy_update_cost.json  1289 bytes  sha256 18e5489f0b296ff00740398870fa2e0ae8f7c957a135ff9a30e7841b95d5fc17  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)
+keep_rig_keep.json  2948 bytes  sha256 fd74e429d2e64b455e56cc054f34cf3eb52570f07fd8bf5c002a6ee1cba90a56  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)
+magnet_rig_magnet.json  7317 bytes  sha256 2562b911fc48d5bb0e11c70f5997c7ea5a626c1838ee28b2ffa3f254376c8459  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)
+memory_rig_memory.json  9133 bytes  sha256 273827ae5bcae58481aedb158937ff03493006326132248b7374b4501e353c6d  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)
+pinned_rig_pinned.json  129238 bytes  sha256 aaa06f37f38b7d979687434595a6c41a21d90ad96a74bc992b7c9a1872b24afa  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)
+quality_q.json  24695 bytes  sha256 cb777c2dfb86199a2b5597b7a108d9d143b83fdbba5962b233bca9ef8403d14e  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)
+r3_writer.json  4163 bytes  sha256 4e65f2010da6e2ccc9f749a8826e595c7cf123fe1a2ad1d1d00127ac4bbed65e  bytes equal to `engines/arp/results/r3_writer.json`
+rig_inspect.txt  1681 bytes  sha256 fb938bc0aa30120e513b8f65a91bc0aa6972ac9b0d990615c82b2be29d9401b9  bytes equal to `engines/arp/results/rig_inspect.txt`
+rigdrift_rig_rigdrift.json  956 bytes  sha256 a5f0daed1d49f14503188b18ce752ea64702ec0b7c294b47db506449c55c2ec1  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)
+stretch_rig_stretch.json  8107 bytes  sha256 155ecacb12088dda5de48b2438e81ba4da7605511c1318e2d36bb807ed171fab  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)
+t1_t2_fit_shift_mesh.json  112611 bytes  sha256 8c0afa0269135e780915bd86ec03e7a1a26d4df511dbf7343a24fd2b21e43f00  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)
+t3_roundtrip.json  22865 bytes  sha256 a7cd009523460619ae92ec583975ff189ed34db80320de29e48fc4ace699eb87  bytes equal to `engines/arp/results/t3_roundtrip.json`
+t4_foot_hold.json  8660 bytes  sha256 57d27e079238b314fd722537be90fab0e2ba4fb10474c77c49da962eb4eba2eb  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)
+touch_fk.json  10866 bytes  sha256 d5bb46ad7d9c52b2a68b4d165b25d9bc5c971fa544afba500fecc9030d267c74  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)
+touch_ik.json  11333 bytes  sha256 35d4968d21961b59e2e2f32fa5eff25261ba3e9e072c733af7bebf5cdb6c9c32  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)
+touch_rig_touch.json  85857 bytes  sha256 4e1232cda37c7600e4ec6f9501a8d3903ba64dfabf8cb9ea08d7dbeaec503d37  equal field by field (timing fields left out; `info.code_dir` and `info.map` name the reviewer's copies)

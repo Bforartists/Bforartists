@@ -1,0 +1,80 @@
+TORSO-Spine rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[1.0, 0.0, 0.0] Y=[0.0, -0.038, 0.999] Z=[0.0, -0.999, -0.038]
+  par=root cons=[]
+HipsLower-Spine rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[1.0, 0.0, 0.0] Y=[0.0, 0.038, -0.999] Z=[0.0, 0.999, 0.038]
+  par=HIP-Spine cons=[]
+HIP-Spine rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[1.0, 0.0, 0.0] Y=[0.0, 0.033, -0.999] Z=[0.0, 0.999, 0.033]
+  par=TORSO-Spine cons=[]
+FK-Spine rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[1.0, 0.0, 0.0] Y=[0.0, -0.037, 0.999] Z=[0.0, -0.999, -0.037]
+  par=TORSO-Spine cons=[('COPY_TRANSFORMS', 'Copy Transform (IK)')]
+FK-Chest rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[1.0, 0.0, 0.0] Y=[0.0, -0.05, 0.999] Z=[0.0, -0.999, -0.05]
+  par=FK-Spine cons=[('COPY_TRANSFORMS', 'Copy Transform (IK)')]
+CHST-Spine rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[1.0, 0.0, 0.0] Y=[0.0, -0.04, 0.999] Z=[0.0, -0.999, -0.04]
+  par=TORSO-Spine cons=[]
+FK-Neck rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[1.0, 0.0, 0.0] Y=[0.0, -0.089, 0.996] Z=[0.0, -0.996, -0.089]
+  par=FK-HNG-Neck cons=[]
+FK-Head rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[1.0, 0.0, 0.0] Y=[0.0, 0.0, 1.0] Z=[0.0, -1.0, 0.0]
+  par=FK-HNG-Head cons=[]
+FK-Shoulder.L rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[-0.179, -0.219, -0.959] Y=[0.979, 0.056, -0.196] Z=[0.096, -0.974, 0.204]
+  par=Chest cons=[]
+FK-UpperArm.L rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[-0.011, -0.165, -0.986] Y=[0.999, 0.044, -0.018] Z=[0.046, -0.985, 0.164]
+  par=FK-HNG-UpperArm.L cons=[]
+FK-Forearm.L rot_mode=XYZ lockrot=(False, True, True) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[-0.011, -0.165, -0.986] Y=[0.998, -0.065, 0.0] Z=[-0.064, -0.984, 0.165]
+  par=FK-UpperArm.L cons=[]
+FK-Hand.L rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[-0.0, -0.165, -0.986] Y=[1.0, 0.0, -0.0] Z=[-0.0, -0.986, 0.165]
+  par=FK-Forearm.L cons=[]
+FK-Thigh.L rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[0.995, 0.099, 0.002] Y=[0.005, -0.028, -1.0] Z=[-0.099, 0.995, -0.029]
+  par=FK-HNG-Thigh.L cons=[]
+FK-Knee.L rot_mode=XYZ lockrot=(False, True, True) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[0.995, 0.099, 0.002] Y=[-0.005, 0.067, -0.998] Z=[-0.099, 0.993, 0.067]
+  par=FK-Thigh.L cons=[]
+FK-Foot.L rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[1.0, 0.0, 0.0] Y=[0.0, 1.0, -0.0] Z=[0.0, -0.0, 1.0]
+  par=FK-Knee.L cons=[]
+FK-Toes.L rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[0.999, 0.0, -0.04] Y=[0.0, -1.0, 0.0] Z=[-0.04, 0.0, -0.999]
+  par=None cons=[('ARMATURE', 'Armature (Toe FK/IK)')]
+IK-Hand.L rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[0.0, -0.165, -0.986] Y=[1.0, 0.0, 0.0] Z=[0.0, -0.986, 0.165]
+  par=P-IK-Hand.L cons=[]
+IK-Foot.L rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[1.0, 0.0, 0.0] Y=[0.0, 1.0, 0.0] Z=[0.0, 0.0, 1.0]
+  par=P-IK-Foot.L cons=[]
+P-POLE-Arm.L rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[0.011, 0.165, 0.986] Y=[0.004, 0.986, -0.165] Z=[-1.0, 0.006, 0.01]
+  par=None cons=[('ARMATURE', 'Armature')]
+P-POLE-Leg.L rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[-0.995, -0.099, -0.002] Y=[0.099, -0.995, -0.019] Z=[0.0, -0.019, 1.0]
+  par=None cons=[('ARMATURE', 'Armature')]
+IK-M-Toes.L rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[0.999, 0.0, -0.04] Y=[0.0, -1.0, -0.0] Z=[-0.04, -0.0, -0.999]
+  par=RIK-Toes.L cons=[('COPY_LOCATION', 'Copy Location')]
+Properties rot_mode=XYZ lockrot=(False, False, False) lockloc=(False, False, False) lockrw=False lim_x=(False,) lim_z=(False,) ik_x=0
+  X=[1.0, 0.0, 0.0] Y=[0.0, 0.0, 1.0] Z=[0.0, -1.0, 0.0]
+  par=root cons=[]
+obj matrix [[1.0, 0.0, 0.0, 4.5], [0.0, 1.0, 0.0, 24.0], [0.0, 0.0, 1.0, 0.0], [0.0, 0.0, 0.0, 1.0]]
+drivers on Properties etc: 264
+action None
+ik_stretch_left_arm=0.0
+ik_stretch_left_leg=0.0
+ik chains stretch/pole:
+IK-M-Forearm.L tgt=CLOUD RIG BIPED Light pole=POLE-Arm.L chain=2 use_stretch=True ik_stretch bones [('IK-M-Forearm.L', 0.0), ('IK-M-UpperArm.L', 0.0)]
+IK-M-Forearm.R tgt=CLOUD RIG BIPED Light pole=POLE-Arm.R chain=2 use_stretch=True ik_stretch bones [('IK-M-Forearm.R', 0.0), ('IK-M-UpperArm.R', 0.0)]
+IK-M-Knee.L tgt=CLOUD RIG BIPED Light pole=POLE-Leg.L chain=2 use_stretch=True ik_stretch bones [('IK-M-Knee.L', 0.0), ('IK-M-Thigh.L', 0.0)]
+IK-M-Knee.R tgt=CLOUD RIG BIPED Light pole=POLE-Leg.R chain=2 use_stretch=True ik_stretch bones [('IK-M-Knee.R', 0.0), ('IK-M-Thigh.R', 0.0)]
+LIMDIST IK-M-Hand.L tgt=<bpy_struct, Object("CLOUD RIG BIPED Light") at 0x0000012654224820> sub=ROOT-UpperArm.L
+LIMDIST IK-M-Hand.R tgt=<bpy_struct, Object("CLOUD RIG BIPED Light") at 0x0000012654224820> sub=ROOT-UpperArm.R
+LIMDIST IK-M-Foot.L tgt=<bpy_struct, Object("CLOUD RIG BIPED Light") at 0x0000012654224820> sub=ROOT-Thigh.L
+LIMDIST IK-M-Foot.R tgt=<bpy_struct, Object("CLOUD RIG BIPED Light") at 0x0000012654224820> sub=ROOT-Thigh.R

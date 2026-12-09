@@ -1,0 +1,23 @@
+{
+ "problems": [
+  "joint spine1: bone FK-Spine is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint spine2: bone FK-Chest is not a deform bone (allowed, but the mesh follows another bone)"
+ ],
+ "notes": [],
+ "stopped": "names missing, nothing posed",
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rig_copy.blend",
+  "height_m": 1.7879999428987503,
+  "defaults": {
+   "w_pin": 3000.0,
+   "w_drag": 30.0,
+   "orient_w": 3000.0,
+   "mu": 0.003,
+   "max_iter": 15
+  },
+  "default_preset": "press_e",
+  "options": {}
+ }
+}

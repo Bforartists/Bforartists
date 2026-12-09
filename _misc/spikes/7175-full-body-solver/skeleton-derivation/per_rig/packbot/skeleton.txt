@@ -1,0 +1,23 @@
+Puppet skeleton for RIG-pack_bot   (joints 9, ignored bones 50, height 0.561)
+format: [id] main bone  kind  | length %% height | vertex share | bones carried | flags
+[0] Socket-IK-Spine  <root>  len 93.3%  verts 0.0%  bones 1 
+  [1] Torso  <spine>  len 2.5%  verts 27.1%  bones 1 
+    [2] Spine1  <spine>  len 11.4%  verts 45.3%  bones 1 
+      [3] Spine2  <spine>  len 80.8%  verts 0.0%  bones 1 
+        [4] Spine3  <spine>  len 23.1%  verts 0.0%  bones 1 
+          [5] Spine4  <spine>  len 88.9%  verts 0.0%  bones 1 
+            [6] Head_X  <spine>  len 9.0%  verts 3.7%  bones 4 ; NOT RIGID (stretch 0.0%, rider off 10.08% h, bbone 1)
+                 carries: DT-Arm2.R(twist), Arm1.R(twist), IK-Arm2.R(twist)
+              [7] Arm0.L  <spine>  len 3.7%  verts 0.0%  bones 4 ; NOT RIGID (stretch 0.0%, rider off 12.38% h, bbone 1)
+                   carries: DT-Arm2.L(twist), Arm1.L(twist), IK-Arm2.L(twist)
+                [8] Eye  <head>  len 4.5%  verts 23.9%  bones 1 
+
+Ignored bones (50):
+  17 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 1: DEF-Wheel.L, Wheel.L, DEF-Wheel.R, CON-Wheel.R, Wheel.R, Socket-Wheel_To_Floor, Properties_Curve, HNG-Wheel_To_Floor ...
+  1 x 'detached tiny cluster, no measured parent' -> joint 1: CON-Wheel.L
+  1 x 'detached tiny cluster, no measured parent' -> joint 3: IK-POLE-Spine
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 3: DSP-IK-POLE-Spine
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 0: HNG-IK-Spine
+  3 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 5: IK-Spine, Head_Y, Neck_Cable
+  13 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 7: HLP-Arm3.L, CTR-Arm.L, CON-Arm3.L, Arm3.L, Fingers.L, Finger1_1.L, Finger1_2.L, Finger2_1.L ...
+  13 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 6: HLP-Arm3.R, CTR-Arm.R, CON-Arm3.R, Arm3.R, Fingers.R, Finger1_1.R, Finger1_2.R, Finger2_1.R ...

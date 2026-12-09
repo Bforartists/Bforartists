@@ -1,0 +1,1418 @@
+{
+ "partA": [
+  {
+   "start": "rest",
+   "variant": "as found",
+   "target_down_mm": 0.0,
+   "gap_target_to_foot_mm": 0.0004933724412694573,
+   "gap_after_snap_mm": 0.0004933724412694573,
+   "snap_changed_mesh_mm": 0.0,
+   "leg_length_mm": 841.1224975585938,
+   "hip_to_ankle_mm": 840.15234375,
+   "tool_hips_moved_mm": 88.07361474982719,
+   "tool_foot_moved_mm": 0.015148494392633438,
+   "tool_foot_turned_deg": 0.0,
+   "tool_other_foot_mm": 0.014871358871459961,
+   "rig_alone_foot_moved_mm": 0.01352066732943058,
+   "rig_alone_foot_turned_deg": 0.0,
+   "rig_alone_other_foot_mm": 0.013280504383146763
+  },
+  {
+   "start": "down 0.005 H",
+   "variant": "as found",
+   "target_down_mm": 8.939999714493752,
+   "gap_target_to_foot_mm": 7.9710259437561035,
+   "gap_after_snap_mm": 7.9710259437561035,
+   "snap_changed_mesh_mm": 0.0,
+   "leg_length_mm": 841.1224975585938,
+   "hip_to_ankle_mm": 841.1198120117188,
+   "tool_hips_moved_mm": 88.00149369059905,
+   "tool_foot_moved_mm": 7.997172832489014,
+   "tool_foot_turned_deg": 2.556960168509726,
+   "tool_other_foot_mm": 0.014941667206585407,
+   "rig_alone_foot_moved_mm": 7.994699478149414,
+   "rig_alone_foot_turned_deg": 2.5572663504563464,
+   "rig_alone_other_foot_mm": 0.013280504383146763
+  },
+  {
+   "start": "down 0.005 H",
+   "variant": "auto_stretch 1",
+   "target_down_mm": 8.939999714493752,
+   "gap_target_to_foot_mm": 0.0006143905920907855,
+   "gap_after_snap_mm": 0.0006143905920907855,
+   "snap_changed_mesh_mm": 0.0,
+   "leg_length_mm": 849.0931396484375,
+   "hip_to_ankle_mm": 849.0904541015625,
+   "tool_hips_moved_mm": 88.00149369059905,
+   "tool_foot_moved_mm": 0.0036656856536865234,
+   "tool_foot_turned_deg": 0.0,
+   "tool_other_foot_mm": 0.014941667206585407,
+   "rig_alone_foot_moved_mm": 0.000520475150551647,
+   "rig_alone_foot_turned_deg": 0.0,
+   "rig_alone_other_foot_mm": 0.013280504383146763
+  },
+  {
+   "start": "down 0.005 H",
+   "variant": "target snapped to the foot",
+   "target_down_mm": 8.939999714493752,
+   "gap_target_to_foot_mm": 0.0006143905920907855,
+   "gap_after_snap_mm": 0.000520475150551647,
+   "snap_changed_mesh_mm": 0.0006099018153774086,
+   "leg_length_mm": 849.0931396484375,
+   "hip_to_ankle_mm": 849.0904541015625,
+   "tool_hips_moved_mm": 88.00149369059905,
+   "tool_foot_moved_mm": 0.0037556837778538465,
+   "tool_foot_turned_deg": 0.0,
+   "tool_other_foot_mm": 0.014941667206585407,
+   "rig_alone_foot_moved_mm": 0.0004805480130016804,
+   "rig_alone_foot_turned_deg": 0.0,
+   "rig_alone_other_foot_mm": 0.013280504383146763
+  },
+  {
+   "start": "down 0.01 H",
+   "variant": "as found",
+   "target_down_mm": 17.879999428987503,
+   "gap_target_to_foot_mm": 0.0005266248481348157,
+   "gap_after_snap_mm": 0.0005266248481348157,
+   "snap_changed_mesh_mm": 0.0,
+   "leg_length_mm": 858.03173828125,
+   "hip_to_ankle_mm": 858.0289916992188,
+   "tool_hips_moved_mm": 88.0014931325095,
+   "tool_foot_moved_mm": 0.003933906555175781,
+   "tool_foot_turned_deg": 0.0,
+   "tool_other_foot_mm": 0.014912123791873455,
+   "rig_alone_foot_moved_mm": 0.0005331201828084886,
+   "rig_alone_foot_turned_deg": 0.0,
+   "rig_alone_other_foot_mm": 0.013280504383146763
+  },
+  {
+   "start": "down 0.01 H",
+   "variant": "auto_stretch 1",
+   "target_down_mm": 17.879999428987503,
+   "gap_target_to_foot_mm": 0.0005266248481348157,
+   "gap_after_snap_mm": 0.0005266248481348157,
+   "snap_changed_mesh_mm": 0.0,
+   "leg_length_mm": 858.03173828125,
+   "hip_to_ankle_mm": 858.0289916992188,
+   "tool_hips_moved_mm": 88.0014931325095,
+   "tool_foot_moved_mm": 0.003933906555175781,
+   "tool_foot_turned_deg": 0.0,
+   "tool_other_foot_mm": 0.014912123791873455,
+   "rig_alone_foot_moved_mm": 0.0005331201828084886,
+   "rig_alone_foot_turned_deg": 0.0,
+   "rig_alone_other_foot_mm": 0.013280504383146763
+  },
+  {
+   "start": "down 0.01 H",
+   "variant": "target snapped to the foot",
+   "target_down_mm": 17.879999428987503,
+   "gap_target_to_foot_mm": 0.0005266248481348157,
+   "gap_after_snap_mm": 0.0005960464477539062,
+   "snap_changed_mesh_mm": 0.0006401547184382,
+   "leg_length_mm": 858.03173828125,
+   "hip_to_ankle_mm": 858.0289916992188,
+   "tool_hips_moved_mm": 88.0014931325095,
+   "tool_foot_moved_mm": 0.0039922879077494144,
+   "tool_foot_turned_deg": 0.0,
+   "tool_other_foot_mm": 0.014912123791873455,
+   "rig_alone_foot_moved_mm": 0.0005470978794619441,
+   "rig_alone_foot_turned_deg": 0.0,
+   "rig_alone_other_foot_mm": 0.013280504383146763
+  },
+  {
+   "start": "down 0.02 H",
+   "variant": "as found",
+   "target_down_mm": 35.759998857975006,
+   "gap_target_to_foot_mm": 0.000631159171462059,
+   "gap_after_snap_mm": 0.000631159171462059,
+   "snap_changed_mesh_mm": 0.0,
+   "leg_length_mm": 875.9086303710938,
+   "hip_to_ankle_mm": 875.9058227539062,
+   "tool_hips_moved_mm": 88.00161234179431,
+   "tool_foot_moved_mm": 0.003814813680946827,
+   "tool_foot_turned_deg": 0.0,
+   "tool_other_foot_mm": 0.01482350192964077,
+   "rig_alone_foot_moved_mm": 0.0005623090546578169,
+   "rig_alone_foot_turned_deg": 0.0,
+   "rig_alone_other_foot_mm": 0.013280504383146763
+  },
+  {
+   "start": "down 0.02 H",
+   "variant": "auto_stretch 1",
+   "target_down_mm": 35.759998857975006,
+   "gap_target_to_foot_mm": 0.000631159171462059,
+   "gap_after_snap_mm": 0.000631159171462059,
+   "snap_changed_mesh_mm": 0.0,
+   "leg_length_mm": 875.9086303710938,
+   "hip_to_ankle_mm": 875.9058227539062,
+   "tool_hips_moved_mm": 88.00161234179431,
+   "tool_foot_moved_mm": 0.003814813680946827,
+   "tool_foot_turned_deg": 0.0,
+   "tool_other_foot_mm": 0.01482350192964077,
+   "rig_alone_foot_moved_mm": 0.0005623090546578169,
+   "rig_alone_foot_turned_deg": 0.0,
+   "rig_alone_other_foot_mm": 0.013280504383146763
+  },
+  {
+   "start": "down 0.02 H",
+   "variant": "target snapped to the foot",
+   "target_down_mm": 35.759998857975006,
+   "gap_target_to_foot_mm": 0.000631159171462059,
+   "gap_after_snap_mm": 0.000520475150551647,
+   "snap_changed_mesh_mm": 0.0006311591709096161,
+   "leg_length_mm": 875.9086303710938,
+   "hip_to_ankle_mm": 875.9058227539062,
+   "tool_hips_moved_mm": 88.00161234179431,
+   "tool_foot_moved_mm": 0.0038165594451129436,
+   "tool_foot_turned_deg": 0.0,
+   "tool_other_foot_mm": 0.01482350192964077,
+   "rig_alone_foot_moved_mm": 0.00048514665104448795,
+   "rig_alone_foot_turned_deg": 0.0,
+   "rig_alone_other_foot_mm": 0.013280504383146763
+  },
+  {
+   "start": "down 0.04 H",
+   "variant": "as found",
+   "target_down_mm": 71.51999771595001,
+   "gap_target_to_foot_mm": 0.000495337531901896,
+   "gap_after_snap_mm": 0.000495337531901896,
+   "snap_changed_mesh_mm": 0.0,
+   "leg_length_mm": 911.6632690429688,
+   "hip_to_ankle_mm": 911.6603393554688,
+   "tool_hips_moved_mm": 88.00149313380138,
+   "tool_foot_moved_mm": 0.0036411641631275415,
+   "tool_foot_turned_deg": 0.0,
+   "tool_other_foot_mm": 0.014632940292358398,
+   "rig_alone_foot_moved_mm": 0.0009555351571179926,
+   "rig_alone_foot_turned_deg": 0.0,
+   "rig_alone_other_foot_mm": 0.013280504383146763
+  },
+  {
+   "start": "down 0.04 H",
+   "variant": "auto_stretch 1",
+   "target_down_mm": 71.51999771595001,
+   "gap_target_to_foot_mm": 0.000495337531901896,
+   "gap_after_snap_mm": 0.000495337531901896,
+   "snap_changed_mesh_mm": 0.0,
+   "leg_length_mm": 911.6632690429688,
+   "hip_to_ankle_mm": 911.6603393554688,
+   "tool_hips_moved_mm": 88.00149313380138,
+   "tool_foot_moved_mm": 0.0036411641631275415,
+   "tool_foot_turned_deg": 0.0,
+   "tool_other_foot_mm": 0.014632940292358398,
+   "rig_alone_foot_moved_mm": 0.0009555351571179926,
+   "rig_alone_foot_turned_deg": 0.0,
+   "rig_alone_other_foot_mm": 0.013280504383146763
+  },
+  {
+   "start": "down 0.04 H",
+   "variant": "target snapped to the foot",
+   "target_down_mm": 71.51999771595001,
+   "gap_target_to_foot_mm": 0.000495337531901896,
+   "gap_after_snap_mm": 0.000476837158203125,
+   "snap_changed_mesh_mm": 0.0004992028001373031,
+   "leg_length_mm": 911.6632690429688,
+   "hip_to_ankle_mm": 911.6603393554688,
+   "tool_hips_moved_mm": 88.0014931325095,
+   "tool_foot_moved_mm": 0.003602355718612671,
+   "tool_foot_turned_deg": 0.0,
+   "tool_other_foot_mm": 0.014705355279147625,
+   "rig_alone_foot_moved_mm": 0.0009830249473452568,
+   "rig_alone_foot_turned_deg": 0.0,
+   "rig_alone_other_foot_mm": 0.013280504383146763
+  },
+  {
+   "start": "down 0.08 H (kit start)",
+   "variant": "as found",
+   "target_down_mm": 143.03999543190002,
+   "gap_target_to_foot_mm": 0.00046938657760620117,
+   "gap_after_snap_mm": 0.00046938657760620117,
+   "snap_changed_mesh_mm": 0.0,
+   "leg_length_mm": 983.1729736328125,
+   "hip_to_ankle_mm": 983.1697998046875,
+   "tool_hips_moved_mm": 88.0014931325095,
+   "tool_foot_moved_mm": 0.003873958019539714,
+   "tool_foot_turned_deg": 0.0,
+   "tool_other_foot_mm": 0.014603137969970703,
+   "rig_alone_foot_moved_mm": 0.0020038599614053965,
+   "rig_alone_foot_turned_deg": 0.0,
+   "rig_alone_other_foot_mm": 0.013280504383146763
+  },
+  {
+   "start": "down 0.08 H (kit start)",
+   "variant": "auto_stretch 1",
+   "target_down_mm": 143.03999543190002,
+   "gap_target_to_foot_mm": 0.00046938657760620117,
+   "gap_after_snap_mm": 0.00046938657760620117,
+   "snap_changed_mesh_mm": 0.0,
+   "leg_length_mm": 983.1729736328125,
+   "hip_to_ankle_mm": 983.1697998046875,
+   "tool_hips_moved_mm": 88.0014931325095,
+   "tool_foot_moved_mm": 0.003873958019539714,
+   "tool_foot_turned_deg": 0.0,
+   "tool_other_foot_mm": 0.014603137969970703,
+   "rig_alone_foot_moved_mm": 0.0020038599614053965,
+   "rig_alone_foot_turned_deg": 0.0,
+   "rig_alone_other_foot_mm": 0.013280504383146763
+  },
+  {
+   "start": "down 0.08 H (kit start)",
+   "variant": "target snapped to the foot",
+   "target_down_mm": 143.03999543190002,
+   "gap_target_to_foot_mm": 0.00046938657760620117,
+   "gap_after_snap_mm": 0.00048428773880004883,
+   "snap_changed_mesh_mm": 0.0005366616535356085,
+   "leg_length_mm": 983.1729736328125,
+   "hip_to_ankle_mm": 983.1697998046875,
+   "tool_hips_moved_mm": 88.0014931325095,
+   "tool_foot_moved_mm": 0.0039922879077494144,
+   "tool_foot_turned_deg": 0.0,
+   "tool_other_foot_mm": 0.014603137969970703,
+   "rig_alone_foot_moved_mm": 0.0020038599614053965,
+   "rig_alone_foot_turned_deg": 0.0,
+   "rig_alone_other_foot_mm": 0.013280504383146763
+  }
+ ],
+ "partB": [
+  {
+   "map": "tester",
+   "start": "fk foot X +30",
+   "clamp": true,
+   "hips_miss_mm": 43.335992339611515,
+   "pins_mm": 0.21980272416809957,
+   "foot_rel_euler_press": [
+    -30.0,
+    -0.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -46.1,
+    -1.6,
+    0.2
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "tester",
+   "start": "fk foot X +30",
+   "clamp": false,
+   "hips_miss_mm": 43.335992328025625,
+   "pins_mm": 0.2198027250249841,
+   "foot_rel_euler_press": [
+    -30.0,
+    -0.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -46.1,
+    -1.6,
+    0.2
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "tester",
+   "start": "fk foot X -30",
+   "clamp": true,
+   "hips_miss_mm": 1.3266061697569596,
+   "pins_mm": 0.0033227192476604395,
+   "foot_rel_euler_press": [
+    30.0,
+    -0.0,
+    0.0
+   ],
+   "foot_rel_euler_end": [
+    5.8,
+    -2.3,
+    0.5
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "tester",
+   "start": "fk foot X -30",
+   "clamp": false,
+   "hips_miss_mm": 1.3266061695894176,
+   "pins_mm": 0.0033227192485502195,
+   "foot_rel_euler_press": [
+    30.0,
+    -0.0,
+    0.0
+   ],
+   "foot_rel_euler_end": [
+    5.8,
+    -2.3,
+    0.5
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "tester",
+   "start": "ik foot target Y +30",
+   "clamp": true,
+   "hips_miss_mm": 88.84903581467232,
+   "pins_mm": 0.4454254872908129,
+   "foot_rel_euler_press": [
+    0.1,
+    -30.2,
+    25.4
+   ],
+   "foot_rel_euler_end": [
+    0.1,
+    -30.2,
+    25.4
+   ],
+   "clamp_deg": 26.08125451963924,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "tester",
+   "start": "ik foot target Y +30",
+   "clamp": false,
+   "hips_miss_mm": 89.39999714493752,
+   "pins_mm": 0.0,
+   "foot_rel_euler_press": [
+    -0.1,
+    -30.5,
+    26.2
+   ],
+   "foot_rel_euler_end": [
+    -0.1,
+    -30.5,
+    26.2
+   ],
+   "clamp_deg": 26.08125451963924,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "tester",
+   "start": "ik foot target X +30",
+   "clamp": true,
+   "hips_miss_mm": 43.34385888877197,
+   "pins_mm": 0.2196743919875262,
+   "foot_rel_euler_press": [
+    -30.0,
+    0.2,
+    -8.4
+   ],
+   "foot_rel_euler_end": [
+    -45.8,
+    -3.7,
+    -7.9
+   ],
+   "clamp_deg": 8.371156714274965,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "tester",
+   "start": "ik foot target X +30",
+   "clamp": false,
+   "hips_miss_mm": 89.39999714493752,
+   "pins_mm": 0.0,
+   "foot_rel_euler_press": [
+    -30.0,
+    0.2,
+    -8.4
+   ],
+   "foot_rel_euler_end": [
+    -30.0,
+    0.2,
+    -8.4
+   ],
+   "clamp_deg": 8.371156714274965,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "tester",
+   "start": "ik foot target Z +30",
+   "clamp": true,
+   "hips_miss_mm": 1.3264442753140209,
+   "pins_mm": 0.0033227185300923274,
+   "foot_rel_euler_press": [
+    0.1,
+    0.6,
+    -0.5
+   ],
+   "foot_rel_euler_end": [
+    -24.0,
+    -1.9,
+    -0.3
+   ],
+   "clamp_deg": 30.452838293865195,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "tester",
+   "start": "ik foot target Z +30",
+   "clamp": false,
+   "hips_miss_mm": 89.39999714493752,
+   "pins_mm": 0.0,
+   "foot_rel_euler_press": [
+    0.1,
+    0.6,
+    -0.5
+   ],
+   "foot_rel_euler_end": [
+    0.1,
+    0.6,
+    -0.5
+   ],
+   "clamp_deg": 30.452838293865195,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "tester",
+   "start": "fk foot Y +30",
+   "clamp": true,
+   "hips_miss_mm": 1.32660620914613,
+   "pins_mm": 0.0033236482222924334,
+   "foot_rel_euler_press": [
+    0.0,
+    -30.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -28.0,
+    -29.4,
+    14.0
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "tester",
+   "start": "fk foot Y +30",
+   "clamp": false,
+   "hips_miss_mm": 1.3266062089783655,
+   "pins_mm": 0.0033236482210770297,
+   "foot_rel_euler_press": [
+    0.0,
+    -30.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -28.0,
+    -29.4,
+    14.0
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "no ankle rule",
+   "start": "fk foot X +30",
+   "clamp": true,
+   "hips_miss_mm": 47.783965010995054,
+   "pins_mm": 0.24232525988372647,
+   "foot_rel_euler_press": [
+    -30.0,
+    -0.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -45.1,
+    -1.5,
+    0.2
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "no ankle rule",
+   "start": "fk foot X +30",
+   "clamp": false,
+   "hips_miss_mm": 47.78396500021111,
+   "pins_mm": 0.2423252608294636,
+   "foot_rel_euler_press": [
+    -30.0,
+    -0.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -45.1,
+    -1.5,
+    0.2
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "no ankle rule",
+   "start": "fk foot X -30",
+   "clamp": true,
+   "hips_miss_mm": 1.3266061697569596,
+   "pins_mm": 0.0033227192475615017,
+   "foot_rel_euler_press": [
+    30.0,
+    -0.0,
+    0.0
+   ],
+   "foot_rel_euler_end": [
+    5.8,
+    -2.3,
+    0.5
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "no ankle rule",
+   "start": "fk foot X -30",
+   "clamp": false,
+   "hips_miss_mm": 1.3266061695894176,
+   "pins_mm": 0.003322719248593149,
+   "foot_rel_euler_press": [
+    30.0,
+    -0.0,
+    0.0
+   ],
+   "foot_rel_euler_end": [
+    5.8,
+    -2.3,
+    0.5
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "no ankle rule",
+   "start": "ik foot target Y +30",
+   "clamp": true,
+   "hips_miss_mm": 88.84903581467232,
+   "pins_mm": 0.4454254872907574,
+   "foot_rel_euler_press": [
+    0.1,
+    -30.2,
+    25.4
+   ],
+   "foot_rel_euler_end": [
+    0.1,
+    -30.2,
+    25.4
+   ],
+   "clamp_deg": 26.08125451963924,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "no ankle rule",
+   "start": "ik foot target Y +30",
+   "clamp": false,
+   "hips_miss_mm": 89.39999714493752,
+   "pins_mm": 0.0,
+   "foot_rel_euler_press": [
+    -0.1,
+    -30.5,
+    26.2
+   ],
+   "foot_rel_euler_end": [
+    -0.1,
+    -30.5,
+    26.2
+   ],
+   "clamp_deg": 26.08125451963924,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "no ankle rule",
+   "start": "ik foot target X +30",
+   "clamp": true,
+   "hips_miss_mm": 47.79217823901404,
+   "pins_mm": 0.24218979322446996,
+   "foot_rel_euler_press": [
+    -30.0,
+    0.2,
+    -8.4
+   ],
+   "foot_rel_euler_end": [
+    -44.8,
+    -3.5,
+    -8.0
+   ],
+   "clamp_deg": 8.371156714274965,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "no ankle rule",
+   "start": "ik foot target X +30",
+   "clamp": false,
+   "hips_miss_mm": 89.39999714493752,
+   "pins_mm": 0.0,
+   "foot_rel_euler_press": [
+    -30.0,
+    0.2,
+    -8.4
+   ],
+   "foot_rel_euler_end": [
+    -30.0,
+    0.2,
+    -8.4
+   ],
+   "clamp_deg": 8.371156714274965,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "no ankle rule",
+   "start": "ik foot target Z +30",
+   "clamp": true,
+   "hips_miss_mm": 1.3264442753140209,
+   "pins_mm": 0.003322718529981326,
+   "foot_rel_euler_press": [
+    0.1,
+    0.6,
+    -0.5
+   ],
+   "foot_rel_euler_end": [
+    -24.0,
+    -1.9,
+    -0.3
+   ],
+   "clamp_deg": 30.452838293865195,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "no ankle rule",
+   "start": "ik foot target Z +30",
+   "clamp": false,
+   "hips_miss_mm": 89.39999714493752,
+   "pins_mm": 0.0,
+   "foot_rel_euler_press": [
+    0.1,
+    0.6,
+    -0.5
+   ],
+   "foot_rel_euler_end": [
+    0.1,
+    0.6,
+    -0.5
+   ],
+   "clamp_deg": 30.452838293865195,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "no ankle rule",
+   "start": "fk foot Y +30",
+   "clamp": true,
+   "hips_miss_mm": 1.32660620914613,
+   "pins_mm": 0.0033236482222369326,
+   "foot_rel_euler_press": [
+    0.0,
+    -30.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -28.0,
+    -29.4,
+    14.0
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "no ankle rule",
+   "start": "fk foot Y +30",
+   "clamp": false,
+   "hips_miss_mm": 1.3266062089783655,
+   "pins_mm": 0.003323648221033464,
+   "foot_rel_euler_press": [
+    0.0,
+    -30.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -28.0,
+    -29.4,
+    14.0
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "foot box 1.5 rad",
+   "start": "fk foot X +30",
+   "clamp": true,
+   "hips_miss_mm": 43.335992339611515,
+   "pins_mm": 0.21980272416809957,
+   "foot_rel_euler_press": [
+    -30.0,
+    -0.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -46.1,
+    -1.6,
+    0.2
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "foot box 1.5 rad",
+   "start": "fk foot X +30",
+   "clamp": false,
+   "hips_miss_mm": 43.335992328025625,
+   "pins_mm": 0.2198027250249841,
+   "foot_rel_euler_press": [
+    -30.0,
+    -0.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -46.1,
+    -1.6,
+    0.2
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "foot box 1.5 rad",
+   "start": "fk foot X -30",
+   "clamp": true,
+   "hips_miss_mm": 1.3266061697569596,
+   "pins_mm": 0.0033227192476604395,
+   "foot_rel_euler_press": [
+    30.0,
+    -0.0,
+    0.0
+   ],
+   "foot_rel_euler_end": [
+    5.8,
+    -2.3,
+    0.5
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "foot box 1.5 rad",
+   "start": "fk foot X -30",
+   "clamp": false,
+   "hips_miss_mm": 1.3266061695894176,
+   "pins_mm": 0.0033227192485502195,
+   "foot_rel_euler_press": [
+    30.0,
+    -0.0,
+    0.0
+   ],
+   "foot_rel_euler_end": [
+    5.8,
+    -2.3,
+    0.5
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "foot box 1.5 rad",
+   "start": "ik foot target Y +30",
+   "clamp": true,
+   "hips_miss_mm": 1.3264972926371978,
+   "pins_mm": 0.003328222489787623,
+   "foot_rel_euler_press": [
+    -0.1,
+    -30.5,
+    26.2
+   ],
+   "foot_rel_euler_end": [
+    -24.4,
+    -19.9,
+    36.6
+   ],
+   "clamp_deg": 26.08125451963924,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "foot box 1.5 rad",
+   "start": "ik foot target Y +30",
+   "clamp": false,
+   "hips_miss_mm": 89.39999714493752,
+   "pins_mm": 0.0,
+   "foot_rel_euler_press": [
+    -0.1,
+    -30.5,
+    26.2
+   ],
+   "foot_rel_euler_end": [
+    -0.1,
+    -30.5,
+    26.2
+   ],
+   "clamp_deg": 26.08125451963924,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "foot box 1.5 rad",
+   "start": "ik foot target X +30",
+   "clamp": true,
+   "hips_miss_mm": 43.34385888877197,
+   "pins_mm": 0.2196743919875262,
+   "foot_rel_euler_press": [
+    -30.0,
+    0.2,
+    -8.4
+   ],
+   "foot_rel_euler_end": [
+    -45.8,
+    -3.7,
+    -7.9
+   ],
+   "clamp_deg": 8.371156714274965,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "foot box 1.5 rad",
+   "start": "ik foot target X +30",
+   "clamp": false,
+   "hips_miss_mm": 89.39999714493752,
+   "pins_mm": 0.0,
+   "foot_rel_euler_press": [
+    -30.0,
+    0.2,
+    -8.4
+   ],
+   "foot_rel_euler_end": [
+    -30.0,
+    0.2,
+    -8.4
+   ],
+   "clamp_deg": 8.371156714274965,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "foot box 1.5 rad",
+   "start": "ik foot target Z +30",
+   "clamp": true,
+   "hips_miss_mm": 1.3264442753140209,
+   "pins_mm": 0.0033227185300923274,
+   "foot_rel_euler_press": [
+    0.1,
+    0.6,
+    -0.5
+   ],
+   "foot_rel_euler_end": [
+    -24.0,
+    -1.9,
+    -0.3
+   ],
+   "clamp_deg": 30.452838293865195,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "foot box 1.5 rad",
+   "start": "ik foot target Z +30",
+   "clamp": false,
+   "hips_miss_mm": 89.39999714493752,
+   "pins_mm": 0.0,
+   "foot_rel_euler_press": [
+    0.1,
+    0.6,
+    -0.5
+   ],
+   "foot_rel_euler_end": [
+    0.1,
+    0.6,
+    -0.5
+   ],
+   "clamp_deg": 30.452838293865195,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "foot box 1.5 rad",
+   "start": "fk foot Y +30",
+   "clamp": true,
+   "hips_miss_mm": 1.32660620914613,
+   "pins_mm": 0.0033236482222924334,
+   "foot_rel_euler_press": [
+    0.0,
+    -30.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -28.0,
+    -29.4,
+    14.0
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "foot box 1.5 rad",
+   "start": "fk foot Y +30",
+   "clamp": false,
+   "hips_miss_mm": 1.3266062089783655,
+   "pins_mm": 0.0033236482210770297,
+   "foot_rel_euler_press": [
+    0.0,
+    -30.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -28.0,
+    -29.4,
+    14.0
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "no rule + box 1.5",
+   "start": "fk foot X +30",
+   "clamp": true,
+   "hips_miss_mm": 1.326606213715768,
+   "pins_mm": 0.003325691802809549,
+   "foot_rel_euler_press": [
+    -30.0,
+    -0.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -54.2,
+    -2.3,
+    0.4
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "no rule + box 1.5",
+   "start": "fk foot X +30",
+   "clamp": false,
+   "hips_miss_mm": 1.326606213548225,
+   "pins_mm": 0.003325691805237051,
+   "foot_rel_euler_press": [
+    -30.0,
+    -0.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -54.2,
+    -2.3,
+    0.4
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "no rule + box 1.5",
+   "start": "fk foot X -30",
+   "clamp": true,
+   "hips_miss_mm": 1.3266061697569596,
+   "pins_mm": 0.0033227192475615017,
+   "foot_rel_euler_press": [
+    30.0,
+    -0.0,
+    0.0
+   ],
+   "foot_rel_euler_end": [
+    5.8,
+    -2.3,
+    0.5
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "no rule + box 1.5",
+   "start": "fk foot X -30",
+   "clamp": false,
+   "hips_miss_mm": 1.3266061695894176,
+   "pins_mm": 0.003322719248593149,
+   "foot_rel_euler_press": [
+    30.0,
+    -0.0,
+    0.0
+   ],
+   "foot_rel_euler_end": [
+    5.8,
+    -2.3,
+    0.5
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "no rule + box 1.5",
+   "start": "ik foot target Y +30",
+   "clamp": true,
+   "hips_miss_mm": 1.3264972926371978,
+   "pins_mm": 0.003328222489732141,
+   "foot_rel_euler_press": [
+    -0.1,
+    -30.5,
+    26.2
+   ],
+   "foot_rel_euler_end": [
+    -24.4,
+    -19.9,
+    36.6
+   ],
+   "clamp_deg": 26.08125451963924,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "no rule + box 1.5",
+   "start": "ik foot target Y +30",
+   "clamp": false,
+   "hips_miss_mm": 89.39999714493752,
+   "pins_mm": 0.0,
+   "foot_rel_euler_press": [
+    -0.1,
+    -30.5,
+    26.2
+   ],
+   "foot_rel_euler_end": [
+    -0.1,
+    -30.5,
+    26.2
+   ],
+   "clamp_deg": 26.08125451963924,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "no rule + box 1.5",
+   "start": "ik foot target X +30",
+   "clamp": true,
+   "hips_miss_mm": 1.3265799654280288,
+   "pins_mm": 0.003326435587780555,
+   "foot_rel_euler_press": [
+    -30.0,
+    0.2,
+    -8.4
+   ],
+   "foot_rel_euler_end": [
+    -53.6,
+    -5.5,
+    -7.3
+   ],
+   "clamp_deg": 8.371156714274965,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "no rule + box 1.5",
+   "start": "ik foot target X +30",
+   "clamp": false,
+   "hips_miss_mm": 89.39999714493752,
+   "pins_mm": 0.0,
+   "foot_rel_euler_press": [
+    -30.0,
+    0.2,
+    -8.4
+   ],
+   "foot_rel_euler_end": [
+    -30.0,
+    0.2,
+    -8.4
+   ],
+   "clamp_deg": 8.371156714274965,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "no rule + box 1.5",
+   "start": "ik foot target Z +30",
+   "clamp": true,
+   "hips_miss_mm": 1.3264442753140209,
+   "pins_mm": 0.003322718529981326,
+   "foot_rel_euler_press": [
+    0.1,
+    0.6,
+    -0.5
+   ],
+   "foot_rel_euler_end": [
+    -24.0,
+    -1.9,
+    -0.3
+   ],
+   "clamp_deg": 30.452838293865195,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "no rule + box 1.5",
+   "start": "ik foot target Z +30",
+   "clamp": false,
+   "hips_miss_mm": 89.39999714493752,
+   "pins_mm": 0.0,
+   "foot_rel_euler_press": [
+    0.1,
+    0.6,
+    -0.5
+   ],
+   "foot_rel_euler_end": [
+    0.1,
+    0.6,
+    -0.5
+   ],
+   "clamp_deg": 30.452838293865195,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "no rule + box 1.5",
+   "start": "fk foot Y +30",
+   "clamp": true,
+   "hips_miss_mm": 1.32660620914613,
+   "pins_mm": 0.0033236482222369326,
+   "foot_rel_euler_press": [
+    0.0,
+    -30.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -28.0,
+    -29.4,
+    14.0
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "no rule + box 1.5",
+   "start": "fk foot Y +30",
+   "clamp": false,
+   "hips_miss_mm": 1.3266062089783655,
+   "pins_mm": 0.003323648221033464,
+   "foot_rel_euler_press": [
+    0.0,
+    -30.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -28.0,
+    -29.4,
+    14.0
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "shin hinge range 0..180 + no rule + box",
+   "start": "fk foot X +30",
+   "clamp": true,
+   "hips_miss_mm": 1.326606213715768,
+   "pins_mm": 0.003325691802809549,
+   "foot_rel_euler_press": [
+    -30.0,
+    -0.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -54.2,
+    -2.3,
+    0.4
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "shin hinge range 0..180 + no rule + box",
+   "start": "fk foot X +30",
+   "clamp": false,
+   "hips_miss_mm": 1.326606213548225,
+   "pins_mm": 0.003325691805237051,
+   "foot_rel_euler_press": [
+    -30.0,
+    -0.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -54.2,
+    -2.3,
+    0.4
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "shin hinge range 0..180 + no rule + box",
+   "start": "fk foot X -30",
+   "clamp": true,
+   "hips_miss_mm": 1.3266061697569596,
+   "pins_mm": 0.0033227192475615017,
+   "foot_rel_euler_press": [
+    30.0,
+    -0.0,
+    0.0
+   ],
+   "foot_rel_euler_end": [
+    5.8,
+    -2.3,
+    0.5
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "shin hinge range 0..180 + no rule + box",
+   "start": "fk foot X -30",
+   "clamp": false,
+   "hips_miss_mm": 1.3266061695894176,
+   "pins_mm": 0.003322719248593149,
+   "foot_rel_euler_press": [
+    30.0,
+    -0.0,
+    0.0
+   ],
+   "foot_rel_euler_end": [
+    5.8,
+    -2.3,
+    0.5
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "shin hinge range 0..180 + no rule + box",
+   "start": "ik foot target Y +30",
+   "clamp": true,
+   "hips_miss_mm": 1.3264972926371978,
+   "pins_mm": 0.003328222489732141,
+   "foot_rel_euler_press": [
+    -0.1,
+    -30.5,
+    26.2
+   ],
+   "foot_rel_euler_end": [
+    -24.4,
+    -19.9,
+    36.6
+   ],
+   "clamp_deg": 26.08125451963924,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "shin hinge range 0..180 + no rule + box",
+   "start": "ik foot target Y +30",
+   "clamp": false,
+   "hips_miss_mm": 89.39999714493752,
+   "pins_mm": 0.0,
+   "foot_rel_euler_press": [
+    -0.1,
+    -30.5,
+    26.2
+   ],
+   "foot_rel_euler_end": [
+    -0.1,
+    -30.5,
+    26.2
+   ],
+   "clamp_deg": 26.08125451963924,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "shin hinge range 0..180 + no rule + box",
+   "start": "ik foot target X +30",
+   "clamp": true,
+   "hips_miss_mm": 1.3265799654280288,
+   "pins_mm": 0.003326435587780555,
+   "foot_rel_euler_press": [
+    -30.0,
+    0.2,
+    -8.4
+   ],
+   "foot_rel_euler_end": [
+    -53.6,
+    -5.5,
+    -7.3
+   ],
+   "clamp_deg": 8.371156714274965,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "shin hinge range 0..180 + no rule + box",
+   "start": "ik foot target X +30",
+   "clamp": false,
+   "hips_miss_mm": 89.39999714493752,
+   "pins_mm": 0.0,
+   "foot_rel_euler_press": [
+    -30.0,
+    0.2,
+    -8.4
+   ],
+   "foot_rel_euler_end": [
+    -30.0,
+    0.2,
+    -8.4
+   ],
+   "clamp_deg": 8.371156714274965,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "shin hinge range 0..180 + no rule + box",
+   "start": "ik foot target Z +30",
+   "clamp": true,
+   "hips_miss_mm": 1.3264442753140209,
+   "pins_mm": 0.003322718529981326,
+   "foot_rel_euler_press": [
+    0.1,
+    0.6,
+    -0.5
+   ],
+   "foot_rel_euler_end": [
+    -24.0,
+    -1.9,
+    -0.3
+   ],
+   "clamp_deg": 30.452838293865195,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "shin hinge range 0..180 + no rule + box",
+   "start": "ik foot target Z +30",
+   "clamp": false,
+   "hips_miss_mm": 89.39999714493752,
+   "pins_mm": 0.0,
+   "foot_rel_euler_press": [
+    0.1,
+    0.6,
+    -0.5
+   ],
+   "foot_rel_euler_end": [
+    0.1,
+    0.6,
+    -0.5
+   ],
+   "clamp_deg": 30.452838293865195,
+   "clamp_joint": "shin_L"
+  },
+  {
+   "map": "shin hinge range 0..180 + no rule + box",
+   "start": "fk foot Y +30",
+   "clamp": true,
+   "hips_miss_mm": 1.32660620914613,
+   "pins_mm": 0.0033236482222369326,
+   "foot_rel_euler_press": [
+    0.0,
+    -30.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -28.0,
+    -29.4,
+    14.0
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  },
+  {
+   "map": "shin hinge range 0..180 + no rule + box",
+   "start": "fk foot Y +30",
+   "clamp": false,
+   "hips_miss_mm": 1.3266062089783655,
+   "pins_mm": 0.003323648221033464,
+   "foot_rel_euler_press": [
+    0.0,
+    -30.0,
+    -0.0
+   ],
+   "foot_rel_euler_end": [
+    -28.0,
+    -29.4,
+    14.0
+   ],
+   "clamp_deg": 0.0001223727470625448,
+   "clamp_joint": "farm_L"
+  }
+ ]
+}

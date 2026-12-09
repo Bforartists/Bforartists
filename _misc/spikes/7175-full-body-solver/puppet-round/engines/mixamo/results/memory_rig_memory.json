@@ -1,0 +1,101 @@
+{
+ "rows": [
+  {
+   "edit": "no edit",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 0.000476837158203125,
+   "mesh_moved_mm": 0.0005964653956778477
+  },
+  {
+   "edit": "unwritten body control #0 moved 0.2 m forward",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 1.30385160446167e-05,
+   "mesh_moved_mm": 0.00013328003749250113
+  },
+  {
+   "edit": "unwritten body control #0 turned 30 deg about its axis nearest to up",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 1.30385160446167e-05,
+   "mesh_moved_mm": 0.0001228781230931777
+  },
+  {
+   "edit": "unwritten body control #1 turned 30 deg about its axis nearest to up",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 0.000476837158203125,
+   "mesh_moved_mm": 0.0005964653956778477
+  },
+  {
+   "edit": "unwritten body control #2 moved 0.2 m forward",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 0.000476837158203125,
+   "mesh_moved_mm": 0.0005964653956778477
+  },
+  {
+   "edit": "armature object moved 0.3 m",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 1.30385160446167e-05,
+   "mesh_moved_mm": 0.00012310379476739692
+  },
+  {
+   "edit": "armature object turned 30 deg about up",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 1.30385160446167e-05,
+   "mesh_moved_mm": 0.00012310379445137454
+  }
+ ],
+ "worst_rig_mm": 0.000476837158203125,
+ "worst_mesh_mm": 0.0005964653956778477,
+ "n_edits": 7,
+ "edits_where_remembered_pose_was_still_used": [
+  "unwritten body control #1 turned 30 deg about its axis nearest to up",
+  "unwritten body control #2 moved 0.2 m forward"
+ ],
+ "outer_controls": [
+  "Ctrl_Master",
+  "Ctrl_Foot_01_Left",
+  "Ctrl_FootRoll_Cursor_Left"
+ ],
+ "outer_controls_found": [
+  [
+   "Ctrl_Master",
+   "move"
+  ],
+  [
+   "Ctrl_Master",
+   "turn"
+  ],
+  [
+   "Ctrl_Foot_01_Left",
+   "turn"
+  ],
+  [
+   "Ctrl_FootRoll_Cursor_Left",
+   "move"
+  ],
+  [
+   "Ctrl_Foot_01_Right",
+   "turn"
+  ],
+  [
+   "Ctrl_FootRoll_Cursor_Right",
+   "move"
+  ]
+ ],
+ "properties_tried": [],
+ "unwritten_controls_tried": [],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "mixamo__biped_light.blend",
+  "height_m": 1.8539999276399612,
+  "height_rig_m": 1.8539999276399612,
+  "code_dir": "<work>/engines/mixamo/code",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "rig_tests_py_sha256": "bbe5a33bc56a4c172068544000b3efd1aca71ac0d34b86325410745a6ea81fb9",
+  "map": "mixamo__biped_light.json",
+  "map_sha256": "a4f445103b8a37bafbd6c31b8d61659d5b95589430d3dc4949ca6a8fde3a5263",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

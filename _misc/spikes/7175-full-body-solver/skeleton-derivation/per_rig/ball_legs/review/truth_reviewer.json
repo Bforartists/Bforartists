@@ -1,0 +1,104 @@
+{
+ "rig": "ball_legs",
+ "note": "Reviewer revision of the tester's truth.json (sha256 7bbbd71c...). Only change: DEF_foot.L/.R removed from the foot joints and listed as ignored. They have no deform flag and no vertex weight (mechanism bones like the IK/FK/pole bones the tester already left out), so no derivation can place them; keeping them cost the method 2 of 18 bones for nothing. Tree, joints, parents unchanged: the ball is one root joint (six DEF-torso squash bones ride on it), per leg thigh > shin (+shin_cap helper) > foot (DEF_instep, pivot at its TAIL = ankle) > toe.",
+ "joints": [
+  {
+   "id": "torso",
+   "parent": null,
+   "main": "DEF-torso.Bottom",
+   "bones": [
+    "DEF-torso.Bottom",
+    "DEF-torso.Top",
+    "DEF-torso.R",
+    "DEF-torso.L",
+    "DEF-torso.Back",
+    "DEF-torso.Front"
+   ],
+   "kind": "root"
+  },
+  {
+   "id": "thigh.L",
+   "parent": "torso",
+   "main": "DEF_thigh.L",
+   "bones": [
+    "DEF_thigh.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "shin.L",
+   "parent": "thigh.L",
+   "main": "DEF_shin.L",
+   "bones": [
+    "DEF_shin.L",
+    "DEF_shin_cap.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "foot.L",
+   "parent": "shin.L",
+   "main": "DEF_instep.L",
+   "bones": [
+    "DEF_instep.L"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "toe.L",
+   "parent": "foot.L",
+   "main": "toe.L",
+   "bones": [
+    "toe.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thigh.R",
+   "parent": "torso",
+   "main": "DEF_thigh.R",
+   "bones": [
+    "DEF_thigh.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "shin.R",
+   "parent": "thigh.R",
+   "main": "DEF_shin.R",
+   "bones": [
+    "DEF_shin.R",
+    "DEF_shin_cap.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "foot.R",
+   "parent": "shin.R",
+   "main": "DEF_instep.R",
+   "bones": [
+    "DEF_instep.R"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "toe.R",
+   "parent": "foot.R",
+   "main": "toe.R",
+   "bones": [
+    "toe.R"
+   ],
+   "kind": "digit"
+  }
+ ],
+ "ignored": [
+  {
+   "bone": "DEF_foot.L",
+   "reason": "mechanism bone, no deform flag, no weight"
+  },
+  {
+   "bone": "DEF_foot.R",
+   "reason": "mechanism bone, no deform flag, no weight"
+  }
+ ]
+}

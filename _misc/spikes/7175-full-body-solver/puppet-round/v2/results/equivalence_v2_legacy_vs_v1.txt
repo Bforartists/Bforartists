@@ -1,0 +1,9 @@
+N 27 height 1.7879999428987503 scale 0.945945913727219 dof 51 K 1.0
+hinge flex {'farm_L': (-1, np.float64(-2.5078), np.float64(0.1102)), 'shin_L': (1, np.float64(-0.0961), np.float64(2.5219)), 'toe_L': (1, np.float64(-0.8), np.float64(0.8)), 'farm_R': (1, np.float64(-0.1102), np.float64(2.5078)), 'shin_R': (1, np.float64(-0.0961), np.float64(2.5219)), 'toe_R': (1, np.float64(-0.8), np.float64(0.8))}
+same names True P0 diff 0.0 Q diff 0.0
+scale 0.945945913727219 0.945945913727219 height 1.7879999428987503 1.7879999428987503
+reach v1 vs v2 legacy max joint diff mm 0.00000 iters 6 6 ms 5.9 7.3
+crouch v1 vs v2 legacy max joint diff mm 0.00000 iters 5 5 ms 5.3 6.7
+step v1 vs v2 legacy max joint diff mm 0.00000 iters 6 6 ms 5.2 6.5
+twist v1 vs v2 legacy max joint diff mm 0.00000 iters 6 6 ms 5.5 7.0
+knee v1 vs v2 legacy max joint diff mm 0.00000 iters 8 8 ms 6.3 7.8

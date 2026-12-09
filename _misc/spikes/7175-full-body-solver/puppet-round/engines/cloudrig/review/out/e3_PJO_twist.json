@@ -1,0 +1,64 @@
+{
+ "twist": {
+  "arm_rig_twist_for_30deg_control_roll": {
+   "DEF-UpperArm_1.R": 3.0,
+   "DEF-UpperArm_2.R": 3.0,
+   "DEF-Forearm_1.R": 3.31,
+   "DEF-Forearm_2.R": 3.31,
+   "DEF-Hand.R": 3.24
+  },
+  "arm_read_error_mm_roll30_bend60": {
+   "max": 0.002198697047651092,
+   "worst": "head"
+  },
+  "arm_read_error_mm_bend60_only": {
+   "max": 0.002828813788889881,
+   "worst": "hand_end_R"
+  },
+  "arm_write_rolled_pose": {
+   "joint_max_mm": 0.0009102695580432875,
+   "worst": "farm_L",
+   "upper_deform_bone_angle_off_deg": 0.0,
+   "middle_deform_bone_angle_off_deg": 0.0,
+   "control_roll_written_deg": 30.000007665015225
+  },
+  "arm_drag_from_roll30_bend60": {
+   "rig_miss_mm": 0.11577211782325643,
+   "puppet_miss_mm": 0.1150848500601931
+  },
+  "arm_drag_from_bend60_no_roll": {
+   "rig_miss_mm": 0.12848109198293856,
+   "puppet_miss_mm": 0.1283248961190908
+  },
+  "leg_rig_twist_for_30deg_control_roll": {
+   "DEF-Thigh_1.R": 3.0,
+   "DEF-Thigh_2.R": 3.0,
+   "DEF-Knee_1.R": 3.24,
+   "DEF-Knee_2.R": 3.24,
+   "DEF-Foot.R": 26.38
+  },
+  "leg_read_error_mm_roll30_bend60": {
+   "max": 0.002837697870830257,
+   "worst": "foot_R"
+  },
+  "leg_read_error_mm_bend60_only": {
+   "max": 0.003597401911402191,
+   "worst": "toe_R"
+  },
+  "leg_write_rolled_pose": {
+   "joint_max_mm": 0.001692849661118773,
+   "worst": "toe_R",
+   "upper_deform_bone_angle_off_deg": 0.0,
+   "middle_deform_bone_angle_off_deg": 0.0,
+   "control_roll_written_deg": 30.000007665015225
+  },
+  "leg_drag_from_roll30_bend60": {
+   "rig_miss_mm": 0.15457056340732303,
+   "puppet_miss_mm": 0.15440195872913723
+  },
+  "leg_drag_from_bend60_no_roll": {
+   "rig_miss_mm": 0.17126181738833282,
+   "puppet_miss_mm": 0.17177234658355103
+  }
+ }
+}

@@ -1,0 +1,105 @@
+{
+ "info": {
+  "blender": "5.4.0 Alpha"
+ },
+ "puppet_undo": [
+  {
+   "undo": 1,
+   "ms": 18.93720000225585,
+   "matches": [
+    "after drag 2"
+   ],
+   "dist_to_states_mm": [
+    1911.0,
+    1866.8,
+    0.0,
+    1716.8
+   ],
+   "active": "RGF BIPED Light"
+  },
+  {
+   "undo": 2,
+   "ms": 15.313399999286048,
+   "matches": [
+    "after drag 2"
+   ],
+   "dist_to_states_mm": [
+    1911.0,
+    1866.8,
+    0.0,
+    1716.8
+   ],
+   "active": "RGF BIPED Light"
+  },
+  {
+   "undo": 3,
+   "ms": 17.40090000384953,
+   "matches": [
+    "after drag 1"
+   ],
+   "dist_to_states_mm": [
+    866.9,
+    0.0,
+    1866.8,
+    626.7
+   ],
+   "active": "RGF BIPED Light"
+  },
+  {
+   "undo": 4,
+   "ms": 15.407900005811825,
+   "matches": [
+    "after drag 1"
+   ],
+   "dist_to_states_mm": [
+    866.9,
+    0.0,
+    1866.8,
+    626.7
+   ],
+   "active": "RGF BIPED Light"
+  },
+  {
+   "undo": 5,
+   "ms": 16.613899992080405,
+   "matches": [
+    "start"
+   ],
+   "dist_to_states_mm": [
+    0.0,
+    866.9,
+    1911.0,
+    971.3
+   ],
+   "active": "RGF BIPED Light"
+  },
+  {
+   "undo": 6,
+   "ms": 14.317699999082834,
+   "matches": [
+    "start"
+   ],
+   "dist_to_states_mm": [
+    0.0,
+    866.9,
+    1911.0,
+    971.3
+   ],
+   "active": null
+  },
+  {
+   "undo": 7,
+   "ms": 14.6692999987863,
+   "matches": [
+    "start"
+   ],
+   "dist_to_states_mm": [
+    0.0,
+    866.9,
+    1911.0,
+    971.3
+   ],
+   "active": null
+  }
+ ]
+}

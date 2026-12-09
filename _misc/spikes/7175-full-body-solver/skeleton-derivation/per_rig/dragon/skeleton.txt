@@ -1,0 +1,85 @@
+Puppet skeleton for GLTF_created_0   (joints 78, ignored bones 1, height 1013.423)
+format: [id] main bone  kind  | length %% height | vertex share | bones carried | flags
+[0] GLTF_created_0_rootJoint  <root>  len 0.0%  verts 0.0%  bones 1 
+  [1] Scene Root_0  <spine>  len 18.2%  verts 0.0%  bones 1 
+    [2] Bip01_1  <spine>  len 5.5%  verts 0.0%  bones 1 
+      [3] Bip01Pelvis_2  <spine>  len 2.3%  verts 3.0%  bones 1 
+        [4] Bip01Spine_3  <spine>  len 4.1%  verts 1.1%  bones 1 
+          [5] Bip01Spine1_4  <spine>  len 2.6%  verts 0.8%  bones 1 
+            [6] Bip01Spine2_5  <spine>  len 2.6%  verts 2.0%  bones 1 
+              [7] Bip01Spine3_6  <spine>  len 3.7%  verts 5.4%  bones 1 
+                [8] Bip01Neck_7  <end>  len 1.2%  verts 0.5%  bones 1 
+                  [9] Bip01Neck1_8  <digit>  len 2.0%  verts 0.4%  bones 1 
+                    [10] Bip01Neck2_9  <digit>  len 2.4%  verts 1.3%  bones 1 
+                      [11] Bip01Neck3_10  <digit>  len 2.5%  verts 1.4%  bones 1 
+                        [12] Bip01Neck4_11  <digit>  len 2.2%  verts 1.3%  bones 1 
+                          [13] Bip01Head_12  <digit>  len 1.2%  verts 20.0%  bones 1 
+                            [14] HV_BONE_Lowerjaw01_13  <digit>  len 1.2%  verts 12.4%  bones 1 
+                  [15] Bip01LClavicle_14  <digit>  len 3.8%  verts 1.1%  bones 1 
+                    [16] Bip01LUpperArm_15  <digit>  len 4.4%  verts 1.6%  bones 1 
+                      [17] Bip01LForearm_16  <digit>  len 3.1%  verts 1.7%  bones 1 
+                        [18] Bip01LHand_17  <digit>  len 2.2%  verts 1.7%  bones 1 
+                          [19] Bip01LFinger0_18  <digit>  len 2.2%  verts 2.0%  bones 1 
+                  [20] Bip01RClavicle_19  <digit>  len 3.8%  verts 1.0%  bones 1 
+                    [21] Bip01RUpperArm_20  <digit>  len 4.4%  verts 1.6%  bones 1 
+                      [22] Bip01RForearm_21  <digit>  len 3.1%  verts 1.7%  bones 1 
+                        [23] Bip01RHand_22  <digit>  len 2.2%  verts 1.7%  bones 1 
+                          [24] Bip01RFinger0_23  <digit>  len 2.2%  verts 2.0%  bones 1 
+                [25] HV_BONE_Rwing1_24  <limb>  len 4.0%  verts 0.5%  bones 1 
+                  [26] HV_BONE_Rwing2_25  <limb>  len 3.4%  verts 0.4%  bones 1 
+                    [27] HV_BONE_Rwing3_26  <limb>  len 3.1%  verts 0.3%  bones 1 
+                      [28] HV_BONE_Rwing4_27  <limb>  len 10.4%  verts 0.6%  bones 1 
+                        [29] HV_BONE_Rwing5_28  <end>  len 1.6%  verts 1.9%  bones 1 
+                          [30] HV_BONE_Rwing10_29  <digit>  len 13.1%  verts 0.6%  bones 1 
+                            [31] HV_BONE_Rwing17_30  <digit>  len 9.3%  verts 0.3%  bones 1 
+                              [32] HV_BONE_Rwing21_31  <digit>  len 9.3%  verts 0.1%  bones 1 
+                          [33] HV_BONE_Rwing9_32  <digit>  len 6.5%  verts 0.3%  bones 1 
+                            [34] HV_BONE_Rwing13_33  <digit>  len 5.5%  verts 0.3%  bones 1 
+                              [35] HV_BONE_Rwing16_34  <digit>  len 8.0%  verts 0.3%  bones 1 
+                                [36] HV_BONE_Rwing20_35  <digit>  len 8.0%  verts 0.1%  bones 1 
+                          [37] HV_BONE_Rwing8_36  <digit>  len 4.8%  verts 0.3%  bones 1 
+                            [38] HV_BONE_Rwing12_37  <digit>  len 5.3%  verts 0.3%  bones 1 
+                              [39] HV_BONE_Rwing15_38  <digit>  len 8.2%  verts 0.3%  bones 1 
+                                [40] HV_BONE_Rwing19_39  <digit>  len 8.2%  verts 0.1%  bones 1 
+                          [41] HV_BONE_Rwing7_40  <digit>  len 5.9%  verts 0.3%  bones 1 
+                            [42] HV_BONE_Rwing11_41  <digit>  len 5.9%  verts 0.3%  bones 1 
+                              [43] HV_BONE_Rwing14_42  <digit>  len 5.4%  verts 0.3%  bones 1 
+                                [44] HV_BONE_Rwing18_43  <digit>  len 5.4%  verts 0.1%  bones 1 
+                [45] HV_BONE_Lwing1_44  <limb>  len 4.0%  verts 0.5%  bones 1 
+                  [46] HV_BONE_Lwing2_45  <limb>  len 3.4%  verts 0.4%  bones 1 
+                    [47] HV_BONE_Lwing3_46  <limb>  len 3.1%  verts 0.3%  bones 1 
+                      [48] HV_BONE_Lwing4_47  <limb>  len 10.4%  verts 0.6%  bones 1 
+                        [49] HV_BONE_Lwing5_48  <end>  len 1.6%  verts 1.9%  bones 1 
+                          [50] HV_BONE_Lwing10_49  <digit>  len 13.1%  verts 0.6%  bones 1 
+                            [51] HV_BONE_Lwing17_50  <digit>  len 9.3%  verts 0.3%  bones 1 
+                              [52] HV_BONE_Lwing21_51  <digit>  len 9.3%  verts 0.1%  bones 1 
+                          [53] HV_BONE_Lwing9_52  <digit>  len 6.5%  verts 0.3%  bones 1 
+                            [54] HV_BONE_Lwing13_53  <digit>  len 5.5%  verts 0.3%  bones 1 
+                              [55] HV_BONE_Lwing16_54  <digit>  len 8.0%  verts 0.3%  bones 1 
+                                [56] HV_BONE_Lwing20_55  <digit>  len 8.0%  verts 0.1%  bones 1 
+                          [57] HV_BONE_Lwing8_56  <digit>  len 4.8%  verts 0.3%  bones 1 
+                            [58] HV_BONE_Lwing12_57  <digit>  len 5.3%  verts 0.3%  bones 1 
+                              [59] HV_BONE_Lwing15_58  <digit>  len 8.2%  verts 0.3%  bones 1 
+                                [60] HV_BONE_Lwing19_59  <digit>  len 8.2%  verts 0.1%  bones 1 
+                          [61] HV_BONE_Lwing7_60  <digit>  len 5.9%  verts 0.3%  bones 1 
+                            [62] HV_BONE_Lwing11_61  <digit>  len 5.9%  verts 0.3%  bones 1 
+                              [63] HV_BONE_Lwing14_62  <digit>  len 5.4%  verts 0.3%  bones 1 
+                                [64] HV_BONE_Lwing18_63  <digit>  len 5.4%  verts 0.1%  bones 1 
+          [65] Bip01LThigh_64  <limb>  len 6.8%  verts 0.7%  bones 1 
+            [66] Bip01LCalf_65  <limb>  len 3.2%  verts 1.2%  bones 1 
+              [67] Bip01LHorseLink_66  <limb>  len 3.5%  verts 1.8%  bones 1 
+                [68] Bip01LFoot_67  <end>  len 2.4%  verts 2.8%  bones 2 ; NOT RIGID (stretch 0.0%, rider off 1.75% h, bbone 1)
+                     carries: Bip01LToe0_68(helper)
+          [69] Bip01RThigh_69  <limb>  len 6.8%  verts 0.7%  bones 1 
+            [70] Bip01RCalf_70  <limb>  len 3.2%  verts 1.2%  bones 1 
+              [71] Bip01RHorseLink_71  <limb>  len 3.5%  verts 1.8%  bones 1 
+                [72] Bip01RFoot_72  <end>  len 2.4%  verts 2.8%  bones 2 ; NOT RIGID (stretch 0.0%, rider off 1.54% h, bbone 1)
+                     carries: Bip01RToe0_73(helper)
+          [73] Bip01Tail_74  <limb>  len 4.8%  verts 1.8%  bones 1 
+            [74] Bip01Tail1_75  <limb>  len 3.6%  verts 0.5%  bones 1 
+              [75] Bip01Tail2_76  <limb>  len 4.4%  verts 0.5%  bones 1 
+                [76] Bip01Tail3_77  <limb>  len 5.3%  verts 0.9%  bones 1 
+                  [77] Bip01Tail4_78  <end>  len 5.3%  verts 1.0%  bones 1 
+
+Ignored bones (1):
+  1 x 'controls no vertex, nor does anything below it (feather/instance driver, unused helper)' -> joint 0: Root_79

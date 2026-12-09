@@ -1,0 +1,97 @@
+{
+ "rig": "ball_legs",
+ "note": "BLIND truth, made from bone list, weights, rest positions and constraints before running derive. Judgement calls: the ball is one rigid root joint 'torso' (six DEF-torso bones sit on torso.squash; they are squash and stretch volume bones, the ball is deformed through a hidden mesh cage with Mesh Deform). Legs: thigh, shin (shin_cap rides on shin), foot, toe. DEF_instep points from toe base back to the ankle (reversed bone) and carries foot weight; DEF_foot has no weight and rides with it. Doubt: whether a rigger wants the six torso bones as separate joints (squash axes) - I chose one. Doubt: DEF_foot/instep orientation is odd. Control/IK/FK/pole bones are not deform and ignored.",
+ "joints": [
+  {
+   "id": "torso",
+   "parent": null,
+   "main": "DEF-torso.Bottom",
+   "bones": [
+    "DEF-torso.Bottom",
+    "DEF-torso.Top",
+    "DEF-torso.R",
+    "DEF-torso.L",
+    "DEF-torso.Back",
+    "DEF-torso.Front"
+   ],
+   "kind": "root"
+  },
+  {
+   "id": "thigh.L",
+   "parent": "torso",
+   "main": "DEF_thigh.L",
+   "bones": [
+    "DEF_thigh.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "shin.L",
+   "parent": "thigh.L",
+   "main": "DEF_shin.L",
+   "bones": [
+    "DEF_shin.L",
+    "DEF_shin_cap.L"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "foot.L",
+   "parent": "shin.L",
+   "main": "DEF_instep.L",
+   "bones": [
+    "DEF_instep.L",
+    "DEF_foot.L"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "toe.L",
+   "parent": "foot.L",
+   "main": "toe.L",
+   "bones": [
+    "toe.L"
+   ],
+   "kind": "digit"
+  },
+  {
+   "id": "thigh.R",
+   "parent": "torso",
+   "main": "DEF_thigh.R",
+   "bones": [
+    "DEF_thigh.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "shin.R",
+   "parent": "thigh.R",
+   "main": "DEF_shin.R",
+   "bones": [
+    "DEF_shin.R",
+    "DEF_shin_cap.R"
+   ],
+   "kind": "limb"
+  },
+  {
+   "id": "foot.R",
+   "parent": "shin.R",
+   "main": "DEF_instep.R",
+   "bones": [
+    "DEF_instep.R",
+    "DEF_foot.R"
+   ],
+   "kind": "end"
+  },
+  {
+   "id": "toe.R",
+   "parent": "foot.R",
+   "main": "toe.R",
+   "bones": [
+    "toe.R"
+   ],
+   "kind": "digit"
+  }
+ ],
+ "ignored": []
+}

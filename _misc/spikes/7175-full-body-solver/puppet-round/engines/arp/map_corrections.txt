@@ -1,0 +1,2 @@
+2026-12-08 16:32  arp__biped_light.json: joint shin_L hinge axis "chain_normal" -> [0.99508, 0.09903, 0.00189] (the control c_leg_fk.l turns it about this axis; the old axis was 5.7 deg off)
+2026-12-08 16:32  arp__biped_light.json: joint shin_R hinge axis "chain_normal" -> [0.99508, -0.09904, -0.00189] (the control c_leg_fk.r turns it about this axis; the old axis was 5.7 deg off)
