@@ -1,0 +1,66 @@
+{
+ "case": "wrap_rename",
+ "before": {
+  "bones": 12,
+  "fcurves_resolving": [
+   21,
+   21
+  ]
+ },
+ "new_bones": [
+  "cont_ik_upperleg.L.001",
+  "cont_ik_upperleg.L.002",
+  "cont_ik_upperleg.L.003",
+  "cont_ik_upperleg.L.004",
+  "ik_upperleg.L.001",
+  "ik_upperleg.L.002",
+  "ik_upperleg.L.003",
+  "FKtoe.L.001"
+ ],
+ "after": {
+  "bones": 12,
+  "same_names": false,
+  "added": [
+   "cont_ik_upperleg.L.001",
+   "cont_ik_upperleg.L.002",
+   "cont_ik_upperleg.L.003",
+   "cont_ik_upperleg.L.004",
+   "ik_upperleg.L.001",
+   "ik_upperleg.L.002",
+   "ik_upperleg.L.003",
+   "upperleg.L"
+  ],
+  "removed": [
+   "cont_ik_thigh.L.001",
+   "cont_ik_thigh.L.002",
+   "cont_ik_thigh.L.003",
+   "cont_ik_thigh.L.004",
+   "ik_thigh.L.001",
+   "ik_thigh.L.002",
+   "ik_thigh.L.003",
+   "thigh.L"
+  ],
+  "fcurves_resolving": [
+   7,
+   21
+  ],
+  "action_assigned": true
+ },
+ "deform_vs_before_mm_deg_missing": [
+  203.027,
+  30.022,
+  0
+ ],
+ "mesh_frame21_vs_before_mm": 208.748,
+ "after_remap": {
+  "fcurves_resolving": [
+   21,
+   21
+  ],
+  "deform_vs_before_mm_deg_missing": [
+   0,
+   0,
+   0
+  ]
+ }
+}

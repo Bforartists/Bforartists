@@ -1,0 +1,481 @@
+{
+ "kind": "template",
+ "file": "<rigs>/rigcreator__biped_light.blend",
+ "variant": "ik",
+ "passes": {
+  "switches_keyed__unchanged": {
+   "pose_keyed": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG BIPED LightAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG BIPED LightAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 80,
+    "fcurves_resolving": 80,
+    "switch_values": {
+     "arm_ik_fk_L": 1.0,
+     "arm_ik_fk_R": 1.0,
+     "leg_ik_fk_L": 1.0,
+     "leg_ik_fk_R": 1.0,
+     "arm_rot_L": 1.0,
+     "leg_rot_L": 1.0
+    }
+   },
+   "press_info": {
+    "result": [
+     "FINISHED"
+    ]
+   },
+   "press_first_ms": 874.9,
+   "same_object": true,
+   "bones_before": 962,
+   "bones_after": 962,
+   "bones_added": [],
+   "bones_removed": [],
+   "right_after_press": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG BIPED LightAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG BIPED LightAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 80,
+    "fcurves_resolving": 80,
+    "switch_values": {
+     "arm_ik_fk_L": 1.0,
+     "arm_ik_fk_R": 1.0,
+     "leg_ik_fk_L": 1.0,
+     "leg_ik_fk_R": 1.0,
+     "arm_rot_L": 1.0,
+     "leg_rot_L": 1.0
+    }
+   },
+   "deform_vs_before_as_is": {
+    "max_mm": 9.084,
+    "max_deg": 0.0,
+    "compared": 564,
+    "missing": 0
+   },
+   "after_reassign": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG BIPED LightAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG BIPED LightAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 80,
+    "fcurves_resolving": 80,
+    "switch_values": {
+     "arm_ik_fk_L": 1.0,
+     "arm_ik_fk_R": 1.0,
+     "leg_ik_fk_L": 1.0,
+     "leg_ik_fk_R": 1.0,
+     "arm_rot_L": 1.0,
+     "leg_rot_L": 1.0
+    }
+   },
+   "deform_vs_before_after_reassign": {
+    "max_mm": 9.084,
+    "max_deg": 0.0,
+    "compared": 564,
+    "missing": 0
+   },
+   "mesh_frame21_vs_before_mm": 15.662,
+   "weights_vs_before": {
+    "vertices": 666,
+    "vertices_with_changed_weights": 0
+   },
+   "rest_head_tail_moved_bones": 0,
+   "reload_copy_after_my_reassign": {
+    "action_assigned_after_reload": true,
+    "actions_in_saved_copy": [
+     [
+      "RC RIG BIPED LightAction",
+      1
+     ]
+    ]
+   }
+  },
+  "switches_keyed__edit10pct": {
+   "pose_keyed": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG BIPED LightAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG BIPED LightAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 80,
+    "fcurves_resolving": 80,
+    "switch_values": {
+     "arm_ik_fk_L": 1.0,
+     "arm_ik_fk_R": 1.0,
+     "leg_ik_fk_L": 1.0,
+     "leg_ik_fk_R": 1.0,
+     "arm_rot_L": 1.0,
+     "leg_rot_L": 1.0
+    }
+   },
+   "edit": {
+    "bone": "base_leg_L.001",
+    "length_before_m": 0.4252,
+    "length_after_m": 0.4677,
+    "descendants_moved": 4
+   },
+   "press_info": {
+    "result": [
+     "FINISHED"
+    ]
+   },
+   "press_first_ms": 883.7,
+   "same_object": true,
+   "bones_before": 962,
+   "bones_after": 962,
+   "bones_added": [],
+   "bones_removed": [],
+   "right_after_press": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG BIPED LightAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG BIPED LightAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 80,
+    "fcurves_resolving": 80,
+    "switch_values": {
+     "arm_ik_fk_L": 1.0,
+     "arm_ik_fk_R": 1.0,
+     "leg_ik_fk_L": 1.0,
+     "leg_ik_fk_R": 1.0,
+     "arm_rot_L": 1.0,
+     "leg_rot_L": 1.0
+    }
+   },
+   "deform_vs_before_as_is": {
+    "max_mm": 51.551,
+    "max_deg": 2.566,
+    "compared": 564,
+    "missing": 0
+   },
+   "after_reassign": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG BIPED LightAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG BIPED LightAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 80,
+    "fcurves_resolving": 80,
+    "switch_values": {
+     "arm_ik_fk_L": 1.0,
+     "arm_ik_fk_R": 1.0,
+     "leg_ik_fk_L": 1.0,
+     "leg_ik_fk_R": 1.0,
+     "arm_rot_L": 1.0,
+     "leg_rot_L": 1.0
+    }
+   },
+   "deform_vs_before_after_reassign": {
+    "max_mm": 51.551,
+    "max_deg": 2.566,
+    "compared": 564,
+    "missing": 0
+   },
+   "mesh_frame21_vs_before_mm": 27.023,
+   "weights_vs_before": {
+    "vertices": 666,
+    "vertices_with_changed_weights": 0
+   },
+   "rest_head_tail_moved_bones": 114,
+   "reload_copy_after_my_reassign": {
+    "action_assigned_after_reload": true,
+    "actions_in_saved_copy": [
+     [
+      "RC RIG BIPED LightAction",
+      1
+     ]
+    ]
+   }
+  },
+  "switches_set_not_keyed__unchanged": {
+   "pose_keyed": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG BIPED LightAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG BIPED LightAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 74,
+    "fcurves_resolving": 74,
+    "switch_values": {
+     "arm_ik_fk_L": 0.5,
+     "arm_ik_fk_R": 0.5,
+     "leg_ik_fk_L": 0.5,
+     "leg_ik_fk_R": 0.5,
+     "arm_rot_L": 0.0,
+     "leg_rot_L": 0.0
+    }
+   },
+   "press_info": {
+    "result": [
+     "FINISHED"
+    ]
+   },
+   "press_first_ms": 889.6,
+   "same_object": true,
+   "bones_before": 962,
+   "bones_after": 962,
+   "bones_added": [],
+   "bones_removed": [],
+   "right_after_press": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG BIPED LightAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG BIPED LightAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 74,
+    "fcurves_resolving": 74,
+    "switch_values": {
+     "arm_ik_fk_L": 0.5,
+     "arm_ik_fk_R": 0.5,
+     "leg_ik_fk_L": 0.5,
+     "leg_ik_fk_R": 0.5,
+     "arm_rot_L": 0.0,
+     "leg_rot_L": 0.0
+    }
+   },
+   "deform_vs_before_as_is": {
+    "max_mm": 9.084,
+    "max_deg": 0.0,
+    "compared": 564,
+    "missing": 0
+   },
+   "after_reassign": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG BIPED LightAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG BIPED LightAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 74,
+    "fcurves_resolving": 74,
+    "switch_values": {
+     "arm_ik_fk_L": 0.5,
+     "arm_ik_fk_R": 0.5,
+     "leg_ik_fk_L": 0.5,
+     "leg_ik_fk_R": 0.5,
+     "arm_rot_L": 0.0,
+     "leg_rot_L": 0.0
+    }
+   },
+   "deform_vs_before_after_reassign": {
+    "max_mm": 9.084,
+    "max_deg": 0.0,
+    "compared": 564,
+    "missing": 0
+   },
+   "mesh_frame21_vs_before_mm": 15.662,
+   "weights_vs_before": {
+    "vertices": 666,
+    "vertices_with_changed_weights": 0
+   },
+   "rest_head_tail_moved_bones": 0,
+   "reload_copy_after_my_reassign": {
+    "action_assigned_after_reload": true,
+    "actions_in_saved_copy": [
+     [
+      "RC RIG BIPED LightAction",
+      1
+     ]
+    ]
+   }
+  },
+  "switches_set_not_keyed__edit10pct": {
+   "pose_keyed": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG BIPED LightAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG BIPED LightAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 74,
+    "fcurves_resolving": 74,
+    "switch_values": {
+     "arm_ik_fk_L": 0.5,
+     "arm_ik_fk_R": 0.5,
+     "leg_ik_fk_L": 0.5,
+     "leg_ik_fk_R": 0.5,
+     "arm_rot_L": 0.0,
+     "leg_rot_L": 0.0
+    }
+   },
+   "edit": {
+    "bone": "base_leg_L.001",
+    "length_before_m": 0.4252,
+    "length_after_m": 0.4677,
+    "descendants_moved": 4
+   },
+   "press_info": {
+    "result": [
+     "FINISHED"
+    ]
+   },
+   "press_first_ms": 902.6,
+   "same_object": true,
+   "bones_before": 962,
+   "bones_after": 962,
+   "bones_added": [],
+   "bones_removed": [],
+   "right_after_press": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG BIPED LightAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG BIPED LightAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 74,
+    "fcurves_resolving": 74,
+    "switch_values": {
+     "arm_ik_fk_L": 0.5,
+     "arm_ik_fk_R": 0.5,
+     "leg_ik_fk_L": 0.5,
+     "leg_ik_fk_R": 0.5,
+     "arm_rot_L": 0.0,
+     "leg_rot_L": 0.0
+    }
+   },
+   "deform_vs_before_as_is": {
+    "max_mm": 51.551,
+    "max_deg": 2.566,
+    "compared": 564,
+    "missing": 0
+   },
+   "after_reassign": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG BIPED LightAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG BIPED LightAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 74,
+    "fcurves_resolving": 74,
+    "switch_values": {
+     "arm_ik_fk_L": 0.5,
+     "arm_ik_fk_R": 0.5,
+     "leg_ik_fk_L": 0.5,
+     "leg_ik_fk_R": 0.5,
+     "arm_rot_L": 0.0,
+     "leg_rot_L": 0.0
+    }
+   },
+   "deform_vs_before_after_reassign": {
+    "max_mm": 51.551,
+    "max_deg": 2.566,
+    "compared": 564,
+    "missing": 0
+   },
+   "mesh_frame21_vs_before_mm": 27.023,
+   "weights_vs_before": {
+    "vertices": 666,
+    "vertices_with_changed_weights": 0
+   },
+   "rest_head_tail_moved_bones": 114,
+   "reload_copy_after_my_reassign": {
+    "action_assigned_after_reload": true,
+    "actions_in_saved_copy": [
+     [
+      "RC RIG BIPED LightAction",
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "saved_straight_after_press": {
+  "action_assigned_after_reload": true,
+  "actions_in_saved_copy": [
+   [
+    "RC RIG BIPED LightAction",
+    1
+   ]
+  ]
+ },
+ "press_ms_3_unchanged": [
+  894.0,
+  946.2,
+  889.3
+ ]
+}

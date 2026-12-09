@@ -1,0 +1,27 @@
+{
+ "subject": "leg_single",
+ "armature_name": "own2 leg",
+ "source": {
+  "rig_prefix": "RIG ",
+  "mesh_prefix": "RGF"
+ },
+ "parts": [
+  {
+   "id": "leg_L",
+   "recipe": "recipes/leg.json",
+   "suffix": "",
+   "S": "L",
+   "landmarks": {
+    "hip": "head('DEF-thigh.L')",
+    "knee": "lerp(head('DEF-thigh.L'), head('DEF-shin.L'), 1.1)",
+    "ankle": "head('DEF-foot.L')",
+    "ball": "head('DEF-toe.L')",
+    "toe_tip": "tail('DEF-toe.L')",
+    "heel": "mid(mhead('heel.02.L'), mtail('heel.02.L'))"
+   }
+  }
+ ],
+ "mesh": {
+  "mode": "all"
+ }
+}

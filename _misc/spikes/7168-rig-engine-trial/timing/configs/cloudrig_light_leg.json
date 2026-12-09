@@ -1,0 +1,88 @@
+{
+ "id": "cloudrig__leg_single",
+ "armature": "CLOUD RIG LEG Single",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "ik",
+   "set": [
+    {
+     "path": "pose.bones[\"Properties\"][\"ik_left_leg\"]",
+     "value": 1.0
+    }
+   ],
+   "drag": 0,
+   "controls": [
+    {
+     "bone": "IK-Foot.L",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.15
+    },
+    {
+     "bone": "IK-Foot.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "POLE-Leg.L",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "FK-Toes.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  },
+  {
+   "name": "fk",
+   "set": [
+    {
+     "path": "pose.bones[\"Properties\"][\"ik_left_leg\"]",
+     "value": 0.0
+    }
+   ],
+   "drag": 0,
+   "controls": [
+    {
+     "bone": "FK-Thigh.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Knee.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "FK-Foot.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "FK-Toes.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  }
+ ],
+ "rebuild": {
+  "engine": "cloudrig",
+  "metarig": "CMETA LEG Single",
+  "lengthen_bone": "Thigh.L",
+  "factor": 1.1
+ },
+ "adapted_from": "cloudrig__leg_single.json",
+ "adapted_removed": []
+}

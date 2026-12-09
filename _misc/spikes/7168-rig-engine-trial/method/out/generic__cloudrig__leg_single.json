@@ -1,0 +1,83 @@
+{
+ "armature": "CLOUD RIG LEG Single",
+ "bones_with_non_rest_pose_as_saved": {
+  "count": 0,
+  "sample": []
+ },
+ "harness_reset_pose_moves_deform_bones_mm_deg": [
+  0.0,
+  0.0
+ ],
+ "saved_pose_vs_rest_deform_mm": 0.006,
+ "rotation_modes": {
+  "XYZ": 53
+ },
+ "bones_with_locked_channels": 4,
+ "custom_shapes": 5,
+ "constraint_types": {
+  "COPY_TRANSFORMS": 11,
+  "LIMIT_SCALE": 5,
+  "IK": 1,
+  "LIMIT_ROTATION": 1,
+  "TRANSFORM": 6,
+  "COPY_LOCATION": 3,
+  "LIMIT_DISTANCE": 1,
+  "ARMATURE": 8,
+  "STRETCH_TO": 7,
+  "COPY_SCALE": 2,
+  "DAMPED_TRACK": 3
+ },
+ "object_level": {
+  "rig_parent": null,
+  "rig_constraints": [],
+  "rig_object_drivers": 0
+ },
+ "driver_owner_kinds": {
+  "bone": 53
+ },
+ "driver_variable_types": {
+  "TRANSFORMS": 82,
+  "SINGLE_PROP": 18
+ },
+ "driver_targets_outside_rig": {},
+ "objects_depending_on_rig": [
+  {
+   "name": "CLD LEG Single",
+   "type": "MESH",
+   "why": [
+    "parent_OBJECT",
+    "armature_mod"
+   ],
+   "in_view_layer": true
+  }
+ ],
+ "bound_meshes": [
+  {
+   "name": "CLD LEG Single",
+   "verts": 138,
+   "evaluated_verts": 138,
+   "shape_keys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     true,
+     null,
+     false
+    ],
+    [
+     "SUBSURF",
+     false,
+     1,
+     null
+    ]
+   ]
+  }
+ ],
+ "view_layer_objects": 8,
+ "rig_action_as_saved": null,
+ "rig_nla_tracks": 0,
+ "actions_in_file": 0,
+ "texts": [
+  "cloudrig.py"
+ ]
+}

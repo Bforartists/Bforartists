@@ -1,0 +1,10 @@
+{"part": "tail", "format": 2, "doc": "Reviewer's part: four FK deform tail joints.",
+ "landmarks": ["t0", "t1", "t2", "t3", "t4"], "sockets": {"base": "parent of the first joint"},
+ "derive": {"wx": "V(1,0,0)"},
+ "bones": [
+  {"name": "tail_1", "head": "t0", "tail": "t1", "parent": "@base", "deform": true, "x": "wx", "coll": "FK"},
+  {"name": "tail_2", "head": "t1", "tail": "t2", "parent": "tail_1", "connect": true, "deform": true, "x": "wx", "coll": "FK"},
+  {"name": "tail_3", "head": "t2", "tail": "t3", "parent": "tail_2", "connect": true, "deform": true, "x": "wx", "coll": "FK"},
+  {"name": "tail_4", "head": "t3", "tail": "t4", "parent": "tail_3", "connect": true, "deform": true, "x": "wx", "coll": "FK"}
+ ],
+ "constraints": []}

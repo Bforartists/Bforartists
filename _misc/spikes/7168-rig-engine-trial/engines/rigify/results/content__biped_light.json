@@ -1,0 +1,467 @@
+{
+ "id": "rigify__biped_light",
+ "bones_by_group": {
+  "ctrl": 76,
+  "DEF": 35,
+  "VIS": 4,
+  "MCH": 78,
+  "ORG": 29
+ },
+ "constraints_by_owner_group": {
+  "DEF": 51,
+  "VIS": 8,
+  "MCH": 113,
+  "ORG": 37
+ },
+ "drivers_by_target_group": {
+  "bone:MCH": 67,
+  "bone:ctrl": 4,
+  "bone:VIS": 4,
+  "bone:ORG": 14,
+  "bonedata:DEF": 24
+ },
+ "control_bones": 76,
+ "controls_in_collections": {
+  "Root": 1,
+  "Torso": 9,
+  "Torso (Tweak)": 10,
+  "Leg.L (Tweak)": 5,
+  "Leg.R (Tweak)": 5,
+  "Leg.L (IK)": 7,
+  "Leg.L (FK)": 4,
+  "Leg.R (IK)": 7,
+  "Leg.R (FK)": 4,
+  "Arm.L (Tweak)": 5,
+  "Arm.L (IK)": 4,
+  "Arm.L (FK)": 3,
+  "Arm.R (Tweak)": 5,
+  "Arm.R (IK)": 4,
+  "Arm.R (FK)": 3
+ },
+ "tweak_bones": 26,
+ "deform_twist_second_segments": 9,
+ "deform_names": [
+  "DEF-spine",
+  "DEF-spine.001",
+  "DEF-spine.002",
+  "DEF-spine.003",
+  "DEF-spine.004",
+  "DEF-spine.005",
+  "DEF-spine.006",
+  "DEF-pelvis.L",
+  "DEF-pelvis.R",
+  "DEF-thigh.L",
+  "DEF-thigh.L.001",
+  "DEF-shin.L",
+  "DEF-shin.L.001",
+  "DEF-foot.L",
+  "DEF-toe.L",
+  "DEF-thigh.R",
+  "DEF-thigh.R.001",
+  "DEF-shin.R",
+  "DEF-shin.R.001",
+  "DEF-foot.R",
+  "DEF-toe.R",
+  "DEF-shoulder.L",
+  "DEF-upper_arm.L",
+  "DEF-upper_arm.L.001",
+  "DEF-forearm.L",
+  "DEF-forearm.L.001",
+  "DEF-hand.L",
+  "DEF-shoulder.R",
+  "DEF-upper_arm.R",
+  "DEF-upper_arm.R.001",
+  "DEF-forearm.R",
+  "DEF-forearm.R.001",
+  "DEF-hand.R",
+  "DEF-breast.L",
+  "DEF-breast.R"
+ ],
+ "bendy_deform": 22,
+ "finger_deform": 0,
+ "toe_deform": 2,
+ "foot_roll_mch": 10,
+ "parent_switch_props": [
+  "FK_limb_follow",
+  "IK_FK",
+  "IK_Stretch",
+  "IK_parent",
+  "head_follow",
+  "neck_follow",
+  "pole_parent",
+  "pole_vector",
+  "rubber_tweak",
+  "torso_parent"
+ ],
+ "ik_constraints": 8,
+ "bone_collections": [
+  "Torso",
+  "Torso (Tweak)",
+  "Arm.L (IK)",
+  "Arm.L (FK)",
+  "Arm.L (Tweak)",
+  "Arm.R (IK)",
+  "Arm.R (FK)",
+  "Arm.R (Tweak)",
+  "Leg.L (IK)",
+  "Leg.L (FK)",
+  "Leg.L (Tweak)",
+  "Leg.R (IK)",
+  "Leg.R (FK)",
+  "Leg.R (Tweak)",
+  "Root",
+  "ORG",
+  "MCH",
+  "DEF"
+ ],
+ "custom_shapes": 80,
+ "chain": [
+  {
+   "from": "DEF-thigh.L",
+   "kind": "constraint",
+   "to": "thigh_tweak.L.001",
+   "constraints_targeting": [
+    {
+     "type": "STRETCH_TO",
+     "name": "Stretch To",
+     "subtarget": "thigh_tweak.L.001",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    }
+   ]
+  },
+  {
+   "from": "thigh_tweak.L.001",
+   "kind": "parent",
+   "to": "MCH-thigh_tweak.L.001",
+   "parent_is": "MCH-thigh_tweak.L.001"
+  },
+  {
+   "from": "MCH-thigh_tweak.L.001",
+   "kind": "constraint",
+   "to": "thigh_tweak.L",
+   "constraints_targeting": [
+    {
+     "type": "COPY_TRANSFORMS",
+     "name": "Copy Transforms",
+     "subtarget": "thigh_tweak.L",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    }
+   ]
+  },
+  {
+   "from": "thigh_tweak.L",
+   "kind": "parent",
+   "to": "MCH-thigh_tweak.L",
+   "parent_is": "MCH-thigh_tweak.L"
+  },
+  {
+   "from": "MCH-thigh_tweak.L",
+   "kind": "constraint",
+   "to": "ORG-thigh.L",
+   "constraints_targeting": [
+    {
+     "type": "COPY_LOCATION",
+     "name": "Copy Location",
+     "subtarget": "ORG-thigh.L",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    },
+    {
+     "type": "DAMPED_TRACK",
+     "name": "Damped Track",
+     "subtarget": "ORG-thigh.L",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    }
+   ]
+  },
+  {
+   "from": "ORG-thigh.L",
+   "kind": "constraint",
+   "to": "thigh_ik.L",
+   "constraints_targeting": [
+    {
+     "type": "COPY_TRANSFORMS",
+     "name": "Copy Transforms.001",
+     "subtarget": "thigh_ik.L",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    }
+   ]
+  },
+  {
+   "from": "thigh_ik.L",
+   "kind": "ik_chain",
+   "to": "thigh_ik_target.L",
+   "ik": []
+  },
+  {
+   "from": "thigh_ik_target.L",
+   "kind": "parent",
+   "to": "MCH-thigh_ik_target.parent.L",
+   "parent_is": "MCH-thigh_ik_target.parent.L"
+  },
+  {
+   "from": "MCH-thigh_ik_target.parent.L",
+   "kind": "constraint",
+   "to": "MCH-thigh_ik_target.L",
+   "constraints_targeting": [
+    {
+     "type": "ARMATURE",
+     "name": "SWITCH_PARENT",
+     "subtarget": null,
+     "influence": 1.0,
+     "mute": false,
+     "targets": [
+      "root",
+      "torso",
+      "ORG-spine",
+      "ORG-spine.003",
+      "ORG-spine.006",
+      "MCH-thigh_ik_target.L"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "MCH-thigh_ik_target.L",
+   "kind": "constraint",
+   "to": "MCH-foot_roll.L",
+   "constraints_targeting": [
+    {
+     "type": "COPY_LOCATION",
+     "name": "Copy Location",
+     "subtarget": "MCH-foot_roll.L",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    }
+   ]
+  },
+  {
+   "from": "MCH-foot_roll.L",
+   "kind": "parent",
+   "to": "MCH-heel.02_roll1.L",
+   "parent_is": "MCH-heel.02_roll1.L"
+  },
+  {
+   "from": "MCH-heel.02_roll1.L",
+   "kind": "parent",
+   "to": "MCH-heel.02_roll2.L",
+   "parent_is": "MCH-heel.02_roll2.L"
+  },
+  {
+   "from": "MCH-heel.02_roll2.L",
+   "kind": "parent",
+   "to": "MCH-heel.02_rock1.L",
+   "parent_is": "MCH-heel.02_rock1.L"
+  },
+  {
+   "from": "MCH-heel.02_rock1.L",
+   "kind": "parent",
+   "to": "MCH-heel.02_rock2.L",
+   "parent_is": "MCH-heel.02_rock2.L"
+  },
+  {
+   "from": "MCH-heel.02_rock2.L",
+   "kind": "constraint",
+   "to": "foot_heel_ik.L",
+   "constraints_targeting": [
+    {
+     "type": "COPY_ROTATION",
+     "name": "Copy Rotation",
+     "subtarget": "foot_heel_ik.L",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    }
+   ]
+  },
+  {
+   "from": "foot_heel_ik.L",
+   "kind": "parent",
+   "to": "foot_spin_ik.L",
+   "parent_is": "foot_spin_ik.L"
+  },
+  {
+   "from": "foot_spin_ik.L",
+   "kind": "parent",
+   "to": "foot_ik.L",
+   "parent_is": "foot_ik.L"
+  },
+  {
+   "from": "foot_ik.L",
+   "kind": "parent",
+   "to": "MCH-foot_ik.parent.L",
+   "parent_is": "MCH-foot_ik.parent.L"
+  },
+  {
+   "from": "MCH-foot_ik.parent.L",
+   "kind": "constraint",
+   "to": "ORG-spine.006",
+   "constraints_targeting": [
+    {
+     "type": "ARMATURE",
+     "name": "SWITCH_PARENT",
+     "subtarget": null,
+     "influence": 1.0,
+     "mute": false,
+     "targets": [
+      "root",
+      "torso",
+      "ORG-spine",
+      "ORG-spine.003",
+      "ORG-spine.006"
+     ]
+    }
+   ]
+  },
+  {
+   "from": "ORG-spine.006",
+   "kind": "parent",
+   "to": "ORG-spine.005",
+   "parent_is": "ORG-spine.005"
+  },
+  {
+   "from": "ORG-spine.005",
+   "kind": "parent",
+   "to": "ORG-spine.004",
+   "parent_is": "ORG-spine.004"
+  },
+  {
+   "from": "ORG-spine.004",
+   "kind": "constraint",
+   "to": "tweak_spine.005",
+   "constraints_targeting": [
+    {
+     "type": "STRETCH_TO",
+     "name": "Stretch To",
+     "subtarget": "tweak_spine.005",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    }
+   ]
+  },
+  {
+   "from": "tweak_spine.005",
+   "kind": "parent",
+   "to": "MCH-spine.005",
+   "parent_is": "MCH-spine.005"
+  },
+  {
+   "from": "MCH-spine.005",
+   "kind": "parent",
+   "to": "MCH-STR-neck",
+   "parent_is": "MCH-STR-neck"
+  },
+  {
+   "from": "MCH-STR-neck",
+   "kind": "constraint",
+   "to": "head",
+   "constraints_targeting": [
+    {
+     "type": "STRETCH_TO",
+     "name": "Stretch To",
+     "subtarget": "head",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    }
+   ]
+  },
+  {
+   "from": "head",
+   "kind": "parent",
+   "to": "MCH-ROT-head",
+   "parent_is": "MCH-ROT-head"
+  },
+  {
+   "from": "MCH-ROT-head",
+   "kind": "parent",
+   "to": "neck",
+   "parent_is": "neck"
+  },
+  {
+   "from": "neck",
+   "kind": "parent",
+   "to": "MCH-ROT-neck",
+   "parent_is": "MCH-ROT-neck"
+  },
+  {
+   "from": "MCH-ROT-neck",
+   "kind": "parent",
+   "to": "spine_fk.003",
+   "parent_is": "spine_fk.003"
+  },
+  {
+   "from": "spine_fk.003",
+   "kind": "parent",
+   "to": "MCH-spine.003",
+   "parent_is": "MCH-spine.003"
+  },
+  {
+   "from": "MCH-spine.003",
+   "kind": "parent",
+   "to": "spine_fk.002",
+   "parent_is": "spine_fk.002"
+  },
+  {
+   "from": "spine_fk.002",
+   "kind": "parent",
+   "to": "MCH-spine.002",
+   "parent_is": "MCH-spine.002"
+  },
+  {
+   "from": "MCH-spine.002",
+   "kind": "constraint",
+   "to": "chest",
+   "constraints_targeting": [
+    {
+     "type": "COPY_TRANSFORMS",
+     "name": "Copy Transforms",
+     "subtarget": "chest",
+     "influence": 0.5,
+     "mute": false,
+     "targets": null
+    }
+   ]
+  },
+  {
+   "from": "chest",
+   "kind": "parent",
+   "to": "torso",
+   "parent_is": "torso"
+  },
+  {
+   "from": "torso",
+   "kind": "parent",
+   "to": "MCH-torso.parent",
+   "parent_is": "MCH-torso.parent"
+  },
+  {
+   "from": "MCH-torso.parent",
+   "kind": "constraint",
+   "to": "root",
+   "constraints_targeting": [
+    {
+     "type": "ARMATURE",
+     "name": "SWITCH_PARENT",
+     "subtarget": null,
+     "influence": 1.0,
+     "mute": false,
+     "targets": [
+      "root"
+     ]
+    }
+   ]
+  }
+ ]
+}

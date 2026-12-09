@@ -1,0 +1,170 @@
+{
+ "ik": {
+  "controls": {
+   "foot_ik.L.locZ": [
+    0.0,
+    0.0,
+    150.0
+   ],
+   "foot_ik.L.rotX": {
+    "deg": 25.0,
+    "world_axis": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "toe_ik.L.rotX": {
+    "deg": 30.0,
+    "world_axis": [
+     1.0,
+     -0.0,
+     0.0
+    ]
+   },
+   "foot_heel_ik.L.rotX": {
+    "deg": 20.0,
+    "world_axis": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "foot_spin_ik.L.rotZ": {
+    "deg": 20.0,
+    "world_axis": [
+     0.0,
+     -0.0,
+     1.0
+    ]
+   },
+   "thigh_ik_target.L.locX": [
+    100.0,
+    0.0,
+    0.0
+   ]
+  },
+  "chain": {
+   "DEF-thigh.L": {
+    "head_move_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "angle_deg": 35.0,
+    "pitch_about_world_X_deg": -34.7
+   },
+   "DEF-shin.L": {
+    "head_move_mm": [
+     35.0,
+     -228.9,
+     97.1
+    ],
+    "angle_deg": 29.3,
+    "pitch_about_world_X_deg": 27.3
+   },
+   "DEF-foot.L": {
+    "head_move_mm": [
+     -41.2,
+     -54.6,
+     177.3
+    ],
+    "angle_deg": 48.5,
+    "pitch_about_world_X_deg": 46.8
+   },
+   "DEF-toe.L": {
+    "head_move_mm": [
+     -0.0,
+     40.8,
+     92.1
+    ],
+    "angle_deg": 18.4,
+    "pitch_about_world_X_deg": -6.6
+   }
+  },
+  "joint_change_deg_sagittal": {
+   "knee": 62.0,
+   "ankle": 19.5,
+   "toe": -53.3
+  }
+ },
+ "fk": {
+  "controls": {
+   "thigh_fk.L.rotX": {
+    "deg": 30.0,
+    "world_axis": [
+     1.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "shin_fk.L.rotX": {
+    "deg": 40.0,
+    "world_axis": [
+     1.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "foot_fk.L.rotX": {
+    "deg": 20.0,
+    "world_axis": [
+     1.0,
+     -0.0,
+     0.0
+    ]
+   },
+   "toe_fk.L.rotX": {
+    "deg": 330.0,
+    "world_axis": [
+     -1.0,
+     0.0,
+     0.0
+    ]
+   }
+  },
+  "chain": {
+   "DEF-thigh.L": {
+    "head_move_mm": [
+     -0.0,
+     0.0,
+     0.0
+    ],
+    "angle_deg": 30.0,
+    "pitch_about_world_X_deg": 29.9
+   },
+   "DEF-shin.L": {
+    "head_move_mm": [
+     -21.3,
+     213.1,
+     50.9
+    ],
+    "angle_deg": 70.0,
+    "pitch_about_world_X_deg": 69.9
+   },
+   "DEF-foot.L": {
+    "head_move_mm": [
+     -58.7,
+     582.7,
+     350.3
+    ],
+    "angle_deg": 89.7,
+    "pitch_about_world_X_deg": 89.7
+   },
+   "DEF-toe.L": {
+    "head_move_mm": [
+     -76.7,
+     795.4,
+     262.8
+    ],
+    "angle_deg": 59.6,
+    "pitch_about_world_X_deg": 59.6
+   }
+  },
+  "joint_change_deg_sagittal": {
+   "knee": 40.1,
+   "ankle": 19.7,
+   "toe": -30.1
+  }
+ }
+}

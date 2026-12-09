@@ -1,0 +1,59 @@
+{
+ "addon": true,
+ "res": {
+  "ik_to_fk_plain_flip": [
+   0.0038,
+   0.0
+  ],
+  "fk_to_ik_plain_flip": [
+   81.4581,
+   20.3568
+  ],
+  "fk_natural_elbows_to_ik_plain_flip": [
+   0.0619,
+   0.0
+  ],
+  "fk_natural_elbows_to_ik_plain_flip_worst": [
+   [
+    "mixamorig:RightLeg",
+    0.062
+   ],
+   [
+    "mixamorig:LeftLeg",
+    0.046
+   ],
+   [
+    "mixamorig:RightFoot",
+    0.046
+   ]
+  ],
+  "fk_config_to_ik_plain_flip_worst": [
+   [
+    "mixamorig:LeftForeArm",
+    81.458
+   ],
+   [
+    "mixamorig:RightForeArm",
+    81.45
+   ],
+   [
+    "mixamorig:LeftLeg",
+    0.051
+   ]
+  ],
+  "fk_config_to_ik_plain_flip_worst_deg": [
+   [
+    "mixamorig:LeftForeArm",
+    20.357
+   ],
+   [
+    "mixamorig:RightForeArm",
+    20.354
+   ],
+   [
+    "mixamorig:LeftArm",
+    17.016
+   ]
+  ]
+ }
+}

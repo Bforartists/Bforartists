@@ -1,0 +1,356 @@
+{
+ "_trimmed": "Trimmed before publication: bulky raw data or add-on rig structure removed, see README.md 'Not included'. Removed blocks are replaced by their item count and the sha256 of the block as canonical JSON (json.dumps(block, sort_keys=True, separators=(',', ':'))). All other keys are unchanged.",
+ "file": "<work>/engines/rigcreator/review/userres_on/extensions/user_default/rig_creator/assets/Rig_Creator.blend",
+ "group_registered": true,
+ "armatures": {
+  "Car": {
+   "bones": 35,
+   "drivers": 31,
+   "driven_missing_n": 1,
+   "var_unresolved": 1,
+   "is_valid": 31,
+   "removed": {
+    "driven_missing": {
+     "trimmed": "driven_missing",
+     "n": 1,
+     "sha256": "59a20549281d21019483569c9abcb4eb64e0bd4f315a33ddda22c61c1afcc40a"
+    },
+    "missing_detail": {
+     "trimmed": "missing_detail",
+     "n": 0,
+     "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "stored_group": {
+     "trimmed": "stored_group",
+     "n": null,
+     "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "constraint_state": {
+     "trimmed": "constraint_state",
+     "n": 0,
+     "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    }
+   }
+  },
+  "Cartoon_Face": {
+   "bones": 156,
+   "drivers": 0,
+   "driven_missing_n": 0,
+   "var_unresolved": 0,
+   "is_valid": 0,
+   "removed": {
+    "driven_missing": {
+     "trimmed": "driven_missing",
+     "n": 0,
+     "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "missing_detail": {
+     "trimmed": "missing_detail",
+     "n": 0,
+     "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "stored_group": {
+     "trimmed": "stored_group",
+     "n": null,
+     "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "constraint_state": {
+     "trimmed": "constraint_state",
+     "n": 0,
+     "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    }
+   }
+  },
+  "Reference Car": {
+   "bones": 35,
+   "drivers": 31,
+   "driven_missing_n": 1,
+   "var_unresolved": 1,
+   "is_valid": 31,
+   "removed": {
+    "driven_missing": {
+     "trimmed": "driven_missing",
+     "n": 1,
+     "sha256": "59a20549281d21019483569c9abcb4eb64e0bd4f315a33ddda22c61c1afcc40a"
+    },
+    "missing_detail": {
+     "trimmed": "missing_detail",
+     "n": 0,
+     "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "stored_group": {
+     "trimmed": "stored_group",
+     "n": null,
+     "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "constraint_state": {
+     "trimmed": "constraint_state",
+     "n": 0,
+     "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    }
+   }
+  },
+  "Reference_Cartoon_Face": {
+   "bones": 156,
+   "drivers": 0,
+   "driven_missing_n": 0,
+   "var_unresolved": 0,
+   "is_valid": 0,
+   "removed": {
+    "driven_missing": {
+     "trimmed": "driven_missing",
+     "n": 0,
+     "sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945"
+    },
+    "missing_detail": {
+     "trimmed": "missing_detail",
+     "n": 0,
+     "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    },
+    "stored_group": {
+     "trimmed": "stored_group",
+     "n": null,
+     "sha256": "74234e98afe7498fb5daf1f36ac2d78acc339464f950703b8c019892f982b90b"
+    },
+    "constraint_state": {
+     "trimmed": "constraint_state",
+     "n": 0,
+     "sha256": "44136fa355b3678a1146ad16f7e8649e94fb4fc21fe77e8310c060f61caaff8a"
+    }
+   }
+  },
+  "Rig_Basic_Human": {
+   "bones": 500,
+   "drivers": 250,
+   "driven_missing_n": 53,
+   "var_unresolved": 0,
+   "is_valid": 250,
+   "removed": {
+    "driven_missing": {
+     "trimmed": "driven_missing",
+     "n": 53,
+     "sha256": "20c19c43020cd5435ce81f8718fe2b17038668d8f1d1793784c7d410e47d73e1"
+    },
+    "missing_detail": {
+     "trimmed": "missing_detail",
+     "n": 31,
+     "sha256": "62c52f5063ad5e8a20c006be0dcc10a34f5aa01c83aa481e6a6f9165d6210934"
+    },
+    "stored_group": {
+     "trimmed": "stored_group",
+     "n": 91,
+     "sha256": "79f1b863b105e7c87788cce8aaecc206c881c98dd66d6e9fc84a627778d8d8dc"
+    },
+    "constraint_state": {
+     "trimmed": "constraint_state",
+     "n": 6,
+     "sha256": "eecfac04cd9268d0035ff309d7b21d56867c559cae8bc3b2499ada69508e28e5"
+    }
+   }
+  },
+  "Rig_Cartoon_Human": {
+   "bones": 912,
+   "drivers": 250,
+   "driven_missing_n": 41,
+   "var_unresolved": 0,
+   "is_valid": 250,
+   "removed": {
+    "driven_missing": {
+     "trimmed": "driven_missing",
+     "n": 41,
+     "sha256": "1626b9969b017ef2cb7d58e7393d097e078fa0491037582f58dfacf418183cd9"
+    },
+    "missing_detail": {
+     "trimmed": "missing_detail",
+     "n": 17,
+     "sha256": "ea1355cf2a469c75dd154322e85fbc15e61a7ea72b43425496c127dad3b28ee7"
+    },
+    "stored_group": {
+     "trimmed": "stored_group",
+     "n": 91,
+     "sha256": "478e8b1cc10170df4e5c177fe24272c10c7d64c0d69addc41adb30c89cd5df11"
+    },
+    "constraint_state": {
+     "trimmed": "constraint_state",
+     "n": 6,
+     "sha256": "3493556e0f7c13f4b81d63d9e55ebf3012a633aa21b7b2506348b161426cad5a"
+    }
+   }
+  },
+  "Rig_Human": {
+   "bones": 962,
+   "drivers": 250,
+   "driven_missing_n": 21,
+   "var_unresolved": 0,
+   "is_valid": 250,
+   "removed": {
+    "driven_missing": {
+     "trimmed": "driven_missing",
+     "n": 21,
+     "sha256": "5331d0454e7be5191d66891d7091a179634a059f52f4e81a3041a63193d884b9"
+    },
+    "missing_detail": {
+     "trimmed": "missing_detail",
+     "n": 7,
+     "sha256": "38cec48099224fd8de80eead457f565ffba5e53abf530a52d95dfe8e05a5d894"
+    },
+    "stored_group": {
+     "trimmed": "stored_group",
+     "n": 91,
+     "sha256": "79f1b863b105e7c87788cce8aaecc206c881c98dd66d6e9fc84a627778d8d8dc"
+    },
+    "constraint_state": {
+     "trimmed": "constraint_state",
+     "n": 6,
+     "sha256": "eecfac04cd9268d0035ff309d7b21d56867c559cae8bc3b2499ada69508e28e5"
+    }
+   }
+  },
+  "Rig_Human_Flat_Hierarchy": {
+   "bones": 511,
+   "drivers": 266,
+   "driven_missing_n": 69,
+   "var_unresolved": 0,
+   "is_valid": 266,
+   "removed": {
+    "driven_missing": {
+     "trimmed": "driven_missing",
+     "n": 69,
+     "sha256": "b9186c850562c89ac1b0df4050552844dcfc754b41833a7d0845269336466257"
+    },
+    "missing_detail": {
+     "trimmed": "missing_detail",
+     "n": 35,
+     "sha256": "73c38c62e839181da1347d6beed5e86da08f3f028d829d1b3781d9656f1b8b1e"
+    },
+    "stored_group": {
+     "trimmed": "stored_group",
+     "n": 91,
+     "sha256": "79f1b863b105e7c87788cce8aaecc206c881c98dd66d6e9fc84a627778d8d8dc"
+    },
+    "constraint_state": {
+     "trimmed": "constraint_state",
+     "n": 6,
+     "sha256": "eecfac04cd9268d0035ff309d7b21d56867c559cae8bc3b2499ada69508e28e5"
+    }
+   }
+  },
+  "Rig_Human_For_Games": {
+   "bones": 505,
+   "drivers": 261,
+   "driven_missing_n": 64,
+   "var_unresolved": 0,
+   "is_valid": 261,
+   "removed": {
+    "driven_missing": {
+     "trimmed": "driven_missing",
+     "n": 64,
+     "sha256": "cc2e52e67c3d55921a87fb980d3d3022e590b73fded9902ada2fb26956e60785"
+    },
+    "missing_detail": {
+     "trimmed": "missing_detail",
+     "n": 34,
+     "sha256": "8c2f7ead365eb3c27437e60b742dfd6b00c24ddda99663e40e58f754e4da2723"
+    },
+    "stored_group": {
+     "trimmed": "stored_group",
+     "n": 91,
+     "sha256": "79f1b863b105e7c87788cce8aaecc206c881c98dd66d6e9fc84a627778d8d8dc"
+    },
+    "constraint_state": {
+     "trimmed": "constraint_state",
+     "n": 6,
+     "sha256": "be93441de70cdc9ab5e24e934b869676a1bf80a47b3059e254d6d6222759a0e2"
+    }
+   }
+  },
+  "Rig_Human_Sin_RigCreator": {
+   "bones": 505,
+   "drivers": 266,
+   "driven_missing_n": 69,
+   "var_unresolved": 0,
+   "is_valid": 266,
+   "removed": {
+    "driven_missing": {
+     "trimmed": "driven_missing",
+     "n": 69,
+     "sha256": "b9186c850562c89ac1b0df4050552844dcfc754b41833a7d0845269336466257"
+    },
+    "missing_detail": {
+     "trimmed": "missing_detail",
+     "n": 35,
+     "sha256": "73c38c62e839181da1347d6beed5e86da08f3f028d829d1b3781d9656f1b8b1e"
+    },
+    "stored_group": {
+     "trimmed": "stored_group",
+     "n": 91,
+     "sha256": "79f1b863b105e7c87788cce8aaecc206c881c98dd66d6e9fc84a627778d8d8dc"
+    },
+    "constraint_state": {
+     "trimmed": "constraint_state",
+     "n": 6,
+     "sha256": "be93441de70cdc9ab5e24e934b869676a1bf80a47b3059e254d6d6222759a0e2"
+    }
+   }
+  },
+  "Rig_Reference_Human": {
+   "bones": 962,
+   "drivers": 250,
+   "driven_missing_n": 21,
+   "var_unresolved": 0,
+   "is_valid": 250,
+   "driven_missing": [
+    "pose.bones[\"subeyes\"].constraints[\"Armature\"].targets[1].weight",
+    "pose.bones[\"subeyes\"].constraints[\"Armature\"].targets[0].weight",
+    "pose.bones[\"subeyes\"].constraints[\"Armature\"].targets[2].weight",
+    "pose.bones[\"ik_arm_L.003\"].constraints[\"Armature\"].targets[4].weight",
+    "pose.bones[\"ik_arm_L.003\"].constraints[\"Armature\"].targets[3].weight",
+    "pose.bones[\"ik_arm_L.003\"].constraints[\"Armature\"].targets[2].weight",
+    "pose.bones[\"ik_arm_L.003\"].constraints[\"Armature\"].targets[1].weight",
+    "pose.bones[\"ik_arm_L.003\"].constraints[\"Armature\"].targets[0].weight",
+    "pose.bones[\"ik_thumb_L.002\"].constraints[\"IK\"].use_stretch",
+    "pose.bones[\"ik_thumb_R.002\"].constraints[\"IK\"].use_stretch",
+    "pose.bones[\"ik_arm_R.003\"].constraints[\"Armature\"].targets[4].weight",
+    "pose.bones[\"ik_arm_R.003\"].constraints[\"Armature\"].targets[3].weight",
+    "pose.bones[\"ik_arm_R.003\"].constraints[\"Armature\"].targets[2].weight",
+    "pose.bones[\"ik_arm_R.003\"].constraints[\"Armature\"].targets[1].weight",
+    "pose.bones[\"ik_arm_R.003\"].constraints[\"Armature\"].targets[0].weight",
+    "pose.bones[\"ik_leg_L\"].constraints[\"Armature\"].targets[2].weight",
+    "pose.bones[\"ik_leg_L\"].constraints[\"Armature\"].targets[1].weight",
+    "pose.bones[\"ik_leg_L\"].constraints[\"Armature\"].targets[0].weight",
+    "pose.bones[\"ik_leg_R\"].constraints[\"Armature\"].targets[2].weight",
+    "pose.bones[\"ik_leg_R\"].constraints[\"Armature\"].targets[1].weight",
+    "pose.bones[\"ik_leg_R\"].constraints[\"Armature\"].targets[0].weight"
+   ],
+   "same_as_split_file": {
+    "driven_missing": true,
+    "stored_group": true,
+    "constraint_state": true,
+    "drivers": true,
+    "var_unresolved": true
+   },
+   "removed": {
+    "missing_detail": {
+     "trimmed": "missing_detail",
+     "n": 7,
+     "sha256": "38cec48099224fd8de80eead457f565ffba5e53abf530a52d95dfe8e05a5d894"
+    },
+    "stored_group": {
+     "trimmed": "stored_group",
+     "n": 91,
+     "sha256": "be3eebd540437bf568223683edb615ca3b71b98c20a27c72c723c0e3eab96f5c"
+    },
+    "constraint_state": {
+     "trimmed": "constraint_state",
+     "n": 6,
+     "sha256": "eecfac04cd9268d0035ff309d7b21d56867c559cae8bc3b2499ada69508e28e5"
+    }
+   }
+  }
+ },
+ "collections": {
+  "trimmed": "collection names of the add-on's asset file",
+  "n": 23,
+  "sha256": "f3957ae86df4cf5de8b6d695b33c9de6d2fbf98f18f9fb269a69d2870bd3bf47"
+ }
+}

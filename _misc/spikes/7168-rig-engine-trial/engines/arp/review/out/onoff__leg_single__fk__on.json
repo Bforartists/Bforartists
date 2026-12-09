@@ -1,0 +1,92 @@
+{
+ "_trimmed": "Trimmed before publication: bulky raw data or add-on rig structure removed, see README.md 'Not included'. Removed blocks are replaced by their item count and the sha256 of the block as canonical JSON (json.dumps(block, sort_keys=True, separators=(',', ':'))). All other keys are unchanged.",
+ "mode": "on",
+ "enabled": [
+  true,
+  79.9
+ ],
+ "arp_ops": 145,
+ "frame_handlers": [
+  "on_frame_changed",
+  "rig_layers_anim_update"
+ ],
+ "frames": {
+  "1": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 21,
+    "sha256": "c51c01c32d7e095fd6180f166625e2440be6129371bc2b9dfb59d9c8527a1952"
+   },
+   "mesh": {
+    "ARP LEG Single": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 138,
+     "sha256": "357aa61445d85fe84610107ac97671f5b724c2bf523a04e1f233d3c98aa589f5"
+    }
+   }
+  },
+  "6": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 21,
+    "sha256": "87c27a4b98e4652280e6d6af47d644dbec1f4acce248c953c09e8d4a1b9d0fc8"
+   },
+   "mesh": {
+    "ARP LEG Single": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 138,
+     "sha256": "627d060d4422c48be71c92a271a58c43a7dc0c9da9ce4ede3ca5f70aff852c85"
+    }
+   }
+  },
+  "11": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 21,
+    "sha256": "3b578f592b17ce004c7e46dc92f571a6d99649198ce8642452a8adbcc16849f7"
+   },
+   "mesh": {
+    "ARP LEG Single": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 138,
+     "sha256": "d7f44584e650bf9b66e67bb1358ab214e474ef7cb537a3cce32abdf2f58feefd"
+    }
+   }
+  },
+  "16": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 21,
+    "sha256": "e90105724d56b7d15544593b3322d1696c1f2ff1976c687909aa3a4117e191ae"
+   },
+   "mesh": {
+    "ARP LEG Single": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 138,
+     "sha256": "7f196138a859f3837c9601064e14d08425f04a65e835026938160415ff490bf0"
+    }
+   }
+  },
+  "21": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 21,
+    "sha256": "b4c6e0b3ae43e17c660e8feb85d1e2e871b910a6a774380603f300369a9c5d04"
+   },
+   "mesh": {
+    "ARP LEG Single": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 138,
+     "sha256": "714e9b7d3c8de94f527830a0766db467fa2b436d76c91ddb961c3394dafffcc8"
+    }
+   }
+  }
+ },
+ "invalid_drivers": 0,
+ "pair_check": {
+  "on_vs_off_deform_matrix_max_entry_diff": 0.0,
+  "on_vs_off_mesh_coordinate_max_diff": 0.0,
+  "mesh_max_vertex_travel_from_first_frame_mm": 963.4,
+  "computed_when_trimmed": true
+ }
+}

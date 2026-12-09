@@ -1,0 +1,154 @@
+{
+ "ik": {
+  "controls": {
+   "Ctrl_Foot_IK_Left.locZ": [
+    0.0,
+    0.0,
+    150.0
+   ],
+   "Ctrl_Foot_IK_Left.rotX": {
+    "deg": 335.0,
+    "world_axis": [
+     1.0,
+     0.0,
+     0.0
+    ]
+   },
+   "Ctrl_LegPole_IK_Left.locX": [
+    100.0,
+    0.0,
+    0.0
+   ],
+   "Ctrl_Toe_IK_Left.rotX": {
+    "deg": 30.0,
+    "world_axis": [
+     1.0,
+     0.0,
+     -0.0
+    ]
+   }
+  },
+  "chain": {
+   "mixamorig:LeftUpLeg": {
+    "head_move_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "angle_deg": 31.5,
+    "pitch_about_world_X_deg": -31.3
+   },
+   "mixamorig:LeftLeg": {
+    "head_move_mm": [
+     28.1,
+     -218.4,
+     68.8
+    ],
+    "angle_deg": 32.8,
+    "pitch_about_world_X_deg": 32.6
+   },
+   "mixamorig:LeftFoot": {
+    "head_move_mm": [
+     -0.0,
+     0.0,
+     150.0
+    ],
+    "angle_deg": 25.0,
+    "pitch_about_world_X_deg": 25.0
+   },
+   "mixamorig:LeftToeBase": {
+    "head_move_mm": [
+     0.0,
+     40.8,
+     92.1
+    ],
+    "angle_deg": 5.0,
+    "pitch_about_world_X_deg": -5.0
+   }
+  },
+  "joint_change_deg_sagittal": {
+   "knee": 63.8,
+   "ankle": -7.6,
+   "toe": -30.0
+  }
+ },
+ "fk": {
+  "controls": {
+   "Ctrl_UpLeg_FK_Left.rotX": {
+    "deg": 30.0,
+    "world_axis": [
+     -1.0,
+     0.0,
+     -0.0
+    ]
+   },
+   "Ctrl_Leg_FK_Left.rotX": {
+    "deg": 40.0,
+    "world_axis": [
+     -1.0,
+     -0.0,
+     -0.0
+    ]
+   },
+   "Ctrl_Foot_FK_Left.rotX": {
+    "deg": 20.0,
+    "world_axis": [
+     -1.0,
+     -0.0,
+     0.0
+    ]
+   },
+   "Ctrl_Toe_FK_Left.rotX": {
+    "deg": 30.0,
+    "world_axis": [
+     1.0,
+     0.0,
+     -0.0
+    ]
+   }
+  },
+  "chain": {
+   "mixamorig:LeftUpLeg": {
+    "head_move_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "angle_deg": 30.0,
+    "pitch_about_world_X_deg": 30.0
+   },
+   "mixamorig:LeftLeg": {
+    "head_move_mm": [
+     -0.0,
+     214.1,
+     50.9
+    ],
+    "angle_deg": 70.0,
+    "pitch_about_world_X_deg": 70.0
+   },
+   "mixamorig:LeftFoot": {
+    "head_move_mm": [
+     -0.0,
+     585.6,
+     350.4
+    ],
+    "angle_deg": 90.0,
+    "pitch_about_world_X_deg": 90.0
+   },
+   "mixamorig:LeftToeBase": {
+    "head_move_mm": [
+     -0.0,
+     799.6,
+     262.4
+    ],
+    "angle_deg": 60.0,
+    "pitch_about_world_X_deg": 60.0
+   }
+  },
+  "joint_change_deg_sagittal": {
+   "knee": 40.0,
+   "ankle": 20.0,
+   "toe": -30.0
+  }
+ }
+}

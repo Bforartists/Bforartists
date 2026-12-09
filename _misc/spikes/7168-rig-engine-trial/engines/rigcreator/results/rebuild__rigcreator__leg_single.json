@@ -1,0 +1,327 @@
+{
+ "kind": "chain",
+ "file": "<rigs>/rigcreator__leg_single.blend",
+ "variant": "ik",
+ "passes": {
+  "no_switch_properties__unchanged": {
+   "pose_keyed": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG LEG SingleAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG LEG SingleAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 14,
+    "fcurves_resolving": 14,
+    "switch_values": null
+   },
+   "press_info": {
+    "result": [
+     "FINISHED"
+    ],
+    "removed_by_user_step": [
+     "cont_ik_thigh.L.001",
+     "ik_thigh.L.001",
+     "ik_thigh.L.002",
+     "ik_thigh.L.003",
+     "cont_ik_thigh.L.002",
+     "cont_ik_thigh.L.004",
+     "cont_ik_thigh.L.003"
+    ]
+   },
+   "press_first_ms": 6.3,
+   "same_object": true,
+   "bones_before": 12,
+   "bones_after": 12,
+   "bones_added": [],
+   "bones_removed": [],
+   "right_after_press": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG LEG SingleAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG LEG SingleAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 14,
+    "fcurves_resolving": 14,
+    "switch_values": null
+   },
+   "deform_vs_before_as_is": {
+    "max_mm": 0.0,
+    "max_deg": 0.0,
+    "compared": 12,
+    "missing": 0
+   },
+   "after_reassign": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG LEG SingleAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG LEG SingleAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 14,
+    "fcurves_resolving": 14,
+    "switch_values": null
+   },
+   "deform_vs_before_after_reassign": {
+    "max_mm": 0.0,
+    "max_deg": 0.0,
+    "compared": 12,
+    "missing": 0
+   },
+   "mesh_frame21_vs_before_mm": 0.0,
+   "weights_vs_before": {
+    "vertices": 138,
+    "vertices_with_changed_weights": 0
+   },
+   "rest_head_tail_moved_bones": 0,
+   "reload_copy_after_my_reassign": {
+    "action_assigned_after_reload": true,
+    "actions_in_saved_copy": [
+     [
+      "RC RIG LEG SingleAction",
+      1
+     ]
+    ]
+   }
+  },
+  "no_switch_properties__edit10pct": {
+   "pose_keyed": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG LEG SingleAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG LEG SingleAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 14,
+    "fcurves_resolving": 14,
+    "switch_values": null
+   },
+   "edit": {
+    "bone": "thigh.L",
+    "length_before_m": 0.4252,
+    "length_after_m": 0.4677,
+    "descendants_moved": 4
+   },
+   "press_info": {
+    "result": [
+     "FINISHED"
+    ],
+    "removed_by_user_step": [
+     "cont_ik_thigh.L.001",
+     "ik_thigh.L.001",
+     "ik_thigh.L.002",
+     "ik_thigh.L.003",
+     "cont_ik_thigh.L.002",
+     "cont_ik_thigh.L.004",
+     "cont_ik_thigh.L.003"
+    ]
+   },
+   "press_first_ms": 5.5,
+   "same_object": true,
+   "bones_before": 12,
+   "bones_after": 12,
+   "bones_added": [],
+   "bones_removed": [],
+   "right_after_press": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG LEG SingleAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG LEG SingleAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 14,
+    "fcurves_resolving": 14,
+    "switch_values": null
+   },
+   "deform_vs_before_as_is": {
+    "max_mm": 45.654,
+    "max_deg": 2.244,
+    "compared": 12,
+    "missing": 0
+   },
+   "after_reassign": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG LEG SingleAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG LEG SingleAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 14,
+    "fcurves_resolving": 14,
+    "switch_values": null
+   },
+   "deform_vs_before_after_reassign": {
+    "max_mm": 45.654,
+    "max_deg": 2.244,
+    "compared": 12,
+    "missing": 0
+   },
+   "mesh_frame21_vs_before_mm": 24.885,
+   "weights_vs_before": {
+    "vertices": 138,
+    "vertices_with_changed_weights": 0
+   },
+   "rest_head_tail_moved_bones": 12,
+   "reload_copy_after_my_reassign": {
+    "action_assigned_after_reload": true,
+    "actions_in_saved_copy": [
+     [
+      "RC RIG LEG SingleAction",
+      1
+     ]
+    ]
+   }
+  },
+  "no_switch_properties__unchanged__operator_run_again_without_cleanup": {
+   "pose_keyed": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG LEG SingleAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG LEG SingleAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 14,
+    "fcurves_resolving": 14,
+    "switch_values": null
+   },
+   "press_info": {
+    "result": [
+     "FINISHED"
+    ],
+    "removed_by_user_step": []
+   },
+   "press_first_ms": 5.0,
+   "same_object": true,
+   "bones_before": 12,
+   "bones_after": 19,
+   "bones_added": [
+    "cont_ik_thigh.L.005",
+    "cont_ik_thigh.L.006",
+    "cont_ik_thigh.L.007",
+    "cont_ik_thigh.L.008",
+    "ik_thigh.L.004",
+    "ik_thigh.L.005",
+    "ik_thigh.L.006"
+   ],
+   "bones_removed": [],
+   "right_after_press": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG LEG SingleAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG LEG SingleAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 14,
+    "fcurves_resolving": 14,
+    "switch_values": null
+   },
+   "deform_vs_before_as_is": {
+    "max_mm": 203.027,
+    "max_deg": 30.022,
+    "compared": 12,
+    "missing": 0
+   },
+   "after_reassign": {
+    "animation_data": true,
+    "action_assigned": true,
+    "action_name": "RC RIG LEG SingleAction",
+    "action_users": 1,
+    "fake_user": false,
+    "actions_in_file": [
+     [
+      "RC RIG LEG SingleAction",
+      1,
+      false
+     ]
+    ],
+    "fcurves": 14,
+    "fcurves_resolving": 14,
+    "switch_values": null
+   },
+   "deform_vs_before_after_reassign": {
+    "max_mm": 203.027,
+    "max_deg": 30.022,
+    "compared": 12,
+    "missing": 0
+   },
+   "mesh_frame21_vs_before_mm": 208.748,
+   "weights_vs_before": {
+    "vertices": 138,
+    "vertices_with_changed_weights": 0
+   },
+   "rest_head_tail_moved_bones": 0,
+   "reload_copy_after_my_reassign": {
+    "action_assigned_after_reload": true,
+    "actions_in_saved_copy": [
+     [
+      "RC RIG LEG SingleAction",
+      1
+     ]
+    ]
+   }
+  }
+ },
+ "saved_straight_after_press": {
+  "action_assigned_after_reload": true,
+  "actions_in_saved_copy": [
+   [
+    "RC RIG LEG SingleAction",
+    1
+   ]
+  ]
+ },
+ "press_ms_3_unchanged": [
+  5.6,
+  5.3,
+  5.2
+ ]
+}

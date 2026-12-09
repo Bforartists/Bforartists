@@ -1,0 +1,27 @@
+{
+ "kind": "leg_bendy",
+ "twist": {
+  "segments": 8,
+  "twist_deg_per_segment_from_start_to_end_of_DEF-shin": [
+   0.0,
+   3.2,
+   6.41,
+   9.61,
+   12.81,
+   16.01,
+   19.22,
+   22.42
+  ],
+  "segment_matrix_note": "bone-local matrix of each B-Bone segment; twist = rotation about the bone's own Y axis (swing-twist)",
+  "upper_twist_deg_per_segment_when_next_bone_turned_30_about_its_Y": [
+   0.0,
+   3.75,
+   7.5,
+   11.25,
+   15.0,
+   18.75,
+   22.5,
+   26.25
+  ]
+ }
+}

@@ -1,0 +1,62 @@
+{
+ "switch": "driver",
+ "fits": [
+  {
+   "part": "leg_L",
+   "bone": "ik_shin.L",
+   "pole_angle_deg": -90,
+   "rest_error_mm": 0.00203
+  },
+  {
+   "part": "leg_R",
+   "bone": "ik_shin.R",
+   "pole_angle_deg": -90,
+   "rest_error_mm": 0.00199
+  },
+  {
+   "part": "arm_L",
+   "bone": "ik_forearm.L",
+   "pole_angle_deg": -90,
+   "rest_error_mm": 0.00977
+  },
+  {
+   "part": "arm_R",
+   "bone": "ik_forearm.R",
+   "pole_angle_deg": -90,
+   "rest_error_mm": 0.00011
+  }
+ ],
+ "mesh": {
+  "vertices": 762,
+  "vertex_groups": 31,
+  "modifiers": [
+   [
+    "Armature",
+    "ARMATURE",
+    true,
+    null
+   ],
+   [
+    "Subdivision",
+    "SUBSURF",
+    false,
+    1
+   ]
+  ],
+  "unweighted_vertices": 0
+ },
+ "deform_rest_error_mm": 0.00878,
+ "bones": 78,
+ "deform_bones": 31,
+ "constraints": 50,
+ "drivers": 14,
+ "parts": [
+  "spine",
+  "neck_head",
+  "leg_L",
+  "leg_R",
+  "arm_L",
+  "arm_R",
+  "tail"
+ ]
+}

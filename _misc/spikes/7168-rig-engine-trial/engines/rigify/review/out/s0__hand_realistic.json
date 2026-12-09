@@ -1,0 +1,192 @@
+{
+ "file": "<rigs>/rigify__hand_realistic.blend",
+ "as_saved": {
+  "size": {
+   "bones": 101,
+   "deform": 21,
+   "bendy_deform": 15,
+   "by_purpose": {
+    "control": 29,
+    "ORG": 21,
+    "DEF": 21,
+    "MCH": 30
+   },
+   "constraints": 76,
+   "constraints_by_type": {
+    "COPY_TRANSFORMS": 35,
+    "STRETCH_TO": 15,
+    "COPY_LOCATION": 10,
+    "COPY_SCALE": 9,
+    "COPY_ROTATION": 7
+   },
+   "drivers": 40,
+   "custom_props": 5
+  },
+  "hops": {
+   "max": 7,
+   "median": 7,
+   "over_4": 15,
+   "deform": 21,
+   "histogram": {
+    "1": 1,
+    "2": 1,
+    "3": 4,
+    "7": 15
+   },
+   "deepest_bone": "DEF-f_index.01.L",
+   "deepest_path_counted_hops": [
+    "DEF-f_index.01.L -[COPY_TRANSFORMS]-> ORG-f_index.01.L",
+    "ORG-f_index.01.L -[COPY_TRANSFORMS]-> MCH-f_index.01.L",
+    "MCH-f_index.01.L -[COPY_LOCATION]-> f_index.01.L",
+    "MCH-f_index.01_drv.L -[COPY_LOCATION]-> f_index.01_master.L",
+    "ORG-palm.01.L -[COPY_SCALE]-> DEF-hand.L",
+    "ORG-hand.L -[COPY_TRANSFORMS]-> hand.L",
+    "ORG-forearm.L -[COPY_TRANSFORMS]-> forearm.L"
+   ],
+   "cycle_hits": 0
+  },
+  "d1": {
+   "max": 9,
+   "median": 7,
+   "ops_in_rig": 678
+  }
+ },
+ "file_facts": {
+  "non_quaternion_rotation_modes": {
+   "f_index.01.L": "XYZ",
+   "f_index.02.L": "XYZ",
+   "f_index.03.L": "XYZ",
+   "thumb.01.L": "XYZ",
+   "thumb.02.L": "XYZ",
+   "thumb.03.L": "XYZ",
+   "f_middle.01.L": "XYZ",
+   "f_middle.02.L": "XYZ",
+   "f_middle.03.L": "XYZ",
+   "f_ring.01.L": "XYZ",
+   "f_ring.02.L": "XYZ",
+   "f_ring.03.L": "XYZ",
+   "f_pinky.01.L": "XYZ",
+   "f_pinky.02.L": "XYZ",
+   "f_pinky.03.L": "XYZ",
+   "palm.L": "YXZ"
+  },
+  "deform_bbone_segments": {
+   "DEF-hand.L": 1,
+   "DEF-f_index.01.L": 10,
+   "DEF-f_index.02.L": 10,
+   "DEF-f_index.03.L": 10,
+   "DEF-thumb.01.L": 10,
+   "DEF-thumb.02.L": 10,
+   "DEF-thumb.03.L": 10,
+   "DEF-palm.01.L": 1,
+   "DEF-f_middle.01.L": 10,
+   "DEF-f_middle.02.L": 10,
+   "DEF-f_middle.03.L": 10,
+   "DEF-palm.02.L": 1,
+   "DEF-f_ring.01.L": 10,
+   "DEF-f_ring.02.L": 10,
+   "DEF-f_ring.03.L": 10,
+   "DEF-palm.03.L": 1,
+   "DEF-f_pinky.01.L": 10,
+   "DEF-f_pinky.02.L": 10,
+   "DEF-f_pinky.03.L": 10,
+   "DEF-palm.04.L": 1,
+   "DEF-forearm.L": 1
+  },
+  "texts": [
+   "RIG Hand - Realistic_ui.py",
+   "RIG Hand - Realistic_ui.py.001"
+  ],
+  "metarig_types": "add-on off"
+ },
+ "metarig_types": {
+  "forearm.L": "basic.super_copy",
+  "hand.L": "basic.super_copy",
+  "palm.01.L": "limbs.super_palm",
+  "f_index.01.L": "limbs.super_finger",
+  "thumb.01.L": "limbs.super_finger",
+  "f_middle.01.L": "limbs.super_finger",
+  "f_ring.01.L": "limbs.super_finger",
+  "f_pinky.01.L": "limbs.super_finger"
+ },
+ "after_one_press": {
+  "op": "{'FINISHED'}",
+  "ms": 177.1,
+  "same_object": true,
+  "size": {
+   "bones": 101,
+   "deform": 21,
+   "bendy_deform": 15,
+   "by_purpose": {
+    "control": 29,
+    "ORG": 21,
+    "DEF": 21,
+    "MCH": 30
+   },
+   "constraints": 76,
+   "constraints_by_type": {
+    "COPY_TRANSFORMS": 35,
+    "STRETCH_TO": 15,
+    "COPY_LOCATION": 10,
+    "COPY_SCALE": 9,
+    "COPY_ROTATION": 7
+   },
+   "drivers": 40,
+   "custom_props": 5
+  },
+  "hops": {
+   "max": 7,
+   "median": 7,
+   "over_4": 15,
+   "deform": 21,
+   "histogram": {
+    "1": 1,
+    "2": 1,
+    "3": 4,
+    "7": 15
+   },
+   "deepest_bone": "DEF-f_index.01.L",
+   "deepest_path_counted_hops": [
+    "DEF-f_index.01.L -[COPY_TRANSFORMS]-> ORG-f_index.01.L",
+    "ORG-f_index.01.L -[COPY_TRANSFORMS]-> MCH-f_index.01.L",
+    "MCH-f_index.01.L -[COPY_LOCATION]-> f_index.01.L",
+    "MCH-f_index.01_drv.L -[COPY_LOCATION]-> f_index.01_master.L",
+    "ORG-palm.01.L -[COPY_SCALE]-> DEF-hand.L",
+    "ORG-hand.L -[COPY_TRANSFORMS]-> hand.L",
+    "ORG-forearm.L -[COPY_TRANSFORMS]-> forearm.L"
+   ],
+   "cycle_hits": 0
+  },
+  "d1": {
+   "max": 9,
+   "median": 7,
+   "ops_in_rig": 678
+  },
+  "non_quaternion_rotation_modes": {
+   "palm.L": "YXZ"
+  },
+  "deform_bbone_segments": {
+   "DEF-hand.L": 1,
+   "DEF-f_index.01.L": 10,
+   "DEF-f_index.02.L": 10,
+   "DEF-f_index.03.L": 10,
+   "DEF-thumb.01.L": 10,
+   "DEF-thumb.02.L": 10,
+   "DEF-thumb.03.L": 10,
+   "DEF-palm.01.L": 1,
+   "DEF-f_middle.01.L": 10,
+   "DEF-f_middle.02.L": 10,
+   "DEF-f_middle.03.L": 10,
+   "DEF-palm.02.L": 1,
+   "DEF-f_ring.01.L": 10,
+   "DEF-f_ring.02.L": 10,
+   "DEF-f_ring.03.L": 10,
+   "DEF-palm.03.L": 1,
+   "DEF-f_pinky.01.L": 10,
+   "DEF-f_pinky.02.L": 10,
+   "DEF-f_pinky.03.L": 10,
+   "DEF-palm.04.L": 1,
+   "DEF-forearm.L": 1
+  }
+ }
+}

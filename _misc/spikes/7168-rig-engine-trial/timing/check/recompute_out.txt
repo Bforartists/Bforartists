@@ -1,0 +1,186 @@
+=== 1. table check: 25 rows parsed, missing []
+ratio-of-medians vs median-of-ratios differing by > 0.02: {'rigify_leg ik': (2.34, 2.36, 3.97, 4.02), 'rigify_leg fk': (2.24, 2.29, 3.78, 3.8), 'rigify_light_leg ik': (2.21, 2.2, 3.55, 3.6), 'arp_leg ik': (2.12, 2.12, 4.13, 4.08), 'arp_leg fk': (2.12, 2.11, 4.07, 3.99), 'arp_light_leg fk': (2.3, 2.33, 4.89, 4.89), 'cloudrig_leg ik': (2.35, 2.39, 6.62, 6.6), 'cloudrig_leg fk': (2.29, 2.32, 6.42, 6.42), 'cloudrig_light_leg ik': (2.07, 2.08, 5.66, 5.74), 'cloudrig_light_leg fk': (2.01, 2.01, 5.53, 5.51), 'rigcreator_leg fk': (2.13, 2.12, 2.45, 2.48), 'own_leg_zero ik': (1.94, 1.98, 2.54, 2.54), 'own_leg_zero fk': (2.01, 2.03, 2.53, 2.53), 'own_leg_drv ik': (2.08, 2.1, 2.94, 2.91), 'rigify_biped ik': (2.8, 2.8, 5.57, 5.65), 'rigify_biped fk': (2.73, 2.73, 5.65, 5.69), 'rigify_light_biped ik': (2.63, 2.65, 5.23, 5.25), 'arp_biped ik': (2.07, 2.07, 4.1, 4.14), 'arp_biped fk': (2.07, 2.07, 4.1, 4.15), 'arp_light_biped fk': (2.35, 2.36, 5.43, 5.47), 'cloudrig_biped ik': (2.48, 2.5, 6.89, 6.91), 'cloudrig_biped fk': (2.48, 2.48, 6.94, 6.91), 'cloudrig_light_biped ik': (2.15, 2.15, 6.26, 6.2), 'cloudrig_light_biped fk': (2.14, 2.15, 6.2, 6.12), 'rigcreator_biped_addon_off ik': (3.06, 3.1, 4.83, 4.92), 'rigcreator_biped_addon_off fk': (3.59, 3.73, 6.64, 6.59), 'rigcreator_biped_addon_on fk': (3.03, 2.99, 4.07, 4.07), 'mixamo_biped ik': (2.62, 2.6, 4.94, 4.88), 'mixamo_lt123_biped ik': (2.26, 2.26, 3.37, 3.4), 'own_biped_drv fk': (2.27, 2.24, 3.25, 3.25), 'own_prod_curl fk': (2.12, 2.1, 2.96, 2.99)}
+plain chains (frame, update): {12: (0.0285, 0.015), 22: (0.0487, 0.023), 29: (0.0633, 0.0279), 31: (0.0674, 0.0294), 35: (0.0746, 0.0333), 42: (0.0887, 0.0378), 49: (0.1035, 0.0438), 53: (0.1145, 0.0472), 57: (0.123, 0.0515), 74: (0.1555, 0.0651), 85: (0.1774, 0.0744), 98: (0.2036, 0.0859), 123: (0.2599, 0.1077), 160: (0.3354, 0.1397), 176: (0.3714, 0.1545), 200: (0.4216, 0.176), 210: (0.4573, 0.1879), 222: (0.4757, 0.1983), 242: (0.524, 0.218), 338: (0.7411, 0.3216), 962: (2.4, 1.1544)}
+empty 0.00349 chain fit frame us/bone 2.471 + -0.0344 ms; update us/bone 1.178 + -0.0286 ms
+spreads > 12%: {('cloudrig_leg', 'ik', 'full'): 18.1, ('rigcreator_biped_addon_off', 'ik', 'frame'): 20.7, ('rigcreator_biped_addon_off', 'ik', 'full'): 23.5, ('rigcreator_biped_addon_on', 'ik', 'frame'): 15.8, ('rigcreator_biped_addon_on', 'ik', 'full'): 44.7, ('rigcreator_biped_addon_on', 'fk', 'frame'): 15.0, ('rigcreator_biped_addon_on', 'fk', 'full'): 13.4}
+max spread excluding RC: 18.124499919987183
+
+=== correlations, all 24, IK
+('frame', 'hops') n 24 time 0.64 ['0.29', '0.87'] tpb 0.34 ['-0.10', '0.71']
+('frame', 'dg') n 22 time 0.63 ['0.24', '0.87'] tpb 0.39 ['-0.06', '0.76']
+('frame', 'bones') n 24 time 0.99 ['0.95', '1.00'] tpb 0.26 ['-0.24', '0.68']
+('frame', 'cns') n 24 time 0.99 ['0.95', '1.00'] tpb 0.29 ['-0.19', '0.71']
+('frame', 'drv') n 24 time 0.83 ['0.59', '0.95'] tpb 0.42 ['-0.01', '0.77']
+('frame', 'cd') n 24 time 0.95 ['0.84', '0.99'] tpb 0.37 ['-0.09', '0.76']
+('frame', 'partial') {'hops|bones': '0.21', 'drv|bones': '0.37', 'cd|bones': '0.48', 'hops|bones,drv': '0.01', 'drv|bones,hops': '0.31', 'hops|bones,cns,drv': '-0.09', 'hops~drv': '0.77'}
+('full', 'hops') n 24 time 0.69 ['0.37', '0.88'] tpb 0.72 ['0.44', '0.86']
+('full', 'dg') n 22 time 0.66 ['0.30', '0.87'] tpb 0.68 ['0.39', '0.82']
+('full', 'bones') n 24 time 0.97 ['0.89', '0.99'] tpb 0.50 ['0.11', '0.78']
+('full', 'cns') n 24 time 0.97 ['0.88', '0.99'] tpb 0.53 ['0.14', '0.80']
+('full', 'drv') n 24 time 0.89 ['0.67', '0.97'] tpb 0.78 ['0.53', '0.92']
+('full', 'cd') n 24 time 0.96 ['0.87', '0.99'] tpb 0.66 ['0.33', '0.87']
+('full', 'partial') {'hops|bones': '0.42', 'drv|bones': '0.71', 'cd|bones': '0.63', 'hops|bones,drv': '0.03', 'drv|bones,hops': '0.64', 'hops|bones,cns,drv': '0.13', 'hops~drv': '0.77'}
+FK partials {('frame', 'partial'): {'hops|bones': '0.20', 'drv|bones': '0.44', 'cd|bones': '0.56', 'hops|bones,drv': '-0.06', 'drv|bones,hops': '0.40', 'hops|bones,cns,drv': '-0.10', 'hops~drv': '0.77'}, ('full', 'partial'): {'hops|bones': '0.42', 'drv|bones': '0.72', 'cd|bones': '0.64', 'hops|bones,drv': '0.03', 'drv|bones,hops': '0.65', 'hops|bones,cns,drv': '0.14', 'hops~drv': '0.77'}}
+FK tpb {('frame', 'hops'): '0.42', ('frame', 'dg'): '0.47', ('frame', 'bones'): '0.36', ('frame', 'cns'): '0.40', ('frame', 'drv'): '0.57', ('frame', 'cd'): '0.51', ('full', 'hops'): '0.74', ('full', 'dg'): '0.70', ('full', 'bones'): '0.49', ('full', 'cns'): '0.53', ('full', 'drv'): '0.79', ('full', 'cd'): '0.66'}
+per round (hops~tpb, drv~tpb): {(1, 'frame'): ('0.33', '0.42'), (1, 'full'): ('0.71', '0.78'), (2, 'frame'): ('0.36', '0.41'), (2, 'full'): ('0.70', '0.77'), (3, 'frame'): ('0.37', '0.39'), (3, 'full'): ('0.73', '0.79'), (4, 'frame'): ('0.36', '0.45'), (4, 'full'): ('0.73', '0.79'), (5, 'frame'): ('0.38', '0.44'), (5, 'full'): ('0.71', '0.76')}
+
+=== stress
+all 24 {'n': '24.00', 'bones~time frame': '0.99', 'bones~time upd': '0.97', 'hops~tpb frame': '0.34', 'drv~tpb frame': '0.42', 'hops~tpb upd': '0.72', 'drv~tpb upd': '0.78', 'cns~tpb upd': '0.53', 'dg~tpb upd': '0.68', 'ci hops~tpb upd': '[0.44, 0.86]', 'ci drv~tpb upd': '[0.53, 0.92]', 'hops|bones upd': '0.42', 'drv|bones upd': '0.71', 'hops|bones frame': '0.21', 'drv|bones frame': '0.37', 'hops|bones,drv upd': '0.03', 'drv|bones,hops upd': '0.64', 'hops~drv': '0.77'}
+all 24, RC add-on on instead of off {'n': '24.00', 'bones~time frame': '0.99', 'bones~time upd': '0.97', 'hops~tpb frame': '0.34', 'drv~tpb frame': '0.42', 'hops~tpb upd': '0.70', 'drv~tpb upd': '0.76', 'cns~tpb upd': '0.50', 'dg~tpb upd': '0.65', 'ci hops~tpb upd': '[0.43, 0.85]', 'ci drv~tpb upd': '[0.50, 0.91]', 'hops|bones upd': '0.42', 'drv|bones upd': '0.71', 'hops|bones frame': '0.21', 'drv|bones frame': '0.37', 'hops|bones,drv upd': '0.03', 'drv|bones,hops upd': '0.64', 'hops~drv': '0.77'}
+13 independent (as used) {'n': '13.00', 'bones~time frame': '0.99', 'bones~time upd': '0.97', 'hops~tpb frame': '0.33', 'drv~tpb frame': '0.35', 'hops~tpb upd': '0.71', 'drv~tpb upd': '0.84', 'cns~tpb upd': '0.46', 'dg~tpb upd': '0.75', 'ci hops~tpb upd': '[0.28, 0.85]', 'ci drv~tpb upd': '[0.49, 0.97]', 'hops|bones upd': '0.39', 'drv|bones upd': '0.70', 'hops|bones frame': '0.20', 'drv|bones frame': '-0.21', 'hops|bones,drv upd': '0.03', 'drv|bones,hops upd': '0.63', 'hops~drv': '0.78'}
+13 independent, RC add-on on {'n': '13.00', 'bones~time frame': '0.99', 'bones~time upd': '0.97', 'hops~tpb frame': '0.33', 'drv~tpb frame': '0.35', 'hops~tpb upd': '0.71', 'drv~tpb upd': '0.82', 'cns~tpb upd': '0.45', 'dg~tpb upd': '0.75', 'ci hops~tpb upd': '[0.28, 0.86]', 'ci drv~tpb upd': '[0.46, 0.96]', 'hops|bones upd': '0.39', 'drv|bones upd': '0.70', 'hops|bones frame': '0.20', 'drv|bones frame': '-0.21', 'hops|bones,drv upd': '0.03', 'drv|bones,hops upd': '0.63', 'hops~drv': '0.78'}
+legs only (12) {'n': '12.00', 'bones~time frame': '0.95', 'bones~time upd': '0.93', 'hops~tpb frame': '0.04', 'drv~tpb frame': '0.23', 'hops~tpb upd': '0.51', 'drv~tpb upd': '0.81', 'cns~tpb upd': '0.62', 'dg~tpb upd': '0.59', 'ci hops~tpb upd': '[-0.15, 0.81]', 'ci drv~tpb upd': '[0.37, 0.98]', 'hops|bones upd': '0.10', 'drv|bones upd': '0.52', 'hops|bones frame': '0.46', 'drv|bones frame': '0.73', 'hops|bones,drv upd': '0.13', 'drv|bones,hops upd': '0.52', 'hops~drv': '0.65'}
+bipeds only (12) {'n': '12.00', 'bones~time frame': '0.99', 'bones~time upd': '0.97', 'hops~tpb frame': '0.56', 'drv~tpb frame': '0.43', 'hops~tpb upd': '0.84', 'drv~tpb upd': '0.76', 'cns~tpb upd': '0.67', 'dg~tpb upd': '0.73', 'ci hops~tpb upd': '[0.51, 0.94]', 'ci drv~tpb upd': '[0.27, 0.95]', 'hops|bones upd': '0.38', 'drv|bones upd': '0.72', 'hops|bones frame': '0.39', 'drv|bones frame': '-0.07', 'hops|bones,drv upd': '0.53', 'drv|bones,hops upd': '0.77', 'hops~drv': '0.76'}
+without 962-bone template (23) {'n': '23.00', 'bones~time frame': '0.99', 'bones~time upd': '0.97', 'hops~tpb frame': '0.25', 'drv~tpb frame': '0.34', 'hops~tpb upd': '0.69', 'drv~tpb upd': '0.76', 'cns~tpb upd': '0.48', 'dg~tpb upd': '0.64', 'ci hops~tpb upd': '[0.40, 0.85]', 'ci drv~tpb upd': '[0.46, 0.90]', 'hops|bones upd': '0.42', 'drv|bones upd': '0.71', 'hops|bones frame': '0.21', 'drv|bones frame': '0.38', 'hops|bones,drv upd': '0.03', 'drv|bones,hops upd': '0.63', 'hops~drv': '0.74'}
+without driver variants and RC (20) {'n': '20.00', 'bones~time frame': '0.99', 'bones~time upd': '0.97', 'hops~tpb frame': '0.40', 'drv~tpb frame': '0.50', 'hops~tpb upd': '0.61', 'drv~tpb upd': '0.71', 'cns~tpb upd': '0.43', 'dg~tpb upd': '0.57', 'ci hops~tpb upd': '[0.19, 0.83]', 'ci drv~tpb upd': '[0.32, 0.92]', 'hops|bones upd': '0.32', 'drv|bones upd': '0.68', 'hops|bones frame': '0.19', 'drv|bones frame': '0.40', 'hops|bones,drv upd': '0.05', 'drv|bones,hops upd': '0.63', 'hops~drv': '0.64'}
+without rigify {'n': '20.00', 'bones~time frame': '0.99', 'bones~time upd': '0.96', 'hops~tpb frame': '0.18', 'drv~tpb frame': '0.32', 'hops~tpb upd': '0.81', 'drv~tpb upd': '0.77', 'cns~tpb upd': '0.49', 'dg~tpb upd': '0.73', 'ci hops~tpb upd': '[0.59, 0.92]', 'ci drv~tpb upd': '[0.47, 0.92]', 'hops|bones upd': '0.74', 'drv|bones upd': '0.79', 'hops|bones frame': '0.28', 'drv|bones frame': '0.44', 'hops|bones,drv upd': '0.31', 'drv|bones,hops upd': '0.49', 'hops~drv': '0.89'}
+without arp {'n': '20.00', 'bones~time frame': '0.99', 'bones~time upd': '0.98', 'hops~tpb frame': '0.42', 'drv~tpb frame': '0.54', 'hops~tpb upd': '0.75', 'drv~tpb upd': '0.81', 'cns~tpb upd': '0.54', 'dg~tpb upd': '0.69', 'ci hops~tpb upd': '[0.50, 0.87]', 'ci drv~tpb upd': '[0.57, 0.94]', 'hops|bones upd': '0.36', 'drv|bones upd': '0.64', 'hops|bones frame': '0.29', 'drv|bones frame': '0.44', 'hops|bones,drv upd': '-0.08', 'drv|bones,hops upd': '0.57', 'hops~drv': '0.81'}
+without cloudrig {'n': '20.00', 'bones~time frame': '1.00', 'bones~time upd': '0.98', 'hops~tpb frame': '0.37', 'drv~tpb frame': '0.41', 'hops~tpb upd': '0.74', 'drv~tpb upd': '0.85', 'cns~tpb upd': '0.62', 'dg~tpb upd': '0.73', 'ci hops~tpb upd': '[0.47, 0.88]', 'ci drv~tpb upd': '[0.64, 0.95]', 'hops|bones upd': '0.52', 'drv|bones upd': '0.78', 'hops|bones frame': '0.34', 'drv|bones frame': '0.51', 'hops|bones,drv upd': '0.16', 'drv|bones,hops upd': '0.69', 'hops~drv': '0.74'}
+without rigcreator {'n': '22.00', 'bones~time frame': '0.99', 'bones~time upd': '0.97', 'hops~tpb frame': '0.39', 'drv~tpb frame': '0.49', 'hops~tpb upd': '0.67', 'drv~tpb upd': '0.75', 'cns~tpb upd': '0.46', 'dg~tpb upd': '0.62', 'ci hops~tpb upd': '[0.33, 0.85]', 'ci drv~tpb upd': '[0.45, 0.91]', 'hops|bones upd': '0.41', 'drv|bones upd': '0.71', 'hops|bones frame': '0.20', 'drv|bones frame': '0.38', 'hops|bones,drv upd': '0.03', 'drv|bones,hops upd': '0.64', 'hops~drv': '0.71'}
+without mixamo {'n': '19.00', 'bones~time frame': '1.00', 'bones~time upd': '0.97', 'hops~tpb frame': '0.43', 'drv~tpb frame': '0.39', 'hops~tpb upd': '0.67', 'drv~tpb upd': '0.77', 'cns~tpb upd': '0.53', 'dg~tpb upd': '0.67', 'ci hops~tpb upd': '[0.30, 0.85]', 'ci drv~tpb upd': '[0.45, 0.93]', 'hops|bones upd': '0.25', 'drv|bones upd': '0.72', 'hops|bones frame': '0.09', 'drv|bones frame': '-0.03', 'hops|bones,drv upd': '-0.32', 'drv|bones,hops upd': '0.74', 'hops~drv': '0.79'}
+without own {'n': '19.00', 'bones~time frame': '0.99', 'bones~time upd': '0.97', 'hops~tpb frame': '0.28', 'drv~tpb frame': '0.34', 'hops~tpb upd': '0.56', 'drv~tpb upd': '0.69', 'cns~tpb upd': '0.50', 'dg~tpb upd': '0.52', 'ci hops~tpb upd': '[0.10, 0.83]', 'ci drv~tpb upd': '[0.26, 0.92]', 'hops|bones upd': '0.20', 'drv|bones upd': '0.62', 'hops|bones frame': '0.20', 'drv|bones frame': '0.50', 'hops|bones,drv upd': '0.13', 'drv|bones,hops upd': '0.61', 'hops~drv': '0.64'}
+
+=== pairs (b minus a; ms, paired per round: median [min, max]; base median)
+rigify_leg -> rigify_light_leg {'bones': -7, 'cns': -10, 'drv': -4, 'hops': -1, 'dg': -3}
+    ik_frame -0.0469 [-0.0531, -0.0455] base 0.2422 (-19.4%)
+    ik_full -0.0395 [-0.0442, -0.0359] base 0.1741 (-22.7%)
+    fk_frame -0.0449 [-0.0462, -0.0386] base 0.2323 (-19.3%)
+    fk_full -0.0322 [-0.0375, -0.0316] base 0.1656 (-19.4%)
+    ik_cfg -0.0281 [-0.0292, -0.0271] base 0.1080 (-26.0%)
+    ik_drag -0.0378 [-0.0452, -0.0357] base 0.1763 (-21.5%)
+rigify_biped -> rigify_light_biped {'bones': -46, 'cns': -55, 'drv': -47, 'hops': -4, 'dg': -13}
+    ik_frame -0.3531 [-0.3842, -0.3487] base 1.3310 (-26.5%)
+    ik_full -0.3044 [-0.3348, -0.2695] base 1.1053 (-27.5%)
+    fk_frame -0.3482 [-0.3772, -0.2916] base 1.2967 (-26.9%)
+    fk_full -0.3639 [-0.3901, -0.3471] base 1.1212 (-32.5%)
+    ik_cfg -0.1929 [-0.2074, -0.1907] base 0.6517 (-29.6%)
+    ik_drag -0.2808 [-0.2967, -0.2708] base 0.8901 (-31.5%)
+arp_leg -> arp_light_leg {'bones': -28, 'cns': 0, 'drv': 0, 'hops': 0, 'dg': None}
+    ik_frame -0.0853 [-0.0896, -0.0801] base 0.3767 (-22.6%)
+    ik_full -0.0426 [-0.0502, -0.0281] base 0.3071 (-13.9%)
+    fk_frame -0.0833 [-0.0967, -0.0798] base 0.3762 (-22.1%)
+    fk_full -0.0449 [-0.0568, -0.0422] base 0.3025 (-14.8%)
+    ik_cfg -0.0099 [-0.0108, -0.0033] base 0.1423 (-7.0%)
+    ik_drag -0.0387 [-0.0597, -0.0244] base 0.2994 (-12.9%)
+arp_biped -> arp_light_biped {'bones': -128, 'cns': -48, 'drv': -10, 'hops': 0, 'dg': None}
+    ik_frame -0.4678 [-0.4821, -0.4535] base 1.5364 (-30.4%)
+    ik_full -0.3172 [-0.3222, -0.3056] base 1.3191 (-24.0%)
+    fk_frame -0.4650 [-0.5784, -0.4528] base 1.5370 (-30.3%)
+    fk_full -0.3150 [-0.3341, -0.2928] base 1.3198 (-23.9%)
+    ik_cfg -0.0941 [-0.1013, -0.0859] base 0.5553 (-16.9%)
+    ik_drag -0.2610 [-0.2749, -0.2464] base 1.2080 (-21.6%)
+cloudrig_leg -> cloudrig_light_leg {'bones': -18, 'cns': -18, 'drv': -37, 'hops': -2, 'dg': -8}
+    ik_frame -0.1160 [-0.1406, -0.1133] base 0.2690 (-43.1%)
+    ik_full -0.1264 [-0.1728, -0.1196] base 0.3125 (-40.5%)
+    fk_frame -0.1154 [-0.1170, -0.1082] base 0.2625 (-43.9%)
+    fk_full -0.1212 [-0.1288, -0.1136] base 0.3034 (-40.0%)
+    ik_cfg -0.0706 [-0.0770, -0.0668] base 0.1357 (-52.0%)
+    ik_drag -0.1206 [-0.1335, -0.1132] base 0.3128 (-38.6%)
+cloudrig_biped -> cloudrig_light_biped {'bones': -82, 'cns': -70, 'drv': -206, 'hops': -2, 'dg': -8}
+    ik_frame -0.5817 [-0.6011, -0.5597] base 1.2998 (-44.8%)
+    ik_full -0.6283 [-0.6695, -0.6000] base 1.5025 (-41.8%)
+    fk_frame -0.5889 [-0.5924, -0.5286] base 1.2989 (-45.3%)
+    fk_full -0.6376 [-0.6744, -0.5855] base 1.5118 (-42.2%)
+    ik_cfg -0.3314 [-0.3400, -0.3148] base 0.6255 (-53.0%)
+    ik_drag -0.6055 [-0.6243, -0.5595] base 1.4339 (-42.2%)
+mixamo_leg_engine_made -> mixamo_lt123_leg {'bones': 0, 'cns': -3, 'drv': -27, 'hops': -2, 'dg': -4}
+    ik_frame -0.0238 [-0.0275, -0.0222] base 0.1641 (-14.5%)
+    ik_full -0.0365 [-0.0389, -0.0351] base 0.1253 (-29.1%)
+    fk_frame -0.0251 [-0.0270, -0.0219] base 0.1597 (-15.7%)
+    fk_full -0.0371 [-0.0393, -0.0361] base 0.1155 (-32.1%)
+    ik_cfg -0.0222 [-0.0234, -0.0218] base 0.0793 (-28.0%)
+    ik_drag -0.0373 [-0.0376, -0.0350] base 0.1230 (-30.3%)
+mixamo_biped -> mixamo_lt123_biped {'bones': 0, 'cns': -10, 'drv': -84, 'hops': -2, 'dg': -4}
+    ik_frame -0.0680 [-0.0953, -0.0571] base 0.5342 (-12.7%)
+    ik_full -0.1264 [-0.1369, -0.1172] base 0.4243 (-29.8%)
+    fk_frame -0.0771 [-0.0921, -0.0598] base 0.5479 (-14.1%)
+    fk_full -0.1291 [-0.1382, -0.1258] base 0.4184 (-30.9%)
+    ik_cfg -0.0721 [-0.0783, -0.0679] base 0.2616 (-27.6%)
+    ik_drag -0.1285 [-0.1324, -0.1179] base 0.3888 (-33.0%)
+own_leg_zero -> own_leg_drv {'bones': 0, 'cns': 0, 'drv': 4, 'hops': 0, 'dg': 0}
+    ik_frame +0.0062 [+0.0038, +0.0083] base 0.0944 (+6.5%)
+    ik_full +0.0093 [+0.0083, +0.0099] base 0.0585 (+15.9%)
+    fk_frame +0.0061 [+0.0035, +0.0068] base 0.0978 (+6.2%)
+    fk_full +0.0085 [+0.0075, +0.0109] base 0.0582 (+14.6%)
+    ik_cfg +0.0061 [+0.0047, +0.0074] base 0.0450 (+13.5%)
+    ik_drag +0.0097 [+0.0087, +0.0117] base 0.0593 (+16.3%)
+own_biped_zero -> own_biped_drv {'bones': 0, 'cns': 0, 'drv': 14, 'hops': 0, 'dg': 0}
+    ik_frame +0.0204 [+0.0145, +0.0222] base 0.3499 (+5.8%)
+    ik_full +0.0268 [+0.0250, +0.0298] base 0.2128 (+12.6%)
+    fk_frame +0.0200 [+0.0131, +0.0233] base 0.3306 (+6.0%)
+    fk_full +0.0245 [+0.0223, +0.0277] base 0.1875 (+13.1%)
+    ik_cfg +0.0152 [+0.0148, +0.0191] base 0.1725 (+8.8%)
+    ik_drag +0.0256 [+0.0246, +0.0305] base 0.1688 (+15.2%)
+own_biped_drv -> own_prod_curl {'bones': 49, 'cns': 40, 'drv': 8, 'hops': 1, 'dg': 4}
+    ik_frame +0.2006 [+0.1965, +0.2228] base 0.3699 (+54.2%)
+    ik_full +0.1078 [+0.1021, +0.1307] base 0.2382 (+45.3%)
+    fk_frame +0.1974 [+0.1919, +0.2175] base 0.3526 (+56.0%)
+    fk_full +0.1052 [+0.1033, +0.1145] base 0.2118 (+49.7%)
+    ik_cfg +0.0614 [+0.0587, +0.0658] base 0.1884 (+32.6%)
+    ik_drag +0.1277 [+0.1204, +0.1382] base 0.1935 (+66.0%)
+rigcreator_biped_addon_off -> rigcreator_biped_addon_on {'bones': 0, 'cns': 0, 'drv': 0, 'hops': 0, 'dg': 0}
+    ik_frame -0.5846 [-1.0069, +0.3510] base 7.3503 (-8.0%)
+    ik_full -1.1118 [-2.3420, +0.9459] base 5.5769 (-19.9%)
+    fk_frame -1.7687 [-2.0089, -1.2124] base 8.6278 (-20.5%)
+    fk_full -2.9835 [-3.4502, -2.5428] base 7.6665 (-38.9%)
+    ik_cfg -0.5631 [-1.1042, -0.5338] base 3.8123 (-14.8%)
+    ik_drag +0.4977 [-0.3077, +1.4749] base 3.6915 (+13.5%)
+
+=== linear model (microseconds)
+('all 24', 'frame') R2 0.9918 cond 59 {'const': '14.07 +- 95.94', 'bones': '-1.23 +- 2.38', 'cns': '11.02 +- 2.76', 'drv': '-2.63 +- 0.65', 'hops': '-25.42 +- 16.89'}
+('all 24', 'full') R2 0.9892 cond 59 {'const': '-62.87 +- 84.83', 'bones': '-1.04 +- 2.11', 'cns': '7.84 +- 2.44', 'drv': '-0.13 +- 0.57', 'hops': '-6.85 +- 14.93'}
+('all 24, RC add-on on instead of off', 'frame') R2 0.9920 cond 59 {'const': '12.22 +- 93.35', 'bones': '-1.11 +- 2.32', 'cns': '10.76 +- 2.68', 'drv': '-2.55 +- 0.63', 'hops': '-24.33 +- 16.43'}
+('all 24, RC add-on on instead of off', 'full') R2 0.9918 cond 59 {'const': '-84.49 +- 63.20', 'bones': '0.35 +- 1.57', 'cns': '4.84 +- 1.82', 'drv': '0.83 +- 0.43', 'hops': '5.82 +- 11.12'}
+('without 962-bone template (23)', 'frame') R2 0.9876 cond 33 {'const': '-45.64 +- 36.15', 'bones': '2.60 +- 0.96', 'cns': '2.71 +- 1.28', 'drv': '0.01 +- 0.34', 'hops': '9.58 +- 7.06'}
+('without 962-bone template (23)', 'full') R2 0.9694 cond 33 {'const': '-106.71 +- 55.86', 'bones': '1.77 +- 1.48', 'cns': '1.75 +- 1.97', 'drv': '1.81 +- 0.53', 'hops': '18.85 +- 10.91'}
+('legs only (12)', 'frame') R2 0.9965 cond 22 {'const': '11.99 +- 7.17', 'bones': '3.03 +- 0.31', 'cns': '0.79 +- 0.53', 'drv': '0.83 +- 0.19', 'hops': '2.11 +- 2.27'}
+('legs only (12)', 'full') R2 0.9129 cond 22 {'const': '12.59 +- 37.37', 'bones': '1.46 +- 1.64', 'cns': '1.35 +- 2.75', 'drv': '2.18 +- 0.98', 'hops': '-1.60 +- 11.86'}
+('bipeds only (12)', 'frame') R2 0.9935 cond 59 {'const': '-116.85 +- 180.25', 'bones': '0.02 +- 3.61', 'cns': '9.71 +- 4.16', 'drv': '-2.23 +- 0.94', 'hops': '-25.70 +- 28.78'}
+('bipeds only (12)', 'full') R2 0.9902 cond 59 {'const': '-209.19 +- 168.33', 'bones': '0.27 +- 3.37', 'cns': '6.38 +- 3.89', 'drv': '0.06 +- 0.87', 'hops': '3.06 +- 26.88'}
+('13 independent (as used)', 'frame') R2 0.9983 cond 70 {'const': '244.47 +- 97.65', 'bones': '-8.14 +- 2.31', 'cns': '18.81 +- 2.64', 'drv': '-1.38 +- 0.56', 'hops': '-58.73 +- 16.11'}
+('13 independent (as used)', 'full') R2 0.9963 cond 70 {'const': '148.20 +- 112.39', 'bones': '-7.74 +- 2.66', 'cns': '15.37 +- 3.03', 'drv': '1.31 +- 0.65', 'hops': '-43.29 +- 18.54'}
+('without rigify', 'frame') R2 0.9924 cond 65 {'const': '-87.48 +- 141.37', 'bones': '-1.23 +- 2.56', 'cns': '10.92 +- 2.95', 'drv': '-3.04 +- 0.83', 'hops': '0.06 +- 31.15'}
+('without rigify', 'full') R2 0.9923 cond 65 {'const': '-255.36 +- 109.62', 'bones': '-1.19 +- 1.98', 'cns': '7.83 +- 2.29', 'drv': '-0.97 +- 0.64', 'hops': '42.74 +- 24.16'}
+('without arp', 'frame') R2 0.9974 cond 92 {'const': '211.86 +- 83.63', 'bones': '-8.05 +- 3.46', 'cns': '18.66 +- 3.97', 'drv': '-0.95 +- 0.51', 'hops': '-62.83 +- 14.13'}
+('without arp', 'full') R2 0.9964 cond 92 {'const': '66.89 +- 74.95', 'bones': '-4.32 +- 3.10', 'cns': '11.42 +- 3.56', 'drv': '1.38 +- 0.45', 'hops': '-32.26 +- 12.66'}
+('without cloudrig', 'frame') R2 0.9959 cond 56 {'const': '34.71 +- 77.20', 'bones': '-1.32 +- 1.88', 'cns': '11.61 +- 2.19', 'drv': '-4.21 +- 0.68', 'hops': '-24.11 +- 13.53'}
+('without cloudrig', 'full') R2 0.9964 cond 56 {'const': '-20.65 +- 55.42', 'bones': '-1.49 +- 1.35', 'cns': '8.95 +- 1.57', 'drv': '-1.77 +- 0.49', 'hops': '-13.54 +- 9.72'}
+('without mixamo', 'frame') R2 0.9926 cond 62 {'const': '-7.11 +- 128.75', 'bones': '-0.56 +- 2.69', 'cns': '10.33 +- 3.10', 'drv': '-2.83 +- 0.73', 'hops': '-23.38 +- 20.83'}
+('without mixamo', 'full') R2 0.9893 cond 62 {'const': '-47.40 +- 118.83', 'bones': '-0.88 +- 2.48', 'cns': '7.69 +- 2.87', 'drv': '-0.13 +- 0.67', 'hops': '-9.55 +- 19.22'}
+('without own', 'frame') R2 0.9918 cond 70 {'const': '0.04 +- 119.37', 'bones': '-0.77 +- 2.91', 'cns': '10.50 +- 3.33', 'drv': '-2.67 +- 0.77', 'hops': '-23.38 +- 19.65'}
+('without own', 'full') R2 0.9896 cond 70 {'const': '-75.11 +- 103.57', 'bones': '-0.39 +- 2.52', 'cns': '7.12 +- 2.89', 'drv': '-0.19 +- 0.67', 'hops': '-4.75 +- 17.05'}
+('without rigcreator', 'frame') R2 0.9874 cond 33 {'const': '-53.78 +- 38.37', 'bones': '2.64 +- 0.97', 'cns': '2.68 +- 1.30', 'drv': '0.00 +- 0.35', 'hops': '10.47 +- 7.26'}
+('without rigcreator', 'full') R2 0.9690 cond 33 {'const': '-119.07 +- 59.30', 'bones': '1.83 +- 1.50', 'cns': '1.70 +- 2.00', 'drv': '1.80 +- 0.54', 'hops': '20.19 +- 11.23'}
+VIF (23 rows) {'bones': 50.4, 'cns': 66.3, 'drv': 4.3, 'hops': 2.4}
+leave-one-out (update, 23 rows) range: {'bones': (-2.14, 4.34), 'cns': (-0.81, 7.05), 'drv': (0.15, 2.22), 'hops': (-4.17, 24.53)}
+bootstrap 95% (update, 23 rows): {'bones': (-5.11, 6.8), 'cns': (-3.86, 11.34), 'drv': (-0.77, 3.27), 'hops': (-23.4, 37.67)}
+per-bone model (us per bone ~ drv/bone + cns/bone + hops): {'frame': ([5.057, 0.56, -1.022, 0.075], [0.655, 0.303, 1.016, 0.045], 0.29), 'full': ([2.646, 1.645, -0.73, 0.186], [1.071, 0.495, 1.66, 0.073], 0.636)}
+
+=== scale (ms)
+rigify_leg {'ik_frame': 0.242, 'ik_full': 0.174, 'ik_cfg': 0.108, 'ik_drag': 0.176, 'ik_mesh_frame': 0.265, 'ik_mesh_frame_all_mods': 0.264, 'ik_mesh_drag': 0.2, 'ik_fullrest': 0.167} verts [138]
+rigify_light_leg {'ik_frame': 0.196, 'ik_full': 0.134, 'ik_cfg': 0.08, 'ik_drag': 0.138, 'ik_mesh_frame': 0.212, 'ik_mesh_frame_all_mods': 0.212, 'ik_mesh_drag': 0.161, 'ik_fullrest': 0.135} verts [138]
+arp_leg {'ik_frame': 0.377, 'ik_full': 0.307, 'ik_cfg': 0.142, 'ik_drag': 0.299, 'ik_mesh_frame': 0.401, 'ik_mesh_frame_all_mods': 0.4, 'ik_mesh_drag': 0.334, 'ik_fullrest': 0.294} verts [138]
+arp_light_leg {'ik_frame': 0.29, 'ik_full': 0.265, 'ik_cfg': 0.132, 'ik_drag': 0.263, 'ik_mesh_frame': 0.32, 'ik_mesh_frame_all_mods': 0.313, 'ik_mesh_drag': 0.295, 'ik_fullrest': 0.251} verts [138]
+cloudrig_leg {'ik_frame': 0.269, 'ik_full': 0.312, 'ik_cfg': 0.136, 'ik_drag': 0.313, 'ik_mesh_frame': 0.299, 'ik_mesh_frame_all_mods': 0.298, 'ik_mesh_drag': 0.351, 'ik_fullrest': 0.302} verts [138]
+cloudrig_light_leg {'ik_frame': 0.154, 'ik_full': 0.189, 'ik_cfg': 0.065, 'ik_drag': 0.192, 'ik_mesh_frame': 0.172, 'ik_mesh_frame_all_mods': 0.172, 'ik_mesh_drag': 0.221, 'ik_fullrest': 0.183} verts [138]
+rigcreator_leg {'ik_frame': 0.068, 'ik_full': 0.038, 'ik_cfg': 0.039, 'ik_drag': 0.048, 'ik_mesh_frame': 0.081, 'ik_mesh_frame_all_mods': 0.08, 'ik_mesh_drag': 0.062, 'ik_fullrest': 0.037} verts [138]
+mixamo_leg_cut {'ik_frame': 0.16, 'ik_full': 0.125, 'ik_cfg': 0.078, 'ik_drag': 0.123, 'ik_mesh_frame': 0.172, 'ik_mesh_frame_all_mods': 0.173, 'ik_mesh_drag': 0.143, 'ik_fullrest': 0.114} verts [134]
+mixamo_leg_engine_made {'ik_frame': 0.164, 'ik_full': 0.125, 'ik_cfg': 0.079, 'ik_drag': 0.123, 'ik_mesh_frame': 0.181, 'ik_mesh_frame_all_mods': 0.181, 'ik_mesh_drag': 0.142, 'ik_fullrest': 0.115} verts [134]
+mixamo_lt123_leg {'ik_frame': 0.14, 'ik_full': 0.088, 'ik_cfg': 0.057, 'ik_drag': 0.086, 'ik_mesh_frame': 0.157, 'ik_mesh_frame_all_mods': 0.157, 'ik_mesh_drag': 0.104, 'ik_fullrest': 0.078} verts [134]
+own_leg_zero {'ik_frame': 0.094, 'ik_full': 0.059, 'ik_cfg': 0.045, 'ik_drag': 0.059, 'ik_mesh_frame': 0.109, 'ik_mesh_frame_all_mods': 0.109, 'ik_mesh_drag': 0.075, 'ik_fullrest': 0.059} verts [138]
+own_leg_drv {'ik_frame': 0.102, 'ik_full': 0.068, 'ik_cfg': 0.051, 'ik_drag': 0.069, 'ik_mesh_frame': 0.118, 'ik_mesh_frame_all_mods': 0.118, 'ik_mesh_drag': 0.087, 'ik_fullrest': 0.067} verts [138]
+rigify_biped {'ik_frame': 1.331, 'ik_full': 1.105, 'ik_cfg': 0.652, 'ik_drag': 0.89, 'ik_mesh_frame': 1.401, 'ik_mesh_frame_all_mods': 1.415, 'ik_mesh_drag': 0.961, 'ik_fullrest': 0.878} verts [666]
+rigify_light_biped {'ik_frame': 0.978, 'ik_full': 0.808, 'ik_cfg': 0.457, 'ik_drag': 0.602, 'ik_mesh_frame': 1.017, 'ik_mesh_frame_all_mods': 1.018, 'ik_mesh_drag': 0.652, 'ik_fullrest': 0.588} verts [666]
+arp_biped {'ik_frame': 1.536, 'ik_full': 1.319, 'ik_cfg': 0.555, 'ik_drag': 1.208, 'ik_mesh_frame': 1.599, 'ik_mesh_frame_all_mods': 1.59, 'ik_mesh_drag': 1.287, 'ik_fullrest': 1.277} verts [666]
+arp_light_biped {'ik_frame': 1.069, 'ik_full': 0.997, 'ik_cfg': 0.463, 'ik_drag': 0.95, 'ik_mesh_frame': 1.125, 'ik_mesh_frame_all_mods': 1.128, 'ik_mesh_drag': 1.013, 'ik_fullrest': 0.99} verts [666]
+cloudrig_biped {'ik_frame': 1.3, 'ik_full': 1.502, 'ik_cfg': 0.626, 'ik_drag': 1.434, 'ik_mesh_frame': 1.389, 'ik_mesh_frame_all_mods': 1.389, 'ik_mesh_drag': 1.543, 'ik_fullrest': 1.454} verts [666]
+cloudrig_light_biped {'ik_frame': 0.722, 'ik_full': 0.874, 'ik_cfg': 0.302, 'ik_drag': 0.833, 'ik_mesh_frame': 0.765, 'ik_mesh_frame_all_mods': 0.765, 'ik_mesh_drag': 0.885, 'ik_fullrest': 0.838} verts [666]
+rigcreator_biped_addon_off {'ik_frame': 7.35, 'ik_full': 5.577, 'ik_cfg': 3.812, 'ik_drag': 3.692, 'ik_mesh_frame': 7.493, 'ik_mesh_frame_all_mods': 7.576, 'ik_mesh_drag': 3.854, 'ik_fullrest': 3.918} verts [666]
+rigcreator_biped_addon_on {'ik_frame': 7.273, 'ik_full': 4.68, 'ik_cfg': 3.18, 'ik_drag': 4.367, 'ik_mesh_frame': 7.496, 'ik_mesh_frame_all_mods': 7.726, 'ik_mesh_drag': 4.54, 'ik_fullrest': 4.583} verts [666]
+mixamo_biped {'ik_frame': 0.534, 'ik_full': 0.424, 'ik_cfg': 0.262, 'ik_drag': 0.389, 'ik_mesh_frame': 0.584, 'ik_mesh_frame_all_mods': 0.58, 'ik_mesh_drag': 0.436, 'ik_fullrest': 0.384} verts [666]
+mixamo_lt123_biped {'ik_frame': 0.461, 'ik_full': 0.29, 'ik_cfg': 0.189, 'ik_drag': 0.259, 'ik_mesh_frame': 0.502, 'ik_mesh_frame_all_mods': 0.5, 'ik_mesh_drag': 0.303, 'ik_fullrest': 0.256} verts [666]
+own_biped_zero {'ik_frame': 0.35, 'ik_full': 0.213, 'ik_cfg': 0.172, 'ik_drag': 0.169, 'ik_mesh_frame': 0.391, 'ik_mesh_frame_all_mods': 0.393, 'ik_mesh_drag': 0.211, 'ik_fullrest': 0.164} verts [666]
+own_biped_drv {'ik_frame': 0.37, 'ik_full': 0.238, 'ik_cfg': 0.188, 'ik_drag': 0.193, 'ik_mesh_frame': 0.407, 'ik_mesh_frame_all_mods': 0.407, 'ik_mesh_drag': 0.24, 'ik_fullrest': 0.188} verts [666]
+own_prod_curl {'ik_frame': 0.57, 'ik_full': 0.35, 'ik_cfg': 0.25, 'ik_drag': 0.321, 'ik_mesh_frame': 0.774, 'ik_mesh_frame_all_mods': 0.772, 'ik_mesh_drag': 0.532, 'ik_fullrest': 0.322} verts [4466]
+
+=== config-keyed frame step correlations {'all 24': {'bones': ('0.99', '0.03'), 'hops': ('0.64', '0.19'), 'drv': ('0.82', '0.20'), 'cns': ('0.98', '0.05'), 'hops|bones': '0.17', 'drv|bones': '0.20'}, '13 independent, RC add-on on': {'bones': ('0.97', '-0.02'), 'hops': ('0.71', '0.15'), 'drv': ('0.83', '0.17'), 'cns': ('0.96', '-0.02'), 'hops|bones': '0.26', 'drv|bones': '0.06'}}

@@ -1,0 +1,318 @@
+{
+ "id": "mixamo__biped_light",
+ "armature": "MX RIG BIPED Light",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "ik",
+   "set": [
+    {
+     "path": "pose.bones[\"Ctrl_Foot_IK_Left\"][\"ik_fk_switch\"]",
+     "value": 0.0
+    },
+    {
+     "path": "pose.bones[\"Ctrl_Foot_IK_Right\"][\"ik_fk_switch\"]",
+     "value": 0.0
+    },
+    {
+     "path": "pose.bones[\"Ctrl_Hand_IK_Left\"][\"ik_fk_switch\"]",
+     "value": 0.0
+    },
+    {
+     "path": "pose.bones[\"Ctrl_Hand_IK_Right\"][\"ik_fk_switch\"]",
+     "value": 0.0
+    }
+   ],
+   "drag": 15,
+   "controls": [
+    {
+     "bone": "Ctrl_Hips",
+     "channel": "location",
+     "axis": "Y",
+     "amount": 0.05
+    },
+    {
+     "bone": "Ctrl_Hips_Free",
+     "channel": "rotation",
+     "axis": "Y",
+     "amount": -15
+    },
+    {
+     "bone": "Ctrl_Spine2",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 15
+    },
+    {
+     "bone": "Ctrl_Neck",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "Ctrl_Head",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "Ctrl_Shoulder_Left",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 15
+    },
+    {
+     "bone": "Ctrl_Shoulder_Right",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": -15
+    },
+    {
+     "bone": "Ctrl_Hand_IK_Left",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.1
+    },
+    {
+     "bone": "Ctrl_Hand_IK_Left",
+     "channel": "location",
+     "axis": "Y",
+     "amount": -0.1
+    },
+    {
+     "bone": "Ctrl_Hand_IK_Left",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -25
+    },
+    {
+     "bone": "Ctrl_ArmPole_IK_Left",
+     "channel": "location",
+     "axis": "Y",
+     "amount": 0.1
+    },
+    {
+     "bone": "Ctrl_Hand_IK_Right",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.1
+    },
+    {
+     "bone": "Ctrl_Hand_IK_Right",
+     "channel": "location",
+     "axis": "Y",
+     "amount": -0.1
+    },
+    {
+     "bone": "Ctrl_Hand_IK_Right",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -25
+    },
+    {
+     "bone": "Ctrl_ArmPole_IK_Right",
+     "channel": "location",
+     "axis": "Y",
+     "amount": 0.1
+    },
+    {
+     "bone": "Ctrl_Foot_IK_Left",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.15
+    },
+    {
+     "bone": "Ctrl_Foot_IK_Left",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -25
+    },
+    {
+     "bone": "Ctrl_LegPole_IK_Left",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "Ctrl_Toe_IK_Left",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "Ctrl_Foot_IK_Right",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.1
+    },
+    {
+     "bone": "Ctrl_LegPole_IK_Right",
+     "channel": "location",
+     "axis": "X",
+     "amount": -0.1
+    },
+    {
+     "bone": "Ctrl_Toe_IK_Right",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  },
+  {
+   "name": "fk",
+   "set": [
+    {
+     "path": "pose.bones[\"Ctrl_Foot_IK_Left\"][\"ik_fk_switch\"]",
+     "value": 1.0
+    },
+    {
+     "path": "pose.bones[\"Ctrl_Foot_IK_Right\"][\"ik_fk_switch\"]",
+     "value": 1.0
+    },
+    {
+     "path": "pose.bones[\"Ctrl_Hand_IK_Left\"][\"ik_fk_switch\"]",
+     "value": 1.0
+    },
+    {
+     "path": "pose.bones[\"Ctrl_Hand_IK_Right\"][\"ik_fk_switch\"]",
+     "value": 1.0
+    }
+   ],
+   "drag": 13,
+   "controls": [
+    {
+     "bone": "Ctrl_Hips",
+     "channel": "location",
+     "axis": "Y",
+     "amount": 0.05
+    },
+    {
+     "bone": "Ctrl_Hips_Free",
+     "channel": "rotation",
+     "axis": "Y",
+     "amount": -15
+    },
+    {
+     "bone": "Ctrl_Spine2",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 15
+    },
+    {
+     "bone": "Ctrl_Neck",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "Ctrl_Head",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "Ctrl_Shoulder_Left",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 15
+    },
+    {
+     "bone": "Ctrl_Shoulder_Right",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": -15
+    },
+    {
+     "bone": "Ctrl_Arm_FK_Left",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": -25
+    },
+    {
+     "bone": "Ctrl_ForeArm_FK_Left",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": -25
+    },
+    {
+     "bone": "Ctrl_Hand_FK_Left",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 25
+    },
+    {
+     "bone": "Ctrl_Arm_FK_Right",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 25
+    },
+    {
+     "bone": "Ctrl_ForeArm_FK_Right",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 25
+    },
+    {
+     "bone": "Ctrl_Hand_FK_Right",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": -25
+    },
+    {
+     "bone": "Ctrl_UpLeg_FK_Left",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -30
+    },
+    {
+     "bone": "Ctrl_Leg_FK_Left",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -40
+    },
+    {
+     "bone": "Ctrl_Foot_FK_Left",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -20
+    },
+    {
+     "bone": "Ctrl_Toe_FK_Left",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "Ctrl_UpLeg_FK_Right",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -30
+    },
+    {
+     "bone": "Ctrl_Leg_FK_Right",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -40
+    },
+    {
+     "bone": "Ctrl_Foot_FK_Right",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -20
+    },
+    {
+     "bone": "Ctrl_Toe_FK_Right",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  }
+ ],
+ "rebuild": {
+  "engine": "mixamo",
+  "operator": "mr.make_rig"
+ }
+}

@@ -1,0 +1,86 @@
+{
+ "id": "own2__leg_bendy_tangent",
+ "armature": "own2 leg_bendy_tangent",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "ik",
+   "drag": 0,
+   "set": [
+    {
+     "path": "pose.bones[\"ik_foot\"][\"ik\"]",
+     "value": 1.0
+    }
+   ],
+   "controls": [
+    {
+     "bone": "ik_foot",
+     "channel": "location",
+     "axis": "Z",
+     "amount": -0.15
+    },
+    {
+     "bone": "ik_foot",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "foot_roll",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 50
+    },
+    {
+     "bone": "ik_leg_pole",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "ik_toe",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  },
+  {
+   "name": "fk",
+   "drag": 1,
+   "set": [
+    {
+     "path": "pose.bones[\"ik_foot\"][\"ik\"]",
+     "value": 0.0
+    }
+   ],
+   "controls": [
+    {
+     "bone": "fk_thigh",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "fk_shin",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "fk_foot",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "fk_toe",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  }
+ ]
+}

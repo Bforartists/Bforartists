@@ -1,0 +1,9 @@
+{
+ "scenario": "time3",
+ "make_rig_ms_3_presses": [
+  54.1,
+  51.1,
+  53.8
+ ],
+ "note": "rough: other programs ran at the same time; includes custom-shape append"
+}

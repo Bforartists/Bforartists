@@ -1,0 +1,87 @@
+{
+ "_trimmed": "Trimmed before publication: bulky raw data or add-on rig structure removed, see README.md 'Not included'. Removed blocks are replaced by their item count and the sha256 of the block as canonical JSON (json.dumps(block, sort_keys=True, separators=(',', ':'))). All other keys are unchanged.",
+ "mode": "off",
+ "arp_ops": 0,
+ "frame_handlers": [
+  "on_frame_changed"
+ ],
+ "frames": {
+  "1": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 128,
+    "sha256": "dea99a22c25408cab0be9e2076e436c04aa0f788622b584b1f51c3cff40b3331"
+   },
+   "mesh": {
+    "ARP QUAD Dog": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 590,
+     "sha256": "bd956e852c1b4cb23cdd2843d74614e4521c3b944cf855860b795fd695435af6"
+    }
+   }
+  },
+  "6": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 128,
+    "sha256": "3f1103a0826897d624cb9ce8db2af1d9798ec3007ff3b790a2398517a148b22f"
+   },
+   "mesh": {
+    "ARP QUAD Dog": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 590,
+     "sha256": "074efc103d4c91f04fcefdc60f22ea6349266dda00c7ca91baa0de4b5498dc4f"
+    }
+   }
+  },
+  "11": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 128,
+    "sha256": "6baddd59e8ec1beb0de4e3a7ea1b579abbe31b9bd5f4b4f08258da3c53c01e1e"
+   },
+   "mesh": {
+    "ARP QUAD Dog": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 590,
+     "sha256": "9be34eb17ca137c6efb6a779d1a72089d1a987768a05851797328226f995bac4"
+    }
+   }
+  },
+  "16": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 128,
+    "sha256": "ec96dbb2d75d7d65cbb3c55f151748d0989a8f730b1a121279a5c012291e47c7"
+   },
+   "mesh": {
+    "ARP QUAD Dog": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 590,
+     "sha256": "954ee5c6a11d0fb8e11de3781e8238bc68f711b0b519f447a5a1f5f6c5ca831e"
+    }
+   }
+  },
+  "21": {
+   "deform": {
+    "trimmed": "deform bone world matrices",
+    "n": 128,
+    "sha256": "7eedc5ab9d24a40a31abab6cc4dc326aabb20c33ccc339eb492e1d4a843d8860"
+   },
+   "mesh": {
+    "ARP QUAD Dog": {
+     "trimmed": "evaluated mesh vertex coordinates",
+     "n": 590,
+     "sha256": "a33ed4e40959f50bf999a723f3968c690f17b719d26611d6106f54d0d17de8a8"
+    }
+   }
+  }
+ },
+ "invalid_drivers": 0,
+ "pair_check": {
+  "on_vs_off_deform_matrix_max_entry_diff": 0.0,
+  "on_vs_off_mesh_coordinate_max_diff": 0.0,
+  "mesh_max_vertex_travel_from_first_frame_mm": 563.9,
+  "computed_when_trimmed": true
+ }
+}

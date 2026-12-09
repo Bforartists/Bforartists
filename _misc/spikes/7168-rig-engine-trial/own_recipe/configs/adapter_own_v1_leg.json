@@ -1,0 +1,274 @@
+{
+ "armature": "own leg",
+ "deform": [
+  "DEF-thigh",
+  "DEF-thigh.twist",
+  "DEF-shin",
+  "DEF-shin.twist",
+  "foot",
+  "toe"
+ ],
+ "hip": "thigh",
+ "knee": "shin",
+ "ankle": "foot",
+ "pole": "ik_pole",
+ "ik_control": "ik_foot",
+ "ik_target": "ik_target",
+ "ik_end": "foot",
+ "fk_controls": [
+  "thigh",
+  "shin",
+  "foot",
+  "toe"
+ ],
+ "fk_twist": [
+  [
+   "thigh",
+   1,
+   15
+  ],
+  [
+   "foot",
+   2,
+   15
+  ]
+ ],
+ "modes": {
+  "ik": [
+   {
+    "path": "pose.bones[\"foot\"].constraints[\"IK\"].influence",
+    "value": 1.0
+   }
+  ],
+  "fk": [
+   {
+    "path": "pose.bones[\"foot\"].constraints[\"IK\"].influence",
+    "value": 0.0
+   }
+  ]
+ },
+ "stretch": {
+  "on": [
+   {
+    "path": "pose.bones[\"foot\"].constraints[\"IK\"].use_stretch",
+    "value": true
+   }
+  ],
+  "off": [
+   {
+    "path": "pose.bones[\"foot\"].constraints[\"IK\"].use_stretch",
+    "value": false
+   }
+  ]
+ },
+ "moves": [
+  [
+   "up_0.15",
+   [
+    0,
+    0,
+    0.15
+   ],
+   null
+  ],
+  [
+   "fwd_0.15",
+   [
+    0,
+    -0.15,
+    0.1
+   ],
+   null
+  ],
+  [
+   "side_0.10",
+   [
+    0.1,
+    0,
+    0.1
+   ],
+   null
+  ],
+  [
+   "up0.1_yaw30",
+   [
+    0,
+    0,
+    0.1
+   ],
+   [
+    [
+     0,
+     0,
+     1
+    ],
+    30
+   ]
+  ],
+  [
+   "up0.1_roll20",
+   [
+    0,
+    0,
+    0.1
+   ],
+   [
+    [
+     0,
+     1,
+     0
+    ],
+    20
+   ]
+  ],
+  [
+   "up0.1_pitch25",
+   [
+    0,
+    0,
+    0.1
+   ],
+   [
+    [
+     1,
+     0,
+     0
+    ],
+    25
+   ]
+  ]
+ ],
+ "stretch_moves": [
+  [
+   "reachable_up_0.15",
+   [
+    0,
+    0,
+    0.15
+   ]
+  ],
+  [
+   "reachable_fwd",
+   [
+    0,
+    -0.15,
+    0.1
+   ]
+  ],
+  [
+   "beyond_down_0.10",
+   [
+    0,
+    0,
+    -0.1
+   ]
+  ],
+  [
+   "beyond_down_0.30",
+   [
+    0,
+    0,
+    -0.3
+   ]
+  ]
+ ],
+ "sweeps": [
+  [
+   "sweep_front_to_back_foot_on_floor",
+   1,
+   [
+    0,
+    0,
+    0
+   ],
+   [
+    -10,
+    10
+   ]
+  ],
+  [
+   "sweep_front_to_back_foot_raised_0.3",
+   1,
+   [
+    0,
+    0,
+    0.3
+   ],
+   [
+    -10,
+    10
+   ]
+  ],
+  [
+   "sweep_across_under_hip_raised_0.1",
+   0,
+   [
+    0,
+    0,
+    0.1
+   ],
+   [
+    -8,
+    8
+   ]
+  ]
+ ],
+ "switch_move": [
+  [
+   0,
+   0.1,
+   0.12
+  ],
+  [
+   [
+    1,
+    0,
+    0
+   ],
+   20
+  ]
+ ],
+ "roll": {
+  "control": "foot_roll",
+  "sign": 1,
+  "angles": [
+   30,
+   80
+  ],
+  "ball": "toe"
+ },
+ "snap": {
+  "ik_to_fk": [
+   [
+    "thigh",
+    "thigh"
+   ],
+   [
+    "shin",
+    "shin"
+   ],
+   [
+    "foot",
+    "foot"
+   ]
+  ],
+  "fk_to_ik": {
+   "matrix": [
+    [
+     "ik_foot",
+     "foot",
+     "ik_target"
+    ]
+   ],
+   "zero": [
+    "foot_roll"
+   ],
+   "pole": {
+    "control": "ik_pole",
+    "knee": "shin",
+    "hip": "thigh",
+    "ankle": "foot"
+   }
+  }
+ }
+}

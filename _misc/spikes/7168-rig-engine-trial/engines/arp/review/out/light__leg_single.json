@@ -1,0 +1,78 @@
+{
+ "before": {
+  "bones": 85,
+  "deform": 21,
+  "ref": 21,
+  "constraints": 59,
+  "ik": 2,
+  "drivers": 53,
+  "bbone_bones": 7
+ },
+ "before_hops": {
+  "max": 7,
+  "median": 6,
+  "over4": 19,
+  "n_deform": 21,
+  "hist": {
+   "0": 2,
+   "6": 16,
+   "7": 3
+  }
+ },
+ "steps": [
+  {
+   "change": "thigh_ref.l:toes_thumb=0,toes_index=0,toes_middle=0,toes_ring=0,toes_pinky=0,twist_bones_amount=1",
+   "result": "{'FINISHED'}",
+   "error": null
+  }
+ ],
+ "press": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 55.8
+ },
+ "after": {
+  "bones": 57,
+  "deform": 7,
+  "ref": 7,
+  "constraints": 59,
+  "ik": 2,
+  "drivers": 53,
+  "bbone_bones": 7
+ },
+ "after_hops": {
+  "max": 7,
+  "median": 6,
+  "over4": 6,
+  "n_deform": 7,
+  "hist": {
+   "0": 1,
+   "6": 3,
+   "7": 3
+  },
+  "worst_bone": "leg_stretch.l",
+  "worst_path": [
+   "leg_stretch.l",
+   "-cns(STRETCH_TO)-> foot.l",
+   "-cns(COPY_ROTATION)-> foot_ik.l",
+   "-cns(COPY_LOCATION)-> leg_ik.l",
+   "-parent()-> thigh_ik.l",
+   "-cns(COPY_ROTATION)-> thigh_ik_nostr.l",
+   "-ik_chain(IK)-> foot_ik_target.l",
+   "-parent()-> c_foot_01.l",
+   "-parent()-> c_toes_end.l",
+   "-parent()-> c_foot_heel.l",
+   "-parent()-> c_foot_bank_02.l",
+   "-parent()-> c_foot_bank_01.l",
+   "-cns(TRANSFORM)-> c_foot_roll_cursor.l",
+   "-parent()-> c_foot_roll.l",
+   "-parent()-> c_foot_ik.l",
+   "-cns(CHILD_OF)-> c_traj"
+  ]
+ },
+ "after_classes": {
+  "other": 43,
+  "deform": 7,
+  "reference": 7
+ }
+}

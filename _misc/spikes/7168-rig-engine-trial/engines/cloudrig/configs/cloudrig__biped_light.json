@@ -1,0 +1,328 @@
+{
+ "id": "cloudrig__biped_light",
+ "armature": "CLOUD RIG BIPED Light",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "ik",
+   "set": [
+    {
+     "path": "pose.bones[\"Properties\"][\"ik_left_arm\"]",
+     "value": 1.0
+    },
+    {
+     "path": "pose.bones[\"Properties\"][\"ik_right_arm\"]",
+     "value": 1.0
+    },
+    {
+     "path": "pose.bones[\"Properties\"][\"ik_left_leg\"]",
+     "value": 1.0
+    },
+    {
+     "path": "pose.bones[\"Properties\"][\"ik_right_leg\"]",
+     "value": 1.0
+    },
+    {
+     "path": "pose.bones[\"Properties\"][\"Spine_ik\"]",
+     "value": 1.0
+    }
+   ],
+   "drag": 0,
+   "controls": [
+    {
+     "bone": "TORSO-Spine",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.05
+    },
+    {
+     "bone": "HIP-Spine",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 15
+    },
+    {
+     "bone": "CHST-Spine",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 15
+    },
+    {
+     "bone": "FK-Neck",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "FK-Head",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "FK-Shoulder.L",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 15
+    },
+    {
+     "bone": "FK-Shoulder.R",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 15
+    },
+    {
+     "bone": "IK-Hand.L",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.15
+    },
+    {
+     "bone": "IK-Hand.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "POLE-Arm.L",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "IK-Hand.R",
+     "channel": "location",
+     "axis": "X",
+     "amount": -0.15
+    },
+    {
+     "bone": "IK-Hand.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "POLE-Arm.R",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "IK-Foot.L",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.15
+    },
+    {
+     "bone": "IK-Foot.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "POLE-Leg.L",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "FK-Toes.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "IK-Foot.R",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.15
+    },
+    {
+     "bone": "IK-Foot.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "POLE-Leg.R",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "FK-Toes.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  },
+  {
+   "name": "fk",
+   "set": [
+    {
+     "path": "pose.bones[\"Properties\"][\"ik_left_arm\"]",
+     "value": 0.0
+    },
+    {
+     "path": "pose.bones[\"Properties\"][\"ik_right_arm\"]",
+     "value": 0.0
+    },
+    {
+     "path": "pose.bones[\"Properties\"][\"ik_left_leg\"]",
+     "value": 0.0
+    },
+    {
+     "path": "pose.bones[\"Properties\"][\"ik_right_leg\"]",
+     "value": 0.0
+    },
+    {
+     "path": "pose.bones[\"Properties\"][\"Spine_ik\"]",
+     "value": 0.0
+    }
+   ],
+   "drag": 0,
+   "controls": [
+    {
+     "bone": "TORSO-Spine",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.05
+    },
+    {
+     "bone": "HIP-Spine",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 15
+    },
+    {
+     "bone": "FK-Spine",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 15
+    },
+    {
+     "bone": "FK-Chest",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 15
+    },
+    {
+     "bone": "FK-Neck",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "FK-Head",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "FK-Shoulder.L",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 15
+    },
+    {
+     "bone": "FK-Shoulder.R",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 15
+    },
+    {
+     "bone": "FK-UpperArm.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "FK-Forearm.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "FK-Hand.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "FK-UpperArm.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "FK-Forearm.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "FK-Hand.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "FK-Thigh.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Knee.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "FK-Foot.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "FK-Toes.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Thigh.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Knee.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "FK-Foot.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "FK-Toes.R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  }
+ ],
+ "rebuild": {
+  "engine": "cloudrig",
+  "metarig": "CMETA BIPED Light",
+  "lengthen_bone": "Thigh.L",
+  "factor": 1.1
+ }
+}

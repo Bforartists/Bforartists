@@ -1,0 +1,486 @@
+{
+ "harness_version": "2.0 (review fixes, see review_method/REVIEW.md)",
+ "harness_sha256": "66dd189c2e8fdd181565ad74d14bd2468806311134bf383f2a966b68eb09f87f",
+ "id": "own2__leg_bendy_relative",
+ "armature": "own2 leg_bendy_relative",
+ "when": "2026-12-08T10:24:47",
+ "blender": "5.4.0 Alpha",
+ "build_hash": "daac4b00d943",
+ "machine": "one desktop PC, other programs running (Windows-11-10.0.26320-SP0)",
+ "scripts_auto_execute": false,
+ "config": {
+  "id": "own2__leg_bendy_relative",
+  "armature": "own2 leg_bendy_relative",
+  "meshes": null,
+  "n_controls": null,
+  "variants": [
+   {
+    "name": "ik",
+    "drag": 0,
+    "set": [
+     {
+      "path": "pose.bones[\"ik_foot\"][\"ik\"]",
+      "value": 1.0
+     }
+    ],
+    "controls": [
+     {
+      "bone": "ik_foot",
+      "channel": "location",
+      "axis": "Z",
+      "amount": -0.15
+     },
+     {
+      "bone": "ik_foot",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 25
+     },
+     {
+      "bone": "foot_roll",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 50
+     },
+     {
+      "bone": "ik_leg_pole",
+      "channel": "location",
+      "axis": "X",
+      "amount": 0.1
+     },
+     {
+      "bone": "ik_toe",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     }
+    ]
+   },
+   {
+    "name": "fk",
+    "drag": 1,
+    "set": [
+     {
+      "path": "pose.bones[\"ik_foot\"][\"ik\"]",
+      "value": 0.0
+     }
+    ],
+    "controls": [
+     {
+      "bone": "fk_thigh",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "fk_shin",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 40
+     },
+     {
+      "bone": "fk_foot",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 20
+     },
+     {
+      "bone": "fk_toe",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     }
+    ]
+   }
+  ]
+ },
+ "A_size": {
+  "bones": 20,
+  "deform_bones": 4,
+  "bendy_bones_segments_gt1": 2,
+  "constraints_total": 13,
+  "constraints_by_type": {
+   "COPY_TRANSFORMS": 8,
+   "TRANSFORM": 3,
+   "IK": 1,
+   "COPY_ROTATION": 1
+  },
+  "bones_with_constraints": 9,
+  "drivers": {
+   "total": 4,
+   "on_object": 4,
+   "on_armature_data": 0,
+   "by_driver_type": {
+    "SUM": 4
+   },
+   "simple_expression_or_builtin": 4,
+   "python_expression_needs_script": 0,
+   "invalid_with_scripts_disabled": 0,
+   "with_fcurve_modifiers": 0,
+   "variable_types": {
+    "SINGLE_PROP": 4
+   },
+   "variables_total": 4,
+   "python_expressions_sample": []
+  },
+  "drivers_on_other_datablocks": [],
+  "custom_properties_on_bones": {
+   "pose_bone_properties": 1,
+   "pose_bones_with_properties": 1,
+   "bone_data_properties": 0
+  },
+  "bone_collections": 5,
+  "widget_objects": 0,
+  "bones_with_custom_shape": 0,
+  "text_blocks_in_file": [],
+  "text_blocks_count": 0,
+  "ik_constraints": 1,
+  "rig_nla_tracks": 0,
+  "action_constraints": 0,
+  "actions_in_file": 0
+ },
+ "bones_with_non_rest_pose_in_file": {
+  "count": 0,
+  "sample": [],
+  "note": "v2 keeps these values as the base pose"
+ },
+ "B_depth": {
+  "definition": "Graph nodes are the armature's bones. Edge X->Y means 'X depends on Y'. Strict edges: (1) Y is the parent of X; (2) Y is the target/subtarget or pole target/subtarget of a constraint on X (Armature constraint: any of its targets); (3) Y owns a variable of a driver whose data path is on X (its pose bone, a constraint of it, or a bone property), either as bone_target of a Transforms/Rotation Diff/Location Diff variable or as the bone in a single-property data path (custom property or channel read). Full edges add: (4) the bones above the tip of an IK constraint chain depend on the IK target/pole too; (5) custom bendy-bone handles. Targets that are not this armature (other objects) and object-level (no bone) references are not edges and are counted as external. 'all_edges': for each deform bone D the longest path D -> ... -> root along dependency edges, counted in bones (D included; edges = bones - 1); split into parent edges and non-parent edges along that path (a pair that is both parent and constraint counts as parent; ties prefer the path with more non-parent edges). 'non_parent_edges_only': same, but the graph keeps only constraint/driver (and, for 'full', ik_chain/bbone_handle) edges, i.e. the levels of constraint and driver dependency, parent links ignored. Cycles (strongly connected groups) are reported and contracted to one node for the path length. The third view 'strict_property_reads_are_leaves' is 'strict' except that a driver reading a property of bone Y ends its chain at Y (it does not inherit Y's own parent/constraint chain), which is closer to how Blender orders the evaluation. v2: 'non_parent_edges_only' deletes parent edges, so any chain stops at the first parent link; it is kept for comparison with v1 only. The view for the four-level rule is 'levels_parents_free': every edge is kept, parent edges weigh 0, constraint/driver/IK-chain edges weigh 1, a custom-property read is one hop to a leaf; the number is the most constraint/driver hops between a deform bone and anything it depends on. 'depsgraph_serial_ops' reads Blender's own operation graph and counts constraint-stack, IK-solver and driver operations that must run one after the other before a deform bone is done.",
+  "external_references": {},
+  "drivers_without_bone_owner": 0,
+  "strict": {
+   "edge_counts_by_kind": {
+    "parent": 19,
+    "constraint": 14,
+    "driver": 4
+   },
+   "edges_distinct_pairs": 37,
+   "all_edges": {
+    "deform_bones": 4,
+    "max_chain_bones": 11,
+    "max_chain_edges": 10,
+    "median_chain_bones": 9.5,
+    "mean_chain_bones": 8.25,
+    "longest_chain_example": {
+     "deform_bone": "DEF-toe",
+     "chain_bones": 11,
+     "parent_edges": 7,
+     "non_parent_edges": 3,
+     "path": [
+      "DEF-toe",
+      "DEF-foot",
+      "ik_foot_m",
+      "ik_shin",
+      "ik_ankle",
+      "mch_ball",
+      "mch_heel",
+      "mch_tip",
+      "foot_roll",
+      "ik_foot",
+      "root"
+     ],
+     "through_cycle": false
+    },
+    "histogram_chain_bones": {
+     "3": 1,
+     "9": 1,
+     "10": 1,
+     "11": 1
+    },
+    "deform_bones_whose_chain_passes_a_cycle": 0,
+    "cycles_found": 0,
+    "cycles": []
+   },
+   "non_parent_edges_only__DO_NOT_USE_for_levels": {
+    "deform_bones": 4,
+    "max_chain_bones": 3,
+    "max_chain_edges": 2,
+    "median_chain_bones": 2.5,
+    "mean_chain_bones": 2.5,
+    "longest_chain_example": {
+     "deform_bone": "DEF-shin",
+     "chain_bones": 3,
+     "parent_edges": 0,
+     "non_parent_edges": 2,
+     "path": [
+      "DEF-shin",
+      "ik_shin",
+      "ik_ankle"
+     ],
+     "through_cycle": false
+    },
+    "histogram_chain_bones": {
+     "2": 2,
+     "3": 2
+    },
+    "deform_bones_whose_chain_passes_a_cycle": 0,
+    "cycles_found": 0,
+    "cycles": []
+   }
+  },
+  "full": {
+   "edge_counts_by_kind": {
+    "parent": 19,
+    "bbone_handle": 2,
+    "constraint": 14,
+    "ik_chain": 2,
+    "driver": 4
+   },
+   "edges_distinct_pairs": 41,
+   "all_edges": {
+    "deform_bones": 4,
+    "max_chain_bones": 12,
+    "max_chain_edges": 11,
+    "median_chain_bones": 11.0,
+    "mean_chain_bones": 11.25,
+    "longest_chain_example": {
+     "deform_bone": "DEF-toe",
+     "chain_bones": 12,
+     "parent_edges": 8,
+     "non_parent_edges": 3,
+     "path": [
+      "DEF-toe",
+      "DEF-foot",
+      "ik_foot_m",
+      "ik_shin",
+      "ik_thigh",
+      "ik_ankle",
+      "mch_ball",
+      "mch_heel",
+      "mch_tip",
+      "foot_roll",
+      "ik_foot",
+      "root"
+     ],
+     "through_cycle": true
+    },
+    "histogram_chain_bones": {
+     "11": 3,
+     "12": 1
+    },
+    "deform_bones_whose_chain_passes_a_cycle": 4,
+    "cycles_found": 1,
+    "cycles": [
+     [
+      "DEF-foot",
+      "DEF-shin",
+      "DEF-thigh"
+     ]
+    ]
+   },
+   "non_parent_edges_only__DO_NOT_USE_for_levels": {
+    "deform_bones": 4,
+    "max_chain_bones": 5,
+    "max_chain_edges": 4,
+    "median_chain_bones": 3.5,
+    "mean_chain_bones": 3.5,
+    "longest_chain_example": {
+     "deform_bone": "DEF-thigh",
+     "chain_bones": 5,
+     "parent_edges": 0,
+     "non_parent_edges": 4,
+     "path": [
+      "DEF-thigh",
+      "DEF-shin",
+      "DEF-foot",
+      "ik_foot_m",
+      "ik_ankle"
+     ],
+     "through_cycle": false
+    },
+    "histogram_chain_bones": {
+     "2": 1,
+     "3": 1,
+     "4": 1,
+     "5": 1
+    },
+    "deform_bones_whose_chain_passes_a_cycle": 0,
+    "cycles_found": 0,
+    "cycles": []
+   }
+  },
+  "strict_property_reads_are_leaves": {
+   "edge_counts_by_kind": {
+    "parent": 19,
+    "constraint": 14,
+    "driver": 4
+   },
+   "edges_distinct_pairs": 37,
+   "all_edges": {
+    "deform_bones": 4,
+    "max_chain_bones": 11,
+    "max_chain_edges": 10,
+    "median_chain_bones": 9.5,
+    "mean_chain_bones": 8.25,
+    "longest_chain_example": {
+     "deform_bone": "DEF-toe",
+     "chain_bones": 11,
+     "parent_edges": 7,
+     "non_parent_edges": 3,
+     "path": [
+      "DEF-toe",
+      "DEF-foot",
+      "ik_foot_m",
+      "ik_shin",
+      "ik_ankle",
+      "mch_ball",
+      "mch_heel",
+      "mch_tip",
+      "foot_roll",
+      "ik_foot",
+      "root"
+     ],
+     "through_cycle": false
+    },
+    "histogram_chain_bones": {
+     "3": 1,
+     "9": 1,
+     "10": 1,
+     "11": 1
+    },
+    "deform_bones_whose_chain_passes_a_cycle": 0,
+    "cycles_found": 0,
+    "cycles": []
+   },
+   "non_parent_edges_only__DO_NOT_USE_for_levels": {
+    "deform_bones": 4,
+    "max_chain_bones": 3,
+    "max_chain_edges": 2,
+    "median_chain_bones": 2.5,
+    "mean_chain_bones": 2.5,
+    "longest_chain_example": {
+     "deform_bone": "DEF-shin",
+     "chain_bones": 3,
+     "parent_edges": 0,
+     "non_parent_edges": 2,
+     "path": [
+      "DEF-shin",
+      "ik_shin",
+      "ik_ankle"
+     ],
+     "through_cycle": false
+    },
+    "histogram_chain_bones": {
+     "2": 2,
+     "3": 2
+    },
+    "deform_bones_whose_chain_passes_a_cycle": 0,
+    "cycles_found": 0,
+    "cycles": []
+   }
+  },
+  "levels_parents_free": {
+   "max_hops": 3,
+   "median_hops": 3.0,
+   "histogram_hops": {
+    "3": 4
+   },
+   "deform_bones_over_4_hops": 0,
+   "longest_example": {
+    "deform_bone": "DEF-thigh",
+    "path": [
+     "DEF-thigh",
+     "-constraint-> ik_thigh",
+     "-ik_chain-> ik_ankle",
+     "-parent-> mch_ball",
+     "-parent-> mch_heel",
+     "-parent-> mch_tip",
+     "-constraint-> foot_roll"
+    ]
+   },
+   "cycles_contracted": 0
+  },
+  "levels_parents_free_no_ik_chain": {
+   "max_hops": 3,
+   "median_hops": 3.0,
+   "histogram_hops": {
+    "1": 1,
+    "3": 3
+   },
+   "deform_bones_over_4_hops": 0,
+   "longest_example": {
+    "deform_bone": "DEF-shin",
+    "path": [
+     "DEF-shin",
+     "-constraint-> ik_shin",
+     "-constraint-> ik_ankle",
+     "-parent-> mch_ball",
+     "-parent-> mch_heel",
+     "-parent-> mch_tip",
+     "-constraint-> foot_roll"
+    ]
+   },
+   "cycles_contracted": 0
+  },
+  "depsgraph_serial_ops": {
+   "ops_in_rig": 148,
+   "constraint_ik_driver_ops": {
+    "max_ops": 8,
+    "median_ops": 6.5,
+    "example_deform_bone": "DEF-toe",
+    "example_chain_last_first": [
+     "BONE_CONSTRAINTS() @DEF-toe",
+     "BONE_CONSTRAINTS() @DEF-foot",
+     "BONE_CONSTRAINTS() @DEF-shin",
+     "BONE_CONSTRAINTS() @DEF-thigh",
+     "POSE_IK_SOLVER()",
+     "BONE_CONSTRAINTS() @mch_ball",
+     "BONE_CONSTRAINTS() @mch_heel",
+     "BONE_CONSTRAINTS() @mch_tip"
+    ],
+    "cycle_hits": 0
+   },
+   "bone_eval_ops": {
+    "max_ops": 17,
+    "median_ops": 14.0,
+    "example_deform_bone": "DEF-toe",
+    "example_chain_last_first": [
+     "BONE_CONSTRAINTS() @DEF-toe",
+     "BONE_POSE_PARENT() @DEF-toe",
+     "BONE_CONSTRAINTS() @DEF-foot",
+     "BONE_POSE_PARENT() @DEF-foot",
+     "BONE_CONSTRAINTS() @DEF-shin",
+     "BONE_POSE_PARENT() @DEF-shin",
+     "BONE_CONSTRAINTS() @DEF-thigh",
+     "POSE_IK_SOLVER()",
+     "BONE_POSE_PARENT() @ik_ankle",
+     "BONE_CONSTRAINTS() @mch_ball",
+     "BONE_POSE_PARENT() @mch_ball",
+     "BONE_CONSTRAINTS() @mch_heel",
+     "BONE_POSE_PARENT() @mch_heel",
+     "BONE_CONSTRAINTS() @mch_tip",
+     "BONE_POSE_PARENT() @foot_roll",
+     "BONE_POSE_PARENT() @ik_foot",
+     "BONE_POSE_PARENT() @root"
+    ],
+    "cycle_hits": 0
+   }
+  }
+ },
+ "B_levels_summary": {
+  "constraint_driver_hops_parents_free_max": 3,
+  "constraint_driver_hops_parents_free_median": 3.0,
+  "deform_bones_over_4_hops": 0,
+  "depsgraph_serial_constraint_ik_driver_ops_max": 8,
+  "depsgraph_serial_constraint_ik_driver_ops_median": 6.5,
+  "evaluation_order_bones_edges_max": 10,
+  "use": "the four-level rule is read on constraint_driver_hops_parents_free_max (see REVIEW.md)"
+ },
+ "D_no_script": {
+  "driver_tests": {
+   "verdicts": {
+    "works_without_scripts": 4
+   },
+   "summary": {
+    "responds": 4
+   },
+   "total_drivers": 4,
+   "works_without_scripts": 4,
+   "note": "verdict works_without_scripts = valid, all inputs resolve, no Python, and changing an input changed the driven value with scripts disabled. It does not prove the value is the one the engine's add-on would produce (an add-on handler may also write the inputs): compare a posed frame with the add-on enabled and disabled for that. status is the raw response test.",
+   "not_working": [],
+   "not_working_count": 0
+  },
+  "text_blocks": []
+ },
+ "run_seconds": 0.0
+}

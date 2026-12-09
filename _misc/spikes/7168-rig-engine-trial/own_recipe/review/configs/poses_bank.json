@@ -1,0 +1,44 @@
+{
+ "poses": {
+  "bank_posY30": {
+   "mirror": true,
+   "ops": [
+    {
+     "op": "bank",
+     "side": "L",
+     "deg": 30
+    }
+   ]
+  },
+  "bank_negY30": {
+   "mirror": true,
+   "ops": [
+    {
+     "op": "bank",
+     "side": "L",
+     "deg": -30
+    }
+   ]
+  },
+  "bank_posY80": {
+   "mirror": true,
+   "ops": [
+    {
+     "op": "bank",
+     "side": "L",
+     "deg": 80
+    }
+   ]
+  },
+  "bank_negY80": {
+   "mirror": true,
+   "ops": [
+    {
+     "op": "bank",
+     "side": "L",
+     "deg": -80
+    }
+   ]
+  }
+ }
+}

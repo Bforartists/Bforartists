@@ -1,0 +1,10 @@
+{
+ "round": 2,
+ "row": "ref_chains",
+ "pid": 36728,
+ "returncode": 0,
+ "wall_s": 56.5,
+ "cpu_percent_before": 8.5,
+ "started": "12:58:39",
+ "output_exists": true
+}

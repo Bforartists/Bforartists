@@ -1,0 +1,259 @@
+{
+ "id": "arp__hand_realistic",
+ "armature": "ARP RIG Hand - Realistic",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "ik",
+   "drag": 0,
+   "set": [
+    {
+     "path": "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]",
+     "value": 0.0
+    }
+   ],
+   "controls": [
+    {
+     "bone": "c_hand_ik.l",
+     "channel": "location",
+     "axis": "Y",
+     "amount": -0.01
+    },
+    {
+     "bone": "c_hand_ik.l",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.01
+    },
+    {
+     "bone": "c_hand_ik.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "c_arms_pole.l",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.01
+    },
+    {
+     "bone": "c_index1.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_index2.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_index3.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_middle1.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_middle2.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_middle3.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_ring1.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_ring2.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_ring3.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_pinky1.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_pinky2.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_pinky3.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_thumb1.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_thumb2.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_thumb3.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    }
+   ]
+  },
+  {
+   "name": "fk",
+   "drag": 0,
+   "set": [
+    {
+     "path": "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]",
+     "value": 1.0
+    }
+   ],
+   "controls": [
+    {
+     "bone": "c_arm_fk.l",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 25
+    },
+    {
+     "bone": "c_forearm_fk.l",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 25
+    },
+    {
+     "bone": "c_hand_fk.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "c_index1.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_index2.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_index3.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_middle1.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_middle2.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_middle3.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_ring1.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_ring2.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_ring3.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_pinky1.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_pinky2.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_pinky3.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_thumb1.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_thumb2.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    },
+    {
+     "bone": "c_thumb3.l",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -35
+    }
+   ]
+  }
+ ],
+ "rebuild": {
+  "engine": "arp",
+  "ref_bone": "arm_ref.l",
+  "factor": 1.1
+ }
+}

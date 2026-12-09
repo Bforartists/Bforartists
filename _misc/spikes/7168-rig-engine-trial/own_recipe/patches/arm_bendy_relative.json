@@ -1,0 +1,34 @@
+{
+ "only_parts": [
+  "arm_L"
+ ],
+ "remove_bones": [
+  "DEF-upper_arm.twist{s}",
+  "DEF-forearm.twist{s}"
+ ],
+ "set_bone": {
+  "DEF-upper_arm{s}": {
+   "tail": "elbow",
+   "set": {
+    "bbone_segments": 8,
+    "bbone_handle_type_end": "RELATIVE",
+    "bbone_custom_handle_end": "bone:DEF-forearm{s}",
+    "bbone_handle_use_scale_end": [
+     false,
+     false,
+     false
+    ],
+    "bbone_handle_use_ease_end": false
+   }
+  },
+  "DEF-forearm{s}": {
+   "tail": "wrist",
+   "set": {
+    "bbone_segments": 8,
+    "bbone_handle_type_end": "RELATIVE",
+    "bbone_custom_handle_end": "bone:DEF-hand{s}",
+    "bbone_handle_use_ease_end": false
+   }
+  }
+ }
+}

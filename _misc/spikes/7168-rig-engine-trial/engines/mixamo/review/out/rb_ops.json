@@ -1,0 +1,58 @@
+{
+ "mode": [
+  "ops",
+  "out/rb_ops.json"
+ ],
+ "addon": true,
+ "make_rig_poll_on_finished_rig": false,
+ "mr_operators": [
+  "apply_shape",
+  "bake_anim",
+  "edit_custom_shape",
+  "export_gltf",
+  "fix_fk_foot_setup",
+  "import_anim_to_rig",
+  "make_rig",
+  "reconnect_rig",
+  "update",
+  "zero_out"
+ ],
+ "pose_mr_operators": [
+  "mr_arm_fk_to_ik_",
+  "mr_arm_ik_to_fk_",
+  "mr_bake_arm_fk_to_ik",
+  "mr_bake_arm_ik_to_fk",
+  "mr_bake_leg_fk_to_ik",
+  "mr_bake_leg_ik_to_fk",
+  "mr_leg_fk_to_ik_",
+  "mr_leg_ik_to_fk_",
+  "mr_switch_snap",
+  "mr_switch_snap_anim",
+  "mr_switch_snap_no_key",
+  "mr_use_local_keying"
+ ],
+ "remove_like": [],
+ "before_zero_out": {
+  "bones": 98,
+  "constraints": 84,
+  "drivers": 100,
+  "action": "MX RIG BIPED LightAction",
+  "widget_objects": 23,
+  "objects": 25,
+  "mr_control_rig": true
+ },
+ "zero_out_result": [
+  "FINISHED"
+ ],
+ "after_zero_out": {
+  "bones": 98,
+  "constraints": 84,
+  "drivers": 0,
+  "action": null,
+  "widget_objects": 23,
+  "objects": 25,
+  "mr_control_rig": true
+ },
+ "action_users_after_zero_out": 0,
+ "leftupleg_FK_follow_influence_after_zero_out_with_switch_set_to_0": 1.0
+}

@@ -1,0 +1,10 @@
+{
+ "round": 3,
+ "row": "cloudrig_light_leg",
+ "pid": 44544,
+ "returncode": 0,
+ "wall_s": 20.8,
+ "cpu_percent_before": 6.7,
+ "started": "13:40:04",
+ "output_exists": true
+}

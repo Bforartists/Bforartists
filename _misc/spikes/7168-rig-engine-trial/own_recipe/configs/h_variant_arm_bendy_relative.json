@@ -1,0 +1,74 @@
+{
+ "id": "own2__arm_bendy_relative",
+ "armature": "own2 arm_bendy_relative",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "ik",
+   "drag": 0,
+   "set": [
+    {
+     "path": "pose.bones[\"ik_hand\"][\"ik\"]",
+     "value": 1.0
+    }
+   ],
+   "controls": [
+    {
+     "bone": "ik_hand",
+     "channel": "location",
+     "axis": "Y",
+     "amount": -0.15
+    },
+    {
+     "bone": "ik_hand",
+     "channel": "location",
+     "axis": "X",
+     "amount": -0.1
+    },
+    {
+     "bone": "ik_hand",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 25
+    },
+    {
+     "bone": "ik_arm_pole",
+     "channel": "location",
+     "axis": "Y",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "name": "fk",
+   "drag": 1,
+   "set": [
+    {
+     "path": "pose.bones[\"ik_hand\"][\"ik\"]",
+     "value": 0.0
+    }
+   ],
+   "controls": [
+    {
+     "bone": "fk_upper_arm",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "fk_forearm",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "fk_hand",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    }
+   ]
+  }
+ ]
+}

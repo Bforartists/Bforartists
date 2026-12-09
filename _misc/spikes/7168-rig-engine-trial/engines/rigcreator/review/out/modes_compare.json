@@ -1,0 +1,637 @@
+{
+ "columns": "max mm, max deg, bones over 0.1 mm, worst bone",
+ "pose_vs_addon": {
+  "rest": {
+   "addon_vs_off": [
+    0.444,
+    1.841,
+    8,
+    "def_arm_DOWN_R.001"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  },
+  "ik": {
+   "addon_vs_off": [
+    254.607,
+    81.782,
+    173,
+    "def_arm_DOWN_R.001"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  },
+  "fk": {
+   "addon_vs_off": [
+    72.945,
+    81.782,
+    115,
+    "def_subeyebrows_L.003"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  },
+  "arm_follow_0": {
+   "addon_vs_off": [
+    101.191,
+    38.621,
+    173,
+    "def_subeyebrows_L.003"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  },
+  "arm_follow_1": {
+   "addon_vs_off": [
+    167.418,
+    38.621,
+    173,
+    "def_middle_finger_L.004"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  },
+  "arm_follow_2": {
+   "addon_vs_off": [
+    193.426,
+    38.621,
+    173,
+    "def_middle_finger_R.004"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  },
+  "arm_follow_3": {
+   "addon_vs_off": [
+    101.191,
+    38.621,
+    133,
+    "def_subeyebrows_L.003"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  },
+  "arm_follow_4": {
+   "addon_vs_off": [
+    101.191,
+    38.621,
+    133,
+    "def_subeyebrows_L.003"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  },
+  "leg_follow_0": {
+   "addon_vs_off": [
+    145.476,
+    15.0,
+    20,
+    "def_feet_L.003"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  },
+  "leg_follow_1": {
+   "addon_vs_off": [
+    242.113,
+    15.002,
+    15,
+    "def_feet_L.003"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  },
+  "leg_follow_2": {
+   "addon_vs_off": [
+    0.444,
+    1.841,
+    10,
+    "def_arm_DOWN_R.001"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  },
+  "eyes_0": {
+   "addon_vs_off": [
+    0.444,
+    1.841,
+    8,
+    "def_arm_DOWN_R.001"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  },
+  "eyes_1": {
+   "addon_vs_off": [
+    0.444,
+    1.841,
+    8,
+    "def_arm_DOWN_R.001"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  },
+  "eyes_2": {
+   "addon_vs_off": [
+    12.323,
+    51.591,
+    20,
+    "def_eyelids_UP_L.003"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  },
+  "ik_pole_off": {
+   "addon_vs_off": [
+    254.617,
+    81.782,
+    173,
+    "def_arm_DOWN_R.001"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  },
+  "ik_far_stretch_on": {
+   "addon_vs_off": [
+    499.908,
+    33.813,
+    33,
+    "def_feet_L.003"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  },
+  "ik_far_stretch_off": {
+   "addon_vs_off": [
+    449.957,
+    33.654,
+    33,
+    "def_feet_L.003"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  },
+  "fingers_master_ik": {
+   "addon_vs_off": [
+    0.444,
+    1.841,
+    8,
+    "def_arm_DOWN_R.001"
+   ],
+   "addon_vs_standin": [
+    0.004,
+    0.011,
+    0,
+    "def_middle_finger_L.004"
+   ],
+   "addon_vs_rawpath": [
+    0.004,
+    0.011,
+    0,
+    "def_middle_finger_L.004"
+   ]
+  },
+  "ik_pole_follow_toggled": {
+   "addon_vs_off": [
+    254.607,
+    81.782,
+    173,
+    "def_arm_DOWN_R.001"
+   ],
+   "addon_vs_standin": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "addon_vs_rawpath": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  }
+ },
+ "switch_effect_within_mode": {
+  "addon": {
+   "arm_follow_0_vs_1": [
+    99.983,
+    12.174,
+    46,
+    "def_ring_finger_R.003"
+   ],
+   "arm_follow_1_vs_4": [
+    167.414,
+    27.052,
+    46,
+    "def_middle_finger_L.004"
+   ],
+   "leg_follow_0_vs_1": [
+    99.976,
+    8.31,
+    12,
+    "def_feet_L.002"
+   ],
+   "leg_follow_0_vs_2": [
+    145.472,
+    15.0,
+    12,
+    "def_feet_L.003"
+   ],
+   "eyes_0_vs_2": [
+    12.323,
+    51.591,
+    12,
+    "def_eyelids_UP_L.003"
+   ],
+   "eyes_1_vs_2": [
+    12.323,
+    51.591,
+    12,
+    "def_eyelids_UP_L.003"
+   ],
+   "pole_on_vs_off": [
+    59.533,
+    14.988,
+    12,
+    "def_leg_DOWN_L.001"
+   ],
+   "stretch_on_vs_off_far": [
+    499.111,
+    0.167,
+    29,
+    "def_middle_finger_L.004"
+   ],
+   "fingers_master_vs_rest": [
+    0.004,
+    0.011,
+    0,
+    "def_middle_finger_L.004"
+   ],
+   "pole_follow_toggle_vs_ik": [
+    91.216,
+    23.195,
+    6,
+    "def_leg_DOWN_L.001"
+   ]
+  },
+  "standin": {
+   "arm_follow_0_vs_1": [
+    99.983,
+    12.174,
+    46,
+    "def_ring_finger_R.003"
+   ],
+   "arm_follow_1_vs_4": [
+    167.414,
+    27.052,
+    46,
+    "def_middle_finger_L.004"
+   ],
+   "leg_follow_0_vs_1": [
+    99.976,
+    8.31,
+    12,
+    "def_feet_L.002"
+   ],
+   "leg_follow_0_vs_2": [
+    145.472,
+    15.0,
+    12,
+    "def_feet_L.003"
+   ],
+   "eyes_0_vs_2": [
+    12.323,
+    51.591,
+    12,
+    "def_eyelids_UP_L.003"
+   ],
+   "eyes_1_vs_2": [
+    12.323,
+    51.591,
+    12,
+    "def_eyelids_UP_L.003"
+   ],
+   "pole_on_vs_off": [
+    59.533,
+    14.988,
+    12,
+    "def_leg_DOWN_L.001"
+   ],
+   "stretch_on_vs_off_far": [
+    499.111,
+    0.167,
+    29,
+    "def_middle_finger_L.004"
+   ],
+   "fingers_master_vs_rest": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "pole_follow_toggle_vs_ik": [
+    91.216,
+    23.195,
+    6,
+    "def_leg_DOWN_L.001"
+   ]
+  },
+  "rawpath": {
+   "arm_follow_0_vs_1": [
+    99.983,
+    12.174,
+    46,
+    "def_ring_finger_R.003"
+   ],
+   "arm_follow_1_vs_4": [
+    167.414,
+    27.052,
+    46,
+    "def_middle_finger_L.004"
+   ],
+   "leg_follow_0_vs_1": [
+    99.976,
+    8.31,
+    12,
+    "def_feet_L.002"
+   ],
+   "leg_follow_0_vs_2": [
+    145.472,
+    15.0,
+    12,
+    "def_feet_L.003"
+   ],
+   "eyes_0_vs_2": [
+    12.323,
+    51.591,
+    12,
+    "def_eyelids_UP_L.003"
+   ],
+   "eyes_1_vs_2": [
+    12.323,
+    51.591,
+    12,
+    "def_eyelids_UP_L.003"
+   ],
+   "pole_on_vs_off": [
+    59.533,
+    14.988,
+    12,
+    "def_leg_DOWN_L.001"
+   ],
+   "stretch_on_vs_off_far": [
+    499.111,
+    0.167,
+    29,
+    "def_middle_finger_L.004"
+   ],
+   "fingers_master_vs_rest": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "pole_follow_toggle_vs_ik": [
+    91.216,
+    23.195,
+    6,
+    "def_leg_DOWN_L.001"
+   ]
+  },
+  "off": {
+   "arm_follow_0_vs_1": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "arm_follow_1_vs_4": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "leg_follow_0_vs_1": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "leg_follow_0_vs_2": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "eyes_0_vs_2": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "eyes_1_vs_2": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "pole_on_vs_off": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "stretch_on_vs_off_far": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "fingers_master_vs_rest": [
+    0,
+    0.0,
+    0,
+    null
+   ],
+   "pole_follow_toggle_vs_ik": [
+    0,
+    0.0,
+    0,
+    null
+   ]
+  }
+ },
+ "rewritten_paths": 250,
+ "group_after_differs_addon_vs_standin": {}
+}

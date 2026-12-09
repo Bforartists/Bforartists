@@ -1,0 +1,51 @@
+{
+ "steps": "123",
+ "changes": [
+  {
+   "childof_to_parent": [
+    [
+     "Ctrl_Foot_IK_Left",
+     "Ctrl_Master"
+    ],
+    [
+     "Ctrl_LegPole_IK_Left",
+     "Ctrl_Foot_IK_Left"
+    ]
+   ]
+  },
+  {
+   "shape_drivers_removed": 27
+  },
+  {
+   "copyloc_to_parent": [
+    {
+     "bone": "Foot_IK_Left",
+     "head_tail": 1.0,
+     "foot_head_vs_shin_tail_mm": 0.0726
+    }
+   ]
+  }
+ ],
+ "deform_change_per_state": [
+  [
+   0.0725,
+   0.0
+  ],
+  [
+   0.0745,
+   0.0
+  ],
+  [
+   0.0,
+   0.0
+  ]
+ ],
+ "states": [
+  "IK config",
+  "IK config + master moved/turned + foot roll + foot turned and scaled 1.1",
+  "FK config + same extras"
+ ],
+ "bones": 31,
+ "constraints": 25,
+ "drivers": 5
+}

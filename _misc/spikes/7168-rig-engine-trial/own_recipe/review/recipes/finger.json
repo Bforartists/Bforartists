@@ -1,0 +1,9 @@
+{"part": "finger", "format": 2, "doc": "Reviewer's part: three FK deform joints, nothing else.",
+ "landmarks": ["j0", "j1", "j2", "j3"], "sockets": {"hand": "parent of the first joint"},
+ "derive": {"dirf": "norm(j3 - j0)", "hinge": "norm(cross(V(0,0,1), dirf))"},
+ "bones": [
+  {"name": "DEF-f1{s}", "head": "j0", "tail": "j1", "parent": "@hand", "deform": true, "coll": "FK"},
+  {"name": "DEF-f2{s}", "head": "j1", "tail": "j2", "parent": "DEF-f1{s}", "connect": true, "deform": true, "coll": "FK"},
+  {"name": "DEF-f3{s}", "head": "j2", "tail": "j3", "parent": "DEF-f2{s}", "connect": true, "deform": true, "coll": "FK"}
+ ],
+ "constraints": []}

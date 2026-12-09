@@ -1,0 +1,101 @@
+{
+ "id": "rigify__biped_light",
+ "texts": {
+  "RIG BIPED Light_ui.py": {
+   "use_module": true,
+   "lines": 1995
+  },
+  "RIG BIPED Light_ui.py.001": {
+   "use_module": true,
+   "lines": 1995
+  }
+ },
+ "autoexec_in_this_session": false,
+ "rigify_registered_at_start": false,
+ "variants": {
+  "ik": {
+   "pose_vs_rest_mm": 229.907,
+   "on_vs_off": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "unmatched": []
+   },
+   "off_again_vs_off": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "unmatched": []
+   },
+   "control_moves_world_mm": {
+    "torso Z": [
+     0.0,
+     0.0,
+     50.0
+    ],
+    "hand_ik.L X": [
+     150.0,
+     0.0,
+     0.0
+    ],
+    "hand_ik.R X": [
+     -150.0,
+     0.0,
+     0.0
+    ],
+    "foot_ik.L Z": [
+     0.0,
+     0.0,
+     150.0
+    ],
+    "foot_ik.R Z": [
+     0.0,
+     0.0,
+     100.0
+    ],
+    "upper_arm_ik_target.L Y": [
+     -177.4,
+     158.2,
+     238.9
+    ],
+    "upper_arm_ik_target.R Y": [
+     -146.7,
+     -69.4,
+     168.9
+    ],
+    "thigh_ik_target.L X": [
+     313.5,
+     101.1,
+     50.0
+    ],
+    "thigh_ik_target.R X": [
+     325.6,
+     9.4,
+     50.0
+    ]
+   },
+   "locked_channels_keyed": [],
+   "controls_without_effect": []
+  },
+  "fk": {
+   "pose_vs_rest_mm": 694.858,
+   "on_vs_off": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "unmatched": []
+   },
+   "off_again_vs_off": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "unmatched": []
+   },
+   "control_moves_world_mm": {
+    "torso Z": [
+     0.0,
+     0.0,
+     50.0
+    ]
+   },
+   "locked_channels_keyed": [],
+   "controls_without_effect": []
+  }
+ }
+}

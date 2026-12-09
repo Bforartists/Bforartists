@@ -1,0 +1,6 @@
+hops~tpb upd engine-bootstrap 95%: [0.23, 0.88]  n=2999
+drv~tpb upd engine-bootstrap 95%: [0.46, 0.91]  n=2999
+hops|bones upd engine-bootstrap 95%: [-0.26, 0.78]  n=2950
+drv|bones upd engine-bootstrap 95%: [0.43, 0.87]  n=2950
+hops|bones,drv upd engine-bootstrap 95%: [-0.67, 0.42]  n=2950
+drv|bones,hops upd engine-bootstrap 95%: [0.41, 0.84]  n=2950

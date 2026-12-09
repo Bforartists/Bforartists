@@ -1,0 +1,100 @@
+{
+ "id": "rigify__leg_single",
+ "armature": "RIG LEG Single",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "ik",
+   "set": [
+    {
+     "path": "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]",
+     "value": true
+    }
+   ],
+   "drag": 0,
+   "controls": [
+    {
+     "bone": "foot_ik.L",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.15
+    },
+    {
+     "bone": "foot_ik.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "toe_ik.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "foot_heel_ik.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "foot_spin_ik.L",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 20
+    },
+    {
+     "bone": "thigh_ik_target.L",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "name": "fk",
+   "set": [
+    {
+     "path": "pose.bones[\"thigh_parent.L\"][\"IK_FK\"]",
+     "value": 1.0
+    }
+   ],
+   "drag": 1,
+   "controls": [
+    {
+     "bone": "thigh_fk.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "shin_fk.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "foot_fk.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "toe_fk.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  }
+ ],
+ "rebuild": {
+  "engine": "rigify",
+  "metarig": "META LEG Single",
+  "lengthen_bone": "thigh.L",
+  "factor": 1.1,
+  "rename_to": "upper_leg.L",
+  "add_parent": "foot.L"
+ }
+}

@@ -1,0 +1,471 @@
+{
+ "id": "rigify__quad_dog",
+ "variant_used": "ik",
+ "blender": "5.4.0 Alpha",
+ "base_keyed": {
+  "action_before": {
+   "name": "RIG QUAD DogAction",
+   "users": 1,
+   "fake_user": false,
+   "nla_tracks": 0
+  },
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG QUAD DogAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"thigh_parent.R\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.R\"][\"pole_vector\"]": false
+  },
+  "operator_ms_first_press_after_edit": 165.6,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 87,
+   "resolve": 87
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.002,
+   "deform_deg": 0.0,
+   "mesh_mm": 40.633
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.002,
+   "deform_deg": 0.0,
+   "mesh_mm": 40.633
+  },
+  "operator_ms_3_presses_unchanged_metarig": [
+   172.0,
+   172.6,
+   178.7
+  ],
+  "actions_in_saved_file": []
+ },
+ "base_static": {
+  "action_before": {
+   "name": "RIG QUAD DogAction",
+   "users": 1,
+   "fake_user": false,
+   "nla_tracks": 0
+  },
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG QUAD DogAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"thigh_parent.R\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.R\"][\"pole_vector\"]": false
+  },
+  "operator_ms_first_press_after_edit": 171.1,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 83,
+   "resolve": 83
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 29.821,
+   "deform_deg": 16.627,
+   "mesh_mm": 40.633
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.002,
+   "deform_deg": 0.0,
+   "mesh_mm": 40.633
+  },
+  "actions_in_saved_file": []
+ },
+ "fake_user": {
+  "action_before": {
+   "name": "RIG QUAD DogAction",
+   "users": 2,
+   "fake_user": true,
+   "nla_tracks": 0
+  },
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG QUAD DogAction"
+  ],
+  "action_users": 1,
+  "action_fake_user": true,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"thigh_parent.R\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.R\"][\"pole_vector\"]": false
+  },
+  "operator_ms_first_press_after_edit": 168.8,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 87,
+   "resolve": 87
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.002,
+   "deform_deg": 0.0,
+   "mesh_mm": 40.633
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.002,
+   "deform_deg": 0.0,
+   "mesh_mm": 40.633
+  },
+  "actions_in_saved_file": [
+   "RIG QUAD DogAction"
+  ]
+ },
+ "nla_strip": {
+  "action_before": {
+   "name": "RIG QUAD DogAction",
+   "users": 1,
+   "fake_user": false,
+   "nla_tracks": 1
+  },
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG QUAD DogAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"thigh_parent.R\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.R\"][\"pole_vector\"]": false
+  },
+  "operator_ms_first_press_after_edit": 165.0,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 87,
+   "resolve": 87
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.002,
+   "deform_deg": 0.0,
+   "mesh_mm": 40.633
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.002,
+   "deform_deg": 0.0,
+   "mesh_mm": 40.633
+  },
+  "actions_in_saved_file": []
+ },
+ "nla_fake": {
+  "action_before": {
+   "name": "RIG QUAD DogAction",
+   "users": 2,
+   "fake_user": true,
+   "nla_tracks": 1
+  },
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG QUAD DogAction"
+  ],
+  "action_users": 1,
+  "action_fake_user": true,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"thigh_parent.R\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.R\"][\"pole_vector\"]": false
+  },
+  "operator_ms_first_press_after_edit": 181.6,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 87,
+   "resolve": 87
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.002,
+   "deform_deg": 0.0,
+   "mesh_mm": 40.633
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.002,
+   "deform_deg": 0.0,
+   "mesh_mm": 40.633
+  },
+  "actions_in_saved_file": [
+   "RIG QUAD DogAction"
+  ]
+ },
+ "weights_painted": {
+  "painted_group": "DEF-thigh.L",
+  "painted_verts": 30,
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG QUAD DogAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"thigh_parent.R\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.R\"][\"pole_vector\"]": false
+  },
+  "operator_ms_first_press_after_edit": 163.9,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 87,
+   "resolve": 87
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.002,
+   "deform_deg": 0.0,
+   "mesh_mm": 40.633
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.002,
+   "deform_deg": 0.0,
+   "mesh_mm": 40.633
+  },
+  "weights_before_vs_after": {
+   "RGF QUAD Dog": {
+    "entries_before": 1594,
+    "entries_after": 1594,
+    "entries_different": 0,
+    "groups_same_list": true
+   }
+  },
+  "actions_in_saved_file": []
+ },
+ "length_edit": {
+  "metarig_bone_length_m": [
+   0.1453,
+   0.1599
+  ],
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG QUAD DogAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"thigh_parent.R\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.R\"][\"pole_vector\"]": false
+  },
+  "operator_ms_first_press_after_edit": 180.4,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 87,
+   "resolve": 87
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 17.284,
+   "deform_deg": 4.322,
+   "mesh_mm": 40.633
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 17.284,
+   "deform_deg": 4.322,
+   "mesh_mm": 40.633
+  },
+  "bone_names_identical": true,
+  "weights_before_vs_after": {
+   "RGF QUAD Dog": {
+    "entries_before": 1594,
+    "entries_after": 1594,
+    "entries_different": 0,
+    "groups_same_list": true
+   }
+  },
+  "actions_in_saved_file": []
+ },
+ "rename_bone": {
+  "renamed": [
+   "thigh.L",
+   "upper_leg.L"
+  ],
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG QUAD DogAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": "ERR",
+   "pose.bones[\"thigh_parent.R\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.R\"][\"pole_vector\"]": false
+  },
+  "operator_ms_first_press_after_edit": 233.9,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 87,
+   "resolve": 83
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 25.712,
+   "deform_deg": 10.786,
+   "mesh_mm": 71.227
+  },
+  "mode_property_paths_unresolved": 1,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 25.712,
+   "deform_deg": 10.786,
+   "mesh_mm": 71.227
+  },
+  "bones_removed": [
+   "DEF-thigh.L",
+   "DEF-thigh.L.001",
+   "MCH-thigh_ik.L",
+   "MCH-thigh_ik2.L",
+   "MCH-thigh_ik2_target.L",
+   "MCH-thigh_ik_swing.L",
+   "MCH-thigh_ik_target.L",
+   "MCH-thigh_ik_target.parent.L",
+   "MCH-thigh_parent.L",
+   "MCH-thigh_parent_widget.L",
+   "MCH-thigh_tweak.L",
+   "MCH-thigh_tweak.L.001",
+   "ORG-thigh.L",
+   "VIS_thigh_ik_pole.L",
+   "thigh_fk.L",
+   "thigh_ik.L",
+   "thigh_ik_target.L",
+   "thigh_parent.L",
+   "thigh_tweak.L",
+   "thigh_tweak.L.001"
+  ],
+  "bones_added": [
+   "DEF-upper_leg.L",
+   "DEF-upper_leg.L.001",
+   "MCH-upper_leg_ik.L",
+   "MCH-upper_leg_ik2.L",
+   "MCH-upper_leg_ik2_target.L",
+   "MCH-upper_leg_ik_swing.L",
+   "MCH-upper_leg_ik_target.L",
+   "MCH-upper_leg_ik_target.parent.L",
+   "MCH-upper_leg_parent.L",
+   "MCH-upper_leg_parent_widget.L",
+   "MCH-upper_leg_tweak.L",
+   "MCH-upper_leg_tweak.L.001",
+   "ORG-upper_leg.L",
+   "VIS_upper_leg_ik_pole.L",
+   "upper_leg_fk.L",
+   "upper_leg_ik.L",
+   "upper_leg_ik_target.L",
+   "upper_leg_parent.L",
+   "upper_leg_tweak.L",
+   "upper_leg_tweak.L.001"
+  ],
+  "n_removed": 20,
+  "n_added": 20,
+  "orphan_vertex_groups": {
+   "RGF QUAD Dog": {
+    "groups_without_bone": [
+     "DEF-thigh.L",
+     "DEF-thigh.L.001"
+    ],
+    "weight_entries_lost": 76
+   }
+  },
+  "weights_before_vs_after": {
+   "RGF QUAD Dog": {
+    "entries_before": 1594,
+    "entries_after": 1594,
+    "entries_different": 0,
+    "groups_same_list": true
+   }
+  },
+  "actions_in_saved_file": []
+ },
+ "add_bone": {
+  "same_object": true,
+  "action_assigned": false,
+  "animation_data_exists": true,
+  "nla_tracks": 0,
+  "actions_in_file": [
+   "RIG QUAD DogAction"
+  ],
+  "action_users": 0,
+  "action_fake_user": false,
+  "props_now": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"thigh_parent.R\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"front_thigh_parent.R\"][\"pole_vector\"]": false
+  },
+  "operator_ms_first_press_after_edit": 186.7,
+  "operator_result": "{'FINISHED'}",
+  "fcurves_resolve": {
+   "fcurves": 87,
+   "resolve": 87
+  },
+  "after_reassign_props_not_restored": {
+   "deform_mm": 0.002,
+   "deform_deg": 0.0,
+   "mesh_mm": 40.633
+  },
+  "mode_property_paths_unresolved": 0,
+  "after_reassign_props_restored_by_hand": {
+   "deform_mm": 0.002,
+   "deform_deg": 0.0,
+   "mesh_mm": 40.633
+  },
+  "bones_added": [
+   "DEF-extra_bone",
+   "ORG-extra_bone",
+   "extra_bone"
+  ],
+  "bones_removed": [],
+  "weights_before_vs_after": {
+   "RGF QUAD Dog": {
+    "entries_before": 1594,
+    "entries_after": 1594,
+    "entries_different": 0,
+    "groups_same_list": true
+   }
+  },
+  "new_bone_has_vertex_group": [
+   false
+  ],
+  "new_bone_deform": {
+   "DEF-extra_bone": true,
+   "ORG-extra_bone": false,
+   "extra_bone": false
+  },
+  "actions_in_saved_file": []
+ }
+}

@@ -1,0 +1,144 @@
+{
+ "id": "arp__leg_single",
+ "case": "delete_bone",
+ "variant": "ik",
+ "addon_enabled": true,
+ "enable_ms": 82.4,
+ "before": {
+  "counts": {
+   "bones": 85,
+   "deform": 21,
+   "ref": 21,
+   "constraints": 59,
+   "ik": 2,
+   "drivers": 53,
+   "bbone_bones": 7
+  },
+  "action": "ARP RIG LEG SingleAction",
+  "users": 1,
+  "fcurves": 13
+ },
+ "steps": [],
+ "edits": {
+  "rot_mode": [
+   "c_leg_pole.l",
+   "XYZ",
+   "QUATERNION"
+  ],
+  "bbone_segments": [
+   "leg_stretch.l",
+   1,
+   4
+  ],
+  "deleted_constraint": [
+   "foot.l",
+   "locIK",
+   "COPY_LOCATION"
+  ],
+  "driver_changed": [
+   "pose.bones[\"foot.l\"].constraints[\"locIK\"].influence",
+   0,
+   "var",
+   "var*0.5"
+  ],
+  "deleted_mech_bone": "leg_ik_nostr.l"
+ },
+ "press": {
+  "result": "None",
+  "error": "add-on raised a Python error inside Match to Rig (traceback removed): AttributeError: 'NoneType' object has no attribute 'roll' (a bone the add-on expects is missing)",
+  "ms": 21.1
+ },
+ "kept_after_press": {
+  "rot_mode": "XYZ",
+  "shape_scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "lock_rot_y": false,
+  "bbone_segments": 1,
+  "ik_stretch": 0.993,
+  "deleted_constraint_back": true,
+  "driver_expr": "var",
+  "deleted_mech_bone_back": false,
+  "user_bone_kept": true
+ },
+ "after": {
+  "same_object": true,
+  "action_assigned": true,
+  "action_users": 1,
+  "counts": {
+   "bones": 85,
+   "deform": 22,
+   "ref": 21,
+   "constraints": 58,
+   "ik": 1,
+   "drivers": 52,
+   "bbone_bones": 7
+  },
+  "fcurves_total_unresolved": [
+   13,
+   0,
+   []
+  ],
+  "switch_at_f21_before_after": {
+   "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ]
+  },
+  "deform_gone": [],
+  "deform_new": [
+   "user_extra"
+  ],
+  "deform_pose_vs_before": {
+   "max_mm": 568.0948,
+   "max_deg": 114.5778,
+   "names_missing_or_new": [],
+   "n_missing_or_new": 0,
+   "worst": [
+    [
+     "foot.l",
+     568.095,
+     18.924
+    ],
+    [
+     "c_toes_ring2.l",
+     556.767,
+     0.04
+    ],
+    [
+     "c_toes_ring1.l",
+     556.767,
+     0.04
+    ],
+    [
+     "c_toes_ring3.l",
+     556.767,
+     0.04
+    ],
+    [
+     "c_toes_pinky2.l",
+     556.767,
+     0
+    ]
+   ]
+  },
+  "mesh_vs_before_f21_mm": null,
+  "weights": {
+   "ARP LEG Single": {
+    "entries_before": 374,
+    "entries_after": 374,
+    "changed": 0,
+    "groups_before": 18,
+    "groups_after": 18,
+    "groups_gone": [],
+    "groups_new": []
+   }
+  },
+  "actions_in_saved_copy": [
+   "ARP RIG LEG SingleAction"
+  ],
+  "rest_deform_joint_move_mm_max": 0.0
+ }
+}

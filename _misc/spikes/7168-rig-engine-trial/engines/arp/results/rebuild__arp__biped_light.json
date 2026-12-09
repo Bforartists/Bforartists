@@ -1,0 +1,327 @@
+{
+ "id": "arp__biped_light",
+ "steps": [
+  {
+   "ik__keyed_props": {
+    "action": "ARP RIG BIPED LightAction",
+    "users_before": 1,
+    "fake_user_before": false,
+    "fcurves_before": 58,
+    "result": "{'FINISHED'}",
+    "error": null,
+    "operator_ms": 839.6,
+    "same_object": true,
+    "action_assigned_after": true,
+    "action_users_after": 1,
+    "switch_before": {
+     "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": 0.0,
+     "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]": 0.0,
+     "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": 0.0,
+     "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]": 0.0
+    },
+    "switch_after": {
+     "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": 0.0,
+     "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]": 0.0,
+     "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": 0.0,
+     "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]": 0.0
+    },
+    "actions_in_saved_copy": [
+     "ARP RIG BIPED LightAction"
+    ],
+    "after_reassign_mm_deg": [
+     0.0,
+     0.0
+    ],
+    "deform_names_missing_or_new": 0,
+    "mesh_max_move_mm_after_reassign": 0.009,
+    "weights_same": true,
+    "fcurves_total_unresolved": [
+     58,
+     0
+    ]
+   }
+  },
+  {
+   "ik__static_props": {
+    "action": "ARP RIG BIPED LightAction.001",
+    "users_before": 1,
+    "fake_user_before": false,
+    "fcurves_before": 54,
+    "result": "{'FINISHED'}",
+    "error": null,
+    "operator_ms": 827.6,
+    "same_object": true,
+    "action_assigned_after": true,
+    "action_users_after": 1,
+    "switch_before": {
+     "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": 0.0,
+     "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]": 0.0,
+     "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": 0.0,
+     "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]": 0.0
+    },
+    "switch_after": {
+     "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": 0.0,
+     "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]": 0.0,
+     "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": 0.0,
+     "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]": 0.0
+    },
+    "actions_in_saved_copy": [
+     "ARP RIG BIPED LightAction.001"
+    ],
+    "after_reassign_mm_deg": [
+     0.0,
+     0.0
+    ],
+    "deform_names_missing_or_new": 0,
+    "mesh_max_move_mm_after_reassign": 0.009,
+    "weights_same": true,
+    "fcurves_total_unresolved": [
+     54,
+     0
+    ]
+   }
+  },
+  {
+   "fk__keyed_props": {
+    "action": "ARP RIG BIPED LightAction.002",
+    "users_before": 1,
+    "fake_user_before": false,
+    "fcurves_before": 58,
+    "result": "{'FINISHED'}",
+    "error": null,
+    "operator_ms": 867.1,
+    "same_object": true,
+    "action_assigned_after": true,
+    "action_users_after": 1,
+    "switch_before": {
+     "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": 1.0,
+     "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]": 1.0,
+     "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": 1.0,
+     "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]": 1.0
+    },
+    "switch_after": {
+     "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": 1.0,
+     "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]": 1.0,
+     "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": 1.0,
+     "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]": 1.0
+    },
+    "actions_in_saved_copy": [
+     "ARP RIG BIPED LightAction.002"
+    ],
+    "after_reassign_mm_deg": [
+     0.0,
+     0.0
+    ],
+    "deform_names_missing_or_new": 0,
+    "mesh_max_move_mm_after_reassign": 0.01,
+    "weights_same": true,
+    "fcurves_total_unresolved": [
+     58,
+     0
+    ]
+   }
+  },
+  {
+   "fk__static_props": {
+    "action": "ARP RIG BIPED LightAction.003",
+    "users_before": 1,
+    "fake_user_before": false,
+    "fcurves_before": 54,
+    "result": "{'FINISHED'}",
+    "error": null,
+    "operator_ms": 841.5,
+    "same_object": true,
+    "action_assigned_after": true,
+    "action_users_after": 1,
+    "switch_before": {
+     "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": 1.0,
+     "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]": 1.0,
+     "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": 1.0,
+     "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]": 1.0
+    },
+    "switch_after": {
+     "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": 1.0,
+     "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]": 1.0,
+     "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": 1.0,
+     "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]": 1.0
+    },
+    "actions_in_saved_copy": [
+     "ARP RIG BIPED LightAction.003"
+    ],
+    "after_reassign_mm_deg": [
+     0.0,
+     0.0
+    ],
+    "deform_names_missing_or_new": 0,
+    "mesh_max_move_mm_after_reassign": 0.01,
+    "weights_same": true,
+    "fcurves_total_unresolved": [
+     54,
+     0
+    ]
+   }
+  }
+ ],
+ "before": {
+  "bones": 338,
+  "deform": 72,
+  "constraints": 256,
+  "drivers": 194,
+  "ref_bones": [
+   "root_ref.x",
+   "thigh_ref.l",
+   "leg_ref.l",
+   "foot_bank_01_ref.l",
+   "foot_bank_02_ref.l",
+   "foot_heel_ref.l",
+   "foot_ref.l",
+   "toes_ref.l",
+   "thigh_ref.r",
+   "leg_ref.r",
+   "foot_bank_01_ref.r",
+   "foot_bank_02_ref.r",
+   "foot_heel_ref.r",
+   "foot_ref.r",
+   "toes_ref.r",
+   "spine_01_ref.x",
+   "spine_02_ref.x",
+   "neck_ref.x",
+   "head_ref.x",
+   "shoulder_ref.r",
+   "arm_ref.r",
+   "forearm_ref.r",
+   "hand_ref.r",
+   "pinky1_base_ref.r",
+   "pinky1_ref.r",
+   "pinky2_ref.r",
+   "pinky3_ref.r",
+   "ring1_base_ref.r",
+   "ring1_ref.r",
+   "ring2_ref.r",
+   "ring3_ref.r",
+   "middle1_base_ref.r",
+   "middle1_ref.r",
+   "middle2_ref.r",
+   "middle3_ref.r",
+   "index1_base_ref.r",
+   "index1_ref.r",
+   "index2_ref.r",
+   "index3_ref.r",
+   "thumb1_ref.r",
+   "thumb2_ref.r",
+   "thumb3_ref.r",
+   "shoulder_ref.l",
+   "arm_ref.l",
+   "forearm_ref.l",
+   "hand_ref.l",
+   "pinky1_base_ref.l",
+   "pinky1_ref.l",
+   "pinky2_ref.l",
+   "pinky3_ref.l",
+   "ring1_base_ref.l",
+   "ring1_ref.l",
+   "ring2_ref.l",
+   "ring3_ref.l",
+   "middle1_base_ref.l",
+   "middle1_ref.l",
+   "middle2_ref.l",
+   "middle3_ref.l",
+   "index1_base_ref.l",
+   "index1_ref.l",
+   "index2_ref.l",
+   "index3_ref.l",
+   "thumb1_ref.l",
+   "thumb2_ref.l",
+   "thumb3_ref.l"
+  ]
+ },
+ "operator_ms_unchanged_rig": [
+  841.8,
+  859.9,
+  835.8
+ ],
+ "after_press": {
+  "bones": 338,
+  "deform": 72,
+  "constraints": 256,
+  "drivers": 194
+ },
+ "edit": {
+  "bone": "thigh_ref.l",
+  "length_before_m": 0.4252,
+  "length_after_m": 0.4677,
+  "moved_children": 6
+ },
+ "edit_result": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "operator_ms": 845.0,
+  "same_object": true,
+  "action_assigned_after": true,
+  "action_users_after": 1,
+  "deform_names_same": true,
+  "rest_joint_move_mm_max": 42.52,
+  "rest_joints_moved_over_1mm": 12,
+  "actions_in_saved_copy": [
+   "ARP RIG BIPED LightAction.004"
+  ],
+  "posed_deform_diff_mm_deg_vs_before_edit": [
+   45.0754,
+   1.9699
+  ],
+  "deform_names_missing_or_new": 0,
+  "worst_bones_mm_deg": [
+   [
+    "leg_stretch.r",
+    45.1,
+    0.8
+   ],
+   [
+    "leg_stretch.l",
+    45.1,
+    0.8
+   ],
+   [
+    "leg_twist.r",
+    43.8,
+    0.7
+   ],
+   [
+    "leg_twist.l",
+    43.8,
+    0.7
+   ],
+   [
+    "foot.r",
+    42.5,
+    0.0
+   ],
+   [
+    "foot.l",
+    42.5,
+    0.0
+   ]
+  ],
+  "weights_same_by_group_name": true,
+  "vertex_groups": {
+   "ARP BIPED Light": 67
+  },
+  "mesh_still_bound": [
+   [
+    "ARP BIPED Light",
+    [
+     [
+      "ARMATURE",
+      "ARP RIG BIPED Light"
+     ],
+     [
+      "SUBSURF",
+      null
+     ]
+    ],
+    "ARP RIG BIPED Light"
+   ]
+  ],
+  "posed_mesh_max_move_mm_vs_before_edit": 39.269
+ }
+}

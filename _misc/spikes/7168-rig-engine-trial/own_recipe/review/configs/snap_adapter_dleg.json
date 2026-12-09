@@ -1,0 +1,83 @@
+{
+ "armature": "own2r dleg",
+ "deform": [
+  "DEF-thigh",
+  "DEF-shin",
+  "DEF-tarsus",
+  "DEF-toe"
+ ],
+ "hip": "DEF-thigh",
+ "knee": "DEF-shin",
+ "ankle": "DEF-tarsus",
+ "ik_target": "ik_hock",
+ "fk_controls": [
+  "fk_thigh",
+  "fk_shin",
+  "fk_tarsus",
+  "fk_toe"
+ ],
+ "modes": {
+  "ik": [
+   {
+    "path": "pose.bones[\"ik_foot\"][\"ik\"]",
+    "value": 1.0
+   }
+  ],
+  "fk": [
+   {
+    "path": "pose.bones[\"ik_foot\"][\"ik\"]",
+    "value": 0.0
+   }
+  ]
+ },
+ "stretch": {
+  "off": [],
+  "on": []
+ },
+ "snap": {
+  "ik_to_fk": [
+   [
+    "fk_thigh",
+    "DEF-thigh"
+   ],
+   [
+    "fk_shin",
+    "DEF-shin"
+   ],
+   [
+    "fk_tarsus",
+    "DEF-tarsus"
+   ],
+   [
+    "fk_toe",
+    "DEF-toe"
+   ]
+  ],
+  "fk_to_ik": {
+   "matrix": [
+    [
+     "ik_foot",
+     "fk_toe",
+     null
+    ],
+    [
+     "ik_heel",
+     "fk_tarsus",
+     null
+    ],
+    [
+     "ik_toe",
+     "fk_toe",
+     null
+    ]
+   ],
+   "zero": [],
+   "pole": {
+    "control": "ik_leg_pole",
+    "knee": "fk_shin",
+    "hip": "fk_thigh",
+    "ankle": "fk_tarsus"
+   }
+  }
+ }
+}

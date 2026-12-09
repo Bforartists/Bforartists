@@ -1,0 +1,37 @@
+{
+ "ik_constraints": [
+  [
+   "ik_thigh.L.002",
+   "IK",
+   2,
+   true,
+   true,
+   false,
+   "cont_ik_thigh.L.004",
+   "cont_ik_thigh.L.003"
+  ]
+ ],
+ "ik_stretch_per_bone": {
+  "ik_thigh.L.001": 0.10000000149011612,
+  "ik_thigh.L.002": 0.10000000149011612,
+  "ik_thigh.L.003": 0.10000000149011612
+ },
+ "custom_props": {},
+ "drivers": 0,
+ "rest": {
+  "toe_tip_z_mm": 22.0,
+  "ankle_z_mm": 85.0,
+  "mesh_min_z_mm": -0.0
+ },
+ "foot_len_ankle_to_toe_tip_mm": 244.3,
+ "pitch_+25_local_X": {
+  "toe_tip_z_mm": -71.8,
+  "ankle_z_mm": 85.0,
+  "mesh_min_z_mm": -88.8
+ },
+ "pitch_-25_local_X": {
+  "toe_tip_z_mm": 127.6,
+  "ankle_z_mm": 85.0,
+  "mesh_min_z_mm": 3.4
+ }
+}

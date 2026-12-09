@@ -1,0 +1,57 @@
+{
+ "converted": [
+  [
+   "Ctrl_Foot_IK_Left",
+   "Ctrl_Master"
+  ],
+  [
+   "Ctrl_LegPole_IK_Left",
+   "Ctrl_Foot_IK_Left"
+  ],
+  [
+   "Ctrl_Foot_IK_Right",
+   "Ctrl_Master"
+  ],
+  [
+   "Ctrl_LegPole_IK_Right",
+   "Ctrl_Foot_IK_Right"
+  ],
+  [
+   "Ctrl_ArmPole_IK_Left",
+   "Ctrl_Hips"
+  ],
+  [
+   "Ctrl_Hand_IK_Left",
+   "Ctrl_Master"
+  ],
+  [
+   "Ctrl_ArmPole_IK_Right",
+   "Ctrl_Hips"
+  ],
+  [
+   "Ctrl_Hand_IK_Right",
+   "Ctrl_Master"
+  ]
+ ],
+ "shape_drivers_removed": true,
+ "drivers_left": 16,
+ "deform_change_per_state": [
+  [
+   0.0038,
+   0.0
+  ],
+  [
+   0.004,
+   0.0
+  ],
+  [
+   0.0,
+   0.0
+  ]
+ ],
+ "states": [
+  "IK config",
+  "IK config + master and hips moved",
+  "FK config + master and hips moved"
+ ]
+}

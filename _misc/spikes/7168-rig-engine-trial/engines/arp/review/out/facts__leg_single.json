@@ -1,0 +1,48 @@
+{
+ "pose_values_in_file": [],
+ "armature_modifiers": [
+  [
+   "ARP LEG Single",
+   [
+    [
+     "ARMATURE",
+     true,
+     true
+    ],
+    [
+     "SUBSURF",
+     null,
+     false
+    ]
+   ]
+  ]
+ ],
+ "deform_without_weights": [
+  "c_thigh_b.l",
+  "c_toes_pinky3.l",
+  "c_toes_thumb2.l",
+  "foot_heel_h.l"
+ ],
+ "weighted_not_deform": [],
+ "weighted_groups_not_bones": [
+  "root.x"
+ ],
+ "control_deform_with_weights": [
+  "c_toes_index1.l",
+  "c_toes_index2.l",
+  "c_toes_index3.l",
+  "c_toes_middle1.l",
+  "c_toes_middle2.l",
+  "c_toes_middle3.l",
+  "c_toes_pinky1.l",
+  "c_toes_pinky2.l",
+  "c_toes_ring1.l",
+  "c_toes_ring2.l",
+  "c_toes_ring3.l",
+  "c_toes_thumb1.l"
+ ],
+ "match_without_stand_ins": {
+  "bare": "{'FINISHED'}",
+  "viewport_only": "{'FINISHED'}"
+ }
+}

@@ -1,0 +1,56 @@
+{
+ "id": "rigify__leg_single",
+ "texts": {
+  "RIG LEG Single_ui.py": {
+   "use_module": true,
+   "lines": 1696
+  }
+ },
+ "autoexec_in_this_session": false,
+ "rigify_registered_at_start": false,
+ "variants": {
+  "ik": {
+   "pose_vs_rest_mm": 251.118,
+   "on_vs_off": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "unmatched": []
+   },
+   "off_again_vs_off": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "unmatched": []
+   },
+   "control_moves_world_mm": {
+    "foot_ik.L Z": [
+     0.0,
+     0.0,
+     150.0
+    ],
+    "thigh_ik_target.L X": [
+     100.0,
+     0.0,
+     0.0
+    ]
+   },
+   "locked_channels_keyed": [],
+   "controls_without_effect": []
+  },
+  "fk": {
+   "pose_vs_rest_mm": 841.198,
+   "on_vs_off": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "unmatched": []
+   },
+   "off_again_vs_off": {
+    "mm": 0.0,
+    "deg": 0.0,
+    "unmatched": []
+   },
+   "control_moves_world_mm": {},
+   "locked_channels_keyed": [],
+   "controls_without_effect": []
+  }
+ }
+}

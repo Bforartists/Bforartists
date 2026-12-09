@@ -1,0 +1,40 @@
+TIMING COMMANDS for the own recipe v2 (Git Bash). Not run by the author of this file: timings need a quiet machine, so a sequential pass is run later.
+
+Rules (from review_method/REVIEW.md section 4):
+ - harness_v2.py unchanged; check sha256 first: 66dd189c2e8fdd181565ad74d14bd2468806311134bf383f2a966b68eb09f87f
+ - one Bforartists process at a time, single thread (-t 1), nothing heavy running; write down what else is open
+ - five rounds. Round 1 per file: --only A,B,C,D,E (A, B, D, E were already run; round 1 repeats them, harmless). Rounds 2 to 5: --only C
+ - interleave: round k runs every file once in the order below, rotated by one position each round; also run the Rigify reference files in the same round (their configs are in review_method/configs)
+ - repeat a run when reference_chain.drift_between_before_and_after_percent is over 10
+ - report the median of the five process medians and the min-max, absolute ms and the ratio to the 200-bone chain of the same process
+
+Setup (once per shell):
+export BLENDER_USER_RESOURCES="<work>/own_recipe/userres"
+export TEMP="<work>/own_recipe/tmp" TMP="<work>/own_recipe/tmp"
+BLENDER="<bforartists>/bin/bforartists.exe"
+mkdir -p <work>/own_recipe/timing
+
+Main files, round 1 (replace r1 by r2 ... r5 and --only A,B,C,D,E by --only C for later rounds):
+
+"$BLENDER" -b -t 1 --factory-startup <work>/own_recipe/blend/own2__leg_single__zero.blend --python-exit-code 1 --python <work>/method/harness_v2.py -- <work>/own_recipe/configs/h_own2__leg_single__zero.json <work>/own_recipe/timing/own2__leg_single__zero__r1.json --work <work>/own_recipe/tmp --only A,B,C,D,E
+"$BLENDER" -b -t 1 --factory-startup <work>/own_recipe/blend/own2__leg_single__drv.blend --python-exit-code 1 --python <work>/method/harness_v2.py -- <work>/own_recipe/configs/h_own2__leg_single__drv.json <work>/own_recipe/timing/own2__leg_single__drv__r1.json --work <work>/own_recipe/tmp --only A,B,C,D,E
+"$BLENDER" -b -t 1 --factory-startup <work>/own_recipe/blend/own2__arm__zero.blend --python-exit-code 1 --python <work>/method/harness_v2.py -- <work>/own_recipe/configs/h_own2__arm__zero.json <work>/own_recipe/timing/own2__arm__zero__r1.json --work <work>/own_recipe/tmp --only A,B,C,D,E
+"$BLENDER" -b -t 1 --factory-startup <work>/own_recipe/blend/own2__arm__drv.blend --python-exit-code 1 --python <work>/method/harness_v2.py -- <work>/own_recipe/configs/h_own2__arm__drv.json <work>/own_recipe/timing/own2__arm__drv__r1.json --work <work>/own_recipe/tmp --only A,B,C,D,E
+"$BLENDER" -b -t 1 --factory-startup <work>/own_recipe/blend/own2__biped__zero.blend --python-exit-code 1 --python <work>/method/harness_v2.py -- <work>/own_recipe/configs/h_own2__biped__zero.json <work>/own_recipe/timing/own2__biped__zero__r1.json --work <work>/own_recipe/tmp --only A,B,C,D,E
+"$BLENDER" -b -t 1 --factory-startup <work>/own_recipe/blend/own2__biped__drv.blend --python-exit-code 1 --python <work>/method/harness_v2.py -- <work>/own_recipe/configs/h_own2__biped__drv.json <work>/own_recipe/timing/own2__biped__drv__r1.json --work <work>/own_recipe/tmp --only A,B,C,D,E
+
+Cost-experiment variants (optional; same pattern, --only C for timing):
+
+"$BLENDER" -b -t 1 --factory-startup <work>/own_recipe/blend/variants/leg_bendy_tangent.blend --python-exit-code 1 --python <work>/method/harness_v2.py -- <work>/own_recipe/configs/h_variant_leg_bendy_tangent.json <work>/own_recipe/timing/variant__leg_bendy_tangent__r1.json --work <work>/own_recipe/tmp --only C
+"$BLENDER" -b -t 1 --factory-startup <work>/own_recipe/blend/variants/leg_parent_switch.blend --python-exit-code 1 --python <work>/method/harness_v2.py -- <work>/own_recipe/configs/h_variant_leg_parent_switch.json <work>/own_recipe/timing/variant__leg_parent_switch__r1.json --work <work>/own_recipe/tmp --only C
+"$BLENDER" -b -t 1 --factory-startup <work>/own_recipe/blend/variants/leg_tweaks.blend --python-exit-code 1 --python <work>/method/harness_v2.py -- <work>/own_recipe/configs/h_variant_leg_tweaks.json <work>/own_recipe/timing/variant__leg_tweaks__r1.json --work <work>/own_recipe/tmp --only C
+"$BLENDER" -b -t 1 --factory-startup <work>/own_recipe/blend/variants/leg_bendy_parent_switch.blend --python-exit-code 1 --python <work>/method/harness_v2.py -- <work>/own_recipe/configs/h_variant_leg_bendy_parent_switch.json <work>/own_recipe/timing/variant__leg_bendy_parent_switch__r1.json --work <work>/own_recipe/tmp --only C
+"$BLENDER" -b -t 1 --factory-startup <work>/own_recipe/blend/variants/arm_bendy_tangent.blend --python-exit-code 1 --python <work>/method/harness_v2.py -- <work>/own_recipe/configs/h_variant_arm_bendy_tangent.json <work>/own_recipe/timing/variant__arm_bendy_tangent__r1.json --work <work>/own_recipe/tmp --only C
+
+Rigify reference files (same rounds; configs from the review folder):
+"$BLENDER" -b -t 1 --factory-startup <rigs>/rigify__leg_single.blend --python-exit-code 1 --python <work>/method/harness_v2.py -- <work>/method/configs/rigify__leg_single.json <work>/own_recipe/timing/rigify__leg_single__r1.json --work <work>/own_recipe/tmp --only C
+"$BLENDER" -b -t 1 --factory-startup <rigs>/rigify__biped_light.blend --python-exit-code 1 --python <work>/method/harness_v2.py -- <work>/method/configs/rigify__biped_light.json <work>/own_recipe/timing/rigify__biped_light__r1.json --work <work>/own_recipe/tmp --only C
+
+Notes:
+ - Both IK and FK variants are in each config; the harness times both. The IK rows use IK foot up 0.15 m, pitch 25, roll control 50, pole 0.1 m sideways, toe 30; FK rows thigh 30, shin 40, foot 20, toe 30 (leg). Arm and biped configs are in configs/h_own2__arm__*.json and h_own2__biped__*.json.
+ - controls_without_effect and controls_locked_in_ui were empty in a check run (timings of that run discarded).

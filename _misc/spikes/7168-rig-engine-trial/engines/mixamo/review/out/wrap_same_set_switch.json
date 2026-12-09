@@ -1,0 +1,103 @@
+{
+ "mode": [
+  "wrap",
+  "same",
+  "set",
+  "switch",
+  "out/wrap_same_set_switch.json"
+ ],
+ "addon": true,
+ "stripped": {
+  "bones": 25,
+  "constraints": 0,
+  "drivers": 0,
+  "action": "MX RIG BIPED LightAction",
+  "widget_objects": 0,
+  "objects": 2,
+  "mr_control_rig": false
+ },
+ "poll_before_press": true,
+ "press": [
+  "FINISHED"
+ ],
+ "press_ms": 41.3,
+ "right_after_press": {
+  "bones": 98,
+  "constraints": 84,
+  "drivers": 100,
+  "action": null,
+  "widget_objects": 31,
+  "objects": 33,
+  "mr_control_rig": true
+ },
+ "action_users_after_press": 0,
+ "switch_after_press": {
+  "Ctrl_Hand_IK_Left": 0.0,
+  "Ctrl_Hand_IK_Right": 0.0,
+  "Ctrl_Foot_IK_Left": 0.0,
+  "Ctrl_Foot_IK_Right": 0.0
+ },
+ "wrapper_total_ms": 44.7,
+ "after": {
+  "bones": 98,
+  "constraints": 84,
+  "drivers": 100,
+  "action": "MX RIG BIPED LightAction",
+  "widget_objects": 31,
+  "objects": 33,
+  "mr_control_rig": true
+ },
+ "settings_differences_after": {
+  "rot": [
+   [
+    "Ctrl_Spine1",
+    "QUATERNION",
+    "XYZ"
+   ]
+  ]
+ },
+ "new_bones": [],
+ "weight_entries_changed": 0,
+ "deform_error": {
+  "mm": 194.3867,
+  "deg": 20.0,
+  "worst": [
+   [
+    "mixamorig:HeadTop_End",
+    194.387
+   ],
+   [
+    "mixamorig:LeftHand",
+    141.591
+   ],
+   [
+    "mixamorig:RightHand",
+    141.559
+   ]
+  ]
+ },
+ "reloaded": {
+  "action": "MX RIG BIPED LightAction",
+  "actions_in_file": [
+   "MX RIG BIPED LightAction"
+  ]
+ },
+ "deform_error_after_reload_vs_before_rebuild": {
+  "mm": 194.3867,
+  "deg": 20.0,
+  "worst": [
+   [
+    "mixamorig:HeadTop_End",
+    194.387
+   ],
+   [
+    "mixamorig:LeftHand",
+    141.591
+   ],
+   [
+    "mixamorig:RightHand",
+    141.559
+   ]
+  ]
+ }
+}

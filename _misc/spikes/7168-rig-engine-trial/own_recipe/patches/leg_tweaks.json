@@ -1,0 +1,54 @@
+{
+ "only_parts": [
+  "leg_L"
+ ],
+ "add_bones": [
+  {
+   "name": "tw_knee{s}",
+   "head": "knee",
+   "tail": "knee + V(0,-0.05,0)",
+   "parent": "DEF-thigh{s}",
+   "x": "wx",
+   "coll": "Controls"
+  },
+  {
+   "name": "tw_ankle{s}",
+   "head": "ankle",
+   "tail": "ankle + V(0,-0.05,0)",
+   "parent": "DEF-foot{s}",
+   "x": "wx",
+   "coll": "Controls"
+  }
+ ],
+ "set_bone": {
+  "DEF-foot{s}": {
+   "parent": "root"
+  }
+ },
+ "add_constraints": [
+  {
+   "bone": "DEF-thigh.twist{s}",
+   "type": "STRETCH_TO",
+   "name": "tweak",
+   "subtarget": "tw_knee{s}"
+  },
+  {
+   "bone": "DEF-shin{s}",
+   "type": "COPY_LOCATION",
+   "name": "tweak_head",
+   "subtarget": "tw_knee{s}"
+  },
+  {
+   "bone": "DEF-shin{s}",
+   "type": "STRETCH_TO",
+   "name": "tweak_tail",
+   "subtarget": "tw_ankle{s}"
+  },
+  {
+   "bone": "DEF-shin.twist{s}",
+   "type": "STRETCH_TO",
+   "name": "tweak",
+   "subtarget": "tw_ankle{s}"
+  }
+ ]
+}

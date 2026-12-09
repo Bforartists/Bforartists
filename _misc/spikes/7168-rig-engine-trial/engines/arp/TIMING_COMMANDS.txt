@@ -1,0 +1,25 @@
+Timing commands for the arp engine (Auto-Rig Pro 3.72.37 rigs in the split files). Not run for timing by the tester:
+the harness runs in results/ were taken while other processes were running, so their section C numbers are not reported.
+
+Common (git bash; one Bforartists process at a time, nothing else heavy running):
+  R=<work>/engines/arp
+  S=<rigs>/
+  export BLENDER_USER_RESOURCES=$R/userres        # fresh folder, no add-on installed: the file is measured as stored
+  export TEMP=$R/tmp TMP=$R/tmp
+  B="<bforartists>/bin/bforartists.exe"
+
+One run of one file (section C only; run 1 may use --only A,B,C,D,E for the whole table):
+  "$B" -b -t 1 --factory-startup $S/arp__<subject>.blend --python-exit-code 1 --python $R/scripts/harness_v2.py -- $R/configs/arp__<subject>.json $R/results/timing/arp__<subject>__rN.json --only C --work $R/work
+
+Subjects and config files (all in $R/configs/): leg_single, hand_realistic, biped_light, quad_dog
+  (arp__leg_single.json, arp__hand_realistic.json, arp__biped_light.json, arp__quad_dog.json).
+  Expected run time of --only C on one file on a loaded machine: leg 30 s, hand 60 s, biped 100 s, dog 5+ min (500 bones, 4 IK legs).
+Five rounds, files interleaved by round, engine order rotated each round, as in the review (instruction 3).
+Check reference_chain.drift_between_before_and_after_percent after each run, repeat above 10 percent.
+Use frame_step_all_bones_keyed and full_reevaluation_step (armature only, and with_meshes_armature_modifier_only).
+
+Rebuild time (operator arp.match_to_rig, 3 presses on the unchanged rig + keyed/static protocol + 10 percent edit):
+  export BLENDER_USER_RESOURCES=$R/userres_arp     # private copy of the add-on, enabled by the script
+  "$B" -b -t 1 --factory-startup $S/arp__leg_single.blend --python-exit-code 1 --python $R/scripts/rebuild_arp.py -- $R/configs/arp__leg_single.json $R/results/rebuild__arp__leg_single.json $R/work --edit
+  "$B" -b -t 1 --factory-startup $S/arp__biped_light.blend --python-exit-code 1 --python $R/scripts/rebuild_arp.py -- $R/configs/arp__biped_light.json $R/results/rebuild__arp__biped_light.json $R/work --edit
+  (the configs carry a "rebuild" entry with the reference bone to lengthen)

@@ -1,0 +1,4 @@
+[{"name": "as_is (IK_Stretch 0)", "set": []},
+ {"name": "IK_Stretch 1", "set": [{"path": "pose.bones[\"upper_arm_parent.L\"][\"IK_Stretch\"]", "value": 1.0}]},
+ {"name": "IK constraint use_stretch off", "set": [{"path": "pose.bones[\"MCH-forearm_ik.L\"].constraints[\"IK\"].use_stretch", "value": false}, {"path": "pose.bones[\"MCH-forearm_ik.L\"].constraints[\"IK.001\"].use_stretch", "value": false}]},
+ {"name": "bone ik_stretch 0", "set": [{"path": "pose.bones[\"MCH-forearm_ik.L\"].ik_stretch", "value": 0.0}, {"path": "pose.bones[\"upper_arm_ik.L\"].ik_stretch", "value": 0.0}]}]

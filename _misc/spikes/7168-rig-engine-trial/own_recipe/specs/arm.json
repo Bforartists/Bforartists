@@ -1,0 +1,33 @@
+{
+ "subject": "arm",
+ "armature_name": "own2 arm",
+ "source": {
+  "rig_prefix": "RIG ",
+  "mesh_prefix": "RGF"
+ },
+ "parts": [
+  {
+   "id": "arm_L",
+   "recipe": "recipes/arm.json",
+   "suffix": "",
+   "S": "L",
+   "landmarks": {
+    "shoulder": "head('DEF-upper_arm.L')",
+    "elbow": "head('DEF-forearm.L')",
+    "wrist": "head('DEF-hand.L')",
+    "hand_tip": "tail('DEF-hand.L')"
+   }
+  }
+ ],
+ "mesh": {
+  "mode": "cut",
+  "threshold": 0.5,
+  "groups": [
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.L.001",
+   "DEF-forearm.L",
+   "DEF-forearm.L.001",
+   "DEF-hand.L"
+  ]
+ }
+}

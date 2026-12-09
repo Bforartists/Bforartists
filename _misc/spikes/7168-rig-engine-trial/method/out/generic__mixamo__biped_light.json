@@ -1,0 +1,80 @@
+{
+ "armature": "MX RIG BIPED Light",
+ "bones_with_non_rest_pose_as_saved": {
+  "count": 0,
+  "sample": []
+ },
+ "harness_reset_pose_moves_deform_bones_mm_deg": [
+  0.0,
+  0.0
+ ],
+ "saved_pose_vs_rest_deform_mm": 0.006,
+ "rotation_modes": {
+  "QUATERNION": 60,
+  "XYZ": 38
+ },
+ "bones_with_locked_channels": 16,
+ "custom_shapes": 38,
+ "constraint_types": {
+  "COPY_TRANSFORMS": 30,
+  "COPY_ROTATION": 10,
+  "COPY_SCALE": 6,
+  "IK": 4,
+  "COPY_LOCATION": 4,
+  "CHILD_OF": 8,
+  "TRACK_TO": 4,
+  "LOCKED_TRACK": 2,
+  "TRANSFORM": 8,
+  "LIMIT_ROTATION": 8
+ },
+ "object_level": {
+  "rig_parent": null,
+  "rig_constraints": [],
+  "rig_object_drivers": 0
+ },
+ "driver_owner_kinds": {
+  "bone": 100
+ },
+ "driver_variable_types": {
+  "SINGLE_PROP": 100
+ },
+ "driver_targets_outside_rig": {},
+ "objects_depending_on_rig": [
+  {
+   "name": "MX BIPED Light",
+   "type": "MESH",
+   "why": [
+    "parent_OBJECT",
+    "armature_mod"
+   ],
+   "in_view_layer": true
+  }
+ ],
+ "bound_meshes": [
+  {
+   "name": "MX BIPED Light",
+   "verts": 666,
+   "evaluated_verts": 666,
+   "shape_keys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     true,
+     null,
+     false
+    ],
+    [
+     "SUBSURF",
+     false,
+     1,
+     null
+    ]
+   ]
+  }
+ ],
+ "view_layer_objects": 2,
+ "rig_action_as_saved": null,
+ "rig_nla_tracks": 0,
+ "actions_in_file": 0,
+ "texts": []
+}

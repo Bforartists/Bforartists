@@ -1,0 +1,183 @@
+{
+ "case": "nla",
+ "wrap": false,
+ "switches": "keyed",
+ "file": "cloudrig__leg_single",
+ "addon": true,
+ "variant": "ik",
+ "switches_set": [
+  [
+   "pose.bones[\"Properties\"][\"ik_left_leg\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"fk_hinge_left_leg\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_pole_follow_left_leg\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_stretch_left_leg\"]",
+   0.5
+  ]
+ ],
+ "hand_painted": "DEF-Foot.L weights halved",
+ "action_name": "CLOUD RIG LEG SingleAction",
+ "nla_setup": {
+  "tracks": 2,
+  "act_users": 1,
+  "act2_users": 1
+ },
+ "before": {
+  "action": null,
+  "nla_tracks": 2,
+  "nla_strips": 2
+ },
+ "props_before": {
+  "fk_hinge_left_leg": 1.0,
+  "ik_stretch_left_leg": 0.5,
+  "ik_left_leg": 1.0,
+  "ik_pole_follow_left_leg": 1.0
+ },
+ "press": {
+  "result": "{'FINISHED'}",
+  "ms": 98.4,
+  "warnings": 15,
+  "warning_kinds": [
+   "Bad Bone Colors",
+   "Missing Parent",
+   "Python Auto-Run Disabled",
+   "Unused Bone Collection"
+  ]
+ },
+ "after": {
+  "action": null,
+  "nla_tracks": 0,
+  "nla_strips": 0
+ },
+ "props_after": {
+  "fk_hinge_left_leg": 0.0,
+  "ik_stretch_left_leg": 0.0,
+  "ik_left_leg": 1.0,
+  "ik_pole_follow_left_leg": 0.0
+ },
+ "switch_values_changed": {
+  "fk_hinge_left_leg": [
+   1.0,
+   0.0
+  ],
+  "ik_stretch_left_leg": [
+   0.5,
+   0.0
+  ],
+  "ik_pole_follow_left_leg": [
+   1.0,
+   0.0
+  ]
+ },
+ "deform_vs_before": {
+  "mm": 203.433,
+  "deg": 55.072,
+  "deform_bones_missing": []
+ },
+ "per_bone_f21": {
+  "DEF-Thigh_1.L": [
+   0.0,
+   28.138
+  ],
+  "DEF-Thigh_2.L": [
+   101.717,
+   28.138
+  ],
+  "DEF-Knee_1.L": [
+   203.433,
+   29.573
+  ],
+  "DEF-Knee_2.L": [
+   149.367,
+   29.573
+  ],
+  "DEF-Foot.L": [
+   158.114,
+   25.223
+  ],
+  "DEF-Toes.L": [
+   112.439,
+   55.072
+  ]
+ },
+ "mesh_vs_before_mm_f21": 210.432,
+ "unbound_vertices": 0,
+ "weights_unchanged": true,
+ "children_vs_before_mm": {
+  "CHILD_on_DEF-Knee": 149.367,
+  "CHILD_on_FK-Toes": 112.438,
+  "CHILDOF_IK-Foot": 10249.94
+ },
+ "children_pos": {
+  "CHILD_on_DEF-Knee": [
+   [
+    0.0363,
+    23.9069,
+    0.4022
+   ],
+   [
+    0.001,
+    24.002,
+    0.2925
+   ]
+  ],
+  "CHILD_on_FK-Toes": [
+   [
+    0.05,
+    23.9058,
+    0.1141
+   ],
+   [
+    0.0,
+    23.865,
+    0.022
+   ]
+  ],
+  "CHILDOF_IK-Foot": [
+   [
+    0.05,
+    2.286,
+    -9.9916
+   ],
+   [
+    0.0,
+    0.0,
+    0.0
+   ]
+  ]
+ },
+ "children_parent": {
+  "CHILD_on_DEF-Knee": [
+   "CLOUD RIG LEG Single",
+   "DEF-Knee_2.L"
+  ],
+  "CHILD_on_FK-Toes": [
+   "CLOUD RIG LEG Single",
+   "FK-Toes.L"
+  ],
+  "CHILDOF_IK-Foot": [
+   null,
+   ""
+  ]
+ },
+ "childof_target_ok": true,
+ "childof_vs_before_mm": null,
+ "user_edits_after": {},
+ "actions_in_saved_copy": [
+  "OTHER_fake_user"
+ ],
+ "counts_after": {
+  "bones": 53,
+  "deform": 6,
+  "constraints": 48,
+  "drivers": 53
+ }
+}

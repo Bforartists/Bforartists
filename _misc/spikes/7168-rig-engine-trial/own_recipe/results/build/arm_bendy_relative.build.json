@@ -1,0 +1,38 @@
+{
+ "switch": "driver",
+ "fits": [
+  {
+   "part": "arm_L",
+   "bone": "ik_forearm",
+   "pole_angle_deg": -90,
+   "rest_error_mm": 0.00419
+  }
+ ],
+ "mesh": {
+  "vertices": 127,
+  "vertex_groups": 3,
+  "modifiers": [
+   [
+    "Armature",
+    "ARMATURE",
+    true,
+    null
+   ],
+   [
+    "Subdivision",
+    "SUBSURF",
+    false,
+    1
+   ]
+  ],
+  "unweighted_vertices": 0
+ },
+ "deform_rest_error_mm": 0.00392,
+ "bones": 12,
+ "deform_bones": 3,
+ "constraints": 8,
+ "drivers": 3,
+ "parts": [
+  "arm_L"
+ ]
+}

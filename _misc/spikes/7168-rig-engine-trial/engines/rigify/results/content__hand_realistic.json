@@ -1,0 +1,231 @@
+{
+ "id": "rigify__hand_realistic",
+ "bones_by_group": {
+  "ctrl": 29,
+  "ORG": 21,
+  "DEF": 21,
+  "MCH": 30
+ },
+ "constraints_by_owner_group": {
+  "ORG": 26,
+  "DEF": 15,
+  "MCH": 35
+ },
+ "drivers_by_target_group": {
+  "bone:MCH": 10,
+  "bonedata:DEF": 30
+ },
+ "control_bones": 29,
+ "controls_in_collections": {
+  "Root": 1,
+  "Fingers": 6,
+  "Fingers (Detail)": 20,
+  "Arm.L (IK)": 2
+ },
+ "tweak_bones": 0,
+ "deform_twist_second_segments": 0,
+ "deform_names": [
+  "DEF-hand.L",
+  "DEF-f_index.01.L",
+  "DEF-f_index.02.L",
+  "DEF-f_index.03.L",
+  "DEF-thumb.01.L",
+  "DEF-thumb.02.L",
+  "DEF-thumb.03.L",
+  "DEF-palm.01.L",
+  "DEF-f_middle.01.L",
+  "DEF-f_middle.02.L",
+  "DEF-f_middle.03.L",
+  "DEF-palm.02.L",
+  "DEF-f_ring.01.L",
+  "DEF-f_ring.02.L",
+  "DEF-f_ring.03.L",
+  "DEF-palm.03.L",
+  "DEF-f_pinky.01.L",
+  "DEF-f_pinky.02.L",
+  "DEF-f_pinky.03.L",
+  "DEF-palm.04.L",
+  "DEF-forearm.L"
+ ],
+ "bendy_deform": 15,
+ "finger_deform": 15,
+ "toe_deform": 0,
+ "foot_roll_mch": 0,
+ "parent_switch_props": [
+  "finger_curve"
+ ],
+ "ik_constraints": 0,
+ "bone_collections": [
+  "Face",
+  "Face (Primary)",
+  "Face (Secondary)",
+  "Torso",
+  "Torso (Tweak)",
+  "Fingers",
+  "Fingers (Detail)",
+  "Arm.L (IK)",
+  "Arm.L (FK)",
+  "Arm.L (Tweak)",
+  "Arm.R (IK)",
+  "Arm.R (FK)",
+  "Arm.R (Tweak)",
+  "Leg.L (IK)",
+  "Leg.L (FK)",
+  "Leg.L (Tweak)",
+  "Leg.R (IK)",
+  "Leg.R (FK)",
+  "Leg.R (Tweak)",
+  "Root",
+  "ORG",
+  "MCH",
+  "DEF"
+ ],
+ "custom_shapes": 29,
+ "chain": [
+  {
+   "from": "DEF-f_index.01.L",
+   "kind": "constraint",
+   "to": "ORG-f_index.01.L",
+   "constraints_targeting": [
+    {
+     "type": "COPY_TRANSFORMS",
+     "name": "Copy Transforms",
+     "subtarget": "ORG-f_index.01.L",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    }
+   ]
+  },
+  {
+   "from": "ORG-f_index.01.L",
+   "kind": "constraint",
+   "to": "MCH-f_index.01.L",
+   "constraints_targeting": [
+    {
+     "type": "COPY_TRANSFORMS",
+     "name": "Copy Transforms",
+     "subtarget": "MCH-f_index.01.L",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    }
+   ]
+  },
+  {
+   "from": "MCH-f_index.01.L",
+   "kind": "constraint",
+   "to": "f_index.01.L",
+   "constraints_targeting": [
+    {
+     "type": "COPY_LOCATION",
+     "name": "Copy Location",
+     "subtarget": "f_index.01.L",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    },
+    {
+     "type": "COPY_SCALE",
+     "name": "Copy Scale",
+     "subtarget": "f_index.01.L",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    }
+   ]
+  },
+  {
+   "from": "f_index.01.L",
+   "kind": "parent",
+   "to": "MCH-f_index.01_drv.L",
+   "parent_is": "MCH-f_index.01_drv.L"
+  },
+  {
+   "from": "MCH-f_index.01_drv.L",
+   "kind": "constraint",
+   "to": "f_index.01_master.L",
+   "constraints_targeting": [
+    {
+     "type": "COPY_LOCATION",
+     "name": "Copy Location",
+     "subtarget": "f_index.01_master.L",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    },
+    {
+     "type": "COPY_ROTATION",
+     "name": "Copy Rotation",
+     "subtarget": "f_index.01_master.L",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    }
+   ]
+  },
+  {
+   "from": "f_index.01_master.L",
+   "kind": "parent",
+   "to": "ORG-palm.01.L",
+   "parent_is": "ORG-palm.01.L"
+  },
+  {
+   "from": "ORG-palm.01.L",
+   "kind": "constraint",
+   "to": "DEF-hand.L",
+   "constraints_targeting": [
+    {
+     "type": "COPY_SCALE",
+     "name": "Copy Scale",
+     "subtarget": "DEF-hand.L",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    }
+   ]
+  },
+  {
+   "from": "DEF-hand.L",
+   "kind": "parent",
+   "to": "ORG-hand.L",
+   "parent_is": "ORG-hand.L"
+  },
+  {
+   "from": "ORG-hand.L",
+   "kind": "constraint",
+   "to": "hand.L",
+   "constraints_targeting": [
+    {
+     "type": "COPY_TRANSFORMS",
+     "name": "Copy Transforms",
+     "subtarget": "hand.L",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    }
+   ]
+  },
+  {
+   "from": "hand.L",
+   "kind": "parent",
+   "to": "ORG-forearm.L",
+   "parent_is": "ORG-forearm.L"
+  },
+  {
+   "from": "ORG-forearm.L",
+   "kind": "constraint",
+   "to": "forearm.L",
+   "constraints_targeting": [
+    {
+     "type": "COPY_TRANSFORMS",
+     "name": "Copy Transforms",
+     "subtarget": "forearm.L",
+     "influence": 1.0,
+     "mute": false,
+     "targets": null
+    }
+   ]
+  }
+ ]
+}

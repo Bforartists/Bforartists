@@ -1,0 +1,152 @@
+{
+ "id": "arp__leg_single",
+ "case": "proportion",
+ "variant": "ik",
+ "addon_enabled": true,
+ "enable_ms": 85.2,
+ "before": {
+  "counts": {
+   "bones": 85,
+   "deform": 21,
+   "ref": 21,
+   "constraints": 59,
+   "ik": 2,
+   "drivers": 53,
+   "bbone_bones": 7
+  },
+  "action": "ARP RIG LEG SingleAction",
+  "users": 1,
+  "fcurves": 13
+ },
+ "steps": [
+  {
+   "step": "edit_ref",
+   "result": "EDIT_ARMATURE",
+   "error": null,
+   "ms": 3.1
+  }
+ ],
+ "edit": {
+  "bone": "thigh_ref.l",
+  "len_before": 0.4252,
+  "len_after": 0.4677,
+  "children_moved": 20,
+  "mirror_x": false
+ },
+ "press": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 72.5
+ },
+ "after": {
+  "same_object": true,
+  "action_assigned": true,
+  "action_users": 1,
+  "counts": {
+   "bones": 85,
+   "deform": 21,
+   "ref": 21,
+   "constraints": 59,
+   "ik": 2,
+   "drivers": 53,
+   "bbone_bones": 7
+  },
+  "fcurves_total_unresolved": [
+   13,
+   0,
+   []
+  ],
+  "switch_at_f21_before_after": {
+   "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ]
+  },
+  "deform_gone": [],
+  "deform_new": [],
+  "deform_pose_vs_before": {
+   "max_mm": 46.6821,
+   "max_deg": 2.508,
+   "names_missing_or_new": [],
+   "n_missing_or_new": 0,
+   "worst": [
+    [
+     "leg_stretch.l",
+     46.682,
+     0.988
+    ],
+    [
+     "leg_twist.l",
+     44.515,
+     0.9
+    ],
+    [
+     "foot.l",
+     42.521,
+     0
+    ],
+    [
+     "c_toes_index1.l",
+     42.52,
+     0
+    ],
+    [
+     "c_toes_thumb1.l",
+     42.52,
+     0
+    ]
+   ]
+  },
+  "mesh_vs_before_f21_mm": 39.25,
+  "weights": {
+   "ARP LEG Single": {
+    "entries_before": 374,
+    "entries_after": 374,
+    "changed": 0,
+    "groups_before": 18,
+    "groups_after": 18,
+    "groups_gone": [],
+    "groups_new": []
+   }
+  },
+  "actions_in_saved_copy": [
+   "ARP RIG LEG SingleAction"
+  ],
+  "rest_deform_joint_move_mm_max": 42.52
+ },
+ "rest_mesh_vs_undeformed_mm": 0.001,
+ "keyed_control_rest_move_mm": {
+  "c_foot_ik.l": 42.52,
+  "c_leg_pole.l": 60.81,
+  "c_toes_ik.l": 42.52
+ },
+ "bind": {
+  "result": "{'FINISHED'}",
+  "ms": 33.4,
+  "weights_vs_before_bind": {
+   "ARP LEG Single": {
+    "entries_before": 374,
+    "entries_after": 457,
+    "changed": 542,
+    "groups_before": 18,
+    "groups_after": 13,
+    "groups_gone": [
+     "c_toes_index3.l",
+     "c_toes_middle3.l",
+     "c_toes_pinky1.l",
+     "c_toes_pinky2.l",
+     "c_toes_ring3.l",
+     "c_toes_thumb1.l",
+     "root.x"
+    ],
+    "groups_new": [
+     "c_thigh_b.l",
+     "foot_heel_h.l.001"
+    ]
+   }
+  },
+  "action_still_assigned": true,
+  "posed_mesh_f21_vs_before_edit_mm": 147.309,
+  "posed_mesh_f21_vs_after_press_mm": 140.126
+ }
+}

@@ -1,0 +1,434 @@
+{
+ "case": "rename",
+ "wrap": true,
+ "switches": "static",
+ "file": "cloudrig__biped_light",
+ "addon": true,
+ "variant": "fk",
+ "switches_set": [
+  [
+   "pose.bones[\"Properties\"][\"ik_left_arm\"]",
+   0.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_right_arm\"]",
+   0.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_left_leg\"]",
+   0.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_right_leg\"]",
+   0.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"Spine_ik\"]",
+   0.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"fk_hinge_head\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"fk_hinge_left_arm\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"fk_hinge_left_leg\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"fk_hinge_neck\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"fk_hinge_right_arm\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"fk_hinge_right_leg\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_parents_left_arm\"]",
+   1
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_parents_left_leg\"]",
+   1
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_parents_right_arm\"]",
+   1
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_parents_right_leg\"]",
+   1
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_pole_follow_left_arm\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_pole_follow_left_leg\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_pole_follow_right_arm\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_pole_follow_right_leg\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_stretch_left_arm\"]",
+   0.5
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_stretch_left_leg\"]",
+   0.5
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_stretch_right_arm\"]",
+   0.5
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_stretch_right_leg\"]",
+   0.5
+  ]
+ ],
+ "hand_painted": "DEF-Foot.L weights halved",
+ "action_name": "CLOUD RIG BIPED LightAction",
+ "before": {
+  "action": "CLOUD RIG BIPED LightAction",
+  "nla_tracks": 0,
+  "nla_strips": 0,
+  "users": 1,
+  "fake_user": false,
+  "slot": "OBCLOUD RIG BIPED Light",
+  "fcurves": 66,
+  "unresolved": 0,
+  "unresolved_paths": []
+ },
+ "props_before": {
+  "Spine_ik": 0.0,
+  "squash_Spine": 0.699999988079071,
+  "fk_hinge_neck": 1.0,
+  "fk_hinge_head": 1.0,
+  "fk_hinge_left_arm": 1.0,
+  "ik_stretch_left_arm": 0.5,
+  "ik_left_arm": 0.0,
+  "fk_hinge_right_arm": 1.0,
+  "ik_stretch_right_arm": 0.5,
+  "ik_right_arm": 0.0,
+  "fk_hinge_left_leg": 1.0,
+  "ik_stretch_left_leg": 0.5,
+  "ik_left_leg": 0.0,
+  "fk_hinge_right_leg": 1.0,
+  "ik_stretch_right_leg": 0.5,
+  "ik_right_leg": 0.0,
+  "ik_parents_left_arm": 1,
+  "ik_pole_follow_left_arm": 1.0,
+  "ik_parents_right_arm": 1,
+  "ik_pole_follow_right_arm": 1.0,
+  "ik_parents_left_leg": 1,
+  "ik_pole_follow_left_leg": 1.0,
+  "ik_parents_right_leg": 1,
+  "ik_pole_follow_right_leg": 1.0
+ },
+ "captured": {
+  "meta_rename": {
+   "Knee.L": "Shin.L"
+  },
+  "props_bones": 2,
+  "rot": {},
+  "bb": {},
+  "user_cons": [],
+  "removed_cons": [],
+  "user_drivers": [],
+  "nla": 0,
+  "children": [
+   [
+    "CHILD_on_DEF-Knee",
+    "DEF-Knee_2.R"
+   ],
+   [
+    "CHILD_on_FK-Toes",
+    "FK-Toes.L"
+   ]
+  ]
+ },
+ "press": {
+  "result": "{'FINISHED'}",
+  "ms": 232.3,
+  "warnings": 8,
+  "warning_kinds": [
+   "Bad Bone Colors",
+   "IK mismatched with FK",
+   "Python Auto-Run Disabled",
+   "Unused Bone Collection"
+  ]
+ },
+ "wrapper_log": {
+  "renamed_bones": 10,
+  "fcurves_renamed": 3,
+  "nla_tracks": 0,
+  "props_set": 24,
+  "rot": 0,
+  "bb": 0,
+  "cons_added": 0,
+  "cons_removed": 0,
+  "drivers_added": 0,
+  "vgroups_renamed": 2,
+  "children_fixed": 0,
+  "failed": [],
+  "name_map": {
+   "Knee.L": "Shin.L",
+   "IK-M-Knee.L": "IK-M-Shin.L",
+   "SCALE-Knee.L": "SCALE-Shin.L",
+   "DEF-Knee_1.L": "DEF-Shin_1.L",
+   "DEF-Knee_2.L": "DEF-Shin_2.L",
+   "P-STR-Knee_1.L": "P-STR-Shin_1.L",
+   "STR-Knee_1.L": "STR-Shin_1.L",
+   "FK-Knee.L": "FK-Shin.L",
+   "STR-H-Knee_2.L": "STR-H-Shin_2.L",
+   "STR-Knee_2.L": "STR-Shin_2.L"
+  }
+ },
+ "after": {
+  "action": "CLOUD RIG BIPED LightAction",
+  "nla_tracks": 0,
+  "nla_strips": 0,
+  "users": 1,
+  "fake_user": false,
+  "slot": "OBCLOUD RIG BIPED Light",
+  "fcurves": 66,
+  "unresolved": 0,
+  "unresolved_paths": []
+ },
+ "props_after": {
+  "Spine_ik": 0.0,
+  "squash_Spine": 0.699999988079071,
+  "fk_hinge_neck": 1.0,
+  "fk_hinge_head": 1.0,
+  "fk_hinge_left_arm": 1.0,
+  "ik_stretch_left_arm": 0.5,
+  "ik_left_arm": 0.0,
+  "fk_hinge_right_arm": 1.0,
+  "ik_stretch_right_arm": 0.5,
+  "ik_right_arm": 0.0,
+  "fk_hinge_left_leg": 1.0,
+  "ik_stretch_left_leg": 0.5,
+  "ik_left_leg": 0.0,
+  "fk_hinge_right_leg": 1.0,
+  "ik_stretch_right_leg": 0.5,
+  "ik_right_leg": 0.0,
+  "ik_parents_left_arm": 1,
+  "ik_pole_follow_left_arm": 1.0,
+  "ik_parents_right_arm": 1,
+  "ik_pole_follow_right_arm": 1.0,
+  "ik_parents_left_leg": 1,
+  "ik_pole_follow_left_leg": 1.0,
+  "ik_parents_right_leg": 1,
+  "ik_pole_follow_right_leg": 1.0
+ },
+ "switch_values_changed": {},
+ "deform_vs_before": {
+  "mm": 0.0,
+  "deg": 0.0,
+  "deform_bones_missing": []
+ },
+ "per_bone_f21": {
+  "DEF-Hips": [
+   0.0,
+   0.0
+  ],
+  "DEF-Spine": [
+   0.0,
+   0.0
+  ],
+  "DEF-Chest": [
+   0.0,
+   0.0
+  ],
+  "DEF-Neck": [
+   0.0,
+   0.0
+  ],
+  "DEF-Head": [
+   0.0,
+   0.0
+  ],
+  "DEF-Shoulder.L": [
+   0.0,
+   0.0
+  ],
+  "DEF-UpperArm_1.L": [
+   0.0,
+   0.0
+  ],
+  "DEF-UpperArm_2.L": [
+   0.0,
+   0.0
+  ],
+  "DEF-Forearm_1.L": [
+   0.0,
+   0.0
+  ],
+  "DEF-Forearm_2.L": [
+   0.0,
+   0.0
+  ],
+  "DEF-Hand.L": [
+   0.0,
+   0.0
+  ],
+  "DEF-Shoulder.R": [
+   0.0,
+   0.0
+  ],
+  "DEF-UpperArm_1.R": [
+   0.0,
+   0.0
+  ],
+  "DEF-UpperArm_2.R": [
+   0.0,
+   0.0
+  ],
+  "DEF-Forearm_1.R": [
+   0.0,
+   0.0
+  ],
+  "DEF-Forearm_2.R": [
+   0.0,
+   0.0
+  ],
+  "DEF-Hand.R": [
+   0.0,
+   0.0
+  ],
+  "DEF-Thigh_1.L": [
+   0.0,
+   0.0
+  ],
+  "DEF-Thigh_2.L": [
+   0.0,
+   0.0
+  ],
+  "DEF-Knee_1.L": [
+   0.0,
+   0.0
+  ],
+  "DEF-Knee_2.L": [
+   0.0,
+   0.0
+  ],
+  "DEF-Foot.L": [
+   0.0,
+   0.0
+  ],
+  "DEF-Toes.L": [
+   0.0,
+   0.0
+  ],
+  "DEF-Thigh_1.R": [
+   0.0,
+   0.0
+  ],
+  "DEF-Thigh_2.R": [
+   0.0,
+   0.0
+  ],
+  "DEF-Knee_1.R": [
+   0.0,
+   0.0
+  ],
+  "DEF-Knee_2.R": [
+   0.0,
+   0.0
+  ],
+  "DEF-Foot.R": [
+   0.0,
+   0.0
+  ],
+  "DEF-Toes.R": [
+   0.0,
+   0.0
+  ]
+ },
+ "mesh_vs_before_mm_f21": 0.0,
+ "unbound_vertices": 0,
+ "weights_unchanged": false,
+ "children_vs_before_mm": {
+  "CHILD_on_DEF-Knee": 0.0,
+  "CHILD_on_FK-Toes": 0.0,
+  "CHILDOF_IK-Foot": 0.0
+ },
+ "children_pos": {
+  "CHILD_on_DEF-Knee": [
+   [
+    4.3752,
+    24.3488,
+    0.5248
+   ],
+   [
+    4.3752,
+    24.3488,
+    0.5248
+   ]
+  ],
+  "CHILD_on_FK-Toes": [
+   [
+    4.4372,
+    24.6109,
+    0.269
+   ],
+   [
+    4.4372,
+    24.6109,
+    0.269
+   ]
+  ],
+  "CHILDOF_IK-Foot": [
+   [
+    0.0,
+    -0.05,
+    -0.0019
+   ],
+   [
+    0.0,
+    -0.05,
+    -0.0019
+   ]
+  ]
+ },
+ "children_parent": {
+  "CHILD_on_DEF-Knee": [
+   "CLOUD RIG BIPED Light",
+   "DEF-Knee_2.R"
+  ],
+  "CHILD_on_FK-Toes": [
+   "CLOUD RIG BIPED Light",
+   "FK-Toes.L"
+  ],
+  "CHILDOF_IK-Foot": [
+   null,
+   ""
+  ]
+ },
+ "childof_target_ok": true,
+ "childof_vs_before_mm": null,
+ "user_edits_after": {},
+ "actions_in_saved_copy": [
+  "OTHER_fake_user",
+  "CLOUD RIG BIPED LightAction"
+ ],
+ "counts_after": {
+  "bones": 242,
+  "deform": 29,
+  "constraints": 208,
+  "drivers": 264
+ }
+}

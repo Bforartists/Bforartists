@@ -1,0 +1,193 @@
+{
+ "_trimmed": "Trimmed before publication: bulky raw data or add-on rig structure removed, see README.md 'Not included'. Removed blocks are replaced by their item count and the sha256 of the block as canonical JSON (json.dumps(block, sort_keys=True, separators=(',', ':'))). All other keys are unchanged.",
+ "group_registered": false,
+ "rest_pose_state": {
+  "drivers": {
+   "total": 250,
+   "target_resolves": 229,
+   "target_missing": 21,
+   "driver_is_valid": 250,
+   "vars_unresolved": 250
+  }
+ },
+ "constraint_influences_at_load": {
+  "rot_leg_L.001": [
+   [
+    "Copy Transforms",
+    1.0
+   ],
+   [
+    "Copy Transforms.001",
+    0.0
+   ]
+  ],
+  "rot_leg_L.002": [
+   [
+    "Copy Transforms",
+    1.0
+   ],
+   [
+    "Copy Transforms.001",
+    0.0
+   ]
+  ],
+  "rot_arm_L.001": [
+   [
+    "Copy Transforms",
+    1.0
+   ],
+   [
+    "Copy Transforms.001",
+    0.0
+   ]
+  ],
+  "ik_leg_L.002": [
+   [
+    "IK",
+    0.0
+   ],
+   [
+    "IK.001",
+    1.0
+   ]
+  ],
+  "ik_arm_L.002": [
+   [
+    "IK.001",
+    0.0
+   ],
+   [
+    "IK",
+    1.0
+   ]
+  ]
+ },
+ "after_pose_ik_influences": {
+  "rot_leg_L.001": [
+   [
+    "Copy Transforms",
+    1.0
+   ],
+   [
+    "Copy Transforms.001",
+    0.0
+   ]
+  ],
+  "rot_leg_L.002": [
+   [
+    "Copy Transforms",
+    1.0
+   ],
+   [
+    "Copy Transforms.001",
+    0.0
+   ]
+  ],
+  "rot_arm_L.001": [
+   [
+    "Copy Transforms",
+    1.0
+   ],
+   [
+    "Copy Transforms.001",
+    0.0
+   ]
+  ],
+  "ik_leg_L.002": [
+   [
+    "IK",
+    0.0
+   ],
+   [
+    "IK.001",
+    1.0
+   ]
+  ],
+  "ik_arm_L.002": [
+   [
+    "IK.001",
+    0.0
+   ],
+   [
+    "IK",
+    1.0
+   ]
+  ]
+ },
+ "after_pose_fk_influences": {
+  "rot_leg_L.001": [
+   [
+    "Copy Transforms",
+    1.0
+   ],
+   [
+    "Copy Transforms.001",
+    0.0
+   ]
+  ],
+  "rot_leg_L.002": [
+   [
+    "Copy Transforms",
+    1.0
+   ],
+   [
+    "Copy Transforms.001",
+    0.0
+   ]
+  ],
+  "rot_arm_L.001": [
+   [
+    "Copy Transforms",
+    1.0
+   ],
+   [
+    "Copy Transforms.001",
+    0.0
+   ]
+  ],
+  "ik_leg_L.002": [
+   [
+    "IK",
+    0.0
+   ],
+   [
+    "IK.001",
+    1.0
+   ]
+  ],
+  "ik_arm_L.002": [
+   [
+    "IK.001",
+    0.0
+   ],
+   [
+    "IK",
+    1.0
+   ]
+  ]
+ },
+ "poses": {
+  "rest_as_loaded": {
+   "trimmed": "deform bone world matrices",
+   "n": 188,
+   "sha256": "f69ac4ca92328c916f95190be2fbf70574bd225300f711fe9cf15c2e27984923"
+  },
+  "pose_ik": {
+   "trimmed": "deform bone world matrices",
+   "n": 188,
+   "sha256": "c2574b18c198006f007cf3ffed4d2f70de0a6278fa35f45c1b8e82aa91ba4ab1"
+  },
+  "pose_fk": {
+   "trimmed": "deform bone world matrices",
+   "n": 188,
+   "sha256": "da1f0c875698e1c0e513ee362dbd2b246f633c85c7f7c8510d1dd38b3b7309ad"
+  }
+ },
+ "drivers_after": {
+  "total": 250,
+  "target_resolves": 229,
+  "target_missing": 21,
+  "driver_is_valid": 250,
+  "vars_unresolved": 250
+ }
+}

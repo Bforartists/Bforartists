@@ -1,0 +1,10 @@
+{
+ "round": 4,
+ "row": "rigify_light_biped",
+ "pid": 44900,
+ "returncode": 0,
+ "wall_s": 68.6,
+ "cpu_percent_before": 6.9,
+ "started": "13:48:40",
+ "output_exists": true
+}

@@ -1,0 +1,41 @@
+{
+ "part": "neck_head",
+ "format": 2,
+ "doc": "neck and head, FK, deform directly.",
+ "landmarks": [
+  "n0",
+  "n1",
+  "n2"
+ ],
+ "sockets": {
+  "base": "parent of the neck"
+ },
+ "derive": {
+  "wx": "V(1,0,0)"
+ },
+ "bones": [
+  {
+   "name": "neck",
+   "head": "n0",
+   "tail": "n1",
+   "parent": "@base",
+   "deform": true,
+   "x": "wx",
+   "coll": "FK"
+  },
+  {
+   "name": "head",
+   "head": "n1",
+   "tail": "n2",
+   "parent": "neck",
+   "connect": true,
+   "deform": true,
+   "x": "wx",
+   "coll": "FK"
+  }
+ ],
+ "constraints": [],
+ "checks": {
+  "deform_rest": true
+ }
+}

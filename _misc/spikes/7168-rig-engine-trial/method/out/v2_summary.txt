@@ -1,0 +1,152 @@
+===== rigify__leg_single
+   sha 66dd189c2e8fdd18
+   runs 3
+   bones/deform/constraints/drivers (49, 6, 50, 19)
+   B {'constraint_driver_hops_parents_free_max': 9, 'constraint_driver_hops_parents_free_median': 9.0, 'deform_bones_over_4_hops': 6, 'depsgraph_serial_constraint_ik_driver_ops_max': 20, 'depsgraph_serial_constraint_ik_driver_ops_median': 17.5, 'evaluation_order_bones_edges_max': 24, 'use': 'the four-level rule is read on constraint_driver_hops_parents_free_max (see REVIEW.md)'}
+   D_verdicts {'works_without_scripts': 19}
+   non_rest_pose 0
+   E [{'max_translation_mm': 0.0, 'max_rotation_deg': 0.0, 'max_scale_rel': 0.0}, {'max_translation_mm': 0.0, 'max_rotation_deg': 0.0, 'max_scale_rel': 0.0}]
+     ik|armature_only|frame_step_config_keyed (0.117, 0.1168, 0.1186)
+     ik|armature_only|frame_step_all_bones_keyed (0.2639, 0.2622, 0.2683)
+     ik|armature_only|full_reevaluation_step (0.1912, 0.1896, 0.1934)
+     ik|armature_only|full_reevaluation_step_file_pose (0.1829, 0.1798, 0.1834)
+     ik|armature_only|drag_step (0.1884, 0.1875, 0.1945)
+     ik|with_meshes|frame_step_all_bones_keyed (0.2894, 0.2888, 0.304)
+     ik|with_meshes|drag_step (0.2179, 0.2152, 0.2201)
+     ik|with_meshes_armature_modifier_only|frame_step_all_bones_keyed (0.2907, 0.2871, 0.2949)
+     ik|with_meshes_armature_modifier_only|drag_step (0.2198, 0.2194, 0.2217)
+     ik|ratio200|frame_step_all_bones_keyed (0.582, 0.578, 0.596)
+     ik|ratio200|full_reevaluation_step (1.025, 0.982, 1.03)
+     ik|locked []
+     ik|no_effect []
+     fk|armature_only|frame_step_config_keyed (0.1061, 0.1042, 0.1066)
+     fk|armature_only|frame_step_all_bones_keyed (0.2574, 0.2511, 0.2607)
+     fk|armature_only|full_reevaluation_step (0.182, 0.1789, 0.1939)
+     fk|armature_only|full_reevaluation_step_file_pose (0.1839, 0.1817, 0.1892)
+     fk|armature_only|drag_step (0.1934, 0.1914, 0.1983)
+     fk|with_meshes|frame_step_all_bones_keyed (0.283, 0.2749, 0.2992)
+     fk|with_meshes|drag_step (0.2236, 0.2175, 0.2268)
+     fk|with_meshes_armature_modifier_only|frame_step_all_bones_keyed (0.281, 0.276, 0.2829)
+     fk|with_meshes_armature_modifier_only|drag_step (0.2213, 0.2175, 0.2241)
+     fk|ratio200|frame_step_all_bones_keyed (0.567, 0.558, 0.575)
+     fk|ratio200|full_reevaluation_step (0.959, 0.942, 1.032)
+     fk|locked []
+     fk|no_effect []
+     ref200_frame [0.46085, 0.45345, 0.44281]
+     ref200_full [0.19312, 0.18781, 0.18649]
+     ref_drift [2.5, 1.2, 0.4]
+   meshes [{'name': 'RGF LEG Single', 'vertices': 138, 'shape_keys': 0, 'modifiers': [{'type': 'ARMATURE', 'viewport': True, 'levels': None, 'preserve_volume': False}, {'type': 'SUBSURF', 'viewport': False, 'levels': 1, 'preserve_volume': None}]}]
+===== rigify__biped_light
+   sha 66dd189c2e8fdd18
+   runs 3
+   bones/deform/constraints/drivers (222, 35, 209, 113)
+   B {'constraint_driver_hops_parents_free_max': 13, 'constraint_driver_hops_parents_free_median': 12, 'deform_bones_over_4_hops': 25, 'depsgraph_serial_constraint_ik_driver_ops_max': 30, 'depsgraph_serial_constraint_ik_driver_ops_median': 23, 'evaluation_order_bones_edges_max': 41, 'use': 'the four-level rule is read on constraint_driver_hops_parents_free_max (see REVIEW.md)'}
+   D_verdicts {'works_without_scripts': 113}
+   non_rest_pose 0
+   E [{'max_translation_mm': 0.0, 'max_rotation_deg': 0.0, 'max_scale_rel': 0.0}, {'max_translation_mm': 0.0, 'max_rotation_deg': 0.0, 'max_scale_rel': 0.0}]
+     ik|armature_only|frame_step_config_keyed (0.7078, 0.672, 0.7283)
+     ik|armature_only|frame_step_all_bones_keyed (1.4857, 1.3848, 1.5263)
+     ik|armature_only|full_reevaluation_step (1.1813, 1.1105, 1.2051)
+     ik|armature_only|full_reevaluation_step_file_pose (0.9391, 0.8904, 0.9585)
+     ik|armature_only|drag_step (0.9812, 0.8996, 0.9863)
+     ik|with_meshes|frame_step_all_bones_keyed (1.5307, 1.4489, 1.6164)
+     ik|with_meshes|drag_step (1.085, 0.9807, 1.0925)
+     ik|with_meshes_armature_modifier_only|frame_step_all_bones_keyed (1.5601, 1.4016, 1.6334)
+     ik|with_meshes_armature_modifier_only|drag_step (1.0607, 1.001, 1.1292)
+     ik|ratio200|frame_step_all_bones_keyed (3.25, 3.223, 3.355)
+     ik|ratio200|full_reevaluation_step (6.225, 6.222, 6.243)
+     ik|locked []
+     ik|no_effect []
+     fk|armature_only|frame_step_config_keyed (0.7203, 0.6146, 0.7816)
+     fk|armature_only|frame_step_all_bones_keyed (1.6373, 1.2946, 1.7417)
+     fk|armature_only|full_reevaluation_step (1.228, 1.1355, 1.3467)
+     fk|armature_only|full_reevaluation_step_file_pose (0.934, 0.8958, 0.9844)
+     fk|armature_only|drag_step (0.9038, 0.8466, 0.9326)
+     fk|with_meshes|frame_step_all_bones_keyed (1.6081, 1.3721, 1.6343)
+     fk|with_meshes|drag_step (1.1419, 0.9317, 1.172)
+     fk|with_meshes_armature_modifier_only|frame_step_all_bones_keyed (1.4716, 1.3734, 1.5591)
+     fk|with_meshes_armature_modifier_only|drag_step (1.0266, 0.9069, 1.0401)
+     fk|ratio200|frame_step_all_bones_keyed (3.552, 3.039, 3.829)
+     fk|ratio200|full_reevaluation_step (6.365, 6.362, 7.094)
+     fk|locked []
+     fk|no_effect []
+     ref200_frame [0.45492, 0.46099, 0.42602]
+     ref200_full [0.18984, 0.19304, 0.17839]
+     ref_drift [0.2, 3.6, 1.2]
+   meshes [{'name': 'RGF BIPED Light', 'vertices': 666, 'shape_keys': 0, 'modifiers': [{'type': 'ARMATURE', 'viewport': True, 'levels': None, 'preserve_volume': False}, {'type': 'SUBSURF', 'viewport': False, 'levels': 1, 'preserve_volume': None}]}]
+===== own__leg_single
+   sha 66dd189c2e8fdd18
+   runs 3
+   bones/deform/constraints/drivers (16, 6, 6, 0)
+   B {'constraint_driver_hops_parents_free_max': 3, 'constraint_driver_hops_parents_free_median': 2.0, 'deform_bones_over_4_hops': 0, 'depsgraph_serial_constraint_ik_driver_ops_max': 5, 'depsgraph_serial_constraint_ik_driver_ops_median': 4.0, 'evaluation_order_bones_edges_max': 8, 'use': 'the four-level rule is read on constraint_driver_hops_parents_free_max (see REVIEW.md)'}
+   D_verdicts {}
+   non_rest_pose 0
+   E [{'max_translation_mm': 0.0, 'max_rotation_deg': 0.0, 'max_scale_rel': 0.0}, {'max_translation_mm': 0.0, 'max_rotation_deg': 0.0, 'max_scale_rel': 0.0}]
+     ik|armature_only|frame_step_config_keyed (0.171, 0.1558, 0.1765)
+     ik|armature_only|frame_step_all_bones_keyed (0.2071, 0.1907, 0.2081)
+     ik|armature_only|full_reevaluation_step (0.1442, 0.1405, 0.1508)
+     ik|armature_only|full_reevaluation_step_file_pose (0.0858, 0.0844, 0.0885)
+     ik|armature_only|drag_step (0.202, 0.1969, 0.2046)
+     ik|with_meshes|frame_step_all_bones_keyed (0.2271, 0.21, 0.2289)
+     ik|with_meshes|drag_step (0.2239, 0.2125, 0.229)
+     ik|with_meshes_armature_modifier_only|frame_step_all_bones_keyed (0.2178, 0.21, 0.2256)
+     ik|with_meshes_armature_modifier_only|drag_step (0.2257, 0.2102, 0.2403)
+     ik|ratio200|frame_step_all_bones_keyed (0.454, 0.452, 0.467)
+     ik|ratio200|full_reevaluation_step (0.772, 0.755, 0.792)
+     ik|locked []
+     ik|no_effect []
+     fk|armature_only|frame_step_config_keyed (0.0183, 0.0173, 0.0183)
+     fk|armature_only|frame_step_all_bones_keyed (0.0555, 0.0529, 0.0556)
+     fk|armature_only|full_reevaluation_step (0.0245, 0.024, 0.0246)
+     fk|armature_only|full_reevaluation_step_file_pose (0.0245, 0.0231, 0.025)
+     fk|armature_only|drag_step (0.0245, 0.0244, 0.0265)
+     fk|with_meshes|frame_step_all_bones_keyed (0.0714, 0.0668, 0.0715)
+     fk|with_meshes|drag_step (0.0413, 0.0392, 0.043)
+     fk|with_meshes_armature_modifier_only|frame_step_all_bones_keyed (0.0689, 0.0642, 0.0693)
+     fk|with_meshes_armature_modifier_only|drag_step (0.0385, 0.0369, 0.0401)
+     fk|ratio200|frame_step_all_bones_keyed (0.125, 0.121, 0.126)
+     fk|ratio200|full_reevaluation_step (0.129, 0.126, 0.135)
+     fk|locked []
+     fk|no_effect []
+     ref200_frame [0.4439, 0.46086, 0.42005]
+     ref200_full [0.1909, 0.19525, 0.1774]
+     ref_drift [2.3, 3.0, 0.7]
+   meshes [{'name': 'own leg mesh', 'vertices': 138, 'shape_keys': 0, 'modifiers': [{'type': 'ARMATURE', 'viewport': True, 'levels': None, 'preserve_volume': False}, {'type': 'SUBSURF', 'viewport': True, 'levels': 1, 'preserve_volume': None}]}]
+===== own__arm
+   sha 66dd189c2e8fdd18
+   runs 3
+   bones/deform/constraints/drivers (10, 5, 3, 0)
+   B {'constraint_driver_hops_parents_free_max': 2, 'constraint_driver_hops_parents_free_median': 1, 'deform_bones_over_4_hops': 0, 'depsgraph_serial_constraint_ik_driver_ops_max': 3, 'depsgraph_serial_constraint_ik_driver_ops_median': 2, 'evaluation_order_bones_edges_max': 4, 'use': 'the four-level rule is read on constraint_driver_hops_parents_free_max (see REVIEW.md)'}
+   D_verdicts {}
+   non_rest_pose 0
+   E [{'max_translation_mm': 0.0, 'max_rotation_deg': 0.0, 'max_scale_rel': 0.0}, {'max_translation_mm': 0.0, 'max_rotation_deg': 0.0, 'max_scale_rel': 0.0}]
+     ik|armature_only|frame_step_config_keyed (0.2335, 0.2221, 0.2434)
+     ik|armature_only|frame_step_all_bones_keyed (0.2593, 0.2453, 0.2697)
+     ik|armature_only|full_reevaluation_step (0.3225, 0.3072, 0.338)
+     ik|armature_only|full_reevaluation_step_file_pose (0.0775, 0.0775, 0.0843)
+     ik|armature_only|drag_step (0.189, 0.1827, 0.2053)
+     ik|with_meshes|frame_step_all_bones_keyed (0.2773, 0.2652, 0.2937)
+     ik|with_meshes|drag_step (0.2104, 0.2051, 0.2255)
+     ik|with_meshes_armature_modifier_only|frame_step_all_bones_keyed (0.2718, 0.2586, 0.2838)
+     ik|with_meshes_armature_modifier_only|drag_step (0.2145, 0.201, 0.2267)
+     ik|ratio200|frame_step_all_bones_keyed (0.577, 0.57, 0.591)
+     ik|ratio200|full_reevaluation_step (1.734, 1.729, 1.735)
+     ik|locked []
+     ik|no_effect []
+     fk|armature_only|frame_step_config_keyed (0.0144, 0.0142, 0.0145)
+     fk|armature_only|frame_step_all_bones_keyed (0.0368, 0.0355, 0.0377)
+     fk|armature_only|full_reevaluation_step (0.0185, 0.0182, 0.0192)
+     fk|armature_only|full_reevaluation_step_file_pose (0.0186, 0.0179, 0.0187)
+     fk|armature_only|drag_step (0.0197, 0.0196, 0.0205)
+     fk|with_meshes|frame_step_all_bones_keyed (0.0518, 0.0491, 0.0529)
+     fk|with_meshes|drag_step (0.0357, 0.0335, 0.0365)
+     fk|with_meshes_armature_modifier_only|frame_step_all_bones_keyed (0.0497, 0.0462, 0.0519)
+     fk|with_meshes_armature_modifier_only|drag_step (0.0323, 0.0321, 0.0327)
+     fk|ratio200|frame_step_all_bones_keyed (0.083, 0.081, 0.084)
+     fk|ratio200|full_reevaluation_step (0.099, 0.099, 0.103)
+     fk|locked []
+     fk|no_effect []
+     ref200_frame [0.45464, 0.45647, 0.42514]
+     ref200_full [0.1865, 0.19493, 0.17709]
+     ref_drift [0.4, 7.9, 1.7]
+   meshes [{'name': 'own arm mesh', 'vertices': 127, 'shape_keys': 0, 'modifiers': [{'type': 'ARMATURE', 'viewport': True, 'levels': None, 'preserve_volume': False}, {'type': 'SUBSURF', 'viewport': True, 'levels': 1, 'preserve_volume': None}]}]

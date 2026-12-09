@@ -1,0 +1,118 @@
+{
+ "id": "rigify__biped_light",
+ "blender": "5.4.0 Alpha",
+ "rigify_enabled": true,
+ "rigify_version": "(0, 6, 10)",
+ "metarig_bones": 29,
+ "rig_bones_before": 222,
+ "regenerate_unchanged_ms": {
+  "runs": [
+   105.3,
+   99.2,
+   100.6,
+   98.9,
+   108.9
+  ],
+  "first_ms": 105.3,
+  "median_ms": 100.6
+ },
+ "rig_object_same_after_regen": true,
+ "action_before": {
+  "action_assigned": true,
+  "action_name": "rebuild_test",
+  "fcurves": 76,
+  "fcurves_resolving_to_a_property": 76
+ },
+ "props_before": {
+  "pose.bones[\"upper_arm_parent.L\"][\"pole_vector\"]": true,
+  "pose.bones[\"upper_arm_parent.R\"][\"pole_vector\"]": true,
+  "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": true,
+  "pose.bones[\"thigh_parent.R\"][\"pole_vector\"]": true
+ },
+ "step4_regenerate_unchanged": {
+  "ms": 98.3,
+  "same_rig_object": true,
+  "right_after_regeneration": {
+   "animation_data_exists": true,
+   "action_still_assigned": false,
+   "action_datablock_still_in_file": true,
+   "action_users": 0,
+   "action_fake_user": false,
+   "drivers_on_rig": 89
+  },
+  "after_reassigning_the_action": {
+   "action_assigned": true,
+   "action_name": "rebuild_test",
+   "fcurves": 76,
+   "fcurves_resolving_to_a_property": 76
+  },
+  "property_settings_kept": false,
+  "properties_after": {
+   "pose.bones[\"upper_arm_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"upper_arm_parent.R\"][\"pole_vector\"]": false,
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false,
+   "pose.bones[\"thigh_parent.R\"][\"pole_vector\"]": false
+  },
+  "compare_to_before_as_regenerated": {
+   "max_translation_mm": 26.92,
+   "max_rotation_deg": 8.2972,
+   "max_mesh_vertex_mm": 33.764
+  },
+  "compare_to_before_after_reapplying_properties": {
+   "max_translation_mm": 0.0,
+   "max_rotation_deg": 0.0,
+   "max_mesh_vertex_mm": 0.0
+  }
+ },
+ "step5_edit": {
+  "bone": "thigh.L",
+  "old_length_m": 0.4252,
+  "new_length_m": 0.4677,
+  "connected_children_moved": [
+   "shin.L"
+  ]
+ },
+ "step5_regenerate_after_edit": {
+  "ms": 99.4,
+  "same_rig_object": true,
+  "right_after_regeneration": {
+   "animation_data_exists": true,
+   "action_still_assigned": false,
+   "action_datablock_still_in_file": true,
+   "action_users": 0,
+   "action_fake_user": false,
+   "drivers_on_rig": 89
+  },
+  "after_reassigning_the_action": {
+   "action_assigned": true,
+   "action_name": "rebuild_test",
+   "fcurves": 76,
+   "fcurves_resolving_to_a_property": 76
+  },
+  "bone_names_identical": true,
+  "bones_added": [],
+  "bones_removed": [],
+  "deform_bones_before_after": [
+   35,
+   35
+  ],
+  "deform_joint_move_mm_max": 42.52,
+  "deform_joints_moved_gt_1mm": 3,
+  "property_settings_kept": false,
+  "controls_value_at_frame_21_max_diff_from_keyed": 0.0,
+  "deform_matrices_vs_before_edit": {
+   "max_translation_mm": 48.7318,
+   "max_rotation_deg": 3.9406,
+   "max_mesh_vertex_mm": 21.4091
+  },
+  "mesh": {
+   "vertex_groups_unchanged": true,
+   "weights_unchanged": true,
+   "armature_modifier_object": [
+    "RIG BIPED Light"
+   ],
+   "mesh_object_rest_vertices_changed": false,
+   "note": "Rigify does not touch the mesh or its weights; they stay bound by group name to the regenerated bones while the joints move, so the posed mesh bends around the new joint positions."
+  }
+ }
+}

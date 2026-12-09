@@ -1,0 +1,728 @@
+{
+ "ik": [
+  {
+   "bone": "c_root_master.x",
+   "channel": "location",
+   "axis": "Y",
+   "amount": 0.05,
+   "world_move_m": [
+    0.0,
+    -0.0019,
+    0.05
+   ],
+   "world_turn_deg": 0.0,
+   "world_turn_axis": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 52.9,
+   "locked": false
+  },
+  {
+   "bone": "c_spine_02.x",
+   "channel": "rotation",
+   "axis": "X",
+   "amount": 15,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 15.0,
+   "world_turn_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 77.1,
+   "locked": false
+  },
+  {
+   "bone": "c_neck.x",
+   "channel": "rotation",
+   "axis": "X",
+   "amount": 20,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 20.0,
+   "world_turn_axis": [
+    1.0,
+    0.013,
+    0.001
+   ],
+   "deform_max_move_mm": 31.4,
+   "locked": false
+  },
+  {
+   "bone": "c_head.x",
+   "channel": "rotation",
+   "axis": "X",
+   "amount": 20,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 20.0,
+   "world_turn_axis": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 0.0,
+   "locked": false
+  },
+  {
+   "bone": "c_hand_ik.l",
+   "channel": "location",
+   "axis": "Y",
+   "amount": -0.1,
+   "world_move_m": [
+    -0.1,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 0.0,
+   "world_turn_axis": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 145.1,
+   "locked": false
+  },
+  {
+   "bone": "c_hand_ik.l",
+   "channel": "location",
+   "axis": "Z",
+   "amount": -0.1,
+   "world_move_m": [
+    0.0,
+    -0.0006,
+    -0.1
+   ],
+   "world_turn_deg": 0.0,
+   "world_turn_axis": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 98.1,
+   "locked": false
+  },
+  {
+   "bone": "c_hand_ik.l",
+   "channel": "rotation",
+   "axis": "X",
+   "amount": 25,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 25.0,
+   "world_turn_axis": [
+    -0.0,
+    -1.0,
+    0.006
+   ],
+   "deform_max_move_mm": 72.3,
+   "locked": false
+  },
+  {
+   "bone": "c_arms_pole.l",
+   "channel": "location",
+   "axis": "Z",
+   "amount": -0.1,
+   "world_move_m": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "world_turn_deg": 0.0,
+   "world_turn_axis": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 2.1,
+   "locked": false
+  },
+  {
+   "bone": "c_hand_ik.r",
+   "channel": "location",
+   "axis": "Y",
+   "amount": -0.1,
+   "world_move_m": [
+    0.1,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 0.0,
+   "world_turn_axis": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 145.1,
+   "locked": false
+  },
+  {
+   "bone": "c_hand_ik.r",
+   "channel": "location",
+   "axis": "Z",
+   "amount": -0.1,
+   "world_move_m": [
+    0.0,
+    -0.0006,
+    -0.1
+   ],
+   "world_turn_deg": 0.0,
+   "world_turn_axis": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 98.1,
+   "locked": false
+  },
+  {
+   "bone": "c_hand_ik.r",
+   "channel": "rotation",
+   "axis": "X",
+   "amount": 25,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 25.0,
+   "world_turn_axis": [
+    -0.0,
+    1.0,
+    -0.006
+   ],
+   "deform_max_move_mm": 72.3,
+   "locked": false
+  },
+  {
+   "bone": "c_arms_pole.r",
+   "channel": "location",
+   "axis": "Z",
+   "amount": -0.1,
+   "world_move_m": [
+    0.0,
+    0.1,
+    0.0
+   ],
+   "world_turn_deg": 0.0,
+   "world_turn_axis": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 2.1,
+   "locked": false
+  },
+  {
+   "bone": "c_foot_ik.l",
+   "channel": "location",
+   "axis": "Z",
+   "amount": 0.15,
+   "world_move_m": [
+    -0.0,
+    0.0,
+    0.15
+   ],
+   "world_turn_deg": 0.0,
+   "world_turn_axis": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 230.5,
+   "locked": false
+  },
+  {
+   "bone": "c_foot_ik.l",
+   "channel": "rotation",
+   "axis": "X",
+   "amount": -25,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 25.0,
+   "world_turn_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 70.8,
+   "locked": false
+  },
+  {
+   "bone": "c_leg_pole.l",
+   "channel": "location",
+   "axis": "Z",
+   "amount": 0.1,
+   "world_move_m": [
+    0.1,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 0.0,
+   "world_turn_axis": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 4.3,
+   "locked": false
+  },
+  {
+   "bone": "c_toes_ik.l",
+   "channel": "rotation",
+   "axis": "X",
+   "amount": 30,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 30.0,
+   "world_turn_axis": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "deform_max_move_mm": 0.0,
+   "locked": false
+  },
+  {
+   "bone": "c_foot_ik.r",
+   "channel": "location",
+   "axis": "Z",
+   "amount": 0.15,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.15
+   ],
+   "world_turn_deg": 0.0,
+   "world_turn_axis": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 230.5,
+   "locked": false
+  },
+  {
+   "bone": "c_foot_ik.r",
+   "channel": "rotation",
+   "axis": "X",
+   "amount": -25,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 25.0,
+   "world_turn_axis": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "deform_max_move_mm": 70.8,
+   "locked": false
+  },
+  {
+   "bone": "c_leg_pole.r",
+   "channel": "location",
+   "axis": "Z",
+   "amount": 0.1,
+   "world_move_m": [
+    -0.1,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 0.0,
+   "world_turn_axis": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 4.3,
+   "locked": false
+  },
+  {
+   "bone": "c_toes_ik.r",
+   "channel": "rotation",
+   "axis": "X",
+   "amount": 30,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 30.0,
+   "world_turn_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 0.0,
+   "locked": false
+  }
+ ],
+ "fk": [
+  {
+   "bone": "c_root_master.x",
+   "channel": "location",
+   "axis": "Y",
+   "amount": 0.05,
+   "world_move_m": [
+    0.0,
+    -0.0019,
+    0.05
+   ],
+   "world_turn_deg": 0.0,
+   "world_turn_axis": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 50.0,
+   "locked": false
+  },
+  {
+   "bone": "c_spine_02.x",
+   "channel": "rotation",
+   "axis": "X",
+   "amount": 15,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 15.0,
+   "world_turn_axis": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 77.1,
+   "locked": false
+  },
+  {
+   "bone": "c_neck.x",
+   "channel": "rotation",
+   "axis": "X",
+   "amount": 20,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 20.0,
+   "world_turn_axis": [
+    1.0,
+    0.013,
+    0.001
+   ],
+   "deform_max_move_mm": 31.4,
+   "locked": false
+  },
+  {
+   "bone": "c_head.x",
+   "channel": "rotation",
+   "axis": "X",
+   "amount": 20,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 20.0,
+   "world_turn_axis": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 0.0,
+   "locked": false
+  },
+  {
+   "bone": "c_arm_fk.l",
+   "channel": "rotation",
+   "axis": "Z",
+   "amount": 25,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 25.0,
+   "world_turn_axis": [
+    0.035,
+    0.531,
+    0.847
+   ],
+   "deform_max_move_mm": 304.0,
+   "locked": false
+  },
+  {
+   "bone": "c_forearm_fk.l",
+   "channel": "rotation",
+   "axis": "Z",
+   "amount": 25,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 25.0,
+   "world_turn_axis": [
+    0.035,
+    0.531,
+    0.847
+   ],
+   "deform_max_move_mm": 172.1,
+   "locked": false
+  },
+  {
+   "bone": "c_hand_fk.l",
+   "channel": "rotation",
+   "axis": "Z",
+   "amount": 25,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 25.0,
+   "world_turn_axis": [
+    0.0,
+    0.006,
+    1.0
+   ],
+   "deform_max_move_mm": 72.3,
+   "locked": false
+  },
+  {
+   "bone": "c_arm_fk.r",
+   "channel": "rotation",
+   "axis": "Z",
+   "amount": -25,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 25.0,
+   "world_turn_axis": [
+    0.035,
+    -0.531,
+    -0.847
+   ],
+   "deform_max_move_mm": 304.0,
+   "locked": false
+  },
+  {
+   "bone": "c_forearm_fk.r",
+   "channel": "rotation",
+   "axis": "Z",
+   "amount": -25,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 25.0,
+   "world_turn_axis": [
+    0.035,
+    -0.531,
+    -0.847
+   ],
+   "deform_max_move_mm": 172.1,
+   "locked": false
+  },
+  {
+   "bone": "c_hand_fk.r",
+   "channel": "rotation",
+   "axis": "Z",
+   "amount": -25,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 25.0,
+   "world_turn_axis": [
+    0.0,
+    -0.006,
+    -1.0
+   ],
+   "deform_max_move_mm": 72.3,
+   "locked": false
+  },
+  {
+   "bone": "c_thigh_fk.l",
+   "channel": "rotation",
+   "axis": "Z",
+   "amount": 30,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 30.0,
+   "world_turn_axis": [
+    0.995,
+    0.099,
+    0.002
+   ],
+   "deform_max_move_mm": 472.6,
+   "locked": false
+  },
+  {
+   "bone": "c_leg_fk.l",
+   "channel": "rotation",
+   "axis": "Z",
+   "amount": 40,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 40.0,
+   "world_turn_axis": [
+    0.995,
+    0.099,
+    0.002
+   ],
+   "deform_max_move_mm": 337.5,
+   "locked": false
+  },
+  {
+   "bone": "c_foot_fk.l",
+   "channel": "rotation",
+   "axis": "X",
+   "amount": -20,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 20.0,
+   "world_turn_axis": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 56.8,
+   "locked": false
+  },
+  {
+   "bone": "c_toes_fk.l",
+   "channel": "rotation",
+   "axis": "X",
+   "amount": 30,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 30.0,
+   "world_turn_axis": [
+    1.0,
+    -0.0,
+    0.0
+   ],
+   "deform_max_move_mm": 0.0,
+   "locked": false
+  },
+  {
+   "bone": "c_thigh_fk.r",
+   "channel": "rotation",
+   "axis": "Z",
+   "amount": -30,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 30.0,
+   "world_turn_axis": [
+    0.995,
+    -0.099,
+    -0.002
+   ],
+   "deform_max_move_mm": 472.6,
+   "locked": false
+  },
+  {
+   "bone": "c_leg_fk.r",
+   "channel": "rotation",
+   "axis": "Z",
+   "amount": -40,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 40.0,
+   "world_turn_axis": [
+    0.995,
+    -0.099,
+    -0.002
+   ],
+   "deform_max_move_mm": 337.5,
+   "locked": false
+  },
+  {
+   "bone": "c_foot_fk.r",
+   "channel": "rotation",
+   "axis": "X",
+   "amount": -20,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 20.0,
+   "world_turn_axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "deform_max_move_mm": 56.8,
+   "locked": false
+  },
+  {
+   "bone": "c_toes_fk.r",
+   "channel": "rotation",
+   "axis": "X",
+   "amount": 30,
+   "world_move_m": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_deg": 30.0,
+   "world_turn_axis": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "deform_max_move_mm": 0.0,
+   "locked": false
+  }
+ ]
+}

@@ -1,0 +1,30 @@
+{
+ "adapter": "snap_adapter_dleg.json",
+ "variants": {
+  "as_is": {
+   "fk_to_ik_mm_deg_worstbone": [
+    0.001,
+    0,
+    "DEF-shin"
+   ],
+   "per_bone_mm": {
+    "DEF-thigh": 0.0,
+    "DEF-shin": 0.0,
+    "DEF-tarsus": 0.0,
+    "DEF-toe": 0.0
+   },
+   "ankle_vs_fk_ankle_mm": 0.0,
+   "knee_vs_fk_knee_mm": 0.0,
+   "ik_target_vs_fk_ankle_mm": 0.0,
+   "upper_lower_scale_y": [
+    1.0,
+    1.0
+   ],
+   "ik_to_fk_mm_deg_worstbone": [
+    0.0,
+    0,
+    "DEF-toe"
+   ]
+  }
+ }
+}

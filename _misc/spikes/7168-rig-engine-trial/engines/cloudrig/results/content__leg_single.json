@@ -1,0 +1,82 @@
+{
+ "roles": {
+  "mechanism": 32,
+  "control": 8,
+  "tweak (hidden)": 7,
+  "deform": 6
+ },
+ "prefix_by_role": {
+  "control:FK": 4,
+  "control:IK": 1,
+  "control:LINE-POLE": 1,
+  "control:POLE": 1,
+  "control:ROLL-M": 1,
+  "deform:DEF": 6,
+  "mechanism:DSP-IK": 1,
+  "mechanism:DSP-POLE": 1,
+  "mechanism:DSP-ROLL": 1,
+  "mechanism:FK-HNG": 1,
+  "mechanism:FRONT": 1,
+  "mechanism:IK-M": 4,
+  "mechanism:OUTER-IK": 1,
+  "mechanism:P-POLE": 1,
+  "mechanism:P-STR": 5,
+  "mechanism:RIK": 2,
+  "mechanism:ROOT": 1,
+  "mechanism:SCALE": 2,
+  "mechanism:SNAP-FK": 1,
+  "mechanism:STR-H": 2,
+  "mechanism:W-FK": 1,
+  "mechanism:orig": 7,
+  "tweak (hidden):STR": 7
+ },
+ "constraints_by_owner_role": {
+  "mechanism": 38,
+  "control": 3,
+  "tweak (hidden)": 1,
+  "deform": 6
+ },
+ "drivers_by_owner_role": {
+  "deform": 35,
+  "mechanism": 14,
+  "tweak (hidden)": 1,
+  "control": 3
+ },
+ "spec": {
+  "fingers_fk_ctrl": 0,
+  "toe_ctrl": 1,
+  "face_bones": 0,
+  "twist_split_deform": 4,
+  "foot_roll_bones": 6,
+  "tweak_STR": 9,
+  "bbone_segments_by_bone": {
+   "15": 4,
+   "12": 1,
+   "6": 1
+  },
+  "tail_chain_ctrl": 0,
+  "ik_constraints": 1,
+  "armature_constraints_parent_switch": 8,
+  "props_on_Properties_bone": [
+   "fk_hinge_left_leg",
+   "ik_left_leg",
+   "ik_pole_follow_left_leg",
+   "ik_stretch_left_leg"
+  ],
+  "bone_collections_total": 21,
+  "collections_visible": [
+   "Arms",
+   "Arms FK",
+   "Arms IK",
+   "Deform Bones",
+   "Fingers",
+   "Hair",
+   "Legs",
+   "Legs FK",
+   "Legs IK",
+   "Rigging",
+   "Spine"
+  ],
+  "pole_bones": 1
+ }
+}

@@ -1,0 +1,631 @@
+{
+ "harness_version": "2.0 (review fixes, see review_method/REVIEW.md)",
+ "harness_sha256": "66dd189c2e8fdd181565ad74d14bd2468806311134bf383f2a966b68eb09f87f",
+ "id": "own2__leg_single__zero",
+ "armature": "own2 leg",
+ "when": "2026-12-08T13:42:37",
+ "blender": "5.4.0 Alpha",
+ "build_hash": "daac4b00d943",
+ "machine": "one desktop PC, other programs running (Windows-11-10.0.26320-SP0)",
+ "scripts_auto_execute": false,
+ "config": {
+  "id": "own2__leg_single__zero",
+  "armature": "own2 leg",
+  "meshes": null,
+  "n_controls": null,
+  "variants": [
+   {
+    "name": "ik",
+    "drag": 0,
+    "set": [
+     {
+      "path": "pose.bones[\"DEF-thigh\"].constraints[\"IKFK\"].influence",
+      "value": 1.0
+     },
+     {
+      "path": "pose.bones[\"DEF-shin\"].constraints[\"IKFK\"].influence",
+      "value": 1.0
+     },
+     {
+      "path": "pose.bones[\"DEF-foot\"].constraints[\"IKFK\"].influence",
+      "value": 1.0
+     },
+     {
+      "path": "pose.bones[\"DEF-toe\"].constraints[\"IKFK\"].influence",
+      "value": 1.0
+     }
+    ],
+    "controls": [
+     {
+      "bone": "ik_foot",
+      "channel": "location",
+      "axis": "Z",
+      "amount": -0.15
+     },
+     {
+      "bone": "ik_foot",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 25
+     },
+     {
+      "bone": "foot_roll",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 50
+     },
+     {
+      "bone": "ik_leg_pole",
+      "channel": "location",
+      "axis": "X",
+      "amount": 0.1
+     },
+     {
+      "bone": "ik_toe",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     }
+    ]
+   },
+   {
+    "name": "fk",
+    "drag": 1,
+    "set": [
+     {
+      "path": "pose.bones[\"DEF-thigh\"].constraints[\"IKFK\"].influence",
+      "value": 0.0
+     },
+     {
+      "path": "pose.bones[\"DEF-shin\"].constraints[\"IKFK\"].influence",
+      "value": 0.0
+     },
+     {
+      "path": "pose.bones[\"DEF-foot\"].constraints[\"IKFK\"].influence",
+      "value": 0.0
+     },
+     {
+      "path": "pose.bones[\"DEF-toe\"].constraints[\"IKFK\"].influence",
+      "value": 0.0
+     }
+    ],
+    "controls": [
+     {
+      "bone": "fk_thigh",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "fk_shin",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 40
+     },
+     {
+      "bone": "fk_foot",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 20
+     },
+     {
+      "bone": "fk_toe",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     }
+    ]
+   }
+  ]
+ },
+ "bones_with_non_rest_pose_in_file": {
+  "count": 0,
+  "sample": [],
+  "note": "v2 keeps these values as the base pose"
+ },
+ "C_cost": {
+  "machine_note": "one desktop PC, other programs running; compare within one run, report the spread",
+  "threads": {
+   "scene_render_threads": 1,
+   "threads_mode": "FIXED",
+   "command_line": [
+    "-t"
+   ]
+  },
+  "block_frame_steps": 1000,
+  "block_drag_steps": 500,
+  "blocks": 5,
+  "meshes_used": [
+   {
+    "name": "own2 leg mesh",
+    "vertices": 138,
+    "shape_keys": 0,
+    "modifiers": [
+     {
+      "type": "ARMATURE",
+      "viewport": true,
+      "levels": null,
+      "preserve_volume": false
+     },
+     {
+      "type": "SUBSURF",
+      "viewport": false,
+      "levels": 1,
+      "preserve_volume": null
+     }
+    ]
+   }
+  ],
+  "empty_scene_frame_step": {
+   "median_ms": 0.00347,
+   "min_ms": 0.00345,
+   "max_ms": 0.00358,
+   "spread_percent": 3.7,
+   "blocks_ms": [
+    0.00345,
+    0.00347,
+    0.00346,
+    0.00349,
+    0.00358
+   ],
+   "steps_per_block": 1000
+  },
+  "reference_chain": {
+   "description": "plain chain of 200 bones, no constraints, no drivers, every bone keyed, own scene",
+   "before": {
+    "label": "before",
+    "bones": 200,
+    "frame_step_all_bones_keyed": {
+     "median_ms": 0.42133,
+     "min_ms": 0.41871,
+     "max_ms": 0.42423,
+     "spread_percent": 1.3,
+     "blocks_ms": [
+      0.42124,
+      0.42133,
+      0.42423,
+      0.41871,
+      0.42184
+     ],
+     "steps_per_block": 1000
+    },
+    "full_reevaluation_step": {
+     "median_ms": 0.17641,
+     "min_ms": 0.17311,
+     "max_ms": 0.17683,
+     "spread_percent": 2.1,
+     "blocks_ms": [
+      0.1732,
+      0.17683,
+      0.17655,
+      0.17641,
+      0.17311
+     ],
+     "steps_per_block": 500
+    }
+   },
+   "after": {
+    "label": "after",
+    "bones": 200,
+    "frame_step_all_bones_keyed": {
+     "median_ms": 0.41721,
+     "min_ms": 0.41654,
+     "max_ms": 0.41884,
+     "spread_percent": 0.6,
+     "blocks_ms": [
+      0.41654,
+      0.41665,
+      0.41884,
+      0.41721,
+      0.41728
+     ],
+     "steps_per_block": 1000
+    },
+    "full_reevaluation_step": {
+     "median_ms": 0.17565,
+     "min_ms": 0.17357,
+     "max_ms": 0.17573,
+     "spread_percent": 1.2,
+     "blocks_ms": [
+      0.17573,
+      0.17573,
+      0.17533,
+      0.17565,
+      0.17357
+     ],
+     "steps_per_block": 500
+    }
+   },
+   "mean_frame_step_ms": 0.41927,
+   "mean_full_reevaluation_ms": 0.17603,
+   "drift_between_before_and_after_percent": {
+    "frame_step": 1.0,
+    "full_reevaluation": 0.4,
+    "note": "over 10 percent: the machine load changed during the run; repeat it"
+   }
+  },
+  "variants": [
+   {
+    "name": "ik",
+    "controls_keyed": 5,
+    "controls_effect": [
+     {
+      "bone": "ik_foot",
+      "channel": "location",
+      "deform_bones_moved": 6,
+      "max_deform_translation_mm": 230.52
+     },
+     {
+      "bone": "ik_foot",
+      "channel": "rotation",
+      "deform_bones_moved": 6,
+      "max_deform_translation_mm": 87.098
+     },
+     {
+      "bone": "foot_roll",
+      "channel": "rotation",
+      "deform_bones_moved": 5,
+      "max_deform_translation_mm": 226.547
+     },
+     {
+      "bone": "ik_leg_pole",
+      "channel": "location",
+      "deform_bones_moved": 4,
+      "max_deform_translation_mm": 4.017
+     },
+     {
+      "bone": "ik_toe",
+      "channel": "rotation",
+      "deform_bones_moved": 1,
+      "max_deform_translation_mm": 0.0
+     }
+    ],
+    "controls_without_effect": [],
+    "controls_locked_in_ui": [],
+    "armature_only": {
+     "objects_in_depsgraph": [
+      "own2 leg"
+     ],
+     "drag_step": {
+      "median_ms": 0.0594,
+      "min_ms": 0.05918,
+      "max_ms": 0.06015,
+      "spread_percent": 1.6,
+      "blocks_ms": [
+       0.05988,
+       0.0594,
+       0.06015,
+       0.05937,
+       0.05918
+      ],
+      "steps_per_block": 500
+     },
+     "full_reevaluation_step": {
+      "median_ms": 0.0585,
+      "min_ms": 0.05828,
+      "max_ms": 0.05879,
+      "spread_percent": 0.9,
+      "blocks_ms": [
+       0.05879,
+       0.0585,
+       0.05828,
+       0.05848,
+       0.05854
+      ],
+      "steps_per_block": 500
+     },
+     "full_reevaluation_step_file_pose": {
+      "median_ms": 0.05865,
+      "min_ms": 0.05781,
+      "max_ms": 0.05963,
+      "spread_percent": 3.1,
+      "blocks_ms": [
+       0.05781,
+       0.05829,
+       0.0596,
+       0.05865,
+       0.05963
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_config_keyed": {
+      "median_ms": 0.04499,
+      "min_ms": 0.04492,
+      "max_ms": 0.04634,
+      "spread_percent": 3.2,
+      "blocks_ms": [
+       0.04523,
+       0.04634,
+       0.04492,
+       0.04497,
+       0.04499
+      ],
+      "steps_per_block": 1000
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.09491,
+      "min_ms": 0.09446,
+      "max_ms": 0.09591,
+      "spread_percent": 1.5,
+      "blocks_ms": [
+       0.09497,
+       0.09452,
+       0.09491,
+       0.09591,
+       0.09446
+      ],
+      "steps_per_block": 1000
+     },
+     "ratio_to_reference_200_bone_chain": {
+      "frame_step_all_bones_keyed": 0.226,
+      "full_reevaluation_step": 0.332
+     }
+    },
+    "with_meshes": {
+     "objects_in_depsgraph": [
+      "own2 leg",
+      "own2 leg mesh"
+     ],
+     "drag_step": {
+      "median_ms": 0.07533,
+      "min_ms": 0.07406,
+      "max_ms": 0.07698,
+      "spread_percent": 3.9,
+      "blocks_ms": [
+       0.07533,
+       0.07426,
+       0.07552,
+       0.07698,
+       0.07406
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.10824,
+      "min_ms": 0.10808,
+      "max_ms": 0.10872,
+      "spread_percent": 0.6,
+      "blocks_ms": [
+       0.10808,
+       0.10872,
+       0.10824,
+       0.10867,
+       0.10813
+      ],
+      "steps_per_block": 1000
+     },
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 325.351
+     }
+    },
+    "with_meshes_armature_modifier_only": {
+     "objects_in_depsgraph": [
+      "own2 leg",
+      "own2 leg mesh"
+     ],
+     "drag_step": {
+      "median_ms": 0.07478,
+      "min_ms": 0.07373,
+      "max_ms": 0.07687,
+      "spread_percent": 4.2,
+      "blocks_ms": [
+       0.07373,
+       0.07669,
+       0.07468,
+       0.07478,
+       0.07687
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.10951,
+      "min_ms": 0.10861,
+      "max_ms": 0.10978,
+      "spread_percent": 1.1,
+      "blocks_ms": [
+       0.10972,
+       0.10978,
+       0.10951,
+       0.10883,
+       0.10861
+      ],
+      "steps_per_block": 1000
+     },
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 325.351
+     }
+    }
+   },
+   {
+    "name": "fk",
+    "controls_keyed": 4,
+    "controls_effect": [
+     {
+      "bone": "fk_thigh",
+      "channel": "rotation",
+      "deform_bones_moved": 6,
+      "max_deform_translation_mm": 472.557
+     },
+     {
+      "bone": "fk_shin",
+      "channel": "rotation",
+      "deform_bones_moved": 4,
+      "max_deform_translation_mm": 337.468
+     },
+     {
+      "bone": "fk_foot",
+      "channel": "rotation",
+      "deform_bones_moved": 2,
+      "max_deform_translation_mm": 56.823
+     },
+     {
+      "bone": "fk_toe",
+      "channel": "rotation",
+      "deform_bones_moved": 1,
+      "max_deform_translation_mm": 0.0
+     }
+    ],
+    "controls_without_effect": [],
+    "controls_locked_in_ui": [],
+    "armature_only": {
+     "objects_in_depsgraph": [
+      "own2 leg"
+     ],
+     "drag_step": {
+      "median_ms": 0.06013,
+      "min_ms": 0.05962,
+      "max_ms": 0.06121,
+      "spread_percent": 2.6,
+      "blocks_ms": [
+       0.05962,
+       0.06013,
+       0.05966,
+       0.06121,
+       0.06073
+      ],
+      "steps_per_block": 500
+     },
+     "full_reevaluation_step": {
+      "median_ms": 0.0582,
+      "min_ms": 0.05772,
+      "max_ms": 0.05928,
+      "spread_percent": 2.7,
+      "blocks_ms": [
+       0.05928,
+       0.05772,
+       0.0582,
+       0.05857,
+       0.05794
+      ],
+      "steps_per_block": 500
+     },
+     "full_reevaluation_step_file_pose": {
+      "median_ms": 0.05872,
+      "min_ms": 0.05795,
+      "max_ms": 0.05913,
+      "spread_percent": 2.0,
+      "blocks_ms": [
+       0.05872,
+       0.05795,
+       0.05893,
+       0.05836,
+       0.05913
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_config_keyed": {
+      "median_ms": 0.04683,
+      "min_ms": 0.04647,
+      "max_ms": 0.04719,
+      "spread_percent": 1.5,
+      "blocks_ms": [
+       0.04683,
+       0.04719,
+       0.04647,
+       0.04695,
+       0.04672
+      ],
+      "steps_per_block": 1000
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.09689,
+      "min_ms": 0.09657,
+      "max_ms": 0.09734,
+      "spread_percent": 0.8,
+      "blocks_ms": [
+       0.09657,
+       0.09734,
+       0.09687,
+       0.09689,
+       0.09694
+      ],
+      "steps_per_block": 1000
+     },
+     "ratio_to_reference_200_bone_chain": {
+      "frame_step_all_bones_keyed": 0.231,
+      "full_reevaluation_step": 0.331
+     }
+    },
+    "with_meshes": {
+     "objects_in_depsgraph": [
+      "own2 leg",
+      "own2 leg mesh"
+     ],
+     "drag_step": {
+      "median_ms": 0.07586,
+      "min_ms": 0.07544,
+      "max_ms": 0.07659,
+      "spread_percent": 1.5,
+      "blocks_ms": [
+       0.07586,
+       0.07581,
+       0.07544,
+       0.07632,
+       0.07659
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.11188,
+      "min_ms": 0.11126,
+      "max_ms": 0.1126,
+      "spread_percent": 1.2,
+      "blocks_ms": [
+       0.11188,
+       0.11202,
+       0.11126,
+       0.1126,
+       0.11169
+      ],
+      "steps_per_block": 1000
+     },
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 963.502
+     }
+    },
+    "with_meshes_armature_modifier_only": {
+     "objects_in_depsgraph": [
+      "own2 leg",
+      "own2 leg mesh"
+     ],
+     "drag_step": {
+      "median_ms": 0.07547,
+      "min_ms": 0.07542,
+      "max_ms": 0.07701,
+      "spread_percent": 2.1,
+      "blocks_ms": [
+       0.07545,
+       0.07701,
+       0.07547,
+       0.07542,
+       0.076
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.1128,
+      "min_ms": 0.1126,
+      "max_ms": 0.11352,
+      "spread_percent": 0.8,
+      "blocks_ms": [
+       0.1126,
+       0.11307,
+       0.11269,
+       0.11352,
+       0.1128
+      ],
+      "steps_per_block": 1000
+     },
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 963.502
+     }
+    }
+   }
+  ]
+ },
+ "run_seconds": 13.9
+}

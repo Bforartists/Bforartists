@@ -1,0 +1,254 @@
+{
+ "id": "cloudrig__hand_realistic",
+ "armature": "CLOUD RIG Hand - Realistic",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "ik",
+   "set": [
+    {
+     "path": "pose.bones[\"Properties\"][\"ik_left_arm\"]",
+     "value": 1.0
+    }
+   ],
+   "drag": 0,
+   "controls": [
+    {
+     "bone": "IK-Hand.L",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.15
+    },
+    {
+     "bone": "IK-Hand.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "POLE-Arm.L",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "FK-Finger_Index1.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Index2.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Index3.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Middle1.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Middle2.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Middle3.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Ring1.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Ring2.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Ring3.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Pinky1.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Pinky2.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Pinky3.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Thumb1.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Thumb2.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Thumb3.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  },
+  {
+   "name": "fk",
+   "set": [
+    {
+     "path": "pose.bones[\"Properties\"][\"ik_left_arm\"]",
+     "value": 0.0
+    }
+   ],
+   "drag": 0,
+   "controls": [
+    {
+     "bone": "FK-UpperArm.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "FK-Forearm.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "FK-Hand.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "FK-Finger_Index1.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Index2.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Index3.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Middle1.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Middle2.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Middle3.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Ring1.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Ring2.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Ring3.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Pinky1.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Pinky2.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Pinky3.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Thumb1.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Thumb2.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FK-Finger_Thumb3.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  }
+ ],
+ "rebuild": {
+  "engine": "cloudrig",
+  "metarig": "CMETA Hand - Realistic",
+  "lengthen_bone": "Forearm.L",
+  "factor": 1.1
+ }
+}

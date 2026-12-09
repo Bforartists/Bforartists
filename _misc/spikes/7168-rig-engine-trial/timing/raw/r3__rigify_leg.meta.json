@@ -1,0 +1,10 @@
+{
+ "round": 3,
+ "row": "rigify_leg",
+ "pid": 23884,
+ "returncode": 0,
+ "wall_s": 24.7,
+ "cpu_percent_before": 9.5,
+ "started": "13:29:20",
+ "output_exists": true
+}

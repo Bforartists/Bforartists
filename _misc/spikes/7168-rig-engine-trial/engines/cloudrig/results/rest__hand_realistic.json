@@ -1,0 +1,27 @@
+{
+ "as_saved": {
+  "max_deform_bone_head_or_tail_off_rest_mm": [
+   0.0162,
+   "DEF-UpperArm_2.L"
+  ],
+  "max_bone_head_or_tail_off_rest_mm": [
+   0.0177,
+   "IK-M-UpperArm.L"
+  ],
+  "max_vertex_off_rest_mm": 0.209,
+  "mesh": "CLD Hand - Realistic"
+ },
+ "fk_mode": {
+  "max_deform_bone_head_or_tail_off_rest_mm": [
+   0.0017,
+   "DEF-Forearm_1.L"
+  ],
+  "max_bone_head_or_tail_off_rest_mm": [
+   0.0177,
+   "IK-M-UpperArm.L"
+  ],
+  "max_vertex_off_rest_mm": 0.1994,
+  "mesh": "CLD Hand - Realistic"
+ },
+ "bones_rest_pose_nonzero": 0
+}

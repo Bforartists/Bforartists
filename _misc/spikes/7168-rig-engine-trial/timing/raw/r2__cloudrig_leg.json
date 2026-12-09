@@ -1,0 +1,601 @@
+{
+ "harness_version": "2.0 (review fixes, see review_method/REVIEW.md)",
+ "harness_sha256": "66dd189c2e8fdd181565ad74d14bd2468806311134bf383f2a966b68eb09f87f",
+ "id": "cloudrig__leg_single",
+ "armature": "CLOUD RIG LEG Single",
+ "when": "2026-12-08T12:33:25",
+ "blender": "5.4.0 Alpha",
+ "build_hash": "daac4b00d943",
+ "machine": "one desktop PC, other programs running (Windows-11-10.0.26320-SP0)",
+ "scripts_auto_execute": false,
+ "config": {
+  "id": "cloudrig__leg_single",
+  "armature": "CLOUD RIG LEG Single",
+  "meshes": null,
+  "n_controls": null,
+  "variants": [
+   {
+    "name": "ik",
+    "set": [
+     {
+      "path": "pose.bones[\"Properties\"][\"ik_left_leg\"]",
+      "value": 1.0
+     }
+    ],
+    "drag": 0,
+    "controls": [
+     {
+      "bone": "IK-Foot.L",
+      "channel": "location",
+      "axis": "Z",
+      "amount": 0.15
+     },
+     {
+      "bone": "IK-Foot.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 25
+     },
+     {
+      "bone": "POLE-Leg.L",
+      "channel": "location",
+      "axis": "X",
+      "amount": 0.1
+     },
+     {
+      "bone": "FK-Toes.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     }
+    ]
+   },
+   {
+    "name": "fk",
+    "set": [
+     {
+      "path": "pose.bones[\"Properties\"][\"ik_left_leg\"]",
+      "value": 0.0
+     }
+    ],
+    "drag": 0,
+    "controls": [
+     {
+      "bone": "FK-Thigh.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     },
+     {
+      "bone": "FK-Knee.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 40
+     },
+     {
+      "bone": "FK-Foot.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 20
+     },
+     {
+      "bone": "FK-Toes.L",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     }
+    ]
+   }
+  ],
+  "rebuild": {
+   "engine": "cloudrig",
+   "metarig": "CMETA LEG Single",
+   "lengthen_bone": "Thigh.L",
+   "factor": 1.1
+  }
+ },
+ "bones_with_non_rest_pose_in_file": {
+  "count": 0,
+  "sample": [],
+  "note": "v2 keeps these values as the base pose"
+ },
+ "C_cost": {
+  "machine_note": "one desktop PC, other programs running; compare within one run, report the spread",
+  "threads": {
+   "scene_render_threads": 1,
+   "threads_mode": "FIXED",
+   "command_line": [
+    "-t"
+   ]
+  },
+  "block_frame_steps": 1000,
+  "block_drag_steps": 500,
+  "blocks": 5,
+  "meshes_used": [
+   {
+    "name": "CLD LEG Single",
+    "vertices": 138,
+    "shape_keys": 0,
+    "modifiers": [
+     {
+      "type": "ARMATURE",
+      "viewport": true,
+      "levels": null,
+      "preserve_volume": false
+     },
+     {
+      "type": "SUBSURF",
+      "viewport": false,
+      "levels": 1,
+      "preserve_volume": null
+     }
+    ]
+   }
+  ],
+  "empty_scene_frame_step": {
+   "median_ms": 0.00342,
+   "min_ms": 0.0034,
+   "max_ms": 0.00351,
+   "spread_percent": 3.0,
+   "blocks_ms": [
+    0.00342,
+    0.00351,
+    0.0034,
+    0.00343,
+    0.00342
+   ],
+   "steps_per_block": 1000
+  },
+  "reference_chain": {
+   "description": "plain chain of 200 bones, no constraints, no drivers, every bone keyed, own scene",
+   "before": {
+    "label": "before",
+    "bones": 200,
+    "frame_step_all_bones_keyed": {
+     "median_ms": 0.42314,
+     "min_ms": 0.42279,
+     "max_ms": 0.42569,
+     "spread_percent": 0.7,
+     "blocks_ms": [
+      0.42569,
+      0.42314,
+      0.42281,
+      0.42469,
+      0.42279
+     ],
+     "steps_per_block": 1000
+    },
+    "full_reevaluation_step": {
+     "median_ms": 0.17526,
+     "min_ms": 0.17444,
+     "max_ms": 0.17941,
+     "spread_percent": 2.8,
+     "blocks_ms": [
+      0.17485,
+      0.17638,
+      0.17941,
+      0.17444,
+      0.17526
+     ],
+     "steps_per_block": 500
+    }
+   },
+   "after": {
+    "label": "after",
+    "bones": 200,
+    "frame_step_all_bones_keyed": {
+     "median_ms": 0.4228,
+     "min_ms": 0.41892,
+     "max_ms": 0.42604,
+     "spread_percent": 1.7,
+     "blocks_ms": [
+      0.42018,
+      0.42604,
+      0.4228,
+      0.41892,
+      0.42568
+     ],
+     "steps_per_block": 1000
+    },
+    "full_reevaluation_step": {
+     "median_ms": 0.17728,
+     "min_ms": 0.17554,
+     "max_ms": 0.18094,
+     "spread_percent": 3.0,
+     "blocks_ms": [
+      0.17728,
+      0.18029,
+      0.17554,
+      0.1758,
+      0.18094
+     ],
+     "steps_per_block": 500
+    }
+   },
+   "mean_frame_step_ms": 0.42297,
+   "mean_full_reevaluation_ms": 0.17627,
+   "drift_between_before_and_after_percent": {
+    "frame_step": 0.1,
+    "full_reevaluation": 1.1,
+    "note": "over 10 percent: the machine load changed during the run; repeat it"
+   }
+  },
+  "variants": [
+   {
+    "name": "ik",
+    "controls_keyed": 4,
+    "controls_effect": [
+     {
+      "bone": "IK-Foot.L",
+      "channel": "location",
+      "deform_bones_moved": 6,
+      "max_deform_translation_mm": 230.532
+     },
+     {
+      "bone": "IK-Foot.L",
+      "channel": "rotation",
+      "deform_bones_moved": 2,
+      "max_deform_translation_mm": 70.825
+     },
+     {
+      "bone": "POLE-Leg.L",
+      "channel": "location",
+      "deform_bones_moved": 6,
+      "max_deform_translation_mm": 2.335
+     },
+     {
+      "bone": "FK-Toes.L",
+      "channel": "rotation",
+      "deform_bones_moved": 1,
+      "max_deform_translation_mm": 0.001
+     }
+    ],
+    "controls_without_effect": [],
+    "controls_locked_in_ui": [],
+    "armature_only": {
+     "objects_in_depsgraph": [
+      "CLOUD RIG LEG Single"
+     ],
+     "drag_step": {
+      "median_ms": 0.32447,
+      "min_ms": 0.32121,
+      "max_ms": 0.32703,
+      "spread_percent": 1.8,
+      "blocks_ms": [
+       0.32703,
+       0.32667,
+       0.32357,
+       0.32447,
+       0.32121
+      ],
+      "steps_per_block": 500
+     },
+     "full_reevaluation_step": {
+      "median_ms": 0.3185,
+      "min_ms": 0.31666,
+      "max_ms": 0.321,
+      "spread_percent": 1.4,
+      "blocks_ms": [
+       0.31666,
+       0.321,
+       0.32038,
+       0.31667,
+       0.3185
+      ],
+      "steps_per_block": 500
+     },
+     "full_reevaluation_step_file_pose": {
+      "median_ms": 0.32128,
+      "min_ms": 0.31149,
+      "max_ms": 0.33573,
+      "spread_percent": 7.5,
+      "blocks_ms": [
+       0.31848,
+       0.33573,
+       0.32128,
+       0.33515,
+       0.31149
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_config_keyed": {
+      "median_ms": 0.136,
+      "min_ms": 0.13533,
+      "max_ms": 0.13688,
+      "spread_percent": 1.1,
+      "blocks_ms": [
+       0.136,
+       0.13569,
+       0.13688,
+       0.13533,
+       0.13662
+      ],
+      "steps_per_block": 1000
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.27438,
+      "min_ms": 0.27217,
+      "max_ms": 0.27747,
+      "spread_percent": 1.9,
+      "blocks_ms": [
+       0.27438,
+       0.27217,
+       0.27747,
+       0.27368,
+       0.27646
+      ],
+      "steps_per_block": 1000
+     },
+     "ratio_to_reference_200_bone_chain": {
+      "frame_step_all_bones_keyed": 0.649,
+      "full_reevaluation_step": 1.807
+     }
+    },
+    "with_meshes": {
+     "objects_in_depsgraph": [
+      "CLD LEG Single",
+      "CLOUD RIG LEG Single"
+     ],
+     "drag_step": {
+      "median_ms": 0.35932,
+      "min_ms": 0.358,
+      "max_ms": 0.36366,
+      "spread_percent": 1.6,
+      "blocks_ms": [
+       0.358,
+       0.35932,
+       0.36288,
+       0.36366,
+       0.35841
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.3042,
+      "min_ms": 0.30022,
+      "max_ms": 0.30484,
+      "spread_percent": 1.5,
+      "blocks_ms": [
+       0.30451,
+       0.3033,
+       0.3042,
+       0.30022,
+       0.30484
+      ],
+      "steps_per_block": 1000
+     },
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 236.543
+     }
+    },
+    "with_meshes_armature_modifier_only": {
+     "objects_in_depsgraph": [
+      "CLD LEG Single",
+      "CLOUD RIG LEG Single"
+     ],
+     "drag_step": {
+      "median_ms": 0.35721,
+      "min_ms": 0.35338,
+      "max_ms": 0.36427,
+      "spread_percent": 3.0,
+      "blocks_ms": [
+       0.35721,
+       0.36194,
+       0.3565,
+       0.35338,
+       0.36427
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.30231,
+      "min_ms": 0.30036,
+      "max_ms": 0.30456,
+      "spread_percent": 1.4,
+      "blocks_ms": [
+       0.30231,
+       0.30456,
+       0.3016,
+       0.30388,
+       0.30036
+      ],
+      "steps_per_block": 1000
+     },
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 236.543
+     }
+    }
+   },
+   {
+    "name": "fk",
+    "controls_keyed": 4,
+    "controls_effect": [
+     {
+      "bone": "FK-Thigh.L",
+      "channel": "rotation",
+      "deform_bones_moved": 6,
+      "max_deform_translation_mm": 472.56
+     },
+     {
+      "bone": "FK-Knee.L",
+      "channel": "rotation",
+      "deform_bones_moved": 4,
+      "max_deform_translation_mm": 337.47
+     },
+     {
+      "bone": "FK-Foot.L",
+      "channel": "rotation",
+      "deform_bones_moved": 2,
+      "max_deform_translation_mm": 56.827
+     },
+     {
+      "bone": "FK-Toes.L",
+      "channel": "rotation",
+      "deform_bones_moved": 1,
+      "max_deform_translation_mm": 0.002
+     }
+    ],
+    "controls_without_effect": [],
+    "controls_locked_in_ui": [],
+    "armature_only": {
+     "objects_in_depsgraph": [
+      "CLOUD RIG LEG Single"
+     ],
+     "drag_step": {
+      "median_ms": 0.31808,
+      "min_ms": 0.31096,
+      "max_ms": 0.31912,
+      "spread_percent": 2.6,
+      "blocks_ms": [
+       0.31096,
+       0.31808,
+       0.31912,
+       0.31901,
+       0.31511
+      ],
+      "steps_per_block": 500
+     },
+     "full_reevaluation_step": {
+      "median_ms": 0.31021,
+      "min_ms": 0.30887,
+      "max_ms": 0.31214,
+      "spread_percent": 1.1,
+      "blocks_ms": [
+       0.31214,
+       0.30887,
+       0.31021,
+       0.30986,
+       0.31195
+      ],
+      "steps_per_block": 500
+     },
+     "full_reevaluation_step_file_pose": {
+      "median_ms": 0.30993,
+      "min_ms": 0.30585,
+      "max_ms": 0.3128,
+      "spread_percent": 2.2,
+      "blocks_ms": [
+       0.31009,
+       0.30703,
+       0.30993,
+       0.3128,
+       0.30585
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_config_keyed": {
+      "median_ms": 0.12804,
+      "min_ms": 0.12652,
+      "max_ms": 0.12981,
+      "spread_percent": 2.6,
+      "blocks_ms": [
+       0.12847,
+       0.12707,
+       0.12804,
+       0.12981,
+       0.12652
+      ],
+      "steps_per_block": 1000
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.26556,
+      "min_ms": 0.2646,
+      "max_ms": 0.26835,
+      "spread_percent": 1.4,
+      "blocks_ms": [
+       0.2646,
+       0.26538,
+       0.26564,
+       0.26556,
+       0.26835
+      ],
+      "steps_per_block": 1000
+     },
+     "ratio_to_reference_200_bone_chain": {
+      "frame_step_all_bones_keyed": 0.628,
+      "full_reevaluation_step": 1.76
+     }
+    },
+    "with_meshes": {
+     "objects_in_depsgraph": [
+      "CLD LEG Single",
+      "CLOUD RIG LEG Single"
+     ],
+     "drag_step": {
+      "median_ms": 0.35397,
+      "min_ms": 0.35014,
+      "max_ms": 0.35598,
+      "spread_percent": 1.6,
+      "blocks_ms": [
+       0.35598,
+       0.35014,
+       0.35397,
+       0.35429,
+       0.35114
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.29366,
+      "min_ms": 0.29278,
+      "max_ms": 0.2975,
+      "spread_percent": 1.6,
+      "blocks_ms": [
+       0.29366,
+       0.29481,
+       0.2975,
+       0.29278,
+       0.29357
+      ],
+      "steps_per_block": 1000
+     },
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 963.487
+     }
+    },
+    "with_meshes_armature_modifier_only": {
+     "objects_in_depsgraph": [
+      "CLD LEG Single",
+      "CLOUD RIG LEG Single"
+     ],
+     "drag_step": {
+      "median_ms": 0.35371,
+      "min_ms": 0.35022,
+      "max_ms": 0.35817,
+      "spread_percent": 2.2,
+      "blocks_ms": [
+       0.35371,
+       0.35454,
+       0.35022,
+       0.35224,
+       0.35817
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.29628,
+      "min_ms": 0.29437,
+      "max_ms": 0.29661,
+      "spread_percent": 0.8,
+      "blocks_ms": [
+       0.29649,
+       0.29437,
+       0.29526,
+       0.29661,
+       0.29628
+      ],
+      "steps_per_block": 1000
+     },
+     "mesh_check": {
+      "evaluated_vertices": 138,
+      "max_vertex_move_between_frame_1_and_21_mm": 963.487
+     }
+    }
+   }
+  ]
+ },
+ "run_seconds": 29.5
+}

@@ -1,0 +1,5047 @@
+{
+"objects": [
+[
+"META BIPED Light",
+"ARMATURE",
+null
+],
+[
+"RGF BIPED Light",
+"MESH",
+"RIG BIPED Light"
+],
+[
+"RIG BIPED Light",
+"ARMATURE",
+null
+],
+[
+"WGT-RIG BIPED Heavy_breast.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_breast.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_chest",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_index.01.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_index.01.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_index.01.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_index.01.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_index.01_master.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_index.01_master.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_index.02.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_index.02.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_index.03.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_index.03.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_middle.01.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_middle.01.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_middle.01.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_middle.01.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_middle.01_master.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_middle.01_master.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_middle.02.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_middle.02.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_middle.03.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_middle.03.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_pinky.01.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_pinky.01.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_pinky.01.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_pinky.01.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_pinky.01_master.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_pinky.01_master.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_pinky.02.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_pinky.02.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_pinky.03.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_pinky.03.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_ring.01.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_ring.01.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_ring.01.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_ring.01.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_ring.01_master.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_ring.01_master.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_ring.02.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_ring.02.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_ring.03.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_f_ring.03.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_foot_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_foot_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_foot_heel_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_foot_heel_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_foot_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_foot_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_foot_spin_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_foot_spin_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_foot_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_foot_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_forearm_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_forearm_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_forearm_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_forearm_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_forearm_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_forearm_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_hand_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_hand_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_hand_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_hand_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_hand_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_hand_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_head",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_hips",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_neck",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_palm.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_palm.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_root",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_shin_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_shin_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_shin_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_shin_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_shin_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_shin_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_shoulder.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_shoulder.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_spine_fk",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_spine_fk.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_spine_fk.002",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_spine_fk.003",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thigh_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thigh_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thigh_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thigh_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thigh_ik_target.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thigh_ik_target.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thigh_parent.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thigh_parent.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thigh_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thigh_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thigh_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thigh_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thumb.01.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thumb.01.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thumb.01.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thumb.01.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thumb.01_master.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thumb.01_master.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thumb.02.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thumb.02.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thumb.03.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_thumb.03.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_toe_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_toe_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_toe_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_toe_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_torso",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_tweak_spine",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_tweak_spine.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_tweak_spine.002",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_tweak_spine.003",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_tweak_spine.004",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_tweak_spine.005",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_upper_arm_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_upper_arm_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_upper_arm_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_upper_arm_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_upper_arm_ik_target.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_upper_arm_ik_target.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_upper_arm_parent.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_upper_arm_parent.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_upper_arm_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_upper_arm_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_upper_arm_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_upper_arm_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_VIS_thigh_ik_pole.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_VIS_thigh_ik_pole.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_VIS_upper_arm_ik_pole.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Heavy_VIS_upper_arm_ik_pole.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_breast.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_breast.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_chest",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_foot_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_foot_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_foot_heel_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_foot_heel_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_foot_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_foot_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_foot_spin_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_foot_spin_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_foot_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_foot_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_forearm_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_forearm_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_forearm_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_forearm_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_forearm_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_forearm_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_hand_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_hand_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_hand_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_hand_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_hand_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_hand_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_head",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_hips",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_neck",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_root",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_shin_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_shin_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_shin_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_shin_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_shin_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_shin_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_shoulder.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_shoulder.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_spine_fk",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_spine_fk.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_spine_fk.002",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_spine_fk.003",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_thigh_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_thigh_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_thigh_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_thigh_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_thigh_ik_target.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_thigh_ik_target.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_thigh_parent.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_thigh_parent.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_thigh_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_thigh_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_thigh_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_thigh_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_toe_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_toe_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_toe_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_toe_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_torso",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_tweak_spine",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_tweak_spine.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_tweak_spine.002",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_tweak_spine.003",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_tweak_spine.004",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_tweak_spine.005",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_upper_arm_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_upper_arm_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_upper_arm_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_upper_arm_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_upper_arm_ik_target.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_upper_arm_ik_target.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_upper_arm_parent.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_upper_arm_parent.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_upper_arm_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_upper_arm_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_upper_arm_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_upper_arm_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_VIS_thigh_ik_pole.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_VIS_thigh_ik_pole.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_VIS_upper_arm_ik_pole.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Light_VIS_upper_arm_ik_pole.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_breast.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_breast.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_chest",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_foot_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_foot_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_foot_heel_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_foot_heel_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_foot_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_foot_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_foot_spin_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_foot_spin_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_foot_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_foot_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_forearm_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_forearm_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_forearm_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_forearm_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_forearm_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_forearm_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_hand_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_hand_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_hand_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_hand_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_hand_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_hand_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_head",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_hips",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_neck",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_root",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_shin_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_shin_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_shin_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_shin_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_shin_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_shin_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_shoulder.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_shoulder.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_spine_fk",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_spine_fk.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_spine_fk.002",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_spine_fk.003",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tail",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tail.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tail.002",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tail.003",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tail.004",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tail_master",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_thigh_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_thigh_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_thigh_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_thigh_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_thigh_ik_target.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_thigh_ik_target.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_thigh_parent.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_thigh_parent.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_thigh_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_thigh_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_thigh_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_thigh_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_toe_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_toe_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_toe_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_toe_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_torso",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tweak_base_tail",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tweak_spine",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tweak_spine.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tweak_spine.002",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tweak_spine.003",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tweak_spine.004",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tweak_spine.005",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tweak_tail",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tweak_tail.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tweak_tail.002",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tweak_tail.003",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_tweak_tail.004",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_upper_arm_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_upper_arm_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_upper_arm_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_upper_arm_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_upper_arm_ik_target.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_upper_arm_ik_target.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_upper_arm_parent.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_upper_arm_parent.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_upper_arm_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_upper_arm_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_upper_arm_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_upper_arm_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_VIS_thigh_ik_pole.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_VIS_thigh_ik_pole.R",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_VIS_upper_arm_ik_pole.L",
+"MESH",
+null
+],
+[
+"WGT-RIG BIPED Tail_VIS_upper_arm_ik_pole.R",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_foot_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_foot_heel_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_foot_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_foot_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_foot_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_root",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_shin_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_shin_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_shin_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_thigh_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_thigh_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_thigh_ik_target.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_thigh_parent.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_thigh_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_thigh_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_toe.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_toe_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Digitigrade_VIS_thigh_ik_pole.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_foot_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_foot_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_foot_heel_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_foot_heel_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_foot_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_foot_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_foot_spin_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_foot_spin_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_foot_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_foot_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_root",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_shin_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_shin_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_shin_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_shin_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_shin_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_shin_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_spine",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_thigh_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_thigh_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_thigh_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_thigh_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_thigh_ik_target.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_thigh_ik_target.R",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_thigh_parent.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_thigh_parent.R",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_thigh_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_thigh_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_thigh_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_thigh_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_toe_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_toe_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_toe_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_toe_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_VIS_thigh_ik_pole.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Pair_VIS_thigh_ik_pole.R",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_foot_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_foot_heel_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_foot_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_foot_spin_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_foot_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_root",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_shin_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_shin_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_shin_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_thigh_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_thigh_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_thigh_ik_target.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_thigh_parent.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_thigh_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_thigh_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_toe_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_toe_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG LEG Single_VIS_thigh_ik_pole.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_breast.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_breast.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_chest",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_foot_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_foot_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_foot_heel_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_foot_heel_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_foot_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_foot_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_foot_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_foot_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_foot_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_foot_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_foot_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_foot_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_foot_heel_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_foot_heel_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_foot_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_foot_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_foot_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_foot_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_foot_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_foot_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_shin_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_shin_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_shin_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_shin_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_shin_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_shin_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_thigh_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_thigh_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_thigh_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_thigh_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_thigh_ik_target.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_thigh_ik_target.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_thigh_parent.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_thigh_parent.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_thigh_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_thigh_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_thigh_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_thigh_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_toe.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_toe.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_toe_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_front_toe_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_head",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_hips",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_neck",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_root",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_shin_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_shin_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_shin_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_shin_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_shin_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_shin_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_shoulder.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_shoulder.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_spine",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_spine.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_spine.002",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_spine.003",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_spine_fk.004",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_spine_fk.005",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_spine_fk.006",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_spine_fk.007",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_spine_fk.008",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_spine_master.003",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_thigh_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_thigh_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_thigh_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_thigh_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_thigh_ik_target.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_thigh_ik_target.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_thigh_parent.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_thigh_parent.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_thigh_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_thigh_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_thigh_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_thigh_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_toe.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_toe.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_toe_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_toe_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_torso",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_tweak_spine",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_tweak_spine.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_tweak_spine.002",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_tweak_spine.003",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_tweak_spine.004",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_tweak_spine.005",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_tweak_spine.006",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_tweak_spine.007",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_tweak_spine.008",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_tweak_spine.009",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_tweak_spine.010",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_VIS_front_thigh_ik_pole.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_VIS_front_thigh_ik_pole.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_VIS_thigh_ik_pole.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Dog_VIS_thigh_ik_pole.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_breast.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_breast.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_chest",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_foot_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_foot_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_foot_heel_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_foot_heel_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_foot_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_foot_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_foot_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_foot_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_foot_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_foot_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_foot_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_foot_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_foot_heel_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_foot_heel_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_foot_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_foot_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_foot_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_foot_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_foot_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_foot_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_shin_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_shin_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_shin_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_shin_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_shin_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_shin_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_thigh_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_thigh_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_thigh_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_thigh_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_thigh_ik_target.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_thigh_ik_target.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_thigh_parent.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_thigh_parent.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_thigh_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_thigh_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_thigh_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_thigh_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_toe.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_toe.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_toe_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_front_toe_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_head",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_hips",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_neck",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_root",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_shin_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_shin_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_shin_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_shin_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_shin_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_shin_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_shoulder.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_shoulder.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_spine",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_spine.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_spine.002",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_spine.003",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_spine_fk.004",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_spine_fk.005",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_spine_fk.006",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_spine_fk.007",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_spine_fk.008",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_spine_master.003",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_thigh_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_thigh_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_thigh_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_thigh_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_thigh_ik_target.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_thigh_ik_target.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_thigh_parent.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_thigh_parent.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_thigh_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_thigh_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_thigh_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_thigh_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_toe.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_toe.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_toe_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_toe_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_torso",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_tweak_spine",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_tweak_spine.001",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_tweak_spine.002",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_tweak_spine.003",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_tweak_spine.004",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_tweak_spine.005",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_tweak_spine.006",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_tweak_spine.007",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_tweak_spine.008",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_tweak_spine.009",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_tweak_spine.010",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_VIS_front_thigh_ik_pole.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_VIS_front_thigh_ik_pole.R",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_VIS_thigh_ik_pole.L",
+"MESH",
+null
+],
+[
+"WGT-RIG QUAD Horse_VIS_thigh_ik_pole.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_chest",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_foot_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_foot_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_foot_heel_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_foot_heel_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_foot_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_foot_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_foot_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_foot_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_foot_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_foot_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_head",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_hips",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_neck",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_root",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_shin_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_shin_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_shin_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_shin_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_shin_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_shin_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_spine",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_spine.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_spine.002",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_spine.003",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_spine_fk.004",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_spine_fk.005",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_spine_fk.006",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_spine_fk.007",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_spine_fk.008",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_spine_master.003",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_thigh_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_thigh_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_thigh_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_thigh_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_thigh_ik_target.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_thigh_ik_target.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_thigh_parent.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_thigh_parent.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_thigh_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_thigh_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_thigh_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_thigh_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_toe.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_toe.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_toe_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_toe_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_torso",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_spine",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_spine.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_spine.002",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_spine.003",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_spine.004",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_spine.005",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_spine.006",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_spine.007",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_spine.008",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_spine.009",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_spine.010",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_wing.01.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_wing.01.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_wing.02.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_wing.02.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_wing.03.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_wing.03.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_wing.03.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_tweak_wing.03.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_VIS_thigh_ik_pole.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_VIS_thigh_ik_pole.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_wing.01.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_wing.01.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_wing.02.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_wing.02.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_wing.03.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_wing.03.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_wing_base.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Bird_wing_base.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_breast.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_breast.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_chest",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_foot_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_foot_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_foot_heel_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_foot_heel_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_foot_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_foot_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_foot_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_foot_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_foot_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_foot_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_foot_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_foot_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_foot_heel_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_foot_heel_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_foot_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_foot_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_foot_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_foot_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_foot_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_foot_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_shin_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_shin_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_shin_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_shin_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_shin_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_shin_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_thigh_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_thigh_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_thigh_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_thigh_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_thigh_ik_target.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_thigh_ik_target.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_thigh_parent.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_thigh_parent.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_thigh_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_thigh_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_thigh_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_thigh_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_toe.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_toe.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_toe_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_front_toe_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_head",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_hips",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_neck",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_root",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_shin_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_shin_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_shin_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_shin_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_shin_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_shin_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_shoulder.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_shoulder.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_spine",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_spine.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_spine.002",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_spine.003",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_spine_fk.004",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_spine_fk.005",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_spine_fk.006",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_spine_fk.007",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_spine_fk.008",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_spine_master.003",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_thigh_fk.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_thigh_fk.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_thigh_ik.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_thigh_ik.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_thigh_ik_target.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_thigh_ik_target.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_thigh_parent.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_thigh_parent.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_thigh_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_thigh_tweak.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_thigh_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_thigh_tweak.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_toe.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_toe.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_toe_tweak.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_toe_tweak.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_torso",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_spine",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_spine.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_spine.002",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_spine.003",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_spine.004",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_spine.005",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_spine.006",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_spine.007",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_spine.008",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_spine.009",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_spine.010",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing.01.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing.01.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing.02.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing.02.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing.03.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing.03.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing.04.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing.04.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing.04.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing.04.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f2.01.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f2.01.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f2.02.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f2.02.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f2.02.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f2.02.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f3.01.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f3.01.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f3.02.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f3.02.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f3.02.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f3.02.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f4.01.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f4.01.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f4.02.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f4.02.L.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f4.02.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_tweak_wing_f4.02.R.001",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_VIS_front_thigh_ik_pole.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_VIS_front_thigh_ik_pole.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_VIS_thigh_ik_pole.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_VIS_thigh_ik_pole.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing.01.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing.01.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing.02.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing.02.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing.03.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing.03.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing.04.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing.04.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing_base.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing_base.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing_f2.01.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing_f2.01.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing_f2.02.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing_f2.02.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing_f3.01.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing_f3.01.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing_f3.02.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing_f3.02.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing_f4.01.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing_f4.01.R",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing_f4.02.L",
+"MESH",
+null
+],
+[
+"WGT-RIG WING Dragon_wing_f4.02.R",
+"MESH",
+null
+]
+],
+"META BIPED Light": [
+[
+"spine",
+null,
+[
+0.0,
+0.02,
+0.96
+],
+[
+0.0,
+0.015,
+1.09
+],
+true,
+1
+],
+[
+"spine.001",
+"spine",
+[
+0.0,
+0.015,
+1.09
+],
+[
+0.0,
+0.012,
+1.21
+],
+true,
+1
+],
+[
+"spine.002",
+"spine.001",
+[
+0.0,
+0.012,
+1.21
+],
+[
+0.0,
+0.008,
+1.34
+],
+true,
+1
+],
+[
+"spine.003",
+"spine.002",
+[
+0.0,
+0.008,
+1.34
+],
+[
+0.0,
+0.0,
+1.5
+],
+true,
+1
+],
+[
+"spine.004",
+"spine.003",
+[
+0.0,
+0.0,
+1.5
+],
+[
+0.0,
+-0.004,
+1.545
+],
+true,
+1
+],
+[
+"spine.005",
+"spine.004",
+[
+0.0,
+-0.004,
+1.545
+],
+[
+0.0,
+-0.008,
+1.59
+],
+true,
+1
+],
+[
+"spine.006",
+"spine.005",
+[
+0.0,
+-0.008,
+1.59
+],
+[
+0.0,
+-0.008,
+1.81
+],
+true,
+1
+],
+[
+"shoulder.L",
+"spine.003",
+[
+0.02,
+-0.01,
+1.45
+],
+[
+0.165,
+0.0,
+1.43
+],
+true,
+1
+],
+[
+"upper_arm.L",
+"shoulder.L",
+[
+0.195,
+0.0,
+1.415
+],
+[
+0.47,
+0.012,
+1.41
+],
+true,
+1
+],
+[
+"forearm.L",
+"upper_arm.L",
+[
+0.47,
+0.012,
+1.41
+],
+[
+0.7,
+-0.003,
+1.41
+],
+true,
+1
+],
+[
+"hand.L",
+"forearm.L",
+[
+0.7,
+-0.003,
+1.41
+],
+[
+0.785,
+-0.003,
+1.41
+],
+true,
+1
+],
+[
+"shoulder.R",
+"spine.003",
+[
+-0.02,
+-0.01,
+1.45
+],
+[
+-0.165,
+0.0,
+1.43
+],
+true,
+1
+],
+[
+"upper_arm.R",
+"shoulder.R",
+[
+-0.195,
+0.0,
+1.415
+],
+[
+-0.47,
+0.012,
+1.41
+],
+true,
+1
+],
+[
+"forearm.R",
+"upper_arm.R",
+[
+-0.47,
+0.012,
+1.41
+],
+[
+-0.7,
+-0.003,
+1.41
+],
+true,
+1
+],
+[
+"hand.R",
+"forearm.R",
+[
+-0.7,
+-0.003,
+1.41
+],
+[
+-0.785,
+-0.003,
+1.41
+],
+true,
+1
+],
+[
+"breast.L",
+"spine.003",
+[
+0.085,
+-0.02,
+1.3
+],
+[
+0.085,
+-0.115,
+1.3
+],
+true,
+1
+],
+[
+"breast.R",
+"spine.003",
+[
+-0.085,
+-0.02,
+1.3
+],
+[
+-0.085,
+-0.115,
+1.3
+],
+true,
+1
+],
+[
+"pelvis.L",
+"spine",
+[
+0.0,
+0.02,
+0.96
+],
+[
+0.13,
+-0.03,
+1.07
+],
+true,
+1
+],
+[
+"pelvis.R",
+"spine",
+[
+0.0,
+0.02,
+0.96
+],
+[
+-0.13,
+-0.03,
+1.07
+],
+true,
+1
+],
+[
+"thigh.L",
+"spine",
+[
+0.092,
+0.0,
+0.925
+],
+[
+0.094,
+-0.012,
+0.5
+],
+true,
+1
+],
+[
+"shin.L",
+"thigh.L",
+[
+0.094,
+-0.012,
+0.5
+],
+[
+0.092,
+0.016,
+0.085
+],
+true,
+1
+],
+[
+"foot.L",
+"shin.L",
+[
+0.092,
+0.016,
+0.085
+],
+[
+0.092,
+-0.135,
+0.022
+],
+true,
+1
+],
+[
+"toe.L",
+"foot.L",
+[
+0.092,
+-0.135,
+0.022
+],
+[
+0.092,
+-0.22,
+0.022
+],
+true,
+1
+],
+[
+"heel.02.L",
+"foot.L",
+[
+0.055,
+0.065,
+0.0
+],
+[
+0.13,
+0.065,
+0.0
+],
+true,
+1
+],
+[
+"thigh.R",
+"spine",
+[
+-0.092,
+0.0,
+0.925
+],
+[
+-0.094,
+-0.012,
+0.5
+],
+true,
+1
+],
+[
+"shin.R",
+"thigh.R",
+[
+-0.094,
+-0.012,
+0.5
+],
+[
+-0.092,
+0.016,
+0.085
+],
+true,
+1
+],
+[
+"foot.R",
+"shin.R",
+[
+-0.092,
+0.016,
+0.085
+],
+[
+-0.092,
+-0.135,
+0.022
+],
+true,
+1
+],
+[
+"toe.R",
+"foot.R",
+[
+-0.092,
+-0.135,
+0.022
+],
+[
+-0.092,
+-0.22,
+0.022
+],
+true,
+1
+],
+[
+"heel.02.R",
+"foot.R",
+[
+-0.055,
+0.065,
+0.0
+],
+[
+-0.13,
+0.065,
+0.0
+],
+true,
+1
+]
+],
+"RIG BIPED Light": [
+[
+"DEF-spine",
+"root",
+[
+0.0,
+0.02,
+0.96
+],
+[
+0.0,
+0.015,
+1.09
+],
+true,
+8
+],
+[
+"DEF-spine.001",
+"DEF-spine",
+[
+0.0,
+0.015,
+1.09
+],
+[
+0.0,
+0.012,
+1.21
+],
+true,
+8
+],
+[
+"DEF-spine.002",
+"DEF-spine.001",
+[
+0.0,
+0.012,
+1.21
+],
+[
+0.0,
+0.008,
+1.34
+],
+true,
+8
+],
+[
+"DEF-spine.003",
+"DEF-spine.002",
+[
+0.0,
+0.008,
+1.34
+],
+[
+0.0,
+0.0,
+1.5
+],
+true,
+8
+],
+[
+"DEF-spine.004",
+"DEF-spine.003",
+[
+0.0,
+0.0,
+1.5
+],
+[
+0.0,
+-0.004,
+1.545
+],
+true,
+8
+],
+[
+"DEF-spine.005",
+"DEF-spine.004",
+[
+0.0,
+-0.004,
+1.545
+],
+[
+0.0,
+-0.008,
+1.59
+],
+true,
+8
+],
+[
+"DEF-spine.006",
+"DEF-spine.005",
+[
+0.0,
+-0.008,
+1.59
+],
+[
+0.0,
+-0.008,
+1.81
+],
+true,
+1
+],
+[
+"DEF-pelvis.L",
+"ORG-pelvis.L",
+[
+0.0,
+0.02,
+0.96
+],
+[
+0.13,
+-0.03,
+1.07
+],
+true,
+1
+],
+[
+"DEF-pelvis.R",
+"ORG-pelvis.R",
+[
+0.0,
+0.02,
+0.96
+],
+[
+-0.13,
+-0.03,
+1.07
+],
+true,
+1
+],
+[
+"DEF-thigh.L",
+"ORG-spine",
+[
+0.092,
+0.0,
+0.925
+],
+[
+0.093,
+-0.006,
+0.7125
+],
+true,
+10
+],
+[
+"DEF-thigh.L.001",
+"DEF-thigh.L",
+[
+0.093,
+-0.006,
+0.7125
+],
+[
+0.094,
+-0.012,
+0.5
+],
+true,
+10
+],
+[
+"DEF-shin.L",
+"DEF-thigh.L.001",
+[
+0.094,
+-0.012,
+0.5
+],
+[
+0.093,
+0.002,
+0.2925
+],
+true,
+10
+],
+[
+"DEF-shin.L.001",
+"DEF-shin.L",
+[
+0.093,
+0.002,
+0.2925
+],
+[
+0.092,
+0.016,
+0.085
+],
+true,
+10
+],
+[
+"DEF-foot.L",
+"DEF-shin.L.001",
+[
+0.092,
+0.016,
+0.085
+],
+[
+0.092,
+-0.135,
+0.022
+],
+true,
+1
+],
+[
+"DEF-toe.L",
+"DEF-foot.L",
+[
+0.092,
+-0.135,
+0.022
+],
+[
+0.092,
+-0.22,
+0.022
+],
+true,
+1
+],
+[
+"DEF-thigh.R",
+"ORG-spine",
+[
+-0.092,
+0.0,
+0.925
+],
+[
+-0.093,
+-0.006,
+0.7125
+],
+true,
+10
+],
+[
+"DEF-thigh.R.001",
+"DEF-thigh.R",
+[
+-0.093,
+-0.006,
+0.7125
+],
+[
+-0.094,
+-0.012,
+0.5
+],
+true,
+10
+],
+[
+"DEF-shin.R",
+"DEF-thigh.R.001",
+[
+-0.094,
+-0.012,
+0.5
+],
+[
+-0.093,
+0.002,
+0.2925
+],
+true,
+10
+],
+[
+"DEF-shin.R.001",
+"DEF-shin.R",
+[
+-0.093,
+0.002,
+0.2925
+],
+[
+-0.092,
+0.016,
+0.085
+],
+true,
+10
+],
+[
+"DEF-foot.R",
+"DEF-shin.R.001",
+[
+-0.092,
+0.016,
+0.085
+],
+[
+-0.092,
+-0.135,
+0.022
+],
+true,
+1
+],
+[
+"DEF-toe.R",
+"DEF-foot.R",
+[
+-0.092,
+-0.135,
+0.022
+],
+[
+-0.092,
+-0.22,
+0.022
+],
+true,
+1
+],
+[
+"DEF-shoulder.L",
+"ORG-shoulder.L",
+[
+0.02,
+-0.01,
+1.45
+],
+[
+0.165,
+0.0,
+1.43
+],
+true,
+1
+],
+[
+"DEF-upper_arm.L",
+"ORG-shoulder.L",
+[
+0.195,
+0.0,
+1.415
+],
+[
+0.3325,
+0.006,
+1.4125
+],
+true,
+10
+],
+[
+"DEF-upper_arm.L.001",
+"DEF-upper_arm.L",
+[
+0.3325,
+0.006,
+1.4125
+],
+[
+0.47,
+0.012,
+1.41
+],
+true,
+10
+],
+[
+"DEF-forearm.L",
+"DEF-upper_arm.L.001",
+[
+0.47,
+0.012,
+1.41
+],
+[
+0.585,
+0.0045,
+1.41
+],
+true,
+10
+],
+[
+"DEF-forearm.L.001",
+"DEF-forearm.L",
+[
+0.585,
+0.0045,
+1.41
+],
+[
+0.7,
+-0.003,
+1.41
+],
+true,
+10
+],
+[
+"DEF-hand.L",
+"DEF-forearm.L.001",
+[
+0.7,
+-0.003,
+1.41
+],
+[
+0.785,
+-0.003,
+1.41
+],
+true,
+1
+],
+[
+"DEF-shoulder.R",
+"ORG-shoulder.R",
+[
+-0.02,
+-0.01,
+1.45
+],
+[
+-0.165,
+0.0,
+1.43
+],
+true,
+1
+],
+[
+"DEF-upper_arm.R",
+"ORG-shoulder.R",
+[
+-0.195,
+0.0,
+1.415
+],
+[
+-0.3325,
+0.006,
+1.4125
+],
+true,
+10
+],
+[
+"DEF-upper_arm.R.001",
+"DEF-upper_arm.R",
+[
+-0.3325,
+0.006,
+1.4125
+],
+[
+-0.47,
+0.012,
+1.41
+],
+true,
+10
+],
+[
+"DEF-forearm.R",
+"DEF-upper_arm.R.001",
+[
+-0.47,
+0.012,
+1.41
+],
+[
+-0.585,
+0.0045,
+1.41
+],
+true,
+10
+],
+[
+"DEF-forearm.R.001",
+"DEF-forearm.R",
+[
+-0.585,
+0.0045,
+1.41
+],
+[
+-0.7,
+-0.003,
+1.41
+],
+true,
+10
+],
+[
+"DEF-hand.R",
+"DEF-forearm.R.001",
+[
+-0.7,
+-0.003,
+1.41
+],
+[
+-0.785,
+-0.003,
+1.41
+],
+true,
+1
+],
+[
+"DEF-breast.L",
+"ORG-breast.L",
+[
+0.085,
+-0.02,
+1.3
+],
+[
+0.085,
+-0.115,
+1.3
+],
+true,
+1
+],
+[
+"DEF-breast.R",
+"ORG-breast.R",
+[
+-0.085,
+-0.02,
+1.3
+],
+[
+-0.085,
+-0.115,
+1.3
+],
+true,
+1
+]
+]
+}

@@ -1,0 +1,59 @@
+{
+ "id": "rigcreator__leg_single",
+ "armature": "RC RIG LEG Single",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "ik",
+   "drag": 0,
+   "set": [],
+   "controls": [
+    {
+     "bone": "cont_ik_thigh.L.003",
+     "channel": "location",
+     "axis": "Y",
+     "amount": -0.0587
+    },
+    {
+     "bone": "cont_ik_thigh.L.003",
+     "channel": "location",
+     "axis": "Z",
+     "amount": -0.138
+    },
+    {
+     "bone": "cont_ik_thigh.L.003",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "cont_ik_thigh.L.004",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "FKtoe.L.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  },
+  {
+   "name": "fk",
+   "drag": 0,
+   "set": [],
+   "note": "leg_single has no FK controls for thigh, shin, foot; only the toe is FK",
+   "controls": [
+    {
+     "bone": "FKtoe.L.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  }
+ ]
+}

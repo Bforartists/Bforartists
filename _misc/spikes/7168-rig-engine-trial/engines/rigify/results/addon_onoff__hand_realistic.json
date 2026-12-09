@@ -1,0 +1,73 @@
+{
+ "id": "rigify__hand_realistic",
+ "rigify_enabled_at_start_in_this_session": false,
+ "deform_matrices_on_vs_off": {
+  "max_translation_mm": 0.0,
+  "max_rotation_deg": 0.0
+ },
+ "evaluated_mesh_max_diff_mm": 0.0,
+ "drivers": {
+  "on": 40,
+  "off": 40
+ },
+ "drivers_valid": {
+  "on": 40,
+  "off": 40
+ },
+ "has_rigify_type_prop": {
+  "on": true,
+  "off": false
+ },
+ "has_generate_operator": {
+  "on": true,
+  "off": true
+ },
+ "rigify_panels": {
+  "on": [
+   "BONE_PT_rigify_buttons",
+   "DATA_PT_rigify",
+   "DATA_PT_rigify_actions",
+   "DATA_PT_rigify_advanced",
+   "DATA_PT_rigify_collection_list",
+   "DATA_PT_rigify_collection_ui",
+   "DATA_PT_rigify_color_sets",
+   "DATA_PT_rigify_samples",
+   "VIEW3D_PT_rigify_animation_tools",
+   "VIEW3D_PT_tools_rigify_dev"
+  ],
+  "off": [
+   "BONE_PT_rigify_buttons",
+   "DATA_PT_rigify",
+   "DATA_PT_rigify_actions",
+   "DATA_PT_rigify_advanced",
+   "DATA_PT_rigify_collection_list",
+   "DATA_PT_rigify_collection_ui",
+   "DATA_PT_rigify_color_sets",
+   "DATA_PT_rigify_samples",
+   "VIEW3D_PT_rigify_animation_tools",
+   "VIEW3D_PT_tools_rigify_dev"
+  ]
+ },
+ "rigify_operators_registered": {
+  "on": [
+   "rigify_collection_ref_add",
+   "rigify_collection_ref_remove",
+   "rigify_copy_parameters",
+   "rigify_copy_single_parameter",
+   "rigify_generate",
+   "rigify_mirror_parameters",
+   "rigify_upgrade_face",
+   "rigify_upgrade_types"
+  ],
+  "off": []
+ },
+ "custom_props_on_bones_still_readable": {
+  "on": 5,
+  "off": 5
+ },
+ "bone_rigify_params_attr_on_metarig": {
+  "on": true,
+  "off": false
+ },
+ "metarig_pose_bone_idprops_with_addon_off": []
+}

@@ -1,0 +1,16 @@
+{
+ "mode": "off",
+ "res": {
+  "switch_to_0.3": {
+   "max_translation_mm": 59.139,
+   "max_rotation_deg": 12.426,
+   "missing": []
+  },
+  "switch_to_1.0": {
+   "max_translation_mm": 197.13,
+   "max_rotation_deg": 41.419,
+   "missing": []
+  },
+  "fk_controls_after_switch_to_1_nonzero": {}
+ }
+}

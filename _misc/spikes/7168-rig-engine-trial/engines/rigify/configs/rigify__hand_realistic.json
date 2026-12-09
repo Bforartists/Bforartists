@@ -1,0 +1,174 @@
+{
+ "id": "rigify__hand_realistic",
+ "armature": "RIG Hand - Realistic",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "fingers_master",
+   "drag": 0,
+   "set": [],
+   "controls": [
+    {
+     "bone": "hand.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "forearm.L",
+     "channel": "rotation",
+     "axis": "Y",
+     "amount": 20
+    },
+    {
+     "bone": "f_index.01_master.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "thumb.01_master.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "f_middle.01_master.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "f_ring.01_master.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "f_pinky.01_master.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    }
+   ]
+  },
+  {
+   "name": "fingers_detail",
+   "drag": 0,
+   "set": [],
+   "controls": [
+    {
+     "bone": "hand.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "forearm.L",
+     "channel": "rotation",
+     "axis": "Y",
+     "amount": 20
+    },
+    {
+     "bone": "f_index.01.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "f_index.02.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "f_index.03.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "thumb.01.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "thumb.02.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "thumb.03.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "f_middle.01.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "f_middle.02.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "f_middle.03.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "f_ring.01.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "f_ring.02.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "f_ring.03.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "f_pinky.01.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "f_pinky.02.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "f_pinky.03.L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  }
+ ],
+ "rebuild": {
+  "engine": "rigify",
+  "metarig": "META Hand - Realistic",
+  "lengthen_bone": "f_index.01.L",
+  "factor": 1.1,
+  "rename_to": "f_idx.01.L",
+  "add_parent": "hand.L"
+ }
+}

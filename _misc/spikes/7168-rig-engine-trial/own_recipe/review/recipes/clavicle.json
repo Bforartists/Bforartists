@@ -1,0 +1,5 @@
+{"part": "clavicle", "format": 2, "doc": "Reviewer's part: one FK deform clavicle bone; arms take it as their shoulder socket.",
+ "landmarks": ["c0", "c1"], "sockets": {"base": "parent of the clavicle"},
+ "derive": {"wx": "V(1,0,0)"},
+ "bones": [{"name": "shoulder{s}", "head": "c0", "tail": "c1", "parent": "@base", "deform": true, "x": "wx", "coll": "FK"}],
+ "constraints": []}

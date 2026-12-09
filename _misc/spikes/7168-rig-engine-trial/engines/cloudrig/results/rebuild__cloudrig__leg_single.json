@@ -1,0 +1,201 @@
+{
+ "id": "cloudrig__leg_single",
+ "log": [],
+ "switch_properties_set_non_default": [
+  [
+   "pose.bones[\"Properties\"][\"fk_hinge_left_leg\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_pole_follow_left_leg\"]",
+   1.0
+  ],
+  [
+   "pose.bones[\"Properties\"][\"ik_stretch_left_leg\"]",
+   0.5
+  ]
+ ],
+ "target_rig_property": "CLOUD RIG LEG Single",
+ "file_counts": {
+  "bones": 53,
+  "deform": 6,
+  "constraints": 48,
+  "drivers": 53
+ },
+ "old_object_pointer": 2496832167200,
+ "operator_ms": [
+  113.6,
+  62.1,
+  61.0
+ ],
+ "operator_result": "{'FINISHED'}",
+ "after_first_press": {
+  "same_object_pointer_as_file": false,
+  "counts_equal_file": {
+   "bones": true,
+   "deform": true,
+   "constraints": true,
+   "drivers": true,
+   "bone_names": true
+  },
+  "counts": {
+   "bones": 53,
+   "deform": 6,
+   "constraints": 48,
+   "drivers": 53
+  },
+  "rest_vs_file_mm_deg": [
+   0.0,
+   0.0
+  ]
+ },
+ "bound_meshes_after_press": [
+  "CLD LEG Single"
+ ],
+ "mesh_parent_after_press": {
+  "CLD LEG Single": "CLOUD RIG LEG Single"
+ },
+ "keyed_props": {
+  "action": "CLOUD RIG LEG SingleAction",
+  "fake_user_before": false,
+  "users_before": 1,
+  "fcurves_before": 16,
+  "operator_ms": 63.7,
+  "same_object_pointer": false,
+  "operator_result": "{'FINISHED'}",
+  "state_right_after": {
+   "animation_data": true,
+   "action_assigned": true,
+   "action": "CLOUD RIG LEG SingleAction",
+   "action_users": 1,
+   "fake_user": false
+  },
+  "props_before": {
+   "pose.bones[\"Properties\"][\"ik_left_leg\"]": 1.0,
+   "pose.bones[\"Properties\"][\"fk_hinge_left_leg\"]": 1.0,
+   "pose.bones[\"Properties\"][\"ik_pole_follow_left_leg\"]": 1.0,
+   "pose.bones[\"Properties\"][\"ik_stretch_left_leg\"]": 0.5
+  },
+  "props_after": {
+   "pose.bones[\"Properties\"][\"ik_left_leg\"]": 1.0,
+   "pose.bones[\"Properties\"][\"fk_hinge_left_leg\"]": 1.0,
+   "pose.bones[\"Properties\"][\"ik_pole_follow_left_leg\"]": 1.0,
+   "pose.bones[\"Properties\"][\"ik_stretch_left_leg\"]": 0.5
+  },
+  "saved_copy_kb": 455.9,
+  "actions_in_saved_copy": [
+   "CLOUD RIG LEG SingleAction"
+  ],
+  "action_users_after_press": 1,
+  "after_press_as_is_vs_before_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "mesh_after_press_as_is_vs_before_mm_frame21": 0.0,
+  "fcurves_total_unresolved": [
+   16,
+   0
+  ],
+  "reassigned_by_test": false,
+  "after_reassign_mm_deg": [
+   0.0,
+   0.0
+  ],
+  "mesh_after_reassign_vs_before_mm_frame21": 0.0,
+  "weights_unchanged": true,
+  "bone_names_unchanged": true
+ },
+ "static_props": {
+  "action": "CLOUD RIG LEG SingleAction.001",
+  "fake_user_before": false,
+  "users_before": 1,
+  "fcurves_before": 12,
+  "operator_ms": 64.0,
+  "same_object_pointer": false,
+  "operator_result": "{'FINISHED'}",
+  "state_right_after": {
+   "animation_data": true,
+   "action_assigned": true,
+   "action": "CLOUD RIG LEG SingleAction.001",
+   "action_users": 1,
+   "fake_user": false
+  },
+  "props_before": {
+   "pose.bones[\"Properties\"][\"ik_left_leg\"]": 1.0,
+   "pose.bones[\"Properties\"][\"fk_hinge_left_leg\"]": 1.0,
+   "pose.bones[\"Properties\"][\"ik_pole_follow_left_leg\"]": 1.0,
+   "pose.bones[\"Properties\"][\"ik_stretch_left_leg\"]": 0.5
+  },
+  "props_after": {
+   "pose.bones[\"Properties\"][\"ik_left_leg\"]": 1.0,
+   "pose.bones[\"Properties\"][\"fk_hinge_left_leg\"]": 0.0,
+   "pose.bones[\"Properties\"][\"ik_pole_follow_left_leg\"]": 0.0,
+   "pose.bones[\"Properties\"][\"ik_stretch_left_leg\"]": 0.0
+  },
+  "saved_copy_kb": 455.4,
+  "actions_in_saved_copy": [
+   "CLOUD RIG LEG SingleAction.001"
+  ],
+  "action_users_after_press": 1,
+  "after_press_as_is_vs_before_mm_deg": [
+   28.6877,
+   3.4685
+  ],
+  "mesh_after_press_as_is_vs_before_mm_frame21": 28.9157,
+  "fcurves_total_unresolved": [
+   12,
+   0
+  ],
+  "reassigned_by_test": false,
+  "after_reassign_mm_deg": [
+   28.6877,
+   3.4685
+  ],
+  "mesh_after_reassign_vs_before_mm_frame21": 28.9157,
+  "weights_unchanged": true,
+  "bone_names_unchanged": true
+ },
+ "lengthen": {
+  "bone": "Thigh.L",
+  "length_before_m": 0.4252,
+  "length_after_m": 0.4677,
+  "bones_moved_with_it": 4
+ },
+ "lengthen_result": {
+  "operator_ms": 57.4,
+  "operator_result": "{'FINISHED'}",
+  "same_object_pointer": false,
+  "state_right_after": {
+   "animation_data": true,
+   "action_assigned": true,
+   "action": "CLOUD RIG LEG SingleAction.002",
+   "action_users": 1,
+   "fake_user": false
+  },
+  "props_after": {
+   "pose.bones[\"Properties\"][\"ik_left_leg\"]": 1.0,
+   "pose.bones[\"Properties\"][\"fk_hinge_left_leg\"]": 1.0,
+   "pose.bones[\"Properties\"][\"ik_pole_follow_left_leg\"]": 1.0,
+   "pose.bones[\"Properties\"][\"ik_stretch_left_leg\"]": 0.5
+  },
+  "bone_names_unchanged": true,
+  "counts": {
+   "bones": 53,
+   "deform": 6,
+   "constraints": 48,
+   "drivers": 53
+  },
+  "actions_in_saved_copy": [
+   "CLOUD RIG LEG SingleAction.002"
+  ],
+  "after_reassign_vs_before_edit_mm_deg": [
+   45.6857,
+   2.2552
+  ],
+  "mesh_posed_vs_before_edit_mm_frame21": 39.2424,
+  "deform_joint_moved_mm_max": 42.52,
+  "deform_joints_over_1mm": 5,
+  "weights_unchanged": true,
+  "controls_values_at_21_vs_keyed": "see after_reassign"
+ }
+}

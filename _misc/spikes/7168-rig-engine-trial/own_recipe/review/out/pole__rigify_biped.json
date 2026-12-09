@@ -1,0 +1,98 @@
+{
+ "leg.L/rig_default": {
+  "valid": 1676,
+  "wrong_side": 0,
+  "worst_angle": 0.0,
+  "worst_at": null,
+  "max_off_plane_mm": 0.0,
+  "degenerate_or_unreachable": 690,
+  "max_target_miss_mm": 0.19,
+  "near_pole_line_points": 54,
+  "neighbour_jumps_over_30deg": 0,
+  "worst_neighbour_jump_deg": 0.0
+ },
+ "leg.L/common": {
+  "valid": 1666,
+  "wrong_side": 0,
+  "worst_angle": 0.0,
+  "worst_at": null,
+  "max_off_plane_mm": 0.0,
+  "degenerate_or_unreachable": 700,
+  "max_target_miss_mm": 0.19,
+  "near_pole_line_points": 64,
+  "neighbour_jumps_over_30deg": 0,
+  "worst_neighbour_jump_deg": 0.0
+ },
+ "arm.L/rig_default": {
+  "valid": 470,
+  "wrong_side": 0,
+  "worst_angle": 0.0,
+  "worst_at": null,
+  "max_off_plane_mm": 0.0,
+  "degenerate_or_unreachable": 1896,
+  "max_target_miss_mm": 0.09,
+  "near_pole_line_points": 14,
+  "neighbour_jumps_over_30deg": 0,
+  "worst_neighbour_jump_deg": 0.0
+ },
+ "arm.L/common": {
+  "valid": 466,
+  "wrong_side": 0,
+  "worst_angle": 0.0,
+  "worst_at": null,
+  "max_off_plane_mm": 0.0,
+  "degenerate_or_unreachable": 1900,
+  "max_target_miss_mm": 0.09,
+  "near_pole_line_points": 18,
+  "neighbour_jumps_over_30deg": 0,
+  "worst_neighbour_jump_deg": 0.0
+ },
+ "leg.R/rig_default": {
+  "valid": 1676,
+  "wrong_side": 0,
+  "worst_angle": 0.0,
+  "worst_at": null,
+  "max_off_plane_mm": 0.0,
+  "degenerate_or_unreachable": 690,
+  "max_target_miss_mm": 0.19,
+  "near_pole_line_points": 54,
+  "neighbour_jumps_over_30deg": 0,
+  "worst_neighbour_jump_deg": 0.0
+ },
+ "leg.R/common": {
+  "valid": 1666,
+  "wrong_side": 0,
+  "worst_angle": 0.0,
+  "worst_at": null,
+  "max_off_plane_mm": 0.0,
+  "degenerate_or_unreachable": 700,
+  "max_target_miss_mm": 0.19,
+  "near_pole_line_points": 64,
+  "neighbour_jumps_over_30deg": 0,
+  "worst_neighbour_jump_deg": 0.0
+ },
+ "arm.R/rig_default": {
+  "valid": 470,
+  "wrong_side": 0,
+  "worst_angle": 0.0,
+  "worst_at": null,
+  "max_off_plane_mm": 0.0,
+  "degenerate_or_unreachable": 1896,
+  "max_target_miss_mm": 0.09,
+  "near_pole_line_points": 14,
+  "neighbour_jumps_over_30deg": 0,
+  "worst_neighbour_jump_deg": 0.0
+ },
+ "arm.R/common": {
+  "valid": 466,
+  "wrong_side": 0,
+  "worst_angle": 0.0,
+  "worst_at": null,
+  "max_off_plane_mm": 0.0,
+  "degenerate_or_unreachable": 1900,
+  "max_target_miss_mm": 0.09,
+  "near_pole_line_points": 18,
+  "neighbour_jumps_over_30deg": 0,
+  "worst_neighbour_jump_deg": 0.0
+ }
+}

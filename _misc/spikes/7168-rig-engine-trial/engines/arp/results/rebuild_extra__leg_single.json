@@ -1,0 +1,23 @@
+{
+ "press": [
+  "{'FINISHED'}",
+  null,
+  89.0
+ ],
+ "manual_pose_location_z_kept": 0.1,
+ "user_custom_property_kept": 7.0,
+ "user_constraint_kept": true,
+ "custom_shape_scale_change_kept": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "user_bone_collection_kept": true,
+ "user_driver_kept": true,
+ "drivers_before_after": [
+  54,
+  54
+ ],
+ "user_bone_kept": true,
+ "bone_count_after": 86
+}

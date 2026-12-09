@@ -1,0 +1,97 @@
+{
+ "poses": {
+  "roll_fwd30": {
+   "mirror": false,
+   "ops": [
+    {
+     "op": "roll",
+     "side": "L",
+     "deg": 30
+    }
+   ]
+  },
+  "roll_fwd80": {
+   "mirror": false,
+   "ops": [
+    {
+     "op": "roll",
+     "side": "L",
+     "deg": 80
+    }
+   ]
+  },
+  "roll_back30": {
+   "mirror": false,
+   "ops": [
+    {
+     "op": "roll",
+     "side": "L",
+     "deg": -30
+    }
+   ]
+  },
+  "roll_back80": {
+   "mirror": false,
+   "ops": [
+    {
+     "op": "roll",
+     "side": "L",
+     "deg": -80
+    }
+   ]
+  },
+  "bank_posY30": {
+   "mirror": false,
+   "ops": [
+    {
+     "op": "bank",
+     "side": "L",
+     "deg": 30
+    }
+   ]
+  },
+  "bank_negY30": {
+   "mirror": false,
+   "ops": [
+    {
+     "op": "bank",
+     "side": "L",
+     "deg": -30
+    }
+   ]
+  },
+  "bank_posY80": {
+   "mirror": false,
+   "ops": [
+    {
+     "op": "bank",
+     "side": "L",
+     "deg": 80
+    }
+   ]
+  },
+  "bank_negY80": {
+   "mirror": false,
+   "ops": [
+    {
+     "op": "bank",
+     "side": "L",
+     "deg": -80
+    }
+   ]
+  },
+  "knee_plane_side": {
+   "ops": [
+    {
+     "op": "move",
+     "ctrl": "foot.L",
+     "off": [
+      0.1,
+      0,
+      0.1
+     ]
+    }
+   ]
+  }
+ }
+}

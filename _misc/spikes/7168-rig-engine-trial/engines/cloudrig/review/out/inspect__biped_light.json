@@ -1,0 +1,4940 @@
+{
+ "addon_enabled": true,
+ "meta": "CMETA BIPED Light",
+ "rig": "CLOUD RIG BIPED Light",
+ "components": {
+  "root": {
+   "type": "Raw Copy",
+   "params": {
+    "aim": {
+     "shape_target": {
+      "name": "Circle"
+     },
+     "shape_eye": {
+      "name": "Circle"
+     },
+     "shape_root": {
+      "name": "Square"
+     },
+     "shape_highlight": {
+      "name": "Circle"
+     },
+     "shape_master": {
+      "name": "Circle"
+     }
+    },
+    "chain": {
+     "shape_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_stretch_ends": {
+      "name": "Sphere H"
+     },
+     "shape_def_control": {
+      "name": "Square"
+     }
+    },
+    "chain_layered": {
+     "shape_layer_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_layer_ends": {
+      "name": "Arrow 3"
+     }
+    },
+    "chain_sphere": {
+     "shape_sphere_control": {
+      "name": "Square"
+     }
+    },
+    "copy": {
+     "shape_control": {
+      "name": "Cube"
+     },
+     "shape_pivot": {
+      "name": "Axes 6"
+     }
+    },
+    "curve": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_point": {
+      "name": "Square"
+     },
+     "shape_handle": {
+      "name": "Handle"
+     },
+     "shape_bezier_center": {
+      "name": "Circle"
+     },
+     "shape_bezier": {
+      "name": "Bezier"
+     },
+     "shape_spline_root": {
+      "name": "Cube"
+     },
+     "shape_radius": {
+      "name": "Circle"
+     }
+    },
+    "face_chain": {
+     "shape_intersection": {
+      "name": "Cube"
+     }
+    },
+    "feather": {
+     "shape_feather": {
+      "name": "Feather"
+     }
+    },
+    "fk_chain": {
+     "shape_fk": {
+      "name": "Square 2"
+     },
+     "shape_fk_root": {
+      "name": "Cube"
+     }
+    },
+    "ik_chain": {
+     "shape_ik_master": {
+      "name": "Saddle"
+     },
+     "shape_ik_first": {
+      "name": "IK First"
+     },
+     "shape_pole": {
+      "name": "Pole"
+     }
+    },
+    "lattice": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_lattice": {
+      "name": "Sphere"
+     }
+    },
+    "leg": {
+     "shape_footroll": {
+      "name": "Heel"
+     },
+     "shape_forefoot": {
+      "name": "Heel"
+     }
+    },
+    "limb": {
+     "shape_rubberhose": {
+      "name": "Slider"
+     }
+    },
+    "spine": {
+     "shape_hip": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_ik": {
+      "name": "Square"
+     }
+    },
+    "spine_simple": {
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_hips": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     }
+    },
+    "spine_toon": {
+     "shape_ik": {
+      "name": "Saddle"
+     },
+     "shape_ik_secondary": {
+      "name": "Square 2"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     }
+    },
+    "spline_ik": {
+     "shape_fk": {
+      "name": "Square"
+     }
+    },
+    "bone_sets": {
+     "deform_bones": {
+      "name": "deform_bones",
+      "collections": [
+       {
+        "name": "Deform Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "mechanism_bones": {
+      "name": "mechanism_bones",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "original_bones": {
+      "name": "original_bones",
+      "collections": [
+       {
+        "name": "Original Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "aim_group_target_control": {
+      "name": "aim_group_target_control",
+      "color_palette": "THEME02"
+     },
+     "aim_target_control": {
+      "name": "aim_target_control",
+      "color_palette": "THEME12"
+     },
+     "aim_root_control": {
+      "name": "aim_root_control",
+      "color_palette": "THEME12"
+     },
+     "aim_deform": {
+      "name": "aim_deform",
+      "color_palette": "DEFAULT"
+     },
+     "stretch_controls": {
+      "name": "stretch_controls",
+      "color_palette": "THEME09"
+     },
+     "deform_controls": {
+      "name": "deform_controls",
+      "color_palette": "THEME09"
+     },
+     "deform_helpers": {
+      "name": "deform_helpers",
+      "color_palette": "DEFAULT"
+     },
+     "stretch_helpers": {
+      "name": "stretch_helpers",
+      "color_palette": "DEFAULT"
+     },
+     "shape_key_helpers": {
+      "name": "shape_key_helpers",
+      "color_palette": "DEFAULT"
+     },
+     "pivot_control": {
+      "name": "pivot_control",
+      "color_palette": "THEME02"
+     },
+     "parent_stretch_controls": {
+      "name": "parent_stretch_controls",
+      "color_palette": "THEME09"
+     },
+     "sphere_controls": {
+      "name": "sphere_controls",
+      "color_palette": "THEME09"
+     },
+     "curve_root": {
+      "name": "curve_root",
+      "color_palette": "THEME02"
+     },
+     "spline_roots": {
+      "name": "spline_roots",
+      "color_palette": "THEME12"
+     },
+     "curve_hooks": {
+      "name": "curve_hooks",
+      "color_palette": "THEME01"
+     },
+     "curve_handles": {
+      "name": "curve_handles",
+      "color_palette": "THEME09"
+     },
+     "ik_controls": {
+      "name": "ik_controls",
+      "color_palette": "THEME13"
+     },
+     "ik_mechanism": {
+      "name": "ik_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "sub_controls": {
+      "name": "sub_controls",
+      "color_palette": "THEME02"
+     },
+     "intersection_controls": {
+      "name": "intersection_controls",
+      "color_palette": "THEME09"
+     },
+     "eyelid_mechanism": {
+      "name": "eyelid_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "fk_controls": {
+      "name": "fk_controls",
+      "color_palette": "THEME02"
+     },
+     "fk_curl_control": {
+      "name": "fk_curl_control",
+      "color_palette": "THEME07"
+     },
+     "fk_controls_extra": {
+      "name": "fk_controls_extra",
+      "color_palette": "THEME02"
+     },
+     "ik_controls_secondary": {
+      "name": "ik_controls_secondary",
+      "color_palette": "THEME13"
+     },
+     "lattice_controls": {
+      "name": "lattice_controls",
+      "color_palette": "THEME12"
+     },
+     "ik_child_controls": {
+      "name": "ik_child_controls",
+      "color_palette": "THEME09"
+     },
+     "foot_reverse_ik_controls": {
+      "name": "foot_reverse_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "physics_bones": {
+      "name": "physics_bones",
+      "color_palette": "THEME04"
+     },
+     "spine_main_controls": {
+      "name": "spine_main_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_ik_controls": {
+      "name": "spine_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_parent_controls": {
+      "name": "spine_parent_controls",
+      "color_palette": "THEME09"
+     },
+     "spine_ik_secondary": {
+      "name": "spine_ik_secondary",
+      "color_palette": "THEME06"
+     },
+     "spine_mechanism": {
+      "name": "spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "spine_master": {
+      "name": "spine_master",
+      "color_palette": "THEME12"
+     },
+     "spine_controls": {
+      "name": "spine_controls",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik": {
+      "name": "toon_spine_ik",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik_secondary": {
+      "name": "toon_spine_ik_secondary",
+      "color_palette": "THEME12"
+     },
+     "toon_spine_mechanism": {
+      "name": "toon_spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "curve_fk_controls": {
+      "name": "curve_fk_controls",
+      "color_palette": "THEME02"
+     }
+    }
+   }
+  },
+  "Hips": {
+   "type": "Spine: Cartoon",
+   "params": {
+    "aim": {
+     "shape_target": {
+      "name": "Circle"
+     },
+     "shape_eye": {
+      "name": "Circle"
+     },
+     "shape_root": {
+      "name": "Square"
+     },
+     "shape_highlight": {
+      "name": "Circle"
+     },
+     "shape_master": {
+      "name": "Circle"
+     }
+    },
+    "chain": {
+     "shape_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_stretch_ends": {
+      "name": "Sphere H"
+     },
+     "shape_def_control": {
+      "name": "Square"
+     }
+    },
+    "chain_layered": {
+     "shape_layer_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_layer_ends": {
+      "name": "Arrow 3"
+     }
+    },
+    "chain_sphere": {
+     "shape_sphere_control": {
+      "name": "Square"
+     }
+    },
+    "copy": {
+     "shape_control": {
+      "name": "Cube"
+     },
+     "shape_pivot": {
+      "name": "Axes 6"
+     }
+    },
+    "curve": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_point": {
+      "name": "Square"
+     },
+     "shape_handle": {
+      "name": "Handle"
+     },
+     "shape_bezier_center": {
+      "name": "Circle"
+     },
+     "shape_bezier": {
+      "name": "Bezier"
+     },
+     "shape_spline_root": {
+      "name": "Cube"
+     },
+     "shape_radius": {
+      "name": "Circle"
+     }
+    },
+    "face_chain": {
+     "shape_intersection": {
+      "name": "Cube"
+     }
+    },
+    "feather": {
+     "shape_feather": {
+      "name": "Feather"
+     }
+    },
+    "fk_chain": {
+     "display_center": false,
+     "root": true,
+     "hinge": false,
+     "test_animation_generate": true,
+     "test_animation_rotation_range": [
+      -90,
+      90
+     ],
+     "shape_fk": {
+      "name": "Square 2"
+     },
+     "shape_fk_root": {
+      "name": "Cube"
+     }
+    },
+    "ik_chain": {
+     "shape_ik_master": {
+      "name": "Saddle"
+     },
+     "shape_ik_first": {
+      "name": "IK First"
+     },
+     "shape_pole": {
+      "name": "Pole"
+     }
+    },
+    "lattice": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_lattice": {
+      "name": "Sphere"
+     }
+    },
+    "leg": {
+     "shape_footroll": {
+      "name": "Heel"
+     },
+     "shape_forefoot": {
+      "name": "Heel"
+     }
+    },
+    "limb": {
+     "shape_rubberhose": {
+      "name": "Slider"
+     }
+    },
+    "spine": {
+     "shape_hip": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_ik": {
+      "name": "Square"
+     }
+    },
+    "spine_simple": {
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_hips": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     }
+    },
+    "spine_toon": {
+     "world_align": false,
+     "shape_ik": {
+      "name": "Saddle"
+     },
+     "shape_ik_secondary": {
+      "name": "Square 2"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     }
+    },
+    "spline_ik": {
+     "shape_fk": {
+      "name": "Square"
+     }
+    },
+    "base": {
+     "base_name": "Spine"
+    },
+    "bone_sets": {
+     "deform_bones": {
+      "name": "deform_bones",
+      "collections": [
+       {
+        "name": "Deform Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "mechanism_bones": {
+      "name": "mechanism_bones",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "original_bones": {
+      "name": "original_bones",
+      "collections": [
+       {
+        "name": "Original Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "aim_group_target_control": {
+      "name": "aim_group_target_control",
+      "color_palette": "THEME02"
+     },
+     "aim_target_control": {
+      "name": "aim_target_control",
+      "color_palette": "THEME12"
+     },
+     "aim_root_control": {
+      "name": "aim_root_control",
+      "color_palette": "THEME12"
+     },
+     "aim_deform": {
+      "name": "aim_deform",
+      "color_palette": "DEFAULT"
+     },
+     "stretch_controls": {
+      "name": "stretch_controls",
+      "collections": [
+       {
+        "name": "Spine Tweak"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_controls": {
+      "name": "deform_controls",
+      "collections": [
+       {
+        "name": "Deform Controls"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_helpers": {
+      "name": "deform_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "stretch_helpers": {
+      "name": "stretch_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "shape_key_helpers": {
+      "name": "shape_key_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "pivot_control": {
+      "name": "pivot_control",
+      "color_palette": "THEME02"
+     },
+     "parent_stretch_controls": {
+      "name": "parent_stretch_controls",
+      "color_palette": "THEME09"
+     },
+     "sphere_controls": {
+      "name": "sphere_controls",
+      "color_palette": "THEME09"
+     },
+     "curve_root": {
+      "name": "curve_root",
+      "color_palette": "THEME02"
+     },
+     "spline_roots": {
+      "name": "spline_roots",
+      "color_palette": "THEME12"
+     },
+     "curve_hooks": {
+      "name": "curve_hooks",
+      "color_palette": "THEME01"
+     },
+     "curve_handles": {
+      "name": "curve_handles",
+      "color_palette": "THEME09"
+     },
+     "ik_controls": {
+      "name": "ik_controls",
+      "color_palette": "THEME13"
+     },
+     "ik_mechanism": {
+      "name": "ik_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "sub_controls": {
+      "name": "sub_controls",
+      "color_palette": "THEME02"
+     },
+     "intersection_controls": {
+      "name": "intersection_controls",
+      "color_palette": "THEME09"
+     },
+     "eyelid_mechanism": {
+      "name": "eyelid_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "fk_controls": {
+      "name": "fk_controls",
+      "collections": [
+       {
+        "name": "Spine"
+       }
+      ],
+      "color_palette": "THEME02"
+     },
+     "fk_curl_control": {
+      "name": "fk_curl_control",
+      "collections": [
+       {
+        "name": "Arms FK"
+       }
+      ],
+      "color_palette": "THEME07"
+     },
+     "fk_controls_extra": {
+      "name": "fk_controls_extra",
+      "collections": [
+       {
+        "name": "Spine Extra"
+       }
+      ],
+      "color_palette": "THEME02"
+     },
+     "ik_controls_secondary": {
+      "name": "ik_controls_secondary",
+      "color_palette": "THEME13"
+     },
+     "lattice_controls": {
+      "name": "lattice_controls",
+      "color_palette": "THEME12"
+     },
+     "ik_child_controls": {
+      "name": "ik_child_controls",
+      "color_palette": "THEME09"
+     },
+     "foot_reverse_ik_controls": {
+      "name": "foot_reverse_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "physics_bones": {
+      "name": "physics_bones",
+      "color_palette": "THEME04"
+     },
+     "spine_main_controls": {
+      "name": "spine_main_controls",
+      "collections": [
+       {
+        "name": "Arms IK"
+       }
+      ],
+      "color_palette": "THEME12"
+     },
+     "spine_ik_controls": {
+      "name": "spine_ik_controls",
+      "collections": [
+       {
+        "name": "Arms IK"
+       }
+      ],
+      "color_palette": "THEME12"
+     },
+     "spine_parent_controls": {
+      "name": "spine_parent_controls",
+      "collections": [
+       {
+        "name": "Arms IK"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "spine_ik_secondary": {
+      "name": "spine_ik_secondary",
+      "collections": [
+       {
+        "name": "Arms Extra"
+       }
+      ],
+      "color_palette": "THEME06"
+     },
+     "spine_mechanism": {
+      "name": "spine_mechanism",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "spine_master": {
+      "name": "spine_master",
+      "color_palette": "THEME12"
+     },
+     "spine_controls": {
+      "name": "spine_controls",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik": {
+      "name": "toon_spine_ik",
+      "collections": [
+       {
+        "name": "Spine"
+       }
+      ],
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik_secondary": {
+      "name": "toon_spine_ik_secondary",
+      "collections": [
+       {
+        "name": "Spine Extra"
+       }
+      ],
+      "color_palette": "THEME12"
+     },
+     "toon_spine_mechanism": {
+      "name": "toon_spine_mechanism",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "curve_fk_controls": {
+      "name": "curve_fk_controls",
+      "color_palette": "THEME02"
+     }
+    }
+   }
+  },
+  "Thigh.L": {
+   "type": "Limb: Biped Leg",
+   "params": {
+    "aim": {
+     "shape_target": {
+      "name": "Circle"
+     },
+     "shape_eye": {
+      "name": "Circle"
+     },
+     "shape_root": {
+      "name": "Square"
+     },
+     "shape_highlight": {
+      "name": "Circle"
+     },
+     "shape_master": {
+      "name": "Circle"
+     }
+    },
+    "chain": {
+     "segments": 2,
+     "sharp": true,
+     "shape_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_stretch_ends": {
+      "name": "Sphere H"
+     },
+     "shape_def_control": {
+      "name": "Square"
+     }
+    },
+    "chain_layered": {
+     "shape_layer_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_layer_ends": {
+      "name": "Arrow 3"
+     }
+    },
+    "chain_sphere": {
+     "shape_sphere_control": {
+      "name": "Square"
+     }
+    },
+    "copy": {
+     "shape_control": {
+      "name": "Cube"
+     },
+     "shape_pivot": {
+      "name": "Axes 6"
+     }
+    },
+    "curve": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_point": {
+      "name": "Square"
+     },
+     "shape_handle": {
+      "name": "Handle"
+     },
+     "shape_bezier_center": {
+      "name": "Circle"
+     },
+     "shape_bezier": {
+      "name": "Bezier"
+     },
+     "shape_spline_root": {
+      "name": "Cube"
+     },
+     "shape_radius": {
+      "name": "Circle"
+     }
+    },
+    "face_chain": {
+     "shape_intersection": {
+      "name": "Cube"
+     }
+    },
+    "feather": {
+     "shape_feather": {
+      "name": "Feather"
+     }
+    },
+    "fk_chain": {
+     "root": true,
+     "test_animation_generate": true,
+     "test_animation_rotation_range": [
+      -90,
+      90
+     ],
+     "shape_fk": {
+      "name": "Square 2"
+     },
+     "shape_fk_root": {
+      "name": "Cube"
+     }
+    },
+    "ik_chain": {
+     "world_align": true,
+     "shape_ik_master": {
+      "name": "Foot"
+     },
+     "shape_ik_first": {
+      "name": "IK First"
+     },
+     "shape_pole": {
+      "name": "Pole"
+     }
+    },
+    "lattice": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_lattice": {
+      "name": "Sphere"
+     }
+    },
+    "leg": {
+     "heel_bone": "HeelPivot.L",
+     "shape_footroll": {
+      "name": "Heel"
+     },
+     "shape_forefoot": {
+      "name": "Heel"
+     }
+    },
+    "limb": {
+     "shape_rubberhose": {
+      "name": "Slider"
+     }
+    },
+    "spine": {
+     "shape_hip": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_ik": {
+      "name": "Square"
+     }
+    },
+    "spine_simple": {
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_hips": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     }
+    },
+    "spine_toon": {
+     "shape_ik": {
+      "name": "Saddle"
+     },
+     "shape_ik_secondary": {
+      "name": "Square 2"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     }
+    },
+    "spline_ik": {
+     "shape_fk": {
+      "name": "Square"
+     }
+    },
+    "parenting": {
+     "parent_switching": true,
+     "parent_slots": [
+      {
+       "name": "Root",
+       "bone": "root",
+       "is_default": false
+      },
+      {
+       "name": "Torso",
+       "bone": "TORSO-Spine",
+       "is_default": false
+      },
+      {
+       "name": "Hips",
+       "bone": "HIP-Spine",
+       "is_default": false
+      },
+      {
+       "name": "Leg Root",
+       "bone": "ROOT-Thigh.L",
+       "is_default": false
+      }
+     ],
+     "active_parent_index": 3
+    },
+    "base": {
+     "base_name": "Leg"
+    },
+    "bone_sets": {
+     "deform_bones": {
+      "name": "deform_bones",
+      "collections": [
+       {
+        "name": "Deform Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "mechanism_bones": {
+      "name": "mechanism_bones",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "original_bones": {
+      "name": "original_bones",
+      "collections": [
+       {
+        "name": "Original Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "aim_group_target_control": {
+      "name": "aim_group_target_control",
+      "color_palette": "THEME02"
+     },
+     "aim_target_control": {
+      "name": "aim_target_control",
+      "color_palette": "THEME12"
+     },
+     "aim_root_control": {
+      "name": "aim_root_control",
+      "color_palette": "THEME12"
+     },
+     "aim_deform": {
+      "name": "aim_deform",
+      "color_palette": "DEFAULT"
+     },
+     "stretch_controls": {
+      "name": "stretch_controls",
+      "collections": [
+       {
+        "name": "Legs Tweak"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_controls": {
+      "name": "deform_controls",
+      "collections": [
+       {
+        "name": "Deform Controls"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_helpers": {
+      "name": "deform_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "stretch_helpers": {
+      "name": "stretch_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "shape_key_helpers": {
+      "name": "shape_key_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "pivot_control": {
+      "name": "pivot_control",
+      "color_palette": "THEME02"
+     },
+     "parent_stretch_controls": {
+      "name": "parent_stretch_controls",
+      "color_palette": "THEME09"
+     },
+     "sphere_controls": {
+      "name": "sphere_controls",
+      "color_palette": "THEME09"
+     },
+     "curve_root": {
+      "name": "curve_root",
+      "color_palette": "THEME02"
+     },
+     "spline_roots": {
+      "name": "spline_roots",
+      "color_palette": "THEME12"
+     },
+     "curve_hooks": {
+      "name": "curve_hooks",
+      "color_palette": "THEME01"
+     },
+     "curve_handles": {
+      "name": "curve_handles",
+      "color_palette": "THEME09"
+     },
+     "ik_controls": {
+      "name": "ik_controls",
+      "collections": [
+       {
+        "name": "Legs IK"
+       }
+      ],
+      "color_palette": "THEME12"
+     },
+     "ik_mechanism": {
+      "name": "ik_mechanism",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "sub_controls": {
+      "name": "sub_controls",
+      "color_palette": "THEME02"
+     },
+     "intersection_controls": {
+      "name": "intersection_controls",
+      "color_palette": "THEME09"
+     },
+     "eyelid_mechanism": {
+      "name": "eyelid_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "fk_controls": {
+      "name": "fk_controls",
+      "collections": [
+       {
+        "name": "Legs FK"
+       }
+      ],
+      "color_palette": "THEME02"
+     },
+     "fk_curl_control": {
+      "name": "fk_curl_control",
+      "collections": [
+       {
+        "name": "Arms FK"
+       }
+      ],
+      "color_palette": "THEME07"
+     },
+     "fk_controls_extra": {
+      "name": "fk_controls_extra",
+      "collections": [
+       {
+        "name": "Legs Extra"
+       }
+      ],
+      "color_palette": "THEME02"
+     },
+     "ik_controls_secondary": {
+      "name": "ik_controls_secondary",
+      "collections": [
+       {
+        "name": "Legs Extra"
+       }
+      ],
+      "color_palette": "THEME13"
+     },
+     "lattice_controls": {
+      "name": "lattice_controls",
+      "color_palette": "THEME12"
+     },
+     "ik_child_controls": {
+      "name": "ik_child_controls",
+      "collections": [
+       {
+        "name": "Legs Extra"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "foot_reverse_ik_controls": {
+      "name": "foot_reverse_ik_controls",
+      "collections": [
+       {
+        "name": "Legs Extra"
+       }
+      ],
+      "color_palette": "THEME12"
+     },
+     "physics_bones": {
+      "name": "physics_bones",
+      "color_palette": "THEME04"
+     },
+     "spine_main_controls": {
+      "name": "spine_main_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_ik_controls": {
+      "name": "spine_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_parent_controls": {
+      "name": "spine_parent_controls",
+      "color_palette": "THEME09"
+     },
+     "spine_ik_secondary": {
+      "name": "spine_ik_secondary",
+      "color_palette": "THEME06"
+     },
+     "spine_mechanism": {
+      "name": "spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "spine_master": {
+      "name": "spine_master",
+      "color_palette": "THEME12"
+     },
+     "spine_controls": {
+      "name": "spine_controls",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik": {
+      "name": "toon_spine_ik",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik_secondary": {
+      "name": "toon_spine_ik_secondary",
+      "color_palette": "THEME12"
+     },
+     "toon_spine_mechanism": {
+      "name": "toon_spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "curve_fk_controls": {
+      "name": "curve_fk_controls",
+      "color_palette": "THEME02"
+     }
+    }
+   }
+  },
+  "Thigh.R": {
+   "type": "Limb: Biped Leg",
+   "params": {
+    "aim": {
+     "shape_target": {
+      "name": "Circle"
+     },
+     "shape_eye": {
+      "name": "Circle"
+     },
+     "shape_root": {
+      "name": "Square"
+     },
+     "shape_highlight": {
+      "name": "Circle"
+     },
+     "shape_master": {
+      "name": "Circle"
+     }
+    },
+    "chain": {
+     "segments": 2,
+     "sharp": true,
+     "shape_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_stretch_ends": {
+      "name": "Sphere H"
+     },
+     "shape_def_control": {
+      "name": "Square"
+     }
+    },
+    "chain_layered": {
+     "shape_layer_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_layer_ends": {
+      "name": "Arrow 3"
+     }
+    },
+    "chain_sphere": {
+     "shape_sphere_control": {
+      "name": "Square"
+     }
+    },
+    "copy": {
+     "shape_control": {
+      "name": "Cube"
+     },
+     "shape_pivot": {
+      "name": "Axes 6"
+     }
+    },
+    "curve": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_point": {
+      "name": "Square"
+     },
+     "shape_handle": {
+      "name": "Handle"
+     },
+     "shape_bezier_center": {
+      "name": "Circle"
+     },
+     "shape_bezier": {
+      "name": "Bezier"
+     },
+     "shape_spline_root": {
+      "name": "Cube"
+     },
+     "shape_radius": {
+      "name": "Circle"
+     }
+    },
+    "face_chain": {
+     "shape_intersection": {
+      "name": "Cube"
+     }
+    },
+    "feather": {
+     "shape_feather": {
+      "name": "Feather"
+     }
+    },
+    "fk_chain": {
+     "root": true,
+     "test_animation_generate": true,
+     "test_animation_rotation_range": [
+      -90,
+      90
+     ],
+     "shape_fk": {
+      "name": "Square 2"
+     },
+     "shape_fk_root": {
+      "name": "Cube"
+     }
+    },
+    "ik_chain": {
+     "world_align": true,
+     "shape_ik_master": {
+      "name": "Foot"
+     },
+     "shape_ik_first": {
+      "name": "IK First"
+     },
+     "shape_pole": {
+      "name": "Pole"
+     }
+    },
+    "lattice": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_lattice": {
+      "name": "Sphere"
+     }
+    },
+    "leg": {
+     "heel_bone": "HeelPivot.R",
+     "shape_footroll": {
+      "name": "Heel"
+     },
+     "shape_forefoot": {
+      "name": "Heel"
+     }
+    },
+    "limb": {
+     "shape_rubberhose": {
+      "name": "Slider"
+     }
+    },
+    "spine": {
+     "shape_hip": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_ik": {
+      "name": "Square"
+     }
+    },
+    "spine_simple": {
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_hips": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     }
+    },
+    "spine_toon": {
+     "shape_ik": {
+      "name": "Saddle"
+     },
+     "shape_ik_secondary": {
+      "name": "Square 2"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     }
+    },
+    "spline_ik": {
+     "shape_fk": {
+      "name": "Square"
+     }
+    },
+    "parenting": {
+     "parent_switching": true,
+     "parent_slots": [
+      {
+       "name": "Root",
+       "bone": "root",
+       "is_default": false
+      },
+      {
+       "name": "Torso",
+       "bone": "TORSO-Spine",
+       "is_default": false
+      },
+      {
+       "name": "Hips",
+       "bone": "HIP-Spine",
+       "is_default": false
+      },
+      {
+       "name": "Leg Root",
+       "bone": "ROOT-Thigh.R",
+       "is_default": false
+      }
+     ],
+     "active_parent_index": 3
+    },
+    "base": {
+     "base_name": "Leg"
+    },
+    "bone_sets": {
+     "deform_bones": {
+      "name": "deform_bones",
+      "collections": [
+       {
+        "name": "Deform Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "mechanism_bones": {
+      "name": "mechanism_bones",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "original_bones": {
+      "name": "original_bones",
+      "collections": [
+       {
+        "name": "Original Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "aim_group_target_control": {
+      "name": "aim_group_target_control",
+      "color_palette": "THEME02"
+     },
+     "aim_target_control": {
+      "name": "aim_target_control",
+      "color_palette": "THEME12"
+     },
+     "aim_root_control": {
+      "name": "aim_root_control",
+      "color_palette": "THEME12"
+     },
+     "aim_deform": {
+      "name": "aim_deform",
+      "color_palette": "DEFAULT"
+     },
+     "stretch_controls": {
+      "name": "stretch_controls",
+      "collections": [
+       {
+        "name": "Legs Tweak"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_controls": {
+      "name": "deform_controls",
+      "collections": [
+       {
+        "name": "Deform Controls"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_helpers": {
+      "name": "deform_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "stretch_helpers": {
+      "name": "stretch_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "shape_key_helpers": {
+      "name": "shape_key_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "pivot_control": {
+      "name": "pivot_control",
+      "color_palette": "THEME02"
+     },
+     "parent_stretch_controls": {
+      "name": "parent_stretch_controls",
+      "color_palette": "THEME09"
+     },
+     "sphere_controls": {
+      "name": "sphere_controls",
+      "color_palette": "THEME09"
+     },
+     "curve_root": {
+      "name": "curve_root",
+      "color_palette": "THEME02"
+     },
+     "spline_roots": {
+      "name": "spline_roots",
+      "color_palette": "THEME12"
+     },
+     "curve_hooks": {
+      "name": "curve_hooks",
+      "color_palette": "THEME01"
+     },
+     "curve_handles": {
+      "name": "curve_handles",
+      "color_palette": "THEME09"
+     },
+     "ik_controls": {
+      "name": "ik_controls",
+      "collections": [
+       {
+        "name": "Legs IK"
+       }
+      ],
+      "color_palette": "THEME12"
+     },
+     "ik_mechanism": {
+      "name": "ik_mechanism",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "sub_controls": {
+      "name": "sub_controls",
+      "color_palette": "THEME02"
+     },
+     "intersection_controls": {
+      "name": "intersection_controls",
+      "color_palette": "THEME09"
+     },
+     "eyelid_mechanism": {
+      "name": "eyelid_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "fk_controls": {
+      "name": "fk_controls",
+      "collections": [
+       {
+        "name": "Legs FK"
+       }
+      ],
+      "color_palette": "THEME02"
+     },
+     "fk_curl_control": {
+      "name": "fk_curl_control",
+      "collections": [
+       {
+        "name": "Arms FK"
+       }
+      ],
+      "color_palette": "THEME07"
+     },
+     "fk_controls_extra": {
+      "name": "fk_controls_extra",
+      "collections": [
+       {
+        "name": "Legs Extra"
+       }
+      ],
+      "color_palette": "THEME02"
+     },
+     "ik_controls_secondary": {
+      "name": "ik_controls_secondary",
+      "collections": [
+       {
+        "name": "Legs Extra"
+       }
+      ],
+      "color_palette": "THEME13"
+     },
+     "lattice_controls": {
+      "name": "lattice_controls",
+      "color_palette": "THEME12"
+     },
+     "ik_child_controls": {
+      "name": "ik_child_controls",
+      "collections": [
+       {
+        "name": "Legs Extra"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "foot_reverse_ik_controls": {
+      "name": "foot_reverse_ik_controls",
+      "collections": [
+       {
+        "name": "Legs Extra"
+       }
+      ],
+      "color_palette": "THEME12"
+     },
+     "physics_bones": {
+      "name": "physics_bones",
+      "color_palette": "THEME04"
+     },
+     "spine_main_controls": {
+      "name": "spine_main_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_ik_controls": {
+      "name": "spine_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_parent_controls": {
+      "name": "spine_parent_controls",
+      "color_palette": "THEME09"
+     },
+     "spine_ik_secondary": {
+      "name": "spine_ik_secondary",
+      "color_palette": "THEME06"
+     },
+     "spine_mechanism": {
+      "name": "spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "spine_master": {
+      "name": "spine_master",
+      "color_palette": "THEME12"
+     },
+     "spine_controls": {
+      "name": "spine_controls",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik": {
+      "name": "toon_spine_ik",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik_secondary": {
+      "name": "toon_spine_ik_secondary",
+      "color_palette": "THEME12"
+     },
+     "toon_spine_mechanism": {
+      "name": "toon_spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "curve_fk_controls": {
+      "name": "curve_fk_controls",
+      "color_palette": "THEME02"
+     }
+    }
+   }
+  },
+  "Neck": {
+   "type": "Chain: FK",
+   "params": {
+    "aim": {
+     "shape_target": {
+      "name": "Circle"
+     },
+     "shape_eye": {
+      "name": "Circle"
+     },
+     "shape_root": {
+      "name": "Square"
+     },
+     "shape_highlight": {
+      "name": "Circle"
+     },
+     "shape_master": {
+      "name": "Circle"
+     }
+    },
+    "chain": {
+     "bbone_density": 32,
+     "shape_key_helpers": true,
+     "sharp": true,
+     "tip_control": false,
+     "shape_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_stretch_ends": {
+      "name": "Sphere H"
+     },
+     "shape_def_control": {
+      "name": "Square"
+     }
+    },
+    "chain_layered": {
+     "shape_layer_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_layer_ends": {
+      "name": "Arrow 3"
+     }
+    },
+    "chain_sphere": {
+     "shape_sphere_control": {
+      "name": "Square"
+     }
+    },
+    "copy": {
+     "shape_control": {
+      "name": "Cube"
+     },
+     "shape_pivot": {
+      "name": "Axes 6"
+     }
+    },
+    "curve": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_point": {
+      "name": "Square"
+     },
+     "shape_handle": {
+      "name": "Handle"
+     },
+     "shape_bezier_center": {
+      "name": "Circle"
+     },
+     "shape_bezier": {
+      "name": "Bezier"
+     },
+     "shape_spline_root": {
+      "name": "Cube"
+     },
+     "shape_radius": {
+      "name": "Circle"
+     }
+    },
+    "face_chain": {
+     "shape_intersection": {
+      "name": "Cube"
+     }
+    },
+    "feather": {
+     "shape_feather": {
+      "name": "Feather"
+     }
+    },
+    "fk_chain": {
+     "root": true,
+     "shape_fk": {
+      "name": "Square 2"
+     },
+     "shape_fk_root": {
+      "name": "Cube"
+     }
+    },
+    "ik_chain": {
+     "shape_ik_master": {
+      "name": "Saddle"
+     },
+     "shape_ik_first": {
+      "name": "IK First"
+     },
+     "shape_pole": {
+      "name": "Pole"
+     }
+    },
+    "lattice": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_lattice": {
+      "name": "Sphere"
+     }
+    },
+    "leg": {
+     "shape_footroll": {
+      "name": "Heel"
+     },
+     "shape_forefoot": {
+      "name": "Heel"
+     }
+    },
+    "limb": {
+     "shape_rubberhose": {
+      "name": "Slider"
+     }
+    },
+    "spine": {
+     "shape_hip": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_ik": {
+      "name": "Square"
+     }
+    },
+    "spine_simple": {
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_hips": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     }
+    },
+    "spine_toon": {
+     "shape_ik": {
+      "name": "Saddle"
+     },
+     "shape_ik_secondary": {
+      "name": "Square 2"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     }
+    },
+    "spline_ik": {
+     "shape_fk": {
+      "name": "Square"
+     }
+    },
+    "bone_sets": {
+     "deform_bones": {
+      "name": "deform_bones",
+      "collections": [
+       {
+        "name": "Deform Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "mechanism_bones": {
+      "name": "mechanism_bones",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "original_bones": {
+      "name": "original_bones",
+      "collections": [
+       {
+        "name": "Original Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "aim_group_target_control": {
+      "name": "aim_group_target_control",
+      "color_palette": "THEME02"
+     },
+     "aim_target_control": {
+      "name": "aim_target_control",
+      "color_palette": "THEME12"
+     },
+     "aim_root_control": {
+      "name": "aim_root_control",
+      "color_palette": "THEME12"
+     },
+     "aim_deform": {
+      "name": "aim_deform",
+      "color_palette": "DEFAULT"
+     },
+     "stretch_controls": {
+      "name": "stretch_controls",
+      "collections": [
+       {
+        "name": "Spine Tweak"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_controls": {
+      "name": "deform_controls",
+      "collections": [
+       {
+        "name": "Deform Controls"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_helpers": {
+      "name": "deform_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "stretch_helpers": {
+      "name": "stretch_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "shape_key_helpers": {
+      "name": "shape_key_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "pivot_control": {
+      "name": "pivot_control",
+      "color_palette": "THEME02"
+     },
+     "parent_stretch_controls": {
+      "name": "parent_stretch_controls",
+      "color_palette": "THEME09"
+     },
+     "sphere_controls": {
+      "name": "sphere_controls",
+      "color_palette": "THEME09"
+     },
+     "curve_root": {
+      "name": "curve_root",
+      "color_palette": "THEME02"
+     },
+     "spline_roots": {
+      "name": "spline_roots",
+      "color_palette": "THEME12"
+     },
+     "curve_hooks": {
+      "name": "curve_hooks",
+      "color_palette": "THEME01"
+     },
+     "curve_handles": {
+      "name": "curve_handles",
+      "color_palette": "THEME09"
+     },
+     "ik_controls": {
+      "name": "ik_controls",
+      "color_palette": "THEME13"
+     },
+     "ik_mechanism": {
+      "name": "ik_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "sub_controls": {
+      "name": "sub_controls",
+      "color_palette": "THEME02"
+     },
+     "intersection_controls": {
+      "name": "intersection_controls",
+      "color_palette": "THEME09"
+     },
+     "eyelid_mechanism": {
+      "name": "eyelid_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "fk_controls": {
+      "name": "fk_controls",
+      "collections": [
+       {
+        "name": "Spine"
+       }
+      ],
+      "color_palette": "THEME02"
+     },
+     "fk_curl_control": {
+      "name": "fk_curl_control",
+      "collections": [
+       {
+        "name": "Arms FK"
+       }
+      ],
+      "color_palette": "THEME07"
+     },
+     "fk_controls_extra": {
+      "name": "fk_controls_extra",
+      "collections": [
+       {
+        "name": "Spine Extra"
+       }
+      ],
+      "color_palette": "THEME02"
+     },
+     "ik_controls_secondary": {
+      "name": "ik_controls_secondary",
+      "color_palette": "THEME13"
+     },
+     "lattice_controls": {
+      "name": "lattice_controls",
+      "color_palette": "THEME12"
+     },
+     "ik_child_controls": {
+      "name": "ik_child_controls",
+      "color_palette": "THEME09"
+     },
+     "foot_reverse_ik_controls": {
+      "name": "foot_reverse_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "physics_bones": {
+      "name": "physics_bones",
+      "color_palette": "THEME04"
+     },
+     "spine_main_controls": {
+      "name": "spine_main_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_ik_controls": {
+      "name": "spine_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_parent_controls": {
+      "name": "spine_parent_controls",
+      "color_palette": "THEME09"
+     },
+     "spine_ik_secondary": {
+      "name": "spine_ik_secondary",
+      "color_palette": "THEME06"
+     },
+     "spine_mechanism": {
+      "name": "spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "spine_master": {
+      "name": "spine_master",
+      "color_palette": "THEME12"
+     },
+     "spine_controls": {
+      "name": "spine_controls",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik": {
+      "name": "toon_spine_ik",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik_secondary": {
+      "name": "toon_spine_ik_secondary",
+      "color_palette": "THEME12"
+     },
+     "toon_spine_mechanism": {
+      "name": "toon_spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "curve_fk_controls": {
+      "name": "curve_fk_controls",
+      "color_palette": "THEME02"
+     }
+    }
+   }
+  },
+  "Head": {
+   "type": "Chain: FK",
+   "params": {
+    "aim": {
+     "shape_target": {
+      "name": "Circle"
+     },
+     "shape_eye": {
+      "name": "Circle"
+     },
+     "shape_root": {
+      "name": "Square"
+     },
+     "shape_highlight": {
+      "name": "Circle"
+     },
+     "shape_master": {
+      "name": "Circle"
+     }
+    },
+    "chain": {
+     "shape_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_stretch_ends": {
+      "name": "Sphere H"
+     },
+     "shape_def_control": {
+      "name": "Square"
+     }
+    },
+    "chain_layered": {
+     "shape_layer_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_layer_ends": {
+      "name": "Arrow 3"
+     }
+    },
+    "chain_sphere": {
+     "shape_sphere_control": {
+      "name": "Square"
+     }
+    },
+    "copy": {
+     "shape_control": {
+      "name": "Cube"
+     },
+     "shape_pivot": {
+      "name": "Axes 6"
+     }
+    },
+    "curve": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_point": {
+      "name": "Square"
+     },
+     "shape_handle": {
+      "name": "Handle"
+     },
+     "shape_bezier_center": {
+      "name": "Circle"
+     },
+     "shape_bezier": {
+      "name": "Bezier"
+     },
+     "shape_spline_root": {
+      "name": "Cube"
+     },
+     "shape_radius": {
+      "name": "Circle"
+     }
+    },
+    "face_chain": {
+     "shape_intersection": {
+      "name": "Cube"
+     }
+    },
+    "feather": {
+     "shape_feather": {
+      "name": "Feather"
+     }
+    },
+    "fk_chain": {
+     "root": true,
+     "test_animation_generate": true,
+     "test_animation_rotation_range": [
+      -90,
+      90
+     ],
+     "shape_fk": {
+      "name": "Square 2"
+     },
+     "shape_fk_root": {
+      "name": "Cube"
+     }
+    },
+    "ik_chain": {
+     "shape_ik_master": {
+      "name": "Saddle"
+     },
+     "shape_ik_first": {
+      "name": "IK First"
+     },
+     "shape_pole": {
+      "name": "Pole"
+     }
+    },
+    "lattice": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_lattice": {
+      "name": "Sphere"
+     }
+    },
+    "leg": {
+     "shape_footroll": {
+      "name": "Heel"
+     },
+     "shape_forefoot": {
+      "name": "Heel"
+     }
+    },
+    "limb": {
+     "shape_rubberhose": {
+      "name": "Slider"
+     }
+    },
+    "spine": {
+     "shape_hip": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_ik": {
+      "name": "Square"
+     }
+    },
+    "spine_simple": {
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_hips": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     }
+    },
+    "spine_toon": {
+     "shape_ik": {
+      "name": "Saddle"
+     },
+     "shape_ik_secondary": {
+      "name": "Square 2"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     }
+    },
+    "spline_ik": {
+     "shape_fk": {
+      "name": "Square"
+     }
+    },
+    "bone_sets": {
+     "deform_bones": {
+      "name": "deform_bones",
+      "collections": [
+       {
+        "name": "Deform Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "mechanism_bones": {
+      "name": "mechanism_bones",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "original_bones": {
+      "name": "original_bones",
+      "collections": [
+       {
+        "name": "Original Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "aim_group_target_control": {
+      "name": "aim_group_target_control",
+      "color_palette": "THEME02"
+     },
+     "aim_target_control": {
+      "name": "aim_target_control",
+      "color_palette": "THEME12"
+     },
+     "aim_root_control": {
+      "name": "aim_root_control",
+      "color_palette": "THEME12"
+     },
+     "aim_deform": {
+      "name": "aim_deform",
+      "color_palette": "DEFAULT"
+     },
+     "stretch_controls": {
+      "name": "stretch_controls",
+      "collections": [
+       {
+        "name": "Spine Tweak"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_controls": {
+      "name": "deform_controls",
+      "collections": [
+       {
+        "name": "Deform Controls"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_helpers": {
+      "name": "deform_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "stretch_helpers": {
+      "name": "stretch_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "shape_key_helpers": {
+      "name": "shape_key_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "pivot_control": {
+      "name": "pivot_control",
+      "color_palette": "THEME02"
+     },
+     "parent_stretch_controls": {
+      "name": "parent_stretch_controls",
+      "color_palette": "THEME09"
+     },
+     "sphere_controls": {
+      "name": "sphere_controls",
+      "color_palette": "THEME09"
+     },
+     "curve_root": {
+      "name": "curve_root",
+      "color_palette": "THEME02"
+     },
+     "spline_roots": {
+      "name": "spline_roots",
+      "color_palette": "THEME12"
+     },
+     "curve_hooks": {
+      "name": "curve_hooks",
+      "color_palette": "THEME01"
+     },
+     "curve_handles": {
+      "name": "curve_handles",
+      "color_palette": "THEME09"
+     },
+     "ik_controls": {
+      "name": "ik_controls",
+      "color_palette": "THEME13"
+     },
+     "ik_mechanism": {
+      "name": "ik_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "sub_controls": {
+      "name": "sub_controls",
+      "color_palette": "THEME02"
+     },
+     "intersection_controls": {
+      "name": "intersection_controls",
+      "color_palette": "THEME09"
+     },
+     "eyelid_mechanism": {
+      "name": "eyelid_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "fk_controls": {
+      "name": "fk_controls",
+      "collections": [
+       {
+        "name": "Spine"
+       }
+      ],
+      "color_palette": "THEME02"
+     },
+     "fk_curl_control": {
+      "name": "fk_curl_control",
+      "collections": [
+       {
+        "name": "Arms FK"
+       }
+      ],
+      "color_palette": "THEME07"
+     },
+     "fk_controls_extra": {
+      "name": "fk_controls_extra",
+      "collections": [
+       {
+        "name": "Spine Extra"
+       }
+      ],
+      "color_palette": "THEME02"
+     },
+     "ik_controls_secondary": {
+      "name": "ik_controls_secondary",
+      "color_palette": "THEME13"
+     },
+     "lattice_controls": {
+      "name": "lattice_controls",
+      "color_palette": "THEME12"
+     },
+     "ik_child_controls": {
+      "name": "ik_child_controls",
+      "color_palette": "THEME09"
+     },
+     "foot_reverse_ik_controls": {
+      "name": "foot_reverse_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "physics_bones": {
+      "name": "physics_bones",
+      "color_palette": "THEME04"
+     },
+     "spine_main_controls": {
+      "name": "spine_main_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_ik_controls": {
+      "name": "spine_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_parent_controls": {
+      "name": "spine_parent_controls",
+      "color_palette": "THEME09"
+     },
+     "spine_ik_secondary": {
+      "name": "spine_ik_secondary",
+      "color_palette": "THEME06"
+     },
+     "spine_mechanism": {
+      "name": "spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "spine_master": {
+      "name": "spine_master",
+      "color_palette": "THEME12"
+     },
+     "spine_controls": {
+      "name": "spine_controls",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik": {
+      "name": "toon_spine_ik",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik_secondary": {
+      "name": "toon_spine_ik_secondary",
+      "color_palette": "THEME12"
+     },
+     "toon_spine_mechanism": {
+      "name": "toon_spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "curve_fk_controls": {
+      "name": "curve_fk_controls",
+      "color_palette": "THEME02"
+     }
+    }
+   }
+  },
+  "Shoulder.L": {
+   "type": "Shoulder Bone",
+   "params": {
+    "aim": {
+     "shape_target": {
+      "name": "Circle"
+     },
+     "shape_eye": {
+      "name": "Circle"
+     },
+     "shape_root": {
+      "name": "Square"
+     },
+     "shape_highlight": {
+      "name": "Circle"
+     },
+     "shape_master": {
+      "name": "Circle"
+     }
+    },
+    "chain": {
+     "sharp": true,
+     "shape_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_stretch_ends": {
+      "name": "Sphere H"
+     },
+     "shape_def_control": {
+      "name": "Square"
+     }
+    },
+    "chain_layered": {
+     "shape_layer_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_layer_ends": {
+      "name": "Arrow 3"
+     }
+    },
+    "chain_sphere": {
+     "shape_sphere_control": {
+      "name": "Square"
+     }
+    },
+    "copy": {
+     "shape_control": {
+      "name": "Cube"
+     },
+     "shape_pivot": {
+      "name": "Axes 6"
+     }
+    },
+    "curve": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_point": {
+      "name": "Square"
+     },
+     "shape_handle": {
+      "name": "Handle"
+     },
+     "shape_bezier_center": {
+      "name": "Circle"
+     },
+     "shape_bezier": {
+      "name": "Bezier"
+     },
+     "shape_spline_root": {
+      "name": "Cube"
+     },
+     "shape_radius": {
+      "name": "Circle"
+     }
+    },
+    "face_chain": {
+     "shape_intersection": {
+      "name": "Cube"
+     }
+    },
+    "feather": {
+     "shape_feather": {
+      "name": "Feather"
+     }
+    },
+    "fk_chain": {
+     "display_center": false,
+     "hinge": false,
+     "test_animation_generate": true,
+     "test_animation_rotation_range": [
+      -30,
+      30
+     ],
+     "test_animation_axes": [
+      true,
+      false,
+      true
+     ],
+     "shape_fk": {
+      "name": "Shoulder"
+     },
+     "shape_fk_root": {
+      "name": "Cube"
+     }
+    },
+    "ik_chain": {
+     "shape_ik_master": {
+      "name": "Saddle"
+     },
+     "shape_ik_first": {
+      "name": "IK First"
+     },
+     "shape_pole": {
+      "name": "Pole"
+     }
+    },
+    "lattice": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_lattice": {
+      "name": "Sphere"
+     }
+    },
+    "leg": {
+     "shape_footroll": {
+      "name": "Heel"
+     },
+     "shape_forefoot": {
+      "name": "Heel"
+     }
+    },
+    "limb": {
+     "shape_rubberhose": {
+      "name": "Slider"
+     }
+    },
+    "spine": {
+     "shape_hip": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_ik": {
+      "name": "Square"
+     }
+    },
+    "spine_simple": {
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_hips": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     }
+    },
+    "spine_toon": {
+     "shape_ik": {
+      "name": "Saddle"
+     },
+     "shape_ik_secondary": {
+      "name": "Square 2"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     }
+    },
+    "spline_ik": {
+     "shape_fk": {
+      "name": "Square"
+     }
+    },
+    "bone_sets": {
+     "deform_bones": {
+      "name": "deform_bones",
+      "collections": [
+       {
+        "name": "Deform Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "mechanism_bones": {
+      "name": "mechanism_bones",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "original_bones": {
+      "name": "original_bones",
+      "collections": [
+       {
+        "name": "Original Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "aim_group_target_control": {
+      "name": "aim_group_target_control",
+      "color_palette": "THEME02"
+     },
+     "aim_target_control": {
+      "name": "aim_target_control",
+      "color_palette": "THEME12"
+     },
+     "aim_root_control": {
+      "name": "aim_root_control",
+      "color_palette": "THEME12"
+     },
+     "aim_deform": {
+      "name": "aim_deform",
+      "color_palette": "DEFAULT"
+     },
+     "stretch_controls": {
+      "name": "stretch_controls",
+      "collections": [
+       {
+        "name": "Arms Tweak"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_controls": {
+      "name": "deform_controls",
+      "collections": [
+       {
+        "name": "Deform Controls"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_helpers": {
+      "name": "deform_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "stretch_helpers": {
+      "name": "stretch_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "shape_key_helpers": {
+      "name": "shape_key_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "pivot_control": {
+      "name": "pivot_control",
+      "color_palette": "THEME02"
+     },
+     "parent_stretch_controls": {
+      "name": "parent_stretch_controls",
+      "color_palette": "THEME09"
+     },
+     "sphere_controls": {
+      "name": "sphere_controls",
+      "color_palette": "THEME09"
+     },
+     "curve_root": {
+      "name": "curve_root",
+      "color_palette": "THEME02"
+     },
+     "spline_roots": {
+      "name": "spline_roots",
+      "color_palette": "THEME12"
+     },
+     "curve_hooks": {
+      "name": "curve_hooks",
+      "color_palette": "THEME01"
+     },
+     "curve_handles": {
+      "name": "curve_handles",
+      "color_palette": "THEME09"
+     },
+     "ik_controls": {
+      "name": "ik_controls",
+      "color_palette": "THEME13"
+     },
+     "ik_mechanism": {
+      "name": "ik_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "sub_controls": {
+      "name": "sub_controls",
+      "color_palette": "THEME02"
+     },
+     "intersection_controls": {
+      "name": "intersection_controls",
+      "color_palette": "THEME09"
+     },
+     "eyelid_mechanism": {
+      "name": "eyelid_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "fk_controls": {
+      "name": "fk_controls",
+      "collections": [
+       {
+        "name": "Arms"
+       },
+       {
+        "name": "Spine"
+       }
+      ],
+      "collections_active_index": 1,
+      "color_palette": "THEME02"
+     },
+     "fk_curl_control": {
+      "name": "fk_curl_control",
+      "collections": [
+       {
+        "name": "Arms FK"
+       }
+      ],
+      "color_palette": "THEME07"
+     },
+     "fk_controls_extra": {
+      "name": "fk_controls_extra",
+      "collections": [
+       {
+        "name": "Spine Extra"
+       }
+      ],
+      "color_palette": "THEME02"
+     },
+     "ik_controls_secondary": {
+      "name": "ik_controls_secondary",
+      "color_palette": "THEME13"
+     },
+     "lattice_controls": {
+      "name": "lattice_controls",
+      "color_palette": "THEME12"
+     },
+     "ik_child_controls": {
+      "name": "ik_child_controls",
+      "color_palette": "THEME09"
+     },
+     "foot_reverse_ik_controls": {
+      "name": "foot_reverse_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "physics_bones": {
+      "name": "physics_bones",
+      "color_palette": "THEME04"
+     },
+     "spine_main_controls": {
+      "name": "spine_main_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_ik_controls": {
+      "name": "spine_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_parent_controls": {
+      "name": "spine_parent_controls",
+      "color_palette": "THEME09"
+     },
+     "spine_ik_secondary": {
+      "name": "spine_ik_secondary",
+      "color_palette": "THEME06"
+     },
+     "spine_mechanism": {
+      "name": "spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "spine_master": {
+      "name": "spine_master",
+      "color_palette": "THEME12"
+     },
+     "spine_controls": {
+      "name": "spine_controls",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik": {
+      "name": "toon_spine_ik",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik_secondary": {
+      "name": "toon_spine_ik_secondary",
+      "color_palette": "THEME12"
+     },
+     "toon_spine_mechanism": {
+      "name": "toon_spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "curve_fk_controls": {
+      "name": "curve_fk_controls",
+      "color_palette": "THEME02"
+     }
+    }
+   }
+  },
+  "UpperArm.L": {
+   "type": "Limb: Generic",
+   "params": {
+    "aim": {
+     "shape_target": {
+      "name": "Circle"
+     },
+     "shape_eye": {
+      "name": "Circle"
+     },
+     "shape_root": {
+      "name": "Square"
+     },
+     "shape_highlight": {
+      "name": "Circle"
+     },
+     "shape_master": {
+      "name": "Circle"
+     }
+    },
+    "chain": {
+     "segments": 2,
+     "sharp": true,
+     "shape_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_stretch_ends": {
+      "name": "Sphere H"
+     },
+     "shape_def_control": {
+      "name": "Square"
+     }
+    },
+    "chain_layered": {
+     "shape_layer_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_layer_ends": {
+      "name": "Arrow 3"
+     }
+    },
+    "chain_sphere": {
+     "shape_sphere_control": {
+      "name": "Square"
+     }
+    },
+    "copy": {
+     "shape_control": {
+      "name": "Cube"
+     },
+     "shape_pivot": {
+      "name": "Axes 6"
+     }
+    },
+    "curve": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_point": {
+      "name": "Square"
+     },
+     "shape_handle": {
+      "name": "Handle"
+     },
+     "shape_bezier_center": {
+      "name": "Circle"
+     },
+     "shape_bezier": {
+      "name": "Bezier"
+     },
+     "shape_spline_root": {
+      "name": "Cube"
+     },
+     "shape_radius": {
+      "name": "Circle"
+     }
+    },
+    "face_chain": {
+     "shape_intersection": {
+      "name": "Cube"
+     }
+    },
+    "feather": {
+     "shape_feather": {
+      "name": "Feather"
+     }
+    },
+    "fk_chain": {
+     "root": true,
+     "test_animation_generate": true,
+     "test_animation_rotation_range": [
+      -90,
+      90
+     ],
+     "shape_fk": {
+      "name": "Square 2"
+     },
+     "shape_fk_root": {
+      "name": "Cube"
+     }
+    },
+    "ik_chain": {
+     "shape_ik_master": {
+      "name": "Saddle"
+     },
+     "shape_ik_first": {
+      "name": "IK First"
+     },
+     "shape_pole": {
+      "name": "Pole"
+     }
+    },
+    "lattice": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_lattice": {
+      "name": "Sphere"
+     }
+    },
+    "leg": {
+     "shape_footroll": {
+      "name": "Heel"
+     },
+     "shape_forefoot": {
+      "name": "Heel"
+     }
+    },
+    "limb": {
+     "shape_rubberhose": {
+      "name": "Slider"
+     }
+    },
+    "spine": {
+     "shape_hip": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_ik": {
+      "name": "Square"
+     }
+    },
+    "spine_simple": {
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_hips": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     }
+    },
+    "spine_toon": {
+     "shape_ik": {
+      "name": "Saddle"
+     },
+     "shape_ik_secondary": {
+      "name": "Square 2"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     }
+    },
+    "spline_ik": {
+     "shape_fk": {
+      "name": "Square"
+     }
+    },
+    "parenting": {
+     "parent_switching": true,
+     "parent_slots": [
+      {
+       "name": "Root",
+       "bone": "root",
+       "is_default": false
+      },
+      {
+       "name": "Torso",
+       "bone": "TORSO-Spine",
+       "is_default": false
+      },
+      {
+       "name": "Chest",
+       "bone": "CHST-Spine",
+       "is_default": false
+      },
+      {
+       "name": "Arm Root",
+       "bone": "ROOT-UpperArm.L",
+       "is_default": false
+      }
+     ],
+     "active_parent_index": 2
+    },
+    "base": {
+     "base_name": "Arm"
+    },
+    "bone_sets": {
+     "deform_bones": {
+      "name": "deform_bones",
+      "collections": [
+       {
+        "name": "Deform Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "mechanism_bones": {
+      "name": "mechanism_bones",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "original_bones": {
+      "name": "original_bones",
+      "collections": [
+       {
+        "name": "Original Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "aim_group_target_control": {
+      "name": "aim_group_target_control",
+      "color_palette": "THEME02"
+     },
+     "aim_target_control": {
+      "name": "aim_target_control",
+      "color_palette": "THEME12"
+     },
+     "aim_root_control": {
+      "name": "aim_root_control",
+      "color_palette": "THEME12"
+     },
+     "aim_deform": {
+      "name": "aim_deform",
+      "color_palette": "DEFAULT"
+     },
+     "stretch_controls": {
+      "name": "stretch_controls",
+      "collections": [
+       {
+        "name": "Arms Tweak"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_controls": {
+      "name": "deform_controls",
+      "collections": [
+       {
+        "name": "Deform Controls"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_helpers": {
+      "name": "deform_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "stretch_helpers": {
+      "name": "stretch_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "shape_key_helpers": {
+      "name": "shape_key_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "pivot_control": {
+      "name": "pivot_control",
+      "color_palette": "THEME02"
+     },
+     "parent_stretch_controls": {
+      "name": "parent_stretch_controls",
+      "color_palette": "THEME09"
+     },
+     "sphere_controls": {
+      "name": "sphere_controls",
+      "color_palette": "THEME09"
+     },
+     "curve_root": {
+      "name": "curve_root",
+      "color_palette": "THEME02"
+     },
+     "spline_roots": {
+      "name": "spline_roots",
+      "color_palette": "THEME12"
+     },
+     "curve_hooks": {
+      "name": "curve_hooks",
+      "color_palette": "THEME01"
+     },
+     "curve_handles": {
+      "name": "curve_handles",
+      "color_palette": "THEME09"
+     },
+     "ik_controls": {
+      "name": "ik_controls",
+      "collections": [
+       {
+        "name": "Arms IK"
+       }
+      ],
+      "color_palette": "THEME13"
+     },
+     "ik_mechanism": {
+      "name": "ik_mechanism",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "sub_controls": {
+      "name": "sub_controls",
+      "color_palette": "THEME02"
+     },
+     "intersection_controls": {
+      "name": "intersection_controls",
+      "color_palette": "THEME09"
+     },
+     "eyelid_mechanism": {
+      "name": "eyelid_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "fk_controls": {
+      "name": "fk_controls",
+      "collections": [
+       {
+        "name": "Arms FK"
+       }
+      ],
+      "color_palette": "THEME02"
+     },
+     "fk_curl_control": {
+      "name": "fk_curl_control",
+      "collections": [
+       {
+        "name": "Arms FK"
+       }
+      ],
+      "color_palette": "THEME07"
+     },
+     "fk_controls_extra": {
+      "name": "fk_controls_extra",
+      "collections": [
+       {
+        "name": "Arms Extra"
+       }
+      ],
+      "color_palette": "THEME02"
+     },
+     "ik_controls_secondary": {
+      "name": "ik_controls_secondary",
+      "collections": [
+       {
+        "name": "Arms Extra"
+       }
+      ],
+      "color_palette": "THEME13"
+     },
+     "lattice_controls": {
+      "name": "lattice_controls",
+      "color_palette": "THEME12"
+     },
+     "ik_child_controls": {
+      "name": "ik_child_controls",
+      "collections": [
+       {
+        "name": "Arms Extra"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "foot_reverse_ik_controls": {
+      "name": "foot_reverse_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "physics_bones": {
+      "name": "physics_bones",
+      "color_palette": "THEME04"
+     },
+     "spine_main_controls": {
+      "name": "spine_main_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_ik_controls": {
+      "name": "spine_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_parent_controls": {
+      "name": "spine_parent_controls",
+      "color_palette": "THEME09"
+     },
+     "spine_ik_secondary": {
+      "name": "spine_ik_secondary",
+      "color_palette": "THEME06"
+     },
+     "spine_mechanism": {
+      "name": "spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "spine_master": {
+      "name": "spine_master",
+      "color_palette": "THEME12"
+     },
+     "spine_controls": {
+      "name": "spine_controls",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik": {
+      "name": "toon_spine_ik",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik_secondary": {
+      "name": "toon_spine_ik_secondary",
+      "color_palette": "THEME12"
+     },
+     "toon_spine_mechanism": {
+      "name": "toon_spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "curve_fk_controls": {
+      "name": "curve_fk_controls",
+      "color_palette": "THEME02"
+     }
+    }
+   }
+  },
+  "Shoulder.R": {
+   "type": "Shoulder Bone",
+   "params": {
+    "aim": {
+     "shape_target": {
+      "name": "Circle"
+     },
+     "shape_eye": {
+      "name": "Circle"
+     },
+     "shape_root": {
+      "name": "Square"
+     },
+     "shape_highlight": {
+      "name": "Circle"
+     },
+     "shape_master": {
+      "name": "Circle"
+     }
+    },
+    "chain": {
+     "sharp": true,
+     "shape_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_stretch_ends": {
+      "name": "Sphere H"
+     },
+     "shape_def_control": {
+      "name": "Square"
+     }
+    },
+    "chain_layered": {
+     "shape_layer_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_layer_ends": {
+      "name": "Arrow 3"
+     }
+    },
+    "chain_sphere": {
+     "shape_sphere_control": {
+      "name": "Square"
+     }
+    },
+    "copy": {
+     "shape_control": {
+      "name": "Cube"
+     },
+     "shape_pivot": {
+      "name": "Axes 6"
+     }
+    },
+    "curve": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_point": {
+      "name": "Square"
+     },
+     "shape_handle": {
+      "name": "Handle"
+     },
+     "shape_bezier_center": {
+      "name": "Circle"
+     },
+     "shape_bezier": {
+      "name": "Bezier"
+     },
+     "shape_spline_root": {
+      "name": "Cube"
+     },
+     "shape_radius": {
+      "name": "Circle"
+     }
+    },
+    "face_chain": {
+     "shape_intersection": {
+      "name": "Cube"
+     }
+    },
+    "feather": {
+     "shape_feather": {
+      "name": "Feather"
+     }
+    },
+    "fk_chain": {
+     "display_center": false,
+     "hinge": false,
+     "test_animation_generate": true,
+     "test_animation_rotation_range": [
+      -30,
+      30
+     ],
+     "test_animation_axes": [
+      true,
+      false,
+      true
+     ],
+     "shape_fk": {
+      "name": "Shoulder"
+     },
+     "shape_fk_root": {
+      "name": "Cube"
+     }
+    },
+    "ik_chain": {
+     "shape_ik_master": {
+      "name": "Saddle"
+     },
+     "shape_ik_first": {
+      "name": "IK First"
+     },
+     "shape_pole": {
+      "name": "Pole"
+     }
+    },
+    "lattice": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_lattice": {
+      "name": "Sphere"
+     }
+    },
+    "leg": {
+     "shape_footroll": {
+      "name": "Heel"
+     },
+     "shape_forefoot": {
+      "name": "Heel"
+     }
+    },
+    "limb": {
+     "shape_rubberhose": {
+      "name": "Slider"
+     }
+    },
+    "spine": {
+     "shape_hip": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_ik": {
+      "name": "Square"
+     }
+    },
+    "spine_simple": {
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_hips": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     }
+    },
+    "spine_toon": {
+     "shape_ik": {
+      "name": "Saddle"
+     },
+     "shape_ik_secondary": {
+      "name": "Square 2"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     }
+    },
+    "spline_ik": {
+     "shape_fk": {
+      "name": "Square"
+     }
+    },
+    "bone_sets": {
+     "deform_bones": {
+      "name": "deform_bones",
+      "collections": [
+       {
+        "name": "Deform Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "mechanism_bones": {
+      "name": "mechanism_bones",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "original_bones": {
+      "name": "original_bones",
+      "collections": [
+       {
+        "name": "Original Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "aim_group_target_control": {
+      "name": "aim_group_target_control",
+      "color_palette": "THEME02"
+     },
+     "aim_target_control": {
+      "name": "aim_target_control",
+      "color_palette": "THEME12"
+     },
+     "aim_root_control": {
+      "name": "aim_root_control",
+      "color_palette": "THEME12"
+     },
+     "aim_deform": {
+      "name": "aim_deform",
+      "color_palette": "DEFAULT"
+     },
+     "stretch_controls": {
+      "name": "stretch_controls",
+      "collections": [
+       {
+        "name": "Arms Tweak"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_controls": {
+      "name": "deform_controls",
+      "collections": [
+       {
+        "name": "Deform Controls"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_helpers": {
+      "name": "deform_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "stretch_helpers": {
+      "name": "stretch_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "shape_key_helpers": {
+      "name": "shape_key_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "pivot_control": {
+      "name": "pivot_control",
+      "color_palette": "THEME02"
+     },
+     "parent_stretch_controls": {
+      "name": "parent_stretch_controls",
+      "color_palette": "THEME09"
+     },
+     "sphere_controls": {
+      "name": "sphere_controls",
+      "color_palette": "THEME09"
+     },
+     "curve_root": {
+      "name": "curve_root",
+      "color_palette": "THEME02"
+     },
+     "spline_roots": {
+      "name": "spline_roots",
+      "color_palette": "THEME12"
+     },
+     "curve_hooks": {
+      "name": "curve_hooks",
+      "color_palette": "THEME01"
+     },
+     "curve_handles": {
+      "name": "curve_handles",
+      "color_palette": "THEME09"
+     },
+     "ik_controls": {
+      "name": "ik_controls",
+      "color_palette": "THEME13"
+     },
+     "ik_mechanism": {
+      "name": "ik_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "sub_controls": {
+      "name": "sub_controls",
+      "color_palette": "THEME02"
+     },
+     "intersection_controls": {
+      "name": "intersection_controls",
+      "color_palette": "THEME09"
+     },
+     "eyelid_mechanism": {
+      "name": "eyelid_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "fk_controls": {
+      "name": "fk_controls",
+      "collections": [
+       {
+        "name": "Arms"
+       },
+       {
+        "name": "Spine"
+       }
+      ],
+      "collections_active_index": 1,
+      "color_palette": "THEME02"
+     },
+     "fk_curl_control": {
+      "name": "fk_curl_control",
+      "collections": [
+       {
+        "name": "Arms FK"
+       }
+      ],
+      "color_palette": "THEME07"
+     },
+     "fk_controls_extra": {
+      "name": "fk_controls_extra",
+      "collections": [
+       {
+        "name": "Spine Extra"
+       }
+      ],
+      "color_palette": "THEME02"
+     },
+     "ik_controls_secondary": {
+      "name": "ik_controls_secondary",
+      "color_palette": "THEME13"
+     },
+     "lattice_controls": {
+      "name": "lattice_controls",
+      "color_palette": "THEME12"
+     },
+     "ik_child_controls": {
+      "name": "ik_child_controls",
+      "color_palette": "THEME09"
+     },
+     "foot_reverse_ik_controls": {
+      "name": "foot_reverse_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "physics_bones": {
+      "name": "physics_bones",
+      "color_palette": "THEME04"
+     },
+     "spine_main_controls": {
+      "name": "spine_main_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_ik_controls": {
+      "name": "spine_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_parent_controls": {
+      "name": "spine_parent_controls",
+      "color_palette": "THEME09"
+     },
+     "spine_ik_secondary": {
+      "name": "spine_ik_secondary",
+      "color_palette": "THEME06"
+     },
+     "spine_mechanism": {
+      "name": "spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "spine_master": {
+      "name": "spine_master",
+      "color_palette": "THEME12"
+     },
+     "spine_controls": {
+      "name": "spine_controls",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik": {
+      "name": "toon_spine_ik",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik_secondary": {
+      "name": "toon_spine_ik_secondary",
+      "color_palette": "THEME12"
+     },
+     "toon_spine_mechanism": {
+      "name": "toon_spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "curve_fk_controls": {
+      "name": "curve_fk_controls",
+      "color_palette": "THEME02"
+     }
+    }
+   }
+  },
+  "UpperArm.R": {
+   "type": "Limb: Generic",
+   "params": {
+    "aim": {
+     "shape_target": {
+      "name": "Circle"
+     },
+     "shape_eye": {
+      "name": "Circle"
+     },
+     "shape_root": {
+      "name": "Square"
+     },
+     "shape_highlight": {
+      "name": "Circle"
+     },
+     "shape_master": {
+      "name": "Circle"
+     }
+    },
+    "chain": {
+     "segments": 2,
+     "sharp": true,
+     "shape_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_stretch_ends": {
+      "name": "Sphere H"
+     },
+     "shape_def_control": {
+      "name": "Square"
+     }
+    },
+    "chain_layered": {
+     "shape_layer_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_layer_ends": {
+      "name": "Arrow 3"
+     }
+    },
+    "chain_sphere": {
+     "shape_sphere_control": {
+      "name": "Square"
+     }
+    },
+    "copy": {
+     "shape_control": {
+      "name": "Cube"
+     },
+     "shape_pivot": {
+      "name": "Axes 6"
+     }
+    },
+    "curve": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_point": {
+      "name": "Square"
+     },
+     "shape_handle": {
+      "name": "Handle"
+     },
+     "shape_bezier_center": {
+      "name": "Circle"
+     },
+     "shape_bezier": {
+      "name": "Bezier"
+     },
+     "shape_spline_root": {
+      "name": "Cube"
+     },
+     "shape_radius": {
+      "name": "Circle"
+     }
+    },
+    "face_chain": {
+     "shape_intersection": {
+      "name": "Cube"
+     }
+    },
+    "feather": {
+     "shape_feather": {
+      "name": "Feather"
+     }
+    },
+    "fk_chain": {
+     "root": true,
+     "test_animation_generate": true,
+     "test_animation_rotation_range": [
+      -90,
+      90
+     ],
+     "shape_fk": {
+      "name": "Square 2"
+     },
+     "shape_fk_root": {
+      "name": "Cube"
+     }
+    },
+    "ik_chain": {
+     "shape_ik_master": {
+      "name": "Saddle"
+     },
+     "shape_ik_first": {
+      "name": "IK First"
+     },
+     "shape_pole": {
+      "name": "Pole"
+     }
+    },
+    "lattice": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_lattice": {
+      "name": "Sphere"
+     }
+    },
+    "leg": {
+     "shape_footroll": {
+      "name": "Heel"
+     },
+     "shape_forefoot": {
+      "name": "Heel"
+     }
+    },
+    "limb": {
+     "shape_rubberhose": {
+      "name": "Slider"
+     }
+    },
+    "spine": {
+     "shape_hip": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_ik": {
+      "name": "Square"
+     }
+    },
+    "spine_simple": {
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_hips": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     }
+    },
+    "spine_toon": {
+     "shape_ik": {
+      "name": "Saddle"
+     },
+     "shape_ik_secondary": {
+      "name": "Square 2"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     }
+    },
+    "spline_ik": {
+     "shape_fk": {
+      "name": "Square"
+     }
+    },
+    "parenting": {
+     "parent_switching": true,
+     "parent_slots": [
+      {
+       "name": "Root",
+       "bone": "root",
+       "is_default": false
+      },
+      {
+       "name": "Torso",
+       "bone": "TORSO-Spine",
+       "is_default": false
+      },
+      {
+       "name": "Chest",
+       "bone": "CHST-Spine",
+       "is_default": false
+      },
+      {
+       "name": "Arm Root",
+       "bone": "ROOT-UpperArm.R",
+       "is_default": false
+      }
+     ],
+     "active_parent_index": 2
+    },
+    "base": {
+     "base_name": "Arm"
+    },
+    "bone_sets": {
+     "deform_bones": {
+      "name": "deform_bones",
+      "collections": [
+       {
+        "name": "Deform Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "mechanism_bones": {
+      "name": "mechanism_bones",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "original_bones": {
+      "name": "original_bones",
+      "collections": [
+       {
+        "name": "Original Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "aim_group_target_control": {
+      "name": "aim_group_target_control",
+      "color_palette": "THEME02"
+     },
+     "aim_target_control": {
+      "name": "aim_target_control",
+      "color_palette": "THEME12"
+     },
+     "aim_root_control": {
+      "name": "aim_root_control",
+      "color_palette": "THEME12"
+     },
+     "aim_deform": {
+      "name": "aim_deform",
+      "color_palette": "DEFAULT"
+     },
+     "stretch_controls": {
+      "name": "stretch_controls",
+      "collections": [
+       {
+        "name": "Arms Tweak"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_controls": {
+      "name": "deform_controls",
+      "collections": [
+       {
+        "name": "Deform Controls"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "deform_helpers": {
+      "name": "deform_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "stretch_helpers": {
+      "name": "stretch_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "shape_key_helpers": {
+      "name": "shape_key_helpers",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "pivot_control": {
+      "name": "pivot_control",
+      "color_palette": "THEME02"
+     },
+     "parent_stretch_controls": {
+      "name": "parent_stretch_controls",
+      "color_palette": "THEME09"
+     },
+     "sphere_controls": {
+      "name": "sphere_controls",
+      "color_palette": "THEME09"
+     },
+     "curve_root": {
+      "name": "curve_root",
+      "color_palette": "THEME02"
+     },
+     "spline_roots": {
+      "name": "spline_roots",
+      "color_palette": "THEME12"
+     },
+     "curve_hooks": {
+      "name": "curve_hooks",
+      "color_palette": "THEME01"
+     },
+     "curve_handles": {
+      "name": "curve_handles",
+      "color_palette": "THEME09"
+     },
+     "ik_controls": {
+      "name": "ik_controls",
+      "collections": [
+       {
+        "name": "Arms IK"
+       }
+      ],
+      "color_palette": "THEME13"
+     },
+     "ik_mechanism": {
+      "name": "ik_mechanism",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "sub_controls": {
+      "name": "sub_controls",
+      "color_palette": "THEME02"
+     },
+     "intersection_controls": {
+      "name": "intersection_controls",
+      "color_palette": "THEME09"
+     },
+     "eyelid_mechanism": {
+      "name": "eyelid_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "fk_controls": {
+      "name": "fk_controls",
+      "collections": [
+       {
+        "name": "Arms FK"
+       }
+      ],
+      "color_palette": "THEME02"
+     },
+     "fk_curl_control": {
+      "name": "fk_curl_control",
+      "collections": [
+       {
+        "name": "Arms FK"
+       }
+      ],
+      "color_palette": "THEME07"
+     },
+     "fk_controls_extra": {
+      "name": "fk_controls_extra",
+      "collections": [
+       {
+        "name": "Arms Extra"
+       }
+      ],
+      "color_palette": "THEME02"
+     },
+     "ik_controls_secondary": {
+      "name": "ik_controls_secondary",
+      "collections": [
+       {
+        "name": "Arms Extra"
+       }
+      ],
+      "color_palette": "THEME13"
+     },
+     "lattice_controls": {
+      "name": "lattice_controls",
+      "color_palette": "THEME12"
+     },
+     "ik_child_controls": {
+      "name": "ik_child_controls",
+      "collections": [
+       {
+        "name": "Arms Extra"
+       }
+      ],
+      "color_palette": "THEME09"
+     },
+     "foot_reverse_ik_controls": {
+      "name": "foot_reverse_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "physics_bones": {
+      "name": "physics_bones",
+      "color_palette": "THEME04"
+     },
+     "spine_main_controls": {
+      "name": "spine_main_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_ik_controls": {
+      "name": "spine_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_parent_controls": {
+      "name": "spine_parent_controls",
+      "color_palette": "THEME09"
+     },
+     "spine_ik_secondary": {
+      "name": "spine_ik_secondary",
+      "color_palette": "THEME06"
+     },
+     "spine_mechanism": {
+      "name": "spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "spine_master": {
+      "name": "spine_master",
+      "color_palette": "THEME12"
+     },
+     "spine_controls": {
+      "name": "spine_controls",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik": {
+      "name": "toon_spine_ik",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik_secondary": {
+      "name": "toon_spine_ik_secondary",
+      "color_palette": "THEME12"
+     },
+     "toon_spine_mechanism": {
+      "name": "toon_spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "curve_fk_controls": {
+      "name": "curve_fk_controls",
+      "color_palette": "THEME02"
+     }
+    }
+   }
+  },
+  "Properties_Character_Human": {
+   "type": "Single Control",
+   "params": {
+    "aim": {
+     "shape_target": {
+      "name": "Circle"
+     },
+     "shape_eye": {
+      "name": "Circle"
+     },
+     "shape_root": {
+      "name": "Square"
+     },
+     "shape_highlight": {
+      "name": "Circle"
+     },
+     "shape_master": {
+      "name": "Circle"
+     }
+    },
+    "chain": {
+     "shape_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_stretch_ends": {
+      "name": "Sphere H"
+     },
+     "shape_def_control": {
+      "name": "Square"
+     }
+    },
+    "chain_layered": {
+     "shape_layer_stretch": {
+      "name": "Sphere 2"
+     },
+     "shape_layer_ends": {
+      "name": "Arrow 3"
+     }
+    },
+    "chain_sphere": {
+     "shape_sphere_control": {
+      "name": "Square"
+     }
+    },
+    "copy": {
+     "shape_control": {
+      "name": "Cog"
+     },
+     "shape_pivot": {
+      "name": "Axes 6"
+     }
+    },
+    "curve": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_point": {
+      "name": "Square"
+     },
+     "shape_handle": {
+      "name": "Handle"
+     },
+     "shape_bezier_center": {
+      "name": "Circle"
+     },
+     "shape_bezier": {
+      "name": "Bezier"
+     },
+     "shape_spline_root": {
+      "name": "Cube"
+     },
+     "shape_radius": {
+      "name": "Circle"
+     }
+    },
+    "face_chain": {
+     "shape_intersection": {
+      "name": "Cube"
+     }
+    },
+    "feather": {
+     "shape_feather": {
+      "name": "Feather"
+     }
+    },
+    "fk_chain": {
+     "shape_fk": {
+      "name": "Square 2"
+     },
+     "shape_fk_root": {
+      "name": "Cube"
+     }
+    },
+    "ik_chain": {
+     "shape_ik_master": {
+      "name": "Saddle"
+     },
+     "shape_ik_first": {
+      "name": "IK First"
+     },
+     "shape_pole": {
+      "name": "Pole"
+     }
+    },
+    "lattice": {
+     "shape_root": {
+      "name": "Cube"
+     },
+     "shape_lattice": {
+      "name": "Sphere"
+     }
+    },
+    "leg": {
+     "shape_footroll": {
+      "name": "Heel"
+     },
+     "shape_forefoot": {
+      "name": "Heel"
+     }
+    },
+    "limb": {
+     "shape_rubberhose": {
+      "name": "Slider"
+     }
+    },
+    "spine": {
+     "shape_hip": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_ik": {
+      "name": "Square"
+     }
+    },
+    "spine_simple": {
+     "shape_torso": {
+      "name": "Torso"
+     },
+     "shape_hips": {
+      "name": "Saddle"
+     },
+     "shape_chest": {
+      "name": "Saddle"
+     }
+    },
+    "spine_toon": {
+     "shape_ik": {
+      "name": "Saddle"
+     },
+     "shape_ik_secondary": {
+      "name": "Square 2"
+     },
+     "shape_torso": {
+      "name": "Torso"
+     }
+    },
+    "spline_ik": {
+     "shape_fk": {
+      "name": "Square"
+     }
+    },
+    "custom_props": {
+     "props_storage": "CUSTOM",
+     "props_storage_bone": "Properties_Character_Human"
+    },
+    "bone_sets": {
+     "deform_bones": {
+      "name": "deform_bones",
+      "collections": [
+       {
+        "name": "Deform Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "mechanism_bones": {
+      "name": "mechanism_bones",
+      "collections": [
+       {
+        "name": "Mechanism Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "original_bones": {
+      "name": "original_bones",
+      "collections": [
+       {
+        "name": "Original Bones"
+       }
+      ],
+      "color_palette": "DEFAULT"
+     },
+     "aim_group_target_control": {
+      "name": "aim_group_target_control",
+      "color_palette": "THEME02"
+     },
+     "aim_target_control": {
+      "name": "aim_target_control",
+      "color_palette": "THEME12"
+     },
+     "aim_root_control": {
+      "name": "aim_root_control",
+      "color_palette": "THEME12"
+     },
+     "aim_deform": {
+      "name": "aim_deform",
+      "color_palette": "DEFAULT"
+     },
+     "stretch_controls": {
+      "name": "stretch_controls",
+      "color_palette": "THEME09"
+     },
+     "deform_controls": {
+      "name": "deform_controls",
+      "color_palette": "THEME09"
+     },
+     "deform_helpers": {
+      "name": "deform_helpers",
+      "color_palette": "DEFAULT"
+     },
+     "stretch_helpers": {
+      "name": "stretch_helpers",
+      "color_palette": "DEFAULT"
+     },
+     "shape_key_helpers": {
+      "name": "shape_key_helpers",
+      "color_palette": "DEFAULT"
+     },
+     "pivot_control": {
+      "name": "pivot_control",
+      "collections": [
+       {
+        "name": "Pivot Control"
+       }
+      ],
+      "color_palette": "THEME02"
+     },
+     "parent_stretch_controls": {
+      "name": "parent_stretch_controls",
+      "color_palette": "THEME09"
+     },
+     "sphere_controls": {
+      "name": "sphere_controls",
+      "color_palette": "THEME09"
+     },
+     "curve_root": {
+      "name": "curve_root",
+      "color_palette": "THEME02"
+     },
+     "spline_roots": {
+      "name": "spline_roots",
+      "color_palette": "THEME12"
+     },
+     "curve_hooks": {
+      "name": "curve_hooks",
+      "color_palette": "THEME01"
+     },
+     "curve_handles": {
+      "name": "curve_handles",
+      "color_palette": "THEME09"
+     },
+     "ik_controls": {
+      "name": "ik_controls",
+      "color_palette": "THEME13"
+     },
+     "ik_mechanism": {
+      "name": "ik_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "sub_controls": {
+      "name": "sub_controls",
+      "color_palette": "THEME02"
+     },
+     "intersection_controls": {
+      "name": "intersection_controls",
+      "color_palette": "THEME09"
+     },
+     "eyelid_mechanism": {
+      "name": "eyelid_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "fk_controls": {
+      "name": "fk_controls",
+      "color_palette": "THEME02"
+     },
+     "fk_curl_control": {
+      "name": "fk_curl_control",
+      "color_palette": "THEME07"
+     },
+     "fk_controls_extra": {
+      "name": "fk_controls_extra",
+      "color_palette": "THEME02"
+     },
+     "ik_controls_secondary": {
+      "name": "ik_controls_secondary",
+      "color_palette": "THEME13"
+     },
+     "lattice_controls": {
+      "name": "lattice_controls",
+      "color_palette": "THEME12"
+     },
+     "ik_child_controls": {
+      "name": "ik_child_controls",
+      "color_palette": "THEME09"
+     },
+     "foot_reverse_ik_controls": {
+      "name": "foot_reverse_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "physics_bones": {
+      "name": "physics_bones",
+      "color_palette": "THEME04"
+     },
+     "spine_main_controls": {
+      "name": "spine_main_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_ik_controls": {
+      "name": "spine_ik_controls",
+      "color_palette": "THEME12"
+     },
+     "spine_parent_controls": {
+      "name": "spine_parent_controls",
+      "color_palette": "THEME09"
+     },
+     "spine_ik_secondary": {
+      "name": "spine_ik_secondary",
+      "color_palette": "THEME06"
+     },
+     "spine_mechanism": {
+      "name": "spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "spine_master": {
+      "name": "spine_master",
+      "color_palette": "THEME12"
+     },
+     "spine_controls": {
+      "name": "spine_controls",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik": {
+      "name": "toon_spine_ik",
+      "color_palette": "THEME13"
+     },
+     "toon_spine_ik_secondary": {
+      "name": "toon_spine_ik_secondary",
+      "color_palette": "THEME12"
+     },
+     "toon_spine_mechanism": {
+      "name": "toon_spine_mechanism",
+      "color_palette": "DEFAULT"
+     },
+     "curve_fk_controls": {
+      "name": "curve_fk_controls",
+      "color_palette": "THEME02"
+     }
+    }
+   }
+  }
+ },
+ "generator_params": {
+  "target_rig": "ID:CLOUD RIG BIPED Light",
+  "widget_collection": "ID:CLOUD BIPED Light_widgets"
+ },
+ "size_file": {
+  "bones": 242,
+  "deform": 29,
+  "bendy_deform": 29,
+  "constraints": 208,
+  "constraint_types": {
+   "COPY_TRANSFORMS": 54,
+   "ARMATURE": 45,
+   "STRETCH_TO": 36,
+   "LIMIT_SCALE": 18,
+   "TRANSFORM": 14,
+   "DAMPED_TRACK": 12,
+   "COPY_LOCATION": 10,
+   "COPY_SCALE": 8,
+   "IK": 4,
+   "LIMIT_DISTANCE": 4,
+   "LIMIT_ROTATION": 2,
+   "COPY_ROTATION": 1
+  },
+  "drivers": 264,
+  "drivers_reading_bone_transform": 184,
+  "drivers_reading_props_only": 80,
+  "driver_targets": {
+   "bbone_scalein": 58,
+   "bbone_scaleout": 58,
+   "constraint.weight": 40,
+   "bbone_easeout": 29,
+   "constraint.influence": 29,
+   "bbone_easein": 27,
+   "ik_stretch": 8,
+   "constraint.to_min_y_rot": 4,
+   "hide": 4,
+   "constraint.distance": 4,
+   "constraint.bulge": 3
+  },
+  "python_expr": 0,
+  "texts": [
+   "cloudrig.py"
+  ]
+ },
+ "depth_file": {
+  "max": 10,
+  "median": 8.0,
+  "over4": 26,
+  "n_deform": 29,
+  "hist": {
+   "4": 3,
+   "5": 2,
+   "8": 14,
+   "10": 10
+  },
+  "cycles": false,
+  "deepest": "DEF-UpperArm_1.L",
+  "deepest_path": [
+   "DEF-UpperArm_1.L",
+   "-con:STRETCH_TO:Stretch To->",
+   "STR-UpperArm_2.L",
+   "-parent->",
+   "STR-H-UpperArm_2.L",
+   "-con:COPY_TRANSFORMS:Copy Transforms (Last)->",
+   "STR-Forearm_1.L",
+   "-parent->",
+   "P-STR-Forearm_1.L",
+   "-con:ARMATURE:Armature->",
+   "Forearm.L",
+   "-parent->",
+   "UpperArm.L",
+   "-con:COPY_TRANSFORMS:Copy Transforms IK->",
+   "IK-M-UpperArm.L",
+   "-ikchain:IK-M-Forearm.L->",
+   "POLE-Arm.L",
+   "-parent->",
+   "P-POLE-Arm.L",
+   "-con:ARMATURE:Armature->",
+   "IK-Hand.L",
+   "-parent->",
+   "P-IK-Hand.L",
+   "-con:ARMATURE:Armature (Parent Switching)->",
+   "ROOT-UpperArm.L",
+   "-parent->",
+   "Shoulder.L",
+   "-con:COPY_TRANSFORMS:Copy Transforms FK->",
+   "FK-Shoulder.L",
+   "-parent->",
+   "Chest",
+   "-parent->",
+   "FK-Chest",
+   "-parent->",
+   "FK-Spine",
+   "-con:COPY_TRANSFORMS:Copy Transform (IK)->",
+   "IK-STR-Spine",
+   "-con:STRETCH_TO:Stretch To->",
+   "IK-Chest",
+   "-parent->",
+   "CHST-Spine",
+   "-parent->",
+   "TORSO-Spine",
+   "-parent->",
+   "root"
+  ]
+ },
+ "depth_file_handles_as_hop": {
+  "max": 10,
+  "median": 8.0,
+  "over4": 26,
+  "n_deform": 29,
+  "hist": {
+   "4": 3,
+   "5": 2,
+   "8": 14,
+   "10": 10
+  },
+  "cycles": false,
+  "deepest": "DEF-UpperArm_1.L",
+  "deepest_path": [
+   "DEF-UpperArm_1.L",
+   "-handle_end->",
+   "STR-UpperArm_2.L",
+   "-parent->",
+   "STR-H-UpperArm_2.L",
+   "-con:COPY_TRANSFORMS:Copy Transforms (Last)->",
+   "STR-Forearm_1.L",
+   "-parent->",
+   "P-STR-Forearm_1.L",
+   "-con:ARMATURE:Armature->",
+   "Forearm.L",
+   "-parent->",
+   "UpperArm.L",
+   "-con:COPY_TRANSFORMS:Copy Transforms IK->",
+   "IK-M-UpperArm.L",
+   "-ikchain:IK-M-Forearm.L->",
+   "POLE-Arm.L",
+   "-parent->",
+   "P-POLE-Arm.L",
+   "-con:ARMATURE:Armature->",
+   "IK-Hand.L",
+   "-parent->",
+   "P-IK-Hand.L",
+   "-con:ARMATURE:Armature (Parent Switching)->",
+   "ROOT-UpperArm.L",
+   "-parent->",
+   "Shoulder.L",
+   "-con:COPY_TRANSFORMS:Copy Transforms FK->",
+   "FK-Shoulder.L",
+   "-parent->",
+   "Chest",
+   "-parent->",
+   "FK-Chest",
+   "-parent->",
+   "FK-Spine",
+   "-con:COPY_TRANSFORMS:Copy Transform (IK)->",
+   "IK-STR-Spine",
+   "-con:STRETCH_TO:Stretch To->",
+   "IK-Chest",
+   "-parent->",
+   "CHST-Spine",
+   "-parent->",
+   "TORSO-Spine",
+   "-parent->",
+   "root"
+  ]
+ },
+ "press": [
+  "{'FINISHED'}",
+  225.1
+ ],
+ "logs": [
+  {
+   "name": "UpperArm.L  IK mismatched with FK  For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. Simply use the button below.",
+   "short": "IK mismatched with FK",
+   "desc": "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. Simply use the button below.",
+   "base": "UpperArm.L",
+   "trouble": "",
+   "note": "",
+   "icon": "ERROR"
+  },
+  {
+   "name": "UpperArm.R  IK mismatched with FK  For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. Simply use the button below.",
+   "short": "IK mismatched with FK",
+   "desc": "For perfect IK Pole and IK/FK snapping behaviour, the IK chain should be perfectly flat along a plane, and its bone rolls should align towards the pole vector. Simply use the button below.",
+   "base": "UpperArm.R",
+   "trouble": "",
+   "note": "",
+   "icon": "ERROR"
+  },
+  {
+   "name": "  Unused Bone Collection Hair Collection \"Hair\" is not used by any bones.",
+   "short": "Unused Bone Collection",
+   "desc": "Collection \"Hair\" is not used by any bones.",
+   "base": "",
+   "trouble": "",
+   "note": "Hair",
+   "icon": "COLLECTION_COLOR_01"
+  },
+  {
+   "name": "  Unused Bone Collection Fingers Collection \"Fingers\" is not used by any bones.",
+   "short": "Unused Bone Collection",
+   "desc": "Collection \"Fingers\" is not used by any bones.",
+   "base": "",
+   "trouble": "",
+   "note": "Fingers",
+   "icon": "COLLECTION_COLOR_01"
+  },
+  {
+   "name": "  Unused Bone Collection Hair Stretch Collection \"Hair Stretch\" is not used by any bones.",
+   "short": "Unused Bone Collection",
+   "desc": "Collection \"Hair Stretch\" is not used by any bones.",
+   "base": "",
+   "trouble": "",
+   "note": "Hair Stretch",
+   "icon": "COLLECTION_COLOR_01"
+  },
+  {
+   "name": "  Unused Bone Collection Fingers Stretch Collection \"Fingers Stretch\" is not used by any bones.",
+   "short": "Unused Bone Collection",
+   "desc": "Collection \"Fingers Stretch\" is not used by any bones.",
+   "base": "",
+   "trouble": "",
+   "note": "Fingers Stretch",
+   "icon": "COLLECTION_COLOR_01"
+  },
+  {
+   "name": "  Bad Bone Colors  You should apply one of CloudRig's bone color presets.",
+   "short": "Bad Bone Colors",
+   "desc": "You should apply one of CloudRig's bone color presets.",
+   "base": "",
+   "trouble": "",
+   "note": "",
+   "icon": "ERROR"
+  },
+  {
+   "name": "  Python Auto-Run Disabled  The rig's drivers and UI require Python execution to be allowed.",
+   "short": "Python Auto-Run Disabled",
+   "desc": "The rig's drivers and UI require Python execution to be allowed.",
+   "base": "",
+   "trouble": "",
+   "note": "",
+   "icon": "SCRIPT"
+  }
+ ],
+ "size_after": {
+  "bones": 242,
+  "deform": 29,
+  "bendy_deform": 29,
+  "constraints": 208,
+  "constraint_types": {
+   "COPY_TRANSFORMS": 54,
+   "ARMATURE": 45,
+   "STRETCH_TO": 36,
+   "LIMIT_SCALE": 18,
+   "TRANSFORM": 14,
+   "DAMPED_TRACK": 12,
+   "COPY_LOCATION": 10,
+   "COPY_SCALE": 8,
+   "IK": 4,
+   "LIMIT_DISTANCE": 4,
+   "LIMIT_ROTATION": 2,
+   "COPY_ROTATION": 1
+  },
+  "drivers": 264,
+  "drivers_reading_bone_transform": 184,
+  "drivers_reading_props_only": 80,
+  "driver_targets": {
+   "bbone_scalein": 58,
+   "bbone_scaleout": 58,
+   "constraint.weight": 40,
+   "bbone_easeout": 29,
+   "constraint.influence": 29,
+   "bbone_easein": 27,
+   "ik_stretch": 8,
+   "constraint.to_min_y_rot": 4,
+   "hide": 4,
+   "constraint.distance": 4,
+   "constraint.bulge": 3
+  },
+  "python_expr": 0,
+  "texts": [
+   "cloudrig.py"
+  ]
+ },
+ "depth_after": {
+  "max": 10,
+  "median": 8.0,
+  "over4": 26,
+  "n_deform": 29,
+  "hist": {
+   "4": 3,
+   "5": 2,
+   "8": 14,
+   "10": 10
+  },
+  "cycles": false,
+  "deepest": "DEF-UpperArm_1.L"
+ }
+}

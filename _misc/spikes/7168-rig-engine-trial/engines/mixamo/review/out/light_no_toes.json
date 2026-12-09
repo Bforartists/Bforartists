@@ -1,0 +1,18 @@
+{
+ "variant": "no_toes",
+ "addon": true,
+ "skeleton_bones": 21,
+ "press": [
+  "FINISHED"
+ ],
+ "press_ms": 33.7,
+ "bones": 46,
+ "deform": 21,
+ "constraints": 28,
+ "drivers": 36,
+ "control_rig_flag": true,
+ "switch_values": {
+  "Ctrl_Hand_IK_Left": 0.0,
+  "Ctrl_Hand_IK_Right": 0.0
+ }
+}

@@ -1,0 +1,85 @@
+{
+ "armature": "RIG BIPED Light",
+ "bones_with_non_rest_pose_as_saved": {
+  "count": 0,
+  "sample": []
+ },
+ "harness_reset_pose_moves_deform_bones_mm_deg": [
+  0.0,
+  0.0
+ ],
+ "saved_pose_vs_rest_deform_mm": 0.001,
+ "rotation_modes": {
+  "QUATERNION": 162,
+  "XYZ": 2,
+  "ZXY": 42,
+  "YXZ": 16
+ },
+ "bones_with_locked_channels": 182,
+ "custom_shapes": 80,
+ "constraint_types": {
+  "COPY_TRANSFORMS": 87,
+  "STRETCH_TO": 29,
+  "COPY_LOCATION": 12,
+  "ARMATURE": 9,
+  "COPY_SCALE": 23,
+  "DAMPED_TRACK": 16,
+  "COPY_ROTATION": 15,
+  "IK": 8,
+  "LIMIT_DISTANCE": 4,
+  "LIMIT_ROTATION": 6
+ },
+ "object_level": {
+  "rig_parent": null,
+  "rig_constraints": [],
+  "rig_object_drivers": 0
+ },
+ "driver_owner_kinds": {
+  "bone": 113
+ },
+ "driver_variable_types": {
+  "SINGLE_PROP": 113
+ },
+ "driver_targets_outside_rig": {},
+ "objects_depending_on_rig": [
+  {
+   "name": "RGF BIPED Light",
+   "type": "MESH",
+   "why": [
+    "parent_OBJECT",
+    "armature_mod"
+   ],
+   "in_view_layer": true
+  }
+ ],
+ "bound_meshes": [
+  {
+   "name": "RGF BIPED Light",
+   "verts": 666,
+   "evaluated_verts": 666,
+   "shape_keys": 0,
+   "modifiers": [
+    [
+     "ARMATURE",
+     true,
+     null,
+     false
+    ],
+    [
+     "SUBSURF",
+     false,
+     1,
+     null
+    ]
+   ]
+  }
+ ],
+ "view_layer_objects": 803,
+ "rig_action_as_saved": null,
+ "rig_nla_tracks": 0,
+ "actions_in_file": 0,
+ "texts": [
+  "RIG BIPED Light_ui.py",
+  "RIG BIPED Light_ui.py.001"
+ ]
+}

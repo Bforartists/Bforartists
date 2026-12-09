@@ -1,0 +1,341 @@
+{
+ "ik": [
+  {
+   "ctl": "c_hand_ik.l locY -0.01",
+   "moved": {
+    "hand.l": {
+     "rot_deg_world": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "move_mm": [
+      1,
+      0,
+      10
+     ]
+    },
+    "forearm_stretch.l": {
+     "rot_deg_world": [
+      -18.1,
+      -4.0,
+      -8.0
+     ],
+     "move_mm": [
+      -2,
+      13,
+      10
+     ]
+    },
+    "c_arm_twist_offset.l": {
+     "rot_deg_world": [
+      24.0,
+      -0.7,
+      4.7
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_hand_ik.l locX 0.01",
+   "moved": {
+    "hand.l": {
+     "rot_deg_world": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "move_mm": [
+      6,
+      -1,
+      4
+     ]
+    },
+    "forearm_stretch.l": {
+     "rot_deg_world": [
+      1.1,
+      -7.0,
+      4.2
+     ],
+     "move_mm": [
+      3,
+      -3,
+      1
+     ]
+    },
+    "c_arm_twist_offset.l": {
+     "rot_deg_world": [
+      -3.5,
+      -5.0,
+      -2.5
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_hand_ik.l rotX 25",
+   "moved": {
+    "hand.l": {
+     "rot_deg_world": [
+      24.6,
+      3.2,
+      -3.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_arms_pole.l locZ 0.01",
+   "moved": {
+    "forearm_stretch.l": {
+     "rot_deg_world": [
+      5.4,
+      3.6,
+      -8.9
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    },
+    "c_arm_twist_offset.l": {
+     "rot_deg_world": [
+      -0.0,
+      -0.7,
+      -0.3
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_index1.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_index2.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_index3.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_middle1.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_middle2.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_middle3.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_ring1.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_ring2.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_ring3.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_pinky1.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_pinky2.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_pinky3.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_thumb1.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_thumb2.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_thumb3.l rotX -35",
+   "moved": {}
+  }
+ ],
+ "fk": [
+  {
+   "ctl": "c_arm_fk.l rotZ 25",
+   "moved": {
+    "hand.l": {
+     "rot_deg_world": [
+      21.7,
+      -3.2,
+      11.9
+     ],
+     "move_mm": [
+      -5,
+      28,
+      17
+     ]
+    },
+    "forearm_stretch.l": {
+     "rot_deg_world": [
+      21.7,
+      -3.2,
+      11.9
+     ],
+     "move_mm": [
+      -3,
+      14,
+      10
+     ]
+    },
+    "c_arm_twist_offset.l": {
+     "rot_deg_world": [
+      25.6,
+      1.7,
+      6.2
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_forearm_fk.l rotZ 25",
+   "moved": {
+    "hand.l": {
+     "rot_deg_world": [
+      21.7,
+      -3.2,
+      11.9
+     ],
+     "move_mm": [
+      -2,
+      14,
+      8
+     ]
+    },
+    "forearm_stretch.l": {
+     "rot_deg_world": [
+      21.7,
+      -3.2,
+      11.9
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_hand_fk.l rotX 25",
+   "moved": {
+    "hand.l": {
+     "rot_deg_world": [
+      24.6,
+      3.2,
+      -3.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_index1.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_index2.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_index3.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_middle1.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_middle2.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_middle3.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_ring1.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_ring2.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_ring3.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_pinky1.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_pinky2.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_pinky3.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_thumb1.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_thumb2.l rotX -35",
+   "moved": {}
+  },
+  {
+   "ctl": "c_thumb3.l rotX -35",
+   "moved": {}
+  }
+ ]
+}

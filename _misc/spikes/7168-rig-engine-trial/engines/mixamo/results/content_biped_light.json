@@ -1,0 +1,175 @@
+{
+ "file_kb": 122.9,
+ "bones_by_collection": {
+  "DEF": 25,
+  "CTRL": 38,
+  "MCH": 35
+ },
+ "collection_visible": {
+  "DEF": false,
+  "CTRL": true,
+  "MCH": false
+ },
+ "constraints_by_collection_and_type": {
+  "DEF": {
+   "COPY_TRANSFORMS": 28,
+   "COPY_ROTATION": 8,
+   "COPY_SCALE": 4
+  },
+  "MCH": {
+   "IK": 4,
+   "COPY_LOCATION": 2,
+   "TRACK_TO": 4,
+   "LOCKED_TRACK": 2,
+   "COPY_SCALE": 2,
+   "COPY_TRANSFORMS": 2,
+   "COPY_ROTATION": 2,
+   "TRANSFORM": 8,
+   "LIMIT_ROTATION": 8
+  },
+  "CTRL": {
+   "COPY_LOCATION": 2,
+   "CHILD_OF": 8
+  }
+ },
+ "constraints_by_collection": {
+  "DEF": 40,
+  "MCH": 34,
+  "CTRL": 10
+ },
+ "drivers_by_purpose": {
+  "influence": 16,
+  "custom_shape_scale": 84,
+  "other": 0
+ },
+ "finger_deform_bones": 0,
+ "finger_controls": 0,
+ "toe_bones": [
+  "mixamorig:LeftToeBase",
+  "mixamorig:LeftToe_End",
+  "mixamorig:RightToeBase",
+  "mixamorig:RightToe_End",
+  "Ctrl_Toe_FK_Left",
+  "Ctrl_Toe_FK_Right",
+  "ToeTrack_Left",
+  "Toe01_IK_Left",
+  "Toe02_Left",
+  "ToeEnd_Left",
+  "ToeEnd_01_Left",
+  "Ctrl_Toe_IK_Left",
+  "ToeTrack_Right",
+  "Toe01_IK_Right",
+  "Toe02_Right",
+  "ToeEnd_Right",
+  "ToeEnd_01_Right",
+  "Ctrl_Toe_IK_Right"
+ ],
+ "twist_like_bones": [
+  "Ctrl_FootRoll_Cursor_Left",
+  "Ctrl_FootRoll_Cursor_Right"
+ ],
+ "bendy_bones": 0,
+ "ik_constraints": [
+  [
+   "Leg_IK_Left",
+   "Foot_IK_target_Left",
+   "Ctrl_LegPole_IK_Left",
+   2,
+   false
+  ],
+  [
+   "Leg_IK_Right",
+   "Foot_IK_target_Right",
+   "Ctrl_LegPole_IK_Right",
+   2,
+   false
+  ],
+  [
+   "ForeArm_IK_Left",
+   "Ctrl_Hand_IK_Left",
+   "Ctrl_ArmPole_IK_Left",
+   2,
+   false
+  ],
+  [
+   "ForeArm_IK_Right",
+   "Ctrl_Hand_IK_Right",
+   "Ctrl_ArmPole_IK_Right",
+   2,
+   false
+  ]
+ ],
+ "custom_props_pose": {
+  "Ctrl_Foot_IK_Left": [
+   "ik_fk_switch"
+  ],
+  "Ctrl_Foot_IK_Right": [
+   "ik_fk_switch"
+  ],
+  "Ctrl_Hand_IK_Left": [
+   "ik_fk_switch"
+  ],
+  "Ctrl_Hand_IK_Right": [
+   "ik_fk_switch"
+  ]
+ },
+ "bone_props": 38,
+ "widget_objects": [
+  "cs_arm_fk",
+  "cs_calf_fk",
+  "cs_foot",
+  "cs_foot_01",
+  "cs_foot_roll",
+  "cs_forearm_fk",
+  "cs_master",
+  "cs_shoulder_left",
+  "cs_shoulder_right",
+  "cs_sphere_012",
+  "cs_thigh_fk",
+  "cs_toe",
+  "cs_user_Ctrl_Hand_FK_Left",
+  "cs_user_Ctrl_Hand_FK_Right",
+  "cs_user_Ctrl_Hand_IK_Left",
+  "cs_user_Ctrl_Hand_IK_Right",
+  "cs_user_Ctrl_Head",
+  "cs_user_Ctrl_Hips",
+  "cs_user_Ctrl_Hips_Free",
+  "cs_user_Ctrl_Neck",
+  "cs_user_Ctrl_Spine",
+  "cs_user_Ctrl_Spine1",
+  "cs_user_Ctrl_Spine2"
+ ],
+ "bound_meshes": [
+  [
+   "MX BIPED Light",
+   [
+    [
+     "ARMATURE",
+     true
+    ],
+    [
+     "SUBSURF",
+     false
+    ]
+   ],
+   666,
+   25,
+   false
+  ]
+ ],
+ "armature_modifier_preserve_volume": [
+  false
+ ],
+ "rotation_modes": {
+  "QUATERNION": 60,
+  "XYZ": 38
+ },
+ "actions": [],
+ "texts": [],
+ "nla": 0,
+ "transform_locks_on_controls": 16,
+ "hidden_collections_with_controls": [
+  "DEF",
+  "MCH"
+ ]
+}

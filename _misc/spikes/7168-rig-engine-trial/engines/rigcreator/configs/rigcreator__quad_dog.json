@@ -1,0 +1,244 @@
+{
+ "id": "rigcreator__quad_dog",
+ "armature": "RC RIG QUAD Dog",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "ik",
+   "drag": 5,
+   "set": [],
+   "controls": [
+    {
+     "bone": "FKspine.01.001",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.05
+    },
+    {
+     "bone": "FKspine.01.003",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 15
+    },
+    {
+     "bone": "FKneck.01.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "FKneck.01.003",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "FKtail.01.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "cont_ik_thigh.L.003",
+     "channel": "location",
+     "axis": "Y",
+     "amount": -0.1477
+    },
+    {
+     "bone": "cont_ik_thigh.L.003",
+     "channel": "location",
+     "axis": "Z",
+     "amount": -0.0239
+    },
+    {
+     "bone": "cont_ik_thigh.L.003",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "cont_ik_thigh.R.003",
+     "channel": "location",
+     "axis": "Y",
+     "amount": -0.0985
+    },
+    {
+     "bone": "cont_ik_thigh.R.003",
+     "channel": "location",
+     "axis": "Z",
+     "amount": -0.0159
+    },
+    {
+     "bone": "cont_ik_front_thigh.L.003",
+     "channel": "location",
+     "axis": "Y",
+     "amount": -0.15
+    },
+    {
+     "bone": "cont_ik_front_thigh.L.003",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 25
+    },
+    {
+     "bone": "cont_ik_front_thigh.R.003",
+     "channel": "location",
+     "axis": "Y",
+     "amount": -0.1
+    },
+    {
+     "bone": "cont_ik_thigh.L.004",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "cont_ik_thigh.R.004",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "cont_ik_front_thigh.L.004",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "cont_ik_front_thigh.R.004",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "FKtoe.L.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKtoe.R.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKfront_toe.L.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKfront_toe.R.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  },
+  {
+   "name": "fk",
+   "drag": 0,
+   "set": [],
+   "controls": [
+    {
+     "bone": "FKspine.01.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "FKspine.01.002",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "FKspine.01.003",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "FKspine.01.004",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "FKspine.01.005",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "FKneck.01.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "FKneck.01.002",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "FKneck.01.003",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 10
+    },
+    {
+     "bone": "FKtail.01.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 15
+    },
+    {
+     "bone": "FKtail.01.002",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 15
+    },
+    {
+     "bone": "FKtail.01.003",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 15
+    },
+    {
+     "bone": "FKtail.01.004",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 15
+    },
+    {
+     "bone": "FKtoe.L.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKtoe.R.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKfront_toe.L.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "FKfront_toe.R.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  }
+ ]
+}

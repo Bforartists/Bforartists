@@ -1,0 +1,264 @@
+{
+ "armature": "RC RIG BIPED Light",
+ "bone_collections": {
+  "Panel Head": {
+   "bones": 0,
+   "visible": true
+  },
+  "Panel Body": {
+   "bones": 0,
+   "visible": true
+  },
+  "Panel Hands": {
+   "bones": 0,
+   "visible": true
+  },
+  "Panel Roots": {
+   "bones": 0,
+   "visible": true
+  },
+  "Panel Constrols": {
+   "bones": 0,
+   "visible": true
+  },
+  "Head": {
+   "bones": 5,
+   "visible": true
+  },
+  "Face": {
+   "bones": 12,
+   "visible": true
+  },
+  "EyeBrow": {
+   "bones": 3,
+   "visible": true
+  },
+  "Eye": {
+   "bones": 12,
+   "visible": true
+  },
+  "Mouth": {
+   "bones": 7,
+   "visible": true
+  },
+  "Teeth": {
+   "bones": 2,
+   "visible": true
+  },
+  "Tongue": {
+   "bones": 6,
+   "visible": true
+  },
+  "Head_Def": {
+   "bones": 2,
+   "visible": true
+  },
+  "Face Def": {
+   "bones": 37,
+   "visible": false
+  },
+  "EyeBrow_Def": {
+   "bones": 9,
+   "visible": false
+  },
+  "Eye_Def": {
+   "bones": 22,
+   "visible": false
+  },
+  "Mouth_Def": {
+   "bones": 14,
+   "visible": false
+  },
+  "Teeth_Def": {
+   "bones": 14,
+   "visible": false
+  },
+  "Tongue_Def": {
+   "bones": 4,
+   "visible": false
+  },
+  "Torso": {
+   "bones": 8,
+   "visible": true
+  },
+  "Arm_R": {
+   "bones": 3,
+   "visible": true
+  },
+  "Arm_DEF_R": {
+   "bones": 5,
+   "visible": true
+  },
+  "Arm_FK_R": {
+   "bones": 3,
+   "visible": true
+  },
+  "Arm_IK_R": {
+   "bones": 3,
+   "visible": true
+  },
+  "Leg_R": {
+   "bones": 3,
+   "visible": true
+  },
+  "Leg_DEF_R": {
+   "bones": 4,
+   "visible": true
+  },
+  "Leg_FK_R": {
+   "bones": 4,
+   "visible": true
+  },
+  "leg_IK_R": {
+   "bones": 5,
+   "visible": true
+  },
+  "Torso_Def": {
+   "bones": 9,
+   "visible": true
+  },
+  "Arm_L": {
+   "bones": 3,
+   "visible": true
+  },
+  "Arm_DEF_L": {
+   "bones": 3,
+   "visible": true
+  },
+  "Arm_FK_L": {
+   "bones": 3,
+   "visible": true
+  },
+  "Arm_IK_L": {
+   "bones": 3,
+   "visible": true
+  },
+  "Leg_L": {
+   "bones": 3,
+   "visible": true
+  },
+  "Leg_DEF_L": {
+   "bones": 6,
+   "visible": true
+  },
+  "Leg_FK_L": {
+   "bones": 4,
+   "visible": true
+  },
+  "leg_IK_L": {
+   "bones": 5,
+   "visible": true
+  },
+  "Hands_R": {
+   "bones": 10,
+   "visible": true
+  },
+  "Hands_DEF_R": {
+   "bones": 19,
+   "visible": true
+  },
+  "Hands_FK_R": {
+   "bones": 14,
+   "visible": true
+  },
+  "Hands_IK_R": {
+   "bones": 5,
+   "visible": true
+  },
+  "Hands_L": {
+   "bones": 10,
+   "visible": true
+  },
+  "Hands_DEF_L": {
+   "bones": 19,
+   "visible": true
+  },
+  "Hands_FK_L": {
+   "bones": 14,
+   "visible": true
+  },
+  "Hands_IK_L": {
+   "bones": 5,
+   "visible": true
+  },
+  "Roots": {
+   "bones": 2,
+   "visible": true
+  },
+  "SubRoots": {
+   "bones": 7,
+   "visible": true
+  },
+  "Deformation_Bone": {
+   "bones": 224,
+   "visible": false
+  },
+  "Base_Body": {
+   "bones": 66,
+   "visible": true
+  },
+  "Control_Bone": {
+   "bones": 234,
+   "visible": false
+  },
+  "Base_Face": {
+   "bones": 111,
+   "visible": true
+  }
+ },
+ "bones_by_purpose": {
+  "body mechanism": 191,
+  "face mechanism": 163,
+  "body control": 231,
+  "face control": 189,
+  "face deform": 102,
+  "body deform": 86
+ },
+ "constraints_by_purpose": {
+  "body mechanism": 167,
+  "face mechanism": 71,
+  "body control": 161,
+  "face control": 86,
+  "face deform": 191,
+  "body deform": 172
+ },
+ "bendy_bones": 139,
+ "named_counts": {
+  "finger_deform": 38,
+  "toe_bones": 20,
+  "twist_like_def_UP_DOWN": 78,
+  "stretch_to_constraints": 207,
+  "ik_constraints": 21,
+  "armature_constraints": 52
+ },
+ "drivers_by_group_and_target": {
+  "face/other:influence": 22,
+  "face/other:weight": 19,
+  "arm:weight": 44,
+  "arm:influence": 8,
+  "arm:use_stretch": 4,
+  "finger:influence": 30,
+  "finger:use_stretch": 12,
+  "finger:weight": 60,
+  "face/other:use_stretch": 1,
+  "leg:weight": 36,
+  "leg:influence": 10,
+  "leg:use_stretch": 4
+ },
+ "meshes": [
+  [
+   "RC BIPED Light",
+   [
+    [
+     "ARMATURE",
+     true
+    ],
+    [
+     "SUBSURF",
+     false
+    ]
+   ],
+   666
+  ]
+ ]
+}

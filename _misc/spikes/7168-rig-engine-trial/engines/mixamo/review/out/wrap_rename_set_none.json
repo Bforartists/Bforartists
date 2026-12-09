@@ -1,0 +1,158 @@
+{
+ "mode": [
+  "wrap",
+  "rename",
+  "set",
+  "none",
+  "out/wrap_rename_set_none.json"
+ ],
+ "addon": true,
+ "rename_in_finished_rig": {
+  "constraints_on_renamed": [
+   "IK_follow",
+   "FK_follow"
+  ],
+  "vertex_group_renamed": true
+ },
+ "stripped": {
+  "bones": 25,
+  "constraints": 0,
+  "drivers": 0,
+  "action": "MX RIG BIPED LightAction",
+  "widget_objects": 0,
+  "objects": 2,
+  "mr_control_rig": false
+ },
+ "poll_before_press": true,
+ "press": [
+  "FINISHED"
+ ],
+ "press_ms": 37.0,
+ "right_after_press": {
+  "bones": 74,
+  "constraints": 56,
+  "drivers": 68,
+  "action": null,
+  "widget_objects": 31,
+  "objects": 33,
+  "mr_control_rig": true
+ },
+ "action_users_after_press": 0,
+ "switch_after_press": {
+  "Ctrl_Hand_IK_Left": 0.0,
+  "Ctrl_Hand_IK_Right": 0.0,
+  "Ctrl_Foot_IK_Left": null,
+  "Ctrl_Foot_IK_Right": 0.0
+ },
+ "wrapper_total_ms": 40.4,
+ "after": {
+  "bones": 74,
+  "constraints": 56,
+  "drivers": 68,
+  "action": null,
+  "widget_objects": 31,
+  "objects": 33,
+  "mr_control_rig": true
+ },
+ "settings_differences_after": {
+  "cons": [
+   "thigh_L",
+   "mixamorig:LeftLeg",
+   "mixamorig:LeftFoot",
+   "mixamorig:LeftToeBase"
+  ],
+  "missing_bones": [
+   "UpLeg_IK_Left",
+   "Leg_IK_Left",
+   "Ctrl_UpLeg_FK_Left",
+   "Ctrl_Leg_FK_Left",
+   "Ctrl_Foot_FK_Left",
+   "Foot_FK_Left",
+   "Ctrl_Toe_FK_Left",
+   "Ctrl_Foot_IK_Left",
+   "Foot_IK_Left",
+   "Foot_Snap_Left",
+   "ToeTrack_Left",
+   "Toe01_IK_Left",
+   "... 24 total"
+  ],
+  "rot": [
+   [
+    "Ctrl_Spine1",
+    "QUATERNION",
+    "XYZ"
+   ]
+  ],
+  "props": [
+   [
+    "Ctrl_Foot_IK_Right",
+    {
+     "ik_fk_switch": 1.0
+    },
+    {
+     "ik_fk_switch": 0.0
+    }
+   ],
+   [
+    "Ctrl_Hand_IK_Left",
+    {
+     "ik_fk_switch": 1.0
+    },
+    {
+     "ik_fk_switch": 0.0
+    }
+   ],
+   [
+    "Ctrl_Hand_IK_Right",
+    {
+     "ik_fk_switch": 1.0
+    },
+    {
+     "ik_fk_switch": 0.0
+    }
+   ]
+  ]
+ },
+ "new_bones": [],
+ "weight_entries_changed": 0,
+ "deform_error": {
+  "mm": 890.5688,
+  "deg": 90.9761,
+  "worst": [
+   [
+    "mixamorig:LeftToe_End",
+    890.569
+   ],
+   [
+    "mixamorig:LeftToeBase",
+    874.586
+   ],
+   [
+    "mixamorig:RightToe_End",
+    843.967
+   ]
+  ]
+ },
+ "reloaded": {
+  "action": null,
+  "actions_in_file": []
+ },
+ "deform_error_after_reload_vs_before_rebuild": {
+  "mm": 890.5688,
+  "deg": 90.9761,
+  "worst": [
+   [
+    "mixamorig:LeftToe_End",
+    890.569
+   ],
+   [
+    "mixamorig:LeftToeBase",
+    874.586
+   ],
+   [
+    "mixamorig:RightToe_End",
+    843.967
+   ]
+  ]
+ }
+}

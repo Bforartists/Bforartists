@@ -1,0 +1,265 @@
+{
+ "id": "arp__leg_single",
+ "case": "opt:thigh_ref.l:toes_thumb=0,toes_index=0,toes_middle=0,toes_ring=0,toes_pinky=0",
+ "variant": "ik",
+ "addon_enabled": true,
+ "enable_ms": 86.6,
+ "before": {
+  "counts": {
+   "bones": 85,
+   "deform": 21,
+   "ref": 21,
+   "constraints": 59,
+   "ik": 2,
+   "drivers": 53,
+   "bbone_bones": 7
+  },
+  "action": "ARP RIG LEG SingleAction",
+  "users": 1,
+  "fcurves": 13
+ },
+ "steps": [
+  {
+   "step": "edit_ref",
+   "result": "EDIT_ARMATURE",
+   "error": null,
+   "ms": 2.7
+  },
+  {
+   "step": "limb_options_unpatched",
+   "result": "None",
+   "error": "RuntimeError('Error: Python: TypeError: ARP_OT_show_limb_params.__init__() takes 1 positional argument but 2 were given\\nLocation: <work>/engines/arp/review/scripts/rv_common.py:85/n')",
+   "ms": 0.5
+  },
+  {
+   "step": "limb_options_with_init_stand_in",
+   "result": "{'FINISHED'}",
+   "error": null,
+   "ms": 50.9
+  }
+ ],
+ "option_change": {
+  "bone": "thigh_ref.l",
+  "changes": {
+   "toes_thumb": [
+    1,
+    0
+   ],
+   "toes_index": [
+    1,
+    0
+   ],
+   "toes_middle": [
+    1,
+    0
+   ],
+   "toes_ring": [
+    1,
+    0
+   ],
+   "toes_pinky": [
+    1,
+    0
+   ]
+  }
+ },
+ "counts_after_limb_options": {
+  "bones": 57,
+  "deform": 6,
+  "ref": 7,
+  "constraints": 59,
+  "ik": 2,
+  "drivers": 53,
+  "bbone_bones": 7
+ },
+ "new_ref_bones": [],
+ "press": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 60.9
+ },
+ "after": {
+  "same_object": true,
+  "action_assigned": true,
+  "action_users": 1,
+  "counts": {
+   "bones": 57,
+   "deform": 7,
+   "ref": 7,
+   "constraints": 59,
+   "ik": 2,
+   "drivers": 53,
+   "bbone_bones": 7
+  },
+  "fcurves_total_unresolved": [
+   13,
+   0,
+   []
+  ],
+  "switch_at_f21_before_after": {
+   "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ]
+  },
+  "deform_gone": [
+   "c_thigh_b.l",
+   "c_toes_index1.l",
+   "c_toes_index2.l",
+   "c_toes_index3.l",
+   "c_toes_middle1.l",
+   "c_toes_middle2.l",
+   "c_toes_middle3.l",
+   "c_toes_pinky1.l",
+   "c_toes_pinky2.l",
+   "c_toes_pinky3.l",
+   "c_toes_ring1.l",
+   "c_toes_ring2.l",
+   "c_toes_ring3.l",
+   "c_toes_thumb1.l",
+   "c_toes_thumb2.l"
+  ],
+  "deform_new": [
+   "toes_01.l"
+  ],
+  "deform_pose_vs_before": {
+   "max_mm": 0.0,
+   "max_deg": 0.0,
+   "names_missing_or_new": [],
+   "n_missing_or_new": 0,
+   "worst": [
+    [
+     "leg_twist.l",
+     0.0,
+     0
+    ],
+    [
+     "foot.l",
+     0,
+     0
+    ],
+    [
+     "thigh_twist.l",
+     0,
+     0
+    ],
+    [
+     "foot_heel_h.l",
+     0,
+     0
+    ],
+    [
+     "leg_stretch.l",
+     0,
+     0
+    ]
+   ]
+  },
+  "mesh_vs_before_f21_mm": 103.933,
+  "weights": {
+   "ARP LEG Single": {
+    "entries_before": 374,
+    "entries_after": 374,
+    "changed": 0,
+    "groups_before": 18,
+    "groups_after": 18,
+    "groups_gone": [],
+    "groups_new": []
+   }
+  },
+  "actions_in_saved_copy": [
+   "ARP RIG LEG SingleAction"
+  ],
+  "rest_deform_joint_move_mm_max": 0.0
+ },
+ "bones_gone": [
+  "c_toes_index1.l",
+  "c_toes_index2.l",
+  "c_toes_index3.l",
+  "c_toes_middle1.l",
+  "c_toes_middle2.l",
+  "c_toes_middle3.l",
+  "c_toes_pinky1.l",
+  "c_toes_pinky2.l",
+  "c_toes_pinky3.l",
+  "c_toes_ring1.l",
+  "c_toes_ring2.l",
+  "c_toes_ring3.l",
+  "c_toes_thumb1.l",
+  "c_toes_thumb2.l",
+  "toes_index1_ref.l",
+  "toes_index2_ref.l",
+  "toes_index3_ref.l",
+  "toes_middle1_ref.l",
+  "toes_middle2_ref.l",
+  "toes_middle3_ref.l",
+  "toes_pinky1_ref.l",
+  "toes_pinky2_ref.l",
+  "toes_pinky3_ref.l",
+  "toes_ring1_ref.l",
+  "toes_ring2_ref.l",
+  "toes_ring3_ref.l",
+  "toes_thumb1_ref.l",
+  "toes_thumb2_ref.l"
+ ],
+ "bones_new": [],
+ "new_deform_without_vertex_group": [
+  "toes_01.l"
+ ],
+ "wrapper": {
+  "deform_flags_restored": [
+   "c_thigh_b.l"
+  ],
+  "groups_merged_into_ancestor": {
+   "c_toes_pinky1.l": "toes_01.l",
+   "c_toes_pinky2.l": "toes_01.l",
+   "c_toes_pinky3.l": "toes_01.l",
+   "c_toes_ring1.l": "toes_01.l",
+   "c_toes_ring2.l": "toes_01.l",
+   "c_toes_ring3.l": "toes_01.l",
+   "c_toes_middle1.l": "toes_01.l",
+   "c_toes_middle2.l": "toes_01.l",
+   "c_toes_middle3.l": "toes_01.l",
+   "c_toes_index1.l": "toes_01.l",
+   "c_toes_index2.l": "toes_01.l",
+   "c_toes_index3.l": "toes_01.l",
+   "c_toes_thumb1.l": "toes_01.l",
+   "c_toes_thumb2.l": "toes_01.l"
+  },
+  "fcurves_remapped": {},
+  "mesh_f21_vs_before_mm": 0.001,
+  "deform_pose_vs_before": {
+   "max_mm": 0.0,
+   "max_deg": 0.0,
+   "names_missing_or_new": [],
+   "n_missing_or_new": 0,
+   "worst": [
+    [
+     "leg_twist.l",
+     0.0,
+     0
+    ],
+    [
+     "foot.l",
+     0,
+     0
+    ],
+    [
+     "c_thigh_b.l",
+     0,
+     0
+    ],
+    [
+     "thigh_twist.l",
+     0,
+     0
+    ],
+    [
+     "foot_heel_h.l",
+     0,
+     0
+    ]
+   ]
+  }
+ }
+}

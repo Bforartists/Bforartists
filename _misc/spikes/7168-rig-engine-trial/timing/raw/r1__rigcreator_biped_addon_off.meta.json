@@ -1,0 +1,12 @@
+{
+ "round": 1,
+ "row": "rigcreator_biped_addon_off",
+ "pid": 37260,
+ "returncode": 0,
+ "wall_s": 483.1,
+ "cpu_percent_before": null,
+ "started": "12:07:22",
+ "output_exists": true,
+ "ref_drift_percent": 0.5,
+ "note": "runner was stopped by hand after this row finished (config fix for the lightest CloudRig biped); meta written afterwards"
+}

@@ -1,0 +1,61 @@
+{
+ "armature": "own2r biped prod",
+ "mesh": "own2r biped prod mesh",
+ "poses": "<work>/own_recipe/review/configs/poses_bank.json",
+ "hips": [
+  0,
+  0.02,
+  0.96
+ ],
+ "settings": [
+  {
+   "path": "pose.bones[\"ik_foot.L\"][\"ik\"]",
+   "value": 1.0
+  },
+  {
+   "path": "pose.bones[\"ik_hand.L\"][\"ik\"]",
+   "value": 1.0
+  },
+  {
+   "path": "pose.bones[\"ik_foot.R\"][\"ik\"]",
+   "value": 1.0
+  },
+  {
+   "path": "pose.bones[\"ik_hand.R\"][\"ik\"]",
+   "value": 1.0
+  }
+ ],
+ "settings_fk": [
+  {
+   "path": "pose.bones[\"ik_hand.L\"][\"ik\"]",
+   "value": 0.0
+  },
+  {
+   "path": "pose.bones[\"ik_hand.R\"][\"ik\"]",
+   "value": 0.0
+  }
+ ],
+ "ctrl": {
+  "torso": "torso",
+  "foot.L": "ik_foot.L",
+  "pole_leg.L": "ik_leg_pole.L",
+  "roll.L": "foot_roll.L",
+  "hand.L": "ik_hand.L",
+  "pole_arm.L": "ik_arm_pole.L",
+  "fk_hand.L": "fk_hand.L",
+  "fk_forearm.L": "fk_forearm.L",
+  "foot.R": "ik_foot.R",
+  "pole_leg.R": "ik_leg_pole.R",
+  "roll.R": "foot_roll.R",
+  "hand.R": "ik_hand.R",
+  "pole_arm.R": "ik_arm_pole.R",
+  "fk_hand.R": "fk_hand.R",
+  "fk_forearm.R": "fk_forearm.R"
+ },
+ "bank": {
+  "ctrl": "foot_roll.{S}",
+  "how": "local",
+  "axis": 2,
+  "sign": 1
+ }
+}

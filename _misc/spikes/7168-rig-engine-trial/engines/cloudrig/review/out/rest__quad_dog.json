@@ -1,0 +1,327 @@
+{
+ "off_rest": [
+  {
+   "bone": "DSP-IK-Spine",
+   "deform": false,
+   "mm": 1.6182,
+   "deg": 0.0,
+   "scale_diff": 0.0,
+   "length_m": 0.1038,
+   "parent": "IK-Spine",
+   "constraints": [
+    [
+     "COPY_TRANSFORMS",
+     "Copy Transforms",
+     "DEF-Spine",
+     1.0
+    ]
+   ],
+   "collections": [
+    "Mechanism Bones"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "DSP-IK-Chest",
+   "deform": false,
+   "mm": 0.7879,
+   "deg": 0.4334,
+   "scale_diff": 1e-05,
+   "length_m": 0.1038,
+   "parent": "IK-Chest",
+   "constraints": [
+    [
+     "COPY_TRANSFORMS",
+     "Copy Transforms",
+     "DEF-Chest",
+     1.0
+    ]
+   ],
+   "collections": [
+    "Mechanism Bones"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "Forearm.L",
+   "deform": false,
+   "mm": 0.0082,
+   "deg": 360.0,
+   "scale_diff": 0.0,
+   "length_m": 0.1811,
+   "parent": "UpperArm.L",
+   "constraints": [
+    [
+     "COPY_TRANSFORMS",
+     "Copy Transforms FK",
+     "FK-Forearm.L",
+     1.0
+    ],
+    [
+     "COPY_TRANSFORMS",
+     "Copy Transforms IK",
+     "IK-M-Forearm.L",
+     1.0
+    ],
+    [
+     "LIMIT_SCALE",
+     "Limit Scale",
+     "",
+     1.0
+    ]
+   ],
+   "collections": [
+    "Original Bones"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "P-STR-Forearm_1.L",
+   "deform": false,
+   "mm": 0.0082,
+   "deg": 360.0,
+   "scale_diff": 1e-05,
+   "length_m": 0.0302,
+   "parent": null,
+   "constraints": [
+    [
+     "ARMATURE",
+     "Armature",
+     "",
+     1.0
+    ]
+   ],
+   "collections": [
+    "Mechanism Bones"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "STR-Forearm_1.L",
+   "deform": false,
+   "mm": 0.0082,
+   "deg": 360.0,
+   "scale_diff": 1e-05,
+   "length_m": 0.0302,
+   "parent": "P-STR-Forearm_1.L",
+   "constraints": [],
+   "collections": [
+    "Arms Tweak"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "IK-M-Forearm.L",
+   "deform": false,
+   "mm": 0.0081,
+   "deg": 360.0,
+   "scale_diff": 0.0,
+   "length_m": 0.1811,
+   "parent": "IK-M-UpperArm.L",
+   "constraints": [
+    [
+     "IK",
+     "Ik",
+     "IK-M-Hand.L",
+     1.0
+    ]
+   ],
+   "collections": [
+    "Mechanism Bones"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "STR-H-UpperArm_2.R",
+   "deform": false,
+   "mm": 0.0033,
+   "deg": 360.0,
+   "scale_diff": 1e-05,
+   "length_m": 0.0331,
+   "parent": null,
+   "constraints": [
+    [
+     "COPY_TRANSFORMS",
+     "Copy Transforms (First)",
+     "STR-UpperArm_1.R",
+     1.0
+    ],
+    [
+     "COPY_TRANSFORMS",
+     "Copy Transforms (Last)",
+     "STR-Forearm_1.R",
+     0.5
+    ],
+    [
+     "DAMPED_TRACK",
+     "Damped Track",
+     "STR-Forearm_1.R",
+     1.0
+    ],
+    [
+     "LIMIT_SCALE",
+     "Limit Scale: Ignore Y (BBone Easing)",
+     "",
+     1.0
+    ]
+   ],
+   "collections": [
+    "Mechanism Bones"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "UpperArm.L",
+   "deform": false,
+   "mm": 0.002,
+   "deg": 360.0,
+   "scale_diff": 1e-05,
+   "length_m": 0.1324,
+   "parent": "ROOT-UpperArm.L",
+   "constraints": [
+    [
+     "COPY_TRANSFORMS",
+     "Copy Transforms FK",
+     "FK-UpperArm.L",
+     1.0
+    ],
+    [
+     "COPY_TRANSFORMS",
+     "Copy Transforms IK",
+     "IK-M-UpperArm.L",
+     1.0
+    ],
+    [
+     "LIMIT_SCALE",
+     "Limit Scale",
+     "",
+     1.0
+    ]
+   ],
+   "collections": [
+    "Original Bones"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "IK-M-UpperArm.L",
+   "deform": false,
+   "mm": 0.0015,
+   "deg": 360.0,
+   "scale_diff": 1e-05,
+   "length_m": 0.1324,
+   "parent": "ROOT-UpperArm.L",
+   "constraints": [],
+   "collections": [
+    "Arms Extra"
+   ],
+   "custom_shape": "WGT-IK First"
+  },
+  {
+   "bone": "P-STR-UpperArm_1.L",
+   "deform": false,
+   "mm": 0.001,
+   "deg": 360.0,
+   "scale_diff": 1e-05,
+   "length_m": 0.0221,
+   "parent": null,
+   "constraints": [
+    [
+     "ARMATURE",
+     "Armature",
+     "",
+     1.0
+    ]
+   ],
+   "collections": [
+    "Mechanism Bones"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "STR-UpperArm_1.L",
+   "deform": false,
+   "mm": 0.0009,
+   "deg": 360.0,
+   "scale_diff": 1e-05,
+   "length_m": 0.0221,
+   "parent": "P-STR-UpperArm_1.L",
+   "constraints": [
+    [
+     "TRANSFORM",
+     "Transformation (Counter-Rotate)",
+     "FK-UpperArm.L",
+     0.9
+    ]
+   ],
+   "collections": [
+    "Arms Tweak"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "STR-Forearm_2.R",
+   "deform": false,
+   "mm": 0.0008,
+   "deg": 360.0,
+   "scale_diff": 0.0,
+   "length_m": 0.0453,
+   "parent": "STR-H-Forearm_2.R",
+   "constraints": [],
+   "collections": [
+    "Arms Tweak"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "DSP-POLE-Leg.L",
+   "deform": false,
+   "mm": 0.0002,
+   "deg": 360.0,
+   "scale_diff": 0.0,
+   "length_m": 0.1133,
+   "parent": "POLE-Leg.L",
+   "constraints": [
+    [
+     "DAMPED_TRACK",
+     "Damped Track",
+     "LINE-POLE-Leg.L",
+     1.0
+    ]
+   ],
+   "collections": [
+    "Mechanism Bones"
+   ],
+   "custom_shape": null
+  },
+  {
+   "bone": "LINE-POLE-Leg.R",
+   "deform": false,
+   "mm": 0.0002,
+   "deg": 360.0,
+   "scale_diff": 0.0,
+   "length_m": 0.2972,
+   "parent": "POLE-Leg.R",
+   "constraints": [
+    [
+     "STRETCH_TO",
+     "Stretch To",
+     "Knee.R",
+     1.0
+    ]
+   ],
+   "collections": [
+    "Legs IK"
+   ],
+   "custom_shape": "WGT-Line"
+  }
+ ],
+ "n_off_rest": 14,
+ "deform_off_rest_max_mm": 0,
+ "mesh": [
+  {
+   "mesh": "CLD QUAD Dog",
+   "max_mm": 0.0087
+  }
+ ]
+}

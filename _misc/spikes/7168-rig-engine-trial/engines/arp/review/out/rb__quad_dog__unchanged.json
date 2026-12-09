@@ -1,0 +1,120 @@
+{
+ "id": "arp__quad_dog",
+ "case": "unchanged",
+ "variant": "ik",
+ "addon_enabled": true,
+ "enable_ms": 81.8,
+ "before": {
+  "counts": {
+   "bones": 500,
+   "deform": 128,
+   "ref": 117,
+   "constraints": 310,
+   "ik": 15,
+   "drivers": 271,
+   "bbone_bones": 40
+  },
+  "action": "ARP RIG QUAD DogAction",
+  "users": 1,
+  "fcurves": 64
+ },
+ "steps": [],
+ "press": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 805.6
+ },
+ "after": {
+  "same_object": true,
+  "action_assigned": true,
+  "action_users": 1,
+  "counts": {
+   "bones": 500,
+   "deform": 128,
+   "ref": 117,
+   "constraints": 310,
+   "ik": 15,
+   "drivers": 271,
+   "bbone_bones": 40
+  },
+  "fcurves_total_unresolved": [
+   64,
+   0,
+   []
+  ],
+  "switch_at_f21_before_after": {
+   "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ],
+   "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ],
+   "pose.bones[\"c_foot_ik_dupli_001.l\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ],
+   "pose.bones[\"c_foot_ik_dupli_001.r\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ]
+  },
+  "deform_gone": [],
+  "deform_new": [],
+  "deform_pose_vs_before": {
+   "max_mm": 27.0201,
+   "max_deg": 120.3758,
+   "names_missing_or_new": [],
+   "n_missing_or_new": 0,
+   "worst": [
+    [
+     "c_lips_top_01.r",
+     27.02,
+     107.878
+    ],
+    [
+     "c_lips_top_01.l",
+     27.02,
+     107.878
+    ],
+    [
+     "c_lips_bot.x",
+     14.318,
+     120.37
+    ],
+    [
+     "c_lips_top.x",
+     13.852,
+     120.376
+    ],
+    [
+     "c_lips_bot.r",
+     21.293,
+     111.645
+    ]
+   ]
+  },
+  "mesh_vs_before_f21_mm": 0.06,
+  "weights": {
+   "ARP QUAD Dog": {
+    "entries_before": 1763,
+    "entries_after": 1763,
+    "changed": 0,
+    "groups_before": 56,
+    "groups_after": 56,
+    "groups_gone": [],
+    "groups_new": []
+   }
+  },
+  "actions_in_saved_copy": [
+   "ARP RIG QUAD DogAction"
+  ],
+  "rest_deform_joint_move_mm_max": 27.02
+ },
+ "presses_ms": [
+  816.7,
+  795.5,
+  807.0
+ ]
+}

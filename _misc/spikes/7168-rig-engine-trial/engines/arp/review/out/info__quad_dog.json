@@ -1,0 +1,289 @@
+{
+ "_trimmed": "Trimmed before publication: bulky raw data or add-on rig structure removed, see README.md 'Not included'. Removed blocks are replaced by their item count and the sha256 of the block as canonical JSON (json.dumps(block, sort_keys=True, separators=(',', ':'))). All other keys are unchanged.",
+ "enabled": true,
+ "enable_ms": 83.0,
+ "arp_secondary_type": "NONE",
+ "arp_rig_type": "quadruped",
+ "arp_init_scale": "True",
+ "arp_master_fly": "False",
+ "rig_fingers_rot": "scale_2_phalanges",
+ "arp_fingers_shape_style": "circle",
+ "scale": [
+  1.0,
+  1.0,
+  1.0
+ ],
+ "parent": "char_grp.007",
+ "ref_props": {
+  "root_ref.x": {
+   "spine_count": 4,
+   "arp_duplicate": 1
+  },
+  "spine_01_ref.x": {
+   "arp_duplicate": 1
+  },
+  "spine_02_ref.x": {
+   "arp_duplicate": 1
+  },
+  "spine_03_ref.x": {
+   "arp_duplicate": 1
+  },
+  "neck_ref.x": {
+   "arp_duplicate": 1.0,
+   "neck_count": 1,
+   "neck_twist": 0,
+   "neck_bendy": 1
+  },
+  "head_ref.x": {
+   "arp_duplicate": 1.0,
+   "eye_target_dist": 2.0,
+   "facial": 1,
+   "skull_bones": 1,
+   "lips_big_masters": 0
+  },
+  "ear_01_ref.r": {
+   "arp_duplicate": 1.0
+  },
+  "ear_02_ref.r": {
+   "arp_duplicate": 1.0
+  },
+  "ear_01_ref.l": {
+   "arp_duplicate": 1.0
+  },
+  "ear_02_ref.l": {
+   "arp_duplicate": 1.0
+  },
+  "thigh_ref_dupli_001.l": {
+   "twist_bones_amount": 1,
+   "arp_bbones_ease_out": 1,
+   "leg_softik": 0,
+   "arp_duplicate": 1.0,
+   "three_bones_leg": 1,
+   "toes_thumb": 0,
+   "toes_index": 0,
+   "toes_middle": 0,
+   "toes_ring": 0,
+   "toes_pinky": 0,
+   "toes_pivot": 0,
+   "ik_offset": 0
+  },
+  "leg_ref_dupli_001.l": {
+   "arp_duplicate": 1.0
+  },
+  "foot_ref_dupli_001.l": {
+   "ik_pole_distance": 1.5,
+   "roll_cursor_distance": 1.0,
+   "roll_cursor_fac": 1.0,
+   "ikfk_default": "DEFAULT",
+   "arp_duplicate": 1.0
+  },
+  "thigh_ref_dupli_001.r": {
+   "twist_bones_amount": 1,
+   "arp_bbones_ease_out": 1,
+   "leg_softik": 0,
+   "arp_duplicate": 1.0,
+   "three_bones_leg": 1,
+   "toes_thumb": 0,
+   "toes_index": 0,
+   "toes_middle": 0,
+   "toes_ring": 0,
+   "toes_pinky": 0,
+   "toes_pivot": 0,
+   "ik_offset": 0
+  },
+  "leg_ref_dupli_001.r": {
+   "arp_duplicate": 1.0
+  },
+  "foot_ref_dupli_001.r": {
+   "ik_pole_distance": 1.5,
+   "roll_cursor_distance": 1.0,
+   "roll_cursor_fac": 1.0,
+   "ikfk_default": "DEFAULT",
+   "arp_duplicate": 1.0
+  },
+  "thigh_ref.r": {
+   "arp_duplicate": 1.0,
+   "twist_bones_amount": 1,
+   "arp_bbones_ease_out": 1,
+   "leg_softik": 0,
+   "three_bones_leg": 1,
+   "toes_thumb": 0,
+   "toes_index": 0,
+   "toes_middle": 0,
+   "toes_ring": 0,
+   "toes_pinky": 0,
+   "toes_pivot": 0,
+   "ik_offset": 0
+  },
+  "leg_ref.r": {
+   "arp_duplicate": 1.0
+  },
+  "foot_ref.r": {
+   "arp_duplicate": 1.0,
+   "ik_pole_distance": 1.5,
+   "roll_cursor_distance": 1.0,
+   "roll_cursor_fac": 1.0,
+   "ikfk_default": "DEFAULT"
+  },
+  "thigh_ref.l": {
+   "arp_duplicate": 1.0,
+   "twist_bones_amount": 1,
+   "arp_bbones_ease_out": 1,
+   "leg_softik": 0,
+   "three_bones_leg": 1,
+   "toes_thumb": 0,
+   "toes_index": 0,
+   "toes_middle": 0,
+   "toes_ring": 0,
+   "toes_pinky": 0,
+   "toes_pivot": 0,
+   "ik_offset": 0
+  },
+  "leg_ref.l": {
+   "arp_duplicate": 1.0
+  },
+  "foot_ref.l": {
+   "arp_duplicate": 1.0,
+   "ik_pole_distance": 1.5,
+   "roll_cursor_distance": 1.0,
+   "roll_cursor_fac": 1.0,
+   "ikfk_default": "DEFAULT"
+  }
+ },
+ "rotation_modes": {
+  "XYZ": [
+   172,
+   [
+    "c_pos",
+    "c_traj",
+    "c_root_master.x",
+    "c_root.x",
+    "c_root_bend.x",
+    "c_tail_00.x",
+    "c_tail_01.x",
+    "c_tail_02.x",
+    "c_tail_03.x",
+    "c_thigh_b.r",
+    "c_thigh_fk.r",
+    "c_leg_fk.r"
+   ]
+  ],
+  "QUATERNION": [
+   49,
+   [
+    "c_p_root.x",
+    "c_tail_master.x",
+    "c_stretch_leg.l",
+    "c_p_root_master.x",
+    "c_p_spine_01.x",
+    "c_p_spine_02.x",
+    "c_p_neck_01.x",
+    "c_p_neck.x",
+    "c_stretch_leg_dupli_001.l",
+    "c_lips_bot_01_offset.l",
+    "c_lips_bot_01_offset.r",
+    "c_lips_bot_offset.l"
+   ]
+  ],
+  "ZXY": [
+   4,
+   [
+    "c_thigh_ik.r",
+    "c_thigh_ik.l",
+    "c_thigh_ik_dupli_001.l",
+    "c_thigh_ik_dupli_001.r"
+   ]
+  ]
+ },
+ "bone_names": {
+  "trimmed": "complete bone name list of the generated rig",
+  "n": 500,
+  "sha256": "ae6cc9ac034c42ed365b5152fd61c910d65c1e3b2094f67195e889f5e2bf32f9"
+ },
+ "collections": {
+  "Main": [
+   105,
+   true
+  ],
+  "Secondary": [
+   44,
+   true
+  ],
+  "Deform": [
+   106,
+   false
+  ],
+  "Reference": [
+   113,
+   false
+  ],
+  "body_mid": [
+   1,
+   true
+  ],
+  "internal": [
+   0,
+   true
+  ],
+  "color_body.l": [
+   143,
+   false
+  ],
+  "color_body.r": [
+   143,
+   false
+  ],
+  "color_body.x": [
+   72,
+   false
+  ],
+  "mch_01": [
+   63,
+   false
+  ],
+  "mch_base": [
+   16,
+   false
+  ],
+  "mch_cs_transf": [
+   15,
+   false
+  ],
+  "mch_fk": [
+   24,
+   false
+  ],
+  "mch_ik": [
+   56,
+   false
+  ],
+  "mch_ik_nostr": [
+   8,
+   false
+  ],
+  "mch_stretch": [
+   8,
+   false
+  ],
+  "mch_twist": [
+   12,
+   false
+  ]
+ },
+ "handlers": {
+  "frame_change_pre": [],
+  "frame_change_post": [
+   "on_frame_changed",
+   "rig_layers_anim_update"
+  ],
+  "load_post": [
+   "_on_blendfile_load_post",
+   "_on_blendfile_load_post",
+   "on_load_post",
+   "enable_markers_fx"
+  ],
+  "depsgraph_update_post": [],
+  "depsgraph_update_pre": []
+ },
+ "screen_has_v3d": true
+}

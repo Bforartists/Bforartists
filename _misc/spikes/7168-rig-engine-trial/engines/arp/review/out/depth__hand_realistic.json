@@ -1,0 +1,201 @@
+{
+ "_trimmed": "Trimmed before publication: bulky raw data or add-on rig structure removed, see README.md 'Not included'. Removed blocks are replaced by their item count and the sha256 of the block as canonical JSON (json.dumps(block, sort_keys=True, separators=(',', ':'))). All other keys are unchanged.",
+ "file": "<rigs>/arp__hand_realistic.blend",
+ "armature": "ARP RIG Hand - Realistic",
+ "counts": {
+  "bones": 102,
+  "deform": 25,
+  "ref": 23,
+  "constraints": 66,
+  "ik": 2,
+  "drivers": 43,
+  "bbone_bones": 0
+ },
+ "object_props": {
+  "cycles": "<bpy id prop: owner=\"OBARP RIG Hand - Realistic\", name=\"cycles\", address=0x0000029AB00C4960>",
+  "rig_spine_count": 3,
+  "rig_fingers_rot": 0,
+  "arp_fingers_shape_style": 1,
+  "arp_rig_type": 0
+ },
+ "data_props": {
+  "Quick_Select": "{}",
+  "Quick_Select_Name": "",
+  "rig_id": "",
+  "stitch_settings": "<bpy id prop: owner=\"ARrig.014\", name=\"stitch_settings\", address=0x0000029AAFB29CE0>",
+  "arp_rig_type": "free",
+  "arp_updated": "3.72.30",
+  "arp_updated_3.0": true,
+  "arp_updated_4.0": true,
+  "has_match_to_rig": true
+ },
+ "B_parents_free": {
+  "max": 7,
+  "median": 5,
+  "over4": 21,
+  "n_deform": 25,
+  "hist": {
+   "0": 1,
+   "4": 3,
+   "5": 12,
+   "6": 8,
+   "7": 1
+  },
+  "worst_bone": "arm_stretch.l",
+  "worst_path": [
+   "arm_stretch.l",
+   "-cns(COPY_LOCATION)-> arm_twist.l",
+   "-cns(LOCKED_TRACK)-> shoulder_pole.l",
+   "-parent()-> shoulder_track_pole.l",
+   "-cns(DAMPED_TRACK)-> c_stretch_arm.l",
+   "-parent()-> arm.l",
+   "-cns(COPY_ROTATION)-> arm_ik.l",
+   "-cns(COPY_TRANSFORMS)-> arm_ik_nostr.l",
+   "-ik_chain(IK)-> c_hand_ik.l",
+   "-cns(CHILD_OF)-> c_traj"
+  ],
+  "cycles": 0,
+  "cycle_detail": [],
+  "per_bone": {
+   "arm_stretch.l": 7,
+   "c_arm_twist_offset.l": 6,
+   "c_index1_base.l": 4,
+   "c_index2.l": 5,
+   "c_index3.l": 5,
+   "c_middle1_base.l": 5,
+   "c_middle2.l": 6,
+   "c_middle3.l": 6,
+   "c_pinky1_base.l": 4,
+   "c_pinky2.l": 5,
+   "c_pinky3.l": 5,
+   "c_ring1_base.l": 5,
+   "c_ring2.l": 6,
+   "c_ring3.l": 6,
+   "c_thumb2.l": 5,
+   "c_thumb3.l": 5,
+   "forearm_stretch.l": 5,
+   "forearm_twist.l": 6,
+   "hand.l": 4,
+   "index1.l": 5,
+   "middle1.l": 6,
+   "pinky1.l": 5,
+   "ring1.l": 6,
+   "shoulder.l": 0,
+   "thumb1.l": 5
+  },
+  "n_edges": {
+   "parent": 98,
+   "cns": 66,
+   "ik_chain": 3,
+   "space": 0,
+   "drv_bone": 0,
+   "drv_prop": 54
+  }
+ },
+ "B_plus_custom_space": {
+  "max": 7,
+  "median": 5,
+  "over4": 21,
+  "n_deform": 25,
+  "hist": {
+   "0": 1,
+   "4": 3,
+   "5": 12,
+   "6": 8,
+   "7": 1
+  },
+  "worst_bone": "arm_stretch.l",
+  "worst_path": [
+   "arm_stretch.l",
+   "-cns(COPY_LOCATION)-> arm_twist.l",
+   "-cns(LOCKED_TRACK)-> shoulder_pole.l",
+   "-parent()-> shoulder_track_pole.l",
+   "-cns(DAMPED_TRACK)-> c_stretch_arm.l",
+   "-parent()-> arm.l",
+   "-cns(COPY_ROTATION)-> arm_ik.l",
+   "-cns(COPY_TRANSFORMS)-> arm_ik_nostr.l",
+   "-ik_chain(IK)-> c_hand_ik.l",
+   "-cns(CHILD_OF)-> c_traj"
+  ],
+  "cycles": 0,
+  "cycle_detail": [],
+  "n_edges": {
+   "parent": 98,
+   "cns": 66,
+   "ik_chain": 3,
+   "space": 0,
+   "drv_bone": 0,
+   "drv_prop": 54
+  }
+ },
+ "B0_no_ik_chain": {
+  "max": 6,
+  "median": 5,
+  "over4": 21,
+  "n_deform": 25,
+  "hist": {
+   "0": 1,
+   "4": 3,
+   "5": 13,
+   "6": 8
+  },
+  "worst_bone": "arm_stretch.l",
+  "worst_path": [
+   "arm_stretch.l",
+   "-cns(COPY_LOCATION)-> arm_twist.l",
+   "-cns(LOCKED_TRACK)-> shoulder_pole.l",
+   "-parent()-> shoulder_track_pole.l",
+   "-cns(DAMPED_TRACK)-> c_stretch_arm.l",
+   "-parent()-> arm.l",
+   "-cns(COPY_ROTATION)-> arm_ik.l",
+   "-cns(COPY_TRANSFORMS)-> arm_ik_nostr.l",
+   "-parent()-> arm_ik_nostr_scale_fix.l",
+   "-cns(COPY_SCALE)-> c_traj"
+  ],
+  "cycles": 0,
+  "cycle_detail": [],
+  "n_edges": {
+   "parent": 98,
+   "cns": 66,
+   "ik_chain": 3,
+   "space": 0,
+   "drv_bone": 0,
+   "drv_prop": 54
+  }
+ },
+ "ref_bones": {
+  "n": 23,
+  "with_constraints": 0,
+  "depended_on_by_non_ref": [],
+  "deform": 0,
+  "collections": [
+   "Reference",
+   "color_body.l"
+  ],
+  "in_Reference_collection": 23,
+  "named_ref_not_in_Reference": []
+ },
+ "classes": {
+  "control": 33,
+  "deform": 10,
+  "mechanism": 21,
+  "control+deform": 15,
+  "reference": 23
+ },
+ "drv_bone_edges": [],
+ "drivers": {
+  "trimmed": "full driver list (path, expression, variables, curve keys) of the generated rig",
+  "n": 43,
+  "sha256": "3c9e2614044ef2f08efcf3b8d45299c2c2cd2d32578a06237cf97771f57ad3c6",
+  "kept_cited_entries": [],
+  "kept_rule": "none cited individually"
+ },
+ "driver_expressions": {
+  "var": 17,
+  "(var_ikfk)": 1,
+  "-var - var_001 - (1-var_002)*2.5": 5,
+  "var+ 2.0": 1,
+  "1 - var": 1,
+  "1-var": 18
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "press1": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 68.7
+ },
+ "press2": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 63.0
+ },
+ "file_vs_press1_deform": {
+  "n_moved": 2,
+  "worst": [
+   [
+    "leg_twist.l",
+    0.0,
+    0.056
+   ],
+   [
+    "thigh_twist.l",
+    0.0,
+    0.04
+   ]
+  ]
+ },
+ "press1_vs_press2_deform": {
+  "n_moved": 2,
+  "worst": [
+   [
+    "leg_twist.l",
+    0.0,
+    0.056
+   ],
+   [
+    "thigh_twist.l",
+    0.0,
+    0.04
+   ]
+  ]
+ },
+ "file_vs_press1_all_bones": 13,
+ "weight_sum_of_moved_bones": {
+  "thigh_twist.l": 18.642,
+  "leg_twist.l": 18.076
+ }
+}

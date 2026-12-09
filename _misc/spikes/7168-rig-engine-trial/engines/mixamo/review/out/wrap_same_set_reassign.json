@@ -1,0 +1,141 @@
+{
+ "mode": [
+  "wrap",
+  "same",
+  "set",
+  "reassign",
+  "out/wrap_same_set_reassign.json"
+ ],
+ "addon": true,
+ "stripped": {
+  "bones": 25,
+  "constraints": 0,
+  "drivers": 0,
+  "action": "MX RIG BIPED LightAction",
+  "widget_objects": 0,
+  "objects": 2,
+  "mr_control_rig": false
+ },
+ "poll_before_press": true,
+ "press": [
+  "FINISHED"
+ ],
+ "press_ms": 40.8,
+ "right_after_press": {
+  "bones": 98,
+  "constraints": 84,
+  "drivers": 100,
+  "action": null,
+  "widget_objects": 31,
+  "objects": 33,
+  "mr_control_rig": true
+ },
+ "action_users_after_press": 0,
+ "switch_after_press": {
+  "Ctrl_Hand_IK_Left": 0.0,
+  "Ctrl_Hand_IK_Right": 0.0,
+  "Ctrl_Foot_IK_Left": 0.0,
+  "Ctrl_Foot_IK_Right": 0.0
+ },
+ "wrapper_total_ms": 44.1,
+ "after": {
+  "bones": 98,
+  "constraints": 84,
+  "drivers": 100,
+  "action": "MX RIG BIPED LightAction",
+  "widget_objects": 31,
+  "objects": 33,
+  "mr_control_rig": true
+ },
+ "settings_differences_after": {
+  "rot": [
+   [
+    "Ctrl_Spine1",
+    "QUATERNION",
+    "XYZ"
+   ]
+  ],
+  "props": [
+   [
+    "Ctrl_Foot_IK_Left",
+    {
+     "ik_fk_switch": 1.0
+    },
+    {
+     "ik_fk_switch": 0.0
+    }
+   ],
+   [
+    "Ctrl_Foot_IK_Right",
+    {
+     "ik_fk_switch": 1.0
+    },
+    {
+     "ik_fk_switch": 0.0
+    }
+   ],
+   [
+    "Ctrl_Hand_IK_Left",
+    {
+     "ik_fk_switch": 1.0
+    },
+    {
+     "ik_fk_switch": 0.0
+    }
+   ],
+   [
+    "Ctrl_Hand_IK_Right",
+    {
+     "ik_fk_switch": 1.0
+    },
+    {
+     "ik_fk_switch": 0.0
+    }
+   ]
+  ]
+ },
+ "new_bones": [],
+ "weight_entries_changed": 0,
+ "deform_error": {
+  "mm": 829.3223,
+  "deg": 91.5178,
+  "worst": [
+   [
+    "mixamorig:LeftToe_End",
+    829.322
+   ],
+   [
+    "mixamorig:LeftToeBase",
+    807.624
+   ],
+   [
+    "mixamorig:RightToe_End",
+    804.37
+   ]
+  ]
+ },
+ "reloaded": {
+  "action": "MX RIG BIPED LightAction",
+  "actions_in_file": [
+   "MX RIG BIPED LightAction"
+  ]
+ },
+ "deform_error_after_reload_vs_before_rebuild": {
+  "mm": 829.3223,
+  "deg": 91.5178,
+  "worst": [
+   [
+    "mixamorig:LeftToe_End",
+    829.322
+   ],
+   [
+    "mixamorig:LeftToeBase",
+    807.624
+   ],
+   [
+    "mixamorig:RightToe_End",
+    804.37
+   ]
+  ]
+ }
+}

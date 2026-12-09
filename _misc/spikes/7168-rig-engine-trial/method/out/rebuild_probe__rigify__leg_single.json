@@ -1,0 +1,47 @@
+{
+ "id": "rigify__leg_single",
+ "operator_ms": [
+  38.2,
+  35.9,
+  50.8
+ ],
+ "operator_result": "{'FINISHED'}",
+ "keyed_props": {
+  "action": "RIG LEG SingleAction",
+  "fake_user_before": false,
+  "users_before": 1,
+  "fcurves_before": 22,
+  "operator_ms": 34.2,
+  "same_object": true,
+  "action_assigned_after": false,
+  "action_users_after": 0,
+  "props_after": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false
+  },
+  "saved_copy_size_kb": 121.9,
+  "saved_copy_path": "rebuild_probe_keyed_props.blend",
+  "after_reassign_mm_deg": [
+   0.0,
+   0.0
+  ]
+ },
+ "static_props": {
+  "action": "RIG LEG SingleAction.001",
+  "fake_user_before": false,
+  "users_before": 1,
+  "fcurves_before": 21,
+  "operator_ms": 47.2,
+  "same_object": true,
+  "action_assigned_after": false,
+  "action_users_after": 0,
+  "props_after": {
+   "pose.bones[\"thigh_parent.L\"][\"pole_vector\"]": false
+  },
+  "saved_copy_size_kb": 121.9,
+  "saved_copy_path": "rebuild_probe_static_props.blend",
+  "after_reassign_mm_deg": [
+   35.3927,
+   8.8667
+  ]
+ }
+}

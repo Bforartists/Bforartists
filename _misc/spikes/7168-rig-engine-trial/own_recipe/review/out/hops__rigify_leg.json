@@ -1,0 +1,49 @@
+{
+ "armature": "RIG LEG Single",
+ "bones": 49,
+ "deform": 6,
+ "constraints": 50,
+ "parents_free": {
+  "max": 9,
+  "median": 9.0,
+  "over4": 6,
+  "deform_count": 6,
+  "worst_bone": "DEF-thigh.L",
+  "worst_path": "DEF-thigh.L -STRETCH_TO:Stretch To(1)-> thigh_tweak.L.001 -parent(0)-> MCH-thigh_tweak.L.001 -COPY_TRANSFORMS:Copy Transforms(1)-> thigh_tweak.L -parent(0)-> MCH-thigh_tweak.L -COPY_LOCATION:Copy Location(1)-> ORG-thigh.L -COPY_TRANSFORMS:Copy Transforms.001(1)-> thigh_ik.L -IK:IK.001(chain)(1)-> thigh_ik_target.L -parent(0)-> MCH-thigh_ik_target.parent.L -ARMATURE:SWITCH_PARENT(1)-> MCH-thigh_ik_target.L -COPY_LOCATION:Copy Location(1)-> MCH-foot_roll.L -parent(0)-> MCH-heel.02_roll1.L -parent(0)-> MCH-heel.02_roll2.L -parent(0)-> MCH-heel.02_rock1.L -parent(0)-> MCH-heel.02_rock2.L -COPY_ROTATION:Copy Rotation(1)-> foot_heel_ik.L -parent(0)-> foot_spin_ik.L -parent(0)-> foot_ik.L -parent(0)-> MCH-foot_ik.parent.L -ARMATURE:SWITCH_PARENT(1)-> root",
+  "any_bone_max": [
+   9,
+   "DEF-toe.L"
+  ],
+  "per_deform": {
+   "DEF-thigh.L": 9,
+   "DEF-thigh.L.001": 9,
+   "DEF-shin.L": 9,
+   "DEF-shin.L.001": 9,
+   "DEF-foot.L": 9,
+   "DEF-toe.L": 9
+  },
+  "cycles": []
+ },
+ "drivers": 19,
+ "parents_free_bbone_handles_count": {
+  "max": 9,
+  "median": 9.0,
+  "over4": 6,
+  "deform_count": 6,
+  "worst_bone": "DEF-thigh.L",
+  "worst_path": "DEF-thigh.L -STRETCH_TO:Stretch To(1)-> thigh_tweak.L.001 -parent(0)-> MCH-thigh_tweak.L.001 -COPY_TRANSFORMS:Copy Transforms(1)-> thigh_tweak.L -parent(0)-> MCH-thigh_tweak.L -COPY_LOCATION:Copy Location(1)-> ORG-thigh.L -COPY_TRANSFORMS:Copy Transforms.001(1)-> thigh_ik.L -IK:IK.001(chain)(1)-> thigh_ik_target.L -parent(0)-> MCH-thigh_ik_target.parent.L -ARMATURE:SWITCH_PARENT(1)-> MCH-thigh_ik_target.L -COPY_LOCATION:Copy Location(1)-> MCH-foot_roll.L -parent(0)-> MCH-heel.02_roll1.L -parent(0)-> MCH-heel.02_roll2.L -parent(0)-> MCH-heel.02_rock1.L -parent(0)-> MCH-heel.02_rock2.L -COPY_ROTATION:Copy Rotation(1)-> foot_heel_ik.L -parent(0)-> foot_spin_ik.L -parent(0)-> foot_ik.L -parent(0)-> MCH-foot_ik.parent.L -ARMATURE:SWITCH_PARENT(1)-> root",
+  "any_bone_max": [
+   9,
+   "DEF-toe.L"
+  ],
+  "per_deform": {
+   "DEF-thigh.L": 9,
+   "DEF-thigh.L.001": 9,
+   "DEF-shin.L": 9,
+   "DEF-shin.L.001": 9,
+   "DEF-foot.L": 9,
+   "DEF-toe.L": 9
+  },
+  "cycles": []
+ }
+}

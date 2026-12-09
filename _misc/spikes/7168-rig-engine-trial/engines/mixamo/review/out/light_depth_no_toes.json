@@ -1,0 +1,52 @@
+{
+ "file": "<work>/engines/mixamo/review/work/light_no_toes.blend",
+ "noshape": false,
+ "bones": 46,
+ "deform": 21,
+ "constraints": 28,
+ "drivers": 36,
+ "drivers_shape": 30,
+ "hops_max": 3,
+ "hops_median": 1,
+ "hist": {
+  "1": 15,
+  "3": 6
+ },
+ "over4": 0,
+ "per_deform": {
+  "mixamorig:Hips": 1,
+  "mixamorig:Spine": 1,
+  "mixamorig:Spine1": 1,
+  "mixamorig:Spine2": 1,
+  "mixamorig:Neck": 1,
+  "mixamorig:Head": 1,
+  "mixamorig:HeadTop_End": 1,
+  "mixamorig:LeftShoulder": 1,
+  "mixamorig:LeftArm": 3,
+  "mixamorig:LeftForeArm": 3,
+  "mixamorig:LeftHand": 3,
+  "mixamorig:RightShoulder": 1,
+  "mixamorig:RightArm": 3,
+  "mixamorig:RightForeArm": 3,
+  "mixamorig:RightHand": 3,
+  "mixamorig:LeftUpLeg": 1,
+  "mixamorig:LeftLeg": 1,
+  "mixamorig:LeftFoot": 1,
+  "mixamorig:RightUpLeg": 1,
+  "mixamorig:RightLeg": 1,
+  "mixamorig:RightFoot": 1
+ },
+ "deepest": "mixamorig:LeftArm",
+ "path": [
+  "mixamorig:LeftArm",
+  "-COPY_TRANSFORMS:IK_follow->",
+  "Arm_IK_Left",
+  "-IK-chain-pole(ForeArm_IK_Left)->",
+  "Ctrl_ArmPole_IK_Left",
+  "-CHILD_OF:Child Of->",
+  "Ctrl_Hips",
+  "-parent->",
+  "Ctrl_Master"
+ ],
+ "paths_over4": {}
+}

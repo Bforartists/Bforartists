@@ -1,0 +1,128 @@
+{
+ "deform_rest": {
+  "DEF-Foot.L": [
+   0.001,
+   3.838,
+   [
+    [
+     "COPY_SCALE",
+     "STR-Foot.L"
+    ],
+    [
+     "COPY_ROTATION",
+     "STR-Foot.L"
+    ],
+    [
+     "STRETCH_TO",
+     "STR-Toes.L"
+    ]
+   ]
+  ],
+  "DEF-Toes.L": [
+   0.002,
+   0.069,
+   [
+    [
+     "COPY_SCALE",
+     "STR-Toes.L"
+    ],
+    [
+     "COPY_ROTATION",
+     "STR-Toes.L"
+    ],
+    [
+     "STRETCH_TO",
+     "STR-Toes1.L"
+    ]
+   ]
+  ],
+  "DEF-Knee_2.R": [
+   0.001,
+   0.04,
+   [
+    [
+     "COPY_SCALE",
+     "STR-Knee_2.R"
+    ],
+    [
+     "COPY_ROTATION",
+     "STR-Knee_2.R"
+    ],
+    [
+     "STRETCH_TO",
+     "STR-Foot.R"
+    ]
+   ]
+  ],
+  "DEF-Foot.R": [
+   0.001,
+   3.838,
+   [
+    [
+     "COPY_SCALE",
+     "STR-Foot.R"
+    ],
+    [
+     "COPY_ROTATION",
+     "STR-Foot.R"
+    ],
+    [
+     "STRETCH_TO",
+     "STR-Toes.R"
+    ]
+   ]
+  ],
+  "DEF-Toes.R": [
+   0.002,
+   0.069,
+   [
+    [
+     "COPY_SCALE",
+     "STR-Toes.R"
+    ],
+    [
+     "COPY_ROTATION",
+     "STR-Toes.R"
+    ],
+    [
+     "STRETCH_TO",
+     "STR-Toes1.R"
+    ]
+   ]
+  ]
+ },
+ "mesh_rest_max_mm": {
+  "CLD BIPED Light": 4.694
+ },
+ "str_vs_def_roll": {
+  "DEF-Shoulder.L": 0.0,
+  "DEF-UpperArm_1.L": 0.0,
+  "DEF-UpperArm_2.L": 0.0,
+  "DEF-Forearm_1.L": 3.438,
+  "DEF-Forearm_2.L": 0.0,
+  "DEF-Hand.L": 2.726,
+  "DEF-Shoulder.R": 0.0,
+  "DEF-UpperArm_1.R": 0.0,
+  "DEF-UpperArm_2.R": 0.0,
+  "DEF-Forearm_1.R": 3.438,
+  "DEF-Forearm_2.R": 0.0,
+  "DEF-Hand.R": 2.726,
+  "DEF-Neck": 0.0,
+  "DEF-Head": 1.478,
+  "DEF-Thigh_1.L": 0.0,
+  "DEF-Thigh_2.L": 0.0,
+  "DEF-Knee_1.L": 2.782,
+  "DEF-Knee_2.L": 0.0,
+  "DEF-Foot.L": 71.303,
+  "DEF-Toes.L": 14.947,
+  "DEF-Thigh_1.R": 0.0,
+  "DEF-Thigh_2.R": 0.0,
+  "DEF-Knee_1.R": 2.782,
+  "DEF-Knee_2.R": 0.0,
+  "DEF-Foot.R": 71.303,
+  "DEF-Toes.R": 14.947,
+  "DEF-Hips": 0.0,
+  "DEF-Spine": 0.202,
+  "DEF-Chest": 0.766
+ }
+}

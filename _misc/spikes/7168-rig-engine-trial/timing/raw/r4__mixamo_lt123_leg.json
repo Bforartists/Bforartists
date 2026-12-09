@@ -1,0 +1,599 @@
+{
+ "harness_version": "2.0 (review fixes, see review_method/REVIEW.md)",
+ "harness_sha256": "66dd189c2e8fdd181565ad74d14bd2468806311134bf383f2a966b68eb09f87f",
+ "id": "mixamo__leg_isolated",
+ "armature": "MX RIG BIPED Light",
+ "when": "2026-12-08T13:41:36",
+ "blender": "5.4.0 Alpha",
+ "build_hash": "daac4b00d943",
+ "machine": "one desktop PC, other programs running (Windows-11-10.0.26320-SP0)",
+ "scripts_auto_execute": false,
+ "config": {
+  "id": "mixamo__leg_isolated",
+  "armature": "MX RIG BIPED Light",
+  "meshes": null,
+  "n_controls": null,
+  "variants": [
+   {
+    "name": "ik",
+    "set": [
+     {
+      "path": "pose.bones[\"Ctrl_Foot_IK_Left\"][\"ik_fk_switch\"]",
+      "value": 0.0
+     }
+    ],
+    "drag": 0,
+    "controls": [
+     {
+      "bone": "Ctrl_Foot_IK_Left",
+      "channel": "location",
+      "axis": "Z",
+      "amount": 0.15
+     },
+     {
+      "bone": "Ctrl_Foot_IK_Left",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": -25
+     },
+     {
+      "bone": "Ctrl_LegPole_IK_Left",
+      "channel": "location",
+      "axis": "X",
+      "amount": 0.1
+     },
+     {
+      "bone": "Ctrl_Toe_IK_Left",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     }
+    ]
+   },
+   {
+    "name": "fk",
+    "set": [
+     {
+      "path": "pose.bones[\"Ctrl_Foot_IK_Left\"][\"ik_fk_switch\"]",
+      "value": 1.0
+     }
+    ],
+    "drag": 0,
+    "controls": [
+     {
+      "bone": "Ctrl_UpLeg_FK_Left",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": -30
+     },
+     {
+      "bone": "Ctrl_Leg_FK_Left",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": -40
+     },
+     {
+      "bone": "Ctrl_Foot_FK_Left",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": -20
+     },
+     {
+      "bone": "Ctrl_Toe_FK_Left",
+      "channel": "rotation",
+      "axis": "X",
+      "amount": 30
+     }
+    ]
+   }
+  ],
+  "rebuild": {
+   "engine": "mixamo",
+   "operator": "mr.make_rig"
+  }
+ },
+ "bones_with_non_rest_pose_in_file": {
+  "count": 0,
+  "sample": [],
+  "note": "v2 keeps these values as the base pose"
+ },
+ "C_cost": {
+  "machine_note": "one desktop PC, other programs running; compare within one run, report the spread",
+  "threads": {
+   "scene_render_threads": 1,
+   "threads_mode": "FIXED",
+   "command_line": [
+    "-t"
+   ]
+  },
+  "block_frame_steps": 1000,
+  "block_drag_steps": 500,
+  "blocks": 5,
+  "meshes_used": [
+   {
+    "name": "MX BIPED Light",
+    "vertices": 134,
+    "shape_keys": 0,
+    "modifiers": [
+     {
+      "type": "ARMATURE",
+      "viewport": true,
+      "levels": null,
+      "preserve_volume": false
+     },
+     {
+      "type": "SUBSURF",
+      "viewport": false,
+      "levels": 1,
+      "preserve_volume": null
+     }
+    ]
+   }
+  ],
+  "empty_scene_frame_step": {
+   "median_ms": 0.00351,
+   "min_ms": 0.00348,
+   "max_ms": 0.00361,
+   "spread_percent": 3.7,
+   "blocks_ms": [
+    0.00352,
+    0.00361,
+    0.00351,
+    0.00349,
+    0.00348
+   ],
+   "steps_per_block": 1000
+  },
+  "reference_chain": {
+   "description": "plain chain of 200 bones, no constraints, no drivers, every bone keyed, own scene",
+   "before": {
+    "label": "before",
+    "bones": 200,
+    "frame_step_all_bones_keyed": {
+     "median_ms": 0.41727,
+     "min_ms": 0.41611,
+     "max_ms": 0.41976,
+     "spread_percent": 0.9,
+     "blocks_ms": [
+      0.41676,
+      0.41976,
+      0.41611,
+      0.41727,
+      0.4193
+     ],
+     "steps_per_block": 1000
+    },
+    "full_reevaluation_step": {
+     "median_ms": 0.17549,
+     "min_ms": 0.17183,
+     "max_ms": 0.17869,
+     "spread_percent": 3.9,
+     "blocks_ms": [
+      0.17394,
+      0.17183,
+      0.17549,
+      0.17816,
+      0.17869
+     ],
+     "steps_per_block": 500
+    }
+   },
+   "after": {
+    "label": "after",
+    "bones": 200,
+    "frame_step_all_bones_keyed": {
+     "median_ms": 0.41742,
+     "min_ms": 0.41383,
+     "max_ms": 0.42335,
+     "spread_percent": 2.3,
+     "blocks_ms": [
+      0.41496,
+      0.41383,
+      0.41942,
+      0.41742,
+      0.42335
+     ],
+     "steps_per_block": 1000
+    },
+    "full_reevaluation_step": {
+     "median_ms": 0.17692,
+     "min_ms": 0.17367,
+     "max_ms": 0.1797,
+     "spread_percent": 3.4,
+     "blocks_ms": [
+      0.17692,
+      0.1797,
+      0.17367,
+      0.17835,
+      0.17567
+     ],
+     "steps_per_block": 500
+    }
+   },
+   "mean_frame_step_ms": 0.41734,
+   "mean_full_reevaluation_ms": 0.17621,
+   "drift_between_before_and_after_percent": {
+    "frame_step": 0.0,
+    "full_reevaluation": 0.8,
+    "note": "over 10 percent: the machine load changed during the run; repeat it"
+   }
+  },
+  "variants": [
+   {
+    "name": "ik",
+    "controls_keyed": 4,
+    "controls_effect": [
+     {
+      "bone": "Ctrl_Foot_IK_Left",
+      "channel": "location",
+      "deform_bones_moved": 5,
+      "max_deform_translation_mm": 230.537
+     },
+     {
+      "bone": "Ctrl_Foot_IK_Left",
+      "channel": "rotation",
+      "deform_bones_moved": 3,
+      "max_deform_translation_mm": 105.713
+     },
+     {
+      "bone": "Ctrl_LegPole_IK_Left",
+      "channel": "location",
+      "deform_bones_moved": 2,
+      "max_deform_translation_mm": 2.699
+     },
+     {
+      "bone": "Ctrl_Toe_IK_Left",
+      "channel": "rotation",
+      "deform_bones_moved": 2,
+      "max_deform_translation_mm": 43.999
+     }
+    ],
+    "controls_without_effect": [],
+    "controls_locked_in_ui": [],
+    "armature_only": {
+     "objects_in_depsgraph": [
+      "MX RIG BIPED Light"
+     ],
+     "drag_step": {
+      "median_ms": 0.08589,
+      "min_ms": 0.08471,
+      "max_ms": 0.08706,
+      "spread_percent": 2.7,
+      "blocks_ms": [
+       0.08471,
+       0.08706,
+       0.0848,
+       0.08589,
+       0.08589
+      ],
+      "steps_per_block": 500
+     },
+     "full_reevaluation_step": {
+      "median_ms": 0.08711,
+      "min_ms": 0.08629,
+      "max_ms": 0.08946,
+      "spread_percent": 3.6,
+      "blocks_ms": [
+       0.08777,
+       0.08946,
+       0.0869,
+       0.08629,
+       0.08711
+      ],
+      "steps_per_block": 500
+     },
+     "full_reevaluation_step_file_pose": {
+      "median_ms": 0.07724,
+      "min_ms": 0.07586,
+      "max_ms": 0.07964,
+      "spread_percent": 4.9,
+      "blocks_ms": [
+       0.07586,
+       0.07964,
+       0.07597,
+       0.07724,
+       0.07813
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_config_keyed": {
+      "median_ms": 0.05629,
+      "min_ms": 0.05582,
+      "max_ms": 0.05648,
+      "spread_percent": 1.2,
+      "blocks_ms": [
+       0.05646,
+       0.05586,
+       0.05582,
+       0.05648,
+       0.05629
+      ],
+      "steps_per_block": 1000
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.13895,
+      "min_ms": 0.13807,
+      "max_ms": 0.14041,
+      "spread_percent": 1.7,
+      "blocks_ms": [
+       0.13807,
+       0.13813,
+       0.13919,
+       0.14041,
+       0.13895
+      ],
+      "steps_per_block": 1000
+     },
+     "ratio_to_reference_200_bone_chain": {
+      "frame_step_all_bones_keyed": 0.333,
+      "full_reevaluation_step": 0.494
+     }
+    },
+    "with_meshes": {
+     "objects_in_depsgraph": [
+      "MX BIPED Light",
+      "MX RIG BIPED Light"
+     ],
+     "drag_step": {
+      "median_ms": 0.10376,
+      "min_ms": 0.10287,
+      "max_ms": 0.10498,
+      "spread_percent": 2.0,
+      "blocks_ms": [
+       0.10376,
+       0.10498,
+       0.10319,
+       0.10473,
+       0.10287
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.15594,
+      "min_ms": 0.15479,
+      "max_ms": 0.15684,
+      "spread_percent": 1.3,
+      "blocks_ms": [
+       0.15684,
+       0.15479,
+       0.15594,
+       0.15602,
+       0.15493
+      ],
+      "steps_per_block": 1000
+     },
+     "mesh_check": {
+      "evaluated_vertices": 134,
+      "max_vertex_move_between_frame_1_and_21_mm": 236.589
+     }
+    },
+    "with_meshes_armature_modifier_only": {
+     "objects_in_depsgraph": [
+      "MX BIPED Light",
+      "MX RIG BIPED Light"
+     ],
+     "drag_step": {
+      "median_ms": 0.10423,
+      "min_ms": 0.10168,
+      "max_ms": 0.10452,
+      "spread_percent": 2.7,
+      "blocks_ms": [
+       0.10436,
+       0.10423,
+       0.10168,
+       0.10343,
+       0.10452
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.15604,
+      "min_ms": 0.15488,
+      "max_ms": 0.15659,
+      "spread_percent": 1.1,
+      "blocks_ms": [
+       0.15659,
+       0.15526,
+       0.15488,
+       0.15644,
+       0.15604
+      ],
+      "steps_per_block": 1000
+     },
+     "mesh_check": {
+      "evaluated_vertices": 134,
+      "max_vertex_move_between_frame_1_and_21_mm": 236.589
+     }
+    }
+   },
+   {
+    "name": "fk",
+    "controls_keyed": 4,
+    "controls_effect": [
+     {
+      "bone": "Ctrl_UpLeg_FK_Left",
+      "channel": "rotation",
+      "deform_bones_moved": 5,
+      "max_deform_translation_mm": 481.101
+     },
+     {
+      "bone": "Ctrl_Leg_FK_Left",
+      "channel": "rotation",
+      "deform_bones_moved": 4,
+      "max_deform_translation_mm": 356.563
+     },
+     {
+      "bone": "Ctrl_Foot_FK_Left",
+      "channel": "rotation",
+      "deform_bones_moved": 3,
+      "max_deform_translation_mm": 84.833
+     },
+     {
+      "bone": "Ctrl_Toe_FK_Left",
+      "channel": "rotation",
+      "deform_bones_moved": 2,
+      "max_deform_translation_mm": 43.999
+     }
+    ],
+    "controls_without_effect": [],
+    "controls_locked_in_ui": [],
+    "armature_only": {
+     "objects_in_depsgraph": [
+      "MX RIG BIPED Light"
+     ],
+     "drag_step": {
+      "median_ms": 0.08291,
+      "min_ms": 0.08149,
+      "max_ms": 0.08313,
+      "spread_percent": 2.0,
+      "blocks_ms": [
+       0.08301,
+       0.08199,
+       0.08313,
+       0.08291,
+       0.08149
+      ],
+      "steps_per_block": 500
+     },
+     "full_reevaluation_step": {
+      "median_ms": 0.07841,
+      "min_ms": 0.07772,
+      "max_ms": 0.08014,
+      "spread_percent": 3.1,
+      "blocks_ms": [
+       0.07851,
+       0.08014,
+       0.07781,
+       0.07772,
+       0.07841
+      ],
+      "steps_per_block": 500
+     },
+     "full_reevaluation_step_file_pose": {
+      "median_ms": 0.07854,
+      "min_ms": 0.07774,
+      "max_ms": 0.0815,
+      "spread_percent": 4.8,
+      "blocks_ms": [
+       0.07854,
+       0.07877,
+       0.07847,
+       0.0815,
+       0.07774
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_config_keyed": {
+      "median_ms": 0.05044,
+      "min_ms": 0.05031,
+      "max_ms": 0.05059,
+      "spread_percent": 0.6,
+      "blocks_ms": [
+       0.05053,
+       0.05044,
+       0.05031,
+       0.05059,
+       0.05038
+      ],
+      "steps_per_block": 1000
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.13419,
+      "min_ms": 0.13172,
+      "max_ms": 0.13609,
+      "spread_percent": 3.3,
+      "blocks_ms": [
+       0.13609,
+       0.13419,
+       0.13454,
+       0.13402,
+       0.13172
+      ],
+      "steps_per_block": 1000
+     },
+     "ratio_to_reference_200_bone_chain": {
+      "frame_step_all_bones_keyed": 0.322,
+      "full_reevaluation_step": 0.445
+     }
+    },
+    "with_meshes": {
+     "objects_in_depsgraph": [
+      "MX BIPED Light",
+      "MX RIG BIPED Light"
+     ],
+     "drag_step": {
+      "median_ms": 0.09989,
+      "min_ms": 0.09946,
+      "max_ms": 0.10243,
+      "spread_percent": 3.0,
+      "blocks_ms": [
+       0.09946,
+       0.10243,
+       0.09989,
+       0.10155,
+       0.09958
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.14996,
+      "min_ms": 0.14876,
+      "max_ms": 0.15062,
+      "spread_percent": 1.2,
+      "blocks_ms": [
+       0.15062,
+       0.14876,
+       0.14996,
+       0.15056,
+       0.14892
+      ],
+      "steps_per_block": 1000
+     },
+     "mesh_check": {
+      "evaluated_vertices": 134,
+      "max_vertex_move_between_frame_1_and_21_mm": 881.963
+     }
+    },
+    "with_meshes_armature_modifier_only": {
+     "objects_in_depsgraph": [
+      "MX BIPED Light",
+      "MX RIG BIPED Light"
+     ],
+     "drag_step": {
+      "median_ms": 0.10109,
+      "min_ms": 0.10037,
+      "max_ms": 0.10165,
+      "spread_percent": 1.3,
+      "blocks_ms": [
+       0.10109,
+       0.10165,
+       0.10037,
+       0.10127,
+       0.10062
+      ],
+      "steps_per_block": 500
+     },
+     "frame_step_all_bones_keyed": {
+      "median_ms": 0.14918,
+      "min_ms": 0.14851,
+      "max_ms": 0.14951,
+      "spread_percent": 0.7,
+      "blocks_ms": [
+       0.14851,
+       0.14851,
+       0.14918,
+       0.14936,
+       0.14951
+      ],
+      "steps_per_block": 1000
+     },
+     "mesh_check": {
+      "evaluated_vertices": 134,
+      "max_vertex_move_between_frame_1_and_21_mm": 881.963
+     }
+    }
+   }
+  ]
+ },
+ "run_seconds": 16.3
+}

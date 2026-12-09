@@ -1,0 +1,10 @@
+{
+ "kind": "arm_twist",
+ "twist": {
+  "twist_deg_first_half_then_lower_half_of_DEF-forearm": [
+   0.0,
+   15.0
+  ],
+  "upper_twist_lower_half_rel_to_first_half_when_next_bone_turned_30_about_its_Y": 15.0
+ }
+}

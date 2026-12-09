@@ -1,0 +1,8 @@
+onoff_cloudrig__leg_single on operators/types: ['POSE_OT_cloudrig_snap_bake', 'POSE_OT_cloudrig_toggle_ikfk_bake', 'POSE_OT_cloudrig_switch_parent_bake', 'POSE_OT_cloudrig_keyframe_all_settings', 'POSE_OT_armature_reset'] ['CLOUDRIG_PT_collections_filter', 'CLOUDRIG_PT_collections_sidebar', 'CLOUDRIG_PT_hotkeys_panel', 'CLOUDRIG_PT_rig_component', 'CLOUDRIG_PT_settings'] | off: [] []
+  obj.cloudrig prop on/off True False bonecoll cloudrig_info on/off True False collections visible at load equal True
+  variant ik deform on vs off: mm 0.0 deg 0.0 scale 0.0 collections equal True
+  variant fk deform on vs off: mm 0.0 deg 0.0 scale 0.0 collections equal True
+onoff_cloudrig__biped_light on operators/types: ['POSE_OT_cloudrig_snap_bake', 'POSE_OT_cloudrig_toggle_ikfk_bake', 'POSE_OT_cloudrig_switch_parent_bake', 'POSE_OT_cloudrig_keyframe_all_settings', 'POSE_OT_armature_reset'] ['CLOUDRIG_PT_collections_filter', 'CLOUDRIG_PT_collections_sidebar', 'CLOUDRIG_PT_hotkeys_panel', 'CLOUDRIG_PT_rig_component', 'CLOUDRIG_PT_settings'] | off: [] []
+  obj.cloudrig prop on/off True False bonecoll cloudrig_info on/off True False collections visible at load equal True
+  variant ik deform on vs off: mm 0.0 deg 0.0 scale 0.0 collections equal True
+  variant fk deform on vs off: mm 0.0 deg 0.0 scale 0.0 collections equal True

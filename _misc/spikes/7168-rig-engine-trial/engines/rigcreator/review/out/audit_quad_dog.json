@@ -1,0 +1,21 @@
+{
+ "file": "<rigs>/rigcreator__quad_dog.blend",
+ "group_registered": false,
+ "armatures": {
+  "RC RIG QUAD Dog": {
+   "bones": 76,
+   "drivers": 0,
+   "driven_missing": [],
+   "var_unresolved": 0,
+   "is_valid": 0,
+   "driven_missing_n": 0,
+   "missing_detail": {},
+   "stored_group": null,
+   "constraint_state": {}
+  }
+ },
+ "collections": [
+  "RC QUAD Dog",
+  "RC QUAD Dog shapes"
+ ]
+}

@@ -1,0 +1,324 @@
+{
+ "id": "rigcreator__biped_light",
+ "armature": "RC RIG BIPED Light",
+ "meshes": null,
+ "n_controls": null,
+ "variants": [
+  {
+   "name": "ik",
+   "drag": 11,
+   "set": [
+    {
+     "path": "RGC_Armature_GrupsProps[0].arm_ik_fk_L",
+     "value": 1.0
+    },
+    {
+     "path": "RGC_Armature_GrupsProps[0].arm_ik_fk_R",
+     "value": 1.0
+    },
+    {
+     "path": "RGC_Armature_GrupsProps[0].leg_ik_fk_L",
+     "value": 1.0
+    },
+    {
+     "path": "RGC_Armature_GrupsProps[0].leg_ik_fk_R",
+     "value": 1.0
+    },
+    {
+     "path": "RGC_Armature_GrupsProps[0].arm_rot_L",
+     "value": true
+    },
+    {
+     "path": "RGC_Armature_GrupsProps[0].arm_rot_R",
+     "value": true
+    },
+    {
+     "path": "RGC_Armature_GrupsProps[0].leg_rot_L",
+     "value": true
+    },
+    {
+     "path": "RGC_Armature_GrupsProps[0].leg_rot_R",
+     "value": true
+    }
+   ],
+   "controls": [
+    {
+     "bone": "Root_move",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.05
+    },
+    {
+     "bone": "hips",
+     "channel": "rotation",
+     "axis": "Y",
+     "amount": -15
+    },
+    {
+     "bone": "rot_spine_UP.002",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 15
+    },
+    {
+     "bone": "neck",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "head",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "shoulder_L",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 15
+    },
+    {
+     "bone": "shoulder_R",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 15
+    },
+    {
+     "bone": "ik_arm_L.003",
+     "channel": "location",
+     "axis": "Y",
+     "amount": -0.15
+    },
+    {
+     "bone": "ik_arm_R.003",
+     "channel": "location",
+     "axis": "Y",
+     "amount": -0.15
+    },
+    {
+     "bone": "ik_arm_L.003",
+     "channel": "rotation",
+     "axis": "Y",
+     "amount": 25
+    },
+    {
+     "bone": "ik_arm_R.003",
+     "channel": "rotation",
+     "axis": "Y",
+     "amount": -25
+    },
+    {
+     "bone": "ik_leg_L",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.15
+    },
+    {
+     "bone": "ik_leg_R",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.1
+    },
+    {
+     "bone": "ik_leg_L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": -25
+    },
+    {
+     "bone": "rot_feet_L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "rot_feet_R",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "rot_ik_leg_L",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "polearm_L",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "polearm_R",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "poleleg_L",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    },
+    {
+     "bone": "poleleg_R",
+     "channel": "location",
+     "axis": "X",
+     "amount": 0.1
+    }
+   ]
+  },
+  {
+   "name": "fk",
+   "drag": 0,
+   "set": [
+    {
+     "path": "RGC_Armature_GrupsProps[0].arm_ik_fk_L",
+     "value": 0.0
+    },
+    {
+     "path": "RGC_Armature_GrupsProps[0].arm_ik_fk_R",
+     "value": 0.0
+    },
+    {
+     "path": "RGC_Armature_GrupsProps[0].leg_ik_fk_L",
+     "value": 0.0
+    },
+    {
+     "path": "RGC_Armature_GrupsProps[0].leg_ik_fk_R",
+     "value": 0.0
+    }
+   ],
+   "controls": [
+    {
+     "bone": "Root_move",
+     "channel": "location",
+     "axis": "Z",
+     "amount": 0.05
+    },
+    {
+     "bone": "hips",
+     "channel": "rotation",
+     "axis": "Y",
+     "amount": -15
+    },
+    {
+     "bone": "rot_spine_UP.002",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 15
+    },
+    {
+     "bone": "neck",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "head",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "shoulder_L",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 15
+    },
+    {
+     "bone": "shoulder_R",
+     "channel": "rotation",
+     "axis": "Z",
+     "amount": 15
+    },
+    {
+     "bone": "fk_arm_L.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "fk_arm_L.002",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "fk_arm_L.003",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "fk_arm_R.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "fk_arm_R.002",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "fk_arm_R.003",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "fk_leg_L.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "fk_leg_L.002",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "fk_leg_L.003",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "fk_leg_L.004",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "fk_leg_R.001",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    },
+    {
+     "bone": "fk_leg_R.002",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 40
+    },
+    {
+     "bone": "fk_leg_R.003",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 20
+    },
+    {
+     "bone": "fk_leg_R.004",
+     "channel": "rotation",
+     "axis": "X",
+     "amount": 30
+    }
+   ]
+  }
+ ]
+}

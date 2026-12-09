@@ -1,0 +1,17 @@
+{"part": "spine_ctrl", "format": 2,
+ "doc": "Reviewer's part: spine with torso / hips / chest controls. spine_1 rides the hips control, spine_2 stretches to the chest control, spine_3 copies the chest control. The cheapest spine an animator would accept as 'IK-like' (move the chest, the middle follows).",
+ "landmarks": ["p0", "p1", "p2", "p3"], "sockets": {"base": "parent of the torso control"},
+ "derive": {"wx": "V(1,0,0)"},
+ "bones": [
+  {"name": "root", "shared": true, "head": "ground(p0)", "tail": "ground(p0) + V(0,0.1,0)", "parent": null, "x": "wx", "coll": "Controls"},
+  {"name": "torso", "head": "p0 + V(0,0,0.06)", "tail": "p0 + V(0,0.25,0.06)", "parent": "@base", "x": "wx", "coll": "Controls"},
+  {"name": "hips", "head": "p1", "tail": "p0", "parent": "torso", "x": "wx", "coll": "Controls"},
+  {"name": "chest", "head": "p2", "tail": "p3", "parent": "torso", "x": "wx", "coll": "Controls"},
+  {"name": "spine_1", "head": "p0", "tail": "p1", "parent": "hips", "deform": true, "x": "wx", "coll": "Deform"},
+  {"name": "spine_2", "head": "p1", "tail": "p2", "parent": "spine_1", "connect": true, "deform": true, "x": "wx", "coll": "Deform"},
+  {"name": "spine_3", "head": "p2", "tail": "p3", "parent": "spine_2", "deform": true, "x": "wx", "coll": "Deform"}
+ ],
+ "constraints": [
+  {"bone": "spine_2", "type": "STRETCH_TO", "name": "to_chest", "subtarget": "chest"},
+  {"bone": "spine_3", "type": "COPY_TRANSFORMS", "name": "chest", "subtarget": "chest"}
+ ]}

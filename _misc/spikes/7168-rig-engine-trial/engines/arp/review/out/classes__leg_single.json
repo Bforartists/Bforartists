@@ -1,0 +1,130 @@
+{
+ "_trimmed": "Trimmed before publication: bulky raw data or add-on rig structure removed, see README.md 'Not included'. Removed blocks are replaced by their item count and the sha256 of the block as canonical JSON (json.dumps(block, sort_keys=True, separators=(',', ':'))). All other keys are unchanged.",
+ "n_ref": 21,
+ "by_visible_collection": {
+  "control": {
+   "count": 14,
+   "names": {
+    "trimmed": "bone names",
+    "n": 14,
+    "sha256": "3f2aeca95501efb067fe92e8cd1f2b262c2dc095a8d242fd4f744e84a4bbc294"
+   }
+  },
+  "hidden+deform": {
+   "count": 6,
+   "names": {
+    "trimmed": "bone names",
+    "n": 6,
+    "sha256": "57b3b0a2afe586d8b9e4c94813e1db8aa91e60e7c64e8f0792c20d5c6f19629a"
+   }
+  },
+  "control+deform": {
+   "count": 15,
+   "names": {
+    "trimmed": "bone names",
+    "n": 15,
+    "sha256": "7149e8076368ea0d4672ab8257bbddb864d4d20e3cec3cb895ee8169f7fb18d7"
+   }
+  },
+  "hidden": {
+   "count": 29,
+   "names": {
+    "trimmed": "bone names",
+    "n": 29,
+    "sha256": "e4975d6ad83bbcfa1aaa5f4a556547bd47565af9c360698352b16edf3601205f"
+   }
+  }
+ },
+ "by_c_prefix": {
+  "control": {
+   "count": 24,
+   "names": {
+    "trimmed": "bone names",
+    "n": 24,
+    "sha256": "5d975aab5c81fe0798e777190283ae7576eab276f4fa80d93c5cf27e204cc045"
+   }
+  },
+  "other+deform": {
+   "count": 6,
+   "names": {
+    "trimmed": "bone names",
+    "n": 6,
+    "sha256": "57b3b0a2afe586d8b9e4c94813e1db8aa91e60e7c64e8f0792c20d5c6f19629a"
+   }
+  },
+  "control+deform": {
+   "count": 15,
+   "names": {
+    "trimmed": "bone names",
+    "n": 15,
+    "sha256": "7149e8076368ea0d4672ab8257bbddb864d4d20e3cec3cb895ee8169f7fb18d7"
+   }
+  },
+  "other": {
+   "count": 19,
+   "names": {
+    "trimmed": "bone names",
+    "n": 19,
+    "sha256": "72f2d5dca12606028599f25f77bae897c291d5d572c4b040dda49d9eccb5f469"
+   }
+  }
+ },
+ "by_shape": {
+  "shape": {
+   "count": 14,
+   "names": {
+    "trimmed": "bone names",
+    "n": 14,
+    "sha256": "3f2aeca95501efb067fe92e8cd1f2b262c2dc095a8d242fd4f744e84a4bbc294"
+   }
+  },
+  "noshape+deform": {
+   "count": 6,
+   "names": {
+    "trimmed": "bone names",
+    "n": 6,
+    "sha256": "57b3b0a2afe586d8b9e4c94813e1db8aa91e60e7c64e8f0792c20d5c6f19629a"
+   }
+  },
+  "shape+deform": {
+   "count": 15,
+   "names": {
+    "trimmed": "bone names",
+    "n": 15,
+    "sha256": "7149e8076368ea0d4672ab8257bbddb864d4d20e3cec3cb895ee8169f7fb18d7"
+   }
+  },
+  "noshape": {
+   "count": 29,
+   "names": {
+    "trimmed": "bone names",
+    "n": 29,
+    "sha256": "e4975d6ad83bbcfa1aaa5f4a556547bd47565af9c360698352b16edf3601205f"
+   }
+  }
+ },
+ "collections": {
+  "Main": true,
+  "Secondary": true,
+  "Deform": false,
+  "Reference": false,
+  "body_mid": true,
+  "internal": true,
+  "color_body.l": false,
+  "color_body.r": false,
+  "color_body.x": false,
+  "mch_01": false,
+  "mch_base": false,
+  "mch_cs_transf": false,
+  "mch_fk": false,
+  "mch_ik": false,
+  "mch_ik_nostr": false,
+  "mch_stretch": false,
+  "mch_twist": false
+ },
+ "rows": {
+  "trimmed": "per-bone rows (bone, deform, custom shape, collections, constraint count)",
+  "n": 85,
+  "sha256": "961def1a0a74fc9f2baf8482e03227fcaad0c6ddde6bb5942d816e0f638a6970"
+ }
+}

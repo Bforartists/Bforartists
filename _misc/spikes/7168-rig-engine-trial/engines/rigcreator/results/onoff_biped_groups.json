@@ -1,0 +1,233 @@
+{
+ "rest_as_loaded": {
+  "face/other": {
+   "bones": 114,
+   "max_mm": 0.0,
+   "max_deg": 0.0,
+   "bones_over_1mm": 0
+  },
+  "leg": {
+   "bones": 8,
+   "max_mm": 0.13,
+   "max_deg": 0.35,
+   "bones_over_1mm": 0
+  },
+  "arm": {
+   "bones": 8,
+   "max_mm": 0.44,
+   "max_deg": 1.84,
+   "bones_over_1mm": 0
+  },
+  "shoulder": {
+   "bones": 4,
+   "max_mm": 0.0,
+   "max_deg": 0.0,
+   "bones_over_1mm": 0
+  },
+  "hand": {
+   "bones": 2,
+   "max_mm": 0.0,
+   "max_deg": 0.0,
+   "bones_over_1mm": 0
+  },
+  "fingers": {
+   "bones": 38,
+   "max_mm": 0.0,
+   "max_deg": 0.0,
+   "bones_over_1mm": 0
+  },
+  "spine": {
+   "bones": 8,
+   "max_mm": 0.0,
+   "max_deg": 0.0,
+   "bones_over_1mm": 0
+  },
+  "foot": {
+   "bones": 6,
+   "max_mm": 0.0,
+   "max_deg": 0.0,
+   "bones_over_1mm": 0
+  }
+ },
+ "rest_as_loaded_top5": [
+  [
+   "def_arm_DOWN_R.001",
+   0.4,
+   1.8
+  ],
+  [
+   "def_arm_DOWN_L.001",
+   0.4,
+   1.8
+  ],
+  [
+   "def_arm_UP_R.002",
+   0.2,
+   0.9
+  ],
+  [
+   "def_arm_UP_L.002",
+   0.2,
+   0.9
+  ],
+  [
+   "def_arm_DOWN_R.002",
+   0.2,
+   1.1
+  ]
+ ],
+ "pose_ik": {
+  "face/other": {
+   "bones": 114,
+   "max_mm": 72.94,
+   "max_deg": 81.78,
+   "bones_over_1mm": 114
+  },
+  "leg": {
+   "bones": 8,
+   "max_mm": 229.15,
+   "max_deg": 35.45,
+   "bones_over_1mm": 6
+  },
+  "arm": {
+   "bones": 8,
+   "max_mm": 254.61,
+   "max_deg": 61.34,
+   "bones_over_1mm": 6
+  },
+  "shoulder": {
+   "bones": 4,
+   "max_mm": 0.0,
+   "max_deg": 0.0,
+   "bones_over_1mm": 0
+  },
+  "hand": {
+   "bones": 2,
+   "max_mm": 217.04,
+   "max_deg": 19.47,
+   "bones_over_1mm": 2
+  },
+  "fingers": {
+   "bones": 38,
+   "max_mm": 245.64,
+   "max_deg": 19.47,
+   "bones_over_1mm": 38
+  },
+  "spine": {
+   "bones": 8,
+   "max_mm": 23.59,
+   "max_deg": 15.0,
+   "bones_over_1mm": 1
+  },
+  "foot": {
+   "bones": 6,
+   "max_mm": 178.07,
+   "max_deg": 23.04,
+   "bones_over_1mm": 6
+  }
+ },
+ "pose_ik_top5": [
+  [
+   "def_arm_DOWN_R.001",
+   254.6,
+   24.5
+  ],
+  [
+   "def_pinky_R.004",
+   245.6,
+   19.5
+  ],
+  [
+   "def_ring_finger_R.004",
+   244.6,
+   19.5
+  ],
+  [
+   "def_middle_finger_R.004",
+   243.4,
+   19.5
+  ],
+  [
+   "def_pinky_R.003",
+   242.0,
+   19.5
+  ]
+ ],
+ "pose_fk": {
+  "face/other": {
+   "bones": 114,
+   "max_mm": 72.94,
+   "max_deg": 81.78,
+   "bones_over_1mm": 114
+  },
+  "leg": {
+   "bones": 8,
+   "max_mm": 0.0,
+   "max_deg": 0.0,
+   "bones_over_1mm": 0
+  },
+  "arm": {
+   "bones": 8,
+   "max_mm": 0.0,
+   "max_deg": 0.0,
+   "bones_over_1mm": 0
+  },
+  "shoulder": {
+   "bones": 4,
+   "max_mm": 0.0,
+   "max_deg": 0.0,
+   "bones_over_1mm": 0
+  },
+  "hand": {
+   "bones": 2,
+   "max_mm": 0.0,
+   "max_deg": 0.0,
+   "bones_over_1mm": 0
+  },
+  "fingers": {
+   "bones": 38,
+   "max_mm": 0.0,
+   "max_deg": 0.0,
+   "bones_over_1mm": 0
+  },
+  "spine": {
+   "bones": 8,
+   "max_mm": 23.59,
+   "max_deg": 15.0,
+   "bones_over_1mm": 1
+  },
+  "foot": {
+   "bones": 6,
+   "max_mm": 0.0,
+   "max_deg": 0.0,
+   "bones_over_1mm": 0
+  }
+ },
+ "pose_fk_top5": [
+  [
+   "def_subeyebrows_L.003",
+   72.9,
+   15.0
+  ],
+  [
+   "def_subeyebrows_R.003",
+   72.9,
+   15.0
+  ],
+  [
+   "def_subeyebrows_R.002",
+   69.8,
+   15.0
+  ],
+  [
+   "def_subeyebrows_L.002",
+   69.8,
+   15.0
+  ],
+  [
+   "def_subeyebrows_L.001",
+   64.6,
+   15.0
+  ]
+ ]
+}

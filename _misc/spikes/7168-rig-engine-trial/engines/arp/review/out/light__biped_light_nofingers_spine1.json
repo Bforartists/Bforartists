@@ -1,0 +1,90 @@
+{
+ "before": {
+  "bones": 338,
+  "deform": 72,
+  "ref": 65,
+  "constraints": 256,
+  "ik": 8,
+  "drivers": 194,
+  "bbone_bones": 18
+ },
+ "before_hops": {
+  "max": 7,
+  "median": 5.0,
+  "over4": 54,
+  "n_deform": 72,
+  "hist": {
+   "0": 7,
+   "1": 4,
+   "2": 1,
+   "4": 6,
+   "5": 24,
+   "6": 22,
+   "7": 8
+  }
+ },
+ "steps": [
+  {
+   "change": "hand_ref.l:thumb=0,index=0,middle=0,ring=0,pinky=0",
+   "result": "{'FINISHED'}",
+   "error": null
+  },
+  {
+   "change": "hand_ref.r:thumb=0,index=0,middle=0,ring=0,pinky=0",
+   "result": "{'FINISHED'}",
+   "error": null
+  },
+  {
+   "change": "root_ref.x:spine_count=1",
+   "result": "{'FINISHED'}",
+   "error": null
+  }
+ ],
+ "press": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 299.3
+ },
+ "after": {
+  "bones": 203,
+  "deform": 32,
+  "ref": 25,
+  "constraints": 209,
+  "ik": 8,
+  "drivers": 184,
+  "bbone_bones": 17
+ },
+ "after_hops": {
+  "max": 7,
+  "median": 6.0,
+  "over4": 20,
+  "n_deform": 32,
+  "hist": {
+   "0": 3,
+   "1": 6,
+   "2": 1,
+   "4": 2,
+   "5": 2,
+   "6": 10,
+   "7": 8
+  },
+  "worst_bone": "arm_stretch.l",
+  "worst_path": [
+   "arm_stretch.l",
+   "-cns(COPY_LOCATION)-> arm_twist.l",
+   "-cns(LOCKED_TRACK)-> shoulder_pole.l",
+   "-parent()-> shoulder_track_pole.l",
+   "-cns(DAMPED_TRACK)-> c_stretch_arm.l",
+   "-parent()-> arm.l",
+   "-cns(COPY_ROTATION)-> arm_ik.l",
+   "-cns(COPY_TRANSFORMS)-> arm_ik_nostr.l",
+   "-ik_chain(IK)-> c_hand_ik.l",
+   "-cns(CHILD_OF)-> c_traj"
+  ]
+ },
+ "after_classes": {
+  "other": 146,
+  "deform": 32,
+  "reference": 25
+ }
+}

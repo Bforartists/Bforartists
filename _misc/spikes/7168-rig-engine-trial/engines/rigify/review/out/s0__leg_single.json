@@ -1,0 +1,161 @@
+{
+ "file": "<rigs>/rigify__leg_single.blend",
+ "as_saved": {
+  "size": {
+   "bones": 49,
+   "deform": 6,
+   "bendy_deform": 4,
+   "by_purpose": {
+    "control": 17,
+    "ORG": 5,
+    "MCH": 20,
+    "VIS": 1,
+    "DEF": 6
+   },
+   "constraints": 50,
+   "constraints_by_type": {
+    "COPY_TRANSFORMS": 19,
+    "STRETCH_TO": 6,
+    "COPY_SCALE": 5,
+    "COPY_ROTATION": 5,
+    "DAMPED_TRACK": 4,
+    "COPY_LOCATION": 3,
+    "LIMIT_ROTATION": 3,
+    "IK": 2,
+    "ARMATURE": 2,
+    "LIMIT_DISTANCE": 1
+   },
+   "drivers": 19,
+   "custom_props": 9
+  },
+  "hops": {
+   "max": 9,
+   "median": 9.0,
+   "over_4": 6,
+   "deform": 6,
+   "histogram": {
+    "9": 6
+   },
+   "deepest_bone": "DEF-thigh.L",
+   "deepest_path_counted_hops": [
+    "DEF-thigh.L -[STRETCH_TO]-> thigh_tweak.L.001",
+    "MCH-thigh_tweak.L.001 -[COPY_TRANSFORMS]-> thigh_tweak.L",
+    "MCH-thigh_tweak.L -[COPY_LOCATION]-> ORG-thigh.L",
+    "ORG-thigh.L -[COPY_TRANSFORMS]-> thigh_ik.L",
+    "thigh_ik.L -[ik:IK.001(chain)]-> thigh_ik_target.L",
+    "MCH-thigh_ik_target.parent.L -[ARMATURE]-> MCH-thigh_ik_target.L",
+    "MCH-thigh_ik_target.L -[COPY_LOCATION]-> MCH-foot_roll.L",
+    "MCH-heel.02_rock2.L -[COPY_ROTATION]-> foot_heel_ik.L",
+    "MCH-foot_ik.parent.L -[ARMATURE]-> root"
+   ],
+   "cycle_hits": 0
+  },
+  "d1": {
+   "max": 20,
+   "median": 17.5,
+   "ops_in_rig": 346
+  }
+ },
+ "file_facts": {
+  "non_quaternion_rotation_modes": {
+   "foot_tweak.L": "ZXY",
+   "shin_tweak.L": "ZXY",
+   "shin_tweak.L.001": "ZXY",
+   "thigh_tweak.L.001": "ZXY",
+   "thigh_ik.L": "ZXY",
+   "thigh_tweak.L": "ZXY",
+   "foot_heel_ik.L": "ZXY"
+  },
+  "deform_bbone_segments": {
+   "DEF-thigh.L": 10,
+   "DEF-thigh.L.001": 10,
+   "DEF-shin.L": 10,
+   "DEF-shin.L.001": 10,
+   "DEF-foot.L": 1,
+   "DEF-toe.L": 1
+  },
+  "texts": [
+   "RIG LEG Single_ui.py"
+  ],
+  "metarig_types": "add-on off"
+ },
+ "metarig_types": {
+  "thigh.L": "limbs.leg"
+ },
+ "after_one_press": {
+  "op": "{'FINISHED'}",
+  "ms": 30.8,
+  "same_object": true,
+  "size": {
+   "bones": 49,
+   "deform": 6,
+   "bendy_deform": 4,
+   "by_purpose": {
+    "control": 17,
+    "ORG": 5,
+    "MCH": 20,
+    "VIS": 1,
+    "DEF": 6
+   },
+   "constraints": 50,
+   "constraints_by_type": {
+    "COPY_TRANSFORMS": 19,
+    "STRETCH_TO": 6,
+    "COPY_SCALE": 5,
+    "COPY_ROTATION": 5,
+    "DAMPED_TRACK": 4,
+    "COPY_LOCATION": 3,
+    "LIMIT_ROTATION": 3,
+    "IK": 2,
+    "ARMATURE": 2,
+    "LIMIT_DISTANCE": 1
+   },
+   "drivers": 19,
+   "custom_props": 9
+  },
+  "hops": {
+   "max": 9,
+   "median": 9.0,
+   "over_4": 6,
+   "deform": 6,
+   "histogram": {
+    "9": 6
+   },
+   "deepest_bone": "DEF-thigh.L",
+   "deepest_path_counted_hops": [
+    "DEF-thigh.L -[STRETCH_TO]-> thigh_tweak.L.001",
+    "MCH-thigh_tweak.L.001 -[COPY_TRANSFORMS]-> thigh_tweak.L",
+    "MCH-thigh_tweak.L -[COPY_LOCATION]-> ORG-thigh.L",
+    "ORG-thigh.L -[COPY_TRANSFORMS]-> thigh_ik.L",
+    "thigh_ik.L -[ik:IK.001(chain)]-> thigh_ik_target.L",
+    "MCH-thigh_ik_target.parent.L -[ARMATURE]-> MCH-thigh_ik_target.L",
+    "MCH-thigh_ik_target.L -[COPY_LOCATION]-> MCH-foot_roll.L",
+    "MCH-heel.02_rock2.L -[COPY_ROTATION]-> foot_heel_ik.L",
+    "MCH-foot_ik.parent.L -[ARMATURE]-> root"
+   ],
+   "cycle_hits": 0
+  },
+  "d1": {
+   "max": 20,
+   "median": 17.5,
+   "ops_in_rig": 346
+  },
+  "non_quaternion_rotation_modes": {
+   "foot_tweak.L": "ZXY",
+   "shin_tweak.L": "ZXY",
+   "shin_tweak.L.001": "ZXY",
+   "thigh_tweak.L.001": "ZXY",
+   "thigh_ik.L": "ZXY",
+   "thigh_tweak.L": "ZXY",
+   "foot_heel_ik.L": "ZXY"
+  },
+  "deform_bbone_segments": {
+   "DEF-thigh.L": 10,
+   "DEF-thigh.L.001": 10,
+   "DEF-shin.L": 10,
+   "DEF-shin.L.001": 10,
+   "DEF-foot.L": 1,
+   "DEF-toe.L": 1
+  }
+ }
+}

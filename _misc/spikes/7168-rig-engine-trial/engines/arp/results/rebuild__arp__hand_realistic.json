@@ -1,0 +1,261 @@
+{
+ "id": "arp__hand_realistic",
+ "steps": [
+  {
+   "ik__keyed_props": {
+    "action": "ARP RIG Hand - RealisticAction",
+    "users_before": 1,
+    "fake_user_before": false,
+    "fcurves_before": 55,
+    "result": "{'FINISHED'}",
+    "error": null,
+    "operator_ms": 119.5,
+    "same_object": true,
+    "action_assigned_after": true,
+    "action_users_after": 1,
+    "switch_before": {
+     "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": 0.0
+    },
+    "switch_after": {
+     "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": 0.0
+    },
+    "actions_in_saved_copy": [
+     "ARP RIG Hand - RealisticAction"
+    ],
+    "after_reassign_mm_deg": [
+     0.0001,
+     0.0
+    ],
+    "deform_names_missing_or_new": 0,
+    "mesh_max_move_mm_after_reassign": 0.002,
+    "weights_same": true,
+    "fcurves_total_unresolved": [
+     55,
+     0
+    ]
+   }
+  },
+  {
+   "ik__static_props": {
+    "action": "ARP RIG Hand - RealisticAction.001",
+    "users_before": 1,
+    "fake_user_before": false,
+    "fcurves_before": 54,
+    "result": "{'FINISHED'}",
+    "error": null,
+    "operator_ms": 134.7,
+    "same_object": true,
+    "action_assigned_after": true,
+    "action_users_after": 1,
+    "switch_before": {
+     "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": 0.0
+    },
+    "switch_after": {
+     "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": 0.0
+    },
+    "actions_in_saved_copy": [
+     "ARP RIG Hand - RealisticAction.001"
+    ],
+    "after_reassign_mm_deg": [
+     0.0001,
+     0.0
+    ],
+    "deform_names_missing_or_new": 0,
+    "mesh_max_move_mm_after_reassign": 0.002,
+    "weights_same": true,
+    "fcurves_total_unresolved": [
+     54,
+     0
+    ]
+   }
+  },
+  {
+   "fk__keyed_props": {
+    "action": "ARP RIG Hand - RealisticAction.002",
+    "users_before": 1,
+    "fake_user_before": false,
+    "fcurves_before": 55,
+    "result": "{'FINISHED'}",
+    "error": null,
+    "operator_ms": 128.4,
+    "same_object": true,
+    "action_assigned_after": true,
+    "action_users_after": 1,
+    "switch_before": {
+     "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": 1.0
+    },
+    "switch_after": {
+     "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": 1.0
+    },
+    "actions_in_saved_copy": [
+     "ARP RIG Hand - RealisticAction.002"
+    ],
+    "after_reassign_mm_deg": [
+     0.0,
+     0.0
+    ],
+    "deform_names_missing_or_new": 0,
+    "mesh_max_move_mm_after_reassign": 0.0,
+    "weights_same": true,
+    "fcurves_total_unresolved": [
+     55,
+     0
+    ]
+   }
+  },
+  {
+   "fk__static_props": {
+    "action": "ARP RIG Hand - RealisticAction.003",
+    "users_before": 1,
+    "fake_user_before": false,
+    "fcurves_before": 54,
+    "result": "{'FINISHED'}",
+    "error": null,
+    "operator_ms": 130.3,
+    "same_object": true,
+    "action_assigned_after": true,
+    "action_users_after": 1,
+    "switch_before": {
+     "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": 1.0
+    },
+    "switch_after": {
+     "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": 1.0
+    },
+    "actions_in_saved_copy": [
+     "ARP RIG Hand - RealisticAction.003"
+    ],
+    "after_reassign_mm_deg": [
+     0.0,
+     0.0
+    ],
+    "deform_names_missing_or_new": 0,
+    "mesh_max_move_mm_after_reassign": 0.0,
+    "weights_same": true,
+    "fcurves_total_unresolved": [
+     54,
+     0
+    ]
+   }
+  }
+ ],
+ "before": {
+  "bones": 102,
+  "deform": 25,
+  "constraints": 66,
+  "drivers": 43,
+  "ref_bones": [
+   "shoulder_ref.l",
+   "arm_ref.l",
+   "forearm_ref.l",
+   "hand_ref.l",
+   "pinky1_base_ref.l",
+   "pinky1_ref.l",
+   "pinky2_ref.l",
+   "pinky3_ref.l",
+   "ring1_base_ref.l",
+   "ring1_ref.l",
+   "ring2_ref.l",
+   "ring3_ref.l",
+   "middle1_base_ref.l",
+   "middle1_ref.l",
+   "middle2_ref.l",
+   "middle3_ref.l",
+   "index1_base_ref.l",
+   "index1_ref.l",
+   "index2_ref.l",
+   "index3_ref.l",
+   "thumb1_ref.l",
+   "thumb2_ref.l",
+   "thumb3_ref.l"
+  ]
+ },
+ "operator_ms_unchanged_rig": [
+  122.6,
+  118.6,
+  130.2
+ ],
+ "after_press": {
+  "bones": 102,
+  "deform": 25,
+  "constraints": 66,
+  "drivers": 43
+ },
+ "edit": {
+  "bone": "arm_ref.l",
+  "length_before_m": 0.04,
+  "length_after_m": 0.044,
+  "moved_children": 21
+ },
+ "edit_result": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "operator_ms": 127.2,
+  "same_object": true,
+  "action_assigned_after": true,
+  "action_users_after": 1,
+  "deform_names_same": true,
+  "rest_joint_move_mm_max": 4.0,
+  "rest_joints_moved_over_1mm": 23,
+  "actions_in_saved_copy": [
+   "ARP RIG Hand - RealisticAction.004"
+  ],
+  "posed_deform_diff_mm_deg_vs_before_edit": [
+   4.0183,
+   0.7252
+  ],
+  "deform_names_missing_or_new": 0,
+  "worst_bones_mm_deg": [
+   [
+    "forearm_stretch.l",
+    4.0,
+    0.7
+   ],
+   [
+    "arm_stretch.l",
+    2.0,
+    0.7
+   ],
+   [
+    "c_pinky3.l",
+    4.0,
+    0.0
+   ],
+   [
+    "c_pinky2.l",
+    4.0,
+    0.0
+   ],
+   [
+    "pinky1.l",
+    4.0,
+    0.0
+   ],
+   [
+    "index1.l",
+    4.0,
+    0.0
+   ]
+  ],
+  "weights_same_by_group_name": true,
+  "vertex_groups": {
+   "ARP Hand - Realistic": 25
+  },
+  "mesh_still_bound": [
+   [
+    "ARP Hand - Realistic",
+    [
+     [
+      "ARMATURE",
+      "ARP RIG Hand - Realistic"
+     ],
+     [
+      "MULTIRES",
+      null
+     ]
+    ],
+    "ARP RIG Hand - Realistic"
+   ]
+  ],
+  "posed_mesh_max_move_mm_vs_before_edit": 6.928
+ }
+}

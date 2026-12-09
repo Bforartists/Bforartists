@@ -1,0 +1,198 @@
+{
+ "id": "rigify__leg_single",
+ "threads": 1,
+ "threads_mode": "FIXED",
+ "bpy_threads_arg": [
+  "-t"
+ ],
+ "N_frame": 1000,
+ "N_drag": 500,
+ "blocks": 5,
+ "empty_scene_frame_set": {
+  "median_ms": 0.00353,
+  "min_ms": 0.00349,
+  "max_ms": 0.00364,
+  "blocks": [
+   0.00353,
+   0.00355,
+   0.00364,
+   0.00352,
+   0.00349
+  ]
+ },
+ "depsgraph_objects_isolated": [
+  "RIG LEG Single"
+ ],
+ "rig_no_action": {
+  "median_ms": 0.00349,
+  "min_ms": 0.00347,
+  "max_ms": 0.00353,
+  "blocks": [
+   0.00353,
+   0.00347,
+   0.00349,
+   0.00347,
+   0.00352
+  ]
+ },
+ "first_5_frame_set_after_keying_ms": [
+  1.2754,
+  0.165,
+  0.1389,
+  0.1236,
+  0.1164
+ ],
+ "eval_proof_config_keyed_deform_move_mm": 251.12,
+ "config_keyed": {
+  "median_ms": 0.11134,
+  "min_ms": 0.10994,
+  "max_ms": 0.1125,
+  "blocks": [
+   0.11105,
+   0.11191,
+   0.1125,
+   0.11134,
+   0.10994
+  ]
+ },
+ "all_bones_keyed": {
+  "median_ms": 0.25699,
+  "min_ms": 0.25051,
+  "max_ms": 0.25819,
+  "blocks": [
+   0.25814,
+   0.25699,
+   0.25051,
+   0.25689,
+   0.25819
+  ]
+ },
+ "depsgraph_objects_with_meshes": [
+  "RGF LEG Single",
+  "RIG LEG Single"
+ ],
+ "all_bones_keyed_meshes": {
+  "median_ms": 0.27445,
+  "min_ms": 0.27323,
+  "max_ms": 0.28013,
+  "blocks": [
+   0.28013,
+   0.27551,
+   0.27416,
+   0.27445,
+   0.27323
+  ]
+ },
+ "depsgraph_objects_nothing_hidden": 3,
+ "all_bones_keyed_novis": {
+  "median_ms": 0.28302,
+  "min_ms": 0.28079,
+  "max_ms": 0.28579,
+  "blocks": [
+   0.28229,
+   0.28079,
+   0.28579,
+   0.28302,
+   0.28398
+  ]
+ },
+ "drag_config": {
+  "median_ms": 0.18751,
+  "min_ms": 0.1851,
+  "max_ms": 0.1916,
+  "blocks": [
+   0.1851,
+   0.18703,
+   0.18966,
+   0.18751,
+   0.1916
+  ]
+ },
+ "drag_config_bone": "foot_ik.L",
+ "drag_leaf_bone": "ORG-heel.02.L",
+ "drag_root_bone": "root",
+ "drag_leaf": {
+  "median_ms": 0.18864,
+  "min_ms": 0.18698,
+  "max_ms": 0.19329,
+  "blocks": [
+   0.18721,
+   0.19329,
+   0.19005,
+   0.18864,
+   0.18698
+  ]
+ },
+ "drag_root": {
+  "median_ms": 0.19013,
+  "min_ms": 0.1878,
+  "max_ms": 0.19327,
+  "blocks": [
+   0.1878,
+   0.19327,
+   0.19068,
+   0.19008,
+   0.19013
+  ]
+ },
+ "full_tag": {
+  "median_ms": 0.18035,
+  "min_ms": 0.17853,
+  "max_ms": 0.18147,
+  "blocks": [
+   0.18035,
+   0.18147,
+   0.17893,
+   0.17853,
+   0.1804
+  ]
+ },
+ "ref20_frame": {
+  "median_ms": 0.02726,
+  "min_ms": 0.02683,
+  "max_ms": 0.02764,
+  "blocks": [
+   0.02726,
+   0.02764,
+   0.02683,
+   0.02751,
+   0.02726
+  ]
+ },
+ "ref20_full_tag": {
+  "median_ms": 0.02276,
+  "min_ms": 0.0227,
+  "max_ms": 0.02297,
+  "blocks": [
+   0.0228,
+   0.02271,
+   0.0227,
+   0.02297,
+   0.02276
+  ]
+ },
+ "ref200_frame": {
+  "median_ms": 0.23262,
+  "min_ms": 0.23067,
+  "max_ms": 0.23632,
+  "blocks": [
+   0.23148,
+   0.23374,
+   0.23262,
+   0.23632,
+   0.23067
+  ]
+ },
+ "ref200_full_tag": {
+  "median_ms": 0.18279,
+  "min_ms": 0.17845,
+  "max_ms": 0.18514,
+  "blocks": [
+   0.18514,
+   0.17845,
+   0.18402,
+   0.18279,
+   0.18206
+  ]
+ }
+}

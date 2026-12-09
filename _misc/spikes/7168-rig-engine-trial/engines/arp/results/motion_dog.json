@@ -1,0 +1,1038 @@
+{
+ "ik": [
+  {
+   "ctl": "c_root_master.x locZ -0.05",
+   "moved": {
+    "foot_dupli_001.l": {
+     "rot_deg_world": [
+      4.1,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      -4,
+      40
+     ]
+    },
+    "foot_dupli_001.r": {
+     "rot_deg_world": [
+      4.1,
+      -0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      -4,
+      40
+     ]
+    },
+    "leg_stretch.l": {
+     "rot_deg_world": [
+      6.9,
+      -0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      -12,
+      1
+     ]
+    },
+    "leg_stretch.r": {
+     "rot_deg_world": [
+      6.8,
+      0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      -12,
+      1
+     ]
+    },
+    "leg_stretch_dupli_001.l": {
+     "rot_deg_world": [
+      7.0,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      -17,
+      40
+     ]
+    },
+    "leg_stretch_dupli_001.r": {
+     "rot_deg_world": [
+      7.0,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      -17,
+      40
+     ]
+    },
+    "head.x": {
+     "rot_deg_world": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      50
+     ]
+    },
+    "spine_03.x": {
+     "rot_deg_world": [
+      -0.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      50
+     ]
+    },
+    "root.x": {
+     "rot_deg_world": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      50
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_spine_03.x rotX 15",
+   "moved": {
+    "leg_stretch_dupli_001.l": {
+     "rot_deg_world": [
+      -13.6,
+      -0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      25,
+      -4
+     ]
+    },
+    "leg_stretch_dupli_001.r": {
+     "rot_deg_world": [
+      -13.6,
+      0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      25,
+      -4
+     ]
+    },
+    "head.x": {
+     "rot_deg_world": [
+      15.0,
+      0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      -38,
+      -75
+     ]
+    },
+    "spine_03.x": {
+     "rot_deg_world": [
+      15.0,
+      0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_neck.x rotX 20",
+   "moved": {
+    "head.x": {
+     "rot_deg_world": [
+      20.0,
+      0.2,
+      0.2
+     ],
+     "move_mm": [
+      1,
+      -48,
+      -47
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_head.x rotX 20",
+   "moved": {
+    "head.x": {
+     "rot_deg_world": [
+      20.0,
+      -0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_foot_ik.l locZ 0.15",
+   "moved": {
+    "foot.l": {
+     "rot_deg_world": [
+      -0.0,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      150
+     ]
+    },
+    "leg_stretch.l": {
+     "rot_deg_world": [
+      -5.5,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      9,
+      148
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_foot_ik.l rotX -25",
+   "moved": {
+    "foot.l": {
+     "rot_deg_world": [
+      25.0,
+      0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_leg_pole.l locZ 0.1",
+   "moved": {
+    "leg_stretch.l": {
+     "rot_deg_world": [
+      0.0,
+      1.2,
+      -9.3
+     ],
+     "move_mm": [
+      5,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_toes_ik.l rotX 30",
+   "moved": {}
+  },
+  {
+   "ctl": "c_foot_ik.r locZ 0.15",
+   "moved": {
+    "foot.r": {
+     "rot_deg_world": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      150
+     ]
+    },
+    "leg_stretch.r": {
+     "rot_deg_world": [
+      -5.5,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      9,
+      148
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_foot_ik.r rotX -25",
+   "moved": {
+    "foot.r": {
+     "rot_deg_world": [
+      25.0,
+      -0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_leg_pole.r locZ 0.1",
+   "moved": {
+    "leg_stretch.r": {
+     "rot_deg_world": [
+      0.0,
+      -1.2,
+      9.3
+     ],
+     "move_mm": [
+      -5,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_toes_ik.r rotX 30",
+   "moved": {}
+  },
+  {
+   "ctl": "c_foot_ik_dupli_001.l locZ 0.15",
+   "moved": {
+    "foot_dupli_001.l": {
+     "rot_deg_world": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      150
+     ]
+    },
+    "leg_stretch_dupli_001.l": {
+     "rot_deg_world": [
+      -22.4,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      41,
+      141
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_foot_ik_dupli_001.l rotX -25",
+   "moved": {
+    "foot_dupli_001.l": {
+     "rot_deg_world": [
+      25.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_leg_pole_dupli_001.l locZ 0.1",
+   "moved": {
+    "leg_stretch_dupli_001.l": {
+     "rot_deg_world": [
+      0.0,
+      -1.6,
+      15.8
+     ],
+     "move_mm": [
+      -4,
+      -1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_toes_ik_dupli_001.l rotX 30",
+   "moved": {}
+  },
+  {
+   "ctl": "c_foot_ik_dupli_001.r locZ 0.15",
+   "moved": {
+    "foot_dupli_001.r": {
+     "rot_deg_world": [
+      -0.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      150
+     ]
+    },
+    "leg_stretch_dupli_001.r": {
+     "rot_deg_world": [
+      -22.4,
+      -0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      41,
+      141
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_foot_ik_dupli_001.r rotX -25",
+   "moved": {
+    "foot_dupli_001.r": {
+     "rot_deg_world": [
+      25.0,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_leg_pole_dupli_001.r locZ 0.1",
+   "moved": {
+    "leg_stretch_dupli_001.r": {
+     "rot_deg_world": [
+      0.0,
+      1.6,
+      -15.8
+     ],
+     "move_mm": [
+      4,
+      -1,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_toes_ik_dupli_001.r rotX 30",
+   "moved": {}
+  }
+ ],
+ "fk": [
+  {
+   "ctl": "c_root_master.x locZ -0.05",
+   "moved": {
+    "foot.l": {
+     "rot_deg_world": [
+      0.0,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      50
+     ]
+    },
+    "foot.r": {
+     "rot_deg_world": [
+      -0.0,
+      0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      50
+     ]
+    },
+    "foot_dupli_001.l": {
+     "rot_deg_world": [
+      -0.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      50
+     ]
+    },
+    "foot_dupli_001.r": {
+     "rot_deg_world": [
+      -0.0,
+      -0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      50
+     ]
+    },
+    "leg_stretch.l": {
+     "rot_deg_world": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      50
+     ]
+    },
+    "leg_stretch.r": {
+     "rot_deg_world": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      50
+     ]
+    },
+    "leg_stretch_dupli_001.l": {
+     "rot_deg_world": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      50
+     ]
+    },
+    "leg_stretch_dupli_001.r": {
+     "rot_deg_world": [
+      0.0,
+      -0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      50
+     ]
+    },
+    "head.x": {
+     "rot_deg_world": [
+      0.0,
+      0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      50
+     ]
+    },
+    "spine_03.x": {
+     "rot_deg_world": [
+      -0.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      50
+     ]
+    },
+    "root.x": {
+     "rot_deg_world": [
+      0.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      50
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_spine_03.x rotX 15",
+   "moved": {
+    "foot_dupli_001.l": {
+     "rot_deg_world": [
+      15.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      151,
+      2
+     ]
+    },
+    "foot_dupli_001.r": {
+     "rot_deg_world": [
+      15.0,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      151,
+      2
+     ]
+    },
+    "leg_stretch_dupli_001.l": {
+     "rot_deg_world": [
+      15.0,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      123,
+      -1
+     ]
+    },
+    "leg_stretch_dupli_001.r": {
+     "rot_deg_world": [
+      15.0,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      123,
+      -1
+     ]
+    },
+    "head.x": {
+     "rot_deg_world": [
+      15.0,
+      0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      -38,
+      -75
+     ]
+    },
+    "spine_03.x": {
+     "rot_deg_world": [
+      15.0,
+      0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_neck.x rotX 20",
+   "moved": {
+    "head.x": {
+     "rot_deg_world": [
+      20.0,
+      0.2,
+      0.2
+     ],
+     "move_mm": [
+      1,
+      -48,
+      -47
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_head.x rotX 20",
+   "moved": {
+    "head.x": {
+     "rot_deg_world": [
+      20.0,
+      -0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_thigh_fk.l rotZ -30",
+   "moved": {
+    "foot.l": {
+     "rot_deg_world": [
+      30.0,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      115,
+      92
+     ]
+    },
+    "leg_stretch.l": {
+     "rot_deg_world": [
+      30.0,
+      -0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      63,
+      86
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_leg_fk.l rotZ -40",
+   "moved": {
+    "foot.l": {
+     "rot_deg_world": [
+      40.0,
+      0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      68,
+      13
+     ]
+    },
+    "leg_stretch.l": {
+     "rot_deg_world": [
+      40.0,
+      -0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_foot_fk.l rotX -20",
+   "moved": {
+    "foot.l": {
+     "rot_deg_world": [
+      20.0,
+      0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_toes_fk.l rotX 30",
+   "moved": {}
+  },
+  {
+   "ctl": "c_thigh_fk.r rotZ 30",
+   "moved": {
+    "foot.r": {
+     "rot_deg_world": [
+      30.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      115,
+      92
+     ]
+    },
+    "leg_stretch.r": {
+     "rot_deg_world": [
+      30.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      63,
+      86
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_leg_fk.r rotZ 40",
+   "moved": {
+    "foot.r": {
+     "rot_deg_world": [
+      40.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      68,
+      13
+     ]
+    },
+    "leg_stretch.r": {
+     "rot_deg_world": [
+      40.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_foot_fk.r rotX -20",
+   "moved": {
+    "foot.r": {
+     "rot_deg_world": [
+      20.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_toes_fk.r rotX 30",
+   "moved": {}
+  },
+  {
+   "ctl": "c_thigh_fk_dupli_001.l rotZ 30",
+   "moved": {
+    "foot_dupli_001.l": {
+     "rot_deg_world": [
+      30.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      147,
+      27
+     ]
+    },
+    "leg_stretch_dupli_001.l": {
+     "rot_deg_world": [
+      30.0,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      93,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_leg_fk_dupli_001.l rotZ 40",
+   "moved": {
+    "foot_dupli_001.l": {
+     "rot_deg_world": [
+      40.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      70,
+      23
+     ]
+    },
+    "leg_stretch_dupli_001.l": {
+     "rot_deg_world": [
+      40.0,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_foot_fk_dupli_001.l rotX -20",
+   "moved": {
+    "foot_dupli_001.l": {
+     "rot_deg_world": [
+      20.0,
+      -0.0,
+      0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_toes_fk_dupli_001.l rotX 30",
+   "moved": {}
+  },
+  {
+   "ctl": "c_thigh_fk_dupli_001.r rotZ -30",
+   "moved": {
+    "foot_dupli_001.r": {
+     "rot_deg_world": [
+      30.0,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      147,
+      27
+     ]
+    },
+    "leg_stretch_dupli_001.r": {
+     "rot_deg_world": [
+      30.0,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      93,
+      14
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_leg_fk_dupli_001.r rotZ -40",
+   "moved": {
+    "foot_dupli_001.r": {
+     "rot_deg_world": [
+      40.0,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      70,
+      23
+     ]
+    },
+    "leg_stretch_dupli_001.r": {
+     "rot_deg_world": [
+      40.0,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_foot_fk_dupli_001.r rotX -20",
+   "moved": {
+    "foot_dupli_001.r": {
+     "rot_deg_world": [
+      20.0,
+      0.0,
+      -0.0
+     ],
+     "move_mm": [
+      0,
+      0,
+      0
+     ]
+    }
+   }
+  },
+  {
+   "ctl": "c_toes_fk_dupli_001.r rotX 30",
+   "moved": {}
+  }
+ ]
+}

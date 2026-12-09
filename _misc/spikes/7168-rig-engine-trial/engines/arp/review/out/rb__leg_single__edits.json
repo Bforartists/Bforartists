@@ -1,0 +1,157 @@
+{
+ "id": "arp__leg_single",
+ "case": "edits",
+ "variant": "ik",
+ "addon_enabled": true,
+ "enable_ms": 80.0,
+ "before": {
+  "counts": {
+   "bones": 85,
+   "deform": 21,
+   "ref": 21,
+   "constraints": 59,
+   "ik": 2,
+   "drivers": 53,
+   "bbone_bones": 7
+  },
+  "action": "ARP RIG LEG SingleAction",
+  "users": 1,
+  "fcurves": 13
+ },
+ "steps": [],
+ "edits": {
+  "rot_mode": [
+   "c_leg_pole.l",
+   "XYZ",
+   "QUATERNION"
+  ],
+  "shape_scale": "c_foot_roll_cursor.l",
+  "lock_rot_y": "c_foot_ik.l",
+  "bbone_segments": [
+   "leg_stretch.l",
+   1,
+   4
+  ],
+  "ik_stretch": [
+   "leg_ik.l",
+   0.9927141666412354,
+   0.37
+  ],
+  "deleted_constraint": [
+   "foot.l",
+   "locIK",
+   "COPY_LOCATION"
+  ],
+  "influence_changed": [
+   "c_foot_bank_01.l",
+   "Limit Rotation",
+   1.0,
+   0.42
+  ],
+  "driver_changed": [
+   "pose.bones[\"thigh.l\"].constraints[\"rotFK\"].influence",
+   0,
+   "var",
+   "var*0.5"
+  ]
+ },
+ "press": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 65.1
+ },
+ "kept_after_press": {
+  "rot_mode": "QUATERNION",
+  "shape_scale": [
+   1.0,
+   1.0,
+   1.0
+  ],
+  "lock_rot_y": true,
+  "bbone_segments": 1,
+  "ik_stretch": 0.993,
+  "deleted_constraint_back": false,
+  "influence": 0.42,
+  "driver_expr": "var*0.5",
+  "deleted_mech_bone_back": true,
+  "user_bone_kept": true
+ },
+ "after": {
+  "same_object": true,
+  "action_assigned": true,
+  "action_users": 1,
+  "counts": {
+   "bones": 86,
+   "deform": 22,
+   "ref": 21,
+   "constraints": 58,
+   "ik": 2,
+   "drivers": 52,
+   "bbone_bones": 7
+  },
+  "fcurves_total_unresolved": [
+   13,
+   0,
+   []
+  ],
+  "switch_at_f21_before_after": {
+   "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ]
+  },
+  "deform_gone": [],
+  "deform_new": [
+   "user_extra"
+  ],
+  "deform_pose_vs_before": {
+   "max_mm": 149.9551,
+   "max_deg": 9.4756,
+   "names_missing_or_new": [],
+   "n_missing_or_new": 0,
+   "worst": [
+    [
+     "foot.l",
+     149.955,
+     0
+    ],
+    [
+     "c_toes_middle2.l",
+     149.955,
+     0
+    ],
+    [
+     "c_toes_middle1.l",
+     149.955,
+     0
+    ],
+    [
+     "c_toes_middle3.l",
+     149.955,
+     0
+    ],
+    [
+     "c_toes_index1.l",
+     149.955,
+     0
+    ]
+   ]
+  },
+  "mesh_vs_before_f21_mm": null,
+  "weights": {
+   "ARP LEG Single": {
+    "entries_before": 374,
+    "entries_after": 374,
+    "changed": 0,
+    "groups_before": 18,
+    "groups_after": 18,
+    "groups_gone": [],
+    "groups_new": []
+   }
+  },
+  "actions_in_saved_copy": [
+   "ARP RIG LEG SingleAction"
+  ],
+  "rest_deform_joint_move_mm_max": 0.0
+ }
+}

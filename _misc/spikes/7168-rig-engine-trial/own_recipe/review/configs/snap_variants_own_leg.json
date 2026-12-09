@@ -1,0 +1,2 @@
+[{"name": "as_is (stretch off)", "set": []},
+ {"name": "stretch on (use_stretch True)", "set": [{"path": "pose.bones[\"ik_shin\"].constraints[\"IK\"].use_stretch", "value": true}]}]

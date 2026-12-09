@@ -1,0 +1,151 @@
+{
+ "armature": "own2r dleg",
+ "bones": 17,
+ "deform": 4,
+ "edge_counts": {
+  "parent": 16,
+  "constraint": 11,
+  "ik_chain": 2,
+  "driver_bone": 0,
+  "driver_prop": 4
+ },
+ "A_parents_dropped_edges": {
+  "max": 2,
+  "median": 1.5,
+  "example_deform": "DEF-shin",
+  "example_path": [
+   "DEF-shin",
+   "-constraint-> ik_shin",
+   "-constraint-> ik_hock"
+  ],
+  "cycles": []
+ },
+ "B_parents_free_hops": {
+  "max": 2,
+  "median": 2.0,
+  "example_deform": "DEF-thigh",
+  "example_path": [
+   "DEF-thigh",
+   "-constraint-> ik_thigh",
+   "-ik_chain-> ik_hock"
+  ],
+  "cycles": []
+ },
+ "B0_parents_free_no_ik_chain": {
+  "max": 2,
+  "median": 2.0,
+  "example_deform": "DEF-shin",
+  "example_path": [
+   "DEF-shin",
+   "-constraint-> ik_shin",
+   "-constraint-> ik_hock"
+  ],
+  "cycles": []
+ },
+ "C_eval_order_bones_edges": {
+  "max": 7,
+  "median": 5.5,
+  "example_deform": "DEF-toe",
+  "example_path": [
+   "DEF-toe",
+   "-parent-> DEF-tarsus",
+   "-parent-> DEF-shin",
+   "-constraint-> ik_shin",
+   "-constraint-> ik_hock",
+   "-parent-> ik_heel",
+   "-parent-> ik_foot",
+   "-parent-> root"
+  ],
+  "cycles": []
+ },
+ "C_ik_eval_order_bones_edges_with_ik_chain": {
+  "max": 8,
+  "median": 6.5,
+  "example_deform": "DEF-toe",
+  "example_path": [
+   "DEF-toe",
+   "-parent-> DEF-tarsus",
+   "-parent-> DEF-shin",
+   "-parent-> DEF-thigh",
+   "-constraint-> ik_thigh",
+   "-ik_chain-> ik_hock",
+   "-parent-> ik_heel",
+   "-parent-> ik_foot",
+   "-parent-> root"
+  ],
+  "cycles": []
+ },
+ "D_depsgraph": {
+  "ops_in_rig": 128,
+  "op_counts": {
+   "ARMATURE_EVAL": 1,
+   "BONE_CONSTRAINTS": 6,
+   "BONE_DONE": 17,
+   "BONE_LOCAL": 17,
+   "BONE_POSE_PARENT": 17,
+   "BONE_READY": 17,
+   "BONE_VISIBILITY": 17,
+   "COPY_ON_EVAL": 2,
+   "DRIVER": 4,
+   "HIERARCHY": 1,
+   "ID_PROPERTY": 1,
+   "INSTANCE": 1,
+   "INSTANCE_GEOMETRY": 1,
+   "LIGHT_LINKING_UPDATE": 1,
+   "OBJECT_BASE_FLAGS": 1,
+   "OBJECT_FROM_LAYER_ENTRY": 1,
+   "OBJECT_FROM_LAYER_EXIT": 1,
+   "PARAMETERS_ENTRY": 2,
+   "PARAMETERS_EVAL": 3,
+   "PARAMETERS_EXIT": 2,
+   "POSE_CLEANUP": 1,
+   "POSE_DONE": 1,
+   "POSE_IK_SOLVER": 1,
+   "POSE_INIT": 1,
+   "POSE_INIT_IK": 1,
+   "SHADING": 1,
+   "SHADING_DONE": 1,
+   "SYNCHRONIZE_TO_ORIGINAL": 1,
+   "TRANSFORM_EVAL": 1,
+   "TRANSFORM_FINAL": 1,
+   "TRANSFORM_INIT": 1,
+   "TRANSFORM_LOCAL": 1,
+   "TRANSFORM_SIMULATION_INIT": 1,
+   "VISIBILITY": 2
+  },
+  "D_cd_constraint_ik_driver_ops": {
+   "max": 6,
+   "median": 4.5,
+   "example_deform": "DEF-toe",
+   "example_chain": [
+    "BONE_CONSTRAINTS() @ik_shin",
+    "POSE_IK_SOLVER()",
+    "BONE_CONSTRAINTS() @DEF-thigh",
+    "BONE_CONSTRAINTS() @DEF-shin",
+    "BONE_CONSTRAINTS() @DEF-tarsus",
+    "BONE_CONSTRAINTS() @DEF-toe"
+   ],
+   "cycle_hits": 0
+  },
+  "D_ops_bone_eval_ops": {
+   "max": 12,
+   "median": 9.0,
+   "example_deform": "DEF-toe",
+   "example_chain": [
+    "BONE_POSE_PARENT() @root",
+    "BONE_POSE_PARENT() @ik_foot",
+    "BONE_POSE_PARENT() @ik_heel",
+    "BONE_POSE_PARENT() @ik_hock",
+    "POSE_IK_SOLVER()",
+    "BONE_CONSTRAINTS() @DEF-thigh",
+    "BONE_POSE_PARENT() @DEF-shin",
+    "BONE_CONSTRAINTS() @DEF-shin",
+    "BONE_POSE_PARENT() @DEF-tarsus",
+    "BONE_CONSTRAINTS() @DEF-tarsus",
+    "BONE_POSE_PARENT() @DEF-toe",
+    "BONE_CONSTRAINTS() @DEF-toe"
+   ],
+   "cycle_hits": 0
+  }
+ }
+}

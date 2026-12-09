@@ -1,0 +1,14 @@
+{"part": "finger_curl", "format": 2, "doc": "Reviewer's part: three FK deform joints plus one curl control whose X rotation is added to every joint.",
+ "landmarks": ["j0", "j1", "j2", "j3"], "sockets": {"hand": "parent of the first joint and the curl control"},
+ "derive": {"dirf": "norm(j3 - j0)", "hinge": "norm(cross(V(0,0,1), dirf))"},
+ "bones": [
+  {"name": "curl{s}", "head": "j0 + V(0,0,0.02)", "tail": "j3 + V(0,0,0.02)", "parent": "@hand", "coll": "Controls"},
+  {"name": "DEF-f1{s}", "head": "j0", "tail": "j1", "parent": "@hand", "deform": true, "coll": "FK"},
+  {"name": "DEF-f2{s}", "head": "j1", "tail": "j2", "parent": "DEF-f1{s}", "connect": true, "deform": true, "coll": "FK"},
+  {"name": "DEF-f3{s}", "head": "j2", "tail": "j3", "parent": "DEF-f2{s}", "connect": true, "deform": true, "coll": "FK"}
+ ],
+ "constraints": [
+  {"bone": "DEF-f1{s}", "type": "COPY_ROTATION", "name": "curl", "subtarget": "curl{s}", "set": {"use_x": true, "use_y": false, "use_z": false, "target_space": "LOCAL", "owner_space": "LOCAL", "mix_mode": "ADD"}},
+  {"bone": "DEF-f2{s}", "type": "COPY_ROTATION", "name": "curl", "subtarget": "curl{s}", "set": {"use_x": true, "use_y": false, "use_z": false, "target_space": "LOCAL", "owner_space": "LOCAL", "mix_mode": "ADD"}},
+  {"bone": "DEF-f3{s}", "type": "COPY_ROTATION", "name": "curl", "subtarget": "curl{s}", "set": {"use_x": true, "use_y": false, "use_z": false, "target_space": "LOCAL", "owner_space": "LOCAL", "mix_mode": "ADD"}}
+ ]}

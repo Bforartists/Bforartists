@@ -1,0 +1,40 @@
+{
+ "armature": "RC RIG QUAD Dog",
+ "bone_collections": {},
+ "bones_by_purpose": {
+  "body deform": 30,
+  "body control": 34,
+  "body mechanism": 12
+ },
+ "constraints_by_purpose": {
+  "body deform": 30,
+  "body control": 0,
+  "body mechanism": 8
+ },
+ "bendy_bones": 0,
+ "named_counts": {
+  "finger_deform": 0,
+  "toe_bones": 8,
+  "twist_like_def_UP_DOWN": 0,
+  "stretch_to_constraints": 0,
+  "ik_constraints": 4,
+  "armature_constraints": 0
+ },
+ "drivers_by_group_and_target": {},
+ "meshes": [
+  [
+   "RC QUAD Dog",
+   [
+    [
+     "ARMATURE",
+     true
+    ],
+    [
+     "SUBSURF",
+     false
+    ]
+   ],
+   590
+  ]
+ ]
+}

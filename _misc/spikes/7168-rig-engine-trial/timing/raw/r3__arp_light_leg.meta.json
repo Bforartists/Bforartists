@@ -1,0 +1,10 @@
+{
+ "round": 3,
+ "row": "arp_light_leg",
+ "pid": 49320,
+ "returncode": 0,
+ "wall_s": 28.7,
+ "cpu_percent_before": 6.6,
+ "started": "13:35:38",
+ "output_exists": true
+}

@@ -1,0 +1,155 @@
+{
+ "press1": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 581.3
+ },
+ "press2": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 574.9
+ },
+ "file_vs_press1_deform": {
+  "n_moved": 12,
+  "worst": [
+   [
+    "index1.l",
+    0.0,
+    0.056
+   ],
+   [
+    "neck.x",
+    0.0,
+    0.04
+   ],
+   [
+    "head.x",
+    0.0,
+    0.04
+   ],
+   [
+    "leg_stretch.l",
+    0.0,
+    0.04
+   ],
+   [
+    "leg_twist.l",
+    0.0,
+    0.04
+   ],
+   [
+    "leg_twist.r",
+    0.0,
+    0.04
+   ],
+   [
+    "middle1.l",
+    0.0,
+    0.04
+   ],
+   [
+    "c_index2.l",
+    0.0,
+    0.04
+   ],
+   [
+    "index1.r",
+    0.0,
+    0.04
+   ],
+   [
+    "c_index2.r",
+    0.0,
+    0.04
+   ],
+   [
+    "foot_heel_h.l",
+    0.0,
+    0.04
+   ],
+   [
+    "foot_heel_h.r",
+    0.0,
+    0.04
+   ]
+  ]
+ },
+ "press1_vs_press2_deform": {
+  "n_moved": 12,
+  "worst": [
+   [
+    "index1.l",
+    0.0,
+    0.056
+   ],
+   [
+    "neck.x",
+    0.0,
+    0.04
+   ],
+   [
+    "head.x",
+    0.0,
+    0.04
+   ],
+   [
+    "leg_stretch.l",
+    0.0,
+    0.04
+   ],
+   [
+    "leg_twist.l",
+    0.0,
+    0.04
+   ],
+   [
+    "leg_twist.r",
+    0.0,
+    0.04
+   ],
+   [
+    "middle1.l",
+    0.0,
+    0.04
+   ],
+   [
+    "c_index2.l",
+    0.0,
+    0.04
+   ],
+   [
+    "index1.r",
+    0.0,
+    0.04
+   ],
+   [
+    "c_index2.r",
+    0.0,
+    0.04
+   ],
+   [
+    "foot_heel_h.l",
+    0.0,
+    0.04
+   ],
+   [
+    "foot_heel_h.r",
+    0.0,
+    0.04
+   ]
+  ]
+ },
+ "file_vs_press1_all_bones": 55,
+ "weight_sum_of_moved_bones": {
+  "neck.x": 9.109,
+  "head.x": 61.294,
+  "index1.l": 3.058,
+  "middle1.l": 1.786,
+  "c_index2.l": 3.057,
+  "leg_stretch.l": 17.157,
+  "leg_twist.l": 16.683,
+  "index1.r": 3.058,
+  "c_index2.r": 3.057,
+  "leg_twist.r": 16.683
+ }
+}

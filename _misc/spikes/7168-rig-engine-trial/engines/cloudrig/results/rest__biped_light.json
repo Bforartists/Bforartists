@@ -1,0 +1,27 @@
+{
+ "as_saved": {
+  "max_deform_bone_head_or_tail_off_rest_mm": [
+   0.0025,
+   "DEF-Forearm_2.R"
+  ],
+  "max_bone_head_or_tail_off_rest_mm": [
+   0.54,
+   "DSP-IK-Spine"
+  ],
+  "max_vertex_off_rest_mm": 0.0366,
+  "mesh": "CLD BIPED Light"
+ },
+ "fk_mode": {
+  "max_deform_bone_head_or_tail_off_rest_mm": [
+   0.0026,
+   "DEF-Toes.R"
+  ],
+  "max_bone_head_or_tail_off_rest_mm": [
+   0.5331,
+   "DSP-IK-Spine"
+  ],
+  "max_vertex_off_rest_mm": 0.0371,
+  "mesh": "CLD BIPED Light"
+ },
+ "bones_rest_pose_nonzero": 0
+}

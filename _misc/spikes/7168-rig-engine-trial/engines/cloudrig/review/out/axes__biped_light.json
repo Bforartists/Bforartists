@@ -1,0 +1,1229 @@
+{
+ "axes": {
+  "CHST-Spine": {
+   "X": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "Y": [
+    0.0,
+    -0.04,
+    1.0
+   ],
+   "Z": [
+    0.0,
+    -1.0,
+    -0.04
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "FK-Chest": {
+   "X": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "Y": [
+    0.0,
+    -0.05,
+    1.0
+   ],
+   "Z": [
+    0.0,
+    -1.0,
+    -0.05
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "FK-Foot.L": {
+   "X": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "Y": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "Z": [
+    0.0,
+    -0.0,
+    1.0
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "FK-Foot.R": {
+   "X": [
+    1.0,
+    -0.0,
+    -0.0
+   ],
+   "Y": [
+    0.0,
+    1.0,
+    -0.0
+   ],
+   "Z": [
+    -0.0,
+    -0.0,
+    1.0
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "FK-Forearm.L": {
+   "X": [
+    -0.01,
+    -0.16,
+    -0.99
+   ],
+   "Y": [
+    1.0,
+    -0.07,
+    0.0
+   ],
+   "Z": [
+    -0.06,
+    -0.98,
+    0.17
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     true,
+     true
+    ],
+    false
+   ]
+  },
+  "FK-Forearm.R": {
+   "X": [
+    -0.01,
+    0.16,
+    0.99
+   ],
+   "Y": [
+    -1.0,
+    -0.07,
+    0.0
+   ],
+   "Z": [
+    0.06,
+    -0.98,
+    0.17
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     true,
+     true
+    ],
+    false
+   ]
+  },
+  "FK-Hand.L": {
+   "X": [
+    -0.0,
+    -0.17,
+    -0.99
+   ],
+   "Y": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "Z": [
+    -0.0,
+    -0.99,
+    0.17
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "FK-Hand.R": {
+   "X": [
+    -0.0,
+    0.17,
+    0.99
+   ],
+   "Y": [
+    -1.0,
+    0.0,
+    -0.0
+   ],
+   "Z": [
+    0.0,
+    -0.99,
+    0.17
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "FK-Head": {
+   "X": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "Y": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "Z": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "FK-Knee.L": {
+   "X": [
+    1.0,
+    0.1,
+    0.0
+   ],
+   "Y": [
+    -0.0,
+    0.07,
+    -1.0
+   ],
+   "Z": [
+    -0.1,
+    0.99,
+    0.07
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     true,
+     true
+    ],
+    false
+   ]
+  },
+  "FK-Knee.R": {
+   "X": [
+    1.0,
+    -0.1,
+    -0.0
+   ],
+   "Y": [
+    0.0,
+    0.07,
+    -1.0
+   ],
+   "Z": [
+    0.1,
+    0.99,
+    0.07
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     true,
+     true
+    ],
+    false
+   ]
+  },
+  "FK-Neck": {
+   "X": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "Y": [
+    0.0,
+    -0.09,
+    1.0
+   ],
+   "Z": [
+    0.0,
+    -1.0,
+    -0.09
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "FK-Shoulder.L": {
+   "X": [
+    -0.18,
+    -0.22,
+    -0.96
+   ],
+   "Y": [
+    0.98,
+    0.06,
+    -0.2
+   ],
+   "Z": [
+    0.1,
+    -0.97,
+    0.2
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "FK-Shoulder.R": {
+   "X": [
+    -0.18,
+    0.22,
+    0.96
+   ],
+   "Y": [
+    -0.98,
+    0.06,
+    -0.2
+   ],
+   "Z": [
+    -0.1,
+    -0.97,
+    0.2
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "FK-Spine": {
+   "X": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "Y": [
+    0.0,
+    -0.04,
+    1.0
+   ],
+   "Z": [
+    0.0,
+    -1.0,
+    -0.04
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "FK-Thigh.L": {
+   "X": [
+    1.0,
+    0.1,
+    0.0
+   ],
+   "Y": [
+    0.0,
+    -0.03,
+    -1.0
+   ],
+   "Z": [
+    -0.1,
+    0.99,
+    -0.03
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "FK-Thigh.R": {
+   "X": [
+    1.0,
+    -0.1,
+    -0.0
+   ],
+   "Y": [
+    -0.0,
+    -0.03,
+    -1.0
+   ],
+   "Z": [
+    0.1,
+    0.99,
+    -0.03
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "FK-Toes.L": {
+   "X": [
+    1.0,
+    0.0,
+    -0.04
+   ],
+   "Y": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "Z": [
+    -0.04,
+    0.0,
+    -1.0
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "FK-Toes.R": {
+   "X": [
+    1.0,
+    0.0,
+    0.04
+   ],
+   "Y": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "Z": [
+    0.04,
+    0.0,
+    -1.0
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "FK-UpperArm.L": {
+   "X": [
+    -0.01,
+    -0.16,
+    -0.99
+   ],
+   "Y": [
+    1.0,
+    0.04,
+    -0.02
+   ],
+   "Z": [
+    0.05,
+    -0.99,
+    0.16
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "FK-UpperArm.R": {
+   "X": [
+    -0.01,
+    0.16,
+    0.99
+   ],
+   "Y": [
+    -1.0,
+    0.04,
+    -0.02
+   ],
+   "Z": [
+    -0.05,
+    -0.99,
+    0.16
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "HIP-Spine": {
+   "X": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "Y": [
+    0.0,
+    0.03,
+    -1.0
+   ],
+   "Z": [
+    0.0,
+    1.0,
+    0.03
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "IK-Foot.L": {
+   "X": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "Y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "Z": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "IK-Foot.R": {
+   "X": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "Y": [
+    0.0,
+    1.0,
+    0.0
+   ],
+   "Z": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "IK-Hand.L": {
+   "X": [
+    0.0,
+    -0.17,
+    -0.99
+   ],
+   "Y": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "Z": [
+    0.0,
+    -0.99,
+    0.17
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "IK-Hand.R": {
+   "X": [
+    0.0,
+    0.17,
+    0.99
+   ],
+   "Y": [
+    -1.0,
+    0.0,
+    0.0
+   ],
+   "Z": [
+    0.0,
+    -0.99,
+    0.17
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  },
+  "POLE-Arm.L": {
+   "X": [
+    0.01,
+    0.16,
+    0.99
+   ],
+   "Y": [
+    0.0,
+    0.99,
+    -0.16
+   ],
+   "Z": [
+    -1.0,
+    0.01,
+    0.01
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true
+    ],
+    true
+   ]
+  },
+  "POLE-Arm.R": {
+   "X": [
+    0.01,
+    -0.16,
+    -0.99
+   ],
+   "Y": [
+    -0.0,
+    0.99,
+    -0.16
+   ],
+   "Z": [
+    1.0,
+    0.01,
+    0.01
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true
+    ],
+    true
+   ]
+  },
+  "POLE-Leg.L": {
+   "X": [
+    -1.0,
+    -0.1,
+    -0.0
+   ],
+   "Y": [
+    0.1,
+    -0.99,
+    -0.02
+   ],
+   "Z": [
+    0.0,
+    -0.02,
+    1.0
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true
+    ],
+    true
+   ]
+  },
+  "POLE-Leg.R": {
+   "X": [
+    -1.0,
+    0.1,
+    0.0
+   ],
+   "Y": [
+    -0.1,
+    -0.99,
+    -0.02
+   ],
+   "Z": [
+    -0.0,
+    -0.02,
+    1.0
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     true,
+     true,
+     true
+    ],
+    true
+   ]
+  },
+  "TORSO-Spine": {
+   "X": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "Y": [
+    0.0,
+    -0.04,
+    1.0
+   ],
+   "Z": [
+    0.0,
+    -1.0,
+    -0.04
+   ],
+   "rotation_mode": "XYZ",
+   "locks": [
+    [
+     false,
+     false,
+     false
+    ],
+    [
+     false,
+     false,
+     false
+    ],
+    false
+   ]
+  }
+ },
+ "effects": {
+  "ik": [
+   {
+    "control": "TORSO-Spine location Z 0.05",
+    "mm": 50.0018,
+    "deg": 8.9119,
+    "deform_moved": 28
+   },
+   {
+    "control": "HIP-Spine rotation Z 15",
+    "mm": 79.2881,
+    "deg": 15.0001,
+    "deform_moved": 15
+   },
+   {
+    "control": "CHST-Spine rotation X 15",
+    "mm": 98.0259,
+    "deg": 16.3899,
+    "deform_moved": 16
+   },
+   {
+    "control": "FK-Neck rotation X 20",
+    "mm": 31.377,
+    "deg": 20.0,
+    "deform_moved": 2
+   },
+   {
+    "control": "FK-Head rotation X 20",
+    "mm": 0.0038,
+    "deg": 20.0,
+    "deform_moved": 1
+   },
+   {
+    "control": "FK-Shoulder.L rotation Z 15",
+    "mm": 46.6612,
+    "deg": 14.9998,
+    "deform_moved": 6
+   },
+   {
+    "control": "FK-Shoulder.R rotation Z 15",
+    "mm": 46.6621,
+    "deg": 15.0,
+    "deform_moved": 6
+   },
+   {
+    "control": "IK-Hand.L location X 0.15",
+    "mm": 144.9725,
+    "deg": 16.8264,
+    "deform_moved": 5
+   },
+   {
+    "control": "IK-Hand.L rotation X 25",
+    "mm": 0.0038,
+    "deg": 25.0007,
+    "deform_moved": 1
+   },
+   {
+    "control": "POLE-Arm.L location X 0.1",
+    "mm": 2.6277,
+    "deg": 1.3164,
+    "deform_moved": 5
+   },
+   {
+    "control": "IK-Hand.R location X -0.15",
+    "mm": 144.9724,
+    "deg": 16.8263,
+    "deform_moved": 5
+   },
+   {
+    "control": "IK-Hand.R rotation X 25",
+    "mm": 0.0038,
+    "deg": 25.0008,
+    "deform_moved": 1
+   },
+   {
+    "control": "POLE-Arm.R location X 0.1",
+    "mm": 2.6278,
+    "deg": 1.317,
+    "deform_moved": 5
+   },
+   {
+    "control": "IK-Foot.L location Z 0.15",
+    "mm": 230.5358,
+    "deg": 32.7513,
+    "deform_moved": 6
+   },
+   {
+    "control": "IK-Foot.L rotation X 25",
+    "mm": 70.8269,
+    "deg": 25.0,
+    "deform_moved": 2
+   },
+   {
+    "control": "POLE-Leg.L location X 0.1",
+    "mm": 2.334,
+    "deg": 0.759,
+    "deform_moved": 6
+   },
+   {
+    "control": "FK-Toes.L rotation X 30",
+    "mm": 0.0039,
+    "deg": 30.0009,
+    "deform_moved": 1
+   },
+   {
+    "control": "IK-Foot.R location Z 0.15",
+    "mm": 230.5336,
+    "deg": 32.7514,
+    "deform_moved": 6
+   },
+   {
+    "control": "IK-Foot.R rotation X 25",
+    "mm": 70.8268,
+    "deg": 25.0,
+    "deform_moved": 2
+   },
+   {
+    "control": "POLE-Leg.R location X 0.1",
+    "mm": 2.3341,
+    "deg": 0.76,
+    "deform_moved": 6
+   },
+   {
+    "control": "FK-Toes.R rotation X 30",
+    "mm": 0.0008,
+    "deg": 29.9996,
+    "deform_moved": 1
+   }
+  ],
+  "fk": [
+   {
+    "control": "TORSO-Spine location Z 0.05",
+    "mm": 50.0018,
+    "deg": 0.0,
+    "deform_moved": 29
+   },
+   {
+    "control": "HIP-Spine rotation Z 15",
+    "mm": 310.917,
+    "deg": 15.0001,
+    "deform_moved": 15
+   },
+   {
+    "control": "FK-Spine rotation X 15",
+    "mm": 98.0259,
+    "deg": 15.0,
+    "deform_moved": 16
+   },
+   {
+    "control": "FK-Chest rotation X 15",
+    "mm": 44.4895,
+    "deg": 15.0002,
+    "deform_moved": 15
+   },
+   {
+    "control": "FK-Neck rotation X 20",
+    "mm": 31.3788,
+    "deg": 20.0001,
+    "deform_moved": 2
+   },
+   {
+    "control": "FK-Head rotation X 20",
+    "mm": 0.002,
+    "deg": 20.0001,
+    "deform_moved": 1
+   },
+   {
+    "control": "FK-Shoulder.L rotation Z 15",
+    "mm": 177.3404,
+    "deg": 15.0002,
+    "deform_moved": 6
+   },
+   {
+    "control": "FK-Shoulder.R rotation Z 15",
+    "mm": 177.3399,
+    "deg": 15.0001,
+    "deform_moved": 6
+   },
+   {
+    "control": "FK-UpperArm.L rotation X 25",
+    "mm": 218.6168,
+    "deg": 25.0008,
+    "deform_moved": 5
+   },
+   {
+    "control": "FK-Forearm.L rotation X 25",
+    "mm": 99.772,
+    "deg": 25.0004,
+    "deform_moved": 3
+   },
+   {
+    "control": "FK-Hand.L rotation X 25",
+    "mm": 0.0039,
+    "deg": 25.0009,
+    "deform_moved": 1
+   },
+   {
+    "control": "FK-UpperArm.R rotation X 25",
+    "mm": 218.6191,
+    "deg": 25.001,
+    "deform_moved": 5
+   },
+   {
+    "control": "FK-Forearm.R rotation X 25",
+    "mm": 99.7742,
+    "deg": 25.0007,
+    "deform_moved": 3
+   },
+   {
+    "control": "FK-Hand.R rotation X 25",
+    "mm": 0.0038,
+    "deg": 25.0008,
+    "deform_moved": 1
+   },
+   {
+    "control": "FK-Thigh.L rotation X 30",
+    "mm": 472.5584,
+    "deg": 30.0005,
+    "deform_moved": 6
+   },
+   {
+    "control": "FK-Knee.L rotation X 40",
+    "mm": 337.462,
+    "deg": 40.0004,
+    "deform_moved": 4
+   },
+   {
+    "control": "FK-Foot.L rotation X 20",
+    "mm": 56.8213,
+    "deg": 19.9994,
+    "deform_moved": 2
+   },
+   {
+    "control": "FK-Toes.L rotation X 30",
+    "mm": 0.0038,
+    "deg": 30.0009,
+    "deform_moved": 1
+   },
+   {
+    "control": "FK-Thigh.R rotation X 30",
+    "mm": 472.5548,
+    "deg": 30.0001,
+    "deform_moved": 6
+   },
+   {
+    "control": "FK-Knee.R rotation X 40",
+    "mm": 337.4622,
+    "deg": 40.0004,
+    "deform_moved": 4
+   },
+   {
+    "control": "FK-Foot.R rotation X 20",
+    "mm": 56.8205,
+    "deg": 19.9994,
+    "deform_moved": 2
+   },
+   {
+    "control": "FK-Toes.R rotation X 30",
+    "mm": 0.0006,
+    "deg": 29.9996,
+    "deform_moved": 1
+   }
+  ]
+ }
+}

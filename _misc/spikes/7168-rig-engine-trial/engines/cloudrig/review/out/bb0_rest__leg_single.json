@@ -1,0 +1,69 @@
+{
+ "deform_rest": {
+  "DEF-Knee_2.L": [
+   0.001,
+   0.04,
+   [
+    [
+     "COPY_SCALE",
+     "STR-Knee_2.L"
+    ],
+    [
+     "COPY_ROTATION",
+     "STR-Knee_2.L"
+    ],
+    [
+     "STRETCH_TO",
+     "STR-Foot.L"
+    ]
+   ]
+  ],
+  "DEF-Foot.L": [
+   0.001,
+   3.865,
+   [
+    [
+     "COPY_SCALE",
+     "STR-Foot.L"
+    ],
+    [
+     "COPY_ROTATION",
+     "STR-Foot.L"
+    ],
+    [
+     "STRETCH_TO",
+     "STR-Toes.L"
+    ]
+   ]
+  ],
+  "DEF-Toes.L": [
+   0.002,
+   0.069,
+   [
+    [
+     "COPY_SCALE",
+     "STR-Toes.L"
+    ],
+    [
+     "COPY_ROTATION",
+     "STR-Toes.L"
+    ],
+    [
+     "STRETCH_TO",
+     "STR-Toes1.L"
+    ]
+   ]
+  ]
+ },
+ "mesh_rest_max_mm": {
+  "CLD LEG Single": 4.733
+ },
+ "str_vs_def_roll": {
+  "DEF-Thigh_1.L": 0.0,
+  "DEF-Thigh_2.L": 0.0,
+  "DEF-Knee_1.L": 2.782,
+  "DEF-Knee_2.L": 0.0,
+  "DEF-Foot.L": 71.304,
+  "DEF-Toes.L": 14.947
+ }
+}

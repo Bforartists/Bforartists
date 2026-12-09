@@ -1,0 +1,155 @@
+{
+ "id": "arp__hand_realistic",
+ "case": "proportion",
+ "variant": "ik",
+ "addon_enabled": true,
+ "enable_ms": 78.2,
+ "before": {
+  "counts": {
+   "bones": 102,
+   "deform": 25,
+   "ref": 23,
+   "constraints": 66,
+   "ik": 2,
+   "drivers": 43,
+   "bbone_bones": 0
+  },
+  "action": "ARP RIG Hand - RealisticAction",
+  "users": 1,
+  "fcurves": 55
+ },
+ "steps": [
+  {
+   "step": "edit_ref",
+   "result": "EDIT_ARMATURE",
+   "error": null,
+   "ms": 21.7
+  }
+ ],
+ "edit": {
+  "bone": "arm_ref.l",
+  "len_before": 0.04,
+  "len_after": 0.044,
+  "children_moved": 21,
+  "mirror_x": false
+ },
+ "press": {
+  "result": "{'FINISHED'}",
+  "error": null,
+  "ms": 107.6
+ },
+ "after": {
+  "same_object": true,
+  "action_assigned": true,
+  "action_users": 1,
+  "counts": {
+   "bones": 102,
+   "deform": 25,
+   "ref": 23,
+   "constraints": 66,
+   "ik": 2,
+   "drivers": 43,
+   "bbone_bones": 0
+  },
+  "fcurves_total_unresolved": [
+   55,
+   0,
+   []
+  ],
+  "switch_at_f21_before_after": {
+   "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]": [
+    0.0,
+    0.0
+   ]
+  },
+  "deform_gone": [],
+  "deform_new": [],
+  "deform_pose_vs_before": {
+   "max_mm": 4.0183,
+   "max_deg": 0.7252,
+   "names_missing_or_new": [],
+   "n_missing_or_new": 0,
+   "worst": [
+    [
+     "forearm_stretch.l",
+     4.002,
+     0.725
+    ],
+    [
+     "forearm_twist.l",
+     4.009,
+     0.296
+    ],
+    [
+     "middle1.l",
+     4.018,
+     0.04
+    ],
+    [
+     "c_ring2.l",
+     4.017,
+     0.04
+    ],
+    [
+     "c_pinky3.l",
+     4.018,
+     0
+    ]
+   ]
+  },
+  "mesh_vs_before_f21_mm": 6.928,
+  "weights": {
+   "ARP Hand - Realistic": {
+    "entries_before": 2017,
+    "entries_after": 2017,
+    "changed": 0,
+    "groups_before": 24,
+    "groups_after": 24,
+    "groups_gone": [],
+    "groups_new": []
+   }
+  },
+  "actions_in_saved_copy": [
+   "ARP RIG Hand - RealisticAction"
+  ],
+  "rest_deform_joint_move_mm_max": 4.0
+ },
+ "rest_mesh_vs_undeformed_mm": 0.0,
+ "keyed_control_rest_move_mm": {
+  "c_hand_ik.l": 4.0,
+  "c_arms_pole.l": 5.74,
+  "c_index1.l": 4.0,
+  "c_index2.l": 4.0,
+  "c_index3.l": 4.0,
+  "c_middle1.l": 4.0,
+  "c_middle2.l": 4.0,
+  "c_middle3.l": 4.0,
+  "c_ring1.l": 4.0,
+  "c_ring2.l": 4.0,
+  "c_ring3.l": 4.0,
+  "c_pinky1.l": 4.0,
+  "c_pinky2.l": 4.0,
+  "c_pinky3.l": 4.0,
+  "c_thumb1.l": 4.0,
+  "c_thumb2.l": 4.0,
+  "c_thumb3.l": 4.0
+ },
+ "bind": {
+  "result": "{'FINISHED'}",
+  "ms": 78.2,
+  "weights_vs_before_bind": {
+   "ARP Hand - Realistic": {
+    "entries_before": 2017,
+    "entries_after": 2358,
+    "changed": 2439,
+    "groups_before": 24,
+    "groups_after": 24,
+    "groups_gone": [],
+    "groups_new": []
+   }
+  },
+  "action_still_assigned": true,
+  "posed_mesh_f21_vs_before_edit_mm": 9.109,
+  "posed_mesh_f21_vs_after_press_mm": 7.709
+ }
+}

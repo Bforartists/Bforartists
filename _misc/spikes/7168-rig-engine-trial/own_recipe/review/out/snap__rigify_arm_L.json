@@ -1,0 +1,109 @@
+{
+ "adapter": "adapter_rigify_arm.json",
+ "variants": {
+  "as_is (IK_Stretch 0)": {
+   "fk_to_ik_mm_deg_worstbone": [
+    14.855,
+    3.478,
+    "DEF-forearm.L"
+   ],
+   "per_bone_mm": {
+    "DEF-upper_arm.L": 0.0,
+    "DEF-upper_arm.L.001": 7.43,
+    "DEF-forearm.L": 14.85,
+    "DEF-forearm.L.001": 7.43,
+    "DEF-hand.L": 0.06
+   },
+   "ankle_vs_fk_ankle_mm": 0.06,
+   "knee_vs_fk_knee_mm": 14.86,
+   "ik_target_vs_fk_ankle_mm": 0.0,
+   "upper_lower_scale_y": [
+    0.9803,
+    0.9764
+   ],
+   "ik_to_fk_mm_deg_worstbone": [
+    0.0,
+    0,
+    "DEF-hand.L"
+   ]
+  },
+  "IK_Stretch 1": {
+   "fk_to_ik_mm_deg_worstbone": [
+    14.855,
+    3.478,
+    "DEF-forearm.L"
+   ],
+   "per_bone_mm": {
+    "DEF-upper_arm.L": 0.0,
+    "DEF-upper_arm.L.001": 7.43,
+    "DEF-forearm.L": 14.85,
+    "DEF-forearm.L.001": 7.43,
+    "DEF-hand.L": 0.06
+   },
+   "ankle_vs_fk_ankle_mm": 0.06,
+   "knee_vs_fk_knee_mm": 14.86,
+   "ik_target_vs_fk_ankle_mm": 0.0,
+   "upper_lower_scale_y": [
+    0.9803,
+    0.9764
+   ],
+   "ik_to_fk_mm_deg_worstbone": [
+    0.0,
+    0,
+    "DEF-hand.L"
+   ]
+  },
+  "IK constraint use_stretch off": {
+   "fk_to_ik_mm_deg_worstbone": [
+    0.011,
+    0,
+    "DEF-forearm.L"
+   ],
+   "per_bone_mm": {
+    "DEF-upper_arm.L": 0.0,
+    "DEF-upper_arm.L.001": 0.01,
+    "DEF-forearm.L": 0.01,
+    "DEF-forearm.L.001": 0.01,
+    "DEF-hand.L": 0.01
+   },
+   "ankle_vs_fk_ankle_mm": 0.01,
+   "knee_vs_fk_knee_mm": 0.01,
+   "ik_target_vs_fk_ankle_mm": 0.0,
+   "upper_lower_scale_y": [
+    1.0,
+    1.0
+   ],
+   "ik_to_fk_mm_deg_worstbone": [
+    0.001,
+    0,
+    "DEF-forearm.L.001"
+   ]
+  },
+  "bone ik_stretch 0": {
+   "fk_to_ik_mm_deg_worstbone": [
+    0.011,
+    0,
+    "DEF-forearm.L"
+   ],
+   "per_bone_mm": {
+    "DEF-upper_arm.L": 0.0,
+    "DEF-upper_arm.L.001": 0.01,
+    "DEF-forearm.L": 0.01,
+    "DEF-forearm.L.001": 0.01,
+    "DEF-hand.L": 0.01
+   },
+   "ankle_vs_fk_ankle_mm": 0.01,
+   "knee_vs_fk_knee_mm": 0.01,
+   "ik_target_vs_fk_ankle_mm": 0.0,
+   "upper_lower_scale_y": [
+    1.0,
+    1.0
+   ],
+   "ik_to_fk_mm_deg_worstbone": [
+    0.001,
+    0,
+    "DEF-forearm.L.001"
+   ]
+  }
+ }
+}

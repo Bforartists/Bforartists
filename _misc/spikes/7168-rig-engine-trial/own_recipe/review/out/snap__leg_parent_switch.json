@@ -1,0 +1,59 @@
+{
+ "adapter": "snap_adapter_leg_parent_switch.json",
+ "variants": {
+  "foot parent = root": {
+   "fk_to_ik_mm_deg_worstbone": [
+    0.051,
+    0,
+    "DEF-shin"
+   ],
+   "per_bone_mm": {
+    "DEF-thigh": 0.0,
+    "DEF-thigh.twist": 0.03,
+    "DEF-shin": 0.05,
+    "DEF-shin.twist": 0.04,
+    "DEF-foot": 0.04,
+    "DEF-toe": 0.0
+   },
+   "ankle_vs_fk_ankle_mm": 0.04,
+   "knee_vs_fk_knee_mm": 0.05,
+   "ik_target_vs_fk_ankle_mm": 0.0,
+   "upper_lower_scale_y": [
+    1.0,
+    1.0
+   ],
+   "ik_to_fk_mm_deg_worstbone": [
+    0.038,
+    0,
+    "DEF-toe"
+   ]
+  },
+  "foot parent = body, body moved 0.1/-0.05/0.05": {
+   "fk_to_ik_mm_deg_worstbone": [
+    122.457,
+    14.362,
+    "DEF-foot"
+   ],
+   "per_bone_mm": {
+    "DEF-thigh": 0.0,
+    "DEF-thigh.twist": 40.12,
+    "DEF-shin": 80.25,
+    "DEF-shin.twist": 89.86,
+    "DEF-foot": 122.46,
+    "DEF-toe": 0.0
+   },
+   "ankle_vs_fk_ankle_mm": 122.46,
+   "knee_vs_fk_knee_mm": 80.25,
+   "ik_target_vs_fk_ankle_mm": 122.47,
+   "upper_lower_scale_y": [
+    1.0,
+    1.0
+   ],
+   "ik_to_fk_mm_deg_worstbone": [
+    122.457,
+    0,
+    "DEF-toe"
+   ]
+  }
+ }
+}

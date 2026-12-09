@@ -1,0 +1,21 @@
+{
+ "file": "<rigs>/rigcreator__hand_realistic.blend",
+ "group_registered": false,
+ "armatures": {
+  "RC RIG Hand - Realistic": {
+   "bones": 42,
+   "drivers": 0,
+   "driven_missing": [],
+   "var_unresolved": 0,
+   "is_valid": 0,
+   "driven_missing_n": 0,
+   "missing_detail": {},
+   "stored_group": null,
+   "constraint_state": {}
+  }
+ },
+ "collections": [
+  "RC Hand - Realistic",
+  "RC Hand - Realistic shapes"
+ ]
+}

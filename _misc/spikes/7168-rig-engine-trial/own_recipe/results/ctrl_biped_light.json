@@ -1,0 +1,1818 @@
+{
+ "root": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": null,
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "VIS_upper_arm_ik_pole.L": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "root",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "VIS_upper_arm_ik_pole.R": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "root",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "VIS_thigh_ik_pole.L": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "root",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "VIS_thigh_ik_pole.R": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "root",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "torso": {
+  "mode": "QUATERNION",
+  "props": {
+   "neck_follow": 0.5,
+   "head_follow": 0.0,
+   "torso_parent": 1
+  },
+  "parent": "MCH-torso.parent",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "hips": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "torso",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "chest": {
+  "mode": "XYZ",
+  "props": {},
+  "parent": "torso",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "spine_fk.001": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-spine.001",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "spine_fk": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-spine",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "tweak_spine": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "spine_fk",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "foot_tweak.L": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "MCH-foot_tweak.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "shin_tweak.L": {
+  "mode": "ZXY",
+  "props": {
+   "rubber_tweak": 0.0
+  },
+  "parent": "MCH-shin_tweak.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "shin_tweak.L.001": {
+  "mode": "ZXY",
+  "props": {
+   "rubber_tweak": 1.0
+  },
+  "parent": "MCH-shin_tweak.L.001",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "thigh_tweak.L.001": {
+  "mode": "ZXY",
+  "props": {
+   "rubber_tweak": 1.0
+  },
+  "parent": "MCH-thigh_tweak.L.001",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "foot_tweak.R": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "MCH-foot_tweak.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "shin_tweak.R": {
+  "mode": "ZXY",
+  "props": {
+   "rubber_tweak": 0.0
+  },
+  "parent": "MCH-shin_tweak.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "shin_tweak.R.001": {
+  "mode": "ZXY",
+  "props": {
+   "rubber_tweak": 1.0
+  },
+  "parent": "MCH-shin_tweak.R.001",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "thigh_tweak.R.001": {
+  "mode": "ZXY",
+  "props": {
+   "rubber_tweak": 1.0
+  },
+  "parent": "MCH-thigh_tweak.R.001",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "thigh_parent.L": {
+  "mode": "QUATERNION",
+  "props": {
+   "FK_limb_follow": 0.0,
+   "IK_FK": 0.0,
+   "IK_Stretch": 1.0,
+   "pole_vector": false,
+   "IK_parent": 1,
+   "pole_parent": 3
+  },
+  "parent": "ORG-spine",
+  "lock": [
+   [
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true
+   ]
+  ]
+ },
+ "thigh_fk.L": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-thigh_parent.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "shin_fk.L": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "thigh_fk.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "foot_fk.L": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-foot_fk.L",
+  "lock": [
+   [
+    true,
+    true,
+    true
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "toe_fk.L": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-toe_fk.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "thigh_ik.L": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "MCH-thigh_ik_swing.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "thigh_tweak.L": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "MCH-thigh_tweak.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "thigh_parent.R": {
+  "mode": "QUATERNION",
+  "props": {
+   "FK_limb_follow": 0.0,
+   "IK_FK": 0.0,
+   "IK_Stretch": 1.0,
+   "pole_vector": false,
+   "IK_parent": 1,
+   "pole_parent": 3
+  },
+  "parent": "ORG-spine",
+  "lock": [
+   [
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true
+   ]
+  ]
+ },
+ "thigh_fk.R": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-thigh_parent.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "shin_fk.R": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "thigh_fk.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "foot_fk.R": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-foot_fk.R",
+  "lock": [
+   [
+    true,
+    true,
+    true
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "toe_fk.R": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-toe_fk.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "thigh_ik.R": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "MCH-thigh_ik_swing.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "thigh_tweak.R": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "MCH-thigh_tweak.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "tweak_spine.001": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "spine_fk",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "spine_fk.002": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-spine.002",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "tweak_spine.002": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "MCH-pivot",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "spine_fk.003": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-spine.003",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "neck": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-ROT-neck",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "head": {
+  "mode": "XYZ",
+  "props": {},
+  "parent": "MCH-ROT-head",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "tweak_spine.004": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "neck",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "tweak_spine.005": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "MCH-spine.005",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "tweak_spine.003": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "spine_fk.003",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "hand_tweak.L": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "MCH-hand_tweak.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "forearm_tweak.L": {
+  "mode": "ZXY",
+  "props": {
+   "rubber_tweak": 0.0
+  },
+  "parent": "MCH-forearm_tweak.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "forearm_tweak.L.001": {
+  "mode": "ZXY",
+  "props": {
+   "rubber_tweak": 1.0
+  },
+  "parent": "MCH-forearm_tweak.L.001",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "upper_arm_tweak.L.001": {
+  "mode": "ZXY",
+  "props": {
+   "rubber_tweak": 1.0
+  },
+  "parent": "MCH-upper_arm_tweak.L.001",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "upper_arm_parent.L": {
+  "mode": "QUATERNION",
+  "props": {
+   "FK_limb_follow": 0.0,
+   "IK_FK": 0.0,
+   "IK_Stretch": 1.0,
+   "pole_vector": false,
+   "IK_parent": 1,
+   "pole_parent": 6
+  },
+  "parent": "ORG-shoulder.L",
+  "lock": [
+   [
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true
+   ]
+  ]
+ },
+ "upper_arm_fk.L": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-upper_arm_parent.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "forearm_fk.L": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "upper_arm_fk.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "hand_fk.L": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-hand_fk.L",
+  "lock": [
+   [
+    true,
+    true,
+    true
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "upper_arm_ik.L": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "MCH-upper_arm_ik_swing.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "upper_arm_tweak.L": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "MCH-upper_arm_tweak.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "hand_tweak.R": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "MCH-hand_tweak.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "forearm_tweak.R": {
+  "mode": "ZXY",
+  "props": {
+   "rubber_tweak": 0.0
+  },
+  "parent": "MCH-forearm_tweak.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "forearm_tweak.R.001": {
+  "mode": "ZXY",
+  "props": {
+   "rubber_tweak": 1.0
+  },
+  "parent": "MCH-forearm_tweak.R.001",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "upper_arm_tweak.R.001": {
+  "mode": "ZXY",
+  "props": {
+   "rubber_tweak": 1.0
+  },
+  "parent": "MCH-upper_arm_tweak.R.001",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "upper_arm_parent.R": {
+  "mode": "QUATERNION",
+  "props": {
+   "FK_limb_follow": 0.0,
+   "IK_FK": 0.0,
+   "IK_Stretch": 1.0,
+   "pole_vector": false,
+   "IK_parent": 1,
+   "pole_parent": 6
+  },
+  "parent": "ORG-shoulder.R",
+  "lock": [
+   [
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true
+   ],
+   [
+    true,
+    true,
+    true
+   ]
+  ]
+ },
+ "upper_arm_fk.R": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-upper_arm_parent.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "forearm_fk.R": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "upper_arm_fk.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "hand_fk.R": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-hand_fk.R",
+  "lock": [
+   [
+    true,
+    true,
+    true
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "upper_arm_ik.R": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "MCH-upper_arm_ik_swing.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "upper_arm_tweak.R": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "MCH-upper_arm_tweak.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    false,
+    true
+   ],
+   [
+    false,
+    true,
+    false
+   ]
+  ]
+ },
+ "breast.L": {
+  "mode": "YXZ",
+  "props": {},
+  "parent": "ORG-spine.003",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "breast.R": {
+  "mode": "YXZ",
+  "props": {},
+  "parent": "ORG-spine.003",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "shoulder.L": {
+  "mode": "YXZ",
+  "props": {},
+  "parent": "ORG-spine.003",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "shoulder.R": {
+  "mode": "YXZ",
+  "props": {},
+  "parent": "ORG-spine.003",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "hand_ik.L": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-hand_ik.parent.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "upper_arm_ik_target.L": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-upper_arm_ik_target.parent.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "hand_ik.R": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-hand_ik.parent.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "upper_arm_ik_target.R": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-upper_arm_ik_target.parent.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "foot_ik.L": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-foot_ik.parent.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "foot_spin_ik.L": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "foot_ik.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "foot_heel_ik.L": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "foot_spin_ik.L",
+  "lock": [
+   [
+    true,
+    true,
+    true
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    true,
+    true
+   ]
+  ]
+ },
+ "toe_ik.L": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-toe_ik_parent.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "thigh_ik_target.L": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-thigh_ik_target.parent.L",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "foot_ik.R": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-foot_ik.parent.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "foot_spin_ik.R": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "foot_ik.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "foot_heel_ik.R": {
+  "mode": "ZXY",
+  "props": {},
+  "parent": "foot_spin_ik.R",
+  "lock": [
+   [
+    true,
+    true,
+    true
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    true,
+    true,
+    true
+   ]
+  ]
+ },
+ "toe_ik.R": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-toe_ik_parent.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ },
+ "thigh_ik_target.R": {
+  "mode": "QUATERNION",
+  "props": {},
+  "parent": "MCH-thigh_ik_target.parent.R",
+  "lock": [
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ],
+   [
+    false,
+    false,
+    false
+   ]
+  ]
+ }
+}

@@ -1,0 +1,38 @@
+{
+ "armature": "RC RIG Hand - Realistic",
+ "bone_collections": {},
+ "bones_by_purpose": {
+  "body deform": 21,
+  "body control": 21
+ },
+ "constraints_by_purpose": {
+  "body deform": 21,
+  "body control": 0
+ },
+ "bendy_bones": 0,
+ "named_counts": {
+  "finger_deform": 15,
+  "toe_bones": 0,
+  "twist_like_def_UP_DOWN": 0,
+  "stretch_to_constraints": 0,
+  "ik_constraints": 0,
+  "armature_constraints": 0
+ },
+ "drivers_by_group_and_target": {},
+ "meshes": [
+  [
+   "RC Hand - Realistic",
+   [
+    [
+     "ARMATURE",
+     true
+    ],
+    [
+     "MULTIRES",
+     true
+    ]
+   ],
+   831
+  ]
+ ]
+}

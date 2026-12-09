@@ -1,0 +1,128 @@
+{
+ "subject": "biped_light",
+ "armature_name": "own2r biped clav",
+ "source": {
+  "rig_prefix": "RIG ",
+  "mesh_prefix": "RGF"
+ },
+ "mesh": {
+  "mode": "all"
+ },
+ "parts": [
+  {
+   "id": "spine",
+   "recipe": "recipes/spine.json",
+   "landmarks": {
+    "p0": "head('DEF-spine')",
+    "p1": "tail('DEF-spine.001')",
+    "p2": "tail('DEF-spine.002')",
+    "p3": "tail('DEF-spine.003')"
+   },
+   "sockets": {
+    "base": "root"
+   }
+  },
+  {
+   "id": "neck_head",
+   "recipe": "recipes/neck_head.json",
+   "landmarks": {
+    "n0": "tail('DEF-spine.003')",
+    "n1": "tail('DEF-spine.005')",
+    "n2": "tail('DEF-spine.006')"
+   },
+   "sockets": {
+    "base": "spine_3"
+   }
+  },
+  {
+   "id": "leg_L",
+   "recipe": "recipes/leg.json",
+   "suffix": ".L",
+   "S": "L",
+   "landmarks": {
+    "hip": "head('DEF-thigh.L')",
+    "knee": "head('DEF-shin.L')",
+    "ankle": "head('DEF-foot.L')",
+    "ball": "head('DEF-toe.L')",
+    "toe_tip": "tail('DEF-toe.L')",
+    "heel": "mid(mhead('heel.02.L'), mtail('heel.02.L'))"
+   },
+   "sockets": {
+    "hip": "spine_1"
+   }
+  },
+  {
+   "id": "leg_R",
+   "recipe": "recipes/leg.json",
+   "suffix": ".R",
+   "S": "R",
+   "landmarks": {
+    "hip": "head('DEF-thigh.R')",
+    "knee": "head('DEF-shin.R')",
+    "ankle": "head('DEF-foot.R')",
+    "ball": "head('DEF-toe.R')",
+    "toe_tip": "tail('DEF-toe.R')",
+    "heel": "mid(mhead('heel.02.R'), mtail('heel.02.R'))"
+   },
+   "sockets": {
+    "hip": "spine_1"
+   }
+  },
+  {
+   "id": "clav_L",
+   "recipe": "review/recipes/clavicle.json",
+   "suffix": ".L",
+   "S": "L",
+   "landmarks": {
+    "c0": "head('DEF-shoulder.L')",
+    "c1": "tail('DEF-shoulder.L')"
+   },
+   "sockets": {
+    "base": "spine_3"
+   }
+  },
+  {
+   "id": "clav_R",
+   "recipe": "review/recipes/clavicle.json",
+   "suffix": ".R",
+   "S": "R",
+   "landmarks": {
+    "c0": "head('DEF-shoulder.R')",
+    "c1": "tail('DEF-shoulder.R')"
+   },
+   "sockets": {
+    "base": "spine_3"
+   }
+  },
+  {
+   "id": "arm_L",
+   "recipe": "recipes/arm.json",
+   "suffix": ".L",
+   "S": "L",
+   "landmarks": {
+    "shoulder": "head('DEF-upper_arm.L')",
+    "elbow": "head('DEF-forearm.L')",
+    "wrist": "head('DEF-hand.L')",
+    "hand_tip": "tail('DEF-hand.L')"
+   },
+   "sockets": {
+    "shoulder": "shoulder.L"
+   }
+  },
+  {
+   "id": "arm_R",
+   "recipe": "recipes/arm.json",
+   "suffix": ".R",
+   "S": "R",
+   "landmarks": {
+    "shoulder": "head('DEF-upper_arm.R')",
+    "elbow": "head('DEF-forearm.R')",
+    "wrist": "head('DEF-hand.R')",
+    "hand_tip": "tail('DEF-hand.R')"
+   },
+   "sockets": {
+    "shoulder": "shoulder.R"
+   }
+  }
+ ]
+}

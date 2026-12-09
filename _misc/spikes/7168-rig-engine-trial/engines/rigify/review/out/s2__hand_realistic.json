@@ -1,0 +1,1168 @@
+{
+ "id": "rigify__hand_realistic",
+ "variant": "fingers_master",
+ "blender": "5.4.0 Alpha",
+ "user_keyed": {
+  "press": [
+   "{'FINISHED'}",
+   179.4
+  ],
+  "right_after": {
+   "action_assigned": false,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG Hand - RealisticAction": [
+     0,
+     false
+    ]
+   },
+   "switch_values": {}
+  },
+  "reassigned_vs_before": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.001,
+   "deform_bones_unmatched": []
+  },
+  "saved_file": {
+   "actions_in_reloaded_file": 0,
+   "action_assigned": false,
+   "nla_tracks": 0,
+   "actions": {},
+   "switch_values": {},
+   "user_driver_present": false,
+   "user_constraint_present": false
+  }
+ },
+ "user_unkeyed": {
+  "press": [
+   "{'FINISHED'}",
+   181.2
+  ],
+  "right_after": {
+   "action_assigned": false,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG Hand - RealisticAction": [
+     0,
+     false
+    ]
+   },
+   "switch_values": {}
+  },
+  "reassigned_vs_before": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.001,
+   "deform_bones_unmatched": []
+  },
+  "saved_file": {
+   "actions_in_reloaded_file": 0,
+   "action_assigned": false,
+   "nla_tracks": 0,
+   "actions": {},
+   "switch_values": {},
+   "user_driver_present": false,
+   "user_constraint_present": false
+  }
+ },
+ "user_nla": {
+  "press": [
+   "{'FINISHED'}",
+   174.9
+  ],
+  "right_after": {
+   "action_assigned": false,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG Hand - RealisticAction": [
+     0,
+     false
+    ]
+   },
+   "switch_values": {}
+  },
+  "reassigned_vs_before": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.001,
+   "deform_bones_unmatched": []
+  },
+  "saved_file": {
+   "actions_in_reloaded_file": 0,
+   "action_assigned": false,
+   "nla_tracks": 0,
+   "actions": {},
+   "switch_values": {},
+   "user_driver_present": false,
+   "user_constraint_present": false
+  }
+ },
+ "wrap_same": {
+  "user_edits": {
+   "constraint_on": "hand.L"
+  },
+  "wrapper": {
+   "had_baseline": false,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 188.0,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 15,
+   "restored_examples": [
+    [
+     "pb",
+     "f_index.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.03.L",
+     "rotation_mode"
+    ]
+   ],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 1,
+   "wrapper_total_ms": 203.9
+  },
+  "wrapper_ms_outer": 204.2,
+  "right_after": {
+   "action_assigned": true,
+   "nla_tracks": 1,
+   "actions": {
+    "RIG Hand - RealisticAction": [
+     1,
+     false
+    ],
+    "user_layer": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {}
+  },
+  "vs_before_press": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.001,
+   "deform_bones_unmatched": []
+  },
+  "nla_strip_after": [
+   [
+    "user_layer",
+    "user_layer",
+    30.0,
+    0.5
+   ]
+  ],
+  "baseline_json_kb": 77.7,
+  "saved_file": {
+   "actions_in_reloaded_file": 2,
+   "action_assigned": true,
+   "nla_tracks": 1,
+   "actions": {
+    "RIG Hand - RealisticAction": [
+     1,
+     false
+    ],
+    "user_layer": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {},
+   "curves": {
+    "fcurves": 28,
+    "resolve": 28,
+    "unresolved": []
+   },
+   "pose_vs_before_press": {
+    "deform_mm": 0.0,
+    "deform_deg": 0.0,
+    "mesh_mm": 0.001,
+    "deform_bones_unmatched": []
+   },
+   "user_driver_present": false,
+   "user_constraint_present": true
+  },
+  "wrapper_second_press": {
+   "had_baseline": true,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 180.2,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 15,
+   "restored_examples": [
+    [
+     "pb",
+     "f_index.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.03.L",
+     "rotation_mode"
+    ]
+   ],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 1,
+   "wrapper_total_ms": 197.2
+  },
+  "second_press_vs_before": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0,
+   "deform_bones_unmatched": []
+  },
+  "press_and_wrapper_ms_x3": [
+   [
+    176.7,
+    192.5
+   ],
+   [
+    176.2,
+    193.3
+   ],
+   [
+    175.4,
+    191.9
+   ]
+  ]
+ },
+ "wrap_length": {
+  "wrapper_first": {
+   "had_baseline": false,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 171.4,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 15,
+   "restored_examples": [
+    [
+     "pb",
+     "f_index.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.03.L",
+     "rotation_mode"
+    ]
+   ],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 185.1
+  },
+  "length_m": [
+   0.0364,
+   0.04
+  ],
+  "wrapper": {
+   "had_baseline": true,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 176.5,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 15,
+   "restored_examples": [
+    [
+     "pb",
+     "f_index.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.03.L",
+     "rotation_mode"
+    ]
+   ],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 191.9
+  },
+  "right_after": {
+   "action_assigned": true,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG Hand - RealisticAction": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {}
+  },
+  "curves": {
+   "fcurves": 28,
+   "resolve": 28,
+   "unresolved": []
+  },
+  "vs_before_press": {
+   "deform_mm": 3.637,
+   "deform_deg": 3.468,
+   "mesh_mm": 0.001,
+   "deform_bones_unmatched": []
+  },
+  "weights_changed": 0,
+  "saved_file": {
+   "actions_in_reloaded_file": 1,
+   "action_assigned": true,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG Hand - RealisticAction": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {},
+   "curves": {
+    "fcurves": 28,
+    "resolve": 28,
+    "unresolved": []
+   },
+   "user_driver_present": false,
+   "user_constraint_present": false
+  }
+ },
+ "wrap_rename": {
+  "wrapper_first": {
+   "had_baseline": false,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 175.8,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 15,
+   "restored_examples": [
+    [
+     "pb",
+     "f_index.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.03.L",
+     "rotation_mode"
+    ]
+   ],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 189.3
+  },
+  "wrapper": {
+   "had_baseline": true,
+   "metarig_renames": {
+    "f_index.01.L": "f_idx.01.L"
+   },
+   "generated_bones_pre_renamed": 7,
+   "derived_map": {
+    "ORG-f_index.01.L": "ORG-f_idx.01.L",
+    "DEF-f_index.01.L": "DEF-f_idx.01.L",
+    "f_index.01_master.L": "f_idx.01_master.L",
+    "MCH-f_index.01_drv.L": "MCH-f_idx.01_drv.L",
+    "f_index.01.L": "f_idx.01.L",
+    "f_index.01.L.001": "f_idx.01.L.001",
+    "MCH-f_index.01.L": "MCH-f_idx.01.L"
+   },
+   "press_ms": 186.8,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 15,
+   "restored_examples": [
+    [
+     "pb",
+     "f_idx.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.03.L",
+     "rotation_mode"
+    ]
+   ],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 203.6
+  },
+  "right_after": {
+   "action_assigned": true,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG Hand - RealisticAction": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {}
+  },
+  "curves": {
+   "fcurves": 28,
+   "resolve": 28,
+   "unresolved": []
+  },
+  "vs_before_press": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0,
+   "deform_bones_unmatched": []
+  },
+  "orphan_vertex_groups": {
+   "RGF Hand - Realistic": []
+  },
+  "weights_changed": 0,
+  "saved_file": {
+   "actions_in_reloaded_file": 1,
+   "action_assigned": true,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG Hand - RealisticAction": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {},
+   "curves": {
+    "fcurves": 28,
+    "resolve": 28,
+    "unresolved": []
+   },
+   "pose_vs_before_press": {
+    "deform_mm": 0.0,
+    "deform_deg": 0.0,
+    "mesh_mm": 0.0,
+    "deform_bones_unmatched": []
+   },
+   "user_driver_present": false,
+   "user_constraint_present": false
+  }
+ },
+ "wrap_rename_keyed": {
+  "wrapper_first": {
+   "had_baseline": false,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 176.4,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 15,
+   "restored_examples": [
+    [
+     "pb",
+     "f_index.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.03.L",
+     "rotation_mode"
+    ]
+   ],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 190.0
+  },
+  "wrapper": {
+   "had_baseline": true,
+   "metarig_renames": {
+    "f_index.01.L": "f_idx.01.L"
+   },
+   "generated_bones_pre_renamed": 7,
+   "derived_map": {
+    "ORG-f_index.01.L": "ORG-f_idx.01.L",
+    "DEF-f_index.01.L": "DEF-f_idx.01.L",
+    "f_index.01_master.L": "f_idx.01_master.L",
+    "MCH-f_index.01_drv.L": "MCH-f_idx.01_drv.L",
+    "f_index.01.L": "f_idx.01.L",
+    "f_index.01.L.001": "f_idx.01.L.001",
+    "MCH-f_index.01.L": "MCH-f_idx.01.L"
+   },
+   "press_ms": 184.4,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 15,
+   "restored_examples": [
+    [
+     "pb",
+     "f_idx.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.03.L",
+     "rotation_mode"
+    ]
+   ],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 200.7
+  },
+  "right_after": {
+   "action_assigned": true,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG Hand - RealisticAction": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {}
+  },
+  "curves": {
+   "fcurves": 28,
+   "resolve": 28,
+   "unresolved": []
+  },
+  "vs_before_press": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0,
+   "deform_bones_unmatched": []
+  },
+  "orphan_vertex_groups": {
+   "RGF Hand - Realistic": []
+  },
+  "weights_changed": 0,
+  "saved_file": {
+   "actions_in_reloaded_file": 1,
+   "action_assigned": true,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG Hand - RealisticAction": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {},
+   "curves": {
+    "fcurves": 28,
+    "resolve": 28,
+    "unresolved": []
+   },
+   "pose_vs_before_press": {
+    "deform_mm": 0.0,
+    "deform_deg": 0.0,
+    "mesh_mm": 0.0,
+    "deform_bones_unmatched": []
+   },
+   "user_driver_present": false,
+   "user_constraint_present": false
+  }
+ },
+ "wrap_add": {
+  "wrapper_first": {
+   "had_baseline": false,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 179.4,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 15,
+   "restored_examples": [
+    [
+     "pb",
+     "f_index.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.03.L",
+     "rotation_mode"
+    ]
+   ],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 193.6
+  },
+  "wrapper": {
+   "had_baseline": true,
+   "metarig_renames": {},
+   "generated_bones_pre_renamed": 0,
+   "derived_map": {},
+   "press_ms": 184.0,
+   "press_result": "{'FINISHED'}",
+   "derived_names_missing_after_press": [],
+   "restored": 15,
+   "restored_examples": [
+    [
+     "pb",
+     "f_index.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_index.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "thumb.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_middle.03.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.01.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.02.L",
+     "rotation_mode"
+    ],
+    [
+     "pb",
+     "f_ring.03.L",
+     "rotation_mode"
+    ]
+   ],
+   "conflicts_kept_user_value": [],
+   "user_drivers_recreated": 0,
+   "user_constraints_recreated": 0,
+   "wrapper_total_ms": 200.4
+  },
+  "right_after": {
+   "action_assigned": true,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG Hand - RealisticAction": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {}
+  },
+  "vs_before_press": {
+   "deform_mm": 0.0,
+   "deform_deg": 0.0,
+   "mesh_mm": 0.0,
+   "deform_bones_unmatched": []
+  },
+  "weights_changed": 0,
+  "new_def_has_group": [
+   false
+  ],
+  "saved_file": {
+   "actions_in_reloaded_file": 1,
+   "action_assigned": true,
+   "nla_tracks": 0,
+   "actions": {
+    "RIG Hand - RealisticAction": [
+     1,
+     false
+    ]
+   },
+   "switch_values": {},
+   "curves": {
+    "fcurves": 28,
+    "resolve": 28,
+    "unresolved": []
+   },
+   "pose_vs_before_press": {
+    "deform_mm": 0.0,
+    "deform_deg": 0.0,
+    "mesh_mm": 0.0,
+    "deform_bones_unmatched": []
+   },
+   "user_driver_present": false,
+   "user_constraint_present": false
+  }
+ }
+}

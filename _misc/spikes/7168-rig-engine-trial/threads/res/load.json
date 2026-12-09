@@ -1,0 +1,92 @@
+[
+    {
+        "round":  0,
+        "threads":  "1",
+        "cpu_before_pct":  4.421641526178913,
+        "other_bfa_blender_procs":  5
+    },
+    {
+        "round":  0,
+        "threads":  "2",
+        "cpu_before_pct":  4.376911948496228,
+        "other_bfa_blender_procs":  5
+    },
+    {
+        "round":  0,
+        "threads":  "4",
+        "cpu_before_pct":  2.5601103701128967,
+        "other_bfa_blender_procs":  5
+    },
+    {
+        "round":  0,
+        "threads":  "8",
+        "cpu_before_pct":  2.5779325639177433,
+        "other_bfa_blender_procs":  5
+    },
+    {
+        "round":  0,
+        "threads":  "0",
+        "cpu_before_pct":  3.032275750173278,
+        "other_bfa_blender_procs":  5
+    },
+    {
+        "round":  1,
+        "threads":  "4",
+        "cpu_before_pct":  4.8214698710328276,
+        "other_bfa_blender_procs":  5
+    },
+    {
+        "round":  1,
+        "threads":  "8",
+        "cpu_before_pct":  5.08254635251841,
+        "other_bfa_blender_procs":  5
+    },
+    {
+        "round":  1,
+        "threads":  "0",
+        "cpu_before_pct":  5.7608396798456942,
+        "other_bfa_blender_procs":  5
+    },
+    {
+        "round":  1,
+        "threads":  "1",
+        "cpu_before_pct":  9.6322254503897788,
+        "other_bfa_blender_procs":  5
+    },
+    {
+        "round":  1,
+        "threads":  "2",
+        "cpu_before_pct":  7.8852480369513129,
+        "other_bfa_blender_procs":  5
+    },
+    {
+        "round":  2,
+        "threads":  "0",
+        "cpu_before_pct":  6.0024269949835523,
+        "other_bfa_blender_procs":  5
+    },
+    {
+        "round":  2,
+        "threads":  "1",
+        "cpu_before_pct":  3.4514086386932177,
+        "other_bfa_blender_procs":  5
+    },
+    {
+        "round":  2,
+        "threads":  "2",
+        "cpu_before_pct":  4.1887077870568632,
+        "other_bfa_blender_procs":  5
+    },
+    {
+        "round":  2,
+        "threads":  "4",
+        "cpu_before_pct":  4.1658276715429245,
+        "other_bfa_blender_procs":  5
+    },
+    {
+        "round":  2,
+        "threads":  "8",
+        "cpu_before_pct":  2.9026986685036409,
+        "other_bfa_blender_procs":  5
+    }
+]

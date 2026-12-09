@@ -1,0 +1,182 @@
+{
+ "armature": "own2 leg_bendy_parent_switch",
+ "bones": 21,
+ "deform": 4,
+ "edge_counts": {
+  "parent": 19,
+  "constraint": 16,
+  "ik_chain": 2,
+  "driver_bone": 0,
+  "driver_prop": 6
+ },
+ "A_parents_dropped_edges": {
+  "max": 2,
+  "median": 2.0,
+  "example_deform": "DEF-thigh",
+  "example_path": [
+   "DEF-thigh",
+   "-driver_prop-> ik_foot",
+   "-constraint-> root"
+  ],
+  "cycles": []
+ },
+ "B_parents_free_hops": {
+  "max": 4,
+  "median": 4.0,
+  "example_deform": "DEF-thigh",
+  "example_path": [
+   "DEF-thigh",
+   "-constraint-> ik_thigh",
+   "-ik_chain-> ik_ankle",
+   "-parent-> mch_ball",
+   "-parent-> mch_heel",
+   "-parent-> mch_tip",
+   "-constraint-> foot_roll",
+   "-parent-> ik_foot",
+   "-constraint-> root"
+  ],
+  "cycles": []
+ },
+ "B0_parents_free_no_ik_chain": {
+  "max": 4,
+  "median": 4.0,
+  "example_deform": "DEF-shin",
+  "example_path": [
+   "DEF-shin",
+   "-constraint-> ik_shin",
+   "-constraint-> ik_ankle",
+   "-parent-> mch_ball",
+   "-parent-> mch_heel",
+   "-parent-> mch_tip",
+   "-constraint-> foot_roll",
+   "-parent-> ik_foot",
+   "-constraint-> root"
+  ],
+  "cycles": []
+ },
+ "C_eval_order_bones_edges": {
+  "max": 11,
+  "median": 9.5,
+  "example_deform": "DEF-toe",
+  "example_path": [
+   "DEF-toe",
+   "-parent-> DEF-foot",
+   "-parent-> DEF-shin",
+   "-constraint-> ik_shin",
+   "-constraint-> ik_ankle",
+   "-parent-> mch_ball",
+   "-parent-> mch_heel",
+   "-parent-> mch_tip",
+   "-constraint-> foot_roll",
+   "-parent-> ik_foot",
+   "-constraint-> body",
+   "-parent-> root"
+  ],
+  "cycles": []
+ },
+ "C_ik_eval_order_bones_edges_with_ik_chain": {
+  "max": 12,
+  "median": 10.5,
+  "example_deform": "DEF-toe",
+  "example_path": [
+   "DEF-toe",
+   "-parent-> DEF-foot",
+   "-parent-> DEF-shin",
+   "-parent-> DEF-thigh",
+   "-constraint-> ik_thigh",
+   "-ik_chain-> ik_ankle",
+   "-parent-> mch_ball",
+   "-parent-> mch_heel",
+   "-parent-> mch_tip",
+   "-constraint-> foot_roll",
+   "-parent-> ik_foot",
+   "-constraint-> body",
+   "-parent-> root"
+  ],
+  "cycles": []
+ },
+ "D_depsgraph": {
+  "ops_in_rig": 157,
+  "op_counts": {
+   "ARMATURE_EVAL": 1,
+   "BONE_CONSTRAINTS": 10,
+   "BONE_DONE": 21,
+   "BONE_LOCAL": 21,
+   "BONE_POSE_PARENT": 21,
+   "BONE_READY": 21,
+   "BONE_SEGMENTS": 2,
+   "BONE_VISIBILITY": 21,
+   "COPY_ON_EVAL": 2,
+   "DRIVER": 6,
+   "HIERARCHY": 1,
+   "ID_PROPERTY": 2,
+   "INSTANCE": 1,
+   "INSTANCE_GEOMETRY": 1,
+   "LIGHT_LINKING_UPDATE": 1,
+   "OBJECT_BASE_FLAGS": 1,
+   "OBJECT_FROM_LAYER_ENTRY": 1,
+   "OBJECT_FROM_LAYER_EXIT": 1,
+   "PARAMETERS_ENTRY": 2,
+   "PARAMETERS_EVAL": 3,
+   "PARAMETERS_EXIT": 2,
+   "POSE_CLEANUP": 1,
+   "POSE_DONE": 1,
+   "POSE_IK_SOLVER": 1,
+   "POSE_INIT": 1,
+   "POSE_INIT_IK": 1,
+   "SHADING": 1,
+   "SHADING_DONE": 1,
+   "SYNCHRONIZE_TO_ORIGINAL": 1,
+   "TRANSFORM_EVAL": 1,
+   "TRANSFORM_FINAL": 1,
+   "TRANSFORM_INIT": 1,
+   "TRANSFORM_LOCAL": 1,
+   "TRANSFORM_SIMULATION_INIT": 1,
+   "VISIBILITY": 2
+  },
+  "D_cd_constraint_ik_driver_ops": {
+   "max": 10,
+   "median": 8.5,
+   "example_deform": "DEF-toe",
+   "example_chain": [
+    "DRIVER(pose.bones[\\",
+    "BONE_CONSTRAINTS() @ik_foot",
+    "BONE_CONSTRAINTS() @mch_tip",
+    "BONE_CONSTRAINTS() @mch_heel",
+    "BONE_CONSTRAINTS() @mch_ball",
+    "POSE_IK_SOLVER()",
+    "BONE_CONSTRAINTS() @DEF-thigh",
+    "BONE_CONSTRAINTS() @DEF-shin",
+    "BONE_CONSTRAINTS() @DEF-foot",
+    "BONE_CONSTRAINTS() @DEF-toe"
+   ],
+   "cycle_hits": 0
+  },
+  "D_ops_bone_eval_ops": {
+   "max": 18,
+   "median": 15.0,
+   "example_deform": "DEF-toe",
+   "example_chain": [
+    "BONE_POSE_PARENT() @root",
+    "BONE_POSE_PARENT() @body",
+    "BONE_CONSTRAINTS() @ik_foot",
+    "BONE_POSE_PARENT() @foot_roll",
+    "BONE_CONSTRAINTS() @mch_tip",
+    "BONE_POSE_PARENT() @mch_heel",
+    "BONE_CONSTRAINTS() @mch_heel",
+    "BONE_POSE_PARENT() @mch_ball",
+    "BONE_CONSTRAINTS() @mch_ball",
+    "BONE_POSE_PARENT() @ik_ankle",
+    "POSE_IK_SOLVER()",
+    "BONE_CONSTRAINTS() @DEF-thigh",
+    "BONE_POSE_PARENT() @DEF-shin",
+    "BONE_CONSTRAINTS() @DEF-shin",
+    "BONE_POSE_PARENT() @DEF-foot",
+    "BONE_CONSTRAINTS() @DEF-foot",
+    "BONE_POSE_PARENT() @DEF-toe",
+    "BONE_CONSTRAINTS() @DEF-toe"
+   ],
+   "cycle_hits": 0
+  }
+ }
+}
