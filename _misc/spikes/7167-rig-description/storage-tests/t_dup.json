@@ -1,0 +1,56 @@
+{
+ "selected_before": [
+  "b"
+ ],
+ "op": [
+  "FINISHED"
+ ],
+ "names_in_edit": [
+  "a",
+  "b",
+  "b.001"
+ ],
+ "bones": {
+  "a": {
+   "bone": "id_a",
+   "pose": "id_a"
+  },
+  "b": {
+   "bone": "id_b",
+   "pose": "id_b"
+  },
+  "b.001": {
+   "bone": "id_b",
+   "pose": "id_b"
+  }
+ },
+ "join_op": [
+  "FINISHED"
+ ],
+ "after_join": {
+  "a": {
+   "bone": "id_a",
+   "pose": "id_a"
+  },
+  "b": {
+   "bone": "id_b",
+   "pose": "id_b"
+  },
+  "b.001": {
+   "bone": "id_b",
+   "pose": "id_b"
+  },
+  "a.001": {
+   "bone": "id_a",
+   "pose": null
+  },
+  "b.002": {
+   "bone": "id_b",
+   "pose": null
+  },
+  "b.003": {
+   "bone": "id_b",
+   "pose": null
+  }
+ }
+}
