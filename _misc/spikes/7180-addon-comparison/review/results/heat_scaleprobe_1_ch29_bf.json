@@ -1,0 +1,143 @@
+{
+ "file": "D:\\LIBRARY\\RIGS\\Mixamo\\Ch29_nonPBR.fbx",
+ "mode": "scaleprobe:1",
+ "app": "5.4.0 Alpha",
+ "hash": "eee8ff2b189a",
+ "objects": [
+  {
+   "name": "Armature",
+   "type": "ARMATURE",
+   "scale": [
+    0.01,
+    0.01,
+    0.01
+   ],
+   "rot": [
+    90.0,
+    -0.0,
+    0.0
+   ],
+   "parent": null,
+   "dims": [
+    1.447,
+    1.83,
+    0.232
+   ],
+   "verts": null,
+   "mods": null
+  },
+  {
+   "name": "Ch29",
+   "type": "MESH",
+   "scale": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "rot": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "parent": "Armature",
+   "dims": [
+    1.403,
+    1.6,
+    0.292
+   ],
+   "verts": 18705,
+   "mods": [
+    "ARMATURE"
+   ]
+  }
+ ],
+ "scene_fps": 30,
+ "heat_inputs_scaled": {
+  "verts": 18705,
+  "tris": 37098,
+  "tiny_tris": 740,
+  "tiny_tri_min_clen": 2.356995079023325e-09,
+  "edge_len_median": 0.006500365204723332,
+  "verts_with_source": 13269,
+  "verts_without_source": 5436,
+  "shells": 33,
+  "shells_without_source": [
+   {
+    "n": 320,
+    "with_source": 0,
+    "in_tris": 320,
+    "zmin": 1.4095162153244019,
+    "zmax": 1.4709699153900146,
+    "center": [
+     0.038,
+     -0.123,
+     1.44
+    ]
+   },
+   {
+    "n": 320,
+    "with_source": 0,
+    "in_tris": 320,
+    "zmin": 1.4095158576965332,
+    "zmax": 1.470969796180725,
+    "center": [
+     -0.038,
+     -0.123,
+     1.44
+    ]
+   },
+   {
+    "n": 82,
+    "with_source": 0,
+    "in_tris": 82,
+    "zmin": 1.4479005336761475,
+    "zmax": 1.4655309915542603,
+    "center": [
+     0.084,
+     -0.067,
+     1.457
+    ]
+   },
+   {
+    "n": 42,
+    "with_source": 0,
+    "in_tris": 42,
+    "zmin": 1.4337350130081177,
+    "zmax": 1.4345940351486206,
+    "center": [
+     -0.0,
+     -0.124,
+     1.434
+    ]
+   },
+   {
+    "n": 41,
+    "with_source": 0,
+    "in_tris": 41,
+    "zmin": 1.410820722579956,
+    "zmax": 1.4697200059890747,
+    "center": [
+     0.038,
+     -0.123,
+     1.44
+    ]
+   },
+   {
+    "n": 41,
+    "with_source": 0,
+    "in_tris": 41,
+    "zmin": 1.410820722579956,
+    "zmax": 1.4697200059890747,
+    "center": [
+     -0.038,
+     -0.123,
+     1.44
+    ]
+   }
+  ],
+  "loose_verts_not_in_tris": 0,
+  "bones": 65,
+  "bone_len_min": 0.015550599073254978,
+  "world_height": 1.5980420132946336
+ }
+}

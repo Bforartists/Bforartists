@@ -1,0 +1,20 @@
+{
+ "id": "vino_editable_motion_paths",
+ "schema_version": "1.0.0",
+ "name": "Vino Editable Motion Paths",
+ "version": "0.12.0",
+ "tagline": "Edit motion paths directly in the 3D View",
+ "archive_hash": "sha256:1af43f51de72f1df652713ef93eb8cc10366a5acb48ede2c6ace92a23efc28e6",
+ "archive_size": 39885,
+ "archive_url": "https://extensions.blender.org/download/sha256:1af43f51de72f1df652713ef93eb8cc10366a5acb48ede2c6ace92a23efc28e6/add-on-vino-editable-motion-paths-v0.12.0.zip",
+ "type": "add-on",
+ "blender_version_min": "5.2.0",
+ "website": "https://extensions.blender.org/add-ons/vino-editable-motion-paths/",
+ "maintainer": "Vinohow",
+ "license": [
+  "SPDX:GPL-3.0-or-later"
+ ],
+ "tags": [
+  "Animation"
+ ]
+}

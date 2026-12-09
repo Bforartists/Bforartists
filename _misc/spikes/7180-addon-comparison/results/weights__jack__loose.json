@@ -1,0 +1,145 @@
+{
+ "char": "jack",
+ "condition": "loose",
+ "mesh": "Jack",
+ "verts": 2992,
+ "polys": 2916,
+ "n_shells_original": null,
+ "deform_bones": 71,
+ "height_m": 20.038310669828206,
+ "verts_after_condition": 3042,
+ "shells": 40,
+ "non_manifold_edges": 0,
+ "methods": {
+  "native_auto": {
+   "info": {
+    "op": [
+     "FINISHED"
+    ],
+    "n_vertex_groups_created": 71,
+    "n_groups_with_any_weight": 63
+   },
+   "seconds": 0.14597360003972426,
+   "weights": {
+    "unweighted_total": 0,
+    "unweighted_orig_verts": 0,
+    "unweighted_orig_pct": 0.0,
+    "not_normalised": 23,
+    "avg_influences": 1.5289283366206443,
+    "l1_mean": 0.05440974413057128,
+    "dominant_bone_mismatch_pct": 1.7045454545454546,
+    "finger_dominant_mismatch_pct": 0.0,
+    "finger_verts": 1100,
+    "opposite_side_weight_mean": 0.00506075236248908,
+    "opposite_side_weight_mean_authored": 0.004863642131598539,
+    "opposite_side_verts_over_0_1_pct": 1.854493580599144
+   },
+   "pose_error_vs_authored": {
+    "p1": {
+     "mean_mm": 7.343491254875804,
+     "p95_mm": 38.478965906596756,
+     "max_mm": 409.32608460178875,
+     "mean_pct_height": 0.03664725722579469,
+     "p95_pct_height": 0.1920269953920554,
+     "max_pct_height": 2.042717529168331
+    },
+    "p2": {
+     "mean_mm": 7.7917347902801115,
+     "p95_mm": 51.56742397566798,
+     "max_mm": 271.43566034146176,
+     "mean_pct_height": 0.03888418998320138,
+     "p95_pct_height": 0.2573441685047499,
+     "max_pct_height": 1.3545835515474063
+    }
+   },
+   "appended_shell_verts": 50,
+   "appended_shell_unweighted": 0
+  },
+  "native_envelope": {
+   "info": {
+    "op": [
+     "FINISHED"
+    ],
+    "n_vertex_groups_created": 71,
+    "n_groups_with_any_weight": 69
+   },
+   "seconds": 0.08499250002205372,
+   "weights": {
+    "unweighted_total": 1226,
+    "unweighted_orig_verts": 1194,
+    "unweighted_orig_pct": 39.906417112299465,
+    "not_normalised": 1739,
+    "avg_influences": 1.3780407626561473,
+    "l1_mean": 0.8819414514712723,
+    "dominant_bone_mismatch_pct": 61.39705882352941,
+    "finger_dominant_mismatch_pct": 38.72727272727273,
+    "finger_verts": 1100,
+    "opposite_side_weight_mean": 0.0008717713888310791,
+    "opposite_side_weight_mean_authored": 0.004863642131598539,
+    "opposite_side_verts_over_0_1_pct": 0.1902044698050404
+   },
+   "pose_error_vs_authored": {
+    "p1": {
+     "mean_mm": 895.822221863957,
+     "p95_mm": 6152.319345577218,
+     "max_mm": 12240.226836907534,
+     "mean_pct_height": 4.470547625617969,
+     "p95_pct_height": 30.70278451586639,
+     "max_pct_height": 61.08412549635589
+    },
+    "p2": {
+     "mean_mm": 1015.410337685535,
+     "p95_mm": 5700.751179002472,
+     "max_mm": 7409.649696390413,
+     "mean_pct_height": 5.067345019330616,
+     "p95_pct_height": 28.449260383941066,
+     "max_pct_height": 36.97741700126031
+    }
+   },
+   "appended_shell_verts": 50,
+   "appended_shell_unweighted": 32
+  },
+  "shd": {
+   "info": {
+    "returncode": 0,
+    "stdout_tail": "Diffuse pass: 34\r\nDiffuse pass: 35\r\nDiffuse pass: 36\r\nDiffuse pass: 37\r\nDiffuse pass: 38\r\nDiffuse pass: 39\r\nDiffuse pass: 40\r\nDiffuse pass: 41\r\nDiffuse pass: 42\r\nDiffuse pass: 43\r\nDiffuse pass: 44\r\nGenerating weight for vertices...\r\nExporting bone weights...\r\nRunning Time : 0 minutes and 0 seconds\r\n",
+    "stderr_tail": ""
+   },
+   "seconds": 0.33775989996502176,
+   "weights": {
+    "unweighted_total": 0,
+    "unweighted_orig_verts": 0,
+    "unweighted_orig_pct": 0.0,
+    "not_normalised": 0,
+    "avg_influences": 4.652531229454306,
+    "l1_mean": 0.5513974521700101,
+    "dominant_bone_mismatch_pct": 20.02005347593583,
+    "finger_dominant_mismatch_pct": 17.363636363636363,
+    "finger_verts": 1100,
+    "opposite_side_weight_mean": 0.004556530065058609,
+    "opposite_side_weight_mean_authored": 0.004863642131598539,
+    "opposite_side_verts_over_0_1_pct": 0.9985734664764622
+   },
+   "pose_error_vs_authored": {
+    "p1": {
+     "mean_mm": 73.6774637071289,
+     "p95_mm": 267.35110663533175,
+     "max_mm": 2175.983387248409,
+     "mean_pct_height": 0.36768300941688387,
+     "p95_pct_height": 1.3341998287205106,
+     "max_pct_height": 10.85911593597957
+    },
+    "p2": {
+     "mean_mm": 75.22518726507325,
+     "p95_mm": 346.92394523699164,
+     "max_mm": 2257.5954214103376,
+     "mean_pct_height": 0.3754068319658314,
+     "p95_pct_height": 1.7313033566215585,
+     "max_pct_height": 11.266395948285258
+    }
+   },
+   "appended_shell_verts": 50,
+   "appended_shell_unweighted": 0
+  }
+ }
+}

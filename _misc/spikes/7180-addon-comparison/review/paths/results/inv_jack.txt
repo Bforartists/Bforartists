@@ -1,0 +1,217 @@
+OBJ Background MESH None ['SUBSURF'] 56 Scene False False
+OBJ Camera CAMERA None []  Scene False False
+OBJ Hemi LIGHT None []  Scene False False
+OBJ Jack MESH Jack Controls ['ARMATURE'] 2992 Scene False False
+OBJ Jack Controls ARMATURE None []  Scene False False
+OBJ Jill MESH Jill Controls ['ARMATURE', 'ARMATURE'] 3100 Scene False False
+OBJ Jill Controls ARMATURE None []  Scene False False
+OBJ metarig_jack ARMATURE None []  Scene False True
+OBJ metarig_jill ARMATURE None []  Scene False False
+OBJ WGT-rig_breast.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_breast.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_chest MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_index.01.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_index.01.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_index.02.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_index.02.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_index.03.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_index.03.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_middle.01.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_middle.01.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_middle.02.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_middle.02.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_middle.03.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_middle.03.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_pinky.01.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_pinky.01.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_pinky.02.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_pinky.02.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_pinky.03.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_pinky.03.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_ring.01.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_ring.01.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_ring.02.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_ring.02.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_ring.03.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_f_ring.03.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_foot_fk.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_foot_fk.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_foot_heel_ik.L MESH WGTS_rig [] 52 Scene False False
+OBJ WGT-rig_foot_heel_ik.R MESH WGTS_rig [] 52 Scene False False
+OBJ WGT-rig_foot_ik.L MESH WGTS_rig ['SUBSURF'] 8 Scene False False
+OBJ WGT-rig_foot_ik.R MESH WGTS_rig ['SUBSURF'] 8 Scene False False
+OBJ WGT-rig_foot_tweak.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_foot_tweak.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_forearm_fk.L MESH WGTS_rig [] 34 Scene False False
+OBJ WGT-rig_forearm_fk.R MESH WGTS_rig [] 34 Scene False False
+OBJ WGT-rig_forearm_tweak.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_forearm_tweak.L.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_forearm_tweak.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_forearm_tweak.R.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_hand_fk.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_hand_fk.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_hand_ik.L MESH WGTS_rig ['SUBSURF'] 8 Scene False False
+OBJ WGT-rig_hand_ik.L.001 MESH WGTS_rig ['SUBSURF'] 8 Scene False False
+OBJ WGT-rig_hand_ik.R MESH WGTS_rig ['SUBSURF'] 8 Scene False False
+OBJ WGT-rig_hand_ik.R.001 MESH WGTS_rig ['SUBSURF'] 8 Scene False False
+OBJ WGT-rig_hand_tweak.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_hand_tweak.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_head MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_hips MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_neck MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_palm.L MESH WGTS_rig ['SUBSURF'] 16 Scene False False
+OBJ WGT-rig_palm.R MESH WGTS_rig ['SUBSURF'] 16 Scene False False
+OBJ WGT-rig_root MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_shin_fk.L MESH WGTS_rig [] 34 Scene False False
+OBJ WGT-rig_shin_fk.R MESH WGTS_rig [] 34 Scene False False
+OBJ WGT-rig_shin_tweak.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_shin_tweak.L.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_shin_tweak.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_shin_tweak.R.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_shoulder.L MESH WGTS_rig [] 8 Scene False False
+OBJ WGT-rig_shoulder.R MESH WGTS_rig [] 8 Scene False False
+OBJ WGT-rig_thigh_fk.L MESH WGTS_rig [] 34 Scene False False
+OBJ WGT-rig_thigh_fk.R MESH WGTS_rig [] 34 Scene False False
+OBJ WGT-rig_thigh_ik.L MESH WGTS_rig [] 14 Scene False False
+OBJ WGT-rig_thigh_ik.R MESH WGTS_rig [] 14 Scene False False
+OBJ WGT-rig_thigh_ik_target.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_thigh_ik_target.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_thigh_parent.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_thigh_parent.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_thigh_tweak.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_thigh_tweak.L.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_thigh_tweak.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_thigh_tweak.R.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_thumb.01.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_thumb.01.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_thumb.02.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_thumb.02.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_thumb.03.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_thumb.03.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_toe.L MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_toe.R MESH WGTS_rig [] 32 Scene False False
+OBJ WGT-rig_torso MESH WGTS_rig [] 8 Scene False False
+OBJ WGT-rig_tweak_f_index.01.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_index.01.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_index.02.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_index.02.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_index.03.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_index.03.L.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_index.03.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_index.03.R.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_middle.01.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_middle.01.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_middle.02.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_middle.02.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_middle.03.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_middle.03.L.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_middle.03.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_middle.03.R.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_pinky.01.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_pinky.01.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_pinky.02.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_pinky.02.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_pinky.03.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_pinky.03.L.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_pinky.03.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_pinky.03.R.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_ring.01.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_ring.01.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_ring.02.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_ring.02.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_ring.03.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_ring.03.L.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_ring.03.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_f_ring.03.R.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_spine MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_spine.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_spine.002 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_spine.003 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_spine.004 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_spine.005 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_thumb.01.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_thumb.01.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_thumb.02.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_thumb.02.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_thumb.03.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_thumb.03.L.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_thumb.03.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_tweak_thumb.03.R.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_upper_arm_fk.L MESH WGTS_rig [] 34 Scene False False
+OBJ WGT-rig_upper_arm_fk.R MESH WGTS_rig [] 34 Scene False False
+OBJ WGT-rig_upper_arm_ik.L MESH WGTS_rig [] 14 Scene False False
+OBJ WGT-rig_upper_arm_ik.R MESH WGTS_rig [] 14 Scene False False
+OBJ WGT-rig_upper_arm_ik_target.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_upper_arm_ik_target.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_upper_arm_parent.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_upper_arm_parent.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_upper_arm_tweak.L MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_upper_arm_tweak.L.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_upper_arm_tweak.R MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_upper_arm_tweak.R.001 MESH WGTS_rig [] 48 Scene False False
+OBJ WGT-rig_VIS_thigh_ik_pole.L MESH WGTS_rig [] 2 Scene False False
+OBJ WGT-rig_VIS_thigh_ik_pole.R MESH WGTS_rig [] 2 Scene False False
+OBJ WGT-rig_VIS_upper_arm_ik_pole.L MESH WGTS_rig [] 2 Scene False False
+OBJ WGT-rig_VIS_upper_arm_ik_pole.R MESH WGTS_rig [] 2 Scene False False
+OBJ WGTS_rig MESH None [] 0 Scene False False
+PB ORG-upper_arm.L False [('COPY_TRANSFORMS', 'upper_arm_fk.L', 1.0), ('COPY_TRANSFORMS', 'upper_arm_ik.L', 1.0)] QUATERNION (True, True, True) False ['rigify_type', 'rigify_parameters']
+PB ORG-forearm.L True [('COPY_TRANSFORMS', 'forearm_fk.L', 1.0), ('COPY_TRANSFORMS', 'MCH-forearm_ik.L', 1.0)] QUATERNION (True, True, True) False ['rigify_type']
+PB ORG-hand.L True [('COPY_TRANSFORMS', 'hand_fk.L', 1.0), ('COPY_TRANSFORMS', 'MCH-upper_arm_ik_target.L', 1.0)] QUATERNION (True, True, True) False ['rigify_type']
+PB MCH-hand_tweak.L False [] QUATERNION (True, True, True) False []
+PB hand_tweak.L False [] ZXY (False, False, False) True []
+PB MCH-forearm_tweak.L False [('COPY_SCALE', 'root', 1.0)] QUATERNION (True, True, True) False []
+PB forearm_tweak.L False [] ZXY (False, False, False) True ['rubber_tweak']
+PB MCH-upper_arm_tweak.L False [('COPY_SCALE', 'root', 1.0)] QUATERNION (True, True, True) False []
+PB upper_arm_tweak.L False [] ZXY (False, False, False) True []
+PB MCH-upper_arm_parent.L False [('COPY_SCALE', 'root', 1.0), ('COPY_ROTATION', 'root', 0.0)] QUATERNION (True, True, True) False []
+PB MCH-upper_arm_parent_socket.L False [('COPY_ROTATION', 'ORG-upper_arm.L', 1.0)] QUATERNION (True, True, True) False []
+PB upper_arm_parent.L False [] QUATERNION (True, True, True) True ['FK_limb_follow', 'IK_FK', 'IK_Stretch', 'pole_vector', 'IK_parent', 'pole_parent']
+PB upper_arm_fk.L False [] QUATERNION (False, False, False) True []
+PB forearm_fk.L True [] QUATERNION (False, False, False) True []
+PB MCH-hand_fk.L True [('COPY_SCALE', 'root', 1.0)] QUATERNION (True, True, True) False []
+PB hand_fk.L False [] QUATERNION (True, True, True) True []
+PB upper_arm_ik.L False [] ZXY (False, False, False) True []
+PB MCH-forearm_ik.L False [('IK', 'MCH-upper_arm_ik_target.L', 1.0), ('IK', 'MCH-upper_arm_ik_target.L', 1.0)] QUATERNION (True, True, True) False []
+PB MCH-upper_arm_ik_stretch.L False [('DAMPED_TRACK', 'hand_ik.L', 1.0), ('STRETCH_TO', 'hand_ik.L', 1.0), ('LIMIT_SCALE', '', 0.0)] QUATERNION (True, True, True) False []
+PB DEF-upper_arm.L False [('COPY_TRANSFORMS', 'upper_arm_tweak.L', 1.0), ('DAMPED_TRACK', 'upper_arm_tweak.L.001', 1.0), ('STRETCH_TO', 'upper_arm_tweak.L.001', 1.0)] QUATERNION (True, True, True) False []
+PB DEF-forearm.L True [('COPY_TRANSFORMS', 'forearm_tweak.L', 1.0), ('DAMPED_TRACK', 'forearm_tweak.L.001', 1.0), ('STRETCH_TO', 'forearm_tweak.L.001', 1.0)] QUATERNION (True, True, True) False []
+PB DEF-hand.L True [('COPY_TRANSFORMS', 'hand_tweak.L', 1.0)] QUATERNION (True, True, True) False []
+PB ORG-thigh.L False [('COPY_TRANSFORMS', 'thigh_fk.L', 1.0), ('COPY_TRANSFORMS', 'thigh_ik.L', 1.0)] QUATERNION (True, True, True) False ['rigify_type', 'rigify_parameters']
+PB ORG-shin.L True [('COPY_TRANSFORMS', 'shin_fk.L', 1.0), ('COPY_TRANSFORMS', 'MCH-shin_ik.L', 1.0)] QUATERNION (True, True, True) False ['rigify_type']
+PB ORG-foot.L True [('COPY_TRANSFORMS', 'foot_fk.L', 1.0), ('COPY_TRANSFORMS', 'MCH-thigh_ik_target.L', 1.0)] QUATERNION (True, True, True) False ['rigify_type']
+PB MCH-foot_tweak.L False [] QUATERNION (True, True, True) False []
+PB foot_tweak.L False [] ZXY (False, False, False) True []
+PB MCH-shin_tweak.L False [('COPY_SCALE', 'root', 1.0)] QUATERNION (True, True, True) False []
+PB shin_tweak.L False [] ZXY (False, False, False) True ['rubber_tweak']
+PB MCH-thigh_tweak.L False [('COPY_SCALE', 'root', 1.0)] QUATERNION (True, True, True) False []
+PB thigh_tweak.L False [] ZXY (False, False, False) True []
+PB MCH-thigh_parent.L False [('COPY_SCALE', 'root', 1.0), ('COPY_ROTATION', 'root', 0.0)] QUATERNION (True, True, True) False []
+PB MCH-thigh_parent_socket.L False [('COPY_ROTATION', 'ORG-thigh.L', 1.0)] QUATERNION (True, True, True) False []
+PB thigh_parent.L False [] QUATERNION (True, True, True) True ['FK_limb_follow', 'IK_FK', 'IK_Stretch', 'pole_vector', 'IK_parent', 'pole_parent']
+PB thigh_fk.L False [] QUATERNION (False, False, False) True []
+PB shin_fk.L True [] QUATERNION (False, False, False) True []
+PB MCH-foot_fk.L True [('COPY_SCALE', 'root', 1.0)] QUATERNION (True, True, True) False []
+PB foot_fk.L False [] QUATERNION (True, True, True) True []
+PB thigh_ik.L False [] ZXY (False, False, False) True []
+PB MCH-shin_ik.L False [('IK', 'MCH-thigh_ik_target.L', 1.0), ('IK', 'MCH-thigh_ik_target.L', 1.0)] QUATERNION (True, True, True) False []
+PB MCH-thigh_ik_stretch.L False [('DAMPED_TRACK', 'MCH-heel.02_roll1.L', 1.0), ('STRETCH_TO', 'MCH-heel.02_roll1.L', 1.0), ('LIMIT_SCALE', '', 0.0)] QUATERNION (True, True, True) False []
+PB DEF-thigh.L False [('COPY_TRANSFORMS', 'thigh_tweak.L', 1.0), ('DAMPED_TRACK', 'thigh_tweak.L.001', 1.0), ('STRETCH_TO', 'thigh_tweak.L.001', 1.0)] QUATERNION (True, True, True) False []
+PB DEF-shin.L True [('COPY_TRANSFORMS', 'shin_tweak.L', 1.0), ('DAMPED_TRACK', 'shin_tweak.L.001', 1.0), ('STRETCH_TO', 'shin_tweak.L.001', 1.0)] QUATERNION (True, True, True) False []
+PB DEF-foot.L True [('COPY_TRANSFORMS', 'foot_tweak.L', 1.0), ('DAMPED_TRACK', 'ORG-toe.L', 1.0), ('STRETCH_TO', 'ORG-toe.L', 1.0)] QUATERNION (True, True, True) False []
+PB VIS_upper_arm_ik_pole.L False [('COPY_LOCATION', 'ORG-forearm.L', 1.0), ('STRETCH_TO', 'upper_arm_ik_target.L', 1.0)] QUATERNION (False, False, False) True []
+PB VIS_thigh_ik_pole.L False [('COPY_LOCATION', 'ORG-shin.L', 1.0), ('STRETCH_TO', 'thigh_ik_target.L', 1.0)] QUATERNION (False, False, False) True []
+PB torso False [] QUATERNION (False, False, False) True ['neck_follow', 'head_follow', 'torso_parent']
+PB hips False [] QUATERNION (False, False, False) True []
+PB chest False [] QUATERNION (False, False, False) True []
+PB MCH-hand_ik.parent.L False [('ARMATURE', '', 1.0)] QUATERNION (True, True, True) False []
+PB hand_ik.L False [] QUATERNION (False, False, False) True []
+PB MCH-upper_arm_ik_target.L False [('COPY_LOCATION', 'MCH-upper_arm_ik_stretch.L', 1.0)] QUATERNION (True, True, True) False []
+PB MCH-upper_arm_ik_target.parent.L False [('ARMATURE', '', 1.0)] QUATERNION (True, True, True) False []
+PB upper_arm_ik_target.L False [] QUATERNION (False, False, False) True []
+PB MCH-foot_ik.parent.L False [('ARMATURE', '', 1.0)] QUATERNION (True, True, True) False []
+PB foot_ik.L False [] QUATERNION (False, False, False) True []
+PB foot_heel_ik.L False [] QUATERNION (True, True, True) True []
+PB MCH-thigh_ik_target.L False [('COPY_LOCATION', 'MCH-thigh_ik_stretch.L', 1.0)] QUATERNION (True, True, True) False []
+PB MCH-thigh_ik_target.parent.L False [('ARMATURE', '', 1.0)] QUATERNION (True, True, True) False []
+PB thigh_ik_target.L False [] QUATERNION (False, False, False) True []
+SCENES ['Scene'] 1 250 24

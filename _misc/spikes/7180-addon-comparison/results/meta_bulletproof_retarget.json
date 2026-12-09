@@ -1,0 +1,24 @@
+{
+ "id": "bulletproof_retarget",
+ "schema_version": "1.0.0",
+ "name": "Bulletproof Retarget",
+ "version": "1.3.5",
+ "tagline": "One-click animation retargeting: P2M, Mixamo, Rigify and more",
+ "archive_hash": "sha256:9b71b23bbdbff848885b9fa1492e28e8ee894532dd254a8e3559a29ad940725a",
+ "archive_size": 79132,
+ "archive_url": "https://extensions.blender.org/download/sha256:9b71b23bbdbff848885b9fa1492e28e8ee894532dd254a8e3559a29ad940725a/add-on-bulletproof-retarget-v1.3.5.zip",
+ "type": "add-on",
+ "blender_version_min": "5.0.0",
+ "website": "https://extensions.blender.org/add-ons/bulletproof-retarget/",
+ "maintainer": "Nils-Martin-Gallist",
+ "license": [
+  "SPDX:GPL-3.0-or-later"
+ ],
+ "permissions": {
+  "files": "Save and load bone mapping presets (JSON)"
+ },
+ "tags": [
+  "Animation",
+  "Rigging"
+ ]
+}

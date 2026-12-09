@@ -1,0 +1,1027 @@
+{
+ "rows": [
+  {
+   "spacing": 10,
+   "mode": "free",
+   "frame": 14.0,
+   "dv": 0.002,
+   "returned": true,
+   "achieved": 0.0010302066802978516,
+   "miss": 0.0009697933197021502,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "free",
+   "frame": 14.0,
+   "dv": 0.01,
+   "returned": false,
+   "achieved": 0.005150854587554932,
+   "miss": 0.004849145412445077,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "free",
+   "frame": 14.0,
+   "dv": 0.05,
+   "returned": false,
+   "achieved": 0.025754094123840332,
+   "miss": 0.024245905876159712,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "free",
+   "frame": 14.0,
+   "dv": 0.1,
+   "returned": false,
+   "achieved": 0.05150806903839111,
+   "miss": 0.048491930961608865,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "free",
+   "frame": 14.0,
+   "dv": 0.3,
+   "returned": false,
+   "achieved": 0.1545240879058838,
+   "miss": 0.14547591209411626,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "free",
+   "frame": 14.0,
+   "dv": -0.3,
+   "returned": false,
+   "achieved": -0.15452414751052856,
+   "miss": -0.14547585248947148,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "free",
+   "frame": 16.0,
+   "dv": 0.002,
+   "returned": true,
+   "achieved": 0.0010510087013244629,
+   "miss": 0.0009489912986755389,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "free",
+   "frame": 16.0,
+   "dv": 0.01,
+   "returned": false,
+   "achieved": 0.005255162715911865,
+   "miss": 0.004744837284088144,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "free",
+   "frame": 16.0,
+   "dv": 0.05,
+   "returned": false,
+   "achieved": 0.026275634765625,
+   "miss": 0.023724365234375044,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "free",
+   "frame": 16.0,
+   "dv": 0.1,
+   "returned": false,
+   "achieved": 0.05255126953125,
+   "miss": 0.04744873046874998,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "free",
+   "frame": 16.0,
+   "dv": 0.3,
+   "returned": false,
+   "achieved": 0.15765380859375,
+   "miss": 0.14234619140625004,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "free",
+   "frame": 16.0,
+   "dv": -0.3,
+   "returned": false,
+   "achieved": -0.15765380859375,
+   "miss": -0.14234619140625,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "locked",
+   "frame": 14.0,
+   "dv": 0.002,
+   "returned": true,
+   "achieved": 0.00011914968490600586,
+   "miss": 0.001880850315093996,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "locked",
+   "frame": 14.0,
+   "dv": 0.01,
+   "returned": true,
+   "achieved": 0.0005956888198852539,
+   "miss": 0.009404311180114755,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "locked",
+   "frame": 14.0,
+   "dv": 0.05,
+   "returned": true,
+   "achieved": 0.002975761890411377,
+   "miss": 0.04702423810958867,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "locked",
+   "frame": 14.0,
+   "dv": 0.1,
+   "returned": true,
+   "achieved": 0.005943477153778076,
+   "miss": 0.0940565228462219,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "locked",
+   "frame": 14.0,
+   "dv": 0.3,
+   "returned": true,
+   "achieved": 0.017696261405944824,
+   "miss": 0.2823037385940552,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "locked",
+   "frame": 14.0,
+   "dv": -0.3,
+   "returned": true,
+   "achieved": -0.017922580242156982,
+   "miss": -0.28207741975784306,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "locked",
+   "frame": 16.0,
+   "dv": 0.002,
+   "returned": true,
+   "achieved": 0.0,
+   "miss": 0.0020000000000000018,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "locked",
+   "frame": 16.0,
+   "dv": 0.01,
+   "returned": true,
+   "achieved": 0.0,
+   "miss": 0.010000000000000009,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "locked",
+   "frame": 16.0,
+   "dv": 0.05,
+   "returned": true,
+   "achieved": 0.0,
+   "miss": 0.050000000000000044,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "locked",
+   "frame": 16.0,
+   "dv": 0.1,
+   "returned": true,
+   "achieved": 0.0,
+   "miss": 0.09999999999999998,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "locked",
+   "frame": 16.0,
+   "dv": 0.3,
+   "returned": true,
+   "achieved": 0.0,
+   "miss": 0.30000000000000004,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "locked",
+   "frame": 16.0,
+   "dv": -0.3,
+   "returned": true,
+   "achieved": 5.960464477539063e-08,
+   "miss": -0.30000005960464476,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "smooth",
+   "frame": 14.0,
+   "dv": 0.002,
+   "returned": true,
+   "achieved": -0.019662678241729736,
+   "miss": 0.021662678241729738,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "smooth",
+   "frame": 14.0,
+   "dv": 0.01,
+   "returned": true,
+   "achieved": -0.014167070388793945,
+   "miss": 0.024167070388793954,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "smooth",
+   "frame": 14.0,
+   "dv": 0.05,
+   "returned": true,
+   "achieved": 0.013311147689819336,
+   "miss": 0.03668885231018071,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "smooth",
+   "frame": 14.0,
+   "dv": 0.1,
+   "returned": true,
+   "achieved": 0.04765892028808594,
+   "miss": 0.05234107971191404,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "smooth",
+   "frame": 14.0,
+   "dv": 0.3,
+   "returned": true,
+   "achieved": 0.18504995107650757,
+   "miss": 0.11495004892349248,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "smooth",
+   "frame": 14.0,
+   "dv": -0.3,
+   "returned": true,
+   "achieved": -0.22712314128875732,
+   "miss": -0.07287685871124272,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "smooth",
+   "frame": 16.0,
+   "dv": 0.002,
+   "returned": true,
+   "achieved": 0.0010199546813964844,
+   "miss": 0.0009800453186035174,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "smooth",
+   "frame": 16.0,
+   "dv": 0.01,
+   "returned": true,
+   "achieved": 0.007599055767059326,
+   "miss": 0.0024009442329406827,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "smooth",
+   "frame": 16.0,
+   "dv": 0.05,
+   "returned": true,
+   "achieved": 0.037994980812072754,
+   "miss": 0.01200501918792729,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "smooth",
+   "frame": 16.0,
+   "dv": 0.1,
+   "returned": true,
+   "achieved": 0.07598996162414551,
+   "miss": 0.02401003837585447,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "smooth",
+   "frame": 16.0,
+   "dv": 0.3,
+   "returned": true,
+   "achieved": 0.22797000408172607,
+   "miss": 0.07202999591827397,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 10,
+   "mode": "smooth",
+   "frame": 16.0,
+   "dv": -0.3,
+   "returned": true,
+   "achieved": -0.2279699742794037,
+   "miss": -0.0720300257205963,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "free",
+   "frame": 32.2,
+   "dv": 0.002,
+   "returned": true,
+   "achieved": 0.001030266284942627,
+   "miss": 0.0009697337150573748,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "free",
+   "frame": 32.2,
+   "dv": 0.01,
+   "returned": false,
+   "achieved": 0.005150854587554932,
+   "miss": 0.004849145412445077,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "free",
+   "frame": 32.2,
+   "dv": 0.05,
+   "returned": false,
+   "achieved": 0.025754034519195557,
+   "miss": 0.024245965480804488,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "free",
+   "frame": 32.2,
+   "dv": 0.1,
+   "returned": false,
+   "achieved": 0.05150800943374634,
+   "miss": 0.04849199056625364,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "free",
+   "frame": 32.2,
+   "dv": 0.3,
+   "returned": false,
+   "achieved": 0.1545240879058838,
+   "miss": 0.14547591209411626,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "free",
+   "frame": 32.2,
+   "dv": -0.3,
+   "returned": false,
+   "achieved": -0.1545240879058838,
+   "miss": -0.14547591209411626,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "free",
+   "frame": 37.0,
+   "dv": 0.002,
+   "returned": true,
+   "achieved": 0.0010509490966796875,
+   "miss": 0.0009490509033203143,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "free",
+   "frame": 37.0,
+   "dv": 0.01,
+   "returned": false,
+   "achieved": 0.005255162715911865,
+   "miss": 0.004744837284088144,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "free",
+   "frame": 37.0,
+   "dv": 0.05,
+   "returned": false,
+   "achieved": 0.02627551555633545,
+   "miss": 0.023724484443664595,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "free",
+   "frame": 37.0,
+   "dv": 0.1,
+   "returned": false,
+   "achieved": 0.05255126953125,
+   "miss": 0.04744873046874998,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "free",
+   "frame": 37.0,
+   "dv": 0.3,
+   "returned": false,
+   "achieved": 0.15765368938446045,
+   "miss": 0.1423463106155396,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "free",
+   "frame": 37.0,
+   "dv": -0.3,
+   "returned": false,
+   "achieved": -0.15765374898910522,
+   "miss": -0.14234625101089476,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "locked",
+   "frame": 32.2,
+   "dv": 0.002,
+   "returned": true,
+   "achieved": 5.030632019042969e-05,
+   "miss": 0.001949693679809572,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "locked",
+   "frame": 32.2,
+   "dv": 0.01,
+   "returned": true,
+   "achieved": 0.00025153160095214844,
+   "miss": 0.00974846839904786,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "locked",
+   "frame": 32.2,
+   "dv": 0.05,
+   "returned": true,
+   "achieved": 0.0012575387954711914,
+   "miss": 0.04874246120452885,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "locked",
+   "frame": 32.2,
+   "dv": 0.1,
+   "returned": true,
+   "achieved": 0.0025136470794677734,
+   "miss": 0.0974863529205322,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "locked",
+   "frame": 32.2,
+   "dv": 0.3,
+   "returned": true,
+   "achieved": 0.007523000240325928,
+   "miss": 0.2924769997596741,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "locked",
+   "frame": 32.2,
+   "dv": -0.3,
+   "returned": true,
+   "achieved": -0.007563292980194092,
+   "miss": -0.29243670701980595,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "locked",
+   "frame": 37.0,
+   "dv": 0.002,
+   "returned": true,
+   "achieved": 0.0,
+   "miss": 0.0020000000000000018,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "locked",
+   "frame": 37.0,
+   "dv": 0.01,
+   "returned": true,
+   "achieved": 0.0,
+   "miss": 0.010000000000000009,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "locked",
+   "frame": 37.0,
+   "dv": 0.05,
+   "returned": true,
+   "achieved": 0.0,
+   "miss": 0.050000000000000044,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "locked",
+   "frame": 37.0,
+   "dv": 0.1,
+   "returned": true,
+   "achieved": 0.0,
+   "miss": 0.09999999999999998,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "locked",
+   "frame": 37.0,
+   "dv": 0.3,
+   "returned": true,
+   "achieved": 0.0,
+   "miss": 0.30000000000000004,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "locked",
+   "frame": 37.0,
+   "dv": -0.3,
+   "returned": true,
+   "achieved": 0.0,
+   "miss": -0.3,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "smooth",
+   "frame": 32.2,
+   "dv": 0.002,
+   "returned": true,
+   "achieved": -0.019662678241729736,
+   "miss": 0.021662678241729738,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "smooth",
+   "frame": 32.2,
+   "dv": 0.01,
+   "returned": true,
+   "achieved": -0.01416701078414917,
+   "miss": 0.02416701078414918,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "smooth",
+   "frame": 32.2,
+   "dv": 0.05,
+   "returned": true,
+   "achieved": 0.013311147689819336,
+   "miss": 0.03668885231018071,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "smooth",
+   "frame": 32.2,
+   "dv": 0.1,
+   "returned": true,
+   "achieved": 0.04765892028808594,
+   "miss": 0.05234107971191404,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "smooth",
+   "frame": 32.2,
+   "dv": 0.3,
+   "returned": true,
+   "achieved": 0.18505001068115234,
+   "miss": 0.1149499893188477,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "smooth",
+   "frame": 32.2,
+   "dv": -0.3,
+   "returned": true,
+   "achieved": -0.22712314128875732,
+   "miss": -0.07287685871124272,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "smooth",
+   "frame": 37.0,
+   "dv": 0.002,
+   "returned": true,
+   "achieved": 0.0010200142860412598,
+   "miss": 0.000979985713958742,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "smooth",
+   "frame": 37.0,
+   "dv": 0.01,
+   "returned": true,
+   "achieved": 0.007598996162414551,
+   "miss": 0.002401003837585458,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "smooth",
+   "frame": 37.0,
+   "dv": 0.05,
+   "returned": true,
+   "achieved": 0.037994980812072754,
+   "miss": 0.01200501918792729,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "smooth",
+   "frame": 37.0,
+   "dv": 0.1,
+   "returned": true,
+   "achieved": 0.07598996162414551,
+   "miss": 0.02401003837585447,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "smooth",
+   "frame": 37.0,
+   "dv": 0.3,
+   "returned": true,
+   "achieved": 0.22796988487243652,
+   "miss": 0.07203011512756352,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  },
+  {
+   "spacing": 24,
+   "mode": "smooth",
+   "frame": 37.0,
+   "dv": -0.3,
+   "returned": true,
+   "achieved": -0.22797000408172607,
+   "miss": -0.07202999591827391,
+   "keys_values_unchanged": [
+    0.0,
+    1.0,
+    0.2
+   ]
+  }
+ ],
+ "consts": {
+  "CONVERGENCE_THRESHOLD": 0.001,
+  "FRAME_MATCH_EPSILON": 0.001,
+  "HANDLE_CLAMP_FACTOR": 0.4,
+  "HANDLE_MIN_LENGTH": 0.01,
+  "HANDLE_SCALE_MAX": 3.0,
+  "HANDLE_SCALE_MIN": 0.1,
+  "INITIAL_HANDLE_DAMPING": 0.75,
+  "ITERATIVE_HANDLE_DAMPING": 0.5,
+  "KEYFRAME_FRAME_TOLERANCE": 0.01,
+  "LOCKED_SCALE_DAMPING": 0.3,
+  "MAX_CONVERGENCE_ITERATIONS": 5,
+  "SMOOTH_CORRECTION_DAMPING": 0.4,
+  "_FRAME_CACHE_MAX_SIZE": 500
+ }
+}

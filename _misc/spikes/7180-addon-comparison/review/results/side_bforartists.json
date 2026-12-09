@@ -1,0 +1,31 @@
+{
+ "app": "5.4.0 Alpha",
+ "hash": "eee8ff2b189a",
+ "rigify_enable_default_set_false": {
+  "module": false,
+  "errors": [
+   "KeyError('bpy_prop_collection[key]: key \"rigify\" not found')"
+  ],
+  "in_prefs": false
+ },
+ "rigify_generate_default_set_false": "RuntimeError(\"Error: Generation has thrown an exception: 'RigifyParameters' object has no attribute 'make_custom_pivot'\\n\")",
+ "trace": "Traceback (most recent call last):\n  File \"D:\\bfa_spikes_work\\7180-addon-comparison\\review\\scripts\\side_rigify_fps.py\", line 13, in <module>\n    bpy.ops.pose.rigify_generate()\n    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^\nRuntimeError: Error: Generation has thrown an exception: 'RigifyParameters' object has no attribute 'make_custom_pivot'\n\n",
+ "fps": {
+  "factory": 24,
+  "after_glb_only": 24,
+  "glb_action_range_at_24": [
+   0.0,
+   39.0
+  ],
+  "glb_action_range_at_30": [
+   0.0,
+   48.75
+  ],
+  "after_fbx_only": 30
+ },
+ "fbx_import_props": [
+  "use_anim",
+  "anim_offset"
+ ],
+ "gltf_import_props": []
+}

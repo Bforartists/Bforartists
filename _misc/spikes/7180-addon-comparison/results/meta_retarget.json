@@ -1,0 +1,24 @@
+{
+ "id": "retarget",
+ "schema_version": "1.0.0",
+ "name": "Retarget",
+ "version": "6.0.1",
+ "tagline": "Retargeting, convert to Rigify/CloudRig, Action Manager, More",
+ "archive_hash": "sha256:5a78c78e7c81fe1743e764701460ac43a27e7fdf749e233cdf1fc0e42f774f67",
+ "archive_size": 296892,
+ "archive_url": "https://extensions.blender.org/download/sha256:5a78c78e7c81fe1743e764701460ac43a27e7fdf749e233cdf1fc0e42f774f67/add-on-retarget-v6.0.1.zip",
+ "type": "add-on",
+ "blender_version_min": "5.0.0",
+ "website": "https://extensions.blender.org/add-ons/retarget/",
+ "maintainer": "KBS-DEV",
+ "license": [
+  "SPDX:GPL-3.0-or-later"
+ ],
+ "permissions": {
+  "files": "Import FBX file from disk"
+ },
+ "tags": [
+  "Animation",
+  "Rigging"
+ ]
+}

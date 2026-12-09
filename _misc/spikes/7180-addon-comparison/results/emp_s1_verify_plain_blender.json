@@ -1,0 +1,25 @@
+{
+ "app": "5.4.0 Alpha",
+ "max_diff_mm": 0.0,
+ "scene_keys": [],
+ "scene_idprops_emp": null,
+ "scenes": [
+  "Scene"
+ ],
+ "texts": [],
+ "object_keys": [],
+ "data_keys": [],
+ "action_keys": [],
+ "constraints": 0,
+ "drivers": 0,
+ "handlers": {
+  "exit_pre": 1,
+  "load_post": 2,
+  "load_pre": 2,
+  "save_post": 1,
+  "translation_update_post": 1,
+  "version_update": 1
+ },
+ "bone_custom_props": [],
+ "libs": []
+}

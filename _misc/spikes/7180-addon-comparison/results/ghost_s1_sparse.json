@@ -1,0 +1,547 @@
+{
+ "scenario": "ghost_s1_sparse",
+ "register_s": 0.19834659999469295,
+ "ghost_mode_default": "FRAME_STEP",
+ "mode_items": [
+  "SUBDIVISION",
+  "FRAME_STEP",
+  "KEYFRAMES_ONLY"
+ ],
+ "generate_s": 0.0023802000214345753,
+ "n_ghosts": 21,
+ "ghost_sample": [
+  {
+   "frame": 24,
+   "value": 1.7919999361038208,
+   "world_position": [
+    1.0271446704864502,
+    -1.4320000410079956,
+    1.7765803337097168
+   ],
+   "uid": "0182362c",
+   "level": 1,
+   "is_pinned": false,
+   "channel": "location.x",
+   "bone_name": "b"
+  },
+  {
+   "frame": 26,
+   "value": 1.568000078201294,
+   "world_position": [
+    0.9444520473480225,
+    -1.3380000591278076,
+    1.60207200050354
+   ],
+   "uid": "34da2059",
+   "level": 1,
+   "is_pinned": false,
+   "channel": "location.x",
+   "bone_name": "b"
+  },
+  {
+   "frame": 28,
+   "value": 1.2960000038146973,
+   "world_position": [
+    0.8201942443847656,
+    -1.1959999799728394,
+    1.4166500568389893
+   ],
+   "uid": "bcfaf444",
+   "level": 1,
+   "is_pinned": false,
+   "channel": "location.x",
+   "bone_name": "b"
+  },
+  {
+   "frame": 32,
+   "value": 0.703999936580658,
+   "world_position": [
+    0.4787237346172333,
+    -0.7519999742507935,
+    1.1253619194030762
+   ],
+   "uid": "6fe1f00f",
+   "level": 1,
+   "is_pinned": false,
+   "channel": "location.x",
+   "bone_name": "b"
+  },
+  {
+   "frame": 34,
+   "value": 0.43199998140335083,
+   "world_position": [
+    0.2991395592689514,
+    -0.4859999418258667,
+    1.0474443435668945
+   ],
+   "uid": "686a8305",
+   "level": 1,
+   "is_pinned": false,
+   "channel": "location.x",
+   "bone_name": "b"
+  },
+  {
+   "frame": 36,
+   "value": 0.20800000429153442,
+   "world_position": [
+    0.14523564279079437,
+    -0.24400003254413605,
+    1.0110244750976562
+   ],
+   "uid": "9a382aa1",
+   "level": 1,
+   "is_pinned": false,
+   "channel": "location.x",
+   "bone_name": "b"
+  }
+ ],
+ "frames_with_ghosts": [
+  24,
+  26,
+  28,
+  32,
+  34,
+  36,
+  38
+ ],
+ "current_frame_after_generate": 40,
+ "channels": [
+  "location.x",
+  "location.y",
+  "location.z"
+ ],
+ "attempts": [
+  {
+   "mode": "FREE",
+   "dv": 0.3,
+   "ghost_frame": 17,
+   "ghost_value": 1.35639488697052,
+   "ok": false,
+   "curve_value_after": 1.35639488697052,
+   "wanted": 1.65639488697052,
+   "diff": {
+    "curves_added": [],
+    "curves_removed": [],
+    "keys_added": {},
+    "keys_removed": {},
+    "key_value_changed": {},
+    "handles_changed": {},
+    "interp_changed": 0
+   }
+  },
+  {
+   "mode": "FREE",
+   "dv": 0.1,
+   "ghost_frame": 17,
+   "ghost_value": 1.35639488697052,
+   "ok": false,
+   "curve_value_after": 1.35639488697052,
+   "wanted": 1.45639488697052,
+   "diff": {
+    "curves_added": [],
+    "curves_removed": [],
+    "keys_added": {},
+    "keys_removed": {},
+    "key_value_changed": {},
+    "handles_changed": {},
+    "interp_changed": 0
+   }
+  },
+  {
+   "mode": "FREE",
+   "dv": -0.1,
+   "ghost_frame": 17,
+   "ghost_value": 1.35639488697052,
+   "ok": false,
+   "curve_value_after": 1.35639488697052,
+   "wanted": 1.25639488697052,
+   "diff": {
+    "curves_added": [],
+    "curves_removed": [],
+    "keys_added": {},
+    "keys_removed": {},
+    "key_value_changed": {},
+    "handles_changed": {},
+    "interp_changed": 0
+   }
+  },
+  {
+   "mode": "LOCKED",
+   "dv": 0.3,
+   "ghost_frame": 17,
+   "ghost_value": 1.35639488697052,
+   "ok": true,
+   "curve_value_after": 1.35639488697052,
+   "wanted": 1.65639488697052,
+   "diff": {
+    "curves_added": [],
+    "curves_removed": [],
+    "keys_added": {},
+    "keys_removed": {},
+    "key_value_changed": {},
+    "handles_changed": {
+     "('pose.bones[\"b\"].location', 2)": [
+      10.0
+     ]
+    },
+    "interp_changed": 2
+   }
+  },
+  {
+   "mode": "LOCKED",
+   "dv": 0.1,
+   "ghost_frame": 17,
+   "ghost_value": 1.35639488697052,
+   "ok": true,
+   "curve_value_after": 1.35639488697052,
+   "wanted": 1.45639488697052,
+   "diff": {
+    "curves_added": [],
+    "curves_removed": [],
+    "keys_added": {},
+    "keys_removed": {},
+    "key_value_changed": {},
+    "handles_changed": {
+     "('pose.bones[\"b\"].location', 2)": [
+      10.0
+     ]
+    },
+    "interp_changed": 2
+   }
+  },
+  {
+   "mode": "LOCKED",
+   "dv": -0.1,
+   "ghost_frame": 17,
+   "ghost_value": 1.35639488697052,
+   "ok": true,
+   "curve_value_after": 1.35639488697052,
+   "wanted": 1.25639488697052,
+   "diff": {
+    "curves_added": [],
+    "curves_removed": [],
+    "keys_added": {},
+    "keys_removed": {},
+    "key_value_changed": {},
+    "handles_changed": {
+     "('pose.bones[\"b\"].location', 2)": [
+      10.0
+     ]
+    },
+    "interp_changed": 2
+   }
+  },
+  {
+   "mode": "SMOOTH",
+   "dv": 0.3,
+   "ghost_frame": 17,
+   "ghost_value": 1.35639488697052,
+   "ok": true,
+   "curve_value_after": 1.2000000476837158,
+   "wanted": 1.65639488697052,
+   "diff": {
+    "curves_added": [],
+    "curves_removed": [],
+    "keys_added": {},
+    "keys_removed": {},
+    "key_value_changed": {},
+    "handles_changed": {
+     "('pose.bones[\"b\"].location', 2)": [
+      10.0,
+      20.0
+     ]
+    },
+    "interp_changed": 2
+   }
+  },
+  {
+   "mode": "SMOOTH",
+   "dv": 0.1,
+   "ghost_frame": 17,
+   "ghost_value": 1.35639488697052,
+   "ok": true,
+   "curve_value_after": 1.2000000476837158,
+   "wanted": 1.45639488697052,
+   "diff": {
+    "curves_added": [],
+    "curves_removed": [],
+    "keys_added": {},
+    "keys_removed": {},
+    "key_value_changed": {},
+    "handles_changed": {
+     "('pose.bones[\"b\"].location', 2)": [
+      10.0,
+      20.0
+     ]
+    },
+    "interp_changed": 2
+   }
+  },
+  {
+   "mode": "SMOOTH",
+   "dv": -0.1,
+   "ghost_frame": 17,
+   "ghost_value": 1.35639488697052,
+   "ok": true,
+   "curve_value_after": 1.2000000476837158,
+   "wanted": 1.25639488697052,
+   "diff": {
+    "curves_added": [],
+    "curves_removed": [],
+    "keys_added": {},
+    "keys_removed": {},
+    "key_value_changed": {},
+    "handles_changed": {
+     "('pose.bones[\"b\"].location', 2)": [
+      10.0,
+      20.0
+     ]
+    },
+    "interp_changed": 2
+   }
+  }
+ ],
+ "n_success": 6,
+ "leftovers": {
+  "datablock_diff": {},
+  "scene_custom_props": [],
+  "target_object_custom_props": [],
+  "target_data_custom_props": [],
+  "target_constraints": 0,
+  "target_drivers": 0,
+  "object_constraints": 0,
+  "nla_tracks": 0,
+  "handlers": {
+   "animation_playback_post": 1,
+   "depsgraph_update_post": 1,
+   "frame_change_post": 3,
+   "load_post": 7,
+   "load_pre": 4,
+   "redo_post": 3,
+   "redo_pre": 1,
+   "translation_update_post": 1,
+   "undo_post": 3,
+   "undo_pre": 1,
+   "version_update": 1
+  },
+  "action": {
+   "name": "RigS1Action",
+   "fcurves_keys": [
+    6,
+    30
+   ],
+   "custom_props": [],
+   "interpolation": {
+    "BEZIER": 30
+   }
+  }
+ },
+ "scenes_end": [
+  "Scene"
+ ],
+ "scene_custom_props": {},
+ "texts": [],
+ "final_positions": [
+  [
+   0.0,
+   0.0,
+   1.0
+  ],
+  [
+   0.013028398156166077,
+   -0.005797415040433407,
+   1.0000883340835571
+  ],
+  [
+   0.04990660771727562,
+   -0.023377371951937675,
+   1.0012967586517334
+  ],
+  [
+   0.10724171251058578,
+   -0.053021445870399475,
+   1.0059990882873535
+  ],
+  [
+   0.18142536282539368,
+   -0.09501118957996368,
+   1.0172451734542847
+  ],
+  [
+   0.2685387134552002,
+   -0.1496281921863556,
+   1.0380929708480835
+  ],
+  [
+   0.36434751749038696,
+   -0.21715401113033295,
+   1.0710458755493164
+  ],
+  [
+   0.4644097685813904,
+   -0.2978701889514923,
+   1.1176071166992188
+  ],
+  [
+   0.5642859935760498,
+   -0.3920583128929138,
+   1.1779699325561523
+  ],
+  [
+   0.6598162651062012,
+   -0.5,
+   1.2508567571640015
+  ],
+  [
+   0.7476147413253784,
+   -0.6210790276527405,
+   1.3337196111679077
+  ],
+  [
+   0.825793445110321,
+   -0.7510877251625061,
+   1.4236960411071777
+  ],
+  [
+   0.8932779431343079,
+   -0.884921133518219,
+   1.5174980163574219
+  ],
+  [
+   0.9496122598648071,
+   -1.017473816871643,
+   1.6114072799682617
+  ],
+  [
+   0.9949324131011963,
+   -1.1436405181884766,
+   1.701438546180725
+  ],
+  [
+   1.0298755168914795,
+   -1.258315920829773,
+   1.783500075340271
+  ],
+  [
+   1.0554261207580566,
+   -1.35639488697052,
+   1.8535455465316772
+  ],
+  [
+   1.0727050304412842,
+   -1.4327720403671265,
+   1.9077112674713135
+  ],
+  [
+   1.082711935043335,
+   -1.4823421239852905,
+   1.9424421787261963
+  ],
+  [
+   1.086028814315796,
+   -1.5,
+   1.954620599746704
+  ],
+  [
+   1.0825181007385254,
+   -1.4961249828338623,
+   1.9417427778244019
+  ],
+  [
+   1.0719680786132812,
+   -1.4839999675750732,
+   1.9052612781524658
+  ],
+  [
+   1.0538256168365479,
+   -1.4628748893737793,
+   1.8488411903381348
+  ],
+  [
+   1.0271446704864502,
+   -1.4320000410079956,
+   1.7765803337097168
+  ],
+  [
+   0.9909341335296631,
+   -1.390625,
+   1.692839503288269
+  ],
+  [
+   0.9444520473480225,
+   -1.3380000591278076,
+   1.60207200050354
+  ],
+  [
+   0.8874256610870361,
+   -1.2733749151229858,
+   1.508644461631775
+  ],
+  [
+   0.8201942443847656,
+   -1.1959999799728394,
+   1.4166500568389893
+  ],
+  [
+   0.7437689304351807,
+   -1.1051249504089355,
+   1.3297209739685059
+  ],
+  [
+   0.6598162651062012,
+   -1.0,
+   1.2508567571640015
+  ],
+  [
+   0.5705748796463013,
+   -0.8808749914169312,
+   1.182283639907837
+  ],
+  [
+   0.4787237346172333,
+   -0.7519999742507935,
+   1.1253619194030762
+  ],
+  [
+   0.3872213363647461,
+   -0.6186249852180481,
+   1.0805516242980957
+  ],
+  [
+   0.2991395592689514,
+   -0.4859999418258667,
+   1.0474443435668945
+  ],
+  [
+   0.2175149917602539,
+   -0.359375,
+   1.0248626470565796
+  ],
+  [
+   0.14523564279079437,
+   -0.24400003254413605,
+   1.0110244750976562
+  ],
+  [
+   0.08497738838195801,
+   -0.14512506127357483,
+   1.0037634372711182
+  ],
+  [
+   0.039192892611026764,
+   -0.06799998879432678,
+   1.0007996559143066
+  ],
+  [
+   0.01014992780983448,
+   -0.01787501573562622,
+   1.0000536441802979
+  ],
+  [
+   0.0,
+   0.0,
+   1.0
+  ]
+ ],
+ "saved": "D:\\bfa_spikes_work\\7180-addon-comparison\\work\\ghost_s1_sparse.blend"
+}

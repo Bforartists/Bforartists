@@ -1,0 +1,74 @@
+{
+ "rounds": [
+  {
+   "i": 0,
+   "sr_new": 1,
+   "ret": null,
+   "ms": 88.62950000911951,
+   "handlers": {
+    "frame_change_pre": {
+     ".Motion Paths Bake": 1
+    },
+    "frame_change_post": {
+     ".Motion Paths Bake": 1
+    },
+    "depsgraph_update_pre": {
+     ".Motion Paths Bake": 59,
+     "Scene": 1
+    },
+    "depsgraph_update_post": {
+     ".Motion Paths Bake": 59,
+     "Scene": 1
+    }
+   },
+   "sr": 2,
+   "bake_jobs": 2,
+   "timer_on": true,
+   "job": false
+  },
+  {
+   "i": 1,
+   "sr_new": 0,
+   "ret": null,
+   "ms": 5.9640000108629465,
+   "handlers": {},
+   "sr": 2,
+   "bake_jobs": 2,
+   "timer_on": false,
+   "job": false
+  }
+ ],
+ "log": [
+  {
+   "label": "after add_paths",
+   "sr": 0,
+   "bake_jobs": 1,
+   "due": false,
+   "job": false
+  },
+  {
+   "label": "after next update",
+   "sr": 0,
+   "bake_jobs": 1,
+   "due": false,
+   "job": false
+  },
+  {
+   "label": "after torso key edit",
+   "sr": 1,
+   "bake_jobs": 1,
+   "due": true,
+   "job": false
+  },
+  {
+   "label": "end",
+   "sr": 2,
+   "bake_jobs": 2,
+   "due": false,
+   "job": false
+  }
+ ],
+ "scenes": [
+  "Scene"
+ ]
+}

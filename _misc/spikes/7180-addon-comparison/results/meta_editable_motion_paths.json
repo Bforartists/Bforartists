@@ -1,0 +1,24 @@
+{
+ "id": "editable_motion_paths",
+ "schema_version": "1.0.0",
+ "name": "Editable Motion Paths",
+ "version": "2.0.8",
+ "tagline": "Edit animation like a mesh, right on the motion path",
+ "archive_hash": "sha256:1822070606744ad53444c8ab197a6ce15572d49721abe71dcf42a4dc210b5845",
+ "archive_size": 471986,
+ "archive_url": "https://extensions.blender.org/download/sha256:1822070606744ad53444c8ab197a6ce15572d49721abe71dcf42a4dc210b5845/add-on-editable-motion-paths-v2.0.8.zip",
+ "type": "add-on",
+ "blender_version_min": "4.4.0",
+ "website": "https://extensions.blender.org/add-ons/editable-motion-paths/",
+ "maintainer": "J4m1ns",
+ "license": [
+  "SPDX:GPL-3.0-or-later"
+ ],
+ "permissions": {
+  "files": "Save view renders when a script asks for one (render_view)"
+ },
+ "tags": [
+  "Animation",
+  "Rigging"
+ ]
+}

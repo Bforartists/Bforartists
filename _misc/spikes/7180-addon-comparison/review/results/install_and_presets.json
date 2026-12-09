@@ -1,0 +1,50 @@
+{
+ "user_resources": "D:\\bfa_spikes_work\\7180-addon-comparison\\review\\userres",
+ "installed": [
+  [
+   "D:\\bfa_spikes_work\\7180-addon-comparison\\downloads\\bulletproof_retarget.zip",
+   [
+    "FINISHED"
+   ]
+  ],
+  [
+   "D:\\bfa_spikes_work\\7180-addon-comparison\\downloads\\retarget.zip",
+   [
+    "FINISHED"
+   ]
+  ]
+ ],
+ "bl_ext.user_default.bulletproof_retarget": {
+  "enabled": true,
+  "new_files": [],
+  "second_enable_new_files": [],
+  "default_set_false_enabled": true
+ },
+ "bl_ext.user_default.retarget": {
+  "enabled": true,
+  "new_files": [
+   "scripts\\presets\\retarget\\humanoid\\ActorCore.py",
+   "scripts\\presets\\retarget\\humanoid\\Auto_Rig_Pro.py",
+   "scripts\\presets\\retarget\\humanoid\\CloudRig_Control.py",
+   "scripts\\presets\\retarget\\humanoid\\CloudRig_Deform.py",
+   "scripts\\presets\\retarget\\humanoid\\CloudRig_Metarig.py",
+   "scripts\\presets\\retarget\\humanoid\\Daz_Genesis_8.py",
+   "scripts\\presets\\retarget\\humanoid\\Daz_Genesis_9.py",
+   "scripts\\presets\\retarget\\humanoid\\MMD.py",
+   "scripts\\presets\\retarget\\humanoid\\MMD_Deform.py",
+   "scripts\\presets\\retarget\\humanoid\\Mixamo.py",
+   "scripts\\presets\\retarget\\humanoid\\Mixamo_Control.py",
+   "scripts\\presets\\retarget\\humanoid\\MocapOnline.py",
+   "scripts\\presets\\retarget\\humanoid\\RenderPeople.py",
+   "scripts\\presets\\retarget\\humanoid\\Rigify_Controls.py",
+   "scripts\\presets\\retarget\\humanoid\\Rigify_Deform.py",
+   "scripts\\presets\\retarget\\humanoid\\Rigify_Metarig.py",
+   "scripts\\presets\\retarget\\humanoid\\Unreal_Mannequin.py",
+   "scripts\\presets\\retarget\\humanoid\\Unreal_Mannequin_5_0.py",
+   "scripts\\presets\\retarget\\humanoid\\Vroid.py"
+  ],
+  "second_enable_new_files": [],
+  "default_set_false_error": "KeyError('bpy_prop_collection[key]: key \"bl_ext.user_default.retarget\" not found')",
+  "default_set_false_enabled": false
+ }
+}

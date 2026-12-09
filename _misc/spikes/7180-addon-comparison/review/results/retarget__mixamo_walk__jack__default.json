@@ -1,0 +1,246 @@
+{
+ "tool": "retarget",
+ "src": "mixamo_walk",
+ "tgt": "jack",
+ "variant": "default",
+ "app": "5.4.0 Alpha",
+ "fps_before_imports": 24,
+ "fps_after_imports": 30,
+ "frames": [
+  1,
+  42
+ ],
+ "ikfk_before": {
+  "upper_arm_parent.L[\"IK_FK\"]": 0.0,
+  "upper_arm_parent.L[\"IK_parent\"]": 1.0,
+  "upper_arm_parent.R[\"IK_FK\"]": 0.0,
+  "upper_arm_parent.R[\"IK_parent\"]": 1.0,
+  "thigh_parent.L[\"IK_FK\"]": 0.0,
+  "thigh_parent.L[\"IK_parent\"]": 1.0,
+  "thigh_parent.R[\"IK_FK\"]": 0.0,
+  "thigh_parent.R[\"IK_parent\"]": 1.0
+ },
+ "presets": {
+  "source": "Mixamo.py",
+  "target": "Rigify_Controls.py"
+ },
+ "op": [
+  [
+   "FINISHED"
+  ],
+  [
+   "FINISHED"
+  ]
+ ],
+ "seconds": 3.033467600005679,
+ "action": "TGT_jack|Layer0",
+ "fcurves_keys": [
+  548,
+  23016
+ ],
+ "keyed_by_category": {
+  "FK": 12,
+  "other": 29,
+  "ORG": 6,
+  "IK": 8
+ },
+ "keyed_examples": {
+  "FK": [
+   "foot_fk.L",
+   "foot_fk.R",
+   "forearm_fk.L",
+   "forearm_fk.R",
+   "hand_fk.L",
+   "hand_fk.R",
+   "shin_fk.L",
+   "shin_fk.R",
+   "thigh_fk.L",
+   "thigh_fk.R",
+   "upper_arm_fk.L",
+   "upper_arm_fk.R"
+  ],
+  "other": [
+   "f_index.01.L",
+   "f_index.01.R",
+   "f_index.02.L",
+   "f_index.02.R",
+   "f_index.03.L",
+   "f_index.03.R",
+   "f_middle.01.L",
+   "f_middle.01.R",
+   "f_middle.02.L",
+   "f_middle.02.R",
+   "f_middle.03.L",
+   "f_middle.03.R"
+  ],
+  "ORG": [
+   "ORG-f_ring.01.L",
+   "ORG-f_ring.01.R",
+   "ORG-f_ring.02.L",
+   "ORG-f_ring.02.R",
+   "ORG-f_ring.03.L",
+   "ORG-f_ring.03.R"
+  ],
+  "IK": [
+   "foot_ik.L",
+   "foot_ik.R",
+   "hand_ik.L",
+   "hand_ik.R",
+   "thigh_ik_target.L",
+   "thigh_ik_target.R",
+   "upper_arm_ik_target.L",
+   "upper_arm_ik_target.R"
+  ]
+ },
+ "keyed_channels_sample": {
+  "upper_arm_fk.L": [
+   "location",
+   "rotation_quaternion",
+   "scale"
+  ],
+  "forearm_fk.L": [
+   "location",
+   "rotation_quaternion",
+   "scale"
+  ],
+  "hand_fk.L": [
+   "location",
+   "rotation_quaternion",
+   "scale"
+  ],
+  "f_index.01.L": [
+   "location",
+   "rotation_quaternion",
+   "scale"
+  ],
+  "f_index.02.L": [
+   "location",
+   "rotation_quaternion",
+   "scale"
+  ],
+  "f_index.03.L": [
+   "location",
+   "rotation_quaternion",
+   "scale"
+  ]
+ },
+ "ikfk_after": {
+  "upper_arm_parent.L[\"IK_FK\"]": 0.0,
+  "upper_arm_parent.L[\"IK_parent\"]": 1.0,
+  "upper_arm_parent.R[\"IK_FK\"]": 0.0,
+  "upper_arm_parent.R[\"IK_parent\"]": 1.0,
+  "thigh_parent.L[\"IK_FK\"]": 0.0,
+  "thigh_parent.L[\"IK_parent\"]": 1.0,
+  "thigh_parent.R[\"IK_FK\"]": 0.0,
+  "thigh_parent.R[\"IK_parent\"]": 1.0
+ },
+ "ikfk_changed": {},
+ "metrics": {
+  "dir_deg_upper_arm": 15.431844923692106,
+  "dir_deg_forearm": 15.045412762165808,
+  "dir_deg_thigh": 4.100563427719258,
+  "dir_deg_shin": 4.347888683174851,
+  "dir_deg_foot": 17.310207154274625,
+  "palm_normal_deg": 11.852644968838948,
+  "hand_from_shoulder_pct_armlen": 26.16533847142362,
+  "foot_slide_pct_leg_per_frame": 0.33653695079003487,
+  "foot_slide_source_pct_leg_per_frame": 0.4060101286158941,
+  "planted_samples": 43
+ },
+ "metrics_switches_flipped": {
+  "dir_deg_upper_arm": 15.431844923692106,
+  "dir_deg_forearm": 15.045412762165808,
+  "dir_deg_thigh": 4.100563427719258,
+  "dir_deg_shin": 4.347888683174851,
+  "dir_deg_foot": 17.310207154274625,
+  "palm_normal_deg": 11.852644968838948,
+  "hand_from_shoulder_pct_armlen": 26.16533847142362,
+  "foot_slide_pct_leg_per_frame": 0.33653695079003487,
+  "foot_slide_source_pct_leg_per_frame": 0.4060101286158941,
+  "planted_samples": 43
+ },
+ "switches_flipped_to": {
+  "upper_arm_parent.L[\"IK_FK\"]": 1.0,
+  "upper_arm_parent.L[\"IK_parent\"]": 0.0,
+  "upper_arm_parent.R[\"IK_FK\"]": 1.0,
+  "upper_arm_parent.R[\"IK_parent\"]": 0.0,
+  "thigh_parent.L[\"IK_FK\"]": 1.0,
+  "thigh_parent.L[\"IK_parent\"]": 0.0,
+  "thigh_parent.R[\"IK_FK\"]": 1.0,
+  "thigh_parent.R[\"IK_parent\"]": 0.0
+ },
+ "def_bones": [
+  "DEF-shoulder.L",
+  "DEF-upper_arm.L",
+  "DEF-upper_arm.L.001",
+  "DEF-forearm.L",
+  "DEF-forearm.L.001",
+  "DEF-hand.L",
+  "DEF-f_index.01.L",
+  "DEF-f_index.02.L",
+  "DEF-f_index.03.L",
+  "DEF-thumb.01.L",
+  "DEF-thumb.02.L",
+  "DEF-thumb.03.L",
+  "DEF-palm.01.L",
+  "DEF-f_middle.01.L",
+  "DEF-f_middle.02.L",
+  "DEF-f_middle.03.L",
+  "DEF-palm.02.L",
+  "DEF-f_ring.01.L",
+  "DEF-f_ring.02.L",
+  "DEF-f_ring.03.L",
+  "DEF-palm.03.L",
+  "DEF-f_pinky.01.L",
+  "DEF-f_pinky.02.L",
+  "DEF-f_pinky.03.L",
+  "DEF-palm.04.L",
+  "DEF-shoulder.R",
+  "DEF-upper_arm.R",
+  "DEF-upper_arm.R.001",
+  "DEF-forearm.R",
+  "DEF-forearm.R.001",
+  "DEF-hand.R",
+  "DEF-f_index.01.R",
+  "DEF-f_index.02.R",
+  "DEF-f_index.03.R",
+  "DEF-thumb.01.R",
+  "DEF-thumb.02.R",
+  "DEF-thumb.03.R",
+  "DEF-palm.01.R",
+  "DEF-f_middle.01.R",
+  "DEF-f_middle.02.R",
+  "DEF-f_middle.03.R",
+  "DEF-palm.02.R",
+  "DEF-f_ring.01.R",
+  "DEF-f_ring.02.R",
+  "DEF-f_ring.03.R",
+  "DEF-palm.03.R",
+  "DEF-f_pinky.01.R",
+  "DEF-f_pinky.02.R",
+  "DEF-f_pinky.03.R",
+  "DEF-palm.04.R",
+  "DEF-pelvis.L",
+  "DEF-pelvis.R",
+  "DEF-thigh.L",
+  "DEF-thigh.L.001",
+  "DEF-shin.L",
+  "DEF-shin.L.001",
+  "DEF-foot.L",
+  "DEF-toe.L",
+  "DEF-thigh.R",
+  "DEF-thigh.R.001",
+  "DEF-shin.R",
+  "DEF-shin.R.001",
+  "DEF-foot.R",
+  "DEF-toe.R",
+  "DEF-spine",
+  "DEF-spine.001",
+  "DEF-spine.002",
+  "DEF-spine.003",
+  "DEF-spine.004",
+  "DEF-spine.005",
+  "DEF-spine.006"
+ ],
+ "saved": "D:/bfa_spikes_work/7180-addon-comparison/review\\work\\retarget__mixamo_walk__jack__default.blend"
+}
