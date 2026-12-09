@@ -1,0 +1,13 @@
+is_action_layered True layers 1
+Alice NLA strip auto slot: OBAlice suitable: ['OBAlice', 'OBBob']
+Alice active action: None strip slot now: OBAlice
+Bob NLA strip auto slot: OBBob suitable: ['OBAlice', 'OBBob']
+Bob active action: None strip slot now: OBBob
+frame 1 Alice.x 0.0 Bob.x 0.0
+frame 6 Alice.x 5.0 Bob.x -3.5
+frame 11 Alice.x 10.0 Bob.x -7.0
+frame 25 (strip2 ADD, local 6): Alice.x 15.0 expected ~5 (hold of strip1 10 replaced? see blend)
+check frame 6 Alice 5.0, Bob -3.5 -> 5.0 -3.5
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

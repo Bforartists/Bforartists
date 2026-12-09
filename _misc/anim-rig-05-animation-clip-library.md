@@ -223,14 +223,22 @@ Pose Library untouched. The second is safer for merges; the first is tidier for 
 
 - **Core changes must survive merges.** Blender may add action drop support itself. Keep the change
   small and in the same style as the existing drop targets so it is easy to replace.
-- **Layered actions are new.** "Add as Layer" depends on how complete Blender's layering is at the
-  time. Needs checking against the current build before it is promised.
+- **Layers.** Checked in #7182 (`_misc/spikes/7182-layered-actions-key-types/FINDINGS.md`). Layers
+  inside one action are not available: Blender refuses a second layer and is still building them.
+  "Add as Layer" is built on NLA tracks instead, with the Combine blend mode, behind a small
+  interface of our own so the storage can move to action layers when Blender ships them. Keying
+  into a layer is exact. Known gaps: merge down bakes everything to plain keys, the influence
+  slider needs Animated Influence, and a full-pose clip dropped as a layer doubles the pose.
+- **Slots.** One action with one slot per character works. Blender picks a slot by name only, so
+  the drop code must set the slot itself (#7182).
 - **Linked or copied.** Linked clips save space but cannot be edited. The default needs a decision.
   *Recommendation: copy by default, as artists expect to tweak.*
 - **Travel.** Clips that move the character through space need a rule for where they start when
   dropped. *Recommendation: start from the character's current position.*
 - **Frame rate.** A clip made at another frame rate must be rescaled on drop, or flagged.
-- **Starter library quality and size** are unknown until the CC0 content is inspected.
+- **Starter library.** Inspected in #7181 (`_misc/spikes/7181-mesh2motion/FINDINGS.md`). A first batch
+  of 73 human clips, about 5 MB, has a clear CC0 licence. The rest waits for a written statement
+  from the author. Creature walks slide and need a quality pass.
 
 ## 8. 🏁 Milestones
 

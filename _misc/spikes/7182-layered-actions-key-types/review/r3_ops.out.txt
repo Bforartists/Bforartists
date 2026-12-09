@@ -1,0 +1,23 @@
+hasattr is not a test: hasattr(bpy.ops.action,'no_such_op') = True
+bpy.ops.action.keyframe_type registered: True
+bpy.ops.action.select_by_type registered: True
+bpy.ops.action.select_grouped registered: False
+bpy.ops.action.select_key_type registered: False
+bpy.ops.graph.keyframe_type registered: False
+bpy.ops.graph.select_by_type registered: False
+windows: 1
+using area VIEW_3D -> (space mode DOPESHEET_EDITOR ) DOPESHEET_EDITOR
+poll select_by_type: True poll keyframe_type: True
+select_by_type GENERATED extend=False -> {'FINISHED'} [('KEY', False), ('BRE', False), ('MOV', False), ('EXT', False), ('JIT', False), ('GEN', True)]
+select_by_type EXTREME extend=True -> {'FINISHED'} [('KEY', False), ('BRE', False), ('MOV', False), ('EXT', True), ('JIT', False), ('GEN', True)]
+keyframe_type BREAKDOWN on selection -> {'FINISHED'} [('KEY', False), ('BRE', False), ('MOV', False), ('BRE', True), ('JIT', False), ('BRE', True)]
+select_grouped FAIL 'Calling operator "bpy.ops.action.select_grouped" error, could not be found'
+graph editor poll select_by_type: True
+anim.keyframe_insert (operator) -> {'FINISHED'}
+operator key at 100 type: [(100.0, 'EXTREME'), (100.0, 'EXTREME'), (100.0, 'EXTREME'), (100.0, 'EXTREME'), (100.0, 'EXTREME'), (100.0, 'EXTREME'), (100.0, 'EXTREME'), (100.0, 'EXTREME'), (100.0, 'EXTREME')]
+python keyframe_insert at 110 (ts=EXTREME): ['KEYFRAME']
+keyframe_points.insert default with ts=EXTREME: KEYFRAME
+DopeSheet props: ['rna_type', 'source', 'show_datablock_filters', 'show_only_selected', 'show_only_slot_of_active_object', 'show_hidden', 'use_datablock_sort', 'use_filter_invert', 'show_only_errors', 'filter_collection', 'filter_fcurve_name', 'filter_text', 'use_multi_word_filter', 'show_missing_nla', 'show_summary', 'show_expanded_summary', 'show_transforms', 'show_shapekeys', 'show_modifiers', 'show_meshes', 'show_lattices', 'show_cameras', 'show_materials', 'show_lights', 'show_linestyles', 'show_textures', 'show_curves', 'show_worlds', 'show_scenes', 'show_particles', 'show_metaballs', 'show_armatures', 'show_nodes', 'show_speakers', 'show_cache_files', 'show_hair_curves', 'show_pointclouds', 'show_volumes', 'show_lightprobes', 'show_gpencil', 'show_movieclips', 'show_driver_fallback_as_error']
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

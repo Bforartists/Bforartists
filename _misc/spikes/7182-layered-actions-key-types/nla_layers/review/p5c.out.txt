@@ -1,0 +1,14 @@
+00:00.547  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7182-layered-actions-key-types\nla_layers\review\p5_shot.blend"
+Info: Read library: 'C:\3D_Stuff\bfa_spikes\7182-layered-actions-key-types\nla_layers\review\p5_lib.blend', '//p5_lib.blend', parent '<direct>'
+keyed True
+before save arm [0.9, 0.1, -0.4]
+Info: Saved as "p5c_shot_active.blend"
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit
+00:00.531  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7182-layered-actions-key-types\nla_layers\review\p5c_shot_active.blend"
+Info: Read library: 'C:\3D_Stuff\bfa_spikes\7182-layered-actions-key-types\nla_layers\review\p5_lib.blend', '//p5_lib.blend', parent '<direct>'
+after reload arm [0.9, 0.1, -0.4] action TopLayer blend COMBINE infl 0.6 tracks ['LibIdle', 'ShotBase', 'Layer']
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

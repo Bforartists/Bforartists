@@ -1,0 +1,14 @@
+override: Hero is override: True editable: True linked tracks: ['LibIdle']
+Error: Animation track at index 0 is not a NLA 'Active Action' track
+   pushdown(track_index=1) FINISHED
+   tracks after pushdown: [('LibIdle', True), ('ShotBase', False)]
+PASS nla_tracks.new + strips.new on the override -> ['LibIdle', 'ShotBase', 'Layer']
+   after channels_move BOTTOM on Layer: ['LibIdle', 'Layer', 'ShotBase'] (linked tracks must stay first)
+   after channels_move TOP on Layer: ['LibIdle', 'ShotBase', 'Layer']
+PASS tweak via op on override, keyed=True, final == wanted at 13 | got [0.3, -0.6, 0.2]
+PASS tweak via rna on override, keyed=True, final == wanted at 29 | got [0.1, 0.4, -0.3]
+Info: Saved as "p5_shot.blend"
+shot written in tweak mode
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

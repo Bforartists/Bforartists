@@ -1,0 +1,7 @@
+layer strip 1.0 50.0 NOTHING tweak True
+key at frame 30 (scene 1..50) -> True
+key at frame 70 (scene 1..50) -> True
+frame 70 arm [0.39, 0.0, 0.0] strip 1.0 50.0
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

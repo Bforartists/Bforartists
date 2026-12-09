@@ -1,0 +1,37 @@
+00:00.562  blend            | Read blend: "C:\3D_Stuff\bfa_spikes\7182-layered-actions-key-types\t3_keytypes.blend"
+enum: ['KEYFRAME', 'BREAKDOWN', 'MOVING_HOLD', 'EXTREME', 'JITTER', 'GENERATED']
+PASS keyframe_insert keytype=KEYFRAME -> True
+PASS keyframe_insert keytype=BREAKDOWN -> True
+PASS keyframe_insert keytype=MOVING_HOLD -> True
+PASS keyframe_insert keytype=EXTREME -> True
+PASS keyframe_insert keytype=JITTER -> True
+PASS keyframe_insert keytype=GENERATED -> True
+read types: ['KEYFRAME', 'BREAKDOWN', 'MOVING_HOLD', 'EXTREME', 'JITTER', 'GENERATED']
+after write KEYFRAME: ['KEYFRAME', 'KEYFRAME', 'KEYFRAME', 'KEYFRAME', 'KEYFRAME', 'KEYFRAME']
+after write each: ['KEYFRAME', 'BREAKDOWN', 'MOVING_HOLD', 'EXTREME', 'JITTER', 'GENERATED']
+FAIL invalid type | 'bpy_struct: item.attr = val: enum "BOGUS" not found in (\'KEYFRAME\', \'BREAKDOWN\', \'MOVING_HOLD\', \'EXTREME\', \'JITTER\', \'GENERATED\')'
+PASS keyframe_points.insert keyframe_type=GENERATED -> GENERATED
+PASS keyframe_points.insert default -> KEYFRAME
+tool_settings.keyframe_type default: KEYFRAME
+PASS insert with ts EXTREME, keytype default -> (True, ['KEYFRAME'])
+anim_utils.KeyframesCo/ keytype helper present: True
+Info: Saved as "t3_keytypes.blend"
+after reload types: ['KEYFRAME', 'BREAKDOWN', 'MOVING_HOLD', 'EXTREME', 'JITTER', 'GENERATED']
+reload matches: True
+ops.action has keyframe_type True
+ops.action has select_by_type True
+ops.action has select_grouped True
+ops.action has select_key_type True
+ops.graph has keyframe_type True
+action.keyframe_type props: [('type', ['KEYFRAME', 'BREAKDOWN', 'MOVING_HOLD', 'EXTREME', 'JITTER', 'GENERATED'])]
+action.select_by_type props: ['extend', 'type']
+poll keyframe_type in bg: False
+poll select_by_type in bg: False
+dopesheet filter props: ['rna_type', 'show_shapekeys']
+eval all-mixed: [0.0, 4.0, 10.0, 14.0, 20.0, 30.0, 40.0, 50.0]
+eval all KEYFRAME: [0.0, 4.0, 10.0, 14.0, 20.0, 30.0, 40.0, 50.0]
+eval all GENERATED: [0.0, 4.0, 10.0, 14.0, 20.0, 30.0, 40.0, 50.0]
+PASS eval independent of type
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

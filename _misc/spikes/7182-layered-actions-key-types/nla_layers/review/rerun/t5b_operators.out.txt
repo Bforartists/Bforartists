@@ -1,0 +1,20 @@
+bone loc.x base 1 + layer 0.5 combine -> 1.5 | bone custom prop base 2 + 3 combine -> 5.0 (0 default => add)
+Error: No active AnimData block to use (select a data expander first or set the appropriate flags on an AnimData block)
+REFUSED nla.action_pushdown | 'Error: No active AnimData block to use (select a data expander first or set the appropriate flags on an AnimData block)\n'
+   tracks: [] | ad.action <bpy_struct, Action("walk") at 0x000002BA7F96B608>
+PASS nla.move_up (strip Layer to track above) -> {'FINISHED'}
+   after move_up tracks: [('Layer', ['Layer']), ('Layer2', ['Layer2'])]
+Warning: Select an existing NLA Track or an empty action line first
+PASS nla.tracks_add (above_selected) -> {'CANCELLED'}
+   tracks: ['Layer', 'Layer2']
+PASS nla.mute_toggle -> {'FINISHED'}
+   mute states: [('Layer', [False]), ('Layer2', [True])]
+PASS nla.tracks_delete -> {'FINISHED'}
+PASS nla.bake (visual stack -> new action) -> {'FINISHED'}
+   ad.action after nla.bake: Action | tracks kept: ['Layer']
+REFUSED nla.action_pushdown without override: 'Operator bpy.ops.nla.action_pushdown.poll() failed, context is incorrect'
+REFUSED nla.tweakmode_enter without override: 'Operator bpy.ops.nla.tweakmode_enter.poll() failed, context is incorrect'
+PASS nla.bake without override
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

@@ -1,0 +1,8 @@
+CASE rna_pyremove_track tweak True flag False
+after delete: tracks ['Base', 'L2'] tweak True
+evaluated
+rna exit done
+SURVIVED rna_pyremove_track
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

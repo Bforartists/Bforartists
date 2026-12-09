@@ -1,0 +1,9 @@
+CASE op_op_tracks_delete tweak True flag True
+tracks_delete refused: Operator bpy.ops.nla.tracks_delete.poll() failed, context is incorrect
+after delete: tracks ['Base', 'L1', 'L2'] tweak True
+evaluated
+exit op -> {'FINISHED'}
+SURVIVED op_op_tracks_delete
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

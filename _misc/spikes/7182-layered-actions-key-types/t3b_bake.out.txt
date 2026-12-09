@@ -1,0 +1,6 @@
+before: [(1.0, 0.0, 'GENERATED'), (10.0, 5.0, 'GENERATED')]
+plain insert over GENERATED key at 10 (default keytype): [(1.0, 0.0, 'GENERATED'), (10.0, 9.0, 'GENERATED')]
+bake_action over existing: [(1.0, 0.0, 'KEYFRAME'), (2.0, 0.309, 'KEYFRAME'), (3.0, 1.136, 'KEYFRAME'), (4.0, 2.333, 'KEYFRAME'), (5.0, 3.753, 'KEYFRAME'), (6.0, 5.247, 'KEYFRAME'), (7.0, 6.667, 'KEYFRAME'), (8.0, 7.864, 'KEYFRAME'), (9.0, 8.691, 'KEYFRAME'), (10.0, 9.0, 'KEYFRAME')]
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

@@ -1,0 +1,22 @@
+== (a) clip keys only some bones (wave authored from rest on arm+hand), over the walk
+  REPLACE  arm |q|=1.000 angle-error vs walk@wave=28.65 | untouched spine/leg stay walk: True True | arm quat [0.825, 0.565, 0.0, 0.0]
+  COMBINE  arm |q|=1.000 angle-error vs walk@wave=0.0 | untouched spine/leg stay walk: True True | arm quat [0.8, 0.547, 0.14, 0.204]
+  ADD      arm |q|=1.897 angle-error vs walk@wave=37.92 | untouched spine/leg stay walk: True True | arm quat [1.794, 0.565, 0.0, 0.247]
+   (wave on top of walk wanted = walk @ wave. REPLACE drops the walk arm swing, ADD adds raw components so |q|!=1)
+== (a2) the clip made OVER the walk (values contain walk) put on top
+  REPLACE  arm angle-error vs intended (walk@wave) = 0.00 deg  (COMBINE doubles the walk part)
+  COMBINE  arm angle-error vs intended (walk@wave) = 28.65 deg  (COMBINE doubles the walk part)
+  ADD      arm angle-error vs intended (walk@wave) = 34.38 deg  (COMBINE doubles the walk part)
+== (b) full-body clip should override only the arm
+  REPLACE, whole clip: spine moved? True leg moved? True (whole body is replaced)
+  REPLACE with F-Curves of b0,b2,b3 muted (mask): spine stays walk: True leg stays walk: True arm == clip: True
+  REPLACE infl=0.5 arm quat [0.85, 0.341, 0.0, 0.124] |q|=0.924 (component lerp, not slerp; |q|<1 until the pose evaluation normalises)
+== (c) additive offset clip (breathing: small offsets from rest, quaternion + location + scale ratio)
+  COMBINE  b0 loc [0.0, 0.5, 0.02] (walk 0,0.5,0 + 0,0,0.02)  scale [1.05, 1.05, 1.05] (walk 1 * 1.05 = 1.05)  quat |q|=1.000 angle-err 0.000 deg
+  ADD      b0 loc [0.0, 0.5, 0.02] (walk 0,0.5,0 + 0,0,0.02)  scale [2.05, 2.05, 2.05] (walk 1 * 1.05 = 1.05)  quat |q|=1.997 angle-err 5.907 deg
+== (d) convert a full-pose clip (authored over a reference pose R) into an offset clip, in plain Python
+  PASS offset clip as COMBINE over R reproduces the full-pose clip: dot=1.000000
+  Is there such a converter in the build? grep of scripts/ and source/ found none (see FINDINGS); the above is user Python.
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

@@ -1,0 +1,35 @@
+== 1. quaternion Combine: long-way keys (rotation 6.0 rad = w negative) at influence 0.5
+  layer key 1.0 rad (w=0.878), infl 0.5 -> result angle about X = 0.500 rad ; naive half = 0.500 ; shortest-path half = 0.500
+  layer key 6.0 rad (w=-0.990), infl 0.5 -> result angle about X = -0.142 rad ; naive half = 3.000 ; shortest-path half = -0.142
+== 1b. same, keyed as the negated quaternion (identical rotation, other sign)
+  -q key at infl 0.5 -> angle 2.642 rad (expected 0.5 if sign were ignored)
+== 1c. Replace between q and -q at 0.5 (same rotation, lerp passes through zero)
+  raw quaternion [0.0, 0.0, 0.0, 0.0]  matrix_basis rotation identity?  0.0
+== 2. scale at zero
+  Combine layer scale 0.0 at infl 0.5 over base 2.0 -> [0.0, 0.0, 0.0] (formula lower*pow(0/1,0.5)=0)
+  base scale 0 + Combine layer 1.0 -> [0.0, 0.0, 0.0]
+Warning: Due to the NLA stack setup, 3 keyframe(s) have not been inserted.
+  tweak, wanted scale 2 while stack-below scale is 0: keyframe_insert -> False result [0.0, 0.0, 0.0] (no solution: 0 * x = 2)
+== 3. rotation mode mismatch: bone in XYZ mode, base keys Euler, layer keys quaternion
+  euler [0.3, -0.0, 0.0] quat [0.878, 0.0, 0.0, 0.479] | bone matrix Z rotation present? 0.0 (0.0 = quaternion layer is ignored while mode is XYZ)
+  Same layer made in Euler mode would be a different channel; layers must key the bone's current rotation_mode; changing the mode needs both clips converted
+== 4. 'action in use' states
+PASS assign an action that is used by an NLA strip as the active action (not tweak) -> (None, None)
+   ad.action now: l.007 | strip still there: ['b.007', 'l.007']
+  enter tweak: True | ad.action l.007
+REFUSED/FAIL change ad.action while in tweak mode | 'bpy_struct: attribute "action" from "AnimData" is read-only'
+PASS remove the tweaked track while tweaking -> None
+REFUSED/FAIL remove the tweaked strip while tweaking | 'StructRNA of type NlaTrack has been removed'
+REFUSED/FAIL change strip.action of the tweaked strip | 'bpy_struct: attribute "action" from "NlaStrip" is read-only'
+PASS blend_type change of tweaked strip -> None
+PASS bpy.data.actions.remove(tweaked action) -> None
+  tweak still on: True
+== 5. linked data: link an action from another .blend, use it in a strip, tweak and key
+  linked action: LibAct library: t8_lib.blend is_editable: False
+  strip with linked action: slot OBRig
+  tweak mode on linked action -> True
+Warning: Inserting keys on 1 data-block(s) has been skipped because they are not editable.
+  keyframe_insert on linked action -> False
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

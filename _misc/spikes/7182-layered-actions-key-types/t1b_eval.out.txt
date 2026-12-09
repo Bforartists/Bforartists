@@ -1,0 +1,16 @@
+has layers.new only via RNA: ['new', 'remove']
+REFUSED Error: An Action may not have more than one layer
+ops.action. push_down
+ops.action. scene_strip_scrub
+ops.action. scene_strip_sync_from_range
+ops.action. scene_strip_timing
+ops.anim. merge_animation
+ops.anim. separate_slots
+ops.anim. slot_channels_move_to_new_action
+ops.anim. slot_new_for_id
+ops.anim. slot_unassign_from_constraint
+ops.anim. slot_unassign_from_id
+ops.anim. slot_unassign_from_nla_strip
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

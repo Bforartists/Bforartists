@@ -1,0 +1,21 @@
+is_action_legacy True layers at start 0
+PASS layers.new L1 -> <bpy_struct, ActionLayer("L1") at 0x0000027161BFB678>
+REFUSED layers.new L2 | 'Error: An Action may not have more than one layer\n'
+layer count 1
+PASS strips.new KEYFRAME on L1 -> <bpy_struct, ActionKeyframeStrip at 0x0000027161BF2338>
+REFUSED strips.new KEYFRAME 2nd on L1 | 'Error: A layer may not have more than one strip\n'
+strip type items: ['KEYFRAME']
+Layer props: ['rna_type', 'name', 'strips']
+influence/mix_mode in RNA: False False
+Strip props: ['rna_type', 'type']
+KeyframeStrip props: ['rna_type', 'type', 'channelbags']
+FAIL read l1.influence | "'ActionLayer' object has no attribute 'influence'"
+FAIL set influence 0.5 | "'ActionLayer' object has no attribute 'influence'"
+FAIL set mix_mode ADD | "'ActionLayer' object has no attribute 'mix_mode'"
+PASS layers.remove L1 -> None
+layer count after remove 0
+ActionLayers funcs: ['new', 'remove']
+ActionStrips funcs: ['new', 'remove']
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit

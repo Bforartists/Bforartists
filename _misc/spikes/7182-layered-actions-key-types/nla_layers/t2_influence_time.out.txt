@@ -1,0 +1,71 @@
+== A. channels the upper strip does not key (passthrough)
+PASS A passthrough REPLACE (y,z must stay 2,3) | measured=[5.0, 2.0, 3.0] predicted=[5.0, 2.0, 3.0]
+PASS A passthrough COMBINE (y,z must stay 2,3) | measured=[6.0, 2.0, 3.0] predicted=[6.0, 2.0, 3.0]
+PASS A passthrough ADD (y,z must stay 2,3) | measured=[6.0, 2.0, 3.0] predicted=[6.0, 2.0, 3.0]
+PASS A passthrough SUBTRACT (y,z must stay 2,3) | measured=[-4.0, 2.0, 3.0] predicted=[-4.0, 2.0, 3.0]
+PASS A passthrough MULTIPLY (y,z must stay 2,3) | measured=[5.0, 2.0, 3.0] predicted=[5.0, 2.0, 3.0]
+== B. upper strip alone (no lower strip): lower value is the property default
+PASS B location alone ADD | measured=[2.0, 2.0, 2.0] predicted=[2, 2, 2]
+PASS B location alone COMBINE | measured=[2.0, 2.0, 2.0] predicted=[2, 2, 2]
+PASS B location alone MULTIPLY | measured=[0.0, 0.0, 0.0] predicted=[0, 0, 0]
+PASS B location alone REPLACE | measured=[2.0, 2.0, 2.0] predicted=[2, 2, 2]
+PASS B scale alone ADD | measured=[3.0, 3.0, 3.0] predicted=[3, 3, 3]
+PASS B scale alone COMBINE | measured=[2.0, 2.0, 2.0] predicted=[2, 2, 2]
+PASS B scale alone MULTIPLY | measured=[2.0, 2.0, 2.0] predicted=[2, 2, 2]
+PASS B scale alone REPLACE | measured=[2.0, 2.0, 2.0] predicted=[2, 2, 2]
+== C. time: strip start/end, scale, repeat, action_frame_start/end (REPLACE alone, ramp action frames 1..21, 0..10)
+   strip frame_start/end 11.0 31.0 action_frame_start/end 1.0 21.0
+PASS C1 plain frame 11 | measured=[0.0] predicted=[0.0]
+PASS C1 plain frame 21 | measured=[5.0] predicted=[5.0]
+PASS C1 plain frame 31 | measured=[10.0] predicted=[10.0]
+   after scale=2: frame_end 51.0
+PASS C2 scale=2 frame 11 | measured=[0.0] predicted=[0.0]
+PASS C2 scale=2 frame 21 | measured=[2.5] predicted=[2.5]
+PASS C2 scale=2 frame 51 | measured=[10.0] predicted=[10.0]
+   after repeat=2: frame_end 51.0
+PASS C3 repeat=2 frame 21 | measured=[5.0] predicted=[5.0]
+PASS C3 repeat=2 frame 31 | measured=[0.0] predicted=[0.0]
+PASS C3 repeat=2 frame 41 | measured=[5.0] predicted=[5.0]
+PASS C3 repeat=2 frame 50 | measured=[9.5] predicted=[9.5]
+   after action frame 6..16: strip 11.0 21.0
+PASS C4 action range 6..16 at timeline frame 11 | measured=[2.5] predicted=[2.5]
+PASS C4 action range 6..16 at timeline frame 21 | measured=[7.5] predicted=[7.5]
+== D. extrapolation (strip 11..31, action 0..10, lower base x=1 strip full range)
+PASS D REPLACE extrapolation=HOLD x at frames 5 and 45 | measured=[0.0, 10.0] predicted=[0.0, 10.0]
+PASS D REPLACE extrapolation=HOLD_FORWARD x at frames 5 and 45 | measured=[1.0, 10.0] predicted=[1.0, 10.0]
+PASS D REPLACE extrapolation=NOTHING x at frames 5 and 45 | measured=[1.0, 1.0] predicted=[1.0, 1.0]
+PASS D COMBINE extrapolation=HOLD x at frames 5 and 45 | measured=[1.0, 11.0] predicted=[1.0, 11.0]
+PASS D COMBINE extrapolation=HOLD_FORWARD x at frames 5 and 45 | measured=[1.0, 11.0] predicted=[1.0, 11.0]
+PASS D COMBINE extrapolation=NOTHING x at frames 5 and 45 | measured=[1.0, 1.0] predicted=[1.0, 1.0]
+== E. blend_in / blend_out / influence F-curve with COMBINE (lower x=1, upper ramp strip 1..21 action 0..10; combine adds ramp)
+   blend_in/out 10.0 10.0 use_animated_influence False
+PASS E blend_in/out=10 frame 1 (infl 0.00) | measured=[1.0] predicted=[1.0]
+PASS E blend_in/out=10 frame 6 (infl 0.50) | measured=[2.25] predicted=[2.25]
+PASS E blend_in/out=10 frame 11 (infl 1.00) | measured=[6.0] predicted=[6.0]
+PASS E blend_in/out=10 frame 16 (infl 0.50) | measured=[4.75] predicted=[4.75]
+PASS E blend_in/out=10 frame 21 (infl 0.00) | measured=[1.0] predicted=[1.0]
+   animated influence key curve (keys at frame 1: 0.0, frame 21: 1.0)
+PASS E2 animated influence frame 1 | measured=[1.0] predicted=[1.0]
+PASS E2 animated influence frame 11 | measured=[3.5] predicted=[3.5]
+PASS E2 animated influence frame 21 | measured=[11.0] predicted=[11.0]
+== F. use_auto_blend: two strips same track, overlap by moving frame_start_ui
+   slots auto: OBO OBO
+PASS move s2 start to 31 (overlap 10 frames) -> None
+   strips [('s1', 1.0, 40.0), ('s2', 40.0, 79.0)]
+   use_auto_blend False blend_in 0.0 blend_out(s1) 0.0
+     frame 30 x = 2.0
+     frame 31 x = 2.0
+     frame 36 x = 2.0
+     frame 40 x = 2.0
+     frame 41 x = 8.0
+     frame 45 x = 8.0
+   use_auto_blend True blend_in 0.0 blend_out(s1) 0.0
+     frame 30 x = 2.0
+     frame 31 x = 2.0
+     frame 36 x = 2.0
+     frame 40 x = 2.0
+     frame 41 x = 8.0
+     frame 45 x = 8.0
+Blender 5.4.0 Alpha (hash eee8ff2b189a built 2026-12-04 14:55:10)
+
+Bforartists quit
