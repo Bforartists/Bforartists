@@ -89,8 +89,17 @@ Why it matters to us:
   joints and bad weights.
 - The code is MIT but is TypeScript for the browser, so it is a reference for behaviour, not code to reuse.
 
-**Verdict:** adopt the content if quality holds up on inspection, and add a "Test with Animation"
-step to the rig builder. The assets were not opened for this review.
+**Verdict:** add a "Test with Animation" step to the rig builder, and take the content in part.
+
+**Inspected in #7181** (`_misc/spikes/7181-mesh2motion/FINDINGS.md`):
+
+- "The assets are CC0" holds only in part. The 87 human clips from the Quaternius animation library
+  are CC0 by their own licence file, and 73 of them pass the quality checks. Other clips and the
+  skeletons are covered only by the repository's general statement. Some content is not CC0: models
+  under CC-BY and CC-SA, a GPL add-on, test files from Mixamo, a pose library built on CMU data.
+- So content is taken file by file, never the repository as a whole, and the rest waits for a
+  written statement from the author.
+- The nine skeletons are clean. Creature walks and trots slide.
 
 ### A.4 UniRig and SkinTokens: learned rigging for anything
 

@@ -1,0 +1,68 @@
+{
+ "bird": {
+  "clips": 9,
+  "bytes": 474964,
+  "accepted": 8,
+  "accepted_bytes": 424632
+ },
+ "dragon": {
+  "clips": 12,
+  "bytes": 1158848,
+  "accepted": 11,
+  "accepted_bytes": 1048436
+ },
+ "fox": {
+  "clips": 21,
+  "bytes": 1127260,
+  "accepted": 16,
+  "accepted_bytes": 841980
+ },
+ "horse": {
+  "clips": 14,
+  "bytes": 814008,
+  "accepted": 10,
+  "accepted_bytes": 581940
+ },
+ "human / untagged (author-made or unrecorded)": {
+  "clips": 147,
+  "bytes": 9298928,
+  "accepted": 121,
+  "accepted_bytes": 7632300
+ },
+ "human / tagged quaternius": {
+  "clips": 87,
+  "bytes": 5507336,
+  "accepted": 73,
+  "accepted_bytes": 4620608
+ },
+ "human / author mocopi capture": {
+  "clips": 16,
+  "bytes": 1116280,
+  "accepted": 16,
+  "accepted_bytes": 1116280
+ },
+ "kaiju": {
+  "clips": 10,
+  "bytes": 643112,
+  "accepted": 8,
+  "accepted_bytes": 505044
+ },
+ "shark": {
+  "clips": 7,
+  "bytes": 220800,
+  "accepted": 6,
+  "accepted_bytes": 192336
+ },
+ "snake": {
+  "clips": 8,
+  "bytes": 235124,
+  "accepted": 8,
+  "accepted_bytes": 235124
+ },
+ "spider": {
+  "clips": 11,
+  "bytes": 592412,
+  "accepted": 9,
+  "accepted_bytes": 488456
+ }
+}

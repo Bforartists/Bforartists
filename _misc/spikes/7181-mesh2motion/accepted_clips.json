@@ -1,0 +1,2514 @@
+{
+ "accepted": [
+  {
+   "rig": "bird",
+   "name": "Death",
+   "file": "bird/animations/death.glb",
+   "bytes": 56812,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "bird",
+   "name": "Flap",
+   "file": "bird/animations/flap.glb",
+   "bytes": 50560,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "bird",
+   "name": "Glide",
+   "file": "bird/animations/glide.glb",
+   "bytes": 50760,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "bird",
+   "name": "Hop",
+   "file": "bird/animations/hop.glb",
+   "bytes": 53280,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "bird",
+   "name": "Idle",
+   "file": "bird/animations/idle.glb",
+   "bytes": 50312,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "bird",
+   "name": "Land",
+   "file": "bird/animations/land.glb",
+   "bytes": 57632,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "bird",
+   "name": "Rest Pose",
+   "file": "bird/animations/rest-pose.glb",
+   "bytes": 48964,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "bird",
+   "name": "Take_Off",
+   "file": "bird/animations/take-off.glb",
+   "bytes": 56312,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "dragon",
+   "name": "Attack",
+   "file": "dragon/animations/attack.glb",
+   "bytes": 93196,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "dragon",
+   "name": "Death",
+   "file": "dragon/animations/death.glb",
+   "bytes": 106556,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "dragon",
+   "name": "Fire_Breath",
+   "file": "dragon/animations/fire-breath.glb",
+   "bytes": 94544,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "dragon",
+   "name": "Fly Flap",
+   "file": "dragon/animations/fly-flap.glb",
+   "bytes": 91036,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "dragon",
+   "name": "Fly Glide",
+   "file": "dragon/animations/fly-glide.glb",
+   "bytes": 92244,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "dragon",
+   "name": "Hurt",
+   "file": "dragon/animations/hurt.glb",
+   "bytes": 90076,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "dragon",
+   "name": "Idle",
+   "file": "dragon/animations/idle.glb",
+   "bytes": 88880,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "dragon",
+   "name": "Land",
+   "file": "dragon/animations/land.glb",
+   "bytes": 110080,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "dragon",
+   "name": "Rest Pose",
+   "file": "dragon/animations/rest-pose.glb",
+   "bytes": 81368,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "dragon",
+   "name": "Roar",
+   "file": "dragon/animations/roar.glb",
+   "bytes": 110640,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "dragon",
+   "name": "Walk",
+   "file": "dragon/animations/walk.glb",
+   "bytes": 89816,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "fox",
+   "name": "Bark",
+   "file": "fox/animations/bark.glb",
+   "bytes": 51844,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "fox",
+   "name": "Bite",
+   "file": "fox/animations/bite.glb",
+   "bytes": 51092,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "fox",
+   "name": "Death",
+   "file": "fox/animations/death.glb",
+   "bytes": 54740,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "fox",
+   "name": "Fall",
+   "file": "fox/animations/fall.glb",
+   "bytes": 48936,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "fox",
+   "name": "Fetch",
+   "file": "fox/animations/fetch.glb",
+   "bytes": 52456,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "fox",
+   "name": "Howl",
+   "file": "fox/animations/howl.glb",
+   "bytes": 53392,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "fox",
+   "name": "Idle Alert",
+   "file": "fox/animations/idle-alert.glb",
+   "bytes": 56128,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "fox",
+   "name": "Idle",
+   "file": "fox/animations/idle.glb",
+   "bytes": 51788,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "fox",
+   "name": "Play Bow",
+   "file": "fox/animations/play-bow.glb",
+   "bytes": 60152,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "fox",
+   "name": "Rest Pose",
+   "file": "fox/animations/rest-pose.glb",
+   "bytes": 46976,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "fox",
+   "name": "Run",
+   "file": "fox/animations/run.glb",
+   "bytes": 49428,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "fox",
+   "name": "Scratch_Ear",
+   "file": "fox/animations/scratch-ear.glb",
+   "bytes": 59048,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "fox",
+   "name": "Sit",
+   "file": "fox/animations/sit.glb",
+   "bytes": 50272,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "fox",
+   "name": "Sleep",
+   "file": "fox/animations/sleep.glb",
+   "bytes": 53936,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "fox",
+   "name": "Sneak",
+   "file": "fox/animations/sneak.glb",
+   "bytes": 52044,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "fox",
+   "name": "Swim",
+   "file": "fox/animations/swim.glb",
+   "bytes": 49748,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "horse",
+   "name": "Eating",
+   "file": "horse/animations/eating.glb",
+   "bytes": 57428,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "horse",
+   "name": "Head_But",
+   "file": "horse/animations/headbut.glb",
+   "bytes": 54248,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "horse",
+   "name": "Idle",
+   "file": "horse/animations/idle.glb",
+   "bytes": 54896,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "horse",
+   "name": "Kick",
+   "file": "horse/animations/kick.glb",
+   "bytes": 55772,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "horse",
+   "name": "Rear",
+   "file": "horse/animations/rear.glb",
+   "bytes": 64036,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "horse",
+   "name": "Rest_Pose",
+   "file": "horse/animations/rest-pose.glb",
+   "bytes": 48932,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "horse",
+   "name": "Run",
+   "file": "horse/animations/run.glb",
+   "bytes": 52160,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "horse",
+   "name": "Sleep",
+   "file": "horse/animations/sleep.glb",
+   "bytes": 49628,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "horse",
+   "name": "Turn_Left",
+   "file": "horse/animations/turn-left.glb",
+   "bytes": 72444,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "horse",
+   "name": "Turn_Right",
+   "file": "horse/animations/turn-right.glb",
+   "bytes": 72396,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "human",
+   "name": "Attack_Ground_Pound",
+   "file": "human/animations/attack-ground-pound.glb",
+   "bytes": 68092,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Consume Item",
+   "file": "human/animations/consume-powerup.glb",
+   "bytes": 68064,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Flying Forward Super",
+   "file": "human/animations/flying-forward-super.glb",
+   "bytes": 58476,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Flying Forward",
+   "file": "human/animations/flying-forward.glb",
+   "bytes": 57936,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Glide",
+   "file": "human/animations/glide.glb",
+   "bytes": 58404,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Levitate Entrance",
+   "file": "human/animations/levitate-entrance.glb",
+   "bytes": 60636,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Levitate Idle",
+   "file": "human/animations/levitate-idle.glb",
+   "bytes": 61712,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Power_Burst",
+   "file": "human/animations/power-burst.glb",
+   "bytes": 82168,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Power Up",
+   "file": "human/animations/power-up.glb",
+   "bytes": 58324,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Spell_Simple_Enter",
+   "file": "human/animations/spell-simple-enter.glb",
+   "bytes": 61304,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Spell_Simple_Exit",
+   "file": "human/animations/spell-simple-exit.glb",
+   "bytes": 60632,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Spell_Simple_Idle",
+   "file": "human/animations/spell-simple-idle.glb",
+   "bytes": 59756,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Spell_Simple_Shoot",
+   "file": "human/animations/spell-simple-shoot.glb",
+   "bytes": 60548,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Two-hand Blast",
+   "file": "human/animations/two-hand-blast.glb",
+   "bytes": 57908,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Burpee",
+   "file": "human/animations/burpee.glb",
+   "bytes": 72432,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Chest_Open",
+   "file": "human/animations/chest-open.glb",
+   "bytes": 62360,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Chop_Tree",
+   "file": "human/animations/chop-tree.glb",
+   "bytes": 61052,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Chop_Wood",
+   "file": "human/animations/chop-wood.glb",
+   "bytes": 61760,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Consume",
+   "file": "human/animations/consume.glb",
+   "bytes": 63132,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Farm_Harvest",
+   "file": "human/animations/farm-harvest.glb",
+   "bytes": 65836,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Farm_PlantSeed",
+   "file": "human/animations/farm-plantseed.glb",
+   "bytes": 68184,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Farm_Watering",
+   "file": "human/animations/farm-watering.glb",
+   "bytes": 66644,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Fixing_Kneeling",
+   "file": "human/animations/fixing-kneeling.glb",
+   "bytes": 89668,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Guitar_Playing",
+   "file": "human/animations/guitar-playing.glb",
+   "bytes": 70188,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Hammering",
+   "file": "human/animations/hammering.glb",
+   "bytes": 59608,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Interact",
+   "file": "human/animations/interact.glb",
+   "bytes": 62060,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Jumping Jacks",
+   "file": "human/animations/jumping-jacks.glb",
+   "bytes": 60172,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Knock",
+   "file": "human/animations/knock.glb",
+   "bytes": 62616,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Mining",
+   "file": "human/animations/mining.glb",
+   "bytes": 61888,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Open Door",
+   "file": "human/animations/open-door.glb",
+   "bytes": 74556,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Pick Up",
+   "file": "human/animations/pick-up.glb",
+   "bytes": 64636,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "PickUp_Table",
+   "file": "human/animations/pickup-table.glb",
+   "bytes": 59980,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Push",
+   "file": "human/animations/push.glb",
+   "bytes": 66512,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Pushup",
+   "file": "human/animations/pushup.glb",
+   "bytes": 60736,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Rope Pull",
+   "file": "human/animations/rope-pull.glb",
+   "bytes": 62748,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Shovel Dig",
+   "file": "human/animations/shovel-dig.glb",
+   "bytes": 67600,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Sitting Writing",
+   "file": "human/animations/sitting-writing.glb",
+   "bytes": 60896,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Rest Pose",
+   "file": "human/animations/rest-pose.glb",
+   "bytes": 56308,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Defend",
+   "file": "human/animations/defend.glb",
+   "bytes": 60156,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Dodge_back",
+   "file": "human/animations/dodge-back.glb",
+   "bytes": 60100,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Dodge_back_RM",
+   "file": "human/animations/dodge-back-rm.glb",
+   "bytes": 60396,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Dodge_left",
+   "file": "human/animations/dodge-left.glb",
+   "bytes": 59912,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Dodge_left_RM",
+   "file": "human/animations/dodge-left-rm.glb",
+   "bytes": 60028,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Dodge_right",
+   "file": "human/animations/dodge-right.glb",
+   "bytes": 59896,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Dodge_right_RM",
+   "file": "human/animations/dodge-right-rm.glb",
+   "bytes": 60016,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Idle_Shield_Break",
+   "file": "human/animations/idle-shield-break.glb",
+   "bytes": 59976,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Idle_Shield",
+   "file": "human/animations/idle-shield.glb",
+   "bytes": 60696,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Shield_OneShot",
+   "file": "human/animations/shield-oneshot.glb",
+   "bytes": 59084,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Sword_Block",
+   "file": "human/animations/sword-block.glb",
+   "bytes": 62316,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Dagger Stab",
+   "file": "human/animations/dagger-stab.glb",
+   "bytes": 63248,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Dual_Wield_Combo",
+   "file": "human/animations/dual-wield-combo.glb",
+   "bytes": 65220,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Dual_Wield_Cross_Slash",
+   "file": "human/animations/dual-wield-cross-slash.glb",
+   "bytes": 62216,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Idle_Sword",
+   "file": "human/animations/idle-sword.glb",
+   "bytes": 64824,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "One_Hand_Slash_Combo",
+   "file": "human/animations/one-hand-slash-combo.glb",
+   "bytes": 63296,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "One Hand Weapon Idle",
+   "file": "human/animations/one-hand-weapon-idle.glb",
+   "bytes": 59520,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Polearm Idle",
+   "file": "human/animations/polearm-idle.glb",
+   "bytes": 59076,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Shield_Dash_RM",
+   "file": "human/animations/shield-dash-rm.glb",
+   "bytes": 61124,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Spear_Thrust",
+   "file": "human/animations/spear-thrust.glb",
+   "bytes": 62132,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Staff_Combo",
+   "file": "human/animations/staff-combo.glb",
+   "bytes": 68224,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Staff_Spin",
+   "file": "human/animations/staff-spin.glb",
+   "bytes": 59928,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Sword_Attack",
+   "file": "human/animations/sword-attack.glb",
+   "bytes": 63200,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Sword_Attack_RM",
+   "file": "human/animations/sword-attack-rm.glb",
+   "bytes": 64004,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Sword_Regular_A",
+   "file": "human/animations/sword-regular-a.glb",
+   "bytes": 59316,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Sword_Regular_C",
+   "file": "human/animations/sword-regular-c.glb",
+   "bytes": 66080,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Sword_Regular_C_RM",
+   "file": "human/animations/sword-regular-c-rm.glb",
+   "bytes": 65056,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Two_Handed_Horizontal_Swing",
+   "file": "human/animations/two-handed-horizontal-swing.glb",
+   "bytes": 63080,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Two_Handed_Overhead_Slam",
+   "file": "human/animations/two-handed-overhead-slam.glb",
+   "bytes": 63784,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Weapon_Block",
+   "file": "human/animations/weapon-block.glb",
+   "bytes": 63204,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Weapon_Draw",
+   "file": "human/animations/weapon-draw.glb",
+   "bytes": 61504,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Bow Pull Hold",
+   "file": "human/animations/bow-pull-hold.glb",
+   "bytes": 56348,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Bow Pull Back",
+   "file": "human/animations/bow-pull.glb",
+   "bytes": 59412,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Bow Release",
+   "file": "human/animations/bow-release.glb",
+   "bytes": 58272,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Bow",
+   "file": "human/animations/bow.glb",
+   "bytes": 60292,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Grenade_Throw",
+   "file": "human/animations/grenade-throw.glb",
+   "bytes": 66580,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Knife_Throw",
+   "file": "human/animations/knife-throw.glb",
+   "bytes": 62624,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "OverhandThrow",
+   "file": "human/animations/overhandthrow.glb",
+   "bytes": 66004,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Pistol_Aim_Down",
+   "file": "human/animations/pistol-aim-down.glb",
+   "bytes": 56324,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Pistol_Aim_Neutral",
+   "file": "human/animations/pistol-aim-neutral.glb",
+   "bytes": 56324,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Pistol_Aim_Up",
+   "file": "human/animations/pistol-aim-up.glb",
+   "bytes": 56324,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Pistol Fire",
+   "file": "human/animations/pistol-fire.glb",
+   "bytes": 57940,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Pistol_Idle_Aim",
+   "file": "human/animations/pistol-idle-aim.glb",
+   "bytes": 58360,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Pistol_Idle",
+   "file": "human/animations/pistol-idle.glb",
+   "bytes": 58964,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Pistol_Prone",
+   "file": "human/animations/pistol-prone.glb",
+   "bytes": 58564,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Pistol_Reload_2",
+   "file": "human/animations/pistol-reload-2.glb",
+   "bytes": 64476,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Pistol_Shoot",
+   "file": "human/animations/pistol-shoot.glb",
+   "bytes": 58668,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Pistol Walk",
+   "file": "human/animations/pistol-walk.glb",
+   "bytes": 61352,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Rifle_Fire",
+   "file": "human/animations/rifle-fire.glb",
+   "bytes": 60656,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Rifle_Idle",
+   "file": "human/animations/rifle-idle.glb",
+   "bytes": 60136,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Rifle_Reload",
+   "file": "human/animations/rifle-reload.glb",
+   "bytes": 64572,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Rifle_Walk",
+   "file": "human/animations/rifle-walk.glb",
+   "bytes": 60844,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Spear_Throw",
+   "file": "human/animations/spear-throw.glb",
+   "bytes": 62856,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Death_B",
+   "file": "human/animations/death-b.glb",
+   "bytes": 64888,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Death_C",
+   "file": "human/animations/death-c.glb",
+   "bytes": 68596,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Death_D",
+   "file": "human/animations/death-d.glb",
+   "bytes": 77876,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Spin_Death",
+   "file": "human/animations/death-spin-rm.glb",
+   "bytes": 80848,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Dizzy",
+   "file": "human/animations/dizzy.glb",
+   "bytes": 62984,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Hit_Chest",
+   "file": "human/animations/hit-chest.glb",
+   "bytes": 58792,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Hit_Head",
+   "file": "human/animations/hit-head.glb",
+   "bytes": 60372,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Hit_Knockback_RM",
+   "file": "human/animations/hit-knockback-rm.glb",
+   "bytes": 60788,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "LayToIdle",
+   "file": "human/animations/laytoidle.glb",
+   "bytes": 67652,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Fighting Idle",
+   "file": "human/animations/fighting-idle.glb",
+   "bytes": 61296,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Fighting Left Jab",
+   "file": "human/animations/fighting-left-jab.glb",
+   "bytes": 61024,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Fighting Right Jab",
+   "file": "human/animations/fighting-right-jab.glb",
+   "bytes": 58632,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Kick Front",
+   "file": "human/animations/kick-front.glb",
+   "bytes": 60112,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Kick Roundhouse",
+   "file": "human/animations/kick-roundhouse.glb",
+   "bytes": 61004,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Kick Side",
+   "file": "human/animations/kick-side.glb",
+   "bytes": 61264,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Melee_Hook_Rec",
+   "file": "human/animations/melee-hook-rec.glb",
+   "bytes": 58244,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Melee_Hook",
+   "file": "human/animations/melee-hook.glb",
+   "bytes": 58356,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Dab",
+   "file": "human/animations/dab.glb",
+   "bytes": 65144,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Dance_Arm_Pump",
+   "file": "human/animations/dance-arm-pump.glb",
+   "bytes": 63360,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Dance Body Roll",
+   "file": "human/animations/dance-body-roll.glb",
+   "bytes": 94392,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Dance Charleston",
+   "file": "human/animations/dance-charleston.glb",
+   "bytes": 63876,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Dance Reach Hip",
+   "file": "human/animations/dance-reach-hip.glb",
+   "bytes": 74376,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Dance_Simple",
+   "file": "human/animations/dance-simple.glb",
+   "bytes": 60148,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Greeting",
+   "file": "human/animations/greeting.glb",
+   "bytes": 74420,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Head Nod",
+   "file": "human/animations/head-nod.glb",
+   "bytes": 56680,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Singing",
+   "file": "human/animations/singing.glb",
+   "bytes": 70568,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Yes",
+   "file": "human/animations/yes.glb",
+   "bytes": 63532,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Angry",
+   "file": "human/animations/angry.glb",
+   "bytes": 59040,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Confused",
+   "file": "human/animations/confused.glb",
+   "bytes": 68444,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Reject",
+   "file": "human/animations/reject.glb",
+   "bytes": 69380,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Shivering",
+   "file": "human/animations/shiver.glb",
+   "bytes": 56928,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Sit_Ground_Crying",
+   "file": "human/animations/sit-ground-crying.glb",
+   "bytes": 60004,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Tired Hunched",
+   "file": "human/animations/tired-hunched.glb",
+   "bytes": 58672,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Kneeling Tired",
+   "file": "human/animations/tired-kneeling.glb",
+   "bytes": 59016,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Victory Fist Pump",
+   "file": "human/animations/victory-fist-pump.glb",
+   "bytes": 66484,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Crouch_Idle",
+   "file": "human/animations/crouch-idle.glb",
+   "bytes": 66396,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Driving",
+   "file": "human/animations/driving.glb",
+   "bytes": 58228,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Idle_A",
+   "file": "human/animations/idle-a.glb",
+   "bytes": 61684,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Idle_FoldArms",
+   "file": "human/animations/idle-foldarms.glb",
+   "bytes": 60384,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Idle Hurt",
+   "file": "human/animations/idle-hurt.glb",
+   "bytes": 62908,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Idle_Lantern",
+   "file": "human/animations/idle-lantern.glb",
+   "bytes": 61264,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Idle Listening",
+   "file": "human/animations/idle-listening.glb",
+   "bytes": 60600,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Idle_Rail_Call",
+   "file": "human/animations/idle-rail-call.glb",
+   "bytes": 66612,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Idle_Rail",
+   "file": "human/animations/idle-rail.glb",
+   "bytes": 58228,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Idle_ShakeOff",
+   "file": "human/animations/idle-shakeoff.glb",
+   "bytes": 62420,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Idle_Subtle",
+   "file": "human/animations/idle-subtle.glb",
+   "bytes": 60440,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Idle_Talking",
+   "file": "human/animations/idle-talking.glb",
+   "bytes": 69116,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Idle_TalkingPhone",
+   "file": "human/animations/idle-talkingphone.glb",
+   "bytes": 64392,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Idle_Torch",
+   "file": "human/animations/idle-torch.glb",
+   "bytes": 61148,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Kneel",
+   "file": "human/animations/kneel.glb",
+   "bytes": 64708,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Meditate",
+   "file": "human/animations/meditate.glb",
+   "bytes": 58416,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Mount_Idle",
+   "file": "human/animations/mount-idle.glb",
+   "bytes": 56324,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Pray",
+   "file": "human/animations/pray.glb",
+   "bytes": 58340,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Sit_Ground_Idle",
+   "file": "human/animations/sit-ground-idle.glb",
+   "bytes": 60444,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Sitting_Enter",
+   "file": "human/animations/sitting-enter.glb",
+   "bytes": 69792,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Sitting_Exit",
+   "file": "human/animations/sitting-exit.glb",
+   "bytes": 66940,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Sitting_Idle",
+   "file": "human/animations/sitting-idle.glb",
+   "bytes": 59580,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Sitting_Talking",
+   "file": "human/animations/sitting-talking.glb",
+   "bytes": 69964,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Sleeping",
+   "file": "human/animations/sleeping.glb",
+   "bytes": 58340,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Climb Ladder",
+   "file": "human/animations/climb-ladder.glb",
+   "bytes": 82852,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Pipe Climb",
+   "file": "human/animations/climb-pipe.glb",
+   "bytes": 62920,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Climb Wall",
+   "file": "human/animations/climb-wall.glb",
+   "bytes": 71096,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "ClimbUp_1m_RM",
+   "file": "human/animations/climbup-1m-rm.glb",
+   "bytes": 61572,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Crouch_Walk",
+   "file": "human/animations/crouch-walk.glb",
+   "bytes": 63560,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Freefall",
+   "file": "human/animations/freefall.glb",
+   "bytes": 61552,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Jog",
+   "file": "human/animations/jog.glb",
+   "bytes": 59744,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Jump_2",
+   "file": "human/animations/jump-2.glb",
+   "bytes": 60588,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Jump_Land",
+   "file": "human/animations/jump-land.glb",
+   "bytes": 65496,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Run Jump",
+   "file": "human/animations/jump-running.glb",
+   "bytes": 59928,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Ladder_Idle",
+   "file": "human/animations/ladder-idle.glb",
+   "bytes": 61064,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "NinjaJump_Idle",
+   "file": "human/animations/ninjajump-idle.glb",
+   "bytes": 62668,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "NinjaJump_Land",
+   "file": "human/animations/ninjajump-land.glb",
+   "bytes": 61700,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Roll",
+   "file": "human/animations/roll.glb",
+   "bytes": 71752,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Roll_RM",
+   "file": "human/animations/roll-rm.glb",
+   "bytes": 71980,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Rope_Hang",
+   "file": "human/animations/rope-hang.glb",
+   "bytes": 62712,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Rope Swing",
+   "file": "human/animations/rope-swing.glb",
+   "bytes": 62200,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Run_Anime",
+   "file": "human/animations/run-anime.glb",
+   "bytes": 59432,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Run_Female",
+   "file": "human/animations/run-female.glb",
+   "bytes": 58912,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Run_Stealth",
+   "file": "human/animations/run-stealth.glb",
+   "bytes": 57960,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Slide_Exit",
+   "file": "human/animations/slide-exit.glb",
+   "bytes": 59644,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Slide",
+   "file": "human/animations/slide.glb",
+   "bytes": 66416,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Strafe_right",
+   "file": "human/animations/strafe-right.glb",
+   "bytes": 59876,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Swim_2",
+   "file": "human/animations/swim-2.glb",
+   "bytes": 60576,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Swim_Fwd",
+   "file": "human/animations/swim-fwd.glb",
+   "bytes": 60836,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Walk_Tightrope",
+   "file": "human/animations/tightrope-walk.glb",
+   "bytes": 64984,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Fall_Tumbling",
+   "file": "human/animations/tumbling.glb",
+   "bytes": 60968,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Walk_Carry",
+   "file": "human/animations/walk-carry.glb",
+   "bytes": 61472,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Walk_Cautious",
+   "file": "human/animations/walk-cautious.glb",
+   "bytes": 70720,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Walk_Female",
+   "file": "human/animations/walk-female.glb",
+   "bytes": 64944,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Walk_Formal",
+   "file": "human/animations/walk-formal.glb",
+   "bytes": 61740,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Walk_Happy",
+   "file": "human/animations/walk-happy.glb",
+   "bytes": 60012,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Walk_Large",
+   "file": "human/animations/walk-large.glb",
+   "bytes": 61768,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Walk_Relaxed",
+   "file": "human/animations/walk-relaxed.glb",
+   "bytes": 61260,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Walk_Stealth",
+   "file": "human/animations/walk-stealth.glb",
+   "bytes": 60724,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Walk",
+   "file": "human/animations/walk.glb",
+   "bytes": 62692,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Wall_Run",
+   "file": "human/animations/wall-run.glb",
+   "bytes": 59404,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Zombie_Idle",
+   "file": "human/animations/zombie-idle-2.glb",
+   "bytes": 68048,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Zombie_Idle_Crouch",
+   "file": "human/animations/zombie-idle.glb",
+   "bytes": 63644,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Zombie Run",
+   "file": "human/animations/zombie-run.glb",
+   "bytes": 61552,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Zombie_Scratch",
+   "file": "human/animations/zombie-scratch.glb",
+   "bytes": 67732,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Zombie_Walk_3",
+   "file": "human/animations/zombie-walk-3.glb",
+   "bytes": 64200,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Zombie_Walk",
+   "file": "human/animations/zombie-walk.glb",
+   "bytes": 61220,
+   "provenance": "tagged quaternius"
+  },
+  {
+   "rig": "human",
+   "name": "Zombie Yell",
+   "file": "human/animations/zombie-yell.glb",
+   "bytes": 82892,
+   "provenance": "untagged (author-made or unrecorded)"
+  },
+  {
+   "rig": "human",
+   "name": "Cheer_One_arm",
+   "file": "human/animations/cheer-one-arms.glb",
+   "bytes": 68852,
+   "provenance": "author mocopi capture"
+  },
+  {
+   "rig": "human",
+   "name": "Cheering_Two_Hands",
+   "file": "human/animations/cheer-two-arms.glb",
+   "bytes": 65580,
+   "provenance": "author mocopi capture"
+  },
+  {
+   "rig": "human",
+   "name": "Fishing_Cast",
+   "file": "human/animations/fishing-cast.glb",
+   "bytes": 70484,
+   "provenance": "author mocopi capture"
+  },
+  {
+   "rig": "human",
+   "name": "Fishing_Catch",
+   "file": "human/animations/fishing-catch.glb",
+   "bytes": 71512,
+   "provenance": "author mocopi capture"
+  },
+  {
+   "rig": "human",
+   "name": "Fishing_Reel",
+   "file": "human/animations/fishing-reel.glb",
+   "bytes": 66328,
+   "provenance": "author mocopi capture"
+  },
+  {
+   "rig": "human",
+   "name": "Golf_Drive",
+   "file": "human/animations/golf-drive.glb",
+   "bytes": 78336,
+   "provenance": "author mocopi capture"
+  },
+  {
+   "rig": "human",
+   "name": "Golf_idle",
+   "file": "human/animations/golf-idle.glb",
+   "bytes": 60456,
+   "provenance": "author mocopi capture"
+  },
+  {
+   "rig": "human",
+   "name": "Help_One_Arm",
+   "file": "human/animations/help-one-arm.glb",
+   "bytes": 67780,
+   "provenance": "author mocopi capture"
+  },
+  {
+   "rig": "human",
+   "name": "Help_Two_Arms",
+   "file": "human/animations/help-two-arms.glb",
+   "bytes": 65204,
+   "provenance": "author mocopi capture"
+  },
+  {
+   "rig": "human",
+   "name": "Insult",
+   "file": "human/animations/insult.glb",
+   "bytes": 83004,
+   "provenance": "author mocopi capture"
+  },
+  {
+   "rig": "human",
+   "name": "Kick_Breach",
+   "file": "human/animations/kick-breach.glb",
+   "bytes": 71304,
+   "provenance": "author mocopi capture"
+  },
+  {
+   "rig": "human",
+   "name": "Salute",
+   "file": "human/animations/salute.glb",
+   "bytes": 69384,
+   "provenance": "author mocopi capture"
+  },
+  {
+   "rig": "human",
+   "name": "Turn_Left_180",
+   "file": "human/animations/turn-left-180.glb",
+   "bytes": 68508,
+   "provenance": "author mocopi capture"
+  },
+  {
+   "rig": "human",
+   "name": "Turn_Left_90",
+   "file": "human/animations/turn-left-90.glb",
+   "bytes": 69932,
+   "provenance": "author mocopi capture"
+  },
+  {
+   "rig": "human",
+   "name": "Turn_Right_180",
+   "file": "human/animations/turn-right-180.glb",
+   "bytes": 71612,
+   "provenance": "author mocopi capture"
+  },
+  {
+   "rig": "human",
+   "name": "Turn_Right_90",
+   "file": "human/animations/turn-right-90.glb",
+   "bytes": 68004,
+   "provenance": "author mocopi capture"
+  },
+  {
+   "rig": "kaiju",
+   "name": "Attack",
+   "file": "kaiju/animations/attack.glb",
+   "bytes": 59140,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "kaiju",
+   "name": "Hit",
+   "file": "kaiju/animations/hit.glb",
+   "bytes": 54872,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "kaiju",
+   "name": "Idle",
+   "file": "kaiju/animations/idle.glb",
+   "bytes": 60540,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "kaiju",
+   "name": "Rest Pose",
+   "file": "kaiju/animations/rest-pose.glb",
+   "bytes": 49864,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "kaiju",
+   "name": "Roar",
+   "file": "kaiju/animations/roar.glb",
+   "bytes": 78936,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "kaiju",
+   "name": "Swim",
+   "file": "kaiju/animations/swim.glb",
+   "bytes": 64744,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "kaiju",
+   "name": "Walk RM",
+   "file": "kaiju/animations/walk-rm.glb",
+   "bytes": 68480,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "kaiju",
+   "name": "Walk",
+   "file": "kaiju/animations/walk.glb",
+   "bytes": 68468,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "shark",
+   "name": "Bite",
+   "file": "shark/animations/bite.glb",
+   "bytes": 33288,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "shark",
+   "name": "Dead Floating",
+   "file": "shark/animations/dead-floating.glb",
+   "bytes": 31428,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "shark",
+   "name": "Hit",
+   "file": "shark/animations/hit.glb",
+   "bytes": 29604,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "shark",
+   "name": "Idle",
+   "file": "shark/animations/idle.glb",
+   "bytes": 31548,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "shark",
+   "name": "Swim Horizontal",
+   "file": "shark/animations/swim-horizontal.glb",
+   "bytes": 32564,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "shark",
+   "name": "Swim Vertical",
+   "file": "shark/animations/swim-vertical.glb",
+   "bytes": 33904,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "snake",
+   "name": "Bite",
+   "file": "snake/animations/bite.glb",
+   "bytes": 28320,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "snake",
+   "name": "Coiled",
+   "file": "snake/animations/coiled.glb",
+   "bytes": 30608,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "snake",
+   "name": "Dance",
+   "file": "snake/animations/dance.glb",
+   "bytes": 29320,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "snake",
+   "name": "Death",
+   "file": "snake/animations/death.glb",
+   "bytes": 30140,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "snake",
+   "name": "Hit",
+   "file": "snake/animations/hit.glb",
+   "bytes": 27804,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "snake",
+   "name": "Idle",
+   "file": "snake/animations/idle.glb",
+   "bytes": 33272,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "snake",
+   "name": "Rest Pose",
+   "file": "snake/animations/rest-pose.glb",
+   "bytes": 24480,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "snake",
+   "name": "Side winding",
+   "file": "snake/animations/sidewinding.glb",
+   "bytes": 31180,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "spider",
+   "name": "Attack",
+   "file": "spider/animations/attack.glb",
+   "bytes": 52420,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "spider",
+   "name": "Bite",
+   "file": "spider/animations/bite.glb",
+   "bytes": 51572,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "spider",
+   "name": "Death 2",
+   "file": "spider/animations/death-2.glb",
+   "bytes": 51312,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "spider",
+   "name": "Eating",
+   "file": "spider/animations/eating.glb",
+   "bytes": 57576,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "spider",
+   "name": "Hit",
+   "file": "spider/animations/hit.glb",
+   "bytes": 49832,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "spider",
+   "name": "Idle",
+   "file": "spider/animations/idle.glb",
+   "bytes": 62652,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "spider",
+   "name": "Jump",
+   "file": "spider/animations/jump.glb",
+   "bytes": 53976,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "spider",
+   "name": "Rest Pose",
+   "file": "spider/animations/rest-pose.glb",
+   "bytes": 46884,
+   "provenance": "author-made (no per-file statement)"
+  },
+  {
+   "rig": "spider",
+   "name": "Threat",
+   "file": "spider/animations/threat-display.glb",
+   "bytes": 62232,
+   "provenance": "author-made (no per-file statement)"
+  }
+ ],
+ "rejected": [
+  {
+   "rig": "bird",
+   "name": "Walk",
+   "file": "bird/animations/walk.glb",
+   "bytes": 50332,
+   "flags": [
+    "foot slide mean 30.33mm/f"
+   ]
+  },
+  {
+   "rig": "dragon",
+   "name": "Take_Off",
+   "file": "dragon/animations/take-off.glb",
+   "bytes": 110412,
+   "flags": [
+    "pop 170.5deg back_foot_r@34"
+   ]
+  },
+  {
+   "rig": "fox",
+   "name": "Flip",
+   "file": "fox/animations/flip.glb",
+   "bytes": 64572,
+   "flags": [
+    "spike 95.0deg ratio 7.5 back_leg_upper_l@67"
+   ]
+  },
+  {
+   "rig": "fox",
+   "name": "Jump",
+   "file": "fox/animations/jump.glb",
+   "bytes": 54892,
+   "flags": [
+    "spike 104.5deg ratio 6.7 front_leg_lower_l@10"
+   ]
+  },
+  {
+   "rig": "fox",
+   "name": "Shake_Off",
+   "file": "fox/animations/shake-off.glb",
+   "bytes": 64952,
+   "flags": [
+    "spike 78.3deg ratio 11.6 ear_2_r@53"
+   ]
+  },
+  {
+   "rig": "fox",
+   "name": "Trot",
+   "file": "fox/animations/trot.glb",
+   "bytes": 50396,
+   "flags": [
+    "foot slide mean 26.75mm/f"
+   ]
+  },
+  {
+   "rig": "fox",
+   "name": "Walk",
+   "file": "fox/animations/walk.glb",
+   "bytes": 50468,
+   "flags": [
+    "foot slide mean 27.21mm/f"
+   ]
+  },
+  {
+   "rig": "horse",
+   "name": "Death",
+   "file": "horse/animations/death.glb",
+   "bytes": 56752,
+   "flags": [
+    "hips drift 0.9123m although flagged in place"
+   ]
+  },
+  {
+   "rig": "horse",
+   "name": "lay_to_idle",
+   "file": "horse/animations/lay-to-idle.glb",
+   "bytes": 65044,
+   "flags": [
+    "hips drift 0.6728m although flagged in place"
+   ]
+  },
+  {
+   "rig": "horse",
+   "name": "Trot",
+   "file": "horse/animations/trot.glb",
+   "bytes": 54680,
+   "flags": [
+    "foot slide mean 47.19mm/f"
+   ]
+  },
+  {
+   "rig": "horse",
+   "name": "Walk",
+   "file": "horse/animations/walk.glb",
+   "bytes": 55592,
+   "flags": [
+    "foot slide mean 21.78mm/f"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Drumming",
+   "file": "human/animations/drumming.glb",
+   "bytes": 65516,
+   "flags": [
+    "spike 76.3deg ratio 12.7 hand_r@91",
+    "loop rot gap 102.5deg hand_r"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Throw Object",
+   "file": "human/animations/throw-ball.glb",
+   "bytes": 66588,
+   "flags": [
+    "spike 89.7deg ratio 18.1 hand_l@11"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Attack_Jump",
+   "file": "human/animations/jump-attack.glb",
+   "bytes": 65680,
+   "flags": [
+    "spike 85.0deg ratio 9.1 lowerarm_r@27"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Polearm_Run",
+   "file": "human/animations/polearm-run.glb",
+   "bytes": 59056,
+   "flags": [
+    "foot slide mean 29.29mm/f"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Sword_Attack_Air_Vertical",
+   "file": "human/animations/sword-attack-air-vertical.glb",
+   "bytes": 61800,
+   "flags": [
+    "pop 167.5deg foot_r@24"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Sword_Dash_RM",
+   "file": "human/animations/sword-dash-rm.glb",
+   "bytes": 66628,
+   "flags": [
+    "spike 70.7deg ratio 9.0 upperarm_r@8"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Sword_Regular_A_Rec",
+   "file": "human/animations/sword-regular-a-rec.glb",
+   "bytes": 61968,
+   "flags": [
+    "foot below ground -0.0925m"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Sword_Regular_B_Rec",
+   "file": "human/animations/sword-regular-b-rec.glb",
+   "bytes": 62284,
+   "flags": [
+    "foot below ground -0.11m"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Sword_Regular_B",
+   "file": "human/animations/sword-regular-b.glb",
+   "bytes": 59904,
+   "flags": [
+    "pop 141.3deg pelvis@13"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Sword_Regular_Combo",
+   "file": "human/animations/sword-regular-combo.glb",
+   "bytes": 71808,
+   "flags": [
+    "spike 111.1deg ratio 8.2 pelvis@69"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Pistol_Reload",
+   "file": "human/animations/pistol-reload.glb",
+   "bytes": 63188,
+   "flags": [
+    "spike 83.1deg ratio 6.7 hand_l@32"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Rifle_Run",
+   "file": "human/animations/rifle-run.glb",
+   "bytes": 59128,
+   "flags": [
+    "foot slide mean 25.43mm/f"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Death_A",
+   "file": "human/animations/death-a.glb",
+   "bytes": 72068,
+   "flags": [
+    "hips drift 0.7402m although flagged in place"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Hit_Knockback",
+   "file": "human/animations/hit-knockback.glb",
+   "bytes": 61760,
+   "flags": [
+    "foot below ground -0.4456m"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Kick_Spin",
+   "file": "human/animations/kick-spin.glb",
+   "bytes": 65620,
+   "flags": [
+    "pop 177.5deg hand_r@5"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Punch_Cross",
+   "file": "human/animations/punch-cross.glb",
+   "bytes": 60808,
+   "flags": [
+    "spike 64.2deg ratio 9.7 lowerarm_r@7"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Punch_Jab",
+   "file": "human/animations/punch-jab.glb",
+   "bytes": 59828,
+   "flags": [
+    "spike 63.6deg ratio 18.3 lowerarm_l@6"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Clapping",
+   "file": "human/animations/clapping.glb",
+   "bytes": 61608,
+   "flags": [
+    "loop rot gap 12.8deg upperarm_l"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Moonwalk",
+   "file": "human/animations/moonwalk.glb",
+   "bytes": 60020,
+   "flags": [
+    "foot slide mean 42.81mm/f"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Victory",
+   "file": "human/animations/victory.glb",
+   "bytes": 62560,
+   "flags": [
+    "spike 108.7deg ratio 7.8 hand_r@30"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Backflip",
+   "file": "human/animations/backflip.glb",
+   "bytes": 64276,
+   "flags": [
+    "pop 146.5deg upperarm_r@22"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Crawl RM",
+   "file": "human/animations/crawl-rm.glb",
+   "bytes": 64284,
+   "flags": [
+    "foot slide mean 70.73mm/f"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Crawl",
+   "file": "human/animations/crawl.glb",
+   "bytes": 63844,
+   "flags": [
+    "foot slide mean 70.46mm/f"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Drunk Walk",
+   "file": "human/animations/drunk-walk.glb",
+   "bytes": 65896,
+   "flags": [
+    "loop rot gap 19.5deg calf_l"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Jump_2_RM",
+   "file": "human/animations/jump-2-rm.glb",
+   "bytes": 60936,
+   "flags": [
+    "flagged root motion but no travel"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Jump_air",
+   "file": "human/animations/jump-air.glb",
+   "bytes": 62592,
+   "flags": [
+    "foot below ground -0.0743m"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Jump_Start",
+   "file": "human/animations/jump-start.glb",
+   "bytes": 65416,
+   "flags": [
+    "spike 86.8deg ratio 20.2 thumb_03_r@1",
+    "foot below ground -0.0739m"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Land_Three_Point",
+   "file": "human/animations/land-three-point.glb",
+   "bytes": 64568,
+   "flags": [
+    "hips drift 0.6719m although flagged in place"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Ledge Climb Up",
+   "file": "human/animations/ledge-climb-up.glb",
+   "bytes": 72172,
+   "flags": [
+    "foot below ground -0.0833m"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Ledge Hang",
+   "file": "human/animations/ledge-hang.glb",
+   "bytes": 64932,
+   "flags": [
+    "foot below ground -0.0835m"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "NinjaJump_Start",
+   "file": "human/animations/ninjajump-start.glb",
+   "bytes": 61240,
+   "flags": [
+    "spike 94.7deg ratio 34.5 calf_r@1"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Slide_Start",
+   "file": "human/animations/slide-start.glb",
+   "bytes": 60212,
+   "flags": [
+    "foot below ground -0.2213m"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Sprint",
+   "file": "human/animations/sprint.glb",
+   "bytes": 59252,
+   "flags": [
+    "loop hips vertical gap 0.0352m"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Strafe_left",
+   "file": "human/animations/strafe-left.glb",
+   "bytes": 60008,
+   "flags": [
+    "foot slide mean 20.5mm/f"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Swim_Idle",
+   "file": "human/animations/swim-idle.glb",
+   "bytes": 73028,
+   "flags": [
+    "foot below ground -0.0869m"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Walk_Texting",
+   "file": "human/animations/texting-walk.glb",
+   "bytes": 60968,
+   "flags": [
+    "loop rot gap 24.1deg calf_l"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Walk_Backwards",
+   "file": "human/animations/walk-backwards.glb",
+   "bytes": 60316,
+   "flags": [
+    "foot slide mean 26.97mm/f"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Walk Injured",
+   "file": "human/animations/walk-injured.glb",
+   "bytes": 65016,
+   "flags": [
+    "loop rot gap 17.9deg calf_l"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Zombie_Rise",
+   "file": "human/animations/zombie-rise.glb",
+   "bytes": 69740,
+   "flags": [
+    "foot below ground -0.6126m"
+   ]
+  },
+  {
+   "rig": "human",
+   "name": "Zombie_Walk_2",
+   "file": "human/animations/zombie-walk-2.glb",
+   "bytes": 66840,
+   "flags": [
+    "foot slide mean 20.61mm/f"
+   ]
+  },
+  {
+   "rig": "kaiju",
+   "name": "Death",
+   "file": "kaiju/animations/death.glb",
+   "bytes": 71696,
+   "flags": [
+    "hips drift 0.6863m although flagged in place"
+   ]
+  },
+  {
+   "rig": "kaiju",
+   "name": "Tail Attack",
+   "file": "kaiju/animations/tail-attack.glb",
+   "bytes": 66372,
+   "flags": [
+    "pop 178.1deg front_leg_upper_l@31"
+   ]
+  },
+  {
+   "rig": "shark",
+   "name": "Rest Pose",
+   "file": "shark/animations/rest-pose.glb",
+   "bytes": 28464,
+   "flags": [
+    "frames 1!=manifest 36"
+   ]
+  },
+  {
+   "rig": "spider",
+   "name": "Death",
+   "file": "spider/animations/death.glb",
+   "bytes": 53252,
+   "flags": [
+    "spike 92.7deg ratio 11.9 leg_c_2_r@4"
+   ]
+  },
+  {
+   "rig": "spider",
+   "name": "Walk",
+   "file": "spider/animations/walk.glb",
+   "bytes": 50704,
+   "flags": [
+    "foot slide mean 35.18mm/f"
+   ]
+  }
+ ]
+}
