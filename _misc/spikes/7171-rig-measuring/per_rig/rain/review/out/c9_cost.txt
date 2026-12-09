@@ -1,0 +1,7 @@
+saved run: records 28092 by state {0: 13001, 1: 13001, 2: 209, 3: 209, 4: 209, 5: 209, 6: 209, 7: 209, 8: 209, 9: 209, 10: 209, 11: 209}; non-moving records (each costs a sign retry) 17413; meta.cost {'evaluations': 45575, 'eval_seconds': 580.190585093631, 'total_seconds': 606.0410704999813, 'per_eval_ms': 12.730457160584333}
+published evaluations = records + retries = 45505
+oracle floor (nudge only channels of controls that move a deform bone in that state, no retry): state0 5813 + state1 5723 + per-switch states 2090 = 13626 evaluations = 173 s at 12.7 ms
+dependency closure, all edges incl. bbone handles: 2101 of 2204 candidates, state-0 channels 12444 of 13001
+dependency closure, parents+constraints+non-bbone drivers: 1039 candidates, state-0 channels 6072; live controls outside it: ['TAN-STR-Nose_Main', 'TAN-STR-Nose_Main_End']
+estimate with dependency pruning (no-bbone closure), no retry: state0 6072 + state1 at most 6072 + per-switch 2090 = 14234 evaluations = 181 s (+ about 26 s fixed overhead)
+investigator's run (no retry + state-1 restricted): 22465 evaluations, 337 s; its state 0 pass alone is 13001

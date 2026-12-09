@@ -1,0 +1,22 @@
+   sky      A 21 inQ 22 body torso_assistant! mirror 7/8
+   rigify   A 18 inQ 20 body torso mirror 6/8
+   mixamo   A 22 inQ 22 body mixamorig:Hips mirror 8/8
+   cartoon  A 21 inQ 22 body torso mirror 7/8
+   bm_jack  A 20 inQ 21 body torso mirror 7/8
+   bm_jill  A 18 inQ 21 body torso mirror 7/8
+   mrb      A 18 inQ 20 body bodyRoot mirror 6/8
+   doll     A  6 inQ 22 body waist! mirror 8/8
+   rain     A 14 inQ 19 body MSTR-Hips! mirror 5/8
+V1_mtw                       sky 21! rigify 18 mixamo 22 cartoon 21 bm_jack 20 bm_jill 18 mrb 18 doll 6! rain 14!  | total 158 body 6/9
+sky      mirror_tail pairs  21 (names mirror  21) | +twin  31 (names mirror  31) | new wrong-by-name: []
+rigify   mirror_tail pairs  72 (names mirror  72) | +twin  71 (names mirror  71) | new wrong-by-name: []
+cartoon  mirror_tail pairs 105 (names mirror 103) | +twin 105 (names mirror 103) | new wrong-by-name: []
+bm_jack  mirror_tail pairs  53 (names mirror  53) | +twin  53 (names mirror  53) | new wrong-by-name: []
+rain     mirror_tail pairs 302 (names mirror 273) | +twin 302 (names mirror 273) | new wrong-by-name: []
+mrb      mirror_tail pairs  23 (names mirror   0) | +twin  23 (names mirror   0) | new wrong-by-name: []
+doll     mirror_tail pairs  27 (names mirror   1) | +twin  27 (names mirror   1) | new wrong-by-name: []
+mixamo   mirror_tail pairs  23 (names mirror   0) | +twin  23 (names mirror   0) | new wrong-by-name: []
+bm_jill  mirror_tail pairs  53 (names mirror  53) | +twin  53 (names mirror  53) | new wrong-by-name: []
+sky pairs with shoulder/upperarm/forearm/hand: [('FK_hand.R', 'FK_hand.L', 1.0), ('FK_forearm.R', 'FK_forearm.L', 1.0), ('FK_upperarm_point.R', 'FK_upperarm_point.L', 1.0), ('FK_upperarm.R', 'FK_upperarm.L', 1.0)]
+[]
+['DEF_shin_cap.R | DEF_shin_cap.L', 'FK_foot.R | FK_foot.L', 'FK_forearm.R | FK_forearm.L', 'FK_hand.R | FK_hand.L', 'FK_instep.R | FK_instep.L', 'FK_shin.R | FK_shin.L', 'FK_thigh.R | FK_thigh.L', 'FK_upperarm.R | FK_upperarm.L', 'FK_upperarm_point.R | FK_upperarm_point.L', 'IK_foot.R | IK_foot.L', 'IK_foot_assistant.R | IK_foot_assistant.L', 'IK_hand.R | IK_hand.L', 'IK_hand_assistant.R | IK_hand_assistant.L', 'IK_instep.R | IK_instep.L', 'IK_shin.R | IK_shin.L', 'IK_shin.stretch.R | IK_shin.stretch.L', 'IK_thigh.R | IK_thigh.L', 'arm_master.R | arm_master.L', 'elbow_pole.R | elbow_pole.L', 'elbow_pole.parent.R | elbow_pole.parent.L', 'eye.R | eye.L', 'fingers1.R | fingers1.L', 'fingers2.R | fingers2.L', 'hand_middle.R | hand_middle.L', 'knee_pole.R | knee_pole.L', 'knee_pole.foot.R | knee_pole.foot.L', 'leg_master.R | leg_master.L', 'scarf.R | scarf.L', 'thumb1.R | thumb1.L', 'thumb2.R | thumb2.L', 'toes.R | toes.L']

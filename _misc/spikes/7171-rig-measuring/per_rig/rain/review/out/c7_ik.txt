@@ -1,0 +1,38 @@
+== mixamo: deform bones 52, without deform parent 1, geometric parent set for 0
+   ik_end controls: tree 0, tree+ratio>=0.9 0, geometric 0, geometric+ratio>=0.9 0
+   tree: []
+   geometric, ratio>=0.9: []
+== rigify: deform bones 182, without deform parent 6, geometric parent set for 4
+   ik_end controls: tree 11, tree+ratio>=0.9 7, geometric 11, geometric+ratio>=0.9 7
+   tree: ['chest', 'foot_ik.L', 'foot_ik.R', 'foot_spin_ik.L', 'foot_spin_ik.R', 'forearm_tweak.L', 'forearm_tweak.R', 'hand_ik.L', 'hand_ik.R', 'shin_tweak.L', 'shin_tweak.R']
+   geometric, ratio>=0.9: ['chest', 'foot_ik.L', 'foot_ik.R', 'foot_spin_ik.L', 'foot_spin_ik.R', 'hand_ik.L', 'hand_ik.R']
+== sky: deform bones 54, without deform parent 8, geometric parent set for 2
+   ik_end controls: tree 8, tree+ratio>=0.9 8, geometric 8, geometric+ratio>=0.9 8
+   tree: ['IK_foot.L', 'IK_foot.R', 'IK_foot_assistant.L', 'IK_foot_assistant.R', 'IK_hand.L', 'IK_hand.R', 'IK_hand_assistant.L', 'IK_hand_assistant.R']
+   geometric, ratio>=0.9: ['IK_foot.L', 'IK_foot.R', 'IK_foot_assistant.L', 'IK_foot_assistant.R', 'IK_hand.L', 'IK_hand.R', 'IK_hand_assistant.L', 'IK_hand_assistant.R']
+== bm_jack: deform bones 63, without deform parent 9, geometric parent set for 2
+   ik_end controls: tree 9, tree+ratio>=0.9 5, geometric 9, geometric+ratio>=0.9 5
+   tree: ['foot_ik.L', 'foot_ik.R', 'forearm_tweak.L', 'forearm_tweak.R', 'hand_ik.L', 'hand_ik.R', 'root', 'shin_tweak.L', 'shin_tweak.R']
+   geometric, ratio>=0.9: ['foot_ik.L', 'foot_ik.R', 'hand_ik.L', 'hand_ik.R', 'root']
+== bm_jill: deform bones 63, without deform parent 9, geometric parent set for 0
+   ik_end controls: tree 8, tree+ratio>=0.9 6, geometric 8, geometric+ratio>=0.9 6
+   tree: ['chest', 'foot_ik.L', 'foot_ik.R', 'forearm_tweak.R', 'hand_ik.L', 'hand_ik.R', 'head', 'shin_tweak.L']
+   geometric, ratio>=0.9: ['chest', 'foot_ik.L', 'foot_ik.R', 'hand_ik.L', 'hand_ik.R', 'head']
+== cartoon: deform bones 121, without deform parent 78, geometric parent set for 61
+   ik_end controls: tree 0, tree+ratio>=0.9 0, geometric 14, geometric+ratio>=0.9 13
+   tree: []
+   geometric, ratio>=0.9: ['MCH-foot.L.rocker.01', 'MCH-foot.L.rocker.02', 'MCH-foot.L.roll.02', 'MCH-foot.R.rocker.01', 'MCH-foot.R.rocker.02', 'MCH-foot.R.roll.01', 'MCH-foot.R.roll.02', 'MCH-foot_ik_target.L', 'MCH-foot_ik_target.R', 'foot_ik.L', 'foot_ik.R', 'hand_ik.L', 'hand_ik.R']
+== doll: deform bones 54, without deform parent 3, geometric parent set for 0
+   ik_end controls: tree 1, tree+ratio>=0.9 1, geometric 1, geometric+ratio>=0.9 1
+   tree: ['Bone.008']
+   geometric, ratio>=0.9: ['Bone.008']
+== mrb: deform bones 65, without deform parent 1, geometric parent set for 0
+   ik_end controls: tree 2, tree+ratio>=0.9 1, geometric 2, geometric+ratio>=0.9 1
+   tree: ['jaw', 'tongueRootCont']
+   geometric, ratio>=0.9: ['tongueRootCont']
+== rain: deform bones 372, without deform parent 174, geometric parent set for 145
+   ik_end controls: tree 2, tree+ratio>=0.9 0, geometric 50, geometric+ratio>=0.9 31
+   tree: ['IK-CTR-Spine2', 'IK-Spine3']
+   geometric, ratio>=0.9: ['FK-Foot.L', 'FK-Foot.R', 'IK-CTR-Spine2', 'IK-Foot.L', 'IK-Foot.R', 'IK-Hand.L', 'IK-Hand.R', 'IK-Hand_Parent.L', 'IK-Hand_Parent.R', 'IK-P-Hand_Parent.L', 'IK-P-Hand_Parent.R', 'IK-Spine3', 'IK-TGT_Stretchy_Foot.L', 'IK-TGT_Stretchy_Foot.R', 'IK-Upperarm.L', 'IK-Upperarm.R', 'MSTR-Foot.L', 'MSTR-Foot.R', 'MSTR-Foot_Parent.L', 'MSTR-Foot_Parent.R', 'MSTR-Head_Lower', 'MSTR-P-Foot_Parent.L', 'MSTR-P-Foot_Parent.R', 'P-BB-Nose_4.M', 'ROLL-Foot_RollBack.L', 'ROLL-Foot_RollBack.R', 'ROLL-Toe.L', 'ROLL-Toe.R', 'Root_Upperarm.L', 'Root_Upperarm.R', 'STR-Head']
+   rain geometric, all ik_end (ratio, ctrl, end): [(0.5, 'GRP-Jaw_Upper', 'DEF-Cheek_2_3.L'), (0.5, 'IK-Upperarm.L', 'DEF-Forearm1.L'), (0.5, 'IK-Upperarm.R', 'DEF-Forearm1.R'), (0.5, 'Root_Upperarm.L', 'DEF-Forearm1.L'), (0.5, 'Root_Upperarm.R', 'DEF-Forearm1.R'), (0.51, 'GRP-Nose_Front', 'DEF-NoseFront_2.R'), (0.51, 'P-GRP-Nose_Front', 'DEF-NoseFront_2.R'), (0.51, 'STR-Upperarm3.L', 'DEF-Forearm2.L'), (0.51, 'STR-Upperarm3.R', 'DEF-Forearm2.R'), (0.53, 'TGT-MSTR-Mouth_Pivot', 'DEF-Cheek_1_4.L'), (0.56, 'Root_Upperarm.L', 'DEF-Forearm1.L'), (0.56, 'Root_Upperarm.R', 'DEF-Forearm1.R'), (0.58, 'IK-Upperarm.L', 'DEF-Upperarm2.L'), (0.58, 'IK-Upperarm.R', 'DEF-Upperarm2.R'), (0.59, 'ACT-Lips_Corner.L', 'DEF-LaughLine_Cheek_Across_2_2.L'), (0.6, 'ACT-Lips_Corner.L', 'DEF-Cheek_Cheek_Across_1.L'), (0.6, 'ACT-Lips_Corner.R', 'DEF-Cheek_Cheek_Across_1.R'), (0.63, 'ACT-Lips_Corner.R', 'DEF-Cheek_Cheek_Across_1.R'), (0.69, 'ACT-Lips_Corner.L', 'DEF-Cheek_Cheek_Across_1.L'), (0.69, 'ACT-Lips_Corner.R', 'DEF-Cheek_Cheek_Across_1.R'), (0.7, 'GRP-Lip_Top_1.L', 'DEF-LaughLine_1.L'), (0.7, 'GRP-Lip_Top_1.R', 'DEF-LaughLine_1.R'), (0.7, 'GRP-Lip_Upper.L', 'DEF-LaughLine_1.L'), (0.7, 'MSTR-UpperLip', 'DEF-LaughLine_1.L'), (0.7, 'P-GRP-Lip_Top_1.L', 'DEF-LaughLine_1.L'), (0.7, 'P-GRP-Lip_Top_1.R', 'DEF-LaughLine_1.R'), (0.75, 'GRP-Lip_Bot_1.L', 'DEF-LaughLine_2.L'), (0.75, 'GRP-Lip_Bot_1.L', 'DEF-LaughLine_Cheek_Across_2_1.L'), (0.75, 'GRP-Lip_Bot_1.R', 'DEF-LaughLine_2.R'), (0.75, 'P-GRP-Lip_Bot_1.L', 'DEF-LaughLine_2.L'), (0.75, 'P-GRP-Lip_Bot_1.L', 'DEF-LaughLine_Cheek_Across_2_1.L'), (0.75, 'P-GRP-Lip_Bot_1.R', 'DEF-LaughLine_2.R'), (0.77, 'STR-Head', 'DEF-FaceRing_4.L'), (0.8, 'GRP-STR-Nose_Main', 'DEF-FaceRing_3.L'), (0.91, 'STR-Head', 'DEF-FaceRing_4.L'), (1.0, 'FK-Foot.L', 'DEF-Toe.L'), (1.0, 'FK-Foot.R', 'DEF-Toe.R'), (1.0, 'IK-Foot.L', 'DEF-Foot.L'), (1.0, 'IK-Foot.R', 'DEF-Foot.R'), (1.0, 'IK-Hand.L', 'DEF-Hand.L'), (1.0, 'IK-Hand.R', 'DEF-Hand.R'), (1.0, 'IK-Hand_Parent.L', 'DEF-Hand.L'), (1.0, 'IK-Hand_Parent.R', 'DEF-Hand.R'), (1.0, 'IK-P-Hand_Parent.L', 'DEF-Hand.L'), (1.0, 'IK-P-Hand_Parent.R', 'DEF-Hand.R'), (1.0, 'IK-TGT_Stretchy_Foot.L', 'DEF-Foot.L'), (1.0, 'IK-TGT_Stretchy_Foot.R', 'DEF-Foot.R'), (1.0, 'MSTR-Foot.L', 'DEF-Foot.L'), (1.0, 'MSTR-Foot.R', 'DEF-Foot.R'), (1.0, 'MSTR-Foot_Parent.L', 'DEF-Foot.L'), (1.0, 'MSTR-Foot_Parent.R', 'DEF-Foot.R'), (1.0, 'MSTR-Head_Lower', 'DEF-Cheek_2_3.L'), (1.0, 'MSTR-P-Foot_Parent.L', 'DEF-Foot.L'), (1.0, 'MSTR-P-Foot_Parent.R', 'DEF-Foot.R'), (1.0, 'P-BB-Nose_4.M', 'DEF-Nose_5.M'), (1.0, 'ROLL-Foot_RollBack.L', 'DEF-Toe.L'), (1.0, 'ROLL-Foot_RollBack.R', 'DEF-Toe.R'), (1.0, 'ROLL-Toe.L', 'DEF-Toe.L'), (1.0, 'ROLL-Toe.R', 'DEF-Toe.R'), (1.37, 'IK-CTR-Spine2', 'DEF-Head'), (1.37, 'IK-Upperarm.L', 'DEF-Forearm2.L'), (1.37, 'IK-Upperarm.R', 'DEF-Forearm2.R'), (1.37, 'Root_Upperarm.L', 'DEF-Forearm2.L'), (1.37, 'Root_Upperarm.R', 'DEF-Forearm2.R'), (1.45, 'IK-Spine3', 'DEF-Head'), (1.48, 'IK-CTR-Spine2', 'DEF-Head'), (1.51, 'IK-Spine3', 'DEF-Head')]
+   rain tree, all ik_end (ratio, ctrl, end): [(0.59, 'IK-CTR-Spine2', 'DEF-Neck'), (0.64, 'IK-Spine3', 'DEF-Neck'), (0.67, 'IK-CTR-Spine2', 'DEF-Neck'), (0.69, 'IK-Spine3', 'DEF-Neck')]

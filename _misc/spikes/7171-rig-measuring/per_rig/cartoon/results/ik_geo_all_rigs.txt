@@ -1,0 +1,45 @@
+== sky
+  ik_end orig 8: ['IK_foot.L', 'IK_foot.R', 'IK_foot_assistant.L', 'IK_foot_assistant.R', 'IK_hand.L', 'IK_hand.R', 'IK_hand_assistant.L', 'IK_hand_assistant.R']
+  ik_end geo  8: ['IK_foot.L', 'IK_foot.R', 'IK_foot_assistant.L', 'IK_foot_assistant.R', 'IK_hand.L', 'IK_hand.R', 'IK_hand_assistant.L', 'IK_hand_assistant.R']
+  pole orig 4: ['elbow_pole.L', 'elbow_pole.R', 'elbow_pole.parent.L', 'elbow_pole.parent.R']
+  pole geo  4: ['elbow_pole.L', 'elbow_pole.R', 'elbow_pole.parent.L', 'elbow_pole.parent.R']
+== rigify
+  ik_end orig 11: ['chest', 'foot_ik.L', 'foot_ik.R', 'foot_spin_ik.L', 'foot_spin_ik.R', 'forearm_tweak.L', 'forearm_tweak.R', 'hand_ik.L', 'hand_ik.R', 'shin_tweak.L', 'shin_tweak.R']
+  ik_end geo  11: ['chest', 'foot_ik.L', 'foot_ik.R', 'foot_spin_ik.L', 'foot_spin_ik.R', 'forearm_tweak.L', 'forearm_tweak.R', 'hand_ik.L', 'hand_ik.R', 'shin_tweak.L', 'shin_tweak.R']
+  pole orig 0: []
+  pole geo  0: []
+== mixamo
+  ik_end orig 0: []
+  ik_end geo  0: []
+  pole orig 0: []
+  pole geo  0: []
+== cartoon
+  ik_end orig 0: []
+  ik_end geo  14: ['MCH-foot.L.rocker.01', 'MCH-foot.L.rocker.02', 'MCH-foot.L.roll.01', 'MCH-foot.L.roll.02', 'MCH-foot.R.rocker.01', 'MCH-foot.R.rocker.02', 'MCH-foot.R.roll.01', 'MCH-foot.R.roll.02', 'MCH-foot_ik_target.L', 'MCH-foot_ik_target.R', 'foot_ik.L', 'foot_ik.R', 'hand_ik.L', 'hand_ik.R']
+  pole orig 0: []
+  pole geo  4: ['thigh_pole.L', 'thigh_pole.R', 'upper_arm_pole.L', 'upper_arm_pole.R']
+== bm_jack
+  ik_end orig 9: ['foot_ik.L', 'foot_ik.R', 'forearm_tweak.L', 'forearm_tweak.R', 'hand_ik.L', 'hand_ik.R', 'root', 'shin_tweak.L', 'shin_tweak.R']
+  ik_end geo  9: ['foot_ik.L', 'foot_ik.R', 'forearm_tweak.L', 'forearm_tweak.R', 'hand_ik.L', 'hand_ik.R', 'root', 'shin_tweak.L', 'shin_tweak.R']
+  pole orig 5: ['thigh_ik_target.L', 'thigh_ik_target.R', 'tweak_spine.003', 'upper_arm_ik_target.L', 'upper_arm_ik_target.R']
+  pole geo  5: ['thigh_ik_target.L', 'thigh_ik_target.R', 'tweak_spine.003', 'upper_arm_ik_target.L', 'upper_arm_ik_target.R']
+== bm_jill
+  ik_end orig 8: ['chest', 'foot_ik.L', 'foot_ik.R', 'forearm_tweak.R', 'hand_ik.L', 'hand_ik.R', 'head', 'shin_tweak.L']
+  ik_end geo  8: ['chest', 'foot_ik.L', 'foot_ik.R', 'forearm_tweak.R', 'hand_ik.L', 'hand_ik.R', 'head', 'shin_tweak.L']
+  pole orig 4: ['thigh_ik_target.L', 'thigh_ik_target.R', 'upper_arm_ik_target.L', 'upper_arm_ik_target.R']
+  pole geo  4: ['thigh_ik_target.L', 'thigh_ik_target.R', 'upper_arm_ik_target.L', 'upper_arm_ik_target.R']
+== mrb
+  ik_end orig 2: ['jaw', 'tongueRootCont']
+  ik_end geo  2: ['jaw', 'tongueRootCont']
+  pole orig 4: ['L_eyeCont', 'R_eyeCont', 'eyesCont', 'tongueMidCont']
+  pole geo  4: ['L_eyeCont', 'R_eyeCont', 'eyesCont', 'tongueMidCont']
+== doll
+  ik_end orig 1: ['Bone.008']
+  ik_end geo  1: ['Bone.008']
+  pole orig 0: []
+  pole geo  0: []
+== rain
+  ik_end orig 2: ['IK-CTR-Spine2', 'IK-Spine3']
+  ik_end geo  50: ['ACT-Lips_Corner.L', 'ACT-Lips_Corner.R', 'FK-Foot.L', 'FK-Foot.R', 'GRP-Jaw_Upper', 'GRP-Lip_Bot_1.L', 'GRP-Lip_Bot_1.R', 'GRP-Lip_Top_1.L', 'GRP-Lip_Top_1.R', 'GRP-Lip_Upper.L', 'GRP-Nose_Front', 'GRP-STR-Nose_Main', 'IK-CTR-Spine2', 'IK-Foot.L']
+  pole orig 18: ['ACT-Cheek_Outer.L', 'ACT-Eyelid_Lower.L', 'ACT-Lips_Corner.L', 'ACT-Lips_Corner.R', 'FK-Spine_Child', 'IK-CTR-Spine1', 'IK-P-Pole-Forearm.L', 'IK-P-Pole-Forearm.R', 'IK-P-Pole-Shin.L', 'IK-P-Pole-Shin.R', 'IK-Pole-Forearm.L', 'IK-Pole-Forearm.R', 'IK-Pole-Shin.L', 'IK-Pole-Shin.R']
+  pole geo  43: ['ACT-Cheek_Outer.L', 'ACT-Cheek_Outer.R', 'ACT-Eyelid_Lower.L', 'ACT-Sneer.L', 'ACT-Sneer.R', 'BB-Forehead-_1.L', 'BB-Forehead-_1.R', 'CTR-Nose_Bottom', 'DEF-Jaw', 'FK-Spine_Child', 'GRP-Jaw_Upper', 'GRP-Nose_Front', 'GRP-STR-Nose_Front', 'GRP-STR-Nose_Main']

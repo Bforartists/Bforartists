@@ -1,0 +1,12 @@
+FILE rigcreator__leg_single | armature RC RIG LEG Single | pose bones 12, deform flagged 4, tracked 4, candidates 12 (all locked: 0) | height 0.903 m
+COST evaluations 89, collect 0.02 s (eval 0.01 s, 0.07 ms each), switch candidates 0, flips 0, rig unchanged: True []
+BODY control ranking: [('cont_ik_thigh.L.003', 0.5, 9), ('cont_ik_thigh.L.001', 0.25, 9), ('ik_thigh.L.001', 0.25, 8), ('cont_ik_thigh.L.002', 0.0, 6)]
+IK candidates: [('cont_ik_thigh.L.003', 'ik_end', 'foot.L', 0)]
+SWITCHES (changes an influence): []
+SWITCHES (found but no influence change): []
+MIRROR pairs: 0
+FK: deform bone -> best control (state) [n qualifying]
+   thigh.L                  cont_ik_thigh.L.002 (state 0, ratio 1.00, pivot 0 mm, helper) [1]
+   shin.L                   ik_thigh.L.002 (state 0, ratio 1.00, pivot 0 mm, helper) [2]
+   foot.L                   cont_ik_thigh.L.003 (state 0, ratio 1.00, pivot 0 mm, carries) [1]
+   toe.L                    FKtoe.L.001 (state 0, ratio 1.00, pivot 0 mm, carries) [2]

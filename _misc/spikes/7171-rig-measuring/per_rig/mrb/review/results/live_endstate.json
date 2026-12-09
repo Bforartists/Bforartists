@@ -1,0 +1,19 @@
+{
+ "info": {
+  "key": "mrb",
+  "path": "D:/LIBRARY/RIGS/MrBHead-CC0.blend",
+  "open_mainfile_error": "Error: Loading \"D:\\LIBRARY\\RIGS\\MrBHead-CC0.blend\" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data ",
+  "opened_via": "libraries.load (data blocks only, no UI)"
+ },
+ "endstate": {
+  "unchanged_flag": true,
+  "hash_parts_changed": [],
+  "evals": 567,
+  "pose_before_vs_after_collect": 0.0,
+  "pose_after_vs_after_update_tag": 0.0,
+  "infl_eval_before_vs_after": 0.0,
+  "infl_orig_before_vs_after": 0.0,
+  "last_response": "R_toeIK",
+  "max_rot_diff_vs_saved_heldF": 0.0
+ }
+}

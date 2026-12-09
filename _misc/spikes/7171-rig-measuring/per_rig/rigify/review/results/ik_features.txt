@@ -1,0 +1,41 @@
+sky      IK_foot.L              end_ratio [1.0, 1.0]   chain 2 rigidly carried [3, 3]     end bone rot [0.0388, 0.17]   nmoved 6 parent master
+sky      IK_foot.R              end_ratio [1.0]        chain 2 rigidly carried [3]        end bone rot [0.17]           nmoved 6 parent master
+sky      IK_foot_assistant.L    end_ratio [1.0, 1.0]   chain 2 rigidly carried [3, 3]     end bone rot [0.0388, 0.0312] nmoved 6 parent IK_foot.L
+sky      IK_foot_assistant.R    end_ratio [1.0]        chain 2 rigidly carried [3]        end bone rot [0.0312]         nmoved 6 parent IK_foot.R
+sky      IK_hand.L              end_ratio [1.0]        chain 2 rigidly carried [9]        end bone rot [0.0]            nmoved 12 parent master
+sky      IK_hand.R              end_ratio [1.0]        chain 2 rigidly carried [9]        end bone rot [0.2656]         nmoved 12 parent master
+sky      IK_hand_assistant.L    end_ratio [1.0]        chain 2 rigidly carried [9]        end bone rot [0.0]            nmoved 12 parent IK_hand.L
+sky      IK_hand_assistant.R    end_ratio [1.0]        chain 2 rigidly carried [9]        end bone rot [0.0128]         nmoved 12 parent IK_hand.R
+rigify   chest                  end_ratio [1.0, 1.0]   chain 2 rigidly carried [100, 138] end bone rot [0.0, 0.0]       nmoved 157 parent torso
+rigify   foot_ik.L              end_ratio [1.0]        chain 5 rigidly carried [4]        end bone rot [0.0]            nmoved 10 parent MCH-foot_ik.parent.L
+rigify   foot_ik.R              end_ratio [1.0]        chain 5 rigidly carried [4]        end bone rot [0.0]            nmoved 10 parent MCH-foot_ik.parent.R
+rigify   foot_spin_ik.L         end_ratio [1.0]        chain 5 rigidly carried [4]        end bone rot [0.0]            nmoved 10 parent foot_ik.L
+rigify   foot_spin_ik.R         end_ratio [1.0]        chain 5 rigidly carried [4]        end bone rot [0.0]            nmoved 10 parent foot_ik.R
+rigify   forearm_tweak.L        end_ratio [0.5, 0.5]   chain 3 rigidly carried [0, 0]     end bone rot [0.0745, 0.0746] nmoved 4 parent MCH-forearm_tweak.L
+rigify   forearm_tweak.R        end_ratio [0.5, 0.5]   chain 3 rigidly carried [0, 0]     end bone rot [0.0746, 0.0745] nmoved 4 parent MCH-forearm_tweak.R
+rigify   hand_ik.L              end_ratio [0.99, 1.0]  chain 4 rigidly carried [21, 21]   end bone rot [0.0, 0.0]       nmoved 27 parent MCH-hand_ik.parent.L
+rigify   hand_ik.R              end_ratio [1.0, 1.0]   chain 4 rigidly carried [21, 21]   end bone rot [0.0, 0.0]       nmoved 27 parent MCH-hand_ik.parent.R
+rigify   shin_tweak.L           end_ratio [0.5, 0.5]   chain 3 rigidly carried [0, 0]     end bone rot [0.0449, 0.0449] nmoved 4 parent MCH-shin_tweak.L
+rigify   shin_tweak.R           end_ratio [0.5]        chain 3 rigidly carried [0]        end bone rot [0.0449]         nmoved 4 parent MCH-shin_tweak.R
+bm_jack  foot_ik.L              end_ratio [0.99]       chain 4 rigidly carried [2]        end bone rot [0.0]            nmoved 6 parent MCH-foot_ik.parent.L
+bm_jack  foot_ik.R              end_ratio [0.99]       chain 4 rigidly carried [2]        end bone rot [0.0]            nmoved 6 parent MCH-foot_ik.parent.R
+bm_jack  forearm_tweak.L        end_ratio [0.5, 0.5]   chain 3 rigidly carried [0, 0]     end bone rot [0.071, 0.071]   nmoved 4 parent MCH-forearm_tweak.L
+bm_jack  forearm_tweak.R        end_ratio [0.5, 0.5]   chain 3 rigidly carried [0, 0]     end bone rot [0.071, 0.071]   nmoved 4 parent MCH-forearm_tweak.R
+bm_jack  hand_ik.L              end_ratio [0.99]       chain 4 rigidly carried [16]       end bone rot [0.0]            nmoved 20 parent MCH-hand_ik.parent.L
+bm_jack  hand_ik.R              end_ratio [0.99]       chain 4 rigidly carried [16]       end bone rot [0.0]            nmoved 20 parent MCH-hand_ik.parent.R
+bm_jack  root                   end_ratio [0.99, 1.0]  chain 4 rigidly carried [36, 36]   end bone rot [0.0, 0.0]       nmoved 52 parent None
+bm_jack  shin_tweak.L           end_ratio [0.5]        chain 3 rigidly carried [0]        end bone rot [0.0403]         nmoved 4 parent MCH-shin_tweak.L
+bm_jack  shin_tweak.R           end_ratio [0.5]        chain 3 rigidly carried [0]        end bone rot [0.0403]         nmoved 4 parent MCH-shin_tweak.R
+bm_jill  chest                  end_ratio [1.0, 1.0]   chain 2 rigidly carried [6, 46]    end bone rot [0.0, 0.0]       nmoved 48 parent torso
+bm_jill  foot_ik.L              end_ratio [0.99]       chain 4 rigidly carried [2]        end bone rot [0.0]            nmoved 6 parent MCH-foot_ik.parent.L
+bm_jill  foot_ik.R              end_ratio [0.99]       chain 4 rigidly carried [2]        end bone rot [0.0]            nmoved 6 parent MCH-foot_ik.parent.R
+bm_jill  forearm_tweak.R        end_ratio [0.5]        chain 3 rigidly carried [0]        end bone rot [0.0723]         nmoved 4 parent MCH-forearm_tweak.R
+bm_jill  hand_ik.L              end_ratio [0.99]       chain 4 rigidly carried [16]       end bone rot [0.0]            nmoved 20 parent MCH-hand_ik.parent.L
+bm_jill  hand_ik.R              end_ratio [0.99]       chain 4 rigidly carried [16]       end bone rot [0.0]            nmoved 20 parent MCH-hand_ik.parent.R
+bm_jill  head                   end_ratio [1.0, 1.0]   chain 2 rigidly carried [1, 1]     end bone rot [0.0, 0.0]       nmoved 3 parent MCH-ROT-head
+bm_jill  shin_tweak.L           end_ratio [0.5]        chain 3 rigidly carried [0]        end bone rot [0.0414]         nmoved 4 parent MCH-shin_tweak.L
+mrb      jaw                    end_ratio [0.86]       chain 2 rigidly carried [1]        end bone rot [0.0054]         nmoved 4 parent head
+mrb      tongueRootCont         end_ratio [0.96]       chain 2 rigidly carried [0]        end bone rot [0.0119]         nmoved 3 parent jaw
+doll     Bone.008               end_ratio [1.45]       chain 3 rigidly carried [0]        end bone rot [0.1587]         nmoved 8 parent None
+rain     IK-CTR-Spine2          end_ratio [0.67, 0.59] chain 3 rigidly carried [0, 0]     end bone rot [0.1296, 0.1286] nmoved 351 parent MSTR-Chest
+rain     IK-Spine3              end_ratio [0.69, 0.64] chain 2 rigidly carried [0, 0]     end bone rot [0.1335, 0.1317] nmoved 350 parent IK-Spine2

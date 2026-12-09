@@ -1,0 +1,40 @@
+cartoon V1 -> V1_keyed_act
+   uarm_L   truth upper_arm.L      V1:upper_arm.L            V1_keyed_act:ribs                  
+   hand_L   truth hand.L           V1:hand.L                 V1_keyed_act:hand_ik.L             
+   thigh_L  truth thigh.L          V1:thigh.L                V1_keyed_act:torso                 
+   shin_L   truth shin.L           V1:shin.L                 V1_keyed_act:foot_ik.L             
+   foot_L   truth foot.L           V1:foot.L                 V1_keyed_act:foot_ik.L             
+   uarm_R   truth upper_arm.R      V1:upper_arm.R            V1_keyed_act:torso                 
+   farm_R   truth forearm.R        V1:forearm.R              V1_keyed_act:shoulder.R            
+   hand_R   truth hand.R           V1:hand.R                 V1_keyed_act:hand_ik.R             
+   thigh_R  truth thigh.R          V1:thigh.R                V1_keyed_act:torso                 
+   shin_R   truth shin.R           V1:shin.R                 V1_keyed_act:foot_ik.R             
+   foot_R   truth foot.R           V1:foot.R                 V1_keyed_act:foot_ik.R             
+cartoon V0 -> V0_keyed_act
+   hips     truth hips             V0:MCH-hips.flex          V0_keyed_act:hips                  
+   spine1   truth spine            V0:MCH-spine.flex         V0_keyed_act:spine                 
+   spine2   truth ribs             V0:MCH-ribs.flex          V0_keyed_act:ribs                  
+   neck     truth neck             V0:MCH-neck               V0_keyed_act:neck                  
+   head     truth head             V0:MCH-head.001           V0_keyed_act:torso                 
+   clav_L   truth shoulder.L       V0:DEF-shoulder.L         V0_keyed_act:shoulder.L            
+   uarm_L   truth upper_arm.L      V0:upper_arm.L            V0_keyed_act:ribs                  
+   hand_L   truth hand.L           V0:DEF-hand.L             V0_keyed_act:hand_ik.L             
+   thigh_L  truth thigh.L          V0:thigh.L                V0_keyed_act:torso                 
+   shin_L   truth shin.L           V0:DEF-shin.L.01          V0_keyed_act:foot_ik.L             
+   foot_L   truth foot.L           V0:DEF-foot.L             V0_keyed_act:foot_ik.L             
+   toe_L    truth toe.L            V0:DEF-toe.L              V0_keyed_act:toe.L                 
+   clav_R   truth shoulder.R       V0:DEF-shoulder.R         V0_keyed_act:shoulder.R            
+   uarm_R   truth upper_arm.R      V0:upper_arm.R            V0_keyed_act:torso                 
+   farm_R   truth forearm.R        V0:DEF-forearm.R.01       V0_keyed_act:shoulder.R            
+   hand_R   truth hand.R           V0:DEF-hand.R             V0_keyed_act:hand_ik.R             
+   thigh_R  truth thigh.R          V0:thigh.R                V0_keyed_act:torso                 
+   shin_R   truth shin.R           V0:DEF-shin.R.01          V0_keyed_act:foot_ik.R             
+   foot_R   truth foot.R           V0:DEF-foot.R             V0_keyed_act:foot_ik.R             
+   toe_R    truth toe.R            V0:DEF-toe.R              V0_keyed_act:toe.R                 
+sky V0 -> V0_keyed_sel
+   neck     truth neck             V0:neck                   V0_keyed_sel:chest                 
+sky V0 -> V0_keyed_act
+cartoon truth controls not keyed: ['foot.L', 'foot.R', 'forearm.L', 'forearm.R', 'hand.L', 'hand.R', 'shin.L', 'shin.R', 'thigh.L', 'thigh.R', 'upper_arm.L', 'upper_arm.R']
+sky truth not keyed: []  not in a selection set: ['neck']
+sky candidates 129 keyed 61 in sets 59 keyed but no shape: []
+rain: keyed bones 218 truth controls keyed: [] example keyed: ['ACT-Cheek_Inner.L', 'ACT-Cheek_Inner.R', 'ACT-Cheek_Outer.L', 'ACT-Cheek_Outer.R', 'ACT-Eyelid_Lower.L', 'ACT-Eyelid_Lower.R', 'ACT-Eyering_Lower.R', 'ACT-Sneer.L', 'ACT-Sneer.R', 'BB-Cheek_2_1.L']

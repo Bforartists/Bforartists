@@ -1,0 +1,125 @@
+{
+ "schema": 1,
+ "engine": "rigify",
+ "subject": "head_stylized",
+ "file": "rigs/rigify__head_stylized.blend",
+ "rig_object": "RIG Head - Stylized",
+ "joint_list": "head",
+ "joints": {
+  "chest": {
+   "bone": "DEF-spine.003",
+   "note": "chest stub",
+   "fk": {
+    "primary": "spine.003",
+    "valid": [
+     "root"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "root:YZ"
+    ],
+    "verified": {
+     "spine.003": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "neck": {
+   "bone": "DEF-spine.004",
+   "note": "",
+   "fk": {
+    "primary": "neck",
+    "valid": [
+     "root"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "root:XYZ",
+     "tweak_spine.004:Y"
+    ],
+    "partial": [
+     "tweak_spine.004"
+    ],
+    "verified": {
+     "neck": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "neck2": {
+   "bone": "DEF-spine.005",
+   "note": "no control of its own",
+   "fk": {
+    "primary": null,
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "tweak_spine.005"
+    ],
+    "sweep_added": [
+     "tweak_spine.005:Y"
+    ],
+    "verified": {}
+   }
+  },
+  "head": {
+   "bone": "DEF-spine.006",
+   "note": "",
+   "fk": {
+    "primary": "head",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "head": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   }
+  },
+  "jaw": {
+   "bone": "DEF-jaw",
+   "note": "jaw_master hinges at the ear line, `jaw` is the secondary chin control",
+   "fk": {
+    "primary": "jaw_master",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "root",
+     "jaw"
+    ],
+    "sweep_added": [
+     "root:Y",
+     "jaw:Z"
+    ],
+    "verified": {
+     "jaw_master": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "Y"
+     }
+    }
+   },
+   "pivot": "tail",
+   "upstream": []
+  }
+ },
+ "body": {
+  "primary": null,
+  "note": "no torso; the chest stub control is the lowest control"
+ },
+ "ik_limbs": {},
+ "switches": [],
+ "ik_limb_checks": {},
+ "verification": {
+  "method": "posing check code/verify_truth2.py (rotate 0.2 rad, IK ends/poles translate 0.05) plus sweep of every visible control; see ENGINE_REPORT.md",
+  "sweep_added": 6
+ }
+}

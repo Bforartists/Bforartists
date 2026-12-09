@@ -1,0 +1,89 @@
+rig rigify height 1.963 m; per channel: abs ratio / pivot mm / axis_dot ; parent(twin-skipped)=
+
+== hips  bone DEF-spine  truth ctrl hips  parent(test) None  tracked parent None  head z 1.010
+  hips                   st0 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 1.00/220.1/1.00 rel 1.00/220.1 par 0.00 ; ch1 abs 1.00/215.2/1.00 rel 1.00/215.2 par 0.00 ; ch2 abs 1.00/ 46.4/1.00 rel 1.00/ 46.4 par 0.00
+  hips                   st1 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 1.00/220.1/1.00 rel 1.00/220.1 par 0.00 ; ch1 abs 1.00/215.2/1.00 rel 1.00/215.2 par 0.00 ; ch2 abs 1.00/ 46.4/1.00 rel 1.00/ 46.4 par 0.00
+  root                   st0 shape=1 vis=1 unl=3 head_z=0.000 | ch0 abs 1.00/1011.4/1.00 rel 1.00/1011.4 par 0.00 ; ch1 abs 1.00/1009.9/1.00 rel 1.00/1009.9 par 0.00 ; ch2 abs 1.00/ 55.2/1.00 rel 1.00/ 55.2 par 0.00
+  root                   st1 shape=1 vis=1 unl=3 head_z=0.000 | ch0 abs 1.00/1011.4/1.00 rel 1.00/1011.4 par 0.00 ; ch1 abs 1.00/1009.9/1.00 rel 1.00/1009.9 par 0.00 ; ch2 abs 1.00/ 55.2/1.00 rel 1.00/ 55.2 par 0.00
+  spine_fk               st0 shape=1 vis=1 unl=3 head_z=1.157 | ch0 abs 1.00/152.2/1.00 rel 1.00/152.2 par 0.00 ; ch1 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00 ; ch2 abs 1.00/152.2/1.00 rel 1.00/152.2 par 0.00
+  spine_fk               st1 shape=1 vis=1 unl=3 head_z=1.157 | ch0 abs 1.00/152.2/1.00 rel 1.00/152.2 par 0.00 ; ch1 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00 ; ch2 abs 1.00/152.2/1.00 rel 1.00/152.2 par 0.00
+  spine_fk.001           st0 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 1.00/288.3/1.00 rel 1.00/288.3 par 0.00 ; ch1 abs 1.00/ 19.6/1.00 rel 1.00/ 19.6 par 0.00 ; ch2 abs 1.00/287.6/1.00 rel 1.00/287.6 par 0.00
+  spine_fk.001           st1 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 1.00/288.3/1.00 rel 1.00/288.3 par 0.00 ; ch1 abs 1.00/ 19.6/1.00 rel 1.00/ 19.6 par 0.00 ; ch2 abs 1.00/287.6/1.00 rel 1.00/287.6 par 0.00
+  torso                  st0 shape=1 vis=1 unl=3 head_z=1.084 | ch0 abs 1.00/ 76.1/1.00 rel 1.00/ 76.1 par 0.00 ; ch1 abs 1.00/ 73.7/1.00 rel 1.00/ 73.7 par 0.00 ; ch2 abs 1.00/ 19.0/1.00 rel 1.00/ 19.0 par 0.00
+  torso                  st1 shape=1 vis=1 unl=3 head_z=1.084 | ch0 abs 1.00/ 76.1/1.00 rel 1.00/ 76.1 par 0.00 ; ch1 abs 1.00/ 73.7/1.00 rel 1.00/ 73.7 par 0.00 ; ch2 abs 1.00/ 19.0/1.00 rel 1.00/ 19.0 par 0.00
+  tweak_spine            st0 shape=1 vis=1 unl=1 head_z=1.010 | ch1 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00
+  tweak_spine            st1 shape=1 vis=1 unl=1 head_z=1.010 | ch1 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00
+
+== spine1  bone DEF-spine.001  truth ctrl None  parent(test) DEF-spine  tracked parent DEF-spine  head z 1.157
+  hips                   st0 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 0.50/136.6/1.00 rel 0.50/  7.6 par 1.00 ; ch1 abs 0.51/132.6/0.99 rel 0.50/  7.4 par 1.00 ; ch2 abs 0.99/  8.4/1.00 rel - par 1.00
+  hips                   st1 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 0.50/136.6/1.00 rel 0.50/  7.6 par 1.00 ; ch1 abs 0.51/132.6/0.99 rel 0.50/  7.4 par 1.00 ; ch2 abs 0.99/  8.4/1.00 rel - par 1.00
+  root                   st0 shape=1 vis=1 unl=3 head_z=0.000 | ch0 abs 1.00/1157.4/1.00 rel - par 1.00 ; ch1 abs 1.00/1157.3/1.00 rel - par 1.00 ; ch2 abs 1.00/ 17.2/1.00 rel - par 1.00
+  root                   st1 shape=1 vis=1 unl=3 head_z=0.000 | ch0 abs 1.00/1157.4/1.00 rel - par 1.00 ; ch1 abs 1.00/1157.3/1.00 rel - par 1.00 ; ch2 abs 1.00/ 17.2/1.00 rel - par 1.00
+  spine_fk               st0 shape=1 vis=1 unl=3 head_z=1.157 | ch0 abs - rel 1.00/  3.8 par 1.00 ; ch1 abs 0.99/  0.0/0.99 rel - par 1.00 ; ch2 abs - rel 0.99/  3.8 par 1.00
+  spine_fk               st1 shape=1 vis=1 unl=3 head_z=1.157 | ch0 abs - rel 1.00/  3.8 par 1.00 ; ch1 abs 0.99/  0.0/0.99 rel - par 1.00 ; ch2 abs - rel 0.99/  3.8 par 1.00
+  spine_fk.001           st0 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 1.00/136.6/1.00 rel - par 1.00 ; ch1 abs 1.00/  0.0/1.00 rel - par 1.00 ; ch2 abs 1.00/136.6/1.00 rel - par 1.00
+  spine_fk.001           st1 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 1.00/136.6/1.00 rel - par 1.00 ; ch1 abs 1.00/  0.0/1.00 rel - par 1.00 ; ch2 abs 1.00/136.6/1.00 rel - par 1.00
+  torso                  st0 shape=1 vis=1 unl=3 head_z=1.084 | ch0 abs 1.00/ 76.1/1.00 rel - par 1.00 ; ch1 abs 1.00/ 73.7/1.00 rel - par 1.00 ; ch2 abs 1.00/ 19.0/1.00 rel - par 1.00
+  torso                  st1 shape=1 vis=1 unl=3 head_z=1.084 | ch0 abs 1.00/ 76.1/1.00 rel - par 1.00 ; ch1 abs 1.00/ 73.7/1.00 rel - par 1.00 ; ch2 abs 1.00/ 19.0/1.00 rel - par 1.00
+  tweak_spine            st0 shape=1 vis=1 unl=1 head_z=1.010 | ch1 abs - rel 1.00/  0.0 par 1.00
+  tweak_spine            st1 shape=1 vis=1 unl=1 head_z=1.010 | ch1 abs - rel 1.00/  0.0 par 1.00
+  tweak_spine.001        st0 shape=1 vis=1 unl=1 head_z=1.157 | ch1 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00
+  tweak_spine.001        st1 shape=1 vis=1 unl=1 head_z=1.157 | ch1 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00
+
+== spine2  bone DEF-spine.002  truth ctrl None  parent(test) DEF-spine.001  tracked parent DEF-spine.001  head z 1.293
+  chest                  st0 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 0.50/  0.0/1.00 rel 0.50/  0.0 par 0.00 ; ch1 abs 0.50/  0.0/1.00 rel 0.50/  0.0 par 0.00 ; ch2 abs 0.25/  0.0/1.00 rel 0.25/  0.0 par 0.00
+  chest                  st1 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 0.50/  0.0/1.00 rel 0.50/  0.0 par 0.00 ; ch1 abs 0.50/  0.0/1.00 rel 0.50/  0.0 par 0.00 ; ch2 abs 0.25/  0.0/1.00 rel 0.25/  0.0 par 0.00
+  hips                   st0 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs - rel 0.50/  1.7 par 0.50 ; ch1 abs - rel 0.51/  1.7 par 0.51 ; ch2 abs 0.25/  0.0/1.00 rel 0.75/  0.3 par 0.99
+  hips                   st1 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs - rel 0.50/  1.7 par 0.50 ; ch1 abs - rel 0.51/  1.7 par 0.51 ; ch2 abs 0.25/  0.0/1.00 rel 0.75/  0.3 par 0.99
+  root                   st0 shape=1 vis=1 unl=3 head_z=0.000 | ch0 abs 1.00/1292.9/1.00 rel - par 1.00 ; ch1 abs 1.00/1292.9/1.00 rel - par 1.00 ; ch2 abs 1.00/  0.4/1.00 rel - par 1.00
+  root                   st1 shape=1 vis=1 unl=3 head_z=0.000 | ch0 abs 1.00/1292.9/1.00 rel - par 1.00 ; ch1 abs 1.00/1292.9/1.00 rel - par 1.00 ; ch2 abs 1.00/  0.4/1.00 rel - par 1.00
+  spine_fk               st0 shape=1 vis=1 unl=3 head_z=1.157 | ch1 abs - rel 0.99/  0.0 par 0.99
+  spine_fk               st1 shape=1 vis=1 unl=3 head_z=1.157 | ch1 abs - rel 0.99/  0.0 par 0.99
+  spine_fk.001           st0 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs - rel 1.00/  3.4 par 1.00 ; ch1 abs 0.49/  0.0/0.99 rel 0.52/  0.0 par 1.00 ; ch2 abs - rel 0.99/  3.4 par 1.00
+  spine_fk.001           st1 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs - rel 1.00/  3.4 par 1.00 ; ch1 abs 0.49/  0.0/0.99 rel 0.52/  0.0 par 1.00 ; ch2 abs - rel 0.99/  3.4 par 1.00
+  spine_fk.002           st0 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00 ; ch1 abs 0.50/  0.0/1.00 rel 0.50/  0.0 par 0.00 ; ch2 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00
+  spine_fk.002           st1 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00 ; ch1 abs 0.50/  0.0/1.00 rel 0.50/  0.0 par 0.00 ; ch2 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00
+  torso                  st0 shape=1 vis=1 unl=3 head_z=1.084 | ch0 abs 1.00/212.3/1.00 rel - par 1.00 ; ch1 abs 1.00/209.3/1.00 rel - par 1.00 ; ch2 abs 1.00/ 35.8/1.00 rel - par 1.00
+  torso                  st1 shape=1 vis=1 unl=3 head_z=1.084 | ch0 abs 1.00/212.3/1.00 rel - par 1.00 ; ch1 abs 1.00/209.3/1.00 rel - par 1.00 ; ch2 abs 1.00/ 35.8/1.00 rel - par 1.00
+  tweak_spine.001        st0 shape=1 vis=1 unl=1 head_z=1.157 | ch1 abs - rel 1.00/  0.0 par 1.00
+  tweak_spine.001        st1 shape=1 vis=1 unl=1 head_z=1.157 | ch1 abs - rel 1.00/  0.0 par 1.00
+  tweak_spine.002        st0 shape=1 vis=1 unl=1 head_z=1.293 | ch1 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00
+  tweak_spine.002        st1 shape=1 vis=1 unl=1 head_z=1.293 | ch1 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00
+
+== spine3  bone DEF-spine.003  truth ctrl chest  parent(test) DEF-spine.002  tracked parent DEF-spine.002  head z 1.466
+  chest                  st0 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 1.00/ 86.5/1.00 rel 0.50/  2.2 par 0.50 ; ch1 abs 1.00/ 86.4/1.00 rel 0.50/  2.2 par 0.50 ; ch2 abs 1.00/  2.8/1.00 rel 0.75/  0.0 par 0.25
+  chest                  st1 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 1.00/ 86.5/1.00 rel 0.50/  2.2 par 0.50 ; ch1 abs 1.00/ 86.4/1.00 rel 0.50/  2.2 par 0.50 ; ch2 abs 1.00/  2.8/1.00 rel 0.75/  0.0 par 0.25
+  hips                   st0 shape=1 vis=1 unl=3 head_z=1.293 | ch2 abs - rel 0.25/  0.0 par 0.25
+  hips                   st1 shape=1 vis=1 unl=3 head_z=1.293 | ch2 abs - rel 0.25/  0.0 par 0.25
+  root                   st0 shape=1 vis=1 unl=3 head_z=0.000 | ch0 abs 1.00/1465.7/1.00 rel - par 1.00 ; ch1 abs 1.00/1465.7/1.00 rel - par 1.00 ; ch2 abs 1.00/  5.9/1.00 rel - par 1.00
+  root                   st1 shape=1 vis=1 unl=3 head_z=0.000 | ch0 abs 1.00/1465.7/1.00 rel - par 1.00 ; ch1 abs 1.00/1465.7/1.00 rel - par 1.00 ; ch2 abs 1.00/  5.9/1.00 rel - par 1.00
+  spine_fk.001           st0 shape=1 vis=1 unl=3 head_z=1.293 | ch1 abs - rel 0.49/  0.0 par 0.49
+  spine_fk.001           st1 shape=1 vis=1 unl=3 head_z=1.293 | ch1 abs - rel 0.49/  0.0 par 0.49
+  spine_fk.002           st0 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 1.00/172.9/1.00 rel - par 1.00 ; ch1 abs 1.00/  0.0/1.00 rel 0.50/  0.0 par 0.50 ; ch2 abs 1.00/172.9/1.00 rel - par 1.00
+  spine_fk.002           st1 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 1.00/172.9/1.00 rel - par 1.00 ; ch1 abs 1.00/  0.0/1.00 rel 0.50/  0.0 par 0.50 ; ch2 abs 1.00/172.9/1.00 rel - par 1.00
+  spine_fk.003           st0 shape=1 vis=1 unl=3 head_z=1.466 | ch0 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00 ; ch1 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00 ; ch2 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00
+  spine_fk.003           st1 shape=1 vis=1 unl=3 head_z=1.466 | ch0 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00 ; ch1 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00 ; ch2 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00
+  torso                  st0 shape=1 vis=1 unl=3 head_z=1.084 | ch0 abs 1.00/383.3/1.00 rel - par 1.00 ; ch1 abs 1.00/382.1/1.00 rel - par 1.00 ; ch2 abs 1.00/ 30.3/1.00 rel - par 1.00
+  torso                  st1 shape=1 vis=1 unl=3 head_z=1.084 | ch0 abs 1.00/383.3/1.00 rel - par 1.00 ; ch1 abs 1.00/382.1/1.00 rel - par 1.00 ; ch2 abs 1.00/ 30.3/1.00 rel - par 1.00
+  tweak_spine.002        st0 shape=1 vis=1 unl=1 head_z=1.293 | ch1 abs - rel 1.00/  0.0 par 1.00
+  tweak_spine.002        st1 shape=1 vis=1 unl=1 head_z=1.293 | ch1 abs - rel 1.00/  0.0 par 1.00
+  tweak_spine.003        st0 shape=1 vis=1 unl=1 head_z=1.466 | ch1 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00
+  tweak_spine.003        st1 shape=1 vis=1 unl=1 head_z=1.466 | ch1 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00
+
+== neck  bone DEF-spine.004  truth ctrl neck  parent(test) DEF-spine.003  tracked parent DEF-spine.003  head z 1.658
+  chest                  st0 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 0.50/558.0/1.00 rel 0.50/  9.6 par 1.00 ; ch1 abs 0.50/557.8/1.00 rel 0.50/  9.6 par 1.00 ; ch2 abs 0.50/ 16.5/1.00 rel 0.50/  0.3 par 1.00
+  chest                  st1 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 1.00/279.0/1.00 rel - par 1.00 ; ch1 abs 1.00/278.9/1.00 rel - par 1.00 ; ch2 abs 1.00/  8.3/1.00 rel - par 1.00
+  neck                   st0 shape=1 vis=1 unl=3 head_z=1.658 | ch0 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00 ; ch1 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00 ; ch2 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00
+  neck                   st1 shape=1 vis=1 unl=3 head_z=1.658 | ch0 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00 ; ch1 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00 ; ch2 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00
+  root                   st0 shape=1 vis=1 unl=3 head_z=0.000 | ch0 abs 1.00/1658.3/1.00 rel - par 1.00 ; ch1 abs 1.00/1658.2/1.00 rel - par 1.00 ; ch2 abs 1.00/ 11.4/1.00 rel - par 1.00
+  root                   st1 shape=1 vis=1 unl=3 head_z=0.000 | ch0 abs 1.00/1658.3/1.00 rel - par 1.00 ; ch1 abs 1.00/1658.2/1.00 rel - par 1.00 ; ch2 abs 1.00/ 11.4/1.00 rel - par 1.00
+  spine_fk.002           st0 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 0.50/730.9/1.00 rel 0.50/  9.6 par 1.00 ; ch1 abs 0.50/  1.3/1.00 rel 0.50/  0.0 par 1.00 ; ch2 abs 0.50/730.9/1.00 rel 0.50/  9.6 par 1.00
+  spine_fk.002           st1 shape=1 vis=1 unl=3 head_z=1.293 | ch0 abs 1.00/365.5/1.00 rel - par 1.00 ; ch1 abs 1.00/  0.6/1.00 rel - par 1.00 ; ch2 abs 1.00/365.5/1.00 rel - par 1.00
+  spine_fk.003           st0 shape=1 vis=1 unl=3 head_z=1.466 | ch0 abs 0.50/385.1/1.00 rel 0.50/  9.6 par 1.00 ; ch1 abs 0.50/  0.0/1.00 rel 0.50/  0.0 par 1.00 ; ch2 abs 0.50/385.1/1.00 rel 0.50/  9.6 par 1.00
+  spine_fk.003           st1 shape=1 vis=1 unl=3 head_z=1.466 | ch0 abs 1.00/192.6/1.00 rel - par 1.00 ; ch1 abs 1.00/  0.0/1.00 rel - par 1.00 ; ch2 abs 1.00/192.6/1.00 rel - par 1.00
+  torso                  st0 shape=1 vis=1 unl=3 head_z=1.084 | ch0 abs 1.00/575.1/1.00 rel - par 1.00 ; ch1 abs 1.00/574.6/1.00 rel - par 1.00 ; ch2 abs 1.00/ 24.8/1.00 rel - par 1.00
+  torso                  st1 shape=1 vis=1 unl=3 head_z=1.084 | ch0 abs 1.00/575.1/1.00 rel - par 1.00 ; ch1 abs 1.00/574.6/1.00 rel - par 1.00 ; ch2 abs 1.00/ 24.8/1.00 rel - par 1.00
+  tweak_spine.003        st0 shape=1 vis=1 unl=1 head_z=1.466 | ch1 abs - rel 1.00/  0.0 par 1.00
+  tweak_spine.003        st1 shape=1 vis=1 unl=1 head_z=1.466 | ch1 abs - rel 1.00/  0.0 par 1.00
+  tweak_spine.004        st0 shape=1 vis=1 unl=1 head_z=1.658 | ch1 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00
+  tweak_spine.004        st1 shape=1 vis=1 unl=1 head_z=1.658 | ch1 abs 1.00/  0.0/1.00 rel 1.00/  0.0 par 0.00

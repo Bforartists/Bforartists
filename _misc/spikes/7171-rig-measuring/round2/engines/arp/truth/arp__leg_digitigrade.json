@@ -1,0 +1,241 @@
+{
+ "schema": 1,
+ "engine": "arp",
+ "subject": "leg_digitigrade",
+ "file": "rigs/arp__leg_digitigrade.blend",
+ "rig_object": "ARP RIG LEG Digitigrade",
+ "joint_list": "leg_digitigrade",
+ "joints": {
+  "leg_L_thigh": {
+   "bone": "thigh_twist.l",
+   "note": "IK route: no own control",
+   "fk": {
+    "primary": "c_thigh_fk.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "c_foot_ik.l[ik_fk_switch]": 1
+    },
+    "verified": {
+     "c_thigh_fk.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [
+     "c_foot_01.l"
+    ],
+    "partial": [
+     "c_thigh_ik.l"
+    ],
+    "reject": [],
+    "switches": {
+     "c_foot_ik.l[ik_fk_switch]": 0
+    },
+    "verified": {
+     "c_thigh_ik.l": {
+      "claimed_as": "partial",
+      "passes": true,
+      "axes_ok": "Y",
+      "all_free_axes_ok": true
+     }
+    }
+   }
+  },
+  "leg_L_shin": {
+   "bone": "leg_stretch.l",
+   "note": "IK route: no own control",
+   "fk": {
+    "primary": "c_leg_fk.l",
+    "valid": [],
+    "partial": [
+     "c_thigh_fk.l"
+    ],
+    "reject": [],
+    "switches": {
+     "c_foot_ik.l[ik_fk_switch]": 1
+    },
+    "verified": {
+     "c_leg_fk.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "Z",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "leg_L_foot": {
+   "bone": "foot.l",
+   "note": "",
+   "fk": {
+    "primary": "c_foot_fk.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "c_foot_ik.l[ik_fk_switch]": 1
+    },
+    "verified": {
+     "c_foot_fk.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": {
+    "primary": "c_foot_ik.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "c_foot_ik.l[ik_fk_switch]": 0
+    },
+    "verified": {
+     "c_foot_ik.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   }
+  },
+  "leg_L_toe": {
+   "bone": "c_toes_middle1.l",
+   "note": "no single toe bone: five finger-like toe chains (as leg_single). The middle toe's first segment stands for the group",
+   "fk": {
+    "primary": "c_toes_fk.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "c_foot_ik.l[ik_fk_switch]": 1
+    },
+    "verified": {
+     "c_toes_fk.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": {
+    "primary": "c_toes_ik.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "c_foot_ik.l[ik_fk_switch]": 0
+    },
+    "verified": {
+     "c_toes_ik.l": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   }
+  }
+ },
+ "body": {
+  "primary": null,
+  "also": [],
+  "note": "a leg alone has no torso"
+ },
+ "ik_limbs": {
+  "leg_L": {
+   "end": "c_foot_ik.l",
+   "pole": "c_leg_pole.l",
+   "root": "c_thigh_ik.l",
+   "end_bone": "foot.l",
+   "chain": [
+    "thigh_twist.l",
+    "leg_stretch.l"
+   ],
+   "switches": {
+    "c_foot_ik.l[ik_fk_switch]": 0
+   }
+  }
+ },
+ "switches": [
+  {
+   "limb": "leg_L",
+   "kind": "ik_fk",
+   "bone": "c_foot_ik.l",
+   "prop": "ik_fk_switch",
+   "ik_value": 0,
+   "fk_value": 1,
+   "default": 0,
+   "source": "driver variable of the IK/FK influences"
+  },
+  {
+   "limb": "leg_L",
+   "kind": "stretch",
+   "bone": "c_foot_ik.l",
+   "prop": "auto_stretch",
+   "source": "custom property"
+  },
+  {
+   "limb": "leg_L",
+   "kind": "stretch",
+   "bone": "c_foot_ik.l",
+   "prop": "stretch_length",
+   "source": "custom property"
+  },
+  {
+   "limb": "leg_L",
+   "kind": "stretch",
+   "bone": "c_foot_ik.l",
+   "prop": "fix_roll",
+   "source": "custom property"
+  },
+  {
+   "limb": "leg_L",
+   "kind": "parent",
+   "bone": "c_leg_pole.l",
+   "prop": "pole_parent",
+   "source": "custom property"
+  }
+ ],
+ "ik_limb_checks": {
+  "leg_L|end": {
+   "ctrl": "c_foot_ik.l",
+   "passes": true,
+   "best_axis": {
+    "axis": "X",
+    "end_moves_ratio": 1.0,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.105,
+    "ok": true
+   }
+  },
+  "leg_L|pole": {
+   "ctrl": "c_leg_pole.l",
+   "passes": true,
+   "best_axis": {
+    "axis": "Z",
+    "end_moves_ratio": 0.0,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.113,
+    "ok": true
+   }
+  }
+ },
+ "verification": {
+  "method": "code/verify_truth.py: rotate the control 0.2 rad about each free local axis, switches as stated; turns >=0.8..1.25 of the angle, head within 8 % of height of the axis, deform ancestors < 0.1; IK limbs: translate end/pole 0.05 m",
+  "disagreements": []
+ },
+ "scan_merged": "controls found by scan_valid (every control of the Main and Secondary collections posed against every joint) added: 2"
+}

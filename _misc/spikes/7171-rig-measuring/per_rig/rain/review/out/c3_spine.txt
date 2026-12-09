@@ -1,0 +1,15 @@
+DEF-Spine1 constraints (live): [['STRETCH_TO', 'Stretch To', 'STR-Spine2', 1.0]]
+DEF-Spine2 constraints (live): [['STRETCH_TO', 'Stretch To', 'STR-Spine3', 1.0]]
+DEF-Spine3 constraints (live): [['STRETCH_TO', 'Stretch To', 'STR-Spine5', 1.0]]
+FK-Spine -> DEF-Spine1: bone head z=0.821 tail z=1.013, control head z=0.911, Stretch To target STR-Spine2 z=1.013; dist(target, bone tail)=0.0000
+   channel 0 world_axis [1.0, 0.0, 0.0]: predicted 0.531 measured 0.496   all spine ratios {'DEF-Spine1': 0.496, 'DEF-Spine2': 1.0, 'DEF-Spine3': 1.0, 'DEF-Neck': 1.0}
+   channel 1 world_axis [0.0, 0.0, 1.0]: predicted 0.010 measured 0.010   all spine ratios {'DEF-Spine1': 0.01, 'DEF-Spine2': 0.011, 'DEF-Spine3': 0.108, 'DEF-Neck': 0.021}
+   channel 2 world_axis [0.0, -1.0, 0.0]: predicted 0.532 measured 0.360   all spine ratios {'DEF-Spine1': 0.36, 'DEF-Spine2': 1.0, 'DEF-Spine3': 1.003, 'DEF-Neck': 1.0}
+FK-RibCage -> DEF-Spine2: bone head z=1.013 tail z=1.158, control head z=1.085, Stretch To target STR-Spine3 z=1.158; dist(target, bone tail)=0.0000
+   channel 0 world_axis [1.0, 0.0, 0.0]: predicted 0.503 measured 0.481   all spine ratios {'DEF-Spine1': 0.0, 'DEF-Spine2': 0.481, 'DEF-Spine3': 1.0, 'DEF-Neck': 1.0}
+   channel 1 world_axis [0.0, 0.0, 1.0]: predicted 0.002 measured 0.002   all spine ratios {'DEF-Spine1': 0.0, 'DEF-Spine2': 0.002, 'DEF-Spine3': 0.108, 'DEF-Neck': 0.021}
+   channel 2 world_axis [0.0, -1.0, 0.0]: predicted 0.503 measured 0.505   all spine ratios {'DEF-Spine1': 0.0, 'DEF-Spine2': 0.505, 'DEF-Spine3': 0.996, 'DEF-Neck': 1.002}
+FK-Chest -> DEF-Spine3: bone head z=1.158 tail z=1.291, control head z=1.207, Stretch To target STR-Spine5 z=1.291; dist(target, bone tail)=0.0000
+   channel 0 world_axis [1.0, 0.0, 0.0]: predicted 0.637 measured 0.636   all spine ratios {'DEF-Spine1': 0.0, 'DEF-Spine2': 0.0, 'DEF-Spine3': 0.636, 'DEF-Neck': 1.0}
+   channel 1 world_axis [-0.0, -0.0, 1.0]: predicted 0.110 measured 0.110   all spine ratios {'DEF-Spine1': 0.0, 'DEF-Spine2': 0.0, 'DEF-Spine3': 0.11, 'DEF-Neck': 0.021}
+   channel 2 world_axis [0.0, -1.0, -0.0]: predicted 0.628 measured 0.628   all spine ratios {'DEF-Spine1': 0.0, 'DEF-Spine2': 0.0, 'DEF-Spine3': 0.628, 'DEF-Neck': 1.003}

@@ -1,0 +1,438 @@
+{
+ "schema": 1,
+ "engine": "cloudrig",
+ "subject": "hand_realistic",
+ "file": "rigs/cloudrig__hand_realistic.blend",
+ "rig_object": "CLOUD RIG Hand - Realistic",
+ "joint_list": "hand",
+ "joints": {
+  "uarm": {
+   "bone": "DEF-UpperArm_1.L",
+   "note": "stub upper arm",
+   "fk": {
+    "primary": "FK-UpperArm.L",
+    "valid": [],
+    "switches": {
+     "Properties[ik_left_arm]": 0
+    },
+    "verified": {
+     "FK-UpperArm.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "farm": {
+   "bone": "DEF-Forearm_1.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Forearm.L",
+    "valid": [],
+    "switches": {
+     "Properties[ik_left_arm]": 0
+    },
+    "verified": {
+     "FK-Forearm.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "hand": {
+   "bone": "DEF-Hand.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Hand.L",
+    "valid": [],
+    "switches": {
+     "Properties[ik_left_arm]": 0
+    },
+    "verified": {
+     "FK-Hand.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": {
+    "primary": "IK-Hand.L",
+    "valid": [],
+    "switches": {
+     "Properties[ik_left_arm]": 1
+    },
+    "verified": {
+     "IK-Hand.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   }
+  },
+  "thumb1": {
+   "bone": "DEF-Finger_Thumb1.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Finger_Thumb1.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "FK-Finger_Thumb1.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "thumb2": {
+   "bone": "DEF-Finger_Thumb2.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Finger_Thumb2.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "FK-Finger_Thumb2.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "thumb3": {
+   "bone": "DEF-Finger_Thumb3.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Finger_Thumb3.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "FK-Finger_Thumb3.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "index1": {
+   "bone": "DEF-Finger_Index1.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Finger_Index1.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "FK-Finger_Index1.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "index2": {
+   "bone": "DEF-Finger_Index2.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Finger_Index2.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "FK-Finger_Index2.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "index3": {
+   "bone": "DEF-Finger_Index3.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Finger_Index3.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "FK-Finger_Index3.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "middle1": {
+   "bone": "DEF-Finger_Middle1.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Finger_Middle1.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "FK-Finger_Middle1.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "middle2": {
+   "bone": "DEF-Finger_Middle2.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Finger_Middle2.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "FK-Finger_Middle2.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "middle3": {
+   "bone": "DEF-Finger_Middle3.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Finger_Middle3.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "FK-Finger_Middle3.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "ring1": {
+   "bone": "DEF-Finger_Ring1.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Finger_Ring1.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "FK-Finger_Ring1.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "ring2": {
+   "bone": "DEF-Finger_Ring2.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Finger_Ring2.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "FK-Finger_Ring2.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "ring3": {
+   "bone": "DEF-Finger_Ring3.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Finger_Ring3.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "FK-Finger_Ring3.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "pinky1": {
+   "bone": "DEF-Finger_Pinky1.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Finger_Pinky1.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "FK-Finger_Pinky1.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "pinky2": {
+   "bone": "DEF-Finger_Pinky2.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Finger_Pinky2.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "FK-Finger_Pinky2.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "pinky3": {
+   "bone": "DEF-Finger_Pinky3.L",
+   "note": "",
+   "fk": {
+    "primary": "FK-Finger_Pinky3.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "FK-Finger_Pinky3.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  }
+ },
+ "body": {
+  "primary": null,
+  "note": "no torso"
+ },
+ "ik_limbs": {
+  "arm_L": {
+   "end": "IK-Hand.L",
+   "pole": "POLE-Arm.L",
+   "root": null,
+   "end_bone": "DEF-Hand.L",
+   "chain": [
+    "DEF-UpperArm_1.L",
+    "DEF-Forearm_1.L"
+   ],
+   "switches": {
+    "Properties[ik_left_arm]": 1
+   }
+  }
+ },
+ "switches": [
+  {
+   "limb": "arm_L",
+   "kind": "ik_fk",
+   "bone": "Properties",
+   "prop": "ik_left_arm",
+   "ik_value": 1,
+   "fk_value": 0,
+   "default": 1,
+   "source": "driver on Copy Transforms IK influence"
+  },
+  {
+   "limb": "arm_L",
+   "kind": "stretch",
+   "bone": "Properties",
+   "prop": "ik_stretch_left_arm",
+   "default": 0,
+   "source": "drivers"
+  },
+  {
+   "limb": "arm_L",
+   "kind": "follow",
+   "bone": "Properties",
+   "prop": "ik_pole_follow_left_arm",
+   "default": 0,
+   "source": "drivers"
+  },
+  {
+   "limb": "arm_L",
+   "kind": "follow",
+   "bone": "Properties",
+   "prop": "fk_hinge_left_arm",
+   "default": 0,
+   "source": "drivers"
+  }
+ ],
+ "ik_limb_checks": {
+  "arm_L|end": {
+   "ctrl": "IK-Hand.L",
+   "passes": true,
+   "best_axis": {
+    "axis": "X",
+    "end_moves_ratio": 1.0,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 1.026,
+    "ok": true
+   }
+  },
+  "arm_L|pole": {
+   "ctrl": "POLE-Arm.L",
+   "passes": true,
+   "best_axis": {
+    "note": "bent-limb check (verify_poles.py)",
+    "axis": "X",
+    "sign": 1,
+    "end_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.369,
+    "ok": true
+   }
+  }
+ },
+ "verification": {
+  "method": "code/verify_truth.py: rotate the control 0.2 rad about each free local axis, switches as stated; turns >=0.8..1.25 of the angle, head within 8 % of height of the axis, deform ancestors < 0.1; IK limbs: translate end/pole 0.05 m",
+  "disagreements": []
+ }
+}

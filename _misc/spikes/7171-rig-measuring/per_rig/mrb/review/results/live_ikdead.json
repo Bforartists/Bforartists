@@ -1,0 +1,153 @@
+{
+ "single eval baseline (as collect) | L_armIK_FKSwitch": {
+  "jaw rot0": {
+   "tongueMid": 0.08299,
+   "tongueTip": 0.05218,
+   "jaw": 0.05,
+   "tongueRoot": 0.00927
+  },
+  "L_arm rot0": {
+   "L_arm": 0.00402,
+   "L_forearm": 0.00402
+  },
+  "L_forearm rot2": {
+   "L_forearm": 0.00402,
+   "L_arm": 0.00402
+  },
+  "L_thigh rot0": {
+   "L_thigh": 0.05,
+   "L_shin": 0.05,
+   "L_foot": 0.05,
+   "L_toe": 0.05
+  },
+  "L_shin rot0": {
+   "L_shin": 0.05,
+   "L_foot": 0.05,
+   "L_toe": 0.05,
+   "L_forearm": 0.00402
+  },
+  "head rot0": {
+   "headFin2Tip": 0.025,
+   "jaw": 0.025,
+   "headFin1Tip": 0.025,
+   "headFin1Mid": 0.025
+  },
+  "jaw rot1": {
+   "jaw": 0.05,
+   "tongueMid": 0.01668,
+   "tongueTip": 0.01105,
+   "tongueRoot": 0.00467
+  }
+ },
+ "single eval baseline (as collect) | L_legIK_FKSwitch": {
+  "jaw rot0": {
+   "tongueMid": 0.08299,
+   "tongueTip": 0.05218,
+   "jaw": 0.05,
+   "tongueRoot": 0.00927
+  },
+  "L_arm rot0": {
+   "L_indexTip": 0.05001,
+   "L_pinkyTip": 0.05001,
+   "L_ringTip": 0.05001,
+   "L_thumbMid": 0.05
+  },
+  "L_forearm rot2": {
+   "L_ringTip": 0.05,
+   "L_ringMid": 0.05,
+   "L_pinkyRoot": 0.05,
+   "L_ringRoot": 0.05
+  },
+  "L_thigh rot0": {
+   "L_foot": 0.00048,
+   "L_shin": 0.00048,
+   "L_toe": 0.00048,
+   "L_thigh": 0.00048
+  },
+  "L_shin rot0": {
+   "L_shin": 0.00048,
+   "L_foot": 0.00048,
+   "L_toe": 0.00048,
+   "L_thigh": 0.00048
+  },
+  "head rot0": {
+   "headFin2Tip": 0.025,
+   "jaw": 0.025,
+   "headFin1Tip": 0.025,
+   "headFin1Mid": 0.025
+  },
+  "jaw rot1": {
+   "jaw": 0.05,
+   "tongueMid": 0.01668,
+   "tongueTip": 0.01105,
+   "tongueRoot": 0.00467
+  }
+ },
+ "baseline after two tagged evaluations | L_armIK_FKSwitch": {
+  "jaw rot0": {
+   "tongueMid": 0.08299,
+   "tongueTip": 0.05218,
+   "jaw": 0.05,
+   "tongueRoot": 0.00927
+  },
+  "L_arm rot0": {},
+  "L_forearm rot2": {},
+  "L_thigh rot0": {
+   "L_thigh": 0.05,
+   "L_shin": 0.05,
+   "L_foot": 0.05,
+   "L_toe": 0.05
+  },
+  "L_shin rot0": {
+   "L_shin": 0.05,
+   "L_foot": 0.05,
+   "L_toe": 0.05
+  },
+  "head rot0": {
+   "headFin2Tip": 0.025,
+   "jaw": 0.025,
+   "headFin1Tip": 0.025,
+   "headFin1Mid": 0.025
+  },
+  "jaw rot1": {
+   "jaw": 0.05,
+   "tongueMid": 0.01668,
+   "tongueTip": 0.01105,
+   "tongueRoot": 0.00467
+  }
+ },
+ "baseline after two tagged evaluations | L_legIK_FKSwitch": {
+  "jaw rot0": {
+   "tongueMid": 0.08299,
+   "tongueTip": 0.05218,
+   "jaw": 0.05,
+   "tongueRoot": 0.00927
+  },
+  "L_arm rot0": {
+   "L_indexTip": 0.05001,
+   "L_pinkyTip": 0.05001,
+   "L_ringTip": 0.05001,
+   "L_thumbMid": 0.05
+  },
+  "L_forearm rot2": {
+   "L_ringTip": 0.05,
+   "L_ringMid": 0.05,
+   "L_pinkyRoot": 0.05,
+   "L_ringRoot": 0.05
+  },
+  "L_thigh rot0": {},
+  "L_shin rot0": {},
+  "head rot0": {
+   "headFin2Tip": 0.025,
+   "jaw": 0.025,
+   "headFin1Tip": 0.025,
+   "headFin1Mid": 0.025
+  },
+  "jaw rot1": {
+   "jaw": 0.05,
+   "tongueMid": 0.01668,
+   "tongueTip": 0.01105,
+   "tongueRoot": 0.00467
+  }
+ }
+}

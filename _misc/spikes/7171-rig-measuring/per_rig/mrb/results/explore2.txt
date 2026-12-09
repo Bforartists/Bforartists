@@ -1,0 +1,344 @@
+===== sky
+ MISS hips     bone hips               truth torso              measured hips
+      hips               st1 nm 13 nall 35 nout  6 car1 piv  0.0mm dof3 mix0 shape1 dep2 r1.00 
+      hips_master        st1 nm 13 nall 36 nout  6 car1 piv  0.0mm dof3 mix0 shape0 dep1 r1.00 
+      master             st0 nm 54 nall147 nout 47 car1 piv  0.6mm dof1 mix1 shape1 dep0 r1.00 
+      master             st1 nm 54 nall147 nout 47 car1 piv  0.6mm dof1 mix1 shape1 dep0 r1.00 
+      hips               st0 nm  7 nall 27 nout  0 car0 piv  0.0mm dof3 mix0 shape1 dep2 r1.00 
+      hips_master        st9 nm  7 nall 28 nout  0 car0 piv  0.0mm dof3 mix0 shape0 dep1 r1.00 
+      hips_point         st0 nm  7 nall 29 nout  0 car0 piv  0.0mm dof3 mix0 shape0 dep3 r1.00 
+===== rigify
+ MISS hips     bone DEF-spine          truth hips               measured torso
+      torso              st0 nm178 nall670 nout171 car1 piv 73.7mm dof3 mix0 shape1 dep1 r1.00 
+      torso              st1 nm182 nall670 nout175 car1 piv 73.7mm dof3 mix0 shape1 dep1 r1.00 
+      root               st0 nm182 nall706 nout175 car1 piv 55.2mm dof1 mix1 shape1 dep0 r1.00 
+      root               st1 nm182 nall706 nout175 car1 piv 55.2mm dof1 mix1 shape1 dep0 r1.00 
+      tweak_spine        st0 nm 20 nall 75 nout 19 car0 piv  0.0mm dof1 mix0 shape1 dep6 r1.00 
+      tweak_spine        st1 nm 24 nall 79 nout 23 car0 piv  0.0mm dof1 mix0 shape1 dep6 r1.00 
+      spine_fk.001       st0 nm 24 nall 86 nout 21 car0 piv 19.6mm dof1 mix1 shape1 dep3 r1.00 
+ MISS spine1   bone DEF-spine.001      truth None               measured root
+      root               st0 nm182 nall706 nout176 car1 piv 17.2mm dof1 mix1 shape1 dep0 r1.00 
+      root               st1 nm182 nall706 nout176 car1 piv 17.2mm dof1 mix1 shape1 dep0 r1.00 
+      torso              st0 nm178 nall670 nout172 car1 piv 73.7mm dof3 mix0 shape1 dep1 r1.00 
+      torso              st1 nm182 nall670 nout176 car1 piv 73.7mm dof3 mix0 shape1 dep1 r1.00 
+      tweak_spine.001    st0 nm  2 nall  3 nout  1 car0 piv  0.0mm dof1 mix0 shape1 dep6 r1.00 
+      tweak_spine.001    st1 nm  2 nall  3 nout  1 car0 piv  0.0mm dof1 mix0 shape1 dep6 r1.00 
+      spine_fk           st0 nm 22 nall 80 nout 21 car0 piv  0.0mm dof1 mix1 shape1 dep5 r0.99 
+ MISS spine2   bone DEF-spine.002      truth None               measured spine_fk.002
+      spine_fk.002       st1 nm156 nall579 nout151 car1 piv  0.0mm dof2 mix1 shape1 dep3 r1.00 
+      root               st0 nm182 nall706 nout177 car1 piv  0.4mm dof1 mix1 shape1 dep0 r1.00 
+      root               st1 nm182 nall706 nout177 car1 piv  0.4mm dof1 mix1 shape1 dep0 r1.00 
+      torso              st0 nm176 nall666 nout171 car1 piv 35.8mm dof1 mix1 shape1 dep1 r1.00 
+      torso              st1 nm182 nall670 nout177 car1 piv 35.8mm dof1 mix1 shape1 dep1 r1.00 
+      spine_fk.002       st0 nm156 nall583 nout151 car0 piv  0.0mm dof2 mix1 shape1 dep3 r1.00 
+      tweak_spine.002    st0 nm  2 nall  3 nout  1 car0 piv  0.0mm dof1 mix0 shape1 dep5 r1.00 
+ MISS spine3   bone DEF-spine.003      truth chest              measured spine_fk.003
+      spine_fk.003       st1 nm154 nall573 nout150 car1 piv  0.0mm dof3 mix0 shape1 dep5 r1.00 
+      spine_fk.002       st1 nm156 nall579 nout152 car1 piv  0.0mm dof1 mix1 shape1 dep3 r1.00 
+      root               st0 nm182 nall706 nout178 car1 piv  5.9mm dof1 mix1 shape1 dep0 r1.00 
+      root               st1 nm182 nall706 nout178 car1 piv  5.9mm dof1 mix1 shape1 dep0 r1.00 
+      torso              st0 nm176 nall666 nout172 car1 piv 30.3mm dof1 mix1 shape1 dep1 r1.00 
+      torso              st1 nm182 nall670 nout178 car1 piv 30.3mm dof1 mix1 shape1 dep1 r1.00 
+      spine_fk.003       st0 nm154 nall577 nout150 car0 piv  0.0mm dof3 mix0 shape1 dep5 r1.00 
+===== mixamo
+===== cartoon
+ MISS hips     bone DEF-hips           truth hips               measured MCH-hips.flex
+      MCH-hips.flex      st0 nm 26 nall 70 nout  9 car1 piv  0.0mm dof1 mix1 shape0 dep4 r1.00 
+      MCH-hips.flex      st1 nm 30 nall 82 nout 13 car1 piv  0.0mm dof1 mix1 shape0 dep4 r1.00 
+      hips               st1 nm 30 nall 86 nout 13 car1 piv  0.0mm dof1 mix1 shape1 dep2 r1.00 <== TRUTH
+      hips               st0 nm 67 nall172 nout 50 car1 piv  0.0mm dof1 mix1 shape1 dep2 r1.00 <== TRUTH
+      MCH-sub_hips       st1 nm 30 nall 90 nout 13 car1 piv114.9mm dof2 mix1 shape0 dep3 r1.00 
+      MCH-sub_hips       st0 nm 67 nall171 nout 50 car1 piv114.9mm dof2 mix1 shape0 dep3 r1.00 
+      torso              st0 nm 67 nall175 nout 50 car1 piv 89.5mm dof1 mix1 shape1 dep1 r1.00 
+ MISS spine1   bone DEF-spine          truth spine              measured MCH-spine.flex
+      MCH-spine.flex     st0 nm 42 nall103 nout 41 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      MCH-sub_spine      st0 nm 42 nall105 nout 41 car1 piv  0.0mm dof3 mix0 shape0 dep4 r1.00 
+      spine              st0 nm 42 nall106 nout 41 car1 piv  0.0mm dof3 mix0 shape1 dep3 r1.00 <== TRUTH
+      MCH-par_spine      st2 nm 42 nall107 nout 41 car1 piv  0.0mm dof3 mix0 shape0 dep2 r1.00 
+      torso              st0 nm 67 nall175 nout 66 car1 piv  0.0mm dof3 mix0 shape1 dep1 r1.00 
+      MCH-spine.flex     st1 nm 31 nall 87 nout 30 car1 piv133.5mm dof3 mix0 shape0 dep6 r1.00 
+      MCH-sub_spine      st1 nm 31 nall 89 nout 30 car1 piv133.0mm dof3 mix0 shape0 dep4 r1.00 
+ MISS spine2   bone DEF-ribs           truth ribs               measured MCH-ribs.flex
+      MCH-ribs.flex      st0 nm 40 nall 95 nout 39 car1 piv  0.0mm dof3 mix0 shape0 dep8 r1.00 
+      MCH-ribs.flex      st1 nm 61 nall226 nout 60 car1 piv  0.0mm dof1 mix1 shape0 dep8 r1.00 
+      ribs               st1 nm 61 nall229 nout 60 car1 piv  0.0mm dof1 mix1 shape1 dep2 r1.00 <== TRUTH
+      MCH-sub_ribs       st0 nm 42 nall108 nout 41 car1 piv 65.7mm dof3 mix0 shape0 dep3 r1.00 
+      ribs               st0 nm 42 nall109 nout 41 car1 piv 65.6mm dof3 mix0 shape1 dep2 r1.00 <== TRUTH
+      torso              st0 nm 67 nall175 nout 66 car1 piv131.7mm dof3 mix0 shape1 dep1 r1.00 
+      MCH-sub_ribs       st1 nm 92 nall307 nout 91 car1 piv 30.2mm dof1 mix1 shape0 dep3 r1.00 
+ MISS neck     bone DEF-neck           truth neck               measured MCH-neck
+      MCH-neck           st0 nm 29 nall 38 nout 28 car1 piv  0.0mm dof3 mix0 shape0 dep5 r1.00 
+      MCH-neck           st1 nm 29 nall 38 nout 28 car1 piv  0.0mm dof3 mix0 shape0 dep5 r1.00 
+      MCH-neck.child     st0 nm 29 nall 40 nout 28 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      neck               st0 nm 29 nall 41 nout 28 car1 piv  0.0mm dof3 mix0 shape1 dep5 r1.00 <== TRUTH
+      head               st1 nm 29 nall 44 nout 28 car1 piv  0.0mm dof3 mix0 shape1 dep2 r1.00 
+      MCH-head.socket2   st1 nm 29 nall 45 nout 28 car1 piv  0.0mm dof3 mix0 shape0 dep1 r1.00 
+      MCH-head.socket1   st9 nm 29 nall 46 nout 28 car1 piv  0.0mm dof3 mix0 shape0 dep4 r1.00 
+ MISS head     bone DEF-head           truth head               measured MCH-head.001
+      MCH-head.001       st0 nm 28 nall 33 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep5 r1.00 
+      MCH-head.001       st1 nm 28 nall 33 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep5 r1.00 
+      MCH-head           st0 nm 28 nall 35 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep3 r1.00 
+      MCH-ribs.flex      st0 nm 40 nall 95 nout 12 car1 piv 14.0mm dof1 mix1 shape0 dep8 r1.00 
+      torso              st0 nm 67 nall175 nout 39 car1 piv 16.2mm dof1 mix1 shape1 dep1 r1.00 
+      root               st0 nm121 nall382 nout 93 car1 piv 11.5mm dof1 mix1 shape1 dep0 r1.00 
+      MCH-head           st1 nm 29 nall 40 nout  1 car1 piv 40.8mm dof3 mix0 shape0 dep3 r1.00 
+ MISS clav_L   bone DEF-shoulder.L     truth shoulder.L         measured DEF-shoulder.L
+      DEF-shoulder.L     st0 nm  1 nall  1 nout  0 car1 piv  0.0mm dof2 mix0 shape0 dep5 r1.00 
+      DEF-shoulder.L     st1 nm  1 nall  1 nout  0 car1 piv  0.0mm dof2 mix0 shape0 dep5 r1.00 
+      shoulder.L         st0 nm  5 nall 22 nout  4 car1 piv  0.0mm dof2 mix0 shape1 dep4 r1.00 <== TRUTH
+      shoulder.L         st1 nm 30 nall108 nout 29 car1 piv  0.0mm dof2 mix0 shape1 dep4 r1.00 <== TRUTH
+      MCH-ribs.flex      st1 nm 92 nall305 nout 91 car1 piv 54.4mm dof3 mix0 shape0 dep8 r1.00 
+      MCH-sub_ribs       st1 nm 92 nall307 nout 91 car1 piv 50.1mm dof3 mix0 shape0 dep3 r1.00 
+      ribs               st1 nm 92 nall308 nout 91 car1 piv 54.4mm dof3 mix0 shape1 dep2 r1.00 
+ MISS farm_L   bone DEF-forearm.L.01   truth forearm.L          measured DEF-forearm.L.01
+      DEF-forearm.L.01   st0 nm  1 nall  1 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep7 r1.00 
+      DEF-forearm.L.01   st1 nm  1 nall  1 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep7 r1.00 
+      forearm.L          st1 nm 27 nall 93 nout 26 car1 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 <== TRUTH
+      forearm.L          st13 nm 27 nall 93 nout 26 car1 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 <== TRUTH
+      upper_arm.L        st1 nm 28 nall 97 nout 27 car1 piv  0.0mm dof1 mix1 shape1 dep3 r1.00 
+      upper_arm.L        st13 nm 28 nall 97 nout 27 car1 piv  0.0mm dof1 mix1 shape1 dep3 r1.00 
+      MCH-upper_arm.L.socket2 st1 nm 28 nall100 nout 27 car1 piv  0.0mm dof1 mix1 shape0 dep1 r1.00 
+ MISS hand_L   bone DEF-hand.L         truth hand.L             measured DEF-hand.L
+      DEF-hand.L         st0 nm  2 nall  2 nout  1 car1 piv  0.0mm dof3 mix0 shape0 dep8 r1.00 
+      DEF-hand.L         st1 nm  2 nall  2 nout  1 car1 piv  0.0mm dof3 mix0 shape0 dep8 r1.00 
+      hand.L             st1 nm 26 nall 88 nout 25 car1 piv  0.0mm dof3 mix0 shape1 dep5 r1.00 <== TRUTH
+      hand.L             st13 nm 26 nall 88 nout 25 car1 piv  0.0mm dof3 mix0 shape1 dep5 r1.00 <== TRUTH
+      hand_ik.L          st0 nm 26 nall 88 nout 25 car1 piv  0.0mm dof3 mix0 shape1 dep1 r1.00 
+      hand_ik.L          st2 nm 26 nall 88 nout 25 car1 piv  0.0mm dof3 mix0 shape1 dep1 r1.00 
+      hand_ik.L          st3 nm 26 nall 88 nout 25 car1 piv  0.0mm dof3 mix0 shape1 dep1 r1.00 
+ MISS shin_L   bone DEF-shin.L.01      truth shin.L             measured DEF-shin.L.01
+      DEF-shin.L.01      st0 nm  1 nall  1 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep4 r1.00 
+      DEF-shin.L.01      st1 nm  1 nall  1 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep4 r1.00 
+      shin.L             st1 nm  4 nall 18 nout  3 car1 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 <== TRUTH
+      shin.L             st6 nm  4 nall 18 nout  3 car1 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 <== TRUTH
+      thigh.L            st1 nm  5 nall 22 nout  4 car1 piv  0.0mm dof1 mix1 shape1 dep3 r1.00 
+      thigh.L            st6 nm  5 nall 22 nout  4 car1 piv  0.0mm dof1 mix1 shape1 dep3 r1.00 
+      MCH-thigh.L.socket2 st1 nm  5 nall 24 nout  4 car1 piv  0.0mm dof1 mix1 shape0 dep1 r1.00 
+ MISS foot_L   bone DEF-foot.L         truth foot.L             measured DEF-foot.L
+      DEF-foot.L         st0 nm  2 nall  2 nout  1 car1 piv  0.0mm dof3 mix0 shape0 dep5 r1.00 
+      DEF-foot.L         st1 nm  2 nall  2 nout  1 car1 piv  0.0mm dof3 mix0 shape0 dep5 r1.00 
+      MCH-foot_ik_target.L st0 nm  3 nall 10 nout  2 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      MCH-foot.L         st1 nm  3 nall 10 nout  2 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      MCH-foot_ik_target.L st2 nm  3 nall 10 nout  2 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      MCH-foot_ik_target.L st3 nm  3 nall 10 nout  2 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      MCH-foot_ik_target.L st4 nm  3 nall 10 nout  2 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+ MISS toe_L    bone DEF-toe.L          truth toe.L              measured DEF-toe.L
+      DEF-toe.L          st0 nm  1 nall  1 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      DEF-toe.L          st1 nm  1 nall  1 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      toe.L              st0 nm  1 nall  3 nout  0 car1 piv  0.0mm dof3 mix0 shape1 dep7 r1.00 <== TRUTH
+      toe.L              st1 nm  1 nall  3 nout  0 car1 piv  0.0mm dof3 mix0 shape1 dep7 r1.00 <== TRUTH
+      MCH-toe.L.parent   st0 nm  1 nall  4 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      MCH-toe.L.parent   st1 nm  1 nall  4 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      MCH-toe.L.socket1  st0 nm  1 nall  5 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep5 r1.00 
+ MISS clav_R   bone DEF-shoulder.R     truth shoulder.R         measured DEF-shoulder.R
+      DEF-shoulder.R     st0 nm  1 nall  1 nout  0 car1 piv  0.0mm dof2 mix0 shape0 dep5 r1.00 
+      DEF-shoulder.R     st1 nm  1 nall  1 nout  0 car1 piv  0.0mm dof2 mix0 shape0 dep5 r1.00 
+      shoulder.R         st0 nm  5 nall 22 nout  4 car1 piv  0.0mm dof2 mix0 shape1 dep4 r1.00 <== TRUTH
+      shoulder.R         st1 nm 30 nall108 nout 29 car1 piv  0.0mm dof2 mix0 shape1 dep4 r1.00 <== TRUTH
+      MCH-ribs.flex      st1 nm 92 nall305 nout 91 car1 piv 54.4mm dof3 mix0 shape0 dep8 r1.00 
+      MCH-sub_ribs       st1 nm 92 nall307 nout 91 car1 piv 50.1mm dof3 mix0 shape0 dep3 r1.00 
+      ribs               st1 nm 92 nall308 nout 91 car1 piv 54.4mm dof3 mix0 shape1 dep2 r1.00 
+ MISS farm_R   bone DEF-forearm.R.01   truth forearm.R          measured DEF-forearm.R.01
+      DEF-forearm.R.01   st0 nm  1 nall  1 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep7 r1.00 
+      DEF-forearm.R.01   st1 nm  1 nall  1 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep7 r1.00 
+      forearm.R          st1 nm 27 nall 93 nout 26 car1 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 <== TRUTH
+      forearm.R          st15 nm 27 nall 93 nout 26 car1 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 <== TRUTH
+      upper_arm.R        st1 nm 28 nall 97 nout 27 car1 piv  0.0mm dof1 mix1 shape1 dep3 r1.00 
+      upper_arm.R        st15 nm 28 nall 97 nout 27 car1 piv  0.0mm dof1 mix1 shape1 dep3 r1.00 
+      MCH-upper_arm.R.socket2 st1 nm 28 nall100 nout 27 car1 piv  0.0mm dof1 mix1 shape0 dep1 r1.00 
+ MISS hand_R   bone DEF-hand.R         truth hand.R             measured DEF-hand.R
+      DEF-hand.R         st0 nm  2 nall  2 nout  1 car1 piv  0.0mm dof3 mix0 shape0 dep8 r1.00 
+      DEF-hand.R         st1 nm  2 nall  2 nout  1 car1 piv  0.0mm dof3 mix0 shape0 dep8 r1.00 
+      hand.R             st1 nm 26 nall 88 nout 25 car1 piv  0.0mm dof3 mix0 shape1 dep5 r1.00 <== TRUTH
+      hand.R             st15 nm 26 nall 88 nout 25 car1 piv  0.0mm dof3 mix0 shape1 dep5 r1.00 <== TRUTH
+      hand_ik.R          st0 nm 26 nall 88 nout 25 car1 piv  0.0mm dof3 mix0 shape1 dep1 r1.00 
+      hand_ik.R          st2 nm 26 nall 88 nout 25 car1 piv  0.0mm dof3 mix0 shape1 dep1 r1.00 
+      hand_ik.R          st3 nm 26 nall 88 nout 25 car1 piv  0.0mm dof3 mix0 shape1 dep1 r1.00 
+ MISS shin_R   bone DEF-shin.R.01      truth shin.R             measured DEF-shin.R.01
+      DEF-shin.R.01      st0 nm  1 nall  1 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep4 r1.00 
+      DEF-shin.R.01      st1 nm  1 nall  1 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep4 r1.00 
+      shin.R             st1 nm  4 nall 18 nout  3 car1 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 <== TRUTH
+      shin.R             st8 nm  4 nall 18 nout  3 car1 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 <== TRUTH
+      thigh.R            st1 nm  5 nall 22 nout  4 car1 piv  0.0mm dof1 mix1 shape1 dep3 r1.00 
+      thigh.R            st8 nm  5 nall 22 nout  4 car1 piv  0.0mm dof1 mix1 shape1 dep3 r1.00 
+      MCH-thigh.R.socket2 st1 nm  5 nall 24 nout  4 car1 piv  0.0mm dof1 mix1 shape0 dep1 r1.00 
+ MISS foot_R   bone DEF-foot.R         truth foot.R             measured DEF-foot.R
+      DEF-foot.R         st0 nm  2 nall  2 nout  1 car1 piv  0.0mm dof3 mix0 shape0 dep5 r1.00 
+      DEF-foot.R         st1 nm  2 nall  2 nout  1 car1 piv  0.0mm dof3 mix0 shape0 dep5 r1.00 
+      MCH-foot_ik_target.R st0 nm  3 nall 10 nout  2 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      MCH-foot.R         st1 nm  3 nall 10 nout  2 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      MCH-foot_ik_target.R st2 nm  3 nall 10 nout  2 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      MCH-foot_ik_target.R st3 nm  3 nall 10 nout  2 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      MCH-foot_ik_target.R st4 nm  3 nall 10 nout  2 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+ MISS toe_R    bone DEF-toe.R          truth toe.R              measured DEF-toe.R
+      DEF-toe.R          st0 nm  1 nall  1 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      DEF-toe.R          st1 nm  1 nall  1 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      toe.R              st0 nm  1 nall  3 nout  0 car1 piv  0.0mm dof3 mix0 shape1 dep7 r1.00 <== TRUTH
+      toe.R              st1 nm  1 nall  3 nout  0 car1 piv  0.0mm dof3 mix0 shape1 dep7 r1.00 <== TRUTH
+      MCH-toe.R.parent   st0 nm  1 nall  4 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      MCH-toe.R.parent   st1 nm  1 nall  4 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      MCH-toe.R.socket1  st0 nm  1 nall  5 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep5 r1.00 
+===== bm_jack
+ MISS spine1   bone DEF-spine.001      truth hips               measured torso
+      torso              st0 nm 63 nall322 nout 57 car1 piv634.7mm dof3 mix0 shape1 dep1 r1.00 
+      torso              st1 nm 63 nall322 nout 57 car1 piv634.7mm dof3 mix0 shape1 dep1 r1.00 
+      tweak_spine.001    st0 nm  1 nall  3 nout  0 car0 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 
+      tweak_spine.001    st1 nm  1 nall  3 nout  0 car0 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 
+      hips               st0 nm 17 nall 90 nout 15 car0 piv144.6mm dof1 mix1 shape1 dep2 r0.99 <== TRUTH
+      hips               st1 nm 17 nall 90 nout 15 car0 piv144.6mm dof1 mix1 shape1 dep2 r0.99 <== TRUTH
+ MISS spine2   bone DEF-spine.002      truth chest              measured torso
+      torso              st0 nm 63 nall322 nout 58 car1 piv225.8mm dof1 mix1 shape1 dep1 r1.00 
+      torso              st1 nm 63 nall322 nout 58 car1 piv225.8mm dof1 mix1 shape1 dep1 r1.00 
+      tweak_spine.002    st0 nm  1 nall  3 nout  0 car0 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 
+      tweak_spine.002    st1 nm  1 nall  3 nout  0 car0 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 
+      (truth ctrl not qualifying) coupled: [('chest', 0.5, 0.0)]
+===== bm_jill
+ MISS spine1   bone DEF-spine.001      truth hips               measured torso
+      torso              st0 nm 63 nall322 nout 57 car1 piv1141.3mm dof3 mix0 shape1 dep1 r1.00 
+      torso              st1 nm 63 nall322 nout 57 car1 piv1141.3mm dof3 mix0 shape1 dep1 r1.00 
+      root               st0 nm 63 nall346 nout 57 car1 piv614.8mm dof1 mix1 shape1 dep0 r1.00 
+      root               st1 nm 63 nall346 nout 57 car1 piv614.8mm dof1 mix1 shape1 dep0 r1.00 
+      tweak_spine.001    st0 nm  1 nall  3 nout  0 car0 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 
+      tweak_spine.001    st1 nm  1 nall  3 nout  0 car0 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 
+      hips               st0 nm 17 nall 90 nout 15 car0 piv 77.6mm dof1 mix1 shape1 dep2 r0.99 <== TRUTH
+ MISS spine2   bone DEF-spine.002      truth chest              measured torso
+      torso              st0 nm 63 nall322 nout 58 car1 piv684.0mm dof1 mix1 shape1 dep1 r1.00 
+      torso              st1 nm 63 nall322 nout 58 car1 piv684.0mm dof1 mix1 shape1 dep1 r1.00 
+      root               st0 nm 63 nall346 nout 58 car1 piv767.9mm dof1 mix1 shape1 dep0 r1.00 
+      root               st1 nm 63 nall346 nout 58 car1 piv767.9mm dof1 mix1 shape1 dep0 r1.00 
+      tweak_spine.002    st0 nm  1 nall  3 nout  0 car0 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 
+      tweak_spine.002    st1 nm  1 nall  3 nout  0 car0 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 
+      (truth ctrl not qualifying) coupled: [('chest', 0.5, 0.0)]
+ MISS spine3   bone DEF-spine.003      truth chest              measured torso
+      torso              st0 nm 63 nall322 nout 59 car1 piv561.5mm dof1 mix1 shape1 dep1 r1.00 
+      torso              st1 nm 63 nall322 nout 59 car1 piv561.5mm dof1 mix1 shape1 dep1 r1.00 
+      root               st0 nm 63 nall346 nout 59 car1 piv645.3mm dof1 mix1 shape1 dep0 r1.00 
+      root               st1 nm 63 nall346 nout 59 car1 piv645.3mm dof1 mix1 shape1 dep0 r1.00 
+      tweak_spine.003    st0 nm 43 nall213 nout 42 car0 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 
+      tweak_spine.003    st1 nm 43 nall213 nout 42 car0 piv  0.0mm dof1 mix0 shape1 dep4 r1.00 
+      chest              st1 nm 47 nall235 nout 43 car1 piv535.3mm dof3 mix0 shape1 dep2 r1.00 <== TRUTH
+ MISS head     bone DEF-spine.006      truth head               measured torso
+      torso              st0 nm 63 nall322 nout 62 car1 piv150.5mm dof1 mix1 shape1 dep1 r1.00 
+      torso              st1 nm 63 nall322 nout 62 car1 piv150.5mm dof1 mix1 shape1 dep1 r1.00 
+      root               st0 nm 63 nall346 nout 62 car1 piv 66.7mm dof1 mix1 shape1 dep0 r1.00 
+      root               st1 nm 63 nall346 nout 62 car1 piv 66.7mm dof1 mix1 shape1 dep0 r1.00 
+      neck               st1 nm  3 nall 13 nout  2 car1 piv929.9mm dof3 mix0 shape1 dep5 r1.00 
+      head               st0 nm  2 nall  7 nout  1 car1 piv  0.0mm dof3 mix0 shape1 dep7 r1.00 <== TRUTH
+      head               st1 nm  2 nall  7 nout  1 car1 piv  0.0mm dof3 mix0 shape1 dep7 r1.00 <== TRUTH
+===== mrb
+ MISS spine1   bone lowerSpine         truth lowerSpine         measured bodyRoot
+      bodyRoot           st0 nm 63 nall106 nout  9 car1 piv  0.0mm dof3 mix0 shape1 dep2 r1.00 
+      characterRoot      st0 nm 64 nall129 nout 10 car1 piv  0.0mm dof3 mix0 shape1 dep1 r1.00 
+      root               st0 nm 65 nall133 nout 11 car1 piv 62.0mm dof1 mix0 shape1 dep0 r1.00 
+      lowerSpine         st0 nm 54 nall 88 nout  0 car0 piv  0.0mm dof3 mix0 shape1 dep3 r1.00 <== TRUTH
+ MISS spine2   bone upperSpine         truth lowerSpine         measured root
+      root               st0 nm 65 nall133 nout 12 car1 piv 18.5mm dof1 mix0 shape1 dep0 r1.00 
+      bodyRoot           st0 nm 63 nall104 nout 10 car1 piv 43.5mm dof1 mix1 shape1 dep2 r1.00 
+      characterRoot      st0 nm 64 nall129 nout 11 car1 piv 43.5mm dof1 mix1 shape1 dep1 r1.00 
+      (truth ctrl not qualifying) coupled: [('lowerSpine', 2.0, 89.9)]
+ MISS neck     bone lowerNeck          truth lowerNeck          measured root
+      root               st0 nm 65 nall133 nout 45 car1 piv 50.5mm dof1 mix0 shape1 dep0 r1.00 
+      bodyRoot           st0 nm 63 nall104 nout 43 car1 piv112.5mm dof1 mix1 shape1 dep2 r1.00 
+      characterRoot      st0 nm 64 nall129 nout 44 car1 piv112.5mm dof1 mix1 shape1 dep1 r1.00 
+      lowerNeck          st0 nm 20 nall 35 nout  0 car0 piv  0.0mm dof3 mix0 shape1 dep5 r1.00 <== TRUTH
+ MISS head     bone head               truth head               measured root
+      root               st0 nm 65 nall133 nout 47 car1 piv  5.9mm dof1 mix0 shape1 dep0 r1.00 
+      bodyRoot           st0 nm 63 nall104 nout 45 car1 piv 67.9mm dof1 mix1 shape1 dep2 r1.00 
+      characterRoot      st0 nm 64 nall129 nout 46 car1 piv 67.9mm dof1 mix1 shape1 dep1 r1.00 
+      (truth ctrl not qualifying) coupled: [('head', 0.5, 0.0), ('lowerNeck', 2.44, 55.3)]
+===== doll
+ MISS hips     bone waist              truth waist.001          measured waist
+      waist              st0 nm 46 nall 57 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep1 r1.00 
+      waist.001          st0 nm 54 nall 66 nout  8 car1 piv  0.0mm dof3 mix0 shape1 dep0 r1.00 <== TRUTH
+ MISS foot_L   bone foot.L             truth foot.L             measured heelroll.L
+      heelroll.L         st0 nm  2 nall  9 nout  0 car1 piv  0.0mm dof2 mix1 shape1 dep3 r1.17 
+      foot.L             st0 nm  2 nall  2 nout  0 car1 piv  0.0mm dof1 mix1 shape0 dep3 r1.00 <== TRUTH
+      heelsider.L        st0 nm  2 nall 11 nout  0 car0 piv  0.0mm dof1 mix1 shape1 dep1 r0.81 
+ MISS toe_L    bone Toe.L              truth Toe.L              measured Bone.013
+      Bone.013           st0 nm  1 nall  3 nout  0 car1 piv  0.0mm dof2 mix1 shape1 dep5 r1.00 
+      footcontrol.L      st0 nm  2 nall 13 nout  1 car1 piv  9.2mm dof2 mix1 shape1 dep0 r1.04 
+      Toe.L              st0 nm  1 nall  1 nout  0 car1 piv  0.0mm dof1 mix1 shape0 dep4 r1.00 <== TRUTH
+      foot.L             st0 nm  2 nall  2 nout  1 car1 piv  0.0mm dof1 mix1 shape0 dep3 r0.97 
+      toeroll.L          st0 nm  2 nall  8 nout  1 car1 piv 60.6mm dof2 mix1 shape1 dep4 r1.00 
+      heelroll.L         st0 nm  2 nall  9 nout  1 car1 piv 76.8mm dof2 mix1 shape1 dep3 r1.09 
+      heelsidel.L        st0 nm  2 nall 10 nout  1 car1 piv 52.2mm dof2 mix1 shape1 dep2 r1.06 
+ MISS foot_R   bone foot.R             truth foot.R             measured heelroll.R.001
+      heelroll.R.001     st0 nm  2 nall  9 nout  0 car1 piv  0.0mm dof2 mix1 shape1 dep3 r1.17 
+      foot.R             st0 nm  2 nall  2 nout  0 car1 piv  0.0mm dof1 mix1 shape0 dep3 r1.00 <== TRUTH
+      heelsidel.R.001    st0 nm  2 nall 10 nout  0 car0 piv  0.0mm dof1 mix1 shape1 dep2 r0.81 
+ MISS toe_R    bone toe.R              truth toe.R              measured Bone.014
+      Bone.014           st0 nm  1 nall  3 nout  0 car1 piv  0.0mm dof2 mix1 shape1 dep5 r1.00 
+      footcontrol.R.001  st0 nm  2 nall 13 nout  1 car1 piv  9.2mm dof2 mix1 shape1 dep0 r1.04 
+      toe.R              st0 nm  1 nall  1 nout  0 car1 piv  0.0mm dof1 mix1 shape0 dep4 r1.00 <== TRUTH
+      foot.R             st0 nm  2 nall  2 nout  1 car1 piv  0.0mm dof1 mix1 shape0 dep3 r0.97 
+      toeroll.R.001      st0 nm  2 nall  8 nout  1 car1 piv 60.6mm dof2 mix1 shape1 dep4 r1.00 
+      heelroll.R.001     st0 nm  2 nall  9 nout  1 car1 piv 76.8mm dof2 mix1 shape1 dep3 r1.09 
+      heelsidel.R.001    st0 nm  2 nall 10 nout  1 car1 piv 52.3mm dof2 mix1 shape1 dep2 r1.06 
+===== rain
+ MISS hips     bone DEF-Pelvis         truth MSTR-Pelvis        measured DEF-Pelvis
+      DEF-Pelvis         st0 nm  1 nall  1 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      STR-Spine1         st0 nm  1 nall  2 nout  0 car1 piv  0.0mm dof3 mix0 shape1 dep5 r1.00 
+      MSTR-Hips          st0 nm 22 nall 76 nout 21 car1 piv 10.1mm dof1 mix1 shape1 dep4 r1.00 
+      MSTR-Pelvis        st0 nm324 nall1594 nout323 car1 piv 64.9mm dof3 mix0 shape1 dep3 r1.00 <== TRUTH
+      MSTR-Pelvis_Parent st0 nm324 nall1595 nout323 car1 piv 64.9mm dof3 mix0 shape1 dep2 r1.00 
+      ROOT_Child         st0 nm372 nall1782 nout371 car1 piv 19.3mm dof1 mix1 shape1 dep1 r1.00 
+      ROOT               st0 nm372 nall1791 nout371 car1 piv 19.3mm dof1 mix1 shape1 dep0 r1.00 
+ MISS spine1   bone DEF-Spine1         truth FK-Spine           measured DEF-Spine1
+      DEF-Spine1         st0 nm  4 nall  4 nout  0 car1 piv  0.0mm dof1 mix1 shape0 dep6 r1.00 
+      STR-Spine1         st0 nm  5 nall  7 nout  1 car1 piv  0.0mm dof1 mix1 shape1 dep5 r1.00 
+      MSTR-Hips          st0 nm 22 nall 76 nout 18 car1 piv 10.1mm dof1 mix1 shape1 dep4 r1.00 
+      MSTR-Pelvis        st0 nm324 nall1594 nout320 car1 piv 64.9mm dof3 mix0 shape1 dep3 r1.00 
+      MSTR-Pelvis_Parent st0 nm324 nall1595 nout320 car1 piv 64.9mm dof3 mix0 shape1 dep2 r1.00 
+      ROOT_Child         st0 nm372 nall1782 nout368 car1 piv 19.3mm dof1 mix1 shape1 dep1 r1.00 
+      ROOT               st0 nm372 nall1791 nout368 car1 piv 19.3mm dof1 mix1 shape1 dep0 r1.00 
+      (truth ctrl not qualifying) coupled: []
+ MISS spine2   bone DEF-Spine2         truth FK-RibCage         measured DEF-Spine2
+      DEF-Spine2         st0 nm  3 nall  3 nout  0 car1 piv  0.0mm dof1 mix1 shape0 dep7 r1.00 
+      DEF-Spine1         st0 nm  4 nall  4 nout  1 car1 piv  0.0mm dof1 mix1 shape0 dep6 r1.00 
+      STR-Spine1         st0 nm  5 nall  7 nout  2 car1 piv  0.0mm dof1 mix1 shape1 dep5 r1.00 
+      MSTR-Hips          st0 nm 22 nall 76 nout 19 car1 piv  0.0mm dof1 mix1 shape1 dep4 r1.00 
+      MSTR-Pelvis        st0 nm324 nall1594 nout321 car1 piv127.4mm dof3 mix0 shape1 dep3 r1.00 
+      MSTR-Pelvis_Parent st0 nm324 nall1595 nout321 car1 piv127.4mm dof3 mix0 shape1 dep2 r1.00 
+      FK-Spine_Child     st0 nm305 nall1508 nout302 car1 piv102.3mm dof2 mix1 shape1 dep5 r1.00 
+      (truth ctrl not qualifying) coupled: []
+ MISS spine3   bone DEF-Spine3         truth FK-Chest           measured DEF-Spine3
+      DEF-Spine3         st0 nm  2 nall  2 nout  0 car1 piv  0.0mm dof1 mix1 shape0 dep8 r1.00 
+      DEF-Spine2         st0 nm  3 nall  3 nout  1 car1 piv  0.0mm dof1 mix1 shape0 dep7 r0.99 
+      DEF-Spine1         st0 nm  4 nall  4 nout  2 car1 piv  0.0mm dof1 mix1 shape0 dep6 r0.99 
+      STR-Spine1         st0 nm  5 nall  7 nout  3 car1 piv  0.0mm dof1 mix1 shape1 dep5 r0.99 
+      MSTR-Hips          st0 nm 22 nall 76 nout 20 car1 piv  0.0mm dof1 mix1 shape1 dep4 r0.99 
+      MSTR-Pelvis        st0 nm323 nall1584 nout321 car1 piv  0.3mm dof1 mix1 shape1 dep3 r1.00 
+      MSTR-Pelvis_Parent st0 nm323 nall1585 nout321 car1 piv  0.3mm dof1 mix1 shape1 dep2 r1.00 
+      (truth ctrl not qualifying) coupled: []
+ MISS hand_L   bone DEF-Hand.L         truth FK-Hand.L          measured DEF-Hand.L
+      DEF-Hand.L         st0 nm 23 nall 63 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      STR-Forearm3.L     st0 nm 23 nall 68 nout  0 car1 piv  0.0mm dof3 mix0 shape1 dep5 r1.00 
+      FK-Hand.L          st3 nm 23 nall 69 nout  0 car1 piv  0.0mm dof3 mix0 shape1 dep4 r1.00 <== TRUTH
+      IK-Hand_Loc.L      st0 nm 23 nall 70 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep3 r1.00 
+      IK-Hand_Loc.L      st2 nm 23 nall 70 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep3 r1.00 
+      IK-Hand_Loc.L      st4 nm 23 nall 70 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep3 r1.00 
+      IK-Hand_Loc.L      st5 nm 23 nall 70 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep3 r1.00 
+ MISS thigh_L  bone DEF-Thigh1.L       truth FK-Thigh.L         measured Root_Leg.L
+      Root_Leg.L         st1 nm 10 nall 38 nout  8 car1 piv  0.0mm dof3 mix0 shape1 dep5 r1.00 
+      FK-Thigh.L         st1 nm 10 nall 30 nout  8 car1 piv  0.0mm dof2 mix1 shape1 dep2 r1.00 <== TRUTH
+      FK-Thigh.L         st5 nm 10 nall 30 nout  8 car1 piv  0.0mm dof2 mix1 shape1 dep2 r1.00 <== TRUTH
+      FK-Thigh_Parent.L  st1 nm 10 nall 32 nout  8 car1 piv  0.0mm dof2 mix1 shape1 dep1 r1.00 
+      FK-Thigh_Parent.L  st5 nm 10 nall 32 nout  8 car1 piv  0.0mm dof2 mix1 shape1 dep1 r1.00 
+      HNG-Thigh.L        st1 nm 10 nall 33 nout  8 car1 piv  0.0mm dof2 mix1 shape0 dep0 r1.00 
+      HNG-Thigh.L        st5 nm 10 nall 33 nout  8 car1 piv  0.0mm dof2 mix1 shape0 dep0 r1.00 
+ MISS hand_R   bone DEF-Hand.R         truth FK-Hand.R          measured DEF-Hand.R
+      DEF-Hand.R         st0 nm 23 nall 63 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep6 r1.00 
+      STR-Forearm3.R     st0 nm 23 nall 68 nout  0 car1 piv  0.0mm dof3 mix0 shape1 dep5 r1.00 
+      FK-Hand.R          st10 nm 23 nall 69 nout  0 car1 piv  0.0mm dof3 mix0 shape1 dep4 r1.00 <== TRUTH
+      IK-Hand_Loc.R      st0 nm 23 nall 70 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep3 r1.00 
+      IK-Hand_Loc.R      st2 nm 23 nall 70 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep3 r1.00 
+      IK-Hand_Loc.R      st3 nm 23 nall 70 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep3 r1.00 
+      IK-Hand_Loc.R      st4 nm 23 nall 70 nout  0 car1 piv  0.0mm dof3 mix0 shape0 dep3 r1.00 
+ MISS thigh_R  bone DEF-Thigh1.R       truth FK-Thigh.R         measured Root_Leg.R
+      Root_Leg.R         st1 nm 10 nall 38 nout  8 car1 piv  0.0mm dof3 mix0 shape1 dep5 r1.00 
+      FK-Thigh.R         st1 nm 10 nall 30 nout  8 car1 piv  0.0mm dof2 mix1 shape1 dep2 r1.00 <== TRUTH
+      FK-Thigh.R         st11 nm 10 nall 30 nout  8 car1 piv  0.0mm dof2 mix1 shape1 dep2 r1.00 <== TRUTH
+      FK-Thigh_Parent.R  st1 nm 10 nall 32 nout  8 car1 piv  0.0mm dof2 mix1 shape1 dep1 r1.00 
+      FK-Thigh_Parent.R  st11 nm 10 nall 32 nout  8 car1 piv  0.0mm dof2 mix1 shape1 dep1 r1.00 
+      HNG-Thigh.R        st1 nm 10 nall 33 nout  8 car1 piv  0.0mm dof2 mix1 shape0 dep0 r1.00 
+      HNG-Thigh.R        st11 nm 10 nall 33 nout  8 car1 piv  0.0mm dof2 mix1 shape0 dep0 r1.00 

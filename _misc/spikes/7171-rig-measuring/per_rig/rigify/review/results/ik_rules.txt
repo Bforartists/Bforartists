@@ -1,0 +1,116 @@
+
+== sky  rig IK constraints 4  real IK-end controls (from constraints) ['IK_foot.L', 'IK_foot.R', 'IK_foot_assistant.L', 'IK_foot_assistant.R', 'IK_hand.L', 'IK_hand.R', 'IK_hand_assistant.L', 'IK_hand_assistant.R', 'IK_instep.L', 'IK_instep.R']  poles ['elbow_pole.L', 'elbow_pole.R', 'elbow_pole.parent.L', 'elbow_pole.parent.R', 'knee_pole.L', 'knee_pole.R', 'knee_pole.parent.L', 'knee_pole.parent.R']
+   candidate IK_foot.L              end_ratio 1.00 rigid   3  -> REAL
+   candidate IK_foot.R              end_ratio 1.00 rigid   3  -> REAL
+   candidate IK_foot_assistant.L    end_ratio 1.00 rigid   3  -> REAL
+   candidate IK_foot_assistant.R    end_ratio 1.00 rigid   3  -> REAL
+   candidate IK_hand.L              end_ratio 1.00 rigid   9  -> REAL
+   candidate IK_hand.R              end_ratio 1.00 rigid   9  -> REAL
+   candidate IK_hand_assistant.L    end_ratio 1.00 rigid   9  -> REAL
+   candidate IK_hand_assistant.R    end_ratio 1.00 rigid   9  -> REAL
+   as measured                  found real 8  false 0  real missed 2
+   end ratio >= 0.8             found real 8  false 0  real missed 2
+   end ratio >= 0.55            found real 8  false 0  real missed 2
+   carries >= 1 bone rigidly    found real 8  false 0  real missed 2
+   drivers 41 kinds {'pose.bones["*"].constraints["*"].influence': 32, 'pose.bones["*"].rotation_euler': 9}
+   props driving constraint TARGET WEIGHTS (parent-space switches): []
+   props driving bone.hide: []
+
+== rigify  rig IK constraints 8  real IK-end controls (from constraints) ['foot_ik.L', 'foot_ik.R', 'foot_spin_ik.L', 'foot_spin_ik.R', 'hand_ik.L', 'hand_ik.R']  poles ['thigh_ik_target.L', 'thigh_ik_target.R', 'upper_arm_ik_target.L', 'upper_arm_ik_target.R']
+   candidate chest                  end_ratio 1.00 rigid 138  -> false
+   candidate foot_ik.L              end_ratio 1.00 rigid   3  -> REAL
+   candidate foot_ik.R              end_ratio 1.00 rigid   3  -> REAL
+   candidate foot_spin_ik.L         end_ratio 1.00 rigid   3  -> REAL
+   candidate foot_spin_ik.R         end_ratio 1.00 rigid   3  -> REAL
+   candidate forearm_tweak.L        end_ratio 0.50 rigid   0  -> false
+   candidate forearm_tweak.R        end_ratio 0.50 rigid   0  -> false
+   candidate hand_ik.L              end_ratio 1.00 rigid  21  -> REAL
+   candidate hand_ik.R              end_ratio 1.00 rigid  21  -> REAL
+   candidate shin_tweak.L           end_ratio 0.50 rigid   0  -> false
+   candidate shin_tweak.R           end_ratio 0.50 rigid   0  -> false
+   as measured                  found real 6  false 5  real missed 0
+   end ratio >= 0.8             found real 6  false 1  real missed 0
+   end ratio >= 0.55            found real 6  false 1  real missed 0
+   carries >= 1 bone rigidly    found real 6  false 1  real missed 0
+   drivers 114 kinds {'pose.bones["*"].constraints["*"].influence': 29, 'pose.bones["*"].hide': 8, 'pose.bones["*"].constraints["*"].mute': 8, 'pose.bones["*"].rotation_euler': 20, 'pose.bones["*"].constraints["*"].targets[n].weight': 49}
+   props driving constraint TARGET WEIGHTS (parent-space switches): [('thigh_parent.L', 'IK_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('thigh_parent.L', 'pole_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('thigh_parent.R', 'IK_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('thigh_parent.R', 'pole_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('torso', 'torso_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('upper_arm_parent.L', 'IK_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('upper_arm_parent.L', 'pole_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('upper_arm_parent.R', 'IK_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('upper_arm_parent.R', 'pole_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]'])]
+   props driving bone.hide: [('thigh_parent.L', 'pole_vector'), ('thigh_parent.R', 'pole_vector'), ('upper_arm_parent.L', 'pole_vector'), ('upper_arm_parent.R', 'pole_vector')]
+mixamo: no scan
+
+== cartoon  rig IK constraints 4  real IK-end controls (from constraints) ['MCH-foot.L.rocker.01', 'MCH-foot.L.rocker.02', 'MCH-foot.L.roll.01', 'MCH-foot.L.roll.02', 'MCH-foot.R.rocker.01', 'MCH-foot.R.rocker.02', 'MCH-foot.R.roll.01', 'MCH-foot.R.roll.02', 'MCH-foot_ik_target.L', 'MCH-foot_ik_target.R', 'foot_ik.L', 'foot_ik.R', 'hand_ik.L', 'hand_ik.R']  poles ['foot_ik.L', 'foot_ik.R', 'thigh_pole.L', 'thigh_pole.R', 'upper_arm_pole.L', 'upper_arm_pole.R']
+   as measured                  found real 0  false 0  real missed 14
+   end ratio >= 0.8             found real 0  false 0  real missed 14
+   end ratio >= 0.55            found real 0  false 0  real missed 14
+   carries >= 1 bone rigidly    found real 0  false 0  real missed 14
+   drivers 69 kinds {'pose.bones["*"].constraints["*"].influence': 31, 'pose.bones["*"].rotation_euler': 38}
+   props driving constraint TARGET WEIGHTS (parent-space switches): []
+   props driving bone.hide: []
+
+== bm_jack  rig IK constraints 8  real IK-end controls (from constraints) ['foot_heel_ik.L', 'foot_heel_ik.R', 'foot_ik.L', 'foot_ik.R', 'hand_ik.L', 'hand_ik.R']  poles ['thigh_ik_target.L', 'thigh_ik_target.R', 'upper_arm_ik_target.L', 'upper_arm_ik_target.R']
+   candidate foot_ik.L              end_ratio 0.99 rigid   2  -> REAL
+   candidate foot_ik.R              end_ratio 0.99 rigid   2  -> REAL
+   candidate forearm_tweak.L        end_ratio 0.50 rigid   0  -> false
+   candidate forearm_tweak.R        end_ratio 0.50 rigid   0  -> false
+   candidate hand_ik.L              end_ratio 0.99 rigid  16  -> REAL
+   candidate hand_ik.R              end_ratio 0.99 rigid  16  -> REAL
+   candidate root                   end_ratio 1.00 rigid  36  -> false
+   candidate shin_tweak.L           end_ratio 0.50 rigid   0  -> false
+   candidate shin_tweak.R           end_ratio 0.50 rigid   0  -> false
+   as measured                  found real 4  false 5  real missed 2
+   end ratio >= 0.8             found real 4  false 1  real missed 2
+   end ratio >= 0.55            found real 4  false 1  real missed 2
+   carries >= 1 bone rigidly    found real 4  false 1  real missed 2
+   drivers 90 kinds {'pose.bones["*"].constraints["*"].influence': 24, 'pose.bones["*"].constraints["*"].mute': 8, 'pose.bones["*"].constraints["*"].targets[n].weight': 49, 'pass_index': 1, 'pose.bones["*"].hide': 8}
+   props driving constraint TARGET WEIGHTS (parent-space switches): [('thigh_parent.L', 'IK_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('thigh_parent.L', 'pole_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('thigh_parent.R', 'IK_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('thigh_parent.R', 'pole_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('torso', 'torso_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('upper_arm_parent.L', 'IK_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('upper_arm_parent.L', 'pole_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('upper_arm_parent.R', 'IK_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('upper_arm_parent.R', 'pole_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]'])]
+   props driving bone.hide: [('thigh_parent.L', 'pole_vector'), ('thigh_parent.R', 'pole_vector'), ('upper_arm_parent.L', 'pole_vector'), ('upper_arm_parent.R', 'pole_vector')]
+
+== bm_jill  rig IK constraints 8  real IK-end controls (from constraints) ['foot_heel_ik.L', 'foot_heel_ik.R', 'foot_ik.L', 'foot_ik.R', 'hand_ik.L', 'hand_ik.R']  poles ['thigh_ik_target.L', 'thigh_ik_target.R', 'upper_arm_ik_target.L', 'upper_arm_ik_target.R']
+   candidate chest                  end_ratio 1.00 rigid  46  -> false
+   candidate foot_ik.L              end_ratio 0.99 rigid   2  -> REAL
+   candidate foot_ik.R              end_ratio 0.99 rigid   2  -> REAL
+   candidate forearm_tweak.R        end_ratio 0.50 rigid   0  -> false
+   candidate hand_ik.L              end_ratio 0.99 rigid  16  -> REAL
+   candidate hand_ik.R              end_ratio 0.99 rigid  16  -> REAL
+   candidate head                   end_ratio 1.00 rigid   1  -> false
+   candidate shin_tweak.L           end_ratio 0.50 rigid   0  -> false
+   as measured                  found real 4  false 4  real missed 2
+   end ratio >= 0.8             found real 4  false 2  real missed 2
+   end ratio >= 0.55            found real 4  false 2  real missed 2
+   carries >= 1 bone rigidly    found real 4  false 2  real missed 2
+   drivers 90 kinds {'pose.bones["*"].constraints["*"].influence': 24, 'pose.bones["*"].constraints["*"].mute': 8, 'pose.bones["*"].constraints["*"].targets[n].weight': 49, 'pass_index': 1, 'pose.bones["*"].hide': 8}
+   props driving constraint TARGET WEIGHTS (parent-space switches): [('thigh_parent.L', 'IK_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('thigh_parent.L', 'pole_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('thigh_parent.R', 'IK_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('thigh_parent.R', 'pole_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('torso', 'torso_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('upper_arm_parent.L', 'IK_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('upper_arm_parent.L', 'pole_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('upper_arm_parent.R', 'IK_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('upper_arm_parent.R', 'pole_parent', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]'])]
+   props driving bone.hide: [('thigh_parent.L', 'pole_vector'), ('thigh_parent.R', 'pole_vector'), ('upper_arm_parent.L', 'pole_vector'), ('upper_arm_parent.R', 'pole_vector')]
+
+== mrb  rig IK constraints 17  real IK-end controls (from constraints) ['L_footCont', 'L_footIK_cont', 'L_footIK_target', 'L_handIK', 'L_index', 'L_indexIK', 'L_pinky', 'L_pinkyIK', 'L_ring', 'L_ringIK', 'L_tipToeCont', 'L_toeIK.001', 'L_toeIK_target', 'R_footCont', 'R_footIK_cont', 'R_footIK_target', 'R_handIK', 'R_index', 'R_indexIK', 'R_legIK_target', 'R_pinky', 'R_pinkyIK', 'R_ring', 'R_ringIK', 'R_tipToeCont', 'R_toeIK.001', 'R_toeIK_target', 'jaw', 'tongueMidCont', 'tongueRootCont', 'tongueTipCont']  poles ['L_armPV', 'L_footCont', 'L_legPV', 'R_armPV', 'R_footCont', 'R_legPV']
+   candidate jaw                    end_ratio 0.86 rigid   1  -> REAL
+   candidate tongueRootCont         end_ratio 0.96 rigid   0  -> REAL
+   as measured                  found real 2  false 0  real missed 29
+   end ratio >= 0.8             found real 2  false 0  real missed 29
+   end ratio >= 0.55            found real 2  false 0  real missed 29
+   carries >= 1 bone rigidly    found real 1  false 0  real missed 30
+   drivers 15 kinds {'pose.bones["*"].constraints["*"].influence': 15}
+   props driving constraint TARGET WEIGHTS (parent-space switches): []
+   props driving bone.hide: []
+
+== doll  rig IK constraints 11  real IK-end controls (from constraints) ['Bone.004', 'Bone.007', 'Bone.013', 'Bone.014', 'IKfoot.L', 'IKfoot.R.001', 'IKtoe.L', 'IKtoe.R.001', 'elbow.L', 'elbow.R.001', 'footcontrol.L', 'footcontrol.R.001', 'footroll.L', 'footroll.R.001', 'handIK.L', 'handIK.R.001', 'heelroll.L', 'heelroll.R.001', 'heelsidel.L', 'heelsidel.R.001', 'heelsider.L', 'heelsider.R.001', 'kneetarget.L', 'kneetarget.R.001', 'toeroll.L', 'toeroll.R.001']  poles []
+   candidate Bone.008               end_ratio 1.45 rigid   0  -> false
+   as measured                  found real 0  false 1  real missed 26
+   end ratio >= 0.8             found real 0  false 1  real missed 26
+   end ratio >= 0.55            found real 0  false 1  real missed 26
+   carries >= 1 bone rigidly    found real 0  false 0  real missed 26
+   drivers 6 kinds {'pose.bones["*"].constraints["*"].influence': 6}
+   props driving constraint TARGET WEIGHTS (parent-space switches): []
+   props driving bone.hide: []
+
+== rain  rig IK constraints 4  real IK-end controls (from constraints) ['IK-Foot.L', 'IK-Foot.R', 'IK-Hand.L', 'IK-Hand.R', 'IK-Hand_Loc.L', 'IK-Hand_Loc.R', 'IK-Hand_Parent.L', 'IK-Hand_Parent.R', 'IK-P-Hand_Parent.L', 'IK-P-Hand_Parent.R', 'IK-TGT-Foot.L', 'IK-TGT-Foot.R', 'MSTR-Foot.L', 'MSTR-Foot.R', 'MSTR-Foot_Parent.L', 'MSTR-Foot_Parent.R', 'MSTR-P-Foot_Parent.L', 'MSTR-P-Foot_Parent.R', 'ROLL-Foot.L', 'ROLL-Foot.R', 'ROLL-Foot_RollBack.L', 'ROLL-Foot_RollBack.R']  poles ['IK-P-Pole-Forearm.L', 'IK-P-Pole-Forearm.R', 'IK-P-Pole-Shin.L', 'IK-P-Pole-Shin.R', 'IK-Pole-Forearm.L', 'IK-Pole-Forearm.R', 'IK-Pole-Shin.L', 'IK-Pole-Shin.R']
+   candidate IK-CTR-Spine2          end_ratio 0.67 rigid   0  -> false
+   candidate IK-Spine3              end_ratio 0.69 rigid   0  -> false
+   as measured                  found real 0  false 2  real missed 22
+   end ratio >= 0.8             found real 0  false 0  real missed 22
+   end ratio >= 0.55            found real 0  false 2  real missed 22
+   carries >= 1 bone rigidly    found real 0  false 0  real missed 22
+   drivers 519 kinds {'pose.bones["*"].constraints["*"].influence': 134, 'pose.bones["*"].bbone_rollin': 5, 'pose.bones["*"].rotation_mode': 14, 'pose.bones["*"].constraints["*"].targets[n].weight': 76, 'pose.bones["*"].bbone_scaleout': 94, 'pose.bones["*"].bbone_scalein': 94, 'pose.bones["*"].constraints["*"].to_min_y': 4, 'pose.bones["*"].bbone_easein': 45, 'pose.bones["*"].bbone_easeout': 45, 'pose.bones["*"].constraints["*"].to_max_y': 4, 'pose.bones["*"].hide': 4}
+   props driving constraint TARGET WEIGHTS (parent-space switches): [('Properties_Face', 'eye_target_parents', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('Properties_Face', 'head_hinge', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('Properties_Face', 'neck_hinge', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('Properties_Face', 'teeth_follow_mouth', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('Properties_IKFK', 'fk_hinge_arm_left', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('Properties_IKFK', 'fk_hinge_arm_right', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('Properties_IKFK', 'fk_hinge_leg_left', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('Properties_IKFK', 'fk_hinge_leg_right', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('Properties_IKFK', 'grab_parent_left', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('Properties_IKFK', 'grab_parent_right', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('Properties_IKFK', 'ik_leg_left', ['pose.bones["*"].constraints["*"].influence [COPY_TRANSFORMS]', 'pose.bones["*"].constraints["*"].influence [TRANSFORM]', 'pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('Properties_IKFK', 'ik_leg_right', ['pose.bones["*"].constraints["*"].influence [COPY_TRANSFORMS]', 'pose.bones["*"].constraints["*"].influence [TRANSFORM]', 'pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('Properties_IKFK', 'ik_parents_arm_left', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('Properties_IKFK', 'ik_parents_arm_right', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('Properties_IKFK', 'ik_parents_leg_left', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('Properties_IKFK', 'ik_parents_leg_right', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('Properties_IKFK', 'ik_pole_follow_feet', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]']), ('Properties_IKFK', 'ik_pole_follow_hands', ['pose.bones["*"].constraints["*"].targets[n].weight [ARMATURE]'])]
+   props driving bone.hide: []
+
+TOTAL over scanned rigs (real found, false kept, real missed): as measured [24, 17, 97]; end ratio >= 0.8 [24, 5, 97]; end ratio >= 0.55 [24, 7, 97]; carries >= 1 bone rigidly [23, 4, 98]

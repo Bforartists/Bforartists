@@ -1,0 +1,11 @@
+flag = best candidate is 'mixed' (not every unlocked channel passes) or pivot > 1% of height or does not carry
+mixamo   right 22 (flagged  0) wrong  0 (flagged  0)
+rigify   right 18 (flagged  4) wrong  4 (flagged  3)
+sky      right 21 (flagged  0) wrong  1 (flagged  0)
+bm_jack  right 20 (flagged  2) wrong  2 (flagged  2)
+bm_jill  right 18 (flagged  1) wrong  4 (flagged  4)
+cartoon  right 20 (flagged  6) wrong  1 (flagged  1)
+doll     right  5 (flagged  0) wrong 16 (flagged 16)
+mrb      right 17 (flagged  0) wrong  4 (flagged  2)
+rain     right 16 (flagged  3) wrong  6 (flagged  3)
+{'right': 157, 'wrong': 38, 'flag_right': 16, 'flag_wrong': 31}

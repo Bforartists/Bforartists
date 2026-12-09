@@ -1,0 +1,333 @@
+{
+ "key": "doll",
+ "rig": "RIG_Woodendoll",
+ "open": {
+  "key": "doll",
+  "path": "D:/LIBRARY/RIGS/woodendoll-characterCC-BY_DUDEgram.blend",
+  "open_mainfile_error": "Error: Loading \"D:\\LIBRARY\\RIGS\\woodendoll-characterCC-BY_DUDEgram.blend\" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend",
+  "opened_via": "libraries.load (data blocks only, no UI)"
+ },
+ "n_drivers": 6,
+ "kinds": {
+  "pose.bones[\"*\"].constraints[\"*\"].influence": 6
+ },
+ "props": [],
+ "ik": [
+  {
+   "owner": "arm.L",
+   "target": "elbow.L",
+   "pole": null,
+   "chain": 1,
+   "mute": false,
+   "influence": 0.0
+  },
+  {
+   "owner": "forearm.L",
+   "target": "handIK.L",
+   "pole": null,
+   "chain": 2,
+   "mute": false,
+   "influence": 0.0
+  },
+  {
+   "owner": "arm.R.001",
+   "target": "elbow.R.001",
+   "pole": null,
+   "chain": 1,
+   "mute": false,
+   "influence": 0.0
+  },
+  {
+   "owner": "lap.L",
+   "target": "kneetarget.L",
+   "pole": null,
+   "chain": 1,
+   "mute": false,
+   "influence": 0.0
+  },
+  {
+   "owner": "leg.L",
+   "target": "Bone.004",
+   "pole": null,
+   "chain": 2,
+   "mute": false,
+   "influence": 0.0
+  },
+  {
+   "owner": "foot.L",
+   "target": "IKfoot.L",
+   "pole": null,
+   "chain": 1,
+   "mute": false,
+   "influence": 1.0
+  },
+  {
+   "owner": "Toe.L",
+   "target": "IKtoe.L",
+   "pole": null,
+   "chain": 1,
+   "mute": false,
+   "influence": 1.0
+  },
+  {
+   "owner": "lap.R.001",
+   "target": "kneetarget.R.001",
+   "pole": null,
+   "chain": 1,
+   "mute": false,
+   "influence": 0.0
+  },
+  {
+   "owner": "leg.R.001",
+   "target": "Bone.007",
+   "pole": null,
+   "chain": 2,
+   "mute": false,
+   "influence": 0.0
+  },
+  {
+   "owner": "foot.R",
+   "target": "IKfoot.R.001",
+   "pole": null,
+   "chain": 1,
+   "mute": false,
+   "influence": 1.0
+  },
+  {
+   "owner": "toe.R",
+   "target": "IKtoe.R.001",
+   "pole": null,
+   "chain": 1,
+   "mute": false,
+   "influence": 1.0
+  }
+ ],
+ "ancestors": {
+  "lap.L": [
+   "waist.001"
+  ],
+  "handIK.L": [
+   "shoulder.L",
+   "chest",
+   "body",
+   "waist",
+   "waist.001"
+  ],
+  "elbow.R.001": [
+   "handIK.R.001",
+   "chest",
+   "body",
+   "waist",
+   "waist.001"
+  ],
+  "foot.R": [
+   "leg.R.001",
+   "lap.R.001",
+   "waist.001"
+  ],
+  "IKfoot.R.001": [
+   "toeroll.R.001",
+   "heelroll.R.001",
+   "heelsidel.R.001",
+   "heelsider.R.001",
+   "footcontrol.R.001"
+  ],
+  "forearm.L": [
+   "arm.L",
+   "shoulder.L",
+   "chest",
+   "body",
+   "waist",
+   "waist.001"
+  ],
+  "IKfoot.L": [
+   "toeroll.L",
+   "heelroll.L",
+   "heelsidel.L",
+   "heelsider.L",
+   "footcontrol.L"
+  ],
+  "foot.L": [
+   "leg.L",
+   "lap.L",
+   "waist.001"
+  ],
+  "Toe.L": [
+   "foot.L",
+   "leg.L",
+   "lap.L",
+   "waist.001"
+  ],
+  "kneetarget.L": [
+   "footcontrol.L"
+  ],
+  "leg.R.001": [
+   "lap.R.001",
+   "waist.001"
+  ],
+  "IKtoe.R.001": [
+   "Bone.014",
+   "toeroll.R.001",
+   "heelroll.R.001",
+   "heelsidel.R.001",
+   "heelsider.R.001",
+   "footcontrol.R.001"
+  ],
+  "kneetarget.R.001": [
+   "footcontrol.R.001"
+  ],
+  "arm.L": [
+   "shoulder.L",
+   "chest",
+   "body",
+   "waist",
+   "waist.001"
+  ],
+  "Bone.004": [
+   "footroll.L",
+   "toeroll.L",
+   "heelroll.L",
+   "heelsidel.L",
+   "heelsider.L",
+   "footcontrol.L"
+  ],
+  "Bone.007": [
+   "footroll.R.001",
+   "toeroll.R.001",
+   "heelroll.R.001",
+   "heelsidel.R.001",
+   "heelsider.R.001",
+   "footcontrol.R.001"
+  ],
+  "leg.L": [
+   "lap.L",
+   "waist.001"
+  ],
+  "lap.R.001": [
+   "waist.001"
+  ],
+  "arm.R.001": [
+   "shoulder.R.001",
+   "chest",
+   "body",
+   "waist",
+   "waist.001"
+  ],
+  "elbow.L": [
+   "handIK.L",
+   "shoulder.L",
+   "chest",
+   "body",
+   "waist",
+   "waist.001"
+  ],
+  "IKtoe.L": [
+   "Bone.013",
+   "toeroll.L",
+   "heelroll.L",
+   "heelsidel.L",
+   "heelsider.L",
+   "footcontrol.L"
+  ],
+  "toe.R": [
+   "foot.R",
+   "leg.R.001",
+   "lap.R.001",
+   "waist.001"
+  ]
+ },
+ "parents": {
+  "waist.001": null,
+  "waist": "waist.001",
+  "body": "waist",
+  "chest": "body",
+  "neck": "chest",
+  "Head": "neck",
+  "shoulder.L": "chest",
+  "arm.L": "shoulder.L",
+  "forearm.L": "arm.L",
+  "forearm.L.001": "forearm.L",
+  "palm.L": "forearm.L.001",
+  "finger401.L": "palm.L",
+  "finger402.L": "finger401.L",
+  "finger403.L": "finger402.L",
+  "finger301.L": "palm.L",
+  "finger302.L": "finger301.L",
+  "finger303.L": "finger302.L",
+  "finger201.L": "palm.L",
+  "finger202.L": "finger201.L",
+  "finger203.L": "finger202.L",
+  "finger101.L": "palm.L",
+  "finger102.L": "finger101.L",
+  "finger103.L": "finger102.L",
+  "thumb1.L": "palm.L",
+  "thumb2.L": "thumb1.L",
+  "thumb3.L": "thumb2.L",
+  "finger1ctrl.L": "palm.L",
+  "finger2ctrl.L": "palm.L",
+  "finger3ctrl.L": "palm.L",
+  "finger4ctrl.L": "palm.L",
+  "handIK.L": "shoulder.L",
+  "elbow.L": "handIK.L",
+  "shoulder.R.001": "chest",
+  "arm.R.001": "shoulder.R.001",
+  "forearm.R.001": "arm.R.001",
+  "forearm.R.002": "forearm.R.001",
+  "palm.R.001": "forearm.R.002",
+  "finger401.R.001": "palm.R.001",
+  "finger402.R.001": "finger401.R.001",
+  "finger403.R.001": "finger402.R.001",
+  "finger301.R.001": "palm.R.001",
+  "finger302.R.001": "finger301.R.001",
+  "finger303.R.001": "finger302.R.001",
+  "finger201.R.001": "palm.R.001",
+  "finger202.R.001": "finger201.R.001",
+  "finger203.R.001": "finger202.R.001",
+  "finger101.R.001": "palm.R.001",
+  "finger102.R.001": "finger101.R.001",
+  "finger103.R.001": "finger102.R.001",
+  "thumb1.R.001": "palm.R.001",
+  "thumb2.R.001": "thumb1.R.001",
+  "thumb3.R.001": "thumb2.R.001",
+  "finger1ctrl.R.001": "palm.R.001",
+  "finger2ctrl.R.001": "palm.R.001",
+  "finger3ctrl.R.001": "palm.R.001",
+  "finger4ctrl.R.001": "palm.R.001",
+  "handIK.R.001": "chest",
+  "elbow.R.001": "handIK.R.001",
+  "lap.L": "waist.001",
+  "leg.L": "lap.L",
+  "foot.L": "leg.L",
+  "Toe.L": "foot.L",
+  "lap.R.001": "waist.001",
+  "leg.R.001": "lap.R.001",
+  "foot.R": "leg.R.001",
+  "toe.R": "foot.R",
+  "footcontrol.L": null,
+  "heelsider.L": "footcontrol.L",
+  "heelsidel.L": "heelsider.L",
+  "heelroll.L": "heelsidel.L",
+  "toeroll.L": "heelroll.L",
+  "footroll.L": "toeroll.L",
+  "Bone.004": "footroll.L",
+  "Bone.013": "toeroll.L",
+  "IKtoe.L": "Bone.013",
+  "IKfoot.L": "toeroll.L",
+  "kneetarget.L": "footcontrol.L",
+  "Bone": null,
+  "Bone.001": null,
+  "footcontrol.R.001": null,
+  "heelsider.R.001": "footcontrol.R.001",
+  "heelsidel.R.001": "heelsider.R.001",
+  "heelroll.R.001": "heelsidel.R.001",
+  "toeroll.R.001": "heelroll.R.001",
+  "footroll.R.001": "toeroll.R.001",
+  "Bone.007": "footroll.R.001",
+  "Bone.014": "toeroll.R.001",
+  "IKtoe.R.001": "Bone.014",
+  "IKfoot.R.001": "toeroll.R.001",
+  "kneetarget.R.001": "footcontrol.R.001",
+  "Bone.008": null,
+  "Bone.009": null
+ }
+}

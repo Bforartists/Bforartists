@@ -1,0 +1,10 @@
+43 ('other', 'noshape', 'colhid', '-', '-')
+21 ('other', 'shape', 'colhid', '-', '-')
+2 ('other', 'shape', 'colhid', 'Bone.hide', '-')
+8 ('other', 'shape', 'colvis', '-', '-')
+33 ('other', 'shape', 'colvis', 'Bone.hide', '-')
+22 ('truth', 'shape', 'colvis', 'Bone.hide', '-')
+meta 'hide' equals Bone.hide (edit-mode flag) for all candidates: True
+candidates with Bone.hide True: 57  all pose bones with Bone.hide: 58  non-candidate hidden: ['breathe']
+Bone.hide True but no shape: []
+shape but Bone.hide False: ['leg_master.L', 'leg_master.R', 'arm_master.L', 'arm_master.R', 'knee_pole.parent.R', 'knee_pole.parent.L', 'knee_pole.torso.R', 'knee_pole.torso.L', 'spine', 'elbow_pole.chest.L', 'elbow_pole.chest.R', 'scarf_master', 'scarf.back', 'scarf1', 'scarf2', 'scarf3', 'scarf4', 'scarf.R', 'scarf.L', 'elbow_pole.torso.L', 'elbow_pole.torso.R', 'elbow_pole.parent.L', 'elbow_pole.parent.R', 'knee_pole.foot.R', 'knee_pole.foot.L', 'empty_parent.R', 'empty_child.R', 'empty_parent.L', 'empty_child.L']

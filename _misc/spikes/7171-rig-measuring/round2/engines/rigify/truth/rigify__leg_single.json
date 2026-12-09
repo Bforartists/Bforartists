@@ -1,0 +1,208 @@
+{
+ "schema": 1,
+ "engine": "rigify",
+ "subject": "leg_single",
+ "file": "rigs/rigify__leg_single.blend",
+ "rig_object": "RIG LEG Single",
+ "joint_list": "leg_single",
+ "joints": {
+  "thigh": {
+   "bone": "DEF-thigh.L",
+   "note": "IK route: no own control (thigh_ik.L rejected)",
+   "fk": {
+    "primary": "thigh_fk.L",
+    "valid": [],
+    "switches": {
+     "thigh_parent.L[IK_FK]": 1
+    },
+    "verified": {
+     "thigh_fk.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    },
+    "partial": [
+     "root",
+     "thigh_tweak.L"
+    ],
+    "sweep_added": [
+     "root:Z",
+     "thigh_tweak.L:Y"
+    ]
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "reject": [
+     "thigh_ik.L"
+    ],
+    "switches": {
+     "thigh_parent.L[IK_FK]": 0
+    },
+    "verified": {
+     "thigh_ik.L": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": ""
+     }
+    },
+    "partial": [
+     "root",
+     "thigh_tweak.L",
+     "foot_spin_ik.L",
+     "foot_heel_ik.L"
+    ],
+    "sweep_added": [
+     "root:Z",
+     "thigh_tweak.L:Y",
+     "foot_spin_ik.L:X",
+     "foot_heel_ik.L:X"
+    ]
+   }
+  },
+  "shin": {
+   "bone": "DEF-shin.L",
+   "note": "IK route: no own control",
+   "fk": {
+    "primary": "shin_fk.L",
+    "valid": [],
+    "switches": {
+     "thigh_parent.L[IK_FK]": 1
+    },
+    "verified": {
+     "shin_fk.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   },
+   "ik": null
+  },
+  "foot": {
+   "bone": "DEF-foot.L",
+   "note": "",
+   "fk": {
+    "primary": "foot_fk.L",
+    "valid": [],
+    "switches": {
+     "thigh_parent.L[IK_FK]": 1
+    },
+    "verified": {
+     "foot_fk.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   },
+   "ik": {
+    "primary": "foot_ik.L",
+    "valid": [],
+    "switches": {
+     "thigh_parent.L[IK_FK]": 0
+    },
+    "verified": {
+     "foot_ik.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "X"
+     }
+    }
+   }
+  },
+  "toe": {
+   "bone": "DEF-toe.L",
+   "note": "",
+   "fk": {
+    "primary": "toe_fk.L",
+    "valid": [],
+    "switches": {
+     "thigh_parent.L[IK_FK]": 1
+    },
+    "verified": {
+     "toe_fk.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   },
+   "ik": {
+    "primary": "toe_ik.L",
+    "valid": [],
+    "switches": {
+     "thigh_parent.L[IK_FK]": 0
+    },
+    "verified": {
+     "toe_ik.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  }
+ },
+ "body": {
+  "primary": null,
+  "note": "no body control: the part has no torso. root is the world root"
+ },
+ "ik_limbs": {
+  "leg_L": {
+   "end": "foot_ik.L",
+   "pole": "thigh_ik_target.L",
+   "root": "thigh_ik.L",
+   "end_bone": "DEF-foot.L",
+   "chain": [
+    "DEF-thigh.L",
+    "DEF-shin.L"
+   ],
+   "switches": {
+    "thigh_parent.L[IK_FK]": 0,
+    "thigh_parent.L[pole_vector]": 1
+   }
+  }
+ },
+ "switches": [
+  {
+   "limb": "leg_L",
+   "kind": "ik_fk",
+   "bone": "thigh_parent.L",
+   "prop": "IK_FK",
+   "ik_value": 0,
+   "fk_value": 1,
+   "default": 0,
+   "source": "Rigify UI text"
+  }
+ ],
+ "ik_limb_checks": {
+  "leg_L|end": {
+   "ctrl": "foot_ik.L",
+   "passes": true,
+   "best_axis": {
+    "axis": "X",
+    "end_moves_ratio": 1.0,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.067,
+    "ok": true
+   }
+  },
+  "leg_L|pole": {
+   "ctrl": "thigh_ik_target.L",
+   "passes": true,
+   "best_axis": {
+    "axis": "X",
+    "end_moves_ratio": 0.0,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.057,
+    "ok": true
+   }
+  }
+ },
+ "verification": {
+  "method": "posing check code/verify_truth2.py (rotate 0.2 rad, IK ends/poles translate 0.05) plus sweep of every visible control; see ENGINE_REPORT.md",
+  "sweep_added": 6
+ }
+}

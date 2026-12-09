@@ -1,0 +1,78 @@
+
+== family C: 20160 rules (orders x pivot_good [0.005, 0.01, 0.02, 0.04]), all-9 sum: best 173, median 158, worst 114  (16s)
+  leave-one-rig-out
+    held out          train   tied held min     mean      max in-sample  example chosen rule
+    sky                 152     16       21    21.00       21        21  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    rigify              155     16       18    18.00       18        18  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    mixamo              151     16       22    22.00       22        22  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    cartoon             151     99       20    20.65       22        22  present,ik,dof,pivot,mixed,shape,nmoved,carry pg=0.005
+    bm_jack             153     26       18    19.23       20        20  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    bm_jill             153     63       17    18.44       20        20  present,ik,carry,pivot,dof,mixed,shape,nmoved pg=0.005
+    mrb                 155     16       18    18.00       18        20  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    doll                155     42        6    13.67       18        18  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    rain                159    116       10    11.76       14        14  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    sum held-out: min 150  mean 162.7  max 173   (in-sample best per rig summed: 175; best single rule all 9: 173)
+  leave-one-group-out (Jack+Jill one group)
+    held out          train   tied held min     mean      max in-sample  example chosen rule
+    sky                 152     16       21    21.00       21        21  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    rigify              155     16       18    18.00       18        18  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    mixamo              151     16       22    22.00       22        22  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    cartoon             151     99       20    20.65       22        22  present,ik,dof,pivot,mixed,shape,nmoved,carry pg=0.005
+    bm_jack+bm_jill     135     14       35    35.71       36        40  present,ik,pivot,dof,mixed,shape,nmoved,carry pg=0.005
+    mrb                 155     16       18    18.00       18        20  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    doll                155     42        6    13.67       18        18  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    rain                159    116       10    11.76       14        14  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    sum held-out: min 150  mean 160.8  max 169   (in-sample best per rig summed: 175; best single rule all 9: 173)
+  RC in this family: all-9 169, rank 767 of 20160
+
+== family D: 20160 rules (orders x pivot_good [0.005, 0.01, 0.02, 0.04]), all-9 sum: best 171, median 153, worst 103  (15s)
+  leave-one-rig-out
+    held out          train   tied held min     mean      max in-sample  example chosen rule
+    sky                 150     12       21    21.00       21        21  carry,pivot,mixed,ik,shape,dof,nmoved pg=0.005
+    rigify              153     12       18    18.00       18        18  carry,pivot,mixed,ik,shape,dof,nmoved pg=0.005
+    mixamo              149     12       22    22.00       22        22  carry,pivot,mixed,ik,shape,dof,nmoved pg=0.005
+    cartoon             151     99       13    14.94       20        22  ik,dof,pivot,mixed,shape,nmoved,carry pg=0.005
+    bm_jack             151     12       20    20.00       20        20  carry,pivot,mixed,ik,shape,dof,nmoved pg=0.005
+    bm_jill             151     27       18    18.89       20        20  ik,carry,pivot,mixed,shape,dof,nmoved pg=0.005
+    mrb                 153     12       18    18.00       18        20  carry,pivot,mixed,ik,shape,dof,nmoved pg=0.005
+    doll                155     12        6     6.00        6        18  carry,shape,pivot,dof,ik,mixed,nmoved pg=0.005
+    rain                157     24       12    13.00       14        14  carry,pivot,mixed,ik,shape,dof,nmoved pg=0.005
+    sum held-out: min 148  mean 151.8  max 159   (in-sample best per rig summed: 175; best single rule all 9: 171)
+  leave-one-group-out (Jack+Jill one group)
+    held out          train   tied held min     mean      max in-sample  example chosen rule
+    sky                 150     12       21    21.00       21        21  carry,pivot,mixed,ik,shape,dof,nmoved pg=0.005
+    rigify              153     12       18    18.00       18        18  carry,pivot,mixed,ik,shape,dof,nmoved pg=0.005
+    mixamo              149     12       22    22.00       22        22  carry,pivot,mixed,ik,shape,dof,nmoved pg=0.005
+    cartoon             151     99       13    14.94       20        22  ik,dof,pivot,mixed,shape,nmoved,carry pg=0.005
+    bm_jack+bm_jill     132     30       35    35.40       36        40  ik,pivot,carry,mixed,shape,dof,nmoved pg=0.005
+    mrb                 153     12       18    18.00       18        20  carry,pivot,mixed,ik,shape,dof,nmoved pg=0.005
+    doll                155     12        6     6.00        6        18  carry,shape,pivot,dof,ik,mixed,nmoved pg=0.005
+    rain                157     24       12    13.00       14        14  carry,pivot,mixed,ik,shape,dof,nmoved pg=0.005
+    sum held-out: min 145  mean 148.3  max 155   (in-sample best per rig summed: 175; best single rule all 9: 171)
+  RD in this family: all-9 169, rank 13 of 20160
+
+== family CD: 161280 rules (orders x pivot_good [0.005, 0.01, 0.02, 0.04]), all-9 sum: best 173, median 155, worst 103  (115s)
+  leave-one-rig-out
+    held out          train   tied held min     mean      max in-sample  example chosen rule
+    sky                 152     32       21    21.00       21        21  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    rigify              155     32       18    18.00       18        18  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    mixamo              151     32       22    22.00       22        22  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    cartoon             151    792       13    16.48       22        22  present,ik,dof,pivot,mixed,shape,nmoved,carry pg=0.005
+    bm_jack             153     42       18    19.52       20        20  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    bm_jill             153    146       17    18.40       20        20  present,ik,carry,pivot,dof,mixed,shape,nmoved pg=0.005
+    mrb                 155     32       18    18.00       18        20  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    doll                155    156        6    10.13       18        18  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    rain                159    184       10    12.02       14        14  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    sum held-out: min 143  mean 155.6  max 173   (in-sample best per rig summed: 175; best single rule all 9: 173)
+  leave-one-group-out (Jack+Jill one group)
+    held out          train   tied held min     mean      max in-sample  example chosen rule
+    sky                 152     32       21    21.00       21        21  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    rigify              155     32       18    18.00       18        18  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    mixamo              151     32       22    22.00       22        22  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    cartoon             151    792       13    16.48       22        22  present,ik,dof,pivot,mixed,shape,nmoved,carry pg=0.005
+    bm_jack+bm_jill     135     16       35    35.62       36        40  present,ik,pivot,dof,mixed,shape,nmoved,carry pg=0.005
+    mrb                 155     32       18    18.00       18        20  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    doll                155    156        6    10.13       18        18  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    rain                159    184       10    12.02       14        14  present,carry,pivot,dof,ik,mixed,shape,nmoved pg=0.005
+    sum held-out: min 143  mean 153.3  max 169   (in-sample best per rig summed: 175; best single rule all 9: 173)
+  RC in this family: all-9 169, rank 1446 of 161280

@@ -1,0 +1,12 @@
+FILE rigcreator__head_stylized | armature RC RIG Head - Stylized | pose bones 8, deform flagged 4, tracked 4, candidates 8 (all locked: 0) | height 0.354 m
+COST evaluations 55, collect 0.02 s (eval 0.00 s, 0.05 ms each), switch candidates 0, flips 0, rig unchanged: True []
+BODY control ranking: [('FKchest.001', 1.0, 8)]
+IK candidates: []
+SWITCHES (changes an influence): []
+SWITCHES (found but no influence change): []
+MIRROR pairs: 0
+FK: deform bone -> best control (state) [n qualifying]
+   chest                    FKchest.001 (state 0, ratio 1.00, pivot 0 mm, carries) [1]
+   neck.01                  FKneck.01.001 (state 0, ratio 1.00, pivot 0 mm, carries) [2]
+   neck.02                  FKneck.01.002 (state 0, ratio 1.00, pivot 0 mm, carries) [2]
+   head                     FKneck.01.003 (state 0, ratio 1.00, pivot 0 mm, carries) [3]

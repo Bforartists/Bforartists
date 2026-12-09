@@ -1,0 +1,157 @@
+{
+ "rv_base": {
+  "original_order": [
+   [
+    "Hips",
+    1.0
+   ],
+   [
+    "Spine",
+    0.827
+   ],
+   [
+    "Spine1",
+    0.808
+   ]
+  ],
+  "hips_last": [
+   [
+    "Hips",
+    1.0
+   ],
+   [
+    "Spine",
+    0.827
+   ],
+   [
+    "Spine1",
+    0.808
+   ]
+  ],
+  "fk_same": true
+ },
+ "rv_nu_x": {
+  "original_order": [
+   [
+    "Hips",
+    0.0
+   ],
+   [
+    "Spine",
+    0.0
+   ],
+   [
+    "Spine1",
+    0.0
+   ]
+  ],
+  "hips_last": [
+   [
+    "Spine",
+    0.0
+   ],
+   [
+    "Spine1",
+    0.0
+   ],
+   [
+    "Spine2",
+    0.0
+   ]
+  ],
+  "fk_same": true
+ },
+ "rv_nu_up": {
+  "original_order": [
+   [
+    "Hips",
+    0.0
+   ],
+   [
+    "Spine",
+    0.0
+   ],
+   [
+    "Spine1",
+    0.0
+   ]
+  ],
+  "hips_last": [
+   [
+    "Spine",
+    0.0
+   ],
+   [
+    "Spine1",
+    0.0
+   ],
+   [
+    "Spine2",
+    0.0
+   ]
+  ],
+  "fk_same": true
+ },
+ "rv_nu_z": {
+  "original_order": [
+   [
+    "Hips",
+    0.0
+   ],
+   [
+    "Spine",
+    0.0
+   ],
+   [
+    "Spine1",
+    0.0
+   ]
+  ],
+  "hips_last": [
+   [
+    "Spine",
+    0.0
+   ],
+   [
+    "Spine1",
+    0.0
+   ],
+   [
+    "Spine2",
+    0.0
+   ]
+  ],
+  "fk_same": true
+ },
+ "rv_nu_mild": {
+  "original_order": [
+   [
+    "Hips",
+    1.0
+   ],
+   [
+    "Spine",
+    0.827
+   ],
+   [
+    "Spine1",
+    0.808
+   ]
+  ],
+  "hips_last": [
+   [
+    "Hips",
+    1.0
+   ],
+   [
+    "Spine",
+    0.827
+   ],
+   [
+    "Spine1",
+    0.808
+   ]
+  ],
+  "fk_same": true
+ }
+}

@@ -1,0 +1,115 @@
+{
+ "schema": 1,
+ "engine": "rigcreator",
+ "subject": "head_animation_realistic",
+ "file": "rigs/rigcreator__head_animation_realistic.blend",
+ "rig_object": "RC RIG Head (Animation) - Realistic",
+ "joint_list": "rc_chain_head_animation_realistic",
+ "joints": {
+  "chest": {
+   "bone": "chest",
+   "note": "",
+   "fk": {
+    "primary": "FKchest.001",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "verified": {
+     "FKchest.001": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "neck.01": {
+   "bone": "neck.01",
+   "note": "",
+   "fk": {
+    "primary": "FKneck.01.001",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "verified": {
+     "FKneck.01.001": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "neck.02": {
+   "bone": "neck.02",
+   "note": "",
+   "fk": {
+    "primary": "FKneck.01.002",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKneck.01.001"
+    ],
+    "verified": {
+     "FKneck.01.002": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKneck.01.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "head": {
+   "bone": "head",
+   "note": "",
+   "fk": {
+    "primary": "FKneck.01.003",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKneck.01.002"
+    ],
+    "verified": {
+     "FKneck.01.003": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKneck.01.002": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  }
+ },
+ "body": {
+  "primary": null,
+  "also": [],
+  "note": "no torso in this part; no body control"
+ },
+ "ik_limbs": {},
+ "switches": [],
+ "note": "No IK/FK switch exists in this rig: legs are IK only, the other chains FK only. Pole constraint is always on.",
+ "ik_limb_checks": {},
+ "verification": {
+  "method": "code/verify_truth.py: rotate the control 0.2 rad about each free local axis, switches as stated; turns >=0.8..1.25 of the angle, head within 8 % of height of the axis, deform ancestors < 0.1; IK limbs: translate end/pole 0.05 m",
+  "disagreements": []
+ }
+}

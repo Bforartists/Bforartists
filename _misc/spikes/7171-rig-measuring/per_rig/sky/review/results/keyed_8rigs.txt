@@ -1,0 +1,8 @@
+V0_keyed_act                 sky 21! rigify 18 mixamo 22 cartoon 9 bm_jack 20 bm_jill 18 mrb 18 doll 17!  | total 143 body 6/8
+V1_keyed_act                 sky 21! rigify 18 mixamo 22 cartoon 10 bm_jack 20 bm_jill 18 mrb 18 doll 6!  | total 133 body 6/8
+V0_keyed_sel                 sky 20! rigify 18 mixamo 22 cartoon 5 bm_jack 20 bm_jill 18 mrb 18 doll 17!  | total 138 body 6/8
+V1_keyed_sel                 sky 20! rigify 18 mixamo 22 cartoon 21 bm_jack 20 bm_jill 18 mrb 18 doll 6!  | total 143 body 6/8
+V0_keyed_both                sky 21! rigify 18 mixamo 22 cartoon 9 bm_jack 20 bm_jill 18 mrb 18 doll 17!  | total 143 body 6/8
+V1_keyed_both                sky 21! rigify 18 mixamo 22 cartoon 10 bm_jack 20 bm_jill 18 mrb 18 doll 6!  | total 133 body 6/8
+V0_keyed_after_mixed         sky 21! rigify 18 mixamo 22 cartoon 12 bm_jack 20 bm_jill 18 mrb 18 doll 17!  | total 146 body 6/8
+V1_keyed_after_mixed         sky 21! rigify 18 mixamo 22 cartoon 17 bm_jack 20 bm_jill 18 mrb 18 doll 6!  | total 140 body 6/8

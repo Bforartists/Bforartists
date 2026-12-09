@@ -1,0 +1,29 @@
+== bone lowerSpine
+   root           [(2, 'abs', (1.0, 62.0, 1.0), 'rel', None)]
+   characterRoot  [(0, 'abs', (1.0, 0.0, 1.0), 'rel', None), (1, 'abs', (1.0, 0.0, 1.0), 'rel', None), (2, 'abs', (1.0, 0.0, 1.0), 'rel', None)]
+   bodyRoot       [(0, 'abs', (1.0, 0.0, 1.0), 'rel', (1.0, 0.0, 1.0)), (1, 'abs', (1.0, 0.0, 1.0), 'rel', (1.0, 0.0, 1.0)), (2, 'abs', (1.0, 0.0, 1.0), 'rel', (1.0, 0.0, 1.0))]
+   lowerSpine     [(0, 'abs', (1.0, 0.0, 1.0), 'rel', (1.0, 0.0, 1.0)), (1, 'abs', (1.0, 0.0, 1.0), 'rel', (1.0, 0.0, 1.0)), (2, 'abs', (1.0, 0.0, 1.0), 'rel', (1.0, 0.0, 1.0))]
+   rule ranking: [('lowerSpine', '|r-1|=0.00', 'dof', 3), ('bodyRoot', '|r-1|=0.00', 'dof', 3), ('characterRoot', '|r-1|=0.00', 'dof', 3), ('root', '|r-1|=0.00', 'dof', 1)]
+== bone upperSpine
+   root           [(2, 'abs', (1.0, 18.5, 1.0), 'rel', None)]
+   characterRoot  [(0, 'abs', (1.0, 179.8, 1.0), 'rel', None), (1, 'abs', (1.0, 174.4, 1.0), 'rel', None), (2, 'abs', (1.0, 43.5, 1.0), 'rel', None)]
+   bodyRoot       [(0, 'abs', (1.0, 179.8, 1.0), 'rel', None), (1, 'abs', (1.0, 174.4, 1.0), 'rel', None), (2, 'abs', (1.0, 43.5, 1.0), 'rel', None)]
+   lowerSpine     [(0, 'abs', (2.0, 89.9, 1.0), 'rel', (1.0, 4.5, 1.0)), (1, 'abs', (1.996, 0.0, 1.0), 'rel', (1.0, 0.0, 0.99)), (2, 'abs', (1.996, 90.1, 1.0), 'rel', (1.0, 4.5, 0.99))]
+   rule ranking: [('lowerSpine', '|r-1|=0.00', 'dof', 3), ('root', '|r-1|=0.00', 'dof', 1), ('bodyRoot', '|r-1|=0.00', 'dof', 1), ('characterRoot', '|r-1|=0.00', 'dof', 1)]
+== bone lowerNeck
+   root           [(2, 'abs', (1.0, 50.5, 1.0), 'rel', None)]
+   characterRoot  [(0, 'abs', (1.0, 372.4, 1.0), 'rel', None), (1, 'abs', (1.0, 355.0, 1.0), 'rel', None), (2, 'abs', (1.0, 112.5, 1.0), 'rel', None)]
+   bodyRoot       [(0, 'abs', (1.0, 372.4, 1.0), 'rel', None), (1, 'abs', (1.0, 355.0, 1.0), 'rel', None), (2, 'abs', (1.0, 112.5, 1.0), 'rel', None)]
+   lowerSpine     [(0, 'abs', (2.0, 283.0, 1.0), 'rel', None), (1, 'abs', (1.996, 11.7, 1.0), 'rel', None), (2, 'abs', (1.996, 283.0, 1.0), 'rel', None)]
+   lowerNeck      [(0, 'abs', (1.0, 0.0, 1.0), 'rel', (1.0, 0.0, 1.0)), (1, 'abs', (1.0, 0.0, 1.0), 'rel', (1.0, 0.0, 1.0)), (2, 'abs', (1.0, 0.0, 1.0), 'rel', (1.0, 0.0, 1.0))]
+   rule ranking: [('lowerNeck', '|r-1|=0.00', 'dof', 3), ('root', '|r-1|=0.00', 'dof', 1), ('bodyRoot', '|r-1|=0.00', 'dof', 1), ('characterRoot', '|r-1|=0.00', 'dof', 1)]
+== bone upperNeck
+   (not a scored bone: no records kept)
+== bone head
+   root           [(2, 'abs', (1.0, 5.9, 1.0), 'rel', None)]
+   characterRoot  [(0, 'abs', (1.0, 442.3, 1.0), 'rel', None), (1, 'abs', (1.0, 437.1, 1.0), 'rel', None), (2, 'abs', (1.0, 67.9, 1.0), 'rel', None)]
+   bodyRoot       [(0, 'abs', (1.0, 442.3, 1.0), 'rel', None), (1, 'abs', (1.0, 437.1, 1.0), 'rel', None), (2, 'abs', (1.0, 67.9, 1.0), 'rel', None)]
+   lowerSpine     [(0, 'abs', (2.0, 352.7, 1.0), 'rel', None), (1, 'abs', (1.996, 55.5, 1.0), 'rel', None), (2, 'abs', (1.996, 347.9, 1.0), 'rel', None)]
+   lowerNeck      [(0, 'abs', (2.5, 55.3, 1.0), 'rel', (0.5, 9.0, 1.0)), (1, 'abs', (2.437, 4.5, 0.98), 'rel', (0.5, 1.1, 0.82)), (2, 'abs', (2.437, 56.6, 0.98), 'rel', (0.5, 8.8, 0.82))]
+   head           [(0, 'abs', (0.5, 0.0, 1.0), 'rel', (0.5, 0.0, 1.0)), (1, 'abs', (0.5, 0.0, 1.0), 'rel', (0.5, 0.0, 1.0)), (2, 'abs', (0.5, 0.0, 1.0), 'rel', (0.5, 0.0, 1.0))]
+   rule ranking: [('head', '|r-1|=0.50', 'dof', 3), ('root', '|r-1|=0.00', 'dof', 1), ('lowerNeck', '|r-1|=0.50', 'dof', 1), ('bodyRoot', '|r-1|=0.00', 'dof', 1), ('characterRoot', '|r-1|=0.00', 'dof', 1)]

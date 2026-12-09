@@ -1,0 +1,14 @@
+truth: lenient
+rule                                     sky  rigify  mixamo cartoon bm_jack bm_jill     mrb    doll    rain   sum
+V0 frozen                                 21      20      22       5      20      18      18      17      14   155
+V1 shape first                            21      20      22      21      20      18      18       6      14   160
+P0 parent rule on V0                      21      21      22       5      22      22      19      17      14   163
+P1 parent rule on V1                      21      21      22      21      22      22      19      16      14   178
+D doll order                              21      20      22      20      20      18      18      18      14   171
+C presented first                         21      20      22      21      20      18      18      17      14   171
+M MrBHead (or-relative + order)           21      20      22      20      21      21      22      18      15   180
+P+C parent rule, presented first          21      21      22      21      22      22      19      17      14   179
+C+P presented, then parent                21      21      22      21      22      22      19      17      14   179
+P+D parent rule on doll order             21      21      22      20      22      22      19      18      14   179
+P+M parent rule on MrBHead                21      21      22      20      22      22      21      18      15   182
+P+M (no 'none')                           21      20      22      20      21      21      22      18      15   180

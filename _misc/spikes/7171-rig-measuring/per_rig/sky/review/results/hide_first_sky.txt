@@ -1,0 +1,3 @@
+V0_hidfirst                  sky 3!  | total 3 body 0/1
+V0_visfirst_then_hid         sky 21!  | total 21 body 0/1
+V0_present_first             sky 21!  | total 21 body 0/1

@@ -1,0 +1,22 @@
+{
+ "deps": {
+  "n_pose_bones": 2216,
+  "n_closure": 1043,
+  "n_candidates": 2204,
+  "n_candidates_in_closure": 1039,
+  "channels_state0_all": 13001,
+  "channels_state0_closure": 6072,
+  "live_controls": 1024,
+  "live_not_in_closure": [
+   "TAN-STR-Nose_Main",
+   "TAN-STR-Nose_Main_End"
+  ],
+  "n_live_not_in_closure": 2,
+  "closure_not_live": 17,
+  "via_counts": {
+   "constraint": 218,
+   "driver": 10,
+   "parent": 443
+  }
+ }
+}

@@ -1,0 +1,52 @@
+loaded sky 2383 records 0s
+loaded rigify 1942 records 1s
+loaded mixamo 303 records 1s
+loaded cartoon 2356 records 2s
+loaded bm_jack 1086 records 2s
+loaded bm_jill 1134 records 2s
+loaded mrb 332 records 3s
+loaded doll 360 records 3s
+loaded rain 3496 records 7s
+V0 frozen order                                                             A 153 B 137 | sky 21 rigify 18 mixamo 22 cartoon 5 bm_jack 20 bm_jill 18 mrb 18 doll 17 rain 14
+MrB rule (rel 0.4-2.5; carry2,pivot,mixed,shape + tail without carry)       A 178 B 161 | sky 21 rigify 18 mixamo 22 cartoon 20 bm_jack 21 bm_jill 21 mrb 22 doll 18 rain 15
+MrB 4-feature form with old tail (carry kept)                               A 176 B 159 | sky 21 rigify 18 mixamo 22 cartoon 20 bm_jack 21 bm_jill 21 mrb 21 doll 18 rain 14
+doll rule R (ik,carry,pivot,mixed,shape,dof,...)                            A 169 B 153 | sky 21 rigify 18 mixamo 22 cartoon 20 bm_jack 20 bm_jill 18 mrb 18 doll 18 rain 14
+cartoon rule R (present first, then frozen)                                 A 169 B 152 | sky 21 rigify 18 mixamo 22 cartoon 21 bm_jack 20 bm_jill 18 mrb 18 doll 17 rain 14
+V0 vs frozen analyse pick mismatches: []
+  sky      investigator RULE A 21 B 21 | mine A 21 B 21 || V0 investigator A 21 B 21 | mine A 21 B 21
+  rigify   investigator RULE A 18 B 18 | mine A 18 B 18 || V0 investigator A 18 B 18 | mine A 18 B 18
+  mixamo   investigator RULE A 22 B 18 | mine A 22 B 18 || V0 investigator A 22 B 18 | mine A 22 B 18
+  cartoon  investigator RULE A 20 B 19 | mine A 20 B 19 || V0 investigator A  5 B  4 | mine A  5 B  4
+  bm_jack  investigator RULE A 21 B 21 | mine A 21 B 21 || V0 investigator A 20 B 20 | mine A 20 B 20
+  bm_jill  investigator RULE A 21 B 21 | mine A 21 B 21 || V0 investigator A 18 B 18 | mine A 18 B 18
+  mrb      investigator RULE A 22 B 19 | mine A 22 B 19 || V0 investigator A 18 B 16 | mine A 18 B 16
+  doll     investigator RULE A 18 B  9 | mine A 18 B  9 || V0 investigator A 17 B  8 | mine A 17 B  8
+  rain     investigator RULE A 15 B 15 | mine A 15 B 15 || V0 investigator A 14 B 14 | mine A 14 B 14
+
+Joint by joint (only joints where the five orderings do not all agree on right/wrong):
+  cartoon  hips     truth hips             | -- MCH-hips.flex | OK hips | OK hips | OK hips | OK hips
+  cartoon  spine1   truth spine            | -- MCH-spine.flex | OK spine | OK spine | OK spine | OK spine
+  cartoon  spine2   truth ribs             | -- MCH-ribs.flex | -- MCH-ribs.flex | -- MCH-ribs.flex | -- MCH-ribs.flex | OK ribs
+  cartoon  neck     truth neck             | -- MCH-neck | OK neck | OK neck | OK neck | OK neck
+  cartoon  clav_L   truth shoulder.L       | -- DEF-shoulder.L | OK shoulder.L | OK shoulder.L | OK shoulder.L | OK shoulder.L
+  cartoon  farm_L   truth forearm.L        | -- DEF-forearm.L.01 | OK forearm.L | OK forearm.L | OK forearm.L | OK forearm.L
+  cartoon  hand_L   truth hand.L           | -- DEF-hand.L | OK hand.L | OK hand.L | OK hand.L | OK hand.L
+  cartoon  shin_L   truth shin.L           | -- DEF-shin.L.01 | OK shin.L | OK shin.L | OK shin.L | OK shin.L
+  cartoon  foot_L   truth foot.L           | -- DEF-foot.L | OK foot.L | OK foot.L | OK foot.L | OK foot.L
+  cartoon  toe_L    truth toe.L            | -- DEF-toe.L | OK toe.L | OK toe.L | OK toe.L | OK toe.L
+  cartoon  clav_R   truth shoulder.R       | -- DEF-shoulder.R | OK shoulder.R | OK shoulder.R | OK shoulder.R | OK shoulder.R
+  cartoon  farm_R   truth forearm.R        | -- DEF-forearm.R.01 | OK forearm.R | OK forearm.R | OK forearm.R | OK forearm.R
+  cartoon  hand_R   truth hand.R           | -- DEF-hand.R | OK hand.R | OK hand.R | OK hand.R | OK hand.R
+  cartoon  shin_R   truth shin.R           | -- DEF-shin.R.01 | OK shin.R | OK shin.R | OK shin.R | OK shin.R
+  cartoon  foot_R   truth foot.R           | -- DEF-foot.R | OK foot.R | OK foot.R | OK foot.R | OK foot.R
+  cartoon  toe_R    truth toe.R            | -- DEF-toe.R | OK toe.R | OK toe.R | OK toe.R | OK toe.R
+  bm_jack  spine2   truth chest            | -- torso | OK chest | OK chest | -- torso | -- torso
+  bm_jill  spine2   truth chest            | -- torso | OK chest | OK chest | -- torso | -- torso
+  bm_jill  spine3   truth chest            | -- torso | OK chest | OK chest | -- torso | -- torso
+  bm_jill  head     truth head             | -- torso | OK head | OK head | -- torso | -- torso
+  mrb      spine1   truth lowerSpine       | -- bodyRoot | OK lowerSpine | -- bodyRoot | -- bodyRoot | -- bodyRoot
+  mrb      spine2   truth lowerSpine       | -- root | OK lowerSpine | OK lowerSpine | -- root | -- root
+  mrb      neck     truth lowerNeck        | -- root | OK lowerNeck | OK lowerNeck | -- root | -- root
+  mrb      head     truth head             | -- root | OK head | OK head | -- root | -- root
+  doll     hips     truth waist.001        | -- waist | OK waist.001 | OK waist.001 | OK waist.001 | -- waist
+  rain     spine2   truth FK-RibCage       | -- DEF-Spine2 | OK FK-RibCage | -- STR-Spine1 | -- STR-Spine1 | -- STR-Spine1

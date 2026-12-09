@@ -1,0 +1,284 @@
+{
+ "V0": {
+  "sky": [
+   21,
+   22,
+   false
+  ],
+  "rigify": [
+   18,
+   20,
+   true
+  ],
+  "mixamo": [
+   22,
+   22,
+   true
+  ],
+  "cartoon": [
+   5,
+   20,
+   true
+  ],
+  "bm_jack": [
+   20,
+   21,
+   true
+  ],
+  "bm_jill": [
+   18,
+   21,
+   true
+  ],
+  "mrb": [
+   18,
+   20,
+   true
+  ],
+  "doll": [
+   17,
+   22,
+   false
+  ],
+  "rain": [
+   14,
+   19,
+   false
+  ]
+ },
+ "V0+par": {
+  "sky": [
+   21,
+   22,
+   false
+  ],
+  "rigify": [
+   18,
+   21,
+   true
+  ],
+  "mixamo": [
+   22,
+   22,
+   true
+  ],
+  "cartoon": [
+   5,
+   20,
+   true
+  ],
+  "bm_jack": [
+   20,
+   21,
+   true
+  ],
+  "bm_jill": [
+   19,
+   21,
+   true
+  ],
+  "mrb": [
+   19,
+   20,
+   true
+  ],
+  "doll": [
+   17,
+   22,
+   false
+  ],
+  "rain": [
+   14,
+   19,
+   false
+  ]
+ },
+ "V0+par+X": {
+  "sky": [
+   21,
+   22,
+   false
+  ],
+  "rigify": [
+   18,
+   21,
+   true
+  ],
+  "mixamo": [
+   22,
+   22,
+   true
+  ],
+  "cartoon": [
+   5,
+   20,
+   true
+  ],
+  "bm_jack": [
+   20,
+   21,
+   true
+  ],
+  "bm_jill": [
+   19,
+   21,
+   true
+  ],
+  "mrb": [
+   19,
+   20,
+   true
+  ],
+  "doll": [
+   17,
+   22,
+   false
+  ],
+  "rain": [
+   14,
+   19,
+   false
+  ]
+ },
+ "V0+helper": {
+  "sky": [
+   21,
+   22,
+   false
+  ],
+  "rigify": [
+   18,
+   20,
+   true
+  ],
+  "mixamo": [
+   22,
+   22,
+   true
+  ],
+  "cartoon": [
+   5,
+   20,
+   true
+  ],
+  "bm_jack": [
+   20,
+   21,
+   true
+  ],
+  "bm_jill": [
+   18,
+   21,
+   true
+  ],
+  "mrb": [
+   18,
+   20,
+   true
+  ],
+  "doll": [
+   17,
+   22,
+   false
+  ],
+  "rain": [
+   14,
+   19,
+   false
+  ]
+ },
+ "V0+helper+par": {
+  "sky": [
+   21,
+   22,
+   false
+  ],
+  "rigify": [
+   18,
+   20,
+   true
+  ],
+  "mixamo": [
+   22,
+   22,
+   true
+  ],
+  "cartoon": [
+   5,
+   20,
+   true
+  ],
+  "bm_jack": [
+   20,
+   21,
+   true
+  ],
+  "bm_jill": [
+   20,
+   21,
+   true
+  ],
+  "mrb": [
+   19,
+   20,
+   true
+  ],
+  "doll": [
+   17,
+   22,
+   false
+  ],
+  "rain": [
+   14,
+   19,
+   false
+  ]
+ },
+ "V0+helper+par+X": {
+  "sky": [
+   21,
+   22,
+   false
+  ],
+  "rigify": [
+   19,
+   21,
+   true
+  ],
+  "mixamo": [
+   22,
+   22,
+   true
+  ],
+  "cartoon": [
+   5,
+   20,
+   true
+  ],
+  "bm_jack": [
+   20,
+   21,
+   true
+  ],
+  "bm_jill": [
+   20,
+   21,
+   true
+  ],
+  "mrb": [
+   19,
+   20,
+   true
+  ],
+  "doll": [
+   17,
+   22,
+   false
+  ],
+  "rain": [
+   14,
+   19,
+   false
+  ]
+ }
+}

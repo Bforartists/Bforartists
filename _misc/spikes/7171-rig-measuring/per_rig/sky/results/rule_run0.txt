@@ -1,0 +1,10 @@
+V0 body_anc                        sky 21 rigify 18 mixamo 22 cartoon 5 bm_jack 20 bm_jill 18 mrb 18 doll 17! rain 14!  | dev 61 held 92 all 153  inQ 189  body 7/9
+V0 anc_tie                         sky 20! rigify 18 mixamo 22 cartoon 1 bm_jack 20 bm_jill 18 mrb 18 doll 17! rain 13!  | dev 60 held 87 all 147  inQ 189  body 6/9
+V0 anc_tie+body_anc                sky 20 rigify 18 mixamo 22 cartoon 1 bm_jack 20 bm_jill 18 mrb 18 doll 17! rain 13!  | dev 60 held 87 all 147  inQ 189  body 7/9
+V0 geo+anc_tie+body_anc            sky 21 rigify 16 mixamo 22 cartoon 9 bm_jack 20 bm_jill 18 mrb 18 doll 17! rain 10!  | dev 59 held 92 all 151  inQ 189  body 7/9
+V1 body_anc                        sky 21 rigify 18 mixamo 22 cartoon 21 bm_jack 20 bm_jill 18 mrb 18 doll 6! rain 14!  | dev 61 held 97 all 158  inQ 189  body 7/9
+V1 anc_tie                         sky 20! rigify 18 mixamo 22 cartoon 15 bm_jack 20 bm_jill 18 mrb 18 doll 6! rain 13!  | dev 60 held 90 all 150  inQ 189  body 6/9
+V1 anc_tie+body_anc                sky 20 rigify 18 mixamo 22 cartoon 15 bm_jack 20 bm_jill 18 mrb 18 doll 6! rain 13!  | dev 60 held 90 all 150  inQ 189  body 7/9
+V1 geo+anc_tie+body_anc            sky 21 rigify 16 mixamo 22 cartoon 11 bm_jack 20 bm_jill 18 mrb 18 doll 6! rain 10!  | dev 59 held 83 all 142  inQ 189  body 7/9
+
+[exited with code 0]

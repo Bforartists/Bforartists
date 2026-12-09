@@ -1,0 +1,255 @@
+{
+ "schema": 1,
+ "engine": "rigcreator",
+ "subject": "leg_single",
+ "file": "rigs/rigcreator__leg_single.blend",
+ "rig_object": "RC RIG LEG Single",
+ "joint_list": "rc_chain_leg_single",
+ "joints": {
+  "thigh.L": {
+   "bone": "thigh.L",
+   "note": "IK root joint: the IK solver overrides a rotation of the root control (only its twist about Y is free)",
+   "fk": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "cont_ik_thigh.L.001",
+     "ik_thigh.L.001"
+    ],
+    "verified": {
+     "cont_ik_thigh.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     },
+     "ik_thigh.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "cont_ik_thigh.L.001",
+     "ik_thigh.L.001"
+    ],
+    "verified": {
+     "cont_ik_thigh.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     },
+     "ik_thigh.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   }
+  },
+  "shin.L": {
+   "bone": "shin.L",
+   "note": "IK middle joint: no control of its own",
+   "fk": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "ik_thigh.L.002"
+    ],
+    "reject": [
+     "cont_ik_thigh.L.004",
+     "cont_ik_thigh.L.001"
+    ],
+    "verified": {
+     "ik_thigh.L.002": {
+      "claimed_as": "partial",
+      "passes": true,
+      "axes_ok": "Y",
+      "all_free_axes_ok": false
+     },
+     "cont_ik_thigh.L.004": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     },
+     "cont_ik_thigh.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "ik_thigh.L.002"
+    ],
+    "reject": [
+     "cont_ik_thigh.L.004",
+     "cont_ik_thigh.L.001"
+    ],
+    "verified": {
+     "ik_thigh.L.002": {
+      "claimed_as": "partial",
+      "passes": true,
+      "axes_ok": "Y",
+      "all_free_axes_ok": false
+     },
+     "cont_ik_thigh.L.004": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     },
+     "cont_ik_thigh.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   }
+  },
+  "foot.L": {
+   "bone": "foot.L",
+   "note": "IK end: the target control turns and places the end bone",
+   "fk": {
+    "primary": "cont_ik_thigh.L.003",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "ik_thigh.L.003",
+     "cont_ik_thigh.L.001"
+    ],
+    "verified": {
+     "cont_ik_thigh.L.003": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "ik_thigh.L.003": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     },
+     "cont_ik_thigh.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": {
+    "primary": "cont_ik_thigh.L.003",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "ik_thigh.L.003",
+     "cont_ik_thigh.L.001"
+    ],
+    "verified": {
+     "cont_ik_thigh.L.003": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "ik_thigh.L.003": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     },
+     "cont_ik_thigh.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   }
+  },
+  "toe.L": {
+   "bone": "toe.L",
+   "note": "",
+   "fk": {
+    "primary": "FKtoe.L.001",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "verified": {
+     "FKtoe.L.001": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  }
+ },
+ "body": {
+  "primary": null,
+  "also": [],
+  "note": "no torso in this part; no body control"
+ },
+ "ik_limbs": {
+  "thigh.L": {
+   "end": "cont_ik_thigh.L.003",
+   "pole": "cont_ik_thigh.L.004",
+   "root": "cont_ik_thigh.L.001",
+   "end_bone": "foot.L",
+   "chain": [
+    "thigh.L",
+    "shin.L"
+   ],
+   "switches": {}
+  }
+ },
+ "switches": [],
+ "note": "No IK/FK switch exists in this rig: legs are IK only, the other chains FK only. Pole constraint is always on.",
+ "ik_limb_checks": {
+  "thigh.L|end": {
+   "ctrl": "cont_ik_thigh.L.003",
+   "passes": true,
+   "best_axis": {
+    "axis": "X",
+    "end_moves_ratio": 1.0,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.02,
+    "ok": true
+   }
+  },
+  "thigh.L|pole": {
+   "ctrl": "cont_ik_thigh.L.004",
+   "passes": true,
+   "best_axis": {
+    "axis": "X",
+    "end_moves_ratio": 0.0,
+    "chain_root_moves_ratio": 0.0,
+    "max_chain_rotation_rad": 0.05,
+    "ok": true
+   }
+  }
+ },
+ "verification": {
+  "method": "code/verify_truth.py: rotate the control 0.2 rad about each free local axis, switches as stated; turns >=0.8..1.25 of the angle, head within 8 % of height of the axis, deform ancestors < 0.1; IK limbs: translate end/pole 0.05 m",
+  "disagreements": []
+ }
+}

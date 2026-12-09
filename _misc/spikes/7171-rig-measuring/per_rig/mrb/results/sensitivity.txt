@@ -1,0 +1,7 @@
+final: c2 0.5, band 0.4-2.5              sky 21 rigify 18 mixamo 22 cartoon 20 bm_jack 21 bm_jill 21 mrb 22 doll 18 rain 15 | total 178 | held 117 | dev 61
+c2 0.3                                   sky 21 rigify 18 mixamo 22 cartoon 20 bm_jack 21 bm_jill 21 mrb 22 doll 18 rain 15 | total 178 | held 117 | dev 61
+c2 0.7                                   sky 21 rigify 18 mixamo 22 cartoon 20 bm_jack 21 bm_jill 21 mrb 22 doll 18 rain 15 | total 178 | held 117 | dev 61
+c2 0.9                                   sky 21 rigify 18 mixamo 22 cartoon 20 bm_jack 21 bm_jill 21 mrb 20 doll 18 rain 15 | total 176 | held 115 | dev 61
+band 0.5-2.0                             sky 21 rigify 18 mixamo 22 cartoon 20 bm_jack 20 bm_jill 20 mrb 21 doll 18 rain 14 | total 174 | held 113 | dev 61
+band 0.25-4                              sky 21 rigify 18 mixamo 22 cartoon 20 bm_jack 21 bm_jill 21 mrb 22 doll 18 rain 15 | total 178 | held 117 | dev 61
+band = abs (0.8-1.25): no gain           sky 21 rigify 18 mixamo 22 cartoon 20 bm_jack 20 bm_jill 20 mrb 21 doll 18 rain 14 | total 174 | held 113 | dev 61

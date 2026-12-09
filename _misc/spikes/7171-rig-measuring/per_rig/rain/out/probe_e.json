@@ -1,0 +1,53 @@
+{
+ "default": {
+  "FK-Spine": {
+   "DEF-Spine1": 0.496,
+   "DEF-Spine2": 1.0,
+   "DEF-Spine3": 1.0
+  },
+  "FK-RibCage": {
+   "DEF-Spine1": 0.0,
+   "DEF-Spine2": 0.481,
+   "DEF-Spine3": 1.0
+  },
+  "FK-Chest": {
+   "DEF-Spine1": 0.0,
+   "DEF-Spine2": 0.0,
+   "DEF-Spine3": 0.636
+  }
+ },
+ "bbone_segments=1": {
+  "FK-Spine": {
+   "DEF-Spine1": 0.496,
+   "DEF-Spine2": 1.0,
+   "DEF-Spine3": 1.0
+  },
+  "FK-RibCage": {
+   "DEF-Spine1": 0.0,
+   "DEF-Spine2": 0.481,
+   "DEF-Spine3": 1.0
+  },
+  "FK-Chest": {
+   "DEF-Spine1": 0.0,
+   "DEF-Spine2": 0.0,
+   "DEF-Spine3": 0.636
+  }
+ },
+ "stretch_to_muted": {
+  "FK-Spine": {
+   "DEF-Spine1": 0.0,
+   "DEF-Spine2": 0.0,
+   "DEF-Spine3": 0.0
+  },
+  "FK-RibCage": {
+   "DEF-Spine1": 0.0,
+   "DEF-Spine2": 0.0,
+   "DEF-Spine3": 0.0
+  },
+  "FK-Chest": {
+   "DEF-Spine1": 0.0,
+   "DEF-Spine2": 0.0,
+   "DEF-Spine3": 0.0
+  }
+ }
+}

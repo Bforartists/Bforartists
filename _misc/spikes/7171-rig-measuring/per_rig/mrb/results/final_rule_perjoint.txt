@@ -1,0 +1,23 @@
+#### table base  (V0 order -> RULE order)
+  sky      V0 21 -> rule 21 | gained [] | lost [] | still missed ['hips']
+  rigify   V0 18 -> rule 18 | gained [] | lost [] | still missed ['hips', 'spine1', 'spine2', 'spine3']
+  mixamo   V0 22 -> rule 22 | gained [] | lost [] | still missed []
+  cartoon  V0  5 -> rule 20 | gained ['hips', 'spine1', 'neck', 'clav_L', 'farm_L', 'hand_L', 'shin_L', 'foot_L', 'toe_L', 'clav_R', 'farm_R', 'hand_R', 'shin_R', 'foot_R', 'toe_R'] | lost [] | still missed ['head', 'spine2']
+  bm_jack  V0 20 -> rule 20 | gained [] | lost [] | still missed ['spine1', 'spine2']
+  bm_jill  V0 18 -> rule 20 | gained ['spine3', 'head'] | lost [] | still missed ['spine1', 'spine2']
+  mrb      V0 18 -> rule 19 | gained ['neck'] | lost [] | still missed ['head', 'spine1', 'spine2']
+  doll     V0 17 -> rule 18 | gained ['hips'] | lost [] | still missed ['foot_L', 'foot_R', 'toe_L', 'toe_R']
+  rain     V0 14 -> rule 14 | gained [] | lost [] | still missed ['hand_L', 'hand_R', 'hips', 'spine1', 'spine2', 'spine3', 'thigh_L', 'thigh_R']
+  TOTAL V0 153 rule 172 held-out(6): V0 92 rule 111
+#### table bothw  (V0 order -> RULE order)
+  sky      V0 21 -> rule 21 | gained [] | lost [] | still missed ['hips']
+  rigify   V0 18 -> rule 18 | gained [] | lost [] | still missed ['hips', 'spine1', 'spine2', 'spine3']
+  mixamo   V0 22 -> rule 22 | gained [] | lost [] | still missed []
+  cartoon  V0  5 -> rule 20 | gained ['hips', 'spine1', 'neck', 'clav_L', 'farm_L', 'hand_L', 'shin_L', 'foot_L', 'toe_L', 'clav_R', 'farm_R', 'hand_R', 'shin_R', 'foot_R', 'toe_R'] | lost [] | still missed ['head', 'spine2']
+  bm_jack  V0 21 -> rule 21 | gained [] | lost [] | still missed ['spine1']
+  bm_jill  V0 18 -> rule 21 | gained ['spine2', 'spine3', 'head'] | lost [] | still missed ['spine1']
+  mrb      V0 20 -> rule 21 | gained ['neck'] | lost [] | still missed ['spine1']
+  doll     V0 17 -> rule 18 | gained ['hips'] | lost [] | still missed ['foot_L', 'foot_R', 'toe_L', 'toe_R']
+  rain     V0 14 -> rule 14 | gained [] | lost [] | still missed ['hand_L', 'hand_R', 'hips', 'spine1', 'spine2', 'spine3', 'thigh_L', 'thigh_R']
+  TOTAL V0 156 rule 176 held-out(6): V0 95 rule 115
+rule misses mrb: [('spine1', 'lowerSpine', 'bodyRoot')]

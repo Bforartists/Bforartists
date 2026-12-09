@@ -1,0 +1,20 @@
+rain truth controls pose-hidden: ['FK-Thigh.L', 'FK-Thigh.R', 'FK-Upperarm.L', 'FK-Upperarm.R'] | of those with shape: ['FK-Thigh.L', 'FK-Thigh.R', 'FK-Upperarm.L', 'FK-Upperarm.R']
+   Bone.hide (as measured)          present first                            A 14
+   Bone.hide (as measured)          vis,hid first                            A 14
+   PoseBone.hide (pose-mode flag)   present first                            A 14
+   PoseBone.hide (pose-mode flag)   vis,hid first                            A 14
+rigify truth controls pose-hidden: [] | of those with shape: []
+   Bone.hide (as measured)          present first                            A 18
+   Bone.hide (as measured)          vis,hid first                            A 18
+   PoseBone.hide (pose-mode flag)   present first                            A 18
+   PoseBone.hide (pose-mode flag)   vis,hid first                            A 18
+sky truth controls pose-hidden: [] | of those with shape: []
+   Bone.hide (as measured)          present first                            A 21
+   Bone.hide (as measured)          vis,hid first                            A 21
+   PoseBone.hide (pose-mode flag)   present first                            A 21
+   PoseBone.hide (pose-mode flag)   vis,hid first                            A 21
+cartoon truth controls pose-hidden: [] | of those with shape: []
+   Bone.hide (as measured)          present first                            A 21
+   Bone.hide (as measured)          vis,hid first                            A 9
+   PoseBone.hide (pose-mode flag)   present first                            A 21
+   PoseBone.hide (pose-mode flag)   vis,hid first                            A 9

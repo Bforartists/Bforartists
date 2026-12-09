@@ -1,0 +1,13 @@
+{
+ "rig": "rigify",
+ "mode": "settle",
+ "n_new": 3568,
+ "n_saved": 3568,
+ "n_missing_in_new": 0,
+ "n_diff": 0,
+ "max_rot_diff": 0.0,
+ "evals": 14060,
+ "unchanged": true,
+ "diffs": [],
+ "missing": []
+}

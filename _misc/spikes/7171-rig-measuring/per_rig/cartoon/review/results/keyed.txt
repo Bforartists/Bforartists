@@ -1,0 +1,30 @@
+sky      keyed bones 62; truth controls keyed 22 of 22 (FK_foot.L,FK_foot.R,FK_forearm.L,FK_forearm.R,FK_hand.L,FK_hand.R,FK_shin.L,FK_shin.R,FK_thigh.L,FK_thigh.R,FK_upperarm.L,FK_upperarm.R,chest,head,neck,shoulder.L,shoulder.R,spine1,spine2,toes.L,toes.R,torso); NOT keyed: ; keyed non-truth competitors in scored lists: ['FK_foot.L', 'FK_foot.R', 'FK_shin.L', 'FK_shin.R', 'FK_thigh.L', 'FK_thigh.R', 'FK_upperarm.L', 'FK_upperarm.R', 'IK_foot.L', 'IK_foot.R', 'IK_hand.L', 'IK_hand.R', 'chest', 'hips', 'master', 'neck', 'shoulder.L', 'shoulder.R', 'spine1', 'spine2', 'torso', 'torso_assistant']
+rigify   no keyed pose bones in any loaded action
+mixamo   no keyed pose bones in any loaded action
+cartoon  keyed bones 79; truth controls keyed 9 of 21 (head,hips,neck,ribs,shoulder.L,shoulder.R,spine,toe.L,toe.R); NOT keyed: foot.L,foot.R,forearm.L,forearm.R,hand.L,hand.R,shin.L,shin.R,thigh.L,thigh.R,upper_arm.L,upper_arm.R; keyed non-truth competitors in scored lists: ['foot_ik.L', 'foot_ik.R', 'foot_roll.L', 'foot_roll.R', 'hand_ik.L', 'hand_ik.R', 'head', 'ribs', 'shoulder.R', 'torso']
+bm_jack  no keyed pose bones in any loaded action
+bm_jill  no keyed pose bones in any loaded action
+mrb      no keyed pose bones in any loaded action (data-block load: actions not loaded, NOT CHECKED)
+doll     no keyed pose bones in any loaded action (data-block load: actions not loaded, NOT CHECKED)
+rain     keyed bones 216; truth controls keyed 0 of 22 (); NOT keyed: FK-Chest,FK-Foot.L,FK-Foot.R,FK-Forearm.L,FK-Forearm.R,FK-Hand.L,FK-Hand.R,FK-Head,FK-Neck,FK-RibCage,FK-Shin.L,FK-Shin.R,FK-Spine,FK-Thigh.L,FK-Thigh.R,FK-Toe.L,FK-Toe.R,FK-Upperarm.L,FK-Upperarm.R,MSTR-Clavicle.L,MSTR-Clavicle.R,MSTR-Pelvis; keyed non-truth competitors in scored lists: []
+
+sky      V0: A 21 -> keyed-first 21 ; changed picks: 
+sky      RC: A 21 -> keyed-first 21 ; changed picks: 
+sky      RD: A 21 -> keyed-first 21 ; changed picks: 
+cartoon  V0: A 5 -> keyed-first 9 ; changed picks: hips truth hips: MCH-hips.flex -> hips; spine1 truth spine: MCH-spine.flex -> spine; spine2 truth ribs: MCH-ribs.flex -> ribs; neck truth neck: MCH-neck -> neck; head truth head: MCH-head.001 -> torso; clav_L truth shoulder.L: DEF-shoulder.L -> shoulder.L; uarm_L truth upper_arm.L: upper_arm.L -> ribs; hand_L truth hand.L: DEF-hand.L -> hand_ik.L; thigh_L truth thigh.L: thigh.L -> torso; shin_L truth shin.L: DEF-shin.L.01 -> foot_ik.L; foot_L truth foot.L: DEF-foot.L -> foot_ik.L; toe_L truth toe.L: DEF-toe.L -> toe.L; clav_R truth shoulder.R: DEF-shoulder.R -> shoulder.R; uarm_R truth upper_arm.R: upper_arm.R -> torso; farm_R truth forearm.R: DEF-forearm.R.01 -> shoulder.R; hand_R truth hand.R: DEF-hand.R -> hand_ik.R; thigh_R truth thigh.R: thigh.R -> torso; shin_R truth shin.R: DEF-shin.R.01 -> foot_ik.R; foot_R truth foot.R: DEF-foot.R -> foot_ik.R; toe_R truth toe.R: DEF-toe.R -> toe.R
+cartoon  RC: A 21 -> keyed-first 10 ; changed picks: uarm_L truth upper_arm.L: upper_arm.L -> ribs; hand_L truth hand.L: hand.L -> hand_ik.L; thigh_L truth thigh.L: thigh.L -> torso; shin_L truth shin.L: shin.L -> foot_ik.L; foot_L truth foot.L: foot.L -> foot_ik.L; uarm_R truth upper_arm.R: upper_arm.R -> torso; farm_R truth forearm.R: forearm.R -> shoulder.R; hand_R truth hand.R: hand.R -> hand_ik.R; thigh_R truth thigh.R: thigh.R -> torso; shin_R truth shin.R: shin.R -> foot_ik.R; foot_R truth foot.R: foot.R -> foot_ik.R
+cartoon  RD: A 20 -> keyed-first 10 ; changed picks: spine2 truth ribs: MCH-ribs.flex -> ribs; head truth head: MCH-head.001 -> torso; uarm_L truth upper_arm.L: upper_arm.L -> ribs; hand_L truth hand.L: hand.L -> hand_ik.L; thigh_L truth thigh.L: thigh.L -> torso; shin_L truth shin.L: shin.L -> foot_ik.L; foot_L truth foot.L: foot.L -> foot_ik.L; uarm_R truth upper_arm.R: upper_arm.R -> torso; farm_R truth forearm.R: forearm.R -> shoulder.R; hand_R truth hand.R: hand.R -> hand_ik.R; thigh_R truth thigh.R: thigh.R -> torso; shin_R truth shin.R: shin.R -> foot_ik.R; foot_R truth foot.R: foot.R -> foot_ik.R
+rain     V0: A 14 -> keyed-first 14 ; changed picks: 
+rain     RC: A 14 -> keyed-first 14 ; changed picks: 
+rain     RD: A 14 -> keyed-first 14 ; changed picks: 
+
+cartoon, alternative truth = the IK controls the file's actions key (hand_L/R -> hand_ik.*, foot_L/R -> foot_ik.*; uarm/farm/thigh/shin have no rotational animator control in IK):
+  RC        hand_L: pick hand.L, hand_ik.L rank 2 (state [0]) | hand_R: pick hand.R, hand_ik.R rank 2 (state [0]) | foot_L: pick foot.L, foot_ik.L rank 2 (state [0]) | foot_R: pick foot.R, foot_ik.R rank 2 (state [0])
+  keyed+RC  hand_L: pick hand_ik.L, hand_ik.L rank 0 (state [0]) | hand_R: pick hand_ik.R, hand_ik.R rank 0 (state [0]) | foot_L: pick foot_ik.L, foot_ik.L rank 0 (state [0]) | foot_R: pick foot_ik.R, foot_ik.R rank 0 (state [0])
+  RD        hand_L: pick hand.L, hand_ik.L rank 2 (state [0]) | hand_R: pick hand.R, hand_ik.R rank 2 (state [0]) | foot_L: pick foot.L, foot_ik.L rank 2 (state [0]) | foot_R: pick foot.R, foot_ik.R rank 2 (state [0])
+  keyed+RD  hand_L: pick hand_ik.L, hand_ik.L rank 0 (state [0]) | hand_R: pick hand_ik.R, hand_ik.R rank 0 (state [0]) | foot_L: pick foot_ik.L, foot_ik.L rank 0 (state [0]) | foot_R: pick foot_ik.R, foot_ik.R rank 0 (state [0])
+
+keyed as a late tie-break:
+  after pivot RC     [21, 18, 22, 17, 20, 18, 18, 17, 14] 165
+  before nmoved RC   [21, 18, 22, 17, 20, 18, 18, 17, 14] 165
+  after mixed RD     [21, 18, 22, 16, 20, 18, 18, 18, 14] 165

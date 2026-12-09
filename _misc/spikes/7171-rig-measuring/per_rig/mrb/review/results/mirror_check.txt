@@ -1,0 +1,18 @@
+R_ringTip          L_ringMid      mirrored head distance 41.5 mm (gate 69.4 mm)
+R_ringTip          L_ringTip      mirrored head distance 0.0 mm (gate 69.4 mm)
+R_ringMid          L_ringRoot     mirrored head distance 48.4 mm (gate 69.4 mm)
+R_ringMid          L_ringMid      mirrored head distance 0.0 mm (gate 69.4 mm)
+R_ringRoot         L_ring         mirrored head distance 0.0 mm (gate 69.4 mm)
+R_ringRoot         L_ringRoot     mirrored head distance 0.0 mm (gate 69.4 mm)
+R_legIK_FKSwitch   L_shin         mirrored head distance 68.0 mm (gate 69.4 mm)
+R_shin             L_shin         mirrored head distance 0.0 mm (gate 69.4 mm)
+v2 pairs [('R_ringTip', 'L_ringTip'), ('R_indexTip', 'L_indexTip'), ('R_pinkyTip', 'L_pinkyTip'), ('R_ringMid', 'L_ringMid'), ('R_indexMid', 'L_indexMid'), ('R_pinkyMid', 'L_pinkyMid'), ('R_ringRoot', 'L_ringRoot'), ('R_ring', 'L_ring'), ('R_indexRoot', 'L_indexRoot'), ('R_index', 'L_index'), ('R_pinkyRoot', 'L_pinkyRoot'), ('R_pinky', 'L_pinky'), ('R_thumbMid', 'L_thumbMid'), ('R_thumbRoot', 'L_thumbRoot'), ('R_hand', 'L_hand'), ('R_forearm', 'L_forearm'), ('R_armIK_FKSwitch', 'L_armIK_FKSwitch'), ('R_legIK_FKSwitch', 'L_legIK_FKSwitch'), ('R_arm', 'L_arm'), ('R_eyeCont', 'L_eyeCont'), ('R_shin', 'L_shin'), ('R_foot', 'L_foot'), ('R_toe', 'L_toe')]
+L_ringMid rot 0 [('L_ringRoot', 0.0081), ('L_ringMid', 0.0165), ('L_ringTip', 0.0081)]
+L_ringMid rot 1 [('L_ringRoot', 0.0017), ('L_ringMid', 0.05), ('L_ringTip', 0.0499)]
+L_ringMid rot 2 [('L_ringRoot', 0.021), ('L_ringMid', 0.0159), ('L_ringTip', 0.0101)]
+L_ringTip rot 0 [('L_ringRoot', 0.0074), ('L_ringMid', 0.0173), ('L_ringTip', 0.01)]
+L_ringTip rot 1 [('L_ringTip', 0.05)]
+L_ringTip rot 2 [('L_ringRoot', 0.01), ('L_ringMid', 0.0162), ('L_ringTip', 0.0308)]
+R_ringTip rot 0 [('R_ringRoot', 0.0074), ('R_ringMid', 0.0173), ('R_ringTip', 0.01)]
+R_ringTip rot 1 [('R_ringTip', 0.05)]
+R_ringTip rot 2 [('R_ringRoot', 0.01), ('R_ringMid', 0.0162), ('R_ringTip', 0.0308)]

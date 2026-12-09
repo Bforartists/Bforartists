@@ -1,0 +1,55 @@
+switch flips 4 [('LOC_X', -0.10000000149011612, True, 2), ('LOC_X', 0.10000000149011612, True, 3), ('LOC_Z', 0.10000000149011612, True, 4), ('LOC_Z', 0.10000000149011612, True, 5)]
+
+L_handIK loc axis 0 state 0 sign 1 world_axis [-0. -1.  0.] nmoved 0
+
+L_handIK loc axis 1 state 0 sign 1 world_axis [ 1. -0.  0.] nmoved 0
+
+L_handIK loc axis 2 state 0 sign 1 world_axis [0. 0. 1.] nmoved 0
+
+L_handIK loc axis 0 state 1 sign 1 world_axis [-0. -1.  0.] nmoved 25
+   end L_forearm    ratio 0.39 chain ['L_arm'] root_ratio 0.00 proj [0.0291] opposite=False
+   end L_hand       ratio 1.00 chain ['L_forearm', 'L_arm'] root_ratio 0.00 proj [-0.0515 -0.029 ] opposite=False
+
+L_handIK loc axis 1 state 1 sign 1 world_axis [ 1. -0.  0.] nmoved 25
+   end L_forearm    ratio 1.66 chain ['L_arm'] root_ratio 0.00 proj [0.1248] opposite=False
+
+L_handIK loc axis 2 state 1 sign 1 world_axis [0. 0. 1.] nmoved 25
+   end L_forearm    ratio 0.49 chain ['L_arm'] root_ratio 0.00 proj [0.0455] opposite=False
+   end L_hand       ratio 1.00 chain ['L_forearm', 'L_arm'] root_ratio 0.00 proj [-0.0453 -0.0455] opposite=False
+
+R_handIK loc axis 0 state 0 sign 1 world_axis [-0.  1.  0.] nmoved 0
+
+R_handIK loc axis 1 state 0 sign 1 world_axis [-1. -0.  0.] nmoved 0
+
+R_handIK loc axis 2 state 0 sign 1 world_axis [0. 0. 1.] nmoved 0
+
+R_handIK loc axis 0 state 1 sign 1 world_axis [-0.  1.  0.] nmoved 25
+   end R_hand       ratio 1.00 chain ['R_forearm', 'R_arm'] root_ratio 0.00 proj [-0.0669 -0.0146] opposite=False
+
+R_handIK loc axis 1 state 1 sign 1 world_axis [-1. -0.  0.] nmoved 25
+   end R_forearm    ratio 1.66 chain ['R_arm'] root_ratio 0.00 proj [0.1248] opposite=False
+
+R_handIK loc axis 2 state 1 sign 1 world_axis [0. 0. 1.] nmoved 25
+   end R_forearm    ratio 0.49 chain ['R_arm'] root_ratio 0.00 proj [0.0455] opposite=False
+   end R_hand       ratio 1.00 chain ['R_forearm', 'R_arm'] root_ratio 0.00 proj [-0.0453 -0.0455] opposite=False
+
+L_footCont loc axis 0 state 0 sign 1 world_axis [-1.  0.  0.] nmoved 0
+
+L_footCont loc axis 1 state 0 sign 1 world_axis [ 0. -1.  0.] nmoved 0
+
+L_footCont loc axis 2 state 0 sign 1 world_axis [0. 0. 1.] nmoved 0
+
+L_footCont loc axis 0 state 1 sign 1 world_axis [-1.  0.  0.] nmoved 12
+   end L_shin       ratio 0.56 chain ['L_thigh'] root_ratio 0.00 proj [-0.033] opposite=False
+   end L_foot       ratio 1.00 chain ['L_shin', 'L_thigh'] root_ratio 0.00 proj [-0.0318 -0.0318] opposite=False
+   end L_toe        ratio 1.00 chain ['L_foot', 'L_shin', 'L_thigh'] root_ratio 0.00 proj [ 0.     -0.0318 -0.0318] opposite=False
+
+L_footCont loc axis 1 state 1 sign 1 world_axis [ 0. -1.  0.] nmoved 12
+   end L_shin       ratio 1.32 chain ['L_thigh'] root_ratio 0.00 proj [0.065] opposite=False
+   end L_foot       ratio 0.98 chain ['L_shin', 'L_thigh'] root_ratio 0.00 proj [-0.0179  0.065 ] opposite=True
+   end L_toe        ratio 0.98 chain ['L_foot', 'L_shin', 'L_thigh'] root_ratio 0.00 proj [-0.0005 -0.0179  0.065 ] opposite=True
+
+L_footCont loc axis 2 state 1 sign 1 world_axis [0. 0. 1.] nmoved 12
+   end L_shin       ratio 3.61 chain ['L_thigh'] root_ratio 0.00 proj [0.1785] opposite=False
+   end L_foot       ratio 1.00 chain ['L_shin', 'L_thigh'] root_ratio 0.00 proj [-0.1978  0.1785] opposite=True
+   end L_toe        ratio 1.00 chain ['L_foot', 'L_shin', 'L_thigh'] root_ratio 0.00 proj [-0.0004 -0.1978  0.1785] opposite=True

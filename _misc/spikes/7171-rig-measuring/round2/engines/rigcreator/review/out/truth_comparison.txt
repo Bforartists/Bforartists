@@ -1,0 +1,143 @@
+## review table vs tester v1
+hips     ik.primary rot_spine_DOWN.002 vs None
+spine1   same primary/valid
+spine2   ik.primary rot_spine_UP.001 vs None
+spine3   ik.primary rot_spine_UP.002 vs None
+neck     ik.primary neck vs None
+head     ik.primary head vs None
+clav_L   BONE def_shoulder_L.002 vs def_shoulder_L.001 | fk.primary shoulder_L vs None | fk CONFLICT (valid in one, reject in other) ['shoulder_L'] | ik.primary shoulder_L vs None
+uarm_L   fk.valid A-only [] B-only ['shoulder_L']
+farm_L   same primary/valid
+hand_L   same primary/valid
+thigh_L  same primary/valid
+shin_L   same primary/valid
+foot_L   ik.valid A-only [] B-only ['rot_ik_leg_L']
+toe_L    same primary/valid
+clav_R   BONE def_shoulder_R.002 vs def_shoulder_R.001 | fk.primary shoulder_R vs None | fk CONFLICT (valid in one, reject in other) ['shoulder_R'] | ik.primary shoulder_R vs None
+uarm_R   fk.valid A-only [] B-only ['shoulder_R']
+farm_R   same primary/valid
+hand_R   same primary/valid
+thigh_R  same primary/valid
+shin_R   same primary/valid
+foot_R   ik.valid A-only [] B-only ['rot_ik_leg_R']
+toe_R    same primary/valid
+body Root_hip vs Root_move | also ['Root_move'] ['root_rotation', 'Root_hip', 'Root_move.001', 'Root_move.002']
+ik arm_L same
+ik leg_L same
+ik leg_R same
+ik arm_R same
+## review table vs tester v2
+hips     ik.primary rot_spine_DOWN.002 vs None
+spine1   same primary/valid
+spine2   ik.primary rot_spine_UP.001 vs None
+spine3   ik.primary rot_spine_UP.002 vs None
+neck     ik.primary neck vs None
+head     ik.primary head vs None
+clav_L   BONE def_shoulder_L.002 vs def_shoulder_L.001 | fk.primary shoulder_L vs None | fk.valid A-only [] B-only ['rot_spine_UP.001', 'rot_spine_UP.002'] | fk CONFLICT (valid in one, reject in other) ['rot_spine_UP.002', 'shoulder_L'] | ik.primary shoulder_L vs None
+uarm_L   fk.valid A-only [] B-only ['shoulder_L']
+farm_L   same primary/valid
+hand_L   ik.valid A-only [] B-only ['ik_arm_L.003.001']
+thigh_L  same primary/valid
+shin_L   same primary/valid
+foot_L   ik.valid A-only [] B-only ['ik_leg_L.005', 'rot_ik_leg_L', 'rot_ik_leg_L.002', 'rot_ik_leg_L.003', 'rot_ik_leg_L.004']
+toe_L    same primary/valid
+clav_R   BONE def_shoulder_R.002 vs def_shoulder_R.001 | fk.primary shoulder_R vs None | fk.valid A-only [] B-only ['rot_spine_UP.001', 'rot_spine_UP.002'] | fk CONFLICT (valid in one, reject in other) ['rot_spine_UP.002', 'shoulder_R'] | ik.primary shoulder_R vs None
+uarm_R   fk.valid A-only [] B-only ['shoulder_R']
+farm_R   same primary/valid
+hand_R   ik.valid A-only [] B-only ['ik_arm_R.003.001']
+thigh_R  same primary/valid
+shin_R   same primary/valid
+foot_R   ik.valid A-only [] B-only ['ik_leg_R.005', 'rot_ik_leg_R', 'rot_ik_leg_R.002', 'rot_ik_leg_R.003', 'rot_ik_leg_R.004']
+toe_R    same primary/valid
+body Root_hip vs Root_move | also ['Root_move'] ['root_rotation', 'Root_hip', 'Root_move.001', 'Root_move.002']
+ik arm_L same
+ik leg_L same
+ik arm_R same
+ik leg_R same
+## tester v1 re-posed
+claims 101 flags 13
+  FLAG ('neck', 'fk', 'partial', 'rot_spine_UP.002', [])
+  FLAG ('uarm_L', 'fk', 'valid', 'shoulder_L', [])
+  FLAG ('farm_L', 'fk', 'primary', 'fk_arm_L.002', [0])
+  FLAG ('thigh_L', 'fk', 'partial', 'rot_spine_DOWN.002', [])
+  FLAG ('shin_L', 'fk', 'primary', 'fk_leg_L.002', [0])
+  FLAG ('foot_L', 'fk', 'primary', 'fk_leg_L.003', [0])
+  FLAG ('foot_L', 'ik', 'valid', 'rot_ik_leg_L', [])
+  FLAG ('uarm_R', 'fk', 'valid', 'shoulder_R', [])
+  FLAG ('farm_R', 'fk', 'primary', 'fk_arm_R.002', [0])
+  FLAG ('thigh_R', 'fk', 'partial', 'rot_spine_DOWN.002', [])
+  FLAG ('shin_R', 'fk', 'primary', 'fk_leg_R.002', [0])
+  FLAG ('foot_R', 'fk', 'primary', 'fk_leg_R.003', [0])
+  FLAG ('foot_R', 'ik', 'valid', 'rot_ik_leg_R', [])
+## tester v2 re-posed
+claims 249 flags 121
+  FLAG ('neck', 'fk', 'partial', 'rot_spine_UP.002', [])
+  FLAG ('clav_L', 'fk', 'valid', 'rot_spine_UP.001', [])
+  FLAG ('clav_L', 'fk', 'valid', 'rot_spine_UP.002', [])
+  FLAG ('uarm_L', 'fk', 'valid', 'shoulder_L', [])
+  FLAG ('uarm_L', 'fk', 'partial', 'rot_spine_UP.002', [])
+  FLAG ('farm_L', 'fk', 'primary', 'fk_arm_L.002', [0])
+  FLAG ('farm_L', 'fk', 'partial', 'fk_arm_L.001', [])
+  FLAG ('farm_L', 'fk', 'partial', 'root_arm_L', [])
+  FLAG ('farm_L', 'fk', 'partial', 'rot_spine_UP.002', [])
+  FLAG ('farm_L', 'fk', 'partial', 'shoulder_L', [])
+  FLAG ('farm_L', 'ik', 'partial', 'ik_arm_L.003.001', [])
+  FLAG ('hand_L', 'fk', 'partial', 'fk_arm_L.001', [])
+  FLAG ('hand_L', 'fk', 'partial', 'root_arm_L', [])
+  FLAG ('hand_L', 'fk', 'partial', 'rot_spine_UP.002', [])
+  FLAG ('hand_L', 'fk', 'partial', 'shoulder_L', [])
+  FLAG ('hand_L', 'ik', 'valid', 'ik_arm_L.003.001', [2])
+  FLAG ('thigh_L', 'fk', 'partial', 'rot_spine_DOWN.002', [])
+  FLAG ('thigh_L', 'fk', 'partial', 'def_hip_L', [])
+  FLAG ('thigh_L', 'fk', 'partial', 'rot_spine_DOWN.001', [])
+  FLAG ('shin_L', 'fk', 'primary', 'fk_leg_L.002', [0])
+  FLAG ('shin_L', 'fk', 'partial', 'fk_leg_L.001', [])
+  FLAG ('shin_L', 'fk', 'partial', 'root_leg_L', [])
+  FLAG ('shin_L', 'fk', 'partial', 'rot_spine_DOWN.001', [])
+  FLAG ('shin_L', 'fk', 'partial', 'rot_spine_DOWN.002', [])
+  FLAG ('shin_L', 'ik', 'partial', 'ik_leg_L.005', [])
+  FLAG ('foot_L', 'fk', 'primary', 'fk_leg_L.003', [0])
+  FLAG ('foot_L', 'fk', 'partial', 'fk_leg_L.001', [])
+  FLAG ('foot_L', 'fk', 'partial', 'root_leg_L', [])
+  FLAG ('foot_L', 'ik', 'valid', 'rot_ik_leg_L', [])
+  FLAG ('foot_L', 'ik', 'valid', 'ik_leg_L.005', [0])
+  FLAG ('foot_L', 'ik', 'valid', 'rot_ik_leg_L.002', [])
+  FLAG ('foot_L', 'ik', 'valid', 'rot_ik_leg_L.003', [])
+  FLAG ('foot_L', 'ik', 'valid', 'rot_ik_leg_L.004', [])
+  FLAG ('foot_L', 'ik', 'partial', 'ik_leg_L.003', [])
+  FLAG ('foot_L', 'ik', 'partial', 'rot_ik_leg_L.005', [])
+  FLAG ('clav_R', 'fk', 'valid', 'rot_spine_UP.001', [])
+  FLAG ('clav_R', 'fk', 'valid', 'rot_spine_UP.002', [])
+  FLAG ('uarm_R', 'fk', 'valid', 'shoulder_R', [])
+  FLAG ('uarm_R', 'fk', 'partial', 'rot_spine_UP.002', [])
+  FLAG ('farm_R', 'fk', 'primary', 'fk_arm_R.002', [0])
+  FLAG ('farm_R', 'fk', 'partial', 'fk_arm_R.001', [])
+  FLAG ('farm_R', 'fk', 'partial', 'root_arm_R', [])
+  FLAG ('farm_R', 'fk', 'partial', 'rot_spine_UP.002', [])
+  FLAG ('farm_R', 'fk', 'partial', 'shoulder_R', [])
+  FLAG ('farm_R', 'ik', 'partial', 'ik_arm_R.003.001', [])
+  FLAG ('hand_R', 'fk', 'partial', 'fk_arm_R.001', [])
+  FLAG ('hand_R', 'fk', 'partial', 'root_arm_R', [])
+  FLAG ('hand_R', 'fk', 'partial', 'rot_spine_UP.002', [])
+  FLAG ('hand_R', 'fk', 'partial', 'shoulder_R', [])
+  FLAG ('hand_R', 'ik', 'valid', 'ik_arm_R.003.001', [2])
+  FLAG ('thigh_R', 'fk', 'partial', 'rot_spine_DOWN.002', [])
+  FLAG ('thigh_R', 'fk', 'partial', 'def_hip_R', [])
+  FLAG ('thigh_R', 'fk', 'partial', 'rot_spine_DOWN.001', [])
+  FLAG ('shin_R', 'fk', 'primary', 'fk_leg_R.002', [0])
+  FLAG ('shin_R', 'fk', 'partial', 'fk_leg_R.001', [])
+  FLAG ('shin_R', 'fk', 'partial', 'root_leg_R', [])
+  FLAG ('shin_R', 'fk', 'partial', 'rot_spine_DOWN.001', [])
+  FLAG ('shin_R', 'fk', 'partial', 'rot_spine_DOWN.002', [])
+  FLAG ('shin_R', 'ik', 'partial', 'ik_leg_R.005', [])
+  FLAG ('foot_R', 'fk', 'primary', 'fk_leg_R.003', [0])
+  FLAG ('foot_R', 'fk', 'partial', 'fk_leg_R.001', [])
+  FLAG ('foot_R', 'fk', 'partial', 'root_leg_R', [])
+  FLAG ('foot_R', 'ik', 'valid', 'rot_ik_leg_R', [])
+  FLAG ('foot_R', 'ik', 'valid', 'ik_leg_R.005', [0])
+  FLAG ('foot_R', 'ik', 'valid', 'rot_ik_leg_R.002', [])
+  FLAG ('foot_R', 'ik', 'valid', 'rot_ik_leg_R.003', [])
+  FLAG ('foot_R', 'ik', 'valid', 'rot_ik_leg_R.004', [])
+  FLAG ('foot_R', 'ik', 'partial', 'ik_leg_R.003', [])
+  FLAG ('foot_R', 'ik', 'partial', 'rot_ik_leg_R.001', [])
+  FLAG ('foot_R', 'ik', 'partial', 'rot_ik_leg_R.005', [])

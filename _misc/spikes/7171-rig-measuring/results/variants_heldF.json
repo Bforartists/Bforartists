@@ -1,0 +1,194 @@
+{
+ "V0 frozen order": {
+  "cartoon": [
+   5,
+   20,
+   true
+  ],
+  "bm_jack": [
+   20,
+   21,
+   true
+  ],
+  "bm_jill": [
+   18,
+   21,
+   true
+  ],
+  "mrb": [
+   18,
+   20,
+   true
+  ],
+  "doll": [
+   17,
+   22,
+   false
+  ],
+  "rain": [
+   14,
+   19,
+   false
+  ]
+ },
+ "V1 shape first": {
+  "cartoon": [
+   21,
+   22,
+   true
+  ],
+  "bm_jack": [
+   20,
+   21,
+   true
+  ],
+  "bm_jill": [
+   18,
+   21,
+   true
+  ],
+  "mrb": [
+   18,
+   20,
+   true
+  ],
+  "doll": [
+   6,
+   22,
+   false
+  ],
+  "rain": [
+   14,
+   19,
+   false
+  ]
+ },
+ "V2 shape first, dof after nmoved": {
+  "cartoon": [
+   21,
+   22,
+   true
+  ],
+  "bm_jack": [
+   18,
+   21,
+   true
+  ],
+  "bm_jill": [
+   16,
+   21,
+   true
+  ],
+  "mrb": [
+   18,
+   20,
+   true
+  ],
+  "doll": [
+   6,
+   22,
+   false
+  ],
+  "rain": [
+   11,
+   19,
+   false
+  ]
+ },
+ "V3 shape first, no dof": {
+  "cartoon": [
+   21,
+   22,
+   true
+  ],
+  "bm_jack": [
+   18,
+   21,
+   true
+  ],
+  "bm_jill": [
+   16,
+   21,
+   true
+  ],
+  "mrb": [
+   18,
+   20,
+   true
+  ],
+  "doll": [
+   6,
+   22,
+   false
+  ],
+  "rain": [
+   11,
+   19,
+   false
+  ]
+ },
+ "V4 no dof, shape late": {
+  "cartoon": [
+   1,
+   20,
+   true
+  ],
+  "bm_jack": [
+   18,
+   21,
+   true
+  ],
+  "bm_jill": [
+   16,
+   21,
+   true
+  ],
+  "mrb": [
+   18,
+   20,
+   true
+  ],
+  "doll": [
+   21,
+   22,
+   false
+  ],
+  "rain": [
+   11,
+   19,
+   false
+  ]
+ },
+ "V5 shape, ik, nmoved, nall": {
+  "cartoon": [
+   21,
+   22,
+   true
+  ],
+  "bm_jack": [
+   9,
+   21,
+   true
+  ],
+  "bm_jill": [
+   8,
+   21,
+   true
+  ],
+  "mrb": [
+   20,
+   20,
+   true
+  ],
+  "doll": [
+   6,
+   22,
+   false
+  ],
+  "rain": [
+   2,
+   19,
+   false
+  ]
+ }
+}

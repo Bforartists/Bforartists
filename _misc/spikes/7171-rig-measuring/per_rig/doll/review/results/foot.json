@@ -1,0 +1,172 @@
+{
+ "IKfoot.L_parents": [
+  "IKfoot.L",
+  "toeroll.L",
+  "heelroll.L",
+  "heelsidel.L",
+  "heelsider.L",
+  "footcontrol.L"
+ ],
+ "IKtoe.L_parents": [
+  "IKtoe.L",
+  "Bone.013",
+  "toeroll.L",
+  "heelroll.L",
+  "heelsidel.L",
+  "heelsider.L",
+  "footcontrol.L"
+ ],
+ "dist_to_ankle_mm": {
+  "heelroll.L": 32.2,
+  "toeroll.L": 132.0,
+  "footroll.L": 71.5,
+  "heelsidel.L": 40.2,
+  "heelsider.L": 44.0,
+  "footcontrol.L": 68.9,
+  "IKfoot.L": 71.5,
+  "IKtoe.L": 127.6,
+  "Bone.013": 71.5,
+  "Toe.L": 71.5
+ },
+ "ankle_to_IKfoot_vs_foot_tail_mm": 0.0,
+ "F": {
+  "F1|10|1": {
+   "R": {
+    "foot.L": 7.466,
+    "Toe.L": 0.97
+   },
+   "R+twist": {
+    "foot.L": 0.0,
+    "Toe.L": 0.0
+   }
+  },
+  "F1|10|2": {
+   "R": {
+    "foot.L": 2.689,
+    "Toe.L": 2.564
+   },
+   "R+twist": {
+    "foot.L": 0.0,
+    "Toe.L": 0.0
+   }
+  },
+  "F1|10|3": {
+   "R": {
+    "foot.L": 8.0,
+    "Toe.L": 5.079
+   },
+   "R+twist": {
+    "foot.L": 0.0,
+    "Toe.L": 0.0
+   }
+  },
+  "F1|20|1": {
+   "R": {
+    "foot.L": 14.907,
+    "Toe.L": 1.969
+   },
+   "R+twist": {
+    "foot.L": 0.0,
+    "Toe.L": 0.0
+   }
+  },
+  "F1|20|2": {
+   "R": {
+    "foot.L": 5.359,
+    "Toe.L": 5.324
+   },
+   "R+twist": {
+    "foot.L": 0.0,
+    "Toe.L": 0.0
+   }
+  },
+  "F1|20|3": {
+   "R": {
+    "foot.L": 15.979,
+    "Toe.L": 9.508
+   },
+   "R+twist": {
+    "foot.L": 0.0,
+    "Toe.L": 0.0
+   }
+  },
+  "F1|30|1": {
+   "R": {
+    "foot.L": 22.296,
+    "Toe.L": 2.994
+   },
+   "R+twist": {
+    "foot.L": 0.0,
+    "Toe.L": 0.0
+   }
+  },
+  "F1|30|2": {
+   "R": {
+    "foot.L": 7.991,
+    "Toe.L": 8.344
+   },
+   "R+twist": {
+    "foot.L": 0.0,
+    "Toe.L": 0.0
+   }
+  },
+  "F1|30|3": {
+   "R": {
+    "foot.L": 23.912,
+    "Toe.L": 12.999
+   },
+   "R+twist": {
+    "foot.L": 0.0,
+    "Toe.L": 0.0
+   }
+  },
+  "F2|0|1": {
+   "R": {
+    "foot.L": 88.829,
+    "Toe.L": 61.284
+   },
+   "R+twist": {
+    "foot.L": 88.828,
+    "Toe.L": 50.934
+   }
+  },
+  "F2|0|2": {
+   "R": {
+    "foot.L": 72.001,
+    "Toe.L": 17.164
+   },
+   "R+twist": {
+    "foot.L": 72.074,
+    "Toe.L": 0.0
+   }
+  },
+  "F2|0|3": {
+   "R": {
+    "foot.L": 10.077,
+    "Toe.L": 9.103
+   },
+   "R+twist": {
+    "foot.L": 5.057,
+    "Toe.L": 0.0
+   }
+  },
+  "F3|0|1": {
+   "R+twist+footIK": {
+    "foot.L": 0.0,
+    "Toe.L": 0.0
+   }
+  },
+  "F3|0|2": {
+   "R+twist+footIK": {
+    "foot.L": 0.0,
+    "Toe.L": 0.0
+   }
+  },
+  "F3|0|3": {
+   "R+twist+footIK": {
+    "foot.L": 0.0,
+    "Toe.L": 3.247
+   }
+  }
+ }
+}

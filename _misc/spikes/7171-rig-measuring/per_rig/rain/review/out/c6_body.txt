@@ -1,0 +1,21 @@
+rig      truth body             | D0 published         | D1 state0                  D1 any state               D1t any state + twin climb | D2 LCA(thighs, spine1)
+mixamo   mixamorig:Hips         | mixamorig:Hips       | mixamorig:Hips (1)         mixamorig:Hips (1)         mixamorig:Hips             | mixamorig:Hips
+rigify   torso                  | torso                | torso (2)                  torso (2)                  torso                      | ORG-spine X
+sky      torso                  | torso_assistant X    | torso_assistant X (3)      torso_assistant X (3)      torso                      | master X
+bm_jack  torso                  | torso                | torso (1)                  torso (1)                  torso                      | None X
+bm_jill  torso                  | torso                | torso (2)                  torso (2)                  torso                      | None X
+cartoon  torso                  | torso                | torso (2)                  torso (2)                  torso                      | root X
+doll     waist.001              | waist X              | waist.001 (1)              waist.001 (1)              waist.001                  | waist.001
+mrb      bodyRoot               | bodyRoot             | bodyRoot (3)               bodyRoot (3)               bodyRoot                   | bodyRoot
+rain     MSTR-Pelvis/MSTR-Pelvis_Parent | MSTR-Hips X          | MSTR-Pelvis (4)            MSTR-Pelvis (5)            MSTR-Pelvis_Parent         | None X
+right of 9 (truth or, on Rain, its visible twin): {'D0': 6, 'D1s0': 8, 'D1any': 8, 'D1t': 9, 'D2': 3}
+(n) = number of controls that satisfy D1
+mixamo D1 carriers by n_all: [(67, 'mixamorig:Hips')]
+rigify D1 carriers by n_all: [(670, 'torso'), (706, 'root')]
+sky D1 carriers by n_all: [(101, 'torso_assistant'), (102, 'torso'), (147, 'master')]
+bm_jack D1 carriers by n_all: [(322, 'torso')]
+bm_jill D1 carriers by n_all: [(322, 'torso'), (346, 'root')]
+cartoon D1 carriers by n_all: [(175, 'torso'), (382, 'root')]
+doll D1 carriers by n_all: [(66, 'waist.001')]
+mrb D1 carriers by n_all: [(104, 'bodyRoot'), (129, 'characterRoot'), (133, 'root')]
+rain D1 carriers by n_all: [(1570, 'MSTR-Pelvis'), (1571, 'MSTR-Pelvis_Parent'), (1700, 'MSTR-Hips'), (1758, 'ROOT_Child'), (1767, 'ROOT')]

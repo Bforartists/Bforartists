@@ -1,0 +1,20 @@
+rig        n_truth  visible  shaped  presented  | candidates: n  vis  presented   (candidates = qualifying (ctrl,state) over the truth bones)
+mixamo       22       22       0        22     |    22   22    22
+rigify       20       20      20        20     |    57   57    57
+sky          22        0      22        22     |    52    0    34
+bm_jack      22       10      22        22     |    45   16    45
+bm_jill      22       10      22        22     |    45   16    45
+cartoon      21        9      21        21     |    81   17    29
+doll         21       21       5        21     |    36   36    36
+mrb          21       21      21        21     |    22   22    22
+rain         22       17      22        22     |   115   31    64
+
+A strict per rig (mixamo rigify sky jack jill cartoon doll mrb rain)
+V0 frozen      base                 [22, 18, 21, 20, 18, 5, 17, 18, 14] dev 61 held 92 all 153
+V0 frozen      vis first            [22, 18, 21, 8, 6, 9, 17, 18, 14] dev 61 held 72 all 133
+V0 frozen      vis last-but-ratio   [22, 18, 21, 20, 18, 5, 17, 18, 14] dev 61 held 92 all 153
+V0 frozen      presented first      [22, 18, 21, 20, 18, 21, 17, 18, 14] dev 61 held 108 all 169
+V2 published   base                 [22, 18, 21, 20, 18, 21, 6, 18, 14] dev 61 held 97 all 158
+V2 published   vis first            [22, 18, 21, 8, 6, 10, 6, 18, 14] dev 61 held 62 all 123
+V2 published   vis last-but-ratio   [22, 18, 21, 20, 18, 21, 6, 18, 14] dev 61 held 97 all 158
+V2 published   presented first      [22, 18, 21, 20, 18, 21, 6, 18, 14] dev 61 held 97 all 158

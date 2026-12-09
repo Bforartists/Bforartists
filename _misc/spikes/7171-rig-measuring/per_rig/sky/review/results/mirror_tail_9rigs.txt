@@ -1,0 +1,10 @@
+   sky      A 21 inQ 22 body torso_assistant! mirror 4/8
+   rigify   A 18 inQ 20 body torso mirror 6/8
+   mixamo   A 22 inQ 22 body mixamorig:Hips mirror 8/8
+   cartoon  A 21 inQ 22 body torso mirror 7/8
+   bm_jack  A 20 inQ 21 body torso mirror 7/8
+   bm_jill  A 18 inQ 21 body torso mirror 7/8
+   mrb      A 18 inQ 20 body bodyRoot mirror 6/8
+   doll     A  6 inQ 22 body waist! mirror 8/8
+   rain     A 14 inQ 19 body MSTR-Hips! mirror 5/8
+V1_mt2                       sky 21! rigify 18 mixamo 22 cartoon 21 bm_jack 20 bm_jill 18 mrb 18 doll 6! rain 14!  | total 158 body 6/9

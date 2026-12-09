@@ -1,0 +1,26 @@
+[
+ {
+  "owner": null,
+  "name": null,
+  "kind": "xform",
+  "note": "not measured per state (transform-channel switch: detected only)",
+  "src": [
+   "xform",
+   "RIG_Woodendoll",
+   "Bone",
+   "LOC_X"
+  ]
+ },
+ {
+  "owner": null,
+  "name": null,
+  "kind": "xform",
+  "note": "not measured per state (transform-channel switch: detected only)",
+  "src": [
+   "xform",
+   "RIG_Woodendoll",
+   "Bone.008",
+   "LOC_X"
+  ]
+ }
+]

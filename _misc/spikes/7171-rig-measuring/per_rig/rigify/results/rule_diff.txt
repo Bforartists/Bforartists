@@ -1,0 +1,22 @@
+== V0 -> R_on_V0
+  sky      21 -> 21  gained []  lost []  (A in qualifying list 22 -> 22)
+  rigify   18 -> 19  gained ['spine1']  lost []  (A in qualifying list 20 -> 21)
+  mixamo   22 -> 22  gained []  lost []  (A in qualifying list 22 -> 22)
+  cartoon   5 ->  5  gained []  lost []  (A in qualifying list 20 -> 20)
+  bm_jack  20 -> 20  gained []  lost []  (A in qualifying list 21 -> 21)
+  bm_jill  18 -> 20  gained ['head', 'spine3']  lost []  (A in qualifying list 21 -> 21)
+  mrb      18 -> 19  gained ['neck']  lost []  (A in qualifying list 20 -> 20)
+  doll     17 -> 17  gained []  lost []  (A in qualifying list 22 -> 22)
+  rain     14 -> 14  gained []  lost []  (A in qualifying list 19 -> 19)
+  total gained 4 lost 0
+== V1 -> R_on_V1
+  sky      21 -> 21  gained []  lost []  (A in qualifying list 22 -> 22)
+  rigify   18 -> 19  gained ['spine1']  lost []  (A in qualifying list 20 -> 21)
+  mixamo   22 -> 22  gained []  lost []  (A in qualifying list 22 -> 22)
+  cartoon  21 -> 21  gained []  lost []  (A in qualifying list 22 -> 22)
+  bm_jack  20 -> 20  gained []  lost []  (A in qualifying list 21 -> 21)
+  bm_jill  18 -> 20  gained ['head', 'spine3']  lost []  (A in qualifying list 21 -> 21)
+  mrb      18 -> 19  gained ['neck']  lost []  (A in qualifying list 20 -> 20)
+  doll      6 -> 16  gained ['farm_L', 'farm_R', 'hand_L', 'hand_R', 'neck', 'shin_L', 'shin_R', 'spine1', 'uarm_L', 'uarm_R']  lost []  (A in qualifying list 22 -> 22)
+  rain     14 -> 14  gained []  lost []  (A in qualifying list 19 -> 19)
+  total gained 14 lost 0

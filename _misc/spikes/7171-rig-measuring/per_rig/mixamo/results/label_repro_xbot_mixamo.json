@@ -1,0 +1,139 @@
+{
+ "rig": "mixamo",
+ "C": 22,
+ "rows": [
+  {
+   "joint": "hips",
+   "truth": "mixamorig:Hips",
+   "labelled": "mixamorig:Hips",
+   "ok": true
+  },
+  {
+   "joint": "spine1",
+   "truth": "mixamorig:Spine",
+   "labelled": "mixamorig:Spine",
+   "ok": true
+  },
+  {
+   "joint": "spine2",
+   "truth": "mixamorig:Spine1",
+   "labelled": "mixamorig:Spine1",
+   "ok": true
+  },
+  {
+   "joint": "spine3",
+   "truth": "mixamorig:Spine2",
+   "labelled": "mixamorig:Spine2",
+   "ok": true
+  },
+  {
+   "joint": "neck",
+   "truth": "mixamorig:Neck",
+   "labelled": "mixamorig:Neck",
+   "ok": true
+  },
+  {
+   "joint": "head",
+   "truth": "mixamorig:Head",
+   "labelled": "mixamorig:Head",
+   "ok": true
+  },
+  {
+   "joint": "clav_L",
+   "truth": "mixamorig:LeftShoulder",
+   "labelled": "mixamorig:LeftShoulder",
+   "ok": true
+  },
+  {
+   "joint": "uarm_L",
+   "truth": "mixamorig:LeftArm",
+   "labelled": "mixamorig:LeftArm",
+   "ok": true
+  },
+  {
+   "joint": "farm_L",
+   "truth": "mixamorig:LeftForeArm",
+   "labelled": "mixamorig:LeftForeArm",
+   "ok": true
+  },
+  {
+   "joint": "hand_L",
+   "truth": "mixamorig:LeftHand",
+   "labelled": "mixamorig:LeftHand",
+   "ok": true
+  },
+  {
+   "joint": "thigh_L",
+   "truth": "mixamorig:LeftUpLeg",
+   "labelled": "mixamorig:LeftUpLeg",
+   "ok": true
+  },
+  {
+   "joint": "shin_L",
+   "truth": "mixamorig:LeftLeg",
+   "labelled": "mixamorig:LeftLeg",
+   "ok": true
+  },
+  {
+   "joint": "foot_L",
+   "truth": "mixamorig:LeftFoot",
+   "labelled": "mixamorig:LeftFoot",
+   "ok": true
+  },
+  {
+   "joint": "toe_L",
+   "truth": "mixamorig:LeftToeBase",
+   "labelled": "mixamorig:LeftToeBase",
+   "ok": true
+  },
+  {
+   "joint": "clav_R",
+   "truth": "mixamorig:RightShoulder",
+   "labelled": "mixamorig:RightShoulder",
+   "ok": true
+  },
+  {
+   "joint": "uarm_R",
+   "truth": "mixamorig:RightArm",
+   "labelled": "mixamorig:RightArm",
+   "ok": true
+  },
+  {
+   "joint": "farm_R",
+   "truth": "mixamorig:RightForeArm",
+   "labelled": "mixamorig:RightForeArm",
+   "ok": true
+  },
+  {
+   "joint": "hand_R",
+   "truth": "mixamorig:RightHand",
+   "labelled": "mixamorig:RightHand",
+   "ok": true
+  },
+  {
+   "joint": "thigh_R",
+   "truth": "mixamorig:RightUpLeg",
+   "labelled": "mixamorig:RightUpLeg",
+   "ok": true
+  },
+  {
+   "joint": "shin_R",
+   "truth": "mixamorig:RightLeg",
+   "labelled": "mixamorig:RightLeg",
+   "ok": true
+  },
+  {
+   "joint": "foot_R",
+   "truth": "mixamorig:RightFoot",
+   "labelled": "mixamorig:RightFoot",
+   "ok": true
+  },
+  {
+   "joint": "toe_R",
+   "truth": "mixamorig:RightToeBase",
+   "labelled": "mixamorig:RightToeBase",
+   "ok": true
+  }
+ ],
+ "notes": []
+}

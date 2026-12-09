@@ -1,0 +1,574 @@
+{
+ "schema": 1,
+ "engine": "mixamo",
+ "subject": "body_female_stylized",
+ "file": "rigs/mixamo__body_female_stylized.blend",
+ "rig_object": "MX RIG Body Female - Stylized",
+ "joint_list": "human22",
+ "joints": {
+  "hips": {
+   "bone": "mixamorig:Hips",
+   "fk": {
+    "primary": "Ctrl_Hips",
+    "valid": [
+     "Ctrl_Hips_Free",
+     "Hips_Free_Helper"
+    ],
+    "partial": [
+     "Ctrl_Master"
+    ],
+    "reject": [],
+    "switches": {}
+   },
+   "ik": null,
+   "note": "REVISED after the body sweeps. Ctrl_Hips turns the pelvis about its own head (pivot 0) on all five files and is the add-on main hips control (also the body control). Ctrl_Hips_Free pivots at the waist (top of the hips bone): 0.070-0.072 H from the hips head on the bipeds and body_female_stylized (passes, limit 0.08), 0.092 H on body_male_realistic (fails on the bend axes, twist only). Hips_Free_Helper is hidden MCH. Two valid answers on 4 files; only Ctrl_Hips on body_male_realistic."
+  },
+  "spine1": {
+   "bone": "mixamorig:Spine",
+   "fk": {
+    "primary": "Ctrl_Spine",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "Ctrl_Hips"
+    ],
+    "switches": {}
+   },
+   "ik": null
+  },
+  "spine2": {
+   "bone": "mixamorig:Spine1",
+   "fk": {
+    "primary": "Ctrl_Spine1",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "Ctrl_Spine"
+    ],
+    "switches": {}
+   },
+   "ik": null
+  },
+  "spine3": {
+   "bone": "mixamorig:Spine2",
+   "fk": {
+    "primary": "Ctrl_Spine2",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "Ctrl_Spine1"
+    ],
+    "switches": {}
+   },
+   "ik": null
+  },
+  "neck": {
+   "bone": "mixamorig:Neck",
+   "fk": {
+    "primary": "Ctrl_Neck",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "Ctrl_Spine2"
+    ],
+    "switches": {}
+   },
+   "ik": null
+  },
+  "head": {
+   "bone": "mixamorig:Head",
+   "fk": {
+    "primary": "Ctrl_Head",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "Ctrl_Neck"
+    ],
+    "switches": {}
+   },
+   "ik": null
+  },
+  "clav_L": {
+   "bone": "mixamorig:LeftShoulder",
+   "fk": {
+    "primary": "Ctrl_Shoulder_Left",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": "Ctrl_Shoulder_Left",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {}
+   },
+   "note": "no switch; same control in both routes"
+  },
+  "uarm_L": {
+   "bone": "mixamorig:LeftArm",
+   "fk": {
+    "primary": "Ctrl_Arm_FK_Left",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "Ctrl_Shoulder_Left"
+    ],
+    "switches": {
+     "Ctrl_Hand_IK_Left[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "Ctrl_Shoulder_Left",
+     "Arm_IK_Left",
+     "Ctrl_ArmPole_IK_Left"
+    ],
+    "switches": {
+     "Ctrl_Hand_IK_Left[ik_fk_switch]": 0
+    }
+   }
+  },
+  "farm_L": {
+   "bone": "mixamorig:LeftForeArm",
+   "fk": {
+    "primary": "Ctrl_ForeArm_FK_Left",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Ctrl_Hand_IK_Left[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "ForeArm_IK_Left",
+     "Ctrl_ArmPole_IK_Left"
+    ],
+    "switches": {
+     "Ctrl_Hand_IK_Left[ik_fk_switch]": 0
+    }
+   }
+  },
+  "hand_L": {
+   "bone": "mixamorig:LeftHand",
+   "fk": {
+    "primary": "Ctrl_Hand_FK_Left",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Ctrl_Hand_IK_Left[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": "Ctrl_Hand_IK_Left",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Ctrl_Hand_IK_Left[ik_fk_switch]": 0
+    }
+   }
+  },
+  "thigh_L": {
+   "bone": "mixamorig:LeftUpLeg",
+   "fk": {
+    "primary": "Ctrl_UpLeg_FK_Left",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Ctrl_Foot_IK_Left[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "Ctrl_Foot_IK_Left"
+    ],
+    "reject": [
+     "UpLeg_IK_Left"
+    ],
+    "switches": {
+     "Ctrl_Foot_IK_Left[ik_fk_switch]": 0
+    }
+   },
+   "note": "IK: Ctrl_Foot_IK turns the thigh 1:1 about its local Z (knee swivel, the knee pole is its child): partial only"
+  },
+  "shin_L": {
+   "bone": "mixamorig:LeftLeg",
+   "fk": {
+    "primary": "Ctrl_Leg_FK_Left",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Ctrl_Foot_IK_Left[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "Leg_IK_Left",
+     "Ctrl_LegPole_IK_Left"
+    ],
+    "switches": {
+     "Ctrl_Foot_IK_Left[ik_fk_switch]": 0
+    }
+   }
+  },
+  "foot_L": {
+   "bone": "mixamorig:LeftFoot",
+   "fk": {
+    "primary": "Ctrl_Foot_FK_Left",
+    "valid": [
+     "Foot_FK_Left"
+    ],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Ctrl_Foot_IK_Left[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": "Ctrl_Foot_IK_Left",
+    "valid": [],
+    "partial": [
+     "FootHeelMid_Left"
+    ],
+    "reject": [
+     "Ctrl_Foot_01_Left"
+    ],
+    "switches": {
+     "Ctrl_Foot_IK_Left[ik_fk_switch]": 0
+    }
+   },
+   "note": "Foot_FK_* is a hidden MCH child of Ctrl_Foot_FK_* and passes too. IK: Ctrl_Foot_IK passes on X only; on Y and Z it also turns the thigh (0.5 and 1.0 of the step) because the knee pole hangs on it. Designed foot control, so primary, but by the strict definition it is partial."
+  },
+  "toe_L": {
+   "bone": "mixamorig:LeftToeBase",
+   "fk": {
+    "primary": "Ctrl_Toe_FK_Left",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Ctrl_Foot_IK_Left[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": "Ctrl_Toe_IK_Left",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Ctrl_Foot_IK_Left[ik_fk_switch]": 0
+    }
+   }
+  },
+  "clav_R": {
+   "bone": "mixamorig:RightShoulder",
+   "fk": {
+    "primary": "Ctrl_Shoulder_Right",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {}
+   },
+   "ik": {
+    "primary": "Ctrl_Shoulder_Right",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {}
+   },
+   "note": "no switch; same control in both routes"
+  },
+  "uarm_R": {
+   "bone": "mixamorig:RightArm",
+   "fk": {
+    "primary": "Ctrl_Arm_FK_Right",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "Ctrl_Shoulder_Right"
+    ],
+    "switches": {
+     "Ctrl_Hand_IK_Right[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "Ctrl_Shoulder_Right",
+     "Arm_IK_Right",
+     "Ctrl_ArmPole_IK_Right"
+    ],
+    "switches": {
+     "Ctrl_Hand_IK_Right[ik_fk_switch]": 0
+    }
+   }
+  },
+  "farm_R": {
+   "bone": "mixamorig:RightForeArm",
+   "fk": {
+    "primary": "Ctrl_ForeArm_FK_Right",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Ctrl_Hand_IK_Right[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "ForeArm_IK_Right",
+     "Ctrl_ArmPole_IK_Right"
+    ],
+    "switches": {
+     "Ctrl_Hand_IK_Right[ik_fk_switch]": 0
+    }
+   }
+  },
+  "hand_R": {
+   "bone": "mixamorig:RightHand",
+   "fk": {
+    "primary": "Ctrl_Hand_FK_Right",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Ctrl_Hand_IK_Right[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": "Ctrl_Hand_IK_Right",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Ctrl_Hand_IK_Right[ik_fk_switch]": 0
+    }
+   }
+  },
+  "thigh_R": {
+   "bone": "mixamorig:RightUpLeg",
+   "fk": {
+    "primary": "Ctrl_UpLeg_FK_Right",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Ctrl_Foot_IK_Right[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "Ctrl_Foot_IK_Right"
+    ],
+    "reject": [
+     "UpLeg_IK_Right"
+    ],
+    "switches": {
+     "Ctrl_Foot_IK_Right[ik_fk_switch]": 0
+    }
+   },
+   "note": "IK: Ctrl_Foot_IK turns the thigh 1:1 about its local Z (knee swivel, the knee pole is its child): partial only"
+  },
+  "shin_R": {
+   "bone": "mixamorig:RightLeg",
+   "fk": {
+    "primary": "Ctrl_Leg_FK_Right",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Ctrl_Foot_IK_Right[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "Leg_IK_Right",
+     "Ctrl_LegPole_IK_Right"
+    ],
+    "switches": {
+     "Ctrl_Foot_IK_Right[ik_fk_switch]": 0
+    }
+   }
+  },
+  "foot_R": {
+   "bone": "mixamorig:RightFoot",
+   "fk": {
+    "primary": "Ctrl_Foot_FK_Right",
+    "valid": [
+     "Foot_FK_Right"
+    ],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Ctrl_Foot_IK_Right[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": "Ctrl_Foot_IK_Right",
+    "valid": [],
+    "partial": [
+     "FootHeelMid_Right"
+    ],
+    "reject": [
+     "Ctrl_Foot_01_Right"
+    ],
+    "switches": {
+     "Ctrl_Foot_IK_Right[ik_fk_switch]": 0
+    }
+   },
+   "note": "Foot_FK_* is a hidden MCH child of Ctrl_Foot_FK_* and passes too. IK: Ctrl_Foot_IK passes on X only; on Y and Z it also turns the thigh (0.5 and 1.0 of the step) because the knee pole hangs on it. Designed foot control, so primary, but by the strict definition it is partial."
+  },
+  "toe_R": {
+   "bone": "mixamorig:RightToeBase",
+   "fk": {
+    "primary": "Ctrl_Toe_FK_Right",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Ctrl_Foot_IK_Right[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": "Ctrl_Toe_IK_Right",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Ctrl_Foot_IK_Right[ik_fk_switch]": 0
+    }
+   }
+  }
+ },
+ "body": {
+  "primary": "Ctrl_Hips",
+  "also": [
+   "Ctrl_Master"
+  ],
+  "note": "Ctrl_Hips moves the pelvis and everything above; IK hands and feet hang on Ctrl_Master (Child Of), as Rigify torso/root. Ctrl_Master is the world root."
+ },
+ "ik_limbs": {
+  "arm_L": {
+   "end": "Ctrl_Hand_IK_Left",
+   "pole": "Ctrl_ArmPole_IK_Left",
+   "root": null,
+   "end_bone": "mixamorig:LeftHand",
+   "chain": [
+    "mixamorig:LeftArm",
+    "mixamorig:LeftForeArm"
+   ],
+   "switches": {
+    "Ctrl_Hand_IK_Left[ik_fk_switch]": 0
+   }
+  },
+  "leg_L": {
+   "end": "Ctrl_Foot_IK_Left",
+   "pole": "Ctrl_LegPole_IK_Left",
+   "root": null,
+   "end_bone": "mixamorig:LeftFoot",
+   "chain": [
+    "mixamorig:LeftUpLeg",
+    "mixamorig:LeftLeg"
+   ],
+   "switches": {
+    "Ctrl_Foot_IK_Left[ik_fk_switch]": 0
+   }
+  },
+  "arm_R": {
+   "end": "Ctrl_Hand_IK_Right",
+   "pole": "Ctrl_ArmPole_IK_Right",
+   "root": null,
+   "end_bone": "mixamorig:RightHand",
+   "chain": [
+    "mixamorig:RightArm",
+    "mixamorig:RightForeArm"
+   ],
+   "switches": {
+    "Ctrl_Hand_IK_Right[ik_fk_switch]": 0
+   }
+  },
+  "leg_R": {
+   "end": "Ctrl_Foot_IK_Right",
+   "pole": "Ctrl_LegPole_IK_Right",
+   "root": null,
+   "end_bone": "mixamorig:RightFoot",
+   "chain": [
+    "mixamorig:RightUpLeg",
+    "mixamorig:RightLeg"
+   ],
+   "switches": {
+    "Ctrl_Foot_IK_Right[ik_fk_switch]": 0
+   }
+  }
+ },
+ "switches": [
+  {
+   "limb": "arm_L",
+   "kind": "ik_fk",
+   "bone": "Ctrl_Hand_IK_Left",
+   "prop": "ik_fk_switch",
+   "ik_value": 0,
+   "fk_value": 1,
+   "default": 0,
+   "source": "drivers (expression var / 1-var) on the FK_Follow constraint influence of the deform arm bones"
+  },
+  {
+   "limb": "leg_L",
+   "kind": "ik_fk",
+   "bone": "Ctrl_Foot_IK_Left",
+   "prop": "ik_fk_switch",
+   "ik_value": 0,
+   "fk_value": 1,
+   "default": 0,
+   "source": "drivers on FK_follow / FK_Rot_follow / FK_Scale_follow influences of the deform leg bones"
+  },
+  {
+   "limb": "arm_R",
+   "kind": "ik_fk",
+   "bone": "Ctrl_Hand_IK_Right",
+   "prop": "ik_fk_switch",
+   "ik_value": 0,
+   "fk_value": 1,
+   "default": 0,
+   "source": "drivers (expression var / 1-var) on the FK_Follow constraint influence of the deform arm bones"
+  },
+  {
+   "limb": "leg_R",
+   "kind": "ik_fk",
+   "bone": "Ctrl_Foot_IK_Right",
+   "prop": "ik_fk_switch",
+   "ik_value": 0,
+   "fk_value": 1,
+   "default": 0,
+   "source": "drivers on FK_follow / FK_Rot_follow / FK_Scale_follow influences of the deform leg bones"
+  }
+ ],
+ "author": "reviewer"
+}

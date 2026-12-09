@@ -1,0 +1,127 @@
+{
+ "rig": "rigcreator__head_stylized",
+ "tag": "mF",
+ "A": 4,
+ "A_in_qualifying": 4,
+ "rows": [
+  {
+   "joint": "chest",
+   "truth_bone": "chest",
+   "mapped_bone": "chest",
+   "bone_map": "exact",
+   "truth_ctrl": "FKchest.001",
+   "measured_ctrl": "FKchest.001",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 4,
+    "state": 0,
+    "n_qualifying": 1
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "neck.01",
+   "truth_bone": "neck.01",
+   "mapped_bone": "neck.01",
+   "bone_map": "exact",
+   "truth_ctrl": "FKneck.01.001",
+   "measured_ctrl": "FKneck.01.001",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 3,
+    "state": 0,
+    "n_qualifying": 2
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "neck.02",
+   "truth_bone": "neck.02",
+   "mapped_bone": "neck.02",
+   "bone_map": "exact",
+   "truth_ctrl": "FKneck.01.002",
+   "measured_ctrl": "FKneck.01.002",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 2,
+    "state": 0,
+    "n_qualifying": 2
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "head",
+   "truth_bone": "head",
+   "mapped_bone": "head",
+   "bone_map": "exact",
+   "truth_ctrl": "FKneck.01.003",
+   "measured_ctrl": "FKneck.01.003",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 1,
+    "state": 0,
+    "n_qualifying": 3
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  }
+ ],
+ "body_measured": "FKchest.001",
+ "body_ranking": [
+  [
+   "FKchest.001",
+   1.0,
+   8
+  ]
+ ],
+ "body_truth": [
+  null
+ ],
+ "body_ok": false,
+ "A_any_route": 4,
+ "A_valid": 4,
+ "A_valid_or_partial": 4,
+ "ik": {
+  "rows": [],
+  "ends_found": "0/0",
+  "poles_found": "0/0",
+  "false_ik_end_ctrls": [],
+  "false_pole_ctrls": []
+ },
+ "switches": {
+  "ik_fk": [],
+  "ik_fk_found": "0/0",
+  "other_truth_switches": 0,
+  "other_found": 0,
+  "other_changing_influence": 0,
+  "n_measurer_switches": 0,
+  "n_measurer_flips": 0
+ }
+}

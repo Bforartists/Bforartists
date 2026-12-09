@@ -1,0 +1,126 @@
+== trunk1  DEF-spine.004  (up: 0 bones, pivot head)
+   fk   spine_fk.004           pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p7.8% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p7.8% u0.00
+   fk   torso                  pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p3.9% u0.00 ax1 r1.00 p0.6% u0.00 ax2 r1.00 p3.8% u0.00
+   fk   hips                   pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p5.8% u0.00
+   fk   spine_fk.005           pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p1.2% u0.00
+   fk   spine_fk.006           pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p2.4% u0.00
+   fk   spine_fk.007           pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p5.8% u0.00
+   fk   tweak_spine.004        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   spine_fk.004           pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p7.8% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p7.8% u0.00
+   ik   torso                  pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p3.9% u0.00 ax1 r1.00 p0.6% u0.00 ax2 r1.00 p3.8% u0.00
+   ik   hips                   pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p5.8% u0.00
+   ik   spine_fk.005           pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p1.2% u0.00
+   ik   spine_fk.006           pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p2.4% u0.00
+   ik   spine_fk.007           pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p5.8% u0.00
+   ik   tweak_spine.004        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== trunk2  DEF-spine.005  (up: 1 bones, pivot head)
+   fk   tweak_spine.005        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   tweak_spine.005        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== trunk3  DEF-spine.006  (up: 2 bones, pivot head)
+   fk   tweak_spine.006        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   tweak_spine.006        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== trunk4  DEF-spine.007  (up: 3 bones, pivot head)
+   fk   tweak_spine.007        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   tweak_spine.007        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== chest  DEF-spine.008  (up: 4 bones, pivot head)
+   fk   chest                  pass axes by step {0.1: [0, 2], 0.2: [0, 2], 0.4: [0, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax2 r0.84 p0.0% u0.00
+   fk   spine_fk.008           pass axes by step {0.1: [0, 2], 0.2: [0, 2], 0.4: [0, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   fk   tweak_spine.008        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   chest                  pass axes by step {0.1: [0, 2], 0.2: [0, 2], 0.4: [0, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax2 r0.84 p0.0% u0.00
+   ik   spine_fk.008           pass axes by step {0.1: [0, 2], 0.2: [0, 2], 0.4: [0, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   ik   tweak_spine.008        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== neck  DEF-spine.009  (up: 5 bones, pivot head)
+   fk   neck                   pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   fk   tweak_spine.009        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   neck                   pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   ik   tweak_spine.009        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== neck2  DEF-spine.010  (up: 6 bones, pivot head)
+   fk   tweak_spine.010        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   tweak_spine.010        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== head  DEF-spine.011  (up: 7 bones, pivot head)
+   fk   head                   pass axes by step {0.1: [0, 2], 0.2: [0, 2], 0.4: [0, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.02
+   ik   head                   pass axes by step {0.1: [0, 2], 0.2: [0, 2], 0.4: [0, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.02
+== tail1  DEF-spine.003  (up: 1 bones, pivot tail)
+   fk   spine.003              pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   fk   spine.002              pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r0.99 p0.0% u0.00
+   fk   spine_master.003       pass axes by step {0.1: [0], 0.2: [0], 0.4: [0]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00
+   fk   tweak_spine.003        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   spine.003              pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   ik   spine.002              pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r0.99 p0.0% u0.00
+   ik   spine_master.003       pass axes by step {0.1: [0], 0.2: [0], 0.4: [0]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00
+   ik   tweak_spine.003        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== tail2  DEF-spine.002  (up: 2 bones, pivot tail)
+   fk   spine.001              pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   fk   spine.002              pass axes by step {0.1: [0], 0.2: [0], 0.4: [0]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00
+   fk   tweak_spine.002        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   spine.001              pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   spine.002              pass axes by step {0.1: [0], 0.2: [0], 0.4: [0]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00
+   ik   tweak_spine.002        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== tail3  DEF-spine.001  (up: 3 bones, pivot tail)
+   fk   spine.001              pass axes by step {0.1: [0, 2], 0.2: [0, 2], 0.4: [0, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.02
+   fk   spine                  pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   fk   tweak_spine.001        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   spine.001              pass axes by step {0.1: [0, 2], 0.2: [0, 2], 0.4: [0, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.02
+   ik   spine                  pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   tweak_spine.001        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== tail4  DEF-spine  (up: 4 bones, pivot tail)
+   fk   spine                  pass axes by step {0.1: [0, 2], 0.2: [0, 2], 0.4: [0, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   fk   tweak_spine            pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   spine                  pass axes by step {0.1: [0, 2], 0.2: [0, 2], 0.4: [0, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   ik   tweak_spine            pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== thigh_L  DEF-thigh.L  (up: 1 bones, pivot head)
+   fk   thigh_fk.L             pass axes by step {0.1: [0, 2], 0.2: [0, 2], 0.4: [0, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   fk   thigh_tweak.L          pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   foot_heel_ik.L         pass axes by step {0.1: [0], 0.2: [0], 0.4: []} twist_only@0.2=False vis=True  ax0 r0.90 p0.0% u0.00
+   ik   thigh_tweak.L          pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== shin_L  DEF-shin.L  (up: 3 bones, pivot head)
+   fk   shin_fk.L              pass axes by step {0.1: [0], 0.2: [0], 0.4: [0]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00
+== toe_L  DEF-toe.L  (up: 7 bones, pivot head)
+   fk   toe.L                  pass axes by step {0.1: [0], 0.2: [0], 0.4: [0]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00
+   ik   toe.L                  pass axes by step {0.1: [0], 0.2: [0], 0.4: [0]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00
+== thigh_R  DEF-thigh.R  (up: 1 bones, pivot head)
+   fk   thigh_fk.R             pass axes by step {0.1: [0, 2], 0.2: [0, 2], 0.4: [0, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   fk   thigh_tweak.R          pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   foot_heel_ik.R         pass axes by step {0.1: [0], 0.2: [0], 0.4: []} twist_only@0.2=False vis=True  ax0 r0.90 p0.0% u0.00
+   ik   thigh_tweak.R          pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== shin_R  DEF-shin.R  (up: 3 bones, pivot head)
+   fk   shin_fk.R              pass axes by step {0.1: [0], 0.2: [0], 0.4: [0]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00
+== toe_R  DEF-toe.R  (up: 7 bones, pivot head)
+   fk   toe.R                  pass axes by step {0.1: [0], 0.2: [0], 0.4: [0]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00
+   ik   toe.R                  pass axes by step {0.1: [0], 0.2: [0], 0.4: [0]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00
+== wingbase_L  DEF-wing_base.L  (up: 1 bones, pivot head)
+   fk   wing_base.L            pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   ik   wing_base.L            pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+== wing1_L  DEF-wing.01.L  (up: 2 bones, pivot head)
+   fk   wing.01.L              pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   fk   tweak_wing.01.L        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   wing.01.L              pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   ik   tweak_wing.01.L        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== wing2_L  DEF-wing.02.L  (up: 3 bones, pivot head)
+   fk   wing.02.L              pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   fk   tweak_wing.02.L        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   wing.02.L              pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   ik   tweak_wing.02.L        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== wing3_L  DEF-wing.03.L  (up: 4 bones, pivot head)
+   fk   wing.03.L              pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   fk   tweak_wing.03.L        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   wing.03.L              pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   ik   tweak_wing.03.L        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== wingbase_R  DEF-wing_base.R  (up: 1 bones, pivot head)
+   fk   wing_base.R            pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   ik   wing_base.R            pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+== wing1_R  DEF-wing.01.R  (up: 2 bones, pivot head)
+   fk   wing.01.R              pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   fk   tweak_wing.01.R        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   wing.01.R              pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   ik   tweak_wing.01.R        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== wing2_R  DEF-wing.02.R  (up: 3 bones, pivot head)
+   fk   wing.02.R              pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   fk   tweak_wing.02.R        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   wing.02.R              pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   ik   tweak_wing.02.R        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+== wing3_R  DEF-wing.03.R  (up: 4 bones, pivot head)
+   fk   wing.03.R              pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   fk   tweak_wing.03.R        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00
+   ik   wing.03.R              pass axes by step {0.1: [0, 1, 2], 0.2: [0, 1, 2], 0.4: [0, 1, 2]} twist_only@0.2=False vis=True  ax0 r1.00 p0.0% u0.00 ax1 r1.00 p0.0% u0.00 ax2 r1.00 p0.0% u0.00
+   ik   tweak_wing.03.R        pass axes by step {0.1: [1], 0.2: [1], 0.4: [1]} twist_only@0.2=True vis=True  ax1 r1.00 p0.0% u0.00

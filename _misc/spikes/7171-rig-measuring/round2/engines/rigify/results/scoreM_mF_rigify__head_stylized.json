@@ -1,0 +1,164 @@
+{
+ "rig": "rigify__head_stylized",
+ "tag": "mF",
+ "A": 3,
+ "A_in_qualifying": 3,
+ "rows": [
+  {
+   "joint": "chest",
+   "truth_bone": "DEF-spine.003",
+   "mapped_bone": "DEF-spine.003",
+   "bone_map": "exact",
+   "truth_ctrl": "spine.003",
+   "measured_ctrl": "spine.003",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 89,
+    "state": 1,
+    "n_qualifying": 4
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "neck",
+   "truth_bone": "DEF-spine.004",
+   "mapped_bone": "DEF-spine.004",
+   "bone_map": "exact",
+   "truth_ctrl": "neck",
+   "measured_ctrl": "neck",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 88,
+    "state": 1,
+    "n_qualifying": 7
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "neck2",
+   "truth_bone": "DEF-spine.005",
+   "mapped_bone": "DEF-spine.005",
+   "bone_map": "exact",
+   "truth_ctrl": null,
+   "measured_ctrl": "neck",
+   "A": false,
+   "A_in_qualifying": false,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 15.7,
+    "nmoved": 88,
+    "state": 1,
+    "n_qualifying": 4
+   },
+   "truth_ctrl_rank_in_qualifying": null,
+   "A_valid": false,
+   "A_partial": false,
+   "A_any_route": false
+  },
+  {
+   "joint": "head",
+   "truth_bone": "DEF-spine.006",
+   "mapped_bone": "DEF-spine.006",
+   "bone_map": "exact",
+   "truth_ctrl": "head",
+   "measured_ctrl": "head",
+   "A": true,
+   "A_in_qualifying": true,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 87,
+    "state": 1,
+    "n_qualifying": 3
+   },
+   "truth_ctrl_rank_in_qualifying": 0,
+   "A_valid": true,
+   "A_partial": true,
+   "A_any_route": true
+  },
+  {
+   "joint": "jaw",
+   "truth_bone": "DEF-jaw",
+   "mapped_bone": "DEF-jaw",
+   "bone_map": "exact",
+   "truth_ctrl": "jaw_master",
+   "measured_ctrl": "jaw",
+   "A": false,
+   "A_in_qualifying": false,
+   "virtual": false,
+   "why": {
+    "ratio": 1.0,
+    "pivot_mm": 0.0,
+    "nmoved": 1,
+    "state": 0,
+    "n_qualifying": 7
+   },
+   "truth_ctrl_rank_in_qualifying": null,
+   "A_valid": false,
+   "A_partial": true,
+   "A_any_route": false
+  }
+ ],
+ "body_measured": "head",
+ "body_ranking": [
+  [
+   "head",
+   0.9662921348314607,
+   304
+  ],
+  [
+   "neck",
+   0.9887640449438202,
+   307
+  ],
+  [
+   "spine.003",
+   1.0,
+   311
+  ],
+  [
+   "root",
+   1.0,
+   314
+  ]
+ ],
+ "body_truth": [
+  null
+ ],
+ "body_ok": false,
+ "A_any_route": 3,
+ "A_valid": 3,
+ "A_valid_or_partial": 4,
+ "ik": {
+  "rows": [],
+  "ends_found": "0/0",
+  "poles_found": "0/0",
+  "false_ik_end_ctrls": [],
+  "false_pole_ctrls": []
+ },
+ "switches": {
+  "ik_fk": [],
+  "ik_fk_found": "0/0",
+  "other_truth_switches": 0,
+  "other_found": 0,
+  "other_changing_influence": 0,
+  "n_measurer_switches": 4,
+  "n_measurer_flips": 4
+ }
+}

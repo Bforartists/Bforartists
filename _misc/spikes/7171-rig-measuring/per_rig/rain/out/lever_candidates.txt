@@ -1,0 +1,21 @@
+== mixamo
+== rigify
+    ('spine1', None, False, [])
+    ('spine2', None, False, [])
+== sky
+== bm_jack
+    ('spine2', 'chest', False, [])
+== bm_jill
+    ('spine2', 'chest', False, [])
+== cartoon
+    ('spine3', None, False, [])
+== doll
+    ('spine3', None, False, [])
+== mrb
+    ('spine2', 'lowerSpine', False, [])
+    ('spine3', None, False, [])
+    ('head', 'head', False, [])
+== rain
+    ('spine1', 'FK-Spine', False, ['FK-Spine', 'FK-Spine_Child'])
+    ('spine2', 'FK-RibCage', False, ['FK-RibCage', 'FK-Ribcage_Child', 'MSTR-Chest', 'MSTR-Chest_Parent'])
+    ('spine3', 'FK-Chest', False, ['FK-Chest', 'FK-Chest_Child'])

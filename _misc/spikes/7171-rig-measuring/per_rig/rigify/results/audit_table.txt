@@ -1,0 +1,10 @@
+hips | TRUTH: hips coll=Torso vis=True sel=True shape=Y lockR=... ncon=0 parent=torso | MEASURED: torso coll=Torso vis=True sel=True shape=Y lockR=... ncon=0 parent=MCH-torso.parent
+spine1 | TRUTH: - | MEASURED: root coll=Root vis=True sel=True shape=Y lockR=... ncon=0 parent=None
+spine2 | TRUTH: - | MEASURED: spine_fk.002 coll=Torso (Tweak) vis=True sel=True shape=Y lockR=... ncon=0 parent=MCH-spine.002
+spine3 | TRUTH: chest coll=Torso vis=True sel=True shape=Y lockR=... ncon=0 parent=torso | MEASURED: spine_fk.003 coll=Torso (Tweak) vis=True sel=True shape=Y lockR=... ncon=0 parent=MCH-spine.003
+neck | TRUTH: neck coll=Torso vis=True sel=True shape=Y lockR=... ncon=0 parent=MCH-ROT-neck | MEASURED: (same)
+clav_L | TRUTH: shoulder.L coll=Torso vis=True sel=True shape=Y lockR=... ncon=0 parent=ORG-spine.003 | MEASURED: (same)
+uarm_L | TRUTH: upper_arm_fk.L coll=Arm.L (FK) vis=True sel=True shape=Y lockR=... ncon=0 parent=MCH-upper_arm_parent.L | MEASURED: (same)
+toe_L | TRUTH: toe_fk.L coll=Leg.L (FK) vis=True sel=True shape=Y lockR=... ncon=0 parent=MCH-toe_fk.L | MEASURED: (same)
+thigh_R | TRUTH: thigh_fk.R coll=Leg.R (FK) vis=True sel=True shape=Y lockR=... ncon=0 parent=MCH-thigh_parent.R | MEASURED: (same)
+foot_R | TRUTH: foot_fk.R coll=Leg.R (FK) vis=True sel=True shape=Y lockR=... ncon=0 parent=MCH-foot_fk.R | MEASURED: (same)

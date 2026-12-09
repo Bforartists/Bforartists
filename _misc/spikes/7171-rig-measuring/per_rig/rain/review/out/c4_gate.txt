@@ -1,0 +1,14 @@
+== gate inserted directly before nall, per order (rigs: mixamo rigify sky bm_jack bm_jill cartoon doll mrb rain)
+V0 frozen                          base [22, 18, 21, 20, 18, 5, 17, 18, 14] =153 | +gate [22, 18, 18, 20, 18, 5, 17, 18, 14] =150 | delta [0, 0, -3, 0, 0, 0, 0, 0, 0]
+V1 shape first (published v2)      base [22, 18, 21, 20, 18, 21, 6, 18, 14] =158 | +gate [22, 18, 21, 20, 18, 21, 6, 18, 16] =160 | delta [0, 0, 0, 0, 0, 0, 0, 0, 2]
+V2 shape first, dof after nmoved   base [22, 16, 21, 18, 16, 21, 6, 18, 11] =149 | +gate [22, 16, 21, 20, 18, 21, 6, 18, 13] =155 | delta [0, 0, 0, 2, 2, 0, 0, 0, 2]
+V3 shape first, no dof             base [22, 16, 21, 18, 16, 21, 6, 18, 11] =149 | +gate [22, 16, 21, 20, 18, 21, 6, 18, 13] =155 | delta [0, 0, 0, 2, 2, 0, 0, 0, 2]
+V4 no dof, shape late              base [22, 16, 21, 18, 16, 1, 21, 18, 11] =144 | +gate [22, 16, 18, 20, 18, 1, 21, 18, 11] =145 | delta [0, 0, -3, 2, 2, 0, 0, 0, 0]
+V5 shape, ik, nmoved, nall         base [22, 8, 21, 9, 8, 21, 6, 20, 2] =117 | +gate [22, 8, 21, 11, 10, 21, 6, 20, 4] =123 | delta [0, 0, 0, 2, 2, 0, 0, 0, 2]
+
+== leave-one-rig-out (Jack+Jill together), held-out score summed over the 8 folds, max 198
+LOO fixed published v2 order (no choice)                       total 158.00  | mixamo:22.00(1 tied) rigify:18.00(1 tied) sky:21.00(1 tied) bm_jack+bm_jill:38.00(1 tied) cartoon:21.00(1 tied) doll:6.00(1 tied) mrb:18.00(1 tied) rain:14.00(1 tied)
+LOO published order, gate position (or none) chosen on training total 154.29  | mixamo:22.00(1 tied) rigify:18.00(1 tied) sky:21.00(1 tied) bm_jack+bm_jill:34.00(1 tied) cartoon:21.00(1 tied) doll:6.00(1 tied) mrb:18.00(1 tied) rain:14.29(7 tied)
+LOO six orders, no gate (order chosen on training)             total 142.00  | mixamo:22.00(1 tied) rigify:18.00(1 tied) sky:21.00(1 tied) bm_jack+bm_jill:38.00(1 tied) cartoon:5.00(1 tied) doll:6.00(1 tied) mrb:18.00(1 tied) rain:14.00(1 tied)
+LOO six orders x gate position (or none) chosen on training    total 136.79  | mixamo:22.00(1 tied) rigify:18.00(1 tied) sky:19.50(2 tied) bm_jack+bm_jill:34.00(1 tied) cartoon:5.00(7 tied) doll:6.00(1 tied) mrb:18.00(1 tied) rain:14.29(7 tied)
+LOO six orders, with/without gate-before-nall chosen on training total 143.00  | mixamo:22.00(1 tied) rigify:18.00(1 tied) sky:21.00(1 tied) bm_jack+bm_jill:38.00(1 tied) cartoon:5.00(1 tied) doll:6.00(1 tied) mrb:18.00(1 tied) rain:15.00(2 tied)

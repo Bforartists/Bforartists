@@ -1,0 +1,50 @@
+[
+ {
+  "owner": null,
+  "name": null,
+  "kind": "xform",
+  "note": "not measured per state (transform-channel switch: detected only)",
+  "src": [
+   "xform",
+   "RIG_mrbhead",
+   "L_legIK_FKSwitch",
+   "LOC_X"
+  ]
+ },
+ {
+  "owner": null,
+  "name": null,
+  "kind": "xform",
+  "note": "not measured per state (transform-channel switch: detected only)",
+  "src": [
+   "xform",
+   "RIG_mrbhead",
+   "R_legIK_FKSwitch",
+   "LOC_X"
+  ]
+ },
+ {
+  "owner": null,
+  "name": null,
+  "kind": "xform",
+  "note": "not measured per state (transform-channel switch: detected only)",
+  "src": [
+   "xform",
+   "RIG_mrbhead",
+   "L_armIK_FKSwitch",
+   "LOC_Z"
+  ]
+ },
+ {
+  "owner": null,
+  "name": null,
+  "kind": "xform",
+  "note": "not measured per state (transform-channel switch: detected only)",
+  "src": [
+   "xform",
+   "RIG_mrbhead",
+   "R_armIK_FKSwitch",
+   "LOC_Z"
+  ]
+ }
+]

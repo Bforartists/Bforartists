@@ -1,0 +1,51 @@
+analysis equal: True
+meta keys that differ: ['pass1_seconds', 'open_seconds', 'weight_seconds', 'cost', 'pass0_seconds']
+npz keys equal: True  arrays bit-identical: True
+devF A 21 inQ 22 B 21 G 21 body torso_assistant False mirror truth pairs 0 / 8
+   miss hips torso hips rank 8
+devV2 A 21 inQ 22 B 21 G 21 body torso_assistant False mirror truth pairs 2 / 8
+   miss hips torso hips rank 5
+truth source: D:/bfa_spikes_work/7175-settings/tmp/skel_sky_after.json body ('torso', 'overrides.py translate')
+{'hips': ('hips', 'torso'), 'spine1': ('spine1', 'spine1'), 'spine2': ('spine2', 'spine2'), 'spine3': ('chest', 'chest'), 'neck': ('neck', 'neck'), 'head': ('head', 'head'), 'clav_L': ('shoulder.L', 'shoulder.L'), 'uarm_L': ('DEF_upperarm.L', 'FK_upperarm.L'), 'farm_L': ('DEF_forearm.L', 'FK_forearm.L'), 'hand_L': ('DEF_hand.L', 'FK_hand.L'), 'thigh_L': ('DEF_thigh.L', 'FK_thigh.L'), 'shin_L': ('DEF_shin.L', 'FK_shin.L'), 'foot_L': ('DEF_foot.L', 'FK_foot.L'), 'toe_L': ('toes.L', 'toes.L'), 'clav_R': ('shoulder.R', 'shoulder.R'), 'uarm_R': ('DEF_upperarm.R', 'FK_upperarm.R'), 'farm_R': ('DEF_forearm.R', 'FK_forearm.R'), 'hand_R': ('DEF_hand.R', 'FK_hand.R'), 'thigh_R': ('DEF_thigh.R', 'FK_thigh.R'), 'shin_R': ('DEF_shin.R', 'FK_shin.R'), 'foot_R': ('DEF_foot.R', 'FK_foot.R'), 'toe_R': ('toes.R', 'toes.R')}
+deform roots: ['hips', 'head', 'shoulder.L', 'shoulder.R', 'DEF_foot.L', 'DEF_hand.R', 'DEF_foot.R', 'torso_assistant']
+   hips head [0.000e+00 6.000e-04 6.752e-01] tail [0.000e+00 6.000e-04 7.344e-01]
+   head head [0.     0.0092 1.0577] tail [0.     0.0092 1.1927]
+   shoulder.L head [0.0081 0.0116 0.9837] tail [0.0946 0.0127 0.9684]
+   shoulder.R head [-0.0081  0.0116  0.9837] tail [-0.0946  0.0127  0.9684]
+   DEF_foot.L head [0.0709 0.0302 0.066 ] tail [0.0709 0.0302 0.0452]
+   DEF_hand.R head [-0.4286  0.0114  0.9742] tail [-0.457   0.0114  0.9742]
+   DEF_foot.R head [-0.0709  0.0302  0.066 ] tail [-0.0709  0.0302  0.0452]
+   torso_assistant head [0.000e+00 6.000e-04 6.752e-01] tail [0.000e+00 6.000e-04 7.344e-01]
+children of roots: {'hips': ['DEF_thigh.L', 'DEF_thigh.R'], 'head': ['eye.L', 'eye.R'], 'shoulder.L': ['DEF_upperarm.L'], 'shoulder.R': ['DEF_upperarm.R'], 'DEF_foot.L': ['DEF_instep.L', 'toes.L'], 'DEF_hand.R': ['thumb1.R', 'hand_middle.R', 'hand_middle.cup.R'], 'DEF_foot.R': ['DEF_instep.R', 'toes.R'], 'torso_assistant': ['spine1']}
+  bone hips parent hips_master deform True shape True
+  bone torso parent master deform False shape True
+  bone torso_assistant parent torso deform True shape True
+  bone hips_master parent master deform False shape False
+  bone master parent None deform False shape True
+  bone spine1 parent spine1_master deform True shape True
+fk hips best hips state 1
+    q {'ctrl': 'hips', 'state': 1, 'nmoved': 13, 'carries': True, 'pivot': 0.0, 'ratio': 0.9999989867210388, 'shape': True}
+    q {'ctrl': 'hips_master', 'state': 1, 'nmoved': 13, 'carries': True, 'pivot': 0.0, 'ratio': 0.9999989867210388, 'shape': False}
+    q {'ctrl': 'master', 'state': 0, 'nmoved': 54, 'carries': True, 'pivot': 0.0005832685274071991, 'ratio': 0.9999988675117493, 'shape': True}
+    q {'ctrl': 'master', 'state': 1, 'nmoved': 54, 'carries': True, 'pivot': 0.0005832684691995382, 'ratio': 0.9999989867210388, 'shape': True}
+    q {'ctrl': 'hips', 'state': 0, 'nmoved': 7, 'carries': False, 'pivot': 0.0, 'ratio': 0.9999990463256836, 'shape': True}
+    q {'ctrl': 'hips_master', 'state': 9, 'nmoved': 7, 'carries': False, 'pivot': 0.0, 'ratio': 0.9999989867210388, 'shape': False}
+    q {'ctrl': 'hips_point', 'state': 0, 'nmoved': 7, 'carries': False, 'pivot': 0.0, 'ratio': 0.9999990463256836, 'shape': False}
+    q {'ctrl': 'torso_assistant', 'state': 0, 'nmoved': 48, 'carries': False, 'pivot': 0.0, 'ratio': 0.9999990463256836, 'shape': True}
+    q {'ctrl': 'torso', 'state': 0, 'nmoved': 48, 'carries': False, 'pivot': 0.0, 'ratio': 0.9999990463256836, 'shape': True}
+fk torso_assistant best torso_assistant state 1
+    q {'ctrl': 'torso_assistant', 'state': 1, 'nmoved': 23, 'carries': True, 'pivot': 0.0, 'ratio': 0.9999989867210388, 'shape': True}
+    q {'ctrl': 'torso', 'state': 1, 'nmoved': 23, 'carries': True, 'pivot': 0.0, 'ratio': 0.9999989867210388, 'shape': True}
+    q {'ctrl': 'torso_assistant', 'state': 0, 'nmoved': 48, 'carries': True, 'pivot': 0.0, 'ratio': 0.9999989867210388, 'shape': True}
+    q {'ctrl': 'torso', 'state': 0, 'nmoved': 48, 'carries': True, 'pivot': 0.0, 'ratio': 0.9999989867210388, 'shape': True}
+    q {'ctrl': 'master', 'state': 0, 'nmoved': 54, 'carries': True, 'pivot': 0.0005832684691995382, 'ratio': 0.9999989867210388, 'shape': True}
+    q {'ctrl': 'master', 'state': 1, 'nmoved': 54, 'carries': True, 'pivot': 0.0005832684691995382, 'ratio': 0.9999989867210388, 'shape': True}
+fk spine1 best spine1 state 1
+    q {'ctrl': 'spine1', 'state': 1, 'nmoved': 22, 'carries': True, 'pivot': 0.0, 'ratio': 0.9999989867210388, 'shape': True}
+    q {'ctrl': 'spine1', 'state': 0, 'nmoved': 40, 'carries': True, 'pivot': 0.0, 'ratio': 0.9999989867210388, 'shape': True}
+    q {'ctrl': 'master', 'state': 0, 'nmoved': 54, 'carries': True, 'pivot': 0.0005832687020301819, 'ratio': 0.9999989867210388, 'shape': True}
+    q {'ctrl': 'master', 'state': 1, 'nmoved': 54, 'carries': True, 'pivot': 0.0005832687020301819, 'ratio': 0.9999989867210388, 'shape': True}
+    q {'ctrl': 'torso_assistant', 'state': 1, 'nmoved': 23, 'carries': True, 'pivot': 0.05917669087648392, 'ratio': 0.9999989867210388, 'shape': True}
+    q {'ctrl': 'torso', 'state': 1, 'nmoved': 23, 'carries': True, 'pivot': 0.05917669087648392, 'ratio': 0.9999989867210388, 'shape': True}
+    q {'ctrl': 'torso_assistant', 'state': 0, 'nmoved': 48, 'carries': True, 'pivot': 0.05917669087648392, 'ratio': 0.9999989867210388, 'shape': True}
+    q {'ctrl': 'torso', 'state': 0, 'nmoved': 48, 'carries': True, 'pivot': 0.05917669087648392, 'ratio': 0.9999989867210388, 'shape': True}

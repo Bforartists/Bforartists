@@ -1,0 +1,6 @@
+V0 frozen order                    sky 21/22!  rigify 18/20  mixamo 22/22  total A 61
+V1 shape first                     sky 21/22!  rigify 18/20  mixamo 22/22  total A 61
+V2 shape first, dof after nmoved   sky 21/22!  rigify 16/20  mixamo 22/22  total A 59
+V3 shape first, no dof             sky 21/22!  rigify 16/20  mixamo 22/22  total A 59
+V4 no dof, shape late              sky 21/22!  rigify 16/20  mixamo 22/22  total A 59
+V5 shape, ik, nmoved, nall         sky 21/22!  rigify 8/18  mixamo 22/22  total A 51

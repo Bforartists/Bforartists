@@ -1,0 +1,635 @@
+{
+ "schema": 1,
+ "engine": "rigify",
+ "subject": "body_female_stylized",
+ "file": "rigs/rigify__body_female_stylized.blend",
+ "rig_object": "RIG Body Female - Stylized",
+ "joint_list": "fingers30",
+ "joints": {
+  "thumb1_L": {
+   "bone": "DEF-thumb.01.L",
+   "note": "",
+   "fk": {
+    "primary": "thumb.01.L",
+    "valid": [
+     "thumb.01_master.L"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "thumb.01_master.L:XZ"
+    ],
+    "verified": {
+     "thumb.01.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "thumb2_L": {
+   "bone": "DEF-thumb.02.L",
+   "note": "",
+   "fk": {
+    "primary": "thumb.02.L",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "thumb.01_master.L",
+     "thumb.01.L"
+    ],
+    "sweep_added": [
+     "thumb.01_master.L:Y",
+     "thumb.01.L:Y"
+    ],
+    "verified": {
+     "thumb.02.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "thumb3_L": {
+   "bone": "DEF-thumb.03.L",
+   "note": "",
+   "fk": {
+    "primary": "thumb.03.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "thumb.03.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "index1_L": {
+   "bone": "DEF-f_index.01.L",
+   "note": "",
+   "fk": {
+    "primary": "f_index.01.L",
+    "valid": [
+     "f_index.01_master.L"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "f_index.01_master.L:XZ"
+    ],
+    "verified": {
+     "f_index.01.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "index2_L": {
+   "bone": "DEF-f_index.02.L",
+   "note": "",
+   "fk": {
+    "primary": "f_index.02.L",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "f_index.01_master.L",
+     "f_index.01.L"
+    ],
+    "sweep_added": [
+     "f_index.01_master.L:Y",
+     "f_index.01.L:Y"
+    ],
+    "verified": {
+     "f_index.02.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "index3_L": {
+   "bone": "DEF-f_index.03.L",
+   "note": "",
+   "fk": {
+    "primary": "f_index.03.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "f_index.03.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "middle1_L": {
+   "bone": "DEF-f_middle.01.L",
+   "note": "",
+   "fk": {
+    "primary": "f_middle.01.L",
+    "valid": [
+     "f_middle.01_master.L"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "f_middle.01_master.L:XZ"
+    ],
+    "verified": {
+     "f_middle.01.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "middle2_L": {
+   "bone": "DEF-f_middle.02.L",
+   "note": "",
+   "fk": {
+    "primary": "f_middle.02.L",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "f_middle.01_master.L",
+     "f_middle.01.L"
+    ],
+    "sweep_added": [
+     "f_middle.01_master.L:Y",
+     "f_middle.01.L:Y"
+    ],
+    "verified": {
+     "f_middle.02.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "middle3_L": {
+   "bone": "DEF-f_middle.03.L",
+   "note": "",
+   "fk": {
+    "primary": "f_middle.03.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "f_middle.03.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "ring1_L": {
+   "bone": "DEF-f_ring.01.L",
+   "note": "",
+   "fk": {
+    "primary": "f_ring.01.L",
+    "valid": [
+     "f_ring.01_master.L"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "f_ring.01_master.L:XZ"
+    ],
+    "verified": {
+     "f_ring.01.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "ring2_L": {
+   "bone": "DEF-f_ring.02.L",
+   "note": "",
+   "fk": {
+    "primary": "f_ring.02.L",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "f_ring.01_master.L",
+     "f_ring.01.L"
+    ],
+    "sweep_added": [
+     "f_ring.01_master.L:Y",
+     "f_ring.01.L:Y"
+    ],
+    "verified": {
+     "f_ring.02.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "ring3_L": {
+   "bone": "DEF-f_ring.03.L",
+   "note": "",
+   "fk": {
+    "primary": "f_ring.03.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "f_ring.03.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "pinky1_L": {
+   "bone": "DEF-f_pinky.01.L",
+   "note": "",
+   "fk": {
+    "primary": "f_pinky.01.L",
+    "valid": [
+     "f_pinky.01_master.L",
+     "palm.L"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "f_pinky.01_master.L:XZ",
+     "palm.L:XYZ"
+    ],
+    "verified": {
+     "f_pinky.01.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "pinky2_L": {
+   "bone": "DEF-f_pinky.02.L",
+   "note": "",
+   "fk": {
+    "primary": "f_pinky.02.L",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "f_pinky.01_master.L",
+     "f_pinky.01.L"
+    ],
+    "sweep_added": [
+     "f_pinky.01_master.L:Y",
+     "f_pinky.01.L:Y"
+    ],
+    "verified": {
+     "f_pinky.02.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "pinky3_L": {
+   "bone": "DEF-f_pinky.03.L",
+   "note": "",
+   "fk": {
+    "primary": "f_pinky.03.L",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "f_pinky.03.L": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "thumb1_R": {
+   "bone": "DEF-thumb.01.R",
+   "note": "",
+   "fk": {
+    "primary": "thumb.01.R",
+    "valid": [
+     "thumb.01_master.R"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "thumb.01_master.R:XZ"
+    ],
+    "verified": {
+     "thumb.01.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "thumb2_R": {
+   "bone": "DEF-thumb.02.R",
+   "note": "",
+   "fk": {
+    "primary": "thumb.02.R",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "thumb.01_master.R",
+     "thumb.01.R"
+    ],
+    "sweep_added": [
+     "thumb.01_master.R:Y",
+     "thumb.01.R:Y"
+    ],
+    "verified": {
+     "thumb.02.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "thumb3_R": {
+   "bone": "DEF-thumb.03.R",
+   "note": "",
+   "fk": {
+    "primary": "thumb.03.R",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "thumb.03.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "index1_R": {
+   "bone": "DEF-f_index.01.R",
+   "note": "",
+   "fk": {
+    "primary": "f_index.01.R",
+    "valid": [
+     "f_index.01_master.R"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "f_index.01_master.R:XZ"
+    ],
+    "verified": {
+     "f_index.01.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "index2_R": {
+   "bone": "DEF-f_index.02.R",
+   "note": "",
+   "fk": {
+    "primary": "f_index.02.R",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "f_index.01_master.R",
+     "f_index.01.R"
+    ],
+    "sweep_added": [
+     "f_index.01_master.R:Y",
+     "f_index.01.R:Y"
+    ],
+    "verified": {
+     "f_index.02.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "index3_R": {
+   "bone": "DEF-f_index.03.R",
+   "note": "",
+   "fk": {
+    "primary": "f_index.03.R",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "f_index.03.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "middle1_R": {
+   "bone": "DEF-f_middle.01.R",
+   "note": "",
+   "fk": {
+    "primary": "f_middle.01.R",
+    "valid": [
+     "f_middle.01_master.R"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "f_middle.01_master.R:XZ"
+    ],
+    "verified": {
+     "f_middle.01.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "middle2_R": {
+   "bone": "DEF-f_middle.02.R",
+   "note": "",
+   "fk": {
+    "primary": "f_middle.02.R",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "f_middle.01_master.R",
+     "f_middle.01.R"
+    ],
+    "sweep_added": [
+     "f_middle.01_master.R:Y",
+     "f_middle.01.R:Y"
+    ],
+    "verified": {
+     "f_middle.02.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "middle3_R": {
+   "bone": "DEF-f_middle.03.R",
+   "note": "",
+   "fk": {
+    "primary": "f_middle.03.R",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "f_middle.03.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "ring1_R": {
+   "bone": "DEF-f_ring.01.R",
+   "note": "",
+   "fk": {
+    "primary": "f_ring.01.R",
+    "valid": [
+     "f_ring.01_master.R"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "f_ring.01_master.R:XZ"
+    ],
+    "verified": {
+     "f_ring.01.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "ring2_R": {
+   "bone": "DEF-f_ring.02.R",
+   "note": "",
+   "fk": {
+    "primary": "f_ring.02.R",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "f_ring.01_master.R",
+     "f_ring.01.R"
+    ],
+    "sweep_added": [
+     "f_ring.01_master.R:Y",
+     "f_ring.01.R:Y"
+    ],
+    "verified": {
+     "f_ring.02.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "ring3_R": {
+   "bone": "DEF-f_ring.03.R",
+   "note": "",
+   "fk": {
+    "primary": "f_ring.03.R",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "f_ring.03.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "pinky1_R": {
+   "bone": "DEF-f_pinky.01.R",
+   "note": "",
+   "fk": {
+    "primary": "f_pinky.01.R",
+    "valid": [
+     "f_pinky.01_master.R",
+     "palm.R"
+    ],
+    "switches": {},
+    "sweep_added": [
+     "f_pinky.01_master.R:XZ",
+     "palm.R:XYZ"
+    ],
+    "verified": {
+     "f_pinky.01.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XZ"
+     }
+    }
+   }
+  },
+  "pinky2_R": {
+   "bone": "DEF-f_pinky.02.R",
+   "note": "",
+   "fk": {
+    "primary": "f_pinky.02.R",
+    "valid": [],
+    "switches": {},
+    "partial": [
+     "f_pinky.01_master.R",
+     "f_pinky.01.R"
+    ],
+    "sweep_added": [
+     "f_pinky.01_master.R:Y",
+     "f_pinky.01.R:Y"
+    ],
+    "verified": {
+     "f_pinky.02.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  },
+  "pinky3_R": {
+   "bone": "DEF-f_pinky.03.R",
+   "note": "",
+   "fk": {
+    "primary": "f_pinky.03.R",
+    "valid": [],
+    "switches": {},
+    "verified": {
+     "f_pinky.03.R": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ"
+     }
+    }
+   }
+  }
+ },
+ "body": {
+  "primary": null,
+  "note": "fingers only"
+ },
+ "ik_limbs": {},
+ "switches": [],
+ "ik_limb_checks": {},
+ "verification": {
+  "method": "posing check code/verify_truth2.py (rotate 0.2 rad, IK ends/poles translate 0.05) plus sweep of every visible control; see ENGINE_REPORT.md",
+  "sweep_added": 32
+ }
+}

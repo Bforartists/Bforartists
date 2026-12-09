@@ -1,0 +1,186 @@
+{
+ "n_L": 23,
+ "sample_L": [
+  [
+   "P-BB-LaughLine_4.L",
+   "Action_Lips_Corner_Up+Wide",
+   "influence",
+   "wide * 20",
+   "LOCAL_SPACE"
+  ],
+  [
+   "P-BB-LaughLine_5.L",
+   "Action_Lips_Corner_Up+Wide",
+   "influence",
+   "wide * 20",
+   "LOCAL_SPACE"
+  ],
+  [
+   "P-BB-LaughLine_7.L",
+   "Action_Lips_Corner_Up+Wide",
+   "influence",
+   "wide * 20",
+   "LOCAL_SPACE"
+  ]
+ ],
+ "types_L": [
+  "ACTION"
+ ],
+ "levels_L": [
+  {
+   "z": -0.015,
+   "infl_min": 0.0,
+   "infl_max": 0.0,
+   "infl_sample": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "moved_vs_default_m": 0.012151265516877174,
+   "n_deform_moved": 42
+  },
+  {
+   "z": 0.0,
+   "infl_min": 0.0,
+   "infl_max": 0.0,
+   "infl_sample": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "moved_vs_default_m": 0.0,
+   "n_deform_moved": 0
+  },
+  {
+   "z": 0.02,
+   "infl_min": 0.3999999761581421,
+   "infl_max": 0.3999999761581421,
+   "infl_sample": [
+    0.3999999761581421,
+    0.3999999761581421,
+    0.3999999761581421
+   ],
+   "moved_vs_default_m": 0.019783398136496544,
+   "n_deform_moved": 40
+  },
+  {
+   "z": 0.05,
+   "infl_min": 1.0,
+   "infl_max": 1.0,
+   "infl_sample": [
+    1.0,
+    1.0,
+    1.0
+   ],
+   "moved_vs_default_m": 0.04944936744868755,
+   "n_deform_moved": 40
+  }
+ ],
+ "owners_L": [
+  "ACT-Cheek_Outer.L",
+  "BB-Lip_Bot_Corner.L",
+  "BB-Lip_Top_Corner.L",
+  "GRP-Lip_Bot_2.L",
+  "GRP-Lip_Top.M",
+  "GRP-Lip_Top_2.L",
+  "P-BB-Cheek_1_1.L",
+  "P-BB-Cheek_1_2.L",
+  "P-BB-Cheek_2_1.L",
+  "P-BB-Cheek_2_2.L",
+  "P-BB-Cheek_3_1.L",
+  "P-BB-Cheek_3_2.L"
+ ],
+ "driver_vars_L": null,
+ "n_R": 23,
+ "sample_R": [
+  [
+   "GRP-Lip_Top.M",
+   "Action_Lips_Corner_Up+Wide.R",
+   "influence",
+   "wide * 20",
+   "LOCAL_SPACE"
+  ],
+  [
+   "P-BB-LaughLine_4.R",
+   "Action_Lips_Corner_Up+Wide",
+   "influence",
+   "wide * 20",
+   "LOCAL_SPACE"
+  ],
+  [
+   "P-BB-LaughLine_5.R",
+   "Action_Lips_Corner_Up+Wide",
+   "influence",
+   "wide * 20",
+   "LOCAL_SPACE"
+  ]
+ ],
+ "types_R": [
+  "ACTION"
+ ],
+ "levels_R": [
+  {
+   "z": -0.015,
+   "infl_min": 0.0,
+   "infl_max": 0.0,
+   "infl_sample": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "moved_vs_default_m": 0.012151293456554413,
+   "n_deform_moved": 42
+  },
+  {
+   "z": 0.0,
+   "infl_min": 0.0,
+   "infl_max": 0.0,
+   "infl_sample": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "moved_vs_default_m": 0.0,
+   "n_deform_moved": 0
+  },
+  {
+   "z": 0.02,
+   "infl_min": 0.40000006556510925,
+   "infl_max": 0.40000006556510925,
+   "infl_sample": [
+    0.40000006556510925,
+    0.40000006556510925,
+    0.40000006556510925
+   ],
+   "moved_vs_default_m": 0.019756348803639412,
+   "n_deform_moved": 40
+  },
+  {
+   "z": 0.05,
+   "infl_min": 0.9999999403953552,
+   "infl_max": 0.9999999403953552,
+   "infl_sample": [
+    0.9999999403953552,
+    0.9999999403953552,
+    0.9999999403953552
+   ],
+   "moved_vs_default_m": 0.049383072182536125,
+   "n_deform_moved": 40
+  }
+ ],
+ "owners_R": [
+  "ACT-Cheek_Outer.R",
+  "BB-Lip_Bot_Corner.R",
+  "BB-Lip_Top_Corner.R",
+  "GRP-Lip_Bot_2.R",
+  "GRP-Lip_Top.M",
+  "GRP-Lip_Top_2.R",
+  "P-BB-Cheek_1_1.R",
+  "P-BB-Cheek_1_2.R",
+  "P-BB-Cheek_2_1.R",
+  "P-BB-Cheek_2_2.R",
+  "P-BB-Cheek_3_1.R",
+  "P-BB-Cheek_3_2.R"
+ ],
+ "driver_vars_R": null
+}

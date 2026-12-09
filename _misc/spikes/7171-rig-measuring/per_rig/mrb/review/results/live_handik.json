@@ -1,0 +1,112 @@
+{
+ "info": {
+  "key": "mrb",
+  "path": "D:/LIBRARY/RIGS/MrBHead-CC0.blend",
+  "open_mainfile_error": "Error: Loading \"D:\\LIBRARY\\RIGS\\MrBHead-CC0.blend\" failed: A critical error happened (the blend file is likely corrupted): Corrupt .blend file, unexpected data ",
+  "opened_via": "libraries.load (data blocks only, no UI)"
+ },
+ "handik": [
+  {
+   "axis": 0,
+   "sign": 1,
+   "hand_ratio": 1.0000008070508357,
+   "chain": [
+    "L_forearm",
+    "L_arm"
+   ],
+   "proj": [
+    -0.05131730571637268,
+    -0.028800170520614055
+   ],
+   "opposite": false,
+   "root_ratio": 0.0,
+   "frozen_ik_end": false,
+   "elbow_rel_rot": 0.022669870478046913
+  },
+  {
+   "axis": 0,
+   "sign": -1,
+   "hand_ratio": 0.9999982313802674,
+   "chain": [
+    "L_forearm",
+    "L_arm"
+   ],
+   "proj": [
+    -0.0667253818271843,
+    -0.014291960317662718
+   ],
+   "opposite": false,
+   "root_ratio": 0.0,
+   "frozen_ik_end": false,
+   "elbow_rel_rot": 0.05263217203501168
+  },
+  {
+   "axis": 1,
+   "sign": 1,
+   "hand_ratio": 0.22542999080880669,
+   "chain": [
+    "L_forearm",
+    "L_arm"
+   ],
+   "proj": [
+    -0.13148389914893227,
+    0.12474682951685849
+   ],
+   "opposite": true,
+   "root_ratio": 0.0,
+   "frozen_ik_end": false,
+   "elbow_rel_rot": 0.2562307297632047
+  },
+  {
+   "axis": 1,
+   "sign": -1,
+   "hand_ratio": 0.9999874992985232,
+   "chain": [
+    "L_forearm",
+    "L_arm"
+   ],
+   "proj": [
+    -0.1852499457677995,
+    0.17364832831031296
+   ],
+   "opposite": true,
+   "root_ratio": 0.0,
+   "frozen_ik_end": true,
+   "elbow_rel_rot": 0.3588982754719793
+  },
+  {
+   "axis": 2,
+   "sign": 1,
+   "hand_ratio": 1.0000081049585663,
+   "chain": [
+    "L_forearm",
+    "L_arm"
+   ],
+   "proj": [
+    -0.0434796862742761,
+    -0.043702993054177894
+   ],
+   "opposite": false,
+   "root_ratio": 0.0,
+   "frozen_ik_end": false,
+   "elbow_rel_rot": 0.0018398099892212702
+  },
+  {
+   "axis": 2,
+   "sign": -1,
+   "hand_ratio": 0.9999874992991683,
+   "chain": [
+    "L_forearm",
+    "L_arm"
+   ],
+   "proj": [
+    -0.04504519756217473,
+    -0.04215216101313094
+   ],
+   "opposite": false,
+   "root_ratio": 0.0,
+   "frozen_ik_end": false,
+   "elbow_rel_rot": 0.02296956999588857
+  }
+ ]
+}

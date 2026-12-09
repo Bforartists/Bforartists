@@ -1,0 +1,70 @@
+truth orig V0 frozen                DEF 18  ORG 16
+     hips     truth ['hips']                     DEF torso            False | ORG spine_fk.001     False
+     spine1   truth ['None']                     DEF root             False | ORG spine_fk         False
+     spine2   truth ['None']                     DEF spine_fk.002     False | ORG tweak_spine.002  False
+     spine3   truth ['chest']                    DEF spine_fk.003     False | ORG root             False
+     clav_L   truth ['shoulder.L']               DEF shoulder.L       True | ORG root             False
+     clav_R   truth ['shoulder.R']               DEF shoulder.R       True | ORG root             False
+truth orig V1 shape first           DEF 18  ORG 16
+     hips     truth ['hips']                     DEF torso            False | ORG spine_fk.001     False
+     spine1   truth ['None']                     DEF root             False | ORG spine_fk         False
+     spine2   truth ['None']                     DEF spine_fk.002     False | ORG tweak_spine.002  False
+     spine3   truth ['chest']                    DEF spine_fk.003     False | ORG root             False
+     clav_L   truth ['shoulder.L']               DEF shoulder.L       True | ORG root             False
+     clav_R   truth ['shoulder.R']               DEF shoulder.R       True | ORG root             False
+truth orig P1 parent rule on V1     DEF 19  ORG 18
+     hips     truth ['hips']                     DEF torso            False | ORG spine_fk.001     False
+     spine1   truth ['None']                     DEF None             True | ORG spine_fk         False
+     spine2   truth ['None']                     DEF spine_fk.002     False | ORG tweak_spine.002  False
+     spine3   truth ['chest']                    DEF spine_fk.003     False | ORG root             False
+truth rev  V0 frozen                DEF 20  ORG 16
+     hips     truth ['spine_fk']                 DEF torso            False | ORG spine_fk.001     False
+     spine1   truth ['spine_fk.001']             DEF root             False | ORG spine_fk         False
+     spine2   truth ['spine_fk.002']             DEF spine_fk.002     True | ORG tweak_spine.002  False
+     spine3   truth ['spine_fk.003']             DEF spine_fk.003     True | ORG root             False
+     clav_L   truth ['shoulder.L']               DEF shoulder.L       True | ORG root             False
+     clav_R   truth ['shoulder.R']               DEF shoulder.R       True | ORG root             False
+truth rev  V1 shape first           DEF 20  ORG 16
+     hips     truth ['spine_fk']                 DEF torso            False | ORG spine_fk.001     False
+     spine1   truth ['spine_fk.001']             DEF root             False | ORG spine_fk         False
+     spine2   truth ['spine_fk.002']             DEF spine_fk.002     True | ORG tweak_spine.002  False
+     spine3   truth ['spine_fk.003']             DEF spine_fk.003     True | ORG root             False
+     clav_L   truth ['shoulder.L']               DEF shoulder.L       True | ORG root             False
+     clav_R   truth ['shoulder.R']               DEF shoulder.R       True | ORG root             False
+truth rev  P1 parent rule on V1     DEF 20  ORG 18
+     hips     truth ['spine_fk']                 DEF torso            False | ORG spine_fk.001     False
+     spine1   truth ['spine_fk.001']             DEF None             False | ORG spine_fk         False
+     spine2   truth ['spine_fk.002']             DEF spine_fk.002     True | ORG tweak_spine.002  False
+     spine3   truth ['spine_fk.003']             DEF spine_fk.003     True | ORG root             False
+
+DEF-shoulder.L  tracked parent ORG-shoulder.L  children []
+    shoulder.L       st0 ratio 1.00 pivot   0.0 mm carries True rigid_frac 1.00 n_kids 0 channels [0, 1, 2] nmoved 29
+    shoulder.L       st1 ratio 1.00 pivot   0.0 mm carries True rigid_frac 1.00 n_kids 0 channels [0, 1, 2] nmoved 29
+    spine_fk.003     st0 ratio 1.00 pivot 109.4 mm carries True rigid_frac 1.00 n_kids 0 channels [1, 2] nmoved 154
+    spine_fk.003     st1 ratio 1.00 pivot 109.4 mm carries True rigid_frac 1.00 n_kids 0 channels [1, 2] nmoved 154
+    tweak_spine.003  st0 ratio 1.00 pivot  80.4 mm carries True rigid_frac 1.00 n_kids 0 channels [1] nmoved 62
+    tweak_spine.003  st1 ratio 1.00 pivot  80.4 mm carries True rigid_frac 1.00 n_kids 0 channels [1] nmoved 62
+
+ORG-shoulder.L  tracked parent ORG-spine.003  children ['ORG-upper_arm.L', 'DEF-shoulder.L', 'DEF-upper_arm.L']
+    root             st0 ratio 1.00 pivot  70.8 mm carries True rigid_frac 1.00 n_kids 28 channels [2] nmoved 182
+    root             st1 ratio 1.00 pivot  70.8 mm carries True rigid_frac 1.00 n_kids 28 channels [2] nmoved 182
+    shoulder.L       st0 ratio 1.00 pivot   0.0 mm carries False rigid_frac 0.04 n_kids 28 channels [0, 1, 2] nmoved 29
+    shoulder.L       st1 ratio 1.00 pivot   0.0 mm carries False rigid_frac 0.04 n_kids 28 channels [0, 1, 2] nmoved 29
+    spine_fk.003     st0 ratio 1.00 pivot 109.4 mm carries False rigid_frac 0.04 n_kids 28 channels [1, 2] nmoved 154
+    spine_fk.003     st1 ratio 1.00 pivot 109.4 mm carries False rigid_frac 0.04 n_kids 28 channels [1, 2] nmoved 154
+
+DEF-spine.003  tracked parent DEF-spine.002  children ['DEF-spine.004']
+    spine_fk.003     st1 ratio 1.00 pivot   0.0 mm carries True rigid_frac 1.00 n_kids 3 channels [0, 1, 2] nmoved 154
+    spine_fk.002     st1 ratio 1.00 pivot   0.0 mm carries True rigid_frac 1.00 n_kids 3 channels [1] nmoved 156
+    root             st0 ratio 1.00 pivot   5.9 mm carries True rigid_frac 1.00 n_kids 3 channels [2] nmoved 182
+    root             st1 ratio 1.00 pivot   5.9 mm carries True rigid_frac 1.00 n_kids 3 channels [2] nmoved 182
+    torso            st0 ratio 1.00 pivot  30.3 mm carries True rigid_frac 1.00 n_kids 3 channels [2] nmoved 176
+    torso            st1 ratio 1.00 pivot  30.3 mm carries True rigid_frac 1.00 n_kids 3 channels [2] nmoved 182
+
+ORG-spine.003  tracked parent None  children ['ORG-shoulder.L', 'ORG-shoulder.R', 'DEF-breast.L', 'DEF-breast.R']
+    root             st0 ratio 1.00 pivot   5.9 mm carries True rigid_frac 1.00 n_kids 60 channels [2] nmoved 182
+    root             st1 ratio 1.00 pivot   5.9 mm carries True rigid_frac 1.00 n_kids 60 channels [2] nmoved 182
+    spine_fk.003     st1 ratio 1.00 pivot   0.0 mm carries False rigid_frac 0.10 n_kids 60 channels [0, 1, 2] nmoved 154
+    spine_fk.003     st0 ratio 1.00 pivot   0.0 mm carries False rigid_frac 0.10 n_kids 60 channels [0, 1, 2] nmoved 154
+    tweak_spine.003  st0 ratio 1.00 pivot   0.0 mm carries False rigid_frac 0.10 n_kids 60 channels [1] nmoved 62
+    tweak_spine.003  st1 ratio 1.00 pivot   0.0 mm carries False rigid_frac 0.10 n_kids 60 channels [1] nmoved 62

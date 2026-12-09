@@ -1,0 +1,14 @@
+FILE cloudrig__leg_single | armature CLOUD RIG LEG Single | pose bones 53, deform flagged 6, tracked 6, candidates 53 (all locked: 0) | height 0.903 m
+COST evaluations 1177, collect 0.79 s (eval 0.65 s, 0.55 ms each), switch candidates 2, flips 2, rig unchanged: True []
+BODY control ranking: [('FK-Thigh.L', 1.0, 31), ('ROOT-Thigh.L', 1.0, 32), ('root', 1.0, 53), ('FK-Knee.L', 0.67, 27)]
+IK candidates: [('FRONT-Foot.L', 'ik_end', 'DEF-Knee_2.L', 0), ('FRONT-Foot.L', 'ik_end', 'DEF-Toes.L', 0), ('HeelPivot.L', 'ik_end', 'DEF-Knee_2.L', 0), ('HeelPivot.L', 'ik_end', 'DEF-Toes.L', 0), ('IK-Foot.L', 'ik_end', 'DEF-Toes.L', 0), ('IK-M-Foot.L', 'ik_end', 'DEF-Knee_2.L', 0), ('IK-M-Foot.L', 'ik_end', 'DEF-Toes.L', 0), ('IK-M-Knee.L', 'pole', 'DEF-Foot.L', 0), ('OUTER-IK-Foot.L', 'ik_end', 'DEF-Toes.L', 0), ('P-STR-Foot.L', 'pole', 'DEF-Toes.L', 0), ('P-STR-Foot.L', 'pole', 'DEF-Toes.L', 1), ('P-STR-Knee_1.L', 'pole', 'DEF-Foot.L', 0), ('P-STR-Knee_1.L', 'pole', 'DEF-Foot.L', 1), ('P-STR-Knee_1.L', 'pole', 'DEF-Toes.L', 0), ('P-STR-Knee_1.L', 'pole', 'DEF-Toes.L', 1), ('RIK-Toes.L', 'ik_end', 'DEF-Foot.L', 0), ('RIK-Toes.L', 'ik_end', 'DEF-Toes.L', 0), ('STR-Foot.L', 'pole', 'DEF-Toes.L', 0), ('STR-Foot.L', 'pole', 'DEF-Toes.L', 1), ('STR-Knee_1.L', 'pole', 'DEF-Foot.L', 0), ('STR-Knee_1.L', 'pole', 'DEF-Foot.L', 1), ('STR-Knee_1.L', 'pole', 'DEF-Toes.L', 0), ('STR-Knee_1.L', 'pole', 'DEF-Toes.L', 1), ('STR-Knee_2.L', 'pole', 'DEF-Foot.L', 0), ('STR-Knee_2.L', 'pole', 'DEF-Foot.L', 1), ('STR-Knee_2.L', 'pole', 'DEF-Toes.L', 0), ('STR-Knee_2.L', 'pole', 'DEF-Toes.L', 1), ('STR-Thigh_2.L', 'pole', 'DEF-Knee_1.L', 0), ('STR-Thigh_2.L', 'pole', 'DEF-Knee_1.L', 1), ('W-FK-Foot.L', 'pole', 'DEF-Toes.L', 1)]
+SWITCHES (changes an influence): [('Properties[ik_left_leg]', 1.0, 2), ('Properties[ik_stretch_left_leg]', 0.0, 3)]
+SWITCHES (found but no influence change): []
+MIRROR pairs: 1
+FK: deform bone -> best control (state) [n qualifying]
+   DEF-Thigh_1.L            ROOT-Thigh.L (state 1, ratio 1.00, pivot 0 mm, carries) [14]
+   DEF-Thigh_2.L            DEF-Thigh_2.L (state 1, ratio 1.00, pivot 0 mm, carries) [12]
+   DEF-Knee_1.L             FK-Knee.L (state 1, ratio 1.00, pivot 0 mm, carries) [16]
+   DEF-Knee_2.L             root (state 1, ratio 1.00, pivot 2 mm, carries) [16]
+   DEF-Foot.L               FK-Foot.L (state 1, ratio 0.96, pivot 0 mm, carries) [16]
+   DEF-Toes.L               FK-Toes.L (state 1, ratio 1.00, pivot 0 mm, carries) [14]

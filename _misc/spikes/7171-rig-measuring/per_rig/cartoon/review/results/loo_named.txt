@@ -1,0 +1,68 @@
+
+== choose among {RC, RD}
+   RC    21  18  22  21  20  18  18  17  14  all9 169
+   RD    21  18  22  20  20  18  18  18  14  all9 169
+   held sky      chosen RC,RD            held-out score [21, 21]
+   held rigify   chosen RC,RD            held-out score [18, 18]
+   held mixamo   chosen RC,RD            held-out score [22, 22]
+   held cartoon  chosen RD               held-out score [20]
+   held bm_jack  chosen RC,RD            held-out score [20, 20]
+   held bm_jill  chosen RC,RD            held-out score [18, 18]
+   held mrb      chosen RC,RD            held-out score [18, 18]
+   held doll     chosen RC               held-out score [17]
+   held rain     chosen RC,RD            held-out score [14, 14]
+   sum held-out: min 168 mean 168.0 max 168
+
+== choose among {V0, V2, RC, RD}
+   V0    21  18  22   5  20  18  18  17  14  all9 153
+   V2    21  18  22  21  20  18  18   6  14  all9 158
+   RC    21  18  22  21  20  18  18  17  14  all9 169
+   RD    21  18  22  20  20  18  18  18  14  all9 169
+   held sky      chosen RC,RD            held-out score [21, 21]
+   held rigify   chosen RC,RD            held-out score [18, 18]
+   held mixamo   chosen RC,RD            held-out score [22, 22]
+   held cartoon  chosen RD               held-out score [20]
+   held bm_jack  chosen RC,RD            held-out score [20, 20]
+   held bm_jill  chosen RC,RD            held-out score [18, 18]
+   held mrb      chosen RC,RD            held-out score [18, 18]
+   held doll     chosen V2,RC            held-out score [6, 17]
+   held rain     chosen RC,RD            held-out score [14, 14]
+   sum held-out: min 157 mean 162.5 max 168
+
+== choose among {V0, V2, RC, RD, RDp, RC+mixed<pivot}
+   V0    21  18  22   5  20  18  18  17  14  all9 153
+   V2    21  18  22  21  20  18  18   6  14  all9 158
+   RC    21  18  22  21  20  18  18  17  14  all9 169
+   RD    21  18  22  20  20  18  18  18  14  all9 169
+   RDp   21  18  22  21  20  18  18  18  14  all9 170
+   RCm   21  18  22  22  20  18  18  17  14  all9 170
+   held sky      chosen RDp,RCm          held-out score [21, 21]
+   held rigify   chosen RDp,RCm          held-out score [18, 18]
+   held mixamo   chosen RDp,RCm          held-out score [22, 22]
+   held cartoon  chosen RD,RDp           held-out score [20, 21]
+   held bm_jack  chosen RDp,RCm          held-out score [20, 20]
+   held bm_jill  chosen RDp,RCm          held-out score [18, 18]
+   held mrb      chosen RDp,RCm          held-out score [18, 18]
+   held doll     chosen RCm              held-out score [17]
+   held rain     chosen RDp,RCm          held-out score [14, 14]
+   sum held-out: min 168 mean 168.5 max 169
+
+== body control gate (fraction of the best coverage a candidate needs; then fewest rig bones dragged)
+   gate 0.85  0 1 1 1 1 1 1 0 0  right 6/9
+   gate 0.90  0 1 1 1 1 1 1 0 0  right 6/9
+   gate 0.93  0 1 1 1 1 1 1 1 0  right 7/9
+   gate 0.95  0 1 1 1 1 1 1 1 0  right 7/9
+   gate 0.96  0 1 1 1 1 1 1 1 0  right 7/9
+   gate 0.97  0 1 1 1 1 1 0 1 0  right 6/9
+   gate 0.98  0 1 1 1 1 1 0 1 0  right 6/9
+   gate 1.00  0 1 1 1 1 1 0 1 1  right 7/9
+   held sky      chosen gates [0.93, 0.95, 0.96, 1.0] -> held-out right [0, 0, 0, 0]
+   held rigify   chosen gates [0.93, 0.95, 0.96, 1.0] -> held-out right [1, 1, 1, 1]
+   held mixamo   chosen gates [0.93, 0.95, 0.96, 1.0] -> held-out right [1, 1, 1, 1]
+   held cartoon  chosen gates [0.93, 0.95, 0.96, 1.0] -> held-out right [1, 1, 1, 1]
+   held bm_jack  chosen gates [0.93, 0.95, 0.96, 1.0] -> held-out right [1, 1, 1, 1]
+   held bm_jill  chosen gates [0.93, 0.95, 0.96, 1.0] -> held-out right [1, 1, 1, 1]
+   held mrb      chosen gates [1.0] -> held-out right [0]
+   held doll     chosen gates [0.85, 0.9, 0.93, 0.95, 0.96, 1.0] -> held-out right [0, 0, 1, 1, 1, 1]
+   held rain     chosen gates [0.93, 0.95, 0.96] -> held-out right [0, 0, 0]
+   LOO body right: min 5 mean 5.67 of 9

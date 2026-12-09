@@ -1,0 +1,40 @@
+V0 frozen                                  all rigs [22, 18, 21, 20, 18, 5, 17, 18, 14] = 153 | Rain truth as published 14 | Rain twins-corrected (hips=MSTR-Pelvis_Parent) 12 | twins + hips=MSTR-Hips 12
+      misses with twin truth: hips truth MSTR-Pelvis_Parent pick DEF-Pelvis inQ=True; spine1 truth FK-Spine pick DEF-Spine1 inQ=False; spine2 truth FK-RibCage pick DEF-Spine2 inQ=False; spine3 truth FK-Chest pick DEF-Spine3 inQ=False; uarm_L truth FK-Upperarm_Parent.L pick FK-Upperarm.L inQ=True; hand_L truth FK-Hand.L pick DEF-Hand.L inQ=True; thigh_L truth FK-Thigh_Parent.L pick Root_Leg.L inQ=True; uarm_R truth FK-Upperarm_Parent.R pick FK-Upperarm.R inQ=True; hand_R truth FK-Hand.R pick DEF-Hand.R inQ=True; thigh_R truth FK-Thigh_Parent.R pick Root_Leg.R inQ=True
+V2 published                               all rigs [22, 18, 21, 20, 18, 21, 6, 18, 14] = 158 | Rain truth as published 14 | Rain twins-corrected (hips=MSTR-Pelvis_Parent) 12 | twins + hips=MSTR-Hips 12
+      misses with twin truth: hips truth MSTR-Pelvis_Parent pick STR-Spine1 inQ=True; spine1 truth FK-Spine pick STR-Spine1 inQ=False; spine2 truth FK-RibCage pick STR-Spine1 inQ=False; spine3 truth FK-Chest pick STR-Spine1 inQ=False; uarm_L truth FK-Upperarm_Parent.L pick FK-Upperarm.L inQ=True; hand_L truth FK-Hand.L pick STR-Forearm3.L inQ=True; thigh_L truth FK-Thigh_Parent.L pick Root_Leg.L inQ=True; uarm_R truth FK-Upperarm_Parent.R pick FK-Upperarm.R inQ=True; hand_R truth FK-Hand.R pick STR-Forearm3.R inQ=True; thigh_R truth FK-Thigh_Parent.R pick Root_Leg.R inQ=True
+V2 + gate                                  all rigs [22, 18, 21, 20, 18, 21, 6, 18, 16] = 160 | Rain truth as published 16 | Rain twins-corrected (hips=MSTR-Pelvis_Parent) 14 | twins + hips=MSTR-Hips 14
+      misses with twin truth: hips truth MSTR-Pelvis_Parent pick STR-Spine1 inQ=True; spine1 truth FK-Spine pick STR-Spine1 inQ=False; spine2 truth FK-RibCage pick STR-Spine1 inQ=False; spine3 truth FK-Chest pick STR-Spine1 inQ=False; uarm_L truth FK-Upperarm_Parent.L pick FK-Upperarm.L inQ=True; thigh_L truth FK-Thigh_Parent.L pick Root_Leg.L inQ=True; uarm_R truth FK-Upperarm_Parent.R pick FK-Upperarm.R inQ=True; thigh_R truth FK-Thigh_Parent.R pick Root_Leg.R inQ=True
+V2 + gate + lever                          all rigs [22, 18, 21, 20, 18, 21, 6, 18, 19] = 163 | Rain truth as published 19 | Rain twins-corrected (hips=MSTR-Pelvis_Parent) 17 | twins + hips=MSTR-Hips 17
+      misses with twin truth: hips truth MSTR-Pelvis_Parent pick STR-Spine1 inQ=True; uarm_L truth FK-Upperarm_Parent.L pick FK-Upperarm.L inQ=True; thigh_L truth FK-Thigh_Parent.L pick Root_Leg.L inQ=True; uarm_R truth FK-Upperarm_Parent.R pick FK-Upperarm.R inQ=True; thigh_R truth FK-Thigh_Parent.R pick Root_Leg.R inQ=True
+V2 + gate + lever, lever key without vis   all rigs [22, 18, 21, 20, 18, 21, 6, 18, 17] = 161 | Rain truth as published 17 | Rain twins-corrected (hips=MSTR-Pelvis_Parent) 15 | twins + hips=MSTR-Hips 15
+      misses with twin truth: hips truth MSTR-Pelvis_Parent pick STR-Spine1 inQ=True; spine1 truth FK-Spine pick FK-Spine_Child inQ=False; spine3 truth FK-Chest pick FK-Chest_Child inQ=False; uarm_L truth FK-Upperarm_Parent.L pick FK-Upperarm.L inQ=True; thigh_L truth FK-Thigh_Parent.L pick Root_Leg.L inQ=True; uarm_R truth FK-Upperarm_Parent.R pick FK-Upperarm.R inQ=True; thigh_R truth FK-Thigh_Parent.R pick Root_Leg.R inQ=True
+
+DEF-Pelvis candidates in gate order (ctrl state shape ik carry pivot dof mixed nmoved gate nall depth):
+   STR-Spine1               s0 [0, 0, 0, 0, -3, 0, 1, 1, 2, -5]
+   MSTR-Hips                s0 [0, 0, 0, 0, -1, 1, 22, 1, 76, -4]
+   MSTR-Pelvis              s0 [0, 0, 0, 1, -3, 0, 324, 1, 1594, -3]
+   MSTR-Pelvis_Parent       s0 [0, 0, 0, 1, -3, 0, 324, 1, 1595, -2]
+   ROOT_Child               s0 [0, 0, 0, 1, -1, 1, 372, 1, 1782, -1]
+   ROOT                     s0 [0, 0, 0, 1, -1, 1, 372, 1, 1791, 0]
+   STR-Spine1               s1 [0, 1, 0, 0, -3, 0, 1, 1, 2, -5]
+   MSTR-Hips                s1 [0, 1, 0, 0, -1, 1, 25, 1, 91, -4]
+
+DEF-Upperarm1.L candidates in gate order (ctrl state shape ik carry pivot dof mixed nmoved gate nall depth):
+   FK-Upperarm.L            s3 [0, 0, 0, 0, -2, 1, 30, 0, 90, -2]
+   FK-Upperarm_Parent.L     s3 [0, 0, 0, 0, -2, 1, 30, 0, 91, -1]
+   STR-Upperarm1.L          s0 [0, 0, 0, 0, -1, 1, 5, 1, 7, -3]
+   MSTR-Clavicle.L          s0 [0, 0, 0, 0, -1, 1, 7, 1, 21, -10]
+   FK-Chest_Child           s0 [0, 0, 0, 1, -1, 1, 303, 1, 1493, -9]
+   FK-Chest                 s0 [0, 0, 0, 1, -1, 1, 303, 1, 1496, -8]
+   FK-RibCage               s3 [0, 0, 0, 1, -1, 1, 327, 0, 1564, -6]
+   FK-Spine                 s3 [0, 0, 0, 1, -1, 1, 328, 0, 1567, -4]
+
+DEF-Thigh1.L candidates in gate order (ctrl state shape ik carry pivot dof mixed nmoved gate nall depth):
+   Root_Leg.L               s1 [0, 0, 0, 0, -3, 0, 10, 1, 38, -5]
+   FK-Thigh.L               s1 [0, 0, 0, 0, -2, 1, 10, 0, 30, -2]
+   FK-Thigh.L               s5 [0, 0, 0, 0, -2, 1, 10, 0, 30, -2]
+   FK-Thigh_Parent.L        s1 [0, 0, 0, 0, -2, 1, 10, 0, 32, -1]
+   FK-Thigh_Parent.L        s5 [0, 0, 0, 0, -2, 1, 10, 0, 32, -1]
+   STR-Thigh1.L             s0 [0, 0, 0, 0, -1, 1, 3, 1, 5, -3]
+   STR-Thigh1.L             s1 [0, 0, 0, 0, -1, 1, 3, 1, 5, -3]
+   Root_Leg.L               s0 [0, 0, 0, 0, -1, 1, 8, 1, 29, -5]

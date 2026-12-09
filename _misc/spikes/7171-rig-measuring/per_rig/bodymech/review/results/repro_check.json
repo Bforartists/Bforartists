@@ -1,0 +1,384 @@
+{
+ "bm_jack": {
+  "arrays_equal_heldF": {
+   "rot": true,
+   "dpos": true,
+   "R0": true,
+   "H0": true,
+   "H0_state1": true,
+   "R0_state1": true,
+   "H0_state2": true,
+   "R0_state2": true,
+   "H0_state3": true,
+   "R0_state3": true,
+   "H0_state4": true,
+   "R0_state4": true,
+   "H0_state5": true,
+   "R0_state5": true,
+   "H0_state6": true,
+   "R0_state6": true,
+   "H0_state7": true,
+   "R0_state7": true,
+   "H0_state8": true,
+   "R0_state8": true,
+   "H0_state9": true,
+   "R0_state9": true,
+   "H0_state10": true,
+   "R0_state10": true,
+   "H0_state11": true,
+   "R0_state11": true,
+   "H0_state12": true,
+   "R0_state12": true,
+   "H0_state13": true,
+   "R0_state13": true,
+   "H0_state14": true,
+   "R0_state14": true,
+   "H0_state15": true,
+   "R0_state15": true
+  },
+  "inv_arrays_equal_heldF": {
+   "rot": true,
+   "dpos": true,
+   "R0": true,
+   "H0": true,
+   "H0_state1": true,
+   "R0_state1": true,
+   "H0_state2": true,
+   "R0_state2": true,
+   "H0_state3": true,
+   "R0_state3": true,
+   "H0_state4": true,
+   "R0_state4": true,
+   "H0_state5": true,
+   "R0_state5": true,
+   "H0_state6": true,
+   "R0_state6": true,
+   "H0_state7": true,
+   "R0_state7": true,
+   "H0_state8": true,
+   "R0_state8": true,
+   "H0_state9": true,
+   "R0_state9": true,
+   "H0_state10": true,
+   "R0_state10": true,
+   "H0_state11": true,
+   "R0_state11": true,
+   "H0_state12": true,
+   "R0_state12": true,
+   "H0_state13": true,
+   "R0_state13": true,
+   "H0_state14": true,
+   "R0_state14": true,
+   "H0_state15": true,
+   "R0_state15": true
+  },
+  "analysis_identical": true,
+  "A": 20,
+  "B": 20,
+  "G": 5,
+  "body": "torso",
+  "body_ok": true,
+  "misses": [
+   [
+    "spine1",
+    "hips",
+    "torso"
+   ],
+   [
+    "spine2",
+    "chest",
+    "torso"
+   ]
+  ],
+  "hash_unchanged": true,
+  "switches": [
+   [
+    "torso",
+    "neck_follow",
+    true
+   ],
+   [
+    "torso",
+    "head_follow",
+    true
+   ],
+   [
+    "upper_arm_parent.L",
+    "FK_limb_follow",
+    true
+   ],
+   [
+    "upper_arm_parent.L",
+    "IK_Stretch",
+    true
+   ],
+   [
+    "upper_arm_parent.L",
+    "pole_vector",
+    false
+   ],
+   [
+    "upper_arm_parent.L",
+    "IK_FK",
+    true
+   ],
+   [
+    "upper_arm_parent.R",
+    "FK_limb_follow",
+    true
+   ],
+   [
+    "upper_arm_parent.R",
+    "IK_Stretch",
+    true
+   ],
+   [
+    "upper_arm_parent.R",
+    "pole_vector",
+    false
+   ],
+   [
+    "upper_arm_parent.R",
+    "IK_FK",
+    true
+   ],
+   [
+    "thigh_parent.L",
+    "FK_limb_follow",
+    true
+   ],
+   [
+    "thigh_parent.L",
+    "IK_FK",
+    true
+   ],
+   [
+    "thigh_parent.L",
+    "IK_Stretch",
+    true
+   ],
+   [
+    "thigh_parent.L",
+    "pole_vector",
+    false
+   ],
+   [
+    "thigh_parent.R",
+    "FK_limb_follow",
+    true
+   ],
+   [
+    "thigh_parent.R",
+    "IK_FK",
+    true
+   ],
+   [
+    "thigh_parent.R",
+    "IK_Stretch",
+    true
+   ],
+   [
+    "thigh_parent.R",
+    "pole_vector",
+    false
+   ]
+  ],
+  "n_flips": 14
+ },
+ "bm_jill": {
+  "arrays_equal_heldF": {
+   "rot": true,
+   "dpos": true,
+   "R0": true,
+   "H0": true,
+   "H0_state1": true,
+   "R0_state1": true,
+   "H0_state2": true,
+   "R0_state2": true,
+   "H0_state3": true,
+   "R0_state3": true,
+   "H0_state4": true,
+   "R0_state4": true,
+   "H0_state5": true,
+   "R0_state5": true,
+   "H0_state6": true,
+   "R0_state6": true,
+   "H0_state7": true,
+   "R0_state7": true,
+   "H0_state8": true,
+   "R0_state8": true,
+   "H0_state9": true,
+   "R0_state9": true,
+   "H0_state10": true,
+   "R0_state10": true,
+   "H0_state11": true,
+   "R0_state11": true,
+   "H0_state12": true,
+   "R0_state12": true,
+   "H0_state13": true,
+   "R0_state13": true,
+   "H0_state14": true,
+   "R0_state14": true,
+   "H0_state15": true,
+   "R0_state15": true
+  },
+  "inv_arrays_equal_heldF": {
+   "rot": true,
+   "dpos": true,
+   "R0": true,
+   "H0": true,
+   "H0_state1": true,
+   "R0_state1": true,
+   "H0_state2": true,
+   "R0_state2": true,
+   "H0_state3": true,
+   "R0_state3": true,
+   "H0_state4": true,
+   "R0_state4": true,
+   "H0_state5": true,
+   "R0_state5": true,
+   "H0_state6": true,
+   "R0_state6": true,
+   "H0_state7": true,
+   "R0_state7": true,
+   "H0_state8": true,
+   "R0_state8": true,
+   "H0_state9": true,
+   "R0_state9": true,
+   "H0_state10": true,
+   "R0_state10": true,
+   "H0_state11": true,
+   "R0_state11": true,
+   "H0_state12": true,
+   "R0_state12": true,
+   "H0_state13": true,
+   "R0_state13": true,
+   "H0_state14": true,
+   "R0_state14": true,
+   "H0_state15": true,
+   "R0_state15": true
+  },
+  "analysis_identical": true,
+  "A": 18,
+  "B": 18,
+  "G": 5,
+  "body": "torso",
+  "body_ok": true,
+  "misses": [
+   [
+    "spine1",
+    "hips",
+    "torso"
+   ],
+   [
+    "spine2",
+    "chest",
+    "torso"
+   ],
+   [
+    "spine3",
+    "chest",
+    "torso"
+   ],
+   [
+    "head",
+    "head",
+    "torso"
+   ]
+  ],
+  "hash_unchanged": true,
+  "switches": [
+   [
+    "torso",
+    "neck_follow",
+    true
+   ],
+   [
+    "torso",
+    "head_follow",
+    true
+   ],
+   [
+    "upper_arm_parent.L",
+    "FK_limb_follow",
+    true
+   ],
+   [
+    "upper_arm_parent.L",
+    "IK_Stretch",
+    true
+   ],
+   [
+    "upper_arm_parent.L",
+    "pole_vector",
+    false
+   ],
+   [
+    "upper_arm_parent.L",
+    "IK_FK",
+    true
+   ],
+   [
+    "upper_arm_parent.R",
+    "FK_limb_follow",
+    true
+   ],
+   [
+    "upper_arm_parent.R",
+    "IK_Stretch",
+    true
+   ],
+   [
+    "upper_arm_parent.R",
+    "pole_vector",
+    false
+   ],
+   [
+    "upper_arm_parent.R",
+    "IK_FK",
+    true
+   ],
+   [
+    "thigh_parent.L",
+    "FK_limb_follow",
+    true
+   ],
+   [
+    "thigh_parent.L",
+    "IK_FK",
+    true
+   ],
+   [
+    "thigh_parent.L",
+    "IK_Stretch",
+    true
+   ],
+   [
+    "thigh_parent.L",
+    "pole_vector",
+    false
+   ],
+   [
+    "thigh_parent.R",
+    "FK_limb_follow",
+    true
+   ],
+   [
+    "thigh_parent.R",
+    "IK_FK",
+    true
+   ],
+   [
+    "thigh_parent.R",
+    "IK_Stretch",
+    true
+   ],
+   [
+    "thigh_parent.R",
+    "pole_vector",
+    false
+   ]
+  ],
+  "n_flips": 14
+ }
+}

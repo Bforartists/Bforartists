@@ -1,0 +1,635 @@
+{
+ "schema": 1,
+ "engine": "cloudrig",
+ "subject": "biped_light",
+ "file": "rigs/cloudrig__biped_light.blend",
+ "rig_object": "CLOUD RIG BIPED Light",
+ "joint_list": "human22",
+ "author": "reviewer",
+ "joints": {
+  "hips": {
+   "bone": "DEF-Hips",
+   "fk": {
+    "primary": "HipsLower-Spine",
+    "valid": [
+     "TORSO-Spine"
+    ],
+    "partial": [
+     "HIP-Spine",
+     "root"
+    ],
+    "reject": [
+     "FK-Hips",
+     "HIP-FWD-Spine"
+    ],
+    "switches": {},
+    "note": "HipsLower-Spine passes on X and Z (1.00, pivot 7.3 % of height, under the 8 % gate; twist 0.50) and does not move the upper body. TORSO-Spine passes on 3 axes (pivot 3.6 %) but carries the whole body. TRUTH_GUIDE rule 2: the body control is the hips control only when no lower-reaching control passes, so HipsLower-Spine is primary. HIP-Spine (the 'Hips' control) passes on twist only: its pivot is at mid-spine (14 % of height). Same answer in both Spine_ik states."
+   },
+   "ik": {
+    "primary": "HipsLower-Spine",
+    "valid": [
+     "TORSO-Spine"
+    ],
+    "partial": [
+     "HIP-Spine"
+    ],
+    "reject": [
+     "HIP-FWD-Spine"
+    ],
+    "switches": {
+     "Properties[Spine_ik]": 1
+    }
+   }
+  },
+  "spine1": {
+   "bone": "DEF-Spine",
+   "fk": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FK-Spine",
+     "HIP-Spine",
+     "HipsLower-Spine",
+     "TORSO-Spine"
+    ],
+    "switches": {
+     "Properties[Spine_ik]": 0
+    },
+    "note": "no control turns DEF-Spine alone: FK-Spine 0.50 (FK), CHST-Spine 0.50 (IK), HIP-Spine 0.50 and turns DEF-Hips 1.0"
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "CHST-Spine",
+     "HIP-Spine",
+     "TORSO-Spine"
+    ],
+    "switches": {
+     "Properties[Spine_ik]": 1
+    }
+   },
+   "design_ctrl": "FK-Spine (FK) / CHST-Spine (IK), gain 0.5"
+  },
+  "spine2": {
+   "bone": "DEF-Chest",
+   "fk": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FK-Chest",
+     "FK-Spine"
+    ],
+    "switches": {
+     "Properties[Spine_ik]": 0
+    },
+    "note": "FK-Chest turns DEF-Chest 0.50; FK-Spine turns it 1.0 but DEF-Spine 0.50 (fails 'nothing upstream'); CHST-Spine likewise in IK"
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "CHST-Spine"
+    ],
+    "switches": {
+     "Properties[Spine_ik]": 1
+    }
+   },
+   "design_ctrl": "FK-Chest (FK) / CHST-Spine (IK)"
+  },
+  "spine3": {
+   "bone": "DEF-Chest",
+   "fk": null,
+   "ik": null,
+   "note": "no third spine bone: shares DEF-Chest with spine2 (virtual joint)"
+  },
+  "neck": {
+   "bone": "DEF-Neck",
+   "fk": {
+    "primary": "FK-Neck",
+    "valid": [
+     "FK-HNG-Neck"
+    ],
+    "partial": [
+     "ROOT-Neck",
+     "FK-Chest"
+    ],
+    "reject": [],
+    "switches": {},
+    "note": "ROOT-Neck passes on 3 axes only with fk_hinge_neck 0 (default); FK-Chest passes on twist only in FK state"
+   },
+   "ik": null
+  },
+  "head": {
+   "bone": "DEF-Head",
+   "fk": {
+    "primary": "FK-Head",
+    "valid": [
+     "FK-HNG-Head"
+    ],
+    "partial": [
+     "ROOT-Head"
+    ],
+    "reject": [
+     "FK-Neck"
+    ],
+    "switches": {},
+    "note": "ROOT-Head passes on 3 axes only with fk_hinge_head 0 (default)"
+   },
+   "ik": null
+  },
+  "clav_L": {
+   "bone": "DEF-Shoulder.L",
+   "fk": {
+    "primary": "FK-Shoulder.L",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {}
+   },
+   "ik": null
+  },
+  "uarm_L": {
+   "bone": "DEF-UpperArm_1.L",
+   "fk": {
+    "primary": "FK-UpperArm.L",
+    "valid": [
+     "ROOT-UpperArm.L",
+     "FK-HNG-UpperArm.L"
+    ],
+    "partial": [],
+    "reject": [
+     "FK-Shoulder.L"
+    ],
+    "switches": {
+     "Properties[ik_left_arm]": 0
+    },
+    "note": "FK-UpperArm passes on its two bend axes only (twist 0.10: Transformation (Counter-Rotate) 0.9 on STR-UpperArm_1). ROOT-UpperArm (hidden, Arms Extra) and FK-HNG-UpperArm (hidden, Mechanism) pass too."
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "ROOT-UpperArm.L"
+    ],
+    "reject": [
+     "FK-UpperArm.L",
+     "FK-Shoulder.L"
+    ],
+    "switches": {
+     "Properties[ik_left_arm]": 1
+    }
+   }
+  },
+  "farm_L": {
+   "bone": "DEF-Forearm_1.L",
+   "fk": {
+    "primary": "FK-Forearm.L",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_left_arm]": 0
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "IK-M-Forearm.L",
+     "FK-Forearm.L"
+    ],
+    "switches": {
+     "Properties[ik_left_arm]": 1
+    }
+   }
+  },
+  "hand_L": {
+   "bone": "DEF-Hand.L",
+   "fk": {
+    "primary": "FK-Hand.L",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_left_arm]": 0
+    }
+   },
+   "ik": {
+    "primary": "IK-Hand.L",
+    "valid": [
+     "IK-M-Hand.L",
+     "P-IK-Hand.L"
+    ],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_left_arm]": 1
+    }
+   }
+  },
+  "thigh_L": {
+   "bone": "DEF-Thigh_1.L",
+   "fk": {
+    "primary": "FK-Thigh.L",
+    "valid": [
+     "ROOT-Thigh.L",
+     "FK-HNG-Thigh.L",
+     "Hips"
+    ],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_left_leg]": 0
+    },
+    "note": "'Hips' is the hidden original bone (Original Bones), parent of both ROOT-Thigh bones: valid for each thigh in FK, carries both legs"
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "ROOT-Thigh.L"
+    ],
+    "reject": [
+     "FK-Thigh.L",
+     "IK-M-Knee.L"
+    ],
+    "switches": {
+     "Properties[ik_left_leg]": 1
+    }
+   }
+  },
+  "shin_L": {
+   "bone": "DEF-Knee_1.L",
+   "fk": {
+    "primary": "FK-Knee.L",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_left_leg]": 0
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "IK-M-Knee.L",
+     "FK-Knee.L"
+    ],
+    "switches": {
+     "Properties[ik_left_leg]": 1
+    }
+   }
+  },
+  "foot_L": {
+   "bone": "DEF-Foot.L",
+   "fk": {
+    "primary": "FK-Foot.L",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "HeelPivot.L",
+     "FK-Thigh.L"
+    ],
+    "switches": {
+     "Properties[ik_left_leg]": 0
+    },
+    "note": "passes on X (1.00) and Z (0.92); the Y axis turns DEF-Foot by 0.38 only: DEF-Foot is a Stretch To bone and loses the part of any rotation about its own length"
+   },
+   "ik": {
+    "primary": "IK-Foot.L",
+    "valid": [
+     "IK-M-Foot.L",
+     "P-IK-Foot.L"
+    ],
+    "partial": [],
+    "reject": [
+     "HeelPivot.L"
+    ],
+    "switches": {
+     "Properties[ik_left_leg]": 1
+    }
+   }
+  },
+  "toe_L": {
+   "bone": "DEF-Toes.L",
+   "fk": {
+    "primary": "FK-Toes.L",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FK-Foot.L"
+    ],
+    "switches": {
+     "Properties[ik_left_leg]": 0
+    }
+   },
+   "ik": {
+    "primary": "FK-Toes.L",
+    "valid": [
+     "IK-M-Toes.L"
+    ],
+    "partial": [],
+    "reject": [
+     "IK-Foot.L"
+    ],
+    "switches": {
+     "Properties[ik_left_leg]": 1
+    }
+   }
+  },
+  "clav_R": {
+   "bone": "DEF-Shoulder.R",
+   "fk": {
+    "primary": "FK-Shoulder.R",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {}
+   },
+   "ik": null
+  },
+  "uarm_R": {
+   "bone": "DEF-UpperArm_1.R",
+   "fk": {
+    "primary": "FK-UpperArm.R",
+    "valid": [
+     "ROOT-UpperArm.R",
+     "FK-HNG-UpperArm.R"
+    ],
+    "partial": [],
+    "reject": [
+     "FK-Shoulder.R"
+    ],
+    "switches": {
+     "Properties[ik_right_arm]": 0
+    },
+    "note": "FK-UpperArm passes on its two bend axes only (twist 0.10: Transformation (Counter-Rotate) 0.9 on STR-UpperArm_1). ROOT-UpperArm (hidden, Arms Extra) and FK-HNG-UpperArm (hidden, Mechanism) pass too."
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "ROOT-UpperArm.R"
+    ],
+    "reject": [
+     "FK-UpperArm.R",
+     "FK-Shoulder.R"
+    ],
+    "switches": {
+     "Properties[ik_right_arm]": 1
+    }
+   }
+  },
+  "farm_R": {
+   "bone": "DEF-Forearm_1.R",
+   "fk": {
+    "primary": "FK-Forearm.R",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_right_arm]": 0
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "IK-M-Forearm.R",
+     "FK-Forearm.R"
+    ],
+    "switches": {
+     "Properties[ik_right_arm]": 1
+    }
+   }
+  },
+  "hand_R": {
+   "bone": "DEF-Hand.R",
+   "fk": {
+    "primary": "FK-Hand.R",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_right_arm]": 0
+    }
+   },
+   "ik": {
+    "primary": "IK-Hand.R",
+    "valid": [
+     "IK-M-Hand.R",
+     "P-IK-Hand.R"
+    ],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_right_arm]": 1
+    }
+   }
+  },
+  "thigh_R": {
+   "bone": "DEF-Thigh_1.R",
+   "fk": {
+    "primary": "FK-Thigh.R",
+    "valid": [
+     "ROOT-Thigh.R",
+     "FK-HNG-Thigh.R",
+     "Hips"
+    ],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_right_leg]": 0
+    },
+    "note": "'Hips' is the hidden original bone (Original Bones), parent of both ROOT-Thigh bones: valid for each thigh in FK, carries both legs"
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "ROOT-Thigh.R"
+    ],
+    "reject": [
+     "FK-Thigh.R",
+     "IK-M-Knee.R"
+    ],
+    "switches": {
+     "Properties[ik_right_leg]": 1
+    }
+   }
+  },
+  "shin_R": {
+   "bone": "DEF-Knee_1.R",
+   "fk": {
+    "primary": "FK-Knee.R",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "Properties[ik_right_leg]": 0
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "IK-M-Knee.R",
+     "FK-Knee.R"
+    ],
+    "switches": {
+     "Properties[ik_right_leg]": 1
+    }
+   }
+  },
+  "foot_R": {
+   "bone": "DEF-Foot.R",
+   "fk": {
+    "primary": "FK-Foot.R",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "HeelPivot.R",
+     "FK-Thigh.R"
+    ],
+    "switches": {
+     "Properties[ik_right_leg]": 0
+    },
+    "note": "passes on X (1.00) and Z (0.92); the Y axis turns DEF-Foot by 0.38 only: DEF-Foot is a Stretch To bone and loses the part of any rotation about its own length"
+   },
+   "ik": {
+    "primary": "IK-Foot.R",
+    "valid": [
+     "IK-M-Foot.R",
+     "P-IK-Foot.R"
+    ],
+    "partial": [],
+    "reject": [
+     "HeelPivot.R"
+    ],
+    "switches": {
+     "Properties[ik_right_leg]": 1
+    }
+   }
+  },
+  "toe_R": {
+   "bone": "DEF-Toes.R",
+   "fk": {
+    "primary": "FK-Toes.R",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FK-Foot.R"
+    ],
+    "switches": {
+     "Properties[ik_right_leg]": 0
+    }
+   },
+   "ik": {
+    "primary": "FK-Toes.R",
+    "valid": [
+     "IK-M-Toes.R"
+    ],
+    "partial": [],
+    "reject": [
+     "IK-Foot.R"
+    ],
+    "switches": {
+     "Properties[ik_right_leg]": 1
+    }
+   }
+  }
+ },
+ "body": {
+  "primary": "TORSO-Spine",
+  "also": [
+   "root"
+  ]
+ },
+ "ik_limbs": {
+  "arm_L": {
+   "end": "IK-Hand.L",
+   "pole": "POLE-Arm.L",
+   "switches": {
+    "Properties[ik_left_arm]": 1
+   }
+  },
+  "arm_R": {
+   "end": "IK-Hand.R",
+   "pole": "POLE-Arm.R",
+   "switches": {
+    "Properties[ik_right_arm]": 1
+   }
+  },
+  "leg_L": {
+   "end": "IK-Foot.L",
+   "pole": "POLE-Leg.L",
+   "switches": {
+    "Properties[ik_left_leg]": 1
+   }
+  },
+  "leg_R": {
+   "end": "IK-Foot.R",
+   "pole": "POLE-Leg.R",
+   "switches": {
+    "Properties[ik_right_leg]": 1
+   }
+  }
+ },
+ "switches": [
+  {
+   "kind": "ik_fk",
+   "limb": "arm_L",
+   "bone": "Properties",
+   "prop": "ik_left_arm",
+   "ik_value": 1,
+   "fk_value": 0,
+   "default": 1
+  },
+  {
+   "kind": "ik_fk",
+   "limb": "arm_R",
+   "bone": "Properties",
+   "prop": "ik_right_arm",
+   "ik_value": 1,
+   "fk_value": 0,
+   "default": 1
+  },
+  {
+   "kind": "ik_fk",
+   "limb": "leg_L",
+   "bone": "Properties",
+   "prop": "ik_left_leg",
+   "ik_value": 1,
+   "fk_value": 0,
+   "default": 1
+  },
+  {
+   "kind": "ik_fk",
+   "limb": "leg_R",
+   "bone": "Properties",
+   "prop": "ik_right_leg",
+   "ik_value": 1,
+   "fk_value": 0,
+   "default": 1
+  },
+  {
+   "kind": "ik_fk",
+   "limb": "spine",
+   "bone": "Properties",
+   "prop": "Spine_ik",
+   "ik_value": 1,
+   "fk_value": 0,
+   "default": 1
+  }
+ ]
+}

@@ -1,0 +1,37 @@
+16c16
+< VERSION = "v1"
+---
+> VERSION = "v2"
+521c521
+< def analyse(meta, arrays, ratio_band=(0.8, 1.25), pivot_good=0.01, pivot_ok=0.08, rigid_tol=0.25, axis_min=0.9, depth_pref=-1, depth_pref_body=1):
+---
+> def analyse(meta, arrays, ratio_band=(0.8, 1.25), pivot_good=0.01, pivot_ok=0.08, rigid_tol=0.25, axis_min=0.9, depth_pref=-1, depth_pref_body=1, order="shape,ik,carry,pivot,dof,mixed,nmoved,nall,depth,state,pivotv,ratio"):
+657c657,664
+<         def key(s): return ((1 if (s["ctrl"], s["state"]) in ik_ctrl else 0) + (1 if names[b] in ik_driven.get(s["state"], ()) else 0), 0 if s["carries_children"] else 1, 0 if s["pivot"] <= pivot_good * H else 1, -len(s["channels"]), 1 if s["mixed"] else 0, s["nmoved"], s["n_all"], 0 if ctrl_info.get(s["ctrl"], {}).get("custom_shape") else 1, depth_pref * bdepth(s["ctrl"]), s["state"], s["pivot"], abs(s["ratio"] - 1))
+---
+>         def feats(s):
+>             return dict(ik=(1 if (s["ctrl"], s["state"]) in ik_ctrl else 0) + (1 if names[b] in ik_driven.get(s["state"], ()) else 0),
+>                         carry=0 if s["carries_children"] else 1, pivot=0 if s["pivot"] <= pivot_good * H else 1, dof=-len(s["channels"]), mixed=1 if s["mixed"] else 0,
+>                         nmoved=s["nmoved"], nall=s["n_all"], shape=0 if ctrl_info.get(s["ctrl"], {}).get("custom_shape") else 1, depth=depth_pref * bdepth(s["ctrl"]),
+>                         state=s["state"], pivotv=s["pivot"], ratio=abs(s["ratio"] - 1))
+>         ORDER = order.split(",")
+>         def key(s):
+>             f = feats(s); return tuple(f[o] for o in ORDER)
+662c669
+<         fk[names[b]] = dict(best=q[0] if q else None, qualifying=[dict(ctrl=x["ctrl"], state=x["state"], nmoved=x["nmoved"], carries=x["carries_children"], pivot=x["pivot"], ratio=x["ratio"], shape=bool(ctrl_info.get(x["ctrl"], {}).get("custom_shape"))) for x in q[:12]], runners_up=q[1:4], ties=sorted({s["ctrl"] for s in q[1:] if key(s)[:8] == key(q[0])[:8] and s["ctrl"] != q[0]["ctrl"]}) if q else [],
+---
+>         fk[names[b]] = dict(best=q[0] if q else None, qualifying=[dict(ctrl=x["ctrl"], state=x["state"], nmoved=x["nmoved"], carries=x["carries_children"], pivot=x["pivot"], ratio=x["ratio"], shape=bool(ctrl_info.get(x["ctrl"], {}).get("custom_shape"))) for x in q[:12]], runners_up=q[1:4], ties=sorted({s["ctrl"] for s in q[1:] if key(s)[:min(8, len(ORDER))] == key(q[0])[:min(8, len(ORDER))] and s["ctrl"] != q[0]["ctrl"]}) if q else [],
+696c703
+<         if r["state"] != 0 or not resp[ri]["nmoved"]: continue
+---
+>         if not resp[ri]["nmoved"] or r["state"] > 1: continue          # v2: the global states 0 and 1 count (v1: state 0 only; per-switch states are one-sided and break the symmetry) (v1 used state 0 only, so FK controls that are dead in the default IK state were never paired)
+718c725,726
+<             if np.linalg.norm(hb - pa) > tol * 2: continue
+---
+>             dist = float(np.linalg.norm(hb - pa))
+>             if dist > tol * 2: continue
+720c728,729
+<             if j >= 0.8 and (best is None or j > best[1]): best = (b, j)
+---
+>             # v2 (prompted by sky: v1 paired a toe control with an instep control of the other side): of the partners with the same response set, take the one whose head is nearest to the mirrored head
+>             if j >= 0.8 and (best is None or dist < best[2]): best = (b, j, dist)

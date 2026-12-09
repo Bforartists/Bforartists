@@ -1,0 +1,14 @@
+combo (gate, lever) -> per rig ['mixamo', 'rigify', 'sky', 'bm_jack', 'bm_jill', 'cartoon', 'doll', 'mrb', 'rain']
+  (0, 0) [22, 18, 21, 20, 18, 21, 6, 18, 14] = 158
+  (0, 1) [22, 18, 21, 20, 18, 21, 6, 18, 17] = 161
+  (1, 0) [22, 18, 21, 20, 18, 21, 6, 18, 16] = 160
+  (1, 1) [22, 18, 21, 20, 18, 21, 6, 18, 19] = 163
+  fold mixamo           chosen [(1, 1)] held-out 22.00
+  fold rigify           chosen [(1, 1)] held-out 18.00
+  fold sky              chosen [(1, 1)] held-out 21.00
+  fold bm_jack+bm_jill  chosen [(1, 1)] held-out 38.00
+  fold cartoon          chosen [(1, 1)] held-out 21.00
+  fold doll             chosen [(1, 1)] held-out 6.00
+  fold mrb              chosen [(1, 1)] held-out 18.00
+  fold rain             chosen [(0, 0), (0, 1), (1, 0), (1, 1)] held-out 16.50
+LOO total 160.50 (in-sample with both on: 163; published order alone: 158)

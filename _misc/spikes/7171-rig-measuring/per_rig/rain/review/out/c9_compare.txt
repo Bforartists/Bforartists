@@ -1,0 +1,10 @@
+pruned run: cost {'evaluations': 14344, 'eval_seconds': 241.12041479931213, 'total_seconds': 252.03384739998728, 'per_eval_ms': 16.809844868886792} closure 1053 state1_candidates 1042 records 14288 unchanged True []
+pass0 105 s, pass1 108 s
+saved run cost {'evaluations': 45575, 'eval_seconds': 580.190585093631, 'total_seconds': 606.0410704999813, 'per_eval_ms': 12.730457160584333}
+best_changed: (5, ['DEF-NoseMidLine_1.L', 'DEF-NoseMidLine_1.R', 'DEF-Nose_5.M', 'DEF-NoseFront_1.L', 'DEF-NoseFront_1.R'])
+qual_changed: (16, ['DEF-NoseFront_2.L', 'DEF-NoseMidLine_1.L', 'DEF-NoseRing_1.L', 'DEF-NoseRing_1.R', 'DEF-NoseFront_2.R', 'DEF-NoseMidLine_1.R', 'DEF-FaceRing_2.L', 'DEF-NoseBridge_1_1.L', 'DEF-Nose_2.M', 'DEF-FaceRing_2.R', 'DEF-NoseBridge_1_1.R', 'DEF-Nose_5.M'])
+ik_same: True
+ik_diff: ([], [])
+body_same: True
+pairs_same: True
+liveness_changed: (10, ['TAN-Teeth_Top.M.L', 'TAN-Teeth_Top.M.R', 'TAN-Teeth_Bot.M.L', 'TAN-Teeth_Bot.M.R', 'AIM-TAN-Tail-Cheek_1_4.L', 'TAN-Tail-Cheek_1_4.L', 'AIM-TAN-Tail-Cheek_1_4.R', 'TAN-Tail-Cheek_1_4.R', 'AIM-TAN-Lip_Top_Across.M', 'TAN-Lip_Top_Across.M'])

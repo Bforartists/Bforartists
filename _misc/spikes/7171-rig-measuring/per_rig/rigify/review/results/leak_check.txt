@@ -1,0 +1,40 @@
+P0 parent rule on V0   rigify   spine1 DEF-spine.001      root             -> None             rule parent DEF-spine            extra-tracked: False
+P0 parent rule on V0   bm_jack  spine1 DEF-spine.001      torso            -> None             rule parent DEF-spine            extra-tracked: False
+P0 parent rule on V0   bm_jack  spine2 DEF-spine.002      torso            -> None             rule parent DEF-spine.001        extra-tracked: False
+P0 parent rule on V0   bm_jill  spine1 DEF-spine.001      torso            -> None             rule parent DEF-spine            extra-tracked: False
+P0 parent rule on V0   bm_jill  spine2 DEF-spine.002      torso            -> None             rule parent DEF-spine.001        extra-tracked: False
+P0 parent rule on V0   bm_jill  spine3 DEF-spine.003      torso            -> chest            rule parent DEF-spine.002        extra-tracked: False
+P0 parent rule on V0   bm_jill  head   DEF-spine.006      torso            -> head             rule parent DEF-spine.005        extra-tracked: False
+P0 parent rule on V0   mrb      spine2 upperSpine         root             -> None             rule parent lowerSpine           extra-tracked: False
+P0 parent rule on V0   mrb      spine3 upperSpine         root             -> None             rule parent lowerSpine           extra-tracked: False
+P0 parent rule on V0   mrb      neck   lowerNeck          root             -> lowerNeck        rule parent upperSpine           extra-tracked: False
+P0 parent rule on V0   mrb      head   head               root             -> None             rule parent upperNeck            extra-tracked: False
+P1 parent rule on V1   rigify   spine1 DEF-spine.001      root             -> None             rule parent DEF-spine            extra-tracked: False
+P1 parent rule on V1   bm_jack  spine1 DEF-spine.001      torso            -> None             rule parent DEF-spine            extra-tracked: False
+P1 parent rule on V1   bm_jack  spine2 DEF-spine.002      torso            -> None             rule parent DEF-spine.001        extra-tracked: False
+P1 parent rule on V1   bm_jill  spine1 DEF-spine.001      torso            -> None             rule parent DEF-spine            extra-tracked: False
+P1 parent rule on V1   bm_jill  spine2 DEF-spine.002      torso            -> None             rule parent DEF-spine.001        extra-tracked: False
+P1 parent rule on V1   bm_jill  spine3 DEF-spine.003      torso            -> chest            rule parent DEF-spine.002        extra-tracked: False
+P1 parent rule on V1   bm_jill  head   DEF-spine.006      torso            -> head             rule parent DEF-spine.005        extra-tracked: False
+P1 parent rule on V1   mrb      spine2 upperSpine         root             -> None             rule parent lowerSpine           extra-tracked: False
+P1 parent rule on V1   mrb      spine3 upperSpine         root             -> None             rule parent lowerSpine           extra-tracked: False
+P1 parent rule on V1   mrb      neck   lowerNeck          root             -> lowerNeck        rule parent upperSpine           extra-tracked: False
+P1 parent rule on V1   mrb      head   head               root             -> None             rule parent upperNeck            extra-tracked: False
+P1 parent rule on V1   doll     spine1 body               waist.001        -> body             rule parent waist                extra-tracked: False
+P1 parent rule on V1   doll     neck   neck               chest            -> neck             rule parent chest                extra-tracked: False
+P1 parent rule on V1   doll     uarm_L arm.L              shoulder.L       -> arm.L            rule parent shoulder.L           extra-tracked: False
+P1 parent rule on V1   doll     farm_L forearm.L          shoulder.L       -> forearm.L        rule parent arm.L                extra-tracked: False
+P1 parent rule on V1   doll     hand_L palm.L             shoulder.L       -> palm.L           rule parent forearm.L.001        extra-tracked: False
+P1 parent rule on V1   doll     shin_L leg.L              waist.001        -> leg.L            rule parent lap.L                extra-tracked: False
+P1 parent rule on V1   doll     uarm_R arm.R.001          shoulder.R.001   -> arm.R.001        rule parent shoulder.R.001       extra-tracked: False
+P1 parent rule on V1   doll     farm_R forearm.R.001      shoulder.R.001   -> forearm.R.001    rule parent arm.R.001            extra-tracked: False
+P1 parent rule on V1   doll     hand_R palm.R.001         shoulder.R.001   -> palm.R.001       rule parent forearm.R.002        extra-tracked: False
+P1 parent rule on V1   doll     shin_R leg.R.001          waist.001        -> leg.R.001        rule parent lap.R.001            extra-tracked: False
+P1 parent rule on V1   rain     spine2 DEF-Spine2         STR-Spine1       -> FK-Spine         rule parent DEF-Spine1           extra-tracked: False
+P1 parent rule on V1   rain     spine3 DEF-Spine3         STR-Spine1       -> DEF-Spine3       rule parent DEF-Spine2           extra-tracked: False
+
+parent search without extra-tracked bones (A strict, truth orig / rev):
+  P0 parent rule on V0   truth orig  sky 21 rigify 19 mixamo 22 cartoon 5 bm_jack 20 bm_jill 20 mrb 19 doll 17 rain 14  sum 157
+  P0 parent rule on V0   truth rev   sky 21 rigify 20 mixamo 22 cartoon 5 bm_jack 22 bm_jill 22 mrb 19 doll 17 rain 14  sum 162
+  P1 parent rule on V1   truth orig  sky 21 rigify 19 mixamo 22 cartoon 21 bm_jack 20 bm_jill 20 mrb 19 doll 16 rain 14  sum 172
+  P1 parent rule on V1   truth rev   sky 21 rigify 20 mixamo 22 cartoon 21 bm_jack 22 bm_jill 22 mrb 19 doll 16 rain 14  sum 177

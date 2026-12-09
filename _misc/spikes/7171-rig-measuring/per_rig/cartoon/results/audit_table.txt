@@ -1,0 +1,87 @@
+## hips DEF-hips
+  truth   hips | Layer 1 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=--- lockloc=LLL
+  frozen  MCH-hips.flex | Layer 31 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  v2      hips | Layer 1 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=--- lockloc=LLL
+## spine1 DEF-spine
+  truth   spine | Layer 1 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=--- lockloc=LLL
+  frozen  MCH-spine.flex | Layer 31 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  v2      spine | Layer 1 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=--- lockloc=LLL
+## spine2 DEF-ribs
+  truth   ribs | Layer 1 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=--- lockloc=LLL
+  frozen  MCH-ribs.flex | Layer 31 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  v2      ribs | Layer 1 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=--- lockloc=LLL
+## spine3 DEF-ribs
+  frozen  MCH-ribs.flex | Layer 31 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  v2      ribs | Layer 1 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=--- lockloc=LLL
+## neck DEF-neck
+  truth   neck | Layer 3 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=--- lockloc=LLL
+  frozen  MCH-neck | Layer 31 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=LLL
+  v2      neck | Layer 3 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=--- lockloc=LLL
+## head DEF-head
+  truth   head | Layer 3 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=--- lockloc=---
+  frozen  MCH-head.001 | Layer 31 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  v2      torso | Layer 1 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=--- lockloc=---
+## clav_L DEF-shoulder.L
+  truth   shoulder.L | Layer 1 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=-L- lockloc=LLL
+  frozen  DEF-shoulder.L | Layer 30 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=-L- lockloc=LLL
+  v2      shoulder.L | Layer 1 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=-L- lockloc=LLL
+## uarm_L DEF-upper_arm.L.01
+  truth   upper_arm.L | Layer 7 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=LLL
+  frozen  upper_arm.L | Layer 7 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=LLL
+  v2      upper_arm.L | Layer 7 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=LLL
+## farm_L DEF-forearm.L.01
+  truth   forearm.L | Layer 7 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=-LL lockloc=---
+  frozen  DEF-forearm.L.01 | Layer 30 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  v2      forearm.L | Layer 7 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=-LL lockloc=---
+## hand_L DEF-hand.L
+  truth   hand.L | Layer 7 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  frozen  DEF-hand.L | Layer 30 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  v2      hand.L | Layer 7 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+## thigh_L DEF-thigh.L.01
+  truth   thigh.L | Layer 11 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=LLL
+  frozen  thigh.L | Layer 11 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=LLL
+  v2      thigh.L | Layer 11 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=LLL
+## shin_L DEF-shin.L.01
+  truth   shin.L | Layer 11 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=-LL lockloc=---
+  frozen  DEF-shin.L.01 | Layer 30 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  v2      shin.L | Layer 11 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=-LL lockloc=---
+## foot_L DEF-foot.L
+  truth   foot.L | Layer 11 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  frozen  DEF-foot.L | Layer 30 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  v2      foot.L | Layer 11 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+## toe_L DEF-toe.L
+  truth   toe.L | Layer 11,Layer 12 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=--- lockloc=---
+  frozen  DEF-toe.L | Layer 30 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  v2      toe.L | Layer 11,Layer 12 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=--- lockloc=---
+## clav_R DEF-shoulder.R
+  truth   shoulder.R | Layer 1 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=-L- lockloc=LLL
+  frozen  DEF-shoulder.R | Layer 30 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=-L- lockloc=LLL
+  v2      shoulder.R | Layer 1 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=-L- lockloc=LLL
+## uarm_R DEF-upper_arm.R.01
+  truth   upper_arm.R | Layer 9 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=LLL
+  frozen  upper_arm.R | Layer 9 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=LLL
+  v2      upper_arm.R | Layer 9 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=LLL
+## farm_R DEF-forearm.R.01
+  truth   forearm.R | Layer 9 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=-LL lockloc=---
+  frozen  DEF-forearm.R.01 | Layer 30 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  v2      forearm.R | Layer 9 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=-LL lockloc=---
+## hand_R DEF-hand.R
+  truth   hand.R | Layer 9 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  frozen  DEF-hand.R | Layer 30 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  v2      hand.R | Layer 9 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+## thigh_R DEF-thigh.R.01
+  truth   thigh.R | Layer 13 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=LLL
+  frozen  thigh.R | Layer 13 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=LLL
+  v2      thigh.R | Layer 13 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=LLL
+## shin_R DEF-shin.R.01
+  truth   shin.R | Layer 13 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=-LL lockloc=---
+  frozen  DEF-shin.R.01 | Layer 30 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  v2      shin.R | Layer 13 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=-LL lockloc=---
+## foot_R DEF-foot.R
+  truth   foot.R | Layer 13 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  frozen  DEF-foot.R | Layer 30 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  v2      foot.R | Layer 13 | shape=Y | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+## toe_R DEF-toe.R
+  truth   toe.R | Layer 13,Layer 14 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=--- lockloc=---
+  frozen  DEF-toe.R | Layer 30 | shape=n | vis=n | selectable=Y | keyed in: - | lockrot=--- lockloc=---
+  v2      toe.R | Layer 13,Layer 14 | shape=Y | vis=Y | selectable=Y | keyed in: Idle+Pose | lockrot=--- lockloc=---

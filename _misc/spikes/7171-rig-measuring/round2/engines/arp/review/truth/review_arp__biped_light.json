@@ -1,0 +1,601 @@
+{
+ "schema": 1,
+ "engine": "arp",
+ "subject": "biped_light",
+ "rig_object": "ARP RIG BIPED Light",
+ "joint_list": "human22",
+ "joints": {
+  "hips": {
+   "bone": "root.x",
+   "note": "c_root.x passes on XYZ; c_root_master.x passes on Y only, c_traj/c_pos on Z only (whole-body controls)",
+   "fk": {
+    "primary": "c_root.x",
+    "valid": [],
+    "partial": [
+     "c_root_master.x",
+     "c_traj",
+     "c_pos"
+    ],
+    "reject": []
+   },
+   "ik": null
+  },
+  "spine1": {
+   "bone": "spine_01.x",
+   "note": "",
+   "fk": {
+    "primary": "c_spine_01.x",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_root_master.x",
+     "c_root.x"
+    ]
+   },
+   "ik": null
+  },
+  "spine2": {
+   "bone": "spine_02.x",
+   "note": "",
+   "fk": {
+    "primary": "c_spine_02.x",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_spine_01.x",
+     "c_root_master.x"
+    ]
+   },
+   "ik": null
+  },
+  "spine3": {
+   "bone": "spine_02.x",
+   "note": "ARP human preset has two spine bones: no bone, virtual joint, not a measurement",
+   "fk": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": []
+   },
+   "ik": null
+  },
+  "neck": {
+   "bone": "neck.x",
+   "note": "",
+   "fk": {
+    "primary": "c_neck.x",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_spine_02.x"
+    ]
+   },
+   "ik": null
+  },
+  "head": {
+   "bone": "head.x",
+   "note": "head_free=1 by default; c_neck.x then does not carry the head orientation",
+   "fk": {
+    "primary": "c_head.x",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_neck.x"
+    ]
+   },
+   "ik": null
+  },
+  "clav_L": {
+   "bone": "shoulder.l",
+   "note": "",
+   "fk": {
+    "primary": "c_shoulder.l",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_spine_02.x"
+    ]
+   },
+   "ik": null
+  },
+  "uarm_L": {
+   "bone": "c_arm_twist_offset.l",
+   "note": "c_arm_fk passes on X and Z (Y twist is split over twist bones); joint bone = segment whose head is the shoulder joint",
+   "fk": {
+    "primary": "c_arm_fk.l",
+    "valid": [],
+    "partial": [
+     "c_arm_twist_offset.l"
+    ],
+    "reject": [
+     "c_shoulder.l"
+    ],
+    "switches": {
+     "c_hand_ik.l[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "c_arm_twist_offset.l"
+    ],
+    "reject": [
+     "c_arm_ik.l",
+     "c_shoulder.l"
+    ],
+    "switches": {
+     "c_hand_ik.l[ik_fk_switch]": 0
+    }
+   }
+  },
+  "farm_L": {
+   "bone": "forearm_stretch.l",
+   "note": "",
+   "fk": {
+    "primary": "c_forearm_fk.l",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_arm_fk.l"
+    ],
+    "switches": {
+     "c_hand_ik.l[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_arms_pole.l",
+     "c_hand_ik.l"
+    ],
+    "switches": {
+     "c_hand_ik.l[ik_fk_switch]": 0
+    }
+   }
+  },
+  "hand_L": {
+   "bone": "hand.l",
+   "note": "",
+   "fk": {
+    "primary": "c_hand_fk.l",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_arm_fk.l",
+     "c_forearm_fk.l"
+    ],
+    "switches": {
+     "c_hand_ik.l[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": "c_hand_ik.l",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "c_hand_ik.l[ik_fk_switch]": 0
+    }
+   }
+  },
+  "thigh_L": {
+   "bone": "thigh_twist.l",
+   "note": "c_thigh_fk passes X,Z; c_thigh_b (Secondary collection, deform-flagged, unweighted parent of c_thigh_fk) passes XYZ in FK, Y only in IK",
+   "fk": {
+    "primary": "c_thigh_fk.l",
+    "valid": [
+     "c_thigh_b.l"
+    ],
+    "partial": [],
+    "reject": [
+     "c_root.x"
+    ],
+    "switches": {
+     "c_foot_ik.l[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "c_thigh_b.l"
+    ],
+    "reject": [
+     "c_thigh_ik.l",
+     "c_root.x"
+    ],
+    "switches": {
+     "c_foot_ik.l[ik_fk_switch]": 0
+    }
+   }
+  },
+  "shin_L": {
+   "bone": "leg_stretch.l",
+   "note": "",
+   "fk": {
+    "primary": "c_leg_fk.l",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_thigh_fk.l"
+    ],
+    "switches": {
+     "c_foot_ik.l[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_leg_pole.l",
+     "c_foot_ik.l"
+    ],
+    "switches": {
+     "c_foot_ik.l[ik_fk_switch]": 0
+    }
+   }
+  },
+  "foot_L": {
+   "bone": "foot.l",
+   "note": "IK: c_foot_ik rotation turns the foot but also the shin (pivot not at the ankle): it is the IK end, not an own control",
+   "fk": {
+    "primary": "c_foot_fk.l",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_thigh_fk.l",
+     "c_thigh_b.l",
+     "c_root.x"
+    ],
+    "switches": {
+     "c_foot_ik.l[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_foot_ik.l"
+    ],
+    "switches": {
+     "c_foot_ik.l[ik_fk_switch]": 0
+    }
+   }
+  },
+  "toe_L": {
+   "bone": "toes_01.l",
+   "note": "",
+   "fk": {
+    "primary": "c_toes_fk.l",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_foot_fk.l"
+    ],
+    "switches": {
+     "c_foot_ik.l[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": "c_toes_ik.l",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_foot_ik.l"
+    ],
+    "switches": {
+     "c_foot_ik.l[ik_fk_switch]": 0
+    }
+   }
+  },
+  "clav_R": {
+   "bone": "shoulder.r",
+   "note": "",
+   "fk": {
+    "primary": "c_shoulder.r",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_spine_02.x"
+    ]
+   },
+   "ik": null
+  },
+  "uarm_R": {
+   "bone": "c_arm_twist_offset.r",
+   "note": "c_arm_fk passes on X and Z (Y twist is split over twist bones); joint bone = segment whose head is the shoulder joint",
+   "fk": {
+    "primary": "c_arm_fk.r",
+    "valid": [],
+    "partial": [
+     "c_arm_twist_offset.r"
+    ],
+    "reject": [
+     "c_shoulder.r"
+    ],
+    "switches": {
+     "c_hand_ik.r[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "c_arm_twist_offset.r"
+    ],
+    "reject": [
+     "c_arm_ik.r",
+     "c_shoulder.r"
+    ],
+    "switches": {
+     "c_hand_ik.r[ik_fk_switch]": 0
+    }
+   }
+  },
+  "farm_R": {
+   "bone": "forearm_stretch.r",
+   "note": "",
+   "fk": {
+    "primary": "c_forearm_fk.r",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_arm_fk.r"
+    ],
+    "switches": {
+     "c_hand_ik.r[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_arms_pole.r",
+     "c_hand_ik.r"
+    ],
+    "switches": {
+     "c_hand_ik.r[ik_fk_switch]": 0
+    }
+   }
+  },
+  "hand_R": {
+   "bone": "hand.r",
+   "note": "",
+   "fk": {
+    "primary": "c_hand_fk.r",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_arm_fk.r",
+     "c_forearm_fk.r"
+    ],
+    "switches": {
+     "c_hand_ik.r[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": "c_hand_ik.r",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "switches": {
+     "c_hand_ik.r[ik_fk_switch]": 0
+    }
+   }
+  },
+  "thigh_R": {
+   "bone": "thigh_twist.r",
+   "note": "c_thigh_fk passes X,Z; c_thigh_b (Secondary collection, deform-flagged, unweighted parent of c_thigh_fk) passes XYZ in FK, Y only in IK",
+   "fk": {
+    "primary": "c_thigh_fk.r",
+    "valid": [
+     "c_thigh_b.r"
+    ],
+    "partial": [],
+    "reject": [
+     "c_root.x"
+    ],
+    "switches": {
+     "c_foot_ik.r[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [
+     "c_thigh_b.r"
+    ],
+    "reject": [
+     "c_thigh_ik.r",
+     "c_root.x"
+    ],
+    "switches": {
+     "c_foot_ik.r[ik_fk_switch]": 0
+    }
+   }
+  },
+  "shin_R": {
+   "bone": "leg_stretch.r",
+   "note": "",
+   "fk": {
+    "primary": "c_leg_fk.r",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_thigh_fk.r"
+    ],
+    "switches": {
+     "c_foot_ik.r[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_leg_pole.r",
+     "c_foot_ik.r"
+    ],
+    "switches": {
+     "c_foot_ik.r[ik_fk_switch]": 0
+    }
+   }
+  },
+  "foot_R": {
+   "bone": "foot.r",
+   "note": "IK: c_foot_ik rotation turns the foot but also the shin (pivot not at the ankle): it is the IK end, not an own control",
+   "fk": {
+    "primary": "c_foot_fk.r",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_thigh_fk.r",
+     "c_thigh_b.r",
+     "c_root.x"
+    ],
+    "switches": {
+     "c_foot_ik.r[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": null,
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_foot_ik.r"
+    ],
+    "switches": {
+     "c_foot_ik.r[ik_fk_switch]": 0
+    }
+   }
+  },
+  "toe_R": {
+   "bone": "toes_01.r",
+   "note": "",
+   "fk": {
+    "primary": "c_toes_fk.r",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_foot_fk.r"
+    ],
+    "switches": {
+     "c_foot_ik.r[ik_fk_switch]": 1
+    }
+   },
+   "ik": {
+    "primary": "c_toes_ik.r",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "c_foot_ik.r"
+    ],
+    "switches": {
+     "c_foot_ik.r[ik_fk_switch]": 0
+    }
+   }
+  }
+ },
+ "body": {
+  "primary": "c_root_master.x",
+  "also": [
+   "c_traj",
+   "c_pos"
+  ],
+  "note": "c_root_master.x moves hips+spine+head rigidly and leaves the IK hands/feet (and poles) in place, like Rigify torso. c_traj and c_pos move everything including IK targets (world/trajectory)."
+ },
+ "ik_limbs": {
+  "arm_L": {
+   "end": "c_hand_ik.l",
+   "pole": "c_arms_pole.l",
+   "end_bone": "hand.l",
+   "chain": [
+    "c_arm_twist_offset.l",
+    "forearm_stretch.l"
+   ],
+   "switches": {
+    "c_hand_ik.l[ik_fk_switch]": 0
+   }
+  },
+  "leg_L": {
+   "end": "c_foot_ik.l",
+   "pole": "c_leg_pole.l",
+   "end_bone": "foot.l",
+   "chain": [
+    "thigh_twist.l",
+    "leg_stretch.l"
+   ],
+   "switches": {
+    "c_foot_ik.l[ik_fk_switch]": 0
+   }
+  },
+  "arm_R": {
+   "end": "c_hand_ik.r",
+   "pole": "c_arms_pole.r",
+   "end_bone": "hand.r",
+   "chain": [
+    "c_arm_twist_offset.r",
+    "forearm_stretch.r"
+   ],
+   "switches": {
+    "c_hand_ik.r[ik_fk_switch]": 0
+   }
+  },
+  "leg_R": {
+   "end": "c_foot_ik.r",
+   "pole": "c_leg_pole.r",
+   "end_bone": "foot.r",
+   "chain": [
+    "thigh_twist.r",
+    "leg_stretch.r"
+   ],
+   "switches": {
+    "c_foot_ik.r[ik_fk_switch]": 0
+   }
+  }
+ },
+ "switches": [
+  {
+   "limb": "arm_L",
+   "kind": "ik_fk",
+   "bone": "c_hand_ik.l",
+   "prop": "ik_fk_switch",
+   "ik_value": 0,
+   "fk_value": 1,
+   "default": 0
+  },
+  {
+   "limb": "leg_L",
+   "kind": "ik_fk",
+   "bone": "c_foot_ik.l",
+   "prop": "ik_fk_switch",
+   "ik_value": 0,
+   "fk_value": 1,
+   "default": 0
+  },
+  {
+   "limb": "arm_R",
+   "kind": "ik_fk",
+   "bone": "c_hand_ik.r",
+   "prop": "ik_fk_switch",
+   "ik_value": 0,
+   "fk_value": 1,
+   "default": 0
+  },
+  {
+   "limb": "leg_R",
+   "kind": "ik_fk",
+   "bone": "c_foot_ik.r",
+   "prop": "ik_fk_switch",
+   "ik_value": 0,
+   "fk_value": 1,
+   "default": 0
+  }
+ ]
+}

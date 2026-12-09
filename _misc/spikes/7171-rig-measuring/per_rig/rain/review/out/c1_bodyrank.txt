@@ -1,0 +1,15 @@
+uncapped body ranking length 971; top 12:
+   1 MSTR-Hips              cover 0.995 nall 888
+   2 FK-Chest_Child         cover 0.935 nall 1558
+   3 FK-Chest               cover 0.935 nall 1559
+   4 FK-Ribcage_Child       cover 0.938 nall 1567
+   5 IK-Spine3              cover 0.933 nall 1628
+   6 IK-Spine2              cover 0.935 nall 1633
+   7 IK-Spine1              cover 0.935 nall 1634
+   8 MSTR-Chest             cover 0.938 nall 1637
+   9 MSTR-Chest_Parent      cover 0.938 nall 1638
+  10 MSTR-Pelvis            cover 1.000 nall 1652
+  11 MSTR-Pelvis_Parent     cover 1.000 nall 1653
+  12 ROOT_Child             cover 1.000 nall 1774
+rank of MSTR-Pelvis: 10
+rank of MSTR-Pelvis_Parent: 11

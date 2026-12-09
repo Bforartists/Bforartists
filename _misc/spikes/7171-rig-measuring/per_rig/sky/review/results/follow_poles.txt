@@ -1,0 +1,39 @@
+== elbow_pole.L space (1,2,3)
+  value 1 :  master rot2->elbow_pole.L ang 0.100 disp 0.1008
+  value 2 :  master rot2->elbow_pole.L ang 0.100 disp 0.1008; torso rot0->elbow_pole.L ang 0.100 disp 0.0593
+  value 3 :  master rot2->elbow_pole.L ang 0.100 disp 0.1008; torso rot0->elbow_pole.L ang 0.100 disp 0.0593; chest rot0->elbow_pole.L ang 0.100 disp 0.0529; spine1 rot0->elbow_pole.L ang 0.100 disp 0.0565
+== knee_pole.L space (1,2,3)
+  value 1 :  master rot2->knee_pole.L ang 0.100 disp 0.0416
+  value 2 :  master rot2->knee_pole.L ang 0.100 disp 0.0416; torso rot0->knee_pole.L ang 0.100 disp 0.0715
+  value 3 :  master rot2->knee_pole.L ang 0.100 disp 0.0416; IK_foot.L loc1->knee_pole.L ang 0.001 disp 0.0500
+== hips hinge (0,1)
+  value 0.0 :  master rot2->hips ang 0.100 disp 0.0675; master rot2->DEF_thigh.L ang 0.098 disp 0.0640; IK_foot.L loc1->DEF_thigh.L ang 0.392 disp 0.0000
+  value 1.0 :  master rot2->hips ang 0.100 disp 0.0675; master rot2->DEF_thigh.L ang 0.098 disp 0.0640; torso rot0->hips ang 0.100 disp 0.0000; torso rot0->DEF_thigh.L ang 0.014 disp 0.0038; IK_foot.L loc1->DEF_thigh.L ang 0.392 disp 0.0000
+== head hinge (0,1)
+  value 0.0 :  master rot2->head ang 0.100 disp 0.1057; torso rot0->head ang 0.100 disp 0.0382; chest rot0->head ang 0.100 disp 0.0206; neck rot0->head ang 0.100 disp 0.0047; spine1 rot0->head ang 0.100 disp 0.0323
+  value 1.0 :  master rot2->head ang 0.100 disp 0.1057; torso rot0->head ang 0.001 disp 0.0382; chest rot0->head ang 0.001 disp 0.0206; neck rot0->head ang 0.001 disp 0.0047; spine1 rot0->head ang 0.001 disp 0.0323
+== shoulder.L hinge (0,1)
+  value 0.0 :  master rot2->shoulder.L ang 0.100 disp 0.0983; torso rot0->shoulder.L ang 0.100 disp 0.0309; chest rot0->shoulder.L ang 0.100 disp 0.0132; shoulder.L rot2->shoulder.L ang 0.100 disp 0.0000; spine1 rot0->shoulder.L ang 0.100 disp 0.0249
+  value 1.0 :  master rot2->shoulder.L ang 0.100 disp 0.0983; torso rot0->shoulder.L ang 0.001 disp 0.0309; chest rot0->shoulder.L ang 0.001 disp 0.0132; shoulder.L rot2->shoulder.L ang 0.100 disp 0.0000; spine1 rot0->shoulder.L ang 0.001 disp 0.0249
+== FK_upperarm.L hinge (0,1)
+  value 0.0 :  master rot2->DEF_upperarm.L ang 0.100 disp 0.0973; torso rot0->DEF_upperarm.L ang 0.100 disp 0.0293; chest rot0->DEF_upperarm.L ang 0.100 disp 0.0117; shoulder.L rot2->DEF_upperarm.L ang 0.100 disp 0.0088; spine1 rot0->DEF_upperarm.L ang 0.100 disp 0.0234
+  value 1.0 :  master rot2->DEF_upperarm.L ang 0.100 disp 0.0973; torso rot0->DEF_upperarm.L ang 0.000 disp 0.0293; chest rot0->DEF_upperarm.L ang 0.000 disp 0.0117; shoulder.L rot2->DEF_upperarm.L ang 0.001 disp 0.0088; spine1 rot0->DEF_upperarm.L ang 0.000 disp 0.0234
+influences elbow_pole.L[Master / Torso / Chest] {"items": [["elbow_pole.parent.L", "Copy Transforms"], ["elbow_pole.parent.L", "Copy Transforms.001"]], "per_value": {"1": [0.0, 0.0], "2": [1.0, 0.0], "3": [0.0, 1.0]}, "ui": {"lo": 1, "hi": 3, "value": 3, "alt": 1}}
+influences knee_pole.L[Master / Torso / Foot] {"items": [["knee_pole.parent.L", "Copy Transforms"], ["knee_pole.parent.L", "Copy Transforms.001"]], "per_value": {"1": [0.0, 0.0], "2": [1.0, 0.0], "3": [0.0, 1.0]}, "ui": {"lo": 1, "hi": 3, "value": 3, "alt": 1}}
+== poles
+  knee_pole.L loc0 0.01H (legs IK default) {'DEF_shin.L': (0.0, 0.00016), 'DEF_foot.L': (0.00049, 0.0), 'DEF_forearm.L': (0.00069, 0.0), 'DEF_hand.L': (0.00049, 0.0)}
+  elbow_pole.L loc0 0.01H (IK_hand.L=1) {'DEF_foot.L': (0.00049, 0.0), 'DEF_forearm.L': (0.00098, 0.0), 'DEF_hand.L': (0.00049, 0.0)}
+  knee_pole.L loc1 0.01H (legs IK default) {'DEF_foot.L': (0.00049, 0.0), 'DEF_forearm.L': (0.00069, 0.0), 'DEF_hand.L': (0.00049, 0.0)}
+  elbow_pole.L loc1 0.01H (IK_hand.L=1) {'DEF_foot.L': (0.00049, 0.0), 'DEF_upperarm.L': (0.02337, 0.0), 'DEF_forearm.L': (0.02339, 5e-05), 'DEF_hand.L': (0.00049, 0.0)}
+  knee_pole.L loc2 0.01H (legs IK default) {'DEF_foot.L': (0.00049, 0.0), 'DEF_forearm.L': (0.00069, 0.0), 'DEF_hand.L': (0.00049, 0.0)}
+  elbow_pole.L loc2 0.01H (IK_hand.L=1) {'DEF_foot.L': (0.00049, 0.0), 'DEF_forearm.L': (0.00069, 0.0), 'DEF_hand.L': (0.00049, 0.0)}
+  knee_pole.L loc0 0.05H (legs IK default) {'DEF_thigh.L': (0.08381, 0.0), 'DEF_shin.L': (0.07868, 0.00082), 'DEF_foot.L': (0.00049, 0.0), 'DEF_forearm.L': (0.00069, 0.0), 'DEF_hand.L': (0.00049, 0.0)}
+  elbow_pole.L loc0 0.05H (IK_hand.L=1) {'DEF_foot.L': (0.00049, 0.0), 'DEF_upperarm.L': (0.00195, 0.0), 'DEF_forearm.L': (0.00213, 0.0), 'DEF_hand.L': (0.00049, 0.0)}
+  knee_pole.L loc1 0.05H (legs IK default) {'DEF_shin.L': (0.0, 2e-05), 'DEF_foot.L': (0.00049, 0.0), 'DEF_forearm.L': (0.00069, 0.0), 'DEF_hand.L': (0.00049, 0.0)}
+  elbow_pole.L loc1 0.05H (IK_hand.L=1) {'DEF_foot.L': (0.00049, 0.0), 'DEF_upperarm.L': (0.11635, 0.0), 'DEF_forearm.L': (0.11636, 0.00026), 'DEF_hand.L': (0.00049, 0.0)}
+  knee_pole.L loc2 0.05H (legs IK default) {'DEF_foot.L': (0.00049, 0.0), 'DEF_forearm.L': (0.00069, 0.0), 'DEF_hand.L': (0.00049, 0.0)}
+  elbow_pole.L loc2 0.05H (IK_hand.L=1) {'DEF_foot.L': (0.00049, 0.0), 'DEF_forearm.L': (0.00069, 0.0), 'DEF_hand.L': (0.00049, 0.0)}
+  dist knee_pole.L-DEF_shin.L (m, world) 0.6743647917671347
+  dist elbow_pole.L-DEF_forearm.L (m, world) 0.5000000596046448
+  height 1.1742842197418213
+  loc_step_1pct_local 0.011742842197418214

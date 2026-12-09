@@ -1,0 +1,542 @@
+{
+ "schema": 1,
+ "engine": "rigcreator",
+ "subject": "hand_realistic",
+ "file": "rigs/rigcreator__hand_realistic.blend",
+ "rig_object": "RC RIG Hand - Realistic",
+ "joint_list": "rc_chain_hand_realistic",
+ "joints": {
+  "forearm.L": {
+   "bone": "forearm.L",
+   "note": "",
+   "fk": {
+    "primary": "FKforearm.L.001",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "verified": {
+     "FKforearm.L.001": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "hand.L": {
+   "bone": "hand.L",
+   "note": "",
+   "fk": {
+    "primary": "FKforearm.L.002",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKforearm.L.001"
+    ],
+    "verified": {
+     "FKforearm.L.002": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKforearm.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "palm.01.L": {
+   "bone": "palm.01.L",
+   "note": "",
+   "fk": {
+    "primary": "FKpalm.01.L.001",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "verified": {
+     "FKpalm.01.L.001": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "f_index.01.L": {
+   "bone": "f_index.01.L",
+   "note": "",
+   "fk": {
+    "primary": "FKpalm.01.L.002",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKpalm.01.L.001"
+    ],
+    "verified": {
+     "FKpalm.01.L.002": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKpalm.01.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "f_index.02.L": {
+   "bone": "f_index.02.L",
+   "note": "",
+   "fk": {
+    "primary": "FKpalm.01.L.003",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKpalm.01.L.002"
+    ],
+    "verified": {
+     "FKpalm.01.L.003": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKpalm.01.L.002": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "f_index.03.L": {
+   "bone": "f_index.03.L",
+   "note": "",
+   "fk": {
+    "primary": "FKpalm.01.L.004",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKpalm.01.L.003"
+    ],
+    "verified": {
+     "FKpalm.01.L.004": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKpalm.01.L.003": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "palm.02.L": {
+   "bone": "palm.02.L",
+   "note": "",
+   "fk": {
+    "primary": "FKpalm.02.L.001",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "verified": {
+     "FKpalm.02.L.001": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "f_middle.01.L": {
+   "bone": "f_middle.01.L",
+   "note": "",
+   "fk": {
+    "primary": "FKpalm.02.L.002",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKpalm.02.L.001"
+    ],
+    "verified": {
+     "FKpalm.02.L.002": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKpalm.02.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "f_middle.02.L": {
+   "bone": "f_middle.02.L",
+   "note": "",
+   "fk": {
+    "primary": "FKpalm.02.L.003",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKpalm.02.L.002"
+    ],
+    "verified": {
+     "FKpalm.02.L.003": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKpalm.02.L.002": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "f_middle.03.L": {
+   "bone": "f_middle.03.L",
+   "note": "",
+   "fk": {
+    "primary": "FKpalm.02.L.004",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKpalm.02.L.003"
+    ],
+    "verified": {
+     "FKpalm.02.L.004": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKpalm.02.L.003": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "palm.03.L": {
+   "bone": "palm.03.L",
+   "note": "",
+   "fk": {
+    "primary": "FKpalm.03.L.001",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "verified": {
+     "FKpalm.03.L.001": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "f_ring.01.L": {
+   "bone": "f_ring.01.L",
+   "note": "",
+   "fk": {
+    "primary": "FKpalm.03.L.002",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKpalm.03.L.001"
+    ],
+    "verified": {
+     "FKpalm.03.L.002": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKpalm.03.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "f_ring.02.L": {
+   "bone": "f_ring.02.L",
+   "note": "",
+   "fk": {
+    "primary": "FKpalm.03.L.003",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKpalm.03.L.002"
+    ],
+    "verified": {
+     "FKpalm.03.L.003": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKpalm.03.L.002": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "f_ring.03.L": {
+   "bone": "f_ring.03.L",
+   "note": "",
+   "fk": {
+    "primary": "FKpalm.03.L.004",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKpalm.03.L.003"
+    ],
+    "verified": {
+     "FKpalm.03.L.004": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKpalm.03.L.003": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "palm.04.L": {
+   "bone": "palm.04.L",
+   "note": "",
+   "fk": {
+    "primary": "FKpalm.04.L.001",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "verified": {
+     "FKpalm.04.L.001": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "f_pinky.01.L": {
+   "bone": "f_pinky.01.L",
+   "note": "",
+   "fk": {
+    "primary": "FKpalm.04.L.002",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKpalm.04.L.001"
+    ],
+    "verified": {
+     "FKpalm.04.L.002": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKpalm.04.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "f_pinky.02.L": {
+   "bone": "f_pinky.02.L",
+   "note": "",
+   "fk": {
+    "primary": "FKpalm.04.L.003",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKpalm.04.L.002"
+    ],
+    "verified": {
+     "FKpalm.04.L.003": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKpalm.04.L.002": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "f_pinky.03.L": {
+   "bone": "f_pinky.03.L",
+   "note": "",
+   "fk": {
+    "primary": "FKpalm.04.L.004",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKpalm.04.L.003"
+    ],
+    "verified": {
+     "FKpalm.04.L.004": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKpalm.04.L.003": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "thumb.01.L": {
+   "bone": "thumb.01.L",
+   "note": "",
+   "fk": {
+    "primary": "FKthumb.01.L.001",
+    "valid": [],
+    "partial": [],
+    "reject": [],
+    "verified": {
+     "FKthumb.01.L.001": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     }
+    }
+   },
+   "ik": null
+  },
+  "thumb.02.L": {
+   "bone": "thumb.02.L",
+   "note": "",
+   "fk": {
+    "primary": "FKthumb.01.L.002",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKthumb.01.L.001"
+    ],
+    "verified": {
+     "FKthumb.01.L.002": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKthumb.01.L.001": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  },
+  "thumb.03.L": {
+   "bone": "thumb.03.L",
+   "note": "",
+   "fk": {
+    "primary": "FKthumb.01.L.003",
+    "valid": [],
+    "partial": [],
+    "reject": [
+     "FKthumb.01.L.002"
+    ],
+    "verified": {
+     "FKthumb.01.L.003": {
+      "claimed_as": "primary",
+      "passes": true,
+      "axes_ok": "XYZ",
+      "all_free_axes_ok": true
+     },
+     "FKthumb.01.L.002": {
+      "claimed_as": "reject",
+      "passes": false,
+      "axes_ok": "",
+      "all_free_axes_ok": false
+     }
+    }
+   },
+   "ik": null
+  }
+ },
+ "body": {
+  "primary": null,
+  "also": [],
+  "note": "no torso in this part; no body control"
+ },
+ "ik_limbs": {},
+ "switches": [],
+ "note": "No IK/FK switch exists in this rig: legs are IK only, the other chains FK only. Pole constraint is always on.",
+ "ik_limb_checks": {},
+ "verification": {
+  "method": "code/verify_truth.py: rotate the control 0.2 rad about each free local axis, switches as stated; turns >=0.8..1.25 of the angle, head within 8 % of height of the axis, deform ancestors < 0.1; IK limbs: translate end/pole 0.05 m",
+  "disagreements": []
+ }
+}

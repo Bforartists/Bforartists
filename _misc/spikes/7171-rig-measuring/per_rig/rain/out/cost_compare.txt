@@ -1,0 +1,9 @@
+new run cost: {'evaluations': 22465, 'eval_seconds': 321.1922050030553, 'total_seconds': 337.10530659998767, 'per_eval_ms': 14.297449588384389} pass0 195 s pass1 108 s state1_candidates 1250 records 22409 unchanged True []
+old run cost: {'evaluations': 45575, 'eval_seconds': 580.190585093631, 'total_seconds': 606.0410704999813, 'per_eval_ms': 12.730457160584333} records 28092
+best_changed (0, [])
+qual_changed (0, [])
+ik_same True
+ik_diff ([], [])
+body_same True
+pairs_same True
+liveness_changed (6, ['DEF-COR-HLP-Thumb1.L', 'DEF-COR-HLP-Thumb2.L', 'GRP-Jaw_Upper', 'P-ACT-Lips_Corner.L', 'P-ACT-Lips_Corner.R', 'GRP-STR-Nose_Front'])
