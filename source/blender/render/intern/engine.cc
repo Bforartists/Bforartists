@@ -208,7 +208,7 @@ static RenderResult *render_result_from_bake(
   rr->tilerect.xmax = x + w;
   rr->tilerect.ymax = y + h;
 
-  BKE_scene_ppm_get(&engine->re->r, rr->ppm);
+  BKE_scene_image_metadata_get(&engine->re->r, &rr->meta);
 
   /* Add single baking render layer. */
   RenderLayer *rl = MEM_new<RenderLayer>("bake render layer");
@@ -379,15 +379,16 @@ RenderResult *RE_engine_begin_result(
   return result;
 }
 
-static void re_ensure_passes_allocated_thread_safe(Render *re)
+/* Lock for writing, as the result buffers may be read at the same time, e.g. to draw them in
+ * the image editor. */
+static void re_merge_result_thread_safe(Render *re, RenderResult *result)
 {
+  BLI_rw_mutex_lock(&re->resultmutex, THREAD_LOCK_WRITE);
   if (!re->result->passes_allocated) {
-    BLI_rw_mutex_lock(&re->resultmutex, THREAD_LOCK_WRITE);
-    if (!re->result->passes_allocated) {
-      render_result_passes_allocated_ensure(re->result);
-    }
-    BLI_rw_mutex_unlock(&re->resultmutex);
+    render_result_passes_allocated_ensure(re->result);
   }
+  render_result_merge(re->result, result);
+  BLI_rw_mutex_unlock(&re->resultmutex);
 }
 
 void RE_engine_update_result(RenderEngine *engine, RenderResult *result)
@@ -400,8 +401,7 @@ void RE_engine_update_result(RenderEngine *engine, RenderResult *result)
   Render *re = engine->re;
 
   if (result) {
-    re_ensure_passes_allocated_thread_safe(re);
-    render_result_merge(re->result, result);
+    re_merge_result_thread_safe(re, result);
     result->renlay = static_cast<RenderLayer *>(
         result->layers.first()); /* weak, draws first layer always */
     re->display->display_update(result);
@@ -456,8 +456,7 @@ void RE_engine_end_result(
 
   if (!cancel || merge_results) {
     if (!(re->display->test_break() && (re->r.scemode & R_BUTS_PREVIEW))) {
-      re_ensure_passes_allocated_thread_safe(re);
-      render_result_merge(re->result, result);
+      re_merge_result_thread_safe(re, result);
     }
 
     /* draw */
@@ -1354,7 +1353,10 @@ bool RE_engine_gpu_context_enable(RenderEngine *engine)
 {
   engine->gpu_restore_context = false;
   if (engine->use_drw_render_context) {
+    /* Lock after enabling, since the draw manager lock is taken first by the main thread when
+     * using the main context workaround. */
     DRW_render_context_enable(engine->re);
+    BLI_mutex_lock(&engine->blender_gpu_context_mutex);
     return true;
   }
   if (engine->system_gpu_context) {
@@ -1377,6 +1379,7 @@ bool RE_engine_gpu_context_enable(RenderEngine *engine)
 void RE_engine_gpu_context_disable(RenderEngine *engine)
 {
   if (engine->use_drw_render_context) {
+    BLI_mutex_unlock(&engine->blender_gpu_context_mutex);
     DRW_render_context_disable(engine->re);
   }
   else {
@@ -1395,25 +1398,15 @@ void RE_engine_gpu_context_disable(RenderEngine *engine)
 
 void RE_engine_gpu_context_lock(RenderEngine *engine)
 {
-  if (engine->use_drw_render_context) {
-    /* Locking already handled by the draw manager. */
-  }
-  else {
-    if (engine->system_gpu_context) {
-      BLI_mutex_lock(&engine->blender_gpu_context_mutex);
-    }
+  if (engine->use_drw_render_context || engine->system_gpu_context) {
+    BLI_mutex_lock(&engine->blender_gpu_context_mutex);
   }
 }
 
 void RE_engine_gpu_context_unlock(RenderEngine *engine)
 {
-  if (engine->use_drw_render_context) {
-    /* Locking already handled by the draw manager. */
-  }
-  else {
-    if (engine->system_gpu_context) {
-      BLI_mutex_unlock(&engine->blender_gpu_context_mutex);
-    }
+  if (engine->use_drw_render_context || engine->system_gpu_context) {
+    BLI_mutex_unlock(&engine->blender_gpu_context_mutex);
   }
 }
 

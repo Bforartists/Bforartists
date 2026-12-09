@@ -2085,7 +2085,7 @@ static wmOperatorStatus sequencer_reassign_inputs_exec(bContext *C, wmOperator *
   int old_start = active_strip->start;
 
   /* Force time position update for reassigned effects.
-   * TODO(Richard): This is because internally startdisp is still used, due to poor performance
+   * TODO(Richard): This is because internally `startdisp` is still used, due to poor performance
    * of mapping effect range to inputs. This mapping could be cached though. */
   seq::strip_lookup_invalidate(scene->ed);
   input1->left_handle_set(scene, input1->left_handle());
@@ -3747,7 +3747,6 @@ static wmOperatorStatus sequencer_meta_make_exec(bContext *C, wmOperator * /*op*
 {
   Scene *scene = CTX_data_sequencer_scene(C);
   Editing *ed = seq::editing_get(scene);
-  Strip *active_strip = seq::select_active_get(scene);
   ListBaseT<Strip> *active_seqbase = seq::active_seqbase_get(ed);
 
   VectorSet<Strip *> selected = seq::query_selected_strips(active_seqbase);
@@ -3788,7 +3787,7 @@ static wmOperatorStatus sequencer_meta_make_exec(bContext *C, wmOperator * /*op*
     channel_meta->flag = channel_cur->flag;
   }
 
-  const int channel = active_strip ? active_strip->channel : channel_max;
+  const int channel = channel_min;
   strip_meta->channel_set(channel);
   STRNCPY_UTF8(MutableCStr(strip_meta->name).drop_front(2), DATA_("MetaStrip"));
   seq::strip_unique_name_set(scene, &ed->seqbase, strip_meta);

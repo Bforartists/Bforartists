@@ -22,6 +22,7 @@ set(SRC
   action_edit.cc
   action_gizmo_scene_strip.cc
   action_ops.cc
+  action_query.cc
   action_select.cc
   space_action.cc
 
@@ -37,7 +38,9 @@ set(LIB
   PRIVATE bf::depsgraph
   PRIVATE bf::dna
   PRIVATE bf::gpu
+  PRIVATE bf::intern::clog
   PRIVATE bf::intern::guardedalloc
+  PRIVATE bf::intern::profile
   PRIVATE bf::animrig
   PRIVATE bf::windowmanager
   PRIVATE bf::sequencer # BFA - 3d sequencer scene strip gizmos need SEQ_ headers

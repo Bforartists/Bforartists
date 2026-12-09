@@ -312,6 +312,7 @@ IDTypeInfo IDType_ID_CU_LEGACY = {
     .init_data = curve_init_data,
     .copy_data = curve_copy_data,
     .free_data = curve_free_data,
+    .sanitize_data = nullptr,
     .make_local = nullptr,
     .foreach_id = curve_foreach_id,
     .foreach_cache = nullptr,
@@ -352,7 +353,6 @@ void BKE_curve_editfont_free(Curve *cu)
 
 static void curve_editNurb_keyIndex_cv_free_cb(CVKeyIndex *index)
 {
-  MEM_delete_void(index->orig_cv);
   MEM_delete(index);
 }
 

@@ -21,6 +21,7 @@
 #include "gpu_shader_math_vector.bsl.hh"
 #include "gpu_shader_math_vector_compare.bsl.hh"
 #include "gpu_shader_math_vector_safe.bsl.hh"
+#include "gpu_shader_sampling.bsl.hh"
 #include "gpu_shader_utildefines.bsl.hh"
 
 namespace eevee::film {
@@ -564,7 +565,7 @@ struct Film {
   }
 
   /* Load color using a special filter to avoid losing detail.
-   * \a texel is sample position with subpixel accuracy. */
+   * \a texel is sample position with sub-pixel accuracy. */
   float4 sample_catmull_rom(sampler2D color_tx, float2 input_texel)
   {
 

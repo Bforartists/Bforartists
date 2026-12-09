@@ -124,18 +124,24 @@ IDProperty *IDP_CopyIDPArray(const IDProperty *array, const int flag)
 
   IDProperty *narray = MEM_new<IDProperty>(__func__, *array);
 
-  narray->data.pointer = MEM_dupalloc_void(array->data.pointer);
-  for (int i = 0; i < narray->len; i++) {
-    /* OK, the copy functions always allocate a new structure,
-     * which doesn't work here.  instead, simply copy the
-     * contents of the new structure into the array cell,
-     * then free it.  this makes for more maintainable
-     * code than simply re-implementing the copy functions
-     * in this loop. */
-    IDProperty *tmp = IDP_CopyProperty_ex(GETPROP(narray, i), flag);
-    memcpy(GETPROP(narray, i), tmp, sizeof(IDProperty));
-    MEM_delete(tmp);
+  if (array->data.pointer) {
+    const IDProperty *src_items = IDP_property_array_get(array);
+    IDProperty *dst_items = MEM_new_array<IDProperty>(size_t(array->len), __func__);
+    for (int i = 0; i < array->len; i++) {
+      /* OK, the copy functions always allocate a new structure,
+       * which doesn't work here.  instead, simply copy the
+       * contents of the new structure into the array cell,
+       * then free it.  this makes for more maintainable
+       * code than simply re-implementing the copy functions
+       * in this loop. */
+      IDProperty *tmp = IDP_CopyProperty_ex(&src_items[i], flag);
+      memcpy(&dst_items[i], tmp, sizeof(IDProperty));
+      MEM_delete(tmp);
+    }
+    narray->data.pointer = dst_items;
   }
+  /* Only the used part of the array is copied. */
+  narray->totallen = narray->len;
 
   return narray;
 }
@@ -334,9 +340,29 @@ void IDP_ResizeArray(IDProperty *prop, int newlen)
 
 static void IDP_FreeArray(IDProperty *prop, const bool do_id_user, const int recursion_depth)
 {
-  if (prop->data.pointer) {
-    idp_resize_group_array(prop, 0, nullptr, do_id_user, recursion_depth);
-    MEM_delete_void(prop->data.pointer);
+  if (!prop->data.pointer) {
+    return;
+  }
+  idp_resize_group_array(prop, 0, nullptr, do_id_user, recursion_depth);
+  switch (eIDPropertyType(prop->subtype)) {
+    case IDP_INT:
+      MEM_delete(static_cast<int *>(prop->data.pointer));
+      break;
+    case IDP_FLOAT:
+      MEM_delete(static_cast<float *>(prop->data.pointer));
+      break;
+    case IDP_DOUBLE:
+      MEM_delete(static_cast<double *>(prop->data.pointer));
+      break;
+    case IDP_BOOLEAN:
+      MEM_delete(static_cast<int8_t *>(prop->data.pointer));
+      break;
+    case IDP_GROUP:
+      MEM_delete(static_cast<IDProperty **>(prop->data.pointer));
+      break;
+    default:
+      BLI_assert_unreachable();
+      break;
   }
 }
 
@@ -412,26 +438,51 @@ static IDProperty *idp_generic_copy(const IDProperty *prop, const int /*flag*/)
   return newp;
 }
 
+/** Copy the used part (#IDProperty.len) of an array or string property's buffer. */
+template<typename T> static T *idp_array_data_copy(const IDProperty &prop)
+{
+  const T *src = static_cast<const T *>(prop.data.pointer);
+  T *dst = MEM_new_array_uninitialized<T>(size_t(prop.len), __func__);
+  std::copy_n(src, prop.len, dst);
+  return dst;
+}
+
 static IDProperty *IDP_CopyArray(const IDProperty *prop, const int flag)
 {
   BLI_assert(prop->type == IDP_ARRAY);
   IDProperty *newp = idp_generic_copy(prop, flag);
 
   if (prop->data.pointer) {
-    newp->data.pointer = MEM_dupalloc_void(prop->data.pointer);
-
-    if (prop->subtype == IDP_GROUP) {
-      IDProperty **array = static_cast<IDProperty **>(newp->data.pointer);
-      int a;
-
-      for (a = 0; a < prop->len; a++) {
-        array[a] = IDP_CopyProperty_ex(array[a], flag);
+    switch (eIDPropertyType(prop->subtype)) {
+      case IDP_INT:
+        newp->data.pointer = idp_array_data_copy<int>(*prop);
+        break;
+      case IDP_FLOAT:
+        newp->data.pointer = idp_array_data_copy<float>(*prop);
+        break;
+      case IDP_DOUBLE:
+        newp->data.pointer = idp_array_data_copy<double>(*prop);
+        break;
+      case IDP_BOOLEAN:
+        newp->data.pointer = idp_array_data_copy<int8_t>(*prop);
+        break;
+      case IDP_GROUP: {
+        IDProperty **array = idp_array_data_copy<IDProperty *>(*prop);
+        for (int a = 0; a < prop->len; a++) {
+          array[a] = IDP_CopyProperty_ex(array[a], flag);
+        }
+        newp->data.pointer = array;
+        break;
       }
+      default:
+        BLI_assert_unreachable();
+        break;
     }
   }
   newp->len = prop->len;
   newp->subtype = prop->subtype;
-  newp->totallen = prop->totallen;
+  /* Only the used part of the array is copied. */
+  newp->totallen = prop->len;
 
   return newp;
 }
@@ -497,26 +548,35 @@ IDProperty *IDP_NewString(const StringRef value, const StringRef name, const eID
   return IDP_NewStringMaxSize(value.data(), size_t(value.size()) + 1, name, flags);
 }
 
+IDProperty *IDP_NewStringBytes(const StringRef value,
+                               const StringRef name,
+                               const eIDPropertyFlag flags)
+{
+  IDPropertyTemplate val = {};
+  val.string.str = value.data();
+  val.string.len = int(value.size());
+  val.string.subtype = IDP_STRING_SUB_BYTE;
+  return IDP_New(IDP_STRING, &val, name, flags);
+}
+
 static IDProperty *IDP_CopyString(const IDProperty *prop, const int flag)
 {
   BLI_assert(prop->type == IDP_STRING);
   IDProperty *newp = idp_generic_copy(prop, flag);
 
   if (prop->data.pointer) {
-    newp->data.pointer = MEM_dupalloc_void(prop->data.pointer);
+    newp->data.pointer = idp_array_data_copy<char>(*prop);
   }
   newp->len = prop->len;
   newp->subtype = prop->subtype;
-  newp->totallen = prop->totallen;
+  /* Only the used part of the string buffer is copied. */
+  newp->totallen = prop->len;
 
   return newp;
 }
 
 void IDP_AssignStringMaxSize(IDProperty *prop, const char *st, const size_t st_maxncpy)
 {
-  /* FIXME: This function is broken for bytes (in case there are null chars in it),
-   * needs a dedicated function which takes directly the size of the byte buffer. */
-
   BLI_assert(prop->type == IDP_STRING);
 
   if (prop->subtype != IDP_STRING_SUB_BYTE) {
@@ -535,16 +595,9 @@ void IDP_AssignStringMaxSize(IDProperty *prop, const char *st, const size_t st_m
     return;
   }
 
-  const bool is_byte = prop->subtype == IDP_STRING_SUB_BYTE;
-  const int stlen = int((st_maxncpy > 0) ? BLI_strnlen(st, st_maxncpy - 1) : strlen(st)) +
-                    (is_byte ? 0 : 1);
-  IDP_ResizeArray(prop, stlen);
-  if (stlen > 0) {
-    memcpy(prop->data.pointer, st, size_t(stlen));
-    if (is_byte == false) {
-      IDP_string_get(prop)[stlen - 1] = '\0';
-    }
-  }
+  /* Byte strings are not null terminated. */
+  const size_t stlen = (st_maxncpy > 0) ? BLI_strnlen(st, st_maxncpy - 1) : strlen(st);
+  IDP_AssignStringBytes(prop, StringRef(st, int64_t(stlen)));
 }
 
 void IDP_AssignString(IDProperty *prop, const char *st)
@@ -552,6 +605,17 @@ void IDP_AssignString(IDProperty *prop, const char *st)
   /* FIXME: Should never be called for `byte` subtype, needs an assert. */
 
   IDP_AssignStringMaxSize(prop, st, 0);
+}
+
+void IDP_AssignStringBytes(IDProperty *prop, const StringRef value)
+{
+  BLI_assert(prop->type == IDP_STRING);
+  BLI_assert(prop->subtype == IDP_STRING_SUB_BYTE);
+
+  IDP_ResizeArray(prop, int(value.size()));
+  if (!value.is_empty()) {
+    memcpy(prop->data.pointer, value.data(), size_t(value.size()));
+  }
 }
 
 void IDP_FreeString(IDProperty *prop)
@@ -1132,11 +1196,26 @@ bool IDP_EqualsProperties_ex(const IDProperty *prop1,
     case IDP_BOOLEAN:
       return (IDP_bool_get(prop1) == IDP_bool_get(prop2));
     case IDP_STRING: {
-      return ((prop1->len == prop2->len) &&
-              STREQLEN(IDP_string_get(prop1), IDP_string_get(prop2), size_t(prop1->len)));
+      /* Byte strings may contain null chars; compare the whole buffer. */
+      return ((prop1->subtype == prop2->subtype) && (prop1->len == prop2->len) &&
+              ((prop1->len == 0) ||
+               (memcmp(IDP_string_get(prop1), IDP_string_get(prop2), size_t(prop1->len)) == 0)));
     }
     case IDP_ARRAY:
       if (prop1->len == prop2->len && prop1->subtype == prop2->subtype) {
+        if (prop1->subtype == IDP_GROUP) {
+          /* Arrays of group pointers, compare the items. */
+          const IDProperty *const *array1 = static_cast<const IDProperty *const *>(
+              IDP_array_voidp_get(prop1));
+          const IDProperty *const *array2 = static_cast<const IDProperty *const *>(
+              IDP_array_voidp_get(prop2));
+          for (int i = 0; i < prop1->len; i++) {
+            if (!IDP_EqualsProperties_ex(array1[i], array2[i], is_strict)) {
+              return false;
+            }
+          }
+          return true;
+        }
         return (memcmp(IDP_array_voidp_get(prop1),
                        IDP_array_voidp_get(prop2),
                        idp_size_table[int(prop1->subtype)] * size_t(prop1->len)) == 0);
@@ -1544,6 +1623,15 @@ static void idp_foreach_property_recurse(IDProperty *id_property_root,
       }
       break;
     }
+    case IDP_ARRAY: {
+      if (id_property_root->subtype == IDP_GROUP && id_property_root->data.pointer) {
+        IDProperty **array = static_cast<IDProperty **>(id_property_root->data.pointer);
+        for (int i = 0; i < id_property_root->len; i++) {
+          idp_foreach_property_recurse(array[i], type_filter, recursion_depth + 1, callback);
+        }
+      }
+      break;
+    }
     default:
       break; /* Nothing to do here with other types of IDProperties... */
   }
@@ -1909,6 +1997,14 @@ static void IDP_DirectLinkArray(IDProperty *prop,
       BLO_read_pointer_array_and_validate_size(reader, &prop->data.pointer, &prop->len);
       IDProperty **array = static_cast<IDProperty **>(prop->data.pointer);
       for (int i = 0; i < prop->len; i++) {
+        BLO_read_struct(reader, IDProperty, &array[i]);
+        if (array[i] == nullptr) {
+          BLO_read_data_invalidate(reader, "Corrupt .blend file, missing IDProperty array item");
+          /* Only keep the items read so far, so freeing does not access unresolved ones. */
+          prop->len = i;
+          prop->totallen = i;
+          break;
+        }
         IDP_DirectLinkProperty(array[i], reader, recursion_depth + 1);
       }
       break;
@@ -1934,8 +2030,20 @@ static void IDP_DirectLinkArray(IDProperty *prop,
     case IDP_ID:
     case IDP_IDPARRAY:
     IDP_ANY_STRUCT_TYPE_CASE:
-      BLI_assert_unreachable();
-      break;
+      /* Never written as array type. */
+      BLO_read_data_invalidate(reader, "Corrupt .blend file, invalid IDProperty array type");
+      ATTR_FALLTHROUGH;
+    default:
+      /* Unknown array type, reset like unknown property types in #IDP_DirectLinkProperty. */
+      CLOG_WARN(&LOG,
+                "Found unknown IDProperty array type %d, reset to Integer one with null value",
+                prop->subtype);
+      prop->type = IDP_INT;
+      prop->subtype = 0;
+      IDP_int_set(prop, 0);
+      prop->ui_data = nullptr;
+      prop->data.pointer = nullptr;
+      return;
   }
 
   if (prop->data.pointer == nullptr) {
@@ -2375,6 +2483,10 @@ void hash(const IDProperty &base_prop, XXH3_state_t *hash_state)
       case IDP_ARRAY: {
         if (prop->data.pointer) {
           XXH3_64bits_update(hash_state, &prop->subtype, sizeof(prop->subtype));
+          if (prop->subtype == IDP_GROUP) {
+            /* Group items are handled by the recursion in #IDP_foreach_property. */
+            break;
+          }
           const size_t elem_size = idp_size_table[int(prop->subtype)];
           XXH3_64bits_update(hash_state, prop->data.pointer, elem_size * size_t(prop->len));
         }

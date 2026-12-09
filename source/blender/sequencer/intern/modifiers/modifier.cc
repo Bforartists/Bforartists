@@ -403,6 +403,7 @@ static void modifier_types_init(StripModifierTypeInfo *types[])
   INIT_TYPE(SoundEqualizer);
   INIT_TYPE(Pitch);
   INIT_TYPE(Echo);
+  INIT_TYPE(Compressor);
   INIT_TYPE(Tonemap);
   INIT_TYPE(WhiteBalance);
 #undef INIT_TYPE
@@ -717,7 +718,7 @@ void modifier_blend_read_data(BlendDataReader *reader, ListBaseT<StripModifierDa
     IDP_BlendDataRead(reader, &smd.system_properties);
 
     if (smd.mask_strip) {
-      BLO_read_struct(reader, Strip, &smd.mask_strip);
+      BLO_read_struct_multi_users(reader, Strip, &smd.mask_strip);
     }
 
     const StripModifierTypeInfo *smti = modifier_type_info_get(smd.type);

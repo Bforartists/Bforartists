@@ -2902,7 +2902,6 @@ void IMAGE_OT_new(wmOperatorType *ot)
                   false,
                   "32-bit Float",
                   "Create image with 32-bit floating-point bit depth");
-  RNA_def_property_flag(prop, PROP_HIDDEN);
   prop = RNA_def_boolean(
       ot->srna, "use_stereo_3d", false, "Stereo 3D", "Create an image with left and right views");
   RNA_def_property_flag(prop, PROP_SKIP_SAVE | PROP_HIDDEN);
@@ -2958,10 +2957,10 @@ static wmOperatorStatus image_flip_exec(bContext *C, wmOperator *op)
         const int source_pixel_y = use_flip_y ? size_y - y - 1 : y;
 
         const float *source_pixel =
-            &orig_float_pixels[4 * (source_pixel_x + source_pixel_y * size_x)];
-        float *target_pixel = &float_pixels[4 * (x + y * size_x)];
+            &orig_float_pixels[ibuf->channels * (source_pixel_x + source_pixel_y * size_x)];
+        float *target_pixel = &float_pixels[ibuf->channels * (x + y * size_x)];
 
-        copy_v4_v4(target_pixel, source_pixel);
+        std::copy(source_pixel, source_pixel + ibuf->channels, target_pixel);
       }
     }
     MEM_delete(orig_float_pixels);
@@ -3265,6 +3264,15 @@ static wmOperatorStatus image_invert_exec(bContext *C, wmOperator *op)
 
   if (ibuf == nullptr) {
     /* TODO: this should actually never happen, but does for render-results -> cleanup */
+    return OPERATOR_CANCELLED;
+  }
+
+  if (ibuf->channels != 4) {
+    BKE_reportf(op->reports,
+                RPT_ERROR_INVALID_INPUT,
+                "Expected an Image with 4 channels (found %i)",
+                ibuf->channels);
+    BKE_image_release_ibuf(ima, ibuf, nullptr);
     return OPERATOR_CANCELLED;
   }
 
@@ -3731,15 +3739,6 @@ bool ED_space_image_color_sample(
   float uv[2];
   ui::view2d_region_to_view(&region->v2d, mval[0], mval[1], &uv[0], &uv[1]);
   const int tile = BKE_image_get_tile_from_pos(sima->image, uv, uv, nullptr);
-  const bool is_repeat_display = sima->image->source != IMA_SRC_TILED &&
-                                 ((sima->flag & SI_DRAW_TILE) != 0);
-  if (is_repeat_display) {
-    /* When displaying with "Repeat Image" and the mouse outside the main view, make sure we still
-     * sample from the ImBuf (so warp back the uv), otherwise we would sample directly from the GPU
-     * buffer. */
-    uv[0] -= floorf(uv[0]);
-    uv[1] -= floorf(uv[1]);
-  }
 
   void *lock;
   ImBuf *ibuf = ED_space_image_acquire_buffer(sima, &lock, tile, true);
@@ -3748,6 +3747,21 @@ bool ED_space_image_color_sample(
   if (ibuf == nullptr) {
     ED_space_image_release_buffer(sima, ibuf, lock);
     return false;
+  }
+
+  if (sima->mode == SI_MODE_VIEW && flag_is_set(ibuf->flags, ImBufFlags::HasDisplayWindow)) {
+    const float2 normalized_offset = float2(ibuf->display_offset) / float2(ibuf->x, ibuf->y);
+    sub_v2_v2(uv, normalized_offset);
+  }
+
+  const bool is_repeat_display = sima->image->source != IMA_SRC_TILED &&
+                                 ((sima->flag & SI_DRAW_TILE) != 0);
+  if (is_repeat_display) {
+    /* When displaying with "Repeat Image" and the mouse outside the main view, make sure we still
+     * sample from the ImBuf (so warp back the uv), otherwise we would sample directly from the GPU
+     * buffer. */
+    uv[0] -= floorf(uv[0]);
+    uv[1] -= floorf(uv[1]);
   }
 
   if (uv[0] >= 0.0f && uv[1] >= 0.0f && uv[0] < 1.0f && uv[1] < 1.0f) {

@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2025-07-23 14:53+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Arabic <https://translate.blender.org/projects/blender-ui/ui/ar/>\n"
@@ -6327,10 +6327,6 @@ msgstr "ﻲﻧﺎﻴﺒﻟﺍ ﻂﺨﻟﺍ ﺍﺬﻫ ﻪﻴﻟﺇ ﻲﻤﺘﻨ�
 
 msgid "F-Curve and its keyframes are hidden in the Graph Editor graphs"
 msgstr "ﺕﺎﻧﺎﻴﺒﻟﺍ ﺭﺮﺤﻣ ﺕﺎﻧﺎﻴﺑ ﻲﻓ ﺔﻴﻔﺨﻣ ﻪﺤﻴﺗﺎﻔﻣ ﻭ ﻲﻧﺎﻴﺒﻟﺍ ﻂﺨﻟﺍ"
-
-
-msgid "False when F-Curve could not be evaluated in past, so should be skipped when evaluating"
-msgstr "ﻢﻴﻴﻘﺘﻟﺍ ﺪﻨﻋ ﻱﺩﺎﻔﺘﻟﺍ ﺐﺠﻳ ﺍﺬﻬﻟ ،ﻲﻧﺎﻴﺑ ﻂﺧ ﻢﻴﻴﻘﺗ ﺔﻟﺎﺤﺘﺳﺍ ﺪﻨﻋ ﺄﻄﺧ"
 
 
 msgid "Keyframes"
@@ -15624,28 +15620,8 @@ msgid "Material slot name"
 msgstr "ﺔﻣﺎﺨﻟﺍ ﺔﺤﺘﻓ ﻢﺳﺇ"
 
 
-msgid "Merge"
-msgstr "ﺞﻣﺩﺇ"
-
-
-msgid "Import"
-msgstr "ﺩﺭﻮﺘﺳﺇ"
-
-
-msgid "Special Characters"
-msgstr "ﺔﺻﺎﺧ ﻑﺮﺣﺃ"
-
-
 msgid "Metaball"
 msgstr "ﺔﻠﻋﺎﻔﺘﻣ ﺓﺮﻛ"
-
-
-msgid "Math"
-msgstr "ﺏﺎﺴﺣ"
-
-
-msgid "UV"
-msgstr "ﺭﻭﺎﺤﻣ"
 
 
 msgid "Names"
@@ -15656,8 +15632,20 @@ msgid "Bone Roll"
 msgstr "ﺔﻤﻈﻌﻟﺍ ءﺍﻮﺘﻟﺍ"
 
 
+msgid "Import"
+msgstr "ﺩﺭﻮﺘﺳﺇ"
+
+
 msgid "Stroke"
 msgstr "ﺔﺒﻄﺷ"
+
+
+msgid "Math"
+msgstr "ﺏﺎﺴﺣ"
+
+
+msgid "UV"
+msgstr "ﺭﻭﺎﺤﻣ"
 
 
 msgid "Snap"
@@ -15666,10 +15654,6 @@ msgstr "ﻱﺫﺎﺣ"
 
 msgid "Proportional Editing Falloff"
 msgstr "ﻲﺒﺴﻨﻟﺍ ﺮﻳﺮﺤﺘﻟﺍ ﻲﺷﻼ﻿ﺗ"
-
-
-msgid "Layout"
-msgstr "ﻖﻴﺴﻨﺗ"
 
 
 msgid "Mirror"
@@ -15704,12 +15688,16 @@ msgid "Select All by Trait"
 msgstr "ﺔﻤﺴﻟﺍ ﺐﺴﺣ ﻞﻛ ﺭﺎﻴﺘﺧﺍ"
 
 
-msgid "Keying"
-msgstr "ﺺﺤﻔﻟﺍ"
-
-
 msgid "Select Linked"
 msgstr "ﺔﻄﺒﺗﺮﻤﻟﺍ ﺭﺎﺘﺧﺇ"
+
+
+msgid "Layout"
+msgstr "ﻖﻴﺴﻨﺗ"
+
+
+msgid "Keying"
+msgstr "ﺺﺤﻔﻟﺍ"
 
 
 msgid "Tracking"
@@ -15758,6 +15746,14 @@ msgstr "ﻢﻤﻋ"
 
 msgid "Face Data"
 msgstr "ﻪﺟﻮﻟﺍ ﺕﺎﻧﺎﻴﺑ"
+
+
+msgid "Merge"
+msgstr "ﺞﻣﺩﺇ"
+
+
+msgid "Special Characters"
+msgstr "ﺔﺻﺎﺧ ﻑﺮﺣﺃ"
 
 
 msgctxt "MovieClip"
@@ -31714,6 +31710,10 @@ msgid "Hue Correct"
 msgstr "ﻥﻮّﻠﺘﻟﺍ ﺢﻴﺤﺼﺗ"
 
 
+msgid "Release"
+msgstr "ﻕﻼ﻿ﻃﻹ﻿ﺍ"
+
+
 msgid "Adaptation"
 msgstr "ﻢﻠﻗﺄﺘﻟﺍ"
 
@@ -32956,10 +32956,6 @@ msgid "Press"
 msgstr "ﻊﻓﺪﻟﺍ"
 
 
-msgid "Release"
-msgstr "ﻕﻼ﻿ﻃﻹ﻿ﺍ"
-
-
 msgid "Operator Properties"
 msgstr "ﻞﻣﺎﻌﻟﺍ ﺹﺍﻮﺧ"
 
@@ -33916,6 +33912,11 @@ msgstr "ﺪﻴﻟﻮﺘﻟﺍ ﻊﺿﻭ"
 
 
 msgctxt "Operator"
+msgid "Easing Type"
+msgstr "ﻞﻴﻬﺴﺘﻟﺍ ﻉﻮﻧ"
+
+
+msgctxt "Operator"
 msgid "Discontinuity (Euler) Filter"
 msgstr "(ﺮﻟﻮﻳ) ﻉﺎﻄﻘﻧﻻ﻿ﺍ ﻲﻔﺼﻣ"
 
@@ -33976,18 +33977,8 @@ msgstr "ﺓﺭﺎﺘﺨﻣ ﺮﻴﻐﻟﺍ ﺕﺎﻴﻨﺤﻨﻤﻟﺍ ﻒﺧﺇ
 
 
 msgctxt "Operator"
-msgid "Cleanup"
-msgstr "ﻒﻈّﻧ"
-
-
-msgctxt "Operator"
 msgid "Back"
 msgstr "ﻒﻠﺧ"
-
-
-msgctxt "Operator"
-msgid "Easing Type"
-msgstr "ﻞﻴﻬﺴﺘﻟﺍ ﻉﻮﻧ"
 
 
 msgctxt "Operator"
@@ -34806,11 +34797,6 @@ msgstr "ﻞﻜﻟﺍ ﻦﻣ ﻑﺬﺣﺇ"
 msgctxt "Operator"
 msgid "Scale Radius"
 msgstr "ﺮﻄﻘﻟﺍ ﻒﺼﻧ ﺮﺒّﻛ"
-
-
-msgctxt "Operator"
-msgid "DOF Distance (Pick)"
-msgstr "(ﻂﻘﺘﻟﺍ) ﻞﻘﺤﻟﺍ ﻖﻤﻋ ﺪﻌﺑ"
 
 
 msgid "Tile Offset"
@@ -35706,6 +35692,10 @@ msgid "Constructive modifier cannot be applied to multi-res data in sculpt mode"
 msgstr "ﺕﺎﻴﻨﺤﻨﻤﻟﺍ ﻂﻘﻧ ﻰﻠﻋ ﻂﻘﻓ ﻖﺒﻄﻳ ﻥﺃ ﻦﻜﻤﻳ ﺮﻴﻐﻤﻟﺍ ﺍﺬﻫ"
 
 
+msgid "No frames to bake"
+msgstr "ﻲﺷﻼ﻿ﺘﻠﻟ ﺍﺭﺎﻃﺇ ﻢﻛ"
+
+
 msgid "Set Parent To"
 msgstr "ـﻟ ﻞﺻﻻ﻿ﺍ ﻊﺿ"
 
@@ -35748,10 +35738,6 @@ msgstr "ﻞﻜﻴﻫ ﺊﺸﻧﺍ"
 
 msgid "Vertex group is locked"
 msgstr "ﺔﻠﻔﻘﻣ ﺙﺪﺤﻟﺍ ﺔﻋﻮﻤﺠﻣ"
-
-
-msgid "No frames to bake"
-msgstr "ﻲﺷﻼ﻿ﺘﻠﻟ ﺍﺭﺎﻃﺇ ﻢﻛ"
 
 
 msgid "Bake failed: no Dynamic Paint modifier found"
@@ -36935,3 +36921,52 @@ msgstr "ﺩﻭﺪﺤﻟﺍ ﻰﺘﺣ ﻢﺠّﺣ"
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "إظهار أو إخفاء مناطق المحرر (شريط الأدوات، الشريط الجانبي، القنوات)"
+
+# BFA - reworded, Blender: "Pick DOF Distance"
+msgctxt "Operator"
+msgid "DOF Distance (Pick)"
+msgstr "(ﻂﻘﺘﻟﺍ) ﻞﻘﺤﻟﺍ ﻖﻤﻋ ﺪﻌﺑ"
+
+# BFA - reworded, Blender: "Evaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgid "Console Autocomplete\nEvaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgstr "ﺪﺣﺍﻭ ﻂﻘﻓ ﻙﺎﻨﻫ ﻥﺎﻛ ﺍﺫﺇ ﻢﺳﻻ﻿ﺍ ﻞﻤﻛﺃ ﻭﺃ ﺕﺍﺭﺎﻴﺧ ﺔﻤﺋﺎﻗ ﻂﻋﺃ ﻭ ﺮﺷﺆﻤﻟﺍ ﺪﻨﻌﻟ ﻢﺳﻻ﻿ﺍ ﺔﺣﺎﺴﻣ ﻢﻴﻗ"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr " ﻩﺬﻫ ﺮﻣﺍﻭﻷ﻿ﺍ ﺔﺣﻮﻠﻟ ﺔﻴﻟﺎﺤﻟﺍ ﺔﻐﻠﻟﺍ ﺩﺪﺣ"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "ﻲﺟﺭﺎﺧ ﺽﺮﻋ ﻡﺍﺪﺨﺘﺳﺎﺑ ﺓﺮﻴّﺼﻤﻟﺍ ﻡﻼ﻿ﻓﻻ﻿ﺍ/ﺮﻃﻻ﻿ﺍ ﺽﺮﻋ ﺪﻋﺍ"
+
+# BFA - reworded, Blender: "Set easing type for the F-Curve segments starting from the selected keyframes"
+msgid "Easing Mode\nSet easing type for the F-Curve segments starting from the selected keyframes"
+msgstr "ﺓﺭﺎﺘﺨﻤﻟﺍ ﺢﻴﺗﺎﻔﻤﻟﺍ ﻦﻣ ﺃﺪﺑ ﻞﻤﻌﻟﺍ ﻰﻨﺤﻨﻣ ﻡﺎﺴﻗﻷ﻿ ﻞﻴﻬﺴﺘﻟﺍ ﻉﻮﻧ ﻊﺿ"
+
+# BFA - reworded, Blender: "Hide unselected rather than selected curves"
+msgid "Unselected\nHide unselected rather than selected curves"
+msgstr "ﺓﺭﺎﺘﺨﻤﻟﺍ ﻦﻣ ﻻ﻿ﺪﺑ ﺓﺭﺎﺘﺨﻣ ﺮﻴﻐﻟﺍ ﺕﺎﻴﻨﺤﻨﻤﻟﺍ ﻒﺧﺇ"
+
+# BFA - reworded, Blender: "Vertex weight when brush is applied"
+msgid "Vertex weight when brush is applied\nHotkey in the default keymap: V"
+msgstr "ﺓﺎﺷﺮﻔﻟﺍ ﻖﻴﺒﻄﺗ ﺪﻨﻋ ﺔﻄﻘﻨﻟﺍ ﻥﺯﻭ"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "ﻖﻴﺒﻄﺘﻟﺍ ﺪﻨﻋ ﺓﺎﺷﺮﻔﻟﺍ ﺮﻴﺛﺄﺗ ﺓﻮّﻗ ﻢﻛ"
+
+# BFA - reworded, Blender: "Weight to assign in vertex groups"
+msgid "Weight to assign in vertex groups\nHotkey in default keymap: V"
+msgstr "ﻂﻘﻨﻟﺍ ﺕﺎﻋﻮﻤﺠﻣ ﻲﻓ ﻦﻴّﻌﻤﻟﺍ ﻥﺯﻮﻟﺍ"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "ﺕﻼ﻿ﺴﻜﺒﻟﺎﺑ ﺓﺎﺷﺮﻔﻟﺍ ﻉﺎﻌﺷ"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "ﺓﺎﺷﺮﻔﻟﺍ ﺓﻮﻗ"
+
+# BFA - reworded, Blender: "Number of subdivisions between grid lines"
+msgid "Number of subdivisions between grid lines\nJust active with a Unit System of None"
+msgstr "ﺔﻜﺒﺸﻟﺍ ﻁﻮﻄﺧ ﻦﻴﺑ ﺕﺎﻤﻴﺴﻘﺘﻟﺍ ﺩﺪﻋ"

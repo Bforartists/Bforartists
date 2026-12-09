@@ -220,16 +220,16 @@ static void vicon_rgb_color_draw(
 static void vicon_rgb_text_draw(
     float x, float y, float w, float h, const char *str, const uchar mono_rgba[4])
 {
-  const int font_id = BLF_default();
-  const size_t len = strlen(str);
-  BLF_size(font_id, (h - 3 * UI_SCALE_FAC));
+  BLFStyle style = BLF_default_style();
+  style.size = h - 3 * UI_SCALE_FAC;
   float width, height;
-  BLF_width_and_height(font_id, str, len, &width, &height);
+  BLF_width_and_height(style, str, &width, &height);
   const float pos_x = x + (w - width) / 2.0f;
   const float pos_y = y + (h - height) / 2.0f;
-  BLF_position(font_id, pos_x, pos_y, 0);
-  BLF_color4ubv(font_id, mono_rgba);
-  BLF_draw(font_id, str, len);
+  BLFDrawParams params;
+  params.position = float3(pos_x, pos_y, 0.0f);
+  rgba_uchar_to_float(params.color, mono_rgba);
+  BLF_draw(style, params, str);
 }
 
 static void vicon_rgb_red_draw(
@@ -1664,8 +1664,7 @@ static void svg_replace_color_attributes(std::string &svg,
       continue;
     }
 
-    std::string hexcolor = fmt::format(
-        "{:02x}{:02x}{:02x}{:02x}", color[0], color[1], color[2], color[3]);
+    std::string hexcolor = fmt::format("{:02x}{:02x}{:02x}", color[0], color[1], color[2]);
 
     size_t att_start = start;
     while (true) {
@@ -1678,7 +1677,7 @@ static void svg_replace_color_attributes(std::string &svg,
       if (att_end != std::string::npos && att_end < end) {
         svg.replace(att_start, att_end - att_start, key + "#" + hexcolor);
       }
-      att_start += StringRef(key + "#rrggbbaa\"").size();
+      att_start += StringRef(key + "#rrggbb\"").size();
     }
 
     att_start = start;
@@ -1694,7 +1693,7 @@ static void svg_replace_color_attributes(std::string &svg,
       if (att_end != std::string::npos && att_end < end) {
         svg.replace(att_start, att_end - att_start, key + "#" + hexcolor);
       }
-      att_start += StringRef(key + "#rrggbbaa").size();
+      att_start += StringRef(key + "#rrggbb").size();
     }
   }
 }

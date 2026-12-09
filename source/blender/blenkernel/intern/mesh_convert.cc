@@ -19,6 +19,7 @@
 
 #include "BLI_index_range.hh"
 #include "BLI_listbase.hh"
+#include "BLI_math_base.hh"
 #include "BLI_span.hh"
 #include "BLI_string.hh"
 #include "BLI_utildefines.hh"
@@ -949,6 +950,18 @@ Mesh *BKE_mesh_new_from_object(Depsgraph *depsgraph,
    * one duplicates the objects and applies all the modifiers). */
   new_mesh->runtime->edit_mesh = nullptr;
 
+  /* Object slots overriding material. */
+  if (new_mesh->mat != nullptr && object->matbits != nullptr) {
+    const bool is_evaluated = DEG_is_evaluated(object);
+    const int slots_num = math::min<int>(new_mesh->totcol, object->totcol);
+    for (int i = 0; i < slots_num; i++) {
+      if (object->matbits[i]) {
+        new_mesh->mat[i] = is_evaluated ? BKE_object_material_get_eval(object, i + 1) :
+                                          BKE_object_material_get(object, i + 1);
+      }
+    }
+  }
+
   return new_mesh;
 }
 
@@ -1094,7 +1107,7 @@ static void move_shapekey_layers_to_keyblocks(const Mesh &mesh,
     const CustomDataLayer &layer = custom_data.layers[layer_index];
 
     KeyBlock *kb = keyblock_ensure_from_uid(key_dst, layer.uid, layer.name);
-    MEM_SAFE_DELETE_VOID(kb->data);
+    MEM_delete(static_cast<float3 *>(kb->data));
 
     kb->totelem = mesh.verts_num;
     kb->data = MEM_new_array_uninitialized<float3>(size_t(kb->totelem), __func__);
@@ -1109,7 +1122,7 @@ static void move_shapekey_layers_to_keyblocks(const Mesh &mesh,
 
   for (KeyBlock &kb : key_dst.block) {
     if (kb.totelem != mesh.verts_num) {
-      MEM_SAFE_DELETE_VOID(kb.data);
+      MEM_delete(static_cast<float3 *>(kb.data));
       kb.totelem = mesh.verts_num;
       kb.data = MEM_new_array_zeroed<float3>(kb.totelem, __func__);
       CLOG_ERROR(&LOG, "Data for shape key '%s' on mesh missing from evaluated mesh ", kb.name);

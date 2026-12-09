@@ -62,8 +62,11 @@ static void ensure_dependency_data(MeshRenderData &mr,
 
   const bool calc_loose_geom = ibo_requests.contains(IBOType::Lines) ||
                                ibo_requests.contains(IBOType::LinesLoose) ||
+                               ibo_requests.contains(IBOType::LinesPaintMask) ||
                                ibo_requests.contains(IBOType::Points) ||
                                vbo_requests.contains(VBOType::Position) ||
+                               vbo_requests.contains(VBOType::CornerNormal) ||
+                               vbo_requests.contains(VBOType::PaintOverlayFlag) ||
                                vbo_requests.contains(VBOType::EditData) ||
                                vbo_requests.contains(VBOType::VertexNormal) ||
                                vbo_requests.contains(VBOType::IndexVert) ||
@@ -156,7 +159,7 @@ void mesh_buffer_cache_create_requested(TaskGraph & /*task_graph*/,
   mr.use_subsurf_fdots = mr.mesh && !mr.mesh->runtime->subsurf_face_dot_tags.is_empty();
   mr.use_simplify_normals = use_normals_simplify(scene, mr);
 
-  ensure_dependency_data(mr, ibo_requests, vbo_requests, mbc);
+  ensure_dependency_data(mr, ibos_to_create, vbos_to_create, mbc);
 
   Array<gpu::IndexBufPtr, 16> created_ibos(ibos_to_create.size());
 
@@ -373,7 +376,7 @@ void mesh_buffer_cache_create_requested_subdiv(MeshBatchCache &cache,
   }
   MeshBufferList &buffers = mbc.buff;
 
-  /* Allow printf. */
+  /* Allow `printf`. */
   GPU_render_begin();
 
   mesh_render_data_update_corner_normals(mr);

@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2026-09-23 21:13+0000\n"
 "Last-Translator: Karlo Pavicic <soulcreature@hotmail.com>\n"
 "Language-Team: Croatian <https://translate.blender.org/projects/blender-ui/ui/hr/>\n"
@@ -810,10 +810,6 @@ msgid "Delete"
 msgstr "Obriši"
 
 
-msgid "Merge"
-msgstr "Spajanje"
-
-
 msgid "Clean Up"
 msgstr "Počisti"
 
@@ -828,6 +824,10 @@ msgstr "Svjetlo"
 
 msgid "Relations"
 msgstr "Odnosi"
+
+
+msgid "Merge"
+msgstr "Spajanje"
 
 
 msgid "Console"
@@ -2701,3 +2701,8 @@ msgstr "Bforartists web stranica"
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "Prikaži ili sakrij područja uređivača (alatna traka, bočna traka, kanali)"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "Počisti"

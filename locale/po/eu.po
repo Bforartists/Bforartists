@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2025-07-23 15:13+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Basque <https://translate.blender.org/projects/blender-ui/ui/eu/>\n"
@@ -549,20 +549,20 @@ msgid "Min Angle"
 msgstr "Angelu Minimoa"
 
 
-msgid "Import"
-msgstr "Inportatu"
-
-
 msgid "Show/Hide"
 msgstr "Erakutsi/Ezkutatu"
 
 
-msgid "UV"
-msgstr "UV"
+msgid "Import"
+msgstr "Inportatu"
 
 
 msgid "Stroke"
 msgstr "Trazua"
+
+
+msgid "UV"
+msgstr "UV"
 
 
 msgid "Relations"
@@ -2126,6 +2126,10 @@ msgid "Anisotropy"
 msgstr "Anisotropia"
 
 
+msgid "Transmission Depth"
+msgstr "Trasmisio-sakonera"
+
+
 msgid "View Vector"
 msgstr "Bektore bista"
 
@@ -2172,10 +2176,6 @@ msgstr "Izpi-sakonera"
 
 msgid "Transparent Depth"
 msgstr "Gardentasun-sakonera"
-
-
-msgid "Transmission Depth"
-msgstr "Trasmisio-sakonera"
 
 
 msgid "Color1"
