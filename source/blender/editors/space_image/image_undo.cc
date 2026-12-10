@@ -61,6 +61,7 @@
 
 #include "DEG_depsgraph.hh"
 
+#include "ED_image_bfa_layers.hh"
 #include "ED_object.hh"
 #include "ED_paint.hh"
 #include "ED_undo.hh"
@@ -638,6 +639,8 @@ static void uhandle_restore_list(ListBaseT<UndoImageHandle> *undo_handles,
           if (restore_all || ubuf->tiles[i] != ubuf_other->tiles[i]) {
             utile_restore(ubuf->tiles[i], x_tile, y_tile, ibuf);
             IMB_partial_update_mark_region(ibuf, calc_tile_region(*ibuf, x_tile, y_tile));
+            /* BFA - paint layers spike: remember the restored rectangle for the flat images. */
+            ed::image_layers::note_restored(image, calc_tile_region(*ibuf, x_tile, y_tile));
             changed = true;
           }
           i += 1;
@@ -1024,6 +1027,10 @@ static void image_undosys_step_decode(
   if (us->step.is_applied) {
     uhandle_restore_list(&us->handles, false, RestoreMode::FullUpdateChanged);
   }
+
+  /* BFA - paint layers spike: undo tiles are keyed by the layer image, so the flat image of a
+   * layered images using a restored layer are re-blended, only over the restored tiles. */
+  ed::image_layers::flush_restored(bmain);
 
   if (us->paint_mode == PaintMode::Texture3D) {
     ed::object::mode_set_ex(C, OB_MODE_TEXTURE_PAINT, false, nullptr);

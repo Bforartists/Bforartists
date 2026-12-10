@@ -97,6 +97,8 @@ void IMAGE_OT_clear_render_border(wmOperatorType *ot);
 void IMAGE_OT_tile_add(wmOperatorType *ot);
 void IMAGE_OT_tile_remove(wmOperatorType *ot);
 void IMAGE_OT_tile_fill(wmOperatorType *ot);
+/* BFA - paint layers spike */
+void IMAGE_OT_bfa_layers_flatten(wmOperatorType *ot);
 
 /**
  * Gets active viewer user.

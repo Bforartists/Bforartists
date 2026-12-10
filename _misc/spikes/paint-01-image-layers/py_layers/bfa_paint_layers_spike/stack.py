@@ -1,0 +1,486 @@
+"""Layer stack logic for the spike, one module, no UI. Follows ../../FORMAT.md (version 1).
+
+The stack lives in flat["bfa_paint"] (custom properties). All functions take the flat Image.
+Findings from the data model tests that shaped this file (see test_datamodel.py):
+  * the flat image needs a fake user, else it is not saved (and its layers go with it);
+  * generated, unpacked, painted images lose their pixels on save -> pack_all() runs in save_pre;
+  * Image.copy() of a generated, painted image loses the pixels -> layers are cloned through pixels;
+  * flat.copy() shares the layer images -> duplicate_flat() clones them;
+  * alpha follows the buffer: float buffers premultiplied, byte straight (FORMAT.md). Float images are
+    kept at alpha_mode PREMUL, or every pack/save/reload multiplies colour by alpha again;
+  * an image that other things still use (another stack, a material) is only unlinked, never deleted;
+  * linked (library) flats and layers are never modified.
+"""
+import zlib
+import numpy as np
+import bpy
+
+from . import blend_np
+
+KEY = "bfa_paint"
+VERSION = 1
+MIX, ADD, MUL = blend_np.MIX, blend_np.ADD, blend_np.MUL
+BLEND_ITEMS = [
+    (str(MIX), "Mix", "Normal, straight over"),
+    (str(ADD), "Add", "Add to the layers below"),
+    (str(MUL), "Multiply", "Multiply with the layers below"),
+]
+DEFAULTS = {"name": "Layer", "visible": 1, "locked": 0, "opacity": 1.0, "blend": MIX,
+            "reference": 0, "offset_x": 0, "offset_y": 0}
+
+
+class StackError(Exception):
+    pass
+
+
+# ----------------------------------------------------------------------------- reading
+
+def is_layered(flat):
+    return flat is not None and KEY in flat and "layers" in flat[KEY]
+
+
+def keys(flat):
+    return sorted(flat[KEY]["layers"].keys())
+
+
+def count(flat):
+    return len(flat[KEY]["layers"]) if is_layered(flat) else 0
+
+
+class Layer:
+    """View on one layer group. Attribute writes go straight to the custom properties."""
+    __slots__ = ("flat", "index", "key")
+
+    def __init__(self, flat, index, key):
+        self.flat, self.index, self.key = flat, index, key
+
+    @property
+    def group(self):
+        return self.flat[KEY]["layers"][self.key]
+
+    @property
+    def image(self):
+        return self.group.get("image")
+
+    def __getattr__(self, n):
+        if n in DEFAULTS:
+            return self.group.get(n, DEFAULTS[n])
+        raise AttributeError(n)
+
+    def set(self, **kw):
+        g = self.group
+        for k, v in kw.items():
+            g[k] = v
+
+
+def layers(flat):
+    """Iterate Layer views, bottom first."""
+    if not is_layered(flat):
+        return
+    for i, k in enumerate(keys(flat)):
+        yield Layer(flat, i, k)
+
+
+def layer(flat, i):
+    ks = keys(flat)
+    if not 0 <= i < len(ks):
+        raise StackError("no layer %d" % i)
+    return Layer(flat, i, ks[i])
+
+
+def active_index(flat):
+    return min(max(int(flat[KEY].get("active", 0)), 0), count(flat) - 1)
+
+
+def active_layer(flat):
+    return layer(flat, active_index(flat)) if is_layered(flat) else None
+
+
+def owner_of(img):
+    """The flat image whose stack uses img as a layer (scan, no back pointer: a back pointer would
+    be a second user and a reference cycle)."""
+    if img is None:
+        return None
+    for f in bpy.data.images:
+        if f is not img and is_layered(f):
+            for L in layers(f):
+                if L.image == img:
+                    return f
+    return None
+
+
+def signature(flat):
+    """Cheap value that changes whenever anything the UI mirrors changes."""
+    if not is_layered(flat):
+        return None
+    return (flat.name, active_index(flat), tuple(
+        (L.key, L.image.name if L.image else None, L.name, L.visible, L.locked, round(L.opacity, 4), L.blend, L.reference)
+        for L in layers(flat)))
+
+
+# ----------------------------------------------------------------------------- pixels
+
+def get_pixels(img):
+    w, h = img.size
+    a = np.empty(w * h * 4, np.float32)
+    img.pixels.foreach_get(a)
+    return a.reshape(h, w, 4)
+
+
+def set_pixels(img, arr):
+    img.pixels.foreach_set(np.ascontiguousarray(arr, np.float32).ravel())
+    img.update()
+
+
+def checksum(img):
+    return zlib.adler32(get_pixels(img))
+
+
+def is_linear(img):
+    """Float buffers hold scene-linear values; byte buffers hold what their colour space says."""
+    return img.is_float or img.colorspace_settings.name.startswith("Linear")
+
+
+def convert_pixels(px, src, dst):
+    """Pixels read from image `src` (its own alpha and colour convention) expressed in the convention of
+    image `dst`: float = premultiplied linear, byte = straight in the byte image's colour space."""
+    out = px
+    if src.is_float:
+        out = blend_np.unpremultiply(out)           # to straight
+    else:
+        out = out.copy()
+    if is_linear(src) != is_linear(dst):
+        f = blend_np.srgb_to_linear if is_linear(dst) else blend_np.linear_to_srgb
+        out[..., :3] = f(np.clip(out[..., :3], 0, None))
+    if dst.is_float:
+        out = blend_np.premultiply(out)
+    return out
+
+
+def _new_image(flat, name, pixels=None):
+    w, h = flat.size
+    img = bpy.data.images.new("%s.%s" % (flat.name, name), w, h, alpha=True, float_buffer=flat.is_float)
+    # Assign only when different: merely writing colorspace_settings.name (even the same value) makes a global
+    # undo throw away the pixels of an unpacked generated image (measured, see test_undo_stack.py).
+    if img.colorspace_settings.name != flat.colorspace_settings.name:
+        img.colorspace_settings.name = flat.colorspace_settings.name
+    # float buffers are premultiplied: PREMUL stops pack/save/reload multiplying by alpha again
+    want = 'PREMUL' if flat.is_float else 'STRAIGHT'
+    if img.alpha_mode != want:
+        img.alpha_mode = want
+    if pixels is None:
+        pixels = np.zeros((h, w, 4), np.float32)   # images.new() fills opaque black, layers start transparent
+    set_pixels(img, pixels)
+    return img
+
+
+def _unique_name(flat, base):
+    names = {L.name for L in layers(flat)}
+    if base not in names:
+        return base
+    n = 1
+    while "%s %d" % (base, n) in names:
+        n += 1
+    return "%s %d" % (base, n)
+
+
+# ----------------------------------------------------------------------------- writing
+
+def _entries(flat):
+    return [dict(L.group) for L in layers(flat)]
+
+
+def _write(flat, entries, active):
+    grp = {}
+    for i, e in enumerate(entries):
+        d = dict(DEFAULTS)
+        d.update(e)
+        grp["L%03d" % i] = d
+    flat[KEY] = {"version": VERSION, "active": int(min(max(active, 0), len(entries) - 1)),
+                 "count": len(entries), "layers": grp}
+
+
+def make_layered(flat, base_name="Background"):
+    """Turn a plain image into a layered one: layer 0 = copy of the flat pixels."""
+    if is_layered(flat):
+        return flat
+    if flat.size[0] == 0:
+        raise StackError("image has no pixels")
+    if flat.library is not None:
+        raise StackError("image is linked from a library file")
+    if flat.is_float:
+        flat.alpha_mode = 'PREMUL'       # see _new_image
+    flat.use_fake_user = True            # rule: else the flat is not saved
+    img = _new_image(flat, base_name, get_pixels(flat))
+    _write(flat, [{"image": img, "name": base_name}], 0)
+    return flat
+
+
+def make_plain(flat, flatten_first=True):
+    if not is_layered(flat):
+        return
+    _need(flat)
+    if flatten_first:
+        flatten(flat)
+    imgs = [L.image for L in layers(flat) if L.image]
+    del flat[KEY]
+    for im in imgs:
+        _release(im)
+
+
+def _release(img):
+    """After a layer's pointer was dropped: delete the image only if nothing else uses it (another
+    stack, a material, a fake user). Otherwise it is just unlinked."""
+    if img is not None and img.users == 0:
+        bpy.data.images.remove(img)
+
+
+def add_layer(flat, name=None, pixels=None, image=None, index=None):
+    """New layer above the active one (or at `index`). `image` adopts an existing image of the right size."""
+    _need(flat)
+    name = _unique_name(flat, name or "Layer")
+    if image is None:
+        image = _new_image(flat, name, pixels)
+    else:
+        _check_compatible(flat, image)
+    ents = _entries(flat)
+    at = active_index(flat) + 1 if index is None else index
+    ents.insert(at, {"image": image, "name": name})
+    _write(flat, ents, at)
+    return layer(flat, at)
+
+
+def duplicate_layer(flat, i):
+    _need(flat)
+    src = layer(flat, i)
+    ents = _entries(flat)
+    e = dict(ents[i])
+    e["name"] = _unique_name(flat, src.name + " copy")
+    e["image"] = _new_image(flat, e["name"], get_pixels(src.image))
+    ents.insert(i + 1, e)
+    _write(flat, ents, i + 1)
+    return layer(flat, i + 1)
+
+
+def remove_layer(flat, i):
+    _need(flat)
+    if count(flat) <= 1:
+        raise StackError("cannot delete the last layer, use Make Plain")
+    L = layer(flat, i)
+    if L.locked:
+        raise StackError("layer is locked")
+    ents = _entries(flat)
+    img = ents.pop(i)["image"]
+    act = active_index(flat)
+    act = act - 1 if act >= i and act > 0 else act
+    _write(flat, ents, act)
+    _release(img)
+
+
+def move_layer(flat, i, delta):
+    _need(flat)
+    j = i + delta
+    if not 0 <= j < count(flat):
+        return False
+    ents = _entries(flat)
+    ents[i], ents[j] = ents[j], ents[i]
+    act = active_index(flat)
+    act = j if act == i else i if act == j else act
+    _write(flat, ents, act)
+    return True
+
+
+def set_active(flat, i):
+    _need(flat)
+    flat[KEY]["active"] = min(max(int(i), 0), count(flat) - 1)
+
+
+def _visible_below(flat, i):
+    return any(L.visible and not L.reference and L.image for L in layers(flat) if L.index < i)
+
+
+def merge_down(flat, i):
+    """Blend layer i into the layer below. The flat picture stays exactly the same, or the merge is
+    refused: the lower layer's own opacity is baked in first (and its opacity set to 1), a hidden or
+    reference layer on either side, or a lower layer / upper layer whose blend mode is not Mix while
+    visible layers exist below, cannot be merged without changing the picture."""
+    _need(flat)
+    if i <= 0:
+        raise StackError("nothing below")
+    top, low = layer(flat, i), layer(flat, i - 1)
+    if low.locked:
+        raise StackError("layer below is locked")
+    if not top.visible or top.reference or not low.visible or low.reference:
+        raise StackError("merge needs two visible, non-reference layers")
+    if (low.blend != MIX or top.blend != MIX) and _visible_below(flat, i - 1):
+        raise StackError("blend mode is not Mix and there are visible layers below: merging would change the picture")
+    h, w = flat.size[1], flat.size[0]
+    pm = flat.is_float
+    res = blend_np.flatten([
+        {"px": get_pixels(low.image), "opacity": low.opacity, "blend": low.blend},       # bake own opacity
+        {"px": get_pixels(top.image), "opacity": top.opacity, "blend": top.blend}], (h, w), premul=pm)
+    set_pixels(low.image, res)
+    ents = _entries(flat)
+    ents[i - 1]["opacity"] = 1.0
+    if low.blend != MIX:                 # only reachable when nothing visible is below: Mix is identical
+        ents[i - 1]["blend"] = MIX
+    gone = ents.pop(i)["image"]
+    _write(flat, ents, i - 1)
+    _release(gone)
+
+
+def duplicate_flat(flat):
+    """flat.copy() would share the layer images; this clones them."""
+    cp = flat.copy()
+    if not is_layered(flat):
+        return cp
+    cp.use_fake_user = True
+    ents = []
+    for L in layers(flat):
+        e = dict(L.group)
+        e["image"] = _new_image(cp, L.name, get_pixels(L.image))
+        ents.append(e)
+    _write(cp, ents, active_index(flat))
+    return cp
+
+
+# ----------------------------------------------------------------------------- flatten
+
+def flatten(flat, rect=None, cache=None):
+    """Composite visible, non-reference layers into the flat image. rect = (x0, y0, x1, y1) pixels,
+    row 0 at the bottom like Image.pixels. cache: dict image name -> ndarray, reused when given
+    (the caller keeps it valid). Returns the result array of the region."""
+    _need(flat)
+    w, h = flat.size
+    ls = []
+    for L in layers(flat):
+        img = L.image
+        if img is None or not L.visible or L.reference:
+            continue
+        if tuple(img.size) != (w, h):
+            raise StackError("layer '%s' differs in size from the flat image (v1 refuses)" % L.name)
+        if cache is not None and img.name in cache:
+            px = cache[img.name]
+        else:
+            px = get_pixels(img)
+            if cache is not None:
+                cache[img.name] = px
+        ls.append({"px": px, "opacity": L.opacity, "blend": L.blend})
+    res = blend_np.flatten(ls, (h, w), rect, premul=flat.is_float)
+    if not flat.is_float:
+        np.clip(res, 0.0, 1.0, out=res)
+    if rect is None:
+        set_pixels(flat, res)
+    else:
+        x0, y0, x1, y1 = rect
+        full = get_pixels(flat)       # no partial write exists in the Python API: whole get + whole set
+        full[y0:y1, x0:x1] = res
+        set_pixels(flat, full)
+    return res
+
+
+def _check_compatible(flat, img):
+    if tuple(img.size) != tuple(flat.size) or img.is_float != flat.is_float:
+        raise StackError("image must have the same size and float/byte type as the flat image (v1)")
+
+
+def _need(flat):
+    if not is_layered(flat):
+        raise StackError("image is not layered")
+    r = linked_reason(flat)
+    if r:
+        raise StackError(r)
+
+
+def linked_reason(flat):
+    """Why this flat image must not be edited, or None. Linked data cannot be written or saved."""
+    if flat is None:
+        return None
+    if flat.library is not None:
+        return "image is linked from a library file, make it local first"
+    if is_layered(flat):
+        for L in layers(flat):
+            if L.image is not None and L.image.library is not None:
+                return "layer '%s' is linked from a library file" % L.name
+    return None
+
+
+# ----------------------------------------------------------------------------- bringing images in
+
+def fit_pixels(src_px, canvas_wh, mode="FIT", premul=False):
+    """Resample src (h, w, 4) float into the canvas (cw, ch). FIT keeps aspect ratio and centres
+    (transparent bars), FILL stretches. Uses Image.scale-free numpy bilinear resize, so no extra
+    datablock is needed."""
+    cw, ch = canvas_wh
+    sh, sw = src_px.shape[:2]
+    if (sw, sh) == (cw, ch):
+        return src_px
+    if mode == "FIT":
+        s = min(cw / sw, ch / sh)
+        nw, nh = max(1, round(sw * s)), max(1, round(sh * s))
+    else:
+        nw, nh = cw, ch
+    out = _resize_bilinear(src_px, nw, nh, premul)
+    if (nw, nh) == (cw, ch):
+        return out
+    canvas = np.zeros((ch, cw, 4), np.float32)
+    ox, oy = (cw - nw) // 2, (ch - nh) // 2
+    canvas[oy:oy + nh, ox:ox + nw] = out
+    return canvas
+
+
+def _resize_bilinear(a, nw, nh, premul=False):
+    h, w = a.shape[:2]
+    # interpolate premultiplied so transparent texels do not bleed colour (never twice)
+    p = a if premul else blend_np.premultiply(a)
+    ys = (np.arange(nh) + 0.5) * h / nh - 0.5
+    xs = (np.arange(nw) + 0.5) * w / nw - 0.5
+    y0 = np.clip(np.floor(ys).astype(int), 0, h - 1); y1 = np.clip(y0 + 1, 0, h - 1)
+    x0 = np.clip(np.floor(xs).astype(int), 0, w - 1); x1 = np.clip(x0 + 1, 0, w - 1)
+    fy = np.clip(ys - y0, 0, 1)[:, None, None].astype(np.float32)
+    fx = np.clip(xs - x0, 0, 1)[None, :, None].astype(np.float32)
+    top = p[y0][:, x0] * (1 - fx) + p[y0][:, x1] * fx
+    bot = p[y1][:, x0] * (1 - fx) + p[y1][:, x1] * fx
+    o = top * (1 - fy) + bot * fy
+    return o if premul else blend_np.unpremultiply(o)
+
+
+def layer_from_image(flat, src, name=None, mode="FIT", remove_src=False):
+    """Wrap any image as a new layer on top of the active one. Resampled to the canvas if sizes differ."""
+    _need(flat)
+    px = fit_pixels(convert_pixels(get_pixels(src), src, flat), tuple(flat.size), mode, premul=flat.is_float)
+    lay = add_layer(flat, name or src.name, pixels=px)
+    if remove_src and src.users <= 1:
+        bpy.data.images.remove(src)
+    return lay
+
+
+def add_image_file(flat, filepath, mode="FIT"):
+    import os
+    src = bpy.data.images.load(filepath, check_existing=False)
+    try:
+        src.pixels[0]               # force load
+        return layer_from_image(flat, src, os.path.splitext(os.path.basename(filepath))[0], mode)
+    finally:
+        bpy.data.images.remove(src)
+
+
+# ----------------------------------------------------------------------------- saving rules
+
+def pack_all(flat, only_if_needed=True):
+    """Generated or dirty images lose their pixels on save unless packed. Returns number packed.
+    An external FILE image that is not packed (a flat or layer that is a file on disk) is never packed
+    here: packing would turn a file reference into a copy inside the .blend."""
+    n = 0
+    if not is_layered(flat) or linked_reason(flat):
+        return 0
+    imgs = [flat] + [L.image for L in layers(flat) if L.image]
+    for im in imgs:
+        if not im.size[0] or im.library is not None:
+            continue
+        if im.source == 'FILE' and im.packed_file is None:
+            continue
+        if im.source in {'GENERATED', 'FILE'} and (not only_if_needed or im.is_dirty or im.packed_file is None):
+            im.pack()
+            n += 1
+    return n

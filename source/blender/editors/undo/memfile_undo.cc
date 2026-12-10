@@ -34,6 +34,8 @@
 #include "WM_api.hh"
 #include "WM_types.hh"
 
+#include "ED_image_bfa_layers.hh"
+#include "ED_image_bfa_layers.hh"
 #include "ED_render.hh"
 #include "ED_undo.hh"
 #include "ED_util.hh"
@@ -204,6 +206,10 @@ static void memfile_undosys_step_decode(
   /* bmain has been freed. */
   bmain = CTX_data_main(C);
   ED_editors_init_for_undo(bmain);
+
+  /* BFA - paint layers spike: layer properties (opacity, visibility...) live in the memfile but the
+   * flat image pixels do not, so re-blend every layered image after a memfile undo or redo. */
+  ed::image_layers::reflatten_all(bmain);
 
   /* Cancelled preview jobs set this on the old bmain, carry it over to
    * restart previews that were interrupted. */

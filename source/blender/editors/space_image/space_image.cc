@@ -240,6 +240,8 @@ static void image_operatortypes()
 
   WM_operatortype_append(IMAGE_OT_new);
   WM_operatortype_append(IMAGE_OT_open);
+  /* BFA - paint layers spike: flatten operator. */
+  WM_operatortype_append(IMAGE_OT_bfa_layers_flatten);
   WM_operatortype_append(IMAGE_OT_file_browse);
   WM_operatortype_append(IMAGE_OT_match_movie_length);
   WM_operatortype_append(IMAGE_OT_replace);
