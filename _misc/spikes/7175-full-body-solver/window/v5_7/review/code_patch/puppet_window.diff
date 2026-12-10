@@ -1,0 +1,21 @@
+--- ../code/puppet_window.py	2026-12-09 16:48:33.058223000 -0500
++++ code_patch/code/puppet_window.py	2026-12-09 17:36:14.237817500 -0500
+@@ -141,7 +141,7 @@
+         """one mouse move of a surface drag. T = the mouse ray's point on the drag plane (scene units, solver frame). Everything the kit has to be told comes out of V57.surface_drag_target(), the one function that kit v6's grab point replaces"""
+         g = self.surf
+         if mode != self.surf_mode and self.surf_mode is not None and self.surf_res is not None and g.kind == "rot":  # V57 (A2): the mode changed in the middle of the drag: the held point stays where the last target put it (no jump)
+-            g.rebase(self.surf_res["rot"][1], self.surf_res["Rm"])
++            g.rebase(self.surf_res["rot"][1], self.surf_res["Rm"], T)  # RV57 (finding A2): the mouse point at the switch
+         res = V57.surface_drag_target(g, T, mode); self.surf_mode = mode; self.surf_res = res; self.surf_angles.append(res["angle_deg"])
+         sess = self.sess; R = self.core.R
+         if res.get("pin") is not None and getattr(self, "surf_pin", None) is not None:  # V57 (A2): the lever child's moving pin (solver frame: scene units + the press offset of the joint, then puppet units)
+@@ -258,6 +258,9 @@
+         self.default_budget_ms = self.budget_ms; self.carry_mode = "rigid"; self.release_cap_ms = pp.RELEASE_CAP_MS; self.last_release = None  # M53
+         self.tracks = {}; self.last_bake = None; self.hold_report = []; _orig_fc = self.R._fcurves; self.R._fcurves = lambda: [fc for fc in _orig_fc() if not (fc.data_path.startswith('["' + V57.PROP_PREFIX) or ('constraints["' + V57.HOLD_CON) in fc.data_path)]  # V57 (B1): the kit counts / lists the rig's curves for its own keying rules; the pin-range properties are not rig controls and must not change them
+         self.skin = V57.SkinMap(self.R); self.hover_sec = None; self.sec_draw = V57.SectionDraw(); self.sec_err = None  # V57 (A1): mesh sections (weights per joint, BVH, the GPU batches)
++        try:  # RV57 (finding B3): the pin ranges saved in the file come back when the tool starts on it (they were overwritten by the empty set, and the next switch deleted their Dope Sheet keys)
++            _t = bpy.data.objects[self.R.map["armature"]].get(PINS_KEY); _d = json.loads(_t) if _t else {}; V57.tracks_load(self, _d.get("tracks")); V57.apply_frame(self)
++        except Exception as e: print("puppet ranges at start:", repr(e))
+         self.set_solver(solver); self.init_snap = self.snap_all(); self.ready = True; self.dirty = True; self.save_pins(); return self  # V54: the (empty) pin set is stored, so the first undo step has it
+ 
+     def set_solver(self, name):  # W5, M52

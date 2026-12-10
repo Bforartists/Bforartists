@@ -1,0 +1,88 @@
+{
+ "kind": "rigify",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "code": "<work>/kit/v5_2/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "320406f1c742ed3e",
+ "budget": [
+  {
+   "case": "chest | feet",
+   "jump_mm": 100,
+   "first_call_ms": 26.2,
+   "pending_after_first": true,
+   "settle_calls": 1,
+   "settle_ms_max": 42.0,
+   "all_calls_max_ms": 42.0,
+   "total_ms": 68.3,
+   "worst_shown_ratio": 1.0,
+   "settled_vs_40moves_mm": 18.986,
+   "miss_settled_mm": 7.1,
+   "miss_40moves_mm": 21.72,
+   "substeps": 3
+  },
+  {
+   "case": "chest | feet",
+   "jump_mm": 200,
+   "first_call_ms": 26.1,
+   "pending_after_first": true,
+   "settle_calls": 4,
+   "settle_ms_max": 39.4,
+   "all_calls_max_ms": 39.4,
+   "total_ms": 146.7,
+   "worst_shown_ratio": 1.0,
+   "settled_vs_40moves_mm": 62.674,
+   "miss_settled_mm": 26.38,
+   "miss_40moves_mm": 71.22,
+   "substeps": 6
+  },
+  {
+   "case": "chest | feet",
+   "jump_mm": 300,
+   "first_call_ms": 26.3,
+   "pending_after_first": true,
+   "settle_calls": 7,
+   "settle_ms_max": 40.8,
+   "all_calls_max_ms": 40.8,
+   "total_ms": 236.7,
+   "worst_shown_ratio": 1.0,
+   "settled_vs_40moves_mm": 191.269,
+   "miss_settled_mm": 56.36,
+   "miss_40moves_mm": 209.39,
+   "substeps": 9
+  },
+  {
+   "case": "chest | feet",
+   "jump_mm": 450,
+   "first_call_ms": 26.4,
+   "pending_after_first": true,
+   "settle_calls": 11,
+   "settle_ms_max": 41.9,
+   "all_calls_max_ms": 41.9,
+   "total_ms": 384.2,
+   "worst_shown_ratio": 1.0,
+   "settled_vs_40moves_mm": 307.04,
+   "miss_settled_mm": 119.29,
+   "miss_40moves_mm": 356.65,
+   "substeps": 13
+  },
+  {
+   "case": "chest | feet",
+   "jump_mm": 600,
+   "first_call_ms": 25.6,
+   "pending_after_first": true,
+   "settle_calls": 15,
+   "settle_ms_max": 56.2,
+   "all_calls_max_ms": 56.2,
+   "total_ms": 554.6,
+   "worst_shown_ratio": 1.0,
+   "settled_vs_40moves_mm": 355.799,
+   "miss_settled_mm": 200.71,
+   "miss_40moves_mm": 458.88,
+   "substeps": 17
+  }
+ ],
+ "seconds": {
+  "budget": 7.7
+ }
+}

@@ -1,0 +1,12 @@
+{
+ "kind": "plain",
+ "K": 1.0,
+ "height_m": 1.8539999276399612,
+ "code": "<work>/kit/v5_2/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "4e87e0521aa66481",
+ "dbg": 1,
+ "seconds": {
+  "dbg": 1.8
+ }
+}

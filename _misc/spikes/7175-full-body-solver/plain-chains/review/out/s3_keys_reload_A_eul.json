@@ -1,0 +1,33 @@
+{
+ "subject": "A",
+ "variant": "eul",
+ "texts": 0,
+ "drivers": 0,
+ "constraints": 0,
+ "autoexec": false,
+ "joint_max_diff_mm": 0.0,
+ "mesh_max_diff_mm": 0.0,
+ "by_frame_mesh_mm": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ]
+}

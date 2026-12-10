@@ -1,0 +1,56 @@
+{
+ "name": "rigcreator",
+ "launch": "<work>/window/v5_4/review/tmp/launch/rigcreator/launch.json",
+ "blend_open": "<work>/window/v5_4\\review\\rigs\\variety_rigcreator.blend",
+ "keys": [
+  "armature",
+  "blend",
+  "map",
+  "notes"
+ ],
+ "map": "<work>/variety/rigcreator/maps/rc_read.json",
+ "armature": "RC RIG BIPED Light",
+ "fk_start": false,
+ "notes_chars": 1320,
+ "notes_lines_total": 13,
+ "notes_lines_shown": 6,
+ "notes_chars_shown": 651,
+ "notes_cut_after": "t forward (step), put the hand around a pinned elbow. Know before you start: (1)",
+ "libraries": [],
+ "images_relative": [],
+ "texts_registering": [],
+ "armatures": [
+  "RC RIG BIPED Light"
+ ],
+ "map_format": 2,
+ "map_armature": "RC RIG BIPED Light",
+ "map_pins_default": [
+  "foot_L",
+  "foot_R"
+ ],
+ "armature_found": true,
+ "prepare": "ok",
+ "prepare_info": {
+  "tool": true,
+  "kind": "custom",
+  "armature": "RC RIG BIPED Light",
+  "mode_now": "POSE",
+  "map": "<work>/variety/rigcreator/maps/rc_read.json",
+  "joints": 27
+ },
+ "joints": 27,
+ "pins_at_start": [],
+ "mode": "POSE",
+ "drag": {
+  "joint": "toe_end_L",
+  "moved_mm": 79.89607744600848,
+  "root_pinned_moved_mm": 0.0,
+  "unfollowed": []
+ },
+ "undo": {
+  "pose_back_mm": 0.0,
+  "pins_after_undo": [
+   "hips"
+  ]
+ }
+}

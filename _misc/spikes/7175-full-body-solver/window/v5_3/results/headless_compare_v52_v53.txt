@@ -1,0 +1,179 @@
+rig | item | v5.2 | v5.3 | change
+plain | 1_toggles_do_not_move/joint_mm | 0 | 0 | same
+plain | 2_pins_across_three_drags/worst_pin_mm | 1.28 | 1.25 | same
+plain | 2_pins_across_three_drags/worst_rot_deg | 0 | 0 | same
+plain | 2b_pin_placed_after_drag_held_mm | 0.0148 | 0.0148 | same
+plain | 3_cancel_restores/worst_channel_abs | 0 | 0 | same
+plain | 3_cancel_restores/worst_joint_mm | 0 | 0 | same
+plain | 3b_cancel_while_pending/worst_joint_mm | 0 | 0 | same
+plain | 3b_cancel_while_pending/all_were_pending | True | True | 
+plain | 8_worst_rig_moved_by_the_switch_itself_mm | 0 | 0 | same
+plain | 8_worst_toggled_joint_jump_mm | 0.00835 | 0.0352 | worse
+plain | 8_worst_any_joint_jump_mm | 10.3 | 10.2 | same
+plain | 9_pin_across_undo/pinned_hand_after_next_drag_vs_captured_mm | 0.231 | 0.231 | same
+plain | 10_worst_return_error_mm | 0.00247 | 0.00177 | better
+plain | 14_step_ms_all/median | 19.7 | 11.5 | better
+plain | 14_step_ms_all/p95 | 30.6 | 25.1 | better
+plain | 14_step_ms_all/worst | 33.4 | 44.1 | worse
+plain | 7_step_ms_headless_pin_hips_hand_drag/median | 16.9 | 9.78 | better
+plain | 7_step_ms_headless_pin_hips_hand_drag/worst | 30.9 | 16.5 | better
+plain | 14_erratic_300/hand_R/step_median_ms | 21.9 | 13.4 | better
+plain | 14_erratic_300/hand_R/step_p95_ms | 32 | 29.3 | better
+plain | 14_erratic_300/hand_R/step_worst_ms | 33.4 | 39.9 | worse
+plain | 14_erratic_300/hand_R/settle_ticks_at_end | 6 | 0 | better
+plain | 14_erratic_300/hand_R/pops_gt_5x_mouse_and_3mm | 0 | 0 | same
+plain | 14_erratic_300/hand_R/worst_jump_mm | 110 | 134 | worse
+plain | 14_erratic_300/hips/step_median_ms | 4.27 | 4.27 | same
+plain | 14_erratic_300/hips/step_p95_ms | 7.13 | 7.17 | same
+plain | 14_erratic_300/hips/step_worst_ms | 9.4 | 9.77 | same
+plain | 14_erratic_300/hips/settle_ticks_at_end | 1 | 0 | better
+plain | 14_erratic_300/hips/pops_gt_5x_mouse_and_3mm | 0 | 0 | same
+plain | 14_erratic_300/hips/worst_jump_mm | 79.7 | 79.7 | same
+plain | 14_erratic_300/foot_L/step_median_ms | 17.6 | 9.67 | better
+plain | 14_erratic_300/foot_L/step_p95_ms | 30 | 22.6 | better
+plain | 14_erratic_300/foot_L/step_worst_ms | 30.8 | 40.2 | worse
+plain | 14_erratic_300/foot_L/settle_ticks_at_end | 1 | 0 | better
+plain | 14_erratic_300/foot_L/pops_gt_5x_mouse_and_3mm | 1 | 0 | better
+plain | 14_erratic_300/foot_L/worst_jump_mm | 85.5 | 110 | worse
+plain | 14_erratic_300/chest/step_median_ms | 8.05 | 5.85 | better
+plain | 14_erratic_300/chest/step_p95_ms | 15.1 | 10.3 | better
+plain | 14_erratic_300/chest/step_worst_ms | 18.2 | 13.9 | better
+plain | 14_erratic_300/chest/settle_ticks_at_end | 1 | 0 | better
+plain | 14_erratic_300/chest/pops_gt_5x_mouse_and_3mm | 0 | 0 | same
+plain | 14_erratic_300/chest/worst_jump_mm | 76.8 | 76.8 | same
+plain | 14_erratic_300/hand_R hips pinned/step_median_ms | 22.2 | 13.4 | better
+plain | 14_erratic_300/hand_R hips pinned/step_p95_ms | 32.2 | 27.6 | better
+plain | 14_erratic_300/hand_R hips pinned/step_worst_ms | 32.6 | 39.8 | worse
+plain | 14_erratic_300/hand_R hips pinned/settle_ticks_at_end | 6 | 0 | better
+plain | 14_erratic_300/hand_R hips pinned/pops_gt_5x_mouse_and_3mm | 1 | 0 | better
+plain | 14_erratic_300/hand_R hips pinned/worst_jump_mm | 98.9 | 131 | worse
+plain | 14_erratic_300/hips feet pinned/step_median_ms | 26.3 | 17 | better
+plain | 14_erratic_300/hips feet pinned/step_p95_ms | 31.2 | 31.2 | same
+plain | 14_erratic_300/hips feet pinned/step_worst_ms | 32.6 | 44.1 | worse
+plain | 14_erratic_300/hips feet pinned/settle_ticks_at_end | 20 | 1 | better
+plain | 14_erratic_300/hips feet pinned/pops_gt_5x_mouse_and_3mm | 0 | 0 | same
+plain | 14_erratic_300/hips feet pinned/worst_jump_mm | 99.4 | 112 | worse
+plain | 11_flick_tick_by_tick/hand_R 600 mm free/n_ticks | 20 | 6 | better
+plain | 11_flick_tick_by_tick/hand_R 600 mm free/step_ms | 25.9 | 36.4 | worse
+plain | 11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_worst | 32.2 | 37.7 | worse
+plain | 11_flick_tick_by_tick/hand_R 600 mm free/worst_joint_jump_any_event_mm | 74.1 | 111 | worse
+plain | 11_flick_tick_by_tick/hand_R 600 mm free/final_miss_mm | 8 | 7.8 | same
+plain | 11_flick_tick_by_tick/foot_R 600 mm free/n_ticks | 2 | 1 | better
+plain | 11_flick_tick_by_tick/foot_R 600 mm free/step_ms | 23.7 | 40.5 | worse
+plain | 11_flick_tick_by_tick/foot_R 600 mm free/tick_ms_worst | 24.7 | 28 | worse
+plain | 11_flick_tick_by_tick/foot_R 600 mm free/worst_joint_jump_any_event_mm | 280 | 441 | worse
+plain | 11_flick_tick_by_tick/foot_R 600 mm free/final_miss_mm | 0.8 | 0.8 | same
+plain | 11_flick_tick_by_tick/hips 600 mm free/n_ticks | 1 | 1 | same
+plain | 11_flick_tick_by_tick/hips 600 mm free/step_ms | 25.2 | 40.7 | worse
+plain | 11_flick_tick_by_tick/hips 600 mm free/tick_ms_worst | 22.7 | 7.1 | better
+plain | 11_flick_tick_by_tick/hips 600 mm free/worst_joint_jump_any_event_mm | 334 | 556 | worse
+plain | 11_flick_tick_by_tick/hips 600 mm free/final_miss_mm | 0 | 0 | same
+plain | 11_flick_tick_by_tick/hand_R 600 mm hips pinned/n_ticks | 24 | 6 | better
+plain | 11_flick_tick_by_tick/hand_R 600 mm hips pinned/step_ms | 26.6 | 34.1 | worse
+plain | 11_flick_tick_by_tick/hand_R 600 mm hips pinned/tick_ms_worst | 30.6 | 44.3 | worse
+plain | 11_flick_tick_by_tick/hand_R 600 mm hips pinned/worst_joint_jump_any_event_mm | 74.1 | 111 | worse
+plain | 11_flick_tick_by_tick/hand_R 600 mm hips pinned/final_miss_mm | 53.8 | 54.3 | same
+plain | 11_flick_tick_by_tick/hand_R 1200 mm free/n_ticks | 39 | 10 | better
+plain | 11_flick_tick_by_tick/hand_R 1200 mm free/step_ms | 25.8 | 35.1 | worse
+plain | 11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_worst | 31.8 | 42.7 | worse
+plain | 11_flick_tick_by_tick/hand_R 1200 mm free/worst_joint_jump_any_event_mm | 74.1 | 143 | worse
+plain | 11_flick_tick_by_tick/hand_R 1200 mm free/final_miss_mm | 32.5 | 33.2 | same
+plain | 12_far_target_release/hand_R 1.0 heights/first_step_ms | 26.2 | 36.1 | worse
+plain | 12_far_target_release/hand_R 1.0 heights/release_ms | 1.14e+03 | 256 | better
+plain | 12_far_target_release/hand_R 2.5 heights/first_step_ms | 26 | 36 | worse
+plain | 12_far_target_release/hand_R 2.5 heights/release_ms | 2.3e+03 | 258 | better
+plain | 12_far_target_release/hand_R 5.0 heights/first_step_ms | 26.4 | 38 | worse
+plain | 12_far_target_release/hand_R 5.0 heights/release_ms | 3.68e+03 | 257 | better
+plain | 10_out_and_back_joint_mm/hand_R free | 0.000805 | 0.000123 | better
+plain | 10_out_and_back_joint_mm/hand_R flick | 0 | 0 | same
+plain | 10_out_and_back_joint_mm/hand_R hips pinned | 0 | 0.00168 | worse
+plain | 10_out_and_back_joint_mm/hips feet pinned | 0.000658 | 0.000686 | same
+rigify | 1_toggles_do_not_move/joint_mm | 0 | 0 | same
+rigify | 2_pins_across_three_drags/worst_pin_mm | 0.943 | 0.944 | same
+rigify | 2_pins_across_three_drags/worst_rot_deg | 0 | 0 | same
+rigify | 2b_pin_placed_after_drag_held_mm | 0.00543 | 0.00524 | same
+rigify | 3_cancel_restores/worst_channel_abs | 0 | 0 | same
+rigify | 3_cancel_restores/worst_joint_mm | 0.000495 | 0.00048 | same
+rigify | 3b_cancel_while_pending/worst_joint_mm | 0 | 0 | same
+rigify | 3b_cancel_while_pending/all_were_pending | True | False | 
+rigify | 8_worst_rig_moved_by_the_switch_itself_mm | 0 | 0 | same
+rigify | 8_worst_toggled_joint_jump_mm | 0.0329 | 0.052 | worse
+rigify | 8_worst_any_joint_jump_mm | 12.4 | 11.8 | same
+rigify | 9_pin_across_undo/pinned_hand_after_next_drag_vs_captured_mm | 0.641 | 0.639 | same
+rigify | 10_worst_return_error_mm | 0.0977 | 0.202 | worse
+rigify | 14_step_ms_all/median | 24.4 | 17.4 | better
+rigify | 14_step_ms_all/p95 | 41.5 | 29.6 | better
+rigify | 14_step_ms_all/worst | 56.3 | 54.9 | same
+rigify | 7_step_ms_headless_pin_hips_hand_drag/median | 17.9 | 16 | better
+rigify | 7_step_ms_headless_pin_hips_hand_drag/worst | 27.1 | 24.3 | better
+rigify | 14_erratic_300/hand_R/step_median_ms | 25.3 | 18.2 | better
+rigify | 14_erratic_300/hand_R/step_p95_ms | 49.3 | 31.7 | better
+rigify | 14_erratic_300/hand_R/step_worst_ms | 56.3 | 51.4 | better
+rigify | 14_erratic_300/hand_R/settle_ticks_at_end | 6 | 0 | better
+rigify | 14_erratic_300/hand_R/pops_gt_5x_mouse_and_3mm | 1 | 1 | same
+rigify | 14_erratic_300/hand_R/worst_jump_mm | 386 | 534 | worse
+rigify | 14_erratic_300/hips/step_median_ms | 8.33 | 6.88 | better
+rigify | 14_erratic_300/hips/step_p95_ms | 11.5 | 9.91 | better
+rigify | 14_erratic_300/hips/step_worst_ms | 13.9 | 11.7 | better
+rigify | 14_erratic_300/hips/settle_ticks_at_end | 1 | 0 | better
+rigify | 14_erratic_300/hips/pops_gt_5x_mouse_and_3mm | 0 | 0 | same
+rigify | 14_erratic_300/hips/worst_jump_mm | 76.8 | 76.8 | same
+rigify | 14_erratic_300/foot_L/step_median_ms | 25.1 | 17.7 | better
+rigify | 14_erratic_300/foot_L/step_p95_ms | 42.7 | 28.1 | better
+rigify | 14_erratic_300/foot_L/step_worst_ms | 55.5 | 38.8 | better
+rigify | 14_erratic_300/foot_L/settle_ticks_at_end | 14 | 0 | better
+rigify | 14_erratic_300/foot_L/pops_gt_5x_mouse_and_3mm | 0 | 0 | same
+rigify | 14_erratic_300/foot_L/worst_jump_mm | 195 | 204 | same
+rigify | 14_erratic_300/chest/step_median_ms | 14.8 | 12.2 | better
+rigify | 14_erratic_300/chest/step_p95_ms | 22.6 | 17.4 | better
+rigify | 14_erratic_300/chest/step_worst_ms | 28.6 | 21.5 | better
+rigify | 14_erratic_300/chest/settle_ticks_at_end | 1 | 0 | better
+rigify | 14_erratic_300/chest/pops_gt_5x_mouse_and_3mm | 0 | 0 | same
+rigify | 14_erratic_300/chest/worst_jump_mm | 73.6 | 73.6 | same
+rigify | 14_erratic_300/hand_R hips pinned/step_median_ms | 23.7 | 19.8 | better
+rigify | 14_erratic_300/hand_R hips pinned/step_p95_ms | 52 | 34.3 | better
+rigify | 14_erratic_300/hand_R hips pinned/step_worst_ms | 54.4 | 54.9 | same
+rigify | 14_erratic_300/hand_R hips pinned/settle_ticks_at_end | 4 | 0 | better
+rigify | 14_erratic_300/hand_R hips pinned/pops_gt_5x_mouse_and_3mm | 1 | 1 | same
+rigify | 14_erratic_300/hand_R hips pinned/worst_jump_mm | 379 | 442 | worse
+rigify | 14_erratic_300/hips feet pinned/step_median_ms | 29.1 | 17.1 | better
+rigify | 14_erratic_300/hips feet pinned/step_p95_ms | 40.2 | 31.1 | better
+rigify | 14_erratic_300/hips feet pinned/step_worst_ms | 52.8 | 48.7 | better
+rigify | 14_erratic_300/hips feet pinned/settle_ticks_at_end | 23 | 0 | better
+rigify | 14_erratic_300/hips feet pinned/pops_gt_5x_mouse_and_3mm | 0 | 0 | same
+rigify | 14_erratic_300/hips feet pinned/worst_jump_mm | 302 | 306 | same
+rigify | 11_flick_tick_by_tick/hand_R 600 mm free/n_ticks | 6 | 2 | better
+rigify | 11_flick_tick_by_tick/hand_R 600 mm free/step_ms | 44.3 | 64.9 | worse
+rigify | 11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_worst | 49.7 | 68 | worse
+rigify | 11_flick_tick_by_tick/hand_R 600 mm free/worst_joint_jump_any_event_mm | 107 | 250 | worse
+rigify | 11_flick_tick_by_tick/hand_R 600 mm free/final_miss_mm | 10.8 | 10.8 | same
+rigify | 11_flick_tick_by_tick/foot_R 600 mm free/n_ticks | 1 | 0 | better
+rigify | 11_flick_tick_by_tick/foot_R 600 mm free/step_ms | 39.3 | 58.5 | worse
+rigify | 11_flick_tick_by_tick/foot_R 600 mm free/tick_ms_worst | 36.5 | 0 | better
+rigify | 11_flick_tick_by_tick/foot_R 600 mm free/worst_joint_jump_any_event_mm | 402 | 600 | worse
+rigify | 11_flick_tick_by_tick/foot_R 600 mm free/final_miss_mm | 0.8 | 0.8 | same
+rigify | 11_flick_tick_by_tick/hips 600 mm free/n_ticks | 1 | 0 | better
+rigify | 11_flick_tick_by_tick/hips 600 mm free/step_ms | 38.1 | 49.3 | worse
+rigify | 11_flick_tick_by_tick/hips 600 mm free/tick_ms_worst | 19.5 | 0 | better
+rigify | 11_flick_tick_by_tick/hips 600 mm free/worst_joint_jump_any_event_mm | 429 | 600 | worse
+rigify | 11_flick_tick_by_tick/hips 600 mm free/final_miss_mm | 0 | 0 | same
+rigify | 11_flick_tick_by_tick/hand_R 600 mm hips pinned/n_ticks | 22 | 3 | better
+rigify | 11_flick_tick_by_tick/hand_R 600 mm hips pinned/step_ms | 41.4 | 66.2 | worse
+rigify | 11_flick_tick_by_tick/hand_R 600 mm hips pinned/tick_ms_worst | 54.6 | 67.1 | worse
+rigify | 11_flick_tick_by_tick/hand_R 600 mm hips pinned/worst_joint_jump_any_event_mm | 107 | 249 | worse
+rigify | 11_flick_tick_by_tick/hand_R 600 mm hips pinned/final_miss_mm | 129 | 190 | worse
+rigify | 11_flick_tick_by_tick/hand_R 1200 mm free/n_ticks | 33 | 4 | better
+rigify | 11_flick_tick_by_tick/hand_R 1200 mm free/step_ms | 43.2 | 64 | worse
+rigify | 11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_worst | 56.4 | 69.4 | worse
+rigify | 11_flick_tick_by_tick/hand_R 1200 mm free/worst_joint_jump_any_event_mm | 107 | 276 | worse
+rigify | 11_flick_tick_by_tick/hand_R 1200 mm free/final_miss_mm | 37.7 | 37.8 | same
+rigify | 12_far_target_release/hand_R 1.0 heights/first_step_ms | 42.7 | 66.4 | worse
+rigify | 12_far_target_release/hand_R 1.0 heights/release_ms | 835 | 276 | better
+rigify | 12_far_target_release/hand_R 2.5 heights/first_step_ms | 42.6 | 67.9 | worse
+rigify | 12_far_target_release/hand_R 2.5 heights/release_ms | 2.56e+03 | 277 | better
+rigify | 12_far_target_release/hand_R 5.0 heights/first_step_ms | 40.3 | 67.2 | worse
+rigify | 12_far_target_release/hand_R 5.0 heights/release_ms | 3.57e+03 | 277 | better
+rigify | 10_out_and_back_joint_mm/hand_R free | 0.00193 | 0.202 | worse
+rigify | 10_out_and_back_joint_mm/hand_R flick | 0.00138 | 0.00138 | same
+rigify | 10_out_and_back_joint_mm/hand_R hips pinned | 0.0077 | 0.2 | worse
+rigify | 10_out_and_back_joint_mm/hips feet pinned | 3.73e-05 | 0.00109 | worse

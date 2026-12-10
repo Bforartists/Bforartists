@@ -1,0 +1,358 @@
+{
+ "problems": [],
+ "notes": [
+  "character height 0.85 m is outside 1.0 to 2.6 m and was not rescaled"
+ ],
+ "warnings": [],
+ "overridden_in_stored_state": [],
+ "skeleton": {
+  "n_joints": 36,
+  "dof": 93,
+  "height_m": 0.8500000052154064,
+  "scale": 0.8626,
+  "K": 1.0,
+  "forward": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "lateral": [
+   1.0,
+   0.0,
+   -0.0
+  ],
+  "tips": [
+   "head_end",
+   "tail_end",
+   "fpaw_end_L",
+   "hpaw_end_L",
+   "fpaw_end_R",
+   "hpaw_end_R"
+  ],
+  "hinges": []
+ },
+ "rest_vs_deform_mm": {
+  "max": 3.332000937312528e-05,
+  "worst": "fpaw_R"
+ },
+ "fk_single_joint": [
+  {
+   "joint": "spine1",
+   "control": "DEF-spine.005",
+   "gain": 1.0,
+   "worst_mm": 8.354577045473286e-05,
+   "worst_joint": "fpaw_end_R"
+  },
+  {
+   "joint": "spine2",
+   "control": "DEF-spine.006",
+   "gain": 1.0,
+   "worst_mm": 0.00015923712734674907,
+   "worst_joint": "fpaw_L"
+  },
+  {
+   "joint": "spine3",
+   "control": "DEF-spine.007",
+   "gain": 1.0,
+   "worst_mm": 8.509849318466242e-05,
+   "worst_joint": "fpaw_end_L"
+  },
+  {
+   "joint": "chest",
+   "control": "DEF-spine.008",
+   "gain": 1.0,
+   "worst_mm": 8.55420934815803e-05,
+   "worst_joint": "fth_L"
+  },
+  {
+   "joint": "neck",
+   "control": "DEF-spine.009",
+   "gain": 1.0,
+   "worst_mm": 9.869214558983906e-05,
+   "worst_joint": "head_end"
+  },
+  {
+   "joint": "neck2",
+   "control": "DEF-spine.010",
+   "gain": 1.0,
+   "worst_mm": 6.04309507935867e-05,
+   "worst_joint": "head_end"
+  },
+  {
+   "joint": "head",
+   "control": "DEF-spine.011",
+   "gain": 1.0,
+   "worst_mm": 7.252650629498065e-05,
+   "worst_joint": "head_end"
+  },
+  {
+   "joint": "tail1",
+   "control": "DEF-spine.003",
+   "gain": 1.0,
+   "worst_mm": 0.0017533336286672029,
+   "worst_joint": "tail_end"
+  },
+  {
+   "joint": "tail2",
+   "control": "DEF-spine.002",
+   "gain": 1.0,
+   "worst_mm": 0.001303681757172574,
+   "worst_joint": "tail_end"
+  },
+  {
+   "joint": "tail3",
+   "control": "DEF-spine.001",
+   "gain": 1.0,
+   "worst_mm": 0.0009860714409024069,
+   "worst_joint": "tail_end"
+  },
+  {
+   "joint": "tail4",
+   "control": "DEF-spine",
+   "gain": 1.0,
+   "worst_mm": 0.00046443726674477124,
+   "worst_joint": "tail_end"
+  },
+  {
+   "joint": "scap_L",
+   "control": "DEF-shoulder.L",
+   "gain": 1.0,
+   "worst_mm": 0.000144272266764688,
+   "worst_joint": "fpaw_end_L"
+  },
+  {
+   "joint": "fth_L",
+   "control": "DEF-front_thigh.L",
+   "gain": 1.0,
+   "worst_mm": 7.29132791671011e-05,
+   "worst_joint": "fpaw_end_L"
+  },
+  {
+   "joint": "fel_L",
+   "control": "DEF-front_shin.L",
+   "gain": 1.0,
+   "worst_mm": 5.985173343690323e-05,
+   "worst_joint": "fpaw_end_L"
+  },
+  {
+   "joint": "fwr_L",
+   "control": "DEF-front_foot.L",
+   "gain": 1.0,
+   "worst_mm": 4.909942341504908e-05,
+   "worst_joint": "fpaw_end_L"
+  },
+  {
+   "joint": "fpaw_L",
+   "control": "DEF-front_toe.L",
+   "gain": 1.0,
+   "worst_mm": 4.205201244423159e-05,
+   "worst_joint": "fpaw_end_L"
+  },
+  {
+   "joint": "hth_L",
+   "control": "DEF-thigh.L",
+   "gain": 1.0,
+   "worst_mm": 5.326276795203117e-05,
+   "worst_joint": "hpaw_L"
+  },
+  {
+   "joint": "hknee_L",
+   "control": "DEF-shin.L",
+   "gain": 1.0,
+   "worst_mm": 5.8413322562239754e-05,
+   "worst_joint": "hpaw_end_L"
+  },
+  {
+   "joint": "hhock_L",
+   "control": "DEF-foot.L",
+   "gain": 1.0,
+   "worst_mm": 3.5921288773160824e-05,
+   "worst_joint": "hpaw_end_L"
+  },
+  {
+   "joint": "hpaw_L",
+   "control": "DEF-toe.L",
+   "gain": 1.0,
+   "worst_mm": 3.512716812870718e-05,
+   "worst_joint": "hpaw_end_L"
+  },
+  {
+   "joint": "scap_R",
+   "control": "DEF-shoulder.R",
+   "gain": 1.0,
+   "worst_mm": 8.05123627333609e-05,
+   "worst_joint": "fpaw_end_R"
+  },
+  {
+   "joint": "fth_R",
+   "control": "DEF-front_thigh.R",
+   "gain": 1.0,
+   "worst_mm": 5.7829783116112306e-05,
+   "worst_joint": "fwr_R"
+  },
+  {
+   "joint": "fel_R",
+   "control": "DEF-front_shin.R",
+   "gain": 1.0,
+   "worst_mm": 5.4055463226947174e-05,
+   "worst_joint": "fpaw_end_R"
+  },
+  {
+   "joint": "fwr_R",
+   "control": "DEF-front_foot.R",
+   "gain": 1.0,
+   "worst_mm": 4.3862462956636156e-05,
+   "worst_joint": "fpaw_end_R"
+  },
+  {
+   "joint": "fpaw_R",
+   "control": "DEF-front_toe.R",
+   "gain": 1.0,
+   "worst_mm": 4.0350940101019964e-05,
+   "worst_joint": "fpaw_end_R"
+  },
+  {
+   "joint": "hth_R",
+   "control": "DEF-thigh.R",
+   "gain": 1.0,
+   "worst_mm": 5.326276795203117e-05,
+   "worst_joint": "hpaw_R"
+  },
+  {
+   "joint": "hknee_R",
+   "control": "DEF-shin.R",
+   "gain": 1.0,
+   "worst_mm": 4.964673251060314e-05,
+   "worst_joint": "hpaw_end_R"
+  },
+  {
+   "joint": "hhock_R",
+   "control": "DEF-foot.R",
+   "gain": 1.0,
+   "worst_mm": 3.5921288773160824e-05,
+   "worst_joint": "hpaw_end_R"
+  },
+  {
+   "joint": "hpaw_R",
+   "control": "DEF-toe.R",
+   "gain": 1.0,
+   "worst_mm": 4.281905429059483e-05,
+   "worst_joint": "hpaw_end_R"
+  }
+ ],
+ "hinge_axes": [],
+ "fixed_joints_with_control": [],
+ "switches": [],
+ "fit_fk": [
+  {
+   "pose": "reach",
+   "joint_max_mm": 0.0001458038351574265,
+   "worst": "head_end",
+   "angle_max": 0.0,
+   "updates": 2,
+   "settled": true,
+   "ratio_min": 1.0,
+   "control_residual_max_mm": 0.0005114353086760539,
+   "residual_worst": "DEF-spine"
+  },
+  {
+   "pose": "crouch",
+   "joint_max_mm": 9.963701556721347e-05,
+   "worst": "neck2",
+   "angle_max": 0.0,
+   "updates": 2,
+   "settled": true,
+   "ratio_min": 1.0,
+   "control_residual_max_mm": 0.000497397903565193,
+   "residual_worst": "DEF-spine"
+  },
+  {
+   "pose": "step",
+   "joint_max_mm": 0.00011950505580429566,
+   "worst": "fpaw_end_L",
+   "angle_max": 0.0,
+   "updates": 2,
+   "settled": true,
+   "ratio_min": 1.0,
+   "control_residual_max_mm": 0.00048546052413526384,
+   "residual_worst": "DEF-spine"
+  }
+ ],
+ "switch_states": [
+  {
+   "state": "stored",
+   "limb_modes": {},
+   "overridden_controls": [],
+   "fit": [
+    {
+     "pose": "reach",
+     "joint_max_mm": 0.0001458038351574265,
+     "worst": "head_end"
+    },
+    {
+     "pose": "crouch",
+     "joint_max_mm": 9.963701556721349e-05,
+     "worst": "neck2"
+    }
+   ]
+  },
+  {
+   "state": "all_fk",
+   "limb_modes": {},
+   "overridden_controls": [],
+   "fit": [
+    {
+     "pose": "reach",
+     "joint_max_mm": 0.0001458038351574265,
+     "worst": "head_end"
+    },
+    {
+     "pose": "crouch",
+     "joint_max_mm": 9.963701556721349e-05,
+     "worst": "neck2"
+    }
+   ]
+  },
+  {
+   "state": "all_ik",
+   "limb_modes": {},
+   "overridden_controls": [],
+   "fit": [
+    {
+     "pose": "reach",
+     "joint_max_mm": 0.0001458038351574265,
+     "worst": "head_end"
+    },
+    {
+     "pose": "crouch",
+     "joint_max_mm": 9.963701556721349e-05,
+     "worst": "neck2"
+    }
+   ]
+  }
+ ],
+ "written_controls_without_parent_or_with_constraints": [
+  {
+   "control": "DEF-spine.004",
+   "parent": null,
+   "constraints": [],
+   "local_location": true,
+   "parent_like": []
+  }
+ ],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "dog_plain.blend",
+  "height_m": 0.8500000052154064,
+  "defaults": {
+   "w_pin": 3000.0,
+   "w_drag": 30.0,
+   "orient_w": 3000.0,
+   "mu": 0.003,
+   "max_iter": 15
+  },
+  "default_preset": "press_e",
+  "options": {}
+ }
+}

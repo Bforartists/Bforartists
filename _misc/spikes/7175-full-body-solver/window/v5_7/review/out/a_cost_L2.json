@@ -1,0 +1,42 @@
+{
+ "level": 2,
+ "code": "<work>/window/v5_7/code",
+ "vertices": 10626,
+ "faces": 10624,
+ "deform_groups_kept": 1.0,
+ "make_heavy_s": 0.01,
+ "first_refresh_ms": 27.8,
+ "blender_eval_per_pose_change_ms_median": 0.55,
+ "refresh_after_pose_change_ms": {
+  "median": 4.49,
+  "max": 5.36
+ },
+ "bvh_alone_ms_median": 2.75,
+ "section_ms": {
+  "median": 0.58,
+  "max": 0.77,
+  "all": 16.9
+ },
+ "section_bytes": {
+  "largest": 243360,
+  "largest_joint": "mixamorig:LeftUpLeg",
+  "all": 4182144
+ },
+ "draw_first_ms": 3.35,
+ "draw_cached_ms_median": 0.012,
+ "draw_after_pose_change_ms": {
+  "median": 6.86,
+  "max": 7.34,
+  "entries": 4,
+  "batch_bytes_per_redraw": 591192
+ },
+ "pick_valid_ms_median": 0.044,
+ "hover_after_pose_change_ms_median": 4.28,
+ "surface_drag": {
+  "plan": "child",
+  "step_ms_median": 6.75,
+  "redraw_sections_ms_median": 5.73,
+  "redraw_sections_ms_max": 6.83,
+  "per_move_total_ms_median": 12.64
+ }
+}

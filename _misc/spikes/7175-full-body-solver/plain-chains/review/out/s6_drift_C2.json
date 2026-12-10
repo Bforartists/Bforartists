@@ -1,0 +1,630 @@
+{
+ "subject": "C2",
+ "kind": "drift",
+ "cases": [
+  {
+   "case": "tail tip out and back",
+   "joint": "tail6.tip",
+   "target": [
+    0.4,
+    0.5,
+    1.3
+   ],
+   "per_cycle": [
+    {
+     "cycle": 1,
+     "max_joint_mm": 26.255144119262695,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.7701390981674194
+    },
+    {
+     "cycle": 2,
+     "max_joint_mm": 26.464073181152344,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.7734780311584473
+    },
+    {
+     "cycle": 3,
+     "max_joint_mm": 26.57044792175293,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.7722866535186768
+    },
+    {
+     "cycle": 4,
+     "max_joint_mm": 26.653104782104492,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.7684721946716309
+    },
+    {
+     "cycle": 5,
+     "max_joint_mm": 26.730451583862305,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.7637038230895996
+    },
+    {
+     "cycle": 6,
+     "max_joint_mm": 26.80677604675293,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.7582201957702637
+    },
+    {
+     "cycle": 7,
+     "max_joint_mm": 26.882946014404297,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.752677083015442
+    },
+    {
+     "cycle": 8,
+     "max_joint_mm": 26.958904266357422,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.7471338510513306
+    },
+    {
+     "cycle": 9,
+     "max_joint_mm": 27.034624099731445,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.7414714097976685
+    },
+    {
+     "cycle": 10,
+     "max_joint_mm": 27.1099910736084,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.7359280586242676
+    },
+    {
+     "cycle": 11,
+     "max_joint_mm": 27.185083389282227,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.7305636405944824
+    },
+    {
+     "cycle": 12,
+     "max_joint_mm": 27.259836196899414,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.7250800132751465
+    },
+    {
+     "cycle": 13,
+     "max_joint_mm": 27.334325790405273,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.7195369005203247
+    },
+    {
+     "cycle": 14,
+     "max_joint_mm": 27.408401489257812,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.7142319679260254
+    },
+    {
+     "cycle": 15,
+     "max_joint_mm": 27.482280731201172,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.7088675498962402
+    },
+    {
+     "cycle": 16,
+     "max_joint_mm": 27.5559139251709,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.7035030126571655
+    },
+    {
+     "cycle": 17,
+     "max_joint_mm": 27.629253387451172,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.6983771324157715
+    },
+    {
+     "cycle": 18,
+     "max_joint_mm": 27.702367782592773,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.693131923675537
+    },
+    {
+     "cycle": 19,
+     "max_joint_mm": 27.775243759155273,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.6878271102905273
+    },
+    {
+     "cycle": 20,
+     "max_joint_mm": 27.84786605834961,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.6827607154846191
+    },
+    {
+     "cycle": 21,
+     "max_joint_mm": 27.920310974121094,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.6778135299682617
+    },
+    {
+     "cycle": 22,
+     "max_joint_mm": 27.992433547973633,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.672747015953064
+    },
+    {
+     "cycle": 23,
+     "max_joint_mm": 28.064367294311523,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.66762113571167
+    },
+    {
+     "cycle": 24,
+     "max_joint_mm": 28.13605308532715,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.6627334356307983
+    },
+    {
+     "cycle": 25,
+     "max_joint_mm": 28.207448959350586,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.6579054594039917
+    },
+    {
+     "cycle": 26,
+     "max_joint_mm": 28.278799057006836,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.6528987884521484
+    },
+    {
+     "cycle": 27,
+     "max_joint_mm": 28.349802017211914,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.6480110883712769
+    },
+    {
+     "cycle": 28,
+     "max_joint_mm": 28.42055892944336,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.6433022022247314
+    },
+    {
+     "cycle": 29,
+     "max_joint_mm": 28.49109649658203,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.6386531591415405
+    },
+    {
+     "cycle": 30,
+     "max_joint_mm": 28.561433792114258,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.6338847875595093
+    },
+    {
+     "cycle": 31,
+     "max_joint_mm": 28.631547927856445,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.6291759014129639
+    },
+    {
+     "cycle": 32,
+     "max_joint_mm": 28.70142936706543,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.6247055530548096
+    },
+    {
+     "cycle": 33,
+     "max_joint_mm": 28.771121978759766,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.620056390762329
+    },
+    {
+     "cycle": 34,
+     "max_joint_mm": 28.8405818939209,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.6154072284698486
+    },
+    {
+     "cycle": 35,
+     "max_joint_mm": 28.90982437133789,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.6109368801116943
+    },
+    {
+     "cycle": 36,
+     "max_joint_mm": 28.97882652282715,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.60646653175354
+    },
+    {
+     "cycle": 37,
+     "max_joint_mm": 29.04765510559082,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.6018768548965454
+    },
+    {
+     "cycle": 38,
+     "max_joint_mm": 29.116252899169922,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.597466230392456
+    },
+    {
+     "cycle": 39,
+     "max_joint_mm": 29.18462371826172,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.593174695968628
+    },
+    {
+     "cycle": 40,
+     "max_joint_mm": 29.25276756286621,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.5888234376907349
+    },
+    {
+     "cycle": 41,
+     "max_joint_mm": 29.320772171020508,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.5844721794128418
+    },
+    {
+     "cycle": 42,
+     "max_joint_mm": 29.388500213623047,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.5802403688430786
+    },
+    {
+     "cycle": 43,
+     "max_joint_mm": 29.45604133605957,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.5759488344192505
+    },
+    {
+     "cycle": 44,
+     "max_joint_mm": 29.52338409423828,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.5717765092849731
+    },
+    {
+     "cycle": 45,
+     "max_joint_mm": 29.590473175048828,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.5675445795059204
+    },
+    {
+     "cycle": 46,
+     "max_joint_mm": 29.657392501831055,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.5634318590164185
+    },
+    {
+     "cycle": 47,
+     "max_joint_mm": 29.724109649658203,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.5593786239624023
+    },
+    {
+     "cycle": 48,
+     "max_joint_mm": 29.790618896484375,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.555206298828125
+    },
+    {
+     "cycle": 49,
+     "max_joint_mm": 29.856903076171875,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.5512127876281738
+    },
+    {
+     "cycle": 50,
+     "max_joint_mm": 29.923017501831055,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 1.5471000671386719
+    }
+   ],
+   "back_miss_max_mm": 1.7734780049412049
+  },
+  {
+   "case": "tail tip curl and back",
+   "joint": "tail6.tip",
+   "target": [
+    0.0,
+    0.3,
+    1.4
+   ],
+   "per_cycle": [
+    {
+     "cycle": 1,
+     "max_joint_mm": 31.759380340576172,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.5544824600219727
+    },
+    {
+     "cycle": 2,
+     "max_joint_mm": 32.14288330078125,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.555983781814575
+    },
+    {
+     "cycle": 3,
+     "max_joint_mm": 32.32717514038086,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.5510993003845215
+    },
+    {
+     "cycle": 4,
+     "max_joint_mm": 32.455081939697266,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.5438292026519775
+    },
+    {
+     "cycle": 5,
+     "max_joint_mm": 32.564544677734375,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.535782814025879
+    },
+    {
+     "cycle": 6,
+     "max_joint_mm": 32.66703414916992,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.5275580883026123
+    },
+    {
+     "cycle": 7,
+     "max_joint_mm": 32.76631546020508,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.51945161819458
+    },
+    {
+     "cycle": 8,
+     "max_joint_mm": 32.86400604248047,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.511225461959839
+    },
+    {
+     "cycle": 9,
+     "max_joint_mm": 32.960689544677734,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.503119468688965
+    },
+    {
+     "cycle": 10,
+     "max_joint_mm": 33.05673599243164,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.4951326847076416
+    },
+    {
+     "cycle": 11,
+     "max_joint_mm": 33.152381896972656,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.487205743789673
+    },
+    {
+     "cycle": 12,
+     "max_joint_mm": 33.24750518798828,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.479278087615967
+    },
+    {
+     "cycle": 13,
+     "max_joint_mm": 33.342342376708984,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.471471071243286
+    },
+    {
+     "cycle": 14,
+     "max_joint_mm": 33.43677520751953,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.463721752166748
+    },
+    {
+     "cycle": 15,
+     "max_joint_mm": 33.530921936035156,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.456092596054077
+    },
+    {
+     "cycle": 16,
+     "max_joint_mm": 33.62484359741211,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.4485230445861816
+    },
+    {
+     "cycle": 17,
+     "max_joint_mm": 33.71841812133789,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.4408938884735107
+    },
+    {
+     "cycle": 18,
+     "max_joint_mm": 33.81159210205078,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.433323383331299
+    },
+    {
+     "cycle": 19,
+     "max_joint_mm": 33.904598236083984,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.425992727279663
+    },
+    {
+     "cycle": 20,
+     "max_joint_mm": 33.99725341796875,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.4186618328094482
+    },
+    {
+     "cycle": 21,
+     "max_joint_mm": 34.08956527709961,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.411210775375366
+    },
+    {
+     "cycle": 22,
+     "max_joint_mm": 34.18165588378906,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.404177188873291
+    },
+    {
+     "cycle": 23,
+     "max_joint_mm": 34.2734489440918,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.3970248699188232
+    },
+    {
+     "cycle": 24,
+     "max_joint_mm": 34.365020751953125,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.3898730278015137
+    },
+    {
+     "cycle": 25,
+     "max_joint_mm": 34.45624542236328,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.3828396797180176
+    },
+    {
+     "cycle": 26,
+     "max_joint_mm": 34.547119140625,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.3758063316345215
+    },
+    {
+     "cycle": 27,
+     "max_joint_mm": 34.6378288269043,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.3688929080963135
+    },
+    {
+     "cycle": 28,
+     "max_joint_mm": 34.728187561035156,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.3620381355285645
+    },
+    {
+     "cycle": 29,
+     "max_joint_mm": 34.81825637817383,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.3553030490875244
+    },
+    {
+     "cycle": 30,
+     "max_joint_mm": 34.90804672241211,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.348447799682617
+    },
+    {
+     "cycle": 31,
+     "max_joint_mm": 34.99760055541992,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.3417723178863525
+    },
+    {
+     "cycle": 32,
+     "max_joint_mm": 35.0869255065918,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.3351569175720215
+    },
+    {
+     "cycle": 33,
+     "max_joint_mm": 35.17584228515625,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.328540563583374
+    },
+    {
+     "cycle": 34,
+     "max_joint_mm": 35.26458740234375,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.3220438957214355
+    },
+    {
+     "cycle": 35,
+     "max_joint_mm": 35.35310745239258,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.3155481815338135
+    },
+    {
+     "cycle": 36,
+     "max_joint_mm": 35.44121551513672,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.309110164642334
+    },
+    {
+     "cycle": 37,
+     "max_joint_mm": 35.52909851074219,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.3026134967803955
+    },
+    {
+     "cycle": 38,
+     "max_joint_mm": 35.61674880981445,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.2965340614318848
+    },
+    {
+     "cycle": 39,
+     "max_joint_mm": 35.704105377197266,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.2900962829589844
+    },
+    {
+     "cycle": 40,
+     "max_joint_mm": 35.791236877441406,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.2840168476104736
+    },
+    {
+     "cycle": 41,
+     "max_joint_mm": 35.87801742553711,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.2775797843933105
+    },
+    {
+     "cycle": 42,
+     "max_joint_mm": 35.96462631225586,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.271620273590088
+    },
+    {
+     "cycle": 43,
+     "max_joint_mm": 36.05088424682617,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.2655391693115234
+    },
+    {
+     "cycle": 44,
+     "max_joint_mm": 36.13697052001953,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.2595202922821045
+    },
+    {
+     "cycle": 45,
+     "max_joint_mm": 36.22270965576172,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.25361967086792
+    },
+    {
+     "cycle": 46,
+     "max_joint_mm": 36.30821228027344,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.2476584911346436
+    },
+    {
+     "cycle": 47,
+     "max_joint_mm": 36.393489837646484,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.2416977882385254
+    },
+    {
+     "cycle": 48,
+     "max_joint_mm": 36.47853469848633,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.236036539077759
+    },
+    {
+     "cycle": 49,
+     "max_joint_mm": 36.56322479248047,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.2300753593444824
+    },
+    {
+     "cycle": 50,
+     "max_joint_mm": 36.64780807495117,
+     "worst_joint": "tail4",
+     "dragged_joint_mm": 2.2244136333465576
+    }
+   ],
+   "back_miss_max_mm": 2.5559838393774745
+  }
+ ]
+}

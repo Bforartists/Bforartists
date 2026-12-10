@@ -1,0 +1,50 @@
+--- ../code/puppet_window.py	2026-12-09 10:58:11.118611000 -0500
++++ code_patch/puppet_window.py	2026-12-09 11:17:36.238422500 -0500
+@@ -216,8 +216,12 @@
+             if st["loc"] is not None or st["rot"] is not None: core.stamp(st, jn)
+         core.save_pins()  # V54: the pins as they are after this drag travel with this undo step
+         d1 = R.digest(); diff = R.diff_digest(self.digest0, d1, self.controls)
++        # RV55 (review of v5.5, finding 5): the kit compares the rig with the solver's pose absolutely, so after a press with a read offset (a pose past the map's limits, a stretched limb) every move was listed as
++        # "could not follow" although the relative write followed. The red line keeps only joints whose change since press differs from the solver's change (rig now vs solver pose minus the press offset)
++        rel = np.linalg.norm(Prig - (self.pose.P - self.offP), axis=1) / R.K * 1e3
++        unf = [dict(joint=u["joint"], mm=round(float(rel[R.S.idx[u["joint"]]]), 2)) for u in fr.get("unfollowed", []) if u["joint"] in R.S.idx and rel[R.S.idx[u["joint"]]] > pp.UNFOLLOW_MM]
+         self.result = dict(fit_ms=(t1 - t0) * 1e3, keyed_channels=keyed, updates=fr["updates"], settled=fr["settled"], n_moves=self.n_moves, changes_besides_controls=diff["other"],
+-                           controls_written=len(self.controls), overridden=fr.get("overridden", []), flipped=self.flipped, unfollowed=fr.get("unfollowed", []), substeps=fr.get("substeps"), release=fr.get("release"))  # M52, M53 (release: stopped_early, solve_ms, cap_ms, substeps)
++                           controls_written=len(self.controls), overridden=fr.get("overridden", []), flipped=self.flipped, unfollowed=unf, unfollowed_kit=fr.get("unfollowed", []), substeps=fr.get("substeps"), release=fr.get("release"))  # M52, M53 (release: stopped_early, solve_ms, cap_ms, substeps); RV55 (finding 5): unfollowed relative to press, the kit's list kept as unfollowed_kit
+         core.last_result = self.result; core.last_release = fr.get("release"); core.release_t = time.perf_counter(); core.dirty = True; return self.result
+ 
+     def cancel(self):  # W5
+@@ -361,11 +365,22 @@
+                 if pe: sw.append((pe["bone"], pe["prop"]))
+         tr = m.get("translate")
+         if tr and (S.parent[j] < 0 or tr["anchor"] in names) and tr["control"] not in ctl: ctl.append(tr["control"])
++        if tr and tr["control"] in R.bones:  # RV55 (review of v5.5, finding 2): a bone that carries the body control (Rigify's root, through a parent or an Armature / Child Of constraint) moves the whole character: every pin follows it, as it follows a move of the object (limb_sig)
++            todo = [tr["control"]]; seen = set(todo)
++            while todo:
++                n_ = todo.pop(); up_ = [R.bones[n_].parent.name] if R.bones[n_].parent is not None else []
++                for k_ in R.pb[n_].constraints:
++                    if k_.mute or k_.type not in ("ARMATURE", "CHILD_OF"): continue
++                    up_ += [t.subtarget for t in k_.targets if t.target == R.ob] if k_.type == "ARMATURE" else ([k_.subtarget] if getattr(k_, "target", None) == R.ob else [])
++                for u_ in up_:
++                    if u_ and u_ in R.bones and u_ not in seen:
++                        seen.add(u_); todo.append(u_)
++                        if u_ not in ctl: ctl.append(u_)
+         out = ([c for c in ctl if c in R.pb], sorted(set(sw))); self._lc[jn] = out; return out
+ 
+     def limb_sig(self, jn):
+         R = self.R; ctl, sw = self.limb_controls(jn)
+-        return np.concatenate([R.channel_value(c) for c in ctl] + [np.array([float(R.pb[b][pr]) for b, pr in sw if b in R.pb])]) if (ctl or sw) else np.zeros(0)
++        return np.concatenate([R.channel_value(c) for c in ctl] + [np.array([float(R.pb[b][pr]) for b, pr in sw if b in R.pb]), np.array(R.ob.matrix_world, float).ravel()])  # RV55 (finding 2): the object's transform is part of every pin's limb (a whole-character move by the object or the root made every pin hold 300 mm away and the next drags pulled the character back)
+ 
+     def stamp(self, st, jn):
+         try: st["sig"] = self.limb_sig(jn)
+@@ -847,7 +862,8 @@
+         if hj is not None and scr[hj]:                                                    # label of the hovered joint
+             x, y = scr[hj]; st = C.pins.get(S.names[hj]); tags = [] if not st else [t for t, on in (("PIN loc", st["loc"] is not None), ("PIN rot", st["rot"] is not None), ("LOCK stop", st["stop"]), ("LOCK rot", st["lrot"])) if on]
+             if st and st["stop"] and st["lrot"]: tags = [t for t in tags if not t.startswith("LOCK")] + ["LOCK joint"]  # M51
+-            am = C.away_mm(S.names[hj]); t = short(S.names[hj]) + ("  [" + ", ".join(tags) + (", away %.0f mm" % am if am > AWAY_MM else "") + "]" if tags else "");  # R54 (finding 3) blf.size(0, 13 * s); w, h = blf.dimensions(0, t)
++            am = C.away_mm(S.names[hj]); t = short(S.names[hj]) + ("  [" + ", ".join(tags) + (", away %.0f mm" % am if am > AWAY_MM else "") + "]" if tags else "")  # R54 (finding 3)
++            blf.size(0, 13 * s); w, h = blf.dimensions(0, t)  # RV55 (review of v5.5, finding 1): this statement had slipped into the comment of the line above; w was unbound, so the draw stopped with an error at the hover label (no key hints, messages, legend, notes or title whenever a joint is hovered, i.e. during every drag)
+             _panel(x + 14 * s, y + 8 * s, w + 10 * s, h + 8 * s, 0.7); _text(x + 19 * s, y + 12 * s, t, 13 * s)
+         # text: bottom left, stacked upward, in the rectangle between the toolbar and the sidebar (Blender's own viewport text sits at the top left)
+         left = 8 * s; right = region.width - 8 * s; bottom = 8 * s

@@ -1,0 +1,273 @@
+{
+ "kind": "rigify",
+ "ver": "v53room",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "e6668f5d85fcf35c",
+ "solver_sha": "a3d03454cceae908",
+ "carry3": [
+  {
+   "case": "hips side 300, L hand pinned",
+   "chest_tilt_deg": 46.4,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 45.1,
+    "R_fore": 45.6,
+    "L_upper": 58.7
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": 79.6,
+    "L": -0.1
+   },
+   "feet_moved": {
+    "L": [
+     -135.5,
+     -2.9,
+     32.5
+    ],
+    "R": [
+     -135.5,
+     -2.8,
+     32.9
+    ]
+   },
+   "hips_moved": [
+    -135.5,
+    -2.9,
+    32.7
+   ],
+   "slip_max": 0.53,
+   "slip_release": 0.49,
+   "slip_deg": 0.43,
+   "miss": 167.77,
+   "pops": 0,
+   "pop_max": 0.0
+  },
+  {
+   "case": "hips side 300, R hand pinned (carried side)",
+   "chest_tilt_deg": 13.7,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 44.1,
+    "R_fore": 70.3,
+    "L_upper": 15.6
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -0.0,
+    "L": -12.1
+   },
+   "feet_moved": {
+    "L": [
+     -298.2,
+     -0.1,
+     -0.0
+    ],
+    "R": [
+     -298.2,
+     -0.0,
+     -0.0
+    ]
+   },
+   "hips_moved": [
+    -298.2,
+    -0.1,
+    -0.0
+   ],
+   "slip_max": 0.22,
+   "slip_release": 0.05,
+   "slip_deg": 0.12,
+   "miss": 1.78,
+   "pops": 2,
+   "pop_max": 64.8
+  },
+  {
+   "case": "hips side 300 down 100, L hand + feet pinned",
+   "chest_tilt_deg": 41.2,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 40.2,
+    "R_fore": 40.7,
+    "L_upper": 58.7
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": 5.2,
+    "L": -0.2
+   },
+   "feet_moved": {
+    "L": [
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "R": [
+     0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "hips_moved": [
+    -116.7,
+    -2.4,
+    -39.9
+   ],
+   "slip_max": 0.51,
+   "slip_release": 0.51,
+   "slip_deg": 0.4,
+   "miss": 192.95,
+   "pops": 0,
+   "pop_max": 0.0
+  },
+  {
+   "case": "chest fwd 200, nothing pinned",
+   "chest_tilt_deg": 0.0,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "R_fore": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -0.2,
+    "L": -0.2
+   },
+   "feet_moved": {
+    "L": [
+     1.0,
+     15.0,
+     28.9
+    ],
+    "R": [
+     -1.0,
+     15.0,
+     28.9
+    ]
+   },
+   "hips_moved": [
+    0.0,
+    -192.2,
+    -0.2
+   ],
+   "slip_max": 0.0,
+   "slip_release": 0.0,
+   "slip_deg": 0.0,
+   "miss": 7.68,
+   "pops": 0,
+   "pop_max": 0.0
+  },
+  {
+   "case": "chest side 200, nothing pinned",
+   "chest_tilt_deg": 0.0,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "R_fore": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -0.2,
+    "L": -0.2
+   },
+   "feet_moved": {
+    "L": [
+     26.0,
+     1.8,
+     29.0
+    ],
+    "R": [
+     26.9,
+     -1.5,
+     28.4
+    ]
+   },
+   "hips_moved": [
+    -192.2,
+    -0.0,
+    -0.2
+   ],
+   "slip_max": 0.0,
+   "slip_release": 0.0,
+   "slip_deg": 0.0,
+   "miss": 7.72,
+   "pops": 0,
+   "pop_max": 0.0
+  },
+  {
+   "case": "head top fwd 250, hips pinned",
+   "chest_tilt_deg": 23.2,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 7.9,
+    "R_fore": 7.2,
+    "L_upper": 7.9
+   },
+   "head_vs_chest_deg": 0.4,
+   "hand_height_mm": {
+    "R": 0.0,
+    "L": 0.0
+   },
+   "feet_moved": {
+    "L": [
+     0.0,
+     0.0,
+     0.5
+    ],
+    "R": [
+     -0.0,
+     0.0,
+     0.5
+    ]
+   },
+   "hips_moved": [
+    0.0,
+    -0.2,
+    0.5
+   ],
+   "slip_max": 0.53,
+   "slip_release": 0.52,
+   "slip_deg": 0.0,
+   "miss": 52.64,
+   "pops": 0,
+   "pop_max": 0.0
+  },
+  {
+   "case": "hips down 250, L hand pinned",
+   "chest_tilt_deg": 9.4,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 10.0,
+    "R_fore": 10.2,
+    "L_upper": 34.5
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -238.7,
+    "L": -0.0
+   },
+   "feet_moved": {
+    "L": [
+     1.9,
+     -0.0,
+     -248.9
+    ],
+    "R": [
+     1.9,
+     -0.0,
+     -248.9
+    ]
+   },
+   "hips_moved": [
+    1.9,
+    -0.0,
+    -248.9
+   ],
+   "slip_max": 0.29,
+   "slip_release": 0.01,
+   "slip_deg": 0.19,
+   "miss": 2.16,
+   "pops": 0,
+   "pop_max": 0.0
+  }
+ ],
+ "seconds": {
+  "carry3": 8.3
+ }
+}

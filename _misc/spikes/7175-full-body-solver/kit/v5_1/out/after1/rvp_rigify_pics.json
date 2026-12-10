@@ -1,0 +1,11 @@
+{
+ "kind": "rigify",
+ "K": 1.0,
+ "height_world_m": 1.7879999428987503,
+ "objscale": 1.0,
+ "code": "<work>/kit/v5_1/code",
+ "puppet_sha": "5b1b9529ac87dbcf",
+ "seconds": {
+  "pics": 2.8348941802978516
+ }
+}

@@ -1,0 +1,220 @@
+{
+ "kind": "rigify",
+ "ver": "v53_hang",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "carry": "hang",
+  "tag": "hang",
+  "ver": "v53_hang"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v5_3/code"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "carry": [
+  {
+   "case": "C1 hips sideways 300, L hand pinned",
+   "carry": "hang",
+   "chest_tilt_deg": 46.6,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 35.7,
+    "L_upper": 59.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": 205.6,
+    "L": -0.1
+   },
+   "hand_moved_mm": {
+    "R": 219.7,
+    "L": 0.5
+   },
+   "slip_max": 0.52,
+   "slip_release": 0.47,
+   "miss": 169.14,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 3.38,
+   "step_ms": {
+    "median": 22.968,
+    "p95": 33.107,
+    "max": 35.054,
+    "n": 28
+   },
+   "lag": {
+    "median": 48.772,
+    "p95": 70.564,
+    "max": 82.044,
+    "n": 40
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  },
+  {
+   "case": "C2 crouch: hips down 300, feet pinned",
+   "carry": "hang",
+   "chest_tilt_deg": 0.0,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -242.9,
+    "L": -242.9
+   },
+   "hand_moved_mm": {
+    "R": 244.5,
+    "L": 244.5
+   },
+   "slip_max": 0.52,
+   "slip_release": 0.52,
+   "miss": 61.2,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.0,
+   "step_ms": {
+    "median": 15.989,
+    "p95": 30.44,
+    "max": 34.924,
+    "n": 34
+   },
+   "lag": {
+    "median": 34.173,
+    "p95": 72.466,
+    "max": 77.763,
+    "n": 40
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  },
+  {
+   "case": "C3 chest forward-down 250, feet pinned",
+   "carry": "hang",
+   "chest_tilt_deg": 0.0,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -112.2,
+    "L": -112.2
+   },
+   "hand_moved_mm": {
+    "R": 265.8,
+    "L": 265.8
+   },
+   "slip_max": 0.28,
+   "slip_release": 0.01,
+   "miss": 11.97,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.0,
+   "step_ms": {
+    "median": 17.547,
+    "p95": 20.282,
+    "max": 20.509,
+    "n": 37
+   },
+   "lag": {
+    "median": 34.176,
+    "p95": 43.809,
+    "max": 44.856,
+    "n": 40
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  },
+  {
+   "case": "C4 hips arc (rotate-like), feet pinned",
+   "carry": "hang",
+   "chest_tilt_deg": 0.0,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -48.1,
+    "L": -48.1
+   },
+   "hand_moved_mm": {
+    "R": 126.4,
+    "L": 126.4
+   },
+   "slip_max": 0.28,
+   "slip_release": 0.01,
+   "miss": 1.97,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.0,
+   "step_ms": {
+    "median": 14.774,
+    "p95": 18.493,
+    "max": 20.658,
+    "n": 119
+   },
+   "lag": {
+    "median": 26.804,
+    "p95": 39.519,
+    "max": 40.495,
+    "n": 120
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  },
+  {
+   "case": "C5 chest arc sideways, hips+feet pinned",
+   "carry": "hang",
+   "chest_tilt_deg": 0.1,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": 0.1,
+    "L": -0.7
+   },
+   "hand_moved_mm": {
+    "R": 1.5,
+    "L": 1.6
+   },
+   "slip_max": 0.96,
+   "slip_release": 0.95,
+   "miss": 125.09,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.0,
+   "step_ms": {
+    "median": 13.068,
+    "p95": 17.365,
+    "max": 18.139,
+    "n": 120
+   },
+   "lag": {
+    "median": 23.005,
+    "p95": 31.982,
+    "max": 33.267,
+    "n": 120
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  }
+ ],
+ "seconds": {
+  "carry": 15.9
+ }
+}

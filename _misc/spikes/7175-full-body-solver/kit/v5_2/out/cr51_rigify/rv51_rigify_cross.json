@@ -1,0 +1,310 @@
+{
+ "kind": "rigify",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "code": "<work>/kit/v5_1/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "d74950351149b2bd",
+ "cross": [
+  {
+   "pins": "0 pins",
+   "direction": "fwd+up+out",
+   "step_mm": 0.5,
+   "worst_jump_mm": 28.01,
+   "worst_jump_over_mouse": 56.02,
+   "worst_turn_deg": 11.06,
+   "bad_moves": 17,
+   "moves": 320,
+   "max_miss_mm": 6.01
+  },
+  {
+   "pins": "0 pins",
+   "direction": "fwd+up+out",
+   "step_mm": 2.5,
+   "worst_jump_mm": 40.28,
+   "worst_jump_over_mouse": 16.11,
+   "worst_turn_deg": 15.51,
+   "bad_moves": 3,
+   "moves": 64,
+   "max_miss_mm": 2.8
+  },
+  {
+   "pins": "0 pins",
+   "direction": "fwd+up+out",
+   "step_mm": 6.0,
+   "worst_jump_mm": 55.46,
+   "worst_jump_over_mouse": 9.24,
+   "worst_turn_deg": 16.08,
+   "bad_moves": 4,
+   "moves": 27,
+   "max_miss_mm": 3.25
+  },
+  {
+   "pins": "0 pins",
+   "direction": "fwd+up",
+   "step_mm": 0.5,
+   "worst_jump_mm": 38.37,
+   "worst_jump_over_mouse": 76.74,
+   "worst_turn_deg": 14.92,
+   "bad_moves": 13,
+   "moves": 320,
+   "max_miss_mm": 10.13
+  },
+  {
+   "pins": "0 pins",
+   "direction": "fwd+up",
+   "step_mm": 2.5,
+   "worst_jump_mm": 77.28,
+   "worst_jump_over_mouse": 30.91,
+   "worst_turn_deg": 25.3,
+   "bad_moves": 4,
+   "moves": 64,
+   "max_miss_mm": 3.29
+  },
+  {
+   "pins": "0 pins",
+   "direction": "fwd+up",
+   "step_mm": 6.0,
+   "worst_jump_mm": 82.43,
+   "worst_jump_over_mouse": 13.74,
+   "worst_turn_deg": 22.7,
+   "bad_moves": 4,
+   "moves": 27,
+   "max_miss_mm": 3.24
+  },
+  {
+   "pins": "0 pins",
+   "direction": "out+up",
+   "step_mm": 0.5,
+   "worst_jump_mm": 4.55,
+   "worst_jump_over_mouse": 9.1,
+   "worst_turn_deg": 1.02,
+   "bad_moves": 17,
+   "moves": 320,
+   "max_miss_mm": 2.53
+  },
+  {
+   "pins": "0 pins",
+   "direction": "out+up",
+   "step_mm": 2.5,
+   "worst_jump_mm": 19.53,
+   "worst_jump_over_mouse": 7.81,
+   "worst_turn_deg": 4.12,
+   "bad_moves": 6,
+   "moves": 64,
+   "max_miss_mm": 2.43
+  },
+  {
+   "pins": "0 pins",
+   "direction": "out+up",
+   "step_mm": 6.0,
+   "worst_jump_mm": 40.99,
+   "worst_jump_over_mouse": 6.83,
+   "worst_turn_deg": 8.28,
+   "bad_moves": 8,
+   "moves": 27,
+   "max_miss_mm": 2.1
+  },
+  {
+   "pins": "hips",
+   "direction": "fwd+up+out",
+   "step_mm": 0.5,
+   "worst_jump_mm": 29.39,
+   "worst_jump_over_mouse": 58.78,
+   "worst_turn_deg": 10.85,
+   "bad_moves": 17,
+   "moves": 320,
+   "max_miss_mm": 6.1
+  },
+  {
+   "pins": "hips",
+   "direction": "fwd+up+out",
+   "step_mm": 2.5,
+   "worst_jump_mm": 40.26,
+   "worst_jump_over_mouse": 16.1,
+   "worst_turn_deg": 15.48,
+   "bad_moves": 3,
+   "moves": 64,
+   "max_miss_mm": 2.8
+  },
+  {
+   "pins": "hips",
+   "direction": "fwd+up+out",
+   "step_mm": 6.0,
+   "worst_jump_mm": 55.87,
+   "worst_jump_over_mouse": 9.31,
+   "worst_turn_deg": 16.12,
+   "bad_moves": 4,
+   "moves": 27,
+   "max_miss_mm": 3.25
+  },
+  {
+   "pins": "hips",
+   "direction": "fwd+up",
+   "step_mm": 0.5,
+   "worst_jump_mm": 39.95,
+   "worst_jump_over_mouse": 79.9,
+   "worst_turn_deg": 14.7,
+   "bad_moves": 12,
+   "moves": 320,
+   "max_miss_mm": 10.29
+  },
+  {
+   "pins": "hips",
+   "direction": "fwd+up",
+   "step_mm": 2.5,
+   "worst_jump_mm": 79.47,
+   "worst_jump_over_mouse": 31.79,
+   "worst_turn_deg": 24.94,
+   "bad_moves": 4,
+   "moves": 64,
+   "max_miss_mm": 3.29
+  },
+  {
+   "pins": "hips",
+   "direction": "fwd+up",
+   "step_mm": 6.0,
+   "worst_jump_mm": 82.97,
+   "worst_jump_over_mouse": 13.83,
+   "worst_turn_deg": 22.61,
+   "bad_moves": 4,
+   "moves": 27,
+   "max_miss_mm": 3.26
+  },
+  {
+   "pins": "hips",
+   "direction": "out+up",
+   "step_mm": 0.5,
+   "worst_jump_mm": 4.55,
+   "worst_jump_over_mouse": 9.1,
+   "worst_turn_deg": 1.02,
+   "bad_moves": 8,
+   "moves": 320,
+   "max_miss_mm": 29.98
+  },
+  {
+   "pins": "hips",
+   "direction": "out+up",
+   "step_mm": 2.5,
+   "worst_jump_mm": 17.67,
+   "worst_jump_over_mouse": 7.07,
+   "worst_turn_deg": 4.12,
+   "bad_moves": 4,
+   "moves": 64,
+   "max_miss_mm": 30.03
+  },
+  {
+   "pins": "hips",
+   "direction": "out+up",
+   "step_mm": 6.0,
+   "worst_jump_mm": 27.89,
+   "worst_jump_over_mouse": 4.65,
+   "worst_turn_deg": 6.9,
+   "bad_moves": 7,
+   "moves": 27,
+   "max_miss_mm": 33.74
+  },
+  {
+   "pins": "feet",
+   "direction": "fwd+up+out",
+   "step_mm": 0.5,
+   "worst_jump_mm": 28.11,
+   "worst_jump_over_mouse": 56.21,
+   "worst_turn_deg": 11.03,
+   "bad_moves": 17,
+   "moves": 320,
+   "max_miss_mm": 6.03
+  },
+  {
+   "pins": "feet",
+   "direction": "fwd+up+out",
+   "step_mm": 2.5,
+   "worst_jump_mm": 40.29,
+   "worst_jump_over_mouse": 16.12,
+   "worst_turn_deg": 15.51,
+   "bad_moves": 3,
+   "moves": 64,
+   "max_miss_mm": 2.8
+  },
+  {
+   "pins": "feet",
+   "direction": "fwd+up+out",
+   "step_mm": 6.0,
+   "worst_jump_mm": 55.49,
+   "worst_jump_over_mouse": 9.25,
+   "worst_turn_deg": 16.09,
+   "bad_moves": 4,
+   "moves": 27,
+   "max_miss_mm": 3.25
+  },
+  {
+   "pins": "feet",
+   "direction": "fwd+up",
+   "step_mm": 0.5,
+   "worst_jump_mm": 38.44,
+   "worst_jump_over_mouse": 76.88,
+   "worst_turn_deg": 14.86,
+   "bad_moves": 13,
+   "moves": 320,
+   "max_miss_mm": 10.16
+  },
+  {
+   "pins": "feet",
+   "direction": "fwd+up",
+   "step_mm": 2.5,
+   "worst_jump_mm": 77.46,
+   "worst_jump_over_mouse": 30.98,
+   "worst_turn_deg": 25.22,
+   "bad_moves": 4,
+   "moves": 64,
+   "max_miss_mm": 3.29
+  },
+  {
+   "pins": "feet",
+   "direction": "fwd+up",
+   "step_mm": 6.0,
+   "worst_jump_mm": 82.49,
+   "worst_jump_over_mouse": 13.75,
+   "worst_turn_deg": 22.68,
+   "bad_moves": 4,
+   "moves": 27,
+   "max_miss_mm": 3.25
+  },
+  {
+   "pins": "feet",
+   "direction": "out+up",
+   "step_mm": 0.5,
+   "worst_jump_mm": 4.55,
+   "worst_jump_over_mouse": 9.1,
+   "worst_turn_deg": 1.02,
+   "bad_moves": 14,
+   "moves": 320,
+   "max_miss_mm": 2.54
+  },
+  {
+   "pins": "feet",
+   "direction": "out+up",
+   "step_mm": 2.5,
+   "worst_jump_mm": 17.67,
+   "worst_jump_over_mouse": 7.07,
+   "worst_turn_deg": 4.12,
+   "bad_moves": 6,
+   "moves": 64,
+   "max_miss_mm": 2.44
+  },
+  {
+   "pins": "feet",
+   "direction": "out+up",
+   "step_mm": 6.0,
+   "worst_jump_mm": 31.64,
+   "worst_jump_over_mouse": 5.27,
+   "worst_turn_deg": 7.96,
+   "bad_moves": 8,
+   "moves": 27,
+   "max_miss_mm": 2.1
+  }
+ ],
+ "seconds": {
+  "cross": 56.7
+ }
+}

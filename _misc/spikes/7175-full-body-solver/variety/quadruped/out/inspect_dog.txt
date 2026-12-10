@@ -1,0 +1,1085 @@
+OBJ META QUAD Dog type=ARMATURE parent=None mods=[]
+OBJ RGF QUAD Dog type=MESH parent=RIG QUAD Dog mods=['ARMATURE', 'SUBSURF']
+OBJ RIG QUAD Dog type=ARMATURE parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_breast.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_breast.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_chest type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_foot_fk.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_foot_fk.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_foot_heel_ik.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_foot_heel_ik.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_foot_ik.L type=MESH parent=None mods=['SUBSURF']
+OBJ WGT-RIG QUAD Dog_foot_ik.R type=MESH parent=None mods=['SUBSURF']
+OBJ WGT-RIG QUAD Dog_foot_tweak.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_foot_tweak.L.001 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_foot_tweak.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_foot_tweak.R.001 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_foot_fk.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_foot_fk.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_foot_heel_ik.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_foot_heel_ik.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_foot_ik.L type=MESH parent=None mods=['SUBSURF']
+OBJ WGT-RIG QUAD Dog_front_foot_ik.R type=MESH parent=None mods=['SUBSURF']
+OBJ WGT-RIG QUAD Dog_front_foot_tweak.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_foot_tweak.L.001 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_foot_tweak.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_foot_tweak.R.001 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_shin_fk.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_shin_fk.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_shin_tweak.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_shin_tweak.L.001 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_shin_tweak.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_shin_tweak.R.001 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_thigh_fk.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_thigh_fk.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_thigh_ik.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_thigh_ik.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_thigh_ik_target.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_thigh_ik_target.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_thigh_parent.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_thigh_parent.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_thigh_tweak.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_thigh_tweak.L.001 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_thigh_tweak.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_thigh_tweak.R.001 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_toe.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_toe.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_toe_tweak.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_front_toe_tweak.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_head type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_hips type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_neck type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_root type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_shin_fk.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_shin_fk.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_shin_tweak.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_shin_tweak.L.001 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_shin_tweak.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_shin_tweak.R.001 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_shoulder.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_shoulder.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_spine type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_spine.001 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_spine.002 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_spine.003 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_spine_fk.004 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_spine_fk.005 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_spine_fk.006 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_spine_fk.007 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_spine_fk.008 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_spine_master.003 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_thigh_fk.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_thigh_fk.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_thigh_ik.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_thigh_ik.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_thigh_ik_target.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_thigh_ik_target.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_thigh_parent.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_thigh_parent.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_thigh_tweak.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_thigh_tweak.L.001 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_thigh_tweak.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_thigh_tweak.R.001 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_toe.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_toe.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_toe_tweak.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_toe_tweak.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_torso type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_tweak_spine type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_tweak_spine.001 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_tweak_spine.002 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_tweak_spine.003 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_tweak_spine.004 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_tweak_spine.005 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_tweak_spine.006 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_tweak_spine.007 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_tweak_spine.008 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_tweak_spine.009 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_tweak_spine.010 type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_VIS_front_thigh_ik_pole.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_VIS_front_thigh_ik_pole.R type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_VIS_thigh_ik_pole.L type=MESH parent=None mods=[]
+OBJ WGT-RIG QUAD Dog_VIS_thigh_ik_pole.R type=MESH parent=None mods=[]
+RIG RIG QUAD Dog  (armatures in the file: ['META QUAD Dog', 'RIG QUAD Dog'])
+scale (1.0, 1.0, 1.0) loc (11.0, 8.0, 0.0) rot (0.0, -0.0, 0.0)
+fps 24 frame 1-250
+TEXTS ['RIG QUAD Dog_ui.py']
+BONE root par=None def=False head=(0.0, 0.0, 0.0) tail=(0.0, 0.5433, 0.0) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE DEF-spine.004 par=root def=True head=(0.0, 0.32, 0.62) tail=(0.0, 0.2, 0.62) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/tweak_spine.004 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/tweak_spine.005 infl=1.00 mute=False
+BONE DEF-spine.005 par=DEF-spine.004 def=True head=(0.0, 0.2, 0.62) tail=(0.0, 0.08, 0.625) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/tweak_spine.005 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/tweak_spine.006 infl=1.00 mute=False
+BONE DEF-spine.006 par=DEF-spine.005 def=True head=(0.0, 0.08, 0.625) tail=(0.0, -0.05, 0.635) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/tweak_spine.006 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/tweak_spine.007 infl=1.00 mute=False
+BONE DEF-spine.007 par=DEF-spine.006 def=True head=(0.0, -0.05, 0.635) tail=(0.0, -0.17, 0.65) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/tweak_spine.007 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/tweak_spine.008 infl=1.00 mute=False
+BONE DEF-spine.008 par=DEF-spine.007 def=True head=(0.0, -0.17, 0.65) tail=(0.0, -0.3, 0.67) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/tweak_spine.008 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/tweak_spine.009 infl=1.00 mute=False
+BONE DEF-spine.009 par=DEF-spine.008 def=True head=(0.0, -0.3, 0.67) tail=(0.0, -0.36, 0.74) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/ORG-spine.009 infl=1.00 mute=False
+BONE DEF-spine.010 par=DEF-spine.009 def=True head=(0.0, -0.36, 0.74) tail=(0.0, -0.41, 0.83) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/ORG-spine.010 infl=1.00 mute=False
+BONE DEF-spine.011 par=DEF-spine.010 def=True head=(0.0, -0.41, 0.83) tail=(0.0, -0.62, 0.87) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/ORG-spine.011 infl=1.00 mute=False
+BONE VIS_front_thigh_ik_pole.L par=root def=False head=(0.092, -0.19, 0.36) tail=(0.092, -0.19, 0.3781) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_LOCATION Copy Location tgt=RIG QUAD Dog/ORG-front_shin.L infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/front_thigh_ik_target.L infl=1.00 mute=False
+BONE VIS_front_thigh_ik_pole.R par=root def=False head=(-0.092, -0.19, 0.36) tail=(-0.092, -0.19, 0.3781) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_LOCATION Copy Location tgt=RIG QUAD Dog/ORG-front_shin.R infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/front_thigh_ik_target.R infl=1.00 mute=False
+BONE VIS_thigh_ik_pole.L par=root def=False head=(0.092, 0.2, 0.33) tail=(0.092, 0.2, 0.3506) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_LOCATION Copy Location tgt=RIG QUAD Dog/ORG-shin.L infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/thigh_ik_target.L infl=1.00 mute=False
+BONE VIS_thigh_ik_pole.R par=root def=False head=(-0.092, 0.2, 0.33) tail=(-0.092, 0.2, 0.3506) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_LOCATION Copy Location tgt=RIG QUAD Dog/ORG-shin.R infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/thigh_ik_target.R infl=1.00 mute=False
+BONE MCH-torso.parent par=None def=False head=(0.0, 0.26, 0.62) tail=(0.0, 0.3846, 0.62) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON ARMATURE SWITCH_PARENT tgt=None/ infl=1.00 mute=False targets=[('RIG QUAD Dog', 'root', 1.0)]
+BONE torso par=MCH-torso.parent def=False head=(0.0, 0.26, 0.62) tail=(0.0, 0.6338, 0.62) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    PROPS {'tail_follow': 0.0, 'neck_follow': 0.5, 'head_follow': 0.0, 'torso_parent': 1}
+BONE hips par=torso def=False head=(0.0, -0.17, 0.65) tail=(0.0, -0.0143, 0.65) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE chest par=torso def=False head=(0.0, -0.17, 0.65) tail=(0.0, 0.0377, 0.65) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-spine.007 par=torso def=False head=(0.0, -0.17, 0.65) tail=(0.0, -0.1077, 0.65) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/hips infl=0.25 mute=False
+BONE spine_fk.007 par=MCH-spine.007 def=False head=(0.0, -0.17, 0.65) tail=(0.0, -0.29, 0.665) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-spine.006 par=spine_fk.007 def=False head=(0.0, -0.05, 0.635) tail=(0.0, 0.0123, 0.635) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/hips infl=0.25 mute=False
+BONE spine_fk.006 par=MCH-spine.006 def=False head=(0.0, -0.05, 0.635) tail=(0.0, -0.18, 0.645) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE tweak_spine.007 par=spine_fk.006 def=False head=(0.0, -0.05, 0.635) tail=(0.0, -0.11, 0.6425) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE ORG-spine.007 par=tweak_spine.007 def=False head=(0.0, -0.05, 0.635) tail=(0.0, -0.17, 0.65) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-spine.005 par=spine_fk.006 def=False head=(0.0, 0.08, 0.625) tail=(0.0, 0.1423, 0.625) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/hips infl=0.25 mute=False
+BONE spine_fk.005 par=MCH-spine.005 def=False head=(0.0, 0.08, 0.625) tail=(0.0, -0.04, 0.63) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE tweak_spine.006 par=spine_fk.005 def=False head=(0.0, 0.08, 0.625) tail=(0.0, 0.015, 0.63) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE ORG-spine.006 par=tweak_spine.006 def=False head=(0.0, 0.08, 0.625) tail=(0.0, -0.05, 0.635) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-spine.004 par=spine_fk.005 def=False head=(0.0, 0.2, 0.62) tail=(0.0, 0.2623, 0.62) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/hips infl=0.25 mute=False
+BONE spine_fk.004 par=MCH-spine.004 def=False head=(0.0, 0.2, 0.62) tail=(0.0, 0.08, 0.62) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE tweak_spine.004 par=spine_fk.004 def=False head=(0.0, 0.32, 0.62) tail=(0.0, 0.26, 0.62) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE ORG-spine.004 par=tweak_spine.004 def=False head=(0.0, 0.32, 0.62) tail=(0.0, 0.2, 0.62) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-ROT-tail par=tweak_spine.004 def=False head=(0.0, 0.32, 0.62) tail=(0.0, 0.4112, 0.62) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_ROTATION Copy Rotation tgt=RIG QUAD Dog/torso infl=1.00 mute=False
+BONE spine.003 par=MCH-ROT-tail def=False head=(0.0, 0.32, 0.62) tail=(0.0, 0.41, 0.605) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_ROTATION Copy Rotation tgt=RIG QUAD Dog/spine_master.003 infl=1.00 mute=False
+BONE spine.002 par=spine.003 def=False head=(0.0, 0.41, 0.605) tail=(0.0, 0.5, 0.63) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_ROTATION Copy Rotation tgt=RIG QUAD Dog/spine.003 infl=1.00 mute=False
+BONE spine.001 par=spine.002 def=False head=(0.0, 0.5, 0.63) tail=(0.0, 0.62, 0.61) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_ROTATION Copy Rotation tgt=RIG QUAD Dog/spine.002 infl=1.00 mute=False
+BONE spine par=spine.001 def=False head=(0.0, 0.62, 0.61) tail=(0.0, 0.72, 0.56) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_ROTATION Copy Rotation tgt=RIG QUAD Dog/spine.001 infl=1.00 mute=False
+BONE tweak_spine.001 par=spine def=False head=(0.0, 0.62, 0.61) tail=(0.0, 0.68, 0.6) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE ORG-spine.001 par=tweak_spine.001 def=False head=(0.0, 0.62, 0.61) tail=(0.0, 0.5, 0.63) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/tweak_spine.002 infl=1.00 mute=False
+BONE tweak_spine par=spine def=False head=(0.0, 0.72, 0.56) tail=(0.0, 0.77, 0.535) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE ORG-spine par=tweak_spine def=False head=(0.0, 0.72, 0.56) tail=(0.0, 0.62, 0.61) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/tweak_spine.001 infl=1.00 mute=False
+BONE DEF-spine par=ORG-spine def=True head=(0.0, 0.72, 0.56) tail=(0.0, 0.62, 0.61) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/ORG-spine infl=1.00 mute=False
+BONE DEF-spine.001 par=DEF-spine def=True head=(0.0, 0.62, 0.61) tail=(0.0, 0.5, 0.63) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/ORG-spine.001 infl=1.00 mute=False
+BONE DEF-spine.002 par=DEF-spine.001 def=True head=(0.0, 0.5, 0.63) tail=(0.0, 0.41, 0.605) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/ORG-spine.002 infl=1.00 mute=False
+BONE DEF-spine.003 par=DEF-spine.002 def=True head=(0.0, 0.41, 0.605) tail=(0.0, 0.32, 0.62) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/ORG-spine.003 infl=1.00 mute=False
+BONE tweak_spine.002 par=spine.001 def=False head=(0.0, 0.5, 0.63) tail=(0.0, 0.545, 0.6425) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE ORG-spine.002 par=tweak_spine.002 def=False head=(0.0, 0.5, 0.63) tail=(0.0, 0.41, 0.605) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/tweak_spine.003 infl=1.00 mute=False
+BONE tweak_spine.003 par=spine.002 def=False head=(0.0, 0.41, 0.605) tail=(0.0, 0.455, 0.5975) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE ORG-spine.003 par=tweak_spine.003 def=False head=(0.0, 0.41, 0.605) tail=(0.0, 0.32, 0.62) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/tweak_spine.004 infl=1.00 mute=False
+BONE spine_master.003 par=tweak_spine.004 def=False head=(0.0, 0.32, 0.62) tail=(0.0, 0.41, 0.605) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE tweak_spine.005 par=spine_fk.004 def=False head=(0.0, 0.2, 0.62) tail=(0.0, 0.14, 0.6225) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE ORG-spine.005 par=tweak_spine.005 def=False head=(0.0, 0.2, 0.62) tail=(0.0, 0.08, 0.625) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE ORG-pelvis.L par=ORG-spine.005 def=False head=(0.0, 0.3, 0.5) tail=(0.07, 0.24, 0.66) inh_rot=True conn=False rotmode=YXZ local_loc=True ik_stretch=0.0
+BONE DEF-pelvis.L par=ORG-pelvis.L def=True head=(0.0, 0.3, 0.5) tail=(0.07, 0.24, 0.66) inh_rot=True conn=False rotmode=YXZ local_loc=True ik_stretch=0.0
+BONE ORG-pelvis.R par=ORG-spine.005 def=False head=(0.0, 0.3, 0.5) tail=(-0.07, 0.24, 0.66) inh_rot=True conn=False rotmode=YXZ local_loc=True ik_stretch=0.0
+BONE DEF-pelvis.R par=ORG-pelvis.R def=True head=(0.0, 0.3, 0.5) tail=(-0.07, 0.24, 0.66) inh_rot=True conn=False rotmode=YXZ local_loc=True ik_stretch=0.0
+BONE ORG-thigh.L par=ORG-spine.005 def=False head=(0.092, 0.265, 0.46) tail=(0.092, 0.2, 0.33) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/thigh_fk.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/MCH-thigh_ik.L infl=1.00 mute=False
+BONE ORG-shin.L par=ORG-thigh.L def=False head=(0.092, 0.2, 0.33) tail=(0.092, 0.33, 0.17) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/shin_fk.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/MCH-shin_ik.L infl=1.00 mute=False
+BONE ORG-foot.L par=ORG-shin.L def=False head=(0.092, 0.33, 0.17) tail=(0.092, 0.31, 0.045) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/foot_fk.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/MCH-thigh_ik_target.L infl=1.00 mute=False
+BONE ORG-toe.L par=ORG-foot.L def=False head=(0.092, 0.31, 0.045) tail=(0.092, 0.225, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/toe.L infl=1.00 mute=False
+BONE MCH-toe_tweak.L par=ORG-toe.L def=False head=(0.092, 0.31, 0.045) tail=(0.092, 0.2994, 0.0419) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE toe_tweak.L par=MCH-toe_tweak.L def=False head=(0.092, 0.31, 0.045) tail=(0.092, 0.2887, 0.0388) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE MCH-toe.L par=ORG-foot.L def=False head=(0.092, 0.31, 0.045) tail=(0.092, 0.2887, 0.0388) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/MCH-toe_ik_socket.L infl=1.00 mute=False
+BONE toe.L par=MCH-toe.L def=False head=(0.092, 0.31, 0.045) tail=(0.092, 0.225, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-foot_tweak.L par=ORG-foot.L def=False head=(0.092, 0.33, 0.17) tail=(0.092, 0.3275, 0.1544) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/MCH-thigh_parent.L infl=1.00 mute=False
+BONE foot_tweak.L par=MCH-foot_tweak.L def=False head=(0.092, 0.33, 0.17) tail=(0.092, 0.325, 0.1388) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 0.0}
+BONE MCH-foot_tweak.L.001 par=ORG-foot.L def=False head=(0.092, 0.32, 0.1075) tail=(0.092, 0.3175, 0.0919) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/foot_tweak.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/toe_tweak.L infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/toe_tweak.L infl=1.00 mute=False
+BONE foot_tweak.L.001 par=MCH-foot_tweak.L.001 def=False head=(0.092, 0.32, 0.1075) tail=(0.092, 0.315, 0.0763) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 1.0}
+BONE MCH-shin_tweak.L par=ORG-shin.L def=False head=(0.092, 0.2, 0.33) tail=(0.092, 0.2162, 0.31) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/MCH-thigh_parent.L infl=1.00 mute=False
+BONE shin_tweak.L par=MCH-shin_tweak.L def=False head=(0.092, 0.2, 0.33) tail=(0.092, 0.2325, 0.29) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 0.0}
+BONE MCH-shin_tweak.L.001 par=ORG-shin.L def=False head=(0.092, 0.265, 0.25) tail=(0.092, 0.2812, 0.23) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/shin_tweak.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/foot_tweak.L infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/foot_tweak.L infl=1.00 mute=False
+BONE shin_tweak.L.001 par=MCH-shin_tweak.L.001 def=False head=(0.092, 0.265, 0.25) tail=(0.092, 0.2975, 0.21) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 1.0}
+BONE MCH-thigh_parent_widget.L par=ORG-thigh.L def=False head=(0.092, 0.265, 0.46) tail=(0.092, 0.2596, 0.4492) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/root infl=1.00 mute=False
+BONE MCH-thigh_tweak.L.001 par=ORG-thigh.L def=False head=(0.092, 0.2325, 0.395) tail=(0.092, 0.2244, 0.3788) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/thigh_tweak.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/shin_tweak.L infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/shin_tweak.L infl=1.00 mute=False
+BONE thigh_tweak.L.001 par=MCH-thigh_tweak.L.001 def=False head=(0.092, 0.2325, 0.395) tail=(0.092, 0.2162, 0.3625) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 1.0}
+BONE ORG-thigh.R par=ORG-spine.005 def=False head=(-0.092, 0.265, 0.46) tail=(-0.092, 0.2, 0.33) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/thigh_fk.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/MCH-thigh_ik.R infl=1.00 mute=False
+BONE ORG-shin.R par=ORG-thigh.R def=False head=(-0.092, 0.2, 0.33) tail=(-0.092, 0.33, 0.17) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/shin_fk.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/MCH-shin_ik.R infl=1.00 mute=False
+BONE ORG-foot.R par=ORG-shin.R def=False head=(-0.092, 0.33, 0.17) tail=(-0.092, 0.31, 0.045) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/foot_fk.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/MCH-thigh_ik_target.R infl=1.00 mute=False
+BONE ORG-toe.R par=ORG-foot.R def=False head=(-0.092, 0.31, 0.045) tail=(-0.092, 0.225, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/toe.R infl=1.00 mute=False
+BONE MCH-toe_tweak.R par=ORG-toe.R def=False head=(-0.092, 0.31, 0.045) tail=(-0.092, 0.2994, 0.0419) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE toe_tweak.R par=MCH-toe_tweak.R def=False head=(-0.092, 0.31, 0.045) tail=(-0.092, 0.2887, 0.0388) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE MCH-toe.R par=ORG-foot.R def=False head=(-0.092, 0.31, 0.045) tail=(-0.092, 0.2887, 0.0388) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/MCH-toe_ik_socket.R infl=1.00 mute=False
+BONE toe.R par=MCH-toe.R def=False head=(-0.092, 0.31, 0.045) tail=(-0.092, 0.225, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-foot_tweak.R par=ORG-foot.R def=False head=(-0.092, 0.33, 0.17) tail=(-0.092, 0.3275, 0.1544) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/MCH-thigh_parent.R infl=1.00 mute=False
+BONE foot_tweak.R par=MCH-foot_tweak.R def=False head=(-0.092, 0.33, 0.17) tail=(-0.092, 0.325, 0.1388) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 0.0}
+BONE MCH-foot_tweak.R.001 par=ORG-foot.R def=False head=(-0.092, 0.32, 0.1075) tail=(-0.092, 0.3175, 0.0919) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/foot_tweak.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/toe_tweak.R infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/toe_tweak.R infl=1.00 mute=False
+BONE foot_tweak.R.001 par=MCH-foot_tweak.R.001 def=False head=(-0.092, 0.32, 0.1075) tail=(-0.092, 0.315, 0.0763) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 1.0}
+BONE MCH-shin_tweak.R par=ORG-shin.R def=False head=(-0.092, 0.2, 0.33) tail=(-0.092, 0.2162, 0.31) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/MCH-thigh_parent.R infl=1.00 mute=False
+BONE shin_tweak.R par=MCH-shin_tweak.R def=False head=(-0.092, 0.2, 0.33) tail=(-0.092, 0.2325, 0.29) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 0.0}
+BONE MCH-shin_tweak.R.001 par=ORG-shin.R def=False head=(-0.092, 0.265, 0.25) tail=(-0.092, 0.2812, 0.23) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/shin_tweak.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/foot_tweak.R infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/foot_tweak.R infl=1.00 mute=False
+BONE shin_tweak.R.001 par=MCH-shin_tweak.R.001 def=False head=(-0.092, 0.265, 0.25) tail=(-0.092, 0.2975, 0.21) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 1.0}
+BONE MCH-thigh_parent_widget.R par=ORG-thigh.R def=False head=(-0.092, 0.265, 0.46) tail=(-0.092, 0.2596, 0.4492) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/root infl=1.00 mute=False
+BONE MCH-thigh_tweak.R.001 par=ORG-thigh.R def=False head=(-0.092, 0.2325, 0.395) tail=(-0.092, 0.2244, 0.3788) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/thigh_tweak.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/shin_tweak.R infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/shin_tweak.R infl=1.00 mute=False
+BONE thigh_tweak.R.001 par=MCH-thigh_tweak.R.001 def=False head=(-0.092, 0.2325, 0.395) tail=(-0.092, 0.2162, 0.3625) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 1.0}
+BONE thigh_parent.L par=ORG-spine.005 def=False head=(0.092, 0.265, 0.46) tail=(0.092, 0.2487, 0.4275) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    PROPS {'FK_limb_follow': 0.0, 'IK_FK': 0.0, 'IK_Stretch': 1.0, 'pole_vector': False, 'IK_parent': 1, 'pole_parent': 6}
+BONE MCH-thigh_parent.L par=ORG-spine.005 def=False head=(0.092, 0.265, 0.46) tail=(0.092, 0.3013, 0.46) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/root infl=1.00 mute=False
+    CON COPY_ROTATION Copy Rotation tgt=RIG QUAD Dog/root infl=0.00 mute=False
+BONE thigh_fk.L par=MCH-thigh_parent.L def=False head=(0.092, 0.265, 0.46) tail=(0.092, 0.2, 0.33) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE shin_fk.L par=thigh_fk.L def=False head=(0.092, 0.2, 0.33) tail=(0.092, 0.33, 0.17) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-foot_fk.L par=shin_fk.L def=False head=(0.092, 0.33, 0.17) tail=(0.092, 0.325, 0.1388) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/MCH-thigh_parent.L infl=1.00 mute=False
+BONE foot_fk.L par=MCH-foot_fk.L def=False head=(0.092, 0.33, 0.17) tail=(0.092, 0.31, 0.045) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE thigh_ik.L par=MCH-thigh_parent.L def=False head=(0.092, 0.265, 0.46) tail=(0.092, 0.2, 0.33) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE MCH-thigh_ik_swing.L par=thigh_ik.L def=False head=(0.092, 0.265, 0.46) tail=(0.092, 0.2745, 0.4175) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/MCH-thigh_ik_target.L infl=1.00 mute=False
+BONE MCH-thigh_ik.L par=MCH-thigh_ik_swing.L def=False head=(0.092, 0.265, 0.46) tail=(0.092, 0.2, 0.33) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.1
+BONE MCH-shin_ik.L par=MCH-thigh_ik.L def=False head=(0.092, 0.2, 0.33) tail=(0.092, 0.33, 0.17) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.1
+    CON IK IK tgt=RIG QUAD Dog/MCH-thigh_ik_target.L infl=1.00 mute=False chain=2 stretch=True pole=None
+    CON IK IK.001 tgt=RIG QUAD Dog/MCH-thigh_ik_target.L infl=1.00 mute=True chain=2 stretch=True pole=RIG QUAD Dog
+BONE MCH-thigh_ik2.L par=thigh_ik.L def=False head=(0.092, 0.265, 0.46) tail=(0.092, 0.146, 0.222) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.1
+BONE MCH-shin_ik2.L par=MCH-thigh_ik2.L def=False head=(0.092, 0.146, 0.222) tail=(0.092, 0.31, 0.045) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.1
+    CON IK IK tgt=RIG QUAD Dog/MCH-thigh_ik2_target.L infl=1.00 mute=False chain=2 stretch=True pole=None
+    CON IK IK.001 tgt=RIG QUAD Dog/MCH-thigh_ik2_target.L infl=1.00 mute=True chain=2 stretch=True pole=RIG QUAD Dog
+BONE MCH-shin_ik3.L par=MCH-thigh_ik2.L def=False head=(0.092, 0.2, 0.33) tail=(0.092, 0.33, 0.17) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.1
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/thigh_ik.L infl=0.75 mute=False
+BONE MCH-foot_ik3.L par=MCH-shin_ik3.L def=False head=(0.092, 0.33, 0.17) tail=(0.092, 0.31, 0.045) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.1
+    CON IK IK tgt=RIG QUAD Dog/MCH-thigh_ik2_target.L infl=1.00 mute=False chain=2 stretch=True pole=None
+BONE foot_heel_ik.L par=MCH-foot_ik3.L def=False head=(0.092, 0.31, 0.045) tail=(0.092, 0.33, 0.17) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-thigh_ik_target.L par=foot_heel_ik.L def=False head=(0.092, 0.33, 0.17) tail=(0.092, 0.31, 0.045) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_LOCATION Copy Location tgt=RIG QUAD Dog/foot_heel_ik.L infl=1.00 mute=False
+    CON LIMIT_DISTANCE Limit Distance tgt=RIG QUAD Dog/MCH-thigh_parent.L infl=0.00 mute=False
+BONE MCH-thigh_tweak.L par=ORG-spine.005 def=False head=(0.092, 0.265, 0.46) tail=(0.092, 0.2569, 0.4438) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/MCH-thigh_parent.L infl=1.00 mute=False
+    CON COPY_LOCATION Copy Location tgt=RIG QUAD Dog/ORG-thigh.L infl=1.00 mute=False
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/ORG-thigh.L infl=1.00 mute=False
+BONE thigh_tweak.L par=MCH-thigh_tweak.L def=False head=(0.092, 0.265, 0.46) tail=(0.092, 0.2487, 0.4275) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE DEF-thigh.L par=ORG-spine.005 def=True head=(0.092, 0.265, 0.46) tail=(0.092, 0.2325, 0.395) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/thigh_tweak.L infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/thigh_tweak.L.001 infl=1.00 mute=False
+BONE DEF-thigh.L.001 par=DEF-thigh.L def=True head=(0.092, 0.2325, 0.395) tail=(0.092, 0.2, 0.33) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/thigh_tweak.L.001 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/shin_tweak.L infl=1.00 mute=False
+BONE DEF-shin.L par=DEF-thigh.L.001 def=True head=(0.092, 0.2, 0.33) tail=(0.092, 0.265, 0.25) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/shin_tweak.L infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/shin_tweak.L.001 infl=1.00 mute=False
+BONE DEF-shin.L.001 par=DEF-shin.L def=True head=(0.092, 0.265, 0.25) tail=(0.092, 0.33, 0.17) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/shin_tweak.L.001 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/foot_tweak.L infl=1.00 mute=False
+BONE DEF-foot.L par=DEF-shin.L.001 def=True head=(0.092, 0.33, 0.17) tail=(0.092, 0.32, 0.1075) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/foot_tweak.L infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/foot_tweak.L.001 infl=1.00 mute=False
+BONE DEF-foot.L.001 par=DEF-foot.L def=True head=(0.092, 0.32, 0.1075) tail=(0.092, 0.31, 0.045) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/foot_tweak.L.001 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/toe_tweak.L infl=1.00 mute=False
+BONE DEF-toe.L par=DEF-foot.L.001 def=True head=(0.092, 0.31, 0.045) tail=(0.092, 0.225, 0.02) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/toe_tweak.L infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/ORG-toe.L infl=1.00 mute=False
+BONE thigh_parent.R par=ORG-spine.005 def=False head=(-0.092, 0.265, 0.46) tail=(-0.092, 0.2487, 0.4275) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    PROPS {'FK_limb_follow': 0.0, 'IK_FK': 0.0, 'IK_Stretch': 1.0, 'pole_vector': False, 'IK_parent': 1, 'pole_parent': 6}
+BONE MCH-thigh_parent.R par=ORG-spine.005 def=False head=(-0.092, 0.265, 0.46) tail=(-0.092, 0.3013, 0.46) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/root infl=1.00 mute=False
+    CON COPY_ROTATION Copy Rotation tgt=RIG QUAD Dog/root infl=0.00 mute=False
+BONE thigh_fk.R par=MCH-thigh_parent.R def=False head=(-0.092, 0.265, 0.46) tail=(-0.092, 0.2, 0.33) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE shin_fk.R par=thigh_fk.R def=False head=(-0.092, 0.2, 0.33) tail=(-0.092, 0.33, 0.17) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-foot_fk.R par=shin_fk.R def=False head=(-0.092, 0.33, 0.17) tail=(-0.092, 0.325, 0.1388) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/MCH-thigh_parent.R infl=1.00 mute=False
+BONE foot_fk.R par=MCH-foot_fk.R def=False head=(-0.092, 0.33, 0.17) tail=(-0.092, 0.31, 0.045) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE thigh_ik.R par=MCH-thigh_parent.R def=False head=(-0.092, 0.265, 0.46) tail=(-0.092, 0.2, 0.33) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE MCH-thigh_ik_swing.R par=thigh_ik.R def=False head=(-0.092, 0.265, 0.46) tail=(-0.092, 0.2745, 0.4175) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/MCH-thigh_ik_target.R infl=1.00 mute=False
+BONE MCH-thigh_ik.R par=MCH-thigh_ik_swing.R def=False head=(-0.092, 0.265, 0.46) tail=(-0.092, 0.2, 0.33) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.1
+BONE MCH-shin_ik.R par=MCH-thigh_ik.R def=False head=(-0.092, 0.2, 0.33) tail=(-0.092, 0.33, 0.17) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.1
+    CON IK IK tgt=RIG QUAD Dog/MCH-thigh_ik_target.R infl=1.00 mute=False chain=2 stretch=True pole=None
+    CON IK IK.001 tgt=RIG QUAD Dog/MCH-thigh_ik_target.R infl=1.00 mute=True chain=2 stretch=True pole=RIG QUAD Dog
+BONE MCH-thigh_ik2.R par=thigh_ik.R def=False head=(-0.092, 0.265, 0.46) tail=(-0.092, 0.146, 0.222) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.1
+BONE MCH-shin_ik2.R par=MCH-thigh_ik2.R def=False head=(-0.092, 0.146, 0.222) tail=(-0.092, 0.31, 0.045) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.1
+    CON IK IK tgt=RIG QUAD Dog/MCH-thigh_ik2_target.R infl=1.00 mute=False chain=2 stretch=True pole=None
+    CON IK IK.001 tgt=RIG QUAD Dog/MCH-thigh_ik2_target.R infl=1.00 mute=True chain=2 stretch=True pole=RIG QUAD Dog
+BONE MCH-shin_ik3.R par=MCH-thigh_ik2.R def=False head=(-0.092, 0.2, 0.33) tail=(-0.092, 0.33, 0.17) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.1
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/thigh_ik.R infl=0.75 mute=False
+BONE MCH-foot_ik3.R par=MCH-shin_ik3.R def=False head=(-0.092, 0.33, 0.17) tail=(-0.092, 0.31, 0.045) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.1
+    CON IK IK tgt=RIG QUAD Dog/MCH-thigh_ik2_target.R infl=1.00 mute=False chain=2 stretch=True pole=None
+BONE foot_heel_ik.R par=MCH-foot_ik3.R def=False head=(-0.092, 0.31, 0.045) tail=(-0.092, 0.33, 0.17) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-thigh_ik_target.R par=foot_heel_ik.R def=False head=(-0.092, 0.33, 0.17) tail=(-0.092, 0.31, 0.045) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_LOCATION Copy Location tgt=RIG QUAD Dog/foot_heel_ik.R infl=1.00 mute=False
+    CON LIMIT_DISTANCE Limit Distance tgt=RIG QUAD Dog/MCH-thigh_parent.R infl=0.00 mute=False
+BONE MCH-thigh_tweak.R par=ORG-spine.005 def=False head=(-0.092, 0.265, 0.46) tail=(-0.092, 0.2569, 0.4438) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/MCH-thigh_parent.R infl=1.00 mute=False
+    CON COPY_LOCATION Copy Location tgt=RIG QUAD Dog/ORG-thigh.R infl=1.00 mute=False
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/ORG-thigh.R infl=1.00 mute=False
+BONE thigh_tweak.R par=MCH-thigh_tweak.R def=False head=(-0.092, 0.265, 0.46) tail=(-0.092, 0.2487, 0.4275) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE DEF-thigh.R par=ORG-spine.005 def=True head=(-0.092, 0.265, 0.46) tail=(-0.092, 0.2325, 0.395) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/thigh_tweak.R infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/thigh_tweak.R.001 infl=1.00 mute=False
+BONE DEF-thigh.R.001 par=DEF-thigh.R def=True head=(-0.092, 0.2325, 0.395) tail=(-0.092, 0.2, 0.33) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/thigh_tweak.R.001 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/shin_tweak.R infl=1.00 mute=False
+BONE DEF-shin.R par=DEF-thigh.R.001 def=True head=(-0.092, 0.2, 0.33) tail=(-0.092, 0.265, 0.25) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/shin_tweak.R infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/shin_tweak.R.001 infl=1.00 mute=False
+BONE DEF-shin.R.001 par=DEF-shin.R def=True head=(-0.092, 0.265, 0.25) tail=(-0.092, 0.33, 0.17) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/shin_tweak.R.001 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/foot_tweak.R infl=1.00 mute=False
+BONE DEF-foot.R par=DEF-shin.R.001 def=True head=(-0.092, 0.33, 0.17) tail=(-0.092, 0.32, 0.1075) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/foot_tweak.R infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/foot_tweak.R.001 infl=1.00 mute=False
+BONE DEF-foot.R.001 par=DEF-foot.R def=True head=(-0.092, 0.32, 0.1075) tail=(-0.092, 0.31, 0.045) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/foot_tweak.R.001 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/toe_tweak.R infl=1.00 mute=False
+BONE DEF-toe.R par=DEF-foot.R.001 def=True head=(-0.092, 0.31, 0.045) tail=(-0.092, 0.225, 0.02) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/toe_tweak.R infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/ORG-toe.R infl=1.00 mute=False
+BONE MCH-WGT-hips par=spine_fk.004 def=False head=(0.0, 0.32, 0.62) tail=(0.0, 0.2, 0.62) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-spine.008 par=torso def=False head=(0.0, -0.17, 0.65) tail=(0.0, -0.1077, 0.65) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/chest infl=1.00 mute=False
+BONE spine_fk.008 par=MCH-spine.008 def=False head=(0.0, -0.17, 0.65) tail=(0.0, -0.3, 0.67) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE ORG-spine.009 par=spine_fk.008 def=False head=(0.0, -0.3, 0.67) tail=(0.0, -0.36, 0.74) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/tweak_spine.009 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/tweak_spine.010 infl=1.00 mute=False
+BONE ORG-spine.010 par=ORG-spine.009 def=False head=(0.0, -0.36, 0.74) tail=(0.0, -0.41, 0.83) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/tweak_spine.010 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/head infl=1.00 mute=False
+BONE ORG-spine.011 par=ORG-spine.010 def=False head=(0.0, -0.41, 0.83) tail=(0.0, -0.62, 0.87) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/head infl=1.00 mute=False
+BONE MCH-ROT-neck par=spine_fk.008 def=False head=(0.0, -0.3, 0.67) tail=(0.0, -0.2078, 0.67) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_ROTATION Copy Rotation tgt=RIG QUAD Dog/torso infl=0.50 mute=False
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/torso infl=1.00 mute=False
+BONE neck par=MCH-ROT-neck def=False head=(0.0, -0.3, 0.67) tail=(0.0, -0.41, 0.83) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-ROT-head par=neck def=False head=(0.0, -0.41, 0.83) tail=(0.0, -0.1962, 0.83) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_ROTATION Copy Rotation tgt=RIG QUAD Dog/torso infl=1.00 mute=False
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/torso infl=1.00 mute=False
+BONE head par=MCH-ROT-head def=False head=(0.0, -0.41, 0.83) tail=(0.0, -0.62, 0.87) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE tweak_spine.009 par=neck def=False head=(0.0, -0.3, 0.67) tail=(0.0, -0.33, 0.705) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE MCH-STR-neck par=neck def=False head=(0.0, -0.3, 0.67) tail=(0.0, -0.41, 0.83) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/head infl=1.00 mute=False
+BONE MCH-spine.010 par=MCH-STR-neck def=False head=(0.0, -0.36, 0.74) tail=(0.0, -0.3746, 0.7612) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_ROTATION Copy Rotation tgt=RIG QUAD Dog/head infl=0.50 mute=False
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/neck infl=1.00 mute=False
+BONE tweak_spine.010 par=MCH-spine.010 def=False head=(0.0, -0.36, 0.74) tail=(0.0, -0.385, 0.785) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE MCH-pivot par=spine_fk.008 def=False head=(0.0, -0.17, 0.65) tail=(0.0, -0.2627, 0.6616) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/spine_fk.007 infl=0.50 mute=False
+BONE tweak_spine.008 par=MCH-pivot def=False head=(0.0, -0.17, 0.65) tail=(0.0, -0.235, 0.66) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE ORG-spine.008 par=tweak_spine.008 def=False head=(0.0, -0.17, 0.65) tail=(0.0, -0.3, 0.67) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE ORG-shoulder.L par=ORG-spine.008 def=False head=(0.05, -0.27, 0.7) tail=(0.092, -0.22, 0.5) inh_rot=True conn=False rotmode=YXZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/shoulder.L infl=1.00 mute=False
+BONE ORG-front_thigh.L par=ORG-shoulder.L def=False head=(0.092, -0.215, 0.49) tail=(0.092, -0.19, 0.36) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_thigh_fk.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/MCH-front_thigh_ik.L infl=1.00 mute=False
+BONE ORG-front_shin.L par=ORG-front_thigh.L def=False head=(0.092, -0.19, 0.36) tail=(0.092, -0.21, 0.18) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_shin_fk.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/MCH-front_shin_ik.L infl=1.00 mute=False
+BONE ORG-front_foot.L par=ORG-front_shin.L def=False head=(0.092, -0.21, 0.18) tail=(0.092, -0.214, 0.045) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_foot_fk.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/MCH-front_thigh_ik_target.L infl=1.00 mute=False
+BONE ORG-front_toe.L par=ORG-front_foot.L def=False head=(0.092, -0.214, 0.045) tail=(0.092, -0.3, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_toe.L infl=1.00 mute=False
+BONE MCH-front_toe_tweak.L par=ORG-front_toe.L def=False head=(0.092, -0.214, 0.045) tail=(0.092, -0.2248, 0.0419) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE front_toe_tweak.L par=MCH-front_toe_tweak.L def=False head=(0.092, -0.214, 0.045) tail=(0.092, -0.2355, 0.0388) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE MCH-front_toe.L par=ORG-front_foot.L def=False head=(0.092, -0.214, 0.045) tail=(0.092, -0.2355, 0.0388) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/MCH-front_toe_ik_socket.L infl=1.00 mute=False
+BONE front_toe.L par=MCH-front_toe.L def=False head=(0.092, -0.214, 0.045) tail=(0.092, -0.3, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-front_foot_tweak.L par=ORG-front_foot.L def=False head=(0.092, -0.21, 0.18) tail=(0.092, -0.2105, 0.1631) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/MCH-front_thigh_parent.L infl=1.00 mute=False
+BONE front_foot_tweak.L par=MCH-front_foot_tweak.L def=False head=(0.092, -0.21, 0.18) tail=(0.092, -0.211, 0.1463) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 0.0}
+BONE MCH-front_foot_tweak.L.001 par=ORG-front_foot.L def=False head=(0.092, -0.212, 0.1125) tail=(0.092, -0.2125, 0.0956) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_foot_tweak.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/front_toe_tweak.L infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/front_toe_tweak.L infl=1.00 mute=False
+BONE front_foot_tweak.L.001 par=MCH-front_foot_tweak.L.001 def=False head=(0.092, -0.212, 0.1125) tail=(0.092, -0.213, 0.0788) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 1.0}
+BONE MCH-front_shin_tweak.L par=ORG-front_shin.L def=False head=(0.092, -0.19, 0.36) tail=(0.092, -0.1925, 0.3375) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/MCH-front_thigh_parent.L infl=1.00 mute=False
+BONE front_shin_tweak.L par=MCH-front_shin_tweak.L def=False head=(0.092, -0.19, 0.36) tail=(0.092, -0.195, 0.315) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 0.0}
+BONE MCH-front_shin_tweak.L.001 par=ORG-front_shin.L def=False head=(0.092, -0.2, 0.27) tail=(0.092, -0.2025, 0.2475) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_shin_tweak.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/front_foot_tweak.L infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/front_foot_tweak.L infl=1.00 mute=False
+BONE front_shin_tweak.L.001 par=MCH-front_shin_tweak.L.001 def=False head=(0.092, -0.2, 0.27) tail=(0.092, -0.205, 0.225) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 1.0}
+BONE MCH-front_thigh_parent_widget.L par=ORG-front_thigh.L def=False head=(0.092, -0.215, 0.49) tail=(0.092, -0.2129, 0.4792) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/root infl=1.00 mute=False
+BONE MCH-front_thigh_tweak.L.001 par=ORG-front_thigh.L def=False head=(0.092, -0.2025, 0.425) tail=(0.092, -0.1994, 0.4087) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_thigh_tweak.L infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/front_shin_tweak.L infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/front_shin_tweak.L infl=1.00 mute=False
+BONE front_thigh_tweak.L.001 par=MCH-front_thigh_tweak.L.001 def=False head=(0.092, -0.2025, 0.425) tail=(0.092, -0.1963, 0.3925) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 1.0}
+BONE DEF-shoulder.L par=ORG-shoulder.L def=True head=(0.05, -0.27, 0.7) tail=(0.092, -0.22, 0.5) inh_rot=True conn=False rotmode=YXZ local_loc=True ik_stretch=0.0
+BONE front_thigh_parent.L par=ORG-shoulder.L def=False head=(0.092, -0.215, 0.49) tail=(0.092, -0.2088, 0.4575) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    PROPS {'FK_limb_follow': 0.0, 'IK_FK': 0.0, 'IK_Stretch': 1.0, 'pole_vector': False, 'IK_parent': 1, 'pole_parent': 6}
+BONE MCH-front_thigh_parent.L par=ORG-shoulder.L def=False head=(0.092, -0.215, 0.49) tail=(0.092, -0.1819, 0.49) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/root infl=1.00 mute=False
+    CON COPY_ROTATION Copy Rotation tgt=RIG QUAD Dog/root infl=0.00 mute=False
+BONE front_thigh_fk.L par=MCH-front_thigh_parent.L def=False head=(0.092, -0.215, 0.49) tail=(0.092, -0.19, 0.36) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE front_shin_fk.L par=front_thigh_fk.L def=False head=(0.092, -0.19, 0.36) tail=(0.092, -0.21, 0.18) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-front_foot_fk.L par=front_shin_fk.L def=False head=(0.092, -0.21, 0.18) tail=(0.092, -0.211, 0.1463) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/MCH-front_thigh_parent.L infl=1.00 mute=False
+BONE front_foot_fk.L par=MCH-front_foot_fk.L def=False head=(0.092, -0.21, 0.18) tail=(0.092, -0.214, 0.045) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE front_thigh_ik.L par=MCH-front_thigh_parent.L def=False head=(0.092, -0.215, 0.49) tail=(0.092, -0.19, 0.36) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE MCH-front_thigh_ik_swing.L par=front_thigh_ik.L def=False head=(0.092, -0.215, 0.49) tail=(0.092, -0.2144, 0.4503) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/MCH-front_thigh_ik_target.L infl=1.00 mute=False
+BONE MCH-front_thigh_ik.L par=MCH-front_thigh_ik_swing.L def=False head=(0.092, -0.215, 0.49) tail=(0.092, -0.19, 0.36) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.1
+BONE MCH-front_shin_ik.L par=MCH-front_thigh_ik.L def=False head=(0.092, -0.19, 0.36) tail=(0.092, -0.21, 0.18) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.1
+    CON IK IK tgt=RIG QUAD Dog/MCH-front_thigh_ik_target.L infl=1.00 mute=False chain=2 stretch=True pole=None
+    CON IK IK.001 tgt=RIG QUAD Dog/MCH-front_thigh_ik_target.L infl=1.00 mute=True chain=2 stretch=True pole=RIG QUAD Dog
+BONE MCH-front_thigh_ik2.L par=front_thigh_ik.L def=False head=(0.092, -0.215, 0.49) tail=(0.092, -0.19, 0.36) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.1
+BONE MCH-front_shin_ik2.L par=MCH-front_thigh_ik2.L def=False head=(0.092, -0.19, 0.36) tail=(0.092, -0.214, 0.045) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.1
+    CON IK IK tgt=RIG QUAD Dog/MCH-front_toe_ik_socket.L infl=1.00 mute=False chain=2 stretch=True pole=None
+    CON IK IK.001 tgt=RIG QUAD Dog/MCH-front_toe_ik_socket.L infl=1.00 mute=True chain=2 stretch=True pole=RIG QUAD Dog
+BONE MCH-front_thigh_tweak.L par=ORG-shoulder.L def=False head=(0.092, -0.215, 0.49) tail=(0.092, -0.2119, 0.4737) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/MCH-front_thigh_parent.L infl=1.00 mute=False
+    CON COPY_LOCATION Copy Location tgt=RIG QUAD Dog/ORG-front_thigh.L infl=1.00 mute=False
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/ORG-front_thigh.L infl=1.00 mute=False
+BONE front_thigh_tweak.L par=MCH-front_thigh_tweak.L def=False head=(0.092, -0.215, 0.49) tail=(0.092, -0.2088, 0.4575) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE DEF-front_thigh.L par=ORG-shoulder.L def=True head=(0.092, -0.215, 0.49) tail=(0.092, -0.2025, 0.425) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_thigh_tweak.L infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/front_thigh_tweak.L.001 infl=1.00 mute=False
+BONE DEF-front_thigh.L.001 par=DEF-front_thigh.L def=True head=(0.092, -0.2025, 0.425) tail=(0.092, -0.19, 0.36) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_thigh_tweak.L.001 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/front_shin_tweak.L infl=1.00 mute=False
+BONE DEF-front_shin.L par=DEF-front_thigh.L.001 def=True head=(0.092, -0.19, 0.36) tail=(0.092, -0.2, 0.27) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_shin_tweak.L infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/front_shin_tweak.L.001 infl=1.00 mute=False
+BONE DEF-front_shin.L.001 par=DEF-front_shin.L def=True head=(0.092, -0.2, 0.27) tail=(0.092, -0.21, 0.18) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_shin_tweak.L.001 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/front_foot_tweak.L infl=1.00 mute=False
+BONE DEF-front_foot.L par=DEF-front_shin.L.001 def=True head=(0.092, -0.21, 0.18) tail=(0.092, -0.212, 0.1125) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_foot_tweak.L infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/front_foot_tweak.L.001 infl=1.00 mute=False
+BONE DEF-front_foot.L.001 par=DEF-front_foot.L def=True head=(0.092, -0.212, 0.1125) tail=(0.092, -0.214, 0.045) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_foot_tweak.L.001 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/front_toe_tweak.L infl=1.00 mute=False
+BONE DEF-front_toe.L par=DEF-front_foot.L.001 def=True head=(0.092, -0.214, 0.045) tail=(0.092, -0.3, 0.02) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_toe_tweak.L infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/ORG-front_toe.L infl=1.00 mute=False
+BONE ORG-shoulder.R par=ORG-spine.008 def=False head=(-0.05, -0.27, 0.7) tail=(-0.092, -0.22, 0.5) inh_rot=True conn=False rotmode=YXZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/shoulder.R infl=1.00 mute=False
+BONE ORG-front_thigh.R par=ORG-shoulder.R def=False head=(-0.092, -0.215, 0.49) tail=(-0.092, -0.19, 0.36) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_thigh_fk.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/MCH-front_thigh_ik.R infl=1.00 mute=False
+BONE ORG-front_shin.R par=ORG-front_thigh.R def=False head=(-0.092, -0.19, 0.36) tail=(-0.092, -0.21, 0.18) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_shin_fk.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/MCH-front_shin_ik.R infl=1.00 mute=False
+BONE ORG-front_foot.R par=ORG-front_shin.R def=False head=(-0.092, -0.21, 0.18) tail=(-0.092, -0.214, 0.045) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_foot_fk.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/MCH-front_thigh_ik_target.R infl=1.00 mute=False
+BONE ORG-front_toe.R par=ORG-front_foot.R def=False head=(-0.092, -0.214, 0.045) tail=(-0.092, -0.3, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_toe.R infl=1.00 mute=False
+BONE MCH-front_toe_tweak.R par=ORG-front_toe.R def=False head=(-0.092, -0.214, 0.045) tail=(-0.092, -0.2248, 0.0419) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE front_toe_tweak.R par=MCH-front_toe_tweak.R def=False head=(-0.092, -0.214, 0.045) tail=(-0.092, -0.2355, 0.0388) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE MCH-front_toe.R par=ORG-front_foot.R def=False head=(-0.092, -0.214, 0.045) tail=(-0.092, -0.2355, 0.0388) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/MCH-front_toe_ik_socket.R infl=1.00 mute=False
+BONE front_toe.R par=MCH-front_toe.R def=False head=(-0.092, -0.214, 0.045) tail=(-0.092, -0.3, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-front_foot_tweak.R par=ORG-front_foot.R def=False head=(-0.092, -0.21, 0.18) tail=(-0.092, -0.2105, 0.1631) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/MCH-front_thigh_parent.R infl=1.00 mute=False
+BONE front_foot_tweak.R par=MCH-front_foot_tweak.R def=False head=(-0.092, -0.21, 0.18) tail=(-0.092, -0.211, 0.1463) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 0.0}
+BONE MCH-front_foot_tweak.R.001 par=ORG-front_foot.R def=False head=(-0.092, -0.212, 0.1125) tail=(-0.092, -0.2125, 0.0956) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_foot_tweak.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/front_toe_tweak.R infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/front_toe_tweak.R infl=1.00 mute=False
+BONE front_foot_tweak.R.001 par=MCH-front_foot_tweak.R.001 def=False head=(-0.092, -0.212, 0.1125) tail=(-0.092, -0.213, 0.0788) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 1.0}
+BONE MCH-front_shin_tweak.R par=ORG-front_shin.R def=False head=(-0.092, -0.19, 0.36) tail=(-0.092, -0.1925, 0.3375) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/MCH-front_thigh_parent.R infl=1.00 mute=False
+BONE front_shin_tweak.R par=MCH-front_shin_tweak.R def=False head=(-0.092, -0.19, 0.36) tail=(-0.092, -0.195, 0.315) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 0.0}
+BONE MCH-front_shin_tweak.R.001 par=ORG-front_shin.R def=False head=(-0.092, -0.2, 0.27) tail=(-0.092, -0.2025, 0.2475) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_shin_tweak.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/front_foot_tweak.R infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/front_foot_tweak.R infl=1.00 mute=False
+BONE front_shin_tweak.R.001 par=MCH-front_shin_tweak.R.001 def=False head=(-0.092, -0.2, 0.27) tail=(-0.092, -0.205, 0.225) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 1.0}
+BONE MCH-front_thigh_parent_widget.R par=ORG-front_thigh.R def=False head=(-0.092, -0.215, 0.49) tail=(-0.092, -0.2129, 0.4792) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/root infl=1.00 mute=False
+BONE MCH-front_thigh_tweak.R.001 par=ORG-front_thigh.R def=False head=(-0.092, -0.2025, 0.425) tail=(-0.092, -0.1994, 0.4087) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_thigh_tweak.R infl=1.00 mute=False
+    CON COPY_TRANSFORMS Copy Transforms.001 tgt=RIG QUAD Dog/front_shin_tweak.R infl=0.50 mute=False
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/front_shin_tweak.R infl=1.00 mute=False
+BONE front_thigh_tweak.R.001 par=MCH-front_thigh_tweak.R.001 def=False head=(-0.092, -0.2025, 0.425) tail=(-0.092, -0.1963, 0.3925) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+    PROPS {'rubber_tweak': 1.0}
+BONE DEF-shoulder.R par=ORG-shoulder.R def=True head=(-0.05, -0.27, 0.7) tail=(-0.092, -0.22, 0.5) inh_rot=True conn=False rotmode=YXZ local_loc=True ik_stretch=0.0
+BONE front_thigh_parent.R par=ORG-shoulder.R def=False head=(-0.092, -0.215, 0.49) tail=(-0.092, -0.2088, 0.4575) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    PROPS {'FK_limb_follow': 0.0, 'IK_FK': 0.0, 'IK_Stretch': 1.0, 'pole_vector': False, 'IK_parent': 1, 'pole_parent': 6}
+BONE MCH-front_thigh_parent.R par=ORG-shoulder.R def=False head=(-0.092, -0.215, 0.49) tail=(-0.092, -0.1819, 0.49) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/root infl=1.00 mute=False
+    CON COPY_ROTATION Copy Rotation tgt=RIG QUAD Dog/root infl=0.00 mute=False
+BONE front_thigh_fk.R par=MCH-front_thigh_parent.R def=False head=(-0.092, -0.215, 0.49) tail=(-0.092, -0.19, 0.36) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE front_shin_fk.R par=front_thigh_fk.R def=False head=(-0.092, -0.19, 0.36) tail=(-0.092, -0.21, 0.18) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-front_foot_fk.R par=front_shin_fk.R def=False head=(-0.092, -0.21, 0.18) tail=(-0.092, -0.211, 0.1463) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/MCH-front_thigh_parent.R infl=1.00 mute=False
+BONE front_foot_fk.R par=MCH-front_foot_fk.R def=False head=(-0.092, -0.21, 0.18) tail=(-0.092, -0.214, 0.045) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE front_thigh_ik.R par=MCH-front_thigh_parent.R def=False head=(-0.092, -0.215, 0.49) tail=(-0.092, -0.19, 0.36) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE MCH-front_thigh_ik_swing.R par=front_thigh_ik.R def=False head=(-0.092, -0.215, 0.49) tail=(-0.092, -0.2144, 0.4503) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/MCH-front_thigh_ik_target.R infl=1.00 mute=False
+BONE MCH-front_thigh_ik.R par=MCH-front_thigh_ik_swing.R def=False head=(-0.092, -0.215, 0.49) tail=(-0.092, -0.19, 0.36) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.1
+BONE MCH-front_shin_ik.R par=MCH-front_thigh_ik.R def=False head=(-0.092, -0.19, 0.36) tail=(-0.092, -0.21, 0.18) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.1
+    CON IK IK tgt=RIG QUAD Dog/MCH-front_thigh_ik_target.R infl=1.00 mute=False chain=2 stretch=True pole=None
+    CON IK IK.001 tgt=RIG QUAD Dog/MCH-front_thigh_ik_target.R infl=1.00 mute=True chain=2 stretch=True pole=RIG QUAD Dog
+BONE MCH-front_thigh_ik2.R par=front_thigh_ik.R def=False head=(-0.092, -0.215, 0.49) tail=(-0.092, -0.19, 0.36) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.1
+BONE MCH-front_shin_ik2.R par=MCH-front_thigh_ik2.R def=False head=(-0.092, -0.19, 0.36) tail=(-0.092, -0.214, 0.045) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.1
+    CON IK IK tgt=RIG QUAD Dog/MCH-front_toe_ik_socket.R infl=1.00 mute=False chain=2 stretch=True pole=None
+    CON IK IK.001 tgt=RIG QUAD Dog/MCH-front_toe_ik_socket.R infl=1.00 mute=True chain=2 stretch=True pole=RIG QUAD Dog
+BONE MCH-front_thigh_tweak.R par=ORG-shoulder.R def=False head=(-0.092, -0.215, 0.49) tail=(-0.092, -0.2119, 0.4737) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_SCALE Copy Scale tgt=RIG QUAD Dog/MCH-front_thigh_parent.R infl=1.00 mute=False
+    CON COPY_LOCATION Copy Location tgt=RIG QUAD Dog/ORG-front_thigh.R infl=1.00 mute=False
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/ORG-front_thigh.R infl=1.00 mute=False
+BONE front_thigh_tweak.R par=MCH-front_thigh_tweak.R def=False head=(-0.092, -0.215, 0.49) tail=(-0.092, -0.2088, 0.4575) inh_rot=True conn=False rotmode=ZXY local_loc=True ik_stretch=0.0
+BONE DEF-front_thigh.R par=ORG-shoulder.R def=True head=(-0.092, -0.215, 0.49) tail=(-0.092, -0.2025, 0.425) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_thigh_tweak.R infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/front_thigh_tweak.R.001 infl=1.00 mute=False
+BONE DEF-front_thigh.R.001 par=DEF-front_thigh.R def=True head=(-0.092, -0.2025, 0.425) tail=(-0.092, -0.19, 0.36) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_thigh_tweak.R.001 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/front_shin_tweak.R infl=1.00 mute=False
+BONE DEF-front_shin.R par=DEF-front_thigh.R.001 def=True head=(-0.092, -0.19, 0.36) tail=(-0.092, -0.2, 0.27) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_shin_tweak.R infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/front_shin_tweak.R.001 infl=1.00 mute=False
+BONE DEF-front_shin.R.001 par=DEF-front_shin.R def=True head=(-0.092, -0.2, 0.27) tail=(-0.092, -0.21, 0.18) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_shin_tweak.R.001 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/front_foot_tweak.R infl=1.00 mute=False
+BONE DEF-front_foot.R par=DEF-front_shin.R.001 def=True head=(-0.092, -0.21, 0.18) tail=(-0.092, -0.212, 0.1125) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_foot_tweak.R infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/front_foot_tweak.R.001 infl=1.00 mute=False
+BONE DEF-front_foot.R.001 par=DEF-front_foot.R def=True head=(-0.092, -0.212, 0.1125) tail=(-0.092, -0.214, 0.045) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_foot_tweak.R.001 infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/front_toe_tweak.R infl=1.00 mute=False
+BONE DEF-front_toe.R par=DEF-front_foot.R.001 def=True head=(-0.092, -0.214, 0.045) tail=(-0.092, -0.3, 0.02) inh_rot=True conn=True rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/front_toe_tweak.R infl=1.00 mute=False
+    CON STRETCH_TO Stretch To tgt=RIG QUAD Dog/ORG-front_toe.R infl=1.00 mute=False
+BONE ORG-breast.L par=ORG-spine.008 def=False head=(0.03, -0.25, 0.52) tail=(0.03, -0.36, 0.5) inh_rot=True conn=False rotmode=YXZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/breast.L infl=1.00 mute=False
+BONE DEF-breast.L par=ORG-breast.L def=True head=(0.03, -0.25, 0.52) tail=(0.03, -0.36, 0.5) inh_rot=True conn=False rotmode=YXZ local_loc=True ik_stretch=0.0
+BONE ORG-breast.R par=ORG-spine.008 def=False head=(-0.03, -0.25, 0.52) tail=(-0.03, -0.36, 0.5) inh_rot=True conn=False rotmode=YXZ local_loc=True ik_stretch=0.0
+    CON COPY_TRANSFORMS Copy Transforms tgt=RIG QUAD Dog/breast.R infl=1.00 mute=False
+BONE DEF-breast.R par=ORG-breast.R def=True head=(-0.03, -0.25, 0.52) tail=(-0.03, -0.36, 0.5) inh_rot=True conn=False rotmode=YXZ local_loc=True ik_stretch=0.0
+BONE breast.L par=ORG-spine.008 def=False head=(0.03, -0.25, 0.52) tail=(0.03, -0.36, 0.5) inh_rot=True conn=False rotmode=YXZ local_loc=True ik_stretch=0.0
+BONE breast.R par=ORG-spine.008 def=False head=(-0.03, -0.25, 0.52) tail=(-0.03, -0.36, 0.5) inh_rot=True conn=False rotmode=YXZ local_loc=True ik_stretch=0.0
+BONE shoulder.L par=ORG-spine.008 def=False head=(0.05, -0.27, 0.7) tail=(0.092, -0.22, 0.5) inh_rot=True conn=False rotmode=YXZ local_loc=True ik_stretch=0.0
+BONE shoulder.R par=ORG-spine.008 def=False head=(-0.05, -0.27, 0.7) tail=(-0.092, -0.22, 0.5) inh_rot=True conn=False rotmode=YXZ local_loc=True ik_stretch=0.0
+BONE MCH-WGT-chest par=spine_fk.008 def=False head=(0.0, -0.17, 0.65) tail=(0.0, -0.3, 0.67) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-front_foot_ik.parent.L par=None def=False head=(0.092, -0.3, 0.02) tail=(0.092, -0.27, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON ARMATURE SWITCH_PARENT tgt=None/ infl=1.00 mute=False targets=[('RIG QUAD Dog', 'root', 1.0), ('RIG QUAD Dog', 'torso', 0.0), ('RIG QUAD Dog', 'ORG-spine.004', 0.0), ('RIG QUAD Dog', 'ORG-spine.008', 0.0), ('RIG QUAD Dog', 'ORG-spine.011', 0.0), ('RIG QUAD Dog', 'ORG-shoulder.L', 0.0)]
+BONE front_foot_ik.L par=MCH-front_foot_ik.parent.L def=False head=(0.092, -0.3, 0.02) tail=(0.092, -0.21, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=False ik_stretch=0.0
+BONE MCH-front_toe_ik_socket.L par=front_foot_ik.L def=False head=(0.092, -0.214, 0.045) tail=(0.092, -0.3, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-front_foot_track.L par=MCH-front_toe_ik_socket.L def=False head=(0.092, -0.214, 0.045) tail=(0.092, -0.169, 0.045) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/MCH-front_shin_ik2.L infl=0.00 mute=False
+BONE MCH-front_foot_parent.L par=MCH-front_foot_track.L def=False head=(0.092, -0.214, 0.045) tail=(0.092, -0.1802, 0.045) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE front_foot_heel_ik.L par=MCH-front_foot_parent.L def=False head=(0.092, -0.214, 0.045) tail=(0.092, -0.21, 0.18) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-front_thigh_ik_target.L par=front_foot_heel_ik.L def=False head=(0.092, -0.21, 0.18) tail=(0.092, -0.214, 0.045) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_LOCATION Copy Location tgt=RIG QUAD Dog/front_foot_heel_ik.L infl=1.00 mute=False
+    CON LIMIT_DISTANCE Limit Distance tgt=RIG QUAD Dog/MCH-front_thigh_parent.L infl=0.00 mute=False
+BONE MCH-front_thigh_ik_target.parent.L par=None def=False head=(0.092, 0.12, 0.365) tail=(0.092, 0.1329, 0.365) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON ARMATURE SWITCH_PARENT tgt=None/ infl=1.00 mute=False targets=[('RIG QUAD Dog', 'root', 0.0), ('RIG QUAD Dog', 'torso', 0.0), ('RIG QUAD Dog', 'ORG-spine.004', 0.0), ('RIG QUAD Dog', 'ORG-spine.008', 0.0), ('RIG QUAD Dog', 'ORG-spine.011', 0.0), ('RIG QUAD Dog', 'ORG-shoulder.L', 1.0), ('RIG QUAD Dog', 'MCH-front_toe_ik_socket.L', 0.0)]
+BONE front_thigh_ik_target.L par=MCH-front_thigh_ik_target.parent.L def=False head=(0.092, 0.12, 0.365) tail=(0.092, 0.0812, 0.3644) inh_rot=True conn=False rotmode=QUATERNION local_loc=False ik_stretch=0.0
+BONE MCH-front_foot_ik.parent.R par=None def=False head=(-0.092, -0.3, 0.02) tail=(-0.092, -0.27, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON ARMATURE SWITCH_PARENT tgt=None/ infl=1.00 mute=False targets=[('RIG QUAD Dog', 'root', 1.0), ('RIG QUAD Dog', 'torso', 0.0), ('RIG QUAD Dog', 'ORG-spine.004', 0.0), ('RIG QUAD Dog', 'ORG-spine.008', 0.0), ('RIG QUAD Dog', 'ORG-spine.011', 0.0), ('RIG QUAD Dog', 'ORG-shoulder.R', 0.0)]
+BONE front_foot_ik.R par=MCH-front_foot_ik.parent.R def=False head=(-0.092, -0.3, 0.02) tail=(-0.092, -0.21, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=False ik_stretch=0.0
+BONE MCH-front_toe_ik_socket.R par=front_foot_ik.R def=False head=(-0.092, -0.214, 0.045) tail=(-0.092, -0.3, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-front_foot_track.R par=MCH-front_toe_ik_socket.R def=False head=(-0.092, -0.214, 0.045) tail=(-0.092, -0.169, 0.045) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON DAMPED_TRACK Damped Track tgt=RIG QUAD Dog/MCH-front_shin_ik2.R infl=0.00 mute=False
+BONE MCH-front_foot_parent.R par=MCH-front_foot_track.R def=False head=(-0.092, -0.214, 0.045) tail=(-0.092, -0.1802, 0.045) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE front_foot_heel_ik.R par=MCH-front_foot_parent.R def=False head=(-0.092, -0.214, 0.045) tail=(-0.092, -0.21, 0.18) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-front_thigh_ik_target.R par=front_foot_heel_ik.R def=False head=(-0.092, -0.21, 0.18) tail=(-0.092, -0.214, 0.045) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_LOCATION Copy Location tgt=RIG QUAD Dog/front_foot_heel_ik.R infl=1.00 mute=False
+    CON LIMIT_DISTANCE Limit Distance tgt=RIG QUAD Dog/MCH-front_thigh_parent.R infl=0.00 mute=False
+BONE MCH-front_thigh_ik_target.parent.R par=None def=False head=(-0.092, 0.12, 0.365) tail=(-0.092, 0.1329, 0.365) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON ARMATURE SWITCH_PARENT tgt=None/ infl=1.00 mute=False targets=[('RIG QUAD Dog', 'root', 0.0), ('RIG QUAD Dog', 'torso', 0.0), ('RIG QUAD Dog', 'ORG-spine.004', 0.0), ('RIG QUAD Dog', 'ORG-spine.008', 0.0), ('RIG QUAD Dog', 'ORG-spine.011', 0.0), ('RIG QUAD Dog', 'ORG-shoulder.R', 1.0), ('RIG QUAD Dog', 'MCH-front_toe_ik_socket.R', 0.0)]
+BONE front_thigh_ik_target.R par=MCH-front_thigh_ik_target.parent.R def=False head=(-0.092, 0.12, 0.365) tail=(-0.092, 0.0812, 0.3644) inh_rot=True conn=False rotmode=QUATERNION local_loc=False ik_stretch=0.0
+BONE MCH-foot_ik.parent.L par=None def=False head=(0.092, 0.225, 0.02) tail=(0.092, 0.26, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON ARMATURE SWITCH_PARENT tgt=None/ infl=1.00 mute=False targets=[('RIG QUAD Dog', 'root', 1.0), ('RIG QUAD Dog', 'torso', 0.0), ('RIG QUAD Dog', 'ORG-spine.004', 0.0), ('RIG QUAD Dog', 'ORG-spine.008', 0.0), ('RIG QUAD Dog', 'ORG-spine.011', 0.0), ('RIG QUAD Dog', 'ORG-spine.005', 0.0)]
+BONE foot_ik.L par=MCH-foot_ik.parent.L def=False head=(0.092, 0.225, 0.02) tail=(0.092, 0.33, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=False ik_stretch=0.0
+BONE MCH-toe_ik_socket.L par=foot_ik.L def=False head=(0.092, 0.31, 0.045) tail=(0.092, 0.225, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-thigh_ik2_target.L par=MCH-toe_ik_socket.L def=False head=(0.092, 0.31, 0.045) tail=(0.092, 0.2675, 0.0325) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_LOCATION Copy Location tgt=RIG QUAD Dog/MCH-toe_ik_socket.L infl=1.00 mute=False
+    CON LIMIT_DISTANCE Limit Distance tgt=RIG QUAD Dog/MCH-thigh_parent.L infl=0.00 mute=False
+BONE MCH-thigh_ik_target.parent.L par=None def=False head=(0.092, -0.09, 0.265) tail=(0.092, -0.0776, 0.265) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON ARMATURE SWITCH_PARENT tgt=None/ infl=1.00 mute=False targets=[('RIG QUAD Dog', 'root', 0.0), ('RIG QUAD Dog', 'torso', 0.0), ('RIG QUAD Dog', 'ORG-spine.004', 0.0), ('RIG QUAD Dog', 'ORG-spine.008', 0.0), ('RIG QUAD Dog', 'ORG-spine.011', 0.0), ('RIG QUAD Dog', 'ORG-spine.005', 1.0), ('RIG QUAD Dog', 'MCH-thigh_ik2_target.L', 0.0)]
+BONE thigh_ik_target.L par=MCH-thigh_ik_target.parent.L def=False head=(0.092, -0.09, 0.265) tail=(0.092, -0.0538, 0.2731) inh_rot=True conn=False rotmode=QUATERNION local_loc=False ik_stretch=0.0
+BONE MCH-foot_ik.parent.R par=None def=False head=(-0.092, 0.225, 0.02) tail=(-0.092, 0.26, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON ARMATURE SWITCH_PARENT tgt=None/ infl=1.00 mute=False targets=[('RIG QUAD Dog', 'root', 1.0), ('RIG QUAD Dog', 'torso', 0.0), ('RIG QUAD Dog', 'ORG-spine.004', 0.0), ('RIG QUAD Dog', 'ORG-spine.008', 0.0), ('RIG QUAD Dog', 'ORG-spine.011', 0.0), ('RIG QUAD Dog', 'ORG-spine.005', 0.0)]
+BONE foot_ik.R par=MCH-foot_ik.parent.R def=False head=(-0.092, 0.225, 0.02) tail=(-0.092, 0.33, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=False ik_stretch=0.0
+BONE MCH-toe_ik_socket.R par=foot_ik.R def=False head=(-0.092, 0.31, 0.045) tail=(-0.092, 0.225, 0.02) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+BONE MCH-thigh_ik2_target.R par=MCH-toe_ik_socket.R def=False head=(-0.092, 0.31, 0.045) tail=(-0.092, 0.2675, 0.0325) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON COPY_LOCATION Copy Location tgt=RIG QUAD Dog/MCH-toe_ik_socket.R infl=1.00 mute=False
+    CON LIMIT_DISTANCE Limit Distance tgt=RIG QUAD Dog/MCH-thigh_parent.R infl=0.00 mute=False
+BONE MCH-thigh_ik_target.parent.R par=None def=False head=(-0.092, -0.09, 0.265) tail=(-0.092, -0.0776, 0.265) inh_rot=True conn=False rotmode=QUATERNION local_loc=True ik_stretch=0.0
+    CON ARMATURE SWITCH_PARENT tgt=None/ infl=1.00 mute=False targets=[('RIG QUAD Dog', 'root', 0.0), ('RIG QUAD Dog', 'torso', 0.0), ('RIG QUAD Dog', 'ORG-spine.004', 0.0), ('RIG QUAD Dog', 'ORG-spine.008', 0.0), ('RIG QUAD Dog', 'ORG-spine.011', 0.0), ('RIG QUAD Dog', 'ORG-spine.005', 1.0), ('RIG QUAD Dog', 'MCH-thigh_ik2_target.R', 0.0)]
+BONE thigh_ik_target.R par=MCH-thigh_ik_target.parent.R def=False head=(-0.092, -0.09, 0.265) tail=(-0.092, -0.0538, 0.2731) inh_rot=True conn=False rotmode=QUATERNION local_loc=False ik_stretch=0.0
+--- IK chains
+IK owner=MCH-shin_ik.L chain=[('MCH-shin_ik.L', 0.1), ('MCH-thigh_ik.L', 0.1)] use_stretch=True mute=False
+IK owner=MCH-shin_ik.L chain=[('MCH-shin_ik.L', 0.1), ('MCH-thigh_ik.L', 0.1)] use_stretch=True mute=True
+IK owner=MCH-shin_ik2.L chain=[('MCH-shin_ik2.L', 0.1), ('MCH-thigh_ik2.L', 0.1)] use_stretch=True mute=False
+IK owner=MCH-shin_ik2.L chain=[('MCH-shin_ik2.L', 0.1), ('MCH-thigh_ik2.L', 0.1)] use_stretch=True mute=True
+IK owner=MCH-foot_ik3.L chain=[('MCH-foot_ik3.L', 0.1), ('MCH-shin_ik3.L', 0.1)] use_stretch=True mute=False
+IK owner=MCH-shin_ik.R chain=[('MCH-shin_ik.R', 0.1), ('MCH-thigh_ik.R', 0.1)] use_stretch=True mute=False
+IK owner=MCH-shin_ik.R chain=[('MCH-shin_ik.R', 0.1), ('MCH-thigh_ik.R', 0.1)] use_stretch=True mute=True
+IK owner=MCH-shin_ik2.R chain=[('MCH-shin_ik2.R', 0.1), ('MCH-thigh_ik2.R', 0.1)] use_stretch=True mute=False
+IK owner=MCH-shin_ik2.R chain=[('MCH-shin_ik2.R', 0.1), ('MCH-thigh_ik2.R', 0.1)] use_stretch=True mute=True
+IK owner=MCH-foot_ik3.R chain=[('MCH-foot_ik3.R', 0.1), ('MCH-shin_ik3.R', 0.1)] use_stretch=True mute=False
+IK owner=MCH-front_shin_ik.L chain=[('MCH-front_shin_ik.L', 0.1), ('MCH-front_thigh_ik.L', 0.1)] use_stretch=True mute=False
+IK owner=MCH-front_shin_ik.L chain=[('MCH-front_shin_ik.L', 0.1), ('MCH-front_thigh_ik.L', 0.1)] use_stretch=True mute=True
+IK owner=MCH-front_shin_ik2.L chain=[('MCH-front_shin_ik2.L', 0.1), ('MCH-front_thigh_ik2.L', 0.1)] use_stretch=True mute=False
+IK owner=MCH-front_shin_ik2.L chain=[('MCH-front_shin_ik2.L', 0.1), ('MCH-front_thigh_ik2.L', 0.1)] use_stretch=True mute=True
+IK owner=MCH-front_shin_ik.R chain=[('MCH-front_shin_ik.R', 0.1), ('MCH-front_thigh_ik.R', 0.1)] use_stretch=True mute=False
+IK owner=MCH-front_shin_ik.R chain=[('MCH-front_shin_ik.R', 0.1), ('MCH-front_thigh_ik.R', 0.1)] use_stretch=True mute=True
+IK owner=MCH-front_shin_ik2.R chain=[('MCH-front_shin_ik2.R', 0.1), ('MCH-front_thigh_ik2.R', 0.1)] use_stretch=True mute=False
+IK owner=MCH-front_shin_ik2.R chain=[('MCH-front_shin_ik2.R', 0.1), ('MCH-front_thigh_ik2.R', 0.1)] use_stretch=True mute=True
+--- controls without a parent, or with a parent-like constraint (the writer takes their base frame from the evaluated matrix)
+CTRL root parent=None constraints=[]
+CTRL VIS_front_thigh_ik_pole.L parent=root constraints=['COPY_LOCATION']
+CTRL VIS_front_thigh_ik_pole.R parent=root constraints=['COPY_LOCATION']
+CTRL VIS_thigh_ik_pole.L parent=root constraints=['COPY_LOCATION']
+CTRL VIS_thigh_ik_pole.R parent=root constraints=['COPY_LOCATION']
+CTRL MCH-torso.parent parent=None constraints=['ARMATURE']
+CTRL MCH-spine.007 parent=torso constraints=['COPY_TRANSFORMS']
+CTRL MCH-spine.006 parent=spine_fk.007 constraints=['COPY_TRANSFORMS']
+CTRL MCH-spine.005 parent=spine_fk.006 constraints=['COPY_TRANSFORMS']
+CTRL MCH-spine.004 parent=spine_fk.005 constraints=['COPY_TRANSFORMS']
+CTRL MCH-ROT-tail parent=tweak_spine.004 constraints=['COPY_ROTATION']
+CTRL spine.003 parent=MCH-ROT-tail constraints=['COPY_ROTATION']
+CTRL spine.002 parent=spine.003 constraints=['COPY_ROTATION']
+CTRL spine.001 parent=spine.002 constraints=['COPY_ROTATION']
+CTRL spine parent=spine.001 constraints=['COPY_ROTATION']
+CTRL ORG-thigh.L parent=ORG-spine.005 constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL ORG-shin.L parent=ORG-thigh.L constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL ORG-foot.L parent=ORG-shin.L constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL ORG-toe.L parent=ORG-foot.L constraints=['COPY_TRANSFORMS']
+CTRL MCH-toe.L parent=ORG-foot.L constraints=['COPY_TRANSFORMS']
+CTRL MCH-foot_tweak.L.001 parent=ORG-foot.L constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL MCH-shin_tweak.L.001 parent=ORG-shin.L constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL MCH-thigh_tweak.L.001 parent=ORG-thigh.L constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL ORG-thigh.R parent=ORG-spine.005 constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL ORG-shin.R parent=ORG-thigh.R constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL ORG-foot.R parent=ORG-shin.R constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL ORG-toe.R parent=ORG-foot.R constraints=['COPY_TRANSFORMS']
+CTRL MCH-toe.R parent=ORG-foot.R constraints=['COPY_TRANSFORMS']
+CTRL MCH-foot_tweak.R.001 parent=ORG-foot.R constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL MCH-shin_tweak.R.001 parent=ORG-shin.R constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL MCH-thigh_tweak.R.001 parent=ORG-thigh.R constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL MCH-thigh_parent.L parent=ORG-spine.005 constraints=['COPY_ROTATION']
+CTRL MCH-thigh_ik_target.L parent=foot_heel_ik.L constraints=['COPY_LOCATION']
+CTRL MCH-thigh_tweak.L parent=ORG-spine.005 constraints=['COPY_LOCATION']
+CTRL MCH-thigh_parent.R parent=ORG-spine.005 constraints=['COPY_ROTATION']
+CTRL MCH-thigh_ik_target.R parent=foot_heel_ik.R constraints=['COPY_LOCATION']
+CTRL MCH-thigh_tweak.R parent=ORG-spine.005 constraints=['COPY_LOCATION']
+CTRL MCH-spine.008 parent=torso constraints=['COPY_TRANSFORMS']
+CTRL ORG-spine.009 parent=spine_fk.008 constraints=['COPY_TRANSFORMS']
+CTRL ORG-spine.010 parent=ORG-spine.009 constraints=['COPY_TRANSFORMS']
+CTRL ORG-spine.011 parent=ORG-spine.010 constraints=['COPY_TRANSFORMS']
+CTRL MCH-ROT-neck parent=spine_fk.008 constraints=['COPY_ROTATION']
+CTRL MCH-ROT-head parent=neck constraints=['COPY_ROTATION']
+CTRL MCH-spine.010 parent=MCH-STR-neck constraints=['COPY_ROTATION']
+CTRL MCH-pivot parent=spine_fk.008 constraints=['COPY_TRANSFORMS']
+CTRL ORG-shoulder.L parent=ORG-spine.008 constraints=['COPY_TRANSFORMS']
+CTRL ORG-front_thigh.L parent=ORG-shoulder.L constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL ORG-front_shin.L parent=ORG-front_thigh.L constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL ORG-front_foot.L parent=ORG-front_shin.L constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL ORG-front_toe.L parent=ORG-front_foot.L constraints=['COPY_TRANSFORMS']
+CTRL MCH-front_toe.L parent=ORG-front_foot.L constraints=['COPY_TRANSFORMS']
+CTRL MCH-front_foot_tweak.L.001 parent=ORG-front_foot.L constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL MCH-front_shin_tweak.L.001 parent=ORG-front_shin.L constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL MCH-front_thigh_tweak.L.001 parent=ORG-front_thigh.L constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL MCH-front_thigh_parent.L parent=ORG-shoulder.L constraints=['COPY_ROTATION']
+CTRL MCH-front_thigh_tweak.L parent=ORG-shoulder.L constraints=['COPY_LOCATION']
+CTRL ORG-shoulder.R parent=ORG-spine.008 constraints=['COPY_TRANSFORMS']
+CTRL ORG-front_thigh.R parent=ORG-shoulder.R constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL ORG-front_shin.R parent=ORG-front_thigh.R constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL ORG-front_foot.R parent=ORG-front_shin.R constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL ORG-front_toe.R parent=ORG-front_foot.R constraints=['COPY_TRANSFORMS']
+CTRL MCH-front_toe.R parent=ORG-front_foot.R constraints=['COPY_TRANSFORMS']
+CTRL MCH-front_foot_tweak.R.001 parent=ORG-front_foot.R constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL MCH-front_shin_tweak.R.001 parent=ORG-front_shin.R constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL MCH-front_thigh_tweak.R.001 parent=ORG-front_thigh.R constraints=['COPY_TRANSFORMS', 'COPY_TRANSFORMS']
+CTRL MCH-front_thigh_parent.R parent=ORG-shoulder.R constraints=['COPY_ROTATION']
+CTRL MCH-front_thigh_tweak.R parent=ORG-shoulder.R constraints=['COPY_LOCATION']
+CTRL ORG-breast.L parent=ORG-spine.008 constraints=['COPY_TRANSFORMS']
+CTRL ORG-breast.R parent=ORG-spine.008 constraints=['COPY_TRANSFORMS']
+CTRL MCH-front_foot_ik.parent.L parent=None constraints=['ARMATURE']
+CTRL MCH-front_thigh_ik_target.L parent=front_foot_heel_ik.L constraints=['COPY_LOCATION']
+CTRL MCH-front_thigh_ik_target.parent.L parent=None constraints=['ARMATURE']
+CTRL MCH-front_foot_ik.parent.R parent=None constraints=['ARMATURE']
+CTRL MCH-front_thigh_ik_target.R parent=front_foot_heel_ik.R constraints=['COPY_LOCATION']
+CTRL MCH-front_thigh_ik_target.parent.R parent=None constraints=['ARMATURE']
+CTRL MCH-foot_ik.parent.L parent=None constraints=['ARMATURE']
+CTRL MCH-thigh_ik2_target.L parent=MCH-toe_ik_socket.L constraints=['COPY_LOCATION']
+CTRL MCH-thigh_ik_target.parent.L parent=None constraints=['ARMATURE']
+CTRL MCH-foot_ik.parent.R parent=None constraints=['ARMATURE']
+CTRL MCH-thigh_ik2_target.R parent=MCH-toe_ik_socket.R constraints=['COPY_LOCATION']
+CTRL MCH-thigh_ik_target.parent.R parent=None constraints=['ARMATURE']
+DRV pose.bones["MCH-ROT-tail"].constraints["Copy Rotation"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["torso"]["tail_follow"]')])]
+DRV pose.bones["MCH-front_thigh_parent.L"].constraints["Copy Rotation"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["FK_limb_follow"]')])]
+DRV pose.bones["MCH-front_toe.L"].constraints["Copy Transforms"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["IK_FK"]')])]
+DRV pose.bones["front_thigh_ik_target.L"].hide [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["pole_vector"]')])]
+DRV pose.bones["VIS_front_thigh_ik_pole.L"].hide [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["pole_vector"]')])]
+DRV pose.bones["MCH-front_thigh_ik_target.L"].constraints["Limit Distance"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["IK_Stretch"]')])]
+DRV pose.bones["MCH-front_shin_ik.L"].constraints["IK"].mute [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["pole_vector"]')])]
+DRV pose.bones["MCH-front_shin_ik.L"].constraints["IK.001"].mute [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["pole_vector"]')])]
+DRV pose.bones["ORG-front_thigh.L"].constraints["Copy Transforms.001"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["IK_FK"]')])]
+DRV pose.bones["ORG-front_shin.L"].constraints["Copy Transforms.001"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["IK_FK"]')])]
+DRV pose.bones["ORG-front_foot.L"].constraints["Copy Transforms.001"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["IK_FK"]')])]
+DRV pose.bones["MCH-front_shin_ik2.L"].constraints["IK"].mute [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["pole_vector"]')])]
+DRV pose.bones["MCH-front_shin_ik2.L"].constraints["IK.001"].mute [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["pole_vector"]')])]
+DRV pose.bones["MCH-front_thigh_parent.R"].constraints["Copy Rotation"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["FK_limb_follow"]')])]
+DRV pose.bones["MCH-front_toe.R"].constraints["Copy Transforms"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["IK_FK"]')])]
+DRV pose.bones["front_thigh_ik_target.R"].hide [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["pole_vector"]')])]
+DRV pose.bones["VIS_front_thigh_ik_pole.R"].hide [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["pole_vector"]')])]
+DRV pose.bones["MCH-front_thigh_ik_target.R"].constraints["Limit Distance"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["IK_Stretch"]')])]
+DRV pose.bones["MCH-front_shin_ik.R"].constraints["IK"].mute [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["pole_vector"]')])]
+DRV pose.bones["MCH-front_shin_ik.R"].constraints["IK.001"].mute [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["pole_vector"]')])]
+DRV pose.bones["ORG-front_thigh.R"].constraints["Copy Transforms.001"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["IK_FK"]')])]
+DRV pose.bones["ORG-front_shin.R"].constraints["Copy Transforms.001"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["IK_FK"]')])]
+DRV pose.bones["ORG-front_foot.R"].constraints["Copy Transforms.001"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["IK_FK"]')])]
+DRV pose.bones["MCH-front_shin_ik2.R"].constraints["IK"].mute [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["pole_vector"]')])]
+DRV pose.bones["MCH-front_shin_ik2.R"].constraints["IK.001"].mute [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["pole_vector"]')])]
+DRV pose.bones["MCH-ROT-neck"].constraints["Copy Rotation"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["torso"]["neck_follow"]')])]
+DRV pose.bones["MCH-ROT-head"].constraints["Copy Rotation"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["torso"]["head_follow"]')])]
+DRV pose.bones["MCH-thigh_parent.L"].constraints["Copy Rotation"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["FK_limb_follow"]')])]
+DRV pose.bones["MCH-toe.L"].constraints["Copy Transforms"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["IK_FK"]')])]
+DRV pose.bones["thigh_ik_target.L"].hide [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["pole_vector"]')])]
+DRV pose.bones["VIS_thigh_ik_pole.L"].hide [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["pole_vector"]')])]
+DRV pose.bones["MCH-thigh_ik_target.L"].constraints["Limit Distance"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["IK_Stretch"]')])]
+DRV pose.bones["MCH-shin_ik.L"].constraints["IK"].mute [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["pole_vector"]')])]
+DRV pose.bones["MCH-shin_ik.L"].constraints["IK.001"].mute [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["pole_vector"]')])]
+DRV pose.bones["ORG-thigh.L"].constraints["Copy Transforms.001"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["IK_FK"]')])]
+DRV pose.bones["ORG-shin.L"].constraints["Copy Transforms.001"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["IK_FK"]')])]
+DRV pose.bones["ORG-foot.L"].constraints["Copy Transforms.001"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["IK_FK"]')])]
+DRV pose.bones["MCH-thigh_ik2_target.L"].constraints["Limit Distance"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["IK_Stretch"]')])]
+DRV pose.bones["MCH-shin_ik2.L"].constraints["IK"].mute [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["pole_vector"]')])]
+DRV pose.bones["MCH-shin_ik2.L"].constraints["IK.001"].mute [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["pole_vector"]')])]
+DRV pose.bones["MCH-thigh_parent.R"].constraints["Copy Rotation"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["FK_limb_follow"]')])]
+DRV pose.bones["MCH-toe.R"].constraints["Copy Transforms"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["IK_FK"]')])]
+DRV pose.bones["thigh_ik_target.R"].hide [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["pole_vector"]')])]
+DRV pose.bones["VIS_thigh_ik_pole.R"].hide [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["pole_vector"]')])]
+DRV pose.bones["MCH-thigh_ik_target.R"].constraints["Limit Distance"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["IK_Stretch"]')])]
+DRV pose.bones["MCH-shin_ik.R"].constraints["IK"].mute [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["pole_vector"]')])]
+DRV pose.bones["MCH-shin_ik.R"].constraints["IK.001"].mute [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["pole_vector"]')])]
+DRV pose.bones["ORG-thigh.R"].constraints["Copy Transforms.001"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["IK_FK"]')])]
+DRV pose.bones["ORG-shin.R"].constraints["Copy Transforms.001"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["IK_FK"]')])]
+DRV pose.bones["ORG-foot.R"].constraints["Copy Transforms.001"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["IK_FK"]')])]
+DRV pose.bones["MCH-thigh_ik2_target.R"].constraints["Limit Distance"].influence [0] 1.0 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["IK_Stretch"]')])]
+DRV pose.bones["MCH-shin_ik2.R"].constraints["IK"].mute [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["pole_vector"]')])]
+DRV pose.bones["MCH-shin_ik2.R"].constraints["IK.001"].mute [0] False vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["pole_vector"]')])]
+DRV pose.bones["MCH-torso.parent"].constraints["SWITCH_PARENT"].targets[0].weight [0] var == 1 vars=[('var', [('RIG QUAD Dog', 'pose.bones["torso"]["torso_parent"]')])]
+DRV pose.bones["MCH-front_foot_ik.parent.L"].constraints["SWITCH_PARENT"].targets[0].weight [0] var == 1 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["IK_parent"]')])]
+DRV pose.bones["MCH-front_foot_ik.parent.L"].constraints["SWITCH_PARENT"].targets[1].weight [0] var == 2 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["IK_parent"]')])]
+DRV pose.bones["MCH-front_foot_ik.parent.L"].constraints["SWITCH_PARENT"].targets[2].weight [0] var == 3 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["IK_parent"]')])]
+DRV pose.bones["MCH-front_foot_ik.parent.L"].constraints["SWITCH_PARENT"].targets[3].weight [0] var == 4 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["IK_parent"]')])]
+DRV pose.bones["MCH-front_foot_ik.parent.L"].constraints["SWITCH_PARENT"].targets[4].weight [0] var == 5 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["IK_parent"]')])]
+DRV pose.bones["MCH-front_foot_ik.parent.L"].constraints["SWITCH_PARENT"].targets[5].weight [0] var == 6 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["IK_parent"]')])]
+DRV pose.bones["MCH-front_thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[0].weight [0] var == 1 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-front_thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[1].weight [0] var == 2 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-front_thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[2].weight [0] var == 3 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-front_thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[3].weight [0] var == 4 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-front_thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[4].weight [0] var == 5 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-front_thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[5].weight [0] var == 6 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-front_thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[6].weight [0] var == 7 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-front_foot_ik.parent.R"].constraints["SWITCH_PARENT"].targets[0].weight [0] var == 1 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["IK_parent"]')])]
+DRV pose.bones["MCH-front_foot_ik.parent.R"].constraints["SWITCH_PARENT"].targets[1].weight [0] var == 2 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["IK_parent"]')])]
+DRV pose.bones["MCH-front_foot_ik.parent.R"].constraints["SWITCH_PARENT"].targets[2].weight [0] var == 3 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["IK_parent"]')])]
+DRV pose.bones["MCH-front_foot_ik.parent.R"].constraints["SWITCH_PARENT"].targets[3].weight [0] var == 4 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["IK_parent"]')])]
+DRV pose.bones["MCH-front_foot_ik.parent.R"].constraints["SWITCH_PARENT"].targets[4].weight [0] var == 5 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["IK_parent"]')])]
+DRV pose.bones["MCH-front_foot_ik.parent.R"].constraints["SWITCH_PARENT"].targets[5].weight [0] var == 6 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["IK_parent"]')])]
+DRV pose.bones["MCH-front_thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[0].weight [0] var == 1 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-front_thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[1].weight [0] var == 2 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-front_thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[2].weight [0] var == 3 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-front_thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[3].weight [0] var == 4 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-front_thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[4].weight [0] var == 5 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-front_thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[5].weight [0] var == 6 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-front_thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[6].weight [0] var == 7 vars=[('var', [('RIG QUAD Dog', 'pose.bones["front_thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.L"].constraints["SWITCH_PARENT"].targets[0].weight [0] var == 1 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.L"].constraints["SWITCH_PARENT"].targets[1].weight [0] var == 2 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.L"].constraints["SWITCH_PARENT"].targets[2].weight [0] var == 3 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.L"].constraints["SWITCH_PARENT"].targets[3].weight [0] var == 4 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.L"].constraints["SWITCH_PARENT"].targets[4].weight [0] var == 5 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.L"].constraints["SWITCH_PARENT"].targets[5].weight [0] var == 6 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["IK_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[0].weight [0] var == 1 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[1].weight [0] var == 2 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[2].weight [0] var == 3 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[3].weight [0] var == 4 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[4].weight [0] var == 5 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[5].weight [0] var == 6 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.L"].constraints["SWITCH_PARENT"].targets[6].weight [0] var == 7 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.L"]["pole_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.R"].constraints["SWITCH_PARENT"].targets[0].weight [0] var == 1 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.R"].constraints["SWITCH_PARENT"].targets[1].weight [0] var == 2 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.R"].constraints["SWITCH_PARENT"].targets[2].weight [0] var == 3 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.R"].constraints["SWITCH_PARENT"].targets[3].weight [0] var == 4 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.R"].constraints["SWITCH_PARENT"].targets[4].weight [0] var == 5 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["IK_parent"]')])]
+DRV pose.bones["MCH-foot_ik.parent.R"].constraints["SWITCH_PARENT"].targets[5].weight [0] var == 6 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["IK_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[0].weight [0] var == 1 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[1].weight [0] var == 2 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[2].weight [0] var == 3 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[3].weight [0] var == 4 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[4].weight [0] var == 5 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[5].weight [0] var == 6 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["pole_parent"]')])]
+DRV pose.bones["MCH-thigh_ik_target.parent.R"].constraints["SWITCH_PARENT"].targets[6].weight [0] var == 7 vars=[('var', [('RIG QUAD Dog', 'pose.bones["thigh_parent.R"]["pole_parent"]')])]
+RIG PROPS ['rig_ui']
+MESH RGF QUAD Dog verts=590 vgroups=46 first=['DEF-spine.004', 'DEF-spine.005', 'DEF-spine.006', 'DEF-spine.007', 'DEF-spine.008', 'DEF-spine.009', 'DEF-spine.010', 'DEF-spine.011', 'DEF-spine', 'DEF-spine.001', 'DEF-spine.002', 'DEF-spine.003', 'DEF-pelvis.L', 'DEF-pelvis.R', 'DEF-thigh.L', 'DEF-thigh.L.001', 'DEF-shin.L', 'DEF-shin.L.001', 'DEF-foot.L', 'DEF-foot.L.001', 'DEF-toe.L', 'DEF-thigh.R', 'DEF-thigh.R.001', 'DEF-shin.R', 'DEF-shin.R.001', 'DEF-foot.R', 'DEF-foot.R.001', 'DEF-toe.R', 'DEF-shoulder.L', 'DEF-front_thigh.L', 'DEF-front_thigh.L.001', 'DEF-front_shin.L', 'DEF-front_shin.L.001', 'DEF-front_foot.L', 'DEF-front_foot.L.001', 'DEF-front_toe.L', 'DEF-shoulder.R', 'DEF-front_thigh.R', 'DEF-front_thigh.R.001', 'DEF-front_shin.R', 'DEF-front_shin.R.001', 'DEF-front_foot.R', 'DEF-front_foot.R.001', 'DEF-front_toe.R', 'DEF-breast.L', 'DEF-breast.R']
+   mods [('ARMATURE', 'RIG QUAD Dog', True), ('SUBSURF', None, False)] parent=RIG QUAD Dog ptype=OBJECT
+MESH WGT-RIG QUAD Dog_breast.L verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_breast.R verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_chest verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_foot_fk.L verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_foot_fk.R verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_foot_heel_ik.L verts=52 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_foot_heel_ik.R verts=52 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_foot_ik.L verts=8 vgroups=0 first=[]
+   mods [('SUBSURF', None, True)] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_foot_ik.R verts=8 vgroups=0 first=[]
+   mods [('SUBSURF', None, True)] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_foot_tweak.L verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_foot_tweak.L.001 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_foot_tweak.R verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_foot_tweak.R.001 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_foot_fk.L verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_foot_fk.R verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_foot_heel_ik.L verts=52 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_foot_heel_ik.R verts=52 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_foot_ik.L verts=8 vgroups=0 first=[]
+   mods [('SUBSURF', None, True)] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_foot_ik.R verts=8 vgroups=0 first=[]
+   mods [('SUBSURF', None, True)] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_foot_tweak.L verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_foot_tweak.L.001 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_foot_tweak.R verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_foot_tweak.R.001 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_shin_fk.L verts=34 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_shin_fk.R verts=34 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_shin_tweak.L verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_shin_tweak.L.001 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_shin_tweak.R verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_shin_tweak.R.001 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_thigh_fk.L verts=34 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_thigh_fk.R verts=34 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_thigh_ik.L verts=14 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_thigh_ik.R verts=14 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_thigh_ik_target.L verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_thigh_ik_target.R verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_thigh_parent.L verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_thigh_parent.R verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_thigh_tweak.L verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_thigh_tweak.L.001 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_thigh_tweak.R verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_thigh_tweak.R.001 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_toe.L verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_toe.R verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_toe_tweak.L verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_front_toe_tweak.R verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_head verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_hips verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_neck verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_root verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_shin_fk.L verts=34 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_shin_fk.R verts=34 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_shin_tweak.L verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_shin_tweak.L.001 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_shin_tweak.R verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_shin_tweak.R.001 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_shoulder.L verts=8 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_shoulder.R verts=8 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_spine verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_spine.001 verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_spine.002 verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_spine.003 verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_spine_fk.004 verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_spine_fk.005 verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_spine_fk.006 verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_spine_fk.007 verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_spine_fk.008 verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_spine_master.003 verts=52 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_thigh_fk.L verts=34 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_thigh_fk.R verts=34 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_thigh_ik.L verts=14 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_thigh_ik.R verts=14 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_thigh_ik_target.L verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_thigh_ik_target.R verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_thigh_parent.L verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_thigh_parent.R verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_thigh_tweak.L verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_thigh_tweak.L.001 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_thigh_tweak.R verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_thigh_tweak.R.001 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_toe.L verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_toe.R verts=32 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_toe_tweak.L verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_toe_tweak.R verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_torso verts=8 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_tweak_spine verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_tweak_spine.001 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_tweak_spine.002 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_tweak_spine.003 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_tweak_spine.004 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_tweak_spine.005 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_tweak_spine.006 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_tweak_spine.007 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_tweak_spine.008 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_tweak_spine.009 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_tweak_spine.010 verts=48 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_VIS_front_thigh_ik_pole.L verts=2 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_VIS_front_thigh_ik_pole.R verts=2 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_VIS_thigh_ik_pole.L verts=2 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT
+MESH WGT-RIG QUAD Dog_VIS_thigh_ik_pole.R verts=2 vgroups=0 first=[]
+   mods [] parent=None ptype=OBJECT

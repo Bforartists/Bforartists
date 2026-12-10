@@ -1,0 +1,384 @@
+{
+ "kind": "rigify",
+ "ver": "v52attw0",
+ "code": "<work>/kit/v5_2/code",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "31f37eba15154cb8",
+ "solver_sha": "692d2b06a4920d99",
+ "limbmid": [
+  {
+   "case": "elbow up 50",
+   "miss_mm": 0.11,
+   "miss_moving": {
+    "median": 0.129,
+    "p95": 0.827,
+    "max": 0.977,
+    "n": 40
+   },
+   "pops": 0,
+   "pop_max_mm": 0.0,
+   "free_moved_mm": 1.4,
+   "free_worst": "Spine",
+   "moved": {
+    "head": 0.3,
+    "chest": 1.2,
+    "hips": 1.4,
+    "other_hand": 1.0,
+    "shoulder": 8.1,
+    "other_foot": 0.0,
+    "this_foot": null
+   },
+   "turn": {
+    "clavicle": 2.5,
+    "spine1": 0.1,
+    "chest": 0.1,
+    "neck": 0.1,
+    "hips": 0.0
+   },
+   "step_ms": {
+    "median": 12.284,
+    "p95": 18.975,
+    "max": 22.524,
+    "n": 40
+   },
+   "slip": 0.16
+  },
+  {
+   "case": "elbow fwd 80",
+   "miss_mm": 0.13,
+   "miss_moving": {
+    "median": 0.125,
+    "p95": 0.632,
+    "max": 0.874,
+    "n": 40
+   },
+   "pops": 0,
+   "pop_max_mm": 0.0,
+   "free_moved_mm": 5.8,
+   "free_worst": "Head",
+   "moved": {
+    "head": 4.3,
+    "chest": 3.6,
+    "hips": 2.1,
+    "other_hand": 3.8,
+    "shoulder": 20.6,
+    "other_foot": 0.0,
+    "this_foot": null
+   },
+   "turn": {
+    "clavicle": 5.5,
+    "spine1": 0.7,
+    "chest": 1.4,
+    "neck": 1.2,
+    "hips": 0.0
+   },
+   "step_ms": {
+    "median": 12.723,
+    "p95": 18.871,
+    "max": 20.186,
+    "n": 40
+   },
+   "slip": 0.21
+  },
+  {
+   "case": "elbow up 150",
+   "miss_mm": 0.7,
+   "miss_moving": {
+    "median": 0.295,
+    "p95": 0.694,
+    "max": 0.897,
+    "n": 40
+   },
+   "pops": 0,
+   "pop_max_mm": 0.0,
+   "free_moved_mm": 17.7,
+   "free_worst": "Head",
+   "moved": {
+    "head": 11.2,
+    "chest": 14.3,
+    "hips": 11.6,
+    "other_hand": 16.1,
+    "shoulder": 44.5,
+    "other_foot": 0.0,
+    "this_foot": null
+   },
+   "turn": {
+    "clavicle": 12.9,
+    "spine1": 0.9,
+    "chest": 1.3,
+    "neck": 0.4,
+    "hips": 0.0
+   },
+   "step_ms": {
+    "median": 18.044,
+    "p95": 21.575,
+    "max": 23.294,
+    "n": 40
+   },
+   "slip": 0.2
+  },
+  {
+   "case": "elbow fwd150 up100",
+   "miss_mm": 0.8,
+   "miss_moving": {
+    "median": 0.294,
+    "p95": 0.789,
+    "max": 0.949,
+    "n": 40
+   },
+   "pops": 0,
+   "pop_max_mm": 0.0,
+   "free_moved_mm": 28.3,
+   "free_worst": "Head",
+   "moved": {
+    "head": 19.8,
+    "chest": 19.7,
+    "hips": 13.6,
+    "other_hand": 20.8,
+    "shoulder": 61.2,
+    "other_foot": 0.0,
+    "this_foot": null
+   },
+   "turn": {
+    "clavicle": 15.0,
+    "spine1": 2.3,
+    "chest": 3.7,
+    "neck": 2.6,
+    "hips": 0.0
+   },
+   "step_ms": {
+    "median": 18.76,
+    "p95": 22.053,
+    "max": 24.015,
+    "n": 40
+   },
+   "slip": 0.29
+  },
+  {
+   "case": "elbow down200 in100",
+   "miss_mm": 0.66,
+   "miss_moving": {
+    "median": 0.706,
+    "p95": 0.847,
+    "max": 0.862,
+    "n": 40
+   },
+   "pops": 0,
+   "pop_max_mm": 0.0,
+   "free_moved_mm": 24.8,
+   "free_worst": "Head",
+   "moved": {
+    "head": 17.3,
+    "chest": 16.4,
+    "hips": 10.7,
+    "other_hand": 20.3,
+    "shoulder": 32.7,
+    "other_foot": 0.0,
+    "this_foot": null
+   },
+   "turn": {
+    "clavicle": 6.5,
+    "spine1": 1.7,
+    "chest": 2.6,
+    "neck": 0.8,
+    "hips": 0.0
+   },
+   "step_ms": {
+    "median": 20.249,
+    "p95": 25.078,
+    "max": 25.241,
+    "n": 40
+   },
+   "slip": 0.2
+  },
+  {
+   "case": "elbow up 150, nothing pinned",
+   "miss_mm": 0.65,
+   "miss_moving": {
+    "median": 0.288,
+    "p95": 0.654,
+    "max": 0.897,
+    "n": 40
+   },
+   "pops": 0,
+   "pop_max_mm": 0.0,
+   "free_moved_mm": 17.0,
+   "free_worst": "Neck",
+   "moved": {
+    "head": 11.2,
+    "chest": 14.3,
+    "hips": 12.2,
+    "other_hand": 15.1,
+    "shoulder": 47.0,
+    "other_foot": 5.6,
+    "this_foot": null
+   },
+   "turn": {
+    "clavicle": 12.3,
+    "spine1": 0.7,
+    "chest": 1.1,
+    "neck": 0.4,
+    "hips": 0.0
+   },
+   "step_ms": {
+    "median": 18.174,
+    "p95": 21.695,
+    "max": 23.429,
+    "n": 40
+   },
+   "slip": 0.0
+  },
+  {
+   "case": "knee up80 fwd80",
+   "miss_mm": 14.2,
+   "miss_moving": {
+    "median": 14.337,
+    "p95": 15.403,
+    "max": 15.436,
+    "n": 40
+   },
+   "pops": 1,
+   "pop_max_mm": 7.3,
+   "free_moved_mm": 144.4,
+   "free_worst": "Hips",
+   "moved": {
+    "head": 31.0,
+    "chest": 121.5,
+    "hips": 144.4,
+    "other_hand": 18.3,
+    "shoulder": 87.7,
+    "other_foot": 343.6,
+    "this_foot": 343.6
+   },
+   "turn": {
+    "clavicle": 11.6,
+    "spine1": 7.0,
+    "chest": 10.5,
+    "neck": 12.8,
+    "hips": 0.0
+   },
+   "step_ms": {
+    "median": 22.474,
+    "p95": 29.197,
+    "max": 33.083,
+    "n": 40
+   },
+   "slip": 0.29
+  },
+  {
+   "case": "knee up150 fwd150",
+   "miss_mm": 10.57,
+   "miss_moving": {
+    "median": 12.094,
+    "p95": 15.329,
+    "max": 15.419,
+    "n": 40
+   },
+   "pops": 1,
+   "pop_max_mm": 10.4,
+   "free_moved_mm": 158.1,
+   "free_worst": "Hips",
+   "moved": {
+    "head": 36.7,
+    "chest": 133.1,
+    "hips": 158.1,
+    "other_hand": 20.0,
+    "shoulder": 96.3,
+    "other_foot": 547.5,
+    "this_foot": 547.5
+   },
+   "turn": {
+    "clavicle": 12.7,
+    "spine1": 7.6,
+    "chest": 11.4,
+    "neck": 13.9,
+    "hips": 0.0
+   },
+   "step_ms": {
+    "median": 22.422,
+    "p95": 29.89,
+    "max": 30.301,
+    "n": 40
+   },
+   "slip": 0.28
+  },
+  {
+   "case": "knee fwd250",
+   "miss_mm": 4.28,
+   "miss_moving": {
+    "median": 2.014,
+    "p95": 4.233,
+    "max": 4.287,
+    "n": 40
+   },
+   "pops": 0,
+   "pop_max_mm": 0.0,
+   "free_moved_mm": 151.4,
+   "free_worst": "RightLeg",
+   "moved": {
+    "head": 52.1,
+    "chest": 66.2,
+    "hips": 71.7,
+    "other_hand": 11.8,
+    "shoulder": 51.0,
+    "other_foot": 447.5,
+    "this_foot": 447.5
+   },
+   "turn": {
+    "clavicle": 5.0,
+    "spine1": 2.5,
+    "chest": 3.7,
+    "neck": 4.6,
+    "hips": 0.0
+   },
+   "step_ms": {
+    "median": 16.158,
+    "p95": 21.285,
+    "max": 24.384,
+    "n": 40
+   },
+   "slip": 0.29
+  },
+  {
+   "case": "knee up300 fwd200",
+   "miss_mm": 9.26,
+   "miss_moving": {
+    "median": 12.403,
+    "p95": 18.214,
+    "max": 18.356,
+    "n": 40
+   },
+   "pops": 3,
+   "pop_max_mm": 45.2,
+   "free_moved_mm": 190.7,
+   "free_worst": "Hips",
+   "moved": {
+    "head": 52.2,
+    "chest": 161.2,
+    "hips": 190.7,
+    "other_hand": 24.9,
+    "shoulder": 117.0,
+    "other_foot": 844.9,
+    "this_foot": 844.9
+   },
+   "turn": {
+    "clavicle": 15.3,
+    "spine1": 9.1,
+    "chest": 13.6,
+    "neck": 16.5,
+    "hips": 0.0
+   },
+   "step_ms": {
+    "median": 24.808,
+    "p95": 29.712,
+    "max": 54.942,
+    "n": 40
+   },
+   "slip": 0.28
+  }
+ ],
+ "seconds": {
+  "limbmid": 11.1
+ }
+}

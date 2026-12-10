@@ -1,0 +1,14 @@
+bash rr.sh g53_set_plain plain v53 <work>/kit/v5_3/scripts/rv53r.py <work>/kit/v5_3/out/par_g53 settle,harm52 tag=set
+bash rr.sh g53_tog_plain plain v53 <work>/kit/v5_3/scripts/rv53r.py <work>/kit/v5_3/out/par_g53 toggles tag=tog
+bash rr.sh g53_misc_plain plain v53 <work>/kit/v5_3/scripts/rv53r.py <work>/kit/v5_3/out/par_g53 pinoff,limbmid,overshoot tag=misc
+bash rr.sh g53_fee_plain plain v53 <work>/kit/v5_3/scripts/rv51.py <work>/kit/v5_3/out/par_g53 feel,revisit,cross tag=fee
+bash rr.sh g53_rvp_plain plain v53 <work>/kit/v5_3/scripts/rvp.py <work>/kit/v5_3/out/par_g53 harm tag=rvp
+bash rr.sh g53_set_rigify rigify v53 <work>/kit/v5_3/scripts/rv53r.py <work>/kit/v5_3/out/par_g53 settle,harm52 tag=set
+bash rr.sh g53_tog_rigify rigify v53 <work>/kit/v5_3/scripts/rv53r.py <work>/kit/v5_3/out/par_g53 toggles tag=tog
+bash rr.sh g53_misc_rigify rigify v53 <work>/kit/v5_3/scripts/rv53r.py <work>/kit/v5_3/out/par_g53 pinoff,limbmid,overshoot tag=misc
+bash rr.sh g53_fee_rigify rigify v53 <work>/kit/v5_3/scripts/rv51.py <work>/kit/v5_3/out/par_g53 feel,revisit,cross tag=fee
+bash rr.sh g53_rvp_rigify rigify v53 <work>/kit/v5_3/scripts/rvp.py <work>/kit/v5_3/out/par_g53 harm tag=rvp
+bash rr.sh g53_os_plain plain v53 <work>/kit/v5_3/scripts/rv53r.py <work>/kit/v5_3/out/par_g53 oldstep,relcap tag=os
+bash rr.sh g53_hips_plain plain v53 <work>/kit/v5_3/scripts/rv53r.py <work>/kit/v5_3/out/par_g53 hips extra=<work>/kit/v5_3/scripts/x_hips.py tag=hips
+bash rr.sh g53_os_rigify rigify v53 <work>/kit/v5_3/scripts/rv53r.py <work>/kit/v5_3/out/par_g53 oldstep,relcap tag=os
+bash rr.sh g53_hips_rigify rigify v53 <work>/kit/v5_3/scripts/rv53r.py <work>/kit/v5_3/out/par_g53 hips extra=<work>/kit/v5_3/scripts/x_hips.py tag=hips

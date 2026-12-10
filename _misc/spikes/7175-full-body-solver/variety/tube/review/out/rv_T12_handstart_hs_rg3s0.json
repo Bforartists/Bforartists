@@ -1,0 +1,64 @@
+{
+ "subject": "T12",
+ "map": "T12",
+ "solver_section": {
+  "stages": {
+   "trunk": [
+    "t01",
+    "t02",
+    "t03",
+    "t04",
+    "t05",
+    "t06",
+    "t07",
+    "t08",
+    "t09",
+    "t10",
+    "t11",
+    "t12"
+   ],
+   "g2": [],
+   "g3": [
+    "t01",
+    "t02",
+    "t03",
+    "t04",
+    "t05",
+    "t06",
+    "t07",
+    "t08",
+    "t09",
+    "t10",
+    "t11",
+    "t12"
+   ],
+   "g4": []
+  }
+ },
+ "skw": {
+  "spring": 0.0
+ },
+ "env": null,
+ "code": "<work>/kit/v5_3/code",
+ "tests": {
+  "handstart": {
+   "press_read_loss_mm": 0.0002,
+   "touch_mesh_mm": 0.0,
+   "target_dist_from_root_over_L": 1.051,
+   "tip_dist_after_over_L": 1.0,
+   "drag_miss": 102.57,
+   "first_frame_jump": 0.0,
+   "pops": 0,
+   "pop_max": 0.0,
+   "slip": 1.08,
+   "root_loc_after": [
+    0.0503,
+    -0.079,
+    0.03
+   ]
+  }
+ },
+ "seconds": {
+  "handstart": 0.6
+ }
+}

@@ -1,0 +1,163 @@
+{
+ "kind": "rigify",
+ "1 build": {
+  "mesh_vertices": 666,
+  "refresh_ms_median": 0.16800000230432488,
+  "refresh_ms_max": 1.724499998090323,
+  "sections": 22,
+  "section_build_ms_each_max": 0.071,
+  "section_build_ms_all": 1.121,
+  "data_bytes_largest": 18048,
+  "data_bytes_all": 277824,
+  "largest": [
+   {
+    "joint": "spine3",
+    "tris": 188,
+    "ms": 0.051,
+    "bytes": 18048
+   },
+   {
+    "joint": "farm_L",
+    "tris": 163,
+    "ms": 0.051,
+    "bytes": 15648
+   },
+   {
+    "joint": "farm_R",
+    "tris": 163,
+    "ms": 0.052,
+    "bytes": 15648
+   }
+  ]
+ },
+ "2 section handler": {
+  "entries": 4,
+  "first_draw_ms_data_and_batches_built": 0.23220000002766028,
+  "batches_built_first": 4,
+  "cached_draw_ms": 0.0386879999859957,
+  "batches_built_when_cached": 4,
+  "rebuilt_after_pose_change_ms": 0.4396999975142535,
+  "state_calls_last": [
+   [
+    "mask",
+    true
+   ],
+   [
+    "blend",
+    "NONE"
+   ],
+   [
+    "depth",
+    "LESS_EQUAL"
+   ]
+  ],
+  "err": null,
+  "colour_array_shapes": [
+   [
+    381,
+    4
+   ],
+   [
+    486,
+    4
+   ],
+   [
+    486,
+    4
+   ]
+  ]
+ },
+ "3 section error path": {
+  "traceback_printed_times": 1,
+  "sec_err": "AttributeError(\"'NoneType' object has no attribute 'refresh'\")",
+  "last_states": [
+   [
+    "mask",
+    true
+   ],
+   [
+    "blend",
+    "NONE"
+   ],
+   [
+    "depth",
+    "LESS_EQUAL"
+   ]
+  ]
+ },
+ "3b recovered": {
+  "sec_err": null
+ },
+ "4 overlay texts": {
+  "count": 10,
+  "range_text": [
+   "held 1-24"
+  ],
+  "hint": [
+   "LMB drag: pull joint / the skin (Ctrl: twist, R: rotate)   Esc/RMB: cancel   P: PIN loc   O: PIN rot   L: LOCK stop   J: LOCK rot   U: LOCK joint   X: clear joint   C: clear all   Ctrl+Z: undo"
+  ],
+  "err": null
+ },
+ "5 during a skin drag": {
+  "skin_drag_line": [
+   "skin drag: section of spine3   mode: swing + twist   turned 37.3 deg   (Ctrl = twist only, R = trackball)"
+  ],
+  "err": null,
+  "entries": [
+   [
+    "foot_L",
+    [
+     0.93,
+     0.18,
+     0.12
+    ]
+   ],
+   [
+    "hand_R",
+    [
+     0.16,
+     0.38,
+     0.95
+    ]
+   ],
+   [
+    "hand_R",
+    [
+     0.93,
+     0.18,
+     0.12
+    ]
+   ],
+   [
+    "spine3",
+    [
+     1.0,
+     0.55,
+     0.0
+    ]
+   ]
+  ]
+ },
+ "6 sidebar": {
+  "has": {
+   "highlight_sections": true,
+   "surface_drag": true,
+   "rotate_section": true,
+   "tint_strength": true,
+   "hold_method": true,
+   "bake_step": true,
+   "bake_on_leave": true
+  },
+  "operators": [
+   "puppet.bake",
+   "puppet.hold",
+   "puppet.range",
+   "puppet.remove_baked",
+   "puppet.reset_pose",
+   "puppet.toggle"
+  ],
+  "range_rows": [
+   "  1-24  [loc]"
+  ]
+ }
+}

@@ -1,0 +1,111 @@
+{
+ "subject": "C1",
+ "straight_stall_sweep": [
+  {
+   "off_axis_deg": 0.0,
+   "miss_mm": [
+    209.62240099906927,
+    209.62240099906927
+   ]
+  },
+  {
+   "off_axis_deg": 0.5,
+   "miss_mm": [
+    0.8050727204752772,
+    0.8051010541096368
+   ]
+  },
+  {
+   "off_axis_deg": 1,
+   "miss_mm": [
+    0.8028516020248221,
+    0.8028174477023572
+   ]
+  },
+  {
+   "off_axis_deg": 2,
+   "miss_mm": [
+    0.798441312300831,
+    0.7984759502161185
+   ]
+  },
+  {
+   "off_axis_deg": 5,
+   "miss_mm": [
+    0.7850968964503919,
+    0.7850947656360965
+   ]
+  },
+  {
+   "off_axis_deg": 10,
+   "miss_mm": [
+    0.7629105141374888,
+    0.7629236710531391
+   ]
+  },
+  {
+   "off_axis_deg": 20,
+   "miss_mm": [
+    0.7188706586707597,
+    0.7188135893046818
+   ]
+  },
+  {
+   "off_axis_deg": 45,
+   "miss_mm": [
+    0.6114357374061162,
+    0.6113702611138947
+   ]
+  }
+ ],
+ "bend_side_sweep": [
+  {
+   "azimuth_deg": 0,
+   "miss_mm": 0.7541187371810415,
+   "mid_offset_mm": 229.18399904666188,
+   "mid_offset_dir_minus_drag_side_deg": -180.0
+  },
+  {
+   "azimuth_deg": 45,
+   "miss_mm": 0.7541082013246642,
+   "mid_offset_mm": 229.1754332061556,
+   "mid_offset_dir_minus_drag_side_deg": 179.9999994491534
+  },
+  {
+   "azimuth_deg": 90,
+   "miss_mm": 0.7541130858959595,
+   "mid_offset_mm": 229.18399079737878,
+   "mid_offset_dir_minus_drag_side_deg": -180.0
+  },
+  {
+   "azimuth_deg": 135,
+   "miss_mm": 0.7541082013246678,
+   "mid_offset_mm": 229.1754332061556,
+   "mid_offset_dir_minus_drag_side_deg": -179.9999994491534
+  },
+  {
+   "azimuth_deg": 180,
+   "miss_mm": 0.7541187371810415,
+   "mid_offset_mm": 229.18399904666188,
+   "mid_offset_dir_minus_drag_side_deg": -180.0
+  },
+  {
+   "azimuth_deg": 225,
+   "miss_mm": 0.7541082013246642,
+   "mid_offset_mm": 229.1754332061556,
+   "mid_offset_dir_minus_drag_side_deg": 179.9999994491534
+  },
+  {
+   "azimuth_deg": 270,
+   "miss_mm": 0.7541130858959595,
+   "mid_offset_mm": 229.18399079737878,
+   "mid_offset_dir_minus_drag_side_deg": -180.0
+  },
+  {
+   "azimuth_deg": 315,
+   "miss_mm": 0.7541082013246678,
+   "mid_offset_mm": 229.1754332061556,
+   "mid_offset_dir_minus_drag_side_deg": -179.9999994491534
+  }
+ ]
+}

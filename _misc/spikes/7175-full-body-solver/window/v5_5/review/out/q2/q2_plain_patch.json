@@ -1,0 +1,923 @@
+{
+ "kind": "plain",
+ "code": "<work>/window/v5_5/review/code_patch",
+ "map": "<work>/window/v5_5\\review\\tmp\\q2p_plain\\plain_map_6776.json",
+ "cases": {
+  "B1 body moved by hand, feet planted [fk]": {
+   "note": "body control moved 128 mm by hand",
+   "moved_by_edit_mm": {
+    "foot_L": 128.1,
+    "foot_R": 128.1
+   },
+   "pin_moved_on_reentry_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "msg": "2 pins held away from their joints (drag pulls them back, X drops them): LeftFoot 128 mm, RightFoot 128 mm",
+   "check": {
+    "reason": "tool",
+    "followed": [],
+    "away": [
+     [
+      "LeftFoot",
+      128.06246821411153,
+      0.0
+     ],
+     [
+      "RightFoot",
+      128.06246821411153,
+      0.0
+     ]
+    ]
+   },
+   "short_drag_3_moves": {
+    "first_frame_mm": {
+     "foot_L": 6.0,
+     "foot_R": 6.0
+    },
+    "max_frame_mm": {
+     "foot_L": 6.0,
+     "foot_R": 6.0
+    },
+    "end_vs_plant_mm": {
+     "foot_L": 110.1,
+     "foot_R": 110.1
+    },
+    "end_moved_mm": {
+     "foot_L": 18.0,
+     "foot_R": 18.0
+    },
+    "dragged_moved_mm": null,
+    "per_frame": {
+     "foot_L": [
+      6.0,
+      6.0,
+      6.0,
+      0.0,
+      0.0
+     ],
+     "foot_R": [
+      6.0,
+      6.0,
+      6.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "next_drag_12_moves": {
+    "first_frame_mm": {
+     "foot_L": 6.0,
+     "foot_R": 6.0
+    },
+    "max_frame_mm": {
+     "foot_L": 6.0,
+     "foot_R": 6.0
+    },
+    "end_vs_plant_mm": {
+     "foot_L": 38.1,
+     "foot_R": 38.1
+    },
+    "end_moved_mm": {
+     "foot_L": 72.0,
+     "foot_R": 72.0
+    },
+    "dragged_moved_mm": null,
+    "per_frame": {
+     "foot_L": [
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      0.0,
+      0.0
+     ],
+     "foot_R": [
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "third_drag_30_moves": {
+    "first_frame_mm": {
+     "foot_L": 6.0,
+     "foot_R": 6.0
+    },
+    "max_frame_mm": {
+     "foot_L": 6.0,
+     "foot_R": 6.0
+    },
+    "end_vs_plant_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_moved_mm": {
+     "foot_L": 38.1,
+     "foot_R": 38.1
+    },
+    "dragged_moved_mm": null,
+    "per_frame": {
+     "foot_L": [
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      2.1,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "foot_R": [
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      2.1,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "after_2_undo_vs_plant_mm": {
+    "foot_L": 110.1,
+    "foot_R": 110.1
+   },
+   "after_redo_vs_plant_mm": {
+    "foot_L": 38.1,
+    "foot_R": 38.1
+   }
+  },
+  "B2 left leg posed on purpose [fk]": {
+   "note": "left leg posed on purpose",
+   "moved_by_edit_mm": {
+    "foot_L": 505.3,
+    "foot_R": 0.0
+   },
+   "pin_moved_on_reentry_mm": {
+    "foot_L": 505.3,
+    "foot_R": 0.0
+   },
+   "msg": "pin moved with its limb (you posed that limb): LeftFoot 505 mm",
+   "check": {
+    "reason": "tool",
+    "followed": [
+     [
+      "LeftFoot",
+      505.2796061079157,
+      false
+     ]
+    ],
+    "away": []
+   },
+   "next_drag": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_vs_plant_mm": {
+     "foot_L": 505.3,
+     "foot_R": 0.0
+    },
+    "end_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "dragged_moved_mm": null,
+    "per_frame": {
+     "foot_L": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "foot_R": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "foot_L_vs_new_place_mm": 0.0
+  },
+  "B4 blind: whole character moved (object) [fk]": {
+   "note": "whole character moved 300 mm with the object",
+   "moved_by_edit_mm": {
+    "foot_L": 300.0,
+    "foot_R": 300.0,
+    "hand_L": 300.0
+   },
+   "pin_moved_on_reentry_mm": {
+    "foot_L": 300.0,
+    "foot_R": 300.0,
+    "hand_L": 300.0
+   },
+   "msg": "pins moved with their limbs (you posed that limb): LeftFoot 300 mm, RightFoot 300 mm, LeftHand 300 mm",
+   "check": {
+    "reason": "tool",
+    "followed": [
+     [
+      "LeftFoot",
+      300.00001192092896,
+      false
+     ],
+     [
+      "RightFoot",
+      300.00001192092896,
+      false
+     ],
+     [
+      "LeftHand",
+      300.00001192092896,
+      false
+     ]
+    ],
+    "away": []
+   },
+   "next_drag": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    },
+    "end_vs_plant_mm": {
+     "foot_L": 300.0,
+     "foot_R": 300.0,
+     "hand_L": 300.0
+    },
+    "end_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    },
+    "dragged_moved_mm": null,
+    "per_frame": {
+     "foot_L": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "foot_R": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "end_vs_relocated_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    }
+   },
+   "second_drag_30": {
+    "end_vs_relocated_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    },
+    "hips_moved_mm": 4.7
+   }
+  },
+  "B6 body moved, trunk + head + hand + feet pinned [fk]": {
+   "note": "body moved 100 mm forward; pins on hips, chest, head, left hand, feet",
+   "moved_by_edit_mm": {
+    "foot_L": 100.0,
+    "foot_R": 100.0,
+    "hips": 100.0,
+    "chest": 100.0,
+    "head": 100.0,
+    "hand_L": 100.0
+   },
+   "pin_moved_on_reentry_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0,
+    "hips": 100.0,
+    "chest": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0
+   },
+   "msg": "pin moved with its limb (you posed that limb): Hips 100 mm; 5 pins held away from their joints (drag pulls them back, X drops them): LeftFoot 100 mm, RightFoot 100 mm, Spine2 100 mm, Head 100 mm, LeftHand 100 mm",
+   "check": {
+    "reason": "tool",
+    "followed": [
+     [
+      "Hips",
+      99.99999776482582,
+      false
+     ]
+    ],
+    "away": [
+     [
+      "LeftFoot",
+      99.99999217689037,
+      0.0
+     ],
+     [
+      "RightFoot",
+      99.99999217689037,
+      0.0
+     ],
+     [
+      "Spine2",
+      99.99999962747097,
+      0.0
+     ],
+     [
+      "Head",
+      100.00000149011612,
+      0.0
+     ],
+     [
+      "LeftHand",
+      100.0000024214387,
+      0.0
+     ]
+    ]
+   },
+   "next_drag": {
+    "first_frame_mm": {
+     "foot_L": 6.0,
+     "foot_R": 6.0,
+     "hips": 0.0,
+     "chest": 6.0,
+     "head": 6.0,
+     "hand_L": 6.0
+    },
+    "max_frame_mm": {
+     "foot_L": 6.0,
+     "foot_R": 6.0,
+     "hips": 0.7,
+     "chest": 6.0,
+     "head": 6.1,
+     "hand_L": 6.0
+    },
+    "end_vs_plant_mm": {
+     "foot_L": 28.9,
+     "foot_R": 28.9,
+     "hips": 96.9,
+     "chest": 30.9,
+     "head": 28.1,
+     "hand_L": 28.0
+    },
+    "end_moved_mm": {
+     "foot_L": 71.7,
+     "foot_R": 71.7,
+     "hips": 3.1,
+     "chest": 69.7,
+     "head": 72.4,
+     "hand_L": 72.0
+    },
+    "dragged_moved_mm": null,
+    "per_frame": {
+     "foot_L": [
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      0.1,
+      0.0
+     ],
+     "foot_R": [
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      5.9,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "neck_bend_change_deg": null,
+   "neck_bend_deg_before_after": [
+    2.2,
+    1.1
+   ]
+  },
+  "B7 body turned, feet pinned loc+rot [fk]": {
+   "note": "body turned 30 deg, feet pinned loc+rot",
+   "moved_by_edit_mm": {
+    "foot_L": 47.7,
+    "foot_R": 47.7
+   },
+   "pin_moved_on_reentry_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "msg": "2 pins held away from their joints (drag pulls them back, X drops them): LeftFoot 48 mm, RightFoot 48 mm",
+   "check": {
+    "reason": "tool",
+    "followed": [],
+    "away": [
+     [
+      "LeftFoot",
+      47.66771466844745,
+      29.999497389704313
+     ],
+     [
+      "RightFoot",
+      47.66771044611553,
+      29.99950180346987
+     ]
+    ]
+   },
+   "next_drag": {
+    "first_frame_mm": {
+     "foot_L": 6.0,
+     "foot_R": 6.0
+    },
+    "max_frame_mm": {
+     "foot_L": 6.0,
+     "foot_R": 6.0
+    },
+    "end_vs_plant_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_moved_mm": {
+     "foot_L": 47.7,
+     "foot_R": 47.7
+    },
+    "dragged_moved_mm": null,
+    "per_frame": {
+     "foot_L": [
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      5.7,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "foot_R": [
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      5.7,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "feet_rot_vs_plant_deg": {
+    "foot_L": 7.4,
+    "foot_R": 7.4
+   }
+  },
+  "B8a frame change, no animation": {
+   "pins_moved_by_frame_change_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "msg": "2 pins held away from their joints (drag pulls them back, X drops them): LeftFoot 128 mm, RightFoot 128 mm",
+   "next_drag": {
+    "first_frame_mm": {
+     "foot_L": 6.0,
+     "foot_R": 6.0
+    },
+    "max_frame_mm": {
+     "foot_L": 6.0,
+     "foot_R": 6.0
+    },
+    "end_vs_plant_mm": {
+     "foot_L": 56.1,
+     "foot_R": 56.1
+    },
+    "end_moved_mm": {
+     "foot_L": 72.0,
+     "foot_R": 72.0
+    },
+    "dragged_moved_mm": null,
+    "per_frame": {
+     "foot_L": [
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      0.0,
+      0.0
+     ],
+     "foot_R": [
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      6.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "B8b frame change, only an arm animated, torso moved by hand (not animated)": {
+   "body_still_moved_after_frame_change_mm": null,
+   "feet_vs_plant_before_frame_change_mm": {
+    "foot_L": 128.1,
+    "foot_R": 128.1
+   },
+   "pins_moved_by_frame_change_mm": {
+    "foot_L": 128.1,
+    "foot_R": 128.1
+   },
+   "msg": "frame changed: 2 pins planted again where the joints are now: LeftFoot 128 mm, RightFoot 128 mm",
+   "next_drag": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_vs_plant_mm": {
+     "foot_L": 128.1,
+     "foot_R": 128.1
+    },
+    "end_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "dragged_moved_mm": null,
+    "per_frame": {
+     "foot_L": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "foot_R": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  "B8c torso animated 1-20, feet planted at 1, auto key drag at 20, back to 1": {
+   "pins_moved_by_frame_change_mm": {
+    "foot_L": 128.1,
+    "foot_R": 128.1
+   },
+   "msg": "frame changed: 2 pins planted again where the joints are now: LeftFoot 128 mm, RightFoot 128 mm",
+   "at20": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_vs_plant_mm": {
+     "foot_L": 128.1,
+     "foot_R": 128.1
+    },
+    "end_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "dragged_moved_mm": null,
+    "per_frame": {
+     "foot_L": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "foot_R": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "back_to_frame1": {
+    "feet_vs_original_plant_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "pins_vs_original_plant_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "msg": "pins moved with their limbs (you posed that limb): LeftFoot 128 mm, RightFoot 128 mm",
+    "drag": {
+     "first_frame_mm": {
+      "foot_L": 0.0,
+      "foot_R": 0.0
+     },
+     "max_frame_mm": {
+      "foot_L": 0.0,
+      "foot_R": 0.0
+     },
+     "end_vs_plant_mm": {
+      "foot_L": 0.0,
+      "foot_R": 0.0
+     },
+     "end_moved_mm": {
+      "foot_L": 0.0,
+      "foot_R": 0.0
+     },
+     "dragged_moved_mm": null,
+     "per_frame": {
+      "foot_L": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ],
+      "foot_R": [
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0,
+       0.0
+      ]
+     }
+    }
+   }
+  },
+  "B9 re-entry, nothing changed": {
+   "msg": "",
+   "next_drag": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_vs_plant_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "dragged_moved_mm": null,
+    "per_frame": {
+     "foot_L": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ],
+     "foot_R": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ }
+}

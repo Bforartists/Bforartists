@@ -1,0 +1,1 @@
+V6 kit = copy of v5_3/code, changed files: puppet.py solver/solve_puppet.py solver/skel_gen.py check_map.py, new: automap.py. Every change carries a comment '# V6 (item N): why'. See ../FIX_REPORT_V6.md.

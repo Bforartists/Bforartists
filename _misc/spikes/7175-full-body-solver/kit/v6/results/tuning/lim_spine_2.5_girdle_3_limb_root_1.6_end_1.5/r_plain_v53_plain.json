@@ -1,0 +1,624 @@
+{
+ "kind": "plain",
+ "ver": "v53",
+ "code": "<work>/kit/v6/code",
+ "K": 1.0,
+ "opt": {
+  "mode": "fk",
+  "t17": "1",
+  "tag": "plain",
+  "only": "T16,C1,C5",
+  "routes": "A",
+  "automap": "2"
+ },
+ "tuning": {
+  "PUPPET_AUTO_LIM": "spine:2.5,girdle:3,limb_root:1.6,end:1.5",
+  "PUPPET_CODE": "<work>/kit/v6/code",
+  "PUPPET_TUNING": "1"
+ },
+ "puppet_sha": "b1d5b439e8a08760",
+ "tasks": [
+  {
+   "task": "T16 left hand pinned: hips sideways",
+   "route": "A",
+   "drags": [
+    {
+     "dragged": "Hips",
+     "events": 69,
+     "steps": 67,
+     "coalesced": 2,
+     "settle_calls": 1,
+     "polish_calls": 4,
+     "pops": 0,
+     "pops_in_reach": 0,
+     "pops_out": 0,
+     "pops_lag": 0,
+     "pops_elbow": 0,
+     "pop_max_mm": 0.0,
+     "pop_max_in_reach": 0.0,
+     "pop_max_deg": 0.0,
+     "pop_list": [],
+     "jump_max_mm": 167.3,
+     "slip_max_mm": 0.21,
+     "slip_max_deg": 0.0,
+     "lim_max_deg": 0.001,
+     "stretch_max_mm": 0.0,
+     "slip_release_mm": 0.13,
+     "miss_release_mm": 25.56,
+     "release_jump_mm": 0.0,
+     "pending_at_release": false,
+     "tight_at_release": true,
+     "release_vs_exact_mm": null,
+     "shown_vs_exact": null,
+     "shown_vs_exact_dj": null,
+     "free_moved_mm": 632.7,
+     "free_worst": "RightHandTip",
+     "hips_moved_mm": 275.1,
+     "chest_moved_mm": 122.3,
+     "head_moved_mm": 497.6,
+     "step_ms": {
+      "median": 9.919,
+      "p95": 12.83,
+      "max": 31.763,
+      "n": 67
+     },
+     "settle_ms": {
+      "median": 8.778,
+      "p95": 8.778,
+      "max": 8.778,
+      "n": 1
+     },
+     "polish_ms": {
+      "median": 29.742,
+      "p95": 29.836,
+      "max": 29.847,
+      "n": 4
+     },
+     "release_ms": 3.4,
+     "release_info": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "work_per_event_ms": {
+      "median": 9.884,
+      "p95": 20.414,
+      "max": 100.441,
+      "n": 69
+     },
+     "over33_frac": 0.014,
+     "pending_frac": 0.015,
+     "lag_ms": {
+      "median": 12.516,
+      "p95": 26.322,
+      "max": 47.094,
+      "n": 69
+     },
+     "lag_att_ms": {
+      "median": 12.516,
+      "p95": 26.322,
+      "max": 42.627,
+      "n": 69
+     },
+     "lag_over100": 0,
+     "behind_live_mm": {
+      "median": 16.193,
+      "p95": 38.631,
+      "max": 38.661,
+      "n": 70
+     },
+     "stills": [
+      {
+       "t_still": 885.1,
+       "dur": 136.7,
+       "calls": 3,
+       "kinds": [
+        "polish"
+       ],
+       "twitch_mm": 0.29,
+       "frame_max_mm": 0.29,
+       "last_move_ms": 0.0
+      },
+      {
+       "t_still": 1255.6,
+       "dur": 316.7,
+       "calls": 1,
+       "kinds": [
+        "polish"
+       ],
+       "twitch_mm": 0.76,
+       "frame_max_mm": 0.76,
+       "last_move_ms": 53.5
+      }
+     ],
+     "twitch_max_mm": 0.76,
+     "twitch_last_ms": 53.5,
+     "unfollowed": [],
+     "drag": 0,
+     "P1": [
+      [
+       -275.05,
+       19.62,
+       965.55
+      ],
+      [
+       -274.98,
+       14.62,
+       1095.55
+      ],
+      [
+       -189.92,
+       12.33,
+       1180.22
+      ],
+      [
+       -77.31,
+       11.16,
+       1245.29
+      ],
+      [
+       56.29,
+       9.11,
+       1333.66
+      ],
+      [
+       131.91,
+       4.51,
+       1382.91
+      ],
+      [
+       368.83,
+       14.89,
+       1542.77
+      ],
+      [
+       27.08,
+       1.14,
+       1288.02
+      ],
+      [
+       5.31,
+       -6.19,
+       1320.77
+      ],
+      [
+       204.88,
+       3.28,
+       1306.2
+      ],
+      [
+       -120.27,
+       -29.7,
+       1445.78
+      ],
+      [
+       474.32,
+       0.93,
+       1362.72
+      ],
+      [
+       -273.83,
+       -68.22,
+       1671.01
+      ],
+      [
+       699.88,
+       -3.0,
+       1409.97
+      ],
+      [
+       -398.89,
+       -125.37,
+       1856.0
+      ],
+      [
+       784.88,
+       -3.0,
+       1409.97
+      ],
+      [
+       -445.16,
+       -140.94,
+       1925.58
+      ],
+      [
+       -183.07,
+       -0.38,
+       930.5
+      ],
+      [
+       -367.07,
+       -0.38,
+       930.6
+      ],
+      [
+       -183.07,
+       -12.48,
+       505.5
+      ],
+      [
+       -367.07,
+       -12.48,
+       505.6
+      ],
+      [
+       -183.07,
+       15.62,
+       90.5
+      ],
+      [
+       -367.07,
+       15.62,
+       90.6
+      ],
+      [
+       -183.06,
+       -135.39,
+       27.51
+      ],
+      [
+       -367.06,
+       -135.37,
+       27.59
+      ],
+      [
+       -183.05,
+       -262.89,
+       27.52
+      ],
+      [
+       -367.05,
+       -262.87,
+       27.58
+      ]
+     ],
+     "target": [
+      -300.0,
+      20.0,
+      960.0
+     ]
+    },
+    {
+     "dragged": "Hips",
+     "events": 26,
+     "steps": 25,
+     "coalesced": 1,
+     "settle_calls": 0,
+     "polish_calls": 10,
+     "pops": 0,
+     "pops_in_reach": 0,
+     "pops_out": 0,
+     "pops_lag": 0,
+     "pops_elbow": 0,
+     "pop_max_mm": 0.0,
+     "pop_max_in_reach": 0.0,
+     "pop_max_deg": 0.0,
+     "pop_list": [],
+     "jump_max_mm": 30.4,
+     "slip_max_mm": 0.25,
+     "slip_max_deg": 0.0,
+     "lim_max_deg": 0.01,
+     "stretch_max_mm": 0.0,
+     "slip_release_mm": 0.21,
+     "miss_release_mm": 42.64,
+     "release_jump_mm": 0.0,
+     "pending_at_release": false,
+     "tight_at_release": false,
+     "release_vs_exact_mm": null,
+     "shown_vs_exact": null,
+     "shown_vs_exact_dj": null,
+     "free_moved_mm": 135.4,
+     "free_worst": "HeadTop",
+     "hips_moved_mm": 91.8,
+     "chest_moved_mm": 114.7,
+     "head_moved_mm": 135.4,
+     "step_ms": {
+      "median": 10.388,
+      "p95": 16.746,
+      "max": 22.053,
+      "n": 25
+     },
+     "settle_ms": null,
+     "polish_ms": {
+      "median": 30.408,
+      "p95": 30.741,
+      "max": 30.742,
+      "n": 10
+     },
+     "release_ms": 51.4,
+     "release_info": {
+      "stopped_early": false,
+      "solve_ms": 47.8,
+      "cap_ms": 250.0,
+      "substeps": 1
+     },
+     "work_per_event_ms": {
+      "median": 10.762,
+      "p95": 34.486,
+      "max": 282.411,
+      "n": 26
+     },
+     "over33_frac": 0.077,
+     "pending_frac": 0.0,
+     "lag_ms": {
+      "median": 11.353,
+      "p95": 26.494,
+      "max": 31.686,
+      "n": 26
+     },
+     "lag_att_ms": {
+      "median": 11.353,
+      "p95": 26.494,
+      "max": 31.686,
+      "n": 26
+     },
+     "lag_over100": 0,
+     "behind_live_mm": {
+      "median": 43.516,
+      "p95": 49.359,
+      "max": 49.36,
+      "n": 25
+     },
+     "stills": [
+      {
+       "t_still": 283.9,
+       "dur": 136.7,
+       "calls": 1,
+       "kinds": [
+        "polish"
+       ],
+       "twitch_mm": 0.96,
+       "frame_max_mm": 0.96,
+       "last_move_ms": 64.8
+      },
+      {
+       "t_still": 537.5,
+       "dur": 316.7,
+       "calls": 9,
+       "kinds": [
+        "polish"
+       ],
+       "twitch_mm": 0.27,
+       "frame_max_mm": 0.27,
+       "last_move_ms": 0.0
+      }
+     ],
+     "twitch_max_mm": 0.96,
+     "twitch_last_ms": 64.8,
+     "unfollowed": [],
+     "drag": 1,
+     "P1": [
+      [
+       -260.1,
+       19.33,
+       875.01
+      ],
+      [
+       -259.94,
+       14.33,
+       1005.01
+      ],
+      [
+       -167.87,
+       11.94,
+       1082.0
+      ],
+      [
+       -48.75,
+       11.8,
+       1134.2
+      ],
+      [
+       88.11,
+       15.48,
+       1217.4
+      ],
+      [
+       165.72,
+       14.15,
+       1263.65
+      ],
+      [
+       407.76,
+       34.6,
+       1414.62
+      ],
+      [
+       57.62,
+       6.76,
+       1172.74
+      ],
+      [
+       37.56,
+       -2.37,
+       1206.13
+      ],
+      [
+       225.94,
+       4.75,
+       1232.84
+      ],
+      [
+       -81.59,
+       -35.07,
+       1335.29
+      ],
+      [
+       483.8,
+       0.63,
+       1329.22
+      ],
+      [
+       -223.96,
+       -86.16,
+       1565.33
+      ],
+      [
+       699.68,
+       -2.99,
+       1409.9
+      ],
+      [
+       -338.44,
+       -153.53,
+       1753.69
+      ],
+      [
+       784.68,
+       -2.99,
+       1409.9
+      ],
+      [
+       -381.05,
+       -172.91,
+       1824.64
+      ],
+      [
+       -168.14,
+       -0.67,
+       839.89
+      ],
+      [
+       -352.14,
+       -0.68,
+       840.12
+      ],
+      [
+       -168.14,
+       -12.77,
+       414.89
+      ],
+      [
+       -352.14,
+       -12.77,
+       415.12
+      ],
+      [
+       -168.14,
+       15.32,
+       -0.11
+      ],
+      [
+       -352.14,
+       15.33,
+       0.12
+      ],
+      [
+       -168.12,
+       -135.69,
+       -63.09
+      ],
+      [
+       -352.12,
+       -135.66,
+       -62.9
+      ],
+      [
+       -168.1,
+       -263.19,
+       -63.07
+      ],
+      [
+       -352.1,
+       -263.16,
+       -62.91
+      ]
+     ],
+     "target": [
+      -300.0,
+      20.0,
+      860.0
+     ]
+    }
+   ],
+   "seconds": 1.5
+  }
+ ],
+ "seconds": {
+  "tasks": 1.5,
+  "carry": 3.8
+ },
+ "carry": [
+  {
+   "case": "C1 hips sideways 300, L hand pinned",
+   "carry": "rigid",
+   "chest_tilt_deg": 57.1,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "L_upper": 69.7
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": 516.5,
+    "L": -0.0
+   },
+   "hand_moved_mm": {
+    "R": 632.3,
+    "L": 0.1
+   },
+   "slip_max": 0.22,
+   "slip_release": 0.13,
+   "miss": 25.57,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 1.32,
+   "step_ms": {
+    "median": 11.174,
+    "p95": 13.117,
+    "max": 13.572,
+    "n": 40
+   },
+   "lag": {
+    "median": 17.668,
+    "p95": 21.818,
+    "max": 24.11,
+    "n": 40
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  },
+  {
+   "case": "C5 chest arc sideways, hips+feet pinned",
+   "carry": "rigid",
+   "chest_tilt_deg": 0.0,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -31.9,
+    "L": -31.9
+   },
+   "hand_moved_mm": {
+    "R": 123.0,
+    "L": 123.0
+   },
+   "slip_max": 0.33,
+   "slip_release": 0.08,
+   "miss": 8.21,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.01,
+   "step_ms": {
+    "median": 6.753,
+    "p95": 10.466,
+    "max": 11.403,
+    "n": 120
+   },
+   "lag": {
+    "median": 6.753,
+    "p95": 10.466,
+    "max": 11.403,
+    "n": 120
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  }
+ ]
+}

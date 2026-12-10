@@ -1,0 +1,289 @@
+{
+ "rows": [
+  {
+   "start": "rest",
+   "role": "hand",
+   "size_mm": 0.0,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": "set()"
+  },
+  {
+   "start": "rest",
+   "role": "hand",
+   "size_mm": 0.001,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": "set()"
+  },
+  {
+   "start": "rest",
+   "role": "hand",
+   "size_mm": 0.1,
+   "controls_changed": 6,
+   "keys_added": 60,
+   "mesh_move_mm": 0.09805926995902274,
+   "overridden": "set()"
+  },
+  {
+   "start": "rest",
+   "role": "hand",
+   "size_mm": 1.0,
+   "controls_changed": 9,
+   "keys_added": 90,
+   "mesh_move_mm": 1.0011903959373765,
+   "overridden": "set()"
+  },
+  {
+   "start": "rest",
+   "role": "hand",
+   "size_mm": 107.27999657369772,
+   "controls_changed": 15,
+   "keys_added": 150,
+   "mesh_move_mm": 107.5194821380468,
+   "overridden": "set()"
+  },
+  {
+   "start": "rest",
+   "role": "hips",
+   "size_mm": 0.0,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": "set()"
+  },
+  {
+   "start": "rest",
+   "role": "hips",
+   "size_mm": 0.001,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": "set()"
+  },
+  {
+   "start": "rest",
+   "role": "hips",
+   "size_mm": 0.1,
+   "controls_changed": 7,
+   "keys_added": 70,
+   "mesh_move_mm": 0.5833682002184296,
+   "overridden": "set()"
+  },
+  {
+   "start": "rest",
+   "role": "hips",
+   "size_mm": 1.0,
+   "controls_changed": 7,
+   "keys_added": 70,
+   "mesh_move_mm": 6.124192271000217,
+   "overridden": "set()"
+  },
+  {
+   "start": "rest",
+   "role": "hips",
+   "size_mm": 71.51999771595001,
+   "controls_changed": 7,
+   "keys_added": 70,
+   "mesh_move_mm": 161.29363208234807,
+   "overridden": "set()"
+  },
+  {
+   "start": "rest",
+   "role": "foot",
+   "size_mm": 0.0,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": "set()"
+  },
+  {
+   "start": "rest",
+   "role": "foot",
+   "size_mm": 0.001,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": "set()"
+  },
+  {
+   "start": "rest",
+   "role": "foot",
+   "size_mm": 0.1,
+   "controls_changed": 7,
+   "keys_added": 70,
+   "mesh_move_mm": 0.19911708761506902,
+   "overridden": "set()"
+  },
+  {
+   "start": "rest",
+   "role": "foot",
+   "size_mm": 1.0,
+   "controls_changed": 7,
+   "keys_added": 70,
+   "mesh_move_mm": 2.1485426840200006,
+   "overridden": "set()"
+  },
+  {
+   "start": "rest",
+   "role": "foot",
+   "size_mm": 113.08304551600548,
+   "controls_changed": 7,
+   "keys_added": 70,
+   "mesh_move_mm": 148.65086443786683,
+   "overridden": "set()"
+  },
+  {
+   "start": "posed",
+   "role": "hand",
+   "size_mm": 0.0,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": "set()"
+  },
+  {
+   "start": "posed",
+   "role": "hand",
+   "size_mm": 0.001,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": "set()"
+  },
+  {
+   "start": "posed",
+   "role": "hand",
+   "size_mm": 0.1,
+   "controls_changed": 8,
+   "keys_added": 80,
+   "mesh_move_mm": 0.22611593719965686,
+   "overridden": "set()"
+  },
+  {
+   "start": "posed",
+   "role": "hand",
+   "size_mm": 1.0,
+   "controls_changed": 12,
+   "keys_added": 120,
+   "mesh_move_mm": 2.2354672964940736,
+   "overridden": "set()"
+  },
+  {
+   "start": "posed",
+   "role": "hand",
+   "size_mm": 107.27999657369772,
+   "controls_changed": 14,
+   "keys_added": 140,
+   "mesh_move_mm": 222.47824032422955,
+   "overridden": "set()"
+  },
+  {
+   "start": "posed",
+   "role": "hips",
+   "size_mm": 0.0,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": "set()"
+  },
+  {
+   "start": "posed",
+   "role": "hips",
+   "size_mm": 0.001,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": "set()"
+  },
+  {
+   "start": "posed",
+   "role": "hips",
+   "size_mm": 0.1,
+   "controls_changed": 5,
+   "keys_added": 50,
+   "mesh_move_mm": 0.047876432045284495,
+   "overridden": "set()"
+  },
+  {
+   "start": "posed",
+   "role": "hips",
+   "size_mm": 1.0,
+   "controls_changed": 5,
+   "keys_added": 50,
+   "mesh_move_mm": 0.47868194458634056,
+   "overridden": "set()"
+  },
+  {
+   "start": "posed",
+   "role": "hips",
+   "size_mm": 71.51999771595001,
+   "controls_changed": 8,
+   "keys_added": 80,
+   "mesh_move_mm": 37.1994126306469,
+   "overridden": "set()"
+  },
+  {
+   "start": "posed",
+   "role": "foot",
+   "size_mm": 0.0,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": "set()"
+  },
+  {
+   "start": "posed",
+   "role": "foot",
+   "size_mm": 0.001,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": "set()"
+  },
+  {
+   "start": "posed",
+   "role": "foot",
+   "size_mm": 0.1,
+   "controls_changed": 6,
+   "keys_added": 60,
+   "mesh_move_mm": 0.2990098732892657,
+   "overridden": "set()"
+  },
+  {
+   "start": "posed",
+   "role": "foot",
+   "size_mm": 1.0,
+   "controls_changed": 6,
+   "keys_added": 60,
+   "mesh_move_mm": 3.069694597967826,
+   "overridden": "set()"
+  },
+  {
+   "start": "posed",
+   "role": "foot",
+   "size_mm": 113.08304551600548,
+   "controls_changed": 8,
+   "keys_added": 80,
+   "mesh_move_mm": 99.04565145561199,
+   "overridden": "set()"
+  }
+ ],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rigcreator__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/kit/v5/code_stage1",
+  "puppet_py_sha256": "a1fee34829fbd1db13e42b0b08a0b62a1a7a4d812e178ac940288c9e88720e56",
+  "rig_tests_py_sha256": "60a0b828aa1c4f889dcc28f21ccf55997e5f3bee5abcacccc635f7d5433fd309",
+  "map": "rc_spine1.json",
+  "map_sha256": "c8c47dff09dd5bb5017b7362adc28b68c73bc9fb6685f1425211984cf41d8715",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

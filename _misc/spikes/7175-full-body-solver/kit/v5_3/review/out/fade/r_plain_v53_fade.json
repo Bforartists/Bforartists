@@ -1,0 +1,19 @@
+{
+ "kind": "plain",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "tag": "fade"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v5_3/code"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "errors": [
+  "fade: KeyError('tl')"
+ ],
+ "seconds": {
+  "fade": 4.9
+ }
+}

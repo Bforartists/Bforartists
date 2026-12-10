@@ -1,0 +1,265 @@
+{
+ "kind": "rigify",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "code": "<work>/kit/v5/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "13c8e7767b6ec2d4",
+ "s8n6": [
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "1 big move",
+   "miss_mm": 1.81,
+   "target_from_start_mm": 424.3,
+   "start_from_file": false,
+   "n_pops": 17,
+   "max_ratio": 21.28,
+   "slip": 0.0
+  },
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "2a sweep fwd",
+   "miss_mm": 0.68,
+   "target_from_start_mm": 371.3,
+   "start_from_file": false,
+   "n_pops": 0,
+   "max_ratio": 4.88,
+   "slip": 0.0
+  },
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "2b sweep fwd-up",
+   "miss_mm": 67.09,
+   "target_from_start_mm": 303.8,
+   "start_from_file": false,
+   "n_pops": 0,
+   "max_ratio": 0.91,
+   "slip": 0.0
+  },
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "2c sweep across",
+   "miss_mm": 49.13,
+   "target_from_start_mm": 509.5,
+   "start_from_file": false,
+   "n_pops": 0,
+   "max_ratio": 1.0,
+   "slip": 0.0
+  },
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "3a place elbow-up",
+   "miss_mm": 48.4,
+   "target_from_start_mm": 507.2,
+   "start_from_file": false,
+   "n_pops": 11,
+   "max_ratio": 14.39,
+   "slip": 53.218
+  },
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "3b place elbow-fwd",
+   "miss_mm": 121.47,
+   "target_from_start_mm": 360.3,
+   "start_from_file": false,
+   "n_pops": 10,
+   "max_ratio": 10.21,
+   "slip": 43.88
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "1 big move",
+   "miss_mm": 4.25,
+   "target_from_start_mm": 424.3,
+   "start_from_file": false,
+   "n_pops": 6,
+   "max_ratio": 6.43,
+   "slip": 0.0
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "2a sweep fwd",
+   "miss_mm": 0.63,
+   "target_from_start_mm": 413.5,
+   "start_from_file": false,
+   "n_pops": 2,
+   "max_ratio": 6.84,
+   "slip": 0.388
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "2b sweep fwd-up",
+   "miss_mm": 2.04,
+   "target_from_start_mm": 364.7,
+   "start_from_file": false,
+   "n_pops": 0,
+   "max_ratio": 1.89,
+   "slip": 2.459
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "2c sweep across",
+   "miss_mm": 96.62,
+   "target_from_start_mm": 555.4,
+   "start_from_file": false,
+   "n_pops": 0,
+   "max_ratio": 0.98,
+   "slip": 1.124
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "3a place elbow-up",
+   "miss_mm": 205.59,
+   "target_from_start_mm": 493.5,
+   "start_from_file": false,
+   "n_pops": 12,
+   "max_ratio": 28.79,
+   "slip": 29.39
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "3b place elbow-fwd",
+   "miss_mm": 163.77,
+   "target_from_start_mm": 400.6,
+   "start_from_file": false,
+   "n_pops": 8,
+   "max_ratio": 28.93,
+   "slip": 78.56
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 0.5,
+   "target_mm": 72.1,
+   "miss_mm": 2.62,
+   "miss_before_release": 2.62,
+   "participation": [],
+   "slip": 3.311
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 0.75,
+   "target_mm": 108.2,
+   "miss_mm": 2.98,
+   "miss_before_release": 2.98,
+   "participation": [],
+   "slip": 4.136
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 1.0,
+   "target_mm": 144.2,
+   "miss_mm": 3.34,
+   "miss_before_release": 3.34,
+   "participation": [],
+   "slip": 3.185
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 1.25,
+   "target_mm": 180.3,
+   "miss_mm": 3.71,
+   "miss_before_release": 3.71,
+   "participation": [],
+   "slip": 3.942
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 1.5,
+   "target_mm": 216.3,
+   "miss_mm": 4.11,
+   "miss_before_release": 4.11,
+   "participation": [],
+   "slip": 4.754
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 2.0,
+   "target_mm": 288.4,
+   "miss_mm": 5.0,
+   "miss_before_release": 5.0,
+   "participation": [],
+   "slip": 4.679
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 0.5,
+   "target_mm": 72.1,
+   "miss_mm": 7.2,
+   "miss_before_release": 7.2,
+   "participation": [],
+   "slip": 2.047
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 0.75,
+   "target_mm": 108.2,
+   "miss_mm": 10.47,
+   "miss_before_release": 10.47,
+   "participation": [],
+   "slip": 2.583
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 1.0,
+   "target_mm": 144.2,
+   "miss_mm": 13.73,
+   "miss_before_release": 13.73,
+   "participation": [],
+   "slip": 3.045
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 1.25,
+   "target_mm": 180.3,
+   "miss_mm": 16.98,
+   "miss_before_release": 16.98,
+   "participation": [],
+   "slip": 3.429
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 1.5,
+   "target_mm": 216.3,
+   "miss_mm": 20.24,
+   "miss_before_release": 20.24,
+   "participation": [],
+   "slip": 3.803
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 2.0,
+   "target_mm": 288.4,
+   "miss_mm": 26.74,
+   "miss_before_release": 26.74,
+   "participation": [],
+   "slip": 4.469
+  }
+ ],
+ "seconds": {
+  "s8n6": 20.2
+ }
+}

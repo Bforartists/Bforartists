@@ -1,0 +1,18 @@
+Maps of this run (all made by scripts/make_maps.py; no map was corrected after its first check)
+
+cloudrig__biped_light__T.json     the earlier tester's map, byte for byte (spine1 FK-Spine gain 2.0, spine2 FK-Chest gain 2.0, spine switch Spine_ik, no spine IK target; joints on DEF bones).
+cloudrig__biped_light__LIKO.json  the earlier review's best map, byte for byte (spine2 written by FK-Spine gain 1.0; the spine limb has the IK target CHST-Spine on spine2 and the extra FK-Neck;
+                                  limb, neck and head joints named directly on the ORG bones as `bone`).
+cloudrig__biped_light__LIKOR.json the honest LIKO: same as LIKO, but the 23 joints that LIKO put on an ORG bone keep the deform bone as `bone` and name the ORG bone in `read`.
+                                  Joints with `read`: neck, head, head_end, clav_L/R, uarm_L/R, farm_L/R, hand_L/R, hand_end_L/R, thigh_L/R, shin_L/R, foot_L/R, toe_L/R, toe_end_L/R.
+                                  Joints without: hips, spine1, spine2 (DEF-Hips, DEF-Spine, DEF-Chest).
+
+What the kit's check said (results/check_<kit version>_<map>/check_map.json, kit version v3 or v4_1):
+ T      v3: 6 problems.   v4.1: 5 problems (3 single-control rows, FK fit reach 6.3 mm, IK fit reach 13.6 mm). The v3 line "FK-Shoulder.R is 61.2 mm from where it was written (a constraint overrides it)" is gone.
+ LIKO   v3: 23 problems and stops.   v4.1: 23 problems and stops ("not a deform bone"; the message now says a `read` bone is allowed). Same as before: the ORG bones cannot be given as `bone`.
+ LIKOR  v3 (ignores `read`, so the joints read the deform bones): 3 problems.   v4.1: 4 problems, none about a non-deform joint bone, so the check runs to the end without a workaround:
+        - FK control HipsLower-Spine for joint hips: another joint ends 37.4 mm from the puppet (the control turns the whole spine, the map says one joint)
+        - FK control FK-Spine for joint spine2: 37.4 mm (the control turns two joints)
+        - hinge joint toe_L: the map axis is 2.29 deg from the axis FK-Toes.L turns it about (tolerance 2.0). With the deform bone (v3, and map T in v4.1) the check reported 0.0 deg; read from the ORG bone it finds the real 2.29 deg.
+        - FK fit reach: 6.3 mm at uarm_L (the two Stretch-To spine bones)
+ Not corrected, on purpose: the run is about the kit, and the task asked for these three maps. The toe_L axis would be the only one-line correction (code/map_fix.py would apply it).

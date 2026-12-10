@@ -1,0 +1,80 @@
+{
+ "code": "<work>/window/v5_6/code",
+ "cases": [
+  {
+   "case": "no joint hovered",
+   "texts": 14,
+   "fills": 76,
+   "lines": 7,
+   "error": null,
+   "has_hint": true,
+   "has_title": true,
+   "has_msg": false,
+   "first_texts": [
+    "LMB drag: pull joint   Esc/RMB: cancel   P: PIN loc   O: PIN rot   L: LOCK stop   J: LOCK rot   U: LOCK joint   X: clear joint   C: clear all   Ctrl+Z: undo",
+    "PIN location [P]",
+    "PIN rotation [O]"
+   ]
+  },
+  {
+   "case": "no joint hovered, pins, message",
+   "texts": 15,
+   "fills": 81,
+   "lines": 7,
+   "error": null,
+   "has_hint": true,
+   "has_title": true,
+   "has_msg": true,
+   "first_texts": [
+    "LMB drag: pull joint   Esc/RMB: cancel   P: PIN loc   O: PIN rot   L: LOCK stop   J: LOCK rot   U: LOCK joint   X: clear joint   C: clear all   Ctrl+Z: undo",
+    "PIN location [P]",
+    "PIN rotation [O]"
+   ]
+  },
+  {
+   "case": "hand_R hovered (no pin)",
+   "texts": 16,
+   "fills": 83,
+   "lines": 8,
+   "error": null,
+   "has_hint": true,
+   "has_title": true,
+   "has_msg": true,
+   "first_texts": [
+    "RightHand",
+    "LMB drag: pull joint   Esc/RMB: cancel   P: PIN loc   O: PIN rot   L: LOCK stop   J: LOCK rot   U: LOCK joint   X: clear joint   C: clear all   Ctrl+Z: undo",
+    "PIN location [P]"
+   ]
+  },
+  {
+   "case": "foot_L hovered (pinned)",
+   "texts": 16,
+   "fills": 83,
+   "lines": 8,
+   "error": null,
+   "has_hint": true,
+   "has_title": true,
+   "has_msg": true,
+   "first_texts": [
+    "LeftFoot  [PIN loc]",
+    "LMB drag: pull joint   Esc/RMB: cancel   P: PIN loc   O: PIN rot   L: LOCK stop   J: LOCK rot   U: LOCK joint   X: clear joint   C: clear all   Ctrl+Z: undo",
+    "PIN location [P]"
+   ]
+  },
+  {
+   "case": "during a drag (hover = dragged joint, as invoke() sets it)",
+   "texts": 17,
+   "fills": 86,
+   "lines": 12,
+   "error": null,
+   "has_hint": true,
+   "has_title": true,
+   "has_msg": true,
+   "first_texts": [
+    "RightHand",
+    "LMB drag: pull joint   Esc/RMB: cancel   P: PIN loc   O: PIN rot   L: LOCK stop   J: LOCK rot   U: LOCK joint   X: clear joint   C: clear all   Ctrl+Z: undo",
+    "PIN location [P]"
+   ]
+  }
+ ]
+}

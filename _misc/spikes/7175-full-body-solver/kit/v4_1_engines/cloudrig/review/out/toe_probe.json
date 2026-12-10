@@ -1,0 +1,68 @@
+{
+ "toe_L": {
+  "map_axis": [
+   1.0,
+   0.0,
+   -0.0
+  ],
+  "per_axis": {
+   "X|Toes.L": {
+    "turn_deg": 11.459167433958301,
+    "angle_to_map_axis_deg": 2.2990801580923024
+   },
+   "X|DEF-Toes.L": {
+    "turn_deg": 11.4588923934884,
+    "angle_to_map_axis_deg": 2.2995908874800532
+   },
+   "Y|Toes.L": {
+    "turn_deg": 11.459167433958301,
+    "angle_to_map_axis_deg": 89.9999982924527
+   },
+   "Y|DEF-Toes.L": {
+    "turn_deg": 0.0,
+    "angle_to_map_axis_deg": null
+   },
+   "Z|Toes.L": {
+    "turn_deg": 11.459167433958301,
+    "angle_to_map_axis_deg": 87.70093905953856
+   },
+   "Z|DEF-Toes.L": {
+    "turn_deg": 11.459855006639478,
+    "angle_to_map_axis_deg": 87.70105505267468
+   }
+  }
+ },
+ "toe_R": {
+  "map_axis": [
+   0.9991948608450227,
+   0.0,
+   0.04012019517519422
+  ],
+  "per_axis": {
+   "X|Toes.R": {
+    "turn_deg": 11.459167433958301,
+    "angle_to_map_axis_deg": 0.013762948577558365
+   },
+   "X|DEF-Toes.R": {
+    "turn_deg": 11.458926773903336,
+    "angle_to_map_axis_deg": 0.0
+   },
+   "Y|Toes.R": {
+    "turn_deg": 11.459167433958301,
+    "angle_to_map_axis_deg": 89.9999983280814
+   },
+   "Y|DEF-Toes.R": {
+    "turn_deg": 0.0,
+    "angle_to_map_axis_deg": null
+   },
+   "Z|Toes.R": {
+    "turn_deg": 11.459167433958301,
+    "angle_to_map_axis_deg": 89.99972619987793
+   },
+   "Z|DEF-Toes.R": {
+    "turn_deg": 11.459820628972086,
+    "angle_to_map_axis_deg": 89.99947540802378
+   }
+  }
+ }
+}

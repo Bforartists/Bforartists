@@ -1,0 +1,24 @@
+map spine1L rows 4.1 450 v3 862 errors 0 []
+GROUP scale n 105 miss_mm v3/4.1 (21.486, 21.486) pins_mm v3/4.1 (27.347, 0.096) fk_loc_change_mm v3/4.1 (0.0, 0.0) body_turn_deg v3/4.1 (0.0, 0.0) unwritten_change v3/4.1 (0.0, 0.0) written_scale_change v3/4.1 (0.0, 0.0)
+GROUP tweak n 268 miss_mm v3/4.1 (88.834, 88.836) pins_mm v3/4.1 (34.232, 43.886) fk_loc_change_mm v3/4.1 (0.0, 0.0) body_turn_deg v3/4.1 (0.0, 0.0) unwritten_change v3/4.1 (0.0, 0.0) written_scale_change v3/4.1 (0.0, 0.0)
+GROUP multi n 28 miss_mm v3/4.1 (25.022, 14.629) pins_mm v3/4.1 (8.833, 7.404) fk_loc_change_mm v3/4.1 (0.0, 0.0) body_turn_deg v3/4.1 (0.0, 0.0) unwritten_change v3/4.1 (0.0, 0.0) written_scale_change v3/4.1 (0.0, 0.0)
+GROUP clean n 49 miss_mm v3/4.1 (10.935, 10.935) pins_mm v3/4.1 (2.851, 2.851) fk_loc_change_mm v3/4.1 (0.0, 0.0) body_turn_deg v3/4.1 (0.0, 0.0) unwritten_change v3/4.1 (0.0, 0.0) written_scale_change v3/4.1 (0.0, 0.0)
+WORSE in 4.1 (>0.5 mm): 14
+   ('pins_mm', ('tweak|cont_subleg_L.002|move_up', 'hips', 'full', 1), 0.814, 43.886)
+   ('pins_mm', ('tweak|cont_subleg_R.002|move_up', 'hips', 'full', 1), 0.814, 43.882)
+   ('pins_mm', ('tweak|cont_subleg_L.003|move_up', 'hips', 'full', 1), 22.293, 24.932)
+   ('pins_mm', ('tweak|cont_subleg_R.003|move_up', 'hips', 'full', 1), 22.293, 24.931)
+   ('miss_mm', ('tweak|shoulders|move_up', 'hand', 'full', 1), 0.117, 2.128)
+   ('miss_mm', ('tweak|hips|move_up', 'hand', 'full', 1), 0.119, 1.946)
+   ('miss_mm', ('tweak|cont_shoulder_R.001|move_up', 'hand', 'full', 1), 3.242, 4.915)
+   ('miss_mm', ('tweak|cont_spine.004|move_up', 'hand', 'full', 1), 0.212, 1.844)
+   ('miss_mm', ('tweak|cont_shoulder_R.001|move_fwd', 'hand', 'full', 1), 1.787, 3.2)
+   ('miss_mm', ('tweak|cont_spine.002|move_up', 'hand', 'full', 1), 0.095, 1.294)
+   ('miss_mm', ('tweak|cont_spine.003|move_up', 'hand', 'full', 1), 0.2, 1.305)
+   ('miss_mm', ('tweak|cont_subarm_R.002|move_up', 'hand', 'full', 1), 3.279, 4.307)
+   ('pins_mm', ('tweak|cont_subleg_L.002|move_fwd', 'hips', 'full', 1), 32.608, 33.55)
+   ('pins_mm', ('tweak|cont_subleg_R.002|move_fwd', 'hips', 'full', 1), 32.609, 33.551)
+BETTER in 4.1 (>0.5 mm): 44
+CLEAN final mesh 4.1 vs v3: max 0.0115 mm median 0.0020 mm over 49 drags; worst ('fk_rand2', 'chest', 'full', 1)
+CLEAN rows: miss/pins difference max 0.000855625396973092 0.0007416295487846225
+ALL final mesh 4.1 vs v3 (top 8): [(44.42, ('tweak|cont_subleg_L.002|move_up', 'hips', 'full', 1)), (44.42, ('tweak|cont_subleg_R.002|move_up', 'hips', 'full', 1)), (39.59, ('multi|a+scale', 'hand', 'full', 1)), (29.96, ('scale|Root_hip+bodyY30', 'hand', 'full', 1)), (28.62, ('scale|fk_leg_L.002+bodyX30', 'hips', 'full', 1)), (27.52, ('scale|fk_leg_L.002', 'hips', 'full', 1)), (27.52, ('scale|fk_leg_L.002+bodyY30', 'hips', 'full', 1)), (24.99, ('tweak|cont_subleg_L.003|move_up', 'hips', 'full', 1))]

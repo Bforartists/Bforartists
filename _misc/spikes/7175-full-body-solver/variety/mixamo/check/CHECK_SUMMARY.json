@@ -1,0 +1,527 @@
+{
+ "FK": {
+  "problems": [],
+  "warnings": [
+   "control Ctrl_Arm_FK_Left is overridden by a constraint in the rig's stored state (location replaced 1.00, rotation replaced 0.00): the tool will not write it there",
+   "control Ctrl_Arm_FK_Right is overridden by a constraint in the rig's stored state (location replaced 1.00, rotation replaced 0.00): the tool will not write it there"
+  ],
+  "rest_vs_deform_mm": {
+   "max": 0.002147693667462589,
+   "worst": "toe_L"
+  },
+  "hinge_axis_angle_deg": {
+   "farm_L": 0.085,
+   "shin_L": 0.0,
+   "toe_L": 0.0,
+   "farm_R": 0.081,
+   "shin_R": 0.0,
+   "toe_R": 0.0
+  },
+  "fixed_joints_with_control": [],
+  "switches": [
+   {
+    "limb": "arm_L",
+    "fk_value_reads_as": "fk",
+    "ik_value_reads_as": "ik"
+   },
+   {
+    "limb": "leg_L",
+    "fk_value_reads_as": "fk",
+    "ik_value_reads_as": "ik"
+   },
+   {
+    "limb": "arm_R",
+    "fk_value_reads_as": "fk",
+    "ik_value_reads_as": "ik"
+   },
+   {
+    "limb": "leg_R",
+    "fk_value_reads_as": "fk",
+    "ik_value_reads_as": "ik"
+   }
+  ],
+  "switch_states": [
+   {
+    "state": "stored",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "fk",
+     "arm_R": "fk",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.006,
+     0.018
+    ]
+   },
+   {
+    "state": "all_fk",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "fk",
+     "arm_R": "fk",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.006,
+     0.018
+    ]
+   },
+   {
+    "state": "all_ik",
+    "limb_modes": {
+     "arm_L": "ik",
+     "leg_L": "ik",
+     "arm_R": "ik",
+     "leg_R": "ik"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.699,
+     0.061
+    ]
+   },
+   {
+    "state": "arm_L switch=fk",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "fk",
+     "arm_R": "fk",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.006,
+     0.018
+    ]
+   },
+   {
+    "state": "arm_L switch=ik",
+    "limb_modes": {
+     "arm_L": "ik",
+     "leg_L": "fk",
+     "arm_R": "fk",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.03,
+     0.018
+    ]
+   },
+   {
+    "state": "leg_L switch=fk",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "fk",
+     "arm_R": "fk",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.006,
+     0.018
+    ]
+   },
+   {
+    "state": "leg_L switch=ik",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "ik",
+     "arm_R": "fk",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.006,
+     0.061
+    ]
+   },
+   {
+    "state": "arm_R switch=fk",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "fk",
+     "arm_R": "fk",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.006,
+     0.018
+    ]
+   },
+   {
+    "state": "arm_R switch=ik",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "fk",
+     "arm_R": "ik",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.598,
+     0.018
+    ]
+   },
+   {
+    "state": "leg_R switch=fk",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "fk",
+     "arm_R": "fk",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.006,
+     0.018
+    ]
+   },
+   {
+    "state": "leg_R switch=ik",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "fk",
+     "arm_R": "fk",
+     "leg_R": "ik"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.006,
+     0.061
+    ]
+   }
+  ],
+  "fit_fk": [
+   [
+    "reach",
+    0.005
+   ],
+   [
+    "crouch",
+    0.018
+   ],
+   [
+    "step",
+    0.003
+   ]
+  ],
+  "fit_ik_found": [
+   [
+    "reach",
+    0.702,
+    true
+   ],
+   [
+    "crouch",
+    0.061,
+    true
+   ],
+   [
+    "step",
+    0.01,
+    true
+   ]
+  ]
+ },
+ "IKstored": {
+  "problems": [],
+  "warnings": [
+   "control Ctrl_Arm_FK_Left is overridden by a constraint in the rig's stored state (location replaced 1.00, rotation replaced 0.00): the tool will not write it there",
+   "control Ctrl_Arm_FK_Right is overridden by a constraint in the rig's stored state (location replaced 1.00, rotation replaced 0.00): the tool will not write it there"
+  ],
+  "rest_vs_deform_mm": {
+   "max": 0.002147693667462589,
+   "worst": "toe_L"
+  },
+  "hinge_axis_angle_deg": {
+   "farm_L": 0.085,
+   "shin_L": 0.0,
+   "toe_L": 0.0,
+   "farm_R": 0.081,
+   "shin_R": 0.0,
+   "toe_R": 0.0
+  },
+  "fixed_joints_with_control": [],
+  "switches": [
+   {
+    "limb": "arm_L",
+    "fk_value_reads_as": "fk",
+    "ik_value_reads_as": "ik"
+   },
+   {
+    "limb": "leg_L",
+    "fk_value_reads_as": "fk",
+    "ik_value_reads_as": "ik"
+   },
+   {
+    "limb": "arm_R",
+    "fk_value_reads_as": "fk",
+    "ik_value_reads_as": "ik"
+   },
+   {
+    "limb": "leg_R",
+    "fk_value_reads_as": "fk",
+    "ik_value_reads_as": "ik"
+   }
+  ],
+  "switch_states": [
+   {
+    "state": "stored",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "fk",
+     "arm_R": "fk",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.006,
+     0.018
+    ]
+   },
+   {
+    "state": "all_fk",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "fk",
+     "arm_R": "fk",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.006,
+     0.018
+    ]
+   },
+   {
+    "state": "all_ik",
+    "limb_modes": {
+     "arm_L": "ik",
+     "leg_L": "ik",
+     "arm_R": "ik",
+     "leg_R": "ik"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.699,
+     0.061
+    ]
+   },
+   {
+    "state": "arm_L switch=fk",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "fk",
+     "arm_R": "fk",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.006,
+     0.018
+    ]
+   },
+   {
+    "state": "arm_L switch=ik",
+    "limb_modes": {
+     "arm_L": "ik",
+     "leg_L": "fk",
+     "arm_R": "fk",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.03,
+     0.018
+    ]
+   },
+   {
+    "state": "leg_L switch=fk",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "fk",
+     "arm_R": "fk",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.006,
+     0.018
+    ]
+   },
+   {
+    "state": "leg_L switch=ik",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "ik",
+     "arm_R": "fk",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.006,
+     0.061
+    ]
+   },
+   {
+    "state": "arm_R switch=fk",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "fk",
+     "arm_R": "fk",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.006,
+     0.018
+    ]
+   },
+   {
+    "state": "arm_R switch=ik",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "fk",
+     "arm_R": "ik",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.598,
+     0.018
+    ]
+   },
+   {
+    "state": "leg_R switch=fk",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "fk",
+     "arm_R": "fk",
+     "leg_R": "fk"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.006,
+     0.018
+    ]
+   },
+   {
+    "state": "leg_R switch=ik",
+    "limb_modes": {
+     "arm_L": "fk",
+     "leg_L": "fk",
+     "arm_R": "fk",
+     "leg_R": "ik"
+    },
+    "overridden": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right"
+    ],
+    "fit_joint_max_mm": [
+     0.006,
+     0.061
+    ]
+   }
+  ],
+  "fit_fk": [
+   [
+    "reach",
+    0.005
+   ],
+   [
+    "crouch",
+    0.018
+   ],
+   [
+    "step",
+    0.003
+   ]
+  ],
+  "fit_ik_found": [
+   [
+    "reach",
+    0.702,
+    true
+   ],
+   [
+    "crouch",
+    0.061,
+    true
+   ],
+   [
+    "step",
+    0.01,
+    true
+   ]
+  ]
+ },
+ "bare_auto_map": "check_map.py cannot run on the automatic map: KeyError 'reach' (the auto map has no scenarios block); see logs/chk_bare.log. The window path (step/release) works on it."
+}

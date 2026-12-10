@@ -1,0 +1,74 @@
+{
+ "plain5_zup": {
+  "frame": {
+   "up": [
+    0,
+    0,
+    1.0
+   ],
+   "forward": [
+    0,
+    -1.0,
+    0
+   ]
+  },
+  "frame_info": {
+   "ext_z": 0.8500000238418579,
+   "diag": 1.5974843502044678,
+   "rule": "up=+Z"
+  },
+  "height": 0.8500000052154064,
+  "g2": [
+   "DEF-spine.006",
+   "DEF-pelvis.L",
+   "DEF-pelvis.R",
+   "DEF-thigh.L",
+   "DEF-thigh.R"
+  ],
+  "g3": [
+   "DEF-spine.005"
+  ],
+  "top": "DEF-spine.005",
+  "neck_in_trunk": [
+   "DEF-spine.004",
+   "DEF-spine.005",
+   "DEF-spine.006"
+  ]
+ },
+ "tester_rule": {
+  "frame": {
+   "up": [
+    0,
+    0,
+    1.0
+   ],
+   "forward": [
+    0,
+    -1.0,
+    0
+   ]
+  },
+  "frame_info": {
+   "ext_z": 0.8500000238418579,
+   "diag": 1.5974843502044678,
+   "rule": "up=+Z"
+  },
+  "height": 0.8500000052154064,
+  "g2": [
+   "DEF-spine.006",
+   "DEF-pelvis.L",
+   "DEF-pelvis.R",
+   "DEF-thigh.L",
+   "DEF-thigh.R"
+  ],
+  "g3": [
+   "DEF-spine.005"
+  ],
+  "top": "DEF-spine.005",
+  "neck_in_trunk": [
+   "DEF-spine.004",
+   "DEF-spine.005",
+   "DEF-spine.006"
+  ]
+ }
+}

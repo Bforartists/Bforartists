@@ -1,0 +1,901 @@
+{
+ "deform_bones": 25,
+ "deform_parents": {
+  "mixamorig:Hips": null,
+  "mixamorig:Spine": "mixamorig:Hips",
+  "mixamorig:Spine1": "mixamorig:Spine",
+  "mixamorig:Spine2": "mixamorig:Spine1",
+  "mixamorig:Neck": "mixamorig:Spine2",
+  "mixamorig:Head": "mixamorig:Neck",
+  "mixamorig:HeadTop_End": "mixamorig:Head",
+  "mixamorig:LeftShoulder": "mixamorig:Spine2",
+  "mixamorig:LeftArm": "mixamorig:LeftShoulder",
+  "mixamorig:LeftForeArm": "mixamorig:LeftArm",
+  "mixamorig:LeftHand": "mixamorig:LeftForeArm",
+  "mixamorig:RightShoulder": "mixamorig:Spine2",
+  "mixamorig:RightArm": "mixamorig:RightShoulder",
+  "mixamorig:RightForeArm": "mixamorig:RightArm",
+  "mixamorig:RightHand": "mixamorig:RightForeArm",
+  "mixamorig:LeftUpLeg": "mixamorig:Hips",
+  "mixamorig:LeftLeg": "mixamorig:LeftUpLeg",
+  "mixamorig:LeftFoot": "mixamorig:LeftLeg",
+  "mixamorig:LeftToeBase": "mixamorig:LeftFoot",
+  "mixamorig:LeftToe_End": "mixamorig:LeftToeBase",
+  "mixamorig:RightUpLeg": "mixamorig:Hips",
+  "mixamorig:RightLeg": "mixamorig:RightUpLeg",
+  "mixamorig:RightFoot": "mixamorig:RightLeg",
+  "mixamorig:RightToeBase": "mixamorig:RightFoot",
+  "mixamorig:RightToe_End": "mixamorig:RightToeBase"
+ },
+ "leaves": {
+  "mixamorig:Hips": [
+   {
+    "via": "Hips_Free_Helper",
+    "kind": "parent",
+    "target": "Ctrl_Hips_Free",
+    "control": true,
+    "route": [
+     [
+      "mixamorig:Hips",
+      "Copy Transforms",
+      "Hips_Free_Helper",
+      null
+     ]
+    ]
+   }
+  ],
+  "mixamorig:Spine": [
+   {
+    "via": "mixamorig:Spine",
+    "con": "Copy Transforms",
+    "kind": "rot+loc",
+    "target": "Ctrl_Spine",
+    "infl": 1.0,
+    "control": true
+   }
+  ],
+  "mixamorig:Spine1": [
+   {
+    "via": "mixamorig:Spine1",
+    "con": "Copy Transforms",
+    "kind": "rot+loc",
+    "target": "Ctrl_Spine1",
+    "infl": 1.0,
+    "control": true
+   }
+  ],
+  "mixamorig:Spine2": [
+   {
+    "via": "mixamorig:Spine2",
+    "con": "Copy Transforms",
+    "kind": "rot+loc",
+    "target": "Ctrl_Spine2",
+    "infl": 1.0,
+    "control": true
+   }
+  ],
+  "mixamorig:Neck": [
+   {
+    "via": "mixamorig:Neck",
+    "con": "Copy Transforms",
+    "kind": "rot+loc",
+    "target": "Ctrl_Neck",
+    "infl": 1.0,
+    "control": true
+   }
+  ],
+  "mixamorig:Head": [
+   {
+    "via": "mixamorig:Head",
+    "con": "Copy Transforms",
+    "kind": "rot+loc",
+    "target": "Ctrl_Head",
+    "infl": 1.0,
+    "control": true
+   }
+  ],
+  "mixamorig:HeadTop_End": [],
+  "mixamorig:LeftShoulder": [
+   {
+    "via": "mixamorig:LeftShoulder",
+    "con": "Copy Transforms",
+    "kind": "rot+loc",
+    "target": "Ctrl_Shoulder_Left",
+    "infl": 1.0,
+    "control": true
+   }
+  ],
+  "mixamorig:LeftArm": [
+   {
+    "via": "Arm_IK_Left",
+    "kind": "parent",
+    "target": "Ctrl_Shoulder_Left",
+    "control": true,
+    "route": [
+     [
+      "mixamorig:LeftArm",
+      "IK_follow",
+      "Arm_IK_Left",
+      null
+     ]
+    ]
+   },
+   {
+    "via": "mixamorig:LeftArm",
+    "con": "FK_Follow",
+    "kind": "rot+loc",
+    "target": "Ctrl_Arm_FK_Left",
+    "infl": 0.0,
+    "control": true,
+    "driver_expr": "var",
+    "driver_targets": [
+     [
+      "MX RIG BIPED Light",
+      "pose.bones[\"Ctrl_Hand_IK_Left\"][\"ik_fk_switch\"]"
+     ]
+    ]
+   }
+  ],
+  "mixamorig:LeftForeArm": [
+   {
+    "via": "ForeArm_IK_Left",
+    "con": "IK",
+    "kind": "ik",
+    "target": "Ctrl_Hand_IK_Left",
+    "pole": "Ctrl_ArmPole_IK_Left",
+    "chain_count": 2,
+    "control": true,
+    "route": [
+     [
+      "mixamorig:LeftForeArm",
+      "IK_follow",
+      "ForeArm_IK_Left",
+      null
+     ]
+    ]
+   },
+   {
+    "via": "mixamorig:LeftForeArm",
+    "con": "FK_Follow",
+    "kind": "rot+loc",
+    "target": "Ctrl_ForeArm_FK_Left",
+    "infl": 0.0,
+    "control": true,
+    "driver_expr": "var",
+    "driver_targets": [
+     [
+      "MX RIG BIPED Light",
+      "pose.bones[\"Ctrl_Hand_IK_Left\"][\"ik_fk_switch\"]"
+     ]
+    ]
+   }
+  ],
+  "mixamorig:LeftHand": [
+   {
+    "via": "mixamorig:LeftHand",
+    "con": "IK_follow",
+    "kind": "rot",
+    "target": "Ctrl_Hand_IK_Left",
+    "infl": 1.0,
+    "control": true
+   },
+   {
+    "via": "mixamorig:LeftHand",
+    "con": "FK_Follow",
+    "kind": "rot",
+    "target": "Ctrl_Hand_FK_Left",
+    "infl": 0.0,
+    "control": true,
+    "driver_expr": "var",
+    "driver_targets": [
+     [
+      "MX RIG BIPED Light",
+      "pose.bones[\"Ctrl_Hand_IK_Left\"][\"ik_fk_switch\"]"
+     ]
+    ]
+   }
+  ],
+  "mixamorig:RightShoulder": [
+   {
+    "via": "mixamorig:RightShoulder",
+    "con": "Copy Transforms",
+    "kind": "rot+loc",
+    "target": "Ctrl_Shoulder_Right",
+    "infl": 1.0,
+    "control": true
+   }
+  ],
+  "mixamorig:RightArm": [
+   {
+    "via": "Arm_IK_Right",
+    "kind": "parent",
+    "target": "Ctrl_Shoulder_Right",
+    "control": true,
+    "route": [
+     [
+      "mixamorig:RightArm",
+      "IK_follow",
+      "Arm_IK_Right",
+      null
+     ]
+    ]
+   },
+   {
+    "via": "mixamorig:RightArm",
+    "con": "FK_Follow",
+    "kind": "rot+loc",
+    "target": "Ctrl_Arm_FK_Right",
+    "infl": 0.0,
+    "control": true,
+    "driver_expr": "var",
+    "driver_targets": [
+     [
+      "MX RIG BIPED Light",
+      "pose.bones[\"Ctrl_Hand_IK_Right\"][\"ik_fk_switch\"]"
+     ]
+    ]
+   }
+  ],
+  "mixamorig:RightForeArm": [
+   {
+    "via": "ForeArm_IK_Right",
+    "con": "IK",
+    "kind": "ik",
+    "target": "Ctrl_Hand_IK_Right",
+    "pole": "Ctrl_ArmPole_IK_Right",
+    "chain_count": 2,
+    "control": true,
+    "route": [
+     [
+      "mixamorig:RightForeArm",
+      "IK_follow",
+      "ForeArm_IK_Right",
+      null
+     ]
+    ]
+   },
+   {
+    "via": "mixamorig:RightForeArm",
+    "con": "FK_Follow",
+    "kind": "rot+loc",
+    "target": "Ctrl_ForeArm_FK_Right",
+    "infl": 0.0,
+    "control": true,
+    "driver_expr": "var",
+    "driver_targets": [
+     [
+      "MX RIG BIPED Light",
+      "pose.bones[\"Ctrl_Hand_IK_Right\"][\"ik_fk_switch\"]"
+     ]
+    ]
+   }
+  ],
+  "mixamorig:RightHand": [
+   {
+    "via": "mixamorig:RightHand",
+    "con": "IK_follow",
+    "kind": "rot",
+    "target": "Ctrl_Hand_IK_Right",
+    "infl": 1.0,
+    "control": true
+   },
+   {
+    "via": "mixamorig:RightHand",
+    "con": "FK_Follow",
+    "kind": "rot",
+    "target": "Ctrl_Hand_FK_Right",
+    "infl": 0.0,
+    "control": true,
+    "driver_expr": "var",
+    "driver_targets": [
+     [
+      "MX RIG BIPED Light",
+      "pose.bones[\"Ctrl_Hand_IK_Right\"][\"ik_fk_switch\"]"
+     ]
+    ]
+   }
+  ],
+  "mixamorig:LeftUpLeg": [
+   {
+    "via": "UpLeg_IK_Left",
+    "kind": "parent",
+    "target": "Ctrl_Hips_Free",
+    "control": true,
+    "route": [
+     [
+      "mixamorig:LeftUpLeg",
+      "IK_follow",
+      "UpLeg_IK_Left",
+      null
+     ]
+    ]
+   },
+   {
+    "via": "mixamorig:LeftUpLeg",
+    "con": "FK_follow",
+    "kind": "rot+loc",
+    "target": "Ctrl_UpLeg_FK_Left",
+    "infl": 0.0,
+    "control": true,
+    "driver_expr": "var",
+    "driver_targets": [
+     [
+      "MX RIG BIPED Light",
+      "pose.bones[\"Ctrl_Foot_IK_Left\"][\"ik_fk_switch\"]"
+     ]
+    ]
+   }
+  ],
+  "mixamorig:LeftLeg": [
+   {
+    "via": "Leg_IK_Left",
+    "con": "IK",
+    "kind": "ik",
+    "target": "Foot_IK_target_Left",
+    "pole": "Ctrl_LegPole_IK_Left",
+    "chain_count": 2,
+    "control": false,
+    "route": [
+     [
+      "mixamorig:LeftLeg",
+      "IK_follow",
+      "Leg_IK_Left",
+      null
+     ]
+    ]
+   },
+   {
+    "via": "mixamorig:LeftLeg",
+    "con": "FK_follow",
+    "kind": "rot+loc",
+    "target": "Ctrl_Leg_FK_Left",
+    "infl": 0.0,
+    "control": true,
+    "driver_expr": "var",
+    "driver_targets": [
+     [
+      "MX RIG BIPED Light",
+      "pose.bones[\"Ctrl_Foot_IK_Left\"][\"ik_fk_switch\"]"
+     ]
+    ]
+   }
+  ],
+  "mixamorig:LeftFoot": [
+   {
+    "via": "Leg_IK_Left",
+    "con": "IK",
+    "kind": "ik",
+    "target": "Foot_IK_target_Left",
+    "pole": "Ctrl_LegPole_IK_Left",
+    "chain_count": 2,
+    "control": false,
+    "route": [
+     [
+      "mixamorig:LeftFoot",
+      "IK_follow",
+      "Foot_IK_Left",
+      null
+     ],
+     [
+      "Foot_IK_Left",
+      "Copy Location",
+      "Leg_IK_Left",
+      null
+     ]
+    ]
+   },
+   {
+    "via": "Foot_FK_Left",
+    "kind": "parent",
+    "target": "Ctrl_Foot_FK_Left",
+    "control": true,
+    "route": [
+     [
+      "mixamorig:LeftFoot",
+      "FK_follow",
+      "Foot_FK_Left",
+      {
+       "expr": "var",
+       "type": "SCRIPTED",
+       "targets": [
+        [
+         "MX RIG BIPED Light",
+         "pose.bones[\"Ctrl_Foot_IK_Left\"][\"ik_fk_switch\"]"
+        ]
+       ],
+       "mods": [],
+       "kp": [
+        [
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         1.0
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  ],
+  "mixamorig:LeftToeBase": [
+   {
+    "via": "mixamorig:LeftToeBase",
+    "con": "IK_Rot_follow",
+    "kind": "rot",
+    "target": "Ctrl_Toe_IK_Left",
+    "infl": 1.0,
+    "control": true
+   },
+   {
+    "via": "mixamorig:LeftToeBase",
+    "con": "FK_Rot_follow",
+    "kind": "rot",
+    "target": "Ctrl_Toe_FK_Left",
+    "infl": 0.0,
+    "control": true,
+    "driver_expr": "var",
+    "driver_targets": [
+     [
+      "MX RIG BIPED Light",
+      "pose.bones[\"Ctrl_Foot_IK_Left\"][\"ik_fk_switch\"]"
+     ]
+    ]
+   }
+  ],
+  "mixamorig:LeftToe_End": [],
+  "mixamorig:RightUpLeg": [
+   {
+    "via": "UpLeg_IK_Right",
+    "kind": "parent",
+    "target": "Ctrl_Hips_Free",
+    "control": true,
+    "route": [
+     [
+      "mixamorig:RightUpLeg",
+      "IK_follow",
+      "UpLeg_IK_Right",
+      null
+     ]
+    ]
+   },
+   {
+    "via": "mixamorig:RightUpLeg",
+    "con": "FK_follow",
+    "kind": "rot+loc",
+    "target": "Ctrl_UpLeg_FK_Right",
+    "infl": 0.0,
+    "control": true,
+    "driver_expr": "var",
+    "driver_targets": [
+     [
+      "MX RIG BIPED Light",
+      "pose.bones[\"Ctrl_Foot_IK_Right\"][\"ik_fk_switch\"]"
+     ]
+    ]
+   }
+  ],
+  "mixamorig:RightLeg": [
+   {
+    "via": "Leg_IK_Right",
+    "con": "IK",
+    "kind": "ik",
+    "target": "Foot_IK_target_Right",
+    "pole": "Ctrl_LegPole_IK_Right",
+    "chain_count": 2,
+    "control": false,
+    "route": [
+     [
+      "mixamorig:RightLeg",
+      "IK_follow",
+      "Leg_IK_Right",
+      null
+     ]
+    ]
+   },
+   {
+    "via": "mixamorig:RightLeg",
+    "con": "FK_follow",
+    "kind": "rot+loc",
+    "target": "Ctrl_Leg_FK_Right",
+    "infl": 0.0,
+    "control": true,
+    "driver_expr": "var",
+    "driver_targets": [
+     [
+      "MX RIG BIPED Light",
+      "pose.bones[\"Ctrl_Foot_IK_Right\"][\"ik_fk_switch\"]"
+     ]
+    ]
+   }
+  ],
+  "mixamorig:RightFoot": [
+   {
+    "via": "Leg_IK_Right",
+    "con": "IK",
+    "kind": "ik",
+    "target": "Foot_IK_target_Right",
+    "pole": "Ctrl_LegPole_IK_Right",
+    "chain_count": 2,
+    "control": false,
+    "route": [
+     [
+      "mixamorig:RightFoot",
+      "IK_follow",
+      "Foot_IK_Right",
+      null
+     ],
+     [
+      "Foot_IK_Right",
+      "Copy Location",
+      "Leg_IK_Right",
+      null
+     ]
+    ]
+   },
+   {
+    "via": "Foot_FK_Right",
+    "kind": "parent",
+    "target": "Ctrl_Foot_FK_Right",
+    "control": true,
+    "route": [
+     [
+      "mixamorig:RightFoot",
+      "FK_follow",
+      "Foot_FK_Right",
+      {
+       "expr": "var",
+       "type": "SCRIPTED",
+       "targets": [
+        [
+         "MX RIG BIPED Light",
+         "pose.bones[\"Ctrl_Foot_IK_Right\"][\"ik_fk_switch\"]"
+        ]
+       ],
+       "mods": [],
+       "kp": [
+        [
+         0.0,
+         0.0
+        ],
+        [
+         1.0,
+         1.0
+        ]
+       ]
+      }
+     ]
+    ]
+   }
+  ],
+  "mixamorig:RightToeBase": [
+   {
+    "via": "mixamorig:RightToeBase",
+    "con": "IK_Rot_follow",
+    "kind": "rot",
+    "target": "Ctrl_Toe_IK_Right",
+    "infl": 1.0,
+    "control": true
+   },
+   {
+    "via": "mixamorig:RightToeBase",
+    "con": "FK_Rot_follow",
+    "kind": "rot",
+    "target": "Ctrl_Toe_FK_Right",
+    "infl": 0.0,
+    "control": true,
+    "driver_expr": "var",
+    "driver_targets": [
+     [
+      "MX RIG BIPED Light",
+      "pose.bones[\"Ctrl_Foot_IK_Right\"][\"ik_fk_switch\"]"
+     ]
+    ]
+   }
+  ],
+  "mixamorig:RightToe_End": []
+ },
+ "derived": {
+  "fk": {
+   "mixamorig:Hips": "Ctrl_Hips_Free",
+   "mixamorig:Spine": "Ctrl_Spine",
+   "mixamorig:Spine1": "Ctrl_Spine1",
+   "mixamorig:Spine2": "Ctrl_Spine2",
+   "mixamorig:Neck": "Ctrl_Neck",
+   "mixamorig:Head": "Ctrl_Head",
+   "mixamorig:LeftShoulder": "Ctrl_Shoulder_Left",
+   "mixamorig:LeftArm": "Ctrl_Arm_FK_Left",
+   "mixamorig:LeftForeArm": "Ctrl_ForeArm_FK_Left",
+   "mixamorig:LeftHand": "Ctrl_Hand_FK_Left",
+   "mixamorig:RightShoulder": "Ctrl_Shoulder_Right",
+   "mixamorig:RightArm": "Ctrl_Arm_FK_Right",
+   "mixamorig:RightForeArm": "Ctrl_ForeArm_FK_Right",
+   "mixamorig:RightHand": "Ctrl_Hand_FK_Right",
+   "mixamorig:LeftUpLeg": "Ctrl_UpLeg_FK_Left",
+   "mixamorig:LeftLeg": "Ctrl_Leg_FK_Left",
+   "mixamorig:LeftFoot": "Ctrl_Foot_FK_Left",
+   "mixamorig:LeftToeBase": "Ctrl_Toe_FK_Left",
+   "mixamorig:RightUpLeg": "Ctrl_UpLeg_FK_Right",
+   "mixamorig:RightLeg": "Ctrl_Leg_FK_Right",
+   "mixamorig:RightFoot": "Ctrl_Foot_FK_Right",
+   "mixamorig:RightToeBase": "Ctrl_Toe_FK_Right"
+  },
+  "ik_route": {
+   "mixamorig:LeftArm": "Arm_IK_Left",
+   "mixamorig:LeftForeArm": "ForeArm_IK_Left",
+   "mixamorig:LeftHand": "Ctrl_Hand_IK_Left",
+   "mixamorig:RightArm": "Arm_IK_Right",
+   "mixamorig:RightForeArm": "ForeArm_IK_Right",
+   "mixamorig:RightHand": "Ctrl_Hand_IK_Right",
+   "mixamorig:LeftUpLeg": "UpLeg_IK_Left",
+   "mixamorig:LeftLeg": "Leg_IK_Left",
+   "mixamorig:LeftToeBase": "Ctrl_Toe_IK_Left",
+   "mixamorig:RightUpLeg": "UpLeg_IK_Right",
+   "mixamorig:RightLeg": "Leg_IK_Right",
+   "mixamorig:RightToeBase": "Ctrl_Toe_IK_Right"
+  },
+  "switch": {
+   "Ctrl_Hand_IK_Left|ik_fk_switch": {
+    "bone": "Ctrl_Hand_IK_Left",
+    "prop": "ik_fk_switch",
+    "fk": 1.0,
+    "ik": 0.0,
+    "deform": [
+     "mixamorig:LeftArm",
+     "mixamorig:LeftForeArm",
+     "mixamorig:LeftHand"
+    ]
+   },
+   "Ctrl_Hand_IK_Right|ik_fk_switch": {
+    "bone": "Ctrl_Hand_IK_Right",
+    "prop": "ik_fk_switch",
+    "fk": 1.0,
+    "ik": 0.0,
+    "deform": [
+     "mixamorig:RightArm",
+     "mixamorig:RightForeArm",
+     "mixamorig:RightHand"
+    ]
+   },
+   "Ctrl_Foot_IK_Left|ik_fk_switch": {
+    "bone": "Ctrl_Foot_IK_Left",
+    "prop": "ik_fk_switch",
+    "fk": 1.0,
+    "ik": 0.0,
+    "deform": [
+     "mixamorig:LeftUpLeg",
+     "mixamorig:LeftLeg",
+     "mixamorig:LeftFoot",
+     "mixamorig:LeftToeBase"
+    ]
+   },
+   "Ctrl_Foot_IK_Right|ik_fk_switch": {
+    "bone": "Ctrl_Foot_IK_Right",
+    "prop": "ik_fk_switch",
+    "fk": 1.0,
+    "ik": 0.0,
+    "deform": [
+     "mixamorig:RightUpLeg",
+     "mixamorig:RightLeg",
+     "mixamorig:RightFoot",
+     "mixamorig:RightToeBase"
+    ]
+   }
+  },
+  "ik_target": {
+   "mixamorig:LeftArm": "Ctrl_Hand_IK_Left",
+   "mixamorig:LeftForeArm": "Ctrl_Hand_IK_Left",
+   "mixamorig:RightArm": "Ctrl_Hand_IK_Right",
+   "mixamorig:RightForeArm": "Ctrl_Hand_IK_Right",
+   "mixamorig:LeftUpLeg": "Ctrl_Foot_01_Left",
+   "mixamorig:LeftLeg": "Ctrl_Foot_01_Left",
+   "mixamorig:RightUpLeg": "Ctrl_Foot_01_Right",
+   "mixamorig:RightLeg": "Ctrl_Foot_01_Right"
+  },
+  "ik_pole": {
+   "mixamorig:LeftArm": "Ctrl_ArmPole_IK_Left",
+   "mixamorig:LeftForeArm": "Ctrl_ArmPole_IK_Left",
+   "mixamorig:RightArm": "Ctrl_ArmPole_IK_Right",
+   "mixamorig:RightForeArm": "Ctrl_ArmPole_IK_Right",
+   "mixamorig:LeftUpLeg": "Ctrl_LegPole_IK_Left",
+   "mixamorig:LeftLeg": "Ctrl_LegPole_IK_Left",
+   "mixamorig:RightUpLeg": "Ctrl_LegPole_IK_Right",
+   "mixamorig:RightLeg": "Ctrl_LegPole_IK_Right"
+  },
+  "translate": "Ctrl_Hips",
+  "translate_candidates": [
+   "Ctrl_Hips",
+   "Ctrl_Master"
+  ]
+ },
+ "compare_fk": [
+  {
+   "deform": "mixamorig:Hips",
+   "hand": "Ctrl_Hips_Free",
+   "derived": "Ctrl_Hips_Free",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:Spine",
+   "hand": "Ctrl_Spine",
+   "derived": "Ctrl_Spine",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:Spine1",
+   "hand": "Ctrl_Spine1",
+   "derived": "Ctrl_Spine1",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:Spine2",
+   "hand": "Ctrl_Spine2",
+   "derived": "Ctrl_Spine2",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:Neck",
+   "hand": "Ctrl_Neck",
+   "derived": "Ctrl_Neck",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:Head",
+   "hand": "Ctrl_Head",
+   "derived": "Ctrl_Head",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:LeftShoulder",
+   "hand": "Ctrl_Shoulder_Left",
+   "derived": "Ctrl_Shoulder_Left",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:LeftArm",
+   "hand": "Ctrl_Arm_FK_Left",
+   "derived": "Ctrl_Arm_FK_Left",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:LeftForeArm",
+   "hand": "Ctrl_ForeArm_FK_Left",
+   "derived": "Ctrl_ForeArm_FK_Left",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:LeftHand",
+   "hand": "Ctrl_Hand_FK_Left",
+   "derived": "Ctrl_Hand_FK_Left",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:LeftUpLeg",
+   "hand": "Ctrl_UpLeg_FK_Left",
+   "derived": "Ctrl_UpLeg_FK_Left",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:LeftLeg",
+   "hand": "Ctrl_Leg_FK_Left",
+   "derived": "Ctrl_Leg_FK_Left",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:LeftFoot",
+   "hand": "Ctrl_Foot_FK_Left",
+   "derived": "Ctrl_Foot_FK_Left",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:LeftToeBase",
+   "hand": "Ctrl_Toe_FK_Left",
+   "derived": "Ctrl_Toe_FK_Left",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:RightShoulder",
+   "hand": "Ctrl_Shoulder_Right",
+   "derived": "Ctrl_Shoulder_Right",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:RightArm",
+   "hand": "Ctrl_Arm_FK_Right",
+   "derived": "Ctrl_Arm_FK_Right",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:RightForeArm",
+   "hand": "Ctrl_ForeArm_FK_Right",
+   "derived": "Ctrl_ForeArm_FK_Right",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:RightHand",
+   "hand": "Ctrl_Hand_FK_Right",
+   "derived": "Ctrl_Hand_FK_Right",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:RightUpLeg",
+   "hand": "Ctrl_UpLeg_FK_Right",
+   "derived": "Ctrl_UpLeg_FK_Right",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:RightLeg",
+   "hand": "Ctrl_Leg_FK_Right",
+   "derived": "Ctrl_Leg_FK_Right",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:RightFoot",
+   "hand": "Ctrl_Foot_FK_Right",
+   "derived": "Ctrl_Foot_FK_Right",
+   "ok": true
+  },
+  {
+   "deform": "mixamorig:RightToeBase",
+   "hand": "Ctrl_Toe_FK_Right",
+   "derived": "Ctrl_Toe_FK_Right",
+   "ok": true
+  }
+ ],
+ "n_fk_hand": 22,
+ "n_fk_ok": 22,
+ "hand_translate": "Ctrl_Hips",
+ "hand_ik": {
+  "arm_L": {
+   "switch": [
+    "Ctrl_Hand_IK_Left",
+    "ik_fk_switch",
+    1.0
+   ],
+   "target": "Ctrl_Hand_IK_Left",
+   "pole": "Ctrl_ArmPole_IK_Left",
+   "extra": {}
+  },
+  "leg_L": {
+   "switch": [
+    "Ctrl_Foot_IK_Left",
+    "ik_fk_switch",
+    1.0
+   ],
+   "target": "Ctrl_Foot_IK_Left",
+   "pole": "Ctrl_LegPole_IK_Left",
+   "extra": {
+    "toe_L": {
+     "control": "Ctrl_Toe_IK_Left",
+     "gain": 1.0
+    }
+   }
+  },
+  "arm_R": {
+   "switch": [
+    "Ctrl_Hand_IK_Right",
+    "ik_fk_switch",
+    1.0
+   ],
+   "target": "Ctrl_Hand_IK_Right",
+   "pole": "Ctrl_ArmPole_IK_Right",
+   "extra": {}
+  },
+  "leg_R": {
+   "switch": [
+    "Ctrl_Foot_IK_Right",
+    "ik_fk_switch",
+    1.0
+   ],
+   "target": "Ctrl_Foot_IK_Right",
+   "pole": "Ctrl_LegPole_IK_Right",
+   "extra": {
+    "toe_R": {
+     "control": "Ctrl_Toe_IK_Right",
+     "gain": 1.0
+    }
+   }
+  }
+ }
+}

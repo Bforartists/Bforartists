@@ -1,0 +1,304 @@
+===== path plain m51
+  chest | feet | in reach        worst route before release: via other side          4.67 mm joints; after release mesh   5.56 mm; miss straight 2.3
+  elbow | feet | in reach        worst route before release: via out of reach        0.59 mm joints; after release mesh   0.51 mm; miss straight 0.5
+  foot | other foot | in reach   worst route before release: via out of reach      491.99 mm joints; after release mesh 495.13 mm; miss straight 0.7
+  hand | 0 pins | far            worst route before release: one jump                0.67 mm joints; after release mesh   0.82 mm; miss straight 2.8
+  hand | 0 pins | in reach       worst route before release: via out of reach        0.48 mm joints; after release mesh   0.41 mm; miss straight 0.7
+  hand | feet | far              worst route before release: via out of reach        5.85 mm joints; after release mesh   8.18 mm; miss straight 15.3
+  hand | feet | in reach         worst route before release: random walk then        0.25 mm joints; after release mesh   0.94 mm; miss straight 0.3
+  hand | hips | edge             worst route before release: via out of reach        0.56 mm joints; after release mesh   0.47 mm; miss straight 1.6
+  hand | hips | far              worst route before release: via out of reach       31.49 mm joints; after release mesh  26.29 mm; miss straight 97.8
+  hand | hips | in reach         worst route before release: via out of reach        0.44 mm joints; after release mesh   0.37 mm; miss straight 0.7
+  hips | feet | far              worst route before release: via other side          6.10 mm joints; after release mesh   6.95 mm; miss straight 3.0
+  hips | feet | in reach         worst route before release: random walk then        4.36 mm joints; after release mesh   4.65 mm; miss straight 2.5
+===== path plain m52d
+  chest | feet | in reach        worst route before release: one jump                0.01 mm joints; after release mesh   0.01 mm; miss straight 5.4
+  elbow | feet | in reach        worst route before release: via out of reach        0.08 mm joints; after release mesh   0.06 mm; miss straight 1.3
+  foot | other foot | in reach   worst route before release: straight                0.00 mm joints; after release mesh   0.01 mm; miss straight 0.7
+  hand | 0 pins | far            worst route before release: via out of reach        0.20 mm joints; after release mesh   0.17 mm; miss straight 7.7
+  hand | 0 pins | in reach       worst route before release: via out of reach        0.10 mm joints; after release mesh   0.07 mm; miss straight 1.7
+  hand | feet | far              worst route before release: random walk then       22.58 mm joints; after release mesh  22.67 mm; miss straight 39.6
+  hand | feet | in reach         worst route before release: via out of reach        0.04 mm joints; after release mesh   0.06 mm; miss straight 0.2
+  hand | hips | edge             worst route before release: via out of reach        0.12 mm joints; after release mesh   0.09 mm; miss straight 5.6
+  hand | hips | far              worst route before release: via out of reach        7.05 mm joints; after release mesh   7.03 mm; miss straight 100.1
+  hand | hips | in reach         worst route before release: via out of reach        0.10 mm joints; after release mesh   0.08 mm; miss straight 2.5
+  hips | feet | far              worst route before release: via out of reach        0.01 mm joints; after release mesh   0.02 mm; miss straight 3.0
+  hips | feet | in reach         worst route before release: via out of reach        0.01 mm joints; after release mesh   0.02 mm; miss straight 2.5
+===== path rigify m51
+  chest | feet | in reach        worst route before release: via out of reach      123.36 mm joints; after release mesh 127.02 mm; miss straight 3.6
+  elbow | feet | in reach        worst route before release: via other side          6.03 mm joints; after release mesh  11.51 mm; miss straight 1.1
+  foot | other foot | in reach   worst route before release: via other side          0.47 mm joints; after release mesh   0.56 mm; miss straight 0.7
+  hand | 0 pins | far            worst route before release: via other side          5.58 mm joints; after release mesh  13.14 mm; miss straight 4.1
+  hand | 0 pins | in reach       worst route before release: via other side         13.09 mm joints; after release mesh  12.79 mm; miss straight 1.8
+  hand | feet | far              worst route before release: via other side         40.98 mm joints; after release mesh  48.83 mm; miss straight 87.9
+  hand | feet | in reach         worst route before release: via out of reach       30.42 mm joints; after release mesh  30.86 mm; miss straight 0.4
+  hand | hips | edge             worst route before release: via other side         50.15 mm joints; after release mesh  55.42 mm; miss straight 47.5
+  hand | hips | far              worst route before release: via out of reach       87.28 mm joints; after release mesh 104.82 mm; miss straight 215.3
+  hand | hips | in reach         worst route before release: via other side         14.05 mm joints; after release mesh  13.75 mm; miss straight 1.8
+  hips | feet | far              worst route before release: via out of reach      132.77 mm joints; after release mesh 138.28 mm; miss straight 137.9
+  hips | feet | in reach         worst route before release: random walk then        0.92 mm joints; after release mesh   1.14 mm; miss straight 2.4
+===== path rigify m52d
+  chest | feet | in reach        worst route before release: one jump                0.26 mm joints; after release mesh   0.08 mm; miss straight 6.5
+  elbow | feet | in reach        worst route before release: via other side          0.29 mm joints; after release mesh   0.07 mm; miss straight 1.4
+  foot | other foot | in reach   worst route before release: one jump                0.11 mm joints; after release mesh   0.10 mm; miss straight 0.7
+  hand | 0 pins | far            worst route before release: via other side         12.17 mm joints; after release mesh  17.08 mm; miss straight 10.5
+  hand | 0 pins | in reach       worst route before release: via out of reach        0.17 mm joints; after release mesh   0.07 mm; miss straight 1.9
+  hand | feet | far              worst route before release: via other side         42.71 mm joints; after release mesh  43.73 mm; miss straight 100.7
+  hand | feet | in reach         worst route before release: random walk then        0.11 mm joints; after release mesh   0.06 mm; miss straight 0.2
+  hand | hips | edge             worst route before release: via out of reach       14.44 mm joints; after release mesh  16.63 mm; miss straight 49.0
+  hand | hips | far              worst route before release: via other side         59.92 mm joints; after release mesh  62.05 mm; miss straight 225.1
+  hand | hips | in reach         worst route before release: one jump                5.82 mm joints; after release mesh   5.92 mm; miss straight 4.3
+  hips | feet | far              worst route before release: via other side         62.28 mm joints; after release mesh  69.12 mm; miss straight 137.8
+  hips | feet | in reach         worst route before release: via out of reach        0.17 mm joints; after release mesh   0.10 mm; miss straight 2.4
+===== valley plain m51
+  chest pinned, hand far fwd                 still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 0.02 max 0.04 | creep ratio max 0.5 | pops after 0
+  feet pinned, hand far fwd low              still: change/move max 0.36 mm spread 0.43 | creep 2nd diff p95 0.07 max 0.07 | creep ratio max 1.0 | pops after 0
+  feet pinned, hand overhead far             still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 1.22 max 3.22 | creep ratio max 16.1 | pops after 1
+  feet pinned, head far fwd                  still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 1.27 max 3.14 | creep ratio max 16.4 | pops after 1
+  feet pinned, hips far down                 still: change/move max 1.17 mm spread 4.26 | creep 2nd diff p95 0.80 max 0.82 | creep ratio max 12.2 | pops after 6
+  feet+L hand pinned, hand far right         still: change/move max 1.18 mm spread 0.00 | creep 2nd diff p95 0.06 max 0.08 | creep ratio max 0.7 | pops after 0
+  hands+feet pinned, hips down 400           still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 0.62 max 0.73 | creep ratio max 3.6 | pops after 0
+  hips pinned, hand far fwd+up               still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 0.59 max 1.22 | creep ratio max 6.1 | pops after 0
+  hips pinned, hand in reach (control)       still: change/move max 0.03 mm spread 0.02 | creep 2nd diff p95 0.00 max 0.42 | creep ratio max 1.3 | pops after 0
+  hips pinned, hand just out (S1 T1)         still: change/move max 0.03 mm spread 0.02 | creep 2nd diff p95 0.00 max 0.44 | creep ratio max 1.4 | pops after 0
+  hips+head pinned, hand far fwd             still: change/move max 0.79 mm spread 0.00 | creep 2nd diff p95 0.56 max 0.71 | creep ratio max 3.5 | pops after 0
+  nothing pinned, hand far fwd               still: change/move max 0.33 mm spread 0.89 | creep 2nd diff p95 0.09 max 0.09 | creep ratio max 1.1 | pops after 0
+  other foot pinned, foot far fwd+up         still: change/move max 0.10 mm spread 0.03 | creep 2nd diff p95 0.07 max 0.07 | creep ratio max 1.1 | pops after 0
+  shoulders pinned, hand far fwd             still: change/move max 0.27 mm spread 0.00 | creep 2nd diff p95 0.16 max 0.27 | creep ratio max 1.2 | pops after 0
+===== valley plain m52d
+  chest pinned, hand far fwd                 still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 0.40 max 0.62 | creep ratio max 3.0 | pops after 0
+  feet pinned, hand far fwd low              still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 0.80 max 2.27 | creep ratio max 10.7 | pops after 1
+  feet pinned, hand overhead far             still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 0.00 max 0.00 | creep ratio max 0.0 | pops after 0
+  feet pinned, head far fwd                  still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 1.73 max 1.88 | creep ratio max 9.4 | pops after 0
+  feet pinned, hips far down                 still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 0.00 max 0.00 | creep ratio max 1.0 | pops after 0
+  feet+L hand pinned, hand far right         still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 0.01 max 1.45 | creep ratio max 6.2 | pops after 0
+  hands+feet pinned, hips down 400           still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 0.25 max 6.09 | creep ratio max 30.5 | pops after 2
+  hips pinned, hand far fwd+up               still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 1.29 max 1.86 | creep ratio max 7.7 | pops after 0
+  hips pinned, hand in reach (control)       still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 0.02 max 0.02 | creep ratio max 1.2 | pops after 0
+  hips pinned, hand just out (S1 T1)         still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 0.02 max 0.04 | creep ratio max 1.4 | pops after 0
+  hips+head pinned, hand far fwd             still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 1.11 max 2.72 | creep ratio max 11.0 | pops after 1
+  nothing pinned, hand far fwd               still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 0.68 max 0.94 | creep ratio max 3.0 | pops after 0
+  other foot pinned, foot far fwd+up         still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 0.18 max 1.12 | creep ratio max 5.6 | pops after 0
+  shoulders pinned, hand far fwd             still: change/move max 0.00 mm spread 0.00 | creep 2nd diff p95 0.51 max 0.52 | creep ratio max 2.2 | pops after 0
+===== valley rigify m51
+  chest pinned, hand far fwd                 still: change/move max 0.17 mm spread 0.14 | creep 2nd diff p95 0.10 max 0.11 | creep ratio max 0.6 | pops after 0
+  feet pinned, hand far fwd low              still: change/move max 0.76 mm spread 0.20 | creep 2nd diff p95 0.49 max 0.52 | creep ratio max 1.7 | pops after 0
+  feet pinned, hand overhead far             still: change/move max 0.48 mm spread 1.22 | creep 2nd diff p95 1.21 max 3.60 | creep ratio max 22.9 | pops after 3
+  feet pinned, head far fwd                  still: change/move max 0.48 mm spread 0.00 | creep 2nd diff p95 2.44 max 4.05 | creep ratio max 13.5 | pops after 2
+  feet pinned, hips far down                 still: change/move max 0.01 mm spread 0.00 | creep 2nd diff p95 0.01 max 0.01 | creep ratio max 0.0 | pops after 0
+  feet+L hand pinned, hand far right         still: change/move max 0.62 mm spread 0.24 | creep 2nd diff p95 0.32 max 0.71 | creep ratio max 2.2 | pops after 0
+  hands+feet pinned, hips down 400           still: change/move max 0.33 mm spread 0.00 | creep 2nd diff p95 0.74 max 0.89 | creep ratio max 3.7 | pops after 0
+  hips pinned, hand far fwd+up               still: change/move max 1.52 mm spread 11.60 | creep 2nd diff p95 0.55 max 1.80 | creep ratio max 11.9 | pops after 2
+  hips pinned, hand in reach (control)       still: change/move max 0.47 mm spread 0.47 | creep 2nd diff p95 0.01 max 0.16 | creep ratio max 2.4 | pops after 0
+  hips pinned, hand just out (S1 T1)         still: change/move max 1.67 mm spread 2.03 | creep 2nd diff p95 1.10 max 1.52 | creep ratio max 6.9 | pops after 0
+  hips+head pinned, hand far fwd             still: change/move max 1.28 mm spread 0.41 | creep 2nd diff p95 0.91 max 1.19 | creep ratio max 3.3 | pops after 0
+  nothing pinned, hand far fwd               still: change/move max 1.86 mm spread 1.95 | creep 2nd diff p95 0.33 max 0.92 | creep ratio max 2.7 | pops after 0
+  other foot pinned, foot far fwd+up         still: change/move max 6.04 mm spread 3.99 | creep 2nd diff p95 0.05 max 0.57 | creep ratio max 2.3 | pops after 1
+  shoulders pinned, hand far fwd             still: change/move max 0.27 mm spread 0.18 | creep 2nd diff p95 0.30 max 0.34 | creep ratio max 0.9 | pops after 0
+===== valley rigify m52d
+  chest pinned, hand far fwd                 still: change/move max 0.01 mm spread 0.00 | creep 2nd diff p95 0.25 max 0.43 | creep ratio max 1.1 | pops after 0
+  feet pinned, hand far fwd low              still: change/move max 0.19 mm spread 0.00 | creep 2nd diff p95 0.79 max 0.92 | creep ratio max 2.9 | pops after 0
+  feet pinned, hand overhead far             still: change/move max 0.01 mm spread 0.00 | creep 2nd diff p95 0.00 max 0.01 | creep ratio max 0.0 | pops after 0
+  feet pinned, head far fwd                  still: change/move max 0.48 mm spread 0.00 | creep 2nd diff p95 0.42 max 0.89 | creep ratio max 3.1 | pops after 0
+  feet pinned, hips far down                 still: change/move max 0.01 mm spread 0.00 | creep 2nd diff p95 0.01 max 0.01 | creep ratio max 0.0 | pops after 0
+  feet+L hand pinned, hand far right         still: change/move max 0.42 mm spread 0.00 | creep 2nd diff p95 1.02 max 1.16 | creep ratio max 2.8 | pops after 0
+  hands+feet pinned, hips down 400           still: change/move max 0.32 mm spread 0.00 | creep 2nd diff p95 0.78 max 0.90 | creep ratio max 2.9 | pops after 0
+  hips pinned, hand far fwd+up               still: change/move max 0.30 mm spread 0.00 | creep 2nd diff p95 0.99 max 7.97 | creep ratio max 40.0 | pops after 1
+  hips pinned, hand in reach (control)       still: change/move max 0.07 mm spread 0.00 | creep 2nd diff p95 0.12 max 0.52 | creep ratio max 2.0 | pops after 0
+  hips pinned, hand just out (S1 T1)         still: change/move max 0.29 mm spread 0.00 | creep 2nd diff p95 0.76 max 0.88 | creep ratio max 2.3 | pops after 0
+  hips+head pinned, hand far fwd             still: change/move max 0.30 mm spread 0.00 | creep 2nd diff p95 0.95 max 1.25 | creep ratio max 5.7 | pops after 0
+  nothing pinned, hand far fwd               still: change/move max 0.21 mm spread 0.00 | creep 2nd diff p95 0.65 max 0.77 | creep ratio max 2.4 | pops after 0
+  other foot pinned, foot far fwd+up         still: change/move max 0.28 mm spread 0.00 | creep 2nd diff p95 0.05 max 0.36 | creep ratio max 1.4 | pops after 0
+  shoulders pinned, hand far fwd             still: change/move max 0.06 mm spread 0.00 | creep 2nd diff p95 0.62 max 1.15 | creep ratio max 3.5 | pops after 0
+===== reach plain m51
+  hips pinned        sweep: max miss 4.3 backwards 3 pops 6 worst 31.4 mm/12.5 deg | fresh miss +0/10/30/60/100: [2.191, 0.272, 0.222, 0.113, 0.526]
+  feet pinned        sweep: max miss 4.3 backwards 3 pops 6 worst 31.4 mm/12.7 deg | fresh miss +0/10/30/60/100: [2.191, 0.272, 0.222, 0.113, 0.526]
+  nothing pinned     sweep: max miss 4.3 backwards 3 pops 6 worst 31.7 mm/12.8 deg | fresh miss +0/10/30/60/100: [2.191, 0.272, 0.222, 0.113, 0.526]
+  hips+head pinned   sweep: max miss 4.6 backwards 4 pops 6 worst 42.9 mm/12.4 deg | fresh miss +0/10/30/60/100: [2.191, 0.272, 0.222, 0.113, 0.526]
+===== reach plain m52d
+  hips pinned        sweep: max miss 1.2 backwards 0 pops 6 worst 5.0 mm/1.3 deg | fresh miss +0/10/30/60/100: [0.367, 0.155, 0.147, 0.413, 1.073]
+  feet pinned        sweep: max miss 1.2 backwards 0 pops 6 worst 4.9 mm/1.3 deg | fresh miss +0/10/30/60/100: [0.345, 0.149, 0.147, 0.382, 0.917]
+  nothing pinned     sweep: max miss 1.2 backwards 0 pops 6 worst 5.0 mm/1.3 deg | fresh miss +0/10/30/60/100: [0.344, 0.149, 0.147, 0.379, 0.904]
+  hips+head pinned   sweep: max miss 1.6 backwards 0 pops 6 worst 5.4 mm/1.3 deg | fresh miss +0/10/30/60/100: [0.377, 0.181, 0.139, 0.463, 1.647]
+===== reach rigify m51
+  hips pinned        sweep: max miss 6.1 backwards 4 pops 6 worst 29.4 mm/10.8 deg | fresh miss +0/10/30/60/100: [2.077, 0.276, 0.226, 0.579, 0.072]
+  feet pinned        sweep: max miss 6.0 backwards 4 pops 6 worst 28.1 mm/11.0 deg | fresh miss +0/10/30/60/100: [2.077, 0.276, 0.226, 0.579, 0.072]
+  nothing pinned     sweep: max miss 6.0 backwards 4 pops 6 worst 28.0 mm/11.1 deg | fresh miss +0/10/30/60/100: [2.077, 0.276, 0.226, 0.579, 0.072]
+  hips+head pinned   sweep: max miss 6.1 backwards 4 pops 6 worst 42.8 mm/11.5 deg | fresh miss +0/10/30/60/100: [2.077, 0.276, 0.226, 0.579, 0.247]
+===== reach rigify m52d
+  hips pinned        sweep: max miss 1.2 backwards 0 pops 6 worst 3.6 mm/0.9 deg | fresh miss +0/10/30/60/100: [0.272, 0.135, 0.154, 0.442, 1.176]
+  feet pinned        sweep: max miss 1.1 backwards 0 pops 6 worst 3.8 mm/0.9 deg | fresh miss +0/10/30/60/100: [0.263, 0.134, 0.155, 0.408, 0.989]
+  nothing pinned     sweep: max miss 1.1 backwards 0 pops 6 worst 3.8 mm/0.9 deg | fresh miss +0/10/30/60/100: [0.265, 0.133, 0.153, 0.408, 0.974]
+  hips+head pinned   sweep: max miss 3.0 backwards 0 pops 6 worst 3.8 mm/0.9 deg | fresh miss +0/10/30/60/100: [0.287, 0.145, 0.149, 0.494, 3.27]
+===== stress plain m51
+  hand 0 pins 600 fwd              one move  200.2 ms | 40 moves med 9.8 max 43.6 | one vs 40 moves: joints 0.48 mm mesh 0.59 mm after release 0.59 | miss 2.5/2.5
+  hand hips pinned 600 fwd+up      one move  826.1 ms | 40 moves med 42.2 max 98.5 | one vs 40 moves: joints 6.39 mm mesh 5.30 mm after release 5.30 | miss 36.4/36.4
+  hand feet pinned 600 up          one move  884.5 ms | 40 moves med 41.4 max 87.7 | one vs 40 moves: joints 0.97 mm mesh 1.00 mm after release 1.00 | miss 8.0/8.0
+  hips feet pinned 600 down        one move 1044.1 ms | 40 moves med 46.5 max 96.9 | one vs 40 moves: joints 0.01 mm mesh 0.01 mm after release 0.01 | miss 5.4/5.4
+  foot 0 pins 600 fwd+up           one move  130.7 ms | 40 moves med 4.5 max 37.4 | one vs 40 moves: joints 0.00 mm mesh 0.00 mm after release 0.00 | miss 0.8/0.8
+  hand 0 pins 1200 fwd (flick)     one move 1179.6 ms | 40 moves med 42.1 max 132.8 | one vs 40 moves: joints 1.32 mm mesh 1.48 mm after release 1.48 | miss 8.3/8.3
+===== stress plain m52d
+  hand 0 pins 600 fwd              one move 1368.1 ms | 40 moves med 134.0 max 275.1 | one vs 40 moves: joints 0.03 mm mesh 0.03 mm after release 0.03 | miss 5.4/5.4
+  hand hips pinned 600 fwd+up      one move 1756.3 ms | 40 moves med 132.9 max 663.0 | one vs 40 moves: joints 0.68 mm mesh 0.73 mm after release 0.73 | miss 43.2/43.2
+  hand feet pinned 600 up          one move 2148.0 ms | 40 moves med 180.6 max 608.4 | one vs 40 moves: joints 0.67 mm mesh 0.65 mm after release 0.65 | miss 17.1/17.1
+  hips feet pinned 600 down        one move  344.0 ms | 40 moves med 22.7 max 45.4 | one vs 40 moves: joints 0.00 mm mesh 0.00 mm after release 0.00 | miss 5.4/5.4
+  foot 0 pins 600 fwd+up           one move   80.4 ms | 40 moves med 6.0 max 11.0 | one vs 40 moves: joints 0.00 mm mesh 0.00 mm after release 0.00 | miss 0.8/0.8
+  hand 0 pins 1200 fwd (flick)     one move  874.8 ms | 40 moves med 64.3 max 105.4 | one vs 40 moves: joints 1.96 mm mesh 2.09 mm after release 2.09 | miss 23.4/23.0
+===== stress rigify m51
+  hand 0 pins 600 fwd              one move  362.3 ms | 40 moves med 23.4 max 65.3 | one vs 40 moves: joints 0.36 mm mesh 0.57 mm after release 0.32 | miss 2.7/2.7
+  hand hips pinned 600 fwd+up      one move  636.5 ms | 40 moves med 34.0 max 76.2 | one vs 40 moves: joints 37.13 mm mesh 41.75 mm after release 41.76 | miss 152.0/150.9
+  hand feet pinned 600 up          one move 1060.2 ms | 40 moves med 33.6 max 101.1 | one vs 40 moves: joints 2.24 mm mesh 2.30 mm after release 2.30 | miss 50.9/50.2
+  hips feet pinned 600 down        one move  395.2 ms | 40 moves med 21.2 max 40.5 | one vs 40 moves: joints 38.87 mm mesh 42.13 mm after release 42.13 | miss 318.8/280.7
+  foot 0 pins 600 fwd+up           one move   69.9 ms | 40 moves med 10.4 max 27.0 | one vs 40 moves: joints 0.06 mm mesh 0.07 mm after release 0.07 | miss 0.8/0.8
+  hand 0 pins 1200 fwd (flick)     one move  641.6 ms | 40 moves med 33.0 max 70.4 | one vs 40 moves: joints 1.14 mm mesh 1.14 mm after release 1.14 | miss 11.4/11.5
+===== stress rigify m52d
+  hand 0 pins 600 fwd              one move  316.8 ms | 40 moves med 34.3 max 55.9 | one vs 40 moves: joints 0.75 mm mesh 0.97 mm after release 0.96 | miss 6.7/6.7
+  hand hips pinned 600 fwd+up      one move  436.6 ms | 40 moves med 48.3 max 133.4 | one vs 40 moves: joints 13.27 mm mesh 14.92 mm after release 14.92 | miss 160.1/160.2
+  hand feet pinned 600 up          one move 1720.7 ms | 40 moves med 165.2 max 441.1 | one vs 40 moves: joints 3.96 mm mesh 4.57 mm after release 4.57 | miss 64.3/61.3
+  hips feet pinned 600 down        one move 1259.7 ms | 40 moves med 177.1 max 257.9 | one vs 40 moves: joints 34.80 mm mesh 37.71 mm after release 37.70 | miss 314.8/280.7
+  foot 0 pins 600 fwd+up           one move  283.1 ms | 40 moves med 16.3 max 63.5 | one vs 40 moves: joints 0.06 mm mesh 0.06 mm after release 0.06 | miss 0.8/0.8
+  hand 0 pins 1200 fwd (flick)     one move  716.4 ms | 40 moves med 54.6 max 87.2 | one vs 40 moves: joints 1.60 mm mesh 2.13 mm after release 2.13 | miss 28.4/28.4
+===== change plain m51
+  hips down 100                  pops 0 ratio max 4.84 first moves [7.61, 8.07, 7.43] release jump 0.000 miss 2.73
+  chest fwd 100                  pops 0 ratio max 1.92 first moves [0.01, 0.55, 1.88] release jump 0.000 miss 0.26
+  R hand up 200 fwd 200          pops 0 ratio max 1.15 first moves [3.87, 3.92, 4.0] release jump 0.021 miss 0.54
+  hips side 120                  pops 0 ratio max 1.00 first moves [2.0, 2.0, 2.0] release jump 0.000 miss 0.33
+  head fwd 80                    pops 0 ratio max 1.90 first moves [0.0, 0.18, 1.12] release jump 0.000 miss 0.49
+  L hand fwd 300                 pops 0 ratio max 1.19 first moves [3.64, 3.62, 3.68] release jump 0.000 miss 0.29
+  chest back 100                 pops 0 ratio max 3.14 first moves [0.0, 0.65, 2.89] release jump 0.000 miss 2.68
+  hips up 50 (nothing pinned)    pops 0 ratio max 1.00 first moves [0.83, 0.83, 0.83] release jump 0.000 miss 0.00
+  R foot fwd 200                 pops 0 ratio max 1.09 first moves [4.06, 4.02, 3.99] release jump 0.000 miss 0.27
+  R hand back to rest-ish        pops 0 ratio max 2.15 first moves [10.15, 8.81, 7.4] release jump 0.000 miss 0.54
+===== change plain m52d
+  hips down 100                  pops 0 ratio max 4.81 first moves [7.73, 8.01, 7.44] release jump 0.000 miss 2.73
+  chest fwd 100                  pops 0 ratio max 1.23 first moves [1.12, 2.04, 1.71] release jump 0.000 miss 2.65
+  R hand up 200 fwd 200          pops 0 ratio max 0.90 first moves [3.93, 3.98, 4.02] release jump 0.000 miss 1.36
+  hips side 120                  pops 0 ratio max 1.00 first moves [1.99, 1.99, 1.99] release jump 0.000 miss 0.41
+  head fwd 80                    pops 0 ratio max 1.31 first moves [0.99, 1.74, 1.5] release jump 0.000 miss 0.91
+  L hand fwd 300                 pops 0 ratio max 0.91 first moves [4.02, 4.07, 4.13] release jump 0.000 miss 1.28
+  chest back 100                 pops 0 ratio max 1.23 first moves [1.11, 2.05, 1.7] release jump 0.000 miss 2.67
+  hips up 50 (nothing pinned)    pops 0 ratio max 1.00 first moves [0.83, 0.83, 0.83] release jump 0.000 miss 0.00
+  R foot fwd 200                 pops 0 ratio max 1.07 first moves [3.99, 3.96, 3.92] release jump 0.000 miss 0.25
+  R hand back to rest-ish        pops 0 ratio max 2.66 first moves [12.53, 9.97, 7.92] release jump 0.000 miss 0.85
+===== change rigify m51
+  hips down 100                  pops 0 ratio max 4.88 first moves [7.73, 8.14, 7.46] release jump 0.000 miss 2.60
+  chest fwd 100                  pops 0 ratio max 1.98 first moves [0.0, 0.45, 2.13] release jump 0.025 miss 1.03
+  R hand up 200 fwd 200          pops 0 ratio max 1.13 first moves [3.91, 3.96, 4.04] release jump 0.004 miss 0.90
+  hips side 120                  pops 0 ratio max 1.00 first moves [2.0, 2.0, 2.0] release jump 0.000 miss 0.30
+  head fwd 80                    pops 0 ratio max 2.07 first moves [0.0, 0.22, 1.18] release jump 0.002 miss 0.53
+  L hand fwd 300                 pops 0 ratio max 1.21 first moves [3.53, 3.57, 3.61] release jump 0.003 miss 0.38
+  chest back 100                 pops 0 ratio max 1.98 first moves [0.0, 0.45, 2.13] release jump 0.019 miss 1.00
+  hips up 50 (nothing pinned)    pops 0 ratio max 1.00 first moves [0.83, 0.83, 0.83] release jump 0.000 miss 0.00
+  R foot fwd 200                 pops 0 ratio max 1.05 first moves [3.91, 3.88, 3.85] release jump 0.000 miss 49.54
+  R hand back to rest-ish        pops 0 ratio max 2.26 first moves [10.64, 9.22, 7.65] release jump 0.000 miss 0.90
+===== change rigify m52d
+  hips down 100                  pops 0 ratio max 4.84 first moves [7.85, 8.07, 7.46] release jump 0.000 miss 2.60
+  chest fwd 100                  pops 0 ratio max 1.23 first moves [1.06, 2.04, 1.69] release jump 0.020 miss 3.86
+  R hand up 200 fwd 200          pops 0 ratio max 0.91 first moves [3.93, 3.99, 4.03] release jump 0.004 miss 1.53
+  hips side 120                  pops 0 ratio max 1.00 first moves [2.0, 2.0, 2.0] release jump 0.003 miss 0.37
+  head fwd 80                    pops 0 ratio max 1.29 first moves [1.04, 1.72, 1.53] release jump 0.000 miss 0.87
+  L hand fwd 300                 pops 0 ratio max 0.91 first moves [3.99, 4.05, 4.11] release jump 0.000 miss 1.42
+  chest back 100                 pops 0 ratio max 1.23 first moves [1.06, 2.05, 1.69] release jump 0.022 miss 3.83
+  hips up 50 (nothing pinned)    pops 0 ratio max 1.00 first moves [0.83, 0.83, 0.83] release jump 0.000 miss 0.00
+  R foot fwd 200                 pops 0 ratio max 1.09 first moves [4.06, 4.02, 3.99] release jump 0.000 miss 45.10
+  R hand back to rest-ish        pops 0 ratio max 2.76 first moves [13.01, 10.39, 8.26] release jump 0.000 miss 0.92
+===== s8 plain m51
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '1 big move', 'miss_mm': 1.61, 'n_pops': 0, 'max_ratio': 1.08, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '2a sweep fwd', 'miss_mm': 0.64, 'n_pops': 1, 'max_ratio': 5.19, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '2b sweep fwd-up', 'miss_mm': 0.14, 'n_pops': 0, 'max_ratio': 0.9, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '2c sweep across', 'miss_mm': 0.4, 'n_pops': 0, 'max_ratio': 1.0, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '3a place elbow-up', 'miss_mm': 1.27, 'n_pops': 5, 'max_ratio': 4.38, 'slip': 1.259}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '3b place elbow-fwd', 'miss_mm': 0.39, 'n_pops': 0, 'max_ratio': 1.02, 'slip': 0.009}
+   {'scenario': 'S8', 'solver': 'old', 'step': '1 big move', 'miss_mm': 0.19, 'n_pops': 0, 'max_ratio': 1.16, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'old', 'step': '2a sweep fwd', 'miss_mm': 0.62, 'n_pops': 0, 'max_ratio': 3.41, 'slip': 0.02}
+   {'scenario': 'S8', 'solver': 'old', 'step': '2b sweep fwd-up', 'miss_mm': 0.07, 'n_pops': 0, 'max_ratio': 1.28, 'slip': 0.007}
+   {'scenario': 'S8', 'solver': 'old', 'step': '2c sweep across', 'miss_mm': 0.32, 'n_pops': 0, 'max_ratio': 1.0, 'slip': 0.032}
+   {'scenario': 'S8', 'solver': 'old', 'step': '3a place elbow-up', 'miss_mm': 1.43, 'n_pops': 5, 'max_ratio': 2.96, 'slip': 0.033}
+   {'scenario': 'S8', 'solver': 'old', 'step': '3b place elbow-fwd', 'miss_mm': 0.19, 'n_pops': 3, 'max_ratio': 33.0, 'slip': 0.083}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 0.5, 'miss_mm': 4.04, 'slip': 0.494}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 0.75, 'miss_mm': 4.86, 'slip': 0.778}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 1.0, 'miss_mm': 5.36, 'slip': 0.777}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 1.25, 'miss_mm': 5.38, 'slip': 0.776}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 1.5, 'miss_mm': 4.97, 'slip': 0.78}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 2.0, 'miss_mm': 1.09, 'slip': 0.784}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 0.5, 'miss_mm': 2.07, 'slip': 0.002}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 0.75, 'miss_mm': 2.19, 'slip': 0.013}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 1.0, 'miss_mm': 2.3, 'slip': 0.002}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 1.25, 'miss_mm': 2.44, 'slip': 0.002}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 1.5, 'miss_mm': 2.08, 'slip': 0.003}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 2.0, 'miss_mm': 1.65, 'slip': 0.003}
+===== s8 plain m52d
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '1 big move', 'miss_mm': 3.11, 'n_pops': 0, 'max_ratio': 0.92, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '2a sweep fwd', 'miss_mm': 0.69, 'n_pops': 1, 'max_ratio': 5.16, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '2b sweep fwd-up', 'miss_mm': 0.14, 'n_pops': 0, 'max_ratio': 0.89, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '2c sweep across', 'miss_mm': 0.42, 'n_pops': 0, 'max_ratio': 1.0, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '3a place elbow-up', 'miss_mm': 1.12, 'n_pops': 5, 'max_ratio': 2.28, 'slip': 0.047}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '3b place elbow-fwd', 'miss_mm': 0.23, 'n_pops': 8, 'max_ratio': 19.03, 'slip': 0.039}
+   {'scenario': 'S8', 'solver': 'old', 'step': '1 big move', 'miss_mm': 0.19, 'n_pops': 0, 'max_ratio': 1.16, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'old', 'step': '2a sweep fwd', 'miss_mm': 0.62, 'n_pops': 0, 'max_ratio': 3.41, 'slip': 0.02}
+   {'scenario': 'S8', 'solver': 'old', 'step': '2b sweep fwd-up', 'miss_mm': 0.07, 'n_pops': 0, 'max_ratio': 1.28, 'slip': 0.007}
+   {'scenario': 'S8', 'solver': 'old', 'step': '2c sweep across', 'miss_mm': 0.32, 'n_pops': 0, 'max_ratio': 1.0, 'slip': 0.032}
+   {'scenario': 'S8', 'solver': 'old', 'step': '3a place elbow-up', 'miss_mm': 1.43, 'n_pops': 5, 'max_ratio': 2.96, 'slip': 0.033}
+   {'scenario': 'S8', 'solver': 'old', 'step': '3b place elbow-fwd', 'miss_mm': 0.19, 'n_pops': 3, 'max_ratio': 33.0, 'slip': 0.083}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 0.5, 'miss_mm': 3.75, 'slip': 0.005}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 0.75, 'miss_mm': 4.68, 'slip': 0.005}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 1.0, 'miss_mm': 5.59, 'slip': 0.005}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 1.25, 'miss_mm': 6.48, 'slip': 0.005}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 1.5, 'miss_mm': 7.36, 'slip': 0.005}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 2.0, 'miss_mm': 9.06, 'slip': 0.007}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 0.5, 'miss_mm': 2.07, 'slip': 0.002}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 0.75, 'miss_mm': 2.19, 'slip': 0.013}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 1.0, 'miss_mm': 2.3, 'slip': 0.002}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 1.25, 'miss_mm': 2.44, 'slip': 0.002}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 1.5, 'miss_mm': 2.08, 'slip': 0.003}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 2.0, 'miss_mm': 1.65, 'slip': 0.003}
+===== s8 rigify m51
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '1 big move', 'miss_mm': 1.61, 'n_pops': 0, 'max_ratio': 3.72, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '2a sweep fwd', 'miss_mm': 0.68, 'n_pops': 0, 'max_ratio': 4.94, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '2b sweep fwd-up', 'miss_mm': 66.01, 'n_pops': 0, 'max_ratio': 0.97, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '2c sweep across', 'miss_mm': 50.28, 'n_pops': 0, 'max_ratio': 1.03, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '3a place elbow-up', 'miss_mm': 50.94, 'n_pops': 6, 'max_ratio': 19.61, 'slip': 0.995}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '3b place elbow-fwd', 'miss_mm': 385.28, 'n_pops': 4, 'max_ratio': 15.81, 'slip': 0.773}
+   {'scenario': 'S8', 'solver': 'old', 'step': '1 big move', 'miss_mm': 4.25, 'n_pops': 8, 'max_ratio': 9.29, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'old', 'step': '2a sweep fwd', 'miss_mm': 0.62, 'n_pops': 2, 'max_ratio': 5.6, 'slip': 0.013}
+   {'scenario': 'S8', 'solver': 'old', 'step': '2b sweep fwd-up', 'miss_mm': 2.06, 'n_pops': 0, 'max_ratio': 1.18, 'slip': 0.02}
+   {'scenario': 'S8', 'solver': 'old', 'step': '2c sweep across', 'miss_mm': 96.61, 'n_pops': 0, 'max_ratio': 0.99, 'slip': 0.043}
+   {'scenario': 'S8', 'solver': 'old', 'step': '3a place elbow-up', 'miss_mm': 205.58, 'n_pops': 11, 'max_ratio': 14.83, 'slip': 0.839}
+   {'scenario': 'S8', 'solver': 'old', 'step': '3b place elbow-fwd', 'miss_mm': 163.77, 'n_pops': 4, 'max_ratio': 13.0, 'slip': 49.78}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 0.5, 'miss_mm': 2.31, 'slip': 0.275}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 0.75, 'miss_mm': 2.48, 'slip': 0.266}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 1.0, 'miss_mm': 2.63, 'slip': 0.288}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 1.25, 'miss_mm': 2.78, 'slip': 0.278}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 1.5, 'miss_mm': 2.93, 'slip': 0.291}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 2.0, 'miss_mm': 3.26, 'slip': 0.273}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 0.5, 'miss_mm': 7.2, 'slip': 0.276}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 0.75, 'miss_mm': 10.47, 'slip': 0.272}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 1.0, 'miss_mm': 13.73, 'slip': 0.238}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 1.25, 'miss_mm': 16.98, 'slip': 0.279}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 1.5, 'miss_mm': 20.24, 'slip': 0.282}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 2.0, 'miss_mm': 26.74, 'slip': 0.283}
+===== s8 rigify m52d
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '1 big move', 'miss_mm': 3.94, 'n_pops': 0, 'max_ratio': 0.91, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '2a sweep fwd', 'miss_mm': 0.69, 'n_pops': 1, 'max_ratio': 5.29, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '2b sweep fwd-up', 'miss_mm': 68.92, 'n_pops': 0, 'max_ratio': 0.92, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '2c sweep across', 'miss_mm': 51.32, 'n_pops': 0, 'max_ratio': 1.0, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '3a place elbow-up', 'miss_mm': 53.33, 'n_pops': 6, 'max_ratio': 6.55, 'slip': 0.947}
+   {'scenario': 'S8', 'solver': 'puppet', 'step': '3b place elbow-fwd', 'miss_mm': 381.17, 'n_pops': 15, 'max_ratio': 4.47, 'slip': 0.166}
+   {'scenario': 'S8', 'solver': 'old', 'step': '1 big move', 'miss_mm': 4.25, 'n_pops': 8, 'max_ratio': 9.29, 'slip': 0.0}
+   {'scenario': 'S8', 'solver': 'old', 'step': '2a sweep fwd', 'miss_mm': 0.62, 'n_pops': 2, 'max_ratio': 5.6, 'slip': 0.013}
+   {'scenario': 'S8', 'solver': 'old', 'step': '2b sweep fwd-up', 'miss_mm': 2.06, 'n_pops': 0, 'max_ratio': 1.18, 'slip': 0.02}
+   {'scenario': 'S8', 'solver': 'old', 'step': '2c sweep across', 'miss_mm': 96.61, 'n_pops': 0, 'max_ratio': 0.99, 'slip': 0.043}
+   {'scenario': 'S8', 'solver': 'old', 'step': '3a place elbow-up', 'miss_mm': 205.58, 'n_pops': 11, 'max_ratio': 14.83, 'slip': 0.839}
+   {'scenario': 'S8', 'solver': 'old', 'step': '3b place elbow-fwd', 'miss_mm': 163.77, 'n_pops': 4, 'max_ratio': 13.0, 'slip': 49.78}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 0.5, 'miss_mm': 3.9, 'slip': 0.278}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 0.75, 'miss_mm': 5.06, 'slip': 0.273}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 1.0, 'miss_mm': 6.24, 'slip': 0.292}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 1.25, 'miss_mm': 7.44, 'slip': 0.232}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 1.5, 'miss_mm': 8.66, 'slip': 0.293}
+   {'scenario': 'N6', 'solver': 'puppet', 'scale': 2.0, 'miss_mm': 11.15, 'slip': 0.249}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 0.5, 'miss_mm': 7.2, 'slip': 0.276}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 0.75, 'miss_mm': 10.47, 'slip': 0.272}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 1.0, 'miss_mm': 13.73, 'slip': 0.238}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 1.25, 'miss_mm': 16.98, 'slip': 0.279}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 1.5, 'miss_mm': 20.24, 'slip': 0.282}
+   {'scenario': 'N6', 'solver': 'old', 'scale': 2.0, 'miss_mm': 26.74, 'slip': 0.283}

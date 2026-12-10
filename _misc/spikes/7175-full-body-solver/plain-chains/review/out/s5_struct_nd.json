@@ -1,0 +1,88 @@
+{
+ "kind": "nd",
+ "joints": [
+  "upper",
+  "fore",
+  "hand",
+  "hand.tip"
+ ],
+ "roots_in_map": [
+  "upper"
+ ],
+ "rows": [
+  {
+   "start": "rest",
+   "touch_worst_mesh_mm": 2.4869005915998874e-12,
+   "touch_error": null,
+   "drags": [
+    {
+     "target": [
+      0.3,
+      -0.4,
+      1.6
+     ],
+     "rig_miss_mm": 0.5132201595920444,
+     "puppet_miss_mm": 0.5131787982711046,
+     "puppet_vs_rig_mm": 7.717538285712249e-05
+    },
+    {
+     "target": [
+      0.1,
+      -0.3,
+      1.2
+     ],
+     "rig_miss_mm": 0.612780351019706,
+     "puppet_miss_mm": 0.6128465615251825,
+     "puppet_vs_rig_mm": 7.286921826058557e-05
+    },
+    {
+     "target": [
+      -0.3,
+      -0.4,
+      1.5
+     ],
+     "rig_miss_mm": 0.35351259076156355,
+     "puppet_miss_mm": 0.3535199780390976,
+     "puppet_vs_rig_mm": 6.841590694549526e-05
+    }
+   ]
+  },
+  {
+   "start": "user pose (mount turned 30 and moved 100 mm, helper turned 25, elbow 40)",
+   "touch_worst_mesh_mm": 0.00011920928955078125,
+   "touch_error": null,
+   "drags": [
+    {
+     "target": [
+      0.3,
+      -0.4,
+      1.6
+     ],
+     "rig_miss_mm": 0.39862803643694067,
+     "puppet_miss_mm": 0.39863015999786205,
+     "puppet_vs_rig_mm": 6.685929699760482e-05
+    },
+    {
+     "target": [
+      0.1,
+      -0.3,
+      1.2
+     ],
+     "rig_miss_mm": 0.41415695597266305,
+     "puppet_miss_mm": 0.4140679023041406,
+     "puppet_vs_rig_mm": 9.0104792876915e-05
+    },
+    {
+     "target": [
+      -0.3,
+      -0.4,
+      1.5
+     ],
+     "rig_miss_mm": 0.478064229272931,
+     "puppet_miss_mm": 0.47811852386128834,
+     "puppet_vs_rig_mm": 9.877504177267431e-05
+    }
+   ]
+  }
+ ]
+}

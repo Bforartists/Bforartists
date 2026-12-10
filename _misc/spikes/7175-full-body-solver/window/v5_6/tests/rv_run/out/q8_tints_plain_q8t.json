@@ -1,0 +1,266 @@
+{
+ "code": "<work>/window/v5_6/code",
+ "kind": "plain",
+ "cases": [
+  {
+   "case": "1: LOCK stop on mixamorig:RightForeArm (one child ['mixamorig:RightHand'])",
+   "expected": "1 blue segment mixamorig:RightForeArm -> ['mixamorig:RightHand']",
+   "tinted_count": 1,
+   "blue": 1,
+   "red": 0,
+   "skeleton_line_width": [
+    2.0
+   ],
+   "error": null,
+   "legend_line_drawn": true,
+   "texts": 9,
+   "segments": [
+    {
+     "color": "blue",
+     "width": 11.0,
+     "alpha": 0.45,
+     "from_px": [
+      558.992919921875,
+      523.6831665039062
+     ],
+     "to_px": [
+      490.0,
+      523.0
+     ],
+     "from_joint": [
+      "mixamorig:RightForeArm"
+     ],
+     "to_joint": [
+      "mixamorig:RightHand"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "2: PIN rotation on mixamorig:Spine2 (children ['mixamorig:Neck', 'mixamorig:LeftShoulder', 'mixamorig:RightShoulder']) + PIN location on foot_L (no tint)",
+   "expected": "3 red segments, none for the foot pin",
+   "tinted_count": 3,
+   "blue": 0,
+   "red": 3,
+   "skeleton_line_width": [
+    2.0
+   ],
+   "error": null,
+   "legend_line_drawn": true,
+   "texts": 9,
+   "segments": [
+    {
+     "color": "red",
+     "width": 6.5,
+     "alpha": 0.6,
+     "from_px": [
+      700.0,
+      502.0
+     ],
+     "to_px": [
+      700.0,
+      550.0
+     ],
+     "from_joint": [
+      "mixamorig:Spine2"
+     ],
+     "to_joint": [
+      "mixamorig:Neck"
+     ]
+    },
+    {
+     "color": "red",
+     "width": 6.5,
+     "alpha": 0.6,
+     "from_px": [
+      700.0,
+      502.0
+     ],
+     "to_px": [
+      706.0,
+      535.0
+     ],
+     "from_joint": [
+      "mixamorig:Spine2"
+     ],
+     "to_joint": [
+      "mixamorig:LeftShoulder"
+     ]
+    },
+    {
+     "color": "red",
+     "width": 6.5,
+     "alpha": 0.6,
+     "from_px": [
+      700.0,
+      502.0
+     ],
+     "to_px": [
+      694.0,
+      535.0
+     ],
+     "from_joint": [
+      "mixamorig:Spine2"
+     ],
+     "to_joint": [
+      "mixamorig:RightShoulder"
+     ]
+    }
+   ]
+  },
+  {
+   "case": "3: LOCK joint + PIN rotation on mixamorig:Hips (children ['mixamorig:Spine', 'mixamorig:LeftUpLeg', 'mixamorig:RightUpLeg']), LOCK on leaf joint mixamorig:HeadTop_End.tip",
+   "expected": "3 blue + 3 red segments, none for the leaf",
+   "tinted_count": 6,
+   "blue": 3,
+   "red": 3,
+   "skeleton_line_width": [
+    2.0
+   ],
+   "error": null,
+   "legend_line_drawn": true,
+   "texts": 9,
+   "segments": [
+    {
+     "color": "blue",
+     "width": 11.0,
+     "alpha": 0.45,
+     "from_px": [
+      700.0,
+      388.0
+     ],
+     "to_px": [
+      700.0,
+      427.0
+     ],
+     "from_joint": [
+      "mixamorig:Hips"
+     ],
+     "to_joint": [
+      "mixamorig:Spine"
+     ]
+    },
+    {
+     "color": "blue",
+     "width": 11.0,
+     "alpha": 0.45,
+     "from_px": [
+      700.0,
+      388.0
+     ],
+     "to_px": [
+      727.5999755859375,
+      377.5
+     ],
+     "from_joint": [
+      "mixamorig:Hips"
+     ],
+     "to_joint": [
+      "mixamorig:LeftUpLeg"
+     ]
+    },
+    {
+     "color": "blue",
+     "width": 11.0,
+     "alpha": 0.45,
+     "from_px": [
+      700.0,
+      388.0
+     ],
+     "to_px": [
+      672.4000244140625,
+      377.5
+     ],
+     "from_joint": [
+      "mixamorig:Hips"
+     ],
+     "to_joint": [
+      "mixamorig:RightUpLeg"
+     ]
+    },
+    {
+     "color": "red",
+     "width": 6.5,
+     "alpha": 0.6,
+     "from_px": [
+      700.0,
+      388.0
+     ],
+     "to_px": [
+      700.0,
+      427.0
+     ],
+     "from_joint": [
+      "mixamorig:Hips"
+     ],
+     "to_joint": [
+      "mixamorig:Spine"
+     ]
+    },
+    {
+     "color": "red",
+     "width": 6.5,
+     "alpha": 0.6,
+     "from_px": [
+      700.0,
+      388.0
+     ],
+     "to_px": [
+      727.5999755859375,
+      377.5
+     ],
+     "from_joint": [
+      "mixamorig:Hips"
+     ],
+     "to_joint": [
+      "mixamorig:LeftUpLeg"
+     ]
+    },
+    {
+     "color": "red",
+     "width": 6.5,
+     "alpha": 0.6,
+     "from_px": [
+      700.0,
+      388.0
+     ],
+     "to_px": [
+      672.4000244140625,
+      377.5
+     ],
+     "from_joint": [
+      "mixamorig:Hips"
+     ],
+     "to_joint": [
+      "mixamorig:RightUpLeg"
+     ]
+    }
+   ]
+  }
+ ],
+ "error_path": {
+  "texts_drawn_per_call": [
+   [
+    "overlay error: ZeroDivisionError (see console)"
+   ],
+   [
+    "overlay error: ZeroDivisionError (see console)"
+   ],
+   [
+    "overlay error: ZeroDivisionError (see console)"
+   ]
+  ],
+  "red_color_set": [
+   true,
+   true,
+   true
+  ],
+  "traceback_printed_times": 1,
+  "printed_head": "puppet overlay error (printed once):\nTraceback (most recent call last):\n  File \"<work>/window/v5_6/code\\puppet_window.py\", line 762, in _draw_overlay\n    for a_, b_, kind_ in tinted_segments(S, scr, C.pins):  # R55 (item 2): the bone that starts at a LOCKed joint is bl",
+  "core_err": "ZeroDivisionError('forced test error')",
+  "recovered_after_fix": {
+   "err": null,
+   "overlay_error_text": []
+  }
+ }
+}

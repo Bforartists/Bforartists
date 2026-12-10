@@ -1,0 +1,15 @@
+map spine1 rows 4.1 862 v3 862 errors 0 []
+GROUP clean n 49 miss_mm v3/4.1 (10.937, 10.935) pins_mm v3/4.1 (2.85, 2.851) fk_loc_change_mm v3/4.1 (0.0, 0.0) body_turn_deg v3/4.1 (0.0, 0.0) unwritten_change v3/4.1 (0.0, 0.0) written_scale_change v3/4.1 (0.0, 0.0)
+GROUP loc n 91 miss_mm v3/4.1 (30.038, 9.121) pins_mm v3/4.1 (0.005, 0.018) fk_loc_change_mm v3/4.1 (30.0, 0.0) body_turn_deg v3/4.1 (0.0, 0.0) unwritten_change v3/4.1 (0.0, 0.0) written_scale_change v3/4.1 (0.0, 0.0)
+GROUP body n 70 miss_mm v3/4.1 (186.321, 186.321) pins_mm v3/4.1 (32.711, 32.711) fk_loc_change_mm v3/4.1 (0.0, 0.0) body_turn_deg v3/4.1 (180.0, 0.0) unwritten_change v3/4.1 (0.0, 0.0) written_scale_change v3/4.1 (0.0, 0.0)
+GROUP multi n 28 miss_mm v3/4.1 (33.0, 25.022) pins_mm v3/4.1 (8.833, 8.833) fk_loc_change_mm v3/4.1 (30.0, 0.0) body_turn_deg v3/4.1 (45.0, 0.0) unwritten_change v3/4.1 (0.0, 0.0) written_scale_change v3/4.1 (0.0, 0.0)
+GROUP scale n 105 miss_mm v3/4.1 (21.486, 21.486) pins_mm v3/4.1 (27.351, 27.347) fk_loc_change_mm v3/4.1 (0.0, 0.0) body_turn_deg v3/4.1 (30.0, 0.0) unwritten_change v3/4.1 (0.0, 0.0) written_scale_change v3/4.1 (0.0, 0.0)
+GROUP hips n 56 miss_mm v3/4.1 (21.427, 21.427) pins_mm v3/4.1 (0.05, 0.05) fk_loc_change_mm v3/4.1 (0.0, 0.0) body_turn_deg v3/4.1 (45.0, 0.0) unwritten_change v3/4.1 (0.0, 0.0) written_scale_change v3/4.1 (0.0, 0.0)
+GROUP keys n 195 miss_mm v3/4.1 (83.329, 83.329) pins_mm v3/4.1 (0.211, 0.211) fk_loc_change_mm v3/4.1 (19.44, 0.0) body_turn_deg v3/4.1 (160.0, 0.0) unwritten_change v3/4.1 (0.0, 0.0) written_scale_change v3/4.1 (0.0, 0.0) vs_hand_mesh v3/4.1 (2480.004, 1362.509) vs_hand_legs v3/4.1 (2429.633, 1275.923) vs_hand_body_deg v3/4.1 (180.0, 84.828) vs_before_mesh v3/4.1 (2083.321, 1378.851) spin_after_deg v3/4.1 (180.0, 89.814) keys_added v3/4.1 (230, 160)
+GROUP tweak n 268 miss_mm v3/4.1 (88.834, 88.834) pins_mm v3/4.1 (34.232, 34.232) fk_loc_change_mm v3/4.1 (0.0, 0.0) body_turn_deg v3/4.1 (0.0, 0.0) unwritten_change v3/4.1 (0.0, 0.0) written_scale_change v3/4.1 (0.0, 0.0)
+WORSE in 4.1 (>0.5 mm): 1
+   ('miss_mm', ('multi|a+scale', 'hand', 'full', 1), 22.908, 25.022)
+BETTER in 4.1 (>0.5 mm): 364
+CLEAN final mesh 4.1 vs v3: max 0.0230 mm median 0.0095 mm over 49 drags; worst ('fk_a', 'hand', '1.0', 1)
+CLEAN rows: miss/pins difference max 0.003587094749601505 0.013707399184244304
+ALL final mesh 4.1 vs v3 (top 8): [(82.35, ('k|head Y 150-210|B', 'hips', 'full', 11)), (34.74, ('multi|a+scale', 'foot', 'full', 1)), (34.74, ('multi|a+scale', 'hand', '1.0', 1)), (34.74, ('multi|a+scale', 'hand', '0.0', 1)), (34.74, ('multi|a+scale', 'hand', 'full', 1)), (34.74, ('multi|a+scale', 'hand', '0.1', 1)), (34.74, ('multi|a+scale', 'chest', 'full', 1)), (34.74, ('multi|a+scale', 'hips', 'full', 1))]

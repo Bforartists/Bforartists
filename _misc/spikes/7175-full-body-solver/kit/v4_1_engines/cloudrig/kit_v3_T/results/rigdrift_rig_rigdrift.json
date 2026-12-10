@@ -1,0 +1,35 @@
+{
+ "rows": {
+  "remembered|hand": {
+   "drift_mm": 50.006460701712534,
+   "rereads": 1
+  },
+  "remembered|foot": {
+   "drift_mm": 91.25950620051746,
+   "rereads": 1
+  },
+  "re-read|hand": {
+   "drift_mm": 1393.0396736077864,
+   "rereads": 400
+  },
+  "re-read|foot": {
+   "drift_mm": 355.1378218788692,
+   "rereads": 400
+  }
+ },
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rig_copy.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/puppet-round/v3_kit/code",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "rig_tests_py_sha256": "bbe5a33bc56a4c172068544000b3efd1aca71ac0d34b86325410745a6ea81fb9",
+  "map": "cloudrig__biped_light__T.json",
+  "map_sha256": "69706fafbcf306d6ae9f4875714144de1958b091fbf24f276014c99bac05d308",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

@@ -1,0 +1,47 @@
+{
+ "stage": "revert",
+ "kind": "rigify",
+ "windows_in_background": 1,
+ "spaces_at_load": [
+  {
+   "screen": "Main",
+   "show_bones": true
+  }
+ ],
+ "armatures_hidden_at_load": {
+  "META BIPED Light": false,
+  "RIG BIPED Light": false
+ },
+ "register_info": {
+  "tool": true
+ },
+ "before": {
+  "undo_handler": true,
+  "redo_handler": true,
+  "timer": true,
+  "core_ready": true
+ },
+ "after_revert": {
+  "undo_handler": true,
+  "redo_handler": true,
+  "depsgraph_handler": true,
+  "timer": true,
+  "core_ready": true,
+  "core_pins": [],
+  "prop_on_object": null
+ },
+ "after_revert_then_drag_undo": {
+  "pin_vs_rig_mm": 0.0,
+  "foot_jump_next_drag_mm": 0.0010548296143355722
+ },
+ "register_again": "ok",
+ "handlers_after_register_again": {
+  "undo": 1,
+  "depsgraph": 1
+ },
+ "unregister": "ok",
+ "after_unregister": {
+  "timer_still_registered": false,
+  "core_ready": false
+ }
+}

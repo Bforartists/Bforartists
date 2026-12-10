@@ -1,0 +1,237 @@
+{
+ "kind": "rigify",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "code": "<work>/kit/v5_1/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "d74950351149b2bd",
+ "knee": [
+  {
+   "solver": "puppet",
+   "case": "knee up 300 fwd 200",
+   "knee_flex_rest": 5.5,
+   "knee_flex_end": 5.5,
+   "foot_below_knee_mm": 140.4,
+   "foot_ahead_of_knee_mm": 391.6,
+   "miss": 2.32,
+   "n_pops": 6,
+   "creep_toe_step_mm": {
+    "median": 0.472,
+    "p95": 0.475,
+    "max": 0.541,
+    "n": 99
+   },
+   "worst_pop": {
+    "move": 4,
+    "seg": null,
+    "mouse_mm": 3.542,
+    "jump_mm": 41.19,
+    "joint": "toe_end_L",
+    "deg": 5.18,
+    "deg_joint": "spine3",
+    "stage": 4,
+    "part": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "miss_mm": 3.6
+   }
+  },
+  {
+   "solver": "puppet",
+   "case": "knee up 150 fwd 150",
+   "knee_flex_rest": 5.5,
+   "knee_flex_end": 5.5,
+   "foot_below_knee_mm": 286.8,
+   "foot_ahead_of_knee_mm": 301.2,
+   "miss": 2.68,
+   "n_pops": 6,
+   "creep_toe_step_mm": {
+    "median": 0.532,
+    "p95": 0.534,
+    "max": 0.546,
+    "n": 99
+   },
+   "worst_pop": {
+    "move": 6,
+    "seg": null,
+    "mouse_mm": 2.878,
+    "jump_mm": 30.73,
+    "joint": "toe_end_L",
+    "deg": 3.69,
+    "deg_joint": "spine3",
+    "stage": 4,
+    "part": [
+     0.997,
+     0.997,
+     0.997
+    ],
+    "miss_mm": 3.3
+   }
+  },
+  {
+   "solver": "puppet",
+   "case": "knee fwd 250",
+   "knee_flex_rest": 5.5,
+   "knee_flex_end": 5.5,
+   "foot_below_knee_mm": 400.6,
+   "foot_ahead_of_knee_mm": 111.8,
+   "miss": 2.08,
+   "n_pops": 0,
+   "creep_toe_step_mm": {
+    "median": 0.329,
+    "p95": 0.33,
+    "max": 0.424,
+    "n": 99
+   },
+   "worst_pop": null
+  },
+  {
+   "solver": "nocarry",
+   "case": "knee up 300 fwd 200",
+   "knee_flex_rest": 5.5,
+   "knee_flex_end": 5.5,
+   "foot_below_knee_mm": 140.4,
+   "foot_ahead_of_knee_mm": 391.6,
+   "miss": 2.32,
+   "n_pops": 6,
+   "creep_toe_step_mm": {
+    "median": 0.472,
+    "p95": 0.475,
+    "max": 0.541,
+    "n": 99
+   },
+   "worst_pop": {
+    "move": 4,
+    "seg": null,
+    "mouse_mm": 3.542,
+    "jump_mm": 41.19,
+    "joint": "toe_end_L",
+    "deg": 5.18,
+    "deg_joint": "spine3",
+    "stage": 4,
+    "part": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "miss_mm": 3.6
+   }
+  },
+  {
+   "solver": "nocarry",
+   "case": "knee up 150 fwd 150",
+   "knee_flex_rest": 5.5,
+   "knee_flex_end": 5.5,
+   "foot_below_knee_mm": 286.8,
+   "foot_ahead_of_knee_mm": 301.2,
+   "miss": 2.68,
+   "n_pops": 6,
+   "creep_toe_step_mm": {
+    "median": 0.532,
+    "p95": 0.534,
+    "max": 0.546,
+    "n": 99
+   },
+   "worst_pop": {
+    "move": 6,
+    "seg": null,
+    "mouse_mm": 2.878,
+    "jump_mm": 30.73,
+    "joint": "toe_end_L",
+    "deg": 3.69,
+    "deg_joint": "spine3",
+    "stage": 4,
+    "part": [
+     0.997,
+     0.997,
+     0.997
+    ],
+    "miss_mm": 3.3
+   }
+  },
+  {
+   "solver": "nocarry",
+   "case": "knee fwd 250",
+   "knee_flex_rest": 5.5,
+   "knee_flex_end": 5.5,
+   "foot_below_knee_mm": 400.6,
+   "foot_ahead_of_knee_mm": 111.8,
+   "miss": 2.08,
+   "n_pops": 0,
+   "creep_toe_step_mm": {
+    "median": 0.329,
+    "p95": 0.33,
+    "max": 0.424,
+    "n": 99
+   },
+   "worst_pop": null
+  },
+  {
+   "solver": "old",
+   "case": "knee up 300 fwd 200",
+   "knee_flex_rest": 5.5,
+   "knee_flex_end": 5.5,
+   "foot_below_knee_mm": 151.5,
+   "foot_ahead_of_knee_mm": 387.4,
+   "miss": 20.09,
+   "n_pops": 2,
+   "creep_toe_step_mm": {
+    "median": 0.515,
+    "p95": 0.613,
+    "max": 0.615,
+    "n": 99
+   },
+   "worst_pop": {
+    "move": 1,
+    "seg": null,
+    "mouse_mm": 1.258,
+    "jump_mm": 6.88,
+    "joint": "shin_R",
+    "deg": 0.93,
+    "deg_joint": "shin_R",
+    "stage": 0,
+    "part": [],
+    "miss_mm": 0.7
+   }
+  },
+  {
+   "solver": "old",
+   "case": "knee up 150 fwd 150",
+   "knee_flex_rest": 5.5,
+   "knee_flex_end": 5.5,
+   "foot_below_knee_mm": 304.2,
+   "foot_ahead_of_knee_mm": 283.7,
+   "miss": 22.01,
+   "n_pops": 0,
+   "creep_toe_step_mm": {
+    "median": 0.577,
+    "p95": 0.607,
+    "max": 0.608,
+    "n": 99
+   },
+   "worst_pop": null
+  },
+  {
+   "solver": "old",
+   "case": "knee fwd 250",
+   "knee_flex_rest": 5.5,
+   "knee_flex_end": 5.5,
+   "foot_below_knee_mm": 375.1,
+   "foot_ahead_of_knee_mm": 179.8,
+   "miss": 7.21,
+   "n_pops": 0,
+   "creep_toe_step_mm": {
+    "median": 0.367,
+    "p95": 0.369,
+    "max": 0.373,
+    "n": 99
+   },
+   "worst_pop": null
+  }
+ ],
+ "seconds": {
+  "knee": 20.2
+ }
+}

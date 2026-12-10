@@ -1,0 +1,99 @@
+{
+ "tag": "insp_rigcreator",
+ "objects": [
+  {
+   "name": "Materiales_RIG_CREATOR.001",
+   "type": "EMPTY",
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "hide_viewport": false,
+   "hide_get": false,
+   "hide_render": false,
+   "library": false,
+   "override": false
+  },
+  {
+   "name": "Materiales_RIG_CREATOR.002",
+   "type": "EMPTY",
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "hide_viewport": false,
+   "hide_get": false,
+   "hide_render": false,
+   "library": false,
+   "override": false
+  },
+  {
+   "name": "Materiales_RIG_CREATOR.003",
+   "type": "EMPTY",
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "hide_viewport": false,
+   "hide_get": false,
+   "hide_render": false,
+   "library": false,
+   "override": false
+  },
+  {
+   "name": "Materiales_RIG_CREATOR.004",
+   "type": "EMPTY",
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "hide_viewport": false,
+   "hide_get": false,
+   "hide_render": false,
+   "library": false,
+   "override": false
+  },
+  {
+   "name": "RC BIPED Light",
+   "type": "MESH",
+   "parent": "RC RIG BIPED Light",
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "hide_viewport": false,
+   "hide_get": false,
+   "hide_render": false,
+   "library": false,
+   "override": false,
+   "verts": 666,
+   "polys": 664,
+   "eval_verts": 666,
+   "vgroups": 188,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature",
+     null,
+     true
+    ],
+    [
+     "SUBSURF",
+     "Subdivision",
+     1,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "RC RIG BIPED Light",
+   "type": "ARMATURE",
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "hide_viewport": false,
+   "hide_get": false,
+   "hide_render": false,
+   "library": false,
+   "override": false,
+   "bones": 962,
+   "deform": 188,
+   "rig_id": false,
+   "constraints_ik": 21
+  }
+ ]
+}

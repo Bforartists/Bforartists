@@ -1,0 +1,78 @@
+{
+ "rows": [
+  {
+   "miss_mm": 0.3906073593078959,
+   "puppet_miss_mm": 0.38945691238602287,
+   "pinned_moved_mm": 0.001126196600657176,
+   "pinned_turn_deg": 0.0,
+   "rig_vs_puppet_change_mm": 0.002606265784409527,
+   "rig_vs_puppet_joint": "shin_R",
+   "anchor_off_mm": null,
+   "mesh_moved_mm": 113.461159701462,
+   "start": "hipsfk_keyed200_+",
+   "role": "hand_L",
+   "clamp_deg": 0.00024358258508164668,
+   "clamp_joint": "shin_R",
+   "anchor_offset_mm": 0.00018124877705092692,
+   "other_frames_far_mm": 113.461159701462
+  },
+  {
+   "miss_mm": 0.029754209910803728,
+   "puppet_miss_mm": 0.028970770924357674,
+   "pinned_moved_mm": 0.001130918619692938,
+   "pinned_turn_deg": 0.0,
+   "rig_vs_puppet_change_mm": 0.0015776323914338825,
+   "rig_vs_puppet_joint": "hand_L",
+   "anchor_off_mm": null,
+   "mesh_moved_mm": 107.93032539581003,
+   "start": "hipsfk_keyed200_+",
+   "role": "hand_R",
+   "clamp_deg": 0.00024358258508164668,
+   "clamp_joint": "shin_R",
+   "anchor_offset_mm": 0.00018124877705092692,
+   "other_frames_far_mm": 107.93032539581003
+  },
+  {
+   "miss_mm": 0.044254412117347125,
+   "puppet_miss_mm": 0.043523968059181024,
+   "pinned_moved_mm": 0.001985020507321008,
+   "pinned_turn_deg": 0.0,
+   "rig_vs_puppet_change_mm": 0.001965431001778626,
+   "rig_vs_puppet_joint": "foot_L",
+   "anchor_off_mm": null,
+   "mesh_moved_mm": 113.65595835044458,
+   "start": "hipsfk_keyed200_-",
+   "role": "hand_L",
+   "clamp_deg": 0.000172837859304725,
+   "clamp_joint": "farm_L",
+   "anchor_offset_mm": 0.0005461536548818887,
+   "other_frames_far_mm": 113.65595835044458
+  },
+  {
+   "miss_mm": 107.27952159978051,
+   "puppet_miss_mm": 107.27999657369747,
+   "pinned_moved_mm": 0.001018524616398517,
+   "pinned_turn_deg": 0.0,
+   "rig_vs_puppet_change_mm": 0.0010464817205714846,
+   "rig_vs_puppet_joint": "shin_L",
+   "anchor_off_mm": null,
+   "mesh_moved_mm": 0.001527278158927657,
+   "start": "hipsfk_keyed200_-",
+   "role": "hand_R",
+   "clamp_deg": 0.000172837859304725,
+   "clamp_joint": "farm_L",
+   "anchor_offset_mm": 0.0005461536548818887,
+   "other_frames_far_mm": 0.0012745720225953339
+  }
+ ],
+ "info": {
+  "diag": "nolimits",
+  "ver": "v3",
+  "code": "<work>/puppet-round/v3_kit/code",
+  "puppet_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "blender": "5.4.0 Alpha",
+  "map_sha256": "97485f04cf8b9aefe45c513045801525a7068e58c2b9158266b2ec7ed7037d51",
+  "height_m": 1.7879999428987503,
+  "K": 1.0
+ }
+}

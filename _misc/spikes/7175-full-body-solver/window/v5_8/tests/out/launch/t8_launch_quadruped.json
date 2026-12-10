@@ -1,0 +1,76 @@
+{
+ "name": "quadruped",
+ "steps": {
+  "joint_drag_undo": {
+   "joint": "DEF-spine.011.tip",
+   "moved_mm": 149.4,
+   "first_step_mm": 4.19,
+   "root_slip_mm": 0.01,
+   "channels_after_undo_diff": 0.0
+  },
+  "skin_drag_modes": {
+   "DEF-spine.011 auto": {
+    "kind": "rot",
+    "turned_deg": 13.6,
+    "pops": 0,
+    "root_moved_mm": 0.0,
+    "max_joint_moved_mm": 73.5
+   },
+   "DEF-spine.011 twist": {
+    "kind": "rot",
+    "turned_deg": -28.3,
+    "pops": 0,
+    "root_moved_mm": 0.0,
+    "max_joint_moved_mm": 0.0
+   },
+   "DEF-spine.011 trackball": {
+    "kind": "rot",
+    "turned_deg": 28.4,
+    "pops": 0,
+    "root_moved_mm": 0.0,
+    "max_joint_moved_mm": 104.5
+   }
+  },
+  "ranged_pin_hold_remove": {
+   "pinned": "DEF-spine.011.tip",
+   "slide_before_mm": 150.0,
+   "offer": {
+    "kind": "noik",
+    "blocked": null,
+    "word": "chain",
+    "auto_held": null
+   },
+   "method_used": "HOLDER",
+   "message": "DEF-spine 011 tip: holder PuppetHold_DEF-spine.011.tip, IK constraint on DEF-spine.011 (chain of 2)",
+   "slide_after_mm": 0.0,
+   "outside_range_pm4_change_mm": 0.0,
+   "end_steps_mm": [
+    0.0,
+    37.9,
+    65.0,
+    63.5,
+    33.6,
+    8.4,
+    6.3
+   ],
+   "anim_end_steps_mm": [
+    15.2,
+    14.3,
+    13.2,
+    11.9,
+    10.3,
+    8.4,
+    6.3
+   ],
+   "per_after_apply": {
+    "DEF-spine.011.tip": [
+     "HOLDER",
+     "DEF-spine 011 tip: holder PuppetHold_DEF-spine.011.tip, IK constraint on DEF-spine.011 (chain of 2)"
+    ]
+   },
+   "curves_differing_after_remove": 0,
+   "differing": [],
+   "holder_objects_left": 0
+  }
+ }
+}

@@ -1,0 +1,162 @@
+{
+ "kind": "plain",
+ "blend": 4,
+ "a": 6,
+ "b": 16,
+ "methods": {
+  "HOLDER": {
+   "per": {
+    "mixamorig:LeftFoot": [
+     "HOLDER",
+     "LeftFoot: holder PuppetHold_mixamorig_LeftFoot, IK constraint on mixamorig:LeftLeg (chain of 2)"
+    ],
+    "mixamorig:RightFoot": [
+     "HOLDER",
+     "RightFoot: holder PuppetHold_mixamorig_RightFoot, IK constraint on mixamorig:RightLeg (chain of 2)"
+    ]
+   },
+   "keys_written": 448,
+   "slide_in_range_mm": 0.001,
+   "outside_range_pm_blend_max_change_mm": 0.0,
+   "ends": {
+    "start": {
+     "frames": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "step_mm": [
+      1.4,
+      4.0,
+      6.4,
+      8.6,
+      10.5,
+      0.0
+     ],
+     "anim_step_mm": [
+      1.4,
+      4.0,
+      6.4,
+      8.6,
+      10.5,
+      12.3
+     ],
+     "max_step": 10.5,
+     "max_anim_step": 12.3
+    },
+    "end": {
+     "frames": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+     ],
+     "step_mm": [
+      0.0,
+      55.9,
+      89.1,
+      69.7,
+      33.9,
+      17.1,
+      16.2
+     ],
+     "anim_step_mm": [
+      19.6,
+      19.4,
+      19.1,
+      18.6,
+      17.9,
+      17.1,
+      16.2
+     ],
+     "max_step": 89.1,
+     "max_anim_step": 19.6
+    }
+   },
+   "playback_without_tool_mm": 0.0
+  },
+  "BAKE": {
+   "per": {
+    "mixamorig:LeftFoot": [
+     "BAKE",
+     "LeftFoot: baked 19 frames"
+    ],
+    "mixamorig:RightFoot": [
+     "BAKE",
+     "RightFoot: baked 19 frames"
+    ]
+   },
+   "keys_written": 2090,
+   "slide_in_range_mm": 0.016,
+   "outside_range_pm_blend_max_change_mm": 0.0,
+   "ends": {
+    "start": {
+     "frames": [
+      2,
+      3,
+      4,
+      5,
+      6,
+      7
+     ],
+     "step_mm": [
+      1.4,
+      10.3,
+      9.5,
+      7.0,
+      2.6,
+      0.0
+     ],
+     "anim_step_mm": [
+      1.4,
+      4.0,
+      6.4,
+      8.6,
+      10.5,
+      12.3
+     ],
+     "max_step": 10.3,
+     "max_anim_step": 12.3
+    },
+    "end": {
+     "frames": [
+      16,
+      17,
+      18,
+      19,
+      20,
+      21,
+      22
+     ],
+     "step_mm": [
+      0.0,
+      64.5,
+      67.3,
+      64.3,
+      56.5,
+      17.1,
+      16.2
+     ],
+     "anim_step_mm": [
+      19.6,
+      19.4,
+      19.1,
+      18.6,
+      17.9,
+      17.1,
+      16.2
+     ],
+     "max_step": 67.3,
+     "max_anim_step": 19.6
+    }
+   },
+   "playback_without_tool_mm": 0.0
+  }
+ }
+}

@@ -1,0 +1,37 @@
+{
+ "subject": "C2",
+ "scripts_in_file": 0,
+ "joints_max_diff_mm": 0.0,
+ "mesh_max_diff_mm": 0.0,
+ "key_frames_joint_diff_mm": [
+  0.0,
+  0.0
+ ],
+ "joints_diff_by_frame_mm": [
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0,
+  0.0
+ ],
+ "back_to_1_mm": 0.0,
+ "back_to_21_mm": 0.0,
+ "drivers": 0,
+ "constraints": 0
+}

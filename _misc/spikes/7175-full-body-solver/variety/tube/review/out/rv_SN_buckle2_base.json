@@ -1,0 +1,99 @@
+{
+ "subject": "SN",
+ "map": "SN",
+ "solver_section": {},
+ "skw": {},
+ "env": null,
+ "code": "<work>/kit/v5_3/code",
+ "tests": {
+  "buckle2": {
+   "shapes_apart_mm": {
+    "none": 0.0,
+    "side+": 1015.6,
+    "side-": 1015.7
+   },
+   "session_cost": {
+    "none": 0.3284522454711988,
+    "side+": 0.17055879730996915,
+    "side-": 0.17055080354331859
+   },
+   "resolve": {
+    "none": {
+     "cost": 0.3284522454711988,
+     "moved_from_start_mm": 0.0,
+     "vs_none_mm": 0.0,
+     "vs_side_mm": 1015.6
+    },
+    "side+": {
+     "cost": 0.17054540366883753,
+     "moved_from_start_mm": 3.13,
+     "vs_none_mm": 1015.7,
+     "vs_side_mm": 3.1
+    },
+    "side-": {
+     "cost": 0.17054447184900043,
+     "moved_from_start_mm": 2.15,
+     "vs_none_mm": 1015.7,
+     "vs_side_mm": 5.9
+    },
+    "cold": {
+     "cost": 0.3284522454264581,
+     "moved_from_start_mm": null,
+     "vs_none_mm": 0.0,
+     "vs_side_mm": 1015.6
+    }
+   },
+   "side+_vs_mirror_of_none_mm": {
+    "through_up": 293.4,
+    "through_side": 1015.6
+   },
+   "mid_offsets_up_side_mm": {
+    "none": [
+     [
+      225.0,
+      0.0
+     ],
+     [
+      -15.0,
+      0.0
+     ],
+     [
+      -388.0,
+      0.0
+     ]
+    ],
+    "side+": [
+     [
+      304.0,
+      1.0
+     ],
+     [
+      501.0,
+      4.0
+     ],
+     [
+      618.0,
+      4.0
+     ]
+    ],
+    "side-": [
+     [
+      304.0,
+      -1.0
+     ],
+     [
+      501.0,
+      -3.0
+     ],
+     [
+      618.0,
+      -3.0
+     ]
+    ]
+   }
+  }
+ },
+ "seconds": {
+  "buckle2": 2.0
+ }
+}

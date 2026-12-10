@@ -1,0 +1,141 @@
+{
+ "kind": "rigify",
+ "ver": "v51",
+ "code": "<work>/kit/v5_1/code",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "d74950351149b2bd",
+ "solver_sha": "c97d0d9a9d557bbd",
+ "harm52": {
+  "touch": [
+   {
+    "dragged": "RightHandTip",
+    "pins": [],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "touch": true
+   },
+   {
+    "dragged": "RightHandTip",
+    "pins": [
+     "Hips"
+    ],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "touch": true
+   },
+   {
+    "dragged": "Hips",
+    "pins": [
+     "footL",
+     "footR"
+    ],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "touch": true
+   },
+   {
+    "dragged": "HeadTop",
+    "pins": [
+     "footL",
+     "footR"
+    ],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "touch": true
+   },
+   {
+    "dragged": "LeftFoot",
+    "pins": [],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "touch": true
+   }
+  ],
+  "cancel_repeat": [
+   {
+    "dragged": "RightHandTip",
+    "pins": [
+     "Hips"
+    ],
+    "cancel_while_pending": false,
+    "cancel_mesh_mm": 0.0,
+    "repeat2_vs_1_mm": 0.0,
+    "repeat3_vs_1_mm": 0.0
+   },
+   {
+    "dragged": "RightHandTip",
+    "pins": [],
+    "cancel_while_pending": false,
+    "cancel_mesh_mm": 0.0,
+    "repeat2_vs_1_mm": 0.0,
+    "repeat3_vs_1_mm": 0.0
+   },
+   {
+    "dragged": "Hips",
+    "pins": [
+     "footL",
+     "footR"
+    ],
+    "cancel_while_pending": false,
+    "cancel_mesh_mm": 0.0,
+    "repeat2_vs_1_mm": 0.0,
+    "repeat3_vs_1_mm": 0.0
+   }
+  ],
+  "keyed": [
+   {
+    "frame": 16,
+    "dragged": "RightHandTip",
+    "how": "timer",
+    "pending_at_release": false,
+    "keys": 0,
+    "at_drag_frame_mm": 0.0,
+    "keyed_frames_mm": {
+     "1": 0.0,
+     "11": 0.0,
+     "21": 0.0,
+     "31": 0.0
+    },
+    "after_last_key_max": 0.0
+   },
+   {
+    "frame": 16,
+    "dragged": "RightHandTip",
+    "how": "jump, release pending",
+    "pending_at_release": false,
+    "keys": 0,
+    "at_drag_frame_mm": 0.0,
+    "keyed_frames_mm": {
+     "1": 0.0,
+     "11": 0.0,
+     "21": 0.0,
+     "31": 0.0
+    },
+    "after_last_key_max": 0.0
+   },
+   {
+    "frame": 11,
+    "dragged": "Hips",
+    "how": "jump, release pending",
+    "pending_at_release": false,
+    "keys": 0,
+    "at_drag_frame_mm": 0.0,
+    "keyed_frames_mm": {
+     "1": 0.0,
+     "21": 0.0,
+     "31": 0.0
+    },
+    "after_last_key_max": 0.0
+   }
+  ]
+ },
+ "seconds": {
+  "harm52": 22.2
+ }
+}

@@ -1,0 +1,35 @@
+{
+ "bones": 46,
+ "deform": 46,
+ "constraints": 0,
+ "drivers": 0,
+ "verts": 590,
+ "vgroups": 45,
+ "fixes": [
+  "DEF-spine.004: no deform ancestor, parent set to None (twin of its ORG parent root)",
+  "DEF-spine: no deform ancestor, parent set to None (twin of its ORG parent ORG-spine)",
+  "DEF-pelvis.L: no deform ancestor, parent set to DEF-spine.005 (twin of its ORG parent ORG-pelvis.L)",
+  "DEF-pelvis.R: no deform ancestor, parent set to DEF-spine.005 (twin of its ORG parent ORG-pelvis.R)",
+  "DEF-thigh.L: no deform ancestor, parent set to DEF-spine.005 (twin of its ORG parent ORG-spine.005)",
+  "DEF-thigh.R: no deform ancestor, parent set to DEF-spine.005 (twin of its ORG parent ORG-spine.005)",
+  "DEF-shoulder.L: no deform ancestor, parent set to DEF-spine.008 (twin of its ORG parent ORG-shoulder.L)",
+  "DEF-front_thigh.L: no deform ancestor, parent set to DEF-shoulder.L (twin of its ORG parent ORG-shoulder.L)",
+  "DEF-shoulder.R: no deform ancestor, parent set to DEF-spine.008 (twin of its ORG parent ORG-shoulder.R)",
+  "DEF-front_thigh.R: no deform ancestor, parent set to DEF-shoulder.R (twin of its ORG parent ORG-shoulder.R)",
+  "DEF-breast.L: no deform ancestor, parent set to DEF-spine.008 (twin of its ORG parent ORG-breast.L)",
+  "DEF-breast.R: no deform ancestor, parent set to DEF-spine.008 (twin of its ORG parent ORG-breast.R)",
+  "tail chain flipped (head<->tail, roll 0) and re-parented: ['DEF-spine.003', 'DEF-spine.002', 'DEF-spine.001', 'DEF-spine'] grows out of DEF-spine.004"
+ ],
+ "roots": [
+  "DEF-spine.004"
+ ],
+ "rest_eval_vs_base_mm": 5.9604644775390625e-05,
+ "rest_eval_vs_source_mesh_coords_mm": 5.9604644775390625e-05,
+ "rest_eval_vs_source_rig_evaluated_mm": 0.006854534149169922,
+ "unweighted_verts": 0,
+ "bone_matrix_vs_source_max_mm_unflipped": 0.037550926208496094,
+ "bone_head_tail_vs_source_max_mm": 0.0,
+ "flipped_bones": 4,
+ "weight_diff_max": 0.0,
+ "moved_verts_when_front_thigh.L_rotated_45deg": 114
+}

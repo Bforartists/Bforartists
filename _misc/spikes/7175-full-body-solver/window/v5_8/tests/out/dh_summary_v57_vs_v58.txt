@@ -1,0 +1,6 @@
+six blind task sets (T01 T03 T05 T07 T09 T11, route A, deterministic simulated clock, kit v5.3 [= window v5.7] against kit v6 + patch [= window v5.8])
+rig      ver    drags  step ms med  slip max mm  jump max mm  miss med mm pops in reach worst pop mm
+plain    v5.7      19         4.50         0.21        164.6         1.71           10       16.2
+plain    v5.8      19         4.50         0.21        164.6         1.71           12       16.2
+rigify   v5.7      19         7.00         2.30        170.4         2.92            7       40.0
+rigify   v5.8      19         6.50         2.21        169.3         3.02            8       34.1

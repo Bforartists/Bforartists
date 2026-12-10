@@ -1,0 +1,408 @@
+{
+ "run": true,
+ "chains": [
+  {
+   "owner": "IK-M-Forearm.L",
+   "constraint": "Ik",
+   "use_stretch": true,
+   "chain": [
+    [
+     "IK-M-Forearm.L",
+     0.0
+    ],
+    [
+     "IK-M-UpperArm.L",
+     0.0
+    ]
+   ],
+   "can_change_length": false
+  },
+  {
+   "owner": "IK-M-Forearm.R",
+   "constraint": "Ik",
+   "use_stretch": true,
+   "chain": [
+    [
+     "IK-M-Forearm.R",
+     0.0
+    ],
+    [
+     "IK-M-UpperArm.R",
+     0.0
+    ]
+   ],
+   "can_change_length": false
+  },
+  {
+   "owner": "IK-M-Knee.L",
+   "constraint": "Ik",
+   "use_stretch": true,
+   "chain": [
+    [
+     "IK-M-Knee.L",
+     0.0
+    ],
+    [
+     "IK-M-Thigh.L",
+     0.0
+    ]
+   ],
+   "can_change_length": false
+  },
+  {
+   "owner": "IK-M-Knee.R",
+   "constraint": "Ik",
+   "use_stretch": true,
+   "chain": [
+    [
+     "IK-M-Knee.R",
+     0.0
+    ],
+    [
+     "IK-M-Thigh.R",
+     0.0
+    ]
+   ],
+   "can_change_length": false
+  }
+ ],
+ "any_can_change_length": false,
+ "how_off": "CloudRig: the IK constraints have use_stretch on, the chain bones ik_stretch 0, and the stretch is a Limit Distance on IK-M-Hand / IK-M-Foot driven by the Properties bone props ik_stretch_<limb> (0 = no stretch, as stored). Off = use_stretch false and the four props at 0.",
+ "animations": {
+  "moderate (targets moved up to 0.04 height)": {
+   "joints_mm_max": 0.0,
+   "worst_frame": 1,
+   "mesh_mm_max": 0.0,
+   "frames_changed_over_1mm": 0,
+   "frames": 30,
+   "restored_difference_mm": 0.0,
+   "per_frame": [
+    {
+     "frame": 1,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 2,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 3,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 4,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 5,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 6,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 7,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 8,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 9,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 10,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 11,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 12,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 13,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 14,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 15,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 16,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 17,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 18,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 19,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 20,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 21,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 22,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 23,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 24,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 25,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 26,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 27,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 28,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 29,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 30,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    }
+   ]
+  },
+  "large (targets moved up to 0.08 height)": {
+   "joints_mm_max": 0.0,
+   "worst_frame": 1,
+   "mesh_mm_max": 0.0,
+   "frames_changed_over_1mm": 0,
+   "frames": 30,
+   "restored_difference_mm": 0.0,
+   "per_frame": [
+    {
+     "frame": 1,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 2,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 3,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 4,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 5,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 6,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 7,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 8,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 9,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 10,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 11,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 12,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 13,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 14,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 15,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 16,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 17,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 18,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 19,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 20,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 21,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 22,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 23,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 24,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 25,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 26,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 27,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 28,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 29,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 30,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    }
+   ]
+  }
+ },
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rig_copy.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/puppet-round/v3_kit/code",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "rig_tests_py_sha256": "bbe5a33bc56a4c172068544000b3efd1aca71ac0d34b86325410745a6ea81fb9",
+  "map": "cloudrig__biped_light__T.json",
+  "map_sha256": "69706fafbcf306d6ae9f4875714144de1958b091fbf24f276014c99bac05d308",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

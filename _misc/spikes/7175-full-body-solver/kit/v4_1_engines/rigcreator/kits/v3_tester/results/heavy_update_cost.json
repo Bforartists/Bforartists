@@ -1,0 +1,76 @@
+{
+ "existing_modifiers": [
+  [
+   "Armature",
+   "ARMATURE",
+   true
+  ],
+  [
+   "Subdivision",
+   "SUBSURF",
+   false
+  ]
+ ],
+ "light": {
+  "verts": 666,
+  "update_ms_median": 6.229149999853689,
+  "update_ms_p95": 6.892204994801432,
+  "write_ms_median": 0.9804000001167879,
+  "modifiers": [
+   [
+    "Armature",
+    "ARMATURE"
+   ],
+   [
+    "Subdivision",
+    "SUBSURF"
+   ]
+  ]
+ },
+ "dense_L4": {
+  "verts": 169986,
+  "update_ms_median": 19.69259999896167,
+  "update_ms_p95": 21.33964499735157,
+  "write_ms_median": 1.1022000035154633,
+  "modifiers": [
+   [
+    "Armature",
+    "ARMATURE"
+   ]
+  ],
+  "removed_modifiers": [
+   [
+    "Subdivision",
+    "SUBSURF"
+   ]
+  ]
+ },
+ "dense_L5": {
+  "verts": 679938,
+  "update_ms_median": 56.718149993685074,
+  "update_ms_p95": 57.99132000101963,
+  "write_ms_median": 1.1543000000528991,
+  "modifiers": [
+   [
+    "Armature",
+    "ARMATURE"
+   ]
+  ],
+  "removed_modifiers": []
+ },
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rigcreator__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "defaults": {
+   "w_pin": 3000.0,
+   "w_drag": 30.0,
+   "orient_w": 3000.0,
+   "mu": 0.003,
+   "max_iter": 15
+  },
+  "default_preset": "press_e",
+  "options": {}
+ }
+}

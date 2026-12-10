@@ -1,0 +1,76 @@
+{
+ "name": "arp",
+ "steps": {
+  "joint_drag_undo": {
+   "joint": "toe_end_R",
+   "moved_mm": 150.0,
+   "first_step_mm": 4.2,
+   "root_slip_mm": 0.0,
+   "channels_after_undo_diff": 0.0
+  },
+  "skin_drag_modes": {
+   "hand_L auto": {
+    "kind": "rot",
+    "turned_deg": 22.3,
+    "pops": 0,
+    "root_moved_mm": 0.02,
+    "max_joint_moved_mm": 93.9
+   },
+   "hand_L twist": {
+    "kind": "rot",
+    "turned_deg": -0.0,
+    "pops": 0,
+    "root_moved_mm": 0.0,
+    "max_joint_moved_mm": 0.0
+   },
+   "hand_L trackball": {
+    "kind": "rot",
+    "turned_deg": 25.6,
+    "pops": 0,
+    "root_moved_mm": 0.0,
+    "max_joint_moved_mm": 37.7
+   }
+  },
+  "ranged_pin_hold_remove": {
+   "pinned": "hand_L",
+   "slide_before_mm": 150.0,
+   "offer": {
+    "kind": "fk",
+    "blocked": "a generated (Rigify) control rig: use the rig's IK or bake",
+    "word": "arm",
+    "auto_held": null
+   },
+   "method_used": "BAKE",
+   "message": "hand L: baked 19 frames",
+   "slide_after_mm": 0.03,
+   "outside_range_pm4_change_mm": 0.0,
+   "end_steps_mm": [
+    0.0,
+    65.1,
+    59.5,
+    47.2,
+    28.4,
+    8.4,
+    6.3
+   ],
+   "anim_end_steps_mm": [
+    15.2,
+    14.3,
+    13.2,
+    11.9,
+    10.3,
+    8.4,
+    6.3
+   ],
+   "per_after_apply": {
+    "hand_L": [
+     "BAKE",
+     "hand L: baked 19 frames"
+    ]
+   },
+   "curves_differing_after_remove": 0,
+   "differing": [],
+   "holder_objects_left": 0
+  }
+ }
+}

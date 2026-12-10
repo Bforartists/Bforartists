@@ -1,0 +1,30 @@
+{
+ "rest": {
+  "arm_gap_mm": 0.003829569322988391,
+  "rig_alone_target_moved_111_hand_miss_mm": 11.990176381108927
+ },
+ "body turn Y30": {
+  "arm_gap_mm": 34.83346939086914,
+  "rig_alone_target_moved_111_hand_miss_mm": 10.17839252788645
+ },
+ "body tilt X30": {
+  "arm_gap_mm": 49.70611572265625,
+  "rig_alone_target_moved_111_hand_miss_mm": 34.77086836754595
+ },
+ "body tilt (15,40,10)": {
+  "arm_gap_mm": 86.93508911132812,
+  "rig_alone_target_moved_111_hand_miss_mm": 32.55587820546489
+ },
+ "body turn Y90": {
+  "arm_gap_mm": 221.7830047607422,
+  "rig_alone_target_moved_111_hand_miss_mm": 38.288355745881354
+ },
+ "body roll Z90": {
+  "arm_gap_mm": 184.53900146484375,
+  "rig_alone_target_moved_111_hand_miss_mm": 33.08430241025452
+ },
+ "body X20 Y60": {
+  "arm_gap_mm": 272.6619567871094,
+  "rig_alone_target_moved_111_hand_miss_mm": 45.40776872237126
+ }
+}

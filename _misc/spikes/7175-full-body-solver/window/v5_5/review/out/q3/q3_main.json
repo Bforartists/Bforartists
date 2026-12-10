@@ -1,0 +1,168 @@
+{
+ "stage": "main",
+ "register_1": {
+  "undo": 1,
+  "redo": 1,
+  "load": 1,
+  "save": 1,
+  "dg": 1,
+  "timer": true,
+  "ready": true
+ },
+ "register_2": {
+  "undo": 1,
+  "redo": 1,
+  "load": 1,
+  "save": 1,
+  "dg": 1,
+  "timer": true,
+  "ready": true
+ },
+ "after_unregister": {
+  "undo": 0,
+  "redo": 0,
+  "load": 0,
+  "save": 0,
+  "dg": 0,
+  "timer": false,
+  "ready": false
+ },
+ "register_3": {
+  "undo": 1,
+  "redo": 1,
+  "load": 1,
+  "save": 1,
+  "dg": 1,
+  "timer": true,
+  "ready": true
+ },
+ "active_hidden": {
+  "META BIPED Light": true,
+  "RIG BIPED Light": false
+ },
+ "active_hidkeys": [
+  "META BIPED Light"
+ ],
+ "left_tool": {
+  "META BIPED Light": false,
+  "RIG BIPED Light": false
+ },
+ "left_tool_then_undo": {
+  "META BIPED Light": false,
+  "RIG BIPED Light": false
+ },
+ "left_tool_then_undo_hidkeys": [],
+ "left_tool_then_redo": {
+  "META BIPED Light": false,
+  "RIG BIPED Light": false
+ },
+ "back_in_tool": {
+  "META BIPED Light": true,
+  "RIG BIPED Light": false
+ },
+ "active_then_2_undo": {
+  "META BIPED Light": true,
+  "RIG BIPED Light": false
+ },
+ "after_save_copy_session": {
+  "hidden": {
+   "META BIPED Light": false,
+   "RIG BIPED Light": false
+  },
+  "hidkeys": [],
+  "dirty": true
+ },
+ "after_save_copy_tick": {
+  "hidden": {
+   "META BIPED Light": true,
+   "RIG BIPED Light": false
+  },
+  "dirty": true
+ },
+ "after_plain_save": {
+  "hidden": {
+   "META BIPED Light": false,
+   "RIG BIPED Light": false
+  },
+  "dirty": true
+ },
+ "after_plain_save_tick": {
+  "hidden": {
+   "META BIPED Light": true,
+   "RIG BIPED Light": false
+  },
+  "dirty": true
+ },
+ "after_revert": {
+  "undo": 1,
+  "redo": 1,
+  "load": 1,
+  "save": 1,
+  "dg": 1,
+  "timer": true,
+  "ready": true,
+  "pins": [
+   "foot_L",
+   "foot_R"
+  ],
+  "hidden": {
+   "META BIPED Light": false,
+   "RIG BIPED Light": false
+  },
+  "hidkeys": []
+ },
+ "revert_then_drag_undo_pin_vs_rig_mm": 0.0,
+ "saveas_path": "<work>/window/v5_5\\review\\out\\q3\\q3_saveas.blend",
+ "saveas_then_revert": {
+  "undo": 1,
+  "redo": 1,
+  "load": 1,
+  "save": 1,
+  "dg": 1,
+  "timer": true,
+  "ready": false,
+  "filepath": "<work>/window/v5_5\\review\\out\\q3\\q3_saveas.blend",
+  "core_filepath": "<work>/window/v5_5\\review\\tmp\\q3_main\\rig.blend"
+ },
+ "other_file": {
+  "undo": 1,
+  "redo": 1,
+  "load": 1,
+  "save": 1,
+  "dg": 1,
+  "timer": true,
+  "ready": false,
+  "hidden": {
+   "PLAIN ARMATURE A": false
+  },
+  "hidkeys": []
+ },
+ "other_file_tick": {
+  "hidden": {
+   "PLAIN ARMATURE A": false
+  }
+ },
+ "back_to_first": {
+  "undo": 1,
+  "redo": 1,
+  "load": 1,
+  "save": 1,
+  "dg": 1,
+  "timer": true,
+  "ready": false,
+  "hidden": {
+   "META BIPED Light": false,
+   "RIG BIPED Light": false
+  },
+  "note": "ready False means the tool stays off in the first file until the launcher is run again"
+ },
+ "register_after_reopen": {
+  "undo": 1,
+  "redo": 1,
+  "load": 1,
+  "save": 1,
+  "dg": 1,
+  "timer": true,
+  "ready": true
+ }
+}

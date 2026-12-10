@@ -1,0 +1,80 @@
+[
+ {
+  "map": "nhh",
+  "case": "X05 bow head fwd350 down300, feet pinned",
+  "miss_mm": 2.9,
+  "hips_moved_mm": 55.2,
+  "spine_bend_deg": 11.4,
+  "neck_head_bend_deg": 58.6,
+  "chest_line_tilt_deg": 3.8,
+  "pelvis_tilt_deg": 0.5,
+  "worst_step_jump_mm": 23.2,
+  "worst_joint": "shin_R",
+  "hands_moved_mm": 0.7
+ },
+ {
+  "map": "nhh",
+  "case": "X05b deep bow head fwd500 down700, feet pinned",
+  "miss_mm": 4.6,
+  "hips_moved_mm": 63.3,
+  "spine_bend_deg": 66.4,
+  "neck_head_bend_deg": 72.5,
+  "chest_line_tilt_deg": 24.0,
+  "pelvis_tilt_deg": 1.7,
+  "worst_step_jump_mm": 27.0,
+  "worst_joint": "shin_R",
+  "hands_moved_mm": 208.6
+ },
+ {
+  "map": "nhh",
+  "case": "X06 chest sideways 150, feet+hips pinned",
+  "miss_mm": 148.5,
+  "hips_moved_mm": 0.9,
+  "spine_bend_deg": 0.0,
+  "neck_head_bend_deg": 0.0,
+  "chest_line_tilt_deg": 0.1,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 0.2,
+  "worst_joint": "head_end",
+  "hands_moved_mm": 1.7
+ },
+ {
+  "map": "nhh",
+  "case": "T12 head down fwd100 down120, feet+hips pinned",
+  "miss_mm": 18.5,
+  "hips_moved_mm": 0.2,
+  "spine_bend_deg": 42.5,
+  "neck_head_bend_deg": 63.7,
+  "chest_line_tilt_deg": 14.7,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 37.1,
+  "worst_joint": "head",
+  "hands_moved_mm": 21.3
+ },
+ {
+  "map": "nhh",
+  "case": "T11c chest forward 200, feet pinned",
+  "miss_mm": 8.5,
+  "hips_moved_mm": 185.3,
+  "spine_bend_deg": 0.3,
+  "neck_head_bend_deg": 0.0,
+  "chest_line_tilt_deg": 2.0,
+  "pelvis_tilt_deg": 3.0,
+  "worst_step_jump_mm": 13.9,
+  "worst_joint": "shin_L",
+  "hands_moved_mm": 198.4
+ },
+ {
+  "map": "nhh",
+  "case": "TW twist: L shoulder back 150, feet+hips pinned",
+  "miss_mm": 2.1,
+  "hips_moved_mm": 0.0,
+  "spine_bend_deg": 12.7,
+  "neck_head_bend_deg": 10.9,
+  "chest_line_tilt_deg": 5.1,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 10.6,
+  "worst_joint": "hand_end_L",
+  "hands_moved_mm": 148.2
+ }
+]

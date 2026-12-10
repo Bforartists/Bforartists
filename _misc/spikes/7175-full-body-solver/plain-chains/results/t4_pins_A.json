@@ -1,0 +1,747 @@
+{
+ "subject": "A",
+ "jobs": {
+  "pin one foot, drag other hand": {
+   "dragged": "mixamorig:RightHand.tip",
+   "pinned_parts": [
+    "footL"
+   ],
+   "rows": [
+    {
+     "puppet_miss_mm": 0.4348345053777254,
+     "puppet_pin_max_mm": 0.0021944529154390604,
+     "ms_per_move": 12.071659999007048,
+     "iters": 13.233333333333333,
+     "rig_miss_mm": 0.4347135586148187,
+     "fit_joint_mm": 0.0003428287921673803,
+     "fit_angle_deg": 0.01792155961068986,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.002020118312534505
+    },
+    {
+     "puppet_miss_mm": 0.2843981730644499,
+     "puppet_pin_max_mm": 0.0017672451774149414,
+     "ms_per_move": 11.897289999372637,
+     "iters": 12.866666666666667,
+     "rig_miss_mm": 0.2842887311663761,
+     "fit_joint_mm": 0.0017874228837911688,
+     "fit_angle_deg": 0.01195332728433977,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.002147280077777351
+    },
+    {
+     "puppet_miss_mm": 0.30923937059247686,
+     "puppet_pin_max_mm": 0.03762572165292485,
+     "ms_per_move": 12.292116666018652,
+     "iters": 13.233333333333333,
+     "rig_miss_mm": 0.3093115078752357,
+     "fit_joint_mm": 0.00260559525504867,
+     "fit_angle_deg": 0.013441466226608578,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0030956064050117185
+    },
+    {
+     "puppet_miss_mm": 0.31761957736934815,
+     "puppet_pin_max_mm": 0.002510797585074995,
+     "ms_per_move": 11.88774666613123,
+     "iters": 12.8,
+     "rig_miss_mm": 0.31763620220842065,
+     "fit_joint_mm": 0.001678850298382664,
+     "fit_angle_deg": 0.013575491246943978,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0023494926291882843
+    },
+    {
+     "puppet_miss_mm": 0.18266524819362429,
+     "puppet_pin_max_mm": 0.0014301466587146499,
+     "ms_per_move": 9.310376667417586,
+     "iters": 9.9,
+     "rig_miss_mm": 0.18279760114168853,
+     "fit_joint_mm": 0.0007298811857230322,
+     "fit_angle_deg": 0.010096278381865765,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0016092574985649725
+    },
+    {
+     "puppet_miss_mm": 0.37195164627299643,
+     "puppet_pin_max_mm": 0.0019317239296433874,
+     "ms_per_move": 11.85786333468665,
+     "iters": 12.866666666666667,
+     "rig_miss_mm": 0.37189095565947283,
+     "fit_joint_mm": 0.0014660716343504049,
+     "fit_angle_deg": 0.01365155118269619,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.002577874642485576
+    },
+    {
+     "puppet_miss_mm": 0.06226281533823181,
+     "puppet_pin_max_mm": 0.0011452742219001041,
+     "ms_per_move": 4.9044900011116015,
+     "iters": 5.1,
+     "rig_miss_mm": 0.06224472411876578,
+     "fit_joint_mm": 0.00026121277152016067,
+     "fit_angle_deg": 0.016358900391912966,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0012044388382672078
+    },
+    {
+     "puppet_miss_mm": 0.3445577900775936,
+     "puppet_pin_max_mm": 0.005739421202816352,
+     "ms_per_move": 12.142119998558579,
+     "iters": 12.933333333333334,
+     "rig_miss_mm": 0.344598075706567,
+     "fit_joint_mm": 0.002073836274389177,
+     "fit_angle_deg": 0.0,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.003711256774126481
+    },
+    {
+     "puppet_miss_mm": 0.25224568972645595,
+     "puppet_pin_max_mm": 0.0027390985748027125,
+     "ms_per_move": 12.141866667661816,
+     "iters": 12.733333333333333,
+     "rig_miss_mm": 0.2523601329561775,
+     "fit_joint_mm": 0.0004706451234631607,
+     "fit_angle_deg": 0.006396028506997033,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.002699126430456765
+    },
+    {
+     "puppet_miss_mm": 0.5003404301512404,
+     "puppet_pin_max_mm": 0.0020593892332734765,
+     "ms_per_move": 12.48025666718604,
+     "iters": 13.333333333333334,
+     "rig_miss_mm": 0.5001540424885383,
+     "fit_joint_mm": 0.00221645766546765,
+     "fit_angle_deg": 0.015546205587110923,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.002102255615264987
+    },
+    {
+     "puppet_miss_mm": 0.3115549231889496,
+     "puppet_pin_max_mm": 0.0018419646574042252,
+     "ms_per_move": 12.407813334236076,
+     "iters": 13.333333333333334,
+     "rig_miss_mm": 0.31174428886337585,
+     "fit_joint_mm": 0.002209547732985227,
+     "fit_angle_deg": 0.015580294095513224,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.002101546672567954
+    },
+    {
+     "puppet_miss_mm": 0.4089326061051562,
+     "puppet_pin_max_mm": 0.062489266897735866,
+     "ms_per_move": 12.464873333616802,
+     "iters": 13.333333333333334,
+     "rig_miss_mm": 0.4089125196187016,
+     "fit_joint_mm": 0.002621392623633161,
+     "fit_angle_deg": 0.012230328574445682,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.002421164296494356
+    }
+   ],
+   "summary": {
+    "puppet_miss_mm": {
+     "max": 0.5003404301512404,
+     "median": 0.3145872502791489,
+     "mean": 0.3150502312881874,
+     "n": 12
+    },
+    "rig_miss_mm": {
+     "max": 0.5001540424885383,
+     "median": 0.31469024553589825,
+     "mean": 0.3150543617015115,
+     "n": 12
+    },
+    "puppet_pin_max_mm": {
+     "max": 0.062489266897735866,
+     "median": 0.0021269210743562685,
+     "mean": 0.010289541892262052,
+     "n": 12
+    },
+    "rig_pin_move_mm": {
+     "max": 0.003711256774126481,
+     "median": 0.0022483863534828175,
+     "mean": 0.0023366181827283463,
+     "n": 12
+    },
+    "fit_joint_mm": {
+     "max": 0.002621392623633161,
+     "median": 0.0017331365910869165,
+     "mean": 0.001538645186743488,
+     "n": 12
+    }
+   },
+   "n_miss_over_5mm": 0
+  },
+  "pin one foot, drag hips": {
+   "dragged": "mixamorig:Hips",
+   "pinned_parts": [
+    "footL"
+   ],
+   "rows": [
+    {
+     "puppet_miss_mm": 0.46960204246133497,
+     "puppet_pin_max_mm": 0.002362351984801824,
+     "ms_per_move": 4.224159999284893,
+     "iters": 4.266666666666667,
+     "rig_miss_mm": 0.4695868170469262,
+     "fit_joint_mm": 0.00019838750313954683,
+     "fit_angle_deg": 0.019780947187490787,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0023694083636310133
+    },
+    {
+     "puppet_miss_mm": 0.6099381628277597,
+     "puppet_pin_max_mm": 0.0030594245710962023,
+     "ms_per_move": 3.7284999993668557,
+     "iters": 3.8666666666666667,
+     "rig_miss_mm": 0.6099014834471675,
+     "fit_joint_mm": 0.0004991528614727163,
+     "fit_angle_deg": 0.019778400978003645,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.003224230144895282
+    },
+    {
+     "puppet_miss_mm": 0.3605621457513957,
+     "puppet_pin_max_mm": 0.001976595106267137,
+     "ms_per_move": 4.082750002756559,
+     "iters": 4.133333333333334,
+     "rig_miss_mm": 0.3606102860186673,
+     "fit_joint_mm": 0.000526206843941404,
+     "fit_angle_deg": 0.019780596297932655,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0018239471739305614
+    },
+    {
+     "puppet_miss_mm": 0.454117048863153,
+     "puppet_pin_max_mm": 0.002296621224795003,
+     "ms_per_move": 3.7842833344863416,
+     "iters": 3.7666666666666666,
+     "rig_miss_mm": 0.45416687907508063,
+     "fit_joint_mm": 0.0006018455520754773,
+     "fit_angle_deg": 0.01978016628206651,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0023351843395111945
+    },
+    {
+     "puppet_miss_mm": 0.6192506423996625,
+     "puppet_pin_max_mm": 0.0031117345103596926,
+     "ms_per_move": 3.7320399996436513,
+     "iters": 3.8333333333333335,
+     "rig_miss_mm": 0.6192728144682718,
+     "fit_joint_mm": 0.0006452863300958145,
+     "fit_angle_deg": 0.019778561516958067,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0031600042576999427
+    },
+    {
+     "puppet_miss_mm": 0.6578427355412038,
+     "puppet_pin_max_mm": 0.003290192478522412,
+     "ms_per_move": 3.8040466659973995,
+     "iters": 3.933333333333333,
+     "rig_miss_mm": 0.6578261311568693,
+     "fit_joint_mm": 0.000728515470507187,
+     "fit_angle_deg": 0.019777351029957282,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.00343271755761166
+    },
+    {
+     "puppet_miss_mm": 0.672521964883674,
+     "puppet_pin_max_mm": 0.0033587968699467243,
+     "ms_per_move": 3.720066665846389,
+     "iters": 3.8,
+     "rig_miss_mm": 0.6725135821851472,
+     "fit_joint_mm": 0.000833518082159434,
+     "fit_angle_deg": 0.019777289995037296,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0034642956517514853
+    },
+    {
+     "puppet_miss_mm": 0.6124322767734973,
+     "puppet_pin_max_mm": 0.003069702501907965,
+     "ms_per_move": 3.724249998049345,
+     "iters": 3.8333333333333335,
+     "rig_miss_mm": 0.6124104213124275,
+     "fit_joint_mm": 0.0004445453109800064,
+     "fit_angle_deg": 0.019778063090106573,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.003206049522817516
+    },
+    {
+     "puppet_miss_mm": 0.29057113999092093,
+     "puppet_pin_max_mm": 0.0017029258789930768,
+     "ms_per_move": 4.122356667843026,
+     "iters": 4.266666666666667,
+     "rig_miss_mm": 0.2905410059911423,
+     "fit_joint_mm": 0.0005507976043471742,
+     "fit_angle_deg": 0.019781886031507035,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0017252569079609554
+    },
+    {
+     "puppet_miss_mm": 0.6099361442620816,
+     "puppet_pin_max_mm": 0.0030602940756912834,
+     "ms_per_move": 3.7691666676740474,
+     "iters": 3.9,
+     "rig_miss_mm": 0.6099205441895797,
+     "fit_joint_mm": 0.0004709557430355634,
+     "fit_angle_deg": 0.019779219027576764,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0031050026469253986
+    },
+    {
+     "puppet_miss_mm": 0.596868526774937,
+     "puppet_pin_max_mm": 0.002994343009099833,
+     "ms_per_move": 3.8029366682167165,
+     "iters": 3.8333333333333335,
+     "rig_miss_mm": 0.5968724695386523,
+     "fit_joint_mm": 0.0004006814956740442,
+     "fit_angle_deg": 0.01978009327904462,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.003114677435200701
+    },
+    {
+     "puppet_miss_mm": 0.48946098868056154,
+     "puppet_pin_max_mm": 0.0024657951614008794,
+     "ms_per_move": 4.251699999925525,
+     "iters": 4.266666666666667,
+     "rig_miss_mm": 0.4894436506280072,
+     "fit_joint_mm": 0.00022766979138485557,
+     "fit_angle_deg": 0.019780035937764288,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.002505601149015153
+    }
+   ],
+   "summary": {
+    "puppet_miss_mm": {
+     "max": 0.672521964883674,
+     "median": 0.6034023355185093,
+     "mean": 0.5369253182675152,
+     "n": 12
+    },
+    "rig_miss_mm": {
+     "max": 0.6725135821851472,
+     "median": 0.6033869764929098,
+     "mean": 0.5369221737548282,
+     "n": 12
+    },
+    "puppet_pin_max_mm": {
+     "max": 0.0033587968699467243,
+     "median": 0.0030268837900980176,
+     "mean": 0.0027290647810735025,
+     "n": 12
+    },
+    "rig_pin_move_mm": {
+     "max": 0.0034642956517514853,
+     "median": 0.0031098400410630497,
+     "mean": 0.0027888645959125717,
+     "n": 12
+    },
+    "fit_joint_mm": {
+     "max": 0.000833518082159434,
+     "median": 0.0005126798527070602,
+     "mean": 0.0005106302157344353,
+     "n": 12
+    }
+   },
+   "n_miss_over_5mm": 0
+  },
+  "pin both feet, drag hand": {
+   "dragged": "mixamorig:LeftHand.tip",
+   "pinned_parts": [
+    "footL",
+    "footR"
+   ],
+   "rows": [
+    {
+     "puppet_miss_mm": 0.349015550676745,
+     "puppet_pin_max_mm": 0.003621336991606801,
+     "ms_per_move": 13.17573666650181,
+     "iters": 12.933333333333334,
+     "rig_miss_mm": 0.3491441377542982,
+     "fit_joint_mm": 0.001316999715036218,
+     "fit_angle_deg": 0.005123363551704528,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0022934963850792375
+    },
+    {
+     "puppet_miss_mm": 0.316315594592365,
+     "puppet_pin_max_mm": 0.0035773952599782426,
+     "ms_per_move": 12.99434666725574,
+     "iters": 12.766666666666667,
+     "rig_miss_mm": 0.3162918681529133,
+     "fit_joint_mm": 0.001303406988974046,
+     "fit_angle_deg": 0.012134656293576672,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0026708434955686855
+    },
+    {
+     "puppet_miss_mm": 0.4397677082596282,
+     "puppet_pin_max_mm": 0.004110834205435141,
+     "ms_per_move": 12.883799997507595,
+     "iters": 12.733333333333333,
+     "rig_miss_mm": 0.43980071786934555,
+     "fit_joint_mm": 0.0009925508886279007,
+     "fit_angle_deg": 0.017815979616630784,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.003789387558306498
+    },
+    {
+     "puppet_miss_mm": 0.520965750577162,
+     "puppet_pin_max_mm": 0.003929149806897454,
+     "ms_per_move": 13.129593334451783,
+     "iters": 13.033333333333333,
+     "rig_miss_mm": 0.5210375402944927,
+     "fit_joint_mm": 0.0002665622275049524,
+     "fit_angle_deg": 0.011071894669384729,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0027719289088038246
+    },
+    {
+     "puppet_miss_mm": 0.18135842419631712,
+     "puppet_pin_max_mm": 0.0025304005227747184,
+     "ms_per_move": 12.737593335138323,
+     "iters": 12.466666666666667,
+     "rig_miss_mm": 0.1814574172814131,
+     "fit_joint_mm": 0.0008988541554799208,
+     "fit_angle_deg": 0.00305447542173585,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0019382539002612213
+    },
+    {
+     "puppet_miss_mm": 0.4059787864690473,
+     "puppet_pin_max_mm": 0.0030005118340050174,
+     "ms_per_move": 12.784049999027047,
+     "iters": 12.433333333333334,
+     "rig_miss_mm": 0.406084071928398,
+     "fit_joint_mm": 0.0009622683877571777,
+     "fit_angle_deg": 0.022582825735245657,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0032683855186220506
+    },
+    {
+     "puppet_miss_mm": 0.36472416891953985,
+     "puppet_pin_max_mm": 0.002857448384748871,
+     "ms_per_move": 12.357989998417906,
+     "iters": 12.066666666666666,
+     "rig_miss_mm": 0.3647323959500998,
+     "fit_joint_mm": 0.000734219196845539,
+     "fit_angle_deg": 0.009529059662985244,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0029782199026155373
+    },
+    {
+     "puppet_miss_mm": 0.20343829870445693,
+     "puppet_pin_max_mm": 0.002221770347326511,
+     "ms_per_move": 9.723943333665375,
+     "iters": 9.6,
+     "rig_miss_mm": 0.2035127640935792,
+     "fit_joint_mm": 0.00023891195695093838,
+     "fit_angle_deg": 0.0,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.002150606733763406
+    },
+    {
+     "puppet_miss_mm": 0.3648128632476656,
+     "puppet_pin_max_mm": 0.0032421722579222935,
+     "ms_per_move": 12.84188999949644,
+     "iters": 12.433333333333334,
+     "rig_miss_mm": 0.3648928630491774,
+     "fit_joint_mm": 0.001309794692817159,
+     "fit_angle_deg": 0.021841501804383528,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.00363323343997319
+    },
+    {
+     "puppet_miss_mm": 0.1849844184806939,
+     "puppet_pin_max_mm": 0.001968036267395277,
+     "ms_per_move": 9.874606668502869,
+     "iters": 9.533333333333333,
+     "rig_miss_mm": 0.1849369604826881,
+     "fit_joint_mm": 0.00030205703464435406,
+     "fit_angle_deg": 0.008241731957340343,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0019181383728707128
+    },
+    {
+     "puppet_miss_mm": 0.29315527661428703,
+     "puppet_pin_max_mm": 0.0021771700016104995,
+     "ms_per_move": 11.676346666839285,
+     "iters": 11.233333333333333,
+     "rig_miss_mm": 0.2932082826658808,
+     "fit_joint_mm": 0.00033089482596069175,
+     "fit_angle_deg": 0.012917025799201107,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.002217061069493124
+    },
+    {
+     "puppet_miss_mm": 0.3611647865463465,
+     "puppet_pin_max_mm": 0.002661756463059663,
+     "ms_per_move": 12.325520000498122,
+     "iters": 11.966666666666667,
+     "rig_miss_mm": 0.36117289123345153,
+     "fit_joint_mm": 0.00015123262233001462,
+     "fit_angle_deg": 0.018659371237046776,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.002385943741868964
+    }
+   ],
+   "summary": {
+    "puppet_miss_mm": {
+     "max": 0.520965750577162,
+     "median": 0.35509016861154574,
+     "mean": 0.3321401356070212,
+     "n": 12
+    },
+    "rig_miss_mm": {
+     "max": 0.5210375402944927,
+     "median": 0.35515851449387487,
+     "mean": 0.3321893258963115,
+     "n": 12
+    },
+    "puppet_pin_max_mm": {
+     "max": 0.004110834205435141,
+     "median": 0.0029289801093769444,
+     "mean": 0.002991498528563374,
+     "n": 12
+    },
+    "rig_pin_move_mm": {
+     "max": 0.003789387558306498,
+     "median": 0.0025283936187188247,
+     "mean": 0.002667958252268871,
+     "n": 12
+    },
+    "fit_joint_mm": {
+     "max": 0.001316999715036218,
+     "median": 0.0008165366761627298,
+     "mean": 0.0007339793910774096,
+     "n": 12
+    }
+   },
+   "n_miss_over_5mm": 0
+  },
+  "pin both feet, drag hips": {
+   "dragged": "mixamorig:Hips",
+   "pinned_parts": [
+    "footL",
+    "footR"
+   ],
+   "rows": [
+    {
+     "puppet_miss_mm": 1.8227739772231568,
+     "puppet_pin_max_mm": 0.00460923350866223,
+     "ms_per_move": 4.938326666403252,
+     "iters": 4.6,
+     "rig_miss_mm": 1.8227622804550667,
+     "fit_joint_mm": 0.00022892289551340958,
+     "fit_angle_deg": 0.019779406720533056,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0045871655966122655
+    },
+    {
+     "puppet_miss_mm": 1.0696018273276944,
+     "puppet_pin_max_mm": 0.0026848878865728507,
+     "ms_per_move": 5.317666666329994,
+     "iters": 5.033333333333333,
+     "rig_miss_mm": 1.0695722904494063,
+     "fit_joint_mm": 0.0003654381848316145,
+     "fit_angle_deg": 0.019781200124811375,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0028021321861764316
+    },
+    {
+     "puppet_miss_mm": 1.331196073926423,
+     "puppet_pin_max_mm": 0.003336550867191423,
+     "ms_per_move": 4.745863333907134,
+     "iters": 4.466666666666667,
+     "rig_miss_mm": 1.331225795029828,
+     "fit_joint_mm": 0.0010301389027743352,
+     "fit_angle_deg": 0.019769594252851415,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.003386029146068311
+    },
+    {
+     "puppet_miss_mm": 1.2474554781932572,
+     "puppet_pin_max_mm": 0.003127740650920044,
+     "ms_per_move": 4.726476667565294,
+     "iters": 4.533333333333333,
+     "rig_miss_mm": 1.2474362804861172,
+     "fit_joint_mm": 0.0005640724933989611,
+     "fit_angle_deg": 0.01977745865145876,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.003254228720866449
+    },
+    {
+     "puppet_miss_mm": 2.884851288293327,
+     "puppet_pin_max_mm": 0.007302451175797334,
+     "ms_per_move": 5.0211166657391,
+     "iters": 4.733333333333333,
+     "rig_miss_mm": 2.8848631751599703,
+     "fit_joint_mm": 0.00020722108113450878,
+     "fit_angle_deg": 0.019776252667447473,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0072708736927088406
+    },
+    {
+     "puppet_miss_mm": 1.3013238062815544,
+     "puppet_pin_max_mm": 0.003258969453986815,
+     "ms_per_move": 4.622903334287305,
+     "iters": 4.3,
+     "rig_miss_mm": 1.3013045957811833,
+     "fit_joint_mm": 0.0007526504640229918,
+     "fit_angle_deg": 0.019774640249235764,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.003291411511925937
+    },
+    {
+     "puppet_miss_mm": 2.2654737076653224,
+     "puppet_pin_max_mm": 0.005731385261063411,
+     "ms_per_move": 6.585603332011185,
+     "iters": 6.233333333333333,
+     "rig_miss_mm": 2.265468600758566,
+     "fit_joint_mm": 0.000261185515738255,
+     "fit_angle_deg": 0.019776579823679877,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.005737085244466027
+    },
+    {
+     "puppet_miss_mm": 1.1973769902039157,
+     "puppet_pin_max_mm": 0.0030072290398275373,
+     "ms_per_move": 4.822573333027928,
+     "iters": 4.666666666666667,
+     "rig_miss_mm": 1.1973694424553245,
+     "fit_joint_mm": 0.00047983501847492365,
+     "fit_angle_deg": 0.019778182132858056,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.003109785789873327
+    },
+    {
+     "puppet_miss_mm": 1.036984959624076,
+     "puppet_pin_max_mm": 0.0026032894118772844,
+     "ms_per_move": 5.263899999166218,
+     "iters": 5.066666666666666,
+     "rig_miss_mm": 1.0369738228366996,
+     "fit_joint_mm": 0.0003390038970785722,
+     "fit_angle_deg": 0.019781411677274777,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0027404726574535767
+    },
+    {
+     "puppet_miss_mm": 1.0883835569523022,
+     "puppet_pin_max_mm": 0.0027420290699299832,
+     "ms_per_move": 5.158643334289081,
+     "iters": 4.9,
+     "rig_miss_mm": 1.0884032195654478,
+     "fit_joint_mm": 0.00042570373847868563,
+     "fit_angle_deg": 0.019779194225291643,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.00275207002677776
+    },
+    {
+     "puppet_miss_mm": 1.2161044027211392,
+     "puppet_pin_max_mm": 0.0030555639008856056,
+     "ms_per_move": 4.9152633315922385,
+     "iters": 4.666666666666667,
+     "rig_miss_mm": 1.2160680305027123,
+     "fit_joint_mm": 0.0005825316168749709,
+     "fit_angle_deg": 0.01977755211952048,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0031317668286713375
+    },
+    {
+     "puppet_miss_mm": 0.4857327962480535,
+     "puppet_pin_max_mm": 0.001300219762165482,
+     "ms_per_move": 4.920996666381446,
+     "iters": 4.6,
+     "rig_miss_mm": 0.4857421523946679,
+     "fit_joint_mm": 0.0003444479252613985,
+     "fit_angle_deg": 0.019782291064197773,
+     "fit_updates": 2,
+     "fit_settled": true,
+     "rig_pin_move_mm": 0.0013280137422630946
+    }
+   ],
+   "summary": {
+    "puppet_miss_mm": {
+     "max": 2.884851288293327,
+     "median": 1.2317799404571983,
+     "mean": 1.4122715720550187,
+     "n": 12
+    },
+    "rig_miss_mm": {
+     "max": 2.8848631751599703,
+     "median": 1.2317521554944149,
+     "mean": 1.4122658071562493,
+     "n": 12
+    },
+    "puppet_pin_max_mm": {
+     "max": 0.007302451175797334,
+     "median": 0.0030916522759028247,
+     "mean": 0.003563295832406667,
+     "n": 12
+    },
+    "rig_pin_move_mm": {
+     "max": 0.0072708736927088406,
+     "median": 0.0031929977747688935,
+     "mean": 0.0036159195953219462,
+     "n": 12
+    },
+    "fit_joint_mm": {
+     "max": 0.0010301389027743352,
+     "median": 0.0003955709616551501,
+     "mean": 0.0004650959777985522,
+     "n": 12
+    }
+   },
+   "n_miss_over_5mm": 0
+  }
+ }
+}

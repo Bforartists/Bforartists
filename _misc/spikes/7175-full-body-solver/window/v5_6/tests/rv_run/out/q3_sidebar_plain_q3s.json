@@ -1,0 +1,22 @@
+{
+ "long notes (>8 lines)": {
+  "sidebar_note_lines": 60,
+  "default_open": false,
+  "index_joint_switches": 2,
+  "index_pin_list": 18,
+  "index_notes_box": 27,
+  "notes_box_is_last": true,
+  "note_lines_drawn_when_default": 0,
+  "after_click_open=True: note lines drawn": 60
+ },
+ "short notes (<=8 lines)": {
+  "sidebar_note_lines": 1,
+  "default_open": true,
+  "index_joint_switches": 2,
+  "index_pin_list": 18,
+  "index_notes_box": 27,
+  "notes_box_is_last": true,
+  "note_lines_drawn_when_default": 1,
+  "after_click_open=False: note lines drawn": 0
+ }
+}

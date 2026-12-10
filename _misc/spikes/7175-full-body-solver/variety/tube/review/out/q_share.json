@@ -1,0 +1,43 @@
+{
+ "jacobian": [
+  {
+   "pose_amp_rad": 0.0,
+   "jac_max_abs_err": 0.0,
+   "jac_max": 0.9091,
+   "rel": 0.0
+  },
+  {
+   "pose_amp_rad": 0.2,
+   "jac_max_abs_err": 0.141662,
+   "jac_max": 0.9066,
+   "rel": 0.1563
+  },
+  {
+   "pose_amp_rad": 0.5,
+   "jac_max_abs_err": 0.570246,
+   "jac_max": 0.9035,
+   "rel": 0.6312
+  },
+  {
+   "pose_amp_rad": 1.0,
+   "jac_max_abs_err": 4300650.595654,
+   "jac_max": 4300651.3108,
+   "rel": 1.0
+  }
+ ],
+ "mu": 0.003,
+ "prior_weight_g3": 0.09,
+ "prior_weight_root": 0.9,
+ "share_w_map": 300.0,
+ "note": "share cost = share_w * sum |change - group mean|^2 (solve_puppet.py:260-264); posture prior = mu * k * |change|^2 (:228-237)",
+ "cost_even C": {
+  "prior": 0.030157,
+  "share_w300": 0.0,
+  "share_w1": 0.0
+ },
+ "cost_S": {
+  "prior": 0.030157,
+  "share_w300": 99.693,
+  "share_w1": 0.33231
+ }
+}

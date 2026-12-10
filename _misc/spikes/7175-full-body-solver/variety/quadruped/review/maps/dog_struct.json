@@ -1,0 +1,451 @@
+{
+ "tag": "dog",
+ "guesses": [
+  {
+   "item": "root",
+   "what": "DEF-spine.004 (biggest of 1 deform roots)",
+   "certain": true
+  },
+  {
+   "item": "twist halves",
+   "what": "12 merged: ['DEF-front_thigh.L.001 into DEF-front_thigh.L (bend 0.00 deg, lengths 0.066/0.066, joint before 11.9 deg, after 17.2 deg)', 'DEF-front_shin.L.001 into DEF-front_shin.L (bend 0.00 deg, lengths 0.091/0.091, joint before 17.2 deg, after 4.6 deg)', 'DEF-front_foot.L.001 into DEF-front_foot.L (bend 0.00 deg, lengths 0.068/0.068, joint before 4.6 deg, after 72.1 deg)', 'DEF-front_thigh.R.001 into DEF-front_thigh.R (bend 0.00 deg, lengths 0.066/0.066, joint before 11.9 deg, after 17.2 deg)', 'DEF-front_shin.R.001 into DEF-front_shin.R (bend 0.00 deg, lengths 0.091/0.091, joint before 17.2 deg, after 4.6 deg)', 'DEF-front_foot.R.001 into DEF-front_foot.R (bend 0.00 deg, lengths 0.068/0.068, joint before 4.6 deg, after 72.1 deg)', 'DEF-thigh.L.001 into DEF-thigh.L (bend 0.00 deg, lengths 0.073/0.073, joint before 65.8 deg, after 65.7 deg)', 'DEF-shin.L.001 into DEF-shin.L (bend 0.00 deg, lengths 0.103/0.103, joint before 65.7 deg, after 48.2 deg)', 'DEF-foot.L.001 into DEF-foot.L (bend 0.00 deg, lengths 0.063/0.063, joint before 48.2 deg, after 64.5 deg)', 'DEF-thigh.R.001 into DEF-thigh.R (bend 0.00 deg, lengths 0.073/0.073, joint before 65.8 deg, after 65.7 deg)', 'DEF-shin.R.001 into DEF-shin.R (bend 0.00 deg, lengths 0.103/0.103, joint before 65.7 deg, after 48.2 deg)', 'DEF-foot.R.001 into DEF-foot.R (bend 0.00 deg, lengths 0.063/0.063, joint before 48.2 deg, after 64.5 deg)']",
+   "certain": false,
+   "note": "rule R1: a zero-bend joint (< 0.2 deg) between two bent joints, equal halves, connected"
+  },
+  {
+   "item": "chest",
+   "what": "DEF-spine.008 (limb branches along the path: {'DEF-spine.004': 1, 'DEF-spine.005': 2, 'DEF-spine.008': 2})",
+   "certain": false,
+   "note": "rule R4: most limb branches, ties to the head end"
+  },
+  {
+   "item": "hind carrier",
+   "what": "DEF-spine.005",
+   "certain": false,
+   "note": "the path joint nearest the root where >= 2 limbs branch; the kit v5_3 has no slot for it (one carrier: the chest)"
+  },
+  {
+   "item": "marker bones folded",
+   "what": "{'DEF-pelvis.L': 'DEF-spine.005', 'DEF-pelvis.R': 'DEF-spine.005', 'DEF-breast.L': 'DEF-spine.008', 'DEF-breast.R': 'DEF-spine.008'}",
+   "certain": false,
+   "note": "rule R3: single leaf bones hanging from the trunk path; their vertices follow the parent joint"
+  },
+  {
+   "item": "branches",
+   "what": [
+    "DEF-spine.004 -> DEF-spine.003 (tail, 4 segments)",
+    "DEF-spine.005 -> DEF-thigh.L (limb, 4 segments)",
+    "DEF-spine.005 -> DEF-thigh.R (limb, 4 segments)",
+    "DEF-spine.008 -> DEF-shoulder.L (limb, 5 segments)",
+    "DEF-spine.008 -> DEF-shoulder.R (limb, 5 segments)"
+   ],
+   "certain": false,
+   "note": "rule R6: paired = limb, midline = tail"
+  },
+  {
+   "item": "joint classes",
+   "what": {
+    "end": [
+     "DEF-front_toe.L",
+     "DEF-front_toe.R",
+     "DEF-toe.L",
+     "DEF-toe.R"
+    ],
+    "girdle": [
+     "DEF-shoulder.L",
+     "DEF-shoulder.R"
+    ],
+    "head": [
+     "DEF-spine.011"
+    ],
+    "hinge": [
+     "DEF-foot.L",
+     "DEF-foot.R",
+     "DEF-front_foot.L",
+     "DEF-front_foot.R",
+     "DEF-front_shin.L",
+     "DEF-front_shin.R",
+     "DEF-shin.L",
+     "DEF-shin.R"
+    ],
+    "limb_root": [
+     "DEF-front_thigh.L",
+     "DEF-front_thigh.R",
+     "DEF-thigh.L",
+     "DEF-thigh.R"
+    ],
+    "neck": [
+     "DEF-spine.009",
+     "DEF-spine.010"
+    ],
+    "root": [
+     "DEF-spine.004"
+    ],
+    "spine": [
+     "DEF-spine.005",
+     "DEF-spine.006",
+     "DEF-spine.007",
+     "DEF-spine.008"
+    ],
+    "tail": [
+     "DEF-spine",
+     "DEF-spine.001",
+     "DEF-spine.002",
+     "DEF-spine.003"
+    ]
+   },
+   "certain": false,
+   "note": "rules R7, R8"
+  },
+  {
+   "item": "pins",
+   "what": "ground plane z=0 band 0.040 m, lowest vertex 0.000 m (on the ground); default pins ['foot:DEF-toe.L', 'foot:DEF-toe.R', 'foot:DEF-front_toe.L', 'foot:DEF-front_toe.R']",
+   "certain": false
+  },
+  {
+   "item": "size",
+   "what": "longest dimension 1.340 m, height 0.850 m -> K 1.000, scale_m 0.938",
+   "certain": false
+  }
+ ],
+ "auto2": {
+  "N": 36,
+  "dof": 77,
+  "K": 1.0,
+  "height": 0.85,
+  "scale": 0.938,
+  "root": "DEF-spine.004",
+  "top": "DEF-spine.008",
+  "g4": [
+   "DEF-spine.004"
+  ],
+  "g3": [
+   "DEF-spine.005",
+   "DEF-spine.006",
+   "DEF-spine.007",
+   "DEF-spine.008"
+  ],
+  "g2": [
+   "DEF-spine.009",
+   "DEF-spine.010",
+   "DEF-shoulder.L",
+   "DEF-shoulder.R"
+  ],
+  "trunk": [
+   "DEF-spine.004",
+   "DEF-spine.005",
+   "DEF-spine.006",
+   "DEF-spine.007",
+   "DEF-spine.008",
+   "DEF-spine.009",
+   "DEF-spine.010"
+  ],
+  "limbs": [
+   [
+    "DEF-front_thigh.L",
+    "DEF-front_shin.L",
+    "DEF-front_foot.L",
+    0.313
+   ],
+   [
+    "DEF-front_thigh.R",
+    "DEF-front_shin.R",
+    "DEF-front_foot.R",
+    0.313
+   ],
+   [
+    "DEF-thigh.L",
+    "DEF-shin.L",
+    "DEF-foot.L",
+    0.351
+   ],
+   [
+    "DEF-thigh.R",
+    "DEF-shin.R",
+    "DEF-foot.R",
+    0.351
+   ],
+   [
+    "DEF-spine.003",
+    "DEF-spine.002",
+    "DEF-spine.001",
+    0.185
+   ]
+  ],
+  "arm_roots": [
+   "DEF-front_thigh.L",
+   "DEF-front_thigh.R"
+  ],
+  "hinge": [
+   "DEF-front_shin.L",
+   "DEF-front_foot.L",
+   "DEF-front_shin.R",
+   "DEF-front_foot.R",
+   "DEF-shin.L",
+   "DEF-foot.L",
+   "DEF-shin.R",
+   "DEF-foot.R"
+  ],
+  "limited": [
+   "DEF-spine.005",
+   "DEF-spine.006",
+   "DEF-spine.007",
+   "DEF-spine.008",
+   "DEF-spine.009",
+   "DEF-spine.010",
+   "DEF-spine.011",
+   "DEF-shoulder.L",
+   "DEF-front_thigh.L",
+   "DEF-front_toe.L",
+   "DEF-shoulder.R",
+   "DEF-front_thigh.R",
+   "DEF-front_toe.R",
+   "DEF-thigh.L",
+   "DEF-toe.L",
+   "DEF-thigh.R",
+   "DEF-toe.R",
+   "DEF-spine.003",
+   "DEF-spine.002",
+   "DEF-spine.001",
+   "DEF-spine"
+  ],
+  "default_pins": [
+   "foot:DEF-toe.L",
+   "foot:DEF-toe.R",
+   "foot:DEF-front_toe.L",
+   "foot:DEF-front_toe.R"
+  ],
+  "hinge_range_deg": {
+   "DEF-front_shin.L": [
+    -132.8,
+    17.2,
+    -1
+   ],
+   "DEF-front_foot.L": [
+    -4.6,
+    145.4,
+    1
+   ],
+   "DEF-front_shin.R": [
+    -132.8,
+    17.2,
+    -1
+   ],
+   "DEF-front_foot.R": [
+    -4.6,
+    145.4,
+    1
+   ],
+   "DEF-shin.L": [
+    -65.7,
+    84.3,
+    1
+   ],
+   "DEF-foot.L": [
+    -101.8,
+    48.2,
+    -1
+   ],
+   "DEF-shin.R": [
+    -65.7,
+    84.3,
+    1
+   ],
+   "DEF-foot.R": [
+    -101.8,
+    48.2,
+    -1
+   ]
+  }
+ },
+ "auto1": {
+  "N": 56,
+  "dof": 141,
+  "K": 1.0,
+  "height": 0.85,
+  "scale": 0.8626,
+  "root": "DEF-spine.004",
+  "top": "DEF-spine.005",
+  "g4": [
+   "DEF-spine.004"
+  ],
+  "g3": [
+   "DEF-spine.005"
+  ],
+  "g2": [
+   "DEF-spine.006",
+   "DEF-pelvis.L",
+   "DEF-pelvis.R",
+   "DEF-thigh.L",
+   "DEF-thigh.R"
+  ],
+  "trunk": [
+   "DEF-spine.004",
+   "DEF-spine.005",
+   "DEF-spine.006"
+  ],
+  "limbs": [
+   [
+    "DEF-spine.007",
+    "DEF-spine.008",
+    "DEF-shoulder.L",
+    0.243
+   ],
+   [
+    "DEF-thigh.L.001",
+    "DEF-shin.L",
+    "DEF-shin.L.001",
+    0.176
+   ],
+   [
+    "DEF-thigh.R.001",
+    "DEF-shin.R",
+    "DEF-shin.R.001",
+    0.176
+   ],
+   [
+    "DEF-spine.003",
+    "DEF-spine.002",
+    "DEF-spine.001",
+    0.185
+   ]
+  ],
+  "arm_roots": [
+   "DEF-spine.007",
+   "DEF-thigh.L.001",
+   "DEF-thigh.R.001"
+  ],
+  "hinge": [],
+  "limited": [],
+  "default_pins": [],
+  "hinge_range_deg": {}
+ },
+ "auto2_extra": {
+  "path": [
+   "DEF-spine.004",
+   "DEF-spine.005",
+   "DEF-spine.006",
+   "DEF-spine.007",
+   "DEF-spine.008",
+   "DEF-spine.009",
+   "DEF-spine.010",
+   "DEF-spine.011"
+  ],
+  "chest": "DEF-spine.008",
+  "hind_carrier": "DEF-spine.005",
+  "neck": [
+   "DEF-spine.009",
+   "DEF-spine.010"
+  ],
+  "head": "DEF-spine.011",
+  "merged": {
+   "DEF-front_thigh.L.001": "DEF-front_thigh.L",
+   "DEF-front_shin.L.001": "DEF-front_shin.L",
+   "DEF-front_foot.L.001": "DEF-front_foot.L",
+   "DEF-front_thigh.R.001": "DEF-front_thigh.R",
+   "DEF-front_shin.R.001": "DEF-front_shin.R",
+   "DEF-front_foot.R.001": "DEF-front_foot.R",
+   "DEF-thigh.L.001": "DEF-thigh.L",
+   "DEF-shin.L.001": "DEF-shin.L",
+   "DEF-foot.L.001": "DEF-foot.L",
+   "DEF-thigh.R.001": "DEF-thigh.R",
+   "DEF-shin.R.001": "DEF-shin.R",
+   "DEF-foot.R.001": "DEF-foot.R"
+  },
+  "folded": {
+   "DEF-pelvis.L": "DEF-spine.005",
+   "DEF-pelvis.R": "DEF-spine.005",
+   "DEF-breast.L": "DEF-spine.008",
+   "DEF-breast.R": "DEF-spine.008"
+  },
+  "classes": {
+   "DEF-spine.004": "root",
+   "DEF-spine.005": "spine",
+   "DEF-spine.006": "spine",
+   "DEF-spine.007": "spine",
+   "DEF-spine.008": "spine",
+   "DEF-spine.009": "neck",
+   "DEF-spine.010": "neck",
+   "DEF-spine.011": "head",
+   "DEF-spine.003": "tail",
+   "DEF-spine.002": "tail",
+   "DEF-spine.001": "tail",
+   "DEF-spine": "tail",
+   "DEF-thigh.L": "limb_root",
+   "DEF-toe.L": "end",
+   "DEF-shin.L": "hinge",
+   "DEF-foot.L": "hinge",
+   "DEF-thigh.R": "limb_root",
+   "DEF-toe.R": "end",
+   "DEF-shin.R": "hinge",
+   "DEF-foot.R": "hinge",
+   "DEF-shoulder.L": "girdle",
+   "DEF-front_thigh.L": "limb_root",
+   "DEF-front_toe.L": "end",
+   "DEF-front_shin.L": "hinge",
+   "DEF-front_foot.L": "hinge",
+   "DEF-shoulder.R": "girdle",
+   "DEF-front_thigh.R": "limb_root",
+   "DEF-front_toe.R": "end",
+   "DEF-front_shin.R": "hinge",
+   "DEF-front_foot.R": "hinge"
+  },
+  "branches": [
+   [
+    "DEF-spine.004",
+    [
+     "DEF-spine.003",
+     "DEF-spine.002",
+     "DEF-spine.001",
+     "DEF-spine"
+    ],
+    "tail"
+   ],
+   [
+    "DEF-spine.005",
+    [
+     "DEF-thigh.L",
+     "DEF-shin.L",
+     "DEF-foot.L",
+     "DEF-toe.L"
+    ],
+    "limb"
+   ],
+   [
+    "DEF-spine.005",
+    [
+     "DEF-thigh.R",
+     "DEF-shin.R",
+     "DEF-foot.R",
+     "DEF-toe.R"
+    ],
+    "limb"
+   ],
+   [
+    "DEF-spine.008",
+    [
+     "DEF-shoulder.L",
+     "DEF-front_thigh.L",
+     "DEF-front_shin.L",
+     "DEF-front_foot.L",
+     "DEF-front_toe.L"
+    ],
+    "limb"
+   ],
+   [
+    "DEF-spine.008",
+    [
+     "DEF-shoulder.R",
+     "DEF-front_thigh.R",
+     "DEF-front_shin.R",
+     "DEF-front_foot.R",
+     "DEF-front_toe.R"
+    ],
+    "limb"
+   ]
+  ],
+  "K": 1.0,
+  "longest": 1.340000033378601,
+  "height": 0.8500000238418579
+ }
+}

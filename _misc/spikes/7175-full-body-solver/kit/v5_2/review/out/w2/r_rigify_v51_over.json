@@ -1,0 +1,822 @@
+{
+ "kind": "rigify",
+ "ver": "v51",
+ "code": "<work>/kit/v5_1/code",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "d74950351149b2bd",
+ "solver_sha": "c97d0d9a9d557bbd",
+ "overshoot": [
+  {
+   "direction": "fwd+up+out",
+   "fraction": 0.95,
+   "arm_len_mm": 590.0,
+   "overshoot_needed_2mm": 0,
+   "overshoot_needed_5mm": 0,
+   "best_mm": 0.17,
+   "probes": [
+    {
+     "over_mm": 0,
+     "hand_to_target_mm": 0.17,
+     "hand_to_mouse_mm": 0.17,
+     "along_mm": 0.03,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 2,
+     "hand_to_target_mm": 2.01,
+     "hand_to_mouse_mm": 0.16,
+     "along_mm": 2.0,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 5,
+     "hand_to_target_mm": 4.96,
+     "hand_to_mouse_mm": 0.17,
+     "along_mm": 4.96,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 10,
+     "hand_to_target_mm": 9.86,
+     "hand_to_mouse_mm": 0.22,
+     "along_mm": 9.86,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 15,
+     "hand_to_target_mm": 14.72,
+     "hand_to_mouse_mm": 0.33,
+     "along_mm": 14.72,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 20,
+     "hand_to_target_mm": 19.49,
+     "hand_to_mouse_mm": 0.54,
+     "along_mm": 19.49,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 30,
+     "hand_to_target_mm": 27.93,
+     "hand_to_mouse_mm": 2.08,
+     "along_mm": 27.93,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 40,
+     "hand_to_target_mm": 40.25,
+     "hand_to_mouse_mm": 0.28,
+     "along_mm": 40.25,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 60,
+     "hand_to_target_mm": 60.2,
+     "hand_to_mouse_mm": 0.23,
+     "along_mm": 60.2,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 80,
+     "hand_to_target_mm": 80.05,
+     "hand_to_mouse_mm": 0.11,
+     "along_mm": 80.05,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 120,
+     "hand_to_target_mm": 120.01,
+     "hand_to_mouse_mm": 0.05,
+     "along_mm": 120.01,
+     "chest_mm": 5.0
+    },
+    {
+     "over_mm": 160,
+     "hand_to_target_mm": 159.66,
+     "hand_to_mouse_mm": 0.34,
+     "along_mm": 159.66,
+     "chest_mm": 17.0
+    },
+    {
+     "over_mm": 240,
+     "hand_to_target_mm": 216.37,
+     "hand_to_mouse_mm": 24.67,
+     "along_mm": 216.27,
+     "chest_mm": 101.6
+    }
+   ]
+  },
+  {
+   "direction": "fwd+up+out",
+   "fraction": 1.0,
+   "arm_len_mm": 590.0,
+   "overshoot_needed_2mm": 0,
+   "overshoot_needed_5mm": 0,
+   "best_mm": 0.91,
+   "probes": [
+    {
+     "over_mm": 0,
+     "hand_to_target_mm": 1.9,
+     "hand_to_mouse_mm": 1.9,
+     "along_mm": -1.89,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 2,
+     "hand_to_target_mm": 0.91,
+     "hand_to_mouse_mm": 1.38,
+     "along_mm": 0.73,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 5,
+     "hand_to_target_mm": 7.87,
+     "hand_to_mouse_mm": 3.15,
+     "along_mm": 7.7,
+     "chest_mm": 10.5
+    },
+    {
+     "over_mm": 10,
+     "hand_to_target_mm": 10.26,
+     "hand_to_mouse_mm": 0.28,
+     "along_mm": 10.25,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 15,
+     "hand_to_target_mm": 15.24,
+     "hand_to_mouse_mm": 0.27,
+     "along_mm": 15.24,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 20,
+     "hand_to_target_mm": 20.23,
+     "hand_to_mouse_mm": 0.25,
+     "along_mm": 20.23,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 30,
+     "hand_to_target_mm": 30.2,
+     "hand_to_mouse_mm": 0.23,
+     "along_mm": 30.2,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 40,
+     "hand_to_target_mm": 40.17,
+     "hand_to_mouse_mm": 0.2,
+     "along_mm": 40.17,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 60,
+     "hand_to_target_mm": 59.53,
+     "hand_to_mouse_mm": 0.48,
+     "along_mm": 59.53,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 80,
+     "hand_to_target_mm": 80.06,
+     "hand_to_mouse_mm": 0.09,
+     "along_mm": 80.06,
+     "chest_mm": 5.1
+    },
+    {
+     "over_mm": 120,
+     "hand_to_target_mm": 119.77,
+     "hand_to_mouse_mm": 0.23,
+     "along_mm": 119.77,
+     "chest_mm": 12.7
+    },
+    {
+     "over_mm": 160,
+     "hand_to_target_mm": 158.92,
+     "hand_to_mouse_mm": 1.1,
+     "along_mm": 158.92,
+     "chest_mm": 34.4
+    },
+    {
+     "over_mm": 240,
+     "hand_to_target_mm": 196.62,
+     "hand_to_mouse_mm": 45.6,
+     "along_mm": 196.21,
+     "chest_mm": 149.2
+    }
+   ]
+  },
+  {
+   "direction": "fwd+up+out",
+   "fraction": 1.05,
+   "arm_len_mm": 590.0,
+   "overshoot_needed_2mm": 0,
+   "overshoot_needed_5mm": 0,
+   "best_mm": 0.23,
+   "probes": [
+    {
+     "over_mm": 0,
+     "hand_to_target_mm": 0.23,
+     "hand_to_mouse_mm": 0.23,
+     "along_mm": 0.2,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 2,
+     "hand_to_target_mm": 2.2,
+     "hand_to_mouse_mm": 0.22,
+     "along_mm": 2.2,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 5,
+     "hand_to_target_mm": 5.19,
+     "hand_to_mouse_mm": 0.22,
+     "along_mm": 5.19,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 10,
+     "hand_to_target_mm": 10.17,
+     "hand_to_mouse_mm": 0.2,
+     "along_mm": 10.17,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 15,
+     "hand_to_target_mm": 15.15,
+     "hand_to_mouse_mm": 0.18,
+     "along_mm": 15.15,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 20,
+     "hand_to_target_mm": 20.07,
+     "hand_to_mouse_mm": 0.12,
+     "along_mm": 20.07,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 30,
+     "hand_to_target_mm": 29.59,
+     "hand_to_mouse_mm": 0.42,
+     "along_mm": 29.59,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 40,
+     "hand_to_target_mm": 40.45,
+     "hand_to_mouse_mm": 0.97,
+     "along_mm": 40.44,
+     "chest_mm": 3.2
+    },
+    {
+     "over_mm": 60,
+     "hand_to_target_mm": 60.01,
+     "hand_to_mouse_mm": 0.05,
+     "along_mm": 60.01,
+     "chest_mm": 4.9
+    },
+    {
+     "over_mm": 80,
+     "hand_to_target_mm": 79.87,
+     "hand_to_mouse_mm": 0.13,
+     "along_mm": 79.87,
+     "chest_mm": 9.0
+    },
+    {
+     "over_mm": 120,
+     "hand_to_target_mm": 119.41,
+     "hand_to_mouse_mm": 0.6,
+     "along_mm": 119.41,
+     "chest_mm": 26.2
+    },
+    {
+     "over_mm": 160,
+     "hand_to_target_mm": 148.96,
+     "hand_to_mouse_mm": 11.49,
+     "along_mm": 148.93,
+     "chest_mm": 74.6
+    },
+    {
+     "over_mm": 240,
+     "hand_to_target_mm": 175.29,
+     "hand_to_mouse_mm": 68.38,
+     "along_mm": 174.27,
+     "chest_mm": 173.1
+    }
+   ]
+  },
+  {
+   "direction": "fwd+up+out",
+   "fraction": 1.15,
+   "arm_len_mm": 590.0,
+   "overshoot_needed_2mm": 0,
+   "overshoot_needed_5mm": 0,
+   "best_mm": 0.06,
+   "probes": [
+    {
+     "over_mm": 0,
+     "hand_to_target_mm": 0.06,
+     "hand_to_mouse_mm": 0.06,
+     "along_mm": 0.02,
+     "chest_mm": 4.9
+    },
+    {
+     "over_mm": 2,
+     "hand_to_target_mm": 2.01,
+     "hand_to_mouse_mm": 0.05,
+     "along_mm": 2.01,
+     "chest_mm": 5.0
+    },
+    {
+     "over_mm": 5,
+     "hand_to_target_mm": 4.99,
+     "hand_to_mouse_mm": 0.05,
+     "along_mm": 4.99,
+     "chest_mm": 5.3
+    },
+    {
+     "over_mm": 10,
+     "hand_to_target_mm": 9.96,
+     "hand_to_mouse_mm": 0.06,
+     "along_mm": 9.96,
+     "chest_mm": 6.1
+    },
+    {
+     "over_mm": 15,
+     "hand_to_target_mm": 14.92,
+     "hand_to_mouse_mm": 0.09,
+     "along_mm": 14.92,
+     "chest_mm": 7.2
+    },
+    {
+     "over_mm": 20,
+     "hand_to_target_mm": 19.88,
+     "hand_to_mouse_mm": 0.12,
+     "along_mm": 19.88,
+     "chest_mm": 8.6
+    },
+    {
+     "over_mm": 30,
+     "hand_to_target_mm": 29.79,
+     "hand_to_mouse_mm": 0.21,
+     "along_mm": 29.79,
+     "chest_mm": 12.1
+    },
+    {
+     "over_mm": 40,
+     "hand_to_target_mm": 39.68,
+     "hand_to_mouse_mm": 0.32,
+     "along_mm": 39.68,
+     "chest_mm": 16.2
+    },
+    {
+     "over_mm": 60,
+     "hand_to_target_mm": 59.43,
+     "hand_to_mouse_mm": 0.57,
+     "along_mm": 59.43,
+     "chest_mm": 25.6
+    },
+    {
+     "over_mm": 80,
+     "hand_to_target_mm": 78.16,
+     "hand_to_mouse_mm": 1.89,
+     "along_mm": 78.16,
+     "chest_mm": 42.9
+    },
+    {
+     "over_mm": 120,
+     "hand_to_target_mm": 97.03,
+     "hand_to_mouse_mm": 24.11,
+     "along_mm": 96.8,
+     "chest_mm": 99.9
+    },
+    {
+     "over_mm": 160,
+     "hand_to_target_mm": 111.03,
+     "hand_to_mouse_mm": 52.04,
+     "along_mm": 110.06,
+     "chest_mm": 168.8
+    },
+    {
+     "over_mm": 240,
+     "hand_to_target_mm": 121.98,
+     "hand_to_mouse_mm": 125.54,
+     "along_mm": 118.16,
+     "chest_mm": 171.1
+    }
+   ]
+  },
+  {
+   "direction": "fwd",
+   "fraction": 0.95,
+   "arm_len_mm": 590.0,
+   "overshoot_needed_2mm": 0,
+   "overshoot_needed_5mm": 0,
+   "best_mm": 0.29,
+   "probes": [
+    {
+     "over_mm": 0,
+     "hand_to_target_mm": 0.29,
+     "hand_to_mouse_mm": 0.29,
+     "along_mm": -0.18,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 2,
+     "hand_to_target_mm": 1.8,
+     "hand_to_mouse_mm": 0.31,
+     "along_mm": 1.79,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 5,
+     "hand_to_target_mm": 4.74,
+     "hand_to_mouse_mm": 0.35,
+     "along_mm": 4.73,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 10,
+     "hand_to_target_mm": 9.61,
+     "hand_to_mouse_mm": 0.46,
+     "along_mm": 9.61,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 15,
+     "hand_to_target_mm": 14.44,
+     "hand_to_mouse_mm": 0.61,
+     "along_mm": 14.43,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 20,
+     "hand_to_target_mm": 19.16,
+     "hand_to_mouse_mm": 0.87,
+     "along_mm": 19.16,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 30,
+     "hand_to_target_mm": 28.52,
+     "hand_to_mouse_mm": 1.6,
+     "along_mm": 28.51,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 40,
+     "hand_to_target_mm": 40.26,
+     "hand_to_mouse_mm": 0.29,
+     "along_mm": 40.26,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 60,
+     "hand_to_target_mm": 60.14,
+     "hand_to_mouse_mm": 0.21,
+     "along_mm": 60.14,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 80,
+     "hand_to_target_mm": 79.84,
+     "hand_to_mouse_mm": 0.23,
+     "along_mm": 79.84,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 120,
+     "hand_to_target_mm": 120.17,
+     "hand_to_mouse_mm": 0.2,
+     "along_mm": 120.17,
+     "chest_mm": 7.1
+    },
+    {
+     "over_mm": 160,
+     "hand_to_target_mm": 160.04,
+     "hand_to_mouse_mm": 0.09,
+     "along_mm": 160.04,
+     "chest_mm": 4.1
+    },
+    {
+     "over_mm": 240,
+     "hand_to_target_mm": 238.24,
+     "hand_to_mouse_mm": 1.81,
+     "along_mm": 238.24,
+     "chest_mm": 40.8
+    }
+   ]
+  },
+  {
+   "direction": "fwd",
+   "fraction": 1.0,
+   "arm_len_mm": 590.0,
+   "overshoot_needed_2mm": 0,
+   "overshoot_needed_5mm": 0,
+   "best_mm": 1.9,
+   "probes": [
+    {
+     "over_mm": 0,
+     "hand_to_target_mm": 1.9,
+     "hand_to_mouse_mm": 1.9,
+     "along_mm": -1.85,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 2,
+     "hand_to_target_mm": 3.71,
+     "hand_to_mouse_mm": 2.13,
+     "along_mm": 3.3,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 5,
+     "hand_to_target_mm": 5.29,
+     "hand_to_mouse_mm": 0.31,
+     "along_mm": 5.29,
+     "chest_mm": 14.1
+    },
+    {
+     "over_mm": 10,
+     "hand_to_target_mm": 10.26,
+     "hand_to_mouse_mm": 0.29,
+     "along_mm": 10.26,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 15,
+     "hand_to_target_mm": 15.25,
+     "hand_to_mouse_mm": 0.29,
+     "along_mm": 15.25,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 20,
+     "hand_to_target_mm": 20.23,
+     "hand_to_mouse_mm": 0.27,
+     "along_mm": 20.23,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 30,
+     "hand_to_target_mm": 30.15,
+     "hand_to_mouse_mm": 0.21,
+     "along_mm": 30.15,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 40,
+     "hand_to_target_mm": 40.04,
+     "hand_to_mouse_mm": 0.16,
+     "along_mm": 40.04,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 60,
+     "hand_to_target_mm": 59.44,
+     "hand_to_mouse_mm": 0.58,
+     "along_mm": 59.44,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 80,
+     "hand_to_target_mm": 80.19,
+     "hand_to_mouse_mm": 0.22,
+     "along_mm": 80.19,
+     "chest_mm": 8.1
+    },
+    {
+     "over_mm": 120,
+     "hand_to_target_mm": 120.08,
+     "hand_to_mouse_mm": 0.12,
+     "along_mm": 120.08,
+     "chest_mm": 4.1
+    },
+    {
+     "over_mm": 160,
+     "hand_to_target_mm": 159.82,
+     "hand_to_mouse_mm": 0.19,
+     "along_mm": 159.82,
+     "chest_mm": 10.2
+    },
+    {
+     "over_mm": 240,
+     "hand_to_target_mm": 230.84,
+     "hand_to_mouse_mm": 9.65,
+     "along_mm": 230.82,
+     "chest_mm": 83.6
+    }
+   ]
+  },
+  {
+   "direction": "fwd",
+   "fraction": 1.05,
+   "arm_len_mm": 590.0,
+   "overshoot_needed_2mm": 0,
+   "overshoot_needed_5mm": 0,
+   "best_mm": 0.21,
+   "probes": [
+    {
+     "over_mm": 0,
+     "hand_to_target_mm": 0.21,
+     "hand_to_mouse_mm": 0.21,
+     "along_mm": 0.15,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 2,
+     "hand_to_target_mm": 2.14,
+     "hand_to_mouse_mm": 0.2,
+     "along_mm": 2.13,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 5,
+     "hand_to_target_mm": 5.11,
+     "hand_to_mouse_mm": 0.19,
+     "along_mm": 5.11,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 10,
+     "hand_to_target_mm": 10.05,
+     "hand_to_mouse_mm": 0.16,
+     "along_mm": 10.05,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 15,
+     "hand_to_target_mm": 14.96,
+     "hand_to_mouse_mm": 0.16,
+     "along_mm": 14.96,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 20,
+     "hand_to_target_mm": 19.85,
+     "hand_to_mouse_mm": 0.22,
+     "along_mm": 19.85,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 30,
+     "hand_to_target_mm": 29.46,
+     "hand_to_mouse_mm": 0.57,
+     "along_mm": 29.46,
+     "chest_mm": 0.0
+    },
+    {
+     "over_mm": 40,
+     "hand_to_target_mm": 37.99,
+     "hand_to_mouse_mm": 2.04,
+     "along_mm": 37.98,
+     "chest_mm": 0.2
+    },
+    {
+     "over_mm": 60,
+     "hand_to_target_mm": 60.17,
+     "hand_to_mouse_mm": 0.2,
+     "along_mm": 60.17,
+     "chest_mm": 7.2
+    },
+    {
+     "over_mm": 80,
+     "hand_to_target_mm": 80.12,
+     "hand_to_mouse_mm": 0.16,
+     "along_mm": 80.12,
+     "chest_mm": 5.0
+    },
+    {
+     "over_mm": 120,
+     "hand_to_target_mm": 119.91,
+     "hand_to_mouse_mm": 0.11,
+     "along_mm": 119.91,
+     "chest_mm": 7.1
+    },
+    {
+     "over_mm": 160,
+     "hand_to_target_mm": 159.33,
+     "hand_to_mouse_mm": 0.68,
+     "along_mm": 159.33,
+     "chest_mm": 23.9
+    },
+    {
+     "over_mm": 240,
+     "hand_to_target_mm": 217.54,
+     "hand_to_mouse_mm": 23.88,
+     "along_mm": 217.4,
+     "chest_mm": 138.8
+    }
+   ]
+  },
+  {
+   "direction": "fwd",
+   "fraction": 1.15,
+   "arm_len_mm": 590.0,
+   "overshoot_needed_2mm": 0,
+   "overshoot_needed_5mm": 0,
+   "best_mm": 0.21,
+   "probes": [
+    {
+     "over_mm": 0,
+     "hand_to_target_mm": 0.21,
+     "hand_to_mouse_mm": 0.21,
+     "along_mm": 0.17,
+     "chest_mm": 7.3
+    },
+    {
+     "over_mm": 2,
+     "hand_to_target_mm": 2.17,
+     "hand_to_mouse_mm": 0.2,
+     "along_mm": 2.17,
+     "chest_mm": 7.1
+    },
+    {
+     "over_mm": 5,
+     "hand_to_target_mm": 5.17,
+     "hand_to_mouse_mm": 0.2,
+     "along_mm": 5.17,
+     "chest_mm": 6.8
+    },
+    {
+     "over_mm": 10,
+     "hand_to_target_mm": 10.16,
+     "hand_to_mouse_mm": 0.18,
+     "along_mm": 10.16,
+     "chest_mm": 6.2
+    },
+    {
+     "over_mm": 15,
+     "hand_to_target_mm": 15.14,
+     "hand_to_mouse_mm": 0.18,
+     "along_mm": 15.14,
+     "chest_mm": 5.6
+    },
+    {
+     "over_mm": 20,
+     "hand_to_target_mm": 20.13,
+     "hand_to_mouse_mm": 0.16,
+     "along_mm": 20.13,
+     "chest_mm": 5.1
+    },
+    {
+     "over_mm": 30,
+     "hand_to_target_mm": 30.09,
+     "hand_to_mouse_mm": 0.13,
+     "along_mm": 30.09,
+     "chest_mm": 4.2
+    },
+    {
+     "over_mm": 40,
+     "hand_to_target_mm": 40.05,
+     "hand_to_mouse_mm": 0.1,
+     "along_mm": 40.05,
+     "chest_mm": 3.9
+    },
+    {
+     "over_mm": 60,
+     "hand_to_target_mm": 59.92,
+     "hand_to_mouse_mm": 0.1,
+     "along_mm": 59.92,
+     "chest_mm": 6.9
+    },
+    {
+     "over_mm": 80,
+     "hand_to_target_mm": 79.74,
+     "hand_to_mouse_mm": 0.26,
+     "along_mm": 79.74,
+     "chest_mm": 13.1
+    },
+    {
+     "over_mm": 120,
+     "hand_to_target_mm": 118.39,
+     "hand_to_mouse_mm": 1.67,
+     "along_mm": 118.38,
+     "chest_mm": 39.1
+    },
+    {
+     "over_mm": 160,
+     "hand_to_target_mm": 146.64,
+     "hand_to_mouse_mm": 14.15,
+     "along_mm": 146.57,
+     "chest_mm": 99.9
+    },
+    {
+     "over_mm": 240,
+     "hand_to_target_mm": 208.87,
+     "hand_to_mouse_mm": 33.02,
+     "along_mm": 208.62,
+     "chest_mm": 162.2
+    }
+   ]
+  }
+ ],
+ "seconds": {
+  "overshoot": 57.8
+ }
+}

@@ -1,0 +1,44 @@
+{
+ "problems": [
+  "joint neck: bone Neck is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint head: bone Head is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint head_end: bone Head is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint clav_L: bone Shoulder.L is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint uarm_L: bone UpperArm.L is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint farm_L: bone Forearm.L is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint hand_L: bone Hand.L is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint hand_end_L: bone Hand.L is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint thigh_L: bone Thigh.L is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint shin_L: bone Knee.L is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint foot_L: bone Foot.L is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint toe_L: bone Toes.L is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint toe_end_L: bone Toes.L is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint clav_R: bone Shoulder.R is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint uarm_R: bone UpperArm.R is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint farm_R: bone Forearm.R is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint hand_R: bone Hand.R is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint hand_end_R: bone Hand.R is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint thigh_R: bone Thigh.R is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint shin_R: bone Knee.R is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint foot_R: bone Foot.R is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint toe_R: bone Toes.R is not a deform bone (allowed, but the mesh follows another bone)",
+  "joint toe_end_R: bone Toes.R is not a deform bone (allowed, but the mesh follows another bone)"
+ ],
+ "notes": [],
+ "stopped": "names missing, nothing posed",
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rig_copy.blend",
+  "height_m": 1.7879999428987503,
+  "defaults": {
+   "w_pin": 3000.0,
+   "w_drag": 30.0,
+   "orient_w": 3000.0,
+   "mu": 0.003,
+   "max_iter": 15
+  },
+  "default_preset": "press_e",
+  "options": {}
+ }
+}

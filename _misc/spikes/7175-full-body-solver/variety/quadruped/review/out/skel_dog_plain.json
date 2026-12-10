@@ -1,0 +1,1144 @@
+{
+ "armature": "PLAIN QUADRUPED",
+ "meshes": [
+  "PLAIN MESH"
+ ],
+ "nverts": 590,
+ "bones": [
+  {
+   "name": "DEF-spine.004",
+   "parent": null,
+   "head": [
+    0.0,
+    0.3199999928474426,
+    0.6200000047683716
+   ],
+   "tail": [
+    0.0,
+    0.20000000298023224,
+    0.6200000047683716
+   ],
+   "length": 0.12,
+   "connect": false,
+   "kids": [
+    "DEF-spine.005",
+    "DEF-spine.003"
+   ],
+   "nweights": 27,
+   "rotmode": "QUATERNION"
+  },
+  {
+   "name": "DEF-spine.005",
+   "parent": "DEF-spine.004",
+   "head": [
+    0.0,
+    0.20000000298023224,
+    0.6200000047683716
+   ],
+   "tail": [
+    0.0,
+    0.07999999821186066,
+    0.625
+   ],
+   "length": 0.1201,
+   "connect": true,
+   "kids": [
+    "DEF-spine.006",
+    "DEF-pelvis.L",
+    "DEF-pelvis.R",
+    "DEF-thigh.L",
+    "DEF-thigh.R"
+   ],
+   "nweights": 57,
+   "rotmode": "QUATERNION",
+   "bend_deg": 2.39,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 13,
+   "overlap": 0.138
+  },
+  {
+   "name": "DEF-spine.006",
+   "parent": "DEF-spine.005",
+   "head": [
+    0.0,
+    0.07999999821186066,
+    0.625
+   ],
+   "tail": [
+    0.0,
+    -0.05000000074505806,
+    0.6349999904632568
+   ],
+   "length": 0.1304,
+   "connect": true,
+   "kids": [
+    "DEF-spine.007"
+   ],
+   "nweights": 53,
+   "rotmode": "QUATERNION",
+   "bend_deg": 2.01,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 33,
+   "overlap": 0.308
+  },
+  {
+   "name": "DEF-spine.007",
+   "parent": "DEF-spine.006",
+   "head": [
+    0.0,
+    -0.05000000074505806,
+    0.6349999904632568
+   ],
+   "tail": [
+    0.0,
+    -0.17000000178813934,
+    0.6499999761581421
+   ],
+   "length": 0.1209,
+   "connect": true,
+   "kids": [
+    "DEF-spine.008"
+   ],
+   "nweights": 36,
+   "rotmode": "QUATERNION",
+   "bend_deg": 2.73,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 32,
+   "overlap": 0.349
+  },
+  {
+   "name": "DEF-spine.008",
+   "parent": "DEF-spine.007",
+   "head": [
+    0.0,
+    -0.17000000178813934,
+    0.6499999761581421
+   ],
+   "tail": [
+    0.0,
+    -0.30000001192092896,
+    0.6700000166893005
+   ],
+   "length": 0.1315,
+   "connect": true,
+   "kids": [
+    "DEF-spine.009",
+    "DEF-shoulder.L",
+    "DEF-shoulder.R",
+    "DEF-breast.L",
+    "DEF-breast.R"
+   ],
+   "nweights": 19,
+   "rotmode": "QUATERNION",
+   "bend_deg": 1.62,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 13,
+   "overlap": 0.341
+  },
+  {
+   "name": "DEF-spine.009",
+   "parent": "DEF-spine.008",
+   "head": [
+    0.0,
+    -0.30000001192092896,
+    0.6700000166893005
+   ],
+   "tail": [
+    0.0,
+    -0.36000001430511475,
+    0.7400000095367432
+   ],
+   "length": 0.0922,
+   "connect": true,
+   "kids": [
+    "DEF-spine.010"
+   ],
+   "nweights": 26,
+   "rotmode": "QUATERNION",
+   "bend_deg": 40.65,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 8,
+   "overlap": 0.202
+  },
+  {
+   "name": "DEF-spine.010",
+   "parent": "DEF-spine.009",
+   "head": [
+    0.0,
+    -0.36000001430511475,
+    0.7400000095367432
+   ],
+   "tail": [
+    0.0,
+    -0.4099999964237213,
+    0.8299999833106995
+   ],
+   "length": 0.103,
+   "connect": true,
+   "kids": [
+    "DEF-spine.011"
+   ],
+   "nweights": 45,
+   "rotmode": "QUATERNION",
+   "bend_deg": 11.55,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 15,
+   "overlap": 0.121
+  },
+  {
+   "name": "DEF-spine.011",
+   "parent": "DEF-spine.010",
+   "head": [
+    0.0,
+    -0.4099999964237213,
+    0.8299999833106995
+   ],
+   "tail": [
+    0.0,
+    -0.6200000047683716,
+    0.8700000047683716
+   ],
+   "length": 0.2138,
+   "connect": true,
+   "kids": [],
+   "nweights": 56,
+   "rotmode": "QUATERNION",
+   "bend_deg": 50.16,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 36,
+   "overlap": 0.306
+  },
+  {
+   "name": "DEF-shoulder.L",
+   "parent": "DEF-spine.008",
+   "head": [
+    0.05000000074505806,
+    -0.27000001072883606,
+    0.699999988079071
+   ],
+   "tail": [
+    0.09200000017881393,
+    -0.2199999988079071,
+    0.5
+   ],
+   "length": 0.2104,
+   "connect": false,
+   "kids": [
+    "DEF-front_thigh.L"
+   ],
+   "nweights": 35,
+   "rotmode": "YXZ",
+   "bend_deg": 112.3,
+   "gap_from_parent_tail": 0.0656,
+   "shared_verts": 12,
+   "overlap": 0.382
+  },
+  {
+   "name": "DEF-front_thigh.L",
+   "parent": "DEF-shoulder.L",
+   "head": [
+    0.09200000017881393,
+    -0.2150000035762787,
+    0.49000000953674316
+   ],
+   "tail": [
+    0.09200000017881393,
+    -0.20250000059604645,
+    0.42500001192092896
+   ],
+   "length": 0.0662,
+   "connect": false,
+   "kids": [
+    "DEF-front_thigh.L.001"
+   ],
+   "nweights": 37,
+   "rotmode": "QUATERNION",
+   "bend_deg": 11.93,
+   "gap_from_parent_tail": 0.0112,
+   "shared_verts": 23,
+   "overlap": 0.228
+  },
+  {
+   "name": "DEF-front_thigh.L.001",
+   "parent": "DEF-front_thigh.L",
+   "head": [
+    0.09200000017881393,
+    -0.20250000059604645,
+    0.42500001192092896
+   ],
+   "tail": [
+    0.09200000017881393,
+    -0.1899999976158142,
+    0.36000001430511475
+   ],
+   "length": 0.0662,
+   "connect": true,
+   "kids": [
+    "DEF-front_shin.L"
+   ],
+   "nweights": 35,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 23,
+   "overlap": 0.201
+  },
+  {
+   "name": "DEF-front_shin.L",
+   "parent": "DEF-front_thigh.L.001",
+   "head": [
+    0.09200000017881393,
+    -0.1899999976158142,
+    0.36000001430511475
+   ],
+   "tail": [
+    0.09200000017881393,
+    -0.20000000298023224,
+    0.27000001072883606
+   ],
+   "length": 0.0906,
+   "connect": true,
+   "kids": [
+    "DEF-front_shin.L.001"
+   ],
+   "nweights": 31,
+   "rotmode": "QUATERNION",
+   "bend_deg": 17.23,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 23,
+   "overlap": 0.388
+  },
+  {
+   "name": "DEF-front_shin.L.001",
+   "parent": "DEF-front_shin.L",
+   "head": [
+    0.09200000017881393,
+    -0.20000000298023224,
+    0.27000001072883606
+   ],
+   "tail": [
+    0.09200000017881393,
+    -0.20999999344348907,
+    0.18000000715255737
+   ],
+   "length": 0.0906,
+   "connect": true,
+   "kids": [
+    "DEF-front_foot.L"
+   ],
+   "nweights": 38,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 16,
+   "overlap": 0.116
+  },
+  {
+   "name": "DEF-front_foot.L",
+   "parent": "DEF-front_shin.L.001",
+   "head": [
+    0.09200000017881393,
+    -0.20999999344348907,
+    0.18000000715255737
+   ],
+   "tail": [
+    0.09200000017881393,
+    -0.21199999749660492,
+    0.11249999701976776
+   ],
+   "length": 0.0675,
+   "connect": true,
+   "kids": [
+    "DEF-front_foot.L.001"
+   ],
+   "nweights": 20,
+   "rotmode": "QUATERNION",
+   "bend_deg": 4.64,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 20,
+   "overlap": 1.0
+  },
+  {
+   "name": "DEF-front_foot.L.001",
+   "parent": "DEF-front_foot.L",
+   "head": [
+    0.09200000017881393,
+    -0.21199999749660492,
+    0.11249999701976776
+   ],
+   "tail": [
+    0.09200000017881393,
+    -0.21400000154972076,
+    0.04500000178813934
+   ],
+   "length": 0.0675,
+   "connect": true,
+   "kids": [
+    "DEF-front_toe.L"
+   ],
+   "nweights": 46,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 15,
+   "overlap": 0.636
+  },
+  {
+   "name": "DEF-front_toe.L",
+   "parent": "DEF-front_foot.L.001",
+   "head": [
+    0.09200000017881393,
+    -0.21400000154972076,
+    0.04500000178813934
+   ],
+   "tail": [
+    0.09200000017881393,
+    -0.30000001192092896,
+    0.019999999552965164
+   ],
+   "length": 0.0896,
+   "connect": true,
+   "kids": [],
+   "nweights": 38,
+   "rotmode": "QUATERNION",
+   "bend_deg": 72.09,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 27,
+   "overlap": 0.297
+  },
+  {
+   "name": "DEF-shoulder.R",
+   "parent": "DEF-spine.008",
+   "head": [
+    -0.05000000074505806,
+    -0.27000001072883606,
+    0.699999988079071
+   ],
+   "tail": [
+    -0.09200000017881393,
+    -0.2199999988079071,
+    0.5
+   ],
+   "length": 0.2104,
+   "connect": false,
+   "kids": [
+    "DEF-front_thigh.R"
+   ],
+   "nweights": 35,
+   "rotmode": "YXZ",
+   "bend_deg": 112.3,
+   "gap_from_parent_tail": 0.0656,
+   "shared_verts": 12,
+   "overlap": 0.382
+  },
+  {
+   "name": "DEF-front_thigh.R",
+   "parent": "DEF-shoulder.R",
+   "head": [
+    -0.09200000017881393,
+    -0.2150000035762787,
+    0.49000000953674316
+   ],
+   "tail": [
+    -0.09200000017881393,
+    -0.20250000059604645,
+    0.42500001192092896
+   ],
+   "length": 0.0662,
+   "connect": false,
+   "kids": [
+    "DEF-front_thigh.R.001"
+   ],
+   "nweights": 37,
+   "rotmode": "QUATERNION",
+   "bend_deg": 11.93,
+   "gap_from_parent_tail": 0.0112,
+   "shared_verts": 23,
+   "overlap": 0.228
+  },
+  {
+   "name": "DEF-front_thigh.R.001",
+   "parent": "DEF-front_thigh.R",
+   "head": [
+    -0.09200000017881393,
+    -0.20250000059604645,
+    0.42500001192092896
+   ],
+   "tail": [
+    -0.09200000017881393,
+    -0.1899999976158142,
+    0.36000001430511475
+   ],
+   "length": 0.0662,
+   "connect": true,
+   "kids": [
+    "DEF-front_shin.R"
+   ],
+   "nweights": 35,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 23,
+   "overlap": 0.201
+  },
+  {
+   "name": "DEF-front_shin.R",
+   "parent": "DEF-front_thigh.R.001",
+   "head": [
+    -0.09200000017881393,
+    -0.1899999976158142,
+    0.36000001430511475
+   ],
+   "tail": [
+    -0.09200000017881393,
+    -0.20000000298023224,
+    0.27000001072883606
+   ],
+   "length": 0.0906,
+   "connect": true,
+   "kids": [
+    "DEF-front_shin.R.001"
+   ],
+   "nweights": 31,
+   "rotmode": "QUATERNION",
+   "bend_deg": 17.23,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 23,
+   "overlap": 0.388
+  },
+  {
+   "name": "DEF-front_shin.R.001",
+   "parent": "DEF-front_shin.R",
+   "head": [
+    -0.09200000017881393,
+    -0.20000000298023224,
+    0.27000001072883606
+   ],
+   "tail": [
+    -0.09200000017881393,
+    -0.20999999344348907,
+    0.18000000715255737
+   ],
+   "length": 0.0906,
+   "connect": true,
+   "kids": [
+    "DEF-front_foot.R"
+   ],
+   "nweights": 38,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 16,
+   "overlap": 0.116
+  },
+  {
+   "name": "DEF-front_foot.R",
+   "parent": "DEF-front_shin.R.001",
+   "head": [
+    -0.09200000017881393,
+    -0.20999999344348907,
+    0.18000000715255737
+   ],
+   "tail": [
+    -0.09200000017881393,
+    -0.21199999749660492,
+    0.11249999701976776
+   ],
+   "length": 0.0675,
+   "connect": true,
+   "kids": [
+    "DEF-front_foot.R.001"
+   ],
+   "nweights": 20,
+   "rotmode": "QUATERNION",
+   "bend_deg": 4.64,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 20,
+   "overlap": 1.0
+  },
+  {
+   "name": "DEF-front_foot.R.001",
+   "parent": "DEF-front_foot.R",
+   "head": [
+    -0.09200000017881393,
+    -0.21199999749660492,
+    0.11249999701976776
+   ],
+   "tail": [
+    -0.09200000017881393,
+    -0.21400000154972076,
+    0.04500000178813934
+   ],
+   "length": 0.0675,
+   "connect": true,
+   "kids": [
+    "DEF-front_toe.R"
+   ],
+   "nweights": 46,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 15,
+   "overlap": 0.636
+  },
+  {
+   "name": "DEF-front_toe.R",
+   "parent": "DEF-front_foot.R.001",
+   "head": [
+    -0.09200000017881393,
+    -0.21400000154972076,
+    0.04500000178813934
+   ],
+   "tail": [
+    -0.09200000017881393,
+    -0.30000001192092896,
+    0.019999999552965164
+   ],
+   "length": 0.0896,
+   "connect": true,
+   "kids": [],
+   "nweights": 38,
+   "rotmode": "QUATERNION",
+   "bend_deg": 72.09,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 27,
+   "overlap": 0.297
+  },
+  {
+   "name": "DEF-breast.L",
+   "parent": "DEF-spine.008",
+   "head": [
+    0.029999999329447746,
+    -0.25,
+    0.5199999809265137
+   ],
+   "tail": [
+    0.029999999329447746,
+    -0.36000001430511475,
+    0.5
+   ],
+   "length": 0.1118,
+   "connect": false,
+   "kids": [],
+   "nweights": 14,
+   "rotmode": "YXZ",
+   "bend_deg": 19.05,
+   "gap_from_parent_tail": 0.1609,
+   "shared_verts": 3,
+   "overlap": 0.093
+  },
+  {
+   "name": "DEF-breast.R",
+   "parent": "DEF-spine.008",
+   "head": [
+    -0.029999999329447746,
+    -0.25,
+    0.5199999809265137
+   ],
+   "tail": [
+    -0.029999999329447746,
+    -0.36000001430511475,
+    0.5
+   ],
+   "length": 0.1118,
+   "connect": false,
+   "kids": [],
+   "nweights": 14,
+   "rotmode": "YXZ",
+   "bend_deg": 19.05,
+   "gap_from_parent_tail": 0.1609,
+   "shared_verts": 3,
+   "overlap": 0.093
+  },
+  {
+   "name": "DEF-pelvis.L",
+   "parent": "DEF-spine.005",
+   "head": [
+    0.0,
+    0.30000001192092896,
+    0.5
+   ],
+   "tail": [
+    0.07000000029802322,
+    0.23999999463558197,
+    0.6600000262260437
+   ],
+   "length": 0.1847,
+   "connect": false,
+   "kids": [],
+   "nweights": 57,
+   "rotmode": "YXZ",
+   "bend_deg": 68.86,
+   "gap_from_parent_tail": 0.253,
+   "shared_verts": 24,
+   "overlap": 0.168
+  },
+  {
+   "name": "DEF-pelvis.R",
+   "parent": "DEF-spine.005",
+   "head": [
+    0.0,
+    0.30000001192092896,
+    0.5
+   ],
+   "tail": [
+    -0.07000000029802322,
+    0.23999999463558197,
+    0.6600000262260437
+   ],
+   "length": 0.1847,
+   "connect": false,
+   "kids": [],
+   "nweights": 57,
+   "rotmode": "YXZ",
+   "bend_deg": 68.86,
+   "gap_from_parent_tail": 0.253,
+   "shared_verts": 24,
+   "overlap": 0.168
+  },
+  {
+   "name": "DEF-thigh.L",
+   "parent": "DEF-spine.005",
+   "head": [
+    0.09200000017881393,
+    0.26499998569488525,
+    0.46000000834465027
+   ],
+   "tail": [
+    0.09200000017881393,
+    0.23250000178813934,
+    0.39500001072883606
+   ],
+   "length": 0.0727,
+   "connect": false,
+   "kids": [
+    "DEF-thigh.L.001"
+   ],
+   "nweights": 40,
+   "rotmode": "QUATERNION",
+   "bend_deg": 65.82,
+   "gap_from_parent_tail": 0.2644,
+   "shared_verts": 12,
+   "overlap": 0.105
+  },
+  {
+   "name": "DEF-thigh.L.001",
+   "parent": "DEF-thigh.L",
+   "head": [
+    0.09200000017881393,
+    0.23250000178813934,
+    0.39500001072883606
+   ],
+   "tail": [
+    0.09200000017881393,
+    0.20000000298023224,
+    0.33000001311302185
+   ],
+   "length": 0.0727,
+   "connect": true,
+   "kids": [
+    "DEF-shin.L"
+   ],
+   "nweights": 36,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 28,
+   "overlap": 0.274
+  },
+  {
+   "name": "DEF-shin.L",
+   "parent": "DEF-thigh.L.001",
+   "head": [
+    0.09200000017881393,
+    0.20000000298023224,
+    0.33000001311302185
+   ],
+   "tail": [
+    0.09200000017881393,
+    0.26499998569488525,
+    0.25
+   ],
+   "length": 0.1031,
+   "connect": true,
+   "kids": [
+    "DEF-shin.L.001"
+   ],
+   "nweights": 32,
+   "rotmode": "QUATERNION",
+   "bend_deg": 65.66,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 24,
+   "overlap": 0.352
+  },
+  {
+   "name": "DEF-shin.L.001",
+   "parent": "DEF-shin.L",
+   "head": [
+    0.09200000017881393,
+    0.26499998569488525,
+    0.25
+   ],
+   "tail": [
+    0.09200000017881393,
+    0.33000001311302185,
+    0.17000000178813934
+   ],
+   "length": 0.1031,
+   "connect": true,
+   "kids": [
+    "DEF-foot.L"
+   ],
+   "nweights": 33,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 16,
+   "overlap": 0.058
+  },
+  {
+   "name": "DEF-foot.L",
+   "parent": "DEF-shin.L.001",
+   "head": [
+    0.09200000017881393,
+    0.33000001311302185,
+    0.17000000178813934
+   ],
+   "tail": [
+    0.09200000017881393,
+    0.3199999928474426,
+    0.10750000178813934
+   ],
+   "length": 0.0633,
+   "connect": true,
+   "kids": [
+    "DEF-foot.L.001"
+   ],
+   "nweights": 26,
+   "rotmode": "QUATERNION",
+   "bend_deg": 48.18,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 19,
+   "overlap": 0.369
+  },
+  {
+   "name": "DEF-foot.L.001",
+   "parent": "DEF-foot.L",
+   "head": [
+    0.09200000017881393,
+    0.3199999928474426,
+    0.10750000178813934
+   ],
+   "tail": [
+    0.09200000017881393,
+    0.3100000023841858,
+    0.04500000178813934
+   ],
+   "length": 0.0633,
+   "connect": true,
+   "kids": [
+    "DEF-toe.L"
+   ],
+   "nweights": 43,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 21,
+   "overlap": 0.16
+  },
+  {
+   "name": "DEF-toe.L",
+   "parent": "DEF-foot.L.001",
+   "head": [
+    0.09200000017881393,
+    0.3100000023841858,
+    0.04500000178813934
+   ],
+   "tail": [
+    0.09200000017881393,
+    0.22499999403953552,
+    0.019999999552965164
+   ],
+   "length": 0.0886,
+   "connect": true,
+   "kids": [],
+   "nweights": 38,
+   "rotmode": "QUATERNION",
+   "bend_deg": 64.52,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 27,
+   "overlap": 0.308
+  },
+  {
+   "name": "DEF-thigh.R",
+   "parent": "DEF-spine.005",
+   "head": [
+    -0.09200000017881393,
+    0.26499998569488525,
+    0.46000000834465027
+   ],
+   "tail": [
+    -0.09200000017881393,
+    0.23250000178813934,
+    0.39500001072883606
+   ],
+   "length": 0.0727,
+   "connect": false,
+   "kids": [
+    "DEF-thigh.R.001"
+   ],
+   "nweights": 40,
+   "rotmode": "QUATERNION",
+   "bend_deg": 65.82,
+   "gap_from_parent_tail": 0.2644,
+   "shared_verts": 12,
+   "overlap": 0.105
+  },
+  {
+   "name": "DEF-thigh.R.001",
+   "parent": "DEF-thigh.R",
+   "head": [
+    -0.09200000017881393,
+    0.23250000178813934,
+    0.39500001072883606
+   ],
+   "tail": [
+    -0.09200000017881393,
+    0.20000000298023224,
+    0.33000001311302185
+   ],
+   "length": 0.0727,
+   "connect": true,
+   "kids": [
+    "DEF-shin.R"
+   ],
+   "nweights": 36,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 28,
+   "overlap": 0.274
+  },
+  {
+   "name": "DEF-shin.R",
+   "parent": "DEF-thigh.R.001",
+   "head": [
+    -0.09200000017881393,
+    0.20000000298023224,
+    0.33000001311302185
+   ],
+   "tail": [
+    -0.09200000017881393,
+    0.26499998569488525,
+    0.25
+   ],
+   "length": 0.1031,
+   "connect": true,
+   "kids": [
+    "DEF-shin.R.001"
+   ],
+   "nweights": 32,
+   "rotmode": "QUATERNION",
+   "bend_deg": 65.66,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 24,
+   "overlap": 0.352
+  },
+  {
+   "name": "DEF-shin.R.001",
+   "parent": "DEF-shin.R",
+   "head": [
+    -0.09200000017881393,
+    0.26499998569488525,
+    0.25
+   ],
+   "tail": [
+    -0.09200000017881393,
+    0.33000001311302185,
+    0.17000000178813934
+   ],
+   "length": 0.1031,
+   "connect": true,
+   "kids": [
+    "DEF-foot.R"
+   ],
+   "nweights": 33,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 16,
+   "overlap": 0.058
+  },
+  {
+   "name": "DEF-foot.R",
+   "parent": "DEF-shin.R.001",
+   "head": [
+    -0.09200000017881393,
+    0.33000001311302185,
+    0.17000000178813934
+   ],
+   "tail": [
+    -0.09200000017881393,
+    0.3199999928474426,
+    0.10750000178813934
+   ],
+   "length": 0.0633,
+   "connect": true,
+   "kids": [
+    "DEF-foot.R.001"
+   ],
+   "nweights": 26,
+   "rotmode": "QUATERNION",
+   "bend_deg": 48.18,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 19,
+   "overlap": 0.369
+  },
+  {
+   "name": "DEF-foot.R.001",
+   "parent": "DEF-foot.R",
+   "head": [
+    -0.09200000017881393,
+    0.3199999928474426,
+    0.10750000178813934
+   ],
+   "tail": [
+    -0.09200000017881393,
+    0.3100000023841858,
+    0.04500000178813934
+   ],
+   "length": 0.0633,
+   "connect": true,
+   "kids": [
+    "DEF-toe.R"
+   ],
+   "nweights": 43,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 21,
+   "overlap": 0.16
+  },
+  {
+   "name": "DEF-toe.R",
+   "parent": "DEF-foot.R.001",
+   "head": [
+    -0.09200000017881393,
+    0.3100000023841858,
+    0.04500000178813934
+   ],
+   "tail": [
+    -0.09200000017881393,
+    0.22499999403953552,
+    0.019999999552965164
+   ],
+   "length": 0.0886,
+   "connect": true,
+   "kids": [],
+   "nweights": 38,
+   "rotmode": "QUATERNION",
+   "bend_deg": 64.52,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 27,
+   "overlap": 0.308
+  },
+  {
+   "name": "DEF-spine.003",
+   "parent": "DEF-spine.004",
+   "head": [
+    0.0,
+    0.3199999928474426,
+    0.6200000047683716
+   ],
+   "tail": [
+    0.0,
+    0.4099999964237213,
+    0.6050000190734863
+   ],
+   "length": 0.0912,
+   "connect": false,
+   "kids": [
+    "DEF-spine.002"
+   ],
+   "nweights": 36,
+   "rotmode": "QUATERNION",
+   "bend_deg": 170.54,
+   "gap_from_parent_tail": 0.12,
+   "shared_verts": 21,
+   "overlap": 0.244
+  },
+  {
+   "name": "DEF-spine.002",
+   "parent": "DEF-spine.003",
+   "head": [
+    0.0,
+    0.4099999964237213,
+    0.6050000190734863
+   ],
+   "tail": [
+    0.0,
+    0.5,
+    0.6299999952316284
+   ],
+   "length": 0.0934,
+   "connect": false,
+   "kids": [
+    "DEF-spine.001"
+   ],
+   "nweights": 0,
+   "rotmode": "QUATERNION",
+   "bend_deg": 24.99,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 0,
+   "overlap": 0.0
+  },
+  {
+   "name": "DEF-spine.001",
+   "parent": "DEF-spine.002",
+   "head": [
+    0.0,
+    0.5,
+    0.6299999952316284
+   ],
+   "tail": [
+    0.0,
+    0.6200000047683716,
+    0.6100000143051147
+   ],
+   "length": 0.1217,
+   "connect": false,
+   "kids": [
+    "DEF-spine"
+   ],
+   "nweights": 28,
+   "rotmode": "QUATERNION",
+   "bend_deg": 24.99,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 0,
+   "overlap": 0.0
+  },
+  {
+   "name": "DEF-spine",
+   "parent": "DEF-spine.001",
+   "head": [
+    0.0,
+    0.6200000047683716,
+    0.6100000143051147
+   ],
+   "tail": [
+    0.0,
+    0.7200000286102295,
+    0.5600000023841858
+   ],
+   "length": 0.1118,
+   "connect": false,
+   "kids": [],
+   "nweights": 13,
+   "rotmode": "QUATERNION",
+   "bend_deg": 17.1,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 8,
+   "overlap": 0.028
+  }
+ ]
+}

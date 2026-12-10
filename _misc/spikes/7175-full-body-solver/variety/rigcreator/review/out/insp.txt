@@ -1,0 +1,249 @@
+== chains (bone <- parents) and constraints
+def_arm_UP_R.001 deform True chain ['def_arm_UP_R.001', 'cont_arm_UP_R.001']
+    cons [('COPY_TRANSFORMS', 'cont_arm_UP_R.001', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('STRETCH_TO', 'cont_arm_UP_R.002', 1.0, '', 'WORLD', 'WORLD', [])]
+def_arm_UP_R.002 deform True chain ['def_arm_UP_R.002', 'def_arm_UP_R.001', 'cont_arm_UP_R.001']
+    cons [('COPY_TRANSFORMS', 'cont_arm_UP_R.002', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('STRETCH_TO', 'cont_arm_UP_R.003', 1.0, '', 'WORLD', 'WORLD', [])]
+def_arm_DOWN_R.001 deform True chain ['def_arm_DOWN_R.001', 'cont_arm_DOWN_R.001']
+    cons [('COPY_TRANSFORMS', 'cont_arm_DOWN_R.001', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('STRETCH_TO', 'cont_arm_DOWN_R.002', 1.0, '', 'WORLD', 'WORLD', [])]
+def_arm_DOWN_R.002 deform True chain ['def_arm_DOWN_R.002', 'def_arm_DOWN_R.001', 'cont_arm_DOWN_R.001']
+    cons [('COPY_TRANSFORMS', 'cont_arm_DOWN_R.002', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('STRETCH_TO', 'cont_arm_DOWN_R.003', 1.0, '', 'WORLD', 'WORLD', [])]
+def_hand_R deform True chain ['def_hand_R', 'cont_hand_R.001', 'rot_arm_R.003', 'rot_arm_R.002', 'rot_arm_R.001', 'root_arm_R', 'shoulder_R']
+    cons [('COPY_TRANSFORMS', 'cont_hand_R.001', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('STRETCH_TO', 'cont_hand_R.002', 1.0, '', 'WORLD', 'WORLD', [])]
+rot_arm_R.001 deform False chain ['rot_arm_R.001', 'root_arm_R', 'shoulder_R', 'rot_spine_UP.002', 'rot_spine_UP.001', 'shoulders', 'Root_hip']
+    cons [('COPY_TRANSFORMS', 'fk_arm_R.001', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('COPY_TRANSFORMS', 'ik_arm_R.001', 0.0, 'REPLACE', 'WORLD', 'WORLD', [])]
+rot_arm_R.002 deform False chain ['rot_arm_R.002', 'rot_arm_R.001', 'root_arm_R', 'shoulder_R', 'rot_spine_UP.002', 'rot_spine_UP.001', 'shoulders']
+    cons [('COPY_TRANSFORMS', 'fk_arm_R.002', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('COPY_TRANSFORMS', 'ik_arm_R.002', 0.0, 'REPLACE', 'WORLD', 'WORLD', [])]
+rot_arm_R.003 deform False chain ['rot_arm_R.003', 'rot_arm_R.002', 'rot_arm_R.001', 'root_arm_R', 'shoulder_R', 'rot_spine_UP.002', 'rot_spine_UP.001']
+    cons [('COPY_TRANSFORMS', 'fk_arm_R.003', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('COPY_TRANSFORMS', 'ik_arm_R.003', 0.0, 'REPLACE', 'WORLD', 'WORLD', [])]
+fk_arm_R.001 deform False chain ['fk_arm_R.001', 'root_arm_R', 'shoulder_R', 'rot_spine_UP.002', 'rot_spine_UP.001', 'shoulders', 'Root_hip']
+    cons []
+fk_arm_R.002 deform False chain ['fk_arm_R.002', 'fk_arm_R.001', 'root_arm_R', 'shoulder_R', 'rot_spine_UP.002', 'rot_spine_UP.001', 'shoulders']
+    cons []
+fk_arm_R.003 deform False chain ['fk_arm_R.003', 'fk_arm_R.002', 'fk_arm_R.001', 'root_arm_R', 'shoulder_R', 'rot_spine_UP.002', 'rot_spine_UP.001']
+    cons []
+ik_arm_R.001 deform False chain ['ik_arm_R.001', 'root_arm_R', 'shoulder_R', 'rot_spine_UP.002', 'rot_spine_UP.001', 'shoulders', 'Root_hip']
+    cons []
+ik_arm_R.002 deform False chain ['ik_arm_R.002', 'ik_arm_R.001', 'root_arm_R', 'shoulder_R', 'rot_spine_UP.002', 'rot_spine_UP.001', 'shoulders']
+    cons [('IK', 'ik_arm_R.003', 0.0, '', 'WORLD', 'WORLD', []), ('IK', 'ik_arm_R.003', 1.0, '', 'WORLD', 'WORLD', [])]
+def_leg_UP_R.001 deform True chain ['def_leg_UP_R.001', 'cont_leg_UP_R.001']
+    cons [('COPY_TRANSFORMS', 'cont_leg_UP_R.001', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('STRETCH_TO', 'cont_leg_UP_R.002', 1.0, '', 'WORLD', 'WORLD', [])]
+def_leg_UP_R.002 deform True chain ['def_leg_UP_R.002', 'def_leg_UP_R.001', 'cont_leg_UP_R.001']
+    cons [('COPY_TRANSFORMS', 'cont_leg_UP_R.002', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('STRETCH_TO', 'cont_leg_UP_R.003', 1.0, '', 'WORLD', 'WORLD', [])]
+def_leg_DOWN_R.001 deform True chain ['def_leg_DOWN_R.001', 'cont_leg_DOWN_R.001']
+    cons [('COPY_TRANSFORMS', 'cont_leg_DOWN_R.001', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('STRETCH_TO', 'cont_leg_DOWN_R.002', 1.0, '', 'WORLD', 'WORLD', [])]
+rot_leg_R.001 deform False chain ['rot_leg_R.001', 'root_leg_R', 'def_hip_R', 'cont_spine.001', 'rot_spine_DOWN.002', 'rot_spine_DOWN.001', 'hips']
+    cons [('COPY_TRANSFORMS', 'fk_leg_R.001', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('COPY_TRANSFORMS', 'ik_leg_R.001', 0.0, 'REPLACE', 'WORLD', 'WORLD', [])]
+rot_leg_R.002 deform False chain ['rot_leg_R.002', 'rot_leg_R.001', 'root_leg_R', 'def_hip_R', 'cont_spine.001', 'rot_spine_DOWN.002', 'rot_spine_DOWN.001']
+    cons [('COPY_TRANSFORMS', 'fk_leg_R.002', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('COPY_TRANSFORMS', 'ik_leg_R.002', 0.0, 'REPLACE', 'WORLD', 'WORLD', [])]
+rot_leg_R.003 deform False chain ['rot_leg_R.003', 'rot_leg_R.002', 'rot_leg_R.001', 'root_leg_R', 'def_hip_R', 'cont_spine.001', 'rot_spine_DOWN.002']
+    cons [('COPY_TRANSFORMS', 'fk_leg_R.003', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('COPY_TRANSFORMS', 'ik_leg_R.003', 0.0, 'REPLACE', 'WORLD', 'WORLD', [])]
+fk_leg_R.001 deform False chain ['fk_leg_R.001', 'root_leg_R', 'def_hip_R', 'cont_spine.001', 'rot_spine_DOWN.002', 'rot_spine_DOWN.001', 'hips']
+    cons []
+def_spine.001 deform True chain ['def_spine.001', 'cont_spine.001', 'rot_spine_DOWN.002', 'rot_spine_DOWN.001', 'hips', 'Root_hip', 'Root_move']
+    cons [('COPY_TRANSFORMS', 'cont_spine.001', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('STRETCH_TO', 'cont_spine.002', 1.0, '', 'WORLD', 'WORLD', [])]
+def_spine.002 deform True chain ['def_spine.002', 'def_spine.001', 'cont_spine.001', 'rot_spine_DOWN.002', 'rot_spine_DOWN.001', 'hips', 'Root_hip']
+    cons [('COPY_TRANSFORMS', 'cont_spine.002', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('STRETCH_TO', 'cont_spine.003', 1.0, '', 'WORLD', 'WORLD', [])]
+def_spine.003 deform True chain ['def_spine.003', 'def_spine.002', 'def_spine.001', 'cont_spine.001', 'rot_spine_DOWN.002', 'rot_spine_DOWN.001', 'hips']
+    cons [('COPY_TRANSFORMS', 'cont_spine.003', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('STRETCH_TO', 'cont_spine.004', 1.0, '', 'WORLD', 'WORLD', [])]
+def_spine.004 deform True chain ['def_spine.004', 'def_spine.003', 'def_spine.002', 'def_spine.001', 'cont_spine.001', 'rot_spine_DOWN.002', 'rot_spine_DOWN.001']
+    cons [('COPY_TRANSFORMS', 'cont_spine.004', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('STRETCH_TO', 'cont_spine.005', 1.0, '', 'WORLD', 'WORLD', [])]
+hips deform False chain ['hips', 'Root_hip', 'Root_move', 'root_rotation', 'Root_move.001', 'Root_move.002']
+    cons []
+shoulders deform False chain ['shoulders', 'Root_hip', 'Root_move', 'root_rotation', 'Root_move.001', 'Root_move.002']
+    cons []
+rot_spine_DOWN.001 deform False chain ['rot_spine_DOWN.001', 'hips', 'Root_hip', 'Root_move', 'root_rotation', 'Root_move.001', 'Root_move.002']
+    cons [('COPY_ROTATION', 'hips', 0.5, 'BEFORE', 'LOCAL', 'LOCAL', [])]
+rot_spine_DOWN.002 deform False chain ['rot_spine_DOWN.002', 'rot_spine_DOWN.001', 'hips', 'Root_hip', 'Root_move', 'root_rotation', 'Root_move.001']
+    cons [('COPY_ROTATION', 'hips', 1.0, 'BEFORE', 'LOCAL', 'LOCAL', [])]
+rot_spine_UP.001 deform False chain ['rot_spine_UP.001', 'shoulders', 'Root_hip', 'Root_move', 'root_rotation', 'Root_move.001', 'Root_move.002']
+    cons [('COPY_ROTATION', 'shoulders', 0.5, 'BEFORE', 'LOCAL', 'LOCAL', [])]
+rot_spine_UP.002 deform False chain ['rot_spine_UP.002', 'rot_spine_UP.001', 'shoulders', 'Root_hip', 'Root_move', 'root_rotation', 'Root_move.001']
+    cons [('COPY_ROTATION', 'shoulders', 1.0, 'BEFORE', 'LOCAL', 'LOCAL', [])]
+== bones whose name has 'arm_R' or 'subarm_R' and their constraints
+  base_arm_R.001 par base_shoulder_R.002 def False []
+  base_arm_R.002 par base_arm_R.001 def False []
+  base_arm_R.003 par base_arm_R.002 def False []
+  ik_arm_R.003.001 par None def False [('ARMATURE', '', 1.0, '', 'WORLD', 'WORLD', ['Root_move:1.00', 'Root_hip:0.00', 'rot_spine_UP.002:0.00', 'shoulder_R:0.00', 'root_arm_R:0.00'])]
+  ik_arm_R.003 par ik_arm_R.003.001 def False []
+  root_arm_R par shoulder_R def False []
+  rot_arm_R.001 par root_arm_R def False [('COPY_TRANSFORMS', 'fk_arm_R.001', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('COPY_TRANSFORMS', 'ik_arm_R.001', 0.0, 'REPLACE', 'WORLD', 'WORLD', [])]
+  cont_subarm_R.001 par rot_arm_R.001 def False [('COPY_ROTATION', 'root_arm_R', 0.5, 'REPLACE', 'WORLD', 'WORLD', []), ('COPY_SCALE', 'root_arm_R', 1.0, '', 'WORLD', 'WORLD', []), ('DAMPED_TRACK', 'cont_subarm_R.002', 1.0, '', 'WORLD', 'WORLD', [])]
+  subarm_R.001 par cont_subarm_R.001 def False [('COPY_TRANSFORMS', 'cont_subarm_R.001', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('STRETCH_TO', 'cont_subarm_R.002', 1.0, '', 'WORLD', 'WORLD', [])]
+  C_subarm_R.001 par cont_subarm_R.001 def False [('COPY_TRANSFORMS', 'cont_subarm_R.001', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('STRETCH_TO', 'cont_subarm_R.002', 1.0, '', 'WORLD', 'WORLD', [])]
+  C_subarm_R.002 par C_subarm_R.001 def False [('COPY_TRANSFORMS', 'cont_subarm_R.002', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('STRETCH_TO', 'cont_subarm_R.003', 1.0, '', 'WORLD', 'WORLD', [])]
+  rot_arm_R.002 par rot_arm_R.001 def False [('COPY_TRANSFORMS', 'fk_arm_R.002', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('COPY_TRANSFORMS', 'ik_arm_R.002', 0.0, 'REPLACE', 'WORLD', 'WORLD', [])]
+  rot_arm_R.003 par rot_arm_R.002 def False [('COPY_TRANSFORMS', 'fk_arm_R.003', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('COPY_TRANSFORMS', 'ik_arm_R.003', 0.0, 'REPLACE', 'WORLD', 'WORLD', [])]
+  cont_subarm_R.002 par rot_arm_R.002 def False [('COPY_SCALE', 'root_arm_R', 1.0, '', 'WORLD', 'WORLD', [])]
+  subarm_R.002 par cont_subarm_R.002 def False [('COPY_TRANSFORMS', 'cont_subarm_R.002', 1.0, 'REPLACE', 'WORLD', 'WORLD', []), ('STRETCH_TO', 'cont_subarm_R.003', 1.0, '', 'WORLD', 'WORLD', [])]
+  subpolearm_R par cont_subarm_R.002 def False [('STRETCH_TO', 'polearm_R', 1.0, '', 'WORLD', 'WORLD', [])]
+  cont_subarm_R.003 par rot_arm_R.002 def False [('COPY_SCALE', 'root_arm_R', 1.0, '', 'WORLD', 'WORLD', [])]
+  fk_arm_R.001 par root_arm_R def False []
+  fk_arm_R.002 par fk_arm_R.001 def False []
+  fk_arm_R.003 par fk_arm_R.002 def False []
+  ik_arm_R.001 par root_arm_R def False []
+  ik_arm_R.002 par ik_arm_R.001 def False [('IK', 'ik_arm_R.003', 0.0, '', 'WORLD', 'WORLD', []), ('IK', 'ik_arm_R.003', 1.0, '', 'WORLD', 'WORLD', [])]
+  polearm_R par ROOT_POLEARM_R def False []
+== twist split: fk_arm_R.001 turned 40 deg about its own Y (roll) alone
+  fk_arm_R.001 Y roll 40 deg: rot_arm_R.001 (40.0, [-0.0, 1.0, 0.0]); def_arm_UP_R.001 (20.0, [-0.0, 1.0, -0.0]); def_arm_UP_R.002 (20.0, [-0.0, 1.0, -0.0]); def_arm_DOWN_R.001 (40.0, [-0.021, 0.994, -0.108])
+  fk_arm_R.001 X 40 deg: rot_arm_R.001 (40.0, [1.0, 0.0, -0.0]); def_arm_UP_R.001 (40.0, [1.0, -0.0, -0.0]); def_arm_UP_R.002 (40.0, [1.0, -0.0, -0.0]); def_arm_DOWN_R.001 (40.0, [0.998, 0.013, -0.069])
+  fk_arm_R.001 Z 40 deg: rot_arm_R.001 (40.0, [0.0, 0.0, 1.0]); def_arm_UP_R.001 (40.0, [-0.0, -0.0, 1.0]); def_arm_UP_R.002 (40.0, [0.0, 0.0, 1.0]); def_arm_DOWN_R.001 (40.0, [0.067, 0.109, 0.992])
+  fk_arm_R.002 Y roll 40 deg: rot_arm_R.002 (40.0, [0.0, 1.0, 0.0]); def_arm_DOWN_R.001 (40.0, [-0.0, 1.0, -0.0]); def_arm_DOWN_R.002 (40.0, [0.0, 1.0, -0.0]); def_hand_R (40.0, [-0.065, -0.998, 0.0])
+  fk_arm_R.002 X 40 deg: rot_arm_R.002 (40.0, [1.0, 0.0, 0.0]); def_arm_DOWN_R.001 (40.0, [1.0, 0.0, -0.0]); def_arm_DOWN_R.002 (40.0, [1.0, -0.0, 0.0]); def_hand_R (40.0, [0.025, -0.002, -1.0])
+  fk_arm_R.002 Z 40 deg: rot_arm_R.002 (40.0, [0.0, 0.0, 1.0]); def_arm_DOWN_R.001 (40.0, [0.0, 0.0, 1.0]); def_arm_DOWN_R.002 (40.0, [-0.0, -0.0, 1.0]); def_hand_R (40.0, [0.998, -0.065, 0.025])
+  fk_arm_R.003 Y roll 40 deg: rot_arm_R.003 (40.0, [-0.0, -1.0, 0.0]); def_hand_R (40.0, [-0.0, -1.0, 0.0]); def_arm_DOWN_R.002 (16.0, [0.0, 1.0, 0.0])
+  fk_arm_R.003 X 40 deg: rot_arm_R.003 (40.0, [1.0, -0.0, -0.0]); def_hand_R (40.0, [1.0, 0.0, -0.0]); def_arm_DOWN_R.002 (0.0, [0.0, -0.0, -0.0])
+  fk_arm_R.003 Z 40 deg: rot_arm_R.003 (40.0, [0.0, 0.0, 1.0]); def_hand_R (40.0, [0.0, 0.0, 1.0]); def_arm_DOWN_R.002 (0.0, [0.0, -0.0, -0.0])
+  fk_leg_R.001 Y roll 40 deg: rot_leg_R.001 (40.0, [-0.0, 1.0, -0.0]); def_leg_UP_R.001 (14.0, [0.0, 1.0, 0.0]); def_leg_UP_R.002 (14.0, [0.0, 1.0, -0.0])
+  fk_leg_R.001 X 40 deg: rot_leg_R.001 (40.0, [1.0, 0.0, -0.0]); def_leg_UP_R.001 (40.0, [1.0, 0.0, -0.0]); def_leg_UP_R.002 (40.0, [1.0, 0.0, 0.0])
+  fk_leg_R.001 Z 40 deg: rot_leg_R.001 (40.0, [-0.0, 0.0, 1.0]); def_leg_UP_R.001 (40.0, [0.0, 0.0, 1.0]); def_leg_UP_R.002 (40.0, [-0.0, 0.0, 1.0])
+  fk_leg_R.002 Y roll 40 deg: rot_leg_R.002 (40.0, [-0.0, 1.0, -0.0]); def_leg_DOWN_R.001 (40.0, [-0.0, 1.0, 0.0]); def_leg_DOWN_R.002 (40.0, [-0.0, 1.0, 0.0])
+  fk_leg_R.002 X 40 deg: rot_leg_R.002 (40.0, [1.0, 0.0, -0.0]); def_leg_DOWN_R.001 (40.0, [1.0, 0.0, -0.0]); def_leg_DOWN_R.002 (40.0, [1.0, 0.0, -0.0])
+  fk_leg_R.002 Z 40 deg: rot_leg_R.002 (40.0, [-0.0, 0.0, 1.0]); def_leg_DOWN_R.001 (40.0, [-0.0, -0.0, 1.0]); def_leg_DOWN_R.002 (40.0, [0.0, 0.0, 1.0])
+  fk_leg_R.003 Y roll 40 deg: rot_leg_R.003 (40.0, [-0.0, 1.0, 0.0]); def_feet_R.001 (40.0, [-0.0, 1.0, 0.0])
+  fk_leg_R.003 X 40 deg: rot_leg_R.003 (40.0, [1.0, 0.0, 0.0]); def_feet_R.001 (40.0, [1.0, 0.0, 0.0])
+  fk_leg_R.003 Z 40 deg: rot_leg_R.003 (40.0, [-0.0, 0.0, 1.0]); def_feet_R.001 (40.0, [-0.0, 0.0, 1.0])
+== spine1 twist vs hips: random poses of hips / shoulders / rot_spine_* (in the rig's own controls)
+  spine1 local (rel hips): twist |max| 0.000 deg, total angle max 43.4 deg
+  spine2 local (rel spine1): twist |max| 55.623 deg, total angle max 71.8 deg
+  spine3 local (rel spine2): twist |max| 45.224 deg, total angle max 50.7 deg
+  hips Y 30 deg alone: def_spine.001 world twist -45.0; def_spine.002 local twist -0.0 swing+twist 0.4; def_spine.003 local twist 37.5 swing+twist 37.5; def_spine.004 local twist 7.5 swing+twist 7.5; def_spine.005 local twist 0.0 swing+twist 0.0 ; hips joint head moves 0.5 mm
+  shoulders Y 30 deg alone: def_spine.001 world twist -0.0; def_spine.002 local twist -0.0 swing+twist 0.0; def_spine.003 local twist 7.5 swing+twist 7.5; def_spine.004 local twist 37.5 swing+twist 37.5; def_spine.005 local twist 0.0 swing+twist 0.0 ; hips joint head moves 0.0 mm
+  rot_spine_DOWN.001 Y 30 deg alone: def_spine.001 world twist -30.0; def_spine.002 local twist -0.0 swing+twist 0.0; def_spine.003 local twist 15.0 swing+twist 15.0; def_spine.004 local twist 15.0 swing+twist 15.0; def_spine.005 local twist 0.0 swing+twist 0.0 ; hips joint head moves 0.9 mm
+  rot_spine_DOWN.002 Y 30 deg alone: def_spine.001 world twist -30.0; def_spine.002 local twist -0.0 swing+twist 0.4; def_spine.003 local twist 30.0 swing+twist 30.0; def_spine.004 local twist 0.0 swing+twist 0.0; def_spine.005 local twist 0.0 swing+twist 0.0 ; hips joint head moves 0.0 mm
+  rot_spine_UP.001 Y 30 deg alone: def_spine.001 world twist -0.0; def_spine.002 local twist -0.0 swing+twist 0.0; def_spine.003 local twist 15.0 swing+twist 15.0; def_spine.004 local twist 15.0 swing+twist 15.0; def_spine.005 local twist 0.0 swing+twist 0.0 ; hips joint head moves 0.0 mm
+  rot_spine_UP.002 Y 30 deg alone: def_spine.001 world twist -0.0; def_spine.002 local twist -0.0 swing+twist 0.0; def_spine.003 local twist 0.0 swing+twist 0.0; def_spine.004 local twist 30.0 swing+twist 30.0; def_spine.005 local twist 0.0 swing+twist 0.0 ; hips joint head moves 0.0 mm
+== IK constraints on the limb chains, their influence, and drivers
+  IK on ik_leg_L.004 target ik_subleg_L.002 pole  chain 2 infl 1.0 mute False stretch 0.0
+  IK on ik_leg_R.004 target ik_subleg_R.002 pole  chain 2 infl 1.0 mute False stretch 0.0
+  IK on ik_pinky_L.003 target ik_pinky_L.004 pole  chain 3 infl 1.0 mute False stretch 0.1
+  IK on ik_ring_finger_L.003 target ik_ring_finger_L.004 pole  chain 3 infl 1.0 mute False stretch 0.1
+  IK on ik_middle_finger_L.003 target ik_middle_finger_L.004 pole  chain 3 infl 1.0 mute False stretch 0.1
+  IK on ik_index_finger_L.003 target ik_index_finger_L.004 pole  chain 3 infl 1.0 mute False stretch 0.1
+  IK on ik_thumb_L.003 target ik_thumb_L.004 pole  chain 3 infl 1.0 mute False stretch 0.1
+  IK on ik_arm_L.002 target ik_arm_L.003 pole polearm_L chain 2 infl 0.0 mute False stretch 0.1
+  IK on ik_arm_L.002 target ik_arm_L.003 pole  chain 2 infl 1.0 mute False stretch 0.1
+  IK on ik_pinky_R.003 target ik_pinky_R.004 pole  chain 3 infl 1.0 mute False stretch 0.1
+  IK on ik_ring_finger_R.003 target ik_ring_finger_R.004 pole  chain 3 infl 1.0 mute False stretch 0.1
+  IK on ik_middle_finger_R.003 target ik_middle_finger_R.004 pole  chain 3 infl 1.0 mute False stretch 0.1
+  IK on ik_index_finger_R.003 target ik_index_finger_R.004 pole  chain 3 infl 1.0 mute False stretch 0.1
+  IK on ik_thumb_R.003 target ik_thumb_R.004 pole  chain 3 infl 1.0 mute False stretch 0.1
+  IK on ik_arm_R.002 target ik_arm_R.003 pole polearm_R chain 2 infl 0.0 mute False stretch 0.1
+  IK on ik_arm_R.002 target ik_arm_R.003 pole  chain 2 infl 1.0 mute False stretch 0.1
+  IK on ik_tongue.003 target ik_tongue.004 pole  chain 3 infl 1.0 mute False stretch 0.1
+  IK on ik_leg_L.002 target ik_subleg_L.001 pole poleleg_L chain 2 infl 0.0 mute False stretch 0.1
+  IK on ik_leg_L.002 target ik_subleg_L.001 pole  chain 2 infl 1.0 mute False stretch 0.1
+  IK on ik_leg_R.002 target ik_subleg_R.001 pole poleleg_R chain 2 infl 0.0 mute False stretch 0.1
+  IK on ik_leg_R.002 target ik_subleg_R.001 pole  chain 2 infl 1.0 mute False stretch 0.1
+  DRV pose.bones["cont_arm_DOWN_L.003"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_arm_DOWN_L.003"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_arm_DOWN_L.002"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_arm_DOWN_L.001"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_arm_DOWN_L.002"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_arm_DOWN_L.001"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_arm_UP_L.003"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_arm_UP_L.002"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_arm_UP_L.001"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_arm_UP_L.003"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_arm_UP_L.002"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_arm_UP_L.001"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_arm_UP_R.001"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_arm_DOWN_R.001"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_arm_UP_R.003"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_arm_UP_R.002"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_arm_DOWN_R.002"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_arm_DOWN_R.003"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_arm_UP_R.001"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_arm_UP_R.002"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_arm_UP_R.003"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_arm_DOWN_R.001"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_arm_DOWN_R.002"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_arm_DOWN_R.003"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].elbow_cartoon_R', '')])]
+  DRV pose.bones["ik_arm_L.002"].constraints["IK.001"].influence 0 type AVERAGE expr arm_rot_R valid False vars [('arm_rot_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_rot_R', '')])]
+  DRV pose.bones["ik_arm_L.003"].constraints["Armature"].targets[4].weight 0 type SCRIPTED expr arm_followed_L == 4 valid False vars [('arm_followed_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_L', '')])]
+  DRV pose.bones["ik_arm_L.003"].constraints["Armature"].targets[3].weight 0 type SCRIPTED expr arm_followed_L == 3 valid False vars [('arm_followed_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_L', '')])]
+  DRV pose.bones["ik_arm_L.003"].constraints["Armature"].targets[2].weight 0 type SCRIPTED expr arm_followed_L == 2 valid False vars [('arm_followed_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_L', '')])]
+  DRV pose.bones["ik_arm_L.003"].constraints["Armature"].targets[1].weight 0 type SCRIPTED expr arm_followed_L == 1 valid False vars [('arm_followed_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_L', '')])]
+  DRV pose.bones["ik_arm_L.003"].constraints["Armature"].targets[0].weight 0 type SCRIPTED expr arm_followed_L == 0 valid False vars [('arm_followed_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_L', '')])]
+  DRV pose.bones["ik_arm_L.002"].constraints["IK.001"].use_stretch 0 type AVERAGE expr arm_stretch_to_R valid False vars [('arm_stretch_to_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_stretch_to_R', '')])]
+  DRV pose.bones["ik_arm_R.002"].constraints["IK.001"].use_stretch 0 type AVERAGE expr arm_stretch_to_L valid False vars [('arm_stretch_to_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_stretch_to_L', '')])]
+  DRV pose.bones["ik_arm_R.002"].constraints["IK.001"].influence 0 type AVERAGE expr arm_rot_L valid False vars [('arm_rot_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_rot_L', '')])]
+  DRV pose.bones["ik_arm_R.002"].constraints["IK"].use_stretch 0 type AVERAGE expr arm_stretch_to_L valid False vars [('arm_stretch_to_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_stretch_to_L', '')])]
+  DRV pose.bones["ik_arm_L.002"].constraints["IK"].use_stretch 0 type AVERAGE expr arm_stretch_to_R valid False vars [('arm_stretch_to_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_stretch_to_R', '')])]
+  DRV pose.bones["rot_arm_L.001"].constraints["Copy Transforms.001"].influence 0 type AVERAGE expr arm_ik_fk_L valid False vars [('arm_ik_fk_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_ik_fk_L', '')])]
+  DRV pose.bones["rot_arm_L.002"].constraints["Copy Transforms.001"].influence 0 type AVERAGE expr arm_ik_fk_L valid False vars [('arm_ik_fk_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_ik_fk_L', '')])]
+  DRV pose.bones["rot_arm_R.001"].constraints["Copy Transforms.001"].influence 0 type AVERAGE expr arm_ik_fk_R valid False vars [('arm_ik_fk_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_ik_fk_R', '')])]
+  DRV pose.bones["rot_arm_R.002"].constraints["Copy Transforms.001"].influence 0 type AVERAGE expr arm_ik_fk_R valid False vars [('arm_ik_fk_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_ik_fk_R', '')])]
+  DRV pose.bones["ik_arm_R.003"].constraints["Armature"].targets[4].weight 0 type SCRIPTED expr arm_followed_R == 4 valid False vars [('arm_followed_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_R', '')])]
+  DRV pose.bones["ik_arm_R.003"].constraints["Armature"].targets[3].weight 0 type SCRIPTED expr arm_followed_R == 3 valid False vars [('arm_followed_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_R', '')])]
+  DRV pose.bones["ik_arm_R.003"].constraints["Armature"].targets[2].weight 0 type SCRIPTED expr arm_followed_R == 2 valid False vars [('arm_followed_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_R', '')])]
+  DRV pose.bones["ik_arm_R.003"].constraints["Armature"].targets[1].weight 0 type SCRIPTED expr arm_followed_R == 1 valid False vars [('arm_followed_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_R', '')])]
+  DRV pose.bones["ik_arm_R.003"].constraints["Armature"].targets[0].weight 0 type SCRIPTED expr arm_followed_R == 0 valid False vars [('arm_followed_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_R', '')])]
+  DRV pose.bones["cont_leg_UP_L.001"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_leg_UP_L.001"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_leg_UP_L.002"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_leg_DOWN_L.001"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_leg_UP_L.003"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_leg_DOWN_L.002"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_leg_DOWN_L.003"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_leg_UP_L.002"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_leg_DOWN_L.001"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_leg_UP_L.003"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_leg_DOWN_L.002"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_leg_DOWN_L.003"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_L', '')])]
+  DRV pose.bones["cont_leg_UP_R.001"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_leg_UP_R.001"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_leg_UP_R.002"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_leg_DOWN_R.001"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_leg_UP_R.003"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_leg_DOWN_R.002"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_leg_DOWN_R.003"].constraints["Armature"].targets[1].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_leg_UP_R.002"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_leg_DOWN_R.001"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_leg_UP_R.003"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_leg_DOWN_R.002"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_R', '')])]
+  DRV pose.bones["cont_leg_DOWN_R.003"].constraints["Armature"].targets[0].weight 0 type AVERAGE expr elbow_cartoon_R valid False vars [('leg_elbow_cartoon_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_elbow_cartoon_R', '')])]
+  DRV pose.bones["ik_leg_R.002"].constraints["IK"].influence 0 type AVERAGE expr leg_rot_R valid False vars [('leg_rot_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_rot_R', '')])]
+  DRV pose.bones["ik_leg_L.002"].constraints["IK"].influence 0 type AVERAGE expr leg_rot_L valid False vars [('leg_rot_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_rot_L', '')])]
+  DRV pose.bones["ik_leg_L.002"].constraints["IK"].use_stretch 0 type AVERAGE expr leg_stretch_to_L valid False vars [('leg_stretch_to_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_stretch_to_L', '')])]
+  DRV pose.bones["ik_leg_L.002"].constraints["IK.001"].use_stretch 0 type AVERAGE expr leg_stretch_to_L valid False vars [('leg_stretch_to_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_stretch_to_L', '')])]
+  DRV pose.bones["ik_leg_R.002"].constraints["IK"].use_stretch 0 type AVERAGE expr leg_stretch_to_R valid False vars [('leg_stretch_to_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_stretch_to_R', '')])]
+  DRV pose.bones["ik_leg_R.002"].constraints["IK.001"].use_stretch 0 type AVERAGE expr leg_stretch_to_R valid False vars [('leg_stretch_to_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_stretch_to_R', '')])]
+  DRV pose.bones["rot_leg_L.001"].constraints["Copy Transforms.001"].influence 0 type AVERAGE expr leg_ik_fk_L valid False vars [('leg_ik_fk_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_ik_fk_L', '')])]
+  DRV pose.bones["rot_leg_L.002"].constraints["Copy Transforms.001"].influence 0 type AVERAGE expr leg_ik_fk_L valid False vars [('leg_ik_fk_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_ik_fk_L', '')])]
+  DRV pose.bones["rot_leg_L.003"].constraints["Copy Transforms.001"].influence 0 type AVERAGE expr leg_ik_fk_L valid False vars [('leg_ik_fk_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_ik_fk_L', '')])]
+  DRV pose.bones["rot_leg_L.004"].constraints["Copy Transforms.001"].influence 0 type AVERAGE expr leg_ik_fk_L valid False vars [('leg_ik_fk_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_ik_fk_L', '')])]
+  DRV pose.bones["rot_leg_R.001"].constraints["Copy Transforms.001"].influence 0 type AVERAGE expr leg_ik_fk_R valid False vars [('leg_ik_fk_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_ik_fk_R', '')])]
+  DRV pose.bones["rot_leg_R.002"].constraints["Copy Transforms.001"].influence 0 type AVERAGE expr leg_ik_fk_R valid False vars [('leg_ik_fk_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_ik_fk_R', '')])]
+  DRV pose.bones["rot_leg_R.003"].constraints["Copy Transforms.001"].influence 0 type AVERAGE expr leg_ik_fk_R valid False vars [('leg_ik_fk_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_ik_fk_R', '')])]
+  DRV pose.bones["rot_leg_R.004"].constraints["Copy Transforms.001"].influence 0 type AVERAGE expr leg_ik_fk_R valid False vars [('leg_ik_fk_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_ik_fk_R', '')])]
+  DRV pose.bones["ik_leg_L"].constraints["Armature"].targets[2].weight 0 type SCRIPTED expr leg_followed_L == 2 valid False vars [('leg_followed_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_followed_L', '')])]
+  DRV pose.bones["ik_leg_L"].constraints["Armature"].targets[1].weight 0 type SCRIPTED expr leg_followed_L == 1 valid False vars [('leg_followed_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_followed_L', '')])]
+  DRV pose.bones["ik_leg_L"].constraints["Armature"].targets[0].weight 0 type SCRIPTED expr leg_followed_L == 0 valid False vars [('leg_followed_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_followed_L', '')])]
+  DRV pose.bones["ik_leg_R"].constraints["Armature"].targets[2].weight 0 type SCRIPTED expr leg_followed_R == 2 valid False vars [('leg_followed_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_followed_R', '')])]
+  DRV pose.bones["ik_leg_R"].constraints["Armature"].targets[1].weight 0 type SCRIPTED expr leg_followed_R == 1 valid False vars [('leg_followed_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_followed_R', '')])]
+  DRV pose.bones["ik_leg_R"].constraints["Armature"].targets[0].weight 0 type SCRIPTED expr leg_followed_R == 0 valid False vars [('leg_followed_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_followed_R', '')])]
+  DRV pose.bones["rot_arm_L.003"].constraints["Copy Transforms.001"].influence 0 type AVERAGE expr arm_ik_fk_L valid False vars [('arm_ik_fk_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_ik_fk_L', '')])]
+  DRV pose.bones["rot_arm_R.003"].constraints["Copy Transforms.001"].influence 0 type AVERAGE expr arm_ik_fk_R valid False vars [('arm_ik_fk_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_ik_fk_R', '')])]
+  DRV pose.bones["ik_arm_L.003.001"].constraints["Armature"].targets[0].weight 0 type SCRIPTED expr arm_followed_L == 0 valid False vars [('arm_followed_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_L', '')])]
+  DRV pose.bones["ik_arm_L.003.001"].constraints["Armature"].targets[1].weight 0 type SCRIPTED expr arm_followed_L == 1 valid False vars [('arm_followed_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_L', '')])]
+  DRV pose.bones["ik_arm_L.003.001"].constraints["Armature"].targets[2].weight 0 type SCRIPTED expr arm_followed_L == 2 valid False vars [('arm_followed_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_L', '')])]
+  DRV pose.bones["ik_arm_L.003.001"].constraints["Armature"].targets[3].weight 0 type SCRIPTED expr arm_followed_L == 3 valid False vars [('arm_followed_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_L', '')])]
+  DRV pose.bones["ik_arm_L.003.001"].constraints["Armature"].targets[4].weight 0 type SCRIPTED expr arm_followed_L == 4 valid False vars [('arm_followed_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_L', '')])]
+  DRV pose.bones["ik_arm_R.003.001"].constraints["Armature"].targets[0].weight 0 type SCRIPTED expr arm_followed_R == 0 valid False vars [('arm_followed_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_R', '')])]
+  DRV pose.bones["ik_arm_R.003.001"].constraints["Armature"].targets[1].weight 0 type SCRIPTED expr arm_followed_R == 1 valid False vars [('arm_followed_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_R', '')])]
+  DRV pose.bones["ik_arm_R.003.001"].constraints["Armature"].targets[2].weight 0 type SCRIPTED expr arm_followed_R == 2 valid False vars [('arm_followed_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_R', '')])]
+  DRV pose.bones["ik_arm_R.003.001"].constraints["Armature"].targets[3].weight 0 type SCRIPTED expr arm_followed_R == 3 valid False vars [('arm_followed_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_R', '')])]
+  DRV pose.bones["ik_arm_R.003.001"].constraints["Armature"].targets[4].weight 0 type SCRIPTED expr arm_followed_R == 4 valid False vars [('arm_followed_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].arm_followed_R', '')])]
+  DRV pose.bones["ik_leg_L.005"].constraints["Armature"].targets[0].weight 0 type SCRIPTED expr leg_followed_L == 0 valid False vars [('leg_followed_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_followed_L', '')])]
+  DRV pose.bones["ik_leg_L.005"].constraints["Armature"].targets[1].weight 0 type SCRIPTED expr leg_followed_L == 1 valid False vars [('leg_followed_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_followed_L', '')])]
+  DRV pose.bones["ik_leg_L.005"].constraints["Armature"].targets[2].weight 0 type SCRIPTED expr leg_followed_L == 2 valid False vars [('leg_followed_L', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_followed_L', '')])]
+  DRV pose.bones["ik_leg_R.005"].constraints["Armature"].targets[0].weight 0 type SCRIPTED expr leg_followed_R == 0 valid False vars [('leg_followed_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_followed_R', '')])]
+  DRV pose.bones["ik_leg_R.005"].constraints["Armature"].targets[1].weight 0 type SCRIPTED expr leg_followed_R == 1 valid False vars [('leg_followed_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_followed_R', '')])]
+  DRV pose.bones["ik_leg_R.005"].constraints["Armature"].targets[2].weight 0 type SCRIPTED expr leg_followed_R == 2 valid False vars [('leg_followed_R', 'SINGLE_PROP', [('RC RIG BIPED Light', 'RGC_Armature_GrupsProps[0].leg_followed_R', '')])]
+== custom properties / property groups on object, armature, pose bones (names only)
+  object keys ['RGC_Armature_GrupsProps', 'A_object_PropertyGroup', 'keymesh', 'RGC_Object_GrupsProps', 'roblox_props']
+  armature keys ['rigify_target_rig']
+  bone cont_leg_UP_L.002 ['active_constraint']
+  bone cont_leg_DOWN_L.002 ['Bone_Constraint_list', 'Bone_Constraint_list_index']
+  bone cont_leg_UP_R.002 ['active_constraint']
+  object rna props not default: []

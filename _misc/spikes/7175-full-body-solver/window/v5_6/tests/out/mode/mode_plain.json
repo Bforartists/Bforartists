@@ -1,0 +1,70 @@
+{
+ "prepare": {
+  "tool": true,
+  "kind": "plain",
+  "armature": "PLAIN ARMATURE A",
+  "mode_now": "POSE",
+  "map": "<work>/window/v5_6\\tests\\tmp\\u_mode_plain\\plain_map.json",
+  "joints": 30
+ },
+ "1 pose, puppet tool": {
+  "mode": "POSE",
+  "tool": "puppet.tool",
+  "tool_now": true,
+  "synced_hidden": true,
+  "show_bones": [
+   false
+  ],
+  "others_hidden": {}
+ },
+ "2 object mode": {
+  "mode": "OBJECT",
+  "tool": null,
+  "tool_now": false,
+  "synced_hidden": false,
+  "show_bones": [
+   true
+  ],
+  "others_hidden": {}
+ },
+ "3 edit mode": {
+  "mode": "EDIT",
+  "tool": null,
+  "tool_now": false,
+  "synced_hidden": false,
+  "show_bones": [
+   true
+  ],
+  "others_hidden": {}
+ },
+ "4 back to pose mode": {
+  "mode": "POSE",
+  "tool": "puppet.tool",
+  "tool_now": true,
+  "synced_hidden": true,
+  "show_bones": [
+   false
+  ],
+  "others_hidden": {}
+ },
+ "5 move tool": {
+  "mode": "POSE",
+  "tool": "builtin.move",
+  "tool_now": false,
+  "synced_hidden": false,
+  "show_bones": [
+   true
+  ],
+  "others_hidden": {}
+ },
+ "6 puppet tool again": {
+  "mode": "POSE",
+  "tool": "puppet.tool",
+  "tool_now": true,
+  "synced_hidden": true,
+  "show_bones": [
+   false
+  ],
+  "others_hidden": {}
+ }
+}

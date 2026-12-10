@@ -1,0 +1,39 @@
+{
+ "kind": "rigify",
+ "ver": "v52",
+ "code": "<work>/kit/v5_2/code",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "31f37eba15154cb8",
+ "solver_sha": "692d2b06a4920d99",
+ "oldstep": [
+  {
+   "dragged": "RightHandTip",
+   "error": "TypeError(\"PuppetSolver.solve() got an unexpected keyword argument 'warm'\")",
+   "pending_any": false,
+   "max_diff_step_vs_move_mm": null,
+   "release": null
+  },
+  {
+   "dragged": "Hips",
+   "error": "TypeError(\"PuppetSolver.solve() got an unexpected keyword argument 'warm'\")",
+   "pending_any": false,
+   "max_diff_step_vs_move_mm": null,
+   "release": null
+  },
+  {
+   "dragged": "LeftFoot",
+   "error": "TypeError(\"PuppetSolver.solve() got an unexpected keyword argument 'warm'\")",
+   "pending_any": false,
+   "max_diff_step_vs_move_mm": null,
+   "release": null
+  }
+ ],
+ "seconds": {
+  "oldstep": 0.8,
+  "relcap": 0.0
+ },
+ "errors": [
+  "relcap: TypeError(\"DragSession.release() got an unexpected keyword argument 'max_ms'\")"
+ ]
+}

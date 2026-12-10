@@ -1,0 +1,31 @@
+{
+ "kind": "arp",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "tag": "ik2fk",
+  "mode": "keep"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v5_3/code"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "ik2fk": [
+  {
+   "case": "crouch 300 | feet",
+   "ik_to_fk_jump_no_snap_mm": 285.5,
+   "snap_changes_ik_pose_mm": 0.0,
+   "jump_after_fk_snap_mm": 0.01
+  },
+  {
+   "case": "hand fwd-up | hips",
+   "ik_to_fk_jump_no_snap_mm": 550.6,
+   "snap_changes_ik_pose_mm": 0.0,
+   "jump_after_fk_snap_mm": 0.0
+  }
+ ],
+ "seconds": {
+  "ik2fk": 1.0
+ }
+}

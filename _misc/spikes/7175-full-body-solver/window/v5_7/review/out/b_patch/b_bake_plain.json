@@ -1,0 +1,967 @@
+{
+ "kind": "plain",
+ "code": "<work>/window/v5_7/review/code_patch_b/code",
+ "cases": {
+  "S1 builder-like (feet 1-24, hips keyed)": {
+   "slide_before": {
+    "mixamorig:LeftFoot": 335.41,
+    "mixamorig:RightFoot": 335.41
+   },
+   "slide_after": {
+    "mixamorig:LeftFoot": 0.017,
+    "mixamorig:RightFoot": 0.021
+   },
+   "frames": 24,
+   "ms_per_frame": 83.3,
+   "ms_total": 2071,
+   "keys": 2640,
+   "controls": 11,
+   "key_types": {
+    "GENERATED": 2640
+   },
+   "end_jump_mm": {
+    "24": 0.0,
+    "25": 0.0
+   },
+   "anim_alone_jump": {
+    "24": 1.85,
+    "25": 0.0
+   },
+   "idempotent": {
+    "curves_differing": 36,
+    "key_count_1": 2640,
+    "key_count_2": 2640,
+    "max_value_diff": 0.0005119999999999986,
+    "joints_max_diff_mm": 0.147,
+    "worst_curve": [
+     "pose.bones[\"mixamorig:LeftUpLeg\"].rotation_quaternion|2",
+     0.0005119999999999986
+    ]
+   },
+   "remove": {
+    "removed": 2626,
+    "restored": 14,
+    "curves_removed": 103,
+    "kept_edited": 0
+   },
+   "curves_differing_after_remove": 0,
+   "undo": {
+    "op_call": [
+     "FINISHED"
+    ],
+    "changed_by_bake": 110,
+    "differing_after_undo": 0,
+    "differing_after_redo_vs_bake": 0,
+    "bake_record_after_undo": true
+   },
+   "playback": {
+    "handlers_left": 0,
+    "worst_bone_mm": 0.0
+   }
+  },
+  "S7 animator edits after bake, then Remove": {
+   "step 1": {
+    "type_of_own_key_on_baked_frame": [
+     "GENERATED",
+     "GENERATED",
+     "GENERATED",
+     "GENERATED"
+    ],
+    "remove": {
+     "removed": 2621,
+     "restored": 14,
+     "curves_removed": 98,
+     "kept_edited": 5
+    },
+    "edited_baked_key_13_kept": true,
+    "own_key_frame9_present_after": true,
+    "own_key_frame10_or_30_present_after": true,
+    "own_key_on_untouched_control_present": true,
+    "curves_vs_before_bake": 9,
+    "keys_before_remove": {
+     "pose.bones[\"mixamorig:LeftUpLeg\"].location|0": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.2,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].location|1": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].location|2": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].rotation_quaternion|0": [
+      [
+       9.0,
+       0.990852,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.988276,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.979541,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].rotation_quaternion|1": [
+      [
+       9.0,
+       0.11928,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.131669,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.159698,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].rotation_quaternion|2": [
+      [
+       9.0,
+       -0.03506,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       -0.042423,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       -0.064764,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].rotation_quaternion|3": [
+      [
+       9.0,
+       -0.052494,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       -0.064604,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       -0.103926,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].scale|0": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].scale|1": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].scale|2": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].location|0": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].location|1": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].location|2": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].rotation_quaternion|0": [
+      [
+       9.0,
+       0.9,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.988276,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.979542,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       30.0,
+       0.9,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].rotation_quaternion|1": [
+      [
+       9.0,
+       0.3,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.131684,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.159723,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       30.0,
+       0.3,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].rotation_quaternion|2": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       -0.042423,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       -0.064764,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       30.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].rotation_quaternion|3": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       -0.06457,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       -0.103884,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       30.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].scale|0": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].scale|1": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].scale|2": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ]
+    },
+    "keys_after_remove": {
+     "pose.bones[\"mixamorig:LeftUpLeg\"].location|0": [
+      [
+       13.0,
+       0.2,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].rotation_quaternion|0": [
+      [
+       9.0,
+       0.9,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       30.0,
+       0.9,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].rotation_quaternion|1": [
+      [
+       9.0,
+       0.3,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       30.0,
+       0.3,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].rotation_quaternion|2": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       30.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].rotation_quaternion|3": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       30.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ]
+    }
+   },
+   "step 2": {
+    "type_of_own_key_on_baked_frame": [
+     "GENERATED",
+     "GENERATED",
+     "GENERATED",
+     "GENERATED"
+    ],
+    "remove": {
+     "removed": 1411,
+     "restored": 14,
+     "curves_removed": 98,
+     "kept_edited": 5
+    },
+    "edited_baked_key_13_kept": true,
+    "own_key_frame9_present_after": true,
+    "own_key_frame10_or_30_present_after": true,
+    "own_key_on_untouched_control_present": true,
+    "curves_vs_before_bake": 9,
+    "keys_before_remove": {
+     "pose.bones[\"mixamorig:LeftUpLeg\"].location|0": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.2,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].location|1": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].location|2": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].rotation_quaternion|0": [
+      [
+       9.0,
+       0.990852,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.979547,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].rotation_quaternion|1": [
+      [
+       9.0,
+       0.11928,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.159707,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].rotation_quaternion|2": [
+      [
+       9.0,
+       -0.03506,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       -0.064682,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].rotation_quaternion|3": [
+      [
+       9.0,
+       -0.052494,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       -0.103912,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].scale|0": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].scale|1": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:LeftUpLeg\"].scale|2": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].location|0": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].location|1": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].location|2": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].rotation_quaternion|0": [
+      [
+       9.0,
+       0.9,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.9,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       13.0,
+       0.979548,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].rotation_quaternion|1": [
+      [
+       9.0,
+       0.3,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.3,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       13.0,
+       0.159732,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].rotation_quaternion|2": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       13.0,
+       -0.064682,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].rotation_quaternion|3": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       13.0,
+       -0.10387,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].scale|0": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].scale|1": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].scale|2": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ]
+    },
+    "keys_after_remove": {
+     "pose.bones[\"mixamorig:LeftUpLeg\"].location|0": [
+      [
+       13.0,
+       0.2,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].rotation_quaternion|0": [
+      [
+       9.0,
+       0.9,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.9,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].rotation_quaternion|1": [
+      [
+       9.0,
+       0.3,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.3,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].rotation_quaternion|2": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"mixamorig:RightUpLeg\"].rotation_quaternion|3": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

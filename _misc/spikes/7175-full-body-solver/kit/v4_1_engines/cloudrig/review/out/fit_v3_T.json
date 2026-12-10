@@ -1,0 +1,30 @@
+{
+ "code": "<work>/puppet-round/v3_kit/code",
+ "map": "T.json",
+ "test": "fit",
+ "opt": {},
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+ "rows": [
+  {
+   "start": "fk_rest",
+   "size": 0.25,
+   "rig_vs_puppet_mm": 56.97480531940485
+  },
+  {
+   "start": "fk_rest",
+   "size": 0.5,
+   "rig_vs_puppet_mm": 100.19568834080289
+  },
+  {
+   "start": "ik_rest",
+   "size": 0.25,
+   "rig_vs_puppet_mm": 122.1861677055711
+  },
+  {
+   "start": "ik_rest",
+   "size": 0.5,
+   "rig_vs_puppet_mm": 169.76898292673232
+  }
+ ]
+}

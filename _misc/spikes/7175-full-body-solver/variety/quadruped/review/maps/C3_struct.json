@@ -1,0 +1,125 @@
+{
+ "tag": "C3",
+ "guesses": [
+  {
+   "item": "root",
+   "what": "arm1 (biggest of 1 deform roots)",
+   "certain": true
+  },
+  {
+   "item": "twist halves",
+   "what": "0 merged: []",
+   "certain": false,
+   "note": "rule R1: a zero-bend joint (< 0.2 deg) between two bent joints, equal halves, connected"
+  },
+  {
+   "item": "chest",
+   "what": "none (no path joint with 2 limb branches): stages left to the kit",
+   "certain": false,
+   "note": "rule R4: most limb branches, ties to the head end"
+  },
+  {
+   "item": "hind carrier",
+   "what": "None",
+   "certain": false,
+   "note": "the path joint nearest the root where >= 2 limbs branch; the kit v5_3 has no slot for it (one carrier: the chest)"
+  },
+  {
+   "item": "marker bones folded",
+   "what": "{}",
+   "certain": false,
+   "note": "rule R3: single leaf bones hanging from the trunk path; their vertices follow the parent joint"
+  },
+  {
+   "item": "branches",
+   "what": [],
+   "certain": false,
+   "note": "rule R6: paired = limb, midline = tail"
+  },
+  {
+   "item": "joint classes",
+   "what": {},
+   "certain": false,
+   "note": "rules R7, R8"
+  },
+  {
+   "item": "pins",
+   "what": "ground plane z=0 band 0.017 m, lowest vertex 0.090 m (NOT on the ground: no default pins); default pins []",
+   "certain": false
+  },
+  {
+   "item": "size",
+   "what": "longest dimension 0.576 m, height 0.483 m -> K 1.000, scale_m 0.403",
+   "certain": false
+  }
+ ],
+ "auto2": {
+  "N": 3,
+  "dof": 9,
+  "K": 1.0,
+  "height": 0.4832,
+  "scale": 0.4031,
+  "root": "arm1",
+  "top": "arm2",
+  "g4": [
+   "arm1"
+  ],
+  "g3": [
+   "arm2"
+  ],
+  "g2": [],
+  "trunk": [
+   "arm1",
+   "arm2"
+  ],
+  "limbs": [],
+  "arm_roots": [],
+  "hinge": [],
+  "limited": [],
+  "default_pins": [],
+  "hinge_range_deg": {}
+ },
+ "auto1": {
+  "N": 3,
+  "dof": 9,
+  "K": 1.0,
+  "height": 0.4832,
+  "scale": 0.4059,
+  "root": "arm1",
+  "top": "arm2",
+  "g4": [
+   "arm1"
+  ],
+  "g3": [
+   "arm2"
+  ],
+  "g2": [],
+  "trunk": [
+   "arm1",
+   "arm2"
+  ],
+  "limbs": [],
+  "arm_roots": [],
+  "hinge": [],
+  "limited": [],
+  "default_pins": [],
+  "hinge_range_deg": {}
+ },
+ "auto2_extra": {
+  "path": [
+   "arm1",
+   "arm2"
+  ],
+  "chest": null,
+  "hind_carrier": null,
+  "neck": [],
+  "head": null,
+  "merged": {},
+  "folded": {},
+  "classes": {},
+  "branches": [],
+  "K": 1.0,
+  "longest": 0.5758940577507019,
+  "height": 0.48316141963005066
+ }
+}

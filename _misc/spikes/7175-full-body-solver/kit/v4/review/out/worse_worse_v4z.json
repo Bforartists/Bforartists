@@ -1,0 +1,78 @@
+{
+ "rows": [
+  {
+   "miss_mm": 245.11324034260863,
+   "puppet_miss_mm": 0.18474607877575563,
+   "pinned_moved_mm": 189.42321783750438,
+   "pinned_turn_deg": 0.0,
+   "rig_vs_puppet_change_mm": 280.3192893817366,
+   "rig_vs_puppet_joint": "head_end",
+   "anchor_off_mm": null,
+   "mesh_moved_mm": 235.72497388239395,
+   "start": "hipsfk_keyed200_+",
+   "role": "hand_L",
+   "clamp_deg": 105.6041902420433,
+   "clamp_joint": "spine2",
+   "anchor_offset_mm": 189.42233703101164,
+   "other_frames_far_mm": 279.1569846796252
+  },
+  {
+   "miss_mm": 199.76414488365756,
+   "puppet_miss_mm": 0.8290804346744195,
+   "pinned_moved_mm": 189.42261635999074,
+   "pinned_turn_deg": 0.0,
+   "rig_vs_puppet_change_mm": 236.1979515603993,
+   "rig_vs_puppet_joint": "uarm_R",
+   "anchor_off_mm": null,
+   "mesh_moved_mm": 218.46968847266743,
+   "start": "hipsfk_keyed200_+",
+   "role": "hand_R",
+   "clamp_deg": 105.6041902420433,
+   "clamp_joint": "spine2",
+   "anchor_offset_mm": 189.42233703101164,
+   "other_frames_far_mm": 218.46968847266743
+  },
+  {
+   "miss_mm": 136.01254940402723,
+   "puppet_miss_mm": 4.536820731455379,
+   "pinned_moved_mm": 175.19961208336187,
+   "pinned_turn_deg": 0.0,
+   "rig_vs_puppet_change_mm": 175.20438081116654,
+   "rig_vs_puppet_joint": "clav_L",
+   "anchor_off_mm": null,
+   "mesh_moved_mm": 180.5451195801091,
+   "start": "hipsfk_keyed200_-",
+   "role": "hand_L",
+   "clamp_deg": 105.6039925418585,
+   "clamp_joint": "spine2",
+   "anchor_offset_mm": 175.20211041128488,
+   "other_frames_far_mm": 200.9799346729911
+  },
+  {
+   "miss_mm": 131.46415580076953,
+   "puppet_miss_mm": 0.3999793496251589,
+   "pinned_moved_mm": 175.20217520101943,
+   "pinned_turn_deg": 0.0,
+   "rig_vs_puppet_change_mm": 175.2380864488851,
+   "rig_vs_puppet_joint": "hand_end_L",
+   "anchor_off_mm": null,
+   "mesh_moved_mm": 175.58488333768472,
+   "start": "hipsfk_keyed200_-",
+   "role": "hand_R",
+   "clamp_deg": 105.6039925418585,
+   "clamp_joint": "spine2",
+   "anchor_offset_mm": 175.20211041128488,
+   "other_frames_far_mm": 176.2688108697477
+  }
+ ],
+ "info": {
+  "diag": "",
+  "ver": "v4z",
+  "code": "<work>/kit/v4/code",
+  "puppet_sha256": "6dac694d465cdb797abeff324e580177c0baeb326925f173b8f8624a32873055",
+  "blender": "5.4.0 Alpha",
+  "map_sha256": "97485f04cf8b9aefe45c513045801525a7068e58c2b9158266b2ec7ed7037d51",
+  "height_m": 1.7879999428987503,
+  "K": 1.0
+ }
+}

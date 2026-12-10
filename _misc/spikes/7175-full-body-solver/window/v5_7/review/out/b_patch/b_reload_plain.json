@@ -1,0 +1,99 @@
+{
+ "kind": "plain",
+ "before_setup": {
+  "prop_v57": true,
+  "tracks_in_prop": [
+   "mixamorig:LeftFoot",
+   "mixamorig:RightFoot"
+  ],
+  "curves": []
+ },
+ "after_setup": {
+  "tracks": {
+   "mixamorig:LeftFoot": [
+    [
+     10,
+     20,
+     true,
+     false,
+     false,
+     false,
+     [
+      0.092,
+      0.016,
+      0.085
+     ]
+    ]
+   ],
+   "mixamorig:RightFoot": [
+    [
+     5,
+     null,
+     true,
+     false,
+     false,
+     false,
+     [
+      -0.092,
+      0.016,
+      0.085
+     ]
+    ]
+   ]
+  },
+  "prop_tracks": [
+   "mixamorig:LeftFoot",
+   "mixamorig:RightFoot"
+  ],
+  "curves": [
+   "[\"puppet_pin_mixamorig:LeftFoot\"]",
+   "[\"puppet_pin_mixamorig:RightFoot\"]"
+  ]
+ },
+ "after_explicit_load_pins": {
+  "tracks": {
+   "mixamorig:LeftFoot": [
+    [
+     10,
+     20,
+     true,
+     false,
+     false,
+     false,
+     [
+      0.092,
+      0.016,
+      0.085
+     ]
+    ]
+   ],
+   "mixamorig:RightFoot": [
+    [
+     5,
+     null,
+     true,
+     false,
+     false,
+     false,
+     [
+      -0.092,
+      0.016,
+      0.085
+     ]
+    ]
+   ]
+  }
+ },
+ "after_a_toggle_with_autokey": {
+  "tracks": [
+   "mixamorig:LeftFoot",
+   "mixamorig:RightFoot",
+   "mixamorig:RightHand"
+  ],
+  "curves": [
+   "[\"puppet_pin_mixamorig:LeftFoot\"]",
+   "[\"puppet_pin_mixamorig:RightFoot\"]",
+   "[\"puppet_pin_mixamorig:RightHand\"]"
+  ]
+ }
+}

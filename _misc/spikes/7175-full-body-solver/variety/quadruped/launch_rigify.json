@@ -1,0 +1,6 @@
+{
+ "blend": "<work>/variety/quadruped/rig/rigify_quad_dog_fk.blend",
+ "map": "<work>/variety/quadruped/maps/rigify_quad_dog.json",
+ "armature": "RIG QUAD Dog",
+ "notes": "Generated Rigify quadruped control rig in FK mode (IK_FK = 1 on the four limb parent bones; scripts stay disabled). Puppet is ROOTED AT THE CHEST (the Rigify FK spine is a chain from the chest to the hips). Try first: drag a paw, the head tip, the tail tip with the four paws pinned. Known rough: the paws slip a few mm to tens of mm when the body bends a lot (spine_fk.007 also turns the front body by half, the map cannot express that); do not switch the legs to IK (the map is FK only); the hips/chest roles differ from the plain dog (hips joint is at the pelvis pivot, 0.2 m from the tail base)."
+}

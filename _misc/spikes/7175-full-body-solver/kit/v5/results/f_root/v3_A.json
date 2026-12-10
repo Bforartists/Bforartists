@@ -1,0 +1,42 @@
+{
+ "variant": "A",
+ "code": "<work>/puppet-round/v3_kit/code",
+ "rows": [
+  {
+   "start": "rest",
+   "size_mm": 0.0,
+   "rig_joints_moved_max_mm": 0.0,
+   "mesh_moved_max_mm": 4.180683577104105e-11,
+   "hand_miss_mm": 0.0,
+   "root_rot_change_deg": 0.0,
+   "root_loc_change_mm": 0.0
+  },
+  {
+   "start": "rest",
+   "size_mm": 150.0,
+   "rig_joints_moved_max_mm": 147.22444601027016,
+   "mesh_moved_max_mm": 168.53886282455727,
+   "hand_miss_mm": 3.910904587513064,
+   "root_rot_change_deg": 0.0,
+   "root_loc_change_mm": 0.10235382616519928
+  },
+  {
+   "start": "root_turn30_move",
+   "size_mm": 0.0,
+   "rig_joints_moved_max_mm": 67.34281085478692,
+   "mesh_moved_max_mm": 67.57339417008265,
+   "hand_miss_mm": 67.3427493409218,
+   "root_rot_change_deg": 30.000006007119833,
+   "root_loc_change_mm": 2.6143468858208507e-05
+  },
+  {
+   "start": "root_turn30_move",
+   "size_mm": 150.0,
+   "rig_joints_moved_max_mm": 163.49223599727588,
+   "mesh_moved_max_mm": 183.98356340947853,
+   "hand_miss_mm": 69.4599756896299,
+   "root_rot_change_deg": 30.000006007119833,
+   "root_loc_change_mm": 0.08618428558111191
+  }
+ ]
+}

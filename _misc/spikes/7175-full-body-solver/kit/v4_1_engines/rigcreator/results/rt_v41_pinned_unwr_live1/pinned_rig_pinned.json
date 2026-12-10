@@ -1,0 +1,347 @@
+{
+ "rows": [
+  {
+   "start": "unwritten_move|Root_move.002|up",
+   "group": "unwritten_control",
+   "role": "hand",
+   "limit_clamp_deg": 0.00018931503700084457,
+   "limit_clamp_joint": "shin_R",
+   "dragged_joint_miss_mm": 0.03318868311823173,
+   "pinned_joints_moved_mm_max": 0.007794550155866508,
+   "pinned_first_joint_moved_mm_max": 0.007648985360223038,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 0.03316213742738263
+  },
+  {
+   "start": "unwritten_move|Root_move.002|up",
+   "group": "unwritten_control",
+   "role": "hips",
+   "limit_clamp_deg": 0.00018931503700084457,
+   "limit_clamp_joint": "shin_R",
+   "dragged_joint_miss_mm": 1.3277273166812547,
+   "pinned_joints_moved_mm_max": 0.005228927659859969,
+   "pinned_first_joint_moved_mm_max": 0.005228927659859969,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 1.3273705239320466
+  },
+  {
+   "start": "unwritten_turn|Root_move.002",
+   "group": "unwritten_control",
+   "role": "hand",
+   "limit_clamp_deg": 0.0007460242949955162,
+   "limit_clamp_joint": "farm_L",
+   "dragged_joint_miss_mm": 0.018470122754383467,
+   "pinned_joints_moved_mm_max": 0.004270060278031666,
+   "pinned_first_joint_moved_mm_max": 0.004270060278031666,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 0.021517571706744034
+  },
+  {
+   "start": "unwritten_turn|Root_move.002",
+   "group": "unwritten_control",
+   "role": "hips",
+   "limit_clamp_deg": 0.0007460242949955162,
+   "limit_clamp_joint": "farm_L",
+   "dragged_joint_miss_mm": 1.3189633898034119,
+   "pinned_joints_moved_mm_max": 0.005349537622257449,
+   "pinned_first_joint_moved_mm_max": 0.005334615707397461,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 1.319101113878927
+  },
+  {
+   "start": "unwritten_move|Root_move.001|up",
+   "group": "unwritten_control",
+   "role": "hand",
+   "limit_clamp_deg": 0.00018931503700084457,
+   "limit_clamp_joint": "shin_R",
+   "dragged_joint_miss_mm": 0.03318868311823173,
+   "pinned_joints_moved_mm_max": 0.007794550155866508,
+   "pinned_first_joint_moved_mm_max": 0.007648985360223038,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 0.03316213742738263
+  },
+  {
+   "start": "unwritten_move|Root_move.001|up",
+   "group": "unwritten_control",
+   "role": "hips",
+   "limit_clamp_deg": 0.00018931503700084457,
+   "limit_clamp_joint": "shin_R",
+   "dragged_joint_miss_mm": 1.3277273166812547,
+   "pinned_joints_moved_mm_max": 0.005228927659859969,
+   "pinned_first_joint_moved_mm_max": 0.005228927659859969,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 1.3273705239320466
+  },
+  {
+   "start": "unwritten_turn|Root_move.001",
+   "group": "unwritten_control",
+   "role": "hand",
+   "limit_clamp_deg": 0.0007460242949955162,
+   "limit_clamp_joint": "farm_L",
+   "dragged_joint_miss_mm": 0.018470122754383467,
+   "pinned_joints_moved_mm_max": 0.004270060278031666,
+   "pinned_first_joint_moved_mm_max": 0.004270060278031666,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 0.021517571706744034
+  },
+  {
+   "start": "unwritten_turn|Root_move.001",
+   "group": "unwritten_control",
+   "role": "hips",
+   "limit_clamp_deg": 0.0007460242949955162,
+   "limit_clamp_joint": "farm_L",
+   "dragged_joint_miss_mm": 1.3189633898034119,
+   "pinned_joints_moved_mm_max": 0.005349537622257449,
+   "pinned_first_joint_moved_mm_max": 0.005334615707397461,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 1.319101113878927
+  },
+  {
+   "start": "unwritten_turn|root_rotation",
+   "group": "unwritten_control",
+   "role": "hand",
+   "limit_clamp_deg": 0.0003498241288306494,
+   "limit_clamp_joint": "farm_R",
+   "dragged_joint_miss_mm": 0.018722302173451513,
+   "pinned_joints_moved_mm_max": 0.0021457672119140625,
+   "pinned_first_joint_moved_mm_max": 0.0021457672119140625,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 0.02151708141526149
+  },
+  {
+   "start": "unwritten_turn|root_rotation",
+   "group": "unwritten_control",
+   "role": "hips",
+   "limit_clamp_deg": 0.0003498241288306494,
+   "limit_clamp_joint": "farm_R",
+   "dragged_joint_miss_mm": 1.3187397935047533,
+   "pinned_joints_moved_mm_max": 0.0041058039901958766,
+   "pinned_first_joint_moved_mm_max": 0.0041058039901958766,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 1.3190801820221576
+  },
+  {
+   "start": "unwritten_move|Root_move|up",
+   "group": "unwritten_control",
+   "role": "hand",
+   "limit_clamp_deg": 0.00018931503700084457,
+   "limit_clamp_joint": "shin_R",
+   "dragged_joint_miss_mm": 0.03318868311823173,
+   "pinned_joints_moved_mm_max": 0.007794550155866508,
+   "pinned_first_joint_moved_mm_max": 0.007648985360223038,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 0.03316213742738263
+  },
+  {
+   "start": "unwritten_move|Root_move|up",
+   "group": "unwritten_control",
+   "role": "hips",
+   "limit_clamp_deg": 0.00018931503700084457,
+   "limit_clamp_joint": "shin_R",
+   "dragged_joint_miss_mm": 1.327488946333619,
+   "pinned_joints_moved_mm_max": 0.005394796609394436,
+   "pinned_first_joint_moved_mm_max": 0.005394796609394436,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 1.3273705239320466
+  },
+  {
+   "start": "unwritten_turn|Root_move",
+   "group": "unwritten_control",
+   "role": "hand",
+   "limit_clamp_deg": 0.0007460242949955162,
+   "limit_clamp_joint": "farm_L",
+   "dragged_joint_miss_mm": 0.018470122754383467,
+   "pinned_joints_moved_mm_max": 0.004270060278031666,
+   "pinned_first_joint_moved_mm_max": 0.004270060278031666,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 0.021517571706744034
+  },
+  {
+   "start": "unwritten_turn|Root_move",
+   "group": "unwritten_control",
+   "role": "hips",
+   "limit_clamp_deg": 0.0007460242949955162,
+   "limit_clamp_joint": "farm_L",
+   "dragged_joint_miss_mm": 1.3189633898034119,
+   "pinned_joints_moved_mm_max": 0.005349537622257449,
+   "pinned_first_joint_moved_mm_max": 0.005334615707397461,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 1.319101113878927
+  },
+  {
+   "start": "unwritten_move|shoulders|up",
+   "group": "unwritten_control",
+   "role": "hand",
+   "limit_clamp_deg": 0.00018917460417996858,
+   "limit_clamp_joint": "shin_R",
+   "dragged_joint_miss_mm": 3.6111694719133713,
+   "pinned_joints_moved_mm_max": 0.004498571472464048,
+   "pinned_first_joint_moved_mm_max": 0.004498571472464048,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 0.026584569339088936
+  },
+  {
+   "start": "unwritten_move|shoulders|up",
+   "group": "unwritten_control",
+   "role": "hips",
+   "limit_clamp_deg": 0.00018917460417996858,
+   "limit_clamp_joint": "shin_R",
+   "dragged_joint_miss_mm": 1.3277273166812547,
+   "pinned_joints_moved_mm_max": 0.004333651195534679,
+   "pinned_first_joint_moved_mm_max": 0.004333651195534679,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 1.3273775086861068
+  },
+  {
+   "start": "unwritten_turn|shoulders",
+   "group": "unwritten_control",
+   "role": "hand",
+   "limit_clamp_deg": 0.0009241210920152763,
+   "limit_clamp_joint": "farm_L",
+   "dragged_joint_miss_mm": 0.059265096477181554,
+   "pinned_joints_moved_mm_max": 0.01414127263161037,
+   "pinned_first_joint_moved_mm_max": 0.011602293284871345,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 0.06011545886179627
+  },
+  {
+   "start": "unwritten_turn|shoulders",
+   "group": "unwritten_control",
+   "role": "hips",
+   "limit_clamp_deg": 0.0009241210920152763,
+   "limit_clamp_joint": "farm_L",
+   "dragged_joint_miss_mm": 1.3277273166812547,
+   "pinned_joints_moved_mm_max": 0.004333651195534679,
+   "pinned_first_joint_moved_mm_max": 0.004333651195534679,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 1.3273775086861068
+  },
+  {
+   "start": "unwritten_move|cont_spine.004|up",
+   "group": "unwritten_control",
+   "role": "hand",
+   "limit_clamp_deg": 0.00018917460417996858,
+   "limit_clamp_joint": "shin_R",
+   "dragged_joint_miss_mm": 1.469489103014659,
+   "pinned_joints_moved_mm_max": 0.003048780857640963,
+   "pinned_first_joint_moved_mm_max": 0.002385861582711391,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 0.028631305508316735
+  },
+  {
+   "start": "unwritten_move|cont_spine.004|up",
+   "group": "unwritten_control",
+   "role": "hips",
+   "limit_clamp_deg": 0.00018917460417996858,
+   "limit_clamp_joint": "shin_R",
+   "dragged_joint_miss_mm": 1.3277273166812547,
+   "pinned_joints_moved_mm_max": 0.004333651195534679,
+   "pinned_first_joint_moved_mm_max": 0.004333651195534679,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 1.3273775086861068
+  },
+  {
+   "start": "unwritten_move|root_arm_L|up",
+   "group": "unwritten_control",
+   "role": "hand",
+   "limit_clamp_deg": 24.414931455919966,
+   "limit_clamp_joint": "clav_L",
+   "dragged_joint_miss_mm": 0.03321201093409366,
+   "pinned_joints_moved_mm_max": 0.007812817507470806,
+   "pinned_first_joint_moved_mm_max": 0.007762346551942685,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 0.03316359107714241
+  },
+  {
+   "start": "unwritten_move|root_arm_L|up",
+   "group": "unwritten_control",
+   "role": "hips",
+   "limit_clamp_deg": 24.414931455919966,
+   "limit_clamp_joint": "clav_L",
+   "dragged_joint_miss_mm": 1.3277273166812547,
+   "pinned_joints_moved_mm_max": 0.004333651195534679,
+   "pinned_first_joint_moved_mm_max": 0.004333651195534679,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 1.3273775086861068
+  },
+  {
+   "start": "unwritten_turn|root_arm_L",
+   "group": "unwritten_control",
+   "role": "hand",
+   "limit_clamp_deg": 0.00018917460417996858,
+   "limit_clamp_joint": "shin_R",
+   "dragged_joint_miss_mm": 0.03321201093409366,
+   "pinned_joints_moved_mm_max": 0.007812817507470806,
+   "pinned_first_joint_moved_mm_max": 0.007762346551942685,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 0.03316359107714241
+  },
+  {
+   "start": "unwritten_turn|root_arm_L",
+   "group": "unwritten_control",
+   "role": "hips",
+   "limit_clamp_deg": 0.00018917460417996858,
+   "limit_clamp_joint": "shin_R",
+   "dragged_joint_miss_mm": 1.3277273166812547,
+   "pinned_joints_moved_mm_max": 0.004333651195534679,
+   "pinned_first_joint_moved_mm_max": 0.004333651195534679,
+   "pinned_orient_change_deg_max": 0.0,
+   "skeleton_miss_mm": 1.3273775086861068
+  }
+ ],
+ "hand_within_puppet_limits": {
+  "n": 11,
+  "pinned_first_joint_moved_mm_max": 0.011602293284871345,
+  "dragged_miss_mm_max": 3.6111694719133713
+ },
+ "hand_beyond_puppet_limits": {
+  "n": 1,
+  "pinned_first_joint_moved_mm_max": 0.007762346551942685,
+  "dragged_miss_mm_max": 0.03321201093409366
+ },
+ "hand": {
+  "n": 12,
+  "pinned_first_joint_moved_mm_max": 0.011602293284871345,
+  "pinned_all_joints_moved_mm_max": 0.01414127263161037,
+  "pinned_orient_change_deg_max": 0.0,
+  "dragged_miss_mm_max": 3.6111694719133713,
+  "dragged_miss_mm_median": 0.03318868311823173,
+  "skeleton_miss_mm_max": 0.06011545886179627
+ },
+ "hips_within_puppet_limits": {
+  "n": 11,
+  "pinned_first_joint_moved_mm_max": 0.005394796609394436,
+  "dragged_miss_mm_max": 1.3277273166812547
+ },
+ "hips_beyond_puppet_limits": {
+  "n": 1,
+  "pinned_first_joint_moved_mm_max": 0.004333651195534679,
+  "dragged_miss_mm_max": 1.3277273166812547
+ },
+ "hips": {
+  "n": 12,
+  "pinned_first_joint_moved_mm_max": 0.005394796609394436,
+  "pinned_all_joints_moved_mm_max": 0.005394796609394436,
+  "pinned_orient_change_deg_max": 0.0,
+  "dragged_miss_mm_max": 1.3277273166812547,
+  "dragged_miss_mm_median": 1.3277273166812547,
+  "skeleton_miss_mm_max": 1.3273775086861068
+ },
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rigcreator__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/kit/v4_1/code",
+  "puppet_py_sha256": "e52bbbcf2d1574c9c624b550f8ebc72486aacbbc39307dfe9d01fd2d73a47e54",
+  "rig_tests_py_sha256": "b5e3ae0822b93ac729c743cebb698a5ba90f06671d56a68a940067aac378f674",
+  "map": "rigcreator__biped_light__spine1.json",
+  "map_sha256": "c8c47dff09dd5bb5017b7362adc28b68c73bc9fb6685f1425211984cf41d8715",
+  "options": {
+   "only": "unwritten"
+  },
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

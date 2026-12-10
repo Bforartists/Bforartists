@@ -1,0 +1,1207 @@
+{
+ "kind": "rigify",
+ "code": "<work>/window/v5_7/code",
+ "cases": {
+  "S1 builder-like (feet 1-24, hips keyed)": {
+   "slide_before": {
+    "foot_L": 335.41,
+    "foot_R": 335.41
+   },
+   "slide_after": {
+    "foot_L": 0.012,
+    "foot_R": 0.013
+   },
+   "frames": 24,
+   "ms_per_frame": 82.4,
+   "ms_total": 2104,
+   "keys": 2160,
+   "controls": 9,
+   "key_types": {
+    "GENERATED": 2160
+   },
+   "end_jump_mm": {
+    "24": 0.0,
+    "25": 0.0
+   },
+   "anim_alone_jump": {
+    "24": 1.85,
+    "25": 0.0
+   },
+   "idempotent": {
+    "curves_differing": 33,
+    "key_count_1": 2160,
+    "key_count_2": 2160,
+    "max_value_diff": 0.199849
+   },
+   "remove": {
+    "removed": 2146,
+    "restored": 14,
+    "curves_removed": 83
+   },
+   "curves_differing_after_remove": 0,
+   "undo": {
+    "op_call": [
+     "FINISHED"
+    ],
+    "changed_by_bake": 90,
+    "differing_after_undo": 0,
+    "differing_after_redo_vs_bake": 0,
+    "bake_record_after_undo": true
+   },
+   "playback": {
+    "handlers_left": 0,
+    "worst_bone_mm": 0.0
+   }
+  },
+  "S6 partial channels + Euler legs, motion x1.0": {
+   "slip_footL_per_frame": [
+    [
+     1,
+     0.0
+    ],
+    [
+     2,
+     0.0
+    ],
+    [
+     3,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     6,
+     0.0
+    ],
+    [
+     7,
+     0.0
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     9,
+     0.0
+    ],
+    [
+     10,
+     0.0
+    ],
+    [
+     11,
+     0.0
+    ],
+    [
+     12,
+     0.0
+    ],
+    [
+     13,
+     114.3
+    ],
+    [
+     14,
+     259.3
+    ],
+    [
+     15,
+     386.2
+    ],
+    [
+     16,
+     495.7
+    ],
+    [
+     17,
+     583.2
+    ],
+    [
+     18,
+     626.7
+    ],
+    [
+     19,
+     722.0
+    ],
+    [
+     20,
+     911.8
+    ],
+    [
+     21,
+     970.5
+    ],
+    [
+     22,
+     685.9
+    ],
+    [
+     23,
+     665.9
+    ],
+    [
+     24,
+     775.5
+    ]
+   ],
+   "pin_slip_reported_by_bake": {
+    "foot_L": 970.5448557947933,
+    "foot_R": 47.47991034499383
+   },
+   "rotation_modes": [
+    "XYZ",
+    "XYZ",
+    "XYZ",
+    "XYZ",
+    "XYZ",
+    "XYZ"
+   ],
+   "slide_after": {
+    "foot_L": 970.545,
+    "foot_R": 47.48
+   },
+   "slide_half_frames_max_mm": 970.54,
+   "euler_worst_step_between_keys_deg": [
+    163.17,
+    [
+     "pose.bones[\"thigh_fk.R\"].rotation_euler",
+     0,
+     21.0,
+     22.0
+    ]
+   ],
+   "curves_created": 15,
+   "remove": {
+    "removed": 3424,
+    "restored": 8,
+    "curves_removed": 139
+   },
+   "curves_differing_after_remove": 0,
+   "diff": []
+  },
+  "S6g partial channels + Euler legs, motion x0.5": {
+   "slip_footL_per_frame": [
+    [
+     1,
+     0.0
+    ],
+    [
+     2,
+     0.0
+    ],
+    [
+     3,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     6,
+     0.0
+    ],
+    [
+     7,
+     0.0
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     9,
+     0.0
+    ],
+    [
+     10,
+     0.0
+    ],
+    [
+     11,
+     0.0
+    ],
+    [
+     12,
+     0.0
+    ],
+    [
+     13,
+     0.0
+    ],
+    [
+     14,
+     0.0
+    ],
+    [
+     15,
+     0.0
+    ],
+    [
+     16,
+     0.0
+    ],
+    [
+     17,
+     0.0
+    ],
+    [
+     18,
+     0.0
+    ],
+    [
+     19,
+     0.0
+    ],
+    [
+     20,
+     0.0
+    ],
+    [
+     21,
+     0.0
+    ],
+    [
+     22,
+     15.0
+    ],
+    [
+     23,
+     32.2
+    ],
+    [
+     24,
+     38.3
+    ]
+   ],
+   "pin_slip_reported_by_bake": {
+    "foot_L": 38.25418515886713,
+    "foot_R": 0.03189238691417484
+   },
+   "rotation_modes": [
+    "XYZ",
+    "XYZ",
+    "XYZ",
+    "XYZ",
+    "XYZ",
+    "XYZ"
+   ],
+   "slide_after": {
+    "foot_L": 38.254,
+    "foot_R": 0.032
+   },
+   "slide_half_frames_max_mm": 38.25,
+   "euler_worst_step_between_keys_deg": [
+    27.09,
+    [
+     "pose.bones[\"thigh_fk.L\"].rotation_euler",
+     1,
+     10.0,
+     11.0
+    ]
+   ],
+   "curves_created": 13,
+   "remove": {
+    "removed": 2944,
+    "restored": 8,
+    "curves_removed": 119
+   },
+   "curves_differing_after_remove": 0,
+   "diff": []
+  },
+  "S7 animator edits after bake, then Remove": {
+   "step 1": {
+    "type_of_own_key_on_baked_frame": [
+     "KEYFRAME",
+     "KEYFRAME",
+     "KEYFRAME",
+     "KEYFRAME"
+    ],
+    "remove": {
+     "removed": 2002,
+     "restored": 14,
+     "curves_removed": 77
+    },
+    "edited_baked_key_13_kept": false,
+    "own_key_frame9_present_after": true,
+    "own_key_frame10_or_30_present_after": true,
+    "own_key_on_untouched_control_present": true,
+    "curves_vs_before_bake": 7,
+    "keys_before_remove": {
+     "pose.bones[\"thigh_fk.L\"].location|0": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.2,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.L\"].location|1": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.L\"].location|2": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.L\"].rotation_euler|0": [
+      [
+       9.0,
+       -0.231504,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       -0.254836,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       -0.30565,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.L\"].rotation_euler|1": [
+      [
+       9.0,
+       -0.217095,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       -0.275016,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       -0.455659,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.L\"].rotation_euler|2": [
+      [
+       9.0,
+       0.090674,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.110182,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.171971,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.L\"].scale|0": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.L\"].scale|1": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.L\"].scale|2": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].location|0": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].location|1": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].location|2": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_euler|0": [
+      [
+       9.0,
+       -0.252585,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       -0.28109,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       -0.350674,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_euler|1": [
+      [
+       9.0,
+       -0.218399,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       -0.279071,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       -0.473324,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_euler|2": [
+      [
+       9.0,
+       0.095352,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       0.117358,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.191412,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].scale|0": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].scale|1": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].scale|2": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       10.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_quaternion|0": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       30.0,
+       1.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_quaternion|1": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       30.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_quaternion|2": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       30.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_quaternion|3": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       30.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ]
+    },
+    "keys_after_remove": {
+     "pose.bones[\"thigh_fk.R\"].rotation_quaternion|0": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       30.0,
+       1.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_quaternion|1": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       30.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_quaternion|2": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       30.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_quaternion|3": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       30.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ]
+    }
+   },
+   "step 2": {
+    "type_of_own_key_on_baked_frame": [
+     "KEYFRAME",
+     "KEYFRAME",
+     "KEYFRAME",
+     "KEYFRAME"
+    ],
+    "remove": {
+     "removed": 1078,
+     "restored": 14,
+     "curves_removed": 77
+    },
+    "edited_baked_key_13_kept": false,
+    "own_key_frame9_present_after": true,
+    "own_key_frame10_or_30_present_after": true,
+    "own_key_on_untouched_control_present": true,
+    "curves_vs_before_bake": 7,
+    "keys_before_remove": {
+     "pose.bones[\"thigh_fk.L\"].location|0": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.2,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.L\"].location|1": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.L\"].location|2": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.L\"].rotation_euler|0": [
+      [
+       9.0,
+       -0.231504,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       -0.30565,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.L\"].rotation_euler|1": [
+      [
+       9.0,
+       -0.217095,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       -0.455659,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.L\"].rotation_euler|2": [
+      [
+       9.0,
+       0.090674,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.171971,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.L\"].scale|0": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.L\"].scale|1": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.L\"].scale|2": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].location|0": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].location|1": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].location|2": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_euler|0": [
+      [
+       9.0,
+       -0.252585,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       -0.350674,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_euler|1": [
+      [
+       9.0,
+       -0.218399,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       -0.473324,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_euler|2": [
+      [
+       9.0,
+       0.095352,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       0.191412,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].scale|0": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].scale|1": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].scale|2": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ],
+      [
+       13.0,
+       1.0,
+       "BEZIER",
+       "GENERATED"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_quaternion|0": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       10.0,
+       1.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_quaternion|1": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_quaternion|2": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_quaternion|3": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ]
+    },
+    "keys_after_remove": {
+     "pose.bones[\"thigh_fk.R\"].rotation_quaternion|0": [
+      [
+       9.0,
+       1.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       10.0,
+       1.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_quaternion|1": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_quaternion|2": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ],
+     "pose.bones[\"thigh_fk.R\"].rotation_quaternion|3": [
+      [
+       9.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ],
+      [
+       10.0,
+       0.0,
+       "BEZIER",
+       "KEYFRAME"
+      ]
+     ]
+    }
+   }
+  }
+ }
+}

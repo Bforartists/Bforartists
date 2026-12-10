@@ -1,0 +1,19 @@
+{
+ "frames": 205,
+ "total_ms": 3767.0,
+ "per_frame_ms": 18.4,
+ "slices": 182,
+ "slice_ms_max": 113.3,
+ "slice_ms_median": 18.2,
+ "frames_per_slice_median": 1.0,
+ "playhead_100_ready_after_ms": {
+  "2": 92.0,
+  "5": 181.0,
+  "10": 311.0,
+  "20": 606.0,
+  "40": 1223.0
+ },
+ "hold_max_mm": 0.067,
+ "generated": 10557,
+ "half_keys": 7
+}

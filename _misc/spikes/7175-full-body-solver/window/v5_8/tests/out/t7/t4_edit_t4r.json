@@ -1,0 +1,42 @@
+{
+ "frame_change_plant_moved_mm": 0.0,
+ "edit_moved_foot_mm": 363.7,
+ "plant_after_follow_vs_foot_mm": 0.0,
+ "plant_moved_mm": 362.8,
+ "note": "the plant of foot_L (3-20) was moved to follow your edit (Ctrl+Z puts it back)",
+ "foot_L_first_step_of_next_drag_mm": 0.0,
+ "foot_L_moved_by_drag_mm": 0.0,
+ "range_still_in_force": [
+  [
+   3,
+   20
+  ]
+ ],
+ "after_undo_plant_vs_original_mm": 0.0,
+ "note_after_undo": "the plant of foot_L (3-20) was moved to follow your edit (Ctrl+Z puts it back)",
+ "two_ranges": [
+  [
+   3,
+   8
+  ],
+  [
+   12,
+   20
+  ]
+ ],
+ "plants_apart_mm": 179.2,
+ "joined": [
+  [
+   3,
+   20
+  ]
+ ],
+ "joined_plant_vs_first_mm": 0.0,
+ "join_note": "foot_L: the ranges 3-8 and 12-20 were joined: it keeps the place of the first one (3-8), the other place was dropped",
+ "state_after_hold": "held",
+ "state_after_plant_followed": "stale",
+ "holds_still": [
+  "foot_L"
+ ],
+ "state_after_refresh": "held"
+}

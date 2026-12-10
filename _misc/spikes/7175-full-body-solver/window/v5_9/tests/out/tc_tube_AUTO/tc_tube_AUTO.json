@@ -1,0 +1,155 @@
+{
+ "kind": "tube",
+ "method": "AUTO",
+ "tag": "tube_AUTO",
+ "build_s": 3.2,
+ "contacts": [
+  [
+   "t12.tip",
+   "loc",
+   15,
+   40,
+   "KEYS"
+  ]
+ ],
+ "rebuild_ms": 655.4,
+ "rebuild_frames": 30,
+ "rebuild_report": {
+  "solve_ms_mean": 13.433033332936853,
+  "keys": 1683,
+  "controls": 13,
+  "miss": {
+   "t12.tip": {
+    "max_mm": 0.16431327747068866,
+    "frames": []
+   }
+  }
+ },
+ "rebuild_slices_ms": [
+  26.9,
+  28.3,
+  28.6,
+  34.9,
+  25.3,
+  15.8,
+  29.0,
+  25.7,
+  29.8,
+  29.3,
+  28.0,
+  29.4,
+  16.4,
+  15.7,
+  15.5,
+  30.1,
+  16.4,
+  16.5,
+  16.9,
+  20.3,
+  15.5,
+  15.7,
+  15.3,
+  15.6,
+  16.0,
+  15.4,
+  18.3
+ ],
+ "methods_now": [
+  [
+   "t12.tip",
+   "KEYS"
+  ]
+ ],
+ "metrics": {
+  "tip": {
+   "hold_max_mm": 0.164,
+   "hold_mean_mm": 0.013,
+   "subframe_max_mm": 0.757,
+   "subframe_mean_mm": 0.133,
+   "step_around_start": [
+    29.4,
+    21.3,
+    13.4,
+    0.0,
+    0.0
+   ],
+   "step_around_end": [
+    0.0,
+    0.0,
+    4.5,
+    19.2,
+    42.0,
+    71.4,
+    83.0,
+    88.5
+   ]
+  },
+  "largest_jump_all_joints_mm": 100.9,
+  "jitter_max_second_diff_deg": 5.552,
+  "jitter_mean_second_diff_deg": 3.092,
+  "counts": {
+   "user": 1080,
+   "generated": 1683,
+   "contact": 2
+  }
+ },
+ "playback_identical_mm": 0.0,
+ "before": {
+  "tip": {
+   "hold_max_mm": 21.457,
+   "hold_mean_mm": 9.684,
+   "subframe_max_mm": 21.746,
+   "subframe_mean_mm": 11.739,
+   "step_around_start": [
+    29.9,
+    25.5,
+    22.4,
+    15.6,
+    6.0
+   ],
+   "step_around_end": [
+    4.2,
+    11.0,
+    22.4,
+    37.1,
+    50.5,
+    62.1,
+    71.9,
+    79.8
+   ]
+  },
+  "largest_jump_all_joints_mm": 99.1,
+  "jitter_max_second_diff_deg": 5.758,
+  "jitter_mean_second_diff_deg": 3.254,
+  "counts": {
+   "user": 1080,
+   "generated": 0,
+   "contact": 0
+  }
+ },
+ "dirA": {
+  "refresh_ms": 694.8,
+  "solved": 30,
+  "max_slice_ms": 30.5,
+  "hold_max_mm": 0.028,
+  "msgs": [
+   "t12 tip contact: your key on frame 28 was adjusted 146 mm to keep the contact"
+  ],
+  "playback_identical_mm": 0.0
+ },
+ "dirB": {
+  "refresh_ms": 770.8,
+  "solved": 30,
+  "max_slice_ms": 31.9,
+  "hold_max_mm": 0.065,
+  "playback_identical_mm": 0.0
+ },
+ "solve_ms_per_frame": 14.02,
+ "final_counts": {
+  "user": 1200,
+  "generated": 1887,
+  "contact": 2
+ },
+ "scan_ms": 17.3,
+ "n_fcurves": 121
+}

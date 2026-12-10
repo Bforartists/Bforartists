@@ -1,0 +1,7 @@
+﻿{
+    "label":  "dry run",
+    "notes":  "a b c",
+    "default_pins":  true,
+    "map":  "auto",
+    "blend":  "<work>/window/v5_5\\tests\\rigs\\plain_A.blend"
+}

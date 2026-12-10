@@ -1,0 +1,133 @@
+--- v5_3/code/check_map.py	2026-12-08 23:18:02.154018400 -0500
++++ v6/code/check_map.py	2026-12-09 16:47:57.380925100 -0500
+@@ -7,6 +7,7 @@
+ import puppet as pp
+ from puppet import Pose, rot_angle_deg
+ import rigtools as rt
++from mathutils import Quaternion  # V6 (item 9)
+ 
+ AXIS_TOL_DEG = 2.0      # a hinge axis in the map further than this from the axis the rig's own control turns the joint about is a problem
+ 
+@@ -52,7 +53,88 @@
+     return out  # V5
+ 
+ 
+-def run(R):
++def auto_scenarios(R):  # V6 (item 9): a map without a scenarios table (an automatic map, a tentacle, a quadruped): reach / crouch / step are made from the skeleton: the tip farthest from the root forward, the root down, the second farthest tip up. In memory only, the map file is not touched
++    S = R.S; m = R.map; sc = m.setdefault("scenarios", {}); tips = [i for i in range(S.N) if S.is_end[i]]
++    if not tips: tips = [i for i in range(S.N) if not any(S.parent[k] == i for k in range(S.N))] or [S.N - 1]
++    far = sorted(tips, key=lambda i: -float(np.linalg.norm(S.P0[i] - S.P0[0])))
++    if "reach" not in sc: sc["reach"] = dict(joint=S.names[far[0]], fwd=0.3, up=0.1, inward=0.0, pins=[])
++    if "crouch" not in sc: sc["crouch"] = dict(joint=S.names[0], fwd=0.0, up=-0.15, inward=0.0, pins=[])
++    if "step" not in sc: sc["step"] = dict(joint=S.names[far[1] if len(far) > 1 else far[0]], fwd=0.2, up=0.15, inward=0.0, pins=[])
++
++
++def straight_at_rest(R):  # V6 (item 4): the rig builder's job, the tool does not guess a bend direction: say which limb middle joints are straight at rest
++    S = R.S; rows = []
++    try: chains = R.make_solver("puppet").limb_chains
++    except Exception: chains = []
++    for (r, mi, e, L) in chains:
++        a = S.P0[mi] - S.P0[r]; b = S.P0[e] - S.P0[mi]
++        ang = math.degrees(math.acos(max(-1.0, min(1.0, float(a @ b) / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-12)))))
++        rows.append(dict(joint=S.names[mi], limb_root=S.names[r], limb_end=S.names[e], rest_bend_deg=round(ang, 2), straight=bool(ang < STRAIGHT_DEG)))
++    return rows
++
++
++def twist_check(R, deg=20.0, tol=5.0):  # V6 (item 9): the trunk twist check of the CloudRig review (twistchk.py): every control the map writes for a trunk joint is turned about its own bone axis by +-deg and +2 deg and the pose is read as a press reads it; FAIL when the twist adds more than tol mm to the read-back gap
++    S = R.S; SPm = pp.SP; st = SPm.derive_stages(S, R.up, R.map.get("solver", {}).get("stages")); trunk = set(int(j) for j in st["trunk_set"]) | {0}
++    for g in R.map.get("solver", {}).get("share_groups", []): trunk |= set(S.idx[n] for n in g)
++    ctrls = []
++    for c, kind, j, g in R.plan("keep"):
++        if kind == "pole": continue
++        if j in S.idx and S.idx[j] in trunk and c not in [x[0] for x in ctrls]: ctrls.append((c, kind, j))
++    def gap():
++        P, D = R.joint_world(); pose = R.read_pose(clamp=False)[0]; return float(np.linalg.norm(pose.P - P, axis=1).max() / R.K * 1e3)
++    def set_rot(pb, q):
++        if pb.rotation_mode == 'QUATERNION': pb.rotation_quaternion = q
++        elif pb.rotation_mode == 'AXIS_ANGLE': ax, an = q.to_axis_angle(); pb.rotation_axis_angle = (an, *ax)
++        else: pb.rotation_euler = q.to_euler(pb.rotation_mode)
++    R.update(); base = gap(); rows = []
++    for c, kind, j in ctrls:
++        pb = R.pb[c]; lo, ro = R.replace_info(c) if R.has_cons[c] else (0.0, 0.0); row = dict(control=c, joint=j)
++        if ro >= 0.999: row["skipped"] = "rotation replaced by a constraint in this state"; rows.append(row); continue
++        q0 = (pb.rotation_quaternion.copy() if pb.rotation_mode == 'QUATERNION' else (Quaternion(pb.rotation_axis_angle[1:], pb.rotation_axis_angle[0]) if pb.rotation_mode == 'AXIS_ANGLE' else pb.rotation_euler.to_quaternion()))
++        res = {}
++        for a in (deg, -deg, 2 * deg):
++            set_rot(pb, q0 @ Quaternion((0, 1, 0), math.radians(a))); R.update(); res[a] = gap()
++        set_rot(pb, q0); R.update()
++        row["added_mm"] = round(max(res[deg], res[-deg]) - base, 2); row["added_2x_mm"] = round(res[2 * deg] - base, 2); row["verdict"] = "FAIL" if row["added_mm"] > tol else "pass"; rows.append(row)
++    return dict(base_gap_mm=round(base, 2), rows=rows, fail=[r["control"] for r in rows if r.get("verdict") == "FAIL"], deg=deg, tol_mm=tol)
++
++
++def roundtrip_check(R, n=12, seed=1, amp=0.5, tol_deg=2.0, tol_mm=1.0):  # V6 (item 9): the random pose read-back check of the Rig Creator review (rtcheck.py): n random combined poses inside the map's limits are written with fit() and read back with the press read (soft, exact); FAIL when a joint is read more than tol_deg or tol_mm away
++    S = R.S; rng = np.random.default_rng(seed); ne = [i for i in range(S.N) if not S.is_end[i]]; per = {S.names[i]: dict(rot=0.0, mm=0.0) for i in ne}; rows = []
++    groups = [[S.idx[j] for j in g] for g in R.map.get("solver", {}).get("share_groups", [])]
++    for t in range(n):
++        rv = np.zeros((S.N, 3))
++        for j in S.dof_joints:
++            if S.is_hinge[j]: rv[j] = S.hinge_axis_loc[j] * rng.uniform(-1.0, 1.0) * 1.0
++            elif j == 0: rv[j] = rng.uniform(-0.15, 0.15, 3)
++            else: rv[j] = rng.uniform(-amp, amp, 3)
++        rv = S.clamp(rv)
++        for g in groups:
++            mean = np.mean([S.Q[j] @ rv[j] for j in g], axis=0)
++            for j in g: rv[j] = S.Q[j].T @ mean
++        rv = S.clamp(rv); pose = Pose(S, S.P0[0].copy(), rv)
++        R.reset_pose("fk"); R.fit(pose, "fk"); P, D = R.joint_world(); rd = R.read_pose()[0]
++        ang = np.array([rot_angle_deg(D[i], rd.W[i]) if not S.is_end[i] else 0.0 for i in range(S.N)]); dist = np.linalg.norm(rd.P - P, axis=1) / R.K * 1e3
++        for i in ne: d_ = per[S.names[i]]; d_["rot"] = max(d_["rot"], float(ang[i])); d_["mm"] = max(d_["mm"], float(dist[i]))
++        rows.append(dict(pose=t, rot_max_deg=round(float(ang.max()), 2), mm_max=round(float(dist.max()), 3)))
++    bad = {k: dict(rot=round(v["rot"], 2), mm=round(v["mm"], 2)) for k, v in per.items() if v["rot"] > tol_deg or v["mm"] > tol_mm}
++    return dict(n=n, seed=seed, rows=rows, per_joint_bad=bad, rot_max_deg=round(max(r["rot_max_deg"] for r in rows), 2), mm_max=round(max(r["mm_max"] for r in rows), 3), verdict="FAIL" if bad else "PASS")
++
++
++STRAIGHT_DEG = 3.0   # V6 (item 4): a limb middle joint with less rest bend than this is "straight at rest"
++
++
++def run(R):  # V6 (item 9): never leaves the rig changed: every pose channel and numeric property of the pose bones is restored (in memory; the file on disk is never written)
++    snap = rt.snap_all(R)
++    try: out = _run(R)
++    finally:
++        rt.restore_all(R, snap)
++    after = rt.snap_all(R); out["restored"] = bool(after == snap)  # V6 (item 9)
++    if not out["restored"]: out.setdefault("warnings", []).append("the rig pose could not be restored exactly after the check")
++    return out
++
++
++def _run(R):
+     S = R.S; m = R.map; prob = []; out = dict(problems=prob, notes=[], warnings=[])  # V5
+     # V5 (e): the stored state first (before anything is posed): a mapped control a constraint overrides there is not written by the tool
+     ov = override_scan(R); out["overridden_in_stored_state"] = ov  # V5
+@@ -96,6 +178,8 @@
+     for name, sc in m.get("scenarios", {}).items():
+         if sc["joint"] not in S.idx: prob.append("scenario %s: joint %s not in joints" % (name, sc["joint"]))
+     if prob: out["stopped"] = "names missing, nothing posed"; return out
++    if not all(n in m.get("scenarios", {}) for n in ("reach", "crouch", "step")): auto_scenarios(R); out["notes"].append("the map has no scenarios table (or not reach / crouch / step): made from the skeleton in memory (V6)")  # V6 (item 9)
++    if m.get("solver", {}).get("stiffness"): out["warnings"].append("solver.stiffness (per joint) is not used by the puppet preset (the staged solver multiplies the prior of whole groups): use solver.group_stiffness [g2 neck+clavicles, g3 spine, g4 hips, body position]")  # V6 (item 2)
+     # ---- 2. the skeleton
+     out["skeleton"] = dict(n_joints=S.N, dof=S.total_dof, height_m=R.height, scale=R.scale, K=R.K, forward=R.fwd.tolist(), lateral=R.lat.tolist(),
+                            tips=[S.names[i] for i in range(S.N) if S.is_end[i]], hinges=[S.names[j] for j in S.dof_joints if S.is_hinge[j]])
+@@ -173,7 +257,7 @@
+             R.reset_pose(mode); sc = R.scenario(name, 0.5); pose, pins, _, _ = pp.solve_drag(R, R.make_solver(), sc, mode=mode)
+             R.reset_pose(mode); fit = R.fit(pose, mode); dist, ang = R.shift(pose); resid = R.control_residuals(); rr = R.limb_ratios()
+             res.append(dict(pose=name, joint_max_mm=float(dist.max() * 1e3), worst=S.names[int(dist.argmax())], angle_max=float(max(ang[i] for i in range(S.N) if not S.is_end[i])), updates=fit["updates"], settled=fit["settled"],
+-                            ratio_min=float(min(rr.values())), control_residual_max_mm=max(v[0] for v in resid.values()), residual_worst=max(resid.items(), key=lambda kv: kv[1][0])[0]))
++                            ratio_min=float(min(rr.values())) if rr else 1.0, control_residual_max_mm=max([v[0] for v in resid.values()] or [0.0]), residual_worst=(max(resid.items(), key=lambda kv: kv[1][0])[0] if resid else None)))  # V6 (item 9): a map without limbs has no limb ratios
+         return res
+     out["fit_fk"] = pose_rows("fk")
+     for r in out["fit_fk"]:
+@@ -222,4 +306,14 @@
+     for ln, lm in m["limbs"].items():
+         if not (lm.get("ik") or {}).get("pole", {}).get("enable"): out["notes"].append("limb %s: no pole enable property in the map (optional)" % ln)
+     R.reset_pose("fk")
++    sar = straight_at_rest(R); out["straight_at_rest"] = sar  # V6 (item 4)
++    for r_ in sar:
++        if r_["straight"]: out["warnings"].append("joint %s is straight at rest (%.1f deg bend between %s and %s): give it a small bend in the rig, the tool does not guess which way it folds" % (r_["joint"], r_["rest_bend_deg"], r_["limb_root"], r_["limb_end"]))  # V6 (item 4)
++    try:
++        R.reset_pose("fk"); R.update(); tc = twist_check(R); out["trunk_twist"] = tc  # V6 (item 9)
++        for c in tc["fail"]: out["warnings"].append("trunk control %s: turned 20 deg about its own axis it adds more than %.0f mm to the read-back gap: the press will not read a twist made by hand with it correctly (read it from a bone that shows the twist, the CloudRig review)" % (c, tc["tol_mm"]))
++        R.reset_pose("fk"); out["roundtrip"] = rtc = roundtrip_check(R)  # V6 (item 9)
++        if rtc["verdict"] == "FAIL": out["warnings"].append("random pose read-back: joints %s are read more than 2 deg or 1 mm away from the rig (written pose vs press read)" % sorted(rtc["per_joint_bad"])[:8])
++    except Exception as ex: out["notes"].append("V6 checks (trunk twist, round trip) failed to run: %r" % ex)
++    R.reset_pose("fk")
+     return out

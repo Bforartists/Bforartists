@@ -1,0 +1,20 @@
+--- v5_3/code/solver/skel_gen.py	2026-12-08 23:18:02.152013100 -0500
++++ v6/code/solver/skel_gen.py	2026-12-09 16:34:24.844217800 -0500
+@@ -166,6 +166,17 @@
+         L = np.swapaxes(Wp, 1, 2) @ W
+         return log_b(np.swapaxes(self.Q, 1, 2) @ L @ self.Q)
+ 
++    def limit_excess(self, rv):  # V6 (item 1): how far (rad) every joint is outside its limits: max over its ball box components, hinge angle range and anatomical rule. 0 inside. Soft limits: the pose may be outside, this is for reports and tests
++        rv = np.asarray(rv, float); out = np.zeros(self.N)
++        for j in self.dof_joints:
++            if self.is_hinge[j]:
++                a = float(rv[j] @ self.hinge_axis_loc[j]); out[j] = max(0.0, a - self.hhi[j], self.hlo[j] - a)
++            else:
++                out[j] = float(np.max(np.maximum(rv[j] - self.hi[j], self.lo[j] - rv[j]).clip(0.0)))
++            if j in self.rules and not self.is_hinge[j]:
++                A, lo, hi, act, _ = self.rules[j]; c = float((A @ (self.Q[j] @ rv[j]))[0]); out[j] = max(out[j], c - hi[0], lo[0] - c, 0.0)
++        return out
++
+     def clamp(self, rv):
+         rv = rv.copy(); h = self.is_hinge
+         if h.any():

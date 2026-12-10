@@ -1,0 +1,289 @@
+{
+ "rows": [
+  {
+   "start": "rest",
+   "role": "hand",
+   "size_mm": 0.0,
+   "controls_changed": 17,
+   "keys_added": 227,
+   "mesh_move_mm": 0.001102106846041323,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hand",
+   "size_mm": 0.001,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 0.0013567471538443294,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hand",
+   "size_mm": 0.1,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 0.09934868795805021,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hand",
+   "size_mm": 1.0,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 1.0048791419868028,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hand",
+   "size_mm": 107.27999657369772,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 107.90179174819306,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hips",
+   "size_mm": 0.0,
+   "controls_changed": 17,
+   "keys_added": 227,
+   "mesh_move_mm": 0.00048061320831579545,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hips",
+   "size_mm": 0.001,
+   "controls_changed": 18,
+   "keys_added": 227,
+   "mesh_move_mm": 0.003867490103317968,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hips",
+   "size_mm": 0.1,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 0.582556453438984,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hips",
+   "size_mm": 1.0,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 6.113533140710036,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hips",
+   "size_mm": 71.51999771595001,
+   "controls_changed": 22,
+   "keys_added": 227,
+   "mesh_move_mm": 161.18043650778435,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "foot",
+   "size_mm": 0.0,
+   "controls_changed": 17,
+   "keys_added": 227,
+   "mesh_move_mm": 0.00048061320831579545,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "foot",
+   "size_mm": 0.001,
+   "controls_changed": 18,
+   "keys_added": 227,
+   "mesh_move_mm": 0.0020089817418801094,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "foot",
+   "size_mm": 0.1,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 0.19724666790866036,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "foot",
+   "size_mm": 1.0,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 2.1403530738303105,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "foot",
+   "size_mm": 113.08304551600548,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 148.47883988619435,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hand",
+   "size_mm": 0.0,
+   "controls_changed": 22,
+   "keys_added": 227,
+   "mesh_move_mm": 0.0013558623806734832,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hand",
+   "size_mm": 0.001,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 0.0025527563662323554,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hand",
+   "size_mm": 0.1,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 0.19243324257081398,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hand",
+   "size_mm": 1.0,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 1.9181679683700297,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hand",
+   "size_mm": 107.27999657369772,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 188.63110014594687,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hips",
+   "size_mm": 0.0,
+   "controls_changed": 22,
+   "keys_added": 227,
+   "mesh_move_mm": 0.0013558623806734832,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hips",
+   "size_mm": 0.001,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 0.0020060748788769747,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hips",
+   "size_mm": 0.1,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 0.037514699503519974,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hips",
+   "size_mm": 1.0,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 0.4030225476733413,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hips",
+   "size_mm": 71.51999771595001,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 24.91879556855126,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "foot",
+   "size_mm": 0.0,
+   "controls_changed": 22,
+   "keys_added": 227,
+   "mesh_move_mm": 0.0013558623806734832,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "foot",
+   "size_mm": 0.001,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 0.002140075523481885,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "foot",
+   "size_mm": 0.1,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 0.1972917005912236,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "foot",
+   "size_mm": 1.0,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 2.211491557235092,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "foot",
+   "size_mm": 113.08304551600548,
+   "controls_changed": 23,
+   "keys_added": 227,
+   "mesh_move_mm": 206.4716557983979,
+   "overridden": null
+  }
+ ],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rigify__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/puppet-round/v3_kit/code",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "rig_tests_py_sha256": "60a0b828aa1c4f889dcc28f21ccf55997e5f3bee5abcacccc635f7d5433fd309",
+  "map": "rigify__biped_light.json",
+  "map_sha256": "97485f04cf8b9aefe45c513045801525a7068e58c2b9158266b2ec7ed7037d51",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

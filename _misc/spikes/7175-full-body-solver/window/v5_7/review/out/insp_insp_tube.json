@@ -1,0 +1,45 @@
+{
+ "tag": "insp_tube",
+ "objects": [
+  {
+   "name": "PLAIN ARMATURE T12",
+   "type": "ARMATURE",
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "hide_viewport": false,
+   "hide_get": false,
+   "hide_render": false,
+   "library": false,
+   "override": false,
+   "bones": 12,
+   "deform": 12,
+   "rig_id": false,
+   "constraints_ik": 0
+  },
+  {
+   "name": "PLAIN MESH T12",
+   "type": "MESH",
+   "parent": "PLAIN ARMATURE T12",
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "hide_viewport": false,
+   "hide_get": false,
+   "hide_render": false,
+   "library": false,
+   "override": false,
+   "verts": 878,
+   "polys": 888,
+   "eval_verts": 878,
+   "vgroups": 12,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature",
+     null,
+     true
+    ]
+   ]
+  }
+ ]
+}

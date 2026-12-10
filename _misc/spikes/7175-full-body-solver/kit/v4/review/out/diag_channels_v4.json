@@ -1,0 +1,109 @@
+{
+ "rows": [
+  {
+   "start": "K_quat_spin",
+   "frame": 21,
+   "control": "torso",
+   "quat_len_before": 0.9575971364974976,
+   "quat_len_after": 1.0,
+   "axis_angle_before": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_angle_after": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "start": "K_quat_spin",
+   "frame": 21,
+   "control": "hand_ik.R",
+   "quat_len_before": 0.9967969059944153,
+   "quat_len_after": 1.0,
+   "axis_angle_before": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ],
+   "axis_angle_after": [
+    0.0,
+    0.0,
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "start": "K_axis_angle",
+   "frame": 17,
+   "control": "upper_arm_fk.L",
+   "quat_len_before": 1.0,
+   "quat_len_after": 1.0,
+   "axis_angle_before": [
+    240.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axis_angle_after": [
+    -120.0,
+    0.9999999403953552,
+    -1.834146168278039e-08,
+    -3.163732387179152e-08
+   ]
+  },
+  {
+   "start": "K_axis_angle",
+   "frame": 17,
+   "control": "forearm_fk.L",
+   "quat_len_before": 1.0,
+   "quat_len_after": 1.0,
+   "axis_angle_before": [
+    40.0,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axis_angle_after": [
+    40.0,
+    1.0000003576278687,
+    -2.6886517900948093e-08,
+    6.0094325071702315e-09
+   ]
+  },
+  {
+   "start": "K_axis_angle",
+   "frame": 21,
+   "control": "upper_arm_fk.L",
+   "quat_len_before": 1.0,
+   "quat_len_after": 1.0,
+   "axis_angle_before": [
+    293.571,
+    1.0,
+    0.0,
+    0.0
+   ],
+   "axis_angle_after": [
+    -66.429,
+    1.0,
+    6.594624579747688e-08,
+    4.460348890233945e-08
+   ]
+  }
+ ],
+ "info": {
+  "diag": "",
+  "ver": "v4",
+  "code": "<work>/kit/v4/code",
+  "puppet_sha256": "6dac694d465cdb797abeff324e580177c0baeb326925f173b8f8624a32873055",
+  "blender": "5.4.0 Alpha",
+  "map_sha256": "97485f04cf8b9aefe45c513045801525a7068e58c2b9158266b2ec7ed7037d51",
+  "height_m": 1.7879999428987503,
+  "K": 1.0
+ }
+}

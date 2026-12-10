@@ -1,0 +1,211 @@
+{
+ "subject": "T12",
+ "map": "T12",
+ "solver_section": {},
+ "skw": {},
+ "env": null,
+ "code": "<work>/kit/v5_3/code",
+ "tests": {
+  "harm": {
+   "touch": [
+    {
+     "dragged": "tip",
+     "mesh_mm": 0.0,
+     "keys": 0
+    },
+    {
+     "dragged": "mid",
+     "mesh_mm": 0.0,
+     "keys": 0
+    },
+    {
+     "dragged": "root",
+     "mesh_mm": 0.0,
+     "keys": 0
+    }
+   ],
+   "cancel": [
+    {
+     "dragged": "tip",
+     "how": "long",
+     "cancel_mesh_mm": 0.0,
+     "mesh_vs_start_mm": 0.0
+    },
+    {
+     "dragged": "mid",
+     "how": "jump",
+     "cancel_mesh_mm": 0.0,
+     "mesh_vs_start_mm": 0.0
+    },
+    {
+     "dragged": "tip",
+     "how": "fade",
+     "cancel_mesh_mm": 0.0,
+     "mesh_vs_start_mm": 0.0
+    }
+   ],
+   "keyed_frames_after_drag_at_18_mm": {
+    "1": 1.0733,
+    "12": 1.07342,
+    "24": 1.07342,
+    "30": 1.07342
+   },
+   "keyed_with_location_keys": false,
+   "root_location_mm_before_after": [
+    [
+     0.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.233,
+     1.046,
+     -0.055
+    ]
+   ],
+   "keyplay": {
+    "keys1": 36,
+    "keys20": 36,
+    "frame1_vs_posed": 0.0,
+    "frame20_vs_posed": 0.0,
+    "inbetween_vs_blend_max": 650.7,
+    "stretch_max": 0.0,
+    "per_frame": {
+     "1": {
+      "vs1": 0.0,
+      "vs20": 1750.448,
+      "vs_blend": 0.0,
+      "tip_len_err_mm": 0.0
+     },
+     "2": {
+      "vs1": 17.975,
+      "vs20": 1745.845,
+      "vs_blend": 89.1,
+      "tip_len_err_mm": 0.0
+     },
+     "3": {
+      "vs1": 69.385,
+      "vs20": 1731.596,
+      "vs_blend": 177.0,
+      "tip_len_err_mm": 0.0
+     },
+     "4": {
+      "vs1": 150.462,
+      "vs20": 1705.874,
+      "vs_blend": 266.7,
+      "tip_len_err_mm": 0.0
+     },
+     "5": {
+      "vs1": 257.217,
+      "vs20": 1665.942,
+      "vs_blend": 356.7,
+      "tip_len_err_mm": 0.0
+     },
+     "6": {
+      "vs1": 385.175,
+      "vs20": 1608.918,
+      "vs_blend": 443.1,
+      "tip_len_err_mm": 0.0
+     },
+     "7": {
+      "vs1": 529.226,
+      "vs20": 1532.464,
+      "vs_blend": 520.7,
+      "tip_len_err_mm": 0.0
+     },
+     "8": {
+      "vs1": 683.647,
+      "vs20": 1435.357,
+      "vs_blend": 584.1,
+      "tip_len_err_mm": 0.0
+     },
+     "9": {
+      "vs1": 842.295,
+      "vs20": 1317.911,
+      "vs_blend": 628.6,
+      "tip_len_err_mm": 0.0
+     },
+     "10": {
+      "vs1": 999.06,
+      "vs20": 1182.253,
+      "vs_blend": 650.7,
+      "tip_len_err_mm": 0.0
+     },
+     "11": {
+      "vs1": 1148.07,
+      "vs20": 1032.114,
+      "vs_blend": 648.7,
+      "tip_len_err_mm": 0.0
+     },
+     "12": {
+      "vs1": 1284.357,
+      "vs20": 872.571,
+      "vs_blend": 623.0,
+      "tip_len_err_mm": 0.0
+     },
+     "13": {
+      "vs1": 1404.202,
+      "vs20": 709.809,
+      "vs_blend": 575.6,
+      "tip_len_err_mm": 0.0
+     },
+     "14": {
+      "vs1": 1505.37,
+      "vs20": 550.488,
+      "vs_blend": 510.6,
+      "tip_len_err_mm": 0.0
+     },
+     "15": {
+      "vs1": 1587.144,
+      "vs20": 401.238,
+      "vs_blend": 432.7,
+      "tip_len_err_mm": 0.0
+     },
+     "16": {
+      "vs1": 1650.152,
+      "vs20": 268.251,
+      "vs_blend": 347.4,
+      "tip_len_err_mm": 0.0
+     },
+     "17": {
+      "vs1": 1696.011,
+      "vs20": 157.05,
+      "vs_blend": 259.8,
+      "tip_len_err_mm": 0.0
+     },
+     "18": {
+      "vs1": 1726.823,
+      "vs20": 72.466,
+      "vs_blend": 173.2,
+      "tip_len_err_mm": 0.0
+     },
+     "19": {
+      "vs1": 1744.57,
+      "vs20": 18.78,
+      "vs_blend": 88.0,
+      "tip_len_err_mm": 0.0
+     },
+     "20": {
+      "vs1": 1750.448,
+      "vs20": 0.0,
+      "vs_blend": 0.0,
+      "tip_len_err_mm": 0.0
+     }
+    },
+    "controls": {
+     "quat_norm_err_max": 4.999999873689376e-06,
+     "max_turn_deg": 28.3,
+     "negative_w": 0,
+     "loc_max_mm": 0.0
+    }
+   }
+  }
+ },
+ "seconds": {
+  "harm": 3.5,
+  "fade": 0.3
+ },
+ "errors": [
+  "fade: IndexError('list index out of range')"
+ ]
+}

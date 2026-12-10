@@ -1,0 +1,220 @@
+{
+ "kind": "mixamo",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "map": "<work>/variety/mixamo/maps/mixamo_puppet.json",
+  "carry": "room",
+  "tag": "room"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v5_3/code"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "carry": [
+  {
+   "case": "C1 hips sideways 300, L hand pinned",
+   "carry": "room",
+   "chest_tilt_deg": 46.6,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 45.3,
+    "L_upper": 58.5
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": 80.2,
+    "L": -0.1
+   },
+   "hand_moved_mm": {
+    "R": 95.1,
+    "L": 0.5
+   },
+   "slip_max": 0.51,
+   "slip_release": 0.47,
+   "miss": 166.68,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.57,
+   "step_ms": {
+    "median": 12.739,
+    "p95": 19.483,
+    "max": 21.031,
+    "n": 40
+   },
+   "lag": {
+    "median": 21.989,
+    "p95": 35.602,
+    "max": 38.285,
+    "n": 40
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  },
+  {
+   "case": "C2 crouch: hips down 300, feet pinned",
+   "carry": "room",
+   "chest_tilt_deg": 0.0,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -297.5,
+    "L": -297.5
+   },
+   "hand_moved_mm": {
+    "R": 301.9,
+    "L": 301.9
+   },
+   "slip_max": 0.08,
+   "slip_release": 0.08,
+   "miss": 3.03,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.0,
+   "step_ms": {
+    "median": 10.416,
+    "p95": 19.806,
+    "max": 21.692,
+    "n": 40
+   },
+   "lag": {
+    "median": 15.192,
+    "p95": 38.742,
+    "max": 40.353,
+    "n": 40
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  },
+  {
+   "case": "C3 chest forward-down 250, feet pinned",
+   "carry": "room",
+   "chest_tilt_deg": 0.0,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -112.0,
+    "L": -112.0
+   },
+   "hand_moved_mm": {
+    "R": 265.7,
+    "L": 265.7
+   },
+   "slip_max": 0.08,
+   "slip_release": 0.08,
+   "miss": 12.06,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.0,
+   "step_ms": {
+    "median": 8.282,
+    "p95": 9.548,
+    "max": 10.699,
+    "n": 40
+   },
+   "lag": {
+    "median": 8.282,
+    "p95": 9.548,
+    "max": 10.699,
+    "n": 40
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  },
+  {
+   "case": "C4 hips arc (rotate-like), feet pinned",
+   "carry": "room",
+   "chest_tilt_deg": 0.0,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -48.0,
+    "L": -48.0
+   },
+   "hand_moved_mm": {
+    "R": 126.4,
+    "L": 126.4
+   },
+   "slip_max": 0.08,
+   "slip_release": 0.08,
+   "miss": 2.02,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.0,
+   "step_ms": {
+    "median": 8.189,
+    "p95": 10.527,
+    "max": 12.428,
+    "n": 120
+   },
+   "lag": {
+    "median": 8.189,
+    "p95": 10.527,
+    "max": 12.428,
+    "n": 120
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  },
+  {
+   "case": "C5 chest arc sideways, hips+feet pinned",
+   "carry": "room",
+   "chest_tilt_deg": 0.1,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.1,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -0.2,
+    "L": -0.5
+   },
+   "hand_moved_mm": {
+    "R": 1.5,
+    "L": 1.5
+   },
+   "slip_max": 0.95,
+   "slip_release": 0.95,
+   "miss": 125.09,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.0,
+   "step_ms": {
+    "median": 7.124,
+    "p95": 10.793,
+    "max": 11.422,
+    "n": 120
+   },
+   "lag": {
+    "median": 7.124,
+    "p95": 10.793,
+    "max": 11.422,
+    "n": 120
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  }
+ ],
+ "seconds": {
+  "carry": 9.9
+ }
+}

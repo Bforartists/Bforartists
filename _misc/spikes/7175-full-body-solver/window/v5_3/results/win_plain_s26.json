@@ -1,0 +1,358 @@
+{
+ "kind": "plain",
+ "blender": "5.4.0 Alpha",
+ "prepare": {
+  "tool": true,
+  "kind": "plain",
+  "armature": "PLAIN ARMATURE A",
+  "mode_now": "POSE",
+  "map": "<work>/window/v5_3\\tmp\\plain_map.json",
+  "joints": 30
+ },
+ "window": {
+  "area_px": [
+   1163,
+   743
+  ],
+  "regions": {
+   "HEADER": [
+    1163,
+    26
+   ],
+   "TOOL_HEADER": [
+    1163,
+    26
+   ],
+   "ASSET_SHELF": [
+    1,
+    1
+   ],
+   "ASSET_SHELF_HEADER": [
+    1,
+    1
+   ],
+   "TOOLS": [
+    132,
+    691
+   ],
+   "UI": [
+    220,
+    691
+   ],
+   "HUD": [
+    1,
+    1
+   ],
+   "WINDOW": [
+    1163,
+    743
+   ]
+  },
+  "tool": "puppet.tool",
+  "ui_region": [
+   [
+    945,
+    52,
+    220,
+    691
+   ]
+  ],
+  "keys": {
+   "PIN_LOC": "P",
+   "PIN_ROT": "O",
+   "LOCK_STOP": "L",
+   "LOCK_ROT": "J",
+   "LOCK_JOINT": "U",
+   "CLEAR_JOINT": "X",
+   "CLEAR_ALL": "C"
+  }
+ },
+ "scenarios": {
+  "s26": {
+   "free, Esc after 0 tick(s)": {
+    "pending_at_esc": true,
+    "restores": {
+     "joint_mm": 0.0,
+     "channel_abs": 0.0
+    },
+    "drag_ended": true
+   },
+   "free, Esc after 1 tick(s)": {
+    "pending_at_esc": true,
+    "restores": {
+     "joint_mm": 0.0,
+     "channel_abs": 0.0
+    },
+    "drag_ended": true
+   },
+   "hips_pinned_foot_pinned, Esc after 0 tick(s)": {
+    "pending_at_esc": true,
+    "restores": {
+     "joint_mm": 0.0,
+     "channel_abs": 0.0
+    },
+    "drag_ended": true
+   },
+   "hips_pinned_foot_pinned, Esc after 1 tick(s)": {
+    "pending_at_esc": true,
+    "restores": {
+     "joint_mm": 0.0,
+     "channel_abs": 0.0
+    },
+    "drag_ended": true
+   }
+  }
+ },
+ "hover_works": true,
+ "settle_ms": {
+  "median": 33.56825000082608,
+  "p95": 43.34698001475772,
+  "worst": 43.61140000401065,
+  "n": 14
+ },
+ "step_ms": {
+  "median": 25.056900005438365,
+  "p95": 29.8730799840996,
+  "worst": 30.720099981408566,
+  "n": 4
+ },
+ "autokey_off_keys": 0,
+ "drags": [
+  {
+   "label": "s26 Esc while pending, free, 0 ticks",
+   "started": true,
+   "n_moves": 1,
+   "events": 1,
+   "solved": 1,
+   "step_median_ms": 22.073400003137067,
+   "step_p95_ms": 22.073400003137067,
+   "step_worst_ms": 22.073400003137067,
+   "settle_calls": 3,
+   "settle_median_ms": 40.627900016261265,
+   "settle_worst_ms": 41.71600000699982,
+   "rounds_median": 1.0,
+   "rounds_max": 1,
+   "pending_when_esc_or_release": true,
+   "final_miss_mm": 112.78294706735201,
+   "release_wall_ms": 5.505400011315942,
+   "cancelled": true,
+   "result": null,
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "unfollowed": null,
+   "_stimes": [
+    31.17320002638735,
+    40.627900016261265,
+    41.71600000699982
+   ],
+   "samples": [
+    {
+     "kind": "step",
+     "t_ms": 26,
+     "call_ms": 22.1,
+     "dist_mm": 474.8,
+     "max_joint_jump_mm": 36.7,
+     "pending": true
+    }
+   ],
+   "polish_calls": 0,
+   "release_info": null,
+   "pending_false_ms": null,
+   "arrived_ms": null,
+   "n_ticks": 0,
+   "worst_tick_ms_call": null,
+   "worst_jump_any_sample_mm": 36.7,
+   "dist_series_mm": [
+    474.8
+   ],
+   "worst_distance_increase_mm": 0.0,
+   "esc_restores": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   }
+  },
+  {
+   "label": "s26 Esc while pending, free, 1 ticks",
+   "started": true,
+   "n_moves": 1,
+   "events": 1,
+   "solved": 1,
+   "step_median_ms": 30.720099981408566,
+   "step_p95_ms": 30.720099981408566,
+   "step_worst_ms": 30.720099981408566,
+   "settle_calls": 4,
+   "settle_median_ms": 37.148399991565384,
+   "settle_worst_ms": 41.25230002682656,
+   "rounds_median": 1.0,
+   "rounds_max": 1,
+   "pending_when_esc_or_release": true,
+   "final_miss_mm": 42.025332928842246,
+   "release_wall_ms": 5.344800010789186,
+   "cancelled": true,
+   "result": null,
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "unfollowed": null,
+   "_stimes": [
+    41.25230002682656,
+    35.20129999378696,
+    39.09549998934381,
+    23.044000001391396
+   ],
+   "samples": [
+    {
+     "kind": "step",
+     "t_ms": 35,
+     "call_ms": 30.7,
+     "dist_mm": 438.2,
+     "max_joint_jump_mm": 73.3,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 80,
+     "call_ms": 41.3,
+     "dist_mm": 292.5,
+     "max_joint_jump_mm": 145.8,
+     "pending": true
+    }
+   ],
+   "polish_calls": 0,
+   "release_info": null,
+   "pending_false_ms": null,
+   "arrived_ms": null,
+   "n_ticks": 1,
+   "worst_tick_ms_call": 41.3,
+   "worst_jump_any_sample_mm": 145.8,
+   "dist_series_mm": [
+    438.2,
+    292.5
+   ],
+   "worst_distance_increase_mm": -145.7,
+   "esc_restores": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   }
+  },
+  {
+   "label": "s26 Esc while pending, hips_pinned_foot_pinned, 0 ticks",
+   "started": true,
+   "n_moves": 1,
+   "events": 1,
+   "solved": 1,
+   "step_median_ms": 25.07329999934882,
+   "step_p95_ms": 25.07329999934882,
+   "step_worst_ms": 25.07329999934882,
+   "settle_calls": 3,
+   "settle_median_ms": 31.74639999633655,
+   "settle_worst_ms": 43.61140000401065,
+   "rounds_median": 1.0,
+   "rounds_max": 1,
+   "pending_when_esc_or_release": true,
+   "final_miss_mm": 232.37476611369686,
+   "release_wall_ms": 5.105299991555512,
+   "cancelled": true,
+   "result": null,
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "unfollowed": null,
+   "_stimes": [
+    27.5522000156343,
+    43.61140000401065,
+    31.74639999633655
+   ],
+   "samples": [
+    {
+     "kind": "step",
+     "t_ms": 29,
+     "call_ms": 25.1,
+     "dist_mm": 474.9,
+     "max_joint_jump_mm": 36.6,
+     "pending": true
+    }
+   ],
+   "polish_calls": 0,
+   "release_info": null,
+   "pending_false_ms": null,
+   "arrived_ms": null,
+   "n_ticks": 0,
+   "worst_tick_ms_call": null,
+   "worst_jump_any_sample_mm": 36.6,
+   "dist_series_mm": [
+    474.9
+   ],
+   "worst_distance_increase_mm": 0.0,
+   "esc_restores": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   }
+  },
+  {
+   "label": "s26 Esc while pending, hips_pinned_foot_pinned, 1 ticks",
+   "started": true,
+   "n_moves": 1,
+   "events": 1,
+   "solved": 1,
+   "step_median_ms": 25.04050001152791,
+   "step_p95_ms": 25.04050001152791,
+   "step_worst_ms": 25.04050001152791,
+   "settle_calls": 4,
+   "settle_median_ms": 30.444749994785525,
+   "settle_worst_ms": 43.2046000205446,
+   "rounds_median": 1.0,
+   "rounds_max": 1,
+   "pending_when_esc_or_release": true,
+   "final_miss_mm": 199.62829076531054,
+   "release_wall_ms": 4.990199988242239,
+   "cancelled": true,
+   "result": null,
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "unfollowed": null,
+   "_stimes": [
+    27.17430001939647,
+    43.2046000205446,
+    31.935200007865205,
+    28.954299981705844
+   ],
+   "samples": [
+    {
+     "kind": "step",
+     "t_ms": 29,
+     "call_ms": 25.0,
+     "dist_mm": 474.9,
+     "max_joint_jump_mm": 36.6,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 68,
+     "call_ms": 27.2,
+     "dist_mm": 402.2,
+     "max_joint_jump_mm": 72.8,
+     "pending": true
+    }
+   ],
+   "polish_calls": 0,
+   "release_info": null,
+   "pending_false_ms": null,
+   "arrived_ms": null,
+   "n_ticks": 1,
+   "worst_tick_ms_call": 27.2,
+   "worst_jump_any_sample_mm": 72.8,
+   "dist_series_mm": [
+    474.9,
+    402.2
+   ],
+   "worst_distance_increase_mm": -72.69999999999999,
+   "esc_restores": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   }
+  }
+ ]
+}

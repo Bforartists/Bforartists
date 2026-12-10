@@ -1,0 +1,76 @@
+{
+ "info": {
+  "kind": "plain",
+  "blender": "5.4.0 Alpha",
+  "code": "<work>/kit/v5/code",
+  "puppet_py_sha256": "13c8e7767b6ec2d433459285213e1748b3f75ede334f813957f88e6464219c55",
+  "map": "A_auto.json",
+  "map_sha256": "d9cc130eb89e4fea257069d26e49786db61ae61e1c3837a923253c6c268638a0",
+  "spring": 1.0,
+  "height_m": 1.8539999276399612,
+  "K": 1.0,
+  "mode": "fk",
+  "n_moves": 40,
+  "spec": "drag of 40 smooth moves, each solved, written to the controls and evaluated (write_step); release = fit; all numbers measured on the rig",
+  "trunk": [
+   "mixamorig:Hips",
+   "mixamorig:Neck",
+   "mixamorig:Spine",
+   "mixamorig:Spine1",
+   "mixamorig:Spine2"
+  ],
+  "stages": {
+   "g2": [
+    "mixamorig:Neck",
+    "mixamorig:LeftShoulder",
+    "mixamorig:RightShoulder"
+   ],
+   "g3": [
+    "mixamorig:Spine",
+    "mixamorig:Spine1",
+    "mixamorig:Spine2"
+   ],
+   "g4": [
+    "mixamorig:Hips"
+   ]
+  }
+ },
+ "results": {
+  "api": [
+   {
+    "solver": "old",
+    "authored_all_off_vs_no_authored_mm": 0.0,
+    "map_on_vs_explicit_mm": 1.198551620364835e-16,
+    "toggled_at_press_vs_explicit_mm": 0.0,
+    "explicit_vs_none_mm": 229.6143106492544,
+    "toggled_mid_drag_vs_none_mm": 0.0,
+    "toggled_mid_drag_neck_frozen": [
+     "mixamorig:Head",
+     "mixamorig:HeadTop_End"
+    ],
+    "pins_in_session": 4,
+    "extra_keys": [
+     "frozen",
+     "pin_rot"
+    ]
+   },
+   {
+    "solver": "puppet",
+    "authored_all_off_vs_no_authored_mm": 0.0,
+    "map_on_vs_explicit_mm": 6.938893903907228e-15,
+    "toggled_at_press_vs_explicit_mm": 0.0,
+    "explicit_vs_none_mm": 224.4682622942486,
+    "toggled_mid_drag_vs_none_mm": 0.8359435953724013,
+    "toggled_mid_drag_neck_frozen": [
+     "mixamorig:Head",
+     "mixamorig:HeadTop_End"
+    ],
+    "pins_in_session": 4,
+    "extra_keys": [
+     "frozen",
+     "pin_rot"
+    ]
+   }
+  ]
+ }
+}

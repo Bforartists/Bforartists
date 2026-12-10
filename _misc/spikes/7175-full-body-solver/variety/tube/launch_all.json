@@ -1,0 +1,38 @@
+[
+ {
+  "blend": "<work>/variety/tube/rig/T12.blend",
+  "map": "<work>/variety/tube/maps/T12.json",
+  "armature": "PLAIN ARMATURE T12",
+  "notes": "12-bone tapering tentacle (2 m) along +X at z=1. Try first: pin the base joint t01 (loc), drag the tip t12.tip around; then pin the tip and drag the root. Avoid: dragging the tip exactly along the chain axis from the straight pose (nothing moves), pulling beyond full length at a wide angle (tip stops short), both ends pinned on a straight chain (taut, nothing can move). Needs the share group map for an even bend (maps/T12__tentacle.json)."
+ },
+ {
+  "blend": "<work>/variety/tube/rig/SN.blend",
+  "map": "<work>/variety/tube/maps/SN.json",
+  "armature": "PLAIN ARMATURE SN",
+  "notes": "snake: 16 spine bones s01..s16 (root s01 = tail end) + head with two jaws. Try first: pin the tail s01 (loc), drag the snout joint jaw_up around; drag the jaw tips jaw_up.tip / jaw_low.tip with head + s16 pinned. Avoid: dragging the root with the head pinned when the chain is curled (two visits to the same mouse point can give shapes 1 m apart)."
+ },
+ {
+  "blend": "<work>/variety/tube/rig/C1.blend",
+  "map": "<work>/variety/tube/maps/C1.json",
+  "armature": "PLAIN ARMATURE C1",
+  "notes": "3-bone arm"
+ },
+ {
+  "blend": "<work>/variety/tube/rig/C2.blend",
+  "map": "<work>/variety/tube/maps/C2.json",
+  "armature": "PLAIN ARMATURE C2",
+  "notes": "6-bone tail"
+ },
+ {
+  "blend": "<work>/variety/tube/rig/C3.blend",
+  "map": "<work>/variety/tube/maps/C3.json",
+  "armature": "PLAIN ARMATURE C3",
+  "notes": "2-bone lamp arm"
+ },
+ {
+  "blend": "<work>/variety/tube/rig/C4.blend",
+  "map": "<work>/variety/tube/maps/C4.json",
+  "armature": "PLAIN ARMATURE C4",
+  "notes": "Y: root + two 3-bone limbs (A is picked as trunk, B as limb)"
+ }
+]

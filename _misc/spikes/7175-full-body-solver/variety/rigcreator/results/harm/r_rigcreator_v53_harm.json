@@ -1,0 +1,338 @@
+{
+ "kind": "rigcreator",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "tag": "harm"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v5_3/code"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "harm": {
+  "touch": [
+   {
+    "dragged": "RightHandTip",
+    "pins": [],
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "polish_calls": 1
+   },
+   {
+    "dragged": "RightHandTip",
+    "pins": [
+     "Hips"
+    ],
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "polish_calls": 1
+   },
+   {
+    "dragged": "Hips",
+    "pins": [
+     "footL",
+     "footR"
+    ],
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "polish_calls": 1
+   },
+   {
+    "dragged": "HeadTop",
+    "pins": [
+     "footL",
+     "footR"
+    ],
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "polish_calls": 1
+   },
+   {
+    "dragged": "LeftFoot",
+    "pins": [],
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "polish_calls": 1
+   }
+  ],
+  "cancel": [
+   {
+    "dragged": "RightHandTip",
+    "how": "pending jump",
+    "pending_last": true,
+    "last_kind": "step",
+    "fading": 0,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "RightHandTip",
+    "how": "mid-fade",
+    "pending_last": true,
+    "last_kind": "step",
+    "fading": 2,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "RightHandTip",
+    "how": "during polish",
+    "pending_last": false,
+    "last_kind": "polish",
+    "fading": 0,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "RightHandTip",
+    "how": "pending jump",
+    "pending_last": true,
+    "last_kind": "step",
+    "fading": 0,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "RightHandTip",
+    "how": "mid-fade",
+    "pending_last": true,
+    "last_kind": "step",
+    "fading": 2,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "RightHandTip",
+    "how": "during polish",
+    "pending_last": true,
+    "last_kind": "step",
+    "fading": 0,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "Hips",
+    "how": "pending jump",
+    "pending_last": true,
+    "last_kind": "step",
+    "fading": 0,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "Hips",
+    "how": "mid-fade",
+    "pending_last": true,
+    "last_kind": "settle",
+    "fading": 3,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "Hips",
+    "how": "during polish",
+    "pending_last": false,
+    "last_kind": "step",
+    "fading": 0,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "HeadTop",
+    "how": "pending jump",
+    "pending_last": false,
+    "last_kind": "step",
+    "fading": 0,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "HeadTop",
+    "how": "mid-fade",
+    "pending_last": true,
+    "last_kind": "step",
+    "fading": 3,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "HeadTop",
+    "how": "during polish",
+    "pending_last": false,
+    "last_kind": "step",
+    "fading": 0,
+    "cancel_mesh_mm": 0.0
+   }
+  ],
+  "repeat": [
+   {
+    "dragged": "RightHandTip",
+    "repeat2_vs_1_mm": 1.9648,
+    "repeat3_vs_1_mm": 1.8771
+   },
+   {
+    "dragged": "Hips",
+    "repeat2_vs_1_mm": 0.0112,
+    "repeat3_vs_1_mm": 0.0111
+   },
+   {
+    "dragged": "HeadTop",
+    "repeat2_vs_1_mm": 0.4799,
+    "repeat3_vs_1_mm": 0.2121
+   }
+  ],
+  "keyed": [
+   {
+    "frame": 16,
+    "dragged": "RightHandTip",
+    "how": "hand path, polish",
+    "pending_at_release": false,
+    "keys": 85,
+    "at_drag_frame_mm": 364.4,
+    "keyed_frames_mm": {
+     "1": 0.0,
+     "11": 0.0,
+     "21": 0.0,
+     "31": 0.0
+    },
+    "after_last_key_max": 0.0
+   },
+   {
+    "frame": 16,
+    "dragged": "RightHandTip",
+    "how": "jump, release pending",
+    "pending_at_release": true,
+    "keys": 95,
+    "at_drag_frame_mm": 644.2,
+    "keyed_frames_mm": {
+     "1": 0.0,
+     "11": 0.0,
+     "21": 0.0,
+     "31": 0.0
+    },
+    "after_last_key_max": 0.0
+   },
+   {
+    "frame": 11,
+    "dragged": "Hips",
+    "how": "release mid-fade",
+    "pending_at_release": true,
+    "keys": 85,
+    "at_drag_frame_mm": 17.5,
+    "keyed_frames_mm": {
+     "1": 0.0,
+     "21": 0.0,
+     "31": 0.0
+    },
+    "after_last_key_max": 0.0
+   }
+  ]
+ },
+ "seconds": {
+  "harm": 16.3,
+  "toggle": 3.9
+ },
+ "toggle": [
+  {
+   "case": "hand | feet",
+   "toggles": {
+    "pin Hips both on": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 0.0241
+    },
+    "pin Hips off": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 0.1603
+    },
+    "pin L hand both on": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 1.2379
+    },
+    "pin L hand off": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 1.115
+    },
+    "pin R elbow loc on": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 1.8552
+    },
+    "pin R elbow off": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 2.4411
+    },
+    "lock neck on": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 2.7853
+    },
+    "lock neck off": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 2.6889
+    }
+   }
+  },
+  {
+   "case": "hips | feet",
+   "toggles": {
+    "pin Hips both on": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 0.0034
+    },
+    "pin Hips off": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 0.0178
+    },
+    "pin L hand both on": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 0.1049
+    },
+    "pin L hand off": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 0.0782
+    },
+    "pin R elbow loc on": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 0.0955
+    },
+    "pin R elbow off": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 0.107
+    },
+    "lock neck on": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 0.1163
+    },
+    "lock neck off": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 0.0877
+    }
+   }
+  },
+  {
+   "case": "head top | feet+hips",
+   "toggles": {
+    "pin Hips both on": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 2.3397
+    },
+    "pin Hips off": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 18.8166
+    },
+    "pin L hand both on": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 36.4237
+    },
+    "pin L hand off": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 6.9485
+    },
+    "pin R elbow loc on": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 3.3825
+    },
+    "pin R elbow off": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 2.5997
+    },
+    "lock neck on": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 0.0044
+    },
+    "lock neck off": {
+     "at_toggle_mm": 0.0,
+     "after_next_event_and_polish_mm": 38.1853
+    }
+   }
+  }
+ ]
+}

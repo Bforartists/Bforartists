@@ -1,0 +1,95 @@
+{
+ "kind": "plain",
+ "A foot pinned, the foot itself dragged (its pin is captured again at the release), undo, then drag the right hand": {
+  "watch": "foot_L",
+  "pins": [
+   [
+    "foot_L",
+    "PIN_LOC"
+   ]
+  ],
+  "first_drag": "foot_L",
+  "watch_moved_by_first_drag_mm": 249.67479447945954,
+  "pose_after_undo_vs_before_drag_mm": 0.0,
+  "pins_after_undo_vs_before_drag": {
+   "mm": 249.6739483211424,
+   "set_differs": []
+  },
+  "pins_after_drag_vs_before_drag": {
+   "mm": 249.6739483211424,
+   "set_differs": []
+  },
+  "watch_after_next_drag_vs_before_first_drag_mm": 249.66112722021109,
+  "watch_after_next_drag_vs_after_first_drag_mm": 0.018316238275287913
+ },
+ "B both feet pinned, hips dragged, undo, then drag the right hand": {
+  "watch": "foot_L",
+  "pins": [
+   [
+    "foot_L",
+    "PIN_LOC"
+   ],
+   [
+    "foot_R",
+    "PIN_LOC"
+   ]
+  ],
+  "first_drag": "hips",
+  "watch_moved_by_first_drag_mm": 0.018898600818907162,
+  "pose_after_undo_vs_before_drag_mm": 0.0,
+  "pins_after_undo_vs_before_drag": {
+   "mm": 0.0,
+   "set_differs": []
+  },
+  "pins_after_drag_vs_before_drag": {
+   "mm": 0.0,
+   "set_differs": []
+  },
+  "watch_after_next_drag_vs_before_first_drag_mm": 0.007545049471312356,
+  "watch_after_next_drag_vs_after_first_drag_mm": 0.024692893340542046
+ },
+ "C both feet pinned, right foot dragged, undo, then drag the hips": {
+  "watch": "foot_R",
+  "pins": [
+   [
+    "foot_L",
+    "PIN_LOC"
+   ],
+   [
+    "foot_R",
+    "PIN_LOC"
+   ]
+  ],
+  "first_drag": "foot_R",
+  "watch_moved_by_first_drag_mm": 179.9690148567008,
+  "pose_after_undo_vs_before_drag_mm": 0.0,
+  "pins_after_undo_vs_before_drag": {
+   "mm": 179.96839124359929,
+   "set_differs": []
+  },
+  "pins_after_drag_vs_before_drag": {
+   "mm": 179.96839124359929,
+   "set_differs": []
+  },
+  "watch_after_next_drag_vs_before_first_drag_mm": 179.94616668761185,
+  "watch_after_next_drag_vs_after_first_drag_mm": 0.023915597756321943
+ },
+ "redo": {
+  "undo_pose_mm": 0.0,
+  "undo_pins": {
+   "mm": 191.72915580365492,
+   "set_differs": []
+  },
+  "redo_pose_mm": 0.0,
+  "redo_pins": {
+   "mm": 0.0,
+   "set_differs": []
+  }
+ },
+ "pin_placement_step": {
+  "pins_before_undo": 1,
+  "pins_after_undo": 1
+ },
+ "_push_pin_step": false,
+ "_has_v54": false
+}

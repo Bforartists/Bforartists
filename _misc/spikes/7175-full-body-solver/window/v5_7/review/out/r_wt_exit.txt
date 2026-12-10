@@ -1,0 +1,4 @@
+exit 0 r_wt_plain_v57
+exit 0 r_wt_plain_v56
+exit 0 r_wt_rigify_v56
+exit 0 r_wt_rigify_v57

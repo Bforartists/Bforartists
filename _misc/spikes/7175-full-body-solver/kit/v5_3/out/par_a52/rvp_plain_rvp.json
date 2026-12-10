@@ -1,0 +1,933 @@
+{
+ "kind": "plain",
+ "K": 1.0,
+ "height_world_m": 1.8539999276399612,
+ "objscale": 1.0,
+ "code": "<work>/kit/v5_2/code",
+ "puppet_sha": "31f37eba15154cb8",
+ "harm": {
+  "touch": [
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "parts": [],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "parts": [
+     "hips"
+    ],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "Hips",
+    "parts": [
+     "footL",
+     "footR"
+    ],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "HeadTop",
+    "parts": [
+     "footL",
+     "footR"
+    ],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "LeftFoot",
+    "parts": [],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "parts": [],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "parts": [
+     "hips"
+    ],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "Hips",
+    "parts": [
+     "footL",
+     "footR"
+    ],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "HeadTop",
+    "parts": [
+     "footL",
+     "footR"
+    ],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "LeftFoot",
+    "parts": [],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "parts": [],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "parts": [
+     "hips"
+    ],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "Hips",
+    "parts": [
+     "footL",
+     "footR"
+    ],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "HeadTop",
+    "parts": [
+     "footL",
+     "footR"
+    ],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "LeftFoot",
+    "parts": [],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "parts": [],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "parts": [
+     "hips"
+    ],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "Hips",
+    "parts": [
+     "footL",
+     "footR"
+    ],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "HeadTop",
+    "parts": [
+     "footL",
+     "footR"
+    ],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "LeftFoot",
+    "parts": [],
+    "mesh_during_mm": 0.0,
+    "mesh_after_mm": 0.0,
+    "kept": 0,
+    "restored": 0
+   }
+  ],
+  "tiny": [
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "size_mm": 0.001,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.0009962543229023763
+   },
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "size_mm": 0.004,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.003996254221285409
+   },
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "size_mm": 0.006,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.005996254210029736
+   },
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "size_mm": 0.01,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.00999625420103049
+   },
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "size_mm": 0.1,
+    "kept": 1,
+    "restored": 1,
+    "mesh_after_mm": 0.11081175996320902,
+    "miss_mm": 0.007397310689603064
+   },
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "size_mm": 1.0,
+    "kept": 3,
+    "restored": 0,
+    "mesh_after_mm": 1.2259007132367254,
+    "miss_mm": 0.0069219583644812765
+   },
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "Hips",
+    "size_mm": 0.001,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.0010000000000287557
+   },
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "Hips",
+    "size_mm": 0.004,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.004000000000004
+   },
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "Hips",
+    "size_mm": 0.006,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.005999999999950489
+   },
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "Hips",
+    "size_mm": 0.01,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.00999999999995449
+   },
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "Hips",
+    "size_mm": 0.1,
+    "kept": 7,
+    "restored": 0,
+    "mesh_after_mm": 0.26126556714508986,
+    "miss_mm": 0.07492397119382202
+   },
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "Hips",
+    "size_mm": 1.0,
+    "kept": 7,
+    "restored": 2,
+    "mesh_after_mm": 4.556459120781864,
+    "miss_mm": 0.5189356344831881
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "size_mm": 0.001,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.0009962543229023763
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "size_mm": 0.004,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.003996254221285409
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "size_mm": 0.006,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.005996254210029736
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "size_mm": 0.01,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.00999625420103049
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "size_mm": 0.1,
+    "kept": 0,
+    "restored": 2,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.09999625418888831
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "size_mm": 1.0,
+    "kept": 7,
+    "restored": 1,
+    "mesh_after_mm": 1.1108480205143454,
+    "miss_mm": 0.02764658913180514
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "Hips",
+    "size_mm": 0.001,
+    "kept": 0,
+    "restored": 2,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.0010000000000287557
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "Hips",
+    "size_mm": 0.004,
+    "kept": 0,
+    "restored": 7,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.004000000000004
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "Hips",
+    "size_mm": 0.006,
+    "kept": 6,
+    "restored": 1,
+    "mesh_after_mm": 0.02744111266898321,
+    "miss_mm": 0.005999999999950489
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "Hips",
+    "size_mm": 0.01,
+    "kept": 7,
+    "restored": 0,
+    "mesh_after_mm": 0.05564214518235689,
+    "miss_mm": 0.004696002699900519
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "Hips",
+    "size_mm": 0.1,
+    "kept": 7,
+    "restored": 0,
+    "mesh_after_mm": 0.579062437260563,
+    "miss_mm": 0.04403907466416866
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "Hips",
+    "size_mm": 1.0,
+    "kept": 7,
+    "restored": 0,
+    "mesh_after_mm": 6.116220437326281,
+    "miss_mm": 0.3316521484621113
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "size_mm": 0.001,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.0010188098262506227
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "size_mm": 0.004,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.004004975431033625
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "size_mm": 0.006,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.006003421082788175
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "size_mm": 0.01,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.010002176647381294
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "size_mm": 0.1,
+    "kept": 3,
+    "restored": 0,
+    "mesh_after_mm": 0.11506662394083247,
+    "miss_mm": 0.004467283317611178
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "size_mm": 1.0,
+    "kept": 3,
+    "restored": 0,
+    "mesh_after_mm": 1.146553516895218,
+    "miss_mm": 0.03819163526533904
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "Hips",
+    "size_mm": 0.001,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.0010000000000287557
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "Hips",
+    "size_mm": 0.004,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.004000000000004
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "Hips",
+    "size_mm": 0.006,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.005999999999950489
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "Hips",
+    "size_mm": 0.01,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.00999999999995449
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "Hips",
+    "size_mm": 0.1,
+    "kept": 7,
+    "restored": 0,
+    "mesh_after_mm": 0.13792584750659367,
+    "miss_mm": 0.0026248626482253843
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "Hips",
+    "size_mm": 1.0,
+    "kept": 7,
+    "restored": 2,
+    "mesh_after_mm": 1.3750991090252778,
+    "miss_mm": 0.02562176840099771
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "size_mm": 0.001,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.0010188098262506227
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "size_mm": 0.004,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.004004975431033625
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "size_mm": 0.006,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.006003421082788175
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "size_mm": 0.01,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.010002176647381294
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "size_mm": 0.1,
+    "kept": 0,
+    "restored": 2,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.100000495898366
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "size_mm": 1.0,
+    "kept": 7,
+    "restored": 0,
+    "mesh_after_mm": 1.0634755545973669,
+    "miss_mm": 0.060980699402764106
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "Hips",
+    "size_mm": 0.001,
+    "kept": 0,
+    "restored": 0,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.0010000000000287557
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "Hips",
+    "size_mm": 0.004,
+    "kept": 0,
+    "restored": 3,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.004000000000004
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "Hips",
+    "size_mm": 0.006,
+    "kept": 0,
+    "restored": 3,
+    "mesh_after_mm": 0.0,
+    "miss_mm": 0.005999999999950489
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "Hips",
+    "size_mm": 0.01,
+    "kept": 3,
+    "restored": 4,
+    "mesh_after_mm": 0.03331079844940892,
+    "miss_mm": 0.001119459555289136
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "Hips",
+    "size_mm": 0.1,
+    "kept": 7,
+    "restored": 0,
+    "mesh_after_mm": 0.1398577393199653,
+    "miss_mm": 0.0012464657511854062
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "Hips",
+    "size_mm": 1.0,
+    "kept": 7,
+    "restored": 0,
+    "mesh_after_mm": 1.3933995976829623,
+    "miss_mm": 0.012350828292380813
+   }
+  ],
+  "putback": [
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "parts": [
+     "hips"
+    ],
+    "cancel_mesh_mm": 0.0,
+    "out_back_before_release_mm": 0.0021859727706667956,
+    "out_back_after_release_mm": 0.0,
+    "out_back_kept": 0,
+    "out_near_vs_direct_mm": 0.018110568445855325,
+    "out_near_miss": 0.27694687939715124,
+    "direct_miss": 0.27861818322204435
+   },
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "parts": [],
+    "cancel_mesh_mm": 0.0,
+    "out_back_before_release_mm": 2.9095447346220368e-05,
+    "out_back_after_release_mm": 0.0,
+    "out_back_kept": 0,
+    "out_near_vs_direct_mm": 0.02015154975001431,
+    "out_near_miss": 0.2766491072660546,
+    "direct_miss": 0.27861818322204435
+   },
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "dragged": "Hips",
+    "parts": [
+     "footL",
+     "footR"
+    ],
+    "cancel_mesh_mm": 0.0,
+    "out_back_before_release_mm": 0.00010058283805847168,
+    "out_back_after_release_mm": 0.0,
+    "out_back_kept": 0,
+    "out_near_vs_direct_mm": 0.011969391932477204,
+    "out_near_miss": 0.6499978096589738,
+    "direct_miss": 0.6488728219987121
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "parts": [
+     "hips"
+    ],
+    "cancel_mesh_mm": 0.0,
+    "out_back_before_release_mm": 0.011019347475029771,
+    "out_back_after_release_mm": 0.0,
+    "out_back_kept": 0,
+    "out_near_vs_direct_mm": 0.06425758352354027,
+    "out_near_miss": 0.0009085534829261939,
+    "direct_miss": 0.0382522581433599
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "parts": [],
+    "cancel_mesh_mm": 0.0,
+    "out_back_before_release_mm": 0.026375634357880297,
+    "out_back_after_release_mm": 0.0,
+    "out_back_kept": 0,
+    "out_near_vs_direct_mm": 0.08354576158455121,
+    "out_near_miss": 0.0007096128754699029,
+    "direct_miss": 0.0377368890747231
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "dragged": "Hips",
+    "parts": [
+     "footL",
+     "footR"
+    ],
+    "cancel_mesh_mm": 0.0,
+    "out_back_before_release_mm": 0.018131719607632067,
+    "out_back_after_release_mm": 0.0,
+    "out_back_kept": 0,
+    "out_near_vs_direct_mm": 0.009519920865161239,
+    "out_near_miss": 0.306205164240136,
+    "direct_miss": 0.3054303895610841
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "parts": [
+     "hips"
+    ],
+    "cancel_mesh_mm": 0.0,
+    "out_back_before_release_mm": 0.010126391597168731,
+    "out_back_after_release_mm": 0.0,
+    "out_back_kept": 0,
+    "out_near_vs_direct_mm": 0.04138299762194546,
+    "out_near_miss": 0.7410809219134558,
+    "direct_miss": 0.7454727600841271
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "RightHandTip",
+    "parts": [],
+    "cancel_mesh_mm": 0.0,
+    "out_back_before_release_mm": 0.00026843424473253145,
+    "out_back_after_release_mm": 0.0,
+    "out_back_kept": 0,
+    "out_near_vs_direct_mm": 0.038194254540890656,
+    "out_near_miss": 0.5254328362193282,
+    "direct_miss": 0.5273050700574399
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "dragged": "Hips",
+    "parts": [
+     "footL",
+     "footR"
+    ],
+    "cancel_mesh_mm": 0.0,
+    "out_back_before_release_mm": 0.00028115454709698565,
+    "out_back_after_release_mm": 0.0,
+    "out_back_kept": 0,
+    "out_near_vs_direct_mm": 0.00999855979561797,
+    "out_near_miss": 0.049138255096009185,
+    "direct_miss": 0.04901275210439854
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "parts": [
+     "hips"
+    ],
+    "cancel_mesh_mm": 0.0,
+    "out_back_before_release_mm": 0.021072180886735487,
+    "out_back_after_release_mm": 0.0,
+    "out_back_kept": 0,
+    "out_near_vs_direct_mm": 0.08768755401300252,
+    "out_near_miss": 0.003646168903980263,
+    "direct_miss": 0.04039182637761239
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "RightHandTip",
+    "parts": [],
+    "cancel_mesh_mm": 0.0,
+    "out_back_before_release_mm": 0.04065157215667281,
+    "out_back_after_release_mm": 0.0,
+    "out_back_kept": 0,
+    "out_near_vs_direct_mm": 0.10114121969369222,
+    "out_near_miss": 0.001615975346644799,
+    "direct_miss": 0.03548834130992214
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "dragged": "Hips",
+    "parts": [
+     "footL",
+     "footR"
+    ],
+    "cancel_mesh_mm": 0.0,
+    "out_back_before_release_mm": 0.0007562981570034933,
+    "out_back_after_release_mm": 0.0,
+    "out_back_kept": 0,
+    "out_near_vs_direct_mm": 0.00988204366690447,
+    "out_near_miss": 0.038386903255207466,
+    "direct_miss": 0.03869458700177886
+   }
+  ],
+  "repeat": [
+   {
+    "start": "rest",
+    "solver": "puppet",
+    "rep2_vs_1_mm": 0.0,
+    "rep3_vs_1_mm": 0.0
+   },
+   {
+    "start": "rest",
+    "solver": "old",
+    "rep2_vs_1_mm": 0.0,
+    "rep3_vs_1_mm": 0.0
+   },
+   {
+    "start": "posed",
+    "solver": "puppet",
+    "rep2_vs_1_mm": 0.0,
+    "rep3_vs_1_mm": 0.0
+   },
+   {
+    "start": "posed",
+    "solver": "old",
+    "rep2_vs_1_mm": 0.0,
+    "rep3_vs_1_mm": 0.0
+   }
+  ]
+ },
+ "seconds": {
+  "harm": 85.07840824127197
+ }
+}

@@ -1,0 +1,70 @@
+== T12 base  map=T12 solver={}
+drags 34 | pops 127 (in reach 41, out 82, lag 4) | worst in reach 78 mm, worst any 78 mm / 13 deg | miss median 13.2 p75 66.3 max 553 | slip max 1.88 | untouched max 0 | lag p95 max 14 ms | step med 3.9 worst 21 ms | gap max 0.135 | unfollowed 0 | first-frame jump max 0.0 | twist end max 25.8
+  U01  A: miss 5/553 | pops 1 (in 1, worst in 9) | slip 1.15   B: miss 5/488 | pops 6 (in 6, worst in 78) | slip 1.14
+  U02  A: miss 9/332 | pops 6 (in 6, worst in 17) | slip 1.28   B: miss 9/332 | pops 5 (in 5, worst in 32) | slip 1.32
+  U03  A: miss 13/3 | pops 45 (in 0, worst in 0) | slip 0.12   B: miss 13/3 | pops 39 (in 0, worst in 0) | slip 0.12
+  U04  A: miss 3/66/53 | pops 4 (in 4, worst in 9) | slip 0.73   B: miss 3/66/53 | pops 3 (in 2, worst in 9) | slip 0.80
+  U05  A: miss 12/34 | pops 0 (in 0, worst in 0) | slip 0.08   B: miss 12/34 | pops 0 (in 0, worst in 0) | slip 0.08
+  U06  A: miss 3 | pops 6 (in 6, worst in 12) | slip 0.06   B: miss 3 | pops 5 (in 5, worst in 11) | slip 0.06
+  U07  A: miss 3/5/64 | pops 4 (in 4, worst in 9) | slip 0.74   B: miss 3/5/64 | pops 2 (in 2, worst in 13) | slip 0.73
+  U08  A: miss 223/229 | pops 1 (in 0, worst in 0) | slip 1.32   B: miss 223/229 | pops 0 (in 0, worst in 0) | slip 1.88
+== T12 sw1  map=T12__tentacle solver={'share_groups': [['t02', 't03', 't04', 't05', 't06', 't07', 't08', 't09', 't10', 't11', 't12']], 'share_w': 1.0}
+drags 34 | pops 139 (in reach 0, out 130, lag 9) | worst in reach 0 mm, worst any 277 mm / 77 deg | miss median 54.0 p75 247.3 max 624 | slip max 1.98 | untouched max 0 | lag p95 max 27 ms | step med 5.4 worst 34 ms | gap max 0.162 | unfollowed 0 | first-frame jump max 0.0 | twist end max 25.0
+  U01  A: miss 4/624 | pops 15 (in 0, worst in 0) | slip 1.28   B: miss 4/582 | pops 24 (in 0, worst in 0) | slip 1.36
+  U02  A: miss 12/378 | pops 13 (in 0, worst in 0) | slip 1.09   B: miss 12/378 | pops 26 (in 0, worst in 0) | slip 1.09
+  U03  A: miss 383/8 | pops 20 (in 0, worst in 0) | slip 1.08   B: miss 383/7 | pops 25 (in 0, worst in 0) | slip 1.08
+  U04  A: miss 8/66/123 | pops 1 (in 0, worst in 0) | slip 1.06   B: miss 8/66/123 | pops 0 (in 0, worst in 0) | slip 1.04
+  U05  A: miss 12/54 | pops 1 (in 0, worst in 0) | slip 0.31   B: miss 12/54 | pops 0 (in 0, worst in 0) | slip 0.31
+  U06  A: miss 12 | pops 4 (in 0, worst in 0) | slip 0.19   B: miss 12 | pops 3 (in 0, worst in 0) | slip 0.19
+  U07  A: miss 8/12/85 | pops 0 (in 0, worst in 0) | slip 0.94   B: miss 8/12/85 | pops 0 (in 0, worst in 0) | slip 0.93
+  U08  A: miss 247/328 | pops 6 (in 0, worst in 0) | slip 1.98   B: miss 247/329 | pops 1 (in 0, worst in 0) | slip 1.96
+== T12 sw3  map=T12__tentacle solver={'share_groups': [['t02', 't03', 't04', 't05', 't06', 't07', 't08', 't09', 't10', 't11', 't12']], 'share_w': 3.0}
+drags 34 | pops 207 (in reach 0, out 198, lag 9) | worst in reach 0 mm, worst any 429 mm / 156 deg | miss median 60.6 p75 268.8 max 649 | slip max 1.41 | untouched max 0 | lag p95 max 24 ms | step med 5.8 worst 31 ms | gap max 0.161 | unfollowed 0 | first-frame jump max 0.0 | twist end max 28.3
+  U01  A: miss 4/639 | pops 32 (in 0, worst in 0) | slip 1.23   B: miss 4/649 | pops 50 (in 0, worst in 0) | slip 1.15
+  U02  A: miss 14/378 | pops 15 (in 0, worst in 0) | slip 1.09   B: miss 14/378 | pops 33 (in 0, worst in 0) | slip 1.09
+  U03  A: miss 445/14 | pops 18 (in 0, worst in 0) | slip 1.08   B: miss 444/14 | pops 24 (in 0, worst in 0) | slip 1.08
+  U04  A: miss 11/73/172 | pops 0 (in 0, worst in 0) | slip 0.87   B: miss 11/73/172 | pops 0 (in 0, worst in 0) | slip 0.86
+  U05  A: miss 13/61 | pops 0 (in 0, worst in 0) | slip 0.38   B: miss 13/61 | pops 8 (in 0, worst in 0) | slip 0.39
+  U06  A: miss 17 | pops 12 (in 0, worst in 0) | slip 0.25   B: miss 17 | pops 13 (in 0, worst in 0) | slip 0.25
+  U07  A: miss 11/26/91 | pops 0 (in 0, worst in 0) | slip 0.99   B: miss 11/26/91 | pops 0 (in 0, worst in 0) | slip 0.99
+  U08  A: miss 269/386 | pops 2 (in 0, worst in 0) | slip 1.41   B: miss 269/386 | pops 0 (in 0, worst in 0) | slip 1.34
+== T12 rootg3  map=T12 solver={'stages': {'trunk': ['t01', 't02', 't03', 't04', 't05', 't06', 't07', 't08', 't09', 't10', 't11', 't12'], 'g2': [], 'g3': ['t01', 't02', 't03', 't04', 't05', 't06', 't07', 't08', 't09', 't10', 't11', 't12'], 'g4': []}}
+drags 34 | pops 127 (in reach 41, out 82, lag 4) | worst in reach 78 mm, worst any 78 mm / 13 deg | miss median 13.2 p75 59.9 max 553 | slip max 1.59 | untouched max 0 | lag p95 max 13 ms | step med 3.9 worst 20 ms | gap max 0.136 | unfollowed 0 | first-frame jump max 0.0 | twist end max 25.9
+  U01  A: miss 5/553 | pops 1 (in 1, worst in 9) | slip 1.15   B: miss 5/488 | pops 6 (in 6, worst in 78) | slip 1.14
+  U02  A: miss 9/327 | pops 6 (in 6, worst in 16) | slip 1.38   B: miss 9/327 | pops 5 (in 5, worst in 32) | slip 1.35
+  U03  A: miss 13/3 | pops 45 (in 0, worst in 0) | slip 0.12   B: miss 13/3 | pops 39 (in 0, worst in 0) | slip 0.12
+  U04  A: miss 3/60/58 | pops 4 (in 4, worst in 9) | slip 0.67   B: miss 3/60/58 | pops 3 (in 2, worst in 9) | slip 0.74
+  U05  A: miss 11/29 | pops 0 (in 0, worst in 0) | slip 0.07   B: miss 11/29 | pops 0 (in 0, worst in 0) | slip 0.07
+  U06  A: miss 3 | pops 6 (in 6, worst in 11) | slip 0.06   B: miss 3 | pops 5 (in 5, worst in 11) | slip 0.06
+  U07  A: miss 3/5/39 | pops 4 (in 4, worst in 9) | slip 0.48   B: miss 3/5/39 | pops 2 (in 2, worst in 13) | slip 0.48
+  U08  A: miss 223/231 | pops 1 (in 0, worst in 0) | slip 1.59   B: miss 223/231 | pops 0 (in 0, worst in 0) | slip 1.51
+== C2 base  map=C2 solver={}
+drags 34 | pops 40 (in reach 0, out 27, lag 13) | worst in reach 0 mm, worst any 125 mm / 33 deg | miss median 11.1 p75 41.6 max 173 | slip max 0.53 | untouched max 0 | lag p95 max 23 ms | step med 2.9 worst 34 ms | gap max 0.040 | unfollowed 0 | first-frame jump max 0.0 | twist end max 32.3
+  U01  A: miss 5/8 | pops 0 (in 0, worst in 0) | slip 0.24   B: miss 5/11 | pops 3 (in 0, worst in 0) | slip 0.37
+  U02  A: miss 9/158 | pops 2 (in 0, worst in 0) | slip 0.47   B: miss 9/158 | pops 18 (in 0, worst in 0) | slip 0.45
+  U03  A: miss 42/11 | pops 4 (in 0, worst in 0) | slip 0.42   B: miss 42/11 | pops 5 (in 0, worst in 0) | slip 0.42
+  U04  A: miss 10/103/24 | pops 0 (in 0, worst in 0) | slip 0.48   B: miss 10/103/24 | pops 0 (in 0, worst in 0) | slip 0.48
+  U05  A: miss 6/38 | pops 0 (in 0, worst in 0) | slip 0.27   B: miss 6/38 | pops 0 (in 0, worst in 0) | slip 0.28
+  U06  A: miss 11 | pops 3 (in 0, worst in 0) | slip 0.13   B: miss 11 | pops 2 (in 0, worst in 0) | slip 0.13
+  U07  A: miss 10/5/62 | pops 0 (in 0, worst in 0) | slip 0.49   B: miss 10/5/62 | pops 1 (in 0, worst in 0) | slip 0.48
+  U08  A: miss 12/173 | pops 2 (in 0, worst in 0) | slip 0.53   B: miss 12/173 | pops 0 (in 0, worst in 0) | slip 0.51
+== C2 sw3  map=C2__tentacle solver={'share_groups': [['tail2', 'tail3', 'tail4', 'tail5', 'tail6']], 'share_w': 3.0}
+drags 34 | pops 82 (in reach 2, out 80, lag 0) | worst in reach 8 mm, worst any 314 mm / 167 deg | miss median 88.0 p75 130.5 max 264 | slip max 1.78 | untouched max 0 | lag p95 max 26 ms | step med 4.4 worst 41 ms | gap max 0.042 | unfollowed 0 | first-frame jump max 0.0 | twist end max 34.5
+  U01  A: miss 24/104 | pops 0 (in 0, worst in 0) | slip 1.75   B: miss 24/114 | pops 0 (in 0, worst in 0) | slip 1.78
+  U02  A: miss 30/171 | pops 28 (in 0, worst in 0) | slip 0.51   B: miss 30/171 | pops 34 (in 0, worst in 0) | slip 0.50
+  U03  A: miss 140/32 | pops 9 (in 0, worst in 0) | slip 0.53   B: miss 140/31 | pops 6 (in 0, worst in 0) | slip 0.53
+  U04  A: miss 39/115/105 | pops 0 (in 0, worst in 0) | slip 0.51   B: miss 39/115/105 | pops 0 (in 0, worst in 0) | slip 0.51
+  U05  A: miss 6/264 | pops 0 (in 0, worst in 0) | slip 0.44   B: miss 6/263 | pops 2 (in 0, worst in 0) | slip 0.46
+  U06  A: miss 47 | pops 0 (in 0, worst in 0) | slip 0.48   B: miss 47 | pops 0 (in 0, worst in 0) | slip 0.48
+  U07  A: miss 39/41/88 | pops 0 (in 0, worst in 0) | slip 0.49   B: miss 39/41/88 | pops 0 (in 0, worst in 0) | slip 0.49
+  U08  A: miss 131/201 | pops 1 (in 1, worst in 6) | slip 0.51   B: miss 130/201 | pops 2 (in 1, worst in 8) | slip 0.51
+== C2 rootg3  map=C2 solver={'stages': {'trunk': ['tail1', 'tail2', 'tail3', 'tail4', 'tail5', 'tail6'], 'g2': [], 'g3': ['tail1', 'tail2', 'tail3', 'tail4', 'tail5', 'tail6'], 'g4': []}}
+drags 34 | pops 33 (in reach 2, out 19, lag 12) | worst in reach 11 mm, worst any 125 mm / 33 deg | miss median 10.9 p75 38.2 max 174 | slip max 0.53 | untouched max 0 | lag p95 max 20 ms | step med 3.0 worst 35 ms | gap max 0.031 | unfollowed 0 | first-frame jump max 0.0 | twist end max 32.3
+  U01  A: miss 5/8 | pops 0 (in 0, worst in 0) | slip 0.24   B: miss 5/11 | pops 3 (in 0, worst in 0) | slip 0.37
+  U02  A: miss 9/152 | pops 2 (in 0, worst in 0) | slip 0.49   B: miss 9/152 | pops 11 (in 0, worst in 0) | slip 0.47
+  U03  A: miss 42/11 | pops 5 (in 0, worst in 0) | slip 0.42   B: miss 42/11 | pops 5 (in 0, worst in 0) | slip 0.42
+  U04  A: miss 8/56/34 | pops 0 (in 0, worst in 0) | slip 0.48   B: miss 8/56/34 | pops 0 (in 0, worst in 0) | slip 0.48
+  U05  A: miss 5/18 | pops 0 (in 0, worst in 0) | slip 0.08   B: miss 5/18 | pops 0 (in 0, worst in 0) | slip 0.08
+  U06  A: miss 9 | pops 2 (in 1, worst in 11) | slip 0.11   B: miss 9 | pops 2 (in 1, worst in 7) | slip 0.11
+  U07  A: miss 8/5/38 | pops 0 (in 0, worst in 0) | slip 0.44   B: miss 8/5/38 | pops 1 (in 0, worst in 0) | slip 0.43
+  U08  A: miss 12/173 | pops 2 (in 0, worst in 0) | slip 0.53   B: miss 12/174 | pops 0 (in 0, worst in 0) | slip 0.51

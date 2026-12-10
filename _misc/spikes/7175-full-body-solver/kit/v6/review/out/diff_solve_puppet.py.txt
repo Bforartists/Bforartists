@@ -1,0 +1,371 @@
+--- v5_3/code/solver/solve_puppet.py	2026-12-09 06:54:48.082000700 -0500
++++ v6/code/solver/solve_puppet.py	2026-12-09 17:38:05.624052200 -0500
+@@ -53,6 +53,16 @@
+ EXPAND = _tune("PUPPET_EXPAND", 0, int)  # V53: switch, OFF (it landed plain scenario E4b hips down150 PIN_both in another minimum: miss 12.5 -> 26.9 mm, and its gain in pops was within the noise): step expansion (line search by doubling) after an accepted step whose actual gain was more than EXPAND_RHO times the model's: the model's curvature along a flat valley is too high (pin residuals bend it the other way), the plain Gauss-Newton step is then too short and the valley is walked in 10 to 20 small steps
+ EXPAND_RHO = _tune("PUPPET_EXPAND_RHO", 1.15, float)  # V53
+ EXPAND_MAX = _tune("PUPPET_EXPAND_MAX", 16.0, float)  # V53: longest multiple of the Gauss-Newton step tried
++SOFT_LIMITS = _tune("PUPPET_SOFT_LIMITS", "1") != "0"  # V6 (item 1): joint limits are a soft cost (no clamp, no active set); PUPPET_SOFT_LIMITS=0 gives the V5.3 hard clamp back
++LIMIT_W_HINGE = _tune("PUPPET_LIMIT_W_HINGE", 30.0, float)  # V6 (item 1): the same for the range of a hinge (elbow, knee: straight / folded) and an anatomical rule (ankle)
++LIMIT_W = _tune("PUPPET_LIMIT_W", 30.0, float)  # V6 (item 1): weight (per rad^2) of the soft limit cost; map: solver.limit_w
++SHARED_DRAG = _tune("PUPPET_SHARED_DRAG", "noshare")  # V6 (item 2): what a drag of a joint that is in a share group (the chest) does about the hold and the share rule that together allow only "no bend" (chest pulled 100 mm with the hips pinned moved 1.5 mm): "noshare" = the share rule is off while that joint is dragged, the dragged joint keeps its world orientation (an S curve: the lower spine bends forward, the chest back, the head follows the chest without being thrown); "nohold" = the CloudRig reviewer's patch: no orientation hold, the share rule stays (all joints bend alike, the chest tilts 40 deg, the head is thrown 400 mm); "off" = V5.3
++HOLD_SKIP_SHARED = SHARED_DRAG == "nohold"  # V6 (item 2): the CloudRig review's fix (finding 4): a dragged joint of a share group keeps no world orientation hold
++HOLD_DRAGGED_W = _tune("PUPPET_HOLD_DRAGGED_W", 0.0, float)  # V6 (item 2): weight of the orientation hold of a dragged trunk (share group) joint instead of none; 0 = none
++DJ_EXEMPT = _tune("PUPPET_DJ_EXEMPT", "1") != "0"  # V6 (items 2, 3): the dragged joint itself keeps the posture prior it has in the limb-only solve (V5.3 multiplied it with its group's stiffness: with a small trunk share the dragged chest joint became 1800 times stiffer than in the solve it came from, the continuation broke)
++TWIST_K = _tune("PUPPET_TWIST_K", 0.05, float)  # V6 (item 3): weight of the twist (turn about the bone axis) in the posture prior of the spine joints, relative to the bend (1 = isotropic as in V5.3). A point on the chest pulled sideways is reached with a few degrees of lean (lever 0.6 m from the hips) far sooner than with a twist (lever 0.12 m); a torso twists easier than it leans
++TWIST_K_NECK = _tune("PUPPET_TWIST_K_NECK", 0.15, float)  # V6 (item 3): the same for the neck and the head
++MID_CARRY = _tune("PUPPET_MID_CARRY", "1") != "0"  # V6 (item 4): a dragged knee / elbow keeps the springs of the joints below it, carried with it (Mixamo review finding 5)
+ STOP_REL = _tune("PUPPET_STOP_REL", 1e-3, float)  # V52: relative part of the stop rule (V51: 1e-5)  # V53
+ DCOST_TOL = _tune("PUPPET_DCOST", 1e-7, float)  # V51: a step that lowers the cost by less than this is worth under 0.06 mm at the drag weight (30 x error^2)  # V52
+ 
+@@ -163,6 +173,55 @@
+         for j in S.dof_joints:
+             c0, kk = self.jcol[j]; self.kcol[c0 - 3:c0 - 3 + kk] = k[j]
+         self.last_cost_terms = None
++        self._tw_joints = []
++        self.soft = bool(cfg.get("soft_limits", SOFT_LIMITS)); self.limit_w = float(over.get("limit_w", LIMIT_W)); self.limit_w_hinge = float(over.get("limit_w_hinge", LIMIT_W_HINGE)); self._lim_ok = False  # V6 (item 1)
++        self.twist_k = np.ones(S.N)  # V6 (item 3): per joint weight of the twist part of the posture prior (set by the staged solver for the spine joints)
++
++    # ---- V6 (item 1): soft joint limits --------------------------------------------------------------------------------------------------------------------------------
++    def _lim_setup(self):  # V6 (item 1)
++        S = self.S; self._lim_ok = True
++        self._lb = self.balls; self._lb_lo = S.lo[self.balls]; self._lb_hi = S.hi[self.balls]; self._lb_par = S.parent[self.balls]; self._lb_Q = S.Q[self.balls]
++        self._lb_col = np.array([self.jcol[j][0] for j in self.balls], int)
++        self._lh = self.hinges; self._lh_lo = S.hlo[self.hinges]; self._lh_hi = S.hhi[self.hinges]; self._lh_ax = S.hinge_axis_loc[self.hinges]; self._lh_par = S.parent[self.hinges]
++        self._lh_col = np.array([self.jcol[j][0] for j in self.hinges], int)
++        lr = [j for j in S.rules if j in S.dof_joints and not S.is_hinge[j]]; self._lr = np.array(lr, int)
++        self._lr_A0 = np.array([S.rules[j][0][0] for j in lr]).reshape(-1, 3); self._lr_lo = np.array([S.rules[j][1][0] for j in lr]); self._lr_hi = np.array([S.rules[j][2][0] for j in lr])
++        self._lr_Q = S.Q[self._lr]; self._lr_par = S.parent[self._lr]; self._lr_col = np.array([self.jcol[j][0] for j in lr], int)
++
++    def _lim_viol(self, rv, ref):  # V6 (item 1)
++        """signed excess over the limits of every limited coordinate: ball joints (nb, 3) box on the rotation vector, hinges (nh,) the angle about the hinge axis, rule joints (nr,) the anatomical component. The bounds
++        are widened to the reference pose (a coordinate that is outside its range at press may stay where it is or move back, it is only charged for going further out)."""
++        if not self._lim_ok: self._lim_setup()
++        S = self.S; vb = vh = vr = None
++        if len(self._lb):
++            x = rv[self._lb]; r = ref.rv[self._lb]; lo = np.minimum(self._lb_lo, r); hi = np.maximum(self._lb_hi, r)
++            vb = np.where(x > hi, x - hi, np.where(x < lo, x - lo, 0.0))
++        if len(self._lh):
++            x = np.sum(rv[self._lh] * self._lh_ax, -1); r = np.sum(ref.rv[self._lh] * self._lh_ax, -1); lo = np.minimum(self._lh_lo, r); hi = np.maximum(self._lh_hi, r)
++            vh = np.where(x > hi, x - hi, np.where(x < lo, x - lo, 0.0))
++        if len(self._lr):
++            x = np.einsum("ij,ij->i", self._lr_A0, np.einsum("iab,ib->ia", self._lr_Q, rv[self._lr])); r = np.einsum("ij,ij->i", self._lr_A0, np.einsum("iab,ib->ia", self._lr_Q, ref.rv[self._lr]))
++            lo = np.minimum(self._lr_lo, r); hi = np.maximum(self._lr_hi, r); vr = np.where(x > hi, x - hi, np.where(x < lo, x - lo, 0.0))
++        return vb, vh, vr
++
++    def _lim_cost(self, rv, ref):  # V6 (item 1)
++        vb, vh, vr = self._lim_viol(rv, ref)
++        return self.limit_w * (float(np.sum(vb ** 2)) if vb is not None else 0.0) + self.limit_w_hinge * sum(float(np.sum(v ** 2)) for v in (vh, vr) if v is not None)
++
++    def _lim_rows(self, W, rv, ref):  # V6 (item 1)
++        """Gauss-Newton rows of the soft limit cost: one row per coordinate that is over its limit (a one sided spring back to the limit), unweighted. None when nothing is over."""
++        vb, vh, vr = self._lim_viol(rv, ref); rows = []; res = []; wts = []; nd = self.ndof
++        if vb is not None and np.any(vb != 0):
++            for a, k in zip(*np.nonzero(vb)):
++                p = self._lb_par[a]; Wp = W[p] if p >= 0 else I3; r_ = np.zeros(nd); c0 = self._lb_col[a]; r_[c0:c0 + 3] = Wp @ self._lb_Q[a][:, k]; rows.append(r_); res.append(-vb[a, k]); wts.append(self.limit_w)
++        if vh is not None and np.any(vh != 0):
++            for a in np.nonzero(vh)[0]:
++                r_ = np.zeros(nd); r_[self._lh_col[a]] = 1.0; rows.append(r_); res.append(-vh[a]); wts.append(self.limit_w_hinge)
++        if vr is not None and np.any(vr != 0):
++            for a in np.nonzero(vr)[0]:
++                p = self._lr_par[a]; Wp = W[p] if p >= 0 else I3; r_ = np.zeros(nd); c0 = self._lr_col[a]; r_[c0:c0 + 3] = Wp @ self._lr_A0[a]; rows.append(r_); res.append(-vr[a]); wts.append(self.limit_w_hinge)
++        if not rows: return None, None, None
++        return np.array(rows), np.array(res), np.sqrt(np.array(wts))
+ 
+     def settings(self):
+         return dict(preset=self.preset, **self.cfg, w_pin=self.w_pin, w_drag=self.w_drag, orient_w=self.orient_w, mu=self.mu, max_iter=self.max_iter,
+@@ -176,13 +235,14 @@
+         Wp = W[p] if p >= 0 else I3
+         return Wp @ S.Q[j] @ S.hinge_axis_loc[j]
+ 
+-    def _jac(self, P, W, Tj):
++    def _jac(self, P, W, Tj, pts=None, self_incl=None):  # V6 (grab point): pts = the world points whose Jacobian is wanted (default: the joints themselves), self_incl = per row: the rotation of the joint itself moves the point (a point attached to the bone)
+         S = self.S; T = len(Tj); J = np.zeros((3 * T, self.ndof))
+         for t in range(T): J[3 * t:3 * t + 3, 0:3] = I3
+         dj = self.dj
+-        D = P[Tj][:, None, :] - P[dj][None, :, :]
++        D = (P[Tj] if pts is None else pts)[:, None, :] - P[dj][None, :, :]
+         Sk = -_skew_fast(D)  # V51
+         mask = S.anc[Tj][:, dj]
++        if self_incl is not None: mask = mask | ((np.asarray(Tj)[:, None] == dj[None, :]) & np.asarray(self_incl, bool)[:, None])  # V6 (grab point)
+         par = S.parent[dj]
+         Wp = np.where((par >= 0)[:, None, None], W[np.maximum(par, 0)], I3)
+         ax = (Wp @ (S.Q[dj] @ S.hinge_axis_loc[dj][..., None]))[..., 0]
+@@ -208,9 +268,10 @@
+         Ln = exp_b(wl) @ Lj
+         new = log_b(np.swapaxes(Q, 1, 2) @ Ln @ Q)
+         ax = S.hinge_axis_loc[dj]
+-        new[hv] = rv[dj][hv] + d[c0][hv][:, None] * ax[hv]
++        if self.soft and hv.any(): new[hv] = log_b(exp_b(d[c0][hv][:, None] * ax[hv]) @ exp_b(rv[dj][hv]))  # V6 (item 1): a hinge keeps the part of its rotation that is out of the hinge plane (a pose made by hand): the turn about the hinge axis is composed with it, as the Jacobian assumes
++        else: new[hv] = rv[dj][hv] + d[c0][hv][:, None] * ax[hv]
+         rv[dj] = new
+-        return root, (S.clamp(rv) if clamp else rv)
++        return root, (S.clamp(rv) if (clamp and not self.soft) else rv)  # V6 (item 1): soft limits: no clamp
+ 
+     # ---- posture prior toward the reference (R2) ----------------------------------------------
+     def _prior_vec(self, W, rv, ref):
+@@ -231,7 +292,7 @@
+         b = self.balls
+         if len(b):
+             d = log_b(np.swapaxes(exp_b(ref.rv[b]), 1, 2) @ exp_b(rv[b]))
+-            c += float(np.sum(kk[b] * np.sum(d ** 2, -1)))
++            tk_ = self.twist_k[b]; c += float(np.sum(kk[b] * (d[:, 0] ** 2 + tk_ * d[:, 1] ** 2 + d[:, 2] ** 2)))  # V6 (item 3): the twist (bone axis y) part weighs twist_k
+         if len(self.hinges):
+             h = self.hinges; c += float(np.sum(kk[h] * np.sum((rv[h] - ref.rv[h]) ** 2, -1)))
+         return self.mu * c
+@@ -345,12 +406,17 @@
+             tasks.append((int(j_), np.asarray(p_, float), self.w_pin * float(s_))); pin_c.append((int(c_[0]), float(c_[1])) if c_ is not None else None); soft_s[int(j_)] = max(soft_s.get(int(j_), 0.0), float(s_))  # V53
+         if drag is not None: tasks.append((drag[0], np.asarray(drag[1], float), self.w_drag)); pin_c.append(None)  # V5
+         has_drag = drag is not None; dj_drag = drag[0] if has_drag else -1
++        grab = bool(has_drag and len(drag) > 2 and drag[2] is not None); goff = (S.Q[dj_drag] @ np.asarray(drag[2], float)) if grab else None  # V6 (grab point): the dragged point is joint + W_joint Q_joint offset (offset in the bone's own frame)
+         root = pose.root.copy(); rv = pose.rv.copy(); fk = lambda r_, v_: fk_fast(S, r_, v_)  # V51
+         Tj = np.array([t[0] for t in tasks], int); Tt = np.array([t[1] for t in tasks]); Tw = np.sqrt([t[2] for t in tasks])
+         # V5: pin points along a bone: task point = P[j] + t (P[c] - P[j]); Jacobian rows (1 - t) J_j + t J_c. Tc / Tf are the child joint and the fraction (0 = the joint itself).
+         Tc = np.array([c_[0] if c_ is not None else tasks[i][0] for i, c_ in enumerate(pin_c)], int); Tf = np.array([c_[1] if c_ is not None else 0.0 for c_ in pin_c])  # V5
+         along = bool(np.any(Tf != 0.0))  # V5
+-        pt_now = (lambda P_: P_[Tj] + Tf[:, None] * (P_[Tc] - P_[Tj])) if along else (lambda P_: P_[Tj])  # V5
++        pt_base = (lambda P_: P_[Tj] + Tf[:, None] * (P_[Tc] - P_[Tj])) if along else (lambda P_: P_[Tj])  # V5
++        def pt_now(P_, W_):  # V6 (grab point): the last task point may sit off the joint, attached to its bone
++            b_ = pt_base(P_)
++            if grab: b_ = b_.copy(); b_[-1] = b_[-1] + W_[dj_drag] @ goff
++            return b_
+         # orientation tasks: pinned parts that hold their orientation, plus the held joints (pelvis)
+         otasks = []
+         pinned_j = set(j for j, _ in pins)
+@@ -368,9 +434,13 @@
+                 otasks.append((j, ref.W[j], self.hold_w))
+         if self.hold_dragged and has_drag:
+             if S.kind_ball[dj_drag] and not any(o[0] == dj_drag for o in otasks):
+-                otasks.append((dj_drag, ref.W[dj_drag], self.hold_w))
++                if grab: pass  # V6 (grab point): a grabbed point on a bone turns the bone: its orientation is what the drag changes, no hold
++                elif HOLD_SKIP_SHARED and any(dj_drag in g for g in self.share_groups):  # V6 (item 2): a dragged joint of a share group: the hold (its whole parent chain turns, so its own bend must cancel it) and the share rule (every joint bends alike) allow only "no bend": chest pulled 100 mm with the hips pinned moved 1.5 mm
++                    if HOLD_DRAGGED_W > 0: otasks.append((dj_drag, ref.W[dj_drag], HOLD_DRAGGED_W))
++                else: otasks.append((dj_drag, ref.W[dj_drag], self.hold_w))
+         oj = [o[0] for o in otasks]; oW = [o[1] for o in otasks]; ow = np.sqrt([o[2] for o in otasks]) if otasks else np.zeros(0)
+         use_share = self.use_rules and self.use_share and bool(self.share_groups); cfg_clamped = self.cfg["cost_clamped"]
++        if use_share and SHARED_DRAG == "noshare" and has_drag and not grab and any(dj_drag in g for g in self.share_groups): use_share = False  # V6 (item 2): see SHARED_DRAG (a grab point keeps the rule: the twist is shared over the spine joints)
+         kvec = self.kcol if self.use_stiff else np.ones(self.ndof - 3)
+         sc_on = bool(straight_chains) and straight_k > 0  # V52
+         if sc_on:  # V52
+@@ -466,8 +536,8 @@
+             if n > r_len: T2[-1] = P[r_root] + v * (r_len / n)
+             return T2
+ 
+-        def task_err(P):
+-            e = tgt_now(P) - pt_now(P)  # V5
++        def task_err(P, W_):  # V6: W_ for the grab point
++            e = tgt_now(P) - pt_now(P, W_)  # V5
+             if has_drag and self.drag_clamp:
+                 n_ = np.linalg.norm(e[-1])
+                 if n_ > self.drag_clamp: e[-1] *= self.drag_clamp / n_
+@@ -477,7 +547,7 @@
+             return np.concatenate([log_b(oW[k] @ W_[j].T) * ow[k] for k, j in enumerate(oj)]) if oj else np.zeros(0)
+ 
+         def cost(P, rv_, W_):
+-            e = task_err(P) if cfg_clamped else (tgt_now(P) - pt_now(P))        # v1 compared the clamped drag error; v2 compares the true error (the clamp only limits the step)  # V5
++            e = task_err(P, W_) if cfg_clamped else (tgt_now(P) - pt_now(P, W_))        # v1 compared the clamped drag error; v2 compares the true error (the clamp only limits the step)  # V5
+             c = float(np.sum((e * Tw[:, None]) ** 2)) + pk * self._prior_cost(rv_, prior_ref, ks_state(P) if sc_on else kscale)  # V5, V51 (pk), V52 (kscale)
+             if oj: c += float(np.sum(rot_err(W_) ** 2))
+             if use_share: c += self._share_cost(rv_, ref)
+@@ -489,6 +559,7 @@
+             if sidx.size and fc_pos: c += float(np.sum(swv * np.sum((spring_tgt(P, W_) - P[sidx]) ** 2, 1)))  # V52
+             elif sidx.size: c += float(np.sum(swv * np.sum((P[sidx] - ref.P[sidx] - car[:, None] * (P[dj_drag] - ref.P[dj_drag])) ** 2, 1)))        # V5: position springs; V51: carried joints move with the dragged joint; V52: spring_tgt (carried in the frame of the chest)
+             if swc: c += self.swivel_w * float(np.sum(sw_eval(P, W_)[0] ** 2))
++            if self.soft: c += self._lim_cost(rv_, ref)  # V6 (item 1): soft limits
+             if soft_on: c += reach_k * max(0.0, float(np.linalg.norm(P[sr_e] - P[sr_r])) - sr_len) ** 2  # V52
+             return c
+ 
+@@ -546,9 +617,10 @@
+         deadline_hit = False; lam0_force = False  # V52
+         for it in range(1, (self.max_iter if max_iter is None else max_iter) + 1):  # V51 (max_iter)
+             if deadline is not None and it > 1 and time.perf_counter() > deadline: deadline_hit = True; capped = False; it -= 1; break  # V52: out of time: the best pose so far (every accepted step lowered the cost)
+-            e = task_err(P)
++            e = task_err(P, W)
+             J = self._jac(P, W, Tj)
+             if along: J = J + (self._jac(P, W, Tc) - J) * np.repeat(Tf, 3)[:, None]              # V5: (1 - t) J_j + t J_c
++            if grab: J[-3:] = self._jac(P, W, np.array([dj_drag], int), pts=(P[dj_drag] + W[dj_drag] @ goff)[None, :], self_incl=[True])  # V6 (grab point)
+             pr = self._prior_vec(W, rv, prior_ref)
+             if sc_on:  # V52: the multipliers follow the pose
+                 kvec = kvec_base.copy(); ksn = ks_state(P)  # V52
+@@ -607,18 +679,26 @@
+             if use_dir:
+                 Jd, ed = self._dir_rows(P, W, ref)
+                 sd = math.sqrt(self.dir_w); Jw = np.vstack([Jw, Jd * sd]); ew = np.concatenate([ew, ed * sd])
++            if self.soft:  # V6 (item 1): soft limits: one sided springs on the coordinates that are over their limit
++                Jl, el, sl_ = self._lim_rows(W, rv, ref)
++                if Jl is not None: Jw = np.vstack([Jw, Jl * sl_[:, None]]); ew = np.concatenate([ew, el * sl_])
+             free = np.ones(nd, bool)
+             if frozen_root: free[:3] = False                       # V5: LOCK stop reaching the body: the body position is not solved
+             for jf in frozen:                                       # V5: LOCK rotation / LOCK stop: the rotation columns of these joints are not solved
+                 if int(jf) in self.jcol: c0f, kkf = self.jcol[int(jf)]; free[c0f:c0f + kkf] = False  # V5
+             pre = None  # V51
+-            for attempt in range(NPASS if tol is not None else 2):  # V51 (NPASS: active set passes of the staged solver)
++            n_pass = 1 if self.soft else (NPASS if tol is not None else 2)  # V6 (item 1): soft limits have no active set
++            for attempt in range(n_pass):  # V51 (NPASS: active set passes of the staged solver)
+                 Jf = Jw * free[None, :]
+                 A = Jf.T @ Jf + lam * np.eye(nd); b = Jf.T @ ew
+                 ar = np.arange(3, nd)
+                 A[ar, ar] += self.mu * pk * kvec; b[3:] += self.mu * pk * kvec * pr * free[3:]  # V51 (pk) (kvec carries the V52 kscale)
++                for j_ in self._tw_joints:  # V6 (item 3): the twist part of the prior of these joints weighs twist_k: the block M = Wp Q diag(1, tk, 1) Q^T Wp^T replaces the identity of the isotropic prior
++                    if free[self.jcol[j_][0]]:
++                        c0_ = self.jcol[j_][0]; p_ = S.parent[j_]; Wp_ = W[p_] if p_ >= 0 else I3; Qj_ = S.Q[j_]; Mb_ = (Wp_ @ Qj_) @ np.diag([1.0, self.twist_k[j_], 1.0]) @ (Wp_ @ Qj_).T - I3
++                        kj_ = self.mu * pk * kvec[c0_ - 3]; A[c0_:c0_ + 3, c0_:c0_ + 3] += kj_ * Mb_; b[c0_:c0_ + 3] += kj_ * (Mb_ @ pr[c0_ - 3:c0_])
+                 d = np.linalg.solve(A, b) * free
+-                if attempt == (NPASS if tol is not None else 2) - 1: break  # V51
++                if attempt == n_pass - 1: break  # V51
+                 mm_ = np.abs(d[3:]).max(); dd_ = d * (0.35 / mm_ if mm_ > 0.35 else 1.0)
+                 _, raw = self._apply(root, rv, W, dd_, clamp=False); cl = S.clamp(raw.copy())
+                 dfc = np.abs(cl - raw).max(1); hit = [int(j) for j in self.dj[dfc[self.dj] > 1e-9]]  # V51 (vectorised)
+@@ -637,7 +717,7 @@
+             if tol is not None:  # V51: Nielsen's damping update from the gain ratio (actual / predicted reduction of the model the step solves). The fixed x4 / 1/3 rule above rejected every second step near a stretched limb.
+                 pred = 2.0 * float(d @ b) - float(d @ (A @ d)) + lam * float(d @ d)  # V51
+                 rho = (c0 - c2) / pred if pred > 1e-30 else (1.0 if c2 <= c0 else -1.0)  # V51
+-                if _TRACE is not None: _TRACE.append((it, float(c0), float(c2), float(lam), float(np.abs(d).max()), float(rho), float(np.abs(P2 - P).max()), float(np.linalg.norm(P2[dj_drag] - Tt[-1])) if has_drag else 0.0))  # V51, V53 (joint move, drag error)
++                if _TRACE is not None: _TRACE.append((it, float(c0), float(c2), float(lam), float(np.abs(d).max()), float(rho), float(np.abs(P2 - P).max()), float(np.linalg.norm(pt_now(P2, W2)[-1] - Tt[-1])) if has_drag else 0.0))  # V51, V53 (joint move, drag error)
+                 if not (c2 <= c0 and rho > 0):  # V51
+                     rejected += 1; lam = min(lam * nu_, self.lam_max); nu_ *= 2.0  # V51
+                     if lam >= self.lam_max and rejected > 3: capped = False; break  # V51
+@@ -679,22 +759,34 @@
+     if spec:  # V5
+         ix = S.idx  # V5
+         g2 = [ix[n] for n in spec["g2"]]; g3 = [ix[n] for n in spec["g3"]]; g4 = [ix[n] for n in spec["g4"]]; trunk = set(ix[n] for n in spec["trunk"])  # V5
+-        return dict(g2=g2, g3=g3, g4=g4, trunk_set=trunk, top=g3[-1] if g3 else 0)  # V5
++        return dict(g2=g2, g3=g3, g4=g4, trunk_set=trunk, top=g3[-1] if g3 else 0, up=(np.array([0, 0, 1.0]) if up is None else np.asarray(up, float)), neck=None)  # V5, V6 (up: for the twist ease only on a vertical spine)
+     path = [0]; cur = 0  # V5
+     while True:  # V5
+         nk = [k for k in kids[cur] if not S.is_end[k]]  # V5
+         if not nk: break  # V5
+         if cur != 0 and len(nk) >= 2: break  # V5
++        if cur == 0 and len(nk) >= 2:  # V6 (item 5): equal branches at the root (a star, a Y, a spider): the root alone is the trunk, the branches are limbs (V5.3 took one of them as the trunk by the order of the list)
++            sz = sorted([size[k] for k in nk], reverse=True)
++            if sz[0] == sz[1] and not DERIVE_TIE_OFF: break
+         cur = max(nk, key=lambda k: size[k]); path.append(cur)  # V5
+     top = path[-1]  # V5
+     g2 = [k for k in kids[top] if not S.is_end[k] and k in S.dof_joints]  # V5
++    if top == 0: g2 = []  # V6 (item 5): equal branches at the root: no neck / clavicle group, the branches are limbs (the root is the only trunk joint)
+     upv = np.array([0, 0, 1.0]) if up is None else np.asarray(up, float)  # V5
+     def reach(k): return max(float(S.P0[m] @ upv) for m in [k] + [m for m in range(N) if S.anc[m, k]])  # V5
+     neck = max(g2, key=reach) if g2 else None  # V5
+     trunk = set(path) | ({neck} if neck is not None else set())  # V5
+-    return dict(g2=g2, g3=[j for j in path[1:] if j in S.dof_joints], g4=[0] if 0 in S.dof_joints else [], trunk_set=trunk, top=top)  # V5
++    g3 = [j for j in path[1:] if j in S.dof_joints]; g4 = [0] if 0 in S.dof_joints else []  # V5
++    # V6 (item 5): a chain without limbs (no joint of the path has two non-tip children): there is no body for the root to be heavier than, the root joins the normal group (V5.3: group 4, 10x stiffer than the rest: a tentacle pulled to a wide angle stopped at 0.95 L, an arm chain at 0.81 L, 23 deg off)
++    has_limbs = any(len([k for k in kids[j] if not S.is_end[k]]) >= 2 for j in path if j != 0) or (len([k for k in kids[0] if not S.is_end[k]]) >= 2)  # V6 (item 5)
++    if not has_limbs and CHAIN_ROOT_IN_G3 and g4 and g3: g3 = g4 + g3; g4 = []  # V6 (item 5)
++    return dict(g2=g2, g3=g3, g4=g4, trunk_set=trunk, top=top, has_limbs=has_limbs, neck=neck, up=upv)  # V5, V6
+ 
+ 
++FRAME_CARRY_LIMB_ROOT = _tune("PUPPET_FRAME_CARRY_LIMB_ROOT", "1") != "0"  # V6 (item 3)
++DERIVE_TIE_OFF = _tune("PUPPET_DERIVE_TIE_OFF", "0") == "1"  # V6 (item 5)
++CHAIN_ROOT_IN_G3 = _tune("PUPPET_CHAIN_ROOT_IN_G3", "1") != "0"  # V6 (item 5)
++def S_dof_ball(S): return set(int(j) for j in S.dof_joints if not S.is_hinge[j])  # V6 (item 3)
+ SW_SKIP_PINNED = _tune("PUPPET_SW_SKIP_PINNED", 1, int)  # V53
+ LEG_SOFT = _tune("PUPPET_LEG_SOFT", 0, int)  # V53
+ LIMB_PIN = _tune("PUPPET_LIMB_PIN", 0, int)  # V53: switch, OFF: a pin between the dragged joint and the trunk keeps the trunk out. Tried: with the swivel fix the limb alone reaches anyway (plain T09 free parts 1.5 -> 0.0 mm), and where it does not (Rigify S4 elbow-back, the arm is at its limit) the trunk is needed (hand 8 mm -> 245 mm short)
+@@ -725,12 +817,13 @@
+     stiffness without a ramp, PUPPET_STRAIGHT_K, PUPPET_HINGE_K, PUPPET_SOFT_REACH, PUPPET_GUARD: tried and left off, see FIX_REPORT_V5_2.md."""  # V52
+     name = "puppet_v52"; supports_locks = True; start = "previous"; uses_warm = True  # V5, V51, V52
+ 
+-    def __init__(self, S, make_inner, mass, stages, spring=1.0, tol=0.0011, pin_tol=0.00054, height=1.0, ramp=_tune("PUPPET_RAMP", "0.5,3", lambda v: tuple(float(x) for x in v.split(","))), pin_ramp_hi=3.0, solve_tol=_tune("PUPPET_SOLVE_TOL", 3e-4, float), carry=True, carry_mode="rigid", max_iter=40, mmax=_tune("PUPPET_MMAX", 1e6, float), guard=_tune("PUPPET_GUARD", 0, int), guard_margin=_tune("PUPPET_GUARD_MARGIN", 1e-3, float), **_ignored):  # V5, V51, V52  # V53
++    def __init__(self, S, make_inner, mass, stages, spring=1.0, tol=0.0011, pin_tol=0.00054, height=1.0, ramp=_tune("PUPPET_RAMP", "0.5,3", lambda v: tuple(float(x) for x in v.split(","))), pin_ramp_hi=3.0, solve_tol=_tune("PUPPET_SOLVE_TOL", 3e-4, float), carry=True, carry_mode="rigid", max_iter=40, mmax=_tune("PUPPET_MMAX", 1e6, float), guard=_tune("PUPPET_GUARD", 0, int), guard_margin=_tune("PUPPET_GUARD_MARGIN", 1e-3, float), m_lo=None, **_ignored):  # V5, V51, V52  # V53, V6 (item 2: m_lo from the map)
+         self.S = S; self.make_inner = make_inner; self.mass = np.asarray(mass, float); self.st = stages; self.spring = float(spring)  # V5
+-        self.tol = tol * height; self.pin_tol = pin_tol * height; self.cache = {}; self.stage_used = []; self.groups = [stages["g2"], stages["g3"], stages["g4"]]  # V5
++        self.tol = tol * height; self.pin_tol = pin_tol * height; self.cache = {}; self.stage_used = []; self.groups = [stages["g2"], stages["g3"], stages["g4"]]; self.chain_like = not stages.get("has_limbs", True)  # V5, V6 (item 5)
+         self.ramp = tuple(ramp); self.pin_ramp_hi = pin_ramp_hi; self.solve_tol = solve_tol; self.carry = bool(carry); self._carry_mode = "rigid"; self.last = {}; self.height = height; self.max_iter = max_iter; self.carry_mode = carry_mode  # V51  # V52  # V53
+         self.straight_k = float(_tune("PUPPET_STRAIGHT_K", 0.0, float)); self.straight_e0 = float(_tune("PUPPET_STRAIGHT_E0", 0.01, float)); self._lc = None  # V52
+         self.solve_tol_final = float(_tune("PUPPET_SOLVE_TOL_FINAL", 1e-4, float)); self.stop_rel_final = float(_tune("PUPPET_STOP_REL_FINAL", 1e-8, float)); self.dcost_final = float(_tune("PUPPET_DCOST_FINAL", 1e-10, float)); self.sw_w = float(_tune("PUPPET_SWIVEL_W", 3.0, float)); self.cont = int(_tune("PUPPET_CONT", 1, int)); self.m_lo = _tune("PUPPET_M_LO", "3,30,300,300", lambda v: tuple(float(x) for x in v.split(","))); self.m_hi = float(_tune("PUPPET_M_HI", 1e6, float)); self.m_lo_leg = _tune("PUPPET_M_LO_LEG", "3,10,10,10", lambda v: tuple(float(x) for x in v.split(",")))  # V52, V53
++        if m_lo is not None: self.m_lo = tuple(float(x) for x in m_lo)  # V6 (item 2): group stiffness from the map (solver.group_stiffness)
+         self.mmax = float(mmax); self.m0 = float(_tune("PUPPET_M0", 900.0, float)); self.mfull = float(_tune("PUPPET_MFULL", 1.0, float)); self.att_w = float(_tune("PUPPET_ATT_W", 0.1, float)); self.hinge_k = float(_tune("PUPPET_HINGE_K", 1.0, float)); self.soft_reach = float(_tune("PUPPET_SOFT_REACH", 0.0, float)); self.reach_k = float(_tune("PUPPET_REACH_K", 300.0, float)); self.fixed_k = _tune("PUPPET_FIXED_K", None, lambda v: tuple(float(x) for x in v.split(","))); self.rescue = int(_tune("PUPPET_RESCUE", 1, int)); self.rescue_s = float(_tune("PUPPET_RESCUE_S", 15.0, float)); self.rescue_mm = float(_tune("PUPPET_RESCUE_MM", 10.0, float)); self.n_rescue = 0  # V52
+         self.guard = bool(guard); self.guard_rad = float(_tune("PUPPET_GUARD_RAD", 0.15, float)); self.n_guard = 0; self._ref_rv = None; self.guard_margin = float(guard_margin); self._fc = {}; self._ch = {}  # V52
+ 
+@@ -759,8 +852,9 @@
+         S = self.S; m = np.ones(S.N); trunk = self.st["trunk_set"]  # V5
+         if dj is None or dj < 0: return m  # V5
+         if dj in trunk: m[dj] = 0; return m  # V5
++        mid_carry = MID_CARRY and any(dj == m_ for r_, m_, e_, L_ in self.limb_chains)  # V6 (item 4): a knee or elbow is dragged: the joints below it keep their springs (carried with it: the shin hangs), so the knee folds instead of the whole straight leg swinging (Mixamo review finding 5)
+         for k in range(S.N):  # V5
+-            if k == dj or S.anc[k, dj]: m[k] = 0  # V5
++            if k == dj or (S.anc[k, dj] and not mid_carry): m[k] = 0  # V5, V6
+         p = int(S.parent[dj])  # V5
+         while p >= 0 and p not in trunk: m[p] = 0; p = int(S.parent[p])  # V5
+         return m  # V5
+@@ -803,17 +897,30 @@
+                 out = (r, m, e, float(S.rest_len[(int(S.parent[m]), int(m))] + S.rest_len[(int(S.parent[e]), int(e))]))  # V52
+         self._ch[dj] = out; return out  # V52
+ 
+-    def inner(self, dj):  # V5
+-        if dj not in self.cache:  # V5  # V52
++    def inner(self, dj, tw=False):  # V5, V6 (item 3): tw = the twist of the spine joints is cheap (a grab point or a shoulder is dragged)
++        if (dj, tw) not in self.cache:  # V5  # V52
+             w = self.spring * self.mass * self._mask(dj)  # V5  # V52
+             c = self.attach(dj)  # V52: the trunk helps a limb only where it is efficient: a spring on the limb's root joint charges the trunk for the work it does on it (V51 charged nothing: a clavicle turned 25 deg to close 4 mm)
+             if c >= 0 and self.att_w > 0: w = w.copy(); w[c] = max(w[c], self.att_w)  # V52
+             inn = self.make_inner(w)  # V5, V52
+             inn.hold_when_pinned = True  # V53: see the orientation hold rule in PuppetSolver.solve
++            if tw and TWIST_K != 1.0 and not self.chain_like:  # V6 (item 3): the spine joints twist easier than they bend, while a grab point or a shoulder is dragged (the aim is a twist). With the ease on for every drag the head-down task T12 got 163 mm pops (lean and twist trade places) and T09 / T17 more pops, so it is off otherwise
++                up_ = np.asarray(self.st.get("up", [0, 0, 1.0]), float); vert_ = lambda q: abs(float(self.S.Q[q][:, 1] @ up_)) > 0.82  # V6 (item 3): the twist ease is for a bone that stands upright (a human spine, neck, head): its twist is a turn about the vertical. On a horizontal spine (a dog) the twist is a roll and must stay as stiff as a bend (dog Q05 head pulled aside: pops 0 -> 5, 285 mm with the ease)
++                for j_ in self.groups[1]:
++                    if j_ in S_dof_ball(self.S) and vert_(j_): inn.twist_k[j_] = TWIST_K; inn._tw_joints.append(j_)
++                nk_ = self.st.get("neck")  # V6 (item 3): the neck and the head (the first dof joints above the neck) turn easier than they nod, a nose pulled sideways turns the head
++                if nk_ is not None and TWIST_K_NECK != 1.0:
++                    q_ = int(nk_); k_ = 0
++                    while q_ >= 0 and k_ < 2:
++                        if q_ in S_dof_ball(self.S):
++                            if vert_(q_): inn.twist_k[q_] = TWIST_K_NECK; inn._tw_joints.append(q_)
++                            k_ += 1
++                        ch_ = [c for c in range(self.S.N) if self.S.parent[c] == q_ and c in S_dof_ball(self.S)]
++                        q_ = ch_[0] if len(ch_) == 1 else -1
+             if self.sw_w > 0:  # V52: uniqueness: the middle joint of every limb (elbow, knee) keeps the swivel direction of the reference, weakly: no flat valley around the limb axis for the iteration to wander in
+                 inn.use_swivel = True; inn.swivel_constrained_only = True; inn.swivel_chains = [(r_, m_, e_) for r_, m_, e_, L_ in self.limb_chains if not self.S.is_hinge[m_]]; inn.swivel_w = self.sw_w      # a hinge knee / elbow has its swivel fixed by the hinge axis (the pinned foot orientation): the term only fights there  # V52
+-            self.cache[dj] = inn  # V5, V52
+-        return self.cache[dj]  # V5
++            self.cache[(dj, tw)] = inn  # V5, V52
++        return self.cache[(dj, tw)]  # V5
+ 
+     @property  # V5
+     def cfg(self): return self.inner(-1).cfg  # V5
+@@ -838,7 +945,13 @@
+         while ok and p >= 0:  # V52
+             if p not in trunk: ok = False  # V52
+             p = int(S.parent[p]) if p > 0 else -1  # V52
+-        if ok and (dj == 0 or dj in trunk or S.parent[dj] in trunk):  # V52
++        if (not ok) and top > 0 and FRAME_CARRY_LIMB_ROOT and bool(self.carry) and dj > 0:  # V6 (item 3): the first joint of a limb (a shoulder) dragged: the trunk twists under it; the other limbs and the head ride in the chest's frame instead of staying in the room (arms pulled to extremes)
++            p_ = int(S.parent[dj]); grp_ = set(j for g in self.groups for j in g); ok2 = True
++            while p_ >= 0:
++                if p_ not in trunk and p_ not in grp_: ok2 = False
++                p_ = int(S.parent[p_]) if p_ > 0 else -1
++            if ok2 and any(dj == r_ for r_, m_, e_, L_ in self.limb_chains): ok = True
++        if ok and (dj == 0 or dj in trunk or S.parent[dj] in trunk or (FRAME_CARRY_LIMB_ROOT and any(dj == r_ for r_, m_, e_, L_ in self.limb_chains))):  # V52, V6 (item 3)
+             for j in range(S.N):  # V52
+                 if j != top and S.anc[j, top]: out[j] = int(top)  # V52
+             if self.carry_mode == "room":  # V53: the arms stay in the room (springs in the room, V5.1), the head and neck ride with the chest
+@@ -847,7 +960,9 @@
+         self._fc[dj] = out; return out  # V52
+ 
+     def solve(self, pose, pins, drag, ref=None, pin_rot=(), frozen=(), frozen_root=False, warm=None, lock_rv=None, lock_root=None, deadline=None, final=True, pin_rot_w=None, soft_pins=(), soft_rot=None):  # V5, V51, V52, V53
+-        S = self.S; dj, tgt = drag; tgt = np.asarray(tgt, float); inner = self.inner(dj)  # V5  # V51
++        S = self.S; dj, tgt = drag[0], drag[1]; tgt = np.asarray(tgt, float)  # V5  # V51
++        tw_ = bool(len(drag) > 2 and drag[2] is not None) or any(dj == r_ for r_, m_, e_, L_ in self.limb_chains); inner = self.inner(dj, tw_)  # V6 (item 3)
++        goff = (S.Q[dj] @ np.asarray(drag[2], float)) if (len(drag) > 2 and drag[2] is not None) else None  # V6 (grab point): the dragged point sits off the joint, attached to its bone
+         if ref is None: ref = Reference.from_pose(pose)  # V51
+         if warm is None: warm = {}  # V51
+         pin_pts = []  # V5
+@@ -861,7 +976,7 @@
+         hit = [False]  # V52
+ 
+         def shortfall(o):  # V51
+-            miss = float(np.linalg.norm(o.P[dj] - tgt))  # V5  # V51
++            miss = float(np.linalg.norm((o.P[dj] if goff is None else o.P[dj] + o.W[dj] @ goff) - tgt))  # V5  # V51  # V6 (grab point)
+             pe = max([float(np.linalg.norm(((o.P[j] + c_[1] * (o.P[c_[0]] - o.P[j])) if c_ is not None else o.P[j]) - p)) for j, p, c_ in pin_pts], default=0.0)  # V5  # V51
+             rp = pe / self.pin_tol  # V51: a pin is hard: its miss counts on a narrower ramp (from ramp[0] to pin_ramp_hi pin tolerances) than the drag's
+             if rp > self.ramp[0]: rp = self.ramp[0] + (rp - self.ramp[0]) * (self.ramp[1] - self.ramp[0]) / (self.pin_ramp_hi - self.ramp[0])  # V51
+@@ -896,7 +1011,9 @@
+                 if self.hinge_k != 1.0:  # V52
+                     if chain is not None: kscale[chain[1]] = self.hinge_k      # the elbow and knee of the dragged limb (a ball joint in some maps)  # V52
+                 for g_, m_ in (ks or {}).items():  # V52
+-                    for j in self.groups[g_]: kscale[j] = m_  # V52
++                    for j in self.groups[g_]:  # V52
++                        if DJ_EXEMPT and j == dj: continue  # V6 (items 2, 3): the dragged joint keeps its own prior
++                        kscale[j] = m_  # V52
+             w_ = warm.get(key); w_ = w_[1] if (w_ is not None and w_[0] == n_mv - 1 and not cold) else None      # V52: the same problem's result of the move before, if it ran then (an older one is too far away); cold: from the reference
+             if cold: start = ref_pose  # V52
+             st0 = patch(w_ if w_ is not None else (start if start is not None else ref_pose), fz, froot)  # V52

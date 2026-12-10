@@ -1,0 +1,13 @@
+{
+ "kind": "plain",
+ "ver": "v52",
+ "code": "<work>/kit/v5_2/code",
+ "K": 1.0,
+ "height_m": 1.8539999276399612,
+ "puppet_sha": "31f37eba15154cb8",
+ "solver_sha": "692d2b06a4920d99",
+ "seconds": {
+  "dbg_s4": 2.5,
+  "dbg_knee": 0.7
+ }
+}

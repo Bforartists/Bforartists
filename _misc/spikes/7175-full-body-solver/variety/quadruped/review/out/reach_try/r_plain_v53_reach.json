@@ -1,0 +1,80 @@
+{
+ "kind": "plain",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "map": "<work>/variety/quadruped/maps/dog_plain.json",
+  "tag": "reach",
+  "only": "R2b"
+ },
+ "map": "<work>/variety/quadruped/maps/dog_plain.json",
+ "tuning": {},
+ "puppet_sha": "46a9062a9e9da91f",
+ "reach": [
+  {
+   "case": "R2b rear up half: chest up 0.30 back 0.05, hind paws",
+   "target_off_mm": [
+    0.0,
+    50.0,
+    300.0
+   ],
+   "oracle": {
+    "miss_mm": 37.3,
+    "pin_err_mm": 0.1,
+    "mode": "path",
+    "limit_violation_deg": 0.0,
+    "fk_rig_vs_oracle_mm": 0.0,
+    "fk_rig_pin_mm": 0.1,
+    "trunk_bend_deg": {
+     "hips": 11.2,
+     "spine1": 11.1,
+     "spine2": 20.0,
+     "spine3": 15.4,
+     "chest": 0.0,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    },
+    "seconds": 1.5
+   },
+   "tester_target": {
+    "miss_release_mm": 72.28,
+    "slip_max_mm": 0.17,
+    "pops": 0,
+    "pop_max_mm": 0.0,
+    "end_vs_oracle_pose_max_mm": 644.1,
+    "trunk_bend_deg": {
+     "hips": 4.0,
+     "spine1": 20.0,
+     "spine2": 15.8,
+     "spine3": 20.1,
+     "chest": 19.7,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    }
+   },
+   "oracle_point": {
+    "miss_release_mm": 35.48,
+    "slip_max_mm": 0.07,
+    "pops": 0,
+    "pop_max_mm": 0.0,
+    "end_vs_oracle_pose_max_mm": 648.8,
+    "trunk_bend_deg": {
+     "hips": 3.9,
+     "spine1": 20.0,
+     "spine2": 15.9,
+     "spine3": 20.0,
+     "chest": 19.7,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    }
+   }
+  }
+ ],
+ "seconds": {
+  "reach": 3.3
+ }
+}

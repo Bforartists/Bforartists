@@ -1,0 +1,942 @@
+{
+ "subject": "A",
+ "kind": "drift",
+ "cases": [
+  {
+   "case": "hand out front and back",
+   "joint": "mixamorig:LeftHand.tip",
+   "target": [
+    0.45,
+    -0.35,
+    1.2
+   ],
+   "per_cycle": [
+    {
+     "cycle": 1,
+     "max_joint_mm": 353.73760986328125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.17915350198745728
+    },
+    {
+     "cycle": 2,
+     "max_joint_mm": 546.1072387695312,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.1357012838125229
+    },
+    {
+     "cycle": 3,
+     "max_joint_mm": 662.8283081054688,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.11398299783468246
+    },
+    {
+     "cycle": 4,
+     "max_joint_mm": 740.7243041992188,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.10124517977237701
+    },
+    {
+     "cycle": 5,
+     "max_joint_mm": 796.2310180664062,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.09305641055107117
+    },
+    {
+     "cycle": 6,
+     "max_joint_mm": 837.7003173828125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.08707012236118317
+    },
+    {
+     "cycle": 7,
+     "max_joint_mm": 869.796875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.08259566873311996
+    },
+    {
+     "cycle": 8,
+     "max_joint_mm": 895.2228393554688,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.078975610435009
+    },
+    {
+     "cycle": 9,
+     "max_joint_mm": 915.7489013671875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.07629773765802383
+    },
+    {
+     "cycle": 10,
+     "max_joint_mm": 932.6587524414062,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.07377752661705017
+    },
+    {
+     "cycle": 11,
+     "max_joint_mm": 946.778076171875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.0718863308429718
+    },
+    {
+     "cycle": 12,
+     "max_joint_mm": 958.7130126953125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.07002288103103638
+    },
+    {
+     "cycle": 13,
+     "max_joint_mm": 968.908935546875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06818097084760666
+    },
+    {
+     "cycle": 14,
+     "max_joint_mm": 977.7034912109375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06686098873615265
+    },
+    {
+     "cycle": 15,
+     "max_joint_mm": 985.3543701171875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06557096540927887
+    },
+    {
+     "cycle": 16,
+     "max_joint_mm": 992.0653076171875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06431213021278381
+    },
+    {
+     "cycle": 17,
+     "max_joint_mm": 997.99560546875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06327399611473083
+    },
+    {
+     "cycle": 18,
+     "max_joint_mm": 1003.2744140625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06229003518819809
+    },
+    {
+     "cycle": 19,
+     "max_joint_mm": 1008.0088500976562,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06138557195663452
+    },
+    {
+     "cycle": 20,
+     "max_joint_mm": 1012.2614135742188,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06062639504671097
+    },
+    {
+     "cycle": 21,
+     "max_joint_mm": 1016.122314453125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05981452018022537
+    },
+    {
+     "cycle": 22,
+     "max_joint_mm": 1019.6376953125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05895420163869858
+    },
+    {
+     "cycle": 23,
+     "max_joint_mm": 1022.8677978515625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.058203794062137604
+    },
+    {
+     "cycle": 24,
+     "max_joint_mm": 1025.8404541015625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05766589567065239
+    },
+    {
+     "cycle": 25,
+     "max_joint_mm": 1028.5897216796875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.057020239531993866
+    },
+    {
+     "cycle": 26,
+     "max_joint_mm": 1031.142333984375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05648018792271614
+    },
+    {
+     "cycle": 27,
+     "max_joint_mm": 1033.5369873046875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05579325929284096
+    },
+    {
+     "cycle": 28,
+     "max_joint_mm": 1035.7767333984375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.055198874324560165
+    },
+    {
+     "cycle": 29,
+     "max_joint_mm": 1037.87939453125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05467010289430618
+    },
+    {
+     "cycle": 30,
+     "max_joint_mm": 1039.8594970703125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.054398905485868454
+    },
+    {
+     "cycle": 31,
+     "max_joint_mm": 1041.730224609375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.053862303495407104
+    },
+    {
+     "cycle": 32,
+     "max_joint_mm": 1043.502197265625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.053224511444568634
+    },
+    {
+     "cycle": 33,
+     "max_joint_mm": 1045.185302734375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05290517210960388
+    },
+    {
+     "cycle": 34,
+     "max_joint_mm": 1046.788330078125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05253142490983009
+    },
+    {
+     "cycle": 35,
+     "max_joint_mm": 1048.3182373046875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05215918645262718
+    },
+    {
+     "cycle": 36,
+     "max_joint_mm": 1049.781494140625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.051842886954545975
+    },
+    {
+     "cycle": 37,
+     "max_joint_mm": 1051.183837890625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.051358018070459366
+    },
+    {
+     "cycle": 38,
+     "max_joint_mm": 1052.5438232421875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05114780366420746
+    },
+    {
+     "cycle": 39,
+     "max_joint_mm": 1053.850830078125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.0506754145026207
+    },
+    {
+     "cycle": 40,
+     "max_joint_mm": 1055.0751953125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05024655535817146
+    },
+    {
+     "cycle": 41,
+     "max_joint_mm": 1056.2569580078125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05003366991877556
+    },
+    {
+     "cycle": 42,
+     "max_joint_mm": 1057.3995361328125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.04982198774814606
+    },
+    {
+     "cycle": 43,
+     "max_joint_mm": 1058.5052490234375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.04955713078379631
+    },
+    {
+     "cycle": 44,
+     "max_joint_mm": 1059.5770263671875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.04929334670305252
+    },
+    {
+     "cycle": 45,
+     "max_joint_mm": 1060.6165771484375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.04902895912528038
+    },
+    {
+     "cycle": 46,
+     "max_joint_mm": 1061.6258544921875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.04860731586813927
+    },
+    {
+     "cycle": 47,
+     "max_joint_mm": 1062.60693359375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.048397496342659
+    },
+    {
+     "cycle": 48,
+     "max_joint_mm": 1063.578369140625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.048128701746463776
+    },
+    {
+     "cycle": 49,
+     "max_joint_mm": 1064.52294921875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.0480177104473114
+    },
+    {
+     "cycle": 50,
+     "max_joint_mm": 1065.44140625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.047698795795440674
+    }
+   ],
+   "back_miss_max_mm": 0.1791535029655957
+  },
+  {
+   "case": "hand across the body and back",
+   "joint": "mixamorig:LeftHand.tip",
+   "target": [
+    -0.2,
+    -0.15,
+    1.3
+   ],
+   "per_cycle": [
+    {
+     "cycle": 1,
+     "max_joint_mm": 1163.0872802734375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.19079232215881348
+    },
+    {
+     "cycle": 2,
+     "max_joint_mm": 1259.1968994140625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.13546419143676758
+    },
+    {
+     "cycle": 3,
+     "max_joint_mm": 1311.3114013671875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.11393261700868607
+    },
+    {
+     "cycle": 4,
+     "max_joint_mm": 1346.623046875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.1022341251373291
+    },
+    {
+     "cycle": 5,
+     "max_joint_mm": 1373.0032958984375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.0947505310177803
+    },
+    {
+     "cycle": 6,
+     "max_joint_mm": 1393.7691650390625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.08949028700590134
+    },
+    {
+     "cycle": 7,
+     "max_joint_mm": 1410.6220703125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.08565089106559753
+    },
+    {
+     "cycle": 8,
+     "max_joint_mm": 1424.646240234375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.08276090025901794
+    },
+    {
+     "cycle": 9,
+     "max_joint_mm": 1436.471923828125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.08019914478063583
+    },
+    {
+     "cycle": 10,
+     "max_joint_mm": 1446.5975341796875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.07826355844736099
+    },
+    {
+     "cycle": 11,
+     "max_joint_mm": 1455.3563232421875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.0765446275472641
+    },
+    {
+     "cycle": 12,
+     "max_joint_mm": 1462.965087890625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.07494385540485382
+    },
+    {
+     "cycle": 13,
+     "max_joint_mm": 1469.6358642578125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.07348036766052246
+    },
+    {
+     "cycle": 14,
+     "max_joint_mm": 1475.44970703125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.07240433245897293
+    },
+    {
+     "cycle": 15,
+     "max_joint_mm": 1480.55859375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.07124664634466171
+    },
+    {
+     "cycle": 16,
+     "max_joint_mm": 1485.0909423828125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.07021190971136093
+    },
+    {
+     "cycle": 17,
+     "max_joint_mm": 1489.13623046875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06936224550008774
+    },
+    {
+     "cycle": 18,
+     "max_joint_mm": 1492.7474365234375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06842499226331711
+    },
+    {
+     "cycle": 19,
+     "max_joint_mm": 1495.9488525390625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06729140132665634
+    },
+    {
+     "cycle": 20,
+     "max_joint_mm": 1498.80615234375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06670868396759033
+    },
+    {
+     "cycle": 21,
+     "max_joint_mm": 1501.3194580078125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06602057069540024
+    },
+    {
+     "cycle": 22,
+     "max_joint_mm": 1503.5628662109375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06505905091762543
+    },
+    {
+     "cycle": 23,
+     "max_joint_mm": 1505.552734375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.0645420178771019
+    },
+    {
+     "cycle": 24,
+     "max_joint_mm": 1507.3275146484375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06401193886995316
+    },
+    {
+     "cycle": 25,
+     "max_joint_mm": 1508.88916015625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06329584121704102
+    },
+    {
+     "cycle": 26,
+     "max_joint_mm": 1510.222900390625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06273065507411957
+    },
+    {
+     "cycle": 27,
+     "max_joint_mm": 1511.3798828125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.062218181788921356
+    },
+    {
+     "cycle": 28,
+     "max_joint_mm": 1512.4254150390625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.061610545963048935
+    },
+    {
+     "cycle": 29,
+     "max_joint_mm": 1513.29541015625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.061275336891412735
+    },
+    {
+     "cycle": 30,
+     "max_joint_mm": 1514.02099609375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.060627929866313934
+    },
+    {
+     "cycle": 31,
+     "max_joint_mm": 1514.6090087890625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.06024463474750519
+    },
+    {
+     "cycle": 32,
+     "max_joint_mm": 1515.0650634765625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.0598578117787838
+    },
+    {
+     "cycle": 33,
+     "max_joint_mm": 1515.401123046875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05938217043876648
+    },
+    {
+     "cycle": 34,
+     "max_joint_mm": 1515.6080322265625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.058982059359550476
+    },
+    {
+     "cycle": 35,
+     "max_joint_mm": 1515.7113037109375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05857338011264801
+    },
+    {
+     "cycle": 36,
+     "max_joint_mm": 1515.712646484375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05834567919373512
+    },
+    {
+     "cycle": 37,
+     "max_joint_mm": 1515.6219482421875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.0578826442360878
+    },
+    {
+     "cycle": 38,
+     "max_joint_mm": 1515.4705810546875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05737699940800667
+    },
+    {
+     "cycle": 39,
+     "max_joint_mm": 1515.2176513671875,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.057111918926239014
+    },
+    {
+     "cycle": 40,
+     "max_joint_mm": 1514.8880615234375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05685633048415184
+    },
+    {
+     "cycle": 41,
+     "max_joint_mm": 1514.4808349609375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05656585842370987
+    },
+    {
+     "cycle": 42,
+     "max_joint_mm": 1514.00634765625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.056469134986400604
+    },
+    {
+     "cycle": 43,
+     "max_joint_mm": 1513.4681396484375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05591028928756714
+    },
+    {
+     "cycle": 44,
+     "max_joint_mm": 1512.8780517578125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.055747292935848236
+    },
+    {
+     "cycle": 45,
+     "max_joint_mm": 1512.2305908203125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.055490076541900635
+    },
+    {
+     "cycle": 46,
+     "max_joint_mm": 1511.5286865234375,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.055344678461551666
+    },
+    {
+     "cycle": 47,
+     "max_joint_mm": 1510.77587890625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05512180179357529
+    },
+    {
+     "cycle": 48,
+     "max_joint_mm": 1509.974853515625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05474408343434334
+    },
+    {
+     "cycle": 49,
+     "max_joint_mm": 1509.1285400390625,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.05447763949632645
+    },
+    {
+     "cycle": 50,
+     "max_joint_mm": 1508.2392578125,
+     "worst_joint": "mixamorig:HeadTop_End.tip",
+     "dragged_joint_mm": 0.054215069860219955
+    }
+   ],
+   "back_miss_max_mm": 0.19079234036383627
+  },
+  {
+   "case": "hips down and back",
+   "joint": "mixamorig:Hips",
+   "target": [
+    0.0,
+    -0.05,
+    0.8
+   ],
+   "per_cycle": [
+    {
+     "cycle": 1,
+     "max_joint_mm": 32.48467254638672,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.604636192321777
+    },
+    {
+     "cycle": 2,
+     "max_joint_mm": 32.52772521972656,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.603503227233887
+    },
+    {
+     "cycle": 3,
+     "max_joint_mm": 32.55910873413086,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.5995097160339355
+    },
+    {
+     "cycle": 4,
+     "max_joint_mm": 32.590553283691406,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.595455646514893
+    },
+    {
+     "cycle": 5,
+     "max_joint_mm": 32.62195587158203,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.591462135314941
+    },
+    {
+     "cycle": 6,
+     "max_joint_mm": 32.6534309387207,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.587468147277832
+    },
+    {
+     "cycle": 7,
+     "max_joint_mm": 32.68474197387695,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.583474159240723
+    },
+    {
+     "cycle": 8,
+     "max_joint_mm": 32.71601867675781,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.579479694366455
+    },
+    {
+     "cycle": 9,
+     "max_joint_mm": 32.7472038269043,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.575485706329346
+    },
+    {
+     "cycle": 10,
+     "max_joint_mm": 32.778507232666016,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.5715508460998535
+    },
+    {
+     "cycle": 11,
+     "max_joint_mm": 32.809776306152344,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.567556858062744
+    },
+    {
+     "cycle": 12,
+     "max_joint_mm": 32.8410758972168,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.56362247467041
+    },
+    {
+     "cycle": 13,
+     "max_joint_mm": 32.872337341308594,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.559628009796143
+    },
+    {
+     "cycle": 14,
+     "max_joint_mm": 32.90351867675781,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.555693626403809
+    },
+    {
+     "cycle": 15,
+     "max_joint_mm": 32.93465805053711,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.551819324493408
+    },
+    {
+     "cycle": 16,
+     "max_joint_mm": 32.96577453613281,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.547884464263916
+    },
+    {
+     "cycle": 17,
+     "max_joint_mm": 32.9969482421875,
+     "worst_joint": "mixamorig:RightLeg",
+     "dragged_joint_mm": 5.543950080871582
+    },
+    {
+     "cycle": 18,
+     "max_joint_mm": 33.02806854248047,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.540015697479248
+    },
+    {
+     "cycle": 19,
+     "max_joint_mm": 33.05918502807617,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.5361409187316895
+    },
+    {
+     "cycle": 20,
+     "max_joint_mm": 33.09018325805664,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.532265663146973
+    },
+    {
+     "cycle": 21,
+     "max_joint_mm": 33.121116638183594,
+     "worst_joint": "mixamorig:RightLeg",
+     "dragged_joint_mm": 5.528390884399414
+    },
+    {
+     "cycle": 22,
+     "max_joint_mm": 33.1519889831543,
+     "worst_joint": "mixamorig:RightLeg",
+     "dragged_joint_mm": 5.5245161056518555
+    },
+    {
+     "cycle": 23,
+     "max_joint_mm": 33.183040618896484,
+     "worst_joint": "mixamorig:RightLeg",
+     "dragged_joint_mm": 5.520641326904297
+    },
+    {
+     "cycle": 24,
+     "max_joint_mm": 33.214012145996094,
+     "worst_joint": "mixamorig:RightLeg",
+     "dragged_joint_mm": 5.516826152801514
+    },
+    {
+     "cycle": 25,
+     "max_joint_mm": 33.24480438232422,
+     "worst_joint": "mixamorig:RightLeg",
+     "dragged_joint_mm": 5.512950897216797
+    },
+    {
+     "cycle": 26,
+     "max_joint_mm": 33.2757453918457,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.509135723114014
+    },
+    {
+     "cycle": 27,
+     "max_joint_mm": 33.3065185546875,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.5053205490112305
+    },
+    {
+     "cycle": 28,
+     "max_joint_mm": 33.33744430541992,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.501445770263672
+    },
+    {
+     "cycle": 29,
+     "max_joint_mm": 33.36843490600586,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.4976301193237305
+    },
+    {
+     "cycle": 30,
+     "max_joint_mm": 33.399375915527344,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.493814945220947
+    },
+    {
+     "cycle": 31,
+     "max_joint_mm": 33.4300651550293,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.4900593757629395
+    },
+    {
+     "cycle": 32,
+     "max_joint_mm": 33.46066665649414,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.486244201660156
+    },
+    {
+     "cycle": 33,
+     "max_joint_mm": 33.49153518676758,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.482488632202148
+    },
+    {
+     "cycle": 34,
+     "max_joint_mm": 33.522239685058594,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.478673458099365
+    },
+    {
+     "cycle": 35,
+     "max_joint_mm": 33.55290603637695,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.474917888641357
+    },
+    {
+     "cycle": 36,
+     "max_joint_mm": 33.583457946777344,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.471161842346191
+    },
+    {
+     "cycle": 37,
+     "max_joint_mm": 33.614070892333984,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.467406272888184
+    },
+    {
+     "cycle": 38,
+     "max_joint_mm": 33.64473342895508,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.463650703430176
+    },
+    {
+     "cycle": 39,
+     "max_joint_mm": 33.67522430419922,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.459895133972168
+    },
+    {
+     "cycle": 40,
+     "max_joint_mm": 33.705894470214844,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.4561991691589355
+    },
+    {
+     "cycle": 41,
+     "max_joint_mm": 33.7364501953125,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.452443599700928
+    },
+    {
+     "cycle": 42,
+     "max_joint_mm": 33.766998291015625,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.448747634887695
+    },
+    {
+     "cycle": 43,
+     "max_joint_mm": 33.797550201416016,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.4449920654296875
+    },
+    {
+     "cycle": 44,
+     "max_joint_mm": 33.82798767089844,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.441296100616455
+    },
+    {
+     "cycle": 45,
+     "max_joint_mm": 33.858463287353516,
+     "worst_joint": "mixamorig:RightLeg",
+     "dragged_joint_mm": 5.437600135803223
+    },
+    {
+     "cycle": 46,
+     "max_joint_mm": 33.88895797729492,
+     "worst_joint": "mixamorig:RightLeg",
+     "dragged_joint_mm": 5.43390417098999
+    },
+    {
+     "cycle": 47,
+     "max_joint_mm": 33.91937255859375,
+     "worst_joint": "mixamorig:RightLeg",
+     "dragged_joint_mm": 5.430208206176758
+    },
+    {
+     "cycle": 48,
+     "max_joint_mm": 33.94983673095703,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.426571369171143
+    },
+    {
+     "cycle": 49,
+     "max_joint_mm": 33.98027420043945,
+     "worst_joint": "mixamorig:RightLeg",
+     "dragged_joint_mm": 5.42287540435791
+    },
+    {
+     "cycle": 50,
+     "max_joint_mm": 34.010677337646484,
+     "worst_joint": "mixamorig:LeftLeg",
+     "dragged_joint_mm": 5.419179439544678
+    }
+   ],
+   "back_miss_max_mm": 5.604636488381923
+  }
+ ]
+}

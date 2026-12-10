@@ -1,0 +1,203 @@
+{
+ "kind": "rigify",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "46a9062a9e9da91f",
+ "solver_sha": "18acec3dbc139a6c",
+ "oldstep": [
+  {
+   "dragged": "RightHandTip",
+   "error": null,
+   "pending_any": false,
+   "max_diff_step_vs_move_mm": 0.0,
+   "release": {
+    "stopped_early": false,
+    "solve_ms": 0.0,
+    "cap_ms": 250.0,
+    "substeps": 0
+   }
+  },
+  {
+   "dragged": "Hips",
+   "error": null,
+   "pending_any": false,
+   "max_diff_step_vs_move_mm": 0.0,
+   "release": {
+    "stopped_early": false,
+    "solve_ms": 0.0,
+    "cap_ms": 250.0,
+    "substeps": 0
+   }
+  },
+  {
+   "dragged": "LeftFoot",
+   "error": null,
+   "pending_any": false,
+   "max_diff_step_vs_move_mm": 0.0,
+   "release": {
+    "stopped_early": false,
+    "solve_ms": 0.0,
+    "cap_ms": 250.0,
+    "substeps": 0
+   }
+  }
+ ],
+ "seconds": {
+  "oldstep": 2.1,
+  "relcap": 3.9
+ },
+ "relcap": [
+  {
+   "case": "hand | feet, 600 far",
+   "cap": 250.0,
+   "total_release_ms": 285.6,
+   "solve_ms": 253.2,
+   "stopped_early": true,
+   "substeps": 11,
+   "jump_at_release_mm": 335.4,
+   "miss_mm": 229.4
+  },
+  {
+   "case": "hand | feet, 600 far",
+   "cap": 20.0,
+   "total_release_ms": 57.5,
+   "solve_ms": 23.5,
+   "stopped_early": true,
+   "substeps": 2,
+   "jump_at_release_mm": 70.0,
+   "miss_mm": 459.6
+  },
+  {
+   "case": "hand | feet, 600 far",
+   "cap": null,
+   "total_release_ms": 602.0,
+   "solve_ms": 569.5,
+   "stopped_early": false,
+   "substeps": 16,
+   "jump_at_release_mm": 468.6,
+   "miss_mm": 146.6
+  },
+  {
+   "case": "hand | 0 pins, 600 far",
+   "cap": 250.0,
+   "total_release_ms": 287.2,
+   "solve_ms": 262.7,
+   "stopped_early": true,
+   "substeps": 15,
+   "jump_at_release_mm": 506.6,
+   "miss_mm": 24.5
+  },
+  {
+   "case": "hand | 0 pins, 600 far",
+   "cap": 20.0,
+   "total_release_ms": 53.5,
+   "solve_ms": 32.7,
+   "stopped_early": true,
+   "substeps": 2,
+   "jump_at_release_mm": 68.5,
+   "miss_mm": 391.0
+  },
+  {
+   "case": "hand | 0 pins, 600 far",
+   "cap": null,
+   "total_release_ms": 280.6,
+   "solve_ms": 259.9,
+   "stopped_early": false,
+   "substeps": 13,
+   "jump_at_release_mm": 436.7,
+   "miss_mm": 24.3
+  },
+  {
+   "case": "head | hips, 400 fwd",
+   "cap": 250.0,
+   "total_release_ms": 138.3,
+   "solve_ms": 120.0,
+   "stopped_early": false,
+   "substeps": 8,
+   "jump_at_release_mm": 212.2,
+   "miss_mm": 121.4
+  },
+  {
+   "case": "head | hips, 400 fwd",
+   "cap": 20.0,
+   "total_release_ms": 40.9,
+   "solve_ms": 23.7,
+   "stopped_early": true,
+   "substeps": 2,
+   "jump_at_release_mm": 63.3,
+   "miss_mm": 177.4
+  },
+  {
+   "case": "head | hips, 400 fwd",
+   "cap": null,
+   "total_release_ms": 115.3,
+   "solve_ms": 97.6,
+   "stopped_early": false,
+   "substeps": 6,
+   "jump_at_release_mm": 147.5,
+   "miss_mm": 121.4
+  },
+  {
+   "case": "knee | foot, 500",
+   "cap": 250.0,
+   "total_release_ms": 126.4,
+   "solve_ms": 108.5,
+   "stopped_early": false,
+   "substeps": 10,
+   "jump_at_release_mm": 683.4,
+   "miss_mm": 2.5
+  },
+  {
+   "case": "knee | foot, 500",
+   "cap": 20.0,
+   "total_release_ms": 40.6,
+   "solve_ms": 20.0,
+   "stopped_early": true,
+   "substeps": 2,
+   "jump_at_release_mm": 165.7,
+   "miss_mm": 284.8
+  },
+  {
+   "case": "knee | foot, 500",
+   "cap": null,
+   "total_release_ms": 167.0,
+   "solve_ms": 132.6,
+   "stopped_early": false,
+   "substeps": 13,
+   "jump_at_release_mm": 1031.7,
+   "miss_mm": 2.5
+  },
+  {
+   "case": "hips | feet, 500 down",
+   "cap": 250.0,
+   "total_release_ms": 275.2,
+   "solve_ms": 254.9,
+   "stopped_early": true,
+   "substeps": 12,
+   "jump_at_release_mm": 269.3,
+   "miss_mm": 177.8
+  },
+  {
+   "case": "hips | feet, 500 down",
+   "cap": 20.0,
+   "total_release_ms": 36.6,
+   "solve_ms": 24.1,
+   "stopped_early": true,
+   "substeps": 1,
+   "jump_at_release_mm": 40.9,
+   "miss_mm": 395.3
+  },
+  {
+   "case": "hips | feet, 500 down",
+   "cap": null,
+   "total_release_ms": 299.9,
+   "solve_ms": 279.2,
+   "stopped_early": false,
+   "substeps": 12,
+   "jump_at_release_mm": 269.3,
+   "miss_mm": 177.8
+  }
+ ]
+}

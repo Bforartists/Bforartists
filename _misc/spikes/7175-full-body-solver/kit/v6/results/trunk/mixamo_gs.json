@@ -1,0 +1,41 @@
+{
+ "kind": "mixamo",
+ "code": "<work>/kit/v6/code",
+ "rows": {
+  "W1": {
+   "chest_reach_mm": 92.2,
+   "miss_mm": 21.8,
+   "head_moved_mm": 92.2,
+   "hips_moved_mm": 0.2,
+   "hand_R_moved_mm": 92.2,
+   "hand_L_moved_mm": 92.2,
+   "bends_deg": {
+    "spine1": 19.3,
+    "spine2": 3.7,
+    "spine3": 23.0,
+    "neck": 0.0,
+    "head": 0.0,
+    "hips": 0.0
+   },
+   "arm_local_change_deg": [
+    0.0,
+    null
+   ],
+   "max_frame_mm": 4.7,
+   "unfollowed": 0
+  },
+  "W3_bow": {
+   "head_miss_mm": 3.7,
+   "bends_deg": {
+    "spine1": 7.7,
+    "spine2": 7.7,
+    "spine3": 7.7,
+    "neck": 11.5,
+    "head": 63.6,
+    "hips": 0.0
+   },
+   "hips_moved_mm": 79.6,
+   "max_frame_mm": 116.5
+  }
+ }
+}

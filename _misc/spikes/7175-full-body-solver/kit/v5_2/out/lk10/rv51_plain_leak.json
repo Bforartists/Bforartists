@@ -1,0 +1,109 @@
+{
+ "kind": "plain",
+ "K": 1.0,
+ "height_m": 1.8539999276399612,
+ "code": "<work>/kit/v5_2/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "945f7266bbf5c092",
+ "leak": [
+  {
+   "case": "hand fwd 100 down 100",
+   "miss_mm": 2.09,
+   "hips": 4.49,
+   "spine2": 11.15,
+   "head": 19.86,
+   "clav_arm": 19.65,
+   "pops": 0,
+   "part": [
+    1.0
+   ]
+  },
+  {
+   "case": "hand fwd 150 up 150 feet",
+   "miss_mm": 4.68,
+   "hips": 10.45,
+   "spine2": 19.59,
+   "head": 28.69,
+   "clav_arm": 35.18,
+   "pops": 0,
+   "part": [
+    1.0
+   ]
+  },
+  {
+   "case": "hand across 200",
+   "miss_mm": 6.62,
+   "hips": 14.19,
+   "spine2": 30.95,
+   "head": 50.54,
+   "clav_arm": 62.82,
+   "pops": 0,
+   "part": [
+    1.0
+   ]
+  },
+  {
+   "case": "foot fwd 200 up 100",
+   "miss_mm": 6.49,
+   "hips": 3.0,
+   "spine2": 3.72,
+   "head": 4.12,
+   "clav_arm": 3.52,
+   "pops": 0,
+   "part": [
+    1.0
+   ]
+  },
+  {
+   "case": "elbow up 100",
+   "miss_mm": 2.63,
+   "hips": 4.42,
+   "spine2": 5.32,
+   "head": 3.88,
+   "clav_arm": 24.86,
+   "pops": 0,
+   "part": [
+    1.0
+   ]
+  },
+  {
+   "case": "hand fwd 200 up 100 (edge)",
+   "miss_mm": 5.1,
+   "hips": 11.35,
+   "spine2": 22.38,
+   "head": 34.19,
+   "clav_arm": 40.32,
+   "pops": 0,
+   "part": [
+    1.0
+   ]
+  },
+  {
+   "case": "hand fwd 200 up 100 feet",
+   "miss_mm": 5.02,
+   "hips": 11.38,
+   "spine2": 22.43,
+   "head": 34.2,
+   "clav_arm": 40.43,
+   "pops": 0,
+   "part": [
+    1.0
+   ]
+  },
+  {
+   "case": "hand fwd 330 (beyond)",
+   "miss_mm": 10.22,
+   "hips": 22.58,
+   "spine2": 48.02,
+   "head": 77.8,
+   "clav_arm": 83.24,
+   "pops": 0,
+   "part": [
+    1.0
+   ]
+  }
+ ],
+ "seconds": {
+  "leak": 4.4
+ }
+}

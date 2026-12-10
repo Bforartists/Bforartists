@@ -1,0 +1,327 @@
+{
+ "kind": "plain",
+ "offsets": {
+  "hips down 350 (crouch)": {
+   "mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "worst": 0.0,
+   "marker_vs_pin_mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "marker_vs_rig_mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "slip_from_pin_after_chest_drag_mm": {
+    "hips": 2.1561495738186545,
+    "head": 1.895031417652213,
+    "hand_L": 0.007551692712736065,
+    "hand_R": 0.007551692712736065,
+    "foot_L": 0.006093044543547212,
+    "foot_R": 0.006093044543547212
+   },
+   "moved_on_screen_by_chest_drag_mm": {
+    "hips": 2.1561495738186545,
+    "head": 1.895031417652213,
+    "hand_L": 0.007551692712736065,
+    "hand_R": 0.007551692712736065,
+    "foot_L": 0.006093044543547212,
+    "foot_R": 0.006093044543547212
+   },
+   "worst_marker_vs_pin": 0.0,
+   "worst_slip": 2.1561495738186545,
+   "worst_moved": 2.1561495738186545
+  },
+  "hand_L to right knee, feet pinned": {
+   "mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "worst": 0.0,
+   "marker_vs_pin_mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "marker_vs_rig_mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "slip_from_pin_after_chest_drag_mm": {
+    "hips": 1.5712445651191043,
+    "head": 1.2988656727552494,
+    "hand_L": 0.03396293698169869,
+    "hand_R": 0.005782541666831546,
+    "foot_L": 0.001873046918209871,
+    "foot_R": 0.0028476159003974284
+   },
+   "moved_on_screen_by_chest_drag_mm": {
+    "hips": 1.5712445651191043,
+    "head": 1.2988656727552494,
+    "hand_L": 0.03396293698169869,
+    "hand_R": 0.005782541666831546,
+    "foot_L": 0.001873046918209871,
+    "foot_R": 0.0028476159003974284
+   },
+   "worst_marker_vs_pin": 0.0,
+   "worst_slip": 1.5712445651191043,
+   "worst_moved": 1.5712445651191043
+  },
+  "hand_R up/fwd": {
+   "mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "worst": 0.0,
+   "marker_vs_pin_mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "marker_vs_rig_mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "slip_from_pin_after_chest_drag_mm": {
+    "hips": 1.8955866162092623,
+    "head": 1.7802873171184177,
+    "hand_L": 0.00802394847940165,
+    "hand_R": 0.008674523842575702,
+    "foot_L": 0.19547268797128667,
+    "foot_R": 0.0017639003700211557
+   },
+   "moved_on_screen_by_chest_drag_mm": {
+    "hips": 1.8955866162092623,
+    "head": 1.7802873171184177,
+    "hand_L": 0.00802394847940165,
+    "hand_R": 0.008674523842575702,
+    "foot_L": 0.19547268797128667,
+    "foot_R": 0.0017639003700211557
+   },
+   "worst_marker_vs_pin": 0.0,
+   "worst_slip": 1.8955866162092623,
+   "worst_moved": 1.8955866162092623
+  },
+  "hips right 150 down 100": {
+   "mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "worst": 0.0,
+   "marker_vs_pin_mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "marker_vs_rig_mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "slip_from_pin_after_chest_drag_mm": {
+    "hips": 2.1562484898230805,
+    "head": 1.893070640811417,
+    "hand_L": 0.002356048245435911,
+    "hand_R": 0.00327151636514572,
+    "foot_L": 0.0010672810423058262,
+    "foot_R": 0.0010153859422988639
+   },
+   "moved_on_screen_by_chest_drag_mm": {
+    "hips": 2.1562484898230805,
+    "head": 1.893070640811417,
+    "hand_L": 0.002356048245435911,
+    "hand_R": 0.00327151636514572,
+    "foot_L": 0.0010672810423058262,
+    "foot_R": 0.0010153859422988639
+   },
+   "worst_marker_vs_pin": 0.0,
+   "worst_slip": 2.1562484898230805,
+   "worst_moved": 2.1562484898230805
+  },
+  "foot_L up fwd": {
+   "mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "worst": 0.0,
+   "marker_vs_pin_mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "marker_vs_rig_mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "slip_from_pin_after_chest_drag_mm": {
+    "hips": 2.1357037239509724,
+    "head": 1.8952081031658807,
+    "hand_L": 0.014880633570737541,
+    "hand_R": 0.00971611773268931,
+    "foot_L": 0.016756923905172024,
+    "foot_R": 0.03309260697701304
+   },
+   "moved_on_screen_by_chest_drag_mm": {
+    "hips": 2.1357037239509724,
+    "head": 1.8952081031658807,
+    "hand_L": 0.014880633570737541,
+    "hand_R": 0.00971611773268931,
+    "foot_L": 0.016756923905172024,
+    "foot_R": 0.03309260697701304
+   },
+   "worst_marker_vs_pin": 0.0,
+   "worst_slip": 2.1357037239509724,
+   "worst_moved": 2.1357037239509724
+  },
+  "foot_R up 400": {
+   "mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "worst": 0.0,
+   "marker_vs_pin_mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "marker_vs_rig_mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "slip_from_pin_after_chest_drag_mm": {
+    "hips": 2.1356529193424025,
+    "head": 1.901555110689499,
+    "hand_L": 0.0034683252946633163,
+    "hand_R": 0.004190949315670263,
+    "foot_L": 0.02746183805641938,
+    "foot_R": 0.009209701221576506
+   },
+   "moved_on_screen_by_chest_drag_mm": {
+    "hips": 2.1356529193424025,
+    "head": 1.901555110689499,
+    "hand_L": 0.0034683252946633163,
+    "hand_R": 0.004190949315670263,
+    "foot_L": 0.02746183805641938,
+    "foot_R": 0.009209701221576506
+   },
+   "worst_marker_vs_pin": 0.0,
+   "worst_slip": 2.1356529193424025,
+   "worst_moved": 2.1356529193424025
+  },
+  "head down fwd": {
+   "mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "worst": 0.0,
+   "marker_vs_pin_mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "marker_vs_rig_mm": {
+    "hips": 0.0,
+    "head": 0.0,
+    "hand_L": 0.0,
+    "hand_R": 0.0,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "slip_from_pin_after_chest_drag_mm": {
+    "hips": 0.26374366927832454,
+    "head": 1.172260971346661,
+    "hand_L": 0.00016909084047058768,
+    "hand_R": 6.36577885249073e-05,
+    "foot_L": 0.004183386557912441,
+    "foot_R": 0.004154899622951672
+   },
+   "moved_on_screen_by_chest_drag_mm": {
+    "hips": 0.26374366927832454,
+    "head": 1.172260971346661,
+    "hand_L": 0.00016909084047058768,
+    "hand_R": 6.36577885249073e-05,
+    "foot_L": 0.004183386557912441,
+    "foot_R": 0.004154899622951672
+   },
+   "worst_marker_vs_pin": 0.0,
+   "worst_slip": 1.172260971346661,
+   "worst_moved": 1.172260971346661
+  }
+ }
+}

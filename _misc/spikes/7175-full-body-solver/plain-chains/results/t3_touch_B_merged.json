@@ -1,0 +1,342 @@
+{
+ "subject": "B",
+ "map": "merged root (my plan override)",
+ "variants": {
+  "nothing_pinned": {
+   "rows": [
+    {
+     "start": "rest",
+     "worst_mesh_mm": 1.890987366692798e-10,
+     "worst_joint": "spine",
+     "median_mesh_mm": 1.890987366692798e-10,
+     "worst_joint_move_mm": 7.993605777301127e-12,
+     "read_write_only_mesh_mm": 1.890987366692798e-10
+    },
+    {
+     "start": "rot thigh.L axis2 -43",
+     "worst_mesh_mm": 0.00042146848510894036,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00042146848510894036,
+     "worst_joint_move_mm": 0.000347551816394645,
+     "read_write_only_mesh_mm": 0.00042146848510894036
+    },
+    {
+     "start": "rot heel.02.L axis1 -18",
+     "worst_mesh_mm": 1.862645149230957e-06,
+     "worst_joint": "spine",
+     "median_mesh_mm": 1.862645149230957e-06,
+     "worst_joint_move_mm": 7.886903574672033e-06,
+     "read_write_only_mesh_mm": 1.862645149230957e-06
+    },
+    {
+     "start": "rot upper_arm.L axis1 +17",
+     "worst_mesh_mm": 0.00024755668231600747,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00024755668231600747,
+     "worst_joint_move_mm": 2.561137080192566e-06,
+     "read_write_only_mesh_mm": 0.00024755668231600747
+    },
+    {
+     "start": "rot shoulder.R axis0 -70",
+     "worst_mesh_mm": 0.0004480271452180418,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.0004480271452180418,
+     "worst_joint_move_mm": 0.00021335215960854818,
+     "read_write_only_mesh_mm": 0.0004480271452180418
+    },
+    {
+     "start": "rot spine.005 axis1 +39",
+     "worst_mesh_mm": 0.00011944189326376765,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00011944189326376765,
+     "worst_joint_move_mm": 1.957993585768029e-05,
+     "read_write_only_mesh_mm": 0.00011944189326376765
+    },
+    {
+     "start": "rot spine.006 axis0 +64",
+     "worst_mesh_mm": 1.890987366692798e-10,
+     "worst_joint": "spine",
+     "median_mesh_mm": 1.890987366692798e-10,
+     "worst_joint_move_mm": 7.993605777301127e-12,
+     "read_write_only_mesh_mm": 1.890987366692798e-10
+    },
+    {
+     "start": "multi shin.L/2/+32,shoulder.R/0/+45,toe.L/0/-37,spine.003/0/-19",
+     "worst_mesh_mm": 0.00026656007498500225,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00026656007498500225,
+     "worst_joint_move_mm": 9.453726962543666e-05,
+     "read_write_only_mesh_mm": 0.00026656007498500225
+    },
+    {
+     "start": "multi hand.R/2/+10,shin.R/0/+27,toe.L/2/-23,heel.02.R/0/+23",
+     "worst_mesh_mm": 0.00011926748300777467,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00011926748300777467,
+     "worst_joint_move_mm": 9.685754776000977e-05,
+     "read_write_only_mesh_mm": 0.00011926748300777467
+    },
+    {
+     "start": "multi shin.L/2/+23,spine.003/0/-30,spine.004/2/-19,shoulder.L/1/+47",
+     "worst_mesh_mm": 0.0002615408497820512,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.0002615408497820512,
+     "worst_joint_move_mm": 0.00012310379476739692,
+     "read_write_only_mesh_mm": 0.0002615408497820512
+    },
+    {
+     "start": "loc spine.004 49mm",
+     "worst_mesh_mm": 48.530667164180585,
+     "worst_joint": "spine",
+     "median_mesh_mm": 48.530667164180585,
+     "worst_joint_move_mm": 48.53066471822113,
+     "read_write_only_mesh_mm": 48.530667164180585
+    },
+    {
+     "start": "loc pelvis.R 42mm",
+     "worst_mesh_mm": 37.39453616593593,
+     "worst_joint": "spine",
+     "median_mesh_mm": 37.39453616593593,
+     "worst_joint_move_mm": 42.24268103111936,
+     "read_write_only_mesh_mm": 37.39453616593593
+    },
+    {
+     "start": "loc breast.L 27mm",
+     "worst_mesh_mm": 22.2700828660296,
+     "worst_joint": "spine",
+     "median_mesh_mm": 22.2700828660296,
+     "worst_joint_move_mm": 26.65664485760438,
+     "read_write_only_mesh_mm": 22.2700828660296
+    },
+    {
+     "start": "over180 hand.L axis1 +180",
+     "worst_mesh_mm": 1.890987366692798e-10,
+     "worst_joint": "spine",
+     "median_mesh_mm": 1.890987366692798e-10,
+     "worst_joint_move_mm": 7.993605777301127e-12,
+     "read_write_only_mesh_mm": 1.890987366692798e-10
+    },
+    {
+     "start": "over180 spine.004 axis2 +270",
+     "worst_mesh_mm": 0.00029446293183221675,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00029446293183221675,
+     "worst_joint_move_mm": 5.9604644775390625e-05,
+     "read_write_only_mesh_mm": 0.00029446293183221675
+    },
+    {
+     "start": "over180 toe.R axis1 -270",
+     "worst_mesh_mm": 0.00011151007970493857,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00011151007970493857,
+     "worst_joint_move_mm": 0.00010133885226201596,
+     "read_write_only_mesh_mm": 0.00011151007970493857
+    },
+    {
+     "start": "over180 spine.001 axis0 -190",
+     "worst_mesh_mm": 0.00030193242308426097,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00030193242308426097,
+     "worst_joint_move_mm": 7.450580596923828e-06,
+     "read_write_only_mesh_mm": 0.00030193242308426097
+    },
+    {
+     "start": "root rot axis2 +30",
+     "worst_mesh_mm": 0.00024586915969848633,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00024586915969848633,
+     "worst_joint_move_mm": 5.3726900748371914e-05,
+     "read_write_only_mesh_mm": 0.00024586915969848633
+    },
+    {
+     "start": "root rot axis0 -35",
+     "worst_mesh_mm": 0.0002457562461863554,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.0002457562461863554,
+     "worst_joint_move_mm": 6.143906154658885e-05,
+     "read_write_only_mesh_mm": 0.0002457562461863554
+    },
+    {
+     "start": "root loc 40mm",
+     "worst_mesh_mm": 6.146728992462158e-05,
+     "worst_joint": "spine",
+     "median_mesh_mm": 6.146728992462158e-05,
+     "worst_joint_move_mm": 1.4901161193847656e-05,
+     "read_write_only_mesh_mm": 6.146728992462158e-05
+    }
+   ],
+   "worst_overall_mm": 48.530667164180585,
+   "n_starts": 20,
+   "n_over_1mm": 3,
+   "n_over_0p1mm": 3
+  },
+  "anchor_pinned": {
+   "rows": [
+    {
+     "start": "rest",
+     "worst_mesh_mm": 1.890987366692798e-10,
+     "worst_joint": "spine",
+     "median_mesh_mm": 1.890987366692798e-10,
+     "worst_joint_move_mm": 7.993605777301127e-12,
+     "read_write_only_mesh_mm": 1.890987366692798e-10
+    },
+    {
+     "start": "rot thigh.L axis2 -43",
+     "worst_mesh_mm": 0.00042146848510894036,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00042146848510894036,
+     "worst_joint_move_mm": 0.000347551816394645,
+     "read_write_only_mesh_mm": 0.00042146848510894036
+    },
+    {
+     "start": "rot heel.02.L axis1 -18",
+     "worst_mesh_mm": 1.862645149230957e-06,
+     "worst_joint": "spine",
+     "median_mesh_mm": 1.862645149230957e-06,
+     "worst_joint_move_mm": 7.886903574672033e-06,
+     "read_write_only_mesh_mm": 1.862645149230957e-06
+    },
+    {
+     "start": "rot upper_arm.L axis1 +17",
+     "worst_mesh_mm": 0.00024755668231600747,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00024755668231600747,
+     "worst_joint_move_mm": 2.561137080192566e-06,
+     "read_write_only_mesh_mm": 0.00024755668231600747
+    },
+    {
+     "start": "rot shoulder.R axis0 -70",
+     "worst_mesh_mm": 0.0004480271452180418,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.0004480271452180418,
+     "worst_joint_move_mm": 0.00021335215960854818,
+     "read_write_only_mesh_mm": 0.0004480271452180418
+    },
+    {
+     "start": "rot spine.005 axis1 +39",
+     "worst_mesh_mm": 0.00011944189326376765,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00011944189326376765,
+     "worst_joint_move_mm": 1.957993585768029e-05,
+     "read_write_only_mesh_mm": 0.00011944189326376765
+    },
+    {
+     "start": "rot spine.006 axis0 +64",
+     "worst_mesh_mm": 1.890987366692798e-10,
+     "worst_joint": "spine",
+     "median_mesh_mm": 1.890987366692798e-10,
+     "worst_joint_move_mm": 7.993605777301127e-12,
+     "read_write_only_mesh_mm": 1.890987366692798e-10
+    },
+    {
+     "start": "multi shin.L/2/+32,shoulder.R/0/+45,toe.L/0/-37,spine.003/0/-19",
+     "worst_mesh_mm": 0.00026656007498500225,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00026656007498500225,
+     "worst_joint_move_mm": 9.453726962543666e-05,
+     "read_write_only_mesh_mm": 0.00026656007498500225
+    },
+    {
+     "start": "multi hand.R/2/+10,shin.R/0/+27,toe.L/2/-23,heel.02.R/0/+23",
+     "worst_mesh_mm": 0.00011926748300777467,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00011926748300777467,
+     "worst_joint_move_mm": 9.685754776000977e-05,
+     "read_write_only_mesh_mm": 0.00011926748300777467
+    },
+    {
+     "start": "multi shin.L/2/+23,spine.003/0/-30,spine.004/2/-19,shoulder.L/1/+47",
+     "worst_mesh_mm": 0.0002615408497820512,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.0002615408497820512,
+     "worst_joint_move_mm": 0.00012310379476739692,
+     "read_write_only_mesh_mm": 0.0002615408497820512
+    },
+    {
+     "start": "loc spine.004 49mm",
+     "worst_mesh_mm": 48.530667164180585,
+     "worst_joint": "spine",
+     "median_mesh_mm": 48.530667164180585,
+     "worst_joint_move_mm": 48.53066471822113,
+     "read_write_only_mesh_mm": 48.530667164180585
+    },
+    {
+     "start": "loc pelvis.R 42mm",
+     "worst_mesh_mm": 37.39453616593593,
+     "worst_joint": "spine",
+     "median_mesh_mm": 37.39453616593593,
+     "worst_joint_move_mm": 42.24268103111936,
+     "read_write_only_mesh_mm": 37.39453616593593
+    },
+    {
+     "start": "loc breast.L 27mm",
+     "worst_mesh_mm": 22.2700828660296,
+     "worst_joint": "spine",
+     "median_mesh_mm": 22.2700828660296,
+     "worst_joint_move_mm": 26.65664485760438,
+     "read_write_only_mesh_mm": 22.2700828660296
+    },
+    {
+     "start": "over180 hand.L axis1 +180",
+     "worst_mesh_mm": 1.890987366692798e-10,
+     "worst_joint": "spine",
+     "median_mesh_mm": 1.890987366692798e-10,
+     "worst_joint_move_mm": 7.993605777301127e-12,
+     "read_write_only_mesh_mm": 1.890987366692798e-10
+    },
+    {
+     "start": "over180 spine.004 axis2 +270",
+     "worst_mesh_mm": 0.00029446293183221675,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00029446293183221675,
+     "worst_joint_move_mm": 5.9604644775390625e-05,
+     "read_write_only_mesh_mm": 0.00029446293183221675
+    },
+    {
+     "start": "over180 toe.R axis1 -270",
+     "worst_mesh_mm": 0.00011151007970493857,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00011151007970493857,
+     "worst_joint_move_mm": 0.00010133885226201596,
+     "read_write_only_mesh_mm": 0.00011151007970493857
+    },
+    {
+     "start": "over180 spine.001 axis0 -190",
+     "worst_mesh_mm": 0.00030193242308426097,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00030193242308426097,
+     "worst_joint_move_mm": 7.450580596923828e-06,
+     "read_write_only_mesh_mm": 0.00030193242308426097
+    },
+    {
+     "start": "root rot axis2 +30",
+     "worst_mesh_mm": 0.00024586915969848633,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.00024586915969848633,
+     "worst_joint_move_mm": 5.3726900748371914e-05,
+     "read_write_only_mesh_mm": 0.00024586915969848633
+    },
+    {
+     "start": "root rot axis0 -35",
+     "worst_mesh_mm": 0.0002457562461863554,
+     "worst_joint": "spine",
+     "median_mesh_mm": 0.0002457562461863554,
+     "worst_joint_move_mm": 6.143906154658885e-05,
+     "read_write_only_mesh_mm": 0.0002457562461863554
+    },
+    {
+     "start": "root loc 40mm",
+     "worst_mesh_mm": 6.146728992462158e-05,
+     "worst_joint": "spine",
+     "median_mesh_mm": 6.146728992462158e-05,
+     "worst_joint_move_mm": 1.4901161193847656e-05,
+     "read_write_only_mesh_mm": 6.146728992462158e-05
+    }
+   ],
+   "worst_overall_mm": 48.530667164180585,
+   "n_starts": 20,
+   "n_over_1mm": 3,
+   "n_over_0p1mm": 3
+  }
+ }
+}

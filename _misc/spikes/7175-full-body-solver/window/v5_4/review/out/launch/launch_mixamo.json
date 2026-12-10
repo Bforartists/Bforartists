@@ -1,0 +1,56 @@
+{
+ "name": "mixamo",
+ "launch": "<work>/window/v5_4/review/tmp/launch/mixamo/launch.json",
+ "blend_open": "<work>/window/v5_4\\review\\rigs\\variety_mixamo.blend",
+ "keys": [
+  "armature",
+  "blend",
+  "map",
+  "notes"
+ ],
+ "map": "<work>/variety/mixamo/maps/mixamo_puppet.json",
+ "armature": "MX RIG BIPED Light",
+ "fk_start": false,
+ "notes_chars": 1056,
+ "notes_lines_total": 10,
+ "notes_lines_shown": 6,
+ "notes_chars_shown": 654,
+ "notes_cut_after": "ar forward for a bow (spine stays stiff, the neck folds), hips sideways with one",
+ "libraries": [],
+ "images_relative": [],
+ "texts_registering": [],
+ "armatures": [
+  "MX RIG BIPED Light"
+ ],
+ "map_format": 2,
+ "map_armature": "MX RIG BIPED Light",
+ "map_pins_default": [
+  "foot_L",
+  "foot_R"
+ ],
+ "armature_found": true,
+ "prepare": "ok",
+ "prepare_info": {
+  "tool": true,
+  "kind": "custom",
+  "armature": "MX RIG BIPED Light",
+  "mode_now": "POSE",
+  "map": "<work>/variety/mixamo/maps/mixamo_puppet.json",
+  "joints": 27
+ },
+ "joints": 27,
+ "pins_at_start": [],
+ "mode": "POSE",
+ "drag": {
+  "joint": "toe_end_L",
+  "moved_mm": 79.92821630902877,
+  "root_pinned_moved_mm": 0.0,
+  "unfollowed": []
+ },
+ "undo": {
+  "pose_back_mm": 0.0,
+  "pins_after_undo": [
+   "hips"
+  ]
+ }
+}

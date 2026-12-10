@@ -1,0 +1,151 @@
+{
+ "subject": "C3",
+ "n_joints": 3,
+ "n_bones": 2,
+ "frame": {
+  "ext_z": 0.48316141963005066,
+  "diag": 0.7517306208610535,
+  "rule": "up=+Z"
+ },
+ "up": [
+  0.0,
+  0.0,
+  1.0
+ ],
+ "fwd": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "height": 0.48316141217947006,
+ "scale_m": 0.4059345352649689,
+ "K": 1.0,
+ "root": "arm1",
+ "tips": [
+  "arm2.tip"
+ ],
+ "stages": {
+  "g2": [],
+  "g3": [
+   "arm2"
+  ],
+  "g4": [
+   "arm1"
+  ],
+  "trunk_set": [
+   "arm1",
+   "arm2"
+  ],
+  "top": "arm2"
+ },
+ "limb_chains": [],
+ "masses": {
+  "arm1": 0.25,
+  "arm2": 0.5,
+  "arm2.tip": 0.25
+ },
+ "m_lo": [
+  3.0,
+  30.0,
+  300.0,
+  300.0
+ ],
+ "pin_parts": {
+  "pin:arm2": [
+   "arm1",
+   "arm2",
+   "arm2.tip"
+  ]
+ },
+ "default_pins": [],
+ "limbs": {},
+ "translate": {
+  "control": "arm1",
+  "anchor": "arm1",
+  "rotates": true
+ },
+ "n_map_lines": 92,
+ "kit_check_auto_map": "KeyError('reach')",
+ "kit_check_used": "<work>/variety/tube/code_patch\\check_map.py",
+ "kit_check": {
+  "problems": [],
+  "warnings": [],
+  "notes": [
+   "character height 0.48 m is outside 1.0 to 2.6 m and was not rescaled"
+  ],
+  "rest_vs_deform_mm": {
+   "max": 5.9604644775390625e-05,
+   "worst": "arm2.tip"
+  },
+  "stopped": null,
+  "keys": [
+   "fit_fk",
+   "fixed_joints_with_control",
+   "fk_single_joint",
+   "hinge_axes",
+   "notes",
+   "overridden_in_stored_state",
+   "problems",
+   "rest_vs_deform_mm",
+   "skeleton",
+   "switch_states",
+   "switches",
+   "warnings",
+   "written_controls_without_parent_or_with_constraints"
+  ],
+  "fk_single_joint_worst_mm": 9.762564123158004e-05,
+  "switch_states": [
+   {
+    "state": "stored",
+    "limb_modes": {},
+    "overridden_controls": [],
+    "fit": [
+     {
+      "pose": "reach",
+      "joint_max_mm": 2.6123194075620995e-05,
+      "worst": "arm2.tip"
+     },
+     {
+      "pose": "crouch",
+      "joint_max_mm": 2.7728395763690702e-05,
+      "worst": "arm2.tip"
+     }
+    ]
+   },
+   {
+    "state": "all_fk",
+    "limb_modes": {},
+    "overridden_controls": [],
+    "fit": [
+     {
+      "pose": "reach",
+      "joint_max_mm": 2.6123194075620995e-05,
+      "worst": "arm2.tip"
+     },
+     {
+      "pose": "crouch",
+      "joint_max_mm": 2.7728395763690702e-05,
+      "worst": "arm2.tip"
+     }
+    ]
+   },
+   {
+    "state": "all_ik",
+    "limb_modes": {},
+    "overridden_controls": [],
+    "fit": [
+     {
+      "pose": "reach",
+      "joint_max_mm": 2.6123194075620995e-05,
+      "worst": "arm2.tip"
+     },
+     {
+      "pose": "crouch",
+      "joint_max_mm": 2.7728395763690702e-05,
+      "worst": "arm2.tip"
+     }
+    ]
+   }
+  ]
+ }
+}

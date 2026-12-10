@@ -1,0 +1,16 @@
+{
+ "kind": "rigify",
+ "dirty_after_plain_save_tool_not_synced": false,
+ "hidden_by_tool": [
+  "META BIPED Light"
+ ],
+ "dirty_after_tool_hides": false,
+ "dirty_right_after_save_with_tool_active": false,
+ "dirty_after_next_tick_rehide": false,
+ "hidden_again": [
+  "META BIPED Light"
+ ],
+ "dirty_after_save_and_tick_no_change": false,
+ "core_path_after_save_as_is_new_file": false,
+ "tool_still_ready_after_save_as_then_revert": false
+}

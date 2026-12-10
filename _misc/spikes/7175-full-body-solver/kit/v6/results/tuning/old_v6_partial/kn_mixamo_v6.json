@@ -1,0 +1,22 @@
+{
+ "kind": "mixamo",
+ "code": "<work>/kit/v6/code",
+ "rows": {
+  "KN_left_knee_up": {
+   "knee_deg_before": 174.5,
+   "knee_deg_after": 114.0,
+   "miss_mm": 10.0,
+   "max_frame_mm": 21.9,
+   "frames_over_12mm": 24,
+   "hips_moved_mm": 189.7
+  },
+  "KN_right_knee_up": {
+   "knee_deg_before": 174.5,
+   "knee_deg_after": 114.0,
+   "miss_mm": 10.0,
+   "max_frame_mm": 21.9,
+   "frames_over_12mm": 24,
+   "hips_moved_mm": 189.7
+  }
+ }
+}

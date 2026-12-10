@@ -1,0 +1,452 @@
+{
+ "kind": "arp",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "map": "<work>/variety/arp/maps/arp_light_fk_ankle80.json",
+  "tag": "a80"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v5_3/code"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "limbs": {
+  "rest": {
+   "knee_L": {
+    "bend": 5.5,
+    "off": [
+     20.0,
+     -2.0,
+     -5.0
+    ]
+   },
+   "elbow_L": {
+    "bend": 7.1,
+    "off": [
+     -13.5,
+     -37.5,
+     -10.0
+    ]
+   },
+   "knee_R": {
+    "bend": 5.5,
+    "off": [
+     20.0,
+     2.0,
+     -5.0
+    ]
+   },
+   "elbow_R": {
+    "bend": 7.1,
+    "off": [
+     -13.5,
+     37.5,
+     -10.0
+    ]
+   }
+  },
+  "fk_to_ik_switch_after_crouch30_mesh_mm": 274.0,
+  "crouch": [
+   {
+    "ask_mm": 100.0,
+    "hips_dz_mm": -97.5,
+    "miss_mm": 2.5,
+    "slip_mm": 0.01,
+    "knee_L": {
+     "bend": 56.0,
+     "off": [
+      196.3,
+      -19.5,
+      -9.6
+     ]
+    },
+    "knee_R": {
+     "bend": 56.0,
+     "off": [
+      196.3,
+      19.5,
+      -9.6
+     ]
+    },
+    "foot_moved_mm": 0.01,
+    "pops": 0,
+    "mesh_foot_height_mm": -22.0
+   },
+   {
+    "ask_mm": 200.0,
+    "hips_dz_mm": -197.4,
+    "miss_mm": 2.8,
+    "slip_mm": 0.01,
+    "knee_L": {
+     "bend": 80.3,
+     "off": [
+      269.7,
+      -26.6,
+      -13.2
+     ]
+    },
+    "knee_R": {
+     "bend": 80.3,
+     "off": [
+      269.7,
+      26.6,
+      -13.2
+     ]
+    },
+    "foot_moved_mm": 0.01,
+    "pops": 1,
+    "mesh_foot_height_mm": -22.0
+   },
+   {
+    "ask_mm": 300.0,
+    "hips_dz_mm": -297.3,
+    "miss_mm": 3.0,
+    "slip_mm": 0.01,
+    "knee_L": {
+     "bend": 99.6,
+     "off": [
+      319.3,
+      -31.1,
+      -17.4
+     ]
+    },
+    "knee_R": {
+     "bend": 99.6,
+     "off": [
+      319.3,
+      31.1,
+      -17.4
+     ]
+    },
+    "foot_moved_mm": 0.01,
+    "pops": 0,
+    "mesh_foot_height_mm": -22.0
+   },
+   {
+    "ask_mm": 400.0,
+    "hips_dz_mm": -397.3,
+    "miss_mm": 3.4,
+    "slip_mm": 0.02,
+    "knee_L": {
+     "bend": 116.4,
+     "off": [
+      355.1,
+      -33.9,
+      -23.2
+     ]
+    },
+    "knee_R": {
+     "bend": 116.4,
+     "off": [
+      355.1,
+      33.9,
+      -23.2
+     ]
+    },
+    "foot_moved_mm": 0.02,
+    "pops": 0,
+    "mesh_foot_height_mm": -22.0
+   },
+   {
+    "ask_mm": 500.0,
+    "hips_dz_mm": -497.3,
+    "miss_mm": 3.9,
+    "slip_mm": 0.02,
+    "knee_L": {
+     "bend": 131.8,
+     "off": [
+      381.0,
+      -35.3,
+      -32.2
+     ]
+    },
+    "knee_R": {
+     "bend": 131.8,
+     "off": [
+      381.0,
+      35.3,
+      -32.2
+     ]
+    },
+    "foot_moved_mm": 0.02,
+    "pops": 0,
+    "mesh_foot_height_mm": -22.0
+   }
+  ],
+  "knee_up_drag": {
+   "state": {
+    "knee_L": {
+     "bend": 5.5,
+     "off": [
+      10.5,
+      -1.8,
+      17.7
+     ]
+    },
+    "elbow_L": {
+     "bend": 5.0,
+     "off": [
+      -1.4,
+      -39.2,
+      -4.3
+     ]
+    },
+    "knee_R": {
+     "bend": 4.4,
+     "off": [
+      16.7,
+      1.6,
+      -1.2
+     ]
+    },
+    "elbow_R": {
+     "bend": 5.0,
+     "off": [
+      -1.4,
+      39.2,
+      -4.4
+     ]
+    }
+   },
+   "miss": 10.1,
+   "pops": 1
+  },
+  "foot_up_fwd_drag": {
+   "state": {
+    "knee_L": {
+     "bend": 77.6,
+     "off": [
+      238.9,
+      -26.1,
+      108.3
+     ]
+    },
+    "elbow_L": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      -37.5,
+      -10.0
+     ]
+    },
+    "knee_R": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      2.0,
+      -5.0
+     ]
+    },
+    "elbow_R": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      37.5,
+      -10.0
+     ]
+    }
+   },
+   "miss": 0.7,
+   "pops": 0
+  },
+  "arm: hand to chest": {
+   "state": {
+    "knee_L": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      -2.0,
+      -5.0
+     ]
+    },
+    "elbow_L": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      -37.5,
+      -10.0
+     ]
+    },
+    "knee_R": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      2.0,
+      -5.0
+     ]
+    },
+    "elbow_R": {
+     "bend": 115.9,
+     "off": [
+      77.2,
+      203.9,
+      -67.2
+     ]
+    }
+   },
+   "miss": 0.7,
+   "pops": 4,
+   "elbow_pops": 4
+  },
+  "arm: hand to the other shoulder": {
+   "state": {
+    "knee_L": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      -2.0,
+      -5.0
+     ]
+    },
+    "elbow_L": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      -37.5,
+      -10.0
+     ]
+    },
+    "knee_R": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      2.0,
+      -5.0
+     ]
+    },
+    "elbow_R": {
+     "bend": 87.9,
+     "off": [
+      143.7,
+      120.8,
+      10.6
+     ]
+    }
+   },
+   "miss": 0.5,
+   "pops": 3,
+   "elbow_pops": 3
+  },
+  "arm: hand overhead": {
+   "state": {
+    "knee_L": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      -2.0,
+      -5.0
+     ]
+    },
+    "elbow_L": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      -37.5,
+      -10.0
+     ]
+    },
+    "knee_R": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      2.0,
+      -5.0
+     ]
+    },
+    "elbow_R": {
+     "bend": 48.5,
+     "off": [
+      -71.1,
+      85.3,
+      31.5
+     ]
+    }
+   },
+   "miss": 0.4,
+   "pops": 1,
+   "elbow_pops": 1
+  },
+  "arm: hand behind the back": {
+   "state": {
+    "knee_L": {
+     "bend": 4.8,
+     "off": [
+      17.5,
+      -1.7,
+      -5.0
+     ]
+    },
+    "elbow_L": {
+     "bend": 7.1,
+     "off": [
+      -13.6,
+      -37.5,
+      -10.0
+     ]
+    },
+    "knee_R": {
+     "bend": 4.8,
+     "off": [
+      17.4,
+      1.7,
+      -5.0
+     ]
+    },
+    "elbow_R": {
+     "bend": 109.3,
+     "off": [
+      -128.9,
+      -140.3,
+      109.8
+     ]
+    }
+   },
+   "miss": 1.3,
+   "pops": 7,
+   "elbow_pops": 7
+  },
+  "arm: hand to the mouth": {
+   "state": {
+    "knee_L": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      -2.0,
+      -5.0
+     ]
+    },
+    "elbow_L": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      -37.5,
+      -10.0
+     ]
+    },
+    "knee_R": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      2.0,
+      -5.0
+     ]
+    },
+    "elbow_R": {
+     "bend": 96.2,
+     "off": [
+      35.5,
+      190.4,
+      54.6
+     ]
+    }
+   },
+   "miss": 0.5,
+   "pops": 4,
+   "elbow_pops": 4
+  }
+ },
+ "seconds": {
+  "limbs": 6.2
+ }
+}

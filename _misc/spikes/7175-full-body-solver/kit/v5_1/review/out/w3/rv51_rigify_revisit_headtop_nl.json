@@ -1,0 +1,130 @@
+{
+ "kind": "rigify",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "code": "<work>/kit/v5_1/review/code_noloose",
+ "V51_env": "(unset)",
+ "puppet_sha": "d74950351149b2bd",
+ "revisit": [
+  {
+   "case": "head top | 1 pin hips",
+   "path": "erratic",
+   "i": 20,
+   "j": 199,
+   "worst": [
+    [
+     "neck",
+     281.33
+    ],
+    [
+     "head",
+     264.22
+    ],
+    [
+     "uarm_R",
+     257.71
+    ],
+    [
+     "clav_R",
+     238.22
+    ],
+    [
+     "farm_R",
+     226.22
+    ]
+   ],
+   "swivel": {
+    "Right elbow swivel deg": 74.4,
+    "Right knee swivel deg": 0.0,
+    "Left elbow swivel deg": 72.33,
+    "Left knee swivel deg": 0.0
+   },
+   "target_same_mm": 0.0,
+   "miss_i": 126.46,
+   "miss_j": 74.92,
+   "stage_i": 4,
+   "stage_j": 4
+  },
+  {
+   "case": "head top | 1 pin hips",
+   "path": "erratic",
+   "i": 20,
+   "j": 299,
+   "worst": [
+    [
+     "uarm_R",
+     282.42
+    ],
+    [
+     "farm_R",
+     253.22
+    ],
+    [
+     "neck",
+     251.68
+    ],
+    [
+     "head",
+     236.66
+    ],
+    [
+     "hand_R",
+     231.54
+    ]
+   ],
+   "swivel": {
+    "Right elbow swivel deg": 124.77,
+    "Right knee swivel deg": 0.01,
+    "Left elbow swivel deg": 63.19,
+    "Left knee swivel deg": 0.01
+   },
+   "target_same_mm": 0.0,
+   "miss_i": 126.46,
+   "miss_j": 114.43,
+   "stage_i": 4,
+   "stage_j": 4
+  },
+  {
+   "case": "head top | 1 pin hips",
+   "path": "erratic",
+   "i": 20,
+   "j": 399,
+   "worst": [
+    [
+     "uarm_R",
+     306.16
+    ],
+    [
+     "farm_R",
+     263.31
+    ],
+    [
+     "neck",
+     224.91
+    ],
+    [
+     "hand_R",
+     223.57
+    ],
+    [
+     "hand_end_R",
+     214.31
+    ]
+   ],
+   "swivel": {
+    "Right elbow swivel deg": 123.85,
+    "Right knee swivel deg": 0.01,
+    "Left elbow swivel deg": 58.24,
+    "Left knee swivel deg": 0.01
+   },
+   "target_same_mm": 0.0,
+   "miss_i": 126.46,
+   "miss_j": 120.31,
+   "stage_i": 4,
+   "stage_j": 4
+  }
+ ],
+ "seconds": {
+  "revisit": 17.5
+ }
+}

@@ -1,0 +1,79 @@
+{
+ "code": "<work>/kit/v6/code",
+ "map": "<work>/kit/v6\\tmp\\chf_C2\\m_45788.json",
+ "L": 0.8999999761581421,
+ "tip": "tail6.tip",
+ "mid": "tail4",
+ "rows": {
+  "bend_0.5L_90": {
+   "bends_deg": [
+    23.6,
+    41.4,
+    46.8,
+    35.6,
+    17.4
+   ],
+   "bend_max": 46.8,
+   "bend_spread": 10.9,
+   "miss_mm": 6.2,
+   "max_frame_mm": 38.3,
+   "step_ms": null
+  },
+  "bend_0.7L_60": {
+   "bends_deg": [
+    15.0,
+    28.6,
+    34.6,
+    29.3,
+    16.1
+   ],
+   "bend_max": 34.6,
+   "bend_spread": 7.8,
+   "miss_mm": 5.8,
+   "max_frame_mm": 37.3,
+   "step_ms": null
+  },
+  "wide_1.5L_90": {
+   "reach_fraction": 0.988,
+   "angle_off_deg": 2.6,
+   "max_frame_mm": 54.0,
+   "pops": 16
+  },
+  "wide_1.5L_45": {
+   "reach_fraction": 0.997,
+   "angle_off_deg": 1.4,
+   "max_frame_mm": 23.1,
+   "pops": 0
+  },
+  "fade_wait_0": {
+   "creep_before_release_mm": 0.0,
+   "release_jump_mm": 0.0,
+   "total_mm": 0.0
+  },
+  "fade_wait_50": {
+   "creep_before_release_mm": 5.7,
+   "release_jump_mm": 0.0,
+   "total_mm": 5.7
+  },
+  "fade_wait_150": {
+   "creep_before_release_mm": 34.5,
+   "release_jump_mm": 0.2,
+   "total_mm": 34.6
+  },
+  "fade_wait_300": {
+   "creep_before_release_mm": 94.9,
+   "release_jump_mm": 0.8,
+   "total_mm": 94.8
+  },
+  "fade_wait_600": {
+   "creep_before_release_mm": 132.2,
+   "release_jump_mm": 0.0,
+   "total_mm": 132.2
+  },
+  "fade_wait_1000": {
+   "creep_before_release_mm": 138.8,
+   "release_jump_mm": 0.0,
+   "total_mm": 138.8
+  }
+ }
+}

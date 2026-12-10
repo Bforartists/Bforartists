@@ -1,0 +1,1013 @@
+{
+ "kind": "rigify",
+ "blender": "5.4.0 Alpha",
+ "puppet_py_sha": null,
+ "1_toggles_do_not_move": {
+  "joint_mm": 0.0,
+  "mesh_mm": 0.0,
+  "joint_deg": 0.04081260974566895,
+  "channel_abs": 0.0,
+  "n_toggles": 114,
+  "pins_left": 0,
+  "sample": [
+   "hips: PIN location ON",
+   "hips: PIN rotation ON",
+   "hips: LOCK stop ON",
+   "hips: LOCK rotation ON",
+   "hips: LOCK joint off",
+   "hips: PIN location off"
+  ]
+ },
+ "2_pins_across_three_drags": {
+  "rows": [
+   {
+    "drag": 1,
+    "mode": "keep",
+    "hand_target_miss_mm": 67.21580800699296,
+    "from_memory": false,
+    "pins_cap_vs_rig_mm": {
+     "hips": 0.6593447700562535,
+     "foot_L": 0.007307260838468362,
+     "foot_R": 0.007128911469182842
+    },
+    "hips_rot_cap_vs_rig_deg": 0.0,
+    "pin_stored_unchanged_mm": 0.0,
+    "hand_moved_mm": 385.69940138879184
+   },
+   {
+    "drag": 2,
+    "mode": "keep",
+    "hand_target_miss_mm": 250.1911551033501,
+    "from_memory": true,
+    "pins_cap_vs_rig_mm": {
+     "hips": 0.9426932232583426,
+     "foot_L": 0.008315296233525428,
+     "foot_R": 0.00821826256493648
+    },
+    "hips_rot_cap_vs_rig_deg": 0.0,
+    "pin_stored_unchanged_mm": 0.0,
+    "hand_moved_mm": 315.8873785717717
+   },
+   {
+    "drag": 3,
+    "mode": "keep",
+    "hand_target_miss_mm": 4.584961942621973,
+    "from_memory": true,
+    "pins_cap_vs_rig_mm": {
+     "hips": 0.03315990190642111,
+     "foot_L": 0.009370983432518343,
+     "foot_R": 0.008341367435658869
+    },
+    "hips_rot_cap_vs_rig_deg": 0.0,
+    "pin_stored_unchanged_mm": 0.0,
+    "hand_moved_mm": 476.145310008481
+   }
+  ],
+  "worst_pin_mm": 0.9426932232583426,
+  "worst_rot_deg": 0.0
+ },
+ "2b_pin_placed_after_drag_held_mm": 0.005432105203194085,
+ "2c_lock_joint_toggle": {
+  "first_press": [
+   true,
+   true
+  ],
+  "after_stop_off": [
+   false,
+   true
+  ],
+  "press_with_one_on": [
+   true,
+   true
+  ],
+  "press_with_both_on_removes": true
+ },
+ "3_cancel_restores": {
+  "rows": [
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.04081260974566895,
+    "channel_abs": 0.0,
+    "mode": "keep",
+    "switch_start": "fk",
+    "start": "rest",
+    "switches_flipped_during_drag": 0
+   },
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.03505294662693122,
+    "channel_abs": 0.0,
+    "mode": "keep",
+    "switch_start": "fk",
+    "start": "posed",
+    "switches_flipped_during_drag": 0
+   },
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.04081260974566895,
+    "channel_abs": 0.0,
+    "mode": "fk",
+    "switch_start": "fk",
+    "start": "rest",
+    "switches_flipped_during_drag": 0
+   },
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.03505294662693122,
+    "channel_abs": 0.0,
+    "mode": "fk",
+    "switch_start": "fk",
+    "start": "posed",
+    "switches_flipped_during_drag": 0
+   },
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.04081260974566895,
+    "channel_abs": 0.0,
+    "mode": "ik",
+    "switch_start": "ik",
+    "start": "rest",
+    "switches_flipped_during_drag": 0
+   },
+   {
+    "joint_mm": 0.00023981522388949315,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.03535268646550903,
+    "channel_abs": 0.0,
+    "mode": "ik",
+    "switch_start": "ik",
+    "start": "posed",
+    "switches_flipped_during_drag": 0
+   },
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.04081260974566895,
+    "channel_abs": 0.0,
+    "mode": "fk",
+    "switch_start": "ik",
+    "start": "rest",
+    "switches_flipped_during_drag": 8
+   },
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.03535268646550903,
+    "channel_abs": 0.0,
+    "mode": "fk",
+    "switch_start": "ik",
+    "start": "posed",
+    "switches_flipped_during_drag": 0
+   },
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.04081260974566895,
+    "channel_abs": 0.0,
+    "mode": "ik",
+    "switch_start": "fk",
+    "start": "rest",
+    "switches_flipped_during_drag": 8
+   },
+   {
+    "joint_mm": 0.0004945743790051925,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.03505294662693122,
+    "channel_abs": 0.0,
+    "mode": "ik",
+    "switch_start": "fk",
+    "start": "posed",
+    "switches_flipped_during_drag": 0
+   }
+  ],
+  "worst_channel_abs": 0.0,
+  "worst_joint_mm": 0.0004945743790051925,
+  "worst_mesh_mm": 0.0
+ },
+ "3b_cancel_while_pending": {
+  "rows": {
+   "hand_R free, 0 ticks": {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.04081260974566895,
+    "channel_abs": 0.0,
+    "pending_at_cancel": true,
+    "pending_after_first_step": true,
+    "moved_before_cancel_mm": 107.18341881824645
+   },
+   "hand_R free, 2 ticks": {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.04081260974566895,
+    "channel_abs": 0.0,
+    "pending_at_cancel": true,
+    "pending_after_first_step": true,
+    "moved_before_cancel_mm": 320.69608606483274
+   },
+   "hand_R hips pinned, 1 tick": {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.04081260974566895,
+    "channel_abs": 0.0,
+    "pending_at_cancel": true,
+    "pending_after_first_step": true,
+    "moved_before_cancel_mm": 249.509870394855
+   },
+   "hips feet pinned, 1 tick": {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.04081260974566895,
+    "channel_abs": 0.0,
+    "pending_at_cancel": true,
+    "pending_after_first_step": true,
+    "moved_before_cancel_mm": 87.88970666498537
+   }
+  },
+  "worst_channel_abs": 0.0,
+  "worst_joint_mm": 0.0,
+  "all_were_pending": true
+ },
+ "4_undo_rereads": {
+  "undo_ok": true,
+  "mem_existed_before_undo": true,
+  "state_after_undo_vs_after_drag1_mm": 0.0,
+  "state_after_undo_vs_after_drag2_mm": 298.0850473040171,
+  "get_pose_used_remembered_pose": false,
+  "pose_used_vs_rig_joints_mm": 1.175178830806677,
+  "stale_memory_vs_rig_mm": 298.085553399235,
+  "handler_clears_memory": true,
+  "next_get_pose_from_memory": false,
+  "touch_after_undo": {
+   "joint_mm": 0.0,
+   "mesh_mm": 0.0,
+   "joint_deg": 0.041211838919003256,
+   "channel_abs": 0.0
+  }
+ },
+ "5_autokey": {
+  "keys_with_autokey_off": 0,
+  "action_created_with_off": false,
+  "keys_with_autokey_on": 227,
+  "keyed_channels_reported": 69
+ },
+ "6_switch_effects": {
+  "hips_pinned_vs_not_hand_drag_free_parts_mm": 93.3196795909334,
+  "neck_locked_vs_not_hips_drag_head_turn_deg": [
+   0.0,
+   "head orientation change caused by the lock"
+  ],
+  "head_turn_vs_start_deg_no_lock": 0.0,
+  "head_turn_vs_start_deg_neck_locked": 0.0
+ },
+ "8_switches_while_dragging": {
+  "hips PIN_LOC": {
+   "rig_moved_by_the_switch_itself_mm": 0.0,
+   "all_joints_max_jump_mm": 0.7418965425591645,
+   "toggled_joint_jump_mm": 0.00011920928955078125,
+   "toggled_joint_turn_deg": 0.2422774719945358,
+   "toggled_joint_slip_after_mm": 0.264981959379492,
+   "toggled_joint_turn_after_deg": 8.444690541537751,
+   "hand_miss_mm": 27.9728321994641,
+   "rounds_max": 4,
+   "pin_state_after": {
+    "hips": [
+     true,
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  "hips PIN_ROT": {
+   "rig_moved_by_the_switch_itself_mm": 0.0,
+   "all_joints_max_jump_mm": 0.04398948220933349,
+   "toggled_joint_jump_mm": 0.0,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 56.195745989119885,
+   "toggled_joint_turn_after_deg": 0.0,
+   "hand_miss_mm": 4.046293154706539,
+   "rounds_max": 4,
+   "pin_state_after": {
+    "hips": [
+     false,
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  "chest LOCK_STOP": {
+   "rig_moved_by_the_switch_itself_mm": 0.0,
+   "all_joints_max_jump_mm": 0.04398948220933349,
+   "toggled_joint_jump_mm": 0.0,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 0.0019110702922202824,
+   "toggled_joint_turn_after_deg": 0.0,
+   "hand_miss_mm": 67.88422268618719,
+   "rounds_max": 3,
+   "pin_state_after": {
+    "spine3": [
+     false,
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  "neck LOCK_ROT": {
+   "rig_moved_by_the_switch_itself_mm": 0.0,
+   "all_joints_max_jump_mm": 0.04398948220933349,
+   "toggled_joint_jump_mm": 0.0,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 71.92349488843661,
+   "toggled_joint_turn_after_deg": 4.025014835406669,
+   "hand_miss_mm": 4.076997256617499,
+   "rounds_max": 4,
+   "pin_state_after": {
+    "neck": [
+     false,
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  "neck LOCK_JOINT": {
+   "rig_moved_by_the_switch_itself_mm": 0.0,
+   "all_joints_max_jump_mm": 0.04398948220933349,
+   "toggled_joint_jump_mm": 0.0,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 71.24655053337506,
+   "toggled_joint_turn_after_deg": 3.788339269858112,
+   "hand_miss_mm": 4.123537093704342,
+   "rounds_max": 4,
+   "pin_state_after": {
+    "neck": [
+     false,
+     false,
+     true,
+     true
+    ]
+   }
+  },
+  "foot_L PIN_LOC": {
+   "rig_moved_by_the_switch_itself_mm": 0.0,
+   "all_joints_max_jump_mm": 0.04398948220933349,
+   "toggled_joint_jump_mm": 0.027310938319341147,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 0.03548435904620421,
+   "toggled_joint_turn_after_deg": 4.91619689503186,
+   "hand_miss_mm": 6.1732946552335966,
+   "rounds_max": 4,
+   "pin_state_after": {
+    "foot_L": [
+     true,
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  "head PIN_LOC": {
+   "rig_moved_by_the_switch_itself_mm": 0.0,
+   "all_joints_max_jump_mm": 0.04398948220933349,
+   "toggled_joint_jump_mm": 0.005802199136561373,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 0.03246801936652687,
+   "toggled_joint_turn_after_deg": 23.432667561594787,
+   "hand_miss_mm": 7.166144301064722,
+   "rounds_max": 4,
+   "pin_state_after": {
+    "head": [
+     true,
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  "hand_L PIN_LOC": {
+   "rig_moved_by_the_switch_itself_mm": 0.0,
+   "all_joints_max_jump_mm": 0.04398948220933349,
+   "toggled_joint_jump_mm": 0.03285156934459606,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 0.3333201147792032,
+   "toggled_joint_turn_after_deg": 12.327885842632973,
+   "hand_miss_mm": 28.66087381285194,
+   "rounds_max": 4,
+   "pin_state_after": {
+    "hand_L": [
+     true,
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  "hips PIN_LOC pinned before the drag, switched OFF mid-drag": {
+   "rig_moved_by_the_switch_itself_mm": 0.0,
+   "all_joints_max_jump_mm": 12.37829825320297,
+   "toggled_joint_jump_mm": 11.877909380169715,
+   "toggled_joint_turn_deg": 0.46164917089375945,
+   "toggled_joint_slip_after_mm": 67.57662160336459,
+   "toggled_joint_turn_after_deg": 0.4584068983472442,
+   "hand_miss_mm": 4.044607816836759,
+   "rounds_max": 4,
+   "pin_state_after": {}
+  },
+  "hips CLEAR_JOINT mid-drag (hips pin + hips neck lock before)": {
+   "rig_moved_by_the_switch_itself_mm": 0.0,
+   "all_joints_max_jump_mm": 11.886802472697712,
+   "toggled_joint_jump_mm": 11.884965859197534,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 67.58260378136961,
+   "toggled_joint_turn_after_deg": 0.0,
+   "hand_miss_mm": 4.0447484994448715,
+   "rounds_max": 4,
+   "pin_state_after": {}
+  }
+ },
+ "8_worst_rig_moved_by_the_switch_itself_mm": 0.0,
+ "8_worst_toggled_joint_jump_mm": 0.03285156934459606,
+ "8_worst_any_joint_jump_mm": 12.37829825320297,
+ "9_pin_across_undo": {
+  "rig_hand_at_s0_vs_captured_mm": 311.83418409743604,
+  "undo_returned_to_start_mm": 0.0,
+  "pinned_hand_after_next_drag_vs_captured_mm": 0.6409529045130138
+ },
+ "10_out_and_back_joint_mm": {
+  "hand_R free": 0.0019260327281663317,
+  "hand_R flick": 0.0013764040245027327,
+  "foot_R free": 2.60770320892334e-05,
+  "foot_R flick": 2.60770320892334e-05,
+  "head free": 0.09770707247658819,
+  "head flick": 0.0019389017668440683,
+  "hand_R hips pinned": 0.007698949406367258,
+  "hand_R hips+head pinned": 0.0019098063230730481,
+  "hips feet pinned": 3.725290298461914e-05
+ },
+ "10_out_and_back_mesh_mm": {
+  "hand_R free": 0.0019854364435141414,
+  "hand_R flick": 0.0015705048071543925,
+  "foot_R free": 6.91941962428641e-05,
+  "foot_R flick": 6.91941962428641e-05,
+  "head free": 0.10192094065732711,
+  "head flick": 0.00199970030006871,
+  "hand_R hips pinned": 0.008076917566381292,
+  "hand_R hips+head pinned": 0.002005967648851602,
+  "hips feet pinned": 6.91941962428641e-05
+ },
+ "10_worst_return_error_mm": 0.09770707247658819,
+ "10_detail": {
+  "hand_R free": {
+   "joint_mm": 0.0019260327281663317,
+   "mesh_mm": 0.0019854364435141414,
+   "joint_deg": 0.04081260974566895,
+   "channel_abs": 1.8477439880371094e-06,
+   "rounds_max": 4,
+   "immediate_joint_mm": 0.2026601074372625,
+   "pending_at_end": true,
+   "settle_ticks": 1
+  },
+  "hand_R flick": {
+   "joint_mm": 0.0013764040245027327,
+   "mesh_mm": 0.0015705048071543925,
+   "joint_deg": 0.04081260974566895,
+   "channel_abs": 1.132537590819993e-06,
+   "rounds_max": 4,
+   "immediate_joint_mm": 0.0013764040245027327,
+   "pending_at_end": true,
+   "settle_ticks": 1
+  },
+  "foot_R free": {
+   "joint_mm": 2.60770320892334e-05,
+   "mesh_mm": 6.91941962428641e-05,
+   "joint_deg": 0.04081260974566895,
+   "channel_abs": 6.556510925292969e-07,
+   "rounds_max": 2,
+   "immediate_joint_mm": 2.60770320892334e-05,
+   "pending_at_end": true,
+   "settle_ticks": 1
+  },
+  "foot_R flick": {
+   "joint_mm": 2.60770320892334e-05,
+   "mesh_mm": 6.91941962428641e-05,
+   "joint_deg": 0.04081260974566895,
+   "channel_abs": 1.3752222471907771e-08,
+   "rounds_max": 2,
+   "immediate_joint_mm": 2.60770320892334e-05,
+   "pending_at_end": true,
+   "settle_ticks": 1
+  },
+  "head free": {
+   "joint_mm": 0.09770707247658819,
+   "mesh_mm": 0.10192094065732711,
+   "joint_deg": 0.04081260974566895,
+   "channel_abs": 0.00039177731378003955,
+   "rounds_max": 4,
+   "immediate_joint_mm": 3.725290298461914e-05,
+   "pending_at_end": true,
+   "settle_ticks": 1
+  },
+  "head flick": {
+   "joint_mm": 0.0019389017668440683,
+   "mesh_mm": 0.00199970030006871,
+   "joint_deg": 0.04081260974566895,
+   "channel_abs": 2.0694835711765336e-06,
+   "rounds_max": 4,
+   "immediate_joint_mm": 0.0019389017668440683,
+   "pending_at_end": true,
+   "settle_ticks": 1
+  },
+  "hand_R hips pinned": {
+   "joint_mm": 0.007698949406367258,
+   "mesh_mm": 0.008076917566381292,
+   "joint_deg": 0.04081260974566895,
+   "channel_abs": 9.217690603691153e-06,
+   "rounds_max": 4,
+   "immediate_joint_mm": 0.20148548388320914,
+   "pending_at_end": true,
+   "settle_ticks": 1
+  },
+  "hand_R hips+head pinned": {
+   "joint_mm": 0.0019098063230730481,
+   "mesh_mm": 0.002005967648851602,
+   "joint_deg": 0.04081260974566895,
+   "channel_abs": 3.9996530176722445e-06,
+   "rounds_max": 4,
+   "immediate_joint_mm": 0.20139592561799513,
+   "pending_at_end": true,
+   "settle_ticks": 1
+  },
+  "hips feet pinned": {
+   "joint_mm": 3.725290298461914e-05,
+   "mesh_mm": 6.91941962428641e-05,
+   "joint_deg": 0.04081260974566895,
+   "channel_abs": 9.5367431640625e-07,
+   "rounds_max": 2,
+   "immediate_joint_mm": 3.725290298461914e-05,
+   "pending_at_end": true,
+   "settle_ticks": 1
+  }
+ },
+ "10_immediate_joint_mm": {
+  "hand_R free": 0.2026601074372625,
+  "hand_R flick": 0.0013764040245027327,
+  "foot_R free": 2.60770320892334e-05,
+  "foot_R flick": 2.60770320892334e-05,
+  "head free": 3.725290298461914e-05,
+  "head flick": 0.0019389017668440683,
+  "hand_R hips pinned": 0.20148548388320914,
+  "hand_R hips+head pinned": 0.20139592561799513,
+  "hips feet pinned": 3.725290298461914e-05
+ },
+ "11_flick_tick_by_tick": {
+  "hand_R 600 mm free": {
+   "n_ticks": 6,
+   "step_ms": 44.3,
+   "tick_ms_worst": 49.7,
+   "tick_ms_median": 46.5,
+   "worst_joint_jump_any_event_mm": 107.2,
+   "worst_dragged_jump_mm": 107.2,
+   "worst_distance_increase_mm": -24.599999999999998,
+   "final_miss_mm": 10.8,
+   "dist_series": [
+    492.8,
+    385.9,
+    279.3,
+    174.0,
+    104.3,
+    35.4,
+    10.8
+   ],
+   "jump_series": [
+    107.2,
+    107.0,
+    106.6,
+    105.4,
+    69.8,
+    69.5,
+    27.0
+   ],
+   "tick_ms_series": [
+    44.3,
+    43.9,
+    46.2,
+    48.8,
+    43.5,
+    49.7,
+    46.8
+   ],
+   "unfollowed": [],
+   "substeps": 17
+  },
+  "foot_R 600 mm free": {
+   "n_ticks": 1,
+   "step_ms": 39.3,
+   "tick_ms_worst": 36.5,
+   "tick_ms_median": 36.5,
+   "worst_joint_jump_any_event_mm": 401.7,
+   "worst_dragged_jump_mm": 321.4,
+   "worst_distance_increase_mm": -277.8,
+   "final_miss_mm": 0.8,
+   "dist_series": [
+    278.6,
+    0.8
+   ],
+   "jump_series": [
+    401.7,
+    278.3
+   ],
+   "tick_ms_series": [
+    39.3,
+    36.5
+   ],
+   "unfollowed": [],
+   "substeps": 17
+  },
+  "hips 600 mm free": {
+   "n_ticks": 1,
+   "step_ms": 38.1,
+   "tick_ms_worst": 19.5,
+   "tick_ms_median": 19.5,
+   "worst_joint_jump_any_event_mm": 429.1,
+   "worst_dragged_jump_mm": 429.1,
+   "worst_distance_increase_mm": -170.9,
+   "final_miss_mm": 0.0,
+   "dist_series": [
+    170.9,
+    0.0
+   ],
+   "jump_series": [
+    429.1,
+    170.9
+   ],
+   "tick_ms_series": [
+    38.1,
+    19.5
+   ],
+   "unfollowed": [],
+   "substeps": 17
+  },
+  "hand_R 600 mm hips pinned": {
+   "n_ticks": 22,
+   "step_ms": 41.4,
+   "tick_ms_worst": 54.6,
+   "tick_ms_median": 41.9,
+   "worst_joint_jump_any_event_mm": 107.2,
+   "worst_dragged_jump_mm": 107.2,
+   "worst_distance_increase_mm": 0.0,
+   "final_miss_mm": 129.0,
+   "dist_series": [
+    492.8,
+    386.0,
+    315.9,
+    252.6,
+    199.4,
+    176.9,
+    157.8,
+    142.8,
+    129.6,
+    129.0,
+    129.0,
+    129.0,
+    129.0,
+    129.0,
+    129.0,
+    129.0,
+    129.0,
+    129.0,
+    129.0,
+    129.0,
+    129.0,
+    129.0,
+    129.0
+   ],
+   "jump_series": [
+    107.2,
+    106.9,
+    70.1,
+    64.5,
+    57.9,
+    26.8,
+    25.4,
+    24.0,
+    23.9,
+    21.6,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tick_ms_series": [
+    41.4,
+    42.1,
+    41.6,
+    49.6,
+    54.6,
+    40.6,
+    37.2,
+    42.5,
+    41.5,
+    54.0,
+    53.3,
+    40.7,
+    41.9,
+    41.6,
+    41.7,
+    43.6,
+    41.5,
+    44.2,
+    41.9,
+    43.5,
+    41.6,
+    43.6,
+    40.6
+   ],
+   "unfollowed": [],
+   "substeps": 30
+  },
+  "hand_R 1200 mm free": {
+   "n_ticks": 33,
+   "step_ms": 43.2,
+   "tick_ms_worst": 56.4,
+   "tick_ms_median": 40.7,
+   "worst_joint_jump_any_event_mm": 107.2,
+   "worst_dragged_jump_mm": 107.2,
+   "worst_distance_increase_mm": 0.0,
+   "final_miss_mm": 37.7,
+   "dist_series": [
+    1092.8,
+    985.9,
+    879.3,
+    773.9,
+    704.2,
+    634.8,
+    600.2,
+    565.6,
+    531.2,
+    496.7,
+    462.4,
+    428.1,
+    393.8,
+    359.6,
+    325.4,
+    291.2,
+    257.1,
+    223.1,
+    189.1,
+    155.2,
+    121.5,
+    88.0,
+    37.7,
+    37.7,
+    37.7,
+    37.7,
+    37.7,
+    37.7,
+    37.7,
+    37.7,
+    37.7,
+    37.7,
+    37.7,
+    37.7
+   ],
+   "jump_series": [
+    107.2,
+    107.0,
+    106.6,
+    105.4,
+    69.8,
+    69.5,
+    34.6,
+    34.6,
+    34.6,
+    34.4,
+    34.4,
+    34.4,
+    34.3,
+    34.3,
+    34.2,
+    34.2,
+    34.2,
+    34.1,
+    34.1,
+    34.2,
+    34.1,
+    34.2,
+    53.0,
+    4.3,
+    0.4,
+    0.5,
+    0.4,
+    0.2,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "tick_ms_series": [
+    43.2,
+    47.5,
+    47.5,
+    50.3,
+    44.3,
+    51.3,
+    36.6,
+    30.5,
+    32.0,
+    31.0,
+    30.6,
+    30.4,
+    30.3,
+    30.1,
+    30.0,
+    32.0,
+    32.9,
+    30.3,
+    31.4,
+    29.3,
+    29.2,
+    30.4,
+    56.4,
+    54.3,
+    44.5,
+    45.1,
+    43.7,
+    44.0,
+    43.1,
+    44.1,
+    41.6,
+    40.7,
+    44.1,
+    44.3
+   ],
+   "unfollowed": [],
+   "substeps": 45
+  }
+ },
+ "12_far_target_release": {
+  "hand_R 1.0 heights": {
+   "first_step_ms": 42.71520001930185,
+   "release_ms": 834.986999980174,
+   "substeps": 50
+  },
+  "hand_R 2.5 heights": {
+   "first_step_ms": 42.57699998561293,
+   "release_ms": 2558.8776000076905,
+   "substeps": 125
+  },
+  "hand_R 5.0 heights": {
+   "first_step_ms": 40.29679999803193,
+   "release_ms": 3565.429899987066,
+   "substeps": 250
+  }
+ },
+ "13_old_solver_step": {
+  "ok": true,
+  "step_median_ms": 22.064550008508377,
+  "n": 12,
+  "substeps": 0
+ },
+ "14_erratic_300": {
+  "hand_R": {
+   "step_median_ms": 25.333099998533726,
+   "step_p95_ms": 49.286170022969614,
+   "step_worst_ms": 56.25829999917187,
+   "substeps_median": 1.0,
+   "substeps_max": 3,
+   "rounds_max": 4,
+   "settle_ticks_at_end": 6,
+   "settle_ms_worst": 55.992199981119484,
+   "pops_gt_5x_mouse_and_3mm": 1,
+   "worst_jump_mm": 385.53402922272005,
+   "unfollowed": []
+  },
+  "hips": {
+   "step_median_ms": 8.325849994434975,
+   "step_p95_ms": 11.528669993276708,
+   "step_worst_ms": 13.927500025602058,
+   "substeps_median": 1.0,
+   "substeps_max": 3,
+   "rounds_max": 1,
+   "settle_ticks_at_end": 1,
+   "settle_ms_worst": 4.186700010905042,
+   "pops_gt_5x_mouse_and_3mm": 0,
+   "worst_jump_mm": 76.83165420572416,
+   "unfollowed": []
+  },
+  "foot_L": {
+   "step_median_ms": 25.121350001427345,
+   "step_p95_ms": 42.73309000418522,
+   "step_worst_ms": 55.517899978440255,
+   "substeps_median": 1.0,
+   "substeps_max": 3,
+   "rounds_max": 4,
+   "settle_ticks_at_end": 14,
+   "settle_ms_worst": 53.60629997448996,
+   "pops_gt_5x_mouse_and_3mm": 0,
+   "worst_jump_mm": 194.8209451566537,
+   "unfollowed": []
+  },
+  "chest": {
+   "step_median_ms": 14.82435001526028,
+   "step_p95_ms": 22.640665002109017,
+   "step_worst_ms": 28.591500013135374,
+   "substeps_median": 1.0,
+   "substeps_max": 3,
+   "rounds_max": 2,
+   "settle_ticks_at_end": 1,
+   "settle_ms_worst": 42.17790000257082,
+   "pops_gt_5x_mouse_and_3mm": 0,
+   "worst_jump_mm": 73.60689971266663,
+   "unfollowed": []
+  },
+  "hand_R hips pinned": {
+   "step_median_ms": 23.724650003714487,
+   "step_p95_ms": 52.033645010669716,
+   "step_worst_ms": 54.36859998735599,
+   "substeps_median": 1.0,
+   "substeps_max": 4,
+   "rounds_max": 4,
+   "settle_ticks_at_end": 4,
+   "settle_ms_worst": 53.1110999872908,
+   "pops_gt_5x_mouse_and_3mm": 1,
+   "worst_jump_mm": 379.30238538145136,
+   "unfollowed": []
+  },
+  "hips feet pinned": {
+   "step_median_ms": 29.08410000964068,
+   "step_p95_ms": 40.200784978515,
+   "step_worst_ms": 52.79129999689758,
+   "substeps_median": 1.0,
+   "substeps_max": 3,
+   "rounds_max": 4,
+   "settle_ticks_at_end": 23,
+   "settle_ms_worst": 46.382500004256144,
+   "pops_gt_5x_mouse_and_3mm": 0,
+   "worst_jump_mm": 302.360097495381,
+   "unfollowed": []
+  }
+ },
+ "14_step_ms_all": {
+  "median": 24.423000002570916,
+  "p95": 41.46693749135011,
+  "worst": 56.25829999917187
+ },
+ "15_carry_setting": {
+  "free_hand_R_relative_to_hips_on": [
+   -0.3802882432937622,
+   0.020802486687898636,
+   0.8826900124549866
+  ],
+  "off": [
+   -0.5260177850723267,
+   -0.016667368356138468,
+   0.5145846605300903
+  ],
+  "differs_mm": 397.6715221131169,
+  "carry_flag_in_solver": true
+ },
+ "15_budget_setting": {
+  "10.0": {
+   "session_budget": 10.0,
+   "step_median_ms": 17.645650004851632,
+   "step_worst_ms": 25.18999998574145,
+   "substeps_per_step_median": 1.0
+  },
+  "25.0": {
+   "session_budget": 25.0,
+   "step_median_ms": 23.991300011402927,
+   "step_worst_ms": 25.95760000986047,
+   "substeps_per_step_median": 1.0
+  },
+  "60.0": {
+   "session_budget": 60.0,
+   "step_median_ms": 50.344250004854985,
+   "step_worst_ms": 67.60410001152195,
+   "substeps_per_step_median": 3.0
+  }
+ },
+ "15_default_budget_ms": 35.0,
+ "7_step_ms_headless_pin_hips_hand_drag": {
+  "median": 17.943250000826083,
+  "worst": 27.072500000940636,
+  "n": 40
+ }
+}

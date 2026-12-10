@@ -1,0 +1,194 @@
+{
+ "kind": "plain",
+ "code": "<work>/window/v5_6/code",
+ "map": "<work>/window/v5_6\\tests\\rv_run\\tmp\\q2p\\plain_map_36100.json",
+ "cases": {
+  "A body moved by hand, feet planted [fk]": {
+   "pin_vs_joint_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "msg": "the rig changed outside the tool: 2 pins planted again where the joints are now",
+   "replanted": true,
+   "moved_by_edit_mm": {
+    "foot_L": 128.06,
+    "foot_R": 128.06
+   },
+   "drag1_12_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "dragged_hand_R_moved_mm": 141.27
+   },
+   "drag2_30_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.01
+    },
+    "max_frame_mm": {
+     "foot_L": 0.03,
+     "foot_R": 0.01
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.03,
+     "foot_R": 0.01
+    },
+    "end_moved_mm": {
+     "foot_L": 0.03,
+     "foot_R": 0.01
+    },
+    "dragged_hand_R_moved_mm": 141.36
+   }
+  },
+  "B whole character moved 300 mm with the object [fk]": {
+   "pin_vs_joint_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0,
+    "hand_L": 0.0
+   },
+   "msg": "the rig changed outside the tool: 3 pins planted again where the joints are now",
+   "replanted": true,
+   "moved_by_edit_mm": {
+    "foot_L": 300.0,
+    "foot_R": 300.0,
+    "hand_L": 300.0
+   },
+   "drag1_12_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.01
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.02
+    },
+    "end_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.02
+    },
+    "dragged_hand_R_moved_mm": 140.93
+   },
+   "drag2_30_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.02
+    },
+    "max_frame_mm": {
+     "foot_L": 0.03,
+     "foot_R": 0.0,
+     "hand_L": 0.02
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.03,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    },
+    "end_moved_mm": {
+     "foot_L": 0.03,
+     "foot_R": 0.0,
+     "hand_L": 0.02
+    },
+    "dragged_hand_R_moved_mm": 141.41,
+    "hips_moved_mm": 4.72
+   }
+  },
+  "D frame change on an animated rig, auto key": {
+   "pin_vs_joint_after_frame_change_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "feet_moved_by_animation_mm": {
+    "foot_L": 128.06,
+    "foot_R": 128.06
+   },
+   "msg": "the rig changed outside the tool: 2 pins planted again where the joints are now",
+   "at20_drag": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "dragged_hand_R_moved_mm": 141.27
+   },
+   "frame1_pose_changed_by_the_drag_at_20_mm_max_joint": 0.0,
+   "frame1_feet_vs_original_plant_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   }
+  },
+  "E re-entry nothing changed / check after the tool's own drag": {
+   "msg": "",
+   "next_drag": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "dragged_hand_R_moved_mm": 141.27
+   },
+   "replanted_after_own_drag": false
+  }
+ },
+ "checks": {
+  "A first-frame <=1 mm and stays": {
+   "ok": true,
+   "why": "first frame {'foot_L': 0.0, 'foot_R': 0.0}, end vs edit {'foot_L': 0.0, 'foot_R': 0.0} / {'foot_L': 0.03, 'foot_R': 0.01}"
+  },
+  "B object: pinned joints move 0.0 mm in the next drags": {
+   "ok": true,
+   "why": "pin vs joint after re-entry {'foot_L': 0.0, 'foot_R': 0.0, 'hand_L': 0.0}; first frame {'foot_L': 0.0, 'foot_R': 0.0, 'hand_L': 0.0}; end moved {'foot_L': 0.0, 'foot_R': 0.0, 'hand_L': 0.02}; after 30-move drag vs relocated {'foot_L': 0.03, 'foot_R': 0.0, 'hand_L': 0.0}"
+  },
+  "D frame change: no jump keyed": {
+   "ok": true,
+   "why": "pins on joints after frame change {'foot_L': 0.0, 'foot_R': 0.0}, first frame {'foot_L': 0.0, 'foot_R': 0.0}, frame 1 pose changed by 0.0000 mm"
+  },
+  "E the tool's own drag is not 'a change outside'": {
+   "ok": true,
+   "why": "msg after re-entry '', replanted after own drag False"
+  }
+ }
+}

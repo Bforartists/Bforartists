@@ -1,0 +1,445 @@
+{
+ "subject": "T12",
+ "touch": [
+  {
+   "dragged": "tip",
+   "pins": "none",
+   "mesh_after_mm": 0.0,
+   "keys_added": 0,
+   "polish_calls": 1
+  },
+  {
+   "dragged": "tip",
+   "pins": "root loc",
+   "mesh_after_mm": 0.0,
+   "keys_added": 0,
+   "polish_calls": 1
+  },
+  {
+   "dragged": "tip",
+   "pins": "root both",
+   "mesh_after_mm": 0.0,
+   "keys_added": 0,
+   "polish_calls": 1
+  },
+  {
+   "dragged": "mid",
+   "pins": "none",
+   "mesh_after_mm": 0.0,
+   "keys_added": 0,
+   "polish_calls": 1
+  },
+  {
+   "dragged": "mid",
+   "pins": "root loc",
+   "mesh_after_mm": 0.0,
+   "keys_added": 0,
+   "polish_calls": 1
+  },
+  {
+   "dragged": "mid",
+   "pins": "root both",
+   "mesh_after_mm": 0.0,
+   "keys_added": 0,
+   "polish_calls": 1
+  },
+  {
+   "dragged": "root",
+   "pins": "none",
+   "mesh_after_mm": 0.0,
+   "keys_added": 0,
+   "polish_calls": 1
+  },
+  {
+   "dragged": "tip",
+   "pins": "posed start",
+   "mesh_after_mm": 0.0
+  },
+  {
+   "dragged": "mid",
+   "pins": "posed start",
+   "mesh_after_mm": 0.0
+  },
+  {
+   "dragged": "root",
+   "pins": "posed start",
+   "mesh_after_mm": 0.0
+  }
+ ],
+ "cancel": [
+  {
+   "dragged": "t12.tip",
+   "pins": [
+    "t01"
+   ],
+   "how": "pending jump",
+   "pending_last": true,
+   "last_kind": "settle",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "t12.tip",
+   "pins": [
+    "t01"
+   ],
+   "how": "mid-fade",
+   "pending_last": true,
+   "last_kind": "settle",
+   "fading": 1,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "t12.tip",
+   "pins": [
+    "t01"
+   ],
+   "how": "during polish",
+   "pending_last": false,
+   "last_kind": "polish",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "t12.tip",
+   "pins": [
+    "t01"
+   ],
+   "how": "after long drag",
+   "pending_last": false,
+   "last_kind": "polish",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "t12.tip",
+   "pins": [],
+   "how": "pending jump",
+   "pending_last": true,
+   "last_kind": "settle",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "t12.tip",
+   "pins": [],
+   "how": "mid-fade",
+   "pending_last": true,
+   "last_kind": "settle",
+   "fading": 1,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "t12.tip",
+   "pins": [],
+   "how": "during polish",
+   "pending_last": false,
+   "last_kind": "polish",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "t12.tip",
+   "pins": [],
+   "how": "after long drag",
+   "pending_last": false,
+   "last_kind": "polish",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "t07",
+   "pins": [
+    "t01"
+   ],
+   "how": "pending jump",
+   "pending_last": false,
+   "last_kind": "settle",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "t07",
+   "pins": [
+    "t01"
+   ],
+   "how": "mid-fade",
+   "pending_last": true,
+   "last_kind": "settle",
+   "fading": 1,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "t07",
+   "pins": [
+    "t01"
+   ],
+   "how": "during polish",
+   "pending_last": false,
+   "last_kind": "polish",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "t07",
+   "pins": [
+    "t01"
+   ],
+   "how": "after long drag",
+   "pending_last": false,
+   "last_kind": "polish",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "t01",
+   "pins": [
+    "t12.tip"
+   ],
+   "how": "pending jump",
+   "pending_last": false,
+   "last_kind": "settle",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "t01",
+   "pins": [
+    "t12.tip"
+   ],
+   "how": "mid-fade",
+   "pending_last": true,
+   "last_kind": "settle",
+   "fading": 1,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "t01",
+   "pins": [
+    "t12.tip"
+   ],
+   "how": "during polish",
+   "pending_last": false,
+   "last_kind": "polish",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "t01",
+   "pins": [
+    "t12.tip"
+   ],
+   "how": "after long drag",
+   "pending_last": false,
+   "last_kind": "polish",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  }
+ ],
+ "repeat": [
+  {
+   "dragged": "t12.tip",
+   "pins": [
+    "t01"
+   ],
+   "repeat2_vs_1_mm": 0.0,
+   "repeat3_vs_1_mm": 0.0
+  },
+  {
+   "dragged": "t12.tip",
+   "pins": [],
+   "repeat2_vs_1_mm": 0.0,
+   "repeat3_vs_1_mm": 0.0
+  },
+  {
+   "dragged": "t07",
+   "pins": [
+    "t01"
+   ],
+   "repeat2_vs_1_mm": 0.0,
+   "repeat3_vs_1_mm": 0.0
+  },
+  {
+   "dragged": "t01",
+   "pins": [
+    "t12.tip"
+   ],
+   "repeat2_vs_1_mm": 0.00027,
+   "repeat3_vs_1_mm": 0.0
+  }
+ ],
+ "keyed": [
+  {
+   "frame": 16,
+   "dragged": "t12.tip",
+   "how": "tip path, polish",
+   "pending_at_release": false,
+   "keys": 60,
+   "at_drag_frame_mm": 276.9,
+   "keyed_frames_mm": {
+    "1": 0.0,
+    "11": 0.0,
+    "21": 0.0,
+    "31": 0.0
+   },
+   "after_last_key_max": 0.0
+  },
+  {
+   "frame": 16,
+   "dragged": "t12.tip",
+   "how": "jump, release pending",
+   "pending_at_release": true,
+   "keys": 60,
+   "at_drag_frame_mm": 328.2,
+   "keyed_frames_mm": {
+    "1": 0.0,
+    "11": 0.0,
+    "21": 0.0,
+    "31": 0.0
+   },
+   "after_last_key_max": 0.0
+  },
+  {
+   "frame": 11,
+   "dragged": "t07",
+   "how": "release mid-fade",
+   "pending_at_release": true,
+   "keys": 35,
+   "at_drag_frame_mm": 299.1,
+   "keyed_frames_mm": {
+    "1": 0.0,
+    "21": 0.0,
+    "31": 0.0
+   },
+   "after_last_key_max": 0.0
+  }
+ ],
+ "toggle": [
+  {
+   "dragged": "t12.tip",
+   "toggle": "pin loc on t07",
+   "frames_after": 8,
+   "first_frame_mm": 0.333,
+   "max_frame_mm": 0.333,
+   "total_creep_mm": 0.67,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "t12.tip",
+   "toggle": "pin rot on t07",
+   "frames_after": 6,
+   "first_frame_mm": 0.36,
+   "max_frame_mm": 0.36,
+   "total_creep_mm": 0.66,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "t12.tip",
+   "toggle": "pin both on t07",
+   "frames_after": 5,
+   "first_frame_mm": 0.342,
+   "max_frame_mm": 0.342,
+   "total_creep_mm": 0.48,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "t12.tip",
+   "toggle": "lock stop on t07",
+   "frames_after": 5,
+   "first_frame_mm": 0.286,
+   "max_frame_mm": 0.416,
+   "total_creep_mm": 0.7,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "t12.tip",
+   "toggle": "lock rot on t07",
+   "frames_after": 5,
+   "first_frame_mm": 0.41,
+   "max_frame_mm": 0.41,
+   "total_creep_mm": 0.62,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "t12.tip",
+   "toggle": "lock both on t07",
+   "frames_after": 5,
+   "first_frame_mm": 0.308,
+   "max_frame_mm": 0.308,
+   "total_creep_mm": 0.6,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "t12.tip",
+   "toggle": "unpin on t07",
+   "frames_after": 20,
+   "first_frame_mm": 1.19,
+   "max_frame_mm": 16.64,
+   "total_creep_mm": 152.4,
+   "release_jump_mm": 74.418
+  },
+  {
+   "dragged": "t07",
+   "toggle": "pin loc on t12.tip",
+   "frames_after": 5,
+   "first_frame_mm": 0.0,
+   "max_frame_mm": 0.0,
+   "total_creep_mm": 0.0,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "t07",
+   "toggle": "pin rot on t12.tip",
+   "frames_after": 5,
+   "first_frame_mm": 0.0,
+   "max_frame_mm": 0.0,
+   "total_creep_mm": 0.0,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "t07",
+   "toggle": "pin both on t12.tip",
+   "frames_after": 5,
+   "first_frame_mm": 0.0,
+   "max_frame_mm": 0.0,
+   "total_creep_mm": 0.0,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "t07",
+   "toggle": "lock stop on t12.tip",
+   "frames_after": 5,
+   "first_frame_mm": 0.0,
+   "max_frame_mm": 0.0,
+   "total_creep_mm": 0.0,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "t07",
+   "toggle": "lock rot on t12.tip",
+   "frames_after": 5,
+   "first_frame_mm": 0.0,
+   "max_frame_mm": 0.0,
+   "total_creep_mm": 0.0,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "t07",
+   "toggle": "lock both on t12.tip",
+   "frames_after": 5,
+   "first_frame_mm": 0.0,
+   "max_frame_mm": 0.0,
+   "total_creep_mm": 0.0,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "t07",
+   "toggle": "unpin on t12.tip",
+   "frames_after": 20,
+   "first_frame_mm": 13.045,
+   "max_frame_mm": 34.992,
+   "total_creep_mm": 211.02,
+   "release_jump_mm": 235.87
+  }
+ ]
+}

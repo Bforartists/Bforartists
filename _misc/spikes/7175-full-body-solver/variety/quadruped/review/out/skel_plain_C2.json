@@ -1,0 +1,153 @@
+{
+ "armature": "PLAIN ARMATURE C2",
+ "meshes": [
+  "PLAIN MESH C2"
+ ],
+ "nverts": 446,
+ "bones": [
+  {
+   "name": "tail1",
+   "parent": null,
+   "head": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "tail": [
+    0.0,
+    0.15000000596046448,
+    1.0
+   ],
+   "length": 0.15,
+   "connect": false,
+   "kids": [
+    "tail2"
+   ],
+   "nweights": 109,
+   "rotmode": "QUATERNION"
+  },
+  {
+   "name": "tail2",
+   "parent": "tail1",
+   "head": [
+    0.0,
+    0.15000000596046448,
+    1.0
+   ],
+   "tail": [
+    0.0,
+    0.30000001192092896,
+    1.0
+   ],
+   "length": 0.15,
+   "connect": true,
+   "kids": [
+    "tail3"
+   ],
+   "nweights": 132,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 60,
+   "overlap": 0.135
+  },
+  {
+   "name": "tail3",
+   "parent": "tail2",
+   "head": [
+    0.0,
+    0.30000001192092896,
+    1.0
+   ],
+   "tail": [
+    0.0,
+    0.44999998807907104,
+    1.0
+   ],
+   "length": 0.15,
+   "connect": true,
+   "kids": [
+    "tail4"
+   ],
+   "nweights": 132,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 60,
+   "overlap": 0.135
+  },
+  {
+   "name": "tail4",
+   "parent": "tail3",
+   "head": [
+    0.0,
+    0.44999998807907104,
+    1.0
+   ],
+   "tail": [
+    0.0,
+    0.6000000238418579,
+    1.0
+   ],
+   "length": 0.15,
+   "connect": true,
+   "kids": [
+    "tail5"
+   ],
+   "nweights": 132,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 60,
+   "overlap": 0.135
+  },
+  {
+   "name": "tail5",
+   "parent": "tail4",
+   "head": [
+    0.0,
+    0.6000000238418579,
+    1.0
+   ],
+   "tail": [
+    0.0,
+    0.75,
+    1.0
+   ],
+   "length": 0.15,
+   "connect": true,
+   "kids": [
+    "tail6"
+   ],
+   "nweights": 132,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 60,
+   "overlap": 0.135
+  },
+  {
+   "name": "tail6",
+   "parent": "tail5",
+   "head": [
+    0.0,
+    0.75,
+    1.0
+   ],
+   "tail": [
+    0.0,
+    0.8999999761581421,
+    1.0
+   ],
+   "length": 0.15,
+   "connect": true,
+   "kids": [],
+   "nweights": 109,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 60,
+   "overlap": 0.135
+  }
+ ]
+}

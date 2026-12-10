@@ -1,0 +1,34 @@
+{
+ "kind": "rigify",
+ "ver": "v53rigid",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "46a9062a9e9da91f",
+ "solver_sha": "18acec3dbc139a6c",
+ "carrypic": [
+  {
+   "case": "hips side 300, L hand pinned",
+   "chest_tilt_deg": 46.9,
+   "R_arm_vs_chest_deg": 0.0,
+   "L_arm_vs_chest_deg": 59.3,
+   "head_vs_chest_deg": 0.0,
+   "R_hand_up_mm": 558.8,
+   "L_hand_up_mm": -0.1,
+   "miss": 166.68
+  },
+  {
+   "case": "chest fwd 250, hips + feet pinned",
+   "chest_tilt_deg": 0.1,
+   "R_arm_vs_chest_deg": 0.0,
+   "L_arm_vs_chest_deg": 0.0,
+   "head_vs_chest_deg": 0.0,
+   "R_hand_up_mm": -0.0,
+   "L_hand_up_mm": -0.0,
+   "miss": 248.54
+  }
+ ],
+ "seconds": {
+  "carrypic": 2.8
+ }
+}

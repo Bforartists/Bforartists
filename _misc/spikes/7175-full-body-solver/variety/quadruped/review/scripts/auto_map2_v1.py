@@ -1,0 +1,249 @@
+"""Reviewer's improved automatic map ("auto2") for a PLAIN skeleton (deform bones only): everything is read from the bones and the mesh, nothing is typed in per character.
+Same output format as plain5.auto_map (map format 2, kit v5_3 unchanged). The original (wp_f_plainchain/scripts/plain.py, v5_3_window/code/plain5.py) is not modified.
+
+Rules (each one is reported in the guesses list with the numbers it used):
+ R1 twist halves: child c of p is merged into p when c is p's only deform child, connected (gap < 0.2 % of size), straight in line with p (rest bend < TWIST_DEG),
+    of the same length (within 10 %), has a child of its own, and the joints before p and after c are clearly bent (>= 3 deg): a single zero-bend joint between two bent joints.
+    A run of straight joints (a tube, a stretched arm in T-pose) is never merged. Vertex weight sharing was measured and does NOT tell a twist half from a real joint (see REVIEW.md).
+ R2 main path: from the root along the child with the biggest subtree, to a leaf (head end = the end of that path).
+ R3 limb branches: a child of a path joint that is not the next path joint and whose subtree has >= 2 segments. Single leaf bones hanging from the trunk path
+    (breast, pelvis markers) are folded into their parent (no joint; their vertices follow the parent).
+ R4 chest: the path joint (not the root) with the most limb branches, >= 2; ties go to the one nearest the head end. Hind carrier (reported only, the kit has no slot): the path joint nearest the root
+    with >= 2 limb branches. No chest found (a tube): no stages are written, the kit derives them as before.
+ R5 stages: g4 = root, g3 = path joints after the root up to the chest, g2 = neck joints (path after the chest without the last one = head) + first joints of the chest's limb branches when the
+    branch has >= 4 segments (a girdle: clavicle / scapula). trunk = root..chest + neck joints.
+ R6 limb classes: a branch is PAIRED when a mirror branch (x -> -x) exists, MIDLINE when all its joints lie in the x = 0 plane. Paired branches are limbs (hinge rules), midline branches are
+    tails (ball joints, wide box), anything else is a free chain (no limits).
+ R7 hinges: in a paired limb, every joint between the limb root and the end segment with a rest bend >= HINGE_DEG becomes a hinge in the plane of the rest bend, bending only further
+    in the rest direction (bend 0..150 deg). A straighter joint keeps 3 axes with a box that lets it bend both ways about the joint's x axis (+-150 deg) but not sideways or twist
+    (+-20 deg): the bend direction of a straight joint is not in the bones (listed as a fact the tool must be told).
+ R8 limits by class: root free, spine +-20 deg per joint, neck/head (35, 45, 35) deg, girdle +-23 deg, limb root (110, 40, 45) deg (110 found on Q12, hind paw to the belly: 75 deg missed by 68/168 mm, 90 by 47/115, 110 by 11/3), end segment +-45 deg, tail (50, 57, 50) deg.
+ R9 pins: a leaf whose tip is on the ground plane (z = 0 band, 3 % of the size, only when the lowest vertex of the mesh is in that band) is a foot: part = end-segment joint + tip, pinned by default.
+ R10 size: longest dimension of the joint box (not the height: a dog is 0.85 m tall and 1.34 m long, a tube lies flat). scale_m = 0.7 x longest. K (puppet units) = 1 unless the
+    longest dimension is outside 0.25 to 10 m (a unit problem), then 1.75 m / longest. K is a stiffness knob (prior vs position terms), measured in REVIEW.md Q2.
+"""
+import math
+import numpy as np
+
+TWIST_DEG = 0.2
+TWIST_NEIGHBOUR_DEG = 3.0
+HINGE_DEG = 3.0
+D2R = math.pi / 180.0
+
+
+def _box(x, y=None, z=None):
+    y = x if y is None else y; z = x if z is None else z
+    return [[-x * D2R, -y * D2R, -z * D2R], [x * D2R, y * D2R, z * D2R]]
+
+
+LIM = dict(root=[[-3.0] * 3, [3.0] * 3], spine=_box(20), neck=_box(35, 45, 35), head=_box(35, 45, 35), girdle=_box(23), limb_root=_box(110, 40, 45), end=_box(45),
+           tail=_box(50, 57, 50), straight=_box(150, 20, 20))
+
+
+def auto_map2(arm, mesh_objs, subject, opts=None):
+    o = dict(twist_deg=TWIST_DEG, hinge_deg=HINGE_DEG, merge=True, fold=True, hinges=True, limits=True, stages=True, pins=True, size=True)
+    o.update(opts or {})
+    Mw = np.array(arm.matrix_world)
+    bones = [b for b in arm.data.bones if b.use_deform]; names = [b.name for b in bones]; nset = set(names)
+
+    def dpar(b):
+        p = b.parent
+        while p is not None and p.name not in nset: p = p.parent
+        return p.name if p else None
+    par = {b.name: dpar(b) for b in bones}
+    kids = {n: [m for m in names if par[m] == n] for n in names}
+    H = {b.name: Mw[:3, :3] @ np.array(b.head_local) + Mw[:3, 3] for b in bones}
+    T = {b.name: Mw[:3, :3] @ np.array(b.tail_local) + Mw[:3, 3] for b in bones}
+    D = {n: T[n] - H[n] for n in names}; Ln = {n: float(np.linalg.norm(D[n])) for n in names}
+    def ang(a, b): return math.degrees(math.acos(max(-1.0, min(1.0, float(a @ b) / (np.linalg.norm(a) * np.linalg.norm(b) + 1e-12)))))
+    bend = {n: (ang(D[par[n]], D[n]) if par[n] else None) for n in names}
+    roots = [n for n in names if par[n] is None]
+    sub = {}
+    def subsize(n):
+        if n not in sub: sub[n] = 1 + sum(subsize(k) for k in kids[n])
+        return sub[n]
+    root = max(roots, key=subsize)
+    pts = np.array([H[n] for n in names] + [T[n] for n in names])
+    ext = pts.max(0) - pts.min(0); longest = float(ext.max()); height = float(ext[2])
+    G = []
+    G.append(dict(item="root", what="%s (biggest of %d deform roots)" % (root, len(roots)), certain=len(roots) == 1))
+
+    # ---- R1 twist halves
+    merged = {}                                         # bone -> head bone of its segment
+    why = []
+    if o["merge"]:
+        for n in names:
+            p = par[n]
+            if p is None: continue
+            if kids[p] != [n] or not kids[n] or par[p] is None: continue
+            gap = float(np.linalg.norm(H[n] - T[p]))
+            if gap > 0.002 * longest or bend[n] >= o["twist_deg"] or abs(Ln[n] / max(Ln[p], 1e-9) - 1.0) > 0.10: continue
+            if bend[p] < TWIST_NEIGHBOUR_DEG: continue
+            if min(bend[k] for k in kids[n]) < TWIST_NEIGHBOUR_DEG: continue
+            merged[n] = p; why.append("%s into %s (bend %.2f deg, lengths %.3f/%.3f, joint before %.1f deg, after %.1f deg)" % (n, p, bend[n], Ln[p], Ln[n], bend[p], min(bend[k] for k in kids[n])))
+    def seg_head(n):
+        while n in merged: n = merged[n]
+        return n
+    segs = [n for n in names if n not in merged]
+    seg_bones = {s: [n for n in names if seg_head(n) == s] for s in segs}
+    seg_last = {s: [n for n in seg_bones[s] if not any(k in seg_bones[s] for k in kids[n])][0] for s in segs}
+    spar = {s: (seg_head(par[s]) if par[s] else None) for s in segs}
+    skids = {s: [k for k in segs if spar[k] == s] for s in segs}
+    G.append(dict(item="twist halves", what="%d merged: %s" % (len(merged), why), certain=False,
+                  note="rule R1: a zero-bend joint (< %.1f deg) between two bent joints, equal halves, connected" % o["twist_deg"]))
+    ssub = {}
+    def ssize(s):
+        if s not in ssub: ssub[s] = 1 + sum(ssize(k) for k in skids[s])
+        return ssub[s]
+
+    # ---- R2 main path
+    # the spine of a mirror-symmetric character runs in the x = 0 plane: follow the midline child with the biggest subtree; no midline child: the biggest subtree (old rule)
+    mid = lambda s: abs(H[s][0]) < 0.02 * longest and abs(T[seg_last[s]][0]) < 0.02 * longest
+    path = [root]
+    while skids[path[-1]]:
+        ks = skids[path[-1]]; km = [k for k in ks if mid(k)]
+        path.append(max(km if (km and mid(path[-1])) else ks, key=ssize))
+    onpath = set(path)
+    def branches(s):
+        return [k for k in skids[s] if k not in onpath and ssize(k) >= 2]
+    nlimb = {s: len(branches(s)) for s in path}
+    # ---- R3 fold single leaf bones off the trunk path (markers)
+    folded = {}
+    # ---- R4 chest
+    cand = [(nlimb[s], i, s) for i, s in enumerate(path) if i > 0 and nlimb[s] >= 2 and i < len(path) - 1]
+    chest = max(cand)[2] if cand else None
+    hind = None
+    for i, s in enumerate(path):
+        if nlimb[s] >= 2 and s != chest: hind = s; break
+    G.append(dict(item="chest", what=("%s (limb branches along the path: %s)" % (chest, {s: nlimb[s] for s in path if nlimb[s]})) if chest else "none (no path joint with 2 limb branches): stages left to the kit",
+                  certain=False, note="rule R4: most limb branches, ties to the head end"))
+    G.append(dict(item="hind carrier", what=str(hind), certain=False, note="the path joint nearest the root where >= 2 limbs branch; the kit v5_3 has no slot for it (one carrier: the chest)"))
+    # skin weights per segment: a path end without weights is a marker (Mixamo HeadTop_End): the head is the last weighted path segment
+    wcount = {n: 0 for n in names}
+    for ob in mesh_objs:
+        gi = {g.index: g.name for g in ob.vertex_groups}
+        for v in ob.data.vertices:
+            for g in v.groups:
+                if g.weight > 1e-4 and gi.get(g.group) in wcount: wcount[gi[g.group]] += 1
+    segw = {s: sum(wcount[b] for b in seg_bones[s]) for s in segs}
+    ci = path.index(chest) if chest else None
+    trunk_path = path[:ci + 1] if chest else []
+    hi_ = len(path) - 1
+    while chest and hi_ > ci + 1 and segw[path[hi_]] == 0: hi_ -= 1
+    neck = path[ci + 1:hi_] if chest else []
+    headj = path[hi_] if chest else None
+    if o["fold"] and chest:
+        for s in trunk_path:
+            for k in skids[s]:
+                if k not in onpath and ssize(k) == 1: folded[k] = s
+    G.append(dict(item="marker bones folded", what="%s" % folded, certain=False, note="rule R3: single leaf bones hanging from the trunk path; their vertices follow the parent joint"))
+    keep = [s for s in segs if s not in folded]
+
+    # ---- R6 branch classes
+    def chain_of(k):
+        c = [k]
+        while skids[c[-1]]: c.append(max([q for q in skids[c[-1]] if q not in folded] or skids[c[-1]], key=ssize))
+        return c
+    def mirror_ok(c):
+        P = np.array([H[s] for s in c] + [T[seg_last[c[-1]]]])
+        for b0 in keep:
+            if b0 == c[0] or b0 in onpath: continue
+            c2 = chain_of(b0)
+            if len(c2) != len(c): continue
+            P2 = np.array([H[s] for s in c2] + [T[seg_last[c2[-1]]]]); P2[:, 0] *= -1
+            if float(np.abs(P2 - P).max()) < 0.01 * longest: return True
+        return False
+    bran = []                                           # (attach, chain, cls)
+    for s in (path if chest else []):
+        for k in skids[s]:
+            if k in onpath or k in folded: continue
+            c = chain_of(k)
+            P = np.array([H[q] for q in c] + [T[seg_last[c[-1]]]])
+            if mirror_ok(c): cls = "limb"
+            elif float(np.abs(P[:, 0]).max()) < 0.02 * longest: cls = "tail"
+            else: cls = "free"
+            bran.append((s, c, cls))
+    G.append(dict(item="branches", what=["%s -> %s (%s, %d segments)" % (s, c[0], cls, len(c)) for s, c, cls in bran], certain=False, note="rule R6: paired = limb, midline = tail"))
+
+    # ---- ground (R9)
+    zmin = None
+    for ob in mesh_objs:
+        Mo = np.array(ob.matrix_world); a = np.empty(len(ob.data.vertices) * 3, np.float32); ob.data.vertices.foreach_get("co", a)
+        z = (a.reshape(-1, 3).astype(float) @ Mo[:3, :3].T + Mo[:3, 3])[:, 2].min(); zmin = z if zmin is None else min(zmin, z)
+    band = 0.03 * longest
+    ground_ok = zmin is not None and abs(zmin) <= band
+
+    # ---- joints
+    J = {}
+    cls = {}
+    for s in keep:
+        J[s] = dict(parent=spar[s], bone=s, end="head", kind="ball")
+    leaves = [s for s in keep if not [k for k in skids[s] if k not in folded]]
+    for s in leaves: J[s + ".tip"] = dict(parent=s, bone=seg_last[s], end="tail", kind="tip")
+    if chest:
+        cls[root] = "root"
+        for s in trunk_path[1:]: cls[s] = "spine"
+        for s in neck: cls[s] = "neck"
+        for s in path[path.index(headj):]: cls[s] = "head"
+    girdles = []; limb_info = []
+    for s, c, cl in bran:
+        if cl == "tail":
+            for q in c: cls[q] = "tail"
+            continue
+        if cl != "limb": continue
+        cc = list(c)
+        if s == chest and len(cc) >= 4: cls[cc[0]] = "girdle"; girdles.append(cc[0]); cc = cc[1:]
+        cls[cc[0]] = "limb_root"; cls[cc[-1]] = "end"
+        for q in cc[1:-1]:
+            ch = [k for k in skids[q] if k not in folded]
+            if not ch: continue
+            # rest bend AT the joint q = angle between the incoming segment (parent joint -> q) and the outgoing one (q -> child joint)
+            d_in = H[q] - H[spar[q]]; d_out = H[ch[0]] - H[q]
+            b_ = ang(d_in, d_out)
+            if o["hinges"] and b_ >= o["hinge_deg"]:
+                cls[q] = "hinge"; J[q]["kind"] = "hinge"; J[q]["hinge"] = dict(axis="chain_normal", child=ch[0], bend_deg=[0, 150]); J[q]["_rest_bend_deg"] = round(b_, 2)
+            else:
+                cls[q] = "straight"; J[q]["_rest_bend_deg"] = round(b_, 2)
+        limb_info.append(dict(attach=s, chain=c, girdle=c[0] in girdles, ground=bool(ground_ok and T[seg_last[c[-1]]][2] - zmin <= band)))
+    if o["limits"]:
+        for s in keep:
+            k = cls.get(s)
+            if k in LIM and J[s]["kind"] == "ball": J[s]["box_rad"] = LIM[k]
+    G.append(dict(item="joint classes", what={k: sorted(s for s in keep if cls.get(s) == k) for k in sorted(set(cls.values()))}, certain=False, note="rules R7, R8"))
+
+    # ---- pins (R9)
+    parts = {}; default = []
+    for li in limb_info + [dict(attach=s, chain=c, ground=bool(ground_ok and T[seg_last[c[-1]]][2] - zmin <= band)) for s, c, cl in bran if cl != "limb"]:
+        e = li["chain"][-1]; pid = "foot:" + e if li["ground"] else "end:" + e
+        parts[pid] = [e, e + ".tip"]
+        if li["ground"] and o["pins"]: default.append(pid)
+    for s in path: parts.setdefault("joint:" + s, [s])
+    if path[-1] + ".tip" in J: parts["end:" + path[-1]] = [path[-1], path[-1] + ".tip"]
+    G.append(dict(item="pins", what="ground plane z=0 band %.3f m, lowest vertex %.3f m (%s); default pins %s" % (band, zmin if zmin is not None else float("nan"), "on the ground" if ground_ok else "NOT on the ground: no default pins", default), certain=False))
+
+    # ---- size (R10)
+    if o["size"]:
+        if 0.25 <= longest <= 10.0: nz = dict(height_m=1.75, accept=[0.0, 1e9]); K = 1.0
+        else: nz = dict(height_m=1.75 * max(height, 1e-6) / longest, accept=[0.0, 0.0]); K = 1.75 / longest
+        scale_m = 0.7 * longest
+    else:
+        nz = dict(height_m=1.75, accept=[0.0, 1e9]); K = 1.0; diag = float(np.linalg.norm(ext)); scale_m = 0.54 * diag
+    G.append(dict(item="size", what="longest dimension %.3f m, height %.3f m -> K %.3f, scale_m %.3f" % (longest, height, K, scale_m), certain=False))
+
+    mf = {}
+    for s in keep:
+        for b in seg_bones[s]: mf[b] = s
+    for f, p in folded.items():
+        for b in seg_bones[f]: mf[b] = p
+    st = None
+    if chest and o["stages"]:
+        g2 = neck + girdles
+        st = dict(trunk=trunk_path + neck, g4=[root], g3=trunk_path[1:], g2=g2)
+    m = dict(format=2, engine="plain", subject=subject, note="generated by the reviewer's auto_map2 (bones + mesh only)", armature=arm.name, meshes=[ob.name for ob in mesh_objs], joints=J,
+             frame=dict(up=[0, 0, 1.0], forward=[0, -1.0, 0]),
+             size=dict(root=root, ground=[l + ".tip" for l in leaves][-1:], ratio=0.925, normalise=nz, scale_m=scale_m),
+             mesh_follow=mf, fk={s: dict(control=s, gain=1.0) for s in keep if s != root}, limbs={}, pins=dict(default=default, parts=parts, orient=[]),
+             solver=(dict(stages=st) if st else {}), scenarios={}, roles=(dict(hips=root, chest=chest) if chest else {}),
+             translate=dict(control=root, anchor=root, rotates=True),
+             _auto2=dict(path=path, chest=chest, hind_carrier=hind, neck=neck, head=headj, merged=merged, folded=folded, classes=cls, branches=[(s, c, cl) for s, c, cl in bran], K=K, longest=longest, height=height))
+    return m, G

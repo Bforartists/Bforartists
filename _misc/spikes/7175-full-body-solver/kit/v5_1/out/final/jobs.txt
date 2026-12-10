@@ -1,0 +1,17 @@
+final_plain_harm <work>/kit/v5_1/rigs/plain_A.blend plain harm
+final_plain_split <work>/kit/v5_1/rigs/plain_A.blend plain split
+final_plain_pins <work>/kit/v5_1/rigs/plain_A.blend plain pins
+final_plain_smooth <work>/kit/v5_1/rigs/plain_A.blend plain smooth
+final_plain_keyed <work>/kit/v5_1/rigs/plain_A.blend plain keyed
+final_plain_diag <work>/kit/v5_1/rigs/plain_A.blend plain diag
+final_plain_pics <work>/kit/v5_1/rigs/plain_A.blend plain pics
+final_rigify_harm <work>/kit/v5_1/rigs/rigify_light.blend rigify harm
+final_rigify_split <work>/kit/v5_1/rigs/rigify_light.blend rigify split
+final_rigify_pins <work>/kit/v5_1/rigs/rigify_light.blend rigify pins
+final_rigify_smooth <work>/kit/v5_1/rigs/rigify_light.blend rigify smooth
+final_rigify_keyed <work>/kit/v5_1/rigs/rigify_light.blend rigify keyed
+final_rigify_diag <work>/kit/v5_1/rigs/rigify_light.blend rigify diag
+final_rigify_pics <work>/kit/v5_1/rigs/rigify_light.blend rigify pics
+final_plain_scale0.01 <work>/kit/v5_1/rigs/plain_A.blend plain scale objscale=0.01 tag=scale_0.01
+final_plain_scale1 <work>/kit/v5_1/rigs/plain_A.blend plain scale objscale=1 tag=scale_1
+final_plain_scale100 <work>/kit/v5_1/rigs/plain_A.blend plain scale objscale=100 tag=scale_100

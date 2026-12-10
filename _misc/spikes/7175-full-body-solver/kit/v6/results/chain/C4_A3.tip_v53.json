@@ -1,0 +1,45 @@
+{
+ "code": "<work>/kit/v5_3/code",
+ "map": "<work>/variety/tube/review/maps/C4.json",
+ "L": 0.9999999660908809,
+ "tip": "A3.tip",
+ "mid": "A2",
+ "rows": {
+  "bend_0.5L_90": {
+   "bends_deg": [
+    74.8,
+    64.9,
+    35.7
+   ],
+   "bend_max": 74.8,
+   "bend_spread": 16.6,
+   "miss_mm": 7.7,
+   "max_frame_mm": 41.1,
+   "step_ms": null
+  },
+  "bend_0.7L_60": {
+   "bends_deg": [
+    59.6,
+    45.0,
+    29.6
+   ],
+   "bend_max": 59.6,
+   "bend_spread": 12.2,
+   "miss_mm": 6.4,
+   "max_frame_mm": 32.4,
+   "step_ms": null
+  },
+  "wide_1.5L_90": {
+   "reach_fraction": 0.882,
+   "angle_off_deg": 8.0,
+   "max_frame_mm": 51.2,
+   "pops": 16
+  },
+  "wide_1.5L_45": {
+   "reach_fraction": 0.957,
+   "angle_off_deg": 4.0,
+   "max_frame_mm": 25.0,
+   "pops": 0
+  }
+ }
+}

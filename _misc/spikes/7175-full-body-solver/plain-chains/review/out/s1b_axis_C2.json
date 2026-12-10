@@ -1,0 +1,110 @@
+[
+ {
+  "frac": 0.9,
+  "start": "rest_pose (exact, as the tester)",
+  "pinned": [
+   "base"
+  ],
+  "rv_max_rad": 0.0,
+  "rig_miss_mm": 89.5144581794739,
+  "puppet_miss_mm": 89.51448314316146
+ },
+ {
+  "frac": 0.9,
+  "start": "rest_pose (exact, as the tester)",
+  "pinned": [],
+  "rv_max_rad": 0.0,
+  "rig_miss_mm": 8.181834220886252,
+  "puppet_miss_mm": 8.181817978918037
+ },
+ {
+  "frac": 0.9,
+  "start": "read from the rig (as a tool)",
+  "pinned": [
+   "base"
+  ],
+  "rv_max_rad": 0.0,
+  "rig_miss_mm": 89.5144581794739,
+  "puppet_miss_mm": 89.51448314316146
+ },
+ {
+  "frac": 0.9,
+  "start": "read from the rig (as a tool)",
+  "pinned": [],
+  "rv_max_rad": 0.0,
+  "rig_miss_mm": 8.181834220886252,
+  "puppet_miss_mm": 8.181817978918037
+ },
+ {
+  "frac": 0.7,
+  "start": "rest_pose (exact, as the tester)",
+  "pinned": [
+   "base"
+  ],
+  "rv_max_rad": 0.0,
+  "rig_miss_mm": 269.51445341110235,
+  "puppet_miss_mm": 269.5144783747899
+ },
+ {
+  "frac": 0.7,
+  "start": "rest_pose (exact, as the tester)",
+  "pinned": [],
+  "rv_max_rad": 0.0,
+  "rig_miss_mm": 24.545443058013984,
+  "puppet_miss_mm": 24.545453936754
+ },
+ {
+  "frac": 0.7,
+  "start": "read from the rig (as a tool)",
+  "pinned": [
+   "base"
+  ],
+  "rv_max_rad": 0.0,
+  "rig_miss_mm": 269.51445341110235,
+  "puppet_miss_mm": 269.5144783747899
+ },
+ {
+  "frac": 0.7,
+  "start": "read from the rig (as a tool)",
+  "pinned": [],
+  "rv_max_rad": 0.0,
+  "rig_miss_mm": 24.545443058013984,
+  "puppet_miss_mm": 24.545453936754
+ },
+ {
+  "frac": 0.5,
+  "start": "rest_pose (exact, as the tester)",
+  "pinned": [
+   "base"
+  ],
+  "rv_max_rad": 0.0,
+  "rig_miss_mm": 449.5144486427307,
+  "puppet_miss_mm": 449.5144736064183
+ },
+ {
+  "frac": 0.5,
+  "start": "rest_pose (exact, as the tester)",
+  "pinned": [],
+  "rv_max_rad": 0.0,
+  "rig_miss_mm": 40.90908169746399,
+  "puppet_miss_mm": 40.90908989458997
+ },
+ {
+  "frac": 0.5,
+  "start": "read from the rig (as a tool)",
+  "pinned": [
+   "base"
+  ],
+  "rv_max_rad": 0.0,
+  "rig_miss_mm": 449.5144486427307,
+  "puppet_miss_mm": 449.5144736064183
+ },
+ {
+  "frac": 0.5,
+  "start": "read from the rig (as a tool)",
+  "pinned": [],
+  "rv_max_rad": 0.0,
+  "rig_miss_mm": 40.90908169746399,
+  "puppet_miss_mm": 40.90908989458997
+ }
+]

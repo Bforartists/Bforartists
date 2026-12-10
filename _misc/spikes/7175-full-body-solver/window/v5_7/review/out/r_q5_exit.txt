@@ -1,0 +1,6 @@
+exit 0 r_q5_quad
+exit 0 r_q5_tube
+exit 0 r_q5_mixamo
+exit 0 r_q5_cloudrig
+exit 0 r_q5_arp
+exit 0 r_q5_rigcreator

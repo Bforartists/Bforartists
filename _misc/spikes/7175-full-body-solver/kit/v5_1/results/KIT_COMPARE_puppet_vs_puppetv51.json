@@ -1,0 +1,348 @@
+{
+ "touch": {
+  "leaves": 5949,
+  "differing": 0,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": []
+ },
+ "pinned": {
+  "leaves": 4142,
+  "differing": 2679,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": [
+   [
+    "/rows[609]/pinned_first_joint_moved_mm_max",
+    366.66504,
+    2.64718
+   ],
+   [
+    "/rows[577]/pinned_first_joint_moved_mm_max",
+    366.66257,
+    2.64719
+   ],
+   [
+    "/rows[609]/pinned_joints_moved_mm_max",
+    366.66553,
+    2.65404
+   ],
+   [
+    "/rows[577]/pinned_joints_moved_mm_max",
+    366.66304,
+    2.65405
+   ],
+   [
+    "/rows[611]/pinned_first_joint_moved_mm_max",
+    309.39016,
+    2.51702
+   ],
+   [
+    "/rows[611]/pinned_joints_moved_mm_max",
+    309.39016,
+    2.52571
+   ],
+   [
+    "/rows[579]/pinned_first_joint_moved_mm_max",
+    309.3147,
+    2.47012
+   ],
+   [
+    "/rows[579]/pinned_joints_moved_mm_max",
+    309.3147,
+    2.47741
+   ],
+   [
+    "/hips/pinned_all_joints_moved_mm_max",
+    366.66553,
+    123.8181
+   ],
+   [
+    "/hips/pinned_first_joint_moved_mm_max",
+    366.66504,
+    123.8181
+   ]
+  ]
+ },
+ "keep": {
+  "leaves": 44,
+  "differing": 12,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": [
+   [
+    "/cases/keys made by the puppet (FK)/controls_changed",
+    14.0,
+    15.0
+   ],
+   [
+    "/cases/keys made by the puppet (FK)/frame16_pinned_limb_joints_mm",
+    1.79009,
+    1.79533
+   ],
+   [
+    "/cases/keys made by the puppet (FK)/frame16_all_joints_mm",
+    47.89913,
+    47.90348
+   ],
+   [
+    "/cases/keys made by the puppet (FK)/frame5_pinned_limb_joints_mm",
+    1.6408,
+    1.64503
+   ],
+   [
+    "/cases/keys made by the puppet (FK)/frame16_mesh_mm",
+    48.08481,
+    48.089
+   ],
+   [
+    "/cases/keys made by the puppet (FK)/frame5_all_joints_mm",
+    42.5325,
+    42.53462
+   ],
+   [
+    "/cases/keys made by the puppet (FK)/frame5_mesh_mm",
+    43.21815,
+    43.22013
+   ],
+   [
+    "/cases/keys made with the rig's own controls (FK)/frame16_mesh_mm",
+    47.84355,
+    47.84461
+   ],
+   [
+    "/cases/keys made with the rig's own controls (FK)/frame16_all_joints_mm",
+    46.47488,
+    46.4756
+   ],
+   [
+    "/cases/keys made by the puppet (FK)/frame11_mesh_mm",
+    107.95719,
+    107.95747
+   ]
+  ]
+ },
+ "memory": {
+  "leaves": 27,
+  "differing": 0,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": []
+ },
+ "touchkeys": {
+  "leaves": 328,
+  "differing": 0,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": []
+ },
+ "dragkeys": {
+  "leaves": 122,
+  "differing": 47,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": [
+   [
+    "/rows[19]/step_frame_after",
+    7.0,
+    29.0
+   ],
+   [
+    "/rows[2]/step_frame_after",
+    7.0,
+    26.0
+   ],
+   [
+    "/rows[1]/step_frame_after",
+    7.0,
+    26.0
+   ],
+   [
+    "/rows[3]/step_frame_after",
+    7.0,
+    26.0
+   ],
+   [
+    "/rows[0]/step_frame_after",
+    7.0,
+    26.0
+   ],
+   [
+    "/rows[7]/step_frame_after",
+    14.0,
+    27.0
+   ],
+   [
+    "/rows[19]/mesh_outside_neighbour_keys_mm",
+    3.38362,
+    11.63022
+   ],
+   [
+    "/rows[6]/step_frame_after",
+    14.0,
+    22.0
+   ],
+   [
+    "/rows[4]/step_frame_after",
+    14.0,
+    10.0
+   ],
+   [
+    "/rows[19]/step_deg_after",
+    20.50304,
+    24.2465
+   ]
+  ]
+ },
+ "repeat": {
+  "leaves": 110,
+  "differing": 0,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": []
+ },
+ "quatkeys": {
+  "leaves": 192,
+  "differing": 49,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": [
+   [
+    "/rows[7]/tool_vs_before_far_frames_mm",
+    33.10301,
+    138.24534
+   ],
+   [
+    "/rows[14]/tool_vs_before_far_frames_mm",
+    39.23324,
+    120.31297
+   ],
+   [
+    "/rows[13]/tool_vs_before_far_frames_mm",
+    39.23324,
+    120.31296
+   ],
+   [
+    "/rows[10]/tool_vs_before_far_frames_mm",
+    61.34901,
+    120.74123
+   ],
+   [
+    "/rows[8]/tool_vs_before_far_frames_mm",
+    33.32585,
+    72.52474
+   ],
+   [
+    "/rows[14]/controls_moved",
+    4.0,
+    14.0
+   ],
+   [
+    "/rows[13]/controls_moved",
+    4.0,
+    14.0
+   ],
+   [
+    "/rows[12]/controls_moved",
+    4.0,
+    14.0
+   ],
+   [
+    "/rows[8]/controls_moved",
+    4.0,
+    14.0
+   ],
+   [
+    "/rows[12]/tool_vs_before_far_frames_mm",
+    1406.29187,
+    1410.61778
+   ]
+  ]
+ },
+ "smalldrag": {
+  "leaves": 120,
+  "differing": 24,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": [
+   [
+    "/rows[24]/mesh_move_mm",
+    24.51937,
+    183.75792
+   ],
+   [
+    "/rows[9]/keys_added",
+    207.0,
+    90.0
+   ],
+   [
+    "/rows[24]/keys_added",
+    187.0,
+    90.0
+   ],
+   [
+    "/rows[4]/keys_added",
+    147.0,
+    207.0
+   ],
+   [
+    "/rows[22]/keys_added",
+    80.0,
+    40.0
+   ],
+   [
+    "/rows[23]/keys_added",
+    109.0,
+    70.0
+   ],
+   [
+    "/rows[7]/keys_added",
+    90.0,
+    70.0
+   ],
+   [
+    "/rows[9]/controls_changed",
+    21.0,
+    9.0
+   ],
+   [
+    "/rows[24]/controls_changed",
+    19.0,
+    9.0
+   ],
+   [
+    "/rows[4]/controls_changed",
+    15.0,
+    21.0
+   ]
+  ]
+ },
+ "newcurve": {
+  "leaves": 8,
+  "differing": 4,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": [
+   [
+    "/rows[0]/keys_added",
+    351.0,
+    471.0
+   ],
+   [
+    "/rows[1]/keys_added",
+    351.0,
+    471.0
+   ],
+   [
+    "/rows[0]/mesh_change_between_mm",
+    107.99177,
+    107.53882
+   ],
+   [
+    "/rows[1]/mesh_change_between_mm",
+    107.99177,
+    107.53882
+   ]
+  ]
+ }
+}

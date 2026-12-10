@@ -1,0 +1,748 @@
+{
+ "summary": {
+  "clean": {
+   "n": 42,
+   "miss_mm": [
+    10.114,
+    10.115
+   ],
+   "pins_mm": [
+    1.973,
+    1.972
+   ],
+   "fk_loc_change_mm": [
+    0.0,
+    0.0
+   ],
+   "body_turn_deg": [
+    0.0,
+    0.0
+   ],
+   "unwritten_change": [
+    0.0,
+    0.0
+   ],
+   "written_scale_change": [
+    0.0,
+    0.0
+   ]
+  },
+  "loc": {
+   "n": 91,
+   "miss_mm": [
+    32.737,
+    9.155
+   ],
+   "pins_mm": [
+    0.005,
+    0.018
+   ],
+   "fk_loc_change_mm": [
+    30.0,
+    0.0
+   ],
+   "body_turn_deg": [
+    0.0,
+    0.0
+   ],
+   "unwritten_change": [
+    0.0,
+    0.0
+   ],
+   "written_scale_change": [
+    0.0,
+    0.0
+   ]
+  },
+  "body": {
+   "n": 70,
+   "miss_mm": [
+    244.067,
+    188.895
+   ],
+   "pins_mm": [
+    32.71,
+    32.711
+   ],
+   "fk_loc_change_mm": [
+    0.0,
+    0.0
+   ],
+   "body_turn_deg": [
+    180.0,
+    0.0
+   ],
+   "unwritten_change": [
+    0.0,
+    0.0
+   ],
+   "written_scale_change": [
+    0.0,
+    0.0
+   ]
+  },
+  "multi": {
+   "n": 28,
+   "miss_mm": [
+    64.465,
+    17.9
+   ],
+   "pins_mm": [
+    8.832,
+    8.833
+   ],
+   "fk_loc_change_mm": [
+    30.0,
+    0.0
+   ],
+   "body_turn_deg": [
+    45.0,
+    0.0
+   ],
+   "unwritten_change": [
+    0.0,
+    0.0
+   ],
+   "written_scale_change": [
+    0.0,
+    0.0
+   ]
+  },
+  "scale": {
+   "n": 105,
+   "miss_mm": [
+    84.657,
+    21.508
+   ],
+   "pins_mm": [
+    27.352,
+    27.347
+   ],
+   "fk_loc_change_mm": [
+    0.0,
+    0.0
+   ],
+   "body_turn_deg": [
+    30.0,
+    0.0
+   ],
+   "unwritten_change": [
+    0.0,
+    0.0
+   ],
+   "written_scale_change": [
+    0.0,
+    0.0
+   ]
+  },
+  "hips": {
+   "n": 56,
+   "miss_mm": [
+    21.477,
+    21.476
+   ],
+   "pins_mm": [
+    0.049,
+    0.05
+   ],
+   "fk_loc_change_mm": [
+    0.0,
+    0.0
+   ],
+   "body_turn_deg": [
+    45.0,
+    0.0
+   ],
+   "unwritten_change": [
+    0.0,
+    0.0
+   ],
+   "written_scale_change": [
+    0.0,
+    0.0
+   ]
+  },
+  "keys": {
+   "n": 195,
+   "miss_mm": [
+    236.354,
+    83.329
+   ],
+   "pins_mm": [
+    0.211,
+    0.211
+   ],
+   "fk_loc_change_mm": [
+    19.44,
+    0.0
+   ],
+   "body_turn_deg": [
+    160.0,
+    0.0
+   ],
+   "unwritten_change": [
+    0.0,
+    0.0
+   ],
+   "written_scale_change": [
+    0.0,
+    0.0
+   ],
+   "vs_hand_mesh": [
+    2329.614,
+    1362.509
+   ],
+   "vs_hand_legs": [
+    2128.466,
+    1275.923
+   ],
+   "vs_hand_body_deg": [
+    180.0,
+    84.828
+   ],
+   "vs_before_mesh": [
+    2109.259,
+    1378.85
+   ],
+   "spin_after_deg": [
+    180.0,
+    89.814
+   ],
+   "keys_added": [
+    220,
+    140
+   ]
+  },
+  "tweak": {
+   "n": 268,
+   "miss_mm": [
+    88.834,
+    88.834
+   ],
+   "pins_mm": [
+    34.231,
+    34.232
+   ],
+   "fk_loc_change_mm": [
+    0.0,
+    0.0
+   ],
+   "body_turn_deg": [
+    0.0,
+    0.0
+   ],
+   "unwritten_change": [
+    0.0,
+    0.0
+   ],
+   "written_scale_change": [
+    0.0,
+    0.0
+   ]
+  }
+ },
+ "worse": [
+  [
+   "miss_mm",
+   [
+    "body|Y|30",
+    "hand",
+    "full",
+    1
+   ],
+   10.662,
+   11.986
+  ],
+  [
+   "miss_mm",
+   [
+    "body|Y|90",
+    "hand",
+    "full",
+    1
+   ],
+   20.788,
+   23.66
+  ],
+  [
+   "miss_mm",
+   [
+    "body|Y|90",
+    "chest",
+    "full",
+    1
+   ],
+   7.311,
+   9.173
+  ],
+  [
+   "miss_mm",
+   [
+    "body|Y45+move50",
+    "hand",
+    "full",
+    1
+   ],
+   14.586,
+   16.487
+  ],
+  [
+   "miss_mm",
+   [
+    "body|Y45+move50",
+    "chest",
+    "full",
+    1
+   ],
+   8.653,
+   9.163
+  ],
+  [
+   "miss_mm",
+   [
+    "body|Y180",
+    "hand",
+    "full",
+    1
+   ],
+   182.911,
+   188.895
+  ],
+  [
+   "miss_mm",
+   [
+    "body|Y180",
+    "chest",
+    "full",
+    1
+   ],
+   4.79,
+   9.156
+  ],
+  [
+   "miss_mm",
+   [
+    "body|Y200",
+    "chest",
+    "full",
+    1
+   ],
+   4.999,
+   9.191
+  ],
+  [
+   "miss_mm",
+   [
+    "multi|a",
+    "chest",
+    "full",
+    1
+   ],
+   8.49,
+   9.013
+  ],
+  [
+   "miss_mm",
+   [
+    "multi|a+scale",
+    "chest",
+    "full",
+    1
+   ],
+   8.464,
+   9.007
+  ],
+  [
+   "miss_mm",
+   [
+    "scale|fk_leg_L.002+bodyY30",
+    "hand",
+    "full",
+    1
+   ],
+   10.662,
+   11.986
+  ],
+  [
+   "miss_mm",
+   [
+    "scale|fk_leg_L.001+bodyY30",
+    "hand",
+    "full",
+    1
+   ],
+   10.662,
+   11.985
+  ],
+  [
+   "miss_mm",
+   [
+    "scale|fk_arm_R.001+bodyY30",
+    "hand",
+    "full",
+    1
+   ],
+   13.682,
+   15.032
+  ],
+  [
+   "miss_mm",
+   [
+    "scale|shoulder_R+bodyY30",
+    "hand",
+    "full",
+    1
+   ],
+   14.205,
+   15.568
+  ],
+  [
+   "miss_mm",
+   [
+    "scale|Root_hip+bodyY30",
+    "hand",
+    "full",
+    1
+   ],
+   8.134,
+   9.674
+  ],
+  [
+   "miss_mm",
+   [
+    "hips|Y20+bodyY45",
+    "hand",
+    "full",
+    1
+   ],
+   14.242,
+   16.376
+  ],
+  [
+   "miss_mm",
+   [
+    "hips|Y20+bodyY45",
+    "chest",
+    "full",
+    1
+   ],
+   8.464,
+   9.166
+  ],
+  [
+   "miss_mm",
+   [
+    "k|body Y 0-60|B",
+    "hand",
+    "full",
+    11
+   ],
+   10.662,
+   11.985
+  ],
+  [
+   "miss_mm",
+   [
+    "k|body Y 0..400 5 keys|B",
+    "hand",
+    "full",
+    13
+   ],
+   13.224,
+   15.205
+  ],
+  [
+   "miss_mm",
+   [
+    "k|body Y 0-60 negated|B",
+    "hand",
+    "full",
+    11
+   ],
+   10.662,
+   11.985
+  ],
+  [
+   "miss_mm",
+   [
+    "k|body Y 0-300 + Blender key at 11|B",
+    "hand",
+    "full",
+    11
+   ],
+   10.054,
+   11.798
+  ],
+  [
+   "miss_mm",
+   [
+    "k|body Y 0-300 + Blender key at 11|B",
+    "hand",
+    "full",
+    6
+   ],
+   5.852,
+   6.383
+  ],
+  [
+   "miss_mm",
+   [
+    "k|body Y 0-60|L",
+    "hand",
+    "full",
+    11
+   ],
+   10.662,
+   11.986
+  ],
+  [
+   "miss_mm",
+   [
+    "k|body Y 0-60|L",
+    "hand",
+    "full",
+    6
+   ],
+   6.429,
+   7.066
+  ],
+  [
+   "miss_mm",
+   [
+    "k|body Y 0-400|L",
+    "hand",
+    "full",
+    6
+   ],
+   4.554,
+   5.355
+  ],
+  [
+   "miss_mm",
+   [
+    "k|body Y 0..400 5 keys|L",
+    "hand",
+    "full",
+    13
+   ],
+   13.114,
+   15.057
+  ],
+  [
+   "miss_mm",
+   [
+    "k|body Y 0-60 negated|L",
+    "hand",
+    "full",
+    11
+   ],
+   10.662,
+   11.986
+  ],
+  [
+   "miss_mm",
+   [
+    "k|body Y 0-300 + Blender key at 11|L",
+    "hand",
+    "full",
+    11
+   ],
+   10.054,
+   11.798
+  ],
+  [
+   "miss_mm",
+   [
+    "k|body Y 0-300 + Blender key at 11|L",
+    "hand",
+    "full",
+    6
+   ],
+   9.66,
+   10.827
+  ]
+ ],
+ "better_n": 521,
+ "clean_mesh": [
+  [
+   0.023960770704434253,
+   [
+    "fk_rand1",
+    "hand",
+    "full",
+    1
+   ]
+  ],
+  [
+   0.021129364540684037,
+   [
+    "fk_rand2",
+    "chest",
+    "full",
+    1
+   ]
+  ],
+  [
+   0.017739468603394926,
+   [
+    "rest",
+    "foot",
+    "full",
+    1
+   ]
+  ],
+  [
+   0.017206240954692475,
+   [
+    "fk_rand0",
+    "hips",
+    "full",
+    1
+   ]
+  ],
+  [
+   0.015445459212060086,
+   [
+    "fk_a",
+    "hand",
+    "1.0",
+    1
+   ]
+  ],
+  [
+   0.014573073713108897,
+   [
+    "fk_b",
+    "hand",
+    "1.0",
+    1
+   ]
+  ],
+  [
+   0.012027739103359636,
+   [
+    "fk_rand0",
+    "chest",
+    "full",
+    1
+   ]
+  ],
+  [
+   0.01153376797446981,
+   [
+    "rest",
+    "hips",
+    "full",
+    1
+   ]
+  ],
+  [
+   0.010192753506998997,
+   [
+    "fk_rand2",
+    "hand",
+    "1.0",
+    1
+   ]
+  ],
+  [
+   0.009830249837250449,
+   [
+    "fk_b",
+    "foot",
+    "full",
+    1
+   ]
+  ],
+  [
+   0.008649863957543857,
+   [
+    "fk_a",
+    "chest",
+    "full",
+    1
+   ]
+  ],
+  [
+   0.008009287739696447,
+   [
+    "fk_rand2",
+    "hand",
+    "0.1",
+    1
+   ]
+  ],
+  [
+   0.0078057628343231045,
+   [
+    "fk_rand0",
+    "hand",
+    "0.1",
+    1
+   ]
+  ],
+  [
+   0.007788747097947635,
+   [
+    "fk_b",
+    "hips",
+    "full",
+    1
+   ]
+  ],
+  [
+   0.007782971806591377,
+   [
+    "fk_rand1",
+    "chest",
+    "full",
+    1
+   ]
+  ],
+  [
+   0.007770580850774422,
+   [
+    "rest",
+    "hand",
+    "full",
+    1
+   ]
+  ],
+  [
+   0.0077632621469092555,
+   [
+    "fk_rand1",
+    "hand",
+    "0.1",
+    1
+   ]
+  ],
+  [
+   0.007721965630480554,
+   [
+    "rest",
+    "chest",
+    "full",
+    1
+   ]
+  ],
+  [
+   0.007721965630480554,
+   [
+    "fk_rand1",
+    "hips",
+    "full",
+    1
+   ]
+  ],
+  [
+   0.007712988008279353,
+   [
+    "rest",
+    "hand",
+    "1.0",
+    1
+   ]
+  ]
+ ]
+}

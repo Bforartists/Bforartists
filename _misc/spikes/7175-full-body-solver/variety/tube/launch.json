@@ -1,0 +1,6 @@
+{
+ "blend": "<work>/variety/tube/rig/T12.blend",
+ "map": "<work>/variety/tube/maps/T12.json",
+ "armature": "PLAIN ARMATURE T12",
+ "notes": "12-bone tapering tentacle (2 m) along +X at z=1. Try first: pin the base joint t01 (loc), drag the tip t12.tip around; then pin the tip and drag the root. Avoid: dragging the tip exactly along the chain axis from the straight pose (nothing moves), pulling beyond full length at a wide angle (tip stops short), both ends pinned on a straight chain (taut, nothing can move). Needs the share group map for an even bend (maps/T12__tentacle.json)."
+}

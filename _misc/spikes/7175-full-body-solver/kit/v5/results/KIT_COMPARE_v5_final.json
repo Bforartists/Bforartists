@@ -1,0 +1,106 @@
+{
+ "touch": {
+  "file": "touch_rig_touch.json",
+  "leaves": 5949,
+  "differing": 0,
+  "only_a": 0,
+  "only_b": 0,
+  "top": []
+ },
+ "pinned": {
+  "file": "pinned_rig_pinned.json",
+  "leaves": 4142,
+  "differing": 0,
+  "only_a": 0,
+  "only_b": 0,
+  "top": []
+ },
+ "keep": {
+  "file": "keep_rig_keep.json",
+  "leaves": 44,
+  "differing": 0,
+  "only_a": 0,
+  "only_b": 0,
+  "top": []
+ },
+ "memory": {
+  "file": "memory_rig_memory.json",
+  "leaves": 27,
+  "differing": 0,
+  "only_a": 0,
+  "only_b": 0,
+  "top": []
+ },
+ "touchkeys": {
+  "file": "touchkeys_touchkeys.json",
+  "leaves": 328,
+  "differing": 0,
+  "only_a": 0,
+  "only_b": 0,
+  "top": []
+ },
+ "dragkeys": {
+  "file": "dragkeys_dragkeys.json",
+  "leaves": 122,
+  "differing": 0,
+  "only_a": 0,
+  "only_b": 0,
+  "top": []
+ },
+ "repeat": {
+  "file": "repeat_repeat.json",
+  "leaves": 110,
+  "differing": 0,
+  "only_a": 0,
+  "only_b": 0,
+  "top": []
+ },
+ "fit": {
+  "file": "t1_t2_fit_shift_mesh.json",
+  "leaves": 1993,
+  "differing": 0,
+  "only_a": 0,
+  "only_b": 0,
+  "top": []
+ },
+ "hold": {
+  "file": "t4_foot_hold.json",
+  "leaves": 320,
+  "differing": 0,
+  "only_a": 0,
+  "only_b": 0,
+  "top": []
+ },
+ "roundtrip": {
+  "file": "t3_roundtrip.json",
+  "leaves": 375,
+  "differing": 0,
+  "only_a": 0,
+  "only_b": 0,
+  "top": []
+ },
+ "quatkeys": {
+  "file": "quatkeys_quatkeys.json",
+  "leaves": 192,
+  "differing": 0,
+  "only_a": 0,
+  "only_b": 0,
+  "top": []
+ },
+ "smalldrag": {
+  "file": "smalldrag_smalldrag.json",
+  "leaves": 120,
+  "differing": 0,
+  "only_a": 0,
+  "only_b": 0,
+  "top": []
+ },
+ "newcurve": {
+  "file": "newcurve_newcurve.json",
+  "leaves": 8,
+  "differing": 0,
+  "only_a": 0,
+  "only_b": 0,
+  "top": []
+ }
+}

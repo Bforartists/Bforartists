@@ -1,0 +1,1193 @@
+{
+ "kind": "plain",
+ "K": 1.0,
+ "height_m": 1.8539999276399612,
+ "code": "<work>/kit/v5_2/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "4e87e0521aa66481",
+ "reach": [
+  {
+   "pins": "hips pinned",
+   "limb_reach_mm": 590.8,
+   "fresh": [
+    {
+     "delta_mm": -60.0,
+     "miss_before_release_mm": 1.539,
+     "miss_solver_mm": 1.539,
+     "miss_after_release_mm": 1.539,
+     "participation": []
+    },
+    {
+     "delta_mm": -55.0,
+     "miss_before_release_mm": 1.491,
+     "miss_solver_mm": 1.491,
+     "miss_after_release_mm": 1.491,
+     "participation": []
+    },
+    {
+     "delta_mm": -50.0,
+     "miss_before_release_mm": 1.443,
+     "miss_solver_mm": 1.443,
+     "miss_after_release_mm": 1.443,
+     "participation": []
+    },
+    {
+     "delta_mm": -45.0,
+     "miss_before_release_mm": 1.395,
+     "miss_solver_mm": 1.395,
+     "miss_after_release_mm": 1.395,
+     "participation": []
+    },
+    {
+     "delta_mm": -40.0,
+     "miss_before_release_mm": 1.347,
+     "miss_solver_mm": 1.347,
+     "miss_after_release_mm": 1.347,
+     "participation": []
+    },
+    {
+     "delta_mm": -35.0,
+     "miss_before_release_mm": 1.296,
+     "miss_solver_mm": 1.296,
+     "miss_after_release_mm": 1.296,
+     "participation": []
+    },
+    {
+     "delta_mm": -30.0,
+     "miss_before_release_mm": 1.242,
+     "miss_solver_mm": 1.242,
+     "miss_after_release_mm": 1.242,
+     "participation": []
+    },
+    {
+     "delta_mm": -25.0,
+     "miss_before_release_mm": 1.18,
+     "miss_solver_mm": 1.18,
+     "miss_after_release_mm": 1.18,
+     "participation": []
+    },
+    {
+     "delta_mm": -20.0,
+     "miss_before_release_mm": 1.106,
+     "miss_solver_mm": 1.106,
+     "miss_after_release_mm": 1.106,
+     "participation": []
+    },
+    {
+     "delta_mm": -15.0,
+     "miss_before_release_mm": 1.016,
+     "miss_solver_mm": 1.016,
+     "miss_after_release_mm": 1.016,
+     "participation": []
+    },
+    {
+     "delta_mm": -10.0,
+     "miss_before_release_mm": 0.862,
+     "miss_solver_mm": 0.862,
+     "miss_after_release_mm": 0.862,
+     "participation": []
+    },
+    {
+     "delta_mm": -5.0,
+     "miss_before_release_mm": 0.516,
+     "miss_solver_mm": 0.516,
+     "miss_after_release_mm": 0.516,
+     "participation": []
+    },
+    {
+     "delta_mm": -0.0,
+     "miss_before_release_mm": 1.398,
+     "miss_solver_mm": 1.398,
+     "miss_after_release_mm": 1.399,
+     "participation": []
+    },
+    {
+     "delta_mm": 5.0,
+     "miss_before_release_mm": 1.716,
+     "miss_solver_mm": 1.716,
+     "miss_after_release_mm": 1.717,
+     "participation": [
+      0.638
+     ]
+    },
+    {
+     "delta_mm": 10.0,
+     "miss_before_release_mm": 0.239,
+     "miss_solver_mm": 0.239,
+     "miss_after_release_mm": 0.239,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 15.0,
+     "miss_before_release_mm": 0.177,
+     "miss_solver_mm": 0.177,
+     "miss_after_release_mm": 0.178,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 20.0,
+     "miss_before_release_mm": 0.286,
+     "miss_solver_mm": 0.286,
+     "miss_after_release_mm": 0.286,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 25.0,
+     "miss_before_release_mm": 0.471,
+     "miss_solver_mm": 0.471,
+     "miss_after_release_mm": 0.471,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 30.0,
+     "miss_before_release_mm": 0.682,
+     "miss_solver_mm": 0.682,
+     "miss_after_release_mm": 0.683,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 35.0,
+     "miss_before_release_mm": 0.913,
+     "miss_solver_mm": 0.913,
+     "miss_after_release_mm": 0.913,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 40.0,
+     "miss_before_release_mm": 1.159,
+     "miss_solver_mm": 1.159,
+     "miss_after_release_mm": 1.159,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 45.0,
+     "miss_before_release_mm": 1.423,
+     "miss_solver_mm": 1.423,
+     "miss_after_release_mm": 1.423,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 50.0,
+     "miss_before_release_mm": 1.706,
+     "miss_solver_mm": 1.706,
+     "miss_after_release_mm": 1.706,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 55.0,
+     "miss_before_release_mm": 2.012,
+     "miss_solver_mm": 2.012,
+     "miss_after_release_mm": 2.012,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 60.0,
+     "miss_before_release_mm": 2.342,
+     "miss_solver_mm": 2.342,
+     "miss_after_release_mm": 2.342,
+     "participation": [
+      1.0,
+      0.007
+     ]
+    },
+    {
+     "delta_mm": 65.0,
+     "miss_before_release_mm": 2.706,
+     "miss_solver_mm": 2.706,
+     "miss_after_release_mm": 2.707,
+     "participation": [
+      1.0,
+      0.033
+     ]
+    },
+    {
+     "delta_mm": 70.0,
+     "miss_before_release_mm": 3.106,
+     "miss_solver_mm": 3.106,
+     "miss_after_release_mm": 3.11,
+     "participation": [
+      1.0,
+      0.081,
+      0.003
+     ]
+    },
+    {
+     "delta_mm": 75.0,
+     "miss_before_release_mm": 3.551,
+     "miss_solver_mm": 3.551,
+     "miss_after_release_mm": 3.557,
+     "participation": [
+      1.0,
+      0.154,
+      0.012
+     ]
+    },
+    {
+     "delta_mm": 80.0,
+     "miss_before_release_mm": 4.046,
+     "miss_solver_mm": 4.046,
+     "miss_after_release_mm": 4.046,
+     "participation": [
+      1.0,
+      0.255,
+      0.026
+     ]
+    },
+    {
+     "delta_mm": 85.0,
+     "miss_before_release_mm": 4.533,
+     "miss_solver_mm": 4.533,
+     "miss_after_release_mm": 4.533,
+     "participation": [
+      1.0,
+      0.388,
+      0.044
+     ]
+    },
+    {
+     "delta_mm": 90.0,
+     "miss_before_release_mm": 4.453,
+     "miss_solver_mm": 4.453,
+     "miss_after_release_mm": 4.454,
+     "participation": [
+      1.0,
+      0.551,
+      0.067
+     ]
+    },
+    {
+     "delta_mm": 95.0,
+     "miss_before_release_mm": 3.605,
+     "miss_solver_mm": 3.605,
+     "miss_after_release_mm": 3.609,
+     "participation": [
+      1.0,
+      0.736,
+      0.094
+     ]
+    },
+    {
+     "delta_mm": 100.0,
+     "miss_before_release_mm": 3.465,
+     "miss_solver_mm": 3.465,
+     "miss_after_release_mm": 3.466,
+     "participation": [
+      1.0,
+      0.912,
+      0.124
+     ]
+    }
+   ],
+   "sweep": {
+    "target_mm": [
+     -59.5,
+     -57.5,
+     -55.5,
+     -53.5,
+     -51.5,
+     -49.5,
+     -47.5,
+     -45.5,
+     -43.5,
+     -41.5,
+     -39.5,
+     -37.5,
+     -35.5,
+     -33.5,
+     -31.5,
+     -29.5,
+     -27.5,
+     -25.5,
+     -23.5,
+     -21.5,
+     -19.5,
+     -17.5,
+     -15.5,
+     -13.5,
+     -11.5,
+     -9.5,
+     -7.5,
+     -5.5,
+     -3.5,
+     -1.5,
+     0.5,
+     2.5,
+     4.5,
+     6.5,
+     8.5,
+     10.5,
+     12.5,
+     14.5,
+     16.5,
+     18.5,
+     20.5,
+     22.5,
+     24.5,
+     26.5,
+     28.5,
+     30.5,
+     32.5,
+     34.5,
+     36.5,
+     38.5,
+     40.5,
+     42.5,
+     44.5,
+     46.5,
+     48.5,
+     50.5,
+     52.5,
+     54.5,
+     56.5,
+     58.5,
+     60.5,
+     62.5,
+     64.5,
+     66.5,
+     68.5,
+     70.5,
+     72.5,
+     74.5,
+     76.5,
+     78.5,
+     80.5,
+     82.5,
+     84.5,
+     86.5,
+     88.5,
+     90.5,
+     92.5,
+     94.5,
+     96.5,
+     98.5
+    ],
+    "hand_mm": [
+     -57.98,
+     -56.0,
+     -54.02,
+     -52.04,
+     -50.06,
+     -48.08,
+     -46.1,
+     -44.11,
+     -42.13,
+     -40.15,
+     -38.17,
+     -36.19,
+     -34.21,
+     -32.24,
+     -30.26,
+     -28.28,
+     -26.31,
+     -24.33,
+     -22.35,
+     -20.38,
+     -18.41,
+     -16.45,
+     -14.49,
+     -12.54,
+     -10.6,
+     -8.68,
+     -6.8,
+     -4.96,
+     -3.28,
+     -1.97,
+     -1.26,
+     -0.9,
+     0.96,
+     6.73,
+     8.71,
+     10.64,
+     12.57,
+     14.49,
+     16.41,
+     18.33,
+     20.25,
+     22.17,
+     24.08,
+     25.99,
+     27.9,
+     29.81,
+     31.72,
+     33.62,
+     35.53,
+     37.43,
+     39.32,
+     41.22,
+     43.11,
+     45.0,
+     46.88,
+     48.77,
+     50.65,
+     52.52,
+     54.39,
+     56.26,
+     58.12,
+     59.98,
+     61.83,
+     63.68,
+     65.52,
+     67.35,
+     69.18,
+     71.0,
+     72.81,
+     74.61,
+     76.41,
+     78.21,
+     80.02,
+     81.88,
+     83.89,
+     86.13,
+     88.52,
+     90.84,
+     93.0,
+     95.04
+    ],
+    "miss": [
+     1.53,
+     1.51,
+     1.49,
+     1.47,
+     1.46,
+     1.44,
+     1.42,
+     1.4,
+     1.38,
+     1.36,
+     1.34,
+     1.32,
+     1.3,
+     1.28,
+     1.26,
+     1.23,
+     1.21,
+     1.18,
+     1.16,
+     1.13,
+     1.1,
+     1.07,
+     1.03,
+     0.98,
+     0.92,
+     0.84,
+     0.73,
+     0.58,
+     0.3,
+     0.51,
+     1.77,
+     3.41,
+     3.54,
+     0.3,
+     0.28,
+     0.23,
+     0.19,
+     0.18,
+     0.19,
+     0.24,
+     0.3,
+     0.37,
+     0.45,
+     0.53,
+     0.62,
+     0.7,
+     0.79,
+     0.89,
+     0.98,
+     1.08,
+     1.18,
+     1.29,
+     1.39,
+     1.5,
+     1.62,
+     1.73,
+     1.85,
+     1.98,
+     2.11,
+     2.24,
+     2.38,
+     2.52,
+     2.67,
+     2.82,
+     2.98,
+     3.15,
+     3.32,
+     3.5,
+     3.69,
+     3.89,
+     4.1,
+     4.3,
+     4.49,
+     4.62,
+     4.61,
+     4.38,
+     3.99,
+     3.66,
+     3.5,
+     3.46
+    ],
+    "backwards_moves": 0,
+    "most_backwards_mm": 0.071,
+    "largest_forward_step_mm": 2.357,
+    "mouse_step_mm": 0.5,
+    "max_miss_mm": 4.64,
+    "pops": [
+     {
+      "move": 159,
+      "seg": null,
+      "mouse_mm": 0.5,
+      "jump_mm": 3.58,
+      "joint": "mixamorig:RightForeArm",
+      "deg": 1.37,
+      "deg_joint": "mixamorig:RightHand",
+      "stage": 2,
+      "part": [
+       0.64
+      ],
+      "miss_mm": 1.7
+     },
+     {
+      "move": 160,
+      "seg": null,
+      "mouse_mm": 0.5,
+      "jump_mm": 4.63,
+      "joint": "mixamorig:RightHand",
+      "deg": 2.77,
+      "deg_joint": "mixamorig:RightHand",
+      "stage": 2,
+      "part": [
+       0.746
+      ],
+      "miss_mm": 0.4
+     },
+     {
+      "move": 161,
+      "seg": null,
+      "mouse_mm": 0.5,
+      "jump_mm": 3.69,
+      "joint": "mixamorig:RightHand",
+      "deg": 2.36,
+      "deg_joint": "mixamorig:RightHand",
+      "stage": 2,
+      "part": [
+       0.84
+      ],
+      "miss_mm": 0.2
+     }
+    ]
+   }
+  },
+  {
+   "pins": "nothing pinned",
+   "limb_reach_mm": 590.8,
+   "fresh": [
+    {
+     "delta_mm": -60.0,
+     "miss_before_release_mm": 1.539,
+     "miss_solver_mm": 1.539,
+     "miss_after_release_mm": 1.539,
+     "participation": []
+    },
+    {
+     "delta_mm": -55.0,
+     "miss_before_release_mm": 1.491,
+     "miss_solver_mm": 1.491,
+     "miss_after_release_mm": 1.491,
+     "participation": []
+    },
+    {
+     "delta_mm": -50.0,
+     "miss_before_release_mm": 1.443,
+     "miss_solver_mm": 1.443,
+     "miss_after_release_mm": 1.443,
+     "participation": []
+    },
+    {
+     "delta_mm": -45.0,
+     "miss_before_release_mm": 1.395,
+     "miss_solver_mm": 1.395,
+     "miss_after_release_mm": 1.395,
+     "participation": []
+    },
+    {
+     "delta_mm": -40.0,
+     "miss_before_release_mm": 1.347,
+     "miss_solver_mm": 1.347,
+     "miss_after_release_mm": 1.347,
+     "participation": []
+    },
+    {
+     "delta_mm": -35.0,
+     "miss_before_release_mm": 1.296,
+     "miss_solver_mm": 1.296,
+     "miss_after_release_mm": 1.296,
+     "participation": []
+    },
+    {
+     "delta_mm": -30.0,
+     "miss_before_release_mm": 1.242,
+     "miss_solver_mm": 1.242,
+     "miss_after_release_mm": 1.242,
+     "participation": []
+    },
+    {
+     "delta_mm": -25.0,
+     "miss_before_release_mm": 1.18,
+     "miss_solver_mm": 1.18,
+     "miss_after_release_mm": 1.18,
+     "participation": []
+    },
+    {
+     "delta_mm": -20.0,
+     "miss_before_release_mm": 1.106,
+     "miss_solver_mm": 1.106,
+     "miss_after_release_mm": 1.106,
+     "participation": []
+    },
+    {
+     "delta_mm": -15.0,
+     "miss_before_release_mm": 1.016,
+     "miss_solver_mm": 1.016,
+     "miss_after_release_mm": 1.016,
+     "participation": []
+    },
+    {
+     "delta_mm": -10.0,
+     "miss_before_release_mm": 0.862,
+     "miss_solver_mm": 0.862,
+     "miss_after_release_mm": 0.862,
+     "participation": []
+    },
+    {
+     "delta_mm": -5.0,
+     "miss_before_release_mm": 0.516,
+     "miss_solver_mm": 0.516,
+     "miss_after_release_mm": 0.516,
+     "participation": []
+    },
+    {
+     "delta_mm": -0.0,
+     "miss_before_release_mm": 1.398,
+     "miss_solver_mm": 1.398,
+     "miss_after_release_mm": 1.399,
+     "participation": []
+    },
+    {
+     "delta_mm": 5.0,
+     "miss_before_release_mm": 1.716,
+     "miss_solver_mm": 1.716,
+     "miss_after_release_mm": 1.717,
+     "participation": [
+      0.638
+     ]
+    },
+    {
+     "delta_mm": 10.0,
+     "miss_before_release_mm": 0.239,
+     "miss_solver_mm": 0.239,
+     "miss_after_release_mm": 0.239,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 15.0,
+     "miss_before_release_mm": 0.177,
+     "miss_solver_mm": 0.177,
+     "miss_after_release_mm": 0.178,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 20.0,
+     "miss_before_release_mm": 0.286,
+     "miss_solver_mm": 0.286,
+     "miss_after_release_mm": 0.286,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 25.0,
+     "miss_before_release_mm": 0.471,
+     "miss_solver_mm": 0.471,
+     "miss_after_release_mm": 0.471,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 30.0,
+     "miss_before_release_mm": 0.682,
+     "miss_solver_mm": 0.682,
+     "miss_after_release_mm": 0.683,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 35.0,
+     "miss_before_release_mm": 0.913,
+     "miss_solver_mm": 0.913,
+     "miss_after_release_mm": 0.913,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 40.0,
+     "miss_before_release_mm": 1.159,
+     "miss_solver_mm": 1.159,
+     "miss_after_release_mm": 1.159,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 45.0,
+     "miss_before_release_mm": 1.423,
+     "miss_solver_mm": 1.423,
+     "miss_after_release_mm": 1.423,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 50.0,
+     "miss_before_release_mm": 1.706,
+     "miss_solver_mm": 1.706,
+     "miss_after_release_mm": 1.706,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 55.0,
+     "miss_before_release_mm": 2.012,
+     "miss_solver_mm": 2.012,
+     "miss_after_release_mm": 2.012,
+     "participation": [
+      1.0
+     ]
+    },
+    {
+     "delta_mm": 60.0,
+     "miss_before_release_mm": 2.342,
+     "miss_solver_mm": 2.342,
+     "miss_after_release_mm": 2.342,
+     "participation": [
+      1.0,
+      0.007
+     ]
+    },
+    {
+     "delta_mm": 65.0,
+     "miss_before_release_mm": 2.706,
+     "miss_solver_mm": 2.706,
+     "miss_after_release_mm": 2.707,
+     "participation": [
+      1.0,
+      0.033
+     ]
+    },
+    {
+     "delta_mm": 70.0,
+     "miss_before_release_mm": 3.105,
+     "miss_solver_mm": 3.105,
+     "miss_after_release_mm": 3.109,
+     "participation": [
+      1.0,
+      0.081,
+      0.003
+     ]
+    },
+    {
+     "delta_mm": 75.0,
+     "miss_before_release_mm": 3.55,
+     "miss_solver_mm": 3.55,
+     "miss_after_release_mm": 3.557,
+     "participation": [
+      1.0,
+      0.154,
+      0.012
+     ]
+    },
+    {
+     "delta_mm": 80.0,
+     "miss_before_release_mm": 4.044,
+     "miss_solver_mm": 4.044,
+     "miss_after_release_mm": 4.049,
+     "participation": [
+      1.0,
+      0.255,
+      0.026
+     ]
+    },
+    {
+     "delta_mm": 85.0,
+     "miss_before_release_mm": 4.53,
+     "miss_solver_mm": 4.53,
+     "miss_after_release_mm": 4.53,
+     "participation": [
+      1.0,
+      0.388,
+      0.044
+     ]
+    },
+    {
+     "delta_mm": 90.0,
+     "miss_before_release_mm": 4.451,
+     "miss_solver_mm": 4.451,
+     "miss_after_release_mm": 4.451,
+     "participation": [
+      1.0,
+      0.551,
+      0.067
+     ]
+    },
+    {
+     "delta_mm": 95.0,
+     "miss_before_release_mm": 3.605,
+     "miss_solver_mm": 3.605,
+     "miss_after_release_mm": 3.607,
+     "participation": [
+      1.0,
+      0.736,
+      0.094
+     ]
+    },
+    {
+     "delta_mm": 100.0,
+     "miss_before_release_mm": 3.465,
+     "miss_solver_mm": 3.465,
+     "miss_after_release_mm": 3.465,
+     "participation": [
+      1.0,
+      0.912,
+      0.124
+     ]
+    }
+   ],
+   "sweep": {
+    "target_mm": [
+     -59.5,
+     -57.5,
+     -55.5,
+     -53.5,
+     -51.5,
+     -49.5,
+     -47.5,
+     -45.5,
+     -43.5,
+     -41.5,
+     -39.5,
+     -37.5,
+     -35.5,
+     -33.5,
+     -31.5,
+     -29.5,
+     -27.5,
+     -25.5,
+     -23.5,
+     -21.5,
+     -19.5,
+     -17.5,
+     -15.5,
+     -13.5,
+     -11.5,
+     -9.5,
+     -7.5,
+     -5.5,
+     -3.5,
+     -1.5,
+     0.5,
+     2.5,
+     4.5,
+     6.5,
+     8.5,
+     10.5,
+     12.5,
+     14.5,
+     16.5,
+     18.5,
+     20.5,
+     22.5,
+     24.5,
+     26.5,
+     28.5,
+     30.5,
+     32.5,
+     34.5,
+     36.5,
+     38.5,
+     40.5,
+     42.5,
+     44.5,
+     46.5,
+     48.5,
+     50.5,
+     52.5,
+     54.5,
+     56.5,
+     58.5,
+     60.5,
+     62.5,
+     64.5,
+     66.5,
+     68.5,
+     70.5,
+     72.5,
+     74.5,
+     76.5,
+     78.5,
+     80.5,
+     82.5,
+     84.5,
+     86.5,
+     88.5,
+     90.5,
+     92.5,
+     94.5,
+     96.5,
+     98.5
+    ],
+    "hand_mm": [
+     -57.98,
+     -56.0,
+     -54.02,
+     -52.04,
+     -50.06,
+     -48.08,
+     -46.1,
+     -44.11,
+     -42.13,
+     -40.15,
+     -38.17,
+     -36.19,
+     -34.21,
+     -32.24,
+     -30.26,
+     -28.28,
+     -26.31,
+     -24.33,
+     -22.35,
+     -20.38,
+     -18.41,
+     -16.45,
+     -14.49,
+     -12.54,
+     -10.6,
+     -8.68,
+     -6.8,
+     -4.96,
+     -3.28,
+     -1.97,
+     -1.26,
+     -0.9,
+     0.96,
+     6.73,
+     8.71,
+     10.64,
+     12.57,
+     14.49,
+     16.41,
+     18.33,
+     20.25,
+     22.17,
+     24.08,
+     25.99,
+     27.9,
+     29.81,
+     31.72,
+     33.62,
+     35.53,
+     37.43,
+     39.32,
+     41.22,
+     43.11,
+     45.0,
+     46.88,
+     48.77,
+     50.65,
+     52.52,
+     54.39,
+     56.26,
+     58.12,
+     59.98,
+     61.83,
+     63.68,
+     65.52,
+     67.35,
+     69.18,
+     71.0,
+     72.81,
+     74.61,
+     76.41,
+     78.21,
+     80.02,
+     81.89,
+     83.9,
+     86.13,
+     88.52,
+     90.84,
+     93.0,
+     95.04
+    ],
+    "miss": [
+     1.53,
+     1.51,
+     1.49,
+     1.47,
+     1.46,
+     1.44,
+     1.42,
+     1.4,
+     1.38,
+     1.36,
+     1.34,
+     1.32,
+     1.3,
+     1.28,
+     1.26,
+     1.23,
+     1.21,
+     1.18,
+     1.16,
+     1.13,
+     1.1,
+     1.07,
+     1.03,
+     0.98,
+     0.92,
+     0.84,
+     0.73,
+     0.58,
+     0.3,
+     0.51,
+     1.77,
+     3.41,
+     3.54,
+     0.3,
+     0.28,
+     0.23,
+     0.19,
+     0.18,
+     0.19,
+     0.24,
+     0.3,
+     0.37,
+     0.45,
+     0.53,
+     0.62,
+     0.7,
+     0.79,
+     0.89,
+     0.98,
+     1.08,
+     1.18,
+     1.29,
+     1.39,
+     1.5,
+     1.62,
+     1.73,
+     1.85,
+     1.98,
+     2.11,
+     2.24,
+     2.38,
+     2.52,
+     2.67,
+     2.82,
+     2.98,
+     3.15,
+     3.32,
+     3.5,
+     3.69,
+     3.89,
+     4.09,
+     4.3,
+     4.49,
+     4.62,
+     4.61,
+     4.37,
+     3.98,
+     3.66,
+     3.5,
+     3.46
+    ],
+    "backwards_moves": 0,
+    "most_backwards_mm": 0.071,
+    "largest_forward_step_mm": 2.357,
+    "mouse_step_mm": 0.5,
+    "max_miss_mm": 4.64,
+    "pops": [
+     {
+      "move": 159,
+      "seg": null,
+      "mouse_mm": 0.5,
+      "jump_mm": 3.58,
+      "joint": "mixamorig:RightForeArm",
+      "deg": 1.37,
+      "deg_joint": "mixamorig:RightHand",
+      "stage": 2,
+      "part": [
+       0.64
+      ],
+      "miss_mm": 1.7
+     },
+     {
+      "move": 160,
+      "seg": null,
+      "mouse_mm": 0.5,
+      "jump_mm": 4.63,
+      "joint": "mixamorig:RightHand",
+      "deg": 2.77,
+      "deg_joint": "mixamorig:RightHand",
+      "stage": 2,
+      "part": [
+       0.746
+      ],
+      "miss_mm": 0.4
+     },
+     {
+      "move": 161,
+      "seg": null,
+      "mouse_mm": 0.5,
+      "jump_mm": 3.69,
+      "joint": "mixamorig:RightHand",
+      "deg": 2.36,
+      "deg_joint": "mixamorig:RightHand",
+      "stage": 2,
+      "part": [
+       0.84
+      ],
+      "miss_mm": 0.2
+     }
+    ]
+   }
+  }
+ ],
+ "seconds": {
+  "reach": 32.1
+ }
+}

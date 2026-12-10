@@ -1,0 +1,30 @@
+75c75,76
+<                  hold_when_dragged=False, share_groups=(), share_w=300.0, swivel_chains=(), swivel_w=100.0, reach_chains=(), **over):
+---
+>                  hold_when_dragged=False, share_groups=(), share_w=300.0, swivel_chains=(), swivel_w=100.0, reach_chains=(),
+>                  frozen_joints=(), frozen_root=False, pos_spring=None, damp=None, **over):   # REVIEW-COPY: 4 new arguments
+115a117,121
+>         # REVIEW-COPY: frozen joints (rotation columns not solved), frozen root translation, per joint world position springs to the press pose,
+>         # per column damping weights of the Levenberg-Marquardt step (default: identity, as the kit)
+>         self.frozen_joints = [int(j) for j in frozen_joints]; self.frozen_root = bool(frozen_root)
+>         self.pos_spring = None if pos_spring is None else np.asarray(pos_spring, float)
+>         self.damp = np.ones(self.ndof) if damp is None else np.asarray(damp, float)
+392a399
+>             if sidx.size: c += float(np.sum(swv * np.sum((P[sidx] - ref.P[sidx]) ** 2, 1)))     # REVIEW-COPY
+402a410,413
+>         # REVIEW-COPY: springs on every joint with weight > 0, except pinned joints and the dragged joint
+>         sidx = np.zeros(0, int); swv = np.zeros(0)
+>         if self.pos_spring is not None:
+>             sidx = np.array([j for j in range(S.N) if self.pos_spring[j] > 0 and j not in pinned_j and j != dj_drag], int); swv = self.pos_spring[sidx]
+441a453,455
+>             if sidx.size:   # REVIEW-COPY: spring rows
+>                 sq = np.sqrt(swv)
+>                 Jw = np.vstack([Jw, self._jac(P, W, sidx) * np.repeat(sq, 3)[:, None]]); ew = np.concatenate([ew, ((ref.P[sidx] - P[sidx]) * sq[:, None]).reshape(-1)])
+442a457,459
+>             if self.frozen_root: free[:3] = False            # REVIEW-COPY
+>             for jf in self.frozen_joints:                     # REVIEW-COPY
+>                 c0f, kkf = self.jcol[jf]; free[c0f:c0f + kkf] = False
+445c462
+<                 A = Jf.T @ Jf + lam * np.eye(nd); b = Jf.T @ ew
+---
+>                 A = Jf.T @ Jf + lam * np.diag(self.damp); b = Jf.T @ ew        # REVIEW-COPY: per column damping (kit: identity)

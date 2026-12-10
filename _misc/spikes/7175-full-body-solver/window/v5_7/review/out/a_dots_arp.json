@@ -1,0 +1,241 @@
+{
+ "kind": "arp",
+ "joints": 26,
+ "height_m": 1.7879999428987503,
+ "views": {
+  "fill 0.75 yaw 0": {
+   "nn_px_median": 33.3,
+   "nn_px_min": 0.0,
+   "under_36px": 14,
+   "under_18px": 8,
+   "closest": [
+    [
+     "hips",
+     "spine1",
+     0.0
+    ],
+    [
+     "spine1",
+     "hips",
+     0.0
+    ],
+    [
+     "toe_R",
+     "toe_end_R",
+     9.6
+    ],
+    [
+     "toe_end_R",
+     "toe_R",
+     9.6
+    ],
+    [
+     "toe_end_L",
+     "toe_L",
+     9.6
+    ],
+    [
+     "toe_L",
+     "toe_end_L",
+     9.6
+    ]
+   ],
+   "px_per_100mm": 37.5
+  },
+  "fill 0.75 yaw 28": {
+   "nn_px_median": 33.6,
+   "nn_px_min": 0.0,
+   "under_36px": 14,
+   "under_18px": 8,
+   "closest": [
+    [
+     "hips",
+     "spine1",
+     0.0
+    ],
+    [
+     "spine1",
+     "hips",
+     0.0
+    ],
+    [
+     "clav_L",
+     "clav_R",
+     13.4
+    ],
+    [
+     "clav_R",
+     "clav_L",
+     13.4
+    ],
+    [
+     "toe_end_L",
+     "toe_L",
+     17.5
+    ],
+    [
+     "toe_L",
+     "toe_end_L",
+     17.5
+    ]
+   ],
+   "px_per_100mm": 37.5
+  },
+  "fill 0.75 yaw 90": {
+   "nn_px_median": 8.1,
+   "nn_px_min": 0.0,
+   "under_36px": 25,
+   "under_18px": 16,
+   "closest": [
+    [
+     "hips",
+     "spine1",
+     0.0
+    ],
+    [
+     "spine1",
+     "hips",
+     0.0
+    ],
+    [
+     "clav_L",
+     "clav_R",
+     0.2
+    ],
+    [
+     "clav_R",
+     "clav_L",
+     0.2
+    ],
+    [
+     "hand_R",
+     "hand_end_R",
+     0.6
+    ],
+    [
+     "hand_end_R",
+     "hand_R",
+     0.6
+    ]
+   ],
+   "px_per_100mm": 37.8
+  },
+  "fill 1.50 yaw 0": {
+   "nn_px_median": 67.8,
+   "nn_px_min": 0.0,
+   "under_36px": 8,
+   "under_18px": 2,
+   "closest": [
+    [
+     "hips",
+     "spine1",
+     0.0
+    ],
+    [
+     "spine1",
+     "hips",
+     0.0
+    ],
+    [
+     "clav_L",
+     "clav_R",
+     30.6
+    ],
+    [
+     "clav_R",
+     "clav_L",
+     30.6
+    ],
+    [
+     "toe_R",
+     "toe_end_R",
+     32.1
+    ],
+    [
+     "toe_end_R",
+     "toe_R",
+     32.1
+    ]
+   ],
+   "px_per_100mm": 74.8
+  },
+  "fill 1.50 yaw 28": {
+   "nn_px_median": 76.8,
+   "nn_px_min": 0.0,
+   "under_36px": 4,
+   "under_18px": 2,
+   "closest": [
+    [
+     "hips",
+     "spine1",
+     0.0
+    ],
+    [
+     "spine1",
+     "hips",
+     0.0
+    ],
+    [
+     "clav_L",
+     "clav_R",
+     27.1
+    ],
+    [
+     "clav_R",
+     "clav_L",
+     27.1
+    ],
+    [
+     "neck",
+     "clav_L",
+     39.0
+    ],
+    [
+     "toe_end_L",
+     "toe_L",
+     42.2
+    ]
+   ],
+   "px_per_100mm": 75.0
+  },
+  "fill 1.50 yaw 90": {
+   "nn_px_median": 17.9,
+   "nn_px_min": 0.0,
+   "under_36px": 15,
+   "under_18px": 14,
+   "closest": [
+    [
+     "hips",
+     "spine1",
+     0.0
+    ],
+    [
+     "spine1",
+     "hips",
+     0.0
+    ],
+    [
+     "clav_L",
+     "clav_R",
+     2.3
+    ],
+    [
+     "clav_R",
+     "clav_L",
+     2.3
+    ],
+    [
+     "hand_R",
+     "hand_end_R",
+     2.4
+    ],
+    [
+     "hand_end_R",
+     "hand_R",
+     2.4
+    ]
+   ],
+   "px_per_100mm": 76.0
+  }
+ }
+}

@@ -1,0 +1,76 @@
+{
+ "name": "mixamo",
+ "steps": {
+  "joint_drag_undo": {
+   "joint": "toe_end_L",
+   "moved_mm": 150.0,
+   "first_step_mm": 4.5,
+   "root_slip_mm": 0.0,
+   "channels_after_undo_diff": 0.0
+  },
+  "skin_drag_modes": {
+   "hand_L auto": {
+    "kind": "rot",
+    "turned_deg": 21.1,
+    "pops": 0,
+    "root_moved_mm": 0.02,
+    "max_joint_moved_mm": 96.5
+   },
+   "hand_L twist": {
+    "kind": "rot",
+    "turned_deg": -0.0,
+    "pops": 0,
+    "root_moved_mm": 0.0,
+    "max_joint_moved_mm": 0.0
+   },
+   "hand_L trackball": {
+    "kind": "rot",
+    "turned_deg": 24.7,
+    "pops": 0,
+    "root_moved_mm": 0.0,
+    "max_joint_moved_mm": 36.4
+   }
+  },
+  "ranged_pin_hold_remove": {
+   "pinned": "hand_L",
+   "slide_before_mm": 0.0,
+   "offer": {
+    "kind": "ik",
+    "blocked": null,
+    "word": "arm",
+    "auto_held": "IK"
+   },
+   "method_used": "IK",
+   "message": "hand_L: held by the rig's IK control Ctrl_Hand_IK_Left (two keys per range)",
+   "slide_after_mm": 0.04,
+   "outside_range_pm4_change_mm": 0.0,
+   "end_steps_mm": [
+    0.0,
+    29.4,
+    65.7,
+    68.0,
+    36.4,
+    8.4,
+    6.3
+   ],
+   "anim_end_steps_mm": [
+    0.0,
+    29.4,
+    65.7,
+    68.0,
+    36.4,
+    8.4,
+    6.3
+   ],
+   "per_after_apply": {
+    "hand_L": [
+     "IK",
+     "hand_L: held by the rig's IK control Ctrl_Hand_IK_Left (two keys per range)"
+    ]
+   },
+   "curves_differing_after_remove": 0,
+   "differing": [],
+   "holder_objects_left": 0
+  }
+ }
+}

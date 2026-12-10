@@ -1,0 +1,194 @@
+{
+ "rows": [
+  {
+   "kind": "euler",
+   "interp": "BEZIER",
+   "control": "head",
+   "frame": 13,
+   "after": {
+    "1": {
+     "mesh_mm_max_over_frames": 0.0,
+     "worst_frame": 1,
+     "channel_change_max": 0.0,
+     "new_curves": 0,
+     "keys_added": 0,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    },
+    "10": {
+     "mesh_mm_max_over_frames": 0.0,
+     "worst_frame": 1,
+     "channel_change_max": 0.0,
+     "new_curves": 0,
+     "keys_added": 0,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    },
+    "50": {
+     "mesh_mm_max_over_frames": 0.0,
+     "worst_frame": 1,
+     "channel_change_max": 0.0,
+     "new_curves": 0,
+     "keys_added": 0,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    }
+   }
+  },
+  {
+   "kind": "quat",
+   "interp": "BEZIER",
+   "control": "upper_arm_fk.R",
+   "frame": 13,
+   "after": {
+    "1": {
+     "mesh_mm_max_over_frames": 0.0,
+     "worst_frame": 1,
+     "channel_change_max": 0.0,
+     "new_curves": 0,
+     "keys_added": 0,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    },
+    "10": {
+     "mesh_mm_max_over_frames": 0.0,
+     "worst_frame": 1,
+     "channel_change_max": 0.0,
+     "new_curves": 0,
+     "keys_added": 0,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    },
+    "50": {
+     "mesh_mm_max_over_frames": 0.0,
+     "worst_frame": 1,
+     "channel_change_max": 0.0,
+     "new_curves": 0,
+     "keys_added": 0,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    }
+   }
+  },
+  {
+   "kind": "axis",
+   "interp": "BEZIER",
+   "control": "upper_arm_fk.R",
+   "frame": 13,
+   "after": {
+    "1": {
+     "mesh_mm_max_over_frames": 0.0,
+     "worst_frame": 1,
+     "channel_change_max": 0.0,
+     "new_curves": 0,
+     "keys_added": 0,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    },
+    "10": {
+     "mesh_mm_max_over_frames": 0.0,
+     "worst_frame": 1,
+     "channel_change_max": 0.0,
+     "new_curves": 0,
+     "keys_added": 0,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    },
+    "50": {
+     "mesh_mm_max_over_frames": 0.0,
+     "worst_frame": 1,
+     "channel_change_max": 0.0,
+     "new_curves": 0,
+     "keys_added": 0,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    }
+   }
+  },
+  {
+   "kind": "quat",
+   "interp": "LINEAR",
+   "control": "upper_arm_fk.R",
+   "frame": 13,
+   "after": {
+    "1": {
+     "mesh_mm_max_over_frames": 0.0,
+     "worst_frame": 1,
+     "channel_change_max": 0.0,
+     "new_curves": 0,
+     "keys_added": 0,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    },
+    "10": {
+     "mesh_mm_max_over_frames": 0.0,
+     "worst_frame": 1,
+     "channel_change_max": 0.0,
+     "new_curves": 0,
+     "keys_added": 0,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    },
+    "50": {
+     "mesh_mm_max_over_frames": 0.0,
+     "worst_frame": 1,
+     "channel_change_max": 0.0,
+     "new_curves": 0,
+     "keys_added": 0,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    }
+   }
+  },
+  {
+   "kind": "static",
+   "interp": null,
+   "control": null,
+   "frame": 13,
+   "after": {
+    "1": {
+     "mesh_mm_max_over_frames": 0.0,
+     "worst_frame": 1,
+     "channel_change_max": 0.0,
+     "new_curves": 0,
+     "keys_added": 0,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    },
+    "10": {
+     "mesh_mm_max_over_frames": 0.0,
+     "worst_frame": 1,
+     "channel_change_max": 0.0,
+     "new_curves": 0,
+     "keys_added": 0,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    },
+    "50": {
+     "mesh_mm_max_over_frames": 0.0,
+     "worst_frame": 1,
+     "channel_change_max": 0.0,
+     "new_curves": 0,
+     "keys_added": 0,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    }
+   }
+  }
+ ],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rigify__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/kit/v5/code",
+  "puppet_py_sha256": "13c8e7767b6ec2d433459285213e1748b3f75ede334f813957f88e6464219c55",
+  "rig_tests_py_sha256": "cec5f6c0cf0dabb9098d145671dddbfdedb93bd442b673b36931a34501385792",
+  "map": "rigify__biped_light.json",
+  "map_sha256": "97485f04cf8b9aefe45c513045801525a7068e58c2b9158266b2ec7ed7037d51",
+  "options": {},
+  "preset": "puppet",
+  "write_has_relative_mode": true
+ }
+}

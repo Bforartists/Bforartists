@@ -1,0 +1,130 @@
+{
+ "kind": "rigify",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "code": "<work>/kit/v5_2/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "4e87e0521aa66481",
+ "revisit": [
+  {
+   "case": "head | 2 pins feet",
+   "path": "erratic",
+   "i": 20,
+   "j": 199,
+   "worst": [
+    [
+     "hand_end_R",
+     21.42
+    ],
+    [
+     "hand_R",
+     19.31
+    ],
+    [
+     "hand_end_L",
+     18.17
+    ],
+    [
+     "hand_L",
+     16.06
+    ],
+    [
+     "farm_R",
+     13.36
+    ]
+   ],
+   "swivel": {
+    "Right elbow swivel deg": 1.06,
+    "Right knee swivel deg": 0.57,
+    "Left elbow swivel deg": 1.07,
+    "Left knee swivel deg": 0.37
+   },
+   "target_same_mm": 0.0,
+   "miss_i": 178.3,
+   "miss_j": 176.65,
+   "stage_i": 4,
+   "stage_j": 4
+  },
+  {
+   "case": "head | 2 pins feet",
+   "path": "erratic",
+   "i": 20,
+   "j": 299,
+   "worst": [
+    [
+     "hand_end_R",
+     120.59
+    ],
+    [
+     "hand_R",
+     110.67
+    ],
+    [
+     "hand_end_L",
+     101.86
+    ],
+    [
+     "hand_L",
+     92.37
+    ],
+    [
+     "farm_R",
+     83.63
+    ]
+   ],
+   "swivel": {
+    "Right elbow swivel deg": 6.76,
+    "Right knee swivel deg": 13.91,
+    "Left elbow swivel deg": 6.82,
+    "Left knee swivel deg": 3.38
+   },
+   "target_same_mm": 0.0,
+   "miss_i": 178.3,
+   "miss_j": 170.19,
+   "stage_i": 4,
+   "stage_j": 4
+  },
+  {
+   "case": "head | 2 pins feet",
+   "path": "erratic",
+   "i": 20,
+   "j": 399,
+   "worst": [
+    [
+     "hand_end_R",
+     21.84
+    ],
+    [
+     "hand_R",
+     19.65
+    ],
+    [
+     "hand_end_L",
+     18.87
+    ],
+    [
+     "hand_L",
+     16.68
+    ],
+    [
+     "farm_R",
+     13.53
+    ]
+   ],
+   "swivel": {
+    "Right elbow swivel deg": 0.81,
+    "Right knee swivel deg": 0.34,
+    "Left elbow swivel deg": 0.82,
+    "Left knee swivel deg": 0.27
+   },
+   "target_same_mm": 0.0,
+   "miss_i": 178.3,
+   "miss_j": 176.75,
+   "stage_i": 4,
+   "stage_j": 4
+  }
+ ],
+ "seconds": {
+  "revisit": 10.4
+ }
+}

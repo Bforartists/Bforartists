@@ -1,0 +1,75 @@
+{
+ "kind": "rigify",
+ "undo_with_autokey": {
+  "keys_per_state": [
+   0,
+   0,
+   90,
+   180
+  ],
+  "checks": [
+   {
+    "op": "undo",
+    "frame_now": 1,
+    "frame_expected": 1,
+    "keys": [
+     90,
+     90
+    ],
+    "pins": {
+     "mm": 0.0,
+     "differs": []
+    },
+    "pose_abs": 0.0
+   },
+   {
+    "op": "undo",
+    "frame_now": 1,
+    "frame_expected": 1,
+    "keys": [
+     0,
+     0
+    ],
+    "pins": {
+     "mm": 0.0,
+     "differs": []
+    },
+    "pose_abs": 0.0
+   },
+   {
+    "op": "redo",
+    "frame_now": 1,
+    "frame_expected": 1,
+    "keys": [
+     90,
+     90
+    ],
+    "pins": {
+     "mm": 0.0,
+     "differs": []
+    },
+    "pose_abs": 0.0
+   },
+   {
+    "op": "redo",
+    "frame_now": 20,
+    "frame_expected": 20,
+    "keys": [
+     180,
+     180
+    ],
+    "pins": {
+     "mm": 0.0,
+     "differs": []
+    },
+    "pose_abs": 0.0
+   }
+  ]
+ },
+ "frame_change": {
+  "pin_vs_rig_on_frame1_mm": 157.82681568692396,
+  "foot_moved_by_hand_drag_on_frame1_mm": 157.82303066262693,
+  "biggest_frame_mm": 192.63810912402755,
+  "keys_after": 267
+ }
+}

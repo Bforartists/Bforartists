@@ -1,0 +1,285 @@
+{
+ "memory": [
+  {
+   "mode": "IK",
+   "edit": "no edit",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": true,
+   "touch_rig_mm": 0.0,
+   "touch_mesh_mm": 0.0
+  },
+  {
+   "mode": "IK",
+   "edit": "Ctrl_Foot_01_Left turned X 20",
+   "edit_moved_rig_mm": 139.08908081054688,
+   "remembered_pose_used": false,
+   "touch_rig_mm": 0.0,
+   "touch_mesh_mm": 0.0
+  },
+  {
+   "mode": "IK",
+   "edit": "Ctrl_FootRoll_Cursor_Left moved forward 50 mm",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": true,
+   "touch_rig_mm": 0.0,
+   "touch_mesh_mm": 0.0
+  },
+  {
+   "mode": "IK",
+   "edit": "Ctrl_FootRoll_Cursor_Left moved sideways 50 mm",
+   "edit_moved_rig_mm": 25.3544921875,
+   "remembered_pose_used": false,
+   "touch_rig_mm": 0.0,
+   "touch_mesh_mm": 0.0
+  },
+  {
+   "mode": "IK",
+   "edit": "Ctrl_Master moved 0.2 m",
+   "edit_moved_rig_mm": 200.01983642578125,
+   "remembered_pose_used": false,
+   "touch_rig_mm": 0.0,
+   "touch_mesh_mm": 0.0
+  },
+  {
+   "mode": "IK",
+   "edit": "leg switches set to 0.5",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": false,
+   "touch_rig_mm": 0.0,
+   "touch_mesh_mm": 0.0
+  },
+  {
+   "mode": "IK",
+   "edit": "Ctrl_Hand_IK_Left moved 0.1 m (written control, other arm)",
+   "edit_moved_rig_mm": 98.08035278320312,
+   "remembered_pose_used": false,
+   "touch_rig_mm": 0.0,
+   "touch_mesh_mm": 0.0
+  },
+  {
+   "mode": "IK",
+   "edit": "Ctrl_Arm_FK_Left turned Z 30 (FK control of an IK arm)",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": true,
+   "touch_rig_mm": 0.0,
+   "touch_mesh_mm": 0.0
+  },
+  {
+   "mode": "FK",
+   "edit": "no edit",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": true,
+   "touch_rig_mm": 0.0,
+   "touch_mesh_mm": 0.0
+  },
+  {
+   "mode": "FK",
+   "edit": "Ctrl_Foot_01_Left turned X 20",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": true,
+   "touch_rig_mm": 0.0,
+   "touch_mesh_mm": 0.0
+  },
+  {
+   "mode": "FK",
+   "edit": "Ctrl_FootRoll_Cursor_Left moved forward 50 mm",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": true,
+   "touch_rig_mm": 0.0,
+   "touch_mesh_mm": 0.0
+  },
+  {
+   "mode": "FK",
+   "edit": "Ctrl_FootRoll_Cursor_Left moved sideways 50 mm",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": true,
+   "touch_rig_mm": 0.0,
+   "touch_mesh_mm": 0.0
+  },
+  {
+   "mode": "FK",
+   "edit": "Ctrl_Master moved 0.2 m",
+   "edit_moved_rig_mm": 200.00076293945312,
+   "remembered_pose_used": false,
+   "touch_rig_mm": 0.0,
+   "touch_mesh_mm": 0.0
+  },
+  {
+   "mode": "FK",
+   "edit": "leg switches set to 0.5",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": false,
+   "touch_rig_mm": 0.0,
+   "touch_mesh_mm": 0.0
+  },
+  {
+   "mode": "FK",
+   "edit": "Ctrl_Hand_IK_Left moved 0.1 m (written control, other arm)",
+   "edit_moved_rig_mm": 0.0,
+   "remembered_pose_used": true,
+   "touch_rig_mm": 0.0,
+   "touch_mesh_mm": 0.0
+  },
+  {
+   "mode": "FK",
+   "edit": "Ctrl_Arm_FK_Left turned Z 30 (FK control of an IK arm)",
+   "edit_moved_rig_mm": 305.419921875,
+   "remembered_pose_used": false,
+   "touch_rig_mm": 0.0,
+   "touch_mesh_mm": 0.0
+  }
+ ],
+ "flip": [
+  {
+   "case": "FK rest -> write ik",
+   "write_mode": "ik",
+   "switches_flipped": 4,
+   "rig_mm": 0.08115681260824203,
+   "mesh_mm": 0.07223457629199068,
+   "worst_joint_turn": [
+    "hips",
+    0.0
+   ],
+   "clamp": null
+  },
+  {
+   "case": "FK elbow natural 40 -> ik",
+   "write_mode": "ik",
+   "switches_flipped": 4,
+   "rig_mm": 0.08115681260824203,
+   "mesh_mm": 0.09960409204701828,
+   "worst_joint_turn": [
+    "hips",
+    0.0
+   ],
+   "clamp": null
+  },
+  {
+   "case": "FK elbow natural 40 + forearm twist Y 60 -> ik",
+   "write_mode": "ik",
+   "switches_flipped": 4,
+   "rig_mm": 23.51884651184082,
+   "mesh_mm": 94.7109552954619,
+   "worst_joint_turn": [
+    "farm_R",
+    60.1
+   ],
+   "clamp": null
+  },
+  {
+   "case": "FK elbow back-bent 25 -> ik",
+   "write_mode": "ik",
+   "switches_flipped": 4,
+   "rig_mm": 102.37897491455078,
+   "mesh_mm": 139.97443877860843,
+   "worst_joint_turn": [
+    "farm_R",
+    18.8
+   ],
+   "clamp": null
+  },
+  {
+   "case": "FK knee natural 40 -> ik",
+   "write_mode": "ik",
+   "switches_flipped": 4,
+   "rig_mm": 0.10224731266498566,
+   "mesh_mm": 0.09348759308552537,
+   "worst_joint_turn": [
+    "hips",
+    0.0
+   ],
+   "clamp": null
+  },
+  {
+   "case": "FK knee back-bent 20 -> ik",
+   "write_mode": "ik",
+   "switches_flipped": 4,
+   "rig_mm": 136.1672821044922,
+   "mesh_mm": 135.96562694114863,
+   "worst_joint_turn": [
+    "shin_L",
+    14.6
+   ],
+   "clamp": null
+  },
+  {
+   "case": "FK wrist turned X 30 -> ik",
+   "write_mode": "ik",
+   "switches_flipped": 4,
+   "rig_mm": 0.08115681260824203,
+   "mesh_mm": 0.07223457629199068,
+   "worst_joint_turn": [
+    "hips",
+    0.0
+   ],
+   "clamp": null
+  },
+  {
+   "case": "IK rest -> write fk",
+   "write_mode": "fk",
+   "switches_flipped": 4,
+   "rig_mm": 0.08106495440006256,
+   "mesh_mm": 0.07213884876663432,
+   "worst_joint_turn": [
+    "hips",
+    0.0
+   ],
+   "clamp": null
+  },
+  {
+   "case": "IK hand moved, elbow bent -> fk",
+   "write_mode": "fk",
+   "switches_flipped": 4,
+   "rig_mm": 0.08416716754436493,
+   "mesh_mm": 0.1168311410449076,
+   "worst_joint_turn": [
+    "hips",
+    0.0
+   ],
+   "clamp": null
+  },
+  {
+   "case": "IK arm pole in front (elbow forward) -> fk",
+   "write_mode": "fk",
+   "switches_flipped": 4,
+   "rig_mm": 166.37733459472656,
+   "mesh_mm": 272.544428197803,
+   "worst_joint_turn": [
+    "hand_R",
+    83.0
+   ],
+   "clamp": null
+  },
+  {
+   "case": "IK foot roll used -> fk",
+   "write_mode": "fk",
+   "switches_flipped": 4,
+   "rig_mm": 0.08161439001560211,
+   "mesh_mm": 0.07273779643836834,
+   "worst_joint_turn": [
+    "hips",
+    0.0
+   ],
+   "clamp": null
+  },
+  {
+   "case": "IK foot target pulled down 148 mm (gap) -> fk",
+   "write_mode": "fk",
+   "switches_flipped": 4,
+   "rig_mm": 0.08114079385995865,
+   "mesh_mm": 0.07264908359909183,
+   "worst_joint_turn": [
+    "hips",
+    0.0
+   ],
+   "clamp": null
+  }
+ ],
+ "_info": {
+  "code_dir": "<work>/kit/v4_1/code",
+  "puppet_py_sha256": "e52bbbcf2d1574c9c624b550f8ebc72486aacbbc39307dfe9d01fd2d73a47e54",
+  "map": "mixamo_best.json",
+  "map_sha256": "8fcf1e727bdd648721a6fff42e1f4c90fa302ef0ed3021adcc957ad2093b346c",
+  "blender": "5.4.0 Alpha"
+ }
+}

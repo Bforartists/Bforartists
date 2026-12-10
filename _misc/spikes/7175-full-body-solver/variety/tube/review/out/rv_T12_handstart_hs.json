@@ -1,0 +1,29 @@
+{
+ "subject": "T12",
+ "map": "T12",
+ "solver_section": {},
+ "skw": {},
+ "env": null,
+ "code": "<work>/kit/v5_3/code",
+ "tests": {
+  "handstart": {
+   "press_read_loss_mm": 0.0002,
+   "touch_mesh_mm": 0.0,
+   "target_dist_from_root_over_L": 1.051,
+   "tip_dist_after_over_L": 0.998,
+   "drag_miss": 105.12,
+   "first_frame_jump": 0.0,
+   "pops": 0,
+   "pop_max": 0.0,
+   "slip": 1.071,
+   "root_loc_after": [
+    0.0503,
+    -0.079,
+    0.03
+   ]
+  }
+ },
+ "seconds": {
+  "handstart": 0.6
+ }
+}

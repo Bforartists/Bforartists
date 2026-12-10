@@ -1,0 +1,210 @@
+{
+ "kind": "rigify",
+ "method": "KEYS",
+ "tag": "rigify_ik_KEYS",
+ "build_s": 5.6,
+ "contacts": [
+  [
+   "foot_L",
+   "loc",
+   1,
+   12,
+   "KEYS"
+  ],
+  [
+   "foot_R",
+   "loc",
+   10,
+   22,
+   "KEYS"
+  ]
+ ],
+ "rebuild_ms": 1137.7,
+ "rebuild_frames": 35,
+ "rebuild_report": {
+  "solve_ms_mean": 24.425297142962727,
+  "keys": 896,
+  "controls": 8,
+  "miss": {
+   "foot_R": {
+    "max_mm": 0.002559906733792155,
+    "frames": []
+   },
+   "foot_L": {
+    "max_mm": 0.004206722111491933,
+    "frames": []
+   }
+  }
+ },
+ "rebuild_slices_ms": [
+  31.3,
+  44.9,
+  38.8,
+  39.0,
+  39.7,
+  39.3,
+  38.9,
+  40.4,
+  42.9,
+  41.2,
+  40.3,
+  40.7,
+  40.9,
+  38.1,
+  37.9,
+  37.1,
+  36.9,
+  37.7,
+  37.7,
+  39.0,
+  37.0,
+  41.6,
+  39.5,
+  37.0,
+  34.6,
+  35.8,
+  35.6,
+  17.5,
+  11.2
+ ],
+ "methods_now": [
+  [
+   "foot_L",
+   "KEYS"
+  ],
+  [
+   "foot_R",
+   "KEYS"
+  ]
+ ],
+ "metrics": {
+  "L foot": {
+   "hold_max_mm": 0.004,
+   "hold_mean_mm": 0.001,
+   "subframe_max_mm": 0.004,
+   "subframe_mean_mm": 0.002,
+   "step_around_start": [
+    0.0,
+    0.0
+   ],
+   "step_around_end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "R foot": {
+   "hold_max_mm": 0.002,
+   "hold_mean_mm": 0.001,
+   "subframe_max_mm": 0.06,
+   "subframe_mean_mm": 0.026,
+   "step_around_start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "step_around_end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "largest_jump_all_joints_mm": 20.0,
+  "jitter_max_second_diff_deg": 0.0,
+  "jitter_mean_second_diff_deg": 0.0,
+  "counts": {
+   "user": 758,
+   "generated": 896,
+   "contact": 4
+  }
+ },
+ "playback_identical_mm": 0.0,
+ "before": {
+  "L foot": {
+   "hold_max_mm": 0.062,
+   "hold_mean_mm": 0.015,
+   "subframe_max_mm": 0.056,
+   "subframe_mean_mm": 0.014,
+   "step_around_start": [
+    0.0,
+    0.0
+   ],
+   "step_around_end": [
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "R foot": {
+   "hold_max_mm": 0.088,
+   "hold_mean_mm": 0.049,
+   "subframe_max_mm": 0.134,
+   "subframe_mean_mm": 0.074,
+   "step_around_start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "step_around_end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "largest_jump_all_joints_mm": 20.0,
+  "jitter_max_second_diff_deg": 0.0,
+  "jitter_mean_second_diff_deg": 0.0,
+  "counts": {
+   "user": 758,
+   "generated": 0,
+   "contact": 0
+  }
+ },
+ "dirA": {
+  "refresh_ms": 1086.6,
+  "solved": 26,
+  "max_slice_ms": 45.5,
+  "hold_max_mm": 0.004,
+  "msgs": [],
+  "playback_identical_mm": 0.0
+ },
+ "dirB": {
+  "refresh_ms": 1472.8,
+  "solved": 26,
+  "max_slice_ms": 64.5,
+  "hold_max_mm": 0.002,
+  "playback_identical_mm": 0.0
+ },
+ "solve_ms_per_frame": 41.46,
+ "final_counts": {
+  "user": 952,
+  "generated": 703,
+  "contact": 4
+ },
+ "scan_ms": 15.1,
+ "n_fcurves": 199
+}

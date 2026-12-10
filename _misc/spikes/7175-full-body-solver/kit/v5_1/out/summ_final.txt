@@ -1,0 +1,88 @@
+### F1 out-and-back before release (mm), puppet / old
+ plain  before  rest RightHandTip ['hips']           outback  216.68 | 20mm-near-vs-direct  217.24 | cancel 0.000
+ plain  before  rest RightHandTip []                 outback  300.50 | 20mm-near-vs-direct  301.42 | cancel 0.000
+ plain  before  rest Hips         ['footL', 'footR'] outback    5.39 | 20mm-near-vs-direct   23.68 | cancel 0.000
+ plain  before  posed RightHandTip ['hips']           outback  235.98 | 20mm-near-vs-direct  226.96 | cancel 0.000
+ plain  before  posed RightHandTip []                 outback  368.84 | 20mm-near-vs-direct  368.07 | cancel 0.000
+ plain  before  posed Hips         ['footL', 'footR'] outback   40.04 | 20mm-near-vs-direct   42.44 | cancel 0.000
+   repeat plain before rest 0.0000 0.0000
+   repeat plain before posed 0.0000 0.0000
+ plain  final   rest RightHandTip ['hips']           outback    0.00 | 20mm-near-vs-direct    0.11 | cancel 0.000
+ plain  final   rest RightHandTip []                 outback    0.00 | 20mm-near-vs-direct    0.15 | cancel 0.000
+ plain  final   rest Hips         ['footL', 'footR'] outback    0.00 | 20mm-near-vs-direct    0.07 | cancel 0.000
+ plain  final   posed RightHandTip ['hips']           outback    0.01 | 20mm-near-vs-direct    0.06 | cancel 0.000
+ plain  final   posed RightHandTip []                 outback    0.00 | 20mm-near-vs-direct    0.08 | cancel 0.000
+ plain  final   posed Hips         ['footL', 'footR'] outback    0.00 | 20mm-near-vs-direct    0.03 | cancel 0.000
+   repeat plain final rest 0.0000 0.0000
+   repeat plain final posed 0.0000 0.0000
+ rigify before  rest RightHandTip ['hips']           outback  123.49 | 20mm-near-vs-direct  125.81 | cancel 0.000
+ rigify before  rest RightHandTip []                 outback  297.30 | 20mm-near-vs-direct  297.39 | cancel 0.000
+ rigify before  rest Hips         ['footL', 'footR'] outback    5.52 | 20mm-near-vs-direct   24.31 | cancel 0.000
+ rigify before  posed RightHandTip ['hips']           outback   44.02 | 20mm-near-vs-direct   31.98 | cancel 0.000
+ rigify before  posed RightHandTip []                 outback  424.19 | 20mm-near-vs-direct  420.06 | cancel 0.000
+ rigify before  posed Hips         ['footL', 'footR'] outback   47.14 | 20mm-near-vs-direct   52.85 | cancel 0.000
+   repeat rigify before rest 0.0000 0.0000
+   repeat rigify before posed 0.0000 0.0000
+ rigify final   rest RightHandTip ['hips']           outback    0.23 | 20mm-near-vs-direct    0.10 | cancel 0.000
+ rigify final   rest RightHandTip []                 outback    0.29 | 20mm-near-vs-direct    0.15 | cancel 0.000
+ rigify final   rest Hips         ['footL', 'footR'] outback    0.00 | 20mm-near-vs-direct    0.08 | cancel 0.000
+ rigify final   posed RightHandTip ['hips']           outback    0.01 | 20mm-near-vs-direct    0.15 | cancel 0.000
+ rigify final   posed RightHandTip []                 outback    0.00 | 20mm-near-vs-direct    0.16 | cancel 0.000
+ rigify final   posed Hips         ['footL', 'footR'] outback    0.00 | 20mm-near-vs-direct    0.01 | cancel 0.000
+   repeat rigify final rest 0.0000 0.0000
+   repeat rigify final posed 0.0000 0.0000
+### F1/F3/F8 smooth paths, puppet
+ plain  before  none         line       step 1.77 drift  211.70 jump   21.2 mm (12.0x)   6.6 deg ratio-max   12.0 ms 16.2/24.7/32.6 pinerr 0.00
+ plain  before  none         circle     step 2.62 drift  153.29 jump   21.2 mm ( 8.1x)   6.7 deg ratio-max    8.1 ms 17.2/18.7/34.3 pinerr 0.00
+ plain  before  none         past_reach step 4.74 drift  475.28 jump  142.7 mm (30.1x)  44.5 deg ratio-max   30.1 ms 18.2/64.9/71.0 pinerr 0.00
+ plain  before  hips pinned  line       step 1.77 drift  211.70 jump   21.2 mm (12.0x)   6.6 deg ratio-max   12.0 ms 17.5/27.8/35.0 pinerr 0.00
+ plain  before  hips pinned  circle     step 2.62 drift  153.29 jump   21.2 mm ( 8.1x)   6.7 deg ratio-max    8.1 ms 18.3/19.8/34.2 pinerr 0.00
+ plain  before  hips pinned  past_reach step 4.74 drift  287.58 jump   17.6 mm ( 3.7x)   5.6 deg ratio-max    3.7 ms 31.6/68.8/73.0 pinerr 1.30
+ plain  before  feet pinned  line       step 1.77 drift  211.70 jump   21.2 mm (12.0x)   6.6 deg ratio-max   12.0 ms 18.2/28.0/37.2 pinerr 0.00
+ plain  before  feet pinned  circle     step 2.62 drift  153.29 jump   21.2 mm ( 8.1x)   6.7 deg ratio-max    8.1 ms 19.2/20.7/36.5 pinerr 0.00
+ plain  before  feet pinned  past_reach step 4.74 drift  436.76 jump   50.3 mm (10.6x)  10.5 deg ratio-max   10.6 ms 20.6/71.9/78.6 pinerr 0.03
+ plain  final   none         line       step 1.77 drift    0.02 jump    2.0 mm ( 1.2x)   0.7 deg ratio-max    1.2 ms 7.5/10.2/20.8 pinerr 0.00
+ plain  final   none         circle     step 2.62 drift    0.03 jump    2.9 mm ( 1.1x)   0.9 deg ratio-max    1.1 ms 7.9/11.0/27.8 pinerr 0.00
+ plain  final   none         past_reach step 4.74 drift    0.01 jump   10.7 mm ( 2.3x)   2.0 deg ratio-max    2.3 ms 9.9/16.2/29.3 pinerr 0.00
+ plain  final   hips pinned  line       step 1.77 drift    0.00 jump    2.0 mm ( 1.2x)   0.7 deg ratio-max    1.2 ms 8.5/12.5/40.9 pinerr 0.00
+ plain  final   hips pinned  circle     step 2.62 drift    0.01 jump    2.9 mm ( 1.1x)   0.9 deg ratio-max    1.1 ms 8.5/11.4/23.3 pinerr 0.00
+ plain  final   hips pinned  past_reach step 4.74 drift    0.00 jump    7.7 mm ( 1.6x)   1.9 deg ratio-max    1.6 ms 11.2/21.6/32.0 pinerr 1.30
+ plain  final   feet pinned  line       step 1.77 drift    0.01 jump    2.0 mm ( 1.2x)   0.7 deg ratio-max    1.2 ms 9.0/12.1/25.0 pinerr 0.02
+ plain  final   feet pinned  circle     step 2.62 drift    0.01 jump    2.9 mm ( 1.1x)   0.9 deg ratio-max    1.1 ms 8.9/12.3/26.1 pinerr 0.01
+ plain  final   feet pinned  past_reach step 4.74 drift    0.00 jump   11.0 mm ( 2.3x)   1.9 deg ratio-max    2.3 ms 12.4/19.0/30.0 pinerr 1.17
+ rigify before  none         line       step 1.77 drift  149.93 jump  211.3 mm (119.4x)  32.4 deg ratio-max  119.5 ms 11.8/27.9/43.2 pinerr 0.00
+ rigify before  none         circle     step 2.62 drift   97.46 jump   81.5 mm (31.1x)  14.7 deg ratio-max   31.1 ms 12.1/21.1/37.2 pinerr 0.00
+ rigify before  none         past_reach step 4.74 drift  391.78 jump  205.2 mm (43.3x)  35.6 deg ratio-max   43.3 ms 24.6/65.8/84.6 pinerr 0.00
+ rigify before  hips pinned  line       step 1.77 drift   96.77 jump   79.1 mm (44.7x)  14.3 deg ratio-max   44.7 ms 12.3/80.8/84.9 pinerr 1.26
+ rigify before  hips pinned  circle     step 2.62 drift   97.46 jump   81.5 mm (31.1x)  14.7 deg ratio-max   31.1 ms 11.6/20.4/38.9 pinerr 1.29
+ rigify before  hips pinned  past_reach step 4.74 drift  150.65 jump  148.7 mm (31.4x)  27.0 deg ratio-max   31.4 ms 45.1/81.3/85.7 pinerr 4.64
+ rigify before  feet pinned  line       step 1.77 drift  148.98 jump  209.9 mm (118.6x)  33.3 deg ratio-max  118.7 ms 11.9/30.0/44.3 pinerr 59.22
+ rigify before  feet pinned  circle     step 2.62 drift   97.46 jump   81.5 mm (31.1x)  14.7 deg ratio-max   31.1 ms 12.1/20.3/38.2 pinerr 13.09
+ rigify before  feet pinned  past_reach step 4.74 drift  328.57 jump  192.9 mm (40.7x)  34.0 deg ratio-max   40.7 ms 26.7/84.6/91.2 pinerr 65.24
+ rigify final   none         line       step 1.77 drift    0.25 jump    8.6 mm ( 4.9x)   1.8 deg ratio-max    4.9 ms 17.6/24.9/40.7 pinerr 0.00
+ rigify final   none         circle     step 2.62 drift    0.00 jump    2.8 mm ( 1.1x)   0.9 deg ratio-max    1.1 ms 16.1/20.3/33.9 pinerr 0.00
+ rigify final   none         past_reach step 4.74 drift    0.00 jump   17.5 mm ( 3.7x)   3.7 deg ratio-max    3.7 ms 22.7/29.7/50.0 pinerr 0.00
+ rigify final   hips pinned  line       step 1.77 drift    0.25 jump    4.8 mm ( 2.7x)   2.2 deg ratio-max    2.7 ms 17.2/34.0/56.3 pinerr 0.46
+ rigify final   hips pinned  circle     step 2.62 drift    0.00 jump    2.8 mm ( 1.1x)   0.9 deg ratio-max    1.1 ms 15.4/19.6/30.7 pinerr 0.01
+ rigify final   hips pinned  past_reach step 4.74 drift    0.00 jump   35.9 mm ( 7.6x)   5.9 deg ratio-max    7.6 ms 23.5/48.2/71.7 pinerr 0.94
+ rigify final   feet pinned  line       step 1.77 drift    0.25 jump    7.0 mm ( 4.0x)   1.7 deg ratio-max    4.0 ms 17.8/25.2/43.9 pinerr 0.29
+ rigify final   feet pinned  circle     step 2.62 drift    0.00 jump    2.8 mm ( 1.1x)   0.9 deg ratio-max    1.1 ms 16.2/20.4/33.8 pinerr 0.14
+ rigify final   feet pinned  past_reach step 4.74 drift    0.00 jump   15.9 mm ( 3.4x)   3.8 deg ratio-max    3.4 ms 23.8/30.4/54.8 pinerr 0.31
+### split worst pair (mm)
+ plain  before  [('S1T1', 1.93), ('S6T2', 5.16), ('N1', 8.64), ('E2', 0.07), ('S7', 0.01), ('out', 30.32)]
+ plain  final   [('S1T1', 0.23), ('S6T2', 1.37), ('N1', 1.84), ('E2', 0.05), ('S7', 0.01), ('out', 2.25)]
+ rigify before  [('S1T1', 88.89), ('S6T2', 24.16), ('N1', 11.95), ('E2', 0.06), ('S7', 0.03), ('out', 50.29)]
+ rigify final   [('S1T1', 16.55), ('S6T2', 1.66), ('N1', 4.78), ('E2', 0.86), ('S7', 0.02), ('out', 3.5)]
+### F5 keyed: frames changed (mm)
+ plain  before  rotonly RightHandTip f16 key frames 1/11/21/31 = 0.0 0.0 0.0 0.0  frames1-10 81.874 22-40 20.957 32-40 0.000
+ plain  before  rotonly RightHandTip f11 key frames 1/11/21/31 = 0.978 260.364 0.979 0.979  frames1-10 253.621 22-40 84.529 32-40 0.979
+ plain  before  rotonly Hips f16 key frames 1/11/21/31 = 107.954 107.954 107.954 107.955  frames1-10 134.889 22-40 132.720 32-40 107.955
+ plain  final   rotonly RightHandTip f16 key frames 1/11/21/31 = 0.0 0.0 0.0 0.0  frames1-10 81.554 22-40 20.920 32-40 0.000
+ plain  final   rotonly RightHandTip f11 key frames 1/11/21/31 = 0.0 260.06 0.0 0.0  frames1-10 254.073 22-40 83.223 32-40 0.000
+ plain  final   rotonly Hips f16 key frames 1/11/21/31 = 0.0 0.0 0.0 0.0  frames1-10 50.664 22-40 42.014 32-40 0.000
+ rigify before  rotonly RightHandTip f16 key frames 1/11/21/31 = 19.686 19.686 19.686 19.686  frames1-10 71.501 22-40 75.881 32-40 19.686
+ rigify before  rotonly RightHandTip f11 key frames 1/11/21/31 = 5.249 330.999 5.249 5.249  frames1-10 330.136 22-40 24.718 32-40 5.249
+ rigify before  rotonly Hips f16 key frames 1/11/21/31 = 42.314 42.313 42.314 42.313  frames1-10 59.399 22-40 49.070 32-40 42.313
+ rigify final   rotonly RightHandTip f16 key frames 1/11/21/31 = 0.0 0.0 0.0 0.0  frames1-10 66.295 22-40 80.024 32-40 0.000
+ rigify final   rotonly RightHandTip f11 key frames 1/11/21/31 = 0.0 332.001 0.0 0.0  frames1-10 332.354 22-40 16.795 32-40 0.000
+ rigify final   rotonly Hips f16 key frames 1/11/21/31 = 0.0 0.0 0.0 0.0  frames1-10 101.805 22-40 41.505 32-40 0.000

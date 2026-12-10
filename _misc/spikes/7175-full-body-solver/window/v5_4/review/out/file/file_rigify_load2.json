@@ -1,0 +1,38 @@
+{
+ "stage": "load2",
+ "kind": "rigify",
+ "windows_in_background": 1,
+ "spaces_at_load": [
+  {
+   "screen": "Main",
+   "show_bones": true
+  }
+ ],
+ "armatures_hidden_at_load": {
+  "META BIPED Light": true,
+  "RIG BIPED Light": false
+ },
+ "pins_after_setup": [],
+ "undo_steps": [
+  {
+   "pins": [],
+   "pin_vs_rig_mm": {}
+  },
+  {
+   "pins": [
+    "foot_L",
+    "foot_R",
+    "hips",
+    "neck"
+   ],
+   "pin_vs_rig_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   }
+  }
+ ],
+ "next_drag_pinned_moved_mm": {
+  "foot_L": 0.001258278494328371,
+  "foot_R": 0.0011267140353734993
+ }
+}

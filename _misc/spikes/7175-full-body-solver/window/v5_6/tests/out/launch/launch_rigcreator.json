@@ -1,0 +1,86 @@
+{
+ "name": "rigcreator",
+ "launch": "<work>/variety/rigcreator/launch.json",
+ "code": "<work>/window/v5_6/code",
+ "keys": [
+  "armature",
+  "blend",
+  "map",
+  "notes"
+ ],
+ "map": "<work>/variety/rigcreator/maps/rc_read.json",
+ "armature": "RC RIG BIPED Light",
+ "fk_start": false,
+ "default_pins_key": null,
+ "notes_chars": 1732,
+ "sidebar_lines": 48,
+ "sidebar_chars_shown": 1685,
+ "sidebar_longest_line": 38,
+ "sidebar_words_lost": 0,
+ "overlay_lines_total": 16,
+ "overlay_lines_shown": 7,
+ "map_pins_default": [
+  "foot_L",
+  "foot_R"
+ ],
+ "map_pins_parts": {
+  "foot_L": [
+   "foot_L",
+   "toe_L"
+  ],
+  "foot_R": [
+   "foot_R",
+   "toe_R"
+  ]
+ },
+ "armatures": [
+  "RC RIG BIPED Light"
+ ],
+ "libraries": [],
+ "prepare": "ok (window_setup.prepare)",
+ "prepare_info": {
+  "tool": true,
+  "kind": "custom",
+  "armature": "RC RIG BIPED Light",
+  "mode_now": "POSE",
+  "map": "<work>/variety/rigcreator/maps/rc_read.json",
+  "joints": 27
+ },
+ "joints": 27,
+ "pins_at_start": [],
+ "mode": "POSE",
+ "default_pins_forced": [
+  "foot_L",
+  "foot_R",
+  "toe_L",
+  "toe_R"
+ ],
+ "default_pins_vs_rig_mm": 0.0,
+ "drag": {
+  "joint": "toe_end_L",
+  "direction": "fwd",
+  "moved_mm": 79.97321959304108,
+  "per_move_mm": [
+   6.7,
+   13.3,
+   20.0,
+   26.7,
+   33.3,
+   40.0,
+   46.7,
+   53.3,
+   60.0,
+   66.6,
+   73.3,
+   80.0
+  ],
+  "root_pinned_moved_mm": 0.0,
+  "unfollowed": []
+ },
+ "undo": {
+  "pose_back_mm": 0.0,
+  "pins_after_undo": [
+   "hips"
+  ]
+ }
+}

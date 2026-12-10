@@ -1,0 +1,37 @@
+{
+ "problems": [
+  "joint clav_L: bone ORG-shoulder.L is not a deform bone (allowed with a \"read\" bone in the map, or the mesh follows another bone)",
+  "joint uarm_L: bone ORG-upper_arm.L is not a deform bone (allowed with a \"read\" bone in the map, or the mesh follows another bone)",
+  "joint farm_L: bone ORG-forearm.L is not a deform bone (allowed with a \"read\" bone in the map, or the mesh follows another bone)",
+  "joint hand_L: bone ORG-hand.L is not a deform bone (allowed with a \"read\" bone in the map, or the mesh follows another bone)",
+  "joint thigh_L: bone ORG-thigh.L is not a deform bone (allowed with a \"read\" bone in the map, or the mesh follows another bone)",
+  "joint shin_L: bone ORG-shin.L is not a deform bone (allowed with a \"read\" bone in the map, or the mesh follows another bone)",
+  "joint foot_L: bone ORG-foot.L is not a deform bone (allowed with a \"read\" bone in the map, or the mesh follows another bone)",
+  "joint toe_L: bone ORG-toe.L is not a deform bone (allowed with a \"read\" bone in the map, or the mesh follows another bone)",
+  "joint clav_R: bone ORG-shoulder.R is not a deform bone (allowed with a \"read\" bone in the map, or the mesh follows another bone)",
+  "joint uarm_R: bone ORG-upper_arm.R is not a deform bone (allowed with a \"read\" bone in the map, or the mesh follows another bone)",
+  "joint farm_R: bone ORG-forearm.R is not a deform bone (allowed with a \"read\" bone in the map, or the mesh follows another bone)",
+  "joint hand_R: bone ORG-hand.R is not a deform bone (allowed with a \"read\" bone in the map, or the mesh follows another bone)",
+  "joint thigh_R: bone ORG-thigh.R is not a deform bone (allowed with a \"read\" bone in the map, or the mesh follows another bone)",
+  "joint shin_R: bone ORG-shin.R is not a deform bone (allowed with a \"read\" bone in the map, or the mesh follows another bone)",
+  "joint foot_R: bone ORG-foot.R is not a deform bone (allowed with a \"read\" bone in the map, or the mesh follows another bone)",
+  "joint toe_R: bone ORG-toe.R is not a deform bone (allowed with a \"read\" bone in the map, or the mesh follows another bone)"
+ ],
+ "notes": [],
+ "stopped": "names missing, nothing posed",
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rig_copy.blend",
+  "height_m": 1.7879999428987503,
+  "defaults": {
+   "w_pin": 3000.0,
+   "w_drag": 30.0,
+   "orient_w": 3000.0,
+   "mu": 0.003,
+   "max_iter": 15
+  },
+  "default_preset": "press_e",
+  "options": {}
+ }
+}

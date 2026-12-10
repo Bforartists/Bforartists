@@ -1,0 +1,57 @@
+[
+ {
+  "case": "hand_R hips pinned, released moving",
+  "pending_before_release": true,
+  "tight_before_release": null,
+  "release_moved_rig_mm": 4.001131393748999,
+  "remembered_vs_rig_mm": 4.000940033039382,
+  "next_drag_from_memory": true,
+  "next_drag_first_tiny_move_jump_mm": 0.49974012898996545,
+  "jump_joint": "hand_L",
+  "pin_on_dragged_joint_vs_rig_mm": 0.008394303554537956
+ },
+ {
+  "case": "hand_R feet pinned, released after a jump",
+  "pending_before_release": true,
+  "tight_before_release": null,
+  "release_moved_rig_mm": 249.16446568442274,
+  "remembered_vs_rig_mm": 249.16491872940134,
+  "next_drag_from_memory": true,
+  "next_drag_first_tiny_move_jump_mm": 0.4980892802455663,
+  "jump_joint": "hand_L",
+  "pin_on_dragged_joint_vs_rig_mm": 249.16491872940134
+ },
+ {
+  "case": "head down, feet+hips pinned, released after a jump",
+  "pending_before_release": true,
+  "tight_before_release": null,
+  "release_moved_rig_mm": 48.64433762338744,
+  "remembered_vs_rig_mm": 48.64384308293945,
+  "next_drag_from_memory": true,
+  "next_drag_first_tiny_move_jump_mm": 0.49899985520392326,
+  "jump_joint": "hand_L",
+  "pin_on_dragged_joint_vs_rig_mm": 48.64384308293945
+ },
+ {
+  "case": "hand around pinned elbow, released after a jump",
+  "pending_before_release": true,
+  "tight_before_release": null,
+  "release_moved_rig_mm": 48.80672307305377,
+  "remembered_vs_rig_mm": 48.80566979410906,
+  "next_drag_from_memory": true,
+  "next_drag_first_tiny_move_jump_mm": 0.4996211543477547,
+  "jump_joint": "hand_end_L",
+  "pin_on_dragged_joint_vs_rig_mm": 48.80566979410906
+ },
+ {
+  "case": "hips feet pinned, released moving",
+  "pending_before_release": true,
+  "tight_before_release": null,
+  "release_moved_rig_mm": 0.7477235033766879,
+  "remembered_vs_rig_mm": 0.744861011374927,
+  "next_drag_from_memory": true,
+  "next_drag_first_tiny_move_jump_mm": 0.4996139865770798,
+  "jump_joint": "hand_L",
+  "pin_on_dragged_joint_vs_rig_mm": 0.0025634230846996128
+ }
+]

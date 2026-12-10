@@ -1,0 +1,624 @@
+{
+ "armature": "PLAIN ARMATURE A",
+ "meshes": [
+  "PLAIN MESH A"
+ ],
+ "nverts": 666,
+ "bones": [
+  {
+   "name": "mixamorig:Hips",
+   "parent": null,
+   "head": [
+    0.0,
+    0.019999999552965164,
+    0.9599999785423279
+   ],
+   "tail": [
+    0.0,
+    0.014999999664723873,
+    1.090000033378601
+   ],
+   "length": 0.1301,
+   "connect": false,
+   "kids": [
+    "mixamorig:Spine",
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightUpLeg"
+   ],
+   "nweights": 45,
+   "rotmode": "QUATERNION"
+  },
+  {
+   "name": "mixamorig:Spine",
+   "parent": "mixamorig:Hips",
+   "head": [
+    0.0,
+    0.014999999664723873,
+    1.090000033378601
+   ],
+   "tail": [
+    0.0,
+    0.012000000104308128,
+    1.2100000381469727
+   ],
+   "length": 0.12,
+   "connect": false,
+   "kids": [
+    "mixamorig:Spine1"
+   ],
+   "nweights": 44,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.77,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 28,
+   "overlap": 0.291
+  },
+  {
+   "name": "mixamorig:Spine1",
+   "parent": "mixamorig:Spine",
+   "head": [
+    0.0,
+    0.012000000104308128,
+    1.2100000381469727
+   ],
+   "tail": [
+    0.0,
+    0.00800000037997961,
+    1.340000033378601
+   ],
+   "length": 0.1301,
+   "connect": false,
+   "kids": [
+    "mixamorig:Spine2"
+   ],
+   "nweights": 58,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.33,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 37,
+   "overlap": 0.281
+  },
+  {
+   "name": "mixamorig:Spine2",
+   "parent": "mixamorig:Spine1",
+   "head": [
+    0.0,
+    0.00800000037997961,
+    1.340000033378601
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    1.5
+   ],
+   "length": 0.1602,
+   "connect": false,
+   "kids": [
+    "mixamorig:Neck",
+    "mixamorig:LeftShoulder",
+    "mixamorig:RightShoulder"
+   ],
+   "nweights": 45,
+   "rotmode": "QUATERNION",
+   "bend_deg": 1.1,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 15,
+   "overlap": 0.117
+  },
+  {
+   "name": "mixamorig:Neck",
+   "parent": "mixamorig:Spine2",
+   "head": [
+    0.0,
+    0.0,
+    1.5
+   ],
+   "tail": [
+    0.0,
+    -0.00800000037997961,
+    1.590000033378601
+   ],
+   "length": 0.0904,
+   "connect": false,
+   "kids": [
+    "mixamorig:Head"
+   ],
+   "nweights": 49,
+   "rotmode": "QUATERNION",
+   "bend_deg": 2.22,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 29,
+   "overlap": 0.292
+  },
+  {
+   "name": "mixamorig:Head",
+   "parent": "mixamorig:Neck",
+   "head": [
+    0.0,
+    -0.00800000037997961,
+    1.590000033378601
+   ],
+   "tail": [
+    0.0,
+    -0.00800000037997961,
+    1.809999942779541
+   ],
+   "length": 0.22,
+   "connect": false,
+   "kids": [
+    "mixamorig:HeadTop_End"
+   ],
+   "nweights": 79,
+   "rotmode": "QUATERNION",
+   "bend_deg": 5.08,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 43,
+   "overlap": 0.489
+  },
+  {
+   "name": "mixamorig:HeadTop_End",
+   "parent": "mixamorig:Head",
+   "head": [
+    0.0,
+    -0.00800000037997961,
+    1.809999942779541
+   ],
+   "tail": [
+    0.0,
+    -0.00800000037997961,
+    1.8760000467300415
+   ],
+   "length": 0.066,
+   "connect": false,
+   "kids": [],
+   "nweights": 0,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 0,
+   "overlap": 0.0
+  },
+  {
+   "name": "mixamorig:LeftShoulder",
+   "parent": "mixamorig:Spine2",
+   "head": [
+    0.019999999552965164,
+    -0.009999999776482582,
+    1.4500000476837158
+   ],
+   "tail": [
+    0.19499999284744263,
+    0.0,
+    1.4149999618530273
+   ],
+   "length": 0.1787,
+   "connect": false,
+   "kids": [
+    "mixamorig:LeftArm"
+   ],
+   "nweights": 46,
+   "rotmode": "QUATERNION",
+   "bend_deg": 101.44,
+   "gap_from_parent_tail": 0.0548,
+   "shared_verts": 27,
+   "overlap": 0.233
+  },
+  {
+   "name": "mixamorig:LeftArm",
+   "parent": "mixamorig:LeftShoulder",
+   "head": [
+    0.19499999284744263,
+    0.0,
+    1.4149999618530273
+   ],
+   "tail": [
+    0.4699999988079071,
+    0.012199999764561653,
+    1.4122999906539917
+   ],
+   "length": 0.2753,
+   "connect": false,
+   "kids": [
+    "mixamorig:LeftForeArm"
+   ],
+   "nweights": 54,
+   "rotmode": "QUATERNION",
+   "bend_deg": 10.75,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 22,
+   "overlap": 0.126
+  },
+  {
+   "name": "mixamorig:LeftForeArm",
+   "parent": "mixamorig:LeftArm",
+   "head": [
+    0.4699999988079071,
+    0.012199999764561653,
+    1.4122999906539917
+   ],
+   "tail": [
+    0.699999988079071,
+    -0.003000000026077032,
+    1.409999966621399
+   ],
+   "length": 0.2305,
+   "connect": false,
+   "kids": [
+    "mixamorig:LeftHand"
+   ],
+   "nweights": 74,
+   "rotmode": "QUATERNION",
+   "bend_deg": 6.32,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 20,
+   "overlap": 0.103
+  },
+  {
+   "name": "mixamorig:LeftHand",
+   "parent": "mixamorig:LeftForeArm",
+   "head": [
+    0.699999988079071,
+    -0.003000000026077032,
+    1.409999966621399
+   ],
+   "tail": [
+    0.7850000262260437,
+    -0.003000000026077032,
+    1.409999966621399
+   ],
+   "length": 0.085,
+   "connect": false,
+   "kids": [],
+   "nweights": 79,
+   "rotmode": "QUATERNION",
+   "bend_deg": 3.82,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 46,
+   "overlap": 0.089
+  },
+  {
+   "name": "mixamorig:RightShoulder",
+   "parent": "mixamorig:Spine2",
+   "head": [
+    -0.019999999552965164,
+    -0.009999999776482582,
+    1.4500000476837158
+   ],
+   "tail": [
+    -0.19499999284744263,
+    0.0,
+    1.4149999618530273
+   ],
+   "length": 0.1787,
+   "connect": false,
+   "kids": [
+    "mixamorig:RightArm"
+   ],
+   "nweights": 46,
+   "rotmode": "QUATERNION",
+   "bend_deg": 101.44,
+   "gap_from_parent_tail": 0.0548,
+   "shared_verts": 27,
+   "overlap": 0.233
+  },
+  {
+   "name": "mixamorig:RightArm",
+   "parent": "mixamorig:RightShoulder",
+   "head": [
+    -0.19499999284744263,
+    0.0,
+    1.4149999618530273
+   ],
+   "tail": [
+    -0.4699999988079071,
+    0.012199999764561653,
+    1.4122999906539917
+   ],
+   "length": 0.2753,
+   "connect": false,
+   "kids": [
+    "mixamorig:RightForeArm"
+   ],
+   "nweights": 54,
+   "rotmode": "QUATERNION",
+   "bend_deg": 10.75,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 22,
+   "overlap": 0.126
+  },
+  {
+   "name": "mixamorig:RightForeArm",
+   "parent": "mixamorig:RightArm",
+   "head": [
+    -0.4699999988079071,
+    0.012199999764561653,
+    1.4122999906539917
+   ],
+   "tail": [
+    -0.699999988079071,
+    -0.003000000026077032,
+    1.409999966621399
+   ],
+   "length": 0.2305,
+   "connect": false,
+   "kids": [
+    "mixamorig:RightHand"
+   ],
+   "nweights": 74,
+   "rotmode": "QUATERNION",
+   "bend_deg": 6.32,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 20,
+   "overlap": 0.103
+  },
+  {
+   "name": "mixamorig:RightHand",
+   "parent": "mixamorig:RightForeArm",
+   "head": [
+    -0.699999988079071,
+    -0.003000000026077032,
+    1.409999966621399
+   ],
+   "tail": [
+    -0.7850000262260437,
+    -0.003000000026077032,
+    1.409999966621399
+   ],
+   "length": 0.085,
+   "connect": false,
+   "kids": [],
+   "nweights": 79,
+   "rotmode": "QUATERNION",
+   "bend_deg": 3.82,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 46,
+   "overlap": 0.089
+  },
+  {
+   "name": "mixamorig:LeftUpLeg",
+   "parent": "mixamorig:Hips",
+   "head": [
+    0.09200000017881393,
+    0.0,
+    0.925000011920929
+   ],
+   "tail": [
+    0.09200000017881393,
+    -0.01209999993443489,
+    0.5
+   ],
+   "length": 0.4252,
+   "connect": false,
+   "kids": [
+    "mixamorig:LeftLeg"
+   ],
+   "nweights": 73,
+   "rotmode": "QUATERNION",
+   "bend_deg": 176.17,
+   "gap_from_parent_tail": 0.1895,
+   "shared_verts": 32,
+   "overlap": 0.441
+  },
+  {
+   "name": "mixamorig:LeftLeg",
+   "parent": "mixamorig:LeftUpLeg",
+   "head": [
+    0.09200000017881393,
+    -0.01209999993443489,
+    0.5
+   ],
+   "tail": [
+    0.09200000017881393,
+    0.01600000075995922,
+    0.08500000089406967
+   ],
+   "length": 0.4159,
+   "connect": false,
+   "kids": [
+    "mixamorig:LeftFoot"
+   ],
+   "nweights": 62,
+   "rotmode": "QUATERNION",
+   "bend_deg": 5.5,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 19,
+   "overlap": 0.077
+  },
+  {
+   "name": "mixamorig:LeftFoot",
+   "parent": "mixamorig:LeftLeg",
+   "head": [
+    0.09200000017881393,
+    0.01600000075995922,
+    0.08500000089406967
+   ],
+   "tail": [
+    0.09200000017881393,
+    -0.13500000536441803,
+    0.02199999988079071
+   ],
+   "length": 0.1636,
+   "connect": false,
+   "kids": [
+    "mixamorig:LeftToeBase"
+   ],
+   "nweights": 55,
+   "rotmode": "QUATERNION",
+   "bend_deg": 71.23,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 27,
+   "overlap": 0.146
+  },
+  {
+   "name": "mixamorig:LeftToeBase",
+   "parent": "mixamorig:LeftFoot",
+   "head": [
+    0.09200000017881393,
+    -0.13500000536441803,
+    0.02199999988079071
+   ],
+   "tail": [
+    0.09200000017881393,
+    -0.2199999988079071,
+    0.02199999988079071
+   ],
+   "length": 0.085,
+   "connect": false,
+   "kids": [
+    "mixamorig:LeftToe_End"
+   ],
+   "nweights": 32,
+   "rotmode": "QUATERNION",
+   "bend_deg": 22.65,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 23,
+   "overlap": 0.164
+  },
+  {
+   "name": "mixamorig:LeftToe_End",
+   "parent": "mixamorig:LeftToeBase",
+   "head": [
+    0.09200000017881393,
+    -0.2199999988079071,
+    0.02199999988079071
+   ],
+   "tail": [
+    0.09200000017881393,
+    -0.26249998807907104,
+    0.02199999988079071
+   ],
+   "length": 0.0425,
+   "connect": false,
+   "kids": [],
+   "nweights": 9,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 8,
+   "overlap": 0.428
+  },
+  {
+   "name": "mixamorig:RightUpLeg",
+   "parent": "mixamorig:Hips",
+   "head": [
+    -0.09200000017881393,
+    0.0,
+    0.925000011920929
+   ],
+   "tail": [
+    -0.09200000017881393,
+    -0.01209999993443489,
+    0.5
+   ],
+   "length": 0.4252,
+   "connect": false,
+   "kids": [
+    "mixamorig:RightLeg"
+   ],
+   "nweights": 73,
+   "rotmode": "QUATERNION",
+   "bend_deg": 176.17,
+   "gap_from_parent_tail": 0.1895,
+   "shared_verts": 32,
+   "overlap": 0.441
+  },
+  {
+   "name": "mixamorig:RightLeg",
+   "parent": "mixamorig:RightUpLeg",
+   "head": [
+    -0.09200000017881393,
+    -0.01209999993443489,
+    0.5
+   ],
+   "tail": [
+    -0.09200000017881393,
+    0.01600000075995922,
+    0.08500000089406967
+   ],
+   "length": 0.4159,
+   "connect": false,
+   "kids": [
+    "mixamorig:RightFoot"
+   ],
+   "nweights": 62,
+   "rotmode": "QUATERNION",
+   "bend_deg": 5.5,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 19,
+   "overlap": 0.077
+  },
+  {
+   "name": "mixamorig:RightFoot",
+   "parent": "mixamorig:RightLeg",
+   "head": [
+    -0.09200000017881393,
+    0.01600000075995922,
+    0.08500000089406967
+   ],
+   "tail": [
+    -0.09200000017881393,
+    -0.13500000536441803,
+    0.02199999988079071
+   ],
+   "length": 0.1636,
+   "connect": false,
+   "kids": [
+    "mixamorig:RightToeBase"
+   ],
+   "nweights": 55,
+   "rotmode": "QUATERNION",
+   "bend_deg": 71.23,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 27,
+   "overlap": 0.146
+  },
+  {
+   "name": "mixamorig:RightToeBase",
+   "parent": "mixamorig:RightFoot",
+   "head": [
+    -0.09200000017881393,
+    -0.13500000536441803,
+    0.02199999988079071
+   ],
+   "tail": [
+    -0.09200000017881393,
+    -0.2199999988079071,
+    0.02199999988079071
+   ],
+   "length": 0.085,
+   "connect": false,
+   "kids": [
+    "mixamorig:RightToe_End"
+   ],
+   "nweights": 32,
+   "rotmode": "QUATERNION",
+   "bend_deg": 22.65,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 23,
+   "overlap": 0.164
+  },
+  {
+   "name": "mixamorig:RightToe_End",
+   "parent": "mixamorig:RightToeBase",
+   "head": [
+    -0.09200000017881393,
+    -0.2199999988079071,
+    0.02199999988079071
+   ],
+   "tail": [
+    -0.09200000017881393,
+    -0.26249998807907104,
+    0.02199999988079071
+   ],
+   "length": 0.0425,
+   "connect": false,
+   "kids": [],
+   "nweights": 9,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 8,
+   "overlap": 0.428
+  }
+ ]
+}

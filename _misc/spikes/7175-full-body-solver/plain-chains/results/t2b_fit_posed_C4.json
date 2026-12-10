@@ -1,0 +1,219 @@
+{
+ "subject": "C4",
+ "rows": [
+  {
+   "start": "rot root1 axis2 +28",
+   "puppet_miss_mm": 0.29944793853141605,
+   "puppet_pin_max_mm": 0.004748583456495206,
+   "ms_per_move": 9.121519998977115,
+   "iters": 14.133333333333333,
+   "rig_miss_mm": 0.2994404162373092,
+   "fit_joint_mm": 0.00014726455681959293,
+   "fit_angle_deg": 0.0,
+   "fit_updates": 2,
+   "fit_settled": true,
+   "rig_pin_move_mm": 0.0029851435242766984
+  },
+  {
+   "start": "rot A3 axis2 -33",
+   "puppet_miss_mm": 0.11046818343212292,
+   "puppet_pin_max_mm": 0.0016587447744487345,
+   "ms_per_move": 7.390740000118967,
+   "iters": 11.366666666666667,
+   "rig_miss_mm": 0.11043184302316979,
+   "fit_joint_mm": 0.00013576341397904303,
+   "fit_angle_deg": 0.0,
+   "fit_updates": 2,
+   "fit_settled": true,
+   "rig_pin_move_mm": 0.0010926387262403406
+  },
+  {
+   "start": "rot A2 axis1 -20",
+   "puppet_miss_mm": 0.3241010743145346,
+   "puppet_pin_max_mm": 0.003810751608682531,
+   "ms_per_move": 8.893459998459244,
+   "iters": 13.733333333333333,
+   "rig_miss_mm": 0.32398741543019904,
+   "fit_joint_mm": 0.00013029350557162923,
+   "fit_angle_deg": 0.0,
+   "fit_updates": 2,
+   "fit_settled": true,
+   "rig_pin_move_mm": 0.003241381640505365
+  },
+  {
+   "start": "rot B2 axis2 -59",
+   "puppet_miss_mm": 0.41298473824433407,
+   "puppet_pin_max_mm": 0.004161914456023661,
+   "ms_per_move": 8.962906669088019,
+   "iters": 13.833333333333334,
+   "rig_miss_mm": 0.4129430244141659,
+   "fit_joint_mm": 0.00023699189284508753,
+   "fit_angle_deg": 0.0,
+   "fit_updates": 2,
+   "fit_settled": true,
+   "rig_pin_move_mm": 0.004135601315665468
+  },
+  {
+   "start": "rot B2 axis2 +22",
+   "puppet_miss_mm": 0.19366210124867828,
+   "puppet_pin_max_mm": 0.004999704357361906,
+   "ms_per_move": 9.493906667436628,
+   "iters": 14.2,
+   "rig_miss_mm": 0.19348398705455838,
+   "fit_joint_mm": 0.00020076636905783232,
+   "fit_angle_deg": 0.0,
+   "fit_updates": 2,
+   "fit_settled": true,
+   "rig_pin_move_mm": 0.0019418201225207131
+  },
+  {
+   "start": "rot B1 axis2 -63",
+   "puppet_miss_mm": 0.15043053864796344,
+   "puppet_pin_max_mm": 0.004148912491549493,
+   "ms_per_move": 9.343693334570466,
+   "iters": 14.2,
+   "rig_miss_mm": 0.15025675831317808,
+   "fit_joint_mm": 0.0002701146538885491,
+   "fit_angle_deg": 0.0,
+   "fit_updates": 2,
+   "fit_settled": true,
+   "rig_pin_move_mm": 0.001497073607543762
+  },
+  {
+   "start": "rot A3 axis2 -24",
+   "puppet_miss_mm": 0.25380629691589185,
+   "puppet_pin_max_mm": 0.003616787594307377,
+   "ms_per_move": 8.760220000112895,
+   "iters": 13.3,
+   "rig_miss_mm": 0.25372088680861365,
+   "fit_joint_mm": 0.00012580252279925685,
+   "fit_angle_deg": 0.0,
+   "fit_updates": 2,
+   "fit_settled": true,
+   "rig_pin_move_mm": 0.0025278740057375387
+  },
+  {
+   "start": "rot B1 axis0 +24",
+   "puppet_miss_mm": 0.4837348561802388,
+   "puppet_pin_max_mm": 0.004837136992187556,
+   "ms_per_move": 9.14491333484572,
+   "iters": 13.9,
+   "rig_miss_mm": 0.48363385469398174,
+   "fit_joint_mm": 0.0003173579506646334,
+   "fit_angle_deg": 0.0,
+   "fit_updates": 2,
+   "fit_settled": true,
+   "rig_pin_move_mm": 0.0048521254446622945
+  },
+  {
+   "start": "multi A1/0/+40,B2/0/-26,A2/0/-28,B1/0/+11",
+   "puppet_miss_mm": 0.2911169006724264,
+   "puppet_pin_max_mm": 0.004009556817133216,
+   "ms_per_move": 8.935380000427054,
+   "iters": 13.8,
+   "rig_miss_mm": 0.2911480051781855,
+   "fit_joint_mm": 6.720004305968385e-05,
+   "fit_angle_deg": 0.0,
+   "fit_updates": 2,
+   "fit_settled": true,
+   "rig_pin_move_mm": 0.0028929784020845072
+  },
+  {
+   "start": "multi B1/2/-42,A3/1/-37,A2/2/+18,root1/1/+13",
+   "puppet_miss_mm": 0.14787894649301003,
+   "puppet_pin_max_mm": 0.004314009235543879,
+   "ms_per_move": 9.424953332927544,
+   "iters": 14.366666666666667,
+   "rig_miss_mm": 0.14794145686795793,
+   "fit_joint_mm": 0.00020390449633238378,
+   "fit_angle_deg": 0.0,
+   "fit_updates": 2,
+   "fit_settled": true,
+   "rig_pin_move_mm": 0.0014800915129615183
+  },
+  {
+   "start": "multi B1/0/-13,A2/1/-45,A1/1/+29,B2/2/+30",
+   "puppet_miss_mm": 0.1883997280246978,
+   "puppet_pin_max_mm": 0.0044370339216995534,
+   "ms_per_move": 9.375953331861334,
+   "iters": 14.2,
+   "rig_miss_mm": 0.18839437193051065,
+   "fit_joint_mm": 0.00016889301071857084,
+   "fit_angle_deg": 0.008723399807240807,
+   "fit_updates": 2,
+   "fit_settled": true,
+   "rig_pin_move_mm": 0.0018755177670969193
+  },
+  {
+   "start": "multi B3/1/-36,A1/2/+20,root1/1/+15,A3/2/-37",
+   "puppet_miss_mm": 0.19415863611506068,
+   "puppet_pin_max_mm": 0.00275398823438115,
+   "ms_per_move": 8.613766666773396,
+   "iters": 12.966666666666667,
+   "rig_miss_mm": 0.19420425608215489,
+   "fit_joint_mm": 0.00012121335602782152,
+   "fit_angle_deg": 0.0,
+   "fit_updates": 2,
+   "fit_settled": true,
+   "rig_pin_move_mm": 0.0019256788864788759
+  },
+  {
+   "start": "multi A2/2/+37,A1/2/-22,B3/2/+41,B2/2/+11",
+   "puppet_miss_mm": 0.29037719512505283,
+   "puppet_pin_max_mm": 0.003055550804512747,
+   "ms_per_move": 8.712023334131421,
+   "iters": 13.233333333333333,
+   "rig_miss_mm": 0.2904814867040666,
+   "fit_joint_mm": 0.0001790292872445742,
+   "fit_angle_deg": 0.0,
+   "fit_updates": 2,
+   "fit_settled": true,
+   "rig_pin_move_mm": 0.0029041810716361844
+  },
+  {
+   "start": "multi A3/1/+37,B3/0/+29,B2/2/-32,A1/0/+44",
+   "puppet_miss_mm": 0.3710741451549523,
+   "puppet_pin_max_mm": 0.003945770399395019,
+   "ms_per_move": 9.223856667328315,
+   "iters": 14.033333333333333,
+   "rig_miss_mm": 0.371053554805541,
+   "fit_joint_mm": 0.00011047680898538736,
+   "fit_angle_deg": 0.0,
+   "fit_updates": 2,
+   "fit_settled": true,
+   "rig_pin_move_mm": 0.0037330226861621517
+  }
+ ],
+ "summary": {
+  "puppet_miss_mm": {
+   "max": 0.4837348561802388,
+   "median": 0.27209174602047237,
+   "mean": 0.2651172342214558,
+   "n": 14
+  },
+  "rig_miss_mm": {
+   "max": 0.48363385469398174,
+   "median": 0.2721011867563401,
+   "mean": 0.2650800941102566,
+   "n": 14
+  },
+  "fit_joint_mm": {
+   "max": 0.0003173579506646334,
+   "median": 0.0001580787837690819,
+   "mean": 0.00017250513342814615,
+   "n": 14
+  },
+  "fit_angle_deg": {
+   "max": 0.008723399807240807,
+   "median": 0.0,
+   "mean": 0.0006230999862314862,
+   "n": 14
+  },
+  "rig_pin_move_mm": {
+   "max": 0.0048521254446622945,
+   "median": 0.0027104262039110228,
+   "mean": 0.0026489377652551675,
+   "n": 14
+  }
+ }
+}

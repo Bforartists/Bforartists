@@ -1,0 +1,2 @@
+exit 0 r_q6_plain
+exit 0 r_q6_rigify

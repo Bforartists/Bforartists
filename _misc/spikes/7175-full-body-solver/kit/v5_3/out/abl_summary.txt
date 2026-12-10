@@ -1,0 +1,16 @@
+exit 0 ab_plain_D
+exit 0 ab_plain_C
+exit 0 ab_plain_B
+exit 0 ab_plain_A
+exit 0 ab_rigify_D
+exit 0 ab_rigify_C
+exit 0 ab_rigify_B
+exit 0 ab_rigify_A
+r_plain_v53_A.json                 drags 82 | pops 138 (in 127 out   4 lag   7) | lag strict max   325 n>100 16, att max   166 n>100  6 | lag mm max   121 | step med 11.1 p95(med of) 18.2 worst 34.6 | pend 0.04 >33 0.02 | worst miss 93 release_jump max 2.35 slip max 2.60
+r_plain_v53_B.json                 drags 82 | pops 149 (in 136 out   7 lag   6) | lag strict max   260 n>100 17, att max   184 n>100  6 | lag mm max   121 | step med 10.6 p95(med of) 17.6 worst 35.4 | pend 0.04 >33 0.02 | worst miss 93 release_jump max 2.64 slip max 2.60
+r_plain_v53_C.json                 drags 82 | pops 141 (in 132 out   2 lag   7) | lag strict max   285 n>100 14, att max   182 n>100  6 | lag mm max   121 | step med 10.6 p95(med of) 16.2 worst 33.5 | pend 0.03 >33 0.02 | worst miss 93 release_jump max 8.13 slip max 2.64
+r_plain_v53_D.json                 drags 82 | pops 153 (in 137 out  10 lag   6) | lag strict max   344 n>100 14, att max   178 n>100  6 | lag mm max   121 | step med 10.4 p95(med of) 16.3 worst 34.7 | pend 0.03 >33 0.02 | worst miss 93 release_jump max 8.92 slip max 2.63
+r_rigify_v53_A.json                drags 82 | pops  82 (in  45 out  37 lag   0) | lag strict max   150 n>100  5, att max   150 n>100  5 | lag mm max   252 | step med 18.1 p95(med of) 25.4 worst 54.8 | pend 0.00 >33 0.02 | worst miss 258 release_jump max 7.00 slip max 51.54
+r_rigify_v53_B.json                drags 82 | pops  77 (in  44 out  33 lag   0) | lag strict max   144 n>100  5, att max   144 n>100  5 | lag mm max   252 | step med 17.7 p95(med of) 24.7 worst 55.9 | pend 0.00 >33 0.02 | worst miss 258 release_jump max 6.85 slip max 51.74
+r_rigify_v53_C.json                drags 82 | pops  77 (in  43 out  33 lag   1) | lag strict max   232 n>100  7, att max   151 n>100  4 | lag mm max   251 | step med 17.6 p95(med of) 23.4 worst 57.5 | pend 0.00 >33 0.02 | worst miss 257 release_jump max 12.20 slip max 51.47
+r_rigify_v53_D.json                drags 82 | pops  87 (in  45 out  41 lag   1) | lag strict max   246 n>100  5, att max   148 n>100  3 | lag mm max   251 | step med 17.6 p95(med of) 22.8 worst 56.8 | pend 0.00 >33 0.02 | worst miss 257 release_jump max 7.96 slip max 51.47

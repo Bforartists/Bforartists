@@ -1,0 +1,281 @@
+{
+ "kind": "plain",
+ "K": 0.009439051069584736,
+ "height_world_m": 185.39999276399612,
+ "objscale": 100.0,
+ "code": "<work>/kit/v5_1/code",
+ "puppet_sha": "8bce589ed6d6228e",
+ "scale": [
+  {
+   "solver": "puppet",
+   "dragged": "RightHandTip",
+   "frac_of_height": 1e-07,
+   "drag_world_mm": 0.018539999276399613,
+   "kept": 0,
+   "restored": 0,
+   "touch": true,
+   "mesh_after_rel_height": 0.0,
+   "miss_rel": 0.9798000515155931
+  },
+  {
+   "solver": "puppet",
+   "dragged": "RightHandTip",
+   "frac_of_height": 1e-06,
+   "drag_world_mm": 0.18539999276399613,
+   "kept": 0,
+   "restored": 0,
+   "touch": true,
+   "mesh_after_rel_height": 0.0,
+   "miss_rel": 0.9979796440455901
+  },
+  {
+   "solver": "puppet",
+   "dragged": "RightHandTip",
+   "frac_of_height": 3e-06,
+   "drag_world_mm": 0.5561999782919885,
+   "kept": 0,
+   "restored": 0,
+   "touch": false,
+   "mesh_after_rel_height": 0.0,
+   "miss_rel": 0.9993265392732384
+  },
+  {
+   "solver": "puppet",
+   "dragged": "RightHandTip",
+   "frac_of_height": 1e-05,
+   "drag_world_mm": 1.8539999276399615,
+   "kept": 0,
+   "restored": 1,
+   "touch": false,
+   "mesh_after_rel_height": 0.0,
+   "miss_rel": 0.9997979608657409
+  },
+  {
+   "solver": "puppet",
+   "dragged": "RightHandTip",
+   "frac_of_height": 0.0001,
+   "drag_world_mm": 18.539999276399612,
+   "kept": 1,
+   "restored": 2,
+   "touch": false,
+   "mesh_after_rel_height": 0.00011170327486640276,
+   "miss_rel": 0.06700229141082237
+  },
+  {
+   "solver": "puppet",
+   "dragged": "RightHandTip",
+   "frac_of_height": 0.001,
+   "drag_world_mm": 185.39999276399612,
+   "kept": 3,
+   "restored": 0,
+   "touch": false,
+   "mesh_after_rel_height": 0.0012260674693639353,
+   "miss_rel": 0.007790468794415686
+  },
+  {
+   "solver": "puppet",
+   "dragged": "Hips",
+   "frac_of_height": 1e-07,
+   "drag_world_mm": 0.018539999276399613,
+   "kept": 0,
+   "restored": 0,
+   "touch": true,
+   "mesh_after_rel_height": 0.0,
+   "miss_rel": 1.0000000002666607
+  },
+  {
+   "solver": "puppet",
+   "dragged": "Hips",
+   "frac_of_height": 1e-06,
+   "drag_world_mm": 0.18539999276399613,
+   "kept": 0,
+   "restored": 0,
+   "touch": true,
+   "mesh_after_rel_height": 0.0,
+   "miss_rel": 1.0000000000128955
+  },
+  {
+   "solver": "puppet",
+   "dragged": "Hips",
+   "frac_of_height": 3e-06,
+   "drag_world_mm": 0.5561999782919885,
+   "kept": 0,
+   "restored": 1,
+   "touch": false,
+   "mesh_after_rel_height": 0.0,
+   "miss_rel": 0.9999999999917479
+  },
+  {
+   "solver": "puppet",
+   "dragged": "Hips",
+   "frac_of_height": 1e-05,
+   "drag_world_mm": 1.8539999276399615,
+   "kept": 1,
+   "restored": 0,
+   "touch": false,
+   "mesh_after_rel_height": 9.001780576309907e-06,
+   "miss_rel": 0.10303686400600245
+  },
+  {
+   "solver": "puppet",
+   "dragged": "Hips",
+   "frac_of_height": 0.0001,
+   "drag_world_mm": 18.539999276399612,
+   "kept": 1,
+   "restored": 0,
+   "touch": false,
+   "mesh_after_rel_height": 0.00010004836126241582,
+   "miss_rel": 0.00015937170313610037
+  },
+  {
+   "solver": "puppet",
+   "dragged": "Hips",
+   "frac_of_height": 0.001,
+   "drag_world_mm": 185.39999276399612,
+   "kept": 1,
+   "restored": 0,
+   "touch": false,
+   "mesh_after_rel_height": 0.0010000335235953426,
+   "miss_rel": 1.3743789598460611e-06
+  },
+  {
+   "solver": "old",
+   "dragged": "RightHandTip",
+   "frac_of_height": 1e-07,
+   "drag_world_mm": 0.018539999276399613,
+   "kept": 0,
+   "restored": 0,
+   "touch": true,
+   "mesh_after_rel_height": 0.0,
+   "miss_rel": 0.9798000515155931
+  },
+  {
+   "solver": "old",
+   "dragged": "RightHandTip",
+   "frac_of_height": 1e-06,
+   "drag_world_mm": 0.18539999276399613,
+   "kept": 0,
+   "restored": 0,
+   "touch": true,
+   "mesh_after_rel_height": 0.0,
+   "miss_rel": 0.9979796440455901
+  },
+  {
+   "solver": "old",
+   "dragged": "RightHandTip",
+   "frac_of_height": 3e-06,
+   "drag_world_mm": 0.5561999782919885,
+   "kept": 0,
+   "restored": 0,
+   "touch": false,
+   "mesh_after_rel_height": 0.0,
+   "miss_rel": 0.9993265392732384
+  },
+  {
+   "solver": "old",
+   "dragged": "RightHandTip",
+   "frac_of_height": 1e-05,
+   "drag_world_mm": 1.8539999276399615,
+   "kept": 0,
+   "restored": 0,
+   "touch": false,
+   "mesh_after_rel_height": 0.0,
+   "miss_rel": 0.9997979608657409
+  },
+  {
+   "solver": "old",
+   "dragged": "RightHandTip",
+   "frac_of_height": 0.0001,
+   "drag_world_mm": 18.539999276399612,
+   "kept": 0,
+   "restored": 6,
+   "touch": false,
+   "mesh_after_rel_height": 0.0,
+   "miss_rel": 0.9999797960512545
+  },
+  {
+   "solver": "old",
+   "dragged": "RightHandTip",
+   "frac_of_height": 0.001,
+   "drag_world_mm": 185.39999276399612,
+   "kept": 7,
+   "restored": 1,
+   "touch": false,
+   "mesh_after_rel_height": 0.00113683794875278,
+   "miss_rel": 0.004861975425805205
+  },
+  {
+   "solver": "old",
+   "dragged": "Hips",
+   "frac_of_height": 1e-07,
+   "drag_world_mm": 0.018539999276399613,
+   "kept": 0,
+   "restored": 0,
+   "touch": true,
+   "mesh_after_rel_height": 0.0,
+   "miss_rel": 1.0000000002666607
+  },
+  {
+   "solver": "old",
+   "dragged": "Hips",
+   "frac_of_height": 1e-06,
+   "drag_world_mm": 0.18539999276399613,
+   "kept": 0,
+   "restored": 0,
+   "touch": true,
+   "mesh_after_rel_height": 0.0,
+   "miss_rel": 1.0000000000128955
+  },
+  {
+   "solver": "old",
+   "dragged": "Hips",
+   "frac_of_height": 3e-06,
+   "drag_world_mm": 0.5561999782919885,
+   "kept": 0,
+   "restored": 1,
+   "touch": false,
+   "mesh_after_rel_height": 0.0,
+   "miss_rel": 0.9999999999917479
+  },
+  {
+   "solver": "old",
+   "dragged": "Hips",
+   "frac_of_height": 1e-05,
+   "drag_world_mm": 1.8539999276399615,
+   "kept": 1,
+   "restored": 0,
+   "touch": false,
+   "mesh_after_rel_height": 9.001780576309907e-06,
+   "miss_rel": 0.10303686400600245
+  },
+  {
+   "solver": "old",
+   "dragged": "Hips",
+   "frac_of_height": 0.0001,
+   "drag_world_mm": 18.539999276399612,
+   "kept": 1,
+   "restored": 0,
+   "touch": false,
+   "mesh_after_rel_height": 0.00010004836126241582,
+   "miss_rel": 0.00015937170313610037
+  },
+  {
+   "solver": "old",
+   "dragged": "Hips",
+   "frac_of_height": 0.001,
+   "drag_world_mm": 185.39999276399612,
+   "kept": 1,
+   "restored": 0,
+   "touch": false,
+   "mesh_after_rel_height": 0.0010000335235953426,
+   "miss_rel": 1.3743789598460611e-06
+  }
+ ],
+ "picking_note": {
+  "K": 0.009439051069584736,
+  "note": "drag_op.py picks joints and intersects the mouse plane with pose.P, which is in K units; K != 1 means world and puppet units differ"
+ },
+ "seconds": {
+  "scale": 0.6594035625457764
+ }
+}

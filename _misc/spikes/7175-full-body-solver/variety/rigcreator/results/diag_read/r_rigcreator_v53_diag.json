@@ -1,0 +1,378 @@
+{
+ "kind": "rigcreator",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "only": "T01,T02,T06,T09",
+  "tag": "diag"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v5_3/code"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "diag": [
+  {
+   "task": "T01 hips held: arm overhead, forward, down",
+   "drags": [
+    {
+     "task": "T01",
+     "drag": 0,
+     "dragged": "RightHandTip",
+     "press_read_vs_rig_mm": 0.0,
+     "press_worst": "toe_end_R",
+     "press_unclamped_vs_rig_mm": 0.0,
+     "clamped_joints_deg": [],
+     "end_gap_top": [],
+     "end_rot_diff_deg": [],
+     "pins": [
+      "hips"
+     ]
+    },
+    {
+     "task": "T01",
+     "drag": 1,
+     "dragged": "RightHandTip",
+     "press_read_vs_rig_mm": 0.0,
+     "press_worst": "toe_end_R",
+     "press_unclamped_vs_rig_mm": 0.0,
+     "clamped_joints_deg": [],
+     "end_gap_top": [],
+     "end_rot_diff_deg": [],
+     "pins": [
+      "hips"
+     ]
+    },
+    {
+     "task": "T01",
+     "drag": 2,
+     "dragged": "RightHandTip",
+     "press_read_vs_rig_mm": 0.0,
+     "press_worst": "hand_end_R",
+     "press_unclamped_vs_rig_mm": 0.0,
+     "clamped_joints_deg": [],
+     "end_gap_top": [],
+     "end_rot_diff_deg": [],
+     "pins": [
+      "hips"
+     ]
+    }
+   ]
+  },
+  {
+   "task": "T02 hips+head pinned: hand forward, back arches",
+   "drags": [
+    {
+     "task": "T02",
+     "drag": 0,
+     "dragged": "RightHandTip",
+     "press_read_vs_rig_mm": 0.0,
+     "press_worst": "toe_end_R",
+     "press_unclamped_vs_rig_mm": 0.0,
+     "clamped_joints_deg": [],
+     "end_gap_top": [],
+     "end_rot_diff_deg": [
+      [
+       "spine1",
+       8.4
+      ],
+      [
+       "spine2",
+       4.2
+      ]
+     ],
+     "pins": [
+      "hips",
+      "head"
+     ]
+    },
+    {
+     "task": "T02",
+     "drag": 1,
+     "dragged": "RightHandTip",
+     "press_read_vs_rig_mm": 0.0,
+     "press_worst": "hand_end_L",
+     "press_unclamped_vs_rig_mm": 0.0,
+     "clamped_joints_deg": [],
+     "end_gap_top": [],
+     "end_rot_diff_deg": [
+      [
+       "spine1",
+       13.1
+      ],
+      [
+       "spine2",
+       6.6
+      ]
+     ],
+     "pins": [
+      "hips",
+      "head"
+     ]
+    },
+    {
+     "task": "T02",
+     "drag": 2,
+     "dragged": "RightHandTip",
+     "press_read_vs_rig_mm": 167.21,
+     "press_worst": "hand_end_R",
+     "press_unclamped_vs_rig_mm": 0.0,
+     "clamped_joints_deg": [
+      [
+       "spine2",
+       6.5
+      ],
+      [
+       "spine3",
+       13.1
+      ],
+      [
+       "neck",
+       13.1
+      ],
+      [
+       "head",
+       13.1
+      ],
+      [
+       "clav_L",
+       13.1
+      ],
+      [
+       "uarm_L",
+       13.1
+      ],
+      [
+       "farm_L",
+       13.1
+      ],
+      [
+       "hand_L",
+       13.1
+      ],
+      [
+       "clav_R",
+       13.1
+      ],
+      [
+       "uarm_R",
+       13.1
+      ],
+      [
+       "farm_R",
+       13.1
+      ],
+      [
+       "hand_R",
+       13.1
+      ]
+     ],
+     "end_gap_top": [
+      [
+       "hand_end_L",
+       148.7
+      ],
+      [
+       "hand_L",
+       142.3
+      ],
+      [
+       "hand_end_R",
+       104.1
+      ],
+      [
+       "hand_R",
+       103.4
+      ],
+      [
+       "farm_R",
+       98.2
+      ]
+     ],
+     "end_rot_diff_deg": [
+      [
+       "spine2",
+       6.5
+      ],
+      [
+       "spine3",
+       13.1
+      ],
+      [
+       "neck",
+       13.1
+      ],
+      [
+       "head",
+       13.1
+      ],
+      [
+       "clav_L",
+       13.1
+      ],
+      [
+       "uarm_L",
+       13.1
+      ],
+      [
+       "farm_L",
+       13.1
+      ],
+      [
+       "hand_L",
+       13.1
+      ]
+     ],
+     "pins": [
+      "hips",
+      "head"
+     ]
+    }
+   ]
+  },
+  {
+   "task": "T06 feet pinned: reach across to the other knee",
+   "drags": [
+    {
+     "task": "T06",
+     "drag": 0,
+     "dragged": "LeftHandTip",
+     "press_read_vs_rig_mm": 0.0,
+     "press_worst": "toe_end_R",
+     "press_unclamped_vs_rig_mm": 0.0,
+     "clamped_joints_deg": [],
+     "end_gap_top": [],
+     "end_rot_diff_deg": [
+      [
+       "spine1",
+       9.6
+      ],
+      [
+       "spine2",
+       4.8
+      ]
+     ],
+     "pins": [
+      "foot_L",
+      "toe_L",
+      "toe_end_L",
+      "foot_R",
+      "toe_R",
+      "toe_end_R"
+     ]
+    },
+    {
+     "task": "T06",
+     "drag": 1,
+     "dragged": "LeftHandTip",
+     "press_read_vs_rig_mm": 0.0,
+     "press_worst": "toe_end_L",
+     "press_unclamped_vs_rig_mm": 0.0,
+     "clamped_joints_deg": [],
+     "end_gap_top": [],
+     "end_rot_diff_deg": [],
+     "pins": [
+      "foot_L",
+      "toe_L",
+      "toe_end_L",
+      "foot_R",
+      "toe_R",
+      "toe_end_R"
+     ]
+    }
+   ]
+  },
+  {
+   "task": "T09 elbow pinned: place the hand",
+   "drags": [
+    {
+     "task": "T09",
+     "drag": 0,
+     "dragged": "RightForeArm",
+     "press_read_vs_rig_mm": 0.0,
+     "press_worst": "toe_end_R",
+     "press_unclamped_vs_rig_mm": 0.0,
+     "clamped_joints_deg": [],
+     "end_gap_top": [],
+     "end_rot_diff_deg": [
+      [
+       "spine1",
+       1.0
+      ]
+     ],
+     "pins": [
+      "foot_L",
+      "toe_L",
+      "toe_end_L",
+      "foot_R",
+      "toe_R",
+      "toe_end_R"
+     ]
+    },
+    {
+     "task": "T09",
+     "drag": 1,
+     "dragged": "RightHandTip",
+     "press_read_vs_rig_mm": 0.0,
+     "press_worst": "toe_L",
+     "press_unclamped_vs_rig_mm": 0.0,
+     "clamped_joints_deg": [],
+     "end_gap_top": [],
+     "end_rot_diff_deg": [],
+     "pins": [
+      "foot_L",
+      "toe_L",
+      "toe_end_L",
+      "foot_R",
+      "toe_R",
+      "toe_end_R",
+      "farm_R"
+     ]
+    },
+    {
+     "task": "T09",
+     "drag": 2,
+     "dragged": "RightHandTip",
+     "press_read_vs_rig_mm": 0.0,
+     "press_worst": "hand_end_L",
+     "press_unclamped_vs_rig_mm": 0.0,
+     "clamped_joints_deg": [],
+     "end_gap_top": [],
+     "end_rot_diff_deg": [],
+     "pins": [
+      "foot_L",
+      "toe_L",
+      "toe_end_L",
+      "foot_R",
+      "toe_R",
+      "toe_end_R",
+      "farm_R"
+     ]
+    },
+    {
+     "task": "T09",
+     "drag": 3,
+     "dragged": "RightHandTip",
+     "press_read_vs_rig_mm": 0.0,
+     "press_worst": "foot_R",
+     "press_unclamped_vs_rig_mm": 0.0,
+     "clamped_joints_deg": [],
+     "end_gap_top": [],
+     "end_rot_diff_deg": [],
+     "pins": [
+      "foot_L",
+      "toe_L",
+      "toe_end_L",
+      "foot_R",
+      "toe_R",
+      "toe_end_R",
+      "farm_R"
+     ]
+    }
+   ]
+  }
+ ],
+ "seconds": {
+  "diag": 22.3
+ }
+}

@@ -1,0 +1,267 @@
+{
+ "code": "<work>/kit/v4_1/code",
+ "map": "cloudrig__biped_light__LIKO.json",
+ "puppet_sha": "e52bbbcf2d1574c9c624b550f8ebc72486aacbbc39307dfe9d01fd2d73a47e54",
+ "micro": [
+  {
+   "start": "rest, FK state",
+   "worst_mesh_mm": 4.8148061113764475,
+   "worst_grab": "clav_L",
+   "deform_mm_at_that_grab": 4.819721221923828
+  },
+  {
+   "start": "rest, stored state (all IK, Spine_ik 1)",
+   "worst_mesh_mm": 4.81286854985595,
+   "worst_grab": "clav_L",
+   "deform_mm_at_that_grab": 4.8177809715271
+  },
+  {
+   "start": "FK-Spine X 30",
+   "worst_mesh_mm": 3.827398142141368,
+   "worst_grab": "farm_L",
+   "deform_mm_at_that_grab": 3.3335959911346436
+  },
+  {
+   "start": "FK-Spine Y 30",
+   "worst_mesh_mm": 4.816278562165435,
+   "worst_grab": "clav_L",
+   "deform_mm_at_that_grab": 4.821743488311768
+  },
+  {
+   "start": "FK-Spine Z 30",
+   "worst_mesh_mm": 4.9036094875378,
+   "worst_grab": "clav_R",
+   "deform_mm_at_that_grab": 4.908557415008545
+  },
+  {
+   "start": "FK-Chest X 30",
+   "worst_mesh_mm": 4.279463316600262,
+   "worst_grab": "clav_L",
+   "deform_mm_at_that_grab": 4.281396389007568
+  },
+  {
+   "start": "FK-Chest Y 30",
+   "worst_mesh_mm": 4.81246641901753,
+   "worst_grab": "clav_L",
+   "deform_mm_at_that_grab": 4.817957878112793
+  },
+  {
+   "start": "FK-Chest Z 30",
+   "worst_mesh_mm": 4.748377152886586,
+   "worst_grab": "clav_R",
+   "deform_mm_at_that_grab": 4.722313404083252
+  },
+  {
+   "start": "HipsLower-Spine X 30",
+   "worst_mesh_mm": 6.402359745716946,
+   "worst_grab": "foot_R",
+   "deform_mm_at_that_grab": 6.39247465133667
+  },
+  {
+   "start": "HipsLower-Spine Y 30",
+   "worst_mesh_mm": 4.857084709980266,
+   "worst_grab": "clav_R",
+   "deform_mm_at_that_grab": 4.862136363983154
+  },
+  {
+   "start": "HipsLower-Spine Z 30",
+   "worst_mesh_mm": 4.938667257564853,
+   "worst_grab": "clav_L",
+   "deform_mm_at_that_grab": 4.943602561950684
+  },
+  {
+   "start": "CHST-Spine X 30 (IK spine)",
+   "worst_mesh_mm": 3.7920368739168664,
+   "worst_grab": "farm_R",
+   "deform_mm_at_that_grab": 3.3135645389556885
+  },
+  {
+   "start": "CHST-Spine Y 30 (IK spine)",
+   "worst_mesh_mm": 4.812439461166651,
+   "worst_grab": "clav_L",
+   "deform_mm_at_that_grab": 4.817897319793701
+  },
+  {
+   "start": "CHST-Spine Z 30 (IK spine)",
+   "worst_mesh_mm": 4.83280595387364,
+   "worst_grab": "clav_R",
+   "deform_mm_at_that_grab": 4.8378190994262695
+  },
+  {
+   "start": "HIP-Spine X 20 (FK)",
+   "worst_mesh_mm": 5.167123032271049,
+   "worst_grab": "clav_L",
+   "deform_mm_at_that_grab": 5.17239236831665
+  },
+  {
+   "start": "HIP-Spine X 20 (IK spine)",
+   "worst_mesh_mm": 4.028135647566669,
+   "worst_grab": "clav_L",
+   "deform_mm_at_that_grab": 4.022412300109863
+  },
+  {
+   "start": "TORSO-Spine Z 30 (turn)",
+   "worst_mesh_mm": 4.825764908673949,
+   "worst_grab": "clav_R",
+   "deform_mm_at_that_grab": 4.830733776092529
+  },
+  {
+   "start": "FK-Thigh.L X 30, FK-Knee.L X 40",
+   "worst_mesh_mm": 4.85585405708325,
+   "worst_grab": "clav_R",
+   "deform_mm_at_that_grab": 4.860762596130371
+  },
+  {
+   "start": "FK-UpperArm.L Y 30 + FK-Forearm.L X 60",
+   "worst_mesh_mm": 4.8148061113764475,
+   "worst_grab": "clav_L",
+   "deform_mm_at_that_grab": 4.819721221923828
+  },
+  {
+   "start": "IK-Foot.L down 0.08 H (beyond reach)",
+   "worst_mesh_mm": 4.713833067542957,
+   "worst_grab": "clav_L",
+   "deform_mm_at_that_grab": 4.7187981605529785
+  },
+  {
+   "start": "combined FK spine",
+   "worst_mesh_mm": 6.738659380079725,
+   "worst_grab": "thigh_L",
+   "deform_mm_at_that_grab": 6.697696208953857
+  },
+  {
+   "start": "combined IK spine (stored)",
+   "worst_mesh_mm": 4.693732912400863,
+   "worst_grab": "clav_L",
+   "deform_mm_at_that_grab": 4.697214126586914
+  },
+  {
+   "start": "TORSO-Spine Z 90 (turn)",
+   "worst_mesh_mm": 4.864922991890655,
+   "worst_grab": "clav_R",
+   "deform_mm_at_that_grab": 4.870050430297852
+  },
+  {
+   "start": "TORSO-Spine X 30 (turn)",
+   "worst_mesh_mm": 6.406904215024934,
+   "worst_grab": "foot_R",
+   "deform_mm_at_that_grab": 6.396847248077393
+  },
+  {
+   "start": "TORSO-Spine Y 30 (turn)",
+   "worst_mesh_mm": 4.889162863698486,
+   "worst_grab": "clav_L",
+   "deform_mm_at_that_grab": 4.894953727722168
+  },
+  {
+   "start": "TORSO-Spine Z 30 (turn), IK legs",
+   "worst_mesh_mm": 4.885006313352669,
+   "worst_grab": "clav_R",
+   "deform_mm_at_that_grab": 4.890037536621094
+  },
+  {
+   "start": "FK-UpperArm.R moved 30 mm up",
+   "worst_mesh_mm": 4.8148061113764475,
+   "worst_grab": "clav_L",
+   "deform_mm_at_that_grab": 4.819721221923828
+  },
+  {
+   "start": "FK-Thigh.L moved 40 mm fwd",
+   "worst_mesh_mm": 4.8148061113764475,
+   "worst_grab": "clav_L",
+   "deform_mm_at_that_grab": 4.819721221923828
+  },
+  {
+   "start": "FK-Spine moved 50 mm side",
+   "worst_mesh_mm": 4.876694917208558,
+   "worst_grab": "clav_R",
+   "deform_mm_at_that_grab": 4.88163948059082
+  }
+ ],
+ "microkey": {
+  "FK-Hand.R X keyed 170 to 230 deg | 2 mm drag of hips": {
+   "euler_frame11_before": [
+    200.0,
+    0.0,
+    0.0
+   ],
+   "euler_frame11_after": [
+    200.0,
+    0.0,
+    0.0
+   ],
+   "mesh_moved_mm_by_frame": {
+    "3": 0.2245117400965582,
+    "5": 0.7606504807862013,
+    "8": 1.6948699833413736,
+    "11": 2.1630643693855967,
+    "14": 1.6948699833413736,
+    "16": 1.0814569951339574,
+    "19": 0.22451307962850936
+   }
+  },
+  "FK-Hand.R X keyed 170 to 230 deg | 2 mm drag of hand_R": {
+   "euler_frame11_before": [
+    200.0,
+    0.0,
+    0.0
+   ],
+   "euler_frame11_after": [
+    200.0,
+    0.0,
+    0.0
+   ],
+   "mesh_moved_mm_by_frame": {
+    "3": 0.20807654208396695,
+    "5": 0.7072013550143459,
+    "8": 1.5742782614509754,
+    "11": 2.0085735496636836,
+    "14": 1.57264890325802,
+    "16": 1.002827734211577,
+    "19": 0.20880270886403468
+   }
+  },
+  "FK-UpperArm.R Y past 90 (40,100,0) to (60,120,10) | 2 mm drag of hips": {
+   "euler_frame11_before": [
+    50.0,
+    110.0,
+    5.0
+   ],
+   "euler_frame11_after": [
+    50.0,
+    110.0,
+    5.0
+   ],
+   "mesh_moved_mm_by_frame": {
+    "3": 0.2245117400965582,
+    "5": 0.7606504807862013,
+    "8": 1.6948699833413736,
+    "11": 2.1630643693855967,
+    "14": 1.6948699833413736,
+    "16": 1.0814569951339574,
+    "19": 0.22451307962850936
+   }
+  },
+  "FK-UpperArm.R Y past 90 (40,100,0) to (60,120,10) | 2 mm drag of hand_R": {
+   "euler_frame11_before": [
+    50.0,
+    110.0,
+    5.0
+   ],
+   "euler_frame11_after": [
+    50.1,
+    110.0,
+    5.1
+   ],
+   "mesh_moved_mm_by_frame": {
+    "3": 0.2327728967579977,
+    "5": 0.7855623979941787,
+    "8": 1.6619191786011989,
+    "11": 2.014616044382788,
+    "14": 1.5273480774443553,
+    "16": 0.9722615749494072,
+    "19": 0.20301142086876992
+   }
+  }
+ }
+}

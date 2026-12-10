@@ -1,0 +1,241 @@
+{
+ "kind": "quad",
+ "joints": 36,
+ "height_m": 0.8500000052154064,
+ "views": {
+  "fill 0.75 yaw 0": {
+   "nn_px_median": 20.9,
+   "nn_px_min": 0.0,
+   "under_36px": 25,
+   "under_18px": 14,
+   "closest": [
+    [
+     "DEF-spine.004",
+     "DEF-spine.003",
+     0.0
+    ],
+    [
+     "DEF-spine.003",
+     "DEF-spine.004",
+     0.0
+    ],
+    [
+     "DEF-spine.006",
+     "DEF-spine.004",
+     0.4
+    ],
+    [
+     "DEF-spine.005",
+     "DEF-spine",
+     1.2
+    ],
+    [
+     "DEF-spine",
+     "DEF-spine.005",
+     1.2
+    ],
+    [
+     "DEF-spine.001",
+     "DEF-spine.007",
+     2.2
+    ]
+   ],
+   "px_per_100mm": 72.2
+  },
+  "fill 0.75 yaw 28": {
+   "nn_px_median": 45.4,
+   "nn_px_min": 0.0,
+   "under_36px": 9,
+   "under_18px": 2,
+   "closest": [
+    [
+     "DEF-spine.004",
+     "DEF-spine.003",
+     0.0
+    ],
+    [
+     "DEF-spine.003",
+     "DEF-spine.004",
+     0.0
+    ],
+    [
+     "DEF-spine.002",
+     "DEF-spine.004",
+     28.5
+    ],
+    [
+     "DEF-front_shin.L",
+     "DEF-shin.R",
+     29.0
+    ],
+    [
+     "DEF-shin.R",
+     "DEF-front_shin.L",
+     29.0
+    ],
+    [
+     "DEF-spine.001",
+     "DEF-spine.002",
+     31.6
+    ]
+   ],
+   "px_per_100mm": 73.1
+  },
+  "fill 0.75 yaw 90": {
+   "nn_px_median": 38.9,
+   "nn_px_min": 0.0,
+   "under_36px": 17,
+   "under_18px": 4,
+   "closest": [
+    [
+     "DEF-spine.004",
+     "DEF-spine.003",
+     0.0
+    ],
+    [
+     "DEF-spine.003",
+     "DEF-spine.004",
+     0.0
+    ],
+    [
+     "DEF-shoulder.R",
+     "DEF-shoulder.L",
+     10.0
+    ],
+    [
+     "DEF-shoulder.L",
+     "DEF-shoulder.R",
+     10.0
+    ],
+    [
+     "DEF-front_thigh.L",
+     "DEF-front_thigh.R",
+     18.3
+    ],
+    [
+     "DEF-front_thigh.R",
+     "DEF-front_thigh.L",
+     18.3
+    ]
+   ],
+   "px_per_100mm": 80.7
+  },
+  "fill 1.50 yaw 0": {
+   "nn_px_median": 65.2,
+   "nn_px_min": 0.0,
+   "under_36px": 8,
+   "under_18px": 6,
+   "closest": [
+    [
+     "DEF-spine.004",
+     "DEF-spine.003",
+     0.0
+    ],
+    [
+     "DEF-spine.003",
+     "DEF-spine.004",
+     0.0
+    ],
+    [
+     "DEF-spine.001",
+     "DEF-spine.004",
+     0.9
+    ],
+    [
+     "DEF-spine.002",
+     "DEF-spine",
+     3.5
+    ],
+    [
+     "DEF-spine",
+     "DEF-spine.002",
+     3.5
+    ],
+    [
+     "DEF-spine.005",
+     "DEF-spine.001",
+     8.0
+    ]
+   ],
+   "px_per_100mm": 132.9
+  },
+  "fill 1.50 yaw 28": {
+   "nn_px_median": 106.7,
+   "nn_px_min": 0.0,
+   "under_36px": 2,
+   "under_18px": 2,
+   "closest": [
+    [
+     "DEF-spine.004",
+     "DEF-spine.003",
+     0.0
+    ],
+    [
+     "DEF-spine.003",
+     "DEF-spine.004",
+     0.0
+    ],
+    [
+     "DEF-spine.002",
+     "DEF-spine.001",
+     48.2
+    ],
+    [
+     "DEF-spine.001",
+     "DEF-spine.002",
+     48.2
+    ],
+    [
+     "DEF-spine",
+     "DEF-spine.001",
+     55.5
+    ],
+    [
+     "DEF-spine.009",
+     "DEF-shoulder.R",
+     65.9
+    ]
+   ],
+   "px_per_100mm": 136.0
+  },
+  "fill 1.50 yaw 90": {
+   "nn_px_median": 109.7,
+   "nn_px_min": 0.0,
+   "under_36px": 2,
+   "under_18px": 2,
+   "closest": [
+    [
+     "DEF-spine.004",
+     "DEF-spine.003",
+     0.0
+    ],
+    [
+     "DEF-spine.003",
+     "DEF-spine.004",
+     0.0
+    ],
+    [
+     "DEF-shoulder.R",
+     "DEF-shoulder.L",
+     46.2
+    ],
+    [
+     "DEF-shoulder.L",
+     "DEF-shoulder.R",
+     46.2
+    ],
+    [
+     "DEF-thigh.L",
+     "DEF-thigh.R",
+     59.7
+    ],
+    [
+     "DEF-thigh.R",
+     "DEF-thigh.L",
+     59.7
+    ]
+   ],
+   "px_per_100mm": 165.1
+  }
+ }
+}

@@ -1,0 +1,7 @@
+old solver lines 372, largest difference miss 0.0000 free 0.0000 pins 0.0000 mm
+puppet lines 372, worse 0, better 5
+  better plain  S4   elbow-up                               miss    1.4 ->    1.4 | pins  0.02 ->  0.01 | free   49.3 ->    0.3
+  better plain  S4   elbow-down                             miss    1.3 ->    1.4 | pins  0.02 ->  0.02 | free   54.6 ->    0.4
+  better plain  S4   elbow-back                             miss    1.8 ->    1.3 | pins  0.02 ->  0.03 | free   71.8 ->    0.4
+  better plain  S4   elbow-fwd-up                           miss    1.3 ->    1.4 | pins  0.01 ->  0.03 | free   36.5 ->    0.7
+  better plain  S8   3b place elbow-fwd                     miss    0.2 ->    0.4 | pins  0.02 ->  0.01 | free  108.1 ->    0.0

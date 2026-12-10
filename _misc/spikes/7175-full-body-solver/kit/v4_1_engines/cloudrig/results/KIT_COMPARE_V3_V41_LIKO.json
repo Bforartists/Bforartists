@@ -1,0 +1,356 @@
+{
+ "check_map.json": {
+  "leaves": 0,
+  "differing": 0,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 0,
+  "top_increases": [],
+  "top_decreases": []
+ },
+ "check_map_run.json": {
+  "leaves": 0,
+  "differing": 0,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 0,
+  "top_increases": [],
+  "top_decreases": []
+ },
+ "drift_drift_crouch.json": {
+  "leaves": 396,
+  "differing": 0,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 0,
+  "top_increases": [],
+  "top_decreases": []
+ },
+ "drift_drift_magnet.json": {
+  "leaves": 396,
+  "differing": 0,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 0,
+  "top_increases": [],
+  "top_decreases": []
+ },
+ "drift_drift_rest.json": {
+  "leaves": 396,
+  "differing": 0,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 0,
+  "top_increases": [],
+  "top_decreases": []
+ },
+ "drift_rig_drift.json": {
+  "leaves": 73,
+  "differing": 0,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 0,
+  "top_increases": [],
+  "top_decreases": []
+ },
+ "drift_rig_fk.json": {
+  "leaves": 132,
+  "differing": 45,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 0,
+  "top_increases": [],
+  "top_decreases": []
+ },
+ "heavy_update_cost.json": {
+  "leaves": 3,
+  "differing": 0,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 0,
+  "top_increases": [],
+  "top_decreases": []
+ },
+ "keep_rig_keep.json": {
+  "leaves": 44,
+  "differing": 13,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 0,
+  "top_increases": [],
+  "top_decreases": []
+ },
+ "magnet_rig_magnet.json": {
+  "leaves": 122,
+  "differing": 0,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 0,
+  "top_increases": [],
+  "top_decreases": []
+ },
+ "memory_rig_memory.json": {
+  "leaves": 19,
+  "differing": 18,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 0,
+  "top_increases": [],
+  "top_decreases": []
+ },
+ "pinned_rig_pinned.json": {
+  "leaves": 1838,
+  "differing": 745,
+  "increased_by_over_1": 14,
+  "decreased_by_over_1": 32,
+  "top_increases": [
+   [
+    "/hips_beyond_puppet_limits/pinned_first_joint_moved_mm_max",
+    8.163,
+    372.741
+   ],
+   [
+    "/hips/pinned_first_joint_moved_mm_max",
+    87.988,
+    372.741
+   ],
+   [
+    "/hips/pinned_all_joints_moved_mm_max",
+    87.988,
+    372.741
+   ],
+   [
+    "/hand/dragged_miss_mm_max",
+    19.818,
+    194.555
+   ],
+   [
+    "/hand_beyond_puppet_limits/dragged_miss_mm_max",
+    19.818,
+    194.555
+   ],
+   [
+    "/hand/n",
+    151.0,
+    277.0
+   ],
+   [
+    "/hips/n",
+    151.0,
+    277.0
+   ],
+   [
+    "/hips_within_puppet_limits/dragged_miss_mm_max",
+    1.399,
+    83.846
+   ]
+  ],
+  "top_decreases": [
+   [
+    "/rows[295]/dragged_joint_miss_mm",
+    88.848,
+    1.327
+   ],
+   [
+    "/rows[295]/skeleton_miss_mm",
+    88.848,
+    1.327
+   ],
+   [
+    "/rows[297]/skeleton_miss_mm",
+    81.98,
+    1.327
+   ],
+   [
+    "/rows[297]/dragged_joint_miss_mm",
+    81.98,
+    1.327
+   ],
+   [
+    "/rows[291]/limit_clamp_deg",
+    36.188,
+    0.0
+   ]
+  ]
+ },
+ "quality_q.json": {
+  "leaves": 516,
+  "differing": 0,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 0,
+  "top_increases": [],
+  "top_decreases": []
+ },
+ "r3_writer.json": {
+  "leaves": 60,
+  "differing": 39,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 1,
+  "top_increases": [],
+  "top_decreases": [
+   [
+    "/rows[3]/updates",
+    8.0,
+    4.0
+   ]
+  ]
+ },
+ "rigdrift_rig_rigdrift.json": {
+  "leaves": 8,
+  "differing": 4,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 0,
+  "top_increases": [],
+  "top_decreases": []
+ },
+ "stretch_rig_stretch.json": {
+  "leaves": 200,
+  "differing": 0,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 0,
+  "top_increases": [],
+  "top_decreases": []
+ },
+ "t1_t2_fit_shift_mesh.json": {
+  "leaves": 1852,
+  "differing": 720,
+  "increased_by_over_1": 2,
+  "decreased_by_over_1": 18,
+  "top_increases": [
+   [
+    "/ik/found/rows[1]/fit_warm/updates_run",
+    3.0,
+    10.0
+   ],
+   [
+    "/ik/off/rows[1]/fit_warm/updates_run",
+    3.0,
+    10.0
+   ]
+  ],
+  "top_decreases": [
+   [
+    "/ik/found/rows[13]/fit_warm/updates_run",
+    10.0,
+    2.0
+   ],
+   [
+    "/ik/off/rows[13]/fit_warm/updates_run",
+    10.0,
+    2.0
+   ],
+   [
+    "/ik/off/rows[12]/fit_warm/updates_run",
+    10.0,
+    3.0
+   ],
+   [
+    "/ik/found/rows[12]/fit_warm/updates_run",
+    10.0,
+    3.0
+   ],
+   [
+    "/ik/off/rows[12]/fit_cold/updates_run",
+    10.0,
+    4.0
+   ]
+  ]
+ },
+ "t3_roundtrip.json": {
+  "leaves": 375,
+  "differing": 138,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 0,
+  "top_increases": [],
+  "top_decreases": []
+ },
+ "t4_foot_hold.json": {
+  "leaves": 320,
+  "differing": 96,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 6,
+  "top_increases": [],
+  "top_decreases": [
+   [
+    "/fk/generated_keys/slip/parts/foot_R/pos_mm_at_frame",
+    20.0,
+    5.0
+   ],
+   [
+    "/fk/generated_keys/slip/parts/toe_R/pos_mm_at_frame",
+    20.0,
+    5.0
+   ],
+   [
+    "/fk/generated_keys/slip/parts/toe_L/pos_mm_at_frame",
+    20.0,
+    12.0
+   ],
+   [
+    "/fk/generated_keys/slip/parts/foot_L/pos_mm_at_frame",
+    20.0,
+    12.0
+   ],
+   [
+    "/ik/off/retime_B_to_30/parts/foot_R/pos_mm_at_frame",
+    29.0,
+    27.0
+   ]
+  ]
+ },
+ "touch_fk.json": {
+  "leaves": 190,
+  "differing": 4,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 0,
+  "top_increases": [],
+  "top_decreases": []
+ },
+ "touch_ik.json": {
+  "leaves": 190,
+  "differing": 26,
+  "increased_by_over_1": 0,
+  "decreased_by_over_1": 0,
+  "top_increases": [],
+  "top_decreases": []
+ },
+ "touch_rig_touch.json": {
+  "leaves": 1277,
+  "differing": 653,
+  "increased_by_over_1": 3,
+  "decreased_by_over_1": 21,
+  "top_increases": [
+   [
+    "/absolute_rewrite_mesh_mm_max",
+    326.749,
+    1618.215
+   ],
+   [
+    "/n_starts",
+    151.0,
+    277.0
+   ],
+   [
+    "/starts_with_old_write_loss_over_1mm",
+    36.0,
+    85.0
+   ]
+  ],
+  "top_decreases": [
+   [
+    "/rows[146]/absolute_rewrite_mesh_mm",
+    326.749,
+    0.0
+   ],
+   [
+    "/rows[146]/absolute_rewrite_rig_mm",
+    288.327,
+    0.0
+   ],
+   [
+    "/rows[147]/absolute_rewrite_mesh_mm",
+    287.433,
+    0.0
+   ],
+   [
+    "/rows[147]/absolute_rewrite_rig_mm",
+    259.956,
+    0.0
+   ],
+   [
+    "/rows[144]/absolute_rewrite_mesh_mm",
+    135.795,
+    0.0
+   ]
+  ]
+ }
+}

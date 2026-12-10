@@ -1,0 +1,195 @@
+{
+ "subject": "SN",
+ "map": "SN",
+ "solver_section": {},
+ "skw": {},
+ "env": null,
+ "code": "<work>/kit/v5_3/code",
+ "tests": {
+  "s01": [
+   {
+    "dragged": "jaw_up",
+    "skw": {},
+    "pops": 12,
+    "pops_in_reach": 12,
+    "pop_max": 364.8,
+    "pop_max_deg": 58.1,
+    "miss": 3.38,
+    "shown_vs_exact": {
+     "median": 0.268,
+     "p95": 90.764,
+     "max": 397.242,
+     "n": 612
+    },
+    "worst": [
+     {
+      "frame": 243,
+      "kind": "step",
+      "mm": 364.8,
+      "joint": "s13",
+      "deg": 58.1,
+      "deg_joint": "jaw_low",
+      "mouse": 28.29,
+      "miss": 7.4,
+      "solver_frame_moves": {
+       "s13": 364.8,
+       "s12": 344.3,
+       "s14": 340.2,
+       "s11": 295.6
+      },
+      "vs_exact": 191.1,
+      "pending": false
+     },
+     {
+      "frame": 242,
+      "kind": "step",
+      "mm": 264.6,
+      "joint": "s13",
+      "deg": 41.5,
+      "deg_joint": "jaw_low",
+      "mouse": 14.13,
+      "miss": 7.6,
+      "solver_frame_moves": {
+       "s13": 264.6,
+       "s14": 249.1,
+       "s12": 248.0,
+       "s11": 211.7
+      },
+      "vs_exact": 329.6,
+      "pending": false
+     },
+     {
+      "frame": 241,
+      "kind": "step",
+      "mm": 172.4,
+      "joint": "s13",
+      "deg": 26.0,
+      "deg_joint": "jaw_low",
+      "mouse": 13.71,
+      "miss": 7.7,
+      "solver_frame_moves": {
+       "s13": 172.4,
+       "s12": 162.3,
+       "s14": 161.4,
+       "s11": 139.3
+      },
+      "vs_exact": 397.2,
+      "pending": false
+     },
+     {
+      "frame": 462,
+      "kind": "step",
+      "mm": 168.6,
+      "joint": "s13",
+      "deg": 26.4,
+      "deg_joint": "jaw_low",
+      "mouse": 10.84,
+      "miss": 7.6,
+      "solver_frame_moves": {
+       "s13": 168.6,
+       "s14": 158.5,
+       "s12": 158.1,
+       "s11": 135.0
+      },
+      "vs_exact": 311.6,
+      "pending": false
+     }
+    ],
+    "twist_local_max_end": 14.2
+   },
+   {
+    "dragged": "jaw_up.tip",
+    "skw": {},
+    "pops": 8,
+    "pops_in_reach": 8,
+    "pop_max": 94.7,
+    "pop_max_deg": 19.4,
+    "miss": 2.04,
+    "shown_vs_exact": {
+     "median": 0.592,
+     "p95": 50.765,
+     "max": 119.236,
+     "n": 613
+    },
+    "worst": [
+     {
+      "frame": 242,
+      "kind": "step",
+      "mm": 94.7,
+      "joint": "s13",
+      "deg": 19.4,
+      "deg_joint": "jaw_up",
+      "mouse": 14.13,
+      "miss": 5.6,
+      "solver_frame_moves": {
+       "s13": 94.7,
+       "s14": 94.2,
+       "s12": 85.4,
+       "s15": 79.9
+      },
+      "vs_exact": 108.4,
+      "pending": false
+     },
+     {
+      "frame": 241,
+      "kind": "step",
+      "mm": 81.6,
+      "joint": "s13",
+      "deg": 16.9,
+      "deg_joint": "jaw_up",
+      "mouse": 13.71,
+      "miss": 5.6,
+      "solver_frame_moves": {
+       "s13": 81.6,
+       "s14": 81.1,
+       "s12": 73.6,
+       "s15": 68.2
+      },
+      "vs_exact": 119.2,
+      "pending": false
+     },
+     {
+      "frame": 240,
+      "kind": "step",
+      "mm": 80.5,
+      "joint": "s13",
+      "deg": 16.4,
+      "deg_joint": "jaw_up",
+      "mouse": 14.7,
+      "miss": 5.6,
+      "solver_frame_moves": {
+       "s13": 80.5,
+       "s14": 79.9,
+       "s12": 72.6,
+       "s15": 67.3
+      },
+      "vs_exact": 115.8,
+      "pending": false
+     },
+     {
+      "frame": 243,
+      "kind": "step",
+      "mm": 79.8,
+      "joint": "s13",
+      "deg": 16.8,
+      "deg_joint": "jaw_up",
+      "mouse": 13.97,
+      "miss": 5.5,
+      "solver_frame_moves": {
+       "s13": 79.8,
+       "s14": 79.0,
+       "s12": 72.1,
+       "s15": 66.0
+      },
+      "vs_exact": 100.4,
+      "pending": false
+     }
+    ],
+    "twist_local_max_end": 1.5
+   }
+  ]
+ },
+ "seconds": {
+  "s01": 23.6
+ }
+}

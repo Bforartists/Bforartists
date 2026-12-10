@@ -1,0 +1,61 @@
+{
+ "kind": "plain",
+ "K": 94.39051280563973,
+ "height_world_m": 0.018539998861998336,
+ "objscale": 0.01,
+ "code": "<work>/kit/v5_1/../v5/code",
+ "puppet_sha": "13c8e7767b6ec2d4",
+ "units": [
+  {
+   "solver": "puppet",
+   "dragged": "RightHandTip",
+   "objscale": 0.01,
+   "K": 94.39051280563973,
+   "height_world": 0.018539998861998336,
+   "joint_world_agree_rel_height": 94.49870659957014,
+   "miss_world_rel_height": 0.9126352358257886,
+   "miss_mm_at_1p75_height": 1597.1116626951302,
+   "moved_rel_height": 0.8582512624474573,
+   "target_rel_height": 0.10301575072754257
+  },
+  {
+   "solver": "puppet",
+   "dragged": "Hips",
+   "objscale": 0.01,
+   "K": 94.39051280563973,
+   "height_world": 0.018539998861998336,
+   "joint_world_agree_rel_height": 94.49870659957014,
+   "miss_world_rel_height": 0.4575324785515422,
+   "miss_mm_at_1p75_height": 800.6818374651989,
+   "moved_rel_height": 0.5032327224008699,
+   "target_rel_height": 0.04571428571428569
+  },
+  {
+   "solver": "old",
+   "dragged": "RightHandTip",
+   "objscale": 0.01,
+   "K": 94.39051280563973,
+   "height_world": 0.018539998861998336,
+   "joint_world_agree_rel_height": 94.49870659957014,
+   "miss_world_rel_height": 0.914862746108308,
+   "miss_mm_at_1p75_height": 1601.009805689539,
+   "moved_rel_height": 0.8604353556331156,
+   "target_rel_height": 0.10301575072754257
+  },
+  {
+   "solver": "old",
+   "dragged": "Hips",
+   "objscale": 0.01,
+   "K": 94.39051280563973,
+   "height_world": 0.018539998861998336,
+   "joint_world_agree_rel_height": 94.49870659957014,
+   "miss_world_rel_height": 0.46720571182317483,
+   "miss_mm_at_1p75_height": 817.6099956905559,
+   "moved_rel_height": 0.5129091301927753,
+   "target_rel_height": 0.04571428571428569
+  }
+ ],
+ "seconds": {
+  "units": 1.9426536560058594
+ }
+}

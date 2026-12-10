@@ -1,0 +1,1054 @@
+{
+ "kind": "rigify",
+ "mode": "fk",
+ "code": "<work>/window/v5_6/code",
+ "map": "<work>/window/v5_6/code\\maps\\rigify__biped_light__readorg.json",
+ "tol": [
+  0.05,
+  0.0001
+ ],
+ "cases": {
+  "A own drags: false re-plants": {
+   "rows": [
+    {
+     "joint": "hand_R",
+     "rounds": 3,
+     "after": {
+      "diff_mm": 0.0,
+      "diff_rot": 0.0,
+      "nan": false
+     },
+     "gaps_after": {
+      "foot_L": 0.001,
+      "foot_L:rot": 8.26e-09,
+      "foot_R": 0.001,
+      "foot_R:rot": 7.8e-08,
+      "hand_L": 0.034,
+      "hand_L:rot": 6.71e-08
+     },
+     "after_reeval": {
+      "diff_mm": 0.0,
+      "diff_rot": 0.0,
+      "nan": false
+     },
+     "undo_check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 0.0011980344229817873,
+      "diff_rot": 4.323773227666049e-06
+     },
+     "undo_gaps": {
+      "foot_L": 0.0,
+      "foot_L:rot": 0.0,
+      "foot_R": 0.0,
+      "foot_R:rot": 0.0,
+      "hand_L": 0.0,
+      "hand_L:rot": 0.0
+     },
+     "redo_check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.538625965360566e-07,
+      "diff_rot": 4.993739446755039e-10
+     },
+     "redo_gaps": {
+      "foot_L": 0.001,
+      "foot_L:rot": 8.26e-09,
+      "foot_R": 0.001,
+      "foot_R:rot": 7.8e-08,
+      "hand_L": 0.034,
+      "hand_L:rot": 6.71e-08
+     },
+     "press_check": {
+      "reason": "press",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.538625965360566e-07,
+      "diff_rot": 4.993739446755039e-10
+     }
+    },
+    {
+     "joint": "hips",
+     "rounds": 3,
+     "after": {
+      "diff_mm": 0.0,
+      "diff_rot": 0.0,
+      "nan": false
+     },
+     "gaps_after": {
+      "foot_L": 0.013,
+      "foot_L:rot": 6.42e-07,
+      "foot_R": 0.012,
+      "foot_R:rot": 6.14e-07,
+      "hand_L": 0.006,
+      "hand_L:rot": 1.17e-07
+     },
+     "after_reeval": {
+      "diff_mm": 0.0,
+      "diff_rot": 0.0,
+      "nan": false
+     },
+     "undo_check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.538625965360566e-07,
+      "diff_rot": 4.993739446755039e-10
+     },
+     "undo_gaps": {
+      "foot_L": 0.001,
+      "foot_L:rot": 8.26e-09,
+      "foot_R": 0.001,
+      "foot_R:rot": 7.8e-08,
+      "hand_L": 0.034,
+      "hand_L:rot": 6.71e-08
+     },
+     "redo_check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.00481161171881e-07,
+      "diff_rot": 4.980371670626482e-10
+     },
+     "redo_gaps": {
+      "foot_L": 0.013,
+      "foot_L:rot": 6.42e-07,
+      "foot_R": 0.012,
+      "foot_R:rot": 6.14e-07,
+      "hand_L": 0.006,
+      "hand_L:rot": 1.17e-07
+     },
+     "press_check": {
+      "reason": "press",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.00481161171881e-07,
+      "diff_rot": 4.980371670626482e-10
+     }
+    },
+    {
+     "joint": "chest",
+     "rounds": 2,
+     "after": {
+      "diff_mm": 0.0,
+      "diff_rot": 0.0,
+      "nan": false
+     },
+     "gaps_after": {
+      "foot_L": 0.002,
+      "foot_L:rot": 8.25e-08,
+      "foot_R": 0.002,
+      "foot_R:rot": 8.94e-08,
+      "hand_L": 0.575,
+      "hand_L:rot": 1.35e-07
+     },
+     "after_reeval": {
+      "diff_mm": 0.0,
+      "diff_rot": 0.0,
+      "nan": false
+     },
+     "undo_check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.00481161171881e-07,
+      "diff_rot": 4.980371670626482e-10
+     },
+     "undo_gaps": {
+      "foot_L": 0.013,
+      "foot_L:rot": 6.42e-07,
+      "foot_R": 0.012,
+      "foot_R:rot": 6.14e-07,
+      "hand_L": 0.006,
+      "hand_L:rot": 1.17e-07
+     },
+     "redo_check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.051969014027846e-07,
+      "diff_rot": 4.957259047699836e-10
+     },
+     "redo_gaps": {
+      "foot_L": 0.002,
+      "foot_L:rot": 8.25e-08,
+      "foot_R": 0.002,
+      "foot_R:rot": 8.94e-08,
+      "hand_L": 0.575,
+      "hand_L:rot": 1.35e-07
+     },
+     "press_check": {
+      "reason": "press",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.051969014027846e-07,
+      "diff_rot": 4.957259047699836e-10
+     }
+    },
+    {
+     "joint": "head",
+     "rounds": 4,
+     "after": {
+      "diff_mm": 0.0,
+      "diff_rot": 0.0,
+      "nan": false
+     },
+     "gaps_after": {
+      "foot_L": 0.002,
+      "foot_L:rot": 1.01e-07,
+      "foot_R": 0.002,
+      "foot_R:rot": 6.65e-08,
+      "hand_L": 0.015,
+      "hand_L:rot": 7.84e-08
+     },
+     "after_reeval": {
+      "diff_mm": 0.0,
+      "diff_rot": 0.0,
+      "nan": false
+     },
+     "undo_check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.051969014027846e-07,
+      "diff_rot": 4.957259047699836e-10
+     },
+     "undo_gaps": {
+      "foot_L": 0.002,
+      "foot_L:rot": 8.25e-08,
+      "foot_R": 0.002,
+      "foot_R:rot": 8.94e-08,
+      "hand_L": 0.575,
+      "hand_L:rot": 1.35e-07
+     },
+     "redo_check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.265402556930634e-07,
+      "diff_rot": 4.99972133963067e-10
+     },
+     "redo_gaps": {
+      "foot_L": 0.002,
+      "foot_L:rot": 1.01e-07,
+      "foot_R": 0.002,
+      "foot_R:rot": 6.65e-08,
+      "hand_L": 0.015,
+      "hand_L:rot": 7.84e-08
+     },
+     "press_check": {
+      "reason": "press",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.265402556930634e-07,
+      "diff_rot": 4.99972133963067e-10
+     }
+    },
+    {
+     "joint": "hand_R",
+     "rounds": 4,
+     "after": {
+      "diff_mm": 0.0,
+      "diff_rot": 0.0,
+      "nan": false
+     },
+     "gaps_after": {
+      "foot_L": 0.003,
+      "foot_L:rot": 2.06e-07,
+      "foot_R": 0.002,
+      "foot_R:rot": 1.01e-07,
+      "hand_L": 0.589,
+      "hand_L:rot": 1.94e-05
+     },
+     "after_reeval": {
+      "diff_mm": 0.0,
+      "diff_rot": 0.0,
+      "nan": false
+     },
+     "undo_check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.265402556930634e-07,
+      "diff_rot": 4.99972133963067e-10
+     },
+     "undo_gaps": {
+      "foot_L": 0.002,
+      "foot_L:rot": 1.01e-07,
+      "foot_R": 0.002,
+      "foot_R:rot": 6.65e-08,
+      "hand_L": 0.015,
+      "hand_L:rot": 7.84e-08
+     },
+     "redo_check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 6.553578105417815e-07,
+      "diff_rot": 4.942774349536716e-10
+     },
+     "redo_gaps": {
+      "foot_L": 0.003,
+      "foot_L:rot": 2.06e-07,
+      "foot_R": 0.002,
+      "foot_R:rot": 1.01e-07,
+      "hand_L": 0.589,
+      "hand_L:rot": 1.94e-05
+     },
+     "press_check": {
+      "reason": "press",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 6.553578105417815e-07,
+      "diff_rot": 4.942774349536716e-10
+     }
+    },
+    {
+     "joint": "hips",
+     "rounds": 3,
+     "after": {
+      "diff_mm": 0.0,
+      "diff_rot": 0.0,
+      "nan": false
+     },
+     "gaps_after": {
+      "foot_L": 0.008,
+      "foot_L:rot": 2.48e-07,
+      "foot_R": 0.007,
+      "foot_R:rot": 2.11e-07,
+      "hand_L": 0.038,
+      "hand_L:rot": 1.1e-07
+     },
+     "after_reeval": {
+      "diff_mm": 0.0,
+      "diff_rot": 0.0,
+      "nan": false
+     },
+     "undo_check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 6.553578105417815e-07,
+      "diff_rot": 4.942774349536716e-10
+     },
+     "undo_gaps": {
+      "foot_L": 0.003,
+      "foot_L:rot": 2.06e-07,
+      "foot_R": 0.002,
+      "foot_R:rot": 1.01e-07,
+      "hand_L": 0.589,
+      "hand_L:rot": 1.94e-05
+     },
+     "redo_check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.437718430309869e-07,
+      "diff_rot": 4.987556201374588e-10
+     },
+     "redo_gaps": {
+      "foot_L": 0.008,
+      "foot_L:rot": 2.48e-07,
+      "foot_R": 0.007,
+      "foot_R:rot": 2.11e-07,
+      "hand_L": 0.038,
+      "hand_L:rot": 1.1e-07
+     },
+     "press_check": {
+      "reason": "press",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.437718430309869e-07,
+      "diff_rot": 4.987556201374588e-10
+     }
+    },
+    {
+     "joint": "elbow_R",
+     "rounds": 3,
+     "after": {
+      "diff_mm": 0.0,
+      "diff_rot": 0.0,
+      "nan": false
+     },
+     "gaps_after": {
+      "foot_L": 0.002,
+      "foot_L:rot": 1.1e-07,
+      "foot_R": 0.001,
+      "foot_R:rot": 1.42e-07,
+      "hand_L": 0.006,
+      "hand_L:rot": 6.37e-08
+     },
+     "after_reeval": {
+      "diff_mm": 0.0,
+      "diff_rot": 0.0,
+      "nan": false
+     },
+     "undo_check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.437718430309869e-07,
+      "diff_rot": 4.987556201374588e-10
+     },
+     "undo_gaps": {
+      "foot_L": 0.008,
+      "foot_L:rot": 2.48e-07,
+      "foot_R": 0.007,
+      "foot_R:rot": 2.11e-07,
+      "hand_L": 0.038,
+      "hand_L:rot": 1.1e-07
+     },
+     "redo_check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.877831746008347e-07,
+      "diff_rot": 4.971746207001887e-10
+     },
+     "redo_gaps": {
+      "foot_L": 0.002,
+      "foot_L:rot": 1.1e-07,
+      "foot_R": 0.001,
+      "foot_R:rot": 1.42e-07,
+      "hand_L": 0.006,
+      "hand_L:rot": 6.37e-08
+     },
+     "press_check": {
+      "reason": "press",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.877831746008347e-07,
+      "diff_rot": 4.971746207001887e-10
+     }
+    },
+    {
+     "joint": "knee_L",
+     "rounds": 2,
+     "after": {
+      "diff_mm": 0.0,
+      "diff_rot": 0.0,
+      "nan": false
+     },
+     "gaps_after": {
+      "foot_L": 0.894,
+      "foot_L:rot": 8.54e-08,
+      "foot_R": 0.027,
+      "foot_R:rot": 1.56e-07,
+      "hand_L": 0.054,
+      "hand_L:rot": 8.01e-08
+     },
+     "after_reeval": {
+      "diff_mm": 0.0,
+      "diff_rot": 0.0,
+      "nan": false
+     },
+     "undo_check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.877831746008347e-07,
+      "diff_rot": 4.971746207001887e-10
+     },
+     "undo_gaps": {
+      "foot_L": 0.002,
+      "foot_L:rot": 1.1e-07,
+      "foot_R": 0.001,
+      "foot_R:rot": 1.42e-07,
+      "hand_L": 0.006,
+      "hand_L:rot": 6.37e-08
+     },
+     "redo_check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.709482502233495e-07,
+      "diff_rot": 4.993300217748242e-10
+     },
+     "redo_gaps": {
+      "foot_L": 0.894,
+      "foot_L:rot": 8.54e-08,
+      "foot_R": 0.027,
+      "foot_R:rot": 1.56e-07,
+      "hand_L": 0.054,
+      "hand_L:rot": 8.01e-08
+     },
+     "press_check": {
+      "reason": "press",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.709482502233495e-07,
+      "diff_rot": 4.993300217748242e-10
+     }
+    }
+   ],
+   "worst_after_mm": 0.0,
+   "worst_after_rot": 0.0,
+   "worst_reeval_mm": 0.0,
+   "worst_reeval_rot": 0.0,
+   "worst_undo_mm": 0.0011980344229817873,
+   "worst_undo_rot": 4.323773227666049e-06,
+   "worst_redo_mm": 7.877831746008347e-07,
+   "worst_redo_rot": 4.99972133963067e-10,
+   "replanted": 0,
+   "worst_pin_gap_mm": 0.894
+  },
+  "B small hand edits": {
+   "toe 0.05 deg": {
+    "edit_moved_joints_mm": 0.0742,
+    "diff": {
+     "diff_mm": 0.07417,
+     "diff_rot": 0.000873,
+     "nan": false
+    },
+    "gaps_before_check": {
+     "foot_L": 0.002,
+     "foot_L:rot": 2.75e-08,
+     "foot_R": 0.002,
+     "foot_R:rot": 5.5e-08,
+     "hand_L": 0.007,
+     "hand_L:rot": 6.12e-08
+    },
+    "check": {
+     "reason": "tool",
+     "replanted": true,
+     "n": 3,
+     "diff_mm": 0.07417239847478316,
+     "diff_rot": 0.0008726166347588354
+    },
+    "first_frame_pinned_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    },
+    "worst_frame_pinned_mm": {
+     "foot_L": 0.082,
+     "foot_R": 0.074,
+     "hand_L": 0.061
+    }
+   },
+   "finger 0.05 deg": "skipped (no such control)",
+   "finger 20 deg": "skipped (no such control)",
+   "control that moves no mapped joint (upper_arm_tweak.L.001) 20 deg": {
+    "edit_moved_joints_mm": 0.0,
+    "diff": {
+     "diff_mm": 0.0,
+     "diff_rot": 0.0,
+     "nan": false
+    },
+    "gaps_before_check": {
+     "foot_L": 0.002,
+     "foot_L:rot": 2.75e-08,
+     "foot_R": 0.002,
+     "foot_R:rot": 5.5e-08,
+     "hand_L": 0.007,
+     "hand_L:rot": 6.12e-08
+    },
+    "check": {
+     "reason": "tool",
+     "replanted": false,
+     "n": 0,
+     "diff_mm": 1.862645149230957e-06,
+     "diff_rot": 0.0
+    },
+    "first_frame_pinned_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.007
+    },
+    "worst_frame_pinned_mm": {
+     "foot_L": 0.082,
+     "foot_R": 0.074,
+     "hand_L": 0.061
+    }
+   },
+   "object scale x1.001": {
+    "edit_moved_joints_mm": 1.8094,
+    "diff": {
+     "diff_mm": 1.80943,
+     "diff_rot": 2.03e-05,
+     "nan": false
+    },
+    "gaps_before_check": {
+     "foot_L": 0.124,
+     "foot_L:rot": 1.1e-07,
+     "foot_R": 0.128,
+     "foot_R:rot": 8.47e-08,
+     "hand_L": 1.57,
+     "hand_L:rot": 2.89e-07
+    },
+    "check": {
+     "reason": "tool",
+     "replanted": true,
+     "n": 3,
+     "diff_mm": 1.8094344688300457,
+     "diff_rot": 2.0251281776553797e-05
+    },
+    "first_frame_pinned_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    },
+    "worst_frame_pinned_mm": {
+     "foot_L": 0.064,
+     "foot_R": 0.064,
+     "hand_L": 0.051
+    }
+   },
+   "object scale x1.00001": {
+    "edit_moved_joints_mm": 0.0197,
+    "diff": {
+     "diff_mm": 0.01975,
+     "diff_rot": 3.15e-05,
+     "nan": false
+    },
+    "gaps_before_check": {
+     "foot_L": 0.007,
+     "foot_L:rot": 4.24e-07,
+     "foot_R": 0.005,
+     "foot_R:rot": 4.23e-07,
+     "hand_L": 0.017,
+     "hand_L:rot": 2.12e-07
+    },
+    "check": {
+     "reason": "tool",
+     "replanted": false,
+     "n": 0,
+     "diff_mm": 0.0197474365350785,
+     "diff_rot": 3.1510775443166494e-05
+    },
+    "first_frame_pinned_mm": {
+     "foot_L": 0.007,
+     "foot_R": 0.005,
+     "hand_L": 0.017
+    },
+    "worst_frame_pinned_mm": {
+     "foot_L": 0.063,
+     "foot_R": 0.063,
+     "hand_L": 0.05
+    }
+   },
+   "object moved 0.03 mm": {
+    "edit_moved_joints_mm": 0.03,
+    "diff": {
+     "diff_mm": 0.03004,
+     "diff_rot": 1.05e-05,
+     "nan": false
+    },
+    "gaps_before_check": {
+     "foot_L": 0.029,
+     "foot_L:rot": 5.5e-08,
+     "foot_R": 0.031,
+     "foot_R:rot": 7.8e-08,
+     "hand_L": 0.026,
+     "hand_L:rot": 1.66e-08
+    },
+    "check": {
+     "reason": "tool",
+     "replanted": false,
+     "n": 0,
+     "diff_mm": 0.03004024570163466,
+     "diff_rot": 1.0502699296921492e-05
+    },
+    "first_frame_pinned_mm": {
+     "foot_L": 0.032,
+     "foot_R": 0.032,
+     "hand_L": 0.025
+    },
+    "worst_frame_pinned_mm": {
+     "foot_L": 0.064,
+     "foot_R": 0.064,
+     "hand_L": 0.05
+    }
+   },
+   "pinned hand rotated 0.05 deg": {
+    "edit_moved_joints_mm": 0.0742,
+    "diff": {
+     "diff_mm": 0.07422,
+     "diff_rot": 0.000873,
+     "nan": false
+    },
+    "gaps_before_check": {
+     "foot_L": 0.002,
+     "foot_L:rot": 5.5e-08,
+     "foot_R": 0.002,
+     "foot_R:rot": 7.8e-08,
+     "hand_L": 0.005,
+     "hand_L:rot": 0.000872
+    },
+    "check": {
+     "reason": "tool",
+     "replanted": true,
+     "n": 3,
+     "diff_mm": 0.07422309720286795,
+     "diff_rot": 0.0008725003318125434
+    },
+    "first_frame_pinned_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    },
+    "worst_frame_pinned_mm": {
+     "foot_L": 0.065,
+     "foot_R": 0.065,
+     "hand_L": 0.05
+    }
+   },
+   "pinned hand rotated 0.005 deg": {
+    "edit_moved_joints_mm": 0.0074,
+    "diff": {
+     "diff_mm": 0.0074,
+     "diff_rot": 8.73e-05,
+     "nan": false
+    },
+    "gaps_before_check": {
+     "foot_L": 0.002,
+     "foot_L:rot": 5.5e-08,
+     "foot_R": 0.002,
+     "foot_R:rot": 7.8e-08,
+     "hand_L": 0.005,
+     "hand_L:rot": 8.72e-05
+    },
+    "check": {
+     "reason": "tool",
+     "replanted": false,
+     "n": 0,
+     "diff_mm": 0.007398441463492518,
+     "diff_rot": 8.725027037841549e-05
+    },
+    "first_frame_pinned_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.005
+    },
+    "worst_frame_pinned_mm": {
+     "foot_L": 0.064,
+     "foot_R": 0.064,
+     "hand_L": 0.05
+    }
+   }
+  },
+  "C locks after a hand edit of the locked elbow (30 deg)": {
+   "LOCK_JOINT": {
+    "elbow_angle_before_edit": 6.32,
+    "after_edit": 5.79,
+    "after_drag": 5.79,
+    "elbow_moved_mm": 0.0,
+    "uarm_moved_mm": 0.0,
+    "hand_moved_mm": 0.0,
+    "first_frame_elbow_mm": {
+     "elbow_R": 0.0
+    },
+    "check": {
+     "reason": "press",
+     "replanted": false,
+     "n": 0,
+     "diff_mm": 0.0,
+     "diff_rot": 0.0
+    }
+   },
+   "LOCK_ROT": {
+    "elbow_angle_before_edit": 6.32,
+    "after_edit": 8.12,
+    "after_drag": 8.12,
+    "elbow_moved_mm": 118.303,
+    "uarm_moved_mm": 94.161,
+    "hand_moved_mm": 142.484,
+    "first_frame_elbow_mm": {
+     "elbow_R": 1.889
+    },
+    "check": {
+     "reason": "press",
+     "replanted": false,
+     "n": 0,
+     "diff_mm": 0.0,
+     "diff_rot": 0.0
+    }
+   },
+   "LOCK_STOP": {
+    "elbow_angle_before_edit": 7.95,
+    "after_edit": 7.36,
+    "after_drag": 26.25,
+    "elbow_moved_mm": 0.0,
+    "uarm_moved_mm": 0.0,
+    "hand_moved_mm": 76.291,
+    "first_frame_elbow_mm": {
+     "elbow_R": 0.0
+    },
+    "check": {
+     "reason": "press",
+     "replanted": false,
+     "n": 0,
+     "diff_mm": 0.0,
+     "diff_rot": 0.0
+    }
+   }
+  },
+  "D rotation pin after a hand rotation 30 deg": {
+   "check": {
+    "reason": "tool",
+    "replanted": true,
+    "n": 3,
+    "diff_mm": 44.043709376895315,
+    "diff_rot": 0.5000003524603983
+   },
+   "pin_rot_vs_joint_after_check_deg": 0.006,
+   "hand_turn_during_drag_deg": 0.008,
+   "hand_vs_pre_edit_deg": 30.0,
+   "first_frame_hand_mm": {
+    "hand_L": 0.003
+   }
+  },
+  "E whole-character moves 300 mm": {
+   "root": {
+    "check": {
+     "reason": "tool",
+     "replanted": true,
+     "n": 3,
+     "diff_mm": 300.3032090206261,
+     "diff_rot": 0.0
+    },
+    "pin_gaps_after_check": {
+     "foot_L": 0.0,
+     "foot_L:rot": 0.0,
+     "foot_R": 0.0,
+     "foot_R:rot": 0.0,
+     "hand_L": 0.0,
+     "hand_L:rot": 0.0
+    },
+    "first_frame": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    },
+    "worst_frame_d1": {
+     "foot_L": 0.004,
+     "foot_R": 0.003,
+     "hand_L": 0.01
+    },
+    "worst_frame_d2": {
+     "foot_L": 0.019,
+     "foot_R": 0.019,
+     "hand_L": 0.03
+    },
+    "end_vs_edit_mm": {
+     "foot_L": 0.007,
+     "foot_R": 0.007,
+     "hand_L": 0.005
+    },
+    "hips_moved_mm": 8.518
+   },
+   "object": {
+    "check": {
+     "reason": "tool",
+     "replanted": true,
+     "n": 3,
+     "diff_mm": 300.0049639227882,
+     "diff_rot": 3.1508172445287844e-05
+    },
+    "pin_gaps_after_check": {
+     "foot_L": 0.0,
+     "foot_L:rot": 0.0,
+     "foot_R": 0.0,
+     "foot_R:rot": 0.0,
+     "hand_L": 0.0,
+     "hand_L:rot": 0.0
+    },
+    "first_frame": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    },
+    "worst_frame_d1": {
+     "foot_L": 0.003,
+     "foot_R": 0.002,
+     "hand_L": 0.009
+    },
+    "worst_frame_d2": {
+     "foot_L": 0.019,
+     "foot_R": 0.018,
+     "hand_L": 0.03
+    },
+    "end_vs_edit_mm": {
+     "foot_L": 0.008,
+     "foot_R": 0.022,
+     "hand_L": 0.004
+    },
+    "hips_moved_mm": 8.521
+   }
+  },
+  "F frame change, animation, auto key [fk]": {
+   "animated": [
+    "torso"
+   ],
+   "keys_before": 6,
+   "keys_after_drag20": 414,
+   "keys_after_undo_of_f1_drag": 414,
+   "check_at_20": {
+    "reason": "frame / undo",
+    "replanted": true,
+    "n": 2,
+    "diff_mm": 128.19208557904352,
+    "diff_rot": 1.3032350087982536e-07
+   },
+   "gaps_at_20_after_check": {
+    "foot_L": 0.0,
+    "foot_R": 0.0,
+    "foot_R:rot": 0.0
+   },
+   "first_frame_feet_f20": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "worst_frame_feet_f20": {
+    "foot_L": 0.004,
+    "foot_R": 0.004
+   },
+   "feet_moved_by_f20_drag_mm": {
+    "foot_L": 0.006,
+    "foot_R": 0.006
+   },
+   "frame1_pose_changed_by_f20_drag_mm": 0.0,
+   "check_at_1": {
+    "reason": "frame / undo",
+    "replanted": true,
+    "n": 2,
+    "diff_mm": 181.19413263170216,
+    "diff_rot": 0.1749210065822513
+   },
+   "pins_at_1_vs_original_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "first_frame_feet_f1": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "frame20_pose_changed_by_f1_drag_mm": 0.0
+  },
+  "G file save / revert": {
+   "revert_unchanged": {
+    "ready": true,
+    "pins": [
+     "foot_L",
+     "foot_R",
+     "hand_L"
+    ],
+    "diff_before_check": {
+     "diff_mm": 0.0,
+     "diff_rot": 4.98e-10,
+     "nan": false
+    },
+    "gaps": {
+     "foot_L": 0.002,
+     "foot_R": 0.002,
+     "hand_L": 0.005
+    },
+    "check": {
+     "reason": "tool",
+     "replanted": false,
+     "n": 0,
+     "diff_mm": 6.251469099390883e-07,
+     "diff_rot": 4.982670942510481e-10
+    },
+    "gaps_after": {
+     "foot_L": 0.002,
+     "foot_R": 0.002,
+     "hand_L": 0.005
+    }
+   },
+   "revert_after_hand_edit_saved": {
+    "ready": true,
+    "diff_before_check": {
+     "diff_mm": 391.17547,
+     "diff_rot": 0.423,
+     "nan": false
+    },
+    "gaps_before": {
+     "foot_L": 364.016,
+     "foot_R": 0.002,
+     "hand_L": 0.005
+    },
+    "check": {
+     "reason": "frame / undo",
+     "replanted": true,
+     "n": 3,
+     "diff_mm": 391.1754731229303,
+     "diff_rot": 0.42255209249455356
+    },
+    "gaps_after": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    },
+    "first_frame": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    }
+   }
+  },
+  "H pin switched during a drag": {
+   "finish": {
+    "pin_hand_L_vs_joint_after_mm": 0.106,
+    "hand_L_moved_by_drag_mm": 64.138,
+    "after_undo": {
+     "pins": [
+      "foot_L",
+      "foot_R"
+     ],
+     "check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 6.838396955086463e-07,
+      "diff_rot": 4.951983328223885e-10
+     },
+     "pose_back_mm": 0.0
+    },
+    "after_redo": {
+     "pins": [
+      "foot_L",
+      "foot_R",
+      "hand_L"
+     ],
+     "check": {
+      "reason": "frame / undo",
+      "replanted": false,
+      "n": 0,
+      "diff_mm": 7.060853421316277e-07,
+      "diff_rot": 4.992726232444511e-10
+     },
+     "gaps": {
+      "foot_L": 0.172,
+      "foot_R": 0.172,
+      "hand_L": 0.106
+     }
+    },
+    "next_drag_first_frame_hand_L_mm": 0.106,
+    "next_drag_worst_frame_hand_L_mm": 0.106,
+    "next_drag_hand_L_moved_mm": 0.098
+   },
+   "cancel": {
+    "pin_hand_L_vs_joint_after_mm": 64.244,
+    "hand_L_moved_by_drag_mm": 0.0,
+    "check_after_cancel": {
+     "reason": "press",
+     "replanted": false,
+     "n": 0,
+     "diff_mm": 0.0,
+     "diff_rot": 0.0
+    },
+    "gaps_after_cancel": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 64.244
+    },
+    "next_drag_first_frame_hand_L_mm": 64.287,
+    "next_drag_worst_frame_hand_L_mm": 64.287,
+    "next_drag_hand_L_moved_mm": 64.273
+   }
+  }
+ }
+}

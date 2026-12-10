@@ -1,0 +1,636 @@
+{
+ "kind": "rigify",
+ "blender": "5.4.0 Alpha",
+ "prepare": {
+  "tool": true,
+  "kind": "rigify",
+  "armature": "RIG BIPED Light",
+  "mode_now": "POSE",
+  "map": "<work>/window/v5_2\\code\\maps\\rigify__biped_light.json",
+  "joints": 27
+ },
+ "window": {
+  "area_px": [
+   1163,
+   743
+  ],
+  "regions": {
+   "HEADER": [
+    1163,
+    26
+   ],
+   "TOOL_HEADER": [
+    1163,
+    26
+   ],
+   "ASSET_SHELF": [
+    1,
+    1
+   ],
+   "ASSET_SHELF_HEADER": [
+    1,
+    1
+   ],
+   "TOOLS": [
+    132,
+    691
+   ],
+   "UI": [
+    220,
+    691
+   ],
+   "HUD": [
+    1,
+    1
+   ],
+   "WINDOW": [
+    1163,
+    743
+   ]
+  },
+  "tool": "puppet.tool",
+  "ui_region": [
+   [
+    945,
+    52,
+    220,
+    691
+   ]
+  ],
+  "keys": {
+   "PIN_LOC": "P",
+   "PIN_ROT": "O",
+   "LOCK_STOP": "L",
+   "LOCK_ROT": "J",
+   "LOCK_JOINT": "U",
+   "CLEAR_JOINT": "X",
+   "CLEAR_ALL": "C"
+  }
+ },
+ "scenarios": {
+  "s14": {
+   "free": {
+    "label": "s14 flick 600 mm, free",
+    "started": true,
+    "n_moves": 1,
+    "events": 1,
+    "solved": 1,
+    "step_median_ms": 35.96909999032505,
+    "step_p95_ms": 35.96909999032505,
+    "step_worst_ms": 35.96909999032505,
+    "settle_calls": 8,
+    "settle_median_ms": 43.642900011036545,
+    "settle_worst_ms": 53.14470001030713,
+    "rounds_median": 4.0,
+    "rounds_max": 4,
+    "pending_when_esc_or_release": null,
+    "final_miss_mm": 18.93729727288538,
+    "release_wall_ms": 20.61939999111928,
+    "cancelled": false,
+    "result": {
+     "fit_ms": 12.912599981063977,
+     "keyed_channels": 0,
+     "updates": 4,
+     "settled": true,
+     "n_moves": 1,
+     "changes_besides_controls": [],
+     "controls_written": 23,
+     "overridden": [],
+     "flipped": [],
+     "unfollowed": [],
+     "substeps": 16
+    },
+    "mid": [],
+    "out_and_back_error_mm": null,
+    "at_far_point_moved_mm": null,
+    "unfollowed": [],
+    "_times": [
+     35.96909999032505
+    ],
+    "_stimes": [
+     36.529700009850785,
+     37.51569997984916,
+     42.44050002307631,
+     44.84529999899678,
+     46.256300003733486,
+     46.41090001678094,
+     53.14470001030713,
+     10.007600008975714
+    ],
+    "samples": [
+     {
+      "kind": "step",
+      "t_ms": 40,
+      "call_ms": 36.0,
+      "dist_mm": 440.9,
+      "max_joint_jump_mm": 70.6,
+      "pending": true
+     },
+     {
+      "kind": "settle",
+      "t_ms": 85,
+      "call_ms": 36.5,
+      "dist_mm": 370.6,
+      "max_joint_jump_mm": 70.3,
+      "pending": true
+     },
+     {
+      "kind": "settle",
+      "t_ms": 127,
+      "call_ms": 37.5,
+      "dist_mm": 301.3,
+      "max_joint_jump_mm": 69.3,
+      "pending": true
+     },
+     {
+      "kind": "settle",
+      "t_ms": 212,
+      "call_ms": 42.4,
+      "dist_mm": 232.5,
+      "max_joint_jump_mm": 68.8,
+      "pending": true
+     },
+     {
+      "kind": "settle",
+      "t_ms": 261,
+      "call_ms": 44.8,
+      "dist_mm": 164.1,
+      "max_joint_jump_mm": 68.5,
+      "pending": true
+     },
+     {
+      "kind": "settle",
+      "t_ms": 312,
+      "call_ms": 46.3,
+      "dist_mm": 96.0,
+      "max_joint_jump_mm": 68.3,
+      "pending": true
+     },
+     {
+      "kind": "settle",
+      "t_ms": 363,
+      "call_ms": 46.4,
+      "dist_mm": 28.7,
+      "max_joint_jump_mm": 68.1,
+      "pending": true
+     },
+     {
+      "kind": "settle",
+      "t_ms": 421,
+      "call_ms": 53.1,
+      "dist_mm": 18.9,
+      "max_joint_jump_mm": 10.4,
+      "pending": true
+     },
+     {
+      "kind": "settle",
+      "t_ms": 436,
+      "call_ms": 10.0,
+      "dist_mm": 18.9,
+      "max_joint_jump_mm": 0.3,
+      "pending": false
+     }
+    ],
+    "n_ticks": 8,
+    "worst_tick_ms_call": 53.1,
+    "worst_jump_any_sample_mm": 70.6,
+    "dist_series_mm": [
+     440.9,
+     370.6,
+     301.3,
+     232.5,
+     164.1,
+     96.0,
+     28.7,
+     18.9,
+     18.9
+    ],
+    "worst_distance_increase_mm": 0.0
+   },
+   "hips_pinned": {
+    "label": "s14 flick 600 mm, hips_pinned",
+    "started": true,
+    "n_moves": 1,
+    "events": 1,
+    "solved": 1,
+    "step_median_ms": 47.706999990623444,
+    "step_p95_ms": 47.706999990623444,
+    "step_worst_ms": 47.706999990623444,
+    "settle_calls": 8,
+    "settle_median_ms": 40.11514998273924,
+    "settle_worst_ms": 51.05449998518452,
+    "rounds_median": 4.0,
+    "rounds_max": 4,
+    "pending_when_esc_or_release": null,
+    "final_miss_mm": 258.710780633068,
+    "release_wall_ms": 11.512299999594688,
+    "cancelled": false,
+    "result": {
+     "fit_ms": 3.991900011897087,
+     "keyed_channels": 0,
+     "updates": 2,
+     "settled": true,
+     "n_moves": 1,
+     "changes_besides_controls": [],
+     "controls_written": 23,
+     "overridden": [],
+     "flipped": [],
+     "unfollowed": [],
+     "substeps": 15
+    },
+    "mid": [],
+    "out_and_back_error_mm": null,
+    "at_far_point_moved_mm": null,
+    "unfollowed": [],
+    "_times": [
+     47.706999990623444
+    ],
+    "_stimes": [
+     43.54320000857115,
+     44.127300003310665,
+     33.280599978752434,
+     31.42179999849759,
+     36.408100015250966,
+     41.079599992372096,
+     39.150699973106384,
+     51.05449998518452
+    ],
+    "samples": [
+     {
+      "kind": "step",
+      "t_ms": 52,
+      "call_ms": 47.7,
+      "dist_mm": 406.3,
+      "max_joint_jump_mm": 105.3,
+      "pending": true
+     },
+     {
+      "kind": "settle",
+      "t_ms": 100,
+      "call_ms": 43.5,
+      "dist_mm": 345.9,
+      "max_joint_jump_mm": 83.4,
+      "pending": true
+     },
+     {
+      "kind": "settle",
+      "t_ms": 149,
+      "call_ms": 44.1,
+      "dist_mm": 302.7,
+      "max_joint_jump_mm": 45.4,
+      "pending": true
+     },
+     {
+      "kind": "settle",
+      "t_ms": 223,
+      "call_ms": 33.3,
+      "dist_mm": 285.4,
+      "max_joint_jump_mm": 19.0,
+      "pending": true
+     },
+     {
+      "kind": "settle",
+      "t_ms": 260,
+      "call_ms": 31.4,
+      "dist_mm": 271.0,
+      "max_joint_jump_mm": 16.6,
+      "pending": true
+     },
+     {
+      "kind": "settle",
+      "t_ms": 301,
+      "call_ms": 36.4,
+      "dist_mm": 261.2,
+      "max_joint_jump_mm": 19.0,
+      "pending": true
+     },
+     {
+      "kind": "settle",
+      "t_ms": 347,
+      "call_ms": 41.1,
+      "dist_mm": 259.2,
+      "max_joint_jump_mm": 26.8,
+      "pending": true
+     },
+     {
+      "kind": "settle",
+      "t_ms": 391,
+      "call_ms": 39.2,
+      "dist_mm": 258.7,
+      "max_joint_jump_mm": 17.0,
+      "pending": true
+     },
+     {
+      "kind": "settle",
+      "t_ms": 446,
+      "call_ms": 51.1,
+      "dist_mm": 258.7,
+      "max_joint_jump_mm": 0.0,
+      "pending": false
+     }
+    ],
+    "n_ticks": 8,
+    "worst_tick_ms_call": 51.1,
+    "worst_jump_any_sample_mm": 105.3,
+    "dist_series_mm": [
+     406.3,
+     345.9,
+     302.7,
+     285.4,
+     271.0,
+     261.2,
+     259.2,
+     258.7,
+     258.7
+    ],
+    "worst_distance_increase_mm": 0.0
+   }
+  }
+ },
+ "hover_works": true,
+ "settle_ms": {
+  "median": 41.7600500077242,
+  "p95": 51.577049991465174,
+  "worst": 53.14470001030713,
+  "n": 16
+ },
+ "step_ms": {
+  "median": 41.838049990474246,
+  "p95": 47.120104990608525,
+  "worst": 47.706999990623444,
+  "n": 2
+ },
+ "autokey_off_keys": 0,
+ "drags": [
+  {
+   "label": "s14 flick 600 mm, free",
+   "started": true,
+   "n_moves": 1,
+   "events": 1,
+   "solved": 1,
+   "step_median_ms": 35.96909999032505,
+   "step_p95_ms": 35.96909999032505,
+   "step_worst_ms": 35.96909999032505,
+   "settle_calls": 8,
+   "settle_median_ms": 43.642900011036545,
+   "settle_worst_ms": 53.14470001030713,
+   "rounds_median": 4.0,
+   "rounds_max": 4,
+   "pending_when_esc_or_release": null,
+   "final_miss_mm": 18.93729727288538,
+   "release_wall_ms": 20.61939999111928,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 12.912599981063977,
+    "keyed_channels": 0,
+    "updates": 4,
+    "settled": true,
+    "n_moves": 1,
+    "changes_besides_controls": [],
+    "controls_written": 23,
+    "overridden": [],
+    "flipped": [],
+    "unfollowed": [],
+    "substeps": 16
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "unfollowed": [],
+   "_stimes": [
+    36.529700009850785,
+    37.51569997984916,
+    42.44050002307631,
+    44.84529999899678,
+    46.256300003733486,
+    46.41090001678094,
+    53.14470001030713,
+    10.007600008975714
+   ],
+   "samples": [
+    {
+     "kind": "step",
+     "t_ms": 40,
+     "call_ms": 36.0,
+     "dist_mm": 440.9,
+     "max_joint_jump_mm": 70.6,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 85,
+     "call_ms": 36.5,
+     "dist_mm": 370.6,
+     "max_joint_jump_mm": 70.3,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 127,
+     "call_ms": 37.5,
+     "dist_mm": 301.3,
+     "max_joint_jump_mm": 69.3,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 212,
+     "call_ms": 42.4,
+     "dist_mm": 232.5,
+     "max_joint_jump_mm": 68.8,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 261,
+     "call_ms": 44.8,
+     "dist_mm": 164.1,
+     "max_joint_jump_mm": 68.5,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 312,
+     "call_ms": 46.3,
+     "dist_mm": 96.0,
+     "max_joint_jump_mm": 68.3,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 363,
+     "call_ms": 46.4,
+     "dist_mm": 28.7,
+     "max_joint_jump_mm": 68.1,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 421,
+     "call_ms": 53.1,
+     "dist_mm": 18.9,
+     "max_joint_jump_mm": 10.4,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 436,
+     "call_ms": 10.0,
+     "dist_mm": 18.9,
+     "max_joint_jump_mm": 0.3,
+     "pending": false
+    }
+   ],
+   "n_ticks": 8,
+   "worst_tick_ms_call": 53.1,
+   "worst_jump_any_sample_mm": 70.6,
+   "dist_series_mm": [
+    440.9,
+    370.6,
+    301.3,
+    232.5,
+    164.1,
+    96.0,
+    28.7,
+    18.9,
+    18.9
+   ],
+   "worst_distance_increase_mm": 0.0
+  },
+  {
+   "label": "s14 flick 600 mm, hips_pinned",
+   "started": true,
+   "n_moves": 1,
+   "events": 1,
+   "solved": 1,
+   "step_median_ms": 47.706999990623444,
+   "step_p95_ms": 47.706999990623444,
+   "step_worst_ms": 47.706999990623444,
+   "settle_calls": 8,
+   "settle_median_ms": 40.11514998273924,
+   "settle_worst_ms": 51.05449998518452,
+   "rounds_median": 4.0,
+   "rounds_max": 4,
+   "pending_when_esc_or_release": null,
+   "final_miss_mm": 258.710780633068,
+   "release_wall_ms": 11.512299999594688,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 3.991900011897087,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 1,
+    "changes_besides_controls": [],
+    "controls_written": 23,
+    "overridden": [],
+    "flipped": [],
+    "unfollowed": [],
+    "substeps": 15
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "unfollowed": [],
+   "_stimes": [
+    43.54320000857115,
+    44.127300003310665,
+    33.280599978752434,
+    31.42179999849759,
+    36.408100015250966,
+    41.079599992372096,
+    39.150699973106384,
+    51.05449998518452
+   ],
+   "samples": [
+    {
+     "kind": "step",
+     "t_ms": 52,
+     "call_ms": 47.7,
+     "dist_mm": 406.3,
+     "max_joint_jump_mm": 105.3,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 100,
+     "call_ms": 43.5,
+     "dist_mm": 345.9,
+     "max_joint_jump_mm": 83.4,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 149,
+     "call_ms": 44.1,
+     "dist_mm": 302.7,
+     "max_joint_jump_mm": 45.4,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 223,
+     "call_ms": 33.3,
+     "dist_mm": 285.4,
+     "max_joint_jump_mm": 19.0,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 260,
+     "call_ms": 31.4,
+     "dist_mm": 271.0,
+     "max_joint_jump_mm": 16.6,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 301,
+     "call_ms": 36.4,
+     "dist_mm": 261.2,
+     "max_joint_jump_mm": 19.0,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 347,
+     "call_ms": 41.1,
+     "dist_mm": 259.2,
+     "max_joint_jump_mm": 26.8,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 391,
+     "call_ms": 39.2,
+     "dist_mm": 258.7,
+     "max_joint_jump_mm": 17.0,
+     "pending": true
+    },
+    {
+     "kind": "settle",
+     "t_ms": 446,
+     "call_ms": 51.1,
+     "dist_mm": 258.7,
+     "max_joint_jump_mm": 0.0,
+     "pending": false
+    }
+   ],
+   "n_ticks": 8,
+   "worst_tick_ms_call": 51.1,
+   "worst_jump_any_sample_mm": 105.3,
+   "dist_series_mm": [
+    406.3,
+    345.9,
+    302.7,
+    285.4,
+    271.0,
+    261.2,
+    259.2,
+    258.7,
+    258.7
+   ],
+   "worst_distance_increase_mm": 0.0
+  }
+ ]
+}

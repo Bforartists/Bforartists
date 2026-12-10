@@ -1,0 +1,40 @@
+{
+ "stage": "save",
+ "kind": "rigify",
+ "windows_in_background": 1,
+ "spaces_at_load": [
+  {
+   "screen": "Main",
+   "show_bones": true
+  }
+ ],
+ "armatures_hidden_at_load": {
+  "META BIPED Light": false,
+  "RIG BIPED Light": false
+ },
+ "register_info": {
+  "tool": true
+ },
+ "after_tool_sync": {
+  "bones_hidden": true,
+  "spaces": [
+   {
+    "screen": "Main",
+    "show_bones": false
+   }
+  ],
+  "armatures_hidden": {
+   "META BIPED Light": true,
+   "RIG BIPED Light": false
+  },
+  "objs_hidden": [
+   "META BIPED Light"
+  ]
+ },
+ "prop_name": "puppet_pins_v54",
+ "prop_type": "str",
+ "prop_bytes": 490,
+ "prop_in_object_custom_props": true,
+ "saved": "<work>/window/v5_4/review/out/file\\saved_with_tool_rigify.blend",
+ "prop_bytes_20_joints_loc_rot": 5745
+}

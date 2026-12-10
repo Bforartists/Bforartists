@@ -1,0 +1,129 @@
+{
+ "kind": "rigify",
+ "blender": "5.4.0 Alpha",
+ "prepare": {
+  "tool": true,
+  "kind": "rigify",
+  "armature": "RIG BIPED Light",
+  "mode_now": "POSE",
+  "map": "<work>/window/v5_4\\code\\maps\\rigify__biped_light.json",
+  "joints": 27
+ },
+ "scenarios": {
+  "v1_feet_after_ctrl_z": {
+   "undo": {
+    "pose": {
+     "joint_mm": 0.0,
+     "channel_abs": 0.0
+    },
+    "pins": {
+     "mm": 0.0,
+     "set_differs": []
+    },
+    "foot_vs_before_mm": 0.0
+   },
+   "redo": {
+    "pose": {
+     "joint_mm": 0.0,
+     "channel_abs": 0.0
+    },
+    "pins": {
+     "mm": 0.0,
+     "set_differs": []
+    }
+   },
+   "foot_L_after_next_drag_vs_before_the_undone_drag_mm": 0.015594836303607976,
+   "foot_L_after_next_drag_vs_after_the_undone_drag_mm": 134.77860682753916,
+   "foot_R_after_next_drag_vs_start_mm": 0.0,
+   "pins_now": [
+    "foot_L",
+    "foot_R"
+   ]
+  },
+  "v1b_pin_placement_is_one_undo_step": {
+   "pins_before": 0,
+   "pins_after_placing": 1,
+   "pins_after_ctrl_z": 0
+  },
+  "v1c_sidebar_checkbox_pin_is_one_undo_step": {
+   "pins_before": 0,
+   "pins_after_checkbox": 1,
+   "pins_after_ctrl_z": 0
+  },
+  "v2_first_click_selected": [
+   "hips"
+  ],
+  "v2_tool_switch": {
+   "with_puppet_tool": {
+    "tool": "puppet.tool",
+    "show_bones": false,
+    "bones_hidden_by_tool": true,
+    "other_armatures_hidden": {
+     "META BIPED Light": true
+    },
+    "mode": "POSE"
+   },
+   "with_move_tool": {
+    "tool": "builtin.move",
+    "show_bones": true,
+    "bones_hidden_by_tool": false,
+    "other_armatures_hidden": {
+     "META BIPED Light": false
+    },
+    "mode": "POSE"
+   },
+   "back_to_puppet": {
+    "tool": "puppet.tool",
+    "show_bones": false,
+    "bones_hidden_by_tool": true,
+    "other_armatures_hidden": {
+     "META BIPED Light": true
+    },
+    "mode": "POSE"
+   },
+   "seconds_until_bones_back": 0.08040739999978541,
+   "seconds_until_hidden_again": 0.10228720000031899,
+   "selected_by_click": true,
+   "control": "torso",
+   "control_moved_joints_mm": 323.50972294807434,
+   "pins_kept_while_away": [
+    "foot_L",
+    "foot_R"
+   ],
+   "pin_foot_L_vs_rig_foot_after_return_mm": 0.0,
+   "message_on_return": "the rig was posed meanwhile: pins moved to where their joints are now (324 mm)",
+   "foot_L_moved_by_next_drag_mm": 0.006971594150327608,
+   "pins_after_return": [
+    "foot_L",
+    "foot_R"
+   ],
+   "drag_started_from_memory": false,
+   "drag_start_pose_vs_rig_after_move_mm": 0.0011302303174348517
+  },
+  "v2_option_off": {
+   "option_off": {
+    "tool": "puppet.tool",
+    "show_bones": true,
+    "bones_hidden_by_tool": false,
+    "other_armatures_hidden": {
+     "META BIPED Light": false
+    },
+    "mode": "POSE"
+   },
+   "option_on_again": {
+    "tool": "puppet.tool",
+    "show_bones": false,
+    "bones_hidden_by_tool": true,
+    "other_armatures_hidden": {
+     "META BIPED Light": true
+    },
+    "mode": "POSE"
+   }
+  }
+ },
+ "step_ms": {
+  "median": 17.848699999831297,
+  "worst": 30.92359999936889,
+  "n": 42
+ }
+}

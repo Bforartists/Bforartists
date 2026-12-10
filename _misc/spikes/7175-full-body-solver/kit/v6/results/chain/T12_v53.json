@@ -1,0 +1,91 @@
+{
+ "code": "<work>/kit/v5_3/code",
+ "map": "<work>/variety/tube/review/maps/T12__tilt30.json",
+ "L": 2.0,
+ "tip": "t12.tip",
+ "mid": "t07",
+ "rows": {
+  "bend_0.5L_90": {
+   "bends_deg": [
+    7.2,
+    24.5,
+    35.4,
+    34.8,
+    25.5,
+    15.3,
+    8.0,
+    3.8,
+    1.6,
+    0.7,
+    0.2
+   ],
+   "bend_max": 35.4,
+   "bend_spread": 12.9,
+   "miss_mm": 12.3,
+   "max_frame_mm": 84.0,
+   "step_ms": null
+  },
+  "bend_0.7L_60": {
+   "bends_deg": [
+    6.0,
+    13.6,
+    19.4,
+    21.8,
+    20.4,
+    16.3,
+    11.7,
+    7.7,
+    4.8,
+    2.7,
+    1.2
+   ],
+   "bend_max": 21.8,
+   "bend_spread": 7.1,
+   "miss_mm": 8.5,
+   "max_frame_mm": 66.4,
+   "step_ms": null
+  },
+  "wide_1.5L_90": {
+   "reach_fraction": 0.949,
+   "angle_off_deg": 4.8,
+   "max_frame_mm": 115.7,
+   "pops": 30
+  },
+  "wide_1.5L_45": {
+   "reach_fraction": 0.989,
+   "angle_off_deg": 2.8,
+   "max_frame_mm": 64.0,
+   "pops": 17
+  },
+  "fade_wait_0": {
+   "creep_before_release_mm": 0.0,
+   "release_jump_mm": 637.8,
+   "total_mm": 637.8
+  },
+  "fade_wait_50": {
+   "creep_before_release_mm": 23.3,
+   "release_jump_mm": 620.8,
+   "total_mm": 637.8
+  },
+  "fade_wait_150": {
+   "creep_before_release_mm": 223.8,
+   "release_jump_mm": 417.2,
+   "total_mm": 637.8
+  },
+  "fade_wait_300": {
+   "creep_before_release_mm": 568.1,
+   "release_jump_mm": 74.3,
+   "total_mm": 637.8
+  },
+  "fade_wait_600": {
+   "creep_before_release_mm": 637.8,
+   "release_jump_mm": 0.0,
+   "total_mm": 637.8
+  },
+  "fade_wait_1000": {
+   "creep_before_release_mm": 637.8,
+   "release_jump_mm": 0.0,
+   "total_mm": 637.8
+  }
+ }
+}

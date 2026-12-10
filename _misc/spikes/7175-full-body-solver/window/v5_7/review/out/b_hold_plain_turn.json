@@ -1,0 +1,91 @@
+{
+ "kind": "plain",
+ "code": "<work>/window/v5_7/code",
+ "rot90": false,
+ "cases": {
+  "H3 loc+rot pins -> holders": {
+   "slide_in_range_max_mm": 0.046,
+   "jump_start_mm": 5.4,
+   "jump_end_mm": 305.2,
+   "steps_after_end_mm": [
+    305.2,
+    7.9,
+    5.0,
+    1.7,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": null,
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     16.5,
+     109.6
+    ],
+    "R": [
+     16.5,
+     113.6
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 27.3,
+   "constrained_bone_tail_vs_plant_mm": {
+    "mixamorig:LeftFoot (mixamorig:LeftLeg tail)": 0.04,
+    "mixamorig:RightFoot (mixamorig:RightLeg tail)": 0.05
+   },
+   "rot_error_animation_alone_deg": {
+    "mixamorig:LeftFoot": 31.49,
+    "mixamorig:RightFoot": 31.49
+   },
+   "rot_error_in_range_deg": {
+    "mixamorig:LeftFoot": 0.0,
+    "mixamorig:RightFoot": 0.0
+   },
+   "added": [
+    [
+     "mixamorig:LeftFoot",
+     "mixamorig:LeftLeg",
+     2,
+     "PuppetHold_mixamorig_LeftFoot"
+    ],
+    [
+     "mixamorig:RightFoot",
+     "mixamorig:RightLeg",
+     2,
+     "PuppetHold_mixamorig_RightFoot"
+    ]
+   ],
+   "skipped": []
+  },
+  "H3b rotation-only pins -> holders": {
+   "rot_error_in_range_deg": {
+    "mixamorig:LeftFoot": 0.0,
+    "mixamorig:RightFoot": 0.0
+   },
+   "added": [
+    [
+     "mixamorig:LeftFoot",
+     "mixamorig:LeftLeg",
+     2,
+     "PuppetHold_mixamorig_LeftFoot"
+    ],
+    [
+     "mixamorig:RightFoot",
+     "mixamorig:RightLeg",
+     2,
+     "PuppetHold_mixamorig_RightFoot"
+    ]
+   ],
+   "skipped": [],
+   "messages": [
+    "LeftFoot: holder PuppetHold_mixamorig_LeftFoot: IK constraint 'Puppet Hold' on mixamorig:LeftLeg (chain of 2), target PuppetHold_mixamorig_LeftFoot",
+    "RightFoot: holder PuppetHold_mixamorig_RightFoot: IK constraint 'Puppet Hold' on mixamorig:RightLeg (chain of 2), target PuppetHold_mixamorig_RightFoot"
+   ]
+  }
+ }
+}

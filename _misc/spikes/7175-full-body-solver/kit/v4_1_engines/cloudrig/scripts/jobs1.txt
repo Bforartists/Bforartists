@@ -1,0 +1,30 @@
+FITMODE=fk scripts/runp.sh e2_eval.py v4_1 T e2fk_v4_1_T fit,touch
+FITMODE=ik scripts/runp.sh e2_eval.py v4_1 T e2ik_v4_1_T fit
+scripts/runp.sh d_drags.py v4_1 T dd_v4_1_T
+scripts/runp.sh e3_misc.py v4_1 T e3_v4_1_T twist,reach,memory,stretch,follow,euler,torso
+scripts/runp.sh e5_keep.py v4_1 T e5_v4_1_T
+FITMODE=fk scripts/runp.sh e2_eval.py v4_1 LIKOR e2fk_v4_1_LIKOR fit,touch
+FITMODE=ik scripts/runp.sh e2_eval.py v4_1 LIKOR e2ik_v4_1_LIKOR fit
+scripts/runp.sh d_drags.py v4_1 LIKOR dd_v4_1_LIKOR
+scripts/runp.sh e3_misc.py v4_1 LIKOR e3_v4_1_LIKOR twist,reach,memory,stretch,follow,euler,torso
+scripts/runp.sh e5_keep.py v4_1 LIKOR e5_v4_1_LIKOR
+FITMODE=fk scripts/runp.sh e2_eval.py v4_1 LIKO e2fk_v4_1_LIKO fit,touch
+FITMODE=ik scripts/runp.sh e2_eval.py v4_1 LIKO e2ik_v4_1_LIKO fit
+scripts/runp.sh d_drags.py v4_1 LIKO dd_v4_1_LIKO
+scripts/runp.sh e3_misc.py v4_1 LIKO e3_v4_1_LIKO twist,reach,memory,stretch,follow,euler,torso
+scripts/runp.sh e5_keep.py v4_1 LIKO e5_v4_1_LIKO
+FITMODE=fk scripts/runp.sh e2_eval.py v3 T e2fk_v3_T fit,touch
+FITMODE=ik scripts/runp.sh e2_eval.py v3 T e2ik_v3_T fit
+scripts/runp.sh d_drags.py v3 T dd_v3_T
+scripts/runp.sh e3_misc.py v3 T e3_v3_T twist,reach,memory,stretch,follow,euler,torso
+scripts/runp.sh e5_keep.py v3 T e5_v3_T
+FITMODE=fk scripts/runp.sh e2_eval.py v3 LIKOR e2fk_v3_LIKOR fit,touch
+FITMODE=ik scripts/runp.sh e2_eval.py v3 LIKOR e2ik_v3_LIKOR fit
+scripts/runp.sh d_drags.py v3 LIKOR dd_v3_LIKOR
+scripts/runp.sh e3_misc.py v3 LIKOR e3_v3_LIKOR twist,reach,memory,stretch,follow,euler,torso
+scripts/runp.sh e5_keep.py v3 LIKOR e5_v3_LIKOR
+FITMODE=fk scripts/runp.sh e2_eval.py v3 LIKO e2fk_v3_LIKO fit,touch
+FITMODE=ik scripts/runp.sh e2_eval.py v3 LIKO e2ik_v3_LIKO fit
+scripts/runp.sh d_drags.py v3 LIKO dd_v3_LIKO
+scripts/runp.sh e3_misc.py v3 LIKO e3_v3_LIKO twist,reach,memory,stretch,follow,euler,torso
+scripts/runp.sh e5_keep.py v3 LIKO e5_v3_LIKO

@@ -1,0 +1,52 @@
+{
+ "name": "automap",
+ "launch": "<work>/window/v5_4/review/tmp/launcher dry work/session/launch_plain_A_20261209_103145.json",
+ "blend_open": "<work>/window/v5_4\\review\\tmp\\launcher dry work\\session\\custom_plain_A_20261209_103145.blend",
+ "keys": [
+  "armature",
+  "blend",
+  "fk_start",
+  "label",
+  "map",
+  "notes"
+ ],
+ "map": "auto",
+ "armature": "",
+ "fk_start": false,
+ "notes_chars": 0,
+ "notes_lines_total": 0,
+ "notes_lines_shown": 0,
+ "notes_chars_shown": 0,
+ "notes_cut_after": null,
+ "libraries": [],
+ "images_relative": [],
+ "texts_registering": [],
+ "armatures": [
+  "PLAIN ARMATURE A"
+ ],
+ "armature_found": "auto (first armature)",
+ "prepare": "ok",
+ "prepare_info": {
+  "tool": true,
+  "kind": "custom",
+  "armature": "PLAIN ARMATURE A",
+  "mode_now": "POSE",
+  "map": "<work>/window/v5_4\\review\\tmp\\u_launch_auto\\auto_map.json",
+  "joints": 30
+ },
+ "joints": 30,
+ "pins_at_start": [],
+ "mode": "POSE",
+ "drag": {
+  "joint": "mixamorig:LeftToe_End.tip",
+  "moved_mm": 79.92937894313789,
+  "root_pinned_moved_mm": 0.0,
+  "unfollowed": []
+ },
+ "undo": {
+  "pose_back_mm": 0.0,
+  "pins_after_undo": [
+   "mixamorig:Hips"
+  ]
+ }
+}

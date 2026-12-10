@@ -1,0 +1,58 @@
+{
+ "tool_active": {
+  "META BIPED Light": true,
+  "RIG BIPED Light": false
+ },
+ "right_after_save_state_in_session": {
+  "META BIPED Light": false,
+  "RIG BIPED Light": false
+ },
+ "after_next_timer_tick": {
+  "META BIPED Light": true,
+  "RIG BIPED Light": false
+ },
+ "overlay_show_bones_after_tick": [
+  false
+ ],
+ "saved_file_armatures_hidden": {
+  "META BIPED Light": false,
+  "RIG BIPED Light": false
+ },
+ "core_ready_after_open_same_path_other_file": false,
+ "open_other_file": {
+  "core_ready": false,
+  "armatures_hidden": {
+   "PLAIN QUADRUPED": false
+  },
+  "flagged": [],
+  "timer_runs_without_error": true
+ },
+ "quad_pins_before": [],
+ "quad_default_pins_applied": [
+  "fpaw_L",
+  "fpaw_R",
+  "fpaw_end_L",
+  "fpaw_end_R",
+  "hpaw_L",
+  "hpaw_R",
+  "hpaw_end_L",
+  "hpaw_end_R"
+ ],
+ "quad_map_default_parts": [
+  "pawHL",
+  "pawHR",
+  "pawFL",
+  "pawFR"
+ ],
+ "register_twice_ok": true,
+ "handler_counts": {
+  "undo_post": 1,
+  "redo_post": 1,
+  "save_pre": 1,
+  "load_post": 1,
+  "frame_change_post": 1,
+  "depsgraph_update_post": 1
+ },
+ "timer_after_unregister": false,
+ "handler_counts_after_unregister": 0
+}

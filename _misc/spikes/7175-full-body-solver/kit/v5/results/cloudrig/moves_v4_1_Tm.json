@@ -1,0 +1,780 @@
+{
+ "code": "<work>/kit/v4_1/code",
+ "map": "cloud_T.json",
+ "test": "moves",
+ "opt": {
+  "starts": "ik_rest"
+ },
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "e52bbbcf2d1574c9c624b550f8ebc72486aacbbc39307dfe9d01fd2d73a47e54",
+ "rows": [
+  {
+   "role": "hand",
+   "drag_mm": 107.27999657369772,
+   "n": 1,
+   "miss_mm": 208.4535916290253,
+   "puppet_miss_mm": 0.030704760697468587,
+   "pinned_moved_mm": 1.4901161193847656e-05,
+   "pinned_orient_deg": 0.0,
+   "mesh_max_mm": 312.0427408445531,
+   "rig_vs_puppet_mm": 282.37895554726697,
+   "unwritten_channel_change": 0.0,
+   "unwritten_worst": null,
+   "written": [
+    "FK-Chest",
+    "FK-Head",
+    "FK-Neck",
+    "FK-Shoulder.L",
+    "FK-Shoulder.R",
+    "FK-Spine",
+    "FK-Toes.L",
+    "FK-Toes.R",
+    "HipsLower-Spine",
+    "IK-Foot.L",
+    "IK-Foot.R",
+    "IK-Hand.L",
+    "IK-Hand.R",
+    "POLE-Arm.L",
+    "POLE-Arm.R",
+    "POLE-Leg.L",
+    "POLE-Leg.R",
+    "TORSO-Spine"
+   ],
+   "overridden_written": {
+    "FK-Spine": {
+     "influence": 1.0,
+     "basis_turn_deg": 153.47141697976787
+    },
+    "FK-Chest": {
+     "influence": 1.0,
+     "basis_turn_deg": 134.53549903541924
+    }
+   },
+   "pinned_ik_target_moved_mm": {
+    "IK-Foot.L": 0.0,
+    "IK-Foot.R": 0.0
+   },
+   "trace": [
+    {
+     "k": 1.0,
+     "miss_mm": 7.870283718003168,
+     "fk_spine_basis_deg": 6.7835355628869785,
+     "fk_chest_basis_deg": 0.0
+    }
+   ],
+   "start": "ik_rest"
+  },
+  {
+   "role": "hand",
+   "drag_mm": 107.27999657369772,
+   "n": 2,
+   "miss_mm": 21.691699747575598,
+   "puppet_miss_mm": 0.030712048777483462,
+   "pinned_moved_mm": 0.0019074068404734135,
+   "pinned_orient_deg": 0.0,
+   "mesh_max_mm": 180.91781076213624,
+   "rig_vs_puppet_mm": 124.68000598528194,
+   "unwritten_channel_change": 0.0,
+   "unwritten_worst": null,
+   "written": [
+    "FK-Chest",
+    "FK-Head",
+    "FK-Neck",
+    "FK-Shoulder.L",
+    "FK-Shoulder.R",
+    "FK-Spine",
+    "FK-Toes.L",
+    "FK-Toes.R",
+    "HipsLower-Spine",
+    "IK-Foot.L",
+    "IK-Foot.R",
+    "IK-Hand.L",
+    "IK-Hand.R",
+    "POLE-Arm.L",
+    "POLE-Arm.R",
+    "POLE-Leg.L",
+    "POLE-Leg.R",
+    "TORSO-Spine"
+   ],
+   "overridden_written": {
+    "FK-Spine": {
+     "influence": 1.0,
+     "basis_turn_deg": 137.3399009344666
+    },
+    "FK-Chest": {
+     "influence": 1.0,
+     "basis_turn_deg": 158.03368445198677
+    }
+   },
+   "pinned_ik_target_moved_mm": {
+    "IK-Foot.L": 0.0,
+    "IK-Foot.R": 0.0
+   },
+   "trace": [
+    {
+     "k": 0.5,
+     "miss_mm": 1.3922272539205032,
+     "fk_spine_basis_deg": 3.325197983028195,
+     "fk_chest_basis_deg": 0.0
+    },
+    {
+     "k": 1.0,
+     "miss_mm": 6.75476416984329,
+     "fk_spine_basis_deg": 13.406058807601015,
+     "fk_chest_basis_deg": 6.649918706588135
+    }
+   ],
+   "start": "ik_rest"
+  },
+  {
+   "role": "hand",
+   "drag_mm": 107.27999657369772,
+   "n": 5,
+   "miss_mm": 193.25029503800968,
+   "puppet_miss_mm": 0.03072253634471097,
+   "pinned_moved_mm": 0.0019075814634561539,
+   "pinned_orient_deg": 0.0,
+   "mesh_max_mm": 284.49029251027207,
+   "rig_vs_puppet_mm": 237.75393101229713,
+   "unwritten_channel_change": 0.0,
+   "unwritten_worst": null,
+   "written": [
+    "FK-Chest",
+    "FK-Head",
+    "FK-Neck",
+    "FK-Shoulder.L",
+    "FK-Shoulder.R",
+    "FK-Spine",
+    "FK-Toes.L",
+    "FK-Toes.R",
+    "HipsLower-Spine",
+    "IK-Foot.L",
+    "IK-Foot.R",
+    "IK-Hand.L",
+    "IK-Hand.R",
+    "POLE-Arm.L",
+    "POLE-Arm.R",
+    "POLE-Leg.L",
+    "POLE-Leg.R",
+    "TORSO-Spine"
+   ],
+   "overridden_written": {
+    "FK-Spine": {
+     "influence": 1.0,
+     "basis_turn_deg": 29.002102681786678
+    },
+    "FK-Chest": {
+     "influence": 1.0,
+     "basis_turn_deg": 154.83319416578826
+    }
+   },
+   "pinned_ik_target_moved_mm": {
+    "IK-Foot.L": 0.0,
+    "IK-Foot.R": 0.0
+   },
+   "trace": [
+    {
+     "k": 0.2,
+     "miss_mm": 0.004222754199029797,
+     "fk_spine_basis_deg": 1.3264572079274437,
+     "fk_chest_basis_deg": 0.0
+    },
+    {
+     "k": 0.4,
+     "miss_mm": 0.31169901491063984,
+     "fk_spine_basis_deg": 5.3081912233889526,
+     "fk_chest_basis_deg": 2.6517784700185496
+    },
+    {
+     "k": 0.6000000000000001,
+     "miss_mm": 1.3452134706751868,
+     "fk_spine_basis_deg": 14.610548153580778,
+     "fk_chest_basis_deg": 15.918042728659856
+    },
+    {
+     "k": 0.8,
+     "miss_mm": 15.254861939586286,
+     "fk_spine_basis_deg": 34.56990282356317,
+     "fk_chest_basis_deg": 61.04882502803176
+    },
+    {
+     "k": 1.0,
+     "miss_mm": 134.2814011728865,
+     "fk_spine_basis_deg": 75.86470062089417,
+     "fk_chest_basis_deg": 168.79227929799072
+    }
+   ],
+   "start": "ik_rest"
+  },
+  {
+   "role": "hand",
+   "drag_mm": 107.27999657369772,
+   "n": 10,
+   "miss_mm": 165.4463069490587,
+   "puppet_miss_mm": 0.03078578278195555,
+   "pinned_moved_mm": 0.0019075814634561539,
+   "pinned_orient_deg": 0.0,
+   "mesh_max_mm": 277.81894236415724,
+   "rig_vs_puppet_mm": 248.98998167459456,
+   "unwritten_channel_change": 0.0,
+   "unwritten_worst": null,
+   "written": [
+    "FK-Chest",
+    "FK-Head",
+    "FK-Neck",
+    "FK-Shoulder.L",
+    "FK-Shoulder.R",
+    "FK-Spine",
+    "FK-Toes.L",
+    "FK-Toes.R",
+    "HipsLower-Spine",
+    "IK-Foot.L",
+    "IK-Foot.R",
+    "IK-Hand.L",
+    "IK-Hand.R",
+    "POLE-Arm.L",
+    "POLE-Arm.R",
+    "POLE-Leg.L",
+    "POLE-Leg.R",
+    "TORSO-Spine"
+   ],
+   "overridden_written": {
+    "FK-Spine": {
+     "influence": 1.0,
+     "basis_turn_deg": 0.44057392275627666
+    },
+    "FK-Chest": {
+     "influence": 1.0,
+     "basis_turn_deg": 165.17114097490818
+    }
+   },
+   "pinned_ik_target_moved_mm": {
+    "IK-Foot.L": 0.0,
+    "IK-Foot.R": 0.0
+   },
+   "trace": [
+    {
+     "k": 0.1,
+     "miss_mm": 0.003016225317911787,
+     "fk_spine_basis_deg": 0.6620446867206353,
+     "fk_chest_basis_deg": 0.0
+    },
+    {
+     "k": 0.2,
+     "miss_mm": 0.004222754199029797,
+     "fk_spine_basis_deg": 2.6517784700185496,
+     "fk_chest_basis_deg": 1.3229121263047954
+    },
+    {
+     "k": 0.30000000000000004,
+     "miss_mm": 0.007351695754771784,
+     "fk_spine_basis_deg": 7.293915472200658,
+     "fk_chest_basis_deg": 7.950847335440716
+    },
+    {
+     "k": 0.4,
+     "miss_mm": 2.076931427704141,
+     "fk_spine_basis_deg": 17.242809144602603,
+     "fk_chest_basis_deg": 30.48860524729209
+    },
+    {
+     "k": 0.5,
+     "miss_mm": 38.1228625124443,
+     "fk_spine_basis_deg": 37.805640056059595,
+     "fk_chest_basis_deg": 95.45875116085489
+    },
+    {
+     "k": 0.6000000000000001,
+     "miss_mm": 205.39302474155414,
+     "fk_spine_basis_deg": 79.59862843635673,
+     "fk_chest_basis_deg": 93.48248373583588
+    },
+    {
+     "k": 0.7000000000000001,
+     "miss_mm": 11.19232725153324,
+     "fk_spine_basis_deg": 163.85433939601663,
+     "fk_chest_basis_deg": 27.99144369050582
+    },
+    {
+     "k": 0.8,
+     "miss_mm": 211.67147857272386,
+     "fk_spine_basis_deg": 26.963672682695446,
+     "fk_chest_basis_deg": 87.66620882735485
+    },
+    {
+     "k": 0.9,
+     "miss_mm": 204.8851548051306,
+     "fk_spine_basis_deg": 47.937501689721486,
+     "fk_chest_basis_deg": 130.77770034012585
+    },
+    {
+     "k": 1.0,
+     "miss_mm": 101.56701163004232,
+     "fk_spine_basis_deg": 89.23778071386143,
+     "fk_chest_basis_deg": 165.72728654946084
+    }
+   ],
+   "start": "ik_rest"
+  },
+  {
+   "role": "hand",
+   "drag_mm": 107.27999657369772,
+   "n": 20,
+   "miss_mm": 85.92898999072166,
+   "puppet_miss_mm": 0.030737113997674474,
+   "pinned_moved_mm": 0.0019075814634561539,
+   "pinned_orient_deg": 0.0,
+   "mesh_max_mm": 249.39367702998433,
+   "rig_vs_puppet_mm": 204.7934721894364,
+   "unwritten_channel_change": 0.0,
+   "unwritten_worst": null,
+   "written": [
+    "FK-Chest",
+    "FK-Head",
+    "FK-Neck",
+    "FK-Shoulder.L",
+    "FK-Shoulder.R",
+    "FK-Spine",
+    "FK-Toes.L",
+    "FK-Toes.R",
+    "HipsLower-Spine",
+    "IK-Foot.L",
+    "IK-Foot.R",
+    "IK-Hand.L",
+    "IK-Hand.R",
+    "POLE-Arm.L",
+    "POLE-Arm.R",
+    "POLE-Leg.L",
+    "POLE-Leg.R",
+    "TORSO-Spine"
+   ],
+   "overridden_written": {
+    "FK-Spine": {
+     "influence": 1.0,
+     "basis_turn_deg": 4.828869699629022
+    },
+    "FK-Chest": {
+     "influence": 1.0,
+     "basis_turn_deg": 172.55512871648102
+    }
+   },
+   "pinned_ik_target_moved_mm": {
+    "IK-Foot.L": 0.0,
+    "IK-Foot.R": 0.0
+   },
+   "trace": [
+    {
+     "k": 0.05,
+     "miss_mm": 0.0005861526967468572,
+     "fk_spine_basis_deg": 0.3165175562037229,
+     "fk_chest_basis_deg": 0.0
+    },
+    {
+     "k": 0.1,
+     "miss_mm": 0.003062977679108371,
+     "fk_spine_basis_deg": 1.2954103696117392,
+     "fk_chest_basis_deg": 0.6280706320979043
+    },
+    {
+     "k": 0.15000000000000002,
+     "miss_mm": 0.003547978588040553,
+     "fk_spine_basis_deg": 3.586156245882522,
+     "fk_chest_basis_deg": 3.8454929791392054
+    },
+    {
+     "k": 0.2,
+     "miss_mm": 0.004222754199029797,
+     "fk_spine_basis_deg": 8.499793907902871,
+     "fk_chest_basis_deg": 14.864996605825848
+    },
+    {
+     "k": 0.25,
+     "miss_mm": 7.278105672457255,
+     "fk_spine_basis_deg": 18.658382925560673,
+     "fk_chest_basis_deg": 46.729189999127456
+    },
+    {
+     "k": 0.30000000000000004,
+     "miss_mm": 72.52391383887499,
+     "fk_spine_basis_deg": 39.30637946577855,
+     "fk_chest_basis_deg": 130.77316509451694
+    },
+    {
+     "k": 0.35000000000000003,
+     "miss_mm": 244.2778789855497,
+     "fk_spine_basis_deg": 80.93402604174261,
+     "fk_chest_basis_deg": 19.844006435279212
+    },
+    {
+     "k": 0.4,
+     "miss_mm": 63.76478992590209,
+     "fk_spine_basis_deg": 164.5206380099297,
+     "fk_chest_basis_deg": 122.18319134522876
+    },
+    {
+     "k": 0.45,
+     "miss_mm": 114.10451549736975,
+     "fk_spine_basis_deg": 27.975595944084098,
+     "fk_chest_basis_deg": 146.5937683444774
+    },
+    {
+     "k": 0.5,
+     "miss_mm": 249.036939888334,
+     "fk_spine_basis_deg": 52.63742315949896,
+     "fk_chest_basis_deg": 10.86217448802363
+    },
+    {
+     "k": 0.55,
+     "miss_mm": 51.046779007568695,
+     "fk_spine_basis_deg": 101.63227228368427,
+     "fk_chest_basis_deg": 83.55177117323088
+    },
+    {
+     "k": 0.6000000000000001,
+     "miss_mm": 247.11966732225187,
+     "fk_spine_basis_deg": 160.70698822647475,
+     "fk_chest_basis_deg": 10.366309584469874
+    },
+    {
+     "k": 0.65,
+     "miss_mm": 228.9958320251641,
+     "fk_spine_basis_deg": 34.28488927478229,
+     "fk_chest_basis_deg": 59.31741988475772
+    },
+    {
+     "k": 0.7000000000000001,
+     "miss_mm": 160.8815786616225,
+     "fk_spine_basis_deg": 63.94240051896181,
+     "fk_chest_basis_deg": 172.79746124615116
+    },
+    {
+     "k": 0.75,
+     "miss_mm": 154.77912846914776,
+     "fk_spine_basis_deg": 122.93571426722409,
+     "fk_chest_basis_deg": 142.2627453917723
+    },
+    {
+     "k": 0.8,
+     "miss_mm": 122.48488185631547,
+     "fk_spine_basis_deg": 119.4012689566609,
+     "fk_chest_basis_deg": 170.22646875953166
+    },
+    {
+     "k": 0.8500000000000001,
+     "miss_mm": 63.99157894359053,
+     "fk_spine_basis_deg": 115.59670332480206,
+     "fk_chest_basis_deg": 102.3821519224708
+    },
+    {
+     "k": 0.9,
+     "miss_mm": 181.3474177689518,
+     "fk_spine_basis_deg": 134.73460651123264,
+     "fk_chest_basis_deg": 74.3028549237657
+    },
+    {
+     "k": 0.9500000000000001,
+     "miss_mm": 64.00643470788881,
+     "fk_spine_basis_deg": 84.27565511203633,
+     "fk_chest_basis_deg": 123.12661805452593
+    },
+    {
+     "k": 1.0,
+     "miss_mm": 35.19281810873935,
+     "fk_spine_basis_deg": 161.9734419023785,
+     "fk_chest_basis_deg": 82.07357480286754
+    }
+   ],
+   "start": "ik_rest"
+  },
+  {
+   "role": "hand",
+   "drag_mm": 107.27999657369772,
+   "n": 40,
+   "miss_mm": 134.52175458814455,
+   "puppet_miss_mm": 0.030716873648836178,
+   "pinned_moved_mm": 0.0019074068404734135,
+   "pinned_orient_deg": 0.0,
+   "mesh_max_mm": 217.64888424014552,
+   "rig_vs_puppet_mm": 205.21332136253613,
+   "unwritten_channel_change": 0.0,
+   "unwritten_worst": null,
+   "written": [
+    "FK-Chest",
+    "FK-Head",
+    "FK-Neck",
+    "FK-Shoulder.L",
+    "FK-Shoulder.R",
+    "FK-Spine",
+    "FK-Toes.L",
+    "FK-Toes.R",
+    "HipsLower-Spine",
+    "IK-Foot.L",
+    "IK-Foot.R",
+    "IK-Hand.L",
+    "IK-Hand.R",
+    "POLE-Arm.L",
+    "POLE-Arm.R",
+    "POLE-Leg.L",
+    "POLE-Leg.R",
+    "TORSO-Spine"
+   ],
+   "overridden_written": {
+    "FK-Spine": {
+     "influence": 1.0,
+     "basis_turn_deg": 155.87697447001594
+    },
+    "FK-Chest": {
+     "influence": 1.0,
+     "basis_turn_deg": 142.13727533026469
+    }
+   },
+   "pinned_ik_target_moved_mm": {
+    "IK-Foot.L": 0.0,
+    "IK-Foot.R": 0.0
+   },
+   "trace": [
+    {
+     "k": 0.025,
+     "miss_mm": 0.0005468606473820591,
+     "fk_spine_basis_deg": 0.15825873808122176,
+     "fk_chest_basis_deg": 0.0
+    },
+    {
+     "k": 0.05,
+     "miss_mm": 0.0005861526967468572,
+     "fk_spine_basis_deg": 0.6477026234849308,
+     "fk_chest_basis_deg": 0.2960750401417127
+    },
+    {
+     "k": 0.07500000000000001,
+     "miss_mm": 0.0008032098257615417,
+     "fk_spine_basis_deg": 1.7913853032441556,
+     "fk_chest_basis_deg": 1.8838152650741762
+    },
+    {
+     "k": 0.1,
+     "miss_mm": 0.003016225317911787,
+     "fk_spine_basis_deg": 4.24695442307963,
+     "fk_chest_basis_deg": 7.3498606979185865
+    },
+    {
+     "k": 0.125,
+     "miss_mm": 0.3126065832954998,
+     "fk_spine_basis_deg": 9.324149075625574,
+     "fk_chest_basis_deg": 23.193292147632516
+    },
+    {
+     "k": 0.15000000000000002,
+     "miss_mm": 17.294062255110315,
+     "fk_spine_basis_deg": 19.644138024691717,
+     "fk_chest_basis_deg": 65.0346980314086
+    },
+    {
+     "k": 0.17500000000000002,
+     "miss_mm": 115.23768139782705,
+     "fk_spine_basis_deg": 40.449227208272596,
+     "fk_chest_basis_deg": 169.35624801775867
+    },
+    {
+     "k": 0.2,
+     "miss_mm": 238.42485602028003,
+     "fk_spine_basis_deg": 82.22561481379202,
+     "fk_chest_basis_deg": 59.6102437548545
+    },
+    {
+     "k": 0.225,
+     "miss_mm": 220.27366996171605,
+     "fk_spine_basis_deg": 165.9438855084203,
+     "fk_chest_basis_deg": 76.32938571088681
+    },
+    {
+     "k": 0.25,
+     "miss_mm": 125.36909125589837,
+     "fk_spine_basis_deg": 26.454161061180002,
+     "fk_chest_basis_deg": 179.23171801035662
+    },
+    {
+     "k": 0.275,
+     "miss_mm": 233.21477917967846,
+     "fk_spine_basis_deg": 51.084975802668424,
+     "fk_chest_basis_deg": 54.44446240254714
+    },
+    {
+     "k": 0.30000000000000004,
+     "miss_mm": 178.7537103271188,
+     "fk_spine_basis_deg": 100.18205236816131,
+     "fk_chest_basis_deg": 148.94026617345696
+    },
+    {
+     "k": 0.325,
+     "miss_mm": 40.06296364556172,
+     "fk_spine_basis_deg": 161.78931366273332,
+     "fk_chest_basis_deg": 97.51756142199349
+    },
+    {
+     "k": 0.35000000000000003,
+     "miss_mm": 169.26419863686382,
+     "fk_spine_basis_deg": 34.10348969571051,
+     "fk_chest_basis_deg": 158.6081257360432
+    },
+    {
+     "k": 0.375,
+     "miss_mm": 191.1451579988354,
+     "fk_spine_basis_deg": 65.72382996771702,
+     "fk_chest_basis_deg": 110.98824491820022
+    },
+    {
+     "k": 0.4,
+     "miss_mm": 245.84523626708642,
+     "fk_spine_basis_deg": 128.80022397162375,
+     "fk_chest_basis_deg": 6.584473541508365
+    },
+    {
+     "k": 0.42500000000000004,
+     "miss_mm": 208.67490865701524,
+     "fk_spine_basis_deg": 105.21088159742075,
+     "fk_chest_basis_deg": 115.56628166223882
+    },
+    {
+     "k": 0.45,
+     "miss_mm": 230.21525186931973,
+     "fk_spine_basis_deg": 146.60173234504964,
+     "fk_chest_basis_deg": 81.55316219943676
+    },
+    {
+     "k": 0.47500000000000003,
+     "miss_mm": 97.21034970761043,
+     "fk_spine_basis_deg": 69.93783811956145,
+     "fk_chest_basis_deg": 130.10123840472778
+    },
+    {
+     "k": 0.5,
+     "miss_mm": 87.1482284608547,
+     "fk_spine_basis_deg": 143.18181564648924,
+     "fk_chest_basis_deg": 120.33046155172778
+    },
+    {
+     "k": 0.525,
+     "miss_mm": 6.109138712484638,
+     "fk_spine_basis_deg": 70.16500338116691,
+     "fk_chest_basis_deg": 45.720500832310805
+    },
+    {
+     "k": 0.55,
+     "miss_mm": 23.510205765888376,
+     "fk_spine_basis_deg": 136.6946658973512,
+     "fk_chest_basis_deg": 49.009465729009136
+    },
+    {
+     "k": 0.5750000000000001,
+     "miss_mm": 242.32883522970712,
+     "fk_spine_basis_deg": 90.40947234522044,
+     "fk_chest_basis_deg": 11.27193717312656
+    },
+    {
+     "k": 0.6000000000000001,
+     "miss_mm": 96.62391335724782,
+     "fk_spine_basis_deg": 175.21749289173508,
+     "fk_chest_basis_deg": 158.28474359959978
+    },
+    {
+     "k": 0.625,
+     "miss_mm": 13.797742175116008,
+     "fk_spine_basis_deg": 13.693637946188879,
+     "fk_chest_basis_deg": 33.957163138026736
+    },
+    {
+     "k": 0.65,
+     "miss_mm": 16.919466140161024,
+     "fk_spine_basis_deg": 31.687255635305135,
+     "fk_chest_basis_deg": 40.66293699721312
+    },
+    {
+     "k": 0.675,
+     "miss_mm": 5.842572357399506,
+     "fk_spine_basis_deg": 67.8489750260748,
+     "fk_chest_basis_deg": 19.707617802837813
+    },
+    {
+     "k": 0.7000000000000001,
+     "miss_mm": 32.61227607612072,
+     "fk_spine_basis_deg": 140.3424240462449,
+     "fk_chest_basis_deg": 102.1131585823882
+    },
+    {
+     "k": 0.7250000000000001,
+     "miss_mm": 159.29177138528576,
+     "fk_spine_basis_deg": 74.50276090039362,
+     "fk_chest_basis_deg": 121.37843113646117
+    },
+    {
+     "k": 0.75,
+     "miss_mm": 13.465091598047298,
+     "fk_spine_basis_deg": 144.02795314124876,
+     "fk_chest_basis_deg": 98.57968315868716
+    },
+    {
+     "k": 0.775,
+     "miss_mm": 93.94101514111429,
+     "fk_spine_basis_deg": 77.08537836898051,
+     "fk_chest_basis_deg": 119.29479996787875
+    },
+    {
+     "k": 0.8,
+     "miss_mm": 126.5130942266551,
+     "fk_spine_basis_deg": 159.48042285532387,
+     "fk_chest_basis_deg": 134.91571580726472
+    },
+    {
+     "k": 0.8250000000000001,
+     "miss_mm": 181.3966493767625,
+     "fk_spine_basis_deg": 35.561069140064156,
+     "fk_chest_basis_deg": 109.24690867987299
+    },
+    {
+     "k": 0.8500000000000001,
+     "miss_mm": 81.00092533319851,
+     "fk_spine_basis_deg": 65.48318191268997,
+     "fk_chest_basis_deg": 111.52687363614743
+    },
+    {
+     "k": 0.875,
+     "miss_mm": 108.24038667458834,
+     "fk_spine_basis_deg": 125.17239631472816,
+     "fk_chest_basis_deg": 173.7515157297969
+    },
+    {
+     "k": 0.9,
+     "miss_mm": 265.84097396189173,
+     "fk_spine_basis_deg": 115.60834196714777,
+     "fk_chest_basis_deg": 0.5987229634207991
+    },
+    {
+     "k": 0.925,
+     "miss_mm": 161.12993106415172,
+     "fk_spine_basis_deg": 122.66325802123228,
+     "fk_chest_basis_deg": 128.7155296259156
+    },
+    {
+     "k": 0.9500000000000001,
+     "miss_mm": 144.0725721613757,
+     "fk_spine_basis_deg": 120.95969955920438,
+     "fk_chest_basis_deg": 142.69276044153798
+    },
+    {
+     "k": 0.9750000000000001,
+     "miss_mm": 22.007582765678958,
+     "fk_spine_basis_deg": 111.62809020945785,
+     "fk_chest_basis_deg": 44.13550762408516
+    },
+    {
+     "k": 1.0,
+     "miss_mm": 205.92827501622583,
+     "fk_spine_basis_deg": 143.36131301787717,
+     "fk_chest_basis_deg": 49.894545547321485
+    }
+   ],
+   "start": "ik_rest"
+  }
+ ]
+}

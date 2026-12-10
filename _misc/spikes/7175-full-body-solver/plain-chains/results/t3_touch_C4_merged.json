@@ -1,0 +1,342 @@
+{
+ "subject": "C4",
+ "map": "merged root (my plan override)",
+ "variants": {
+  "nothing_pinned": {
+   "rows": [
+    {
+     "start": "rest",
+     "worst_mesh_mm": 0.0,
+     "worst_joint": null,
+     "median_mesh_mm": 0.0,
+     "worst_joint_move_mm": 1.0990648478527388e-12,
+     "read_write_only_mesh_mm": 0.0
+    },
+    {
+     "start": "rot B1 axis2 -43",
+     "worst_mesh_mm": 0.0002568019619526578,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.0002568019619526578,
+     "worst_joint_move_mm": 6.143906154658885e-05,
+     "read_write_only_mesh_mm": 0.0002568019619526578
+    },
+    {
+     "start": "rot B2 axis1 -18",
+     "worst_mesh_mm": 0.00013657139822709083,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00013657139822709083,
+     "worst_joint_move_mm": 1.1368825880708755e-05,
+     "read_write_only_mesh_mm": 0.00013657139822709083
+    },
+    {
+     "start": "rot A1 axis1 +17",
+     "worst_mesh_mm": 0.00024576330480069735,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00024576330480069735,
+     "worst_joint_move_mm": 6.194189091050942e-05,
+     "read_write_only_mesh_mm": 0.00024576330480069735
+    },
+    {
+     "start": "rot A2 axis0 -70",
+     "worst_mesh_mm": 0.00021490760299348766,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00021490760299348766,
+     "worst_joint_move_mm": 0.00014600096599955427,
+     "read_write_only_mesh_mm": 0.00021490760299348766
+    },
+    {
+     "start": "rot A1 axis1 +39",
+     "worst_mesh_mm": 0.00036256089987148164,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00036256089987148164,
+     "worst_joint_move_mm": 2.476248184279939e-05,
+     "read_write_only_mesh_mm": 0.00036256089987148164
+    },
+    {
+     "start": "rot A1 axis0 +64",
+     "worst_mesh_mm": 0.00038743019104003906,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00038743019104003906,
+     "worst_joint_move_mm": 0.00013348812510944095,
+     "read_write_only_mesh_mm": 0.00038743019104003906
+    },
+    {
+     "start": "multi A3/2/+32,A2/0/+45,B1/0/-37,root1/0/-19",
+     "worst_mesh_mm": 0.0003816559456248789,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.0003816559456248789,
+     "worst_joint_move_mm": 0.00018431718463976653,
+     "read_write_only_mesh_mm": 0.0003816559456248789
+    },
+    {
+     "start": "multi A2/2/+10,B2/0/+27,A3/2/-23,B3/0/+23",
+     "worst_mesh_mm": 0.0002480327263730363,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.0002480327263730363,
+     "worst_joint_move_mm": 2.421438694000244e-05,
+     "read_write_only_mesh_mm": 0.0002480327263730363
+    },
+    {
+     "start": "multi B3/2/+23,root1/0/-30,B1/2/-19,A1/1/+47",
+     "worst_mesh_mm": 0.00028740318897345525,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00028740318897345525,
+     "worst_joint_move_mm": 8.429369702178807e-05,
+     "read_write_only_mesh_mm": 0.00028740318897345525
+    },
+    {
+     "start": "loc root1 49mm",
+     "worst_mesh_mm": 0.0,
+     "worst_joint": null,
+     "median_mesh_mm": 0.0,
+     "worst_joint_move_mm": 0.0,
+     "read_write_only_mesh_mm": 0.0
+    },
+    {
+     "start": "loc root1 27mm",
+     "worst_mesh_mm": 0.0,
+     "worst_joint": null,
+     "median_mesh_mm": 0.0,
+     "worst_joint_move_mm": 0.0,
+     "read_write_only_mesh_mm": 0.0
+    },
+    {
+     "start": "loc root1 34mm",
+     "worst_mesh_mm": 0.0,
+     "worst_joint": null,
+     "median_mesh_mm": 0.0,
+     "worst_joint_move_mm": 0.0,
+     "read_write_only_mesh_mm": 0.0
+    },
+    {
+     "start": "over180 root1 axis2 -190",
+     "worst_mesh_mm": 0.0003628717682150205,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.0003628717682150205,
+     "worst_joint_move_mm": 5.962701991079275e-05,
+     "read_write_only_mesh_mm": 0.0003628717682150205
+    },
+    {
+     "start": "over180 B1 axis1 -180",
+     "worst_mesh_mm": 0.00011920928955078125,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00011920928955078125,
+     "worst_joint_move_mm": 9.313191995374837e-06,
+     "read_write_only_mesh_mm": 0.00011920928955078125
+    },
+    {
+     "start": "over180 B1 axis2 +350",
+     "worst_mesh_mm": 0.00023853496601554934,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00023853496601554934,
+     "worst_joint_move_mm": 3.725290298461914e-06,
+     "read_write_only_mesh_mm": 0.00023853496601554934
+    },
+    {
+     "start": "over180 A2 axis0 +180",
+     "worst_mesh_mm": 0.0,
+     "worst_joint": null,
+     "median_mesh_mm": 0.0,
+     "worst_joint_move_mm": 1.3095018402964342e-06,
+     "read_write_only_mesh_mm": 0.0
+    },
+    {
+     "start": "root rot axis2 +30",
+     "worst_mesh_mm": 0.00023844768115587918,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00023844768115587918,
+     "worst_joint_move_mm": 7.762693935232296e-06,
+     "read_write_only_mesh_mm": 0.00023844768115587918
+    },
+    {
+     "start": "root rot axis0 -35",
+     "worst_mesh_mm": 0.0002388837865275353,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.0002388837865275353,
+     "worst_joint_move_mm": 2.9802322387695312e-05,
+     "read_write_only_mesh_mm": 0.0002388837865275353
+    },
+    {
+     "start": "root loc 40mm",
+     "worst_mesh_mm": 0.0,
+     "worst_joint": null,
+     "median_mesh_mm": 0.0,
+     "worst_joint_move_mm": 0.0,
+     "read_write_only_mesh_mm": 0.0
+    }
+   ],
+   "worst_overall_mm": 0.00038743019104003906,
+   "n_starts": 20,
+   "n_over_1mm": 0,
+   "n_over_0p1mm": 0
+  },
+  "anchor_pinned": {
+   "rows": [
+    {
+     "start": "rest",
+     "worst_mesh_mm": 0.0,
+     "worst_joint": null,
+     "median_mesh_mm": 0.0,
+     "worst_joint_move_mm": 1.0990648478527388e-12,
+     "read_write_only_mesh_mm": 0.0
+    },
+    {
+     "start": "rot B1 axis2 -43",
+     "worst_mesh_mm": 0.0002568019619526578,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.0002568019619526578,
+     "worst_joint_move_mm": 6.143906154658885e-05,
+     "read_write_only_mesh_mm": 0.0002568019619526578
+    },
+    {
+     "start": "rot B2 axis1 -18",
+     "worst_mesh_mm": 0.00013657139822709083,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00013657139822709083,
+     "worst_joint_move_mm": 1.1368825880708755e-05,
+     "read_write_only_mesh_mm": 0.00013657139822709083
+    },
+    {
+     "start": "rot A1 axis1 +17",
+     "worst_mesh_mm": 0.00024576330480069735,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00024576330480069735,
+     "worst_joint_move_mm": 6.194189091050942e-05,
+     "read_write_only_mesh_mm": 0.00024576330480069735
+    },
+    {
+     "start": "rot A2 axis0 -70",
+     "worst_mesh_mm": 0.00021490760299348766,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00021490760299348766,
+     "worst_joint_move_mm": 0.00014600096599955427,
+     "read_write_only_mesh_mm": 0.00021490760299348766
+    },
+    {
+     "start": "rot A1 axis1 +39",
+     "worst_mesh_mm": 0.00036256089987148164,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00036256089987148164,
+     "worst_joint_move_mm": 2.476248184279939e-05,
+     "read_write_only_mesh_mm": 0.00036256089987148164
+    },
+    {
+     "start": "rot A1 axis0 +64",
+     "worst_mesh_mm": 0.00038743019104003906,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00038743019104003906,
+     "worst_joint_move_mm": 0.00013348812510944095,
+     "read_write_only_mesh_mm": 0.00038743019104003906
+    },
+    {
+     "start": "multi A3/2/+32,A2/0/+45,B1/0/-37,root1/0/-19",
+     "worst_mesh_mm": 0.0003816559456248789,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.0003816559456248789,
+     "worst_joint_move_mm": 0.00018431718463976653,
+     "read_write_only_mesh_mm": 0.0003816559456248789
+    },
+    {
+     "start": "multi A2/2/+10,B2/0/+27,A3/2/-23,B3/0/+23",
+     "worst_mesh_mm": 0.0002480327263730363,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.0002480327263730363,
+     "worst_joint_move_mm": 2.421438694000244e-05,
+     "read_write_only_mesh_mm": 0.0002480327263730363
+    },
+    {
+     "start": "multi B3/2/+23,root1/0/-30,B1/2/-19,A1/1/+47",
+     "worst_mesh_mm": 0.00028740318897345525,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00028740318897345525,
+     "worst_joint_move_mm": 8.429369702178807e-05,
+     "read_write_only_mesh_mm": 0.00028740318897345525
+    },
+    {
+     "start": "loc root1 49mm",
+     "worst_mesh_mm": 0.0,
+     "worst_joint": null,
+     "median_mesh_mm": 0.0,
+     "worst_joint_move_mm": 0.0,
+     "read_write_only_mesh_mm": 0.0
+    },
+    {
+     "start": "loc root1 27mm",
+     "worst_mesh_mm": 0.0,
+     "worst_joint": null,
+     "median_mesh_mm": 0.0,
+     "worst_joint_move_mm": 0.0,
+     "read_write_only_mesh_mm": 0.0
+    },
+    {
+     "start": "loc root1 34mm",
+     "worst_mesh_mm": 0.0,
+     "worst_joint": null,
+     "median_mesh_mm": 0.0,
+     "worst_joint_move_mm": 0.0,
+     "read_write_only_mesh_mm": 0.0
+    },
+    {
+     "start": "over180 root1 axis2 -190",
+     "worst_mesh_mm": 0.0003628717682150205,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.0003628717682150205,
+     "worst_joint_move_mm": 5.962701991079275e-05,
+     "read_write_only_mesh_mm": 0.0003628717682150205
+    },
+    {
+     "start": "over180 B1 axis1 -180",
+     "worst_mesh_mm": 0.00011920928955078125,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00011920928955078125,
+     "worst_joint_move_mm": 9.313191995374837e-06,
+     "read_write_only_mesh_mm": 0.00011920928955078125
+    },
+    {
+     "start": "over180 B1 axis2 +350",
+     "worst_mesh_mm": 0.00023853496601554934,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00023853496601554934,
+     "worst_joint_move_mm": 3.725290298461914e-06,
+     "read_write_only_mesh_mm": 0.00023853496601554934
+    },
+    {
+     "start": "over180 A2 axis0 +180",
+     "worst_mesh_mm": 0.0,
+     "worst_joint": null,
+     "median_mesh_mm": 0.0,
+     "worst_joint_move_mm": 1.3095018402964342e-06,
+     "read_write_only_mesh_mm": 0.0
+    },
+    {
+     "start": "root rot axis2 +30",
+     "worst_mesh_mm": 0.00023844768115587918,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.00023844768115587918,
+     "worst_joint_move_mm": 7.762693935232296e-06,
+     "read_write_only_mesh_mm": 0.00023844768115587918
+    },
+    {
+     "start": "root rot axis0 -35",
+     "worst_mesh_mm": 0.0002388837865275353,
+     "worst_joint": "root1",
+     "median_mesh_mm": 0.0002388837865275353,
+     "worst_joint_move_mm": 2.9802322387695312e-05,
+     "read_write_only_mesh_mm": 0.0002388837865275353
+    },
+    {
+     "start": "root loc 40mm",
+     "worst_mesh_mm": 0.0,
+     "worst_joint": null,
+     "median_mesh_mm": 0.0,
+     "worst_joint_move_mm": 0.0,
+     "read_write_only_mesh_mm": 0.0
+    }
+   ],
+   "worst_overall_mm": 0.00038743019104003906,
+   "n_starts": 20,
+   "n_over_1mm": 0,
+   "n_over_0p1mm": 0
+  }
+ }
+}

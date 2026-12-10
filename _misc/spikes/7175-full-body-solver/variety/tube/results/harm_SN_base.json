@@ -1,0 +1,445 @@
+{
+ "subject": "SN",
+ "touch": [
+  {
+   "dragged": "tip",
+   "pins": "none",
+   "mesh_after_mm": 0.0,
+   "keys_added": 0,
+   "polish_calls": 1
+  },
+  {
+   "dragged": "tip",
+   "pins": "root loc",
+   "mesh_after_mm": 0.0,
+   "keys_added": 0,
+   "polish_calls": 1
+  },
+  {
+   "dragged": "tip",
+   "pins": "root both",
+   "mesh_after_mm": 0.0,
+   "keys_added": 0,
+   "polish_calls": 1
+  },
+  {
+   "dragged": "mid",
+   "pins": "none",
+   "mesh_after_mm": 0.0,
+   "keys_added": 0,
+   "polish_calls": 1
+  },
+  {
+   "dragged": "mid",
+   "pins": "root loc",
+   "mesh_after_mm": 0.0,
+   "keys_added": 0,
+   "polish_calls": 1
+  },
+  {
+   "dragged": "mid",
+   "pins": "root both",
+   "mesh_after_mm": 0.0,
+   "keys_added": 0,
+   "polish_calls": 1
+  },
+  {
+   "dragged": "root",
+   "pins": "none",
+   "mesh_after_mm": 0.0,
+   "keys_added": 0,
+   "polish_calls": 1
+  },
+  {
+   "dragged": "tip",
+   "pins": "posed start",
+   "mesh_after_mm": 0.0
+  },
+  {
+   "dragged": "mid",
+   "pins": "posed start",
+   "mesh_after_mm": 0.0
+  },
+  {
+   "dragged": "root",
+   "pins": "posed start",
+   "mesh_after_mm": 0.0
+  }
+ ],
+ "cancel": [
+  {
+   "dragged": "jaw_up",
+   "pins": [
+    "s01"
+   ],
+   "how": "pending jump",
+   "pending_last": true,
+   "last_kind": "step",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "jaw_up",
+   "pins": [
+    "s01"
+   ],
+   "how": "mid-fade",
+   "pending_last": true,
+   "last_kind": "settle",
+   "fading": 1,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "jaw_up",
+   "pins": [
+    "s01"
+   ],
+   "how": "during polish",
+   "pending_last": false,
+   "last_kind": "polish",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "jaw_up",
+   "pins": [
+    "s01"
+   ],
+   "how": "after long drag",
+   "pending_last": false,
+   "last_kind": "polish",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "jaw_up",
+   "pins": [],
+   "how": "pending jump",
+   "pending_last": true,
+   "last_kind": "settle",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "jaw_up",
+   "pins": [],
+   "how": "mid-fade",
+   "pending_last": true,
+   "last_kind": "settle",
+   "fading": 1,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "jaw_up",
+   "pins": [],
+   "how": "during polish",
+   "pending_last": false,
+   "last_kind": "polish",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "jaw_up",
+   "pins": [],
+   "how": "after long drag",
+   "pending_last": false,
+   "last_kind": "polish",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "s10",
+   "pins": [
+    "s01"
+   ],
+   "how": "pending jump",
+   "pending_last": true,
+   "last_kind": "settle",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "s10",
+   "pins": [
+    "s01"
+   ],
+   "how": "mid-fade",
+   "pending_last": true,
+   "last_kind": "settle",
+   "fading": 1,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "s10",
+   "pins": [
+    "s01"
+   ],
+   "how": "during polish",
+   "pending_last": false,
+   "last_kind": "polish",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "s10",
+   "pins": [
+    "s01"
+   ],
+   "how": "after long drag",
+   "pending_last": false,
+   "last_kind": "polish",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "s01",
+   "pins": [
+    "jaw_up"
+   ],
+   "how": "pending jump",
+   "pending_last": true,
+   "last_kind": "settle",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "s01",
+   "pins": [
+    "jaw_up"
+   ],
+   "how": "mid-fade",
+   "pending_last": true,
+   "last_kind": "settle",
+   "fading": 1,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "s01",
+   "pins": [
+    "jaw_up"
+   ],
+   "how": "during polish",
+   "pending_last": false,
+   "last_kind": "polish",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  },
+  {
+   "dragged": "s01",
+   "pins": [
+    "jaw_up"
+   ],
+   "how": "after long drag",
+   "pending_last": false,
+   "last_kind": "polish",
+   "fading": 0,
+   "cancel_mesh_mm": 0.0
+  }
+ ],
+ "repeat": [
+  {
+   "dragged": "jaw_up",
+   "pins": [
+    "s01"
+   ],
+   "repeat2_vs_1_mm": 0.12512,
+   "repeat3_vs_1_mm": 0.11537
+  },
+  {
+   "dragged": "jaw_up",
+   "pins": [],
+   "repeat2_vs_1_mm": 0.07994,
+   "repeat3_vs_1_mm": 0.06209
+  },
+  {
+   "dragged": "s10",
+   "pins": [
+    "s01"
+   ],
+   "repeat2_vs_1_mm": 0.0,
+   "repeat3_vs_1_mm": 0.0
+  },
+  {
+   "dragged": "s01",
+   "pins": [
+    "jaw_up"
+   ],
+   "repeat2_vs_1_mm": 0.00044,
+   "repeat3_vs_1_mm": 0.00049
+  }
+ ],
+ "keyed": [
+  {
+   "frame": 16,
+   "dragged": "jaw_up",
+   "how": "tip path, polish",
+   "pending_at_release": false,
+   "keys": 90,
+   "at_drag_frame_mm": 626.8,
+   "keyed_frames_mm": {
+    "1": 0.0,
+    "11": 0.0,
+    "21": 0.0,
+    "31": 0.0
+   },
+   "after_last_key_max": 0.0
+  },
+  {
+   "frame": 16,
+   "dragged": "jaw_up",
+   "how": "jump, release pending",
+   "pending_at_release": true,
+   "keys": 90,
+   "at_drag_frame_mm": 867.9,
+   "keyed_frames_mm": {
+    "1": 0.0,
+    "11": 0.0,
+    "21": 0.0,
+    "31": 0.0
+   },
+   "after_last_key_max": 0.0
+  },
+  {
+   "frame": 11,
+   "dragged": "s10",
+   "how": "release mid-fade",
+   "pending_at_release": true,
+   "keys": 50,
+   "at_drag_frame_mm": 378.0,
+   "keyed_frames_mm": {
+    "1": 0.0,
+    "21": 0.0,
+    "31": 0.0
+   },
+   "after_last_key_max": 0.0
+  }
+ ],
+ "toggle": [
+  {
+   "dragged": "jaw_up",
+   "toggle": "pin loc on s10",
+   "frames_after": 17,
+   "first_frame_mm": 0.732,
+   "max_frame_mm": 0.769,
+   "total_creep_mm": 2.09,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "jaw_up",
+   "toggle": "pin rot on s10",
+   "frames_after": 14,
+   "first_frame_mm": 0.794,
+   "max_frame_mm": 0.794,
+   "total_creep_mm": 1.22,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "jaw_up",
+   "toggle": "pin both on s10",
+   "frames_after": 18,
+   "first_frame_mm": 0.086,
+   "max_frame_mm": 0.089,
+   "total_creep_mm": 0.3,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "jaw_up",
+   "toggle": "lock stop on s10",
+   "frames_after": 5,
+   "first_frame_mm": 0.442,
+   "max_frame_mm": 0.442,
+   "total_creep_mm": 0.71,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "jaw_up",
+   "toggle": "lock rot on s10",
+   "frames_after": 13,
+   "first_frame_mm": 0.0,
+   "max_frame_mm": 0.0,
+   "total_creep_mm": 0.0,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "jaw_up",
+   "toggle": "lock both on s10",
+   "frames_after": 4,
+   "first_frame_mm": 0.751,
+   "max_frame_mm": 0.751,
+   "total_creep_mm": 1.35,
+   "release_jump_mm": 0.0
+  },
+  {
+   "dragged": "jaw_up",
+   "toggle": "unpin on s10",
+   "frames_after": 19,
+   "first_frame_mm": 4.123,
+   "max_frame_mm": 21.579,
+   "total_creep_mm": 183.25,
+   "release_jump_mm": 91.616
+  },
+  {
+   "dragged": "s10",
+   "toggle": "pin loc on jaw_up",
+   "frames_after": 5,
+   "first_frame_mm": 0.01,
+   "max_frame_mm": 0.01,
+   "total_creep_mm": 0.01,
+   "release_jump_mm": 0.048
+  },
+  {
+   "dragged": "s10",
+   "toggle": "pin rot on jaw_up",
+   "frames_after": 5,
+   "first_frame_mm": 0.016,
+   "max_frame_mm": 0.016,
+   "total_creep_mm": 0.02,
+   "release_jump_mm": 0.048
+  },
+  {
+   "dragged": "s10",
+   "toggle": "pin both on jaw_up",
+   "frames_after": 17,
+   "first_frame_mm": 0.01,
+   "max_frame_mm": 0.01,
+   "total_creep_mm": 0.01,
+   "release_jump_mm": 0.048
+  },
+  {
+   "dragged": "s10",
+   "toggle": "lock stop on jaw_up",
+   "frames_after": 5,
+   "first_frame_mm": 0.016,
+   "max_frame_mm": 0.016,
+   "total_creep_mm": 0.02,
+   "release_jump_mm": 0.048
+  },
+  {
+   "dragged": "s10",
+   "toggle": "lock rot on jaw_up",
+   "frames_after": 5,
+   "first_frame_mm": 0.016,
+   "max_frame_mm": 0.016,
+   "total_creep_mm": 0.02,
+   "release_jump_mm": 0.048
+  },
+  {
+   "dragged": "s10",
+   "toggle": "lock both on jaw_up",
+   "frames_after": 5,
+   "first_frame_mm": 0.016,
+   "max_frame_mm": 0.016,
+   "total_creep_mm": 0.02,
+   "release_jump_mm": 0.048
+  },
+  {
+   "dragged": "s10",
+   "toggle": "unpin on jaw_up",
+   "frames_after": 19,
+   "first_frame_mm": 17.798,
+   "max_frame_mm": 37.33,
+   "total_creep_mm": 239.84,
+   "release_jump_mm": 368.753
+  }
+ ]
+}

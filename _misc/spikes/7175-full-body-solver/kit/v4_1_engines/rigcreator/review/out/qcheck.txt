@@ -1,0 +1,6 @@
+deg  120  oblique (0.5, 0.2603, 0.4339, 0.7029)  z-axis (0.5, 0.0, 0.0, 0.866)  expected z (cos, sin) of half: 0.5000 0.8660
+deg  200  oblique (0.1736, -0.296, -0.4934, -0.7993)  z-axis (0.1736, -0.0, -0.0, -0.9848)  expected z (cos, sin) of half: -0.1736 0.9848
+deg  240  oblique (0.5, -0.2603, -0.4339, -0.7029)  z-axis (0.5, -0.0, -0.0, -0.866)  expected z (cos, sin) of half: -0.5000 0.8660
+deg  360  oblique (1.0, -0.0, -0.0, -0.0)  z-axis (1.0, -0.0, -0.0, -0.0)  expected z (cos, sin) of half: -1.0000 0.0000
+deg  400  oblique (0.9397, 0.1028, 0.1713, 0.2776)  z-axis (0.9397, 0.0, 0.0, 0.342)  expected z (cos, sin) of half: -0.9397 -0.3420
+deg  480  oblique (0.5, 0.2603, 0.4339, 0.7029)  z-axis (0.5, 0.0, 0.0, 0.866)  expected z (cos, sin) of half: -0.5000 -0.8660

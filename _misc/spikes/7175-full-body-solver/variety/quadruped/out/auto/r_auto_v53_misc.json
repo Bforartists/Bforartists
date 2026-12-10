@@ -1,0 +1,381 @@
+{
+ "kind": "auto",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "map": "<work>/variety/quadruped/maps/dog_plain_auto.json",
+  "tag": "misc"
+ },
+ "map": "<work>/variety/quadruped/maps/dog_plain_auto.json",
+ "tuning": {},
+ "puppet_sha": "46a9062a9e9da91f",
+ "revisit": [
+  {
+   "case": "hips | 4 paws",
+   "B_arrival_1_vs_2": 18.606,
+   "B_polished_1_vs_2": 0.886,
+   "polish_twitch_1": 17.539,
+   "release_vs_polished_2": 0.754,
+   "release_detour_vs_oneway": 0.431,
+   "miss_B": 2.62
+  },
+  {
+   "case": "chest | 4 paws",
+   "B_arrival_1_vs_2": 10.098,
+   "B_polished_1_vs_2": 2.949,
+   "polish_twitch_1": 0.464,
+   "release_vs_polished_2": 0.0,
+   "release_detour_vs_oneway": 2.929,
+   "miss_B": 4.47
+  },
+  {
+   "case": "head_end | 4 paws",
+   "B_arrival_1_vs_2": 12.459,
+   "B_polished_1_vs_2": 0.177,
+   "polish_twitch_1": 12.005,
+   "release_vs_polished_2": 0.0,
+   "release_detour_vs_oneway": 0.177,
+   "miss_B": 1.47
+  },
+  {
+   "case": "tail_end | 4 paws",
+   "B_arrival_1_vs_2": 0.359,
+   "B_polished_1_vs_2": 0.13,
+   "polish_twitch_1": 0.159,
+   "release_vs_polished_2": 0.0,
+   "release_detour_vs_oneway": 0.135,
+   "miss_B": 0.65
+  },
+  {
+   "case": "fpaw | 3 paws",
+   "B_arrival_1_vs_2": 0.348,
+   "B_polished_1_vs_2": 0.348,
+   "polish_twitch_1": 0.0,
+   "release_vs_polished_2": 0.0,
+   "release_detour_vs_oneway": 0.348,
+   "miss_B": 0.34
+  },
+  {
+   "case": "hknee | 3 paws",
+   "B_arrival_1_vs_2": 0.374,
+   "B_polished_1_vs_2": 0.104,
+   "polish_twitch_1": 0.074,
+   "release_vs_polished_2": 0.0,
+   "release_detour_vs_oneway": 0.083,
+   "miss_B": 1.95
+  },
+  {
+   "case": "hips | nothing pinned",
+   "B_arrival_1_vs_2": 0.0,
+   "B_polished_1_vs_2": 0.0,
+   "polish_twitch_1": 0.0,
+   "release_vs_polished_2": 0.0,
+   "release_detour_vs_oneway": 0.0,
+   "miss_B": 0.0
+  }
+ ],
+ "seconds": {
+  "revisit": 14.3,
+  "toggle": 17.0,
+  "harm": 13.3
+ },
+ "toggle": [
+  {
+   "toggle": "pin hips loc",
+   "where": "in reach",
+   "first_frame_mm": 1.72,
+   "max_frame_mm": 1.72,
+   "total_creep_mm": 2.1,
+   "pending_calls": 0,
+   "release_jump_mm": 0.0
+  },
+  {
+   "toggle": "pin hips loc",
+   "where": "out of reach",
+   "first_frame_mm": 25.43,
+   "max_frame_mm": 25.43,
+   "total_creep_mm": 187.3,
+   "pending_calls": 14,
+   "release_jump_mm": 0.0
+  },
+  {
+   "toggle": "pin chest both",
+   "where": "in reach",
+   "first_frame_mm": 1.46,
+   "max_frame_mm": 1.46,
+   "total_creep_mm": 1.7,
+   "pending_calls": 0,
+   "release_jump_mm": 0.0
+  },
+  {
+   "toggle": "pin chest both",
+   "where": "out of reach",
+   "first_frame_mm": 15.56,
+   "max_frame_mm": 15.56,
+   "total_creep_mm": 82.1,
+   "pending_calls": 12,
+   "release_jump_mm": 0.0
+  },
+  {
+   "toggle": "pin tail_end loc",
+   "where": "in reach",
+   "first_frame_mm": 0.0,
+   "max_frame_mm": 0.0,
+   "total_creep_mm": 0.0,
+   "pending_calls": 0,
+   "release_jump_mm": 0.0
+  },
+  {
+   "toggle": "pin tail_end loc",
+   "where": "out of reach",
+   "first_frame_mm": 20.74,
+   "max_frame_mm": 26.4,
+   "total_creep_mm": 275.5,
+   "pending_calls": 14,
+   "release_jump_mm": 0.0
+  },
+  {
+   "toggle": "unpin front paw L",
+   "where": "in reach",
+   "first_frame_mm": 0.0,
+   "max_frame_mm": 9.63,
+   "total_creep_mm": 15.3,
+   "pending_calls": 35,
+   "release_jump_mm": 1.21
+  },
+  {
+   "toggle": "unpin front paw L",
+   "where": "out of reach",
+   "first_frame_mm": 15.97,
+   "max_frame_mm": 19.72,
+   "total_creep_mm": 225.4,
+   "pending_calls": 32,
+   "release_jump_mm": 110.33
+  },
+  {
+   "toggle": "lock neck",
+   "where": "in reach",
+   "first_frame_mm": 0.0,
+   "max_frame_mm": 0.0,
+   "total_creep_mm": 0.0,
+   "pending_calls": 0,
+   "release_jump_mm": 0.0
+  },
+  {
+   "toggle": "lock neck",
+   "where": "out of reach",
+   "first_frame_mm": 8.49,
+   "max_frame_mm": 10.05,
+   "total_creep_mm": 50.1,
+   "pending_calls": 12,
+   "release_jump_mm": 0.0
+  },
+  {
+   "toggle": "lock hips rot",
+   "where": "in reach",
+   "first_frame_mm": 0.0,
+   "max_frame_mm": 0.0,
+   "total_creep_mm": 0.0,
+   "pending_calls": 0,
+   "release_jump_mm": 0.0
+  },
+  {
+   "toggle": "lock hips rot",
+   "where": "out of reach",
+   "first_frame_mm": 16.1,
+   "max_frame_mm": 23.44,
+   "total_creep_mm": 247.9,
+   "pending_calls": 16,
+   "release_jump_mm": 0.0
+  }
+ ],
+ "harm": {
+  "touch": [
+   {
+    "dragged": "fpaw_L",
+    "pins": 3,
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "polish_calls": 1
+   },
+   {
+    "dragged": "hips",
+    "pins": 4,
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "polish_calls": 1
+   },
+   {
+    "dragged": "head_end",
+    "pins": 4,
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "polish_calls": 1
+   },
+   {
+    "dragged": "tail_end",
+    "pins": 4,
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "polish_calls": 1
+   },
+   {
+    "dragged": "hips",
+    "pins": 0,
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "polish_calls": 1
+   }
+  ],
+  "cancel": [
+   {
+    "dragged": "fpaw_L",
+    "how": "pending jump",
+    "pending_last": true,
+    "last_kind": "step",
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "fpaw_L",
+    "how": "mid-fade",
+    "pending_last": true,
+    "last_kind": "settle",
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "fpaw_L",
+    "how": "during polish",
+    "pending_last": false,
+    "last_kind": "step",
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "head_end",
+    "how": "pending jump",
+    "pending_last": true,
+    "last_kind": "step",
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "head_end",
+    "how": "mid-fade",
+    "pending_last": true,
+    "last_kind": "step",
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "head_end",
+    "how": "during polish",
+    "pending_last": true,
+    "last_kind": "step",
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "hips",
+    "how": "pending jump",
+    "pending_last": true,
+    "last_kind": "step",
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "hips",
+    "how": "mid-fade",
+    "pending_last": true,
+    "last_kind": "settle",
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "hips",
+    "how": "during polish",
+    "pending_last": true,
+    "last_kind": "step",
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "tail_end",
+    "how": "pending jump",
+    "pending_last": true,
+    "last_kind": "step",
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "tail_end",
+    "how": "mid-fade",
+    "pending_last": true,
+    "last_kind": "step",
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "tail_end",
+    "how": "during polish",
+    "pending_last": true,
+    "last_kind": "settle",
+    "cancel_mesh_mm": 0.0
+   }
+  ],
+  "repeat": [
+   {
+    "dragged": "fpaw_L",
+    "repeat2_vs_1_mm": 0.0002,
+    "repeat3_vs_1_mm": 0.0002
+   },
+   {
+    "dragged": "hips",
+    "repeat2_vs_1_mm": 0.2521,
+    "repeat3_vs_1_mm": 0.3298
+   },
+   {
+    "dragged": "head_end",
+    "repeat2_vs_1_mm": 0.0019,
+    "repeat3_vs_1_mm": 0.0015
+   }
+  ],
+  "keyed": [
+   {
+    "frame": 16,
+    "dragged": "fpaw_L",
+    "how": "paw path, polish",
+    "pending_at_release": false,
+    "keys": 115,
+    "at_drag_frame_mm": 171.4,
+    "keyed_frames_mm": {
+     "1": 0.0,
+     "11": 0.0,
+     "21": 0.0,
+     "31": 0.0
+    },
+    "after_last_key_max": 0.0
+   },
+   {
+    "frame": 16,
+    "dragged": "head_end",
+    "how": "jump, release pending",
+    "pending_at_release": true,
+    "keys": 230,
+    "at_drag_frame_mm": 192.9,
+    "keyed_frames_mm": {
+     "1": 0.0,
+     "11": 0.0,
+     "21": 0.0,
+     "31": 0.0
+    },
+    "after_last_key_max": 0.0
+   },
+   {
+    "frame": 11,
+    "dragged": "hips",
+    "how": "release mid-fade",
+    "pending_at_release": true,
+    "keys": 215,
+    "at_drag_frame_mm": 132.6,
+    "keyed_frames_mm": {
+     "1": 0.0,
+     "21": 0.0,
+     "31": 0.0
+    },
+    "after_last_key_max": 0.0
+   }
+  ]
+ }
+}

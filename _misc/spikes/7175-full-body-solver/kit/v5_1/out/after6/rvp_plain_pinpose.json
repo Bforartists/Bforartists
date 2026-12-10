@@ -1,0 +1,67 @@
+{
+ "kind": "plain",
+ "K": 1.0,
+ "height_world_m": 1.8539999276399612,
+ "objscale": 1.0,
+ "code": "<work>/kit/v5_1/code",
+ "puppet_sha": "1d8ec0aef600ebc9",
+ "pinpose": [
+  {
+   "test": "a: pin between drags on a posed start, hips both",
+   "solver": "puppet",
+   "hips_moved_mm": 0.0,
+   "hips_turned_deg": 0.0,
+   "hips_height_mm": 861.3
+  },
+  {
+   "test": "b: hips PIN loc switched ON at move 20",
+   "solver": "puppet",
+   "jump_at_switch_mm": 15.77,
+   "jump_at_switch_deg": 2.9,
+   "mouse_step_mm": 15.89,
+   "hips_move_after_switch_max_mm": 0.06,
+   "hips_move_between_19_and_20_mm": 0.0,
+   "largest_jump_before_switch_mm": 14.68
+  },
+  {
+   "test": "c: hips PIN loc switched OFF at move 20",
+   "solver": "puppet",
+   "jump_at_switch_mm": 15.77,
+   "jump_at_switch_deg": 2.9,
+   "mouse_step_mm": 15.89,
+   "hips_move_after_switch_max_mm": 81.15,
+   "hips_move_between_19_and_20_mm": 0.0,
+   "largest_jump_before_switch_mm": 14.68
+  },
+  {
+   "test": "a: pin between drags on a posed start, hips both",
+   "solver": "old",
+   "hips_moved_mm": 0.0,
+   "hips_turned_deg": 0.0,
+   "hips_height_mm": 861.3
+  },
+  {
+   "test": "b: hips PIN loc switched ON at move 20",
+   "solver": "old",
+   "jump_at_switch_mm": 21.34,
+   "jump_at_switch_deg": 1.84,
+   "mouse_step_mm": 15.89,
+   "hips_move_after_switch_max_mm": 0.01,
+   "hips_move_between_19_and_20_mm": 0.0,
+   "largest_jump_before_switch_mm": 20.38
+  },
+  {
+   "test": "c: hips PIN loc switched OFF at move 20",
+   "solver": "old",
+   "jump_at_switch_mm": 21.08,
+   "jump_at_switch_deg": 1.83,
+   "mouse_step_mm": 15.89,
+   "hips_move_after_switch_max_mm": 8.09,
+   "hips_move_between_19_and_20_mm": 0.12,
+   "largest_jump_before_switch_mm": 20.82
+  }
+ ],
+ "seconds": {
+  "pinpose": 3.3086185455322266
+ }
+}

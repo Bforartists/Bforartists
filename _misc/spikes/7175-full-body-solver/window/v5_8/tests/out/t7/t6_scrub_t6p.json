@@ -1,0 +1,84 @@
+{
+ "kind": "plain",
+ "frames_visited": 120,
+ "worst_over_all_frames": {
+  "dots_mm": 0.0,
+  "tint_m": 6.468862254867529e-08
+ },
+ "sections_tinted": [
+  "mixamorig:LeftFoot",
+  "mixamorig:Spine2"
+ ],
+ "entries_at_10": 2,
+ "entries_at_2": 1,
+ "per_frame_sample": {
+  "1": {
+   "dots_mm": 0.0,
+   "tint_max_m": 5.900900668735026e-08,
+   "tint_sections": [
+    "mixamorig:Spine2"
+   ],
+   "entries": 1
+  },
+  "6": {
+   "dots_mm": 0.0,
+   "tint_max_m": 5.926382899324287e-08,
+   "tint_sections": [
+    "mixamorig:LeftFoot",
+    "mixamorig:Spine2"
+   ],
+   "entries": 2
+  },
+  "12": {
+   "dots_mm": 0.0,
+   "tint_max_m": 5.9463554958299995e-08,
+   "tint_sections": [
+    "mixamorig:LeftFoot",
+    "mixamorig:Spine2"
+   ],
+   "entries": 2
+  },
+  "24": {
+   "dots_mm": 0.0,
+   "tint_max_m": 5.9538956632118746e-08,
+   "tint_sections": [
+    "mixamorig:LeftFoot",
+    "mixamorig:Spine2"
+   ],
+   "entries": 2
+  },
+  "30": {
+   "dots_mm": 0.0,
+   "tint_max_m": 5.925093167236546e-08,
+   "tint_sections": [
+    "mixamorig:LeftFoot",
+    "mixamorig:Spine2"
+   ],
+   "entries": 2
+  },
+  "40": {
+   "dots_mm": 0.0,
+   "tint_max_m": 6.003882666992874e-08,
+   "tint_sections": [
+    "mixamorig:Spine2"
+   ],
+   "entries": 1
+  }
+ },
+ "after_outside_pose_change": {
+  "dots_mm": 0.0,
+  "tint_max_m": 5.9463554958299995e-08,
+  "tint_sections": [
+   "mixamorig:Spine2"
+  ],
+  "entries": 1
+ },
+ "after_undo": {
+  "dots_mm": 0.0,
+  "tint_max_m": 5.9463554958299995e-08,
+  "tint_sections": [
+   "mixamorig:Spine2"
+  ],
+  "entries": 1
+ }
+}

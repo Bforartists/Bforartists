@@ -1,0 +1,616 @@
+{
+ "kind": "rigify",
+ "code": "<work>/window/v5_7/code",
+ "map": "<work>/window/v5_7/code\\maps\\rigify__biped_light__readorg.json",
+ "cases": {
+  "A body moved by hand, feet planted [fk]": {
+   "pin_vs_joint_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "msg": "the rig changed outside the tool: 2 pins planted again where the joints are now",
+   "replanted": true,
+   "moved_by_edit_mm": {
+    "foot_L": 128.06,
+    "foot_R": 128.06
+   },
+   "drag1_12_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "dragged_hand_R_moved_mm": 141.26
+   },
+   "drag2_30_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "dragged_hand_R_moved_mm": 141.37
+   }
+  },
+  "B whole character moved 300 mm with the root [fk]": {
+   "pin_vs_joint_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0,
+    "hand_L": 0.0
+   },
+   "msg": "the rig changed outside the tool: 3 pins planted again where the joints are now",
+   "replanted": true,
+   "moved_by_edit_mm": {
+    "foot_L": 300.0,
+    "foot_R": 300.0,
+    "hand_L": 300.0
+   },
+   "drag1_12_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.01
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.02
+    },
+    "end_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.02
+    },
+    "dragged_hand_R_moved_mm": 140.93
+   },
+   "drag2_30_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.02,
+     "hand_L": 0.02
+    },
+    "max_frame_mm": {
+     "foot_L": 0.26,
+     "foot_R": 0.26,
+     "hand_L": 0.29
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.02,
+     "foot_R": 0.02,
+     "hand_L": 0.0
+    },
+    "end_moved_mm": {
+     "foot_L": 0.02,
+     "foot_R": 0.02,
+     "hand_L": 0.02
+    },
+    "dragged_hand_R_moved_mm": 141.42,
+    "hips_moved_mm": 5.5
+   }
+  },
+  "B whole character moved 300 mm with the object [fk]": {
+   "pin_vs_joint_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0,
+    "hand_L": 0.0
+   },
+   "msg": "the rig changed outside the tool: 3 pins planted again where the joints are now",
+   "replanted": true,
+   "moved_by_edit_mm": {
+    "foot_L": 300.0,
+    "foot_R": 300.0,
+    "hand_L": 300.0
+   },
+   "drag1_12_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.01
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.02
+    },
+    "end_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.02
+    },
+    "dragged_hand_R_moved_mm": 140.93
+   },
+   "drag2_30_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.02,
+     "hand_L": 0.02
+    },
+    "max_frame_mm": {
+     "foot_L": 0.26,
+     "foot_R": 0.26,
+     "hand_L": 0.29
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.02,
+     "foot_R": 0.02,
+     "hand_L": 0.0
+    },
+    "end_moved_mm": {
+     "foot_L": 0.02,
+     "foot_R": 0.02,
+     "hand_L": 0.02
+    },
+    "dragged_hand_R_moved_mm": 141.42,
+    "hips_moved_mm": 5.5
+   }
+  },
+  "C Rigify edit kept: hips control tilted 25 deg [fk]": {
+   "pin_vs_joint_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0,
+    "hips": 0.0
+   },
+   "msg": "the rig changed outside the tool: 3 pins planted again where the joints are now",
+   "replanted": true,
+   "moved_by_edit_mm": {
+    "foot_L": 461.09,
+    "foot_R": 461.09,
+    "hips": 82.32
+   },
+   "drag1_12_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hips": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.01,
+     "foot_R": 0.01,
+     "hips": 0.0
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.01,
+     "hips": 0.0
+    },
+    "end_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.01,
+     "hips": 0.0
+    },
+    "dragged_hand_R_moved_mm": 141.22
+   },
+   "drag2_30_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hips": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hips": 0.0
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.01,
+     "hips": 0.0
+    },
+    "end_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hips": 0.0
+    },
+    "dragged_hand_R_moved_mm": 141.37
+   },
+   "edited_control_matrix_basis_change": 0.0
+  },
+  "C Rigify edit kept: chest control twisted 25 deg (chest pinned too) [fk]": {
+   "pin_vs_joint_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0,
+    "chest": 0.0
+   },
+   "msg": "the rig changed outside the tool: 3 pins planted again where the joints are now",
+   "replanted": true,
+   "moved_by_edit_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0,
+    "chest": 0.87
+   },
+   "drag1_12_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "chest": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.08,
+     "foot_R": 0.1,
+     "chest": 0.18
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.34,
+     "foot_R": 0.36,
+     "chest": 0.71
+    },
+    "end_moved_mm": {
+     "foot_L": 0.34,
+     "foot_R": 0.36,
+     "chest": 0.71
+    },
+    "dragged_hand_R_moved_mm": 131.96
+   },
+   "drag2_30_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.1,
+     "foot_R": 0.09,
+     "chest": 0.3
+    },
+    "max_frame_mm": {
+     "foot_L": 0.13,
+     "foot_R": 0.14,
+     "chest": 0.3
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.22,
+     "foot_R": 0.25,
+     "chest": 0.47
+    },
+    "end_moved_mm": {
+     "foot_L": 0.12,
+     "foot_R": 0.11,
+     "chest": 0.34
+    },
+    "dragged_hand_R_moved_mm": 141.07
+   },
+   "edited_control_matrix_basis_change": 0.0
+  },
+  "A body moved by hand, feet planted [ik]": {
+   "pin_vs_joint_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "msg": "the rig changed outside the tool: 2 pins planted again where the joints are now",
+   "replanted": true,
+   "moved_by_edit_mm": {
+    "foot_L": 0.11,
+    "foot_R": 0.11
+   },
+   "drag1_12_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.03,
+     "foot_R": 0.03
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.14,
+     "foot_R": 0.13
+    },
+    "end_moved_mm": {
+     "foot_L": 0.14,
+     "foot_R": 0.13
+    },
+    "dragged_hand_R_moved_mm": 141.25
+   },
+   "drag2_30_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.14,
+     "foot_R": 0.13
+    },
+    "max_frame_mm": {
+     "foot_L": 0.14,
+     "foot_R": 0.13
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_moved_mm": {
+     "foot_L": 0.14,
+     "foot_R": 0.13
+    },
+    "dragged_hand_R_moved_mm": 141.37
+   }
+  },
+  "B whole character moved 300 mm with the root [ik]": {
+   "pin_vs_joint_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0,
+    "hand_L": 0.0
+   },
+   "msg": "the rig changed outside the tool: 3 pins planted again where the joints are now",
+   "replanted": true,
+   "moved_by_edit_mm": {
+    "foot_L": 300.0,
+    "foot_R": 300.0,
+    "hand_L": 300.0
+   },
+   "drag1_12_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.01,
+     "foot_R": 0.01,
+     "hand_L": 0.11
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.05,
+     "foot_R": 0.05,
+     "hand_L": 0.14
+    },
+    "end_moved_mm": {
+     "foot_L": 0.05,
+     "foot_R": 0.05,
+     "hand_L": 0.14
+    },
+    "dragged_hand_R_moved_mm": 140.9
+   },
+   "drag2_30_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.03,
+     "foot_R": 0.03,
+     "hand_L": 0.07
+    },
+    "max_frame_mm": {
+     "foot_L": 0.03,
+     "foot_R": 0.03,
+     "hand_L": 0.08
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.01,
+     "foot_R": 0.01,
+     "hand_L": 0.07
+    },
+    "end_moved_mm": {
+     "foot_L": 0.03,
+     "foot_R": 0.03,
+     "hand_L": 0.07
+    },
+    "dragged_hand_R_moved_mm": 141.4,
+    "hips_moved_mm": 5.5
+   }
+  },
+  "B whole character moved 300 mm with the object [ik]": {
+   "pin_vs_joint_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0,
+    "hand_L": 0.0
+   },
+   "msg": "the rig changed outside the tool: 3 pins planted again where the joints are now",
+   "replanted": true,
+   "moved_by_edit_mm": {
+    "foot_L": 300.0,
+    "foot_R": 300.0,
+    "hand_L": 300.0
+   },
+   "drag1_12_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0,
+     "hand_L": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.01,
+     "foot_R": 0.01,
+     "hand_L": 0.11
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.05,
+     "foot_R": 0.05,
+     "hand_L": 0.14
+    },
+    "end_moved_mm": {
+     "foot_L": 0.05,
+     "foot_R": 0.05,
+     "hand_L": 0.14
+    },
+    "dragged_hand_R_moved_mm": 140.9
+   },
+   "drag2_30_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.03,
+     "foot_R": 0.03,
+     "hand_L": 0.07
+    },
+    "max_frame_mm": {
+     "foot_L": 0.03,
+     "foot_R": 0.03,
+     "hand_L": 0.08
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.01,
+     "foot_R": 0.01,
+     "hand_L": 0.07
+    },
+    "end_moved_mm": {
+     "foot_L": 0.03,
+     "foot_R": 0.03,
+     "hand_L": 0.07
+    },
+    "dragged_hand_R_moved_mm": 141.4,
+    "hips_moved_mm": 5.5
+   }
+  },
+  "C Rigify edit kept: heel roll foot_heel_ik.L 30 deg [ik]": {
+   "pin_vs_joint_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "msg": "the rig changed outside the tool: 2 pins planted again where the joints are now",
+   "replanted": true,
+   "moved_by_edit_mm": {
+    "foot_L": 84.58,
+    "foot_R": 0.0
+   },
+   "drag1_12_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.02,
+     "foot_R": 0.01
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.12,
+     "foot_R": 0.03
+    },
+    "end_moved_mm": {
+     "foot_L": 0.12,
+     "foot_R": 0.03
+    },
+    "dragged_hand_R_moved_mm": 141.23
+   },
+   "drag2_30_moves": {
+    "first_frame_mm": {
+     "foot_L": 0.11,
+     "foot_R": 0.02
+    },
+    "max_frame_mm": {
+     "foot_L": 0.11,
+     "foot_R": 0.02
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.01
+    },
+    "end_moved_mm": {
+     "foot_L": 0.11,
+     "foot_R": 0.02
+    },
+    "dragged_hand_R_moved_mm": 141.34
+   },
+   "edited_control_matrix_basis_change": 0.0
+  },
+  "D frame change on an animated rig, auto key": {
+   "pin_vs_joint_after_frame_change_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "feet_moved_by_animation_mm": {
+    "foot_L": 128.06,
+    "foot_R": 128.06
+   },
+   "msg": "the rig changed outside the tool: 2 pins planted again where the joints are now",
+   "at20_drag": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "dragged_hand_R_moved_mm": 141.26
+   },
+   "frame1_pose_changed_by_the_drag_at_20_mm_max_joint": 0.0,
+   "frame1_feet_vs_original_plant_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   }
+  },
+  "E re-entry nothing changed / check after the tool's own drag": {
+   "msg": "",
+   "next_drag": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_vs_ref_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "end_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "dragged_hand_R_moved_mm": 141.26
+   },
+   "replanted_after_own_drag": false
+  }
+ },
+ "checks": {
+  "A first-frame <=1 mm and stays": {
+   "ok": true,
+   "why": "first frame {'foot_L': 0.0, 'foot_R': 0.0}, end vs edit {'foot_L': 0.0, 'foot_R': 0.0} / {'foot_L': 0.0, 'foot_R': 0.0}"
+  },
+  "B root: pinned joints move 0.0 mm in the next drags": {
+   "ok": true,
+   "why": "pin vs joint after re-entry {'foot_L': 0.0, 'foot_R': 0.0, 'hand_L': 0.0}; first frame {'foot_L': 0.0, 'foot_R': 0.0, 'hand_L': 0.0}; end moved {'foot_L': 0.0, 'foot_R': 0.0, 'hand_L': 0.02}; after 30-move drag vs relocated {'foot_L': 0.02, 'foot_R': 0.02, 'hand_L': 0.0}"
+  },
+  "B object: pinned joints move 0.0 mm in the next drags": {
+   "ok": true,
+   "why": "pin vs joint after re-entry {'foot_L': 0.0, 'foot_R': 0.0, 'hand_L': 0.0}; first frame {'foot_L': 0.0, 'foot_R': 0.0, 'hand_L': 0.0}; end moved {'foot_L': 0.0, 'foot_R': 0.0, 'hand_L': 0.02}; after 30-move drag vs relocated {'foot_L': 0.02, 'foot_R': 0.02, 'hand_L': 0.0}"
+  },
+  "C hips control tilted 25 deg kept [fk]": {
+   "ok": true,
+   "why": "first frame {'foot_L': 0.0, 'foot_R': 0.0, 'hips': 0.0}, end vs edit {'foot_L': 0.0, 'foot_R': 0.01, 'hips': 0.0}, control changed by 0.0"
+  },
+  "C chest control twisted 25 deg (chest pinned too) kept [fk]": {
+   "ok": true,
+   "why": "first frame {'foot_L': 0.0, 'foot_R': 0.0, 'chest': 0.0}, end vs edit {'foot_L': 0.22, 'foot_R': 0.25, 'chest': 0.47}, control changed by 0.0"
+  },
+  "C heel roll foot_heel_ik.L 30 deg kept [ik]": {
+   "ok": true,
+   "why": "first frame {'foot_L': 0.0, 'foot_R': 0.0}, end vs edit {'foot_L': 0.0, 'foot_R': 0.01}, control changed by 0.0"
+  },
+  "D frame change: no jump keyed": {
+   "ok": true,
+   "why": "pins on joints after frame change {'foot_L': 0.0, 'foot_R': 0.0}, first frame {'foot_L': 0.0, 'foot_R': 0.0}, frame 1 pose changed by 0.0000 mm"
+  },
+  "E the tool's own drag is not 'a change outside'": {
+   "ok": true,
+   "why": "msg after re-entry '', replanted after own drag False"
+  }
+ }
+}

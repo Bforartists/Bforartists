@@ -1,0 +1,114 @@
+{
+ "scenario": "rigify_ik",
+ "cases": {
+  "before: animation alone": {
+   "slide_max_in_range": 137.9372182982759,
+   "pinned": [
+    "foot_L"
+   ]
+  },
+  "IK": {
+   "used": {
+    "foot_L": "IK"
+   },
+   "messages": [
+    "foot_L: held by the rig's IK control foot_ik.L (two keys per range)"
+   ],
+   "keys_written": 10,
+   "ms_total": 48.030000001745066,
+   "slide_in_range_max_mm": 0.0,
+   "slide_in_range_mean_mm": 0.0,
+   "in_between_max_diff_to_puppet_solve_all_joints_mm": 79.56982858569037,
+   "in_between_max_diff_mid_joints_mm": 3.6069641419619347,
+   "jump_at_range_end_mm": 23.434474627651106,
+   "jump_one_frame_before_end_mm": 0.0,
+   "jump_at_range_end_in_animation_alone_mm": 5.041062932782837,
+   "jump_first_frame_of_range_mm": 0.0,
+   "playback_identity_max_diff_mm": 0.0,
+   "removed_keys": {
+    "removed": 13,
+    "restored": 10,
+    "curves_removed": 3
+   },
+   "removed_holders": {
+    "constraints": 0,
+    "empties": 0,
+    "curves": 0
+   },
+   "curves_differing_after_removal": 0,
+   "holder_objects_left": []
+  },
+  "HOLDERS": {
+   "not_possible": [
+    "foot_L: no holder: a generated (Rigify) control rig: use the rig's IK or bake, or tick Allow on generated rigs"
+   ]
+  },
+  "HOLDERS ramp 4": {
+   "not_possible": [
+    "foot_L: no holder: a generated (Rigify) control rig: use the rig's IK or bake, or tick Allow on generated rigs"
+   ]
+  },
+  "BAKE": {
+   "used": {
+    "foot_L": "BAKE"
+   },
+   "messages": [
+    "foot_L: baked (20 frames, step 1)"
+   ],
+   "keys_written": 1793,
+   "ms_total": 1236.8544999990263,
+   "slide_in_range_max_mm": 1.8758987874784094,
+   "slide_in_range_mean_mm": 0.4263193065742569,
+   "in_between_max_diff_to_puppet_solve_all_joints_mm": 0.0,
+   "in_between_max_diff_mid_joints_mm": 0.0,
+   "jump_at_range_end_mm": 23.67307380273784,
+   "jump_one_frame_before_end_mm": 0.27280200692809903,
+   "jump_at_range_end_in_animation_alone_mm": 5.041062932782837,
+   "jump_first_frame_of_range_mm": 0.0015137438771292942,
+   "playback_identity_max_diff_mm": 0.0,
+   "removed_keys": {
+    "removed": 1793,
+    "restored": 10,
+    "curves_removed": 83
+   },
+   "removed_holders": {
+    "constraints": 0,
+    "empties": 0,
+    "curves": 0
+   },
+   "curves_differing_after_removal": 0,
+   "holder_objects_left": []
+  },
+  "AUTO": {
+   "used": {
+    "foot_L": "IK"
+   },
+   "messages": [
+    "foot_L: held by the rig's IK control foot_ik.L (two keys per range)"
+   ],
+   "keys_written": 10,
+   "ms_total": 47.52530000041588,
+   "slide_in_range_max_mm": 0.0,
+   "slide_in_range_mean_mm": 0.0,
+   "in_between_max_diff_to_puppet_solve_all_joints_mm": 79.56982858569037,
+   "in_between_max_diff_mid_joints_mm": 3.6069641419619347,
+   "jump_at_range_end_mm": 23.434474627651106,
+   "jump_one_frame_before_end_mm": 0.0,
+   "jump_at_range_end_in_animation_alone_mm": 5.041062932782837,
+   "jump_first_frame_of_range_mm": 0.0,
+   "playback_identity_max_diff_mm": 0.0,
+   "removed_keys": {
+    "removed": 13,
+    "restored": 10,
+    "curves_removed": 3
+   },
+   "removed_holders": {
+    "constraints": 0,
+    "empties": 0,
+    "curves": 0
+   },
+   "curves_differing_after_removal": 0,
+   "holder_objects_left": []
+  }
+ }
+}

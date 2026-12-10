@@ -1,0 +1,13 @@
+{
+ "subject": "T12",
+ "bones": 12,
+ "constraints": 0,
+ "drivers": 0,
+ "verts": 878,
+ "rest_eval_vs_base_mm": 0.0,
+ "unweighted": 0,
+ "vgroups": 12,
+ "root": [
+  "t01"
+ ]
+}

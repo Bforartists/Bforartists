@@ -1,0 +1,242 @@
+{
+ "kind": "plain",
+ "ver": "v52",
+ "code": "<work>/kit/v5_2/code",
+ "K": 1.0,
+ "opt": {
+  "fv": "still",
+  "tag": "fade"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v5_2/code"
+ },
+ "puppet_sha": "31f37eba15154cb8",
+ "fade": [
+  {
+   "where": "in reach",
+   "joint": "Hips",
+   "kind": "both",
+   "variant": "still",
+   "frames_after": 2,
+   "first_frames": [
+    15.02,
+    0.6
+   ],
+   "max_frame_mm": 15.02,
+   "max_frame_joint": "mixamorig:Spine",
+   "total_creep_mm": 15.6,
+   "last_move_ms_after_toggle": 51.5,
+   "pending_calls": 1,
+   "pops": 1,
+   "slip_max": 0.02,
+   "release_jump_mm": 0.0,
+   "miss_release": 1.1,
+   "fading_at_release": null
+  },
+  {
+   "where": "in reach",
+   "joint": "Hips",
+   "kind": "loc",
+   "variant": "still",
+   "frames_after": 2,
+   "first_frames": [
+    14.5,
+    0.52
+   ],
+   "max_frame_mm": 14.5,
+   "max_frame_joint": "mixamorig:RightUpLeg",
+   "total_creep_mm": 15.0,
+   "last_move_ms_after_toggle": 49.7,
+   "pending_calls": 1,
+   "pops": 1,
+   "slip_max": 0.01,
+   "release_jump_mm": 0.0,
+   "miss_release": 1.1,
+   "fading_at_release": null
+  },
+  {
+   "where": "in reach",
+   "joint": "LeftHand",
+   "kind": "both",
+   "variant": "still",
+   "frames_after": 2,
+   "first_frames": [
+    72.83,
+    0.3
+   ],
+   "max_frame_mm": 72.83,
+   "max_frame_joint": "mixamorig:RightArm",
+   "total_creep_mm": 73.1,
+   "last_move_ms_after_toggle": 31.4,
+   "pending_calls": 1,
+   "pops": 1,
+   "slip_max": 0.15,
+   "release_jump_mm": 0.0,
+   "miss_release": 1.1,
+   "fading_at_release": null
+  },
+  {
+   "where": "in reach",
+   "joint": "Spine1",
+   "kind": "loc",
+   "variant": "still",
+   "frames_after": 2,
+   "first_frames": [
+    22.41,
+    0.45
+   ],
+   "max_frame_mm": 22.41,
+   "max_frame_joint": "mixamorig:Spine",
+   "total_creep_mm": 22.9,
+   "last_move_ms_after_toggle": 18.4,
+   "pending_calls": 1,
+   "pops": 1,
+   "slip_max": 0.02,
+   "release_jump_mm": 0.0,
+   "miss_release": 1.1,
+   "fading_at_release": null
+  },
+  {
+   "where": "in reach",
+   "joint": "LeftLeg",
+   "kind": "loc",
+   "variant": "still",
+   "frames_after": 2,
+   "first_frames": [
+    7.46,
+    0.0
+   ],
+   "max_frame_mm": 7.46,
+   "max_frame_joint": "mixamorig:LeftLeg",
+   "total_creep_mm": 7.5,
+   "last_move_ms_after_toggle": 14.0,
+   "pending_calls": 1,
+   "pops": 1,
+   "slip_max": 0.01,
+   "release_jump_mm": 0.0,
+   "miss_release": 1.1,
+   "fading_at_release": null
+  },
+  {
+   "where": "out of reach",
+   "joint": "Hips",
+   "kind": "both",
+   "variant": "still",
+   "frames_after": 3,
+   "first_frames": [
+    131.58,
+    6.2,
+    6.47
+   ],
+   "max_frame_mm": 131.58,
+   "max_frame_joint": "mixamorig:Spine",
+   "total_creep_mm": 144.3,
+   "last_move_ms_after_toggle": 124.3,
+   "pending_calls": 2,
+   "pops": 8,
+   "slip_max": 0.6,
+   "release_jump_mm": 0.0,
+   "miss_release": 12.1,
+   "fading_at_release": null
+  },
+  {
+   "where": "out of reach",
+   "joint": "Hips",
+   "kind": "loc",
+   "variant": "still",
+   "frames_after": 3,
+   "first_frames": [
+    132.6,
+    6.06,
+    1.66
+   ],
+   "max_frame_mm": 132.6,
+   "max_frame_joint": "mixamorig:RightUpLeg",
+   "total_creep_mm": 140.3,
+   "last_move_ms_after_toggle": 145.1,
+   "pending_calls": 2,
+   "pops": 6,
+   "slip_max": 0.45,
+   "release_jump_mm": 0.0,
+   "miss_release": 11.9,
+   "fading_at_release": null
+  },
+  {
+   "where": "out of reach",
+   "joint": "LeftHand",
+   "kind": "both",
+   "variant": "still",
+   "frames_after": 13,
+   "first_frames": [
+    176.51,
+    3.62,
+    33.63,
+    1.73,
+    0.55,
+    33.55,
+    9.11,
+    30.3
+   ],
+   "max_frame_mm": 176.51,
+   "max_frame_joint": "mixamorig:Head",
+   "total_creep_mm": 309.6,
+   "last_move_ms_after_toggle": 440.7,
+   "pending_calls": 12,
+   "pops": 9,
+   "slip_max": 1.23,
+   "release_jump_mm": 0.0,
+   "miss_release": 11.9,
+   "fading_at_release": null
+  },
+  {
+   "where": "out of reach",
+   "joint": "Spine1",
+   "kind": "loc",
+   "variant": "still",
+   "frames_after": 5,
+   "first_frames": [
+    164.39,
+    4.63,
+    14.49,
+    2.94,
+    2.1
+   ],
+   "max_frame_mm": 164.39,
+   "max_frame_joint": "mixamorig:Spine1",
+   "total_creep_mm": 188.5,
+   "last_move_ms_after_toggle": 186.2,
+   "pending_calls": 4,
+   "pops": 5,
+   "slip_max": 0.93,
+   "release_jump_mm": 0.0,
+   "miss_release": 11.9,
+   "fading_at_release": null
+  },
+  {
+   "where": "out of reach",
+   "joint": "LeftLeg",
+   "kind": "loc",
+   "variant": "still",
+   "frames_after": 4,
+   "first_frames": [
+    56.46,
+    1.33,
+    1.28,
+    0.32
+   ],
+   "max_frame_mm": 56.46,
+   "max_frame_joint": "mixamorig:LeftLeg",
+   "total_creep_mm": 59.4,
+   "last_move_ms_after_toggle": 128.1,
+   "pending_calls": 3,
+   "pops": 4,
+   "slip_max": 0.19,
+   "release_jump_mm": 0.0,
+   "miss_release": 11.9,
+   "fading_at_release": null
+  }
+ ],
+ "seconds": {
+  "fade": 9.1
+ }
+}

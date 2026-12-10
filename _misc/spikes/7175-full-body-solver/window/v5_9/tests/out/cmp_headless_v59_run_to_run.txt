@@ -1,0 +1,7 @@
+v5.9 run against v5.9 run (plain): numeric leaves 808 differ 108
+   /3b_cancel_while_pending/rows/hand_R hips pinned, 1 tick/moved_before_cancel_mm 332.087 368.482
+   /8_switches_while_dragging/hips PIN_LOC pinned before the drag, switched OFF mid-drag/all_joints_max_jump_mm 9.885 9.886
+   /8_switches_while_dragging/hips PIN_LOC pinned before the drag, switched OFF mid-drag/toggled_joint_jump_mm 9.729 9.73
+   /8_switches_while_dragging/hips PIN_LOC pinned before the drag, switched OFF mid-drag/hand_miss_mm 2.977 2.977
+   /8_switches_while_dragging/hips CLEAR_JOINT mid-drag (hips pin + hips neck lock before)/all_joints_max_jump_mm 10.199 10.197
+   /8_switches_while_dragging/hips CLEAR_JOINT mid-drag (hips pin + hips neck lock before)/toggled_joint_jump_mm 9.735 9.733

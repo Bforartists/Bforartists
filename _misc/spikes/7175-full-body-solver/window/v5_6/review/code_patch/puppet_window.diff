@@ -1,0 +1,21 @@
+--- code/puppet_window.py	2026-12-09 11:35:39.472488700 -0500
++++ review/code_patch/puppet_window.py	2026-12-09 11:53:56.061369100 -0500
+@@ -190,7 +190,17 @@
+         core.last_result = self.result; core.last_release = fr.get("release"); core.release_t = time.perf_counter(); core.dirty = True; return self.result
+ 
+     def cancel(self):  # W5
+-        R = self.core.R; R.restore(self.snap); R.clear_base(); R.pending_key_filter = None; self.core.dirty = True; self.core.save_pins()  # V54 (a pin switched during the cancelled drag stays; keep the stored copy equal)
++        R = self.core.R; R.restore(self.snap); R.clear_base(); R.pending_key_filter = None; self.core.dirty = True
++        # RV56 (review of v5.6, finding 1): a pin switched on during the cancelled drag was captured from the rig in the middle of the drag. The rig is back at the press pose now, and the check sees no change
++        # (rig == what the tool wrote), so that pin stayed up to 65 mm from its joint and the next press pulled the joint there in one frame. Plant such pins on their joints of the restored rig
++        if self.toggles:
++            R.rebind(); R.vl.update(); P, D = R.joint_world()
++            for what, jn, _ in self.toggles:
++                st = self.core.pins.get(jn); j = R.S.idx.get(jn)
++                if st is None or j is None: continue
++                if what == "PIN_LOC" and st["loc"] is not None: st["loc"] = P[j].copy()
++                if what == "PIN_ROT" and st["rot"] is not None: st["rot"] = D[j].copy()
++        self.core.save_pins()  # V54 (a pin switched during the cancelled drag stays; keep the stored copy equal)
+ 
+ 
+ class Core:  # W5

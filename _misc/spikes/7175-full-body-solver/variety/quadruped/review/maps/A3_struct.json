@@ -1,0 +1,382 @@
+{
+ "tag": "A3",
+ "guesses": [
+  {
+   "item": "root",
+   "what": "mixamorig:Hips (biggest of 1 deform roots)",
+   "certain": true
+  },
+  {
+   "item": "twist halves",
+   "what": "0 merged: []",
+   "certain": false,
+   "note": "rule R1: a zero-bend joint (< 0.2 deg) between two bent joints, equal halves, connected"
+  },
+  {
+   "item": "chest",
+   "what": "mixamorig:Spine2 (limb branches along the path: {'mixamorig:Hips': 2, 'mixamorig:Spine2': 2})",
+   "certain": false,
+   "note": "rule R4: most limb branches, ties to the head end"
+  },
+  {
+   "item": "hind carrier",
+   "what": "mixamorig:Hips",
+   "certain": false,
+   "note": "the path joint nearest the root where >= 2 limbs branch; the kit v5_3 has no slot for it (one carrier: the chest)"
+  },
+  {
+   "item": "marker bones folded",
+   "what": "{}",
+   "certain": false,
+   "note": "rule R3: single leaf bones hanging from the trunk path; their vertices follow the parent joint"
+  },
+  {
+   "item": "branches",
+   "what": [
+    "mixamorig:Hips -> mixamorig:LeftUpLeg (limb, 5 segments)",
+    "mixamorig:Hips -> mixamorig:RightUpLeg (limb, 5 segments)",
+    "mixamorig:Spine2 -> mixamorig:LeftShoulder (limb, 4 segments)",
+    "mixamorig:Spine2 -> mixamorig:RightShoulder (limb, 4 segments)"
+   ],
+   "certain": false,
+   "note": "rule R6: paired = limb, midline = tail"
+  },
+  {
+   "item": "joint classes",
+   "what": {
+    "end": [
+     "mixamorig:LeftFoot",
+     "mixamorig:LeftHand",
+     "mixamorig:LeftToe_End",
+     "mixamorig:RightFoot",
+     "mixamorig:RightHand",
+     "mixamorig:RightToe_End"
+    ],
+    "girdle": [
+     "mixamorig:LeftShoulder",
+     "mixamorig:RightShoulder"
+    ],
+    "head": [
+     "mixamorig:Head",
+     "mixamorig:HeadTop_End"
+    ],
+    "hinge": [
+     "mixamorig:LeftForeArm",
+     "mixamorig:LeftLeg",
+     "mixamorig:LeftToeBase",
+     "mixamorig:RightForeArm",
+     "mixamorig:RightLeg",
+     "mixamorig:RightToeBase"
+    ],
+    "limb_root": [
+     "mixamorig:LeftArm",
+     "mixamorig:LeftUpLeg",
+     "mixamorig:RightArm",
+     "mixamorig:RightUpLeg"
+    ],
+    "neck": [
+     "mixamorig:Neck"
+    ],
+    "root": [
+     "mixamorig:Hips"
+    ],
+    "spine": [
+     "mixamorig:Spine",
+     "mixamorig:Spine1",
+     "mixamorig:Spine2"
+    ]
+   },
+   "certain": false,
+   "note": "rules R7, R8"
+  },
+  {
+   "item": "pins",
+   "what": "ground plane z=0 band 0.056 m, lowest vertex 0.000 m (on the ground); default pins ['foot:mixamorig:LeftToe_End', 'foot:mixamorig:RightToe_End']",
+   "certain": false
+  },
+  {
+   "item": "size",
+   "what": "longest dimension 1.854 m, height 1.854 m -> K 1.000, scale_m 1.298",
+   "certain": false
+  }
+ ],
+ "auto2": {
+  "N": 30,
+  "dof": 66,
+  "K": 1.0,
+  "height": 1.854,
+  "scale": 1.2978,
+  "root": "mixamorig:Hips",
+  "top": "mixamorig:Spine2",
+  "g4": [
+   "mixamorig:Hips"
+  ],
+  "g3": [
+   "mixamorig:Spine",
+   "mixamorig:Spine1",
+   "mixamorig:Spine2"
+  ],
+  "g2": [
+   "mixamorig:Neck",
+   "mixamorig:LeftShoulder",
+   "mixamorig:RightShoulder"
+  ],
+  "trunk": [
+   "mixamorig:Hips",
+   "mixamorig:Neck",
+   "mixamorig:Spine",
+   "mixamorig:Spine1",
+   "mixamorig:Spine2"
+  ],
+  "limbs": [
+   [
+    "mixamorig:LeftArm",
+    "mixamorig:LeftForeArm",
+    "mixamorig:LeftHand",
+    0.506
+   ],
+   [
+    "mixamorig:RightArm",
+    "mixamorig:RightForeArm",
+    "mixamorig:RightHand",
+    0.506
+   ],
+   [
+    "mixamorig:LeftUpLeg",
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftFoot",
+    0.841
+   ],
+   [
+    "mixamorig:RightUpLeg",
+    "mixamorig:RightLeg",
+    "mixamorig:RightFoot",
+    0.841
+   ]
+  ],
+  "arm_roots": [
+   "mixamorig:LeftArm",
+   "mixamorig:RightArm"
+  ],
+  "hinge": [
+   "mixamorig:LeftForeArm",
+   "mixamorig:RightForeArm",
+   "mixamorig:LeftLeg",
+   "mixamorig:LeftToeBase",
+   "mixamorig:RightLeg",
+   "mixamorig:RightToeBase"
+  ],
+  "limited": [
+   "mixamorig:Spine",
+   "mixamorig:Spine1",
+   "mixamorig:Spine2",
+   "mixamorig:Neck",
+   "mixamorig:Head",
+   "mixamorig:HeadTop_End",
+   "mixamorig:LeftShoulder",
+   "mixamorig:LeftArm",
+   "mixamorig:LeftHand",
+   "mixamorig:RightShoulder",
+   "mixamorig:RightArm",
+   "mixamorig:RightHand",
+   "mixamorig:LeftUpLeg",
+   "mixamorig:LeftFoot",
+   "mixamorig:LeftToe_End",
+   "mixamorig:RightUpLeg",
+   "mixamorig:RightFoot",
+   "mixamorig:RightToe_End"
+  ],
+  "default_pins": [
+   "foot:mixamorig:LeftToe_End",
+   "foot:mixamorig:RightToe_End"
+  ],
+  "hinge_range_deg": {
+   "mixamorig:LeftForeArm": [
+    -143.7,
+    6.3,
+    -1
+   ],
+   "mixamorig:RightForeArm": [
+    -6.3,
+    143.7,
+    1
+   ],
+   "mixamorig:LeftLeg": [
+    -5.5,
+    144.5,
+    1
+   ],
+   "mixamorig:LeftToeBase": [
+    -127.4,
+    22.6,
+    -1
+   ],
+   "mixamorig:RightLeg": [
+    -5.5,
+    144.5,
+    1
+   ],
+   "mixamorig:RightToeBase": [
+    -127.4,
+    22.6,
+    -1
+   ]
+  }
+ },
+ "auto1": {
+  "N": 30,
+  "dof": 78,
+  "K": 1.0,
+  "height": 1.854,
+  "scale": 1.3207,
+  "root": "mixamorig:Hips",
+  "top": "mixamorig:Spine2",
+  "g4": [
+   "mixamorig:Hips"
+  ],
+  "g3": [
+   "mixamorig:Spine",
+   "mixamorig:Spine1",
+   "mixamorig:Spine2"
+  ],
+  "g2": [
+   "mixamorig:Neck",
+   "mixamorig:LeftShoulder",
+   "mixamorig:RightShoulder"
+  ],
+  "trunk": [
+   "mixamorig:Hips",
+   "mixamorig:Neck",
+   "mixamorig:Spine",
+   "mixamorig:Spine1",
+   "mixamorig:Spine2"
+  ],
+  "limbs": [
+   [
+    "mixamorig:LeftArm",
+    "mixamorig:LeftForeArm",
+    "mixamorig:LeftHand",
+    0.506
+   ],
+   [
+    "mixamorig:RightArm",
+    "mixamorig:RightForeArm",
+    "mixamorig:RightHand",
+    0.506
+   ],
+   [
+    "mixamorig:LeftUpLeg",
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftFoot",
+    0.841
+   ],
+   [
+    "mixamorig:RightUpLeg",
+    "mixamorig:RightLeg",
+    "mixamorig:RightFoot",
+    0.841
+   ]
+  ],
+  "arm_roots": [
+   "mixamorig:LeftArm",
+   "mixamorig:RightArm"
+  ],
+  "hinge": [],
+  "limited": [],
+  "default_pins": [],
+  "hinge_range_deg": {}
+ },
+ "auto2_extra": {
+  "path": [
+   "mixamorig:Hips",
+   "mixamorig:Spine",
+   "mixamorig:Spine1",
+   "mixamorig:Spine2",
+   "mixamorig:Neck",
+   "mixamorig:Head",
+   "mixamorig:HeadTop_End"
+  ],
+  "chest": "mixamorig:Spine2",
+  "hind_carrier": "mixamorig:Hips",
+  "neck": [
+   "mixamorig:Neck"
+  ],
+  "head": "mixamorig:Head",
+  "merged": {},
+  "folded": {},
+  "classes": {
+   "mixamorig:Hips": "root",
+   "mixamorig:Spine": "spine",
+   "mixamorig:Spine1": "spine",
+   "mixamorig:Spine2": "spine",
+   "mixamorig:Neck": "neck",
+   "mixamorig:Head": "head",
+   "mixamorig:HeadTop_End": "head",
+   "mixamorig:LeftUpLeg": "limb_root",
+   "mixamorig:LeftToe_End": "end",
+   "mixamorig:LeftFoot": "end",
+   "mixamorig:LeftLeg": "hinge",
+   "mixamorig:LeftToeBase": "hinge",
+   "mixamorig:RightUpLeg": "limb_root",
+   "mixamorig:RightToe_End": "end",
+   "mixamorig:RightFoot": "end",
+   "mixamorig:RightLeg": "hinge",
+   "mixamorig:RightToeBase": "hinge",
+   "mixamorig:LeftShoulder": "girdle",
+   "mixamorig:LeftArm": "limb_root",
+   "mixamorig:LeftHand": "end",
+   "mixamorig:LeftForeArm": "hinge",
+   "mixamorig:RightShoulder": "girdle",
+   "mixamorig:RightArm": "limb_root",
+   "mixamorig:RightHand": "end",
+   "mixamorig:RightForeArm": "hinge"
+  },
+  "branches": [
+   [
+    "mixamorig:Hips",
+    [
+     "mixamorig:LeftUpLeg",
+     "mixamorig:LeftLeg",
+     "mixamorig:LeftFoot",
+     "mixamorig:LeftToeBase",
+     "mixamorig:LeftToe_End"
+    ],
+    "limb"
+   ],
+   [
+    "mixamorig:Hips",
+    [
+     "mixamorig:RightUpLeg",
+     "mixamorig:RightLeg",
+     "mixamorig:RightFoot",
+     "mixamorig:RightToeBase",
+     "mixamorig:RightToe_End"
+    ],
+    "limb"
+   ],
+   [
+    "mixamorig:Spine2",
+    [
+     "mixamorig:LeftShoulder",
+     "mixamorig:LeftArm",
+     "mixamorig:LeftForeArm",
+     "mixamorig:LeftHand"
+    ],
+    "limb"
+   ],
+   [
+    "mixamorig:Spine2",
+    [
+     "mixamorig:RightShoulder",
+     "mixamorig:RightArm",
+     "mixamorig:RightForeArm",
+     "mixamorig:RightHand"
+    ],
+    "limb"
+   ]
+  ],
+  "K": 1.0,
+  "longest": 1.8539999723434448,
+  "height": 1.8539999723434448
+ }
+}

@@ -1,0 +1,82 @@
+{
+ "prepare": {
+  "tool": true,
+  "kind": "rigify",
+  "armature": "RIG BIPED Light",
+  "mode_now": "POSE",
+  "map": "<work>/window/v5_5\\code\\maps\\rigify__biped_light__readorg.json",
+  "joints": 27
+ },
+ "1 pose, puppet tool": {
+  "mode": "POSE",
+  "tool": "puppet.tool",
+  "tool_now": true,
+  "synced_hidden": true,
+  "show_bones": [
+   false
+  ],
+  "others_hidden": {
+   "META BIPED Light": true
+  }
+ },
+ "2 object mode": {
+  "mode": "OBJECT",
+  "tool": null,
+  "tool_now": false,
+  "synced_hidden": false,
+  "show_bones": [
+   true
+  ],
+  "others_hidden": {
+   "META BIPED Light": false
+  }
+ },
+ "3 edit mode": {
+  "mode": "EDIT",
+  "tool": null,
+  "tool_now": false,
+  "synced_hidden": false,
+  "show_bones": [
+   true
+  ],
+  "others_hidden": {
+   "META BIPED Light": false
+  }
+ },
+ "4 back to pose mode": {
+  "mode": "POSE",
+  "tool": "puppet.tool",
+  "tool_now": true,
+  "synced_hidden": true,
+  "show_bones": [
+   false
+  ],
+  "others_hidden": {
+   "META BIPED Light": true
+  }
+ },
+ "5 move tool": {
+  "mode": "POSE",
+  "tool": "builtin.move",
+  "tool_now": false,
+  "synced_hidden": false,
+  "show_bones": [
+   true
+  ],
+  "others_hidden": {
+   "META BIPED Light": false
+  }
+ },
+ "6 puppet tool again": {
+  "mode": "POSE",
+  "tool": "puppet.tool",
+  "tool_now": true,
+  "synced_hidden": true,
+  "show_bones": [
+   false
+  ],
+  "others_hidden": {
+   "META BIPED Light": true
+  }
+ }
+}

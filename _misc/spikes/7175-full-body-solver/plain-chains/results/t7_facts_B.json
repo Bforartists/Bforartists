@@ -1,0 +1,355 @@
+{
+ "subject": "B",
+ "knee_rest_forward_offset_mm_bend_deg": [
+  20.087950559018278,
+  5.504251502996423
+ ],
+ "knee_hips_down": [
+  {
+   "hips_move_m": [
+    0,
+    0,
+    -0.05
+   ],
+   "miss_mm": 1.2539243636785806,
+   "knee_L_forward_offset_mm": 141.69042331220322,
+   "knee_L_bend_deg": 39.59365600340261,
+   "knee_R_forward_offset_mm": 141.69042331220322,
+   "knee_R_bend_deg": 39.59365600340261
+  },
+  {
+   "hips_move_m": [
+    0,
+    0,
+    -0.1
+   ],
+   "miss_mm": 1.341249416483437,
+   "knee_L_forward_offset_mm": 197.48237644136688,
+   "knee_L_bend_deg": 56.33680022256901,
+   "knee_R_forward_offset_mm": 197.48237644136688,
+   "knee_R_bend_deg": 56.33680022256901
+  },
+  {
+   "hips_move_m": [
+    0,
+    0,
+    -0.15
+   ],
+   "miss_mm": 1.397934387074251,
+   "knee_L_forward_offset_mm": 238.11016690178366,
+   "knee_L_bend_deg": 69.39009765703027,
+   "knee_R_forward_offset_mm": 238.11016690178366,
+   "knee_R_bend_deg": 69.39009765703027
+  },
+  {
+   "hips_move_m": [
+    0,
+    0,
+    -0.2
+   ],
+   "miss_mm": 1.4460346400896964,
+   "knee_L_forward_offset_mm": 270.4762870763564,
+   "knee_L_bend_deg": 80.57422275071983,
+   "knee_R_forward_offset_mm": 270.4762870763564,
+   "knee_R_bend_deg": 80.57422275071983
+  },
+  {
+   "hips_move_m": [
+    0,
+    0,
+    -0.25
+   ],
+   "miss_mm": 1.4911521621548418,
+   "knee_L_forward_offset_mm": 297.2851136204238,
+   "knee_L_bend_deg": 90.59381579166102,
+   "knee_R_forward_offset_mm": 297.2851136204238,
+   "knee_R_bend_deg": 90.59381579166102
+  },
+  {
+   "hips_move_m": [
+    0,
+    0.03,
+    -0.15
+   ],
+   "miss_mm": 1.3974879519034866,
+   "knee_L_forward_offset_mm": 238.1611161349898,
+   "knee_L_bend_deg": 69.4006384564864,
+   "knee_R_forward_offset_mm": 238.1611161349898,
+   "knee_R_bend_deg": 69.4006384564864
+  },
+  {
+   "hips_move_m": [
+    0,
+    -0.03,
+    -0.15
+   ],
+   "miss_mm": 1.3974399065989895,
+   "knee_L_forward_offset_mm": 236.672603345481,
+   "knee_L_bend_deg": 69.06738538134533,
+   "knee_R_forward_offset_mm": 236.672603345481,
+   "knee_R_bend_deg": 69.06738538134533
+  },
+  {
+   "hips_move_m": [
+    0.03,
+    0,
+    -0.15
+   ],
+   "miss_mm": 1.397236963062157,
+   "knee_L_forward_offset_mm": 237.67737205301876,
+   "knee_L_bend_deg": 69.23417156370508,
+   "knee_R_forward_offset_mm": 237.60914769203544,
+   "knee_R_bend_deg": 69.23414045153712
+  },
+  {
+   "hips_move_m": [
+    -0.03,
+    0,
+    -0.15
+   ],
+   "miss_mm": 1.397236963062157,
+   "knee_L_forward_offset_mm": 237.60914769203544,
+   "knee_L_bend_deg": 69.23414045153712,
+   "knee_R_forward_offset_mm": 237.67737205301876,
+   "knee_R_bend_deg": 69.23417156370508
+  },
+  {
+   "hips_move_m": [
+    0.02,
+    0.05,
+    -0.1
+   ],
+   "miss_mm": 1.3394991677896217,
+   "knee_L_forward_offset_mm": 196.53840913597432,
+   "knee_L_bend_deg": 56.08360772034666,
+   "knee_R_forward_offset_mm": 196.48447061694617,
+   "knee_R_bend_deg": 56.083564845252205
+  },
+  {
+   "hips_move_m": [
+    -0.02,
+    -0.05,
+    -0.2
+   ],
+   "miss_mm": 1.4449254438915984,
+   "knee_L_forward_offset_mm": 267.04654894376523,
+   "knee_L_bend_deg": 79.83327632771548,
+   "knee_R_forward_offset_mm": 267.0789043486356,
+   "knee_R_bend_deg": 79.83328893641959
+  },
+  {
+   "hips_move_m": [
+    0.02,
+    0.02,
+    -0.15
+   ],
+   "miss_mm": 1.3974380985331794,
+   "knee_L_forward_offset_mm": 238.117224887541,
+   "knee_L_bend_deg": 69.36251262531248,
+   "knee_R_forward_offset_mm": 238.064669164043,
+   "knee_R_bend_deg": 69.3624876118869
+  }
+ ],
+ "knees_bent_backward_count": 0,
+ "knees_bent_forward_count": 24,
+ "arm_straight_drag": [
+  {
+   "azimuth_deg": 0,
+   "off_axis_deg": 0.0,
+   "miss_mm": 0.12233196921171541,
+   "elbow_offset_mm": 19.12764904537381,
+   "elbow_offset_forward_mm": -15.775756856022932,
+   "elbow_offset_up_mm": 10.805283886641481
+  },
+  {
+   "azimuth_deg": 0,
+   "off_axis_deg": 3.0,
+   "miss_mm": 0.1221020508500629,
+   "elbow_offset_mm": 19.69628989604894,
+   "elbow_offset_forward_mm": -16.49482387635691,
+   "elbow_offset_up_mm": 10.701028651369349
+  },
+  {
+   "azimuth_deg": 0,
+   "off_axis_deg": 12.0,
+   "miss_mm": 0.12325148027611614,
+   "elbow_offset_mm": 21.65481720227581,
+   "elbow_offset_forward_mm": -18.52244917663385,
+   "elbow_offset_up_mm": 10.638314963769435
+  },
+  {
+   "azimuth_deg": 45,
+   "off_axis_deg": 0.0,
+   "miss_mm": 0.12233196921171541,
+   "elbow_offset_mm": 19.12764904537381,
+   "elbow_offset_forward_mm": -15.775756856022932,
+   "elbow_offset_up_mm": 10.805283886641481
+  },
+  {
+   "azimuth_deg": 45,
+   "off_axis_deg": 3.0,
+   "miss_mm": 0.1251796085878356,
+   "elbow_offset_mm": 20.127685060296024,
+   "elbow_offset_forward_mm": -16.363305641969745,
+   "elbow_offset_up_mm": 11.64836240411704
+  },
+  {
+   "azimuth_deg": 45,
+   "off_axis_deg": 12.0,
+   "miss_mm": 0.13602520524706457,
+   "elbow_offset_mm": 23.592753991424242,
+   "elbow_offset_forward_mm": -18.17817955950008,
+   "elbow_offset_up_mm": 14.406468668922257
+  },
+  {
+   "azimuth_deg": 90,
+   "off_axis_deg": 0.0,
+   "miss_mm": 0.12233196921171541,
+   "elbow_offset_mm": 19.12764904537381,
+   "elbow_offset_forward_mm": -15.775756856022932,
+   "elbow_offset_up_mm": 10.805283886641481
+  },
+  {
+   "azimuth_deg": 90,
+   "off_axis_deg": 3.0,
+   "miss_mm": 0.12659248644394766,
+   "elbow_offset_mm": 20.00713226821872,
+   "elbow_offset_forward_mm": -15.877076864678923,
+   "elbow_offset_up_mm": 12.134679796566239
+  },
+  {
+   "azimuth_deg": 90,
+   "off_axis_deg": 12.0,
+   "miss_mm": 0.14286448280844768,
+   "elbow_offset_mm": 23.526945047177932,
+   "elbow_offset_forward_mm": -16.280553297460116,
+   "elbow_offset_up_mm": 16.687578894133857
+  },
+  {
+   "azimuth_deg": 135,
+   "off_axis_deg": 0.0,
+   "miss_mm": 0.12233196921171541,
+   "elbow_offset_mm": 19.12764904537381,
+   "elbow_offset_forward_mm": -15.775756856022932,
+   "elbow_offset_up_mm": 10.805283886641481
+  },
+  {
+   "azimuth_deg": 135,
+   "off_axis_deg": 3.0,
+   "miss_mm": 0.12557619921224988,
+   "elbow_offset_mm": 19.36800689260999,
+   "elbow_offset_forward_mm": -15.31675440374183,
+   "elbow_offset_up_mm": 11.847883719950492
+  },
+  {
+   "azimuth_deg": 135,
+   "off_axis_deg": 12.0,
+   "miss_mm": 0.13789783833354005,
+   "elbow_offset_mm": 20.775869011224753,
+   "elbow_offset_forward_mm": -13.813662714066977,
+   "elbow_offset_up_mm": 15.507308430509958
+  },
+  {
+   "azimuth_deg": 180,
+   "off_axis_deg": 0.0,
+   "miss_mm": 0.12233196921171541,
+   "elbow_offset_mm": 19.12764904537381,
+   "elbow_offset_forward_mm": -15.775756856022932,
+   "elbow_offset_up_mm": 10.805283886641481
+  },
+  {
+   "azimuth_deg": 180,
+   "off_axis_deg": 3.0,
+   "miss_mm": 0.12271173769907909,
+   "elbow_offset_mm": 18.60085478134743,
+   "elbow_offset_forward_mm": -15.033337395627926,
+   "elbow_offset_up_mm": 10.953296492595577
+  },
+  {
+   "azimuth_deg": 180,
+   "off_axis_deg": 12.0,
+   "miss_mm": 0.12573895438309446,
+   "elbow_offset_mm": 17.291895819359677,
+   "elbow_offset_forward_mm": -12.653053956686074,
+   "elbow_offset_up_mm": 11.677329919116408
+  },
+  {
+   "azimuth_deg": 225,
+   "off_axis_deg": 0.0,
+   "miss_mm": 0.12233196921171541,
+   "elbow_offset_mm": 19.12764904537381,
+   "elbow_offset_forward_mm": -15.775756856022932,
+   "elbow_offset_up_mm": 10.805283886641481
+  },
+  {
+   "azimuth_deg": 225,
+   "off_axis_deg": 3.0,
+   "miss_mm": 0.11971546348945325,
+   "elbow_offset_mm": 18.192840970322095,
+   "elbow_offset_forward_mm": -15.196253175181608,
+   "elbow_offset_up_mm": 9.999900771889614
+  },
+  {
+   "azimuth_deg": 225,
+   "off_axis_deg": 12.0,
+   "miss_mm": 0.11453246409735231,
+   "elbow_offset_mm": 15.760112941342802,
+   "elbow_offset_forward_mm": -13.490744903835422,
+   "elbow_offset_up_mm": 7.906136151202281
+  },
+  {
+   "azimuth_deg": 270,
+   "off_axis_deg": 0.0,
+   "miss_mm": 0.12233196921171541,
+   "elbow_offset_mm": 19.12764904537381,
+   "elbow_offset_forward_mm": -15.775756856022932,
+   "elbow_offset_up_mm": 10.805283886641481
+  },
+  {
+   "azimuth_deg": 270,
+   "off_axis_deg": 3.0,
+   "miss_mm": 0.11839097406133554,
+   "elbow_offset_mm": 18.369414547008954,
+   "elbow_offset_forward_mm": -15.687661633861802,
+   "elbow_offset_up_mm": 9.556300770094506
+  },
+  {
+   "azimuth_deg": 270,
+   "off_axis_deg": 12.0,
+   "miss_mm": 0.10962254500103742,
+   "elbow_offset_mm": 16.75077688304275,
+   "elbow_offset_forward_mm": -15.500508519446655,
+   "elbow_offset_up_mm": 6.323771067965334
+  },
+  {
+   "azimuth_deg": 315,
+   "off_axis_deg": 0.0,
+   "miss_mm": 0.12233196921171541,
+   "elbow_offset_mm": 19.12764904537381,
+   "elbow_offset_forward_mm": -15.775756856022932,
+   "elbow_offset_up_mm": 10.805283886641481
+  },
+  {
+   "azimuth_deg": 315,
+   "off_axis_deg": 3.0,
+   "miss_mm": 0.11939819291573295,
+   "elbow_offset_mm": 18.980829734372026,
+   "elbow_offset_forward_mm": -16.21573041395228,
+   "elbow_offset_up_mm": 9.842366898313415
+  },
+  {
+   "azimuth_deg": 315,
+   "off_axis_deg": 12.0,
+   "miss_mm": 0.11295283840992171,
+   "elbow_offset_mm": 19.06038075623725,
+   "elbow_offset_forward_mm": -17.45973522952661,
+   "elbow_offset_up_mm": 7.475441520647275
+  }
+ ],
+ "arm_stall_count_over_20mm": 0,
+ "arm_elbow_directions": {
+  "forward": 0,
+  "backward": 24,
+  "n": 24
+ }
+}

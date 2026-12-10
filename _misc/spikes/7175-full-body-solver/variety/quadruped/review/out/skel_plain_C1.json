@@ -1,0 +1,78 @@
+{
+ "armature": "PLAIN ARMATURE C1",
+ "meshes": [
+  "PLAIN MESH C1"
+ ],
+ "nverts": 230,
+ "bones": [
+  {
+   "name": "upper",
+   "parent": null,
+   "head": [
+    0.0,
+    0.0,
+    1.399999976158142
+   ],
+   "tail": [
+    0.30000001192092896,
+    0.0,
+    1.399999976158142
+   ],
+   "length": 0.3,
+   "connect": false,
+   "kids": [
+    "fore"
+   ],
+   "nweights": 97,
+   "rotmode": "QUATERNION"
+  },
+  {
+   "name": "fore",
+   "parent": "upper",
+   "head": [
+    0.30000001192092896,
+    0.0,
+    1.399999976158142
+   ],
+   "tail": [
+    0.5799999833106995,
+    0.0,
+    1.399999976158142
+   ],
+   "length": 0.28,
+   "connect": true,
+   "kids": [
+    "hand"
+   ],
+   "nweights": 132,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 36,
+   "overlap": 0.103
+  },
+  {
+   "name": "hand",
+   "parent": "fore",
+   "head": [
+    0.5799999833106995,
+    0.0,
+    1.399999976158142
+   ],
+   "tail": [
+    0.699999988079071,
+    0.0,
+    1.399999976158142
+   ],
+   "length": 0.12,
+   "connect": true,
+   "kids": [],
+   "nweights": 97,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 60,
+   "overlap": 0.13
+  }
+ ]
+}

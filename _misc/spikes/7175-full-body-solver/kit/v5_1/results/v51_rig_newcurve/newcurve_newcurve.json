@@ -1,0 +1,35 @@
+{
+ "rows": [
+  {
+   "interp": "BEZIER",
+   "policy": "bracket",
+   "controls_keyed": 23,
+   "keys_added": 414,
+   "mesh_change_at_or_beyond_neighbour_keys_mm": 0.0,
+   "mesh_change_between_mm": 107.92441300639055
+  },
+  {
+   "interp": "LINEAR",
+   "policy": "bracket",
+   "controls_keyed": 23,
+   "keys_added": 414,
+   "mesh_change_at_or_beyond_neighbour_keys_mm": 0.0,
+   "mesh_change_between_mm": 107.92441300639055
+  }
+ ],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rigify__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/kit/v5_1/code",
+  "puppet_py_sha256": "d74950351149b2bdc80355f7ebc5e41cc0dab2a71b7a53deca49b95b01cc4498",
+  "rig_tests_py_sha256": "cec5f6c0cf0dabb9098d145671dddbfdedb93bd442b673b36931a34501385792",
+  "map": "rigify__biped_light.json",
+  "map_sha256": "97485f04cf8b9aefe45c513045801525a7068e58c2b9158266b2ec7ed7037d51",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

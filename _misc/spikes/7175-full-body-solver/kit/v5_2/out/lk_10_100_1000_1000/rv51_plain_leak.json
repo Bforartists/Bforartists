@@ -1,0 +1,73 @@
+{
+ "kind": "plain",
+ "K": 1.0,
+ "height_m": 1.8539999276399612,
+ "code": "<work>/kit/v5_2/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "4e87e0521aa66481",
+ "leak": [
+  {
+   "case": "hand fwd 200 up 100",
+   "miss_mm": 2.87,
+   "hips": 12.33,
+   "spine2": 25.24,
+   "head": 38.59,
+   "clav_arm": 38.61,
+   "pops": 0,
+   "part": []
+  },
+  {
+   "case": "hand fwd 250 up 250 feet",
+   "miss_mm": 7.37,
+   "hips": 31.15,
+   "spine2": 58.73,
+   "head": 84.84,
+   "clav_arm": 90.51,
+   "pops": 0,
+   "part": []
+  },
+  {
+   "case": "hand across 300",
+   "miss_mm": 0.86,
+   "hips": 3.0,
+   "spine2": 6.55,
+   "head": 10.32,
+   "clav_arm": 17.22,
+   "pops": 3,
+   "part": []
+  },
+  {
+   "case": "foot fwd 300 up 200",
+   "miss_mm": 0.7,
+   "hips": 1.27,
+   "spine2": 1.46,
+   "head": 1.44,
+   "clav_arm": 1.29,
+   "pops": 0,
+   "part": []
+  },
+  {
+   "case": "elbow up 150",
+   "miss_mm": 2.73,
+   "hips": 11.13,
+   "spine2": 19.59,
+   "head": 26.34,
+   "clav_arm": 35.4,
+   "pops": 0,
+   "part": []
+  },
+  {
+   "case": "hand fwd 330 (near reach)",
+   "miss_mm": 5.96,
+   "hips": 24.79,
+   "spine2": 52.9,
+   "head": 83.49,
+   "clav_arm": 82.87,
+   "pops": 0,
+   "part": []
+  }
+ ],
+ "seconds": {
+  "leak": 0.9
+ }
+}

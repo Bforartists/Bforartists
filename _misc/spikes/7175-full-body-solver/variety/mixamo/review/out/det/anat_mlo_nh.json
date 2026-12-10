@@ -1,0 +1,80 @@
+[
+ {
+  "map": "anat_mlo_nh",
+  "case": "X05 bow head fwd350 down300, feet pinned",
+  "miss_mm": 7.0,
+  "hips_moved_mm": 152.4,
+  "spine_bend_deg": 38.3,
+  "neck_head_bend_deg": 9.2,
+  "chest_line_tilt_deg": 13.3,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 20.4,
+  "worst_joint": "head",
+  "hands_moved_mm": 12.2
+ },
+ {
+  "map": "anat_mlo_nh",
+  "case": "X05b deep bow head fwd500 down700, feet pinned",
+  "miss_mm": 18.1,
+  "hips_moved_mm": 123.5,
+  "spine_bend_deg": 58.7,
+  "neck_head_bend_deg": 41.3,
+  "chest_line_tilt_deg": 20.1,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 26.9,
+  "worst_joint": "head",
+  "hands_moved_mm": 57.8
+ },
+ {
+  "map": "anat_mlo_nh",
+  "case": "X06 chest sideways 150, feet+hips pinned",
+  "miss_mm": 64.5,
+  "hips_moved_mm": 0.6,
+  "spine_bend_deg": 38.4,
+  "neck_head_bend_deg": 0.0,
+  "chest_line_tilt_deg": 13.5,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 67.1,
+  "worst_joint": "hand_end_L",
+  "hands_moved_mm": 517.6
+ },
+ {
+  "map": "anat_mlo_nh",
+  "case": "T12 head down fwd100 down120, feet+hips pinned",
+  "miss_mm": 56.1,
+  "hips_moved_mm": 0.6,
+  "spine_bend_deg": 34.7,
+  "neck_head_bend_deg": 47.0,
+  "chest_line_tilt_deg": 12.1,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 41.5,
+  "worst_joint": "head",
+  "hands_moved_mm": 15.6
+ },
+ {
+  "map": "anat_mlo_nh",
+  "case": "T11c chest forward 200, feet pinned",
+  "miss_mm": 4.1,
+  "hips_moved_mm": 74.9,
+  "spine_bend_deg": 57.9,
+  "neck_head_bend_deg": 0.0,
+  "chest_line_tilt_deg": 19.8,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 42.9,
+  "worst_joint": "head_end",
+  "hands_moved_mm": 267.9
+ },
+ {
+  "map": "anat_mlo_nh",
+  "case": "TW twist: L shoulder back 150, feet+hips pinned",
+  "miss_mm": 4.1,
+  "hips_moved_mm": 0.0,
+  "spine_bend_deg": 16.4,
+  "neck_head_bend_deg": 12.4,
+  "chest_line_tilt_deg": 6.4,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 10.6,
+  "worst_joint": "hand_end_L",
+  "hands_moved_mm": 147.4
+ }
+]

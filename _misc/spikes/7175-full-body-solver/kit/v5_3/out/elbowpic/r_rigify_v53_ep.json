@@ -1,0 +1,36 @@
+{
+ "kind": "rigify",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "46a9062a9e9da91f",
+ "solver_sha": "087c194c2a817b9b",
+ "elbowpic": [
+  {
+   "drag": 0,
+   "dragged": "RightForeArm",
+   "miss": 2.92,
+   "chest_mm": 59.5,
+   "head_mm": 84.1,
+   "hips_mm": 41.9,
+   "pops": 0,
+   "slip": 0.21,
+   "lag_ms": 18.6
+  },
+  {
+   "drag": 1,
+   "dragged": "RightHandTip",
+   "miss": 1.54,
+   "chest_mm": 0.6,
+   "head_mm": 1.1,
+   "hips_mm": 0.3,
+   "pops": 2,
+   "slip": 0.53,
+   "lag_ms": 168.4
+  }
+ ],
+ "seconds": {
+  "elbowpic": 2.4
+ }
+}

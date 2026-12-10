@@ -1,0 +1,221 @@
+{
+ "kind": "cloudrig",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "carry": "hang",
+  "tag": "fk_LIKOR_hang",
+  "map": "<work>/variety/cloudrig/maps/cloudrig__biped_light__LIKOR.json",
+  "mode": "fk"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v5_3/code"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "carry": [
+  {
+   "case": "C1 hips sideways 300, L hand pinned",
+   "carry": "hang",
+   "chest_tilt_deg": 44.3,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 34.2,
+    "L_upper": 55.7
+   },
+   "head_vs_chest_deg": 0.8,
+   "hand_height_mm": {
+    "R": 181.4,
+    "L": -16.9
+   },
+   "hand_moved_mm": {
+    "R": 189.1,
+    "L": 18.7
+   },
+   "slip_max": 18.72,
+   "slip_release": 18.7,
+   "miss": 168.19,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 4.3,
+   "step_ms": {
+    "median": 22.017,
+    "p95": 25.563,
+    "max": 37.056,
+    "n": 31
+   },
+   "lag": {
+    "median": 46.258,
+    "p95": 63.278,
+    "max": 72.366,
+    "n": 40
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  },
+  {
+   "case": "C2 crouch: hips down 300, feet pinned",
+   "carry": "hang",
+   "chest_tilt_deg": 0.0,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -242.8,
+    "L": -242.8
+   },
+   "hand_moved_mm": {
+    "R": 244.5,
+    "L": 244.5
+   },
+   "slip_max": 0.52,
+   "slip_release": 0.52,
+   "miss": 61.21,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.0,
+   "step_ms": {
+    "median": 13.363,
+    "p95": 25.263,
+    "max": 28.628,
+    "n": 38
+   },
+   "lag": {
+    "median": 23.321,
+    "p95": 49.338,
+    "max": 60.823,
+    "n": 40
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  },
+  {
+   "case": "C3 chest forward-down 250, feet pinned",
+   "carry": "hang",
+   "chest_tilt_deg": 0.0,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -112.1,
+    "L": -112.1
+   },
+   "hand_moved_mm": {
+    "R": 265.9,
+    "L": 265.9
+   },
+   "slip_max": 0.03,
+   "slip_release": 0.01,
+   "miss": 11.9,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.0,
+   "step_ms": {
+    "median": 11.22,
+    "p95": 14.13,
+    "max": 20.684,
+    "n": 39
+   },
+   "lag": {
+    "median": 17.772,
+    "p95": 23.648,
+    "max": 30.535,
+    "n": 40
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  },
+  {
+   "case": "C4 hips arc (rotate-like), feet pinned",
+   "carry": "hang",
+   "chest_tilt_deg": 0.0,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -48.0,
+    "L": -48.0
+   },
+   "hand_moved_mm": {
+    "R": 126.4,
+    "L": 126.4
+   },
+   "slip_max": 0.01,
+   "slip_release": 0.01,
+   "miss": 2.02,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.0,
+   "step_ms": {
+    "median": 11.346,
+    "p95": 13.952,
+    "max": 16.223,
+    "n": 120
+   },
+   "lag": {
+    "median": 18.571,
+    "p95": 25.217,
+    "max": 28.312,
+    "n": 120
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  },
+  {
+   "case": "C5 chest arc sideways, hips+feet pinned",
+   "carry": "hang",
+   "chest_tilt_deg": 0.1,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": 0.1,
+    "L": -0.7
+   },
+   "hand_moved_mm": {
+    "R": 1.2,
+    "L": 1.3
+   },
+   "slip_max": 0.95,
+   "slip_release": 0.95,
+   "miss": 125.38,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.0,
+   "step_ms": {
+    "median": 10.147,
+    "p95": 15.614,
+    "max": 17.53,
+    "n": 120
+   },
+   "lag": {
+    "median": 12.012,
+    "p95": 27.87,
+    "max": 32.64,
+    "n": 120
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  }
+ ],
+ "seconds": {
+  "carry": 13.3
+ }
+}

@@ -1,0 +1,1024 @@
+{
+ "summary": {
+  "map": "dog_auto2_final.json",
+  "crashed": null,
+  "seconds": 2.5,
+  "kit_restored_flag": true,
+  "my_diff_count": 0,
+  "my_diff_max": 0.0,
+  "my_diff_first": [],
+  "problems": [],
+  "warnings": [],
+  "notes": [
+   "the map has no scenarios table (or not reach / crouch / step): made from the skeleton in memory (V6)",
+   "character height 0.85 m is outside 1.0 to 2.6 m and was not rescaled"
+  ],
+  "stopped": null,
+  "straight_at_rest": [
+   {
+    "joint": "DEF-front_shin.L",
+    "limb_root": "DEF-front_thigh.L",
+    "limb_end": "DEF-front_foot.L",
+    "rest_bend_deg": 17.23,
+    "straight": false
+   },
+   {
+    "joint": "DEF-front_shin.R",
+    "limb_root": "DEF-front_thigh.R",
+    "limb_end": "DEF-front_foot.R",
+    "rest_bend_deg": 17.23,
+    "straight": false
+   },
+   {
+    "joint": "DEF-shin.L",
+    "limb_root": "DEF-thigh.L",
+    "limb_end": "DEF-foot.L",
+    "rest_bend_deg": 65.66,
+    "straight": false
+   },
+   {
+    "joint": "DEF-shin.R",
+    "limb_root": "DEF-thigh.R",
+    "limb_end": "DEF-foot.R",
+    "rest_bend_deg": 65.66,
+    "straight": false
+   },
+   {
+    "joint": "DEF-spine.002",
+    "limb_root": "DEF-spine.003",
+    "limb_end": "DEF-spine.001",
+    "rest_bend_deg": 24.99,
+    "straight": false
+   }
+  ],
+  "roundtrip": {
+   "verdict": "PASS",
+   "n": 12,
+   "per_joint_bad": {},
+   "rot_max_deg": 0.01,
+   "mm_max": 0.002
+  },
+  "keys": [
+   "problems",
+   "notes",
+   "warnings",
+   "overridden_in_stored_state",
+   "skeleton",
+   "rest_vs_deform_mm",
+   "fk_single_joint",
+   "hinge_axes",
+   "fixed_joints_with_control",
+   "switches",
+   "fit_fk",
+   "switch_states",
+   "written_controls_without_parent_or_with_constraints",
+   "straight_at_rest",
+   "trunk_twist",
+   "roundtrip",
+   "restored"
+  ]
+ },
+ "full": {
+  "problems": [],
+  "notes": [
+   "the map has no scenarios table (or not reach / crouch / step): made from the skeleton in memory (V6)",
+   "character height 0.85 m is outside 1.0 to 2.6 m and was not rescaled"
+  ],
+  "warnings": [],
+  "overridden_in_stored_state": [],
+  "skeleton": {
+   "n_joints": 36,
+   "dof": 77,
+   "height_m": 0.8500000052154064,
+   "scale": 0.9380000233650206,
+   "K": 1.0,
+   "forward": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "lateral": [
+    1.0,
+    0.0,
+    -0.0
+   ],
+   "tips": [
+    "DEF-spine.011.tip",
+    "DEF-front_toe.L.tip",
+    "DEF-front_toe.R.tip",
+    "DEF-toe.L.tip",
+    "DEF-toe.R.tip",
+    "DEF-spine.tip"
+   ],
+   "hinges": [
+    "DEF-front_shin.L",
+    "DEF-front_foot.L",
+    "DEF-front_shin.R",
+    "DEF-front_foot.R",
+    "DEF-shin.L",
+    "DEF-foot.L",
+    "DEF-shin.R",
+    "DEF-foot.R"
+   ]
+  },
+  "rest_vs_deform_mm": {
+   "max": 3.332000937312528e-05,
+   "worst": "DEF-front_toe.R"
+  },
+  "fk_single_joint": [
+   {
+    "joint": "DEF-spine.005",
+    "control": "DEF-spine.005",
+    "gain": 1.0,
+    "worst_mm": 8.354577045473286e-05,
+    "worst_joint": "DEF-front_toe.R.tip"
+   },
+   {
+    "joint": "DEF-spine.006",
+    "control": "DEF-spine.006",
+    "gain": 1.0,
+    "worst_mm": 0.00015923712734674907,
+    "worst_joint": "DEF-front_toe.L"
+   },
+   {
+    "joint": "DEF-spine.007",
+    "control": "DEF-spine.007",
+    "gain": 1.0,
+    "worst_mm": 8.509849318466242e-05,
+    "worst_joint": "DEF-front_toe.L.tip"
+   },
+   {
+    "joint": "DEF-spine.008",
+    "control": "DEF-spine.008",
+    "gain": 1.0,
+    "worst_mm": 8.55420934815803e-05,
+    "worst_joint": "DEF-front_thigh.L"
+   },
+   {
+    "joint": "DEF-spine.009",
+    "control": "DEF-spine.009",
+    "gain": 1.0,
+    "worst_mm": 9.869214558983906e-05,
+    "worst_joint": "DEF-spine.011.tip"
+   },
+   {
+    "joint": "DEF-spine.010",
+    "control": "DEF-spine.010",
+    "gain": 1.0,
+    "worst_mm": 6.04309507935867e-05,
+    "worst_joint": "DEF-spine.011.tip"
+   },
+   {
+    "joint": "DEF-spine.011",
+    "control": "DEF-spine.011",
+    "gain": 1.0,
+    "worst_mm": 7.252650629498065e-05,
+    "worst_joint": "DEF-spine.011.tip"
+   },
+   {
+    "joint": "DEF-shoulder.L",
+    "control": "DEF-shoulder.L",
+    "gain": 1.0,
+    "worst_mm": 0.000144272266764688,
+    "worst_joint": "DEF-front_toe.L.tip"
+   },
+   {
+    "joint": "DEF-front_thigh.L",
+    "control": "DEF-front_thigh.L",
+    "gain": 1.0,
+    "worst_mm": 7.29132791671011e-05,
+    "worst_joint": "DEF-front_toe.L.tip"
+   },
+   {
+    "joint": "DEF-front_shin.L",
+    "control": "DEF-front_shin.L",
+    "gain": 1.0,
+    "worst_mm": 5.985173343690323e-05,
+    "worst_joint": "DEF-front_toe.L.tip"
+   },
+   {
+    "joint": "DEF-front_foot.L",
+    "control": "DEF-front_foot.L",
+    "gain": 1.0,
+    "worst_mm": 4.909926038685673e-05,
+    "worst_joint": "DEF-front_toe.L.tip"
+   },
+   {
+    "joint": "DEF-front_toe.L",
+    "control": "DEF-front_toe.L",
+    "gain": 1.0,
+    "worst_mm": 4.205201244423159e-05,
+    "worst_joint": "DEF-front_toe.L.tip"
+   },
+   {
+    "joint": "DEF-shoulder.R",
+    "control": "DEF-shoulder.R",
+    "gain": 1.0,
+    "worst_mm": 8.05123627333609e-05,
+    "worst_joint": "DEF-front_toe.R.tip"
+   },
+   {
+    "joint": "DEF-front_thigh.R",
+    "control": "DEF-front_thigh.R",
+    "gain": 1.0,
+    "worst_mm": 5.7829783116112306e-05,
+    "worst_joint": "DEF-front_foot.R"
+   },
+   {
+    "joint": "DEF-front_shin.R",
+    "control": "DEF-front_shin.R",
+    "gain": 1.0,
+    "worst_mm": 3.365539804570929e-05,
+    "worst_joint": "DEF-front_toe.R"
+   },
+   {
+    "joint": "DEF-front_foot.R",
+    "control": "DEF-front_foot.R",
+    "gain": 1.0,
+    "worst_mm": 3.26296581397393e-05,
+    "worst_joint": "DEF-front_toe.R"
+   },
+   {
+    "joint": "DEF-front_toe.R",
+    "control": "DEF-front_toe.R",
+    "gain": 1.0,
+    "worst_mm": 4.0350940101019964e-05,
+    "worst_joint": "DEF-front_toe.R.tip"
+   },
+   {
+    "joint": "DEF-thigh.L",
+    "control": "DEF-thigh.L",
+    "gain": 1.0,
+    "worst_mm": 5.326276795203117e-05,
+    "worst_joint": "DEF-toe.L"
+   },
+   {
+    "joint": "DEF-shin.L",
+    "control": "DEF-shin.L",
+    "gain": 1.0,
+    "worst_mm": 3.845750046227811e-05,
+    "worst_joint": "DEF-toe.L.tip"
+   },
+   {
+    "joint": "DEF-foot.L",
+    "control": "DEF-foot.L",
+    "gain": 1.0,
+    "worst_mm": 3.3320009534490005e-05,
+    "worst_joint": "DEF-front_toe.R"
+   },
+   {
+    "joint": "DEF-toe.L",
+    "control": "DEF-toe.L",
+    "gain": 1.0,
+    "worst_mm": 3.512716812870718e-05,
+    "worst_joint": "DEF-toe.L.tip"
+   },
+   {
+    "joint": "DEF-thigh.R",
+    "control": "DEF-thigh.R",
+    "gain": 1.0,
+    "worst_mm": 5.326276795203117e-05,
+    "worst_joint": "DEF-toe.R"
+   },
+   {
+    "joint": "DEF-shin.R",
+    "control": "DEF-shin.R",
+    "gain": 1.0,
+    "worst_mm": 3.845750046227811e-05,
+    "worst_joint": "DEF-toe.R.tip"
+   },
+   {
+    "joint": "DEF-foot.R",
+    "control": "DEF-foot.R",
+    "gain": 1.0,
+    "worst_mm": 3.3320009534490005e-05,
+    "worst_joint": "DEF-front_toe.R"
+   },
+   {
+    "joint": "DEF-toe.R",
+    "control": "DEF-toe.R",
+    "gain": 1.0,
+    "worst_mm": 4.281905429059483e-05,
+    "worst_joint": "DEF-toe.R.tip"
+   },
+   {
+    "joint": "DEF-spine.003",
+    "control": "DEF-spine.003",
+    "gain": 1.0,
+    "worst_mm": 0.0017533336286672029,
+    "worst_joint": "DEF-spine.tip"
+   },
+   {
+    "joint": "DEF-spine.002",
+    "control": "DEF-spine.002",
+    "gain": 1.0,
+    "worst_mm": 0.001303681757172574,
+    "worst_joint": "DEF-spine.tip"
+   },
+   {
+    "joint": "DEF-spine.001",
+    "control": "DEF-spine.001",
+    "gain": 1.0,
+    "worst_mm": 0.0009860714409024069,
+    "worst_joint": "DEF-spine.tip"
+   },
+   {
+    "joint": "DEF-spine",
+    "control": "DEF-spine",
+    "gain": 1.0,
+    "worst_mm": 0.00046443726674477124,
+    "worst_joint": "DEF-spine.tip"
+   }
+  ],
+  "hinge_axes": [
+   {
+    "joint": "DEF-front_shin.L",
+    "control": "DEF-front_shin.L",
+    "control_axis": "X",
+    "axis_angle_deg": 0.0,
+    "map_axis_world": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "measured_axis_world": [
+     -1.0,
+     1e-05,
+     -0.0
+    ],
+    "suggested_axis": [
+     1.0,
+     -1e-05,
+     0.0
+    ],
+    "per_axis": [
+     {
+      "control_axis": "X",
+      "joint_turn_deg": 11.459158641875993,
+      "world_axis": [
+       -1.0,
+       1e-05,
+       -0.0
+      ],
+      "angle_to_map_axis_deg": 0.0
+     },
+     {
+      "control_axis": "Y",
+      "joint_turn_deg": 11.459153955685569,
+      "world_axis": [
+       0.0,
+       -0.11043,
+       -0.99388
+      ],
+      "angle_to_map_axis_deg": 90.0
+     },
+     {
+      "control_axis": "Z",
+      "joint_turn_deg": 11.459153573840354,
+      "world_axis": [
+       -1e-05,
+       -0.99388,
+       0.11043
+      ],
+      "angle_to_map_axis_deg": 89.99942704220487
+     }
+    ]
+   },
+   {
+    "joint": "DEF-front_foot.L",
+    "control": "DEF-front_foot.L",
+    "control_axis": "X",
+    "axis_angle_deg": 0.0,
+    "map_axis_world": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "measured_axis_world": [
+     -1.0,
+     -0.0,
+     0.0
+    ],
+    "suggested_axis": [
+     1.0,
+     0.0,
+     -0.0
+    ],
+    "per_axis": [
+     {
+      "control_axis": "X",
+      "joint_turn_deg": 11.459157037121042,
+      "world_axis": [
+       -1.0,
+       -0.0,
+       0.0
+      ],
+      "angle_to_map_axis_deg": 0.0
+     },
+     {
+      "control_axis": "Y",
+      "joint_turn_deg": 11.459152832901248,
+      "world_axis": [
+       0.0,
+       -0.02962,
+       -0.99956
+      ],
+      "angle_to_map_axis_deg": 90.0
+     },
+     {
+      "control_axis": "Z",
+      "joint_turn_deg": 11.45915377004053,
+      "world_axis": [
+       0.0,
+       -0.99956,
+       0.02962
+      ],
+      "angle_to_map_axis_deg": 90.0
+     }
+    ]
+   },
+   {
+    "joint": "DEF-front_shin.R",
+    "control": "DEF-front_shin.R",
+    "control_axis": "X",
+    "axis_angle_deg": 0.0,
+    "map_axis_world": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "measured_axis_world": [
+     -1.0,
+     -1e-05,
+     0.0
+    ],
+    "suggested_axis": [
+     1.0,
+     1e-05,
+     -0.0
+    ],
+    "per_axis": [
+     {
+      "control_axis": "X",
+      "joint_turn_deg": 11.459157632898615,
+      "world_axis": [
+       -1.0,
+       -1e-05,
+       0.0
+      ],
+      "angle_to_map_axis_deg": 0.0
+     },
+     {
+      "control_axis": "Y",
+      "joint_turn_deg": 11.459153530876554,
+      "world_axis": [
+       0.0,
+       -0.11043,
+       -0.99388
+      ],
+      "angle_to_map_axis_deg": 90.0
+     },
+     {
+      "control_axis": "Z",
+      "joint_turn_deg": 11.459154189018875,
+      "world_axis": [
+       1e-05,
+       -0.99388,
+       0.11043
+      ],
+      "angle_to_map_axis_deg": 89.99942704220487
+     }
+    ]
+   },
+   {
+    "joint": "DEF-front_foot.R",
+    "control": "DEF-front_foot.R",
+    "control_axis": "X",
+    "axis_angle_deg": 0.0,
+    "map_axis_world": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "measured_axis_world": [
+     -1.0,
+     0.0,
+     -0.0
+    ],
+    "suggested_axis": [
+     1.0,
+     -0.0,
+     0.0
+    ],
+    "per_axis": [
+     {
+      "control_axis": "X",
+      "joint_turn_deg": 11.459157524438217,
+      "world_axis": [
+       -1.0,
+       0.0,
+       -0.0
+      ],
+      "angle_to_map_axis_deg": 0.0
+     },
+     {
+      "control_axis": "Y",
+      "joint_turn_deg": 11.459155061994938,
+      "world_axis": [
+       0.0,
+       -0.02962,
+       -0.99956
+      ],
+      "angle_to_map_axis_deg": 90.0
+     },
+     {
+      "control_axis": "Z",
+      "joint_turn_deg": 11.459153669737326,
+      "world_axis": [
+       -0.0,
+       -0.99956,
+       0.02962
+      ],
+      "angle_to_map_axis_deg": 90.0
+     }
+    ]
+   },
+   {
+    "joint": "DEF-shin.L",
+    "control": "DEF-shin.L",
+    "control_axis": "X",
+    "axis_angle_deg": 3.1945284701301985e-06,
+    "map_axis_world": [
+     1.0,
+     -0.0,
+     -0.0
+    ],
+    "measured_axis_world": [
+     1.0,
+     -0.0,
+     -0.0
+    ],
+    "suggested_axis": [
+     1.0,
+     -0.0,
+     -0.0
+    ],
+    "per_axis": [
+     {
+      "control_axis": "X",
+      "joint_turn_deg": 11.459153445907054,
+      "world_axis": [
+       1.0,
+       -0.0,
+       -0.0
+      ],
+      "angle_to_map_axis_deg": 3.1945284701301985e-06
+     },
+     {
+      "control_axis": "Y",
+      "joint_turn_deg": 11.459156800299791,
+      "world_axis": [
+       -0.0,
+       0.63059,
+       -0.77611
+      ],
+      "angle_to_map_axis_deg": 89.99999999999848
+     },
+     {
+      "control_axis": "Z",
+      "joint_turn_deg": 11.459153672810297,
+      "world_axis": [
+       0.0,
+       0.77611,
+       0.63059
+      ],
+      "angle_to_map_axis_deg": 89.9999967763894
+     }
+    ]
+   },
+   {
+    "joint": "DEF-foot.L",
+    "control": "DEF-foot.L",
+    "control_axis": "X",
+    "axis_angle_deg": 0.0,
+    "map_axis_world": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "measured_axis_world": [
+     1.0,
+     -0.0,
+     0.0
+    ],
+    "suggested_axis": [
+     1.0,
+     -0.0,
+     0.0
+    ],
+    "per_axis": [
+     {
+      "control_axis": "X",
+      "joint_turn_deg": 11.459157145976214,
+      "world_axis": [
+       1.0,
+       -0.0,
+       0.0
+      ],
+      "angle_to_map_axis_deg": 0.0
+     },
+     {
+      "control_axis": "Y",
+      "joint_turn_deg": 11.459157047608546,
+      "world_axis": [
+       -0.0,
+       -0.15799,
+       -0.98744
+      ],
+      "angle_to_map_axis_deg": 90.0
+     },
+     {
+      "control_axis": "Z",
+      "joint_turn_deg": 11.459153938401853,
+      "world_axis": [
+       0.0,
+       0.98744,
+       -0.15799
+      ],
+      "angle_to_map_axis_deg": 90.0
+     }
+    ]
+   },
+   {
+    "joint": "DEF-shin.R",
+    "control": "DEF-shin.R",
+    "control_axis": "X",
+    "axis_angle_deg": 3.1945284701301985e-06,
+    "map_axis_world": [
+     1.0,
+     -0.0,
+     -0.0
+    ],
+    "measured_axis_world": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "suggested_axis": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "per_axis": [
+     {
+      "control_axis": "X",
+      "joint_turn_deg": 11.459153445907054,
+      "world_axis": [
+       1.0,
+       0.0,
+       0.0
+      ],
+      "angle_to_map_axis_deg": 3.1945284701301985e-06
+     },
+     {
+      "control_axis": "Y",
+      "joint_turn_deg": 11.459156703761396,
+      "world_axis": [
+       0.0,
+       0.63059,
+       -0.77611
+      ],
+      "angle_to_map_axis_deg": 89.99999999999848
+     },
+     {
+      "control_axis": "Z",
+      "joint_turn_deg": 11.459153655249876,
+      "world_axis": [
+       -0.0,
+       0.77611,
+       0.63059
+      ],
+      "angle_to_map_axis_deg": 89.9999967763894
+     }
+    ]
+   },
+   {
+    "joint": "DEF-foot.R",
+    "control": "DEF-foot.R",
+    "control_axis": "X",
+    "axis_angle_deg": 0.0,
+    "map_axis_world": [
+     1.0,
+     0.0,
+     0.0
+    ],
+    "measured_axis_world": [
+     1.0,
+     0.0,
+     -0.0
+    ],
+    "suggested_axis": [
+     1.0,
+     0.0,
+     -0.0
+    ],
+    "per_axis": [
+     {
+      "control_axis": "X",
+      "joint_turn_deg": 11.459157145976214,
+      "world_axis": [
+       1.0,
+       0.0,
+       -0.0
+      ],
+      "angle_to_map_axis_deg": 0.0
+     },
+     {
+      "control_axis": "Y",
+      "joint_turn_deg": 11.45915746527123,
+      "world_axis": [
+       -0.0,
+       -0.15799,
+       -0.98744
+      ],
+      "angle_to_map_axis_deg": 90.0
+     },
+     {
+      "control_axis": "Z",
+      "joint_turn_deg": 11.459154033077434,
+      "world_axis": [
+       -0.0,
+       0.98744,
+       -0.15799
+      ],
+      "angle_to_map_axis_deg": 90.0
+     }
+    ]
+   }
+  ],
+  "fixed_joints_with_control": [],
+  "switches": [],
+  "fit_fk": [
+   {
+    "pose": "reach",
+    "joint_max_mm": 0.00012276803300334695,
+    "worst": "DEF-spine.011",
+    "angle_max": 0.005910217960018025,
+    "updates": 2,
+    "settled": true,
+    "ratio_min": 1.0,
+    "control_residual_max_mm": 0.0004910338967824087,
+    "residual_worst": "DEF-spine"
+   },
+   {
+    "pose": "crouch",
+    "joint_max_mm": 4.649173944557751e-05,
+    "worst": "DEF-front_toe.L.tip",
+    "angle_max": 0.0,
+    "updates": 2,
+    "settled": true,
+    "ratio_min": 1.0,
+    "control_residual_max_mm": 0.00045990545175830506,
+    "residual_worst": "DEF-spine"
+   },
+   {
+    "pose": "step",
+    "joint_max_mm": 9.685359185034272e-05,
+    "worst": "DEF-foot.R",
+    "angle_max": 0.0047523561309344734,
+    "updates": 2,
+    "settled": true,
+    "ratio_min": 1.0,
+    "control_residual_max_mm": 0.0004539556498942568,
+    "residual_worst": "DEF-spine"
+   }
+  ],
+  "switch_states": [
+   {
+    "state": "stored",
+    "limb_modes": {},
+    "overridden_controls": [],
+    "fit": [
+     {
+      "pose": "reach",
+      "joint_max_mm": 0.00012276803300334695,
+      "worst": "DEF-spine.011"
+     },
+     {
+      "pose": "crouch",
+      "joint_max_mm": 4.649173944557751e-05,
+      "worst": "DEF-front_toe.L.tip"
+     }
+    ]
+   },
+   {
+    "state": "all_fk",
+    "limb_modes": {},
+    "overridden_controls": [],
+    "fit": [
+     {
+      "pose": "reach",
+      "joint_max_mm": 0.00012276803300334695,
+      "worst": "DEF-spine.011"
+     },
+     {
+      "pose": "crouch",
+      "joint_max_mm": 4.649173944557751e-05,
+      "worst": "DEF-front_toe.L.tip"
+     }
+    ]
+   },
+   {
+    "state": "all_ik",
+    "limb_modes": {},
+    "overridden_controls": [],
+    "fit": [
+     {
+      "pose": "reach",
+      "joint_max_mm": 0.00012276803300334695,
+      "worst": "DEF-spine.011"
+     },
+     {
+      "pose": "crouch",
+      "joint_max_mm": 4.649173944557751e-05,
+      "worst": "DEF-front_toe.L.tip"
+     }
+    ]
+   }
+  ],
+  "written_controls_without_parent_or_with_constraints": [
+   {
+    "control": "DEF-spine.004",
+    "parent": null,
+    "constraints": [],
+    "local_location": true,
+    "parent_like": []
+   }
+  ],
+  "straight_at_rest": [
+   {
+    "joint": "DEF-front_shin.L",
+    "limb_root": "DEF-front_thigh.L",
+    "limb_end": "DEF-front_foot.L",
+    "rest_bend_deg": 17.23,
+    "straight": false
+   },
+   {
+    "joint": "DEF-front_shin.R",
+    "limb_root": "DEF-front_thigh.R",
+    "limb_end": "DEF-front_foot.R",
+    "rest_bend_deg": 17.23,
+    "straight": false
+   },
+   {
+    "joint": "DEF-shin.L",
+    "limb_root": "DEF-thigh.L",
+    "limb_end": "DEF-foot.L",
+    "rest_bend_deg": 65.66,
+    "straight": false
+   },
+   {
+    "joint": "DEF-shin.R",
+    "limb_root": "DEF-thigh.R",
+    "limb_end": "DEF-foot.R",
+    "rest_bend_deg": 65.66,
+    "straight": false
+   },
+   {
+    "joint": "DEF-spine.002",
+    "limb_root": "DEF-spine.003",
+    "limb_end": "DEF-spine.001",
+    "rest_bend_deg": 24.99,
+    "straight": false
+   }
+  ],
+  "trunk_twist": {
+   "base_gap_mm": 0.0,
+   "rows": [
+    {
+     "control": "DEF-spine.004",
+     "joint": "DEF-spine.004",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    },
+    {
+     "control": "DEF-spine.005",
+     "joint": "DEF-spine.005",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    },
+    {
+     "control": "DEF-spine.006",
+     "joint": "DEF-spine.006",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    },
+    {
+     "control": "DEF-spine.007",
+     "joint": "DEF-spine.007",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    },
+    {
+     "control": "DEF-spine.008",
+     "joint": "DEF-spine.008",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    },
+    {
+     "control": "DEF-spine.009",
+     "joint": "DEF-spine.009",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    },
+    {
+     "control": "DEF-spine.010",
+     "joint": "DEF-spine.010",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    }
+   ],
+   "fail": [],
+   "deg": 20.0,
+   "tol_mm": 5.0
+  },
+  "roundtrip": {
+   "n": 12,
+   "seed": 1,
+   "rows": [
+    {
+     "pose": 0,
+     "rot_max_deg": 0.0,
+     "mm_max": 0.001
+    },
+    {
+     "pose": 1,
+     "rot_max_deg": 0.0,
+     "mm_max": 0.0
+    },
+    {
+     "pose": 2,
+     "rot_max_deg": 0.0,
+     "mm_max": 0.002
+    },
+    {
+     "pose": 3,
+     "rot_max_deg": 0.0,
+     "mm_max": 0.001
+    },
+    {
+     "pose": 4,
+     "rot_max_deg": 0.0,
+     "mm_max": 0.001
+    },
+    {
+     "pose": 5,
+     "rot_max_deg": 0.0,
+     "mm_max": 0.001
+    },
+    {
+     "pose": 6,
+     "rot_max_deg": 0.0,
+     "mm_max": 0.001
+    },
+    {
+     "pose": 7,
+     "rot_max_deg": 0.0,
+     "mm_max": 0.002
+    },
+    {
+     "pose": 8,
+     "rot_max_deg": 0.0,
+     "mm_max": 0.002
+    },
+    {
+     "pose": 9,
+     "rot_max_deg": 0.0,
+     "mm_max": 0.002
+    },
+    {
+     "pose": 10,
+     "rot_max_deg": 0.01,
+     "mm_max": 0.002
+    },
+    {
+     "pose": 11,
+     "rot_max_deg": 0.0,
+     "mm_max": 0.002
+    }
+   ],
+   "per_joint_bad": {},
+   "rot_max_deg": 0.01,
+   "mm_max": 0.002,
+   "verdict": "PASS"
+  },
+  "restored": true
+ }
+}

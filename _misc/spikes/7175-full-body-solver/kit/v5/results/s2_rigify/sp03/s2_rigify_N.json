@@ -1,0 +1,656 @@
+{
+ "info": {
+  "kind": "rigify",
+  "blender": "5.4.0 Alpha",
+  "code": "<work>/kit/v5/code",
+  "puppet_py_sha256": "13c8e7767b6ec2d433459285213e1748b3f75ede334f813957f88e6464219c55",
+  "map": "rigify__biped_light.json",
+  "map_sha256": "97485f04cf8b9aefe45c513045801525a7068e58c2b9158266b2ec7ed7037d51",
+  "spring": 0.3,
+  "height_m": 1.7879999428987503,
+  "K": 1.0,
+  "mode": "fk",
+  "n_moves": 40,
+  "spec": "drag of 40 smooth moves, each solved, written to the controls and evaluated (write_step); release = fit; all numbers measured on the rig",
+  "trunk": [
+   "hips",
+   "neck",
+   "spine1",
+   "spine2",
+   "spine3"
+  ],
+  "stages": {
+   "g2": [
+    "neck",
+    "clav_L",
+    "clav_R"
+   ],
+   "g3": [
+    "spine1",
+    "spine2",
+    "spine3"
+   ],
+   "g4": [
+    "hips"
+   ]
+  }
+ },
+ "results": {
+  "N1": [
+   {
+    "dragged": "RightHandTip",
+    "target_mm_from_start": 821.5843128235317,
+    "miss_rig_mm": 1.5812587377955123,
+    "miss_solver_mm": 1.580787717697231,
+    "pin_rig_max_mm": 0.0004996335127740797,
+    "pin_solver_max_mm": 1.7777115755220291e-12,
+    "pin_rot_rig_max_deg": 0.0,
+    "n_pins": 6,
+    "n_rot_pins": 2,
+    "free_move_max_mm": 345.63569653723005,
+    "free_worst": "head_end",
+    "head_mm": 345.63569653723005,
+    "chest_mm": 120.38539356743283,
+    "hips_mm": 0.0004915124923727108,
+    "other_hand_mm": 180.4034370986835,
+    "foot_L_mm": 0.00047894253796814204,
+    "foot_R_mm": 0.0004915160217178948,
+    "body_move_mm": 0.0004915124923727108,
+    "ms_solve_median": 38.639149999653455,
+    "ms_solve_max": 65.02989999717101,
+    "ms_step_median": 41.924150005797856,
+    "ms_step_max": 68.32009999197908,
+    "ms_write_median": 1.4903999981470406,
+    "ms_update_median": 1.78310000046622,
+    "stage_max": 3,
+    "limits": {
+     "at_limit": [],
+     "max_fraction": 0.947,
+     "top": [
+      [
+       "clav_L",
+       0.947
+      ],
+      [
+       "clav_R",
+       0.79
+      ],
+      [
+       "neck",
+       0.74
+      ]
+     ],
+     "n_limited": 19
+    },
+    "fit_updates": 3,
+    "fit_settled": true,
+    "rig_vs_solver_joints_mm": 0.001765732521732186,
+    "overridden": [],
+    "frozen": [],
+    "frozen_root": false,
+    "joint_P1_mm": null,
+    "scenario": "N1",
+    "solver": "puppet",
+    "label": "reach low+in",
+    "parts": [
+     "footL",
+     "footR"
+    ]
+   }
+  ],
+  "N2": [
+   {
+    "dragged": "RightHandTip",
+    "target_mm_from_start": 514.7809129514899,
+    "miss_rig_mm": 0.5840823134740966,
+    "miss_solver_mm": 0.5831560043057142,
+    "pin_rig_max_mm": 0.0,
+    "pin_solver_max_mm": 1.777454255113597e-12,
+    "pin_rot_rig_max_deg": 0.0,
+    "n_pins": 6,
+    "n_rot_pins": 2,
+    "free_move_max_mm": 0.0,
+    "free_worst": "hips",
+    "head_mm": 0.0,
+    "chest_mm": 0.0,
+    "hips_mm": 0.0,
+    "other_hand_mm": 0.0,
+    "foot_L_mm": 0.0,
+    "foot_R_mm": 0.0,
+    "body_move_mm": 0.0,
+    "ms_solve_median": 19.328199996380135,
+    "ms_solve_max": 20.477199999731965,
+    "ms_step_median": 22.353249994921498,
+    "ms_step_max": 24.06949999567587,
+    "ms_write_median": 1.371149999613408,
+    "ms_update_median": 1.6476499949931167,
+    "stage_max": 1,
+    "limits": {
+     "at_limit": [],
+     "max_fraction": 0.368,
+     "top": [
+      [
+       "uarm_R",
+       0.368
+      ],
+      [
+       "hand_R",
+       0.202
+      ],
+      [
+       "farm_R",
+       0.193
+      ]
+     ],
+     "n_limited": 19
+    },
+    "fit_updates": 2,
+    "fit_settled": true,
+    "rig_vs_solver_joints_mm": 0.001178389461541107,
+    "overridden": [],
+    "frozen": [],
+    "frozen_root": false,
+    "joint_P1_mm": null,
+    "scenario": "N2",
+    "solver": "puppet",
+    "label": "overhead",
+    "parts": [
+     "footL",
+     "footR"
+    ]
+   }
+  ],
+  "N3": [
+   {
+    "dragged": "RightHandTip",
+    "target_mm_from_start": 460.977129552254,
+    "miss_rig_mm": 0.5784453195920262,
+    "miss_solver_mm": 0.5770326718417668,
+    "pin_rig_max_mm": 0.0,
+    "pin_solver_max_mm": 1.7763873323246307e-12,
+    "pin_rot_rig_max_deg": 0.0,
+    "n_pins": 8,
+    "n_rot_pins": 3,
+    "free_move_max_mm": 0.0,
+    "free_worst": "hips",
+    "head_mm": 0.0,
+    "chest_mm": 0.0,
+    "hips_mm": 0.0,
+    "other_hand_mm": 0.0,
+    "foot_L_mm": 0.0,
+    "foot_R_mm": 0.0,
+    "body_move_mm": 0.0,
+    "ms_solve_median": 12.36990001052618,
+    "ms_solve_max": 21.112900009029545,
+    "ms_step_median": 15.304599997762125,
+    "ms_step_max": 24.066599988145754,
+    "ms_write_median": 1.3420000032056123,
+    "ms_update_median": 1.5003000007709488,
+    "stage_max": 1,
+    "limits": {
+     "at_limit": [],
+     "max_fraction": 0.463,
+     "top": [
+      [
+       "farm_R",
+       0.463
+      ],
+      [
+       "hand_R",
+       0.33
+      ],
+      [
+       "uarm_R",
+       0.092
+      ]
+     ],
+     "n_limited": 19
+    },
+    "fit_updates": 2,
+    "fit_settled": true,
+    "rig_vs_solver_joints_mm": 0.0015419975462097342,
+    "overridden": [],
+    "frozen": [],
+    "frozen_root": false,
+    "joint_P1_mm": null,
+    "scenario": "N3",
+    "solver": "puppet",
+    "label": "fwd350+in300",
+    "parts": [
+     "footL",
+     "footR",
+     "handL"
+    ]
+   }
+  ],
+  "N4": [
+   {
+    "dragged": "HeadTop",
+    "target_mm_from_start": 199.99970667560171,
+    "miss_rig_mm": 35.214484233349324,
+    "miss_solver_mm": 35.21443915588867,
+    "pin_rig_max_mm": 0.35188547440788803,
+    "pin_solver_max_mm": 0.351897093593214,
+    "pin_rot_rig_max_deg": 0.0,
+    "n_pins": 1,
+    "n_rot_pins": 1,
+    "free_move_max_mm": 98.91612480703768,
+    "free_worst": "neck",
+    "head_mm": 191.68288417218233,
+    "chest_mm": 43.865351566692595,
+    "hips_mm": 0.35188547440788803,
+    "other_hand_mm": 8.090746571330246,
+    "foot_L_mm": 0.3368464732924284,
+    "foot_R_mm": 0.3368175745787798,
+    "body_move_mm": 0.35188547440788803,
+    "ms_solve_median": 34.53159999480704,
+    "ms_solve_max": 57.58870000136085,
+    "ms_step_median": 37.75139999925159,
+    "ms_step_max": 60.86359998153057,
+    "ms_write_median": 1.4685500063933432,
+    "ms_update_median": 1.687700001639314,
+    "stage_max": 4,
+    "limits": {
+     "at_limit": [],
+     "max_fraction": 0.257,
+     "top": [
+      [
+       "spine1",
+       0.257
+      ],
+      [
+       "spine2",
+       0.256
+      ],
+      [
+       "spine3",
+       0.256
+      ]
+     ],
+     "n_limited": 19
+    },
+    "fit_updates": 4,
+    "fit_settled": true,
+    "rig_vs_solver_joints_mm": 0.00778468845405076,
+    "overridden": [],
+    "frozen": [],
+    "frozen_root": false,
+    "joint_P1_mm": null,
+    "scenario": "N4",
+    "solver": "puppet",
+    "label": "head top fwd200",
+    "parts": [
+     "hips"
+    ]
+   }
+  ],
+  "N5": [
+   {
+    "dragged": "LeftFoot",
+    "target_mm_from_start": 424.2642764490737,
+    "miss_rig_mm": 0.7509809572669763,
+    "miss_solver_mm": 0.7507830723150873,
+    "pin_rig_max_mm": 0.0,
+    "pin_solver_max_mm": 0.0,
+    "pin_rot_rig_max_deg": 0.0,
+    "n_pins": 0,
+    "n_rot_pins": 0,
+    "free_move_max_mm": 0.0,
+    "free_worst": "hips",
+    "head_mm": 0.0,
+    "chest_mm": 0.0,
+    "hips_mm": 0.0,
+    "other_hand_mm": 0.0,
+    "foot_L_mm": 423.89295528833793,
+    "foot_R_mm": 0.0,
+    "body_move_mm": 0.0,
+    "ms_solve_median": 4.170949992840178,
+    "ms_solve_max": 10.100600004079752,
+    "ms_step_median": 6.877800005895551,
+    "ms_step_max": 13.291999988723546,
+    "ms_write_median": 1.3007499946979806,
+    "ms_update_median": 1.3108999992255121,
+    "stage_max": 1,
+    "limits": {
+     "at_limit": [],
+     "max_fraction": 0.6,
+     "top": [
+      [
+       "thigh_L",
+       0.6
+      ],
+      [
+       "shin_L",
+       0.563
+      ],
+      [
+       "spine1",
+       0.0
+      ]
+     ],
+     "n_limited": 19
+    },
+    "fit_updates": 2,
+    "fit_settled": true,
+    "rig_vs_solver_joints_mm": 0.0010950984517562766,
+    "overridden": [],
+    "frozen": [],
+    "frozen_root": false,
+    "joint_P1_mm": null,
+    "scenario": "N5",
+    "solver": "puppet",
+    "label": "kick fwd300+up300",
+    "parts": []
+   }
+  ],
+  "N6": [
+   {
+    "dragged": "Spine2",
+    "target_mm_from_start": 144.22175901161145,
+    "miss_rig_mm": 1.8994734755631637,
+    "miss_solver_mm": 1.8993976756960604,
+    "pin_rig_max_mm": 0.0047944949267521055,
+    "pin_solver_max_mm": 0.0036813392487976874,
+    "pin_rot_rig_max_deg": 0.0,
+    "n_pins": 6,
+    "n_rot_pins": 2,
+    "free_move_max_mm": 142.9111131517355,
+    "free_worst": "clav_L",
+    "head_mm": 111.89668070518144,
+    "chest_mm": 142.9107131054376,
+    "hips_mm": 142.91071388525447,
+    "other_hand_mm": 17.1574315355115,
+    "foot_L_mm": 0.0047944949267521055,
+    "foot_R_mm": 0.004340832877919677,
+    "body_move_mm": 142.91071388525447,
+    "ms_solve_median": 20.172199998341966,
+    "ms_solve_max": 23.109200003091246,
+    "ms_step_median": 23.260949994437397,
+    "ms_step_max": 26.693299994803965,
+    "ms_write_median": 1.4518000025418587,
+    "ms_update_median": 1.6243999998550862,
+    "stage_max": 4,
+    "limits": {
+     "at_limit": [],
+     "max_fraction": 0.351,
+     "top": [
+      [
+       "clav_L",
+       0.351
+      ],
+      [
+       "clav_R",
+       0.351
+      ],
+      [
+       "shin_L",
+       0.293
+      ]
+     ],
+     "n_limited": 19
+    },
+    "fit_updates": 3,
+    "fit_settled": true,
+    "rig_vs_solver_joints_mm": 0.004989619469043546,
+    "overridden": [],
+    "frozen": [],
+    "frozen_root": false,
+    "joint_P1_mm": null,
+    "scenario": "N6",
+    "solver": "puppet",
+    "label": "chest back120+down80",
+    "parts": [
+     "footL",
+     "footR"
+    ]
+   }
+  ],
+  "N7": [
+   {
+    "dragged": "Hips",
+    "target_mm_from_start": 149.99954178898753,
+    "miss_rig_mm": 9.57542776696272,
+    "miss_solver_mm": 9.575353818566976,
+    "pin_rig_max_mm": 0.024003592584600858,
+    "pin_solver_max_mm": 0.023941777236300595,
+    "pin_rot_rig_max_deg": 0.0,
+    "n_pins": 8,
+    "n_rot_pins": 3,
+    "free_move_max_mm": 148.1538608784624,
+    "free_worst": "thigh_R",
+    "head_mm": 53.225082406901144,
+    "chest_mm": 105.45730312374373,
+    "hips_mm": 148.15288656886335,
+    "other_hand_mm": 0.0009700913006447747,
+    "foot_L_mm": 0.024003592584600858,
+    "foot_R_mm": 0.023913077169187252,
+    "body_move_mm": 148.15288656886335,
+    "ms_solve_median": 34.40369999589166,
+    "ms_solve_max": 83.67620001081377,
+    "ms_step_median": 37.63429998798529,
+    "ms_step_max": 86.83790000213776,
+    "ms_write_median": 1.4942999987397343,
+    "ms_update_median": 1.6973000019788742,
+    "stage_max": 4,
+    "limits": {
+     "at_limit": [],
+     "max_fraction": 0.714,
+     "top": [
+      [
+       "shin_L",
+       0.714
+      ],
+      [
+       "shin_R",
+       0.714
+      ],
+      [
+       "farm_R",
+       0.446
+      ]
+     ],
+     "n_limited": 19
+    },
+    "fit_updates": 4,
+    "fit_settled": true,
+    "rig_vs_solver_joints_mm": 0.0013504687587075003,
+    "overridden": [],
+    "frozen": [],
+    "frozen_root": false,
+    "joint_P1_mm": null,
+    "scenario": "N7",
+    "solver": "puppet",
+    "label": "hips back150",
+    "parts": [
+     "footL",
+     "footR",
+     "handR"
+    ]
+   }
+  ],
+  "N8": [
+   {
+    "dragged": "Hips",
+    "target_mm_from_start": 150.00045821040095,
+    "miss_rig_mm": 17.103541971300196,
+    "miss_solver_mm": 17.10354861032709,
+    "pin_rig_max_mm": 0.1706891841194398,
+    "pin_solver_max_mm": 0.17064006446501756,
+    "pin_rot_rig_max_deg": 0.0,
+    "n_pins": 1,
+    "n_rot_pins": 1,
+    "free_move_max_mm": 145.6493438877852,
+    "free_worst": "thigh_L",
+    "head_mm": 0.1706891841194398,
+    "chest_mm": 95.07977097365922,
+    "hips_mm": 145.64628100711013,
+    "other_hand_mm": 7.644459626481301,
+    "foot_L_mm": 31.16942192915871,
+    "foot_R_mm": 31.1693473531695,
+    "body_move_mm": 145.64628100711013,
+    "ms_solve_median": 23.781600000802428,
+    "ms_solve_max": 46.00859999482054,
+    "ms_step_median": 27.116049997857772,
+    "ms_step_max": 49.44620000605937,
+    "ms_write_median": 1.4933000056771562,
+    "ms_update_median": 1.6871999978320673,
+    "stage_max": 4,
+    "limits": {
+     "at_limit": [],
+     "max_fraction": 0.583,
+     "top": [
+      [
+       "head",
+       0.583
+      ],
+      [
+       "shin_L",
+       0.306
+      ],
+      [
+       "shin_R",
+       0.306
+      ]
+     ],
+     "n_limited": 19
+    },
+    "fit_updates": 4,
+    "fit_settled": true,
+    "rig_vs_solver_joints_mm": 0.0019162233521275865,
+    "overridden": [],
+    "frozen": [],
+    "frozen_root": false,
+    "joint_P1_mm": null,
+    "scenario": "N8",
+    "solver": "puppet",
+    "label": "hips fwd150",
+    "parts": [
+     "head"
+    ]
+   }
+  ],
+  "N9": [
+   {
+    "dragged": "LeftHandTip",
+    "target_mm_from_start": 1271.7637245962037,
+    "miss_rig_mm": 0.08874505886990715,
+    "miss_solver_mm": 0.08933076862139748,
+    "pin_rig_max_mm": 0.0011933030006600275,
+    "pin_solver_max_mm": 0.04774918335174112,
+    "pin_rot_rig_max_deg": 0.0,
+    "n_pins": 6,
+    "n_rot_pins": 2,
+    "free_move_max_mm": 429.9029636760366,
+    "free_worst": "head_end",
+    "head_mm": 429.9029636760366,
+    "chest_mm": 97.81353936970514,
+    "hips_mm": 125.10992393551714,
+    "other_hand_mm": 147.9398391132347,
+    "foot_L_mm": 0.0009304057018785098,
+    "foot_R_mm": 0.0011076084336130697,
+    "body_move_mm": 125.10992393551714,
+    "ms_solve_median": 20.08709999790881,
+    "ms_solve_max": 76.97160000680014,
+    "ms_step_median": 23.088900008588098,
+    "ms_step_max": 80.43240000552032,
+    "ms_write_median": 1.3851500043529086,
+    "ms_update_median": 1.6656500010867603,
+    "stage_max": 4,
+    "limits": {
+     "at_limit": [
+      "clav_R"
+     ],
+     "max_fraction": 1.0,
+     "top": [
+      [
+       "clav_R",
+       1.0
+      ],
+      [
+       "spine1",
+       0.944
+      ],
+      [
+       "spine2",
+       0.944
+      ]
+     ],
+     "n_limited": 19
+    },
+    "fit_updates": 3,
+    "fit_settled": true,
+    "rig_vs_solver_joints_mm": 0.0017296980782643089,
+    "overridden": [],
+    "frozen": [],
+    "frozen_root": false,
+    "joint_P1_mm": null,
+    "scenario": "N9",
+    "solver": "puppet",
+    "label": "L hand to R knee",
+    "parts": [
+     "footL",
+     "footR"
+    ]
+   }
+  ],
+  "N10": [
+   {
+    "dragged": "Hips",
+    "target_mm_from_start": 300.00005960499476,
+    "miss_rig_mm": 2.462844737583908,
+    "miss_solver_mm": 2.4629360603909145,
+    "pin_rig_max_mm": 0.0,
+    "pin_solver_max_mm": 0.0,
+    "pin_rot_rig_max_deg": 0.0,
+    "n_pins": 0,
+    "n_rot_pins": 0,
+    "free_move_max_mm": 298.77376766854655,
+    "free_worst": "foot_R",
+    "head_mm": 297.39485320951144,
+    "chest_mm": 297.48485699084534,
+    "hips_mm": 297.53738779292235,
+    "other_hand_mm": 52.25612037642837,
+    "foot_L_mm": 298.7736656541536,
+    "foot_R_mm": 298.77376766854655,
+    "body_move_mm": 297.53738779292235,
+    "ms_solve_median": 12.72630000312347,
+    "ms_solve_max": 49.71990000922233,
+    "ms_step_median": 16.060600006312598,
+    "ms_step_max": 53.09920001309365,
+    "ms_write_median": 1.4545999947586097,
+    "ms_update_median": 1.69830000231741,
+    "stage_max": 4,
+    "limits": {
+     "at_limit": [],
+     "max_fraction": 0.853,
+     "top": [
+      [
+       "clav_L",
+       0.853
+      ],
+      [
+       "clav_R",
+       0.853
+      ],
+      [
+       "shin_L",
+       0.225
+      ]
+     ],
+     "n_limited": 19
+    },
+    "fit_updates": 3,
+    "fit_settled": true,
+    "rig_vs_solver_joints_mm": 0.005200425971448653,
+    "overridden": [],
+    "frozen": [],
+    "frozen_root": false,
+    "joint_P1_mm": null,
+    "scenario": "N10",
+    "solver": "puppet",
+    "label": "hips down300",
+    "parts": []
+   }
+  ]
+ }
+}

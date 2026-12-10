@@ -1,0 +1,41 @@
+{
+ "kind": "rigify",
+ "code": "<work>/window/v5_7/code",
+ "cases": {
+  "1 pose after Remove baked keys": {
+   "frame1_worst_joint_mm": 0.0,
+   "frame12_worst_joint_mm": 0.0,
+   "worst_joint": "hips"
+  },
+  "2 bake when leaving (method = Add holders)": {
+   "first_leave": {
+    "ms": 1865,
+    "keys_added": 2146,
+    "bake_record": true,
+    "holders": [],
+    "message": "baked on leaving: 24 frames, 648 keys",
+    "last_bake_frames": 24
+   },
+   "second_leave_no_change": {
+    "ms": 1868,
+    "keys": 2160,
+    "message": "baked on leaving: 24 frames, 648 keys"
+   },
+   "ticks_while_off_ms": 0.3,
+   "undo_to_before": 90,
+   "bake_record_after_undo": true
+  },
+  "3 holders present, then leave": {
+   "holders_before": [],
+   "holders_after": [],
+   "baked": true,
+   "ms": 1908,
+   "message": "baked on leaving: 24 frames, 648 keys"
+  },
+  "4 open-ended pin, 200-frame action, leave": {
+   "ms_blocking": 19235,
+   "frames": 200,
+   "message": "baked on leaving: 200 frames, 6600 keys"
+  }
+ }
+}

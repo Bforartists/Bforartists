@@ -1,0 +1,70 @@
+{
+ "kind": "rigify",
+ "cases": {
+  "ranges after on at 10, off at 21": {
+   "ranges": [
+    [
+     10,
+     20
+    ]
+   ],
+   "prop_keys": [
+    [
+     9.0,
+     0.0
+    ],
+    [
+     10.0,
+     1.0
+    ],
+    [
+     20.0,
+     1.0
+    ],
+    [
+     21.0,
+     0.0
+    ]
+   ],
+   "slide_before_max_10_20": 241.39901857325444,
+   "slide_before_by_frame": {
+    "10": 0.0,
+    "15": 119.6,
+    "20": 241.4,
+    "21": 263.3,
+    "25": 335.1
+   }
+  },
+  "BAKE": {
+   "used": [
+    "BAKE"
+   ],
+   "ms": 895.266299998184,
+   "frames": 11,
+   "slide_10_20_max": 0.05516625014841641,
+   "slide_outside_range_max": null,
+   "hand_frame_to_frame_at_end_mm": 22.095954929024167,
+   "message": [
+    "hand_R: baked (11 frames, step 1)"
+   ]
+  },
+  "HOLDERS": {
+   "not_possible": [
+    "hand_R: no holder: a generated (Rigify) control rig: use the rig's IK or bake, or tick Allow on generated rigs"
+   ]
+  },
+  "AUTO": {
+   "used": [
+    "BAKE"
+   ],
+   "ms": 885.353199999372,
+   "frames": 11,
+   "slide_10_20_max": 0.049744754220422314,
+   "slide_outside_range_max": null,
+   "hand_frame_to_frame_at_end_mm": 22.11642460974528,
+   "message": [
+    "hand_R: baked (11 frames, step 1)"
+   ]
+  }
+ }
+}

@@ -1,0 +1,134 @@
+{
+ "kind": "rigify",
+ "ver": "v52",
+ "code": "<work>/kit/v5_2/code",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "31f37eba15154cb8",
+ "solver_sha": "692d2b06a4920d99",
+ "hipson": [
+  {
+   "where": "in reach",
+   "base": "feet pinned",
+   "kind": "loc",
+   "toggle_frame_mm": 4.98,
+   "joint": "shin_L",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "in reach",
+   "base": "feet pinned",
+   "kind": "both",
+   "toggle_frame_mm": 0.29,
+   "joint": "hand_end_L",
+   "after": [
+    0.16
+   ]
+  },
+  {
+   "where": "in reach",
+   "base": "feet pinned",
+   "kind": "rot",
+   "toggle_frame_mm": 0.3,
+   "joint": "hand_end_L",
+   "after": [
+    0.17
+   ]
+  },
+  {
+   "where": "in reach",
+   "base": "nothing pinned",
+   "kind": "loc",
+   "toggle_frame_mm": 1.25,
+   "joint": "spine2",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "in reach",
+   "base": "nothing pinned",
+   "kind": "both",
+   "toggle_frame_mm": 0.28,
+   "joint": "hand_end_L",
+   "after": [
+    0.16
+   ]
+  },
+  {
+   "where": "in reach",
+   "base": "nothing pinned",
+   "kind": "rot",
+   "toggle_frame_mm": 0.29,
+   "joint": "hand_end_L",
+   "after": [
+    0.16
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "feet pinned",
+   "kind": "loc",
+   "toggle_frame_mm": 18.88,
+   "joint": "shin_R",
+   "after": [
+    0.56
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "feet pinned",
+   "kind": "both",
+   "toggle_frame_mm": 0.53,
+   "joint": "shin_R",
+   "after": [
+    0.05
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "feet pinned",
+   "kind": "rot",
+   "toggle_frame_mm": 0.5,
+   "joint": "shin_R",
+   "after": [
+    0.08
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "nothing pinned",
+   "kind": "loc",
+   "toggle_frame_mm": 8.21,
+   "joint": "uarm_R",
+   "after": [
+    0.61
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "nothing pinned",
+   "kind": "both",
+   "toggle_frame_mm": 0.21,
+   "joint": "hand_R",
+   "after": [
+    0.3
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "nothing pinned",
+   "kind": "rot",
+   "toggle_frame_mm": 0.22,
+   "joint": "hand_end_L",
+   "after": [
+    0.3
+   ]
+  }
+ ],
+ "seconds": {
+  "hips": 13.5
+ }
+}

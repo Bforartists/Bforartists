@@ -1,0 +1,34 @@
+{
+ "code": "<work>/puppet-round/v3_kit/code",
+ "map": "T.json",
+ "test": "twist",
+ "opt": {},
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+ "rows": [
+  {
+   "start": "arm_roll30_elbow60",
+   "read_error_mm": 137.00803049984057,
+   "read_error_joint": "hand_end_R",
+   "hand_miss_mm": 28.261362580586816,
+   "foot_miss_mm": 0.5935915412259941,
+   "foot_pinned_mm": 0.0032428433187305927
+  },
+  {
+   "start": "leg_roll30_knee60",
+   "read_error_mm": 245.29637035011888,
+   "read_error_joint": "toe_end_L",
+   "hand_miss_mm": 20.61322643835551,
+   "foot_miss_mm": 2.5332822701088715,
+   "foot_pinned_mm": 0.002087067114189267
+  },
+  {
+   "start": "arm_roll-45_elbow90",
+   "read_error_mm": 242.900574598151,
+   "read_error_joint": "hand_end_R",
+   "hand_miss_mm": 25.903979291710456,
+   "foot_miss_mm": 0.5935915412259941,
+   "foot_pinned_mm": 0.0032428433187305927
+  }
+ ]
+}

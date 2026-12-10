@@ -1,0 +1,90 @@
+[
+ {
+  "turned": [
+   "neck z +20 deg"
+  ],
+  "read_vs_rig_mm": 0.0,
+  "worst_joint": "head_end",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "head x +15 deg"
+  ],
+  "read_vs_rig_mm": 0.0,
+  "worst_joint": "hpaw_end_R",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "fel_L x -35 deg"
+  ],
+  "read_vs_rig_mm": 110.41,
+  "worst_joint": "fpaw_end_L",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "fel_L x +35 deg"
+  ],
+  "read_vs_rig_mm": 0.0,
+  "worst_joint": "fpaw_end_L",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "fel_L z +20 deg"
+  ],
+  "read_vs_rig_mm": 121.58,
+  "worst_joint": "fpaw_end_L",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "hknee_L x +30 deg"
+  ],
+  "read_vs_rig_mm": 0.0,
+  "worst_joint": "hpaw_end_L",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "hknee_L x -30 deg"
+  ],
+  "read_vs_rig_mm": 0.0,
+  "worst_joint": "hpaw_L",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "tail2 x +25 deg"
+  ],
+  "read_vs_rig_mm": 0.0,
+  "worst_joint": "tail_end",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "hips z +8 deg"
+  ],
+  "read_vs_rig_mm": 0.0,
+  "worst_joint": "hhock_R",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "neck z +20 deg",
+   "head x +15 deg",
+   "fel_L x -35 deg",
+   "fel_L x +35 deg",
+   "fel_L z +20 deg",
+   "hknee_L x +30 deg",
+   "hknee_L x -30 deg",
+   "tail2 x +25 deg",
+   "hips z +8 deg"
+  ],
+  "read_vs_rig_mm": 121.58,
+  "worst_joint": "fpaw_end_L",
+  "unclamped_vs_rig_mm": 0.0
+ }
+]

@@ -1,0 +1,58 @@
+{
+ "holds_after_toggle": {
+  "foot_L": "IK"
+ },
+ "hold_state": "held",
+ "report": [
+  "foot_L: held by the rig's IK control foot_ik.L (two keys per range)"
+ ],
+ "slide_in_range_mm": 0.051,
+ "outside_change_mm": 0.002,
+ "end_steps": [
+  0.0,
+  20.6,
+  46.3,
+  49.0,
+  28.6,
+  10.5,
+  9.9
+ ],
+ "end_anim_steps": [
+  11.6,
+  11.6,
+  11.5,
+  11.2,
+  10.9,
+  10.5,
+  9.9
+ ],
+ "start_steps": [
+  0.8,
+  3.4,
+  5.6,
+  5.2,
+  2.3,
+  0.0
+ ],
+ "start_anim_steps": [
+  0.8,
+  2.2,
+  3.6,
+  4.8,
+  6.0,
+  7.0
+ ],
+ "keys_written": 40,
+ "state_after_plant_moved": "stale",
+ "after_remove_curves_differing": 0,
+ "fk_case": {
+  "holds": [],
+  "offer": {
+   "word": "leg",
+   "limb": "leg_L",
+   "blocked": "a generated (Rigify) control rig: use the rig's IK or bake",
+   "kind": "fk",
+   "frame": 6
+  }
+ }
+}

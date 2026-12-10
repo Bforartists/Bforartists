@@ -1,0 +1,629 @@
+{
+ "touch": {
+  "file": "touch_rig_touch.json",
+  "leaves": 5949,
+  "differing": 3662,
+  "only_a": 0,
+  "only_b": 0,
+  "top": [
+   [
+    "/rows[318]/sweep/mesh_mm_by_frame/7",
+    2590.026,
+    0.0
+   ],
+   [
+    "/rows[318]/sweep/mesh_mm_by_frame/15",
+    2590.026,
+    0.0
+   ],
+   [
+    "/rows[318]/sweep/mesh_mm_max_over_frames",
+    2590.0259,
+    0.0
+   ],
+   [
+    "/rows[318]/sweep/mesh_mm_by_frame/6",
+    2584.076,
+    0.0
+   ],
+   [
+    "/rows[318]/sweep/mesh_mm_by_frame/16",
+    2584.076,
+    0.0
+   ],
+   [
+    "/rows[316]/sweep/mesh_mm_by_frame/7",
+    2499.697,
+    0.0
+   ],
+   [
+    "/rows[316]/sweep/mesh_mm_max_over_frames",
+    2499.6966,
+    0.0
+   ],
+   [
+    "/rows[316]/sweep/mesh_mm_by_frame/15",
+    2499.696,
+    0.0
+   ]
+  ]
+ },
+ "pinned": {
+  "file": "pinned_rig_pinned.json",
+  "leaves": 4142,
+  "differing": 2045,
+  "only_a": 0,
+  "only_b": 0,
+  "top": [
+   [
+    "/rows[469]/pinned_first_joint_moved_mm_max",
+    221.3762,
+    0.2133
+   ],
+   [
+    "/rows[469]/pinned_joints_moved_mm_max",
+    221.3762,
+    0.2133
+   ],
+   [
+    "/rows[472]/pinned_joints_moved_mm_max",
+    221.1678,
+    0.0052
+   ],
+   [
+    "/rows[472]/pinned_first_joint_moved_mm_max",
+    221.1675,
+    0.0052
+   ],
+   [
+    "/rows[473]/pinned_joints_moved_mm_max",
+    221.3787,
+    0.2256
+   ],
+   [
+    "/rows[473]/pinned_first_joint_moved_mm_max",
+    221.3787,
+    0.2256
+   ],
+   [
+    "/hand/pinned_all_joints_moved_mm_max",
+    221.1678,
+    3.5948
+   ],
+   [
+    "/rows[468]/pinned_joints_moved_mm_max",
+    221.1677,
+    3.5948
+   ]
+  ]
+ },
+ "keep": {
+  "file": "keep_rig_keep.json",
+  "leaves": 44,
+  "differing": 23,
+  "only_a": 0,
+  "only_b": 0,
+  "top": [
+   [
+    "/cases/keys made by the puppet (FK)/frame16_pinned_limb_joints_mm",
+    3.0667,
+    4.9019
+   ],
+   [
+    "/cases/keys made by the puppet (FK)/frame5_pinned_limb_joints_mm",
+    2.7409,
+    3.465
+   ],
+   [
+    "/cases/keys made with the rig's own controls (FK)/frame16_pinned_limb_joints_mm",
+    3.8559,
+    4.5363
+   ],
+   [
+    "/cases/keys made with the rig's own controls (FK)/frame5_pinned_limb_joints_mm",
+    3.3578,
+    3.7817
+   ],
+   [
+    "/cases/keys made by the puppet (FK)/frame5_mesh_mm",
+    43.4103,
+    43.2463
+   ],
+   [
+    "/cases/keys made by the puppet (FK)/frame5_all_joints_mm",
+    42.704,
+    42.5522
+   ],
+   [
+    "/cases/keys made with the rig's own controls (FK)/frame16_mesh_mm",
+    49.6524,
+    49.7568
+   ],
+   [
+    "/cases/keys made with the rig's own controls (FK)/frame16_all_joints_mm",
+    46.5065,
+    46.4077
+   ]
+  ]
+ },
+ "memory": {
+  "file": "memory_rig_memory.json",
+  "leaves": 27,
+  "differing": 26,
+  "only_a": 0,
+  "only_b": 0,
+  "top": [
+   [
+    "/worst_mesh_mm",
+    213.4414,
+    0.0
+   ],
+   [
+    "/rows[3]/mesh_moved_mm",
+    213.4414,
+    0.0
+   ],
+   [
+    "/worst_rig_mm",
+    213.4413,
+    0.0
+   ],
+   [
+    "/rows[3]/rig_moved_mm",
+    213.4413,
+    0.0
+   ],
+   [
+    "/rows[5]/rig_moved_mm",
+    42.2381,
+    0.0
+   ],
+   [
+    "/rows[5]/mesh_moved_mm",
+    42.2381,
+    0.0
+   ],
+   [
+    "/rows[8]/rig_moved_mm",
+    5.5352,
+    0.0
+   ],
+   [
+    "/rows[8]/mesh_moved_mm",
+    5.5351,
+    0.0
+   ]
+  ]
+ },
+ "touchkeys": {
+  "file": "touchkeys_touchkeys.json",
+  "leaves": 328,
+  "differing": 227,
+  "only_a": 0,
+  "only_b": 0,
+  "top": [
+   [
+    "/worst_mesh_mm",
+    1380.2303,
+    0.0
+   ],
+   [
+    "/rows[26]/mesh_mm_max_over_frames",
+    1380.2303,
+    0.0
+   ],
+   [
+    "/rows[19]/mesh_mm_max_over_frames",
+    1203.4877,
+    0.0
+   ],
+   [
+    "/rows[31]/mesh_mm_max_over_frames",
+    1203.4875,
+    0.0
+   ],
+   [
+    "/rows[14]/mesh_mm_max_over_frames",
+    1203.3232,
+    0.0
+   ],
+   [
+    "/rows[18]/mesh_mm_max_over_frames",
+    1203.2649,
+    0.0
+   ],
+   [
+    "/rows[17]/mesh_mm_max_over_frames",
+    1203.2646,
+    0.0
+   ],
+   [
+    "/rows[13]/mesh_mm_max_over_frames",
+    1202.6067,
+    0.0
+   ]
+  ]
+ },
+ "dragkeys": {
+  "file": "dragkeys_dragkeys.json",
+  "leaves": 122,
+  "differing": 63,
+  "only_a": 0,
+  "only_b": 0,
+  "top": [
+   [
+    "/rows[18]/mesh_outside_neighbour_keys_mm",
+    355.3043,
+    1.4881
+   ],
+   [
+    "/worst_outside_mm",
+    355.3043,
+    104.3004
+   ],
+   [
+    "/rows[1]/mesh_outside_neighbour_keys_mm",
+    167.7934,
+    2.4735
+   ],
+   [
+    "/rows[22]/step_deg_after",
+    176.8695,
+    15.0787
+   ],
+   [
+    "/rows[21]/step_deg_after",
+    171.0187,
+    15.5654
+   ],
+   [
+    "/rows[19]/mesh_outside_neighbour_keys_mm",
+    155.6796,
+    0.9393
+   ],
+   [
+    "/rows[17]/step_deg_after",
+    174.4895,
+    20.7141
+   ],
+   [
+    "/worst_step_growth_deg",
+    161.8695,
+    8.6209
+   ]
+  ]
+ },
+ "repeat": {
+  "file": "repeat_repeat.json",
+  "leaves": 110,
+  "differing": 82,
+  "only_a": 0,
+  "only_b": 0,
+  "top": [
+   [
+    "/rows[2]/after/10/mesh_mm_max_over_frames",
+    1220.4525,
+    0.0
+   ],
+   [
+    "/rows[2]/after/50/mesh_mm_max_over_frames",
+    1220.4524,
+    0.0
+   ],
+   [
+    "/rows[3]/after/10/mesh_mm_max_over_frames",
+    1203.2647,
+    0.0
+   ],
+   [
+    "/rows[3]/after/1/mesh_mm_max_over_frames",
+    1203.2646,
+    0.0
+   ],
+   [
+    "/rows[3]/after/50/mesh_mm_max_over_frames",
+    1203.2646,
+    0.0
+   ],
+   [
+    "/rows[1]/after/10/mesh_mm_max_over_frames",
+    1202.6069,
+    0.0
+   ],
+   [
+    "/rows[1]/after/50/mesh_mm_max_over_frames",
+    1202.6069,
+    0.0
+   ],
+   [
+    "/rows[1]/after/1/mesh_mm_max_over_frames",
+    1202.6067,
+    0.0
+   ]
+  ]
+ },
+ "fit": {
+  "file": "t1_t2_fit_shift_mesh.json",
+  "leaves": 1993,
+  "differing": 728,
+  "only_a": 0,
+  "only_b": 0,
+  "top": [
+   [
+    "/ik/off/rows[13]/fit_warm/updates_run",
+    10.0,
+    2.0
+   ],
+   [
+    "/ik/off/rows[8]/fit_warm/updates_run",
+    8.0,
+    2.0
+   ],
+   [
+    "/ik/off/rows[13]/fit_cold/updates_run",
+    10.0,
+    5.0
+   ],
+   [
+    "/ik/off/rows[0]/fit_cold/updates_run",
+    9.0,
+    4.0
+   ],
+   [
+    "/ik/off/rows[2]/fit_cold/updates_run",
+    7.0,
+    4.0
+   ],
+   [
+    "/ik/off/rows[0]/fit_warm/updates_run",
+    3.0,
+    5.0
+   ],
+   [
+    "/ik/off/rows[12]/fit_warm/updates_run",
+    3.0,
+    2.0
+   ],
+   [
+    "/ik/off/rows[6]/fit_cold/updates_run",
+    4.0,
+    3.0
+   ]
+  ]
+ },
+ "hold": {
+  "file": "t4_foot_hold.json",
+  "leaves": 320,
+  "differing": 145,
+  "only_a": 0,
+  "only_b": 0,
+  "top": [
+   [
+    "/ik/found/retime_B_to_30/parts/toe_L/pos_mm_at_frame",
+    30.0,
+    25.0
+   ],
+   [
+    "/ik/found/retime_B_to_30/parts/toe_R/pos_mm_at_frame",
+    27.0,
+    30.0
+   ],
+   [
+    "/ik/off/retime_B_to_30/parts/toe_L/pos_mm_at_frame",
+    24.0,
+    26.0
+   ],
+   [
+    "/ik/found/slip/parts/toe_L/pos_mm_at_frame",
+    20.0,
+    18.0
+   ],
+   [
+    "/ik/off/slip/parts/toe_L/pos_mm_at_frame",
+    17.0,
+    18.0
+   ],
+   [
+    "/ik/found/slip/parts/toe_R/pos_mm_at_frame",
+    19.0,
+    20.0
+   ],
+   [
+    "/ik/off/slip/parts/toe_R/pos_mm_at_frame",
+    19.0,
+    18.0
+   ],
+   [
+    "/fk/generated_keys/slip/profile_pos_mm[4]",
+    0.002,
+    0.01
+   ]
+  ]
+ },
+ "roundtrip": {
+  "file": "t3_roundtrip.json",
+  "leaves": 375,
+  "differing": 134,
+  "only_a": 0,
+  "only_b": 0,
+  "top": [
+   [
+    "/ik_stretch_off/rows[2]/touch_all_joints_worst/legacy[0]",
+    181.1294,
+    181.1693
+   ],
+   [
+    "/ik_stretch_off/rows[4]/after_reload/readback_vs_solved/dist_mm/max",
+    0.0235,
+    0.0046
+   ],
+   [
+    "/ik_stretch_off/rows[4]/readback_vs_solved/dist_mm/max",
+    0.0235,
+    0.0046
+   ],
+   [
+    "/fk/rows[1]/after_reload/readback_vs_solved/dist_mm/max",
+    0.0009,
+    0.0108
+   ],
+   [
+    "/fk/rows[1]/readback_vs_solved/dist_mm/max",
+    0.0009,
+    0.0108
+   ],
+   [
+    "/fk/rows[1]/touch_all_joints_worst/legacy[0]",
+    531.9557,
+    531.9637
+   ],
+   [
+    "/ik_stretch_off/rows[0]/touch_all_joints_worst/legacy[0]",
+    385.9603,
+    385.9681
+   ],
+   [
+    "/ik_stretch_found/rows[2]/touch_all_joints_worst/legacy[0]",
+    184.0514,
+    184.058
+   ]
+  ]
+ },
+ "quatkeys": {
+  "file": "quatkeys_quatkeys.json",
+  "leaves": 192,
+  "differing": 84,
+  "only_a": 0,
+  "only_b": 0,
+  "top": [
+   [
+    "/rows[16]/tool_vs_hand_key_mm",
+    1219.1405,
+    0.0019
+   ],
+   [
+    "/rows[10]/tool_vs_hand_key_mm",
+    1207.5741,
+    0.0012
+   ],
+   [
+    "/rows[11]/tool_vs_hand_key_mm",
+    1191.3256,
+    0.002
+   ],
+   [
+    "/rows[10]/tool_vs_before_far_frames_mm",
+    1223.5214,
+    36.2767
+   ],
+   [
+    "/rows[8]/tool_vs_hand_key_mm",
+    1178.438,
+    0.001
+   ],
+   [
+    "/rows[5]/tool_vs_hand_key_mm",
+    1173.6332,
+    0.0017
+   ],
+   [
+    "/rows[16]/tool_vs_before_far_frames_mm",
+    1186.955,
+    40.9225
+   ],
+   [
+    "/rows[19]/tool_vs_hand_key_mm",
+    1135.0079,
+    0.0011
+   ]
+  ]
+ },
+ "smalldrag": {
+  "file": "smalldrag_smalldrag.json",
+  "leaves": 120,
+  "differing": 89,
+  "only_a": 0,
+  "only_b": 0,
+  "top": [
+   [
+    "/rows[15]/keys_added",
+    227.0,
+    0.0
+   ],
+   [
+    "/rows[26]/keys_added",
+    227.0,
+    0.0
+   ],
+   [
+    "/rows[6]/keys_added",
+    227.0,
+    0.0
+   ],
+   [
+    "/rows[16]/keys_added",
+    227.0,
+    0.0
+   ],
+   [
+    "/rows[0]/keys_added",
+    227.0,
+    0.0
+   ],
+   [
+    "/rows[21]/keys_added",
+    227.0,
+    0.0
+   ],
+   [
+    "/rows[25]/keys_added",
+    227.0,
+    0.0
+   ],
+   [
+    "/rows[1]/keys_added",
+    227.0,
+    0.0
+   ]
+  ]
+ },
+ "newcurve": {
+  "file": "newcurve_newcurve.json",
+  "leaves": 8,
+  "differing": 6,
+  "only_a": 0,
+  "only_b": 0,
+  "top": [
+   [
+    "/rows[0]/keys_added",
+    197.0,
+    414.0
+   ],
+   [
+    "/rows[1]/keys_added",
+    197.0,
+    414.0
+   ],
+   [
+    "/rows[1]/mesh_change_at_or_beyond_neighbour_keys_mm",
+    61.747,
+    0.0
+   ],
+   [
+    "/rows[0]/mesh_change_at_or_beyond_neighbour_keys_mm",
+    61.747,
+    0.0
+   ],
+   [
+    "/rows[0]/mesh_change_between_mm",
+    107.9249,
+    107.9254
+   ],
+   [
+    "/rows[1]/mesh_change_between_mm",
+    107.9249,
+    107.9254
+   ]
+  ]
+ }
+}

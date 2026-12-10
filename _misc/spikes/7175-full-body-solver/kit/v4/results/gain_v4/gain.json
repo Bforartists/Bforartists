@@ -1,0 +1,71 @@
+{
+ "fit_head_turn_axis0": {
+  "joint_max_mm": 0.0008511205207148194,
+  "joint_angle_deg_max": 0.029816702368478772,
+  "head_control_orientation_predicted_vs_evaluated_deg": 0.01596936516446357,
+  "updates": 2
+ },
+ "fit_head_turn_axis1": {
+  "joint_max_mm": 0.000853794238968645,
+  "joint_angle_deg_max": 0.029816702368478772,
+  "head_control_orientation_predicted_vs_evaluated_deg": 0.01596935635488217,
+  "updates": 2
+ },
+ "fit_head_turn_axis2": {
+  "joint_max_mm": 3.8893753199185594,
+  "joint_angle_deg_max": 11.460874291466464,
+  "head_control_orientation_predicted_vs_evaluated_deg": 0.015969359915231716,
+  "updates": 2
+ },
+ "touch_head30_axis0": {
+  "mesh_mm": {
+   "hips": 0.00013495363019763542,
+   "head": 0.00013495363019763542,
+   "hand_R": 0.00013495363019763542,
+   "foot_L": 0.00013495363019763542
+  },
+  "worst": 0.00013495363019763542
+ },
+ "touch_head30_axis1": {
+  "mesh_mm": {
+   "hips": 0.00013495363019763542,
+   "head": 0.00013495363019763542,
+   "hand_R": 0.00013495363019763542,
+   "foot_L": 0.00013495363019763542
+  },
+  "worst": 0.00013495363019763542
+ },
+ "touch_head30_axis2": {
+  "mesh_mm": {
+   "hips": 0.00013495363019763542,
+   "head": 0.00013495363019763542,
+   "hand_R": 0.00013495363019763542,
+   "foot_L": 0.00013495363019763542
+  },
+  "worst": 0.00013495363019763542
+ },
+ "drag_head_axis0_start0": {
+  "head_miss_mm": 9.029967326582405,
+  "feet_moved_mm": 0.022297719479970744
+ },
+ "drag_head_axis0_start30": {
+  "head_miss_mm": 9.029965716090024,
+  "feet_moved_mm": 0.022297719479970744
+ },
+ "drag_head_axis1_start0": {
+  "head_miss_mm": 9.029967326582405,
+  "feet_moved_mm": 0.022297719479970744
+ },
+ "drag_head_axis1_start30": {
+  "head_miss_mm": 9.029967326582405,
+  "feet_moved_mm": 0.022297719479970744
+ },
+ "drag_head_axis2_start0": {
+  "head_miss_mm": 9.029967326582405,
+  "feet_moved_mm": 0.022297719479970744
+ },
+ "drag_head_axis2_start30": {
+  "head_miss_mm": 9.029967326582508,
+  "feet_moved_mm": 0.022297719479970744
+ }
+}

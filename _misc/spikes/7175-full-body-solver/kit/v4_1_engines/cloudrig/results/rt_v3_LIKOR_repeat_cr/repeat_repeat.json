@@ -1,0 +1,194 @@
+{
+ "rows": [
+  {
+   "kind": "euler",
+   "interp": "BEZIER",
+   "control": "FK-Shoulder.L",
+   "frame": 13,
+   "after": {
+    "1": {
+     "mesh_mm_max_over_frames": 1748.8238314309651,
+     "worst_frame": 11,
+     "channel_change_max": 6.283185243606567,
+     "new_curves": 186,
+     "keys_added": 189,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.4959964752197266
+    },
+    "10": {
+     "mesh_mm_max_over_frames": 1748.8241101671929,
+     "worst_frame": 11,
+     "channel_change_max": 6.283185243606567,
+     "new_curves": 186,
+     "keys_added": 189,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.4959964752197266
+    },
+    "50": {
+     "mesh_mm_max_over_frames": 1748.8232861326949,
+     "worst_frame": 11,
+     "channel_change_max": 6.283185243606567,
+     "new_curves": 186,
+     "keys_added": 189,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.4959964752197266
+    }
+   }
+  },
+  {
+   "kind": "quat",
+   "interp": "BEZIER",
+   "control": "FK-UpperArm.L",
+   "frame": 13,
+   "after": {
+    "1": {
+     "mesh_mm_max_over_frames": 279.5320905402361,
+     "worst_frame": 14,
+     "channel_change_max": 0.4999999403953552,
+     "new_curves": 186,
+     "keys_added": 190,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    },
+    "10": {
+     "mesh_mm_max_over_frames": 279.5304790930217,
+     "worst_frame": 14,
+     "channel_change_max": 0.4999999403953552,
+     "new_curves": 186,
+     "keys_added": 190,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    },
+    "50": {
+     "mesh_mm_max_over_frames": 279.5349892912512,
+     "worst_frame": 14,
+     "channel_change_max": 0.4999999403953552,
+     "new_curves": 186,
+     "keys_added": 190,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    }
+   }
+  },
+  {
+   "kind": "axis",
+   "interp": "BEZIER",
+   "control": "FK-UpperArm.L",
+   "frame": 13,
+   "after": {
+    "1": {
+     "mesh_mm_max_over_frames": 953.0102620050344,
+     "worst_frame": 15,
+     "channel_change_max": 1.6231682896614075,
+     "new_curves": 186,
+     "keys_added": 190,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    },
+    "10": {
+     "mesh_mm_max_over_frames": 1287.9400227344172,
+     "worst_frame": 15,
+     "channel_change_max": 1.6231682896614075,
+     "new_curves": 186,
+     "keys_added": 190,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    },
+    "50": {
+     "mesh_mm_max_over_frames": 1341.1079520252601,
+     "worst_frame": 15,
+     "channel_change_max": 1.6231682300567627,
+     "new_curves": 186,
+     "keys_added": 190,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    }
+   }
+  },
+  {
+   "kind": "quat",
+   "interp": "LINEAR",
+   "control": "FK-UpperArm.L",
+   "frame": 13,
+   "after": {
+    "1": {
+     "mesh_mm_max_over_frames": 227.5394797312648,
+     "worst_frame": 15,
+     "channel_change_max": 0.4999999403953552,
+     "new_curves": 186,
+     "keys_added": 190,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    },
+    "10": {
+     "mesh_mm_max_over_frames": 227.54107684683143,
+     "worst_frame": 15,
+     "channel_change_max": 0.4999999403953552,
+     "new_curves": 186,
+     "keys_added": 190,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    },
+    "50": {
+     "mesh_mm_max_over_frames": 227.5440820097464,
+     "worst_frame": 15,
+     "channel_change_max": 0.4999999403953552,
+     "new_curves": 186,
+     "keys_added": 190,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    }
+   }
+  },
+  {
+   "kind": "static",
+   "interp": null,
+   "control": null,
+   "frame": 13,
+   "after": {
+    "1": {
+     "mesh_mm_max_over_frames": 0.004789379018027981,
+     "worst_frame": 1,
+     "channel_change_max": 4.878585286860471e-07,
+     "new_curves": 189,
+     "keys_added": 189,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    },
+    "10": {
+     "mesh_mm_max_over_frames": 0.005699182819355208,
+     "worst_frame": 1,
+     "channel_change_max": 5.084421900392044e-06,
+     "new_curves": 189,
+     "keys_added": 189,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    },
+    "50": {
+     "mesh_mm_max_over_frames": 0.015338130828739041,
+     "worst_frame": 1,
+     "channel_change_max": 2.5735389499459416e-05,
+     "new_curves": 189,
+     "keys_added": 189,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    }
+   }
+  }
+ ],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rig_copy.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/puppet-round/v3_kit/code",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "rig_tests_py_sha256": "b5e3ae0822b93ac729c743cebb698a5ba90f06671d56a68a940067aac378f674",
+  "map": "cloudrig__biped_light__LIKOR.json",
+  "map_sha256": "e7cca522f654c1fbe6e706ca9104da3a72892f4b4ea0fe360a27252e7ee6891f",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

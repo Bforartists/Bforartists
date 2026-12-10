@@ -1,0 +1,407 @@
+{
+ "d_drag": {
+  "joint_moved_mm": 114.96,
+  "keyed_channels": 36,
+  "tip_dist_after_release_frame28": 0.031,
+  "tip_max_15_40_mm": 0.031,
+  "refresh_ms": 669.9,
+  "solved": 30,
+  "max_slice_ms": 30.0,
+  "msgs": [],
+  "counts_before": {
+   "user": 1080,
+   "generated": 1887,
+   "contact": 2
+  },
+  "counts_after": {
+   "user": 1080,
+   "generated": 1785,
+   "contact": 2
+  },
+  "selected_bones": [
+   "t01",
+   "t02",
+   "t03",
+   "t04",
+   "t05",
+   "t06",
+   "t07",
+   "t08",
+   "t09",
+   "t10",
+   "t11",
+   "t12"
+  ],
+  "plant_drift_mm": 0.0
+ },
+ "d_changed_frames_mm": {
+  "15": 0.0,
+  "16": 2.4,
+  "17": 6.3,
+  "18": 10.4,
+  "19": 13.4,
+  "20": 13.8,
+  "21": 10.4,
+  "22": 0.0,
+  "23": 17.5,
+  "24": 40.7,
+  "25": 66.0,
+  "26": 89.5,
+  "27": 107.1,
+  "28": 114.9,
+  "29": 108.3,
+  "30": 88.1,
+  "31": 60.7,
+  "32": 32.7,
+  "33": 11.4,
+  "34": 0.0,
+  "35": 2.2,
+  "36": 2.6,
+  "37": 2.5,
+  "38": 2.5,
+  "39": 2.1,
+  "40": 0.0,
+  "41": 0.5,
+  "42": 0.7,
+  "43": 0.8,
+  "44": 1.0
+ },
+ "d_playback_identical_mm": 0.0,
+ "d_reenter_pin_at_plant_mm": 0.0,
+ "d_first_step_mm": {
+  "28": 0.0173,
+  "20": 0.0,
+  "36": 0.0
+ },
+ "e": [
+  {
+   "i": 0,
+   "side": "rig",
+   "refresh_ms": 686.0,
+   "solved": 30,
+   "tip_max_mm": 0.028,
+   "plant_drift_mm": 0.0,
+   "counts": {
+    "user": 1080,
+    "generated": 1836,
+    "contact": 2
+   },
+   "stale_keys": 0,
+   "undo_series_mm": 0.0,
+   "undo_cache_same": true,
+   "undo_user_keys_same": true,
+   "undo_stale_keys": 0,
+   "undo_handler_status": "checking",
+   "after_undo_refresh": {
+    "clean": true,
+    "solved": null
+   },
+   "redo_user_keys_same_as_edit": true,
+   "redo_stale_before_refresh": 0,
+   "redo_scan_clean": false,
+   "redo_series_vs_post_refresh_mm": 0.0,
+   "redo_tip_max_mm": 0.028,
+   "redo_stale_after": 0,
+   "redo_refresh_solved": 30
+  },
+  {
+   "i": 1,
+   "side": "tool",
+   "refresh_ms": 485.8,
+   "solved": 23,
+   "tip_max_mm": 0.028,
+   "plant_drift_mm": 0.0,
+   "counts": {
+    "user": 1080,
+    "generated": 1734,
+    "contact": 2
+   },
+   "stale_keys": 0,
+   "undo_series_mm": 0.0,
+   "undo_cache_same": true,
+   "undo_user_keys_same": true,
+   "undo_stale_keys": 0,
+   "undo_handler_status": "checking",
+   "after_undo_refresh": {
+    "clean": true,
+    "solved": null
+   },
+   "redo_user_keys_same_as_edit": true,
+   "redo_stale_before_refresh": 0,
+   "redo_scan_clean": false,
+   "redo_series_vs_post_refresh_mm": 0.1442,
+   "redo_tip_max_mm": 0.028,
+   "redo_stale_after": 0,
+   "redo_refresh_solved": 30
+  },
+  {
+   "i": 2,
+   "side": "rig",
+   "refresh_ms": 644.1,
+   "solved": 30,
+   "tip_max_mm": 0.028,
+   "plant_drift_mm": 0.0,
+   "counts": {
+    "user": 1080,
+    "generated": 1734,
+    "contact": 2
+   },
+   "stale_keys": 0,
+   "undo_series_mm": 0.0,
+   "undo_cache_same": true,
+   "undo_user_keys_same": true,
+   "undo_stale_keys": 0,
+   "undo_handler_status": "checking",
+   "after_undo_refresh": {
+    "clean": true,
+    "solved": null
+   },
+   "redo_user_keys_same_as_edit": true,
+   "redo_stale_before_refresh": 0,
+   "redo_scan_clean": false,
+   "redo_series_vs_post_refresh_mm": 0.0,
+   "redo_tip_max_mm": 0.028,
+   "redo_stale_after": 0,
+   "redo_refresh_solved": 30
+  },
+  {
+   "i": 3,
+   "side": "tool",
+   "refresh_ms": 499.3,
+   "solved": 23,
+   "tip_max_mm": 0.028,
+   "plant_drift_mm": 0.0,
+   "counts": {
+    "user": 1080,
+    "generated": 1785,
+    "contact": 2
+   },
+   "stale_keys": 0,
+   "undo_series_mm": 0.0,
+   "undo_cache_same": true,
+   "undo_user_keys_same": true,
+   "undo_stale_keys": 0,
+   "undo_handler_status": "checking",
+   "after_undo_refresh": {
+    "clean": true,
+    "solved": null
+   },
+   "redo_user_keys_same_as_edit": true,
+   "redo_stale_before_refresh": 0,
+   "redo_scan_clean": false,
+   "redo_series_vs_post_refresh_mm": 0.1165,
+   "redo_tip_max_mm": 0.028,
+   "redo_stale_after": 0,
+   "redo_refresh_solved": 30
+  },
+  {
+   "i": 4,
+   "side": "rig",
+   "refresh_ms": 651.4,
+   "solved": 30,
+   "tip_max_mm": 0.028,
+   "plant_drift_mm": 0.0,
+   "counts": {
+    "user": 1080,
+    "generated": 1785,
+    "contact": 2
+   },
+   "stale_keys": 0,
+   "undo_series_mm": 0.0,
+   "undo_cache_same": true,
+   "undo_user_keys_same": true,
+   "undo_stale_keys": 0,
+   "undo_handler_status": "checking",
+   "after_undo_refresh": {
+    "clean": true,
+    "solved": null
+   },
+   "redo_user_keys_same_as_edit": true,
+   "redo_stale_before_refresh": 0,
+   "redo_scan_clean": false,
+   "redo_series_vs_post_refresh_mm": 0.0,
+   "redo_tip_max_mm": 0.028,
+   "redo_stale_after": 0,
+   "redo_refresh_solved": 30
+  },
+  {
+   "i": 5,
+   "side": "tool",
+   "refresh_ms": 492.0,
+   "solved": 23,
+   "tip_max_mm": 0.028,
+   "plant_drift_mm": 0.0,
+   "counts": {
+    "user": 1080,
+    "generated": 1785,
+    "contact": 2
+   },
+   "stale_keys": 0,
+   "undo_series_mm": 0.0,
+   "undo_cache_same": true,
+   "undo_user_keys_same": true,
+   "undo_stale_keys": 0,
+   "undo_handler_status": "checking",
+   "after_undo_refresh": {
+    "clean": true,
+    "solved": null
+   },
+   "redo_user_keys_same_as_edit": true,
+   "redo_stale_before_refresh": 0,
+   "redo_scan_clean": false,
+   "redo_series_vs_post_refresh_mm": 0.0589,
+   "redo_tip_max_mm": 0.028,
+   "redo_stale_after": 0,
+   "redo_refresh_solved": 30
+  },
+  {
+   "i": 6,
+   "side": "rig",
+   "refresh_ms": 647.1,
+   "solved": 30,
+   "tip_max_mm": 0.028,
+   "plant_drift_mm": 0.0,
+   "counts": {
+    "user": 1080,
+    "generated": 1785,
+    "contact": 2
+   },
+   "stale_keys": 0,
+   "undo_series_mm": 0.0,
+   "undo_cache_same": true,
+   "undo_user_keys_same": true,
+   "undo_stale_keys": 0,
+   "undo_handler_status": "checking",
+   "after_undo_refresh": {
+    "clean": true,
+    "solved": null
+   },
+   "redo_user_keys_same_as_edit": true,
+   "redo_stale_before_refresh": 0,
+   "redo_scan_clean": false,
+   "redo_series_vs_post_refresh_mm": 0.0,
+   "redo_tip_max_mm": 0.028,
+   "redo_stale_after": 0,
+   "redo_refresh_solved": 30
+  },
+  {
+   "i": 7,
+   "side": "tool",
+   "refresh_ms": 479.0,
+   "solved": 23,
+   "tip_max_mm": 0.038,
+   "plant_drift_mm": 0.0,
+   "counts": {
+    "user": 1080,
+    "generated": 1734,
+    "contact": 2
+   },
+   "stale_keys": 0,
+   "undo_series_mm": 0.0,
+   "undo_cache_same": true,
+   "undo_user_keys_same": true,
+   "undo_stale_keys": 0,
+   "undo_handler_status": "checking",
+   "after_undo_refresh": {
+    "clean": true,
+    "solved": null
+   },
+   "redo_user_keys_same_as_edit": true,
+   "redo_stale_before_refresh": 0,
+   "redo_scan_clean": false,
+   "redo_series_vs_post_refresh_mm": 0.5036,
+   "redo_tip_max_mm": 0.038,
+   "redo_stale_after": 0,
+   "redo_refresh_solved": 30
+  },
+  {
+   "i": 8,
+   "side": "rig",
+   "refresh_ms": 639.7,
+   "solved": 30,
+   "tip_max_mm": 0.038,
+   "plant_drift_mm": 0.0,
+   "counts": {
+    "user": 1080,
+    "generated": 1734,
+    "contact": 2
+   },
+   "stale_keys": 0,
+   "undo_series_mm": 0.0,
+   "undo_cache_same": true,
+   "undo_user_keys_same": true,
+   "undo_stale_keys": 0,
+   "undo_handler_status": "checking",
+   "after_undo_refresh": {
+    "clean": true,
+    "solved": null
+   },
+   "redo_user_keys_same_as_edit": true,
+   "redo_stale_before_refresh": 0,
+   "redo_scan_clean": false,
+   "redo_series_vs_post_refresh_mm": 0.0,
+   "redo_tip_max_mm": 0.038,
+   "redo_stale_after": 0,
+   "redo_refresh_solved": 30
+  },
+  {
+   "i": 9,
+   "side": "tool",
+   "refresh_ms": 527.6,
+   "solved": 23,
+   "tip_max_mm": 0.038,
+   "plant_drift_mm": 0.0,
+   "counts": {
+    "user": 1080,
+    "generated": 1887,
+    "contact": 2
+   },
+   "stale_keys": 0,
+   "undo_series_mm": 0.0,
+   "undo_cache_same": true,
+   "undo_user_keys_same": true,
+   "undo_stale_keys": 0,
+   "undo_handler_status": "checking",
+   "after_undo_refresh": {
+    "clean": true,
+    "solved": null
+   },
+   "redo_user_keys_same_as_edit": true,
+   "redo_stale_before_refresh": 0,
+   "redo_scan_clean": false,
+   "redo_series_vs_post_refresh_mm": 0.5317,
+   "redo_tip_max_mm": 0.038,
+   "redo_stale_after": 0,
+   "redo_refresh_solved": 30
+  }
+ ],
+ "e_summary": {
+  "plant_drift_max_mm": 0.0,
+  "user_keys": [
+   1080,
+   1080,
+   1080,
+   1080,
+   1080,
+   1080,
+   1080,
+   1080,
+   1080,
+   1080
+  ],
+  "generated": [
+   1836,
+   1734,
+   1734,
+   1785,
+   1785,
+   1785,
+   1785,
+   1734,
+   1734,
+   1887
+  ],
+  "stale_max": 0,
+  "undo_max_mm": 0.0
+ }
+}

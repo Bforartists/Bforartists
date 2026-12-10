@@ -1,0 +1,175 @@
+{
+ "a": "../../../v5_6_window/review/out/hl_rigify_readorg/headless_rigify.json",
+ "b": "../../old_v56_results/out/hl_rigify_readorg/headless_rigify.json",
+ "leaves": 1198,
+ "compared": 985,
+ "equal": 955,
+ "differ": 30,
+ "skipped_timing": 213,
+ "only_one_side": [],
+ "n_only": 0,
+ "by_test": {
+  "10_detail": 2,
+  "10_immediate_joint_mm": 1,
+  "14_erratic_300": 2,
+  "14_step_ms_all": 3,
+  "15_budget_setting": 1,
+  "16_release_stopped_early": 7,
+  "2_pins_across_three_drags": 10,
+  "2b_pin_placed_after_drag_held_mm": 1,
+  "6_switch_effects": 1,
+  "7_step_ms_headless_pin_hips_hand_drag": 2
+ },
+ "diffs": [
+  [
+   "/10_detail/foot_R flick/immediate_joint_mm",
+   2.60770320892334e-05,
+   29.545557045668495
+  ],
+  [
+   "/10_detail/foot_R flick/pending_at_end",
+   false,
+   true
+  ],
+  [
+   "/10_immediate_joint_mm/foot_R flick",
+   2.60770320892334e-05,
+   29.545557045668495
+  ],
+  [
+   "/14_erratic_300/hand_R hips pinned/worst_jump_mm",
+   442.60261237450175,
+   442.21500763930754
+  ],
+  [
+   "/14_erratic_300/hand_R/worst_jump_mm",
+   533.6567862706966,
+   533.4153794616864
+  ],
+  [
+   "/14_step_ms_all/median",
+   17.67210000025443,
+   17.521100000521983
+  ],
+  [
+   "/14_step_ms_all/p95",
+   29.05779499942583,
+   29.392484999925728
+  ],
+  [
+   "/14_step_ms_all/worst",
+   54.570699998294,
+   52.54859999877226
+  ],
+  [
+   "/15_budget_setting/10.0/substeps_per_step_median",
+   2.0,
+   1.5
+  ],
+  [
+   "/16_release_stopped_early/cases/hand_R 600 mm one event, default cap/largest_joint_move_at_release_mm",
+   342.5527312532532,
+   378.1237240695445
+  ],
+  [
+   "/16_release_stopped_early/cases/hand_R 600 mm one event, default cap/miss_before_mm",
+   350.29327265720025,
+   385.8615373387679
+  ],
+  [
+   "/16_release_stopped_early/cases/hand_R 600 mm one event, default cap/release/substeps",
+   10,
+   11
+  ],
+  [
+   "/16_release_stopped_early/default_solve_ms/hand_R 100 mm, 3 events, default cap",
+   11.9,
+   12.1
+  ],
+  [
+   "/16_release_stopped_early/default_solve_ms/hand_R 1200 mm one event, default cap",
+   253.8,
+   253.4
+  ],
+  [
+   "/16_release_stopped_early/default_solve_ms/hand_R 600 mm one event, default cap",
+   105.3,
+   112.3
+  ],
+  [
+   "/16_release_stopped_early/default_solve_ms/hips 600 mm one event, feet pinned, default cap",
+   153.2,
+   151.9
+  ],
+  [
+   "/2_pins_across_three_drags/rows[0]/pins_cap_vs_rig_mm/foot_L",
+   0.0034696079722402557,
+   0.005685801431929042
+  ],
+  [
+   "/2_pins_across_three_drags/rows[0]/pins_cap_vs_rig_mm/foot_R",
+   0.0033927885822606966,
+   0.010822209400259134
+  ],
+  [
+   "/2_pins_across_three_drags/rows[0]/pins_cap_vs_rig_mm/hips",
+   0.6594746921820037,
+   0.6592739862202696
+  ],
+  [
+   "/2_pins_across_three_drags/rows[1]/pins_cap_vs_rig_mm/foot_L",
+   0.0017915286676219928,
+   0.002443347449538363
+  ],
+  [
+   "/2_pins_across_three_drags/rows[1]/pins_cap_vs_rig_mm/foot_R",
+   0.0019490105070375532,
+   0.0025688037671617986
+  ],
+  [
+   "/2_pins_across_three_drags/rows[1]/pins_cap_vs_rig_mm/hips",
+   0.9400508148637184,
+   0.9441497368010968
+  ],
+  [
+   "/2_pins_across_three_drags/rows[2]/pins_cap_vs_rig_mm/foot_L",
+   0.004879005464931804,
+   0.0045117941111266855
+  ],
+  [
+   "/2_pins_across_three_drags/rows[2]/pins_cap_vs_rig_mm/foot_R",
+   0.00456688380583558,
+   0.004310128677358352
+  ],
+  [
+   "/2_pins_across_three_drags/rows[2]/pins_cap_vs_rig_mm/hips",
+   0.0320094146301688,
+   0.03449744653260407
+  ],
+  [
+   "/2_pins_across_three_drags/worst_pin_mm",
+   0.9400508148637184,
+   0.9441497368010968
+  ],
+  [
+   "/2b_pin_placed_after_drag_held_mm",
+   0.0034215610107182584,
+   0.002587315355591553
+  ],
+  [
+   "/6_switch_effects/hips_pinned_vs_not_hand_drag_free_parts_mm",
+   91.43671624938683,
+   91.45932326030669
+  ],
+  [
+   "/7_step_ms_headless_pin_hips_hand_drag/median",
+   15.328199999203207,
+   15.891300000475894
+  ],
+  [
+   "/7_step_ms_headless_pin_hips_hand_drag/worst",
+   22.921699999642442,
+   22.98979999977746
+  ]
+ ]
+}

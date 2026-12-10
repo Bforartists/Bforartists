@@ -1,0 +1,326 @@
+[
+ {
+  "start": "quat body IK",
+  "mm": 0.0,
+  "memory": false,
+  "keys_added": 0,
+  "written_per_touch": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "written_names": [],
+  "mesh_mm": 0.0
+ },
+ {
+  "start": "quat body IK",
+  "mm": 0.0,
+  "memory": true,
+  "keys_added": 0,
+  "written_per_touch": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "written_names": [],
+  "mesh_mm": 0.0
+ },
+ {
+  "start": "quat body IK",
+  "mm": 0.001,
+  "memory": false,
+  "keys_added": 9,
+  "written_per_touch": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "written_names": [
+   "Ctrl_ArmPole_IK_Left"
+  ],
+  "mesh_mm": 0.003146086506938135
+ },
+ {
+  "start": "quat body IK",
+  "mm": 0.001,
+  "memory": true,
+  "keys_added": 9,
+  "written_per_touch": [
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1,
+   1
+  ],
+  "written_names": [
+   "Ctrl_ArmPole_IK_Left"
+  ],
+  "mesh_mm": 0.003146086506938135
+ },
+ {
+  "start": "rest IK",
+  "mm": 0.0,
+  "memory": false,
+  "keys_added": 0,
+  "written_per_touch": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "written_names": [],
+  "mesh_mm": 0.0
+ },
+ {
+  "start": "rest IK",
+  "mm": 0.0,
+  "memory": true,
+  "keys_added": 0,
+  "written_per_touch": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "written_names": [],
+  "mesh_mm": 0.0
+ },
+ {
+  "start": "rest IK",
+  "mm": 0.001,
+  "memory": false,
+  "keys_added": 0,
+  "written_per_touch": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "written_names": [],
+  "mesh_mm": 0.0
+ },
+ {
+  "start": "rest IK",
+  "mm": 0.001,
+  "memory": true,
+  "keys_added": 0,
+  "written_per_touch": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "written_names": [],
+  "mesh_mm": 0.0
+ },
+ {
+  "start": "body turn Y30 IK static",
+  "mm": 0.0,
+  "memory": false,
+  "keys_added": 0,
+  "written_per_touch": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "written_names": [],
+  "mesh_mm": 0.0
+ },
+ {
+  "start": "body turn Y30 IK static",
+  "mm": 0.0,
+  "memory": true,
+  "keys_added": 0,
+  "written_per_touch": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "written_names": [],
+  "mesh_mm": 0.0
+ },
+ {
+  "start": "body turn Y30 IK static",
+  "mm": 0.001,
+  "memory": false,
+  "keys_added": 0,
+  "written_per_touch": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "written_names": [],
+  "mesh_mm": 0.0
+ },
+ {
+  "start": "body turn Y30 IK static",
+  "mm": 0.001,
+  "memory": true,
+  "keys_added": 0,
+  "written_per_touch": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "written_names": [],
+  "mesh_mm": 0.0
+ },
+ {
+  "start": "rest FK",
+  "mm": 0.0,
+  "memory": false,
+  "keys_added": 0,
+  "written_per_touch": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "written_names": [],
+  "mesh_mm": 0.0
+ },
+ {
+  "start": "rest FK",
+  "mm": 0.0,
+  "memory": true,
+  "keys_added": 0,
+  "written_per_touch": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "written_names": [],
+  "mesh_mm": 0.0
+ },
+ {
+  "start": "rest FK",
+  "mm": 0.001,
+  "memory": false,
+  "keys_added": 0,
+  "written_per_touch": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "written_names": [],
+  "mesh_mm": 0.0
+ },
+ {
+  "start": "rest FK",
+  "mm": 0.001,
+  "memory": true,
+  "keys_added": 0,
+  "written_per_touch": [
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0,
+   0
+  ],
+  "written_names": [],
+  "mesh_mm": 0.0
+ }
+]

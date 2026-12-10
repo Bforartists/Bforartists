@@ -1,0 +1,11 @@
+{
+ "subject": "C1",
+ "bones": 3,
+ "deform": 3,
+ "constraints": 0,
+ "drivers": 0,
+ "verts": 230,
+ "rest_eval_vs_base_mm": 0.0,
+ "unweighted_verts": 0,
+ "vgroups": 3
+}

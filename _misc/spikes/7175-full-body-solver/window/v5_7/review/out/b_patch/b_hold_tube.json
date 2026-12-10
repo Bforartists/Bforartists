@@ -1,0 +1,40 @@
+{
+ "kind": "tube",
+ "code": "<work>/window/v5_7/review/code_patch_b/code",
+ "rot90": false,
+ "cases": {
+  "H5 two pins on one chain": {
+   "messages": [
+    "t12.tip: holder misses by 647 mm at frame 20 (its chain cannot reach): bake it instead. t12.tip: holder PuppetHold_t12.tip: IK constraint 'Puppet Hold' on t12 (chain of 2), target PuppetHold_t12.tip",
+    "t06: holder PuppetHold_t06: IK constraint 'Puppet Hold' on t05 (chain of 5), target PuppetHold_t06"
+   ],
+   "pins": [
+    "t12.tip",
+    "t06"
+   ],
+   "slide_before": {
+    "t12.tip": 224.6,
+    "t06": 224.6
+   },
+   "slide_after": {
+    "t12.tip": 647.0,
+    "t06": 0.09
+   },
+   "added": [
+    [
+     "t12.tip",
+     "t12",
+     2,
+     "PuppetHold_t12.tip"
+    ],
+    [
+     "t06",
+     "t05",
+     5,
+     "PuppetHold_t06"
+    ]
+   ],
+   "skipped": []
+  }
+ }
+}

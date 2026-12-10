@@ -1,0 +1,329 @@
+{
+ "kind": "plain",
+ "K": 1.0,
+ "height_m": 1.8539999276399612,
+ "code": "<work>/kit/v5_2/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "27003bc136e78009",
+ "stress": [
+  {
+   "case": "hand 0 pins 600 fwd",
+   "one_move_ms": 29.2,
+   "one_move_rounds": 1,
+   "forty_ms": {
+    "median": 13.839,
+    "p95": 20.204,
+    "max": 22.883,
+    "n": 40
+   },
+   "before_release_joints_mm": 522.432,
+   "before_release_mesh_mm": 582.384,
+   "after_release_mesh_mm": 0.018,
+   "miss_one": 525.9,
+   "miss_forty": 5.4
+  },
+  {
+   "case": "hand hips pinned 600 fwd+up",
+   "one_move_ms": 28.7,
+   "one_move_rounds": 1,
+   "forty_ms": {
+    "median": 15.676,
+    "p95": 22.927,
+    "max": 24.898,
+    "n": 40
+   },
+   "before_release_joints_mm": 496.758,
+   "before_release_mesh_mm": 568.228,
+   "after_release_mesh_mm": 2.152,
+   "miss_one": 525.9,
+   "miss_forty": 43.0
+  },
+  {
+   "case": "hand feet pinned 600 up",
+   "one_move_ms": 31.7,
+   "one_move_rounds": 1,
+   "forty_ms": {
+    "median": 21.683,
+    "p95": 30.942,
+    "max": 31.156,
+    "n": 40
+   },
+   "before_release_joints_mm": 512.651,
+   "before_release_mesh_mm": 591.965,
+   "after_release_mesh_mm": 1.622,
+   "miss_one": 525.9,
+   "miss_forty": 17.2
+  },
+  {
+   "case": "hips feet pinned 600 down",
+   "one_move_ms": 32.0,
+   "one_move_rounds": 1,
+   "forty_ms": {
+    "median": 13.437,
+    "p95": 30.435,
+    "max": 30.867,
+    "n": 40
+   },
+   "before_release_joints_mm": 562.455,
+   "before_release_mesh_mm": 618.514,
+   "after_release_mesh_mm": 0.002,
+   "miss_one": 565.3,
+   "miss_forty": 5.4
+  },
+  {
+   "case": "foot 0 pins 600 fwd+up",
+   "one_move_ms": 23.2,
+   "one_move_rounds": 1,
+   "forty_ms": {
+    "median": 5.133,
+    "p95": 6.384,
+    "max": 6.419,
+    "n": 40
+   },
+   "before_release_joints_mm": 414.764,
+   "before_release_mesh_mm": 420.072,
+   "after_release_mesh_mm": 0.0,
+   "miss_one": 415.0,
+   "miss_forty": 0.8
+  },
+  {
+   "case": "hand 0 pins 1200 fwd (flick)",
+   "one_move_ms": 27.3,
+   "one_move_rounds": 1,
+   "forty_ms": {
+    "median": 17.693,
+    "p95": 29.719,
+    "max": 30.443,
+    "n": 40
+   },
+   "before_release_joints_mm": 1093.507,
+   "before_release_mesh_mm": 1182.725,
+   "after_release_mesh_mm": 1.685,
+   "miss_one": 1125.9,
+   "miss_forty": 34.7
+  }
+ ],
+ "noconv": [
+  {
+   "control": "mixamorig:RightForeArm",
+   "constraint": "LIMIT_ROTATION",
+   "dragged": "RightHandTip",
+   "rounds": {
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0,
+    "n": 40
+   },
+   "rounds_hist": {
+    "1": 40
+   },
+   "step_ms": {
+    "median": 12.125,
+    "p95": 19.686,
+    "max": 26.741,
+    "n": 40
+   },
+   "rig_vs_solver_mm": {
+    "median": 0.001,
+    "p95": 0.003,
+    "max": 0.007,
+    "n": 40
+   },
+   "last_move_gaps_per_round_mm": [
+    0.01
+   ],
+   "miss_mm": 1.7,
+   "overridden": "set()",
+   "unfollowed_release": [],
+   "unfollowed_moves": 0,
+   "n_pops": 0,
+   "max_jump_mm": 10.7
+  },
+  {
+   "control": "mixamorig:Spine1",
+   "constraint": "LIMIT_ROTATION",
+   "dragged": "RightHandTip",
+   "rounds": {
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0,
+    "n": 40
+   },
+   "rounds_hist": {
+    "1": 40
+   },
+   "step_ms": {
+    "median": 12.043,
+    "p95": 19.803,
+    "max": 26.18,
+    "n": 40
+   },
+   "rig_vs_solver_mm": {
+    "median": 0.001,
+    "p95": 0.003,
+    "max": 0.007,
+    "n": 40
+   },
+   "last_move_gaps_per_round_mm": [
+    0.01
+   ],
+   "miss_mm": 1.7,
+   "overridden": "set()",
+   "unfollowed_release": [],
+   "unfollowed_moves": 0,
+   "n_pops": 0,
+   "max_jump_mm": 10.7
+  },
+  {
+   "control": "mixamorig:RightArm",
+   "constraint": "COPY_ROTATION",
+   "dragged": "RightHandTip",
+   "rounds": {
+    "median": 2.0,
+    "p95": 2.0,
+    "max": 2.0,
+    "n": 40
+   },
+   "rounds_hist": {
+    "2": 40
+   },
+   "step_ms": {
+    "median": 20.738,
+    "p95": 29.13,
+    "max": 32.005,
+    "n": 40
+   },
+   "rig_vs_solver_mm": {
+    "median": 100.495,
+    "p95": 153.63,
+    "max": 154.217,
+    "n": 40
+   },
+   "last_move_gaps_per_round_mm": [
+    154.22,
+    154.22
+   ],
+   "miss_mm": 155.0,
+   "overridden": "set()",
+   "unfollowed_release": [
+    {
+     "joint": "mixamorig:RightHand.tip",
+     "mm": 154.22
+    }
+   ],
+   "unfollowed_moves": 39,
+   "n_pops": 1,
+   "max_jump_mm": 21.2
+  },
+  {
+   "control": "mixamorig:Hips",
+   "constraint": "LIMIT_LOCATION",
+   "dragged": "Hips",
+   "rounds": {
+    "median": 2.0,
+    "p95": 2.0,
+    "max": 2.0,
+    "n": 40
+   },
+   "rounds_hist": {
+    "1": 1,
+    "2": 39
+   },
+   "step_ms": {
+    "median": 15.038,
+    "p95": 18.959,
+    "max": 21.914,
+    "n": 40
+   },
+   "rig_vs_solver_mm": {
+    "median": 56.153,
+    "p95": 109.22,
+    "max": 110.001,
+    "n": 40
+   },
+   "last_move_gaps_per_round_mm": [
+    110.0,
+    110.0
+   ],
+   "miss_mm": 111.8,
+   "overridden": "set()",
+   "unfollowed_release": [
+    {
+     "joint": "mixamorig:RightToe_End.tip",
+     "mm": 110.0
+    },
+    {
+     "joint": "mixamorig:HeadTop_End.tip",
+     "mm": 109.79
+    },
+    {
+     "joint": "mixamorig:Hips",
+     "mm": 95.55
+    },
+    {
+     "joint": "mixamorig:LeftFoot",
+     "mm": 92.51
+    },
+    {
+     "joint": "mixamorig:RightUpLeg",
+     "mm": 54.06
+    },
+    {
+     "joint": "mixamorig:LeftHand",
+     "mm": 10.08
+    },
+    {
+     "joint": "mixamorig:RightHand.tip",
+     "mm": 7.62
+    }
+   ],
+   "unfollowed_moves": 35,
+   "n_pops": 0,
+   "max_jump_mm": 7.0
+  },
+  {
+   "control": "mixamorig:LeftLeg",
+   "constraint": "DAMPED_TRACK",
+   "dragged": "LeftFoot",
+   "rounds": {
+    "median": 2.0,
+    "p95": 2.0,
+    "max": 2.0,
+    "n": 40
+   },
+   "rounds_hist": {
+    "2": 40
+   },
+   "step_ms": {
+    "median": 5.483,
+    "p95": 6.555,
+    "max": 6.618,
+    "n": 40
+   },
+   "rig_vs_solver_mm": {
+    "median": 124.117,
+    "p95": 235.683,
+    "max": 237.334,
+    "n": 40
+   },
+   "last_move_gaps_per_round_mm": [
+    237.33,
+    237.33
+   ],
+   "miss_mm": 181.6,
+   "overridden": "set()",
+   "unfollowed_release": [
+    {
+     "joint": "mixamorig:LeftToe_End.tip",
+     "mm": 237.33
+    }
+   ],
+   "unfollowed_moves": 37,
+   "n_pops": 0,
+   "max_jump_mm": 7.4
+  }
+ ],
+ "seconds": {
+  "stress": 13.0
+ }
+}

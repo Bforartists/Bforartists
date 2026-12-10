@@ -1,0 +1,257 @@
+{
+ "subject": "C2",
+ "revisit": [
+  {
+   "case": "tip | root loc",
+   "B_arrival_1_vs_2": 6.509,
+   "B_polished_1_vs_2": 0.08,
+   "release_vs_polished_2": 0.0,
+   "release_detour_vs_oneway": 0.08,
+   "miss_B": 12.55,
+   "tip_detour_vs_oneway": 0.003
+  },
+  {
+   "case": "tip | nothing",
+   "B_arrival_1_vs_2": 1.918,
+   "B_polished_1_vs_2": 0.051,
+   "release_vs_polished_2": 0.0,
+   "release_detour_vs_oneway": 0.051,
+   "miss_B": 9.65,
+   "tip_detour_vs_oneway": 0.002
+  },
+  {
+   "case": "tip | root+mid loc",
+   "B_arrival_1_vs_2": 10.268,
+   "B_polished_1_vs_2": 0.429,
+   "release_vs_polished_2": 0.0,
+   "release_detour_vs_oneway": 0.429,
+   "miss_B": 27.85,
+   "tip_detour_vs_oneway": 0.033
+  },
+  {
+   "case": "mid | root loc",
+   "B_arrival_1_vs_2": 0.686,
+   "B_polished_1_vs_2": 0.036,
+   "release_vs_polished_2": 0.0,
+   "release_detour_vs_oneway": 0.036,
+   "miss_B": 54.71,
+   "tip_detour_vs_oneway": 0.004
+  },
+  {
+   "case": "mid | root+tip loc",
+   "B_arrival_1_vs_2": 0.038,
+   "B_polished_1_vs_2": 0.006,
+   "release_vs_polished_2": 0.0,
+   "release_detour_vs_oneway": 0.006,
+   "miss_B": 37.45,
+   "tip_detour_vs_oneway": 0.006
+  },
+  {
+   "case": "root | tip loc",
+   "B_arrival_1_vs_2": 40.419,
+   "B_polished_1_vs_2": 0.252,
+   "release_vs_polished_2": 0.0,
+   "release_detour_vs_oneway": 0.252,
+   "miss_B": 15.57,
+   "tip_detour_vs_oneway": 0.008
+  },
+  {
+   "case": "root | nothing",
+   "B_arrival_1_vs_2": 0.0,
+   "B_polished_1_vs_2": 0.0,
+   "release_vs_polished_2": 0.0,
+   "release_detour_vs_oneway": 0.0,
+   "miss_B": 0.0,
+   "tip_detour_vs_oneway": 0.0
+  }
+ ],
+ "routes": [
+  {
+   "route": "direct",
+   "miss": 12.55,
+   "pops": 4,
+   "pop_max_mm": 26.8,
+   "bend_total": 148.8,
+   "bend": [
+    4.1,
+    19.6,
+    9.0,
+    36.0,
+    48.1,
+    32.0
+   ]
+  },
+  {
+   "route": "left",
+   "miss": 12.55,
+   "pops": 1,
+   "pop_max_mm": 4.8,
+   "bend_total": 148.8,
+   "bend": [
+    4.1,
+    19.6,
+    9.0,
+    36.0,
+    48.1,
+    32.0
+   ]
+  },
+  {
+   "route": "right",
+   "miss": 12.55,
+   "pops": 1,
+   "pop_max_mm": 4.8,
+   "bend_total": 148.8,
+   "bend": [
+    4.1,
+    19.6,
+    9.0,
+    36.0,
+    48.1,
+    32.0
+   ]
+  },
+  {
+   "route": "over",
+   "miss": 12.55,
+   "pops": 0,
+   "pop_max_mm": 0.0,
+   "bend_total": 148.8,
+   "bend": [
+    4.1,
+    19.6,
+    9.0,
+    36.0,
+    48.1,
+    32.0
+   ]
+  },
+  {
+   "route": "base_side",
+   "miss": 12.55,
+   "pops": 2,
+   "pop_max_mm": 30.4,
+   "bend_total": 148.8,
+   "bend": [
+    4.1,
+    19.6,
+    9.0,
+    36.0,
+    48.1,
+    32.0
+   ]
+  },
+  {
+   "route": "flick",
+   "miss": 12.55,
+   "pops": 0,
+   "pop_max_mm": 0.0,
+   "bend_total": 148.8,
+   "bend": [
+    4.1,
+    19.6,
+    9.0,
+    36.0,
+    48.1,
+    32.0
+   ]
+  }
+ ],
+ "starts": [
+  {
+   "start": "straight",
+   "miss": 12.55,
+   "pops": 3,
+   "moved_from_start_max_mm": 383.9,
+   "bend": [
+    4.1,
+    19.6,
+    9.0,
+    36.0,
+    48.1,
+    32.0
+   ],
+   "bend_total": 148.8
+  },
+  {
+   "start": "curl left",
+   "miss": 3.61,
+   "pops": 0,
+   "moved_from_start_max_mm": 364.7,
+   "bend": [
+    5.6,
+    27.7,
+    7.7,
+    37.8,
+    53.6,
+    35.7
+   ],
+   "bend_total": 168.1
+  },
+  {
+   "start": "curl right",
+   "miss": 3.61,
+   "pops": 0,
+   "moved_from_start_max_mm": 364.7,
+   "bend": [
+    5.6,
+    27.7,
+    7.7,
+    37.8,
+    53.6,
+    35.7
+   ],
+   "bend_total": 168.1
+  },
+  {
+   "start": "up high",
+   "miss": 17.04,
+   "pops": 0,
+   "moved_from_start_max_mm": 312.0,
+   "bend": [
+    1.8,
+    17.8,
+    0.4,
+    30.7,
+    53.1,
+    40.8
+   ],
+   "bend_total": 144.5
+  },
+  {
+   "start": "down",
+   "miss": 20.31,
+   "pops": 0,
+   "moved_from_start_max_mm": 679.0,
+   "bend": [
+    4.1,
+    50.1,
+    18.0,
+    25.8,
+    59.1,
+    48.7
+   ],
+   "bend_total": 205.8
+  },
+  {
+   "start": "hook",
+   "miss": 6.41,
+   "pops": 0,
+   "moved_from_start_max_mm": 202.7,
+   "bend": [
+    4.3,
+    19.4,
+    7.0,
+    34.8,
+    53.9,
+    32.7
+   ],
+   "bend_total": 152.1
+  }
+ ],
+ "route_spread_mm": 0.16,
+ "route_bend_spread_deg": 0.0,
+ "start_spread_mm": 488.66,
+ "start_bend_spread_deg": 32.3,
+ "solver_kw": {}
+}

@@ -1,0 +1,1030 @@
+{
+ "map": "<work>/variety/rigcreator/review/maps/rc_spine1.json",
+ "n": 30,
+ "seed": 1,
+ "amp": 0.5,
+ "tol_deg": 2.0,
+ "tol_mm": 1.0,
+ "A_single": [
+  {
+   "joint": "hips",
+   "axis": "x",
+   "control": "rot_spine_DOWN.002",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.01,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "toe_end_R"
+  },
+  {
+   "joint": "hips",
+   "axis": "y",
+   "control": "rot_spine_DOWN.002",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.006,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "toe_R"
+  },
+  {
+   "joint": "hips",
+   "axis": "z",
+   "control": "rot_spine_DOWN.002",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.004,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "toe_end_L"
+  },
+  {
+   "joint": "spine2",
+   "axis": "x",
+   "control": "rot_spine_UP.001",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.004,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "farm_R"
+  },
+  {
+   "joint": "spine2",
+   "axis": "y",
+   "control": "rot_spine_UP.001",
+   "rot_err_deg": 8.59,
+   "rot_worst": "spine2",
+   "pos_err_mm": 0.003,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "hand_end_R"
+  },
+  {
+   "joint": "spine2",
+   "axis": "z",
+   "control": "rot_spine_UP.001",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.004,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "farm_R"
+  },
+  {
+   "joint": "spine3",
+   "axis": "x",
+   "control": "rot_spine_UP.002",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.004,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "hand_end_R"
+  },
+  {
+   "joint": "spine3",
+   "axis": "y",
+   "control": "rot_spine_UP.002",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.004,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "spine3",
+   "axis": "z",
+   "control": "rot_spine_UP.002",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.007,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "hand_end_L"
+  },
+  {
+   "joint": "neck",
+   "axis": "x",
+   "control": "neck",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "neck",
+   "axis": "y",
+   "control": "neck",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "neck",
+   "axis": "z",
+   "control": "neck",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "head",
+   "axis": "x",
+   "control": "head",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "head",
+   "axis": "y",
+   "control": "head",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "head",
+   "axis": "z",
+   "control": "head",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "clav_L",
+   "axis": "x",
+   "control": "shoulder_L",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.004,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "clav_L",
+   "axis": "y",
+   "control": "shoulder_L",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.003,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "clav_L",
+   "axis": "z",
+   "control": "shoulder_L",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.003,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "uarm_L",
+   "axis": "x",
+   "control": "fk_arm_L.001",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.003,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "uarm_L",
+   "axis": "y",
+   "control": "fk_arm_L.001",
+   "rot_err_deg": 8.59,
+   "rot_worst": "uarm_L",
+   "pos_err_mm": 0.003,
+   "clamp_loss_mm": 3.98,
+   "clamp_worst": "hand_end_L"
+  },
+  {
+   "joint": "uarm_L",
+   "axis": "z",
+   "control": "fk_arm_L.001",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.003,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "farm_L",
+   "axis": "hinge",
+   "control": "fk_arm_L.002",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.003,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "hand_L",
+   "axis": "x",
+   "control": "fk_arm_L.003",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "hand_L",
+   "axis": "y",
+   "control": "fk_arm_L.003",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "hand_L",
+   "axis": "z",
+   "control": "fk_arm_L.003",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "thigh_L",
+   "axis": "x",
+   "control": "fk_leg_L.001",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "thigh_L",
+   "axis": "y",
+   "control": "fk_leg_L.001",
+   "rot_err_deg": 11.17,
+   "rot_worst": "thigh_L",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 37.81,
+   "clamp_worst": "toe_end_L"
+  },
+  {
+   "joint": "thigh_L",
+   "axis": "z",
+   "control": "fk_leg_L.001",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "shin_L",
+   "axis": "hinge",
+   "control": "fk_leg_L.002",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "foot_L",
+   "axis": "x",
+   "control": "fk_leg_L.003",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "foot_L",
+   "axis": "y",
+   "control": "fk_leg_L.003",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "foot_L",
+   "axis": "z",
+   "control": "fk_leg_L.003",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "toe_L",
+   "axis": "hinge",
+   "control": "fk_leg_L.004",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "clav_R",
+   "axis": "x",
+   "control": "shoulder_R",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "clav_R",
+   "axis": "y",
+   "control": "shoulder_R",
+   "rot_err_deg": 0.06,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "clav_R",
+   "axis": "z",
+   "control": "shoulder_R",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.006,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "uarm_R",
+   "axis": "x",
+   "control": "fk_arm_R.001",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "uarm_R",
+   "axis": "y",
+   "control": "fk_arm_R.001",
+   "rot_err_deg": 8.59,
+   "rot_worst": "uarm_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 3.86,
+   "clamp_worst": "hand_end_R"
+  },
+  {
+   "joint": "uarm_R",
+   "axis": "z",
+   "control": "fk_arm_R.001",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "farm_R"
+  },
+  {
+   "joint": "farm_R",
+   "axis": "hinge",
+   "control": "fk_arm_R.002",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "hand_R",
+   "axis": "x",
+   "control": "fk_arm_R.003",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "hand_R",
+   "axis": "y",
+   "control": "fk_arm_R.003",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "hand_R",
+   "axis": "z",
+   "control": "fk_arm_R.003",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "thigh_R",
+   "axis": "x",
+   "control": "fk_leg_R.001",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "toe_end_L"
+  },
+  {
+   "joint": "thigh_R",
+   "axis": "y",
+   "control": "fk_leg_R.001",
+   "rot_err_deg": 11.17,
+   "rot_worst": "thigh_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 37.9,
+   "clamp_worst": "toe_end_R"
+  },
+  {
+   "joint": "thigh_R",
+   "axis": "z",
+   "control": "fk_leg_R.001",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "toe_end_R"
+  },
+  {
+   "joint": "shin_R",
+   "axis": "hinge",
+   "control": "fk_leg_R.002",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "toe_end_R"
+  },
+  {
+   "joint": "foot_R",
+   "axis": "x",
+   "control": "fk_leg_R.003",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "foot_R",
+   "axis": "y",
+   "control": "fk_leg_R.003",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "foot_R",
+   "axis": "z",
+   "control": "fk_leg_R.003",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "toe_R",
+   "axis": "hinge",
+   "control": "fk_leg_R.004",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "foot_R"
+  },
+  {
+   "joint": "spine1",
+   "axis": "x",
+   "control": "rot_spine_DOWN.001",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "shin_R"
+  },
+  {
+   "joint": "spine1",
+   "axis": "y",
+   "control": "rot_spine_DOWN.001",
+   "rot_err_deg": 17.19,
+   "rot_worst": "spine1",
+   "pos_err_mm": 0.004,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "farm_L"
+  },
+  {
+   "joint": "spine1",
+   "axis": "z",
+   "control": "rot_spine_DOWN.001",
+   "rot_err_deg": 0.05,
+   "rot_worst": "hand_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 0.0,
+   "clamp_worst": "toe_R"
+  }
+ ],
+ "A_fail": [
+  {
+   "joint": "spine2",
+   "axis": "y",
+   "control": "rot_spine_UP.001",
+   "rot_err_deg": 8.59,
+   "rot_worst": "spine2",
+   "pos_err_mm": 0.003,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "hand_end_R"
+  },
+  {
+   "joint": "uarm_L",
+   "axis": "y",
+   "control": "fk_arm_L.001",
+   "rot_err_deg": 8.59,
+   "rot_worst": "uarm_L",
+   "pos_err_mm": 0.003,
+   "clamp_loss_mm": 3.98,
+   "clamp_worst": "hand_end_L"
+  },
+  {
+   "joint": "thigh_L",
+   "axis": "y",
+   "control": "fk_leg_L.001",
+   "rot_err_deg": 11.17,
+   "rot_worst": "thigh_L",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 37.81,
+   "clamp_worst": "toe_end_L"
+  },
+  {
+   "joint": "uarm_R",
+   "axis": "y",
+   "control": "fk_arm_R.001",
+   "rot_err_deg": 8.59,
+   "rot_worst": "uarm_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 3.86,
+   "clamp_worst": "hand_end_R"
+  },
+  {
+   "joint": "thigh_R",
+   "axis": "y",
+   "control": "fk_leg_R.001",
+   "rot_err_deg": 11.17,
+   "rot_worst": "thigh_R",
+   "pos_err_mm": 0.005,
+   "clamp_loss_mm": 37.9,
+   "clamp_worst": "toe_end_R"
+  },
+  {
+   "joint": "spine1",
+   "axis": "y",
+   "control": "rot_spine_DOWN.001",
+   "rot_err_deg": 17.19,
+   "rot_worst": "spine1",
+   "pos_err_mm": 0.004,
+   "clamp_loss_mm": 0.01,
+   "clamp_worst": "farm_L"
+  }
+ ],
+ "B_poses": [
+  {
+   "pose": 0,
+   "rot_err_max": 17.57,
+   "rot_worst": "thigh_L",
+   "pos_err_max_mm": 0.007,
+   "clamp_loss_max_mm": 61.56,
+   "loss_worst": "toe_end_L"
+  },
+  {
+   "pose": 1,
+   "rot_err_max": 21.81,
+   "rot_worst": "spine1",
+   "pos_err_max_mm": 0.01,
+   "clamp_loss_max_mm": 39.5,
+   "loss_worst": "toe_end_L"
+  },
+  {
+   "pose": 2,
+   "rot_err_max": 15.58,
+   "rot_worst": "thigh_L",
+   "pos_err_max_mm": 0.006,
+   "clamp_loss_max_mm": 42.0,
+   "loss_worst": "toe_end_L"
+  },
+  {
+   "pose": 3,
+   "rot_err_max": 13.9,
+   "rot_worst": "uarm_L",
+   "pos_err_max_mm": 0.006,
+   "clamp_loss_max_mm": 73.31,
+   "loss_worst": "toe_end_R"
+  },
+  {
+   "pose": 4,
+   "rot_err_max": 19.91,
+   "rot_worst": "spine1",
+   "pos_err_max_mm": 0.007,
+   "clamp_loss_max_mm": 68.34,
+   "loss_worst": "toe_end_R"
+  },
+  {
+   "pose": 5,
+   "rot_err_max": 12.56,
+   "rot_worst": "uarm_L",
+   "pos_err_max_mm": 0.007,
+   "clamp_loss_max_mm": 24.85,
+   "loss_worst": "toe_end_L"
+  },
+  {
+   "pose": 6,
+   "rot_err_max": 25.53,
+   "rot_worst": "spine1",
+   "pos_err_max_mm": 0.009,
+   "clamp_loss_max_mm": 46.13,
+   "loss_worst": "hand_end_L"
+  },
+  {
+   "pose": 7,
+   "rot_err_max": 18.52,
+   "rot_worst": "spine1",
+   "pos_err_max_mm": 0.017,
+   "clamp_loss_max_mm": 38.73,
+   "loss_worst": "head_end"
+  },
+  {
+   "pose": 8,
+   "rot_err_max": 21.36,
+   "rot_worst": "spine1",
+   "pos_err_max_mm": 0.004,
+   "clamp_loss_max_mm": 30.26,
+   "loss_worst": "toe_end_L"
+  },
+  {
+   "pose": 9,
+   "rot_err_max": 13.8,
+   "rot_worst": "thigh_R",
+   "pos_err_max_mm": 0.011,
+   "clamp_loss_max_mm": 130.16,
+   "loss_worst": "toe_end_R"
+  },
+  {
+   "pose": 10,
+   "rot_err_max": 12.62,
+   "rot_worst": "spine1",
+   "pos_err_max_mm": 0.008,
+   "clamp_loss_max_mm": 71.74,
+   "loss_worst": "foot_L"
+  },
+  {
+   "pose": 11,
+   "rot_err_max": 18.62,
+   "rot_worst": "thigh_R",
+   "pos_err_max_mm": 0.004,
+   "clamp_loss_max_mm": 76.72,
+   "loss_worst": "toe_end_R"
+  },
+  {
+   "pose": 12,
+   "rot_err_max": 14.43,
+   "rot_worst": "spine1",
+   "pos_err_max_mm": 0.004,
+   "clamp_loss_max_mm": 48.75,
+   "loss_worst": "toe_end_R"
+  },
+  {
+   "pose": 13,
+   "rot_err_max": 26.53,
+   "rot_worst": "spine1",
+   "pos_err_max_mm": 0.004,
+   "clamp_loss_max_mm": 115.98,
+   "loss_worst": "foot_R"
+  },
+  {
+   "pose": 14,
+   "rot_err_max": 17.32,
+   "rot_worst": "spine1",
+   "pos_err_max_mm": 0.015,
+   "clamp_loss_max_mm": 172.81,
+   "loss_worst": "hand_end_L"
+  },
+  {
+   "pose": 15,
+   "rot_err_max": 18.04,
+   "rot_worst": "thigh_R",
+   "pos_err_max_mm": 0.006,
+   "clamp_loss_max_mm": 63.39,
+   "loss_worst": "toe_end_R"
+  },
+  {
+   "pose": 16,
+   "rot_err_max": 21.0,
+   "rot_worst": "spine1",
+   "pos_err_max_mm": 0.006,
+   "clamp_loss_max_mm": 70.74,
+   "loss_worst": "foot_R"
+  },
+  {
+   "pose": 17,
+   "rot_err_max": 10.95,
+   "rot_worst": "thigh_R",
+   "pos_err_max_mm": 0.012,
+   "clamp_loss_max_mm": 75.89,
+   "loss_worst": "foot_R"
+  },
+  {
+   "pose": 18,
+   "rot_err_max": 17.45,
+   "rot_worst": "thigh_L",
+   "pos_err_max_mm": 0.006,
+   "clamp_loss_max_mm": 37.28,
+   "loss_worst": "toe_end_L"
+  },
+  {
+   "pose": 19,
+   "rot_err_max": 22.84,
+   "rot_worst": "spine1",
+   "pos_err_max_mm": 0.009,
+   "clamp_loss_max_mm": 42.95,
+   "loss_worst": "foot_R"
+  },
+  {
+   "pose": 20,
+   "rot_err_max": 16.22,
+   "rot_worst": "thigh_R",
+   "pos_err_max_mm": 0.009,
+   "clamp_loss_max_mm": 66.49,
+   "loss_worst": "toe_end_R"
+  },
+  {
+   "pose": 21,
+   "rot_err_max": 18.41,
+   "rot_worst": "thigh_R",
+   "pos_err_max_mm": 0.012,
+   "clamp_loss_max_mm": 67.58,
+   "loss_worst": "toe_end_R"
+  },
+  {
+   "pose": 22,
+   "rot_err_max": 13.09,
+   "rot_worst": "thigh_R",
+   "pos_err_max_mm": 0.008,
+   "clamp_loss_max_mm": 54.05,
+   "loss_worst": "foot_R"
+  },
+  {
+   "pose": 23,
+   "rot_err_max": 12.96,
+   "rot_worst": "spine2",
+   "pos_err_max_mm": 0.007,
+   "clamp_loss_max_mm": 36.57,
+   "loss_worst": "hand_end_L"
+  },
+  {
+   "pose": 24,
+   "rot_err_max": 17.99,
+   "rot_worst": "thigh_R",
+   "pos_err_max_mm": 0.005,
+   "clamp_loss_max_mm": 77.29,
+   "loss_worst": "toe_end_R"
+  },
+  {
+   "pose": 25,
+   "rot_err_max": 13.8,
+   "rot_worst": "spine1",
+   "pos_err_max_mm": 0.006,
+   "clamp_loss_max_mm": 49.61,
+   "loss_worst": "toe_end_L"
+  },
+  {
+   "pose": 26,
+   "rot_err_max": 12.93,
+   "rot_worst": "spine2",
+   "pos_err_max_mm": 0.018,
+   "clamp_loss_max_mm": 38.63,
+   "loss_worst": "toe_end_L"
+  },
+  {
+   "pose": 27,
+   "rot_err_max": 19.47,
+   "rot_worst": "spine1",
+   "pos_err_max_mm": 0.016,
+   "clamp_loss_max_mm": 67.42,
+   "loss_worst": "toe_end_R"
+  },
+  {
+   "pose": 28,
+   "rot_err_max": 21.77,
+   "rot_worst": "spine1",
+   "pos_err_max_mm": 0.004,
+   "clamp_loss_max_mm": 29.09,
+   "loss_worst": "toe_end_R"
+  },
+  {
+   "pose": 29,
+   "rot_err_max": 22.13,
+   "rot_worst": "spine1",
+   "pos_err_max_mm": 0.006,
+   "clamp_loss_max_mm": 50.79,
+   "loss_worst": "toe_end_R"
+  }
+ ],
+ "B_per_joint": {
+  "hips": {
+   "rot": 0.0,
+   "loss": 0.0,
+   "clampdeg": 0.0,
+   "pos": 0.0
+  },
+  "spine1": {
+   "rot": 26.53,
+   "loss": 0.0,
+   "clampdeg": 3.89,
+   "pos": 0.0
+  },
+  "spine2": {
+   "rot": 12.96,
+   "loss": 8.08,
+   "clampdeg": 6.17,
+   "pos": 0.0
+  },
+  "spine3": {
+   "rot": 0.0,
+   "loss": 17.33,
+   "clampdeg": 15.31,
+   "pos": 0.0
+  },
+  "neck": {
+   "rot": 0.01,
+   "loss": 26.39,
+   "clampdeg": 15.31,
+   "pos": 0.0
+  },
+  "head": {
+   "rot": 0.0,
+   "loss": 28.44,
+   "clampdeg": 15.31,
+   "pos": 0.0
+  },
+  "clav_L": {
+   "rot": 0.03,
+   "loss": 23.12,
+   "clampdeg": 15.31,
+   "pos": 0.0
+  },
+  "uarm_L": {
+   "rot": 13.9,
+   "loss": 46.11,
+   "clampdeg": 15.31,
+   "pos": 0.01
+  },
+  "farm_L": {
+   "rot": 0.0,
+   "loss": 108.72,
+   "clampdeg": 17.16,
+   "pos": 0.01
+  },
+  "hand_L": {
+   "rot": 0.04,
+   "loss": 167.28,
+   "clampdeg": 17.16,
+   "pos": 0.0
+  },
+  "thigh_L": {
+   "rot": 17.57,
+   "loss": 0.0,
+   "clampdeg": 0.0,
+   "pos": 0.0
+  },
+  "shin_L": {
+   "rot": 0.02,
+   "loss": 0.01,
+   "clampdeg": 17.57,
+   "pos": 0.01
+  },
+  "foot_L": {
+   "rot": 0.01,
+   "loss": 71.74,
+   "clampdeg": 17.57,
+   "pos": 0.02
+  },
+  "toe_L": {
+   "rot": 0.04,
+   "loss": 66.32,
+   "clampdeg": 17.57,
+   "pos": 0.02
+  },
+  "clav_R": {
+   "rot": 0.04,
+   "loss": 31.44,
+   "clampdeg": 15.31,
+   "pos": 0.0
+  },
+  "uarm_R": {
+   "rot": 13.81,
+   "loss": 47.05,
+   "clampdeg": 15.31,
+   "pos": 0.01
+  },
+  "farm_R": {
+   "rot": 0.0,
+   "loss": 89.96,
+   "clampdeg": 26.36,
+   "pos": 0.01
+  },
+  "hand_R": {
+   "rot": 0.06,
+   "loss": 114.7,
+   "clampdeg": 26.36,
+   "pos": 0.0
+  },
+  "thigh_R": {
+   "rot": 18.62,
+   "loss": 0.0,
+   "clampdeg": 0.0,
+   "pos": 0.0
+  },
+  "shin_R": {
+   "rot": 0.02,
+   "loss": 0.01,
+   "clampdeg": 18.62,
+   "pos": 0.01
+  },
+  "foot_R": {
+   "rot": 0.0,
+   "loss": 115.98,
+   "clampdeg": 18.62,
+   "pos": 0.01
+  },
+  "toe_R": {
+   "rot": 0.0,
+   "loss": 114.5,
+   "clampdeg": 18.62,
+   "pos": 0.02
+  }
+ },
+ "B_fail_joints": {
+  "spine1": {
+   "rot": 26.53,
+   "loss": 0.0,
+   "clampdeg": 3.89,
+   "pos": 0.0
+  },
+  "spine2": {
+   "rot": 12.96,
+   "loss": 8.08,
+   "clampdeg": 6.17,
+   "pos": 0.0
+  },
+  "uarm_L": {
+   "rot": 13.9,
+   "loss": 46.11,
+   "clampdeg": 15.31,
+   "pos": 0.01
+  },
+  "thigh_L": {
+   "rot": 17.57,
+   "loss": 0.0,
+   "clampdeg": 0.0,
+   "pos": 0.0
+  },
+  "uarm_R": {
+   "rot": 13.81,
+   "loss": 47.05,
+   "clampdeg": 15.31,
+   "pos": 0.01
+  },
+  "thigh_R": {
+   "rot": 18.62,
+   "loss": 0.0,
+   "clampdeg": 0.0,
+   "pos": 0.0
+  }
+ },
+ "B_clamp_loss_max_mm": 172.81,
+ "B_rot_err_max_deg": 26.53,
+ "B_pos_err_max_mm": 0.018,
+ "verdict": "FAIL"
+}

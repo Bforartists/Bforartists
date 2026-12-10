@@ -1,0 +1,56 @@
+{
+ "name": "arp",
+ "launch": "<work>/variety/arp/launch.json",
+ "blend_open": "<work>/window/v5_5\\tests\\rigs\\variety\\arp.blend",
+ "keys": [
+  "armature",
+  "blend",
+  "map",
+  "notes"
+ ],
+ "map": "<work>/variety/arp/maps/arp_light_fk_ankle80.json",
+ "armature": "ARP RIG BIPED Light",
+ "fk_start": false,
+ "notes_chars": 1553,
+ "notes_lines_total": 15,
+ "notes_lines_shown": 15,
+ "notes_chars_shown": 1554,
+ "notes_cut_after": null,
+ "libraries": [],
+ "images_relative": [],
+ "texts_registering": [],
+ "armatures": [
+  "ARP RIG BIPED Light"
+ ],
+ "map_format": 2,
+ "map_armature": "ARP RIG BIPED Light",
+ "map_pins_default": [
+  "foot_L",
+  "foot_R"
+ ],
+ "armature_found": true,
+ "prepare": "ok",
+ "prepare_info": {
+  "tool": true,
+  "kind": "custom",
+  "armature": "ARP RIG BIPED Light",
+  "mode_now": "POSE",
+  "map": "<work>/variety/arp/maps/arp_light_fk_ankle80.json",
+  "joints": 26
+ },
+ "joints": 26,
+ "pins_at_start": [],
+ "mode": "POSE",
+ "drag": {
+  "joint": "toe_end_R",
+  "moved_mm": 79.89595769274038,
+  "root_pinned_moved_mm": 0.0,
+  "unfollowed": []
+ },
+ "undo": {
+  "pose_back_mm": 0.0,
+  "pins_after_undo": [
+   "hips"
+  ]
+ }
+}

@@ -1,0 +1,280 @@
+{
+ "kind": "plain",
+ "nomesh": true,
+ "cases": [
+  {
+   "case": "idle, no pins",
+   "escaped": [],
+   "texts": 9,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [],
+   "drawn": 0,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 7,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 0,
+   "cache": 0
+  },
+  {
+   "case": "idle, pins (feet loc, right hand rot) and a lock (left elbow)",
+   "escaped": [],
+   "texts": 9,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [],
+   "drawn": 0,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 0,
+   "cache": 4
+  },
+  {
+   "case": "idle again (cache)",
+   "escaped": [],
+   "texts": 9,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [],
+   "drawn": 0,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 0,
+   "cache": 4
+  },
+  {
+   "case": "hover on a joint dot",
+   "escaped": [],
+   "texts": 10,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [],
+   "drawn": 0,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 0,
+   "cache": 5
+  },
+  {
+   "case": "hover on the chest section",
+   "escaped": [],
+   "texts": 9,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [],
+   "drawn": 0,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 0,
+   "cache": 5
+  },
+  {
+   "case": "hover on the upper arm section",
+   "escaped": [],
+   "texts": 9,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [],
+   "drawn": 0,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 0,
+   "cache": 5
+  },
+  {
+   "case": "highlight off",
+   "escaped": [],
+   "texts": 9,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [],
+   "drawn": 0,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 7,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 0,
+   "cache": 5
+  },
+  {
+   "case": "tint strength 0",
+   "escaped": [],
+   "texts": 9,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [],
+   "drawn": 0,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 0,
+   "cache": 5
+  },
+  {
+   "case": "joint drag of the left hand",
+   "escaped": [],
+   "texts": 11,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [],
+   "drawn": 0,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 0,
+   "cache": 5
+  },
+  {
+   "case": "SCRIPT ERROR",
+   "tb": "Traceback (most recent call last):\n  File \"<work>/window/v5_7\\review\\scripts\\a_overlay.py\", line 74, in <module>\n    plan = V57.plan_surface(S, C.joint_positions(), hit[\"joint\"], hit[\"hit\"], mode); C.hover = None; C.hover_sec = None\n                                                    ~~~^^^^^^^^^\nTypeError: 'NoneType' object is not subscriptable\n"
+  }
+ ]
+}

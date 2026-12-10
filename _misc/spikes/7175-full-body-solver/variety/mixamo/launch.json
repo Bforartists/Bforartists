@@ -1,0 +1,6 @@
+{
+  "blend": "<work>/variety/mixamo/rig/mixamo__biped_light_IKstored_original.blend",
+  "map": "<work>/variety/mixamo/maps/mixamo_puppet.json",
+  "armature": "MX RIG BIPED Light",
+  "notes": "Mixamo control rig, light biped, the original file as stored (IK), write mode keep. Changed after review: the FK copy snapped hand-made FK poses at the first press. Try first: pin both feet and drag the hips down (squat), drag a hand to the head or across the chest, drag the head forward with feet and hips pinned. Known rough: dragging the chest with the hips pinned does nothing. A knee drag swings a straight leg instead of folding the knee. A bow folds the neck, not the back. Hand around a pinned elbow: the wrist flips. Do not change the IK/FK property or Ctrl_Master during a drag."
+}

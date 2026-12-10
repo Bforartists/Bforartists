@@ -1,0 +1,6 @@
+{
+ "blend": "<work>/variety/quadruped/rig/dog_plain.blend",
+ "map": "<work>/variety/quadruped/maps/dog_plain.json",
+ "armature": "PLAIN QUADRUPED",
+ "notes": "Plain quadruped (deform skeleton only, no controls, 36 puppet joints), hand-corrected map. Start with: the four paws are pinned by default (pawHL/pawHR/pawFL/pawFR); drag the HIPS down and sideways (sit, shift weight), the CHEST down (play bow), the HEAD tip aside and then to the ground (the whole front dives, the neck bends), the TAIL tip (only the tail moves), and a FRONT PAW with the other three pinned (lift a paw). Switch the pin of one paw off to take a step. The hind knee (stifle) bends forward and the hock backward, they do not flip with this map (they do flip with the automatic map). AVOID: dragging the chest or the head tip up past the reach of the pinned hind legs (rearing: 250 mm short, the body only tilts); and the 'hind paw back and up' drag with the automatic map. No ears or other secondary parts exist in this dog. Variant maps for comparison: dog_plain_auto.json (automatic, joint ids = deform bone names, use the same blend) and dog_plain_c1.json (structure only, no limits)."
+}

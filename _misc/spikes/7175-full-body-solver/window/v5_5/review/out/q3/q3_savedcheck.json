@@ -1,0 +1,12 @@
+{
+ "stage": "savedcheck",
+ "file": "<work>/window/v5_5\\review\\tmp\\q3_saved\\rig.blend",
+ "armatures_hidden": {
+  "META BIPED Light": false,
+  "RIG BIPED Light": false
+ },
+ "hid_keys": [],
+ "pins_props": {
+  "RIG BIPED Light": 1285
+ }
+}

@@ -1,0 +1,184 @@
+--- ../code/puppet_v57.py	2026-12-09 16:48:12.973258900 -0500
++++ code_patch/code/puppet_v57.py	2026-12-09 17:41:02.293801700 -0500
+@@ -46,7 +46,9 @@
+         if self.valid and not force: return False
+         t0 = time.perf_counter(); R = self.R; S = R.S; dg = bpy.context.evaluated_depsgraph_get(); b2j = {b: S.idx[j] for b, j in R.map["mesh_follow"].items()}
+         for it in self.items:
+-            ob = bpy.data.objects[it["name"]]; ev = ob.evaluated_get(dg); me = ev.data; n = len(me.vertices); npoly = len(me.polygons)
++            ob = bpy.data.objects.get(it["name"]); it["skip"] = ob is None or not ob.visible_get()  # RV57 (finding A3): a hidden mesh (eye: picked and tinted although nobody sees it; monitor icon: ValueError at every pick and draw, a red error line for good) or a missing one is left out
++            if it["skip"]: continue
++            ev = ob.evaluated_get(dg); me = ev.data; n = len(me.vertices); npoly = len(me.polygons)
+             if it["topo"] != (n, npoly):
+                 it["Wj"] = self._weights(ob, me, S, b2j); it["topo"] = (n, npoly)
+                 me.calc_loop_triangles(); nt = len(me.loop_triangles); tri = np.empty(nt * 3, np.int32); me.loop_triangles.foreach_get("vertices", tri); it["tri"] = tri.reshape(-1, 3)
+@@ -65,6 +67,7 @@
+         The weight at the hit is the inverse-distance mean of the weights of the hit polygon's vertices (the largest weight of the face, as asked)"""
+         self.refresh(); best = None
+         for k, it in enumerate(self.items):
++            if it.get("skip", True): continue  # RV57 (finding A3)
+             o = it["Mi"] @ np.append(np.asarray(origin, float), 1.0); d = it["Mi"][:3, :3] @ np.asarray(direction, float); nd = np.linalg.norm(d)
+             r = it["bvh"].ray_cast(Vector(o[:3]), Vector(d / nd))
+             if r[0] is None: continue
+@@ -83,6 +86,7 @@
+         if key in self._sec: return self._sec[key]
+         t0 = time.perf_counter(); P = []; W = []
+         for it in self.items:
++            if it.get("skip", True): continue  # RV57 (finding A3)
+             w = it["Wj"][:, j]; tri = it["tri"]; keep = w[tri].max(1) > SEC_THR; idx = tri[keep].ravel()
+             P.append((it["world"][idx] + it["nrm"][idx] * offset).astype(np.float32)); W.append(w[idx].astype(np.float32))
+         out = (np.concatenate(P) if P else np.zeros((0, 3), np.float32), np.concatenate(W) if W else np.zeros(0, np.float32))
+@@ -171,6 +175,15 @@
+     return best if perp(best) > 0.12 * float(np.linalg.norm(S.P0[best] - S.P0[J])) and perp(best) > 0.008 * (S.P0[:, 2].max() - S.P0[:, 2].min() + 1e-9) else (m if m is not None else best)
+ 
+ 
++def _branch_below(S, c):  # RV57 (finding A4): is there a branching joint (two or more children) at c or below it
++    todo = [c]
++    while todo:
++        k = todo.pop(); kids = [x for x in range(S.N) if S.parent[x] == k]
++        if len(kids) > 1: return True
++        todo += kids
++    return False
++
++
+ def plan_surface(S, Pw, J, hit, mode="auto"):
+     """V57 (A2): decide at the press how the section of J is dragged. Pw = joint positions in the rig (scene units). Returns dict(kind, dj, main):
+     kind "child": the touched point is clearly along the bone, near its child joint: that child joint follows the mouse (the old joint drag);
+@@ -180,7 +193,9 @@
+     main = main_child(S, J)
+     if main is None: return dict(kind="joint", dj=J, main=None)
+     a0 = np.asarray(hit, float) - Pw[J]; L = Pw[main] - Pw[J]; ll = float(np.linalg.norm(L)); t = float(a0 @ L) / max(ll * ll, 1e-12); perp = float(np.linalg.norm(a0 - t * L))
+-    if mode == "auto" and t > 0.8 and perp < 0.4 * ll: return dict(kind="child", dj=main, main=main)
++    branching = len([c for c in range(S.N) if S.parent[c] == J]) > 1  # RV57 (finding A1): at a branching joint (chest, hips) the skin often lies beyond the short bone (plain chest: t 1.09): 57-80 % of the chest skin became a neck drag (a lean, no twist)
++    if mode == "auto" and t > 0.8 and perp < 0.4 * ll and not branching: return dict(kind="child", dj=main, main=main)
++    if mode in ("auto", "trackball") and not branching and _branch_below(S, main): return dict(kind="child", dj=main, main=main)  # RV57 (finding A4): a lower spine section (single child, the chest above it) turned by swing / trackball made the kit over-turn the chest (48 deg in one frame while the section turned 7.5): hands thrown 264-654 mm in one frame in 10 of 12 Rigify and 9 of 12 Mixamo drags. Until kit v6 it is the old drag of the joint above; Ctrl (twist) still turns it
+     return dict(kind="rot", dj=J, main=main, lever=lever_child(S, J))
+ 
+ 
+@@ -193,12 +208,14 @@
+         self.axis = self.W0 @ S.Q[J][:, 1]; self.axis = self.axis / np.linalg.norm(self.axis); self.H = R.height_world
+         self.lever = plan.get("lever") if self.kind == "rot" else None; self.Cj = self.dj if self.kind != "rot" else self.lever      # Cj: the child whose place follows the rotation
+         self.Cpos = R.to_world(pose0.P[self.Cj]) if self.Cj is not None else None; self.last = None
++        self.Toff = np.zeros(3)  # RV57 (finding A2): mouse point minus held point at the last mode switch (zero until a switch)
+ 
+-    def rebase(self, W_now, Rm):
++    def rebase(self, W_now, Rm, T_now=None):
+         """the mode changed during the drag: the held point is where the last target put it, the mouse start is that point (no jump)"""
+         self.W0 = W_now.copy(); self.a0 = Rm @ self.a0; self.axis = Rm @ self.axis
+         if self.Cpos is not None: self.Cpos = self.Jpos + Rm @ (self.Cpos - self.Jpos)
+         self.P0 = self.Jpos + self.a0
++        if T_now is not None: self.Toff = np.asarray(T_now, float) - self.P0  # RV57 (finding A2): after a turn the mouse is not on the held point (auto: the point lies on a sphere, the mouse on the drag plane); measured from P0 the next target turned the section again (22-770 mm jump with the mouse still). Now the mouse point at the switch maps onto the held point
+ 
+ 
+ def surface_drag_target(grab, T, mode="auto"):
+@@ -207,7 +224,7 @@
+     section's joint that brings the held point to the mouse ray point), "twist" (Ctrl: only the turn about the bone's own axis), "trackball" (R / sidebar switch: the section turns about its joint like a
+     trackball, whatever point was grabbed). A point near the child joint is a plain child joint drag (grab.kind == "child") unless twist / trackball is asked.
+     Returns dict(dj=joint the kit drags, target=its target (scene units), rot=(J index, 3x3 world orientation target of J) or None, angle_deg, mode)."""
+-    T = np.asarray(T, float); g = grab; v = T - g.P0
++    g = grab; T = np.asarray(T, float) - getattr(g, "Toff", 0.0); v = T - g.P0  # RV57 (finding A2): the mouse measured from where it was at the last mode switch
+     if g.kind == "joint" or g.kind == "child":
+         base = g.Cpos if g.kind == "child" else g.Jpos
+         return dict(dj=g.dj, target=base + v, rot=None, angle_deg=0.0, mode=g.kind, Rm=np.eye(3))
+@@ -472,7 +489,7 @@
+ 
+ def remove_baked(core, rec_key=None):
+     """"Remove baked keys": delete exactly the keys the last bake wrote and put back the keys it replaced or deleted (type, value, handles); curves the bake created go too. Returns dict(removed, restored, curves_removed)"""
+-    ob = core.R.ob; removed = restored = cr = 0
++    ob = core.R.ob; removed = restored = cr = 0; kept = 0
+     for rk in ([rec_key] if rec_key else [BAKE_KEY, IK_KEY]):
+         txt = ob.get(rk)
+         if not txt: continue
+@@ -482,14 +499,21 @@
+             fc, ow = by[key]; orig = rec["orig"].get(key, {})
+             for fr_ in sorted(int(x) for x in frames):
+                 pt = next((k for k in fc.keyframe_points if abs(k.co.x - fr_) < 1e-4), None)
++                bv = frames[str(fr_)] if isinstance(frames, dict) else None
++                if pt is not None and isinstance(bv, list) and abs(pt.co.y - bv[1]) > 1e-6: kept += 1; continue   # RV57 (finding B2): the animator changed this key after the bake (edited it or keyed over it): it is his now, Remove leaves it
+                 if str(fr_) in orig:
+                     if pt is None: pt = fc.keyframe_points.insert(fr_, orig[str(fr_)]["y"], options={'FAST'}); pt.co.x = fr_
+                     _kset(pt, orig[str(fr_)]); restored += 1
+                 elif pt is not None: fc.keyframe_points.remove(pt); removed += 1
+             fc.update()
+             if key not in rec["curves"] and len(fc.keyframe_points) == 0: ow.remove(fc); cr += 1
++        if rec.get("static"):  # RV57 (finding B1): controls that had no keys before the bake keep the value of the last evaluated baked frame once their curves are gone: put back their values from before the bake
++            snap = {c: tuple(tuple(x) for x in v) for c, v in rec["static"].items() if c in core.R.pb}
++            if snap: core.R.restore(snap)
+         del ob[rk]
+-    return dict(removed=removed, restored=restored, curves_removed=cr)
++    if removed or restored:  # RV57 (finding B1): keyed channels evaluated again at this frame (the restore above wrote static values into them too)
++        sc_ = bpy.context.scene; sc_.frame_set(sc_.frame_current); core.R.rebind()
++    return dict(removed=removed, restored=restored, curves_removed=cr, kept_edited=kept)
+ 
+ 
+ def settle_all(d, limit=400):
+@@ -542,6 +566,7 @@
+     if frames[-1] != end: frames.append(end)
+     read_keys(core)
+     mode = core.mode; items = R.plan(mode); controls = [it[0] for it in items]
++    static = {c: [list(x) for x in v] for c, v in R.snapshot(controls).items() if not isinstance(c, tuple)}  # RV57 (finding B1): channel values before the bake (the un-keyed ones are what Remove must give back)
+     # pass 1: what the animation does (before anything is keyed)
+     anim = {}; t1 = time.perf_counter()
+     for f in frames: sc.frame_set(f); R.rebind(); anim[f] = R.snapshot(controls)
+@@ -580,9 +605,9 @@
+             fr_ = int(round(k.co.x))
+             if fr_ in frames and abs(k.co.x - fr_) < 1e-4 and (k.type == key_type or str(fr_) in pre["keys"].get(key, {})):
+                 if k.type != key_type: k.type = key_type                         # an original key the bake replaced: marked as baked too (the removal puts its old value and type back)
+-                fl.append(str(fr_))
+-        if fl: baked[key] = {x: 1 for x in fl}
+-    ob[BAKE_KEY] = json.dumps(dict(frames=frames, curves=pre["curves"], orig=pre["keys"], baked=baked, controls=ctl, step=int(step)))
++                fl.append((str(fr_), float(k.co.y)))
++        if fl: baked[key] = {x: ["b", y] for x, y in fl}  # RV57 (finding B2): the baked value is kept, so that Remove can tell a key the animator changed afterwards
++    ob[BAKE_KEY] = json.dumps(dict(frames=frames, curves=pre["curves"], orig=pre["keys"], baked=baked, controls=ctl, step=int(step), static={c: static[c] for c in ctl if c in static}))
+     core.wp = tuple(a.copy() for a in R.joint_world()); core.dirty = True; core.check_due = True; core.save_pins()
+     return dict(frames=frames, solved_frames=len(solved_frames), ms_per_frame=float(np.mean(per)) if per else 0.0, ms_total=(time.perf_counter() - t_all) * 1e3, controls=ctl, keys_inserted=n, fcurve_keys=sum(len(v) for v in baked.values()), fcurves_touched=len(baked), replaced_old_bake=rem, pin_slip_mm=slip, step=int(step))
+ 
+@@ -619,7 +644,7 @@
+     sc = bpy.context.scene; f0 = sc.frame_current; lm = R.limbs[ln]; ctrl = lm["ik"]["target"]["control"]
+     for r in core.tracks[jn]:
+         b = r["b"] if r["b"] is not None else max(r["a"], default_range(core)[1])
+-        for f in sorted(set([r["a"], (r["a"] + b) // 2, b])):
++        for f in range(r["a"], b + 1):  # RV57 (finding B5): every frame of the range (the first, middle and last frame missed a switch to FK inside the range: 34-55 mm slide, reported as held)
+             sc.frame_set(f); R.rebind()
+             if R.limb_mode_found(ln) != "ik": sc.frame_set(f0); R.rebind(); return False, "%s: this limb is in FK at frame %d: switch it to IK to hold without baking" % (short_(jn), f), {}
+     out = dict(ctrl=ctrl, ranges=[]); frames_all = []
+@@ -692,7 +717,7 @@
+     ob = core.R.ob
+     if ob.library is not None or ob.data.library is not None: return "the armature is linked from a library"
+     if ob.override_library is not None: return "the armature is a library override"
+-    if ("rig_id" in ob.data or "rig_ui" in ob.data or any(k.startswith("rig_ui") for k in ob.data.keys())) and not allow_generated: return "a generated (Rigify) control rig: use the rig's IK or bake, or tick Allow on generated rigs"
++    if ("rig_id" in ob.data or "rig_ui" in ob.data or any(k.startswith("rig_ui") for k in ob.data.keys())): return "a generated (Rigify) control rig: use the rig's IK or bake"  # RV57 (finding B6): always blocked; with "Allow on generated rigs" the IK went on the two DEF shin segments: the shin bent 40-52 deg in its middle and the controls stayed 301 mm away
+     return None
+ 
+ 
+@@ -767,6 +792,21 @@
+     del ob[HOLD_KEY]; core.R.vl.update(); return dict(constraints=nc, empties=ne, curves=ncu)
+ 
+ 
++def holder_miss(core, joints):
++    """RV57 (finding B4): worst distance (mm, frame) between each held joint and its held place over the frames of its ranges, with the holders in place"""
++    R = core.R; sc = bpy.context.scene; f0 = sc.frame_current; out = {}
++    try:
++        for jn in joints:
++            for r in core.tracks.get(jn, []):
++                if r["loc"] is None: continue
++                b = r["b"] if r["b"] is not None else max(r["a"], default_range(core)[1])
++                for f in range(r["a"], min(b, r["a"] + 400) + 1):
++                    sc.frame_set(f); R.rebind(); d = float(np.linalg.norm(R.to_world(R.joint_world()[0][R.S.idx[jn]]) - R.to_world(r["loc"])) * 1e3)
++                    if d > out.get(jn, (-1, 0))[0]: out[jn] = (d, f)
++    finally: sc.frame_set(f0); R.rebind()
++    return out
++
++
+ def hold_pins(core, method="AUTO", start=None, end=None, step=1, ramp=0, allow_generated=False):
+     """how to hold animated pins: AUTO = rig IK, then holders, then bake; IK = only the rig's IK; HOLDERS = holders (bake never); BAKE = bake everything.
+     Returns dict(per_joint={joint: (method used, message)}, bake=result or None, holders=report)"""
+@@ -783,6 +823,9 @@
+     if method in ("AUTO", "HOLDERS"):
+         hrep = add_holders(core, todo, ramp=ramp, allow_generated=allow_generated)
+         for jn, bone, n, en in hrep["added"]: per[jn] = ("HOLDER", "%s: holder %s: IK constraint '%s' on %s (chain of %d), target %s" % (short_(jn), en, HOLD_CON, bone, n, en))
++        miss = holder_miss(core, [x[0] for x in hrep["added"]])  # RV57 (finding B4): a holder whose chain cannot reach says so (it was reported as held when it missed by 647 mm)
++        for jn, (mm_, f_) in miss.items():
++            if mm_ > 2.0: per[jn] = ("HOLDER", "%s: holder misses by %.0f mm at frame %d (its chain cannot reach): bake it instead. " % (short_(jn), mm_, f_) + per[jn][1])
+         rest = [jn for jn, why in hrep["skipped"]]
+         for jn, why in hrep["skipped"]: per[jn] = ("none", "%s: no holder: %s" % (short_(jn), why))
+     br = None

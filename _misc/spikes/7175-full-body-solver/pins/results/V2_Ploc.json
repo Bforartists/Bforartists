@@ -1,0 +1,743 @@
+{
+ "scenario": "V2",
+ "variant": "Ploc",
+ "note": "pull the hips (both feet pinned); the head under each kind of pin and lock",
+ "test_joint": "mixamorig:Head",
+ "test_label": "head",
+ "pinned": [
+  "footL",
+  "footR",
+  "tj"
+ ],
+ "pin_labels": {
+  "footL": [
+   "foot L",
+   "mixamorig:LeftFoot"
+  ],
+  "footR": [
+   "foot R",
+   "mixamorig:RightFoot"
+  ]
+ },
+ "base_pinned": [
+  "footL",
+  "footR"
+ ],
+ "targets": [
+  "hips fwd60",
+  "hips right60",
+  "hips back60",
+  "hips down30+fwd60"
+ ],
+ "joint_names": [
+  "mixamorig:Hips",
+  "mixamorig:Spine",
+  "mixamorig:Spine1",
+  "mixamorig:Spine2",
+  "mixamorig:Neck",
+  "mixamorig:Head",
+  "mixamorig:HeadTop_End",
+  "mixamorig:LeftShoulder",
+  "mixamorig:LeftArm",
+  "mixamorig:LeftForeArm",
+  "mixamorig:LeftHand",
+  "mixamorig:RightShoulder",
+  "mixamorig:RightArm",
+  "mixamorig:RightForeArm",
+  "mixamorig:RightHand",
+  "mixamorig:LeftUpLeg",
+  "mixamorig:LeftLeg",
+  "mixamorig:LeftFoot",
+  "mixamorig:LeftToeBase",
+  "mixamorig:LeftToe_End",
+  "mixamorig:RightUpLeg",
+  "mixamorig:RightLeg",
+  "mixamorig:RightFoot",
+  "mixamorig:RightToeBase",
+  "mixamorig:RightToe_End",
+  "mixamorig:HeadTop_End.tip",
+  "mixamorig:LeftHand.tip",
+  "mixamorig:RightHand.tip",
+  "mixamorig:LeftToe_End.tip",
+  "mixamorig:RightToe_End.tip"
+ ],
+ "records": [
+  {
+   "target_miss_mm": 12.436561435168127,
+   "puppet_miss_mm": 12.436571687764953,
+   "target_dist_mm": 60.0,
+   "drag_joint": "mixamorig:Hips",
+   "pins": [
+    {
+     "joint": "mixamorig:LeftFoot",
+     "move_mm": 0.2512460878036248,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:LeftToeBase",
+     "move_mm": 0.24530298448034504,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:LeftToe_End",
+     "move_mm": 0.008389394280285368,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:LeftToe_End.tip",
+     "move_mm": 0.008375410373268131,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:RightFoot",
+     "move_mm": 0.2512460878036248,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:RightToeBase",
+     "move_mm": 0.24530298448034504,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:RightToe_End",
+     "move_mm": 0.008389394280285368,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:RightToe_End.tip",
+     "move_mm": 0.008375410373268131,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:Head",
+     "move_mm": 0.9833582119381082,
+     "turn_deg": 7.876696373448039
+    }
+   ],
+   "pin_move_max_mm": 0.9833582119381082,
+   "pin_puppet_move_max_mm": 0.983430210184208,
+   "named_move_mm": {
+    "head": 39.31876109662151,
+    "neck": 12.518369174247557,
+    "chest": 28.39063265846118,
+    "hips": 47.61751467814985,
+    "handL": 21.373559943528914,
+    "handR": 21.373564133386733,
+    "footL": 0.2512460878036248,
+    "footR": 0.2512460878036248,
+    "shoulderL": 20.902661463681596,
+    "shoulderR": 20.902661463681596,
+    "elbowL": 21.311600745840046,
+    "elbowR": 21.31160260021889,
+    "kneeL": 3.644842480614128,
+    "kneeR": 3.644842480614128
+   },
+   "n_joints_moved_over_5mm": 19,
+   "n_joints": 30,
+   "mesh_move_max_mm": 54.507802194962046,
+   "joint_turn_deg": {
+    "mixamorig:Spine": 4.227834671459296,
+    "mixamorig:Neck": 2.1856904411318907,
+    "mixamorig:LeftUpLeg": 5.921332834962998,
+    "mixamorig:LeftLeg": 5.426048626702183,
+    "mixamorig:RightUpLeg": 5.921332834962998,
+    "mixamorig:RightLeg": 5.4260486267024515
+   },
+   "joint_turn_max_deg": 5.921332834962998,
+   "limit_excess_max_deg": 4.948761628012006e-08,
+   "limit_excess_joint": "mixamorig:RightForeArm",
+   "at_limit": [
+    "mixamorig:LeftLeg",
+    "mixamorig:RightLeg"
+   ],
+   "limit_use_max": 0.9859362544843018,
+   "joint_turn_all_deg": [
+    0.00653384085964273,
+    4.227834671459296,
+    0.36872842787303756,
+    1.1011025472653657,
+    2.1856904411318907,
+    0.0,
+    0.0,
+    0.0,
+    2.9575586669421963e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.9575586669421963e-06,
+    0.0,
+    0.0,
+    5.921332834962998,
+    5.426048626702183,
+    0.49960080388590683,
+    0.16301300571020022,
+    0.16502375890273055,
+    5.921332834962998,
+    5.4260486267024515,
+    0.49960080388590683,
+    0.16301300571020022,
+    0.16502375890273055,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_all_deg": [
+    0.0,
+    4.221213568010169,
+    4.5898257961467,
+    5.6910376513230965,
+    7.876733974863983,
+    7.876696373448039,
+    7.876696373448039,
+    5.690979516741999,
+    5.6910489236094435,
+    5.6910278179526115,
+    5.690707718677975,
+    5.690979516741999,
+    5.691107661760634,
+    5.691039559184243,
+    5.691188986681717,
+    5.924883550478134,
+    0.4643489116084905,
+    0.0,
+    0.0,
+    0.0,
+    5.924883689897528,
+    0.4643533181819791,
+    0.0,
+    0.0,
+    0.0,
+    7.876696373448039,
+    5.690707718677975,
+    5.691188986681717,
+    0.0,
+    0.0
+   ],
+   "fit_settled": true,
+   "ms_per_move": 8.67737250009668,
+   "iters": 7.925,
+   "undo_joint_diff_mm": 0.0,
+   "undo_mesh_diff_mm": 0.0,
+   "undo_channel_diff": 0.0,
+   "label": "hips fwd60",
+   "test_joint_move_mm": 0.9833582119381082,
+   "test_joint_world_turn_deg": 7.876696373448039,
+   "test_joint_local_turn_deg": 0.0,
+   "parent_joint_local_turn_deg": 2.1856904411318907,
+   "frozen_local_turn_max_deg": 0.0,
+   "frozen_names": [],
+   "hold_names": []
+  },
+  {
+   "target_miss_mm": 18.043159231969113,
+   "puppet_miss_mm": 18.043159531735075,
+   "target_dist_mm": 60.0,
+   "drag_joint": "mixamorig:Hips",
+   "pins": [
+    {
+     "joint": "mixamorig:LeftFoot",
+     "move_mm": 0.3269576121411536,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:LeftToeBase",
+     "move_mm": 0.3195406355358191,
+     "turn_deg": 0.09275860729385715
+    },
+    {
+     "joint": "mixamorig:LeftToe_End",
+     "move_mm": 0.002431254282465119,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:LeftToe_End.tip",
+     "move_mm": 0.002417920036552371,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:RightFoot",
+     "move_mm": 0.3437907665769656,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:RightToeBase",
+     "move_mm": 0.3359979929084958,
+     "turn_deg": 0.11617084469676213
+    },
+    {
+     "joint": "mixamorig:RightToe_End",
+     "move_mm": 0.002550984166382864,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:RightToe_End.tip",
+     "move_mm": 0.002536755842899266,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:Head",
+     "move_mm": 1.3325061610113984,
+     "turn_deg": 5.533183935247429
+    }
+   ],
+   "pin_move_max_mm": 1.3325061610113984,
+   "pin_puppet_move_max_mm": 1.3326333812919822,
+   "named_move_mm": {
+    "head": 27.60115416410369,
+    "neck": 8.884220433272265,
+    "chest": 21.939690655355335,
+    "hips": 42.209401583365704,
+    "handL": 69.31590303131946,
+    "handR": 66.58171570392263,
+    "footL": 0.3269576121411536,
+    "footR": 0.3437907665769656,
+    "shoulderL": 23.71865484316624,
+    "shoulderR": 21.641629874301188,
+    "elbowL": 44.04946732391839,
+    "elbowR": 41.18027348954485,
+    "kneeL": 28.025719241740497,
+    "kneeR": 28.0319248538256
+   },
+   "n_joints_moved_over_5mm": 21,
+   "n_joints": 30,
+   "mesh_move_max_mm": 78.93895852391357,
+   "joint_turn_deg": {
+    "mixamorig:Spine": 4.8668541436322315,
+    "mixamorig:Neck": 2.1929174114578887,
+    "mixamorig:LeftUpLeg": 4.045475123878046,
+    "mixamorig:LeftLeg": 5.442798881408817,
+    "mixamorig:LeftFoot": 3.861751086890281,
+    "mixamorig:RightUpLeg": 4.046533144072055,
+    "mixamorig:RightLeg": 5.445539758828021,
+    "mixamorig:RightFoot": 3.862590794025203
+   },
+   "joint_turn_max_deg": 5.445539758828021,
+   "limit_excess_max_deg": 2.852359482218972e-07,
+   "limit_excess_joint": "mixamorig:RightForeArm",
+   "at_limit": [
+    "mixamorig:LeftLeg",
+    "mixamorig:RightLeg"
+   ],
+   "limit_use_max": 0.9894778989330283,
+   "joint_turn_all_deg": [
+    0.01690205608470556,
+    4.8668541436322315,
+    0.3285248267252022,
+    1.0991984084749433,
+    2.1929174114578887,
+    0.0,
+    0.0,
+    0.0,
+    2.9575586669421963e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.9575586669421963e-06,
+    0.0,
+    0.0,
+    4.045475123878046,
+    5.442798881408817,
+    3.861751086890281,
+    0.21251835676757655,
+    0.21498172985371042,
+    4.046533144072055,
+    5.445539758828021,
+    3.862590794025203,
+    0.22345970952970085,
+    0.2260513937599984,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_all_deg": [
+    0.0,
+    4.87485173512571,
+    4.854380108847946,
+    4.8489723042749215,
+    5.533207962377247,
+    5.533183935247429,
+    5.533183935247429,
+    4.848949076326074,
+    4.849036283827764,
+    4.84898334124294,
+    4.848608853859837,
+    4.8489876680713895,
+    4.849097335748924,
+    4.849037515972085,
+    4.849188990832471,
+    4.048698272337682,
+    3.8552533316344366,
+    0.0,
+    0.09275860729385715,
+    0.0,
+    4.049754599065207,
+    3.8559228221024653,
+    0.0,
+    0.11617084469676213,
+    0.0,
+    5.533183935247429,
+    4.848608853859837,
+    4.849188990832471,
+    0.0,
+    0.0
+   ],
+   "fit_settled": true,
+   "ms_per_move": 8.326615000260063,
+   "iters": 7.55,
+   "undo_joint_diff_mm": 0.0,
+   "undo_mesh_diff_mm": 0.0,
+   "undo_channel_diff": 0.0,
+   "label": "hips right60",
+   "test_joint_move_mm": 1.3325061610113984,
+   "test_joint_world_turn_deg": 5.533183935247429,
+   "test_joint_local_turn_deg": 0.0,
+   "parent_joint_local_turn_deg": 2.1929174114578887,
+   "frozen_local_turn_max_deg": 0.0,
+   "frozen_names": [],
+   "hold_names": []
+  },
+  {
+   "target_miss_mm": 23.31307425375199,
+   "puppet_miss_mm": 23.31307919697469,
+   "target_dist_mm": 60.0,
+   "drag_joint": "mixamorig:Hips",
+   "pins": [
+    {
+     "joint": "mixamorig:LeftFoot",
+     "move_mm": 0.4044503869042794,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:LeftToeBase",
+     "move_mm": 0.39564609503747256,
+     "turn_deg": 0.1812902266444979
+    },
+    {
+     "joint": "mixamorig:LeftToe_End",
+     "move_mm": 0.00622728155283534,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:LeftToe_End.tip",
+     "move_mm": 0.006228719078109267,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:RightFoot",
+     "move_mm": 0.4044503869042794,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:RightToeBase",
+     "move_mm": 0.39564609503747256,
+     "turn_deg": 0.1812902266444979
+    },
+    {
+     "joint": "mixamorig:RightToe_End",
+     "move_mm": 0.00622728155283534,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:RightToe_End.tip",
+     "move_mm": 0.006228719078109267,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:Head",
+     "move_mm": 1.6241844933663205,
+     "turn_deg": 1.7620806780743277
+    }
+   ],
+   "pin_move_max_mm": 1.6241844933663205,
+   "pin_puppet_move_max_mm": 1.6242299544113294,
+   "named_move_mm": {
+    "head": 8.779499221734866,
+    "neck": 3.2404228008042635,
+    "chest": 13.996796510125,
+    "hips": 36.74441495974714,
+    "handL": 9.275897077801533,
+    "handR": 9.275897538749508,
+    "footL": 0.4044503869042794,
+    "footR": 0.4044503869042794,
+    "shoulderL": 8.900323058587425,
+    "shoulderR": 8.900323058587425,
+    "elbowL": 8.992547666020092,
+    "elbowR": 8.99254952780902,
+    "kneeL": 38.19559613734326,
+    "kneeR": 38.19559613734326
+   },
+   "n_joints_moved_over_5mm": 20,
+   "n_joints": 30,
+   "mesh_move_max_mm": 38.39260242560983,
+   "joint_turn_deg": {
+    "mixamorig:Spine": 5.340570403544384,
+    "mixamorig:Neck": 2.198599576387196,
+    "mixamorig:LeftLeg": 5.4551553722140005,
+    "mixamorig:LeftFoot": 5.264800216904588,
+    "mixamorig:RightLeg": 5.455155372213866,
+    "mixamorig:RightFoot": 5.264800216904588
+   },
+   "joint_turn_max_deg": 5.4551553722140005,
+   "limit_excess_max_deg": 1.6817006037855235e-07,
+   "limit_excess_joint": "mixamorig:LeftForeArm",
+   "at_limit": [
+    "mixamorig:LeftLeg",
+    "mixamorig:RightLeg"
+   ],
+   "limit_use_max": 0.9912248844743979,
+   "joint_turn_all_deg": [
+    0.02728888159403088,
+    5.340570403544384,
+    0.3053264143111337,
+    1.101339682172846,
+    2.198599576387196,
+    0.0,
+    0.0,
+    0.0,
+    2.9575586669421963e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.9575586669421963e-06,
+    0.0,
+    0.0,
+    0.16641868607535473,
+    5.4551553722140005,
+    5.264800216904588,
+    0.26303916752380796,
+    0.26587088437539247,
+    0.16641868607535473,
+    5.455155372213866,
+    5.264800216904588,
+    0.26303916752380796,
+    0.26587088437539247,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_all_deg": [
+    0.0,
+    5.36777846229993,
+    5.062340318110189,
+    3.9610370924038123,
+    1.7621743621267218,
+    1.7620806780743277,
+    1.7620806780743277,
+    3.9609726287181566,
+    3.961077164512761,
+    3.9610675454450166,
+    3.960586192769851,
+    3.9609726287181566,
+    3.961178791874818,
+    3.96111086324453,
+    3.9613025070042918,
+    0.04647822974318435,
+    5.25797266196542,
+    0.0,
+    0.1812902266444979,
+    0.0,
+    0.04649601498391881,
+    5.257973050861224,
+    0.0,
+    0.1812902266444979,
+    0.0,
+    1.7620806780743277,
+    3.960586192769851,
+    3.9613025070042918,
+    0.0,
+    0.0
+   ],
+   "fit_settled": true,
+   "ms_per_move": 10.1502924986562,
+   "iters": 9.35,
+   "undo_joint_diff_mm": 0.0,
+   "undo_mesh_diff_mm": 0.0,
+   "undo_channel_diff": 0.0,
+   "label": "hips back60",
+   "test_joint_move_mm": 1.6241844933663205,
+   "test_joint_world_turn_deg": 1.7620806780743277,
+   "test_joint_local_turn_deg": 0.0,
+   "parent_joint_local_turn_deg": 2.198599576387196,
+   "frozen_local_turn_max_deg": 0.0,
+   "frozen_names": [],
+   "hold_names": []
+  },
+  {
+   "target_miss_mm": 31.196843389908995,
+   "puppet_miss_mm": 31.196874324184368,
+   "target_dist_mm": 67.0820393249937,
+   "drag_joint": "mixamorig:Hips",
+   "pins": [
+    {
+     "joint": "mixamorig:LeftFoot",
+     "move_mm": 0.20587114417515312,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:LeftToeBase",
+     "move_mm": 0.20100346635406452,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:LeftToe_End",
+     "move_mm": 0.0069292091934112085,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:LeftToe_End.tip",
+     "move_mm": 0.006914669667575587,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:RightFoot",
+     "move_mm": 0.20587114417515312,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:RightToeBase",
+     "move_mm": 0.20100346635406452,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:RightToe_End",
+     "move_mm": 0.0069292091934112085,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:RightToe_End.tip",
+     "move_mm": 0.006914669667575587,
+     "turn_deg": 0.0
+    },
+    {
+     "joint": "mixamorig:Head",
+     "move_mm": 1.10348989253975,
+     "turn_deg": 7.945538385280144
+    }
+   ],
+   "pin_move_max_mm": 1.10348989253975,
+   "pin_puppet_move_max_mm": 1.103403539948832,
+   "named_move_mm": {
+    "head": 39.66626332783491,
+    "neck": 12.645017985440077,
+    "chest": 28.691011999141267,
+    "hips": 48.20644686274393,
+    "handL": 21.59219617578276,
+    "handR": 21.59219152576569,
+    "footL": 0.20587114417515312,
+    "footR": 0.20587114417515312,
+    "shoulderL": 21.117688732466323,
+    "shoulderR": 21.117688732466323,
+    "elbowL": 21.53732425114763,
+    "elbowR": 21.53732425114763,
+    "kneeL": 3.9976685513883172,
+    "kneeR": 3.9976685513883172
+   },
+   "n_joints_moved_over_5mm": 19,
+   "n_joints": 30,
+   "mesh_move_max_mm": 55.14351779021663,
+   "joint_turn_deg": {
+    "mixamorig:Spine": 4.291540860141454,
+    "mixamorig:Neck": 2.1899137290051676,
+    "mixamorig:LeftUpLeg": 5.956544745184252,
+    "mixamorig:LeftLeg": 5.409170723545266,
+    "mixamorig:RightUpLeg": 5.956544745184252,
+    "mixamorig:RightLeg": 5.409170723545266
+   },
+   "joint_turn_max_deg": 5.956544745184252,
+   "limit_excess_max_deg": 2.6276001254365893e-07,
+   "limit_excess_joint": "mixamorig:LeftForeArm",
+   "at_limit": [
+    "mixamorig:LeftLeg",
+    "mixamorig:RightLeg"
+   ],
+   "limit_use_max": 0.9828693272488466,
+   "joint_turn_all_deg": [
+    0.0033492781688170404,
+    4.291540860141454,
+    0.3653095426510714,
+    1.1022260902019747,
+    2.1899137290051676,
+    0.0,
+    0.0,
+    0.0,
+    2.9575586669421963e-06,
+    0.0,
+    0.0,
+    0.0,
+    2.9575586669421963e-06,
+    0.0,
+    0.0,
+    5.956544745184252,
+    5.409170723545266,
+    0.5489055344356032,
+    0.13355313996057214,
+    0.13519170898467725,
+    5.956544745184252,
+    5.409170723545266,
+    0.5489055344342753,
+    0.13355313996057214,
+    0.13519170898467725,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "world_turn_all_deg": [
+    0.0,
+    4.288035385535734,
+    4.653294509896843,
+    5.755630736609833,
+    7.945541042646054,
+    7.945538385280144,
+    7.945538385280144,
+    5.755582900431289,
+    5.75568185593039,
+    5.755636680552931,
+    5.755297858105156,
+    5.755582900431289,
+    5.755722517491709,
+    5.755660263471195,
+    5.755773723771068,
+    5.956914838634443,
+    0.5166140992626677,
+    0.0,
+    0.0,
+    0.0,
+    5.956914977303038,
+    0.5166180600596044,
+    0.0,
+    0.0,
+    0.0,
+    7.945538385280144,
+    5.755297858105156,
+    5.755773723771068,
+    0.0,
+    0.0
+   ],
+   "fit_settled": true,
+   "ms_per_move": 10.285709999516257,
+   "iters": 9.45,
+   "undo_joint_diff_mm": 0.0,
+   "undo_mesh_diff_mm": 0.0,
+   "undo_channel_diff": 0.0,
+   "label": "hips down30+fwd60",
+   "test_joint_move_mm": 1.10348989253975,
+   "test_joint_world_turn_deg": 7.945538385280144,
+   "test_joint_local_turn_deg": 0.0,
+   "parent_joint_local_turn_deg": 2.1899137290051676,
+   "frozen_local_turn_max_deg": 0.0,
+   "frozen_names": [],
+   "hold_names": []
+  }
+ ],
+ "lock_joint_ids": [],
+ "frozen": [],
+ "hold": []
+}

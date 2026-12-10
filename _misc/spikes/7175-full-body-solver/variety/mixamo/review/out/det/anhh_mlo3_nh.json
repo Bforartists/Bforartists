@@ -1,0 +1,80 @@
+[
+ {
+  "map": "anhh_mlo3_nh",
+  "case": "X05 bow head fwd350 down300, feet pinned",
+  "miss_mm": 5.1,
+  "hips_moved_mm": 104.6,
+  "spine_bend_deg": 45.7,
+  "neck_head_bend_deg": 20.8,
+  "chest_line_tilt_deg": 4.6,
+  "pelvis_tilt_deg": 11.1,
+  "worst_step_jump_mm": 18.8,
+  "worst_joint": "head",
+  "hands_moved_mm": 7.9
+ },
+ {
+  "map": "anhh_mlo3_nh",
+  "case": "X05b deep bow head fwd500 down700, feet pinned",
+  "miss_mm": 4.9,
+  "hips_moved_mm": 129.5,
+  "spine_bend_deg": 58.6,
+  "neck_head_bend_deg": 41.4,
+  "chest_line_tilt_deg": 25.3,
+  "pelvis_tilt_deg": 5.3,
+  "worst_step_jump_mm": 25.6,
+  "worst_joint": "head",
+  "hands_moved_mm": 34.2
+ },
+ {
+  "map": "anhh_mlo3_nh",
+  "case": "X06 chest sideways 150, feet+hips pinned",
+  "miss_mm": 64.5,
+  "hips_moved_mm": 0.6,
+  "spine_bend_deg": 38.4,
+  "neck_head_bend_deg": 0.0,
+  "chest_line_tilt_deg": 13.5,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 67.1,
+  "worst_joint": "hand_end_L",
+  "hands_moved_mm": 517.6
+ },
+ {
+  "map": "anhh_mlo3_nh",
+  "case": "T12 head down fwd100 down120, feet+hips pinned",
+  "miss_mm": 56.1,
+  "hips_moved_mm": 0.6,
+  "spine_bend_deg": 34.7,
+  "neck_head_bend_deg": 47.0,
+  "chest_line_tilt_deg": 12.1,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 41.5,
+  "worst_joint": "head",
+  "hands_moved_mm": 15.6
+ },
+ {
+  "map": "anhh_mlo3_nh",
+  "case": "T11c chest forward 200, feet pinned",
+  "miss_mm": 2.1,
+  "hips_moved_mm": 35.8,
+  "spine_bend_deg": 41.5,
+  "neck_head_bend_deg": 0.0,
+  "chest_line_tilt_deg": 26.2,
+  "pelvis_tilt_deg": 11.9,
+  "worst_step_jump_mm": 39.8,
+  "worst_joint": "head_end",
+  "hands_moved_mm": 265.9
+ },
+ {
+  "map": "anhh_mlo3_nh",
+  "case": "TW twist: L shoulder back 150, feet+hips pinned",
+  "miss_mm": 4.1,
+  "hips_moved_mm": 0.0,
+  "spine_bend_deg": 16.4,
+  "neck_head_bend_deg": 12.4,
+  "chest_line_tilt_deg": 6.4,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 10.6,
+  "worst_joint": "hand_end_L",
+  "hands_moved_mm": 147.4
+ }
+]

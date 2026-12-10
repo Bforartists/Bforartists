@@ -1,0 +1,80 @@
+{
+ "kind": "plain",
+ "case": "nomesh",
+ "code": "<work>/window/v5_7/code",
+ "step": 8,
+ "meshes_in_map": [],
+ "unmapped_weight_share": {},
+ "mesh_vertices": {},
+ "visible": {},
+ "cost": {
+  "first_refresh_ms": 0.03,
+  "refresh_ms_median": 0.0
+ },
+ "section_draw": {
+  "ok": true,
+  "entries": 2,
+  "built": 0,
+  "drawn": 0,
+  "last_state": [
+   [
+    "mask",
+    true
+   ],
+   [
+    "blend",
+    "NONE"
+   ],
+   [
+    "depth",
+    "LESS_EQUAL"
+   ]
+  ]
+ },
+ "views": [
+  {
+   "yaw": 28,
+   "rays_on_character": 0,
+   "agree": 0,
+   "agree_pct": 0.0,
+   "tool_hit": 0,
+   "truth_hit": 0,
+   "only_tool_hits": 0,
+   "only_truth_hits": 0,
+   "pick_errors": 0,
+   "pick_ms_median": 0.0,
+   "pick_ms_max": 0.02,
+   "disagree": 0,
+   "disagree_margin_median": null,
+   "disagree_margin_max": null,
+   "picked_joint_weight_below_0_3": 0,
+   "examples": [],
+   "press_kinds": {},
+   "child_share_by_section": {},
+   "pixels_by_section": {},
+   "jacket_first_hits": 0
+  },
+  {
+   "yaw": 90,
+   "rays_on_character": 0,
+   "agree": 0,
+   "agree_pct": 0.0,
+   "tool_hit": 0,
+   "truth_hit": 0,
+   "only_tool_hits": 0,
+   "only_truth_hits": 0,
+   "pick_errors": 0,
+   "pick_ms_median": 0.0,
+   "pick_ms_max": 0.0,
+   "disagree": 0,
+   "disagree_margin_median": null,
+   "disagree_margin_max": null,
+   "picked_joint_weight_below_0_3": 0,
+   "examples": [],
+   "press_kinds": {},
+   "child_share_by_section": {},
+   "pixels_by_section": {},
+   "jacket_first_hits": 0
+  }
+ ]
+}

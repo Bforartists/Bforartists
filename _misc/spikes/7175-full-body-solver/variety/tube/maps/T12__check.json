@@ -1,0 +1,224 @@
+{
+ "format": 2,
+ "engine": "plain",
+ "subject": "T12",
+ "note": "generated from the bones only (V5: translate.rotates, size.scale_m)",
+ "armature": "PLAIN ARMATURE T12",
+ "meshes": [
+  "PLAIN MESH T12"
+ ],
+ "joints": {
+  "t01": {
+   "parent": null,
+   "bone": "t01",
+   "end": "head",
+   "kind": "ball"
+  },
+  "t02": {
+   "parent": "t01",
+   "bone": "t02",
+   "end": "head",
+   "kind": "ball"
+  },
+  "t03": {
+   "parent": "t02",
+   "bone": "t03",
+   "end": "head",
+   "kind": "ball"
+  },
+  "t04": {
+   "parent": "t03",
+   "bone": "t04",
+   "end": "head",
+   "kind": "ball"
+  },
+  "t05": {
+   "parent": "t04",
+   "bone": "t05",
+   "end": "head",
+   "kind": "ball"
+  },
+  "t06": {
+   "parent": "t05",
+   "bone": "t06",
+   "end": "head",
+   "kind": "ball"
+  },
+  "t07": {
+   "parent": "t06",
+   "bone": "t07",
+   "end": "head",
+   "kind": "ball"
+  },
+  "t08": {
+   "parent": "t07",
+   "bone": "t08",
+   "end": "head",
+   "kind": "ball"
+  },
+  "t09": {
+   "parent": "t08",
+   "bone": "t09",
+   "end": "head",
+   "kind": "ball"
+  },
+  "t10": {
+   "parent": "t09",
+   "bone": "t10",
+   "end": "head",
+   "kind": "ball"
+  },
+  "t11": {
+   "parent": "t10",
+   "bone": "t11",
+   "end": "head",
+   "kind": "ball"
+  },
+  "t12": {
+   "parent": "t11",
+   "bone": "t12",
+   "end": "head",
+   "kind": "ball"
+  },
+  "t12.tip": {
+   "parent": "t12",
+   "bone": "t12",
+   "end": "tail",
+   "kind": "tip"
+  }
+ },
+ "frame": {
+  "up": [
+   1.0,
+   0.0,
+   0.0
+  ],
+  "forward": [
+   0.0,
+   -1.0,
+   0.0
+  ]
+ },
+ "size": {
+  "root": "t01",
+  "ground": [
+   "t12.tip"
+  ],
+  "ratio": 0.925,
+  "normalise": {
+   "height_m": 1.75,
+   "accept": [
+    0.0,
+    1000000000.0
+   ]
+  },
+  "scale_m": 1.08
+ },
+ "mesh_follow": {
+  "t01": "t01",
+  "t02": "t02",
+  "t03": "t03",
+  "t04": "t04",
+  "t05": "t05",
+  "t06": "t06",
+  "t07": "t07",
+  "t08": "t08",
+  "t09": "t09",
+  "t10": "t10",
+  "t11": "t11",
+  "t12": "t12"
+ },
+ "fk": {
+  "t02": {
+   "control": "t02",
+   "gain": 1.0
+  },
+  "t03": {
+   "control": "t03",
+   "gain": 1.0
+  },
+  "t04": {
+   "control": "t04",
+   "gain": 1.0
+  },
+  "t05": {
+   "control": "t05",
+   "gain": 1.0
+  },
+  "t06": {
+   "control": "t06",
+   "gain": 1.0
+  },
+  "t07": {
+   "control": "t07",
+   "gain": 1.0
+  },
+  "t08": {
+   "control": "t08",
+   "gain": 1.0
+  },
+  "t09": {
+   "control": "t09",
+   "gain": 1.0
+  },
+  "t10": {
+   "control": "t10",
+   "gain": 1.0
+  },
+  "t11": {
+   "control": "t11",
+   "gain": 1.0
+  },
+  "t12": {
+   "control": "t12",
+   "gain": 1.0
+  }
+ },
+ "limbs": {},
+ "pins": {
+  "default": [],
+  "parts": {
+   "pin:t12": [
+    "t11",
+    "t12",
+    "t12.tip"
+   ]
+  },
+  "orient": []
+ },
+ "solver": {},
+ "scenarios": {
+  "reach": {
+   "joint": "t12.tip",
+   "pins": [],
+   "fwd": 0.15,
+   "up": -0.1,
+   "inward": 0.0
+  },
+  "crouch": {
+   "joint": "t07",
+   "pins": [],
+   "fwd": 0.1,
+   "up": -0.05,
+   "inward": 0.0
+  },
+  "step": {
+   "joint": "t12.tip",
+   "pins": [],
+   "fwd": -0.1,
+   "up": -0.2,
+   "inward": 0.0
+  }
+ },
+ "roles": {},
+ "translate": {
+  "control": "t01",
+  "anchor": "t01",
+  "rotates": true
+ },
+ "_frame_info": {
+  "ext_z": 0.0,
+  "diag": 2.0,
+  "rule": "up=chain axis root->farthest joint"
+ }
+}

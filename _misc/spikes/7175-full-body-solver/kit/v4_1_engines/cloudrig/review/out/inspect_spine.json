@@ -1,0 +1,813 @@
+{
+ "TORSO-Spine": {
+  "parent": "root",
+  "mode": "XYZ",
+  "cons": [],
+  "children": [
+   "FK-Spine",
+   "CHST-Spine",
+   "HIP-Spine"
+  ],
+  "use_deform": false
+ },
+ "HIP-Spine": {
+  "parent": "TORSO-Spine",
+  "mode": "XYZ",
+  "cons": [],
+  "children": [
+   "HIP-FWD-Spine",
+   "HipsLower-Spine"
+  ],
+  "use_deform": false
+ },
+ "HipsLower-Spine": {
+  "parent": "HIP-Spine",
+  "mode": "XYZ",
+  "cons": [],
+  "children": [
+   "Hips",
+   "FK-Hips"
+  ],
+  "use_deform": false
+ },
+ "FK-Hips": {
+  "parent": "HipsLower-Spine",
+  "mode": "XYZ",
+  "cons": [
+   {
+    "name": "Copy Transform (IK)",
+    "type": "COPY_TRANSFORMS",
+    "sub": "IK-STR-Hips",
+    "infl": 1.0,
+    "mute": false,
+    "targets": null
+   }
+  ],
+  "children": [],
+  "use_deform": false
+ },
+ "FK-Spine": {
+  "parent": "TORSO-Spine",
+  "mode": "XYZ",
+  "cons": [
+   {
+    "name": "Copy Transform (IK)",
+    "type": "COPY_TRANSFORMS",
+    "sub": "IK-STR-Spine",
+    "infl": 1.0,
+    "mute": false,
+    "targets": null
+   }
+  ],
+  "children": [
+   "Spine",
+   "FK-Chest"
+  ],
+  "use_deform": false
+ },
+ "FK-Chest": {
+  "parent": "FK-Spine",
+  "mode": "XYZ",
+  "cons": [
+   {
+    "name": "Copy Transform (IK)",
+    "type": "COPY_TRANSFORMS",
+    "sub": "IK-STR-Chest",
+    "infl": 1.0,
+    "mute": false,
+    "targets": null
+   }
+  ],
+  "children": [
+   "Chest",
+   "STR-Chest1"
+  ],
+  "use_deform": false
+ },
+ "CHST-Spine": {
+  "parent": "TORSO-Spine",
+  "mode": "XYZ",
+  "cons": [],
+  "children": [
+   "IK-Spine",
+   "IK-Chest",
+   "IK-Chest1"
+  ],
+  "use_deform": false
+ },
+ "IK-Spine": {
+  "parent": "CHST-Spine",
+  "mode": "XYZ",
+  "cons": [],
+  "children": [
+   "DSP-IK-Spine",
+   "IK-STR-Spine"
+  ],
+  "use_deform": false
+ },
+ "IK-Chest": {
+  "parent": "CHST-Spine",
+  "mode": "XYZ",
+  "cons": [],
+  "children": [
+   "DSP-IK-Chest",
+   "IK-STR-Chest"
+  ],
+  "use_deform": false
+ },
+ "IK-Chest1": {
+  "parent": "CHST-Spine",
+  "mode": "XYZ",
+  "cons": [],
+  "children": [
+   "DSP-IK-Chest1"
+  ],
+  "use_deform": false
+ },
+ "FK-Shoulder.L": {
+  "parent": "Chest",
+  "mode": "XYZ",
+  "cons": [],
+  "children": [],
+  "use_deform": false
+ },
+ "FK-Shoulder.R": {
+  "parent": "Chest",
+  "mode": "XYZ",
+  "cons": [],
+  "children": [],
+  "use_deform": false
+ },
+ "FK-Neck": {
+  "parent": "FK-HNG-Neck",
+  "mode": "XYZ",
+  "cons": [],
+  "children": [],
+  "use_deform": false
+ },
+ "FK-Head": {
+  "parent": "FK-HNG-Head",
+  "mode": "XYZ",
+  "cons": [],
+  "children": [],
+  "use_deform": false
+ },
+ "FK-UpperArm.L": {
+  "parent": "FK-HNG-UpperArm.L",
+  "mode": "XYZ",
+  "cons": [],
+  "children": [
+   "FK-Forearm.L"
+  ],
+  "use_deform": false
+ },
+ "IK-Hand.L": {
+  "parent": "P-IK-Hand.L",
+  "mode": "XYZ",
+  "cons": [],
+  "children": [
+   "IK-M-Hand.L"
+  ],
+  "use_deform": false
+ },
+ "POLE-Arm.L": {
+  "parent": "P-POLE-Arm.L",
+  "mode": "XYZ",
+  "cons": [],
+  "children": [
+   "DSP-POLE-Arm.L",
+   "LINE-POLE-Arm.L"
+  ],
+  "use_deform": false
+ },
+ "DEF-Spine": {
+  "parent": "DEF-Hips",
+  "mode": "XYZ",
+  "cons": [
+   {
+    "name": "Stretch To",
+    "type": "STRETCH_TO",
+    "sub": "STR-Chest",
+    "infl": 1.0,
+    "mute": false,
+    "targets": null
+   }
+  ],
+  "children": [
+   "DEF-Chest"
+  ],
+  "use_deform": true
+ },
+ "DEF-Chest": {
+  "parent": "DEF-Spine",
+  "mode": "XYZ",
+  "cons": [
+   {
+    "name": "Stretch To",
+    "type": "STRETCH_TO",
+    "sub": "STR-Chest1",
+    "infl": 1.0,
+    "mute": false,
+    "targets": null
+   }
+  ],
+  "children": [],
+  "use_deform": true
+ },
+ "DEF-Hips": {
+  "parent": "STR-Hips",
+  "mode": "XYZ",
+  "cons": [
+   {
+    "name": "Stretch To",
+    "type": "STRETCH_TO",
+    "sub": "STR-Spine",
+    "infl": 1.0,
+    "mute": false,
+    "targets": null
+   }
+  ],
+  "children": [
+   "DEF-Spine"
+  ],
+  "use_deform": true
+ },
+ "ORG-Spine": "MISSING",
+ "ORG-Chest": "MISSING",
+ "Spine": {
+  "parent": "FK-Spine",
+  "mode": "XYZ",
+  "cons": [],
+  "children": [],
+  "use_deform": false
+ },
+ "Chest": {
+  "parent": "FK-Chest",
+  "mode": "XYZ",
+  "cons": [],
+  "children": [
+   "Shoulder.L",
+   "Shoulder.R",
+   "ROOT-Neck",
+   "FK-Shoulder.L",
+   "FK-Shoulder.R"
+  ],
+  "use_deform": false
+ },
+ "UpperArm.L": {
+  "parent": "ROOT-UpperArm.L",
+  "mode": "XYZ",
+  "cons": [
+   {
+    "name": "Copy Transforms FK",
+    "type": "COPY_TRANSFORMS",
+    "sub": "FK-UpperArm.L",
+    "infl": 1.0,
+    "mute": false,
+    "targets": null
+   },
+   {
+    "name": "Copy Transforms IK",
+    "type": "COPY_TRANSFORMS",
+    "sub": "IK-M-UpperArm.L",
+    "infl": 1.0,
+    "mute": false,
+    "targets": null
+   },
+   {
+    "name": "Limit Scale",
+    "type": "LIMIT_SCALE",
+    "sub": null,
+    "infl": 1.0,
+    "mute": false,
+    "targets": null
+   }
+  ],
+  "children": [
+   "Forearm.L"
+  ],
+  "use_deform": false
+ },
+ "Shoulder.L": {
+  "parent": "Chest",
+  "mode": "XYZ",
+  "cons": [
+   {
+    "name": "Copy Transforms FK",
+    "type": "COPY_TRANSFORMS",
+    "sub": "FK-Shoulder.L",
+    "infl": 1.0,
+    "mute": false,
+    "targets": null
+   }
+  ],
+  "children": [
+   "ROOT-UpperArm.L"
+  ],
+  "use_deform": false
+ },
+ "Neck": {
+  "parent": "ROOT-Neck",
+  "mode": "XYZ",
+  "cons": [
+   {
+    "name": "Copy Transforms FK",
+    "type": "COPY_TRANSFORMS",
+    "sub": "FK-Neck",
+    "infl": 1.0,
+    "mute": false,
+    "targets": null
+   }
+  ],
+  "children": [
+   "ROOT-Head"
+  ],
+  "use_deform": false
+ },
+ "Properties": {
+  "parent": "root",
+  "mode": "XYZ",
+  "cons": [],
+  "children": [],
+  "use_deform": false
+ },
+ "_drivers": [
+  {
+   "path": "pose.bones[\"DEF-Spine\"].bbone_scalein",
+   "expr": "scale_1 * scale_2",
+   "vars": [
+    [
+     "scale_1",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Spine"
+      ]
+     ]
+    ],
+    [
+     "scale_2",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "P-STR-Spine"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"DEF-Spine\"].bbone_scalein",
+   "expr": "scale_1 * scale_2",
+   "vars": [
+    [
+     "scale_1",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Spine"
+      ]
+     ]
+    ],
+    [
+     "scale_2",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "P-STR-Spine"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"DEF-Spine\"].bbone_scaleout",
+   "expr": "scale_1 * scale_2",
+   "vars": [
+    [
+     "scale_1",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Chest"
+      ]
+     ]
+    ],
+    [
+     "scale_2",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "P-STR-Chest"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"DEF-Spine\"].bbone_scaleout",
+   "expr": "scale_1 * scale_2",
+   "vars": [
+    [
+     "scale_1",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Chest"
+      ]
+     ]
+    ],
+    [
+     "scale_2",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "P-STR-Chest"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"DEF-Spine\"].bbone_easein",
+   "expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+   "vars": [
+    [
+     "scale_X",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Spine"
+      ]
+     ]
+    ],
+    [
+     "scale_Y",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Spine"
+      ]
+     ]
+    ],
+    [
+     "scale_Z",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Spine"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"DEF-Spine\"].bbone_easeout",
+   "expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+   "vars": [
+    [
+     "scale_X",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Chest"
+      ]
+     ]
+    ],
+    [
+     "scale_Y",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Chest"
+      ]
+     ]
+    ],
+    [
+     "scale_Z",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Chest"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"DEF-Chest\"].bbone_scalein",
+   "expr": "scale_1 * scale_2",
+   "vars": [
+    [
+     "scale_1",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Chest"
+      ]
+     ]
+    ],
+    [
+     "scale_2",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "P-STR-Chest"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"DEF-Chest\"].bbone_scalein",
+   "expr": "scale_1 * scale_2",
+   "vars": [
+    [
+     "scale_1",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Chest"
+      ]
+     ]
+    ],
+    [
+     "scale_2",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "P-STR-Chest"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"DEF-Chest\"].bbone_scaleout",
+   "expr": "scale_1 * scale_2",
+   "vars": [
+    [
+     "scale_1",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Chest1"
+      ]
+     ]
+    ],
+    [
+     "scale_2",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "P-STR-Chest1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"DEF-Chest\"].bbone_scaleout",
+   "expr": "scale_1 * scale_2",
+   "vars": [
+    [
+     "scale_1",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Chest1"
+      ]
+     ]
+    ],
+    [
+     "scale_2",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "P-STR-Chest1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"DEF-Chest\"].bbone_easein",
+   "expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+   "vars": [
+    [
+     "scale_X",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Chest"
+      ]
+     ]
+    ],
+    [
+     "scale_Y",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Chest"
+      ]
+     ]
+    ],
+    [
+     "scale_Z",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Chest"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"DEF-Chest\"].bbone_easeout",
+   "expr": "abs(scale_Y/max(0.01, (scale_X+scale_Z)/2)) - 1",
+   "vars": [
+    [
+     "scale_X",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Chest1"
+      ]
+     ]
+    ],
+    [
+     "scale_Y",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Chest1"
+      ]
+     ]
+    ],
+    [
+     "scale_Z",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "",
+       "STR-Chest1"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"FK-Spine\"].constraints[\"Copy Transform (IK)\"].influence",
+   "expr": "1.0",
+   "vars": [
+    [
+     "var",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "pose.bones[\"Properties\"][\"Spine_ik\"]",
+       ""
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"FK-Chest\"].constraints[\"Copy Transform (IK)\"].influence",
+   "expr": "1.0",
+   "vars": [
+    [
+     "var",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "pose.bones[\"Properties\"][\"Spine_ik\"]",
+       ""
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"IK-STR-Spine\"].constraints[\"Stretch To\"].bulge",
+   "expr": "1.0",
+   "vars": [
+    [
+     "var",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "pose.bones[\"Properties\"][\"squash_Spine\"]",
+       ""
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"IK-STR-Chest\"].constraints[\"Stretch To\"].bulge",
+   "expr": "1.0",
+   "vars": [
+    [
+     "var",
+     [
+      [
+       "CLOUD RIG BIPED Light",
+       "pose.bones[\"Properties\"][\"squash_Spine\"]",
+       ""
+      ]
+     ]
+    ]
+   ]
+  }
+ ],
+ "_props": {
+  "Spine_ik": 1.0,
+  "squash_Spine": 0.699999988079071,
+  "fk_hinge_neck": 0.0,
+  "fk_hinge_head": 0.0,
+  "fk_hinge_left_arm": 0.0,
+  "ik_stretch_left_arm": 0.0,
+  "ik_left_arm": 1.0,
+  "fk_hinge_right_arm": 0.0,
+  "ik_stretch_right_arm": 0.0,
+  "ik_right_arm": 1.0,
+  "fk_hinge_left_leg": 0.0,
+  "ik_stretch_left_leg": 0.0,
+  "ik_left_leg": 1.0,
+  "fk_hinge_right_leg": 0.0,
+  "ik_stretch_right_leg": 0.0,
+  "ik_right_leg": 1.0,
+  "ik_parents_left_arm": 0,
+  "ik_pole_follow_left_arm": 0.0,
+  "ik_parents_right_arm": 0,
+  "ik_pole_follow_right_arm": 0.0,
+  "ik_parents_left_leg": 0,
+  "ik_pole_follow_left_leg": 0.0,
+  "ik_parents_right_leg": 0,
+  "ik_pole_follow_right_leg": 0.0
+ },
+ "_constraint_users": {
+  "IK-Chest": [
+   [
+    "IK-STR-Spine",
+    "STRETCH_TO",
+    "Stretch To"
+   ]
+  ],
+  "FK-Spine": [
+   [
+    "P-STR-Chest",
+    "ARMATURE",
+    "Armature"
+   ]
+  ],
+  "FK-Chest": [
+   [
+    "P-STR-Chest1",
+    "ARMATURE",
+    "Armature"
+   ]
+  ],
+  "CHST-Spine": [
+   [
+    "P-IK-Hand.L",
+    "ARMATURE",
+    "Armature (Parent Switching)"
+   ],
+   [
+    "P-IK-Hand.R",
+    "ARMATURE",
+    "Armature (Parent Switching)"
+   ]
+  ]
+ }
+}

@@ -1,0 +1,138 @@
+{
+ "chest LOCK_ROT twist surface": {
+  "plan": "rot",
+  "dj": "mixamorig:Spine2",
+  "local_rot_change_deg": 0.0,
+  "world_rot_deg": 79.56,
+  "parent_world_rot_deg": 79.56,
+  "max_moved_mm": 1004.6,
+  "pins": {
+   "mixamorig:LeftFoot": 0.0,
+   "mixamorig:RightFoot": 0.0
+  }
+ },
+ "chest LOCK_ROT twist joint drag of the child": {
+  "plan": null,
+  "dj": "mixamorig:Neck",
+  "local_rot_change_deg": 0.0,
+  "world_rot_deg": 10.67,
+  "parent_world_rot_deg": 10.67,
+  "max_moved_mm": 158.68,
+  "pins": {
+   "mixamorig:LeftFoot": 0.0,
+   "mixamorig:RightFoot": 0.04
+  }
+ },
+ "chest LOCK_ROT auto surface": {
+  "plan": "child",
+  "dj": "mixamorig:Neck",
+  "local_rot_change_deg": 0.0,
+  "world_rot_deg": 10.66,
+  "parent_world_rot_deg": 10.66,
+  "max_moved_mm": 158.64,
+  "pins": {
+   "mixamorig:LeftFoot": 0.0,
+   "mixamorig:RightFoot": 0.04
+  }
+ },
+ "chest LOCK_ROT auto joint drag of the child": {
+  "plan": null,
+  "dj": "mixamorig:Neck",
+  "local_rot_change_deg": 0.0,
+  "world_rot_deg": 10.67,
+  "parent_world_rot_deg": 10.67,
+  "max_moved_mm": 158.68,
+  "pins": {
+   "mixamorig:LeftFoot": 0.0,
+   "mixamorig:RightFoot": 0.04
+  }
+ },
+ "elbow_L LOCK_ROT twist surface": {
+  "plan": "rot",
+  "dj": "mixamorig:LeftForeArm",
+  "local_rot_change_deg": 0.0,
+  "world_rot_deg": 61.55,
+  "parent_world_rot_deg": 61.55,
+  "max_moved_mm": 30.99,
+  "pins": {
+   "mixamorig:Hips": 0.0
+  }
+ },
+ "elbow_L LOCK_ROT twist joint drag of the child": {
+  "plan": null,
+  "dj": "mixamorig:LeftHand",
+  "local_rot_change_deg": 0.0,
+  "world_rot_deg": 8.72,
+  "parent_world_rot_deg": 8.72,
+  "max_moved_mm": 80.32,
+  "pins": {
+   "mixamorig:Hips": 0.0
+  }
+ },
+ "elbow_L LOCK_ROT auto surface": {
+  "plan": "rot",
+  "dj": "mixamorig:LeftForeArm",
+  "local_rot_change_deg": 0.0,
+  "world_rot_deg": 33.83,
+  "parent_world_rot_deg": 33.83,
+  "max_moved_mm": 174.06,
+  "pins": {
+   "mixamorig:Hips": 0.04
+  }
+ },
+ "elbow_L LOCK_ROT auto joint drag of the child": {
+  "plan": null,
+  "dj": "mixamorig:LeftHand",
+  "local_rot_change_deg": 0.0,
+  "world_rot_deg": 8.72,
+  "parent_world_rot_deg": 8.72,
+  "max_moved_mm": 80.32,
+  "pins": {
+   "mixamorig:Hips": 0.0
+  }
+ },
+ "elbow_L LOCK_JOINT auto surface": {
+  "plan": "rot",
+  "dj": "mixamorig:LeftForeArm",
+  "local_rot_change_deg": 0.0,
+  "world_rot_deg": 0.0,
+  "parent_world_rot_deg": 0.0,
+  "max_moved_mm": 0.0,
+  "pins": {
+   "mixamorig:Hips": 0.0
+  }
+ },
+ "elbow_L LOCK_JOINT auto joint drag of the child": {
+  "plan": null,
+  "dj": "mixamorig:LeftHand",
+  "local_rot_change_deg": 0.0,
+  "world_rot_deg": 0.0,
+  "parent_world_rot_deg": 0.0,
+  "max_moved_mm": 0.0,
+  "pins": {
+   "mixamorig:Hips": 0.0
+  }
+ },
+ "uarm_R LOCK_ROT auto surface": {
+  "plan": "rot",
+  "dj": "mixamorig:RightArm",
+  "local_rot_change_deg": 0.0,
+  "world_rot_deg": 37.0,
+  "parent_world_rot_deg": 37.0,
+  "max_moved_mm": 407.3,
+  "pins": {
+   "mixamorig:Hips": 45.49
+  }
+ },
+ "uarm_R LOCK_ROT auto joint drag of the child": {
+  "plan": null,
+  "dj": "mixamorig:RightForeArm",
+  "local_rot_change_deg": 0.0,
+  "world_rot_deg": 15.3,
+  "parent_world_rot_deg": 15.3,
+  "max_moved_mm": 119.82,
+  "pins": {
+   "mixamorig:Hips": 0.0
+  }
+ }
+}

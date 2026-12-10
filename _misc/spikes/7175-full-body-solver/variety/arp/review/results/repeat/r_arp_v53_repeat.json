@@ -1,0 +1,855 @@
+{
+ "kind": "arp",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "tag": "repeat",
+  "nrep": "4"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v5_3/code"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "repeat": {
+  "rows": [
+   {
+    "case": "hand | hips",
+    "variant": "real clock, budget",
+    "mesh_vs_rep1_mm": [
+     0.109,
+     5.034,
+     0.583
+    ],
+    "same_call_pattern": false,
+    "first_frame_differing": [
+     32,
+     32,
+     19
+    ],
+    "info": [
+     {
+      "calls": 92,
+      "steps": 81,
+      "settle": 0,
+      "polish": 11,
+      "pattern": 6041340924463865573,
+      "rel_early": false,
+      "rel_solve_ms": 51.3,
+      "rel_substeps": 1,
+      "rounds_max": 3,
+      "gap_max": 0.286,
+      "step_ms_max": 48.2
+     },
+     {
+      "calls": 91,
+      "steps": 80,
+      "settle": 0,
+      "polish": 11,
+      "pattern": -7338940407039767775,
+      "rel_early": false,
+      "rel_solve_ms": 50.3,
+      "rel_substeps": 1,
+      "rounds_max": 3,
+      "gap_max": 0.286,
+      "step_ms_max": 48.5
+     },
+     {
+      "calls": 82,
+      "steps": 77,
+      "settle": 0,
+      "polish": 5,
+      "pattern": 1247798194575961853,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.286,
+      "step_ms_max": 46.4
+     },
+     {
+      "calls": 90,
+      "steps": 80,
+      "settle": 0,
+      "polish": 10,
+      "pattern": -454147769197231299,
+      "rel_early": false,
+      "rel_solve_ms": 50.3,
+      "rel_substeps": 1,
+      "rounds_max": 3,
+      "gap_max": 0.294,
+      "step_ms_max": 47.6
+     }
+    ]
+   },
+   {
+    "case": "hand | hips",
+    "variant": "fixed clock 12 ms, budget",
+    "mesh_vs_rep1_mm": [
+     0.004,
+     1.12,
+     0.019
+    ],
+    "same_call_pattern": true,
+    "first_frame_differing": [
+     60,
+     59,
+     59
+    ],
+    "info": [
+     {
+      "calls": 97,
+      "steps": 86,
+      "settle": 0,
+      "polish": 11,
+      "pattern": -7413548494393548598,
+      "rel_early": false,
+      "rel_solve_ms": 50.4,
+      "rel_substeps": 1,
+      "rounds_max": 3,
+      "gap_max": 0.289,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 97,
+      "steps": 86,
+      "settle": 0,
+      "polish": 11,
+      "pattern": -7413548494393548598,
+      "rel_early": false,
+      "rel_solve_ms": 51.5,
+      "rel_substeps": 1,
+      "rounds_max": 3,
+      "gap_max": 0.298,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 97,
+      "steps": 86,
+      "settle": 0,
+      "polish": 11,
+      "pattern": -7413548494393548598,
+      "rel_early": false,
+      "rel_solve_ms": 49.6,
+      "rel_substeps": 1,
+      "rounds_max": 3,
+      "gap_max": 0.289,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 97,
+      "steps": 86,
+      "settle": 0,
+      "polish": 11,
+      "pattern": -7413548494393548598,
+      "rel_early": false,
+      "rel_solve_ms": 50.3,
+      "rel_substeps": 1,
+      "rounds_max": 3,
+      "gap_max": 0.291,
+      "step_ms_max": 12.0
+     }
+    ]
+   },
+   {
+    "case": "hand | hips",
+    "variant": "real clock, no budget",
+    "mesh_vs_rep1_mm": [
+     0.543,
+     0.547,
+     0.311
+    ],
+    "same_call_pattern": false,
+    "first_frame_differing": [
+     42,
+     19,
+     41
+    ],
+    "info": [
+     {
+      "calls": 84,
+      "steps": 82,
+      "settle": 0,
+      "polish": 2,
+      "pattern": 3962867627666371107,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.286,
+      "step_ms_max": 105.5
+     },
+     {
+      "calls": 85,
+      "steps": 83,
+      "settle": 0,
+      "polish": 2,
+      "pattern": 5674158174400814374,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.289,
+      "step_ms_max": 104.2
+     },
+     {
+      "calls": 83,
+      "steps": 81,
+      "settle": 0,
+      "polish": 2,
+      "pattern": 6345406515447580418,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.286,
+      "step_ms_max": 107.2
+     },
+     {
+      "calls": 83,
+      "steps": 81,
+      "settle": 0,
+      "polish": 2,
+      "pattern": -2334505356781953420,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.286,
+      "step_ms_max": 106.5
+     }
+    ]
+   },
+   {
+    "case": "hand | hips",
+    "variant": "fixed clock 12 ms, no budget",
+    "mesh_vs_rep1_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "same_call_pattern": true,
+    "first_frame_differing": [
+     null,
+     null,
+     null
+    ],
+    "info": [
+     {
+      "calls": 88,
+      "steps": 86,
+      "settle": 0,
+      "polish": 2,
+      "pattern": 8293470940564327788,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.289,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 88,
+      "steps": 86,
+      "settle": 0,
+      "polish": 2,
+      "pattern": 8293470940564327788,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.289,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 88,
+      "steps": 86,
+      "settle": 0,
+      "polish": 2,
+      "pattern": 8293470940564327788,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.289,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 88,
+      "steps": 86,
+      "settle": 0,
+      "polish": 2,
+      "pattern": 8293470940564327788,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.289,
+      "step_ms_max": 12.0
+     }
+    ]
+   },
+   {
+    "case": "head top | feet+hips",
+    "variant": "real clock, budget",
+    "mesh_vs_rep1_mm": [
+     15.07,
+     0.072,
+     0.287
+    ],
+    "same_call_pattern": false,
+    "first_frame_differing": [
+     6,
+     11,
+     11
+    ],
+    "info": [
+     {
+      "calls": 24,
+      "steps": 19,
+      "settle": 1,
+      "polish": 4,
+      "pattern": 3498370165631776127,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.277,
+      "step_ms_max": 48.2
+     },
+     {
+      "calls": 31,
+      "steps": 20,
+      "settle": 1,
+      "polish": 10,
+      "pattern": 1000080062217888700,
+      "rel_early": false,
+      "rel_solve_ms": 62.3,
+      "rel_substeps": 1,
+      "rounds_max": 3,
+      "gap_max": 0.288,
+      "step_ms_max": 47.2
+     },
+     {
+      "calls": 24,
+      "steps": 19,
+      "settle": 1,
+      "polish": 4,
+      "pattern": -7645894429962726115,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.277,
+      "step_ms_max": 47.9
+     },
+     {
+      "calls": 24,
+      "steps": 19,
+      "settle": 1,
+      "polish": 4,
+      "pattern": -9131902585766452461,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.277,
+      "step_ms_max": 46.8
+     }
+    ]
+   },
+   {
+    "case": "head top | feet+hips",
+    "variant": "fixed clock 12 ms, budget",
+    "mesh_vs_rep1_mm": [
+     0.303,
+     0.377,
+     0.201
+    ],
+    "same_call_pattern": true,
+    "first_frame_differing": [
+     16,
+     16,
+     16
+    ],
+    "info": [
+     {
+      "calls": 31,
+      "steps": 27,
+      "settle": 0,
+      "polish": 4,
+      "pattern": -8604968532643453694,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.243,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 31,
+      "steps": 27,
+      "settle": 0,
+      "polish": 4,
+      "pattern": -8604968532643453694,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.282,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 31,
+      "steps": 27,
+      "settle": 0,
+      "polish": 4,
+      "pattern": -8604968532643453694,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.279,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 31,
+      "steps": 27,
+      "settle": 0,
+      "polish": 4,
+      "pattern": -8604968532643453694,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.243,
+      "step_ms_max": 12.0
+     }
+    ]
+   },
+   {
+    "case": "head top | feet+hips",
+    "variant": "real clock, no budget",
+    "mesh_vs_rep1_mm": [
+     0.0,
+     0.0,
+     0.032
+    ],
+    "same_call_pattern": false,
+    "first_frame_differing": [
+     null,
+     null,
+     8
+    ],
+    "info": [
+     {
+      "calls": 22,
+      "steps": 19,
+      "settle": 0,
+      "polish": 3,
+      "pattern": -7408363826085130805,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.232,
+      "step_ms_max": 93.5
+     },
+     {
+      "calls": 22,
+      "steps": 19,
+      "settle": 0,
+      "polish": 3,
+      "pattern": -7408363826085130805,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.232,
+      "step_ms_max": 95.6
+     },
+     {
+      "calls": 22,
+      "steps": 19,
+      "settle": 0,
+      "polish": 3,
+      "pattern": -7408363826085130805,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.232,
+      "step_ms_max": 96.2
+     },
+     {
+      "calls": 21,
+      "steps": 18,
+      "settle": 0,
+      "polish": 3,
+      "pattern": -3374454407646315383,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.275,
+      "step_ms_max": 99.3
+     }
+    ]
+   },
+   {
+    "case": "head top | feet+hips",
+    "variant": "fixed clock 12 ms, no budget",
+    "mesh_vs_rep1_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "same_call_pattern": true,
+    "first_frame_differing": [
+     null,
+     null,
+     null
+    ],
+    "info": [
+     {
+      "calls": 29,
+      "steps": 27,
+      "settle": 0,
+      "polish": 2,
+      "pattern": 1595480603265926523,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.242,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 29,
+      "steps": 27,
+      "settle": 0,
+      "polish": 2,
+      "pattern": 1595480603265926523,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.242,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 29,
+      "steps": 27,
+      "settle": 0,
+      "polish": 2,
+      "pattern": 1595480603265926523,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.242,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 29,
+      "steps": 27,
+      "settle": 0,
+      "polish": 2,
+      "pattern": 1595480603265926523,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 3,
+      "gap_max": 0.242,
+      "step_ms_max": 12.0
+     }
+    ]
+   },
+   {
+    "case": "hips | feet",
+    "variant": "real clock, budget",
+    "mesh_vs_rep1_mm": [
+     0.002,
+     0.003,
+     0.004
+    ],
+    "same_call_pattern": false,
+    "first_frame_differing": [
+     9,
+     7,
+     10
+    ],
+    "info": [
+     {
+      "calls": 31,
+      "steps": 29,
+      "settle": 0,
+      "polish": 2,
+      "pattern": 5254726894899682343,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 2,
+      "gap_max": 0.275,
+      "step_ms_max": 32.3
+     },
+     {
+      "calls": 33,
+      "steps": 31,
+      "settle": 0,
+      "polish": 2,
+      "pattern": 511624658871603307,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 2,
+      "gap_max": 0.275,
+      "step_ms_max": 31.2
+     },
+     {
+      "calls": 32,
+      "steps": 30,
+      "settle": 0,
+      "polish": 2,
+      "pattern": -7942247602961447028,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 2,
+      "gap_max": 0.275,
+      "step_ms_max": 32.7
+     },
+     {
+      "calls": 32,
+      "steps": 30,
+      "settle": 0,
+      "polish": 2,
+      "pattern": -4329484958768577045,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 2,
+      "gap_max": 0.275,
+      "step_ms_max": 32.7
+     }
+    ]
+   },
+   {
+    "case": "hips | feet",
+    "variant": "fixed clock 12 ms, budget",
+    "mesh_vs_rep1_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "same_call_pattern": true,
+    "first_frame_differing": [
+     null,
+     null,
+     null
+    ],
+    "info": [
+     {
+      "calls": 36,
+      "steps": 34,
+      "settle": 0,
+      "polish": 2,
+      "pattern": -6676292306173013231,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 2,
+      "gap_max": 0.275,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 36,
+      "steps": 34,
+      "settle": 0,
+      "polish": 2,
+      "pattern": -6676292306173013231,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 2,
+      "gap_max": 0.275,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 36,
+      "steps": 34,
+      "settle": 0,
+      "polish": 2,
+      "pattern": -6676292306173013231,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 2,
+      "gap_max": 0.275,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 36,
+      "steps": 34,
+      "settle": 0,
+      "polish": 2,
+      "pattern": -6676292306173013231,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 2,
+      "gap_max": 0.275,
+      "step_ms_max": 12.0
+     }
+    ]
+   },
+   {
+    "case": "hips | feet",
+    "variant": "real clock, no budget",
+    "mesh_vs_rep1_mm": [
+     0.004,
+     0.003,
+     0.003
+    ],
+    "same_call_pattern": false,
+    "first_frame_differing": [
+     6,
+     6,
+     6
+    ],
+    "info": [
+     {
+      "calls": 32,
+      "steps": 30,
+      "settle": 0,
+      "polish": 2,
+      "pattern": -4329484958768577045,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 2,
+      "gap_max": 0.275,
+      "step_ms_max": 33.1
+     },
+     {
+      "calls": 31,
+      "steps": 29,
+      "settle": 0,
+      "polish": 2,
+      "pattern": 8984326883409810559,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 2,
+      "gap_max": 0.275,
+      "step_ms_max": 33.3
+     },
+     {
+      "calls": 32,
+      "steps": 30,
+      "settle": 0,
+      "polish": 2,
+      "pattern": -2499082283245999672,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 2,
+      "gap_max": 0.275,
+      "step_ms_max": 31.6
+     },
+     {
+      "calls": 32,
+      "steps": 30,
+      "settle": 0,
+      "polish": 2,
+      "pattern": -2499082283245999672,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 2,
+      "gap_max": 0.275,
+      "step_ms_max": 33.2
+     }
+    ]
+   },
+   {
+    "case": "hips | feet",
+    "variant": "fixed clock 12 ms, no budget",
+    "mesh_vs_rep1_mm": [
+     0.0,
+     0.0,
+     0.0
+    ],
+    "same_call_pattern": true,
+    "first_frame_differing": [
+     null,
+     null,
+     null
+    ],
+    "info": [
+     {
+      "calls": 36,
+      "steps": 34,
+      "settle": 0,
+      "polish": 2,
+      "pattern": -6676292306173013231,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 2,
+      "gap_max": 0.275,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 36,
+      "steps": 34,
+      "settle": 0,
+      "polish": 2,
+      "pattern": -6676292306173013231,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 2,
+      "gap_max": 0.275,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 36,
+      "steps": 34,
+      "settle": 0,
+      "polish": 2,
+      "pattern": -6676292306173013231,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 2,
+      "gap_max": 0.275,
+      "step_ms_max": 12.0
+     },
+     {
+      "calls": 36,
+      "steps": 34,
+      "settle": 0,
+      "polish": 2,
+      "pattern": -6676292306173013231,
+      "rel_early": false,
+      "rel_solve_ms": 0.0,
+      "rel_substeps": 0,
+      "rounds_max": 2,
+      "gap_max": 0.275,
+      "step_ms_max": 12.0
+     }
+    ]
+   }
+  ],
+  "rig_write_twice_mm": 0.0,
+  "rig_rewrite_vs_drag_mm": 0.002,
+  "fit_updates": [
+   4,
+   4
+  ]
+ },
+ "seconds": {
+  "repeat": 46.8
+ }
+}

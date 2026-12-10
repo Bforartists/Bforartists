@@ -1,0 +1,173 @@
+{
+ "kind": "rigify",
+ "method": "AUTO",
+ "tag": "rigify_ik_AUTO",
+ "build_s": 1.1,
+ "contacts": [
+  [
+   "foot_L",
+   "loc",
+   1,
+   12,
+   "RIG_IK"
+  ],
+  [
+   "foot_R",
+   "loc",
+   10,
+   22,
+   "RIG_IK"
+  ]
+ ],
+ "rebuild_ms": 220.4,
+ "rebuild_frames": 26,
+ "rebuild_report": {
+  "solve_ms_mean": 0.0,
+  "keys": 0,
+  "controls": 0,
+  "miss": {}
+ },
+ "rebuild_slices_ms": [
+  9.1
+ ],
+ "methods_now": [
+  [
+   "foot_L",
+   "RIG_IK"
+  ],
+  [
+   "foot_R",
+   "RIG_IK"
+  ]
+ ],
+ "metrics": {
+  "L foot": {
+   "hold_max_mm": 0.062,
+   "hold_mean_mm": 0.015,
+   "subframe_max_mm": 0.056,
+   "subframe_mean_mm": 0.014,
+   "step_around_start": [
+    0.0,
+    0.0
+   ],
+   "step_around_end": [
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "R foot": {
+   "hold_max_mm": 0.088,
+   "hold_mean_mm": 0.049,
+   "subframe_max_mm": 0.134,
+   "subframe_mean_mm": 0.074,
+   "step_around_start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "step_around_end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "largest_jump_all_joints_mm": 20.0,
+  "jitter_max_second_diff_deg": 0.0,
+  "jitter_mean_second_diff_deg": 0.0,
+  "counts": {
+   "user": 718,
+   "generated": 40,
+   "contact": 4
+  }
+ },
+ "playback_identical_mm": 0.0,
+ "before": {
+  "L foot": {
+   "hold_max_mm": 0.062,
+   "hold_mean_mm": 0.015,
+   "subframe_max_mm": 0.056,
+   "subframe_mean_mm": 0.014,
+   "step_around_start": [
+    0.0,
+    0.0
+   ],
+   "step_around_end": [
+    0.0,
+    0.0,
+    0.0,
+    0.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "R foot": {
+   "hold_max_mm": 0.088,
+   "hold_mean_mm": 0.049,
+   "subframe_max_mm": 0.134,
+   "subframe_mean_mm": 0.074,
+   "step_around_start": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "step_around_end": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  "largest_jump_all_joints_mm": 20.0,
+  "jitter_max_second_diff_deg": 0.0,
+  "jitter_mean_second_diff_deg": 0.0,
+  "counts": {
+   "user": 758,
+   "generated": 0,
+   "contact": 0
+  }
+ },
+ "dirA": {
+  "refresh_ms": 213.3,
+  "solved": 26,
+  "max_slice_ms": 8.2,
+  "hold_max_mm": 0.062,
+  "msgs": [],
+  "playback_identical_mm": 0.0
+ },
+ "dirB": {
+  "refresh_ms": 236.0,
+  "solved": 26,
+  "max_slice_ms": 8.3,
+  "hold_max_mm": 0.076,
+  "playback_identical_mm": 0.0
+ },
+ "solve_ms_per_frame": 0.0,
+ "final_counts": {
+  "user": 905,
+  "generated": 40,
+  "contact": 4
+ },
+ "scan_ms": 11.6,
+ "n_fcurves": 199
+}

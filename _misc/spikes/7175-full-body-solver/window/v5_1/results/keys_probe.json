@@ -1,0 +1,1950 @@
+{
+ "keyconfig": "Bforartists",
+ "hits": {
+  "F": [
+   [
+    "3D View",
+    "view3d.view_selected",
+    "PRESS"
+   ],
+   [
+    "Animation Channels",
+    "anim.channels_view_selected",
+    "PRESS"
+   ],
+   [
+    "Clip Editor",
+    "clip.view_selected",
+    "PRESS"
+   ],
+   [
+    "Clip Graph Editor",
+    "clip.graph_center_current_frame",
+    "PRESS"
+   ],
+   [
+    "Dopesheet",
+    "action.view_selected",
+    "PRESS"
+   ],
+   [
+    "File Browser",
+    "file.view_selected",
+    "PRESS"
+   ],
+   [
+    "Graph Editor",
+    "graph.view_selected",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Edit Mode",
+    "view3d.view_selected",
+    "PRESS"
+   ],
+   [
+    "Image",
+    "image.view_selected",
+    "PRESS"
+   ],
+   [
+    "NLA Editor",
+    "nla.view_selected",
+    "PRESS"
+   ],
+   [
+    "Node Editor",
+    "node.view_selected",
+    "PRESS"
+   ],
+   [
+    "Outliner",
+    "outliner.show_active",
+    "PRESS"
+   ],
+   [
+    "Preview",
+    "sequencer.view_selected",
+    "PRESS"
+   ],
+   [
+    "Sequencer",
+    "sequencer.view_selected",
+    "PRESS"
+   ],
+   [
+    "UV Sculpt",
+    "wm.radial_control",
+    "PRESS"
+   ]
+  ],
+  "T": [
+   [
+    "3D View Generic",
+    "wm.call_menu_pie",
+    "PRESS"
+   ],
+   [
+    "Clip",
+    "wm.call_menu_pie",
+    "PRESS"
+   ],
+   [
+    "Dopesheet Generic",
+    "wm.call_menu_pie",
+    "PRESS"
+   ],
+   [
+    "File Browser",
+    "wm.call_menu_pie",
+    "PRESS"
+   ],
+   [
+    "Graph Editor Generic",
+    "wm.call_menu_pie",
+    "PRESS"
+   ],
+   [
+    "Image Generic",
+    "wm.call_menu_pie",
+    "PRESS"
+   ],
+   [
+    "NLA Generic",
+    "wm.call_menu_pie",
+    "PRESS"
+   ],
+   [
+    "Node Generic",
+    "wm.call_menu_pie",
+    "PRESS"
+   ],
+   [
+    "Toolbar Popup",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Transform Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "Video Sequence Editor",
+    "wm.call_menu_pie",
+    "PRESS"
+   ]
+  ],
+  "A": [
+   [
+    "Animation Channels",
+    "anim.channels_select_all",
+    "PRESS"
+   ],
+   [
+    "Animation Channels",
+    "anim.channels_select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Armature",
+    "armature.select_all",
+    "PRESS"
+   ],
+   [
+    "Armature",
+    "armature.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Clip Editor",
+    "clip.select_all",
+    "PRESS"
+   ],
+   [
+    "Clip Editor",
+    "clip.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Clip Graph Editor",
+    "clip.graph_select_all_markers",
+    "PRESS"
+   ],
+   [
+    "Clip Graph Editor",
+    "clip.graph_select_all_markers",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Curve",
+    "curve.select_all",
+    "PRESS"
+   ],
+   [
+    "Curve",
+    "curve.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Curves",
+    "curves.select_all",
+    "PRESS"
+   ],
+   [
+    "Curves",
+    "curves.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Dopesheet",
+    "action.select_all",
+    "PRESS"
+   ],
+   [
+    "Dopesheet",
+    "action.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Face Mask",
+    "paint.face_select_all",
+    "PRESS"
+   ],
+   [
+    "Face Mask",
+    "paint.face_select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "File Browser Main",
+    "file.select_all",
+    "PRESS"
+   ],
+   [
+    "File Browser Main",
+    "file.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Graph Editor",
+    "graph.select_all",
+    "PRESS"
+   ],
+   [
+    "Graph Editor",
+    "graph.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Grease Pencil Edit Mode",
+    "grease_pencil.select_all",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Selection",
+    "grease_pencil.select_all",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Selection",
+    "grease_pencil.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Info",
+    "info.select_all",
+    "PRESS"
+   ],
+   [
+    "Info",
+    "info.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Lattice",
+    "lattice.select_all",
+    "PRESS"
+   ],
+   [
+    "Lattice",
+    "lattice.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Markers",
+    "marker.select_all",
+    "PRESS"
+   ],
+   [
+    "Markers",
+    "marker.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Mask Editing",
+    "mask.select_all",
+    "PRESS"
+   ],
+   [
+    "Mask Editing",
+    "mask.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Mesh",
+    "mesh.select_all",
+    "PRESS"
+   ],
+   [
+    "Mesh",
+    "mesh.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Metaball",
+    "mball.select_all",
+    "PRESS"
+   ],
+   [
+    "Metaball",
+    "mball.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "NLA Editor",
+    "nla.select_all",
+    "PRESS"
+   ],
+   [
+    "NLA Editor",
+    "nla.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Node Editor",
+    "node.select_all",
+    "PRESS"
+   ],
+   [
+    "Node Editor",
+    "node.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Object Mode",
+    "object.select_all",
+    "PRESS"
+   ],
+   [
+    "Object Mode",
+    "object.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Outliner",
+    "outliner.select_all",
+    "PRESS"
+   ],
+   [
+    "Outliner",
+    "outliner.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Paint Curve",
+    "paintcurve.select",
+    "PRESS"
+   ],
+   [
+    "Paint Face Mask (Weight, Vertex, Texture)",
+    "paint.face_select_all",
+    "PRESS"
+   ],
+   [
+    "Paint Face Mask (Weight, Vertex, Texture)",
+    "paint.face_select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Paint Vertex Selection (Weight, Vertex)",
+    "paint.vert_select_all",
+    "PRESS"
+   ],
+   [
+    "Paint Vertex Selection (Weight, Vertex)",
+    "paint.vert_select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Particle",
+    "particle.select_all",
+    "PRESS"
+   ],
+   [
+    "Particle",
+    "particle.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Point Cloud",
+    "pointcloud.select_all",
+    "PRESS"
+   ],
+   [
+    "Point Cloud",
+    "pointcloud.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Pose",
+    "pose.select_all",
+    "PRESS"
+   ],
+   [
+    "Pose",
+    "pose.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Sculpt Curves",
+    "curves.select_all",
+    "PRESS"
+   ],
+   [
+    "Sculpt Curves",
+    "curves.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Sequencer",
+    "sequencer.select_all",
+    "PRESS"
+   ],
+   [
+    "Sequencer",
+    "sequencer.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Transform Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "UV Editor",
+    "uv.select_all",
+    "PRESS"
+   ],
+   [
+    "UV Editor",
+    "uv.select_all",
+    "DOUBLE_CLICK"
+   ],
+   [
+    "Weight Paint Vertex Selection",
+    "paint.vert_select_all",
+    "PRESS"
+   ],
+   [
+    "Weight Paint Vertex Selection",
+    "paint.vert_select_all",
+    "DOUBLE_CLICK"
+   ]
+  ],
+  "B": [
+   [
+    "Animation Channels",
+    "anim.channels_select_box",
+    "PRESS"
+   ],
+   [
+    "Armature",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Clip Editor",
+    "clip.select_box",
+    "PRESS"
+   ],
+   [
+    "Clip Graph Editor",
+    "clip.graph_select_box",
+    "PRESS"
+   ],
+   [
+    "Curve",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Curves",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Dopesheet",
+    "action.select_box",
+    "PRESS"
+   ],
+   [
+    "File Browser Main",
+    "file.select_box",
+    "PRESS"
+   ],
+   [
+    "Graph Editor",
+    "graph.select_box",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil",
+    "gpencil.annotation_add",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Edit Mode",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Image Paint",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Info",
+    "info.select_box",
+    "PRESS"
+   ],
+   [
+    "Lattice",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Markers",
+    "marker.select_box",
+    "PRESS"
+   ],
+   [
+    "Mask Editing",
+    "mask.select_box",
+    "PRESS"
+   ],
+   [
+    "Mesh",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Metaball",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "NLA Editor",
+    "nla.select_box",
+    "PRESS"
+   ],
+   [
+    "Node Editor",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Object Mode",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Outliner",
+    "outliner.select_box",
+    "PRESS"
+   ],
+   [
+    "Paint Vertex Selection (Weight, Vertex)",
+    "view3d.select_box",
+    "PRESS"
+   ],
+   [
+    "Point Cloud",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Pose",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Sculpt",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Sequencer",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Transform Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "Transform Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "UV Editor",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Vertex Paint",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Weight Paint",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ]
+  ],
+  "H": [
+   [
+    "Armature",
+    "armature.hide",
+    "PRESS"
+   ],
+   [
+    "Clip Editor",
+    "clip.hide_tracks",
+    "PRESS"
+   ],
+   [
+    "Curve",
+    "curve.hide",
+    "PRESS"
+   ],
+   [
+    "Face Mask",
+    "paint.face_select_hide",
+    "PRESS"
+   ],
+   [
+    "Graph Editor Generic",
+    "graph.hide",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Draw Mode",
+    "grease_pencil.layer_hide",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Edit Mode",
+    "grease_pencil.layer_hide",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Weight Paint",
+    "grease_pencil.layer_hide",
+    "PRESS"
+   ],
+   [
+    "Mask Editing",
+    "mask.hide_view_set",
+    "PRESS"
+   ],
+   [
+    "Mesh",
+    "mesh.hide",
+    "PRESS"
+   ],
+   [
+    "Metaball",
+    "mball.hide_metaelems",
+    "PRESS"
+   ],
+   [
+    "Node Editor",
+    "node.hide_toggle",
+    "PRESS"
+   ],
+   [
+    "Object Mode",
+    "object.hide_view_set",
+    "PRESS"
+   ],
+   [
+    "Outliner",
+    "outliner.hide",
+    "PRESS"
+   ],
+   [
+    "Paint Face Mask (Weight, Vertex, Texture)",
+    "paint.face_select_hide",
+    "PRESS"
+   ],
+   [
+    "Particle",
+    "particle.hide",
+    "PRESS"
+   ],
+   [
+    "Pose",
+    "pose.hide",
+    "PRESS"
+   ],
+   [
+    "Sculpt",
+    "sculpt.face_set_change_visibility",
+    "PRESS"
+   ],
+   [
+    "Sequencer",
+    "sequencer.mute",
+    "PRESS"
+   ],
+   [
+    "UV Editor",
+    "uv.hide",
+    "PRESS"
+   ]
+  ],
+  "L": [
+   [
+    "Armature",
+    "armature.select_linked",
+    "PRESS"
+   ],
+   [
+    "Clip Graph Editor",
+    "wm.context_toggle",
+    "PRESS"
+   ],
+   [
+    "Curve",
+    "curve.select_linked_pick",
+    "PRESS"
+   ],
+   [
+    "Face Mask",
+    "paint.face_select_linked_pick",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Edit Mode",
+    "grease_pencil.select_linked_pick",
+    "PRESS"
+   ],
+   [
+    "Mask Editing",
+    "mask.select_linked_pick",
+    "PRESS"
+   ],
+   [
+    "Mesh",
+    "mesh.select_linked_pick",
+    "PRESS"
+   ],
+   [
+    "Paint Face Mask (Weight, Vertex, Texture)",
+    "paint.face_select_linked_pick",
+    "PRESS"
+   ],
+   [
+    "Particle",
+    "particle.select_linked",
+    "PRESS"
+   ],
+   [
+    "Sequencer",
+    "sequencer.select_linked_pick",
+    "PRESS"
+   ],
+   [
+    "Toolbar Popup",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "UV Editor",
+    "uv.select_linked_pick",
+    "PRESS"
+   ]
+  ],
+  "S": [
+   [
+    "Armature",
+    "armature.extrude_move",
+    "PRESS"
+   ],
+   [
+    "Clip",
+    "wm.call_menu_pie",
+    "PRESS"
+   ],
+   [
+    "Curve",
+    "curve.extrude_move",
+    "PRESS"
+   ],
+   [
+    "Graph Editor",
+    "transform.transform",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Edit Mode",
+    "grease_pencil.extrude_move",
+    "PRESS"
+   ],
+   [
+    "Image Paint",
+    "paint.sample_color",
+    "PRESS"
+   ],
+   [
+    "Mesh",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Primitive Tool Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "Sculpt",
+    "object.voxel_size_edit",
+    "PRESS"
+   ],
+   [
+    "Sculpt",
+    "sculpt.dyntopo_detail_size_edit",
+    "PRESS"
+   ],
+   [
+    "Sequencer",
+    "sequencer.slip",
+    "PRESS"
+   ],
+   [
+    "Transform Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "Vertex Paint",
+    "paint.sample_color",
+    "PRESS"
+   ]
+  ],
+  "P": [
+   [
+    "Armature",
+    "armature.separate",
+    "PRESS"
+   ],
+   [
+    "Mesh",
+    "mesh.separate",
+    "PRESS"
+   ],
+   [
+    "Point Cloud",
+    "pointcloud.separate",
+    "PRESS"
+   ]
+  ],
+  "G": [
+   [
+    "Armature",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Clip Editor",
+    "clip.select_circle",
+    "PRESS"
+   ],
+   [
+    "Curve",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Curves",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Dopesheet",
+    "action.select_circle",
+    "PRESS"
+   ],
+   [
+    "Graph Editor",
+    "graph.select_circle",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Edit Mode",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Image Paint",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Lattice",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Mask Editing",
+    "mask.select_circle",
+    "PRESS"
+   ],
+   [
+    "Mesh",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Metaball",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Node Editor",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Object Mode",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Paint Vertex Selection (Weight, Vertex)",
+    "view3d.select_circle",
+    "PRESS"
+   ],
+   [
+    "Point Cloud",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Pose",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Sequencer",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "UV Editor",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Vertex Paint",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Weight Paint",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ]
+  ],
+  "W": [
+   [
+    "Armature",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Clip Editor",
+    "transform.translate",
+    "PRESS"
+   ],
+   [
+    "Clip Graph Editor",
+    "transform.translate",
+    "PRESS"
+   ],
+   [
+    "Curve",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Curves",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Dopesheet",
+    "transform.transform",
+    "PRESS"
+   ],
+   [
+    "Graph Editor",
+    "transform.translate",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Edit Mode",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Lattice",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Markers",
+    "marker.move",
+    "PRESS"
+   ],
+   [
+    "Mask Editing",
+    "transform.translate",
+    "PRESS"
+   ],
+   [
+    "Mesh",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Metaball",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "NLA Editor",
+    "transform.transform",
+    "PRESS"
+   ],
+   [
+    "Node Editor",
+    "node.translate_attach",
+    "PRESS"
+   ],
+   [
+    "Node Editor",
+    "transform.translate",
+    "PRESS"
+   ],
+   [
+    "Object Mode",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Paint Curve",
+    "transform.translate",
+    "PRESS"
+   ],
+   [
+    "Point Cloud",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Pose",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Preview",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Primitive Tool Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "Sculpt",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Sequencer",
+    "transform.seq_slide",
+    "PRESS"
+   ],
+   [
+    "Toolbar Popup",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Transform Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "Transform Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "UV Editor",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ]
+  ],
+  "E": [
+   [
+    "Armature",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Clip Editor",
+    "transform.rotate",
+    "PRESS"
+   ],
+   [
+    "Clip Graph Editor",
+    "transform.rotate",
+    "PRESS"
+   ],
+   [
+    "Curve",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Curves",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Dopesheet",
+    "transform.transform",
+    "PRESS"
+   ],
+   [
+    "Graph Editor",
+    "transform.rotate",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Edit Mode",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Lattice",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Mask Editing",
+    "transform.rotate",
+    "PRESS"
+   ],
+   [
+    "Mesh",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Metaball",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "NLA Editor",
+    "transform.transform",
+    "PRESS"
+   ],
+   [
+    "Node Editor",
+    "transform.rotate",
+    "PRESS"
+   ],
+   [
+    "Object Mode",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Paint Curve",
+    "transform.rotate",
+    "PRESS"
+   ],
+   [
+    "Point Cloud",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Pose",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Preview",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Primitive Tool Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "Sculpt",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Sequencer",
+    "transform.transform",
+    "PRESS"
+   ],
+   [
+    "Transform Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "Transform Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "UV Editor",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "User Interface",
+    "ui.eyedropper_color",
+    "PRESS"
+   ],
+   [
+    "User Interface",
+    "ui.eyedropper_colorramp",
+    "PRESS"
+   ],
+   [
+    "User Interface",
+    "ui.eyedropper_id",
+    "PRESS"
+   ],
+   [
+    "User Interface",
+    "ui.eyedropper_depth",
+    "PRESS"
+   ]
+  ],
+  "R": [
+   [
+    "Armature",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Clip Editor",
+    "transform.resize",
+    "PRESS"
+   ],
+   [
+    "Clip Graph Editor",
+    "transform.resize",
+    "PRESS"
+   ],
+   [
+    "Curve",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Curves",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Dopesheet",
+    "transform.transform",
+    "PRESS"
+   ],
+   [
+    "Graph Editor",
+    "transform.resize",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Edit Mode",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Info",
+    "info.report_replay",
+    "PRESS"
+   ],
+   [
+    "Lattice",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Mask Editing",
+    "transform.resize",
+    "PRESS"
+   ],
+   [
+    "Mesh",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Metaball",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "NLA Editor",
+    "transform.transform",
+    "PRESS"
+   ],
+   [
+    "Node Editor",
+    "transform.resize",
+    "PRESS"
+   ],
+   [
+    "Object Mode",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Paint Curve",
+    "transform.resize",
+    "PRESS"
+   ],
+   [
+    "Point Cloud",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Pose",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Preview",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Primitive Tool Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "Sculpt",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Sequencer",
+    "sequencer.reassign_inputs",
+    "PRESS"
+   ],
+   [
+    "Transform Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "UV Editor",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ]
+  ],
+  "D": [
+   [
+    "Armature",
+    "wm.tool_set_by_id",
+    "CLICK"
+   ],
+   [
+    "Curve",
+    "wm.tool_set_by_id",
+    "CLICK"
+   ],
+   [
+    "Curves",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Edit Mode",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Weight Paint",
+    "grease_pencil.weight_toggle_direction",
+    "PRESS"
+   ],
+   [
+    "Image Paint",
+    "wm.tool_set_by_id",
+    "CLICK"
+   ],
+   [
+    "Lattice",
+    "wm.tool_set_by_id",
+    "CLICK"
+   ],
+   [
+    "Mesh",
+    "wm.tool_set_by_id",
+    "CLICK"
+   ],
+   [
+    "Metaball",
+    "wm.tool_set_by_id",
+    "CLICK"
+   ],
+   [
+    "Node Editor",
+    "wm.tool_set_by_id",
+    "CLICK"
+   ],
+   [
+    "Object Mode",
+    "wm.tool_set_by_id",
+    "CLICK"
+   ],
+   [
+    "Point Cloud",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Pose",
+    "wm.tool_set_by_id",
+    "CLICK"
+   ],
+   [
+    "Sculpt",
+    "object.transfer_mode",
+    "RELEASE"
+   ],
+   [
+    "Sequencer",
+    "wm.tool_set_by_id",
+    "CLICK"
+   ],
+   [
+    "UV Editor",
+    "wm.tool_set_by_id",
+    "CLICK"
+   ],
+   [
+    "Vertex Paint",
+    "wm.tool_set_by_id",
+    "CLICK"
+   ]
+  ],
+  "I": [
+   [
+    "Clip Editor",
+    "clip.keyframe_insert",
+    "PRESS"
+   ],
+   [
+    "Dopesheet",
+    "action.keyframe_insert",
+    "PRESS"
+   ],
+   [
+    "Graph Editor",
+    "graph.keyframe_insert",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Draw Mode",
+    "wm.call_menu",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Edit Mode",
+    "wm.call_menu",
+    "PRESS"
+   ],
+   [
+    "Mask Editing",
+    "mask.shape_key_insert",
+    "PRESS"
+   ],
+   [
+    "Object Mode",
+    "anim.keyframe_insert",
+    "PRESS"
+   ],
+   [
+    "Outliner",
+    "anim.keyframe_insert",
+    "PRESS"
+   ],
+   [
+    "Pose",
+    "anim.keyframe_insert",
+    "PRESS"
+   ],
+   [
+    "User Interface",
+    "anim.keyframe_insert_button",
+    "PRESS"
+   ]
+  ],
+  "X": [
+   [
+    "Curve",
+    "curve.make_segment",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Brush Stroke",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Edit Mode",
+    "grease_pencil.set_selection_mode",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Sculpt Mode",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Vertex Paint",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Weight Paint",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Image Editor Tool: Uv, Grab",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Image Editor Tool: Uv, Pinch",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Image Editor Tool: Uv, Relax",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Image Editor Tool: Uv, Sculpt Stroke",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Image Paint",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Mesh",
+    "mesh.select_mode",
+    "PRESS"
+   ],
+   [
+    "Particle",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Primitive Tool Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "Sculpt",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Sculpt Curves",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Transform Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "UV Editor",
+    "mesh.select_mode",
+    "PRESS"
+   ],
+   [
+    "Vertex Paint",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Weight Paint",
+    "wm.radial_control",
+    "PRESS"
+   ]
+  ],
+  "M": [
+   [
+    "Dopesheet",
+    "marker.add",
+    "PRESS"
+   ],
+   [
+    "Graph Editor",
+    "marker.add",
+    "PRESS"
+   ],
+   [
+    "Mesh",
+    "mesh.mark_seam",
+    "PRESS"
+   ],
+   [
+    "NLA Editor",
+    "marker.add",
+    "PRESS"
+   ],
+   [
+    "Outliner",
+    "object.move_to_collection",
+    "PRESS"
+   ],
+   [
+    "Sequencer",
+    "marker.add",
+    "PRESS"
+   ],
+   [
+    "Toolbar Popup",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "UV Editor",
+    "uv.mark_seam",
+    "PRESS"
+   ]
+  ],
+  "C": [
+   [
+    "Grease Pencil Brush Stroke",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Edit Mode",
+    "grease_pencil.set_selection_mode",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Sculpt Mode",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Vertex Paint",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Grease Pencil Weight Paint",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Image Editor Tool: Uv, Grab",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Image Editor Tool: Uv, Pinch",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Image Editor Tool: Uv, Relax",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Image Editor Tool: Uv, Sculpt Stroke",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Image Paint",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Mesh",
+    "mesh.select_mode",
+    "PRESS"
+   ],
+   [
+    "Outliner",
+    "outliner.collection_new",
+    "PRESS"
+   ],
+   [
+    "Particle",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Primitive Tool Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "Sculpt",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Sculpt Curves",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Sequencer",
+    "wm.tool_set_by_id_hold",
+    "PRESS"
+   ],
+   [
+    "Transform Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "UV Editor",
+    "mesh.select_mode",
+    "PRESS"
+   ],
+   [
+    "Vertex Paint",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Weight Paint",
+    "wm.radial_control",
+    "PRESS"
+   ]
+  ],
+  "U": [
+   [
+    "Grease Pencil Draw Mode",
+    "wm.call_menu",
+    "PRESS"
+   ],
+   [
+    "Mesh",
+    "wm.call_menu",
+    "PRESS"
+   ],
+   [
+    "UV Editor",
+    "uv.unwrap",
+    "PRESS"
+   ]
+  ],
+  "Y": [
+   [
+    "Grease Pencil Draw Mode",
+    "wm.call_menu",
+    "PRESS"
+   ],
+   [
+    "Sequencer",
+    "sequencer.images_separate",
+    "PRESS"
+   ],
+   [
+    "Transform Modal Map",
+    "",
+    "PRESS"
+   ]
+  ],
+  "V": [
+   [
+    "Grease Pencil Weight Paint",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Image Paint",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Mask Editing",
+    "mask.handle_type_set",
+    "PRESS"
+   ],
+   [
+    "Mesh",
+    "mesh.select_mode",
+    "PRESS"
+   ],
+   [
+    "Node Editor",
+    "node.backimage_zoom",
+    "PRESS"
+   ],
+   [
+    "Sculpt",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "UV Editor",
+    "mesh.select_mode",
+    "PRESS"
+   ],
+   [
+    "Vertex Paint",
+    "wm.radial_control",
+    "PRESS"
+   ],
+   [
+    "Weight Paint",
+    "wm.radial_control",
+    "PRESS"
+   ]
+  ],
+  "N": [
+   [
+    "Mesh",
+    "mesh.mark_seam",
+    "PRESS"
+   ],
+   [
+    "Transform Modal Map",
+    "",
+    "PRESS"
+   ],
+   [
+    "UV Editor",
+    "uv.clear_seam",
+    "PRESS"
+   ]
+  ],
+  "K": [
+   [
+    "Mesh",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Node Editor",
+    "wm.tool_set_by_id",
+    "PRESS"
+   ],
+   [
+    "Object Mode",
+    "anim.keyframe_insert_menu",
+    "PRESS"
+   ],
+   [
+    "Outliner",
+    "outliner.keyingset_add_selected",
+    "PRESS"
+   ],
+   [
+    "Pose",
+    "anim.keyframe_insert_menu",
+    "PRESS"
+   ],
+   [
+    "Sequencer",
+    "sequencer.split",
+    "PRESS"
+   ],
+   [
+    "User Interface",
+    "anim.keyingset_button_add",
+    "PRESS"
+   ]
+  ],
+  "Z": [
+   [
+    "Node Editor",
+    "node.render_changed",
+    "PRESS"
+   ],
+   [
+    "Object Non-modal",
+    "object.transfer_mode",
+    "PRESS"
+   ],
+   [
+    "Transform Modal Map",
+    "",
+    "PRESS"
+   ]
+  ],
+  "O": [
+   [
+    "Preview",
+    "sequencer.view_ghost_border",
+    "PRESS"
+   ],
+   [
+    "Sequencer",
+    "wm.context_set_int",
+    "PRESS"
+   ]
+  ],
+  "Q": [
+   [
+    "Window",
+    "wm.call_menu",
+    "PRESS"
+   ]
+  ]
+ }
+}

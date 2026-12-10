@@ -1,0 +1,148 @@
+{
+ "kind": "plain",
+ "blender": "5.4.0 Alpha",
+ "prepare": {
+  "tool": true,
+  "kind": "plain",
+  "armature": "PLAIN ARMATURE A",
+  "mode_now": "POSE",
+  "map": "<work>/window/v5_2\\tmp\\plain_map.json",
+  "joints": 30
+ },
+ "window": {
+  "area_px": [
+   1163,
+   743
+  ],
+  "regions": {
+   "HEADER": [
+    1163,
+    26
+   ],
+   "TOOL_HEADER": [
+    1163,
+    26
+   ],
+   "ASSET_SHELF": [
+    1,
+    1
+   ],
+   "ASSET_SHELF_HEADER": [
+    1,
+    1
+   ],
+   "TOOLS": [
+    132,
+    691
+   ],
+   "UI": [
+    220,
+    691
+   ],
+   "HUD": [
+    1,
+    1
+   ],
+   "WINDOW": [
+    1163,
+    743
+   ]
+  },
+  "tool": "puppet.tool",
+  "ui_region": [
+   [
+    945,
+    52,
+    220,
+    691
+   ]
+  ],
+  "keys": {
+   "PIN_LOC": "P",
+   "PIN_ROT": "O",
+   "LOCK_STOP": "L",
+   "LOCK_ROT": "J",
+   "LOCK_JOINT": "U",
+   "CLEAR_JOINT": "X",
+   "CLEAR_ALL": "C"
+  }
+ },
+ "scenarios": {
+  "s19": {
+   "unfollowed": [
+    {
+     "joint": "mixamorig:RightHand.tip",
+     "mm": 22.89
+    }
+   ],
+   "overlay_error": null
+  }
+ },
+ "hover_works": true,
+ "settle_ms": {
+  "median": 33.50499999942258,
+  "p95": 33.61699501547264,
+  "worst": 33.62610001931898,
+  "n": 4
+ },
+ "step_ms": {
+  "median": 20.161849999567494,
+  "p95": 24.832210002932698,
+  "worst": 25.79459999105893,
+  "n": 14
+ },
+ "autokey_off_keys": 0,
+ "drags": [
+  {
+   "label": "s19 drag a hand whose rotation is overridden by a constraint",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 20.161849999567494,
+   "step_p95_ms": 24.832210002932698,
+   "step_worst_ms": 25.79459999105893,
+   "rounds_median": 2.0,
+   "rounds_max": 2,
+   "miss_mm": 44.50073766001135,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 3.5891000006813556,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 14,
+    "changes_besides_controls": [],
+    "controls_written": 25,
+    "overridden": [],
+    "flipped": [],
+    "unfollowed": [
+     {
+      "joint": "mixamorig:RightHand.tip",
+      "mm": 22.89
+     }
+    ],
+    "substeps": 18
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "settle_calls": 4,
+   "settle_median_ms": 33.50499999942258,
+   "settle_worst_ms": 33.62610001931898,
+   "substeps_per_step_median": 1.0,
+   "unfollowed": [
+    {
+     "joint": "mixamorig:RightHand.tip",
+     "mm": 22.89
+    }
+   ],
+   "_stimes": [
+    33.44460000516847,
+    33.62610001931898,
+    33.56539999367669,
+    7.723200018517673
+   ]
+  }
+ ]
+}

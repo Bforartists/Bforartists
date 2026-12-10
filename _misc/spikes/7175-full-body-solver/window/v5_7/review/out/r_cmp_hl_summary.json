@@ -1,0 +1,53 @@
+{
+ "r_cmp_hl_plain_vs_v56review.json": {
+  "11_flick_tick_by_tick": 69.9,
+  "12_far_target_release": 1,
+  "14_erratic_300": 9.575,
+  "15_budget_setting": 0.5,
+  "15_carry_modes": 0.001,
+  "16_release_stopped_early": 34.793,
+  "17_pin_off_mid_drag_fades": 0.006,
+  "19_rest_equals_release": 0.442,
+  "21_v54_pin_vs_marker_vs_rig": 0.014,
+  "2_pins_across_three_drags": 0.001,
+  "2b_pin_placed_after_drag_held_mm": 0.0
+ },
+ "r_cmp_hl_plain_v56review_vs_v56builder.json": {
+  "10_detail": 35.963,
+  "10_immediate_joint_mm": 35.963,
+  "11_flick_tick_by_tick": 71.3,
+  "12_far_target_release": 1,
+  "14_erratic_300": 21.059,
+  "15_carry_modes": 0.068,
+  "17_pin_off_mid_drag_fades": 0.006,
+  "21_v54_pin_vs_marker_vs_rig": 0.006,
+  "2_pins_across_three_drags": 0.001
+ },
+ "r_cmp_hl_rigify_readorg_vs_v56review.json": {
+  "10_detail": 29.546,
+  "10_immediate_joint_mm": 29.546,
+  "10_out_and_back_joint_mm": 0.0,
+  "10_out_and_back_mesh_mm": 0.001,
+  "11_flick_tick_by_tick": 34.1,
+  "12_far_target_release": 3,
+  "14_erratic_300": 4.433,
+  "15_budget_setting": 1.0,
+  "15_carry_modes": 0.001,
+  "16_release_stopped_early": 71.184,
+  "19_rest_equals_release": 13,
+  "2_pins_across_three_drags": 0.001,
+  "2b_pin_placed_after_drag_held_mm": 0.001,
+  "3b_cancel_while_pending": 35.57,
+  "6_switch_effects": 0.01
+ },
+ "r_cmp_hl_rigify_readorg_v56review_vs_v56builder.json": {
+  "10_detail": 29.546,
+  "10_immediate_joint_mm": 29.546,
+  "14_erratic_300": 0.388,
+  "15_budget_setting": 0.5,
+  "16_release_stopped_early": 35.571,
+  "2_pins_across_three_drags": 0.007,
+  "2b_pin_placed_after_drag_held_mm": 0.001,
+  "6_switch_effects": 0.023
+ }
+}

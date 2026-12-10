@@ -1,0 +1,20 @@
+{
+ "file": "<work>/window/v5_7\\review\\tmp\\b_play\\rig.blend",
+ "frames": 30,
+ "worst_mm": 0.0,
+ "puppet_modules_loaded": [],
+ "holders": [
+  "PuppetHold_mixamorig_LeftFoot",
+  "PuppetHold_mixamorig_RightFoot"
+ ],
+ "constraints": [
+  [
+   "mixamorig:LeftLeg",
+   "Puppet Hold"
+  ],
+  [
+   "mixamorig:RightLeg",
+   "Puppet Hold"
+  ]
+ ]
+}
