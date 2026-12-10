@@ -1,0 +1,156 @@
+{
+ "plain_drag": {
+  "n": 150,
+  "max_cpp_vs_py_mm": 6.504041718184345e-11,
+  "p99_cpp_vs_py_mm": 2.8412568534974067e-11,
+  "response_mm_median": 0.9902763547500588,
+  "response_mm_max": 5.722682276481031,
+  "calls_that_moved_over_0p01mm": 131,
+  "max_abs_response_diff_mm": 3.642319779117997e-11,
+  "iter_differs": 16,
+  "kinds": {
+   "drag_target": 150,
+   "start_rotation": 0
+  }
+ },
+ "plain_extra": {
+  "n": 150,
+  "max_cpp_vs_py_mm": 1.8443119913236401e-09,
+  "p99_cpp_vs_py_mm": 5.743526272891734e-11,
+  "response_mm_median": 0.9418887240279227,
+  "response_mm_max": 4.515655535202591,
+  "calls_that_moved_over_0p01mm": 116,
+  "max_abs_response_diff_mm": 1.8339799678912527e-09,
+  "iter_differs": 29,
+  "kinds": {
+   "drag_target": 150,
+   "start_rotation": 0
+  }
+ },
+ "plain_hold_fine": {
+  "n": 150,
+  "max_cpp_vs_py_mm": 4.321165188906526e-12,
+  "p99_cpp_vs_py_mm": 3.2958267320397697e-12,
+  "response_mm_median": 0.0,
+  "response_mm_max": 0.0,
+  "calls_that_moved_over_0p01mm": 0,
+  "max_abs_response_diff_mm": 4.321165188906526e-12,
+  "iter_differs": 0,
+  "kinds": {
+   "drag_target": 150,
+   "start_rotation": 0
+  }
+ },
+ "plain_hold": {
+  "n": 124,
+  "max_cpp_vs_py_mm": 6.745061741027342e-12,
+  "p99_cpp_vs_py_mm": 4.170341633453682e-12,
+  "response_mm_median": 0.0,
+  "response_mm_max": 0.08435101473505204,
+  "calls_that_moved_over_0p01mm": 1,
+  "max_abs_response_diff_mm": 6.745061741027342e-12,
+  "iter_differs": 0,
+  "kinds": {
+   "drag_target": 124,
+   "start_rotation": 0
+  }
+ },
+ "rigify_drag": {
+  "n": 150,
+  "max_cpp_vs_py_mm": 2.0068951041893118e-11,
+  "p99_cpp_vs_py_mm": 1.9292886543868698e-11,
+  "response_mm_median": 0.9931730445018587,
+  "response_mm_max": 3.4656934767084193,
+  "calls_that_moved_over_0p01mm": 136,
+  "max_abs_response_diff_mm": 1.1664558208224207e-11,
+  "iter_differs": 13,
+  "kinds": {
+   "drag_target": 150,
+   "start_rotation": 0
+  }
+ },
+ "rigify_extra": {
+  "n": 150,
+  "max_cpp_vs_py_mm": 6.425575812175539e-11,
+  "p99_cpp_vs_py_mm": 3.0492347645356265e-11,
+  "response_mm_median": 0.8405535775608268,
+  "response_mm_max": 5.135187303846143,
+  "calls_that_moved_over_0p01mm": 108,
+  "max_abs_response_diff_mm": 1.495703561005257e-11,
+  "iter_differs": 36,
+  "kinds": {
+   "drag_target": 150,
+   "start_rotation": 0
+  }
+ },
+ "rigify_hold_fine": {
+  "n": 150,
+  "max_cpp_vs_py_mm": 7.439039600633166e-10,
+  "p99_cpp_vs_py_mm": 7.640158813068758e-12,
+  "response_mm_median": 0.0,
+  "response_mm_max": 0.0787411134045588,
+  "calls_that_moved_over_0p01mm": 10,
+  "max_abs_response_diff_mm": 7.403168952464166e-10,
+  "iter_differs": 0,
+  "kinds": {
+   "drag_target": 150,
+   "start_rotation": 0
+  }
+ },
+ "rigify_hold": {
+  "n": 150,
+  "max_cpp_vs_py_mm": 1.9167867233846893e-09,
+  "p99_cpp_vs_py_mm": 3.832065611992397e-10,
+  "response_mm_median": 0.0,
+  "response_mm_max": 0.08073909850381147,
+  "calls_that_moved_over_0p01mm": 9,
+  "max_abs_response_diff_mm": 1.0135453112303878e-09,
+  "iter_differs": 0,
+  "kinds": {
+   "drag_target": 150,
+   "start_rotation": 0
+  }
+ },
+ "tentacle_drag": {
+  "n": 150,
+  "max_cpp_vs_py_mm": 6.684427777288335e-13,
+  "p99_cpp_vs_py_mm": 5.986558587250423e-13,
+  "response_mm_median": 0.4525668303071416,
+  "response_mm_max": 1.1743220963935368,
+  "calls_that_moved_over_0p01mm": 75,
+  "max_abs_response_diff_mm": 5.900835375882707e-13,
+  "iter_differs": 0,
+  "kinds": {
+   "drag_target": 150,
+   "start_rotation": 0
+  }
+ },
+ "tentacle_extra": {
+  "n": 150,
+  "max_cpp_vs_py_mm": 2.4431088048545787e-11,
+  "p99_cpp_vs_py_mm": 1.1948558927809389e-11,
+  "response_mm_median": 0.0,
+  "response_mm_max": 2.026183115844305,
+  "calls_that_moved_over_0p01mm": 74,
+  "max_abs_response_diff_mm": 6.9819705572626845e-12,
+  "iter_differs": 0,
+  "kinds": {
+   "drag_target": 150,
+   "start_rotation": 0
+  }
+ },
+ "tentacle_hold": {
+  "n": 150,
+  "max_cpp_vs_py_mm": 1.2710114229825055e-12,
+  "p99_cpp_vs_py_mm": 1.0801383982023606e-12,
+  "response_mm_median": 0.0,
+  "response_mm_max": 0.9510802130053894,
+  "calls_that_moved_over_0p01mm": 67,
+  "max_abs_response_diff_mm": 8.049116928532385e-13,
+  "iter_differs": 0,
+  "kinds": {
+   "drag_target": 150,
+   "start_rotation": 0
+  }
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "kind": "rigify",
+ "scenarios": [
+  "four pins, hips down",
+  "four pins, hips fwd",
+  "feet + right hand loc+rot, chest side",
+  "feet + lock joint elbow, drag left hand",
+  "feet + lock stop chest, drag head",
+  "right foot pinned + lock rot knee, drag left foot",
+  "four pins, drag head back",
+  "feet + hips pinned, chest fwd",
+  "feet + chest pinned, hips side",
+  "feet, drag rh, pin lh on/off, lock chest mid-drag",
+  "feet, flick left hand",
+  "feet, drag left foot rot-pinned",
+  "grab chest off axis, pull side (feet + hips pinned)",
+  "grab chest off axis, pull side (feet pinned)",
+  "grab upper arm mid-bone, pull fwd",
+  "grab thigh, pull fwd",
+  "grab head off axis, pull side",
+  "grab hips off axis, pull fwd"
+ ]
+}

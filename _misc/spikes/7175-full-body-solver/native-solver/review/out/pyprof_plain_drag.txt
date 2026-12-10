@@ -1,0 +1,42 @@
+file ../out/rec_plain/plain_drag.nsd
+calls 1743 iterations 4050 wall 5639.1 ms -> 3235 us/call, 1392 us/iteration
+pure maths per iteration at nd=66, rows=120 (J^T J, J^T e, solve; numpy): 303.5 us = 21.8 % of a Python iteration
+
+         3408149 function calls in 6.561 seconds
+
+   Ordered by: internal time
+   List reduced from 120 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+     1743    1.436    0.001    6.561    0.004 <puppet window v6.1>/code/solver\solve_puppet.py:414(solve)
+    44591    0.875    0.000    1.164    0.000 <puppet window v6.1>/code/solver\solve_puppet.py:31(exp_b)
+    10703    0.524    0.000    0.794    0.000 <puppet window v6.1>/code/solver\solve_puppet.py:270(_jac)
+    29242    0.416    0.000    0.710    0.000 <puppet window v6.1>/code/solver\skel_gen.py:34(log_b)
+     5793    0.409    0.000    0.590    0.000 <puppet window v6.1>/code/solver\solve_puppet.py:81(fk_fast)
+    75951    0.273    0.000    0.306    0.000 <puppet window v6.1>/code/solver\solve_puppet.py:24(_skew_fast)
+     4778    0.220    0.000    1.044    0.000 <puppet window v6.1>/code/solver\solve_puppet.py:290(_apply)
+    44723    0.199    0.000    0.228    0.000 <bforartists>\bin\5.4\python\Lib\site-packages\numpy\_core\shape_base.py:380(stack)
+   153877    0.193    0.000    0.193    0.000 {method 'reduce' of 'numpy.ufunc' objects}
+     9843    0.185    0.000    0.251    0.000 <puppet window v6.1>/code/solver\solve_puppet.py:221(_lim_viol)
+     4778    0.184    0.000    0.230    0.000 <bforartists>\bin\5.4\python\Lib\site-packages\numpy\linalg\_linalg.py:382(solve)
+     4050    0.116    0.000    0.462    0.000 <puppet window v6.1>/code/solver\solve_puppet.py:310(_prior_vec)
+     4778    0.112    0.000    0.182    0.000 <puppet window v6.1>/code/solver\solve_puppet.py:193(_clampw)
+     5793    0.112    0.000    0.622    0.000 <puppet window v6.1>/code/solver\solve_puppet.py:322(_prior_cost)
+     5793    0.090    0.000    1.164    0.000 <puppet window v6.1>/code/solver\solve_puppet.py:592(cost)
+    44591    0.079    0.000    0.079    0.000 {built-in method numpy._core._multiarray_umath.c_einsum}
+    79880    0.075    0.000    0.184    0.000 <bforartists>\bin\5.4\python\Lib\site-packages\numpy\_core\fromnumeric.py:69(_wrapreduction)
+    38798    0.071    0.000    0.071    0.000 <bforartists>\bin\5.4\python\Lib\site-packages\numpy\_core\_methods.py:98(_clip)
+   148252    0.069    0.000    0.069    0.000 {built-in method numpy.zeros}
+    79880    0.060    0.000    0.254    0.000 <bforartists>\bin\5.4\python\Lib\site-packages\numpy\_core\fromnumeric.py:2338(sum)
+     9843    0.047    0.000    0.285    0.000 <puppet window v6.1>/code/solver\solve_puppet.py:589(rot_err)
+    24765    0.044    0.000    0.044    0.000 {method 'reshape' of 'numpy.ndarray' objects}
+     4055    0.043    0.000    0.056    0.000 <puppet window v6.1>/code/solver\solve_puppet.py:633(spring_tgt)
+    21406    0.040    0.000    0.050    0.000 <bforartists>\bin\5.4\python\Lib\site-packages\numpy\_core\numeric.py:98(zeros_like)
+    92577    0.037    0.000    0.181    0.000 <bforartists>\bin\5.4\python\Lib\site-packages\numpy\_core\fromnumeric.py:51(_wrapfunc)
+    38798    0.036    0.000    0.154    0.000 <bforartists>\bin\5.4\python\Lib\site-packages\numpy\_core\fromnumeric.py:2241(clip)
+     9514    0.031    0.000    0.050    0.000 <bforartists>\bin\5.4\python\Lib\site-packages\numpy\_core\shape_base.py:220(vstack)
+    12780    0.026    0.000    0.037    0.000 <bforartists>\bin\5.4\python\Lib\site-packages\numpy\lib\_twodim_base_impl.py:176(eye)
+    56458    0.021    0.000    0.096    0.000 {method 'any' of 'numpy.ndarray' objects}
+    23829    0.021    0.000    0.021    0.000 {built-in method numpy.array}
+
+
