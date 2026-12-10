@@ -1,0 +1,105 @@
+{
+ "parent=0": [
+  [
+   "prop",
+   "[\"ik\"]",
+   "{'text': 'IK (1) / FK (0)', 'slider': True}"
+  ],
+  [
+   "operator",
+   "bfa_rig.snap_fk_to_ik",
+   "{'icon': 'BONE_DATA'}"
+  ],
+  [
+   "operator",
+   "bfa_rig.snap_ik_to_fk",
+   "{'icon': 'CON_KINEMATIC'}"
+  ],
+  [
+   "operator",
+   "bfa_rig.switch_ikfk",
+   "{'text': 'Switch to FK (keep pose)', 'icon': 'SNAP_ON'}"
+  ],
+  [
+   "operator",
+   "bfa_rig.switch_ikfk",
+   "{'text': 'Switch to IK (keep pose)', 'icon': 'SNAP_ON'}"
+  ],
+  [
+   "operator_menu_enum",
+   "bfa_rig.switch_parent",
+   "space",
+   "{'text': 'Parent: World', 'icon': 'CON_ARMATURE'}"
+  ]
+ ],
+ "parent=1": [
+  [
+   "prop",
+   "[\"ik\"]",
+   "{'text': 'IK (1) / FK (0)', 'slider': True}"
+  ],
+  [
+   "operator",
+   "bfa_rig.snap_fk_to_ik",
+   "{'icon': 'BONE_DATA'}"
+  ],
+  [
+   "operator",
+   "bfa_rig.snap_ik_to_fk",
+   "{'icon': 'CON_KINEMATIC'}"
+  ],
+  [
+   "operator",
+   "bfa_rig.switch_ikfk",
+   "{'text': 'Switch to FK (keep pose)', 'icon': 'SNAP_ON'}"
+  ],
+  [
+   "operator",
+   "bfa_rig.switch_ikfk",
+   "{'text': 'Switch to IK (keep pose)', 'icon': 'SNAP_ON'}"
+  ],
+  [
+   "operator_menu_enum",
+   "bfa_rig.switch_parent",
+   "space",
+   "{'text': 'Parent: Chest', 'icon': 'CON_ARMATURE'}"
+  ]
+ ],
+ "parent=2": [
+  [
+   "prop",
+   "[\"ik\"]",
+   "{'text': 'IK (1) / FK (0)', 'slider': True}"
+  ],
+  [
+   "operator",
+   "bfa_rig.snap_fk_to_ik",
+   "{'icon': 'BONE_DATA'}"
+  ],
+  [
+   "operator",
+   "bfa_rig.snap_ik_to_fk",
+   "{'icon': 'CON_KINEMATIC'}"
+  ],
+  [
+   "operator",
+   "bfa_rig.switch_ikfk",
+   "{'text': 'Switch to FK (keep pose)', 'icon': 'SNAP_ON'}"
+  ],
+  [
+   "operator",
+   "bfa_rig.switch_ikfk",
+   "{'text': 'Switch to IK (keep pose)', 'icon': 'SNAP_ON'}"
+  ],
+  [
+   "operator_menu_enum",
+   "bfa_rig.switch_parent",
+   "space",
+   "{'text': 'Parent: Hips', 'icon': 'CON_ARMATURE'}"
+  ]
+ ],
+ "every_operator_button_has_an_icon": true,
+ "labels_with_icon": [],
+ "poll_in_pose_mode": true,
+ "poll_in_object_mode": false
+}
