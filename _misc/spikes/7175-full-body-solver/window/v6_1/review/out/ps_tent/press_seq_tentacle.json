@@ -1,0 +1,447 @@
+{
+ "kind": "tentacle",
+ "rows": [
+  {
+   "label": "skin0 t01",
+   "mods": [],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 137.6,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": ""
+  },
+  {
+   "label": "skin0 t01",
+   "mods": [
+    "ctrl"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 1388.5,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": ""
+  },
+  {
+   "label": "skin0 t01",
+   "mods": [
+    "alt"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": ""
+  },
+  {
+   "label": "skin0 dbl",
+   "mods": [],
+   "dbl": true,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "t01"
+   ],
+   "contacts_added": 0,
+   "msg": "t01: PIN location ON"
+  },
+  {
+   "label": "skin0 dbl autokey",
+   "mods": [],
+   "dbl": true,
+   "autokey": true,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "t01"
+   ],
+   "contacts_added": 1,
+   "msg": "t01: PIN location ON   Note: no end yet: it holds your 8 later key poses too (to frame 55). Press again where it lets go"
+  },
+  {
+   "label": "skin1 t01",
+   "mods": [],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 137.6,
+   "pins_before": [],
+   "pins_after": [
+    "t01"
+   ],
+   "contacts_added": 0,
+   "msg": "t01: PIN location ON   Note: no end yet: it holds your 8 later key poses too (to frame 55). Press again where it lets go"
+  },
+  {
+   "label": "skin1 t01",
+   "mods": [
+    "ctrl"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 1272.0,
+   "pins_before": [],
+   "pins_after": [
+    "t01"
+   ],
+   "contacts_added": 0,
+   "msg": "t01: PIN location ON   Note: no end yet: it holds your 8 later key poses too (to frame 55). Press again where it lets go"
+  },
+  {
+   "label": "skin1 t01",
+   "mods": [
+    "alt"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "t01"
+   ],
+   "contacts_added": 0,
+   "msg": "t01: PIN location ON   Note: no end yet: it holds your 8 later key poses too (to frame 55). Press again where it lets go"
+  },
+  {
+   "label": "skin1 dbl",
+   "mods": [],
+   "dbl": true,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": "t01: PIN location off"
+  },
+  {
+   "label": "skin1 dbl autokey",
+   "mods": [],
+   "dbl": true,
+   "autokey": true,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": -1,
+   "msg": "t01: PIN location off"
+  },
+  {
+   "label": "skin2 t02",
+   "mods": [],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 118.5,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": "t01: PIN location off"
+  },
+  {
+   "label": "skin2 t02",
+   "mods": [
+    "ctrl"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 1368.2,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": "t01: PIN location off"
+  },
+  {
+   "label": "skin2 t02",
+   "mods": [
+    "alt"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": "t01: PIN location off"
+  },
+  {
+   "label": "skin2 dbl",
+   "mods": [],
+   "dbl": true,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "t02"
+   ],
+   "contacts_added": 0,
+   "msg": "t02: PIN location ON"
+  },
+  {
+   "label": "skin2 dbl autokey",
+   "mods": [],
+   "dbl": true,
+   "autokey": true,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "t02"
+   ],
+   "contacts_added": 1,
+   "msg": "t02: PIN location ON   Note: no end yet: it holds your 8 later key poses too (to frame 55). Press again where it lets go"
+  },
+  {
+   "label": "dot",
+   "mods": [],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": false,
+   "moved_mm": 78.3,
+   "pins_before": [],
+   "pins_after": [
+    "t02"
+   ],
+   "contacts_added": 0,
+   "msg": "t02: PIN location ON   Note: no end yet: it holds your 8 later key poses too (to frame 55). Press again where it lets go"
+  },
+  {
+   "label": "dot",
+   "mods": [
+    "ctrl"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 396.6,
+   "pins_before": [],
+   "pins_after": [
+    "t02"
+   ],
+   "contacts_added": 0,
+   "msg": "t02: PIN location ON   Note: no end yet: it holds your 8 later key poses too (to frame 55). Press again where it lets go"
+  },
+  {
+   "label": "dot",
+   "mods": [
+    "alt"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "t02"
+   ],
+   "contacts_added": 0,
+   "msg": "t02: PIN location ON   Note: no end yet: it holds your 8 later key poses too (to frame 55). Press again where it lets go"
+  },
+  {
+   "label": "empty",
+   "mods": [],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "CANCELLED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": "t02: PIN location ON   Note: no end yet: it holds your 8 later key poses too (to frame 55). Press again where it lets go"
+  },
+  {
+   "label": "empty dbl",
+   "mods": [],
+   "dbl": true,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "CANCELLED"
+     ]
+    ],
+    [
+     "puppet.drag",
+     [
+      "CANCELLED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": "no joint near the cursor"
+  }
+ ]
+}

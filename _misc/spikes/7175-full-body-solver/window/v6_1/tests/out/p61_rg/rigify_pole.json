@@ -1,0 +1,35 @@
+{
+ "results": [
+  {
+   "test": "the pole and the IK target have no f-curve here",
+   "ok": true,
+   "info": "[True, True]"
+  },
+  {
+   "test": "Live: the pole / IK target values (no f-curve) are what they were when the frame shown has the same IK/FK state as at the start",
+   "ok": true,
+   "info": "{}"
+  },
+  {
+   "test": "Live: back on frame 1 (FK, no contact) every un-keyed channel equals the value before the first solve (0 changed)",
+   "ok": true,
+   "info": "{}"
+  },
+  {
+   "test": "bake: every un-keyed channel equals the value before (0 changed)",
+   "ok": true,
+   "info": "{}"
+  },
+  {
+   "test": "bake: animator's action unchanged",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "test": "remove bake: un-keyed channels still equal the value before (0 changed)",
+   "ok": true,
+   "info": "{}"
+  }
+ ],
+ "failed": []
+}

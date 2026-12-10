@@ -1,0 +1,362 @@
+{
+ "kind": "rigify",
+ "variant": "plain",
+ "props": [
+  [
+   "thigh_parent.L",
+   "IK_FK"
+  ],
+  [
+   "thigh_parent.L",
+   "pole_vector"
+  ],
+  [
+   "thigh_parent.R",
+   "IK_FK"
+  ],
+  [
+   "thigh_parent.R",
+   "pole_vector"
+  ],
+  [
+   "upper_arm_parent.L",
+   "IK_FK"
+  ],
+  [
+   "upper_arm_parent.L",
+   "pole_vector"
+  ],
+  [
+   "upper_arm_parent.R",
+   "IK_FK"
+  ],
+  [
+   "upper_arm_parent.R",
+   "pole_vector"
+  ],
+  [
+   "torso",
+   "neck_follow"
+  ],
+  [
+   "torso",
+   "head_follow"
+  ]
+ ],
+ "blend_of_file": "COMBINE",
+ "blend0": "COMBINE",
+ "determinism_two_orders": {
+  "deform": {
+   "loc_mm": 0.0,
+   "rot_deg": 0.0,
+   "prop": 0.0,
+   "worst": null,
+   "worst_prop": null
+  },
+  "all": {
+   "loc_mm": 0.0,
+   "rot_deg": 0.0,
+   "prop": 0.0,
+   "worst": null,
+   "worst_prop": null
+  }
+ },
+ "counts0": {
+  "KEYFRAME": 711
+ },
+ "after_ensure_layer": {
+  "track": true,
+  "mute": true,
+  "strip": "Puppet Contacts",
+  "action": "RIG BIPED Light Puppet Contacts",
+  "keys": 0,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "RIG BIPED Light Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "pure_flip_vs_before": {
+  "deform": {
+   "loc_mm": 0.0,
+   "rot_deg": 0.0,
+   "prop": 0.0,
+   "worst": null,
+   "worst_prop": null
+  },
+  "all": {
+   "loc_mm": 0.0,
+   "rot_deg": 0.0,
+   "prop": 0.0,
+   "worst": null,
+   "worst_prop": null
+  }
+ },
+ "after_cleanup": {
+  "track": false,
+  "mute": null,
+  "strip": null,
+  "action": null,
+  "keys": 0,
+  "blend": "COMBINE",
+  "tracks": [],
+  "puppet_actions": []
+ },
+ "pure_flip_removed_vs_before": {
+  "deform": {
+   "loc_mm": 0.0,
+   "rot_deg": 0.0,
+   "prop": 0.0,
+   "worst": null,
+   "worst_prop": null
+  },
+  "all": {
+   "loc_mm": 0.0,
+   "rot_deg": 0.0,
+   "prop": 0.0,
+   "worst": null,
+   "worst_prop": null
+  }
+ },
+ "foot": "toe_end_L",
+ "on": [
+  "toe_end_L: PIN location ON   Note: no end yet: it holds your 2 later key poses too (to frame 24). Press again where it lets go",
+  0.041201800006092526
+ ],
+ "off": [
+  "toe_end_L: PIN location off",
+  0.46294460000353865
+ ],
+ "contacts": [
+  [
+   "toe_end_L",
+   5,
+   9,
+   8,
+   null
+  ]
+ ],
+ "layer_with_contact": {
+  "track": false,
+  "mute": null,
+  "strip": null,
+  "action": null,
+  "keys": 0,
+  "blend": "COMBINE",
+  "tracks": [],
+  "puppet_actions": []
+ },
+ "anim_rows_with_contact": {
+  "n": 452,
+  "kinds": [
+   [
+    "ADDED",
+    5.0,
+    "EXTREME"
+   ],
+   [
+    "ADDED",
+    5.0,
+    "KEYFRAME"
+   ],
+   [
+    "ADDED",
+    9.0,
+    "EXTREME"
+   ],
+   [
+    "ADDED",
+    9.0,
+    "KEYFRAME"
+   ],
+   [
+    "HANDLE",
+    12.0,
+    "KEYFRAME"
+   ]
+  ]
+ },
+ "keyed_bones_by_switch": [
+  "DEF-toe.L",
+  "foot_fk.L",
+  "foot_fk.R",
+  "foot_ik.L",
+  "forearm_fk.L",
+  "hand_fk.L",
+  "hand_ik.L",
+  "hand_ik.R",
+  "head",
+  "neck",
+  "shin_fk.L",
+  "shin_fk.R",
+  "shoulder.L",
+  "shoulder.R",
+  "spine_fk",
+  "spine_fk.001",
+  "spine_fk.002",
+  "spine_fk.003",
+  "thigh_fk.L",
+  "thigh_fk.R",
+  "thigh_ik_target.L",
+  "toe_fk.L",
+  "toe_fk.R",
+  "toe_ik.L",
+  "torso",
+  "upper_arm_fk.L",
+  "upper_arm_ik_target.L",
+  "upper_arm_ik_target.R"
+ ],
+ "contact_vs_before_outside_4_10_unkeyed_bones": {
+  "deform": {
+   "loc_mm": 156.1104,
+   "rot_deg": 17.8488,
+   "prop": 0.0,
+   "worst": [
+    "DEF-foot.L",
+    12.0,
+    "loc"
+   ],
+   "worst_prop": null
+  },
+  "all": {
+   "loc_mm": 290.2347,
+   "rot_deg": 36.3584,
+   "prop": 0.0,
+   "worst": [
+    "VIS_thigh_ik_pole.L",
+    24.0,
+    "scale 1.9055"
+   ],
+   "worst_prop": null
+  }
+ },
+ "contact_vs_before_outside_4_10_all_bones": {
+  "deform": {
+   "loc_mm": 156.1104,
+   "rot_deg": 26.2122,
+   "prop": 0.0,
+   "worst": [
+    "DEF-foot.L",
+    12.0,
+    "loc"
+   ],
+   "worst_prop": null
+  },
+  "all": {
+   "loc_mm": 290.2347,
+   "rot_deg": 36.6506,
+   "prop": 0.0,
+   "worst": [
+    "VIS_thigh_ik_pole.L",
+    24.0,
+    "scale 1.9055"
+   ],
+   "worst_prop": null
+  }
+ },
+ "layer_after_removal": {
+  "track": false,
+  "mute": null,
+  "strip": null,
+  "action": null,
+  "keys": 0,
+  "blend": "COMBINE",
+  "tracks": [],
+  "puppet_actions": []
+ },
+ "anim_rows_after_removal": {
+  "n": 450,
+  "by": [
+   [
+    "ADDED",
+    5.0,
+    null,
+    "EXTREME"
+   ],
+   [
+    "ADDED",
+    9.0,
+    null,
+    "EXTREME"
+   ],
+   [
+    "HANDLE",
+    12.0,
+    "KEYFRAME",
+    "KEYFRAME"
+   ]
+  ]
+ },
+ "removed_vs_before_all": {
+  "deform": {
+   "loc_mm": 156.1104,
+   "rot_deg": 26.2122,
+   "prop": 0.0,
+   "worst": [
+    "DEF-foot.L",
+    12.0,
+    "loc"
+   ],
+   "worst_prop": null
+  },
+  "all": {
+   "loc_mm": 290.2347,
+   "rot_deg": 36.6506,
+   "prop": 0.0,
+   "worst": [
+    "VIS_thigh_ik_pole.L",
+    24.0,
+    "scale 1.9055"
+   ],
+   "worst_prop": null
+  }
+ },
+ "anim_rows_after_removing_added_keys": {
+  "n": 0,
+  "rows": []
+ },
+ "removed_and_added_keys_out_vs_before": {
+  "deform": {
+   "loc_mm": 156.1104,
+   "rot_deg": 26.2122,
+   "prop": 0.0,
+   "worst": [
+    "DEF-foot.L",
+    12.0,
+    "loc"
+   ],
+   "worst_prop": null
+  },
+  "all": {
+   "loc_mm": 290.2347,
+   "rot_deg": 36.6506,
+   "prop": 0.0,
+   "worst": [
+    "VIS_thigh_ik_pole.L",
+    24.0,
+    "scale 1.9055"
+   ],
+   "worst_prop": null
+  }
+ },
+ "static_changed_after_live_scrub": {},
+ "bake_state": "live",
+ "layer_after_bake": {
+  "track": false,
+  "mute": null,
+  "strip": null,
+  "action": null,
+  "keys": 0,
+  "blend": "COMBINE",
+  "tracks": [],
+  "puppet_actions": []
+ },
+ "static_changed_after_bake": {},
+ "static_channels_changed_by_tool": {}
+}

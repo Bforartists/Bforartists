@@ -1,0 +1,106 @@
+{
+ "scene": "tentacle",
+ "contacts": [
+  [
+   "t12.tip",
+   15,
+   40,
+   39
+  ]
+ ],
+ "raw_err": {
+  "t12.tip 15-39": {
+   "whole_max_mm": 87.9927,
+   "quarter_max_mm": 87.9927
+  }
+ },
+ "live_collect_s": 1.38,
+ "live_err": {
+  "t12.tip 15-39": {
+   "whole_max_mm": 0.0776,
+   "quarter_max_mm": 0.0776
+  }
+ },
+ "scrub_order_max_diff_mm": 0.0,
+ "scrub_backwards_max_diff_mm": 0.0,
+ "playback": {
+  "frames": 120,
+  "live_off_ms_mean": 0.09,
+  "live_on_ms_mean": 5.31,
+  "live_on_ms_max": 16.29,
+  "solved_frames": 44,
+  "ms_per_solved_frame": 14.23,
+  "fps_off": 11644.8,
+  "fps_on": 188.5
+ },
+ "bake": {
+  "ok": true,
+  "seconds": 1.53,
+  "slices": 7,
+  "pct": 100,
+  "state": "baked",
+  "layer_keys": 3060,
+  "msg": ""
+ },
+ "live_idle_while_baked_solves": 0,
+ "baked_err": {
+  "t12.tip 15-39": {
+   "whole_max_mm": 0.1228,
+   "quarter_max_mm": 0.2499
+  }
+ },
+ "live_vs_baked_pose_max_mm": 0.6219,
+ "live_vs_baked_in_release_strips_max_mm": 0.0,
+ "live_vs_baked_hold_joint_max_mm": 0.2489,
+ "live_vs_baked_whole_frames_pose_max_mm": 0.103,
+ "live_vs_baked_worst_t": [
+  [
+   30.75,
+   0.6219248154659517
+  ],
+  [
+   20.75,
+   0.3789332852279114
+  ],
+  [
+   27.25,
+   0.24894073133830041
+  ],
+  [
+   38.25,
+   0.24822679209635373
+  ],
+  [
+   16.75,
+   0.2339503795379312
+  ]
+ ],
+ "live_vs_baked_by_frame": {
+  "15.0": 0.01,
+  "16.0": 0.01,
+  "17.0": 0.01,
+  "18.0": 0.01,
+  "19.0": 0.01,
+  "20.0": 0.01,
+  "21.0": 0.0,
+  "22.0": 0.01,
+  "23.0": 0.0,
+  "24.0": 0.0,
+  "25.0": 0.01,
+  "26.0": 0.01,
+  "27.0": 0.01,
+  "28.0": 0.1,
+  "29.0": 0.02,
+  "30.0": 0.01,
+  "31.0": 0.01,
+  "32.0": 0.01,
+  "33.0": 0.01,
+  "34.0": 0.01,
+  "35.0": 0.0,
+  "36.0": 0.01,
+  "37.0": 0.01,
+  "38.0": 0.01,
+  "39.0": 0.0
+ },
+ "playback_baked_ms_mean": 0.12
+}

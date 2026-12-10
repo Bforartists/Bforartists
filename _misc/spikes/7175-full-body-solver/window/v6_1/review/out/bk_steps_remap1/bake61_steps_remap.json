@@ -1,0 +1,31 @@
+{
+ "kind": "steps",
+ "case": "remap",
+ "state_before": [
+  "baked"
+ ],
+ "bake": {
+  "state_after": "stale",
+  "key_vs_shown_deg": 1.0813582174390632,
+  "shown_after_tick_vs_rotated_mm": 76.123,
+  "revisit_vs_tick_mm": 0.0,
+  "layer": {
+   "track": true,
+   "mute": true,
+   "strip": "Puppet Contacts",
+   "action": "PLAIN ARMATURE A Puppet Contacts",
+   "keys": 2880,
+   "blend": "COMBINE",
+   "tracks": [
+    "Puppet Contacts"
+   ],
+   "puppet_actions": [
+    [
+     "PLAIN ARMATURE A Puppet Contacts",
+     2,
+     true
+    ]
+   ]
+  }
+ }
+}

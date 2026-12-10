@@ -1,0 +1,10 @@
+{
+ "label": "steps_live",
+ "hold_max_mm": 19.264,
+ "tracks": [],
+ "blend": "COMBINE",
+ "props": [
+  "_puppet_pins_v57"
+ ],
+ "handlers": 1
+}

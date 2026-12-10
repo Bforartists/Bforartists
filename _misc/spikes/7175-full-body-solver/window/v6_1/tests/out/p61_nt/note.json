@@ -1,0 +1,20 @@
+{
+ "results": [
+  {
+   "test": "pin ON at frame 3 with later key poses: the status text says it holds the later key poses",
+   "ok": true,
+   "info": "LeftHand: PIN location ON   Note: no end yet: it holds your 6 later key poses too (to frame 32). Press again where it lets go"
+  },
+  {
+   "test": "pin OFF (end of the contact): no such note",
+   "ok": true,
+   "info": "LeftHand: PIN location off"
+  },
+  {
+   "test": "pin ON on the last key frame (no later key): no note",
+   "ok": true,
+   "info": "LeftHand: PIN location ON"
+  }
+ ],
+ "failed": []
+}

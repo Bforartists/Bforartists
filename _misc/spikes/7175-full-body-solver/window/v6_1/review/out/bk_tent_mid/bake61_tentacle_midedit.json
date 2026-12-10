@@ -1,0 +1,20 @@
+{
+ "kind": "tentacle",
+ "case": "midedit",
+ "slices": [
+  1,
+  7
+ ],
+ "dirty_after_key": true,
+ "state_at_end": "baked",
+ "msg": "Baked: up to date (1.8 s)",
+ "pcts": [
+  99,
+  99,
+  99,
+  99,
+  100
+ ],
+ "layer_values_differing_from_a_fresh_bake": 0,
+ "fresh_state": "baked"
+}

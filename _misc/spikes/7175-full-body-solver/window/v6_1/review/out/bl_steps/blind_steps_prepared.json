@@ -1,0 +1,94 @@
+{
+ "kind": "steps",
+ "scene": "prepared",
+ "contacts": [
+  [
+   "mixamorig:LeftFoot",
+   "loc",
+   1,
+   11,
+   12
+  ],
+  [
+   "mixamorig:RightHand",
+   "loc",
+   5,
+   17,
+   18
+  ],
+  [
+   "mixamorig:RightFoot",
+   "loc",
+   10,
+   21,
+   22
+  ]
+ ],
+ "raw_err": {
+  "LeftFoot loc 1-11": {
+   "whole": 19.08,
+   "quarter": 19.264,
+   "unit": "mm"
+  },
+  "RightHand loc 5-17": {
+   "whole": 37.777,
+   "quarter": 39.236,
+   "unit": "mm"
+  },
+  "RightFoot loc 10-21": {
+   "whole": 22.137,
+   "quarter": 22.793,
+   "unit": "mm"
+  }
+ },
+ "live_collect_s": 2.11,
+ "live_err": {
+  "LeftFoot loc 1-11": {
+   "whole": 0.052,
+   "quarter": 0.061,
+   "unit": "mm"
+  },
+  "RightHand loc 5-17": {
+   "whole": 0.015,
+   "quarter": 0.015,
+   "unit": "mm"
+  },
+  "RightFoot loc 10-21": {
+   "whole": 0.004,
+   "quarter": 0.004,
+   "unit": "mm"
+  }
+ },
+ "scrub_random_vs_fwd_mm": 0.0,
+ "scrub_back_vs_fwd_mm": 0.0,
+ "scrub_jumps_vs_fwd_mm": 0.0,
+ "frame_set_back_whole_vs_fwd_mm": 0.0,
+ "slow_clock_vs_normal_mm": 0.0,
+ "slow_clock_err": {
+  "LeftFoot loc 1-11": {
+   "whole": 0.052,
+   "quarter": 0.061,
+   "unit": "mm"
+  },
+  "RightHand loc 5-17": {
+   "whole": 0.015,
+   "quarter": 0.015,
+   "unit": "mm"
+  },
+  "RightFoot loc 10-21": {
+   "whole": 0.004,
+   "quarter": 0.004,
+   "unit": "mm"
+  }
+ },
+ "cost": {
+  "off_ms": 0.13,
+  "on_ms_mean": 14.48,
+  "on_ms_max": 37.5,
+  "solved": 34,
+  "frames": 64,
+  "per_solved_ms": 27.0,
+  "second_loop_ms_mean": 14.37
+ },
+ "action_rows_changed": 0
+}

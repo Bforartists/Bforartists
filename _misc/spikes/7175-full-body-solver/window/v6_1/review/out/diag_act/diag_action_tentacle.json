@@ -1,0 +1,446 @@
+[
+ {
+  "frame": 16,
+  "ids": [
+   [
+    "PLAIN ARMATURE T12",
+    "Object",
+    false,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12",
+    "Armature",
+    true,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12Action",
+    "Action",
+    false,
+    false
+   ],
+   [
+    "PLAIN MESH T12",
+    "Object",
+    false,
+    true
+   ]
+  ],
+  "stack": [
+   "puppet_v60_build.py:83 attempt",
+   "puppet_window.py:139 move",
+   "puppet.py:1239 step",
+   "puppet.py:1505 write_step",
+   "puppet.py:926 step_converged",
+   "puppet.py:904 update"
+  ]
+ },
+ {
+  "frame": 18,
+  "ids": [
+   [
+    "PLAIN ARMATURE T12",
+    "Object",
+    false,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12",
+    "Armature",
+    true,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12Action",
+    "Action",
+    false,
+    false
+   ],
+   [
+    "PLAIN MESH T12",
+    "Object",
+    false,
+    true
+   ]
+  ],
+  "stack": [
+   "puppet_v60_build.py:83 attempt",
+   "puppet_window.py:139 move",
+   "puppet.py:1239 step",
+   "puppet.py:1505 write_step",
+   "puppet.py:926 step_converged",
+   "puppet.py:904 update"
+  ]
+ },
+ {
+  "frame": 20,
+  "ids": [
+   [
+    "PLAIN ARMATURE T12",
+    "Object",
+    false,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12",
+    "Armature",
+    true,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12Action",
+    "Action",
+    false,
+    false
+   ],
+   [
+    "PLAIN MESH T12",
+    "Object",
+    false,
+    true
+   ]
+  ],
+  "stack": [
+   "puppet_v60_build.py:83 attempt",
+   "puppet_window.py:139 move",
+   "puppet.py:1239 step",
+   "puppet.py:1505 write_step",
+   "puppet.py:926 step_converged",
+   "puppet.py:904 update"
+  ]
+ },
+ {
+  "frame": 23,
+  "ids": [
+   [
+    "PLAIN ARMATURE T12",
+    "Object",
+    false,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12",
+    "Armature",
+    true,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12Action",
+    "Action",
+    false,
+    false
+   ],
+   [
+    "PLAIN MESH T12",
+    "Object",
+    false,
+    true
+   ]
+  ],
+  "stack": [
+   "puppet_v60_build.py:83 attempt",
+   "puppet_window.py:139 move",
+   "puppet.py:1239 step",
+   "puppet.py:1505 write_step",
+   "puppet.py:926 step_converged",
+   "puppet.py:904 update"
+  ]
+ },
+ {
+  "frame": 25,
+  "ids": [
+   [
+    "PLAIN ARMATURE T12",
+    "Object",
+    false,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12",
+    "Armature",
+    true,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12Action",
+    "Action",
+    false,
+    false
+   ],
+   [
+    "PLAIN MESH T12",
+    "Object",
+    false,
+    true
+   ]
+  ],
+  "stack": [
+   "puppet_v60_build.py:83 attempt",
+   "puppet_window.py:139 move",
+   "puppet.py:1239 step",
+   "puppet.py:1505 write_step",
+   "puppet.py:926 step_converged",
+   "puppet.py:904 update"
+  ]
+ },
+ {
+  "frame": 27,
+  "ids": [
+   [
+    "PLAIN ARMATURE T12",
+    "Object",
+    false,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12",
+    "Armature",
+    true,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12Action",
+    "Action",
+    false,
+    false
+   ],
+   [
+    "PLAIN MESH T12",
+    "Object",
+    false,
+    true
+   ]
+  ],
+  "stack": [
+   "puppet_v60_build.py:83 attempt",
+   "puppet_window.py:139 move",
+   "puppet.py:1239 step",
+   "puppet.py:1505 write_step",
+   "puppet.py:926 step_converged",
+   "puppet.py:904 update"
+  ]
+ },
+ {
+  "frame": 29,
+  "ids": [
+   [
+    "PLAIN ARMATURE T12",
+    "Object",
+    false,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12",
+    "Armature",
+    true,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12Action",
+    "Action",
+    false,
+    false
+   ],
+   [
+    "PLAIN MESH T12",
+    "Object",
+    false,
+    true
+   ]
+  ],
+  "stack": [
+   "puppet_v60_build.py:83 attempt",
+   "puppet_window.py:139 move",
+   "puppet.py:1239 step",
+   "puppet.py:1505 write_step",
+   "puppet.py:926 step_converged",
+   "puppet.py:904 update"
+  ]
+ },
+ {
+  "frame": 31,
+  "ids": [
+   [
+    "PLAIN ARMATURE T12",
+    "Object",
+    false,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12",
+    "Armature",
+    true,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12Action",
+    "Action",
+    false,
+    false
+   ],
+   [
+    "PLAIN MESH T12",
+    "Object",
+    false,
+    true
+   ]
+  ],
+  "stack": [
+   "puppet_v60_build.py:83 attempt",
+   "puppet_window.py:139 move",
+   "puppet.py:1239 step",
+   "puppet.py:1505 write_step",
+   "puppet.py:926 step_converged",
+   "puppet.py:904 update"
+  ]
+ },
+ {
+  "frame": 33,
+  "ids": [
+   [
+    "PLAIN ARMATURE T12",
+    "Object",
+    false,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12",
+    "Armature",
+    true,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12Action",
+    "Action",
+    false,
+    false
+   ],
+   [
+    "PLAIN MESH T12",
+    "Object",
+    false,
+    true
+   ]
+  ],
+  "stack": [
+   "puppet_v60_build.py:83 attempt",
+   "puppet_window.py:139 move",
+   "puppet.py:1239 step",
+   "puppet.py:1505 write_step",
+   "puppet.py:926 step_converged",
+   "puppet.py:904 update"
+  ]
+ },
+ {
+  "frame": 35,
+  "ids": [
+   [
+    "PLAIN ARMATURE T12",
+    "Object",
+    false,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12",
+    "Armature",
+    true,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12Action",
+    "Action",
+    false,
+    false
+   ],
+   [
+    "PLAIN MESH T12",
+    "Object",
+    false,
+    true
+   ]
+  ],
+  "stack": [
+   "puppet_v60_build.py:83 attempt",
+   "puppet_window.py:139 move",
+   "puppet.py:1239 step",
+   "puppet.py:1505 write_step",
+   "puppet.py:926 step_converged",
+   "puppet.py:904 update"
+  ]
+ },
+ {
+  "frame": 37,
+  "ids": [
+   [
+    "PLAIN ARMATURE T12",
+    "Object",
+    false,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12",
+    "Armature",
+    true,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12Action",
+    "Action",
+    false,
+    false
+   ],
+   [
+    "PLAIN MESH T12",
+    "Object",
+    false,
+    true
+   ]
+  ],
+  "stack": [
+   "puppet_v60_build.py:83 attempt",
+   "puppet_window.py:139 move",
+   "puppet.py:1239 step",
+   "puppet.py:1505 write_step",
+   "puppet.py:926 step_converged",
+   "puppet.py:904 update"
+  ]
+ },
+ {
+  "frame": 39,
+  "ids": [
+   [
+    "PLAIN ARMATURE T12",
+    "Object",
+    false,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12",
+    "Armature",
+    true,
+    true
+   ],
+   [
+    "PLAIN ARMATURE T12Action",
+    "Action",
+    false,
+    false
+   ],
+   [
+    "PLAIN MESH T12",
+    "Object",
+    false,
+    true
+   ]
+  ],
+  "stack": [
+   "puppet_v60_build.py:83 attempt",
+   "puppet_window.py:139 move",
+   "puppet.py:1239 step",
+   "puppet.py:1505 write_step",
+   "puppet.py:926 step_converged",
+   "puppet.py:904 update"
+  ]
+ }
+]

@@ -1,0 +1,8 @@
+{
+ "kind": "tentacle",
+ "case": "modifier",
+ "state_before": "baked",
+ "state_after_noise": "baked",
+ "what_the_bake_shows_vs_raw_mm": 75.543,
+ "hold_with_stale_bake_mm": 0.004
+}

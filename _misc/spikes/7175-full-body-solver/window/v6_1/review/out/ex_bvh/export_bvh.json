@@ -1,0 +1,14 @@
+{
+ "what": "bvh",
+ "error": null,
+ "seconds": 0.09,
+ "handler_calls": 8,
+ "solves": 5,
+ "file": 4206,
+ "bvh_tip_vs_plant_mm": {
+  "15": 1570.68,
+  "17": 1570.68,
+  "20": 1570.68
+ },
+ "raw_tip_vs_plant_at_17_mm": 21.5
+}

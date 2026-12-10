@@ -1,0 +1,60 @@
+{
+ "results": [
+  {
+   "test": "live: the status row says the full Live text with a warning icon",
+   "ok": true,
+   "info": "[('Live: contacts are solved by the puppet.', 'ERROR')]"
+  },
+  {
+   "test": "live: 'Not baked: plain Blender and exports will not see the holds' is in the text",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "live: buttons 'Bake holds to the rig' (no Remove bake), checkbox 'bake_on_leave'",
+   "ok": true,
+   "info": "(['', '', '', 'Bake holds to the rig'], ['bake_on_leave', 'hold_tol_mm'])"
+  },
+  {
+   "test": "the box title 'Contacts and locks' has no icon",
+   "ok": true,
+   "info": "[('Contacts and locks', 'NONE')]"
+  },
+  {
+   "test": "viewport line (live)",
+   "ok": true,
+   "info": "('Live: not baked', (1.0, 0.75, 0.3, 1))"
+  },
+  {
+   "test": "baked: 'Baked: up to date' with a check icon, Remove bake offered",
+   "ok": true,
+   "info": "([('Contacts and locks', 'NONE'), ('LeftFoot  1-11', 'NONE'), ('   layer (NLA)', 'NONE')], ['', '', '', 'Bake holds to the rig', 'Remove bake'])"
+  },
+  {
+   "test": "viewport line (baked)",
+   "ok": true,
+   "info": "('Baked: up to date', (0.6, 1.0, 0.6, 1))"
+  },
+  {
+   "test": "out of date: 'Baked: out of date (keys changed since the bake)' with a warning icon",
+   "ok": true,
+   "info": "[('Contacts and locks', 'NONE'), ('LeftFoot  1-11', 'NONE'), ('   layer (NLA)', 'NONE'), ('RightHand  5-17', 'NONE')]"
+  },
+  {
+   "test": "viewport line (out of date)",
+   "ok": true,
+   "info": "('Baked: out of date', (1.0, 0.55, 0.3, 1))"
+  },
+  {
+   "test": "while baking: a progress bar with the percentage, no Bake button",
+   "ok": true,
+   "info": "([('progress', 'root/box/box/col', 'Baking holds to the rig: 99 %  (Esc cancels)', 0.99)], ['', '', ''])"
+  },
+  {
+   "test": "viewport line while baking shows the percentage and Esc",
+   "ok": true,
+   "info": "Baking holds to the rig: 99 %   (Esc cancels)"
+  }
+ ],
+ "failed": []
+}

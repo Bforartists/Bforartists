@@ -1,0 +1,39 @@
+{
+ "name": "steps",
+ "steps": {
+  "joint_drag_undo": {
+   "joint": "mixamorig:LeftToe_End.tip",
+   "moved_mm": 138.2,
+   "first_step_mm": 4.2,
+   "root_slip_mm": 0.0,
+   "channels_after_undo_diff": 0.0
+  },
+  "skin_drag_modes": {
+   "mixamorig:LeftHand auto": {
+    "kind": "rot",
+    "turned_deg": 18.8,
+    "pops": 0,
+    "root_moved_mm": 0.01,
+    "max_joint_moved_mm": 88.3
+   },
+   "mixamorig:LeftHand twist": {
+    "kind": "rot",
+    "turned_deg": -0.0,
+    "pops": 0,
+    "root_moved_mm": 0.0,
+    "max_joint_moved_mm": 0.0
+   },
+   "mixamorig:LeftHand trackball": {
+    "kind": "rot",
+    "turned_deg": 24.7,
+    "pops": 0,
+    "root_moved_mm": 0.0,
+    "max_joint_moved_mm": 36.4
+   }
+  },
+  "ranged_pin_hold_remove": {
+   "pinned": "mixamorig:LeftToe_End.tip",
+   "error": "no range"
+  }
+ }
+}

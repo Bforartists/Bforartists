@@ -1,0 +1,21 @@
+{
+ "kind": "tentacle",
+ "case": "leave",
+ "bake_started_during_drag": false,
+ "bake_started_on_leave": true,
+ "leave_call_s": 0.0,
+ "slices": 8,
+ "pct_series": [
+  40,
+  80,
+  99,
+  99,
+  99,
+  99,
+  99,
+  100
+ ],
+ "monotonic": true,
+ "state": "baked",
+ "second_leave_starts": false
+}

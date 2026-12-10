@@ -1,0 +1,125 @@
+{
+ "kind": "tentacle",
+ "scenario": "wholepose",
+ "seed": 1,
+ "steps": [
+  {
+   "step": "start",
+   "state": "live",
+   "scrub": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "puppet drag",
+   "frame": 27,
+   "joint": "t07",
+   "s": 0.06,
+   "state": "live",
+   "scrub_puppet": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "normal key",
+   "how": "whole",
+   "frame": 27,
+   "ctrl": "t10",
+   "deg": 15,
+   "inside_contact": true,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 68.145,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 68.131,
+   "second_tick_vs_first": 0.0,
+   "state": "live",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "A",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 0.14
+   },
+   "hold_worst": 0.14,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "normal key",
+   "how": "whole",
+   "frame": 27,
+   "ctrl": "t10",
+   "deg": 0.0,
+   "inside_contact": true,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 0.0,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 0.0,
+   "second_tick_vs_first": 0.0,
+   "state": "live",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "B",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 0.078
+   },
+   "hold_worst": 0.078,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  }
+ ],
+ "contacts": [
+  [
+   "t12.tip",
+   "loc",
+   15,
+   39
+  ]
+ ],
+ "ctrl": "t10",
+ "worst_repeat_mm": 0.0,
+ "worst_hold_mm": 0.14,
+ "worst_free_vs_raw_mm": 0.0,
+ "worst_jump_after_key_mm": 68.131
+}

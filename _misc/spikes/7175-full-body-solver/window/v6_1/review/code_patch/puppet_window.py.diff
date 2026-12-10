@@ -1,0 +1,20 @@
+--- code/puppet_window.py	2026-12-10 13:10:02.364383100 -0500
++++ review/code_patch/puppet_window.py	2026-12-10 14:11:49.529108800 -0500
+@@ -60,7 +60,7 @@
+                  ("hang", "Hang", "Hips or chest dragged: a free arm hangs from its shoulder. The shoulder goes along with the chest, the rest of the arm keeps its direction in the room"),
+                  ("room", "Room", "Hips or chest dragged: a free arm stays where it is in the room (it does not follow the body); the head still follows the chest")]  # M53: carry_mode of the kit solver, with plain-word tooltips
+ DOT_PX = 18.0  # V57 (A2): with "Drag by surface" on, only a press this near a joint dot (screen pixels at UI scale 1) is a joint drag; anywhere else on the skin it drags the section by the touched point
+-FLIP_GUARD = [os.environ.get("PUPPET_FLIP_GUARD", "1") != "0"]; GUARD_MIN_MM = 60.0; GUARD_K = 12.0; GUARD_LIMIT_MM = 40.0   # V61w (item 4a): the flip guard of the kit review (rate limit), switch for the tests
++FLIP_GUARD = [os.environ.get("PUPPET_FLIP_GUARD", "1") != "0"]; GUARD_MIN_MM = 60.0; GUARD_K = 20.0; GUARD_LIMIT_MM = 40.0   # V61w (item 4a): the flip guard of the kit review (rate limit), switch for the tests  # RV61 (finding 9): K 12 -> 20: at 12 the guard also fired on a plain fast sideways chest drag (the arms of a 50 deg twist travel 12.2 x the mouse step: grab point 44 mm behind the mouse instead of 1 mm, 4 of 24 ordinary drags plain, 2 of 24 Rigify); at 20 it never fires on those and still stops every back-pull jump over 100 mm (27 of 27, worst 95 / 99.5 mm)
+ PICK_PX = 90.0; HOVER_PX = 45.0; KEY_PX = 70.0  # W5: how near (screen pixels) the cursor must be: to start a drag, to hover, to place a switch with a key
+ 
+ 
+@@ -1475,6 +1475,8 @@
+         if jn is None or not C.ready or jn not in C.R.S.idx: pie.label(text="no joint"); return
+         on, here = pie_state(C, jn); f = bpy.context.scene.frame_current; end_pt = C.R.S.is_end[C.R.S.idx[jn]]
+         def entry(parent, what, off=False):
++            if end_pt and what in ("PIN_ROT", "LOCK_JOINT", "LOCK_STOP", "LOCK_ROT"):  # RV61 (finding 10): an end point (tentacle tip, finger and toe ends) takes only Pin location: the four entries did nothing ("only PIN location" in the status line); shown greyed, the slots stay where they are
++                parent = parent.column(); parent.enabled = False  # RV61 (finding 10)
+             o = parent.operator("puppet.pie_action", text=PIE_TEXT[what], icon=PIE_ICON[what], depress=bool(on[what])); o.what = what; o.joint = jn; return o
+         entry(pie, "PIN_LOC")                                                             # west
+         entry(pie, "PIN_ROT")                                                             # east

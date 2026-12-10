@@ -1,0 +1,200 @@
+{
+ "kind": "rigify",
+ "autokey": false,
+ "n": 8,
+ "posed": 8,
+ "rows": [
+  {
+   "px": [
+    583,
+    726
+   ],
+   "hit_joint": "head",
+   "hover_sec": "head",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "dot_dist_px": 45.4,
+   "hit_at_press": "head",
+   "surf_in_drag": true,
+   "pickj": null,
+   "skin_hit_calls": [
+    5
+   ],
+   "surface": true,
+   "finish": [
+    "FINISHED"
+   ],
+   "max_joint_move_mm": 210.3
+  },
+  {
+   "px": [
+    550,
+    190
+   ],
+   "hit_joint": "shin_R",
+   "hover_sec": "shin_R",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "dot_dist_px": 68.5,
+   "hit_at_press": "shin_R",
+   "surf_in_drag": true,
+   "pickj": null,
+   "skin_hit_calls": [
+    23
+   ],
+   "surface": true,
+   "finish": [
+    "FINISHED"
+   ],
+   "max_joint_move_mm": 251.5
+  },
+  {
+   "px": [
+    659,
+    383
+   ],
+   "hit_joint": "thigh_L",
+   "hover_sec": "thigh_L",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "dot_dist_px": 46.6,
+   "hit_at_press": "thigh_L",
+   "surf_in_drag": true,
+   "pickj": null,
+   "skin_hit_calls": [
+    12
+   ],
+   "surface": true,
+   "finish": [
+    "FINISHED"
+   ],
+   "max_joint_move_mm": 872.1
+  },
+  {
+   "px": [
+    732,
+    600
+   ],
+   "hit_joint": "uarm_L",
+   "hover_sec": "uarm_L",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "dot_dist_px": 53.7,
+   "hit_at_press": "uarm_L",
+   "surf_in_drag": true,
+   "pickj": null,
+   "skin_hit_calls": [
+    8
+   ],
+   "surface": true,
+   "finish": [
+    "FINISHED"
+   ],
+   "max_joint_move_mm": 327.8
+  },
+  {
+   "px": [
+    617,
+    726
+   ],
+   "hit_joint": "head",
+   "hover_sec": "head",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "dot_dist_px": 45.4,
+   "hit_at_press": "head",
+   "surf_in_drag": true,
+   "pickj": null,
+   "skin_hit_calls": [
+    5
+   ],
+   "surface": true,
+   "finish": [
+    "FINISHED"
+   ],
+   "max_joint_move_mm": 306.8
+  },
+  {
+   "px": [
+    576,
+    149
+   ],
+   "hit_joint": "shin_R",
+   "hover_sec": "shin_R",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "dot_dist_px": 55.6,
+   "hit_at_press": "shin_R",
+   "surf_in_drag": true,
+   "pickj": null,
+   "skin_hit_calls": [
+    23
+   ],
+   "surface": true,
+   "finish": [
+    "FINISHED"
+   ],
+   "max_joint_move_mm": 213.9
+  },
+  {
+   "px": [
+    564,
+    149
+   ],
+   "hit_joint": "shin_R",
+   "hover_sec": "shin_R",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "dot_dist_px": 54.3,
+   "hit_at_press": "shin_R",
+   "surf_in_drag": true,
+   "pickj": null,
+   "skin_hit_calls": [
+    23
+   ],
+   "surface": true,
+   "finish": [
+    "FINISHED"
+   ],
+   "max_joint_move_mm": 215.0
+  },
+  {
+   "px": [
+    576,
+    150
+   ],
+   "hit_joint": "shin_R",
+   "hover_sec": "shin_R",
+   "key_goes_to": "puppet.drag",
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "dot_dist_px": 56.6,
+   "hit_at_press": "shin_R",
+   "surf_in_drag": true,
+   "pickj": null,
+   "skin_hit_calls": [
+    23
+   ],
+   "surface": true,
+   "finish": [
+    "FINISHED"
+   ],
+   "max_joint_move_mm": 214.6
+  }
+ ]
+}

@@ -1,0 +1,138 @@
+{
+ "scene": "steps",
+ "contacts": [
+  [
+   "mixamorig:LeftFoot",
+   1,
+   12,
+   11
+  ],
+  [
+   "mixamorig:RightHand",
+   5,
+   18,
+   17
+  ],
+  [
+   "mixamorig:RightFoot",
+   10,
+   22,
+   21
+  ]
+ ],
+ "raw_err": {
+  "LeftFoot 1-11": {
+   "whole_max_mm": 19.0797,
+   "quarter_max_mm": 19.2638
+  },
+  "RightHand 5-17": {
+   "whole_max_mm": 37.7773,
+   "quarter_max_mm": 39.2361
+  },
+  "RightFoot 10-21": {
+   "whole_max_mm": 22.1369,
+   "quarter_max_mm": 22.7926
+  }
+ },
+ "live_collect_s": 1.93,
+ "live_err": {
+  "LeftFoot 1-11": {
+   "whole_max_mm": 0.0524,
+   "quarter_max_mm": 0.0612
+  },
+  "RightHand 5-17": {
+   "whole_max_mm": 0.0147,
+   "quarter_max_mm": 0.0147
+  },
+  "RightFoot 10-21": {
+   "whole_max_mm": 0.0038,
+   "quarter_max_mm": 0.0038
+  }
+ },
+ "scrub_order_max_diff_mm": 0.0,
+ "scrub_backwards_max_diff_mm": 0.0,
+ "playback": {
+  "frames": 64,
+  "live_off_ms_mean": 0.13,
+  "live_on_ms_mean": 13.95,
+  "live_on_ms_max": 36.19,
+  "solved_frames": 34,
+  "ms_per_solved_frame": 26.01,
+  "fps_off": 7922.3,
+  "fps_on": 71.7
+ },
+ "bake": {
+  "ok": true,
+  "seconds": 3.94,
+  "slices": 13,
+  "pct": 100,
+  "state": "baked",
+  "layer_keys": 2880,
+  "msg": ""
+ },
+ "live_idle_while_baked_solves": 0,
+ "baked_err": {
+  "LeftFoot 1-11": {
+   "whole_max_mm": 0.1652,
+   "quarter_max_mm": 0.7923
+  },
+  "RightHand 5-17": {
+   "whole_max_mm": 0.0606,
+   "quarter_max_mm": 0.2393
+  },
+  "RightFoot 10-21": {
+   "whole_max_mm": 0.1779,
+   "quarter_max_mm": 0.2557
+  }
+ },
+ "live_vs_baked_pose_max_mm": 0.9938,
+ "live_vs_baked_in_release_strips_max_mm": 15.325,
+ "live_vs_baked_hold_joint_max_mm": 0.7923,
+ "live_vs_baked_whole_frames_pose_max_mm": 0.82,
+ "live_vs_baked_worst_t": [
+  [
+   17.25,
+   15.324990494605364
+  ],
+  [
+   17.5,
+   10.224833705943032
+  ],
+  [
+   17.75,
+   5.109899920217117
+  ],
+  [
+   1.5,
+   0.9938421902590667
+  ],
+  [
+   18.0,
+   0.8196911937791677
+  ]
+ ],
+ "live_vs_baked_by_frame": {
+  "1.0": 0.0,
+  "2.0": 0.19,
+  "3.0": 0.08,
+  "4.0": 0.05,
+  "5.0": 0.06,
+  "6.0": 0.07,
+  "7.0": 0.07,
+  "8.0": 0.1,
+  "9.0": 0.11,
+  "10.0": 0.09,
+  "11.0": 0.09,
+  "12.0": 0.02,
+  "13.0": 0.01,
+  "14.0": 0.02,
+  "15.0": 0.03,
+  "16.0": 0.03,
+  "17.0": 0.02,
+  "18.0": 0.82,
+  "19.0": 0.02,
+  "20.0": 0.05,
+  "21.0": 0.09
+ },
+ "playback_baked_ms_mean": 0.21
+}

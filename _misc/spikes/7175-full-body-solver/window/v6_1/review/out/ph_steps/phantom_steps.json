@@ -1,0 +1,44 @@
+{
+ "kind": "steps",
+ "pins_start": [
+  "mixamorig:LeftFoot"
+ ],
+ "stored_start": [],
+ "outside_edit_messages_while_scrubbing_in_tool": 0,
+ "frames_scrubbed": 11,
+ "pins_in_memory_after_scrub": [],
+ "stored_after_scrub": [],
+ "pins_after_undo_free_frame": [],
+ "stored_after_landing_on_held_frame": [
+  "mixamorig:Hips",
+  "mixamorig:LeftFoot",
+  "mixamorig:RightHand"
+ ],
+ "pins_after_undo_on_held_frame": {
+  "mixamorig:LeftFoot": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "mixamorig:RightHand": [
+   true,
+   false,
+   false,
+   false
+  ],
+  "mixamorig:Hips": [
+   true,
+   false,
+   false,
+   false
+  ]
+ },
+ "pins_after_undo_then_free_frame": [
+  "mixamorig:Hips"
+ ],
+ "pins_before_root_drag": [
+  "mixamorig:Hips"
+ ],
+ "root_drag_moved_mm": 50.0
+}

@@ -1,0 +1,265 @@
+{
+ "kind": "tentacle",
+ "scenario": "multi",
+ "seed": 1,
+ "steps": [
+  {
+   "step": "start",
+   "state": "live",
+   "scrub": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "puppet drag",
+   "frame": 19,
+   "joint": "t07",
+   "s": 0.06,
+   "state": "live",
+   "scrub_puppet": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "P0",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 0.078
+   },
+   "hold_worst": 0.078,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "normal key",
+   "how": "autokey",
+   "frame": 24,
+   "ctrl": "t12",
+   "deg": 1.9482216803039805,
+   "inside_contact": true,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 2.667,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 2.667,
+   "second_tick_vs_first": 0.0,
+   "state": "live",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "N0",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 0.078
+   },
+   "hold_worst": 0.078,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "puppet drag",
+   "frame": 19,
+   "joint": "t07",
+   "s": 0.09,
+   "state": "live",
+   "scrub_puppet": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "P1",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 0.078
+   },
+   "hold_worst": 0.078,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "normal key",
+   "how": "autokey",
+   "frame": 54,
+   "ctrl": "t12",
+   "deg": 6.0867570721312205,
+   "inside_contact": false,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 8.328,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 0.0,
+   "second_tick_vs_first": 0.0,
+   "state": "live",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "N1",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 0.078
+   },
+   "hold_worst": 0.078,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "puppet drag",
+   "frame": 21,
+   "joint": "t07",
+   "s": 0.06,
+   "state": "live",
+   "scrub_puppet": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "P2",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 0.166
+   },
+   "hold_worst": 0.166,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "normal key",
+   "how": "autokey",
+   "frame": 55,
+   "ctrl": "t10",
+   "deg": -9.307184153678573,
+   "inside_contact": false,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 45.962,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 0.0,
+   "second_tick_vs_first": 0.0,
+   "state": "live",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "N2",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 0.166
+   },
+   "hold_worst": 0.166,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  }
+ ],
+ "contacts": [
+  [
+   "t12.tip",
+   "loc",
+   15,
+   39
+  ]
+ ],
+ "ctrl": "t10",
+ "worst_repeat_mm": 0.0,
+ "worst_hold_mm": 0.166,
+ "worst_free_vs_raw_mm": 0.0,
+ "worst_jump_after_key_mm": 2.667
+}

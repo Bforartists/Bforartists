@@ -1,0 +1,472 @@
+{
+ "kind": "plain",
+ "rows": [
+  {
+   "label": "skin0 RightLeg",
+   "mods": [],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 369.0,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": ""
+  },
+  {
+   "label": "skin0 RightLeg",
+   "mods": [
+    "ctrl"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 259.6,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": ""
+  },
+  {
+   "label": "skin0 RightLeg",
+   "mods": [
+    "alt"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 340.2,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": ""
+  },
+  {
+   "label": "skin0 dbl",
+   "mods": [],
+   "dbl": true,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "mixamorig:RightLeg"
+   ],
+   "contacts_added": 0,
+   "msg": "RightLeg: PIN location ON"
+  },
+  {
+   "label": "skin0 dbl autokey",
+   "mods": [],
+   "dbl": true,
+   "autokey": true,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "mixamorig:RightLeg"
+   ],
+   "contacts_added": 1,
+   "msg": "RightLeg: PIN location ON"
+  },
+  {
+   "label": "skin1 LeftUpLeg",
+   "mods": [],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 1187.6,
+   "pins_before": [],
+   "pins_after": [
+    "mixamorig:RightLeg"
+   ],
+   "contacts_added": 0,
+   "msg": "RightLeg: PIN location ON"
+  },
+  {
+   "label": "skin1 LeftUpLeg",
+   "mods": [
+    "ctrl"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 595.5,
+   "pins_before": [],
+   "pins_after": [
+    "mixamorig:RightLeg"
+   ],
+   "contacts_added": 0,
+   "msg": "RightLeg: PIN location ON"
+  },
+  {
+   "label": "skin1 LeftUpLeg",
+   "mods": [
+    "alt"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 208.3,
+   "pins_before": [],
+   "pins_after": [
+    "mixamorig:RightLeg"
+   ],
+   "contacts_added": 0,
+   "msg": "RightLeg: PIN location ON"
+  },
+  {
+   "label": "skin1 dbl",
+   "mods": [],
+   "dbl": true,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightLeg"
+   ],
+   "contacts_added": 0,
+   "msg": "LeftUpLeg: PIN location ON"
+  },
+  {
+   "label": "skin1 dbl autokey",
+   "mods": [],
+   "dbl": true,
+   "autokey": true,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightLeg"
+   ],
+   "contacts_added": 1,
+   "msg": "LeftUpLeg: PIN location ON"
+  },
+  {
+   "label": "skin2 LeftLeg",
+   "mods": [],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 309.4,
+   "pins_before": [],
+   "pins_after": [
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightLeg"
+   ],
+   "contacts_added": 0,
+   "msg": "LeftUpLeg: PIN location ON"
+  },
+  {
+   "label": "skin2 LeftLeg",
+   "mods": [
+    "ctrl"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 426.5,
+   "pins_before": [],
+   "pins_after": [
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightLeg"
+   ],
+   "contacts_added": 0,
+   "msg": "LeftUpLeg: PIN location ON"
+  },
+  {
+   "label": "skin2 LeftLeg",
+   "mods": [
+    "alt"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 497.8,
+   "pins_before": [],
+   "pins_after": [
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightLeg"
+   ],
+   "contacts_added": 0,
+   "msg": "LeftUpLeg: PIN location ON"
+  },
+  {
+   "label": "skin2 dbl",
+   "mods": [],
+   "dbl": true,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightLeg"
+   ],
+   "contacts_added": 0,
+   "msg": "LeftLeg: PIN location ON"
+  },
+  {
+   "label": "skin2 dbl autokey",
+   "mods": [],
+   "dbl": true,
+   "autokey": true,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "FINISHED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightLeg"
+   ],
+   "contacts_added": 1,
+   "msg": "LeftLeg: PIN location ON"
+  },
+  {
+   "label": "dot",
+   "mods": [],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": false,
+   "moved_mm": 4.0,
+   "pins_before": [],
+   "pins_after": [
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightLeg"
+   ],
+   "contacts_added": 0,
+   "msg": "LeftLeg: PIN location ON"
+  },
+  {
+   "label": "dot",
+   "mods": [
+    "ctrl"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 816.2,
+   "pins_before": [],
+   "pins_after": [
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightLeg"
+   ],
+   "contacts_added": 0,
+   "msg": "LeftLeg: PIN location ON"
+  },
+  {
+   "label": "dot",
+   "mods": [
+    "alt"
+   ],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "RUNNING_MODAL"
+     ]
+    ]
+   ],
+   "surface": true,
+   "moved_mm": 331.2,
+   "pins_before": [],
+   "pins_after": [
+    "mixamorig:LeftLeg",
+    "mixamorig:LeftUpLeg",
+    "mixamorig:RightLeg"
+   ],
+   "contacts_added": 0,
+   "msg": "LeftLeg: PIN location ON"
+  },
+  {
+   "label": "empty",
+   "mods": [],
+   "dbl": false,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.drag",
+     [
+      "CANCELLED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": "LeftLeg: PIN location ON"
+  },
+  {
+   "label": "empty dbl",
+   "mods": [],
+   "dbl": true,
+   "autokey": false,
+   "tried": [
+    [
+     "puppet.toggle",
+     [
+      "CANCELLED"
+     ]
+    ],
+    [
+     "puppet.drag",
+     [
+      "CANCELLED"
+     ]
+    ]
+   ],
+   "surface": null,
+   "moved_mm": 0.0,
+   "pins_before": [],
+   "pins_after": [],
+   "contacts_added": 0,
+   "msg": "no joint near the cursor"
+  }
+ ]
+}
