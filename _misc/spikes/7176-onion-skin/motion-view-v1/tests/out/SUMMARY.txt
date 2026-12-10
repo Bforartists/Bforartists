@@ -1,0 +1,82 @@
+PASS bone world matrices == direct evaluation at every frame (max abs) 0.0 
+PASS mesh vertices == direct evaluation at every frame (max abs) 0.0 
+== T1 pose cache: biped: 15 checks, 0 failed
+PASS bone world matrices == direct evaluation at every frame (max abs) 0.0 
+PASS mesh vertices == direct evaluation at every frame (max abs) 0.0 
+== T1 pose cache: rigify: 15 checks, 0 failed
+PASS bone world matrices == direct evaluation at every frame (max abs) 0.0 
+PASS mesh vertices == direct evaluation at every frame (max abs) 0.0 
+== T1 pose cache: tentacle: 15 checks, 0 failed
+PASS value edit: dirty frames == span from the key diff (13..31) (13, 31, 19, 19) 
+PASS value edit: dirty bones == keyed bone + dependents (2) ['mixamorig:LeftForeArm', 'mixamorig:LeftHand'] 
+PASS value edit: after refill, cache == direct evaluation (bones, mesh max abs) (0.0, 0.0) 
+PASS key insert at 28: dirty frames == span from the key diff (19..37) (19, 37, 19, 19) 
+PASS key insert at 28: dirty bones == keyed bone + dependents (2) ['mixamorig:LeftForeArm', 'mixamorig:LeftHand'] 
+PASS key insert at 28: after refill, cache == direct evaluation (bones, mesh max abs) (0.0, 0.0) 
+PASS key delete: dirty frames == span from the key diff (19..37) (19, 37, 19, 19) 
+PASS key delete: dirty bones == keyed bone + dependents (2) ['mixamorig:LeftForeArm', 'mixamorig:LeftHand'] 
+PASS key delete: after refill, cache == direct evaluation (bones, mesh max abs) (0.0, 0.0) 
+PASS static edit: after refill, cache == direct evaluation (bones, mesh max abs) (0.0, 0.0) 
+PASS static edit undone: after refill, cache == direct evaluation (bones, mesh max abs) (0.0, 0.0) 
+== T2 invalidation: biped: 29 checks, 0 failed
+PASS value edit: dirty frames == span from the key diff (13..37) (13, 37, 25, 25) 
+PASS value edit: dirty bones == keyed bone + dependents (25) ['DEF-forearm.L', 'DEF-forearm.L.001', 'DEF-hand.L', 'DEF-upper_arm.L', 'DEF-upper_arm.L.001'] 
+PASS value edit: after refill, cache == direct evaluation (bones, mesh max abs) (0.0, 0.0) 
+PASS key insert at 28: dirty frames == span from the key diff (19..37) (19, 37, 19, 19) 
+PASS key insert at 28: dirty bones == keyed bone + dependents (25) ['DEF-forearm.L', 'DEF-forearm.L.001', 'DEF-hand.L', 'DEF-upper_arm.L', 'DEF-upper_arm.L.001'] 
+PASS key insert at 28: after refill, cache == direct evaluation (bones, mesh max abs) (0.0, 0.0) 
+PASS key delete: dirty frames == span from the key diff (19..37) (19, 37, 19, 19) 
+PASS key delete: dirty bones == keyed bone + dependents (25) ['DEF-forearm.L', 'DEF-forearm.L.001', 'DEF-hand.L', 'DEF-upper_arm.L', 'DEF-upper_arm.L.001'] 
+PASS key delete: after refill, cache == direct evaluation (bones, mesh max abs) (0.0, 0.0) 
+PASS static edit: after refill, cache == direct evaluation (bones, mesh max abs) (0.0, 0.0) 
+PASS static edit undone: after refill, cache == direct evaluation (bones, mesh max abs) (0.0, 0.0) 
+== T2 invalidation: rigify: 29 checks, 0 failed
+PASS value edit: dirty frames == span from the key diff (22..34) (22, 34, 13, 13) 
+PASS value edit: dirty bones == keyed bone + dependents (8) ['t05', 't06', 't07', 't08', 't09'] 
+PASS value edit: after refill, cache == direct evaluation (bones, mesh max abs) (0.0, 0.0) 
+PASS key insert at 31: dirty frames == span from the key diff (22..40) (22, 40, 19, 19) 
+PASS key insert at 31: dirty bones == keyed bone + dependents (8) ['t05', 't06', 't07', 't08', 't09'] 
+PASS key insert at 31: after refill, cache == direct evaluation (bones, mesh max abs) (0.0, 0.0) 
+PASS key delete: dirty frames == span from the key diff (22..40) (22, 40, 19, 19) 
+PASS key delete: dirty bones == keyed bone + dependents (8) ['t05', 't06', 't07', 't08', 't09'] 
+PASS key delete: after refill, cache == direct evaluation (bones, mesh max abs) (0.0, 0.0) 
+== T2 invalidation: tentacle: 27 checks, 0 failed
+PASS our PLAIN ARMATURE A:mixamorig:LeftHand.tip path == Blender motion path (max distance per frame, m) 0.0 
+PASS our PLAIN ARMATURE A:mixamorig:RightHand.tip path == Blender motion path (max distance per frame, m) 0.0 
+PASS our PLAIN ARMATURE A:mixamorig:Hips.tip path == Blender motion path (max distance per frame, m) 0.0 
+PASS bake HEAD: mixamorig:LeftHand == Blender path (max m) 0.0 
+PASS bake HEAD: mixamorig:RightHand == Blender path (max m) 0.0 
+PASS bake HEAD: mixamorig:Hips == Blender path (max m) 0.0 
+PASS bake TIP: mixamorig:LeftHand == Blender path (max m) 0.0 
+PASS bake TIP: mixamorig:RightHand == Blender path (max m) 0.0 
+PASS bake TIP: mixamorig:Hips == Blender path (max m) 0.0 
+PASS object path Ball == Blender path (max m) 0.0 
+PASS object path Camera == Blender path (max m) 0.0 
+PASS path speed == hand-computed distance per frame (interior)  
+== T3 paths and fall-back: biped: 37 checks, 0 failed
+PASS our RIG BIPED Light:hand_ik.L.tip path == Blender motion path (max distance per frame, m) 0.0 
+PASS our RIG BIPED Light:hand_ik.R.tip path == Blender motion path (max distance per frame, m) 0.0 
+PASS our RIG BIPED Light:torso.tip path == Blender motion path (max distance per frame, m) 0.0 
+PASS bake HEAD: hand_ik.L == Blender path (max m) 0.0 
+PASS bake HEAD: hand_ik.R == Blender path (max m) 0.0 
+PASS bake HEAD: torso == Blender path (max m) 0.0 
+PASS bake TIP: hand_ik.L == Blender path (max m) 0.0 
+PASS bake TIP: hand_ik.R == Blender path (max m) 0.0 
+PASS bake TIP: torso == Blender path (max m) 0.0 
+PASS path speed == hand-computed distance per frame (interior)  
+== T3 paths and fall-back: rigify: 35 checks, 0 failed
+PASS C unreachable: the chain is fully stretched toward the target (distance from shoulder == chain length, mm) -0.09995698928833008 
+PASS E cache == direct evaluation after cancel 0.0 
+PASS U after the undo a fresh cache == direct evaluation at the edited frames 0.0 
+== T4 path manipulation: biped: 44 checks, 0 failed
+PASS C unreachable: the chain is fully stretched toward the target (distance from shoulder == chain length, mm) -0.10040402412414551 
+PASS E cache == direct evaluation after cancel 0.0 
+PASS U after the undo a fresh cache == direct evaluation at the edited frames 0.0 
+== T4 path manipulation: rigify: 39 checks, 0 failed
+== T5 zero cost when off: biped: 9 checks, 0 failed
+== T5 zero cost when off: rigify: 9 checks, 0 failed
+== T7 launch flow (headless stand-in for the window): biped: 6 checks, 0 failed
+== T7 launch flow (headless stand-in for the window): rigify: 6 checks, 0 failed
+== T7 launch flow (headless stand-in for the window): tentacle: 6 checks, 0 failed
+== T8 hit-test and mouse mapping: biped: 6 checks, 0 failed
+== T8 hit-test and mouse mapping: rigify: 6 checks, 0 failed

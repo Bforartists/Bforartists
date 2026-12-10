@@ -1,0 +1,52 @@
+[
+ {
+  "key": "after the first fill",
+  "value": {
+   "error_text": "",
+   "cache_scene": "Scene",
+   "cache_vs_direct": 0.0,
+   "pending": 0
+  },
+  "note": ""
+ },
+ {
+  "key": "after key at 30",
+  "value": {
+   "error_text": "",
+   "cache_scene": "Scene",
+   "cache_vs_direct": 0.0,
+   "pending": 0
+  },
+  "note": ""
+ },
+ {
+  "key": "after undo",
+  "value": {
+   "error_text": "",
+   "cache_scene": "Scene",
+   "cache_vs_direct": 0.0,
+   "pending": 0
+  },
+  "note": ""
+ },
+ {
+  "key": "after redo",
+  "value": {
+   "error_text": "",
+   "cache_scene": "Scene",
+   "cache_vs_direct": 0.0,
+   "pending": 0
+  },
+  "note": ""
+ },
+ {
+  "key": "after a new key at 19 (post undo/redo)",
+  "value": {
+   "error_text": "",
+   "cache_scene": "Scene",
+   "cache_vs_direct": 0.0,
+   "pending": 0
+  },
+  "note": ""
+ }
+]

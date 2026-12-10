@@ -1,0 +1,53 @@
+{
+ "title": "T8 hit-test and mouse mapping: rigify",
+ "failed": 0,
+ "rows": [
+  {
+   "name": "pick a key point (1 px off): right path and frame",
+   "ok": true,
+   "value": [
+    "RIG BIPED Light:foot_ik.L.head",
+    31,
+    true
+   ],
+   "note": ""
+  },
+  {
+   "name": "pick a plain frame point (1 px off): right path and frame",
+   "ok": true,
+   "value": [
+    "RIG BIPED Light:foot_ik.L.head",
+    45,
+    false
+   ],
+   "note": ""
+  },
+  {
+   "name": "far from every path: no hit (the click passes through to the normal tool)",
+   "ok": true,
+   "value": null,
+   "note": ""
+  },
+  {
+   "name": "between a key and a plain point the key wins",
+   "ok": true,
+   "value": [
+    31,
+    true
+   ],
+   "note": ""
+  },
+  {
+   "name": "the mouse point maps to a world point that projects back onto the mouse (px)",
+   "ok": true,
+   "value": 0.010148654691874981,
+   "note": ""
+  },
+  {
+   "name": "and lies in the view plane through the dragged point (m off the plane)",
+   "ok": true,
+   "value": -4.649058915617843e-16,
+   "note": ""
+  }
+ ]
+}

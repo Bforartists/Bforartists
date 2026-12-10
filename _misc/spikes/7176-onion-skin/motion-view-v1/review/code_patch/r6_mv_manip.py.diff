@@ -1,0 +1,119 @@
+--- code/motion_view/mv_manip.py	2026-12-10 08:59:07.361361600 -0500
++++ review/code_patch/v1/code/motion_view/mv_manip.py	2026-12-10 09:37:36.644882800 -0500
+@@ -7,6 +7,13 @@
+ from . import mv_cache as C
+ 
+ LOC = "location"
++# REVIEW: constraints that cannot override the channel being written (a Track To camera can still be moved; a Copy Location bone can still aim)
++_ROT_ONLY = {'TRACK_TO', 'DAMPED_TRACK', 'LOCKED_TRACK', 'COPY_ROTATION', 'LIMIT_ROTATION', 'COPY_SCALE', 'LIMIT_SCALE', 'MAINTAIN_VOLUME'}
++_LOC_ONLY = {'COPY_LOCATION', 'LIMIT_LOCATION', 'LIMIT_DISTANCE', 'COPY_SCALE', 'LIMIT_SCALE', 'MAINTAIN_VOLUME'}
++
++
++def _active_con(c):
++    return getattr(c, "enabled", not getattr(c, "mute", False)) and c.influence > 0.0
+ 
+ 
+ def _M(a):
+@@ -219,6 +226,25 @@
+     return out
+ 
+ 
++def _basis_at(ob, frame):
++    """REVIEW: the object's matrix_basis at `frame` from its own f-curves (deltas included), current values for channels without one"""
++    def ch(prop, n):
++        cur = getattr(ob, prop)
++        return [(lambda fc: fc.evaluate(frame) if fc else cur[i])(_find_fc(ob, prop, i)) for i in range(n)]
++    loc = Vector(ch("location", 3)) + ob.delta_location
++    rm = ob.rotation_mode
++    if rm == 'QUATERNION':
++        R = Quaternion(ch("rotation_quaternion", 4)).normalized().to_matrix()
++    elif rm == 'AXIS_ANGLE':
++        aa = ch("rotation_axis_angle", 4)
++        R = Quaternion(Vector(aa[1:]).normalized() if Vector(aa[1:]).length > 1e-9 else Vector((0, 1, 0)), aa[0]).to_matrix()
++    else:
++        R = Euler(ch("rotation_euler", 3), rm).to_matrix()
++    R = ob.delta_rotation_euler.to_matrix() @ R if rm not in ('QUATERNION', 'AXIS_ANGLE') else ob.delta_rotation_quaternion.to_matrix() @ R
++    sc = [a * b for a, b in zip(ch("scale", 3), ob.delta_scale)]
++    return Matrix.LocRotScale(loc, R, Vector(sc))
++
++
+ def _eval(ob, bone, prop, idx, frame, default):
+     fc = _find_fc(ob, 'pose.bones["%s"].%s' % (bone, prop), idx)
+     return fc.evaluate(frame) if fc else default
+@@ -281,6 +307,53 @@
+     def movable(self):
+         return self.choose_mode() != 'NONE'
+ 
++    # REVIEW: refuse before any write when the keys could not move the point (locks, constraints, IK, drivers, bone/vertex parents);
++    # the drag wrote silent dead keys there (0 mm moved under IK / Copy Rotation, locked channels written, objects off by metres).
++    def refusal(self, two_bone=False):
++        """-> None, or a short reason why this point cannot be dragged"""
++        mode = self.choose_mode(two_bone)
++        ob = self.ob
++        drivers = {d.data_path for d in (ob.animation_data.drivers if ob.animation_data else ())}
++        if self.spec.kind == 'OBJ':
++            if ob.parent and ob.parent_type not in ('OBJECT', 'ARMATURE'):
++                return "%s hangs on a %s: drag its parent instead" % (ob.name, ob.parent_type.lower())
++            for c in ob.constraints:
++                if _active_con(c) and c.type not in _ROT_ONLY:
++                    return "%s has the constraint '%s': the key would be overridden" % (ob.name, c.name)
++            if "location" in drivers:
++                return "%s location is driven" % ob.name
++            return None
++        if mode == 'NONE':
++            return None
++        names = [self.spec.bone] if mode != 'TWO' else [self.ob.data.bones[self.spec.bone].parent.name, self.ob.data.bones[self.spec.bone].parent.parent.name]
++        which = 'LOC' if mode == 'LOC' else 'ROT'
++        ik_chain = set()
++        for p in ob.pose.bones:
++            for c in p.constraints:
++                if c.type == 'IK' and _active_con(c):
++                    b, k = p.bone, 0
++                    while b is not None and (c.chain_count == 0 or k < c.chain_count):
++                        ik_chain.add(b.name); b = b.parent; k += 1
++        for n in names:
++            pb = ob.pose.bones[n]
++            if n in ik_chain:
++                return "%s is moved by IK: drag the IK control instead" % n
++            for c in pb.constraints:
++                if _active_con(c) and c.type not in (_ROT_ONLY if which == 'LOC' else _LOC_ONLY):
++                    return "%s has the constraint '%s': the key would be overridden" % (n, c.name)
++            if which == 'LOC':
++                if any(pb.lock_location):
++                    return "%s has locked location channels" % n
++                prop = "location"
++            else:
++                rm = pb.rotation_mode
++                prop = "rotation_quaternion" if rm == 'QUATERNION' else ("rotation_axis_angle" if rm == 'AXIS_ANGLE' else "rotation_euler")
++                if any(pb.lock_rotation) or (rm in ('QUATERNION', 'AXIS_ANGLE') and pb.lock_rotations_4d and pb.lock_rotation_w):
++                    return "%s has locked rotation channels" % n
++            if 'pose.bones["%s"].%s' % (n, prop) in drivers:
++                return "%s %s is driven" % (n, prop.replace("_", " "))
++        return None
++
+     # -- apply
+     def update(self, target_world, two_bone=False, budget=0.012, fill=True):
+         """move the path point (at self.frame) to target_world (3 floats): edit the keys, dirty the span, refill nearest frames within budget"""
+@@ -377,11 +450,19 @@
+ 
+     def _write_object(self, M_world):
+         ob = self.ob
+-        P = (ob.parent.matrix_world @ ob.matrix_parent_inverse) if ob.parent else Matrix.Identity(4)
+-        local = P.inverted() @ _M(M_world)
++        if not hasattr(self, "_P_eff"):
++            # REVIEW: the parent as it is at the KEY frame, not at the playhead (an animated parent put the key metres off):
++            # P_eff = cached world(f) @ basis(f)^-1, basis from the object's own f-curves at f (current values where unanimated).
++            self._P_eff = (_M(self.M0) @ _basis_at(ob, self.frame).inverted()) if ob.parent else Matrix.Identity(4)
++            if ob.parent and any(_active_con(c) for c in ob.constraints) and self.cache.ev.method == 'HIDDEN':
++                # a rotation-only constraint (Track To camera) changes the cached rotation: read the parent itself at f instead
++                self.cache.ev.begin(self.cache.tracked_objects())
++                dg = self.cache.ev.depsgraph_at(self.frame)
++                self._P_eff = ob.parent.evaluated_get(dg).matrix_world @ ob.matrix_parent_inverse
++        local = self._P_eff.inverted() @ _M(M_world)
+         if not self.is_key and not self.cfg_breakdown():
+             return
+-        for i, v in enumerate(local.to_translation()):
++        for i, v in enumerate(local.to_translation() - (ob.delta_location if ob.parent else Vector())):
+             fc = _find_fc(ob, "location", i)
+             if fc is None:
+                 if ob.animation_data is None:

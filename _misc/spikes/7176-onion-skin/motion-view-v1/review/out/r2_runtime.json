@@ -1,0 +1,256 @@
+[
+ {
+  "key": "scene",
+  "value": {
+   "objects": [
+    "PLAIN ARMATURE A",
+    "PLAIN MESH A",
+    "Ball",
+    "Camera",
+    "CamTarget"
+   ],
+   "frames": [
+    1,
+    48
+   ]
+  },
+  "note": ""
+ },
+ {
+  "key": "walk key frames (all channels)",
+  "value": [
+   1,
+   7,
+   13,
+   19,
+   25,
+   31,
+   37,
+   43,
+   49
+  ],
+  "note": ""
+ },
+ {
+  "key": "LeftForeArm rotation keyed?",
+  "value": true,
+  "note": "rotation_quaternion"
+ },
+ {
+  "key": "fill through RT.tick",
+  "value": {
+   "ticks": 5,
+   "seconds": 0.01087050000205636,
+   "max_tick_ms": 7.419100002152845,
+   "frames_filled": 48,
+   "window": [
+    1,
+    48
+   ],
+   "want_mesh": [
+    7,
+    13,
+    19,
+    31,
+    37,
+    43
+   ],
+   "specs": [
+    "PLAIN ARMATURE A:mixamorig:LeftHand.tip",
+    "PLAIN ARMATURE A:mixamorig:Hips.head",
+    "PLAIN ARMATURE A:mixamorig:LeftHand.head",
+    "Camera"
+   ]
+  },
+  "note": ""
+ },
+ {
+  "key": "user state unchanged (frame, active, mode, selection)",
+  "value": "all same",
+  "note": ""
+ },
+ {
+  "key": "unkeyed edit on a keyed channel survives",
+  "value": true,
+  "note": [
+   [
+    0.976296067237854,
+    0.24525271356105804,
+    -0.07185270637273788,
+    0.20410962402820587
+   ],
+   [
+    0.976296067237854,
+    0.24525271356105804,
+    -0.07185270637273788,
+    0.20410962402820587
+   ]
+  ]
+ },
+ {
+  "key": "unkeyed edit on an unkeyed channel survives",
+  "value": true,
+  "note": ""
+ },
+ {
+  "key": "keys unchanged with Auto Key on",
+  "value": true,
+  "note": ""
+ },
+ {
+  "key": "bpy.data.is_dirty before/after",
+  "value": [
+   false,
+   false
+  ],
+  "note": ""
+ },
+ {
+  "key": "third-party handler calls during the fill",
+  "value": {
+   "fc_pre": 1,
+   "fc_post": 1,
+   "fc_scenes": [
+    "_MV_hidden"
+   ],
+   "fc_frames": [
+    25
+   ],
+   "dg_post": 48,
+   "dg_scenes": {
+    "_MV_hidden": 47,
+    "Scene": 1
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "a frame handler that writes shared data: Ball after the fill (user frame 25)",
+  "value": {
+   "ball_frame_seen": 25,
+   "ball_scale_x": 1.25,
+   "expected_scale_x": 1.25
+  },
+  "note": ""
+ },
+ {
+  "key": "scenes after fill",
+  "value": [
+   "Scene"
+  ],
+  "note": ""
+ },
+ {
+  "key": "biped: scan events after each frame change (0 = nothing re-dirtied)",
+  "value": [
+   0,
+   0,
+   0,
+   0
+  ],
+  "note": ""
+ },
+ {
+  "key": "during playback: tick intervals and frames filled",
+  "value": [
+   [
+    0.25,
+    0.25,
+    0.25,
+    0.25,
+    0.25
+   ],
+   0
+  ],
+  "note": ""
+ },
+ {
+  "key": "during a 'modal' (updates every tick): frames filled, scans, ticks with the hidden scene alive",
+  "value": [
+   48,
+   0,
+   0
+  ],
+  "note": ""
+ },
+ {
+  "key": "undo with the hidden scene alive at the undo push",
+  "value": {
+   "scenes_at_push": [
+    "_MV_hidden",
+    "Scene"
+   ],
+   "push": "{'FINISHED'}",
+   "undo": "{'FINISHED'}",
+   "scenes_after_undo": [
+    "Scene"
+   ],
+   "arm_users_scene": [
+    "Scene"
+   ]
+  },
+  "note": ""
+ },
+ {
+  "key": "ticks after undo run without error",
+  "value": true,
+  "note": "None"
+ },
+ {
+  "key": "scenes after undo + ticks",
+  "value": [
+   "Scene"
+  ],
+  "note": ""
+ },
+ {
+  "key": "cache scene reference after undo",
+  "value": "DEAD (re-pointed by the test to go on)",
+  "note": ""
+ },
+ {
+  "key": "save mid-fill",
+  "value": {
+   "scenes_before_save": [
+    "_MV_hidden",
+    "Scene"
+   ],
+   "scenes_in_file": [
+    "Scene"
+   ],
+   "tick_error_after": null,
+   "scenes_now": [
+    "Scene"
+   ]
+  },
+  "note": ""
+ },
+ {
+  "key": "unregister mid-fill",
+  "value": {
+   "scenes_before": [
+    "_MV_hidden",
+    "Scene"
+   ],
+   "scenes_after": [
+    "Scene"
+   ],
+   "our_handlers": [],
+   "timer": false,
+   "wm_prop": false,
+   "arm_users_scene": 1
+  },
+  "note": ""
+ },
+ {
+  "key": "register twice / unregister twice",
+  "value": {
+   "register 1": "ok",
+   "register 2": "ValueError(\"register_class(...): already registered as a subclass 'MV_Settings'\")",
+   "unregister 1": "ok",
+   "unregister 2": "ok",
+   "inventory after": []
+  },
+  "note": ""
+ }
+]

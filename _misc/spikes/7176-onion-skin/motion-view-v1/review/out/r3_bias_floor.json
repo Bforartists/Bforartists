@@ -1,0 +1,22 @@
+[
+ {
+  "key": "ghosts over a floor, camera 8 m away looking down, clip 0.01-1000 (default viewport clip)",
+  "value": {
+   "addon bias 0.0006": {
+    "ghost_pixels_no_floor": 45162,
+    "ghost_pixels_with_floor": 15428,
+    "share_kept_with_floor": 0.342,
+    "coincident_ghost_tints_real_mesh_max_dn": 0.0,
+    "bias": 0.0006
+   },
+   "per-view bias ~1 cm": {
+    "ghost_pixels_no_floor": 45162,
+    "ghost_pixels_with_floor": 45040,
+    "share_kept_with_floor": 0.997,
+    "coincident_ghost_tints_real_mesh_max_dn": 0.0,
+    "bias": 2.8470039056502855e-06
+   }
+  },
+  "note": ""
+ }
+]

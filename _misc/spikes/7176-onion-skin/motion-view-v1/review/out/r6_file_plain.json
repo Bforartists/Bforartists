@@ -1,0 +1,67 @@
+{
+ "scenes": [
+  "Scene"
+ ],
+ "wm_idprops": [],
+ "object_idprops": {
+  "ArmA": [
+   "ctl"
+  ]
+ },
+ "scene_idprops": {},
+ "handlers": {
+  "depsgraph_update_post": [],
+  "frame_change_post": [
+   "on_frame_changed"
+  ],
+  "save_pre": [],
+  "load_post": [
+   "_on_blendfile_load_post",
+   "_on_blendfile_load_post",
+   "on_load_post"
+  ],
+  "undo_post": [
+   "on_undo_redo"
+  ]
+ },
+ "baked_bone_paths": {
+  "root": [
+   1,
+   41,
+   40
+  ],
+  "hand": [
+   1,
+   41,
+   40
+  ]
+ },
+ "baked_object_paths": {
+  "Cam": 40
+ },
+ "overlay_show_motion_paths": {
+  "Animation": [
+   true,
+   true
+  ],
+  "Assets": [
+   true
+  ],
+  "Main": [
+   true
+  ],
+  "Nodes": [
+   true
+  ],
+  "Scripting": [
+   true
+  ],
+  "Shading": [
+   false
+  ],
+  "UV Editing": [
+   true
+  ]
+ },
+ "users_scene_ArmA": 1
+}

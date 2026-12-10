@@ -1,0 +1,52 @@
+[
+ {
+  "key": "after the first fill",
+  "value": {
+   "error_text": "",
+   "cache_scene": "Scene",
+   "cache_vs_direct": 0.0,
+   "pending": 0
+  },
+  "note": ""
+ },
+ {
+  "key": "after key at 30",
+  "value": {
+   "error_text": "",
+   "cache_scene": "Scene",
+   "cache_vs_direct": 0.0,
+   "pending": 0
+  },
+  "note": ""
+ },
+ {
+  "key": "after undo",
+  "value": {
+   "error_text": "1, in fill_slice\n    start_frame = self.scene.frame_current\n                  ^^^^^^^^^^^^^^^^^^^^^^^^\nReferenceError: StructRNA of type Scene has been removed\n",
+   "cache_scene": "DEAD REFERENCE",
+   "cache_vs_direct": 0.0,
+   "pending": null
+  },
+  "note": ""
+ },
+ {
+  "key": "after redo",
+  "value": {
+   "error_text": "1, in fill_slice\n    start_frame = self.scene.frame_current\n                  ^^^^^^^^^^^^^^^^^^^^^^^^\nReferenceError: StructRNA of type Scene has been removed\n",
+   "cache_scene": "DEAD REFERENCE",
+   "cache_vs_direct": 0.0,
+   "pending": null
+  },
+  "note": ""
+ },
+ {
+  "key": "after a new key at 19 (post undo/redo)",
+  "value": {
+   "error_text": "1, in fill_slice\n    start_frame = self.scene.frame_current\n                  ^^^^^^^^^^^^^^^^^^^^^^^^\nReferenceError: StructRNA of type Scene has been removed\n",
+   "cache_scene": "DEAD REFERENCE",
+   "cache_vs_direct": 0.5170875787734985,
+   "pending": null
+  },
+  "note": ""
+ }
+]

@@ -1,0 +1,71 @@
+[
+ {
+  "key": "mesh",
+  "value": {
+   "verts": 199712,
+   "polys": 199396
+  },
+  "note": ""
+ },
+ {
+  "key": "bones only, meshes NOT tracked: ms per frame / worst slice ms",
+  "value": {
+   "frames": 100,
+   "ms_per_frame": 0.032,
+   "worst_slice_ms": 3.2
+  },
+  "note": ""
+ },
+ {
+  "key": "bones only, meshes tracked (no ghost frame wanted): ms per frame / worst slice ms",
+  "value": {
+   "frames": 100,
+   "ms_per_frame": 0.957,
+   "worst_slice_ms": 25.5,
+   "slices": 4
+  },
+  "note": ""
+ },
+ {
+  "key": "6 ghost frames: fill ms per ghost frame, MB per ghost frame, worst slice",
+  "value": {
+   "frames": 6,
+   "ms_per_ghost_frame": 23.61,
+   "mb_per_frame": 2.29,
+   "worst_slice_ms": 97.4,
+   "total_mb": 13.74
+  },
+  "note": ""
+ },
+ {
+  "key": "after one key edit: scan ms, frames refilled, total refill ms, worst slice ms",
+  "value": {
+   "scan_ms": 0.38,
+   "frames": 51,
+   "refill_ms": 94.3,
+   "worst_slice_ms": 31.5,
+   "slices": 4
+  },
+  "note": ""
+ },
+ {
+  "key": "ghost drawing: first draw (6 batch builds) ms, build ms total, vertex_shade ms per ghost, redraw ms CPU / with GPU",
+  "value": {
+   "first_draw_ms": 205.4,
+   "build_ms": 182.0,
+   "vertex_shade_ms": 28.1,
+   "redraw_cpu_ms": 0.044,
+   "redraw_gpu_ms": 0.4,
+   "gpu_bytes_mb": 45.7
+  },
+  "note": ""
+ },
+ {
+  "key": "budget 8 MB (UI minimum): ghost frames kept of 6, cut",
+  "value": {
+   "kept": 3,
+   "cut": 3
+  },
+  "note": ""
+ }
+]

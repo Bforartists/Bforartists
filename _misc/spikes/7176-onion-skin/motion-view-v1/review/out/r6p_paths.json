@@ -1,0 +1,262 @@
+[
+ {
+  "key": "our path vs Blender path, max distance per frame (m), RANGE 1..40",
+  "value": {
+   "root.head": 0.0,
+   "upper.head": 0.0,
+   "lower.head": 0.0,
+   "hand.head": 0.0,
+   "cr_dst.head": 0.0,
+   "drv.head": 0.0,
+   "drv2.head": 0.0,
+   "inf.head": 0.0,
+   "xarm.head": 0.0,
+   "nlab.head": 0.0,
+   "cyc.head": 0.0,
+   "root.tip": 0.0,
+   "upper.tip": 0.0,
+   "lower.tip": 0.0,
+   "hand.tip": 1e-06,
+   "cr_dst.tip": 1e-06,
+   "drv.tip": 0.0,
+   "drv2.tip": 0.0,
+   "inf.tip": 1e-06,
+   "xarm.tip": 1e-06,
+   "nlab.tip": 0.0,
+   "cyc.tip": 0.0,
+   "Prop": 0.0,
+   "Follower": 0.0,
+   "Cam": 0.0
+  },
+  "note": ""
+ },
+ {
+  "key": "speed vs hand computation (max abs diff, m/frame)",
+  "value": 1.4202137021968042e-08,
+  "note": "max speed 0.2243"
+ },
+ {
+  "key": "jitter vs hand computation (max abs diff)",
+  "value": 7.137661085961089e-08,
+  "note": ""
+ },
+ {
+  "key": "step 2: speed per frame equals step-1 speed at the same frames (max rel diff, coarse)",
+  "value": 0.021794275939567117,
+  "note": ""
+ },
+ {
+  "key": "step 3 from frame 2: key frames 10/20/30/40 hidden between samples; key squares shown at",
+  "value": [
+   20
+  ],
+  "note": "hand keys at 1,10,20,30,40"
+ },
+ {
+  "key": "key squares: upper HEAD (keys on rotation only: the head does not move at those keys)",
+  "value": [
+   1,
+   20,
+   40
+  ],
+  "note": ""
+ },
+ {
+  "key": "key squares: lower (IK-driven, no keys)",
+  "value": [],
+  "note": ""
+ },
+ {
+  "key": "key squares: drv (driven, no keys)",
+  "value": [],
+  "note": ""
+ },
+ {
+  "key": "key squares: nlab (animated only by an NLA strip)",
+  "value": [],
+  "note": "strip keys 1,20,40"
+ },
+ {
+  "key": "key squares: Prop object path (only ROTATION keys at 7 and 33; location never keyed)",
+  "value": [
+   7,
+   33
+  ],
+  "note": ""
+ },
+ {
+  "key": "key squares: Cam (location keys 1,40)",
+  "value": [
+   1,
+   40
+  ],
+  "note": ""
+ },
+ {
+  "key": "key squares: ArmA object-level rotation key -> any bone path?",
+  "value": [
+   1,
+   20,
+   40
+  ],
+  "note": "root keys 1,20,40; object rot keys 1,40"
+ },
+ {
+  "key": "reselect: hand frames left dirty while unselected",
+  "value": 40,
+  "note": "of 40"
+ },
+ {
+  "key": "reselect: frames pending right after reselection",
+  "value": 40,
+  "note": ""
+ },
+ {
+  "key": "reselect: path built BEFORE the refill (what one redraw may show) vs truth, max m",
+  "value": 0.06483232975006104,
+  "note": "build_path ignores bvalid"
+ },
+ {
+  "key": "reselect: path after refill vs truth, max m",
+  "value": 0.0,
+  "note": ""
+ },
+ {
+  "key": "specs while hand selected",
+  "value": [
+   "ArmA:hand.head",
+   "ArmA:hand.tip"
+  ],
+  "note": ""
+ },
+ {
+  "key": "Ours to Blender (pose viz)",
+  "value": {
+   "type": "CURRENT_FRAME",
+   "before": 7,
+   "after": 9,
+   "start": 3,
+   "end": 33,
+   "step": 2,
+   "loc": "TAILS"
+  },
+  "note": ""
+ },
+ {
+  "key": "Blender to ours",
+  "value": {
+   "type": "CURRENT_FRAME",
+   "end": 77,
+   "point": "HEAD"
+  },
+  "note": ""
+ },
+ {
+  "key": "Blender to ours when ours is BOTH: point kept",
+  "value": "BOTH",
+  "note": ""
+ },
+ {
+  "key": "Take over: windows / screens in windows / 3D view spaces in the file / spaces hidden",
+  "value": {
+   "windows": 1,
+   "win_screens": [
+    "Main"
+   ],
+   "spaces_total": 8,
+   "hidden": 1,
+   "not_hidden": [
+    "Animation",
+    "Animation",
+    "Assets",
+    "Nodes",
+    "Scripting",
+    "UV Editing"
+   ]
+  },
+  "note": ""
+ },
+ {
+  "key": "Take over release restores the stored values (equal to before)",
+  "value": true,
+  "note": ""
+ },
+ {
+  "key": "bake report",
+  "value": {
+   "bones": {
+    "hand": "TIP",
+    "root": "HEAD"
+   },
+   "objects": [
+    "Follower"
+   ],
+   "calls": 3
+  },
+  "note": ""
+ },
+ {
+  "key": "bake: state before",
+  "value": {
+   "mode": "POSE",
+   "active": "ArmA",
+   "sel_obj": [
+    "ArmA",
+    "Follower"
+   ],
+   "sel_bones": [
+    "hand",
+    "root"
+   ],
+   "viz": [
+    "CURRENT_FRAME",
+    5,
+    6,
+    "HEADS"
+   ],
+   "vo": [
+    "RANGE",
+    3,
+    30
+   ]
+  },
+  "note": ""
+ },
+ {
+  "key": "bake: state after",
+  "value": {
+   "mode": "POSE",
+   "active": "ArmA",
+   "sel_obj": [
+    "ArmA",
+    "Follower"
+   ],
+   "sel_bones": [
+    "hand",
+    "root"
+   ],
+   "viz": [
+    "CURRENT_FRAME",
+    5,
+    6,
+    "HEADS"
+   ],
+   "vo": [
+    "RANGE",
+    3,
+    30
+   ]
+  },
+  "note": "mode/active/selection/settings should be equal"
+ },
+ {
+  "key": "bake: hand path range and head/tail",
+  "value": {
+   "start": 35,
+   "end": 47,
+   "use_bone_head": false,
+   "n": 12
+  },
+  "note": "around frame 12 -5/+6 expected 7..18"
+ }
+]

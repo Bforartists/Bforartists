@@ -1,0 +1,237 @@
+[
+ {
+  "key": "click on a plain dot (root frame 3), 1 px jitter, release",
+  "value": {
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "end": [
+    "FINISHED"
+   ],
+   "curves_changed": 3,
+   "message": [],
+   "obj_point_error_mm": null
+  },
+  "note": ""
+ },
+ {
+  "key": "click on a plain dot (root frame 3), 2 px jitter, release",
+  "value": {
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "end": [
+    "FINISHED"
+   ],
+   "curves_changed": 3,
+   "message": [],
+   "obj_point_error_mm": null
+  },
+  "note": ""
+ },
+ {
+  "key": "click on a key square (root frame 20), no move, release",
+  "value": {
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "end": [
+    "FINISHED"
+   ],
+   "curves_changed": 0,
+   "message": [],
+   "obj_point_error_mm": null
+  },
+  "note": ""
+ },
+ {
+  "key": "real drag of root key 20 by 30 px",
+  "value": {
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "end": [
+    "FINISHED"
+   ],
+   "curves_changed": 3,
+   "message": [],
+   "obj_point_error_mm": null
+  },
+  "note": ""
+ },
+ {
+  "key": "drag then Esc",
+  "value": {
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "end": [
+    "CANCELLED"
+   ],
+   "curves_changed": 0,
+   "message": [],
+   "obj_point_error_mm": null
+  },
+  "note": ""
+ },
+ {
+  "key": "locked bone head @40",
+  "value": {
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "end": [
+    "FINISHED"
+   ],
+   "curves_changed": 3,
+   "message": [],
+   "obj_point_error_mm": null
+  },
+  "note": ""
+ },
+ {
+  "key": "upper tip under IK @20",
+  "value": {
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "end": [
+    "FINISHED"
+   ],
+   "curves_changed": 3,
+   "message": [],
+   "obj_point_error_mm": null
+  },
+  "note": ""
+ },
+ {
+  "key": "hand tip @20 (free rotation, parent in IK)",
+  "value": {
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "end": [
+    "FINISHED"
+   ],
+   "curves_changed": 4,
+   "message": [],
+   "obj_point_error_mm": null
+  },
+  "note": ""
+ },
+ {
+  "key": "cr_dst tip (Copy Rotation) @20",
+  "value": {
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "end": [
+    "FINISHED"
+   ],
+   "curves_changed": 3,
+   "message": [],
+   "obj_point_error_mm": null
+  },
+  "note": ""
+ },
+ {
+  "key": "drv tip (driven rot z) @20",
+  "value": {
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "end": [
+    "FINISHED"
+   ],
+   "curves_changed": 3,
+   "message": [],
+   "obj_point_error_mm": null
+  },
+  "note": ""
+ },
+ {
+  "key": "Follower (Child Of) @20",
+  "value": {
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "end": [
+    "FINISHED"
+   ],
+   "curves_changed": 3,
+   "message": [],
+   "obj_point_error_mm": 3150.33
+  },
+  "note": ""
+ },
+ {
+  "key": "Prop (bone parent) @7",
+  "value": {
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "end": [
+    "FINISHED"
+   ],
+   "curves_changed": 3,
+   "message": [],
+   "obj_point_error_mm": 5326.14
+  },
+  "note": ""
+ },
+ {
+  "key": "Cam (animated parent, Track To) key @40, playhead 12",
+  "value": {
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "end": [
+    "FINISHED"
+   ],
+   "curves_changed": 3,
+   "message": [],
+   "obj_point_error_mm": 1802.76
+  },
+  "note": ""
+ },
+ {
+  "key": "Cam @1 key, playhead 12",
+  "value": {
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "end": [
+    "FINISHED"
+   ],
+   "curves_changed": 3,
+   "message": [],
+   "obj_point_error_mm": 433.31
+  },
+  "note": ""
+ },
+ {
+  "key": "Kid (animated parent, no constraint, rotation + delta) key @40, playhead 12",
+  "value": {
+   "invoke": [
+    "RUNNING_MODAL"
+   ],
+   "end": [
+    "FINISHED"
+   ],
+   "curves_changed": 3,
+   "message": [],
+   "obj_point_error_mm": 1892.73
+  },
+  "note": ""
+ },
+ {
+  "key": "bl_options",
+  "value": [
+   "BLOCKING",
+   "GRAB_CURSOR",
+   "REGISTER",
+   "UNDO"
+  ],
+  "note": ""
+ }
+]

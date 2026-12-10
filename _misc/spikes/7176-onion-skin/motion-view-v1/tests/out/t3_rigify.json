@@ -1,0 +1,29 @@
+{
+ "RIG BIPED Light:hand_ik.L.tip": {
+  "frames": 48,
+  "max_dist_m": 0.0,
+  "blender_point": "TIP"
+ },
+ "RIG BIPED Light:hand_ik.R.tip": {
+  "frames": 48,
+  "max_dist_m": 0.0,
+  "blender_point": "TIP"
+ },
+ "RIG BIPED Light:torso.tip": {
+  "frames": 48,
+  "max_dist_m": 0.0,
+  "blender_point": "TIP"
+ },
+ "max_dist_overall_m": 0.0,
+ "per_point": {
+  "hand_ik.L/HEAD": 0.0,
+  "hand_ik.R/HEAD": 0.0,
+  "torso/HEAD": 0.0,
+  "hand_ik.L/TIP": 0.0,
+  "hand_ik.R/TIP": 0.0,
+  "torso/TIP": 0.0
+ },
+ "raw_save_wm_keys_without_hack": [
+  "RAWKEYS []"
+ ]
+}

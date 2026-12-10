@@ -1,0 +1,1198 @@
+[
+ {
+  "key": "fill",
+  "value": {
+   "frames": 40,
+   "ms": 11.84099999954924,
+   "tracked": [
+    "ArmA",
+    "Prop",
+    "Follower",
+    "Cam",
+    "Skin"
+   ]
+  },
+  "note": ""
+ },
+ {
+  "key": "hidden scene gone after fill",
+  "value": true,
+  "note": ""
+ },
+ {
+  "key": "initial cache vs direct evaluation (scaled+rotated armature parented to animated empty, IK, constraints, drivers, NLA, 2nd armature, bone-parented prop, child-of, camera)",
+  "value": {
+   "max_bone_err": 0.0,
+   "worst_bones": {
+    "root": 0.0,
+    "upper": 0.0,
+    "lower": 0.0,
+    "hand": 0.0
+   },
+   "obj_err": {
+    "Prop": 0.0,
+    "Follower": 0.0,
+    "Cam": 0.0
+   },
+   "mesh_err": 0.0,
+   "stale_bones": {},
+   "stale_objs": {},
+   "stale_mesh_frames": []
+  },
+  "note": ""
+ },
+ {
+  "key": "01 key value edit (hand quaternion, frame 20)",
+  "value": {
+   "events": 3,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "hand"
+    ],
+    "n_dirty_bones": 1,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "02 key move 20->23 (hand)",
+  "value": {
+   "events": 6,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "hand"
+    ],
+    "n_dirty_bones": 1,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "03 key delete (hand, frame 23 = the moved key)",
+  "value": {
+   "events": 6,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "hand"
+    ],
+    "n_dirty_bones": 1,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "04 handle edit (upper, frame 20, aligned)",
+  "value": {
+   "events": 3,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "hand",
+     "lower",
+     "upper"
+    ],
+    "n_dirty_bones": 3,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "05 interpolation change only (hand key 10 -> constant)",
+  "value": {
+   "events": 6,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "hand"
+    ],
+    "n_dirty_bones": 1,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": "documented as not seen"
+ },
+ {
+  "key": "05b interpolation bezier->linear on upper (all keys)",
+  "value": {
+   "events": 3,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "hand",
+     "lower",
+     "upper"
+    ],
+    "n_dirty_bones": 3,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "06 extrapolation change + last key moved",
+  "value": {
+   "events": 4,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "cprop",
+     "cr_dst",
+     "cr_src",
+     "cyc",
+     "drv",
+     "drv2",
+     "hand",
+     "ik_tgt",
+     "inf",
+     "locked",
+     "lower",
+     "nlab"
+    ],
+    "n_dirty_bones": 18,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "07 object key edit on the armature object (rotation z)",
+  "value": {
+   "events": 3,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "cprop",
+     "cr_dst",
+     "cr_src",
+     "cyc",
+     "drv",
+     "drv2",
+     "hand",
+     "ik_tgt",
+     "inf",
+     "locked",
+     "lower",
+     "nlab"
+    ],
+    "n_dirty_bones": 18,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "08 key edit on the armature's PARENT empty (not tracked)",
+  "value": {
+   "events": 3,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "cprop",
+     "cr_dst",
+     "cr_src",
+     "cyc",
+     "drv",
+     "drv2",
+     "hand",
+     "ik_tgt",
+     "inf",
+     "locked",
+     "lower",
+     "nlab"
+    ],
+    "n_dirty_bones": 18,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "09 constraint influence key (Copy Location on inf)",
+  "value": {
+   "events": 3,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "inf"
+    ],
+    "n_dirty_bones": 1,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "10 NLA strip moved by 6 frames",
+  "value": {
+   "events": 4,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "cprop",
+     "cr_dst",
+     "cr_src",
+     "cyc",
+     "drv",
+     "drv2",
+     "hand",
+     "ik_tgt",
+     "inf",
+     "locked",
+     "lower",
+     "nlab"
+    ],
+    "n_dirty_bones": 18,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": "documented as not built"
+ },
+ {
+  "key": "10b key edit inside the NLA strip's action",
+  "value": {
+   "events": 4,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "cprop",
+     "cr_dst",
+     "cr_src",
+     "cyc",
+     "drv",
+     "drv2",
+     "hand",
+     "ik_tgt",
+     "inf",
+     "locked",
+     "lower",
+     "nlab"
+    ],
+    "n_dirty_bones": 18,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "11 IK target key edit",
+  "value": {
+   "events": 3,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "hand",
+     "ik_tgt",
+     "lower",
+     "upper"
+    ],
+    "n_dirty_bones": 4,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "12 driver input (TRANSFORMS var) key edit",
+  "value": {
+   "events": 4,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "drv",
+     "src"
+    ],
+    "n_dirty_bones": 2,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "13 driver input (SINGLE_PROP var on a bone channel) key edit",
+  "value": {
+   "events": 4,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "drv2",
+     "inf",
+     "src2"
+    ],
+    "n_dirty_bones": 3,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "14 driver input: unkeyed custom property",
+  "value": {
+   "events": 3,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "cprop"
+    ],
+    "n_dirty_bones": 1,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": "documented: use Refresh"
+ },
+ {
+  "key": "15 second armature (Copy Rotation target) key edit",
+  "value": {
+   "events": 3,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "cprop",
+     "cr_dst",
+     "cr_src",
+     "cyc",
+     "drv",
+     "drv2",
+     "hand",
+     "ik_tgt",
+     "inf",
+     "locked",
+     "lower",
+     "nlab"
+    ],
+    "n_dirty_bones": 18,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "16 Child Of target empty key edit (Follower object path)",
+  "value": {
+   "events": 1,
+   "dirty": {
+    "dirty_frames": null,
+    "dirty_bones": [],
+    "n_dirty_bones": 0,
+    "obj_dirty": {
+     "Prop": 0,
+     "Follower": 40,
+     "Cam": 0
+    },
+    "mesh_dirty": []
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "17 Cycles f-curve modifier: middle key edit",
+  "value": {
+   "events": 3,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "cyc"
+    ],
+    "n_dirty_bones": 1,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "18 unkeyed scale on the bone a prop is parented to",
+  "value": {
+   "events": 3,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "hand"
+    ],
+    "n_dirty_bones": 1,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "19 f-curve mute",
+  "value": {
+   "events": 3,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "hand",
+     "lower",
+     "upper"
+    ],
+    "n_dirty_bones": 3,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "20 f-curve Noise modifier added",
+  "value": {
+   "events": 3,
+   "dirty": {
+    "dirty_frames": [
+     1,
+     40,
+     40
+    ],
+    "dirty_bones": [
+     "hand",
+     "lower",
+     "upper"
+    ],
+    "n_dirty_bones": 3,
+    "obj_dirty": {
+     "Prop": 40,
+     "Follower": 0,
+     "Cam": 40
+    },
+    "mesh_dirty": [
+     5,
+     12,
+     20,
+     33
+    ]
+   },
+   "stale_before_refill": {
+    "bones": {},
+    "objs": {},
+    "mesh": []
+   },
+   "after_refill": {
+    "max_bone_err": 0.0,
+    "worst": {
+     "root": 0.0,
+     "upper": 0.0,
+     "lower": 0.0,
+     "hand": 0.0
+    },
+    "obj_err": {
+     "Prop": 0.0,
+     "Follower": 0.0,
+     "Cam": 0.0
+    },
+    "mesh_err": 0.0
+   }
+  },
+  "note": ""
+ },
+ {
+  "key": "hidden scenes at end",
+  "value": [
+   "Scene"
+  ],
+  "note": ""
+ }
+]

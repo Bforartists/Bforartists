@@ -1,0 +1,55 @@
+--- code/motion_view/mv_ops.py	2026-12-10 09:11:18.762041600 -0500
++++ review/code_patch/v1/code/motion_view/mv_ops.py	2026-12-10 09:38:36.520379100 -0500
+@@ -135,7 +135,7 @@
+     """Drag a point of a Motion View path: the pose at that key follows the mouse"""
+     bl_idname = "motion_view.path_drag"
+     bl_label = "Drag path point"
+-    bl_options = {'REGISTER', 'UNDO', 'BLOCKING', 'GRAB_CURSOR'}
++    bl_options = {'REGISTER', 'UNDO', 'BLOCKING'}      # REVIEW: no GRAB_CURSOR: the drag reads absolute coordinates, a wrapped cursor made the point jump
+ 
+     def invoke(self, context, event):
+         if not (RT.active and RT.cfg.paths_on) or context.region is None or context.region_data is None:
+@@ -157,6 +157,14 @@
+         if not self.s.movable():
+             self.report({'INFO'}, "This is the head of a connected bone: it follows its parent. Drag the tip path, or the parent's.")
+             return {'PASS_THROUGH'}
++        self.tb_ok = self.s.refusal(True) is None                           # REVIEW: refuse before any write (2-bone falls back to aim)
++        self.aim_why = self.s.refusal(False)
++        why = None if self.retime or (self.tb_ok and (cfg.two_bone or event.alt)) else self.aim_why
++        if why:
++            self.report({'INFO'}, "Motion View: cannot drag this point: " + why)
++            return {'CANCELLED'}
++        self.press = (event.mouse_region_x, event.mouse_region_y)           # REVIEW: drag threshold: nothing is written before a real drag
++        self.threshold = max(1, context.preferences.inputs.drag_threshold_mouse)
+         rv3d = context.region_data
+         self.vdir = np.array(rv3d.view_rotation @ Vector((0, 0, -1)), np.float32)
+         self.p0 = self.s.p0.copy()
+@@ -208,6 +216,8 @@
+             self._end(context)
+             return {'CANCELLED'}
+         if event.type == 'MOUSEMOVE':
++            if not self.moved and ((event.mouse_region_x - self.press[0]) ** 2 + (event.mouse_region_y - self.press[1]) ** 2) ** 0.5 <= self.threshold:
++                return {'RUNNING_MODAL'}                                    # REVIEW: a click with jitter inserts nothing
+             reg, rv3d = self.region, self.rv3d
+             co = (event.mouse_region_x, event.mouse_region_y)
+             ro = np.array(view3d_utils.region_2d_to_origin_3d(reg, rv3d, co))
+@@ -217,13 +227,18 @@
+             if self.retime:
+                 self._retime(context, event)
+             else:
+-                self.s.update(T, two_bone=bool(cfg.two_bone or event.alt))
++                tb = bool(cfg.two_bone or event.alt) and self.tb_ok           # REVIEW: Alt on a refused 2-bone chain stays a plain aim
++                if tb or not self.aim_why:                                    # REVIEW: Alt released on a refused aim: hold the 2-bone pose
++                    self.s.update(T, two_bone=tb)
+             self.moved = True
+             RT.drag_ms.append((time.perf_counter() - t0) * 1e3)
+             RT.drawer.paths.items.pop(self.s.spec.key, None)          # rebuilt at the next redraw from the refilled cache
+             RT.redraw()
+             self._tag_view(context)
+         elif event.type == 'LEFTMOUSE' and event.value == 'RELEASE':
++            if not self.moved:                                              # REVIEW: a click: no keys, no undo step
++                self._end(context)
++                return {'CANCELLED'}
+             self._finish(context)
+             return {'FINISHED'}
+         return {'RUNNING_MODAL'}

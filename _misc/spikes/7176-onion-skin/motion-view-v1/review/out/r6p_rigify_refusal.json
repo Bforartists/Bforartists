@@ -1,0 +1,73 @@
+[
+ {
+  "key": "refusal per control (frame 1)",
+  "value": {
+   "hand_ik.L": {
+    "HEAD": "OK",
+    "TIP": "OK",
+    "TIP+2bone": "OK"
+   },
+   "hand_ik.R": {
+    "HEAD": "OK",
+    "TIP": "OK",
+    "TIP+2bone": "OK"
+   },
+   "torso": {
+    "HEAD": "OK",
+    "TIP": "OK",
+    "TIP+2bone": "OK"
+   },
+   "hand_fk.L": {
+    "HEAD": "hand_fk.L has locked location channels",
+    "TIP": "OK",
+    "TIP+2bone": "MCH-hand_fk.L has locked rotation channels"
+   },
+   "forearm_fk.L": {
+    "HEAD": "not movable",
+    "TIP": "OK",
+    "TIP+2bone": "MCH-upper_arm_parent.L has locked rotation channels"
+   },
+   "upper_arm_fk.L": {
+    "HEAD": "OK",
+    "TIP": "OK",
+    "TIP+2bone": "MCH-upper_arm_parent.L has locked rotation channels"
+   },
+   "foot_ik.L": {
+    "HEAD": "OK",
+    "TIP": "OK",
+    "TIP+2bone": "OK"
+   },
+   "upper_arm_ik_target.L": {
+    "HEAD": "OK",
+    "TIP": "OK",
+    "TIP+2bone": "OK"
+   },
+   "chest": {
+    "HEAD": "OK",
+    "TIP": "OK",
+    "TIP+2bone": "MCH-torso.parent has the constraint 'SWITCH_PARENT': the key would be overridden"
+   },
+   "hips": {
+    "HEAD": "OK",
+    "TIP": "OK",
+    "TIP+2bone": "MCH-torso.parent has the constraint 'SWITCH_PARENT': the key would be overridden"
+   },
+   "head": {
+    "HEAD": "OK",
+    "TIP": "OK",
+    "TIP+2bone": "MCH-ROT-head has the constraint 'Copy Rotation': the key would be overridden"
+   },
+   "neck": {
+    "HEAD": "OK",
+    "TIP": "OK",
+    "TIP+2bone": "MCH-ROT-neck has the constraint 'Copy Rotation': the key would be overridden"
+   },
+   "shoulder.L": {
+    "HEAD": "OK",
+    "TIP": "OK",
+    "TIP+2bone": "ORG-spine.003 has locked rotation channels"
+   }
+  },
+  "note": ""
+ }
+]

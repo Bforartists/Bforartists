@@ -1,0 +1,44 @@
+[
+ {
+  "key": "tentacle ghosts: distance of ghost vertices to the wall plane (min, median) m; wall bbox",
+  "value": {
+   "wall_min": [
+    1.5,
+    -1.1,
+    -0.15
+   ],
+   "wall_max": [
+    1.5,
+    1.4,
+    2.35
+   ],
+   "ghost_min": [
+    -0.054999999701976776,
+    -0.28200000524520874,
+    0.828000009059906
+   ],
+   "ghost_max": [
+    1.649999976158142,
+    0.1599999964237213,
+    1.1109999418258667
+   ]
+  },
+  "note": ""
+ },
+ {
+  "key": "tentacle scene: ghost pixels kept when the Wall is drawn (add-on bias 0.0006)",
+  "value": {
+   "front ortho (clip +-500)": {
+    "ghost_px_no_wall": 2054,
+    "ghost_px_with_wall": 2054,
+    "share": 1.0
+   },
+   "persp 6 m, clip 0.01": {
+    "ghost_px_no_wall": 1245,
+    "ghost_px_with_wall": 589,
+    "share": 0.473
+   }
+  },
+  "note": ""
+ }
+]

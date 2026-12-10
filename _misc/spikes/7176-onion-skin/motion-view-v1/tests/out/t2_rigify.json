@@ -1,0 +1,30 @@
+{
+ "kind": "rigify",
+ "bone": "hand_ik.L",
+ "results": {
+  "value_edit": {
+   "true_changed": 21,
+   "dirty": 25,
+   "refill_frames": 25,
+   "refill_ms": 20.22219999344088,
+   "bones_dirty": 25,
+   "events": 1
+  },
+  "key_insert": {
+   "true_changed": 10,
+   "dirty": 19,
+   "refill_frames": 19,
+   "refill_ms": 24.386400007642806,
+   "bones_dirty": 25,
+   "events": 1
+  },
+  "key_delete": {
+   "true_changed": 10,
+   "dirty": 19,
+   "refill_frames": 19,
+   "refill_ms": 18.389300006674603,
+   "bones_dirty": 25,
+   "events": 1
+  }
+ }
+}

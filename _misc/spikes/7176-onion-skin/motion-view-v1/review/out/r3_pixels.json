@@ -1,0 +1,515 @@
+[
+ {
+  "key": "ghost frames (frame, side, rank, n)",
+  "value": [
+   [
+    11,
+    -1,
+    0,
+    3
+   ],
+   [
+    7,
+    -1,
+    1,
+    3
+   ],
+   [
+    4,
+    -1,
+    2,
+    3
+   ],
+   [
+    21,
+    1,
+    0,
+    3
+   ],
+   [
+    25,
+    1,
+    1,
+    3
+   ],
+   [
+    29,
+    1,
+    2,
+    3
+   ]
+  ],
+  "note": ""
+ },
+ {
+  "key": "ghost shader compiled (not the flat fallback)",
+  "value": true,
+  "note": "<GPUShader object at 0x00000224F60E1EB0> None"
+ },
+ {
+  "key": "ghosts: projected vertex box vs pixel box, colour side, alpha measured vs ghost_color()",
+  "value": [
+   {
+    "frame": 11,
+    "side": -1,
+    "expected_alpha": 0.45,
+    "measured_alpha": 0.4487,
+    "shade": 0.749,
+    "proj_box_px": [
+     535.7,
+     605.2,
+     290.4,
+     429.6
+    ],
+    "pixel_box_px": [
+     536,
+     604,
+     291,
+     430
+    ],
+    "hue_ok": true
+   },
+   {
+    "frame": 7,
+    "side": -1,
+    "expected_alpha": 0.315,
+    "measured_alpha": 0.3095,
+    "shade": 0.739,
+    "proj_box_px": [
+     396.5,
+     466.1,
+     290.4,
+     429.6
+    ],
+    "pixel_box_px": [
+     397,
+     465,
+     291,
+     430
+    ],
+    "hue_ok": true
+   },
+   {
+    "frame": 4,
+    "side": -1,
+    "expected_alpha": 0.18,
+    "measured_alpha": 0.1758,
+    "shade": 0.763,
+    "proj_box_px": [
+     257.4,
+     327.0,
+     290.4,
+     429.6
+    ],
+    "pixel_box_px": [
+     257,
+     326,
+     291,
+     430
+    ],
+    "hue_ok": true
+   },
+   {
+    "frame": 21,
+    "side": 1,
+    "expected_alpha": 0.45,
+    "measured_alpha": 0.4458,
+    "shade": 0.742,
+    "proj_box_px": [
+     813.9,
+     883.5,
+     290.4,
+     429.6
+    ],
+    "pixel_box_px": [
+     814,
+     882,
+     291,
+     430
+    ],
+    "hue_ok": true
+   },
+   {
+    "frame": 25,
+    "side": 1,
+    "expected_alpha": 0.315,
+    "measured_alpha": 0.3099,
+    "shade": 0.75,
+    "proj_box_px": [
+     953.0,
+     1022.6,
+     290.4,
+     429.6
+    ],
+    "pixel_box_px": [
+     953,
+     1022,
+     291,
+     430
+    ],
+    "hue_ok": true
+   },
+   {
+    "frame": 29,
+    "side": 1,
+    "expected_alpha": 0.18,
+    "measured_alpha": 0.1739,
+    "shade": 0.773,
+    "proj_box_px": [
+     1092.2,
+     1161.7,
+     290.4,
+     429.6
+    ],
+    "pixel_box_px": [
+     1092,
+     1161,
+     291,
+     430
+    ],
+    "hue_ok": true
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "depth: ghost behind an opaque wall is hidden (pixel == wall grey 0.4)",
+  "value": {
+   "rgb": [
+    0.4,
+    0.4,
+    0.4
+   ],
+   "hidden": true
+  },
+  "note": ""
+ },
+ {
+  "key": "depth: ghost in front of a wall is visible (pixel != wall grey)",
+  "value": {
+   "rgb": [
+    0.526,
+    0.413,
+    0.312
+   ],
+   "visible": true
+  },
+  "note": ""
+ },
+ {
+  "key": "depth bias: smallest gap (m) between a ghost surface and an opaque surface BEHIND it for the ghost to show (expected ~0)",
+  "value": [
+   {
+    "dist": 5,
+    "near": 0.01,
+    "far": 1000,
+    "persp": true,
+    "ghost_visible_when_wall_is_this_far_behind_its_front": [
+     [
+      0.005,
+      false
+     ],
+     [
+      0.02,
+      false
+     ],
+     [
+      0.05,
+      false
+     ],
+     [
+      0.1,
+      false
+     ],
+     [
+      0.2,
+      false
+     ],
+     [
+      0.4,
+      false
+     ],
+     [
+      0.8,
+      true
+     ],
+     [
+      1.6,
+      true
+     ],
+     [
+      3.2,
+      true
+     ]
+    ],
+    "min_gap_visible_m": 0.8
+   },
+   {
+    "dist": 10,
+    "near": 0.01,
+    "far": 1000,
+    "persp": true,
+    "ghost_visible_when_wall_is_this_far_behind_its_front": [
+     [
+      0.005,
+      false
+     ],
+     [
+      0.02,
+      false
+     ],
+     [
+      0.05,
+      false
+     ],
+     [
+      0.1,
+      false
+     ],
+     [
+      0.2,
+      false
+     ],
+     [
+      0.4,
+      false
+     ],
+     [
+      0.8,
+      false
+     ],
+     [
+      1.6,
+      false
+     ],
+     [
+      3.2,
+      false
+     ]
+    ],
+    "min_gap_visible_m": null
+   },
+   {
+    "dist": 5,
+    "near": 0.1,
+    "far": 1000,
+    "persp": true,
+    "ghost_visible_when_wall_is_this_far_behind_its_front": [
+     [
+      0.005,
+      false
+     ],
+     [
+      0.02,
+      false
+     ],
+     [
+      0.05,
+      false
+     ],
+     [
+      0.1,
+      true
+     ],
+     [
+      0.2,
+      true
+     ],
+     [
+      0.4,
+      true
+     ],
+     [
+      0.8,
+      true
+     ],
+     [
+      1.6,
+      true
+     ],
+     [
+      3.2,
+      true
+     ]
+    ],
+    "min_gap_visible_m": 0.1
+   },
+   {
+    "dist": 20,
+    "near": 0.01,
+    "far": 1000,
+    "persp": true,
+    "ghost_visible_when_wall_is_this_far_behind_its_front": [
+     [
+      0.005,
+      false
+     ],
+     [
+      0.02,
+      false
+     ],
+     [
+      0.05,
+      false
+     ],
+     [
+      0.1,
+      false
+     ],
+     [
+      0.2,
+      false
+     ],
+     [
+      0.4,
+      false
+     ],
+     [
+      0.8,
+      false
+     ],
+     [
+      1.6,
+      false
+     ],
+     [
+      3.2,
+      false
+     ]
+    ],
+    "min_gap_visible_m": null
+   },
+   {
+    "dist": 5,
+    "near": -1000,
+    "far": 1000,
+    "persp": false,
+    "ghost_visible_when_wall_is_this_far_behind_its_front": [
+     [
+      0.005,
+      false
+     ],
+     [
+      0.02,
+      false
+     ],
+     [
+      0.05,
+      false
+     ],
+     [
+      0.1,
+      false
+     ],
+     [
+      0.2,
+      false
+     ],
+     [
+      0.4,
+      false
+     ],
+     [
+      0.8,
+      true
+     ],
+     [
+      1.6,
+      true
+     ],
+     [
+      3.2,
+      true
+     ]
+    ],
+    "min_gap_visible_m": 0.8
+   }
+  ],
+  "note": ""
+ },
+ {
+  "key": "GPU state before / after view_cb (blend, depth test, depth mask, line width, viewport)",
+  "value": {
+   "before": [
+    "ADDITIVE",
+    "LESS",
+    false,
+    3.0,
+    [
+     10,
+     10,
+     600,
+     400
+    ]
+   ],
+   "after": [
+    "NONE",
+    "NONE",
+    true,
+    1.0,
+    [
+     10,
+     10,
+     600,
+     400
+    ]
+   ],
+   "err": null
+  },
+  "note": ""
+ },
+ {
+  "key": "two views alternating: path rebuilds per 20 redraws / ms per refresh (one view: rebuilds / ms)",
+  "value": {
+   "alternating": [
+    40,
+    0.734
+   ],
+   "one_view": [
+    0,
+    0.008
+   ],
+   "paths": 2
+  },
+  "note": ""
+ },
+ {
+  "key": "ortho tick half-length in px (intended ~5) at view distance 2 m",
+  "value": 10.0,
+  "note": ""
+ },
+ {
+  "key": "ortho tick half-length in px (intended ~5) at view distance 10 m",
+  "value": 50.0,
+  "note": ""
+ },
+ {
+  "key": "ortho tick half-length in px (intended ~5) at view distance 40 m",
+  "value": 200.0,
+  "note": ""
+ },
+ {
+  "key": "persp tick half-length in px (intended ~5) at 2 m",
+  "value": 5.0,
+  "note": ""
+ },
+ {
+  "key": "persp tick half-length in px (intended ~5) at 10 m",
+  "value": 5.0,
+  "note": ""
+ },
+ {
+  "key": "persp tick half-length in px (intended ~5) at 40 m",
+  "value": 5.0,
+  "note": ""
+ },
+ {
+  "key": "ui scale: path point/key size and line width are raw px (no prefs.system.ui_scale); hit thresholds 16/10 px fixed",
+  "value": {
+   "point_size": 4.0,
+   "key_size": 9.0,
+   "ui_scale": 0.0
+  },
+  "note": ""
+ }
+]
