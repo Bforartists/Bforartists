@@ -20,6 +20,7 @@
 
 #include "UI_interface.hh"
 #include "UI_interface_layout.hh"
+#include "interface_templates_intern.hh" /* BFA - Tear-Off Menu/Panel: instanced stacks. */
 
 namespace blender::ui {
 
@@ -32,8 +33,19 @@ static void shaderfx_panel_id(void *fx_v, char *r_idname)
   BKE_shaderfxType_panel_id(ShaderFxType(fx->type), r_idname);
 }
 
-void template_shader_fx(Layout * /*layout*/, bContext *C)
+void template_shader_fx(Layout *layout, bContext *C)
 {
+  /* BFA - Tear-Off Menu/Panel: a tear-off draws the entries itself, the region's panels are the
+   * editor's. */
+  if (instanced_stack_is_inline(layout)) {
+    Object *ob = ed::object::context_active_object(C);
+    instanced_stack_draw_list<ShaderFxData>(
+        C, layout, ob ? &ob->shader_fx : nullptr, shaderfx_panel_id, [&](ShaderFxData &fx) {
+          return RNA_pointer_create_discrete(&ob->id, RNA_ShaderFx, &fx);
+        });
+    return;
+  }
+
   ARegion *region = CTX_wm_region(C);
   Object *ob = ed::object::context_active_object(C);
   ListBaseT<ShaderFxData> *shaderfx = &ob->shader_fx;
@@ -76,6 +88,8 @@ void template_shader_fx(Layout * /*layout*/, bContext *C)
       panel = panel->next;
     }
   }
+  /* BFA - Tear-Off Menu/Panel: an entry's header tears off the stack, which is this panel. */
+  instanced_stack_holder_stamp(layout, region);
 }
 
 }  // namespace blender::ui

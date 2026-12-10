@@ -157070,6 +157070,14 @@ msgid "Clean Up"
 msgstr "Limpeza"
 
 # BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Destacar painel"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Destacar pilha"
+
+# BFA - machine translated, please review
 msgid "Show the key maps that are in no other entry of the tree"
 msgstr "Mostrar os mapas de teclas que não estão em nenhuma outra entrada da árvore"
 

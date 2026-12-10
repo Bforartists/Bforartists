@@ -42,6 +42,7 @@ enum class BLFWrapMode : int;
 struct Depsgraph;
 struct EnumPropertyItem;
 struct FileSelectParams;
+struct FModifier;
 struct ID;
 struct IDProperty;
 struct ImBuf;
@@ -2454,6 +2455,23 @@ void panels_free_instanced(const bContext *C, ARegion *region);
 void list_panel_unique_str(Panel *panel, char *r_name);
 
 using ListPanelIDFromDataFunc = void (*)(void *data_link, char *r_idname);
+
+/**
+ * BFA - Tear-Off Menu/Panel: stacks of instanced panels (modifiers, constraints, ...) in a
+ * tear-off, for code that makes the panels of a stack itself, as the templates do. Whether the
+ * layout belongs to a tear-off, in which case the panels of the region are the editor's and the
+ * entries are drawn into the layout.
+ */
+bool instanced_stack_is_inline(const Layout *layout);
+/** BFA - Tear-Off Menu/Panel: let the instanced panels of \a region tear off the stack of \a
+ * layout. */
+void instanced_stack_holder_stamp(const Layout *layout, ARegion *region);
+/** BFA - Tear-Off Menu/Panel: the F-curve modifiers, drawn into a tear-off. */
+void instanced_stack_draw_fmodifiers(bContext *C,
+                                     Layout *layout,
+                                     ID *owner_id,
+                                     ListBaseT<FModifier> *fmodifiers,
+                                     ListPanelIDFromDataFunc panel_id_func);
 /**
  * Check if the instanced panels in the region's panels correspond to the list of data the panels
  * represent. Returns false if the panels have been reordered or if the types from the list data

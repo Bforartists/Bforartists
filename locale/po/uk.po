@@ -104159,6 +104159,14 @@ msgid "Clean Up"
 msgstr "Вичищення"
 
 # BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Відокремити панель"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Відокремити стек"
+
+# BFA - machine translated, please review
 msgid "Show the key maps that are in no other entry of the tree"
 msgstr "Показувати мапи клавіш, яких немає в жодному іншому записі дерева"
 

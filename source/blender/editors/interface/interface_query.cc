@@ -763,6 +763,11 @@ bool tear_off_scrollbar_calc(const PopupBlockHandle *handle,
      * edge of its fields. */
     width = std::min(width, block->bounds / block->aspect - pad);
   }
+  /* BFA - Tear-Off Menu/Panel: the boxes of a stack end this far in from the edge, and the bar
+   * must not sit under them, nor they under it. */
+  if (!block->tear_off_stack.is_empty()) {
+    width = std::min(width, float(tear_off_stack_margin_x()) / block->aspect - pad);
+  }
   r_track->xmax = block->rect.xmax - pad;
   r_track->xmin = r_track->xmax - width;
   r_track->ymin = block->rect.ymin + 2.0f * pad;

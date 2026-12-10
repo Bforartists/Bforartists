@@ -15,6 +15,7 @@ class ShaderFxButtonsPanel:
 class DATA_PT_shader_fx(ShaderFxButtonsPanel, Panel):
     bl_label = "Effects"
     bl_options = {'HIDE_HEADER'}
+    bl_ui_units_x = 16  # BFA - Tear-Off Menu/Panel: room for an entry's header buttons.
 
     def draw(self, _context):
         layout = self.layout

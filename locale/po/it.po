@@ -85306,6 +85306,14 @@ msgid "Clean Up"
 msgstr "Ripulisci"
 
 # BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Stacca pannello"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Stacca pila"
+
+# BFA - machine translated, please review
 msgid "Show the key maps that are in no other entry of the tree"
 msgstr "Mostra le mappe tasti che non sono in nessun'altra voce dell'albero"
 

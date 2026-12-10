@@ -5291,7 +5291,10 @@ PanelLayout Layout::panel_prop(const bContext *C,
         }
       }
     }
-    if (!is_popup || inside_layout_panel) {
+    /* BFA - Tear-Off Menu/Panel: the headers of an entry of a stack and of its sub-panel types,
+     * see #instanced_stack_draw. */
+    const bool stack_panel = block->tear_off_stack_panel_next;
+    if ((!is_popup || inside_layout_panel) && !stack_panel) {
       uiDefBut(this->block(),
                ButtonType::Sepr,
                "",
@@ -5306,7 +5309,15 @@ PanelLayout Layout::panel_prop(const bContext *C,
     }
     const int icon = is_open ? ICON_DOWNARROW_HLT : ICON_RIGHTARROW;
     const int icon_width = (UI_UNIT_X * 0.9) + 1.1f * UI_SCALE_FAC;
-    uiDefIconTextBut(block, ButtonType::Label, icon, "", 0, 0, icon_width, UI_UNIT_Y, nullptr, "");
+    if (stack_panel) {
+      /* BFA - Tear-Off Menu/Panel: a region draws the arrow of its panels over the header, and so
+       * does #draw_tear_off_stack_backdrop. Here is the room for it only. */
+      tear_off_space_x_add(row, tear_off_stack_arrow_room(inside_layout_panel));
+    }
+    else {
+      uiDefIconTextBut(
+          block, ButtonType::Label, icon, "", 0, 0, icon_width, UI_UNIT_Y, nullptr, "");
+    }
 
     panel_layout.header = row;
   }
@@ -6732,7 +6743,9 @@ void menutype_draw(bContext *C, MenuType *mt, Layout *layout)
   CTX_store_set(C, previous_context_store);
 }
 
-static bool layout_has_panel_label(const Layout *layout, const PanelType *pt)
+/* BFA - Tear-Off Menu/Panel: not static, #instanced_stack_draw draws the headers of stack entries
+ * the way #paneltype_draw_impl does and needs the same check. */
+bool layout_has_panel_label(const Layout *layout, const PanelType *pt)
 {
   for (Item *subitem : layout->items()) {
     if (subitem->type() == ItemType::Button) {
@@ -6851,6 +6864,44 @@ static bool tear_off_panel_available(const bContext *C,
   return true;
 }
 
+/* BFA - Tear-Off Menu/Panel: the layout the draw function of a panel gets in a tear-off, see the
+ * use in #paneltype_draw_impl. */
+Layout *tear_off_body_layout_add(Layout *body)
+{
+  Layout *draw_layout = MEM_new<LayoutColumn>(__func__, ItemType::LayoutTearOffBody, nullptr);
+  LayoutInternal::init_from_parent(draw_layout, body, false);
+  /* Keep the spacing of `body`, because a plain column uses buttonspacey. */
+  LayoutInternal::layout_space_set(draw_layout, LayoutInternal::layout_space_get(body));
+  block_layout_set_current(body->block(), draw_layout);
+  return draw_layout;
+}
+
+/* BFA - Tear-Off Menu/Panel: a column that has no space between its items, for the entries of a
+ * stack. The ones of the layout it is in would be added after every spacer and header. */
+Layout *tear_off_stack_column_add(Layout *layout)
+{
+  Layout *litem = MEM_new<LayoutColumn>(__func__, nullptr);
+  LayoutInternal::init_from_parent(litem, layout, false);
+  LayoutInternal::layout_space_set(litem, 0);
+  block_layout_set_current(layout->block(), litem);
+  return litem;
+}
+
+/* BFA - Tear-Off Menu/Panel: a column in \a body, in from the box of the entry by what a region's
+ * panel has between its edge and its rows. The popup has its own margin, which counts. */
+Layout *tear_off_stack_indent_add(Layout *body)
+{
+  const int inset = std::max(
+      tear_off_stack_margin_x() + style_get_dpi()->panelspace - U.widget_unit / 2, 0);
+  Layout &row = body->row(true);
+  tear_off_space_add(&row, inset);
+  Layout &column = row.column(false);
+  /* The rows keep the space they have between them in the body. */
+  LayoutInternal::layout_space_set(&column, LayoutInternal::layout_space_get(body));
+  tear_off_space_add(&row, inset);
+  return &column;
+}
+
 static void paneltype_draw_impl(bContext *C, PanelType *pt, Layout *layout, bool show_header)
 {
   Block *block = layout->block();
@@ -6960,11 +7011,7 @@ static void paneltype_draw_impl(bContext *C, PanelType *pt, Layout *layout, bool
        * an expanded enum or a vector on it makes a row, and in a column it would stack. */
       Layout *draw_layout = body;
       if (block->handle && block->handle->is_tear_off) {
-        draw_layout = MEM_new<LayoutColumn>(__func__, ItemType::LayoutTearOffBody, nullptr);
-        LayoutInternal::init_from_parent(draw_layout, body, false);
-        /* Keep the spacing of `body`, because a plain column uses buttonspacey. */
-        LayoutInternal::layout_space_set(draw_layout, LayoutInternal::layout_space_get(body));
-        block_layout_set_current(block, draw_layout);
+        draw_layout = tear_off_body_layout_add(body);
       }
       panel->layout = draw_layout;
       pt->draw(C, panel);

@@ -167879,6 +167879,14 @@ msgid "Clean Up"
 msgstr "정리"
 
 # BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "패널 분리"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "스택 분리"
+
+# BFA - machine translated, please review
 msgid "Show the key maps that are in no other entry of the tree"
 msgstr "트리의 다른 어떤 항목에도 없는 키맵을 표시합니다"
 

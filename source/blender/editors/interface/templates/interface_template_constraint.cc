@@ -108,7 +108,8 @@ static void draw_constraint_header(Layout &layout, Object *ob, bConstraint *con)
 
   PointerRNA ptr = RNA_pointer_create_discrete(&ob->id, RNA_Constraint, con);
 
-  if (block->panel) {
+  /* BFA - Tear-Off Menu/Panel: the panel of a popup block is a dummy that has no layout. */
+  if (block->panel && block->panel->layout) {
     panel_context_pointer_set(block->panel, "constraint", &ptr);
   }
   else {
@@ -264,8 +265,37 @@ static void bone_constraint_panel_id(void *md_link, char *r_idname)
       MutableCStr(r_idname, BKE_ST_MAXNAME), CONSTRAINT_BONE_TYPE_PANEL_PREFIX, cti->struct_name);
 }
 
-void template_constraints(Layout * /*layout*/, bContext *C, bool use_bone_constraints)
+void template_constraints(Layout *layout, bContext *C, bool use_bone_constraints)
 {
+  /* BFA - Tear-Off Menu/Panel: a tear-off draws the entries itself, the region's panels are the
+   * editor's. */
+  if (instanced_stack_is_inline(layout)) {
+    Object *ob = ed::object::context_active_object(C);
+    instanced_stack_draw_list<bConstraint>(
+        C,
+        layout,
+        ob ? (use_bone_constraints ? ed::object::pose_constraint_list(C) : &ob->constraints) :
+             nullptr,
+        use_bone_constraints ? bone_constraint_panel_id : object_constraint_panel_id,
+        [&](bConstraint &con) {
+          return RNA_pointer_create_discrete(&ob->id, RNA_Constraint, &con);
+        },
+        /* Leave out what the region does: invalid/legacy and temporary (AutoIK, target-less IK)
+         * constraints. */
+        [](const bConstraint &con) {
+          return con.type != CONSTRAINT_TYPE_NULL &&
+                 !(con.type == CONSTRAINT_TYPE_KINEMATIC &&
+                   static_cast<const bKinematicConstraint *>(con.data)->flag & CONSTRAINT_IK_TEMP);
+        },
+        /* What the region sets on the panel type when it makes its first panel. */
+        [](PanelType &panel_type) {
+          panel_type.set_list_data_expand_flag = set_constraint_expand_flag;
+          panel_type.get_list_data_expand_flag = get_constraint_expand_flag;
+          panel_type.reorder = constraint_reorder;
+        });
+    return;
+  }
+
   ARegion *region = CTX_wm_region(C);
 
   Object *ob = ed::object::context_active_object(C);
@@ -346,6 +376,8 @@ void template_constraints(Layout * /*layout*/, bContext *C, bool use_bone_constr
       panel = panel->next;
     }
   }
+  /* BFA - Tear-Off Menu/Panel: an entry's header tears off the stack, which is this panel. */
+  instanced_stack_holder_stamp(layout, region);
 }
 
 #undef CONSTRAINT_TYPE_PANEL_PREFIX

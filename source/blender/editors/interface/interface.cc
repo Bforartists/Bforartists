@@ -2478,6 +2478,9 @@ static bool but_pixelrect_in_view(const ARegion *region, const rcti *rect)
 
 void block_draw(const bContext *C, Block *block)
 {
+  /* BFA - Tear-Off Menu/Panel: the entries of a stack follow a drag. */
+  tear_off_stack_drag_offsets_apply(block);
+
   uiStyle style = *style_get_dpi(); /* XXX pass on as arg */
 
   /* get menu region or area region */
@@ -2528,6 +2531,9 @@ void block_draw(const bContext *C, Block *block)
   else if (block->flag & BLOCK_POPOVER) {
     draw_popover_back(region, &style, block, &rect);
     draw_tear_off_panel_header_back(region, block); /* BFA - Tear-Off Menu/Panel */
+    /* BFA - Tear-Off Menu/Panel: the held entry of a stack is drawn last, over the others. */
+    draw_tear_off_stack_backdrop(
+        region, block, tear_off_stack_held(block) == -1 ? TearOffPass::All : TearOffPass::Others);
   }
   else if (block->flag & BLOCK_LOOP) {
     draw_menu_back(&style, block, &rect);
@@ -2541,6 +2547,9 @@ void block_draw(const bContext *C, Block *block)
                        panel_should_show_background(region, block->panel->type),
                        region->flag & RGN_FLAG_SEARCH_FILTER_ACTIVE);
   }
+  /* BFA - Tear-Off Menu/Panel: with an entry of a stack held, the others come first. */
+  const int held = tear_off_stack_held(block);
+  const TearOffPass pass = held == -1 ? TearOffPass::All : TearOffPass::Others;
   /* Shared layout panel backdrop style between redo region and popups. */
   if (block->panel && ELEM(region->regiontype, RGN_TYPE_HUD, RGN_TYPE_TEMPORARY)) {
     /* TODO: Add as theme color. */
@@ -2560,16 +2569,23 @@ void block_draw(const bContext *C, Block *block)
                   BLI_rcti_size_x(&content_px),
                   std::max(BLI_rcti_size_y(&content_px), 0));
     }
-    /* BFA - Tear-Off Menu/Panel: see the inset's comment. */
-    draw_layout_panels_backdrop(region,
-                                block->panel,
-                                radius,
-                                subpanel_backcolor,
-                                block_has_tear_off_panel_colors(block) ? U.pixelsize : 0.0f);
+    /* BFA - Tear-Off Menu/Panel: see the inset's comment. The outlines of a stack are drawn over
+     * the content, so its sub-panels reach the edge a region gives them. */
+    draw_layout_panels_backdrop(
+        region,
+        block->panel,
+        radius,
+        subpanel_backcolor,
+        (block_has_tear_off_panel_colors(block) && block->tear_off_stack.is_empty()) ?
+            U.pixelsize :
+            0.0f,
+        pass);
     if (sticky) {
       GPU_scissor(scissor[0], scissor[1], scissor[2], scissor[3]);
     }
   }
+  /* BFA - Tear-Off Menu/Panel: the arrows and grips of a stack, over its sub-panel backdrops. */
+  draw_tear_off_stack_marks(region, block, pass);
 
   /* BFA - Tear-Off Menu/Panel: in its own pass, flushed before the content's scissor applies. */
   if (sticky) {
@@ -2603,8 +2619,17 @@ void block_draw(const bContext *C, Block *block)
     GPU_scissor(
         rect.xmin, ymin, BLI_rcti_size_x(&rect), sticky ? std::max(ymax - ymin, 0) : ymax - ymin);
   }
+  /* BFA - Tear-Off Menu/Panel: the held entry of a stack is drawn over the rest, from its first
+   * button on. */
+  bool held_drawn = held == -1;
   /* widgets */
+  int but_index = -1;
   for (Button &but : block->buttons()) {
+    but_index++;
+    if (!held_drawn && tear_off_stack_button_is_held(block, but_index)) {
+      held_drawn = true;
+      tear_off_stack_draw_held_layer(region, block);
+    }
     if (but.flag & (UI_HIDDEN | UI_SCROLLED)) {
       continue;
     }
@@ -2642,6 +2667,9 @@ void block_draw(const bContext *C, Block *block)
     }
   }
 
+  if (!held_drawn) {
+    tear_off_stack_draw_held_layer(region, block);
+  }
   widgetbase_draw_cache_end();
   BLF_batch_draw_end();
   block_views_draw_overlays(region, block);
@@ -2650,6 +2678,7 @@ void block_draw(const bContext *C, Block *block)
   /* BFA - Tear-Off Menu/Panel: after the content, because a grip reaches into its edge. */
   if (block->handle && block->handle->is_tear_off && !block->handle->tear_off_collapsed) {
     draw_tear_off_edges(region, block);
+    draw_tear_off_stack_overlay(region, block, held == -1 ? TearOffPass::All : TearOffPass::Held);
   }
 
   /* restore matrix */

@@ -184442,6 +184442,14 @@ msgid "Clean Up"
 msgstr "Dọn Dẹp"
 
 # BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Tách bảng điều khiển"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Tách ngăn xếp"
+
+# BFA - machine translated, please review
 msgid "Show the key maps that are in no other entry of the tree"
 msgstr "Hiển thị các bản đồ phím không nằm trong mục nào khác của cây"
 

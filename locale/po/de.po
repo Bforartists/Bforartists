@@ -74317,6 +74317,14 @@ msgid "Clean Up"
 msgstr "Aufräumen"
 
 # BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Panel abtrennen"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Stapel abtrennen"
+
+# BFA - machine translated, please review
 msgid "Show the key maps that are in no other entry of the tree"
 msgstr "Die Tastenbelegungen anzeigen, die in keinem anderen Eintrag des Baums stehen"
 

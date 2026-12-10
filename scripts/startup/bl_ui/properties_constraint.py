@@ -27,6 +27,7 @@ class OBJECT_PT_constraints(ObjectConstraintPanel, Panel):
     bl_region_type = 'WINDOW'
     bl_label = "Object Constraints"
     bl_options = {'HIDE_HEADER'}
+    bl_ui_units_x = 16  # BFA - Tear-Off Menu/Panel: room for an entry's header buttons.
 
     def draw(self, _context):
         layout = self.layout
@@ -70,6 +71,7 @@ class BONE_PT_constraints(BoneConstraintPanel, Panel):
     bl_region_type = 'WINDOW'
     bl_label = "Bone Constraints"
     bl_options = {'HIDE_HEADER'}
+    bl_ui_units_x = 16  # BFA - Tear-Off Menu/Panel: room for an entry's header buttons.
 
     def draw(self, _context):
         layout = self.layout
