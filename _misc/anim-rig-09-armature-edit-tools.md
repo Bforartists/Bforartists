@@ -20,6 +20,7 @@ Companion documents:
 | 🧲 | **Attaching things** | Bone for Selected Objects, Quick Prop Attachment, Objects to Bones | Low to medium |
 | 🏃 | **Motion helpers** | Foot Placement on Path, Quick Jiggle, Quick Bone Cloth, physics from Geometry Nodes as an open question | Medium to high |
 | 🧹 | **Clean-up** | Remove Rig, Reset Stretch | Low |
+| 🌳 | **Rig from mesh** | Quick Rig from Mesh: centre lines by sphere packing, shrink-wrap collapse or voxel thinning, then chains | Medium to high |
 | 🎬 | **Playback** | Proxy Rig Maker (related, lives in `anim-rig-02-rigging-addon.md`) | Low priority |
 
 **The rule:** each tool does one setup, leaves ordinary bones, constraints and keys, and nothing else
@@ -121,7 +122,62 @@ Small operators that help while a rig is being adjusted and rebuilt. Each undoes
 | **Remove Rig** | Selects the armature, or a mesh bound to it, presses the button | The armature is gone, and the meshes are clean: no Armature modifier pointing to it, no vertex groups of its bones, no parent to it. The mesh stays where it was | Deleting the armature leaves the Armature modifier and every vertex group behind. Vertex Groups > Delete All and removing the modifier are separate steps per mesh | One click for all of it, on every mesh the rig deforms. Redo panel: keep vertex groups used by other modifiers, keep the rig description (`anim-rig-08`, "Remove description" does the opposite half). Handy before fitting a rig again | Low |
 | **Reset Stretch** | Selects the armature, presses the button | Every bone is back at its rest length and scale. Stretched limbs and squashed spines snap back | Pose > Clear Transform > Scale works on the selected bones only. A Stretch To constraint has its own Reset Original Length button, one constraint at a time | All bones at once, hidden collections included: clear scale, reset every Stretch To rest length, and the same for IK stretch *(to check which stretch settings need a reset)*. Redo panel: selected only, keep keyed scale | Low |
 
-### 2.5 🎬 Playback
+### 2.5 🌳 Rig from mesh
+
+**Quick Rig from Mesh**: select any mesh, press the button, get a chain rig that follows its shape.
+For things that match no template: tree branches, tentacles, roots, cables, pipes, a scarf, a coral.
+The goal is a rig the puppet tools can pull on right away, not a finished character rig. Characters
+with a known body plan keep using template fitting and the kit (`anim-rig-02` section 3.5).
+
+**What the artist does and sees**
+
+1. Select the mesh, press Quick Rig from Mesh. Markers appear inside the mesh along its centre lines,
+   joined into chains, with a confidence colour. Nothing is built yet.
+2. Turn the detail: a slider for bone density and one for the shortest branch kept. Twigs vanish and
+   return as the sliders move. Drag a marker to correct a joint, or draw a stroke to add a chain.
+3. Press Build. Plain FK bone chains, one per branch, parented at the forks. Automatic weights, guided
+   by the chains so a branch does not grab its neighbour. The rig description is written, so the
+   puppet tools (pins, full body solver) work on it at once.
+
+**Three ways to find the centre lines**
+
+| Method | Picture in words | Good at | Weak at | Cost |
+|---|---|---|---|---|
+| **Ray-cast sphere packing** | Shoot rays inward from the surface; where opposite hits meet, the midpoint is a centre with a radius. Pack spheres along those centres and join neighbours into a graph | Clean tubes: branches, limbs, cables. Gives a thickness per joint for free, so bone size and weight falloff follow it | Flat or boxy shapes: a leaf or a plank has no clear centre line. Needs a step to turn the graph into a tree | Medium |
+| **Shrink-wrap collapse** (mesh contraction) | Smooth and shrink a copy of the mesh until it collapses to its centre lines, then read the lines back. The published method is Laplacian contraction (Au and others, 2008); mean curvature skeletons (2012) are the robust successor *(implementation and licence to check)* | Organic shapes with many branches, a tree in one mesh. Robust to noise | Slow on dense meshes, and loops (a handle, a torus) stay loops. A decimated copy first helps | Medium to high |
+| **Voxel thinning** | Voxelise the mesh (the Remesh modifier does this), peel voxels from the outside until a one-voxel wide line remains, trace the line | Messy input: overlapping branches, several mesh pieces, open edges. The most forgiving | Blocky at low resolution, slow at high. Thin parts can break into pieces | Medium |
+
+Pick one method as "Auto" and let the others be options in the redo panel. Sphere packing first,
+because it also gives the radius, which the kit's centre of thickness already computes for one ray
+(`anim-rig-02` section 3.5, level 1). Mesh contraction second, for one-mesh trees.
+
+**From centre lines to a rig, the same steps for every method**
+
+```
+mesh  ->  centre points with radius  ->  graph  ->  tree (loops cut, twigs below the
+threshold removed)  ->  chains, one per branch, split at forks  ->  bones (count from
+density, roll from the surface)  ->  guided automatic weights  ->  rig description
+```
+
+Shortcuts: a tree made from curves (the Sapling add-on, a curve object) skips the analysis and goes
+through Curve to Bones. A stroke from the artist goes through Draw Bone Chain. All three end in the
+same chains step, so they share one builder.
+
+**What exists in Blender today**
+
+Nothing finds centre lines. The Skin modifier does the opposite (bones to mesh). Remesh gives voxels,
+Laplacian Smooth gives a shrinking mesh, automatic weights give weights. Community add-ons for
+skeleton extraction are *to check*. The learned route (UniRig, RigNet) is in `anim-rig-04` part A,
+as an opt-in download, and can feed the same markers step later.
+
+**Done when:** a tree with twenty branches in one mesh gets a chain rig in one click, the puppet can
+pull a branch tip with a pin and the trunk follows, and the sliders remove or keep twigs without a rebuild.
+
+**Risks:** flat shapes, loops, and meshes with inside geometry (leaves inside a canopy) confuse every
+method; the preview with markers is what keeps the result correctable. Research cost is real, so this
+starts as a prototype on the test characters and a few trees before any promise.
+
+### 2.6 🎬 Playback
 
 | Tool | Note |
 |---|---|
@@ -136,6 +192,8 @@ The tools sit in the native menus, grouped by what they do. Names are suggestion
 | Armature (Edit Mode)                        |
 |   Transform, Mirror, Snap ...               |
 |   -----------------------------------       |
+|   Rig                                       |
+|     [icon] Quick Rig from Mesh              |
 |   Chains                                    |
 |     [icon] Bounding Bone                    |
 |     [icon] Quick Bendy Bone                 |
@@ -185,6 +243,7 @@ Checkboxes in the redo panel float left. Panel titles stay plain text.
 | Foot Placement on Path | Medium | High | No | Add-on prototype |
 | Remove Rig | High while fitting and rebuilding rigs | Low | Yes | C++ straight away, or in the rigging addon next to Build and Rebuild |
 | Reset Stretch | Medium: fixes a common mess in one click | Low | Yes | C++ straight away |
+| Quick Rig from Mesh | High: rigs the things no template fits, ready for the puppet | High | No, after the chain tools it builds on | Add-on prototype first, on the test characters and a few trees |
 | Proxy Rig Maker | Low until measured | Low | No | See `anim-rig-02-rigging-addon.md` |
 
 **Suggested first batch:** Bone for Selected Objects, Quick Prop Attachment and Quick Bendy Bone, plus the
@@ -199,6 +258,8 @@ still being chosen start as a temporary prototype in `bfa_rigging` and move to C
 - Which of these belong in Tier 5, which in an earlier tier, or in a tier of their own? Nothing is placed yet.
 - Draw Bone Chain and Curve to Bones: one tool with two inputs, or two tools?
 - Draw Bone Chain: does the wheel set the bone count, or the bone length? Both are useful; the gizmo could offer the other.
+- Quick Rig from Mesh: which method is "Auto"? Sphere packing is proposed; decide after a prototype on three trees and a tentacle.
+- Quick Rig from Mesh: should the preview markers be the same markers the kit uses, so a found skeleton can be turned into kit parts later?
 - Can Geometry Nodes read and write bones well enough to carry jiggle or cloth? Not checked.
 - For Quick Jiggle: a native cloth stand-in, a simple spring we write, or the community approach? The result must be baked to keys in every case.
 - How does a tool choose the detail level (Low, Mid, High) of the bones it creates? As an option, from the rig description, or always Mid?
