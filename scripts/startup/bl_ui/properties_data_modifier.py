@@ -90,6 +90,7 @@ class DATA_MT_modifiers_special(Menu):
 
 class DATA_PT_modifiers(ModifierButtonsPanel, Panel):
     bl_label = "Modifiers"
+    bl_ui_units_x = 16  # BFA - Tear-Off Menu/Panel: room for an entry's header buttons.
 
     @classmethod
     def poll(cls, context):

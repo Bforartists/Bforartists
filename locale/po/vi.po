@@ -184440,3 +184440,11 @@ msgstr "Xóa/Loại Bỏ\nShift + nhấp để đặt số người dùng về k
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "Dọn Dẹp"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Tách bảng điều khiển"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Tách ngăn xếp"

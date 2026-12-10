@@ -157068,3 +157068,11 @@ msgstr "Remover\nShift + clique para definir os utilizadores a zero, os dados n√
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "Limpeza"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Destacar painel"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Destacar pilha"

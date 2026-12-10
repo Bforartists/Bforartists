@@ -184410,3 +184410,11 @@ msgstr "Eliminar\nShift + clic para poner los usuarios a cero, los datos no se g
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "Limpiar"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Separar panel"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Separar pila"

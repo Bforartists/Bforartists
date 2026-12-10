@@ -11479,6 +11479,14 @@ static void menu_scroll_apply_offset_y(ARegion *region, Block *block, float dy)
   ED_region_tag_redraw(region);
 }
 
+/* BFA - Tear-Off Menu/Panel: see the declaration. */
+void tear_off_scroll_by(ARegion *region, Block *block, const float dy)
+{
+  if (dy != 0.0f) {
+    menu_scroll_apply_offset_y(region, block, dy);
+  }
+}
+
 /** Scroll to activated button. */
 static bool menu_scroll_to_but(ARegion *region, Block *block, Button *but_target)
 {
@@ -13051,7 +13059,14 @@ static int handle_menus_recursive(bContext *C,
           }
         }
         LayoutPanelHeader *header = layout_panel_header_under_mouse(*block.panel, my);
-        if (header) {
+        /* BFA - Tear-Off Menu/Panel: the header of an entry of a stack can be dragged to move the
+         * entry, so a press waits for a click or a drag instead of opening or closing at once. */
+        if (header && menu->is_tear_off &&
+            tear_off_stack_header_press(C, menu, &block, header, event))
+        {
+          retval = WM_UI_HANDLER_BREAK;
+        }
+        else if (header) {
           ED_region_tag_redraw(menu->region);
           ED_region_tag_refresh_ui(menu->region);
           ARegion *prev_region_popup = CTX_wm_region_popup(C);
@@ -14841,6 +14856,7 @@ void tear_off_handlers_area_exit(wmWindow *win, const ScrArea *area)
 void tear_off_handlers_region_exit(wmWindow *win, const ARegion *region)
 {
   panel_tear_off_gesture_region_exit(win, region);
+  tear_off_stack_drag_region_exit(win, region);
   for (wmEventHandler &handler_base : win->runtime->modalhandlers) {
     if (handler_base.type != WM_HANDLER_TYPE_UI || bool(handler_base.flag & WM_HANDLER_DO_FREE)) {
       continue;

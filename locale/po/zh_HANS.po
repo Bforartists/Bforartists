@@ -184505,3 +184505,11 @@ msgstr "移除\nShift + 单击可将用户数设为零，数据随后将不会�
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "清理"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "分离面板"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "分离堆栈"

@@ -183046,3 +183046,11 @@ msgstr "Supprimer\nShift + clic pour mettre les utilisateurs à zéro, les donn�
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "Nettoyer"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Détacher le panneau"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Détacher la pile"

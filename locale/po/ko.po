@@ -167877,3 +167877,11 @@ msgstr "제거\nShift + 클릭하면 사용자 수가 0으로 설정되며 데�
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "정리"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "패널 분리"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "스택 분리"

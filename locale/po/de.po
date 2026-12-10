@@ -74315,3 +74315,11 @@ msgstr "Entfernen\nUmschalt + Klick setzt die Benutzer auf null, die Daten werde
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "Aufräumen"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Panel abtrennen"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Stapel abtrennen"

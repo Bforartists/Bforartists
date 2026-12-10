@@ -85304,3 +85304,11 @@ msgstr "Rimuovi\nShift + clic per impostare gli utilizzatori a zero, i dati non 
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "Ripulisci"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Stacca pannello"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Stacca pila"

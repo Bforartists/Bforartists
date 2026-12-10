@@ -185362,3 +185362,11 @@ msgstr "削除\nShift + クリックでユーザー数をゼロに設定しま�
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "クリーンアップ"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "パネルを切り離す"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "スタックを切り離す"

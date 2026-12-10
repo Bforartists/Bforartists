@@ -137317,3 +137317,11 @@ msgstr "Kaldır\nShift + Tıklama kullanıcı sayısını sıfıra ayarlar, veri
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "Temizle"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Paneli ayır"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Yığını ayır"

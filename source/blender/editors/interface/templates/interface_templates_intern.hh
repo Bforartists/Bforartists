@@ -10,12 +10,23 @@
 
 #pragma once
 
+#include <string>
+
+#include "BLI_function_ref.hh"
+#include "BLI_span.hh"
+#include "BLI_vector.hh"
+
+#include "BKE_screen.hh"
+
 #include "MEM_guardedalloc.h"
 
 #include "RNA_access.hh"
 #include "RNA_types.hh"
 
+#include "UI_interface_c.hh"
 #include "UI_interface_layout.hh"
+
+#include "interface_intern.hh"
 
 namespace blender {
 
@@ -107,6 +118,61 @@ Block *template_common_search_menu(const bContext *C,
                                    const int preview_rows,
                                    const int preview_cols,
                                    float scale);
+
+/* -------------------------------------------------------------------- */
+/** \name BFA - Tear-Off Menu/Panel: Stacks of Instanced Panels
+ *
+ * Modifiers, constraints, effects and the like have no panel of their own to tear off: their
+ * templates add one instanced panel per entry to the region they're drawn in. The panel that calls
+ * the template (the holder) is torn off instead, and in a tear-off the templates draw their
+ * entries straight into the layout, through #instanced_stack_draw. See
+ * `interface_template_instanced_stack.cc`.
+ * \{ */
+
+/**
+ * Draw the entries one after the other, each as a collapsible layout panel with its type's header
+ * and body, then the sub-panel types. This doesn't touch the panels of the region. Only
+ * `panel_idname` and `ptr` of the entries are read. \a type_setup runs on the panel type of each
+ * entry, before anything reads it.
+ */
+void instanced_stack_draw(bContext *C,
+                          Layout *layout,
+                          Span<TearOffStackEntry> items,
+                          FunctionRef<void(PanelType &)> type_setup = {});
+
+/**
+ * For the templates: #instanced_stack_draw for the entries of \a list. \a panel_id_func names the
+ * panel type of one and \a ptr_make makes its pointer, both as the template does for the panels of
+ * the region, so the draw functions get the same either way. \a include leaves out entries that
+ * have no panel.
+ */
+template<typename T>
+void instanced_stack_draw_list(bContext *C,
+                               Layout *layout,
+                               ListBaseT<T> *list,
+                               ListPanelIDFromDataFunc panel_id_func,
+                               FunctionRef<PointerRNA(T &)> ptr_make,
+                               FunctionRef<bool(const T &)> include = {},
+                               FunctionRef<void(PanelType &)> type_setup = {})
+{
+  Vector<TearOffStackEntry> items;
+  if (list) {
+    for (T &item : *list) {
+      if (include && !include(item)) {
+        continue;
+      }
+      /* The id function doesn't write the name for a type it doesn't know. */
+      char panel_idname[MAX_NAME] = "";
+      panel_id_func(&item, panel_idname);
+      if (panel_idname[0] != '\0') {
+        items.append({panel_idname, ptr_make(item)});
+      }
+    }
+  }
+  instanced_stack_draw(C, layout, items, type_setup);
+}
+
+/** \} */
 
 }  // namespace ui
 }  // namespace blender

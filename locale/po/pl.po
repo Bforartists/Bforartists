@@ -184410,3 +184410,11 @@ msgstr "Usuń\nShift + kliknięcie ustawia liczbę użytkowników na zero, dane 
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "Oczyść"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Oderwij panel"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Oderwij stos"

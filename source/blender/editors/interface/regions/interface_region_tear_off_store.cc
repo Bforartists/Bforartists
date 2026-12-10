@@ -536,8 +536,8 @@ static const PanelType *entry_panel_type_find(const ARegion *region, const std::
   return WM_paneltype_find(idname.c_str(), true);
 }
 
-/* These need custom data that a pin never has. #panel_can_be_torn_off refuses them for a live pin,
- * and a file could name one. */
+/* These need custom data that a pin never has. #panel_tear_off_idname_get refuses them for a live
+ * pin, and a file could name one. */
 static bool panel_type_is_instanced(const PanelType *pt)
 {
   for (; pt; pt = pt->parent) {

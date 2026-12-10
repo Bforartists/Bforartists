@@ -104157,3 +104157,11 @@ msgstr "Видалити\nShift + клік встановлює кількіст
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "Вичищення"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Відокремити панель"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Відокремити стек"

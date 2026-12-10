@@ -38,6 +38,7 @@ class SCENE_PT_compositor_effects(Panel):
     bl_context = "compositor"
     bl_label = "Scene Effects"
     bl_options = {'HIDE_HEADER'}
+    bl_ui_units_x = 16  # BFA - Tear-Off Menu/Panel: room for an entry's header buttons.
 
     def draw(self, context):
         layout = self.layout

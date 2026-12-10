@@ -37,6 +37,7 @@
 #include "UI_interface_c.hh"
 #include "UI_interface_layout.hh"
 #include "UI_resources.hh"
+#include "interface_templates_intern.hh" /* BFA - Tear-Off Menu/Panel: instanced stacks. */
 
 namespace blender::ui {
 
@@ -441,10 +442,23 @@ static void effect_panel_id(void * /*effect_link*/, char *r_name)
   BLI_strncpy_utf8(r_name, SCENE_COMPOSITOR_EFFECT_PANEL_IDNAME, MAX_NAME);
 }
 
-void template_scene_compositor_effects(Layout * /*layout*/, bContext *C)
+void template_scene_compositor_effects(Layout *layout, bContext *C)
 {
   Scene *scene = CTX_data_scene(C);
   if (!scene) {
+    return;
+  }
+  /* BFA - Tear-Off Menu/Panel: a tear-off draws the entries itself, the region's panels are the
+   * editor's. */
+  if (instanced_stack_is_inline(layout)) {
+    instanced_stack_draw_list<SceneCompositorEffect>(
+        C,
+        layout,
+        &scene->compositor_effects,
+        effect_panel_id,
+        [&](SceneCompositorEffect &effect) {
+          return RNA_pointer_create_discrete(&scene->id, RNA_SceneCompositorEffect, &effect);
+        });
     return;
   }
   ListBaseT<SceneCompositorEffect> *effects = &scene->compositor_effects;
@@ -481,6 +495,8 @@ void template_scene_compositor_effects(Layout * /*layout*/, bContext *C)
       panel = panel->next;
     }
   }
+  /* BFA - Tear-Off Menu/Panel: an entry's header tears off the stack, which is this panel. */
+  instanced_stack_holder_stamp(layout, region);
 }
 
 }  // namespace blender::ui

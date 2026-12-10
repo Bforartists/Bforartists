@@ -1417,7 +1417,7 @@ static void graph_panel_modifiers(const bContext *C, Panel *panel)
     sub.op("GRAPH_OT_fmodifier_paste", "", ICON_PASTEDOWN);
   }
 
-  ANIM_fmodifier_panels(C, ale->fcurve_owner_id, &fcu->modifiers, graph_fmodifier_panel_id);
+  ANIM_fmodifier_panels(C, panel, ale->fcurve_owner_id, &fcu->modifiers, graph_fmodifier_panel_id);
 
   MEM_delete(ale);
 }

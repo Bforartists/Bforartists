@@ -184512,3 +184512,11 @@ msgstr "Удалить\nShift + щелчок устанавливает числ
 msgctxt "Operator"
 msgid "Clean Up"
 msgstr "Привести в порядок"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Отделить панель"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Отделить стек"
