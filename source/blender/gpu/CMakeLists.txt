@@ -104,6 +104,7 @@ set(SRC
   intern/gpu_texture_mipmap.cc
   intern/gpu_texture_pool.cc
   intern/gpu_uniform_buffer.cc
+  intern/gpu_validation.cc
   intern/gpu_vertex_buffer.cc
   intern/gpu_vertex_format.cc
   intern/gpu_vertex_format_normals.cc
@@ -210,6 +211,7 @@ set(SRC
   intern/gpu_texture_pool_private.hh
   intern/gpu_texture_private.hh
   intern/gpu_uniform_buffer_private.hh
+  intern/gpu_validation.hh
   intern/gpu_vertex_format_private.hh
 
   dummy/dummy_backend.hh
@@ -606,6 +608,7 @@ set(GLSL_SRC
   shaders/common/gpu_shader_print_lib.glsl
   shaders/common/gpu_shader_ray.bsl.hh
   shaders/common/gpu_shader_ray_utils.bsl.hh
+  shaders/common/gpu_shader_sampling.bsl.hh
   shaders/common/gpu_shader_shared_exponent.bsl.hh
   shaders/common/gpu_shader_smaa_lib.glsl
   shaders/common/gpu_shader_test_lib.bsl.hh
@@ -973,6 +976,7 @@ if(WITH_GTESTS)
     list(APPEND TEST_SRC
       vulkan/tests/vk_data_conversion_test.cc
       vulkan/tests/vk_memory_layout_test.cc
+      vulkan/tests/vk_push_constants_test.cc
       vulkan/render_graph/tests/vk_render_graph_test_compute.cc
       vulkan/render_graph/tests/vk_render_graph_test_present.cc
       vulkan/render_graph/tests/vk_render_graph_test_render.cc

@@ -7235,8 +7235,9 @@ keyconfig_data = \
     ("outliner.drivers_add_selected", {"type": 'D', "value": 'PRESS', "oskey": True}, None),
     ("outliner.drivers_delete_selected", {"type": 'D', "value": 'PRESS', "alt": True, "oskey": True}, None),
     # BFA - nested: the new collection is made where the user is working, not at the scene root.
+    # BFA - rename off, like Blender: typing right after the hotkey would land in the text field.
     ("outliner.collection_new", {"type": 'C', "value": 'PRESS'},
-     {"properties": [("nested", True)]}),
+     {"properties": [("nested", True), ("rename", False)]}),
     ("outliner.delete", {"type": 'DEL', "value": 'PRESS'}, None),
     ("object.move_to_collection", {"type": 'M', "value": 'PRESS'}, None),
     ("object.link_to_collection", {"type": 'M', "value": 'PRESS', "shift": True}, None),

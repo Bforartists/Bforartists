@@ -801,6 +801,29 @@ static wmOperatorStatus outliner_id_remap_exec(bContext *C, wmOperator *op)
                 old_id->name);
   }
 
+  if (GS(old_id->name) == ID_Type::ID_OB) {
+    Object *old_object = id_cast<Object *>(old_id);
+    Object *new_object = id_cast<Object *>(new_id);
+
+    if (BKE_object_parent_loop_check(old_object, new_object)) {
+      BKE_reportf(op->reports,
+                  RPT_ERROR_INVALID_INPUT,
+                  "Id '%s' can't be remapped to one of it's parents ('%s')",
+                  old_id->name,
+                  new_id->name);
+      return OPERATOR_CANCELLED;
+    }
+
+    if (BKE_object_parent_loop_check(new_object, old_object)) {
+      BKE_reportf(op->reports,
+                  RPT_ERROR_INVALID_INPUT,
+                  "Id '%s' can't be remapped to one of it's children ('%s')",
+                  old_id->name,
+                  new_id->name);
+      return OPERATOR_CANCELLED;
+    }
+  }
+
   BKE_libblock_remap(
       bmain, old_id, new_id, ID_REMAP_SKIP_INDIRECT_USAGE | ID_REMAP_SKIP_NEVER_NULL_USAGE);
 
@@ -1523,7 +1546,7 @@ static wmOperatorStatus outliner_start_filter_exec(bContext *C, wmOperator * /*o
   ScrArea *area = CTX_wm_area(C);
   ARegion *region = BKE_area_find_region_type(area, RGN_TYPE_HEADER);
 
-  ED_region_activate_rna_prop(C, region, space_outliner, "filter_text");
+  ED_region_activate_rna_prop(C, area, region, space_outliner, "filter_text");
 
   return OPERATOR_FINISHED;
 }
@@ -1662,10 +1685,31 @@ static void outliner_show_active(SpaceOutliner *space_outliner,
   }
 }
 
-void outliner_scroll_to_active(SpaceOutliner *space_outliner, ARegion *region, short idcode)
+void outliner_scroll_to_element(SpaceOutliner *space_outliner, ARegion *region, TreeElement *te)
 {
   outliner_set_coordinates(region, space_outliner);
   const View2D *v2d = &region->v2d;
+  if ((space_outliner->flag & SO_EXPAND_ON_FOCUS) == 0) {
+    TreeElement *iter = te->parent;
+    while (iter) {
+      if (!TSELEM_OPEN(iter->store_elem, space_outliner)) {
+        te = iter;
+      }
+      iter = iter->parent;
+    }
+  }
+
+  if (!(te->ys && BLI_rctf_isect_y(&v2d->cur, te->ys))) {
+    outliner_show_active(space_outliner, region, te, TREESTORE(te)->id);
+    const int size_y = BLI_rcti_size_y(&v2d->mask) + 1;
+    const int ytop = (te->ys + (size_y / 2));
+    const int delta_y = ytop - v2d->cur.ymax;
+    outliner_scroll_view(space_outliner, region, delta_y);
+  }
+}
+
+void outliner_scroll_to_active(SpaceOutliner *space_outliner, ARegion *region, short idcode)
+{
   TreeElement *active_te = nullptr;
 
   tree_iterator::all(space_outliner->runtime->tree, [&](TreeElement *te) {
@@ -1685,27 +1729,8 @@ void outliner_scroll_to_active(SpaceOutliner *space_outliner, ARegion *region, s
     }
   });
 
-  if (!active_te) {
-    return;
-  }
-
-  TreeElement *scroll_to_te = active_te;
-  if ((space_outliner->flag & SO_EXPAND_ON_FOCUS) == 0) {
-    TreeElement *iter = active_te->parent;
-    while (iter) {
-      if (!TSELEM_OPEN(iter->store_elem, space_outliner)) {
-        scroll_to_te = iter;
-      }
-      iter = iter->parent;
-    }
-  }
-
-  if (!(scroll_to_te->ys && BLI_rctf_isect_y(&v2d->cur, scroll_to_te->ys))) {
-    outliner_show_active(space_outliner, region, scroll_to_te, TREESTORE(scroll_to_te)->id);
-    const int size_y = BLI_rcti_size_y(&v2d->mask) + 1;
-    const int ytop = (scroll_to_te->ys + (size_y / 2));
-    const int delta_y = ytop - v2d->cur.ymax;
-    outliner_scroll_view(space_outliner, region, delta_y);
+  if (active_te) {
+    outliner_scroll_to_element(space_outliner, region, active_te);
   }
 }
 
@@ -2561,15 +2586,13 @@ BKE_lib_query_unused_ids_amounts(bmain, data);
 
   std::string unused_message;
   const uiStyle *style = ui::style_get_dpi();
+  const BLFStyle font_style = ui::fontstyle_blf(&style->widget);
   unused_message_gen(unused_message, data.num_local);
-  float max_messages_width = BLF_width(
-      style->widget.uifont_id, unused_message.c_str(), BLF_DRAW_STR_DUMMY_MAX);
+  float max_messages_width = BLF_width(font_style, unused_message);
 
- unused_message = "";
- unused_message_gen(unused_message, data.num_linked);
- max_messages_width = std::max(
-     max_messages_width,
-     BLF_width(style->widget.uifont_id, unused_message.c_str(), BLF_DRAW_STR_DUMMY_MAX));
+  unused_message = "";
+  unused_message_gen(unused_message, data.num_linked);
+  max_messages_width = std::max(max_messages_width, BLF_width(font_style, unused_message));
 
  return int(std::max(max_messages_width, 300.0f));
 } */

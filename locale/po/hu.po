@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2026-03-19 19:12+0000\n"
 "Last-Translator: Tamás Máté <royalpython132@gmail.com>\n"
 "Language-Team: Hungarian <https://translate.blender.org/projects/blender-ui/ui/hu/>\n"
@@ -6591,24 +6591,20 @@ msgid "Use Material Mask"
 msgstr "Anyagmaszk használata"
 
 
-msgid "Merge"
-msgstr "Összefésülés"
-
-
-msgid "Import"
-msgstr "Importálás"
+msgid "Metaball"
+msgstr "Meta test"
 
 
 msgid "Show/Hide"
 msgstr "Mutat/Rejt"
 
 
+msgid "Import"
+msgstr "Importálás"
+
+
 msgid "Clean Up"
 msgstr "Tisztítás"
-
-
-msgid "Metaball"
-msgstr "Meta test"
 
 
 msgid "UV"
@@ -6657,6 +6653,10 @@ msgstr "Elfogadás"
 
 msgid "Track"
 msgstr "Nyom"
+
+
+msgid "Merge"
+msgstr "Összefésülés"
 
 
 msgctxt "MovieClip"
@@ -14391,6 +14391,10 @@ msgid "Curves"
 msgstr "Görbék"
 
 
+msgid "Release"
+msgstr "Felengedés"
+
+
 msgid "Translate X"
 msgstr "Áthelyezés X (irányba)"
 
@@ -14846,10 +14850,6 @@ msgstr "Objektumok elnyelése a környezeti szín által, minnél távolabb vann
 
 msgid "Press"
 msgstr "Lenyomás"
-
-
-msgid "Release"
-msgstr "Felengedés"
 
 
 msgid "XR Data for Window Manager Event"
@@ -15448,11 +15448,6 @@ msgstr "Interpolációs mód"
 msgctxt "Operator"
 msgid "Slide"
 msgstr "Csúszás"
-
-
-msgctxt "Operator"
-msgid "Cleanup"
-msgstr "Tisztítás"
 
 
 msgid "Source List"
@@ -16983,3 +16978,32 @@ msgstr "Bforartists Render"
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "A szerkesztő régióinak megjelenítése vagy elrejtése (eszköztár, oldalsáv, csatornák)"
+
+# BFA - reworded, Blender: "Edit image in an external application"
+msgid "Image Edit Externally\nEdit image in an external application"
+msgstr "A kép szerkesztése egy külső alkalmazás segítségével"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "A renderelt képek/filmek visszajátszása egy külső lejátszóval"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "Kijelölt objektumok egyesítése az aktív objektumba"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "Az ecset hatásának erőssége használat közben"
+
+# BFA - reworded, Blender: "Weight to assign in vertex groups"
+msgid "Weight to assign in vertex groups\nHotkey in default keymap: V"
+msgstr "Súly hozzárendelése a csúcspont-csoporthoz"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "Az ecset mérete képpontokban mérve"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "Tisztítás"

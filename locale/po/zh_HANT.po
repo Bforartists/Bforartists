@@ -1,10 +1,10 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
-"PO-Revision-Date: 2026-10-23 06:12+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
+"PO-Revision-Date: 2026-12-06 08:29+0000\n"
 "Last-Translator: 游博凱 <augustus85918@gmail.com>\n"
 "Language-Team: Chinese (Traditional Han script) <https://translate.blender.org/projects/blender-ui/ui/zh_Hant/>\n"
 "Language: zh_HANT\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=1; plural=0;\n"
-"X-Generator: Weblate 2026.6.1"
+"X-Generator: Weblate 2026.12"
 
 
 msgid "Shader AOV"
@@ -3855,12 +3855,27 @@ msgid "A color space, view or display was not found, which likely means the Open
 msgstr "找不到色域、視圖或顯示，這可能意味著遺失了當初建立此 .blend 檔案時所使用的 OpenColorIO 配置"
 
 
+msgctxt "Preferences"
+msgid "Blender"
+msgstr "Blender"
+
+
 msgid "Color space used for all scene linear colors in this file, and for compositing, shader and geometry nodes processing"
 msgstr "此檔案中所有場景線性顏色，以及合成、著色器與幾何節點處理時所使用的色域"
 
 
+msgctxt "Color Management"
+msgid "Linear Rec.709"
+msgstr "線性 Rec.709"
+
+
 msgid "Linear BT.709 with illuminant D65 white point"
 msgstr "線性 BT.709，搭配 D65 標準光源白點"
+
+
+msgctxt "Color Management"
+msgid "Linear Rec.2020"
+msgstr "線性 Rec.2020"
 
 
 msgid "Linear BT.2020 with illuminant D65 white point"
@@ -5188,6 +5203,11 @@ msgstr "用於強度的曲線"
 
 
 msgctxt "Operator"
+msgid "Curve Type"
+msgstr "曲線類型"
+
+
+msgctxt "Operator"
 msgid "Poly"
 msgstr "多角形"
 
@@ -5637,6 +5657,11 @@ msgstr "頂點色彩係數"
 
 msgid "Factor used to mix vertex color to get final color"
 msgstr "這個係數用於混合頂點色彩以獲得最終色彩"
+
+
+msgctxt "GPencil"
+msgid "Mode Type"
+msgstr "模式類型"
 
 
 msgid "Defines how vertex color affect to the strokes"
@@ -6732,12 +6757,94 @@ msgid "Input color space settings"
 msgstr "輸入色彩空間設定"
 
 
+msgid "AgX Log"
+msgstr "AgX Log"
+
+
+msgid "Filmic Log"
+msgstr "Filmic Log"
+
+
+msgid "Rec.2020"
+msgstr "Rec.2020"
+
+
+msgid "Linear CIE-XYZ E"
+msgstr "線性 CIE-XYZ E"
+
+
+msgid "Rec.1886"
+msgstr "Rec.1886"
+
+
+msgid "Rec.2100-HLG"
+msgstr "Rec.2100-HLG"
+
+
+msgid "ACES2065-1"
+msgstr "ACES2065-1"
+
+
+msgid "ACEScg"
+msgstr "ACEScg"
+
+
+msgid "Linear CIE-XYZ D65"
+msgstr "線性 CIE-XYZ D65"
+
+
+msgid "Linear DCI-P3 D65"
+msgstr "線性 DCI-P3 D65"
+
+
+msgid "Linear Rec.2020"
+msgstr "線性 Rec.2020"
+
+
+msgid "Linear Rec.709"
+msgstr "線性 Rec.709"
+
+
+msgid "ACEScc"
+msgstr "ACEScc"
+
+
+msgid "ACEScct"
+msgstr "ACEScct"
+
+
+msgid "ADX10"
+msgstr "ADX10"
+
+
+msgid "ADX16"
+msgstr "ADX16"
+
+
+msgid "Rec.2100-PQ"
+msgstr "Rec.2100-PQ"
+
+
+msgid "Display P3"
+msgstr "Display P3"
+
+
 msgid "sRGB"
 msgstr "sRGB"
 
 
 msgid "Is Data"
 msgstr "有資料"
+
+
+msgctxt "Color Management"
+msgid "ACES 1.3 sRGB"
+msgstr "ACES 1.3 sRGB"
+
+
+msgctxt "Color Management"
+msgid "ACES 2.0 sRGB"
+msgstr "ACES 2.0 sRGB"
 
 
 msgctxt "Color Management"
@@ -6765,8 +6872,48 @@ msgid "ADX16"
 msgstr "ADX16"
 
 
+msgctxt "Color Management"
+msgid "AgX Base sRGB"
+msgstr "AgX Base sRGB"
+
+
+msgctxt "Color Management"
+msgid "AgX Log"
+msgstr "AgX Log"
+
+
+msgctxt "Color Management"
+msgid "Display P3"
+msgstr "Display P3"
+
+
 msgid "Apple's Display P3 with sRGB compound (piece-wise) encoding transfer function, common on Mac devices"
 msgstr "Apple 的 Display P3 搭配 sRGB 複合 (分段函數) 編碼轉換函式，常見於 Mac 裝置"
+
+
+msgctxt "Color Management"
+msgid "Filmic Log"
+msgstr "Filmic Log"
+
+
+msgctxt "Color Management"
+msgid "Filmic sRGB"
+msgstr "Filmic sRGB"
+
+
+msgctxt "Color Management"
+msgid "Linear CIE-XYZ D65"
+msgstr "線性 CIE-XYZ D65"
+
+
+msgctxt "Color Management"
+msgid "Linear CIE-XYZ E"
+msgstr "線性 CIE-XYZ E"
+
+
+msgctxt "Color Management"
+msgid "Linear DCI-P3 D65"
+msgstr "線性 DCI-P3 D65"
 
 
 msgctxt "Color Management"
@@ -10936,10 +11083,6 @@ msgid "F-Curve and its keyframes are hidden in the Graph Editor graphs"
 msgstr "F 曲線與其關鍵影格在圖表編輯器的圖表中為隱藏"
 
 
-msgid "False when F-Curve could not be evaluated in past, so should be skipped when evaluating"
-msgstr "當 F 曲線無法於過去評估時為假，因此評估時應略過"
-
-
 msgid "Keyframes"
 msgstr "關鍵影格"
 
@@ -11512,6 +11655,11 @@ msgstr "步進插補法"
 
 msgid "Snap values to nearest grid step, e.g. for a stop-motion look"
 msgstr "將值吸附至最近的格線上 - 即：看起來會像定格動畫"
+
+
+msgctxt "Action"
+msgid "Smooth (Gaussian)"
+msgstr "平滑（高斯）"
 
 
 msgid "Use Influence"
@@ -14950,6 +15098,86 @@ msgid "Theme"
 msgstr "主題"
 
 
+msgid "Theme 01"
+msgstr "主題 01"
+
+
+msgid "Theme 02"
+msgstr "主題 02"
+
+
+msgid "Theme 03"
+msgstr "主題 03"
+
+
+msgid "Theme 04"
+msgstr "主題 04"
+
+
+msgid "Theme 05"
+msgstr "主題 05"
+
+
+msgid "Theme 06"
+msgstr "主題 06"
+
+
+msgid "Theme 07"
+msgstr "主題 07"
+
+
+msgid "Theme 08"
+msgstr "主題 08"
+
+
+msgid "Theme 09"
+msgstr "主題 09"
+
+
+msgid "Theme 10"
+msgstr "主題 10"
+
+
+msgid "Theme 11"
+msgstr "主題 11"
+
+
+msgid "Theme 12"
+msgstr "主題 12"
+
+
+msgid "Theme 13"
+msgstr "主題 13"
+
+
+msgid "Theme 14"
+msgstr "主題 14"
+
+
+msgid "Theme 15"
+msgstr "主題 15"
+
+
+msgid "Theme 16"
+msgstr "主題 16"
+
+
+msgid "Theme 17"
+msgstr "主題 17"
+
+
+msgid "Theme 18"
+msgstr "主題 18"
+
+
+msgid "Theme 19"
+msgstr "主題 19"
+
+
+msgid "Theme 20"
+msgstr "主題 20"
+
+
 msgid "Display Axes"
 msgstr "顯示軸向"
 
@@ -17829,7 +18057,7 @@ msgstr "Targa (.tga)"
 
 
 msgid "Output image in Targa format"
-msgstr "以 TARGA 格式輸出影像"
+msgstr "以 Targa 格式輸出影像"
 
 
 msgid "Targa Raw (.tga)"
@@ -19101,6 +19329,10 @@ msgstr "剪輯來自何處"
 
 msgid "Movie File"
 msgstr "影片檔"
+
+
+msgid "Use Proxy"
+msgstr "使用代理"
 
 
 msgid "Proxy Custom Directory"
@@ -21322,6 +21554,10 @@ msgstr "5 聲道"
 
 msgid "6.1 Surround"
 msgstr "6.1 環繞聲"
+
+
+msgid "Track Index"
+msgstr "軌道索引"
 
 
 msgid "Caching"
@@ -26391,12 +26627,40 @@ msgid "Material slot name"
 msgstr "材質槽名稱"
 
 
+msgid "Gizmo"
+msgstr "操縱器"
+
+
+msgid "Metaball"
+msgstr "變幻球"
+
+
+msgid "Instances"
+msgstr "實例化"
+
+
+msgid "Show/Hide"
+msgstr "顯示/隱藏"
+
+
+msgid "Read"
+msgstr "讀取"
+
+
+msgid "Sample"
+msgstr "取樣"
+
+
+msgid "Names"
+msgstr "名稱"
+
+
 msgid "Write"
 msgstr "寫入"
 
 
-msgid "Merge"
-msgstr "合併"
+msgid "Bone Roll"
+msgstr "骨骼滾動"
 
 
 msgid "Primitives"
@@ -26407,12 +26671,12 @@ msgid "Import"
 msgstr "匯入"
 
 
-msgid "Show/Hide"
-msgstr "顯示/隱藏"
-
-
 msgid "Clean Up"
 msgstr "清理"
+
+
+msgid "Stroke"
+msgstr "筆觸"
 
 
 msgid "Utilities"
@@ -26423,48 +26687,12 @@ msgid "Deprecated"
 msgstr "已棄用"
 
 
-msgid "Special Characters"
-msgstr "特殊字元"
-
-
-msgid "Kerning"
-msgstr "字間微調"
-
-
-msgid "Metaball"
-msgstr "變幻球"
-
-
 msgid "Math"
 msgstr "數學公式"
 
 
 msgid "UV"
 msgstr "UV"
-
-
-msgid "Read"
-msgstr "讀取"
-
-
-msgid "Names"
-msgstr "名稱"
-
-
-msgid "Render Preview"
-msgstr "算繪預覽"
-
-
-msgid "Sample"
-msgstr "取樣"
-
-
-msgid "Bone Roll"
-msgstr "骨骼滾動"
-
-
-msgid "Stroke"
-msgstr "筆觸"
 
 
 msgid "Pivot Point"
@@ -26483,6 +26711,10 @@ msgid "Mask Edit"
 msgstr "遮罩編輯"
 
 
+msgid "Render Preview"
+msgstr "算繪預覽"
+
+
 msgid "Automasking"
 msgstr "自動遮罩"
 
@@ -26493,14 +26725,6 @@ msgstr "面集編輯"
 
 msgid "Vertex Group Locks"
 msgstr "頂點群組鎖定"
-
-
-msgid "Linked"
-msgstr "已連結"
-
-
-msgid "Layout"
-msgstr "配置"
 
 
 msgid "Mirror"
@@ -26539,10 +26763,6 @@ msgid "Select More/Less"
 msgstr "選取更多/更少"
 
 
-msgid "Adjust"
-msgstr "調整"
-
-
 msgid "Select Similar"
 msgstr "選取相似者"
 
@@ -26551,28 +26771,36 @@ msgid "Select All by Trait"
 msgstr "依特徵全選"
 
 
-msgid "Keying"
-msgstr "鍵處理"
-
-
 msgid "Select Linked"
 msgstr "選取連結項"
-
-
-msgid "Tracking"
-msgstr "跟蹤"
 
 
 msgid "Select Loops"
 msgstr "選取迴圈"
 
 
-msgid "Creative"
-msgstr "創意"
+msgid "Linked"
+msgstr "已連結"
+
+
+msgid "Layout"
+msgstr "配置"
 
 
 msgid "Assign Material"
 msgstr "指派材質"
+
+
+msgid "Adjust"
+msgstr "調整"
+
+
+msgid "Keying"
+msgstr "鍵處理"
+
+
+msgid "Tracking"
+msgstr "跟蹤"
 
 
 msgid "Light"
@@ -26581,6 +26809,10 @@ msgstr "燈光"
 
 msgid "Light Probe"
 msgstr "燈光採樣器"
+
+
+msgid "Creative"
+msgstr "創意"
 
 
 msgid "Add Image"
@@ -26679,16 +26911,20 @@ msgid "Face Data"
 msgstr "面資料"
 
 
-msgid "Gizmo"
-msgstr "操縱器"
-
-
 msgid "Set Face Strength"
 msgstr "設定面強度"
 
 
-msgid "Instances"
-msgstr "實例化"
+msgid "Merge"
+msgstr "合併"
+
+
+msgid "Special Characters"
+msgstr "特殊字元"
+
+
+msgid "Kerning"
+msgstr "字間微調"
 
 
 msgid "Keyframe Insert Pie"
@@ -40385,7 +40621,7 @@ msgstr "過濾 .blend 檔案"
 
 
 msgid "Filter btx files"
-msgstr "過濾 BTX 檔案"
+msgstr "過濾 btx 檔案"
 
 
 msgid "Filter font files"
@@ -48797,10 +49033,6 @@ msgid "Remove original faces"
 msgstr "移除原始面"
 
 
-msgid "Track Index"
-msgstr "軌道索引"
-
-
 msgctxt "Operator"
 msgid "Sync Action Length"
 msgstr "同步動作長度"
@@ -52288,6 +52520,10 @@ msgid "Nested"
 msgstr "巢狀"
 
 
+msgid "Rename"
+msgstr "重新命名"
+
+
 msgctxt "Operator"
 msgid "Deselect Objects"
 msgstr "取消選取物件"
@@ -52407,10 +52643,6 @@ msgstr "新增偽使用者"
 
 msgid "Clear Fake User"
 msgstr "清除偽使用者"
-
-
-msgid "Rename"
-msgstr "重新命名"
 
 
 msgid "New ID"
@@ -59631,6 +59863,30 @@ msgid "Drop to Import File"
 msgstr "拖放以匯入檔案"
 
 
+msgid "Positive X axis"
+msgstr "正 X 軸"
+
+
+msgid "Positive Y axis"
+msgstr "正 Y 軸"
+
+
+msgid "Positive Z axis"
+msgstr "正 Z 軸"
+
+
+msgid "Negative X axis"
+msgstr "負 X 軸"
+
+
+msgid "Negative Y axis"
+msgstr "負 Y 軸"
+
+
+msgid "Negative Z axis"
+msgstr "負 Z 軸"
+
+
 msgid "Enums As Strings"
 msgstr "枚舉作為字串"
 
@@ -59737,30 +59993,6 @@ msgid "Export Vertex Groups"
 msgstr "匯出頂點群組"
 
 
-msgid "Positive X axis"
-msgstr "正 X 軸"
-
-
-msgid "Positive Y axis"
-msgstr "正 Y 軸"
-
-
-msgid "Positive Z axis"
-msgstr "正 Z 軸"
-
-
-msgid "Negative X axis"
-msgstr "負 X 軸"
-
-
-msgid "Negative Y axis"
-msgstr "負 Y 軸"
-
-
-msgid "Negative Z axis"
-msgstr "負 Z 軸"
-
-
 msgid "Write filename only"
 msgstr "僅寫入檔名"
 
@@ -59821,6 +60053,16 @@ msgstr "將作用中操作器設回其預設值"
 
 msgid "Property name (as a string)"
 msgstr "屬性名稱 (為字串)"
+
+
+msgctxt "Operator"
+msgid "Export OTIO"
+msgstr "匯出 OTIO"
+
+
+msgctxt "Operator"
+msgid "Import OTIO"
+msgstr "匯入 OTIO"
 
 
 msgid "UI Tag"
@@ -61247,6 +61489,18 @@ msgid "Palette Splines"
 msgstr "調色盤雲型線"
 
 
+msgid "glTF Material Variants"
+msgstr "glTF 材質變體"
+
+
+msgid "glTF"
+msgstr "glTF"
+
+
+msgid "glTF Animations"
+msgstr "glTF 動畫"
+
+
 msgid "Active Tool"
 msgstr "作用中工具"
 
@@ -61343,14 +61597,6 @@ msgid "Viewport Debug"
 msgstr "視圖除錯"
 
 
-msgid "glTF Variants"
-msgstr "glTF 變體"
-
-
-msgid "glTF Material Variants"
-msgstr "glTF 材質變體"
-
-
 msgid "VR"
 msgstr "VR"
 
@@ -61359,12 +61605,8 @@ msgid "VR Info"
 msgstr "VR 資訊"
 
 
-msgid "glTF"
-msgstr "glTF"
-
-
-msgid "glTF Animations"
-msgstr "glTF 動畫"
+msgid "glTF Variants"
+msgstr "glTF 變體"
 
 
 msgid "Import Settings"
@@ -72970,6 +73212,10 @@ msgid "Color balance modifier for sequence strip"
 msgstr "序段片段的色彩平衡修改器"
 
 
+msgid "Release"
+msgstr "放開"
+
+
 msgid "RGB curves modifier for sequence strip"
 msgstr "序段片段的 RGB 曲線修改器"
 
@@ -76650,10 +76896,6 @@ msgid "Press"
 msgstr "按壓"
 
 
-msgid "Release"
-msgstr "放開"
-
-
 msgid "Press Release"
 msgstr "按壓釋放"
 
@@ -78474,6 +78716,11 @@ msgid "Legacy (Other)"
 msgstr "舊版 (其他)"
 
 
+msgctxt "Preferences"
+msgid "Theme"
+msgstr "主題"
+
+
 msgid "Missing Built-in Add-ons"
 msgstr "缺乏的內建附加元件"
 
@@ -78976,8 +79223,18 @@ msgid "Invalid context"
 msgstr "無效情境"
 
 
+msgctxt "Operator"
+msgid "IO_FH_svg_as_curves"
+msgstr "IO_FH_svg_as_curves"
+
+
 msgid "Unable to parse XML, %s:%s for file %r"
 msgstr "無法解析 XML，%s:%s 檔案 %r"
+
+
+msgctxt "Operator"
+msgid "IO_FH_fbx"
+msgstr "IO_FH_fbx"
 
 
 msgid "Limit to"
@@ -79022,6 +79279,11 @@ msgstr "額外動畫"
 
 msgid "gltfpack"
 msgstr "gltfpack"
+
+
+msgctxt "Operator"
+msgid "IO_FH_gltf2"
+msgstr "IO_FH_gltf2"
 
 
 msgid "Bones & Skin"
@@ -82423,8 +82685,8 @@ msgstr "插補模式"
 
 
 msgctxt "Operator"
-msgid "Easing Mode"
-msgstr "緩動模式"
+msgid "Easing Type"
+msgstr "緩動類型"
 
 
 msgctxt "Operator"
@@ -82536,11 +82798,6 @@ msgstr "排序依據"
 
 msgid "Folders"
 msgstr "資料夾"
-
-
-msgctxt "Operator"
-msgid "Cleanup"
-msgstr "清理"
 
 
 msgctxt "Operator"
@@ -82713,11 +82970,6 @@ msgstr "平滑（高斯）"
 msgctxt "Operator"
 msgid "Smooth (Legacy)"
 msgstr "平滑（舊式）"
-
-
-msgctxt "Operator"
-msgid "Easing Type"
-msgstr "緩動類型"
 
 
 msgid "Drivers:"
@@ -83072,11 +83324,6 @@ msgstr "下移"
 
 
 msgctxt "Operator"
-msgid "Rename..."
-msgstr "重新命名..."
-
-
-msgctxt "Operator"
 msgid "Track Ordering"
 msgstr "軌道排序"
 
@@ -83084,11 +83331,6 @@ msgstr "軌道排序"
 msgctxt "Operator"
 msgid "Add Above Selected"
 msgstr "新增至所選之上"
-
-
-msgctxt "Operator"
-msgid "Linked Duplicate"
-msgstr "連結複本"
 
 
 # BFA - reworded, Blender: "Stop Tweaking Strip Actions"
@@ -83483,8 +83725,8 @@ msgstr "互動式鏡像"
 
 
 msgctxt "Operator"
-msgid "Change Path/Files"
-msgstr "更改路徑/檔案"
+msgid "Change Path/Files..."
+msgstr "更改路徑/檔案..."
 
 
 msgctxt "Operator"
@@ -83495,6 +83737,11 @@ msgstr "交換資料"
 msgctxt "Operator"
 msgid "Copy to Selected Strips..."
 msgstr "複製至所選片段..."
+
+
+msgctxt "Operator"
+msgid "Rename..."
+msgstr "重新命名..."
 
 
 msgid "Raw"
@@ -83653,13 +83900,13 @@ msgid "Remove Gaps (All)"
 msgstr "移除間隙 (全部)"
 
 
-msgid "Add Transition"
-msgstr "新增過渡"
-
-
 msgctxt "Operator"
 msgid "Toggle Meta"
 msgstr "切換 Meta"
+
+
+msgid "Add Transition"
+msgstr "新增過渡"
 
 
 msgid "Custom Proxy"
@@ -83913,6 +84160,11 @@ msgstr "自動儲存..."
 
 
 msgctxt "Operator"
+msgid "New..."
+msgstr "新增..."
+
+
+msgctxt "Operator"
 msgid "Find Missing Files..."
 msgstr "尋找遺失的檔案..."
 
@@ -83983,6 +84235,11 @@ msgstr "批次重新命名..."
 msgctxt "Operator"
 msgid "Preferences..."
 msgstr "偏好設定..."
+
+
+msgctxt "Operator"
+msgid "Settings..."
+msgstr "設定..."
 
 
 msgctxt "Operator"
@@ -84127,6 +84384,11 @@ msgstr "翻譯"
 
 msgid "New Data"
 msgstr "新資料"
+
+
+msgctxt "Preferences"
+msgid "Time"
+msgstr "時間"
 
 
 msgid "Numeric Input Arrows"
@@ -84862,6 +85124,11 @@ msgstr "更改形狀"
 
 
 msgctxt "Operator"
+msgid "Calculate Mass..."
+msgstr "計算質量..."
+
+
+msgctxt "Operator"
 msgid "Copy from Active"
 msgstr "從作用項複製"
 
@@ -85289,6 +85556,11 @@ msgstr "更新骨架運動路徑"
 msgctxt "Operator"
 msgid "Update All Motion Paths"
 msgstr "更新所有運動路徑"
+
+
+msgctxt "Operator"
+msgid "Set Attribute..."
+msgstr "設定屬性..."
 
 
 msgctxt "Operator"
@@ -85806,16 +86078,6 @@ msgstr "點"
 
 
 msgctxt "Operator"
-msgid "Delete Segment"
-msgstr "刪除分段"
-
-
-msgctxt "Operator"
-msgid "Delete Point"
-msgstr "刪除點"
-
-
-msgctxt "Operator"
 msgid "Copyright ©"
 msgstr "版權所有 ©"
 
@@ -86110,11 +86372,6 @@ msgstr "刪除邊線"
 
 
 msgctxt "Operator"
-msgid "Bridge Faces"
-msgstr "橋接面"
-
-
-msgctxt "Operator"
 msgid "Delete Faces"
 msgstr "刪除面"
 
@@ -86357,6 +86614,11 @@ msgstr "多繪製"
 
 
 msgctxt "Operator"
+msgid "Quick Edit..."
+msgstr "快速編輯..."
+
+
+msgctxt "Operator"
 msgid "Apply"
 msgstr "套用"
 
@@ -86398,13 +86660,13 @@ msgstr "複製素材..."
 
 
 msgctxt "Operator"
-msgid "Delete Asset"
-msgstr "刪除素材"
+msgid "Save As Asset..."
+msgstr "另存為素材..."
 
 
 msgctxt "Operator"
-msgid "Save As Asset..."
-msgstr "另存為素材..."
+msgid "Delete Asset"
+msgstr "刪除素材"
 
 
 msgid "UV Map Needed"
@@ -89182,6 +89444,11 @@ msgid "Name Collision"
 msgstr "名稱衝突"
 
 
+msgctxt "Operator"
+msgid "Wavefront OBJ"
+msgstr "Wavefront OBJ"
+
+
 msgid "ASCII"
 msgstr "ASCII"
 
@@ -89192,6 +89459,11 @@ msgstr "批次"
 
 msgid "No filename given"
 msgstr "未給予檔名"
+
+
+msgctxt "Operator"
+msgid "STL"
+msgstr "STL"
 
 
 msgid "Blender Data"
@@ -89811,6 +90083,10 @@ msgid "Modifier is disabled"
 msgstr "修改器已停用"
 
 
+msgid "No frames to bake"
+msgstr "無影格可烘焙"
+
+
 msgid "Applied modifier: %s"
 msgstr "已套用修改器：%s"
 
@@ -89921,10 +90197,6 @@ msgstr "%d 頂點權重受到限制"
 
 msgid "Volume \"%s\" contains points, only voxel grids are supported"
 msgstr "容體「%s」包含點，只支援體素格線"
-
-
-msgid "No frames to bake"
-msgstr "無影格可烘焙"
 
 
 msgid "Bake failed: no Dynamic Paint modifier found"
@@ -96075,8 +96347,8 @@ msgid "Color of the material"
 msgstr "材質色彩"
 
 
-msgid "Diffuse Roughness"
-msgstr "漫射粗糙度"
+msgid "Transmission Depth"
+msgstr "穿透深度"
 
 
 msgid "Subsurface Weight"
@@ -96085,6 +96357,30 @@ msgstr "次表面權重"
 
 msgid "Subsurface Radius"
 msgstr "次表面半徑"
+
+
+msgid "Coat Weight"
+msgstr "塗層權重"
+
+
+msgid "Coat Roughness"
+msgstr "塗層粗糙度"
+
+
+msgid "Coat IOR"
+msgstr "塗層 IOR"
+
+
+msgid "Emission Color"
+msgstr "發光色"
+
+
+msgid "Subsurface"
+msgstr "次表面"
+
+
+msgid "Diffuse Roughness"
+msgstr "漫射粗糙度"
 
 
 msgid "Subsurface Scale"
@@ -96103,28 +96399,12 @@ msgid "Anisotropic Rotation"
 msgstr "各向異性旋轉"
 
 
-msgid "Coat Weight"
-msgstr "塗層權重"
-
-
-msgid "Coat Roughness"
-msgstr "塗層粗糙度"
-
-
-msgid "Coat IOR"
-msgstr "塗層 IOR"
-
-
 msgid "Coat Normal"
 msgstr "塗層法線"
 
 
 msgid "Sheen Weight"
 msgstr "光澤權重"
-
-
-msgid "Emission Color"
-msgstr "發光色"
 
 
 msgctxt "NodeTree"
@@ -96149,10 +96429,6 @@ msgstr "發光強度"
 
 msgid "IOR Level"
 msgstr "IOR 等級"
-
-
-msgid "Subsurface"
-msgstr "次表面"
 
 
 msgid "Sheen"
@@ -96270,10 +96546,6 @@ msgstr "光澤深度"
 
 msgid "Transparent Depth"
 msgstr "透明深度"
-
-
-msgid "Transmission Depth"
-msgstr "穿透深度"
 
 
 msgid "Portal Depth"
@@ -97703,6 +97975,16 @@ msgstr "標準"
 
 
 msgctxt "Color Management"
+msgid "ACES 1.3"
+msgstr "ACES 1.3"
+
+
+msgctxt "Color Management"
+msgid "ACES 2.0"
+msgstr "ACES 2.0"
+
+
+msgctxt "Color Management"
 msgid "AgX"
 msgstr "AgX"
 
@@ -97718,6 +98000,21 @@ msgstr "Raw"
 
 
 msgctxt "Color Management"
+msgid "ACES 1.3 - SDR"
+msgstr "ACES 1.3 - SDR"
+
+
+msgctxt "Color Management"
+msgid "ACES 2.0 - SDR"
+msgstr "ACES 2.0 - SDR"
+
+
+msgctxt "Color Management"
+msgid "AgX - SDR"
+msgstr "AgX - SDR"
+
+
+msgctxt "Color Management"
 msgid "Linear"
 msgstr "線性"
 
@@ -97725,6 +98022,11 @@ msgstr "線性"
 msgctxt "Color Management"
 msgid "Input"
 msgstr "輸入"
+
+
+msgctxt "Color Management"
+msgid "ARRI"
+msgstr "ARRI"
 
 
 msgctxt "Color Management"
@@ -114306,6 +114608,170 @@ msgstr "無分區"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}:{:d}"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_nla.py
+msgctxt "Operator"
+msgid "Linked Duplicate"
+msgstr "連結複本"
+
+# BFA - reworded, Blender: "Change Path/Files..."
+msgctxt "Operator"
+msgid "Change Path/Files"
+msgstr "更改路徑/檔案"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_view3d.py
+msgctxt "Operator"
+msgid "Delete Segment"
+msgstr "刪除分段"
+
+# BFA - reworded, Blender: "Export Keying Set to a Python script"
+msgid "Export Keying Set\nExport Keying Set to a Python script\nImport goes across Text Editor. Open, then run the Python file"
+msgstr "將鍵處理集匯出為 Python 命令稿"
+
+# BFA - reworded, Blender: "Evaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgid "Console Autocomplete\nEvaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgstr "評估直至游標的命名空間，並給予選項的清單或在僅有一個候選時補完名稱"
+
+# BFA - reworded, Blender: "Print a message when the terminal initializes"
+msgid "Console Banner\nPrint a message when the terminal initializes"
+msgstr "當終端機初始化時列印一則資訊"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr "為此主控臺設定目前語言"
+
+# BFA - reworded, Blender: "Edit image in an external application"
+msgid "Image Edit Externally\nEdit image in an external application"
+msgstr "以外部應用程式編輯影像"
+
+# BFA - reworded, Blender: "Project edited image back onto the object"
+msgid "Project Apply\nProject edited image back onto the object"
+msgstr "將編輯的影像投影回去物體"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "使用外部播放器來播放算繪的影格/影片"
+
+# BFA - reworded, Blender: "Deinterlace all selected movie sources"
+msgid "Deinterlace Movies\nDeinterlace all selected movie sources"
+msgstr "對所有選取的影片來源進行去交錯處理"
+
+# BFA - reworded, Blender: "Follow UVs from active quads along continuous face loops"
+msgid "Follow Active Quads\nFollow UVs from active quads along continuous face loops"
+msgstr "從作用中四角形沿持續面圈跟隨 UV"
+
+# BFA - reworded, Blender: "Toggle visibility of Channels in Graph Editor for editing"
+msgid "Visibility\nToggle visibility of Channels in Graph Editor for editing"
+msgstr "在圖表編輯器中切換通道可見度以供編輯"
+
+# BFA - reworded, Blender: "Does F-Curve contribute to result"
+msgid "Mute Channel\nDoes F-Curve contribute to result"
+msgstr "F 曲線是否會影響結果"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "將選取的物體結合到作用中物體中"
+
+# BFA - reworded, Blender: "Set type of keyframe for the selected keyframes"
+msgid "Keyframe Type\nSet type of keyframe for the selected keyframes"
+msgstr "為所選的關鍵影格設定關鍵影格類型"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set 2D cursor location"
+msgid "Set 2D cursor location\nHotkey only Tool. Please use the hotkey in the 2D View"
+msgstr "設定 2D 游標位置\n僅限快速鍵的工具。請在 2D 檢視中使用快速鍵"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set the location of the 3D cursor"
+msgid "Set the location of the 3D cursor\nHotkey Only Tool. Please use the hotkey in the 3D View"
+msgstr "設定 3D 游標的位置\n僅限快速鍵的工具。請在 3D 檢視中使用快速鍵"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set 2D cursor location"
+msgid "Set 2D cursor location\nHotkey Only Tool. Please use the hotkey in the 2D View"
+msgstr "設定 2D 游標位置\n僅限快速鍵的工具。請在 2D 檢視中使用快速鍵"
+
+# BFA - reworded, Blender: "Color strength for new strokes (affect alpha factor of color)"
+msgid "Color strength for new strokes (affect alpha factor of color)\nHotkey in the default keymap: C"
+msgstr "新筆觸的色彩力度 (影響色彩的 alpha 係數)"
+
+# BFA - reworded, Blender: "Vertex weight when brush is applied"
+msgid "Vertex weight when brush is applied\nHotkey in the default keymap: V"
+msgstr "當套用筆刷效果時的頂點權重"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "當套用筆刷效果時的影響程度有多強"
+
+# BFA - reworded, Blender: "Weight to assign in vertex groups"
+msgid "Weight to assign in vertex groups\nHotkey in default keymap: V"
+msgstr "頂點群組中要指派的權重"
+
+# BFA - reworded, Blender: "Maximum edge length for dynamic topology sculpting (in pixels)"
+msgid "Maximum edge length for dynamic topology sculpting (in pixels)\nHotkey in the default keymap: S"
+msgstr "動態拓樸雕塑的最大邊線長度 (單位為像素)"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "筆刷的半徑，單位為像素"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "筆刷強度"
+
+# BFA - reworded, Blender: "Show material color"
+msgid "Show material color\nExclusive to Eevee and Cycles, not Workspace"
+msgstr "顯示材質色彩"
+
+# BFA - reworded, Blender: "Synchronize the visible timeline range with other time-based editors"
+msgid "Synchronize the visible timeline range with other time-based editors\nEach editor to sync needs to have Sync Visible Range on"
+msgstr "與其他基於時間的編輯器同步可見時間軸範圍"
+
+# BFA - reworded, Blender: "Show the grid over the image"
+msgid "Show the grid over the image\nRequires an image to be active and loaded"
+msgstr "在影像上顯示格線"
+
+# BFA - reworded, Blender: "Number of subdivisions between grid lines"
+msgid "Number of subdivisions between grid lines\nJust active with a Unit System of None"
+msgstr "格線條之間的細分數"
+
+# BFA - reworded, Blender: "Vertex Paint mix factor"
+msgid "Vertex Paint mix factor\nNot in wireframe or render shading mode"
+msgstr "繪製頂點混和係數"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Extrude region together along the average normal"
+msgid "Extrude Region\nExtrude region together along the average normal\nHotkey Only Tool! Please use the hotkey to use this tool"
+msgstr "擠出區塊\n沿平均法線一起擠出區塊\n僅限快速鍵的工具！請使用快速鍵來使用此工具"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Select face loop under the cursor"
+msgid "Select face loop under the cursor\nMouse Operator, please use the mouse"
+msgstr "選取游標下的面環\n滑鼠操作，請使用滑鼠"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Affect only vertices connected to the active vertex under the brush"
+msgid "Affect only vertices connected to the active vertex under the brush \nGlobal Auto Masking from Header will override brush settings"
+msgstr "僅影響與筆刷下作用中頂點相連的頂點\n標頭欄中的全域自動遮罩會凌駕筆刷設定"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Do not affect vertices on peaks, based on the surface curvature"
+msgid "Do not affect vertices on peaks, based on the surface curvature \nGlobal Auto Masking from Header will override brush settings"
+msgstr "不影響位於峰頂的頂點，依據表面曲率\n標頭欄中的全域自動遮罩會凌駕筆刷設定"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Do not affect vertices within crevices, based on the surface curvature"
+msgid "Do not affect vertices within crevices, based on the surface curvature \nGlobal Auto Masking from Header will override brush settings"
+msgstr "不影響位於凹縫內的頂點，依據表面曲率\n標頭欄中的全域自動遮罩會凌駕筆刷設定"
+
+# BFA - machine translated, please review
+msgid "Remove \nShift + Click to set users to zero, data will then not be saved\nTo delete the file completely make sure it has no Fake User assigned\nThen either restart Bforartists, or Purge the file"
+msgstr "移除\nShift + 點擊可將使用者數設為零，資料隨後將不會被儲存\n若要完全刪除檔案，請確保它沒有指定偽使用者\n然後重新啟動 Bforartists，或淨空該檔案"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "清理"
 
 # BFA - machine translated, please review
 msgid "Show the key maps that are in no other entry of the tree"

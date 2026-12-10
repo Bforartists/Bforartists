@@ -116,6 +116,11 @@ double BKE_unit_base_scalar(int system, int type);
 bool BKE_unit_is_valid(int system, int type);
 
 /**
+ * \return true if the unit system has units for this type.
+ */
+bool BKE_unit_system_has_type(int system, int type);
+
+/**
  * Apply the needed correction factor to value, based on unit_type
  * (only length-related are affected currently) and `unit->scale_length`.
  */
@@ -177,7 +182,8 @@ enum {
   B_UNIT_COLOR_TEMPERATURE = 14,
   B_UNIT_FREQUENCY = 15,
   B_UNIT_WAVELENGTH_UM = 16,
-  B_UNIT_TYPE_TOT = 17,
+  B_UNIT_AUDIO_LEVEL = 17,
+  B_UNIT_TYPE_TOT = 18,
 };
 
 }  // namespace blender

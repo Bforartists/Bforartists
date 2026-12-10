@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2026-11-08 07:21+0000\n"
 "Last-Translator: Gorazd Gorup <gorupgorazd@gmail.com>\n"
 "Language-Team: Slovenian <https://translate.blender.org/projects/blender-ui/ui/sl/>\n"
@@ -13762,10 +13762,6 @@ msgid "True if the curve contributes no animation due to lack of keyframes or us
 msgstr "Drži, če krivulja ne prispeva k animaciji, ker nima ključnih okvirjev ali koristnih modifikatorjev, in bi jo bilo treba izbrisati"
 
 
-msgid "False when F-Curve could not be evaluated in past, so should be skipped when evaluating"
-msgstr "Ne drži, ko F-krivulje v preteklosti ni bilo mogoče poračunati, zato naj se njeno računanje v bodoče preskoči"
-
-
 msgid "Keyframes"
 msgstr "Ključni okvirji"
 
@@ -23530,6 +23526,10 @@ msgid "6.1 Surround"
 msgstr "Prostorski 6.1"
 
 
+msgid "Track Index"
+msgstr "Indeks steze"
+
+
 msgid "Caching"
 msgstr "Predpomnjenje"
 
@@ -27589,12 +27589,40 @@ msgid "Use Material Mask"
 msgstr "Uporabi masko materiala"
 
 
+msgid "Gizmo"
+msgstr "Manipulator"
+
+
+msgid "Metaball"
+msgstr "Metažoga"
+
+
+msgid "Instances"
+msgstr "Primerki"
+
+
+msgid "Show/Hide"
+msgstr "Pokaži / skrij"
+
+
+msgid "Read"
+msgstr "Branje"
+
+
+msgid "Sample"
+msgstr "Vzorčenje"
+
+
+msgid "Names"
+msgstr "Imena"
+
+
 msgid "Write"
 msgstr "Zapiši"
 
 
-msgid "Merge"
-msgstr "Združi"
+msgid "Bone Roll"
+msgstr "Zasukaj kost"
 
 
 msgid "Primitives"
@@ -27605,12 +27633,12 @@ msgid "Import"
 msgstr "Uvozi"
 
 
-msgid "Show/Hide"
-msgstr "Pokaži / skrij"
-
-
 msgid "Clean Up"
 msgstr "Počisti"
+
+
+msgid "Stroke"
+msgstr "Poteza"
 
 
 msgid "Utilities"
@@ -27621,48 +27649,12 @@ msgid "Deprecated"
 msgstr "Zastarelo"
 
 
-msgid "Special Characters"
-msgstr "Posebni znaki"
-
-
-msgid "Kerning"
-msgstr "Spodsekavanje"
-
-
-msgid "Metaball"
-msgstr "Metažoga"
-
-
 msgid "Math"
 msgstr "Matematika"
 
 
 msgid "UV"
 msgstr "UV"
-
-
-msgid "Read"
-msgstr "Branje"
-
-
-msgid "Names"
-msgstr "Imena"
-
-
-msgid "Render Preview"
-msgstr "Predogled upodobitve"
-
-
-msgid "Sample"
-msgstr "Vzorčenje"
-
-
-msgid "Bone Roll"
-msgstr "Zasukaj kost"
-
-
-msgid "Stroke"
-msgstr "Poteza"
 
 
 msgid "Pivot Point"
@@ -27681,16 +27673,12 @@ msgid "Mask Edit"
 msgstr "Urejanje maske"
 
 
+msgid "Render Preview"
+msgstr "Predogled upodobitve"
+
+
 msgid "Automasking"
 msgstr "Samodejno maskiranje"
-
-
-msgid "Linked"
-msgstr "Povezano"
-
-
-msgid "Layout"
-msgstr "Ureditev"
 
 
 msgid "Mirror"
@@ -27729,10 +27717,6 @@ msgid "Select More/Less"
 msgstr "Izberi več / manj"
 
 
-msgid "Adjust"
-msgstr "Prilagoditev"
-
-
 msgid "Select Similar"
 msgstr "Izberi sorodne"
 
@@ -27741,28 +27725,36 @@ msgid "Select All by Trait"
 msgstr "Izberi vse po značilnosti"
 
 
-msgid "Keying"
-msgstr "Ključenje"
-
-
 msgid "Select Linked"
 msgstr "Izberi povezano"
-
-
-msgid "Tracking"
-msgstr "Sledenje"
 
 
 msgid "Select Loops"
 msgstr "Izberi zanke"
 
 
-msgid "Creative"
-msgstr "Ustvarjanje"
+msgid "Linked"
+msgstr "Povezano"
+
+
+msgid "Layout"
+msgstr "Ureditev"
 
 
 msgid "Assign Material"
 msgstr "Dodeli material"
+
+
+msgid "Adjust"
+msgstr "Prilagoditev"
+
+
+msgid "Keying"
+msgstr "Ključenje"
+
+
+msgid "Tracking"
+msgstr "Sledenje"
 
 
 msgid "Light"
@@ -27771,6 +27763,10 @@ msgstr "Luč"
 
 msgid "Light Probe"
 msgstr "Svetlobna sonda"
+
+
+msgid "Creative"
+msgstr "Ustvarjanje"
 
 
 msgid "Add Image"
@@ -27849,16 +27845,20 @@ msgid "Select by Face Strength"
 msgstr "Izberi glede na krepkost lica"
 
 
-msgid "Gizmo"
-msgstr "Manipulator"
-
-
 msgid "Set Face Strength"
 msgstr "Nastavi krepkost lica"
 
 
-msgid "Instances"
-msgstr "Primerki"
+msgid "Merge"
+msgstr "Združi"
+
+
+msgid "Special Characters"
+msgstr "Posebni znaki"
+
+
+msgid "Kerning"
+msgstr "Spodsekavanje"
 
 
 msgid "Animals"
@@ -44447,10 +44447,6 @@ msgid "Crease Weight"
 msgstr "Teža pregiba"
 
 
-msgid "Track Index"
-msgstr "Indeks steze"
-
-
 msgctxt "Operator"
 msgid "Sync Action Length"
 msgstr "Uskladi dolžino akcije"
@@ -46731,6 +46727,10 @@ msgid "Nested"
 msgstr "Gnezdeno"
 
 
+msgid "Rename"
+msgstr "Preimenuj"
+
+
 msgctxt "Operator"
 msgid "Deselect Objects"
 msgstr "Odznači predmete"
@@ -46816,10 +46816,6 @@ msgstr "Preslikaj uporabnike"
 
 msgid "Paste"
 msgstr "Prilepi"
-
-
-msgid "Rename"
-msgstr "Preimenuj"
 
 
 msgid "New ID"
@@ -53281,6 +53277,14 @@ msgid "Panel containing UI elements"
 msgstr "Plošča, ki vsebuje elemente uporabniškega vmesnika"
 
 
+msgid "glTF"
+msgstr "glTF"
+
+
+msgid "glTF Animations"
+msgstr "Animacije glTF"
+
+
 msgid "Active Tool"
 msgstr "Aktivno orodje"
 
@@ -53381,10 +53385,6 @@ msgid "Viewport Debug"
 msgstr "Razhroščevanje 3D pogleda"
 
 
-msgid "glTF Variants"
-msgstr "Različice glTF"
-
-
 msgid "VR"
 msgstr "VR"
 
@@ -53393,12 +53393,8 @@ msgid "VR Info"
 msgstr "Informacije VR"
 
 
-msgid "glTF"
-msgstr "glTF"
-
-
-msgid "glTF Animations"
-msgstr "Animacije glTF"
+msgid "glTF Variants"
+msgstr "Različice glTF"
 
 
 msgid "Import Settings"
@@ -56843,10 +56839,6 @@ msgid "English (UK)"
 msgstr "Britanska angleščina - English (UK)"
 
 
-msgid "Locale code: en_GB. Translation progress: 92%"
-msgstr "Območni identifikator: en_GB. Napredek prevoda: 92 %"
-
-
 msgid "English (US)"
 msgstr "Ameriška angleščina - English (US)"
 
@@ -56865,10 +56857,6 @@ msgstr "Območni identifikator: eo. Napredek prevoda: 0 %"
 
 msgid "Finnish - Suomi"
 msgstr "Finščina - Suomi"
-
-
-msgid "Locale code: fi_FI. Translation progress: 10%"
-msgstr "Območni identifikator: fi_FI. Napredek prevoda: 10 %"
 
 
 msgid "French - Français"
@@ -56963,10 +56951,6 @@ msgid "Persian - ﯽﺳﺭﺎﻓ"
 msgstr "Perzijščina - ﯽﺳﺭﺎﻓ"
 
 
-msgid "Locale code: fa_IR. Translation progress: 3%"
-msgstr "Območni identifikator: fa_IR. Napredek prevoda: 3 %"
-
-
 msgid "Polish - Polski"
 msgstr "Poljščina - Polski"
 
@@ -57055,10 +57039,6 @@ msgid "Swedish - Svenska"
 msgstr "Švedščina - Svenska"
 
 
-msgid "Locale code: sv_SE. Translation progress: 100%"
-msgstr "Območni identifikator: sv_SE. Napredek prevoda: 100 %"
-
-
 msgid "Tamil - தமிழ்"
 msgstr "Tamilščina - தமிழ்"
 
@@ -57089,10 +57069,6 @@ msgstr "Območni identifikator: uk_UA. Napredek prevoda: 53 %"
 
 msgid "Urdu - وُدرُا"
 msgstr "Úrdu - وُدرُا"
-
-
-msgid "Locale code: ur. Translation progress: 80%"
-msgstr "Območni identifikator: ur. Napredek prevoda: 80 %"
 
 
 msgid "Vietnamese - Tiếng Việt"
@@ -62861,6 +62837,10 @@ msgid "Echo"
 msgstr "Odmev"
 
 
+msgid "Release"
+msgstr "Sprostitev"
+
+
 msgid "Mask modifier for sequence strip"
 msgstr "Modifikator maske za trak sekvence"
 
@@ -65139,10 +65119,6 @@ msgstr "Način tipnega zaznavanja"
 
 msgid "Press"
 msgstr "Pritisk"
-
-
-msgid "Release"
-msgstr "Sprostitev"
 
 
 msgid "Press Release"
@@ -71387,8 +71363,8 @@ msgstr "Način interpolacije"
 
 
 msgctxt "Operator"
-msgid "Easing Mode"
-msgstr "Način blaženja"
+msgid "Easing Type"
+msgstr "Tip blaženja"
 
 
 msgctxt "Operator"
@@ -71525,11 +71501,6 @@ msgstr "Razvrsti"
 
 msgid "Folders"
 msgstr "Imeniki"
-
-
-msgctxt "Operator"
-msgid "Cleanup"
-msgstr "Počisti"
 
 
 msgctxt "Operator"
@@ -71722,11 +71693,6 @@ msgstr "Zgladi (Gauss)"
 msgctxt "Operator"
 msgid "Smooth (Legacy)"
 msgstr "Zgladi (zastarelo)"
-
-
-msgctxt "Operator"
-msgid "Easing Type"
-msgstr "Tip blaženja"
 
 
 msgctxt "Operator"
@@ -72155,8 +72121,8 @@ msgstr "Premakni dol"
 
 
 msgctxt "Operator"
-msgid "Rename..."
-msgstr "Preimenuj ..."
+msgid "Rename Active Strip..."
+msgstr "Preimenuj akcijski trak ..."
 
 
 msgctxt "Operator"
@@ -72167,11 +72133,6 @@ msgstr "Razporeditev stez"
 msgctxt "Operator"
 msgid "Add Above Selected"
 msgstr "Dodaj nad izbrano"
-
-
-msgctxt "Operator"
-msgid "Linked Duplicate"
-msgstr "Podvoji povezano"
 
 
 # BFA - reworded, Blender: "Stop Tweaking Strip Actions"
@@ -72242,6 +72203,12 @@ msgid "Join Group Inputs"
 msgstr "Združi vhode skupine"
 
 
+# BFA - reworded, Blender: "Rename Active Node..."
+msgctxt "Operator"
+msgid "Rename Active Node"
+msgstr "Preimenuj aktivno vozlišče ..."
+
+
 msgctxt "Operator"
 msgid "Mute"
 msgstr "Suspendiraj"
@@ -72255,12 +72222,6 @@ msgstr "Možnosti vozlišča"
 msgctxt "Operator"
 msgid "Unconnected Sockets"
 msgstr "Nepovezane vtičnice"
-
-
-# BFA - reworded, Blender: "Rename Active Node..."
-msgctxt "Operator"
-msgid "Rename Active Node"
-msgstr "Preimenuj aktivno vozlišče ..."
 
 
 msgid "Custom Label"
@@ -72715,11 +72676,6 @@ msgstr "Zrcali interaktivno"
 
 
 msgctxt "Operator"
-msgid "Change Path/Files"
-msgstr "Spremeni pot/datoteke"
-
-
-msgctxt "Operator"
 msgid "Swap Data"
 msgstr "Zamenjaj podatke"
 
@@ -72737,6 +72693,11 @@ msgstr "Pokaži časovne ključe"
 msgctxt "Operator"
 msgid "Ripple Delete"
 msgstr "Izbriši in prestavi"
+
+
+msgctxt "Operator"
+msgid "Rename..."
+msgstr "Preimenuj ..."
 
 
 msgid "Raw"
@@ -72951,11 +72912,6 @@ msgid "Stretch To Fill"
 msgstr "Raztegni do zapolnitve"
 
 
-msgctxt "Operator"
-msgid "Rename Active Strip..."
-msgstr "Preimenuj akcijski trak ..."
-
-
 msgctxt "Sequence"
 msgid "Split"
 msgstr "Razcepi"
@@ -73007,17 +72963,17 @@ msgstr "Odstrani vrzeli (vse)"
 
 
 msgctxt "Operator"
+msgid "Toggle Meta"
+msgstr "Preklopi meta"
+
+
+msgctxt "Operator"
 msgid "Delete Strip & Data"
 msgstr "Izbriši trak in podatke"
 
 
 msgid "Add Transition"
 msgstr "Dodaj prehod"
-
-
-msgctxt "Operator"
-msgid "Toggle Meta"
-msgstr "Preklopi meta"
 
 
 msgid "Custom Proxy"
@@ -74957,6 +74913,11 @@ msgstr "Posodobi vse poti gibanja"
 
 
 msgctxt "Operator"
+msgid "Set Attribute..."
+msgstr "Nastavi atribut ..."
+
+
+msgctxt "Operator"
 msgid "Sort Elements"
 msgstr "Razvrsti elemente"
 
@@ -75135,11 +75096,6 @@ msgstr "Pretvori tip"
 msgctxt "Operator"
 msgid "Set Resolution"
 msgstr "Nastavi ločljivost"
-
-
-msgctxt "Operator"
-msgid "Set Attribute..."
-msgstr "Nastavi atribut ..."
 
 
 msgctxt "Operator"
@@ -75655,16 +75611,6 @@ msgstr "Samo polnila"
 
 
 msgctxt "Operator"
-msgid "Delete Segment"
-msgstr "Izbriši segment"
-
-
-msgctxt "Operator"
-msgid "Delete Point"
-msgstr "Izbriši točko"
-
-
-msgctxt "Operator"
 msgid "Copyright ©"
 msgstr "Avtorske pravice ©"
 
@@ -76032,11 +75978,6 @@ msgstr "Izbriši robove"
 
 
 msgctxt "Operator"
-msgid "Bridge Faces"
-msgstr "Premosti lica"
-
-
-msgctxt "Operator"
 msgid "Delete Faces"
 msgstr "Izbriši lica"
 
@@ -76146,11 +76087,6 @@ msgstr "Kamerna goriščna razdalja: %.1f mm"
 
 msgid "Camera Focal Length: %.1f°"
 msgstr "Kamerna goriščna razdalja: %.1f°"
-
-
-msgctxt "Operator"
-msgid "DOF Distance (Pick)"
-msgstr "Razdalja globinske ostrine (izberi)"
 
 
 msgctxt "Operator"
@@ -76390,13 +76326,13 @@ msgstr "Podvoji sredstvo ..."
 
 
 msgctxt "Operator"
-msgid "Delete Asset"
-msgstr "Izbriši sredstvo"
+msgid "Save As Asset..."
+msgstr "Shrani kot sredstvo ..."
 
 
 msgctxt "Operator"
-msgid "Save As Asset..."
-msgstr "Shrani kot sredstvo ..."
+msgid "Delete Asset"
+msgstr "Izbriši sredstvo"
 
 
 msgid "UV Map Needed"
@@ -86283,12 +86219,12 @@ msgid "Extinction"
 msgstr "Ekstinkcija"
 
 
-msgid "Thin Wall"
-msgstr "Tanek zid"
+msgid "Transmission Weight"
+msgstr "Teža prepustnosti"
 
 
-msgid "Diffuse Roughness"
-msgstr "Hrapavost razpršitve"
+msgid "Transmission Depth"
+msgstr "Globina prepustnosti"
 
 
 msgid "Subsurface Weight"
@@ -86297,6 +86233,38 @@ msgstr "Podpovršinska utež"
 
 msgid "Subsurface Radius"
 msgstr "Podpovršinski polmer"
+
+
+msgid "Coat Weight"
+msgstr "Teža premaza"
+
+
+msgid "Coat Roughness"
+msgstr "Hrapavost premaza"
+
+
+msgid "Coat IOR"
+msgstr "Lomni količnik premaza"
+
+
+msgid "Emission Color"
+msgstr "Barva emisije"
+
+
+msgid "Color of light emission from the surface"
+msgstr "Barva svetlobne emisije na površini"
+
+
+msgid "Subsurface"
+msgstr "Podpovršinsko sipanje"
+
+
+msgid "Thin Wall"
+msgstr "Tanek zid"
+
+
+msgid "Diffuse Roughness"
+msgstr "Hrapavost razpršitve"
 
 
 msgid "Subsurface Scale"
@@ -86315,22 +86283,6 @@ msgid "Anisotropic Rotation"
 msgstr "Anizotropna rotacija"
 
 
-msgid "Transmission Weight"
-msgstr "Teža prepustnosti"
-
-
-msgid "Coat Weight"
-msgstr "Teža premaza"
-
-
-msgid "Coat Roughness"
-msgstr "Hrapavost premaza"
-
-
-msgid "Coat IOR"
-msgstr "Lomni količnik premaza"
-
-
 msgid "Coat Normal"
 msgstr "Normala premaza"
 
@@ -86341,10 +86293,6 @@ msgstr "Teža leska"
 
 msgid "Sheen Roughness"
 msgstr "Hrapavost leska"
-
-
-msgid "Emission Color"
-msgstr "Barva emisije"
 
 
 msgctxt "NodeTree"
@@ -86371,20 +86319,12 @@ msgid "Blends between a dielectric and metallic material model. At 0.0 the mater
 msgstr "Kombinira modela dielektričnega in kovinskega materiala. Pri vrednosti 0.0 material tvori temeljna plast razpršitve ali prepustnosti, ki jo prekriva plast zrcalne odbojnosti. Vrednost 1.0 vrne popolno zrcalno odbojnost, obarvano s temeljno barvo, brez razpršene odbojnosti ali prepuščanja"
 
 
-msgid "Color of light emission from the surface"
-msgstr "Barva svetlobne emisije na površini"
-
-
 msgid "Strength of the emitted light. A value of 1.0 ensures that the object in the image has the exact same color as the Emission Color"
 msgstr "Moč oddane svetlobe. Vrednost 1.0 poskrbi, da ima predmet na sliki enako barvo, kot je nastavljena za emisijsko barvo"
 
 
 msgid "IOR Level"
 msgstr "Nivo lomnega količnika"
-
-
-msgid "Subsurface"
-msgstr "Podpovršinsko sipanje"
 
 
 msgid "Sheen"
@@ -86514,10 +86454,6 @@ msgstr "Globina sijaja"
 
 msgid "Transparent Depth"
 msgstr "Globina prozornosti"
-
-
-msgid "Transmission Depth"
-msgstr "Globina prepustnosti"
 
 
 msgid "Portal Depth"
@@ -89699,3 +89635,64 @@ msgstr "Posodobitev na najnovejšo različico sistema macOS bo morda nudila bolj
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "Prikaži ali skrij območja urejevalnika (orodna vrstica, stranska vrstica, kanali)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_nla.py
+msgctxt "Operator"
+msgid "Linked Duplicate"
+msgstr "Podvoji povezano"
+
+# BFA - reworded, Blender: "Change Path/Files..."
+msgctxt "Operator"
+msgid "Change Path/Files"
+msgstr "Spremeni pot/datoteke"
+
+# BFA - reworded, Blender: "Pick DOF Distance"
+msgctxt "Operator"
+msgid "DOF Distance (Pick)"
+msgstr "Razdalja globinske ostrine (izberi)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_view3d.py
+msgctxt "Operator"
+msgid "Delete Segment"
+msgstr "Izbriši segment"
+
+# BFA - reworded, Blender: "Execute the current console line as a Python expression"
+msgid "Console Execute\nExecute the current console line as a Python expression"
+msgstr "Izvede trenutno ukazno vrstico kot izraz v Pythonu"
+
+# BFA - reworded, Blender: "Print a message when the terminal initializes"
+msgid "Console Banner\nPrint a message when the terminal initializes"
+msgstr "Ko se terminal zažene, naj se izpiše naslovno sporočilo"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr "Nastavi trenutni jezik konzole"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "Z zunanjim predvajalnikom predvaja upodobljene okvirje/posnetke"
+
+# BFA - reworded, Blender: "Transparent scene display. Allow selecting through items"
+msgid "Transparent scene display. Allow selecting through items\nAlternative shortcut: Alt Y"
+msgstr "Prosojni prikaz prizora. Omogoča izbiro skozi elemente"
+
+# BFA - reworded, Blender: "Color strength for new strokes (affect alpha factor of color)"
+msgid "Color strength for new strokes (affect alpha factor of color)\nHotkey in the default keymap: C"
+msgstr "Moč barve za nove poteze (vpliva na barvni množitelj alfa)"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "Jakost učinka čopiča, ko ga nanesemo"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "Moč čopiča"
+
+# BFA - reworded, Blender: "Synchronize the visible timeline range with other time-based editors"
+msgid "Synchronize the visible timeline range with other time-based editors\nEach editor to sync needs to have Sync Visible Range on"
+msgstr "Uskladi vidni interval časovnega traku z drugimi časovno odvisnimi urejevalniki"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "Počisti"

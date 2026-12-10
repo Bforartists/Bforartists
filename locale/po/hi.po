@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2025-12-04 22:18+0000\n"
 "Last-Translator: Jackson Zheng <business.jackson.zheng@gmail.com>\n"
 "Language-Team: Hindi <https://translate.blender.org/projects/blender-ui/ui/hi/>\n"
@@ -2570,24 +2570,8 @@ msgid "Placement"
 msgstr "नियोजन"
 
 
-msgid "Merge"
-msgstr "विलय करें"
-
-
-msgid "Import"
-msgstr "आयात करें"
-
-
 msgid "Show/Hide"
 msgstr "छुपाएँ / दिखाएँ"
-
-
-msgid "Math"
-msgstr "गणित"
-
-
-msgid "UV"
-msgstr "यूवी"
 
 
 msgid "Names"
@@ -2596,6 +2580,18 @@ msgstr "नाम"
 
 msgid "Bone Roll"
 msgstr "हड्डी पंजी"
+
+
+msgid "Import"
+msgstr "आयात करें"
+
+
+msgid "Math"
+msgstr "गणित"
+
+
+msgid "UV"
+msgstr "यूवी"
 
 
 msgid "Snap"
@@ -2644,6 +2640,10 @@ msgstr "हड्डी विकल्प बंद/बुझ"
 
 msgid "Enable Bone Options"
 msgstr "हड्डी विकल्प को सक्षम करें"
+
+
+msgid "Merge"
+msgstr "विलय करें"
 
 
 msgid "Basic"
@@ -6544,3 +6544,11 @@ msgstr "प्रकार"
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "संपादक क्षेत्रों को दिखाएँ या छिपाएँ (टूलबार, साइडबार, चैनल)"
+
+# BFA - reworded, Blender: "Make channels grouped under this channel visible"
+msgid "Expand\nMake channels grouped under this channel visible"
+msgstr "सरणि दिखाई इस सरणि के तहत समूहीकृत करें"
+
+# BFA - reworded, Blender: "Does F-Curve contribute to result"
+msgid "Mute Channel\nDoes F-Curve contribute to result"
+msgstr "F-वक्र के लिए परिणाम योगदान करता है"

@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2026-09-06 05:02+0000\n"
 "Last-Translator: Benjamin Anshin <benanshin@gmail.com>\n"
 "Language-Team: Korean <https://translate.blender.org/projects/blender-ui/ui/ko/>\n"
@@ -13139,10 +13139,6 @@ msgid "True if the curve contributes no animation due to lack of keyframes or us
 msgstr "키 프레임이나 유용한 모디파이어가 없기 때문에 커브가 애니메이션에 영향을주지 않으며 삭제해야하는 경우 true입니다"
 
 
-msgid "False when F-Curve could not be evaluated in past, so should be skipped when evaluating"
-msgstr "과거에 F-커브를 평가할 수 없었던 경우 False이므로 평가시 건너 뜁니다"
-
-
 msgid "Keyframes"
 msgstr "키 프레임"
 
@@ -26012,6 +26008,7 @@ msgid "Display As"
 msgstr "다음으로 표시"
 
 
+# BFA - reworded, Blender: "How to display object in viewport"
 msgid "How to display object in the viewport (has no effect in Rendered shading)"
 msgstr "뷰포트에 오브젝트를 표시하는 방법"
 
@@ -28682,6 +28679,10 @@ msgstr "이 사운드 데이터 블록으로 사용된 사운드 샘플 파일"
 
 msgid "Sample rate of the audio in Hz"
 msgstr "오디오의 샘플 레이트(Hz)"
+
+
+msgid "Track Index"
+msgstr "인덱스 추적"
 
 
 msgid "Caching"
@@ -35089,12 +35090,40 @@ msgid "Editor menu containing buttons"
 msgstr "버튼이 포함된 에디터 메뉴"
 
 
+msgid "Gizmo"
+msgstr "기즈모"
+
+
+msgid "Metaball"
+msgstr "메타볼"
+
+
+msgid "Instances"
+msgstr "인스턴스"
+
+
+msgid "Show/Hide"
+msgstr "표시/숨기기"
+
+
+msgid "Read"
+msgstr "읽기"
+
+
+msgid "Sample"
+msgstr "샘플"
+
+
+msgid "Names"
+msgstr "이름"
+
+
 msgid "Write"
 msgstr "쓰기"
 
 
-msgid "Merge"
-msgstr "병합"
+msgid "Bone Roll"
+msgstr "뼈대 롤"
 
 
 msgid "Primitives"
@@ -35105,12 +35134,12 @@ msgid "Import"
 msgstr "가져오기"
 
 
-msgid "Show/Hide"
-msgstr "표시/숨기기"
-
-
 msgid "Clean Up"
 msgstr "정리"
+
+
+msgid "Stroke"
+msgstr "스트로크"
 
 
 msgid "Utilities"
@@ -35121,48 +35150,12 @@ msgid "Deprecated"
 msgstr "사용 중단"
 
 
-msgid "Special Characters"
-msgstr "특수 문자"
-
-
-msgid "Kerning"
-msgstr "자간"
-
-
-msgid "Metaball"
-msgstr "메타볼"
-
-
 msgid "Math"
 msgstr "수학"
 
 
 msgid "UV"
 msgstr "UV"
-
-
-msgid "Read"
-msgstr "읽기"
-
-
-msgid "Names"
-msgstr "이름"
-
-
-msgid "Render Preview"
-msgstr "렌더링 미리보기"
-
-
-msgid "Sample"
-msgstr "샘플"
-
-
-msgid "Bone Roll"
-msgstr "뼈대 롤"
-
-
-msgid "Stroke"
-msgstr "스트로크"
 
 
 msgid "Pivot Point"
@@ -35181,6 +35174,10 @@ msgid "Mask Edit"
 msgstr "마스크 편집"
 
 
+msgid "Render Preview"
+msgstr "렌더링 미리보기"
+
+
 msgid "Automasking"
 msgstr "오토마스킹"
 
@@ -35191,14 +35188,6 @@ msgstr "페이스 세트 편집"
 
 msgid "Vertex Group Locks"
 msgstr "버텍스 그룹 잠금"
-
-
-msgid "Linked"
-msgstr "연결됨"
-
-
-msgid "Layout"
-msgstr "레이아웃"
 
 
 msgid "Mirror"
@@ -35237,10 +35226,6 @@ msgid "Select More/Less"
 msgstr "선택 증가/감소"
 
 
-msgid "Adjust"
-msgstr "조정"
-
-
 msgid "Select Similar"
 msgstr "유사한 선택"
 
@@ -35249,28 +35234,36 @@ msgid "Select All by Trait"
 msgstr "형질로 모두 선택"
 
 
-msgid "Keying"
-msgstr "키잉"
-
-
 msgid "Select Linked"
 msgstr "연결된 선택"
-
-
-msgid "Tracking"
-msgstr "트래킹"
 
 
 msgid "Select Loops"
 msgstr "루프를 선택"
 
 
-msgid "Creative"
-msgstr "크리에이티브"
+msgid "Linked"
+msgstr "연결됨"
+
+
+msgid "Layout"
+msgstr "레이아웃"
 
 
 msgid "Assign Material"
 msgstr "머티리얼을 할당"
+
+
+msgid "Adjust"
+msgstr "조정"
+
+
+msgid "Keying"
+msgstr "키잉"
+
+
+msgid "Tracking"
+msgstr "트래킹"
 
 
 msgid "Light"
@@ -35279,6 +35272,10 @@ msgstr "라이트"
 
 msgid "Light Probe"
 msgstr "라이트 프로브"
+
+
+msgid "Creative"
+msgstr "크리에이티브"
 
 
 msgid "Add Image"
@@ -35381,16 +35378,20 @@ msgid "Select by Face Strength"
 msgstr "페이스 강도로 선택"
 
 
-msgid "Gizmo"
-msgstr "기즈모"
-
-
 msgid "Set Face Strength"
 msgstr "페이스 강도를 설정"
 
 
-msgid "Instances"
-msgstr "인스턴스"
+msgid "Merge"
+msgstr "병합"
+
+
+msgid "Special Characters"
+msgstr "특수 문자"
+
+
+msgid "Kerning"
+msgstr "자간"
 
 
 msgid "Keyframe Insert Pie"
@@ -71038,10 +71039,6 @@ msgid "Push action down onto the top of the NLA stack as a new strip"
 msgstr "새로운 스트립으로 NLA 스텍의 위에 액션을 아래로 밀기"
 
 
-msgid "Track Index"
-msgstr "인덱스 추적"
-
-
 msgid "Index of NLA action track to perform pushdown operation on"
 msgstr "푸시다운 작업을 수행할 NLA 액션 트랙의 인덱스"
 
@@ -76610,8 +76607,8 @@ msgid "Nested"
 msgstr "중첩됨"
 
 
-msgid "Add as child of selected collection"
-msgstr "선택한 컬렉션의 자식으로 추가"
+msgid "Rename"
+msgstr "이름을 변경"
 
 
 msgctxt "Operator"
@@ -76806,10 +76803,6 @@ msgstr "데이터 블록을 사용하지 않아도 저장되도록 보장 (예: 
 
 msgid "Clear Fake User"
 msgstr "페이크 유저를 지우기"
-
-
-msgid "Rename"
-msgstr "이름을 변경"
 
 
 msgctxt "Operator"
@@ -87655,6 +87648,30 @@ msgid "Offset to apply to animation timestamps, in frames"
 msgstr "애니메이션 타임스탬프에 적용할 오프셋, 프레임 단위"
 
 
+msgid "Positive X axis"
+msgstr "양의 X 축"
+
+
+msgid "Positive Y axis"
+msgstr "양의 Y 축"
+
+
+msgid "Positive Z axis"
+msgstr "양의 Z축"
+
+
+msgid "Negative X axis"
+msgstr "음의 X 축"
+
+
+msgid "Negative Y axis"
+msgstr "음의 Y 축"
+
+
+msgid "Negative Z axis"
+msgstr "음의 Z축"
+
+
 msgid "Vertex colors in the file are in sRGB color space"
 msgstr "파일의 버텍스 색상은 sRGB 색상 공간에 있음"
 
@@ -87960,30 +87977,6 @@ msgstr "내보내기 버텍스 그룹"
 
 msgid "Export the name of the vertex group of a face. It is approximated by choosing the vertex group with the most members among the vertices of a face"
 msgstr "페이스의 버텍스 그룹 이름을 내보내기. 페이스의 정점 중 멤버가 가장 많은 버텍스 그룹을 선택하여 근사값을 구함"
-
-
-msgid "Positive X axis"
-msgstr "양의 X 축"
-
-
-msgid "Positive Y axis"
-msgstr "양의 Y 축"
-
-
-msgid "Positive Z axis"
-msgstr "양의 Z축"
-
-
-msgid "Negative X axis"
-msgstr "음의 X 축"
-
-
-msgid "Negative Y axis"
-msgstr "음의 Y 축"
-
-
-msgid "Negative Z axis"
-msgstr "음의 Z축"
 
 
 msgid "Write filename only"
@@ -89206,10 +89199,6 @@ msgstr "스키마 = 없음. 내보내기 세분화된 메시지"
 
 msgid "Best Match"
 msgstr "베스트 매치"
-
-
-msgid "Scheme = Catmull-Clark, when possible. Reverts to exporting the subdivided mesh for the Simple subdivision type"
-msgstr "스키마 = 캣멀-클라크, 가능하면. 단순 분할 유형에 대해 세분화된 메시지를 내보내는 것으로 되돌림"
 
 
 msgid "Export Textures"
@@ -90671,6 +90660,18 @@ msgid "Panel containing UI elements"
 msgstr "UI 요소가 포함된 패널"
 
 
+msgid "glTF Material Variants"
+msgstr "glTF 머티리얼 배리언트"
+
+
+msgid "glTF"
+msgstr "glTF"
+
+
+msgid "glTF Animations"
+msgstr "glTF 애니메이션"
+
+
 msgid "Active Tool"
 msgstr "활성 도구"
 
@@ -90783,14 +90784,6 @@ msgid "Viewport Debug"
 msgstr "뷰포트 디버그"
 
 
-msgid "glTF Variants"
-msgstr "glTF 변형"
-
-
-msgid "glTF Material Variants"
-msgstr "glTF 머티리얼 배리언트"
-
-
 msgid "VR"
 msgstr "VR"
 
@@ -90799,12 +90792,8 @@ msgid "VR Info"
 msgstr "VR 정보"
 
 
-msgid "glTF"
-msgstr "glTF"
-
-
-msgid "glTF Animations"
-msgstr "glTF 애니메이션"
+msgid "glTF Variants"
+msgstr "glTF 변형"
 
 
 msgid "Import Settings"
@@ -96015,10 +96004,6 @@ msgstr "로캘 코드: ml. 번역 진행률: 0%"
 
 msgid "Persian - ﯽﺳﺭﺎﻓ"
 msgstr "페르시아어 - ﯽﺳﺭﺎﻓ"
-
-
-msgid "Locale code: fa_IR. Translation progress: 3%"
-msgstr "로캘 코드: fa_IR. 번역 진행률: 3%"
 
 
 msgid "Polish - Polski"
@@ -107729,6 +107714,10 @@ msgid "Multiply the intensity of each pixel"
 msgstr "각 픽셀의 강도를 곱하기"
 
 
+msgid "Release"
+msgstr "릴리즈"
+
+
 msgid "RGB curves modifier for sequence strip"
 msgstr "시퀀스 스트립의 RGB커브 모디파이어"
 
@@ -113471,10 +113460,6 @@ msgstr "프레스"
 
 msgid "Apply haptics on button press"
 msgstr "버튼 누를 때 햅틱 적용"
-
-
-msgid "Release"
-msgstr "릴리즈"
 
 
 msgid "Apply haptics on button release"
@@ -122924,8 +122909,8 @@ msgstr "보간 모드"
 
 
 msgctxt "Operator"
-msgid "Easing Mode"
-msgstr "이징 모드"
+msgid "Easing Type"
+msgstr "완화 유형"
 
 
 msgctxt "Operator"
@@ -123062,11 +123047,6 @@ msgstr "정렬 기준"
 
 msgid "Folders"
 msgstr "폴더"
-
-
-msgctxt "Operator"
-msgid "Cleanup"
-msgstr "정리"
 
 
 msgctxt "Operator"
@@ -123254,11 +123234,6 @@ msgstr "스무스(가우스)"
 msgctxt "Operator"
 msgid "Smooth (Legacy)"
 msgstr "스무스 (레거시)"
-
-
-msgctxt "Operator"
-msgid "Easing Type"
-msgstr "완화 유형"
 
 
 msgctxt "Operator"
@@ -123648,18 +123623,8 @@ msgstr "아래로 이동"
 
 
 msgctxt "Operator"
-msgid "Rename..."
-msgstr "이름을 변경..."
-
-
-msgctxt "Operator"
 msgid "Add Above Selected"
 msgstr "선택 항목 위에 추가"
-
-
-msgctxt "Operator"
-msgid "Linked Duplicate"
-msgstr "연결된 중복"
 
 
 # BFA - reworded, Blender: "Stop Tweaking Strip Actions"
@@ -124140,11 +124105,6 @@ msgstr "쌍방향 미러"
 
 
 msgctxt "Operator"
-msgid "Change Path/Files"
-msgstr "경로/파일을 변경"
-
-
-msgctxt "Operator"
 msgid "Swap Data"
 msgstr "교환 데이터"
 
@@ -124152,6 +124112,11 @@ msgstr "교환 데이터"
 msgctxt "Operator"
 msgid "Copy to Selected Strips..."
 msgstr "선택한 스트립으로 복사"
+
+
+msgctxt "Operator"
+msgid "Rename..."
+msgstr "이름을 변경..."
 
 
 msgid "Raw"
@@ -124401,17 +124366,17 @@ msgstr "간격 제거(모두)"
 
 
 msgctxt "Operator"
+msgid "Toggle Meta"
+msgstr "메타를 전환"
+
+
+msgctxt "Operator"
 msgid "Delete Strip & Data"
 msgstr "스트립 및 데이터 삭제"
 
 
 msgid "Add Transition"
 msgstr "전환을 추가"
-
-
-msgctxt "Operator"
-msgid "Toggle Meta"
-msgstr "메타를 전환"
 
 
 msgid "Custom Proxy"
@@ -126898,16 +126863,6 @@ msgstr "샤프 버텍스"
 
 
 msgctxt "Operator"
-msgid "Delete Segment"
-msgstr "세그먼트를 삭제"
-
-
-msgctxt "Operator"
-msgid "Delete Point"
-msgstr "포인트를 삭제"
-
-
-msgctxt "Operator"
 msgid "Copyright ©"
 msgstr "저작권 ©"
 
@@ -127275,11 +127230,6 @@ msgstr "에지를 삭제"
 
 
 msgctxt "Operator"
-msgid "Bridge Faces"
-msgstr "페이스를 브릿지"
-
-
-msgctxt "Operator"
 msgid "Delete Faces"
 msgstr "페이스를 삭제"
 
@@ -127389,11 +127339,6 @@ msgstr "카메라 초점 거리: %.1fmm"
 
 msgid "Camera Focal Length: %.1f°"
 msgstr "카메라 초점 거리: %.1f°"
-
-
-msgctxt "Operator"
-msgid "DOF Distance (Pick)"
-msgstr "DOF 거리 (선택)"
 
 
 msgctxt "Operator"
@@ -127638,13 +127583,13 @@ msgstr "중복 어셋"
 
 
 msgctxt "Operator"
-msgid "Delete Asset"
-msgstr "어셋 삭제"
+msgid "Save As Asset..."
+msgstr "다른 이름으로 저장"
 
 
 msgctxt "Operator"
-msgid "Save As Asset..."
-msgstr "다른 이름으로 저장"
+msgid "Delete Asset"
+msgstr "어셋 삭제"
 
 
 msgid "UV Map Needed"
@@ -129119,14 +129064,6 @@ msgstr "읽을 수 없음"
 
 msgid "Unable to open"
 msgstr "열 수 없음"
-
-
-msgid "Data-block '%s' had an invalid embedded node group, which has not been read"
-msgstr "데이터 블록 '%s'에 읽지 않은 잘못된 임베디드 노드 그룹이 있음"
-
-
-msgid "Scene '%s' had an invalid root collection, which has not been read"
-msgstr "씬 '%s'에 읽지 않은 잘못된 루트 컬렉션이 있음"
 
 
 msgid "Library '%s', '%s' had multiple instances, save and reload!"
@@ -133676,6 +133613,10 @@ msgid "Modifier is disabled"
 msgstr "모디파이어를 사용할 수 없음"
 
 
+msgid "No frames to bake"
+msgstr "베이크하는 프레임이 없음"
+
+
 msgid "Modifiers cannot be added to object '%s'"
 msgstr "오브젝트 '%s'에 모디파이어를 추가 할 수 없음"
 
@@ -134186,10 +134127,6 @@ msgstr "볼륨 \"%s\"을 로드하지 못했음: %s"
 
 msgid "Volume \"%s\" contains points, only voxel grids are supported"
 msgstr "볼륨 \"%s\"에는 포인트가 포함되며, 복셀 그리드만 지원함"
-
-
-msgid "No frames to bake"
-msgstr "베이크하는 프레임이 없음"
 
 
 msgid "Bake failed: no Dynamic Paint modifier found"
@@ -139915,10 +139852,6 @@ msgid "Mesh '%s', Attribute '%s' (domain %d, type %d) cannot be converted to USD
 msgstr "메시지 '%s', 속성 '%s'(도메인 %d, 유형 %d)는 USD로 변환할 수 없음"
 
 
-msgid "USD export: Simple subdivision not supported, exporting subdivided mesh"
-msgstr "USD 내보내기: 단순 분할 미지원, 세분화된 메시지 내보내기"
-
-
 msgid "Instances number '%d' does not match transforms size '%d'"
 msgstr "인스턴스 번호 '%d'가 트랜스폼 크기 '%d'와 일치하지 없음"
 
@@ -143475,10 +143408,6 @@ msgstr "글레어 밝기 조정함"
 
 msgid "Adjusts the saturation of the glare"
 msgstr "글레어 채도 조정함"
-
-
-msgid "Tints the glare. Consider desaturating the glare to more accurate tinting"
-msgstr "글레어에 색을 입힙니다. 글레어의 채도를 낮춰 더 정확한 색 입히기를 고려하세요."
 
 
 msgid "The size of the glare relative to the image. 1 means the glare covers the entire image, 0.5 means the glare covers half the image, and so on"
@@ -147574,8 +147503,12 @@ msgid "Amount of anisotropy for reflection. Higher values give elongated highlig
 msgstr "반사의 이방성 양. 더 높은 값은 접선 방향으로 길쭉한 하이라이트를 제공합니다"
 
 
-msgid "Diffuse Roughness"
-msgstr "확산 거칠기"
+msgid "Transmission Weight"
+msgstr "투과 무게"
+
+
+msgid "Transmission Depth"
+msgstr "전송 깊이"
 
 
 msgid "Subsurface Weight"
@@ -147584,6 +147517,34 @@ msgstr "부분체 무게"
 
 msgid "Subsurface Radius"
 msgstr "부분체 반지름"
+
+
+msgid "Coat Weight"
+msgstr "코트 무게"
+
+
+msgid "Coat Roughness"
+msgstr "코트 거칠기"
+
+
+msgid "Coat IOR"
+msgstr "코트 IOR"
+
+
+msgid "Emission Color"
+msgstr "발광 색상"
+
+
+msgid "Color of light emission from the surface"
+msgstr "표면에서 나오는 빛의 색상"
+
+
+msgid "Subsurface"
+msgstr "서브서피스"
+
+
+msgid "Diffuse Roughness"
+msgstr "확산 거칠기"
 
 
 msgid "Subsurface Scale"
@@ -147602,22 +147563,6 @@ msgid "Anisotropic Rotation"
 msgstr "이방성 회전"
 
 
-msgid "Transmission Weight"
-msgstr "투과 무게"
-
-
-msgid "Coat Weight"
-msgstr "코트 무게"
-
-
-msgid "Coat Roughness"
-msgstr "코트 거칠기"
-
-
-msgid "Coat IOR"
-msgstr "코트 IOR"
-
-
 msgid "Coat Normal"
 msgstr "코트 법선"
 
@@ -147628,10 +147573,6 @@ msgstr "샤인 무게"
 
 msgid "Sheen Roughness"
 msgstr "샤인 거칠기"
-
-
-msgid "Emission Color"
-msgstr "발광 색상"
 
 
 msgctxt "NodeTree"
@@ -147742,20 +147683,12 @@ msgid "Color of the sheen reflection"
 msgstr "그녀의 광택 반사 색상"
 
 
-msgid "Color of light emission from the surface"
-msgstr "표면에서 나오는 빛의 색상"
-
-
 msgid "Strength of the emitted light. A value of 1.0 ensures that the object in the image has the exact same color as the Emission Color"
 msgstr "방출된 빛의 강도. 값이 1.0이면 이미지 내 객체의 색상이 Emission Color와 정확히 일치함"
 
 
 msgid "IOR Level"
 msgstr "아이오 레벨함"
-
-
-msgid "Subsurface"
-msgstr "서브서피스"
 
 
 msgid "Sheen"
@@ -147973,10 +147906,6 @@ msgstr "광택 깊이"
 
 msgid "Transparent Depth"
 msgstr "투명 깊이"
-
-
-msgid "Transmission Depth"
-msgstr "전송 깊이"
 
 
 msgid "Portal Depth"
@@ -150210,6 +150139,10 @@ msgstr "픽셀 아트"
 
 msgid "Utility"
 msgstr "유틸리티"
+
+
+msgid "Tints the glare. Consider desaturating the glare to more accurate tinting"
+msgstr "글레어에 색을 입힙니다. 글레어의 채도를 낮춰 더 정확한 색 입히기를 고려하세요."
 
 
 msgid "Chromatic Aberration"
@@ -167667,6 +167600,283 @@ msgstr "섹션 없음"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}: {:d}"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_nla.py
+msgctxt "Operator"
+msgid "Linked Duplicate"
+msgstr "연결된 중복"
+
+# BFA - reworded, Blender: "Change Path/Files..."
+msgctxt "Operator"
+msgid "Change Path/Files"
+msgstr "경로/파일을 변경"
+
+# BFA - reworded, Blender: "Pick DOF Distance"
+msgctxt "Operator"
+msgid "DOF Distance (Pick)"
+msgstr "DOF 거리 (선택)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_view3d.py
+msgctxt "Operator"
+msgid "Delete Segment"
+msgstr "세그먼트를 삭제"
+
+# BFA - reworded, Blender: "Export Keying Set to a Python script"
+msgid "Export Keying Set\nExport Keying Set to a Python script\nImport goes across Text Editor. Open, then run the Python file"
+msgstr "파이썬 스크립트로 내보내기 설정하기"
+
+# BFA - reworded, Blender: "Mark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgid "Clear Useless Actions\nMark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgstr "\"액션 라이브러리\"를 보존하는 파일 저장 및 다시 로드 후 삭제할 수 있도록 F-커브가 없는 액션을 표시함"
+
+# BFA - reworded, Blender: "Connect active node to the active output node of the node tree"
+msgid "Connect active node to the active output node of the node tree. \nOnly works under mouse cursor"
+msgstr "활성 노드를 노드 트리의 활성 출력 노드에 연결함"
+
+# BFA - reworded, Blender: "Execute the current console line as a Python expression"
+msgid "Console Execute\nExecute the current console line as a Python expression"
+msgstr "현재 콘솔 선을 파이썬 표현식으로 실행함"
+
+# BFA - reworded, Blender: "Evaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgid "Console Autocomplete\nEvaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgstr "네임스페이스를 커서까지 평가하고 옵션 목록을 제공하거나 이름이 하나만 있으면 이름을 완성"
+
+# BFA - reworded, Blender: "Print a message when the terminal initializes"
+msgid "Console Banner\nPrint a message when the terminal initializes"
+msgstr "터미널 초기화 될 때 메시지를 출력"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr "이 콘솔에 대한 현재 언어를 설정"
+
+# BFA - reworded, Blender: "Fill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgid "Fill Range by Selection\nFill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgstr "범위 최소/최대 항목은 선택한 메시 오브젝트와 소스 오브젝트(사용자 지정 오브젝트 또는 활성 카메라) 사이의 최소/최대 거리로 입력함"
+
+# BFA - reworded, Blender: "Edit image in an external application"
+msgid "Image Edit Externally\nEdit image in an external application"
+msgstr "외부 어플리케이션에서 이미지를 편집합니다"
+
+# BFA - reworded, Blender: "Edit a snapshot of the 3D Viewport in an external image editor"
+msgid "Project Edit\nEdit a snapshot of the 3D Viewport in an external image editor"
+msgstr "외부 이미지 에디터에서 3D 뷰포트의 스냅샷 편집하기"
+
+# BFA - reworded, Blender: "Project edited image back onto the object"
+msgid "Project Apply\nProject edited image back onto the object"
+msgstr "오브젝트에 다시 편집된 이미지를 투사"
+
+# BFA - reworded, Blender: "Sets a Subdivision Surface level (1 to 5)"
+msgid "Subdivision Set\nSets a Subdivision Surface Level (1 to 5)"
+msgstr "분할 표면 수준(1~5)을 설정"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "외부 플레이어를 사용하여 렌더링된 프레임/무비을 재생합니다"
+
+# BFA - reworded, Blender: "Deinterlace all selected movie sources"
+msgid "Deinterlace Movies\nDeinterlace all selected movie sources"
+msgstr "선택된 모든 무비 소스를 디인터레이스"
+
+# BFA - reworded, Blender: "Follow UVs from active quads along continuous face loops"
+msgid "Follow Active Quads\nFollow UVs from active quads along continuous face loops"
+msgstr "연속 페이스 루프를 따라 활성 쿼드에서 UV를 따라가기"
+
+# BFA - reworded, Blender: "Pack each face's UVs into the UV bounds"
+msgid "Lightmap Pack\nPack each face's UV's into the UV bounds"
+msgstr "각 페이스의 UV를 UV 바운드에 패킹함"
+
+# BFA - reworded, Blender: "Extrude each individual face separately along local normals"
+msgid "Extrude Individual\nExtrude each individual face separately along local normals"
+msgstr "로컬 노멀을 따라 각 개별 페이스을 따로 돌출시킵니다"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Extrude region together along the average normal"
+msgid "Extrude Region\nExtrude region together along the average normal\nHotkey Only Tool! Please use the hotkey to use this tool"
+msgstr "지역 돌출\n평균 노멀을 따라 영역을 함께 돌출시킵니다\n단축키 전용 도구입니다! 이 도구를 사용하려면 단축키를 사용하세요"
+
+# BFA - reworded, Blender: "Open online reference docs in a web browser"
+msgid "View Documentation\nOpen online reference docs in a web browser"
+msgstr "웹 브라우저에서 온라인 참조 문서를 열기"
+
+# BFA - reworded, Blender: "F-Curve visibility in Graph Editor"
+msgid "Visibility\nF-Curve visibility in Graph Editor"
+msgstr "그래프 에디터의 F-커브 가시성"
+
+# BFA - reworded, Blender: "Grease Pencil layer is visible in the viewport"
+msgid "Visibility\nGrease Pencil layer is visible in the viewport"
+msgstr "그리스 펜슬 레이어가 뷰포트에 표시됩니다"
+
+# BFA - reworded, Blender: "Toggle visibility of Channels in Graph Editor for editing"
+msgid "Visibility\nToggle visibility of Channels in Graph Editor for editing"
+msgstr "편집을 위해 그래프 에디터에서 채널의 표시 여부 토글하기"
+
+# BFA - reworded, Blender: "Enable F-Curve modifiers"
+msgid "Enable F-Curve modifiers\nEnables or disables existing F-Curve modifiers"
+msgstr "F-커브 수정자 활성화"
+
+# BFA - reworded, Blender: "Make channels grouped under this channel visible"
+msgid "Expand\nMake channels grouped under this channel visible"
+msgstr "이 채널 아래 그룹화된 채널을 보입니다"
+
+# BFA - reworded, Blender: "NLA Track is the only one evaluated in this animation data-block, with all others muted"
+msgid "Solo\nNLA Track is the only one evaluated in this animation data, with all others muted"
+msgstr "NLA 트랙은 이 애니메이션 데이터 블록에서 평가된 유일한 트랙이며 다른 모든 트랙은 음소거 됩니다"
+
+# BFA - reworded, Blender: "Does F-Curve contribute to result"
+msgid "Mute Channel\nDoes F-Curve contribute to result"
+msgstr "F-커브이 결과에 기여하는지"
+
+# BFA - reworded, Blender: "Temporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgid "Mute\nTemporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgstr "NLA 스택 평가를 일시적으로 사용 중지합니다 (즉, 활성 동작 만 평가됩니다)"
+
+# BFA - reworded, Blender: "Do channels contribute to result (toggle channel muting)"
+msgid "Mute Channel\nDo channels contribute to result (toggle channel muting)"
+msgstr "결과에 기여하는 채널을 수행 (채널 음소거를 토글)"
+
+# BFA - reworded, Blender: "Display action without any time remapping (when unpinned)"
+msgid "Pin\nDisplay action without any time remapping (when unpinned)"
+msgstr "시간 재매핑없이 액션을 표시 (고정 해제시)"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "활성 오브젝트에 선택된 오브젝트를 합치기"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Select face loop under the cursor"
+msgid "Select face loop under the cursor\nMouse Operator, please use the mouse"
+msgstr "커서 아래에서 페이스 루프를 선택함\n마우스 조작입니다. 마우스를 사용하세요"
+
+# BFA - reworded, Blender: "Set easing type for the F-Curve segments starting from the selected keyframes"
+msgid "Easing Mode\nSet easing type for the F-Curve segments starting from the selected keyframes"
+msgstr "선택한 키 프레임에서 시작하는 F- 커브 부분의 완화 유형을 설정"
+
+# BFA - reworded, Blender: "Set type of keyframe for the selected keyframes"
+msgid "Keyframe Type\nSet type of keyframe for the selected keyframes"
+msgstr "선택된 키 프레임에 키 프레임의 유형 설정"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set 2D cursor location"
+msgid "Set 2D cursor location\nHotkey only Tool. Please use the hotkey in the 2D View"
+msgstr "2D 커서 위치를 설정\n단축키 전용 도구입니다. 2D 뷰에서 단축키를 사용하세요"
+
+# BFA - reworded, Blender: "Hide unselected rather than selected curves"
+msgid "Unselected\nHide unselected rather than selected curves"
+msgstr "선택된 커브 대신 선택되지 않은 커브를 숨기기"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set the location of the 3D cursor"
+msgid "Set the location of the 3D cursor\nHotkey Only Tool. Please use the hotkey in the 3D View"
+msgstr "3D 커서의 위치를 설정\n단축키 전용 도구입니다. 3D 뷰에서 단축키를 사용하세요"
+
+# BFA - reworded, Blender: "Transparent scene display. Allow selecting through items"
+msgid "Transparent scene display. Allow selecting through items\nAlternative shortcut: Alt Y"
+msgstr "투명한 씬 표시. 항목을 통한 선택 허용"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set 2D cursor location"
+msgid "Set 2D cursor location\nHotkey Only Tool. Please use the hotkey in the 2D View"
+msgstr "2D 커서 위치를 설정\n단축키 전용 도구입니다. 2D 뷰에서 단축키를 사용하세요"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Affect only vertices connected to the active vertex under the brush"
+msgid "Affect only vertices connected to the active vertex under the brush \nGlobal Auto Masking from Header will override brush settings"
+msgstr "브러시 아래의 활성 버텍스에 연결된 버텍스에만 영향을줍니다\n헤더의 글로벌 자동 마스킹이 브러시 설정보다 우선합니다"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Do not affect vertices on peaks, based on the surface curvature"
+msgid "Do not affect vertices on peaks, based on the surface curvature \nGlobal Auto Masking from Header will override brush settings"
+msgstr "표면 곡률에 따라 피크의 버텍스에 영향을 주지 않음\n헤더의 글로벌 자동 마스킹이 브러시 설정보다 우선합니다"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Do not affect vertices within crevices, based on the surface curvature"
+msgid "Do not affect vertices within crevices, based on the surface curvature \nGlobal Auto Masking from Header will override brush settings"
+msgstr "표면 곡률에 따라 틈새 내 버텍스에 영향을 주지 않음\n헤더의 글로벌 자동 마스킹이 브러시 설정보다 우선합니다"
+
+# BFA - reworded, Blender: "Color strength for new strokes (affect alpha factor of color)"
+msgid "Color strength for new strokes (affect alpha factor of color)\nHotkey in the default keymap: C"
+msgstr "새로운 스트로크의 색상 강도 (색상의 알파 팩터에 영향을 미침)"
+
+# BFA - reworded, Blender: "Vertex weight when brush is applied"
+msgid "Vertex weight when brush is applied\nHotkey in the default keymap: V"
+msgstr "브러시가 적용될 때 버텍스 웨이트"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "브러쉬 이펙트가 적용될 때 얼마나 강력한지 정합니다"
+
+# BFA - reworded, Blender: "Show the parallax correction volume in the 3D view"
+msgid "Show the parallax correction volume in the 3D view\nThe Parallax checkbox turns active when Custom Parallax is activated"
+msgstr "3D뷰에서 시차 보정 볼륨을 표시함"
+
+# BFA - reworded, Blender: "The node group is used as a tool"
+msgid "The node group is used as a tool\nOnly relevant for marked nodegroups as assets"
+msgstr "노드 그룹은 도구로 사용함"
+
+# BFA - reworded, Blender: "The node group is used as a geometry modifier"
+msgid "The node group is used as a geometry modifier\nOnly relevant for marked nodegroups as assets"
+msgstr "노드 그룹은 지오메트리 모디파이어로 사용함"
+
+# BFA - reworded, Blender: "Create a simple stroke with basic colors"
+msgid "Create a simple stroke with basic colors\nSwitch to Draw mode to draw grease pencil strokes"
+msgstr "기본 색상로 간단한 스트로크를 생성"
+
+# BFA - reworded, Blender: "Weight to assign in vertex groups"
+msgid "Weight to assign in vertex groups\nHotkey in default keymap: V"
+msgstr "버텍스 그룹에서 할당하는 웨이트"
+
+# BFA - reworded, Blender: "Maximum edge length for dynamic topology sculpting (in pixels)"
+msgid "Maximum edge length for dynamic topology sculpting (in pixels)\nHotkey in the default keymap: S"
+msgstr "다이나믹 토폴로지 스컬프트하기 위한 최대의 에지 길이(픽셀)"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "픽셀 단위 브러시의 반경"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "브러시 강도"
+
+# BFA - reworded, Blender: "Partial overlay on top of the sequencer with a frame offset"
+msgid "Partial overlay on top of the sequencer with a frame offset\nHotkey in the default keymap: Shift o"
+msgstr "프레임 오프셋을 사용하여 시퀀서 상단에 부분 오버레이"
+
+# BFA - reworded, Blender: "Show material color"
+msgid "Show material color\nExclusive to Eevee and Cycles, not Workspace"
+msgstr "머티리얼 색상를 표시"
+
+# BFA - reworded, Blender: "Synchronize the visible timeline range with other time-based editors"
+msgid "Synchronize the visible timeline range with other time-based editors\nEach editor to sync needs to have Sync Visible Range on"
+msgstr "표시되는 타임라인 범위를 다른 시간 기반 편집기와 동기화하기"
+
+# BFA - reworded, Blender: "Display faces over the image"
+msgid "Display faces over the image\nDoes not work when Display Stretch is active"
+msgstr "이미지 위에 페이스를을 표시"
+
+# BFA - reworded, Blender: "Show the grid over the image"
+msgid "Show the grid over the image\nRequires an image to be active and loaded"
+msgstr "이미지 위에 그리드 표시"
+
+# BFA - reworded, Blender: "Number of subdivisions between grid lines"
+msgid "Number of subdivisions between grid lines\nJust active with a Unit System of None"
+msgstr "격자 라인 사이에 분할의 수"
+
+# BFA - reworded, Blender: "Vertex Paint mix factor"
+msgid "Vertex Paint mix factor\nNot in wireframe or render shading mode"
+msgstr "버텍스 페인트 믹스 팩터"
+
+# BFA - reworded, Blender: "Refine tangential coefficients of distortion model during camera solving"
+msgid "Refine tangential coefficients of distortion model during camera solving\nActivates with camera lens distortion model Brown\nSee sidebar > Track > Camera > Lens Distortion "
+msgstr "카메라 솔루팅 중 왜곡 모델의 접선 계수 세분화"
+
+# BFA - machine translated, please review
+msgid "Remove \nShift + Click to set users to zero, data will then not be saved\nTo delete the file completely make sure it has no Fake User assigned\nThen either restart Bforartists, or Purge the file"
+msgstr "제거\nShift + 클릭하면 사용자 수가 0으로 설정되며 데이터는 저장되지 않습니다\n파일을 완전히 삭제하려면 페이크 유저가 할당되어 있지 않은지 확인하세요\n그런 다음 Bforartists를 다시 시작하거나 파일을 퍼지하세요"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "정리"
 
 # BFA - machine translated, please review
 msgid "Show the key maps that are in no other entry of the tree"

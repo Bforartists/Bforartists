@@ -966,8 +966,8 @@ static bool strip_read_data_cb(Strip *strip, void *user_data)
   /* Do as early as possible, so that other parts of reading can rely on valid session UID. */
   relations_session_uid_generate(strip);
 
-  BLO_read_struct(reader, Strip, &strip->input1);
-  BLO_read_struct(reader, Strip, &strip->input2);
+  BLO_read_struct_multi_users(reader, Strip, &strip->input1);
+  BLO_read_struct_multi_users(reader, Strip, &strip->input2);
   BLO_read_string(reader, &strip->scene_view_layer_name);
 
   if (strip->effectdata) {
@@ -1073,7 +1073,7 @@ static bool strip_read_data_cb(Strip *strip, void *user_data)
   BLO_read_struct_list(reader, StripConnection, &strip->connections);
   for (StripConnection &con : strip->connections) {
     if (con.strip_ref) {
-      BLO_read_struct(reader, Strip, &con.strip_ref);
+      BLO_read_struct_multi_users(reader, Strip, &con.strip_ref);
     }
   }
 
@@ -1390,8 +1390,11 @@ int Strip::effect_num_inputs_get() const
 
 bool StripModifierData::is_type_sound() const
 {
-  return ELEM(
-      this->type, eSeqModifierType_SoundEqualizer, eSeqModifierType_Echo, eSeqModifierType_Pitch);
+  return ELEM(this->type,
+              eSeqModifierType_SoundEqualizer,
+              eSeqModifierType_Echo,
+              eSeqModifierType_Pitch,
+              eSeqModifierType_Compressor);
 }
 
 }  // namespace blender

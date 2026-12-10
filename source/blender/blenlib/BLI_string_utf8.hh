@@ -6,6 +6,8 @@
 
 /** \file
  * \ingroup bli
+ *
+ * Functions for UTF8 strings, as defined by RFC-3629.
  */
 
 #include <stdarg.h>
@@ -35,6 +37,9 @@ size_t BLI_strncpy_utf8_rlen_unterminated(MutableCStr dst, const char *__restric
 
 /**
  * Find first UTF8 invalid byte in given \a str, of \a str_len bytes.
+ *
+ * \note Unlike RFC-3629, a null byte is invalid,
+ * for C interoperability it's interpreted as the string terminator.
  *
  * \return the offset of the first invalid byte.
  */
@@ -82,12 +87,8 @@ int BLI_str_utf8_size_safe(const char *p) ATTR_WARN_UNUSED_RESULT ATTR_NONNULL(1
  * \param p: a pointer to Unicode character encoded as UTF8
  *
  * Converts a sequence of bytes encoded as UTF8 to a Unicode character.
- * If \a p does not point to a valid UTF8 encoded character, results are
- * undefined. If you are not sure that the bytes are complete
- * valid Unicode characters, you should use g_utf8_get_char_validated()
- * instead.
  *
- * Return value: the resulting character
+ * \return the code-point or #BLI_UTF8_ERR when \a p isn't valid UTF8.
  */
 unsigned int BLI_str_utf8_as_unicode_or_error(const char *p) ATTR_WARN_UNUSED_RESULT
     ATTR_NONNULL(1);
@@ -132,10 +133,18 @@ size_t BLI_str_utf8_from_unicode_len(unsigned int c) ATTR_WARN_UNUSED_RESULT;
  * the available bytes are zeroed and `dst.size()` is returned.
  *
  * Converts a single character to UTF8.
+ * Code-points outside the valid range are written as #BLI_UTF8_REPLACEMENT_CHARACTER.
  *
  * \return number of bytes written.
  */
 size_t BLI_str_utf8_from_unicode(unsigned int c, MutableCStr dst);
+/**
+ * Each byte of an invalid sequence is used as a code-point (`U+0080..U+00FF`),
+ * matching #BLI_str_utf8_as_unicode_step_safe.
+ *
+ * \return the number of characters written (not including the nil terminator),
+ * matching #BLI_strlen_utf8 unless truncated.
+ */
 size_t BLI_str_utf8_as_utf32(char32_t *__restrict dst_w,
                              const char *__restrict src_c,
                              size_t dst_w_maxncpy) ATTR_NONNULL(1, 2);
@@ -186,15 +195,29 @@ const char *BLI_str_find_next_char_utf8(const char *p, const char *str_end)
  * \return the `wchar_t` length in UTF8.
  */
 size_t BLI_wstrlen_utf8(const wchar_t *src) ATTR_NONNULL(1) ATTR_WARN_UNUSED_RESULT;
+/**
+ * \copydoc #BLI_strlen_utf8
+ * \param r_len_bytes: the length in bytes (the same as `strlen(strc)`).
+ */
 size_t BLI_strlen_utf8_ex(const char *strc, size_t *r_len_bytes)
     ATTR_NONNULL(1, 2) ATTR_WARN_UNUSED_RESULT;
+/**
+ * \return the unicode length (not in bytes!),
+ * each byte of an invalid sequence counts as one character (matching #BLI_str_utf8_as_utf32).
+ */
 size_t BLI_strlen_utf8(const char *strc) ATTR_NONNULL(1) ATTR_WARN_UNUSED_RESULT;
+/**
+ * \copydoc #BLI_strnlen_utf8
+ * \param r_len_bytes: the length in bytes of the characters counted.
+ */
 size_t BLI_strnlen_utf8_ex(const char *strc, size_t strc_maxlen, size_t *r_len_bytes)
     ATTR_NONNULL(1, 3);
 /**
  * \param strc: the string to measure the length.
- * \param strc_maxlen: the string length (in bytes)
- * \return the unicode length (not in bytes!)
+ * \param strc_maxlen: the maximum number of bytes to read,
+ * characters are never split (so the length can be used to truncate the string).
+ * \return the unicode length (not in bytes!),
+ * invalid bytes are counted the same as #BLI_strlen_utf8.
  *
  * \note #STRNLEN_UTF8 takes an array or a span, so the size can be omitted.
  */
@@ -270,6 +293,14 @@ bool BLI_str_utf32_char_is_breaking_space(char32_t codepoint);
 bool BLI_str_utf32_char_is_optional_break_after(char32_t codepoint, char32_t codepoint_prev);
 bool BLI_str_utf32_char_is_optional_break_before(char32_t codepoint, char32_t codepoint_prev);
 bool BLI_str_utf32_char_is_terminal_punctuation(char32_t codepoint);
+/**
+ * \return true when \a codepoint is valid UTF32 (can be encoded into valid UTF8 & UTF16).
+ */
+inline bool BLI_str_utf32_char_is_valid(const char32_t codepoint)
+{
+  /* Exclude UTF16 surrogates & values above `U+10FFFF`. */
+  return (codepoint < 0xd800) || (codepoint > 0xdfff && codepoint <= 0x10ffff);
+}
 
 /**
  * \warning can return -1 on bad chars.
@@ -332,9 +363,16 @@ int BLI_str_utf8_column_count(const char *str, size_t str_len) ATTR_WARN_UNUSED_
     ATTR_NONNULL(1);
 
 /** Size in bytes. */
-#define BLI_UTF8_MAX 6
+#define BLI_UTF8_MAX 4
 #define BLI_UTF8_WIDTH_MAX 2 /* columns */
 #define BLI_UTF8_ERR ((unsigned int)-1)
+/**
+ * Written in place of code-points that can't be encoded (`U+FFFD`).
+ *
+ * \note Python uses this when decoding with `errors="replace"`,
+ * when encoding it writes `?` instead, as not all encodings can represent `U+FFFD`.
+ */
+#define BLI_UTF8_REPLACEMENT_CHARACTER 0xfffd
 
 /* -------------------------------------------------------------------- */
 /** \name String Copy/Format Wrappers

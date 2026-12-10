@@ -336,8 +336,8 @@ class NLA_OT_bake(Operator):
 
 
 class ClearUselessActions(Operator):
-    """Clear Useless Actions\nMark actions with no F-Curves for deletion after save and reload of"""
-    """file preserving \"action libraries\"""" # BFA
+    """Clear Useless Actions\nMark actions with no F-Curves for deletion after save and reload of """ \
+        """file preserving \"action libraries\""""  # BFA - the continuation backslash was missing, the description was cut off
     bl_idname = "anim.clear_useless_actions"
     bl_label = "Clear Useless Actions"
     bl_options = {'REGISTER', 'UNDO'}

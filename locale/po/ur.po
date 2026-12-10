@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2025-07-23 15:12+0000\n"
 "Last-Translator: Anonymous <noreply@weblate.org>\n"
 "Language-Team: Urdu <https://translate.blender.org/projects/blender-ui/ui/ur/>\n"
@@ -11922,10 +11922,6 @@ msgid "True if the curve contributes no animation due to lack of keyframes or us
 msgstr "ﮯﯿﮨﺎﭼ ﺎﻨﯾﺩ ﺮﮐ ﻑﺬﺣ ﮯﺳﺍ ﺭﻭﺍ ،ﮯﮨ ﺎﺗﺮﮐ ﮟﯿﮩﻧ ﯼﺮﯾﺬﭘ ﺖﮐﺮﺣ ﯽﺋﻮﮐ ﮯﺳ ﮧﺟﻭ ﯽﮐ ﯽﻤﮐ ﯽﮐ ﮞﻭﺭﺎﮐ ﺮﺋﺎﻔﯾﮈﻮﻣ ﺪﯿﻔﻣ ﺎﯾ ﮞﻮﻤﯾﺮﻓ ﯼﺪﯿﻠﮐ ﻞﺑ ﺮﮔﺍ ﮯﮨ ﺖﺳﺭﺩ"
 
 
-msgid "False when F-Curve could not be evaluated in past, so should be skipped when evaluating"
-msgstr "ﮯﺌﮨﺎﭼ ﺎﻧﺎﺟ ﺎﯾﺩ ﮌﻮﮭﭼ ﮯﺳﺍ ﺖﻗﻭ ﮯﺗﺮﮐ ﺺﯿﺨﺸﺗ ﺍﺬﮩﻟ ،ﺎﮭﺗ ﺎﺘﮑﺳ ﺎﺟ ﺎﯿﮐ ﮟﯿﮩﻧ ﮦﺯﺍﺪﻧﺍ ﺎﮐ  ﻢﺧ-ﻒﯾﺎںﯿﻣ ﯽﺿﺎﻣ ﺐﺟ ﮯﮨ ﻂﻠﻏ"
-
-
 msgid "Keyframes"
 msgstr "ﺰﻤﯾﺮﻓ ﯽﮐ"
 
@@ -23709,6 +23705,7 @@ msgid "Display As"
 msgstr "ﮟﯾﺮﮐ ﮯﻧﺎﮭﮐﺩ ﺭﻮﻄﺑ"
 
 
+# BFA - reworded, Blender: "How to display object in viewport"
 msgid "How to display object in the viewport (has no effect in Rendered shading)"
 msgstr "ﮟﯾﺮﮐ ﮯﻧﺎﮭﮐﺩ ﮯﺴﯿﮐ ﻮﮐ ﮯﺷ ﮟﯿﻣ ﭦﺭﻮﭘ ﻮﯾﻭ"
 
@@ -26255,6 +26252,10 @@ msgstr "ﻞﺋﺎﻓ ﮧﻧﻮﻤﻧ ﯽﺗﻮﺻ ﮦﺪﺷ ﻝﺎﻤﻌﺘﺳ�
 
 msgid "Sample rate of the audio in Hz"
 msgstr "ﺡﺮﺷ ﮧﻧﻮﻤﻧ ﯽﮐ ﻮﯾﮈﺁ ﮟﯿﻣ ﺰﭨﺮﮨ"
+
+
+msgid "Track Index"
+msgstr "ﺲﮑﯾﮉﻧﺍ ﮏﯾﺮﭨ"
 
 
 msgid "Caching"
@@ -32343,12 +32344,40 @@ msgid "Editor menu containing buttons"
 msgstr "ﻮﻨﯿﻣ ﺮﭩﯾﮉﯾﺍ ﻞﻤﺘﺸﻣ ﺮﭘ ﮞﻮﻨﭩﺑ"
 
 
+msgid "Gizmo"
+msgstr "ﻮﻣﺰﯿﮔ"
+
+
+msgid "Metaball"
+msgstr "ﻝﺎﺑ ﺎﭩﯿﻣ"
+
+
+msgid "Instances"
+msgstr "ﮟﯿﻟﺎﺜﻣ"
+
+
+msgid "Show/Hide"
+msgstr "ﮟﯿﺋﺎﭙﮭﭼ/ﮟﯿﺋﺎﮭﮐﺩ"
+
+
+msgid "Read"
+msgstr "ﮟﯿﮬﮍﭘ"
+
+
+msgid "Sample"
+msgstr "ﮧﻧﻮﻤﻧ"
+
+
+msgid "Names"
+msgstr "ﻡﺎﻧ"
+
+
 msgid "Write"
 msgstr "ﮟﯿﮭﮑﻟ"
 
 
-msgid "Merge"
-msgstr "ﺎﻧﺮﮐ ﻢﺿ"
+msgid "Bone Roll"
+msgstr "ﻝﻭﺭ ﻥﻮﺑ"
 
 
 msgid "Primitives"
@@ -32359,12 +32388,12 @@ msgid "Import"
 msgstr "ﮟﯾﺮﮐ ﺪﻣﺁﺭﺩ"
 
 
-msgid "Show/Hide"
-msgstr "ﮟﯿﺋﺎﭙﮭﭼ/ﮟﯿﺋﺎﮭﮐﺩ"
-
-
 msgid "Clean Up"
 msgstr "ﯽﺋﺎﻔﺻ"
+
+
+msgid "Stroke"
+msgstr "ﮎﻭﺮﭩﺳﺍ"
 
 
 msgid "Utilities"
@@ -32375,44 +32404,12 @@ msgid "Deprecated"
 msgstr "ﮦﺩﻮﺳﺮﻓ"
 
 
-msgid "Special Characters"
-msgstr "ﺭﺍﺩﺮﮐ ﯽﺻﻮﺼﺧ"
-
-
-msgid "Kerning"
-msgstr "ﮓﻨﻧﺮﮐ"
-
-
-msgid "Metaball"
-msgstr "ﻝﺎﺑ ﺎﭩﯿﻣ"
-
-
 msgid "Math"
 msgstr "ﯽﺿﺎﯾﺭ"
 
 
 msgid "UV"
 msgstr "ﯼﻭﻮﯾ"
-
-
-msgid "Read"
-msgstr "ﮟﯿﮬﮍﭘ"
-
-
-msgid "Names"
-msgstr "ﻡﺎﻧ"
-
-
-msgid "Sample"
-msgstr "ﮧﻧﻮﻤﻧ"
-
-
-msgid "Bone Roll"
-msgstr "ﻝﻭﺭ ﻥﻮﺑ"
-
-
-msgid "Stroke"
-msgstr "ﮎﻭﺮﭩﺳﺍ"
 
 
 msgid "Pivot Point"
@@ -32441,14 +32438,6 @@ msgstr "ﮟﯾﺮﮐ ﺮﺋﺎﻔﯾﮈﻮﻣ ﮟﯿﻣ ﭧﯿﺳ ﮯﮐ ﮮﺮ�
 
 msgid "Vertex Group Locks"
 msgstr "ﮎﻻ﻿ ﮦﻭﺮﮔ ﺲﮑﯿﭨﺭﻭ"
-
-
-msgid "Linked"
-msgstr "ﮏﻠﺴﻨﻣ"
-
-
-msgid "Layout"
-msgstr "ﭦﺅﺁ ﮯﻟ"
 
 
 msgid "Mirror"
@@ -32487,10 +32476,6 @@ msgid "Select More/Less"
 msgstr "ﮟﯾﺮﮐ ﺐﺨﺘﻨﻣ ﻢﮐ/ﮦﺩﺎﯾﺯ"
 
 
-msgid "Adjust"
-msgstr "ﮟﯾﺮﮐ ﭧﺴﺟﮉﯾﺍ"
-
-
 msgid "Select Similar"
 msgstr "ﮟﯾﺮﮐ ﺏﺎﺨﺘﻧﺍ ﺎﮐ ﺡﺮﻃ ﯽﺳﺍ"
 
@@ -32499,24 +32484,36 @@ msgid "Select All by Trait"
 msgstr "ﮟﯾﺮﮐ ﺐﺨﺘﻨﻣ ﻮﮐ ﯽﮭﺒﺳ ﮯﺳ ﻅﺎﺤﻟ ﮯﮐ ﺖﯿﺻﻮﺼﺧ"
 
 
-msgid "Keying"
-msgstr "ﮓﻨﯿﻠﮐ"
-
-
 msgid "Select Linked"
 msgstr "ﮟﯾﺮﮐ ﺐﺨﺘﻨﻣ ﻮﮐ ﮉﮑﻨﻟ"
-
-
-msgid "Tracking"
-msgstr "ﮓﻨﮑﯾﺮﭨ"
 
 
 msgid "Select Loops"
 msgstr "ﮟﯾﺮﮐ ﺐﺨﺘﻨﻣ ﻮﮐ ﺲﭘﻮﻟ"
 
 
+msgid "Linked"
+msgstr "ﮏﻠﺴﻨﻣ"
+
+
+msgid "Layout"
+msgstr "ﭦﺅﺁ ﮯﻟ"
+
+
 msgid "Assign Material"
 msgstr "ﮟﯾﺮﮐ ﺾﯾﻮﻔﺗ ﺩﺍﻮﻣ"
+
+
+msgid "Adjust"
+msgstr "ﮟﯾﺮﮐ ﭧﺴﺟﮉﯾﺍ"
+
+
+msgid "Keying"
+msgstr "ﮓﻨﯿﻠﮐ"
+
+
+msgid "Tracking"
+msgstr "ﮓﻨﮑﯾﺮﭨ"
 
 
 msgid "Light"
@@ -32627,16 +32624,20 @@ msgid "Select by Face Strength"
 msgstr "ﮟﯾﺮﮐ ﺐﺨﺘﻨﻣ ﮯﺳ ﻅﺎﺤﻟ ﮯﮐ ﺖﻗﺎﻃ ﯽﮐ ﮮﺮﮩﭼ"
 
 
-msgid "Gizmo"
-msgstr "ﻮﻣﺰﯿﮔ"
-
-
 msgid "Set Face Strength"
 msgstr "ﮟﯾﺮﮐ ﻦﯿﻌﺗ ﺎﮐ ﺖﻗﺎﻃ ﯽﮐ ﮮﺮﮩﭼ"
 
 
-msgid "Instances"
-msgstr "ﮟﯿﻟﺎﺜﻣ"
+msgid "Merge"
+msgstr "ﺎﻧﺮﮐ ﻢﺿ"
+
+
+msgid "Special Characters"
+msgstr "ﺭﺍﺩﺮﮐ ﯽﺻﻮﺼﺧ"
+
+
+msgid "Kerning"
+msgstr "ﮓﻨﻧﺮﮐ"
 
 
 msgid "Keyframe Insert Pie"
@@ -65472,10 +65473,6 @@ msgid "Push action down onto the top of the NLA stack as a new strip"
 msgstr "ﮟﯿﻠﯿﮑﮬﺩ ﮯﭽﯿﻧ ﻮﮐ ﯽﺋﺍﻭﺭﺭﺎﮐ ﺮﭘ ﮯﺼﺣ ﯼﺮﭘﻭﺍ ﮯﮐ ﮏﯿﭩﺳﺍ NLA ﺮﭘ ﺭﻮﻃ ﮯﮐ ﯽﭩﭘ ﯽﺌﻧ ﮏﯾﺍ"
 
 
-msgid "Track Index"
-msgstr "ﺲﮑﯾﮉﻧﺍ ﮏﯾﺮﭨ"
-
-
 msgid "Index of NLA action track to perform pushdown operation on"
 msgstr "on ﻦﺸﯾﺮﭘﺁ perform pushdown ﻮﭨ ﮏﯾﺮﭨ ﻡﺍﺪﻗﺍ of NLA ﺲﮑﯾﮉﻧﺍ"
 
@@ -70492,8 +70489,8 @@ msgid "Nested"
 msgstr "ﮉﭩﺴﯿﻧ"
 
 
-msgid "Add as child of selected collection"
-msgstr "ﮟﯾﺮﮐ ﻞﻣﺎﺷ ﺮﭘ ﺭﻮﻃ ﮯﮐ ﮯﭽﺑ ﮯﮐ ﮧﻋﻮﻤﺠﻣ ﺐﺨﺘﻨﻣ"
+msgid "Rename"
+msgstr "ﮟﯾﺮﮐ ﻞﯾﺪﺒﺗ ﻡﺎﻧ"
 
 
 msgctxt "Operator"
@@ -70679,10 +70676,6 @@ msgstr "(ﮯﯿﻟ ﮯﮐ ﮞﻮﯾﺮﯾﺮﺒﺋﻻ﻿ ﯽﮐ ﺩﺍﻮﻣ ﺭ
 
 msgid "Clear Fake User"
 msgstr "ﮟﯾﺮﮐ ﻑﺎﺻ ﻮﮐ ﻑﺭﺎﺻ ﯽﻠﻌﺟ"
-
-
-msgid "Rename"
-msgstr "ﮟﯾﺮﮐ ﻞﯾﺪﺒﺗ ﻡﺎﻧ"
 
 
 msgctxt "Operator"
@@ -80574,6 +80567,30 @@ msgid "Operator that allows file handlers to receive file drops"
 msgstr "ﮯﮨ ﺎﺘﯾﺩ ﺕﺯﺎﺟﺍ ﯽﮐ ﮯﻧﺮﮐ ﻝﻮﺻﻭ ﺲﭘﺍﺭﮈ ﻞﺋﺎﻓ ﻮﮐ ﺯﺮﻟﮉﻨﯿﮨ ﻞﺋﺎﻓ ﻮﺟ ﺮﭩﯾﺮﭘﺁ"
 
 
+msgid "Positive X axis"
+msgstr "ﺭﻮﺤﻣ ﺲﮑﯾﺍ ﺖﺒﺜﻣ"
+
+
+msgid "Positive Y axis"
+msgstr "ﺭﻮﺤﻣ Y ﺖﺒﺜﻣ"
+
+
+msgid "Positive Z axis"
+msgstr "ﺭﻮﺤﻣ Z ﺖﺒﺜﻣ"
+
+
+msgid "Negative X axis"
+msgstr "ﺭﻮﺤﻣ ﺲﮑﯾﺍ ﯽﻔﻨﻣ"
+
+
+msgid "Negative Y axis"
+msgstr "ﺭﻮﺤﻣ Y ﯽﻔﻨﻣ"
+
+
+msgid "Negative Z axis"
+msgstr "ﺭﻮﺤﻣ Z ﯽﻔﻨﻣ"
+
+
 msgid "Vertex colors in the file are in sRGB color space"
 msgstr "ﮟﯿﮨ ﮟﯿﻣ ﮧﮕﺟ ﯽﮐ ﮓﻧﺭ sRGB ﮓﻧﺭ ﯼﺩﻮﻤﻋ ﮟﯿﻣ ﻞﺋﺎﻓ"
 
@@ -80835,30 +80852,6 @@ msgstr "ﮟﯾﺮﮐ ﺪﻣﺁﺮﺑ ﮦﻭﺮﮔ ﺲﮑﯿﭨﺭﻭ"
 
 msgid "Export the name of the vertex group of a face. It is approximated by choosing the vertex group with the most members among the vertices of a face"
 msgstr "ﮯﮨ ﺎﺗﺎﺟ ﺎﯾﺎﮕﻟ ﮧﻨﯿﻤﺨﺗ ﺎﮐ ﺱﺍ ﮯﮐﺮﮐ ﺏﺎﺨﺘﻧﺍ ﺎﮐ ﮦﻭﺮﮔ ﯼﺩﻮﻤﻋ ﮫﺗﺎﺳ ﮯﮐ ﮞﻭﺮﺒﻤﻣ ﮦﺩﺎﯾﺯ ﮯﺳ ﺐﺳ ﮟﯿﻣ ﮞﻮﺼﺣ ﯼﺩﻮﻤﻋ ﮯﮐ ﮮﺮﮩﭼ ﮟﯾﺮﮐ ﺪﻣﺁﺮﺑ ﻡﺎﻧ ﺎﮐ ﮦﻭﺮﮔ ﯼﺩﻮﻤﻋ ﮯﮐ ﮮﺮﮩﭼ"
-
-
-msgid "Positive X axis"
-msgstr "ﺭﻮﺤﻣ ﺲﮑﯾﺍ ﺖﺒﺜﻣ"
-
-
-msgid "Positive Y axis"
-msgstr "ﺭﻮﺤﻣ Y ﺖﺒﺜﻣ"
-
-
-msgid "Positive Z axis"
-msgstr "ﺭﻮﺤﻣ Z ﺖﺒﺜﻣ"
-
-
-msgid "Negative X axis"
-msgstr "ﺭﻮﺤﻣ ﺲﮑﯾﺍ ﯽﻔﻨﻣ"
-
-
-msgid "Negative Y axis"
-msgstr "ﺭﻮﺤﻣ Y ﯽﻔﻨﻣ"
-
-
-msgid "Negative Z axis"
-msgstr "ﺭﻮﺤﻣ Z ﯽﻔﻨﻣ"
 
 
 msgid "Write filename only"
@@ -81976,10 +81969,6 @@ msgstr "ﮟﯾﺮﮐ ﺪﻣﺁﺮﺑ ﺶﯿﻣ ﮦﺪﺷ ﻢﯿﺴﻘﺗ ﯽﻠ�
 
 msgid "Best Match"
 msgstr "ﭻﯿﻣ ﻦﯾﺮﺘﮩﺑ"
-
-
-msgid "Scheme = Catmull-Clark, when possible. Reverts to exporting the subdivided mesh for the Simple subdivision type"
-msgstr "ﮯﮨ ﺎﺘﭨﻮﻟ ﻑﺮﻃ ﯽﮐ ﮯﻧﺮﮐ ﺪﻣﺁﺮﺑ ﻮﮐ ﺶﯿﻣ ﮦﺪﺷ ﻢﯿﺴﻘﺗ ﯽﻠﯾﺫ ﮯﯿﻟ ﮯﮐ ﻢﺴﻗ ﯽﮐ ﻢﯿﺴﻘﺗ ﯽﻠﯾﺫ ﮦﺩﺎﺳ ﻮﮨ ﻦﮑﻤﻣ ﺐﺟ ،Catmull-Clark = ﻢﯿﮑﺳﺍ"
 
 
 msgid "Export Textures"
@@ -83169,6 +83158,14 @@ msgid "Panel containing UI elements"
 msgstr "UI ﻞﻨﯿﭘ ﻞﻤﺘﺸﻣ ﺮﭘ ﺮﺻﺎﻨﻋ"
 
 
+msgid "glTF Material Variants"
+msgstr "glTF ﮟﯿﺘﻟﺎﺣ ﻒﻠﺘﺨﻣ ﯽﮐ ﺩﺍﻮﻣ"
+
+
+msgid "glTF Animations"
+msgstr "glTF ﺮﯾﻭﺎﺼﺗ ﮎﺮﺤﺘﻣ"
+
+
 msgid "Active Tool"
 msgstr "ﻝﻮﭨ ﻝﺎﻌﻓ"
 
@@ -83273,20 +83270,12 @@ msgid "Viewport Debug"
 msgstr "ﮓﺒﯾﮈ ﭦﺭﻮﭘ ﻮﯾﻭ"
 
 
-msgid "glTF Material Variants"
-msgstr "glTF ﮟﯿﺘﻟﺎﺣ ﻒﻠﺘﺨﻣ ﯽﮐ ﺩﺍﻮﻣ"
-
-
 msgid "VR"
 msgstr "ﺭﺁ ﯼﻭ"
 
 
 msgid "VR Info"
 msgstr "VR ﺕﺎﻣﻮﻠﻌﻣ"
-
-
-msgid "glTF Animations"
-msgstr "glTF ﺮﯾﻭﺎﺼﺗ ﮎﺮﺤﺘﻣ"
 
 
 msgid "Chain Scaling"
@@ -98473,6 +98462,10 @@ msgid "Multiply the intensity of each pixel"
 msgstr "ﮟﯾﺩ ﺏﺮﺿ ﻮﮐ ﺕﺪﺷ ﯽﮐ ﻞﺴﮑﭘ ﺮﮨ"
 
 
+msgid "Release"
+msgstr "ﯽﺋﺎﮨﺭ"
+
+
 msgid "RGB curves modifier for sequence strip"
 msgstr "ﺮﺋﺎﻔﯾﮈﻮﻣ  ﮟﯿﻤﺧ ﯽﺑ ﯽﺟ ﺭﺁ ﮯﯿﻟ ﮯﮐ ﯽﭩﭘ ﯽﮐ ﺐﯿﺗﺮﺗ"
 
@@ -103598,10 +103591,6 @@ msgstr "ﮟﯿﺋﺎﺑﺩ"
 
 msgid "Apply haptics on button press"
 msgstr "ﮟﯿﺋﺎﮕﻟ ﺲﮑﭩﭙﯿﮨ ﺮﭘ ﮯﻧﺎﺑﺩ ﻦﭩﺑ"
-
-
-msgid "Release"
-msgstr "ﯽﺋﺎﮨﺭ"
 
 
 msgid "Apply haptics on button release"
@@ -111907,8 +111896,8 @@ msgstr "ﮈﻮﻣ ﻦﺸﯿﻟﻮﭘﺮﭩﻧﺍ"
 
 
 msgctxt "Operator"
-msgid "Easing Mode"
-msgstr "ﮈﻮﻣ ﺎﮐ ﯽﻣﺮﻧ"
+msgid "Easing Type"
+msgstr "ﻢﺴﻗ ﯽﮐ ﯽﻣﺮﻧ"
 
 
 msgctxt "Operator"
@@ -112045,11 +112034,6 @@ msgstr "ﮟﯾﺩ ﺐﯿﺗﺮﺗ"
 
 msgid "Folders"
 msgstr "ﺯﺭﮉﻟﻮﻓ"
-
-
-msgctxt "Operator"
-msgid "Cleanup"
-msgstr "ﯽﺋﺎﻔﺻ"
 
 
 msgctxt "Operator"
@@ -112225,11 +112209,6 @@ msgstr "(ﯽﺳﻭﺎﮔ) ﺭﺍﻮﻤﮨ"
 msgctxt "Operator"
 msgid "Smooth (Legacy)"
 msgstr "(ﺖﺛﺍﺭﻭ) ﺭﺍﻮﻤﮨ"
-
-
-msgctxt "Operator"
-msgid "Easing Type"
-msgstr "ﻢﺴﻗ ﯽﮐ ﯽﻣﺮﻧ"
 
 
 msgctxt "Operator"
@@ -112572,18 +112551,8 @@ msgstr "ﮯﭽﯿﻧ ﮟﯾﺮﮐ ﻞﻘﺘﻨﻣ"
 
 
 msgctxt "Operator"
-msgid "Rename..."
-msgstr "...ﮟﯾﺮﮐ ﻞﯾﺪﺒﺗ ﻡﺎﻧ"
-
-
-msgctxt "Operator"
 msgid "Add Above Selected"
 msgstr "ﮟﯾﺮﮐ ﻞﻣﺎﺷ ﺮﭘﻭﺍ ﮦﺩﺮﮐ ﺐﺨﺘﻨﻣ"
-
-
-msgctxt "Operator"
-msgid "Linked Duplicate"
-msgstr "ﻞﻘﻧ ﮏﻠﺴﻨﻣ"
 
 
 # BFA - reworded, Blender: "Stop Tweaking Strip Actions"
@@ -113035,13 +113004,13 @@ msgstr "ﮧﻨﯿﺋﺁ ﻝﺎﻌﻓ ﺮﭩﻧﺍ"
 
 
 msgctxt "Operator"
-msgid "Change Path/Files"
-msgstr "ﮟﯾﺮﮐ ﻞﯾﺪﺒﺗ ﮟﯿﻠﺋﺎﻓ / ﮧﺘﺳﺍﺭ"
+msgid "Swap Data"
+msgstr "ﮟﯾﺮﮐ ﻞﯾﺪﺒﺗ ﺎﭩﯾﮈ"
 
 
 msgctxt "Operator"
-msgid "Swap Data"
-msgstr "ﮟﯾﺮﮐ ﻞﯾﺪﺒﺗ ﺎﭩﯾﮈ"
+msgid "Rename..."
+msgstr "...ﮟﯾﺮﮐ ﻞﯾﺪﺒﺗ ﻡﺎﻧ"
 
 
 msgid "Raw"
@@ -113218,17 +113187,17 @@ msgstr "ﮟﯾﺮﮐ ﻊﯿﺳﻮﺗ/ﻞﻘﺘﻨﻣ ﮯﺳ ﻢﯾﺮﻓ ﮦﺩ�
 
 
 msgctxt "Operator"
+msgid "Toggle Meta"
+msgstr "ﮟﯾﺮﮐ ﻞﮔﻮﭨ ﻮﮐ ﺎﭩﯿﻣ"
+
+
+msgctxt "Operator"
 msgid "Delete Strip & Data"
 msgstr "ﮟﯾﺮﮐ ﻑﺬﺣ ﻮﮐ ﺎﭩﯾﮈ ﺭﻭﺍ ﯽﭩﭘ"
 
 
 msgid "Add Transition"
 msgstr "ﮟﯾﺮﮐ ﻞﻣﺎﺷ ﯽﻠﻘﺘﻨﻣ"
-
-
-msgctxt "Operator"
-msgid "Toggle Meta"
-msgstr "ﮟﯾﺮﮐ ﻞﮔﻮﭨ ﻮﮐ ﺎﭩﯿﻣ"
 
 
 msgid "Custom Proxy"
@@ -115533,16 +115502,6 @@ msgstr "ﯼﺩﻮﻤﻋ ﺰﯿﺗ"
 
 
 msgctxt "Operator"
-msgid "Delete Segment"
-msgstr "ﮟﯾﺮﮐ ﻑﺬﺣ ﻮﮐ ﭧﻨﻤﮕﯿﺳ"
-
-
-msgctxt "Operator"
-msgid "Delete Point"
-msgstr "ﭧﻨﺋﺍﻮﭘ ﭧﯿﻠﯾﮈ"
-
-
-msgctxt "Operator"
 msgid "Copyright ©"
 msgstr "© ﭧﺋﺍﺭ ﯽﭘﺎﮐ"
 
@@ -115895,11 +115854,6 @@ msgstr "ﮟﯾﺮﮐ ﻑﺬﺣ ﻮﮐ ﮞﻭﺭﺎﻨﮐ"
 
 
 msgctxt "Operator"
-msgid "Bridge Faces"
-msgstr "ﮮﺮﮩﭼ ﮯﮐ ﻞﭘ"
-
-
-msgctxt "Operator"
 msgid "Delete Faces"
 msgstr "ﮟﯾﺮﮐ ﻑﺬﺣ ﮮﺮﮩﭼ"
 
@@ -116009,11 +115963,6 @@ msgstr "%.1f‬mm‪ :ﯽﺋﺎﺒﻤﻟ ﻞﮐﻮﻓ ﯽﮐ ﮮﺮﻤﯿﮐ"
 
 msgid "Camera Focal Length: %.1f°"
 msgstr "°%.1f‬‪ :ﯽﺋﺎﺒﻤﻟ ﯽﮐ ﻞﮐﻮﻓ ﮦﺮﻤﯿﮐ"
-
-
-msgctxt "Operator"
-msgid "DOF Distance (Pick)"
-msgstr "DOF ﺅﺎﻨﭼ) ﮧﻠﺻﺎﻓ)"
 
 
 msgctxt "Operator"
@@ -116238,13 +116187,13 @@ msgstr "...ﮧﺛﺎﺛﺍ ﻞﻘﻧ"
 
 
 msgctxt "Operator"
-msgid "Delete Asset"
-msgstr "ﮧﺛﺎﺛﺍ ﮟﯾﺮﮐ ﻑﺬﺣ"
+msgid "Save As Asset..."
+msgstr "...ﮧﺛﺎﺛﺍ ﮟﯾﺮﮐ ﻅﻮﻔﺤﻣ ﺭﻮﻄﺑ"
 
 
 msgctxt "Operator"
-msgid "Save As Asset..."
-msgstr "...ﮧﺛﺎﺛﺍ ﮟﯾﺮﮐ ﻅﻮﻔﺤﻣ ﺭﻮﻄﺑ"
+msgid "Delete Asset"
+msgstr "ﮧﺛﺎﺛﺍ ﮟﯾﺮﮐ ﻑﺬﺣ"
 
 
 msgid "UV Map Needed"
@@ -121018,6 +120967,10 @@ msgid "Modifier is disabled"
 msgstr "ﮯﮨ ﻝﺎﻌﻓ ﺮﯿﻏ ﮦﺪﻨﻨﮐ ﻢﯿﻣﺮﺗ"
 
 
+msgid "No frames to bake"
+msgstr "ﮟﯿﮩﻧ ﻢﯾﺮﻓ ﯽﺋﻮﮐ ﮯﯿﻟ ﮯﮐ ﮯﻧﺎﮑﭘ"
+
+
 msgid "Modifiers cannot be added to object '%s'"
 msgstr "ﺎﺘﮑﺳ ﺎﺟ ﺎﯿﮐ ﮟﯿﮩﻧ ﻞﻣﺎﺷ ﮟﯿﻣ '%s'‬‪ ﮯﺷ ﻮﮐ ﮞﻮﻟﺍﻭ ﮯﻧﺮﮐ ﻢﯿﻣﺮﺗ"
 
@@ -121500,10 +121453,6 @@ msgstr "ﻡﺎﮐﺎﻧ ﮟﯿﻣ ﮯﻧﺮﮐ ﮈﻮﻟ %s‬: ‪'%s'‬‪\" 
 
 msgid "Volume \"%s\" contains points, only voxel grids are supported"
 msgstr "ﮟﯿﮨ ﭦﺭﻮﭙﺳ ﮈﺮﮔ ﻞﯿﺴﮐﻭﻭ ﻑﺮﺻ ،ﮯﮨ ﻞﻤﺘﺸﻣ ﺮﭘ ﺲﭩﻨﺋﺍﻮﭘ %s‬‪ ﻡﻮﯿﻟﺍﻭ"
-
-
-msgid "No frames to bake"
-msgstr "ﮟﯿﮩﻧ ﻢﯾﺮﻓ ﯽﺋﻮﮐ ﮯﯿﻟ ﮯﮐ ﮯﻧﺎﮑﭘ"
 
 
 msgid "Bake failed: no Dynamic Paint modifier found"
@@ -125784,10 +125733,6 @@ msgstr "USD ﻮﮐ  ﺖﺧﺎﺳ :ﭦﺭﻮﭙﺴﮑﯾﺍ ‪%s‬ ﮯﺳ ‪%s
 
 msgid "Mesh '%s', Attribute '%s' (domain %d, type %d) cannot be converted to USD"
 msgstr "ﺎﺘﮑﺳ ﺎﺟ ﺎﯿﮐ ﮟﯿﮩﻧ ﻞﯾﺪﺒﺗ ﮟﯿﻣ USD ﻮﮐ (%d‬‪ ﻢﺴﻗ ،%d‬‪ ﻦﯿﻣﻭﮈ) '%s'‬‪ ﺏﺎﺴﺘﻧﺍ ،'%s'‬‪ ﺶﯿﻣ"
-
-
-msgid "USD export: Simple subdivision not supported, exporting subdivided mesh"
-msgstr "USD ﻢﯿﺴﻘﺗ ﯽﻠﯾﺫ ﮦﺩﺎﺳ :ﮟﯾﺮﮐ ﺪﻣﺁﺮﺑ not ﮦﺪﺷ ﺪﯿﺋﺎﺗ, exporting subdivided ﺶﯿﻣ"
 
 
 msgid "USD Export: failed to resolve .vdb file for object: %s"
@@ -130654,8 +130599,12 @@ msgid "Amount of anisotropy for reflection. Higher values give elongated highlig
 msgstr "۔ﮟﯿﮨ ﯽﺘﯾﺩ ﮞﺎﯿﮑﻠﮭﺟ ﯽﺒﻤﻟ ﮫﺗﺎﺳ ﮯﮐ ﺖﻤﺳ ﺱﺎﻤﻣ ﮟﯾﺭﺪﻗ ﯽٰﻠﻋﺍ ۔ﺭﺍﺪﻘﻣ ﯽﮐ ﯽﭘﻭﺮﭨﻮﺴﯿﻧﺍ ﮯﯿﻟ ﮯﮐ ﯽﺳﺎﮑﻋ"
 
 
-msgid "Diffuse Roughness"
-msgstr "ﻦﭘ ﺍﺭﺩﺮﮭﮐ ﺎﻧﻼ﻿ﯿﮭﭘ"
+msgid "Transmission Weight"
+msgstr "ﻥﺯﻭ ﻦﺸﯿﻤﺴﻧﺍﺮﭨ"
+
+
+msgid "Transmission Depth"
+msgstr "ﯽﺋﺍﺮﮩﮔ ﯽﮐ ﻞﯿﺳﺮﺗ"
 
 
 msgid "Subsurface Weight"
@@ -130664,6 +130613,30 @@ msgstr "ﻥﺯﻭ ﺎﮐ ﺢﻄﺳ ﯽﻠﯾﺫ"
 
 msgid "Subsurface Radius"
 msgstr "ﺱﺍﺩﺭ ﺎﮐ ﺢﻄﺳ ﯽﻠﯾﺫ"
+
+
+msgid "Coat Weight"
+msgstr "ﻥﺯﻭ ﺎﮐ ﭦﻮﮐ"
+
+
+msgid "Coat Roughness"
+msgstr "ﻦﭘ ﺍﺭﺩﺮﮭﮐ ﭦﻮﮐ"
+
+
+msgid "Coat IOR"
+msgstr "IOR ﭦﻮﮐ"
+
+
+msgid "Emission Color"
+msgstr "ﮓﻧﺭ ﺎﮐ ﺝﺍﺮﺧﺍ"
+
+
+msgid "Subsurface"
+msgstr "ﺢﻄﺳ ﯽﻠﯾﺫ"
+
+
+msgid "Diffuse Roughness"
+msgstr "ﻦﭘ ﺍﺭﺩﺮﮭﮐ ﺎﻧﻼ﻿ﯿﮭﭘ"
 
 
 msgid "Subsurface Scale"
@@ -130682,22 +130655,6 @@ msgid "Anisotropic Rotation"
 msgstr "ﺵﺩﺮﮔ ﮏﭘﻭﺮﭨﻮﺴﯿﻧﺍ"
 
 
-msgid "Transmission Weight"
-msgstr "ﻥﺯﻭ ﻦﺸﯿﻤﺴﻧﺍﺮﭨ"
-
-
-msgid "Coat Weight"
-msgstr "ﻥﺯﻭ ﺎﮐ ﭦﻮﮐ"
-
-
-msgid "Coat Roughness"
-msgstr "ﻦﭘ ﺍﺭﺩﺮﮭﮐ ﭦﻮﮐ"
-
-
-msgid "Coat IOR"
-msgstr "IOR ﭦﻮﮐ"
-
-
 msgid "Coat Normal"
 msgstr "ﻞﻣﺭﺎﻧ ﭦﻮﮐ"
 
@@ -130708,10 +130665,6 @@ msgstr "ﻥﺯﻭ ﻦﯿﺷ"
 
 msgid "Sheen Roughness"
 msgstr "ﻦﭘ ﺍﺭﺩﺮﮭﮐ ﻦﯿﺷ"
-
-
-msgid "Emission Color"
-msgstr "ﮓﻧﺭ ﺎﮐ ﺝﺍﺮﺧﺍ"
 
 
 msgctxt "NodeTree"
@@ -130803,10 +130756,6 @@ msgstr "ﮯﮨ ﮓﻧﺭ ﺎﮐ ﺝﺍﺮﺧﺍ ﻮﺟ ﮯﮨ ﮓﻧﺭ ﯽﮨ�
 
 msgid "IOR Level"
 msgstr "IOR ﻝﻮﯿﻟ"
-
-
-msgid "Subsurface"
-msgstr "ﺢﻄﺳ ﯽﻠﯾﺫ"
 
 
 msgid "Sheen"
@@ -130992,10 +130941,6 @@ msgstr "ﯽﺋﺍﺮﮩﮔ ﯽﻠﯿﮑﻤﭼ"
 
 msgid "Transparent Depth"
 msgstr "ﯽﺋﺍﺮﮩﮔ ﻑﺎﻔﺷ"
-
-
-msgid "Transmission Depth"
-msgstr "ﯽﺋﺍﺮﮩﮔ ﯽﮐ ﻞﯿﺳﺮﺗ"
 
 
 msgid "From Min"
@@ -134172,3 +134117,232 @@ msgstr "Bforartists"
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "ایڈیٹر کے علاقے دکھائیں یا چھپائیں (ٹول بار، سائیڈ بار، چینلز)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_nla.py
+msgctxt "Operator"
+msgid "Linked Duplicate"
+msgstr "ﻞﻘﻧ ﮏﻠﺴﻨﻣ"
+
+# BFA - reworded, Blender: "Change Path/Files..."
+msgctxt "Operator"
+msgid "Change Path/Files"
+msgstr "ﮟﯾﺮﮐ ﻞﯾﺪﺒﺗ ﮟﯿﻠﺋﺎﻓ / ﮧﺘﺳﺍﺭ"
+
+# BFA - reworded, Blender: "Pick DOF Distance"
+msgctxt "Operator"
+msgid "DOF Distance (Pick)"
+msgstr "DOF ﺅﺎﻨﭼ) ﮧﻠﺻﺎﻓ)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_view3d.py
+msgctxt "Operator"
+msgid "Delete Segment"
+msgstr "ﮟﯾﺮﮐ ﻑﺬﺣ ﻮﮐ ﭧﻨﻤﮕﯿﺳ"
+
+# BFA - reworded, Blender: "Export Keying Set to a Python script"
+msgid "Export Keying Set\nExport Keying Set to a Python script\nImport goes across Text Editor. Open, then run the Python file"
+msgstr "ﮟﯾﺮﮐ ﭦﺭﻮﭙﺴﮑﯾﺍ ﻮﮐ ﭧﯿﺳ ﮓﻨﯿﮐ ﮟﯿﻣ ﭧﭘﺮﮑﺳﺍPython ﮏﯾﺍ"
+
+# BFA - reworded, Blender: "Mark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgid "Clear Useless Actions\nMark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgstr "‬\\‪ﮞﻮﯾﺮﯾﺮﺒﺋﻻ﻿ ﻡﺍﺪﻗﺍ  ﮟﯾﺮﮐ ﺩﺯ ﻥﺎﺸﻧ ﻮﮐ ﻝﺎﻤﻋﺍ ﮯﮐ ﮟﯿﻤﺧ-ﻑ ﺮﯿﻐﺑ ﮯﯿﻟ ﮯﮐ ﮯﻧﺮﮐ ﻑﺬﺣ ﺪﻌﺑ ﮯﮐ ﮯﻧﺮﮐ ﮈﻮﻟ ﮦﺭﺎﺑﻭﺩ ﺭﻭﺍ ﮯﻧﺮﮐ ﻅﻮﻔﺤﻣ ﻮﮐ ﻞﺋﺎﻓ"
+
+# BFA - reworded, Blender: "Connect active node to the active output node of the node tree"
+msgid "Connect active node to the active output node of the node tree. \nOnly works under mouse cursor"
+msgstr "ﮟﯾﮌﻮﺟ ﮯﺳ ﮈﻮﻧ ﭧﭘ ﭦﺅﺁ ﻮﭩﮑﯾﺍ ﮯﮐ ﯼﺮﭨ ﮈﻮﻧ ﻮﮐ ﮈﻮﻧ ﻮﭩﮑﯾﺍ"
+
+# BFA - reworded, Blender: "Execute the current console line as a Python expression"
+msgid "Console Execute\nExecute the current console line as a Python expression"
+msgstr "ﮟﯿﺋﻼ﻿ﭼ ﺮﭘ ﺭﻮﻃ ﮯﮐ ﺭﺎﮩﻇﺍ ﮯﮐPython ﻮﮐ ﻦﺋﻻ﻿ ﻝﻮﺴﻨﮐ ﮦﺩﻮﺟﻮﻣ"
+
+# BFA - reworded, Blender: "Evaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgid "Console Autocomplete\nEvaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgstr "ﮟﯾﺮﮐ ﻞﻤﮑﻣ ﻮﺗ ﮯﮨ ﻡﺎﻧ ﮏﯾﺍ ﻑﺮﺻ ﺮﮔﺍ ﺎﯾ ﮟﯾﺩ ﺖﺳﺮﮩﻓ ﯽﮐ ﺕﺍﺭﺎﯿﺘﺧﺍ ﺭﻭﺍ ﮟﯾﺮﮐ ﮦﺯﺍﺪﻧﺍ ﺎﮐ ﮧﮕﺟ ﯽﮐ ﻡﺎﻧ ﮏﺗ ﺮﺳﺮﮐ"
+
+# BFA - reworded, Blender: "Print a message when the terminal initializes"
+msgid "Console Banner\nPrint a message when the terminal initializes"
+msgstr "ﮟﯾﺮﮐ ﭧﻧﺮﭘ ﻡﺎﻐﯿﭘ ﮏﯾﺍ ﺮﭘ ﮯﻧﻮﮨ ﻉﻭﺮﺷ ﻞﻨﯿﻣﺮﭨ"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr "ﮟﯾﺮﮐ ﭧﯿﺳ ﻥﺎﺑﺯ ﮦﺩﻮﺟﻮﻣ ﮯﯿﻟ ﮯﮐ ﻝﻮﺴﻨﮐ ﺱﺍ"
+
+# BFA - reworded, Blender: "Fill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgid "Fill Range by Selection\nFill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgstr "(ﮦﺮﻤﯿﮐ ﻝﺎﻌﻓ ﺎﯾ ﮯﺷ ﺹﻮﺼﺨﻣ ﮯﺳ ﻑﺮﻃ ﯽﮐ ﻑﺭﺎﺻ ﻮﺗ ﺎﯾ) ﮟﯾﺮﮭﺑ ﮯﺳ ﮯﻠﺻﺎﻓ ﮦﺩﺎﯾﺯ ﮯﺳ ﮦﺩﺎﯾﺯ/ﻢﮐ ﮯﺳ ﻢﮐ ﻥﺎﯿﻣﺭﺩ ﮯﮐ ﮯﺷ ﺱﺭﻮﺳ ﺭﻭﺍ ﮯﺷ ﻝﺎﺟ ﺐﺨﺘﻨﻣ ﻮﮐ ﺕﺎﺟﺍﺭﺪﻧﺍ ﮦﺩﺎﯾﺯ ﮯﺳ ﮦﺩﺎﯾﺯ/ﻢﮐ ﮯﺳ ﻢﮐ ﺞﻨﯾﺭ"
+
+# BFA - reworded, Blender: "Edit image in an external application"
+msgid "Image Edit Externally\nEdit image in an external application"
+msgstr "ﮟﯾﺮﮐ ﺮﺋﺎﻔﯾﮈﻮﻣ ﮟﯿﻣ ﺮﯾﻮﺼﺗ ﮟﯿﻣ ﻦﺸﯿﮑﯿﻠﭙﯾﺍ ﯽﻧﻭﺮﯿﺑ ﮏﯾﺍ"
+
+# BFA - reworded, Blender: "Edit a snapshot of the 3D Viewport in an external image editor"
+msgid "Project Edit\nEdit a snapshot of the 3D Viewport in an external image editor"
+msgstr "ﮟﯾﺮﮐ ﺮﺋﺎﻔﯾﮈﻮﻣ ﮟﯿﻣ ﭦﺎﺷ ﭗﯿﻨﺳﺍ ﮯﮐ ﭦﺭﻮﭘ ﻮﯾﻭ 3D ﮟﯿﻣ ﺮﭩﯾﮉﯾﺍ ﺞﯿﻣﺍ ﯽﻧﻭﺮﯿﺑ ﮏﯾﺍ"
+
+# BFA - reworded, Blender: "Project edited image back onto the object"
+msgid "Project Apply\nProject edited image back onto the object"
+msgstr "ﺎﯿﮔ ﺎﯾﺩ ﺮﮐ ﺲﭘﺍﻭ ﺮﭘ ﮯﺷ ﻮﮐ ﺮﯾﻮﺼﺗ ﮦﺪﺷ ﺮﺋﺎﻔﯾﮈﻮﻣ ﮟﯿﻣ ﭧﮑﯿﺟﻭﺮﭘ"
+
+# BFA - reworded, Blender: "Sets a Subdivision Surface level (1 to 5)"
+msgid "Subdivision Set\nSets a Subdivision Surface Level (1 to 5)"
+msgstr "(5 ﮯﺳ 1) ﮯﮨ ﺎﺗﺮﮐ ﻦﯿﻌﺗ ﺎﮐ ﺢﻄﺳ ﯽﮐ ﻢﯿﺴﻘﺗ ﯽﻠﯾﺫ"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "ﮟﯿﺋﻼ﻿ﭼ ﺲﭘﺍﻭ ﺰﯾﻭﻮﻣ/ﻢﯾﺮﻓ ﮦﺩﺮﮐ ﺭﮉﻨﯾﺭ ﮯﺋﻮﮨ ﮯﺗﺮﮐ ﻝﺎﻤﻌﺘﺳﺍ ﺎﮐ  ﺕﺮﭘ ﭖ ﯽﻧﻭﺮﯿﺑ"
+
+# BFA - reworded, Blender: "Deinterlace all selected movie sources"
+msgid "Deinterlace Movies\nDeinterlace all selected movie sources"
+msgstr "ﮟﯾﺮﮐ ﺲﯿﻟﺮﭩﻧﺎﯾﮈ ﻮﮐ ﻊﺋﺍﺭﺫ ﯽﻤﻠﻓ ﺐﺨﺘﻨﻣ ﻡﺎﻤﺗ"
+
+# BFA - reworded, Blender: "Follow UVs from active quads along continuous face loops"
+msgid "Follow Active Quads\nFollow UVs from active quads along continuous face loops"
+msgstr "ﮟﯾﺮﮐ ﯼﻭﺮﯿﭘ ﯽﮐ s ﯼﻭﻮﯾ  ﮯﺳ ﺯﮈﺍﻮﮐ ﻝﺎﻌﻓ ﮫﺗﺎﺳ ﮯﮐ ﺲﭘﻮﻟ ﮯﮐ ﮮﺮﮩﭼ ﻞﺴﻠﺴﻣ"
+
+# BFA - reworded, Blender: "Pack each face's UVs into the UV bounds"
+msgid "Lightmap Pack\nPack each face's UV's into the UV bounds"
+msgstr "ﮟﯾﺮﮐ ﮏﯿﭘ ﮟﯿﻣ ﺩﻭﺪﺤﯾﻭ ﻮﯾﻮﮐ s ﯼﻭﻮﯾ  ﮯﮐ ﮮﺮﮩﭼ ﺮﮨ"
+
+# BFA - reworded, Blender: "Extrude each individual face separately along local normals"
+msgid "Extrude Individual\nExtrude each individual face separately along local normals"
+msgstr "ﮟﯿﻟﺎﮑﻧ ﮓﻟﺍ ﮓﻟﺍ ﻮﮐ ﮮﺮﮩﭼ ﮯﮐ ﺩﺮﻓ ﺮﮨ ﮫﺗﺎﺳ ﮯﮐ ﻞﻣﺭﺎﻧ ﯽﻣﺎﻘﻣ"
+
+# BFA - reworded, Blender: "Open online reference docs in a web browser"
+msgid "View Documentation\nOpen online reference docs in a web browser"
+msgstr "ﮟﯿﻟﻮﮭﮐ ﺕﺍﺰﯾﻭﺎﺘﺳﺩ ﮧﻟﺍﻮﺣ ﻦﺋﻻ﻿ ﻥﺁ ﮟﯿﻣ ﺭﺯﺅﺍﺮﺑ ﺐﯾﻭ"
+
+# BFA - reworded, Blender: "F-Curve visibility in Graph Editor"
+msgid "Visibility\nF-Curve visibility in Graph Editor"
+msgstr "ﺖﯿﺋﺮﻣ ﯽﮐ  ﻢﺧ-ﻒﯾﺎںﯿﻣ ﺮﭩﯾﮉﯾﺍ ﻑﺍﺮﮔ"
+
+# BFA - reworded, Blender: "Grease Pencil layer is visible in the viewport"
+msgid "Visibility\nGrease Pencil layer is visible in the viewport"
+msgstr "ﮯﮨ ﯽﺗﺁ ﺮﻈﻧ ﺕﺮﭘ ﯽﮐ ﻞﺴﻨﭘ ﺲﯾﺮﮔ ﮟﯿﻣ ﭦﺭﻮﭘ ﻮﯾﻭ"
+
+# BFA - reworded, Blender: "Toggle visibility of Channels in Graph Editor for editing"
+msgid "Visibility\nToggle visibility of Channels in Graph Editor for editing"
+msgstr "ﮟﯾﺮﮐ ﻞﮔﻮﭨ ﻮﮐ ﺖﯿﺋﺮﻣ ﯽﮐ ﺰﻠﻨﯿﭼ ﮟﯿﻣ ﺮﭩﯾﮉﯾﺍ ﻑﺍﺮﮔ ﮯﯿﻟ ﮯﮐ ﻢﯿﻣﺮﺗ"
+
+# BFA - reworded, Blender: "Enable F-Curve modifiers"
+msgid "Enable F-Curve modifiers\nEnables or disables existing F-Curve modifiers"
+msgstr "ﮟﯾﺮﮐ ﻝﺎﻌﻓ ﻮﮐ ﺮﺋﺎﻔﯾﮈﻮﻣ ﻢﺧ-ﻒﯾﺍ"
+
+# BFA - reworded, Blender: "Make channels grouped under this channel visible"
+msgid "Expand\nMake channels grouped under this channel visible"
+msgstr "ﮟﯿﺋﺎﻨﺑ ﯽﺋﺮﻣ ﻮﮐ ﺰﻠﻨﯿﭼ ﮦﺩﺮﮐ ﮦﻭﺮﮔ ﺖﺤﺗ ﮯﮐ ﻞﻨﯿﭼ ﺱﺍ"
+
+# BFA - reworded, Blender: "NLA Track is the only one evaluated in this animation data-block, with all others muted"
+msgid "Solo\nNLA Track is the only one evaluated in this animation data, with all others muted"
+msgstr "ﮟﯿﮨ ﺵﻮﻣﺎﺧ ﯽﮭﺒﺳ ﯽﻗﺎﺑ ،ﮯﮨ ﺎﯿﮔ ﺎﯿﻟ ﮦﺰﺋﺎﺟ ﺎﮐ ﮏﯾﺮﭨ NLA ﻑﺮﺻ ﮟﯿﻣ ﮎﻼ﻿ﺑ ﺎﭩﯾﮈ ﺕﺎﯿﮐﺮﺣ  ﺱﺍ"
+
+# BFA - reworded, Blender: "Temporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgid "Mute\nTemporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgstr "(ﮯﮨ ﺎﺗﺎﺟ ﺎﯿﻟ ﮦﺰﺋﺎﺟ ﺎﮐ ﯽﺋﺍﻭﺭﺭﺎﮐ ﻝﺎﻌﻓ ﻑﺮﺻ ﯽﻨﻌﯾ) ﮟﯾﺮﮐ ﻝﺎﻌﻓ ﺮﯿﻏ ﻮﮐ ﺺﯿﺨﺸﺗ ﯽﮐ ﮏﯿﭩﺳﺍ NLA ﺮﭘ ﺭﻮﻃ ﯽﺿﺭﺎﻋ"
+
+# BFA - reworded, Blender: "Do channels contribute to result (toggle channel muting)"
+msgid "Mute Channel\nDo channels contribute to result (toggle channel muting)"
+msgstr "(ﮟﯾﺮﮐ ﻞﮔﻮﭨ ﺎﻧﺮﮐ ﺵﻮﻣﺎﺧ ﻮﮐ ﻞﻨﯿﭼ) ﮟﯿﮨ ﮯﺘﻟﺍﮈ ﮧﺼﺣ ﮟﯿﻣ ﮧﺠﯿﺘﻧ ﺰﻠﻨﯿﭼ ﺎﯿﮐ"
+
+# BFA - reworded, Blender: "Display action without any time remapping (when unpinned)"
+msgid "Pin\nDisplay action without any time remapping (when unpinned)"
+msgstr "(ﮯﺋﺎﺟ ﺎﯾﺩ ﺎﭩﮨ ﻦﭘ ﺐﺟ) ﮟﯾﺮﮐ ﮯﻧﺎﮭﮐﺩ ﻡﺍﺪﻗﺍ ﮯﮐ ﮓﻨﭙﯿﻣ ﯼﺭ ﻢﺋﺎﭨ ﯽﺴﮐ ﺮﯿﻐﺑ"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "ﮟﯾﺮﮐ ﻞﻣﺎﺷ ﮟﯿﻣ ﮯﺷ ﻝﺎﻌﻓ ﻮﮐ ءﺎﯿﺷﺍ ﺐﺨﺘﻨﻣ"
+
+# BFA - reworded, Blender: "Set easing type for the F-Curve segments starting from the selected keyframes"
+msgid "Easing Mode\nSet easing type for the F-Curve segments starting from the selected keyframes"
+msgstr "ﮟﯾﺮﮐ ﭧﯿﺳ ﻢﺴﻗ ﯽﮐ ﯽﻣﺮﻧ ﮯﯿﻟ ﮯﮐ ﺲﭩﻨﻤﮕﯿﺳ  ﻢﺧ-ﻒﯾﺍﮯﻟﺍﻭ ﮯﻧﻮﮨ ﻉﻭﺮﺷ ﮯﺳ ﺰﻤﯾﺮﻓ ﯽﮐ ﺐﺨﺘﻨﻣ"
+
+# BFA - reworded, Blender: "Set type of keyframe for the selected keyframes"
+msgid "Keyframe Type\nSet type of keyframe for the selected keyframes"
+msgstr "ﮟﯾﺮﮐ ﭧﯿﺳ ﻢﺴﻗ ﯽﮐ ﻢﯾﺮﻓ ﯼﺪﯿﻠﮐ ﮯﯿﻟ ﮯﮐ ﺰﻤﯾﺮﻓ ﯽﮐ ﺐﺨﺘﻨﻣ"
+
+# BFA - reworded, Blender: "Hide unselected rather than selected curves"
+msgid "Unselected\nHide unselected rather than selected curves"
+msgstr "ﮟﯿﺋﺎﭙﮭﭼ ﻮﮐ ﮦﺪﺷ ﺐﺨﺘﻨﻣ ﺮﯿﻏ ﮯﺋﺎﺠﺑ ﮯﮐ  ﮟﯿﻤﺧ ﺐﺨﺘﻨﻣ"
+
+# BFA - reworded, Blender: "Transparent scene display. Allow selecting through items"
+msgid "Transparent scene display. Allow selecting through items\nAlternative shortcut: Alt Y"
+msgstr "ﮟﯾﺩ ﺕﺯﺎﺟﺍ ﯽﮐ ﮯﻧﺮﮐ ﺐﺨﺘﻨﻣ ﮯﻌﯾﺭﺫ ﮯﮐ ﺰﻤﭩﺋﺁ ﮯﻠﭙﺳﮈﻮﯾﻭ ﻑﺎﻔﺷ"
+
+# BFA - reworded, Blender: "Color strength for new strokes (affect alpha factor of color)"
+msgid "Color strength for new strokes (affect alpha factor of color)\nHotkey in the default keymap: C"
+msgstr "(ﮯﮨ ﯽﺗﺮﮐ ﺮﺛﺎﺘﻣ ﻮﮐ ﺮﭩﮑﯿﻓ ﺎﻔﻟﺍ ﮯﮐ ﮓﻧﺭ) ﺖﻗﺎﻃ ﯽﮐ ﮓﻧﺭ ﮯﯿﻟ ﮯﮐ ﮎﻭﺮﭩﺳﺍ ﮯﺌﻧ"
+
+# BFA - reworded, Blender: "Vertex weight when brush is applied"
+msgid "Vertex weight when brush is applied\nHotkey in the default keymap: V"
+msgstr "ﻥﺯﻭ ﯼﺩﻮﻤﻋ ﺖﻗﻭ ﮯﺗﺮﮐ ﻕﻼ﻿ﻃﺍ ﺎﮐ ﺵﺮﺑ"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "ﮯﮨ ﺎﺗﻮﮨ ﺭﻮﺘﻗﺎﻃ ﺎﻨﺘﮐ ﺮﺛﺍ ﺎﮐ ﺱﺍ ﺮﭘ ﮯﻧﺎﮕﻟ ﺵﺮﺑ"
+
+# BFA - reworded, Blender: "Show the parallax correction volume in the 3D view"
+msgid "Show the parallax correction volume in the 3D view\nThe Parallax checkbox turns active when Custom Parallax is activated"
+msgstr "3D ﮟﯿﺋﺎﮭﮐﺩ ﻡﻮﯿﻟﺍﻭ ﺢﯿﺤﺼﺗ ﺲﮑﯿﻟﺍﺮﯿﭘ ﮟﯿﻣﻮﯾﻭ"
+
+# BFA - reworded, Blender: "The node group is used as a tool"
+msgid "The node group is used as a tool\nOnly relevant for marked nodegroups as assets"
+msgstr "ﮯﮨ ﺎﺗﺎﺟ ﺎﯿﮐ ﻝﺎﻤﻌﺘﺳﺍ ﺮﭘ ﺭﻮﻃ ﮯﮐ ﺭﺍﺯﻭﺍ  ﮏﯾﺍ ﻮﮐ ﮦﻭﺮﮔ ﮈﻮﻧ"
+
+# BFA - reworded, Blender: "The node group is used as a geometry modifier"
+msgid "The node group is used as a geometry modifier\nOnly relevant for marked nodegroups as assets"
+msgstr "ﮯﮨ ﺎﺗﺎﺟ ﺎﯿﮐ ﻝﺎﻤﻌﺘﺳﺍ ﺮﭘ ﺭﻮﻃ ﮯﮐ ﺮﺋﺎﻔﯾﮈﻮﻣ ﯼﺮﭩﯿﻣﻮﯿﺟ ﻮﮐ ﮦﻭﺮﮔ ﮈﻮﻧ"
+
+# BFA - reworded, Blender: "Create a simple stroke with basic colors"
+msgid "Create a simple stroke with basic colors\nSwitch to Draw mode to draw grease pencil strokes"
+msgstr "ﮟﯿﺋﺎﻨﺑ ﮎﻭﺮﭩﺳﺍ ﮦﺩﺎﺳ ﮏﯾﺍ ﮫﺗﺎﺳ ﮯﮐ ﮞﻮﮕﻧﺭ ﯼﺩﺎﯿﻨﺑ"
+
+# BFA - reworded, Blender: "Weight to assign in vertex groups"
+msgid "Weight to assign in vertex groups\nHotkey in default keymap: V"
+msgstr "ﻥﺯﻭ ﺎﮐ ﮯﻧﺮﮐ ﺾﯾﻮﻔﺗ ﮟﯿﻣ ﮞﻮﮨﻭﺮﮔ ﯼﺩﻮﻤﻋ"
+
+# BFA - reworded, Blender: "Maximum edge length for dynamic topology sculpting (in pixels)"
+msgid "Maximum edge length for dynamic topology sculpting (in pixels)\nHotkey in the default keymap: S"
+msgstr "(ﮟﯿﻣ ﺰﻠﺴﮑﭘ) ﯽﺋﺎﺒﻤﻟ ﯽﮐ ﮮﺭﺎﻨﮐ ﮦﺩﺎﯾﺯ ﮯﺳ ﮦﺩﺎﯾﺯ ﮯﯿﻟ ﮯﮐ ﯼﺯﺎﺳ ﮧﻤﺴﺠﻣ ﯽﺟﻮﻟﻮﭘﻮﭨ ﮎﺮﺤﺘﻣ"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "ﺱﺍﺩﺭ ﺎﮐ ﺵﺮﺑ ﮟﯿﻣ ﺰﻠﺴﮑﭘ"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "ﺖﻗﺎﻃ ﯽﮐ ﺵﺮﺑ"
+
+# BFA - reworded, Blender: "Partial overlay on top of the sequencer with a frame offset"
+msgid "Partial overlay on top of the sequencer with a frame offset\nHotkey in the default keymap: Shift o"
+msgstr "ﮯﻟﺭﻭﻭﺍ ﯼﻭﺰﺟ ﺮﭘﻭﺍ ﮯﮐ ﺮﺴﻨﯾﻮﮑﯿﺳ ﮫﺗﺎﺳ ﮯﮐ ﭧﯿﺴﻓﺁ ﻢﯾﺮﻓ"
+
+# BFA - reworded, Blender: "Show material color"
+msgid "Show material color\nExclusive to Eevee and Cycles, not Workspace"
+msgstr "ﮟﯿﺋﺎﮭﮐﺩ ﮓﻧﺭ ﯼﺩﺎﻣ"
+
+# BFA - reworded, Blender: "Synchronize the visible timeline range with other time-based editors"
+msgid "Synchronize the visible timeline range with other time-based editors\nEach editor to sync needs to have Sync Visible Range on"
+msgstr "ﮟﯾﺮﮐ ﮓﻨﮨﺁ ﻢﮨ ﻮﮐ ﺞﻨﯾﺭ ﻦﺋﻻ﻿ ﻢﺋﺎﭨ ﯽﺋﺮﻣ ﮫﺗﺎﺳ ﮯﮐ ﺯﺮﭩﯾﮉﯾﺍ ﯽﻨﺒﻣ ﺮﭘ ﺖﻗﻭ ﮮﺮﺳﻭﺩ"
+
+# BFA - reworded, Blender: "Display faces over the image"
+msgid "Display faces over the image\nDoes not work when Display Stretch is active"
+msgstr "ﮟﯿﺋﺎﮭﮐﺩ ﮮﺮﮩﭼ ﺮﭘ ﺮﯾﻮﺼﺗ"
+
+# BFA - reworded, Blender: "Show the grid over the image"
+msgid "Show the grid over the image\nRequires an image to be active and loaded"
+msgstr "ﮟﯿﺋﺎﮭﮐﺩ ﮈﺮﮔ ﺮﭘ ﺮﯾﻮﺼﺗ"
+
+# BFA - reworded, Blender: "Number of subdivisions between grid lines"
+msgid "Number of subdivisions between grid lines\nJust active with a Unit System of None"
+msgstr "ﺩﺍﺪﻌﺗ ﯽﮐ ﮞﻮﻤﯿﺴﻘﺗ ﯽﻠﯾﺫ ﻥﺎﯿﻣﺭﺩ ﮯﮐ ﮞﻮﻨﺋﻻ﻿ ﮈﺮﮔ"
+
+# BFA - reworded, Blender: "Vertex Paint mix factor"
+msgid "Vertex Paint mix factor\nNot in wireframe or render shading mode"
+msgstr "ﺮﭩﮑﯿﻓ ﺲﮑﻣ ﭧﻨﯿﭘ ﺲﮑﯿﭨﺭﻭ"
+
+# BFA - reworded, Blender: "Refine tangential coefficients of distortion model during camera solving"
+msgid "Refine tangential coefficients of distortion model during camera solving\nActivates with camera lens distortion model Brown\nSee sidebar > Track > Camera > Lens Distortion "
+msgstr "ﮟﯾﺮﮐ ﺮﺘﮩﺑ ﻮﮐ ﮏﻧﺎﺘﮔ ﻞﭩﻨﯿﺠﻨﯿﭨ ﮯﮐ ﻝﮈﺎﻣ ﺦﺴﻣ ﻥﺍﺭﻭﺩ ﮯﮐ ﮯﻧﺮﮐ ﻞﺣ ﮦﺮﻤﯿﮐ"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "ﯽﺋﺎﻔﺻ"

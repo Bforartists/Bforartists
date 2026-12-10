@@ -419,6 +419,7 @@ endif()
 
 if((NOT WITH_PYTHON_MODULE) AND (
       (WIN32 AND (CMAKE_SYSTEM_PROCESSOR STREQUAL "AMD64")) OR
+      (WIN32 AND (CMAKE_SYSTEM_PROCESSOR STREQUAL "ARM64")) OR
       ((UNIX AND NOT APPLE) AND (CMAKE_SYSTEM_PROCESSOR STREQUAL "x86_64"))))
   option(WITH_CPU_CHECK "\
 Report when a CPU is not compatible on startup \
@@ -771,6 +772,11 @@ option(LLVM_STATIC "Link with LLVM static libraries" OFF)
 mark_as_advanced(LLVM_STATIC)
 option(WITH_CLANG "Use Clang" OFF)
 
+if(UNIX AND NOT APPLE)
+  option(WITH_MEM_JEMALLOC "Enable malloc replacement (https://jemalloc.net)" ON)
+  mark_as_advanced(WITH_MEM_JEMALLOC)
+endif()
+
 # currently only used for BLI_mempool
 option(WITH_MEM_VALGRIND "Enable extended valgrind support for better reporting" OFF)
 mark_as_advanced(WITH_MEM_VALGRIND)
@@ -795,11 +801,12 @@ Enable multi-threading. TBB is also required for features such as Cycles, OpenVD
   ON
 )
 
-# TBB malloc is only supported:
-# - On MS-Windows.
-# - On Unix/Linux.
-if((WIN32 AND NOT CMAKE_SYSTEM_PROCESSOR STREQUAL "ARM64") OR (UNIX AND NOT APPLE))
+# TBB malloc is only used on Windows, Linux uses jemalloc.
+if(WIN32 AND NOT CMAKE_SYSTEM_PROCESSOR STREQUAL "ARM64")
   option(WITH_TBB_MALLOC_PROXY "Enable the TBB malloc replacement" ON)
+else()
+  # Remove stale value from build directories configured when Linux used TBB malloc.
+  unset(WITH_TBB_MALLOC_PROXY CACHE)
 endif()
 
 option(WITH_EXPERIMENTAL_FEATURES "\
@@ -1027,9 +1034,12 @@ Can cause linking issues due to too large binary size."
 mark_as_advanced(WITH_COMPILER_ASAN_EXTERN)
 # Note: The TBB malloc proxy replaces the global allocator, which conflicts with ASAN's
 # allocator interposition. Depending on compiler and runtime this reports false
-# "alloc-dealloc-mismatch" errors, see #165242.
+# `alloc-dealloc-mismatch` errors, see #165242.
 if(DEFINED WITH_TBB_MALLOC_PROXY)
   set_and_warn_incompatible(WITH_COMPILER_ASAN WITH_TBB_MALLOC_PROXY OFF)
+endif()
+if(DEFINED WITH_MEM_JEMALLOC)
+  set_and_warn_incompatible(WITH_COMPILER_ASAN WITH_MEM_JEMALLOC OFF)
 endif()
 set_and_warn_incompatible(WITH_COMPILER_ASAN WITH_MEM_VALGRIND OFF)
 set_and_warn_incompatible(WITH_COMPILER_ASAN_EXTERN WITH_MEM_VALGRIND OFF)
@@ -2600,6 +2610,7 @@ if(FIRST_RUN)
 
   info_cfg_text("System Options:")
   info_cfg_option(WITH_INSTALL_PORTABLE)
+  info_cfg_option(WITH_MEM_JEMALLOC)
   info_cfg_option(WITH_TBB_MALLOC_PROXY)
   info_cfg_option(WITH_MEM_VALGRIND)
 

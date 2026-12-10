@@ -1,10 +1,10 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
-"PO-Revision-Date: 2026-11-08 18:20+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
+"PO-Revision-Date: 2026-12-06 19:29+0000\n"
 "Last-Translator: Tamar <TamMebonia@gmail.com>\n"
 "Language-Team: Georgian <https://translate.blender.org/projects/blender-ui/ui/ka/>\n"
 "Language: ka\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Weblate 2026.6.1"
+"X-Generator: Weblate 2026.12"
 
 
 msgid "Shader AOV"
@@ -4065,12 +4065,27 @@ msgid "File path or URI of the OpenColorIO configuration currently in use"
 msgstr "ამჟამად გამოყენებაში მყოფი OpenColorIO-ს კონფიგურაციის ფაილის მისამართი, ან URI"
 
 
+msgctxt "Preferences"
+msgid "OpenColorIO Configuration Source"
+msgstr "OpenColorIO-ს კონფიგურაციის წყარო"
+
+
 msgid "Where the OpenColorIO configuration came from"
 msgstr "საიდან მოვიდა OpenColorIO-ს კონფიგურაცია"
 
 
+msgctxt "Preferences"
+msgid "BLENDER_OCIO environment variable"
+msgstr "BLENDER_OCIO-ს გარემოს ცვლადი"
+
+
 msgid "The BLENDER_OCIO environment variable"
 msgstr "BLENDER_OCIO გარემოს ცვლადი"
+
+
+msgctxt "Preferences"
+msgid "OCIO environment variable"
+msgstr "OCIO-ს გარემოს ცვლადი"
 
 
 msgid "The OCIO environment variable"
@@ -4081,8 +4096,18 @@ msgid "The active project's OpenColorIO configuration setting"
 msgstr "აქტიური პროექტის OpenColorIO-ს კონფიგურაციის ანაწყობი"
 
 
+msgctxt "Preferences"
+msgid "Blender"
+msgstr "Blender"
+
+
 msgid "The OpenColorIO configuration bundled with Blender"
 msgstr "OpenColorIO-ს ანაწყობი, რომელიც Blender-ს მოჰყვება"
+
+
+msgctxt "Preferences"
+msgid "Fallback"
+msgstr "სათადარიგო"
 
 
 msgid "The built-in fallback configuration, if loading other configurations failed"
@@ -6707,6 +6732,11 @@ msgstr "წვეროს ფერის კოეფიციენტი"
 
 msgid "Factor used to mix vertex color to get final color"
 msgstr "საბოლოო ფერის მისაღებად წვეროს ფერის შერევისთვის გამოყენებული კოეფიციენტი"
+
+
+msgctxt "GPencil"
+msgid "Mode Type"
+msgstr "რეჟიმის ტიპი"
 
 
 msgid "Defines how vertex color affect to the strokes"
@@ -14089,10 +14119,6 @@ msgid "True if the curve contributes no animation due to lack of keyframes or us
 msgstr "ჭეშმარიტია, თუ წირს არანაირი წვლილი არ შეაქვს ანიმაციაში საკვანძო ფაზებისა და სასარგებლო მოდიფიკატორების არ ქონის გამო და უნდა წაიშალოს"
 
 
-msgid "False when F-Curve could not be evaluated in past, so should be skipped when evaluating"
-msgstr "მცდარია, როცა F-წირის შეფასება წარსულში ვერ მოხერხდა, ასე რომ, შეფასებისას გამოტოვებული უნდა იქნას"
-
-
 msgid "Keyframes"
 msgstr "საკვანძო ფაზები"
 
@@ -14436,6 +14462,14 @@ msgstr "CRF"
 
 msgid "A smaller Constant Rate Factor (CRF) results in better video quality but larger file size. The range of allowed CRF values is dependent on the codec."
 msgstr "მცირე მუდმივი სიხშირის კოეფიციენტი (CRF) უკეთესი ხარისხის ვიდეოს და უფრო დიდ ფაილს იძლევა. დასაშვები CRF მნიშვნელობების დიაპაზონი კოდეკზეა დამოკიდებული."
+
+
+msgid "Software"
+msgstr "პროგრამული"
+
+
+msgid "Hardware"
+msgstr "აპარატურული"
 
 
 msgid "Encoding Speed"
@@ -15667,6 +15701,10 @@ msgstr "ფაილის დამმუშავებლის ტიპი"
 
 msgid "Extends functionality to operators that manages files, such as adding drag and drop support"
 msgstr "ავრცელებს ფუნქციონალურობას ოპერატორებზე, რომლებიც ფაილთა მენეჯმენტს აწარმოებს, როგორიცაა გათრევისა და დაგდების მხარდაჭერის დამატება"
+
+
+msgid "Collection Import Enabled"
+msgstr "კოლექციის იმპორტი ჩართულია"
 
 
 msgid "Operator"
@@ -26647,6 +26685,10 @@ msgid "Vertex selection masking for painting"
 msgstr "წვეროთა მონიშვნის შენიღბვა ხატვისთვის"
 
 
+msgid "Radial Symmetry"
+msgstr "რადიალური სიმეტრია"
+
+
 msgid "Fix Poles"
 msgstr "პოლუსების შესწორება"
 
@@ -27303,6 +27345,7 @@ msgid "Display As"
 msgstr "ასახვა, როგორც"
 
 
+# BFA - reworded, Blender: "How to display object in viewport"
 msgid "How to display object in the viewport (has no effect in Rendered shading)"
 msgstr "როგორ აისახოს ობიექტი სარკმელში"
 
@@ -30053,6 +30096,10 @@ msgstr "ხმის ნიმუშის ფაილი გამოყენ
 
 msgid "Sample rate of the audio in Hz"
 msgstr "აუდიოს ნიმუშების სიჩქარე ჰერცებში"
+
+
+msgid "Track Index"
+msgstr "ბილიკის ინდექსი"
 
 
 msgid "Caching"
@@ -36657,12 +36704,40 @@ msgid "Editor menu containing buttons"
 msgstr "რედაქტორის მენიუ, რომელიც ღილაკებს შეიცავს"
 
 
+msgid "Gizmo"
+msgstr "გიზმო"
+
+
+msgid "Metaball"
+msgstr "მეტაბურთი"
+
+
+msgid "Instances"
+msgstr "ინსტანციები"
+
+
+msgid "Show/Hide"
+msgstr "ჩვენება/დამალვა"
+
+
+msgid "Read"
+msgstr "წაკითხვა"
+
+
+msgid "Sample"
+msgstr "ნიმუშის აღება"
+
+
+msgid "Names"
+msgstr "სახელები"
+
+
 msgid "Write"
 msgstr "წერა"
 
 
-msgid "Merge"
-msgstr "შერწყმა"
+msgid "Bone Roll"
+msgstr "ძვლის ტრიალი"
 
 
 msgid "Primitives"
@@ -36673,12 +36748,12 @@ msgid "Import"
 msgstr "იმპორტი"
 
 
-msgid "Show/Hide"
-msgstr "ჩვენება/დამალვა"
-
-
 msgid "Clean Up"
 msgstr "გასუფთავება"
+
+
+msgid "Stroke"
+msgstr "მონასმი"
 
 
 msgid "Utilities"
@@ -36689,48 +36764,12 @@ msgid "Deprecated"
 msgstr "არარეკომენდირებული"
 
 
-msgid "Special Characters"
-msgstr "სპეციალური ასონიშნები"
-
-
-msgid "Kerning"
-msgstr "ასოთშორისი ინტერვალი"
-
-
-msgid "Metaball"
-msgstr "მეტაბურთი"
-
-
 msgid "Math"
 msgstr "მათემატიკა"
 
 
 msgid "UV"
 msgstr "UV"
-
-
-msgid "Read"
-msgstr "წაკითხვა"
-
-
-msgid "Names"
-msgstr "სახელები"
-
-
-msgid "Render Preview"
-msgstr "რენდერის გადახედვა"
-
-
-msgid "Sample"
-msgstr "ნიმუშის აღება"
-
-
-msgid "Bone Roll"
-msgstr "ძვლის ტრიალი"
-
-
-msgid "Stroke"
-msgstr "მონასმი"
 
 
 msgid "Pivot Point"
@@ -36749,6 +36788,10 @@ msgid "Mask Edit"
 msgstr "ნიღბის რედაქტირება"
 
 
+msgid "Render Preview"
+msgstr "რენდერის გადახედვა"
+
+
 msgid "Automasking"
 msgstr "ავტომატური შენიღბვა"
 
@@ -36759,14 +36802,6 @@ msgstr "წახნაგების ნაკრებთა რედაქ�
 
 msgid "Vertex Group Locks"
 msgstr "წვეროთა ჯგუფების ბლოკები"
-
-
-msgid "Linked"
-msgstr "დაკავშირებული"
-
-
-msgid "Layout"
-msgstr "განლაგება"
 
 
 msgid "Mirror"
@@ -36805,10 +36840,6 @@ msgid "Select More/Less"
 msgstr "მეტის/ნაკლების მონიშვნა"
 
 
-msgid "Adjust"
-msgstr "რეგულირება"
-
-
 msgid "Select Similar"
 msgstr "მსგავსის მონიშვნა"
 
@@ -36817,28 +36848,36 @@ msgid "Select All by Trait"
 msgstr "ყველას მონიშვნა თვისებით"
 
 
-msgid "Keying"
-msgstr "ამოჭრა"
-
-
 msgid "Select Linked"
 msgstr "დაკავშირებულის მონიშვნა"
-
-
-msgid "Tracking"
-msgstr "თვალის დევნება"
 
 
 msgid "Select Loops"
 msgstr "მარყუჟების მონიშვნა"
 
 
-msgid "Creative"
-msgstr "კრეატიული"
+msgid "Linked"
+msgstr "დაკავშირებული"
+
+
+msgid "Layout"
+msgstr "განლაგება"
 
 
 msgid "Assign Material"
 msgstr "მასალის მიკუთვნება"
+
+
+msgid "Adjust"
+msgstr "რეგულირება"
+
+
+msgid "Keying"
+msgstr "ამოჭრა"
+
+
+msgid "Tracking"
+msgstr "თვალის დევნება"
 
 
 msgid "Light"
@@ -36847,6 +36886,10 @@ msgstr "სინათლე"
 
 msgid "Light Probe"
 msgstr "სინათლის ზონდი"
+
+
+msgid "Creative"
+msgstr "კრეატიული"
 
 
 msgid "Add Image"
@@ -36949,16 +36992,20 @@ msgid "Select by Face Strength"
 msgstr "მონიშვნა წახნაგების სიძლიერის მიხედვით"
 
 
-msgid "Gizmo"
-msgstr "გიზმო"
-
-
 msgid "Set Face Strength"
 msgstr "წახნაგების სიძლიერის დაყენება"
 
 
-msgid "Instances"
-msgstr "ინსტანციები"
+msgid "Merge"
+msgstr "შერწყმა"
+
+
+msgid "Special Characters"
+msgstr "სპეციალური ასონიშნები"
+
+
+msgid "Kerning"
+msgstr "ასოთშორისი ინტერვალი"
 
 
 msgid "Keyframe Insert Pie"
@@ -75145,10 +75192,6 @@ msgid "Push action down onto the top of the NLA stack as a new strip"
 msgstr "ჩამოწიე ქმედება NLA სტეკის თავში ახალ ლენტად"
 
 
-msgid "Track Index"
-msgstr "ბილიკის ინდექსი"
-
-
 msgid "Index of NLA action track to perform pushdown operation on"
 msgstr "ინდექსი NLA ქმედების ბილიკისა, რომელზეც უნდა განხორციელდეს pushdown ოპერაცია"
 
@@ -80981,8 +81024,8 @@ msgid "Nested"
 msgstr "ჩადგმული"
 
 
-msgid "Add as child of selected collection"
-msgstr "დაამატე მონიშნული კოლექციის შვილობილად"
+msgid "Rename"
+msgstr "სახელის გადარქმევა"
 
 
 msgctxt "Operator"
@@ -81181,10 +81224,6 @@ msgstr "დარწმუნდი, რომ მონაცემთა ბ�
 
 msgid "Clear Fake User"
 msgstr "ყალბი მომხმარებლის გასუფთავება"
-
-
-msgid "Rename"
-msgstr "სახელის გადარქმევა"
 
 
 # BFA - reworded, Blender: "Embed data-blocks into the .blend file"
@@ -93051,6 +93090,30 @@ msgid "Offset to apply to animation timestamps, in frames"
 msgstr "ანიმაციის დროის შტამპებზე გამოსაყენებელი აცდენა კადრებში"
 
 
+msgid "Positive X axis"
+msgstr "დადებითი X ღერძი"
+
+
+msgid "Positive Y axis"
+msgstr "დადებითი Y ღერძი"
+
+
+msgid "Positive Z axis"
+msgstr "დადებითი Z ღერძი"
+
+
+msgid "Negative X axis"
+msgstr "უარყოფითი X ღერძი"
+
+
+msgid "Negative Y axis"
+msgstr "უარყოფითი Y ღერძი"
+
+
+msgid "Negative Z axis"
+msgstr "უარყოფითი Z ღერძი"
+
+
 msgid "Vertex colors in the file are in sRGB color space"
 msgstr "წვეროთა ფერები ფაილში sRGB ფერით სივრცეშია"
 
@@ -93364,30 +93427,6 @@ msgstr "წვეროთა ჯგუფების ექსპორტი"
 
 msgid "Export the name of the vertex group of a face. It is approximated by choosing the vertex group with the most members among the vertices of a face"
 msgstr "დააექსპორტირე წახნაგის წვეროთა ჯგუფის სახელი. მისი აპროქსიმაცია ხდება წახნაგის წვეროთა შორის ყველაზე მეტი წევრის მქონე წვეროთა ჯგუფის არჩევით"
-
-
-msgid "Positive X axis"
-msgstr "დადებითი X ღერძი"
-
-
-msgid "Positive Y axis"
-msgstr "დადებითი Y ღერძი"
-
-
-msgid "Positive Z axis"
-msgstr "დადებითი Z ღერძი"
-
-
-msgid "Negative X axis"
-msgstr "უარყოფითი X ღერძი"
-
-
-msgid "Negative Y axis"
-msgstr "უარყოფითი Y ღერძი"
-
-
-msgid "Negative Z axis"
-msgstr "უარყოფითი Z ღერძი"
 
 
 msgid "Write filename only"
@@ -94639,10 +94678,6 @@ msgstr "სქემა = არაფერს. დააექსპორტ�
 
 msgid "Best Match"
 msgstr "საუკეთესო დამთხვევა"
-
-
-msgid "Scheme = Catmull-Clark, when possible. Reverts to exporting the subdivided mesh for the Simple subdivision type"
-msgstr "სქემა = კატმულ-კლარკს, თუ შესაძლებელია. უბრუნდება დაყოფილი მეშის ექსპორტირებას მარტივი დაყოფის ტიპისთვის"
 
 
 msgid "Export Textures"
@@ -96156,6 +96191,18 @@ msgid "Panel containing UI elements"
 msgstr "პანელი, რომელიც UI-ს ელემენტებს შეიცავს"
 
 
+msgid "glTF Material Variants"
+msgstr "glTF მასალის ნაირსახეობები"
+
+
+msgid "glTF"
+msgstr "glTF"
+
+
+msgid "glTF Animations"
+msgstr "glTF ანიმაციები"
+
+
 msgid "Active Tool"
 msgstr "აქტიური ხელსაწყო"
 
@@ -96268,14 +96315,6 @@ msgid "Viewport Debug"
 msgstr "სარკმლის ხარვეზების აღმოფხვრა"
 
 
-msgid "glTF Variants"
-msgstr "glTF ნაირსახეობები"
-
-
-msgid "glTF Material Variants"
-msgstr "glTF მასალის ნაირსახეობები"
-
-
 msgid "VR"
 msgstr "ვ.რ."
 
@@ -96284,12 +96323,8 @@ msgid "VR Info"
 msgstr "ვ.რ.-ის ინფო"
 
 
-msgid "glTF"
-msgstr "glTF"
-
-
-msgid "glTF Animations"
-msgstr "glTF ანიმაციები"
+msgid "glTF Variants"
+msgstr "glTF ნაირსახეობები"
 
 
 msgid "Import Settings"
@@ -101315,6 +101350,14 @@ msgid "Time since last access of a GL vertex buffer object in seconds after whic
 msgstr "დრო წამებში GL წვეროს ბუფერის ობიექტის ბოლო წვდომის შემდეგ, რის შემდეგაც იგი გამოთავისუფლდება (დააყენე 0-ზე VBO ალოკაციის შესანარჩუნებლად)"
 
 
+msgid "VideoToolbox"
+msgstr "VideoToolbox"
+
+
+msgid "Direct3D 11"
+msgstr "Direct3D 11"
+
+
 msgid "CUDA"
 msgstr "CUDA"
 
@@ -101719,10 +101762,6 @@ msgid "Finnish - Suomi"
 msgstr "ფინური - Suomi"
 
 
-msgid "Locale code: fi_FI. Translation progress: 10%"
-msgstr "ლოკალური კოდი: fi_FI. თარგმანის პროგრესი: 10%"
-
-
 msgid "French - Français"
 msgstr "ფრანგული - Français"
 
@@ -101813,10 +101852,6 @@ msgstr "ლოკალური კოდი: nb. თარგმანის �
 
 msgid "Persian - ﯽﺳﺭﺎﻓ"
 msgstr "სპარსული - ﯽﺳﺭﺎﻓ"
-
-
-msgid "Locale code: fa_IR. Translation progress: 3%"
-msgstr "ლოკალური კოდი: fa_IR. თარგმანის პროგრესი: 3%"
 
 
 msgid "Polish - Polski"
@@ -113134,10 +113169,6 @@ msgid "Content Duration"
 msgstr "შიგთავსის ხანგრძლივობა"
 
 
-msgid "Length of the underlying strip source in frames, excluding handles"
-msgstr "ძირეული ლენტის წყაროს ხანგრძლივობა კადრებში, სახელურების გამოკლებით"
-
-
 msgid "Content End"
 msgstr "შიგთავსის დასასრული"
 
@@ -114299,6 +114330,10 @@ msgstr "ფერთა ბალანსის მოდიფიკატო�
 
 msgid "Multiply the intensity of each pixel"
 msgstr "გაამრავლე თითოეული პიქსელის ინტენსიურობა"
+
+
+msgid "Release"
+msgstr "აშვება"
 
 
 msgid "RGB curves modifier for sequence strip"
@@ -120326,10 +120361,6 @@ msgstr "დაჭერა"
 
 msgid "Apply haptics on button press"
 msgstr "გამოიყენე ჰაპტიკურები ღილაკის დაჭერაზე"
-
-
-msgid "Release"
-msgstr "აშვება"
 
 
 msgid "Apply haptics on button release"
@@ -126784,6 +126815,10 @@ msgid "Stop VR Session"
 msgstr "ვ. რ. სესის შეჩერება"
 
 
+msgid "Connected:"
+msgstr "დაკავშირებული:"
+
+
 msgid "* Missing Paths *"
 msgstr "* დაკარგული მისამართები *"
 
@@ -130675,8 +130710,8 @@ msgstr "ინტერპოლაციის რეჟიმი"
 
 
 msgctxt "Operator"
-msgid "Easing Mode"
-msgstr "მილევის რეჟიმი"
+msgid "Easing Type"
+msgstr "აჩქარების მრუდის ტიპი"
 
 
 msgctxt "Operator"
@@ -130813,11 +130848,6 @@ msgstr "დალაგების პრინციპი"
 
 msgid "Folders"
 msgstr "საქაღალდეები"
-
-
-msgctxt "Operator"
-msgid "Cleanup"
-msgstr "წმენდა"
 
 
 msgctxt "Operator"
@@ -131018,11 +131048,6 @@ msgstr "დაგლუვება (ძველებური)"
 
 
 msgctxt "Operator"
-msgid "Easing Type"
-msgstr "აჩქარების მრუდის ტიპი"
-
-
-msgctxt "Operator"
 msgid "Cursor to Selection"
 msgstr "კურსორი მონიშვნასთან"
 
@@ -131178,6 +131203,11 @@ msgstr "გარეთ რედაქტირება"
 msgctxt "Operator"
 msgid "Save As..."
 msgstr "შენახვა, როგორც..."
+
+
+msgctxt "Operator"
+msgid "Resize..."
+msgstr "ზომის შეცვლა..."
 
 
 msgctxt "Operator"
@@ -131448,8 +131478,8 @@ msgstr "ჩამოწევა"
 
 
 msgctxt "Operator"
-msgid "Rename..."
-msgstr "გადარქმევა..."
+msgid "Rename Active Strip..."
+msgstr "აქტიური ლენტისთვის სახელის გადარქმევა..."
 
 
 msgctxt "Operator"
@@ -131460,11 +131490,6 @@ msgstr "ბილიკების დალაგება"
 msgctxt "Operator"
 msgid "Add Above Selected"
 msgstr "მონიშნულს ზემოთ დამატება"
-
-
-msgctxt "Operator"
-msgid "Linked Duplicate"
-msgstr "დაკავშირებული დუბლიკატი"
 
 
 # BFA - reworded, Blender: "Stop Tweaking Strip Actions"
@@ -131533,6 +131558,11 @@ msgstr "ჩარჩოდან ამოღება"
 msgctxt "Operator"
 msgid "Join Group Inputs"
 msgstr "ჯგუფის შენატანების შეერთება"
+
+
+msgctxt "Operator"
+msgid "Rename Active Node..."
+msgstr "აქტიური კვანძისთვის სახელის გადარქმევა..."
 
 
 msgctxt "Operator"
@@ -131992,8 +132022,8 @@ msgstr "ინტერაქტიული სარკე"
 
 
 msgctxt "Operator"
-msgid "Change Path/Files"
-msgstr "მისამართის/ფაილების შეცვლა"
+msgid "Change Path/Files..."
+msgstr "მისამართის/ფაილების შეცვლა..."
 
 
 msgctxt "Operator"
@@ -132014,6 +132044,11 @@ msgstr "დროში ხელახლა განაწილების 
 msgctxt "Operator"
 msgid "Ripple Delete"
 msgstr "მიწევით წაშლა"
+
+
+msgctxt "Operator"
+msgid "Rename..."
+msgstr "გადარქმევა..."
 
 
 msgid "Raw"
@@ -132233,11 +132268,6 @@ msgid "Stretch To Fill"
 msgstr "გაწელვა შესავსებად"
 
 
-msgctxt "Operator"
-msgid "Rename Active Strip..."
-msgstr "აქტიური ლენტისთვის სახელის გადარქმევა..."
-
-
 msgctxt "Sequence"
 msgid "Split"
 msgstr "გახლეჩა"
@@ -132293,17 +132323,17 @@ msgstr "შუალედების მოცილება (ყველა
 
 
 msgctxt "Operator"
+msgid "Toggle Meta"
+msgstr "მეტას გადართვა"
+
+
+msgctxt "Operator"
 msgid "Delete Strip & Data"
 msgstr "ლენტისა და მონაცემთა წაშლა"
 
 
 msgid "Add Transition"
 msgstr "გარდასვლის დამატება"
-
-
-msgctxt "Operator"
-msgid "Toggle Meta"
-msgstr "მეტას გადართვა"
 
 
 msgid "Custom Proxy"
@@ -133541,6 +133571,11 @@ msgstr "მონიშნულის ზღუდე"
 
 
 msgctxt "Operator"
+msgid "Bridge"
+msgstr "გადახიდვა"
+
+
+msgctxt "Operator"
 msgid "Sharp Edges"
 msgstr "მახვილი წიბოები"
 
@@ -134264,6 +134299,11 @@ msgstr "მოძრაობის ყველა ტრაექტორი�
 
 
 msgctxt "Operator"
+msgid "Set Attribute..."
+msgstr "ატრიბუტის დაყენება..."
+
+
+msgctxt "Operator"
 msgid "Sort Elements"
 msgstr "ელემენტების დალაგება"
 
@@ -134395,6 +134435,11 @@ msgstr "ბრტყელი წახნაგები"
 
 
 msgctxt "Operator"
+msgid "Duplicate and Rename..."
+msgstr "დუბლირება და გადარქმევა..."
+
+
+msgctxt "Operator"
 msgid "Move to Bone Collection"
 msgstr "გადატანა ძვალთა კოლექციაში"
 
@@ -134442,11 +134487,6 @@ msgstr "ტიპის კონვერტირება"
 msgctxt "Operator"
 msgid "Set Resolution"
 msgstr "გარჩევადობის დაყენება"
-
-
-msgctxt "Operator"
-msgid "Set Attribute..."
-msgstr "ატრიბუტის დაყენება..."
 
 
 msgctxt "Operator"
@@ -134973,16 +135013,6 @@ msgstr "მხოლოდ შევსებები"
 
 
 msgctxt "Operator"
-msgid "Delete Segment"
-msgstr "სეგმენტის წაშლა"
-
-
-msgctxt "Operator"
-msgid "Delete Point"
-msgstr "წერტილის წაშლა"
-
-
-msgctxt "Operator"
 msgid "Copyright ©"
 msgstr "კოპირაითი ©"
 
@@ -135350,11 +135380,6 @@ msgstr "წიბოების წაშლა"
 
 
 msgctxt "Operator"
-msgid "Bridge Faces"
-msgstr "წახნაგების გადახიდვა"
-
-
-msgctxt "Operator"
 msgid "Delete Faces"
 msgstr "წახნაგების წაშლა"
 
@@ -135464,11 +135489,6 @@ msgstr "კამერის ფოკუსური სიგრძე: %.1f�
 
 msgid "Camera Focal Length: %.1f°"
 msgstr "კამერის ფოკუსური სიგრძე: %.1f°"
-
-
-msgctxt "Operator"
-msgid "DOF Distance (Pick)"
-msgstr "DOF მანძილი (ამოირჩიე)"
 
 
 msgctxt "Operator"
@@ -135725,13 +135745,13 @@ msgstr "აქტივის დუბლიკაცია..."
 
 
 msgctxt "Operator"
-msgid "Delete Asset"
-msgstr "აქტივის წაშლა"
+msgid "Save As Asset..."
+msgstr "შენახვა აქტივად..."
 
 
 msgctxt "Operator"
-msgid "Save As Asset..."
-msgstr "შენახვა აქტივად..."
+msgid "Delete Asset"
+msgstr "აქტივის წაშლა"
 
 
 msgid "UV Map Needed"
@@ -137375,14 +137395,6 @@ msgstr "წაკითხვა შეუძლებელია"
 
 msgid "Unable to open"
 msgstr "გახსნა შეუძლებელია"
-
-
-msgid "Data-block '%s' had an invalid embedded node group, which has not been read"
-msgstr "მონაცემთა ბლოკ '%s'-ს ჰქონდა გამოუსადეგარი ჩაშენებული კვანძთა ჯგუფი, რომელიც არ წაკითხულა"
-
-
-msgid "Scene '%s' had an invalid root collection, which has not been read"
-msgstr "სცენა '%s'-ს ჰქონდა გამოუსადეგარი ძირეული კოლექცია, რომელიც არ წაკითხულა"
 
 
 msgid "Library '%s', '%s' had multiple instances, save and reload!"
@@ -142695,6 +142707,10 @@ msgid "Modifier is disabled"
 msgstr "მოდიფიკატორი გათიშულია"
 
 
+msgid "No frames to bake"
+msgstr "გამოსაცხობი კადრები არ არის"
+
+
 msgid "Modifiers cannot be added to object '%s'"
 msgstr "ობიექტს '%s' მოდიფიკატორები ვერ დაემატება"
 
@@ -143265,10 +143281,6 @@ msgstr "მოცულობა \"%s\" ვერ ჩაიტვირთა: %
 
 msgid "Volume \"%s\" contains points, only voxel grids are supported"
 msgstr "მოცულობა \"%s\" შეიცავს წერტილებს, მხარდაჭერა მხოლოდ ვოქსელურ ბადეებს აქვს"
-
-
-msgid "No frames to bake"
-msgstr "გამოსაცხობი კადრები არ არის"
 
 
 msgid "Bake failed: no Dynamic Paint modifier found"
@@ -149529,6 +149541,10 @@ msgid "SPZ Read: Error reading magic value from file"
 msgstr "SPZ-ს კითხვა: შეცდომა ფაილიდან სიგნატურის კითხვისას"
 
 
+msgid "SPZ Read: Unrecognized file format"
+msgstr "SPZ-ს კითხვა: ფაილის უცნობი ფორმატი"
+
+
 msgid "SPZ Read: Error initializing Zlib decompression"
 msgstr "SPZ-ს კითხვა: შეცდომა Zlib-ის დეკომპრესირების ინიციალიზირებისას"
 
@@ -149940,10 +149956,6 @@ msgstr "USD ექსპორტი: ტექსტურა %s-დან %s-�
 
 msgid "Mesh '%s', Attribute '%s' (domain %d, type %d) cannot be converted to USD"
 msgstr "მეში '%s', ატრიბუტი '%s' (სამოქმედო არეალი %d, ტიპი %d) USD-დ ვერ კონვერტირდება"
-
-
-msgid "USD export: Simple subdivision not supported, exporting subdivided mesh"
-msgstr "USD ექსპორტი: მარტივი დაყოფა მხარდაუჭერელია, ექსპორტირდება დაყოფილი მეში"
 
 
 msgid "Instances number '%d' does not match transforms size '%d'"
@@ -153707,10 +153719,6 @@ msgstr "არეგულირებს კაშკაშის ნათე�
 
 msgid "Adjusts the saturation of the glare"
 msgstr "არეგულირებს კაშკაშის სიხასხასეს"
-
-
-msgid "Tints the glare. Consider desaturating the glare to more accurate tinting"
-msgstr "შეფერავს კაშკაშს. განიხილე კაშკაშის სიხასხასის მოკლება უფრო აკურატული შეფერვისთვის"
 
 
 msgid "The size of the glare relative to the image. 1 means the glare covers the entire image, 0.5 means the glare covers half the image, and so on"
@@ -159034,12 +159042,12 @@ msgid "Amount of anisotropy for reflection. Higher values give elongated highlig
 msgstr "ანიზოტროპიის ოდენობა ანარეკლისთვის. შედარებით მაღალი მნიშვნელობები წაგრძელებულ შუქციმებს იძლევა მხები მიმართულებით"
 
 
-msgid "Thin Wall"
-msgstr "თხელი კედელი"
+msgid "Transmission Weight"
+msgstr "გადაცემის წონა"
 
 
-msgid "Diffuse Roughness"
-msgstr "დიფუზიის სიხეშეშე"
+msgid "Transmission Depth"
+msgstr "გავლის სიღრმე"
 
 
 msgid "Subsurface Weight"
@@ -159048,6 +159056,38 @@ msgstr "ზედაპირქვეშას წონა"
 
 msgid "Subsurface Radius"
 msgstr "ზედაპირქვეშა რადიუსი"
+
+
+msgid "Coat Weight"
+msgstr "ლაქის წონა"
+
+
+msgid "Coat Roughness"
+msgstr "ლაქის სიხეშეშე"
+
+
+msgid "Coat IOR"
+msgstr "ლაქის IOR"
+
+
+msgid "Emission Color"
+msgstr "გამოცემის ფერი"
+
+
+msgid "Color of light emission from the surface"
+msgstr "ზედაპირიდან სინათლის გამოცემის ფერი"
+
+
+msgid "Subsurface"
+msgstr "ზედაპირქვეშა"
+
+
+msgid "Thin Wall"
+msgstr "თხელი კედელი"
+
+
+msgid "Diffuse Roughness"
+msgstr "დიფუზიის სიხეშეშე"
 
 
 msgid "Subsurface Scale"
@@ -159066,22 +159106,6 @@ msgid "Anisotropic Rotation"
 msgstr "ანიზოტროპული ბრუნვა"
 
 
-msgid "Transmission Weight"
-msgstr "გადაცემის წონა"
-
-
-msgid "Coat Weight"
-msgstr "ლაქის წონა"
-
-
-msgid "Coat Roughness"
-msgstr "ლაქის სიხეშეშე"
-
-
-msgid "Coat IOR"
-msgstr "ლაქის IOR"
-
-
 msgid "Coat Normal"
 msgstr "ლაქის ნორმალი"
 
@@ -159092,10 +159116,6 @@ msgstr "ბრწყინვის წონა"
 
 msgid "Sheen Roughness"
 msgstr "ბრწყინვის ხეშეშობა"
-
-
-msgid "Emission Color"
-msgstr "გამოცემის ფერი"
 
 
 msgctxt "NodeTree"
@@ -159214,20 +159234,12 @@ msgid "Color of the sheen reflection"
 msgstr "ბრწყინვის ანარეკლის ფერი"
 
 
-msgid "Color of light emission from the surface"
-msgstr "ზედაპირიდან სინათლის გამოცემის ფერი"
-
-
 msgid "Strength of the emitted light. A value of 1.0 ensures that the object in the image has the exact same color as the Emission Color"
 msgstr "გამოცემული სინათლის სიძლიერე. მნიშვნელობა 1.0 უზრუნველყოფს იმას, რომ ობიექტს გამოსახულებაში ზუსტად იგივე ფერი ჰქონდეს, რაც გამოცემას"
 
 
 msgid "IOR Level"
 msgstr "IOR დონე"
-
-
-msgid "Subsurface"
-msgstr "ზედაპირქვეშა"
 
 
 msgid "Sheen"
@@ -159507,10 +159519,6 @@ msgstr "სიგლუვის სიღრმე"
 
 msgid "Transparent Depth"
 msgstr "გამჭვირვალობის სიღრმე"
-
-
-msgid "Transmission Depth"
-msgstr "გავლის სიღრმე"
 
 
 msgid "Portal Depth"
@@ -162379,6 +162387,10 @@ msgstr "2D კოორდინატები [0, 1] დიაპაზონ�
 
 msgid "Input 3D coordinates in world space"
 msgstr "შეიყვანე 3D კოორდინატები სამყაროს სივრცეში"
+
+
+msgid "Tints the glare. Consider desaturating the glare to more accurate tinting"
+msgstr "შეფერავს კაშკაშს. განიხილე კაშკაშის სიხასხასის მოკლება უფრო აკურატული შეფერვისთვის"
 
 
 msgid "Chromatic Aberration"
@@ -166160,3 +166172,236 @@ msgstr "macOS-ის უახლეს ვერსიაზე გადას
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "რედაქტორის რეგიონების ჩვენება ან დამალვა (ხელსაწყოთა ზოლი, გვერდითი ზოლი, არხები)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_nla.py
+msgctxt "Operator"
+msgid "Linked Duplicate"
+msgstr "დაკავშირებული დუბლიკატი"
+
+# BFA - reworded, Blender: "Change Path/Files..."
+msgctxt "Operator"
+msgid "Change Path/Files"
+msgstr "მისამართის/ფაილების შეცვლა"
+
+# BFA - reworded, Blender: "Pick DOF Distance"
+msgctxt "Operator"
+msgid "DOF Distance (Pick)"
+msgstr "DOF მანძილი (ამოირჩიე)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_view3d.py
+msgctxt "Operator"
+msgid "Delete Segment"
+msgstr "სეგმენტის წაშლა"
+
+# BFA - reworded, Blender: "Export Keying Set to a Python script"
+msgid "Export Keying Set\nExport Keying Set to a Python script\nImport goes across Text Editor. Open, then run the Python file"
+msgstr "დააექსპორტირე ჩასოლვის ნაკრები Python-ის სკრიპტში"
+
+# BFA - reworded, Blender: "Mark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgid "Clear Useless Actions\nMark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgstr "აღნიშნე F-წირების არ მქონე ქმედებები წასაშლელად მას შემდეგ, რაც შეინახავ და ხელახლა ჩატვირთავ \"ქმედების ბიბლიოთეკების\" შემნარჩუნებელ ფაილს"
+
+# BFA - reworded, Blender: "Connect active node to the active output node of the node tree"
+msgid "Connect active node to the active output node of the node tree. \nOnly works under mouse cursor"
+msgstr "დაუკავშირე აქტიური კვანძი კვანძოვანი ხის გამონატანის აქტიურ კვანძს"
+
+# BFA - reworded, Blender: "Execute the current console line as a Python expression"
+msgid "Console Execute\nExecute the current console line as a Python expression"
+msgstr "გაუშვი კონსოლის მიმდინარე ხაზი, როგორც Python-ის გამოსახულება"
+
+# BFA - reworded, Blender: "Evaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgid "Console Autocomplete\nEvaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgstr "შეაფასე სახელთა სივრცეში კურსორამდე და წარმოადგინე ვარიანტების სია, ან დაასრულე სახელი, თუ იგი უკვე არსებობს"
+
+# BFA - reworded, Blender: "Print a message when the terminal initializes"
+msgid "Console Banner\nPrint a message when the terminal initializes"
+msgstr "დაბეჭდე შეტყობინება ტერმინალის ინიციალიზაციისას"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr "დააყენე მიმდინარე ენა ამ კონსოლისთვის"
+
+# BFA - reworded, Blender: "Fill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgid "Fill Range by Selection\nFill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgstr "შეავსე მინ./მაქს. დიაპაზონის ჩანაწერები მინ./მაქს. მანძილით მონიშნულ მეშის ობიექტსა და წყაროს ობიექტს შორის (ან მომხმარებლის მიერ განსაზღვრული ობიექტი, ან აქტიური კამერა)"
+
+# BFA - reworded, Blender: "Edit image in an external application"
+msgid "Image Edit Externally\nEdit image in an external application"
+msgstr "დაარედაქტირე გამოსახულება გარე აპლიკაციაში"
+
+# BFA - reworded, Blender: "Edit a snapshot of the 3D Viewport in an external image editor"
+msgid "Project Edit\nEdit a snapshot of the 3D Viewport in an external image editor"
+msgstr "დაარედაქტირე სარკმლის ანაბეჭდი 3D სარკმელში, გამოსახულების გარეგან რედაქტორში"
+
+# BFA - reworded, Blender: "Project edited image back onto the object"
+msgid "Project Apply\nProject edited image back onto the object"
+msgstr "დააპროეცირე რედაქტირებული გამოსახულება ისევ ობიექტზე"
+
+# BFA - reworded, Blender: "Sets a Subdivision Surface level (1 to 5)"
+msgid "Subdivision Set\nSets a Subdivision Surface Level (1 to 5)"
+msgstr "აყენებს ქვედანაყოფებიანი ზედაპირის დონეს (1-დან 5-მდე)"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "დარენდერებული კადრების/ფილმების დაკვრა გარე დამკვრელის გამოყენებით"
+
+# BFA - reworded, Blender: "Deinterlace all selected movie sources"
+msgid "Deinterlace Movies\nDeinterlace all selected movie sources"
+msgstr "ჩაატარე ყველა ფილმის წყაროს დეინტერლეისი"
+
+# BFA - reworded, Blender: "Follow UVs from active quads along continuous face loops"
+msgid "Follow Active Quads\nFollow UVs from active quads along continuous face loops"
+msgstr "მიჰყევი UV-ს აქტიური ოთხკუთხედებიდან წახნაგთა უწყვეტი მარყუჟების გასწვრივ"
+
+# BFA - reworded, Blender: "Pack each face's UVs into the UV bounds"
+msgid "Lightmap Pack\nPack each face's UV's into the UV bounds"
+msgstr "ჩაარიგე ყოველი წახნაგის UV-ები UV ზღუდეებში"
+
+# BFA - reworded, Blender: "Extrude each individual face separately along local normals"
+msgid "Extrude Individual\nExtrude each individual face separately along local normals"
+msgstr "გამოიყვანე ინდივიდუალური წახნაგები ლოკალური ნორმალების გასწვრივ ცალცალკე"
+
+# BFA - reworded, Blender: "Open online reference docs in a web browser"
+msgid "View Documentation\nOpen online reference docs in a web browser"
+msgstr "გახსენი ონლაინ საცნობარო დოკუმენტები ვებ ბრაუზერში"
+
+# BFA - reworded, Blender: "F-Curve visibility in Graph Editor"
+msgid "Visibility\nF-Curve visibility in Graph Editor"
+msgstr "F-წირის ხილულობა გრაფიკების რედაქტორში"
+
+# BFA - reworded, Blender: "Grease Pencil layer is visible in the viewport"
+msgid "Visibility\nGrease Pencil layer is visible in the viewport"
+msgstr "გრიზ ფენსილის შრე ხილულია სარკმელში"
+
+# BFA - reworded, Blender: "Toggle visibility of Channels in Graph Editor for editing"
+msgid "Visibility\nToggle visibility of Channels in Graph Editor for editing"
+msgstr "გადართე არხების ხილულობა გრაფიკების რედაქტორში რედაქტირებისთვის"
+
+# BFA - reworded, Blender: "Enable F-Curve modifiers"
+msgid "Enable F-Curve modifiers\nEnables or disables existing F-Curve modifiers"
+msgstr "ჩართე F-წირების მოდიფიკატორები"
+
+# BFA - reworded, Blender: "Make channels grouped under this channel visible"
+msgid "Expand\nMake channels grouped under this channel visible"
+msgstr "გახადე ამ არხის ქვეშ დაჯგუფებული არხები ხილული"
+
+# BFA - reworded, Blender: "NLA Track is the only one evaluated in this animation data-block, with all others muted"
+msgid "Solo\nNLA Track is the only one evaluated in this animation data, with all others muted"
+msgstr "NLA ბილიკი ერთადერთია ამ ანიმაციის მონაცემთა ბლოკში, რომელიც გამოითვლება, ყველა დანარჩენი ჩახშობილია"
+
+# BFA - reworded, Blender: "Does F-Curve contribute to result"
+msgid "Mute Channel\nDoes F-Curve contribute to result"
+msgstr "შეაქვს თუ არა F-წირს წვლილი შედეგში"
+
+# BFA - reworded, Blender: "Temporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgid "Mute\nTemporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgstr "დროებით გათიშე NLA სტეკის გამოთვლა (ე.ი. მხოლოდ აქტიური ქმედება გამოითვლება)"
+
+# BFA - reworded, Blender: "Do channels contribute to result (toggle channel muting)"
+msgid "Mute Channel\nDo channels contribute to result (toggle channel muting)"
+msgstr "შეაქვთ თუ არა არხებს წვლილი შედეგში (გადართე არხის ჩახშობა)"
+
+# BFA - reworded, Blender: "Display action without any time remapping (when unpinned)"
+msgid "Pin\nDisplay action without any time remapping (when unpinned)"
+msgstr "ასახე ქმედება დროის ყოველგვარი ხელახალი განაწილების გარეშე (როცა ჩაუმაგრებელია)"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "შეაერთე მონიშნული ობიექტები აქტიურ ობიექტად"
+
+# BFA - reworded, Blender: "Set easing type for the F-Curve segments starting from the selected keyframes"
+msgid "Easing Mode\nSet easing type for the F-Curve segments starting from the selected keyframes"
+msgstr "დააყენე აჩქარების მრუდის ტიპი F-წირის სეგმენტებისთვის, დაწყებული მონიშნული საკვანძო ფაზებიდან"
+
+# BFA - reworded, Blender: "Set type of keyframe for the selected keyframes"
+msgid "Keyframe Type\nSet type of keyframe for the selected keyframes"
+msgstr "საკვანძო ფაზის ტიპის დაყენება მონიშნული საკვანძო ფაზებისთვის"
+
+# BFA - reworded, Blender: "Hide unselected rather than selected curves"
+msgid "Unselected\nHide unselected rather than selected curves"
+msgstr "დამალე მოუნიშნავი და არა მონიშნული წირები"
+
+# BFA - reworded, Blender: "Transparent scene display. Allow selecting through items"
+msgid "Transparent scene display. Allow selecting through items\nAlternative shortcut: Alt Y"
+msgstr "სცენის გამჭვირვალე ასახვა. იძლევა საგნების მიღმა მონიშვნის საშუალებას"
+
+# BFA - reworded, Blender: "Color strength for new strokes (affect alpha factor of color)"
+msgid "Color strength for new strokes (affect alpha factor of color)\nHotkey in the default keymap: C"
+msgstr "ფერის სიძლიერე ახალი მონასმებისთვის (ზემოქმედება ფერის ალფა კოეფიციენტზე)"
+
+# BFA - reworded, Blender: "Vertex weight when brush is applied"
+msgid "Vertex weight when brush is applied\nHotkey in the default keymap: V"
+msgstr "წვეროს წონა ფუნჯის გამოყენებისას"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "რამდენად ძლიერია ფუნჯის ეფექტი გამოყენებისას"
+
+# BFA - reworded, Blender: "Show the parallax correction volume in the 3D view"
+msgid "Show the parallax correction volume in the 3D view\nThe Parallax checkbox turns active when Custom Parallax is activated"
+msgstr "აჩვენე პარალაქსის შემასწორებელი მოცულობა 3D ხედში"
+
+# BFA - reworded, Blender: "The node group is used as a tool"
+msgid "The node group is used as a tool\nOnly relevant for marked nodegroups as assets"
+msgstr "კვანძთა ჯგუფი გამოიყენება ხელსაწყოდ"
+
+# BFA - reworded, Blender: "The node group is used as a geometry modifier"
+msgid "The node group is used as a geometry modifier\nOnly relevant for marked nodegroups as assets"
+msgstr "კვანძთა ჯგუფი გამოიყენება გეომეტრიის მოდიფიკატორად"
+
+# BFA - reworded, Blender: "Create a simple stroke with basic colors"
+msgid "Create a simple stroke with basic colors\nSwitch to Draw mode to draw grease pencil strokes"
+msgstr "შექმენი მარტივი მონასმი საბაზისო ფერებით"
+
+# BFA - reworded, Blender: "Weight to assign in vertex groups"
+msgid "Weight to assign in vertex groups\nHotkey in default keymap: V"
+msgstr "წონა მისაკუთვნებელი წვეროთა ჯგუფებში"
+
+# BFA - reworded, Blender: "Maximum edge length for dynamic topology sculpting (in pixels)"
+msgid "Maximum edge length for dynamic topology sculpting (in pixels)\nHotkey in the default keymap: S"
+msgstr "წიბოს მაქსიმალური სიგრძე დინამიკური ტოპოლოგიის ძერწვისთვის (პიქსელებში)"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "ფუნჯის რადიუსი პიქსელებში"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "ფუნჯის სიძლიერე"
+
+# BFA - reworded, Blender: "Partial overlay on top of the sequencer with a frame offset"
+msgid "Partial overlay on top of the sequencer with a frame offset\nHotkey in the default keymap: Shift o"
+msgstr "ნაწილობრივი გადაფარება სეკვენსერის ზემოდან კადრის აცდენით"
+
+# BFA - reworded, Blender: "Show material color"
+msgid "Show material color\nExclusive to Eevee and Cycles, not Workspace"
+msgstr "აჩვენე მასალის ფერი"
+
+# BFA - reworded, Blender: "Synchronize the visible timeline range with other time-based editors"
+msgid "Synchronize the visible timeline range with other time-based editors\nEach editor to sync needs to have Sync Visible Range on"
+msgstr "დაასინქრონირე ხილული დროის ზოლის დიაპაზონი დროზე დაფუძნებულ სხვა რედაქტორებთან"
+
+# BFA - reworded, Blender: "Display faces over the image"
+msgid "Display faces over the image\nDoes not work when Display Stretch is active"
+msgstr "ასახე წახნაგები გამოსახულების ზემოდან"
+
+# BFA - reworded, Blender: "Show the grid over the image"
+msgid "Show the grid over the image\nRequires an image to be active and loaded"
+msgstr "აჩვენე ბადე გამოსახულების ზემოდან"
+
+# BFA - reworded, Blender: "Number of subdivisions between grid lines"
+msgid "Number of subdivisions between grid lines\nJust active with a Unit System of None"
+msgstr "განაყოფების რაოდენობა ბადის ხაზებს შორის"
+
+# BFA - reworded, Blender: "Vertex Paint mix factor"
+msgid "Vertex Paint mix factor\nNot in wireframe or render shading mode"
+msgstr "წვეროთა მოხატულობის შერევის კოეფიციენტი"
+
+# BFA - reworded, Blender: "Refine tangential coefficients of distortion model during camera solving"
+msgid "Refine tangential coefficients of distortion model during camera solving\nActivates with camera lens distortion model Brown\nSee sidebar > Track > Camera > Lens Distortion "
+msgstr "სრულყავი დისტორსიის მოდელის ტანგენსური კოეფიციენტები კამერის ამოხსნისას"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "გასუფთავება"

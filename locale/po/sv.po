@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2026-11-14 18:34+0000\n"
 "Last-Translator: Daniel Nylander <blender@danielnylander.se>\n"
 "Language-Team: Swedish <https://translate.blender.org/projects/blender-ui/ui/sv/>\n"
@@ -14097,10 +14097,6 @@ msgid "True if the curve contributes no animation due to lack of keyframes or us
 msgstr "Sant om kurvan inte bidrar med någon animation på grund av avsaknad av nyckelbildrutor eller användbara modifierare och därför bör tas bort"
 
 
-msgid "False when F-Curve could not be evaluated in past, so should be skipped when evaluating"
-msgstr "Falskt när F-kurvan inte kunde utvärderas tidigare och därför bör hoppas över vid utvärdering"
-
-
 msgid "Keyframes"
 msgstr "Nyckelbildrutor"
 
@@ -27339,6 +27335,7 @@ msgid "Display As"
 msgstr "Visa som"
 
 
+# BFA - reworded, Blender: "How to display object in viewport"
 msgid "How to display object in the viewport (has no effect in Rendered shading)"
 msgstr "Hur objekt visas i vy"
 
@@ -30105,6 +30102,10 @@ msgstr "Ljudprovfil som används av ljuddatablocket"
 
 msgid "Sample rate of the audio in Hz"
 msgstr "Samplingsfrekvens för ljudet i Hz"
+
+
+msgid "Track Index"
+msgstr "Spårindex"
 
 
 msgid "Caching"
@@ -36713,12 +36714,40 @@ msgid "Editor menu containing buttons"
 msgstr "Redigerarmeny som innehåller knappar"
 
 
+msgid "Gizmo"
+msgstr "Gizmo"
+
+
+msgid "Metaball"
+msgstr "Metaklot"
+
+
+msgid "Instances"
+msgstr "Instanser"
+
+
+msgid "Show/Hide"
+msgstr "Visa/Dölj"
+
+
+msgid "Read"
+msgstr "Läs"
+
+
+msgid "Sample"
+msgstr "Prov"
+
+
+msgid "Names"
+msgstr "Namn"
+
+
 msgid "Write"
 msgstr "Skriv"
 
 
-msgid "Merge"
-msgstr "Sammanfoga"
+msgid "Bone Roll"
+msgstr "Benrullning"
 
 
 msgid "Primitives"
@@ -36729,12 +36758,12 @@ msgid "Import"
 msgstr "Importera"
 
 
-msgid "Show/Hide"
-msgstr "Visa/Dölj"
-
-
 msgid "Clean Up"
 msgstr "Rensa"
+
+
+msgid "Stroke"
+msgstr "Streck"
 
 
 msgid "Utilities"
@@ -36745,48 +36774,12 @@ msgid "Deprecated"
 msgstr "Föråldrad"
 
 
-msgid "Special Characters"
-msgstr "Specialtecken"
-
-
-msgid "Kerning"
-msgstr "Kerning"
-
-
-msgid "Metaball"
-msgstr "Metaklot"
-
-
 msgid "Math"
 msgstr "Matematik"
 
 
 msgid "UV"
 msgstr "UV"
-
-
-msgid "Read"
-msgstr "Läs"
-
-
-msgid "Names"
-msgstr "Namn"
-
-
-msgid "Render Preview"
-msgstr "Renderingsförhandsgranskning"
-
-
-msgid "Sample"
-msgstr "Prov"
-
-
-msgid "Bone Roll"
-msgstr "Benrullning"
-
-
-msgid "Stroke"
-msgstr "Streck"
 
 
 msgid "Pivot Point"
@@ -36805,6 +36798,10 @@ msgid "Mask Edit"
 msgstr "Maskredigering"
 
 
+msgid "Render Preview"
+msgstr "Renderingsförhandsgranskning"
+
+
 msgid "Automasking"
 msgstr "Automatisk maskning"
 
@@ -36815,14 +36812,6 @@ msgstr "Redigera ytuppsättningar"
 
 msgid "Vertex Group Locks"
 msgstr "Lås för hörnpunktsgrupper"
-
-
-msgid "Linked"
-msgstr "Länkad"
-
-
-msgid "Layout"
-msgstr "Layout"
 
 
 msgid "Mirror"
@@ -36861,10 +36850,6 @@ msgid "Select More/Less"
 msgstr "Välj fler/färre"
 
 
-msgid "Adjust"
-msgstr "Justera"
-
-
 msgid "Select Similar"
 msgstr "Välj liknande"
 
@@ -36873,28 +36858,36 @@ msgid "Select All by Trait"
 msgstr "Välj alla efter egenskap"
 
 
-msgid "Keying"
-msgstr "Nyckling"
-
-
 msgid "Select Linked"
 msgstr "Välj länkade"
-
-
-msgid "Tracking"
-msgstr "Spårning"
 
 
 msgid "Select Loops"
 msgstr "Välj slingor"
 
 
-msgid "Creative"
-msgstr "Kreativ"
+msgid "Linked"
+msgstr "Länkad"
+
+
+msgid "Layout"
+msgstr "Layout"
 
 
 msgid "Assign Material"
 msgstr "Tilldela material"
+
+
+msgid "Adjust"
+msgstr "Justera"
+
+
+msgid "Keying"
+msgstr "Nyckling"
+
+
+msgid "Tracking"
+msgstr "Spårning"
 
 
 msgid "Light"
@@ -36903,6 +36896,10 @@ msgstr "Ljus"
 
 msgid "Light Probe"
 msgstr "Ljussond"
+
+
+msgid "Creative"
+msgstr "Kreativ"
 
 
 msgid "Add Image"
@@ -37005,16 +37002,20 @@ msgid "Select by Face Strength"
 msgstr "Välj efter ytstyrka"
 
 
-msgid "Gizmo"
-msgstr "Gizmo"
-
-
 msgid "Set Face Strength"
 msgstr "Ställ in ytstyrka"
 
 
-msgid "Instances"
-msgstr "Instanser"
+msgid "Merge"
+msgstr "Sammanfoga"
+
+
+msgid "Special Characters"
+msgstr "Specialtecken"
+
+
+msgid "Kerning"
+msgstr "Kerning"
 
 
 msgid "Keyframe Insert Pie"
@@ -75284,10 +75285,6 @@ msgid "Push action down onto the top of the NLA stack as a new strip"
 msgstr "Skjut ned Actionen överst i NLA-stacken som en ny remsa"
 
 
-msgid "Track Index"
-msgstr "Spårindex"
-
-
 msgid "Index of NLA action track to perform pushdown operation on"
 msgstr "Index för NLA-Action-spåret som Actionen ska skjutas ned i"
 
@@ -81141,16 +81138,12 @@ msgid "New Collection"
 msgstr "Ny samling"
 
 
-msgid "Add a new collection"
-msgstr "Lägg till en ny samling"
-
-
 msgid "Nested"
 msgstr "Kapslad"
 
 
-msgid "Add as child of selected collection"
-msgstr "Lägg till som underordnad samling till vald samling"
+msgid "Rename"
+msgstr "Byt namn"
 
 
 msgctxt "Operator"
@@ -81349,10 +81342,6 @@ msgstr "Se till att datablocket sparas även om det inte används (t.ex. för r�
 
 msgid "Clear Fake User"
 msgstr "Rensa falsk användare"
-
-
-msgid "Rename"
-msgstr "Byt namn"
 
 
 # BFA - reworded, Blender: "Embed data-blocks into the .blend file"
@@ -93442,6 +93431,30 @@ msgid "Offset to apply to animation timestamps, in frames"
 msgstr "Förskjutning som ska tillämpas på animationens tidsstämplar, i bildrutor"
 
 
+msgid "Positive X axis"
+msgstr "Positiv X-axel"
+
+
+msgid "Positive Y axis"
+msgstr "Positiv Y-axel"
+
+
+msgid "Positive Z axis"
+msgstr "Positiv Z-axel"
+
+
+msgid "Negative X axis"
+msgstr "Negativ X-axel"
+
+
+msgid "Negative Y axis"
+msgstr "Negativ Y-axel"
+
+
+msgid "Negative Z axis"
+msgstr "Negativ Z-axel"
+
+
 msgid "Vertex colors in the file are in sRGB color space"
 msgstr "Hörnpunktsfärgerna i filen är i sRGB-färgrymd"
 
@@ -93755,30 +93768,6 @@ msgstr "Exportera hörnpunktsgrupper"
 
 msgid "Export the name of the vertex group of a face. It is approximated by choosing the vertex group with the most members among the vertices of a face"
 msgstr "Exportera namnet på en ytas hörnpunktsgrupp. Det approximeras genom att välja den hörnpunktsgrupp som har flest medlemmar bland ytans hörnpunkter"
-
-
-msgid "Positive X axis"
-msgstr "Positiv X-axel"
-
-
-msgid "Positive Y axis"
-msgstr "Positiv Y-axel"
-
-
-msgid "Positive Z axis"
-msgstr "Positiv Z-axel"
-
-
-msgid "Negative X axis"
-msgstr "Negativ X-axel"
-
-
-msgid "Negative Y axis"
-msgstr "Negativ Y-axel"
-
-
-msgid "Negative Z axis"
-msgstr "Negativ Z-axel"
 
 
 msgid "Write filename only"
@@ -95065,10 +95054,6 @@ msgstr "Schema = Inget. Exportera underindelad mesh"
 
 msgid "Best Match"
 msgstr "Bästa match"
-
-
-msgid "Scheme = Catmull-Clark, when possible. Reverts to exporting the subdivided mesh for the Simple subdivision type"
-msgstr "Schema = Catmull-Clark när det är möjligt. Återgår till att exportera den underindelade meshen för underindelningstypen Simple"
 
 
 msgid "Export Textures"
@@ -96582,6 +96567,18 @@ msgid "Panel containing UI elements"
 msgstr "Panel med gränssnittselement"
 
 
+msgid "glTF Material Variants"
+msgstr "glTF-materialvarianter"
+
+
+msgid "glTF"
+msgstr "glTF"
+
+
+msgid "glTF Animations"
+msgstr "glTF-animationer"
+
+
 msgid "Active Tool"
 msgstr "Aktivt verktyg"
 
@@ -96694,14 +96691,6 @@ msgid "Viewport Debug"
 msgstr "Felsökning av vyport"
 
 
-msgid "glTF Variants"
-msgstr "glTF-varianter"
-
-
-msgid "glTF Material Variants"
-msgstr "glTF-materialvarianter"
-
-
 msgid "VR"
 msgstr "VR"
 
@@ -96710,12 +96699,8 @@ msgid "VR Info"
 msgstr "VR-information"
 
 
-msgid "glTF"
-msgstr "glTF"
-
-
-msgid "glTF Animations"
-msgstr "glTF-animationer"
+msgid "glTF Variants"
+msgstr "glTF-varianter"
 
 
 msgid "Import Settings"
@@ -102230,10 +102215,6 @@ msgid "English (UK)"
 msgstr "Engelska (Storbritannien)"
 
 
-msgid "Locale code: en_GB. Translation progress: 92%"
-msgstr "Lokalkod: en_GB. Översättningsförlopp: 92 %"
-
-
 msgid "English (US)"
 msgstr "Engelska (USA)"
 
@@ -102254,16 +102235,8 @@ msgid "Finnish - Suomi"
 msgstr "Finska - Suomi"
 
 
-msgid "Locale code: fi_FI. Translation progress: 10%"
-msgstr "Lokalkod: fi_FI. Översättningsförlopp: 10 %"
-
-
 msgid "French - Français"
 msgstr "Franska - Français"
-
-
-msgid "Locale code: fr_FR. Translation progress: 100%"
-msgstr "Lokalkod: fr_FR. Översättningsförlopp: 100 %"
 
 
 msgid "Georgian - ქართული"
@@ -102326,10 +102299,6 @@ msgid "Japanese - 日本語"
 msgstr "Japanska - 日本語"
 
 
-msgid "Locale code: ja_JP. Translation progress: 100%"
-msgstr "Lokalkod: ja_JP. Översättningsförlopp: 100 %"
-
-
 msgid "Korean - 한국어"
 msgstr "Koreanska - 한국어"
 
@@ -102368,10 +102337,6 @@ msgstr "Lokalkod: nb. Översättningsförlopp: 4 %"
 
 msgid "Persian - ﯽﺳﺭﺎﻓ"
 msgstr "Persiska - ﯽسراف"
-
-
-msgid "Locale code: fa_IR. Translation progress: 3%"
-msgstr "Lokalkod: fa_IR. Översättningsförlopp: 3 %"
 
 
 msgid "Polish - Polski"
@@ -102462,10 +102427,6 @@ msgid "Swedish - Svenska"
 msgstr "Svenska"
 
 
-msgid "Locale code: sv_SE. Translation progress: 100%"
-msgstr "Lokalkod: sv_SE. Översättningsförlopp: 100 %"
-
-
 msgid "Tamil - தமிழ்"
 msgstr "Tamil - தமிழ்"
 
@@ -102496,10 +102457,6 @@ msgstr "Lokalkod: uk_UA. Översättningsförlopp: 53 %"
 
 msgid "Urdu - وُدرُا"
 msgstr "Urdu - وُدرُا"
-
-
-msgid "Locale code: ur. Translation progress: 80%"
-msgstr "Lokalkod: ur. Översättningsförlopp: 80 %"
 
 
 msgid "Vietnamese - Tiếng Việt"
@@ -114087,10 +114044,6 @@ msgid "Content Duration"
 msgstr "Innehållets längd"
 
 
-msgid "Length of the underlying strip source in frames, excluding handles"
-msgstr "Längden på den underliggande remskällan i bildrutor, exklusive handtag"
-
-
 msgid "Content End"
 msgstr "Innehållets slut"
 
@@ -115252,6 +115205,10 @@ msgstr "Färgbalansmodifierare för sekvensremsa"
 
 msgid "Multiply the intensity of each pixel"
 msgstr "Multiplicera intensiteten för varje pixel"
+
+
+msgid "Release"
+msgstr "Släppning"
 
 
 msgid "RGB curves modifier for sequence strip"
@@ -121327,10 +121284,6 @@ msgstr "Nedtryckning"
 
 msgid "Apply haptics on button press"
 msgstr "Tillämpa haptik vid knapptryckning"
-
-
-msgid "Release"
-msgstr "Släppning"
 
 
 msgid "Apply haptics on button release"
@@ -132186,8 +132139,8 @@ msgstr "Interpoleringsläge"
 
 
 msgctxt "Operator"
-msgid "Easing Mode"
-msgstr "Mjukningsläge"
+msgid "Easing Type"
+msgstr "Mjukhetstyp"
 
 
 msgctxt "Operator"
@@ -132324,11 +132277,6 @@ msgstr "Sortera efter"
 
 msgid "Folders"
 msgstr "Mappar"
-
-
-msgctxt "Operator"
-msgid "Cleanup"
-msgstr "Rengöring"
 
 
 msgctxt "Operator"
@@ -132531,11 +132479,6 @@ msgstr "Utjämna (Gaussisk)"
 msgctxt "Operator"
 msgid "Smooth (Legacy)"
 msgstr "Utjämna (äldre)"
-
-
-msgctxt "Operator"
-msgid "Easing Type"
-msgstr "Mjukhetstyp"
 
 
 msgctxt "Operator"
@@ -132964,8 +132907,8 @@ msgstr "Flytta nedåt"
 
 
 msgctxt "Operator"
-msgid "Rename..."
-msgstr "Byt namn..."
+msgid "Rename Active Strip..."
+msgstr "Byt namn på aktiv remsa…"
 
 
 msgctxt "Operator"
@@ -132976,11 +132919,6 @@ msgstr "Spårordning"
 msgctxt "Operator"
 msgid "Add Above Selected"
 msgstr "Lägg till ovanför markerade"
-
-
-msgctxt "Operator"
-msgid "Linked Duplicate"
-msgstr "Länkade dubbletter"
 
 
 # BFA - reworded, Blender: "Stop Tweaking Strip Actions"
@@ -133051,6 +132989,12 @@ msgid "Join Group Inputs"
 msgstr "Sammanfoga gruppindata"
 
 
+# BFA - reworded, Blender: "Rename Active Node..."
+msgctxt "Operator"
+msgid "Rename Active Node"
+msgstr "Byt namn på aktiv nod…"
+
+
 msgctxt "Operator"
 msgid "Mute"
 msgstr "Stäng av"
@@ -133064,12 +133008,6 @@ msgstr "Nodalternativ"
 msgctxt "Operator"
 msgid "Unconnected Sockets"
 msgstr "Oanslutna uttag"
-
-
-# BFA - reworded, Blender: "Rename Active Node..."
-msgctxt "Operator"
-msgid "Rename Active Node"
-msgstr "Byt namn på aktiv nod…"
 
 
 msgid "Custom Label"
@@ -133545,11 +133483,6 @@ msgstr "Interaktiv spegel"
 
 
 msgctxt "Operator"
-msgid "Change Path/Files"
-msgstr "Ändra sökväg/filer"
-
-
-msgctxt "Operator"
 msgid "Swap Data"
 msgstr "Byt data"
 
@@ -133567,6 +133500,11 @@ msgstr "Visa tidsanpassningsnycklar"
 msgctxt "Operator"
 msgid "Ripple Delete"
 msgstr "Radera med förskjutning"
+
+
+msgctxt "Operator"
+msgid "Rename..."
+msgstr "Byt namn..."
 
 
 msgid "Raw"
@@ -133786,11 +133724,6 @@ msgid "Stretch To Fill"
 msgstr "Sträck för att fylla"
 
 
-msgctxt "Operator"
-msgid "Rename Active Strip..."
-msgstr "Byt namn på aktiv remsa…"
-
-
 msgctxt "Sequence"
 msgid "Split"
 msgstr "Dela"
@@ -133861,17 +133794,17 @@ msgstr "Hård delning"
 
 
 msgctxt "Operator"
+msgid "Toggle Meta"
+msgstr "Växla meta"
+
+
+msgctxt "Operator"
 msgid "Delete Strip & Data"
 msgstr "Ta bort remsa och data"
 
 
 msgid "Add Transition"
 msgstr "Lägg till övergång"
-
-
-msgctxt "Operator"
-msgid "Toggle Meta"
-msgstr "Växla meta"
 
 
 msgid "Custom Proxy"
@@ -135880,6 +135813,11 @@ msgstr "Uppdatera alla rörelsebanor"
 
 
 msgctxt "Operator"
+msgid "Set Attribute..."
+msgstr "Ange attribut…"
+
+
+msgctxt "Operator"
 msgid "Sort Elements"
 msgstr "Sortera element"
 
@@ -136058,11 +135996,6 @@ msgstr "Konvertera typ"
 msgctxt "Operator"
 msgid "Set Resolution"
 msgstr "Ställ in upplösning"
-
-
-msgctxt "Operator"
-msgid "Set Attribute..."
-msgstr "Ange attribut…"
 
 
 msgctxt "Operator"
@@ -136589,16 +136522,6 @@ msgstr "Endast fyllningar"
 
 
 msgctxt "Operator"
-msgid "Delete Segment"
-msgstr "Ta bort segment"
-
-
-msgctxt "Operator"
-msgid "Delete Point"
-msgstr "Radera punkt"
-
-
-msgctxt "Operator"
 msgid "Copyright ©"
 msgstr "Upphovsrätt ©"
 
@@ -136966,11 +136889,6 @@ msgstr "Ta bort kanter"
 
 
 msgctxt "Operator"
-msgid "Bridge Faces"
-msgstr "Brygga ytor"
-
-
-msgctxt "Operator"
 msgid "Delete Faces"
 msgstr "Ta bort ytor"
 
@@ -137080,11 +136998,6 @@ msgstr "Kamerans brännvidd: %.1f mm"
 
 msgid "Camera Focal Length: %.1f°"
 msgstr "Kamerans brännvidd: %.1f°"
-
-
-msgctxt "Operator"
-msgid "DOF Distance (Pick)"
-msgstr "DOF-avstånd (välj)"
 
 
 msgctxt "Operator"
@@ -137351,13 +137264,13 @@ msgstr "Duplicera resurs"
 
 
 msgctxt "Operator"
-msgid "Delete Asset"
-msgstr "Ta bort resurs"
+msgid "Save As Asset..."
+msgstr "Spara som resurs…"
 
 
 msgctxt "Operator"
-msgid "Save As Asset..."
-msgstr "Spara som resurs…"
+msgid "Delete Asset"
+msgstr "Ta bort resurs"
 
 
 msgid "UV Map Needed"
@@ -139046,14 +138959,6 @@ msgstr "Kan inte läsa"
 
 msgid "Unable to open"
 msgstr "Kan inte öppnas"
-
-
-msgid "Data-block '%s' had an invalid embedded node group, which has not been read"
-msgstr "Datablocket ”%s” hade en ogiltig inbäddad nodgrupp som inte lästes in"
-
-
-msgid "Scene '%s' had an invalid root collection, which has not been read"
-msgstr "Scenen ”%s” hade en ogiltig rotsamling som inte lästes in"
 
 
 msgid "Library '%s', '%s' had multiple instances, save and reload!"
@@ -144782,6 +144687,10 @@ msgid "Modifier is disabled"
 msgstr "Modifieraren är inaktiverad"
 
 
+msgid "No frames to bake"
+msgstr "Inga bildrutor att baka"
+
+
 msgid "Modifiers cannot be added to object '%s'"
 msgstr "Modifierare kan inte läggas till i objektet ”%s”"
 
@@ -145356,10 +145265,6 @@ msgstr "Volymen ”%s” kunde inte läsas in: %s"
 
 msgid "Volume \"%s\" contains points, only voxel grids are supported"
 msgstr "Volymen ”%s” innehåller punkter, endast voxelrutnät stöds"
-
-
-msgid "No frames to bake"
-msgstr "Inga bildrutor att baka"
 
 
 msgid "Bake failed: no Dynamic Paint modifier found"
@@ -152247,10 +152152,6 @@ msgid "Mesh '%s', Attribute '%s' (domain %d, type %d) cannot be converted to USD
 msgstr "Meshen ”%s”, attributet ”%s” (domän %d, typ %d) kan inte konverteras till USD"
 
 
-msgid "USD export: Simple subdivision not supported, exporting subdivided mesh"
-msgstr "USD-export: Enkel underindelning stöds inte; exporterar underindelad mesh"
-
-
 msgid "Instances number '%d' does not match transforms size '%d'"
 msgstr "Antalet instanser (%d) stämmer inte överens med antalet transformeringar (%d)"
 
@@ -156052,10 +155953,6 @@ msgstr "Justerar bländningens ljusstyrka"
 
 msgid "Adjusts the saturation of the glare"
 msgstr "Justerar bländningens mättnad"
-
-
-msgid "Tints the glare. Consider desaturating the glare to more accurate tinting"
-msgstr "Tona bländningen. Överväg att minska bländningens mättnad för mer exakt toning"
 
 
 msgid "The size of the glare relative to the image. 1 means the glare covers the entire image, 0.5 means the glare covers half the image, and so on"
@@ -161407,12 +161304,20 @@ msgid "Amount of anisotropy for reflection. Higher values give elongated highlig
 msgstr "Mängden anisotropi för reflektion. Högre värden ger långsträckta högdagrar längs tangentriktningen"
 
 
-msgid "Thin Wall"
-msgstr "Tunn vägg"
+msgid "Transmission Weight"
+msgstr "Transmissionsvikt"
 
 
-msgid "Diffuse Roughness"
-msgstr "Diffus grovhet"
+msgid "Transmission Depth"
+msgstr "Transmissionsstråldjup"
+
+
+msgid "Transmission Dispersion Scale"
+msgstr "Skala för transmissionsspridning"
+
+
+msgid "Transmission Dispersion Abbe Number"
+msgstr "Abbe-tal för transmissionsspridning"
 
 
 msgid "Subsurface Weight"
@@ -161421,6 +161326,42 @@ msgstr "Underytsspridningens vikt"
 
 msgid "Subsurface Radius"
 msgstr "Underytsspridningens radie"
+
+
+msgid "Coat Weight"
+msgstr "Beläggningens vikt"
+
+
+msgid "Coat Roughness"
+msgstr "Beläggningsskiktets råhet"
+
+
+msgid "Coat IOR"
+msgstr "Beläggningsskiktets IOR"
+
+
+msgid "Emission Color"
+msgstr "Emissionsfärg"
+
+
+msgid "Abbe number of the base dielectric medium. Smaller number gives stronger dispersion"
+msgstr "Abbe-tal för det dielektriska grundmediet. Ett lägre tal ger starkare spridning"
+
+
+msgid "Color of light emission from the surface"
+msgstr "Emissionsfärg från ytan"
+
+
+msgid "Subsurface"
+msgstr "Underyta"
+
+
+msgid "Thin Wall"
+msgstr "Tunn vägg"
+
+
+msgid "Diffuse Roughness"
+msgstr "Diffus grovhet"
 
 
 msgid "Subsurface Scale"
@@ -161439,30 +161380,6 @@ msgid "Anisotropic Rotation"
 msgstr "Anisotropisk rotation"
 
 
-msgid "Transmission Weight"
-msgstr "Transmissionsvikt"
-
-
-msgid "Transmission Dispersion Scale"
-msgstr "Skala för transmissionsspridning"
-
-
-msgid "Transmission Dispersion Abbe Number"
-msgstr "Abbe-tal för transmissionsspridning"
-
-
-msgid "Coat Weight"
-msgstr "Beläggningens vikt"
-
-
-msgid "Coat Roughness"
-msgstr "Beläggningsskiktets råhet"
-
-
-msgid "Coat IOR"
-msgstr "Beläggningsskiktets IOR"
-
-
 msgid "Coat Normal"
 msgstr "Beläggningsskiktets normal"
 
@@ -161473,10 +161390,6 @@ msgstr "Fiberlysterstyrka"
 
 msgid "Sheen Roughness"
 msgstr "Fiberlysterns råhet"
-
-
-msgid "Emission Color"
-msgstr "Emissionsfärg"
 
 
 msgctxt "NodeTree"
@@ -161571,10 +161484,6 @@ msgid "Linearly scales the amount of dispersion"
 msgstr "Skalar mängden spridning linjärt"
 
 
-msgid "Abbe number of the base dielectric medium. Smaller number gives stronger dispersion"
-msgstr "Abbe-tal för det dielektriska grundmediet. Ett lägre tal ger starkare spridning"
-
-
 msgid "Controls the intensity of the coat layer, both the reflection and the tinting. Typically should be zero or one for physically-based materials"
 msgstr "Styr beläggningsskiktets intensitet, både reflektion och färgning. Bör normalt vara noll eller ett för fysikaliskt baserade material"
 
@@ -161603,20 +161512,12 @@ msgid "Color of the sheen reflection"
 msgstr "Fiberlysterreflektionens färg"
 
 
-msgid "Color of light emission from the surface"
-msgstr "Emissionsfärg från ytan"
-
-
 msgid "Strength of the emitted light. A value of 1.0 ensures that the object in the image has the exact same color as the Emission Color"
 msgstr "Styrkan hos det utsända ljuset. Ett värde på 1,0 säkerställer att objektet i bilden har exakt samma färg som emissionsfärgen"
 
 
 msgid "IOR Level"
 msgstr "IOR-nivå"
-
-
-msgid "Subsurface"
-msgstr "Underyta"
 
 
 msgid "Sheen"
@@ -161896,10 +161797,6 @@ msgstr "Glansstråldjup"
 
 msgid "Transparent Depth"
 msgstr "Transparent stråldjup"
-
-
-msgid "Transmission Depth"
-msgstr "Transmissionsstråldjup"
 
 
 msgid "Portal Depth"
@@ -164800,6 +164697,10 @@ msgstr "2D-koordinater i intervallet [0, 1] i skärmrymden"
 
 msgid "Input 3D coordinates in world space"
 msgstr "3D-indatakoordinater i världsrymden"
+
+
+msgid "Tints the glare. Consider desaturating the glare to more accurate tinting"
+msgstr "Tona bländningen. Överväg att minska bländningens mättnad för mer exakt toning"
 
 
 msgid "Chromatic Aberration"
@@ -168585,3 +168486,240 @@ msgstr "En uppgradering till den senaste versionen av macOS kan förbättra Bfor
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "Visa eller dölj redigerarens områden (verktygsfält, sidopanel, kanaler)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_nla.py
+msgctxt "Operator"
+msgid "Linked Duplicate"
+msgstr "Länkade dubbletter"
+
+# BFA - kept, Blender dropped this string, still used in source/blender/editors/space_outliner/outliner_collections.cc
+msgid "Add a new collection"
+msgstr "Lägg till en ny samling"
+
+# BFA - reworded, Blender: "Change Path/Files..."
+msgctxt "Operator"
+msgid "Change Path/Files"
+msgstr "Ändra sökväg/filer"
+
+# BFA - reworded, Blender: "Pick DOF Distance"
+msgctxt "Operator"
+msgid "DOF Distance (Pick)"
+msgstr "DOF-avstånd (välj)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_view3d.py
+msgctxt "Operator"
+msgid "Delete Segment"
+msgstr "Ta bort segment"
+
+# BFA - reworded, Blender: "Export Keying Set to a Python script"
+msgid "Export Keying Set\nExport Keying Set to a Python script\nImport goes across Text Editor. Open, then run the Python file"
+msgstr "Exportera nyckeluppsättning till ett Python-skript"
+
+# BFA - reworded, Blender: "Mark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgid "Clear Useless Actions\nMark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgstr "Markera Actioner utan F-kurvor för borttagning efter att filen har sparats och lästs in på nytt, samtidigt som \"Action-biblioteken\" bevaras"
+
+# BFA - reworded, Blender: "Connect active node to the active output node of the node tree"
+msgid "Connect active node to the active output node of the node tree. \nOnly works under mouse cursor"
+msgstr "Anslut den aktiva noden till den aktiva utdatanoden i nodträdet"
+
+# BFA - reworded, Blender: "Execute the current console line as a Python expression"
+msgid "Console Execute\nExecute the current console line as a Python expression"
+msgstr "Kör den aktuella konsolraden som ett Python-uttryck"
+
+# BFA - reworded, Blender: "Evaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgid "Console Autocomplete\nEvaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgstr "Utvärdera namnrymden fram till markören och ge en lista med alternativ eller komplettera namnet om det bara finns ett"
+
+# BFA - reworded, Blender: "Print a message when the terminal initializes"
+msgid "Console Banner\nPrint a message when the terminal initializes"
+msgstr "Skriv ut ett meddelande när terminalen startar"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr "Ställ in aktuellt språk för denna konsol"
+
+# BFA - reworded, Blender: "Fill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgid "Fill Range by Selection\nFill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgstr "Fyll i Min-/Max-fälten med minimi-/maximiavståndet mellan valda meshobjekt och källobjektet (antingen ett användardefinierat objekt eller den aktiva kameran)"
+
+# BFA - reworded, Blender: "Edit image in an external application"
+msgid "Image Edit Externally\nEdit image in an external application"
+msgstr "Redigera bilden i ett externt program"
+
+# BFA - reworded, Blender: "Edit a snapshot of the 3D Viewport in an external image editor"
+msgid "Project Edit\nEdit a snapshot of the 3D Viewport in an external image editor"
+msgstr "Redigera en ögonblicksbild av 3D-vyporten i en extern bildredigerare"
+
+# BFA - reworded, Blender: "Project edited image back onto the object"
+msgid "Project Apply\nProject edited image back onto the object"
+msgstr "Projicera den redigerade bilden tillbaka på objektet"
+
+# BFA - reworded, Blender: "Sets a Subdivision Surface level (1 to 5)"
+msgid "Subdivision Set\nSets a Subdivision Surface Level (1 to 5)"
+msgstr "Anger en underindelningsytenivå (1 till 5)"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "Spela upp renderade bildrutor/filmer med en extern spelare"
+
+# BFA - reworded, Blender: "Deinterlace all selected movie sources"
+msgid "Deinterlace Movies\nDeinterlace all selected movie sources"
+msgstr "Avfläta alla valda filmkällor"
+
+# BFA - reworded, Blender: "Follow UVs from active quads along continuous face loops"
+msgid "Follow Active Quads\nFollow UVs from active quads along continuous face loops"
+msgstr "Följ UV-koordinater från aktiva fyrhörningar längs sammanhängande ytslingor"
+
+# BFA - reworded, Blender: "Pack each face's UVs into the UV bounds"
+msgid "Lightmap Pack\nPack each face's UV's into the UV bounds"
+msgstr "Packa varje ytas UV-koordinater inom UV-gränserna"
+
+# BFA - reworded, Blender: "Extrude each individual face separately along local normals"
+msgid "Extrude Individual\nExtrude each individual face separately along local normals"
+msgstr "Extrudera varje enskild yta separat längs lokala normaler"
+
+# BFA - reworded, Blender: "Open online reference docs in a web browser"
+msgid "View Documentation\nOpen online reference docs in a web browser"
+msgstr "Öppna referensdokumentation på nätet i en webbläsare"
+
+# BFA - reworded, Blender: "F-Curve visibility in Graph Editor"
+msgid "Visibility\nF-Curve visibility in Graph Editor"
+msgstr "F-kurvors synlighet i grafredigeraren"
+
+# BFA - reworded, Blender: "Grease Pencil layer is visible in the viewport"
+msgid "Visibility\nGrease Pencil layer is visible in the viewport"
+msgstr "Grease Pencil-lagret är synligt i vyporten"
+
+# BFA - reworded, Blender: "Toggle visibility of Channels in Graph Editor for editing"
+msgid "Visibility\nToggle visibility of Channels in Graph Editor for editing"
+msgstr "Växla kanalernas synlighet i grafredigeraren för redigering"
+
+# BFA - reworded, Blender: "Enable F-Curve modifiers"
+msgid "Enable F-Curve modifiers\nEnables or disables existing F-Curve modifiers"
+msgstr "Aktivera F-kurvmodifierare"
+
+# BFA - reworded, Blender: "Make channels grouped under this channel visible"
+msgid "Expand\nMake channels grouped under this channel visible"
+msgstr "Gör kanaler som är grupperade under denna kanal synliga"
+
+# BFA - reworded, Blender: "NLA Track is the only one evaluated in this animation data-block, with all others muted"
+msgid "Solo\nNLA Track is the only one evaluated in this animation data, with all others muted"
+msgstr "NLA-spåret är det enda som utvärderas i detta animationsdatablock. Alla andra är avstängda"
+
+# BFA - reworded, Blender: "Does F-Curve contribute to result"
+msgid "Mute Channel\nDoes F-Curve contribute to result"
+msgstr "Bidrar F-kurvan till resultatet"
+
+# BFA - reworded, Blender: "Temporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgid "Mute\nTemporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgstr "Inaktivera tillfälligt utvärdering av NLA-stapeln (dvs. bara den aktiva Actionen utvärderas)"
+
+# BFA - reworded, Blender: "Do channels contribute to result (toggle channel muting)"
+msgid "Mute Channel\nDo channels contribute to result (toggle channel muting)"
+msgstr "Bidrar kanalerna till resultatet (växla kanalernas avstängning)"
+
+# BFA - reworded, Blender: "Display action without any time remapping (when unpinned)"
+msgid "Pin\nDisplay action without any time remapping (when unpinned)"
+msgstr "Visa Actionen utan tidsommappning (när den inte är fastsatt)"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "Förena markerade objekt med det aktiva objektet"
+
+# BFA - reworded, Blender: "Set easing type for the F-Curve segments starting from the selected keyframes"
+msgid "Easing Mode\nSet easing type for the F-Curve segments starting from the selected keyframes"
+msgstr "Ange utjämningstyp för F-kurvsegmenten som börjar vid de markerade nyckelbildrutorna"
+
+# BFA - reworded, Blender: "Set type of keyframe for the selected keyframes"
+msgid "Keyframe Type\nSet type of keyframe for the selected keyframes"
+msgstr "Ange nyckelbildrutatyp för markerade nyckelbildrutor"
+
+# BFA - reworded, Blender: "Hide unselected rather than selected curves"
+msgid "Unselected\nHide unselected rather than selected curves"
+msgstr "Dölj omarkerade i stället för markerade kurvor"
+
+# BFA - reworded, Blender: "Transparent scene display. Allow selecting through items"
+msgid "Transparent scene display. Allow selecting through items\nAlternative shortcut: Alt Y"
+msgstr "Transparent scenvisning. Tillåt markering genom objekt"
+
+# BFA - reworded, Blender: "Color strength for new strokes (affect alpha factor of color)"
+msgid "Color strength for new strokes (affect alpha factor of color)\nHotkey in the default keymap: C"
+msgstr "Färgstyrka för nya streck (påverkar färgens alfafaktor)"
+
+# BFA - reworded, Blender: "Vertex weight when brush is applied"
+msgid "Vertex weight when brush is applied\nHotkey in the default keymap: V"
+msgstr "Hörnpunktsvikt när penseln används"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "Hur stark penselns effekt är när den tillämpas"
+
+# BFA - reworded, Blender: "Show the parallax correction volume in the 3D view"
+msgid "Show the parallax correction volume in the 3D view\nThe Parallax checkbox turns active when Custom Parallax is activated"
+msgstr "Visa volymen för parallaxkorrigering i 3D-vyn"
+
+# BFA - reworded, Blender: "The node group is used as a tool"
+msgid "The node group is used as a tool\nOnly relevant for marked nodegroups as assets"
+msgstr "Nodgruppen används som ett verktyg"
+
+# BFA - reworded, Blender: "The node group is used as a geometry modifier"
+msgid "The node group is used as a geometry modifier\nOnly relevant for marked nodegroups as assets"
+msgstr "Nodgruppen används som geometrimodifierare"
+
+# BFA - reworded, Blender: "Create a simple stroke with basic colors"
+msgid "Create a simple stroke with basic colors\nSwitch to Draw mode to draw grease pencil strokes"
+msgstr "Skapa ett enkelt streck med grundläggande färger"
+
+# BFA - reworded, Blender: "Weight to assign in vertex groups"
+msgid "Weight to assign in vertex groups\nHotkey in default keymap: V"
+msgstr "Vikt att tilldela i hörnpunktsgrupper"
+
+# BFA - reworded, Blender: "Maximum edge length for dynamic topology sculpting (in pixels)"
+msgid "Maximum edge length for dynamic topology sculpting (in pixels)\nHotkey in the default keymap: S"
+msgstr "Maximal kantlängd för skulptering med dynamisk topologi (i pixlar)"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "Radie för penseln i pixlar"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "Penselstyrka"
+
+# BFA - reworded, Blender: "Partial overlay on top of the sequencer with a frame offset"
+msgid "Partial overlay on top of the sequencer with a frame offset\nHotkey in the default keymap: Shift o"
+msgstr "Partiellt överlägg ovanpå sekvensredigeraren med bildruteförskjutning"
+
+# BFA - reworded, Blender: "Show material color"
+msgid "Show material color\nExclusive to Eevee and Cycles, not Workspace"
+msgstr "Visa materialets färg"
+
+# BFA - reworded, Blender: "Synchronize the visible timeline range with other time-based editors"
+msgid "Synchronize the visible timeline range with other time-based editors\nEach editor to sync needs to have Sync Visible Range on"
+msgstr "Synkronisera det synliga tidslinjeområdet med andra tidsbaserade redigerare"
+
+# BFA - reworded, Blender: "Display faces over the image"
+msgid "Display faces over the image\nDoes not work when Display Stretch is active"
+msgstr "Visa ytor över bilden"
+
+# BFA - reworded, Blender: "Show the grid over the image"
+msgid "Show the grid over the image\nRequires an image to be active and loaded"
+msgstr "Visa rutnätet över bilden"
+
+# BFA - reworded, Blender: "Number of subdivisions between grid lines"
+msgid "Number of subdivisions between grid lines\nJust active with a Unit System of None"
+msgstr "Antal underindelningar mellan rutnätslinjer"
+
+# BFA - reworded, Blender: "Vertex Paint mix factor"
+msgid "Vertex Paint mix factor\nNot in wireframe or render shading mode"
+msgstr "Blandningsfaktor för hörnpunktsmålning"
+
+# BFA - reworded, Blender: "Refine tangential coefficients of distortion model during camera solving"
+msgid "Refine tangential coefficients of distortion model during camera solving\nActivates with camera lens distortion model Brown\nSee sidebar > Track > Camera > Lens Distortion "
+msgstr "Förfina distorsionsmodellens tangentiella koefficienter vid kameralösning"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "Rensa"

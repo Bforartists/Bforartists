@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2026-11-07 23:26+0000\n"
 "Last-Translator: Ramal Rahimov <jhonaluman@gmail.com>\n"
 "Language-Team: Azerbaijani <https://translate.blender.org/projects/blender-ui/ui/az/>\n"
@@ -14043,10 +14043,6 @@ msgid "True if the curve contributes no animation due to lack of keyframes or us
 msgstr "Açar kadrların və ya faydalı modifikatorların olmaması səbəbindən əyri animasiyaya töhfə vermirsə və silinməlidirsə, doğrudur"
 
 
-msgid "False when F-Curve could not be evaluated in past, so should be skipped when evaluating"
-msgstr "F-əyrisi keçmişdə qiymətləndirilə bilmədikdə yanlış (False); buna görə qiymətləndirərkən ötürülməlidir"
-
-
 msgid "Keyframes"
 msgstr "Açar kadrlar"
 
@@ -27263,6 +27259,7 @@ msgid "Display As"
 msgstr "Kimi göstər"
 
 
+# BFA - reworded, Blender: "How to display object in viewport"
 msgid "How to display object in the viewport (has no effect in Rendered shading)"
 msgstr "Obyekt görünüş sahəsində necə göstərilsin"
 
@@ -30023,6 +30020,10 @@ msgstr "Bu Səs veri blokunun istifadə etdiyi səs nümunə faylı"
 
 msgid "Sample rate of the audio in Hz"
 msgstr "Səsin Hz ilə nümunə tezliyi"
+
+
+msgid "Track Index"
+msgstr "İz indeksi"
 
 
 msgid "Caching"
@@ -36618,12 +36619,40 @@ msgid "Editor menu containing buttons"
 msgstr "Düymələri ehtiva edən redaktor menyusu"
 
 
+msgid "Gizmo"
+msgstr "Gizmo"
+
+
+msgid "Metaball"
+msgstr "Metabol"
+
+
+msgid "Instances"
+msgstr "Nüsxələr"
+
+
+msgid "Show/Hide"
+msgstr "Göstər/Gizlət"
+
+
+msgid "Read"
+msgstr "Oxu"
+
+
+msgid "Sample"
+msgstr "Nümunə"
+
+
+msgid "Names"
+msgstr "Adlar"
+
+
 msgid "Write"
 msgstr "Yaz"
 
 
-msgid "Merge"
-msgstr "Birləşdir"
+msgid "Bone Roll"
+msgstr "Sümük rulosu"
 
 
 msgid "Primitives"
@@ -36634,12 +36663,12 @@ msgid "Import"
 msgstr "İdxal"
 
 
-msgid "Show/Hide"
-msgstr "Göstər/Gizlət"
-
-
 msgid "Clean Up"
 msgstr "Təmizlə"
+
+
+msgid "Stroke"
+msgstr "Cizgi"
 
 
 msgid "Utilities"
@@ -36650,48 +36679,12 @@ msgid "Deprecated"
 msgstr "Köhnəlmiş"
 
 
-msgid "Special Characters"
-msgstr "Xüsusi simvollar"
-
-
-msgid "Kerning"
-msgstr "Hərf aralığı"
-
-
-msgid "Metaball"
-msgstr "Metabol"
-
-
 msgid "Math"
 msgstr "Riyaziyyat"
 
 
 msgid "UV"
 msgstr "UV"
-
-
-msgid "Read"
-msgstr "Oxu"
-
-
-msgid "Names"
-msgstr "Adlar"
-
-
-msgid "Render Preview"
-msgstr "Render önbaxışı"
-
-
-msgid "Sample"
-msgstr "Nümunə"
-
-
-msgid "Bone Roll"
-msgstr "Sümük rulosu"
-
-
-msgid "Stroke"
-msgstr "Cizgi"
 
 
 msgid "Pivot Point"
@@ -36710,6 +36703,10 @@ msgid "Mask Edit"
 msgstr "Maska redaktəsi"
 
 
+msgid "Render Preview"
+msgstr "Render önbaxışı"
+
+
 msgid "Automasking"
 msgstr "Avtomatik maskalama"
 
@@ -36720,14 +36717,6 @@ msgstr "Üz dəstlərini redaktə et"
 
 msgid "Vertex Group Locks"
 msgstr "Təpə qrupu kilidləri"
-
-
-msgid "Linked"
-msgstr "Bağlı"
-
-
-msgid "Layout"
-msgstr "Tərtibat"
 
 
 msgid "Mirror"
@@ -36766,10 +36755,6 @@ msgid "Select More/Less"
 msgstr "Daha çox/Daha az seç"
 
 
-msgid "Adjust"
-msgstr "Tənzimlə"
-
-
 msgid "Select Similar"
 msgstr "Oxşar seçimi"
 
@@ -36778,28 +36763,36 @@ msgid "Select All by Trait"
 msgstr "Xüsusiyyətə görə hamısını seç"
 
 
-msgid "Keying"
-msgstr "Açarlama"
-
-
 msgid "Select Linked"
 msgstr "Bağlıları seç"
-
-
-msgid "Tracking"
-msgstr "İzləmə"
 
 
 msgid "Select Loops"
 msgstr "Döngüləri seç"
 
 
-msgid "Creative"
-msgstr "Yaradıcı"
+msgid "Linked"
+msgstr "Bağlı"
+
+
+msgid "Layout"
+msgstr "Tərtibat"
 
 
 msgid "Assign Material"
 msgstr "Material təyin et"
+
+
+msgid "Adjust"
+msgstr "Tənzimlə"
+
+
+msgid "Keying"
+msgstr "Açarlama"
+
+
+msgid "Tracking"
+msgstr "İzləmə"
 
 
 msgid "Light"
@@ -36808,6 +36801,10 @@ msgstr "İşıq"
 
 msgid "Light Probe"
 msgstr "İşıq zondu"
+
+
+msgid "Creative"
+msgstr "Yaradıcı"
 
 
 msgid "Add Image"
@@ -36910,16 +36907,20 @@ msgid "Select by Face Strength"
 msgstr "Üz gücünə görə seç"
 
 
-msgid "Gizmo"
-msgstr "Gizmo"
-
-
 msgid "Set Face Strength"
 msgstr "Üz gücünü təyin et"
 
 
-msgid "Instances"
-msgstr "Nüsxələr"
+msgid "Merge"
+msgstr "Birləşdir"
+
+
+msgid "Special Characters"
+msgstr "Xüsusi simvollar"
+
+
+msgid "Kerning"
+msgstr "Hərf aralığı"
 
 
 msgid "Keyframe Insert Pie"
@@ -75123,10 +75124,6 @@ msgid "Push action down onto the top of the NLA stack as a new strip"
 msgstr "Hərəkəti yeni zolaq kimi NLA yığınının yuxarısına göndərin"
 
 
-msgid "Track Index"
-msgstr "İz indeksi"
-
-
 msgid "Index of NLA action track to perform pushdown operation on"
 msgstr "Üzərində itələmə əməliyyatı aparılacaq NLA hərəkət izinin indeksi"
 
@@ -80960,8 +80957,8 @@ msgid "Nested"
 msgstr "İç-içə"
 
 
-msgid "Add as child of selected collection"
-msgstr "Seçilmiş kolleksiyanın alt elementi kimi əlavə et"
+msgid "Rename"
+msgstr "Yenidən adlandırma"
 
 
 msgctxt "Operator"
@@ -81158,10 +81155,6 @@ msgstr "İstifadə olunmasa belə, məlumat blokunun saxlanmasını təmin edir 
 
 msgid "Clear Fake User"
 msgstr "Saxta istifadəçini təmizlə"
-
-
-msgid "Rename"
-msgstr "Yenidən adlandırma"
 
 
 msgid "Embed data-blocks into the .blend file"
@@ -93223,6 +93216,30 @@ msgid "Offset to apply to animation timestamps, in frames"
 msgstr "Animasiya vaxt damğalarına tətbiq olunacaq sürüşmə, kadrlarla"
 
 
+msgid "Positive X axis"
+msgstr "Müsbət X oxu"
+
+
+msgid "Positive Y axis"
+msgstr "Müsbət Y oxu"
+
+
+msgid "Positive Z axis"
+msgstr "Müsbət Z oxu"
+
+
+msgid "Negative X axis"
+msgstr "Mənfi X oxu"
+
+
+msgid "Negative Y axis"
+msgstr "Mənfi Y oxu"
+
+
+msgid "Negative Z axis"
+msgstr "Mənfi Z oxu"
+
+
 msgid "Vertex colors in the file are in sRGB color space"
 msgstr "Fayldakı təpə rəngləri sRGB rəng fəzasındadır"
 
@@ -93536,30 +93553,6 @@ msgstr "Təpə qruplarını ixrac et"
 
 msgid "Export the name of the vertex group of a face. It is approximated by choosing the vertex group with the most members among the vertices of a face"
 msgstr "Üzün vertex qrupunun adını ixrac edir. Bu, üzün təpələri arasında ən çox üzvü olan vertex qrupunu seçməklə təxmin edilir"
-
-
-msgid "Positive X axis"
-msgstr "Müsbət X oxu"
-
-
-msgid "Positive Y axis"
-msgstr "Müsbət Y oxu"
-
-
-msgid "Positive Z axis"
-msgstr "Müsbət Z oxu"
-
-
-msgid "Negative X axis"
-msgstr "Mənfi X oxu"
-
-
-msgid "Negative Y axis"
-msgstr "Mənfi Y oxu"
-
-
-msgid "Negative Z axis"
-msgstr "Mənfi Z oxu"
 
 
 msgid "Write filename only"
@@ -94839,10 +94832,6 @@ msgstr "Sxem = Heç biri. Bölünmüş mesh-i ixrac edir"
 
 msgid "Best Match"
 msgstr "Ən yaxşı uyğunluq"
-
-
-msgid "Scheme = Catmull-Clark, when possible. Reverts to exporting the subdivided mesh for the Simple subdivision type"
-msgstr "Mümkün olduqda Scheme = Catmull-Clark. Sadə alt bölmə növü üçün bölünmüş meshi ixrac etməyə qayıdır"
 
 
 msgid "Export Textures"
@@ -96355,6 +96344,18 @@ msgid "Panel containing UI elements"
 msgstr "UI elementlərini ehtiva edən panel"
 
 
+msgid "glTF Material Variants"
+msgstr "glTF material variantları"
+
+
+msgid "glTF"
+msgstr "glTF"
+
+
+msgid "glTF Animations"
+msgstr "glTF animasiyaları"
+
+
 msgid "Active Tool"
 msgstr "Aktiv alət"
 
@@ -96467,14 +96468,6 @@ msgid "Viewport Debug"
 msgstr "Görünüş sahəsi sazlaması"
 
 
-msgid "glTF Variants"
-msgstr "glTF variantları"
-
-
-msgid "glTF Material Variants"
-msgstr "glTF material variantları"
-
-
 msgid "VR"
 msgstr "VR"
 
@@ -96483,12 +96476,8 @@ msgid "VR Info"
 msgstr "VR məlumatı"
 
 
-msgid "glTF"
-msgstr "glTF"
-
-
-msgid "glTF Animations"
-msgstr "glTF animasiyaları"
+msgid "glTF Variants"
+msgstr "glTF variantları"
 
 
 msgid "Import Settings"
@@ -101993,10 +101982,6 @@ msgid "English (UK)"
 msgstr "İngilis (Böyük Britaniya)"
 
 
-msgid "Locale code: en_GB. Translation progress: 92%"
-msgstr "Lokal kodu: en_GB. Tərcümə irəliləyişi: 92%"
-
-
 msgid "English (US)"
 msgstr "İngilis (ABŞ)"
 
@@ -102015,10 +102000,6 @@ msgstr "Lokal kod: eo. Tərcümə irəliləyişi: 0%"
 
 msgid "Finnish - Suomi"
 msgstr "Fin - Suomi"
-
-
-msgid "Locale code: fi_FI. Translation progress: 10%"
-msgstr "Lokal kodu: fi_FI. Tərcümə irəliləyişi: 10%"
 
 
 msgid "French - Français"
@@ -102121,10 +102102,6 @@ msgid "Persian - ﯽﺳﺭﺎﻓ"
 msgstr "Persian - ﯽﺳﺭﺎﻓ"
 
 
-msgid "Locale code: fa_IR. Translation progress: 3%"
-msgstr "Yerli kod: fa_IR. Tərcümə irəliləyişi: 3%"
-
-
 msgid "Polish - Polski"
 msgstr "Polyak - Polski"
 
@@ -102213,10 +102190,6 @@ msgid "Swedish - Svenska"
 msgstr "İsveç - Svenska"
 
 
-msgid "Locale code: sv_SE. Translation progress: 100%"
-msgstr "Lokal kod: sv_SE. Tərcümə tamamlanması: 100%"
-
-
 msgid "Tamil - தமிழ்"
 msgstr "Tamil - தமிழ்"
 
@@ -102247,10 +102220,6 @@ msgstr "Lokal kodu: uk_UA. Tərcümə irəliləyişi: 53%"
 
 msgid "Urdu - وُدرُا"
 msgstr "Urdu - وُدرُا"
-
-
-msgid "Locale code: ur. Translation progress: 80%"
-msgstr "Lokal kodu: ur. Tərcümə irəliləyişi: 80%"
 
 
 msgid "Vietnamese - Tiếng Việt"
@@ -113814,10 +113783,6 @@ msgid "Content Duration"
 msgstr "Məzmun müddəti"
 
 
-msgid "Length of the underlying strip source in frames, excluding handles"
-msgstr "Tutacaqlar istisna olmaqla, əsas zolaq mənbəyinin kadrlarla uzunluğu"
-
-
 msgid "Content End"
 msgstr "Məzmunun sonu"
 
@@ -114978,6 +114943,10 @@ msgstr "Ardıcıllıq zolağı üçün rəng balansı modifikatoru"
 
 msgid "Multiply the intensity of each pixel"
 msgstr "Hər pikselin intensivliyini vurur."
+
+
+msgid "Release"
+msgstr "Buraxılma"
 
 
 msgid "RGB curves modifier for sequence strip"
@@ -121040,10 +121009,6 @@ msgstr "Basma"
 
 msgid "Apply haptics on button press"
 msgstr "Düymə basıldıqda haptik reaksiyanı tətbiq et"
-
-
-msgid "Release"
-msgstr "Buraxılma"
 
 
 msgid "Apply haptics on button release"
@@ -131891,8 +131856,8 @@ msgstr "İnterpolyasiya rejimi"
 
 
 msgctxt "Operator"
-msgid "Easing Mode"
-msgstr "Yumşaltma rejimi"
+msgid "Easing Type"
+msgstr "Yumşaltma növü"
 
 
 msgctxt "Operator"
@@ -132029,11 +131994,6 @@ msgstr "Görə sırala"
 
 msgid "Folders"
 msgstr "Qovluqlar"
-
-
-msgctxt "Operator"
-msgid "Cleanup"
-msgstr "Təmizlə"
 
 
 msgctxt "Operator"
@@ -132236,11 +132196,6 @@ msgstr "Hamar (Qaus)"
 msgctxt "Operator"
 msgid "Smooth (Legacy)"
 msgstr "Hamarla (Köhnə)"
-
-
-msgctxt "Operator"
-msgid "Easing Type"
-msgstr "Yumşaltma növü"
 
 
 msgctxt "Operator"
@@ -132668,8 +132623,8 @@ msgstr "Aşağı daşı"
 
 
 msgctxt "Operator"
-msgid "Rename..."
-msgstr "Adını dəyiş..."
+msgid "Rename Active Strip..."
+msgstr "Aktiv zolağı adlandır..."
 
 
 msgctxt "Operator"
@@ -132680,11 +132635,6 @@ msgstr "İzləri sırala"
 msgctxt "Operator"
 msgid "Add Above Selected"
 msgstr "Yuxarıdakı seçilmişləri əlavə et"
-
-
-msgctxt "Operator"
-msgid "Linked Duplicate"
-msgstr "Bağlı çoxalt"
 
 
 msgctxt "Operator"
@@ -132753,6 +132703,11 @@ msgstr "Qrup girişlərini birləşdir"
 
 
 msgctxt "Operator"
+msgid "Rename Active Node..."
+msgstr "Aktiv düyünü yenidən adlandır..."
+
+
+msgctxt "Operator"
 msgid "Mute"
 msgstr "Səssiz et"
 
@@ -132765,11 +132720,6 @@ msgstr "Düyün seçimlərini aç"
 msgctxt "Operator"
 msgid "Unconnected Sockets"
 msgstr "Qoşulmamış yuvaları seç"
-
-
-msgctxt "Operator"
-msgid "Rename Active Node..."
-msgstr "Aktiv düyünü yenidən adlandır..."
 
 
 msgid "Custom Label"
@@ -133242,11 +133192,6 @@ msgstr "İnteraktiv güzgülə"
 
 
 msgctxt "Operator"
-msgid "Change Path/Files"
-msgstr "Yolu/faylları dəyişdir"
-
-
-msgctxt "Operator"
 msgid "Swap Data"
 msgstr "Məlumatı dəyiş"
 
@@ -133264,6 +133209,11 @@ msgstr "Yenidən zamanlama açarlarını göstər"
 msgctxt "Operator"
 msgid "Ripple Delete"
 msgstr "Dalğalı sil"
+
+
+msgctxt "Operator"
+msgid "Rename..."
+msgstr "Adını dəyiş..."
 
 
 msgid "Raw"
@@ -133481,11 +133431,6 @@ msgid "Stretch To Fill"
 msgstr "Doldurmaq üçün uzat"
 
 
-msgctxt "Operator"
-msgid "Rename Active Strip..."
-msgstr "Aktiv zolağı adlandır..."
-
-
 msgctxt "Sequence"
 msgid "Split"
 msgstr "Böl"
@@ -133556,17 +133501,17 @@ msgstr "Sərt bölünmə"
 
 
 msgctxt "Operator"
+msgid "Toggle Meta"
+msgstr "Meta-nı dəyiş"
+
+
+msgctxt "Operator"
 msgid "Delete Strip & Data"
 msgstr "Zolağı və məlumatları sil"
 
 
 msgid "Add Transition"
 msgstr "Keçid əlavə et"
-
-
-msgctxt "Operator"
-msgid "Toggle Meta"
-msgstr "Meta-nı dəyiş"
 
 
 msgid "Custom Proxy"
@@ -135555,6 +135500,11 @@ msgstr "Bütün hərəkət yollarını yenilə"
 
 
 msgctxt "Operator"
+msgid "Set Attribute..."
+msgstr "Atribut təyin et..."
+
+
+msgctxt "Operator"
 msgid "Sort Elements"
 msgstr "Elementləri çeşidlə"
 
@@ -135732,11 +135682,6 @@ msgstr "Növü çevir"
 msgctxt "Operator"
 msgid "Set Resolution"
 msgstr "Ayırdetməni ayarla"
-
-
-msgctxt "Operator"
-msgid "Set Attribute..."
-msgstr "Atribut təyin et..."
 
 
 msgctxt "Operator"
@@ -136259,16 +136204,6 @@ msgstr "Yalnız doldurmalar"
 
 
 msgctxt "Operator"
-msgid "Delete Segment"
-msgstr "Seqmenti sil"
-
-
-msgctxt "Operator"
-msgid "Delete Point"
-msgstr "Nöqtəni sil"
-
-
-msgctxt "Operator"
 msgid "Copyright ©"
 msgstr "Müəllif hüququ ©"
 
@@ -136636,11 +136571,6 @@ msgstr "Kənarları sil"
 
 
 msgctxt "Operator"
-msgid "Bridge Faces"
-msgstr "Üzləri körpüylə birləşdir"
-
-
-msgctxt "Operator"
 msgid "Delete Faces"
 msgstr "Üzləri sil"
 
@@ -136750,11 +136680,6 @@ msgstr "Kamera fokus uzunluğu: %.1fmm"
 
 msgid "Camera Focal Length: %.1f°"
 msgstr "Kamera fokus uzunluğu: %.1f°"
-
-
-msgctxt "Operator"
-msgid "DOF Distance (Pick)"
-msgstr "DOF məsafəsi (Seçim)"
 
 
 msgctxt "Operator"
@@ -137020,13 +136945,13 @@ msgstr "Aktivi çoxalt..."
 
 
 msgctxt "Operator"
-msgid "Delete Asset"
-msgstr "Aktivi sil"
+msgid "Save As Asset..."
+msgstr "Aktiv kimi saxla..."
 
 
 msgctxt "Operator"
-msgid "Save As Asset..."
-msgstr "Aktiv kimi saxla..."
+msgid "Delete Asset"
+msgstr "Aktivi sil"
 
 
 msgid "UV Map Needed"
@@ -138710,14 +138635,6 @@ msgstr "Oxumaq mümkün deyil"
 
 msgid "Unable to open"
 msgstr "Açmaq mümkün deyil"
-
-
-msgid "Data-block '%s' had an invalid embedded node group, which has not been read"
-msgstr "'%s' məlumat bloku yanlış daxil edilmiş düyün qrupuna malik idi, o oxunmadı"
-
-
-msgid "Scene '%s' had an invalid root collection, which has not been read"
-msgstr "'%s' səhnəsinin kök kolleksiyası yanlış idi və oxunmadı"
 
 
 msgid "Library '%s', '%s' had multiple instances, save and reload!"
@@ -144415,6 +144332,10 @@ msgid "Modifier is disabled"
 msgstr "Modifikator söndürülüb"
 
 
+msgid "No frames to bake"
+msgstr "Bişiriləcək kadr yoxdur"
+
+
 msgid "Modifiers cannot be added to object '%s'"
 msgstr "'%s' obyektinə modifikatorlar əlavə edilə bilməz"
 
@@ -144989,10 +144910,6 @@ msgstr "\"%s\" həcmi yüklənə bilmədi: %s"
 
 msgid "Volume \"%s\" contains points, only voxel grids are supported"
 msgstr "Həcm \"%s\" nöqtələr ehtiva edir, yalnız voksel şəbəkələri dəstəklənir"
-
-
-msgid "No frames to bake"
-msgstr "Bişiriləcək kadr yoxdur"
 
 
 msgid "Bake failed: no Dynamic Paint modifier found"
@@ -151860,10 +151777,6 @@ msgid "Mesh '%s', Attribute '%s' (domain %d, type %d) cannot be converted to USD
 msgstr "Mesh '%s', Atribut '%s' (domen %d, növ %d) USD-yə çevrilə bilməz"
 
 
-msgid "USD export: Simple subdivision not supported, exporting subdivided mesh"
-msgstr "USD ixracı: Sadə alt bölmə dəstəklənmir, alt bölünmüş mesh ixrac edilir"
-
-
 msgid "Instances number '%d' does not match transforms size '%d'"
 msgstr "Nüsxələrin sayı '%d' transformasiyaların ölçüsü '%d' ilə uyğun gəlmir"
 
@@ -155660,10 +155573,6 @@ msgstr "Parıltının parlaqlığını tənzimləyir"
 
 msgid "Adjusts the saturation of the glare"
 msgstr "Parıltının doyma dərəcəsini tənzimləyir"
-
-
-msgid "Tints the glare. Consider desaturating the glare to more accurate tinting"
-msgstr "Parıltını rənglədir. Daha dəqiq rəngləmə üçün parıltını solğunlaşdırmağı nəzərdən keçirin"
 
 
 msgid "The size of the glare relative to the image. 1 means the glare covers the entire image, 0.5 means the glare covers half the image, and so on"
@@ -161015,12 +160924,20 @@ msgid "Amount of anisotropy for reflection. Higher values give elongated highlig
 msgstr "Əks olunma üçün anizotropiya miqdarı. Yüksək dəyərlər tangens istiqaməti boyunca uzanmış parlaqlıqlar verir"
 
 
-msgid "Thin Wall"
-msgstr "Nazik divar"
+msgid "Transmission Weight"
+msgstr "Ötürmə çəkisi"
 
 
-msgid "Diffuse Roughness"
-msgstr "Diffuz kələ-kötürlük"
+msgid "Transmission Depth"
+msgstr "Ötürmə dərinliyi"
+
+
+msgid "Transmission Dispersion Scale"
+msgstr "Ötürmə dispersiyası miqyası"
+
+
+msgid "Transmission Dispersion Abbe Number"
+msgstr "Ötürmə dispersiyası Abbe ədədi"
 
 
 msgid "Subsurface Weight"
@@ -161029,6 +160946,42 @@ msgstr "Yeraltı çəkisi"
 
 msgid "Subsurface Radius"
 msgstr "Yeraltı radiusu"
+
+
+msgid "Coat Weight"
+msgstr "Örtük çəkisi"
+
+
+msgid "Coat Roughness"
+msgstr "Örtük kələ-kötürlüyü"
+
+
+msgid "Coat IOR"
+msgstr "Örtük IOR"
+
+
+msgid "Emission Color"
+msgstr "Emissiya rəngi"
+
+
+msgid "Abbe number of the base dielectric medium. Smaller number gives stronger dispersion"
+msgstr "Əsas dielektrik mühitin Abbe ədədi. Kiçik ədəd daha güclü dispersiya verir"
+
+
+msgid "Color of light emission from the surface"
+msgstr "Səthdən işıq emissiyasının rəngi"
+
+
+msgid "Subsurface"
+msgstr "Səth altı"
+
+
+msgid "Thin Wall"
+msgstr "Nazik divar"
+
+
+msgid "Diffuse Roughness"
+msgstr "Diffuz kələ-kötürlük"
 
 
 msgid "Subsurface Scale"
@@ -161047,30 +161000,6 @@ msgid "Anisotropic Rotation"
 msgstr "Anizotropik fırlanma"
 
 
-msgid "Transmission Weight"
-msgstr "Ötürmə çəkisi"
-
-
-msgid "Transmission Dispersion Scale"
-msgstr "Ötürmə dispersiyası miqyası"
-
-
-msgid "Transmission Dispersion Abbe Number"
-msgstr "Ötürmə dispersiyası Abbe ədədi"
-
-
-msgid "Coat Weight"
-msgstr "Örtük çəkisi"
-
-
-msgid "Coat Roughness"
-msgstr "Örtük kələ-kötürlüyü"
-
-
-msgid "Coat IOR"
-msgstr "Örtük IOR"
-
-
 msgid "Coat Normal"
 msgstr "Örtük normalı"
 
@@ -161081,10 +161010,6 @@ msgstr "Parıltı çəkisi"
 
 msgid "Sheen Roughness"
 msgstr "Sheen pürüzlülüyü"
-
-
-msgid "Emission Color"
-msgstr "Emissiya rəngi"
 
 
 msgctxt "NodeTree"
@@ -161179,10 +161104,6 @@ msgid "Linearly scales the amount of dispersion"
 msgstr "Dispersiyanın miqdarını xətti olaraq miqyaslayır"
 
 
-msgid "Abbe number of the base dielectric medium. Smaller number gives stronger dispersion"
-msgstr "Əsas dielektrik mühitin Abbe ədədi. Kiçik ədəd daha güclü dispersiya verir"
-
-
 msgid "Controls the intensity of the coat layer, both the reflection and the tinting. Typically should be zero or one for physically-based materials"
 msgstr "Örtük qatının intensivliyini (həm əks olunma, həm də rənglənmə) idarə edir. Fiziki əsaslı materiallar üçün adətən sıfır və ya bir olmalıdır"
 
@@ -161211,20 +161132,12 @@ msgid "Color of the sheen reflection"
 msgstr "Sheen əksinin rəngi"
 
 
-msgid "Color of light emission from the surface"
-msgstr "Səthdən işıq emissiyasının rəngi"
-
-
 msgid "Strength of the emitted light. A value of 1.0 ensures that the object in the image has the exact same color as the Emission Color"
 msgstr "Yayılan işığın gücü. 1.0 dəyəri şəkildəki obyektin Emissiya Rəngi ilə tam eyni rəngə malik olmasını təmin edir"
 
 
 msgid "IOR Level"
 msgstr "IOR səviyyəsi"
-
-
-msgid "Subsurface"
-msgstr "Səth altı"
 
 
 msgid "Sheen"
@@ -161504,10 +161417,6 @@ msgstr "Parlaq dərinlik"
 
 msgid "Transparent Depth"
 msgstr "Şəffaf dərinlik"
-
-
-msgid "Transmission Depth"
-msgstr "Ötürmə dərinliyi"
 
 
 msgid "Portal Depth"
@@ -164407,6 +164316,10 @@ msgstr "Ekran fəzasında [0, 1] diapazonunda 2D koordinatlar"
 
 msgid "Input 3D coordinates in world space"
 msgstr "3D koordinatlarını dünya fəzasında daxil edir"
+
+
+msgid "Tints the glare. Consider desaturating the glare to more accurate tinting"
+msgstr "Parıltını rənglədir. Daha dəqiq rəngləmə üçün parıltını solğunlaşdırmağı nəzərdən keçirin"
 
 
 msgid "Chromatic Aberration"
@@ -167753,6 +167666,242 @@ msgid "Distance from the ground plane"
 msgstr "Zəmin müstəvisindən məsafə"
 
 
+# BFA - Bforartists strings Blender has no entry for (#5701). Keep this section at the end
+# BFA - of the file; on a merge conflict here keep both sides, Blender's entries first.
+
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "Redaktor regionlarını göstər və ya gizlət (alət çubuğu, yan panel, kanallar)"
+
+# BFA - reworded, Blender: "Change Path/Files..."
+msgctxt "Operator"
+msgid "Change Path/Files"
+msgstr "Yolu/faylları dəyişdir"
+
+# BFA - reworded, Blender: "Pick DOF Distance"
+msgctxt "Operator"
+msgid "DOF Distance (Pick)"
+msgstr "DOF məsafəsi (Seçim)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_view3d.py
+msgctxt "Operator"
+msgid "Delete Segment"
+msgstr "Seqmenti sil"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_nla.py
+msgctxt "Operator"
+msgid "Linked Duplicate"
+msgstr "Bağlı çoxalt"
+
+# BFA - reworded, Blender: "Export Keying Set to a Python script"
+msgid "Export Keying Set\nExport Keying Set to a Python script\nImport goes across Text Editor. Open, then run the Python file"
+msgstr "Açar dəstini Python skriptinə ixrac et"
+
+# BFA - reworded, Blender: "Mark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgid "Clear Useless Actions\nMark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgstr "Fayl saxlanılıdıqdan və \"eylem kitabxanalarını\" qoruyaraq yenidən yükləndikdən sonra silinmək üçün F-əyrisi olmayan eylemləri işarələyir"
+
+# BFA - reworded, Blender: "Connect active node to the active output node of the node tree"
+msgid "Connect active node to the active output node of the node tree. \nOnly works under mouse cursor"
+msgstr "Aktiv düyünü düyün ağacının aktiv çıxış düyününə birləşdirir"
+
+# BFA - reworded, Blender: "Execute the current console line as a Python expression"
+msgid "Console Execute\nExecute the current console line as a Python expression"
+msgstr "Cari konsol sətrini Python ifadəsi kimi icra edir"
+
+# BFA - reworded, Blender: "Evaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgid "Console Autocomplete\nEvaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgstr "Ad fəzasını kursora qədər qiymətləndirir və seçimlərin siyahısını verir, yalnız bir variant varsa adı tamamlayır"
+
+# BFA - reworded, Blender: "Print a message when the terminal initializes"
+msgid "Console Banner\nPrint a message when the terminal initializes"
+msgstr "Terminal işə salındıqda mesaj çap edir"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr "Bu konsol üçün cari dili təyin et"
+
+# BFA - reworded, Blender: "Fill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgid "Fill Range by Selection\nFill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgstr "Diapazon Min/Maks xanalarını seçilmiş şəbəkə obyektləri ilə mənbə obyekt (istifadəçinin təyin etdiyi obyekt və ya aktiv kamera) arasındakı min/maks məsafə ilə doldurur"
+
+# BFA - reworded, Blender: "Edit image in an external application"
+msgid "Image Edit Externally\nEdit image in an external application"
+msgstr "Şəkli xarici tətbiqdə redaktə edir"
+
+# BFA - reworded, Blender: "Edit a snapshot of the 3D Viewport in an external image editor"
+msgid "Project Edit\nEdit a snapshot of the 3D Viewport in an external image editor"
+msgstr "3D Görünüş sahəsinin anlıq görüntüsünü xarici şəkil redaktorunda redaktə edir"
+
+# BFA - reworded, Blender: "Project edited image back onto the object"
+msgid "Project Apply\nProject edited image back onto the object"
+msgstr "Redaktə edilmiş şəkli obyektə geri proyeksiya et"
+
+# BFA - reworded, Blender: "Sets a Subdivision Surface level (1 to 5)"
+msgid "Subdivision Set\nSets a Subdivision Surface Level (1 to 5)"
+msgstr "Bölünmə səthi səviyyəsini təyin et (1-dən 5-ə)"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "Render olunmuş kadrları/filmləri xarici pleyerdən oynadır"
+
+# BFA - reworded, Blender: "Deinterlace all selected movie sources"
+msgid "Deinterlace Movies\nDeinterlace all selected movie sources"
+msgstr "Seçilmiş bütün film mənbələrinin interlace-ni aradan qaldır"
+
+# BFA - reworded, Blender: "Follow UVs from active quads along continuous face loops"
+msgid "Follow Active Quads\nFollow UVs from active quads along continuous face loops"
+msgstr "Davamlı üz döngüləri boyunca aktiv dördbucaqlılardan UV-ləri izləyir"
+
+# BFA - reworded, Blender: "Pack each face's UVs into the UV bounds"
+msgid "Lightmap Pack\nPack each face's UV's into the UV bounds"
+msgstr "Hər üzün UV-lərini UV sərhədlərinə yığır."
+
+# BFA - reworded, Blender: "Extrude each individual face separately along local normals"
+msgid "Extrude Individual\nExtrude each individual face separately along local normals"
+msgstr "Hər bir üzü yerli normallar boyunca ayrı-ayrılıqda ekstruziya edir"
+
+# BFA - reworded, Blender: "Open online reference docs in a web browser"
+msgid "View Documentation\nOpen online reference docs in a web browser"
+msgstr "Onlayn istinad sənədlərini veb brauzerdə açır"
+
+# BFA - reworded, Blender: "F-Curve visibility in Graph Editor"
+msgid "Visibility\nF-Curve visibility in Graph Editor"
+msgstr "Qrafik redaktorunda F-əyrinin görünürlüyü"
+
+# BFA - reworded, Blender: "Grease Pencil layer is visible in the viewport"
+msgid "Visibility\nGrease Pencil layer is visible in the viewport"
+msgstr "Grease Pencil təbəqəsi görünüş sahəsində görünür"
+
+# BFA - reworded, Blender: "Toggle visibility of Channels in Graph Editor for editing"
+msgid "Visibility\nToggle visibility of Channels in Graph Editor for editing"
+msgstr "Redaktə üçün Qrafik redaktorunda kanalların görünməsini dəyişir"
+
+# BFA - reworded, Blender: "Enable F-Curve modifiers"
+msgid "Enable F-Curve modifiers\nEnables or disables existing F-Curve modifiers"
+msgstr "F-əyri modifikatorlarını aktivləşdir"
+
+# BFA - reworded, Blender: "Make channels grouped under this channel visible"
+msgid "Expand\nMake channels grouped under this channel visible"
+msgstr "Bu kanal altında qruplaşdırılmış kanalları görünən edir"
+
+# BFA - reworded, Blender: "NLA Track is the only one evaluated in this animation data-block, with all others muted"
+msgid "Solo\nNLA Track is the only one evaluated in this animation data, with all others muted"
+msgstr "Bu animasiya məlumat blokunda digərləri səssizləşdirilmiş halda yalnız NLA Track qiymətləndirilir"
+
+# BFA - reworded, Blender: "Does F-Curve contribute to result"
+msgid "Mute Channel\nDoes F-Curve contribute to result"
+msgstr "F-əyri nəticəyə töhfə verirmi"
+
+# BFA - reworded, Blender: "Temporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgid "Mute\nTemporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgstr "NLA steki qiymətləndirməsini müvəqqəti söndürür (yəni yalnız aktiv hərəkət qiymətləndirilir)"
+
+# BFA - reworded, Blender: "Do channels contribute to result (toggle channel muting)"
+msgid "Mute Channel\nDo channels contribute to result (toggle channel muting)"
+msgstr "Kanallar nəticəyə töhfə verirmi (kanal səssizləşdirməsini dəyişir)"
+
+# BFA - reworded, Blender: "Display action without any time remapping (when unpinned)"
+msgid "Pin\nDisplay action without any time remapping (when unpinned)"
+msgstr "Vaxt yenidən xəritələnməsi olmadan hərəkəti göstərir (bərkidilmədikdə)"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "Seçilmiş obyektləri aktiv obyektə birləşdir"
+
+# BFA - reworded, Blender: "Set easing type for the F-Curve segments starting from the selected keyframes"
+msgid "Easing Mode\nSet easing type for the F-Curve segments starting from the selected keyframes"
+msgstr "Seçilmiş açar kadrlardan başlayaraq F-əyrisi seqmentləri üçün yumşaltma növünü təyin edir"
+
+# BFA - reworded, Blender: "Set type of keyframe for the selected keyframes"
+msgid "Keyframe Type\nSet type of keyframe for the selected keyframes"
+msgstr "Seçilmiş açar kadrlar üçün açar kadr növünü təyin edir"
+
+# BFA - reworded, Blender: "Hide unselected rather than selected curves"
+msgid "Unselected\nHide unselected rather than selected curves"
+msgstr "Seçilmiş əyrilər əvəzinə seçilməmiş əyriləri gizlədir"
+
+# BFA - reworded, Blender: "Transparent scene display. Allow selecting through items"
+msgid "Transparent scene display. Allow selecting through items\nAlternative shortcut: Alt Y"
+msgstr "Şəffaf səhnə göstərilməsi. Elementlər arasından seçimə icazə verir"
+
+# BFA - reworded, Blender: "Color strength for new strokes (affect alpha factor of color)"
+msgid "Color strength for new strokes (affect alpha factor of color)\nHotkey in the default keymap: C"
+msgstr "Yeni cizgilər üçün rəng gücü (rəngin alfa əmsalına təsir edir)"
+
+# BFA - reworded, Blender: "Vertex weight when brush is applied"
+msgid "Vertex weight when brush is applied\nHotkey in the default keymap: V"
+msgstr "Fırça tətbiq edildikdə təpə çəkisi"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "Tətbiq edildikdə fırçanın təsirinin nə qədər güclü olduğu"
+
+# BFA - reworded, Blender: "Show the parallax correction volume in the 3D view"
+msgid "Show the parallax correction volume in the 3D view\nThe Parallax checkbox turns active when Custom Parallax is activated"
+msgstr "3D görünüşdə paralaks düzəliş həcmini göstərir"
+
+# BFA - reworded, Blender: "The node group is used as a tool"
+msgid "The node group is used as a tool\nOnly relevant for marked nodegroups as assets"
+msgstr "Düyün qrupu alət kimi istifadə olunur"
+
+# BFA - reworded, Blender: "The node group is used as a geometry modifier"
+msgid "The node group is used as a geometry modifier\nOnly relevant for marked nodegroups as assets"
+msgstr "Düyün qrupu həndəsə modifikatoru kimi istifadə olunur"
+
+# BFA - reworded, Blender: "Create a simple stroke with basic colors"
+msgid "Create a simple stroke with basic colors\nSwitch to Draw mode to draw grease pencil strokes"
+msgstr "Əsas rənglərlə sadə cizgi yaradır"
+
+# BFA - reworded, Blender: "Weight to assign in vertex groups"
+msgid "Weight to assign in vertex groups\nHotkey in default keymap: V"
+msgstr "Təpə qruplarına təyin ediləcək çəki"
+
+# BFA - reworded, Blender: "Maximum edge length for dynamic topology sculpting (in pixels)"
+msgid "Maximum edge length for dynamic topology sculpting (in pixels)\nHotkey in the default keymap: S"
+msgstr "Dinamik topologiya heykəltəraşlığı üçün maksimum kənar uzunluğu (piksellərlə)"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "Fırçanın piksellərlə radiusu"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "Fırça gücü"
+
+# BFA - reworded, Blender: "Partial overlay on top of the sequencer with a frame offset"
+msgid "Partial overlay on top of the sequencer with a frame offset\nHotkey in the default keymap: Shift o"
+msgstr "Kadr sürüşməsi olan ardıcıllıq redaktorunun üzərində qismən örtük"
+
+# BFA - reworded, Blender: "Show material color"
+msgid "Show material color\nExclusive to Eevee and Cycles, not Workspace"
+msgstr "Material rəngini göstər"
+
+# BFA - reworded, Blender: "Synchronize the visible timeline range with other time-based editors"
+msgid "Synchronize the visible timeline range with other time-based editors\nEach editor to sync needs to have Sync Visible Range on"
+msgstr "Görünən zaman qrafiki diapazonunu digər zaman əsaslı redaktorlarla sinxronlaşdırır"
+
+# BFA - reworded, Blender: "Display faces over the image"
+msgid "Display faces over the image\nDoes not work when Display Stretch is active"
+msgstr "Üzləri şəklin üzərində göstər"
+
+# BFA - reworded, Blender: "Show the grid over the image"
+msgid "Show the grid over the image\nRequires an image to be active and loaded"
+msgstr "Şəklin üzərindəki toru göstər"
+
+# BFA - reworded, Blender: "Number of subdivisions between grid lines"
+msgid "Number of subdivisions between grid lines\nJust active with a Unit System of None"
+msgstr "Tor xətləri arasındakı bölünmələrin sayı"
+
+# BFA - reworded, Blender: "Vertex Paint mix factor"
+msgid "Vertex Paint mix factor\nNot in wireframe or render shading mode"
+msgstr "Təpə boyama qarışdırma əmsalı"
+
+# BFA - reworded, Blender: "Refine tangential coefficients of distortion model during camera solving"
+msgid "Refine tangential coefficients of distortion model during camera solving\nActivates with camera lens distortion model Brown\nSee sidebar > Track > Camera > Lens Distortion "
+msgstr "Kamera həlli zamanı təhrif modelinin tangensial əmsallarını dəqiqləşdirir"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "Təmizlə"

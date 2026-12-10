@@ -186,7 +186,7 @@ static void mask_blend_read_data(BlendDataReader *reader, ID *id)
       }
     }
 
-    BLO_read_struct(reader, MaskSpline, &masklay.act_spline);
+    BLO_read_struct_multi_users(reader, MaskSpline, &masklay.act_spline);
     masklay.act_point = act_point_search;
   }
 
@@ -208,6 +208,7 @@ IDTypeInfo IDType_ID_MSK = {
     .init_data = nullptr,
     .copy_data = mask_copy_data,
     .free_data = mask_free_data,
+    .sanitize_data = nullptr,
     .make_local = nullptr,
     .foreach_id = mask_foreach_id,
     .foreach_cache = nullptr,
