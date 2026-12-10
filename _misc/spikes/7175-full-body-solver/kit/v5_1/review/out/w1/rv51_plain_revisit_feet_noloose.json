@@ -1,0 +1,130 @@
+{
+ "kind": "plain",
+ "K": 1.0,
+ "height_m": 1.8539999276399612,
+ "code": "<work>/kit/v5_1/review/code_noloose",
+ "V51_env": "(unset)",
+ "puppet_sha": "d74950351149b2bd",
+ "revisit": [
+  {
+   "case": "hand | 2 pins feet",
+   "path": "erratic",
+   "i": 20,
+   "j": 199,
+   "worst": [
+    [
+     "mixamorig:RightForeArm",
+     1.2
+    ],
+    [
+     "mixamorig:RightHand",
+     0.54
+    ],
+    [
+     "mixamorig:RightHand.tip",
+     0.01
+    ],
+    [
+     "mixamorig:LeftHand.tip",
+     0.0
+    ],
+    [
+     "mixamorig:LeftToe_End.tip",
+     0.0
+    ]
+   ],
+   "swivel": {
+    "Right elbow swivel deg": 1.82,
+    "Right knee swivel deg": 0.0,
+    "Left elbow swivel deg": 0.0,
+    "Left knee swivel deg": 0.0
+   },
+   "target_same_mm": 0.0,
+   "miss_i": 0.37,
+   "miss_j": 0.38,
+   "stage_i": 1,
+   "stage_j": 1
+  },
+  {
+   "case": "hand | 2 pins feet",
+   "path": "erratic",
+   "i": 20,
+   "j": 299,
+   "worst": [
+    [
+     "mixamorig:RightForeArm",
+     0.4
+    ],
+    [
+     "mixamorig:RightHand",
+     0.19
+    ],
+    [
+     "mixamorig:RightHand.tip",
+     0.01
+    ],
+    [
+     "mixamorig:LeftHand.tip",
+     0.0
+    ],
+    [
+     "mixamorig:LeftToe_End.tip",
+     0.0
+    ]
+   ],
+   "swivel": {
+    "Right elbow swivel deg": 0.59,
+    "Right knee swivel deg": 0.0,
+    "Left elbow swivel deg": 0.0,
+    "Left knee swivel deg": 0.0
+   },
+   "target_same_mm": 0.0,
+   "miss_i": 0.37,
+   "miss_j": 0.38,
+   "stage_i": 1,
+   "stage_j": 1
+  },
+  {
+   "case": "hand | 2 pins feet",
+   "path": "erratic",
+   "i": 20,
+   "j": 399,
+   "worst": [
+    [
+     "mixamorig:RightForeArm",
+     1.38
+    ],
+    [
+     "mixamorig:RightHand",
+     0.64
+    ],
+    [
+     "mixamorig:RightHand.tip",
+     0.01
+    ],
+    [
+     "mixamorig:LeftHand.tip",
+     0.0
+    ],
+    [
+     "mixamorig:LeftToe_End.tip",
+     0.0
+    ]
+   ],
+   "swivel": {
+    "Right elbow swivel deg": 2.07,
+    "Right knee swivel deg": 0.0,
+    "Left elbow swivel deg": 0.0,
+    "Left knee swivel deg": 0.0
+   },
+   "target_same_mm": 0.0,
+   "miss_i": 0.37,
+   "miss_j": 0.38,
+   "stage_i": 1,
+   "stage_j": 1
+  }
+ ],
+ "seconds": {
+  "revisit": 6.1
+ }
+}

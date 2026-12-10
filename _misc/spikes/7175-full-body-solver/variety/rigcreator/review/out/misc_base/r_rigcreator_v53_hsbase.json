@@ -1,0 +1,172 @@
+{
+ "kind": "rigcreator",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "tag": "hsbase"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v5_3/code"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "handstart": [
+  {
+   "variant": "limbs_only",
+   "press_clamp_loss_mm": 69.96,
+   "loss_worst": "hand_end_R",
+   "clamped_deg": [
+    [
+     "farm_L",
+     12.5
+    ],
+    [
+     "hand_L",
+     12.5
+    ],
+    [
+     "shin_L",
+     14.2
+    ],
+    [
+     "foot_L",
+     14.2
+    ],
+    [
+     "toe_L",
+     14.2
+    ],
+    [
+     "farm_R",
+     18.5
+    ],
+    [
+     "hand_R",
+     18.5
+    ],
+    [
+     "shin_R",
+     13.0
+    ],
+    [
+     "foot_R",
+     13.0
+    ],
+    [
+     "toe_R",
+     13.0
+    ]
+   ],
+   "drags": [
+    {
+     "dragged": "RightHandTip",
+     "cap_off": 0.0,
+     "unf": 36,
+     "gap_p95": 70.036,
+     "pops": 0,
+     "pop_max": 0.0,
+     "slip": 0.03,
+     "miss": 70.36,
+     "free": 50.2,
+     "free_worst": "Head"
+    },
+    {
+     "dragged": "Hips",
+     "cap_off": 64.5,
+     "unf": 29,
+     "gap_p95": 71.694,
+     "pops": 1,
+     "pop_max": 5.0,
+     "slip": 64.51,
+     "miss": 1.72,
+     "free": 208.4,
+     "free_worst": "RightLeg"
+    }
+   ],
+   "unwritten_controls_kept": {
+    "hips": true,
+    "shoulders": true
+   }
+  },
+  {
+   "variant": "with_hips_shoulders",
+   "press_clamp_loss_mm": 69.96,
+   "loss_worst": "hand_end_R",
+   "clamped_deg": [
+    [
+     "farm_L",
+     12.5
+    ],
+    [
+     "hand_L",
+     12.5
+    ],
+    [
+     "shin_L",
+     14.2
+    ],
+    [
+     "foot_L",
+     14.2
+    ],
+    [
+     "toe_L",
+     14.2
+    ],
+    [
+     "farm_R",
+     18.5
+    ],
+    [
+     "hand_R",
+     18.5
+    ],
+    [
+     "shin_R",
+     13.0
+    ],
+    [
+     "foot_R",
+     13.0
+    ],
+    [
+     "toe_R",
+     13.0
+    ]
+   ],
+   "drags": [
+    {
+     "dragged": "RightHandTip",
+     "cap_off": 0.0,
+     "unf": 42,
+     "gap_p95": 70.01,
+     "pops": 3,
+     "pop_max": 12.4,
+     "slip": 0.01,
+     "miss": 70.08,
+     "free": 7.6,
+     "free_worst": "HeadTop"
+    },
+    {
+     "dragged": "Hips",
+     "cap_off": 64.51,
+     "unf": 27,
+     "gap_p95": 78.062,
+     "pops": 0,
+     "pop_max": 0.0,
+     "slip": 64.51,
+     "miss": 1.62,
+     "free": 201.2,
+     "free_worst": "RightLeg"
+    }
+   ],
+   "unwritten_controls_kept": {
+    "hips": true,
+    "shoulders": true
+   }
+  }
+ ],
+ "seconds": {
+  "handstart": 3.7
+ }
+}

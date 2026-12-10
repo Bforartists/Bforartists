@@ -1,0 +1,130 @@
+{
+ "kind": "rigify",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "code": "<work>/kit/v5_1/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "d74950351149b2bd",
+ "revisit": [
+  {
+   "case": "hips | 1 pin L hand",
+   "path": "erratic",
+   "i": 20,
+   "j": 199,
+   "worst": [
+    [
+     "head_end",
+     0.03
+    ],
+    [
+     "head",
+     0.02
+    ],
+    [
+     "farm_L",
+     0.02
+    ],
+    [
+     "uarm_R",
+     0.01
+    ],
+    [
+     "hand_end_R",
+     0.01
+    ]
+   ],
+   "swivel": {
+    "Right elbow swivel deg": 0.01,
+    "Right knee swivel deg": 0.0,
+    "Left elbow swivel deg": 0.03,
+    "Left knee swivel deg": 0.0
+   },
+   "target_same_mm": 0.0,
+   "miss_i": 0.4,
+   "miss_j": 0.4,
+   "stage_i": 3,
+   "stage_j": 3
+  },
+  {
+   "case": "hips | 1 pin L hand",
+   "path": "erratic",
+   "i": 20,
+   "j": 299,
+   "worst": [
+    [
+     "head_end",
+     0.77
+    ],
+    [
+     "head",
+     0.4
+    ],
+    [
+     "uarm_L",
+     0.31
+    ],
+    [
+     "farm_L",
+     0.16
+    ],
+    [
+     "neck",
+     0.08
+    ]
+   ],
+   "swivel": {
+    "Right elbow swivel deg": 0.08,
+    "Right knee swivel deg": 0.0,
+    "Left elbow swivel deg": 0.05,
+    "Left knee swivel deg": 0.0
+   },
+   "target_same_mm": 0.0,
+   "miss_i": 0.4,
+   "miss_j": 0.4,
+   "stage_i": 3,
+   "stage_j": 3
+  },
+  {
+   "case": "hips | 1 pin L hand",
+   "path": "erratic",
+   "i": 20,
+   "j": 399,
+   "worst": [
+    [
+     "head_end",
+     0.29
+    ],
+    [
+     "head",
+     0.18
+    ],
+    [
+     "uarm_R",
+     0.15
+    ],
+    [
+     "farm_L",
+     0.11
+    ],
+    [
+     "clav_L",
+     0.08
+    ]
+   ],
+   "swivel": {
+    "Right elbow swivel deg": 0.07,
+    "Right knee swivel deg": 0.0,
+    "Left elbow swivel deg": 0.1,
+    "Left knee swivel deg": 0.0
+   },
+   "target_same_mm": 0.0,
+   "miss_i": 0.4,
+   "miss_j": 0.4,
+   "stage_i": 3,
+   "stage_j": 3
+  }
+ ],
+ "seconds": {
+  "revisit": 11.5
+ }
+}

@@ -1,0 +1,88 @@
+{
+ "kind": "mixamo",
+ "ver": "v53",
+ "code": "<work>/variety/mixamo/review/code_patch",
+ "K": 1.0,
+ "opt": {
+  "map": "<work>/variety/mixamo/review/../maps/mixamo_puppet.json",
+  "hp_el": "-60",
+  "hp_kn": "-50",
+  "hp_off": "10",
+  "tag": "hp10"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/variety/mixamo/review/code_patch"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "handpose": {
+  "mode": {
+   "arm_L": "fk",
+   "leg_L": "fk",
+   "arm_R": "fk",
+   "leg_R": "fk"
+  },
+  "read_vs_deform_heads_mm_max": 28.49,
+  "read_vs_joint_world_mm": 28.49,
+  "touch_mesh_mm": 35.5961,
+  "keys_added": 0,
+  "drags": [
+   {
+    "dragged": "RightHandTip",
+    "pops": 0,
+    "pops_in": 0,
+    "pop_max": 0.0,
+    "miss": 28.56,
+    "slip": 0.1,
+    "gap": 28.482,
+    "unf": 74,
+    "vx": {
+     "median": 0.03,
+     "p95": 0.369,
+     "max": 0.388,
+     "n": 74
+    }
+   },
+   {
+    "dragged": "Hips",
+    "pops": 2,
+    "pops_in": 2,
+    "pop_max": 8.8,
+    "miss": 1.25,
+    "slip": 0.1,
+    "gap": 28.6,
+    "unf": 38,
+    "vx": {
+     "median": 0.015,
+     "p95": 0.085,
+     "max": 0.14,
+     "n": 38
+    }
+   },
+   {
+    "dragged": "LeftFoot",
+    "pops": 0,
+    "pops_in": 0,
+    "pop_max": 0.0,
+    "miss": 0.32,
+    "slip": 0.08,
+    "gap": 28.592,
+    "unf": 49,
+    "vx": {
+     "median": 0.0,
+     "p95": 0.0,
+     "max": 0.0,
+     "n": 49
+    }
+   }
+  ],
+  "mode_after": {
+   "arm_L": "fk",
+   "leg_L": "fk",
+   "arm_R": "fk",
+   "leg_R": "fk"
+  }
+ },
+ "seconds": {
+  "handpose": 2.0
+ }
+}

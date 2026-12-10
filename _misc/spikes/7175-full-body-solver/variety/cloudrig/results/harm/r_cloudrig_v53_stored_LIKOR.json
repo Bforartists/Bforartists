@@ -1,0 +1,320 @@
+{
+ "kind": "cloudrig",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "tag": "stored_LIKOR",
+  "map": "<work>/variety/cloudrig/maps/cloudrig__biped_light__LIKOR.json",
+  "mode": "keep"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v5_3/code"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "toggle": [
+  {
+   "base": "hand | feet pinned, in reach",
+   "toggle": "PIN loc Hips",
+   "frames_after": 14,
+   "max_frame_mm": 0.18,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.02,
+   "pending_calls": 0
+  },
+  {
+   "base": "hand | feet pinned, in reach",
+   "toggle": "PIN both Hips",
+   "frames_after": 14,
+   "max_frame_mm": 0.38,
+   "solver_total_move_mm": 0.19,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.02,
+   "pending_calls": 0
+  },
+  {
+   "base": "hand | feet pinned, in reach",
+   "toggle": "PIN rot Spine2 (chest)",
+   "frames_after": 14,
+   "max_frame_mm": 0.18,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.02,
+   "pending_calls": 0
+  },
+  {
+   "base": "hand | feet pinned, in reach",
+   "toggle": "PIN loc LeftHand",
+   "frames_after": 14,
+   "max_frame_mm": 0.18,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.02,
+   "pending_calls": 0
+  },
+  {
+   "base": "hand | feet pinned, in reach",
+   "toggle": "PIN loc LeftForeArm (elbow)",
+   "frames_after": 14,
+   "max_frame_mm": 0.18,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.02,
+   "pending_calls": 0
+  },
+  {
+   "base": "hand | feet pinned, in reach",
+   "toggle": "PIN loc LeftLeg (knee)",
+   "frames_after": 14,
+   "max_frame_mm": 0.18,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.02,
+   "pending_calls": 0
+  },
+  {
+   "base": "hand | feet pinned, in reach",
+   "toggle": "LOCK stop Neck",
+   "frames_after": 14,
+   "max_frame_mm": 0.18,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.02,
+   "pending_calls": 0
+  },
+  {
+   "base": "hand | feet pinned, in reach",
+   "toggle": "LOCK rot Neck",
+   "frames_after": 14,
+   "max_frame_mm": 0.18,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.02,
+   "pending_calls": 0
+  },
+  {
+   "base": "hand | feet pinned, in reach",
+   "toggle": "LOCK Neck stop+rot",
+   "frames_after": 14,
+   "max_frame_mm": 0.18,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.02,
+   "pending_calls": 0
+  },
+  {
+   "base": "hand | feet pinned, in reach",
+   "toggle": "LOCK stop Spine1",
+   "frames_after": 14,
+   "max_frame_mm": 0.18,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.02,
+   "pending_calls": 0
+  },
+  {
+   "base": "hips | feet pinned",
+   "toggle": "PIN loc Hips",
+   "frames_after": 14,
+   "max_frame_mm": 0.01,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.01,
+   "pending_calls": 0
+  },
+  {
+   "base": "hips | feet pinned",
+   "toggle": "PIN both Hips",
+   "frames_after": 14,
+   "max_frame_mm": 0.01,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.01,
+   "pending_calls": 0
+  },
+  {
+   "base": "hips | feet pinned",
+   "toggle": "PIN rot Spine2 (chest)",
+   "frames_after": 14,
+   "max_frame_mm": 0.01,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.01,
+   "pending_calls": 0
+  },
+  {
+   "base": "hips | feet pinned",
+   "toggle": "PIN loc LeftHand",
+   "frames_after": 14,
+   "max_frame_mm": 0.0,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.01,
+   "pending_calls": 0
+  },
+  {
+   "base": "hips | feet pinned",
+   "toggle": "PIN loc LeftForeArm (elbow)",
+   "frames_after": 14,
+   "max_frame_mm": 0.01,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.01,
+   "pending_calls": 0
+  },
+  {
+   "base": "hips | feet pinned",
+   "toggle": "PIN loc LeftLeg (knee)",
+   "frames_after": 14,
+   "max_frame_mm": 0.56,
+   "solver_total_move_mm": 0.56,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.0,
+   "pending_calls": 0
+  },
+  {
+   "base": "hips | feet pinned",
+   "toggle": "LOCK stop Neck",
+   "frames_after": 14,
+   "max_frame_mm": 0.04,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.01,
+   "pending_calls": 0
+  },
+  {
+   "base": "hips | feet pinned",
+   "toggle": "LOCK rot Neck",
+   "frames_after": 14,
+   "max_frame_mm": 0.01,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.01,
+   "pending_calls": 0
+  },
+  {
+   "base": "hips | feet pinned",
+   "toggle": "LOCK Neck stop+rot",
+   "frames_after": 14,
+   "max_frame_mm": 0.01,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.01,
+   "pending_calls": 0
+  },
+  {
+   "base": "hips | feet pinned",
+   "toggle": "LOCK stop Spine1",
+   "frames_after": 14,
+   "max_frame_mm": 0.02,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.01,
+   "pending_calls": 0
+  },
+  {
+   "base": "head top | feet+hips",
+   "toggle": "PIN loc Hips",
+   "frames_after": 13,
+   "max_frame_mm": 0.67,
+   "solver_total_move_mm": 0.67,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.0,
+   "pending_calls": 0
+  },
+  {
+   "base": "head top | feet+hips",
+   "toggle": "PIN both Hips",
+   "frames_after": 14,
+   "max_frame_mm": 0.66,
+   "solver_total_move_mm": 0.65,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.03,
+   "pending_calls": 0
+  },
+  {
+   "base": "head top | feet+hips",
+   "toggle": "PIN rot Spine2 (chest)",
+   "frames_after": 14,
+   "max_frame_mm": 0.08,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.0,
+   "pending_calls": 0
+  },
+  {
+   "base": "head top | feet+hips",
+   "toggle": "PIN loc LeftHand",
+   "frames_after": 14,
+   "max_frame_mm": 0.09,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.08,
+   "pending_calls": 0
+  },
+  {
+   "base": "head top | feet+hips",
+   "toggle": "PIN loc LeftForeArm (elbow)",
+   "frames_after": 14,
+   "max_frame_mm": 0.01,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.0,
+   "pending_calls": 0
+  },
+  {
+   "base": "head top | feet+hips",
+   "toggle": "PIN loc LeftLeg (knee)",
+   "frames_after": 13,
+   "max_frame_mm": 0.04,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.0,
+   "pending_calls": 0
+  },
+  {
+   "base": "head top | feet+hips",
+   "toggle": "LOCK stop Neck",
+   "frames_after": 14,
+   "max_frame_mm": 0.02,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.01,
+   "pending_calls": 0
+  },
+  {
+   "base": "head top | feet+hips",
+   "toggle": "LOCK rot Neck",
+   "frames_after": 14,
+   "max_frame_mm": 0.02,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.01,
+   "pending_calls": 0
+  },
+  {
+   "base": "head top | feet+hips",
+   "toggle": "LOCK Neck stop+rot",
+   "frames_after": 14,
+   "max_frame_mm": 0.08,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.0,
+   "pending_calls": 0
+  },
+  {
+   "base": "head top | feet+hips",
+   "toggle": "LOCK stop Spine1",
+   "frames_after": 14,
+   "max_frame_mm": 0.03,
+   "solver_total_move_mm": 0.0,
+   "rig_total_move_mm": null,
+   "release_jump_mm": 0.03,
+   "pending_calls": 0
+  }
+ ],
+ "seconds": {
+  "toggle": 12.2
+ }
+}

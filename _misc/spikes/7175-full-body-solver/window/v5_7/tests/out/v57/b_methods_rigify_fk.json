@@ -1,0 +1,96 @@
+{
+ "scenario": "rigify_fk",
+ "cases": {
+  "before: animation alone": {
+   "slide_max_in_range": 308.5044090082139,
+   "pinned": [
+    "foot_L",
+    "foot_R"
+   ]
+  },
+  "IK": {
+   "not_possible": [
+    "foot_L: this limb is in FK at frame 1: switch it to IK to hold without baking",
+    "foot_R: this limb is in FK at frame 1: switch it to IK to hold without baking"
+   ]
+  },
+  "HOLDERS": {
+   "not_possible": [
+    "foot_L: no holder: a generated (Rigify) control rig: use the rig's IK or bake, or tick Allow on generated rigs",
+    "foot_R: no holder: a generated (Rigify) control rig: use the rig's IK or bake, or tick Allow on generated rigs"
+   ]
+  },
+  "HOLDERS ramp 4": {
+   "not_possible": [
+    "foot_L: no holder: a generated (Rigify) control rig: use the rig's IK or bake, or tick Allow on generated rigs",
+    "foot_R: no holder: a generated (Rigify) control rig: use the rig's IK or bake, or tick Allow on generated rigs"
+   ]
+  },
+  "BAKE": {
+   "used": {
+    "foot_L": "BAKE",
+    "foot_R": "BAKE"
+   },
+   "messages": [
+    "foot_L: baked (20 frames, step 1)",
+    "foot_R: baked (20 frames, step 1)"
+   ],
+   "keys_written": 1793,
+   "ms_total": 1518.5547000000952,
+   "slide_in_range_max_mm": 0.01275075230041582,
+   "slide_in_range_mean_mm": 0.009652536633848576,
+   "in_between_max_diff_to_puppet_solve_all_joints_mm": 0.0,
+   "in_between_max_diff_mid_joints_mm": 0.0,
+   "jump_at_range_end_mm": 11.414737795324598,
+   "jump_one_frame_before_end_mm": 0.0021727609959015493,
+   "jump_at_range_end_in_animation_alone_mm": 11.274958051715625,
+   "jump_first_frame_of_range_mm": 0.0020552700383965053,
+   "playback_identity_max_diff_mm": 0.0,
+   "removed_keys": {
+    "removed": 1793,
+    "restored": 10,
+    "curves_removed": 83
+   },
+   "removed_holders": {
+    "constraints": 0,
+    "empties": 0,
+    "curves": 0
+   },
+   "curves_differing_after_removal": 0,
+   "holder_objects_left": []
+  },
+  "AUTO": {
+   "used": {
+    "foot_L": "BAKE",
+    "foot_R": "BAKE"
+   },
+   "messages": [
+    "foot_L: baked (20 frames, step 1)",
+    "foot_R: baked (20 frames, step 1)"
+   ],
+   "keys_written": 1793,
+   "ms_total": 1520.5430000023625,
+   "slide_in_range_max_mm": 0.01275075230041582,
+   "slide_in_range_mean_mm": 0.009652536633848576,
+   "in_between_max_diff_to_puppet_solve_all_joints_mm": 0.0,
+   "in_between_max_diff_mid_joints_mm": 0.0,
+   "jump_at_range_end_mm": 11.414737795324598,
+   "jump_one_frame_before_end_mm": 0.0021727609959015493,
+   "jump_at_range_end_in_animation_alone_mm": 11.274958051715625,
+   "jump_first_frame_of_range_mm": 0.0020552700383965053,
+   "playback_identity_max_diff_mm": 0.0,
+   "removed_keys": {
+    "removed": 1793,
+    "restored": 10,
+    "curves_removed": 83
+   },
+   "removed_holders": {
+    "constraints": 0,
+    "empties": 0,
+    "curves": 0
+   },
+   "curves_differing_after_removal": 0,
+   "holder_objects_left": []
+  }
+ }
+}

@@ -1,0 +1,65 @@
+{
+ "kind": "plain",
+ "cases": {
+  "hips | auto>twist": {
+   "jump_first_frame_mm": 0.128,
+   "jump_settled_mm": 0.128,
+   "continue_max_step_mm": 54.68
+  },
+  "hips | auto>trackball": {
+   "jump_first_frame_mm": 0.128,
+   "jump_settled_mm": 0.128,
+   "continue_max_step_mm": 42.51
+  },
+  "hips | twist>auto": {
+   "jump_first_frame_mm": 0.004,
+   "jump_settled_mm": 0.004,
+   "continue_max_step_mm": 37.27
+  },
+  "hips | trackball>auto": {
+   "jump_first_frame_mm": 0.0,
+   "jump_settled_mm": 0.0,
+   "continue_max_step_mm": 80.12
+  },
+  "hips | twist>trackball": {
+   "jump_first_frame_mm": 0.0,
+   "jump_settled_mm": 0.0,
+   "continue_max_step_mm": 42.46
+  },
+  "hips | trackball>twist": {
+   "jump_first_frame_mm": 0.0,
+   "jump_settled_mm": 0.0,
+   "continue_max_step_mm": 61.17
+  },
+  "foot_L+foot_R | auto>twist": {
+   "jump_first_frame_mm": 0.017,
+   "jump_settled_mm": 0.017,
+   "continue_max_step_mm": 54.45
+  },
+  "foot_L+foot_R | auto>trackball": {
+   "jump_first_frame_mm": 0.017,
+   "jump_settled_mm": 0.017,
+   "continue_max_step_mm": 42.51
+  },
+  "foot_L+foot_R | twist>auto": {
+   "jump_first_frame_mm": 0.0,
+   "jump_settled_mm": 0.0,
+   "continue_max_step_mm": 37.78
+  },
+  "foot_L+foot_R | trackball>auto": {
+   "jump_first_frame_mm": 0.0,
+   "jump_settled_mm": 0.0,
+   "continue_max_step_mm": 79.4
+  },
+  "foot_L+foot_R | twist>trackball": {
+   "jump_first_frame_mm": 0.0,
+   "jump_settled_mm": 0.0,
+   "continue_max_step_mm": 42.46
+  },
+  "foot_L+foot_R | trackball>twist": {
+   "jump_first_frame_mm": 0.0,
+   "jump_settled_mm": 0.0,
+   "continue_max_step_mm": 61.17
+  }
+ }
+}

@@ -1,0 +1,53 @@
+{
+ "armature": "PLAIN ARMATURE C3",
+ "meshes": [
+  "PLAIN MESH C3"
+ ],
+ "nverts": 158,
+ "bones": [
+  {
+   "name": "arm1",
+   "parent": null,
+   "head": [
+    0.0,
+    0.0,
+    0.10000000149011612
+   ],
+   "tail": [
+    0.0,
+    0.20000000298023224,
+    0.446399986743927
+   ],
+   "length": 0.4,
+   "connect": false,
+   "kids": [
+    "arm2"
+   ],
+   "nweights": 85,
+   "rotmode": "QUATERNION"
+  },
+  {
+   "name": "arm2",
+   "parent": "arm1",
+   "head": [
+    0.0,
+    0.20000000298023224,
+    0.446399986743927
+   ],
+   "tail": [
+    0.0,
+    0.5759000182151794,
+    0.5831999778747559
+   ],
+   "length": 0.4,
+   "connect": true,
+   "kids": [],
+   "nweights": 85,
+   "rotmode": "QUATERNION",
+   "bend_deg": 40.01,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 12,
+   "overlap": 0.06
+  }
+ ]
+}

@@ -1,0 +1,80 @@
+{
+ "stage": "load",
+ "kind": "rigify",
+ "windows_in_background": 1,
+ "spaces_at_load": [
+  {
+   "screen": "Main",
+   "show_bones": true
+  }
+ ],
+ "armatures_hidden_at_load": {
+  "META BIPED Light": true,
+  "RIG BIPED Light": false
+ },
+ "objects_with_pins_property": [
+  [
+   "RIG BIPED Light",
+   490
+  ]
+ ],
+ "pins_property_content": {
+  "foot_L": {
+   "loc": [
+    4.592000022530556,
+    8.015999790281057,
+    0.08499997854232788
+   ],
+   "rot": null,
+   "stop": false,
+   "lrot": false
+  },
+  "foot_R": {
+   "loc": [
+    4.407999962568283,
+    8.015999779105186,
+    0.08499997854232788
+   ],
+   "rot": null,
+   "stop": false,
+   "lrot": false
+  },
+  "hips": {
+   "loc": null,
+   "rot": [
+    [
+     1.0,
+     0.0,
+     0.0
+    ],
+    [
+     0.0,
+     1.0000000834382625,
+     -8.123724000164145e-07
+    ],
+    [
+     0.0,
+     9.352161485232102e-07,
+     1.0000000881631306
+    ]
+   ],
+   "stop": false,
+   "lrot": false
+  },
+  "neck": {
+   "loc": null,
+   "rot": null,
+   "stop": true,
+   "lrot": true
+  }
+ },
+ "mode_at_load": null,
+ "pins_after_setup": [],
+ "undo_steps": [
+  {
+   "pins": [],
+   "pin_vs_rig_mm": {}
+  },
+  "RuntimeError('Operator bpy.ops.ed.undo.poll() failed, context is incorrect')"
+ ]
+}

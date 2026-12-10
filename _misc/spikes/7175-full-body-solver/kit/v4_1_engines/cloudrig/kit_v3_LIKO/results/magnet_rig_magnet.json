@@ -1,0 +1,217 @@
+{
+ "rows": {
+  "exact|rest|hand": {
+   "drift_with_magnet_mm": 0.0,
+   "bit_for_bit_the_stored_start": true,
+   "solver_alone_on_last_back_leg_mm": 1.1253538002685262,
+   "back_target_miss_with_magnet_mm_max": 0.0,
+   "back_target_miss_solver_alone_mm": 0.029618009815091564,
+   "pins_mm_max": 7.87237698604127e-06,
+   "trail": 2
+  },
+  "exact|rest|hips": {
+   "drift_with_magnet_mm": 0.0,
+   "bit_for_bit_the_stored_start": true,
+   "solver_alone_on_last_back_leg_mm": 25.610004242548815,
+   "back_target_miss_with_magnet_mm_max": 0.0,
+   "back_target_miss_solver_alone_mm": 4.008635893345308,
+   "pins_mm_max": 0.003255519947179971,
+   "trail": 2
+  },
+  "exact|rest|foot": {
+   "drift_with_magnet_mm": 0.0,
+   "bit_for_bit_the_stored_start": true,
+   "solver_alone_on_last_back_leg_mm": 27.787388647386486,
+   "back_target_miss_with_magnet_mm_max": 0.0,
+   "back_target_miss_solver_alone_mm": 0.9573935228429089,
+   "pins_mm_max": 0.0026588007442443213,
+   "trail": 2
+  },
+  "exact|rest|chest": {
+   "drift_with_magnet_mm": 0.0,
+   "bit_for_bit_the_stored_start": true,
+   "solver_alone_on_last_back_leg_mm": 30.68236125484593,
+   "back_target_miss_with_magnet_mm_max": 0.0,
+   "back_target_miss_solver_alone_mm": 8.643395630675755,
+   "pins_mm_max": 0.00294114603653588,
+   "trail": 2
+  },
+  "exact|crouch:0.4|hand": {
+   "drift_with_magnet_mm": 0.0,
+   "bit_for_bit_the_stored_start": true,
+   "solver_alone_on_last_back_leg_mm": 0.4854190424963546,
+   "back_target_miss_with_magnet_mm_max": 0.0,
+   "back_target_miss_solver_alone_mm": 0.024954742137815383,
+   "pins_mm_max": 6.595609898226188e-07,
+   "trail": 2
+  },
+  "exact|crouch:0.4|hips": {
+   "drift_with_magnet_mm": 0.0,
+   "bit_for_bit_the_stored_start": true,
+   "solver_alone_on_last_back_leg_mm": 0.3521558510872703,
+   "back_target_miss_with_magnet_mm_max": 0.0,
+   "back_target_miss_solver_alone_mm": 0.352149805013342,
+   "pins_mm_max": 0.0007425331393400312,
+   "trail": 2
+  },
+  "exact|crouch:0.4|foot": {
+   "drift_with_magnet_mm": 0.0,
+   "bit_for_bit_the_stored_start": true,
+   "solver_alone_on_last_back_leg_mm": 0.08510695954428193,
+   "back_target_miss_with_magnet_mm_max": 0.0,
+   "back_target_miss_solver_alone_mm": 0.0737775877548246,
+   "pins_mm_max": 8.004816519045038e-06,
+   "trail": 2
+  },
+  "exact|crouch:0.4|chest": {
+   "drift_with_magnet_mm": 0.0,
+   "bit_for_bit_the_stored_start": true,
+   "solver_alone_on_last_back_leg_mm": 8.051934362593851,
+   "back_target_miss_with_magnet_mm_max": 0.0,
+   "back_target_miss_solver_alone_mm": 8.050050019557391,
+   "pins_mm_max": 0.0004216205060959912,
+   "trail": 2
+  },
+  "exact|reach:0.4+crouch:0.3|hand": {
+   "drift_with_magnet_mm": 0.0,
+   "bit_for_bit_the_stored_start": true,
+   "solver_alone_on_last_back_leg_mm": 4.454956251435374,
+   "back_target_miss_with_magnet_mm_max": 0.0,
+   "back_target_miss_solver_alone_mm": 0.06452687539809701,
+   "pins_mm_max": 1.927163604785864e-06,
+   "trail": 2
+  },
+  "exact|reach:0.4+crouch:0.3|hips": {
+   "drift_with_magnet_mm": 0.0,
+   "bit_for_bit_the_stored_start": true,
+   "solver_alone_on_last_back_leg_mm": 0.4656308399650885,
+   "back_target_miss_with_magnet_mm_max": 0.0,
+   "back_target_miss_solver_alone_mm": 0.44589900497926954,
+   "pins_mm_max": 0.000901348034174787,
+   "trail": 2
+  },
+  "exact|reach:0.4+crouch:0.3|foot": {
+   "drift_with_magnet_mm": 0.0,
+   "bit_for_bit_the_stored_start": true,
+   "solver_alone_on_last_back_leg_mm": 0.10218726462315832,
+   "back_target_miss_with_magnet_mm_max": 0.0,
+   "back_target_miss_solver_alone_mm": 0.09019532625104028,
+   "pins_mm_max": 1.3904550399033602e-05,
+   "trail": 2
+  },
+  "exact|reach:0.4+crouch:0.3|chest": {
+   "drift_with_magnet_mm": 0.0,
+   "bit_for_bit_the_stored_start": true,
+   "solver_alone_on_last_back_leg_mm": 8.055076955487914,
+   "back_target_miss_with_magnet_mm_max": 0.0,
+   "back_target_miss_solver_alone_mm": 8.05276957864836,
+   "pins_mm_max": 0.0004814767959529165,
+   "trail": 2
+  },
+  "offpath|rest|3": {
+   "drift_mm": 0.0,
+   "back_target_miss_mm_max": 2.9999999999934523,
+   "pins_mm_max": 7.87237698604127e-06
+  },
+  "offpath|rest|10": {
+   "drift_mm": 0.0,
+   "back_target_miss_mm_max": 8.809946118888538,
+   "pins_mm_max": 1.3357699360187164e-05
+  },
+  "offpath|rest|15": {
+   "drift_mm": 0.0,
+   "back_target_miss_mm_max": 8.68253002411134,
+   "pins_mm_max": 3.483793685948246e-05
+  },
+  "offpath|rest|20": {
+   "drift_mm": 52.38572752065006,
+   "back_target_miss_mm_max": 4.849992503729463,
+   "pins_mm_max": 4.8516619019629475e-05
+  },
+  "offpath|rest|30": {
+   "drift_mm": 102.89278486173579,
+   "back_target_miss_mm_max": 0.08809193723928103,
+   "pins_mm_max": 3.470967483489193e-05
+  },
+  "offpath|crouch:0.4|3": {
+   "drift_mm": 0.0,
+   "back_target_miss_mm_max": 2.9999999999934523,
+   "pins_mm_max": 6.595609898226188e-07
+  },
+  "offpath|crouch:0.4|10": {
+   "drift_mm": 0.0,
+   "back_target_miss_mm_max": 8.807317190741546,
+   "pins_mm_max": 4.700208667292847e-06
+  },
+  "offpath|crouch:0.4|15": {
+   "drift_mm": 0.0,
+   "back_target_miss_mm_max": 8.673172836644943,
+   "pins_mm_max": 2.4044726112686046e-05
+  },
+  "offpath|crouch:0.4|20": {
+   "drift_mm": 52.466728579377296,
+   "back_target_miss_mm_max": 4.833487900074356,
+   "pins_mm_max": 3.0813407186635244e-05
+  },
+  "offpath|crouch:0.4|30": {
+   "drift_mm": 102.99211550690733,
+   "back_target_miss_mm_max": 0.06730807013462183,
+   "pins_mm_max": 1.633389595896211e-06
+  },
+  "tour|rest|hand|cap24": {
+   "after_100_returns_mm": 3.697044682825784,
+   "first_return_off_the_start": 27,
+   "trail_len": 24
+  },
+  "tour|rest|hand|cap100000": {
+   "after_100_returns_mm": 0.0,
+   "first_return_off_the_start": null,
+   "trail_len": 79
+  },
+  "tour|rest|chest|cap24": {
+   "after_100_returns_mm": 6.529172015698169,
+   "first_return_off_the_start": 27,
+   "trail_len": 24
+  },
+  "tour|rest|chest|cap100000": {
+   "after_100_returns_mm": 0.0,
+   "first_return_off_the_start": null,
+   "trail_len": 68
+  },
+  "tour|crouch:0.4|hand|cap24": {
+   "after_100_returns_mm": 2.573899002481552,
+   "first_return_off_the_start": 27,
+   "trail_len": 24
+  },
+  "tour|crouch:0.4|hand|cap100000": {
+   "after_100_returns_mm": 0.0,
+   "first_return_off_the_start": null,
+   "trail_len": 79
+  },
+  "tour|crouch:0.4|chest|cap24": {
+   "after_100_returns_mm": 5.371566877985785,
+   "first_return_off_the_start": 28,
+   "trail_len": 24
+  },
+  "tour|crouch:0.4|chest|cap100000": {
+   "after_100_returns_mm": 0.0,
+   "first_return_off_the_start": null,
+   "trail_len": 77
+  }
+ },
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rig_copy.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/puppet-round/v3_kit/code",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "rig_tests_py_sha256": "bbe5a33bc56a4c172068544000b3efd1aca71ac0d34b86325410745a6ea81fb9",
+  "map": "cloudrig__biped_light__LIKO.json",
+  "map_sha256": "956d77e5a96e0cc1de725b8c744e59f1dcab86d9dd75c3a7ab618b4a23df368d",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

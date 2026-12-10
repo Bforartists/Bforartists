@@ -1,0 +1,135 @@
+{
+ "kind": "plain",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "height_m": 1.8539999276399612,
+ "puppet_sha": "e6668f5d85fcf35c",
+ "solver_sha": "a3d03454cceae908",
+ "hipson": [
+  {
+   "where": "in reach",
+   "base": "feet pinned",
+   "kind": "loc",
+   "toggle_frame_mm": 0.0,
+   "joint": "mixamorig:Hips",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "in reach",
+   "base": "feet pinned",
+   "kind": "both",
+   "toggle_frame_mm": 0.0,
+   "joint": "mixamorig:Hips",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "in reach",
+   "base": "feet pinned",
+   "kind": "rot",
+   "toggle_frame_mm": 0.0,
+   "joint": "mixamorig:Hips",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "in reach",
+   "base": "nothing pinned",
+   "kind": "loc",
+   "toggle_frame_mm": 0.0,
+   "joint": "mixamorig:Hips",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "in reach",
+   "base": "nothing pinned",
+   "kind": "both",
+   "toggle_frame_mm": 0.0,
+   "joint": "mixamorig:Hips",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "in reach",
+   "base": "nothing pinned",
+   "kind": "rot",
+   "toggle_frame_mm": 0.0,
+   "joint": "mixamorig:Hips",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "feet pinned",
+   "kind": "loc",
+   "toggle_frame_mm": 0.0,
+   "joint": "mixamorig:Hips",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "feet pinned",
+   "kind": "both",
+   "toggle_frame_mm": 0.0,
+   "joint": "mixamorig:Hips",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "feet pinned",
+   "kind": "rot",
+   "toggle_frame_mm": 0.0,
+   "joint": "mixamorig:Hips",
+   "after": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "nothing pinned",
+   "kind": "loc",
+   "toggle_frame_mm": 0.0,
+   "joint": "mixamorig:Hips",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "nothing pinned",
+   "kind": "both",
+   "toggle_frame_mm": 0.0,
+   "joint": "mixamorig:Hips",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "nothing pinned",
+   "kind": "rot",
+   "toggle_frame_mm": 0.0,
+   "joint": "mixamorig:Hips",
+   "after": [
+    0.0
+   ]
+  }
+ ],
+ "seconds": {
+  "hips": 6.1
+ }
+}

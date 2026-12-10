@@ -1,0 +1,85 @@
+{
+ "subject": "T12",
+ "map": "T12",
+ "solver_section": {},
+ "skw": {},
+ "env": null,
+ "code": "<work>/kit/v5_3/code",
+ "tests": {
+  "fade": {
+   "rows": [
+    {
+     "wait_ms": 0,
+     "frames_after_toggle": 1,
+     "creep_shown_mm": 3.8,
+     "per_frame_max_mm": 3.8,
+     "pending_for_ms": 6.0,
+     "release_jump_mm": 286.6,
+     "pending_at_release": true,
+     "fading_left_at_release": null,
+     "mid_moved_total_mm": 289.4
+    },
+    {
+     "wait_ms": 50,
+     "frames_after_toggle": 3,
+     "creep_shown_mm": 13.8,
+     "per_frame_max_mm": 5.7,
+     "pending_for_ms": 66.0,
+     "release_jump_mm": 279.3,
+     "pending_at_release": true,
+     "fading_left_at_release": null,
+     "mid_moved_total_mm": 289.4
+    },
+    {
+     "wait_ms": 150,
+     "frames_after_toggle": 6,
+     "creep_shown_mm": 72.0,
+     "per_frame_max_mm": 34.9,
+     "pending_for_ms": 167.0,
+     "release_jump_mm": 217.5,
+     "pending_at_release": true,
+     "fading_left_at_release": null,
+     "mid_moved_total_mm": 289.4
+    },
+    {
+     "wait_ms": 300,
+     "frames_after_toggle": 10,
+     "creep_shown_mm": 175.0,
+     "per_frame_max_mm": 67.8,
+     "pending_for_ms": 292.0,
+     "release_jump_mm": 114.9,
+     "pending_at_release": true,
+     "fading_left_at_release": null,
+     "mid_moved_total_mm": 289.4
+    },
+    {
+     "wait_ms": 600,
+     "frames_after_toggle": 20,
+     "creep_shown_mm": 240.3,
+     "per_frame_max_mm": 67.8,
+     "pending_for_ms": 613.0,
+     "release_jump_mm": 55.9,
+     "pending_at_release": true,
+     "fading_left_at_release": null,
+     "mid_moved_total_mm": 289.3
+    },
+    {
+     "wait_ms": 1000,
+     "frames_after_toggle": 32,
+     "creep_shown_mm": 274.6,
+     "per_frame_max_mm": 67.8,
+     "pending_for_ms": 999.0,
+     "release_jump_mm": 17.8,
+     "pending_at_release": true,
+     "fading_left_at_release": null,
+     "mid_moved_total_mm": 289.3
+    }
+   ],
+   "pinned_vs_unpinned_solution_mm": 287.9,
+   "fade_rule": "x0.5 per solving call down to 1e-2, then x0.85 down to 1e-4 (puppet.py:66-69): 7 + 29 = 36 calls"
+  }
+ },
+ "seconds": {
+  "fade": 2.5
+ }
+}

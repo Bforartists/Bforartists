@@ -1,0 +1,6 @@
+exit 0 (p_plain) code=<work>/window/v5_7/review/code_patch/code
+exit 0 (p_rigify_readorg) code=<work>/window/v5_7/review/code_patch/code
+exit 0 pr_q6_plain
+exit 0 pr_q6_rigify
+exit 0 pr_q6h_plain
+exit 0 pr_q6h_rigify

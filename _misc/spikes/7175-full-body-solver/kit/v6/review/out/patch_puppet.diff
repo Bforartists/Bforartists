@@ -1,0 +1,10 @@
+--- kit_v6_snapshot/puppet.py	2026-12-09 17:54:41.020054200 -0500
++++ code_patch/puppet.py	2026-12-09 18:10:24.428620300 -0500
+@@ -393,6 +393,7 @@
+         if "limit_w" in sv: a.setdefault("limit_w", float(sv["limit_w"]))
+         if "limit_w_hinge" in sv: a.setdefault("limit_w_hinge", float(sv["limit_w_hinge"]))  # V6 (item 1)  # V6 (item 1): map: weight of the soft limit cost
+         if "soft_limits" in sv: a.setdefault("soft_limits", bool(sv["soft_limits"]))  # V6 (item 1): map: false = the V5.3 hard clamp for this rig
++        if "limit_mode" in sv: a.setdefault("limit_mode", str(sv["limit_mode"]))  # REVIEW PATCH (item 1): map: stops | hinge | soft (solve_puppet.LIMIT_MODE)
+         a["orient_joints"] = []      # the V5 solvers take every orientation hold from the session (a pin of kind rot or both; part pins listed in pins.orient are turned into pin_rot by DragSession), so a pin of kind loc holds the position only
+         if preset == "press_e+": return SP.PuppetSolver(S, preset="press_e", **a)  # V5
+         a["lam_min"] = LAM_MIN53  # V53: damping floor of the puppet preset (the old solver keeps 0.01)

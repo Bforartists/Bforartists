@@ -1,0 +1,57 @@
+[
+ {
+  "case": "hand_R hips pinned, released moving",
+  "pending_before_release": false,
+  "tight_before_release": false,
+  "release_moved_rig_mm": 11.735257836667273,
+  "remembered_vs_rig_mm": 0.0021407718999661737,
+  "next_drag_from_memory": true,
+  "next_drag_first_tiny_move_jump_mm": 0.5826951724867958,
+  "jump_joint": "hand_end_L",
+  "pin_on_dragged_joint_vs_rig_mm": 0.0008088845253065595
+ },
+ {
+  "case": "hand_R feet pinned, released after a jump",
+  "pending_before_release": true,
+  "tight_before_release": false,
+  "release_moved_rig_mm": 106.91271302438896,
+  "remembered_vs_rig_mm": 0.0012730199959997933,
+  "next_drag_from_memory": true,
+  "next_drag_first_tiny_move_jump_mm": 0.5838882899536387,
+  "jump_joint": "hand_end_L",
+  "pin_on_dragged_joint_vs_rig_mm": 0.0012727746424599717
+ },
+ {
+  "case": "head down, feet+hips pinned, released after a jump",
+  "pending_before_release": true,
+  "tight_before_release": false,
+  "release_moved_rig_mm": 22.231852269591492,
+  "remembered_vs_rig_mm": 0.0013740117130504258,
+  "next_drag_from_memory": true,
+  "next_drag_first_tiny_move_jump_mm": 0.6067081303246495,
+  "jump_joint": "hand_end_L",
+  "pin_on_dragged_joint_vs_rig_mm": 0.0009713587525552864
+ },
+ {
+  "case": "hand around pinned elbow, released after a jump",
+  "pending_before_release": true,
+  "tight_before_release": false,
+  "release_moved_rig_mm": 20.003602970615113,
+  "remembered_vs_rig_mm": 0.002934928803337826,
+  "next_drag_from_memory": true,
+  "next_drag_first_tiny_move_jump_mm": 0.5851243378670328,
+  "jump_joint": "hand_end_L",
+  "pin_on_dragged_joint_vs_rig_mm": 0.001753099244685753
+ },
+ {
+  "case": "hips feet pinned, released moving",
+  "pending_before_release": false,
+  "tight_before_release": false,
+  "release_moved_rig_mm": 1.3010755623165908,
+  "remembered_vs_rig_mm": 0.00793791917227632,
+  "next_drag_from_memory": true,
+  "next_drag_first_tiny_move_jump_mm": 0.5846343681545921,
+  "jump_joint": "hand_end_L",
+  "pin_on_dragged_joint_vs_rig_mm": 0.002149142903887154
+ }
+]

@@ -1,0 +1,131 @@
+{
+ "format": 2,
+ "engine": "plain",
+ "subject": "C2",
+ "note": "generated from the bones only (V5: translate.rotates, size.scale_m)",
+ "armature": "PLAIN ARMATURE C2",
+ "meshes": [
+  "PLAIN MESH C2"
+ ],
+ "joints": {
+  "tail1": {
+   "parent": null,
+   "bone": "tail1",
+   "end": "head",
+   "kind": "ball"
+  },
+  "tail2": {
+   "parent": "tail1",
+   "bone": "tail2",
+   "end": "head",
+   "kind": "ball"
+  },
+  "tail3": {
+   "parent": "tail2",
+   "bone": "tail3",
+   "end": "head",
+   "kind": "ball"
+  },
+  "tail4": {
+   "parent": "tail3",
+   "bone": "tail4",
+   "end": "head",
+   "kind": "ball"
+  },
+  "tail5": {
+   "parent": "tail4",
+   "bone": "tail5",
+   "end": "head",
+   "kind": "ball"
+  },
+  "tail6": {
+   "parent": "tail5",
+   "bone": "tail6",
+   "end": "head",
+   "kind": "ball"
+  },
+  "tail6.tip": {
+   "parent": "tail6",
+   "bone": "tail6",
+   "end": "tail",
+   "kind": "tip"
+  }
+ },
+ "frame": {
+  "up": [
+   0,
+   0,
+   1.0
+  ],
+  "forward": [
+   0,
+   -1.0,
+   0
+  ]
+ },
+ "size": {
+  "root": "tail1",
+  "ground": [
+   "tail6.tip"
+  ],
+  "ratio": 0.925,
+  "normalise": {
+   "height_m": 1.75,
+   "accept": [
+    0.0,
+    1000000000.0
+   ]
+  },
+  "scale_m": 0.48599998712539677
+ },
+ "mesh_follow": {
+  "tail1": "tail1",
+  "tail2": "tail2",
+  "tail3": "tail3",
+  "tail4": "tail4",
+  "tail5": "tail5",
+  "tail6": "tail6"
+ },
+ "fk": {
+  "tail2": {
+   "control": "tail2",
+   "gain": 1.0
+  },
+  "tail3": {
+   "control": "tail3",
+   "gain": 1.0
+  },
+  "tail4": {
+   "control": "tail4",
+   "gain": 1.0
+  },
+  "tail5": {
+   "control": "tail5",
+   "gain": 1.0
+  },
+  "tail6": {
+   "control": "tail6",
+   "gain": 1.0
+  }
+ },
+ "limbs": {},
+ "pins": {
+  "default": [],
+  "parts": {
+   "pin:tail6": [
+    "tail5",
+    "tail6",
+    "tail6.tip"
+   ]
+  },
+  "orient": []
+ },
+ "solver": {},
+ "scenarios": {},
+ "roles": {},
+ "translate": {
+  "control": "tail1",
+  "anchor": "tail1",
+  "rotates": true
+ }
+}

@@ -1,0 +1,482 @@
+{
+ "kind": "rigify",
+ "blender": "5.4.0 Alpha",
+ "puppet_py_sha": null,
+ "1_toggles_do_not_move": {
+  "joint_mm": 0.0,
+  "mesh_mm": 0.0,
+  "joint_deg": 0.04081260974566895,
+  "channel_abs": 0.0,
+  "n_toggles": 114,
+  "pins_left": 0,
+  "sample": [
+   "hips: PIN location ON",
+   "hips: PIN rotation ON",
+   "hips: LOCK stop ON",
+   "hips: LOCK rotation ON",
+   "hips: LOCK joint off",
+   "hips: PIN location off"
+  ]
+ },
+ "2_pins_across_three_drags": {
+  "rows": [
+   {
+    "drag": 1,
+    "mode": "keep",
+    "hand_target_miss_mm": 64.71548367281557,
+    "from_memory": false,
+    "pins_cap_vs_rig_mm": {
+     "hips": 0.6365883661996657,
+     "foot_L": 0.0035273066337364713,
+     "foot_R": 0.0030764927756459256
+    },
+    "hips_rot_cap_vs_rig_deg": 0.0,
+    "pin_stored_unchanged_mm": 0.0,
+    "hand_moved_mm": 387.1991268818236
+   },
+   {
+    "drag": 2,
+    "mode": "keep",
+    "hand_target_miss_mm": 247.5712728317836,
+    "from_memory": true,
+    "pins_cap_vs_rig_mm": {
+     "hips": 0.9409512426445473,
+     "foot_L": 0.004678045808807968,
+     "foot_R": 0.004431245226968954
+    },
+    "hips_rot_cap_vs_rig_deg": 0.0,
+    "pin_stored_unchanged_mm": 0.0,
+    "hand_moved_mm": 322.1467031423074
+   },
+   {
+    "drag": 3,
+    "mode": "keep",
+    "hand_target_miss_mm": 2.116807419209699,
+    "from_memory": true,
+    "pins_cap_vs_rig_mm": {
+     "hips": 0.941403148808583,
+     "foot_L": 0.0274584259274507,
+     "foot_R": 0.004373835306045803
+    },
+    "hips_rot_cap_vs_rig_deg": 0.0,
+    "pin_stored_unchanged_mm": 0.0,
+    "hand_moved_mm": 478.27240505190434
+   }
+  ],
+  "worst_pin_mm": 0.941403148808583,
+  "worst_rot_deg": 0.0
+ },
+ "2b_pin_placed_after_drag_held_mm": 0.1356943208770235,
+ "2c_lock_joint_toggle": {
+  "first_press": [
+   true,
+   true
+  ],
+  "after_stop_off": [
+   false,
+   true
+  ],
+  "press_with_one_on": [
+   true,
+   true
+  ],
+  "press_with_both_on_removes": true
+ },
+ "3_cancel_restores": {
+  "rows": [
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.04081260974566895,
+    "channel_abs": 0.0,
+    "mode": "keep",
+    "switch_start": "fk",
+    "start": "rest",
+    "switches_flipped_during_drag": 0
+   },
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.03670838667132498,
+    "channel_abs": 0.0,
+    "mode": "keep",
+    "switch_start": "fk",
+    "start": "posed",
+    "switches_flipped_during_drag": 0
+   },
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.04081260974566895,
+    "channel_abs": 0.0,
+    "mode": "fk",
+    "switch_start": "fk",
+    "start": "rest",
+    "switches_flipped_during_drag": 0
+   },
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.03670838667132498,
+    "channel_abs": 0.0,
+    "mode": "fk",
+    "switch_start": "fk",
+    "start": "posed",
+    "switches_flipped_during_drag": 0
+   },
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.04081260974566895,
+    "channel_abs": 0.0,
+    "mode": "ik",
+    "switch_start": "ik",
+    "start": "rest",
+    "switches_flipped_during_drag": 0
+   },
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.036897598902903235,
+    "channel_abs": 0.0,
+    "mode": "ik",
+    "switch_start": "ik",
+    "start": "posed",
+    "switches_flipped_during_drag": 0
+   },
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.04081260974566895,
+    "channel_abs": 0.0,
+    "mode": "fk",
+    "switch_start": "ik",
+    "start": "rest",
+    "switches_flipped_during_drag": 8
+   },
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.036897598902903235,
+    "channel_abs": 0.0,
+    "mode": "fk",
+    "switch_start": "ik",
+    "start": "posed",
+    "switches_flipped_during_drag": 0
+   },
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.04081260974566895,
+    "channel_abs": 0.0,
+    "mode": "ik",
+    "switch_start": "fk",
+    "start": "rest",
+    "switches_flipped_during_drag": 8
+   },
+   {
+    "joint_mm": 0.0,
+    "mesh_mm": 0.0,
+    "joint_deg": 0.03670838667132498,
+    "channel_abs": 0.0,
+    "mode": "ik",
+    "switch_start": "fk",
+    "start": "posed",
+    "switches_flipped_during_drag": 0
+   }
+  ],
+  "worst_channel_abs": 0.0,
+  "worst_joint_mm": 0.0,
+  "worst_mesh_mm": 0.0
+ },
+ "4_undo_rereads": {
+  "undo_ok": true,
+  "mem_existed_before_undo": true,
+  "state_after_undo_vs_after_drag1_mm": 0.0,
+  "state_after_undo_vs_after_drag2_mm": 299.2373554799208,
+  "get_pose_used_remembered_pose": false,
+  "pose_used_vs_rig_joints_mm": 1.408656431812472,
+  "stale_memory_vs_rig_mm": 299.2371682526888,
+  "handler_clears_memory": true,
+  "next_get_pose_from_memory": false,
+  "touch_after_undo": {
+   "joint_mm": 0.0,
+   "mesh_mm": 0.0,
+   "joint_deg": 0.03469092517757067,
+   "channel_abs": 0.0
+  }
+ },
+ "5_autokey": {
+  "keys_with_autokey_off": 0,
+  "action_created_with_off": false,
+  "keys_with_autokey_on": 147,
+  "keyed_channels_reported": 45
+ },
+ "6_switch_effects": {
+  "hips_pinned_vs_not_hand_drag_free_parts_mm": 130.60561021079056,
+  "neck_locked_vs_not_hips_drag_head_turn_deg": [
+   0.0,
+   "head orientation change caused by the lock"
+  ],
+  "head_turn_vs_start_deg_no_lock": 0.0,
+  "head_turn_vs_start_deg_neck_locked": 0.0
+ },
+ "8_switches_while_dragging": {
+  "hips PIN_LOC": {
+   "all_joints_max_jump_mm": 0.8191883728013762,
+   "toggled_joint_jump_mm": 0.0,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 0.02683136038057209,
+   "toggled_joint_turn_after_deg": 23.75082292221091,
+   "hand_miss_mm": 3.020932836600465,
+   "rounds_max": 4,
+   "pin_state_after": {
+    "hips": [
+     true,
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  "hips PIN_ROT": {
+   "all_joints_max_jump_mm": 0.8191883728013762,
+   "toggled_joint_jump_mm": 0.0,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 76.333291888299,
+   "toggled_joint_turn_after_deg": 0.0,
+   "hand_miss_mm": 1.4829872128881456,
+   "rounds_max": 4,
+   "pin_state_after": {
+    "hips": [
+     false,
+     true,
+     false,
+     false
+    ]
+   }
+  },
+  "chest LOCK_STOP": {
+   "all_joints_max_jump_mm": 0.8191883728013762,
+   "toggled_joint_jump_mm": 0.00095367431640625,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 0.0019405866379856712,
+   "toggled_joint_turn_after_deg": 0.0,
+   "hand_miss_mm": 74.15821228915124,
+   "rounds_max": 4,
+   "pin_state_after": {
+    "spine3": [
+     false,
+     false,
+     true,
+     false
+    ]
+   }
+  },
+  "neck LOCK_ROT": {
+   "all_joints_max_jump_mm": 0.8191883728013762,
+   "toggled_joint_jump_mm": 0.00095367431640625,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 69.401059925229,
+   "toggled_joint_turn_after_deg": 3.9615763332067355,
+   "hand_miss_mm": 1.533049140046538,
+   "rounds_max": 4,
+   "pin_state_after": {
+    "neck": [
+     false,
+     false,
+     false,
+     true
+    ]
+   }
+  },
+  "neck LOCK_JOINT": {
+   "all_joints_max_jump_mm": 0.8191883728013762,
+   "toggled_joint_jump_mm": 0.00095367431640625,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 68.17119794639234,
+   "toggled_joint_turn_after_deg": 3.8178800678739235,
+   "hand_miss_mm": 1.5340014944026474,
+   "rounds_max": 4,
+   "pin_state_after": {
+    "neck": [
+     false,
+     false,
+     true,
+     true
+    ]
+   }
+  },
+  "foot_L PIN_LOC": {
+   "all_joints_max_jump_mm": 0.8191883728013762,
+   "toggled_joint_jump_mm": 0.0,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 0.01409500642377448,
+   "toggled_joint_turn_after_deg": 6.157465530384854,
+   "hand_miss_mm": 2.1991976213323676,
+   "rounds_max": 4,
+   "pin_state_after": {
+    "foot_L": [
+     true,
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  "head PIN_LOC": {
+   "all_joints_max_jump_mm": 0.8191883728013762,
+   "toggled_joint_jump_mm": 0.0009546056389808655,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 0.014546892401969172,
+   "toggled_joint_turn_after_deg": 24.665012413845428,
+   "hand_miss_mm": 2.472568739851714,
+   "rounds_max": 4,
+   "pin_state_after": {
+    "head": [
+     true,
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  "hand_L PIN_LOC": {
+   "all_joints_max_jump_mm": 0.8191883728013762,
+   "toggled_joint_jump_mm": 0.00095367431640625,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 0.2743735046442989,
+   "toggled_joint_turn_after_deg": 13.924682004469782,
+   "hand_miss_mm": 28.204742504347713,
+   "rounds_max": 4,
+   "pin_state_after": {
+    "hand_L": [
+     true,
+     false,
+     false,
+     false
+    ]
+   }
+  },
+  "hips PIN_LOC pinned before the drag, switched OFF mid-drag": {
+   "all_joints_max_jump_mm": 0.8195916886459942,
+   "toggled_joint_jump_mm": 0.0015993604499100135,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 76.32864979226794,
+   "toggled_joint_turn_after_deg": 0.0,
+   "hand_miss_mm": 1.4827459888888679,
+   "rounds_max": 4,
+   "pin_state_after": {}
+  },
+  "hips CLEAR_JOINT mid-drag (hips pin + hips neck lock before)": {
+   "all_joints_max_jump_mm": 0.8201196265454269,
+   "toggled_joint_jump_mm": 0.0,
+   "toggled_joint_turn_deg": 0.0,
+   "toggled_joint_slip_after_mm": 76.33043036407453,
+   "toggled_joint_turn_after_deg": 0.0,
+   "hand_miss_mm": 1.4822051830993668,
+   "rounds_max": 4,
+   "pin_state_after": {}
+  }
+ },
+ "8_worst_toggled_joint_jump_mm": 0.0009546056389808655,
+ "8_worst_any_joint_jump_mm": 0.8201196265454269,
+ "9_pin_across_undo": {
+  "rig_hand_at_s0_vs_captured_mm": 314.4072054971515,
+  "undo_returned_to_start_mm": 0.0,
+  "pinned_hand_after_next_drag_vs_captured_mm": 0.48917732878154985
+ },
+ "10_out_and_back_joint_mm": {
+  "hand_R free": 0.20301663139215467,
+  "hand_R flick": 0.0021851423716334533,
+  "foot_R free": 2.60770320892334e-05,
+  "foot_R flick": 2.60770320892334e-05,
+  "head free": 0.0002384185791015625,
+  "head flick": 0.0011057587869004219,
+  "hand_R hips pinned": 0.2009050721341141,
+  "hand_R hips+head pinned": 0.20045511889481885,
+  "hips feet pinned": 0.0009914102690049458
+ },
+ "10_out_and_back_mesh_mm": {
+  "hand_R free": 0.47782555589987985,
+  "hand_R flick": 0.002419695777120433,
+  "foot_R free": 6.91941962428641e-05,
+  "foot_R flick": 6.91941962428641e-05,
+  "head free": 0.00035762786865234375,
+  "head flick": 0.0013841660160121758,
+  "hand_R hips pinned": 0.4756888056935402,
+  "hand_R hips+head pinned": 0.4752877384157476,
+  "hips feet pinned": 0.0010796981307959288
+ },
+ "10_worst_return_error_mm": 0.20301663139215467,
+ "10_detail": {
+  "hand_R free": {
+   "joint_mm": 0.20301663139215467,
+   "mesh_mm": 0.47782555589987985,
+   "joint_deg": 0.13101617744038388,
+   "channel_abs": 0.0009180123452097178,
+   "rounds_max": 4
+  },
+  "hand_R flick": {
+   "joint_mm": 0.0021851423716334533,
+   "mesh_mm": 0.002419695777120433,
+   "joint_deg": 0.04081260974566895,
+   "channel_abs": 2.0529771518340567e-06,
+   "rounds_max": 4
+  },
+  "foot_R free": {
+   "joint_mm": 2.60770320892334e-05,
+   "mesh_mm": 6.91941962428641e-05,
+   "joint_deg": 0.04081260974566895,
+   "channel_abs": 6.556510925292969e-07,
+   "rounds_max": 2
+  },
+  "foot_R flick": {
+   "joint_mm": 2.60770320892334e-05,
+   "mesh_mm": 6.91941962428641e-05,
+   "joint_deg": 0.04081260974566895,
+   "channel_abs": 5.960464477539063e-08,
+   "rounds_max": 2
+  },
+  "head free": {
+   "joint_mm": 0.0002384185791015625,
+   "mesh_mm": 0.00035762786865234375,
+   "joint_deg": 0.04081260974566895,
+   "channel_abs": 2.5033950805664062e-06,
+   "rounds_max": 4
+  },
+  "head flick": {
+   "joint_mm": 0.0011057587869004219,
+   "mesh_mm": 0.0013841660160121758,
+   "joint_deg": 0.04081260974566895,
+   "channel_abs": 4.3682126715793856e-07,
+   "rounds_max": 4
+  },
+  "hand_R hips pinned": {
+   "joint_mm": 0.2009050721341141,
+   "mesh_mm": 0.4756888056935402,
+   "joint_deg": 0.13101617744038388,
+   "channel_abs": 0.0009180124616250396,
+   "rounds_max": 4
+  },
+  "hand_R hips+head pinned": {
+   "joint_mm": 0.20045511889481885,
+   "mesh_mm": 0.4752877384157476,
+   "joint_deg": 0.13101617744038388,
+   "channel_abs": 0.0009180121123790741,
+   "rounds_max": 4
+  },
+  "hips feet pinned": {
+   "joint_mm": 0.0009914102690049458,
+   "mesh_mm": 0.0010796981307959288,
+   "joint_deg": 0.04081260974566895,
+   "channel_abs": 9.5367431640625e-07,
+   "rounds_max": 2
+  }
+ },
+ "7_step_ms_headless_pin_hips_hand_drag": {
+  "median": 22.622400007094257,
+  "worst": 41.845500003546476,
+  "n": 40
+ }
+}

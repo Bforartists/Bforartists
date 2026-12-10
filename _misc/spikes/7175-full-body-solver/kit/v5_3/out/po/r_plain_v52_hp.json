@@ -1,0 +1,136 @@
+{
+ "kind": "plain",
+ "ver": "v52",
+ "code": "<work>/kit/v5_2/code",
+ "K": 1.0,
+ "height_m": 1.8539999276399612,
+ "puppet_sha": "31f37eba15154cb8",
+ "solver_sha": "692d2b06a4920d99",
+ "hipson": [
+  {
+   "where": "in reach",
+   "base": "feet pinned",
+   "kind": "loc",
+   "toggle_frame_mm": 0.0,
+   "joint": "mixamorig:Hips",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "in reach",
+   "base": "feet pinned",
+   "kind": "both",
+   "toggle_frame_mm": 4.48,
+   "joint": "mixamorig:LeftLeg",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "in reach",
+   "base": "feet pinned",
+   "kind": "rot",
+   "toggle_frame_mm": 5.24,
+   "joint": "mixamorig:RightLeg",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "in reach",
+   "base": "nothing pinned",
+   "kind": "loc",
+   "toggle_frame_mm": 0.0,
+   "joint": "mixamorig:Hips",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "in reach",
+   "base": "nothing pinned",
+   "kind": "both",
+   "toggle_frame_mm": 0.94,
+   "joint": "mixamorig:Spine1",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "in reach",
+   "base": "nothing pinned",
+   "kind": "rot",
+   "toggle_frame_mm": 1.28,
+   "joint": "mixamorig:RightUpLeg",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "feet pinned",
+   "kind": "loc",
+   "toggle_frame_mm": 0.0,
+   "joint": "mixamorig:Hips",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "feet pinned",
+   "kind": "both",
+   "toggle_frame_mm": 15.61,
+   "joint": "mixamorig:LeftLeg",
+   "after": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "feet pinned",
+   "kind": "rot",
+   "toggle_frame_mm": 23.78,
+   "joint": "mixamorig:RightLeg",
+   "after": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "nothing pinned",
+   "kind": "loc",
+   "toggle_frame_mm": 0.0,
+   "joint": "mixamorig:Hips",
+   "after": [
+    0.0
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "nothing pinned",
+   "kind": "both",
+   "toggle_frame_mm": 3.24,
+   "joint": "mixamorig:Spine1",
+   "after": [
+    0.47
+   ]
+  },
+  {
+   "where": "out of reach",
+   "base": "nothing pinned",
+   "kind": "rot",
+   "toggle_frame_mm": 4.98,
+   "joint": "mixamorig:RightUpLeg",
+   "after": [
+    0.41
+   ]
+  }
+ ],
+ "seconds": {
+  "hips": 11.7
+ }
+}

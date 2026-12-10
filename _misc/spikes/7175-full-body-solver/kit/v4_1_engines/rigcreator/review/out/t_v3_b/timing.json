@@ -1,0 +1,512 @@
+{
+ "rows": [
+  {
+   "rep": 0,
+   "start": "rest",
+   "role": "hand",
+   "solve": 3.7981500063324347,
+   "write": 1.0547999991104007,
+   "update": 5.363949996535666,
+   "step": 10.226450001937337,
+   "press": 0.09080000745598227,
+   "release": 13.723899988690391
+  },
+  {
+   "rep": 0,
+   "start": "rest",
+   "role": "hips",
+   "solve": 3.955800006224308,
+   "write": 1.0502000004635192,
+   "update": 5.3780000016558915,
+   "step": 10.374499994213693,
+   "press": 0.09349999891128391,
+   "release": 13.817099999869242
+  },
+  {
+   "rep": 0,
+   "start": "rest",
+   "role": "chest",
+   "solve": 4.791699997440446,
+   "write": 1.040750001266133,
+   "update": 5.317449998983648,
+   "step": 11.608299995714333,
+   "press": 0.08569999772589654,
+   "release": 15.623300001607276
+  },
+  {
+   "rep": 0,
+   "start": "rest",
+   "role": "foot",
+   "solve": 7.687049997912254,
+   "write": 1.0402000043541193,
+   "update": 4.243800001859199,
+   "step": 12.926650008012075,
+   "press": 0.08410000009462237,
+   "release": 11.360100004822016
+  },
+  {
+   "rep": 0,
+   "start": "multi|a",
+   "role": "hand",
+   "solve": 6.545099997310899,
+   "write": 1.0667000024113804,
+   "update": 6.421649995900225,
+   "step": 15.02279999840539,
+   "press": 0.08329999400302768,
+   "release": 24.319299991475418
+  },
+  {
+   "rep": 0,
+   "start": "multi|a",
+   "role": "hips",
+   "solve": 3.5505499981809407,
+   "write": 1.043349999235943,
+   "update": 6.25160000345204,
+   "step": 11.340699995344039,
+   "press": 0.09020000288728625,
+   "release": 16.392999998060986
+  },
+  {
+   "rep": 0,
+   "start": "multi|a",
+   "role": "chest",
+   "solve": 4.769450002640951,
+   "write": 1.057800000126008,
+   "update": 6.615050006075762,
+   "step": 12.45980000385316,
+   "press": 0.08610000077169389,
+   "release": 17.503199997008778
+  },
+  {
+   "rep": 0,
+   "start": "multi|a",
+   "role": "foot",
+   "solve": 6.1709500005235896,
+   "write": 1.0418499950901605,
+   "update": 6.3121499988483265,
+   "step": 13.742349998210557,
+   "press": 0.08290000550914556,
+   "release": 15.263699999195524
+  },
+  {
+   "rep": 0,
+   "start": "keyed body Y 0-60",
+   "role": "hand",
+   "solve": 5.287499996484257,
+   "write": 1.0551999948802404,
+   "update": 6.358750004437752,
+   "step": 13.16439999936847,
+   "press": 0.08530000923201442,
+   "release": 15.415499990922399
+  },
+  {
+   "rep": 0,
+   "start": "keyed body Y 0-60",
+   "role": "hips",
+   "solve": 3.9266499952645972,
+   "write": 1.116250001359731,
+   "update": 7.122300004994031,
+   "step": 12.439149999408983,
+   "press": 0.08070000330917537,
+   "release": 15.324099993449636
+  },
+  {
+   "rep": 0,
+   "start": "keyed body Y 0-60",
+   "role": "chest",
+   "solve": 4.803399999218527,
+   "write": 1.047249992552679,
+   "update": 6.2212000048020855,
+   "step": 12.35869999800343,
+   "press": 0.08550001075491309,
+   "release": 15.45079999777954
+  },
+  {
+   "rep": 0,
+   "start": "keyed body Y 0-60",
+   "role": "foot",
+   "solve": 7.943799995700829,
+   "write": 1.040900002408307,
+   "update": 6.394799995177891,
+   "step": 15.734649998194072,
+   "press": 0.08049998723436147,
+   "release": 15.878699996392243
+  },
+  {
+   "rep": 1,
+   "start": "rest",
+   "role": "hand",
+   "solve": 3.734099998837337,
+   "write": 1.0286500037182122,
+   "update": 5.022299999836832,
+   "step": 9.823949993005954,
+   "press": 0.08099999104160815,
+   "release": 13.91739999235142
+  },
+  {
+   "rep": 1,
+   "start": "rest",
+   "role": "hips",
+   "solve": 3.515950003929902,
+   "write": 1.0225000005448237,
+   "update": 5.336250003892928,
+   "step": 10.229350009467453,
+   "press": 0.09079999290406704,
+   "release": 14.38639999832958
+  },
+  {
+   "rep": 1,
+   "start": "rest",
+   "role": "chest",
+   "solve": 4.9490000019432046,
+   "write": 1.0472499998286366,
+   "update": 5.563899998378474,
+   "step": 11.682650001603179,
+   "press": 0.08860000525601208,
+   "release": 15.734500004327856
+  },
+  {
+   "rep": 1,
+   "start": "rest",
+   "role": "foot",
+   "solve": 7.616050002980046,
+   "write": 1.0490000058780424,
+   "update": 4.341500003647525,
+   "step": 12.969100003829226,
+   "press": 0.07860000187065452,
+   "release": 12.20850000390783
+  },
+  {
+   "rep": 1,
+   "start": "multi|a",
+   "role": "hand",
+   "solve": 6.835849999333732,
+   "write": 1.0529999999562278,
+   "update": 6.361800005834084,
+   "step": 14.752599992789328,
+   "press": 0.08629998774267733,
+   "release": 22.807000001193956
+  },
+  {
+   "rep": 1,
+   "start": "multi|a",
+   "role": "hips",
+   "solve": 3.6324500033515505,
+   "write": 1.0488499974599108,
+   "update": 6.373249998432584,
+   "step": 11.344949998601805,
+   "press": 0.08380001236218959,
+   "release": 15.482899994822219
+  },
+  {
+   "rep": 1,
+   "start": "multi|a",
+   "role": "chest",
+   "solve": 4.7845500012044795,
+   "write": 1.0522000011405908,
+   "update": 6.565449992194772,
+   "step": 12.427150002622511,
+   "press": 0.08620000153314322,
+   "release": 15.31460000842344
+  },
+  {
+   "rep": 1,
+   "start": "multi|a",
+   "role": "foot",
+   "solve": 6.0384999960660934,
+   "write": 1.0394000055384822,
+   "update": 6.2038500036578625,
+   "step": 13.522299996111542,
+   "press": 0.08990000060293823,
+   "release": 15.07310000306461
+  },
+  {
+   "rep": 1,
+   "start": "keyed body Y 0-60",
+   "role": "hand",
+   "solve": 4.8902499984251335,
+   "write": 1.0488999978406355,
+   "update": 6.553500003064983,
+   "step": 13.014749994908925,
+   "press": 0.08140000863932073,
+   "release": 15.570299990940839
+  },
+  {
+   "rep": 1,
+   "start": "keyed body Y 0-60",
+   "role": "hips",
+   "solve": 3.8395499941543676,
+   "write": 1.0412500050733797,
+   "update": 6.418350007152185,
+   "step": 11.71500000054948,
+   "press": 0.0813999940874055,
+   "release": 16.12380000005942
+  },
+  {
+   "rep": 1,
+   "start": "keyed body Y 0-60",
+   "role": "chest",
+   "solve": 4.855750004935544,
+   "write": 1.047699995979201,
+   "update": 6.244650001463015,
+   "step": 12.333400001807604,
+   "press": 0.09079999290406704,
+   "release": 15.259399995557033
+  },
+  {
+   "rep": 1,
+   "start": "keyed body Y 0-60",
+   "role": "foot",
+   "solve": 7.5713000042014755,
+   "write": 1.061999995727092,
+   "update": 6.585350005479995,
+   "step": 15.470250000362284,
+   "press": 0.08349999552592635,
+   "release": 15.821799999685027
+  },
+  {
+   "rep": 2,
+   "start": "rest",
+   "role": "hand",
+   "solve": 3.7569999985862523,
+   "write": 1.0705499953473918,
+   "update": 5.4898499947739765,
+   "step": 10.49559999955818,
+   "press": 0.08399999933317304,
+   "release": 13.587299996288493
+  },
+  {
+   "rep": 2,
+   "start": "rest",
+   "role": "hips",
+   "solve": 4.060499995830469,
+   "write": 1.0754499962786213,
+   "update": 5.9661999985110015,
+   "step": 11.15659999777563,
+   "press": 0.08889999298844486,
+   "release": 14.920300003723241
+  },
+  {
+   "rep": 2,
+   "start": "rest",
+   "role": "chest",
+   "solve": 5.05824999709148,
+   "write": 1.0531500010984018,
+   "update": 5.600600001343992,
+   "step": 11.914099995919969,
+   "press": 0.08260000322479755,
+   "release": 14.428199996473268
+  },
+  {
+   "rep": 2,
+   "start": "rest",
+   "role": "foot",
+   "solve": 7.588400003442075,
+   "write": 1.0589500016067177,
+   "update": 4.306149996409658,
+   "step": 12.883500006864779,
+   "press": 0.0822000001790002,
+   "release": 11.307299995678477
+  },
+  {
+   "rep": 2,
+   "start": "multi|a",
+   "role": "hand",
+   "solve": 6.456250004703179,
+   "write": 1.0859499961952679,
+   "update": 6.842449998657685,
+   "step": 14.451399998506531,
+   "press": 0.08390001312363893,
+   "release": 25.658799990196712
+  },
+  {
+   "rep": 2,
+   "start": "multi|a",
+   "role": "hips",
+   "solve": 3.5353000057511963,
+   "write": 1.0377499929745682,
+   "update": 6.248650002817158,
+   "step": 11.003800005710218,
+   "press": 0.08379999781027436,
+   "release": 15.249499992933124
+  },
+  {
+   "rep": 2,
+   "start": "multi|a",
+   "role": "chest",
+   "solve": 4.759800009196624,
+   "write": 1.0449500041431747,
+   "update": 6.256249995203689,
+   "step": 12.010700003884267,
+   "press": 0.08689999231137335,
+   "release": 16.466699991724454
+  },
+  {
+   "rep": 2,
+   "start": "multi|a",
+   "role": "foot",
+   "solve": 6.251499995414633,
+   "write": 1.0636000006343238,
+   "update": 6.909499999892432,
+   "step": 14.52189999690745,
+   "press": 0.08469999011140317,
+   "release": 15.57600000523962
+  },
+  {
+   "rep": 2,
+   "start": "keyed body Y 0-60",
+   "role": "hand",
+   "solve": 4.922499996609986,
+   "write": 1.0604999988572672,
+   "update": 6.445250000979286,
+   "step": 12.722100000246428,
+   "press": 0.09180000051856041,
+   "release": 15.568399991025217
+  },
+  {
+   "rep": 2,
+   "start": "keyed body Y 0-60",
+   "role": "hips",
+   "solve": 3.8017999977455474,
+   "write": 1.0414999997010455,
+   "update": 6.440399993152823,
+   "step": 11.744250004994683,
+   "press": 0.08320000779349357,
+   "release": 15.36490001308266
+  },
+  {
+   "rep": 2,
+   "start": "keyed body Y 0-60",
+   "role": "chest",
+   "solve": 4.855250001128297,
+   "write": 1.0358500003349036,
+   "update": 6.3016500062076375,
+   "step": 12.258950002433266,
+   "press": 0.08379999781027436,
+   "release": 16.282299999147654
+  },
+  {
+   "rep": 2,
+   "start": "keyed body Y 0-60",
+   "role": "foot",
+   "solve": 7.586749998154119,
+   "write": 1.0552999956416897,
+   "update": 6.608949996007141,
+   "step": 15.793849997862708,
+   "press": 0.08719999459572136,
+   "release": 16.431000010925345
+  }
+ ],
+ "summary": {
+  "rest|hand": {
+   "solve": 3.757,
+   "write": 1.055,
+   "update": 5.364,
+   "step": 10.226,
+   "press": 0.084,
+   "release": 13.724
+  },
+  "rest|hips": {
+   "solve": 3.956,
+   "write": 1.05,
+   "update": 5.378,
+   "step": 10.374,
+   "press": 0.091,
+   "release": 14.386
+  },
+  "rest|chest": {
+   "solve": 4.949,
+   "write": 1.047,
+   "update": 5.564,
+   "step": 11.683,
+   "press": 0.086,
+   "release": 15.623
+  },
+  "rest|foot": {
+   "solve": 7.616,
+   "write": 1.049,
+   "update": 4.306,
+   "step": 12.927,
+   "press": 0.082,
+   "release": 11.36
+  },
+  "multi|a|hand": {
+   "solve": 6.545,
+   "write": 1.067,
+   "update": 6.422,
+   "step": 14.753,
+   "press": 0.084,
+   "release": 24.319
+  },
+  "multi|a|hips": {
+   "solve": 3.551,
+   "write": 1.043,
+   "update": 6.252,
+   "step": 11.341,
+   "press": 0.084,
+   "release": 15.483
+  },
+  "multi|a|chest": {
+   "solve": 4.769,
+   "write": 1.052,
+   "update": 6.565,
+   "step": 12.427,
+   "press": 0.086,
+   "release": 16.467
+  },
+  "multi|a|foot": {
+   "solve": 6.171,
+   "write": 1.042,
+   "update": 6.312,
+   "step": 13.742,
+   "press": 0.085,
+   "release": 15.264
+  },
+  "keyed body Y 0-60|hand": {
+   "solve": 4.922,
+   "write": 1.055,
+   "update": 6.445,
+   "step": 13.015,
+   "press": 0.085,
+   "release": 15.568
+  },
+  "keyed body Y 0-60|hips": {
+   "solve": 3.84,
+   "write": 1.041,
+   "update": 6.44,
+   "step": 11.744,
+   "press": 0.081,
+   "release": 15.365
+  },
+  "keyed body Y 0-60|chest": {
+   "solve": 4.855,
+   "write": 1.047,
+   "update": 6.245,
+   "step": 12.333,
+   "press": 0.086,
+   "release": 15.451
+  },
+  "keyed body Y 0-60|foot": {
+   "solve": 7.587,
+   "write": 1.055,
+   "update": 6.585,
+   "step": 15.735,
+   "press": 0.083,
+   "release": 15.879
+  }
+ },
+ "bare_update_ms": {
+  "median": 4.116550007893238,
+  "min": 3.5786999942502007
+ },
+ "profile": "         723577 function calls (723301 primitive calls) in 1.417 seconds\n\n   Ordered by: internal time\n   List reduced from 179 to 18 due to restriction <18>\n\n   ncalls  tottime  percall  cumtime  percall filename:lineno(function)\n       69    0.462    0.007    0.462    0.007 <work>/kit/v4_1_engines/rigcreator/review/frozen/v3\\puppet.py:516(update)\n       51    0.240    0.005    0.240    0.005 <work>/kit/v4_1_engines\\rigcreator\\review\\scripts\\rvc.py:37(upd)\n    34257    0.086    0.000    0.100    0.000 <bforartists>\\bin\\5.4\\python\\Lib\\site-packages\\numpy\\_core\\shape_base.py:380(stack)\n        3    0.070    0.023    0.070    0.023 <work>/kit/v4_1_engines\\rigcreator\\review\\scripts\\rvc.py:41(zero)\n     4407    0.050    0.000    0.082    0.000 <work>/kit/v4_1_engines\\rigcreator\\review\\frozen\\v3\\solver\\skel_gen.py:34(log_b)\n       60    0.049    0.001    0.526    0.009 <work>/kit/v4_1_engines\\rigcreator\\review\\frozen\\v3\\solver\\solve_gen.py:269(solve)\n     3339    0.046    0.000    0.182    0.000 <work>/kit/v4_1_engines\\rigcreator\\review\\frozen\\v3\\solver\\skel_gen.py:24(exp_b)\n     7020    0.033    0.000    0.129    0.000 <work>/kit/v4_1_engines\\rigcreator\\review\\frozen\\v3\\solver\\skel_gen.py:17(skew_b)\n       69    0.028    0.000    0.094    0.001 <work>/kit/v4_1_engines/rigcreator/review/frozen/v3\\puppet.py:423(write)\n      402    0.025    0.000    0.049    0.000 <work>/kit/v4_1_engines\\rigcreator\\review\\frozen\\v3\\solver\\skel_gen.py:152(fk_vec)\n      684    0.024    0.000    0.131    0.000 <work>/kit/v4_1_engines\\rigcreator\\review\\frozen\\v3\\solver\\solve_gen.py:148(_apply)\n     1587    0.023    0.000    0.024    0.000 <work>/kit/v4_1_engines/rigcreator/review/frozen/v3\\puppet.py:499(_set_basis)\n    20772    0.022    0.000    0.022    0.000 {method 'reduce' of 'numpy.ufunc' objects}\n      687    0.016    0.000    0.027    0.000 <work>/kit/v4_1_engines\\rigcreator\\review\\frozen\\v3\\solver\\skel_gen.py:169(clamp)\n     5859    0.015    0.000    0.026    0.000 <bforartists>\\bin\\5.4\\python\\Lib\\site-packages\\numpy\\linalg\\_linalg.py:2623(norm)\n      342    0.013    0.000    0.026    0.000 <work>/kit/v4_1_engines\\rigcreator\\review\\frozen\\v3\\solver\\solve_gen.py:129(_jac)\n      342    0.012    0.000    0.017    0.000 <work>/kit/v4_1_engines\\rigcreator\\review\\frozen\\v3\\solver\\solve_gen.py:189(_share_rows)\n     8922    0.010    0.000    0.014    0.000 <bforartists>\\bin\\5.4\\python\\Lib\\site-packages\\numpy\\lib\\_twodim_base_impl.py:176(eye)\n\n\n",
+ "info": {
+  "ver": "v3",
+  "code": "<work>/kit/v4_1_engines/rigcreator/review/frozen/v3",
+  "puppet_sha": "4c1f254ebf878581",
+  "map": "map_spine1.json",
+  "map_sha": "c8c47dff09dd5bb5",
+  "blender": "5.4.0 Alpha",
+  "height_m": 1.7879999428987503
+ }
+}

@@ -1,0 +1,84 @@
+{
+ "kind": "tube",
+ "frames_visited": 120,
+ "worst_over_all_frames": {
+  "dots_mm": 0.0,
+  "tint_m": 7.415345335351038e-08
+ },
+ "sections_tinted": [
+  "t01",
+  "t06"
+ ],
+ "entries_at_10": 2,
+ "entries_at_2": 1,
+ "per_frame_sample": {
+  "1": {
+   "dots_mm": 0.0,
+   "tint_max_m": 6.459924641325969e-08,
+   "tint_sections": [
+    "t06"
+   ],
+   "entries": 1
+  },
+  "6": {
+   "dots_mm": 0.0,
+   "tint_max_m": 7.299443272982785e-08,
+   "tint_sections": [
+    "t01",
+    "t06"
+   ],
+   "entries": 2
+  },
+  "12": {
+   "dots_mm": 0.0,
+   "tint_max_m": 6.22642920193813e-08,
+   "tint_sections": [
+    "t01",
+    "t06"
+   ],
+   "entries": 2
+  },
+  "24": {
+   "dots_mm": 0.0,
+   "tint_max_m": 6.262306563157319e-08,
+   "tint_sections": [
+    "t01",
+    "t06"
+   ],
+   "entries": 2
+  },
+  "30": {
+   "dots_mm": 0.0,
+   "tint_max_m": 5.963623558306931e-08,
+   "tint_sections": [
+    "t01",
+    "t06"
+   ],
+   "entries": 2
+  },
+  "40": {
+   "dots_mm": 0.0,
+   "tint_max_m": 6.167141970667514e-08,
+   "tint_sections": [
+    "t06"
+   ],
+   "entries": 1
+  }
+ },
+ "after_outside_pose_change": {
+  "dots_mm": 0.0,
+  "tint_max_m": 5.640058342408449e-08,
+  "tint_sections": [
+   "t06"
+  ],
+  "entries": 1
+ },
+ "after_undo": {
+  "dots_mm": 0.0,
+  "tint_max_m": 5.640058342408449e-08,
+  "tint_sections": [
+   "t06"
+  ],
+  "entries": 1
+ }
+}

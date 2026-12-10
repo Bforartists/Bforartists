@@ -1,0 +1,1504 @@
+{
+ "kind": "rigify",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "code": "<work>/kit/v5_2/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "320406f1c742ed3e",
+ "rebase": [
+  {
+   "test": "a: out, event at far point, back",
+   "pins": "feet pinned",
+   "event": "none",
+   "back_vs_press_joints_mm": 0.9,
+   "worst_joint": "hand_end_R",
+   "hips_mm": 0.0,
+   "chest_mm": 0.0,
+   "head_mm": 0.0,
+   "jump_at_event_mm": 0.78,
+   "mouse_at_event_mm": 0.91,
+   "after_release_vs_press_mm": 1.0,
+   "release_jump_mm": 0.14,
+   "n_pops": 0
+  },
+  {
+   "test": "a: out, event at far point, back",
+   "pins": "feet pinned",
+   "event": "hips pin ON",
+   "back_vs_press_joints_mm": 121.11,
+   "worst_joint": "thigh_L",
+   "hips_mm": 121.06,
+   "chest_mm": 84.0,
+   "head_mm": 45.4,
+   "jump_at_event_mm": 17.46,
+   "mouse_at_event_mm": 0.91,
+   "after_release_vs_press_mm": 121.1,
+   "release_jump_mm": 0.19,
+   "n_pops": 1
+  },
+  {
+   "test": "a: out, event at far point, back",
+   "pins": "feet pinned",
+   "event": "L hand pin ON (unrelated)",
+   "back_vs_press_joints_mm": 165.43,
+   "worst_joint": "hand_end_L",
+   "hips_mm": 0.0,
+   "chest_mm": 0.0,
+   "head_mm": 0.0,
+   "jump_at_event_mm": 1.17,
+   "mouse_at_event_mm": 0.91,
+   "after_release_vs_press_mm": 165.43,
+   "release_jump_mm": 0.14,
+   "n_pops": 0
+  },
+  {
+   "test": "a: out, event at far point, back",
+   "pins": "feet pinned",
+   "event": "hips pin ON then OFF (same pins as at press)",
+   "back_vs_press_joints_mm": 0.9,
+   "worst_joint": "hand_end_R",
+   "hips_mm": 0.0,
+   "chest_mm": 0.0,
+   "head_mm": 0.0,
+   "jump_at_event_mm": 0.78,
+   "mouse_at_event_mm": 0.91,
+   "after_release_vs_press_mm": 1.0,
+   "release_jump_mm": 0.14,
+   "n_pops": 0
+  },
+  {
+   "test": "a: out, event at far point, back",
+   "pins": "feet pinned",
+   "event": "neck lock ON then OFF",
+   "back_vs_press_joints_mm": 0.9,
+   "worst_joint": "hand_end_R",
+   "hips_mm": 0.0,
+   "chest_mm": 0.0,
+   "head_mm": 0.0,
+   "jump_at_event_mm": 0.78,
+   "mouse_at_event_mm": 0.91,
+   "after_release_vs_press_mm": 1.0,
+   "release_jump_mm": 0.14,
+   "n_pops": 0
+  },
+  {
+   "test": "a: out, event at far point, back",
+   "pins": "nothing pinned",
+   "event": "none",
+   "back_vs_press_joints_mm": 0.9,
+   "worst_joint": "hand_end_R",
+   "hips_mm": 0.0,
+   "chest_mm": 0.0,
+   "head_mm": 0.0,
+   "jump_at_event_mm": 0.82,
+   "mouse_at_event_mm": 0.91,
+   "after_release_vs_press_mm": 1.0,
+   "release_jump_mm": 0.14,
+   "n_pops": 0
+  },
+  {
+   "test": "a: out, event at far point, back",
+   "pins": "nothing pinned",
+   "event": "hips pin ON",
+   "back_vs_press_joints_mm": 100.4,
+   "worst_joint": "thigh_R",
+   "hips_mm": 99.15,
+   "chest_mm": 71.92,
+   "head_mm": 42.4,
+   "jump_at_event_mm": 7.32,
+   "mouse_at_event_mm": 0.91,
+   "after_release_vs_press_mm": 100.4,
+   "release_jump_mm": 0.22,
+   "n_pops": 1
+  },
+  {
+   "test": "a: out, event at far point, back",
+   "pins": "nothing pinned",
+   "event": "L hand pin ON (unrelated)",
+   "back_vs_press_joints_mm": 155.0,
+   "worst_joint": "hand_end_L",
+   "hips_mm": 0.0,
+   "chest_mm": 0.0,
+   "head_mm": 0.0,
+   "jump_at_event_mm": 0.91,
+   "mouse_at_event_mm": 0.91,
+   "after_release_vs_press_mm": 155.0,
+   "release_jump_mm": 0.14,
+   "n_pops": 0
+  },
+  {
+   "test": "a: out, event at far point, back",
+   "pins": "nothing pinned",
+   "event": "hips pin ON then OFF (same pins as at press)",
+   "back_vs_press_joints_mm": 0.9,
+   "worst_joint": "hand_end_R",
+   "hips_mm": 0.0,
+   "chest_mm": 0.0,
+   "head_mm": 0.0,
+   "jump_at_event_mm": 0.82,
+   "mouse_at_event_mm": 0.91,
+   "after_release_vs_press_mm": 1.0,
+   "release_jump_mm": 0.14,
+   "n_pops": 0
+  },
+  {
+   "test": "a: out, event at far point, back",
+   "pins": "nothing pinned",
+   "event": "neck lock ON then OFF",
+   "back_vs_press_joints_mm": 0.9,
+   "worst_joint": "hand_end_R",
+   "hips_mm": 0.0,
+   "chest_mm": 0.0,
+   "head_mm": 0.0,
+   "jump_at_event_mm": 0.82,
+   "mouse_at_event_mm": 0.91,
+   "after_release_vs_press_mm": 1.0,
+   "release_jump_mm": 0.14,
+   "n_pops": 0
+  },
+  {
+   "test": "b: pin mid-drag vs pin before a new drag",
+   "pins": "feet pinned",
+   "pose_at_X_drag1_vs_release_drag2_mm": 0.089,
+   "at_Y_mm": 16.669,
+   "back_at_X_mm": 33.705,
+   "drag1_back_at_X_vs_X_before_pin_mm": 16.557,
+   "drag2_back_at_X_vs_its_press_mm": 27.627
+  },
+  {
+   "test": "b: pin mid-drag vs pin before a new drag",
+   "pins": "nothing pinned",
+   "pose_at_X_drag1_vs_release_drag2_mm": 0.081,
+   "at_Y_mm": 22.286,
+   "back_at_X_mm": 24.604,
+   "drag1_back_at_X_vs_X_before_pin_mm": 10.434,
+   "drag2_back_at_X_vs_its_press_mm": 16.297
+  },
+  {
+   "test": "c: 10 toggles, mouse still",
+   "case": "feet pinned, in reach",
+   "toggle": "L hand pin",
+   "miss_before_mm": 2.14,
+   "miss_after_mm": 2.12,
+   "drift_after_each_toggle_mm": [
+    0.273,
+    0.146,
+    0.16,
+    0.16,
+    0.16,
+    0.161,
+    0.161,
+    0.16,
+    0.16,
+    0.161,
+    0.161
+   ],
+   "worst_joint": "hand_end_R",
+   "per_toggle_jump_mm": [
+    0.258,
+    0.122,
+    0.014,
+    0.0,
+    0.0,
+    0.002,
+    0.0,
+    0.003,
+    0.0,
+    0.002
+   ]
+  },
+  {
+   "test": "c: 10 toggles, mouse still",
+   "case": "feet pinned, in reach",
+   "toggle": "neck lock",
+   "miss_before_mm": 2.14,
+   "miss_after_mm": 2.12,
+   "drift_after_each_toggle_mm": [
+    0.273,
+    0.146,
+    0.16,
+    0.16,
+    0.16,
+    0.161,
+    0.161,
+    0.16,
+    0.16,
+    0.161,
+    0.161
+   ],
+   "worst_joint": "hand_end_R",
+   "per_toggle_jump_mm": [
+    0.258,
+    0.122,
+    0.014,
+    0.0,
+    0.0,
+    0.002,
+    0.0,
+    0.003,
+    0.0,
+    0.002
+   ]
+  },
+  {
+   "test": "c: 10 toggles, mouse still",
+   "case": "feet pinned, beyond limb reach",
+   "toggle": "L hand pin",
+   "miss_before_mm": 14.42,
+   "miss_after_mm": 14.42,
+   "drift_after_each_toggle_mm": [
+    0.043,
+    0.043,
+    0.043,
+    0.061,
+    0.054,
+    0.041,
+    0.044,
+    0.06,
+    0.053,
+    0.044,
+    0.045
+   ],
+   "worst_joint": "hand_end_L",
+   "per_toggle_jump_mm": [
+    0.043,
+    0.0,
+    0.0,
+    0.025,
+    0.017,
+    0.019,
+    0.013,
+    0.025,
+    0.013,
+    0.018
+   ]
+  },
+  {
+   "test": "c: 10 toggles, mouse still",
+   "case": "feet pinned, beyond limb reach",
+   "toggle": "neck lock",
+   "miss_before_mm": 14.42,
+   "miss_after_mm": 14.42,
+   "drift_after_each_toggle_mm": [
+    0.043,
+    0.043,
+    0.043,
+    0.043,
+    0.043,
+    0.043,
+    0.043,
+    0.043,
+    0.044,
+    0.043,
+    0.045
+   ],
+   "worst_joint": "hand_end_R",
+   "per_toggle_jump_mm": [
+    0.043,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.003,
+    0.003
+   ]
+  },
+  {
+   "test": "c: 10 toggles, mouse still",
+   "case": "feet pinned, far out of reach",
+   "toggle": "L hand pin",
+   "miss_before_mm": 123.44,
+   "miss_after_mm": 123.26,
+   "drift_after_each_toggle_mm": [
+    4.414,
+    4.517,
+    4.462,
+    4.479,
+    4.428,
+    4.479,
+    4.479,
+    4.479,
+    4.479,
+    4.479,
+    4.479
+   ],
+   "worst_joint": "neck",
+   "per_toggle_jump_mm": [
+    4.414,
+    0.291,
+    0.189,
+    0.216,
+    0.143,
+    0.299,
+    0.173,
+    0.036,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "test": "c: 10 toggles, mouse still",
+   "case": "feet pinned, far out of reach",
+   "toggle": "neck lock",
+   "miss_before_mm": 123.44,
+   "miss_after_mm": 123.44,
+   "drift_after_each_toggle_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.003,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "worst_joint": "hips",
+   "per_toggle_jump_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.003,
+    0.003,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "test": "c: 10 toggles, mouse still",
+   "case": "hips pinned, far out of reach",
+   "toggle": "L hand pin",
+   "miss_before_mm": 293.61,
+   "miss_after_mm": 293.61,
+   "drift_after_each_toggle_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.003,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "worst_joint": "hips",
+   "per_toggle_jump_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.003,
+    0.003,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "test": "c: 10 toggles, mouse still",
+   "case": "hips pinned, far out of reach",
+   "toggle": "neck lock",
+   "miss_before_mm": 293.61,
+   "miss_after_mm": 293.61,
+   "drift_after_each_toggle_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.003,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "worst_joint": "hips",
+   "per_toggle_jump_mm": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.003,
+    0.003,
+    0.0,
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "test": "c: 10 toggles, mouse still",
+   "case": "nothing pinned, far",
+   "toggle": "L hand pin",
+   "miss_before_mm": 40.26,
+   "miss_after_mm": 40.26,
+   "drift_after_each_toggle_mm": [
+    0.339,
+    0.301,
+    0.374,
+    0.35,
+    0.397,
+    0.397,
+    0.414,
+    0.414,
+    0.425,
+    0.425,
+    0.425
+   ],
+   "worst_joint": "toe_end_R",
+   "per_toggle_jump_mm": [
+    0.339,
+    0.115,
+    0.096,
+    0.04,
+    0.048,
+    0.02,
+    0.017,
+    0.002,
+    0.037,
+    0.065
+   ]
+  },
+  {
+   "test": "c: 10 toggles, mouse still",
+   "case": "nothing pinned, far",
+   "toggle": "neck lock",
+   "miss_before_mm": 40.26,
+   "miss_after_mm": 40.26,
+   "drift_after_each_toggle_mm": [
+    0.088,
+    0.09,
+    0.09,
+    0.088,
+    0.088,
+    0.09,
+    0.09,
+    0.088,
+    0.088,
+    0.09,
+    0.089
+   ],
+   "worst_joint": "toe_end_L",
+   "per_toggle_jump_mm": [
+    0.088,
+    0.004,
+    0.0,
+    0.004,
+    0.0,
+    0.004,
+    0.0,
+    0.004,
+    0.0,
+    0.004
+   ]
+  }
+ ],
+ "seconds": {
+  "rebase": 95.6,
+  "carry": 14.1
+ },
+ "carry": [
+  {
+   "case": "hips side 300, L hand pinned, R hand free",
+   "moved_xyz_mm": {
+    "Hips": [
+     -136.8,
+     -2.8,
+     33.0
+    ],
+    "Spine2": [
+     -36.3,
+     8.8,
+     9.6
+    ],
+    "HeadTop": [
+     306.7,
+     49.3,
+     -139.5
+    ],
+    "RightHandTip": [
+     263.2,
+     40.0,
+     560.1
+    ],
+    "LeftHandTip": [
+     -0.5,
+     0.0,
+     -0.1
+    ],
+    "RightForeArm": [
+     163.0,
+     29.8,
+     329.3
+    ],
+    "LeftForeArm": [
+     3.8,
+     -10.4,
+     -46.6
+    ],
+    "RightFoot": [
+     -136.8,
+     -2.8,
+     33.2
+    ],
+    "LeftFoot": [
+     -136.8,
+     -2.8,
+     32.8
+    ]
+   },
+   "turns": {
+    "RightArm": {
+     "world_turn_deg": 47.2,
+     "vs_chest_deg": 0.0
+    },
+    "RightForeArm": {
+     "world_turn_deg": 47.2,
+     "vs_chest_deg": 0.0
+    },
+    "LeftArm": {
+     "world_turn_deg": 14.4,
+     "vs_chest_deg": 59.7
+    },
+    "LeftForeArm": {
+     "world_turn_deg": 12.2,
+     "vs_chest_deg": 58.4
+    },
+    "Spine2": {
+     "world_turn_deg": 47.2,
+     "vs_chest_deg": 0.0
+    },
+    "Head": {
+     "world_turn_deg": 47.2,
+     "vs_chest_deg": 0.0
+    }
+   },
+   "hand_height_change_mm": {
+    "RightHandTip": 560.1,
+    "LeftHandTip": -0.1
+   },
+   "slip": {
+    "median": 0.201,
+    "p95": 0.561,
+    "max": 0.603,
+    "n": 60
+   },
+   "n_pops": 1,
+   "pops": [
+    {
+     "move": 26,
+     "seg": null,
+     "mouse_mm": 7.397,
+     "jump_mm": 37.74,
+     "joint": "hand_end_R",
+     "deg": 2.8,
+     "deg_joint": "clav_L",
+     "stage": 4,
+     "part": [
+      1.0
+     ],
+     "miss_mm": 9.0
+    }
+   ],
+   "ratio": {
+    "median": 2.744,
+    "p95": 4.715,
+    "max": 5.102,
+    "n": 60
+   },
+   "chest_tilt_deg": 47.2,
+   "release_jump_mm": 0.052
+  },
+  {
+   "case": "hips down 250, L hand pinned",
+   "moved_xyz_mm": {
+    "Hips": [
+     2.3,
+     -0.0,
+     -248.7
+    ],
+    "Spine2": [
+     22.3,
+     1.3,
+     -249.5
+    ],
+    "HeadTop": [
+     96.3,
+     6.4,
+     -255.2
+    ],
+    "RightHandTip": [
+     43.3,
+     -10.9,
+     -127.1
+    ],
+    "LeftHandTip": [
+     -0.0,
+     0.0,
+     -0.0
+    ],
+    "RightForeArm": [
+     39.1,
+     -5.7,
+     -176.7
+    ],
+    "LeftForeArm": [
+     20.0,
+     -8.2,
+     -94.7
+    ],
+    "RightFoot": [
+     2.3,
+     -0.0,
+     -248.6
+    ],
+    "LeftFoot": [
+     2.3,
+     -0.0,
+     -248.7
+    ]
+   },
+   "turns": {
+    "RightArm": {
+     "world_turn_deg": 9.1,
+     "vs_chest_deg": 0.0
+    },
+    "RightForeArm": {
+     "world_turn_deg": 9.1,
+     "vs_chest_deg": 0.0
+    },
+    "LeftArm": {
+     "world_turn_deg": 24.9,
+     "vs_chest_deg": 34.0
+    },
+    "LeftForeArm": {
+     "world_turn_deg": 24.3,
+     "vs_chest_deg": 33.3
+    },
+    "Spine2": {
+     "world_turn_deg": 9.1,
+     "vs_chest_deg": 0.0
+    },
+    "Head": {
+     "world_turn_deg": 9.1,
+     "vs_chest_deg": 0.0
+    }
+   },
+   "hand_height_change_mm": {
+    "RightHandTip": -127.1,
+    "LeftHandTip": -0.0
+   },
+   "slip": {
+    "median": 0.014,
+    "p95": 0.244,
+    "max": 0.293,
+    "n": 60
+   },
+   "n_pops": 0,
+   "pops": [],
+   "ratio": {
+    "median": 1.07,
+    "p95": 1.925,
+    "max": 1.975,
+    "n": 60
+   },
+   "chest_tilt_deg": 9.1,
+   "release_jump_mm": 0.059
+  },
+  {
+   "case": "hips side 300, L elbow pinned (hand below it free)",
+   "moved_xyz_mm": {
+    "Hips": [
+     -131.7,
+     -0.8,
+     45.2
+    ],
+    "Spine2": [
+     -40.0,
+     15.0,
+     25.7
+    ],
+    "HeadTop": [
+     277.0,
+     69.6,
+     -99.1
+    ],
+    "RightHandTip": [
+     212.9,
+     63.6,
+     536.0
+    ],
+    "LeftHandTip": [
+     -7.9,
+     18.3,
+     62.6
+    ],
+    "RightForeArm": [
+     129.9,
+     47.3,
+     322.4
+    ],
+    "LeftForeArm": [
+     -0.9,
+     0.0,
+     -0.2
+    ],
+    "RightFoot": [
+     -131.8,
+     -0.8,
+     45.4
+    ],
+    "LeftFoot": [
+     -131.8,
+     -0.8,
+     45.0
+    ]
+   },
+   "turns": {
+    "RightArm": {
+     "world_turn_deg": 43.1,
+     "vs_chest_deg": 0.0
+    },
+    "RightForeArm": {
+     "world_turn_deg": 43.1,
+     "vs_chest_deg": 0.0
+    },
+    "LeftArm": {
+     "world_turn_deg": 17.3,
+     "vs_chest_deg": 57.9
+    },
+    "LeftForeArm": {
+     "world_turn_deg": 16.4,
+     "vs_chest_deg": 56.4
+    },
+    "Spine2": {
+     "world_turn_deg": 43.1,
+     "vs_chest_deg": 0.0
+    },
+    "Head": {
+     "world_turn_deg": 43.1,
+     "vs_chest_deg": 0.0
+    }
+   },
+   "hand_height_change_mm": {
+    "RightHandTip": 536.0,
+    "LeftHandTip": 62.6
+   },
+   "slip": {
+    "median": 0.366,
+    "p95": 0.947,
+    "max": 0.948,
+    "n": 60
+   },
+   "n_pops": 1,
+   "pops": [
+    {
+     "move": 2,
+     "seg": null,
+     "mouse_mm": 1.197,
+     "jump_mm": 6.24,
+     "joint": "hand_end_R",
+     "deg": 0.46,
+     "deg_joint": "clav_R",
+     "stage": 4,
+     "part": [
+      0.133
+     ],
+     "miss_mm": 0.3
+    }
+   ],
+   "ratio": {
+    "median": 1.583,
+    "p95": 4.03,
+    "max": 5.214,
+    "n": 60
+   },
+   "chest_tilt_deg": 43.1,
+   "release_jump_mm": 0.173
+  },
+  {
+   "case": "chest fwd 200, nothing pinned",
+   "moved_xyz_mm": {
+    "Hips": [
+     0.0,
+     -192.2,
+     -0.2
+    ],
+    "Spine2": [
+     0.0,
+     -192.3,
+     -0.2
+    ],
+    "HeadTop": [
+     -0.0,
+     -192.4,
+     -0.2
+    ],
+    "RightHandTip": [
+     0.0,
+     -192.3,
+     -0.2
+    ],
+    "LeftHandTip": [
+     0.0,
+     -192.3,
+     -0.2
+    ],
+    "RightForeArm": [
+     0.0,
+     -192.3,
+     -0.2
+    ],
+    "LeftForeArm": [
+     0.0,
+     -192.3,
+     -0.2
+    ],
+    "RightFoot": [
+     -1.0,
+     14.8,
+     28.8
+    ],
+    "LeftFoot": [
+     1.0,
+     14.8,
+     28.8
+    ]
+   },
+   "turns": {
+    "RightArm": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "RightForeArm": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "LeftArm": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "LeftForeArm": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "Spine2": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "Head": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    }
+   },
+   "hand_height_change_mm": {
+    "RightHandTip": -0.2,
+    "LeftHandTip": -0.2
+   },
+   "slip": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 60
+   },
+   "n_pops": 0,
+   "pops": [],
+   "ratio": {
+    "median": 0.962,
+    "p95": 0.966,
+    "max": 1.443,
+    "n": 60
+   },
+   "chest_tilt_deg": 0.0,
+   "release_jump_mm": 0.051
+  },
+  {
+   "case": "chest side 200, nothing pinned",
+   "moved_xyz_mm": {
+    "Hips": [
+     -192.2,
+     -0.0,
+     -0.2
+    ],
+    "Spine2": [
+     -192.3,
+     -0.0,
+     -0.2
+    ],
+    "HeadTop": [
+     -192.3,
+     -0.0,
+     -0.2
+    ],
+    "RightHandTip": [
+     -192.3,
+     -0.0,
+     -0.3
+    ],
+    "LeftHandTip": [
+     -192.3,
+     -0.0,
+     -0.1
+    ],
+    "RightForeArm": [
+     -192.3,
+     -0.0,
+     -0.3
+    ],
+    "LeftForeArm": [
+     -192.3,
+     -0.0,
+     -0.2
+    ],
+    "RightFoot": [
+     26.9,
+     -1.5,
+     28.4
+    ],
+    "LeftFoot": [
+     26.0,
+     1.8,
+     28.9
+    ]
+   },
+   "turns": {
+    "RightArm": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "RightForeArm": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "LeftArm": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "LeftForeArm": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "Spine2": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "Head": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    }
+   },
+   "hand_height_change_mm": {
+    "RightHandTip": -0.3,
+    "LeftHandTip": -0.1
+   },
+   "slip": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 60
+   },
+   "n_pops": 0,
+   "pops": [],
+   "ratio": {
+    "median": 0.962,
+    "p95": 0.968,
+    "max": 1.443,
+    "n": 60
+   },
+   "chest_tilt_deg": 0.0,
+   "release_jump_mm": 0.014
+  },
+  {
+   "case": "head fwd 200, nothing pinned",
+   "moved_xyz_mm": {
+    "Hips": [
+     0.0,
+     -47.8,
+     34.2
+    ],
+    "Spine2": [
+     0.0,
+     -96.8,
+     27.3
+    ],
+    "HeadTop": [
+     0.0,
+     -197.8,
+     -1.7
+    ],
+    "RightHandTip": [
+     0.0,
+     -122.6,
+     17.8
+    ],
+    "LeftHandTip": [
+     0.0,
+     -122.6,
+     17.8
+    ],
+    "RightForeArm": [
+     0.0,
+     -123.8,
+     23.6
+    ],
+    "LeftForeArm": [
+     -0.0,
+     -123.8,
+     23.6
+    ],
+    "RightFoot": [
+     -0.4,
+     1.7,
+     35.9
+    ],
+    "LeftFoot": [
+     0.4,
+     1.7,
+     35.9
+    ]
+   },
+   "turns": {
+    "RightArm": {
+     "world_turn_deg": 22.4,
+     "vs_chest_deg": 0.0
+    },
+    "RightForeArm": {
+     "world_turn_deg": 22.4,
+     "vs_chest_deg": 0.0
+    },
+    "LeftArm": {
+     "world_turn_deg": 22.4,
+     "vs_chest_deg": 0.0
+    },
+    "LeftForeArm": {
+     "world_turn_deg": 22.4,
+     "vs_chest_deg": 0.0
+    },
+    "Spine2": {
+     "world_turn_deg": 22.4,
+     "vs_chest_deg": 0.0
+    },
+    "Head": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 22.4
+    }
+   },
+   "hand_height_change_mm": {
+    "RightHandTip": 17.8,
+    "LeftHandTip": 17.8
+   },
+   "slip": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 60
+   },
+   "n_pops": 0,
+   "pops": [],
+   "ratio": {
+    "median": 0.988,
+    "p95": 1.021,
+    "max": 1.519,
+    "n": 60
+   },
+   "chest_tilt_deg": 22.4,
+   "release_jump_mm": 0.044
+  },
+  {
+   "case": "head fwd 150, feet pinned",
+   "moved_xyz_mm": {
+    "Hips": [
+     0.0,
+     -64.8,
+     -2.7
+    ],
+    "Spine2": [
+     0.0,
+     -93.3,
+     -5.4
+    ],
+    "HeadTop": [
+     0.0,
+     -145.8,
+     -14.4
+    ],
+    "RightHandTip": [
+     0.0,
+     -108.7,
+     -9.6
+    ],
+    "LeftHandTip": [
+     0.0,
+     -108.7,
+     -9.6
+    ],
+    "RightForeArm": [
+     0.0,
+     -109.1,
+     -6.3
+    ],
+    "LeftForeArm": [
+     -0.0,
+     -109.1,
+     -6.3
+    ],
+    "RightFoot": [
+     0.0,
+     -0.0,
+     0.0
+    ],
+    "LeftFoot": [
+     0.0,
+     -0.0,
+     0.0
+    ]
+   },
+   "turns": {
+    "RightArm": {
+     "world_turn_deg": 13.0,
+     "vs_chest_deg": 0.0
+    },
+    "RightForeArm": {
+     "world_turn_deg": 13.0,
+     "vs_chest_deg": 0.0
+    },
+    "LeftArm": {
+     "world_turn_deg": 13.0,
+     "vs_chest_deg": 0.0
+    },
+    "LeftForeArm": {
+     "world_turn_deg": 13.0,
+     "vs_chest_deg": 0.0
+    },
+    "Spine2": {
+     "world_turn_deg": 13.0,
+     "vs_chest_deg": 0.0
+    },
+    "Head": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 13.0
+    }
+   },
+   "hand_height_change_mm": {
+    "RightHandTip": -9.6,
+    "LeftHandTip": -9.6
+   },
+   "slip": {
+    "median": 0.103,
+    "p95": 0.277,
+    "max": 0.297,
+    "n": 60
+   },
+   "n_pops": 0,
+   "pops": [],
+   "ratio": {
+    "median": 0.977,
+    "p95": 1.081,
+    "max": 2.2,
+    "n": 60
+   },
+   "chest_tilt_deg": 13.0,
+   "release_jump_mm": 0.105
+  },
+  {
+   "case": "hips side 300, feet pinned",
+   "moved_xyz_mm": {
+    "Hips": [
+     -282.3,
+     1.0,
+     -47.7
+    ],
+    "Spine2": [
+     -282.4,
+     0.9,
+     -47.7
+    ],
+    "HeadTop": [
+     -282.4,
+     0.9,
+     -47.7
+    ],
+    "RightHandTip": [
+     -282.4,
+     0.9,
+     -47.7
+    ],
+    "LeftHandTip": [
+     -282.4,
+     0.9,
+     -47.7
+    ],
+    "RightForeArm": [
+     -282.4,
+     0.9,
+     -47.7
+    ],
+    "LeftForeArm": [
+     -282.4,
+     0.9,
+     -47.7
+    ],
+    "RightFoot": [
+     -0.0,
+     -0.0,
+     0.1
+    ],
+    "LeftFoot": [
+     -0.0,
+     -0.0,
+     0.1
+    ]
+   },
+   "turns": {
+    "RightArm": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "RightForeArm": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "LeftArm": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "LeftForeArm": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "Spine2": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "Head": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    }
+   },
+   "hand_height_change_mm": {
+    "RightHandTip": -47.7,
+    "LeftHandTip": -47.7
+   },
+   "slip": {
+    "median": 0.065,
+    "p95": 0.256,
+    "max": 0.285,
+    "n": 60
+   },
+   "n_pops": 0,
+   "pops": [],
+   "ratio": {
+    "median": 0.968,
+    "p95": 0.998,
+    "max": 0.998,
+    "n": 60
+   },
+   "chest_tilt_deg": 0.0,
+   "release_jump_mm": 0.021
+  },
+  {
+   "case": "hips side 300, feet + L hand pinned",
+   "moved_xyz_mm": {
+    "Hips": [
+     -125.8,
+     -1.9,
+     -8.6
+    ],
+    "Spine2": [
+     -32.4,
+     9.2,
+     -28.6
+    ],
+    "HeadTop": [
+     290.0,
+     48.2,
+     -157.0
+    ],
+    "RightHandTip": [
+     229.4,
+     38.6,
+     490.6
+    ],
+    "LeftHandTip": [
+     -0.4,
+     0.0,
+     -0.1
+    ],
+    "RightForeArm": [
+     143.2,
+     29.1,
+     273.6
+    ],
+    "LeftForeArm": [
+     6.3,
+     -10.7,
+     -57.4
+    ],
+    "RightFoot": [
+     -0.0,
+     0.0,
+     0.1
+    ],
+    "LeftFoot": [
+     -0.0,
+     0.0,
+     0.0
+    ]
+   },
+   "turns": {
+    "RightArm": {
+     "world_turn_deg": 43.6,
+     "vs_chest_deg": 0.0
+    },
+    "RightForeArm": {
+     "world_turn_deg": 43.6,
+     "vs_chest_deg": 0.0
+    },
+    "LeftArm": {
+     "world_turn_deg": 16.8,
+     "vs_chest_deg": 58.9
+    },
+    "LeftForeArm": {
+     "world_turn_deg": 14.8,
+     "vs_chest_deg": 57.6
+    },
+    "Spine2": {
+     "world_turn_deg": 43.6,
+     "vs_chest_deg": 0.0
+    },
+    "Head": {
+     "world_turn_deg": 43.6,
+     "vs_chest_deg": 0.0
+    }
+   },
+   "hand_height_change_mm": {
+    "RightHandTip": 490.6,
+    "LeftHandTip": -0.1
+   },
+   "slip": {
+    "median": 0.23,
+    "p95": 0.479,
+    "max": 0.494,
+    "n": 60
+   },
+   "n_pops": 0,
+   "pops": [],
+   "ratio": {
+    "median": 2.279,
+    "p95": 4.611,
+    "max": 4.936,
+    "n": 60
+   },
+   "chest_tilt_deg": 43.6,
+   "release_jump_mm": 0.074
+  },
+  {
+   "case": "hips down 300, nothing pinned",
+   "moved_xyz_mm": {
+    "Hips": [
+     0.0,
+     0.0,
+     -300.0
+    ],
+    "Spine2": [
+     0.0,
+     0.0,
+     -300.0
+    ],
+    "HeadTop": [
+     0.0,
+     0.0,
+     -300.0
+    ],
+    "RightHandTip": [
+     0.0,
+     0.0,
+     -300.0
+    ],
+    "LeftHandTip": [
+     0.0,
+     -0.0,
+     -300.0
+    ],
+    "RightForeArm": [
+     0.0,
+     0.0,
+     -300.0
+    ],
+    "LeftForeArm": [
+     -0.0,
+     -0.0,
+     -300.0
+    ],
+    "RightFoot": [
+     0.0,
+     -0.0,
+     -300.0
+    ],
+    "LeftFoot": [
+     0.0,
+     -0.0,
+     -300.0
+    ]
+   },
+   "turns": {
+    "RightArm": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "RightForeArm": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "LeftArm": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "LeftForeArm": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "Spine2": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    },
+    "Head": {
+     "world_turn_deg": 0.0,
+     "vs_chest_deg": 0.0
+    }
+   },
+   "hand_height_change_mm": {
+    "RightHandTip": -300.0,
+    "LeftHandTip": -300.0
+   },
+   "slip": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 60
+   },
+   "n_pops": 0,
+   "pops": [],
+   "ratio": {
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0,
+    "n": 60
+   },
+   "chest_tilt_deg": 0.0,
+   "release_jump_mm": 0.0
+  }
+ ]
+}

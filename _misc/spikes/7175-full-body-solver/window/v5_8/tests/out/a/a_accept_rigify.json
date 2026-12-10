@@ -1,0 +1,310 @@
+{
+ "kind": "rigify",
+ "cases": {
+  "1 picking": {
+   "points": 40,
+   "agree": 33,
+   "no_hit": 6,
+   "pick_ms_median": 0.04895000165561214,
+   "disagreements": [
+    {
+     "vertex": 70,
+     "picked": "clav_R",
+     "truth": "neck",
+     "agree": false,
+     "w_picked": 0.375,
+     "w_truth": 0.4
+    },
+    {
+     "vertex": 73,
+     "picked": "neck",
+     "truth": "clav_L",
+     "agree": false,
+     "w_picked": 0.363,
+     "w_truth": 0.466
+    },
+    {
+     "vertex": 573,
+     "picked": "thigh_R",
+     "truth": "shin_R",
+     "agree": false,
+     "w_picked": 0.642,
+     "w_truth": 0.548
+    },
+    {
+     "vertex": 442,
+     "picked": "uarm_R",
+     "truth": "farm_R",
+     "agree": false,
+     "w_picked": 0.667,
+     "w_truth": 0.537
+    },
+    {
+     "vertex": 644,
+     "picked": "toe_R",
+     "truth": "foot_R",
+     "agree": false,
+     "w_picked": 0.573,
+     "w_truth": 0.512
+    },
+    {
+     "vertex": 372,
+     "picked": "toe_L",
+     "truth": "foot_L",
+     "agree": false,
+     "w_picked": 0.571,
+     "w_truth": 0.513
+    },
+    {
+     "vertex": 444,
+     "picked": "uarm_R",
+     "truth": "farm_R",
+     "agree": false,
+     "w_picked": 0.575,
+     "w_truth": 0.538
+    }
+   ],
+   "rows": [
+    {
+     "vertex": 70,
+     "picked": "clav_R",
+     "truth": "neck",
+     "agree": false,
+     "w_picked": 0.375,
+     "w_truth": 0.4
+    },
+    {
+     "vertex": 587,
+     "picked": "shin_R",
+     "truth": "shin_R",
+     "agree": true,
+     "w_picked": 0.998,
+     "w_truth": 0.997
+    },
+    {
+     "vertex": 73,
+     "picked": "neck",
+     "truth": "clav_L",
+     "agree": false,
+     "w_picked": 0.363,
+     "w_truth": 0.466
+    },
+    {
+     "vertex": 659,
+     "picked": "toe_R",
+     "truth": "toe_R",
+     "agree": true,
+     "w_picked": 0.972,
+     "w_truth": 0.96
+    },
+    {
+     "vertex": 308,
+     "picked": "shin_L",
+     "truth": "shin_L",
+     "agree": true,
+     "w_picked": 0.971,
+     "w_truth": 0.979
+    },
+    {
+     "vertex": 452,
+     "picked": "farm_R",
+     "truth": "farm_R",
+     "agree": true,
+     "w_picked": 0.929,
+     "w_truth": 0.956
+    }
+   ]
+  },
+  "2 chest hips pinned": {
+   "kind": "rot",
+   "section": "spine3",
+   "twist_deg_chest": -8.3,
+   "rot_deg_chest": 43.9,
+   "spine_twists": [
+    -3.7,
+    0.0,
+    -8.3
+   ],
+   "hand_vs_chest_mm": {
+    "hand_R": 0.0,
+    "hand_L": 0.0
+   },
+   "pinned_moved_mm": {
+    "hips": 0.31
+   },
+   "pops": 0,
+   "step_ms_median": 19.95724999869708,
+   "step_ms_max": 32.68930000194814,
+   "target_angle_deg": 42.12937318267324
+  },
+  "2 chest feet pinned": {
+   "kind": "rot",
+   "section": "spine3",
+   "twist_deg_chest": 38.6,
+   "rot_deg_chest": 39.8,
+   "spine_twists": [
+    19.4,
+    0.0,
+    38.6
+   ],
+   "hand_vs_chest_mm": {
+    "hand_R": 0.0,
+    "hand_L": 0.0
+   },
+   "pinned_moved_mm": {
+    "foot_L": 0.02,
+    "foot_R": 0.03
+   },
+   "pops": 0,
+   "step_ms_median": 19.911100000172155,
+   "step_ms_max": 23.932399999466725,
+   "target_angle_deg": 39.57734257773298
+  },
+  "2 chest hips+feet pinned": {
+   "kind": "rot",
+   "section": "spine3",
+   "twist_deg_chest": -8.3,
+   "rot_deg_chest": 43.9,
+   "spine_twists": [
+    -3.7,
+    0.0,
+    -8.3
+   ],
+   "hand_vs_chest_mm": {
+    "hand_R": 0.0,
+    "hand_L": 0.0
+   },
+   "pinned_moved_mm": {
+    "hips": 0.31,
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "pops": 0,
+   "step_ms_median": 19.721250002476154,
+   "step_ms_max": 23.155200004111975,
+   "target_angle_deg": 42.131930291230965
+  },
+  "3 chest +40": {
+   "section": "spine3",
+   "asked_deg": 40,
+   "reached_twist_deg": 40.0,
+   "total_rot_deg": 40.0,
+   "pin_slip_mm": {
+    "hips": 0.01
+   },
+   "pops": 0,
+   "kind": "rot"
+  },
+  "3 chest -40": {
+   "section": "spine3",
+   "asked_deg": -40,
+   "reached_twist_deg": -40.0,
+   "total_rot_deg": 40.0,
+   "pin_slip_mm": {
+    "hips": 0.01
+   },
+   "pops": 0,
+   "kind": "rot"
+  },
+  "3 forearm +60": {
+   "section": "farm_L",
+   "asked_deg": 60,
+   "reached_twist_deg": 60.0,
+   "total_rot_deg": 60.0,
+   "pin_slip_mm": {
+    "elbow_L": 0.0,
+    "hand_L": 0.0
+   },
+   "pops": 0,
+   "kind": "rot"
+  },
+  "3 forearm -60": {
+   "section": "farm_L",
+   "asked_deg": -60,
+   "reached_twist_deg": -60.0,
+   "total_rot_deg": 60.0,
+   "pin_slip_mm": {
+    "elbow_L": 0.0,
+    "hand_L": 0.0
+   },
+   "pops": 0,
+   "kind": "rot"
+  },
+  "3 head +40": {
+   "section": "head",
+   "asked_deg": 40,
+   "reached_twist_deg": 40.0,
+   "total_rot_deg": 40.0,
+   "pin_slip_mm": {
+    "hips": 0.0
+   },
+   "pops": 0,
+   "kind": "rot"
+  },
+  "3 head -40": {
+   "section": "head",
+   "asked_deg": -40,
+   "reached_twist_deg": -40.0,
+   "total_rot_deg": 40.0,
+   "pin_slip_mm": {
+    "hips": 0.0
+   },
+   "pops": 0,
+   "kind": "rot"
+  },
+  "4 upper arm R": {
+   "skin_drag": {
+    "kind": "rot",
+    "shoulder_rot_deg": 41.2,
+    "elbow_moved_mm": 272.44,
+    "elbow_target_down_mm": 200,
+    "hand_moved_mm": 429.43,
+    "pops": 0,
+    "step_ms_median": 18.414450001728255
+   },
+   "old_child_joint_drag": {
+    "shoulder_rot_deg": 29.4,
+    "elbow_moved_mm": 198.82,
+    "hand_moved_mm": 306.72,
+    "step_ms_median": 18.517299999075476
+   }
+  },
+  "5a press without moving": {
+   "channels_changed_max": 0.0,
+   "keys_added": 0,
+   "joints_moved_mm": 0.0
+  },
+  "5b Esc auto": {
+   "channels_diff_max": 0.0,
+   "joints_moved_mm": 0.0,
+   "pins_ok": {
+    "mm": 0.0,
+    "differs": []
+   }
+  },
+  "5b Esc twist": {
+   "channels_diff_max": 0.0,
+   "joints_moved_mm": 0.0,
+   "pins_ok": {
+    "mm": 0.0,
+    "differs": []
+   }
+  },
+  "5b Esc trackball": {
+   "channels_diff_max": 0.0,
+   "joints_moved_mm": 0.0,
+   "pins_ok": {
+    "mm": 0.0,
+    "differs": []
+   }
+  },
+  "5c undo": {
+   "changed_by_drag": 0.4699426591396332,
+   "channels_diff_after_undo": 0.0,
+   "pins_ok": {
+    "mm": 0.0,
+    "differs": []
+   }
+  }
+ }
+}

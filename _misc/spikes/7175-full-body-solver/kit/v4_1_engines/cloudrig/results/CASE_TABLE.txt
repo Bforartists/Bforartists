@@ -1,0 +1,248 @@
+tool-path fit, joint max mm, reach 0.25, FK state | T | 56.98 -> 2.24
+tool-path fit, joint max mm, reach 0.50, FK state | T | 100.2 -> 6.34
+tool-path fit, joint max mm, reach 1.00, FK state | T | 139.23 -> 10.23
+tool-path fit, joint max mm, twist 0.50, FK state | T | 38.57 -> 4.71
+tool-path fit, joint max mm, reach 0.25, arms/legs IK, spine FK | T | 56.97 -> 4.33
+tool-path fit, joint max mm, reach 0.50, arms/legs IK, spine FK | T | 100.19 -> 13.62
+tool-path fit, joint max mm, reach 1.00, arms/legs IK, spine FK | T | 139.23 -> 27.47
+tool-path fit, joint max mm, twist 0.50, arms/legs IK, spine FK | T | 38.57 -> 14.0
+tool-path fit, joint max mm, reach 0.25, FK state | LIKOR | 2.24 -> 2.24
+tool-path fit, joint max mm, reach 0.50, FK state | LIKOR | 6.33 -> 6.33
+tool-path fit, joint max mm, reach 1.00, FK state | LIKOR | 10.23 -> 10.23
+tool-path fit, joint max mm, twist 0.50, FK state | LIKOR | 4.71 -> 4.71
+tool-path fit, joint max mm, reach 0.25, arms/legs IK, spine FK | LIKOR | 0.76 -> 0.76
+tool-path fit, joint max mm, reach 0.50, arms/legs IK, spine FK | LIKOR | 2.16 -> 2.16
+tool-path fit, joint max mm, reach 1.00, arms/legs IK, spine FK | LIKOR | 3.48 -> 3.48
+tool-path fit, joint max mm, twist 0.50, arms/legs IK, spine FK | LIKOR | 1.62 -> 1.62
+check: FK fit reach, joint max mm | T | 100.2 -> 6.34
+check: IK fit as found reach, joint max mm | T | 100.2 -> 13.63
+check: FK fit reach, joint max mm | LIKOR | 6.33 -> 6.33
+check: IK fit as found reach, joint max mm | LIKOR | 2.16 -> 2.16
+touch (22 starts of this run), worst mesh mm | T | 143.66 -> 0.0
+2 mm drag from every joint, worst mesh mm, starts with the spine in FK (23 starts) | T | 541.39 -> 6.74
+2 mm drag from every joint, worst mesh mm, starts with the spine in stored IK state (6 starts) | T | 95.4 -> 392.66
+2 mm drag, worst mesh mm: rest, stored state (all IK, Spine_ik 1) | T | 3.79 -> 255.88
+2 mm drag, worst mesh mm: TORSO-Spine Z 30 (turn) | T | 144.35 -> 4.82
+2 mm drag, worst mesh mm: TORSO-Spine Z 90 (turn) | T | 541.39 -> 4.86
+2 mm drag, worst mesh mm: TORSO-Spine X 30 (turn) | T | 109.62 -> 6.41
+2 mm drag, worst mesh mm: TORSO-Spine Y 30 (turn) | T | 104.98 -> 4.89
+2 mm drag, worst mesh mm: TORSO-Spine Z 30 (turn), IK legs | T | 154.5 -> 4.86
+2 mm drag, worst mesh mm: FK-UpperArm.R moved 30 mm up | T | 31.17 -> 4.74
+2 mm drag, worst mesh mm: FK-Thigh.L moved 40 mm fwd | T | 40.89 -> 4.74
+2 mm drag, worst mesh mm: FK-Spine moved 50 mm side | T | 34.93 -> 4.87
+touch (22 starts of this run), worst mesh mm | LIKOR | 65.43 -> 0.0
+2 mm drag from every joint, worst mesh mm, starts with the spine in FK (23 starts) | LIKOR | 182.51 -> 6.74
+2 mm drag from every joint, worst mesh mm, starts with the spine in stored IK state (6 starts) | LIKOR | 4.83 -> 4.83
+2 mm drag, worst mesh mm: rest, stored state (all IK, Spine_ik 1) | LIKOR | 4.81 -> 4.81
+2 mm drag, worst mesh mm: TORSO-Spine Z 30 (turn) | LIKOR | 65.78 -> 4.83
+2 mm drag, worst mesh mm: TORSO-Spine Z 90 (turn) | LIKOR | 182.51 -> 4.86
+2 mm drag, worst mesh mm: TORSO-Spine X 30 (turn) | LIKOR | 66.4 -> 6.41
+2 mm drag, worst mesh mm: TORSO-Spine Y 30 (turn) | LIKOR | 18.44 -> 4.89
+2 mm drag, worst mesh mm: TORSO-Spine Z 30 (turn), IK legs | LIKOR | 69.57 -> 4.89
+2 mm drag, worst mesh mm: FK-UpperArm.R moved 30 mm up | LIKOR | 31.1 -> 4.81
+2 mm drag, worst mesh mm: FK-Thigh.L moved 40 mm fwd | LIKOR | 40.89 -> 4.81
+2 mm drag, worst mesh mm: FK-Spine moved 50 mm side | LIKOR | 50.61 -> 4.88
+real drag hand from [rest, FK state]: target miss mm / pinned parts moved mm | T | 20.61 / 0.00 -> 0.25 / 0.00
+real drag hips from [rest, FK state]: target miss mm / pinned parts moved mm | T | 1.33 / 0.00 -> 1.33 / 0.00
+real drag chest from [rest, FK state]: target miss mm / pinned parts moved mm | T | 9.18 / 0.00 -> 9.18 / 0.00
+real drag foot from [rest, FK state]: target miss mm / pinned parts moved mm | T | 0.59 / 0.00 -> 0.59 / 0.00
+real drag hand from [rest, stored state (all IK, Spine_ik 1)]: target miss mm / pinned parts moved mm | T | 7.87 / 0.00 -> 85.93 / 0.00
+real drag hips from [rest, stored state (all IK, Spine_ik 1)]: target miss mm / pinned parts moved mm | T | 1.33 / 0.01 -> 1.33 / 0.00
+real drag chest from [rest, stored state (all IK, Spine_ik 1)]: target miss mm / pinned parts moved mm | T | 9.18 / 0.00 -> 9.18 / 0.00
+real drag foot from [rest, stored state (all IK, Spine_ik 1)]: target miss mm / pinned parts moved mm | T | 0.59 / 0.00 -> 0.59 / 0.00
+real drag hand from [FK-Spine Z 30]: target miss mm / pinned parts moved mm | T | 108.61 / 0.00 -> 4.08 / 0.02
+real drag hips from [FK-Spine Z 30]: target miss mm / pinned parts moved mm | T | 1.33 / 0.00 -> 1.33 / 0.00
+real drag chest from [FK-Spine Z 30]: target miss mm / pinned parts moved mm | T | 9.12 / 0.00 -> 9.18 / 0.00
+real drag foot from [FK-Spine Z 30]: target miss mm / pinned parts moved mm | T | 0.59 / 0.00 -> 0.59 / 0.00
+real drag hand from [FK-Chest Y 30]: target miss mm / pinned parts moved mm | T | 61.74 / 0.00 -> 12.70 / 0.00
+real drag hips from [FK-Chest Y 30]: target miss mm / pinned parts moved mm | T | 1.33 / 0.00 -> 1.33 / 0.00
+real drag chest from [FK-Chest Y 30]: target miss mm / pinned parts moved mm | T | 9.18 / 0.00 -> 9.18 / 0.00
+real drag foot from [FK-Chest Y 30]: target miss mm / pinned parts moved mm | T | 0.59 / 0.00 -> 0.59 / 0.00
+real drag hand from [HipsLower-Spine X 30]: target miss mm / pinned parts moved mm | T | 52.56 / 0.00 -> 1.91 / 0.00
+real drag hips from [HipsLower-Spine X 30]: target miss mm / pinned parts moved mm | T | 1.31 / 0.00 -> 1.31 / 0.00
+real drag chest from [HipsLower-Spine X 30]: target miss mm / pinned parts moved mm | T | 12.53 / 0.05 -> 21.52 / 0.05
+real drag foot from [HipsLower-Spine X 30]: target miss mm / pinned parts moved mm | T | 0.65 / 0.01 -> 0.66 / 0.01
+real drag hand from [CHST-Spine Y 30 (IK spine)]: target miss mm / pinned parts moved mm | T | 55.53 / 0.00 -> 195.27 / 0.00
+real drag hips from [CHST-Spine Y 30 (IK spine)]: target miss mm / pinned parts moved mm | T | 1.33 / 0.01 -> 1.33 / 0.00
+real drag chest from [CHST-Spine Y 30 (IK spine)]: target miss mm / pinned parts moved mm | T | 9.18 / 0.00 -> 9.18 / 0.00
+real drag foot from [CHST-Spine Y 30 (IK spine)]: target miss mm / pinned parts moved mm | T | 0.59 / 0.00 -> 0.59 / 0.00
+real drag hand from [HIP-Spine X 20 (IK spine)]: target miss mm / pinned parts moved mm | T | 7.65 / 0.01 -> 333.39 / 0.01
+real drag hips from [HIP-Spine X 20 (IK spine)]: target miss mm / pinned parts moved mm | T | 1.47 / 16.55 -> 1.47 / 16.55
+real drag chest from [HIP-Spine X 20 (IK spine)]: target miss mm / pinned parts moved mm | T | 9.42 / 16.55 -> 9.42 / 16.55
+real drag foot from [HIP-Spine X 20 (IK spine)]: target miss mm / pinned parts moved mm | T | 17.25 / 0.02 -> 17.25 / 0.01
+real drag hand from [combined FK spine]: target miss mm / pinned parts moved mm | T | 38.28 / 0.00 -> 5.47 / 0.00
+real drag hips from [combined FK spine]: target miss mm / pinned parts moved mm | T | 1.30 / 0.00 -> 1.30 / 0.00
+real drag chest from [combined FK spine]: target miss mm / pinned parts moved mm | T | 9.04 / 0.00 -> 9.18 / 0.00
+real drag foot from [combined FK spine]: target miss mm / pinned parts moved mm | T | 0.62 / 0.00 -> 0.63 / 0.00
+real drag hand from [combined IK spine (stored)]: target miss mm / pinned parts moved mm | T | 17.22 / 0.00 -> 287.45 / 0.00
+real drag hips from [combined IK spine (stored)]: target miss mm / pinned parts moved mm | T | 0.60 / 0.00 -> 0.60 / 0.00
+real drag chest from [combined IK spine (stored)]: target miss mm / pinned parts moved mm | T | 8.95 / 0.00 -> 8.95 / 0.00
+real drag foot from [combined IK spine (stored)]: target miss mm / pinned parts moved mm | T | 0.13 / 0.00 -> 0.13 / 0.00
+real drag hand from [TORSO-Spine Z 30 (turn)]: target miss mm / pinned parts moved mm | T | 147.82 / 0.00 -> 0.23 / 0.01
+real drag hips from [TORSO-Spine Z 30 (turn)]: target miss mm / pinned parts moved mm | T | 1.31 / 0.01 -> 1.31 / 0.01
+real drag chest from [TORSO-Spine Z 30 (turn)]: target miss mm / pinned parts moved mm | T | 31.06 / 0.01 -> 9.13 / 0.00
+real drag foot from [TORSO-Spine Z 30 (turn)]: target miss mm / pinned parts moved mm | T | 0.58 / 0.00 -> 0.58 / 0.00
+real drag hand from [TORSO-Spine Z 90 (turn)]: target miss mm / pinned parts moved mm | T | 534.19 / 0.00 -> 0.22 / 0.01
+real drag hips from [TORSO-Spine Z 90 (turn)]: target miss mm / pinned parts moved mm | T | 3.77 / 0.01 -> 3.77 / 0.01
+real drag chest from [TORSO-Spine Z 90 (turn)]: target miss mm / pinned parts moved mm | T | 252.36 / 0.01 -> 9.28 / 0.01
+real drag foot from [TORSO-Spine Z 90 (turn)]: target miss mm / pinned parts moved mm | T | 1.22 / 0.01 -> 1.22 / 0.00
+real drag hand from [FK-UpperArm.R moved 40 mm up]: target miss mm / pinned parts moved mm | T | 51.99 / 0.00 -> 1.38 / 0.00
+real drag hips from [FK-UpperArm.R moved 40 mm up]: target miss mm / pinned parts moved mm | T | 1.33 / 0.00 -> 1.33 / 0.00
+real drag chest from [FK-UpperArm.R moved 40 mm up]: target miss mm / pinned parts moved mm | T | 9.18 / 0.00 -> 9.18 / 0.00
+real drag foot from [FK-UpperArm.R moved 40 mm up]: target miss mm / pinned parts moved mm | T | 0.59 / 0.00 -> 0.59 / 0.00
+real drag hand from [FK-Thigh.L moved 40 mm fwd]: target miss mm / pinned parts moved mm | T | 20.61 / 40.00 -> 0.25 / 0.00
+real drag hips from [FK-Thigh.L moved 40 mm fwd]: target miss mm / pinned parts moved mm | T | 1.33 / 40.00 -> 1.33 / 0.00
+real drag chest from [FK-Thigh.L moved 40 mm fwd]: target miss mm / pinned parts moved mm | T | 9.18 / 40.00 -> 9.18 / 0.01
+real drag foot from [FK-Thigh.L moved 40 mm fwd]: target miss mm / pinned parts moved mm | T | 39.97 / 0.00 -> 0.59 / 0.00
+real drag hand from [IK-Foot.L down 0.08 H (beyond reach)]: target miss mm / pinned parts moved mm | T | 2.25 / 0.04 -> 0.03 / 0.05
+real drag hips from [IK-Foot.L down 0.08 H (beyond reach)]: target miss mm / pinned parts moved mm | T | 1.40 / 87.99 -> 1.40 / 87.99
+real drag chest from [IK-Foot.L down 0.08 H (beyond reach)]: target miss mm / pinned parts moved mm | T | 9.22 / 28.68 -> 9.23 / 28.68
+real drag foot from [IK-Foot.L down 0.08 H (beyond reach)]: target miss mm / pinned parts moved mm | T | 33.85 / 0.00 -> 33.85 / 0.00
+real drag hand from [rest, FK state]: target miss mm / pinned parts moved mm | LIKOR | 0.25 / 0.00 -> 0.25 / 0.00
+real drag hips from [rest, FK state]: target miss mm / pinned parts moved mm | LIKOR | 1.33 / 0.00 -> 1.33 / 0.01
+real drag chest from [rest, FK state]: target miss mm / pinned parts moved mm | LIKOR | 9.17 / 0.00 -> 9.17 / 0.00
+real drag foot from [rest, FK state]: target miss mm / pinned parts moved mm | LIKOR | 0.59 / 0.00 -> 0.59 / 0.00
+real drag hand from [rest, stored state (all IK, Spine_ik 1)]: target miss mm / pinned parts moved mm | LIKOR | 0.03 / 0.00 -> 0.03 / 0.00
+real drag hips from [rest, stored state (all IK, Spine_ik 1)]: target miss mm / pinned parts moved mm | LIKOR | 1.33 / 0.01 -> 1.33 / 0.00
+real drag chest from [rest, stored state (all IK, Spine_ik 1)]: target miss mm / pinned parts moved mm | LIKOR | 9.12 / 0.00 -> 9.12 / 0.00
+real drag foot from [rest, stored state (all IK, Spine_ik 1)]: target miss mm / pinned parts moved mm | LIKOR | 0.59 / 0.00 -> 0.59 / 0.00
+real drag hand from [FK-Spine Z 30]: target miss mm / pinned parts moved mm | LIKOR | 1.80 / 0.00 -> 1.80 / 0.02
+real drag hips from [FK-Spine Z 30]: target miss mm / pinned parts moved mm | LIKOR | 1.33 / 0.00 -> 1.33 / 0.01
+real drag chest from [FK-Spine Z 30]: target miss mm / pinned parts moved mm | LIKOR | 9.17 / 0.00 -> 9.17 / 0.00
+real drag foot from [FK-Spine Z 30]: target miss mm / pinned parts moved mm | LIKOR | 0.59 / 0.00 -> 0.59 / 0.00
+real drag hand from [FK-Chest Y 30]: target miss mm / pinned parts moved mm | LIKOR | 12.70 / 0.00 -> 12.70 / 0.00
+real drag hips from [FK-Chest Y 30]: target miss mm / pinned parts moved mm | LIKOR | 1.33 / 0.00 -> 1.33 / 0.01
+real drag chest from [FK-Chest Y 30]: target miss mm / pinned parts moved mm | LIKOR | 9.17 / 0.00 -> 9.17 / 0.00
+real drag foot from [FK-Chest Y 30]: target miss mm / pinned parts moved mm | LIKOR | 0.59 / 0.00 -> 0.59 / 0.00
+real drag hand from [HipsLower-Spine X 30]: target miss mm / pinned parts moved mm | LIKOR | 0.83 / 0.00 -> 0.83 / 0.00
+real drag hips from [HipsLower-Spine X 30]: target miss mm / pinned parts moved mm | LIKOR | 1.31 / 0.00 -> 1.31 / 0.00
+real drag chest from [HipsLower-Spine X 30]: target miss mm / pinned parts moved mm | LIKOR | 21.50 / 0.05 -> 21.50 / 0.05
+real drag foot from [HipsLower-Spine X 30]: target miss mm / pinned parts moved mm | LIKOR | 0.65 / 0.01 -> 0.66 / 0.01
+real drag hand from [CHST-Spine Y 30 (IK spine)]: target miss mm / pinned parts moved mm | LIKOR | 12.28 / 0.00 -> 12.28 / 0.00
+real drag hips from [CHST-Spine Y 30 (IK spine)]: target miss mm / pinned parts moved mm | LIKOR | 1.33 / 0.01 -> 1.33 / 0.00
+real drag chest from [CHST-Spine Y 30 (IK spine)]: target miss mm / pinned parts moved mm | LIKOR | 9.12 / 0.00 -> 9.12 / 0.00
+real drag foot from [CHST-Spine Y 30 (IK spine)]: target miss mm / pinned parts moved mm | LIKOR | 0.59 / 0.00 -> 0.59 / 0.00
+real drag hand from [HIP-Spine X 20 (IK spine)]: target miss mm / pinned parts moved mm | LIKOR | 0.03 / 0.01 -> 0.03 / 0.01
+real drag hips from [HIP-Spine X 20 (IK spine)]: target miss mm / pinned parts moved mm | LIKOR | 1.47 / 16.55 -> 1.47 / 16.55
+real drag chest from [HIP-Spine X 20 (IK spine)]: target miss mm / pinned parts moved mm | LIKOR | 9.35 / 16.55 -> 9.35 / 16.55
+real drag foot from [HIP-Spine X 20 (IK spine)]: target miss mm / pinned parts moved mm | LIKOR | 17.25 / 0.02 -> 17.25 / 0.01
+real drag hand from [combined FK spine]: target miss mm / pinned parts moved mm | LIKOR | 3.55 / 0.00 -> 3.55 / 0.00
+real drag hips from [combined FK spine]: target miss mm / pinned parts moved mm | LIKOR | 1.30 / 0.00 -> 1.30 / 0.01
+real drag chest from [combined FK spine]: target miss mm / pinned parts moved mm | LIKOR | 9.17 / 0.00 -> 9.17 / 0.00
+real drag foot from [combined FK spine]: target miss mm / pinned parts moved mm | LIKOR | 0.62 / 0.00 -> 0.63 / 0.01
+real drag hand from [combined IK spine (stored)]: target miss mm / pinned parts moved mm | LIKOR | 5.05 / 0.00 -> 5.05 / 0.00
+real drag hips from [combined IK spine (stored)]: target miss mm / pinned parts moved mm | LIKOR | 0.60 / 0.00 -> 0.60 / 0.00
+real drag chest from [combined IK spine (stored)]: target miss mm / pinned parts moved mm | LIKOR | 8.88 / 0.00 -> 8.88 / 0.00
+real drag foot from [combined IK spine (stored)]: target miss mm / pinned parts moved mm | LIKOR | 0.13 / 0.00 -> 0.13 / 0.00
+real drag hand from [TORSO-Spine Z 30 (turn)]: target miss mm / pinned parts moved mm | LIKOR | 64.95 / 0.00 -> 0.23 / 0.01
+real drag hips from [TORSO-Spine Z 30 (turn)]: target miss mm / pinned parts moved mm | LIKOR | 1.31 / 0.01 -> 1.31 / 0.01
+real drag chest from [TORSO-Spine Z 30 (turn)]: target miss mm / pinned parts moved mm | LIKOR | 65.85 / 0.01 -> 9.11 / 0.01
+real drag foot from [TORSO-Spine Z 30 (turn)]: target miss mm / pinned parts moved mm | LIKOR | 0.58 / 0.00 -> 0.58 / 0.00
+real drag hand from [TORSO-Spine Z 90 (turn)]: target miss mm / pinned parts moved mm | LIKOR | 177.05 / 0.00 -> 0.22 / 0.01
+real drag hips from [TORSO-Spine Z 90 (turn)]: target miss mm / pinned parts moved mm | LIKOR | 3.77 / 0.01 -> 3.77 / 0.01
+real drag chest from [TORSO-Spine Z 90 (turn)]: target miss mm / pinned parts moved mm | LIKOR | 180.67 / 0.01 -> 9.27 / 0.01
+real drag foot from [TORSO-Spine Z 90 (turn)]: target miss mm / pinned parts moved mm | LIKOR | 1.22 / 0.01 -> 1.23 / 0.00
+real drag hand from [FK-UpperArm.R moved 40 mm up]: target miss mm / pinned parts moved mm | LIKOR | 40.14 / 0.00 -> 1.38 / 0.00
+real drag hips from [FK-UpperArm.R moved 40 mm up]: target miss mm / pinned parts moved mm | LIKOR | 1.33 / 0.00 -> 1.33 / 0.01
+real drag chest from [FK-UpperArm.R moved 40 mm up]: target miss mm / pinned parts moved mm | LIKOR | 9.17 / 0.00 -> 9.17 / 0.00
+real drag foot from [FK-UpperArm.R moved 40 mm up]: target miss mm / pinned parts moved mm | LIKOR | 0.59 / 0.00 -> 0.59 / 0.00
+real drag hand from [FK-Thigh.L moved 40 mm fwd]: target miss mm / pinned parts moved mm | LIKOR | 0.25 / 40.00 -> 0.25 / 0.00
+real drag hips from [FK-Thigh.L moved 40 mm fwd]: target miss mm / pinned parts moved mm | LIKOR | 1.33 / 40.00 -> 1.33 / 0.01
+real drag chest from [FK-Thigh.L moved 40 mm fwd]: target miss mm / pinned parts moved mm | LIKOR | 9.17 / 40.00 -> 9.17 / 0.01
+real drag foot from [FK-Thigh.L moved 40 mm fwd]: target miss mm / pinned parts moved mm | LIKOR | 39.97 / 0.00 -> 0.59 / 0.00
+real drag hand from [IK-Foot.L down 0.08 H (beyond reach)]: target miss mm / pinned parts moved mm | LIKOR | 0.03 / 0.04 -> 0.03 / 0.04
+real drag hips from [IK-Foot.L down 0.08 H (beyond reach)]: target miss mm / pinned parts moved mm | LIKOR | 1.40 / 87.99 -> 1.40 / 87.99
+real drag chest from [IK-Foot.L down 0.08 H (beyond reach)]: target miss mm / pinned parts moved mm | LIKOR | 9.21 / 28.68 -> 9.21 / 28.68
+real drag foot from [IK-Foot.L down 0.08 H (beyond reach)]: target miss mm / pinned parts moved mm | LIKOR | 33.85 / 0.00 -> 33.85 / 0.00
+body control turned, touch: mesh mm, control angle after the touch (deg) | T TORSO-Spine Z 30 | 143.66 / [0.0, -0.0, 0.0] -> 0.00 / [0.0, -0.0, 30.0]
+body control turned, touch: mesh mm, control angle after the touch (deg) | T TORSO-Spine Z 90 | 540.85 / [0.0, -0.0, 0.0] -> 0.00 / [0.0, -0.0, 90.0]
+body control turned, touch: mesh mm, control angle after the touch (deg) | T TORSO-Spine X 15 | 46.67 / [0.0, -0.0, 0.0] -> 0.00 / [15.0, -0.0, 0.0]
+Euler key, touch at frame 11 then key: worst mesh mm over frames 3..19, value at frame 11 after | T no flip: FK-UpperArm.R (10,20,30)->(30,40,50) | 0.0 / [20.0, 30.0, 40.0] -> 0.0 / [20.0, 30.0, 40.0]
+Euler key, touch at frame 11 then key: worst mesh mm over frames 3..19, value at frame 11 after | T Y past 90: FK-UpperArm.R (40,100,0)->(60,120,10) | 0.0 / [50.0, 110.0, 5.0] -> 0.0 / [50.0, 110.0, 5.0]
+Euler key, touch at frame 11 then key: worst mesh mm over frames 3..19, value at frame 11 after | T X past 180: FK-Hand.R (170,0,0)->(230,0,0) | 401.2 / [-160.0, 0.0, -0.0] -> 0.0 / [200.0, 0.0, 0.0]
+hips drag 0.05 H, IK foot target beyond reach: pinned foot moved mm (rig alone: 70.5) | T stretch off (stored) | IK-Foot.L down 0.04 H | 70.54 -> 70.54
+hips drag 0.05 H, IK foot target beyond reach: pinned foot moved mm (rig alone: 89.4) | T stretch off (stored) | IK-Foot.L down 0.08 H | 87.99 -> 87.99
+hips drag 0.05 H, IK foot target beyond reach: pinned foot moved mm (rig alone: 0.0) | T ik_stretch_left_leg 1 | IK-Foot.L down 0.04 H | 0.0 -> 0.0
+hips drag 0.05 H, IK foot target beyond reach: pinned foot moved mm (rig alone: 0.0) | T ik_stretch_left_leg 1 | IK-Foot.L down 0.08 H | 0.0 -> 0.0
+memory: worst zero-length drag rig mm over 5 edits | T | 198.03 -> 0.0
+body control turned, touch: mesh mm, control angle after the touch (deg) | LIKOR TORSO-Spine Z 30 | 65.43 / [0.0, -0.0, 0.0] -> 0.00 / [0.0, -0.0, 30.0]
+body control turned, touch: mesh mm, control angle after the touch (deg) | LIKOR TORSO-Spine Z 90 | 182.31 / [0.0, -0.0, 0.0] -> 0.00 / [0.0, -0.0, 90.0]
+body control turned, touch: mesh mm, control angle after the touch (deg) | LIKOR TORSO-Spine X 15 | 32.96 / [0.0, -0.0, 0.0] -> 0.00 / [15.0, -0.0, 0.0]
+Euler key, touch at frame 11 then key: worst mesh mm over frames 3..19, value at frame 11 after | LIKOR no flip: FK-UpperArm.R (10,20,30)->(30,40,50) | 0.0 / [20.0, 30.0, 40.0] -> 0.0 / [20.0, 30.0, 40.0]
+Euler key, touch at frame 11 then key: worst mesh mm over frames 3..19, value at frame 11 after | LIKOR Y past 90: FK-UpperArm.R (40,100,0)->(60,120,10) | 0.0 / [50.0, 110.0, 5.0] -> 0.0 / [50.0, 110.0, 5.0]
+Euler key, touch at frame 11 then key: worst mesh mm over frames 3..19, value at frame 11 after | LIKOR X past 180: FK-Hand.R (170,0,0)->(230,0,0) | 401.2 / [-160.0, 0.0, -0.0] -> 0.0 / [200.0, 0.0, 0.0]
+hips drag 0.05 H, IK foot target beyond reach: pinned foot moved mm (rig alone: 70.5) | LIKOR stretch off (stored) | IK-Foot.L down 0.04 H | 70.54 -> 70.54
+hips drag 0.05 H, IK foot target beyond reach: pinned foot moved mm (rig alone: 89.4) | LIKOR stretch off (stored) | IK-Foot.L down 0.08 H | 87.99 -> 87.99
+hips drag 0.05 H, IK foot target beyond reach: pinned foot moved mm (rig alone: 0.0) | LIKOR ik_stretch_left_leg 1 | IK-Foot.L down 0.04 H | 0.0 -> 0.0
+hips drag 0.05 H, IK foot target beyond reach: pinned foot moved mm (rig alone: 0.0) | LIKOR ik_stretch_left_leg 1 | IK-Foot.L down 0.08 H | 0.0 -> 0.0
+memory: worst zero-length drag rig mm over 5 edits | LIKOR | 0.0 -> 0.0
+touchkeys euler, at key: worst mesh mm over frames 1..37 (12 grabs-cases) | T | 1749.21 -> 0.0
+touchkeys euler, between keys: worst mesh mm over frames 1..37 (12 grabs-cases) | T | 1749.22 -> 0.0
+touchkeys quat, at key: worst mesh mm over frames 1..37 (12 grabs-cases) | T | 0.01 -> 0.0
+touchkeys quat, between keys: worst mesh mm over frames 1..37 (12 grabs-cases) | T | 279.53 -> 0.0
+touchkeys axis, at key: worst mesh mm over frames 1..37 (12 grabs-cases) | T | 1204.03 -> 0.0
+touchkeys axis, between keys: worst mesh mm over frames 1..37 (12 grabs-cases) | T | 1394.22 -> 0.0
+dragkeys euler: largest turn between neighbouring frames before -> after a real hand drag | T | 20.5 -> 143.8 deg -> 20.5 -> 20.5 deg
+dragkeys quat: largest turn between neighbouring frames before -> after a real hand drag | T | 64.9 -> 64.9 deg -> 64.9 -> 64.9 deg
+dragkeys axis: largest turn between neighbouring frames before -> after a real hand drag | T | 20.5 -> 177.7 deg -> 20.5 -> 20.5 deg
+repeat: 50 touches through the remembered pose, worst mesh mm over frames (euler/quat/axis/quat linear/static) | T | [1748.82, 279.55, 1087.31, 227.58, 72.93] -> [0.0, 0.0, 0.0, 0.0, 0.0]
+touchkeys euler, at key: worst mesh mm over frames 1..37 (12 grabs-cases) | LIKOR | 1749.21 -> 0.0
+touchkeys euler, between keys: worst mesh mm over frames 1..37 (12 grabs-cases) | LIKOR | 1749.21 -> 0.0
+touchkeys quat, at key: worst mesh mm over frames 1..37 (12 grabs-cases) | LIKOR | 0.01 -> 0.0
+touchkeys quat, between keys: worst mesh mm over frames 1..37 (12 grabs-cases) | LIKOR | 279.53 -> 0.0
+touchkeys axis, at key: worst mesh mm over frames 1..37 (12 grabs-cases) | LIKOR | 1204.04 -> 0.0
+touchkeys axis, between keys: worst mesh mm over frames 1..37 (12 grabs-cases) | LIKOR | 1168.41 -> 0.0
+dragkeys euler: largest turn between neighbouring frames before -> after a real hand drag | LIKOR | 20.5 -> 143.8 deg -> 20.5 -> 20.5 deg
+dragkeys quat: largest turn between neighbouring frames before -> after a real hand drag | LIKOR | 64.9 -> 64.9 deg -> 64.9 -> 64.9 deg
+dragkeys axis: largest turn between neighbouring frames before -> after a real hand drag | LIKOR | 20.5 -> 169.8 deg -> 20.5 -> 20.5 deg
+repeat: 50 touches through the remembered pose, worst mesh mm over frames (euler/quat/axis/quat linear/static) | LIKOR | [1748.82, 279.53, 1341.11, 227.54, 0.02] -> [0.0, 0.0, 0.0, 0.0, 0.0]
+kit touch group fk_loc (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | T | 53.55; 50.0 / 22.6 -> 0.00; 0.0 / 0.0
+kit touch group body_turn (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | T | 540.85; 92.0 / 180.0 -> 0.00; 0.0 / 0.0
+kit touch group keyed_past180 (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | T | 818.41; 128.1 / 160.0 -> 0.00; 0.0 / 0.0
+kit touch group fk_turn (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | T | 102.99; 0.0 / 30.0 -> 0.00; 0.0 / 0.0
+kit touch group unwritten_control (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | T | 71.59; 0.0 / 20.0 -> 0.00; 0.0 / 0.0
+kit touch group combined (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | T | 112.25; 0.0 / 44.8 -> 0.00; 0.0 / 0.0
+kit touch group scale_length (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | T | 0.13; 0.0 / 0.1 -> 0.00; 0.0 / 0.0
+kit touch all starts: worst mesh mm; starts over 1 mm | T | 818.41; 54 of 275 -> 0.03; 0 of 275
+kit pinned hand drags (same starts): pinned moved max mm; rows pinned over 1 mm; miss median / max mm | T | 50.00; 8; 20.61 / 632.3 -> 0.29; 0; 0.25 / 194.6
+kit pinned hips drags (same starts): pinned moved max mm; rows pinned over 1 mm; miss median / max mm | T | 372.74; 40; 1.33 / 88.8 -> 372.75; 34; 1.33 / 88.8
+kit pinned group fk_loc: pinned moved max mm / dragged miss max mm | T | 50.0 / 51.2 -> 16.2 / 5.1
+kit pinned group body_turn: pinned moved max mm / dragged miss max mm | T | 1.4 / 534.2 -> 1.4 / 88.7
+kit touch group fk_loc (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | LIKO | 53.28; 50.0 / 0.0 -> 0.00; 0.0 / 0.0
+kit touch group body_turn (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | LIKO | 185.00; 92.0 / 90.0 -> 0.00; 0.0 / 0.0
+kit touch group keyed_past180 (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | LIKO | 269.60; 128.1 / 160.0 -> 0.00; 0.0 / 0.0
+kit touch group fk_turn (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | LIKO | 0.00; 0.0 / 0.0 -> 0.00; 0.0 / 0.0
+kit touch group unwritten_control (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | LIKO | 0.00; 0.0 / 0.0 -> 0.00; 0.0 / 0.0
+kit touch group combined (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | LIKO | 0.23; 0.0 / 0.0 -> 0.00; 0.0 / 0.0
+kit touch group scale_length (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | LIKO | 0.12; 0.0 / 0.0 -> 0.00; 0.0 / 0.0
+kit touch all starts: worst mesh mm; starts over 1 mm | LIKO | 269.60; 30 of 277 -> 0.03; 0 of 277
+kit pinned hand drags (same starts): pinned moved max mm; rows pinned over 1 mm; miss median / max mm | LIKO | 50.00; 8; 0.25 / 246.4 -> 0.29; 0; 0.25 / 194.6
+kit pinned hips drags (same starts): pinned moved max mm; rows pinned over 1 mm; miss median / max mm | LIKO | 372.74; 39; 1.33 / 88.8 -> 372.74; 35; 1.33 / 88.8
+kit pinned group fk_loc: pinned moved max mm / dragged miss max mm | LIKO | 50.0 / 49.9 -> 16.2 / 5.1
+kit pinned group body_turn: pinned moved max mm / dragged miss max mm | LIKO | 11.8 / 177.0 -> 11.8 / 27.1
+kit touch group fk_loc (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | LIKOR | 53.28; 50.0 / 0.0 -> 0.00; 0.0 / 0.0
+kit touch group body_turn (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | LIKOR | 185.00; 92.0 / 90.0 -> 0.00; 0.0 / 0.0
+kit touch group keyed_past180 (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | LIKOR | 269.60; 128.1 / 160.0 -> 0.00; 0.0 / 0.0
+kit touch group fk_turn (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | LIKOR | 0.00; 0.0 / 0.0 -> 0.00; 0.0 / 0.0
+kit touch group unwritten_control (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | LIKOR | 0.00; 0.0 / 0.0 -> 0.00; 0.0 / 0.0
+kit touch group combined (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | LIKOR | 0.23; 0.0 / 0.0 -> 0.00; 0.0 / 0.0
+kit touch group scale_length (same 275-277 starts): worst mesh mm; worst control move mm / turn deg | LIKOR | 0.12; 0.0 / 0.0 -> 0.00; 0.0 / 0.0
+kit touch all starts: worst mesh mm; starts over 1 mm | LIKOR | 269.60; 30 of 277 -> 0.03; 0 of 277
+kit pinned hand drags (same starts): pinned moved max mm; rows pinned over 1 mm; miss median / max mm | LIKOR | 50.00; 8; 0.25 / 246.4 -> 0.29; 0; 0.25 / 194.6
+kit pinned hips drags (same starts): pinned moved max mm; rows pinned over 1 mm; miss median / max mm | LIKOR | 372.74; 38; 1.33 / 88.8 -> 372.74; 35; 1.33 / 88.8
+kit pinned group fk_loc: pinned moved max mm / dragged miss max mm | LIKOR | 50.0 / 50.2 -> 16.2 / 5.1
+kit pinned group body_turn: pinned moved max mm / dragged miss max mm | LIKOR | 1.4 / 177.0 -> 11.8 / 27.1
+drift through the rig (200 cycles), mm: remembered hand / foot | T | 50.0 / 91.3 -> 62.4 / 16.1
+drift through the rig (200 cycles), mm: re-read hand / foot | T | 1393.0 / 355.1 -> 272.5 / 50.0
+foot hold slip mm: FK / FK retimed / FK keys by puppet / IK as found | T | [19.04, 19.107, 0.052, 0.005] -> [19.04, 19.107, 0.052, 0.005]
+memory (kit): worst rig mm; edits that still used the remembered pose | T | 198.04; 2 of 9 -> 0.00; 2 of 9
+Euler FK keys (kit keep): all joints at frame 11 / 5 / 16 mm; pinned limb joints 11 / 5 / 16 | T | 134.1 / 83.9 / 40.4; 0.99 / 0.38 / 0.44 -> 106.8 / 51.1 / 44.5; 0.99 / 0.38 / 0.44
+kit f1 FK fit joint max mm (reach .25/.5/1, crouch .5, twist .5) | T | [56.975, 100.196, 139.229, 0.007, 38.569] -> [2.238, 6.336, 10.229, 0.014, 4.708]
+kit f1 IK fit as found joint max mm (same poses) | T | [56.975, 100.196, 139.228, 0.052, 38.569] -> [4.327, 13.618, 27.483, 0.051, 13.992]
+drift through the rig (200 cycles), mm: remembered hand / foot | LIKO | 105.7 / 16.1 -> 105.7 / 16.1
+drift through the rig (200 cycles), mm: re-read hand / foot | LIKO | 220.9 / 16.1 -> 220.7 / 16.1
+foot hold slip mm: FK / FK retimed / FK keys by puppet / IK as found | LIKO | [19.041, 19.108, 0.005, 0.005] -> [19.041, 19.107, 0.018, 0.005]
+memory (kit): worst rig mm; edits that still used the remembered pose | LIKO | 0.00; 1 of 8 -> 0.00; 1 of 8
+Euler FK keys (kit keep): all joints at frame 11 / 5 / 16 mm; pinned limb joints 11 / 5 / 16 | LIKO | 106.0 / 29.6 / 63.7; 0.83 / 0.32 / 0.37 -> 106.0 / 29.6 / 63.7; 0.83 / 0.32 / 0.37
+kit f1 FK fit joint max mm (reach .25/.5/1, crouch .5, twist .5) | LIKO | [2.236, 6.332, 10.226, 0.004, 4.708] -> [2.237, 6.333, 10.226, 0.014, 4.708]
+kit f1 IK fit as found joint max mm (same poses) | LIKO | [0.762, 2.159, 3.485, 0.05, 1.615] -> [0.762, 2.157, 3.485, 0.05, 1.615]

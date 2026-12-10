@@ -1,0 +1,57 @@
+old solver lines 372, largest difference miss 0.0000 free 0.0000 pins 0.0000 mm
+puppet lines 372, worse 47, better 8
+  worse plain  S1   up300+fwd300                           miss    1.6 ->    5.6 | pins  0.00 ->  0.04 | free  114.2 ->  133.5
+  worse plain  S1   out212+up212+fwd300                    miss   41.7 ->   49.9 | pins  0.40 ->  0.47 | free  373.7 ->  373.9
+  worse plain  S4   elbow-up                               miss    1.4 ->    1.4 | pins  0.01 ->  0.02 | free    0.0 ->   49.3
+  worse plain  S4   elbow-down                             miss    1.4 ->    1.3 | pins  0.01 ->  0.02 | free    0.0 ->   54.6
+  worse plain  S4   elbow-back                             miss    1.3 ->    1.8 | pins  0.01 ->  0.02 | free    0.0 ->   71.8
+  worse plain  S4   elbow-fwd-up                           miss    1.4 ->    1.3 | pins  0.01 ->  0.01 | free    0.0 ->   36.5
+  worse plain  S5   hips side100                           miss    5.5 ->    5.9 | pins  0.01 ->  0.01 | free   98.0 ->  134.4
+  worse plain  S5   chest down100                          miss    2.3 ->    6.7 | pins  0.00 ->  0.01 | free  111.2 ->  176.2
+  worse plain  S6   out212+up212+fwd300                    miss    3.2 ->    8.4 | pins  0.00 ->  0.00 | free  278.2 ->  292.9
+  worse plain  S8   3b place elbow-fwd                     miss    0.4 ->    0.2 | pins  0.01 ->  0.02 | free    0.0 ->  108.1
+  worse plain  N1   reach low+in                           miss    1.9 ->    5.8 | pins  0.00 ->  0.01 | free  252.1 ->  264.7
+  worse plain  N7   hips back150                           miss    9.5 ->   10.1 | pins  0.02 ->  0.08 | free  151.2 ->  183.7
+  worse plain  N9   L hand to R knee                       miss    3.3 ->    8.9 | pins  0.17 ->  0.01 | free  262.4 ->  270.5
+  worse plain  E2   chest fwd150                 none      miss    8.5 ->   12.2 | pins  0.02 ->  0.07 | free  148.5 ->  144.1
+  worse plain  E2   chest fwd150                 PIN_rot   miss    8.5 ->   12.1 | pins  0.02 ->  0.05 | free  148.5 ->  144.3
+  worse plain  E2   chest fwd150                 LOCK_rot  miss    8.5 ->   12.2 | pins  0.02 ->  0.07 | free  148.5 ->  144.1
+  worse plain  E2   chest fwd150                 LOCK_stop miss    8.5 ->   12.2 | pins  0.02 ->  0.07 | free  148.5 ->  144.1
+  worse plain  E2   chest fwd150                 LOCK_both miss    8.5 ->   12.2 | pins  0.02 ->  0.07 | free  148.5 ->  144.1
+  worse plain  E2b  hand up300+fwd300            PIN_loc   miss   44.5 ->   58.2 | pins  0.43 ->  0.53 | free  171.8 ->  128.5
+  worse plain  E2b  hand up300+fwd300            PIN_both  miss   44.8 ->   59.0 | pins  0.43 ->  0.53 | free  169.2 ->  124.5
+  worse plain  E3   in reach: down400+fwd200     PIN_rot   miss    1.9 ->    5.0 | pins  0.00 ->  0.00 | free  232.8 ->  240.1
+  worse plain  E3   out of reach: up300+fwd300   PIN_rot   miss    1.9 ->    5.6 | pins  0.00 ->  0.00 | free  152.1 ->  149.4
+  worse plain  E3   in reach: down400+fwd200     PIN_both  miss  237.5 ->  237.5 | pins  1.32 ->  1.31 | free    1.0 ->   34.6
+  worse plain  E3   out of reach: up300+fwd300   PIN_both  miss  219.0 ->  219.0 | pins  1.32 ->  1.32 | free    0.7 ->   34.2
+  worse plain  E5   head top fwd120              none      miss    5.3 ->    8.7 | pins  0.01 ->  0.02 | free   69.3 ->   54.4
+  worse plain  E5   head top fwd120              PIN_rot   miss    5.1 ->    8.6 | pins  0.01 ->  0.02 | free   69.9 ->   54.4
+  worse plain  E5   head top fwd120              LOCK_rot  miss    5.3 ->    8.6 | pins  0.01 ->  0.02 | free   69.5 ->   54.8
+  worse plain  E4b  hips down150                 PIN_loc   miss    1.9 ->   11.8 | pins  0.01 ->  0.01 | free  233.1 ->  224.5
+  worse plain  E4b  hips back120+down80          PIN_loc   miss    1.8 ->   15.5 | pins  0.01 ->  0.01 | free  142.9 ->  136.2
+  worse plain  E4b  hips down150                 PIN_both  miss    2.4 ->   12.5 | pins  0.01 ->  0.01 | free  232.6 ->  223.9
+  worse plain  E4b  hips back120+down80          PIN_both  miss    2.0 ->    6.0 | pins  0.01 ->  0.01 | free  142.8 ->  140.7
+  worse rigify S4   elbow-back                             miss    3.4 ->    8.0 | pins  0.06 ->  0.14 | free  227.3 ->  224.1
+  worse rigify S5   hips side100                           miss    6.1 ->    7.2 | pins  0.03 ->  0.04 | free   96.2 ->  153.2
+  worse rigify S6   out212+up212+fwd300                    miss    4.6 ->   11.4 | pins  0.00 ->  0.00 | free  285.4 ->  289.4
+  worse rigify N1   reach low+in                           miss    2.7 ->    6.5 | pins  0.17 ->  0.01 | free  287.4 ->  263.1
+  worse rigify N6   chest back120+down80                   miss    2.6 ->    6.2 | pins  0.03 ->  0.02 | free  142.4 ->  138.3
+  worse rigify N7   hips back150                           miss    9.5 ->    9.5 | pins  0.02 ->  0.12 | free  151.0 ->  190.0
+  worse rigify N9   L hand to R knee                       miss    3.2 ->    9.6 | pins  0.00 ->  0.01 | free  303.0 ->  295.3
+  worse rigify E1   elbow up150                  PIN_both  miss   44.7 ->   53.2 | pins  0.45 ->  0.53 | free   92.8 ->   57.8
+  worse rigify E2b  hand up300+fwd300            PIN_loc   miss   53.2 ->   62.9 | pins  0.50 ->  0.56 | free  222.5 ->  150.6
+  worse rigify E2b  hand up300+fwd300            PIN_both  miss   58.6 ->   63.1 | pins  0.56 ->  0.57 | free  184.6 ->  148.8
+  worse rigify E2b  hand up300+fwd300            LOCK_both miss    1.8 ->    4.1 | pins  0.00 ->  0.00 | free  120.2 ->  152.5
+  worse rigify E3   in reach: down400+fwd200     PIN_rot   miss    3.3 ->    8.6 | pins  0.00 ->  0.00 | free  351.4 ->  335.4
+  worse rigify E3   out of reach: up300+fwd300   PIN_rot   miss    4.2 ->   10.5 | pins  0.00 ->  0.00 | free  194.4 ->  181.6
+  worse rigify E5   head top left120+down60      PIN_loc   miss   10.4 ->   16.0 | pins  0.11 ->  0.17 | free    6.5 ->    3.6
+  worse rigify E5   head top left120+down60      PIN_rot   miss    1.3 ->    3.0 | pins  0.00 ->  0.01 | free   33.6 ->   66.8
+  worse rigify E5   head top left120+down60      LOCK_stop miss   10.5 ->   17.4 | pins  0.00 ->  0.00 | free    0.0 ->    0.0
+  better plain  E2b  hand up300+fwd300            PIN_loc   miss   44.5 ->   58.2 | pins  0.43 ->  0.53 | free  171.8 ->  128.5
+  better plain  E2b  hand up300+fwd300            PIN_both  miss   44.8 ->   59.0 | pins  0.43 ->  0.53 | free  169.2 ->  124.5
+  better rigify S1   out212+up212+fwd300                    miss  187.7 ->  187.2 | pins  0.93 ->  0.93 | free  292.5 ->  211.6
+  better rigify S2   out212+up212+fwd300                    miss  249.6 ->  245.5 | pins  1.99 ->  2.08 | free   24.7 ->   26.4
+  better rigify S8   3b place elbow-fwd                     miss  385.1 ->  381.0 | pins  0.02 ->  0.02 | free    0.0 ->    0.0
+  better rigify E1   elbow up150                  PIN_both  miss   44.7 ->   53.2 | pins  0.45 ->  0.53 | free   92.8 ->   57.8
+  better rigify E2b  hand up300+fwd300            PIN_loc   miss   53.2 ->   62.9 | pins  0.50 ->  0.56 | free  222.5 ->  150.6
+  better rigify E2b  hand up300+fwd300            PIN_both  miss   58.6 ->   63.1 | pins  0.56 ->  0.57 | free  184.6 ->  148.8

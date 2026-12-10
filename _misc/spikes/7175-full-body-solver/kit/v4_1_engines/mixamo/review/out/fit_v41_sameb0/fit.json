@@ -1,0 +1,473 @@
+{
+ "version": "v41",
+ "env": {
+  "PUPPET_SAMEB": "0",
+  "PUPPET_NIL": null
+ },
+ "cap": 10,
+ "min_updates": 2,
+ "rows": [
+  {
+   "scenario": "reach",
+   "size": 0.4,
+   "mode": "fk",
+   "joint_mm": 0.0021356599980828935,
+   "angle_deg": 0.00914901306696893,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    260.6012111254195,
+    0.0005331201499700045
+   ],
+   "worst_joint": "toe_R"
+  },
+  {
+   "scenario": "reach",
+   "size": 0.4,
+   "mode": "ik",
+   "joint_mm": 0.2169827373958487,
+   "angle_deg": 0.05676673973441976,
+   "updates": 10,
+   "settled": true,
+   "change_mm": [
+    0.09046100148714162,
+    0.09463333175313851,
+    0.15374953131086397,
+    0.1538671941164521,
+    0.07091459950670824,
+    0.07091750515904775,
+    0.023597417891804928,
+    0.016142187957583196,
+    0.004163801478522534
+   ],
+   "worst_joint": "farm_R"
+  },
+  {
+   "scenario": "reach",
+   "size": 0.7,
+   "mode": "fk",
+   "joint_mm": 0.0032684478576937713,
+   "angle_deg": 0.0,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    377.7260450038841,
+    0.003822140584440565
+   ],
+   "worst_joint": "hand_end_L"
+  },
+  {
+   "scenario": "reach",
+   "size": 0.7,
+   "mode": "ik",
+   "joint_mm": 0.5580616449522223,
+   "angle_deg": 0.14047395166627963,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.008556744486450413
+   ],
+   "worst_joint": "farm_R"
+  },
+  {
+   "scenario": "reach",
+   "size": 1.0,
+   "mode": "fk",
+   "joint_mm": 0.003070397554946181,
+   "angle_deg": 0.006835676734184516,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    440.4435388814475,
+    0.0038165594562487894
+   ],
+   "worst_joint": "hips"
+  },
+  {
+   "scenario": "reach",
+   "size": 1.0,
+   "mode": "ik",
+   "joint_mm": 0.3541733806965858,
+   "angle_deg": 0.08999315877120549,
+   "updates": 10,
+   "settled": false,
+   "change_mm": [
+    0.3440028977007066,
+    0.09453409405934345,
+    0.0783933195068211,
+    0.029106846712692837,
+    0.23632381015851572,
+    0.0550650148436186,
+    0.0918336404586136,
+    0.09038076956627673,
+    0.03555875432491714
+   ],
+   "worst_joint": "farm_R"
+  },
+  {
+   "scenario": "crouch",
+   "size": 0.4,
+   "mode": "fk",
+   "joint_mm": 0.002551086292782131,
+   "angle_deg": 0.018015681525436138,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.003822140584440565
+   ],
+   "worst_joint": "neck"
+  },
+  {
+   "scenario": "crouch",
+   "size": 0.4,
+   "mode": "ik",
+   "joint_mm": 0.021355766343469456,
+   "angle_deg": 0.014332641202009912,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.00765913887224627
+   ],
+   "worst_joint": "foot_R"
+  },
+  {
+   "scenario": "crouch",
+   "size": 0.7,
+   "mode": "fk",
+   "joint_mm": 0.0026023683995002587,
+   "angle_deg": 0.012438764262040944,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.003822140584440565
+   ],
+   "worst_joint": "neck"
+  },
+  {
+   "scenario": "crouch",
+   "size": 0.7,
+   "mode": "ik",
+   "joint_mm": 0.01878681672920297,
+   "angle_deg": 0.012973423181935886,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.007824344196997613
+   ],
+   "worst_joint": "foot_L"
+  },
+  {
+   "scenario": "crouch",
+   "size": 1.0,
+   "mode": "fk",
+   "joint_mm": 0.0032355705724329475,
+   "angle_deg": 0.0,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.00763777183515613
+   ],
+   "worst_joint": "hand_L"
+  },
+  {
+   "scenario": "crouch",
+   "size": 1.0,
+   "mode": "ik",
+   "joint_mm": 0.03042268775494453,
+   "angle_deg": 0.022688120108653252,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.00763777183515613
+   ],
+   "worst_joint": "shin_L"
+  },
+  {
+   "scenario": "step",
+   "size": 0.4,
+   "mode": "fk",
+   "joint_mm": 0.0035952701279345837,
+   "angle_deg": 0.007991288133014775,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.004279940649399969
+   ],
+   "worst_joint": "neck"
+  },
+  {
+   "scenario": "step",
+   "size": 0.4,
+   "mode": "ik",
+   "joint_mm": 0.01267330448262208,
+   "angle_deg": 0.020883746231867794,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    0.015259254716682097,
+    0.007647998300717088
+   ],
+   "worst_joint": "farm_R"
+  },
+  {
+   "scenario": "step",
+   "size": 0.7,
+   "mode": "fk",
+   "joint_mm": 0.0037619868465020774,
+   "angle_deg": 0.016973793724714196,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    0.015375646402204434,
+    0.000476837158203125
+   ],
+   "worst_joint": "hand_end_L"
+  },
+  {
+   "scenario": "step",
+   "size": 0.7,
+   "mode": "ik",
+   "joint_mm": 0.017223586223379654,
+   "angle_deg": 0.02020689818129035,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    0.026777548363600197,
+    0.003921695744894977
+   ],
+   "worst_joint": "farm_L"
+  },
+  {
+   "scenario": "step",
+   "size": 1.0,
+   "mode": "fk",
+   "joint_mm": 0.0029448362191455543,
+   "angle_deg": 0.01770272266224355,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    0.037306527196308115,
+    0.0038517700246342443
+   ],
+   "worst_joint": "hand_L"
+  },
+  {
+   "scenario": "step",
+   "size": 1.0,
+   "mode": "ik",
+   "joint_mm": 0.09019349385751395,
+   "angle_deg": 0.018842332807169238,
+   "updates": 8,
+   "settled": true,
+   "change_mm": [
+    0.06878076427818133,
+    0.01144471266174983,
+    0.21463793967428707,
+    0.20576728556755744,
+    0.017745775285652538,
+    0.01230803441919356,
+    0.007746368324147784
+   ],
+   "worst_joint": "shin_L"
+  },
+  {
+   "scenario": "twist",
+   "size": 0.4,
+   "mode": "fk",
+   "joint_mm": 0.00285096887114564,
+   "angle_deg": 0.0,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    106.38102996889856,
+    0.003814697265625
+   ],
+   "worst_joint": "hips"
+  },
+  {
+   "scenario": "twist",
+   "size": 0.4,
+   "mode": "ik",
+   "joint_mm": 0.013358651070921036,
+   "angle_deg": 0.017613571013863193,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.007630325796988134
+   ],
+   "worst_joint": "farm_L"
+  },
+  {
+   "scenario": "twist",
+   "size": 0.7,
+   "mode": "fk",
+   "joint_mm": 0.003949519644881847,
+   "angle_deg": 0.007733896975765255,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    205.18023775718302,
+    0.0038517700246342443
+   ],
+   "worst_joint": "hand_end_R"
+  },
+  {
+   "scenario": "twist",
+   "size": 0.7,
+   "mode": "ik",
+   "joint_mm": 0.014144078211267362,
+   "angle_deg": 0.0,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.00434582856501536
+   ],
+   "worst_joint": "farm_R"
+  },
+  {
+   "scenario": "twist",
+   "size": 1.0,
+   "mode": "fk",
+   "joint_mm": 0.002868768912091472,
+   "angle_deg": 0.007561665118104879,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    330.7066395180985,
+    0.0038165594562487894
+   ],
+   "worst_joint": "farm_L"
+  },
+  {
+   "scenario": "twist",
+   "size": 1.0,
+   "mode": "ik",
+   "joint_mm": 0.027398527138145244,
+   "angle_deg": 0.01863928371841294,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.007629627358341049
+   ],
+   "worst_joint": "farm_R"
+  },
+  {
+   "scenario": "knee",
+   "size": 0.4,
+   "mode": "fk",
+   "joint_mm": 0.003201478623465973,
+   "angle_deg": 0.018809306093169043,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    0.304413015238149,
+    0.003814697265625
+   ],
+   "worst_joint": "hips"
+  },
+  {
+   "scenario": "knee",
+   "size": 0.4,
+   "mode": "ik",
+   "joint_mm": 0.049139015170015225,
+   "angle_deg": 0.01974265631843861,
+   "updates": 7,
+   "settled": true,
+   "change_mm": [
+    94.54762268167211,
+    0.1555573462676145,
+    0.24112983718405998,
+    0.011454641923057224,
+    0.09334601666573769,
+    0.007773551759827532
+   ],
+   "worst_joint": "shin_R"
+  },
+  {
+   "scenario": "knee",
+   "size": 0.7,
+   "mode": "fk",
+   "joint_mm": 0.004860479082924703,
+   "angle_deg": 0.00938798989409226,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    0.19302183822050903,
+    0.0038462318908933824
+   ],
+   "worst_joint": "toe_L"
+  },
+  {
+   "scenario": "knee",
+   "size": 0.7,
+   "mode": "ik",
+   "joint_mm": 0.11910455287784896,
+   "angle_deg": 0.01726980838081535,
+   "updates": 10,
+   "settled": true,
+   "change_mm": [
+    132.5123137395962,
+    0.09742433432442325,
+    0.07035249618714288,
+    0.034546843884811315,
+    0.16776557417447024,
+    0.1677530794827585,
+    0.14839258660002563,
+    0.034546843884811315,
+    0.003932551670838996
+   ],
+   "worst_joint": "shin_R"
+  },
+  {
+   "scenario": "knee",
+   "size": 1.0,
+   "mode": "fk",
+   "joint_mm": 0.004363488868207106,
+   "angle_deg": 0.014924198604153472,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    0.11668801722508519,
+    0.0038443840733998055
+   ],
+   "worst_joint": "farm_L"
+  },
+  {
+   "scenario": "knee",
+   "size": 1.0,
+   "mode": "ik",
+   "joint_mm": 0.010875963802154644,
+   "angle_deg": 0.017274889049866862,
+   "updates": 10,
+   "settled": false,
+   "change_mm": [
+    158.95248265521127,
+    0.05428763593121382,
+    0.04649899650446484,
+    0.04649899650446484,
+    0.054282293931741256,
+    0.06204990240711297,
+    0.06203919465802545,
+    0.06203919465802545,
+    0.03738841206343204
+   ],
+   "worst_joint": "shin_R"
+  }
+ ],
+ "fk": {
+  "joint_mm_max": 0.004860479082924703,
+  "angle_deg_max": 0.018809306093169043,
+  "updates_max": 3,
+  "updates_mean": 2.7333333333333334,
+  "settled": 15,
+  "n": 15
+ },
+ "ik": {
+  "joint_mm_max": 0.5580616449522223,
+  "angle_deg_max": 0.14047395166627963,
+  "updates_max": 10,
+  "updates_mean": 5.0,
+  "settled": 13,
+  "n": 15
+ }
+}

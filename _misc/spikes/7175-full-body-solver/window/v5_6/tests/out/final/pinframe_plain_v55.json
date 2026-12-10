@@ -1,0 +1,63 @@
+{
+ "kind": "plain",
+ "code": "<work>/window/v5_6/code",
+ "tag": "v55",
+ "rows": {
+  "rest | drag hips": {
+   "pinned_moved_mm": {
+    "hand_R": 0.009495800046025413,
+    "hand_L": 0.009495603659516487,
+    "foot_L": 0.6544837220093626,
+    "foot_R": 0.6544837220093626,
+    "head": 1.7793778028974376
+   },
+   "worst": 1.7793778028974376,
+   "worst_first_frame": 0.008747421935290888,
+   "dragged_moved_mm": 56.23800715139049,
+   "dragged_wanted_mm": 94.33981132056604,
+   "fk_vs_rig_at_press_mm": 7.930111790858064e-05
+  },
+  "rest | drag chest": {
+   "pinned_moved_mm": {
+    "hand_R": 0.0063862188728183705,
+    "hand_L": 0.005881593099017513,
+    "foot_L": 0.650559592552156,
+    "foot_R": 0.6495750430736276,
+    "head": 1.4980599371231522
+   },
+   "worst": 1.4980599371231522,
+   "worst_first_frame": 0.0065497914424368815,
+   "dragged_moved_mm": 32.64163425557076,
+   "dragged_wanted_mm": 80.0,
+   "fk_vs_rig_at_press_mm": 7.930111790858064e-05
+  },
+  "Hips moved 150 mm down by hand | drag hips": {
+   "pinned_moved_mm": {
+    "hand_R": 0.01376107425048444,
+    "hand_L": 0.013761541021742362,
+    "foot_L": 0.6552358748805113,
+    "foot_R": 0.6552358748805113,
+    "head": 1.7780916833659435
+   },
+   "worst": 1.7780916833659435,
+   "worst_first_frame": 0.008750496032771587,
+   "dragged_moved_mm": 56.23743664626112,
+   "dragged_wanted_mm": 94.33981132056604,
+   "fk_vs_rig_at_press_mm": 7.483057435984658e-05
+  },
+  "Hips moved 150 mm down by hand | drag chest": {
+   "pinned_moved_mm": {
+    "hand_R": 0.008323597910052903,
+    "hand_L": 0.006096253059647113,
+    "foot_L": 0.6432992486903594,
+    "foot_R": 0.6430599194979859,
+    "head": 1.5045540184546369
+   },
+   "worst": 1.5045540184546369,
+   "worst_first_frame": 0.006605823227775572,
+   "dragged_moved_mm": 32.6272713863334,
+   "dragged_wanted_mm": 80.0,
+   "fk_vs_rig_at_press_mm": 7.483057435984658e-05
+  }
+ }
+}

@@ -1,0 +1,295 @@
+{
+ "kind": "rigify",
+ "ver": "v52",
+ "code": "<work>/kit/v5_2/code",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "31f37eba15154cb8",
+ "solver_sha": "692d2b06a4920d99",
+ "pinoff": [
+  {
+   "where": "in reach",
+   "joint": "Hips",
+   "kind": "loc",
+   "toggle_frame_jump_mm": 17.92,
+   "toggle_frame_joint": "thigh_L",
+   "toggle_frame_deg": 3.52,
+   "frames_after": [
+    0.39
+   ],
+   "max_frame_after": 17.92,
+   "frames_to_rest": 1,
+   "release_jump_mm": 0.0,
+   "pops": 1
+  },
+  {
+   "where": "in reach",
+   "joint": "Hips",
+   "kind": "rot",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.04,
+   "frames_after": [
+    0.16
+   ],
+   "max_frame_after": 0.29,
+   "frames_to_rest": 1,
+   "release_jump_mm": 0.02,
+   "pops": 0
+  },
+  {
+   "where": "in reach",
+   "joint": "Hips",
+   "kind": "both",
+   "toggle_frame_jump_mm": 17.6,
+   "toggle_frame_joint": "spine1",
+   "toggle_frame_deg": 4.0,
+   "frames_after": [
+    0.44
+   ],
+   "max_frame_after": 17.6,
+   "frames_to_rest": 1,
+   "release_jump_mm": 0.0,
+   "pops": 1
+  },
+  {
+   "where": "in reach",
+   "joint": "Spine1",
+   "kind": "loc",
+   "toggle_frame_jump_mm": 24.23,
+   "toggle_frame_joint": "spine1",
+   "toggle_frame_deg": 5.2,
+   "frames_after": [
+    0.4
+   ],
+   "max_frame_after": 24.23,
+   "frames_to_rest": 1,
+   "release_jump_mm": 0.0,
+   "pops": 1
+  },
+  {
+   "where": "in reach",
+   "joint": "Neck",
+   "kind": "loc",
+   "toggle_frame_jump_mm": 51.54,
+   "toggle_frame_joint": "uarm_R",
+   "toggle_frame_deg": 13.25,
+   "frames_after": [
+    0.38
+   ],
+   "max_frame_after": 51.54,
+   "frames_to_rest": 1,
+   "release_jump_mm": 0.0,
+   "pops": 1
+  },
+  {
+   "where": "in reach",
+   "joint": "LeftHand",
+   "kind": "both",
+   "toggle_frame_jump_mm": 69.95,
+   "toggle_frame_joint": "uarm_R",
+   "toggle_frame_deg": 12.41,
+   "frames_after": [
+    0.16
+   ],
+   "max_frame_after": 69.95,
+   "frames_to_rest": 1,
+   "release_jump_mm": 0.0,
+   "pops": 1
+  },
+  {
+   "where": "in reach",
+   "joint": "LeftForeArm",
+   "kind": "loc",
+   "toggle_frame_jump_mm": 67.74,
+   "toggle_frame_joint": "uarm_R",
+   "toggle_frame_deg": 12.36,
+   "frames_after": [
+    0.37
+   ],
+   "max_frame_after": 67.74,
+   "frames_to_rest": 1,
+   "release_jump_mm": 0.0,
+   "pops": 1
+  },
+  {
+   "where": "in reach",
+   "joint": "RightShoulder",
+   "kind": "loc",
+   "toggle_frame_jump_mm": 53.78,
+   "toggle_frame_joint": "uarm_R",
+   "toggle_frame_deg": 13.29,
+   "frames_after": [
+    0.5
+   ],
+   "max_frame_after": 53.78,
+   "frames_to_rest": 1,
+   "release_jump_mm": 0.0,
+   "pops": 1
+  },
+  {
+   "where": "in reach",
+   "joint": "LeftLeg",
+   "kind": "loc",
+   "toggle_frame_jump_mm": 11.21,
+   "toggle_frame_joint": "spine1",
+   "toggle_frame_deg": 8.6,
+   "frames_after": [
+    0.09
+   ],
+   "max_frame_after": 11.21,
+   "frames_to_rest": 1,
+   "release_jump_mm": 0.0,
+   "pops": 1
+  },
+  {
+   "where": "out of reach",
+   "joint": "Hips",
+   "kind": "loc",
+   "toggle_frame_jump_mm": 258.43,
+   "toggle_frame_joint": "thigh_R",
+   "toggle_frame_deg": 25.24,
+   "frames_after": [
+    8.16,
+    4.2,
+    3.63
+   ],
+   "max_frame_after": 258.43,
+   "frames_to_rest": 3,
+   "release_jump_mm": 0.08,
+   "pops": 7
+  },
+  {
+   "where": "out of reach",
+   "joint": "Hips",
+   "kind": "rot",
+   "toggle_frame_jump_mm": 0.32,
+   "toggle_frame_joint": "toe_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.26
+   ],
+   "max_frame_after": 0.32,
+   "frames_to_rest": 1,
+   "release_jump_mm": 0.19,
+   "pops": 2
+  },
+  {
+   "where": "out of reach",
+   "joint": "Hips",
+   "kind": "both",
+   "toggle_frame_jump_mm": 250.48,
+   "toggle_frame_joint": "spine1",
+   "toggle_frame_deg": 22.23,
+   "frames_after": [
+    12.02,
+    6.69
+   ],
+   "max_frame_after": 250.48,
+   "frames_to_rest": 2,
+   "release_jump_mm": 0.16,
+   "pops": 7
+  },
+  {
+   "where": "out of reach",
+   "joint": "Spine1",
+   "kind": "loc",
+   "toggle_frame_jump_mm": 259.9,
+   "toggle_frame_joint": "spine1",
+   "toggle_frame_deg": 17.9,
+   "frames_after": [
+    19.11,
+    8.13
+   ],
+   "max_frame_after": 259.9,
+   "frames_to_rest": 2,
+   "release_jump_mm": 0.26,
+   "pops": 7
+  },
+  {
+   "where": "out of reach",
+   "joint": "Neck",
+   "kind": "loc",
+   "toggle_frame_jump_mm": 272.58,
+   "toggle_frame_joint": "head",
+   "toggle_frame_deg": 18.32,
+   "frames_after": [
+    30.07,
+    21.02
+   ],
+   "max_frame_after": 272.58,
+   "frames_to_rest": 2,
+   "release_jump_mm": 0.0,
+   "pops": 5
+  },
+  {
+   "where": "out of reach",
+   "joint": "LeftHand",
+   "kind": "both",
+   "toggle_frame_jump_mm": 246.4,
+   "toggle_frame_joint": "head_end",
+   "toggle_frame_deg": 17.71,
+   "frames_after": [
+    20.67,
+    15.2
+   ],
+   "max_frame_after": 246.4,
+   "frames_to_rest": 2,
+   "release_jump_mm": 0.2,
+   "pops": 7
+  },
+  {
+   "where": "out of reach",
+   "joint": "LeftForeArm",
+   "kind": "loc",
+   "toggle_frame_jump_mm": 254.08,
+   "toggle_frame_joint": "uarm_R",
+   "toggle_frame_deg": 18.02,
+   "frames_after": [
+    19.98,
+    15.45
+   ],
+   "max_frame_after": 254.08,
+   "frames_to_rest": 2,
+   "release_jump_mm": 0.19,
+   "pops": 3
+  },
+  {
+   "where": "out of reach",
+   "joint": "RightShoulder",
+   "kind": "loc",
+   "toggle_frame_jump_mm": 285.09,
+   "toggle_frame_joint": "head",
+   "toggle_frame_deg": 20.18,
+   "frames_after": [
+    19.47,
+    13.75
+   ],
+   "max_frame_after": 285.09,
+   "frames_to_rest": 2,
+   "release_jump_mm": 0.0,
+   "pops": 7
+  },
+  {
+   "where": "out of reach",
+   "joint": "LeftLeg",
+   "kind": "loc",
+   "toggle_frame_jump_mm": 1.63,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.3,
+   "frames_after": [
+    223.76,
+    14.37,
+    6.27,
+    5.14
+   ],
+   "max_frame_after": 223.76,
+   "frames_to_rest": 4,
+   "release_jump_mm": 0.11,
+   "pops": 7
+  }
+ ],
+ "seconds": {
+  "pinoff": 29.4
+ }
+}

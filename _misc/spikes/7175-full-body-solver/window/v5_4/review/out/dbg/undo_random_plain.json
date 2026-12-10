@@ -1,0 +1,364 @@
+{
+ "summary": {
+  "kind": "plain",
+  "code": "<work>/window/v5_4/code",
+  "sequences": 2,
+  "errors": [],
+  "undo_redo_checks": 5,
+  "mismatches": 0,
+  "handler_ran_every_time": true,
+  "worst_pose_abs": 0,
+  "worst_pins_mm": 0,
+  "drags": 8,
+  "drags_with_pins": 3,
+  "worst_pinned_moved_mm": 0.5164926663621613,
+  "pinned_moved_over_2mm": 0,
+  "worst_pin_vs_rig_at_press_mm": 0.11659964131943559,
+  "worst_fk_vs_rig_at_press_mm": 0.01624842380704326,
+  "worst_viol_deg": 0.0,
+  "seconds": 1.3,
+  "register_info": {
+   "tool": true
+  }
+ },
+ "runs": [
+  {
+   "seed": 0,
+   "autokey": true,
+   "n_ops": 12,
+   "n_undo": 4,
+   "bad": [],
+   "drags": [
+    {
+     "k": 7,
+     "op": "drag",
+     "joint": "head",
+     "from_mem": false,
+     "fk_vs_rig_at_press_mm": 0.0011128116502581323,
+     "pin_vs_rig_at_press_mm": 0.0,
+     "pinned_moved_mm": 0.0,
+     "n_pinned": 0,
+     "viol_deg": 0.0,
+     "unfollowed": []
+    },
+    {
+     "k": 8,
+     "op": "drag",
+     "joint": "hand_R",
+     "from_mem": true,
+     "fk_vs_rig_at_press_mm": 0.0012316389391393567,
+     "pin_vs_rig_at_press_mm": 0.0,
+     "pinned_moved_mm": 0.0,
+     "n_pinned": 0,
+     "viol_deg": 0.0,
+     "unfollowed": []
+    }
+   ],
+   "log": [
+    {
+     "k": 0,
+     "op": "hand",
+     "control": "mixamorig:Spine1",
+     "pins_followed_push": false
+    },
+    {
+     "k": 1,
+     "op": "tool"
+    },
+    {
+     "k": 2,
+     "op": "hand",
+     "control": "mixamorig:Spine1",
+     "pins_followed_push": false
+    },
+    {
+     "k": 3,
+     "op": "undo",
+     "handler_ran": true,
+     "pose_abs": 0.0,
+     "pins": {
+      "mm": 0.0,
+      "differs": []
+     },
+     "keys": [
+      0,
+      0
+     ]
+    },
+    {
+     "k": 4,
+     "op": "undo",
+     "handler_ran": true,
+     "pose_abs": 0.0,
+     "pins": {
+      "mm": 0.0,
+      "differs": []
+     },
+     "keys": [
+      0,
+      0
+     ]
+    },
+    {
+     "k": 5,
+     "op": "redo",
+     "handler_ran": true,
+     "pose_abs": 0.0,
+     "pins": {
+      "mm": 0.0,
+      "differs": []
+     },
+     "keys": [
+      0,
+      0
+     ]
+    },
+    {
+     "k": 6,
+     "op": "hand",
+     "control": "mixamorig:LeftFoot",
+     "pins_followed_push": false
+    },
+    {
+     "k": 7,
+     "op": "drag",
+     "joint": "head",
+     "from_mem": false,
+     "fk_vs_rig_at_press_mm": 0.0011128116502581323,
+     "pin_vs_rig_at_press_mm": 0.0,
+     "pinned_moved_mm": 0.0,
+     "n_pinned": 0,
+     "viol_deg": 0.0,
+     "unfollowed": []
+    },
+    {
+     "k": 8,
+     "op": "drag",
+     "joint": "hand_R",
+     "from_mem": true,
+     "fk_vs_rig_at_press_mm": 0.0012316389391393567,
+     "pin_vs_rig_at_press_mm": 0.0,
+     "pinned_moved_mm": 0.0,
+     "n_pinned": 0,
+     "viol_deg": 0.0,
+     "unfollowed": []
+    },
+    {
+     "k": 9,
+     "op": "undo",
+     "handler_ran": true,
+     "pose_abs": 0.0,
+     "pins": {
+      "mm": 0.0,
+      "differs": []
+     },
+     "keys": [
+      160,
+      160
+     ]
+    },
+    {
+     "k": 10,
+     "op": "tool"
+    },
+    {
+     "k": 11,
+     "op": "tool"
+    }
+   ]
+  },
+  {
+   "seed": 1,
+   "autokey": false,
+   "n_ops": 12,
+   "n_undo": 1,
+   "bad": [],
+   "drags": [
+    {
+     "k": 0,
+     "op": "drag",
+     "joint": "head",
+     "from_mem": false,
+     "fk_vs_rig_at_press_mm": 7.930111790858064e-05,
+     "pin_vs_rig_at_press_mm": 0.0,
+     "pinned_moved_mm": 0.0,
+     "n_pinned": 0,
+     "viol_deg": 0.0,
+     "unfollowed": []
+    },
+    {
+     "k": 2,
+     "op": "drag",
+     "joint": "chest",
+     "from_mem": true,
+     "fk_vs_rig_at_press_mm": 0.004373700810592246,
+     "pin_vs_rig_at_press_mm": 0.0,
+     "pinned_moved_mm": 0.11659964131943559,
+     "n_pinned": 1,
+     "viol_deg": 0.0,
+     "unfollowed": []
+    },
+    {
+     "k": 3,
+     "op": "drag",
+     "joint": "hand_R",
+     "from_mem": true,
+     "fk_vs_rig_at_press_mm": 0.01624842380704326,
+     "pin_vs_rig_at_press_mm": 0.0,
+     "pinned_moved_mm": 0.0,
+     "n_pinned": 0,
+     "viol_deg": 0.0,
+     "unfollowed": []
+    },
+    {
+     "k": 6,
+     "op": "drag",
+     "joint": "chest",
+     "from_mem": false,
+     "fk_vs_rig_at_press_mm": 0.00038449858090099993,
+     "pin_vs_rig_at_press_mm": 0.11659964131943559,
+     "pinned_moved_mm": 0.10891619873641531,
+     "n_pinned": 1,
+     "viol_deg": 0.0,
+     "unfollowed": []
+    },
+    {
+     "k": 8,
+     "op": "drag",
+     "joint": "hand_R",
+     "from_mem": true,
+     "fk_vs_rig_at_press_mm": 0.0014446040110292515,
+     "pin_vs_rig_at_press_mm": 0.0,
+     "pinned_moved_mm": 0.0,
+     "n_pinned": 0,
+     "viol_deg": 0.0,
+     "unfollowed": []
+    },
+    {
+     "k": 10,
+     "op": "drag",
+     "joint": "knee_L",
+     "from_mem": true,
+     "fk_vs_rig_at_press_mm": 0.0016031716511405339,
+     "pin_vs_rig_at_press_mm": 0.0,
+     "pinned_moved_mm": 0.5164926663621613,
+     "n_pinned": 1,
+     "viol_deg": 0.0,
+     "unfollowed": []
+    }
+   ],
+   "log": [
+    {
+     "k": 0,
+     "op": "drag",
+     "joint": "head",
+     "from_mem": false,
+     "fk_vs_rig_at_press_mm": 7.930111790858064e-05,
+     "pin_vs_rig_at_press_mm": 0.0,
+     "pinned_moved_mm": 0.0,
+     "n_pinned": 0,
+     "viol_deg": 0.0,
+     "unfollowed": []
+    },
+    {
+     "k": 1,
+     "op": "pin",
+     "txt": "RightHand: PIN location ON"
+    },
+    {
+     "k": 2,
+     "op": "drag",
+     "joint": "chest",
+     "from_mem": true,
+     "fk_vs_rig_at_press_mm": 0.004373700810592246,
+     "pin_vs_rig_at_press_mm": 0.0,
+     "pinned_moved_mm": 0.11659964131943559,
+     "n_pinned": 1,
+     "viol_deg": 0.0,
+     "unfollowed": []
+    },
+    {
+     "k": 3,
+     "op": "drag",
+     "joint": "hand_R",
+     "from_mem": true,
+     "fk_vs_rig_at_press_mm": 0.01624842380704326,
+     "pin_vs_rig_at_press_mm": 0.0,
+     "pinned_moved_mm": 0.0,
+     "n_pinned": 0,
+     "viol_deg": 0.0,
+     "unfollowed": []
+    },
+    {
+     "k": 4,
+     "op": "undo",
+     "handler_ran": true,
+     "pose_abs": 0.0,
+     "pins": {
+      "mm": 0.0,
+      "differs": []
+     },
+     "keys": [
+      0,
+      0
+     ]
+    },
+    {
+     "k": 5,
+     "op": "pin",
+     "txt": "Spine2: LOCK joint ON"
+    },
+    {
+     "k": 6,
+     "op": "drag",
+     "joint": "chest",
+     "from_mem": false,
+     "fk_vs_rig_at_press_mm": 0.00038449858090099993,
+     "pin_vs_rig_at_press_mm": 0.11659964131943559,
+     "pinned_moved_mm": 0.10891619873641531,
+     "n_pinned": 1,
+     "viol_deg": 0.0,
+     "unfollowed": []
+    },
+    {
+     "k": 7,
+     "op": "cancel"
+    },
+    {
+     "k": 8,
+     "op": "drag",
+     "joint": "hand_R",
+     "from_mem": true,
+     "fk_vs_rig_at_press_mm": 0.0014446040110292515,
+     "pin_vs_rig_at_press_mm": 0.0,
+     "pinned_moved_mm": 0.0,
+     "n_pinned": 0,
+     "viol_deg": 0.0,
+     "unfollowed": []
+    },
+    {
+     "k": 9,
+     "op": "tool"
+    },
+    {
+     "k": 10,
+     "op": "drag",
+     "joint": "knee_L",
+     "from_mem": true,
+     "fk_vs_rig_at_press_mm": 0.0016031716511405339,
+     "pin_vs_rig_at_press_mm": 0.0,
+     "pinned_moved_mm": 0.5164926663621613,
+     "n_pinned": 1,
+     "viol_deg": 0.0,
+     "unfollowed": []
+    },
+    {
+     "k": 11,
+     "op": "hand",
+     "control": "mixamorig:Hips",
+     "pins_followed_push": true
+    }
+   ]
+  }
+ ]
+}

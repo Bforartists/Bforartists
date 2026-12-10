@@ -1,0 +1,47 @@
+{
+ "stage": "undo_hide",
+ "kind": "rigify",
+ "windows_in_background": 1,
+ "spaces_at_load": [
+  {
+   "screen": "Main",
+   "show_bones": true
+  }
+ ],
+ "armatures_hidden_at_load": {
+  "META BIPED Light": false,
+  "RIG BIPED Light": false
+ },
+ "register_info": {
+  "tool": true
+ },
+ "tool_active_hidden": {
+  "META BIPED Light": true,
+  "RIG BIPED Light": false
+ },
+ "after_leaving_tool": {
+  "META BIPED Light": false,
+  "RIG BIPED Light": false
+ },
+ "spaces_after_leaving": [
+  {
+   "screen": "Main",
+   "show_bones": true
+  }
+ ],
+ "after_ctrl_z_with_move_tool": {
+  "META BIPED Light": false,
+  "RIG BIPED Light": false
+ },
+ "spaces_after_ctrl_z": [
+  {
+   "screen": "Main",
+   "show_bones": true
+  }
+ ],
+ "after_enter_and_leave_again": {
+  "META BIPED Light": false,
+  "RIG BIPED Light": false
+ },
+ "core_bones_hidden_after_ctrl_z": false
+}

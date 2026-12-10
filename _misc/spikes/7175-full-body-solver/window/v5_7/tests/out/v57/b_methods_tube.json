@@ -1,0 +1,140 @@
+{
+ "scenario": "tube",
+ "cases": {
+  "before: animation alone": {
+   "slide_max_in_range": 229.9457436765599,
+   "pinned": [
+    "t12.tip"
+   ]
+  },
+  "IK": {
+   "not_possible": [
+    "t12.tip: the map knows no IK control for it"
+   ]
+  },
+  "HOLDERS": {
+   "used": {
+    "t12.tip": "HOLDER"
+   },
+   "messages": [
+    "t12.tip: holder PuppetHold_t12.tip: IK constraint 'Puppet Hold' on t12 (chain of 2), target PuppetHold_t12.tip"
+   ],
+   "keys_written": 7,
+   "ms_total": 0.28759999986505136,
+   "slide_in_range_max_mm": 0.029227434007114327,
+   "slide_in_range_mean_mm": 0.00846160505974856,
+   "in_between_max_diff_to_puppet_solve_all_joints_mm": 242.35660492729465,
+   "in_between_max_diff_mid_joints_mm": 206.924381793204,
+   "jump_at_range_end_mm": 238.3351233441623,
+   "jump_one_frame_before_end_mm": 0.013324271385596236,
+   "jump_at_range_end_in_animation_alone_mm": 8.403907174329252,
+   "jump_first_frame_of_range_mm": 0.0016689300537109375,
+   "playback_identity_max_diff_mm": 0.0,
+   "removed_keys": {
+    "removed": 0,
+    "restored": 0,
+    "curves_removed": 0
+   },
+   "removed_holders": {
+    "constraints": 1,
+    "empties": 1,
+    "curves": 1
+   },
+   "curves_differing_after_removal": 0,
+   "holder_objects_left": []
+  },
+  "HOLDERS ramp 4": {
+   "used": {
+    "t12.tip": "HOLDER"
+   },
+   "messages": [
+    "t12.tip: holder PuppetHold_t12.tip: IK constraint 'Puppet Hold' on t12 (chain of 2), target PuppetHold_t12.tip"
+   ],
+   "keys_written": 7,
+   "ms_total": 0.2010000025620684,
+   "slide_in_range_max_mm": 0.029227434007114327,
+   "slide_in_range_mean_mm": 0.00846160505974856,
+   "in_between_max_diff_to_puppet_solve_all_joints_mm": 242.35660492729465,
+   "in_between_max_diff_mid_joints_mm": 206.924381793204,
+   "jump_at_range_end_mm": 47.65628260699012,
+   "jump_one_frame_before_end_mm": 0.013324271385596236,
+   "jump_at_range_end_in_animation_alone_mm": 8.403907174329252,
+   "jump_first_frame_of_range_mm": 0.0016689300537109375,
+   "playback_identity_max_diff_mm": 0.0,
+   "removed_keys": {
+    "removed": 0,
+    "restored": 0,
+    "curves_removed": 0
+   },
+   "removed_holders": {
+    "constraints": 1,
+    "empties": 1,
+    "curves": 1
+   },
+   "curves_differing_after_removal": 0,
+   "holder_objects_left": []
+  },
+  "BAKE": {
+   "used": {
+    "t12.tip": "BAKE"
+   },
+   "messages": [
+    "t12.tip: baked (20 frames, step 1)"
+   ],
+   "keys_written": 2393,
+   "ms_total": 611.6077000006044,
+   "slide_in_range_max_mm": 0.07198227670349996,
+   "slide_in_range_mean_mm": 0.054530357816185884,
+   "in_between_max_diff_to_puppet_solve_all_joints_mm": 0.0,
+   "in_between_max_diff_mid_joints_mm": 0.0,
+   "jump_at_range_end_mm": 9.092030344508634,
+   "jump_one_frame_before_end_mm": 0.002489163043239248,
+   "jump_at_range_end_in_animation_alone_mm": 8.403907174329252,
+   "jump_first_frame_of_range_mm": 0.014076921213903826,
+   "playback_identity_max_diff_mm": 0.0,
+   "removed_keys": {
+    "removed": 2393,
+    "restored": 10,
+    "curves_removed": 113
+   },
+   "removed_holders": {
+    "constraints": 0,
+    "empties": 0,
+    "curves": 0
+   },
+   "curves_differing_after_removal": 0,
+   "holder_objects_left": []
+  },
+  "AUTO": {
+   "used": {
+    "t12.tip": "HOLDER"
+   },
+   "messages": [
+    "t12.tip: holder PuppetHold_t12.tip: IK constraint 'Puppet Hold' on t12 (chain of 2), target PuppetHold_t12.tip"
+   ],
+   "keys_written": 7,
+   "ms_total": 0.19389999943086877,
+   "slide_in_range_max_mm": 0.029227434007114327,
+   "slide_in_range_mean_mm": 0.00846160505974856,
+   "in_between_max_diff_to_puppet_solve_all_joints_mm": 242.35660492729465,
+   "in_between_max_diff_mid_joints_mm": 206.924381793204,
+   "jump_at_range_end_mm": 238.3351233441623,
+   "jump_one_frame_before_end_mm": 0.013324271385596236,
+   "jump_at_range_end_in_animation_alone_mm": 8.403907174329252,
+   "jump_first_frame_of_range_mm": 0.0016689300537109375,
+   "playback_identity_max_diff_mm": 0.0,
+   "removed_keys": {
+    "removed": 0,
+    "restored": 0,
+    "curves_removed": 0
+   },
+   "removed_holders": {
+    "constraints": 1,
+    "empties": 1,
+    "curves": 1
+   },
+   "curves_differing_after_removal": 0,
+   "holder_objects_left": []
+  }
+ }
+}

@@ -1,0 +1,700 @@
+{
+ "kind": "plain",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "only": "T12",
+  "routes": "A"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v5_3/code"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "tasks": [
+  {
+   "task": "T12 feet+hips pinned: head looks down",
+   "route": "A",
+   "drags": [
+    {
+     "dragged": "HeadTop",
+     "events": 30,
+     "steps": 25,
+     "coalesced": 5,
+     "settle_calls": 1,
+     "polish_calls": 10,
+     "pops": 12,
+     "pops_in_reach": 12,
+     "pops_out": 0,
+     "pops_lag": 0,
+     "pops_elbow": 0,
+     "pop_max_mm": 40.5,
+     "pop_max_in_reach": 40.5,
+     "pop_max_deg": 38.0,
+     "pop_list": [
+      {
+       "f": 3,
+       "kind": "step",
+       "mouse": 2.48,
+       "mm": 11.8,
+       "joint": "mixamorig:Head",
+       "deg": 5.7,
+       "deg_joint": "mixamorig:HeadTop_End",
+       "miss": 2.1,
+       "pending": true,
+       "where": "in reach"
+      },
+      {
+       "f": 5,
+       "kind": "step",
+       "mouse": 8.76,
+       "mm": 23.8,
+       "joint": "mixamorig:HeadTop_End",
+       "deg": 16.2,
+       "deg_joint": "mixamorig:HeadTop_End",
+       "miss": 2.3,
+       "pending": true,
+       "where": "in reach"
+      },
+      {
+       "f": 9,
+       "kind": "step",
+       "mouse": 6.71,
+       "mm": 10.5,
+       "joint": "mixamorig:HeadTop_End",
+       "deg": 6.9,
+       "deg_joint": "mixamorig:HeadTop_End",
+       "miss": 2.6,
+       "pending": false,
+       "where": "in reach"
+      },
+      {
+       "f": 10,
+       "kind": "step",
+       "mouse": 4.99,
+       "mm": 7.2,
+       "joint": "mixamorig:HeadTop_End",
+       "deg": 6.0,
+       "deg_joint": "mixamorig:HeadTop_End",
+       "miss": 2.6,
+       "pending": false,
+       "where": "in reach"
+      },
+      {
+       "f": 11,
+       "kind": "step",
+       "mouse": 3.76,
+       "mm": 4.9,
+       "joint": "mixamorig:HeadTop_End",
+       "deg": 4.3,
+       "deg_joint": "mixamorig:HeadTop_End",
+       "miss": 2.6,
+       "pending": false,
+       "where": "in reach"
+      },
+      {
+       "f": 16,
+       "kind": "polish",
+       "mouse": 0.1,
+       "mm": 27.5,
+       "joint": "mixamorig:HeadTop_End",
+       "deg": 25.4,
+       "deg_joint": "mixamorig:HeadTop_End",
+       "miss": 2.5,
+       "pending": false,
+       "where": "in reach"
+      },
+      {
+       "f": 17,
+       "kind": "polish",
+       "mouse": 0.19,
+       "mm": 40.5,
+       "joint": "mixamorig:HeadTop_End",
+       "deg": 38.0,
+       "deg_joint": "mixamorig:HeadTop_End",
+       "miss": 2.3,
+       "pending": false,
+       "where": "in reach"
+      },
+      {
+       "f": 18,
+       "kind": "polish",
+       "mouse": 0.12,
+       "mm": 34.4,
+       "joint": "mixamorig:HeadTop_End",
+       "deg": 35.4,
+       "deg_joint": "mixamorig:HeadTop_End",
+       "miss": 2.2,
+       "pending": false,
+       "where": "in reach"
+      },
+      {
+       "f": 19,
+       "kind": "polish",
+       "mouse": 0.07,
+       "mm": 22.3,
+       "joint": "mixamorig:HeadTop_End",
+       "deg": 25.9,
+       "deg_joint": "mixamorig:HeadTop_End",
+       "miss": 2.2,
+       "pending": false,
+       "where": "in reach"
+      },
+      {
+       "f": 20,
+       "kind": "polish",
+       "mouse": 0.05,
+       "mm": 13.7,
+       "joint": "mixamorig:HeadTop_End",
+       "deg": 17.2,
+       "deg_joint": "mixamorig:HeadTop_End",
+       "miss": 2.2,
+       "pending": false,
+       "where": "in reach"
+      },
+      {
+       "f": 31,
+       "kind": "polish",
+       "mouse": 0.02,
+       "mm": 4.9,
+       "joint": "mixamorig:HeadTop_End",
+       "deg": 6.4,
+       "deg_joint": "mixamorig:HeadTop_End",
+       "miss": 2.3,
+       "pending": false,
+       "where": "in reach"
+      },
+      {
+       "f": 32,
+       "kind": "polish",
+       "mouse": 0.01,
+       "mm": 3.3,
+       "joint": "mixamorig:HeadTop_End",
+       "deg": 4.3,
+       "deg_joint": "mixamorig:HeadTop_End",
+       "miss": 2.3,
+       "pending": false,
+       "where": "in reach"
+      }
+     ],
+     "jump_max_mm": 76.4,
+     "slip_max_mm": 0.03,
+     "slip_max_deg": 0.0,
+     "lim_max_deg": 0.0,
+     "stretch_max_mm": 0.0,
+     "slip_release_mm": 0.02,
+     "miss_release_mm": 2.25,
+     "release_jump_mm": 0.0,
+     "pending_at_release": false,
+     "tight_at_release": true,
+     "release_vs_exact_mm": 2.0,
+     "shown_vs_exact": {
+      "median": 18.636,
+      "p95": 119.298,
+      "max": 120.497,
+      "n": 36
+     },
+     "shown_vs_exact_dj": {
+      "median": 0.088,
+      "p95": 7.055,
+      "max": 38.662,
+      "n": 36
+     },
+     "free_moved_mm": 66.7,
+     "free_worst": "Head",
+     "hips_moved_mm": 0.0,
+     "chest_moved_mm": 23.2,
+     "head_moved_mm": 155.7,
+     "step_ms": {
+      "median": 9.497,
+      "p95": 31.233,
+      "max": 32.761,
+      "n": 25
+     },
+     "settle_ms": {
+      "median": 20.299,
+      "p95": 20.299,
+      "max": 20.299,
+      "n": 1
+     },
+     "polish_ms": {
+      "median": 30.203,
+      "p95": 31.185,
+      "max": 31.211,
+      "n": 10
+     },
+     "release_ms": 3.3,
+     "release_info": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "work_per_event_ms": {
+      "median": 9.558,
+      "p95": 86.563,
+      "max": 161.933,
+      "n": 30
+     },
+     "over33_frac": 0.067,
+     "pending_frac": 0.2,
+     "lag_ms": {
+      "median": 18.4,
+      "p95": 128.444,
+      "max": 152.659,
+      "n": 30
+     },
+     "lag_att_ms": {
+      "median": 18.4,
+      "p95": 65.421,
+      "max": 67.105,
+      "n": 30
+     },
+     "lag_over100": 4,
+     "behind_live_mm": {
+      "median": 2.851,
+      "p95": 94.181,
+      "max": 116.455,
+      "n": 30
+     },
+     "stills": [
+      {
+       "t_still": 283.9,
+       "dur": 136.7,
+       "calls": 4,
+       "kinds": [
+        "polish"
+       ],
+       "twitch_mm": 103.36,
+       "frame_max_mm": 40.54,
+       "last_move_ms": 154.6
+      },
+      {
+       "t_still": 604.3,
+       "dur": 316.7,
+       "calls": 5,
+       "kinds": [
+        "polish"
+       ],
+       "twitch_mm": 12.52,
+       "frame_max_mm": 4.88,
+       "last_move_ms": 185.9
+      }
+     ],
+     "twitch_max_mm": 103.36,
+     "twitch_last_ms": 185.9,
+     "unfollowed": [],
+     "drag": 0,
+     "P1": [
+      [
+       -0.0,
+       20.01,
+       959.98
+      ],
+      [
+       -0.0,
+       15.01,
+       1089.98
+      ],
+      [
+       -0.05,
+       19.97,
+       1209.92
+      ],
+      [
+       -0.16,
+       31.2,
+       1339.49
+      ],
+      [
+       -0.33,
+       47.15,
+       1498.9
+      ],
+      [
+       -0.57,
+       58.72,
+       1588.51
+      ],
+      [
+       0.01,
+       -109.36,
+       1757.8
+      ],
+      [
+       19.72,
+       29.8,
+       1450.97
+      ],
+      [
+       -20.28,
+       29.81,
+       1450.93
+      ],
+      [
+       194.83,
+       30.82,
+       1415.1
+      ],
+      [
+       -195.32,
+       30.9,
+       1414.74
+      ],
+      [
+       470.06,
+       25.65,
+       1410.95
+      ],
+      [
+       -470.55,
+       25.72,
+       1410.65
+      ],
+      [
+       698.8,
+       -2.65,
+       1410.82
+      ],
+      [
+       -699.28,
+       -2.65,
+       1410.66
+      ],
+      [
+       783.67,
+       -7.34,
+       1410.73
+      ],
+      [
+       -784.15,
+       -7.35,
+       1410.63
+      ],
+      [
+       92.0,
+       0.01,
+       924.98
+      ],
+      [
+       -92.0,
+       0.01,
+       924.98
+      ],
+      [
+       92.0,
+       -12.27,
+       499.99
+      ],
+      [
+       -92.0,
+       -12.27,
+       499.99
+      ],
+      [
+       92.0,
+       16.0,
+       85.0
+      ],
+      [
+       -92.0,
+       16.01,
+       85.0
+      ],
+      [
+       92.0,
+       -135.0,
+       22.0
+      ],
+      [
+       -92.0,
+       -134.99,
+       22.0
+      ],
+      [
+       92.0,
+       -262.5,
+       22.0
+      ],
+      [
+       -92.0,
+       -262.49,
+       21.99
+      ]
+     ],
+     "target": [
+      0.0,
+      -108.0,
+      1756.0
+     ]
+    },
+    {
+     "dragged": "HeadTop",
+     "events": 9,
+     "steps": 9,
+     "coalesced": 0,
+     "settle_calls": 0,
+     "polish_calls": 2,
+     "pops": 0,
+     "pops_in_reach": 0,
+     "pops_out": 0,
+     "pops_lag": 0,
+     "pops_elbow": 0,
+     "pop_max_mm": 0.0,
+     "pop_max_in_reach": 0.0,
+     "pop_max_deg": 0.0,
+     "pop_list": [],
+     "jump_max_mm": 63.5,
+     "slip_max_mm": 0.01,
+     "slip_max_deg": 0.0,
+     "lim_max_deg": 0.0,
+     "stretch_max_mm": 0.0,
+     "slip_release_mm": 0.01,
+     "miss_release_mm": 0.36,
+     "release_jump_mm": 0.0,
+     "pending_at_release": false,
+     "tight_at_release": true,
+     "release_vs_exact_mm": 0.007,
+     "shown_vs_exact": {
+      "median": 0.007,
+      "p95": 0.107,
+      "max": 0.131,
+      "n": 11
+     },
+     "shown_vs_exact_dj": {
+      "median": 0.002,
+      "p95": 0.009,
+      "max": 0.011,
+      "n": 11
+     },
+     "free_moved_mm": 0.0,
+     "free_worst": "Head",
+     "hips_moved_mm": 0.0,
+     "chest_moved_mm": 0.0,
+     "head_moved_mm": 79.8,
+     "step_ms": {
+      "median": 5.066,
+      "p95": 13.959,
+      "max": 19.777,
+      "n": 9
+     },
+     "settle_ms": null,
+     "polish_ms": {
+      "median": 3.739,
+      "p95": 4.023,
+      "max": 4.055,
+      "n": 2
+     },
+     "release_ms": 2.5,
+     "release_info": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "work_per_event_ms": {
+      "median": 5.089,
+      "p95": 15.561,
+      "max": 19.777,
+      "n": 9
+     },
+     "over33_frac": 0.0,
+     "pending_frac": 0.0,
+     "lag_ms": {
+      "median": 5.089,
+      "p95": 18.239,
+      "max": 19.777,
+      "n": 9
+     },
+     "lag_att_ms": {
+      "median": 5.089,
+      "p95": 18.239,
+      "max": 19.777,
+      "n": 9
+     },
+     "lag_over100": 0,
+     "behind_live_mm": {
+      "median": 0.329,
+      "p95": 0.565,
+      "max": 0.673,
+      "n": 9
+     },
+     "stills": [
+      {
+       "t_still": 66.8,
+       "dur": 136.7,
+       "calls": 1,
+       "kinds": [
+        "polish"
+       ],
+       "twitch_mm": 0.0,
+       "frame_max_mm": 0.0,
+       "last_move_ms": 0.0
+      },
+      {
+       "t_still": 253.6,
+       "dur": 316.7,
+       "calls": 1,
+       "kinds": [
+        "polish"
+       ],
+       "twitch_mm": 0.0,
+       "frame_max_mm": 0.0,
+       "last_move_ms": 0.0
+      }
+     ],
+     "twitch_max_mm": 0.0,
+     "twitch_last_ms": 0.0,
+     "unfollowed": [],
+     "drag": 1,
+     "P1": [
+      [
+       -0.0,
+       20.01,
+       959.98
+      ],
+      [
+       -0.0,
+       15.01,
+       1089.98
+      ],
+      [
+       -0.05,
+       19.97,
+       1209.92
+      ],
+      [
+       -0.16,
+       31.2,
+       1339.49
+      ],
+      [
+       -0.32,
+       47.14,
+       1498.9
+      ],
+      [
+       -0.57,
+       58.72,
+       1588.51
+      ],
+      [
+       -79.77,
+       -107.8,
+       1755.81
+      ],
+      [
+       19.72,
+       29.8,
+       1450.97
+      ],
+      [
+       -20.28,
+       29.81,
+       1450.93
+      ],
+      [
+       194.83,
+       30.82,
+       1415.1
+      ],
+      [
+       -195.32,
+       30.9,
+       1414.74
+      ],
+      [
+       470.06,
+       25.65,
+       1410.95
+      ],
+      [
+       -470.55,
+       25.71,
+       1410.65
+      ],
+      [
+       698.8,
+       -2.66,
+       1410.82
+      ],
+      [
+       -699.28,
+       -2.65,
+       1410.67
+      ],
+      [
+       783.67,
+       -7.34,
+       1410.72
+      ],
+      [
+       -784.15,
+       -7.36,
+       1410.63
+      ],
+      [
+       92.0,
+       0.01,
+       924.98
+      ],
+      [
+       -92.0,
+       0.01,
+       924.98
+      ],
+      [
+       92.0,
+       -12.27,
+       499.99
+      ],
+      [
+       -92.0,
+       -12.26,
+       499.99
+      ],
+      [
+       92.0,
+       16.0,
+       85.0
+      ],
+      [
+       -92.0,
+       16.02,
+       85.0
+      ],
+      [
+       92.0,
+       -135.0,
+       22.0
+      ],
+      [
+       -92.0,
+       -134.98,
+       21.99
+      ],
+      [
+       92.0,
+       -262.5,
+       22.0
+      ],
+      [
+       -92.0,
+       -262.48,
+       21.99
+      ]
+     ],
+     "target": [
+      -80.0,
+      -108.0,
+      1756.0
+     ]
+    }
+   ],
+   "seconds": 2.7
+  }
+ ],
+ "seconds": {
+  "tasks": 2.7
+ }
+}

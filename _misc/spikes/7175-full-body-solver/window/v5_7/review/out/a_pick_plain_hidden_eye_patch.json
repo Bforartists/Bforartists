@@ -1,0 +1,88 @@
+{
+ "kind": "plain",
+ "case": "hidden_eye",
+ "code": "<work>/window/v5_7/review/code_patch/code",
+ "step": 8,
+ "meshes_in_map": [
+  "PLAIN MESH A"
+ ],
+ "unmapped_weight_share": {
+  "PLAIN MESH A": 0.0
+ },
+ "mesh_vertices": {
+  "PLAIN MESH A": 666
+ },
+ "visible": {
+  "PLAIN MESH A": false
+ },
+ "cost": {
+  "first_refresh_ms": 0.05,
+  "refresh_ms_median": 0.01
+ },
+ "section_draw": {
+  "ok": true,
+  "entries": 2,
+  "built": 0,
+  "drawn": 0,
+  "last_state": [
+   [
+    "mask",
+    true
+   ],
+   [
+    "blend",
+    "NONE"
+   ],
+   [
+    "depth",
+    "LESS_EQUAL"
+   ]
+  ]
+ },
+ "views": [
+  {
+   "yaw": 28,
+   "rays_on_character": 1085,
+   "agree": 0,
+   "agree_pct": 0.0,
+   "tool_hit": 0,
+   "truth_hit": 1085,
+   "only_tool_hits": 0,
+   "only_truth_hits": 1085,
+   "pick_errors": 0,
+   "pick_ms_median": 0.001,
+   "pick_ms_max": 0.02,
+   "disagree": 0,
+   "disagree_margin_median": null,
+   "disagree_margin_max": null,
+   "picked_joint_weight_below_0_3": 0,
+   "examples": [],
+   "press_kinds": {},
+   "child_share_by_section": {},
+   "pixels_by_section": {},
+   "jacket_first_hits": 0
+  },
+  {
+   "yaw": 90,
+   "rays_on_character": 655,
+   "agree": 0,
+   "agree_pct": 0.0,
+   "tool_hit": 0,
+   "truth_hit": 655,
+   "only_tool_hits": 0,
+   "only_truth_hits": 655,
+   "pick_errors": 0,
+   "pick_ms_median": 0.001,
+   "pick_ms_max": 0.02,
+   "disagree": 0,
+   "disagree_margin_median": null,
+   "disagree_margin_max": null,
+   "picked_joint_weight_below_0_3": 0,
+   "examples": [],
+   "press_kinds": {},
+   "child_share_by_section": {},
+   "pixels_by_section": {},
+   "jacket_first_hits": 0
+  }
+ ]
+}

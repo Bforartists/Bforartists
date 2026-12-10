@@ -1,0 +1,98 @@
+--- kit_v6_snapshot/solver/solve_puppet.py	2026-12-09 17:54:41.018055300 -0500
++++ code_patch/solver/solve_puppet.py	2026-12-09 18:39:30.390443200 -0500
+@@ -54,6 +54,8 @@
+ EXPAND_RHO = _tune("PUPPET_EXPAND_RHO", 1.15, float)  # V53
+ EXPAND_MAX = _tune("PUPPET_EXPAND_MAX", 16.0, float)  # V53: longest multiple of the Gauss-Newton step tried
+ SOFT_LIMITS = _tune("PUPPET_SOFT_LIMITS", "1") != "0"  # V6 (item 1): joint limits are a soft cost (no clamp, no active set); PUPPET_SOFT_LIMITS=0 gives the V5.3 hard clamp back
++STOP_ROW_W = _tune("PUPPET_STOP_ROW_W", 1e4, float)  # REVIEW PATCH (mode stopsc): weight of a row that holds a ball joint component at its stop
++LIMIT_MODE = _tune("PUPPET_LIMIT_MODE", "stops")  # REVIEW PATCH (item 1): with SOFT_LIMITS on, how a limit acts. "stops" = hard end stops (the V5.3 clamp and active set) whose bounds are widened to the press pose: a joint that starts inside its range stops at the range as in V5.3, a coordinate that starts outside may stay or move back but not further out; the read is exact, nothing snaps, a touch writes nothing. "hinge" = hard widened stops on hinges, the soft cost on ball joints and rules. "soft" = V6 (one sided quadratic cost, weight 30: its kink at the bound and its weakness gave 1.5 to 2.4 times the in-reach pops of V5.3). map: solver.limit_mode
+ LIMIT_W_HINGE = _tune("PUPPET_LIMIT_W_HINGE", 30.0, float)  # V6 (item 1): the same for the range of a hinge (elbow, knee: straight / folded) and an anatomical rule (ankle)
+ LIMIT_W = _tune("PUPPET_LIMIT_W", 30.0, float)  # V6 (item 1): weight (per rad^2) of the soft limit cost; map: solver.limit_w
+ SHARED_DRAG = _tune("PUPPET_SHARED_DRAG", "noshare")  # V6 (item 2): what a drag of a joint that is in a share group (the chest) does about the hold and the share rule that together allow only "no bend" (chest pulled 100 mm with the hips pinned moved 1.5 mm): "noshare" = the share rule is off while that joint is dragged, the dragged joint keeps its world orientation (an S curve: the lower spine bends forward, the chest back, the head follows the chest without being thrown); "nohold" = the CloudRig reviewer's patch: no orientation hold, the share rule stays (all joints bend alike, the chest tilts 40 deg, the head is thrown 400 mm); "off" = V5.3
+@@ -176,6 +178,25 @@
+         self._tw_joints = []
+         self.soft = bool(cfg.get("soft_limits", SOFT_LIMITS)); self.limit_w = float(over.get("limit_w", LIMIT_W)); self.limit_w_hinge = float(over.get("limit_w_hinge", LIMIT_W_HINGE)); self._lim_ok = False  # V6 (item 1)
+         self.twist_k = np.ones(S.N)  # V6 (item 3): per joint weight of the twist part of the posture prior (set by the staged solver for the spine joints)
++        self.lim_mode = str(over.get("limit_mode", LIMIT_MODE)) if self.soft else "v53"  # REVIEW PATCH (item 1): see LIMIT_MODE
++        self._stop_b = self.lim_mode in ("stops", "stopsc"); self._stop_h = self.lim_mode in ("stops", "stopsc", "hinge"); self._wref = None  # REVIEW PATCH: hard widened stops on ball boxes and rules / on hinges; _wref = the press rv the bounds are widened to
++
++    def _clampw(self, rv):  # REVIEW PATCH (item 1)
++        """the V5.3 clamp with every bound widened to the press pose (self._wref): a coordinate inside its range at press stops at the range, one outside may stay or come back, never go further out.
++        Unlike S.clamp, a hinge keeps the part of its rotation that is off its axis (a hand made pose), only the turn about the axis is clamped."""
++        S = self.S; rv = rv.copy(); r0 = self._wref if self._wref is not None else rv
++        if self._stop_b and len(self.balls):
++            b = self.balls; rv[b] = np.clip(rv[b], np.minimum(S.lo[b], r0[b]), np.maximum(S.hi[b], r0[b]))
++        if self._stop_h and len(self.hinges):
++            h = self.hinges; ax = S.hinge_axis_loc[h]; a = np.sum(rv[h] * ax, -1); a0 = np.sum(r0[h] * ax, -1)
++            ac = np.clip(a, np.minimum(S.hlo[h], a0), np.maximum(S.hhi[h], a0)); rv[h] = rv[h] + (ac - a)[:, None] * ax
++        if self._stop_b:
++            for j, (A, lo, hi, act, _) in S.rules.items():
++                if j not in S.dof_joints or S.is_hinge[j]: continue
++                rw = S.Q[j] @ rv[j]; comp = A @ rw; c0 = A @ (S.Q[j] @ r0[j]); c2 = np.clip(comp, np.minimum(lo, c0), np.maximum(hi, c0))
++                rv[j] = S.Q[j].T @ (rw + A.T @ ((c2 - comp) * act))
++        rv[~S.dof_mask] = 0
++        return rv
+ 
+     # ---- V6 (item 1): soft joint limits --------------------------------------------------------------------------------------------------------------------------------
+     def _lim_setup(self):  # V6 (item 1)
+@@ -202,6 +223,8 @@
+         if len(self._lr):
+             x = np.einsum("ij,ij->i", self._lr_A0, np.einsum("iab,ib->ia", self._lr_Q, rv[self._lr])); r = np.einsum("ij,ij->i", self._lr_A0, np.einsum("iab,ib->ia", self._lr_Q, ref.rv[self._lr]))
+             lo = np.minimum(self._lr_lo, r); hi = np.maximum(self._lr_hi, r); vr = np.where(x > hi, x - hi, np.where(x < lo, x - lo, 0.0))
++        if self._stop_b: vb = vr = None  # REVIEW PATCH: these are hard stops (_clampw), no soft cost
++        if self._stop_h: vh = None  # REVIEW PATCH
+         return vb, vh, vr
+ 
+     def _lim_cost(self, rv, ref):  # V6 (item 1)
+@@ -271,6 +294,7 @@
+         if self.soft and hv.any(): new[hv] = log_b(exp_b(d[c0][hv][:, None] * ax[hv]) @ exp_b(rv[dj][hv]))  # V6 (item 1): a hinge keeps the part of its rotation that is out of the hinge plane (a pose made by hand): the turn about the hinge axis is composed with it, as the Jacobian assumes
+         else: new[hv] = rv[dj][hv] + d[c0][hv][:, None] * ax[hv]
+         rv[dj] = new
++        if clamp and self.soft and (self._stop_b or self._stop_h): return root, self._clampw(rv)  # REVIEW PATCH (item 1): hard stops widened to the press pose
+         return root, (S.clamp(rv) if (clamp and not self.soft) else rv)  # V6 (item 1): soft limits: no clamp
+ 
+     # ---- posture prior toward the reference (R2) ----------------------------------------------
+@@ -394,6 +418,7 @@
+         rotation is not solved (LOCK rotation, and the joints a LOCK stop cuts off); frozen_root = the body position is not solved (LOCK stop reaching the root)."""  # V5
+         S = self.S
+         if ref is None: ref = Reference.from_pose(pose)
++        self._wref = ref.rv  # REVIEW PATCH (item 1): the stops are widened to the press pose (the reference of the drag)
+         prior_ref = ref if self.prior == "press" else Reference.rest(S)
+         pk = 1.0  # V51
+         if prior_to is not None: prior_ref = prior_to; pk = float(prior_w) / self.mu  # V51: the polish after a blend: stay near the blend (prior weight prior_w), but hold the pins
+@@ -687,7 +712,9 @@
+             for jf in frozen:                                       # V5: LOCK rotation / LOCK stop: the rotation columns of these joints are not solved
+                 if int(jf) in self.jcol: c0f, kkf = self.jcol[int(jf)]; free[c0f:c0f + kkf] = False  # V5
+             pre = None  # V51
+-            n_pass = 1 if self.soft else (NPASS if tol is not None else 2)  # V6 (item 1): soft limits have no active set
++            n_pass = 1 if (self.soft and not (self._stop_b or self._stop_h)) else (NPASS if tol is not None else 2)  # V6 (item 1): soft limits have no active set; REVIEW PATCH: the widened stops have the V5.3 active set
++            xrows = []  # REVIEW PATCH (mode stopsc): stiff rows of the ball joint components held at their stop
++            if self.lim_mode == "stopsc" and n_pass < 4: n_pass = 4  # REVIEW PATCH: a component found at its stop needs a pass to be held
+             for attempt in range(n_pass):  # V51 (NPASS: active set passes of the staged solver)
+                 Jf = Jw * free[None, :]
+                 A = Jf.T @ Jf + lam * np.eye(nd); b = Jf.T @ ew
+@@ -697,16 +724,22 @@
+                     if free[self.jcol[j_][0]]:
+                         c0_ = self.jcol[j_][0]; p_ = S.parent[j_]; Wp_ = W[p_] if p_ >= 0 else I3; Qj_ = S.Q[j_]; Mb_ = (Wp_ @ Qj_) @ np.diag([1.0, self.twist_k[j_], 1.0]) @ (Wp_ @ Qj_).T - I3
+                         kj_ = self.mu * pk * kvec[c0_ - 3]; A[c0_:c0_ + 3, c0_:c0_ + 3] += kj_ * Mb_; b[c0_:c0_ + 3] += kj_ * (Mb_ @ pr[c0_ - 3:c0_])
++                for r_, e_ in xrows: A += STOP_ROW_W * np.outer(r_, r_); b += STOP_ROW_W * r_ * e_  # REVIEW PATCH (mode stopsc)
+                 d = np.linalg.solve(A, b) * free
+                 if attempt == n_pass - 1: break  # V51
+                 mm_ = np.abs(d[3:]).max(); dd_ = d * (0.35 / mm_ if mm_ > 0.35 else 1.0)
+-                _, raw = self._apply(root, rv, W, dd_, clamp=False); cl = S.clamp(raw.copy())
++                _, raw = self._apply(root, rv, W, dd_, clamp=False); cl = self._clampw(raw) if self.soft else S.clamp(raw.copy())  # REVIEW PATCH: the widened stops
+                 dfc = np.abs(cl - raw).max(1); hit = [int(j) for j in self.dj[dfc[self.dj] > 1e-9]]  # V51 (vectorised)
+                 if not hit:  # V51
+                     if mm_ <= 0.35: pre = (root + d[:3], cl)  # V51: this is the step that is applied below; not computed twice
+                     break  # V51
+                 for j in hit:
+-                    c0_, kk_ = self.jcol[j]; free[c0_:c0_ + kk_] = False
++                    c0_, kk_ = self.jcol[j]
++                    if self.lim_mode == "stopsc" and not S.is_hinge[j]:  # REVIEW PATCH (mode stopsc): a ball joint is held only in the components that hit their stop (a stiff row puts each at its bound); its other components stay free (V5.3 froze the whole joint: a wrist at one stop could not turn the other way either)
++                        p_ = S.parent[j]; Wp_ = W[p_] if p_ >= 0 else I3
++                        for k_ in np.nonzero(np.abs(cl[j] - raw[j]) > 1e-9)[0]:
++                            r_ = np.zeros(nd); r_[c0_:c0_ + 3] = Wp_ @ S.Q[j][:, k_]; xrows.append((r_, float(cl[j, k_] - rv[j, k_])))
++                    else: free[c0_:c0_ + kk_] = False
+                 n_as += 1
+             m = np.abs(d[3:]).max()
+             if m > 0.35: d *= 0.35 / m

@@ -1,0 +1,472 @@
+{
+ "run": true,
+ "chains": [
+  {
+   "owner": "leg_ik.l",
+   "constraint": "autostretch",
+   "use_stretch": true,
+   "chain": [
+    [
+     "leg_ik.l",
+     0.9927
+    ],
+    [
+     "thigh_ik.l",
+     1.0
+    ]
+   ],
+   "can_change_length": true
+  },
+  {
+   "owner": "leg_ik_nostr.l",
+   "constraint": "IK",
+   "use_stretch": false,
+   "chain": [
+    [
+     "leg_ik_nostr.l",
+     0.05
+    ],
+    [
+     "thigh_ik_nostr.l",
+     0.05
+    ]
+   ],
+   "can_change_length": false
+  },
+  {
+   "owner": "leg_ik.r",
+   "constraint": "autostretch",
+   "use_stretch": true,
+   "chain": [
+    [
+     "leg_ik.r",
+     0.9927
+    ],
+    [
+     "thigh_ik.r",
+     1.0
+    ]
+   ],
+   "can_change_length": true
+  },
+  {
+   "owner": "leg_ik_nostr.r",
+   "constraint": "IK",
+   "use_stretch": false,
+   "chain": [
+    [
+     "leg_ik_nostr.r",
+     0.05
+    ],
+    [
+     "thigh_ik_nostr.r",
+     0.05
+    ]
+   ],
+   "can_change_length": false
+  },
+  {
+   "owner": "forearm_ik.r",
+   "constraint": "IK",
+   "use_stretch": true,
+   "chain": [
+    [
+     "forearm_ik.r",
+     0.91
+    ],
+    [
+     "arm_ik.r",
+     1.0
+    ]
+   ],
+   "can_change_length": true
+  },
+  {
+   "owner": "forearm_ik_nostr.r",
+   "constraint": "IK",
+   "use_stretch": false,
+   "chain": [
+    [
+     "forearm_ik_nostr.r",
+     0.0
+    ],
+    [
+     "arm_ik_nostr.r",
+     0.0
+    ]
+   ],
+   "can_change_length": false
+  },
+  {
+   "owner": "forearm_ik.l",
+   "constraint": "IK",
+   "use_stretch": true,
+   "chain": [
+    [
+     "forearm_ik.l",
+     0.91
+    ],
+    [
+     "arm_ik.l",
+     1.0
+    ]
+   ],
+   "can_change_length": true
+  },
+  {
+   "owner": "forearm_ik_nostr.l",
+   "constraint": "IK",
+   "use_stretch": false,
+   "chain": [
+    [
+     "forearm_ik_nostr.l",
+     0.0
+    ],
+    [
+     "arm_ik_nostr.l",
+     0.0
+    ]
+   ],
+   "can_change_length": false
+  }
+ ],
+ "any_can_change_length": true,
+ "how_off": "ARP: auto_stretch (0 as found) on c_hand_ik/c_foot_ik drives the 'autostretch' IK constraints (influence 0, use_stretch on); the working IK is on the *_nostr twin chain (use_stretch off). Off = auto_stretch 0 and use_stretch off, ik_stretch 0 on the chain bones.",
+ "animations": {
+  "moderate (targets moved up to 0.04 height)": {
+   "joints_mm_max": 0.0,
+   "worst_frame": 1,
+   "mesh_mm_max": 0.0,
+   "frames_changed_over_1mm": 0,
+   "frames": 30,
+   "restored_difference_mm": 0.0,
+   "per_frame": [
+    {
+     "frame": 1,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 2,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 3,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 4,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 5,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 6,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 7,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 8,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 9,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 10,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 11,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 12,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 13,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 14,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 15,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 16,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 17,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 18,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 19,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 20,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 21,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 22,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 23,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 24,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 25,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 26,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 27,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 28,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 29,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 30,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    }
+   ]
+  },
+  "large (targets moved up to 0.08 height)": {
+   "joints_mm_max": 0.0,
+   "worst_frame": 1,
+   "mesh_mm_max": 0.0,
+   "frames_changed_over_1mm": 0,
+   "frames": 30,
+   "restored_difference_mm": 0.0,
+   "per_frame": [
+    {
+     "frame": 1,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 2,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 3,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 4,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 5,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 6,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 7,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 8,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 9,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 10,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 11,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 12,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 13,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 14,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 15,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 16,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 17,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 18,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 19,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 20,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 21,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 22,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 23,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 24,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 25,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 26,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 27,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 28,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 29,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    },
+    {
+     "frame": 30,
+     "joints_mm": 0.0,
+     "mesh_mm": 0.0
+    }
+   ]
+  }
+ },
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "arp__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/puppet-round/v3_kit/code",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "rig_tests_py_sha256": "bbe5a33bc56a4c172068544000b3efd1aca71ac0d34b86325410745a6ea81fb9",
+  "map": "arp__best_asbone.json",
+  "map_sha256": "f0ea38deccf98b35ef8ee3363af642b242e9337e1c937259fb8534e2b492a04b",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

@@ -1,0 +1,290 @@
+{
+ "kind": "plain",
+ "case": "jacket",
+ "code": "<work>/window/v5_7/code",
+ "step": 8,
+ "meshes_in_map": [
+  "PLAIN MESH A"
+ ],
+ "unmapped_weight_share": {
+  "PLAIN MESH A": 0.0,
+  "REVIEW SECOND MESH": 0.0
+ },
+ "mesh_vertices": {
+  "PLAIN MESH A": 666,
+  "REVIEW SECOND MESH": 666
+ },
+ "visible": {
+  "PLAIN MESH A": true,
+  "REVIEW SECOND MESH": true
+ },
+ "cost": {
+  "first_refresh_ms": 1.67,
+  "refresh_ms_median": 0.15
+ },
+ "section_draw": {
+  "ok": true,
+  "entries": 2,
+  "built": 2,
+  "drawn": 2,
+  "last_state": [
+   [
+    "mask",
+    true
+   ],
+   [
+    "blend",
+    "NONE"
+   ],
+   [
+    "depth",
+    "LESS_EQUAL"
+   ]
+  ]
+ },
+ "views": [
+  {
+   "yaw": 28,
+   "rays_on_character": 1092,
+   "agree": 1061,
+   "agree_pct": 97.2,
+   "tool_hit": 1092,
+   "truth_hit": 1092,
+   "only_tool_hits": 0,
+   "only_truth_hits": 0,
+   "pick_errors": 0,
+   "pick_ms_median": 0.01,
+   "pick_ms_max": 1.66,
+   "disagree": 31,
+   "disagree_margin_median": 0.048,
+   "disagree_margin_max": 0.291,
+   "picked_joint_weight_below_0_3": 4,
+   "examples": [
+    {
+     "px": [
+      692,
+      99
+     ],
+     "picked": "mixamorig:LeftToeBase",
+     "truth": "mixamorig:LeftToe_End",
+     "w_picked_at_point": 0.484,
+     "w_truth": 0.508,
+     "margin": 0.024
+    },
+    {
+     "px": [
+      700,
+      99
+     ],
+     "picked": "mixamorig:LeftToeBase",
+     "truth": "mixamorig:LeftToe_End",
+     "w_picked_at_point": 0.352,
+     "w_truth": 0.643,
+     "margin": 0.291
+    },
+    {
+     "px": [
+      740,
+      139
+     ],
+     "picked": "mixamorig:LeftFoot",
+     "truth": "mixamorig:LeftLeg",
+     "w_picked_at_point": 0.473,
+     "w_truth": 0.523,
+     "margin": 0.05
+    },
+    {
+     "px": [
+      748,
+      275
+     ],
+     "picked": "mixamorig:LeftLeg",
+     "truth": "mixamorig:LeftUpLeg",
+     "w_picked_at_point": 0.49,
+     "w_truth": 0.51,
+     "margin": 0.021
+    },
+    {
+     "px": [
+      692,
+      283
+     ],
+     "picked": "mixamorig:RightLeg",
+     "truth": "mixamorig:RightUpLeg",
+     "w_picked_at_point": 0.458,
+     "w_truth": 0.542,
+     "margin": 0.083
+    }
+   ],
+   "press_kinds": {
+    "child": 138,
+    "rot": 954
+   },
+   "child_share_by_section": {
+    "mixamorig:Head": 0.09,
+    "mixamorig:Hips": 0.0,
+    "mixamorig:LeftArm": 0.2,
+    "mixamorig:LeftFoot": 0.17,
+    "mixamorig:LeftForeArm": 0.17,
+    "mixamorig:LeftHand": 0.36,
+    "mixamorig:LeftLeg": 0.17,
+    "mixamorig:LeftShoulder": 0.07,
+    "mixamorig:LeftToeBase": 0.43,
+    "mixamorig:LeftUpLeg": 0.11,
+    "mixamorig:Neck": 0.0,
+    "mixamorig:RightArm": 0.17,
+    "mixamorig:RightFoot": 0.17,
+    "mixamorig:RightForeArm": 0.18,
+    "mixamorig:RightHand": 0.14,
+    "mixamorig:RightLeg": 0.19,
+    "mixamorig:RightShoulder": 0.12,
+    "mixamorig:RightToeBase": 0.31,
+    "mixamorig:RightUpLeg": 0.16,
+    "mixamorig:Spine": 0.0,
+    "mixamorig:Spine1": 0.0,
+    "mixamorig:Spine2": 0.57
+   },
+   "pixels_by_section": {
+    "mixamorig:Head": 75,
+    "mixamorig:Hips": 28,
+    "mixamorig:LeftArm": 64,
+    "mixamorig:LeftFoot": 18,
+    "mixamorig:LeftForeArm": 35,
+    "mixamorig:LeftHand": 14,
+    "mixamorig:LeftLeg": 70,
+    "mixamorig:LeftShoulder": 57,
+    "mixamorig:LeftToeBase": 14,
+    "mixamorig:LeftUpLeg": 166,
+    "mixamorig:Neck": 16,
+    "mixamorig:RightArm": 48,
+    "mixamorig:RightFoot": 18,
+    "mixamorig:RightForeArm": 22,
+    "mixamorig:RightHand": 7,
+    "mixamorig:RightLeg": 77,
+    "mixamorig:RightShoulder": 34,
+    "mixamorig:RightToeBase": 13,
+    "mixamorig:RightToe_End": 1,
+    "mixamorig:RightUpLeg": 127,
+    "mixamorig:Spine": 61,
+    "mixamorig:Spine1": 120,
+    "mixamorig:Spine2": 7
+   },
+   "jacket_first_hits": 1241
+  },
+  {
+   "yaw": 90,
+   "rays_on_character": 652,
+   "agree": 639,
+   "agree_pct": 98.0,
+   "tool_hit": 652,
+   "truth_hit": 652,
+   "only_tool_hits": 0,
+   "only_truth_hits": 0,
+   "pick_errors": 0,
+   "pick_ms_median": 0.011,
+   "pick_ms_max": 0.75,
+   "disagree": 13,
+   "disagree_margin_median": 0.071,
+   "disagree_margin_max": 0.222,
+   "picked_joint_weight_below_0_3": 0,
+   "examples": [
+    {
+     "px": [
+      633,
+      107
+     ],
+     "picked": "mixamorig:LeftToeBase",
+     "truth": "mixamorig:LeftToe_End",
+     "w_picked_at_point": 0.42,
+     "w_truth": 0.572,
+     "margin": 0.152
+    },
+    {
+     "px": [
+      729,
+      123
+     ],
+     "picked": "mixamorig:LeftLeg",
+     "truth": "mixamorig:LeftFoot",
+     "w_picked_at_point": 0.443,
+     "w_truth": 0.554,
+     "margin": 0.11
+    },
+    {
+     "px": [
+      737,
+      123
+     ],
+     "picked": "mixamorig:LeftLeg",
+     "truth": "mixamorig:LeftFoot",
+     "w_picked_at_point": 0.499,
+     "w_truth": 0.5,
+     "margin": 0.002
+    },
+    {
+     "px": [
+      705,
+      131
+     ],
+     "picked": "mixamorig:LeftFoot",
+     "truth": "mixamorig:LeftLeg",
+     "w_picked_at_point": 0.47,
+     "w_truth": 0.525,
+     "margin": 0.055
+    },
+    {
+     "px": [
+      681,
+      475
+     ],
+     "picked": "mixamorig:Spine",
+     "truth": "mixamorig:Hips",
+     "w_picked_at_point": 0.322,
+     "w_truth": 0.334,
+     "margin": 0.012
+    }
+   ],
+   "press_kinds": {
+    "rot": 576,
+    "child": 76
+   },
+   "child_share_by_section": {
+    "mixamorig:Head": 0.08,
+    "mixamorig:Hips": 0.0,
+    "mixamorig:LeftArm": 0.17,
+    "mixamorig:LeftFoot": 0.15,
+    "mixamorig:LeftHand": 0.58,
+    "mixamorig:LeftLeg": 0.22,
+    "mixamorig:LeftShoulder": 0.0,
+    "mixamorig:LeftToeBase": 0.1,
+    "mixamorig:LeftUpLeg": 0.12,
+    "mixamorig:Neck": 0.0,
+    "mixamorig:RightFoot": 0.27,
+    "mixamorig:RightToeBase": 0.14,
+    "mixamorig:Spine": 0.0,
+    "mixamorig:Spine1": 0.0,
+    "mixamorig:Spine2": 0.5
+   },
+   "pixels_by_section": {
+    "mixamorig:Head": 88,
+    "mixamorig:Hips": 6,
+    "mixamorig:LeftArm": 18,
+    "mixamorig:LeftFoot": 33,
+    "mixamorig:LeftForeArm": 4,
+    "mixamorig:LeftHand": 12,
+    "mixamorig:LeftLeg": 82,
+    "mixamorig:LeftShoulder": 46,
+    "mixamorig:LeftToeBase": 10,
+    "mixamorig:LeftUpLeg": 195,
+    "mixamorig:Neck": 11,
+    "mixamorig:RightFoot": 11,
+    "mixamorig:RightLeg": 1,
+    "mixamorig:RightToeBase": 7,
+    "mixamorig:Spine": 48,
+    "mixamorig:Spine1": 70,
+    "mixamorig:Spine2": 10
+   },
+   "jacket_first_hits": 747
+  }
+ ]
+}

@@ -1,0 +1,290 @@
+{
+ "format": 2,
+ "engine": "plain",
+ "subject": "SN",
+ "note": "generated from the bones only (V5: translate.rotates, size.scale_m)",
+ "armature": "PLAIN ARMATURE SN",
+ "meshes": [
+  "PLAIN MESH SN"
+ ],
+ "joints": {
+  "s01": {
+   "parent": null,
+   "bone": "s01",
+   "end": "head",
+   "kind": "ball"
+  },
+  "s02": {
+   "parent": "s01",
+   "bone": "s02",
+   "end": "head",
+   "kind": "ball"
+  },
+  "s03": {
+   "parent": "s02",
+   "bone": "s03",
+   "end": "head",
+   "kind": "ball"
+  },
+  "s04": {
+   "parent": "s03",
+   "bone": "s04",
+   "end": "head",
+   "kind": "ball"
+  },
+  "s05": {
+   "parent": "s04",
+   "bone": "s05",
+   "end": "head",
+   "kind": "ball"
+  },
+  "s06": {
+   "parent": "s05",
+   "bone": "s06",
+   "end": "head",
+   "kind": "ball"
+  },
+  "s07": {
+   "parent": "s06",
+   "bone": "s07",
+   "end": "head",
+   "kind": "ball"
+  },
+  "s08": {
+   "parent": "s07",
+   "bone": "s08",
+   "end": "head",
+   "kind": "ball"
+  },
+  "s09": {
+   "parent": "s08",
+   "bone": "s09",
+   "end": "head",
+   "kind": "ball"
+  },
+  "s10": {
+   "parent": "s09",
+   "bone": "s10",
+   "end": "head",
+   "kind": "ball"
+  },
+  "s11": {
+   "parent": "s10",
+   "bone": "s11",
+   "end": "head",
+   "kind": "ball"
+  },
+  "s12": {
+   "parent": "s11",
+   "bone": "s12",
+   "end": "head",
+   "kind": "ball"
+  },
+  "s13": {
+   "parent": "s12",
+   "bone": "s13",
+   "end": "head",
+   "kind": "ball"
+  },
+  "s14": {
+   "parent": "s13",
+   "bone": "s14",
+   "end": "head",
+   "kind": "ball"
+  },
+  "s15": {
+   "parent": "s14",
+   "bone": "s15",
+   "end": "head",
+   "kind": "ball"
+  },
+  "s16": {
+   "parent": "s15",
+   "bone": "s16",
+   "end": "head",
+   "kind": "ball"
+  },
+  "head": {
+   "parent": "s16",
+   "bone": "head",
+   "end": "head",
+   "kind": "ball"
+  },
+  "jaw_up": {
+   "parent": "head",
+   "bone": "jaw_up",
+   "end": "head",
+   "kind": "ball"
+  },
+  "jaw_low": {
+   "parent": "head",
+   "bone": "jaw_low",
+   "end": "head",
+   "kind": "ball"
+  },
+  "jaw_up.tip": {
+   "parent": "jaw_up",
+   "bone": "jaw_up",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "jaw_low.tip": {
+   "parent": "jaw_low",
+   "bone": "jaw_low",
+   "end": "tail",
+   "kind": "tip"
+  }
+ },
+ "frame": {
+  "up": [
+   0.0,
+   -0.999848619960794,
+   0.017399343737503365
+  ],
+  "forward": [
+   1.0,
+   0.0,
+   0.0
+  ]
+ },
+ "size": {
+  "root": "s01",
+  "ground": [
+   "jaw_low.tip"
+  ],
+  "ratio": 0.925,
+  "normalise": {
+   "height_m": 1.75,
+   "accept": [
+    0.0,
+    1000000000.0
+   ]
+  },
+  "scale_m": 1.42423547744751
+ },
+ "mesh_follow": {
+  "s01": "s01",
+  "s02": "s02",
+  "s03": "s03",
+  "s04": "s04",
+  "s05": "s05",
+  "s06": "s06",
+  "s07": "s07",
+  "s08": "s08",
+  "s09": "s09",
+  "s10": "s10",
+  "s11": "s11",
+  "s12": "s12",
+  "s13": "s13",
+  "s14": "s14",
+  "s15": "s15",
+  "s16": "s16",
+  "head": "head",
+  "jaw_up": "jaw_up",
+  "jaw_low": "jaw_low"
+ },
+ "fk": {
+  "s02": {
+   "control": "s02",
+   "gain": 1.0
+  },
+  "s03": {
+   "control": "s03",
+   "gain": 1.0
+  },
+  "s04": {
+   "control": "s04",
+   "gain": 1.0
+  },
+  "s05": {
+   "control": "s05",
+   "gain": 1.0
+  },
+  "s06": {
+   "control": "s06",
+   "gain": 1.0
+  },
+  "s07": {
+   "control": "s07",
+   "gain": 1.0
+  },
+  "s08": {
+   "control": "s08",
+   "gain": 1.0
+  },
+  "s09": {
+   "control": "s09",
+   "gain": 1.0
+  },
+  "s10": {
+   "control": "s10",
+   "gain": 1.0
+  },
+  "s11": {
+   "control": "s11",
+   "gain": 1.0
+  },
+  "s12": {
+   "control": "s12",
+   "gain": 1.0
+  },
+  "s13": {
+   "control": "s13",
+   "gain": 1.0
+  },
+  "s14": {
+   "control": "s14",
+   "gain": 1.0
+  },
+  "s15": {
+   "control": "s15",
+   "gain": 1.0
+  },
+  "s16": {
+   "control": "s16",
+   "gain": 1.0
+  },
+  "head": {
+   "control": "head",
+   "gain": 1.0
+  },
+  "jaw_up": {
+   "control": "jaw_up",
+   "gain": 1.0
+  },
+  "jaw_low": {
+   "control": "jaw_low",
+   "gain": 1.0
+  }
+ },
+ "limbs": {},
+ "pins": {
+  "default": [],
+  "parts": {
+   "pin:jaw_up": [
+    "head",
+    "jaw_up",
+    "jaw_up.tip"
+   ],
+   "pin:jaw_low": [
+    "head",
+    "jaw_low",
+    "jaw_low.tip"
+   ]
+  },
+  "orient": []
+ },
+ "solver": {},
+ "scenarios": {},
+ "roles": {},
+ "translate": {
+  "control": "s01",
+  "anchor": "s01",
+  "rotates": true
+ },
+ "_frame_info": {
+  "ext_z": 0.06814375519752502,
+  "diag": 2.6374731063842773,
+  "rule": "up=chain axis root->farthest joint"
+ }
+}

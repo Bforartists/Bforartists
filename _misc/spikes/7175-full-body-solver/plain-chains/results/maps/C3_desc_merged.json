@@ -1,0 +1,86 @@
+{
+ "format": 2,
+ "engine": "plain",
+ "subject": "C3",
+ "note": "generated from the bones only",
+ "armature": "PLAIN ARMATURE C3",
+ "meshes": [
+  "PLAIN MESH C3"
+ ],
+ "joints": {
+  "arm1": {
+   "parent": null,
+   "bone": "arm1",
+   "end": "head",
+   "kind": "ball"
+  },
+  "arm2": {
+   "parent": "arm1",
+   "bone": "arm2",
+   "end": "head",
+   "kind": "ball"
+  },
+  "arm2.tip": {
+   "parent": "arm2",
+   "bone": "arm2",
+   "end": "tail",
+   "kind": "tip"
+  }
+ },
+ "frame": {
+  "up": [
+   0,
+   0,
+   1.0
+  ],
+  "forward": [
+   0,
+   -1.0,
+   0
+  ]
+ },
+ "size": {
+  "root": "arm1",
+  "ground": [
+   "arm2.tip"
+  ],
+  "ratio": 0.925,
+  "normalise": {
+   "height_m": 1.75,
+   "accept": [
+    0.0,
+    1000000000.0
+   ]
+  }
+ },
+ "mesh_follow": {
+  "arm1": "arm1",
+  "arm2": "arm2"
+ },
+ "fk": {
+  "arm2": {
+   "control": "arm2",
+   "gain": 1.0
+  }
+ },
+ "limbs": {},
+ "pins": {
+  "default": [],
+  "parts": {
+   "pin:arm2": [
+    "arm1",
+    "arm2",
+    "arm2.tip"
+   ]
+  },
+  "orient": []
+ },
+ "solver": {},
+ "scenarios": {},
+ "roles": {},
+ "_scale": 0.4059345352649689,
+ "plain_root": {
+  "control": "arm1",
+  "joint": "arm1"
+ }
+}

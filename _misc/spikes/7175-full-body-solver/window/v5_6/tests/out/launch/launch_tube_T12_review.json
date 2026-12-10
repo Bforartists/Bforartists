@@ -1,0 +1,68 @@
+{
+ "name": "tube_T12_review",
+ "launch": "<work>/variety/tube/review/launch_T12_review.json",
+ "code": "<work>/window/v5_6/code",
+ "keys": [
+  "armature",
+  "blend",
+  "label",
+  "map",
+  "notes"
+ ],
+ "map": "<work>/variety/tube/review/maps/T12__tilt30.json",
+ "armature": "PLAIN ARMATURE T12",
+ "fk_start": false,
+ "default_pins_key": null,
+ "notes_chars": 626,
+ "sidebar_lines": 18,
+ "sidebar_chars_shown": 609,
+ "sidebar_longest_line": 38,
+ "sidebar_words_lost": 0,
+ "overlay_lines_total": 6,
+ "overlay_lines_shown": 6,
+ "map_pins_default": [],
+ "map_pins_parts": {},
+ "armatures": [
+  "PLAIN ARMATURE T12"
+ ],
+ "libraries": [],
+ "prepare": "ok (window_setup.prepare)",
+ "prepare_info": {
+  "tool": true,
+  "kind": "custom",
+  "armature": "PLAIN ARMATURE T12",
+  "mode_now": "POSE",
+  "map": "<work>/variety/tube/review/maps/T12__tilt30.json",
+  "joints": 13
+ },
+ "joints": 13,
+ "pins_at_start": [],
+ "mode": "POSE",
+ "drag": {
+  "joint": "t12.tip",
+  "direction": "up",
+  "moved_mm": 67.37663099479197,
+  "per_move_mm": [
+   5.7,
+   11.4,
+   17.1,
+   22.8,
+   28.4,
+   34.1,
+   39.7,
+   45.3,
+   50.8,
+   56.3,
+   61.9,
+   67.4
+  ],
+  "root_pinned_moved_mm": 0.4084803661526007,
+  "unfollowed": []
+ },
+ "undo": {
+  "pose_back_mm": 0.0,
+  "pins_after_undo": [
+   "t01"
+  ]
+ }
+}

@@ -1,0 +1,17 @@
+{
+ "kind": "rigify",
+ "explicit_vs_lock_joint_at_press_mm": 0.0,
+ "toggle_twice_vs_none_mm": 0.0,
+ "lock_joint_mid_drag_vs_explicit_mm": 1.5828609466552734,
+ "none_vs_explicit_mm": 0.0,
+ "none": {
+  "neck_vs_chest_deg": 0.0,
+  "head_vs_neck_deg": 0.0,
+  "head_in_room_deg": 0.0
+ },
+ "explicit": {
+  "neck_vs_chest_deg": 0.0,
+  "head_vs_neck_deg": 0.0,
+  "head_in_room_deg": 0.0
+ }
+}

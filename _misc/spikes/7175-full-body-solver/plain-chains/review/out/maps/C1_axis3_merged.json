@@ -1,0 +1,97 @@
+{
+ "format": 2,
+ "engine": "plain",
+ "subject": "C1_axis3",
+ "note": "generated from the bones only",
+ "armature": "PLAIN ARMATURE C1",
+ "meshes": [
+  "PLAIN MESH C1"
+ ],
+ "joints": {
+  "upper": {
+   "parent": null,
+   "bone": "upper",
+   "end": "head",
+   "kind": "ball"
+  },
+  "fore": {
+   "parent": "upper",
+   "bone": "fore",
+   "end": "head",
+   "kind": "ball"
+  },
+  "hand": {
+   "parent": "fore",
+   "bone": "hand",
+   "end": "head",
+   "kind": "ball"
+  },
+  "hand.tip": {
+   "parent": "hand",
+   "bone": "hand",
+   "end": "tail",
+   "kind": "tip"
+  }
+ },
+ "frame": {
+  "up": [
+   0,
+   0,
+   1.0
+  ],
+  "forward": [
+   0,
+   -1.0,
+   0
+  ]
+ },
+ "size": {
+  "root": "upper",
+  "ground": [
+   "hand.tip"
+  ],
+  "ratio": 0.925,
+  "normalise": {
+   "height_m": 1.75,
+   "accept": [
+    0.0,
+    1000000000.0
+   ]
+  }
+ },
+ "mesh_follow": {
+  "upper": "upper",
+  "fore": "fore",
+  "hand": "hand"
+ },
+ "fk": {
+  "fore": {
+   "control": "fore",
+   "gain": 1.0
+  },
+  "hand": {
+   "control": "hand",
+   "gain": 1.0
+  }
+ },
+ "limbs": {},
+ "pins": {
+  "default": [],
+  "parts": {
+   "pin:hand": [
+    "fore",
+    "hand",
+    "hand.tip"
+   ]
+  },
+  "orient": []
+ },
+ "solver": {},
+ "scenarios": {},
+ "roles": {},
+ "_scale": 0.37799999356269837,
+ "plain_root": {
+  "control": "upper",
+  "joint": "upper"
+ }
+}

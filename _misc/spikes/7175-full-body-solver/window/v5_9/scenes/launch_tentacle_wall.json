@@ -1,0 +1,7 @@
+{
+ "blend": "tentacle_wall.blend",
+ "map": "<work>/variety/tube/review/maps/T12__tilt30.json",
+ "armature": "PLAIN ARMATURE T12",
+ "label": "tentacle wall (contacts v5.9)",
+ "notes": "Tentacle T12 with the animation already in it: 60 frames, the tip touches the wall (the wire plane) at frame 15, stays on it while the base moves in until frame 40, then curls off until frame 55.\nIn the Dope Sheet (Only Show Selected off): your keys are diamonds, the contact in-between keys are small diamonds, the contact row is on bone t12 (property 'contact').\nTry: turn Auto key on, go to frame 28, drag a middle joint with the tool, let go: the in-betweens follow by themselves. Or select t06 in normal Pose Mode, rotate it and key it (I) at frame 28.\nMove the contact-off key (frame 40) in the Dope Sheet: the hold follows. Delete the two keys of the contact row: the small diamonds go.\nThe view opens tilted 30 deg (a map trick of the tube test rigs)."
+}

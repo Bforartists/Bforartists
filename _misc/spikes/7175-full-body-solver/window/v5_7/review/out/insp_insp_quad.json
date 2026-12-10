@@ -1,0 +1,45 @@
+{
+ "tag": "insp_quad",
+ "objects": [
+  {
+   "name": "PLAIN MESH",
+   "type": "MESH",
+   "parent": "PLAIN QUADRUPED",
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "hide_viewport": false,
+   "hide_get": false,
+   "hide_render": false,
+   "library": false,
+   "override": false,
+   "verts": 590,
+   "polys": 588,
+   "eval_verts": 590,
+   "vgroups": 45,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature",
+     null,
+     true
+    ]
+   ]
+  },
+  {
+   "name": "PLAIN QUADRUPED",
+   "type": "ARMATURE",
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "hide_viewport": false,
+   "hide_get": false,
+   "hide_render": false,
+   "library": false,
+   "override": false,
+   "bones": 46,
+   "deform": 46,
+   "rig_id": false,
+   "constraints_ik": 0
+  }
+ ]
+}

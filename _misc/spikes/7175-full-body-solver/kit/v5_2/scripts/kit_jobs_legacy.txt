@@ -1,0 +1,13 @@
+v51L rig_touch T touch
+v51L rig_pinned T pinned
+v51L rig_keep T keep
+v51L rig_memory T memory
+v51L rig_touchkeys T touchkeys
+v51L rig_dragkeys T dragkeys
+v51L rig_repeat T repeat
+v51L rig_smalldrag T smalldrag
+v51L rig_newcurve T newcurve
+v51L rig_quatkeys T quatkeys
+v51L rig_fit H fit --stretch both
+v51L rig_hold H hold --stretch both
+v51L rig_roundtrip H roundtrip --stretch both

@@ -1,0 +1,241 @@
+{
+ "kind": "rigify",
+ "joints": 27,
+ "height_m": 1.7879999428987503,
+ "views": {
+  "fill 0.75 yaw 0": {
+   "nn_px_median": 37.2,
+   "nn_px_min": 9.6,
+   "under_36px": 12,
+   "under_18px": 6,
+   "closest": [
+    [
+     "toe_R",
+     "toe_end_R",
+     9.6
+    ],
+    [
+     "toe_end_R",
+     "toe_R",
+     9.6
+    ],
+    [
+     "toe_L",
+     "toe_end_L",
+     9.6
+    ],
+    [
+     "toe_end_L",
+     "toe_L",
+     9.6
+    ],
+    [
+     "clav_R",
+     "clav_L",
+     15.2
+    ],
+    [
+     "clav_L",
+     "clav_R",
+     15.2
+    ]
+   ],
+   "px_per_100mm": 37.3
+  },
+  "fill 0.75 yaw 28": {
+   "nn_px_median": 34.5,
+   "nn_px_min": 13.4,
+   "under_36px": 15,
+   "under_18px": 6,
+   "closest": [
+    [
+     "clav_L",
+     "clav_R",
+     13.4
+    ],
+    [
+     "clav_R",
+     "clav_L",
+     13.4
+    ],
+    [
+     "toe_end_L",
+     "toe_L",
+     17.5
+    ],
+    [
+     "toe_L",
+     "toe_end_L",
+     17.5
+    ],
+    [
+     "toe_R",
+     "toe_end_R",
+     17.9
+    ],
+    [
+     "toe_end_R",
+     "toe_R",
+     17.9
+    ]
+   ],
+   "px_per_100mm": 37.3
+  },
+  "fill 0.75 yaw 90": {
+   "nn_px_median": 13.9,
+   "nn_px_min": 0.2,
+   "under_36px": 24,
+   "under_18px": 15,
+   "closest": [
+    [
+     "clav_L",
+     "clav_R",
+     0.2
+    ],
+    [
+     "clav_R",
+     "clav_L",
+     0.2
+    ],
+    [
+     "hand_R",
+     "hand_end_R",
+     0.6
+    ],
+    [
+     "hand_end_R",
+     "hand_R",
+     0.6
+    ],
+    [
+     "hand_L",
+     "hand_end_L",
+     1.1
+    ],
+    [
+     "hand_end_L",
+     "hand_L",
+     1.1
+    ]
+   ],
+   "px_per_100mm": 37.6
+  },
+  "fill 1.50 yaw 0": {
+   "nn_px_median": 74.0,
+   "nn_px_min": 30.6,
+   "under_36px": 6,
+   "under_18px": 0,
+   "closest": [
+    [
+     "clav_L",
+     "clav_R",
+     30.6
+    ],
+    [
+     "clav_R",
+     "clav_L",
+     30.6
+    ],
+    [
+     "toe_R",
+     "toe_end_R",
+     32.2
+    ],
+    [
+     "toe_end_R",
+     "toe_R",
+     32.2
+    ],
+    [
+     "toe_end_L",
+     "toe_L",
+     32.2
+    ],
+    [
+     "toe_L",
+     "toe_end_L",
+     32.2
+    ]
+   ],
+   "px_per_100mm": 73.9
+  },
+  "fill 1.50 yaw 28": {
+   "nn_px_median": 76.8,
+   "nn_px_min": 27.1,
+   "under_36px": 2,
+   "under_18px": 0,
+   "closest": [
+    [
+     "clav_L",
+     "clav_R",
+     27.1
+    ],
+    [
+     "clav_R",
+     "clav_L",
+     27.1
+    ],
+    [
+     "neck",
+     "clav_L",
+     39.0
+    ],
+    [
+     "toe_L",
+     "toe_end_L",
+     42.3
+    ],
+    [
+     "toe_end_L",
+     "toe_L",
+     42.3
+    ],
+    [
+     "toe_end_R",
+     "toe_R",
+     42.9
+    ]
+   ],
+   "px_per_100mm": 74.1
+  },
+  "fill 1.50 yaw 90": {
+   "nn_px_median": 23.5,
+   "nn_px_min": 2.3,
+   "under_36px": 15,
+   "under_18px": 8,
+   "closest": [
+    [
+     "clav_L",
+     "clav_R",
+     2.3
+    ],
+    [
+     "clav_R",
+     "clav_L",
+     2.3
+    ],
+    [
+     "hand_R",
+     "hand_end_R",
+     2.3
+    ],
+    [
+     "hand_end_R",
+     "hand_R",
+     2.3
+    ],
+    [
+     "hand_L",
+     "hand_end_L",
+     7.7
+    ],
+    [
+     "hand_end_L",
+     "hand_L",
+     7.7
+    ]
+   ],
+   "px_per_100mm": 75.2
+  }
+ }
+}

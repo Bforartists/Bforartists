@@ -1,0 +1,1042 @@
+{
+ "map": "<work>/variety/cloudrig/review/maps/LIKORch_fk2.json",
+ "mode": "keep",
+ "code": "<work>/variety/cloudrig/review/code_patch",
+ "opt": {},
+ "scen": {
+  "SH1": {
+   "rows": [
+    {
+     "drag": "spine2",
+     "pins": [
+      [
+       "hips",
+       "both"
+      ]
+     ],
+     "events": 32,
+     "steps": 30,
+     "miss_mm": 37.2,
+     "solver_miss_mm": 23.0,
+     "gap_max_mm": 17.9,
+     "gap_med_mm": 12.5,
+     "gap_release_mm": 14.8,
+     "readback_mm": 14.8,
+     "readback_noclamp_mm": 14.8,
+     "readback_joint": "farm_L",
+     "next_press_vs_solver_mm": 0.0,
+     "chest_twist_solver_deg": -0.0,
+     "chest_twist_read_deg": -0.0,
+     "spine1_twist_solver_deg": -0.0,
+     "spine1_twist_read_deg": 0.0,
+     "spine_bend_solver_deg": [
+      19.8,
+      19.8
+     ],
+     "slip_max_mm": 0.28,
+     "jump_max_mm": 36.7,
+     "stretch_max_mm": 17.9,
+     "live_med_mm": 36.0,
+     "step_ms_med": 16.1,
+     "step_ms_max": 18.9,
+     "unfollowed": [
+      {
+       "joint": "neck",
+       "mm": 17.94
+      },
+      {
+       "joint": "farm_R",
+       "mm": 17.92
+      },
+      {
+       "joint": "head_end",
+       "mm": 17.77
+      },
+      {
+       "joint": "hand_R",
+       "mm": 17.52
+      },
+      {
+       "joint": "head",
+       "mm": 17.43
+      },
+      {
+       "joint": "hand_end_R",
+       "mm": 16.81
+      },
+      {
+       "joint": "spine2",
+       "mm": 15.98
+      },
+      {
+       "joint": "uarm_R",
+       "mm": 14.97
+      },
+      {
+       "joint": "farm_L",
+       "mm": 14.8
+      },
+      {
+       "joint": "clav_R",
+       "mm": 5.16
+      }
+     ],
+     "overridden": [],
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "rounds_mean": 3.59,
+     "rounds_max": 4,
+     "body_moved_mm": 403.4
+    }
+   ],
+   "start_readback_mm": 0.0,
+   "handmade": null,
+   "end_mesh": null
+  },
+  "SH2": {
+   "rows": [
+    {
+     "drag": "spine2",
+     "pins": [
+      [
+       "hips",
+       "both"
+      ]
+     ],
+     "events": 23,
+     "steps": 23,
+     "miss_mm": 35.0,
+     "solver_miss_mm": 20.7,
+     "gap_max_mm": 17.9,
+     "gap_med_mm": 14.9,
+     "gap_release_mm": 15.1,
+     "readback_mm": 15.1,
+     "readback_noclamp_mm": 15.1,
+     "readback_joint": "hand_L",
+     "next_press_vs_solver_mm": 0.0,
+     "chest_twist_solver_deg": 0.4,
+     "chest_twist_read_deg": 0.4,
+     "spine1_twist_solver_deg": 0.0,
+     "spine1_twist_read_deg": -0.0,
+     "spine_bend_solver_deg": [
+      20.0,
+      20.0
+     ],
+     "slip_max_mm": 0.22,
+     "jump_max_mm": 74.2,
+     "stretch_max_mm": 17.9,
+     "live_med_mm": 34.9,
+     "step_ms_med": 15.9,
+     "step_ms_max": 17.4,
+     "unfollowed": [
+      {
+       "joint": "uarm_R",
+       "mm": 17.92
+      },
+      {
+       "joint": "farm_L",
+       "mm": 17.39
+      },
+      {
+       "joint": "hand_L",
+       "mm": 17.25
+      },
+      {
+       "joint": "neck",
+       "mm": 14.71
+      },
+      {
+       "joint": "head_end",
+       "mm": 12.52
+      },
+      {
+       "joint": "uarm_L",
+       "mm": 9.93
+      },
+      {
+       "joint": "head",
+       "mm": 7.29
+      }
+     ],
+     "overridden": [],
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "rounds_mean": 3.76,
+     "rounds_max": 4,
+     "body_moved_mm": 553.2
+    }
+   ],
+   "start_readback_mm": 0.0,
+   "handmade": null,
+   "end_mesh": null
+  },
+  "SH3": {
+   "rows": [
+    {
+     "drag": "spine2",
+     "pins": [],
+     "events": 40,
+     "steps": 40,
+     "miss_mm": 4.0,
+     "solver_miss_mm": 5.0,
+     "gap_max_mm": 4.2,
+     "gap_med_mm": 3.3,
+     "gap_release_mm": 3.5,
+     "readback_mm": 3.5,
+     "readback_noclamp_mm": 3.5,
+     "readback_joint": "farm_R",
+     "next_press_vs_solver_mm": 0.0,
+     "chest_twist_solver_deg": 0.0,
+     "chest_twist_read_deg": 0.0,
+     "spine1_twist_solver_deg": 0.0,
+     "spine1_twist_read_deg": 0.0,
+     "spine_bend_solver_deg": [
+      9.6,
+      9.6
+     ],
+     "slip_max_mm": 0.01,
+     "jump_max_mm": 23.2,
+     "stretch_max_mm": 4.2,
+     "live_med_mm": 5.5,
+     "step_ms_med": 16.0,
+     "step_ms_max": 20.2,
+     "unfollowed": [],
+     "overridden": [],
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "rounds_mean": 3.33,
+     "rounds_max": 4,
+     "body_moved_mm": 309.6
+    },
+    {
+     "drag": "spine2",
+     "pins": [],
+     "events": 27,
+     "steps": 23,
+     "miss_mm": 4.3,
+     "solver_miss_mm": 3.1,
+     "gap_max_mm": 3.5,
+     "gap_med_mm": 3.2,
+     "gap_release_mm": 3.1,
+     "readback_mm": 3.1,
+     "readback_noclamp_mm": 3.1,
+     "readback_joint": "head",
+     "next_press_vs_solver_mm": 0.0,
+     "chest_twist_solver_deg": 0.7,
+     "chest_twist_read_deg": 1.2,
+     "spine1_twist_solver_deg": 0.5,
+     "spine1_twist_read_deg": -0.0,
+     "spine_bend_solver_deg": [
+      9.1,
+      9.1
+     ],
+     "slip_max_mm": 0.01,
+     "jump_max_mm": 51.9,
+     "stretch_max_mm": 3.5,
+     "live_med_mm": 4.6,
+     "step_ms_med": 20.5,
+     "step_ms_max": 23.2,
+     "unfollowed": [],
+     "overridden": [],
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "rounds_mean": 3.76,
+     "rounds_max": 4,
+     "body_moved_mm": 227.0
+    },
+    {
+     "drag": "spine2",
+     "pins": [],
+     "events": 83,
+     "steps": 75,
+     "miss_mm": 12.2,
+     "solver_miss_mm": 8.6,
+     "gap_max_mm": 10.9,
+     "gap_med_mm": 4.1,
+     "gap_release_mm": 9.4,
+     "readback_mm": 9.4,
+     "readback_noclamp_mm": 9.4,
+     "readback_joint": "neck",
+     "next_press_vs_solver_mm": 0.0,
+     "chest_twist_solver_deg": 2.5,
+     "chest_twist_read_deg": 3.7,
+     "spine1_twist_solver_deg": 1.2,
+     "spine1_twist_read_deg": -0.0,
+     "spine_bend_solver_deg": [
+      15.7,
+      15.8
+     ],
+     "slip_max_mm": 0.01,
+     "jump_max_mm": 36.3,
+     "stretch_max_mm": 10.8,
+     "live_med_mm": 14.2,
+     "step_ms_med": 18.3,
+     "step_ms_max": 22.2,
+     "unfollowed": [
+      {
+       "joint": "head_end",
+       "mm": 10.85
+      },
+      {
+       "joint": "head",
+       "mm": 10.84
+      },
+      {
+       "joint": "farm_R",
+       "mm": 10.83
+      },
+      {
+       "joint": "hand_end_R",
+       "mm": 10.8
+      },
+      {
+       "joint": "hand_L",
+       "mm": 10.79
+      },
+      {
+       "joint": "farm_L",
+       "mm": 10.67
+      },
+      {
+       "joint": "spine2",
+       "mm": 10.52
+      },
+      {
+       "joint": "uarm_L",
+       "mm": 10.46
+      },
+      {
+       "joint": "clav_R",
+       "mm": 10.4
+      },
+      {
+       "joint": "clav_L",
+       "mm": 10.25
+      },
+      {
+       "joint": "uarm_R",
+       "mm": 9.64
+      },
+      {
+       "joint": "hand_end_L",
+       "mm": 9.44
+      },
+      {
+       "joint": "neck",
+       "mm": 7.75
+      }
+     ],
+     "overridden": [],
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "rounds_mean": 3.27,
+     "rounds_max": 4,
+     "body_moved_mm": 620.8
+    }
+   ],
+   "start_readback_mm": 0.0,
+   "handmade": null,
+   "end_mesh": null
+  },
+  "HD": {
+   "rows": [
+    {
+     "drag": "head_end",
+     "pins": [
+      [
+       "hips",
+       "both"
+      ]
+     ],
+     "events": 43,
+     "steps": 33,
+     "miss_mm": 11.8,
+     "solver_miss_mm": 8.4,
+     "gap_max_mm": 20.4,
+     "gap_med_mm": 15.2,
+     "gap_release_mm": 16.9,
+     "readback_mm": 16.7,
+     "readback_noclamp_mm": 16.7,
+     "readback_joint": "hand_end_R",
+     "next_press_vs_solver_mm": 2.2,
+     "chest_twist_solver_deg": -2.4,
+     "chest_twist_read_deg": -5.2,
+     "spine1_twist_solver_deg": -2.7,
+     "spine1_twist_read_deg": -0.0,
+     "spine_bend_solver_deg": [
+      21.3,
+      21.2
+     ],
+     "slip_max_mm": 0.1,
+     "jump_max_mm": 26.0,
+     "stretch_max_mm": 20.2,
+     "live_med_mm": 13.4,
+     "step_ms_med": 20.0,
+     "step_ms_max": 27.5,
+     "unfollowed": [
+      {
+       "joint": "hand_end_R",
+       "mm": 20.37
+      },
+      {
+       "joint": "farm_R",
+       "mm": 20.29
+      },
+      {
+       "joint": "head_end",
+       "mm": 20.27
+      },
+      {
+       "joint": "uarm_L",
+       "mm": 20.12
+      },
+      {
+       "joint": "clav_R",
+       "mm": 18.34
+      },
+      {
+       "joint": "farm_L",
+       "mm": 17.74
+      },
+      {
+       "joint": "uarm_R",
+       "mm": 17.45
+      },
+      {
+       "joint": "clav_L",
+       "mm": 10.95
+      }
+     ],
+     "overridden": [],
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "rounds_mean": 3.62,
+     "rounds_max": 4,
+     "body_moved_mm": 210.8
+    },
+    {
+     "drag": "head_end",
+     "pins": [
+      [
+       "hips",
+       "both"
+      ]
+     ],
+     "events": 18,
+     "steps": 17,
+     "miss_mm": 19.0,
+     "solver_miss_mm": 5.5,
+     "gap_max_mm": 24.5,
+     "gap_med_mm": 23.9,
+     "gap_release_mm": 23.9,
+     "readback_mm": 23.8,
+     "readback_noclamp_mm": 23.8,
+     "readback_joint": "hand_end_L",
+     "next_press_vs_solver_mm": 1.2,
+     "chest_twist_solver_deg": -4.7,
+     "chest_twist_read_deg": -4.1,
+     "spine1_twist_solver_deg": 0.5,
+     "spine1_twist_read_deg": -0.0,
+     "spine_bend_solver_deg": [
+      25.2,
+      25.6
+     ],
+     "slip_max_mm": 0.18,
+     "jump_max_mm": 21.8,
+     "stretch_max_mm": 24.4,
+     "live_med_mm": 19.3,
+     "step_ms_med": 21.2,
+     "step_ms_max": 25.2,
+     "unfollowed": [
+      {
+       "joint": "head_end",
+       "mm": 24.5
+      },
+      {
+       "joint": "hand_end_L",
+       "mm": 24.41
+      },
+      {
+       "joint": "hand_R",
+       "mm": 24.23
+      },
+      {
+       "joint": "uarm_L",
+       "mm": 23.97
+      },
+      {
+       "joint": "farm_R",
+       "mm": 23.86
+      },
+      {
+       "joint": "hand_L",
+       "mm": 23.86
+      },
+      {
+       "joint": "farm_L",
+       "mm": 22.47
+      },
+      {
+       "joint": "hand_end_R",
+       "mm": 16.34
+      }
+     ],
+     "overridden": [],
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "rounds_mean": 3.65,
+     "rounds_max": 4,
+     "body_moved_mm": 73.8
+    }
+   ],
+   "start_readback_mm": 0.0,
+   "handmade": null,
+   "end_mesh": null
+  },
+  "TW1": {
+   "rows": [
+    {
+     "drag": "uarm_R",
+     "pins": [
+      [
+       "hips",
+       "both"
+      ]
+     ],
+     "events": 46,
+     "steps": 43,
+     "miss_mm": 1.5,
+     "solver_miss_mm": 1.5,
+     "gap_max_mm": 1.4,
+     "gap_med_mm": 0.9,
+     "gap_release_mm": 0.9,
+     "readback_mm": 0.6,
+     "readback_noclamp_mm": 0.6,
+     "readback_joint": "farm_L",
+     "next_press_vs_solver_mm": 0.6,
+     "chest_twist_solver_deg": -4.1,
+     "chest_twist_read_deg": -8.3,
+     "spine1_twist_solver_deg": -4.1,
+     "spine1_twist_read_deg": 0.0,
+     "spine_bend_solver_deg": [
+      5.8,
+      5.8
+     ],
+     "slip_max_mm": 0.02,
+     "jump_max_mm": 16.4,
+     "stretch_max_mm": 1.0,
+     "live_med_mm": 2.2,
+     "step_ms_med": 15.0,
+     "step_ms_max": 19.8,
+     "unfollowed": [],
+     "overridden": [],
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "rounds_mean": 2.93,
+     "rounds_max": 4,
+     "body_moved_mm": 125.0
+    },
+    {
+     "drag": "head_end",
+     "pins": [
+      [
+       "hips",
+       "both"
+      ]
+     ],
+     "events": 27,
+     "steps": 26,
+     "miss_mm": 7.6,
+     "solver_miss_mm": 6.6,
+     "gap_max_mm": 1.2,
+     "gap_med_mm": 1.0,
+     "gap_release_mm": 1.0,
+     "readback_mm": 1.0,
+     "readback_noclamp_mm": 1.0,
+     "readback_joint": "head_end",
+     "next_press_vs_solver_mm": 0.0,
+     "chest_twist_solver_deg": -8.1,
+     "chest_twist_read_deg": -8.1,
+     "spine1_twist_solver_deg": 0.1,
+     "spine1_twist_read_deg": -0.0,
+     "spine_bend_solver_deg": [
+      5.1,
+      9.7
+     ],
+     "slip_max_mm": 0.09,
+     "jump_max_mm": 13.5,
+     "stretch_max_mm": 1.1,
+     "live_med_mm": 9.5,
+     "step_ms_med": 16.2,
+     "step_ms_max": 21.3,
+     "unfollowed": [],
+     "overridden": [],
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "rounds_mean": 3.39,
+     "rounds_max": 4,
+     "body_moved_mm": 98.7
+    },
+    {
+     "drag": "uarm_L",
+     "pins": [
+      [
+       "hips",
+       "both"
+      ]
+     ],
+     "events": 31,
+     "steps": 30,
+     "miss_mm": 1.3,
+     "solver_miss_mm": 1.6,
+     "gap_max_mm": 1.1,
+     "gap_med_mm": 1.0,
+     "gap_release_mm": 1.0,
+     "readback_mm": 0.5,
+     "readback_noclamp_mm": 0.5,
+     "readback_joint": "clav_L",
+     "next_press_vs_solver_mm": 0.5,
+     "chest_twist_solver_deg": -10.2,
+     "chest_twist_read_deg": -12.2,
+     "spine1_twist_solver_deg": -2.1,
+     "spine1_twist_read_deg": 0.0,
+     "spine_bend_solver_deg": [
+      2.6,
+      10.3
+     ],
+     "slip_max_mm": 0.02,
+     "jump_max_mm": 19.0,
+     "stretch_max_mm": 1.0,
+     "live_med_mm": 2.1,
+     "step_ms_med": 17.0,
+     "step_ms_max": 19.8,
+     "unfollowed": [],
+     "overridden": [],
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "rounds_mean": 3.59,
+     "rounds_max": 4,
+     "body_moved_mm": 98.7
+    }
+   ],
+   "start_readback_mm": 0.0,
+   "handmade": null,
+   "end_mesh": null
+  },
+  "TW3": {
+   "rows": [
+    {
+     "drag": "hand_end_L",
+     "pins": [],
+     "events": 256,
+     "steps": 248,
+     "miss_mm": 3.9,
+     "solver_miss_mm": 2.8,
+     "gap_max_mm": 3.7,
+     "gap_med_mm": 0.1,
+     "gap_release_mm": 2.3,
+     "readback_mm": 1.2,
+     "readback_noclamp_mm": 1.2,
+     "readback_joint": "hand_end_R",
+     "next_press_vs_solver_mm": 1.9,
+     "chest_twist_solver_deg": -9.0,
+     "chest_twist_read_deg": -18.2,
+     "spine1_twist_solver_deg": -9.1,
+     "spine1_twist_read_deg": 0.0,
+     "spine_bend_solver_deg": [
+      10.7,
+      10.7
+     ],
+     "slip_max_mm": 0.02,
+     "jump_max_mm": 185.6,
+     "stretch_max_mm": 2.0,
+     "live_med_mm": 1.3,
+     "step_ms_med": 9.3,
+     "step_ms_max": 40.9,
+     "unfollowed": [],
+     "overridden": [],
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "rounds_mean": 1.72,
+     "rounds_max": 4,
+     "body_moved_mm": 1310.6
+    },
+    {
+     "drag": "hand_end_R",
+     "pins": [],
+     "events": 136,
+     "steps": 136,
+     "miss_mm": 1.8,
+     "solver_miss_mm": 1.3,
+     "gap_max_mm": 1.2,
+     "gap_med_mm": 1.2,
+     "gap_release_mm": 1.2,
+     "readback_mm": 1.2,
+     "readback_noclamp_mm": 1.2,
+     "readback_joint": "uarm_R",
+     "next_press_vs_solver_mm": 0.1,
+     "chest_twist_solver_deg": -18.2,
+     "chest_twist_read_deg": -18.2,
+     "spine1_twist_solver_deg": -0.0,
+     "spine1_twist_read_deg": 0.0,
+     "spine_bend_solver_deg": [
+      5.5,
+      19.1
+     ],
+     "slip_max_mm": 0.03,
+     "jump_max_mm": 13.7,
+     "stretch_max_mm": 1.2,
+     "live_med_mm": 1.8,
+     "step_ms_med": 10.0,
+     "step_ms_max": 15.0,
+     "unfollowed": [],
+     "overridden": [],
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "rounds_mean": 2.01,
+     "rounds_max": 3,
+     "body_moved_mm": 691.5
+    }
+   ],
+   "start_readback_mm": 0.0,
+   "handmade": null,
+   "end_mesh": null
+  },
+  "T02": {
+   "rows": [
+    {
+     "drag": "hand_end_R",
+     "pins": [
+      [
+       "hips",
+       "both"
+      ],
+      [
+       "head",
+       "both"
+      ]
+     ],
+     "events": 168,
+     "steps": 161,
+     "miss_mm": 6.7,
+     "solver_miss_mm": 6.6,
+     "gap_max_mm": 1.3,
+     "gap_med_mm": 0.0,
+     "gap_release_mm": 0.6,
+     "readback_mm": 2.6,
+     "readback_noclamp_mm": 0.1,
+     "readback_joint": "hand_end_L",
+     "next_press_vs_solver_mm": 2.8,
+     "chest_twist_solver_deg": 13.0,
+     "chest_twist_read_deg": 25.8,
+     "spine1_twist_solver_deg": 13.0,
+     "spine1_twist_read_deg": -0.0,
+     "spine_bend_solver_deg": [
+      13.0,
+      13.0
+     ],
+     "slip_max_mm": 1.39,
+     "jump_max_mm": 36.5,
+     "stretch_max_mm": 0.1,
+     "live_med_mm": 0.7,
+     "step_ms_med": 7.5,
+     "step_ms_max": 25.2,
+     "unfollowed": [],
+     "overridden": [],
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "rounds_mean": 1.77,
+     "rounds_max": 4,
+     "body_moved_mm": 943.5
+    },
+    {
+     "drag": "hand_end_R",
+     "pins": [
+      [
+       "hips",
+       "both"
+      ],
+      [
+       "head",
+       "both"
+      ]
+     ],
+     "events": 78,
+     "steps": 75,
+     "miss_mm": 323.3,
+     "solver_miss_mm": 324.2,
+     "gap_max_mm": 2.9,
+     "gap_med_mm": 2.7,
+     "gap_release_mm": 2.7,
+     "readback_mm": 4.6,
+     "readback_noclamp_mm": 0.5,
+     "readback_joint": "hand_end_R",
+     "next_press_vs_solver_mm": 2.0,
+     "chest_twist_solver_deg": 25.8,
+     "chest_twist_read_deg": 25.8,
+     "spine1_twist_solver_deg": 0.1,
+     "spine1_twist_read_deg": -0.0,
+     "spine_bend_solver_deg": [
+      1.6,
+      25.8
+     ],
+     "slip_max_mm": 0.95,
+     "jump_max_mm": 4.9,
+     "stretch_max_mm": 0.1,
+     "live_med_mm": 323.3,
+     "step_ms_med": 15.2,
+     "step_ms_max": 28.0,
+     "unfollowed": [],
+     "overridden": [],
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 55.7,
+      "cap_ms": 250.0,
+      "substeps": 1
+     },
+     "rounds_mean": 2.05,
+     "rounds_max": 3,
+     "body_moved_mm": 101.9
+    },
+    {
+     "drag": "hand_end_R",
+     "pins": [
+      [
+       "hips",
+       "both"
+      ],
+      [
+       "head",
+       "both"
+      ]
+     ],
+     "events": 30,
+     "steps": 30,
+     "miss_mm": 4.5,
+     "solver_miss_mm": 0.8,
+     "gap_max_mm": 4.6,
+     "gap_med_mm": 4.2,
+     "gap_release_mm": 4.2,
+     "readback_mm": 4.2,
+     "readback_noclamp_mm": 0.5,
+     "readback_joint": "hand_end_L",
+     "next_press_vs_solver_mm": 0.2,
+     "chest_twist_solver_deg": 25.8,
+     "chest_twist_read_deg": 25.8,
+     "spine1_twist_solver_deg": -0.0,
+     "spine1_twist_read_deg": -0.0,
+     "spine_bend_solver_deg": [
+      1.6,
+      25.8
+     ],
+     "slip_max_mm": 0.52,
+     "jump_max_mm": 20.7,
+     "stretch_max_mm": 0.1,
+     "live_med_mm": 4.5,
+     "step_ms_med": 8.3,
+     "step_ms_max": 23.6,
+     "unfollowed": [],
+     "overridden": [],
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "rounds_mean": 2.0,
+     "rounds_max": 2,
+     "body_moved_mm": 155.8
+    }
+   ],
+   "start_readback_mm": 0.0,
+   "handmade": null,
+   "end_mesh": null
+  },
+  "HP": {
+   "rows": [
+    {
+     "drag": "hand_end_R",
+     "pins": [
+      [
+       "hips",
+       "both"
+      ]
+     ],
+     "events": 38,
+     "steps": 29,
+     "miss_mm": 9.4,
+     "solver_miss_mm": 6.5,
+     "gap_max_mm": 6.8,
+     "gap_med_mm": 5.2,
+     "gap_release_mm": 5.3,
+     "readback_mm": 6.3,
+     "readback_noclamp_mm": 5.4,
+     "readback_joint": "hand_end_L",
+     "next_press_vs_solver_mm": 2.0,
+     "chest_twist_solver_deg": 25.7,
+     "chest_twist_read_deg": 25.9,
+     "spine1_twist_solver_deg": -9.7,
+     "spine1_twist_read_deg": -10.0,
+     "spine_bend_solver_deg": [
+      14.8,
+      27.8
+     ],
+     "slip_max_mm": 0.16,
+     "jump_max_mm": 27.7,
+     "stretch_max_mm": 6.5,
+     "live_med_mm": 14.5,
+     "step_ms_med": 19.5,
+     "step_ms_max": 33.9,
+     "unfollowed": [
+      {
+       "joint": "clav_R",
+       "mm": 6.85
+      },
+      {
+       "joint": "head_end",
+       "mm": 6.59
+      },
+      {
+       "joint": "farm_R",
+       "mm": 6.33
+      },
+      {
+       "joint": "head",
+       "mm": 6.33
+      },
+      {
+       "joint": "uarm_L",
+       "mm": 6.33
+      },
+      {
+       "joint": "farm_L",
+       "mm": 6.33
+      },
+      {
+       "joint": "hand_end_R",
+       "mm": 6.33
+      },
+      {
+       "joint": "hand_end_L",
+       "mm": 6.28
+      },
+      {
+       "joint": "hand_R",
+       "mm": 6.01
+      }
+     ],
+     "overridden": [],
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "rounds_mean": 3.21,
+     "rounds_max": 4,
+     "body_moved_mm": 150.3
+    },
+    {
+     "drag": "hand_end_L",
+     "pins": [],
+     "events": 40,
+     "steps": 40,
+     "miss_mm": 6.2,
+     "solver_miss_mm": 0.7,
+     "gap_max_mm": 6.3,
+     "gap_med_mm": 6.2,
+     "gap_release_mm": 6.2,
+     "readback_mm": 6.3,
+     "readback_noclamp_mm": 5.4,
+     "readback_joint": "hand_end_L",
+     "next_press_vs_solver_mm": 0.1,
+     "chest_twist_solver_deg": 25.9,
+     "chest_twist_read_deg": 25.9,
+     "spine1_twist_solver_deg": -10.0,
+     "spine1_twist_read_deg": -10.0,
+     "spine_bend_solver_deg": [
+      15.0,
+      28.0
+     ],
+     "slip_max_mm": 0.0,
+     "jump_max_mm": 8.3,
+     "stretch_max_mm": 4.9,
+     "live_med_mm": 6.2,
+     "step_ms_med": 7.9,
+     "step_ms_max": 12.8,
+     "unfollowed": [
+      {
+       "joint": "hand_end_L",
+       "mm": 6.26
+      }
+     ],
+     "overridden": [],
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 0.0,
+      "cap_ms": 250.0,
+      "substeps": 0
+     },
+     "rounds_mean": 2.0,
+     "rounds_max": 2,
+     "body_moved_mm": 135.3
+    }
+   ],
+   "start_readback_mm": 0.0,
+   "handmade": "FK-Spine",
+   "end_mesh": null
+  }
+ }
+}

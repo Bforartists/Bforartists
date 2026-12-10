@@ -1,0 +1,145 @@
+{
+ "kind": "rigify",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "code": "<work>/kit/v5_2/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "31f37eba15154cb8",
+ "toggle52": [
+  {
+   "test": "mid-drag pin then mouse back to the press target",
+   "pins": "feet pinned",
+   "toggled": "Hips",
+   "body_vs_press_mm": 120.9,
+   "pin_allowed_minimum_vs_press_mm": 120.89,
+   "body_vs_pin_allowed_minimum_mm": 6.281,
+   "jump_at_event_mm": 18.54,
+   "mouse_at_event_mm": 0.91
+  },
+  {
+   "test": "mid-drag pin then mouse back to the press target",
+   "pins": "feet pinned",
+   "toggled": "LeftHand",
+   "body_vs_press_mm": 173.78,
+   "pin_allowed_minimum_vs_press_mm": 173.78,
+   "body_vs_pin_allowed_minimum_mm": 0.125,
+   "jump_at_event_mm": 1.14,
+   "mouse_at_event_mm": 0.91
+  },
+  {
+   "test": "mid-drag pin then mouse back to the press target",
+   "pins": "feet pinned",
+   "toggled": "Spine2",
+   "body_vs_press_mm": 180.51,
+   "pin_allowed_minimum_vs_press_mm": 180.51,
+   "body_vs_pin_allowed_minimum_mm": 0.254,
+   "jump_at_event_mm": 0.8,
+   "mouse_at_event_mm": 0.91
+  },
+  {
+   "test": "mid-drag pin then mouse back to the press target",
+   "pins": "nothing pinned",
+   "toggled": "Hips",
+   "body_vs_press_mm": 102.41,
+   "pin_allowed_minimum_vs_press_mm": 102.41,
+   "body_vs_pin_allowed_minimum_mm": 0.18,
+   "jump_at_event_mm": 9.01,
+   "mouse_at_event_mm": 0.91
+  },
+  {
+   "test": "mid-drag pin then mouse back to the press target",
+   "pins": "nothing pinned",
+   "toggled": "LeftHand",
+   "body_vs_press_mm": 151.52,
+   "pin_allowed_minimum_vs_press_mm": 151.52,
+   "body_vs_pin_allowed_minimum_mm": 0.125,
+   "jump_at_event_mm": 0.9,
+   "mouse_at_event_mm": 0.91
+  },
+  {
+   "test": "mid-drag pin then mouse back to the press target",
+   "pins": "nothing pinned",
+   "toggled": "Spine2",
+   "body_vs_press_mm": 148.25,
+   "pin_allowed_minimum_vs_press_mm": 148.25,
+   "body_vs_pin_allowed_minimum_mm": 0.268,
+   "jump_at_event_mm": 1.01,
+   "mouse_at_event_mm": 0.91
+  },
+  {
+   "test": "toggle on then off, mouse still",
+   "case": "feet pinned, in reach",
+   "toggled": "LeftHand",
+   "vs_no_toggle_mm": 0.0,
+   "jump_on_mm": 0.319,
+   "jump_off_mm": 0.239
+  },
+  {
+   "test": "toggle on then off, mouse still",
+   "case": "feet pinned, in reach",
+   "toggled": "Hips",
+   "vs_no_toggle_mm": 0.028,
+   "jump_on_mm": 4.072,
+   "jump_off_mm": 4.066
+  },
+  {
+   "test": "toggle on then off, mouse still",
+   "case": "feet pinned, in reach",
+   "toggled": "Spine2",
+   "vs_no_toggle_mm": 0.0,
+   "jump_on_mm": 0.319,
+   "jump_off_mm": 0.239
+  },
+  {
+   "test": "toggle on then off, mouse still",
+   "case": "feet pinned, out of reach",
+   "toggled": "LeftHand",
+   "vs_no_toggle_mm": 0.0,
+   "jump_on_mm": 0.306,
+   "jump_off_mm": 0.276
+  },
+  {
+   "test": "toggle on then off, mouse still",
+   "case": "feet pinned, out of reach",
+   "toggled": "Hips",
+   "vs_no_toggle_mm": 0.067,
+   "jump_on_mm": 18.895,
+   "jump_off_mm": 18.894
+  },
+  {
+   "test": "toggle on then off, mouse still",
+   "case": "feet pinned, out of reach",
+   "toggled": "Spine2",
+   "vs_no_toggle_mm": 0.0,
+   "jump_on_mm": 0.306,
+   "jump_off_mm": 0.276
+  },
+  {
+   "test": "toggle on then off, mouse still",
+   "case": "nothing pinned, far",
+   "toggled": "LeftHand",
+   "vs_no_toggle_mm": 0.281,
+   "jump_on_mm": 0.347,
+   "jump_off_mm": 0.108
+  },
+  {
+   "test": "toggle on then off, mouse still",
+   "case": "nothing pinned, far",
+   "toggled": "Hips",
+   "vs_no_toggle_mm": 0.404,
+   "jump_on_mm": 24.304,
+   "jump_off_mm": 24.332
+  },
+  {
+   "test": "toggle on then off, mouse still",
+   "case": "nothing pinned, far",
+   "toggled": "Spine2",
+   "vs_no_toggle_mm": 0.262,
+   "jump_on_mm": 0.26,
+   "jump_off_mm": 0.082
+  }
+ ],
+ "seconds": {
+  "toggle52": 39.3
+ }
+}

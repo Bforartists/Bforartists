@@ -1,0 +1,88 @@
+{
+ "kind": "rigify",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "code": "<work>/kit/v5_2/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "320406f1c742ed3e",
+ "budget": [
+  {
+   "case": "chest | feet",
+   "jump_mm": 100,
+   "first_call_ms": 26.9,
+   "pending_after_first": true,
+   "settle_calls": 1,
+   "settle_ms_max": 38.9,
+   "all_calls_max_ms": 38.9,
+   "total_ms": 65.8,
+   "worst_shown_ratio": 1.0,
+   "settled_vs_40moves_mm": 12.581,
+   "miss_settled_mm": 11.91,
+   "miss_40moves_mm": 23.18,
+   "substeps": 3
+  },
+  {
+   "case": "chest | feet",
+   "jump_mm": 200,
+   "first_call_ms": 26.1,
+   "pending_after_first": true,
+   "settle_calls": 3,
+   "settle_ms_max": 37.0,
+   "all_calls_max_ms": 37.0,
+   "total_ms": 121.9,
+   "worst_shown_ratio": 1.0,
+   "settled_vs_40moves_mm": 10.15,
+   "miss_settled_mm": 32.26,
+   "miss_40moves_mm": 38.99,
+   "substeps": 6
+  },
+  {
+   "case": "chest | feet",
+   "jump_mm": 300,
+   "first_call_ms": 25.1,
+   "pending_after_first": true,
+   "settle_calls": 4,
+   "settle_ms_max": 36.9,
+   "all_calls_max_ms": 36.9,
+   "total_ms": 171.4,
+   "worst_shown_ratio": 1.0,
+   "settled_vs_40moves_mm": 124.048,
+   "miss_settled_mm": 62.3,
+   "miss_40moves_mm": 164.15,
+   "substeps": 9
+  },
+  {
+   "case": "chest | feet",
+   "jump_mm": 450,
+   "first_call_ms": 25.9,
+   "pending_after_first": true,
+   "settle_calls": 7,
+   "settle_ms_max": 38.5,
+   "all_calls_max_ms": 38.5,
+   "total_ms": 267.2,
+   "worst_shown_ratio": 1.0,
+   "settled_vs_40moves_mm": 223.653,
+   "miss_settled_mm": 128.7,
+   "miss_40moves_mm": 310.81,
+   "substeps": 13
+  },
+  {
+   "case": "chest | feet",
+   "jump_mm": 600,
+   "first_call_ms": 25.6,
+   "pending_after_first": true,
+   "settle_calls": 11,
+   "settle_ms_max": 38.6,
+   "all_calls_max_ms": 38.6,
+   "total_ms": 388.7,
+   "worst_shown_ratio": 1.0,
+   "settled_vs_40moves_mm": 0.955,
+   "miss_settled_mm": 221.44,
+   "miss_40moves_mm": 221.58,
+   "substeps": 17
+  }
+ ],
+ "seconds": {
+  "budget": 9.2
+ }
+}

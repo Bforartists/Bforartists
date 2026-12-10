@@ -1,0 +1,236 @@
+{
+ "kind": "plain",
+ "code": "<work>/kit/v6/review/kit_v6_snapshot",
+ "rows": {
+  "rest": {
+   "read_gap_mm": 7.930111790858064e-05,
+   "read_gap_clamped_mm": 7.930111790858064e-05,
+   "worst": "mixamorig:RightToe_End.tip",
+   "outside_limits_deg": 0.0,
+   "touch": {
+    "moved_mm": 0.0,
+    "miss_mm": 0.0,
+    "first_mesh_mm": 0.0,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 0.0
+   },
+   "drag10": {
+    "moved_mm": 9.99514361975088,
+    "miss_mm": 0.10165204829458906,
+    "first_mesh_mm": 1.0279375464686338,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 12.110445389826523
+   },
+   "drag150": {
+    "moved_mm": 149.8864126417076,
+    "miss_mm": 0.4046410677511406,
+    "first_mesh_mm": 15.122962220856678,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 177.67276786988884
+   },
+   "drag150_feet": {
+    "moved_mm": 149.885338224651,
+    "miss_mm": 0.40986575147133036,
+    "first_mesh_mm": 15.122962220856678,
+    "pin_slip_mm": 0.0073961248325455625,
+    "unfollowed": [],
+    "mesh_total_mm": 177.6263193439867
+   },
+   "hips_down100_feet": {
+    "moved_mm": 97.2516675206609,
+    "miss_mm": 2.8468340359378144,
+    "first_mesh_mm": 36.60815913620589,
+    "pin_slip_mm": 0.014340911446260143,
+    "unfollowed": [],
+    "mesh_total_mm": 195.20797930415569
+   }
+  },
+  "forearm_off_plane_20": {
+   "read_gap_mm": 7.930111790858064e-05,
+   "read_gap_clamped_mm": 7.930111790858064e-05,
+   "worst": "mixamorig:RightToe_End.tip",
+   "outside_limits_deg": 0.0,
+   "touch": {
+    "moved_mm": 0.0,
+    "miss_mm": 0.0,
+    "first_mesh_mm": 0.0,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 0.0
+   },
+   "drag10": {
+    "moved_mm": 9.996946647514346,
+    "miss_mm": 0.01033313204639894,
+    "first_mesh_mm": 1.0163050574003796,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 12.169465809684212
+   },
+   "drag150": {
+    "moved_mm": 149.90843837852887,
+    "miss_mm": 0.29075294330207063,
+    "first_mesh_mm": 15.207945831398195,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 176.9012215392472
+   },
+   "drag150_feet": {
+    "moved_mm": 149.9072854501114,
+    "miss_mm": 0.2959027642698087,
+    "first_mesh_mm": 15.207945831398195,
+    "pin_slip_mm": 0.0032054347990594046,
+    "unfollowed": [],
+    "mesh_total_mm": 176.85925120003503
+   },
+   "hips_down100_feet": {
+    "moved_mm": 97.2516675206609,
+    "miss_mm": 2.8468340359378144,
+    "first_mesh_mm": 36.60815913620589,
+    "pin_slip_mm": 0.014340911446260143,
+    "unfollowed": [],
+    "mesh_total_mm": 195.20797930415569
+   }
+  },
+  "forearm_roll_60": {
+   "read_gap_mm": 7.930111790858064e-05,
+   "read_gap_clamped_mm": 7.930111790858064e-05,
+   "worst": "mixamorig:RightToe_End.tip",
+   "outside_limits_deg": 0.0,
+   "touch": {
+    "moved_mm": 0.0,
+    "miss_mm": 0.0,
+    "first_mesh_mm": 0.0,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 0.0
+   },
+   "drag10": {
+    "moved_mm": 9.994549378242167,
+    "miss_mm": 0.10862736676808844,
+    "first_mesh_mm": 1.0161314129551826,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 11.901435968147613
+   },
+   "drag150": {
+    "moved_mm": 149.88312293425446,
+    "miss_mm": 0.413771995658764,
+    "first_mesh_mm": 14.860645319810997,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 176.67506561880964
+   },
+   "drag150_feet": {
+    "moved_mm": 149.88198968816985,
+    "miss_mm": 0.4191857654032394,
+    "first_mesh_mm": 14.860645319810997,
+    "pin_slip_mm": 0.008270946745483494,
+    "unfollowed": [],
+    "mesh_total_mm": 176.62172311637494
+   },
+   "hips_down100_feet": {
+    "moved_mm": 97.2516675206609,
+    "miss_mm": 2.8468340359378144,
+    "first_mesh_mm": 36.60815913620589,
+    "pin_slip_mm": 0.014340911446260143,
+    "unfollowed": [],
+    "mesh_total_mm": 195.20797930415569
+   }
+  },
+  "chest_twist_55": {
+   "read_gap_mm": 0.00023060212589944107,
+   "read_gap_clamped_mm": 0.00023060212589944107,
+   "worst": "mixamorig:LeftHand.tip",
+   "outside_limits_deg": 0.0,
+   "touch": {
+    "moved_mm": 0.0,
+    "miss_mm": 0.0,
+    "first_mesh_mm": 0.0,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 0.0
+   },
+   "drag10": {
+    "moved_mm": 9.837052675982044,
+    "miss_mm": 0.197194627543547,
+    "first_mesh_mm": 3.832953334728824,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 10.041133253759082
+   },
+   "drag150": {
+    "moved_mm": 147.20765068249662,
+    "miss_mm": 3.202595877221889,
+    "first_mesh_mm": 12.777035947332275,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 155.01235475901802
+   },
+   "drag150_feet": {
+    "moved_mm": 147.19134123501075,
+    "miss_mm": 3.223414135644487,
+    "first_mesh_mm": 12.802792740537475,
+    "pin_slip_mm": 0.0076239249158562535,
+    "unfollowed": [],
+    "mesh_total_mm": 154.90220281621706
+   },
+   "hips_down100_feet": {
+    "moved_mm": 97.2516675206609,
+    "miss_mm": 2.8468340359378144,
+    "first_mesh_mm": 36.60815913620589,
+    "pin_slip_mm": 0.014340911446260143,
+    "unfollowed": [],
+    "mesh_total_mm": 195.20797930415569
+   }
+  },
+  "elbow_back_35": {
+   "read_gap_mm": 7.930111790858064e-05,
+   "read_gap_clamped_mm": 7.930111790858064e-05,
+   "worst": "mixamorig:RightToe_End.tip",
+   "outside_limits_deg": 0.0,
+   "touch": {
+    "moved_mm": 0.0,
+    "miss_mm": 0.0,
+    "first_mesh_mm": 0.0,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 0.0
+   },
+   "drag10": {
+    "moved_mm": 9.997017691283832,
+    "miss_mm": 0.004001370040059119,
+    "first_mesh_mm": 1.0225247551315602,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 12.258930560452436
+   },
+   "drag150": {
+    "moved_mm": 149.78411911036727,
+    "miss_mm": 0.678035626027156,
+    "first_mesh_mm": 15.322568720570406,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 182.39075518299478
+   },
+   "drag150_feet": {
+    "moved_mm": 149.78411911036727,
+    "miss_mm": 0.678035626027156,
+    "first_mesh_mm": 15.322568720570406,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 182.39075518299478
+   },
+   "hips_down100_feet": {
+    "moved_mm": 97.2516675206609,
+    "miss_mm": 2.8468340359378144,
+    "first_mesh_mm": 36.60815913620589,
+    "pin_slip_mm": 0.014340911446260143,
+    "unfollowed": [],
+    "mesh_total_mm": 195.20797930415569
+   }
+  }
+ }
+}

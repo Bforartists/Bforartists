@@ -1,0 +1,1106 @@
+{
+ "kind": "rigify",
+ "ver": "v52rotpin",
+ "code": "<work>/kit/v5_2/review/code_rotpin",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "93cd48b2826256a3",
+ "solver_sha": "ec83f5a171de6320",
+ "toggles": [
+  {
+   "where": "in reach",
+   "joint": "Hips",
+   "kind": "PIN loc",
+   "toggle_frame_jump_mm": 4.98,
+   "toggle_frame_joint": "shin_L",
+   "toggle_frame_deg": 0.66,
+   "frames_after": [
+    0.0
+   ],
+   "sum_after_toggle_mm": 5.0,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 17.7,
+   "pops": 1,
+   "slip_max": 0.25
+  },
+  {
+   "where": "in reach",
+   "joint": "Hips",
+   "kind": "PIN rot",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.16
+   ],
+   "sum_after_toggle_mm": 0.5,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 2.0,
+   "pops": 0,
+   "slip_max": 0.23
+  },
+  {
+   "where": "in reach",
+   "joint": "Hips",
+   "kind": "LOCK stop",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 54.2,
+   "pops": 0,
+   "slip_max": 0.24
+  },
+  {
+   "where": "in reach",
+   "joint": "Hips",
+   "kind": "LOCK rot",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 2.0,
+   "pops": 0,
+   "slip_max": 0.19
+  },
+  {
+   "where": "in reach",
+   "joint": "Hips",
+   "kind": "lock_joint",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 54.2,
+   "pops": 0,
+   "slip_max": 0.24
+  },
+  {
+   "where": "in reach",
+   "joint": "Spine1",
+   "kind": "PIN loc",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 37.4,
+   "pops": 0,
+   "slip_max": 0.22
+  },
+  {
+   "where": "in reach",
+   "joint": "Spine1",
+   "kind": "PIN rot",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 2.0,
+   "pops": 1,
+   "slip_max": 0.19
+  },
+  {
+   "where": "in reach",
+   "joint": "Spine1",
+   "kind": "LOCK stop",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 66.4,
+   "pops": 0,
+   "slip_max": 0.19
+  },
+  {
+   "where": "in reach",
+   "joint": "Spine1",
+   "kind": "LOCK rot",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 22.5,
+   "pops": 1,
+   "slip_max": 0.19
+  },
+  {
+   "where": "in reach",
+   "joint": "Spine1",
+   "kind": "lock_joint",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 72.5,
+   "pops": 0,
+   "slip_max": 0.19
+  },
+  {
+   "where": "in reach",
+   "joint": "Neck",
+   "kind": "PIN loc",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 78.2,
+   "pops": 0,
+   "slip_max": 0.19
+  },
+  {
+   "where": "in reach",
+   "joint": "Neck",
+   "kind": "PIN rot",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 2.0,
+   "pops": 0,
+   "slip_max": 0.19
+  },
+  {
+   "where": "in reach",
+   "joint": "Neck",
+   "kind": "LOCK stop",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 16.6,
+   "pops": 0,
+   "slip_max": 0.19
+  },
+  {
+   "where": "in reach",
+   "joint": "Neck",
+   "kind": "LOCK rot",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 10.6,
+   "pops": 0,
+   "slip_max": 0.19
+  },
+  {
+   "where": "in reach",
+   "joint": "Neck",
+   "kind": "lock_joint",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 33.5,
+   "pops": 0,
+   "slip_max": 0.19
+  },
+  {
+   "where": "in reach",
+   "joint": "LeftHand",
+   "kind": "PIN loc",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 77.2,
+   "pops": 0,
+   "slip_max": 0.22
+  },
+  {
+   "where": "in reach",
+   "joint": "LeftHand",
+   "kind": "PIN rot",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 2.6,
+   "pops": 0,
+   "slip_max": 0.23
+  },
+  {
+   "where": "in reach",
+   "joint": "LeftHand",
+   "kind": "LOCK stop",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 2.0,
+   "pops": 0,
+   "slip_max": 0.22
+  },
+  {
+   "where": "in reach",
+   "joint": "LeftHand",
+   "kind": "LOCK rot",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 2.0,
+   "pops": 0,
+   "slip_max": 0.23
+  },
+  {
+   "where": "in reach",
+   "joint": "LeftHand",
+   "kind": "lock_joint",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 2.0,
+   "pops": 0,
+   "slip_max": 0.23
+  },
+  {
+   "where": "in reach",
+   "joint": "LeftForeArm",
+   "kind": "PIN loc",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 76.7,
+   "pops": 0,
+   "slip_max": 0.29
+  },
+  {
+   "where": "in reach",
+   "joint": "LeftForeArm",
+   "kind": "PIN rot",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 5.4,
+   "pops": 0,
+   "slip_max": 0.24
+  },
+  {
+   "where": "in reach",
+   "joint": "LeftForeArm",
+   "kind": "LOCK stop",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 2.0,
+   "pops": 0,
+   "slip_max": 0.23
+  },
+  {
+   "where": "in reach",
+   "joint": "LeftForeArm",
+   "kind": "LOCK rot",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 2.0,
+   "pops": 0,
+   "slip_max": 0.22
+  },
+  {
+   "where": "in reach",
+   "joint": "LeftForeArm",
+   "kind": "lock_joint",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 2.0,
+   "pops": 0,
+   "slip_max": 0.22
+  },
+  {
+   "where": "in reach",
+   "joint": "RightShoulder",
+   "kind": "PIN loc",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 80.4,
+   "pops": 0,
+   "slip_max": 0.24
+  },
+  {
+   "where": "in reach",
+   "joint": "RightShoulder",
+   "kind": "PIN rot",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 2.0,
+   "pops": 1,
+   "slip_max": 0.2
+  },
+  {
+   "where": "in reach",
+   "joint": "RightShoulder",
+   "kind": "LOCK stop",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 74.1,
+   "pops": 0,
+   "slip_max": 0.19
+  },
+  {
+   "where": "in reach",
+   "joint": "RightShoulder",
+   "kind": "LOCK rot",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 42.2,
+   "pops": 0,
+   "slip_max": 0.3
+  },
+  {
+   "where": "in reach",
+   "joint": "RightShoulder",
+   "kind": "lock_joint",
+   "toggle_frame_jump_mm": 0.29,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.14
+   ],
+   "sum_after_toggle_mm": 0.4,
+   "miss_before": 1.2,
+   "miss_after": 1.2,
+   "back_at_press_body_mm": 63.5,
+   "pops": 0,
+   "slip_max": 0.19
+  },
+  {
+   "where": "out of reach",
+   "joint": "Hips",
+   "kind": "PIN loc",
+   "toggle_frame_jump_mm": 5.03,
+   "toggle_frame_joint": "spine3",
+   "toggle_frame_deg": 1.46,
+   "frames_after": [
+    0.27
+   ],
+   "sum_after_toggle_mm": 5.3,
+   "miss_before": 27.4,
+   "miss_after": 25.1,
+   "back_at_press_body_mm": 249.1,
+   "pops": 5,
+   "slip_max": 0.51
+  },
+  {
+   "where": "out of reach",
+   "joint": "Hips",
+   "kind": "PIN rot",
+   "toggle_frame_jump_mm": 0.5,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.06,
+   "frames_after": [
+    0.51
+   ],
+   "sum_after_toggle_mm": 1.0,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 2.0,
+   "pops": 4,
+   "slip_max": 0.28
+  },
+  {
+   "where": "out of reach",
+   "joint": "Hips",
+   "kind": "LOCK stop",
+   "toggle_frame_jump_mm": 0.61,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.06,
+   "frames_after": [
+    0.69,
+    2.12,
+    0.25
+   ],
+   "sum_after_toggle_mm": 3.7,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 249.0,
+   "pops": 8,
+   "slip_max": 0.25
+  },
+  {
+   "where": "out of reach",
+   "joint": "Hips",
+   "kind": "LOCK rot",
+   "toggle_frame_jump_mm": 0.22,
+   "toggle_frame_joint": "hand_L",
+   "toggle_frame_deg": 0.06,
+   "frames_after": [
+    1.03
+   ],
+   "sum_after_toggle_mm": 1.2,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 2.0,
+   "pops": 4,
+   "slip_max": 0.22
+  },
+  {
+   "where": "out of reach",
+   "joint": "Hips",
+   "kind": "lock_joint",
+   "toggle_frame_jump_mm": 0.6,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.06,
+   "frames_after": [
+    0.68,
+    0.99,
+    1.33
+   ],
+   "sum_after_toggle_mm": 3.6,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 249.2,
+   "pops": 7,
+   "slip_max": 0.25
+  },
+  {
+   "where": "out of reach",
+   "joint": "Spine1",
+   "kind": "PIN loc",
+   "toggle_frame_jump_mm": 0.62,
+   "toggle_frame_joint": "hand_L",
+   "toggle_frame_deg": 0.08,
+   "frames_after": [
+    3.78
+   ],
+   "sum_after_toggle_mm": 4.4,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 265.5,
+   "pops": 5,
+   "slip_max": 0.37
+  },
+  {
+   "where": "out of reach",
+   "joint": "Spine1",
+   "kind": "PIN rot",
+   "toggle_frame_jump_mm": 0.54,
+   "toggle_frame_joint": "hand_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    1.33,
+    0.23
+   ],
+   "sum_after_toggle_mm": 2.1,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 2.0,
+   "pops": 4,
+   "slip_max": 0.26
+  },
+  {
+   "where": "out of reach",
+   "joint": "Spine1",
+   "kind": "LOCK stop",
+   "toggle_frame_jump_mm": 0.58,
+   "toggle_frame_joint": "hand_L",
+   "toggle_frame_deg": 0.09,
+   "frames_after": [
+    0.96,
+    2.9,
+    0.08
+   ],
+   "sum_after_toggle_mm": 4.5,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 265.0,
+   "pops": 10,
+   "slip_max": 0.22
+  },
+  {
+   "where": "out of reach",
+   "joint": "Spine1",
+   "kind": "LOCK rot",
+   "toggle_frame_jump_mm": 0.37,
+   "toggle_frame_joint": "hand_L",
+   "toggle_frame_deg": 0.08,
+   "frames_after": [
+    1.33,
+    0.65
+   ],
+   "sum_after_toggle_mm": 2.3,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 20.7,
+   "pops": 6,
+   "slip_max": 0.26
+  },
+  {
+   "where": "out of reach",
+   "joint": "Spine1",
+   "kind": "lock_joint",
+   "toggle_frame_jump_mm": 0.8,
+   "toggle_frame_joint": "hand_L",
+   "toggle_frame_deg": 0.09,
+   "frames_after": [
+    0.98,
+    1.29
+   ],
+   "sum_after_toggle_mm": 3.1,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 277.3,
+   "pops": 11,
+   "slip_max": 0.22
+  },
+  {
+   "where": "out of reach",
+   "joint": "Neck",
+   "kind": "PIN loc",
+   "toggle_frame_jump_mm": 0.25,
+   "toggle_frame_joint": "hand_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.51
+   ],
+   "sum_after_toggle_mm": 0.8,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 288.2,
+   "pops": 6,
+   "slip_max": 0.29
+  },
+  {
+   "where": "out of reach",
+   "joint": "Neck",
+   "kind": "PIN rot",
+   "toggle_frame_jump_mm": 0.26,
+   "toggle_frame_joint": "hand_L",
+   "toggle_frame_deg": 0.06,
+   "frames_after": [
+    0.59
+   ],
+   "sum_after_toggle_mm": 0.8,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 2.0,
+   "pops": 4,
+   "slip_max": 0.25
+  },
+  {
+   "where": "out of reach",
+   "joint": "Neck",
+   "kind": "LOCK stop",
+   "toggle_frame_jump_mm": 0.49,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.45
+   ],
+   "sum_after_toggle_mm": 0.9,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 64.9,
+   "pops": 5,
+   "slip_max": 0.27
+  },
+  {
+   "where": "out of reach",
+   "joint": "Neck",
+   "kind": "LOCK rot",
+   "toggle_frame_jump_mm": 0.2,
+   "toggle_frame_joint": "toe_end_L",
+   "toggle_frame_deg": 0.07,
+   "frames_after": [
+    0.53
+   ],
+   "sum_after_toggle_mm": 0.7,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 51.6,
+   "pops": 6,
+   "slip_max": 0.29
+  },
+  {
+   "where": "out of reach",
+   "joint": "Neck",
+   "kind": "lock_joint",
+   "toggle_frame_jump_mm": 0.19,
+   "toggle_frame_joint": "toe_end_L",
+   "toggle_frame_deg": 0.07,
+   "frames_after": [
+    0.54
+   ],
+   "sum_after_toggle_mm": 0.7,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 144.9,
+   "pops": 6,
+   "slip_max": 0.26
+  },
+  {
+   "where": "out of reach",
+   "joint": "LeftHand",
+   "kind": "PIN loc",
+   "toggle_frame_jump_mm": 0.13,
+   "toggle_frame_joint": "head_end",
+   "toggle_frame_deg": 0.07,
+   "frames_after": [
+    0.35
+   ],
+   "sum_after_toggle_mm": 0.5,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 290.9,
+   "pops": 9,
+   "slip_max": 0.28
+  },
+  {
+   "where": "out of reach",
+   "joint": "LeftHand",
+   "kind": "PIN rot",
+   "toggle_frame_jump_mm": 0.27,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.04,
+   "frames_after": [
+    0.5
+   ],
+   "sum_after_toggle_mm": 0.8,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 28.7,
+   "pops": 6,
+   "slip_max": 0.28
+  },
+  {
+   "where": "out of reach",
+   "joint": "LeftHand",
+   "kind": "LOCK stop",
+   "toggle_frame_jump_mm": 0.47,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.1,
+   "frames_after": [
+    0.46
+   ],
+   "sum_after_toggle_mm": 0.9,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 2.0,
+   "pops": 6,
+   "slip_max": 0.25
+  },
+  {
+   "where": "out of reach",
+   "joint": "LeftHand",
+   "kind": "LOCK rot",
+   "toggle_frame_jump_mm": 0.36,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.07,
+   "frames_after": [
+    0.97
+   ],
+   "sum_after_toggle_mm": 1.3,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 2.0,
+   "pops": 5,
+   "slip_max": 0.22
+  },
+  {
+   "where": "out of reach",
+   "joint": "LeftHand",
+   "kind": "lock_joint",
+   "toggle_frame_jump_mm": 0.48,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.05,
+   "frames_after": [
+    0.46
+   ],
+   "sum_after_toggle_mm": 0.9,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 2.0,
+   "pops": 5,
+   "slip_max": 0.25
+  },
+  {
+   "where": "out of reach",
+   "joint": "LeftForeArm",
+   "kind": "PIN loc",
+   "toggle_frame_jump_mm": 0.14,
+   "toggle_frame_joint": "head_end",
+   "toggle_frame_deg": 0.08,
+   "frames_after": [
+    0.12,
+    0.34
+   ],
+   "sum_after_toggle_mm": 0.6,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 458.3,
+   "pops": 6,
+   "slip_max": 0.29
+  },
+  {
+   "where": "out of reach",
+   "joint": "LeftForeArm",
+   "kind": "PIN rot",
+   "toggle_frame_jump_mm": 0.16,
+   "toggle_frame_joint": "head_end",
+   "toggle_frame_deg": 0.06,
+   "frames_after": [
+    0.23,
+    0.26
+   ],
+   "sum_after_toggle_mm": 0.7,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 74.6,
+   "pops": 3,
+   "slip_max": 0.23
+  },
+  {
+   "where": "out of reach",
+   "joint": "LeftForeArm",
+   "kind": "LOCK stop",
+   "toggle_frame_jump_mm": 0.82,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.14,
+   "frames_after": [
+    0.23
+   ],
+   "sum_after_toggle_mm": 1.1,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 2.0,
+   "pops": 4,
+   "slip_max": 0.27
+  },
+  {
+   "where": "out of reach",
+   "joint": "LeftForeArm",
+   "kind": "LOCK rot",
+   "toggle_frame_jump_mm": 0.41,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.06,
+   "frames_after": [
+    0.17
+   ],
+   "sum_after_toggle_mm": 0.6,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 2.0,
+   "pops": 4,
+   "slip_max": 0.28
+  },
+  {
+   "where": "out of reach",
+   "joint": "LeftForeArm",
+   "kind": "lock_joint",
+   "toggle_frame_jump_mm": 0.21,
+   "toggle_frame_joint": "toe_end_L",
+   "toggle_frame_deg": 0.07,
+   "frames_after": [
+    0.88
+   ],
+   "sum_after_toggle_mm": 1.1,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 2.0,
+   "pops": 5,
+   "slip_max": 0.27
+  },
+  {
+   "where": "out of reach",
+   "joint": "RightShoulder",
+   "kind": "PIN loc",
+   "toggle_frame_jump_mm": 0.11,
+   "toggle_frame_joint": "hand_L",
+   "toggle_frame_deg": 0.04,
+   "frames_after": [
+    0.22
+   ],
+   "sum_after_toggle_mm": 0.3,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 294.7,
+   "pops": 4,
+   "slip_max": 0.3
+  },
+  {
+   "where": "out of reach",
+   "joint": "RightShoulder",
+   "kind": "PIN rot",
+   "toggle_frame_jump_mm": 0.66,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.06,
+   "frames_after": [
+    1.15
+   ],
+   "sum_after_toggle_mm": 1.8,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 2.0,
+   "pops": 5,
+   "slip_max": 0.26
+  },
+  {
+   "where": "out of reach",
+   "joint": "RightShoulder",
+   "kind": "LOCK stop",
+   "toggle_frame_jump_mm": 0.32,
+   "toggle_frame_joint": "hand_end_L",
+   "toggle_frame_deg": 0.08,
+   "frames_after": [
+    0.33
+   ],
+   "sum_after_toggle_mm": 0.6,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 284.2,
+   "pops": 12,
+   "slip_max": 0.22
+  },
+  {
+   "where": "out of reach",
+   "joint": "RightShoulder",
+   "kind": "LOCK rot",
+   "toggle_frame_jump_mm": 0.46,
+   "toggle_frame_joint": "hand_L",
+   "toggle_frame_deg": 0.08,
+   "frames_after": [
+    0.85,
+    2.83,
+    0.32
+   ],
+   "sum_after_toggle_mm": 4.5,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 68.0,
+   "pops": 4,
+   "slip_max": 0.22
+  },
+  {
+   "where": "out of reach",
+   "joint": "RightShoulder",
+   "kind": "lock_joint",
+   "toggle_frame_jump_mm": 0.12,
+   "toggle_frame_joint": "hand_L",
+   "toggle_frame_deg": 0.04,
+   "frames_after": [
+    0.23,
+    0.12
+   ],
+   "sum_after_toggle_mm": 0.5,
+   "miss_before": 27.4,
+   "miss_after": 27.4,
+   "back_at_press_body_mm": 305.5,
+   "pops": 14,
+   "slip_max": 0.22
+  }
+ ],
+ "hipspin": [
+  {
+   "base": "feet pinned",
+   "kind": "loc",
+   "jump_frames": [
+    18.88,
+    0.56
+   ],
+   "joints": [
+    "shin_R",
+    "head_end"
+   ],
+   "miss_before": 8.9,
+   "miss_after": 7.7
+  },
+  {
+   "base": "feet pinned",
+   "kind": "both",
+   "jump_frames": [
+    0.19,
+    0.06
+   ],
+   "joints": [
+    "hand_end_L",
+    "hand_end_L"
+   ],
+   "miss_before": 8.9,
+   "miss_after": 8.9
+  },
+  {
+   "base": "nothing pinned",
+   "kind": "loc",
+   "jump_frames": [
+    8.21,
+    0.61
+   ],
+   "joints": [
+    "uarm_R",
+    "head_end"
+   ],
+   "miss_before": 6.0,
+   "miss_after": 4.6
+  },
+  {
+   "base": "nothing pinned",
+   "kind": "both",
+   "jump_frames": [
+    0.22,
+    0.3
+   ],
+   "joints": [
+    "hand_end_L",
+    "hand_end_L"
+   ],
+   "miss_before": 6.0,
+   "miss_after": 6.0
+  }
+ ],
+ "seconds": {
+  "toggles": 156.9
+ }
+}

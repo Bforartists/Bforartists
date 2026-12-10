@@ -1,0 +1,80 @@
+{
+ "subject": "C1",
+ "bones": 3,
+ "deform_bones": 3,
+ "unconnected_bones": 0,
+ "joints": 4,
+ "tips": 1,
+ "roots": [
+  "upper"
+ ],
+ "generate_ms": 0.11140000424347818,
+ "kit_loaded": true,
+ "rest_joint_vs_bone_mm": 0.0,
+ "scale_m": 0.37799999356269837,
+ "guesses": [
+  {
+   "item": "root",
+   "what": "the only deform bone without a deform parent: ['upper']",
+   "certain": true,
+   "note": "the format allows exactly one root; 1 found"
+  },
+  {
+   "item": "joint kind",
+   "what": "every bone head is a 3-axis ball joint (3 joints)",
+   "certain": false,
+   "note": "a hinge (elbow, knee, lamp joint) cannot be told from a ball joint by looking at bones"
+  },
+  {
+   "item": "joint limits",
+   "what": "none (kit default +-3.14 rad box)",
+   "certain": false,
+   "note": "limits are not stored in plain bones"
+  },
+  {
+   "item": "end of chain",
+   "what": "1 leaf bones get a tip at their tail: ['hand']",
+   "certain": false,
+   "note": "a leaf may be a real end (hand, tail tip) or a marker bone (heel, breast, HeadTop_End)"
+  },
+  {
+   "item": "limbs",
+   "what": "none declared (limbs = {}): no IK chain, no pole, no switch",
+   "certain": false,
+   "note": "which bone chains are limbs is not in the bones; without limbs the swivel rule and reach rule are off"
+  },
+  {
+   "item": "roll",
+   "what": "joint frame from the bone's y axis and a lateral reference; bone roll ignored",
+   "certain": false,
+   "note": "only matters for box limits and hinge axes, which are not used"
+  },
+  {
+   "item": "up / forward",
+   "what": "up = +Z, forward = -Y (Blender front view)",
+   "certain": false,
+   "note": "not in the bones. Only used for the character frame (not needed by the solver)"
+  },
+  {
+   "item": "pins",
+   "what": "one pinnable part per leaf bone (leaf, its parent bone, tip); default pins: none",
+   "certain": false,
+   "note": "where a pin makes sense (a foot, a base, a tail root) is a choice of the animator, not in the bones"
+  },
+  {
+   "item": "size",
+   "what": "character size = 0.54 x bounding-box diagonal of the joints (0.700 m) -> 0.378 m",
+   "certain": false,
+   "note": "the kit takes size = root height above ground joints / 0.925. That is a height, so it cannot be used for a chain lying flat; scale is set from the bounding box instead"
+  }
+ ],
+ "leaf_bones": [
+  {
+   "bone": "hand",
+   "length_mm": 120.00000476837158,
+   "weight_sum": 76.72
+  }
+ ],
+ "map_path": "results/maps/C1_desc_merged.json",
+ "per_rig_hand_input": "none for the map. The test scripts name the dragged joint and the pinned parts (choices of the test, listed in scripts/subjects.py)"
+}

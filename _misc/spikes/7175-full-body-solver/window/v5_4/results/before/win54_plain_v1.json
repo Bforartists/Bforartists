@@ -1,0 +1,59 @@
+{
+ "kind": "plain",
+ "blender": "5.4.0 Alpha",
+ "prepare": {
+  "tool": true,
+  "kind": "plain",
+  "armature": "PLAIN ARMATURE A",
+  "mode_now": "POSE",
+  "map": "<work>/window/v5_4\\tmp\\plain_map.json",
+  "joints": 30
+ },
+ "scenarios": {
+  "v1_feet_after_ctrl_z": {
+   "undo": {
+    "pose": {
+     "joint_mm": 0.0,
+     "channel_abs": 0.0
+    },
+    "pins": {
+     "mm": 134.8409486575507,
+     "set_differs": []
+    },
+    "foot_vs_before_mm": 0.0
+   },
+   "redo": {
+    "pose": {
+     "joint_mm": 0.0,
+     "channel_abs": 0.0
+    },
+    "pins": {
+     "mm": 0.0,
+     "set_differs": []
+    }
+   },
+   "foot_L_after_next_drag_vs_before_the_undone_drag_mm": 134.82965335778238,
+   "foot_L_after_next_drag_vs_after_the_undone_drag_mm": 0.013590138811155828,
+   "foot_R_after_next_drag_vs_start_mm": 0.0,
+   "pins_now": [
+    "mixamorig:LeftFoot",
+    "mixamorig:RightFoot"
+   ]
+  },
+  "v1b_pin_placement_is_one_undo_step": {
+   "pins_before": 0,
+   "pins_after_placing": 1,
+   "pins_after_ctrl_z": 1
+  },
+  "v1c_sidebar_checkbox_pin_is_one_undo_step": {
+   "pins_before": 1,
+   "pins_after_checkbox": 1,
+   "pins_after_ctrl_z": 1
+  }
+ },
+ "step_ms": {
+  "median": 10.172750000037922,
+  "worst": 20.887600000605744,
+  "n": 28
+ }
+}

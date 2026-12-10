@@ -1,0 +1,74 @@
+{
+ "info": {
+  "kind": "rigify",
+  "blender": "5.4.0 Alpha",
+  "code": "<work>/kit/v5/code",
+  "puppet_py_sha256": "13c8e7767b6ec2d433459285213e1748b3f75ede334f813957f88e6464219c55",
+  "map": "rigify__biped_light.json",
+  "map_sha256": "97485f04cf8b9aefe45c513045801525a7068e58c2b9158266b2ec7ed7037d51",
+  "spring": 1.0,
+  "height_m": 1.7879999428987503,
+  "K": 1.0,
+  "mode": "fk",
+  "n_moves": 40,
+  "spec": "drag of 40 smooth moves, each solved, written to the controls and evaluated (write_step); release = fit; all numbers measured on the rig",
+  "trunk": [
+   "hips",
+   "neck",
+   "spine1",
+   "spine2",
+   "spine3"
+  ],
+  "stages": {
+   "g2": [
+    "neck",
+    "clav_L",
+    "clav_R"
+   ],
+   "g3": [
+    "spine1",
+    "spine2",
+    "spine3"
+   ],
+   "g4": [
+    "hips"
+   ]
+  }
+ },
+ "results": {
+  "api": [
+   {
+    "solver": "old",
+    "authored_all_off_vs_no_authored_mm": 0.0,
+    "map_on_vs_explicit_mm": 0.0,
+    "toggled_at_press_vs_explicit_mm": 0.0,
+    "explicit_vs_none_mm": 229.62286498005162,
+    "toggled_mid_drag_vs_none_mm": 0.0,
+    "toggled_mid_drag_neck_frozen": [
+     "head"
+    ],
+    "pins_in_session": 4,
+    "extra_keys": [
+     "frozen",
+     "pin_rot"
+    ]
+   },
+   {
+    "solver": "puppet",
+    "authored_all_off_vs_no_authored_mm": 0.0,
+    "map_on_vs_explicit_mm": 0.0,
+    "toggled_at_press_vs_explicit_mm": 0.0,
+    "explicit_vs_none_mm": 224.6918625890797,
+    "toggled_mid_drag_vs_none_mm": 0.5600895529255898,
+    "toggled_mid_drag_neck_frozen": [
+     "head"
+    ],
+    "pins_in_session": 4,
+    "extra_keys": [
+     "frozen",
+     "pin_rot"
+    ]
+   }
+  ]
+ }
+}

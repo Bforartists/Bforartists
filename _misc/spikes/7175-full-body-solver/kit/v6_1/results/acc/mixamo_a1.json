@@ -1,0 +1,282 @@
+{
+ "kind": "mixamo",
+ "code": "<work>/kit/v6_1/code",
+ "rows": {
+  "rest": {
+   "read_gap_mm": 0.002779562270208922,
+   "read_gap_clamped_mm": 0.08100392941950986,
+   "worst": "hand_R",
+   "outside_limits_deg": 0.0,
+   "touch": {
+    "moved_mm": 0.0,
+    "miss_mm": 0.0,
+    "first_mesh_mm": 0.0,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 0.0
+   },
+   "drag10": {
+    "moved_mm": 9.989993007145552,
+    "miss_mm": 0.1022387117784153,
+    "first_mesh_mm": 1.0282832300623963,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 12.105053906273177
+   },
+   "drag150": {
+    "moved_mm": 149.87077263445315,
+    "miss_mm": 0.44915329459453895,
+    "first_mesh_mm": 15.11890601275719,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 177.32973976046944
+   },
+   "drag150_feet": {
+    "moved_mm": 149.8697826497053,
+    "miss_mm": 0.45222623856555216,
+    "first_mesh_mm": 15.11890601275719,
+    "pin_slip_mm": 5.9604644775390625e-05,
+    "unfollowed": [],
+    "mesh_total_mm": 177.3169895964029
+   },
+   "hips_down100_feet": {
+    "moved_mm": 97.25208712557858,
+    "miss_mm": 2.846512297083436,
+    "first_mesh_mm": 36.609447714605004,
+    "pin_slip_mm": 0.03572274241042374,
+    "unfollowed": [],
+    "mesh_total_mm": 195.19825688076332
+   }
+  },
+  "forearm_off_plane_10": {
+   "read_gap_mm": 0.002779562270208922,
+   "read_gap_clamped_mm": 0.08100392941950986,
+   "worst": "hand_R",
+   "outside_limits_deg": 0.0,
+   "touch": {
+    "moved_mm": 0.0,
+    "miss_mm": 0.0,
+    "first_mesh_mm": 0.0,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 0.0
+   },
+   "drag10": {
+    "moved_mm": 9.989993007145552,
+    "miss_mm": 0.1022387117784153,
+    "first_mesh_mm": 1.0282832300623963,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 12.105053906273177
+   },
+   "drag150": {
+    "moved_mm": 149.87077263445315,
+    "miss_mm": 0.44915329459453895,
+    "first_mesh_mm": 15.11890601275719,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 177.32973976046944
+   },
+   "drag150_feet": {
+    "moved_mm": 149.8697826497053,
+    "miss_mm": 0.45222623856555216,
+    "first_mesh_mm": 15.11890601275719,
+    "pin_slip_mm": 5.9604644775390625e-05,
+    "unfollowed": [],
+    "mesh_total_mm": 177.3169895964029
+   },
+   "hips_down100_feet": {
+    "moved_mm": 97.25208712557858,
+    "miss_mm": 2.846512297083436,
+    "first_mesh_mm": 36.609447714605004,
+    "pin_slip_mm": 0.03572274241042374,
+    "unfollowed": [],
+    "mesh_total_mm": 195.19825688076332
+   }
+  },
+  "forearm_off_plane_20": {
+   "read_gap_mm": 0.002779562270208922,
+   "read_gap_clamped_mm": 0.08100392941950986,
+   "worst": "hand_R",
+   "outside_limits_deg": 0.0,
+   "touch": {
+    "moved_mm": 0.0,
+    "miss_mm": 0.0,
+    "first_mesh_mm": 0.0,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 0.0
+   },
+   "drag10": {
+    "moved_mm": 9.989993007145552,
+    "miss_mm": 0.1022387117784153,
+    "first_mesh_mm": 1.0282832300623963,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 12.105053906273177
+   },
+   "drag150": {
+    "moved_mm": 149.87077263445315,
+    "miss_mm": 0.44915329459453895,
+    "first_mesh_mm": 15.11890601275719,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 177.32973976046944
+   },
+   "drag150_feet": {
+    "moved_mm": 149.8697826497053,
+    "miss_mm": 0.45222623856555216,
+    "first_mesh_mm": 15.11890601275719,
+    "pin_slip_mm": 5.9604644775390625e-05,
+    "unfollowed": [],
+    "mesh_total_mm": 177.3169895964029
+   },
+   "hips_down100_feet": {
+    "moved_mm": 97.25208712557858,
+    "miss_mm": 2.846512297083436,
+    "first_mesh_mm": 36.609447714605004,
+    "pin_slip_mm": 0.03572274241042374,
+    "unfollowed": [],
+    "mesh_total_mm": 195.19825688076332
+   }
+  },
+  "forearm_twist_90": {
+   "read_gap_mm": 0.002779562270208922,
+   "read_gap_clamped_mm": 0.08100392941950986,
+   "worst": "hand_R",
+   "outside_limits_deg": 0.0,
+   "touch": {
+    "moved_mm": 0.0,
+    "miss_mm": 0.0,
+    "first_mesh_mm": 0.0,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 0.0
+   },
+   "drag10": {
+    "moved_mm": 9.989993007145552,
+    "miss_mm": 0.1022387117784153,
+    "first_mesh_mm": 1.0282832300623963,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 12.105053906273177
+   },
+   "drag150": {
+    "moved_mm": 149.87077263445315,
+    "miss_mm": 0.44915329459453895,
+    "first_mesh_mm": 15.11890601275719,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 177.32973976046944
+   },
+   "drag150_feet": {
+    "moved_mm": 149.8697826497053,
+    "miss_mm": 0.45222623856555216,
+    "first_mesh_mm": 15.11890601275719,
+    "pin_slip_mm": 5.9604644775390625e-05,
+    "unfollowed": [],
+    "mesh_total_mm": 177.3169895964029
+   },
+   "hips_down100_feet": {
+    "moved_mm": 97.25208712557858,
+    "miss_mm": 2.846512297083436,
+    "first_mesh_mm": 36.609447714605004,
+    "pin_slip_mm": 0.03572274241042374,
+    "unfollowed": [],
+    "mesh_total_mm": 195.19825688076332
+   }
+  },
+  "knee_twist_10": {
+   "read_gap_mm": 0.002779562270208922,
+   "read_gap_clamped_mm": 0.08100392941950986,
+   "worst": "hand_R",
+   "outside_limits_deg": 0.0,
+   "touch": {
+    "moved_mm": 0.0,
+    "miss_mm": 0.0,
+    "first_mesh_mm": 0.0,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 0.0
+   },
+   "drag10": {
+    "moved_mm": 9.989993007145552,
+    "miss_mm": 0.1022387117784153,
+    "first_mesh_mm": 1.0282832300623963,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 12.105053906273177
+   },
+   "drag150": {
+    "moved_mm": 149.87077263445315,
+    "miss_mm": 0.44915329459453895,
+    "first_mesh_mm": 15.11890601275719,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 177.32973976046944
+   },
+   "drag150_feet": {
+    "moved_mm": 149.8697826497053,
+    "miss_mm": 0.45222623856555216,
+    "first_mesh_mm": 15.11890601275719,
+    "pin_slip_mm": 5.9604644775390625e-05,
+    "unfollowed": [],
+    "mesh_total_mm": 177.3169895964029
+   },
+   "hips_down100_feet": {
+    "moved_mm": 97.25208712557858,
+    "miss_mm": 2.846512297083436,
+    "first_mesh_mm": 36.609447714605004,
+    "pin_slip_mm": 0.03572274241042374,
+    "unfollowed": [],
+    "mesh_total_mm": 195.19825688076332
+   }
+  },
+  "elbow_hyper_60": {
+   "read_gap_mm": 0.002779562270208922,
+   "read_gap_clamped_mm": 0.08100392941950986,
+   "worst": "hand_R",
+   "outside_limits_deg": 0.0,
+   "touch": {
+    "moved_mm": 0.0,
+    "miss_mm": 0.0,
+    "first_mesh_mm": 0.0,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 0.0
+   },
+   "drag10": {
+    "moved_mm": 9.989993007145552,
+    "miss_mm": 0.1022387117784153,
+    "first_mesh_mm": 1.0282832300623963,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 12.105053906273177
+   },
+   "drag150": {
+    "moved_mm": 149.87077263445315,
+    "miss_mm": 0.44915329459453895,
+    "first_mesh_mm": 15.11890601275719,
+    "pin_slip_mm": 0.0,
+    "unfollowed": [],
+    "mesh_total_mm": 177.32973976046944
+   },
+   "drag150_feet": {
+    "moved_mm": 149.8697826497053,
+    "miss_mm": 0.45222623856555216,
+    "first_mesh_mm": 15.11890601275719,
+    "pin_slip_mm": 5.9604644775390625e-05,
+    "unfollowed": [],
+    "mesh_total_mm": 177.3169895964029
+   },
+   "hips_down100_feet": {
+    "moved_mm": 97.25208712557858,
+    "miss_mm": 2.846512297083436,
+    "first_mesh_mm": 36.609447714605004,
+    "pin_slip_mm": 0.03572274241042374,
+    "unfollowed": [],
+    "mesh_total_mm": 195.19825688076332
+   }
+  }
+ }
+}

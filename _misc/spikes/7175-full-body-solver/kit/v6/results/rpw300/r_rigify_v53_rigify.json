@@ -1,0 +1,230 @@
+{
+ "kind": "rigify",
+ "ver": "v53",
+ "code": "<work>/kit/v6/code",
+ "K": 1.0,
+ "opt": {
+  "mode": "fk",
+  "t17": "1",
+  "tag": "rigify",
+  "map": "<work>/kit/v6/code/maps/rigify__biped_light__readorg.json"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v6/code",
+  "PUPPET_LIMIT_W": "300",
+  "PUPPET_LIMIT_W_HINGE": "300",
+  "PUPPET_TUNING": "1"
+ },
+ "puppet_sha": "187bc7d4027700e5",
+ "harm": {
+  "touch": [
+   {
+    "dragged": "RightHandTip",
+    "pins": [],
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "polish_calls": 1
+   },
+   {
+    "dragged": "RightHandTip",
+    "pins": [
+     "Hips"
+    ],
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "polish_calls": 1
+   },
+   {
+    "dragged": "Hips",
+    "pins": [
+     "footL",
+     "footR"
+    ],
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "polish_calls": 1
+   },
+   {
+    "dragged": "HeadTop",
+    "pins": [
+     "footL",
+     "footR"
+    ],
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "polish_calls": 1
+   },
+   {
+    "dragged": "LeftFoot",
+    "pins": [],
+    "mesh_after_mm": 0.0,
+    "keys_added": 0,
+    "polish_calls": 1
+   }
+  ],
+  "cancel": [
+   {
+    "dragged": "RightHandTip",
+    "how": "pending jump",
+    "pending_last": true,
+    "last_kind": "step",
+    "fading": 0,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "RightHandTip",
+    "how": "mid-fade",
+    "pending_last": true,
+    "last_kind": "step",
+    "fading": 2,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "RightHandTip",
+    "how": "during polish",
+    "pending_last": false,
+    "last_kind": "step",
+    "fading": 0,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "RightHandTip",
+    "how": "pending jump",
+    "pending_last": true,
+    "last_kind": "step",
+    "fading": 0,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "RightHandTip",
+    "how": "mid-fade",
+    "pending_last": true,
+    "last_kind": "step",
+    "fading": 2,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "RightHandTip",
+    "how": "during polish",
+    "pending_last": true,
+    "last_kind": "step",
+    "fading": 0,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "Hips",
+    "how": "pending jump",
+    "pending_last": true,
+    "last_kind": "step",
+    "fading": 0,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "Hips",
+    "how": "mid-fade",
+    "pending_last": true,
+    "last_kind": "step",
+    "fading": 3,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "Hips",
+    "how": "during polish",
+    "pending_last": false,
+    "last_kind": "step",
+    "fading": 0,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "HeadTop",
+    "how": "pending jump",
+    "pending_last": true,
+    "last_kind": "step",
+    "fading": 0,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "HeadTop",
+    "how": "mid-fade",
+    "pending_last": true,
+    "last_kind": "settle",
+    "fading": 3,
+    "cancel_mesh_mm": 0.0
+   },
+   {
+    "dragged": "HeadTop",
+    "how": "during polish",
+    "pending_last": false,
+    "last_kind": "step",
+    "fading": 0,
+    "cancel_mesh_mm": 0.0
+   }
+  ],
+  "repeat": [
+   {
+    "dragged": "RightHandTip",
+    "repeat2_vs_1_mm": 0.0,
+    "repeat3_vs_1_mm": 1.4204
+   },
+   {
+    "dragged": "Hips",
+    "repeat2_vs_1_mm": 0.001,
+    "repeat3_vs_1_mm": 0.0007
+   },
+   {
+    "dragged": "HeadTop",
+    "repeat2_vs_1_mm": 21.7104,
+    "repeat3_vs_1_mm": 21.7104
+   }
+  ],
+  "keyed": [
+   {
+    "frame": 16,
+    "dragged": "RightHandTip",
+    "how": "hand path, polish",
+    "pending_at_release": false,
+    "keys": 80,
+    "at_drag_frame_mm": 330.3,
+    "keyed_frames_mm": {
+     "1": 0.0,
+     "11": 0.0,
+     "21": 0.0,
+     "31": 0.0
+    },
+    "after_last_key_max": 0.0
+   },
+   {
+    "frame": 16,
+    "dragged": "RightHandTip",
+    "how": "jump, release pending",
+    "pending_at_release": true,
+    "keys": 95,
+    "at_drag_frame_mm": 545.5,
+    "keyed_frames_mm": {
+     "1": 0.0,
+     "11": 0.0,
+     "21": 0.0,
+     "31": 0.0
+    },
+    "after_last_key_max": 0.0
+   },
+   {
+    "frame": 11,
+    "dragged": "Hips",
+    "how": "release mid-fade",
+    "pending_at_release": true,
+    "keys": 95,
+    "at_drag_frame_mm": 219.9,
+    "keyed_frames_mm": {
+     "1": 0.0,
+     "21": 0.0,
+     "31": 0.0
+    },
+    "after_last_key_max": 0.0
+   }
+  ]
+ },
+ "seconds": {
+  "harm": 11.7
+ }
+}

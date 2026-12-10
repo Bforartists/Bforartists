@@ -1,0 +1,877 @@
+{
+ "format": 2,
+ "engine": "arp",
+ "subject": "biped_light",
+ "note": "REVIEW variant of arp_light_fk.json: only the limits named in the file name changed (neck2x)",
+ "armature": "ARP RIG BIPED Light",
+ "meshes": [
+  "ARP BIPED Light"
+ ],
+ "joints": {
+  "hips": {
+   "parent": null,
+   "bone": "root.x",
+   "end": "head",
+   "kind": "ball",
+   "box_rad": [
+    [
+     -3.0,
+     -3.0,
+     -3.0
+    ],
+    [
+     3.0,
+     3.0,
+     3.0
+    ]
+   ]
+  },
+  "spine1": {
+   "parent": "hips",
+   "bone": "spine_01.x",
+   "end": "head",
+   "kind": "ball",
+   "box_rad": [
+    [
+     -0.45,
+     -0.45,
+     -0.45
+    ],
+    [
+     0.45,
+     0.45,
+     0.45
+    ]
+   ]
+  },
+  "spine2": {
+   "parent": "spine1",
+   "bone": "spine_02.x",
+   "end": "head",
+   "kind": "ball",
+   "box_rad": [
+    [
+     -0.45,
+     -0.45,
+     -0.45
+    ],
+    [
+     0.45,
+     0.45,
+     0.45
+    ]
+   ]
+  },
+  "neck": {
+   "parent": "spine2",
+   "bone": "neck.x",
+   "end": "head",
+   "kind": "ball",
+   "box_rad": [
+    [
+     -1.2,
+     -1.6,
+     -1.2
+    ],
+    [
+     1.2,
+     1.6,
+     1.2
+    ]
+   ]
+  },
+  "head": {
+   "parent": "neck",
+   "bone": "head.x",
+   "end": "head",
+   "kind": "ball",
+   "box_rad": [
+    [
+     -1.2,
+     -1.6,
+     -1.2
+    ],
+    [
+     1.2,
+     1.6,
+     1.2
+    ]
+   ]
+  },
+  "head_end": {
+   "parent": "head",
+   "bone": "head.x",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "clav_L": {
+   "parent": "spine2",
+   "bone": "shoulder.l",
+   "end": "head",
+   "kind": "ball",
+   "box_rad": [
+    [
+     -0.4,
+     -0.4,
+     -0.4
+    ],
+    [
+     0.4,
+     0.4,
+     0.4
+    ]
+   ]
+  },
+  "uarm_L": {
+   "parent": "clav_L",
+   "bone": "c_arm_twist_offset.l",
+   "end": "head",
+   "kind": "ball",
+   "box_rad": [
+    [
+     -2.2,
+     -2.2,
+     -2.2
+    ],
+    [
+     2.2,
+     2.2,
+     2.2
+    ]
+   ],
+   "read": "arm.l"
+  },
+  "farm_L": {
+   "parent": "uarm_L",
+   "bone": "forearm_stretch.l",
+   "end": "head",
+   "kind": "hinge",
+   "hinge": {
+    "axis": "chain_normal",
+    "child": "hand_L",
+    "bend_deg": [
+     0,
+     150
+    ]
+   }
+  },
+  "hand_L": {
+   "parent": "farm_L",
+   "bone": "hand.l",
+   "end": "head",
+   "kind": "ball",
+   "box_rad": [
+    [
+     -1.2,
+     -1.2,
+     -1.2
+    ],
+    [
+     1.2,
+     1.2,
+     1.2
+    ]
+   ]
+  },
+  "hand_end_L": {
+   "parent": "hand_L",
+   "bone": "hand.l",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "thigh_L": {
+   "parent": "hips",
+   "bone": "thigh_twist.l",
+   "end": "head",
+   "kind": "ball",
+   "box_rad": [
+    [
+     -2.0,
+     -1.0,
+     -1.4
+    ],
+    [
+     1.2,
+     1.0,
+     1.4
+    ]
+   ],
+   "read": "thigh.l"
+  },
+  "shin_L": {
+   "parent": "thigh_L",
+   "bone": "leg_stretch.l",
+   "end": "head",
+   "kind": "hinge",
+   "hinge": {
+    "axis": [
+     0.99508,
+     0.09903,
+     0.00189
+    ],
+    "child": "foot_L",
+    "bend_deg": [
+     0,
+     150
+    ]
+   }
+  },
+  "foot_L": {
+   "parent": "shin_L",
+   "bone": "foot.l",
+   "end": "head",
+   "kind": "ball",
+   "box_rad": [
+    [
+     -0.8,
+     -0.5,
+     -0.6
+    ],
+    [
+     0.8,
+     0.5,
+     0.6
+    ]
+   ],
+   "rule": {
+    "axis": "lateral",
+    "neutral_dir": "forward",
+    "parent_neutral_dir": "down",
+    "positive_toward": "up",
+    "range_deg": [
+     -50,
+     50
+    ],
+    "rest_deg": 0.0
+   }
+  },
+  "toe_L": {
+   "parent": "foot_L",
+   "bone": "toes_01.l",
+   "end": "head",
+   "kind": "hinge",
+   "hinge": {
+    "axis": "bone_x",
+    "range_rad": [
+     -0.8,
+     0.8
+    ]
+   }
+  },
+  "toe_end_L": {
+   "parent": "toe_L",
+   "bone": "toes_01.l",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "clav_R": {
+   "parent": "spine2",
+   "bone": "shoulder.r",
+   "end": "head",
+   "kind": "ball",
+   "box_rad": [
+    [
+     -0.4,
+     -0.4,
+     -0.4
+    ],
+    [
+     0.4,
+     0.4,
+     0.4
+    ]
+   ]
+  },
+  "uarm_R": {
+   "parent": "clav_R",
+   "bone": "c_arm_twist_offset.r",
+   "end": "head",
+   "kind": "ball",
+   "box_rad": [
+    [
+     -2.2,
+     -2.2,
+     -2.2
+    ],
+    [
+     2.2,
+     2.2,
+     2.2
+    ]
+   ],
+   "read": "arm.r"
+  },
+  "farm_R": {
+   "parent": "uarm_R",
+   "bone": "forearm_stretch.r",
+   "end": "head",
+   "kind": "hinge",
+   "hinge": {
+    "axis": "chain_normal",
+    "child": "hand_R",
+    "bend_deg": [
+     0,
+     150
+    ]
+   }
+  },
+  "hand_R": {
+   "parent": "farm_R",
+   "bone": "hand.r",
+   "end": "head",
+   "kind": "ball",
+   "box_rad": [
+    [
+     -1.2,
+     -1.2,
+     -1.2
+    ],
+    [
+     1.2,
+     1.2,
+     1.2
+    ]
+   ]
+  },
+  "hand_end_R": {
+   "parent": "hand_R",
+   "bone": "hand.r",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "thigh_R": {
+   "parent": "hips",
+   "bone": "thigh_twist.r",
+   "end": "head",
+   "kind": "ball",
+   "box_rad": [
+    [
+     -2.0,
+     -1.0,
+     -1.4
+    ],
+    [
+     1.2,
+     1.0,
+     1.4
+    ]
+   ],
+   "read": "thigh.r"
+  },
+  "shin_R": {
+   "parent": "thigh_R",
+   "bone": "leg_stretch.r",
+   "end": "head",
+   "kind": "hinge",
+   "hinge": {
+    "axis": [
+     0.99508,
+     -0.09904,
+     -0.00189
+    ],
+    "child": "foot_R",
+    "bend_deg": [
+     0,
+     150
+    ]
+   }
+  },
+  "foot_R": {
+   "parent": "shin_R",
+   "bone": "foot.r",
+   "end": "head",
+   "kind": "ball",
+   "box_rad": [
+    [
+     -0.8,
+     -0.5,
+     -0.6
+    ],
+    [
+     0.8,
+     0.5,
+     0.6
+    ]
+   ],
+   "rule": {
+    "axis": "lateral",
+    "neutral_dir": "forward",
+    "parent_neutral_dir": "down",
+    "positive_toward": "up",
+    "range_deg": [
+     -50,
+     50
+    ],
+    "rest_deg": 0.0
+   }
+  },
+  "toe_R": {
+   "parent": "foot_R",
+   "bone": "toes_01.r",
+   "end": "head",
+   "kind": "hinge",
+   "hinge": {
+    "axis": "bone_x",
+    "range_rad": [
+     -0.8,
+     0.8
+    ]
+   }
+  },
+  "toe_end_R": {
+   "parent": "toe_R",
+   "bone": "toes_01.r",
+   "end": "tail",
+   "kind": "tip"
+  }
+ },
+ "frame": {
+  "up": [
+   0,
+   0,
+   1
+  ],
+  "forward": {
+   "from_pairs": [
+    [
+     "foot_L",
+     "toe_end_L"
+    ],
+    [
+     "foot_R",
+     "toe_end_R"
+    ]
+   ]
+  }
+ },
+ "size": {
+  "root": "hips",
+  "ground": [
+   "foot_L",
+   "foot_R"
+  ],
+  "ratio": 0.925,
+  "normalise": {
+   "height_m": 1.75,
+   "accept": [
+    1.0,
+    2.6
+   ]
+  }
+ },
+ "mesh_follow": {
+  "root.x": "hips",
+  "spine_01.x": "spine1",
+  "spine_02.x": "spine2",
+  "neck.x": "neck",
+  "head.x": "head",
+  "foot.l": "foot_L",
+  "toes_01.l": "toe_L",
+  "foot.r": "foot_R",
+  "toes_01.r": "toe_R",
+  "shoulder.r": "clav_R",
+  "shoulder.l": "clav_L",
+  "leg_stretch.l": "shin_L",
+  "leg_stretch.r": "shin_R",
+  "thigh_stretch.l": "thigh_L",
+  "thigh_stretch.r": "thigh_R",
+  "arm_stretch.l": "uarm_L",
+  "arm_stretch.r": "uarm_R",
+  "forearm_stretch.l": "farm_L",
+  "forearm_stretch.r": "farm_R",
+  "hand.l": "hand_L",
+  "c_pinky1_base.l": "hand_L",
+  "pinky1.l": "hand_L",
+  "c_pinky2.l": "hand_L",
+  "c_pinky3.l": "hand_L",
+  "c_ring1_base.l": "hand_L",
+  "ring1.l": "hand_L",
+  "c_ring2.l": "hand_L",
+  "c_ring3.l": "hand_L",
+  "c_middle1_base.l": "hand_L",
+  "middle1.l": "hand_L",
+  "c_middle2.l": "hand_L",
+  "c_middle3.l": "hand_L",
+  "c_index1_base.l": "hand_L",
+  "index1.l": "hand_L",
+  "c_index2.l": "hand_L",
+  "c_index3.l": "hand_L",
+  "thumb1.l": "hand_L",
+  "c_thumb2.l": "hand_L",
+  "c_thumb3.l": "hand_L",
+  "hand.r": "hand_R",
+  "c_pinky1_base.r": "hand_R",
+  "pinky1.r": "hand_R",
+  "c_pinky2.r": "hand_R",
+  "c_pinky3.r": "hand_R",
+  "c_ring1_base.r": "hand_R",
+  "ring1.r": "hand_R",
+  "c_ring2.r": "hand_R",
+  "c_ring3.r": "hand_R",
+  "c_middle1_base.r": "hand_R",
+  "middle1.r": "hand_R",
+  "c_middle2.r": "hand_R",
+  "c_middle3.r": "hand_R",
+  "c_index1_base.r": "hand_R",
+  "index1.r": "hand_R",
+  "c_index2.r": "hand_R",
+  "c_index3.r": "hand_R",
+  "thumb1.r": "hand_R",
+  "c_thumb2.r": "hand_R",
+  "c_thumb3.r": "hand_R",
+  "leg_twist.l": "shin_L",
+  "leg_twist.r": "shin_R",
+  "thigh_twist.l": "thigh_L",
+  "thigh_twist.r": "thigh_R",
+  "c_arm_twist_offset.l": "uarm_L",
+  "c_arm_twist_offset.r": "uarm_R",
+  "forearm_twist.l": "farm_L",
+  "forearm_twist.r": "farm_R"
+ },
+ "fk": {
+  "hips": {
+   "control": "c_root.x",
+   "gain": 1.0
+  },
+  "spine1": {
+   "control": "c_spine_01.x",
+   "gain": 1.0
+  },
+  "spine2": {
+   "control": "c_spine_02.x",
+   "gain": 1.0
+  },
+  "neck": {
+   "control": "c_neck.x",
+   "gain": 1.0
+  },
+  "head": {
+   "control": "c_head.x",
+   "gain": 1.0
+  },
+  "clav_L": {
+   "control": "c_shoulder.l",
+   "gain": 1.0
+  },
+  "uarm_L": {
+   "control": "c_arm_fk.l",
+   "gain": 1.0
+  },
+  "farm_L": {
+   "control": "c_forearm_fk.l",
+   "gain": 1.0
+  },
+  "hand_L": {
+   "control": "c_hand_fk.l",
+   "gain": 1.0
+  },
+  "thigh_L": {
+   "control": "c_thigh_fk.l",
+   "gain": 1.0
+  },
+  "shin_L": {
+   "control": "c_leg_fk.l",
+   "gain": 1.0
+  },
+  "foot_L": {
+   "control": "c_foot_fk.l",
+   "gain": 1.0
+  },
+  "toe_L": {
+   "control": "c_toes_fk.l",
+   "gain": 1.0
+  },
+  "clav_R": {
+   "control": "c_shoulder.r",
+   "gain": 1.0
+  },
+  "uarm_R": {
+   "control": "c_arm_fk.r",
+   "gain": 1.0
+  },
+  "farm_R": {
+   "control": "c_forearm_fk.r",
+   "gain": 1.0
+  },
+  "hand_R": {
+   "control": "c_hand_fk.r",
+   "gain": 1.0
+  },
+  "thigh_R": {
+   "control": "c_thigh_fk.r",
+   "gain": 1.0
+  },
+  "shin_R": {
+   "control": "c_leg_fk.r",
+   "gain": 1.0
+  },
+  "foot_R": {
+   "control": "c_foot_fk.r",
+   "gain": 1.0
+  },
+  "toe_R": {
+   "control": "c_toes_fk.r",
+   "gain": 1.0
+  }
+ },
+ "translate": {
+  "control": "c_root_master.x",
+  "anchor": "hips",
+  "note": "c_root_master.x moves the torso and leaves IK targets; c_traj and c_pos move everything and are not listed"
+ },
+ "limbs": {
+  "arm_L": {
+   "joints": [
+    "uarm_L",
+    "farm_L",
+    "hand_L"
+   ],
+   "switch": {
+    "bone": "c_hand_ik.l",
+    "prop": "ik_fk_switch",
+    "fk": 1.0,
+    "ik": 0.0
+   },
+   "ik": {
+    "target": {
+     "control": "c_hand_ik.l",
+     "joint": "hand_L"
+    },
+    "pole": {
+     "control": "c_arms_pole.l"
+    },
+    "extra": {}
+   }
+  },
+  "leg_L": {
+   "joints": [
+    "thigh_L",
+    "shin_L",
+    "foot_L",
+    "toe_L"
+   ],
+   "switch": {
+    "bone": "c_foot_ik.l",
+    "prop": "ik_fk_switch",
+    "fk": 1.0,
+    "ik": 0.0
+   },
+   "ik": {
+    "target": {
+     "control": "c_foot_ik.l",
+     "joint": "foot_L"
+    },
+    "pole": {
+     "control": "c_leg_pole.l"
+    },
+    "extra": {
+     "toe_L": {
+      "control": "c_toes_ik.l",
+      "gain": 1.0
+     }
+    }
+   }
+  },
+  "arm_R": {
+   "joints": [
+    "uarm_R",
+    "farm_R",
+    "hand_R"
+   ],
+   "switch": {
+    "bone": "c_hand_ik.r",
+    "prop": "ik_fk_switch",
+    "fk": 1.0,
+    "ik": 0.0
+   },
+   "ik": {
+    "target": {
+     "control": "c_hand_ik.r",
+     "joint": "hand_R"
+    },
+    "pole": {
+     "control": "c_arms_pole.r"
+    },
+    "extra": {}
+   }
+  },
+  "leg_R": {
+   "joints": [
+    "thigh_R",
+    "shin_R",
+    "foot_R",
+    "toe_R"
+   ],
+   "switch": {
+    "bone": "c_foot_ik.r",
+    "prop": "ik_fk_switch",
+    "fk": 1.0,
+    "ik": 0.0
+   },
+   "ik": {
+    "target": {
+     "control": "c_foot_ik.r",
+     "joint": "foot_R"
+    },
+    "pole": {
+     "control": "c_leg_pole.r"
+    },
+    "extra": {
+     "toe_R": {
+      "control": "c_toes_ik.r",
+      "gain": 1.0
+     }
+    }
+   }
+  }
+ },
+ "pins": {
+  "default": [
+   "foot_L",
+   "foot_R"
+  ],
+  "parts": {
+   "foot_L": [
+    "foot_L",
+    "toe_L"
+   ],
+   "foot_R": [
+    "foot_R",
+    "toe_R"
+   ],
+   "hand_L": [
+    "hand_L"
+   ],
+   "hand_R": [
+    "hand_R"
+   ]
+  },
+  "orient": [
+   "foot_L",
+   "foot_R"
+  ]
+ },
+ "solver": {
+  "hold_orientation": [
+   "hips"
+  ],
+  "hold_w": 300.0,
+  "hold_when_dragged": false,
+  "share_groups": [
+   [
+    "spine1",
+    "spine2"
+   ]
+  ],
+  "share_w": 300.0,
+  "stiffness": {
+   "hips": 20.0,
+   "spine1": 8.0,
+   "spine2": 8.0,
+   "neck": 3.0,
+   "head": 3.0,
+   "clav_L": 3.0,
+   "clav_R": 3.0
+  }
+ },
+ "roles": {
+  "hips": "hips",
+  "chest": "spine2",
+  "hand": "hand_R",
+  "foot": "foot_L"
+ },
+ "scenarios": {
+  "reach": {
+   "joint": "hand_R",
+   "pins": "default",
+   "fwd": 0.25,
+   "inward": 0.15
+  },
+  "crouch": {
+   "joint": "hips",
+   "pins": "default",
+   "up": -0.22,
+   "fwd": -0.08
+  },
+  "step": {
+   "joint": "foot_L",
+   "pins": [
+    "foot_R"
+   ],
+   "fwd": 0.25,
+   "up": 0.03
+  },
+  "twist": {
+   "joint": "uarm_L",
+   "pins": "default",
+   "fwd": -0.14,
+   "inward": 0.03
+  },
+  "knee": {
+   "joint": "shin_L",
+   "pins": [
+    "foot_R"
+   ],
+   "up": 0.18,
+   "fwd": 0.12
+  }
+ },
+ "ik_stretch": {
+  "how_off": "ARP: auto_stretch (0 as found) on c_hand_ik/c_foot_ik drives the 'autostretch' IK constraints (influence 0, use_stretch on); the working IK is on the *_nostr twin chain (use_stretch off). Off = auto_stretch 0 and use_stretch off, ik_stretch 0 on the chain bones.",
+  "off": [
+   {
+    "type": "constraints_use_stretch",
+    "value": false
+   },
+   {
+    "type": "ik_chain_bones_ik_stretch",
+    "value": 0.0
+   },
+   {
+    "type": "custom_prop",
+    "bones": [
+     "c_hand_ik.l",
+     "c_hand_ik.r",
+     "c_foot_ik.l",
+     "c_foot_ik.r"
+    ],
+    "prop": "auto_stretch",
+    "value": 0.0
+   }
+  ],
+  "report": [
+   {
+    "bone": "c_hand_ik.l",
+    "prop": "auto_stretch"
+   },
+   {
+    "bone": "c_hand_ik.l",
+    "prop": "stretch_length"
+   },
+   {
+    "bone": "c_hand_ik.r",
+    "prop": "auto_stretch"
+   },
+   {
+    "bone": "c_hand_ik.r",
+    "prop": "stretch_length"
+   },
+   {
+    "bone": "c_foot_ik.l",
+    "prop": "auto_stretch"
+   },
+   {
+    "bone": "c_foot_ik.l",
+    "prop": "stretch_length"
+   },
+   {
+    "bone": "c_foot_ik.r",
+    "prop": "auto_stretch"
+   },
+   {
+    "bone": "c_foot_ik.r",
+    "prop": "stretch_length"
+   }
+  ]
+ }
+}

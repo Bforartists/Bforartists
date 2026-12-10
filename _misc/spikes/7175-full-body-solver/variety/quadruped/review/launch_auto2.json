@@ -1,0 +1,7 @@
+{
+ "blend": "<work>/variety/quadruped/rig/dog_plain.blend",
+ "map": "<work>/variety/quadruped/review/maps/dog_auto2_final.json",
+ "armature": "PLAIN QUADRUPED",
+ "notes": "Reviewer's automatic map (auto2, zero hand lines, made by review/scripts/auto_map2.py from the bones and the mesh). Joint ids are the deform bone names (merged twist halves keep the first bone's name). Default pins: the four paws. Try first: hips down (sit), chest down (bow), a front paw lifted with three paws pinned, the tail tip, the head tip to the ground. Avoid: rotating an elbow, stifle, hock or carpus by hand sideways or past straight before you drag (the tool reads it wrong and pins slip afterwards, see REVIEW.md F2); rearing up past about 0.3 m (out of reach with these limits); unpinning a paw while the mouse rests far out of reach (the free leg jumps).",
+ "default_pins": true
+}

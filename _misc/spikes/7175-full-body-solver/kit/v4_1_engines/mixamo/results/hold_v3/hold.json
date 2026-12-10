@@ -1,0 +1,19 @@
+{
+ "hold": {
+  "fk": {
+   "slip_mm": 20.434286384163748,
+   "frame": 10
+  },
+  "ik": {
+   "slip_mm": 0.04841608101228122,
+   "frame": 12
+  }
+ },
+ "_info": {
+  "code_dir": "<work>/puppet-round/v3_kit/code",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "map": "mixamo_best.json",
+  "map_sha256": "8fcf1e727bdd648721a6fff42e1f4c90fa302ef0ed3021adcc957ad2093b346c",
+  "blender": "5.4.0 Alpha"
+ }
+}

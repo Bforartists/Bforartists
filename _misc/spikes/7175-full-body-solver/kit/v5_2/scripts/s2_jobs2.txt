@@ -1,0 +1,6 @@
+after5 <work>/kit/v5_1/code plain S
+after5 <work>/kit/v5_1/code plain N
+after5 <work>/kit/v5_1/code plain E
+after5 <work>/kit/v5_1/code rigify S
+after5 <work>/kit/v5_1/code rigify N
+after5 <work>/kit/v5_1/code rigify E

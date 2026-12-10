@@ -1,0 +1,203 @@
+{
+ "kind": "rigify",
+ "code": "<work>/window/v5_3/code",
+ "tag": "v53",
+ "rows": {
+  "rest (FK) | drag hips": {
+   "pinned_moved_mm": {
+    "hand_R": 0.002967614273417168,
+    "hand_L": 0.00245146102130013,
+    "foot_L": 0.6516679128144375,
+    "foot_R": 0.6516387923118022,
+    "head": 1.791101659314643
+   },
+   "worst": 1.791101659314643,
+   "worst_first_frame": 0.008635888231408517,
+   "dragged_moved_mm": 55.21222915644247,
+   "dragged_wanted_mm": 94.33981132042233,
+   "fk_vs_rig_at_press_mm": 0.0010950984517562766
+  },
+  "rest (FK) | drag chest": {
+   "pinned_moved_mm": {
+    "hand_R": 0.0015137748183313563,
+    "hand_L": 0.0015125963140069866,
+    "foot_L": 0.8077005470996694,
+    "foot_R": 0.8076257353820305,
+    "head": 1.6679067699727743
+   },
+   "worst": 1.6679067699727743,
+   "worst_first_frame": 0.0058972463971874054,
+   "dragged_moved_mm": 29.68170326955861,
+   "dragged_wanted_mm": 79.99999999983051,
+   "fk_vs_rig_at_press_mm": 0.0010950984517562766
+  },
+  "hips moved 150 mm down by hand | drag hips": {
+   "pinned_moved_mm": {
+    "hand_R": 0.08193694100910295,
+    "hand_L": 0.08193770381107739,
+    "foot_L": 3.5723784502599525,
+    "foot_R": 3.572395562541352,
+    "head": 1.7410311565113528
+   },
+   "worst": 3.572395562541352,
+   "worst_first_frame": 0.08109118549306352,
+   "dragged_moved_mm": 58.006465571486075,
+   "dragged_wanted_mm": 94.33981132042233,
+   "fk_vs_rig_at_press_mm": 149.96659281224
+  },
+  "hips moved 150 mm down by hand | drag chest": {
+   "pinned_moved_mm": {
+    "hand_R": 0.0018198949266103803,
+    "hand_L": 0.0018201391081022365,
+    "foot_L": 0.807509236021902,
+    "foot_R": 0.8075229358560025,
+    "head": 1.667326556540909
+   },
+   "worst": 1.667326556540909,
+   "worst_first_frame": 0.0058972463971874054,
+   "dragged_moved_mm": 29.681731796255562,
+   "dragged_wanted_mm": 79.99999999983051,
+   "fk_vs_rig_at_press_mm": 149.96659281224
+  },
+  "chest moved 80 mm fwd by hand | drag hips": {
+   "pinned_moved_mm": {
+    "hand_R": 0.7721023120547175,
+    "hand_L": 0.7724416101395627,
+    "foot_L": 0.6739749191569195,
+    "foot_R": 0.6739449005296674,
+    "head": 1.5592895741822979
+   },
+   "worst": 1.5592895741822979,
+   "worst_first_frame": 0.04942932368877775,
+   "dragged_moved_mm": 48.38769389202282,
+   "dragged_wanted_mm": 94.33981132042233,
+   "fk_vs_rig_at_press_mm": 16.918281404776767
+  },
+  "chest moved 80 mm fwd by hand | drag chest": {
+   "pinned_moved_mm": {
+    "hand_R": 0.02879552242729962,
+    "hand_L": 0.02839584392216074,
+    "foot_L": 0.8132238690561414,
+    "foot_R": 0.813164044511554,
+    "head": 1.6599831976303574
+   },
+   "worst": 1.6599831976303574,
+   "worst_first_frame": 0.007405922086529256,
+   "dragged_moved_mm": 29.917877996622305,
+   "dragged_wanted_mm": 79.99999999983051,
+   "fk_vs_rig_at_press_mm": 16.918281404776767
+  },
+  "hips moved 100 mm sideways by hand | drag hips": {
+   "pinned_moved_mm": {
+    "hand_R": 10.682475059716714,
+    "hand_L": 10.90106546298531,
+    "foot_L": 0.7510847699209899,
+    "foot_R": 0.8155374479032901,
+    "head": 2.9668186072287805
+   },
+   "worst": 10.90106546298531,
+   "worst_first_frame": 0.24565216806185225,
+   "dragged_moved_mm": 57.510455748801455,
+   "dragged_wanted_mm": 94.33981132042233,
+   "fk_vs_rig_at_press_mm": 105.70967791307217
+  },
+  "hips moved 100 mm sideways by hand | drag chest": {
+   "pinned_moved_mm": {
+    "hand_R": 0.38678274250760936,
+    "hand_L": 0.22651852520712729,
+    "foot_L": 0.7270736706054332,
+    "foot_R": 0.8202371128018952,
+    "head": 1.870040681985457
+   },
+   "worst": 1.870040681985457,
+   "worst_first_frame": 0.009210512068090888,
+   "dragged_moved_mm": 30.31653183683163,
+   "dragged_wanted_mm": 79.99999999983051,
+   "fk_vs_rig_at_press_mm": 105.70967791307217
+  },
+  "IK legs, foot_ik.L pulled 150 mm down (stretched leg) | drag hips": {
+   "pinned_moved_mm": {
+    "hand_R": 0.09840626581657724,
+    "hand_L": 0.09396242645067518,
+    "foot_L": 4.645239820703285,
+    "foot_R": 0.5564188583375598,
+    "head": 1.9360007642674224
+   },
+   "worst": 4.645239820703285,
+   "worst_first_frame": 1.3044494854880675,
+   "dragged_moved_mm": 54.00771325303474,
+   "dragged_wanted_mm": 94.33981132042233,
+   "fk_vs_rig_at_press_mm": 148.84329911274165
+  },
+  "IK legs, foot_ik.L pulled 150 mm down (stretched leg) | drag chest": {
+   "pinned_moved_mm": {
+    "hand_R": 0.1109506253591572,
+    "hand_L": 0.10985534023428174,
+    "foot_L": 4.293418100975867,
+    "foot_R": 0.687685546381297,
+    "head": 1.7516820010717753
+   },
+   "worst": 4.293418100975867,
+   "worst_first_frame": 0.08537424662232357,
+   "dragged_moved_mm": 29.03036934493647,
+   "dragged_wanted_mm": 79.99999999983051,
+   "fk_vs_rig_at_press_mm": 148.84329911274165
+  },
+  "upper arm FK turned 115 deg back (outside limits) | drag hips": {
+   "pinned_moved_mm": {
+    "hand_R": 6.237880094241324,
+    "hand_L": 0.002238650462816005,
+    "foot_L": 0.651245852011088,
+    "foot_R": 0.6516558324697609,
+    "head": 1.791221443522302
+   },
+   "worst": 6.237880094241324,
+   "worst_first_frame": 0.1376314372795683,
+   "dragged_moved_mm": 55.21089250478853,
+   "dragged_wanted_mm": 94.33981132042233,
+   "fk_vs_rig_at_press_mm": 49.372650093329135
+  },
+  "upper arm FK turned 115 deg back (outside limits) | drag chest": {
+   "pinned_moved_mm": {
+    "hand_R": 1.7713479792420614,
+    "hand_L": 0.0024571117656554545,
+    "foot_L": 0.8073634026970132,
+    "foot_R": 0.8075113828324126,
+    "head": 1.6680199832561056
+   },
+   "worst": 1.7713479792420614,
+   "worst_first_frame": 0.007307952673608153,
+   "dragged_moved_mm": 29.677697786879033,
+   "dragged_wanted_mm": 79.99999999983051,
+   "fk_vs_rig_at_press_mm": 49.372650093329135
+  },
+  "deep crouch by hand (outside knee limit) | drag hips": {
+   "pinned_moved_mm": {
+    "hand_R": 0.0024880930558877465,
+    "hand_L": 0.0025274938645340095,
+    "foot_L": 1.2231353439442734,
+    "foot_R": 1.2231388291818601,
+    "head": 0.8059210530076745
+   },
+   "worst": 1.2231388291818601,
+   "worst_first_frame": 0.04006604980149014,
+   "dragged_moved_mm": 1.3035140894963368,
+   "dragged_wanted_mm": 94.33981132042233,
+   "fk_vs_rig_at_press_mm": 970.6432335553388
+  },
+  "deep crouch by hand (outside knee limit) | drag chest": {
+   "pinned_moved_mm": {
+    "hand_R": 0.0029739673116454366,
+    "hand_L": 0.002958997081574359,
+    "foot_L": 0.6870508674158168,
+    "foot_R": 0.6870311172903396,
+    "head": 0.3340293006146955
+   },
+   "worst": 0.6870508674158168,
+   "worst_first_frame": 0.023509428417559194,
+   "dragged_moved_mm": 1.7985870961811352,
+   "dragged_wanted_mm": 79.99999999983051,
+   "fk_vs_rig_at_press_mm": 970.6432335553388
+  }
+ }
+}

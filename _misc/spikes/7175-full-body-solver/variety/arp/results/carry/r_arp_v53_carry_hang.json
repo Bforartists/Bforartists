@@ -1,0 +1,219 @@
+{
+ "kind": "arp",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "carry": "hang",
+  "tag": "carry_hang"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v5_3/code"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "carry": [
+  {
+   "case": "C1 hips sideways 300, L hand pinned",
+   "carry": "hang",
+   "chest_tilt_deg": 46.0,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 36.6,
+    "L_upper": 59.4
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": 148.5,
+    "L": -0.1
+   },
+   "hand_moved_mm": {
+    "R": 158.5,
+    "L": 0.5
+   },
+   "slip_max": 0.55,
+   "slip_release": 0.54,
+   "miss": 141.29,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.39,
+   "step_ms": {
+    "median": 18.173,
+    "p95": 24.04,
+    "max": 31.374,
+    "n": 35
+   },
+   "lag": {
+    "median": 40.637,
+    "p95": 55.202,
+    "max": 66.096,
+    "n": 40
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  },
+  {
+   "case": "C2 crouch: hips down 300, feet pinned",
+   "carry": "hang",
+   "chest_tilt_deg": 0.0,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -242.9,
+    "L": -242.9
+   },
+   "hand_moved_mm": {
+    "R": 244.5,
+    "L": 244.5
+   },
+   "slip_max": 0.52,
+   "slip_release": 0.52,
+   "miss": 61.18,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.0,
+   "step_ms": {
+    "median": 15.435,
+    "p95": 27.458,
+    "max": 31.244,
+    "n": 36
+   },
+   "lag": {
+    "median": 28.892,
+    "p95": 65.705,
+    "max": 72.129,
+    "n": 40
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  },
+  {
+   "case": "C3 chest forward-down 250, feet pinned",
+   "carry": "hang",
+   "chest_tilt_deg": 0.0,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -112.4,
+    "L": -112.4
+   },
+   "hand_moved_mm": {
+    "R": 266.0,
+    "L": 266.0
+   },
+   "slip_max": 0.27,
+   "slip_release": 0.01,
+   "miss": 11.75,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.0,
+   "step_ms": {
+    "median": 12.821,
+    "p95": 15.287,
+    "max": 17.144,
+    "n": 40
+   },
+   "lag": {
+    "median": 21.787,
+    "p95": 26.598,
+    "max": 30.438,
+    "n": 40
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  },
+  {
+   "case": "C4 hips arc (rotate-like), feet pinned",
+   "carry": "hang",
+   "chest_tilt_deg": 0.0,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -48.1,
+    "L": -48.1
+   },
+   "hand_moved_mm": {
+    "R": 126.4,
+    "L": 126.4
+   },
+   "slip_max": 0.3,
+   "slip_release": 0.01,
+   "miss": 1.94,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.0,
+   "step_ms": {
+    "median": 14.057,
+    "p95": 16.697,
+    "max": 18.49,
+    "n": 119
+   },
+   "lag": {
+    "median": 25.267,
+    "p95": 32.844,
+    "max": 34.808,
+    "n": 120
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  },
+  {
+   "case": "C5 chest arc sideways, hips+feet pinned",
+   "carry": "hang",
+   "chest_tilt_deg": 0.0,
+   "free_arm_vs_chest_deg": {
+    "R_upper": 0.0,
+    "L_upper": 0.0
+   },
+   "head_vs_chest_deg": 0.0,
+   "hand_height_mm": {
+    "R": -0.1,
+    "L": -0.6
+   },
+   "hand_moved_mm": {
+    "R": 1.5,
+    "L": 1.6
+   },
+   "slip_max": 1.09,
+   "slip_release": 1.09,
+   "miss": 125.08,
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max": 0.0,
+   "lim": 0.0,
+   "twitch": 0.0,
+   "step_ms": {
+    "median": 9.401,
+    "p95": 13.19,
+    "max": 13.818,
+    "n": 120
+   },
+   "lag": {
+    "median": 9.531,
+    "p95": 21.511,
+    "max": 25.413,
+    "n": 120
+   },
+   "back_at_press_mm": 0.0,
+   "back_pops": 0
+  }
+ ],
+ "seconds": {
+  "carry": 14.3
+ }
+}

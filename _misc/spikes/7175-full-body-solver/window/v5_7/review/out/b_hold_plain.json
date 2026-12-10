@@ -1,0 +1,521 @@
+{
+ "kind": "plain",
+ "code": "<work>/window/v5_7/code",
+ "rot90": false,
+ "cases": {
+  "H1 animation alone": {
+   "slide_in_range_max_mm": 301.337,
+   "jump_start_mm": 5.3,
+   "jump_end_mm": 11.3,
+   "steps_after_end_mm": [
+    11.3,
+    8.5,
+    5.3,
+    1.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    11.3,
+    8.5,
+    5.3
+   ],
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     20.2,
+     20.2
+    ],
+    "R": [
+     20.2,
+     20.2
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 21.9
+  },
+  "H1 bake (puppet solve)": {
+   "slide_in_range_max_mm": 0.02,
+   "jump_start_mm": 5.2,
+   "jump_end_mm": 11.5,
+   "steps_after_end_mm": [
+    11.5,
+    8.9,
+    5.8,
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    11.3,
+    8.5,
+    5.3
+   ],
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     20.2,
+     182.7
+    ],
+    "R": [
+     20.2,
+     182.7
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 20.2,
+   "keys": 1994
+  },
+  "H1 holders ramp 0": {
+   "slide_in_range_max_mm": 0.033,
+   "jump_start_mm": 5.3,
+   "jump_end_mm": 312.6,
+   "steps_after_end_mm": [
+    312.6,
+    8.5,
+    5.3,
+    1.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    11.3,
+    8.5,
+    5.3
+   ],
+   "in_range_diff_to_puppet_solve_all_mm": 475.2,
+   "in_range_diff_mid_joints_mm": 475.2,
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     20.2,
+     131.3
+    ],
+    "R": [
+     20.2,
+     131.3
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 24.9,
+   "keys": 22,
+   "used": {
+    "mixamorig:LeftFoot": "HOLDER",
+    "mixamorig:RightFoot": "HOLDER"
+   },
+   "messages": [
+    "LeftFoot: holder PuppetHold_mixamorig_LeftFoot: IK constraint 'Puppet Hold' on mixamorig:LeftLeg (chain of 2), target PuppetHold_mixamorig_LeftFoot",
+    "RightFoot: holder PuppetHold_mixamorig_RightFoot: IK constraint 'Puppet Hold' on mixamorig:RightLeg (chain of 2), target PuppetHold_mixamorig_RightFoot"
+   ],
+   "sidebar_60": [
+    "LeftFoot: holder PuppetHold_mixamorig_LeftFoot: IK constrain",
+    "RightFoot: holder PuppetHold_mixamorig_RightFoot: IK constra"
+   ]
+  },
+  "H1 remove after ramp 0": {
+   "removed": {
+    "constraints": 2,
+    "empties": 2,
+    "curves": 2
+   },
+   "leftover": {
+    "constraints": [],
+    "fcurves": [],
+    "drivers": [],
+    "objects": [],
+    "collections": [],
+    "orphan_actions": [],
+    "record": false
+   },
+   "curves_differing": 0
+  },
+  "H1 holders ramp 4": {
+   "slide_in_range_max_mm": 0.032,
+   "jump_start_mm": 5.3,
+   "jump_end_mm": 62.5,
+   "steps_after_end_mm": [
+    62.5,
+    65.9,
+    67.4,
+    66.8,
+    65.6,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    11.3,
+    8.5,
+    5.3
+   ],
+   "in_range_diff_to_puppet_solve_all_mm": 197.3,
+   "in_range_diff_mid_joints_mm": 150.4,
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     20.2,
+     131.3
+    ],
+    "R": [
+     20.2,
+     131.3
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 24.9,
+   "keys": 22,
+   "used": {
+    "mixamorig:LeftFoot": "HOLDER",
+    "mixamorig:RightFoot": "HOLDER"
+   },
+   "messages": [
+    "LeftFoot: holder PuppetHold_mixamorig_LeftFoot: IK constraint 'Puppet Hold' on mixamorig:LeftLeg (chain of 2), target PuppetHold_mixamorig_LeftFoot",
+    "RightFoot: holder PuppetHold_mixamorig_RightFoot: IK constraint 'Puppet Hold' on mixamorig:RightLeg (chain of 2), target PuppetHold_mixamorig_RightFoot"
+   ],
+   "sidebar_60": [
+    "LeftFoot: holder PuppetHold_mixamorig_LeftFoot: IK constrain",
+    "RightFoot: holder PuppetHold_mixamorig_RightFoot: IK constra"
+   ]
+  },
+  "H1 remove after ramp 4": {
+   "removed": {
+    "constraints": 2,
+    "empties": 2,
+    "curves": 2
+   },
+   "leftover": {
+    "constraints": [],
+    "fcurves": [],
+    "drivers": [],
+    "objects": [],
+    "collections": [],
+    "orphan_actions": [],
+    "record": false
+   },
+   "curves_differing": 0
+  },
+  "H1 holders ramp 8": {
+   "slide_in_range_max_mm": 0.032,
+   "jump_start_mm": 5.3,
+   "jump_end_mm": 34.7,
+   "steps_after_end_mm": [
+    34.7,
+    36.6,
+    37.4,
+    37.1,
+    36.5,
+    36.5,
+    36.5,
+    36.5,
+    36.5
+   ],
+   "anim_alone_steps_at_end_mm": [
+    11.3,
+    8.5,
+    5.3
+   ],
+   "in_range_diff_to_puppet_solve_all_mm": 197.3,
+   "in_range_diff_mid_joints_mm": 150.4,
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     20.2,
+     131.3
+    ],
+    "R": [
+     20.2,
+     131.3
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 24.9,
+   "keys": 22,
+   "used": {
+    "mixamorig:LeftFoot": "HOLDER",
+    "mixamorig:RightFoot": "HOLDER"
+   },
+   "messages": [
+    "LeftFoot: holder PuppetHold_mixamorig_LeftFoot: IK constraint 'Puppet Hold' on mixamorig:LeftLeg (chain of 2), target PuppetHold_mixamorig_LeftFoot",
+    "RightFoot: holder PuppetHold_mixamorig_RightFoot: IK constraint 'Puppet Hold' on mixamorig:RightLeg (chain of 2), target PuppetHold_mixamorig_RightFoot"
+   ],
+   "sidebar_60": [
+    "LeftFoot: holder PuppetHold_mixamorig_LeftFoot: IK constrain",
+    "RightFoot: holder PuppetHold_mixamorig_RightFoot: IK constra"
+   ]
+  },
+  "H1 remove after ramp 8": {
+   "removed": {
+    "constraints": 2,
+    "empties": 2,
+    "curves": 2
+   },
+   "leftover": {
+    "constraints": [],
+    "fcurves": [],
+    "drivers": [],
+    "objects": [],
+    "collections": [],
+    "orphan_actions": [],
+    "record": false
+   },
+   "curves_differing": 0
+  },
+  "H1 prototype: FK keyed at range ends from the solve + holders (ramp 0)": {
+   "slide_in_range_max_mm": 0.002,
+   "jump_start_mm": 5.3,
+   "jump_end_mm": 11.7,
+   "steps_after_end_mm": [
+    11.7,
+    8.9,
+    5.7,
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    11.3,
+    8.5,
+    5.3
+   ],
+   "in_range_diff_to_puppet_solve_all_mm": 13.1,
+   "in_range_diff_mid_joints_mm": 11.2,
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     20.2,
+     182.7
+    ],
+    "R": [
+     20.2,
+     182.7
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 24.2,
+   "keys": 242,
+   "bake_frames": [
+    3,
+    20
+   ]
+  },
+  "H1 prototype + ramp 4": {
+   "slide_in_range_max_mm": 0.002,
+   "jump_start_mm": 5.3,
+   "jump_end_mm": 2.3,
+   "steps_after_end_mm": [
+    2.3,
+    5.9,
+    7.5,
+    6.8,
+    5.6,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    11.3,
+    8.5,
+    5.3
+   ],
+   "in_range_diff_to_puppet_solve_all_mm": 343.6,
+   "in_range_diff_mid_joints_mm": 335.8,
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     20.2,
+     184.7
+    ],
+    "R": [
+     20.2,
+     184.7
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 24.2,
+   "keys": 242
+  },
+  "H1 Auto": {
+   "used": {
+    "mixamorig:LeftFoot": "HOLDER",
+    "mixamorig:RightFoot": "HOLDER"
+   },
+   "messages": [
+    "LeftFoot: holder PuppetHold_mixamorig_LeftFoot: IK constraint 'Puppet Hold' on mixamorig:LeftLeg (chain of 2), target PuppetHold_mixamorig_LeftFoot",
+    "RightFoot: holder PuppetHold_mixamorig_RightFoot: IK constraint 'Puppet Hold' on mixamorig:RightLeg (chain of 2), target PuppetHold_mixamorig_RightFoot"
+   ],
+   "sidebar_60": [
+    "LeftFoot: holder PuppetHold_mixamorig_LeftFoot: IK constrain",
+    "RightFoot: holder PuppetHold_mixamorig_RightFoot: IK constra",
+    "holders added: Empties named PuppetHold_* in the collection "
+   ],
+   "lost_chars": [
+    87,
+    91,
+    115
+   ]
+  },
+  "H3 loc+rot pins -> holders": {
+   "slide_in_range_max_mm": 0.032,
+   "jump_start_mm": 5.3,
+   "jump_end_mm": 312.6,
+   "steps_after_end_mm": [
+    312.6,
+    8.5,
+    5.3,
+    1.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": null,
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     20.2,
+     131.3
+    ],
+    "R": [
+     20.2,
+     131.3
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 24.9,
+   "rot_error_in_range_deg": {
+    "mixamorig:LeftFoot": 0.0,
+    "mixamorig:RightFoot": 0.0
+   },
+   "added": [
+    [
+     "mixamorig:LeftFoot",
+     "mixamorig:LeftLeg",
+     2,
+     "PuppetHold_mixamorig_LeftFoot"
+    ],
+    [
+     "mixamorig:RightFoot",
+     "mixamorig:RightLeg",
+     2,
+     "PuppetHold_mixamorig_RightFoot"
+    ]
+   ],
+   "skipped": []
+  },
+  "H3b rotation-only pins -> holders": {
+   "rot_error_in_range_deg": {
+    "mixamorig:LeftFoot": 0.0,
+    "mixamorig:RightFoot": 0.0
+   },
+   "added": [
+    [
+     "mixamorig:LeftFoot",
+     "mixamorig:LeftLeg",
+     2,
+     "PuppetHold_mixamorig_LeftFoot"
+    ],
+    [
+     "mixamorig:RightFoot",
+     "mixamorig:RightLeg",
+     2,
+     "PuppetHold_mixamorig_RightFoot"
+    ]
+   ],
+   "skipped": [],
+   "messages": [
+    "LeftFoot: holder PuppetHold_mixamorig_LeftFoot: IK constraint 'Puppet Hold' on mixamorig:LeftLeg (chain of 2), target PuppetHold_mixamorig_LeftFoot",
+    "RightFoot: holder PuppetHold_mixamorig_RightFoot: IK constraint 'Puppet Hold' on mixamorig:RightLeg (chain of 2), target PuppetHold_mixamorig_RightFoot"
+   ]
+  },
+  "H4 lock-only joint": {
+   "holders": {
+    "used": {
+     "mixamorig:LeftLeg": [
+      "none",
+      "LeftLeg: no holder: only locks: a lock cannot be held by a target"
+     ]
+    },
+    "leftover": {
+     "constraints": [],
+     "fcurves": [],
+     "drivers": [],
+     "objects": [],
+     "collections": [
+      "Puppet Holders"
+     ],
+     "orphan_actions": [],
+     "record": true
+    }
+   },
+   "auto": {
+    "used": {
+     "mixamorig:LeftLeg": [
+      "BAKE",
+      "LeftLeg: baked (18 frames, step 1)"
+     ]
+    },
+    "bake_frames": 18
+   }
+  },
+  "H5 two pins on one chain": {
+   "pins": [
+    "mixamorig:LeftHand",
+    "mixamorig:LeftForeArm"
+   ],
+   "slide_before": {
+    "mixamorig:LeftHand": 200.9,
+    "mixamorig:LeftForeArm": 200.9
+   },
+   "slide_after": {
+    "mixamorig:LeftHand": 0.03,
+    "mixamorig:LeftForeArm": 0.04
+   },
+   "added": [
+    [
+     "mixamorig:LeftHand",
+     "mixamorig:LeftForeArm",
+     1,
+     "PuppetHold_mixamorig_LeftHand"
+    ],
+    [
+     "mixamorig:LeftForeArm",
+     "mixamorig:LeftArm",
+     2,
+     "PuppetHold_mixamorig_LeftForeArm"
+    ]
+   ],
+   "skipped": []
+  }
+ }
+}

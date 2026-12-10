@@ -1,0 +1,426 @@
+{
+ "kind": "rigify",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "code": "<work>/kit/v5_2/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "641c504838fe98a0",
+ "path": [
+  {
+   "case": "hand | 0 pins | in reach",
+   "routes": {
+    "straight": {
+     "before_release_joints_mm": 0.0,
+     "before_release_mesh_mm": 0.0,
+     "after_release_mesh_mm": 0.0,
+     "miss_mm": 1.95,
+     "moves": 40,
+     "pops": 0,
+     "last_move_ms": 19.1
+    },
+    "one jump": {
+     "before_release_joints_mm": 0.045,
+     "before_release_mesh_mm": 0.109,
+     "after_release_mesh_mm": 0.01,
+     "miss_mm": 1.95,
+     "moves": 1,
+     "pops": 0,
+     "last_move_ms": 127.7
+    },
+    "via out of reach": {
+     "before_release_joints_mm": 0.165,
+     "before_release_mesh_mm": 0.274,
+     "after_release_mesh_mm": 0.066,
+     "miss_mm": 1.95,
+     "moves": 60,
+     "pops": 0,
+     "last_move_ms": 60.3
+    },
+    "via other side": {
+     "before_release_joints_mm": 0.046,
+     "before_release_mesh_mm": 0.109,
+     "after_release_mesh_mm": 0.009,
+     "miss_mm": 1.95,
+     "moves": 60,
+     "pops": 0,
+     "last_move_ms": 50.7
+    },
+    "random walk then": {
+     "before_release_joints_mm": 0.076,
+     "before_release_mesh_mm": 0.181,
+     "after_release_mesh_mm": 0.062,
+     "miss_mm": 1.95,
+     "moves": 180,
+     "pops": 3,
+     "last_move_ms": 26.8
+    },
+    "straight 400 moves": {
+     "before_release_joints_mm": 0.116,
+     "before_release_mesh_mm": 0.275,
+     "after_release_mesh_mm": 0.014,
+     "miss_mm": 1.95,
+     "moves": 400,
+     "pops": 0,
+     "last_move_ms": 16.2
+    }
+   }
+  },
+  {
+   "case": "hand | 0 pins | far",
+   "routes": {
+    "straight": {
+     "before_release_joints_mm": 0.0,
+     "before_release_mesh_mm": 0.0,
+     "after_release_mesh_mm": 0.0,
+     "miss_mm": 10.53,
+     "moves": 40,
+     "pops": 0,
+     "last_move_ms": 29.2
+    },
+    "one jump": {
+     "before_release_joints_mm": 3.141,
+     "before_release_mesh_mm": 3.966,
+     "after_release_mesh_mm": 3.967,
+     "miss_mm": 10.67,
+     "moves": 1,
+     "pops": 0,
+     "last_move_ms": 345.3
+    },
+    "via out of reach": {
+     "before_release_joints_mm": 4.856,
+     "before_release_mesh_mm": 6.887,
+     "after_release_mesh_mm": 6.888,
+     "miss_mm": 10.51,
+     "moves": 60,
+     "pops": 0,
+     "last_move_ms": 48.9
+    },
+    "via other side": {
+     "before_release_joints_mm": 12.173,
+     "before_release_mesh_mm": 17.08,
+     "after_release_mesh_mm": 17.078,
+     "miss_mm": 10.58,
+     "moves": 60,
+     "pops": 0,
+     "last_move_ms": 89.0
+    },
+    "random walk then": {
+     "before_release_joints_mm": 3.741,
+     "before_release_mesh_mm": 5.144,
+     "after_release_mesh_mm": 5.147,
+     "miss_mm": 10.56,
+     "moves": 180,
+     "pops": 4,
+     "last_move_ms": 50.3
+    },
+    "straight 400 moves": {
+     "before_release_joints_mm": 0.16,
+     "before_release_mesh_mm": 0.17,
+     "after_release_mesh_mm": 0.14,
+     "miss_mm": 10.53,
+     "moves": 400,
+     "pops": 0,
+     "last_move_ms": 26.6
+    }
+   }
+  },
+  {
+   "case": "hand | hips | in reach",
+   "routes": {
+    "straight": {
+     "before_release_joints_mm": 0.0,
+     "before_release_mesh_mm": 0.0,
+     "after_release_mesh_mm": 0.0,
+     "miss_mm": 4.32,
+     "moves": 40,
+     "pops": 0,
+     "last_move_ms": 24.2
+    },
+    "one jump": {
+     "before_release_joints_mm": 5.823,
+     "before_release_mesh_mm": 5.791,
+     "after_release_mesh_mm": 5.791,
+     "miss_mm": 4.84,
+     "moves": 1,
+     "pops": 0,
+     "last_move_ms": 140.9
+    },
+    "via out of reach": {
+     "before_release_joints_mm": 4.421,
+     "before_release_mesh_mm": 5.923,
+     "after_release_mesh_mm": 5.923,
+     "miss_mm": 4.04,
+     "moves": 60,
+     "pops": 0,
+     "last_move_ms": 54.7
+    },
+    "via other side": {
+     "before_release_joints_mm": 5.271,
+     "before_release_mesh_mm": 5.3,
+     "after_release_mesh_mm": 5.3,
+     "miss_mm": 4.77,
+     "moves": 60,
+     "pops": 0,
+     "last_move_ms": 64.2
+    },
+    "random walk then": {
+     "before_release_joints_mm": 1.808,
+     "before_release_mesh_mm": 1.825,
+     "after_release_mesh_mm": 1.825,
+     "miss_mm": 4.47,
+     "moves": 180,
+     "pops": 0,
+     "last_move_ms": 43.2
+    },
+    "straight 400 moves": {
+     "before_release_joints_mm": 1.992,
+     "before_release_mesh_mm": 1.976,
+     "after_release_mesh_mm": 1.975,
+     "miss_mm": 4.17,
+     "moves": 400,
+     "pops": 0,
+     "last_move_ms": 21.5
+    }
+   }
+  },
+  {
+   "case": "hand | hips | edge",
+   "routes": {
+    "straight": {
+     "before_release_joints_mm": 0.0,
+     "before_release_mesh_mm": 0.0,
+     "after_release_mesh_mm": 0.0,
+     "miss_mm": 49.04,
+     "moves": 40,
+     "pops": 0,
+     "last_move_ms": 25.5
+    },
+    "one jump": {
+     "before_release_joints_mm": 3.132,
+     "before_release_mesh_mm": 3.36,
+     "after_release_mesh_mm": 3.359,
+     "miss_mm": 49.49,
+     "moves": 1,
+     "pops": 0,
+     "last_move_ms": 242.5
+    },
+    "via out of reach": {
+     "before_release_joints_mm": 14.651,
+     "before_release_mesh_mm": 17.019,
+     "after_release_mesh_mm": 17.018,
+     "miss_mm": 48.27,
+     "moves": 60,
+     "pops": 0,
+     "last_move_ms": 75.7
+    },
+    "via other side": {
+     "before_release_joints_mm": 12.465,
+     "before_release_mesh_mm": 13.261,
+     "after_release_mesh_mm": 13.26,
+     "miss_mm": 47.94,
+     "moves": 60,
+     "pops": 0,
+     "last_move_ms": 104.2
+    },
+    "random walk then": {
+     "before_release_joints_mm": 6.578,
+     "before_release_mesh_mm": 6.957,
+     "after_release_mesh_mm": 6.955,
+     "miss_mm": 48.6,
+     "moves": 180,
+     "pops": 0,
+     "last_move_ms": 67.0
+    },
+    "straight 400 moves": {
+     "before_release_joints_mm": 0.371,
+     "before_release_mesh_mm": 0.393,
+     "after_release_mesh_mm": 0.387,
+     "miss_mm": 48.68,
+     "moves": 400,
+     "pops": 0,
+     "last_move_ms": 24.9
+    }
+   }
+  },
+  {
+   "case": "hand | hips | far",
+   "routes": {
+    "straight": {
+     "before_release_joints_mm": 0.0,
+     "before_release_mesh_mm": 0.0,
+     "after_release_mesh_mm": 0.0,
+     "miss_mm": 225.17,
+     "moves": 40,
+     "pops": 0,
+     "last_move_ms": 32.3
+    },
+    "one jump": {
+     "before_release_joints_mm": 16.846,
+     "before_release_mesh_mm": 18.394,
+     "after_release_mesh_mm": 18.393,
+     "miss_mm": 224.87,
+     "moves": 1,
+     "pops": 0,
+     "last_move_ms": 496.9
+    },
+    "via out of reach": {
+     "before_release_joints_mm": 56.813,
+     "before_release_mesh_mm": 60.385,
+     "after_release_mesh_mm": 60.385,
+     "miss_mm": 224.71,
+     "moves": 60,
+     "pops": 0,
+     "last_move_ms": 36.7
+    },
+    "via other side": {
+     "before_release_joints_mm": 61.971,
+     "before_release_mesh_mm": 64.413,
+     "after_release_mesh_mm": 64.414,
+     "miss_mm": 226.47,
+     "moves": 60,
+     "pops": 0,
+     "last_move_ms": 71.7
+    },
+    "random walk then": {
+     "before_release_joints_mm": 7.743,
+     "before_release_mesh_mm": 7.955,
+     "after_release_mesh_mm": 7.954,
+     "miss_mm": 224.3,
+     "moves": 180,
+     "pops": 2,
+     "last_move_ms": 49.7
+    },
+    "straight 400 moves": {
+     "before_release_joints_mm": 11.819,
+     "before_release_mesh_mm": 14.252,
+     "after_release_mesh_mm": 14.254,
+     "miss_mm": 224.13,
+     "moves": 400,
+     "pops": 0,
+     "last_move_ms": 33.0
+    }
+   }
+  },
+  {
+   "case": "hips | feet | far",
+   "routes": {
+    "straight": {
+     "before_release_joints_mm": 0.0,
+     "before_release_mesh_mm": 0.0,
+     "after_release_mesh_mm": 0.0,
+     "miss_mm": 137.78,
+     "moves": 40,
+     "pops": 0,
+     "last_move_ms": 12.0
+    },
+    "one jump": {
+     "before_release_joints_mm": 9.084,
+     "before_release_mesh_mm": 9.964,
+     "after_release_mesh_mm": 9.96,
+     "miss_mm": 146.45,
+     "moves": 1,
+     "pops": 0,
+     "last_move_ms": 192.6
+    },
+    "via out of reach": {
+     "before_release_joints_mm": 132.524,
+     "before_release_mesh_mm": 138.052,
+     "after_release_mesh_mm": 138.05,
+     "miss_mm": 142.06,
+     "moves": 60,
+     "pops": 1,
+     "last_move_ms": 21.2
+    },
+    "via other side": {
+     "before_release_joints_mm": 62.276,
+     "before_release_mesh_mm": 69.122,
+     "after_release_mesh_mm": 69.122,
+     "miss_mm": 139.27,
+     "moves": 60,
+     "pops": 0,
+     "last_move_ms": 17.9
+    },
+    "random walk then": {
+     "before_release_joints_mm": 39.743,
+     "before_release_mesh_mm": 42.316,
+     "after_release_mesh_mm": 42.318,
+     "miss_mm": 147.37,
+     "moves": 180,
+     "pops": 2,
+     "last_move_ms": 21.4
+    },
+    "straight 400 moves": {
+     "before_release_joints_mm": 9.798,
+     "before_release_mesh_mm": 10.545,
+     "after_release_mesh_mm": 10.546,
+     "miss_mm": 128.13,
+     "moves": 400,
+     "pops": 0,
+     "last_move_ms": 12.1
+    }
+   }
+  },
+  {
+   "case": "chest | feet | in reach",
+   "routes": {
+    "straight": {
+     "before_release_joints_mm": 0.0,
+     "before_release_mesh_mm": 0.0,
+     "after_release_mesh_mm": 0.0,
+     "miss_mm": 6.53,
+     "moves": 40,
+     "pops": 0,
+     "last_move_ms": 12.8
+    },
+    "one jump": {
+     "before_release_joints_mm": 0.259,
+     "before_release_mesh_mm": 0.27,
+     "after_release_mesh_mm": 0.038,
+     "miss_mm": 6.53,
+     "moves": 1,
+     "pops": 0,
+     "last_move_ms": 71.0
+    },
+    "via out of reach": {
+     "before_release_joints_mm": 122.128,
+     "before_release_mesh_mm": 125.693,
+     "after_release_mesh_mm": 125.71,
+     "miss_mm": 39.71,
+     "moves": 60,
+     "pops": 0,
+     "last_move_ms": 17.9
+    },
+    "via other side": {
+     "before_release_joints_mm": 0.128,
+     "before_release_mesh_mm": 0.133,
+     "after_release_mesh_mm": 0.079,
+     "miss_mm": 6.53,
+     "moves": 60,
+     "pops": 0,
+     "last_move_ms": 29.0
+    },
+    "random walk then": {
+     "before_release_joints_mm": 122.048,
+     "before_release_mesh_mm": 125.605,
+     "after_release_mesh_mm": 125.618,
+     "miss_mm": 39.59,
+     "moves": 180,
+     "pops": 0,
+     "last_move_ms": 19.5
+    },
+    "straight 400 moves": {
+     "before_release_joints_mm": 0.044,
+     "before_release_mesh_mm": 0.045,
+     "after_release_mesh_mm": 0.009,
+     "miss_mm": 6.53,
+     "moves": 400,
+     "pops": 0,
+     "last_move_ms": 12.9
+    }
+   }
+  }
+ ],
+ "seconds": {
+  "path": 130.9
+ }
+}

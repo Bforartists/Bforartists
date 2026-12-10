@@ -1,0 +1,100 @@
+{
+ "name": "quadruped",
+ "launch": "<work>/variety/quadruped/launch.json",
+ "code": "<work>/window/v5_5/code",
+ "keys": [
+  "armature",
+  "blend",
+  "map",
+  "notes"
+ ],
+ "map": "<work>/variety/quadruped/maps/dog_plain.json",
+ "armature": "PLAIN QUADRUPED",
+ "fk_start": false,
+ "default_pins_key": null,
+ "notes_chars": 1003,
+ "sidebar_lines": 28,
+ "sidebar_chars_shown": 976,
+ "sidebar_longest_line": 38,
+ "sidebar_words_lost": 0,
+ "overlay_lines_total": 10,
+ "overlay_lines_shown": 7,
+ "map_pins_default": [
+  "pawHL",
+  "pawHR",
+  "pawFL",
+  "pawFR"
+ ],
+ "map_pins_parts": {
+  "pawHL": [
+   "hpaw_L",
+   "hpaw_end_L"
+  ],
+  "pawHR": [
+   "hpaw_R",
+   "hpaw_end_R"
+  ],
+  "pawFL": [
+   "fpaw_L",
+   "fpaw_end_L"
+  ],
+  "pawFR": [
+   "fpaw_R",
+   "fpaw_end_R"
+  ]
+ },
+ "armatures": [
+  "PLAIN QUADRUPED"
+ ],
+ "libraries": [],
+ "prepare": "ok (window_setup.prepare)",
+ "prepare_info": {
+  "tool": true,
+  "kind": "custom",
+  "armature": "PLAIN QUADRUPED",
+  "mode_now": "POSE",
+  "map": "<work>/variety/quadruped/maps/dog_plain.json",
+  "joints": 36
+ },
+ "joints": 36,
+ "pins_at_start": [],
+ "mode": "POSE",
+ "default_pins_forced": [
+  "fpaw_L",
+  "fpaw_R",
+  "fpaw_end_L",
+  "fpaw_end_R",
+  "hpaw_L",
+  "hpaw_R",
+  "hpaw_end_L",
+  "hpaw_end_R"
+ ],
+ "default_pins_vs_rig_mm": 0.0,
+ "drag": {
+  "joint": "head_end",
+  "direction": "up",
+  "moved_mm": 78.7891238595828,
+  "per_move_mm": [
+   6.6,
+   13.3,
+   19.9,
+   26.5,
+   33.1,
+   39.6,
+   46.2,
+   52.8,
+   59.3,
+   65.8,
+   72.3,
+   78.8
+  ],
+  "root_pinned_moved_mm": 0.01904610907944254,
+  "unfollowed": []
+ },
+ "undo": {
+  "pose_back_mm": 0.0,
+  "pins_after_undo": [
+   "hips"
+  ]
+ }
+}

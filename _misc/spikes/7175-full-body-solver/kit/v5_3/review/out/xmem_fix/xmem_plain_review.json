@@ -1,0 +1,57 @@
+[
+ {
+  "case": "hand_R hips pinned, released moving",
+  "pending_before_release": false,
+  "tight_before_release": false,
+  "release_moved_rig_mm": 3.6251227267483657,
+  "remembered_vs_rig_mm": 0.0005432642027089422,
+  "next_drag_from_memory": true,
+  "next_drag_first_tiny_move_jump_mm": 0.4995138983956898,
+  "jump_joint": "mixamorig:LeftHand",
+  "pin_on_dragged_joint_vs_rig_mm": 0.00014696333814229868
+ },
+ {
+  "case": "hand_R feet pinned, released after a jump",
+  "pending_before_release": true,
+  "tight_before_release": false,
+  "release_moved_rig_mm": 246.8890680056829,
+  "remembered_vs_rig_mm": 0.0004140843916300284,
+  "next_drag_from_memory": true,
+  "next_drag_first_tiny_move_jump_mm": 0.49950815121023495,
+  "jump_joint": "mixamorig:LeftHand.tip",
+  "pin_on_dragged_joint_vs_rig_mm": 0.0002077055140924438
+ },
+ {
+  "case": "head down, feet+hips pinned, released after a jump",
+  "pending_before_release": true,
+  "tight_before_release": false,
+  "release_moved_rig_mm": 60.91372003057437,
+  "remembered_vs_rig_mm": 0.000271437049886982,
+  "next_drag_from_memory": true,
+  "next_drag_first_tiny_move_jump_mm": 0.49960980567447877,
+  "jump_joint": "mixamorig:LeftHand.tip",
+  "pin_on_dragged_joint_vs_rig_mm": 0.00011471322088212472
+ },
+ {
+  "case": "hand around pinned elbow, released after a jump",
+  "pending_before_release": true,
+  "tight_before_release": false,
+  "release_moved_rig_mm": 46.79393398663296,
+  "remembered_vs_rig_mm": 0.004073056481179174,
+  "next_drag_from_memory": true,
+  "next_drag_first_tiny_move_jump_mm": 0.4996168888263032,
+  "jump_joint": "mixamorig:LeftHand",
+  "pin_on_dragged_joint_vs_rig_mm": 6.587341126969661e-05
+ },
+ {
+  "case": "hips feet pinned, released moving",
+  "pending_before_release": false,
+  "tight_before_release": false,
+  "release_moved_rig_mm": 1.532493126935519,
+  "remembered_vs_rig_mm": 0.0027760363263474356,
+  "next_drag_from_memory": true,
+  "next_drag_first_tiny_move_jump_mm": 0.4994122700785797,
+  "jump_joint": "mixamorig:LeftHand",
+  "pin_on_dragged_joint_vs_rig_mm": 9.56960177704449e-05
+ }
+]

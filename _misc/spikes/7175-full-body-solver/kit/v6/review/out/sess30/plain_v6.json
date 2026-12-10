@@ -1,0 +1,505 @@
+{
+ "kind": "biped",
+ "code": "<work>/kit/v6/review/kit_v6_snapshot",
+ "rows": [
+  {
+   "k": 0,
+   "dragged": "mixamorig:HeadTop_End.tip",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:Spine2:both"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 0.0,
+   "miss_mm": 74.0,
+   "feet_drift_since_start_mm": 0.01,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 1,
+   "dragged": "mixamorig:RightForeArm",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 0.0,
+   "miss_mm": 1.7,
+   "feet_drift_since_start_mm": 0.02,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 2,
+   "dragged": "mixamorig:RightForeArm",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both"
+   ],
+   "toggled": [
+    "on",
+    "mixamorig:RightHand"
+   ],
+   "press_read_gap_mm": 0.0,
+   "miss_mm": 40.1,
+   "feet_drift_since_start_mm": 0.02,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 3,
+   "dragged": "mixamorig:LeftLeg",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 0.0,
+   "miss_mm": 120.7,
+   "feet_drift_since_start_mm": 1.21,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 4,
+   "dragged": "mixamorig:LeftLeg",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:Spine2:loc",
+    "mixamorig:Hips:both"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 0.0,
+   "miss_mm": 65.8,
+   "feet_drift_since_start_mm": 1.62,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 5,
+   "dragged": "mixamorig:Spine2",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:Head:loc"
+   ],
+   "toggled": [
+    "off",
+    "mixamorig:Head"
+   ],
+   "press_read_gap_mm": 0.0,
+   "miss_mm": 81.1,
+   "feet_drift_since_start_mm": 1.58,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 6,
+   "dragged": "mixamorig:HeadTop_End.tip",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:Spine2:both"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 0.0,
+   "miss_mm": 2.4,
+   "feet_drift_since_start_mm": 1.58,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 7,
+   "dragged": "mixamorig:HeadTop_End.tip",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:Hips:both",
+    "mixamorig:Head:both"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 0.0,
+   "miss_mm": 80.2,
+   "feet_drift_since_start_mm": 1.58,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 8,
+   "dragged": "mixamorig:LeftHand.tip",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:Hips:loc"
+   ],
+   "toggled": [
+    "off",
+    "mixamorig:Hips"
+   ],
+   "press_read_gap_mm": 0.023,
+   "miss_mm": 1.8,
+   "feet_drift_since_start_mm": 1.58,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 9,
+   "dragged": "mixamorig:RightForeArm",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:LeftHand:both"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 2.514,
+   "miss_mm": 99.8,
+   "feet_drift_since_start_mm": 1.59,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 10,
+   "dragged": "mixamorig:RightForeArm",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:LeftForeArm:loc",
+    "mixamorig:Spine2:loc"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 2.374,
+   "miss_mm": 13.8,
+   "feet_drift_since_start_mm": 1.58,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 11,
+   "dragged": "mixamorig:Spine2",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:LeftForeArm:both"
+   ],
+   "toggled": [
+    "off",
+    "mixamorig:LeftForeArm"
+   ],
+   "press_read_gap_mm": 0.992,
+   "miss_mm": 84.9,
+   "feet_drift_since_start_mm": 1.43,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 12,
+   "dragged": "mixamorig:LeftLeg",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:LeftHand:both",
+    "mixamorig:Hips:loc"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 1.328,
+   "miss_mm": 75.4,
+   "feet_drift_since_start_mm": 1.56,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 13,
+   "dragged": "mixamorig:HeadTop_End.tip",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:Head:loc"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 2.585,
+   "miss_mm": 70.8,
+   "feet_drift_since_start_mm": 1.56,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 14,
+   "dragged": "mixamorig:Hips",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both"
+   ],
+   "toggled": [
+    "on",
+    "mixamorig:LeftHand"
+   ],
+   "press_read_gap_mm": 0.006,
+   "miss_mm": 119.5,
+   "feet_drift_since_start_mm": 1.65,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 15,
+   "dragged": "mixamorig:RightForeArm",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 0.006,
+   "miss_mm": 0.4,
+   "feet_drift_since_start_mm": 1.65,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 16,
+   "dragged": "mixamorig:LeftHand.tip",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 0.01,
+   "miss_mm": 0.8,
+   "feet_drift_since_start_mm": 1.65,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 17,
+   "dragged": "mixamorig:RightHand.tip",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both"
+   ],
+   "toggled": [
+    "on",
+    "mixamorig:RightHand"
+   ],
+   "press_read_gap_mm": 0.01,
+   "miss_mm": 64.0,
+   "feet_drift_since_start_mm": 1.65,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 18,
+   "dragged": "mixamorig:RightForeArm",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:LeftForeArm:loc",
+    "mixamorig:Head:loc"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 0.005,
+   "miss_mm": 2.1,
+   "feet_drift_since_start_mm": 1.65,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 19,
+   "dragged": "mixamorig:Hips",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:RightHand:loc",
+    "mixamorig:LeftForeArm:both"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 0.006,
+   "miss_mm": 4.0,
+   "feet_drift_since_start_mm": 1.64,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 20,
+   "dragged": "mixamorig:LeftLeg",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:Head:both",
+    "mixamorig:RightHand:loc"
+   ],
+   "toggled": [
+    "off",
+    "mixamorig:Head"
+   ],
+   "press_read_gap_mm": 0.012,
+   "miss_mm": 122.8,
+   "feet_drift_since_start_mm": 2.72,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 21,
+   "dragged": "mixamorig:RightForeArm",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:Head:both",
+    "mixamorig:Spine2:loc"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 0.016,
+   "miss_mm": 5.2,
+   "feet_drift_since_start_mm": 2.72,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 22,
+   "dragged": "mixamorig:RightHand.tip",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:Spine2:both",
+    "mixamorig:Head:loc"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 0.005,
+   "miss_mm": 0.7,
+   "feet_drift_since_start_mm": 2.72,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 23,
+   "dragged": "mixamorig:Spine2",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:RightHand:both",
+    "mixamorig:Head:loc"
+   ],
+   "toggled": [
+    "off",
+    "mixamorig:RightHand"
+   ],
+   "press_read_gap_mm": 0.005,
+   "miss_mm": 127.2,
+   "feet_drift_since_start_mm": 2.85,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 24,
+   "dragged": "mixamorig:RightForeArm",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:LeftForeArm:loc",
+    "mixamorig:Head:loc"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 0.006,
+   "miss_mm": 27.9,
+   "feet_drift_since_start_mm": 2.84,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 25,
+   "dragged": "mixamorig:LeftHand.tip",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:Spine2:both"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 0.003,
+   "miss_mm": 28.4,
+   "feet_drift_since_start_mm": 2.84,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 26,
+   "dragged": "mixamorig:HeadTop_End.tip",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:LeftForeArm:both",
+    "mixamorig:LeftHand:loc"
+   ],
+   "toggled": [
+    "off",
+    "mixamorig:LeftForeArm"
+   ],
+   "press_read_gap_mm": 0.02,
+   "miss_mm": 1.9,
+   "feet_drift_since_start_mm": 2.84,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 27,
+   "dragged": "mixamorig:RightHand.tip",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:RightHand:loc"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 0.001,
+   "miss_mm": 118.5,
+   "feet_drift_since_start_mm": 2.84,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 28,
+   "dragged": "mixamorig:Hips",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:Spine2:loc",
+    "mixamorig:Head:both"
+   ],
+   "toggled": null,
+   "press_read_gap_mm": 0.001,
+   "miss_mm": 26.2,
+   "feet_drift_since_start_mm": 2.85,
+   "unfollowed": 0,
+   "keys": 0
+  },
+  {
+   "k": 29,
+   "dragged": "mixamorig:LeftHand.tip",
+   "pins": [
+    "mixamorig:LeftFoot:both",
+    "mixamorig:RightFoot:both",
+    "mixamorig:Hips:both"
+   ],
+   "toggled": [
+    "off",
+    "mixamorig:Hips"
+   ],
+   "press_read_gap_mm": 0.0,
+   "miss_mm": 0.9,
+   "feet_drift_since_start_mm": 2.85,
+   "unfollowed": 0,
+   "keys": 0
+  }
+ ],
+ "wound": {
+  "euler_max_deg_start": 0.0,
+  "euler_max_deg_end": 0.0,
+  "quat_norm_dev_end": 5.900859832763672e-06,
+  "quat_w_negative": [
+   "mixamorig:HeadTop_End"
+  ],
+  "scale_dev_end": 0.0
+ },
+ "read_gap_end_mm": 0.00039372986956281406,
+ "read_gap_max_mm": 2.585,
+ "feet_drift_max_mm": 2.85,
+ "keys": 0
+}

@@ -1,0 +1,194 @@
+{
+ "rows": [
+  {
+   "kind": "euler",
+   "interp": "BEZIER",
+   "control": "Ctrl_Hips_Free",
+   "frame": 13,
+   "after": {
+    "1": {
+     "mesh_mm_max_over_frames": 2226.6259544243717,
+     "worst_frame": 11,
+     "channel_change_max": 6.283185243606567,
+     "new_curves": 204,
+     "keys_added": 207,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.4959964752197266
+    },
+    "10": {
+     "mesh_mm_max_over_frames": 2226.6259544243717,
+     "worst_frame": 11,
+     "channel_change_max": 6.283185243606567,
+     "new_curves": 204,
+     "keys_added": 207,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.4959964752197266
+    },
+    "50": {
+     "mesh_mm_max_over_frames": 2226.625895225765,
+     "worst_frame": 11,
+     "channel_change_max": 6.283185243606567,
+     "new_curves": 204,
+     "keys_added": 207,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.4959964752197266
+    }
+   }
+  },
+  {
+   "kind": "quat",
+   "interp": "BEZIER",
+   "control": "Ctrl_Arm_FK_Left",
+   "frame": 13,
+   "after": {
+    "1": {
+     "mesh_mm_max_over_frames": 285.81577097855336,
+     "worst_frame": 14,
+     "channel_change_max": 0.4999999403953552,
+     "new_curves": 204,
+     "keys_added": 208,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    },
+    "10": {
+     "mesh_mm_max_over_frames": 285.81577097855336,
+     "worst_frame": 14,
+     "channel_change_max": 0.4999999403953552,
+     "new_curves": 204,
+     "keys_added": 208,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    },
+    "50": {
+     "mesh_mm_max_over_frames": 285.81577097855336,
+     "worst_frame": 14,
+     "channel_change_max": 0.4999999403953552,
+     "new_curves": 204,
+     "keys_added": 208,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    }
+   }
+  },
+  {
+   "kind": "axis",
+   "interp": "BEZIER",
+   "control": "Ctrl_Arm_FK_Left",
+   "frame": 13,
+   "after": {
+    "1": {
+     "mesh_mm_max_over_frames": 1212.754607770468,
+     "worst_frame": 15,
+     "channel_change_max": 1.6231682300567627,
+     "new_curves": 204,
+     "keys_added": 208,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    },
+    "10": {
+     "mesh_mm_max_over_frames": 1212.7549495848398,
+     "worst_frame": 15,
+     "channel_change_max": 1.6231682300567627,
+     "new_curves": 204,
+     "keys_added": 208,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    },
+    "50": {
+     "mesh_mm_max_over_frames": 1212.7549133085333,
+     "worst_frame": 15,
+     "channel_change_max": 1.6231682300567627,
+     "new_curves": 204,
+     "keys_added": 208,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    }
+   }
+  },
+  {
+   "kind": "quat",
+   "interp": "LINEAR",
+   "control": "Ctrl_Arm_FK_Left",
+   "frame": 13,
+   "after": {
+    "1": {
+     "mesh_mm_max_over_frames": 232.65578953750617,
+     "worst_frame": 15,
+     "channel_change_max": 0.4999999403953552,
+     "new_curves": 204,
+     "keys_added": 208,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    },
+    "10": {
+     "mesh_mm_max_over_frames": 232.65578953750617,
+     "worst_frame": 15,
+     "channel_change_max": 0.4999999403953552,
+     "new_curves": 204,
+     "keys_added": 208,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    },
+    "50": {
+     "mesh_mm_max_over_frames": 232.65578953750617,
+     "worst_frame": 15,
+     "channel_change_max": 0.4999999403953552,
+     "new_curves": 204,
+     "keys_added": 208,
+     "keys_removed": 0,
+     "existing_key_change_max": 1.333333969116211
+    }
+   }
+  },
+  {
+   "kind": "static",
+   "interp": null,
+   "control": null,
+   "frame": 13,
+   "after": {
+    "1": {
+     "mesh_mm_max_over_frames": 0.0005623090941939713,
+     "worst_frame": 1,
+     "channel_change_max": 1.1920928955078125e-07,
+     "new_curves": 207,
+     "keys_added": 207,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    },
+    "10": {
+     "mesh_mm_max_over_frames": 0.0007474384429445537,
+     "worst_frame": 1,
+     "channel_change_max": 8.717179298400879e-07,
+     "new_curves": 207,
+     "keys_added": 207,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    },
+    "50": {
+     "mesh_mm_max_over_frames": 0.0016561083781063324,
+     "worst_frame": 1,
+     "channel_change_max": 2.8014183044433594e-06,
+     "new_curves": 207,
+     "keys_added": 207,
+     "keys_removed": 0,
+     "existing_key_change_max": 0.0
+    }
+   }
+  }
+ ],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "mixamo__biped_light.blend",
+  "height_m": 1.8539999276399612,
+  "height_rig_m": 1.8539999276399612,
+  "code_dir": "<work>/puppet-round/v3_kit/code",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "rig_tests_py_sha256": "e7d1f66d36eee260e1b7678161eec6852367992a886fe534b3bc766357bb169a",
+  "map": "mixamo_best.json",
+  "map_sha256": "8fcf1e727bdd648721a6fff42e1f4c90fa302ef0ed3021adcc957ad2093b346c",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

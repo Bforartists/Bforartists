@@ -1,0 +1,514 @@
+{
+ "kind": "plain",
+ "code": "<work>/window/v5_7/review/code_patch/code",
+ "cases": {
+  "1 autokey semantics": {
+   "autokey_off_tracks": {},
+   "autokey_off_pins": [
+    "mixamorig:LeftFoot"
+   ],
+   "open": {
+    "mixamorig:LeftFoot": [
+     [
+      10,
+      null,
+      true,
+      false,
+      false,
+      false,
+      [
+       0.092,
+       0.016,
+       0.085
+      ]
+     ]
+    ]
+   },
+   "open_keys": [
+    [
+     9.0,
+     0.0
+    ],
+    [
+     10.0,
+     1.0
+    ]
+   ],
+   "closed": {
+    "mixamorig:LeftFoot": [
+     [
+      10,
+      20,
+      true,
+      false,
+      false,
+      false,
+      [
+       0.092,
+       0.016,
+       0.085
+      ]
+     ]
+    ]
+   },
+   "closed_keys": [
+    [
+     9.0,
+     0.0
+    ],
+    [
+     10.0,
+     1.0
+    ],
+    [
+     20.0,
+     1.0
+    ],
+    [
+     21.0,
+     0.0
+    ]
+   ],
+   "split_by_rot_at_15": {
+    "mixamorig:LeftFoot": [
+     [
+      10,
+      14,
+      true,
+      false,
+      false,
+      false,
+      [
+       0.092,
+       0.016,
+       0.085
+      ]
+     ],
+     [
+      15,
+      20,
+      true,
+      true,
+      false,
+      false,
+      [
+       0.092,
+       0.016,
+       0.085
+      ]
+     ]
+    ]
+   },
+   "split_keys": [
+    [
+     9.0,
+     0.0
+    ],
+    [
+     10.0,
+     1.0
+    ],
+    [
+     20.0,
+     1.0
+    ],
+    [
+     21.0,
+     0.0
+    ]
+   ],
+   "on_off_same_frame": null
+  },
+  "2 undo redo": {
+   "steps": 5,
+   "checks": 10,
+   "mismatches": 0,
+   "detail": []
+  },
+  "3 save + revert (same process)": {
+   "saved": "<work>/window/v5_7/review/out/merged_patch\\b_files\\ranges_plain.blend",
+   "tool_ready_after_revert": true,
+   "filepath_tracked": false,
+   "tracks_before": {
+    "mixamorig:LeftFoot": [
+     [
+      10,
+      20,
+      true,
+      false,
+      false,
+      false,
+      [
+       0.092,
+       0.016,
+       0.085
+      ]
+     ]
+    ],
+    "mixamorig:RightFoot": [
+     [
+      5,
+      null,
+      true,
+      false,
+      false,
+      false,
+      [
+       -0.092,
+       0.016,
+       0.085
+      ]
+     ]
+    ]
+   },
+   "tracks_after_revert": {
+    "mixamorig:LeftFoot": [
+     [
+      10,
+      20,
+      true,
+      false,
+      false,
+      false,
+      [
+       0.092,
+       0.016,
+       0.085
+      ]
+     ]
+    ],
+    "mixamorig:RightFoot": [
+     [
+      5,
+      null,
+      true,
+      false,
+      false,
+      false,
+      [
+       -0.092,
+       0.016,
+       0.085
+      ]
+     ]
+    ]
+   },
+   "equal": true,
+   "keys_after": [
+    [
+     9.0,
+     0.0
+    ],
+    [
+     10.0,
+     1.0
+    ],
+    [
+     20.0,
+     1.0
+    ],
+    [
+     21.0,
+     0.0
+    ]
+   ]
+  },
+  "4 keys edited by hand": {
+   "moved 10->6 and 20->24": {
+    "ranges": [
+     [
+      6,
+      24
+     ]
+    ],
+    "plants_vs_original_mm": [
+     0.0
+    ],
+    "keys_now": [
+     [
+      5.0,
+      0.0
+     ],
+     [
+      6.0,
+      1.0
+     ],
+     [
+      24.0,
+      1.0
+     ],
+     [
+      25.0,
+      0.0
+     ]
+    ]
+   },
+   "start key (1) deleted": {
+    "ranges": [
+     [
+      20,
+      20
+     ]
+    ],
+    "plants_vs_original_mm": [
+     0.0
+    ],
+    "keys_now": [
+     [
+      9.0,
+      0.0
+     ],
+     [
+      20.0,
+      1.0
+     ],
+     [
+      21.0,
+      0.0
+     ]
+    ]
+   },
+   "closing key (0) deleted": {
+    "ranges": [
+     [
+      10,
+      null
+     ]
+    ],
+    "plants_vs_original_mm": [
+     0.0
+    ],
+    "keys_now": [
+     [
+      9.0,
+      0.0
+     ],
+     [
+      10.0,
+      1.0
+     ],
+     [
+      20.0,
+      1.0
+     ]
+    ]
+   },
+   "second bar added 30-35": {
+    "ranges": [
+     [
+      10,
+      20
+     ],
+     [
+      30,
+      35
+     ]
+    ],
+    "plants_vs_original_mm": [
+     0.0,
+     0.0
+    ],
+    "keys_now": [
+     [
+      9.0,
+      0.0
+     ],
+     [
+      10.0,
+      1.0
+     ],
+     [
+      20.0,
+      1.0
+     ],
+     [
+      21.0,
+      0.0
+     ],
+     [
+      29.0,
+      0.0
+     ],
+     [
+      30.0,
+      1.0
+     ],
+     [
+      35.0,
+      1.0
+     ],
+     [
+      36.0,
+      0.0
+     ]
+    ]
+   },
+   "whole curve deleted": {
+    "tracks": {},
+    "pins_at_25": [],
+    "still_pinned_outside_old_range": false
+   }
+  },
+  "5 merged ranges": {
+   "two steps keys": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     10.0,
+     1.0
+    ],
+    [
+     11.0,
+     0.0
+    ],
+    [
+     19.0,
+     0.0
+    ],
+    [
+     20.0,
+     1.0
+    ],
+    [
+     30.0,
+     1.0
+    ],
+    [
+     31.0,
+     0.0
+    ]
+   ],
+   "plants A-B mm": 290.11442326009274,
+   "after joining the bars": {
+    "ranges": [
+     [
+      1,
+      30
+     ]
+    ],
+    "held_at_frame5_vs_plantA_mm": 290.11442326009274,
+    "vs_plantB_mm": 0.0
+   },
+   "split range, end nudged": {
+    "before": [
+     [
+      10,
+      14,
+      "loc",
+      ""
+     ],
+     [
+      15,
+      20,
+      "loc",
+      "rot"
+     ]
+    ],
+    "keys_before": [
+     [
+      9.0,
+      0.0
+     ],
+     [
+      10.0,
+      1.0
+     ],
+     [
+      20.0,
+      1.0
+     ],
+     [
+      21.0,
+      0.0
+     ]
+    ],
+    "after": [
+     [
+      10,
+      22,
+      "loc",
+      "rot"
+     ]
+    ]
+   }
+  },
+  "6 replant rule vs ranges": {
+   "frame 12": {
+    "pinned": true,
+    "held_vs_plant_mm": 0.0,
+    "foot_vs_plant_mm": 129.86909478899017
+   },
+   "frame 22": {
+    "pinned": false,
+    "held_vs_plant_mm": null,
+    "foot_vs_plant_mm": 301.33716836801614
+   },
+   "frame 5": {
+    "pinned": true,
+    "held_vs_plant_mm": 0.0,
+    "foot_vs_plant_mm": 0.0
+   },
+   "drag at 12 (inside range, foot slid by the animation)": {
+    "foot_first_move_mm": 129.86456382780085,
+    "foot_total_mm": 129.8636040714119,
+    "worst_joint_first_move_mm": 137.94933343988157,
+    "foot_after_vs_plant_mm": 0.011759486612592655
+   },
+   "hand edit at 5 (thigh turned 20 deg), then head drag": {
+    "foot_moved_by_edit_mm": 261.4071072542496,
+    "pin_replanted": false,
+    "held_vs_plant_mm": 0.0,
+    "foot_first_move_mm": 159.89357212421382,
+    "foot_after_vs_plant_mm": 0.03353834482334038
+   },
+   "timeless pin, same hand edit": {
+    "foot_first_move_mm": 0.0,
+    "replanted": false
+   }
+  },
+  "7 names": {
+   "foot\"q(6)": {
+    "write_keys_error": "TypeError('bpy_struct.keyframe_insert() property \"[\"puppet_pin_foot\"q\"]\" not found')",
+    "keys_of": null,
+    "read_keys_changed": [
+     "foot\"q"
+    ],
+    "tracks_after_read": {},
+    "data_paths_now": []
+   },
+   "foot\\b(6)": {
+    "write_keys_error": "TypeError('bpy_struct.keyframe_insert() property \"[\"puppet_pin_foot\\\\b\"]\" not found')",
+    "keys_of": null,
+    "read_keys_changed": [
+     "foot\\b"
+    ],
+    "tracks_after_read": {},
+    "data_paths_now": []
+   },
+   "xxxxxxxxxxxx(53)": {
+    "write_keys_error": "KeyError('the length of IDProperty names is limited to 63 characters')",
+    "keys_of": null,
+    "read_keys_changed": [
+     "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx"
+    ],
+    "tracks_after_read": {},
+    "data_paths_now": []
+   },
+   "yyyyyyyyyyyy(60)": {
+    "write_keys_error": "KeyError('the length of IDProperty names is limited to 63 characters')",
+    "keys_of": null,
+    "read_keys_changed": [
+     "yyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyyy"
+    ],
+    "tracks_after_read": {},
+    "data_paths_now": []
+   }
+  }
+ }
+}

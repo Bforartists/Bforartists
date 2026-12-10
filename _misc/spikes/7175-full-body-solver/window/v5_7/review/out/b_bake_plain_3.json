@@ -1,0 +1,330 @@
+{
+ "kind": "plain",
+ "code": "<work>/window/v5_7/code",
+ "cases": {
+  "S1 builder-like (feet 1-24, hips keyed)": {
+   "slide_before": {
+    "mixamorig:LeftFoot": 335.41,
+    "mixamorig:RightFoot": 335.41
+   },
+   "slide_after": {
+    "mixamorig:LeftFoot": 0.017,
+    "mixamorig:RightFoot": 0.021
+   },
+   "frames": 24,
+   "ms_per_frame": 82.5,
+   "ms_total": 2050,
+   "keys": 2640,
+   "controls": 11,
+   "key_types": {
+    "GENERATED": 2640
+   },
+   "end_jump_mm": {
+    "24": 0.0,
+    "25": 0.0
+   },
+   "anim_alone_jump": {
+    "24": 1.85,
+    "25": 0.0
+   },
+   "idempotent": {
+    "curves_differing": 39,
+    "key_count_1": 2640,
+    "key_count_2": 2640,
+    "max_value_diff": 0.089008,
+    "joints_max_diff_mm": 56.364,
+    "worst_curve": [
+     "pose.bones[\"mixamorig:LeftFoot\"].rotation_quaternion|1",
+     0.089008
+    ]
+   },
+   "remove": {
+    "removed": 2626,
+    "restored": 14,
+    "curves_removed": 103
+   },
+   "curves_differing_after_remove": 0,
+   "undo": {
+    "op_call": [
+     "FINISHED"
+    ],
+    "changed_by_bake": 110,
+    "differing_after_undo": 0,
+    "differing_after_redo_vs_bake": 0,
+    "bake_record_after_undo": true
+   },
+   "playback": {
+    "handlers_left": 0,
+    "worst_bone_mm": 0.0
+   }
+  },
+  "S6 partial channels + Euler legs, motion x1.0": {
+   "slip_footL_per_frame": [
+    [
+     1,
+     0.0
+    ],
+    [
+     2,
+     0.0
+    ],
+    [
+     3,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     6,
+     0.0
+    ],
+    [
+     7,
+     0.0
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     9,
+     0.0
+    ],
+    [
+     10,
+     0.0
+    ],
+    [
+     11,
+     0.0
+    ],
+    [
+     12,
+     0.0
+    ],
+    [
+     13,
+     0.0
+    ],
+    [
+     14,
+     0.0
+    ],
+    [
+     15,
+     0.0
+    ],
+    [
+     16,
+     0.0
+    ],
+    [
+     17,
+     0.0
+    ],
+    [
+     18,
+     0.0
+    ],
+    [
+     19,
+     0.0
+    ],
+    [
+     20,
+     0.0
+    ],
+    [
+     21,
+     0.0
+    ],
+    [
+     22,
+     0.0
+    ],
+    [
+     23,
+     0.0
+    ],
+    [
+     24,
+     0.0
+    ]
+   ],
+   "pin_slip_reported_by_bake": {
+    "mixamorig:LeftFoot": 0.015652932316556675,
+    "mixamorig:RightFoot": 0.011479034745197004
+   },
+   "rotation_modes": [
+    "XYZ",
+    "XYZ",
+    "XYZ",
+    "XYZ",
+    "XYZ",
+    "XYZ"
+   ],
+   "slide_after": {
+    "mixamorig:LeftFoot": 0.02,
+    "mixamorig:RightFoot": 0.018
+   },
+   "slide_half_frames_max_mm": 0.12,
+   "euler_worst_step_between_keys_deg": [
+    5.89,
+    [
+     "pose.bones[\"mixamorig:LeftLeg\"].rotation_euler",
+     0,
+     3.0,
+     4.0
+    ]
+   ],
+   "curves_created": 11,
+   "remove": {
+    "removed": 2488,
+    "restored": 8,
+    "curves_removed": 100
+   },
+   "curves_differing_after_remove": 0,
+   "diff": []
+  },
+  "S6q partial channels + Euler legs, motion x1.0": {
+   "slip_footL_per_frame": [
+    [
+     1,
+     0.0
+    ],
+    [
+     2,
+     0.0
+    ],
+    [
+     3,
+     0.0
+    ],
+    [
+     4,
+     0.0
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     6,
+     0.1
+    ],
+    [
+     7,
+     0.1
+    ],
+    [
+     8,
+     0.2
+    ],
+    [
+     9,
+     0.2
+    ],
+    [
+     10,
+     0.3
+    ],
+    [
+     11,
+     0.4
+    ],
+    [
+     12,
+     0.5
+    ],
+    [
+     13,
+     0.6
+    ],
+    [
+     14,
+     0.7
+    ],
+    [
+     15,
+     0.8
+    ],
+    [
+     16,
+     0.9
+    ],
+    [
+     17,
+     1.0
+    ],
+    [
+     18,
+     1.1
+    ],
+    [
+     19,
+     1.2
+    ],
+    [
+     20,
+     1.3
+    ],
+    [
+     21,
+     1.3
+    ],
+    [
+     22,
+     1.3
+    ],
+    [
+     23,
+     1.6
+    ],
+    [
+     24,
+     1.6
+    ]
+   ],
+   "pin_slip_reported_by_bake": {
+    "mixamorig:LeftFoot": 1.6181493910479323,
+    "mixamorig:RightFoot": 0.05965767862875483
+   },
+   "rotation_modes": [
+    "XYZ",
+    "XYZ",
+    "XYZ",
+    "XYZ",
+    "XYZ",
+    "XYZ"
+   ],
+   "slide_after": {
+    "mixamorig:LeftFoot": 1.618,
+    "mixamorig:RightFoot": 0.06
+   },
+   "slide_half_frames_max_mm": 1.62,
+   "euler_worst_step_between_keys_deg": [
+    6.21,
+    [
+     "pose.bones[\"mixamorig:RightLeg\"].rotation_euler",
+     0,
+     3.0,
+     4.0
+    ]
+   ],
+   "curves_created": 12,
+   "remove": {
+    "removed": 2730,
+    "restored": 8,
+    "curves_removed": 111
+   },
+   "curves_differing_after_remove": 0,
+   "diff": []
+  }
+ }
+}

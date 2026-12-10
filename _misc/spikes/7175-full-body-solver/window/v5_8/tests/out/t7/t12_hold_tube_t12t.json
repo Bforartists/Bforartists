@@ -1,0 +1,39 @@
+{
+ "c": {
+  "no_hold": {
+   "miss_of_dragged_joint_mm": 15.51,
+   "unfollowed": [],
+   "feet_moved_mm": [
+    38.69
+   ]
+  },
+  "holder_muted_during_drag": {
+   "miss_of_dragged_joint_mm": 13.09,
+   "unfollowed": [],
+   "feet_moved_mm": [
+    0.0
+   ]
+  },
+  "first_step_mm_max_joint_with_holder_vs_without": [
+   44.86,
+   76.2
+  ],
+  "holders_muted_after_end": [
+   false
+  ],
+  "hold_state_after_drag": {
+   "t12.tip": "stale"
+  },
+  "holder_NOT_muted_during_drag": {
+   "miss_of_dragged_joint_mm": 12.59,
+   "unfollowed": [],
+   "feet_moved_mm": [
+    0.0
+   ]
+  },
+  "release_vs_after_refresh_max_joint_mm": 0.0,
+  "state_after_refresh": {
+   "t12.tip": "held"
+  }
+ }
+}

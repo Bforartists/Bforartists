@@ -1,0 +1,262 @@
+{
+ "kind": "rigify",
+ "code": "<work>/window/v5_4/code",
+ "v55": false,
+ "cases": {
+  "B body moved by hand, feet planted [fk]": {
+   "feet_moved_by_edit_mm": {
+    "foot_L": 128.1,
+    "foot_R": 128.1
+   },
+   "pins_moved_on_reentry_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "msg": "",
+   "next_drag": {
+    "first_frame_mm": {
+     "foot_L": 128.06,
+     "foot_R": 128.06
+    },
+    "max_frame_mm": {
+     "foot_L": 128.06,
+     "foot_R": 128.06
+    },
+    "per_frame_foot_L": [
+     128.1,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "final_vs_planted_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "hand_moved_mm": 141.3
+   },
+   "after_one_ctrl_z": {
+    "pins_moved_by_undo_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.17,
+     "foot_R": 0.17
+    }
+   },
+   "after_undo_redo_(new pose, old pins)": {
+    "pins_moved_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "msg": "",
+    "first_frame_mm": {
+     "foot_L": 128.06,
+     "foot_R": 128.06
+    },
+    "max_frame_mm": {
+     "foot_L": 128.06,
+     "foot_R": 128.06
+    }
+   }
+  },
+  "A foot limb moved on purpose [fk]": {
+   "foot_L_moved_on_purpose_mm": 505.3,
+   "pin_foot_L_followed_mm": 505.3,
+   "pin_foot_R_moved_mm": 0.0,
+   "foot_L_slip_after_drag_vs_new_place_mm": 0.0,
+   "foot_R_slip_mm": 0.0,
+   "msg": "the rig was posed meanwhile: pins moved to where their joints are now (558 mm)",
+   "first_frame_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   }
+  },
+  "C body moved with G while the tool stays active [fk]": {
+   "first_frame_mm": {
+    "foot_L": 128.06,
+    "foot_R": 128.06
+   },
+   "max_frame_mm": {
+    "foot_L": 128.06,
+    "foot_R": 128.06
+   },
+   "per_frame_foot_L": [
+    128.1,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "final_vs_planted_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "hand_moved_mm": 141.3,
+   "feet_moved_by_edit_mm": {
+    "foot_L": 128.1,
+    "foot_R": 128.1
+   }
+  },
+  "B body moved by hand, feet planted [ik]": {
+   "feet_moved_by_edit_mm": {
+    "foot_L": 0.1,
+    "foot_R": 0.1
+   },
+   "pins_moved_on_reentry_mm": {
+    "foot_L": 0.11,
+    "foot_R": 0.11
+   },
+   "msg": "the rig was posed meanwhile: pins moved to where their joints are now (170 mm)",
+   "next_drag": {
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "per_frame_foot_L": [
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0,
+     0.0
+    ],
+    "final_vs_planted_mm": {
+     "foot_L": 0.1,
+     "foot_R": 0.1
+    },
+    "hand_moved_mm": 0.0
+   },
+   "after_one_ctrl_z": {
+    "pins_moved_by_undo_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    }
+   },
+   "after_undo_redo_(new pose, old pins)": {
+    "pins_moved_mm": {
+     "foot_L": 0.11,
+     "foot_R": 0.11
+    },
+    "msg": "the rig was posed meanwhile: pins moved to where their joints are now (170 mm)",
+    "first_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    },
+    "max_frame_mm": {
+     "foot_L": 0.0,
+     "foot_R": 0.0
+    }
+   }
+  },
+  "A foot limb moved on purpose [ik]": {
+   "foot_L_moved_on_purpose_mm": 170.0,
+   "pin_foot_L_followed_mm": 170.0,
+   "pin_foot_R_moved_mm": 0.0,
+   "foot_L_slip_after_drag_vs_new_place_mm": 18.8,
+   "foot_R_slip_mm": 0.1,
+   "msg": "the rig was posed meanwhile: pins moved to where their joints are now (193 mm)",
+   "first_frame_mm": {
+    "foot_L": 18.82,
+    "foot_R": 0.04
+   }
+  },
+  "C body moved with G while the tool stays active [ik]": {
+   "first_frame_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "max_frame_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "per_frame_foot_L": [
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "final_vs_planted_mm": {
+    "foot_L": 0.1,
+    "foot_R": 0.1
+   },
+   "hand_moved_mm": 0.0,
+   "feet_moved_by_edit_mm": {
+    "foot_L": 0.1,
+    "foot_R": 0.1
+   }
+  },
+  "F frame change (torso animated, feet planted on frame 1, drag on frame 20, auto key)": {
+   "feet_vs_planted_frame1_mm": {
+    "foot_L": 128.1,
+    "foot_R": 128.1
+   },
+   "pins_moved_by_frame_change_mm": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "first_frame_mm": {
+    "foot_L": 128.06,
+    "foot_R": 128.06
+   },
+   "feet_moved_by_drag_mm": {
+    "foot_L": 128.1,
+    "foot_R": 128.1
+   },
+   "msg": ""
+  }
+ }
+}

@@ -1,0 +1,58 @@
+{
+ "kind": "arp",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "tag": "fk2ik"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v5_3/code"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "fk2ik": [
+  {
+   "case": "crouch 300 | feet",
+   "jump_no_snap_mm": 232.0,
+   "snap_changes_fk_pose_mm": 0.0012,
+   "jump_after_snap_mm": 0.07,
+   "snap_worst_joint": "foot_R",
+   "snap_worst_joint_mm": 0.06,
+   "snap_ms": 6.7,
+   "snap_updates": 2
+  },
+  {
+   "case": "hand fwd-up | hips",
+   "jump_no_snap_mm": 407.0,
+   "snap_changes_fk_pose_mm": 0.0,
+   "jump_after_snap_mm": 0.01,
+   "snap_worst_joint": "farm_R",
+   "snap_worst_joint_mm": 0.01,
+   "snap_ms": 5.6,
+   "snap_updates": 2
+  },
+  {
+   "case": "foot step | foot R",
+   "jump_no_snap_mm": 342.1,
+   "snap_changes_fk_pose_mm": 0.0001,
+   "jump_after_snap_mm": 0.05,
+   "snap_worst_joint": "shin_L",
+   "snap_worst_joint_mm": 0.04,
+   "snap_ms": 5.1,
+   "snap_updates": 2
+  },
+  {
+   "case": "knee up + hand | feet",
+   "jump_no_snap_mm": 484.1,
+   "snap_changes_fk_pose_mm": 0.0005,
+   "jump_after_snap_mm": 0.01,
+   "snap_worst_joint": "farm_L",
+   "snap_worst_joint_mm": 0.01,
+   "snap_ms": 4.2,
+   "snap_updates": 2
+  }
+ ],
+ "seconds": {
+  "fk2ik": 2.0
+ }
+}

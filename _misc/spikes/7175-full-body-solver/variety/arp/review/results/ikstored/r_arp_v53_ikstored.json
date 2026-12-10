@@ -1,0 +1,1450 @@
+{
+ "kind": "arp",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "tag": "ikstored",
+  "mode": "keep"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v5_3/code"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "ik_handposed": {
+  "read_vs_rig_mm": 42.135,
+  "clamp_deg": 9.93,
+  "first_frame_jump_mm": 0.0,
+  "first_frame_joint": "hips",
+  "pops": 1,
+  "free_moved": 127.6,
+  "free_worst": "Head",
+  "miss": 5.84,
+  "gap": 42.138,
+  "unf": [
+   {
+    "move": 4,
+    "joint": "toe_end_L",
+    "mm": 42.14,
+    "rounds": 3
+   },
+   {
+    "move": 5,
+    "joint": "toe_end_L",
+    "mm": 42.14,
+    "rounds": 3
+   },
+   {
+    "move": 6,
+    "joint": "toe_end_L",
+    "mm": 42.14,
+    "rounds": 3
+   }
+  ]
+ },
+ "ikstored": [
+  {
+   "mode": "keep",
+   "case": "hand fwd-up | hips",
+   "written": [],
+   "overridden": [],
+   "gap_after_release_mm": 0.031,
+   "state": {
+    "knee_L": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      -2.0,
+      -5.0
+     ]
+    },
+    "elbow_L": {
+     "bend": 5.8,
+     "off": [
+      -13.3,
+      -37.0,
+      -7.5
+     ]
+    },
+    "knee_R": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      2.0,
+      -5.0
+     ]
+    },
+    "elbow_R": {
+     "bend": 2.3,
+     "off": [
+      7.3,
+      35.4,
+      11.8
+     ]
+    }
+   },
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max_in_reach": 0.0,
+   "slip_max_mm": 0.12,
+   "miss_release_mm": 6.08,
+   "free_moved_mm": 105.2,
+   "free_worst": "Head",
+   "release_jump_mm": 0.03,
+   "unf_n": 0,
+   "unf_worst": [],
+   "pose_vs_rig_press_mm": 0.0,
+   "shown_vs_exact": {
+    "median": 0.942,
+    "p95": 1.657,
+    "max": 2.24,
+    "n": 102
+   },
+   "rounds": {
+    "n": 102,
+    "mean": 1.15,
+    "median": 1.0,
+    "p95": 2.0,
+    "max": 2,
+    "hist": {
+     "1": 87,
+     "2": 15
+    }
+   },
+   "gap_mm": {
+    "median": 0.038,
+    "p95": 0.241,
+    "max": 0.29,
+    "n": 102
+   },
+   "step_ms": {
+    "median": 10.738,
+    "p95": 15.864,
+    "max": 25.341,
+    "n": 100
+   },
+   "switches_after": {
+    "c_foot_ik.l": 0.0,
+    "c_foot_ik.r": 0.0,
+    "c_hand_ik.l": 0.0,
+    "c_hand_ik.r": 0.0
+   },
+   "mesh_vs_fk_same_drag_mm": 0.0
+  },
+  {
+   "mode": "keep",
+   "case": "crouch | feet",
+   "written": [],
+   "overridden": [],
+   "gap_after_release_mm": 0.057,
+   "state": {
+    "knee_L": {
+     "bend": 79.7,
+     "off": [
+      266.3,
+      -23.4,
+      -33.8
+     ]
+    },
+    "elbow_L": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      -37.5,
+      -10.0
+     ]
+    },
+    "knee_R": {
+     "bend": 79.7,
+     "off": [
+      266.2,
+      23.6,
+      -33.8
+     ]
+    },
+    "elbow_R": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      37.5,
+      -10.0
+     ]
+    }
+   },
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max_in_reach": 0.0,
+   "slip_max_mm": 0.08,
+   "miss_release_mm": 2.61,
+   "free_moved_mm": 301.0,
+   "free_worst": "LeftLeg",
+   "release_jump_mm": 0.0,
+   "unf_n": 0,
+   "unf_worst": [],
+   "pose_vs_rig_press_mm": 0.0,
+   "shown_vs_exact": {
+    "median": 0.061,
+    "p95": 0.191,
+    "max": 0.24,
+    "n": 67
+   },
+   "rounds": {
+    "n": 67,
+    "mean": 1.0,
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1,
+    "hist": {
+     "1": 67
+    }
+   },
+   "gap_mm": {
+    "median": 0.034,
+    "p95": 0.065,
+    "max": 0.07,
+    "n": 67
+   },
+   "step_ms": {
+    "median": 12.05,
+    "p95": 18.147,
+    "max": 21.029,
+    "n": 65
+   },
+   "switches_after": {
+    "c_foot_ik.l": 0.0,
+    "c_foot_ik.r": 0.0,
+    "c_hand_ik.l": 0.0,
+    "c_hand_ik.r": 0.0
+   },
+   "mesh_vs_fk_same_drag_mm": 0.1
+  },
+  {
+   "mode": "keep",
+   "case": "foot step | other foot",
+   "written": [],
+   "overridden": [],
+   "gap_after_release_mm": 0.036,
+   "state": {
+    "knee_L": {
+     "bend": 59.8,
+     "off": [
+      199.1,
+      -20.7,
+      61.9
+     ]
+    },
+    "elbow_L": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      -37.5,
+      -10.0
+     ]
+    },
+    "knee_R": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      2.0,
+      -5.0
+     ]
+    },
+    "elbow_R": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      37.5,
+      -10.0
+     ]
+    }
+   },
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max_in_reach": 0.0,
+   "slip_max_mm": 0.0,
+   "miss_release_mm": 0.72,
+   "free_moved_mm": 0.0,
+   "free_worst": "Hips",
+   "release_jump_mm": 0.0,
+   "unf_n": 0,
+   "unf_worst": [],
+   "pose_vs_rig_press_mm": 0.0,
+   "shown_vs_exact": {
+    "median": 0.0,
+    "p95": 0.059,
+    "max": 0.166,
+    "n": 93
+   },
+   "rounds": {
+    "n": 93,
+    "mean": 1.0,
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1,
+    "hist": {
+     "1": 93
+    }
+   },
+   "gap_mm": {
+    "median": 0.02,
+    "p95": 0.044,
+    "max": 0.055,
+    "n": 93
+   },
+   "step_ms": {
+    "median": 7.639,
+    "p95": 9.158,
+    "max": 11.241,
+    "n": 91
+   },
+   "switches_after": {
+    "c_foot_ik.l": 0.0,
+    "c_foot_ik.r": 0.0,
+    "c_hand_ik.l": 0.0,
+    "c_hand_ik.r": 0.0
+   },
+   "mesh_vs_fk_same_drag_mm": 0.0
+  },
+  {
+   "mode": "keep",
+   "case": "head down | feet+hips",
+   "written": [],
+   "overridden": [],
+   "gap_after_release_mm": 0.161,
+   "state": {
+    "knee_L": {
+     "bend": 6.2,
+     "off": [
+      22.5,
+      -2.2,
+      -5.0
+     ]
+    },
+    "elbow_L": {
+     "bend": 8.8,
+     "off": [
+      -28.5,
+      -31.7,
+      4.2
+     ]
+    },
+    "knee_R": {
+     "bend": 6.2,
+     "off": [
+      22.5,
+      2.2,
+      -5.0
+     ]
+    },
+    "elbow_R": {
+     "bend": 8.8,
+     "off": [
+      -28.6,
+      31.7,
+      4.3
+     ]
+    }
+   },
+   "pops": 1,
+   "pops_in_reach": 1,
+   "pop_max_in_reach": 25.0,
+   "slip_max_mm": 0.31,
+   "miss_release_mm": 26.49,
+   "free_moved_mm": 216.2,
+   "free_worst": "Head",
+   "release_jump_mm": 0.08,
+   "unf_n": 0,
+   "unf_worst": [],
+   "pose_vs_rig_press_mm": 0.0,
+   "shown_vs_exact": {
+    "median": 0.525,
+    "p95": 1.489,
+    "max": 2.099,
+    "n": 30
+   },
+   "rounds": {
+    "n": 30,
+    "mean": 1.5,
+    "median": 1.5,
+    "p95": 2.0,
+    "max": 2,
+    "hist": {
+     "1": 15,
+     "2": 15
+    }
+   },
+   "gap_mm": {
+    "median": 0.018,
+    "p95": 0.196,
+    "max": 0.295,
+    "n": 30
+   },
+   "step_ms": {
+    "median": 19.49,
+    "p95": 31.124,
+    "max": 35.662,
+    "n": 25
+   },
+   "switches_after": {
+    "c_foot_ik.l": 0.0,
+    "c_foot_ik.r": 0.0,
+    "c_hand_ik.l": 0.0,
+    "c_hand_ik.r": 0.0
+   },
+   "mesh_vs_fk_same_drag_mm": 2.0
+  },
+  {
+   "mode": "keep",
+   "case": "chest fwd | feet",
+   "written": [],
+   "overridden": [],
+   "gap_after_release_mm": 0.013,
+   "state": {
+    "knee_L": {
+     "bend": 30.8,
+     "off": [
+      107.9,
+      -12.7,
+      -26.7
+     ]
+    },
+    "elbow_L": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      -37.5,
+      -10.0
+     ]
+    },
+    "knee_R": {
+     "bend": 30.8,
+     "off": [
+      107.9,
+      12.5,
+      -26.7
+     ]
+    },
+    "elbow_R": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      37.5,
+      -10.0
+     ]
+    }
+   },
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max_in_reach": 0.0,
+   "slip_max_mm": 0.03,
+   "miss_release_mm": 7.23,
+   "free_moved_mm": 166.6,
+   "free_worst": "RightLeg",
+   "release_jump_mm": 0.0,
+   "unf_n": 0,
+   "unf_worst": [],
+   "pose_vs_rig_press_mm": 0.0,
+   "shown_vs_exact": {
+    "median": 0.037,
+    "p95": 0.204,
+    "max": 0.216,
+    "n": 34
+   },
+   "rounds": {
+    "n": 34,
+    "mean": 1.0,
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1,
+    "hist": {
+     "1": 34
+    }
+   },
+   "gap_mm": {
+    "median": 0.018,
+    "p95": 0.046,
+    "max": 0.051,
+    "n": 34
+   },
+   "step_ms": {
+    "median": 13.689,
+    "p95": 18.69,
+    "max": 36.436,
+    "n": 32
+   },
+   "switches_after": {
+    "c_foot_ik.l": 0.0,
+    "c_foot_ik.r": 0.0,
+    "c_hand_ik.l": 0.0,
+    "c_hand_ik.r": 0.0
+   },
+   "mesh_vs_fk_same_drag_mm": 0.0
+  },
+  {
+   "mode": "keep",
+   "case": "elbow up | feet",
+   "written": [],
+   "overridden": [],
+   "gap_after_release_mm": 0.042,
+   "state": {
+    "knee_L": {
+     "bend": 4.8,
+     "off": [
+      17.4,
+      -1.8,
+      -5.0
+     ]
+    },
+    "elbow_L": {
+     "bend": 6.8,
+     "off": [
+      -13.4,
+      -37.4,
+      -9.6
+     ]
+    },
+    "knee_R": {
+     "bend": 4.8,
+     "off": [
+      17.4,
+      1.6,
+      -5.0
+     ]
+    },
+    "elbow_R": {
+     "bend": 7.1,
+     "off": [
+      -3.5,
+      40.4,
+      6.7
+     ]
+    }
+   },
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max_in_reach": 0.0,
+   "slip_max_mm": 0.0,
+   "miss_release_mm": 0.95,
+   "free_moved_mm": 25.9,
+   "free_worst": "Head",
+   "release_jump_mm": 0.0,
+   "unf_n": 0,
+   "unf_worst": [],
+   "pose_vs_rig_press_mm": 0.0,
+   "shown_vs_exact": {
+    "median": 0.137,
+    "p95": 0.707,
+    "max": 0.745,
+    "n": 58
+   },
+   "rounds": {
+    "n": 58,
+    "mean": 1.03,
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 2,
+    "hist": {
+     "1": 56,
+     "2": 2
+    }
+   },
+   "gap_mm": {
+    "median": 0.025,
+    "p95": 0.131,
+    "max": 0.203,
+    "n": 58
+   },
+   "step_ms": {
+    "median": 9.698,
+    "p95": 11.687,
+    "max": 16.668,
+    "n": 56
+   },
+   "switches_after": {
+    "c_foot_ik.l": 0.0,
+    "c_foot_ik.r": 0.0,
+    "c_hand_ik.l": 0.0,
+    "c_hand_ik.r": 0.0
+   },
+   "mesh_vs_fk_same_drag_mm": 0.0
+  },
+  {
+   "mode": "keep",
+   "case": "knee up | other foot",
+   "written": [],
+   "overridden": [],
+   "gap_after_release_mm": 0.275,
+   "state": {
+    "knee_L": {
+     "bend": 5.5,
+     "off": [
+      14.8,
+      -1.9,
+      14.4
+     ]
+    },
+    "elbow_L": {
+     "bend": 5.0,
+     "off": [
+      -1.0,
+      -39.2,
+      -4.2
+     ]
+    },
+    "knee_R": {
+     "bend": 2.6,
+     "off": [
+      10.4,
+      0.9,
+      -2.5
+     ]
+    },
+    "elbow_R": {
+     "bend": 4.9,
+     "off": [
+      -1.0,
+      39.2,
+      -4.2
+     ]
+    }
+   },
+   "pops": 4,
+   "pops_in_reach": 1,
+   "pop_max_in_reach": 7.2,
+   "slip_max_mm": 0.11,
+   "miss_release_mm": 12.59,
+   "free_moved_mm": 195.9,
+   "free_worst": "RightUpLeg",
+   "release_jump_mm": 0.14,
+   "unf_n": 0,
+   "unf_worst": [],
+   "pose_vs_rig_press_mm": 0.0,
+   "shown_vs_exact": {
+    "median": 0.438,
+    "p95": 3.126,
+    "max": 3.861,
+    "n": 74
+   },
+   "rounds": {
+    "n": 74,
+    "mean": 1.22,
+    "median": 1.0,
+    "p95": 2.0,
+    "max": 2,
+    "hist": {
+     "1": 58,
+     "2": 16
+    }
+   },
+   "gap_mm": {
+    "median": 0.085,
+    "p95": 0.279,
+    "max": 0.295,
+    "n": 74
+   },
+   "step_ms": {
+    "median": 10.728,
+    "p95": 16.097,
+    "max": 17.237,
+    "n": 72
+   },
+   "switches_after": {
+    "c_foot_ik.l": 0.0,
+    "c_foot_ik.r": 0.0,
+    "c_hand_ik.l": 0.0,
+    "c_hand_ik.r": 0.0
+   },
+   "mesh_vs_fk_same_drag_mm": 0.4
+  },
+  {
+   "mode": "keep",
+   "case": "hand to chest | feet",
+   "written": [],
+   "overridden": [],
+   "gap_after_release_mm": 0.014,
+   "state": {
+    "knee_L": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      -2.0,
+      -5.0
+     ]
+    },
+    "elbow_L": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      -37.5,
+      -10.0
+     ]
+    },
+    "knee_R": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      2.0,
+      -5.0
+     ]
+    },
+    "elbow_R": {
+     "bend": 76.2,
+     "off": [
+      -122.9,
+      83.5,
+      -78.9
+     ]
+    }
+   },
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max_in_reach": 0.0,
+   "slip_max_mm": 0.0,
+   "miss_release_mm": 0.68,
+   "free_moved_mm": 0.0,
+   "free_worst": "Hips",
+   "release_jump_mm": 0.0,
+   "unf_n": 0,
+   "unf_worst": [],
+   "pose_vs_rig_press_mm": 0.0,
+   "shown_vs_exact": {
+    "median": 0.708,
+    "p95": 2.056,
+    "max": 2.172,
+    "n": 105
+   },
+   "rounds": {
+    "n": 105,
+    "mean": 1.0,
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1,
+    "hist": {
+     "1": 105
+    }
+   },
+   "gap_mm": {
+    "median": 0.015,
+    "p95": 0.032,
+    "max": 0.039,
+    "n": 105
+   },
+   "step_ms": {
+    "median": 7.088,
+    "p95": 8.588,
+    "max": 10.051,
+    "n": 103
+   },
+   "switches_after": {
+    "c_foot_ik.l": 0.0,
+    "c_foot_ik.r": 0.0,
+    "c_hand_ik.l": 0.0,
+    "c_hand_ik.r": 0.0
+   },
+   "mesh_vs_fk_same_drag_mm": 0.0
+  },
+  {
+   "mode": "fk",
+   "case": "hand fwd-up | hips",
+   "written": [],
+   "overridden": [],
+   "gap_after_release_mm": 0.02,
+   "state": {
+    "knee_L": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      -2.0,
+      -5.0
+     ]
+    },
+    "elbow_L": {
+     "bend": 5.8,
+     "off": [
+      -13.3,
+      -37.0,
+      -7.5
+     ]
+    },
+    "knee_R": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      2.0,
+      -5.0
+     ]
+    },
+    "elbow_R": {
+     "bend": 2.3,
+     "off": [
+      7.4,
+      35.4,
+      11.8
+     ]
+    }
+   },
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max_in_reach": 0.0,
+   "slip_max_mm": 0.12,
+   "miss_release_mm": 6.08,
+   "free_moved_mm": 105.2,
+   "free_worst": "Head",
+   "release_jump_mm": 0.01,
+   "unf_n": 0,
+   "unf_worst": [],
+   "pose_vs_rig_press_mm": 0.0,
+   "shown_vs_exact": {
+    "median": 0.955,
+    "p95": 1.862,
+    "max": 2.664,
+    "n": 98
+   },
+   "rounds": {
+    "n": 98,
+    "mean": 2.38,
+    "median": 3.0,
+    "p95": 3.0,
+    "max": 3,
+    "hist": {
+     "1": 18,
+     "2": 25,
+     "3": 55
+    }
+   },
+   "gap_mm": {
+    "median": 0.009,
+    "p95": 0.24,
+    "max": 0.294,
+    "n": 98
+   },
+   "step_ms": {
+    "median": 15.228,
+    "p95": 19.949,
+    "max": 28.35,
+    "n": 96
+   },
+   "switches_after": {
+    "c_foot_ik.l": 1.0,
+    "c_foot_ik.r": 1.0,
+    "c_hand_ik.l": 1.0,
+    "c_hand_ik.r": 1.0
+   }
+  },
+  {
+   "mode": "fk",
+   "case": "crouch | feet",
+   "written": [],
+   "overridden": [],
+   "gap_after_release_mm": 0.008,
+   "state": {
+    "knee_L": {
+     "bend": 79.7,
+     "off": [
+      266.3,
+      -23.4,
+      -33.8
+     ]
+    },
+    "elbow_L": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      -37.5,
+      -10.0
+     ]
+    },
+    "knee_R": {
+     "bend": 79.7,
+     "off": [
+      266.3,
+      23.6,
+      -33.8
+     ]
+    },
+    "elbow_R": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      37.5,
+      -10.0
+     ]
+    }
+   },
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max_in_reach": 0.0,
+   "slip_max_mm": 0.29,
+   "miss_release_mm": 2.61,
+   "free_moved_mm": 301.1,
+   "free_worst": "LeftLeg",
+   "release_jump_mm": 0.0,
+   "unf_n": 0,
+   "unf_worst": [],
+   "pose_vs_rig_press_mm": 0.0,
+   "shown_vs_exact": {
+    "median": 0.061,
+    "p95": 0.193,
+    "max": 0.24,
+    "n": 65
+   },
+   "rounds": {
+    "n": 65,
+    "mean": 1.83,
+    "median": 2.0,
+    "p95": 2.0,
+    "max": 2,
+    "hist": {
+     "1": 11,
+     "2": 54
+    }
+   },
+   "gap_mm": {
+    "median": 0.007,
+    "p95": 0.145,
+    "max": 0.294,
+    "n": 65
+   },
+   "step_ms": {
+    "median": 15.036,
+    "p95": 21.812,
+    "max": 26.439,
+    "n": 63
+   },
+   "switches_after": {
+    "c_foot_ik.l": 1.0,
+    "c_foot_ik.r": 1.0,
+    "c_hand_ik.l": 1.0,
+    "c_hand_ik.r": 1.0
+   }
+  },
+  {
+   "mode": "fk",
+   "case": "foot step | other foot",
+   "written": [],
+   "overridden": [],
+   "gap_after_release_mm": 0.005,
+   "state": {
+    "knee_L": {
+     "bend": 59.8,
+     "off": [
+      199.2,
+      -20.7,
+      61.9
+     ]
+    },
+    "elbow_L": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      -37.5,
+      -10.0
+     ]
+    },
+    "knee_R": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      2.0,
+      -5.0
+     ]
+    },
+    "elbow_R": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      37.5,
+      -10.0
+     ]
+    }
+   },
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max_in_reach": 0.0,
+   "slip_max_mm": 0.0,
+   "miss_release_mm": 0.68,
+   "free_moved_mm": 0.0,
+   "free_worst": "Hips",
+   "release_jump_mm": 0.0,
+   "unf_n": 0,
+   "unf_worst": [],
+   "pose_vs_rig_press_mm": 0.0,
+   "shown_vs_exact": {
+    "median": 0.0,
+    "p95": 0.059,
+    "max": 0.167,
+    "n": 93
+   },
+   "rounds": {
+    "n": 93,
+    "mean": 1.57,
+    "median": 2.0,
+    "p95": 2.0,
+    "max": 2,
+    "hist": {
+     "1": 40,
+     "2": 53
+    }
+   },
+   "gap_mm": {
+    "median": 0.001,
+    "p95": 0.191,
+    "max": 0.254,
+    "n": 93
+   },
+   "step_ms": {
+    "median": 9.076,
+    "p95": 11.928,
+    "max": 17.94,
+    "n": 91
+   },
+   "switches_after": {
+    "c_foot_ik.l": 1.0,
+    "c_foot_ik.r": 1.0,
+    "c_hand_ik.l": 1.0,
+    "c_hand_ik.r": 1.0
+   }
+  },
+  {
+   "mode": "fk",
+   "case": "head down | feet+hips",
+   "written": [],
+   "overridden": [],
+   "gap_after_release_mm": 0.003,
+   "state": {
+    "knee_L": {
+     "bend": 6.2,
+     "off": [
+      22.6,
+      -2.3,
+      -5.1
+     ]
+    },
+    "elbow_L": {
+     "bend": 8.8,
+     "off": [
+      -28.5,
+      -31.7,
+      4.1
+     ]
+    },
+    "knee_R": {
+     "bend": 6.2,
+     "off": [
+      22.6,
+      2.3,
+      -5.1
+     ]
+    },
+    "elbow_R": {
+     "bend": 8.8,
+     "off": [
+      -28.5,
+      31.7,
+      4.1
+     ]
+    }
+   },
+   "pops": 1,
+   "pops_in_reach": 1,
+   "pop_max_in_reach": 13.5,
+   "slip_max_mm": 0.33,
+   "miss_release_mm": 28.02,
+   "free_moved_mm": 214.8,
+   "free_worst": "Head",
+   "release_jump_mm": 0.05,
+   "unf_n": 0,
+   "unf_worst": [],
+   "pose_vs_rig_press_mm": 0.0,
+   "shown_vs_exact": {
+    "median": 0.984,
+    "p95": 2.395,
+    "max": 2.751,
+    "n": 32
+   },
+   "rounds": {
+    "n": 32,
+    "mean": 1.91,
+    "median": 2.0,
+    "p95": 3.0,
+    "max": 3,
+    "hist": {
+     "1": 10,
+     "2": 15,
+     "3": 7
+    }
+   },
+   "gap_mm": {
+    "median": 0.056,
+    "p95": 0.248,
+    "max": 0.27,
+    "n": 32
+   },
+   "step_ms": {
+    "median": 18.374,
+    "p95": 25.124,
+    "max": 39.463,
+    "n": 28
+   },
+   "switches_after": {
+    "c_foot_ik.l": 1.0,
+    "c_foot_ik.r": 1.0,
+    "c_hand_ik.l": 1.0,
+    "c_hand_ik.r": 1.0
+   }
+  },
+  {
+   "mode": "fk",
+   "case": "chest fwd | feet",
+   "written": [],
+   "overridden": [],
+   "gap_after_release_mm": 0.003,
+   "state": {
+    "knee_L": {
+     "bend": 30.8,
+     "off": [
+      107.9,
+      -12.7,
+      -26.7
+     ]
+    },
+    "elbow_L": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      -37.5,
+      -10.0
+     ]
+    },
+    "knee_R": {
+     "bend": 30.8,
+     "off": [
+      108.0,
+      12.5,
+      -26.7
+     ]
+    },
+    "elbow_R": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      37.5,
+      -10.0
+     ]
+    }
+   },
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max_in_reach": 0.0,
+   "slip_max_mm": 0.28,
+   "miss_release_mm": 7.23,
+   "free_moved_mm": 166.6,
+   "free_worst": "RightLeg",
+   "release_jump_mm": 0.0,
+   "unf_n": 0,
+   "unf_worst": [],
+   "pose_vs_rig_press_mm": 0.0,
+   "shown_vs_exact": {
+    "median": 0.043,
+    "p95": 0.204,
+    "max": 0.216,
+    "n": 35
+   },
+   "rounds": {
+    "n": 35,
+    "mean": 1.66,
+    "median": 2.0,
+    "p95": 2.0,
+    "max": 2,
+    "hist": {
+     "1": 12,
+     "2": 23
+    }
+   },
+   "gap_mm": {
+    "median": 0.004,
+    "p95": 0.167,
+    "max": 0.277,
+    "n": 35
+   },
+   "step_ms": {
+    "median": 11.605,
+    "p95": 15.245,
+    "max": 29.433,
+    "n": 33
+   },
+   "switches_after": {
+    "c_foot_ik.l": 1.0,
+    "c_foot_ik.r": 1.0,
+    "c_hand_ik.l": 1.0,
+    "c_hand_ik.r": 1.0
+   }
+  },
+  {
+   "mode": "fk",
+   "case": "elbow up | feet",
+   "written": [],
+   "overridden": [],
+   "gap_after_release_mm": 0.043,
+   "state": {
+    "knee_L": {
+     "bend": 4.8,
+     "off": [
+      17.4,
+      -1.8,
+      -5.0
+     ]
+    },
+    "elbow_L": {
+     "bend": 6.8,
+     "off": [
+      -13.4,
+      -37.4,
+      -9.6
+     ]
+    },
+    "knee_R": {
+     "bend": 4.8,
+     "off": [
+      17.4,
+      1.6,
+      -5.0
+     ]
+    },
+    "elbow_R": {
+     "bend": 7.1,
+     "off": [
+      -3.5,
+      40.4,
+      6.7
+     ]
+    }
+   },
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max_in_reach": 0.0,
+   "slip_max_mm": 0.01,
+   "miss_release_mm": 0.95,
+   "free_moved_mm": 25.9,
+   "free_worst": "Head",
+   "release_jump_mm": 0.0,
+   "unf_n": 0,
+   "unf_worst": [],
+   "pose_vs_rig_press_mm": 0.0,
+   "shown_vs_exact": {
+    "median": 0.132,
+    "p95": 0.707,
+    "max": 0.745,
+    "n": 57
+   },
+   "rounds": {
+    "n": 57,
+    "mean": 2.23,
+    "median": 2.0,
+    "p95": 3.0,
+    "max": 3,
+    "hist": {
+     "1": 10,
+     "2": 24,
+     "3": 23
+    }
+   },
+   "gap_mm": {
+    "median": 0.003,
+    "p95": 0.234,
+    "max": 0.286,
+    "n": 57
+   },
+   "step_ms": {
+    "median": 12.748,
+    "p95": 17.109,
+    "max": 19.484,
+    "n": 55
+   },
+   "switches_after": {
+    "c_foot_ik.l": 1.0,
+    "c_foot_ik.r": 1.0,
+    "c_hand_ik.l": 1.0,
+    "c_hand_ik.r": 1.0
+   }
+  },
+  {
+   "mode": "fk",
+   "case": "knee up | other foot",
+   "written": [],
+   "overridden": [],
+   "gap_after_release_mm": 0.272,
+   "state": {
+    "knee_L": {
+     "bend": 5.5,
+     "off": [
+      14.8,
+      -1.9,
+      14.4
+     ]
+    },
+    "elbow_L": {
+     "bend": 5.0,
+     "off": [
+      -1.0,
+      -39.2,
+      -4.2
+     ]
+    },
+    "knee_R": {
+     "bend": 2.6,
+     "off": [
+      10.3,
+      0.9,
+      -2.5
+     ]
+    },
+    "elbow_R": {
+     "bend": 5.0,
+     "off": [
+      -1.0,
+      39.2,
+      -4.2
+     ]
+    }
+   },
+   "pops": 4,
+   "pops_in_reach": 1,
+   "pop_max_in_reach": 7.3,
+   "slip_max_mm": 0.1,
+   "miss_release_mm": 12.59,
+   "free_moved_mm": 195.9,
+   "free_worst": "RightUpLeg",
+   "release_jump_mm": 0.19,
+   "unf_n": 0,
+   "unf_worst": [],
+   "pose_vs_rig_press_mm": 0.0,
+   "shown_vs_exact": {
+    "median": 0.411,
+    "p95": 1.971,
+    "max": 3.799,
+    "n": 73
+   },
+   "rounds": {
+    "n": 73,
+    "mean": 2.08,
+    "median": 2.0,
+    "p95": 3.0,
+    "max": 3,
+    "hist": {
+     "1": 12,
+     "2": 43,
+     "3": 18
+    }
+   },
+   "gap_mm": {
+    "median": 0.023,
+    "p95": 0.231,
+    "max": 0.276,
+    "n": 73
+   },
+   "step_ms": {
+    "median": 13.236,
+    "p95": 18.338,
+    "max": 19.927,
+    "n": 71
+   },
+   "switches_after": {
+    "c_foot_ik.l": 1.0,
+    "c_foot_ik.r": 1.0,
+    "c_hand_ik.l": 1.0,
+    "c_hand_ik.r": 1.0
+   }
+  },
+  {
+   "mode": "fk",
+   "case": "hand to chest | feet",
+   "written": [],
+   "overridden": [],
+   "gap_after_release_mm": 0.001,
+   "state": {
+    "knee_L": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      -2.0,
+      -5.0
+     ]
+    },
+    "elbow_L": {
+     "bend": 7.1,
+     "off": [
+      -13.5,
+      -37.5,
+      -10.0
+     ]
+    },
+    "knee_R": {
+     "bend": 5.5,
+     "off": [
+      20.0,
+      2.0,
+      -5.0
+     ]
+    },
+    "elbow_R": {
+     "bend": 76.2,
+     "off": [
+      -122.9,
+      83.5,
+      -78.9
+     ]
+    }
+   },
+   "pops": 0,
+   "pops_in_reach": 0,
+   "pop_max_in_reach": 0.0,
+   "slip_max_mm": 0.0,
+   "miss_release_mm": 0.67,
+   "free_moved_mm": 0.0,
+   "free_worst": "Hips",
+   "release_jump_mm": 0.0,
+   "unf_n": 0,
+   "unf_worst": [],
+   "pose_vs_rig_press_mm": 0.0,
+   "shown_vs_exact": {
+    "median": 0.708,
+    "p95": 2.056,
+    "max": 2.172,
+    "n": 105
+   },
+   "rounds": {
+    "n": 105,
+    "mean": 1.79,
+    "median": 2.0,
+    "p95": 2.0,
+    "max": 2,
+    "hist": {
+     "1": 22,
+     "2": 83
+    }
+   },
+   "gap_mm": {
+    "median": 0.001,
+    "p95": 0.166,
+    "max": 0.269,
+    "n": 105
+   },
+   "step_ms": {
+    "median": 9.344,
+    "p95": 11.201,
+    "max": 13.639,
+    "n": 103
+   },
+   "switches_after": {
+    "c_foot_ik.l": 1.0,
+    "c_foot_ik.r": 1.0,
+    "c_hand_ik.l": 1.0,
+    "c_hand_ik.r": 1.0
+   }
+  }
+ ],
+ "seconds": {
+  "ikstored": 25.5
+ }
+}

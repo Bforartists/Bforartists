@@ -1,0 +1,71 @@
+{
+ "fit_head_turn_axis0": {
+  "joint_max_mm": 0.0008511205207148194,
+  "joint_angle_deg_max": 0.029816702368478772,
+  "head_control_orientation_predicted_vs_evaluated_deg": 22.91828054239609,
+  "updates": 2
+ },
+ "fit_head_turn_axis1": {
+  "joint_max_mm": 0.000853794238968645,
+  "joint_angle_deg_max": 0.029816702368478772,
+  "head_control_orientation_predicted_vs_evaluated_deg": 22.918286891540117,
+  "updates": 2
+ },
+ "fit_head_turn_axis2": {
+  "joint_max_mm": 3.8893753199185594,
+  "joint_angle_deg_max": 11.460874291466464,
+  "head_control_orientation_predicted_vs_evaluated_deg": 22.918286580661373,
+  "updates": 2
+ },
+ "touch_head30_axis0": {
+  "mesh_mm": {
+   "hips": 0.0008761404436582305,
+   "head": 0.0008761404436582305,
+   "hand_R": 0.0008761404436582305,
+   "foot_L": 0.0008761404436582305
+  },
+  "worst": 0.0008761404436582305
+ },
+ "touch_head30_axis1": {
+  "mesh_mm": {
+   "hips": 21.551162830383266,
+   "head": 21.551162830383266,
+   "hand_R": 21.551162830383266,
+   "foot_L": 21.551162830383266
+  },
+  "worst": 21.551162830383266
+ },
+ "touch_head30_axis2": {
+  "mesh_mm": {
+   "hips": 0.000796768098801949,
+   "head": 0.000796768098801949,
+   "hand_R": 0.000796768098801949,
+   "foot_L": 0.000796768098801949
+  },
+  "worst": 0.000796768098801949
+ },
+ "drag_head_axis0_start0": {
+  "head_miss_mm": 9.029861046655522,
+  "feet_moved_mm": 0.022327414824386015
+ },
+ "drag_head_axis0_start30": {
+  "head_miss_mm": 9.029861046655522,
+  "feet_moved_mm": 0.022327414824386015
+ },
+ "drag_head_axis1_start0": {
+  "head_miss_mm": 9.029861046655522,
+  "feet_moved_mm": 0.022327414824386015
+ },
+ "drag_head_axis1_start30": {
+  "head_miss_mm": 9.029861046655522,
+  "feet_moved_mm": 0.022327414824386015
+ },
+ "drag_head_axis2_start0": {
+  "head_miss_mm": 9.029861046655522,
+  "feet_moved_mm": 0.022327414824386015
+ },
+ "drag_head_axis2_start30": {
+  "head_miss_mm": 9.029861046667666,
+  "feet_moved_mm": 0.022327414824386015
+ }
+}

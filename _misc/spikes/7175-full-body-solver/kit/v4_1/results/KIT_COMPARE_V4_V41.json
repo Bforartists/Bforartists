@@ -1,0 +1,570 @@
+{
+ "check_map.json": {
+  "leaves": 263,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 47,
+  "top": [
+   [
+    "/fit_ik_stretch_off[0]/updates",
+    5.0,
+    4.0
+   ],
+   [
+    "/fit_fk[1]/updates",
+    4.0,
+    3.0
+   ],
+   [
+    "/fit_fk[1]/joint_max_mm",
+    0.0009,
+    0.0108
+   ],
+   [
+    "/fit_ik_stretch_off[2]/joint_max_mm",
+    0.0072,
+    0.0103
+   ],
+   [
+    "/fit_fk[2]/control_residual_max_mm",
+    0.0036,
+    0.0007
+   ],
+   [
+    "/fit_ik_stretch_off[2]/control_residual_max_mm",
+    0.0031,
+    0.0006
+   ]
+  ]
+ },
+ "check_map_run.json": {
+  "leaves": 263,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 47,
+  "top": [
+   [
+    "/fit_ik_stretch_off[0]/updates",
+    5.0,
+    4.0
+   ],
+   [
+    "/fit_fk[1]/updates",
+    4.0,
+    3.0
+   ],
+   [
+    "/fit_fk[1]/joint_max_mm",
+    0.0009,
+    0.0108
+   ],
+   [
+    "/fit_ik_stretch_off[2]/joint_max_mm",
+    0.0072,
+    0.0103
+   ],
+   [
+    "/fit_fk[2]/control_residual_max_mm",
+    0.0036,
+    0.0007
+   ],
+   [
+    "/fit_ik_stretch_off[2]/control_residual_max_mm",
+    0.0031,
+    0.0006
+   ]
+  ]
+ },
+ "drift_drift_crouch.json": {
+  "leaves": 396,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 0,
+  "top": []
+ },
+ "drift_drift_magnet.json": {
+  "leaves": 396,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 0,
+  "top": []
+ },
+ "drift_drift_rest.json": {
+  "leaves": 396,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 0,
+  "top": []
+ },
+ "drift_rig_drift.json": {
+  "leaves": 73,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 0,
+  "top": []
+ },
+ "drift_rig_fk.json": {
+  "leaves": 132,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 40,
+  "top": [
+   [
+    "/press_e|chest/rows[4]/mm",
+    8.1249,
+    8.233
+   ],
+   [
+    "/press_e|chest/rows[3]/mm",
+    8.1191,
+    8.1536
+   ],
+   [
+    "/press_e|hand/rows[4]/mm",
+    83.4936,
+    83.4613
+   ],
+   [
+    "/press_e|chest/rows[2]/mm",
+    8.1157,
+    8.1434
+   ],
+   [
+    "/press_e|foot/rows[4]/mm",
+    16.0673,
+    16.0478
+   ],
+   [
+    "/press_e|hips/rows[4]/mm",
+    0.357,
+    0.3712
+   ]
+  ]
+ },
+ "heavy_update_cost.json": {
+  "leaves": 3,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 0,
+  "top": []
+ },
+ "keep_rig_keep.json": {
+  "leaves": 44,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 21,
+  "top": [
+   [
+    "/cases/keys made by the puppet (FK)/frame16_pinned_limb_joints_mm",
+    3.0659,
+    4.9019
+   ],
+   [
+    "/cases/keys made by the puppet (FK)/frame5_pinned_limb_joints_mm",
+    2.7402,
+    3.465
+   ],
+   [
+    "/cases/keys made with the rig's own controls (FK)/frame16_pinned_limb_joints_mm",
+    3.8558,
+    4.5363
+   ],
+   [
+    "/cases/keys made with the rig's own controls (FK)/frame5_pinned_limb_joints_mm",
+    3.3578,
+    3.7845
+   ],
+   [
+    "/cases/keys made by the puppet (FK)/frame5_mesh_mm",
+    43.4133,
+    43.2463
+   ],
+   [
+    "/cases/keys made by the puppet (FK)/frame5_all_joints_mm",
+    42.7068,
+    42.5522
+   ]
+  ]
+ },
+ "magnet_rig_magnet.json": {
+  "leaves": 122,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 0,
+  "top": []
+ },
+ "memory_rig_memory.json": {
+  "leaves": 27,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 26,
+  "top": [
+   [
+    "/rows[10]/mesh_moved_mm",
+    2.1941,
+    0.0
+   ],
+   [
+    "/worst_mesh_mm",
+    2.1941,
+    0.0
+   ],
+   [
+    "/rows[2]/mesh_moved_mm",
+    0.0006,
+    0.0
+   ],
+   [
+    "/rows[4]/mesh_moved_mm",
+    0.0005,
+    0.0
+   ],
+   [
+    "/rows[6]/mesh_moved_mm",
+    0.0005,
+    0.0
+   ],
+   [
+    "/rows[6]/rig_moved_mm",
+    0.0005,
+    0.0
+   ]
+  ]
+ },
+ "pinned_rig_pinned.json": {
+  "leaves": 3950,
+  "only_v3": 0,
+  "only_v4": 192,
+  "differing": 1951,
+  "top": [
+   [
+    "/rows[649]/skeleton_miss_mm",
+    88.7886,
+    1.3266
+   ],
+   [
+    "/rows[649]/dragged_joint_miss_mm",
+    88.7887,
+    1.3267
+   ],
+   [
+    "/rows[649]/limit_clamp_deg",
+    84.5847,
+    1.6837
+   ],
+   [
+    "/rows[648]/limit_clamp_deg",
+    84.5847,
+    1.6837
+   ],
+   [
+    "/rows[645]/dragged_joint_miss_mm",
+    75.9664,
+    1.3267
+   ],
+   [
+    "/rows[645]/skeleton_miss_mm",
+    75.9661,
+    1.3266
+   ]
+  ]
+ },
+ "quality_q.json": {
+  "leaves": 516,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 0,
+  "top": []
+ },
+ "r3_writer.json": {
+  "leaves": 60,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 33,
+  "top": [
+   [
+    "/rows[7]/joint_max_mm",
+    3168.7533,
+    3177.5779
+   ],
+   [
+    "/rows[6]/updates",
+    10.0,
+    4.0
+   ],
+   [
+    "/rows[8]/updates",
+    10.0,
+    4.0
+   ],
+   [
+    "/rows[8]/joint_max_mm",
+    3176.4212,
+    3172.9277
+   ],
+   [
+    "/rows[6]/joint_max_mm",
+    3276.8052,
+    3278.6739
+   ],
+   [
+    "/rows[7]/updates",
+    4.0,
+    3.0
+   ]
+  ]
+ },
+ "rigdrift_rig_rigdrift.json": {
+  "leaves": 8,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 4,
+  "top": [
+   [
+    "/rows/remembered|hand/drift_mm",
+    83.4936,
+    83.4613
+   ],
+   [
+    "/rows/re-read|hand/drift_mm",
+    94.4963,
+    94.516
+   ],
+   [
+    "/rows/remembered|foot/drift_mm",
+    16.0673,
+    16.0478
+   ],
+   [
+    "/rows/re-read|foot/drift_mm",
+    60.0052,
+    59.9993
+   ]
+  ]
+ },
+ "stretch_rig_stretch.json": {
+  "leaves": 200,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 0,
+  "top": []
+ },
+ "t1_t2_fit_shift_mesh.json": {
+  "leaves": 1993,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 722,
+  "top": [
+   [
+    "/ik/off/rows[13]/fit_warm/updates_run",
+    10.0,
+    2.0
+   ],
+   [
+    "/ik/off/rows[13]/fit_cold/updates_run",
+    10.0,
+    5.0
+   ],
+   [
+    "/ik/off/rows[8]/fit_cold/updates_run",
+    5.0,
+    3.0
+   ],
+   [
+    "/ik/off/rows[8]/fit_warm/updates_run",
+    4.0,
+    2.0
+   ],
+   [
+    "/ik/off/rows[0]/fit_warm/updates_run",
+    3.0,
+    5.0
+   ],
+   [
+    "/fk/rows[4]/fit_cold/updates_run",
+    4.0,
+    3.0
+   ]
+  ]
+ },
+ "t3_roundtrip.json": {
+  "leaves": 375,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 130,
+  "top": [
+   [
+    "/ik_stretch_off/rows[4]/after_reload/readback_vs_solved/dist_mm/max",
+    0.0451,
+    0.0046
+   ],
+   [
+    "/ik_stretch_off/rows[4]/readback_vs_solved/dist_mm/max",
+    0.0451,
+    0.0046
+   ],
+   [
+    "/ik_stretch_off/rows[2]/touch_all_joints_worst/legacy[0]",
+    181.1294,
+    181.1693
+   ],
+   [
+    "/fk/rows[1]/readback_vs_solved/dist_mm/max",
+    0.0009,
+    0.0108
+   ],
+   [
+    "/fk/rows[1]/after_reload/readback_vs_solved/dist_mm/max",
+    0.0009,
+    0.0108
+   ],
+   [
+    "/ik_stretch_off/rows[4]/touch_all_joints_worst/legacy[0]",
+    445.0942,
+    445.1037
+   ]
+  ]
+ },
+ "t4_foot_hold.json": {
+  "leaves": 320,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 152,
+  "top": [
+   [
+    "/ik/off/retime_B_to_30/parts/toe_L/pos_mm_at_frame",
+    30.0,
+    26.0
+   ],
+   [
+    "/ik/found/retime_B_to_30/parts/toe_R/pos_mm_at_frame",
+    27.0,
+    30.0
+   ],
+   [
+    "/ik/found/retime_B_to_30/parts/toe_L/pos_mm_at_frame",
+    28.0,
+    25.0
+   ],
+   [
+    "/ik/found/slip/parts/toe_L/pos_mm_at_frame",
+    15.0,
+    18.0
+   ],
+   [
+    "/ik/off/retime_B_to_30/parts/toe_R/pos_mm_at_frame",
+    30.0,
+    28.0
+   ],
+   [
+    "/ik/off/slip/parts/toe_L/pos_mm_at_frame",
+    20.0,
+    18.0
+   ]
+  ]
+ },
+ "touch_fk.json": {
+  "leaves": 190,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 4,
+  "top": [
+   [
+    "/rig_readback[2]/forms/legacy/median_move_mm",
+    76.4854,
+    76.4842
+   ],
+   [
+    "/rig_readback[2]/forms/legacy/worst_move_mm",
+    198.297,
+    198.2977
+   ],
+   [
+    "/rig_readback[0]/forms/legacy/worst_move_mm",
+    279.2808,
+    279.2805
+   ],
+   [
+    "/rig_readback[0]/forms/legacy/worst_angle_deg",
+    20.1686,
+    20.1686
+   ]
+  ]
+ },
+ "touch_ik.json": {
+  "leaves": 190,
+  "only_v3": 0,
+  "only_v4": 0,
+  "differing": 26,
+  "top": [
+   [
+    "/off/rig_readback[3]/forms/legacy/worst_move_mm",
+    189.5358,
+    189.5539
+   ],
+   [
+    "/off/rig_readback[3]/forms/legacy/median_move_mm",
+    102.5394,
+    102.5573
+   ],
+   [
+    "/off/rig_readback[1]/forms/legacy/median_move_mm",
+    300.3957,
+    300.3872
+   ],
+   [
+    "/off/rig_readback[0]/forms/legacy/worst_move_mm",
+    279.2836,
+    279.2898
+   ],
+   [
+    "/found/rig_readback[3]/forms/legacy/worst_move_mm",
+    191.9569,
+    191.963
+   ],
+   [
+    "/found/rig_readback[3]/forms/legacy/median_move_mm",
+    105.4549,
+    105.4603
+   ]
+  ]
+ },
+ "touch_rig_touch.json": {
+  "leaves": 5783,
+  "only_v3": 0,
+  "only_v4": 166,
+  "differing": 1615,
+  "top": [
+   [
+    "/rows[324]/absolute_rewrite_mesh_mm",
+    386.021,
+    12.6696
+   ],
+   [
+    "/rows[324]/absolute_rewrite_rig_mm",
+    302.9945,
+    9.2683
+   ],
+   [
+    "/rows[320]/absolute_rewrite_mesh_mm",
+    279.3801,
+    12.6695
+   ],
+   [
+    "/rows[320]/absolute_rewrite_rig_mm",
+    270.8414,
+    9.2683
+   ],
+   [
+    "/rows[321]/absolute_rewrite_mesh_mm",
+    235.618,
+    0.0
+   ],
+   [
+    "/rows[321]/absolute_rewrite_rig_mm",
+    169.4818,
+    0.0
+   ]
+  ]
+ }
+}

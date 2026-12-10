@@ -1,0 +1,383 @@
+{
+ "format": 2,
+ "engine": "plain",
+ "subject": "A_imp_touch",
+ "note": "generated from the bones only",
+ "armature": "PLAIN ARMATURE A",
+ "meshes": [
+  "PLAIN MESH A"
+ ],
+ "joints": {
+  "mixamorig:Hips": {
+   "parent": null,
+   "bone": "mixamorig:Hips",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:Spine": {
+   "parent": "mixamorig:Hips",
+   "bone": "mixamorig:Spine",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:Spine1": {
+   "parent": "mixamorig:Spine",
+   "bone": "mixamorig:Spine1",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:Spine2": {
+   "parent": "mixamorig:Spine1",
+   "bone": "mixamorig:Spine2",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:Neck": {
+   "parent": "mixamorig:Spine2",
+   "bone": "mixamorig:Neck",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:Head": {
+   "parent": "mixamorig:Neck",
+   "bone": "mixamorig:Head",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:HeadTop_End": {
+   "parent": "mixamorig:Head",
+   "bone": "mixamorig:HeadTop_End",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:LeftShoulder": {
+   "parent": "mixamorig:Spine2",
+   "bone": "mixamorig:LeftShoulder",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:LeftArm": {
+   "parent": "mixamorig:LeftShoulder",
+   "bone": "mixamorig:LeftArm",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:LeftForeArm": {
+   "parent": "mixamorig:LeftArm",
+   "bone": "mixamorig:LeftForeArm",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:LeftHand": {
+   "parent": "mixamorig:LeftForeArm",
+   "bone": "mixamorig:LeftHand",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:RightShoulder": {
+   "parent": "mixamorig:Spine2",
+   "bone": "mixamorig:RightShoulder",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:RightArm": {
+   "parent": "mixamorig:RightShoulder",
+   "bone": "mixamorig:RightArm",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:RightForeArm": {
+   "parent": "mixamorig:RightArm",
+   "bone": "mixamorig:RightForeArm",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:RightHand": {
+   "parent": "mixamorig:RightForeArm",
+   "bone": "mixamorig:RightHand",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:LeftUpLeg": {
+   "parent": "mixamorig:Hips",
+   "bone": "mixamorig:LeftUpLeg",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:LeftLeg": {
+   "parent": "mixamorig:LeftUpLeg",
+   "bone": "mixamorig:LeftLeg",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:LeftFoot": {
+   "parent": "mixamorig:LeftLeg",
+   "bone": "mixamorig:LeftFoot",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:LeftToeBase": {
+   "parent": "mixamorig:LeftFoot",
+   "bone": "mixamorig:LeftToeBase",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:LeftToe_End": {
+   "parent": "mixamorig:LeftToeBase",
+   "bone": "mixamorig:LeftToe_End",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:RightUpLeg": {
+   "parent": "mixamorig:Hips",
+   "bone": "mixamorig:RightUpLeg",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:RightLeg": {
+   "parent": "mixamorig:RightUpLeg",
+   "bone": "mixamorig:RightLeg",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:RightFoot": {
+   "parent": "mixamorig:RightLeg",
+   "bone": "mixamorig:RightFoot",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:RightToeBase": {
+   "parent": "mixamorig:RightFoot",
+   "bone": "mixamorig:RightToeBase",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:RightToe_End": {
+   "parent": "mixamorig:RightToeBase",
+   "bone": "mixamorig:RightToe_End",
+   "end": "head",
+   "kind": "ball"
+  },
+  "mixamorig:HeadTop_End.tip": {
+   "parent": "mixamorig:HeadTop_End",
+   "bone": "mixamorig:HeadTop_End",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "mixamorig:LeftHand.tip": {
+   "parent": "mixamorig:LeftHand",
+   "bone": "mixamorig:LeftHand",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "mixamorig:RightHand.tip": {
+   "parent": "mixamorig:RightHand",
+   "bone": "mixamorig:RightHand",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "mixamorig:LeftToe_End.tip": {
+   "parent": "mixamorig:LeftToe_End",
+   "bone": "mixamorig:LeftToe_End",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "mixamorig:RightToe_End.tip": {
+   "parent": "mixamorig:RightToe_End",
+   "bone": "mixamorig:RightToe_End",
+   "end": "tail",
+   "kind": "tip"
+  }
+ },
+ "frame": {
+  "up": [
+   0,
+   0,
+   1.0
+  ],
+  "forward": [
+   0,
+   -1.0,
+   0
+  ]
+ },
+ "size": {
+  "root": "mixamorig:Hips",
+  "ground": [
+   "mixamorig:RightToe_End.tip"
+  ],
+  "ratio": 0.925,
+  "normalise": {
+   "height_m": 1.75,
+   "accept": [
+    0.0,
+    1000000000.0
+   ]
+  }
+ },
+ "mesh_follow": {
+  "mixamorig:Hips": "mixamorig:Hips",
+  "mixamorig:Spine": "mixamorig:Spine",
+  "mixamorig:Spine1": "mixamorig:Spine1",
+  "mixamorig:Spine2": "mixamorig:Spine2",
+  "mixamorig:Neck": "mixamorig:Neck",
+  "mixamorig:Head": "mixamorig:Head",
+  "mixamorig:HeadTop_End": "mixamorig:HeadTop_End",
+  "mixamorig:LeftShoulder": "mixamorig:LeftShoulder",
+  "mixamorig:LeftArm": "mixamorig:LeftArm",
+  "mixamorig:LeftForeArm": "mixamorig:LeftForeArm",
+  "mixamorig:LeftHand": "mixamorig:LeftHand",
+  "mixamorig:RightShoulder": "mixamorig:RightShoulder",
+  "mixamorig:RightArm": "mixamorig:RightArm",
+  "mixamorig:RightForeArm": "mixamorig:RightForeArm",
+  "mixamorig:RightHand": "mixamorig:RightHand",
+  "mixamorig:LeftUpLeg": "mixamorig:LeftUpLeg",
+  "mixamorig:LeftLeg": "mixamorig:LeftLeg",
+  "mixamorig:LeftFoot": "mixamorig:LeftFoot",
+  "mixamorig:LeftToeBase": "mixamorig:LeftToeBase",
+  "mixamorig:LeftToe_End": "mixamorig:LeftToe_End",
+  "mixamorig:RightUpLeg": "mixamorig:RightUpLeg",
+  "mixamorig:RightLeg": "mixamorig:RightLeg",
+  "mixamorig:RightFoot": "mixamorig:RightFoot",
+  "mixamorig:RightToeBase": "mixamorig:RightToeBase",
+  "mixamorig:RightToe_End": "mixamorig:RightToe_End"
+ },
+ "fk": {
+  "mixamorig:Spine": {
+   "control": "mixamorig:Spine",
+   "gain": 1.0
+  },
+  "mixamorig:Spine1": {
+   "control": "mixamorig:Spine1",
+   "gain": 1.0
+  },
+  "mixamorig:Spine2": {
+   "control": "mixamorig:Spine2",
+   "gain": 1.0
+  },
+  "mixamorig:Neck": {
+   "control": "mixamorig:Neck",
+   "gain": 1.0
+  },
+  "mixamorig:Head": {
+   "control": "mixamorig:Head",
+   "gain": 1.0
+  },
+  "mixamorig:HeadTop_End": {
+   "control": "mixamorig:HeadTop_End",
+   "gain": 1.0
+  },
+  "mixamorig:LeftShoulder": {
+   "control": "mixamorig:LeftShoulder",
+   "gain": 1.0
+  },
+  "mixamorig:LeftArm": {
+   "control": "mixamorig:LeftArm",
+   "gain": 1.0
+  },
+  "mixamorig:LeftForeArm": {
+   "control": "mixamorig:LeftForeArm",
+   "gain": 1.0
+  },
+  "mixamorig:LeftHand": {
+   "control": "mixamorig:LeftHand",
+   "gain": 1.0
+  },
+  "mixamorig:RightShoulder": {
+   "control": "mixamorig:RightShoulder",
+   "gain": 1.0
+  },
+  "mixamorig:RightArm": {
+   "control": "mixamorig:RightArm",
+   "gain": 1.0
+  },
+  "mixamorig:RightForeArm": {
+   "control": "mixamorig:RightForeArm",
+   "gain": 1.0
+  },
+  "mixamorig:RightHand": {
+   "control": "mixamorig:RightHand",
+   "gain": 1.0
+  },
+  "mixamorig:LeftUpLeg": {
+   "control": "mixamorig:LeftUpLeg",
+   "gain": 1.0
+  },
+  "mixamorig:LeftLeg": {
+   "control": "mixamorig:LeftLeg",
+   "gain": 1.0
+  },
+  "mixamorig:LeftFoot": {
+   "control": "mixamorig:LeftFoot",
+   "gain": 1.0
+  },
+  "mixamorig:LeftToeBase": {
+   "control": "mixamorig:LeftToeBase",
+   "gain": 1.0
+  },
+  "mixamorig:LeftToe_End": {
+   "control": "mixamorig:LeftToe_End",
+   "gain": 1.0
+  },
+  "mixamorig:RightUpLeg": {
+   "control": "mixamorig:RightUpLeg",
+   "gain": 1.0
+  },
+  "mixamorig:RightLeg": {
+   "control": "mixamorig:RightLeg",
+   "gain": 1.0
+  },
+  "mixamorig:RightFoot": {
+   "control": "mixamorig:RightFoot",
+   "gain": 1.0
+  },
+  "mixamorig:RightToeBase": {
+   "control": "mixamorig:RightToeBase",
+   "gain": 1.0
+  },
+  "mixamorig:RightToe_End": {
+   "control": "mixamorig:RightToe_End",
+   "gain": 1.0
+  }
+ },
+ "limbs": {},
+ "pins": {
+  "default": [],
+  "parts": {
+   "pin:mixamorig:HeadTop_End": [
+    "mixamorig:Head",
+    "mixamorig:HeadTop_End",
+    "mixamorig:HeadTop_End.tip"
+   ],
+   "pin:mixamorig:LeftHand": [
+    "mixamorig:LeftForeArm",
+    "mixamorig:LeftHand",
+    "mixamorig:LeftHand.tip"
+   ],
+   "pin:mixamorig:RightHand": [
+    "mixamorig:RightForeArm",
+    "mixamorig:RightHand",
+    "mixamorig:RightHand.tip"
+   ],
+   "pin:mixamorig:LeftToe_End": [
+    "mixamorig:LeftToeBase",
+    "mixamorig:LeftToe_End",
+    "mixamorig:LeftToe_End.tip"
+   ],
+   "pin:mixamorig:RightToe_End": [
+    "mixamorig:RightToeBase",
+    "mixamorig:RightToe_End",
+    "mixamorig:RightToe_End.tip"
+   ]
+  },
+  "orient": []
+ },
+ "solver": {},
+ "scenarios": {},
+ "roles": {},
+ "_scale": 132.07413208007813,
+ "plain_root": {
+  "control": "mixamorig:Hips",
+  "joint": "mixamorig:Hips"
+ }
+}

@@ -1,0 +1,126 @@
+{
+ "rows": [
+  {
+   "start": "rest_fk",
+   "write_mode": "ik",
+   "grab": "hand_L",
+   "flipped": 8,
+   "rig_mm": 0.0010335935249857697,
+   "mesh_mm": 0.0012484395613202794
+  },
+  {
+   "start": "rest_fk",
+   "write_mode": "ik",
+   "grab": "hips",
+   "flipped": 8,
+   "rig_mm": 0.0010335935249857697,
+   "mesh_mm": 0.0012484395613202794
+  },
+  {
+   "start": "rest_ik",
+   "write_mode": "fk",
+   "grab": "hand_L",
+   "flipped": 4,
+   "rig_mm": 0.0011778045972355231,
+   "mesh_mm": 0.0012283483116982726
+  },
+  {
+   "start": "rest_ik",
+   "write_mode": "fk",
+   "grab": "hips",
+   "flipped": 4,
+   "rig_mm": 0.0011778045972355231,
+   "mesh_mm": 0.0012283483116982726
+  },
+  {
+   "start": "clean_ik",
+   "write_mode": "fk",
+   "grab": "hand_L",
+   "flipped": 4,
+   "rig_mm": 50.020876075476366,
+   "mesh_mm": 50.68158645205863
+  },
+  {
+   "start": "clean_ik",
+   "write_mode": "fk",
+   "grab": "hips",
+   "flipped": 4,
+   "rig_mm": 50.020876075476366,
+   "mesh_mm": 50.68158645205863
+  },
+  {
+   "start": "A_fk_mixed",
+   "write_mode": "ik",
+   "grab": "hand_L",
+   "flipped": 8,
+   "rig_mm": 422.8065156299581,
+   "mesh_mm": 442.9126661656385
+  },
+  {
+   "start": "A_fk_mixed",
+   "write_mode": "ik",
+   "grab": "hips",
+   "flipped": 8,
+   "rig_mm": 422.8065156299581,
+   "mesh_mm": 442.9126661656385
+  },
+  {
+   "start": "B_ik_mixed",
+   "write_mode": "fk",
+   "grab": "hand_L",
+   "flipped": 5,
+   "rig_mm": 385.8551575737369,
+   "mesh_mm": 396.1845234310821
+  },
+  {
+   "start": "B_ik_mixed",
+   "write_mode": "fk",
+   "grab": "hips",
+   "flipped": 5,
+   "rig_mm": 385.8551575737369,
+   "mesh_mm": 396.1845234310821
+  },
+  {
+   "start": "L3_uarm_loc_fk",
+   "write_mode": "ik",
+   "grab": "hand_L",
+   "flipped": 8,
+   "rig_mm": 39.02025728274461,
+   "mesh_mm": 40.761762372350134
+  },
+  {
+   "start": "L3_uarm_loc_fk",
+   "write_mode": "ik",
+   "grab": "hips",
+   "flipped": 8,
+   "rig_mm": 39.02025728274461,
+   "mesh_mm": 40.761762372350134
+  },
+  {
+   "start": "W6_knees_bent",
+   "write_mode": "ik",
+   "grab": "hand_L",
+   "flipped": 8,
+   "rig_mm": 28.08325754581182,
+   "mesh_mm": 29.44292738475711
+  },
+  {
+   "start": "W6_knees_bent",
+   "write_mode": "ik",
+   "grab": "hips",
+   "flipped": 8,
+   "rig_mm": 28.08325754581182,
+   "mesh_mm": 29.44292738475711
+  }
+ ],
+ "info": {
+  "diag": "",
+  "ver": "v3",
+  "code": "<work>/puppet-round/v3_kit/code",
+  "puppet_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "blender": "5.4.0 Alpha",
+  "map_sha256": "97485f04cf8b9aefe45c513045801525a7068e58c2b9158266b2ec7ed7037d51",
+  "height_m": 1.7879999428987503,
+  "K": 1.0
+ }
+}

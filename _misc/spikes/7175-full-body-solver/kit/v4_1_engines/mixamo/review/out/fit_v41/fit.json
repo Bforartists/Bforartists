@@ -1,0 +1,436 @@
+{
+ "version": "v41",
+ "env": {
+  "PUPPET_SAMEB": null,
+  "PUPPET_NIL": null
+ },
+ "cap": 10,
+ "min_updates": 2,
+ "rows": [
+  {
+   "scenario": "reach",
+   "size": 0.4,
+   "mode": "fk",
+   "joint_mm": 0.004846954429274467,
+   "angle_deg": 0.006418737164683879,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    260.601410255383,
+    0.0
+   ],
+   "worst_joint": "toe_L"
+  },
+  {
+   "scenario": "reach",
+   "size": 0.4,
+   "mode": "ik",
+   "joint_mm": 0.3590502199956094,
+   "angle_deg": 0.08998701052721168,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    0.17735173502522186,
+    0.0
+   ],
+   "worst_joint": "farm_R"
+  },
+  {
+   "scenario": "reach",
+   "size": 0.7,
+   "mode": "fk",
+   "joint_mm": 0.00796718505695921,
+   "angle_deg": 0.00533438512266705,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    377.72895714672705,
+    0.0038165594562487894
+   ],
+   "worst_joint": "toe_L"
+  },
+  {
+   "scenario": "reach",
+   "size": 0.7,
+   "mode": "ik",
+   "joint_mm": 0.5578541796639804,
+   "angle_deg": 0.14105183216471015,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.007813439182364436
+   ],
+   "worst_joint": "farm_R"
+  },
+  {
+   "scenario": "reach",
+   "size": 1.0,
+   "mode": "fk",
+   "joint_mm": 0.005730856012219757,
+   "angle_deg": 0.0,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    440.4468737194103,
+    0.0
+   ],
+   "worst_joint": "toe_L"
+  },
+  {
+   "scenario": "reach",
+   "size": 1.0,
+   "mode": "ik",
+   "joint_mm": 0.8713912683181629,
+   "angle_deg": 0.21718353227498324,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    0.024687838056020595,
+    0.0
+   ],
+   "worst_joint": "farm_R"
+  },
+  {
+   "scenario": "crouch",
+   "size": 0.4,
+   "mode": "fk",
+   "joint_mm": 0.01554913137223482,
+   "angle_deg": 0.010456403055539241,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.0
+   ],
+   "worst_joint": "head_end"
+  },
+  {
+   "scenario": "crouch",
+   "size": 0.4,
+   "mode": "ik",
+   "joint_mm": 0.021529209176441605,
+   "angle_deg": 0.006621906491278438,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.004074098465594068
+   ],
+   "worst_joint": "foot_R"
+  },
+  {
+   "scenario": "crouch",
+   "size": 0.7,
+   "mode": "fk",
+   "joint_mm": 0.005647570732299268,
+   "angle_deg": 0.012438764262040944,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.0002384185791015625
+   ],
+   "worst_joint": "toe_L"
+  },
+  {
+   "scenario": "crouch",
+   "size": 0.7,
+   "mode": "ik",
+   "joint_mm": 0.01777112905976856,
+   "angle_deg": 0.013594319810582473,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.003933906555175781
+   ],
+   "worst_joint": "foot_L"
+  },
+  {
+   "scenario": "crouch",
+   "size": 1.0,
+   "mode": "fk",
+   "joint_mm": 0.0032355705724329475,
+   "angle_deg": 0.0,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.00763777183515613
+   ],
+   "worst_joint": "hand_L"
+  },
+  {
+   "scenario": "crouch",
+   "size": 1.0,
+   "mode": "ik",
+   "joint_mm": 0.028014343353755303,
+   "angle_deg": 0.006765637456369684,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.00763777183515613
+   ],
+   "worst_joint": "shin_L"
+  },
+  {
+   "scenario": "step",
+   "size": 0.4,
+   "mode": "fk",
+   "joint_mm": 0.006670391933701847,
+   "angle_deg": 0.008166927112099367,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.0
+   ],
+   "worst_joint": "toe_end_L"
+  },
+  {
+   "scenario": "step",
+   "size": 0.4,
+   "mode": "ik",
+   "joint_mm": 0.031220176526804345,
+   "angle_deg": 0.0,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.0038517700246342443
+   ],
+   "worst_joint": "farm_L"
+  },
+  {
+   "scenario": "step",
+   "size": 0.7,
+   "mode": "fk",
+   "joint_mm": 0.0037619868465020774,
+   "angle_deg": 0.0170056660816683,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    0.015375646402204434,
+    0.0
+   ],
+   "worst_joint": "hand_end_L"
+  },
+  {
+   "scenario": "step",
+   "size": 0.7,
+   "mode": "ik",
+   "joint_mm": 0.01727139315497979,
+   "angle_deg": 0.014816993900914293,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    0.026777548363600197,
+    0.00011920928955078125
+   ],
+   "worst_joint": "farm_L"
+  },
+  {
+   "scenario": "step",
+   "size": 1.0,
+   "mode": "fk",
+   "joint_mm": 0.0033356610417441417,
+   "angle_deg": 0.017733256752174752,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    0.037306527196308115,
+    0.0
+   ],
+   "worst_joint": "spine2"
+  },
+  {
+   "scenario": "step",
+   "size": 1.0,
+   "mode": "ik",
+   "joint_mm": 0.10241072196918362,
+   "angle_deg": 0.012790229003485103,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    0.06877415241199977,
+    0.0
+   ],
+   "worst_joint": "shin_L"
+  },
+  {
+   "scenario": "twist",
+   "size": 0.4,
+   "mode": "fk",
+   "joint_mm": 0.0028252325255661865,
+   "angle_deg": 0.0,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    106.38112241733457,
+    0.0
+   ],
+   "worst_joint": "foot_R"
+  },
+  {
+   "scenario": "twist",
+   "size": 0.4,
+   "mode": "ik",
+   "joint_mm": 0.013454349636683837,
+   "angle_deg": 0.00961395036895874,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.007647998300717088
+   ],
+   "worst_joint": "farm_L"
+  },
+  {
+   "scenario": "twist",
+   "size": 0.7,
+   "mode": "fk",
+   "joint_mm": 0.01017609619239949,
+   "angle_deg": 0.011966457701088349,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    205.1801270795323,
+    0.0
+   ],
+   "worst_joint": "toe_end_L"
+  },
+  {
+   "scenario": "twist",
+   "size": 0.7,
+   "mode": "ik",
+   "joint_mm": 0.018308501932834998,
+   "angle_deg": 0.014902439012527934,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.00013328003749250113
+   ],
+   "worst_joint": "farm_R"
+  },
+  {
+   "scenario": "twist",
+   "size": 1.0,
+   "mode": "fk",
+   "joint_mm": 0.014239540673348922,
+   "angle_deg": 0.012360989068093697,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    330.7037147913288,
+    0.0038443840733998055
+   ],
+   "worst_joint": "toe_end_R"
+  },
+  {
+   "scenario": "twist",
+   "size": 1.0,
+   "mode": "ik",
+   "joint_mm": 0.024878697385554187,
+   "angle_deg": 0.01264725794815987,
+   "updates": 2,
+   "settled": true,
+   "change_mm": [
+    0.007652642176486985
+   ],
+   "worst_joint": "farm_R"
+  },
+  {
+   "scenario": "knee",
+   "size": 0.4,
+   "mode": "fk",
+   "joint_mm": 0.0029723810353586627,
+   "angle_deg": 0.01881098393554956,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    0.304413015238149,
+    0.0
+   ],
+   "worst_joint": "hand_end_R"
+  },
+  {
+   "scenario": "knee",
+   "size": 0.4,
+   "mode": "ik",
+   "joint_mm": 0.049133000781454945,
+   "angle_deg": 0.019354902979463497,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    94.54762268167211,
+    0.0
+   ],
+   "worst_joint": "shin_R"
+  },
+  {
+   "scenario": "knee",
+   "size": 0.7,
+   "mode": "fk",
+   "joint_mm": 0.004860479082924703,
+   "angle_deg": 0.009445778601072995,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    0.19302183822050903,
+    0.0038462318908933824
+   ],
+   "worst_joint": "toe_L"
+  },
+  {
+   "scenario": "knee",
+   "size": 0.7,
+   "mode": "ik",
+   "joint_mm": 0.047974251489633406,
+   "angle_deg": 0.01824828021597343,
+   "updates": 4,
+   "settled": true,
+   "change_mm": [
+    132.51232190133788,
+    0.09742433432442325,
+    0.0
+   ],
+   "worst_joint": "shin_L"
+  },
+  {
+   "scenario": "knee",
+   "size": 1.0,
+   "mode": "fk",
+   "joint_mm": 0.0026753285554671664,
+   "angle_deg": 0.01496131183320423,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    0.11668801722508519,
+    0.0
+   ],
+   "worst_joint": "toe_end_L"
+  },
+  {
+   "scenario": "knee",
+   "size": 1.0,
+   "mode": "ik",
+   "joint_mm": 0.03498386342851079,
+   "angle_deg": 0.014957520033908475,
+   "updates": 3,
+   "settled": true,
+   "change_mm": [
+    158.95248265521127,
+    0.0
+   ],
+   "worst_joint": "shin_L"
+  }
+ ],
+ "fk": {
+  "joint_mm_max": 0.01554913137223482,
+  "angle_deg_max": 0.01881098393554956,
+  "updates_max": 3,
+  "updates_mean": 2.7333333333333334,
+  "settled": 15,
+  "n": 15
+ },
+ "ik": {
+  "joint_mm_max": 0.8713912683181629,
+  "angle_deg_max": 0.21718353227498324,
+  "updates_max": 4,
+  "updates_mean": 2.533333333333333,
+  "settled": 15,
+  "n": 15
+ }
+}

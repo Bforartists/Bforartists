@@ -1,0 +1,11 @@
+{
+ "subject": "C4",
+ "bones": 7,
+ "deform": 7,
+ "constraints": 0,
+ "drivers": 0,
+ "verts": 546,
+ "rest_eval_vs_base_mm": 0.00011920928955078125,
+ "unweighted_verts": 0,
+ "vgroups": 7
+}

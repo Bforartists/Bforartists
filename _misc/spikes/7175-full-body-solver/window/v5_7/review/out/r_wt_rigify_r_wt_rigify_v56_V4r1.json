@@ -1,0 +1,153 @@
+{
+ "summary": {
+  "code": "<work>/window/v5_6/code",
+  "kind": "rigify",
+  "map": "<work>/window/v5_6/code\\maps\\rigify__biped_light__readorg.json",
+  "set": "V",
+  "drags": 2,
+  "unfollowed_moves_total": 0,
+  "drags_with_unfollowed": 0,
+  "pops": 1,
+  "pops_in_reach": 1,
+  "pop_max_mm": 3.2,
+  "slip_max_mm": 0.28,
+  "slip_release_max_mm": 0.11,
+  "press_loss_max_mm": 0.0,
+  "miss_release_median_mm": 7.91,
+  "first_frame_jump_max_mm": 0.0,
+  "step_ms": {
+   "median": 24.19,
+   "p95": 33.58,
+   "max": 37.33,
+   "n": 51
+  },
+  "seconds": 1.5
+ },
+ "rows": [
+  {
+   "task": "V4 nod down",
+   "route": "A",
+   "drags": [
+    {
+     "dragged": "HeadTop",
+     "events": 32,
+     "steps": 26,
+     "press_read_loss_mm": 0.0,
+     "press_ms": 7.5,
+     "first_frame_jump_mm": 0.0,
+     "jump_max_mm": 34.9,
+     "pops": 0,
+     "pops_in_reach": 0,
+     "pop_max_mm": 0.0,
+     "pop_list": [],
+     "slip_max_mm": 0.28,
+     "slip_release_mm": 0.11,
+     "pinned_moved_vs_press_mm": 0.11,
+     "miss_release_mm": 11.34,
+     "unfollowed_moves": 0,
+     "unfollowed_release": [],
+     "step_ms": [
+      8.76,
+      6.65,
+      12.7,
+      28.3,
+      25.29,
+      21.59,
+      18.11,
+      22.84,
+      24.42,
+      24.19,
+      20.72,
+      22.09,
+      20.39,
+      21.51,
+      19.06,
+      33.53,
+      26.97,
+      26.9,
+      22.71,
+      16.69,
+      20.98,
+      22.6,
+      23.71,
+      23.0,
+      25.63,
+      25.12
+     ],
+     "release_ms": 12.6,
+     "settle_calls": 0,
+     "polish_calls": 2,
+     "task": "V4 nod down",
+     "route": "A",
+     "drag": 0
+    }
+   ]
+  },
+  {
+   "task": "V4 nod down",
+   "route": "B",
+   "drags": [
+    {
+     "dragged": "HeadTop",
+     "events": 40,
+     "steps": 25,
+     "press_read_loss_mm": 0.0,
+     "press_ms": 7.9,
+     "first_frame_jump_mm": 0.0,
+     "jump_max_mm": 41.9,
+     "pops": 1,
+     "pops_in_reach": 1,
+     "pop_max_mm": 3.2,
+     "pop_list": [
+      {
+       "f": 18,
+       "kind": "polish",
+       "mm": 3.2,
+       "joint": "hand_end_L",
+       "miss": 9.5
+      }
+     ],
+     "slip_max_mm": 0.28,
+     "slip_release_mm": 0.04,
+     "pinned_moved_vs_press_mm": 0.04,
+     "miss_release_mm": 4.48,
+     "unfollowed_moves": 0,
+     "unfollowed_release": [],
+     "step_ms": [
+      6.9,
+      6.68,
+      9.22,
+      27.11,
+      24.63,
+      22.16,
+      24.58,
+      29.17,
+      28.12,
+      21.84,
+      26.73,
+      25.31,
+      37.33,
+      32.03,
+      36.26,
+      23.6,
+      25.47,
+      24.32,
+      23.3,
+      29.23,
+      33.63,
+      29.32,
+      26.28,
+      21.26,
+      26.77
+     ],
+     "release_ms": 11.9,
+     "settle_calls": 0,
+     "polish_calls": 4,
+     "task": "V4 nod down",
+     "route": "B",
+     "drag": 0
+    }
+   ]
+  }
+ ]
+}

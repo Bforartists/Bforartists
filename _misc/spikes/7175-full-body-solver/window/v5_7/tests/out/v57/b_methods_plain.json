@@ -1,0 +1,150 @@
+{
+ "scenario": "plain",
+ "cases": {
+  "before: animation alone": {
+   "slide_max_in_range": 308.5045889362572,
+   "pinned": [
+    "mixamorig:LeftFoot",
+    "mixamorig:RightFoot"
+   ]
+  },
+  "IK": {
+   "not_possible": [
+    "LeftFoot: the map knows no IK control for it",
+    "RightFoot: the map knows no IK control for it"
+   ]
+  },
+  "HOLDERS": {
+   "used": {
+    "mixamorig:LeftFoot": "HOLDER",
+    "mixamorig:RightFoot": "HOLDER"
+   },
+   "messages": [
+    "LeftFoot: holder PuppetHold_mixamorig_LeftFoot: IK constraint 'Puppet Hold' on mixamorig:LeftLeg (chain of 2), target PuppetHold_mixamorig_LeftFoot",
+    "RightFoot: holder PuppetHold_mixamorig_RightFoot: IK constraint 'Puppet Hold' on mixamorig:RightLeg (chain of 2), target PuppetHold_mixamorig_RightFoot"
+   ],
+   "keys_written": 14,
+   "ms_total": 0.4666999993787613,
+   "slide_in_range_max_mm": 0.042594299120719145,
+   "slide_in_range_mean_mm": 0.01342089138943579,
+   "in_between_max_diff_to_puppet_solve_all_joints_mm": 200.64372809588392,
+   "in_between_max_diff_mid_joints_mm": 152.76173625967118,
+   "jump_at_range_end_mm": 319.77948784020367,
+   "jump_one_frame_before_end_mm": 0.0008970449533040769,
+   "jump_at_range_end_in_animation_alone_mm": 11.275011363801518,
+   "jump_first_frame_of_range_mm": 0.00015721431259817773,
+   "playback_identity_max_diff_mm": 0.0,
+   "removed_keys": {
+    "removed": 0,
+    "restored": 0,
+    "curves_removed": 0
+   },
+   "removed_holders": {
+    "constraints": 2,
+    "empties": 2,
+    "curves": 2
+   },
+   "curves_differing_after_removal": 0,
+   "holder_objects_left": []
+  },
+  "HOLDERS ramp 4": {
+   "used": {
+    "mixamorig:LeftFoot": "HOLDER",
+    "mixamorig:RightFoot": "HOLDER"
+   },
+   "messages": [
+    "LeftFoot: holder PuppetHold_mixamorig_LeftFoot: IK constraint 'Puppet Hold' on mixamorig:LeftLeg (chain of 2), target PuppetHold_mixamorig_LeftFoot",
+    "RightFoot: holder PuppetHold_mixamorig_RightFoot: IK constraint 'Puppet Hold' on mixamorig:RightLeg (chain of 2), target PuppetHold_mixamorig_RightFoot"
+   ],
+   "keys_written": 14,
+   "ms_total": 0.33800000164774247,
+   "slide_in_range_max_mm": 0.042594299120719145,
+   "slide_in_range_mean_mm": 0.01342089138943579,
+   "in_between_max_diff_to_puppet_solve_all_joints_mm": 200.64372809588392,
+   "in_between_max_diff_mid_joints_mm": 152.76173625967118,
+   "jump_at_range_end_mm": 63.95734498070266,
+   "jump_one_frame_before_end_mm": 0.0008970449533040769,
+   "jump_at_range_end_in_animation_alone_mm": 11.275011363801518,
+   "jump_first_frame_of_range_mm": 0.00015721431259817773,
+   "playback_identity_max_diff_mm": 0.0,
+   "removed_keys": {
+    "removed": 0,
+    "restored": 0,
+    "curves_removed": 0
+   },
+   "removed_holders": {
+    "constraints": 2,
+    "empties": 2,
+    "curves": 2
+   },
+   "curves_differing_after_removal": 0,
+   "holder_objects_left": []
+  },
+  "BAKE": {
+   "used": {
+    "mixamorig:LeftFoot": "BAKE",
+    "mixamorig:RightFoot": "BAKE"
+   },
+   "messages": [
+    "LeftFoot: baked (20 frames, step 1)",
+    "RightFoot: baked (20 frames, step 1)"
+   ],
+   "keys_written": 2193,
+   "ms_total": 1604.9275000004855,
+   "slide_in_range_max_mm": 0.01990815847906766,
+   "slide_in_range_mean_mm": 0.01398548105846282,
+   "in_between_max_diff_to_puppet_solve_all_joints_mm": 0.14662138577147912,
+   "in_between_max_diff_mid_joints_mm": 0.0010374515464458367,
+   "jump_at_range_end_mm": 11.530020560952938,
+   "jump_one_frame_before_end_mm": 0.00022001300841917695,
+   "jump_at_range_end_in_animation_alone_mm": 11.275011363801518,
+   "jump_first_frame_of_range_mm": 0.002253847581053199,
+   "playback_identity_max_diff_mm": 0.0,
+   "removed_keys": {
+    "removed": 2193,
+    "restored": 10,
+    "curves_removed": 103
+   },
+   "removed_holders": {
+    "constraints": 0,
+    "empties": 0,
+    "curves": 0
+   },
+   "curves_differing_after_removal": 0,
+   "holder_objects_left": []
+  },
+  "AUTO": {
+   "used": {
+    "mixamorig:LeftFoot": "HOLDER",
+    "mixamorig:RightFoot": "HOLDER"
+   },
+   "messages": [
+    "LeftFoot: holder PuppetHold_mixamorig_LeftFoot: IK constraint 'Puppet Hold' on mixamorig:LeftLeg (chain of 2), target PuppetHold_mixamorig_LeftFoot",
+    "RightFoot: holder PuppetHold_mixamorig_RightFoot: IK constraint 'Puppet Hold' on mixamorig:RightLeg (chain of 2), target PuppetHold_mixamorig_RightFoot"
+   ],
+   "keys_written": 14,
+   "ms_total": 0.3386999997019302,
+   "slide_in_range_max_mm": 0.042594299120719145,
+   "slide_in_range_mean_mm": 0.01342089138943579,
+   "in_between_max_diff_to_puppet_solve_all_joints_mm": 200.64372809588392,
+   "in_between_max_diff_mid_joints_mm": 152.76173625967118,
+   "jump_at_range_end_mm": 319.77948784020367,
+   "jump_one_frame_before_end_mm": 0.0008970449533040769,
+   "jump_at_range_end_in_animation_alone_mm": 11.275011363801518,
+   "jump_first_frame_of_range_mm": 0.00015721431259817773,
+   "playback_identity_max_diff_mm": 0.0,
+   "removed_keys": {
+    "removed": 0,
+    "restored": 0,
+    "curves_removed": 0
+   },
+   "removed_holders": {
+    "constraints": 2,
+    "empties": 2,
+    "curves": 2
+   },
+   "curves_differing_after_removal": 0,
+   "holder_objects_left": []
+  }
+ }
+}

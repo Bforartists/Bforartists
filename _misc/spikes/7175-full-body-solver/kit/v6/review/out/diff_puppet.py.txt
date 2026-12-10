@@ -1,0 +1,261 @@
+--- v5_3/code/puppet.py	2026-12-09 06:42:57.331682300 -0500
++++ v6/code/puppet.py	2026-12-09 17:19:32.155673600 -0500
+@@ -1,4 +1,7 @@
+-"""V5.3 (marked "V53"): the budgeted step() no longer stalls (a cut sub-step counts as passed, the iterate of a cut solve is kept and shown, `pending` is False once the newest target is solved at the loose
++"""V6 (marked "V6 (item N)", see FIX_REPORT_V6.md): soft joint limits (the press pose is read as the rig has it, the solver charges a soft cost outside the range), the grab point (a drag target attached to a bone),
++waist (no orientation hold on a dragged share group joint), knee (springs below a dragged knee kept), chains (size guard, root in the normal group), time based fade of a switched off pin that release() no longer drops,
++IK foot lever from the rig, relative "could not follow" compare.
++V5.3 (marked "V53"): the budgeted step() no longer stalls (a cut sub-step counts as passed, the iterate of a cut solve is kept and shown, `pending` is False once the newest target is solved at the loose
+ tolerance, the damping floor and the stop rule of the staged solver were retuned), release() has a time cap and says if it stopped early, step() / settle() work with the old solver, a rotation pin switched on
+ in the middle of a drag keeps the orientation it had then, a pin switched off fades out over the next calls instead of letting go in one solve, the Rigify hips location pin no longer frees the pelvis orientation,
+ three carry modes (solver.carry_mode: rigid | hang | room), a pinned elbow does not fight the swivel term. See FIX_REPORT_V5_3.md in the folder above this one.
+@@ -35,6 +38,7 @@
+     return os.environ.get(name, default) if os.environ.get("PUPPET_TUNING") == "1" else default  # V52
+ 
+ 
++CHAIN_SPRING = float(_env("PUPPET_CHAIN_SPRING", "0.3"))   # V6 (item 5): strength of the mass springs on a chain without limbs (1.0 on a body)
+ HERE = os.path.dirname(os.path.abspath(__file__))
+ SOLVER = os.path.join(HERE, "solver")
+ if SOLVER not in sys.path: sys.path.insert(0, SOLVER)
+@@ -63,6 +67,7 @@
+ BUDGET_MS_RIGGED = float(_env("PUPPET_BUDGET_MS_RIGGED", "35"))   # V52: the same for a rig with constraint driven controls (Rigify): its write-back needs more rounds, the solve gets a little more
+ UNFOLLOW_MM = float(_env("PUPPET_UNFOLLOW_MM", "5.0"))     # V52 (F9): a write-back that stops with the rig this far (mm) from the solver's pose is recorded as `unfollowed`
+ LAM_MIN53 = float(_env("PUPPET_LAM_MIN", "0.01"))   # V53: damping floor of the staged solver's inner solves. 0.01 = the V5.2 value, kept: 1e-4 / 1e-3 / 3e-3 converge a little faster but break "same mouse point, same pose" on Rigify (chest erratic revisit 0.1 -> 30 mm, knee 0.3 -> 5 mm); tuning switch PUPPET_LAM_MIN
++FADE_MS = float(_env("PUPPET_FADE_MS", "700"))   # V6 (item 6): a pin switched off in the middle of a drag fades out over this many milliseconds (time based; V5.3 counted solver calls: over a second with a still mouse). The shape: two decades in the first quarter, two in the rest
+ FADE_RATE = float(_env("PUPPET_FADE_RATE", "0.5"))   # V53: a pin switched off in the middle of a drag fades out: its weight is multiplied by this at every solving call (step / settle) while it is above FADE_KNEE of the pin weight
+ FADE_SLOW = float(_env("PUPPET_FADE_SLOW", "0.85"))   # V53: below FADE_KNEE of the pin weight the pin fades at this rate: the joint only starts to move when its pin is about as strong as its spring (3 to 4 decades down), so the last two decades carry the whole relaxation and need small steps
+ FADE_KNEE = float(_env("PUPPET_FADE_KNEE", "1e-2"))  # V53
+@@ -269,7 +274,7 @@
+             ref = lat if abs(y @ lat) < 0.85 else up
+             x = ref - (ref @ y) * y; x = x / np.linalg.norm(x); z = np.cross(x, y)
+             Q.append(np.stack([x, y, z], 1))
+-        height = float((P @ up).max() - (P @ up).min())
++        height = max(float((P @ up).max() - (P @ up).min()), 0.5 * float(np.ptp(P, axis=0).max()))  # V6 (item 5): a chain lying flat has no extent along up; the size falls back to half its largest extent (tube review: ZeroDivisionError at solve_puppet.py:866 and a 406 mm miss on a nearly flat snake); a standing body is unchanged
+         nz = m.get("size", {}).get("normalise", dict(height_m=1.75, accept=[1.0, 2.6]))
+         K = 1.0 if nz["accept"][0] <= height <= nz["accept"][1] else nz["height_m"] / height
+         P = P * K
+@@ -315,7 +320,7 @@
+         # starts where a control changes a segment length, and it makes starts where an unwritten tweak control moves a joint worse (../../v4_1/PUPPET_REPORT_V4_1.md, section on the unwritten tweak controls) V52
+         self.live_lengths = bool(self.map.get("live_lengths", False)) if "PUPPET_LIVE_LENGTHS" not in os.environ else os.environ["PUPPET_LIVE_LENGTHS"] != "0"
+         self.bone2j = {b: idx[j] for b, j in m.get("mesh_follow", {}).items()}
+-        self.height = float((self.S.P0 @ up).max() - (self.S.P0 @ up).min())
++        self.height = max(float((self.S.P0 @ up).max() - (self.S.P0 @ up).min()), 0.5 * float(np.ptp(self.S.P0, axis=0).max()))  # V6 (item 5): same rule as above
+         sz = m["size"]; root = self.S.idx[sz["root"]]
+         self.scale = float((self.S.P0[root] @ up - min(self.S.P0[self.S.idx[g]] @ up for g in sz["ground"])) / sz["ratio"])
+         if "scale_m" in sz: self.scale = float(sz["scale_m"])         # V5 (stage 2): the character size given directly (a chain that does not stand up has no root height above ground); optional
+@@ -373,24 +378,43 @@
+         a.update(kw)
+         return PuppetSolver(S, preset=preset or DEFAULT_PRESET, **a)
+ 
+-    def _make_v5_solver(self, preset, spring=1.0, ramp=None, carry=None, solve_tol=None, pin_ramp_hi=None, max_iter_stage=None, **kw):  # V5, V51
++    def _make_v5_solver(self, preset, spring=None, ramp=None, carry=None, solve_tol=None, pin_ramp_hi=None, max_iter_stage=None, **kw):  # V5, V51
+         skw = {k: v for k, v in dict(ramp=ramp, carry=carry, solve_tol=solve_tol, pin_ramp_hi=pin_ramp_hi, max_iter=max_iter_stage).items() if v is not None}  # V51
+         S = self.S; m = self.map; sv = m.get("solver", {}); stiff = np.ones(S.N)  # V5
++        gs = sv.get("group_stiffness")  # V6 (item 2): the puppet preset's group stiffness (neck + clavicles, spine, hips, body position) from the map: a list of four numbers or a dict g2 / g3 / g4 / body. The per joint table solver.stiffness is only used by the older presets: the staged solver multiplies the prior of whole groups, a per joint table did nothing there (Mixamo and tube reviews)
++        if gs is not None: skw["m_lo"] = tuple(float(gs[k]) for k in ("g2", "g3", "g4", "body")) if isinstance(gs, dict) else tuple(float(x) for x in gs)  # V6 (item 2)
+         for n, v in sv.get("stiffness", {}).items(): stiff[S.idx[n]] = v  # V5
+         a = dict(w_pin=DEFAULTS["w_pin"], w_drag=DEFAULTS["w_drag"], orient_w=DEFAULTS["orient_w"], mu=DEFAULTS["mu"], max_iter=DEFAULTS["max_iter"],  # V5
+                  drag_clamp=0.10 * self.scale, orient_joints=[S.idx[j] for j in m["pins"].get("orient", [])], stiffness=stiff,  # V5
+                  hold_joints=[S.idx[j] for j in sv.get("hold_orientation", [])], hold_w=sv.get("hold_w", 300.0), hold_when_dragged=sv.get("hold_when_dragged", False),  # V5
+-                 share_groups=[[S.idx[j] for j in g] for g in sv.get("share_groups", [])], share_w=sv.get("share_w", 300.0),  # V5
++                 share_groups=[[S.idx[j] for j in g] for g in sv.get("share_groups", [])], share_w=float(_env("PUPPET_SHARE_W", sv.get("share_w", 300.0))),  # V5, V6 (tuning: PUPPET_SHARE_W)
+                  swivel_chains=[tuple(S.idx[j] for j in lm["joints"][:3]) for lm in self.limbs.values()], swivel_w=sv.get("swivel_w", 100.0))  # V5
+         a.update(kw)  # V5
++        if "limit_w" in sv: a.setdefault("limit_w", float(sv["limit_w"]))
++        if "limit_w_hinge" in sv: a.setdefault("limit_w_hinge", float(sv["limit_w_hinge"]))  # V6 (item 1)  # V6 (item 1): map: weight of the soft limit cost
++        if "soft_limits" in sv: a.setdefault("soft_limits", bool(sv["soft_limits"]))  # V6 (item 1): map: false = the V5.3 hard clamp for this rig
+         a["orient_joints"] = []      # the V5 solvers take every orientation hold from the session (a pin of kind rot or both; part pins listed in pins.orient are turned into pin_rot by DragSession), so a pin of kind loc holds the position only
+         if preset == "press_e+": return SP.PuppetSolver(S, preset="press_e", **a)  # V5
+         a["lam_min"] = LAM_MIN53  # V53: damping floor of the puppet preset (the old solver keeps 0.01)
+         a["mu"] = a["mu"] * MU_SCALE52      # V52: the posture prior of the puppet preset (the press_e+ preset above keeps DEFAULTS["mu"])
+         a["root_w"] = 0.0          # the body position is held by its own spring (the root joint has mass), not by the old root weight  # V5
+         st = SP.derive_stages(S, self.up, sv.get("stages"))  # V5
++        if spring is None:  # V6 (item 5): mass springs hold the free parts of a body in the room; on a chain (no limbs) they make the bend bell shaped, weaker there. map: solver.spring
++            spring = float(sv["spring"]) if "spring" in sv else (1.0 if st.get("has_limbs", True) else CHAIN_SPRING)
+         return SP.PuppetStaged(S, lambda sp: SP.PuppetSolver(S, preset="press_e", pos_spring=sp, **a), self.joint_masses(), st, spring=spring, height=self.height, w_drag=a["w_drag"], mu=a["mu"], **skw)  # V5; V51 (skw: ramp, carry, solve_tol)
+ 
++    # ---- V6 (item 3): the grab point ---------------------------------------------------------------------------------------------------------------------------------------
++    def grab_from_world(self, pose, joint, point_world):
++        """V6 (item 3): the offset (in the bone's own frame, puppet units) of a point in the scene (world units, e.g. where the mouse ray hit the skin) from the joint of `pose` (a joint name or index), as the bone sits in `pose`.
++        Pass it as `grab=` to DragSession.press: the dragged point is then this point of the bone, and the bone turns when the point is pulled off its axis."""
++        S = self.S; j = S.idx[joint] if isinstance(joint, str) else int(joint)
++        return S.Q[j].T @ (pose.W[j].T @ (np.asarray(self.to_puppet(point_world), float) - pose.P[j]))
++
++    def grab_world(self, pose, joint, off):
++        """V6 (item 3): the scene position (world units) of the grab point `off` (bone frame offset) of `joint` in `pose`"""
++        S = self.S; j = S.idx[joint] if isinstance(joint, str) else int(joint)
++        return self.to_world(pose.P[j] + pose.W[j] @ (S.Q[j] @ np.asarray(off, float)))
++
+     def rest_pose(self): return Pose(self.S)
+ 
+     def refresh_lengths(self, P=None):
+@@ -437,7 +461,10 @@
+             D[i] = self.Rn @ Da @ self.Rn.T
+         return P, D
+ 
+-    def read_pose(self, clamp=True):
++    def read_pose(self, clamp=None):
++        """V6 (item 1): clamp=None (default) reads the pose exactly as the rig has it (soft limits: the pose of a hand made twist, a hyperextended elbow or an elbow turned out of its hinge plane is the pose the
++        puppet starts from, a press without a move writes nothing and the read-back is 0.0 mm). clamp=True is the V5.3 read (every joint clamped to its box, hinges projected on their axis)."""
++        if clamp is None: clamp = not SP.SOFT_LIMITS  # V6 (item 1)
+         P, D = self.joint_world(); S = self.S
+         if self.live_lengths: self.refresh_lengths(P)          # V4 (5.7): lengths read from the rig with the pose
+         W = D.copy()
+@@ -640,7 +667,8 @@
+                 if max(lo, ro) < FULL_INFL: Cb[c] = self._constraint_effect(c)  # V5
+         # V5 (c): channel values at press, to put back what a drag changed by less than the tolerance and to bracket new curves
+         chan0 = {c: self._chan_now(c) for c, kind, j, gain in items}  # V5
+-        self.base = dict(pose=pose.copy(), M=M, B=Bb, flipped=flipped, anchor_off=off, over=over, C=Cb, chan0=chan0)  # V5
++        Prig, _ = self.joint_world()  # V6 (items 7): where the rig's own joints are at press (the model's FK of the read pose differs from it where the rig is stretched or has a part the puppet cannot hold)
++        self.base = dict(pose=pose.copy(), M=M, B=Bb, flipped=flipped, anchor_off=off, over=over, C=Cb, chan0=chan0, Prig=Prig, gap0=Prig - pose.P)  # V5, V6 (item 7)
+         self.changed = set(); self.pending_key_filter = None; self.overridden = set()          # V4.1: controls whose channels this session really wrote  # V5
+         self._snap = {}; self._delta = {}   # V51 (F2)
+ 
+@@ -706,7 +734,8 @@
+                     tgt_p = (self.Minv @ np.append(pose.P[S.idx[j]] / self.K, 1.0))[:3]
+                     if rel:
+                         j0 = (self.Minv @ np.append(B0["pose"].P[S.idx[j]] / self.K, 1.0))[:3]
+-                        head_t = tgt_p + Wd @ (h0 - j0)
++                        jr0 = (self.Minv @ np.append(B0["Prig"][S.idx[j]] / self.K, 1.0))[:3]  # V6 (item 7): the lever is taken from the rig's own joint at press, not the model's: on a stretched IK leg the model's foot sits at rest length, the lever was the stretch and the free foot turned with it (22.6 / 45.7 / 68.8 mm foot slide at 50 / 100 / 150 mm stretch, v5.5 review finding 4)
++                        head_t = h0 + (tgt_p - j0) + (Wd - np.eye(3)) @ (h0 - jr0)  # V6 (item 7): the same as tgt_p + Wd (h0 - j0) while the leg is not stretched
+                     else:
+                         jb = self.bones[self.org[S.idx[j]]]
+                         jp = np.array(jb.head_local if self.ends[S.idx[j]] == "head" else jb.tail_local)
+@@ -895,7 +924,8 @@
+             t0 = time.perf_counter(); self.write(pose, items, corr); tw += time.perf_counter() - t0; tu += self.update()  # V51
+             if tc: corr[tc] = corr.get(tc, np.zeros(3)) + self.translate_residual(pose)  # V51
+             cur, _ = self.joint_world()  # V51
+-            gap = float(np.linalg.norm(cur - pose.P, axis=1).max()); self.last_gaps.append(gap / self.K * 1e3)   # V51: gap in mm after each round (diagnostic)
++            g0_ = self.base["gap0"] if getattr(self, "base", None) is not None else 0.0  # V6 (item 7): what the rig had different from the puppet at press (a pose the map cannot read) is not a failure to follow
++            gap = float(np.linalg.norm(cur - pose.P - g0_, axis=1).max()); self.last_gaps.append(gap / self.K * 1e3)   # V51: gap in mm after each round (diagnostic)
+             if gap < tol: break  # V51
+             if prev is not None and float(np.linalg.norm(cur - prev, axis=1).max()) < tol: break  # V51
+             prev = cur  # V51
+@@ -1175,7 +1205,7 @@
+         self.R = R; self.solver = solver; self.mode = mode; self.memory = memory
+         self.budget_ms = budget_ms if budget_ms is not None else (BUDGET_MS_RIGGED if len(getattr(R, "_cbones", ()) or ()) > 0 else BUDGET_MS)  # V52: solve time per step() call (ms); a rig with constraint driven bones needs more write rounds
+         self.unfollowed = []; self._goal = None; self._cum_goal = None; self._cum_it = 0; self._t_prev = None; self._tight = True; self._done = True; self._dirty = False; self._sig0 = None; self.n_substeps = 0; self.sub_ms = []  # V52
+-        self.fading = []  # V53
++        self.fading = []; self._fade_frozen = False; self.clock_fn = time.perf_counter; self.grab = None  # V53, V6 (items 3, 6): clock_fn: the clock of the fade (a test may run a simulated clock)
+         self.pinned = list(R.map["pins"]["default"]) if pinned is None else list(pinned)
+         self.converge = V51 if converge is None else converge; self.n_moves = 0; self._rebased = False; self._t_prev = None; self.rounds = []; self.gaps = []        # V51: converge = write_step repeats write + update until the rig has the solver's pose (F2)
+ 
+@@ -1188,7 +1218,11 @@
+     def to_puppet(self, p_world): return self.R.to_puppet(p_world)  # V51
+     def to_world(self, p_puppet): return self.R.to_world(p_puppet)  # V51
+     def joint_positions_world(self, pose=None): return self.R.to_world((self.pose if pose is None else pose).P)  # V51
+-    def dragged_world(self): return self.R.to_world(self.pose.P[self.dj])  # V51
++    def dragged_world(self): return self.R.to_world(self._pt(self.pose))  # V51, V6 (item 3): the grab point if there is one
++
++    def _pt(self, pose):  # V6 (item 3): the dragged point of `pose`: the joint, or the grab point attached to its bone
++        if self.grab is None: return pose.P[self.dj]
++        return pose.P[self.dj] + pose.W[self.dj] @ (self.R.S.Q[self.dj] @ self.grab)
+ 
+     def step(self, target_world, budget_ms=None):  # V51, V52, V53
+         """one mouse event: target in scene units. V52: anytime. Solve toward the newest target for at most `budget_ms` (default self.budget_ms; at least one sub-step), write, update until the rig
+@@ -1279,12 +1313,19 @@
+         if self.n_moves == 0 or not getattr(self.solver, "uses_warm", False): return  # V53: before the first move nothing has moved: no pose to hold
+         rw = self.extra_w.get("pin_rot_w", {}) if hasattr(self, "extra_w") else {}  # V53
+         for j in joints:  # V53
+-            for t in [t_ for t_ in self.pins if t_[0] == j]: self.fading.append(dict(kind="loc", j=int(j), pt=np.asarray(t[1], float).copy(), c=(t[2] if len(t) > 2 else None), s=1.0))  # V53
+-            if j in self.extra.get("pin_rot", ()): self.fading.append(dict(kind="rot", j=int(j), W=np.asarray(rw[j] if j in rw else self.ref.W[j], float).copy(), s=1.0))  # V53
+-        self._complete = False; self._tight = False; self._done = False  # V53: the next solve has a different problem
++            for t in [t_ for t_ in self.pins if t_[0] == j]: self.fading.append(dict(kind="loc", j=int(j), pt=np.asarray(t[1], float).copy(), c=(t[2] if len(t) > 2 else None), s=1.0, t0=self.clock_fn()))  # V53, V6 (item 6): t0
++            if j in self.extra.get("pin_rot", ()): self.fading.append(dict(kind="rot", j=int(j), W=np.asarray(rw[j] if j in rw else self.ref.W[j], float).copy(), s=1.0, t0=self.clock_fn()))  # V53, V6
++        self._complete = False; self._tight = False; self._done = False; self._fade_frozen = False  # V53: the next solve has a different problem
++
++    @staticmethod
++    def _fade_curve(x):  # V6 (item 6): weight scale of a fading pin after the fraction x of the fade time: 1 -> 1e-4, two decades in the first quarter of the time and two in the rest (the joint only starts to move when the pin is about as strong as its spring, the last two decades carry the relaxation)
++        if x >= 1.0: return 0.0
++        return 10.0 ** (-2.0 * x / 0.25) if x < 0.25 else 10.0 ** (-2.0 - 2.0 * (x - 0.25) / 0.75)
+ 
+     def _fade_tick(self):  # V53: one solving call: every fading pin gets weaker
+-        for f in self.fading: f["s"] *= (FADE_RATE if f["s"] > FADE_KNEE else FADE_SLOW)  # V53
++        if self._fade_frozen: return  # V6 (item 6): release() holds the fade where it is
++        now = self.clock_fn(); T = max(FADE_MS, 1.0) * 1e-3  # V6 (item 6): time based, not counted in solver calls
++        for f in self.fading: f["s"] = self._fade_curve((now - f["t0"]) / T)  # V6 (item 6)
+         self.fading = [f for f in self.fading if f["s"] > FADE_END]  # V53
+ 
+     def has_pin(self, joint, kind=None):  # V51
+@@ -1358,13 +1399,17 @@
+         if (self.pin_list and any(len(p) > 2 for p in pins)) or self.extra:  # V5
+             if not getattr(self.solver, "supports_locks", False): raise ValueError("this solver cannot take pins along a bone, PIN rotation or locks: use preset 'puppet' or 'press_e+'")  # V5
+ 
+-    def press(self, pose, drag_joint, pinned=None, key=None, pin_specs=None, locks=None, authored=True):  # V5
++    def press(self, pose, drag_joint, pinned=None, key=None, pin_specs=None, locks=None, authored=True, grab=None):  # V5, V6 (item 3)
++        """V6 (item 3): grab = None (the joint itself is dragged) or the offset, in the bone's own frame and in puppet units, of the point of the bone that is dragged (Rig.grab_from_world turns a scene point into it).
++        The mouse target is then where that point should go; pulling it off the bone's axis turns the bone. Needs the puppet preset."""
+         R = self.R; S = R.S
+         pinned = self.pinned if pinned is None else pinned
+         if getattr(R, "live_lengths", False) and R.refresh_lengths() > 1e-9: pose = Pose(S, pose.root.copy(), pose.rv.copy())       # V4 (5.7): lengths read at every press
++        self.grab = None if grab is None else np.asarray(grab, float).copy()  # V6 (item 3)
++        if self.grab is not None and not getattr(self.solver, "uses_warm", False): raise ValueError("a grab point needs the puppet preset")  # V6 (item 3)
+         self.pose0 = pose.copy(); self.pose = pose; self.ref = Reference.from_pose(pose); self.dj = drag_joint
+         self.ref_pose = pose.copy(); self._warm = {}; self._rebased = False; self._t_prev = None; self.n_moves = 0; self.rounds = []; self.gaps = []        # V51: the solver's reference (pose0 stays the press for the write-back)
+-        self.unfollowed = []; self._goal = None; self._cum_goal = None; self._cum_it = 0; self._done = True; self._dirty = False; self._complete = True; self.n_substeps = 0; self.sub_ms = []; self._est = None; self._last_t = None; self._tight = True; self.fading = []        # V52, V53
++        self.unfollowed = []; self._goal = None; self._cum_goal = None; self._cum_it = 0; self._done = True; self._dirty = False; self._complete = True; self.n_substeps = 0; self.sub_ms = []; self._est = None; self._last_t = None; self._tight = True; self.fading = []; self._fade_frozen = False        # V52, V53, V6
+         released = R.part_of(S.names[drag_joint])
+         pins = []
+         for pid in pinned:
+@@ -1385,12 +1430,12 @@
+         return self
+ 
+     def _solve_at(self, t, deadline=None, final=True):  # V52: one solve of the staged solver at the target t, from the pose of the last one
+-        if not self._dirty and float(np.linalg.norm(t - self.ref_pose.P[self.dj])) < 1e-6 * self.R.height:   # the target is where the dragged joint is at the press and no pin or lock was switched: the press pose itself (V51: touch writes nothing)  # V52
++        if not self._dirty and float(np.linalg.norm(t - self._pt(self.ref_pose))) < 1e-6 * self.R.height:   # the target is where the dragged joint is at the press and no pin or lock was switched: the press pose itself (V51: touch writes nothing)  # V52
+             p = self.ref_pose.copy(); p.iters = 0; self.pose = p; self.solver.complete = True; return p  # V52
+         kw = dict(self.extra); kw.update(getattr(self, "extra_w", {}))  # V52
+         if self.fading:  # V53: pins that are being switched off
+             kw["soft_pins"] = [(f["j"], f["pt"], f["c"], f["s"]) for f in self.fading if f["kind"] == "loc"]; kw["soft_rot"] = {f["j"]: (f["W"], f["s"]) for f in self.fading if f["kind"] == "rot"}  # V53
+-        p = self.solver.solve(self.pose, self.pins, (self.dj, t), ref=self.ref, warm=self._warm, deadline=deadline, final=final, **kw)  # V52
++        p = self.solver.solve(self.pose, self.pins, ((self.dj, t) if self.grab is None else (self.dj, t, self.grab)), ref=self.ref, warm=self._warm, deadline=deadline, final=final, **kw)  # V52, V6 (item 3)
+         self.pose = p; return p  # V52
+ 
+     def _advance(self, budget_ms, tight=True, jump=True):  # V52, V53
+@@ -1401,8 +1446,8 @@
+         the next. (2) A solve at the goal that the deadline cuts keeps its iterate (shown) and continues in the next call from there. (3) `_done` (not pending) is set when the goal is solved at the loose
+         tolerance; the tight solve (`tight`) is for release()."""  # V52, V53
+         goal = self._goal; smax = SUB_STEP * self.R.height; t0 = time.perf_counter()  # V52
+-        if self.fading: self._fade_tick(); self._complete = False; self._tight = False  # V53: fading pins weaken once per call; the problem changed
+-        prev = self._t_prev if self._t_prev is not None else self.ref_pose.P[self.dj].copy(); n = 0  # V52  # V53
++        if self.fading and not self._fade_frozen: self._fade_tick(); self._complete = False; self._tight = False  # V53: fading pins weaken once per call; the problem changed  # V6 (item 6): not after release() froze the fade
++        prev = self._t_prev if self._t_prev is not None else np.array(self._pt(self.ref_pose), float); n = 0  # V52  # V53  # V6 (item 3)
+         if budget_ms is not None and jump and JUMP_BUDGET > 1.0:  # V53: a mouse jump (several sub-steps away) gets a longer call, once, instead of 3 calls of 25 ms over 100 ms: up to JUMP_BUDGET x the budget
+             need = int(math.ceil(float(np.linalg.norm(goal - prev)) / max(smax, 1e-12)))  # V53
+             if need > 2: budget_ms = min(max(budget_ms, need * 1.2 * (self._est if self._est is not None else 0.008) * 1e3), JUMP_BUDGET * budget_ms)  # V53
+@@ -1423,7 +1468,7 @@
+             if ok or not at_goal: prev = nxt  # V52, V53: a cut sub-step on the way counts as passed (its iterate is the next start); only a cut solve at the goal itself is continued
+             if at_goal: self._tight = bool(tight and ok)  # V52
+             dt = time.perf_counter() - ts; self.sub_ms.append(dt * 1e3); self._est = dt if self._est is None else 0.7 * self._est + 0.3 * dt; n += 1  # V52
+-            if ok and at_goal: self._done = (bool(tight) or LOOSE_DONE) and not self.fading; break  # V52, V53: solved at the loose tolerance = not pending (release() runs the tight solve)
++            if ok and at_goal: self._done = (bool(tight) or LOOSE_DONE) and not (self.fading and not self._fade_frozen); break  # V52, V53: solved at the loose tolerance = not pending (release() runs the tight solve)
+             if budget_ms is not None and (time.perf_counter() - t0 + (self._est or 0.0)) > budget_ms * 1e-3: self._done = False; break  # V52
+         self._t_prev = prev  # V52
+ 
+@@ -1457,7 +1502,7 @@
+         if not converge: self.rounds.append(1); return self.R.step(self.pose, self.items, self.corr)  # V51
+         out = self.R.step_converged(self.pose, self.items, self.corr); self.rounds.append(self.R.last_rounds); self.gaps.append(self.R.last_gap_mm)  # V51  # V52
+         if self.R.last_gap_mm > UNFOLLOW_MM:  # V52 (F9): the rounds stopped and the rig is still this far from the solver's pose (a constraint overrides a written control): say which joint and how far
+-            cur, _ = self.R.joint_world(); dd = np.linalg.norm(cur - self.pose.P, axis=1) / self.R.K * 1e3; jx = int(np.argmax(dd))  # V52
++            cur, _ = self.R.joint_world(); g0_ = self.R.base["gap0"] if getattr(self.R, "base", None) is not None else 0.0; dd = np.linalg.norm(cur - self.pose.P - g0_, axis=1) / self.R.K * 1e3; jx = int(np.argmax(dd))  # V52, V6 (item 7): relative to the press
+             self.unfollowed.append(dict(move=self.n_moves, joint=self.R.S.names[jx], mm=round(float(dd[jx]), 2), rounds=int(self.R.last_rounds)))  # V52
+         return out  # V51  # V52
+ 
+@@ -1465,7 +1510,7 @@
+         """V53: the tight solve of the newest target, then the write-back and the fit. The solve has a time cap (max_ms, default RELEASE_CAP_MS = 250): when it is used up the best pose so far is written
+         (every iterate is a valid improvement) and the result says so: result["release"] = dict(stopped_early, solve_ms, cap_ms, substeps)."""  # V53
+         cap = RELEASE_CAP_MS if max_ms is None else float(max_ms); t_rel = time.perf_counter(); early = False; ns0 = self.n_substeps  # V53
+-        if self.fading: self.fading = []; self._complete = False; self._tight = False; self._done = False  # V53: a pin that is still fading is gone for the final solve
++        if self.fading: self._fade_frozen = True; self._complete = False; self._tight = False; self._done = False  # V6 (item 6): the rest of the fade is not dropped (V5.3 let the pin go at once: up to 287 mm jump at release): the tight solve holds the pins at the strength they have now, the pose written is the pose that was shown
+         if getattr(self.solver, "uses_warm", False) and self._goal is not None:  # V53
+             while self.pending or not self._tight:  # V52, V53: finish the job: every sub-step toward the newest target, then the tight solve at it
+                 left = cap - (time.perf_counter() - t_rel) * 1e3  # V53
+@@ -1477,7 +1522,7 @@
+         fr = self.R.fit(self.pose, self.mode, items=self.items, corr=self.corr)
+         # V5 (c): put back what changed by less than the tolerance; a press that did not move writes and keys nothing
+         tgt = getattr(self, "last_target", None)  # V5
+-        travel = float(np.linalg.norm(np.asarray(tgt, float) - self.pose0.P[self.dj])) / self.R.K * 1e3 / self.R.tscale_world if tgt is not None else 0.0  # V5; V51 (F13): in mm of a 1.75 m character, so the touch rule scales with the character
++        travel = float(np.linalg.norm(np.asarray(tgt, float) - self._pt(self.pose0))) / self.R.K * 1e3 / self.R.tscale_world if tgt is not None else 0.0  # V5; V51 (F13): in mm of a 1.75 m character, so the touch rule scales with the character
+         st = self.R.settle(travel); fr["session"] = dict(st, overridden=sorted(self.R.overridden), dragged_target_travel_mm=travel)  # V5
+         fr["overridden"] = sorted(self.R.overridden)  # V5
+         worst = {}  # V52 (F9): the joints the rig could not follow: worst gap per joint over the drag

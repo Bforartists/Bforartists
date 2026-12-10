@@ -1,0 +1,129 @@
+{
+ "kind": "tworoot",
+ "joints": [
+  "mixamorig:Hips",
+  "mixamorig:Spine",
+  "mixamorig:Spine1",
+  "mixamorig:Spine2",
+  "mixamorig:Neck",
+  "mixamorig:Head",
+  "mixamorig:HeadTop_End",
+  "mixamorig:LeftShoulder",
+  "mixamorig:LeftArm",
+  "mixamorig:LeftForeArm",
+  "mixamorig:LeftHand",
+  "mixamorig:RightShoulder",
+  "mixamorig:RightArm",
+  "mixamorig:RightForeArm",
+  "mixamorig:RightHand",
+  "mixamorig:LeftUpLeg",
+  "mixamorig:LeftLeg",
+  "mixamorig:LeftFoot",
+  "mixamorig:LeftToeBase",
+  "mixamorig:LeftToe_End",
+  "mixamorig:RightUpLeg",
+  "mixamorig:RightLeg",
+  "mixamorig:RightFoot",
+  "mixamorig:RightToeBase",
+  "mixamorig:RightToe_End",
+  "Prop",
+  "mixamorig:HeadTop_End.tip",
+  "mixamorig:LeftHand.tip",
+  "mixamorig:RightHand.tip",
+  "mixamorig:LeftToe_End.tip",
+  "mixamorig:RightToe_End.tip",
+  "Prop.tip"
+ ],
+ "roots_in_map": [
+  "mixamorig:Hips",
+  "Prop"
+ ],
+ "rows": [
+  {
+   "start": "rest",
+   "touch_worst_mesh_mm": 4.180683577104105e-11,
+   "touch_error": null,
+   "drags": [
+    {
+     "target": [
+      0.0,
+      -0.13,
+      1.65
+     ],
+     "rig_miss_mm": 0.29783704083849943,
+     "puppet_miss_mm": 0.2978838074631534,
+     "puppet_vs_rig_mm": 1795.1322540590604
+    },
+    {
+     "target": [
+      0.4,
+      -0.35,
+      1.2
+     ],
+     "rig_miss_mm": 0.22445611111124594,
+     "puppet_miss_mm": 0.22430964169534828,
+     "puppet_vs_rig_mm": 1795.1322540590604
+    },
+    {
+     "target": [
+      -0.2,
+      -0.12,
+      1.42
+     ],
+     "rig_miss_mm": 0.32014338146573806,
+     "puppet_miss_mm": 0.3201627212952293,
+     "puppet_vs_rig_mm": 1795.1322540590604
+    }
+   ],
+   "prop_moved_by_hand_drag_mm": 0.0,
+   "drag_prop_tip": {
+    "rig_miss_mm": 111.80339887498951,
+    "puppet_miss_mm": 1846.6184784878587,
+    "body_moved_mm": 0.0
+   }
+  },
+  {
+   "start": "user pose (arm down 50, prop turned 40)",
+   "touch_worst_mesh_mm": 0.0003384893146634265,
+   "touch_error": null,
+   "drags": [
+    {
+     "target": [
+      0.0,
+      -0.13,
+      1.65
+     ],
+     "rig_miss_mm": 0.29347666018078694,
+     "puppet_miss_mm": 0.2932799731570635,
+     "puppet_vs_rig_mm": 1795.1322540590604
+    },
+    {
+     "target": [
+      0.4,
+      -0.35,
+      1.2
+     ],
+     "rig_miss_mm": 0.1673616526337288,
+     "puppet_miss_mm": 0.16731876205234664,
+     "puppet_vs_rig_mm": 1795.1322540590604
+    },
+    {
+     "target": [
+      -0.2,
+      -0.12,
+      1.42
+     ],
+     "rig_miss_mm": 0.2757097872160543,
+     "puppet_miss_mm": 0.27559207368871236,
+     "puppet_vs_rig_mm": 1795.1322540590604
+    }
+   ],
+   "prop_moved_by_hand_drag_mm": 0.0,
+   "drag_prop_tip": {
+    "rig_miss_mm": 260.8350871000302,
+    "puppet_miss_mm": 1821.0872343219778,
+    "body_moved_mm": 0.0001812804548535496
+   }
+  }
+ ]
+}

@@ -1,0 +1,197 @@
+{
+ "kind": "c4",
+ "rows": [
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "root to [-0.089, -0.194, 1.012]",
+   "dist_mm": 214.24568367655328,
+   "rig_miss_mm": 19.438013416834103,
+   "pinned_moved_mm": 0.15840193629264832,
+   "root_bone_turned_deg": 89.97904408202984
+  },
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "root to [-0.056, -0.07, 1.056]",
+   "dist_mm": 105.68512242015473,
+   "rig_miss_mm": 64.38680622861104,
+   "pinned_moved_mm": 0.3121907413005829,
+   "root_bone_turned_deg": 90.03451215088532
+  },
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "root to [-0.048, -0.006, 0.967]",
+   "dist_mm": 58.78840159227666,
+   "rig_miss_mm": 3.719698648276446,
+   "pinned_moved_mm": 0.013520949520170689,
+   "root_bone_turned_deg": 90.00009425730882
+  },
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "root to [-0.055, -0.002, 1.06]",
+   "dist_mm": 80.89221621228796,
+   "rig_miss_mm": 80.25516205222993,
+   "pinned_moved_mm": 0.23762361705303192,
+   "root_bone_turned_deg": 90.0013223199231
+  },
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "root to [-0.145, 0.143, 1.083]",
+   "dist_mm": 219.43004927317392,
+   "rig_miss_mm": 74.88780306916463,
+   "pinned_moved_mm": 0.6141997575759888,
+   "root_bone_turned_deg": 89.91747137935549
+  },
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "root to [0.01, -0.052, 1.161]",
+   "dist_mm": 169.63681344144268,
+   "rig_miss_mm": 55.253414231646495,
+   "pinned_moved_mm": 0.39128977060317993,
+   "root_bone_turned_deg": 90.02069967496882
+  },
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "root to [-0.072, 0.004, 1.035]",
+   "dist_mm": 80.03994581409042,
+   "rig_miss_mm": 72.96231370219455,
+   "pinned_moved_mm": 0.25698232650756836,
+   "root_bone_turned_deg": 89.99747418789408
+  },
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "root to [0.12, -0.012, 1.117]",
+   "dist_mm": 167.99833860212206,
+   "rig_miss_mm": 52.21577495201977,
+   "pinned_moved_mm": 0.3279194235801697,
+   "root_bone_turned_deg": 89.99709493219761
+  },
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "root to [-0.064, 0.019, 0.956]",
+   "dist_mm": 80.15760383367376,
+   "rig_miss_mm": 1.4294544446371342,
+   "pinned_moved_mm": 0.0049491627141833305,
+   "root_bone_turned_deg": 89.99996166198592
+  },
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "root to [-0.062, -0.03, 0.99]",
+   "dist_mm": 69.34081878634912,
+   "rig_miss_mm": 28.220719811053268,
+   "pinned_moved_mm": 0.11589612066745758,
+   "root_bone_turned_deg": 90.00526985822484
+  },
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "root to [-0.213, -0.05, 0.99]",
+   "dist_mm": 219.01486417491063,
+   "rig_miss_mm": 52.56069585101208,
+   "pinned_moved_mm": 0.44384080171585083,
+   "root_bone_turned_deg": 90.0186317325228
+  },
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "root to [-0.071, 0.187, 1.104]",
+   "dist_mm": 225.2437616218542,
+   "rig_miss_mm": 23.391444922091264,
+   "pinned_moved_mm": 0.1911981701850891,
+   "root_bone_turned_deg": 89.97346866616452
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "root to [-0.089, -0.194, 1.012]",
+   "dist_mm": 214.24568367655328,
+   "rig_miss_mm": 0.20942264178746448,
+   "pinned_moved_mm": 0.0037313129287213087,
+   "root_bone_turned_deg": 66.90306412242131
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "root to [-0.056, -0.07, 1.056]",
+   "dist_mm": 105.68512242015473,
+   "rig_miss_mm": 0.515948673331606,
+   "pinned_moved_mm": 0.0032164042349904776,
+   "root_bone_turned_deg": 82.33843913927305
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "root to [-0.048, -0.006, 0.967]",
+   "dist_mm": 58.78840159227666,
+   "rig_miss_mm": 0.36512201253788173,
+   "pinned_moved_mm": 0.0031167035922408104,
+   "root_bone_turned_deg": 89.2854772582438
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "root to [-0.055, -0.002, 1.06]",
+   "dist_mm": 80.89221621228796,
+   "rig_miss_mm": 0.554765186135645,
+   "pinned_moved_mm": 0.0034673663321882486,
+   "root_bone_turned_deg": 91.56802864452992
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "root to [-0.145, 0.143, 1.083]",
+   "dist_mm": 219.43004927317392,
+   "rig_miss_mm": 0.6216599966499888,
+   "pinned_moved_mm": 0.0034316456876695156,
+   "root_bone_turned_deg": 113.57530320776972
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "root to [0.01, -0.052, 1.161]",
+   "dist_mm": 169.63681344144268,
+   "rig_miss_mm": 0.7426082964620339,
+   "pinned_moved_mm": 0.005755374673753977,
+   "root_bone_turned_deg": 81.52177515506119
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "root to [-0.072, 0.004, 1.035]",
+   "dist_mm": 80.03994581409042,
+   "rig_miss_mm": 0.47649226233474185,
+   "pinned_moved_mm": 0.002677076729014516,
+   "root_bone_turned_deg": 92.41579083557359
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "root to [0.12, -0.012, 1.117]",
+   "dist_mm": 167.99833860212206,
+   "rig_miss_mm": 0.38190122762692247,
+   "pinned_moved_mm": 0.003963360097259283,
+   "root_bone_turned_deg": 88.94263497087935
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "root to [-0.064, 0.019, 0.956]",
+   "dist_mm": 80.15760383367376,
+   "rig_miss_mm": 0.6564326471214298,
+   "pinned_moved_mm": 0.005466911941766739,
+   "root_bone_turned_deg": 92.2576543360321
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "root to [-0.062, -0.03, 0.99]",
+   "dist_mm": 69.34081878634912,
+   "rig_miss_mm": 0.14079801246774126,
+   "pinned_moved_mm": 0.0006595769664272666,
+   "root_bone_turned_deg": 86.81416755961898
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "root to [-0.213, -0.05, 0.99]",
+   "dist_mm": 219.01486417491063,
+   "rig_miss_mm": 0.3257923898661115,
+   "pinned_moved_mm": 0.00187369913328439,
+   "root_bone_turned_deg": 89.05615003303325
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "root to [-0.071, 0.187, 1.104]",
+   "dist_mm": 225.2437616218542,
+   "rig_miss_mm": 0.5577232711647572,
+   "pinned_moved_mm": 0.0036495451349765062,
+   "root_bone_turned_deg": 118.11510712291444
+  }
+ ]
+}

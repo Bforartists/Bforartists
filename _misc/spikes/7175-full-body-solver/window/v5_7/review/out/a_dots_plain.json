@@ -1,0 +1,241 @@
+{
+ "kind": "plain",
+ "joints": 30,
+ "height_m": 1.8539999276399612,
+ "views": {
+  "fill 0.75 yaw 0": {
+   "nn_px_median": 32.1,
+   "nn_px_min": 4.5,
+   "under_36px": 19,
+   "under_18px": 8,
+   "closest": [
+    [
+     "mixamorig:RightToe_End",
+     "mixamorig:RightToe_End.tip",
+     4.5
+    ],
+    [
+     "mixamorig:RightToe_End.tip",
+     "mixamorig:RightToe_End",
+     4.5
+    ],
+    [
+     "mixamorig:LeftToe_End.tip",
+     "mixamorig:LeftToe_End",
+     4.5
+    ],
+    [
+     "mixamorig:LeftToe_End",
+     "mixamorig:LeftToe_End.tip",
+     4.5
+    ],
+    [
+     "mixamorig:RightToeBase",
+     "mixamorig:RightToe_End",
+     8.8
+    ],
+    [
+     "mixamorig:LeftToeBase",
+     "mixamorig:LeftToe_End",
+     8.8
+    ]
+   ],
+   "px_per_100mm": 35.9
+  },
+  "fill 0.75 yaw 28": {
+   "nn_px_median": 30.8,
+   "nn_px_min": 8.5,
+   "under_36px": 19,
+   "under_18px": 8,
+   "closest": [
+    [
+     "mixamorig:LeftToe_End.tip",
+     "mixamorig:LeftToe_End",
+     8.5
+    ],
+    [
+     "mixamorig:LeftToe_End",
+     "mixamorig:LeftToe_End.tip",
+     8.5
+    ],
+    [
+     "mixamorig:RightToe_End.tip",
+     "mixamorig:RightToe_End",
+     8.7
+    ],
+    [
+     "mixamorig:RightToe_End",
+     "mixamorig:RightToe_End.tip",
+     8.7
+    ],
+    [
+     "mixamorig:LeftShoulder",
+     "mixamorig:RightShoulder",
+     12.9
+    ],
+    [
+     "mixamorig:RightShoulder",
+     "mixamorig:LeftShoulder",
+     12.9
+    ]
+   ],
+   "px_per_100mm": 35.9
+  },
+  "fill 0.75 yaw 90": {
+   "nn_px_median": 13.7,
+   "nn_px_min": 0.2,
+   "under_36px": 28,
+   "under_18px": 21,
+   "closest": [
+    [
+     "mixamorig:LeftShoulder",
+     "mixamorig:RightShoulder",
+     0.2
+    ],
+    [
+     "mixamorig:RightShoulder",
+     "mixamorig:LeftShoulder",
+     0.2
+    ],
+    [
+     "mixamorig:RightHand",
+     "mixamorig:RightHand.tip",
+     0.5
+    ],
+    [
+     "mixamorig:RightHand.tip",
+     "mixamorig:RightHand",
+     0.5
+    ],
+    [
+     "mixamorig:LeftHand.tip",
+     "mixamorig:LeftHand",
+     0.9
+    ],
+    [
+     "mixamorig:LeftHand",
+     "mixamorig:LeftHand.tip",
+     0.9
+    ]
+   ],
+   "px_per_100mm": 36.3
+  },
+  "fill 1.50 yaw 0": {
+   "nn_px_median": 65.1,
+   "nn_px_min": 15.3,
+   "under_36px": 8,
+   "under_18px": 4,
+   "closest": [
+    [
+     "mixamorig:RightToe_End",
+     "mixamorig:RightToe_End.tip",
+     15.3
+    ],
+    [
+     "mixamorig:RightToe_End.tip",
+     "mixamorig:RightToe_End",
+     15.3
+    ],
+    [
+     "mixamorig:LeftToe_End.tip",
+     "mixamorig:LeftToe_End",
+     15.3
+    ],
+    [
+     "mixamorig:LeftToe_End",
+     "mixamorig:LeftToe_End.tip",
+     15.3
+    ],
+    [
+     "mixamorig:RightToeBase",
+     "mixamorig:RightToe_End",
+     29.1
+    ],
+    [
+     "mixamorig:LeftToeBase",
+     "mixamorig:LeftToe_End",
+     29.1
+    ]
+   ],
+   "px_per_100mm": 71.1
+  },
+  "fill 1.50 yaw 28": {
+   "nn_px_median": 64.4,
+   "nn_px_min": 20.6,
+   "under_36px": 6,
+   "under_18px": 0,
+   "closest": [
+    [
+     "mixamorig:LeftToe_End.tip",
+     "mixamorig:LeftToe_End",
+     20.6
+    ],
+    [
+     "mixamorig:LeftToe_End",
+     "mixamorig:LeftToe_End.tip",
+     20.6
+    ],
+    [
+     "mixamorig:RightToe_End.tip",
+     "mixamorig:RightToe_End",
+     20.9
+    ],
+    [
+     "mixamorig:RightToe_End",
+     "mixamorig:RightToe_End.tip",
+     20.9
+    ],
+    [
+     "mixamorig:LeftShoulder",
+     "mixamorig:RightShoulder",
+     26.1
+    ],
+    [
+     "mixamorig:RightShoulder",
+     "mixamorig:LeftShoulder",
+     26.1
+    ]
+   ],
+   "px_per_100mm": 71.3
+  },
+  "fill 1.50 yaw 90": {
+   "nn_px_median": 27.9,
+   "nn_px_min": 2.4,
+   "under_36px": 21,
+   "under_18px": 12,
+   "closest": [
+    [
+     "mixamorig:LeftShoulder",
+     "mixamorig:RightShoulder",
+     2.4
+    ],
+    [
+     "mixamorig:RightShoulder",
+     "mixamorig:LeftShoulder",
+     2.4
+    ],
+    [
+     "mixamorig:RightHand",
+     "mixamorig:RightHand.tip",
+     2.6
+    ],
+    [
+     "mixamorig:RightHand.tip",
+     "mixamorig:RightHand",
+     2.6
+    ],
+    [
+     "mixamorig:LeftHand.tip",
+     "mixamorig:LeftHand",
+     8.3
+    ],
+    [
+     "mixamorig:LeftHand",
+     "mixamorig:LeftHand.tip",
+     8.3
+    ]
+   ],
+   "px_per_100mm": 72.7
+  }
+ }
+}

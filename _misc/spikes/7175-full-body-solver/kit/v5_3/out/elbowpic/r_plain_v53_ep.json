@@ -1,0 +1,36 @@
+{
+ "kind": "plain",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "height_m": 1.8539999276399612,
+ "puppet_sha": "46a9062a9e9da91f",
+ "solver_sha": "087c194c2a817b9b",
+ "elbowpic": [
+  {
+   "drag": 0,
+   "dragged": "RightForeArm",
+   "miss": 2.46,
+   "chest_mm": 61.3,
+   "head_mm": 80.4,
+   "hips_mm": 32.2,
+   "pops": 0,
+   "slip": 0.01,
+   "lag_ms": 13.1
+  },
+  {
+   "drag": 1,
+   "dragged": "RightHandTip",
+   "miss": 1.53,
+   "chest_mm": 0.8,
+   "head_mm": 1.6,
+   "hips_mm": 0.3,
+   "pops": 9,
+   "slip": 0.07,
+   "lag_ms": 420.2
+  }
+ ],
+ "seconds": {
+  "elbowpic": 1.7
+ }
+}

@@ -1,0 +1,12 @@
+RIG=<work>/kit/v5/rigs/cloudrig_light.blend MAP=<work>/kit/v5/maps/cloud_T.json PREFIX=cloudT_v4_1 ./run_h.sh v4_1 check check
+RIG=<work>/kit/v5/rigs/cloudrig_light.blend MAP=<work>/kit/v5/maps/cloud_T.json PREFIX=cloudT_v5 V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_h.sh v5 check check
+RIG=<work>/kit/v5/rigs/cloudrig_light.blend MAP=<work>/kit/v5/maps/cloud_LIKOR.json PREFIX=cloudLIKOR_v4_1 ./run_h.sh v4_1 check check
+RIG=<work>/kit/v5/rigs/cloudrig_light.blend MAP=<work>/kit/v5/maps/cloud_LIKOR.json PREFIX=cloudLIKOR_v5 V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_h.sh v5 check check
+RIG=<rigs>/rigify__biped_light.blend PREFIX=rigify_v5s1 V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_h.sh v5 check check
+RIG=<rigs>/rigcreator__biped_light.blend MAP=<work>/kit/v5/maps/rc_spine1.json PREFIX=oldtest_rc CODE_TESTS=<work>/kit/v4_1/code ./run_t.sh v4_1 touchkeys touchkeys
+RIG=<rigs>/mixamo__biped_light.blend MAP=<work>/kit/v5/maps/mixamo_best.json PREFIX=oldtest_mx CODE_TESTS=<work>/kit/v4_1/code ./run_t.sh v4_1 touchkeys touchkeys
+RIG=<rigs>/arp__biped_light.blend MAP=<work>/kit/v5/maps/arp_best_read.json PREFIX=oldtest_arp CODE_TESTS=<work>/kit/v4_1/code ./run_t.sh v4_1 touchkeys touchkeys
+RIG=<work>/kit/v5/rigs/cloudrig_light.blend MAP=<work>/kit/v5/maps/cloud_LIKOR.json PREFIX=oldtest_cloud CODE_TESTS=<work>/kit/v4_1/code ./run_t.sh v4_1 touchkeys touchkeys
+RIG=<rigs>/rigcreator__biped_light.blend MAP=<work>/kit/v5/maps/rc_spine1.json PREFIX=rcA_v5 V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_t.sh v5 smalldrag smalldrag
+RIG=<rigs>/mixamo__biped_light.blend MAP=<work>/kit/v5/maps/mixamo_best.json PREFIX=mx_v5 V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_t.sh v5 smalldrag smalldrag
+RIG=<rigs>/mixamo__biped_light.blend MAP=<work>/kit/v5/maps/mixamo_best.json PREFIX=mx_v4_1 ./run_t.sh v4_1 smalldrag smalldrag

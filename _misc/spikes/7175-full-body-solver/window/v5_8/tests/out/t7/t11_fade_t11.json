@@ -1,0 +1,40 @@
+{
+ "fade_in_reaches_1_at_s": 0.12,
+ "alpha_at_60ms": {
+  "5": 0.5
+ },
+ "same_section_no_restart_alpha_min": 1.0,
+ "cross_fade_samples": [
+  {
+   "5": 0.833,
+   "7": 0.25
+  },
+  {
+   "5": 0.611,
+   "7": 0.583
+  },
+  {
+   "5": 0.333,
+   "7": 1.0
+  },
+  {
+   "7": 1.0
+  }
+ ],
+ "old_section_gone_at_s": 0.18,
+ "active_during": true,
+ "active_when_settled": false,
+ "fade_out_gone_at_s": 0.18,
+ "active_after_out": false,
+ "setting_0_instant_in": {
+  "3": 1.0
+ },
+ "setting_0_instant_out": {},
+ "timer_registered_before": false,
+ "timer_registered_while_active": true,
+ "ticks_until_stop": 8,
+ "tick_returned_None_when_settled": true,
+ "fade_timer_flag_after": false,
+ "timer_registered_after_unregister": false,
+ "watch_timer_after_unregister": false
+}

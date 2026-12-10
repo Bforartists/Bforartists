@@ -1,0 +1,247 @@
+{
+ "kind": "plain",
+ "code": "<work>/window/v5_7/code",
+ "cases": {
+  "S1": {
+   "error": "Traceback (most recent call last):\n  File \"<work>/window/v5_7\\review\\scripts\\b_bake.py\", line 80, in <module>\n    op = bpy.ops.puppet.bake(step=1); ca = B.curves(full=True); bpy.ops.ed.undo(); G[\"C\"] = PW.CORE; cu = B.curves(full=True)\n                                                                ~~~~~~~~~~~~~~~^^\nRuntimeError: Operator bpy.ops.ed.undo.poll() failed, context is incorrect\n"
+  },
+  "S2 overlapping ranges (L 1-16, R 8-24)": {
+   "frames": [
+    1,
+    24
+   ],
+   "slide_after": {
+    "mixamorig:LeftFoot": 0.017,
+    "mixamorig:RightFoot": 0.017
+   },
+   "slide_before": null,
+   "footL_jump_16_17": {
+    "16": 0.0,
+    "17": 260.55,
+    "18": 17.72
+   },
+   "footL_anim_alone": {
+    "16": 20.37,
+    "17": 19.21,
+    "18": 17.73
+   },
+   "footR_jump_at_start_7_8": {
+    "8": 18.22,
+    "9": 0.02
+   },
+   "footR_anim": {
+    "8": 17.73,
+    "9": 19.21
+   },
+   "footR_before_range_changed_mm": 1.05,
+   "footL_after_range_changed_mm": 1.26,
+   "remove_exact": true
+  },
+  "S3 foot loc+rot 1-24": {
+   "slide_after": {
+    "mixamorig:LeftFoot": 0.015
+   },
+   "rot_err_before_deg": 0.0,
+   "rot_err_after_deg": 0.0
+  },
+  "S4 full-body action keyed 1/20/40, pin 15-25": {
+   "frames": [
+    15,
+    25
+   ],
+   "slide_before": 177.8,
+   "slide_after": {
+    "mixamorig:LeftFoot": 0.326
+   },
+   "jump_14_15": {
+    "15": 25.37
+   },
+   "jump_25_26": {
+    "26": 18.36
+   },
+   "anim_alone": {
+    "15": 16.22,
+    "26": 31.93
+   },
+   "outside_range_changed_mm_frames_2_14": 36.684,
+   "outside_range_changed_mm_frames_26_39": 190.101,
+   "per_frame_outside": [
+    [
+     5,
+     14.4
+    ],
+    [
+     10,
+     36.7
+    ],
+    [
+     13,
+     26.1
+    ],
+    [
+     14,
+     15.3
+    ],
+    [
+     26,
+     187.0
+    ],
+    [
+     27,
+     190.1
+    ],
+    [
+     30,
+     166.0
+    ],
+    [
+     35,
+     64.0
+    ],
+    [
+     39,
+     3.3
+    ]
+   ],
+   "baked_key_interpolation": [
+    "BEZIER"
+   ],
+   "remove_exact": true
+  },
+  "S5 stepped (CONSTANT) full-body action, pin 15-25": {
+   "frames": [
+    15,
+    25
+   ],
+   "slide_before": 238.3,
+   "slide_after": {
+    "mixamorig:LeftFoot": 0.502
+   },
+   "jump_14_15": {
+    "15": 0.0
+   },
+   "jump_25_26": {
+    "26": 0.0
+   },
+   "anim_alone": {
+    "15": 0.0,
+    "26": 0.0
+   },
+   "outside_range_changed_mm_frames_2_14": 0.0,
+   "outside_range_changed_mm_frames_26_39": 238.174,
+   "per_frame_outside": [
+    [
+     5,
+     0.0
+    ],
+    [
+     10,
+     0.0
+    ],
+    [
+     13,
+     0.0
+    ],
+    [
+     14,
+     0.0
+    ],
+    [
+     26,
+     238.2
+    ],
+    [
+     27,
+     238.2
+    ],
+    [
+     30,
+     238.2
+    ],
+    [
+     35,
+     238.2
+    ],
+    [
+     39,
+     238.2
+    ]
+   ],
+   "baked_key_interpolation": [
+    "BEZIER",
+    "CONSTANT"
+   ],
+   "remove_exact": true
+  },
+  "S6 partial channels + Euler legs": {
+   "rotation_modes": [
+    "XYZ",
+    "XYZ",
+    "XYZ",
+    "XYZ",
+    "XYZ",
+    "XYZ"
+   ],
+   "slide_after": {
+    "mixamorig:LeftFoot": 0.038,
+    "mixamorig:RightFoot": 0.022
+   },
+   "slide_half_frames_max_mm": 818.56,
+   "euler_worst_step_between_keys_deg": [
+    179.6,
+    [
+     "pose.bones[\"mixamorig:LeftUpLeg\"].rotation_euler",
+     1,
+     15.0,
+     16.0
+    ]
+   ],
+   "curves_created": 11,
+   "remove": {
+    "removed": 2488,
+    "restored": 8,
+    "curves_removed": 100
+   },
+   "curves_differing_after_remove": 0,
+   "diff": []
+  },
+  "S7 animator edits after bake, then Remove": {
+   "step 1": {
+    "type_of_own_key_on_baked_frame": [
+     "KEYFRAME",
+     "KEYFRAME",
+     "KEYFRAME",
+     "KEYFRAME"
+    ],
+    "remove": {
+     "removed": 2722,
+     "restored": 14,
+     "curves_removed": 107
+    },
+    "edited_baked_key_13_kept": false,
+    "own_key_frame9_present_after": true,
+    "own_key_frame10_or_30_present_after": true,
+    "own_key_on_untouched_control_present": true,
+    "curves_vs_before_bake": 8
+   },
+   "step 2": {
+    "type_of_own_key_on_baked_frame": [
+     "KEYFRAME",
+     "KEYFRAME",
+     "KEYFRAME",
+     "KEYFRAME"
+    ],
+    "remove": {
+     "removed": 1338,
+     "restored": 14,
+     "curves_removed": 97
+    },
+    "edited_baked_key_13_kept": false,
+    "own_key_frame9_present_after": true,
+    "own_key_frame10_or_30_present_after": true,
+    "own_key_on_untouched_control_present": true,
+    "curves_vs_before_bake": 8
+   }
+  }
+ }
+}

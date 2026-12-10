@@ -1,0 +1,1126 @@
+{
+ "fk": {
+  "rows": [
+   {
+    "pose": "reach",
+    "mode": "fk",
+    "keys": 404,
+    "frame1_vs_rest": {
+     "dist_mm": {
+      "max": 0.0012863200876837737,
+      "median": 0.000954633806310621
+     },
+     "angle_deg": {
+      "max": 0.03518340873566215,
+      "median": 0.0
+     }
+    },
+    "frame10_rig_vs_fitted_rig": {
+     "dist_mm": {
+      "max": 0.0,
+      "median": 0.0
+     },
+     "angle_deg": {
+      "max": 0.04402079381063043,
+      "median": 0.0
+     }
+    },
+    "readback_vs_solved": {
+     "dist_mm": {
+      "max": 0.001582330210435624,
+      "median": 0.0007797371249305747
+     },
+     "angle_deg": {
+      "max": 0.031127451044087363,
+      "median": 0.0
+     }
+    },
+    "readback_puppet_fk_vs_solved_mm": {
+     "max": 0.001737205908924941,
+     "median": 0.0011573331289068114
+    },
+    "after_reload": {
+     "rig_vs_fitted_rig": {
+      "dist_mm": {
+       "max": 0.0,
+       "median": 0.0
+      },
+      "angle_deg": {
+       "max": 0.04402079381063043,
+       "median": 0.0
+      }
+     },
+     "readback_vs_solved": {
+      "dist_mm": {
+       "max": 0.001582330210435624,
+       "median": 0.0007797371249305747
+      },
+      "angle_deg": {
+       "max": 0.031127451044087363,
+       "median": 0.0
+      }
+     }
+    },
+    "touch_all_joints_worst": {
+     "default": [
+      0.0,
+      null,
+      null
+     ],
+     "legacy": [
+      342.8160664436127,
+      "shin_R",
+      "hand_end_L"
+     ]
+    }
+   },
+   {
+    "pose": "crouch",
+    "mode": "fk",
+    "keys": 404,
+    "frame1_vs_rest": {
+     "dist_mm": {
+      "max": 0.0012863200876837737,
+      "median": 0.000954633806310621
+     },
+     "angle_deg": {
+      "max": 0.03518340873566215,
+      "median": 0.0
+     }
+    },
+    "frame10_rig_vs_fitted_rig": {
+     "dist_mm": {
+      "max": 0.0,
+      "median": 0.0
+     },
+     "angle_deg": {
+      "max": 0.04598212034681878,
+      "median": 0.0
+     }
+    },
+    "readback_vs_solved": {
+     "dist_mm": {
+      "max": 0.0011433593623090615,
+      "median": 0.000803835011847053
+     },
+     "angle_deg": {
+      "max": 0.03251427831435524,
+      "median": 0.0
+     }
+    },
+    "readback_puppet_fk_vs_solved_mm": {
+     "max": 0.0007837939755269757,
+     "median": 0.00012488419551793118
+    },
+    "after_reload": {
+     "rig_vs_fitted_rig": {
+      "dist_mm": {
+       "max": 0.0,
+       "median": 0.0
+      },
+      "angle_deg": {
+       "max": 0.04598212034681878,
+       "median": 0.0
+      }
+     },
+     "readback_vs_solved": {
+      "dist_mm": {
+       "max": 0.0011433593623090615,
+       "median": 0.000803835011847053
+      },
+      "angle_deg": {
+       "max": 0.03251427831435524,
+       "median": 0.0
+      }
+     }
+    },
+    "touch_all_joints_worst": {
+     "default": [
+      0.0,
+      null,
+      null
+     ],
+     "legacy": [
+      280.4910407710761,
+      "uarm_R",
+      "hand_end_L"
+     ]
+    }
+   },
+   {
+    "pose": "step",
+    "mode": "fk",
+    "keys": 404,
+    "frame1_vs_rest": {
+     "dist_mm": {
+      "max": 0.0012863200876837737,
+      "median": 0.000954633806310621
+     },
+     "angle_deg": {
+      "max": 0.03518340873566215,
+      "median": 0.0
+     }
+    },
+    "frame10_rig_vs_fitted_rig": {
+     "dist_mm": {
+      "max": 0.0,
+      "median": 0.0
+     },
+     "angle_deg": {
+      "max": 0.04725672565926364,
+      "median": 0.0
+     }
+    },
+    "readback_vs_solved": {
+     "dist_mm": {
+      "max": 0.001448907693630355,
+      "median": 0.00039630160927443716
+     },
+     "angle_deg": {
+      "max": 0.03341556584663676,
+      "median": 0.0
+     }
+    },
+    "readback_puppet_fk_vs_solved_mm": {
+     "max": 0.0018610735571362187,
+     "median": 7.469813184848896e-05
+    },
+    "after_reload": {
+     "rig_vs_fitted_rig": {
+      "dist_mm": {
+       "max": 0.0,
+       "median": 0.0
+      },
+      "angle_deg": {
+       "max": 0.04725672565926364,
+       "median": 0.0
+      }
+     },
+     "readback_vs_solved": {
+      "dist_mm": {
+       "max": 0.001448907693630355,
+       "median": 0.00039630160927443716
+      },
+      "angle_deg": {
+       "max": 0.03341556584663676,
+       "median": 0.0
+      }
+     }
+    },
+    "touch_all_joints_worst": {
+     "default": [
+      0.0,
+      null,
+      null
+     ],
+     "legacy": [
+      84.35182500119856,
+      "thigh_L",
+      "head_end"
+     ]
+    }
+   },
+   {
+    "pose": "twist",
+    "mode": "fk",
+    "keys": 404,
+    "frame1_vs_rest": {
+     "dist_mm": {
+      "max": 0.0012863200876837737,
+      "median": 0.000954633806310621
+     },
+     "angle_deg": {
+      "max": 0.03518340873566215,
+      "median": 0.0
+     }
+    },
+    "frame10_rig_vs_fitted_rig": {
+     "dist_mm": {
+      "max": 0.0,
+      "median": 0.0
+     },
+     "angle_deg": {
+      "max": 0.04959830761362872,
+      "median": 0.0
+     }
+    },
+    "readback_vs_solved": {
+     "dist_mm": {
+      "max": 0.0022155667440516957,
+      "median": 0.001162825586056915
+     },
+     "angle_deg": {
+      "max": 0.03507142032518945,
+      "median": 0.0
+     }
+    },
+    "readback_puppet_fk_vs_solved_mm": {
+     "max": 0.0016951469939422,
+     "median": 0.0009530477301147697
+    },
+    "after_reload": {
+     "rig_vs_fitted_rig": {
+      "dist_mm": {
+       "max": 0.0,
+       "median": 0.0
+      },
+      "angle_deg": {
+       "max": 0.04959830761362872,
+       "median": 0.0
+      }
+     },
+     "readback_vs_solved": {
+      "dist_mm": {
+       "max": 0.0022155667440516957,
+       "median": 0.001162825586056915
+      },
+      "angle_deg": {
+       "max": 0.03507142032518945,
+       "median": 0.0
+      }
+     }
+    },
+    "touch_all_joints_worst": {
+     "default": [
+      0.0,
+      null,
+      null
+     ],
+     "legacy": [
+      240.94933926729232,
+      "hand_R",
+      "head_end"
+     ]
+    }
+   },
+   {
+    "pose": "knee",
+    "mode": "fk",
+    "keys": 404,
+    "frame1_vs_rest": {
+     "dist_mm": {
+      "max": 0.0012863200876837737,
+      "median": 0.000954633806310621
+     },
+     "angle_deg": {
+      "max": 0.03518340873566215,
+      "median": 0.0
+     }
+    },
+    "frame10_rig_vs_fitted_rig": {
+     "dist_mm": {
+      "max": 0.0,
+      "median": 0.0
+     },
+     "angle_deg": {
+      "max": 0.04506290047851976,
+      "median": 0.0
+     }
+    },
+    "readback_vs_solved": {
+     "dist_mm": {
+      "max": 0.0015308204913258839,
+      "median": 0.0007670710175048394
+     },
+     "angle_deg": {
+      "max": 0.03186443083750633,
+      "median": 0.0
+     }
+    },
+    "readback_puppet_fk_vs_solved_mm": {
+     "max": 0.00173855671105189,
+     "median": 0.0006094688410244054
+    },
+    "after_reload": {
+     "rig_vs_fitted_rig": {
+      "dist_mm": {
+       "max": 0.0,
+       "median": 0.0
+      },
+      "angle_deg": {
+       "max": 0.04506290047851976,
+       "median": 0.0
+      }
+     },
+     "readback_vs_solved": {
+      "dist_mm": {
+       "max": 0.0015308204913258839,
+       "median": 0.0007670710175048394
+      },
+      "angle_deg": {
+       "max": 0.03186443083750633,
+       "median": 0.0
+      }
+     }
+    },
+    "touch_all_joints_worst": {
+     "default": [
+      0.0,
+      null,
+      null
+     ],
+     "legacy": [
+      445.2073744142055,
+      "toe_R",
+      "head_end"
+     ]
+    }
+   }
+  ]
+ },
+ "ik_stretch_found": {
+  "rows": [
+   {
+    "pose": "reach",
+    "mode": "ik",
+    "keys": 332,
+    "frame1_vs_rest": {
+     "dist_mm": {
+      "max": 0.003794727516410947,
+      "median": 0.000914370016994347
+     },
+     "angle_deg": {
+      "max": 0.03512862878937443,
+      "median": 0.0
+     }
+    },
+    "frame10_rig_vs_fitted_rig": {
+     "dist_mm": {
+      "max": 0.0,
+      "median": 0.0
+     },
+     "angle_deg": {
+      "max": 0.04434039804828835,
+      "median": 0.0
+     }
+    },
+    "readback_vs_solved": {
+     "dist_mm": {
+      "max": 0.512501707367431,
+      "median": 0.0009032361054756677
+     },
+     "angle_deg": {
+      "max": 0.12454850228918726,
+      "median": 0.0
+     }
+    },
+    "readback_puppet_fk_vs_solved_mm": {
+     "max": 0.5124556838189662,
+     "median": 0.0008708661350685953
+    },
+    "after_reload": {
+     "rig_vs_fitted_rig": {
+      "dist_mm": {
+       "max": 0.0,
+       "median": 0.0
+      },
+      "angle_deg": {
+       "max": 0.04434039804828835,
+       "median": 0.0
+      }
+     },
+     "readback_vs_solved": {
+      "dist_mm": {
+       "max": 0.512501707367431,
+       "median": 0.0009032361054756677
+      },
+      "angle_deg": {
+       "max": 0.12454850228918726,
+       "median": 0.0
+      }
+     }
+    },
+    "touch_all_joints_worst": {
+     "default": [
+      0.0,
+      null,
+      null
+     ],
+     "legacy": [
+      342.81347082354233,
+      "shin_R",
+      "hand_end_L"
+     ]
+    }
+   },
+   {
+    "pose": "crouch",
+    "mode": "ik",
+    "keys": 332,
+    "frame1_vs_rest": {
+     "dist_mm": {
+      "max": 0.003794727516410947,
+      "median": 0.000914370016994347
+     },
+     "angle_deg": {
+      "max": 0.03512862878937443,
+      "median": 0.0
+     }
+    },
+    "frame10_rig_vs_fitted_rig": {
+     "dist_mm": {
+      "max": 0.0,
+      "median": 0.0
+     },
+     "angle_deg": {
+      "max": 0.04351609202583514,
+      "median": 0.0
+     }
+    },
+    "readback_vs_solved": {
+     "dist_mm": {
+      "max": 0.055363879051921104,
+      "median": 0.0011662550412184479
+     },
+     "angle_deg": {
+      "max": 0.031174396033332264,
+      "median": 0.0
+     }
+    },
+    "readback_puppet_fk_vs_solved_mm": {
+     "max": 0.055316320294405606,
+     "median": 0.0010899738257550509
+    },
+    "after_reload": {
+     "rig_vs_fitted_rig": {
+      "dist_mm": {
+       "max": 0.0,
+       "median": 0.0
+      },
+      "angle_deg": {
+       "max": 0.04351609202583514,
+       "median": 0.0
+      }
+     },
+     "readback_vs_solved": {
+      "dist_mm": {
+       "max": 0.055363879051921104,
+       "median": 0.0011662550412184479
+      },
+      "angle_deg": {
+       "max": 0.031174396033332264,
+       "median": 0.0
+      }
+     }
+    },
+    "touch_all_joints_worst": {
+     "default": [
+      0.0,
+      null,
+      null
+     ],
+     "legacy": [
+      280.43017328811385,
+      "uarm_R",
+      "hand_end_L"
+     ]
+    }
+   },
+   {
+    "pose": "step",
+    "mode": "ik",
+    "keys": 332,
+    "frame1_vs_rest": {
+     "dist_mm": {
+      "max": 0.003794727516410947,
+      "median": 0.000914370016994347
+     },
+     "angle_deg": {
+      "max": 0.03512862878937443,
+      "median": 0.0
+     }
+    },
+    "frame10_rig_vs_fitted_rig": {
+     "dist_mm": {
+      "max": 0.0,
+      "median": 0.0
+     },
+     "angle_deg": {
+      "max": 0.043671091190058894,
+      "median": 0.0
+     }
+    },
+    "readback_vs_solved": {
+     "dist_mm": {
+      "max": 0.00363925623058337,
+      "median": 0.0009010497617593292
+     },
+     "angle_deg": {
+      "max": 0.030882559133948717,
+      "median": 0.0
+     }
+    },
+    "readback_puppet_fk_vs_solved_mm": {
+     "max": 0.003695584261049432,
+     "median": 0.00034963265998662276
+    },
+    "after_reload": {
+     "rig_vs_fitted_rig": {
+      "dist_mm": {
+       "max": 0.0,
+       "median": 0.0
+      },
+      "angle_deg": {
+       "max": 0.043671091190058894,
+       "median": 0.0
+      }
+     },
+     "readback_vs_solved": {
+      "dist_mm": {
+       "max": 0.00363925623058337,
+       "median": 0.0009010497617593292
+      },
+      "angle_deg": {
+       "max": 0.030882559133948717,
+       "median": 0.0
+      }
+     }
+    },
+    "touch_all_joints_worst": {
+     "default": [
+      0.0,
+      null,
+      null
+     ],
+     "legacy": [
+      84.35375892676593,
+      "thigh_L",
+      "head_end"
+     ]
+    }
+   },
+   {
+    "pose": "twist",
+    "mode": "ik",
+    "keys": 332,
+    "frame1_vs_rest": {
+     "dist_mm": {
+      "max": 0.003794727516410947,
+      "median": 0.000914370016994347
+     },
+     "angle_deg": {
+      "max": 0.03512862878937443,
+      "median": 0.0
+     }
+    },
+    "frame10_rig_vs_fitted_rig": {
+     "dist_mm": {
+      "max": 0.0,
+      "median": 0.0
+     },
+     "angle_deg": {
+      "max": 0.044918722587374935,
+      "median": 0.0
+     }
+    },
+    "readback_vs_solved": {
+     "dist_mm": {
+      "max": 0.004882970324877306,
+      "median": 0.0006990084559246167
+     },
+     "angle_deg": {
+      "max": 0.03176286578542619,
+      "median": 0.0
+     }
+    },
+    "readback_puppet_fk_vs_solved_mm": {
+     "max": 0.003979398255981743,
+     "median": 0.0009829892808680702
+    },
+    "after_reload": {
+     "rig_vs_fitted_rig": {
+      "dist_mm": {
+       "max": 0.0,
+       "median": 0.0
+      },
+      "angle_deg": {
+       "max": 0.044918722587374935,
+       "median": 0.0
+      }
+     },
+     "readback_vs_solved": {
+      "dist_mm": {
+       "max": 0.004882970324877306,
+       "median": 0.0006990084559246167
+      },
+      "angle_deg": {
+       "max": 0.03176286578542619,
+       "median": 0.0
+      }
+     }
+    },
+    "touch_all_joints_worst": {
+     "default": [
+      0.0,
+      null,
+      null
+     ],
+     "legacy": [
+      240.9505894837104,
+      "hand_R",
+      "head_end"
+     ]
+    }
+   },
+   {
+    "pose": "knee",
+    "mode": "ik",
+    "keys": 332,
+    "frame1_vs_rest": {
+     "dist_mm": {
+      "max": 0.003794727516410947,
+      "median": 0.000914370016994347
+     },
+     "angle_deg": {
+      "max": 0.03512862878937443,
+      "median": 0.0
+     }
+    },
+    "frame10_rig_vs_fitted_rig": {
+     "dist_mm": {
+      "max": 0.0,
+      "median": 0.0
+     },
+     "angle_deg": {
+      "max": 0.05044487373155853,
+      "median": 0.0
+     }
+    },
+    "readback_vs_solved": {
+     "dist_mm": {
+      "max": 0.17344321000399,
+      "median": 0.0011203574092327182
+     },
+     "angle_deg": {
+      "max": 0.03726141819319847,
+      "median": 0.0
+     }
+    },
+    "readback_puppet_fk_vs_solved_mm": {
+     "max": 0.173932913343454,
+     "median": 0.0014122396478934468
+    },
+    "after_reload": {
+     "rig_vs_fitted_rig": {
+      "dist_mm": {
+       "max": 0.0,
+       "median": 0.0
+      },
+      "angle_deg": {
+       "max": 0.05044487373155853,
+       "median": 0.0
+      }
+     },
+     "readback_vs_solved": {
+      "dist_mm": {
+       "max": 0.17344321000399,
+       "median": 0.0011203574092327182
+      },
+      "angle_deg": {
+       "max": 0.03726141819319847,
+       "median": 0.0
+      }
+     }
+    },
+    "touch_all_joints_worst": {
+     "default": [
+      0.0,
+      null,
+      null
+     ],
+     "legacy": [
+      445.21580364177527,
+      "toe_R",
+      "head_end"
+     ]
+    }
+   }
+  ]
+ },
+ "ik_stretch_off": {
+  "rows": [
+   {
+    "pose": "reach",
+    "mode": "ik",
+    "keys": 332,
+    "frame1_vs_rest": {
+     "dist_mm": {
+      "max": 0.003794727516410947,
+      "median": 0.000914370016994347
+     },
+     "angle_deg": {
+      "max": 0.03512862878937443,
+      "median": 0.0
+     }
+    },
+    "frame10_rig_vs_fitted_rig": {
+     "dist_mm": {
+      "max": 0.0,
+      "median": 0.0
+     },
+     "angle_deg": {
+      "max": 0.04434039804828835,
+      "median": 0.0
+     }
+    },
+    "readback_vs_solved": {
+     "dist_mm": {
+      "max": 0.512501707367431,
+      "median": 0.0009032361054756677
+     },
+     "angle_deg": {
+      "max": 0.12454850228918726,
+      "median": 0.0
+     }
+    },
+    "readback_puppet_fk_vs_solved_mm": {
+     "max": 0.5124556838189662,
+     "median": 0.0008708661350685953
+    },
+    "after_reload": {
+     "rig_vs_fitted_rig": {
+      "dist_mm": {
+       "max": 0.0,
+       "median": 0.0
+      },
+      "angle_deg": {
+       "max": 0.04434039804828835,
+       "median": 0.0
+      }
+     },
+     "readback_vs_solved": {
+      "dist_mm": {
+       "max": 0.512501707367431,
+       "median": 0.0009032361054756677
+      },
+      "angle_deg": {
+       "max": 0.12454850228918726,
+       "median": 0.0
+      }
+     }
+    },
+    "touch_all_joints_worst": {
+     "default": [
+      0.0,
+      null,
+      null
+     ],
+     "legacy": [
+      342.81347082354233,
+      "shin_R",
+      "hand_end_L"
+     ]
+    }
+   },
+   {
+    "pose": "crouch",
+    "mode": "ik",
+    "keys": 332,
+    "frame1_vs_rest": {
+     "dist_mm": {
+      "max": 0.003794727516410947,
+      "median": 0.000914370016994347
+     },
+     "angle_deg": {
+      "max": 0.03512862878937443,
+      "median": 0.0
+     }
+    },
+    "frame10_rig_vs_fitted_rig": {
+     "dist_mm": {
+      "max": 0.0,
+      "median": 0.0
+     },
+     "angle_deg": {
+      "max": 0.04351609202583514,
+      "median": 0.0
+     }
+    },
+    "readback_vs_solved": {
+     "dist_mm": {
+      "max": 0.055363879051921104,
+      "median": 0.0011662550412184479
+     },
+     "angle_deg": {
+      "max": 0.031174396033332264,
+      "median": 0.0
+     }
+    },
+    "readback_puppet_fk_vs_solved_mm": {
+     "max": 0.055316320294405606,
+     "median": 0.0010899738257550509
+    },
+    "after_reload": {
+     "rig_vs_fitted_rig": {
+      "dist_mm": {
+       "max": 0.0,
+       "median": 0.0
+      },
+      "angle_deg": {
+       "max": 0.04351609202583514,
+       "median": 0.0
+      }
+     },
+     "readback_vs_solved": {
+      "dist_mm": {
+       "max": 0.055363879051921104,
+       "median": 0.0011662550412184479
+      },
+      "angle_deg": {
+       "max": 0.031174396033332264,
+       "median": 0.0
+      }
+     }
+    },
+    "touch_all_joints_worst": {
+     "default": [
+      0.0,
+      null,
+      null
+     ],
+     "legacy": [
+      280.43017328811385,
+      "uarm_R",
+      "hand_end_L"
+     ]
+    }
+   },
+   {
+    "pose": "step",
+    "mode": "ik",
+    "keys": 332,
+    "frame1_vs_rest": {
+     "dist_mm": {
+      "max": 0.003794727516410947,
+      "median": 0.000914370016994347
+     },
+     "angle_deg": {
+      "max": 0.03512862878937443,
+      "median": 0.0
+     }
+    },
+    "frame10_rig_vs_fitted_rig": {
+     "dist_mm": {
+      "max": 0.0,
+      "median": 0.0
+     },
+     "angle_deg": {
+      "max": 0.043671091190058894,
+      "median": 0.0
+     }
+    },
+    "readback_vs_solved": {
+     "dist_mm": {
+      "max": 0.00363925623058337,
+      "median": 0.0009010497617593292
+     },
+     "angle_deg": {
+      "max": 0.030882559133948717,
+      "median": 0.0
+     }
+    },
+    "readback_puppet_fk_vs_solved_mm": {
+     "max": 0.003695584261049432,
+     "median": 0.00034963265998662276
+    },
+    "after_reload": {
+     "rig_vs_fitted_rig": {
+      "dist_mm": {
+       "max": 0.0,
+       "median": 0.0
+      },
+      "angle_deg": {
+       "max": 0.043671091190058894,
+       "median": 0.0
+      }
+     },
+     "readback_vs_solved": {
+      "dist_mm": {
+       "max": 0.00363925623058337,
+       "median": 0.0009010497617593292
+      },
+      "angle_deg": {
+       "max": 0.030882559133948717,
+       "median": 0.0
+      }
+     }
+    },
+    "touch_all_joints_worst": {
+     "default": [
+      0.0,
+      null,
+      null
+     ],
+     "legacy": [
+      84.35375892676593,
+      "thigh_L",
+      "head_end"
+     ]
+    }
+   },
+   {
+    "pose": "twist",
+    "mode": "ik",
+    "keys": 332,
+    "frame1_vs_rest": {
+     "dist_mm": {
+      "max": 0.003794727516410947,
+      "median": 0.000914370016994347
+     },
+     "angle_deg": {
+      "max": 0.03512862878937443,
+      "median": 0.0
+     }
+    },
+    "frame10_rig_vs_fitted_rig": {
+     "dist_mm": {
+      "max": 0.0,
+      "median": 0.0
+     },
+     "angle_deg": {
+      "max": 0.044918722587374935,
+      "median": 0.0
+     }
+    },
+    "readback_vs_solved": {
+     "dist_mm": {
+      "max": 0.004882970324877306,
+      "median": 0.0006990084559246167
+     },
+     "angle_deg": {
+      "max": 0.03176286578542619,
+      "median": 0.0
+     }
+    },
+    "readback_puppet_fk_vs_solved_mm": {
+     "max": 0.003979398255981743,
+     "median": 0.0009829892808680702
+    },
+    "after_reload": {
+     "rig_vs_fitted_rig": {
+      "dist_mm": {
+       "max": 0.0,
+       "median": 0.0
+      },
+      "angle_deg": {
+       "max": 0.044918722587374935,
+       "median": 0.0
+      }
+     },
+     "readback_vs_solved": {
+      "dist_mm": {
+       "max": 0.004882970324877306,
+       "median": 0.0006990084559246167
+      },
+      "angle_deg": {
+       "max": 0.03176286578542619,
+       "median": 0.0
+      }
+     }
+    },
+    "touch_all_joints_worst": {
+     "default": [
+      0.0,
+      null,
+      null
+     ],
+     "legacy": [
+      240.9505894837104,
+      "hand_R",
+      "head_end"
+     ]
+    }
+   },
+   {
+    "pose": "knee",
+    "mode": "ik",
+    "keys": 332,
+    "frame1_vs_rest": {
+     "dist_mm": {
+      "max": 0.003794727516410947,
+      "median": 0.000914370016994347
+     },
+     "angle_deg": {
+      "max": 0.03512862878937443,
+      "median": 0.0
+     }
+    },
+    "frame10_rig_vs_fitted_rig": {
+     "dist_mm": {
+      "max": 0.0,
+      "median": 0.0
+     },
+     "angle_deg": {
+      "max": 0.05044487373155853,
+      "median": 0.0
+     }
+    },
+    "readback_vs_solved": {
+     "dist_mm": {
+      "max": 0.17344321000399,
+      "median": 0.0011203574092327182
+     },
+     "angle_deg": {
+      "max": 0.03726141819319847,
+      "median": 0.0
+     }
+    },
+    "readback_puppet_fk_vs_solved_mm": {
+     "max": 0.173932913343454,
+     "median": 0.0014122396478934468
+    },
+    "after_reload": {
+     "rig_vs_fitted_rig": {
+      "dist_mm": {
+       "max": 0.0,
+       "median": 0.0
+      },
+      "angle_deg": {
+       "max": 0.05044487373155853,
+       "median": 0.0
+      }
+     },
+     "readback_vs_solved": {
+      "dist_mm": {
+       "max": 0.17344321000399,
+       "median": 0.0011203574092327182
+      },
+      "angle_deg": {
+       "max": 0.03726141819319847,
+       "median": 0.0
+      }
+     }
+    },
+    "touch_all_joints_worst": {
+     "default": [
+      0.0,
+      null,
+      null
+     ],
+     "legacy": [
+      445.21580364177527,
+      "toe_R",
+      "head_end"
+     ]
+    }
+   }
+  ]
+ },
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "arp__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "defaults": {
+   "w_pin": 3000.0,
+   "w_drag": 30.0,
+   "orient_w": 3000.0,
+   "mu": 0.003,
+   "max_iter": 15
+  },
+  "default_preset": "press_e",
+  "options": {
+   "stretch": "both"
+  }
+ }
+}

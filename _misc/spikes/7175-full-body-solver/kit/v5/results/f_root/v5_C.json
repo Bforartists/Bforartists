@@ -1,0 +1,42 @@
+{
+ "variant": "C",
+ "code": "<work>/kit/v5/code_stage1",
+ "rows": [
+  {
+   "start": "rest",
+   "size_mm": 0.0,
+   "rig_joints_moved_max_mm": 0.0,
+   "mesh_moved_max_mm": 0.0,
+   "hand_miss_mm": 0.0,
+   "root_rot_change_deg": 0.0,
+   "root_loc_change_mm": 0.0
+  },
+  {
+   "start": "rest",
+   "size_mm": 150.0,
+   "rig_joints_moved_max_mm": 149.99447997124287,
+   "mesh_moved_max_mm": 171.27992331201784,
+   "hand_miss_mm": 0.010212853544346208,
+   "root_rot_change_deg": 2.4235232295306255,
+   "root_loc_change_mm": 0.10234778374433517
+  },
+  {
+   "start": "root_turn30_move",
+   "size_mm": 0.0,
+   "rig_joints_moved_max_mm": 0.0,
+   "mesh_moved_max_mm": 0.0,
+   "hand_miss_mm": 0.0,
+   "root_rot_change_deg": 0.0,
+   "root_loc_change_mm": 0.0
+  },
+  {
+   "start": "root_turn30_move",
+   "size_mm": 150.0,
+   "rig_joints_moved_max_mm": 149.99496207282496,
+   "mesh_moved_max_mm": 171.40756913142874,
+   "hand_miss_mm": 0.008485758104101017,
+   "root_rot_change_deg": 2.2906931334628973,
+   "root_loc_change_mm": 0.08618868142366409
+  }
+ ]
+}

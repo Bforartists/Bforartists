@@ -1,0 +1,152 @@
+{
+ "kind": "plain",
+ "cases": {
+  "scene: before bake": {
+   "slide_mm_max": 335.4102032889716,
+   "slide_mm_by_frame": {
+    "1": 0.0,
+    "6": 40.7,
+    "12": 156.8,
+    "18": 278.8,
+    "24": 335.4
+   },
+   "tracks": {
+    "mixamorig:LeftFoot": [
+     [
+      1,
+      24
+     ]
+    ],
+    "mixamorig:RightFoot": [
+     [
+      1,
+      24
+     ]
+    ]
+   },
+   "props": [
+    "puppet_pin_mixamorig:LeftFoot",
+    "puppet_pin_mixamorig:RightFoot"
+   ],
+   "prop_keys": [
+    [
+     0.0,
+     0.0
+    ],
+    [
+     1.0,
+     1.0
+    ],
+    [
+     24.0,
+     1.0
+    ],
+    [
+     25.0,
+     0.0
+    ]
+   ]
+  },
+  "bake step 1": {
+   "frames_baked": 24,
+   "ms_per_frame": 83.74433749986565,
+   "ms_total": 2076.0688000009395,
+   "keys_channel_groups": 792,
+   "fcurve_keys": 2646,
+   "fcurves": 113,
+   "controls": 11,
+   "solve_pin_slip_mm": {
+    "mixamorig:LeftFoot": 0.013785600840447294,
+    "mixamorig:RightFoot": 0.013776638411062475
+   },
+   "slide_all_max": 0.02065639920777562,
+   "slide_on_baked_frames_max": 0.02065639920777562,
+   "slide_in_between_max": null,
+   "knee_max_change_per_frame_deg": 4.419593299849026,
+   "knee_before_bake_max_change": 1.5347723092418164e-12,
+   "knee_range_deg": [
+    127.63151465993437,
+    174.49653049106317
+   ]
+  },
+  "remove baked keys (step 1)": {
+   "removed": {
+    "removed": 2626,
+    "restored": 20,
+    "curves_removed": 103
+   },
+   "curves_before": 10,
+   "curves_after": 10,
+   "keys_before": 20,
+   "keys_after": 20,
+   "differing_curves": 0,
+   "exact": true
+  },
+  "bake step 2": {
+   "frames_baked": 13,
+   "ms_per_frame": 84.20443846122137,
+   "ms_total": 1123.7010000004375,
+   "keys_channel_groups": 429,
+   "fcurve_keys": 1436,
+   "fcurves": 113,
+   "controls": 11,
+   "solve_pin_slip_mm": {
+    "mixamorig:LeftFoot": 0.013652866344142154,
+    "mixamorig:RightFoot": 0.01367025121686121
+   },
+   "slide_all_max": 0.10651531387006985,
+   "slide_on_baked_frames_max": 0.020660173258102214,
+   "slide_in_between_max": 0.10651531387006985,
+   "knee_max_change_per_frame_deg": 4.551787548619586,
+   "knee_before_bake_max_change": 1.5347723092418164e-12,
+   "knee_range_deg": [
+    127.63151538442303,
+    174.49653049106317
+   ]
+  },
+  "bake step 4": {
+   "frames_baked": 7,
+   "ms_per_frame": 85.29351428504535,
+   "ms_total": 612.2226000006776,
+   "keys_channel_groups": 231,
+   "fcurve_keys": 776,
+   "fcurves": 113,
+   "controls": 11,
+   "solve_pin_slip_mm": {
+    "mixamorig:LeftFoot": 0.013749130656385795,
+    "mixamorig:RightFoot": 0.013810206476877957
+   },
+   "slide_all_max": 0.44135729147483255,
+   "slide_on_baked_frames_max": 0.020722410813862332,
+   "slide_in_between_max": 0.44135729147483255,
+   "knee_max_change_per_frame_deg": 4.534466238553335,
+   "knee_before_bake_max_change": 1.5347723092418164e-12,
+   "knee_range_deg": [
+    127.63150702591483,
+    174.49653049106317
+   ]
+  },
+  "re-bake replaces": {
+   "replaced": {
+    "removed": 2626,
+    "restored": 20,
+    "curves_removed": 103
+   },
+   "same_keys_as_first": false
+  },
+  "undo of the bake operator": {
+   "keys_after_bake": 2646,
+   "curves_before": 10,
+   "curves_after": 10,
+   "keys_before": 20,
+   "keys_after": 20,
+   "differing_curves": 0,
+   "exact": true
+  },
+  "playback identity (tool unregistered, puppet props and curves deleted)": {
+   "max_bone_diff_mm": 0.0,
+   "max_mesh_diff_mm": 0.0,
+   "handlers_left": []
+  }
+ }
+}

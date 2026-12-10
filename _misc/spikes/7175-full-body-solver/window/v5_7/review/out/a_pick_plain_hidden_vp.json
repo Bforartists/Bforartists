@@ -1,0 +1,74 @@
+{
+ "kind": "plain",
+ "case": "hidden_vp",
+ "code": "<work>/window/v5_7/code",
+ "step": 8,
+ "meshes_in_map": [
+  "PLAIN MESH A"
+ ],
+ "unmapped_weight_share": {
+  "PLAIN MESH A": 0.0
+ },
+ "mesh_vertices": {
+  "PLAIN MESH A": 666
+ },
+ "visible": {
+  "PLAIN MESH A": false
+ },
+ "errors": [
+  "ValueError(\"PLAIN MESH A(...): Cannot get a mesh from object 'BVHTree'\")",
+  "ValueError(\"PLAIN MESH A(...): Cannot get a mesh from object 'BVHTree'\")",
+  "ValueError(\"PLAIN MESH A(...): Cannot get a mesh from object 'BVHTree'\")"
+ ],
+ "error": "Traceback (most recent call last):\n  File \"<work>/window/v5_7\\review\\scripts\\a_pick.py\", line 154, in <module>\n    sk = C.skin; t0 = time.perf_counter(); sk.items = [dict(name=it[\"name\"], topo=None, Wj=None, tri=None, tri_poly=None) for it in sk.items]; sk.invalidate(); sk.refresh(); first = (time.perf_counter() - t0) * 1e3\n                                                                                                                                                                ~~~~~~~~~~^^\n  File \"<work>/window/v5_7\\code\\puppet_v57.py\", line 59, in refresh\n    it[\"bvh\"] = BVHTree.FromObject(ob, dg); it[\"me_polys\"] = None\n                ~~~~~~~~~~~~~~~~~~^^^^^^^^\nValueError: PLAIN MESH A(...): Cannot get a mesh from object 'BVHTree'\n",
+ "section_draw": {
+  "ok": false,
+  "error": "  ent = V57.section_entries(C, 1, None, 0.6); V57.SectionDraw().draw(C.skin, ent, 0.6, V57.section_offset(R), gpu_, bfs); res[\"section_draw\"] = dict(ok=True, entries=len(ent), built=LOGD[\"built\"], drawn=LOGD[\"drawn\"], last_state=LOGD[\"state\"][-3:])\n                                                ~~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<work>/window/v5_7\\code\\puppet_v57.py\", line 102, in draw\n    skin.refresh(); live = set()\n    ~~~~~~~~~~~~^^\n  File \"<work>/window/v5_7\\code\\puppet_v57.py\", line 59, in refresh\n    it[\"bvh\"] = BVHTree.FromObject(ob, dg); it[\"me_polys\"] = None\n                ~~~~~~~~~~~~~~~~~~^^^^^^^^\nValueError: PLAIN MESH A(...): Cannot get a mesh from object 'BVHTree'\n"
+ },
+ "views": [
+  {
+   "yaw": 28,
+   "rays_on_character": 1085,
+   "agree": 0,
+   "agree_pct": 0.0,
+   "tool_hit": 0,
+   "truth_hit": 1085,
+   "only_tool_hits": 0,
+   "only_truth_hits": 1085,
+   "pick_errors": 6699,
+   "pick_ms_median": 0.071,
+   "pick_ms_max": 1.48,
+   "disagree": 0,
+   "disagree_margin_median": null,
+   "disagree_margin_max": null,
+   "picked_joint_weight_below_0_3": 0,
+   "examples": [],
+   "press_kinds": {},
+   "child_share_by_section": {},
+   "pixels_by_section": {},
+   "jacket_first_hits": 0
+  },
+  {
+   "yaw": 90,
+   "rays_on_character": 655,
+   "agree": 0,
+   "agree_pct": 0.0,
+   "tool_hit": 0,
+   "truth_hit": 655,
+   "only_tool_hits": 0,
+   "only_truth_hits": 655,
+   "pick_errors": 1634,
+   "pick_ms_median": 0.071,
+   "pick_ms_max": 0.29,
+   "disagree": 0,
+   "disagree_margin_median": null,
+   "disagree_margin_max": null,
+   "picked_joint_weight_below_0_3": 0,
+   "examples": [],
+   "press_kinds": {},
+   "child_share_by_section": {},
+   "pixels_by_section": {},
+   "jacket_first_hits": 0
+  }
+ ]
+}

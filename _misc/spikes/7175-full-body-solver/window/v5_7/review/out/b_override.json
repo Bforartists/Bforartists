@@ -1,0 +1,71 @@
+{
+ "steps": [],
+ "source_collection": "CHAR",
+ "override": "CHAR",
+ "armatures": [
+  [
+   "PLAIN ARMATURE A",
+   false,
+   true
+  ],
+  [
+   "PLAIN ARMATURE A",
+   true,
+   false
+  ]
+ ],
+ "core_bound_to": {
+  "name": "PLAIN ARMATURE A",
+  "library": false,
+  "override": true
+ },
+ "tracks": {
+  "mixamorig:LeftFoot": [
+   [
+    3,
+    20,
+    true,
+    false,
+    false,
+    false,
+    [
+     0.098411,
+     0.016,
+     0.081795
+    ]
+   ]
+  ]
+ },
+ "pin_keys": [
+  [
+   2.0,
+   0.0
+  ],
+  [
+   3.0,
+   1.0
+  ],
+  [
+   20.0,
+   1.0
+  ],
+  [
+   21.0,
+   0.0
+  ]
+ ],
+ "holders_method": {
+  "mixamorig:LeftFoot": [
+   "none",
+   "LeftFoot: no holder: the armature is linked from a library"
+  ]
+ },
+ "auto_method": {
+  "mixamorig:LeftFoot": [
+   "BAKE",
+   "LeftFoot: baked (18 frames, step 1)"
+  ]
+ },
+ "auto_slide_mm": 0.014,
+ "after_remove_slide_mm": 300.7
+}

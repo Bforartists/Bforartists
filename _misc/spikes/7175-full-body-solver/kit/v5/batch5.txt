@@ -1,0 +1,5 @@
+CODE_TESTS=<work>/kit/v5/code RIG=<rigs>/rigcreator__biped_light.blend MAP=<work>/kit/v5/maps/rc_spine1.json PREFIX=rcbody_v3 ./run_t.sh v3 q quatkeys --body
+CODE_TESTS=<work>/kit/v5/code RIG=<rigs>/rigcreator__biped_light.blend MAP=<work>/kit/v5/maps/rc_spine1.json PREFIX=rcbody_v4_1 ./run_t.sh v4_1 q quatkeys --body
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code RIG=<rigs>/rigcreator__biped_light.blend MAP=<work>/kit/v5/maps/rc_spine1.json PREFIX=rcbody_v5 ./run_t.sh v5 q quatkeys --body
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code ./run_t.sh v5 rig_quatkeys_body quatkeys --body
+CODE_TESTS=<work>/kit/v5/code ./run_t.sh v4_1 rig_quatkeys_body quatkeys --body

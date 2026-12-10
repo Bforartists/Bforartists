@@ -1,0 +1,242 @@
+{
+ "subject": "C4",
+ "map": "C4",
+ "solver_section": {
+  "stages": {
+   "trunk": [
+    "root1"
+   ],
+   "g2": [],
+   "g3": [],
+   "g4": [
+    "root1"
+   ]
+  }
+ },
+ "skw": {},
+ "env": null,
+ "code": "<work>/kit/v5_3/code",
+ "tests": {
+  "yasym": {
+   "stages": {
+    "g2": [],
+    "g3": [],
+    "g4": [
+     "root1"
+    ],
+    "trunk": [
+     "root1"
+    ],
+    "limb_chains": [
+     [
+      "A1",
+      "A2",
+      "A3"
+     ],
+     [
+      "B1",
+      "B2",
+      "B3"
+     ]
+    ]
+   },
+   "rows": [
+    {
+     "limb": "A",
+     "pins": [
+      "root1"
+     ],
+     "move": 0,
+     "miss": 77.86,
+     "root_moved": 0.7,
+     "other_tip_moved": 33.8,
+     "bend_root_1_2_3": [
+      10.8,
+      28.0,
+      0.1,
+      0.9
+     ],
+     "pops": 0
+    },
+    {
+     "limb": "A",
+     "pins": [
+      "root1"
+     ],
+     "move": 1,
+     "miss": 0.68,
+     "root_moved": 0.0,
+     "other_tip_moved": 0.0,
+     "bend_root_1_2_3": [
+      0.0,
+      7.8,
+      1.4,
+      77.4
+     ],
+     "pops": 2
+    },
+    {
+     "limb": "A",
+     "pins": [
+      "root1"
+     ],
+     "move": 2,
+     "miss": 127.15,
+     "root_moved": 0.7,
+     "other_tip_moved": 32.4,
+     "bend_root_1_2_3": [
+      10.0,
+      28.2,
+      0.7,
+      1.8
+     ],
+     "pops": 1
+    },
+    {
+     "limb": "A",
+     "pins": [],
+     "move": 0,
+     "miss": 3.88,
+     "root_moved": 94.4,
+     "other_tip_moved": 15.8,
+     "bend_root_1_2_3": [
+      0.7,
+      19.3,
+      1.2,
+      0.5
+     ],
+     "pops": 0
+    },
+    {
+     "limb": "A",
+     "pins": [],
+     "move": 1,
+     "miss": 0.65,
+     "root_moved": 0.6,
+     "other_tip_moved": 0.1,
+     "bend_root_1_2_3": [
+      0.0,
+      31.4,
+      23.1,
+      66.5
+     ],
+     "pops": 2
+    },
+    {
+     "limb": "A",
+     "pins": [],
+     "move": 2,
+     "miss": 5.66,
+     "root_moved": 137.7,
+     "other_tip_moved": 23.2,
+     "bend_root_1_2_3": [
+      0.9,
+      18.7,
+      1.0,
+      0.2
+     ],
+     "pops": 0
+    },
+    {
+     "limb": "B",
+     "pins": [
+      "root1"
+     ],
+     "move": 0,
+     "miss": 77.52,
+     "root_moved": 0.7,
+     "other_tip_moved": 34.4,
+     "bend_root_1_2_3": [
+      11.0,
+      28.1,
+      0.1,
+      0.3
+     ],
+     "pops": 0
+    },
+    {
+     "limb": "B",
+     "pins": [
+      "root1"
+     ],
+     "move": 1,
+     "miss": 0.62,
+     "root_moved": 0.0,
+     "other_tip_moved": 0.0,
+     "bend_root_1_2_3": [
+      0.0,
+      10.0,
+      1.0,
+      77.5
+     ],
+     "pops": 1
+    },
+    {
+     "limb": "B",
+     "pins": [
+      "root1"
+     ],
+     "move": 2,
+     "miss": 127.1,
+     "root_moved": 0.7,
+     "other_tip_moved": 32.6,
+     "bend_root_1_2_3": [
+      10.1,
+      29.3,
+      0.4,
+      1.8
+     ],
+     "pops": 0
+    },
+    {
+     "limb": "B",
+     "pins": [],
+     "move": 0,
+     "miss": 3.89,
+     "root_moved": 94.4,
+     "other_tip_moved": 15.9,
+     "bend_root_1_2_3": [
+      0.7,
+      19.3,
+      1.2,
+      0.5
+     ],
+     "pops": 0
+    },
+    {
+     "limb": "B",
+     "pins": [],
+     "move": 1,
+     "miss": 0.61,
+     "root_moved": 0.4,
+     "other_tip_moved": 0.2,
+     "bend_root_1_2_3": [
+      0.0,
+      10.9,
+      0.9,
+      77.5
+     ],
+     "pops": 1
+    },
+    {
+     "limb": "B",
+     "pins": [],
+     "move": 2,
+     "miss": 5.66,
+     "root_moved": 137.7,
+     "other_tip_moved": 23.3,
+     "bend_root_1_2_3": [
+      0.9,
+      18.7,
+      1.1,
+      0.2
+     ],
+     "pops": 0
+    }
+   ]
+  }
+ },
+ "seconds": {
+  "yasym": 6.8
+ }
+}

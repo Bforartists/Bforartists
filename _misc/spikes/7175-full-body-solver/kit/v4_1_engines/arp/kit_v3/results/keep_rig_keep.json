@@ -1,0 +1,81 @@
+{
+ "cases": {
+  "keys made with the rig's own controls (FK)": {
+   "controls_written": 22,
+   "controls_changed": 7,
+   "frame5_pinned_limb_joints_mm": 0.08267542391037272,
+   "frame5_all_joints_mm": 37.77746715540164,
+   "frame5_mesh_mm": 38.03133341742569,
+   "frame11_pinned_limb_joints_mm": 0.23350373489189916,
+   "frame11_all_joints_mm": 107.25698649050653,
+   "frame11_mesh_mm": 107.3730185106238,
+   "frame16_pinned_limb_joints_mm": 0.11766289017384775,
+   "frame16_all_joints_mm": 52.974369803733474,
+   "frame16_mesh_mm": 54.28189453819968
+  },
+  "same keys, keys inserted at the drag frame, no drag": {
+   "controls_written": 32,
+   "controls_changed": 0,
+   "frame5_pinned_limb_joints_mm": 1.4901161193847656e-05,
+   "frame5_all_joints_mm": 1.5359765386647212e-05,
+   "frame5_mesh_mm": 0.001122345331767234,
+   "frame11_pinned_limb_joints_mm": 0.0,
+   "frame11_all_joints_mm": 0.0,
+   "frame11_mesh_mm": 0.0,
+   "frame16_pinned_limb_joints_mm": 5.9604644775390625e-05,
+   "frame16_all_joints_mm": 0.000476837158203125,
+   "frame16_mesh_mm": 0.0011935820814669602
+  },
+  "keys made with the rig's own controls (IK)": {
+   "controls_written": 18,
+   "controls_changed": 10,
+   "frame5_pinned_limb_joints_mm": 0.08206884298199,
+   "frame5_all_joints_mm": 36.25491941473029,
+   "frame5_mesh_mm": 36.52352800958236,
+   "frame11_pinned_limb_joints_mm": 0.23761022892447928,
+   "frame11_all_joints_mm": 99.26758134864072,
+   "frame11_mesh_mm": 99.70322961541761,
+   "frame16_pinned_limb_joints_mm": 0.11928354871016718,
+   "frame16_all_joints_mm": 45.759979128387634,
+   "frame16_mesh_mm": 45.90969036758994
+  },
+  "keys made by the puppet (FK)": {
+   "controls_written": 22,
+   "controls_changed": 7,
+   "frame5_pinned_limb_joints_mm": 0.08747273546673065,
+   "frame5_all_joints_mm": 40.38574858242318,
+   "frame5_mesh_mm": 40.80865118024993,
+   "frame11_pinned_limb_joints_mm": 0.2488962146543714,
+   "frame11_all_joints_mm": 107.2541402064836,
+   "frame11_mesh_mm": 107.64733731465566,
+   "frame16_pinned_limb_joints_mm": 0.12627904806364432,
+   "frame16_all_joints_mm": 49.92723460141319,
+   "frame16_mesh_mm": 50.09027724464663
+  }
+ },
+ "pinned_limb_joints": [
+  "thigh_L",
+  "shin_L",
+  "foot_L",
+  "toe_L",
+  "thigh_R",
+  "shin_R",
+  "foot_R",
+  "toe_R"
+ ],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "arp__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/puppet-round/v3_kit/code",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "rig_tests_py_sha256": "bbe5a33bc56a4c172068544000b3efd1aca71ac0d34b86325410745a6ea81fb9",
+  "map": "arp__best_asbone.json",
+  "map_sha256": "f0ea38deccf98b35ef8ee3363af642b242e9337e1c937259fb8534e2b492a04b",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

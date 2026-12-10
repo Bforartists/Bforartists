@@ -1,0 +1,569 @@
+{
+ "summary": {
+  "map": "<work>/variety/mixamo/maps/mixamo_puppet.json",
+  "blend": "<work>/variety\\cloudrig\\review\\tmp\\x_mxik\\rig.blend",
+  "mode": "keep",
+  "deg": 20.0,
+  "tol": 5.0,
+  "K": 1.0,
+  "base": {
+   "gap_clamp": 0.08,
+   "worst_clamp": "toe_end_L",
+   "mesh_max": 0.1,
+   "mesh_regions": [
+    [
+     "toe_L",
+     0.1
+    ],
+    [
+     "toe_R",
+     0.1
+    ],
+    [
+     "foot_L",
+     0.0
+    ],
+    [
+     "foot_R",
+     0.0
+    ]
+   ],
+   "gap_raw": 0.0,
+   "worst_raw": "hand_R"
+  },
+  "n": 6,
+  "fail": [],
+  "limit": [],
+  "skipped": [],
+  "switches": {
+   "Ctrl_Foot_IK_Left.ik_fk_switch": 0.0,
+   "Ctrl_Foot_IK_Right.ik_fk_switch": 0.0,
+   "Ctrl_Hand_IK_Left.ik_fk_switch": 0.0,
+   "Ctrl_Hand_IK_Right.ik_fk_switch": 0.0
+  }
+ },
+ "rows": [
+  {
+   "control": "Ctrl_Hips",
+   "kind": "translate",
+   "joint": "hips",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.08,
+     "worst_clamp": "toe_end_R",
+     "mesh_max": 0.1,
+     "mesh_regions": [
+      [
+       "toe_R",
+       0.1
+      ],
+      [
+       "toe_L",
+       0.1
+      ],
+      [
+       "foot_R",
+       0.0
+      ],
+      [
+       "foot_L",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "hand_L"
+    },
+    "-20": {
+     "gap_clamp": 0.08,
+     "worst_clamp": "toe_end_L",
+     "mesh_max": 0.1,
+     "mesh_regions": [
+      [
+       "toe_L",
+       0.1
+      ],
+      [
+       "toe_R",
+       0.1
+      ],
+      [
+       "foot_L",
+       0.0
+      ],
+      [
+       "foot_R",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "clav_R"
+    },
+    "+40": {
+     "gap_clamp": 125.78,
+     "worst_clamp": "hand_end_R",
+     "mesh_max": 251.8,
+     "mesh_regions": [
+      [
+       "hand_R",
+       251.8
+      ],
+      [
+       "farm_R",
+       111.1
+      ],
+      [
+       "uarm_R",
+       69.4
+      ],
+      [
+       "clav_R",
+       8.1
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_end_R"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "Ctrl_Hips_Free",
+   "kind": "rot",
+   "joint": "hips",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.08,
+     "worst_clamp": "toe_end_L",
+     "mesh_max": 0.1,
+     "mesh_regions": [
+      [
+       "toe_L",
+       0.1
+      ],
+      [
+       "toe_R",
+       0.1
+      ],
+      [
+       "foot_L",
+       0.0
+      ],
+      [
+       "foot_R",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "hand_R"
+    },
+    "-20": {
+     "gap_clamp": 0.08,
+     "worst_clamp": "toe_end_R",
+     "mesh_max": 0.1,
+     "mesh_regions": [
+      [
+       "toe_R",
+       0.1
+      ],
+      [
+       "toe_L",
+       0.1
+      ],
+      [
+       "foot_R",
+       0.0
+      ],
+      [
+       "foot_L",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_end_L"
+    },
+    "+40": {
+     "gap_clamp": 194.61,
+     "worst_clamp": "hand_end_R",
+     "mesh_max": 223.3,
+     "mesh_regions": [
+      [
+       "hand_R",
+       223.3
+      ],
+      [
+       "hand_L",
+       222.5
+      ],
+      [
+       "farm_R",
+       173.9
+      ],
+      [
+       "farm_L",
+       173.1
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "hand_R"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "Ctrl_Spine",
+   "kind": "rot",
+   "joint": "spine1",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.08,
+     "worst_clamp": "toe_end_L",
+     "mesh_max": 0.1,
+     "mesh_regions": [
+      [
+       "toe_L",
+       0.1
+      ],
+      [
+       "toe_R",
+       0.1
+      ],
+      [
+       "foot_L",
+       0.0
+      ],
+      [
+       "foot_R",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "farm_L"
+    },
+    "-20": {
+     "gap_clamp": 0.08,
+     "worst_clamp": "toe_end_L",
+     "mesh_max": 0.1,
+     "mesh_regions": [
+      [
+       "toe_L",
+       0.1
+      ],
+      [
+       "toe_R",
+       0.1
+      ],
+      [
+       "foot_L",
+       0.0
+      ],
+      [
+       "foot_R",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "farm_R"
+    },
+    "+40": {
+     "gap_clamp": 180.88,
+     "worst_clamp": "hand_end_L",
+     "mesh_max": 209.5,
+     "mesh_regions": [
+      [
+       "hand_L",
+       209.5
+      ],
+      [
+       "hand_R",
+       208.0
+      ],
+      [
+       "farm_L",
+       161.3
+      ],
+      [
+       "farm_R",
+       160.2
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_end_L"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "Ctrl_Spine1",
+   "kind": "rot",
+   "joint": "spine2",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.08,
+     "worst_clamp": "toe_end_L",
+     "mesh_max": 0.1,
+     "mesh_regions": [
+      [
+       "toe_L",
+       0.1
+      ],
+      [
+       "toe_R",
+       0.1
+      ],
+      [
+       "foot_L",
+       0.0
+      ],
+      [
+       "foot_R",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_end_L"
+    },
+    "-20": {
+     "gap_clamp": 0.08,
+     "worst_clamp": "toe_end_L",
+     "mesh_max": 0.1,
+     "mesh_regions": [
+      [
+       "toe_L",
+       0.1
+      ],
+      [
+       "toe_R",
+       0.1
+      ],
+      [
+       "foot_L",
+       0.0
+      ],
+      [
+       "foot_R",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_end_L"
+    },
+    "+40": {
+     "gap_clamp": 180.71,
+     "worst_clamp": "hand_end_L",
+     "mesh_max": 209.4,
+     "mesh_regions": [
+      [
+       "hand_L",
+       209.4
+      ],
+      [
+       "hand_R",
+       208.1
+      ],
+      [
+       "farm_L",
+       161.2
+      ],
+      [
+       "farm_R",
+       160.3
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "hand_end_R"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "Ctrl_Spine2",
+   "kind": "rot",
+   "joint": "spine3",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.08,
+     "worst_clamp": "toe_end_L",
+     "mesh_max": 0.1,
+     "mesh_regions": [
+      [
+       "toe_L",
+       0.1
+      ],
+      [
+       "toe_R",
+       0.1
+      ],
+      [
+       "foot_L",
+       0.0
+      ],
+      [
+       "foot_R",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "hand_R"
+    },
+    "-20": {
+     "gap_clamp": 0.08,
+     "worst_clamp": "toe_end_L",
+     "mesh_max": 0.1,
+     "mesh_regions": [
+      [
+       "toe_L",
+       0.1
+      ],
+      [
+       "toe_R",
+       0.1
+      ],
+      [
+       "foot_L",
+       0.0
+      ],
+      [
+       "foot_R",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_end_L"
+    },
+    "+40": {
+     "gap_clamp": 180.51,
+     "worst_clamp": "hand_end_L",
+     "mesh_max": 209.2,
+     "mesh_regions": [
+      [
+       "hand_L",
+       209.2
+      ],
+      [
+       "hand_R",
+       208.3
+      ],
+      [
+       "farm_L",
+       161.0
+      ],
+      [
+       "farm_R",
+       160.5
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_end_L"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "Ctrl_Neck",
+   "kind": "rot",
+   "joint": "neck",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.08,
+     "worst_clamp": "toe_end_L",
+     "mesh_max": 0.1,
+     "mesh_regions": [
+      [
+       "toe_L",
+       0.1
+      ],
+      [
+       "toe_R",
+       0.1
+      ],
+      [
+       "foot_L",
+       0.0
+      ],
+      [
+       "foot_R",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "hand_R"
+    },
+    "-20": {
+     "gap_clamp": 0.08,
+     "worst_clamp": "toe_end_L",
+     "mesh_max": 0.1,
+     "mesh_regions": [
+      [
+       "toe_L",
+       0.1
+      ],
+      [
+       "toe_R",
+       0.1
+      ],
+      [
+       "foot_L",
+       0.0
+      ],
+      [
+       "foot_R",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "hand_R"
+    },
+    "+40": {
+     "gap_clamp": 0.08,
+     "worst_clamp": "toe_end_L",
+     "mesh_max": 0.1,
+     "mesh_regions": [
+      [
+       "toe_L",
+       0.1
+      ],
+      [
+       "toe_R",
+       0.1
+      ],
+      [
+       "foot_L",
+       0.0
+      ],
+      [
+       "foot_R",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "hand_R"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  }
+ ]
+}

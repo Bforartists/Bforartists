@@ -1,0 +1,6 @@
+final <work>/kit/v5_1/code plain S
+final <work>/kit/v5_1/code plain N
+final <work>/kit/v5_1/code plain E
+final <work>/kit/v5_1/code rigify S
+final <work>/kit/v5_1/code rigify N
+final <work>/kit/v5_1/code rigify E

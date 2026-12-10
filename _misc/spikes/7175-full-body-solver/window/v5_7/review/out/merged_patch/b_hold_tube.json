@@ -1,0 +1,401 @@
+{
+ "kind": "tube",
+ "code": "<work>/window/v5_7/review/code_patch/code",
+ "rot90": false,
+ "cases": {
+  "H1 animation alone": {
+   "slide_in_range_max_mm": 224.603,
+   "jump_start_mm": 4.0,
+   "jump_end_mm": 8.4,
+   "steps_after_end_mm": [
+    8.4,
+    6.3,
+    4.0,
+    1.4,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    8.4,
+    6.3,
+    4.0
+   ],
+   "knee_bend_sign_flips": {
+    "L": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     0.0,
+     0.0
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 16.3
+  },
+  "H1 bake (puppet solve)": {
+   "slide_in_range_max_mm": 0.071,
+   "jump_start_mm": 3.2,
+   "jump_end_mm": 9.1,
+   "steps_after_end_mm": [
+    9.1,
+    7.5,
+    5.1,
+    1.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    8.4,
+    6.3,
+    4.0
+   ],
+   "knee_bend_sign_flips": {
+    "L": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     0.0,
+     148.8
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 52.5,
+   "keys": 2174
+  },
+  "H1 holders ramp 0": {
+   "slide_in_range_max_mm": 0.037,
+   "jump_start_mm": 4.0,
+   "jump_end_mm": 233.0,
+   "steps_after_end_mm": [
+    233.0,
+    6.3,
+    4.0,
+    1.4,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    8.4,
+    6.3,
+    4.0
+   ],
+   "in_range_diff_to_puppet_solve_all_mm": 240.7,
+   "in_range_diff_mid_joints_mm": 205.2,
+   "knee_bend_sign_flips": {
+    "L": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     0.0,
+     38.2
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 16.3,
+   "keys": 11,
+   "used": {
+    "t12.tip": "HOLDER"
+   },
+   "messages": [
+    "t12.tip: holder PuppetHold_t12.tip: IK constraint 'Puppet Hold' on t12 (chain of 2), target PuppetHold_t12.tip"
+   ],
+   "sidebar_60": [
+    "t12.tip: holder PuppetHold_t12.tip: IK constraint 'Puppet Ho"
+   ]
+  },
+  "H1 remove after ramp 0": {
+   "removed": {
+    "constraints": 1,
+    "empties": 1,
+    "curves": 1
+   },
+   "leftover": {
+    "constraints": [],
+    "fcurves": [],
+    "drivers": [],
+    "objects": [],
+    "collections": [],
+    "orphan_actions": [],
+    "record": false
+   },
+   "curves_differing": 0
+  },
+  "H1 holders ramp 4": {
+   "slide_in_range_max_mm": 0.037,
+   "jump_start_mm": 4.0,
+   "jump_end_mm": 46.6,
+   "steps_after_end_mm": [
+    46.6,
+    49.1,
+    50.2,
+    49.8,
+    48.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    8.4,
+    6.3,
+    4.0
+   ],
+   "in_range_diff_to_puppet_solve_all_mm": 240.7,
+   "in_range_diff_mid_joints_mm": 205.2,
+   "knee_bend_sign_flips": {
+    "L": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     0.0,
+     38.2
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 16.3,
+   "keys": 11,
+   "used": {
+    "t12.tip": "HOLDER"
+   },
+   "messages": [
+    "t12.tip: holder PuppetHold_t12.tip: IK constraint 'Puppet Hold' on t12 (chain of 2), target PuppetHold_t12.tip"
+   ],
+   "sidebar_60": [
+    "t12.tip: holder PuppetHold_t12.tip: IK constraint 'Puppet Ho"
+   ]
+  },
+  "H1 remove after ramp 4": {
+   "removed": {
+    "constraints": 1,
+    "empties": 1,
+    "curves": 1
+   },
+   "leftover": {
+    "constraints": [],
+    "fcurves": [],
+    "drivers": [],
+    "objects": [],
+    "collections": [],
+    "orphan_actions": [],
+    "record": false
+   },
+   "curves_differing": 0
+  },
+  "H1 holders ramp 8": {
+   "slide_in_range_max_mm": 0.037,
+   "jump_start_mm": 4.0,
+   "jump_end_mm": 25.9,
+   "steps_after_end_mm": [
+    25.9,
+    27.3,
+    27.9,
+    27.6,
+    27.2,
+    27.2,
+    27.2,
+    27.2,
+    27.2
+   ],
+   "anim_alone_steps_at_end_mm": [
+    8.4,
+    6.3,
+    4.0
+   ],
+   "in_range_diff_to_puppet_solve_all_mm": 240.7,
+   "in_range_diff_mid_joints_mm": 205.2,
+   "knee_bend_sign_flips": {
+    "L": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     0.0,
+     38.2
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 16.3,
+   "keys": 11,
+   "used": {
+    "t12.tip": "HOLDER"
+   },
+   "messages": [
+    "t12.tip: holder PuppetHold_t12.tip: IK constraint 'Puppet Hold' on t12 (chain of 2), target PuppetHold_t12.tip"
+   ],
+   "sidebar_60": [
+    "t12.tip: holder PuppetHold_t12.tip: IK constraint 'Puppet Ho"
+   ]
+  },
+  "H1 remove after ramp 8": {
+   "removed": {
+    "constraints": 1,
+    "empties": 1,
+    "curves": 1
+   },
+   "leftover": {
+    "constraints": [],
+    "fcurves": [],
+    "drivers": [],
+    "objects": [],
+    "collections": [],
+    "orphan_actions": [],
+    "record": false
+   },
+   "curves_differing": 0
+  },
+  "H1 prototype: FK keyed at range ends from the solve + holders (ramp 0)": {
+   "slide_in_range_max_mm": 0.013,
+   "jump_start_mm": 3.9,
+   "jump_end_mm": 9.5,
+   "steps_after_end_mm": [
+    9.5,
+    7.4,
+    4.9,
+    1.7,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    8.4,
+    6.3,
+    4.0
+   ],
+   "in_range_diff_to_puppet_solve_all_mm": 81.8,
+   "in_range_diff_mid_joints_mm": 78.1,
+   "knee_bend_sign_flips": {
+    "L": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     0.0,
+     148.8
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 28.3,
+   "keys": 251,
+   "bake_frames": [
+    3,
+    20
+   ]
+  },
+  "H1 prototype + ramp 4": {
+   "slide_in_range_max_mm": 0.013,
+   "jump_start_mm": 3.9,
+   "jump_end_mm": 1.9,
+   "steps_after_end_mm": [
+    1.9,
+    4.9,
+    6.3,
+    5.8,
+    4.7,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    8.4,
+    6.3,
+    4.0
+   ],
+   "in_range_diff_to_puppet_solve_all_mm": 81.8,
+   "in_range_diff_mid_joints_mm": 78.1,
+   "knee_bend_sign_flips": {
+    "L": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     0.0,
+     150.7
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 28.3,
+   "keys": 251
+  },
+  "H1 Auto": {
+   "used": {
+    "t12.tip": "HOLDER"
+   },
+   "messages": [
+    "t12.tip: holder PuppetHold_t12.tip: IK constraint 'Puppet Hold' on t12 (chain of 2), target PuppetHold_t12.tip"
+   ],
+   "sidebar_60": [
+    "t12.tip: holder PuppetHold_t12.tip: IK constraint 'Puppet Ho",
+    "holders added: Empties named PuppetHold_* in the collection "
+   ],
+   "lost_chars": [
+    50,
+    115
+   ]
+  },
+  "H4 lock-only joint": {
+   "holders": {
+    "used": {
+     "t06": [
+      "none",
+      "t06: no holder: only locks: a lock cannot be held by a target"
+     ]
+    },
+    "leftover": {
+     "constraints": [],
+     "fcurves": [],
+     "drivers": [],
+     "objects": [],
+     "collections": [
+      "Puppet Holders"
+     ],
+     "orphan_actions": [],
+     "record": true
+    }
+   },
+   "auto": {
+    "used": {
+     "t06": [
+      "BAKE",
+      "t06: baked (18 frames, step 1)"
+     ]
+    },
+    "bake_frames": 18
+   }
+  },
+  "H5 two pins on one chain": {
+   "messages": [
+    "t12.tip: holder misses by 647 mm at frame 20 (its chain cannot reach): bake it instead. t12.tip: holder PuppetHold_t12.tip: IK constraint 'Puppet Hold' on t12 (chain of 2), target PuppetHold_t12.tip",
+    "t06: holder PuppetHold_t06: IK constraint 'Puppet Hold' on t05 (chain of 5), target PuppetHold_t06"
+   ],
+   "pins": [
+    "t12.tip",
+    "t06"
+   ],
+   "slide_before": {
+    "t12.tip": 224.6,
+    "t06": 224.6
+   },
+   "slide_after": {
+    "t12.tip": 647.0,
+    "t06": 0.09
+   },
+   "added": [
+    [
+     "t12.tip",
+     "t12",
+     2,
+     "PuppetHold_t12.tip"
+    ],
+    [
+     "t06",
+     "t05",
+     5,
+     "PuppetHold_t06"
+    ]
+   ],
+   "skipped": []
+  }
+ }
+}

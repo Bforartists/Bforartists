@@ -1,0 +1,49 @@
+{
+ "code": "<work>/kit/v6_1/code",
+ "map": "<work>/kit/v6_1\\tmp\\chn_C2\\m_1664.json",
+ "L": 0.8999999761581421,
+ "tip": "tail6.tip",
+ "mid": "tail4",
+ "rows": {
+  "bend_0.5L_90": {
+   "bends_deg": [
+    23.6,
+    41.4,
+    46.8,
+    35.6,
+    17.4
+   ],
+   "bend_max": 46.8,
+   "bend_spread": 10.9,
+   "miss_mm": 6.2,
+   "max_frame_mm": 38.3,
+   "step_ms": null
+  },
+  "bend_0.7L_60": {
+   "bends_deg": [
+    15.0,
+    28.6,
+    34.6,
+    29.3,
+    16.1
+   ],
+   "bend_max": 34.6,
+   "bend_spread": 7.8,
+   "miss_mm": 5.8,
+   "max_frame_mm": 37.3,
+   "step_ms": null
+  },
+  "wide_1.5L_90": {
+   "reach_fraction": 0.988,
+   "angle_off_deg": 2.6,
+   "max_frame_mm": 54.0,
+   "pops": 16
+  },
+  "wide_1.5L_45": {
+   "reach_fraction": 0.997,
+   "angle_off_deg": 1.4,
+   "max_frame_mm": 23.1,
+   "pops": 0
+  }
+ }
+}

@@ -1,0 +1,1502 @@
+"""V57 (v5.7, mesh sections + pin ranges; every change is marked `# V57 (A1..B3): why`; the new code is in puppet_v57.py): (A1) the section of the joint under the mouse is tinted on the mesh, held sections keep a faint red / blue tint; (A2) a press on the skin drags the section by the point that was touched (swing + twist), Ctrl = twist only, R / sidebar switch = trackball; (A4) sidebar switches; (B1) pins and locks get frame ranges when Auto key is on, mirrored into keyed custom properties; (B2) Bake pins to rig / Remove baked keys.
+R55 (v5.6, after the review of v5.5; every change is marked `# R55 (item N): why`): (1) pins and locks only hold while the tool is used: a press that follows ANY change made outside the tool's own drags plants every pin again on its joint (no away pins, no pull back, no limb signatures); (2) locked / rotation-pinned joints tint the bone segment that starts at the joint; (3) the overlay error is printed once and shown in red; (4) sidebar Notes box last and collapsed when long; (6) save_post keeps the file path.
+R54 (v5.5, after the review of v5.4; every change is marked `# R54 (review of v5.4, finding N): why`): (1) the press pose is read clamped as in v5.3 and every pin carries the press offset into the solver (findings 1, 2); (2) one pin-versus-joint rule: a pin follows only when its own limb was posed, otherwise it holds and is drawn where it holds, an away pin is pulled back at most RAMP_MM per mouse move (finding 3); (3) persistent handlers, load_post, register twice, unregister removes the timer (finding 4); (4) hidden objects carry an ID property and are given back after undo / save / load (finding 5); (5) notes in the sidebar, shorter labels, stale overlay lines cleared after undo (findings 8, 9).
+W5 / M51 / M52 / M53 / V54 (window edition on kit v5.3): Puppet Pose research prototype, hand-test version. V54 lines (v5.4, after the first hands-on session): (1) pins, locks and each pin's captured place travel with undo and redo (stored as an ID property of the armature object, re-read after every undo / redo; placing or removing a pin is its own undo step);
+(2) the tool hides the rig bones while it is the active tool and gives them back when another tool is chosen (sidebar checkbox "Hide rig bones while the tool is active"); (3) pins are captured from the rig as it is evaluated (what the marker shows), not from the solver's forward-kinematics pose; (4) "Clear all" and "Reset pose to start" sit above the pin list; (5) optional label / notes in the overlay title area (generic launcher). NEW FILE (W5 lines are from the v5 window edition, M51 lines the v5.1 adaptation, M52 lines the v5.2 adaptation, M53 lines the v5.3 adaptation). Uses puppet.py and the solver files of kit v5.3 unchanged.
+M53: (1) kit v5.3 step() also works with the old solver (unbudgeted, never pending): the workaround in Drag.move is gone, the "Old" choice goes through the same step() / settle() / polish() path. (2) Timer: while pending -> settle();
+when not pending, the mouse has been still for one tick (QUIET_S since the last mouse step) and the pose is not tight -> polish() (the tight solve, so the pose at rest equals what release() writes; never while the mouse moves).
+The "settling" overlay is shown only while the pose is really on its way (big flicks, a pin that fades out). (3) Carry: the checkbox "Arms ride with the chest" is replaced by one row of three choices (solver.carry_mode: rigid | hang | room),
+make_solver no longer gets carry=. (4) release() has a time cap (kit RELEASE_CAP_MS, 250 ms): when it was used up the overlay says "release stopped early", the result is kept in Core.last_result["release"]; sidebar row "Release cap (ms)".
+(5) A pin switched off in the middle of a drag fades out over about 35 solving calls (kit `fading`): pending stays True, the timer keeps calling settle(); Esc / RMB / Ctrl+Z still restore exactly.
+M52: the budgeted anytime API of kit v5.2: ONE DragSession.step(target) per coalesced mouse move (it solves for a time budget and writes); while the button is held and the mouse is still a window timer (30 ms) calls
+settle() until it returns False and redraws after each call, so a fast flick is followed over the next frames; release() finishes what is pending; Esc / RMB cancels exactly also while pending. Overlay: "settling", sub-steps of the last step,
+red line with the joints the rig could not follow (unfollowed) after the release. Sidebar: step budget (ms) and "arms ride with the chest" (carry). The window no longer rebases anything (the kit does not either): pins hold where they were placed.
+M51: every mouse move is ONE call DragSession.step(target in scene units); pins and locks switched while the left button is held go through set_pin / clear_pin / set_lock / clear_lock of the session
+(they hold the joint where it is now); new switch LOCK joint (stop + rotation together); overlay shows the write rounds; Reset pose is an operator with UNDO.
+
+Layers
+  Core            : state (pins and locks per joint, hover, active joint, the solver) and the logic, no UI. begin_drag / move / finish / cancel are used by the modal operator
+                    and by the headless tests. Pins are WORLD position (and world orientation) captured when placed and kept until removed (they survive drags and undo).
+  W5Session       : DragSession that takes the captured pin positions and orientations instead of the press pose.
+  operators       : puppet.drag (modal, coalesced mouse moves, one undo step per drag, Esc / right mouse cancels), puppet.toggle (the four switches, clear joint, clear all),
+                    puppet.reset_pose, puppet.hover (keymap of the tool on MOUSEMOVE, passes through)
+  tool + sidebar  : workspace tool "Puppet Pose" for Pose Mode with its own keymap, N panel tab "Puppet"
+  overlay         : gpu / blf draw handler (dots, the four state markers, drag line, legend, key hints, step time)
+V54: pins and locks are part of undo (ID property PINS_KEY on the armature object, written after every change, re-read after every undo / redo); they are saved in the .blend as a side effect.
+"""
+import os, sys, time, math, json  # V54 (json)
+import numpy as np
+import bpy, gpu, blf
+from bpy.app.handlers import persistent  # R54 (finding 4)
+from gpu_extras.batch import batch_for_shader
+from bpy_extras import view3d_utils
+from mathutils import Vector, geometry
+
+HERE = os.path.dirname(os.path.abspath(__file__))  # W5
+if HERE not in sys.path: sys.path.insert(0, HERE)  # W5
+import puppet as pp  # W5
+import puppet_v57 as V57  # V57: mesh sections, surface drag, pin ranges, bake
+
+TITLE = "Puppet Pose research prototype (v5.8)"  # W5, M52, M53, V54, R54
+PINS_KEY = "_puppet_pins_v57"; PINS_KEY_OLD = "_puppet_pins_v56"  # V57 (B1): the pin property now also carries the frame ranges; a file of v5.6 is read from the old key  # R54 (review of v5.4, finding 6): leading underscore, so the pin text no longer shows in Object Properties > Custom Properties. V54: name of the ID property on the armature object that holds the pins and locks (so that Blender's undo snapshots them with the pose)
+BONES_TICK_S = 0.2  # V54: how often the timer looks at the active tool
+NOTES_OPEN_MAX = 8  # R55 (item 3): notes longer than this many sidebar lines start folded
+TOL_MM = 0.05; TOL_ROT = 1e-4  # R55 (item 1): the rig counts as "changed outside the tool" when a joint is more than 0.05 mm (or a joint orientation matrix entry more than 1e-4, 0.006 deg) away from what the tool last wrote. The asked 0.01 mm gave false alarms of 0.018 mm / 1.9e-5 after Ctrl+Z of the tool's own drag (2 of 187 random undo checks on the plain rig); a hand edit is orders of magnitude larger
+HID_KEY = "_puppet_hid"  # R54 (finding 5): ID property on an object the tool hid, so it can be given back after undo / save / file load (object hide flags are part of undo and of the saved file)
+# W5: the keys (single plain keys, none of them is bound in Pose Mode of the Bforartists keymap: probed with the keymap, see TRY_ME.md)
+# M51: LOCK joint wants K, but K is bound in Pose Mode of the Bforartists keymap (Pose: anim.keyframe_insert_menu, probed in a window, results\keys_probe.json). Plain letters that are not bound in
+# Pose / Object Mode / 3D View / Window: C J M N O U V X Y (P and L only exist in Armature edit mode). U is used for LOCK joint.
+KEYS = dict(PIN_LOC='P', PIN_ROT='O', LOCK_STOP='L', LOCK_ROT='J', LOCK_JOINT='U', CLEAR_JOINT='X', CLEAR_ALL='C')  # W5, M51
+LABEL = dict(PIN_LOC="PIN location", PIN_ROT="PIN rotation", LOCK_STOP="LOCK stop", LOCK_ROT="LOCK rotation", LOCK_JOINT="LOCK joint", CLEAR_JOINT="clear joint", CLEAR_ALL="clear all")  # W5, M51
+HINT = "LMB drag: pull joint / the skin (Ctrl: rotate, Alt: twist)   Esc/RMB: cancel   P: PIN loc   O: PIN rot   L: LOCK stop   J: LOCK rot   U: LOCK joint   X: clear joint   C: clear all   Ctrl+Z: undo"  # W5, M51
+SURF_HINT = "Puppet skin drag: PULL by the touched point (Ctrl: rotate the section, Alt: twist only; R = Ctrl)   release = done (one undo step)   Esc / RMB = cancel"  # V57 (A3)
+DRAG_HINT = "Puppet drag: release = done (one undo step)   Esc / RMB = cancel   P O L J U X C over a joint also work while you hold"  # M51
+RED = (0.93, 0.18, 0.12, 1.0); BLUE = (0.16, 0.38, 0.95, 1.0); ORANGE = (1.0, 0.55, 0.0, 1.0); YELLOW = (1.0, 0.9, 0.2, 1.0)  # W5
+KEY_TO_WHAT = {KEYS[k]: k for k in KEYS}  # M51: key letter -> action, for the keys while the button is held
+QUIET_S = 0.030  # M52: a timer tick (every 8 ms) settles only when this long (s) has passed since the START of the last step() / settle() / polish() call: settle() then runs about every 30 to 38 ms
+CARRY_CHOICES = [("rigid", "Rigid", "Hips or chest dragged: a free arm turns and moves with the chest, as if it were fixed to it (a straight arm that pointed sideways can end up pointing up). The default"),
+                 ("hang", "Hang", "Hips or chest dragged: a free arm hangs from its shoulder. The shoulder goes along with the chest, the rest of the arm keeps its direction in the room"),
+                 ("room", "Room", "Hips or chest dragged: a free arm stays where it is in the room (it does not follow the body); the head still follows the chest")]  # M53: carry_mode of the kit solver, with plain-word tooltips
+DOT_PX = 18.0  # V57 (A2): with "Drag by surface" on, only a press this near a joint dot (screen pixels at UI scale 1) is a joint drag; anywhere else on the skin it drags the section by the touched point
+PICK_PX = 90.0; HOVER_PX = 45.0; KEY_PX = 70.0  # W5: how near (screen pixels) the cursor must be: to start a drag, to hover, to place a switch with a key
+
+
+def short(n): return n.split(":")[-1]  # W5
+
+
+class W5Session(pp.DragSession):  # W5
+    """DragSession whose pins hold the positions (and orientations) captured when the pin was placed, not the pose at press.
+    M51: v5.1 itself holds a pin where the joint is at press (specs at press) or where it is NOW (set_pin in the middle of a drag). The window keeps the captured place instead (pins survive drags and undo), so
+    after the kit has built its pins the captured positions replace them; a pin switched on during the drag registers the place where it is now in w5_pos / w5_rot."""
+    w5_pos = {}; w5_rot = {}  # W5
+
+    w57_vec = None  # V57 (A2): surface drag: how far the mouse moved the held point (puppet units); the kit's "touch writes nothing" rule measures the dragged JOINT's travel, which is zero for a pure twist
+
+    def release(self, max_ms=None):  # V57 (A2)
+        if self.w57_vec is not None and self.n_moves > 0: self.last_target = self.pose0.P[self.dj] + self.w57_vec  # V57 (A2): a pure twist keeps the child joint where it is: without this the release would count it as a press that did not move and restore every written control
+        return super().release(max_ms=max_ms)
+
+    def _rebuild(self):  # W5
+        super()._rebuild()  # W5
+        for k, pn in enumerate(self.pins):  # W5
+            if len(pn) == 2 and pn[0] in self.w5_pos: self.pins[k] = (pn[0], np.array(self.w5_pos[pn[0]], float))  # W5
+        for j, Wm in self.w5_rot.items(): self.ref.W[j] = np.array(Wm, float)  # W5: the held orientation is the captured one
+
+
+def _kind(st):  # M51: the session's pin kind of a state dict (None: no pin)
+    if st is None: return None
+    return "both" if (st["loc"] is not None and st["rot"] is not None) else ("loc" if st["loc"] is not None else ("rot" if st["rot"] is not None else None))
+
+
+class Drag:  # W5
+    """one drag, logic only. move() always solves for the target it is given (scene units; the caller hands over the newest mouse position)"""
+    def __init__(self, core, jd, pose, items, controls, key, from_mem, surf=None):  # W5; V57 (A2): surf = dict(J=joint index, hit=touched point in rig world units, view=view direction): the drag is a surface drag of the section of J
+        self.core = core; R = core.R; S = R.S; self.jd = jd; self.items = items; self.controls = controls; self.from_mem = from_mem; self.pose0 = pose.copy(); self.pose = pose
+        # R54 (review of v5.4, finding 2): pins live in rig space (where the marker is); the solver works in its own model of the body (clamped angles, rest lengths) and the writer is relative (rig change = solver change since press).
+        # So a pin is held in the solver's frame at its rig place plus the press offset of its joint (solver pose at press minus rig at press); without it the first frame pulled a pinned joint by the whole offset (up to 150 mm)
+        R.rebind(); Prig0, Drig0 = R.joint_world(); self.offP = pose.P - Prig0; self.offR = np.einsum('nij,nkj->nik', pose.W, Drig0)   # offR[j] = W_solver[j] @ D_rig[j].T
+        specs = []; locks = []; pos = {}; rot = {}
+        for jn, st in core.pins.items():  # W5
+            j = S.idx[jn]
+            if j != jd:                                                  # a joint that is dragged is released from its own pins for the drag; they are captured again where it ends
+                kind = _kind(st)
+                if kind: specs.append(dict(joint=jn, kind=kind, along=None, id=None))
+                if st["loc"] is not None: pos[j] = self.pin_loc_solver(j, st)  # R54 (finding 2): into the solver's frame (was st["loc"])
+                if st["rot"] is not None: rot[j] = self.offR[j] @ st["rot"]  # R54 (finding 2) (was st["rot"])
+            if st["stop"] or st["lrot"]: locks.append(dict(joint=jn, stop=bool(st["stop"]), rot=bool(st["lrot"]), id=None))
+        self.surf = None; grab = None; self.sg = False; self.toff = np.zeros(3); self.surf_pin = None; self.stopgap_seen = False
+        if surf is not None:  # V57 (A2): the grab is built from the press pose
+            self.surf = V57.SurfaceGrab(R, pose, surf["J"], np.asarray(surf["hit"], float) + R.to_world(self.offP[surf["J"]]), surf["view"], surf["plan"])
+            if self.surf.kind == "rot":
+                mode0 = surf.get("mode", "auto")
+                if mode0 == "auto":  # V58 (item 1): swing + twist goes through the kit's grab point: no rotation pin on J, no lever pin; the kit drags the touched point of J's bone (v6 grab point API). The old stop-gap (rotation target + lever pin) stays for Ctrl twist and R trackball
+                    grab = R.grab_from_world(pose, surf["J"], self.surf.P0)  # V58 (item 1): P0 is in the solver frame (rig hit + press offset), pose is the solver pose at press
+                else:
+                    self.sg = True; self.stopgap_seen = True; specs, pos = self._stopgap_specs(specs, pos, pose, surf["J"])  # V58 (item 1): the stop-gap configuration (it was the only one in v5.7)
+        # R55 (item 1): no ramp any more: pins are planted on the joints by Core.check_pins at the press, so every pin sits where its joint is
+        sess = W5Session(R, core.solver, core.mode, pinned=[], memory=None, budget_ms=core.budget_ms); sess.w5_pos = pos; sess.w5_rot = rot  # M52: budget from the sidebar
+        sess.press(pose, jd, key=key, pin_specs=specs, locks=locks, authored=False, grab=grab)  # W5; V58 (item 1): grab= (kit v6)
+        if self.sg: sess._dirty = True  # V57 (A2): the rotation target is not part of the kit's pin signature: switch the "target is where the joint is, so the press pose is the answer" shortcut off
+        self.surf_res = None; self.surf_mode = None; self.surf_angles = []  # V57 (A2)
+        self.sess = sess; self.specs = specs; self.locks = locks
+        self.digest0 = R.digest()
+        self.snap = R.snapshot(self.controls)                        # W5: before the switches are flipped, so Esc restores them too
+        self.flipped = R.set_mode(core.mode) if core.mode != "keep" else []
+        if self.flipped: R.update()
+        self.times = []; self.rounds = []; self.n_moves = 0; self.toggles = []; self.target_draw = None
+        self.polish_times = []; self.calls = []; self.ev_idx = 0; self.last_mouse = 0.0  # M53: polish() calls, a log of every solving call (kind, start, end, pending after, number of the mouse event whose target it solved: for the lag measurements)
+        self.sub_counts = []; self.settle_times = []; self.settle_rounds = []; self.settle_log = []; self.last_substeps = 0  # M52: sub-steps per step() call; time of every settle() call; trace of the settle ticks (for the tests)
+
+    def move(self, target_world):  # W5, M51, M52
+        """M52: one call per coalesced mouse move, target in scene units: DragSession.step = solve for the budget + write + update until the rig matches the solver. The pose is a solved sub-step on the way
+        to the target; sess.pending says that more is to come (the window timer calls settle())"""
+        s0 = self.sess.n_substeps; tw = np.asarray(target_world, float)
+        t0 = time.perf_counter()
+        self.pose = self.sess.step(tw)  # M53: kit v5.3 step() works with every solver (the old one: unbudgeted, never pending), the M52 workaround for the old solver is gone
+        ms = (time.perf_counter() - t0) * 1e3
+        self.last_substeps = max(self.sess.n_substeps - s0, 1); self.sub_counts.append(self.last_substeps)
+        self.calls.append(("step", t0, t0 + ms * 1e-3, bool(self.sess.pending), self.ev_idx, tw.copy(), self.joint_pos_world()))  # M53
+        self.times.append(ms); self.rounds.append(self.sess.rounds[-1] if self.sess.rounds else 1); self.n_moves += 1; self.core.last_step_ms = ms; self.core.last_rounds = self.rounds[-1]; self.core.dirty = True; return ms
+
+    def _stopgap_specs(self, specs, pos, pose, J):  # V58 (item 1): the v5.7 stop-gap configuration of a skin drag (a moving rotation target on J and a moving position pin on the lever child), for Ctrl twist and R trackball
+        S = self.core.R.S; core = self.core; Jn = S.names[J]
+        specs = [sp for sp in specs if sp["joint"] != Jn] + [dict(joint=Jn, kind="rot", along=None, id=None)]   # the dragged joint J is released from its own location pin (the old rule), its orientation is the moving target
+        Cj = self.surf.Cj; self.surf_pin = None
+        if Cj is not None and Cj != J and S.names[Cj] not in core.pins:  # the lever child follows the rotation by a moving pin, unless the animator pinned / locked it himself
+            specs.append(dict(joint=S.names[Cj], kind="loc", along=None, id=None)); pos[Cj] = pose.P[Cj].copy(); self.surf_pin = Cj
+        return specs, pos
+
+    def _switch_sg(self, want_sg, T):  # V58 (item 1): the mode of a skin drag changed in the middle of the drag between the kit's grab point (auto) and the stop-gap (Ctrl twist, R trackball): the session is re-configured in place and the held point stays where it is (no jump). T = mouse point now (solver frame)
+        sess = self.sess; R = self.core.R; S = R.S; g = self.surf; J = g.J; Jn = S.names[J]; pose = sess.pose
+        sess.ref = pp.Reference.from_pose(pose); sess.ref_pose = pose.copy(); sess._warm = dict(sess._warm)  # V58 (item 1): the two configurations have different optima for the same targets (a point target lets the roll about the held point relax toward the press pose: 30-155 mm). The pose at the switch becomes the reference of the springs, so the switch itself moves nothing; the drag goes on from here
+        if want_sg:  # grab -> stop-gap: the held point is where the grab point is now; the stop-gap measures the mouse from there
+            Pnow = np.array(sess.dragged_world(), float); W_now = pose.W[J].copy()
+            g2 = V57.SurfaceGrab(R, pose, J, Pnow, g.view, dict(kind="rot", dj=J, lever=g.lever))
+            g2.Toff = np.asarray(T, float) - Pnow; self.surf = g = g2
+            sess.grab = None; sess.pins = [q for q in sess.pins]
+            pos = sess.w5_pos
+            if g.Cj is not None and g.Cj != J and S.names[g.Cj] not in self.core.pins: pos[g.Cj] = pose.P[g.Cj].copy(); self.surf_pin = g.Cj
+            else: self.surf_pin = None
+            sess.set_pin(Jn, "rot")
+            if self.surf_pin is not None: sess.set_pin(S.names[self.surf_pin], "loc")
+            ew = dict(sess.extra_w); pr = dict(ew.get("pin_rot_w", {})); pr[J] = W_now; ew["pin_rot_w"] = pr; sess.extra_w = ew
+            self.sg = True; self.stopgap_seen = True
+        else:  # stop-gap -> grab: the held point is where the stop-gap's turn put it (the actual orientation of J now); the grab offset is that point in J's bone frame
+            res = self.surf_res; Wnow = pose.W[J]; Jpos = R.to_world(pose.P[J])
+            Pheld = Jpos + Wnow @ g.W0.T @ g.a0 if False else Jpos + (Wnow @ g.W0.T) @ g.a0
+            sess.pin_list = [p for p in sess.pin_list if not (p["joint"] == Jn and p["kind"] == "rot") and not (self.surf_pin is not None and p["joint"] == S.names[self.surf_pin] and p["kind"] == "loc")]  # the two stop-gap pins go at once (clear_pin would fade them out over time)
+            if self.surf_pin is not None: sess.w5_pos.pop(self.surf_pin, None)
+            sess._rebuild(); sess._check_dirty()
+            ew = dict(sess.extra_w); pr = dict(ew.get("pin_rot_w", {})); pr.pop(J, None)
+            if pr: ew["pin_rot_w"] = pr
+            else: ew.pop("pin_rot_w", None)
+            sess.extra_w = ew
+            sess.grab = np.asarray(R.grab_from_world(pose, J, Pheld), float).copy()
+            g.Toff = np.asarray(T, float) - Pheld; self.surf_pin = None; self.sg = False
+        sess._dirty = True; sess._complete = False; sess._tight = False; sess._last_t = None; sess._done = False
+        sess._t_prev = np.array(sess._pt(sess.pose), float); sess._goal = None
+
+    def surface_move(self, T, mode):  # V57 (A2)
+        """one mouse move of a surface drag. T = the mouse ray's point on the drag plane (scene units, solver frame). V58 (item 1): swing + twist (auto) sends the plane point straight to the kit's grab point; Ctrl twist and R trackball
+        still come out of V57.surface_drag_target() (the stop-gap). Changing between them mid-drag re-configures the session without a jump (_switch_sg)"""
+        g = self.surf; sess = self.sess; R = self.core.R
+        if g.kind != "rot":  # a plain joint drag of the child (or of J itself): the old path
+            res = V57.surface_drag_target(g, T, mode); self.surf_mode = mode; self.surf_res = res; self.surf_angles.append(res["angle_deg"]); self.target_draw = np.asarray(res["target"], float); return res, self.move(res["target"])
+        want_sg = mode in ("twist", "trackball")
+        if want_sg != self.sg and self.surf_res is not None: self._switch_sg(want_sg, T); g = self.surf
+        elif want_sg and mode != self.surf_mode and self.surf_mode is not None and self.surf_res is not None:  # V57 (A2): twist <-> trackball inside the stop-gap: the held point stays where the last target put it (no jump)
+            g.rebase(self.surf_res["rot"][1], self.surf_res["Rm"], T)  # RV57 (finding A2): the mouse point at the switch
+        if not want_sg:  # V58 (item 1): the kit's grab point: the mouse point is the target of the touched point (minus the offset of an earlier switch)
+            tgt = np.asarray(T, float) - g.Toff
+            res = dict(dj=g.dj, target=tgt, rot=None, angle_deg=self._grab_angle(), mode="auto", Rm=np.eye(3)); self.surf_mode = mode; self.surf_res = res; self.surf_angles.append(res["angle_deg"])
+            sess.w57_vec = None; self.target_draw = tgt; return res, self.move(tgt)
+        res = V57.surface_drag_target(g, T, mode); self.surf_mode = mode; self.surf_res = res; self.surf_angles.append(res["angle_deg"])
+        if res.get("pin") is not None and getattr(self, "surf_pin", None) is not None:  # V57 (A2): the lever child's moving pin (solver frame: scene units + the press offset of the joint, then puppet units)
+            Cj, Cp = res["pin"]; newp = R.to_puppet(Cp)
+            sess.pins = [((q[0], newp) + tuple(q[2:])) if q[0] == Cj else q for q in sess.pins]
+        if res["rot"] is not None:
+            J, Wt = res["rot"]; ew = dict(sess.extra_w); pr = dict(ew.get("pin_rot_w", {})); pr[J] = Wt; ew["pin_rot_w"] = pr; sess.extra_w = ew   # V57 (A2): the moving rotation target of J
+            sess._complete = False; sess._tight = False; sess._last_t = None; sess._done = False                                           # V57 (A2): the kit's "same target, nothing to do" test only looks at the dragged joint's target
+        sess.w57_vec = R.to_puppet(np.asarray(T, float) - g.P0)
+        self.target_draw = np.asarray(res["target"], float); return res, self.move(res["target"])
+
+    def _grab_angle(self):  # V58 (item 1): how far the section of the grab drag has turned since the press (degrees), for the overlay line
+        try:
+            S = self.core.R.S; J = self.surf.J; M = self.sess.pose.W[J] @ self.pose0.W[J].T
+            return math.degrees(math.acos(max(-1.0, min(1.0, (np.trace(M) - 1) / 2))))
+        except Exception: return 0.0
+
+    @property
+    def pending(self): return self.sess.pending  # M52
+
+    def settle(self):  # M52
+        """one timer tick: continue toward the newest target for one budget, write, update. Returns True while more is pending. The pose is the solver's pose (valid on the way)."""
+        t0 = time.perf_counter(); more = self.sess.settle(); ms = (time.perf_counter() - t0) * 1e3; self.pose = self.sess.pose
+        self.settle_times.append(ms); self.settle_rounds.append(self.sess.rounds[-1] if self.sess.rounds else 1); self.core.last_settle_ms = ms; self.core.dirty = True
+        self.settle_log.append((ms, bool(more))); self.calls.append(("settle", t0, t0 + ms * 1e-3, bool(more), self.ev_idx, None, self.joint_pos_world()))  # M53
+        return more
+
+    def polish(self):  # M53
+        """one timer tick when the mouse has been still and nothing is pending: the tight solve of the newest target (the pose release() would write), at most one budget per call. Returns True while the pose is still not tight."""
+        t0 = time.perf_counter(); more = self.sess.polish(); ms = (time.perf_counter() - t0) * 1e3; self.pose = self.sess.pose
+        self.polish_times.append(ms); self.core.last_settle_ms = ms; self.core.dirty = True; self.calls.append(("polish", t0, t0 + ms * 1e-3, bool(self.sess.pending), self.ev_idx, None, self.joint_pos_world()))
+        return more
+
+    @property
+    def is_tight(self): return self.sess.is_tight  # M53
+
+    def pin_loc_solver(self, j, st): return st["loc"] + self.offP[j]  # R54 (finding 2): a pin's held place in the solver's frame (R54 B: the held place of a pin that is away is its stored place)
+
+    def joint_world(self): return self.sess.joint_positions_world() - self.core.R.to_world(self.offP)  # R54 (finding 2): drawn where the rig is (solver pose minus the press offset), so the dots do not jump at press. M51: the puppet pose of the drag in scene units
+
+    def joint_pos_world(self): return self.core.R.to_world(self.sess.pose.P[self.jd]).copy()  # M53: where the dragged joint is now (scene units), for the call log
+
+    # ---- M51: switches while the button is held ------------------------------------------------------------------------------------------------------
+    def apply(self, jn, what):  # M51
+        """switch something on or off in the middle of the drag. The state lives in the core (as between drags); the session gets the change through set_pin / clear_pin / set_lock / clear_lock,
+        so the joint holds where it is now and nothing moves. A pin on the dragged joint itself is only captured where the drag ends."""
+        core = self.core; S = core.R.S; touched = set(core.pins) if what == "CLEAR_ALL" else {jn}
+        txt = core.toggle(jn, what, self.sess._now())
+        for t in touched | (set(core.pins) if what == "CLEAR_ALL" else set()):
+            if t in S.idx: self.sync(t)
+        self.toggles.append((what, jn, self.n_moves)); return txt
+
+    def sync(self, jn):  # M51
+        core = self.core; S = core.R.S; j = S.idx[jn]; st = core.pins.get(jn); sess = self.sess
+        if j != self.jd:
+            want = _kind(st); cur = next((p["kind"] for p in sess.pin_list if p["joint"] == jn and not p.get("along")), None)
+            if st is not None and st["loc"] is not None: sess.w5_pos[j] = self.pin_loc_solver(j, st)  # R54 (finding 2): into the solver's frame
+            else: sess.w5_pos.pop(j, None)
+            if st is not None and st["rot"] is not None: sess.w5_rot[j] = self.offR[j] @ st["rot"]  # R54 (finding 2)
+            else: sess.w5_rot.pop(j, None)
+            if want != cur:
+                if want is None: sess.clear_pin(jn)
+                else: sess.set_pin(jn, want)
+        stop = bool(st and st["stop"]); lrot = bool(st and st["lrot"]); cl = next((l for l in sess.lock_list if l["joint"] == jn), None)
+        if (stop or lrot) and (cl is None or bool(cl["stop"]) != stop or bool(cl["rot"]) != lrot): sess.set_lock(jn, stop=stop, rot=lrot)
+        elif not (stop or lrot) and cl is not None: sess.clear_lock(jn)
+
+    def finish(self, autokey, frame):  # W5
+        core = self.core; R = core.R; t0 = time.perf_counter(); fr = self.sess.release(max_ms=core.release_cap_ms); t1 = time.perf_counter(); keyed = 0
+        self.pose = self.sess.pose  # R53 (review of v5.3, finding 2): release() may still solve; remember and capture pins from the pose it wrote, not the pose before
+        if autokey: keyed = R.key_controls(self.controls, frame, switch_props='changed', changed_switches=self.flipped)
+        core.mem = (self.pose.copy(), self.sess.key_end)
+        Prig, Drig = R.joint_world()  # V54: the rig as evaluated now (what the marker shows), not the solver's forward-kinematics pose (on Rigify they differ by 5 to 170 mm after a read from the rig)
+        for jn, st in core.pins.items():                             # W5: the dragged joint's pins are captured again where it ended (M51: also those switched on during the drag)
+            j = R.S.idx[jn]
+            if j != self.jd and not (self.surf is not None and self.surf.kind == "rot" and j == self.surf.J and st["rot"] is not None): continue  # V57 (A2): a surface drag also turns the section's joint J: its rotation pin is captured again where it ended
+            if st["loc"] is not None and j == self.jd: st["loc"] = Prig[j].copy()  # V54: was self.pose.P[j]
+            if st["rot"] is not None: st["rot"] = Drig[j].copy()  # V54: was self.pose.W[j]
+        for jn_ in ([R.S.names[self.jd]] + ([R.S.names[self.surf.J]] if self.surf is not None else [])):
+            if jn_ in core.tracks: V57.replant_range(core, jn_, frame)  # V57 (B1): a pin of a range that was dragged is planted where the drag ended: the range keeps that place
+        core.wp = (Prig.copy(), Drig.copy())  # R55 (item 1): what the tool just wrote; the next check compares the rig with it (a difference = something was changed outside the tool's own drags)
+        if self.n_moves > 0 and core.holds:  # V58 (item 12c): a drag of the tool inside the frames of a hold makes that hold out of date (never re-made silently)
+            f_ = bpy.context.scene.frame_current; blend_ = int(bpy.context.window_manager.puppet_w5.hold_blend)
+            for jn_, h_ in core.holds.items():
+                if any(r_["a"] - blend_ <= f_ <= V57.eff_b(core, r_) + blend_ for r_ in core.tracks.get(jn_, [])): h_["dirty"] = True
+        core.save_pins()  # V54: the pins as they are after this drag travel with this undo step
+        d1 = R.digest(); diff = R.diff_digest(self.digest0, d1, self.controls)
+        # RV55 (review of v5.5, finding 5): the kit compares the rig with the solver's pose absolutely, so after a press with a read offset (a pose past the map's limits, a stretched limb) every move was listed as
+        # "could not follow" although the relative write followed. The red line keeps only joints whose change since press differs from the solver's change (rig now vs solver pose minus the press offset)
+        rel = np.linalg.norm(Prig - (self.pose.P - self.offP), axis=1) / R.K * 1e3
+        unf = [dict(joint=u["joint"], mm=round(float(rel[R.S.idx[u["joint"]]]), 2)) for u in fr.get("unfollowed", []) if u["joint"] in R.S.idx and rel[R.S.idx[u["joint"]]] > pp.UNFOLLOW_MM]
+        self.result = dict(fit_ms=(t1 - t0) * 1e3, keyed_channels=keyed, updates=fr["updates"], settled=fr["settled"], n_moves=self.n_moves, changes_besides_controls=diff["other"],
+                           controls_written=len(self.controls), overridden=fr.get("overridden", []), flipped=self.flipped, unfollowed=unf, unfollowed_kit=fr.get("unfollowed", []), substeps=fr.get("substeps"), release=fr.get("release"))  # M52, M53 (release: stopped_early, solve_ms, cap_ms, substeps); RV55 (finding 5): unfollowed relative to press, the kit's list kept as unfollowed_kit
+        core.last_result = self.result; core.last_release = fr.get("release"); core.release_t = time.perf_counter(); core.dirty = True; return self.result
+
+    def cancel(self):  # W5
+        R = self.core.R; R.restore(self.snap); R.clear_base(); R.pending_key_filter = None; self.core.dirty = True
+        # RV56 (review of v5.6, finding 1): a pin switched on during the cancelled drag was captured from the rig in the middle of the drag. The rig is back at the press pose now, and the check sees no change
+        # (rig == what the tool wrote), so that pin stayed up to 65 mm from its joint and the next press pulled the joint there in one frame. Plant such pins on their joints of the restored rig
+        if self.toggles:
+            R.rebind(); R.vl.update(); P, D = R.joint_world()
+            for what, jn, _ in self.toggles:
+                st = self.core.pins.get(jn); j = R.S.idx.get(jn)
+                if st is None or j is None: continue
+                if what == "PIN_LOC" and st["loc"] is not None: st["loc"] = P[j].copy()
+                if what == "PIN_ROT" and st["rot"] is not None: st["rot"] = D[j].copy()
+        self.core.save_pins()  # V54 (a pin switched during the cancelled drag stays; keep the stored copy equal)
+
+
+class Core:  # W5
+    @property
+    def wp(self): return self._wp  # V58 (item 4)
+
+    @wp.setter
+    def wp(self, v): self._wp = v; self.wp_frame = bpy.context.scene.frame_current  # V58 (item 4): what the tool last wrote, and at which frame (a frame change is not an outside edit)
+
+    def __init__(self):  # W5
+        self.ready = False; self.R = None; self.solver = None; self.solver_name = "PUPPET"; self.mode = "keep"
+        self.pins = {}; self.hover = None; self.active = None; self.mem = None; self.dirty = True; self.P = None
+        self.drag = None; self.wp = None; self.check_due = False; self.notes_open = None; self.last_step_ms = None; self.last_rounds = None; self.last_result = None; self.msg = ""; self.msg_t = 0.0; self.init_snap = None
+        self.events = 0; self.solved = 0; self.status_set = False; self.last_drag = None
+        self.budget_ms = pp.BUDGET_MS; self.default_budget_ms = pp.BUDGET_MS; self.carry_mode = "rigid"; self.release_cap_ms = pp.RELEASE_CAP_MS; self.last_release = None; self.release_t = -1e9; self.last_settle_ms = None; self.settling = False; self.bones_saved = {}; self.bones_hidden = False; self.tool_was_active = False; self.leave_P = None; self.objs_hidden = []; self.label = ""; self.notes = ""; self.filepath = None; self.frame_flag = False; self.check_due = False; self._lc = {}; self.pins_default = False  # R54 (filepath: the file the tool was set up in; frame_flag: a frame change happened since the pins were last checked; _lc: limb control lists); V54 (bones_*, objs_hidden: what the tool hid while it is the active tool; label / notes: shown in the overlay title area); M52: sidebar tuning (budget of one step / settle call in ms; arms and head ride with the chest), "settling" flag for the overlay
+
+    # ---- setup -------------------------------------------------------------------------------------------------------------------------------------
+    def setup(self, map_path, tmp_dir, mode="keep", solver="PUPPET"):  # W5
+        self.R = pp.Rig(map_path, tmp_dir); self.mode = mode; self.pins = {}; self.mem = None; self.hover = None; self.active = None; self.drag = None
+        self.filepath = bpy.data.filepath; self.check_due = False; self.notes_open = None  # R54 (finding 4); R55 (item 1): no frame flag / limb cache any more
+        self.R.rebind(); self.wp = tuple(a.copy() for a in self.R.joint_world())  # R55 (item 1): the rig as the tool last wrote it (nothing yet: the rig as it is now)
+        self.budget_ms = pp.BUDGET_MS_RIGGED if len(getattr(self.R, "_cbones", ()) or ()) > 0 else pp.BUDGET_MS  # M52: the kit's default for this rig (35 ms with constraint driven controls, else 25 ms)
+        self.default_budget_ms = self.budget_ms; self.carry_mode = "rigid"; self.release_cap_ms = pp.RELEASE_CAP_MS; self.last_release = None  # M53
+        self.tracks = {}; self.holds = {}; self.undo_flag = False; self.edit_note = ""; self.offers = {}; self.wp_frame = bpy.context.scene.frame_current; self.last_bake = None; self.hold_report = [];  # V58 (items 3, 4): holds (per joint: method, signature of the ranges), the sidebar line about a plant that followed an edit, the classified offers, the frame of the last write
+        _orig_fc = self.R._fcurves; self.R._fcurves = lambda: [fc for fc in _orig_fc() if not (fc.data_path.startswith('["' + V57.PROP_PREFIX) or ('constraints["' + V57.HOLD_CON) in fc.data_path)]  # V57 (B1): the kit counts / lists the rig's curves for its own keying rules; the pin-range properties are not rig controls and must not change them
+        self.skin = V57.SkinMap(self.R); self.hover_sec = None; self.sec_draw = V57.SectionDraw(); self.sec_err = None; self.fade = V57.TintFade(); self.fade_timer = False  # V58 (item 11)  # V57 (A1): mesh sections (weights per joint, BVH, the GPU batches)
+        try:  # RV57 (finding B3): the pin ranges saved in the file come back when the tool starts on it (they were overwritten by the empty set, and the next switch deleted their Dope Sheet keys)
+            _t = bpy.data.objects[self.R.map["armature"]].get(PINS_KEY); _d = json.loads(_t) if _t else {}; V57.tracks_load(self, _d.get("tracks")); self.holds = _d.get("holds", {}) or {}; V57.apply_frame(self)
+        except Exception as e: print("puppet ranges at start:", repr(e))
+        self.set_solver(solver); self.init_snap = self.snap_all(); self.ready = True; self.dirty = True; self.save_pins(); return self  # V54: the (empty) pin set is stored, so the first undo step has it
+
+    def set_solver(self, name):  # W5, M52
+        self.solver_name = name
+        self.solver = self.R.make_solver("puppet", spring=1.0) if name == "PUPPET" else self.R.make_solver("press_e+")  # M52, M53: no carry= argument any more (kit v5.3)
+        if name == "PUPPET": self.solver.carry_mode = self.carry_mode  # M53: rigid | hang | room, a plain attribute of the staged solver
+
+    def set_carry_mode(self, mode):  # M53
+        if mode not in ("rigid", "hang", "room"): raise ValueError(mode)
+        self.carry_mode = mode
+        if self.ready and self.solver_name == "PUPPET": self.solver.carry_mode = mode  # the kit clears its cache; a drag in progress keeps the solver it started with (the sidebar row is disabled meanwhile)
+
+    def snap_all(self):  # W5
+        R = self.R; R.rebind(); s = {}
+        for p in R.pb: s[p.name] = (tuple(p.location), tuple(p.rotation_quaternion), tuple(p.rotation_euler), tuple(p.rotation_axis_angle), tuple(p.scale))
+        for b, pr in R.switches: s[(b, pr)] = R.pb[b][pr]
+        return s
+
+    def restore_all(self, s):  # W5
+        R = self.R; R.rebind()
+        for k, v in s.items():
+            if isinstance(k, tuple): R.pb[k[0]][k[1]] = v
+            else:
+                p = R.pb[k]; p.location, p.rotation_quaternion, p.rotation_euler, p.rotation_axis_angle, p.scale = v
+        R.ob.update_tag(); R.vl.update()
+
+    # ---- poses -------------------------------------------------------------------------------------------------------------------------------------
+    def get_pose(self):  # W5
+        """(pose, items, controls, key, from_memory): the remembered pose only when the rig is exactly in the state the last drag left, otherwise read from the rig"""
+        R = self.R; R.rebind(); items = R.plan(self.mode); controls = [it[0] for it in items]; key = R.state_key(controls)
+        from_mem = bool(self.mem is not None and self.mem[1].shape == key.shape and np.abs(self.mem[1] - key).max() < 1e-9)
+        pose = self.mem[0].copy() if from_mem else R.read_pose()[0]  # R54 (review of v5.4, finding 1): clamped again as in v5.3 (clamp=False handed the solver a pose outside its limits: it snapped or froze the drag on Rigify); the pins carry the press offset instead (Drag.__init__). V54 had clamp=False (kit puppet.py:447 clamps the angles of a pose the rig really has; on Rigify that moved a foot by up to 170 mm from where the rig holds it, so pins and the solver start disagreed with the marker)
+        return pose, items, controls, key, from_mem
+
+    def joint_positions(self):  # W5, M51
+        """joint positions in scene units (Rig.to_world) for the overlay and for hovering (the rig as it is now; the puppet pose while dragging)"""
+        R = self.R
+        if self.drag is not None: return self.drag.joint_world()
+        if self.dirty or self.P is None:
+            R.rebind(); self.P = R.to_world(R.joint_world()[0]); self.dirty = False
+        return self.P
+
+    # ---- the switches ------------------------------------------------------------------------------------------------------------------------------
+    def state_of(self, jn):  # W5
+        return self.pins.get(jn) if jn else None
+
+    def toggle(self, jn, what, pose=None):  # W5, M51
+        """returns a text for the user. Nothing is written to the rig. Pins hold the pose of `pose` (puppet units) at the moment they are placed."""
+        R = self.R; S = R.S
+        if self.drag is None: self.check_pins("toggle")  # R55 (item 1): a switch after a change made outside the tool first plants every pin on its joint (a pin placed now would sit next to stale ones)
+        if what == "CLEAR_ALL": n = len(self.pins); self.pins = {}; self.tracks = {}; V57.write_keys(self); self.save_pins(); return "cleared everything (%d joints)" % n  # V54 (save_pins)
+        if jn is None or jn not in S.idx: return "no joint"
+        j = S.idx[jn]
+        if what == "CLEAR_JOINT":
+            had = self.pins.pop(jn, None); had = had or (jn in self.tracks); self.tracks.pop(jn, None); V57.write_keys(self); self.save_pins(); return "%s: cleared" % short(jn) if had else "%s: nothing to clear" % short(jn)  # V54 (save_pins)
+        if S.is_end[j] and what != "PIN_LOC": return "%s is an end point: only PIN location" % short(jn)
+        st = self.pins.setdefault(jn, dict(loc=None, rot=None, stop=False, lrot=False))
+        rigP = rigD = None
+        if what in ("PIN_LOC", "PIN_ROT") and ((what == "PIN_LOC" and st["loc"] is None) or (what == "PIN_ROT" and st["rot"] is None)):
+            R.rebind(); rigP, rigD = R.joint_world()  # V54: a pin holds the place where the rig shows the joint now (evaluated rig), not pose.P of the solver / read_pose (forward kinematics of clamped angles: up to 170 mm off on Rigify after an undo or a hand edit). `pose` is no longer used
+        if what == "PIN_LOC": st["loc"] = None if st["loc"] is not None else rigP[j].copy(); on = st["loc"] is not None  # V54: was pose.P[j]
+        elif what == "PIN_ROT": st["rot"] = None if st["rot"] is not None else rigD[j].copy(); on = st["rot"] is not None  # V54: was pose.W[j]
+        if what in ("PIN_LOC", "PIN_ROT"): pass  # R55 (item 1): the pin was captured from the rig as it is now; nothing else to remember
+        elif what == "LOCK_STOP": st["stop"] = not st["stop"]; on = st["stop"]
+        elif what == "LOCK_ROT": st["lrot"] = not st["lrot"]; on = st["lrot"]
+        elif what == "LOCK_JOINT":                                                      # M51: stop + rotation together (DragSession.toggle_lock): both off if both are on, else both on
+            on = not (st["stop"] and st["lrot"]); st["stop"] = on; st["lrot"] = on
+        else: return "unknown action"
+        if st["loc"] is None and st["rot"] is None and not st["stop"] and not st["lrot"]: self.pins.pop(jn, None)
+        if bpy.context.scene.tool_settings.use_keyframe_insert_auto:  # V57 (B1): Auto key on: the switch is a range that starts (or ends) at this frame; Auto key off: pins stay timeless as before
+            V57.note_switch(self, jn, bpy.context.scene.frame_current); V57.write_keys(self)
+            if self.drag is None: self.after_ranges(jn)  # V58 (item 3)
+        self.save_pins()  # V54
+        return "%s: %s %s" % (short(jn), LABEL[what], "ON" if on else "off")
+
+    def refresh_offers(self):  # V58 (item 3)
+        """classify (V57.classify) every joint with ranges whose cached answer is missing or was made for other ranges"""
+        for jn in list(self.tracks):
+            sig = V57.range_sig(self, jn); o = self.offers.get(jn)
+            if o is None or o["sig"] != sig: self.offers[jn] = dict(sig=sig, info=V57.classify(self, jn)); self.dirty = True
+        for jn in [j for j in self.offers if j not in self.tracks]: self.offers.pop(jn)
+
+    def after_ranges(self, jn):  # V58 (item 3)
+        """a range of jn changed (Auto key switch): when the limb is in IK over the whole range the rig's own IK holds it, silently (it only keys the IK control: nothing is added to the rig). Everything else is OFFERED in the sidebar, never added"""
+        if jn not in self.tracks or any(r["b"] is None for r in self.tracks[jn]): return  # an open range (no end yet) is not held: the animator has not said where the foot lifts
+        h = self.holds.get(jn)
+        if h is not None and h["method"] != "IK": return  # a holder or a bake only goes stale (the sidebar offers Refresh)
+        if h is None:
+            self.refresh_offers(); o = self.offers.get(jn)
+            if not (o and o["info"]["kind"] == "ik"): return
+            self.holds[jn] = dict(method="IK", sig=None, blend=0)
+        rep = V57.apply_all(self, int(bpy.context.window_manager.puppet_w5.hold_blend), 1); self.hold_report = [m for _, m in rep["per"].values()]; self.say(self.hold_report[-1] if self.hold_report else "")
+
+    def recapture_pins(self, pose=None):  # W5, V54 (from the evaluated rig; `pose` is ignored)
+        """R55 (item 1): plant every pin on its joint as the rig is evaluated now, and remember that as what the tool wrote (also used by Reset pose)"""
+        R = self.R; S = R.S; R.rebind(); P, D = R.joint_world()
+        for jn, st in self.pins.items():
+            j = S.idx[jn]
+            if st["loc"] is not None: st["loc"] = P[j].copy()  # V54: was pose.P[j]
+            if st["rot"] is not None: st["rot"] = D[j].copy()  # V54: was pose.W[j]
+        self.wp = (P.copy(), D.copy()); self.save_pins()
+
+    # ---- V54: pins travel with undo --------------------------------------------------------------------------------------------------------------------
+    def save_pins(self):  # V54
+        """write the pins and locks (and each pin's captured place) as JSON into an ID property of the armature object: Blender's undo system snapshots it with the pose"""
+        if not self.ready or self.R is None: return
+        try:
+            ob = bpy.data.objects[self.R.map["armature"]]
+            pins = {jn: dict(loc=None if st["loc"] is None else [float(x) for x in st["loc"]], rot=None if st["rot"] is None else np.asarray(st["rot"], float).tolist(),
+                             stop=bool(st["stop"]), lrot=bool(st["lrot"])) for jn, st in self.pins.items()}
+            wp = None if self.wp is None else dict(P=np.round(self.wp[0], 9).tolist(), D=np.round(self.wp[1], 9).tolist())  # R55 (item 1): what the tool last wrote travels with the pins, so after an undo / redo / file load the pins and "what the rig should look like" belong to the same undo step
+            ob[PINS_KEY] = json.dumps(dict(pins=pins, wp=wp, tracks=V57.tracks_json(self), holds=self.holds, wpf=int(self.wp_frame)))  # V58 (items 3, 4): holds and the frame the tool last wrote at travel with the pins  # V57 (B1): the frame ranges travel with the pins (undo, file)
+        except Exception as e: print("puppet save_pins:", repr(e))
+
+    def load_pins(self):  # V54
+        """read the pins back from the armature object (after an undo / redo): the state the undo step was made in. No property: no pins"""
+        try:
+            ob = bpy.data.objects[self.R.map["armature"]]; txt = ob.get(PINS_KEY) or ob.get(PINS_KEY_OLD); d = json.loads(txt) if txt else {}  # V57: a file saved by v5.6 has its pins under the old key
+        except Exception as e: print("puppet load_pins:", repr(e)); return
+        V57.tracks_load(self, d.get("tracks") if "pins" in d else None)  # V57 (B1)
+        self.holds = (d.get("holds") or {}) if "pins" in d else {}; wpf_ = int(d.get("wpf", bpy.context.scene.frame_current)) if "pins" in d else bpy.context.scene.frame_current  # V58 (items 3, 4)
+        wp = d.get("wp") if "pins" in d else None; d = d.get("pins", {}) if "pins" in d else {}  # R55 (item 1): {"pins": ..., "wp": ...}
+        self.wp = None if not wp else (np.array(wp["P"], float), np.array(wp["D"], float)); self.wp_frame = wpf_  # V58 (item 4)
+        S = self.R.S; pins = {}
+        for jn, v in d.items():
+            if jn not in S.idx: continue
+            pins[jn] = dict(loc=None if v["loc"] is None else np.array(v["loc"], float), rot=None if v["rot"] is None else np.array(v["rot"], float), stop=bool(v["stop"]), lrot=bool(v["lrot"]))
+        self.pins = pins
+
+    def apply_default_pins(self):  # R54 (finding 8)
+        """pin (location) every joint of the map's pins.default parts that has no pin yet, from the rig as it is now. Returns the sorted joint names that carry a pin"""
+        R = self.R
+        for pid in R.map["pins"]["default"]:
+            for jn in R.map["pins"]["parts"][pid]:
+                if jn in R.S.idx and (self.pins.get(jn) or {}).get("loc") is None: self.toggle(jn, "PIN_LOC")
+        return sorted(self.pins)
+
+    def rig_diff(self, P, D):  # R55 (item 1)
+        """(largest joint distance in mm, largest orientation matrix entry difference) between the evaluated rig and what the tool last wrote; (inf, inf) when nothing was written yet"""
+        wp = self.wp
+        if wp is None or wp[0].shape != P.shape or wp[1].shape != D.shape: return float("inf"), float("inf")
+        return float(np.linalg.norm(wp[0] - P, axis=1).max()) / self.R.K * 1e3, float(np.abs(wp[1] - D).max())
+
+    def check_pins(self, reason):  # R55 (item 1)
+        """ONE rule, run at every press, when the tool is chosen again, after undo / redo, after a frame change and before a pin / lock switch: pins and locks only hold while the Puppet Pose tool is used. If the evaluated rig is not what the tool last wrote
+        (a hand edit of any control or of the object, an undo of such an edit, a frame change of an animated rig, a file load) every pin is planted again on its joint's current position / orientation: nothing is held "away", nothing is pulled back.
+        An undo / redo of the tool's own drag restores the pins together with the pose (the written state is stored with the pins), so it does not trigger this. Returns dict(replanted, n)"""
+        R = self.R; S = R.S; R.rebind(); R.vl.update(); self.check_due = False
+        if self.tracks:  # V57 (B1): the keys of the pin properties say when a joint is held (the animator may have moved them); then the pins of this frame are the ranges that contain it
+            try: V57.read_keys(self); V57.apply_frame(self)
+            except Exception as e: print("puppet ranges:", repr(e))
+        P, D = R.joint_world()
+        out = dict(reason=reason, replanted=False, n=0)
+        dmm, drot = self.rig_diff(P, D); out.update(diff_mm=dmm, diff_rot=drot)
+        if dmm > TOL_MM or drot > TOL_ROT:
+            n = 0; fnow = bpy.context.scene.frame_current; edit = (self.wp_frame == fnow) and not self.undo_flag; followed = []  # V58 (item 4): an outside edit = the rig differs from what the tool wrote while the frame is the same (a frame change never moves a plant; neither does an undo, which brings the plant back together with the pose)
+            for jn, st in self.pins.items():
+                j = S.idx.get(jn)
+                if j is None: continue
+                if jn in self.tracks:  # V57 (B1): a pin with frame ranges holds its own stored place: it is NOT planted on the joint again (that is what makes a foot stay planted while the animation slides)
+                    if edit and self.wp is not None and self.wp[0].shape == P.shape:  # V58 (item 4): normal posing always wins: a joint that was moved by an outside edit takes its range's plant with it
+                        moved = float(np.linalg.norm(self.wp[0][j] - P[j])) / R.K * 1e3 > TOL_MM or float(np.abs(self.wp[1][j] - D[j]).max()) > TOL_ROT
+                        rc = V57.range_at(self, jn, fnow)
+                        if moved and rc is not None:
+                            if st["loc"] is not None: st["loc"] = P[j].copy(); rc["loc"] = P[j].copy()
+                            if st["rot"] is not None: st["rot"] = D[j].copy(); rc["rot"] = D[j].copy()
+                            followed.append("%s (%s)" % (short(jn), V57.range_text(rc)))
+                    continue
+                if st["loc"] is not None: st["loc"] = P[j].copy(); n += 1
+                if st["rot"] is not None: st["rot"] = D[j].copy()
+            self.wp = (P.copy(), D.copy()); self.save_pins(); out.update(replanted=True, n=n, followed=followed); self.dirty = True
+            if followed:
+                self.edit_note = "the plant of %s was moved to follow your edit (Ctrl+Z puts it back)" % ", ".join(followed); self.say(self.edit_note); self.push_undo("Puppet: plant follows your edit")  # V58 (item 4): one sidebar line, one undo step
+            if n: self.say("the rig changed outside the tool: %d pin%s planted again where the joint%s %s now" % (n, "s" if n > 1 else "", "s" if n > 1 else "", "are" if n > 1 else "is"))
+        elif self.wp_frame != bpy.context.scene.frame_current: self.wp_frame = bpy.context.scene.frame_current   # V58 (item 4): the frame moved and the rig is what the tool wrote (a static pose): remember the new frame
+        self.undo_flag = False
+        self.last_check = out; return out
+
+    def say(self, text): self.msg = text; self.msg_t = time.perf_counter()  # W5
+
+    def push_undo(self, msg):  # V58 (item 4): an undo step made by the tool itself (a plant that followed an edit); from a timer there may be no window context: then a moment later
+        try: bpy.ops.ed.undo_push(message=msg)
+        except Exception: _push_later(msg)
+
+    # ---- a drag ------------------------------------------------------------------------------------------------------------------------------------
+    def begin_drag(self, jd, surf=None):  # W5; V57 (A2): surf = surface drag spec (see Drag)
+        self.check_pins("press")  # R54 (finding 3): never start a drag with an unseen gap between a pin and its joint
+        self.holders_muted = V57.mute_holders(self, True) > 0  # V58 (item 12c): the holder constraints are switched off while the tool drags (they would pull against the puppet); end_drag switches them on
+        pose, items, controls, key, from_mem = self.get_pose()
+        self.drag = Drag(self, jd, pose, items, controls, key, from_mem, surf); self.solved = 0; self.events = 0; self.last_result = None; return self.drag
+
+    def end_drag(self):  # W5
+        self.drag = None; self.dirty = True
+        if getattr(self, "holders_muted", False):  # V58 (item 12c): the holders work again; what the tool wrote is the rig as it evaluates now (the foot goes back to its plant), so the next check sees no outside edit
+            self.holders_muted = False; V57.mute_holders(self, False); self.R.rebind(); self.R.vl.update(); self.wp = tuple(a.copy() for a in self.R.joint_world()); self.save_pins()
+
+    def pick(self, region, rv3d, mx, my, radius, P=None, skip=None):  # W5, M51 (skip: a joint that is not offered, the dragged one)
+        P = self.joint_positions() if P is None else P; best, bd = None, radius; m = Vector((mx, my))
+        for j in range(self.R.S.N):
+            if j == skip: continue
+            p2 = view3d_utils.location_3d_to_region_2d(region, rv3d, Vector(P[j]))
+            if p2 is None: continue
+            d = (p2 - m).length
+            if d < bd: best, bd = j, d
+        return best
+
+    def skin_hit(self, region, rv3d, mx, my):  # V57 (A1, A2)
+        """the evaluated character mesh under the mouse: dict(joint, hit, w, normal, view, ...) or None. The ray is cast against the mesh as the depsgraph shows it now (deformed by the pose)"""
+        o = view3d_utils.region_2d_to_origin_3d(region, rv3d, (mx, my)); v = view3d_utils.region_2d_to_vector_3d(region, rv3d, (mx, my))
+        return self.skin_ray(np.array(o), np.array(v))
+
+    def skin_ray(self, o, v):  # V57 (A1, A2): the same with a ray given directly (the headless tests emulate the mouse with it)
+        hit = self.skin.pick(o, v)
+        if hit is not None: hit["view"] = np.asarray(v, float) / np.linalg.norm(v)
+        return hit
+
+    def reset_pose(self):  # W5
+        self.restore_all(self.init_snap); self.mem = None; self.dirty = True
+        self.recapture_pins()          # the pins that are on follow the character back to where it starts (V54: from the rig)
+
+
+CORE = Core()  # W5
+
+
+def ray_world(region, rv3d, mx, my, plane_co, plane_no):  # W5
+    o = view3d_utils.region_2d_to_origin_3d(region, rv3d, (mx, my)); v = view3d_utils.region_2d_to_vector_3d(region, rv3d, (mx, my))
+    hit = geometry.intersect_line_plane(o, o + v * 1000.0, plane_co, plane_no)
+    return None if hit is None else np.array(hit)
+
+
+def tool_active(context):  # W5
+    try:
+        t = context.workspace.tools.from_space_view3d_mode(context.mode, create=False)
+        return t is not None and t.idname == "puppet.tool"
+    except Exception: return True
+
+
+def usable(context):  # W5
+    C = CORE
+    if not C.ready or context.area is None or context.area.type != 'VIEW_3D' or context.region_data is None: return False
+    ob = context.object
+    return ob is not None and ob.name == C.R.map["armature"] and ob.mode == 'POSE'
+
+
+# ======================================================================================================================================================
+class PUPPET_OT_hover(bpy.types.Operator):  # W5
+    bl_idname = "puppet.hover"; bl_label = "Puppet hover"; bl_options = {'INTERNAL'}
+
+    @classmethod
+    def poll(cls, context): return usable(context) and CORE.drag is None
+
+    def invoke(self, context, event):
+        C = CORE; Pw = context.window_manager.puppet_w5; sc = max(0.8, context.preferences.system.ui_scale); mx, my = event.mouse_region_x, event.mouse_region_y; region, rv3d = context.region, context.region_data
+        j = C.pick(region, rv3d, mx, my, DOT_PX * sc if Pw.surface_drag else HOVER_PX)  # V57 (A2): with "Drag by surface" only the dot itself counts as "on the joint", the rest of the skin is a section
+        sec = None
+        if j is None and (Pw.highlight_sections or Pw.surface_drag):  # V57 (A1): the skin under the mouse: which joint's section is it
+            try:
+                hit = C.skin_hit(region, rv3d, mx, my); sec = hit["joint"] if hit is not None else None
+            except Exception as e:
+                if C.sec_err != repr(e): C.sec_err = repr(e); print("puppet skin pick error:", repr(e))
+            if sec is None: j = C.pick(region, rv3d, mx, my, HOVER_PX)  # no skin under the mouse: the old hover radius
+        jn = C.R.S.names[j] if j is not None else None
+        if jn != C.hover or sec != C.hover_sec:
+            C.hover = jn; C.hover_sec = sec
+            _fade_timer_start_later()
+            if jn: C.active = jn
+            elif sec is not None: C.active = C.R.S.names[sec]  # V57 (A1): the sidebar shows the section's joint
+            context.area.tag_redraw()
+        if not C.status_set:
+            context.workspace.status_text_set(TITLE + ":  " + HINT); C.status_set = True
+        return {'PASS_THROUGH'}
+
+
+class PUPPET_OT_drag(bpy.types.Operator):  # W5
+    bl_idname = "puppet.drag"; bl_label = "Puppet drag"; bl_description = "Drag the nearest puppet joint in the view plane"; bl_options = {'REGISTER', 'UNDO', 'BLOCKING'}
+
+    @classmethod
+    def poll(cls, context): return usable(context)
+
+    def invoke(self, context, event):
+        C = CORE; R = C.R; region, rv3d = context.region, context.region_data; Pw = context.window_manager.puppet_w5; sc = max(0.8, context.preferences.system.ui_scale)
+        P = C.joint_positions(); mx, my = event.mouse_region_x, event.mouse_region_y
+        self.ctrl = bool(event.ctrl); self.alt = bool(event.alt); self.r_down = False;  # V58 (item 10): the modifier state comes from the press event itself (held BEFORE the press)
+        self.mode_now = None; surf = None
+        j = C.pick(region, rv3d, mx, my, DOT_PX * sc if Pw.surface_drag else PICK_PX, P)  # V57 (A2): a press right on a dot is a joint drag
+        if j is None and Pw.surface_drag:  # V57 (A2): a press on the skin drags the section of the joint by the touched point
+            try: hit = C.skin_hit(region, rv3d, mx, my)
+            except Exception as e: hit = None; print("puppet skin pick error:", repr(e))
+            if hit is not None and hit["joint"] is not None:
+                mode0 = "twist" if self.alt else ("trackball" if (self.ctrl or Pw.rotate_section) else "auto")  # V58 (items 9, 10): no modifier = PULL (kit grab point), Ctrl = rotate the section, Alt = twist; Shift reserved
+                plan = V57.plan_surface(R.S, P, hit["joint"], hit["hit"], mode0, grab_ok=True)  # V58 (item 1); j = plan["dj"]
+                surf = dict(J=hit["joint"], hit=hit["hit"], view=np.array(rv3d.view_rotation @ Vector((0, 0, -1))), plan=plan, mode=mode0)  # V58 (item 1): mode0 decides the session's configuration (grab point or stop-gap)
+            else: j = C.pick(region, rv3d, mx, my, PICK_PX, P)
+        if j is None: return {'CANCELLED'}                 # a press far from the character does nothing (and does not select)
+        C.active = R.S.names[surf["J"] if surf else j]; C.hover = None if surf else C.active; C.hover_sec = None
+        self.d = C.begin_drag(j, surf=surf); d = self.d; self.surface = d.surf is not None
+        view_dir = rv3d.view_rotation @ Vector((0, 0, -1))
+        pj = R.to_world(d.pose0.P[j]); self.pj = np.array(pj)            # M51: scene units through the kit
+        if self.surface: pj = np.array(surf["hit"]); self.pj = pj.copy(); self.off_solver = R.to_world(d.offP[surf["J"]])  # V57 (A2): the drag plane goes through the touched point, the target is in the solver's frame
+        self.plane_co = Vector(pj); self.plane_no = view_dir
+        t0 = ray_world(region, rv3d, mx, my, self.plane_co, self.plane_no)
+        self.offset = (pj - t0) if t0 is not None else np.zeros(3)
+        self.latest = (mx, my); self.pending = False; self.last_end = 0.0; self.last_start = 0.0; self.timer = context.window_manager.event_timer_add(0.008, window=context.window); C.settling = False  # M52: the same timer (8 ms) also drives settle(): a tick settles once QUIET_S has passed since the last call, so settle() runs about every 30 ms while the mouse is still
+        context.workspace.status_text_set(DRAG_HINT if not self.surface else SURF_HINT)  # M51; V57 (A3)
+        context.window_manager.modal_handler_add(self)
+        context.area.tag_redraw(); return {'RUNNING_MODAL'}
+
+    def _process(self, context):
+        C = CORE; d = self.d; region, rv3d = context.region, context.region_data
+        hit = ray_world(region, rv3d, self.latest[0], self.latest[1], self.plane_co, self.plane_no); self.pending = False
+        if hit is None: return
+        tgt = hit + self.offset if not self.surface else hit; self._last_solved = self.latest      # M51: scene units, no K here
+        far = float(np.linalg.norm(tgt - self.pj)); lim = 2.5 * C.R.height_world        # M51: a ray that meets the drag plane at a grazing angle gives a target far away; the kit would follow it in many small steps (measured: 12 s for 18 m)
+        if far > lim: tgt = self.pj + (tgt - self.pj) * (lim / far)
+        d.target_draw = tgt; d.ev_idx = C.events  # M53: number of the newest mouse event (the one whose target this step solves)
+        self.last_start = time.perf_counter()  # M52
+        if self.surface:  # V57 (A2, A3): the one function behind the surface drag decides what the kit is told
+            mode = "twist" if self.alt else ("trackball" if (self.ctrl or self.r_down or context.window_manager.puppet_w5.rotate_section) else "auto")  # V58 (item 9)
+            if mode != self.mode_now: self.mode_now = mode; C.surf_mode = mode
+            d.surface_move(tgt + self.off_solver, mode); d.target_draw_rig = tgt
+        else: d.move(tgt)
+        C.solved += 1; self.last_end = time.perf_counter(); d.last_mouse = self.last_start; C.settling = d.pending; context.area.tag_redraw()  # M52: one step() per coalesced mouse move; pending: the timer finishes the way to the target
+
+    def _settle(self, context):  # M52
+        """timer tick while the mouse is still: settle() once, redraw. A new mouse position never waits for this (it is the next step() target)"""
+        C = CORE; d = self.d; self.last_start = time.perf_counter()
+        d.settle(); self.last_end = time.perf_counter(); C.settling = d.pending; context.area.tag_redraw()
+
+    def _polish(self, context):  # M53
+        """timer tick: the mouse has been still for one tick and nothing is pending, but the pose is only the loose solution: polish() (tight solve) so that the pose at rest equals what release() writes"""
+        C = CORE; d = self.d; self.last_start = time.perf_counter()
+        d.polish(); self.last_end = time.perf_counter(); C.settling = d.pending; context.area.tag_redraw()
+
+    def _end(self, context):
+        C = CORE; C.settling = False  # M52
+        try: context.window_manager.event_timer_remove(self.timer)
+        except Exception: pass
+        C.last_drag = self.d; C.end_drag(); C.status_set = False
+        try: context.workspace.status_text_set(None)
+        except Exception: pass
+        if context.area: context.area.tag_redraw()
+
+    def modal(self, context, event):
+        C = CORE; d = self.d
+        if self.surface and event.type in {'LEFT_CTRL', 'RIGHT_CTRL', 'LEFT_ALT', 'RIGHT_ALT', 'R'} and event.value in {'PRESS', 'RELEASE'}:  # V57 (A3): Ctrl = twist only, R = trackball, both while the button is held; the target is solved again at once
+            if event.type == 'R': self.r_down = (event.value == 'PRESS')
+            elif event.type in {'LEFT_ALT', 'RIGHT_ALT'}: self.alt = (event.value == 'PRESS')
+            else: self.ctrl = (event.value == 'PRESS')
+            self.pending = True; context.area.tag_redraw(); return {'RUNNING_MODAL'}
+        if event.type == 'MOUSEMOVE':
+            if self.surface: self.ctrl = bool(event.ctrl); self.alt = bool(event.alt)  # V57 (A3); V58 (item 10): read at every mouse move too
+            C.events += 1; self.latest = (event.mouse_region_x, event.mouse_region_y); self.pending = True
+            # coalescing: only the newest position is ever solved. A move that arrives right after a solve waits for the timer; moves that piled up meanwhile are dropped
+            if time.perf_counter() - self.last_end > 0.004: self._process(context)
+            return {'RUNNING_MODAL'}
+        if event.type == 'TIMER':
+            if self.pending: self._process(context)  # a new mouse position has priority: it becomes the next step() target
+            elif time.perf_counter() - self.last_start >= QUIET_S:  # M52, M53: the mouse is still
+                if d.pending: self._settle(context)  # M52: the pose is not yet at the target (or a pin is fading out): settle() once
+                elif not d.is_tight and time.perf_counter() - d.last_mouse >= QUIET_S: self._polish(context)  # M53: the loose pose is not the final one: tight solve, never while the mouse moves
+            return {'RUNNING_MODAL'}
+        if event.type == 'LEFTMOUSE' and event.value == 'RELEASE':
+            self.latest = (event.mouse_region_x, event.mouse_region_y)
+            if self.pending or self.latest != getattr(self, "_last_solved", None): self._process(context)
+            d.finish(bool(context.scene.tool_settings.use_keyframe_insert_auto), context.scene.frame_current)
+            self._end(context); return {'FINISHED'}
+        if event.type in {'ESC', 'RIGHTMOUSE'} and event.value == 'PRESS':
+            d.cancel(); self._end(context); return {'CANCELLED'}
+        if event.type in {'MIDDLEMOUSE', 'WHEELUPMOUSE', 'WHEELDOWNMOUSE'}: return {'PASS_THROUGH'}
+        if event.value == 'PRESS' and event.type in KEY_TO_WHAT and not (event.ctrl or event.alt or event.shift or event.oskey):    # M51: switches while the button is held
+            what = KEY_TO_WHAT[event.type]; jn = None
+            if what != "CLEAR_ALL":
+                P = d.joint_world(); mx, my = event.mouse_region_x, event.mouse_region_y
+                j = C.pick(context.region, context.region_data, mx, my, KEY_PX, P, skip=d.jd)   # a joint other than the dragged one first
+                if j is None: j = C.pick(context.region, context.region_data, mx, my, KEY_PX, P)
+                if j is None: C.say("no joint near the cursor"); context.area.tag_redraw(); return {'RUNNING_MODAL'}
+                jn = C.R.S.names[j]
+            C.say(d.apply(jn, what)); C.active = jn or C.active; context.area.tag_redraw()
+        return {'RUNNING_MODAL'}
+
+
+class PUPPET_OT_toggle(bpy.types.Operator):  # W5
+    bl_idname = "puppet.toggle"; bl_label = "Puppet pin / lock"; bl_description = "Toggle a pin or lock on a joint (nothing moves)"; bl_options = {'INTERNAL', 'UNDO'}  # V54: UNDO: placing or removing a pin is its own undo step
+    what: bpy.props.EnumProperty(items=[(k, LABEL[k], "") for k in ("PIN_LOC", "PIN_ROT", "LOCK_STOP", "LOCK_ROT", "LOCK_JOINT", "CLEAR_JOINT", "CLEAR_ALL")], default="PIN_LOC")  # M51 (LOCK_JOINT)
+    at_cursor: bpy.props.BoolProperty(default=False, options={'SKIP_SAVE'})
+    joint: bpy.props.StringProperty(default="", options={'SKIP_SAVE'})
+
+    @classmethod
+    def poll(cls, context): return CORE.ready and CORE.drag is None
+
+    def invoke(self, context, event):
+        C = CORE
+        if self.at_cursor:
+            if not usable(context): return {'PASS_THROUGH'}
+            Pw = context.window_manager.puppet_w5; sc = max(0.8, context.preferences.system.ui_scale); mx, my = event.mouse_region_x, event.mouse_region_y
+            j = C.pick(context.region, context.region_data, mx, my, DOT_PX * sc if Pw.surface_drag else KEY_PX)
+            if j is None and Pw.surface_drag:  # V57 (A1): the keys also work on the section under the mouse (the one that is tinted)
+                try:
+                    hit = C.skin_hit(context.region, context.region_data, mx, my); j = hit["joint"] if hit is not None else None
+                except Exception as e: print("puppet skin pick error:", repr(e))
+            if j is None: j = C.pick(context.region, context.region_data, mx, my, KEY_PX)
+            if j is None:
+                C.say("no joint near the cursor"); context.area.tag_redraw(); return {'CANCELLED'}
+            self.joint = C.R.S.names[j]
+        return self.execute(context)
+
+    def execute(self, context):
+        C = CORE; jn = self.joint or C.active
+        txt = C.toggle(jn, self.what)
+        if self.joint: C.active = self.joint
+        C.say(txt)
+        for w in context.window_manager.windows:
+            for a in w.screen.areas: a.tag_redraw()
+        return {'FINISHED'}
+
+
+class PUPPET_OT_reset_pose(bpy.types.Operator):  # W5
+    bl_idname = "puppet.reset_pose"; bl_label = "Reset pose to start"; bl_description = "Put every pose bone back to the pose the window started with (pins that are on follow the character back)"
+    bl_options = {'REGISTER', 'UNDO'}          # M51: a real operator with its own undo step (a click on the button or the menu; the v5 edition pushed the step by hand)
+
+    @classmethod
+    def poll(cls, context): return CORE.ready and CORE.drag is None
+
+    def execute(self, context):
+        CORE.reset_pose(); CORE.say("pose reset to start")  # M51: no manual undo push
+        for w in context.window_manager.windows:
+            for a in w.screen.areas: a.tag_redraw()
+        return {'FINISHED'}
+
+
+HOLD_METHODS = [("HOLDER", "Add a holder", "Keeps it in place with a few keys. Adds one constraint and one target to the rig"), ("BAKE", "Bake", "Keeps the rig untouched. Writes a key on every frame"), ("IK", "Rig IK", "The rig's own IK control"), ("REFRESH", "Refresh", "Make the hold again with the same method")]  # V58 (item 3)
+
+
+def _hold_run(context, op, joint, method):  # V58 (item 3)
+    C = CORE; P = context.window_manager.puppet_w5; wm = context.window_manager
+    if joint not in C.tracks: op.report({'WARNING'}, "this joint has no frame range"); return {'CANCELLED'}
+    if method != "REFRESH": C.holds[joint] = dict(method=method, sig=None, blend=0)
+    elif joint not in C.holds: return {'CANCELLED'}
+    wm.progress_begin(0, 100)
+    def prog(i, n):  # the status bar shows the progress of the solve (no Esc: the operator runs in one go)
+        try: wm.progress_update(int(100 * i / max(n, 1))); context.workspace.status_text_set("Puppet hold: solving frame %d of %d" % (i + 1, n))
+        except Exception: pass
+        return True
+    try: rep = V57.apply_all(C, int(P.hold_blend), 1, progress=prog)
+    finally:
+        wm.progress_end()
+        try: context.workspace.status_text_set(None)
+        except Exception: pass
+    C.hold_report = [m for _, m in rep["per"].values()]; C.last_bake = rep["bake"] or rep["endkeys"]; C.offers = {}; C.say("; ".join(C.hold_report)[:200]); op.report({'INFO'}, "; ".join(C.hold_report))
+    for w in wm.windows:
+        for a in w.screen.areas: a.tag_redraw()
+    return {'FINISHED'}
+
+
+class PUPPET_OT_hold(bpy.types.Operator):  # V58 (item 3)
+    bl_idname = "puppet.hold"; bl_label = "Hold a pin over its range"; bl_description = "Hold the pin of one joint over its frame range while the animation plays"; bl_options = {'REGISTER', 'UNDO'}
+    joint: bpy.props.StringProperty(default=""); method: bpy.props.EnumProperty(items=HOLD_METHODS, default="HOLDER")
+
+    @classmethod
+    def poll(cls, context): return CORE.ready and CORE.drag is None
+
+    def execute(self, context): return _hold_run(context, self, self.joint, self.method)
+
+
+class PUPPET_OT_hold_remove(bpy.types.Operator):  # V58 (item 3)
+    bl_idname = "puppet.hold_remove"; bl_label = "Remove the hold"; bl_description = "Take back exactly what the hold added (keys, constraint, target); the rig is as before"; bl_options = {'REGISTER', 'UNDO'}
+    joint: bpy.props.StringProperty(default="")
+
+    @classmethod
+    def poll(cls, context): return CORE.ready and CORE.drag is None
+
+    def execute(self, context):
+        C = CORE; P = context.window_manager.puppet_w5
+        if self.joint: C.holds.pop(self.joint, None)
+        else: C.holds = {}
+        rep = V57.apply_all(C, int(P.hold_blend), 1); C.hold_report = [m for _, m in rep["per"].values()]; C.offers = {}; C.check_due = True
+        k = rep["removed"].get("kept_edited", 0); msg = "gone back to before the hold" + ("; kept %d keys you added or edited: %s" % (k, ", ".join("%s@%d" % (a_.split('"')[1] + "." + a_.split(".")[-1].split("|")[0], f_) for a_, f_ in rep["removed"]["kept_list"][:4])) if k else "")
+        C.edit_note = msg; C.say(msg)
+        for w in context.window_manager.windows:
+            for a in w.screen.areas: a.tag_redraw()
+        return {'FINISHED'}
+
+
+class PUPPET_OT_range(bpy.types.Operator):  # V57 (B1)
+    bl_idname = "puppet.range"; bl_label = "Pin range"; bl_description = "Change a range of a pin: set its start or end to the current frame, or remove it"; bl_options = {'REGISTER', 'UNDO', 'INTERNAL'}
+    joint: bpy.props.StringProperty(default=""); index: bpy.props.IntProperty(default=0); what: bpy.props.EnumProperty(items=[("START", "Start", ""), ("END", "End", ""), ("REMOVE", "Remove", "")], default="START")
+
+    @classmethod
+    def poll(cls, context): return CORE.ready and CORE.drag is None
+
+    def execute(self, context):
+        C = CORE; f = context.scene.frame_current; rs = C.tracks.get(self.joint)
+        if not rs or self.index >= len(rs): return {'CANCELLED'}
+        r = rs[self.index]
+        if self.what == "REMOVE": rs.pop(self.index)
+        elif self.what == "START": r["a"] = int(min(f, r["b"] if r["b"] is not None else f))
+        else: r["b"] = int(max(f, r["a"]))
+        if not rs: C.tracks.pop(self.joint, None)
+        V57.write_keys(C); V57.apply_frame(C); C.dirty = True; C.save_pins()
+        for w in context.window_manager.windows:
+            for a in w.screen.areas: a.tag_redraw()
+        return {'FINISHED'}
+
+
+# ======================================================================================================================================================
+def _push_later(msg):  # V54
+    """the sidebar checkboxes are RNA properties of the window manager, which Blender does not undo: push the undo step by hand just after the click (the pin set is already in the ID property)"""
+    def f():
+        try:
+            with bpy.context.temp_override(window=bpy.context.window_manager.windows[0]): bpy.ops.ed.undo_push(message=msg)
+        except Exception as e: print("puppet undo_push:", repr(e))
+        return None
+    bpy.app.timers.register(f, first_interval=0.05)
+
+
+def _setj(v):  # M51: sidebar checkbox LOCK joint: both on or both off
+    st = CORE.state_of(CORE.active)
+    if CORE.active is None or CORE.drag is not None: return
+    cur = bool(st and st["stop"] and st["lrot"])
+    if bool(v) != cur:
+        if v and st: st["stop"] = False; st["lrot"] = False                       # so that the toggle switches both on
+        CORE.say(CORE.toggle(CORE.active, "LOCK_JOINT")); _push_later("Puppet lock joint")  # V54
+
+
+class PuppetW5Props(bpy.types.PropertyGroup):  # W5
+    def _get(key):  # W5
+        def g(self):
+            st = CORE.state_of(CORE.active)
+            return bool(st and ((st["loc"] is not None) if key == "loc" else (st["rot"] is not None) if key == "rot" else st[key]))
+        return g
+
+    def _set(what):  # W5
+        def s(self, v):
+            if CORE.active is None or CORE.drag is not None: return
+            key = dict(PIN_LOC="loc", PIN_ROT="rot", LOCK_STOP="stop", LOCK_ROT="lrot")[what]; st = CORE.state_of(CORE.active)
+            cur = bool(st and ((st["loc"] is not None) if key == "loc" else (st["rot"] is not None) if key == "rot" else st[key]))
+            if bool(v) != cur: CORE.say(CORE.toggle(CORE.active, what)); _push_later("Puppet " + LABEL[what])  # V54: a sidebar checkbox is not an operator: its undo step is pushed a moment later
+        return s
+
+    def _upd_solver(self, context):  # W5
+        if CORE.ready: CORE.set_solver(self.solver)
+
+    solver: bpy.props.EnumProperty(name="Solver", items=[("PUPPET", "Puppet", "Limbs first, the trunk only for what the limb cannot reach, free parts held softly"),
+                                                        ("OLD", "Old", "The first solver: the whole body helps at once")], default="PUPPET", update=_upd_solver)
+    def _get_budget(self): return float(CORE.budget_ms)  # M52
+
+    def _set_budget(self, v): CORE.budget_ms = float(min(max(v, 5.0), 100.0))  # M52: read at the start of the next drag (DragSession.budget_ms is a plain attribute)
+
+    def _get_carry(self): return [c[0] for c in CARRY_CHOICES].index(CORE.carry_mode)  # M53
+
+    def _set_carry(self, v):  # M53: carry_mode is a plain attribute of the staged solver (kit v5.3); takes effect at the next drag, like the budget
+        if CORE.drag is not None: return
+        CORE.set_carry_mode(CARRY_CHOICES[int(v)][0])
+
+    def _get_cap(self): return float(CORE.release_cap_ms)  # M53
+
+    def _set_cap(self, v): CORE.release_cap_ms = float(min(max(v, 50.0), 2000.0))  # M53: read when the button is released (release(max_ms=))
+
+    budget_ms: bpy.props.FloatProperty(name="Step budget (ms)", description="Solve time of one mouse move, in ms. Kit default 25 ms (35 ms for a rig with constraint driven controls). Less: the pose follows in more small frames; more: bigger jumps per frame",
+                                       min=5.0, max=100.0, step=100, precision=0, get=_get_budget, set=_set_budget)  # M52
+    carry_mode: bpy.props.EnumProperty(name="Free arm when hips move", items=[(k, lab, tip, i) for i, (k, lab, tip) in enumerate(CARRY_CHOICES)], get=_get_carry, set=_set_carry)  # M53: replaces the M52 checkbox "Arms ride with the chest"
+    release_cap_ms: bpy.props.FloatProperty(name="Release cap (ms)", description="Longest time the final tight solve may take when the button is released, in ms (kit default 250 ms). When it is used up the best pose so far is written and the overlay says so",
+                                            min=50.0, max=2000.0, step=1000, precision=0, get=_get_cap, set=_set_cap)  # M53
+    def _get_notes_open(self): return bool(CORE.notes_open) if CORE.notes_open is not None else len(_wrap(CORE.notes, 38)) <= NOTES_OPEN_MAX  # R55 (item 3): until the animator clicks it, open only for short notes
+
+    def _set_notes_open(self, v): CORE.notes_open = bool(v)  # R55 (item 3)
+
+    notes_open: bpy.props.BoolProperty(name="Show the notes", description="Unfold or fold the notes of the launch file", get=_get_notes_open, set=_set_notes_open)  # R55 (item 3)
+    highlight_sections: bpy.props.BoolProperty(name="Highlight sections", description="Tint the mesh section of the joint under the mouse (fading at the borders by skin weight); sections that are held by a pin (red) or a lock (blue) keep a faint tint", default=True)  # V57 (A4)
+    surface_drag: bpy.props.BoolProperty(name="Drag by surface", description="A press on the skin drags the section by the point you touched (the bone turns: swing and twist). Off: only the joint dots can be dragged, as before", default=True)  # V57 (A4)
+    rotate_section: bpy.props.BoolProperty(name="Rotate section", description="A skin drag turns the section about its joint like a trackball, whatever point was touched (the same as holding Ctrl or R). Hold Alt for a pure twist about the bone", default=False)  # V57 (A3, A4)
+    fade_in_ms: bpy.props.IntProperty(name="Fade in (ms)", description="The section tint fades in over this time (0: at once)", default=120, min=0, max=1000)  # V58 (item 11)
+    fade_out_ms: bpy.props.IntProperty(name="Fade out (ms)", description="The section tint fades out over this time (0: at once)", default=180, min=0, max=1000)  # V58 (item 11)
+    vertex_budget: bpy.props.IntProperty(name="Vertex budget", description="Meshes with more vertices than this get no section tint (it would slow the drag down): only the bone segment of the section is highlighted", default=60000, min=1000, max=2000000, step=1000)  # V58 (item 7)
+    tint_strength: bpy.props.FloatProperty(name="Tint strength", description="How strong the section tint is drawn", min=0.0, max=1.0, default=0.6)  # V57 (A4)
+    hold_blend: bpy.props.IntProperty(name="Blend in / out (frames)", description="A hold fades in this many frames before its range and out this many frames after it, so the foot does not jump when the range starts or ends (0: no blend)", default=4, min=0, max=12)  # V58 (item 3)
+    show_overlay: bpy.props.BoolProperty(name="Show overlay", default=True)
+    show_skeleton: bpy.props.BoolProperty(name="Show puppet skeleton", default=True)
+    hide_bones: bpy.props.BoolProperty(name="Hide rig bones while the tool is active", description="While the Puppet Pose tool is the active tool, hide the rig's own bones (and the other armatures) in the 3D view so only the puppet skeleton shows. Another tool gives them back, so the normal controls can be selected and posed. Only acts when Show puppet skeleton is on", default=True)  # V54
+    pin_loc: bpy.props.BoolProperty(name="PIN location (hold this point in the world)", get=_get("loc"), set=_set("PIN_LOC"))
+    pin_rot: bpy.props.BoolProperty(name="PIN rotation (hold this orientation)", get=_get("rot"), set=_set("PIN_ROT"))
+    lock_stop: bpy.props.BoolProperty(name="LOCK stop (influence does not pass)", get=_get("stop"), set=_set("LOCK_STOP"))
+    lock_rot: bpy.props.BoolProperty(name="LOCK rotation (joint stays rigid)", get=_get("lrot"), set=_set("LOCK_ROT"))
+    lock_joint: bpy.props.BoolProperty(name="LOCK joint (stop and rotation together)", get=lambda self: bool((lambda st: st and st["stop"] and st["lrot"])(CORE.state_of(CORE.active))),
+                                       set=lambda self, v: _setj(v))  # M51
+    del _get_notes_open, _set_notes_open, _get, _set, _upd_solver, _get_budget, _set_budget, _get_carry, _set_carry, _get_cap, _set_cap  # M52, M53
+
+
+class VIEW3D_PT_puppet_w5(bpy.types.Panel):  # W5
+    bl_label = "Puppet Pose"; bl_idname = "VIEW3D_PT_puppet_w5"; bl_space_type = 'VIEW_3D'; bl_region_type = 'UI'; bl_category = "Puppet"
+
+    @classmethod
+    def poll(cls, context): return CORE.ready
+
+    def draw(self, context):  # V58 (item 8): for animators, in this order: Pins and locks; Held over time; Skin drag and highlight; Solver; Notes (folded)
+        C = CORE; L = self.layout; P = context.window_manager.puppet_w5
+        L.label(text="Research prototype")  # M51: panel title stays plain text (no icon)
+        if not tool_active(context): L.label(text="Pick Puppet Pose in the toolbar")  # R54 (finding 9): shorter, it was cut in the sidebar
+        L.label(text="Pins and locks (%d)" % len(C.pins))
+        b = L.box(); b.label(text="Joint: " + (short(C.active) if C.active else "none (hover a joint)"))
+        col = b.column(align=True); col.enabled = C.active is not None and C.drag is None
+        col.prop(P, "pin_loc", text="PIN location"); col.prop(P, "pin_rot", text="PIN rotation"); col.prop(P, "lock_stop", text="LOCK stop"); col.prop(P, "lock_rot", text="LOCK rotation"); col.prop(P, "lock_joint", text="LOCK joint")  # M51
+        o = col.operator("puppet.toggle", text="Clear this joint"); o.what = "CLEAR_JOINT"; o.joint = C.active or ""
+        o = L.operator("puppet.toggle", text="Clear all"); o.what = "CLEAR_ALL"; o.joint = ""  # V54: the two buttons sit above the pin list (below it they slid off the panel with four or more pins)
+        L.operator("puppet.reset_pose")
+        for jn, st in list(C.pins.items()):
+            tags = [t for t, on in (("PIN loc", st["loc"] is not None), ("PIN rot", st["rot"] is not None), ("LOCK stop", st["stop"]), ("LOCK rot", st["lrot"])) if on]
+            if st["stop"] and st["lrot"]: tags = [t for t in tags if not t.startswith("LOCK")] + ["LOCK joint"]  # M51
+            c = L.column(align=True); r = c.row(align=True); r.label(text=short(jn)); o = r.operator("puppet.toggle", text="Remove", icon='X'); o.what = "CLEAR_JOINT"; o.joint = jn
+            c.label(text="   " + ", ".join(tags))  # R55 (item 1): no AWAY text, a pin is always on its joint
+        L.prop(context.scene.tool_settings, "use_keyframe_insert_auto", text="Auto key")
+        tb = L.box(); tb.label(text="Held over time")  # V58 (items 3, 4, 8)
+        if not C.tracks: _wrap_labels(tb, "Turn Auto key on, go to the frame where the foot lands and press P over it; press P again where it lifts. The pin then holds its place over those frames.", 40)
+        for jn, rs in list(C.tracks.items()):
+            c = tb.column(align=True); c.label(text=V57.pretty(jn))
+            for i, r in enumerate(rs):
+                row = c.row(align=True); row.label(text="  " + V57.range_text(r) + ("  [" + ", ".join(t for t, on in (("loc", r["loc"] is not None), ("rot", r["rot"] is not None), ("stop", r["stop"]), ("lock rot", r["lrot"])) if on) + "]"))
+                for what, txt in (("START", "Start"), ("END", "End")): o = row.operator("puppet.range", text=txt); o.joint = jn; o.index = i; o.what = what
+                o = row.operator("puppet.range", text="", icon='X'); o.joint = jn; o.index = i; o.what = "REMOVE"
+            self._hold_box(tb, jn, rs)
+        if C.tracks: tb.prop(P, "hold_blend")
+        if C.holds: tb.operator("puppet.hold_remove", text="Go back on all").joint = ""  # V58 (item 12a)
+        if C.edit_note: _wrap_labels(tb, C.edit_note, 40)
+        for jn_, h_ in C.holds.items():
+            if jn_ not in C.tracks: bx = tb.column(align=True); bx.label(text="%s: a hold without a range" % V57.pretty(jn_)); o = bx.operator("puppet.hold_remove", text="Remove"); o.joint = jn_
+        sb = L.box(); sb.label(text="Skin drag and highlight")  # V57 (A4): checkboxes left of their labels (the Blender default layout in this fork)
+        sb.label(text="Drag: pull   Ctrl: rotate   Alt: twist")  # V58 (item 9)
+        sb.prop(P, "highlight_sections"); sb.prop(P, "surface_drag"); sb.prop(P, "rotate_section"); sb.prop(P, "tint_strength", slider=True); sb.prop(P, "fade_in_ms"); sb.prop(P, "fade_out_ms"); sb.prop(P, "vertex_budget")
+        if C.skin.over_budget(): _wrap_labels(sb, "This mesh has %dk vertices (budget %dk): only the bone of the section is highlighted, not the skin." % (C.skin.nverts // 1000, int(P.vertex_budget) // 1000), 40)  # V58 (item 7)
+        L.separator(); L.label(text="Solver"); L.row().prop(P, "solver", expand=True)
+        col = L.column(align=True); col.enabled = C.drag is None  # M52: tuning rows (the kit exposes budget_ms, carry_mode and the release cap as plain settings)
+        col.use_property_split = False  # M52: no split, labels next to the controls
+        c2 = col.column(align=True); c2.enabled = C.solver_name == "PUPPET"; c2.separator(); c2.label(text="Free arm when hips move"); c2.row(align=True).prop(P, "carry_mode", expand=True)  # M53: ONE row of three choices (rigid / hang / room), no icons
+        col.prop(P, "budget_ms", text="Step budget (ms)")  # M52
+        col.prop(P, "release_cap_ms", text="Release cap (ms)")  # M53
+        L.prop(P, "show_overlay"); L.prop(P, "show_skeleton"); L.prop(P, "hide_bones", text="Hide rig bones")  # V54 (hide_bones); R54 (finding 9)
+        if C.last_step_ms is not None: L.label(text="last step %.0f ms%s" % (C.last_step_ms, ", settling" if C.settling else ""))  # M51, M52
+        if C.label or C.notes:  # R54 (finding 8): the launch file's label and ALL of its notes, wrapped to the sidebar width. R55 (item 3): last in the panel, folded when long
+            nls = _wrap(C.notes, 38); nb = L.box(); nb.prop(P, "notes_open", text="Notes%s (%d lines)" % (": " + C.label if C.label else "", len(nls)))
+            if P.notes_open:
+                for nl in nls: nb.label(text=nl)
+
+    def _hold_box(self, tb, jn, rs):  # V58 (items 3, 12): one row per pin range with its state in words and the buttons that fit the state
+        C = CORE; st = V57.hold_state(C, jn); o = C.offers.get(jn); info = o["info"] if o else None; word = info["word"] if info else "limb"; nm = V57.pretty(jn)
+        fr = "%d-%d" % (rs[0]["a"], V57.eff_b(C, rs[-1])) if rs else ""; bx = tb.box(); bx.label(text=V57.hold_text(C, jn))
+        if st != "none":
+            r = bx.row(align=True)
+            if st == "stale": o_ = r.operator("puppet.hold", text="Refresh"); o_.joint = jn; o_.method = "REFRESH"
+            o_ = r.operator("puppet.hold_remove", text="Go back"); o_.joint = jn
+            o_ = r.operator("puppet.hold_remove", text="Change method"); o_.joint = jn
+            for ln in V57.what_happened(C, jn): _wrap_labels(bx, ln, 40)
+            return
+        if info is None: bx.label(text="looking at the rig..."); return
+        if info["kind"] == "locks": bx.label(text="Locks only: nothing to hold in time."); return
+        if info["kind"] == "fk": _wrap_labels(bx, "This %s is in FK: switch it to IK to hold without extra keys." % word, 40)
+        else: _wrap_labels(bx, "This %s is held over frames %s, but the %s has no IK." % (nm, fr, word), 40)
+        rec = info.get("recommend", "HOLDER"); order = ["BAKE", "HOLDER"] if rec == "BAKE" else ["HOLDER", "BAKE"]
+        for m in order:
+            tag = " (recommended)" if m == rec else ""
+            if m == "HOLDER":
+                c = bx.column(align=True); c.enabled = info["blocked"] is None
+                o_ = c.operator("puppet.hold", text="Add a holder" + tag); o_.joint = jn; o_.method = "HOLDER"
+                _wrap_labels(c, "Keeps it in place with a few keys. Adds one constraint and one target to the rig.", 40)
+                if info["blocked"] is not None: _wrap_labels(bx, "No holder here: " + info["blocked"] + ".", 40)
+            else:
+                o_ = bx.operator("puppet.hold", text="Bake" + tag); o_.joint = jn; o_.method = "BAKE"
+                _wrap_labels(bx, "Keeps the rig untouched. Writes a key on every frame.", 40)
+        if rec == "BAKE" and info.get("chain", 0) >= 4: _wrap_labels(bx, "On a long chain (%d bones) Blender's IK chooses its own bend between keys; a bake keeps the shape you posed." % info["chain"], 40)
+
+
+def _wrap_labels(layout, text, n):  # V58 (item 8): long sidebar lines are wrapped, not cut
+    c = layout.column(align=True)
+    for ln in _wrap(text, n): c.label(text=ln)
+
+
+# ======================================================================================================================================================
+_sh = {}
+
+
+def _shader(name):  # W5
+    if name not in _sh: _sh[name] = gpu.shader.from_builtin(name)
+    return _sh[name]
+
+
+def _fill(tris, col):  # W5
+    sh = _shader('UNIFORM_COLOR'); b = batch_for_shader(sh, 'TRIS', {"pos": tris}); sh.bind(); sh.uniform_float("color", col); b.draw(sh)
+
+
+def _lines(segs, col, width):  # W5
+    sh = _shader('POLYLINE_UNIFORM_COLOR'); b = batch_for_shader(sh, 'LINES', {"pos": segs}); sh.bind()
+    sh.uniform_float("viewportSize", gpu.state.viewport_get()[2:]); sh.uniform_float("lineWidth", width); sh.uniform_float("color", col); b.draw(sh)
+
+
+def disc(x, y, r, col, n=20):  # W5
+    pts = [(x + r * math.cos(2 * math.pi * i / n), y + r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+    _fill([v for i in range(n) for v in ((x, y), pts[i], pts[(i + 1) % n])], col)
+
+
+def ring(x, y, r, w, col, n=28):  # W5
+    pts = [(x + r * math.cos(2 * math.pi * i / n), y + r * math.sin(2 * math.pi * i / n)) for i in range(n)]
+    _lines([v for i in range(n) for v in (pts[i], pts[(i + 1) % n])], col, w)
+
+
+def square(x, y, h, col):  # W5
+    _fill([(x - h, y - h), (x + h, y - h), (x + h, y + h), (x - h, y - h), (x + h, y + h), (x - h, y + h)], col)
+
+
+def square_outline(x, y, h, w, col):  # W5
+    c = [(x - h, y - h), (x + h, y - h), (x + h, y + h), (x - h, y + h)]; _lines([v for i in range(4) for v in (c[i], c[(i + 1) % 4])], col, w)
+
+
+def cross(x, y, h, w, col): _lines([(x - h, y - h), (x + h, y + h), (x - h, y + h), (x + h, y - h)], col, w)  # W5
+
+
+def marks(x, y, st, s, pin_xy=None):  # W5; R54 (finding 3): pin_xy: where the PIN markers (dot, ring) are drawn: the place the pin holds (the lock markers stay on the joint)
+    """the four state markers of the pictures (v5\\pictures): PIN location = filled red dot, PIN rotation = red ring, LOCK stop = filled blue square, LOCK rotation = blue square outline.
+    A joint can carry several: they are drawn on top of each other from the outside in, so every one stays visible."""
+    px, py = pin_xy if pin_xy is not None else (x, y)
+    if st["rot"] is not None: ring(px, py, 13 * s, 3.0 * s, (1, 1, 1, 0.9)); ring(px, py, 13 * s, 2.0 * s, RED)
+    if st["lrot"]: square_outline(x, y, 9 * s, 3.4 * s, (1, 1, 1, 0.9)); square_outline(x, y, 9 * s, 2.2 * s, BLUE)
+    if st["stop"]: square(x, y, 6 * s, (1, 1, 1, 0.9)); square(x, y, 5 * s, BLUE)
+    if st["loc"] is not None: disc(px, py, 4.6 * s, (1, 1, 1, 0.9)); disc(px, py, 3.6 * s, RED)
+
+
+def _text(x, y, t, size, col=(1, 1, 1, 1)):  # W5
+    blf.size(0, size); blf.color(0, *col); blf.position(0, x, y, 0); blf.draw(0, t)
+
+
+def _panel(x, y, w, h, a=0.6): square_pad(x, y, w, h, (0.05, 0.05, 0.06, a))  # W5
+
+
+def square_pad(x, y, w, h, col): _fill([(x, y), (x + w, y), (x + w, y + h), (x, y), (x + w, y + h), (x, y + h)], col)  # W5
+
+
+def _wrap(text, n):  # V54
+    out = []
+    for para in str(text or "").splitlines():
+        line = ""
+        for w in para.split():
+            if line and len(line) + 1 + len(w) > n: out.append(line); line = w
+            else: line = (line + " " + w).strip()
+        if line: out.append(line)
+    return out  # R54 (finding 8): no longer cut at 6 lines (the overlay shows the first lines, the sidebar all of them)
+
+
+TINT_BLUE = (BLUE[0], BLUE[1], BLUE[2], 0.45); TINT_RED = (RED[0], RED[1], RED[2], 0.6)  # R55 (item 2)
+
+
+def tinted_segments(S, scr, pins):  # R55 (item 2)
+    """[(screen start, screen end, "lock" | "pin")] for the overlay: for every joint with LOCK stop and / or LOCK rotation a segment to each of its child joints in the puppet skeleton (kind "lock"), for every joint with PIN rotation the same (kind "pin").
+    A leaf joint has no segment (only its marker). A joint with both gets both (the blue one is drawn wider, the red one on top). Joints that are not on screen give no segment. Pin location alone gives none (dot only)."""
+    out = []
+    for jn, st in pins.items():
+        j = S.idx.get(jn)
+        if j is None or scr[j] is None: continue
+        kinds = [k for k, on in (("lock", st["stop"] or st["lrot"]), ("pin", st["rot"] is not None)) if on]
+        if not kinds: continue
+        for c in range(S.N):
+            if S.parent[c] == j and scr[c] is not None:
+                for k in kinds: out.append((scr[j], scr[c], k))
+    return sorted(out, key=lambda t: t[2] != "lock")  # blue first, red on top
+
+
+def _draw_overlay():  # W5
+    C = CORE; context = bpy.context
+    try:
+        if not usable(context) or not tool_active(context): return
+        wmp = context.window_manager.puppet_w5
+        if not wmp.show_overlay: return
+        region, rv3d = context.region, context.region_data
+        if region is None or rv3d is None: return
+        s = max(0.8, context.preferences.system.ui_scale); m = s * 1.35; R = C.R; S = R.S; P = C.joint_positions(); d = C.drag
+        scr = []
+        for j in range(S.N):
+            p2 = view3d_utils.location_3d_to_region_2d(region, rv3d, Vector(P[j])); scr.append(None if p2 is None else (p2.x, p2.y))
+        gpu.state.blend_set('ALPHA'); gpu.state.depth_test_set('NONE')
+        if wmp.show_skeleton:
+            segs = [v for j in range(S.N) if S.parent[j] >= 0 and scr[j] and scr[S.parent[j]] for v in (scr[S.parent[j]], scr[j])]
+            if segs: _lines(segs, (0.1, 0.1, 0.12, 0.55), 2.0 * s)
+        for a_, b_, kind_ in tinted_segments(S, scr, C.pins):  # R55 (item 2): the bone that starts at a LOCKed joint is blue, at a joint with PIN rotation red (thicker than the skeleton line, semi-transparent), so it is clear which bone is held
+            _lines([a_, b_], TINT_BLUE if kind_ == "lock" else TINT_RED, (11.0 if kind_ == "lock" else 6.5) * s)
+        hj = S.idx.get(C.hover) if C.hover else None
+        if wmp.highlight_sections and C.skin.over_budget():  # V58 (item 7): heavy mesh: the section is shown as its bone segment (yellow hover, orange drag)
+            hs = (hj if hj is not None else C.hover_sec) if d is None else None; dj_ = (d.surf.J if d.surf is not None else d.jd) if d is not None else None
+            for jj, col_ in ((hs, (YELLOW[0], YELLOW[1], YELLOW[2], 0.55)), (dj_, (ORANGE[0], ORANGE[1], ORANGE[2], 0.7))):
+                cc = V57.main_child(S, jj) if jj is not None else None
+                if cc is not None and scr[jj] is not None and scr[cc] is not None: _lines([scr[jj], scr[cc]], col_, 13.0 * s)
+        for j in range(S.N):
+            if scr[j] is None: continue
+            x, y = scr[j]
+            if S.names[j] in C.tracks and S.names[j] not in C.pins:  # V57 (B1): a joint with ranges that is not held at this frame: a faint note with its ranges
+                tx = "pin " + ", ".join(V57.range_text(r_) for r_ in C.tracks[S.names[j]]); blf.size(0, 11 * s); w_, h_ = blf.dimensions(0, tx); _text(x + 8 * s, y - 16 * s, tx, 11 * s, (0.8, 0.8, 0.8, 0.8))
+            if hj == j: disc(x, y, 12 * m, (YELLOW[0], YELLOW[1], YELLOW[2], 0.5)); ring(x, y, 12 * m, 2.0 * s, (0.1, 0.1, 0.1, 0.9))
+            disc(x, y, (5.5 if hj == j else 3.4) * m, (0.05, 0.05, 0.05, 0.9)); disc(x, y, (4.0 if hj == j else 2.3) * m, YELLOW if hj == j else (0.95, 0.95, 0.95, 1))
+            st = C.pins.get(S.names[j])
+            if st:
+                pxy = None
+                if st["loc"] is not None and (d is None or j != d.jd) and not (d is None and C.check_due and S.names[j] not in C.tracks):  # R56c: a timeless pin waiting for its re-plant is drawn on its joint at once (it trailed while scrubbing); a pin with a range keeps its held place  # R54 (finding 3): the PIN marker sits where the pin HOLDS
+                    q = view3d_utils.location_3d_to_region_2d(region, rv3d, Vector(R.to_world(st["loc"])))
+                    if q is not None:
+                        pxy = (q.x, q.y)  # R55 (item 1): no line to the joint any more (a pin is planted on its joint)
+                marks(x, y, st, m, pxy)
+                if S.names[j] in C.tracks:  # V57 (B1): the held pin shows its range
+                    rr = V57.range_at(C, S.names[j], context.scene.frame_current); tx = "held " + V57.range_text(rr) if rr is not None else None
+                    if tx: blf.size(0, 11 * s); w_, h_ = blf.dimensions(0, tx); _panel(x + 12 * s, y - 20 * s, w_ + 8 * s, h_ + 6 * s, 0.65); _text(x + 16 * s, y - 17 * s, tx, 11 * s, (1.0, 0.75, 0.7, 1))
+        if C.holds and any(h_["method"] == "HOLDER" for h_ in C.holds.values()) and d is None:  # V58 (item 12d): the holders are shown while the tool is active: the target as a small diamond with the range text, a thin dashed line to the held joint, the chain Blender's IK drives tinted lightly
+            for hm in V57.holder_marks(C):
+                al = 1.0 if hm["active"] else 0.45; HC = (1.0, 0.62, 0.15)
+                for h0, h1 in hm["chain"]:
+                    p0 = view3d_utils.location_3d_to_region_2d(region, rv3d, Vector(h0)); p1 = view3d_utils.location_3d_to_region_2d(region, rv3d, Vector(h1))
+                    if p0 is not None and p1 is not None: _lines([(p0.x, p0.y), (p1.x, p1.y)], (HC[0], HC[1], HC[2], 0.28 * al), 9.0 * s)
+                tp = view3d_utils.location_3d_to_region_2d(region, rv3d, Vector(hm["target"])); jp = scr[hm["joint_idx"]]
+                if tp is not None:
+                    if jp is not None:
+                        dx, dy = jp[0] - tp.x, jp[1] - tp.y; ln_ = math.hypot(dx, dy); nseg = int(ln_ / (8 * s))
+                        _lines([v for k_ in range(0, nseg, 2) for v in ((tp.x + dx * k_ / max(nseg, 1), tp.y + dy * k_ / max(nseg, 1)), (tp.x + dx * (k_ + 1) / max(nseg, 1), tp.y + dy * (k_ + 1) / max(nseg, 1)))], (HC[0], HC[1], HC[2], 0.8 * al), 1.5 * s) if nseg >= 2 else None
+                    r_ = 7 * s; _fill([(tp.x, tp.y + r_), (tp.x + r_, tp.y), (tp.x, tp.y - r_), (tp.x, tp.y + r_), (tp.x, tp.y - r_), (tp.x - r_, tp.y)], (HC[0], HC[1], HC[2], 0.95 * al))
+                    blf.size(0, 11 * s); w_, h_ = blf.dimensions(0, hm["text"]); _text(tp.x + 10 * s, tp.y - 4 * s, hm["text"], 11 * s, (1.0, 0.8, 0.5, al))
+        if d is not None:
+            tgt = getattr(d, "target_draw", None)  # scene units
+            j0 = d.jd
+            if d.surf is not None and getattr(d, "target_draw_rig", None) is not None:  # V57 (A2): a skin drag: the line runs from the touched point to the mouse
+                t2 = view3d_utils.location_3d_to_region_2d(region, rv3d, Vector(d.target_draw_rig)); p0 = view3d_utils.location_3d_to_region_2d(region, rv3d, Vector((np.asarray(d.sess.dragged_world(), float) if d.sess.grab is not None else d.surf.P0) - R.to_world(d.offP[d.surf.J])))  # V58 (item 1): in grab mode the line starts at the touched point as the kit holds it now
+            elif scr[j0] and tgt is not None:
+                t2 = view3d_utils.location_3d_to_region_2d(region, rv3d, Vector(tgt - R.to_world(d.offP[j0])))  # R54 (finding 2): rig frame
+                p0 = view3d_utils.location_3d_to_region_2d(region, rv3d, Vector(R.to_world(d.pose0.P[j0] - d.offP[j0])))  # R54 (finding 2): rig frame. M51
+            else: t2 = p0 = None
+            if True:
+                if t2 is not None and p0 is not None:
+                    _lines([(p0.x, p0.y), (t2.x, t2.y)], (0, 0, 0, 0.8), 5.0 * s); _lines([(p0.x, p0.y), (t2.x, t2.y)], ORANGE, 3.0 * s); cross(t2.x, t2.y, 9 * s, 5.0 * s, (0, 0, 0, 1)); cross(t2.x, t2.y, 9 * s, 2.6 * s, ORANGE)
+                    disc(p0.x, p0.y, 5 * s, (0, 0, 0, 1)); disc(p0.x, p0.y, 3.6 * s, ORANGE)
+        if hj is not None and scr[hj]:                                                    # label of the hovered joint
+            x, y = scr[hj]; st = C.pins.get(S.names[hj]); tags = [] if not st else [t for t, on in (("PIN loc", st["loc"] is not None), ("PIN rot", st["rot"] is not None), ("LOCK stop", st["stop"]), ("LOCK rot", st["lrot"])) if on]
+            if st and st["stop"] and st["lrot"]: tags = [t for t in tags if not t.startswith("LOCK")] + ["LOCK joint"]  # M51
+            t = short(S.names[hj]) + ("  [" + ", ".join(tags) + "]" if tags else "")  # R55 (item 1): no away text
+            blf.size(0, 13 * s); w, h = blf.dimensions(0, t)  # RV55 (review of v5.5, finding 1): this statement had slipped into the comment of the line above; w was unbound, so the draw stopped with an error at the hover label (no key hints, messages, legend, notes or title whenever a joint is hovered, i.e. during every drag)
+            _panel(x + 14 * s, y + 8 * s, w + 10 * s, h + 8 * s, 0.7); _text(x + 19 * s, y + 12 * s, t, 13 * s)
+        # text: bottom left, stacked upward, in the rectangle between the toolbar and the sidebar (Blender's own viewport text sits at the top left)
+        left = 8 * s; right = region.width - 8 * s; bottom = 8 * s
+        for r_ in context.area.regions:
+            if r_.type == 'TOOLS' and r_.width > 1: left = r_.width + 8 * s
+            if r_.type == 'UI' and r_.width > 1: right = region.width - r_.width - 8 * s
+            if r_.alignment == 'BOTTOM' and r_.height > 1 and r_.type in ('ASSET_SHELF', 'ASSET_SHELF_HEADER'): bottom = max(bottom, r_.height + 8 * s)
+        blf.size(0, 12 * s); hw, hh = blf.dimensions(0, HINT); _panel(left - 4 * s, bottom - 2 * s, min(hw + 8 * s, right - left), hh + 8 * s, 0.6); _text(left, bottom + 2 * s, HINT, 12 * s)
+        y = bottom + hh + 14 * s
+        items = [("PIN location [%s]" % KEYS["PIN_LOC"], dict(loc=1, rot=None, stop=False, lrot=False)), ("PIN rotation [%s]" % KEYS["PIN_ROT"], dict(loc=None, rot=1, stop=False, lrot=False)),
+                 ("LOCK stop [%s]" % KEYS["LOCK_STOP"], dict(loc=None, rot=None, stop=True, lrot=False)), ("LOCK rotation [%s]" % KEYS["LOCK_ROT"], dict(loc=None, rot=None, stop=False, lrot=True)),
+                 ("LOCK joint [%s]" % KEYS["LOCK_JOINT"], dict(loc=None, rot=None, stop=True, lrot=True))]  # M51
+        blf.size(0, 12 * s); x = left; yy = y + 16 * s
+        wtot = sum(blf.dimensions(0, t)[0] + 50 * s for t, _ in items); _panel(left - 4 * s, yy - 16 * s, min(wtot + 8 * s, right - left), 32 * s, 0.6)
+        for t, st in items:
+            marks(x + 16 * s, yy, st, s * 0.8); _text(x + 34 * s, yy - 5 * s, t, 12 * s); x += blf.dimensions(0, t)[0] + 50 * s
+        y = yy + 22 * s
+        lines = []
+        dd = d if d is not None else C.last_drag                                                   # M51: during a drag, and the numbers of the last drag after it
+        stp = "last step %s" % ("-" if C.last_step_ms is None else "%.1f ms (%s write round%s, %s sub-step%s)" % (C.last_step_ms, C.last_rounds, "" if C.last_rounds == 1 else "s", dd.last_substeps if dd is not None else "-", "" if (dd is not None and dd.last_substeps == 1) else "s"))  # M52
+        stp2 = ""
+        if dd is not None and dd.times: stp2 = "%s: median %.1f / worst %.1f ms   rounds median %.0f / max %d   %d solved of %d mouse moves   settle calls %d   polish calls %d" % ("drag" if d is not None else "last drag", float(np.median(dd.times)), max(dd.times), float(np.median(dd.rounds)), max(dd.rounds), C.solved, C.events, len(dd.settle_times), len(dd.polish_times))  # M51, M52, M53
+        lines.append(("solver: %s    auto key: %s    pins/locks: %d    %s" % (C.solver_name.lower(), "on" if context.scene.tool_settings.use_keyframe_insert_auto else "off", len(C.pins), stp), 12 * s, (1, 1, 1, 1)))
+        if d is not None and d.surf is not None and d.surf_res is not None: lines.insert(0, ("skin drag: section of %s   mode: %s   turned %.1f deg   (Ctrl = twist only, R = trackball)" % (short(S.names[d.surf.J]), {"auto": "swing + twist", "twist": "twist only (Ctrl)", "trackball": "trackball (R)", "child": "joint follows the mouse", "joint": "joint follows the mouse"}.get(d.surf_res["mode"], d.surf_res["mode"]), d.surf_res["angle_deg"]), 13 * s, (1.0, 0.7, 0.2, 1)))  # V57 (A3): the mode in the hint line
+        if C.sec_err: lines.insert(0, ("section highlight error (see console): " + str(C.sec_err)[:80], 13 * s, (1.0, 0.25, 0.2, 1)))  # V57 (A1)
+        lines.append(("bone tint: blue = the bone that starts at a LOCKed joint, red = the bone that starts at a PIN rotation joint", 12 * s, (0.7, 0.8, 1.0, 1)))  # R55 (item 2): the one legend line for the tints
+        if stp2: lines.insert(0, (stp2, 12 * s, (1, 1, 1, 1)))
+        if d is not None and C.settling: lines.insert(0, ("settling: the pose is on its way to the mouse (%d sub-steps so far, budget %.0f ms%s)" % (d.sess.n_substeps, d.sess.budget_ms, ", a pin fades out" if d.sess.fading else ""), 13 * s, (1.0, 0.85, 0.2, 1)))  # M52, M53
+        lr = C.last_result if d is None else None
+        if lr and lr.get("unfollowed"): lines.insert(0, ("the rig could not follow the solver: " + ", ".join("%s %.0f mm" % (short(u["joint"]), u["mm"]) for u in lr["unfollowed"][:6]) + (" ..." if len(lr["unfollowed"]) > 6 else ""), 13 * s, (1.0, 0.25, 0.2, 1)))  # M52: red line after the release
+        lrel = C.last_release if d is None else None
+        if lrel and lrel.get("stopped_early") and time.perf_counter() - C.release_t < 6.0: lines.insert(0, ("release stopped early (%.0f ms cap): the pose is the best so far" % lrel["cap_ms"], 13 * s, (1.0, 0.25, 0.2, 1)))  # M53: same place and style as the red line for unfollowed
+        if C.msg and time.perf_counter() - C.msg_t < 4.0: lines.insert(0, (C.msg, 13 * s, (0.6, 1, 0.6, 1)))
+        lines.append((TITLE + (" - " + C.label if C.label else ""), 15 * s, (1, 0.85, 0.3, 1)))  # V54 (label)
+        nls = _wrap(C.notes, 110)  # V54: the notes of a launch.json, above the title; R54 (finding 8): first 6 lines here, all of them in the sidebar (tab Puppet, box Notes)
+        if len(nls) > 6: nls = nls[:6] + ["... %d more lines of notes: sidebar tab Puppet, box Notes" % (len(nls) - 6)]
+        for nl in reversed(nls): lines.append((nl, 12 * s, (0.85, 0.85, 0.85, 1)))
+        for t, sz, col in lines:
+            blf.size(0, sz); w, h = blf.dimensions(0, t); _panel(left - 4 * s, y - 3 * s, min(w + 8 * s, right - left), h + 8 * s, 0.6); _text(left, y + 1 * s, t, sz, col); y += h + 12 * s
+    except Exception as e:  # R55 (item 2): v5.5 lost all its overlay text through an error that was swallowed. Now the traceback is printed once to the console and a short red text stays on the view, so a broken overlay cannot go unnoticed
+        if getattr(C, "_draw_err", None) != repr(e):
+            C._draw_err = repr(e); import traceback; print("puppet overlay error (printed once):"); traceback.print_exc()
+        try:
+            blf.size(0, 14); blf.color(0, 1.0, 0.2, 0.15, 1.0); blf.position(0, 60, 40, 0); blf.draw(0, "overlay error: " + type(e).__name__ + " (see console)")
+        except Exception: pass
+    else:
+        C._draw_err = None
+    finally:
+        gpu.state.blend_set('NONE'); gpu.state.depth_test_set('LESS_EQUAL')
+
+
+def _fade_tick():  # V58 (item 11)
+    """short timer, registered only while a fade is moving: redraw the 3D views, stop (return None) when the alphas have settled"""
+    C = CORE
+    try:
+        if not C.ready: C.fade_timer = False; return None
+        C.fade.update(C.fade.target, time.perf_counter())
+        for w in bpy.context.window_manager.windows:
+            for a in w.screen.areas:
+                if a.type == 'VIEW_3D': a.tag_redraw()
+        if C.fade.active(): return 0.016
+    except Exception as e: print("puppet fade tick:", repr(e))
+    C.fade_timer = False; return None
+
+
+def _fade_timer_start_later():  # V58 (item 11): the hover target changed: make sure a timer runs for the fade (the draw callback restarts it too)
+    C = CORE
+    if not C.fade_timer: C.fade_timer = True; bpy.app.timers.register(_fade_tick, first_interval=0.016)
+
+
+def _fade_timer_start():  # V58 (item 11)
+    C = CORE
+    if not C.fade_timer and C.fade.active():
+        C.fade_timer = True; bpy.app.timers.register(_fade_tick, first_interval=0.016)
+
+
+def _draw_sections():  # V57 (A1)
+    """POST_VIEW handler: the tinted sections (3D, depth tested, a small offset along the skin normal). Own error guard: one traceback, the red text of the pixel overlay says so"""
+    C = CORE; context = bpy.context
+    try:
+        if not usable(context) or not tool_active(context): return
+        wmp = context.window_manager.puppet_w5
+        if not wmp.highlight_sections or not C.ready: return
+        C.skin.budget = int(wmp.vertex_budget)
+        if C.skin.over_budget(): return  # V58 (item 7): a mesh above the vertex budget gets the bone segment of the section instead of the tint (drawn in _draw_overlay)
+        hj = C.R.S.idx.get(C.hover) if C.hover else C.hover_sec
+        d = C.drag; dragging = None
+        if d is not None: dragging = d.surf.J if d.surf is not None else d.jd
+        fd = None
+        if d is None and (wmp.fade_in_ms > 0 or wmp.fade_out_ms > 0):  # V58 (item 11)
+            C.fade.t_in = wmp.fade_in_ms * 1e-3; C.fade.t_out = wmp.fade_out_ms * 1e-3; fd = C.fade.update(hj, time.perf_counter()); _fade_timer_start()
+        elif d is not None: C.fade.alpha = {}; C.fade.t_last = None
+        ent = V57.section_entries(C, hj if d is None else None, dragging, wmp.tint_strength, fade=fd)
+        if ent: C.sec_draw.draw(C.skin, ent, wmp.tint_strength, V57.section_offset(C.R), gpu, batch_for_shader)
+    except Exception as e:
+        if C.sec_err != repr(e): C.sec_err = repr(e); import traceback; print("puppet section overlay error (printed once):"); traceback.print_exc()
+    else: C.sec_err = None
+    finally:
+        try: gpu.state.depth_mask_set(True); gpu.state.blend_set('NONE'); gpu.state.depth_test_set('LESS_EQUAL')
+        except Exception: pass
+
+
+# ======================================================================================================================================================
+class PuppetTool(bpy.types.WorkSpaceTool):  # W5
+    """Workspace tool whose keymap owns the left press and the pin and lock keys while it is active"""
+    bl_space_type = 'VIEW_3D'; bl_context_mode = 'POSE'; bl_idname = "puppet.tool"; bl_label = "Puppet Pose"
+    bl_description = "Drag a joint of the puppet skeleton (full body IK); P O L J U place pins and locks over a joint"
+    bl_icon = "ops.pose.push"; bl_widget = None
+    bl_keymap = (
+        ("puppet.drag", {"type": 'LEFTMOUSE', "value": 'PRESS'}, None),
+        ("puppet.drag", {"type": 'LEFTMOUSE', "value": 'PRESS', "ctrl": True}, None),   # V58 (item 10): Ctrl held before the press starts a rotate-section drag (shadows Blender's Ctrl+LMB, e.g. lasso / extend-select, inside the tool only)
+        ("puppet.drag", {"type": 'LEFTMOUSE', "value": 'PRESS', "alt": True}, None),    # V58 (item 10): Alt held before the press starts a twist drag (shadows Alt+LMB, e.g. the emulated-3-button orbit, inside the tool only). Shift is not bound: reserved
+        ("puppet.hover", {"type": 'MOUSEMOVE', "value": 'ANY'}, None),
+        ("puppet.toggle", {"type": KEYS["PIN_LOC"], "value": 'PRESS'}, {"properties": [("what", 'PIN_LOC'), ("at_cursor", True)]}),
+        ("puppet.toggle", {"type": KEYS["PIN_ROT"], "value": 'PRESS'}, {"properties": [("what", 'PIN_ROT'), ("at_cursor", True)]}),
+        ("puppet.toggle", {"type": KEYS["LOCK_STOP"], "value": 'PRESS'}, {"properties": [("what", 'LOCK_STOP'), ("at_cursor", True)]}),
+        ("puppet.toggle", {"type": KEYS["LOCK_ROT"], "value": 'PRESS'}, {"properties": [("what", 'LOCK_ROT'), ("at_cursor", True)]}),
+        ("puppet.toggle", {"type": KEYS["LOCK_JOINT"], "value": 'PRESS'}, {"properties": [("what", 'LOCK_JOINT'), ("at_cursor", True)]}),  # M51
+        ("puppet.toggle", {"type": KEYS["CLEAR_JOINT"], "value": 'PRESS'}, {"properties": [("what", 'CLEAR_JOINT'), ("at_cursor", True)]}),
+        ("puppet.toggle", {"type": KEYS["CLEAR_ALL"], "value": 'PRESS'}, {"properties": [("what", 'CLEAR_ALL'), ("at_cursor", False)]}),
+    )
+
+
+_classes = (PuppetW5Props, PUPPET_OT_hover, PUPPET_OT_drag, PUPPET_OT_toggle, PUPPET_OT_reset_pose, PUPPET_OT_hold, PUPPET_OT_hold_remove, PUPPET_OT_range, VIEW3D_PT_puppet_w5)  # V57 (B1, B2)
+_handle = []
+_HANDLERS = []  # R54 (finding 4): (function, handler list) pairs, filled below the function definitions
+
+
+@persistent
+def _after_undo(*a):  # W5
+    """after Ctrl+Z / Ctrl+Shift+Z the Blender data are new objects: bind again, forget the remembered pose (the kit then reads the rig), redraw.
+    R54 (finding 4): @persistent, so File > Open / Revert no longer removes it. R54 (finding 5): object hide flags are part of undo: a meta-rig the tool had hidden is given back when the tool is not active. R54 (finding 3): the pin check runs here"""
+    C = CORE
+    if not C.ready: return
+    try: C.R.rebind()
+    except Exception: pass
+    C.mem = None; C.dirty = True; C.R.base = None; C.undo_flag = True; C.edit_note = ""  # V58 (item 4): the next check after an undo does not move plants
+    if getattr(C, "skin", None) is not None: C.skin.reset_items()  # V57 (A1): the Blender data are new objects after an undo  # V58 (item 7)
+    C.load_pins()  # V54: the pins and locks of the state the undo / redo went to
+    C.msg = ""  # R54 (finding 9): the line of the undone drag is gone; the pin check below may say something new
+    try:
+        if not puppet_tool_now(): _give_back_objects()  # R54 (finding 5)
+        C.check_due = True  # R54 (finding 3): the pin check runs a moment later (timer tick or the next press): inside this handler the pose is not evaluated yet (measured: IK legs read 9 m off right after a redo)
+    except Exception as e: print("puppet after_undo:", repr(e))
+    C.last_result = None; C.last_release = None; C.last_step_ms = None; C.last_drag = None  # R54 (finding 9): the overlay no longer shows the numbers of the drag that was undone
+    for w in bpy.context.window_manager.windows:
+        for a in w.screen.areas: a.tag_redraw()
+
+
+@persistent
+def _frame_change(*a):  # R54 (finding 3)
+    if CORE.ready:
+        sk = getattr(CORE, "skin", None)
+        if sk is not None: sk.invalidate()  # V58 (item 6): a frame change does not fire depsgraph_update_post either: the evaluated mesh of the section tint is stale until it is invalidated here (the tint stayed on the previous frame's pose while scrubbing)
+    if CORE.ready: CORE.check_due = True; CORE.dirty = True  # R56b: a frame change does not fire depsgraph_update_post; mark the cached overlay positions stale  # R55 (item 1): the animated rig may have moved: the next tick / press compares it with what the tool wrote
+
+
+@persistent
+def _save_pre(*a):  # R54 (finding 5): the file is written with the rig bones and the meta-rig shown (never saved hidden); the timer hides them again after the save
+    C = CORE
+    if not C.ready: return
+    try: _give_back(overlay=True)
+    except Exception as e: print("puppet save_pre:", repr(e))
+
+
+@persistent
+def _save_post(*a):  # R55 (item 6)
+    """after a Save As the open file is another one: remember its path, so that File > Revert (load_post compares the path) keeps the tool on instead of switching it off silently"""
+    if CORE.ready: CORE.filepath = bpy.data.filepath
+
+
+@persistent
+def _load_post(*a):  # R54 (finding 4)
+    """a file was loaded (File > Open, Revert, Recover): bind to the new data. Same file (Revert): the tool goes on, the pins come from the file. Another file, or one without the map's armature: the tool switches itself off (nothing is hidden or unhidden by name)"""
+    C = CORE
+    if not C.ready: return
+    try:
+        C.bones_hidden = False; C.bones_saved = {}; C.objs_hidden = []; C.tool_was_active = False; C.leave_P = None; C.mem = None; C.drag = None; C.dirty = True; C.check_due = False
+        ob = bpy.data.objects.get(C.R.map["armature"])
+        if ob is None or ob.type != 'ARMATURE' or bpy.data.filepath != C.filepath:
+            C.ready = False; C.msg = ""; print("puppet: another file was opened: the tool is off in this file (start it again with the launcher)"); return
+        for o in bpy.data.objects:                                       # an object the tool hid, saved hidden by an older build or a crash: give it back
+            if o.get(HID_KEY):
+                try: o.hide_set(False)
+                except Exception: pass
+                del o[HID_KEY]
+        C.R.rebind(); C.load_pins(); C.check_due = True  # the check runs at the next timer tick or press (data just loaded, not evaluated yet)
+    except Exception as e: print("puppet load_post:", repr(e))
+
+
+@persistent
+def _depsgraph(*a):  # W5  R54: @persistent
+    CORE.dirty = True
+    sk = getattr(CORE, "skin", None)
+    if sk is not None: sk.invalidate()  # V57 (A1): the evaluated mesh (positions, BVH, section arrays) is rebuilt at the next ask, not here
+
+
+def _spaces():  # V54
+    for w in bpy.context.window_manager.windows:
+        for a in w.screen.areas:
+            if a.type == 'VIEW_3D':
+                for sp in a.spaces:
+                    if sp.type == 'VIEW_3D': yield sp
+
+
+def puppet_tool_now():  # V54
+    """True when the armature of the map is in Pose Mode and the Puppet Pose tool is the active tool of the 3D view (read from the workspace, not from a context of one area)"""
+    C = CORE
+    try:
+        ob = bpy.context.object
+        if not (C.ready and ob is not None and ob.name == C.R.map["armature"] and ob.mode == 'POSE'): return False
+        t = bpy.context.workspace.tools.from_space_view3d_mode('POSE', create=False)
+        return t is not None and t.idname == "puppet.tool"
+    except Exception: return False
+
+
+def _give_back_objects():  # R54 (finding 5)
+    """show every object the tool hid (found by the ID property on the object itself, in THIS file only; never by name)"""
+    for ob in bpy.data.objects:
+        if ob.get(HID_KEY):
+            try: ob.hide_set(False)
+            except Exception: pass
+            try: del ob[HID_KEY]; ob.update_tag()
+            except Exception: pass
+
+
+def _give_back(overlay=True):  # R54 (finding 5)
+    """give back what the tool hid: the bones overlay of every 3D view (overlay=True) and the other armatures"""
+    C = CORE
+    if overlay:
+        for sp in _spaces():
+            if sp.as_pointer() in C.bones_saved: sp.overlay.show_bones = C.bones_saved[sp.as_pointer()]
+    _give_back_objects()
+    C.bones_saved = {} if overlay else C.bones_saved; C.objs_hidden = []; C.bones_hidden = False
+    for w in bpy.context.window_manager.windows:
+        for a in w.screen.areas: a.tag_redraw()
+
+
+def tool_sync():  # V54
+    """called by the timer every BONES_TICK_S: while the Puppet Pose tool is active (and "Hide rig bones" and "Show puppet skeleton" are on) the 3D views' bone overlay is off and the other armatures are hidden;
+    when another tool is chosen, or the armature leaves Pose Mode, what was remembered is given back. Pins and locks are untouched. Returns True when the rig bones are hidden now.
+    R54: back in the tool: ONE pin-versus-joint check (Core.check_pins), no extra undo step. Hidden objects carry an ID property (HID_KEY): after undo, save and file load they are found by it, not by name"""
+    C = CORE
+    if not C.ready: return False
+    try: P = bpy.context.window_manager.puppet_w5
+    except Exception: return C.bones_hidden
+    now = puppet_tool_now()
+    if now and not C.tool_was_active and C.drag is None:   # back in the tool: the pose is re-read from the rig by the next drag (get_pose); pins and locks stay; R54 (finding 3): one pin-versus-joint check (a pin follows its limb when the animator posed that limb, otherwise it holds and is drawn where it holds)
+        try: C.check_pins("tool")
+        except Exception as e: print("puppet re-entry:", repr(e))
+        C.mem = None; C.dirty = True
+    elif now and C.check_due and C.drag is None:          # R54 (finding 3): frame changed, or an undo / redo happened. R55 (item 1): one rule for all of them
+        try: C.check_pins("frame / undo")
+        except Exception as e: print("puppet frame check:", repr(e))
+        C.mem = None; C.dirty = True
+    # V58 (item 5): "Bake when leaving the tool" is gone: it would have added keys without being asked (holds are offered, never added silently) and it ignored the chosen method; the hold buttons of the sidebar do the job
+    if now and C.drag is None and C.tracks and not bpy.context.screen.is_animation_playing:  # V58 (item 3): classify what can hold each ranged joint (outside the draw code: it steps through the frames)
+        try: C.refresh_offers()
+        except Exception as e: print("puppet offers:", repr(e))
+    C.tool_was_active = now
+    want = now and P.hide_bones and P.show_skeleton and C.drag is None
+    if want and not C.bones_hidden:
+        C.bones_saved = {}; C.objs_hidden = []
+        for sp in _spaces():
+            C.bones_saved[sp.as_pointer()] = bool(sp.overlay.show_bones); sp.overlay.show_bones = False
+        for ob in bpy.context.view_layer.objects:
+            if ob.type == 'ARMATURE' and ob.name != C.R.map["armature"] and not ob.hide_get():
+                ob.hide_set(True); ob[HID_KEY] = True; ob.update_tag(); C.objs_hidden.append(ob.name)  # update_tag: a custom property set from Python does not mark the object as changed for the undo system, so the flag would be missing from the undo step
+        C.bones_hidden = True
+    elif want and C.bones_hidden:                           # R54 (finding 5): an undo may have shown them again: hide what the tool hid
+        for n in C.objs_hidden:
+            ob = bpy.data.objects.get(n)
+            if ob is not None and not ob.hide_get():
+                try: ob.hide_set(True); ob[HID_KEY] = True; ob.update_tag()
+                except Exception: pass
+    elif not want and (C.bones_hidden or any(o.get(HID_KEY) for o in bpy.data.objects)) and C.drag is None:
+        _give_back(overlay=True)
+    return C.bones_hidden
+
+
+def _watch():  # W5
+    """clears the status bar text when the tool is no longer the active one. V54: also gives the rig bones back / hides them (tool_sync) and runs 5 times a second"""
+    C = CORE
+    try:
+        if C.status_set and C.drag is None and not tool_active(bpy.context):
+            bpy.context.workspace.status_text_set(None); C.status_set = False
+    except Exception: pass
+    try: tool_sync()  # V54
+    except Exception as e:
+        if not getattr(C, "_sync_err", None): C._sync_err = repr(e); print("puppet tool_sync error:", repr(e))
+    return BONES_TICK_S
+
+
+_HANDLERS[:] = [(_after_undo, bpy.app.handlers.undo_post), (_after_undo, bpy.app.handlers.redo_post), (_depsgraph, bpy.app.handlers.depsgraph_update_post), (_frame_change, bpy.app.handlers.frame_change_post),
+                (_save_pre, bpy.app.handlers.save_pre), (_save_post, bpy.app.handlers.save_post), (_load_post, bpy.app.handlers.load_post)]  # R54 (findings 3, 4, 5)
+_registered = [False]
+
+
+def register(map_path, tmp_dir, mode="keep", solver="PUPPET", use_tool=True):  # W5
+    if _registered[0]: unregister()  # R54 (finding 4): a second register() starts clean instead of failing with "already registered" (the first call's handlers, classes, tool and timer are removed first)
+    CORE.setup(map_path, tmp_dir, mode, solver)
+    for c in _classes:
+        try: bpy.utils.register_class(c)
+        except ValueError: bpy.utils.unregister_class(c); bpy.utils.register_class(c)
+    bpy.types.WindowManager.puppet_w5 = bpy.props.PointerProperty(type=PuppetW5Props)
+    _handle.append(bpy.types.SpaceView3D.draw_handler_add(_draw_overlay, (), 'WINDOW', 'POST_PIXEL'))
+    _handle.append(bpy.types.SpaceView3D.draw_handler_add(_draw_sections, (), 'WINDOW', 'POST_VIEW'))  # V57 (A1): the 3D tint of the sections
+    for f, lst in _HANDLERS:
+        if f not in lst: lst.append(f)
+    if bpy.app.timers.is_registered(_watch): bpy.app.timers.unregister(_watch)
+    bpy.app.timers.register(_watch, first_interval=0.5, persistent=True)  # V54: was 1.0
+    info = dict(tool=False)
+    if use_tool:
+        try:
+            bpy.utils.register_tool(PuppetTool, after={"builtin.select_box"}, separator=False, group=False); info["tool"] = True
+        except Exception as e: info["tool_error"] = repr(e)
+    _registered[0] = True
+    return info
+
+
+def unregister():  # W5
+    try: _give_back(overlay=True)  # R54 (finding 5): the rig bones and the other armatures come back
+    except Exception: pass
+    if bpy.app.timers.is_registered(_fade_tick): bpy.app.timers.unregister(_fade_tick)  # V58 (item 11)
+    CORE.fade_timer = False
+    if bpy.app.timers.is_registered(_watch): bpy.app.timers.unregister(_watch)  # R54 (finding 4): the timer is removed too (it kept running after unregister())
+    for h in _handle:
+        try: bpy.types.SpaceView3D.draw_handler_remove(h, 'WINDOW')
+        except Exception: pass
+    _handle.clear()
+    for f, lst in _HANDLERS:
+        while f in lst: lst.remove(f)
+    try: bpy.utils.unregister_tool(PuppetTool)
+    except Exception: pass
+    for c in reversed(_classes):
+        try: bpy.utils.unregister_class(c)
+        except Exception: pass
+    if hasattr(bpy.types.WindowManager, "puppet_w5"): del bpy.types.WindowManager.puppet_w5
+    CORE.ready = False; _registered[0] = False

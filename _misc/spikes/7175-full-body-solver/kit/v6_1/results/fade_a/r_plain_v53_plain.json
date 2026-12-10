@@ -1,0 +1,293 @@
+{
+ "kind": "plain",
+ "ver": "v53",
+ "code": "<work>/kit/v6_1/code",
+ "K": 1.0,
+ "opt": {
+  "mode": "fk",
+  "t17": "1",
+  "tag": "plain",
+  "clock": "sim",
+  "itms": "1.7",
+  "ovms": "0",
+  "wbms": "2.0",
+  "fv": "release3"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v6_1/code"
+ },
+ "puppet_sha": "585f9dbbd3052974",
+ "kit_sha": {
+  "puppet": "585f9dbbd305",
+  "solve_puppet": "79d03d7389c7"
+ },
+ "clock": {
+  "clock": "sim",
+  "itms": 1.7,
+  "ovms": 0.0,
+  "wbms": 2.0
+ },
+ "mids": {
+  "RElbow": {
+   "kind": "ball",
+   "rest_flex_deg": 6.32,
+   "hinge_range_deg": null
+  },
+  "LElbow": {
+   "kind": "ball",
+   "rest_flex_deg": 6.32,
+   "hinge_range_deg": null
+  },
+  "RKnee": {
+   "kind": "ball",
+   "rest_flex_deg": 5.5,
+   "hinge_range_deg": null
+  },
+  "LKnee": {
+   "kind": "ball",
+   "rest_flex_deg": 5.5,
+   "hinge_range_deg": null
+  }
+ },
+ "fade": [
+  {
+   "where": "in reach",
+   "joint": "Hips",
+   "kind": "both",
+   "variant": "release3",
+   "frames_after": 4,
+   "first_frames": [
+    0.0,
+    0.11,
+    0.07,
+    0.15
+   ],
+   "max_frame_mm": 0.15,
+   "max_frame_joint": "mixamorig:LeftLeg",
+   "total_creep_mm": 0.3,
+   "last_move_ms_after_toggle": 0.0,
+   "pending_calls": 4,
+   "pops": 0,
+   "slip_max": 0.02,
+   "release_jump_mm": 0.0,
+   "miss_release": 1.4,
+   "fading_at_release": null
+  },
+  {
+   "where": "in reach",
+   "joint": "Hips",
+   "kind": "loc",
+   "variant": "release3",
+   "frames_after": 4,
+   "first_frames": [
+    0.0,
+    0.11,
+    0.06,
+    0.12
+   ],
+   "max_frame_mm": 0.12,
+   "max_frame_joint": "mixamorig:LeftLeg",
+   "total_creep_mm": 0.3,
+   "last_move_ms_after_toggle": 0.0,
+   "pending_calls": 4,
+   "pops": 0,
+   "slip_max": 0.01,
+   "release_jump_mm": 0.0,
+   "miss_release": 1.4,
+   "fading_at_release": null
+  },
+  {
+   "where": "in reach",
+   "joint": "LeftHand",
+   "kind": "both",
+   "variant": "release3",
+   "frames_after": 4,
+   "first_frames": [
+    0.0,
+    0.69,
+    0.97,
+    2.25
+   ],
+   "max_frame_mm": 2.25,
+   "max_frame_joint": "mixamorig:RightArm",
+   "total_creep_mm": 3.9,
+   "last_move_ms_after_toggle": 110.2,
+   "pending_calls": 4,
+   "pops": 0,
+   "slip_max": 0.15,
+   "release_jump_mm": 1.6,
+   "miss_release": 13.9,
+   "fading_at_release": null
+  },
+  {
+   "where": "in reach",
+   "joint": "Spine1",
+   "kind": "loc",
+   "variant": "release3",
+   "frames_after": 4,
+   "first_frames": [
+    0.0,
+    0.13,
+    0.13,
+    0.24
+   ],
+   "max_frame_mm": 0.24,
+   "max_frame_joint": "mixamorig:RightLeg",
+   "total_creep_mm": 0.5,
+   "last_move_ms_after_toggle": 0.0,
+   "pending_calls": 4,
+   "pops": 0,
+   "slip_max": 0.02,
+   "release_jump_mm": 0.0,
+   "miss_release": 2.0,
+   "fading_at_release": null
+  },
+  {
+   "where": "in reach",
+   "joint": "LeftLeg",
+   "kind": "loc",
+   "variant": "release3",
+   "frames_after": 4,
+   "first_frames": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "max_frame_mm": 0.0,
+   "max_frame_joint": "mixamorig:Hips",
+   "total_creep_mm": 0.0,
+   "last_move_ms_after_toggle": 0.0,
+   "pending_calls": 4,
+   "pops": 0,
+   "slip_max": 0.01,
+   "release_jump_mm": 0.0,
+   "miss_release": 1.1,
+   "fading_at_release": null
+  },
+  {
+   "where": "out of reach",
+   "joint": "Hips",
+   "kind": "both",
+   "variant": "release3",
+   "frames_after": 4,
+   "first_frames": [
+    0.0,
+    4.57,
+    8.76,
+    4.0
+   ],
+   "max_frame_mm": 8.76,
+   "max_frame_joint": "mixamorig:LeftLeg",
+   "total_creep_mm": 17.3,
+   "last_move_ms_after_toggle": 112.3,
+   "pending_calls": 4,
+   "pops": 4,
+   "slip_max": 0.63,
+   "release_jump_mm": 2.69,
+   "miss_release": 61.1,
+   "fading_at_release": null
+  },
+  {
+   "where": "out of reach",
+   "joint": "Hips",
+   "kind": "loc",
+   "variant": "release3",
+   "frames_after": 4,
+   "first_frames": [
+    0.15,
+    1.39,
+    2.57,
+    4.2
+   ],
+   "max_frame_mm": 4.2,
+   "max_frame_joint": "mixamorig:RightLeg",
+   "total_creep_mm": 8.3,
+   "last_move_ms_after_toggle": 112.3,
+   "pending_calls": 4,
+   "pops": 2,
+   "slip_max": 0.45,
+   "release_jump_mm": 2.75,
+   "miss_release": 54.4,
+   "fading_at_release": null
+  },
+  {
+   "where": "out of reach",
+   "joint": "LeftHand",
+   "kind": "both",
+   "variant": "release3",
+   "frames_after": 4,
+   "first_frames": [
+    0.0,
+    8.19,
+    10.29,
+    26.42
+   ],
+   "max_frame_mm": 26.42,
+   "max_frame_joint": "mixamorig:HeadTop_End.tip",
+   "total_creep_mm": 44.9,
+   "last_move_ms_after_toggle": 117.9,
+   "pending_calls": 4,
+   "pops": 3,
+   "slip_max": 1.28,
+   "release_jump_mm": 31.6,
+   "miss_release": 144.8,
+   "fading_at_release": null
+  },
+  {
+   "where": "out of reach",
+   "joint": "Spine1",
+   "kind": "loc",
+   "variant": "release3",
+   "frames_after": 4,
+   "first_frames": [
+    0.14,
+    1.97,
+    3.08,
+    7.27
+   ],
+   "max_frame_mm": 7.27,
+   "max_frame_joint": "mixamorig:Spine1",
+   "total_creep_mm": 12.5,
+   "last_move_ms_after_toggle": 114.0,
+   "pending_calls": 4,
+   "pops": 2,
+   "slip_max": 0.91,
+   "release_jump_mm": 6.56,
+   "miss_release": 99.3,
+   "fading_at_release": null
+  },
+  {
+   "where": "out of reach",
+   "joint": "LeftLeg",
+   "kind": "loc",
+   "variant": "release3",
+   "frames_after": 4,
+   "first_frames": [
+    0.02,
+    0.05,
+    0.1,
+    0.27
+   ],
+   "max_frame_mm": 0.27,
+   "max_frame_joint": "mixamorig:LeftLeg",
+   "total_creep_mm": 0.4,
+   "last_move_ms_after_toggle": 0.0,
+   "pending_calls": 4,
+   "pops": 0,
+   "slip_max": 0.05,
+   "release_jump_mm": 0.0,
+   "miss_release": 13.6,
+   "fading_at_release": null
+  }
+ ],
+ "seconds": {
+  "fade": 8.3
+ },
+ "stats": {
+  "inner_calls": 913,
+  "inner_iters": 3437,
+  "inner_real_s": 6.945,
+  "ms_per_iter": 2.0206
+ }
+}

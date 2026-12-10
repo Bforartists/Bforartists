@@ -1,0 +1,103 @@
+{
+ "code": "<work>/kit/v6_1/code",
+ "map": "<work>/kit/v6_1\\tmp\\ch_sn\\m_26484.json",
+ "L": 2.6414214061533547,
+ "tip": "jaw_up.tip",
+ "mid": "s10",
+ "rows": {
+  "bend_0.5L_90": {
+   "bends_deg": [
+    0.6,
+    3.8,
+    8.2,
+    12.4,
+    16.1,
+    18.9,
+    20.2,
+    19.7,
+    17.5,
+    14.3,
+    10.7,
+    7.4,
+    4.7,
+    2.8,
+    1.7,
+    6.4,
+    1.1
+   ],
+   "bend_max": 20.2,
+   "bend_spread": 6.7,
+   "miss_mm": 6.8,
+   "max_frame_mm": 116.9,
+   "step_ms": null
+  },
+  "bend_0.7L_60": {
+   "bends_deg": [
+    0.5,
+    2.6,
+    4.6,
+    6.6,
+    8.5,
+    10.3,
+    11.6,
+    12.5,
+    12.7,
+    12.3,
+    11.2,
+    9.6,
+    7.8,
+    5.9,
+    4.1,
+    7.3,
+    5.2
+   ],
+   "bend_max": 12.7,
+   "bend_spread": 3.6,
+   "miss_mm": 4.8,
+   "max_frame_mm": 92.2,
+   "step_ms": null
+  },
+  "wide_1.5L_90": {
+   "reach_fraction": 0.999,
+   "angle_off_deg": 1.9,
+   "max_frame_mm": 185.0,
+   "pops": 39
+  },
+  "wide_1.5L_45": {
+   "reach_fraction": 1.0,
+   "angle_off_deg": 0.9,
+   "max_frame_mm": 91.5,
+   "pops": 26
+  },
+  "fade_wait_0": {
+   "creep_before_release_mm": 0.0,
+   "release_jump_mm": 0.0,
+   "total_mm": 0.0
+  },
+  "fade_wait_50": {
+   "creep_before_release_mm": 9.3,
+   "release_jump_mm": 0.0,
+   "total_mm": 9.3
+  },
+  "fade_wait_150": {
+   "creep_before_release_mm": 76.7,
+   "release_jump_mm": 0.0,
+   "total_mm": 76.7
+  },
+  "fade_wait_300": {
+   "creep_before_release_mm": 274.0,
+   "release_jump_mm": 0.0,
+   "total_mm": 274.0
+  },
+  "fade_wait_600": {
+   "creep_before_release_mm": 373.5,
+   "release_jump_mm": 0.0,
+   "total_mm": 373.5
+  },
+  "fade_wait_1000": {
+   "creep_before_release_mm": 429.8,
+   "release_jump_mm": 0.0,
+   "total_mm": 429.8
+  }
+ }
+}

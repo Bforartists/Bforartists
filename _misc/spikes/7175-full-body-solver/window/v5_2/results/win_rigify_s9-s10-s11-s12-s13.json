@@ -1,0 +1,522 @@
+{
+ "kind": "rigify",
+ "blender": "5.4.0 Alpha",
+ "prepare": {
+  "tool": true,
+  "kind": "rigify",
+  "armature": "RIG BIPED Light",
+  "mode_now": "POSE",
+  "map": "<work>/window/v5_2\\code\\maps\\rigify__biped_light.json",
+  "joints": 27
+ },
+ "window": {
+  "area_px": [
+   1163,
+   743
+  ],
+  "regions": {
+   "HEADER": [
+    1163,
+    26
+   ],
+   "TOOL_HEADER": [
+    1163,
+    26
+   ],
+   "ASSET_SHELF": [
+    1,
+    1
+   ],
+   "ASSET_SHELF_HEADER": [
+    1,
+    1
+   ],
+   "TOOLS": [
+    132,
+    691
+   ],
+   "UI": [
+    220,
+    691
+   ],
+   "HUD": [
+    1,
+    1
+   ],
+   "WINDOW": [
+    1163,
+    743
+   ]
+  },
+  "tool": "puppet.tool",
+  "ui_region": [
+   [
+    945,
+    52,
+    220,
+    691
+   ]
+  ],
+  "keys": {
+   "PIN_LOC": "P",
+   "PIN_ROT": "O",
+   "LOCK_STOP": "L",
+   "LOCK_ROT": "J",
+   "LOCK_JOINT": "U",
+   "CLEAR_JOINT": "X",
+   "CLEAR_ALL": "C"
+  }
+ },
+ "scenarios": {
+  "s9": {
+   "esc_restores": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   },
+   "one_undo_returns_to_before_drag2": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   },
+   "two_undos_return_to_before_drag1": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   },
+   "pins_after_undo": [
+    "foot_L",
+    "hips"
+   ],
+   "hips_pin_drift_after_undo_and_drag_mm": 0.005188343815156374,
+   "foot_L_pin_drift_mm": 0.004465266732365415
+  },
+  "s10": {
+   "pins": {
+    "hips": {
+     "loc": true,
+     "rot": true,
+     "stop": false,
+     "lrot": false
+    },
+    "neck": {
+     "loc": false,
+     "rot": false,
+     "stop": true,
+     "lrot": true
+    },
+    "head": {
+     "loc": true,
+     "rot": false,
+     "stop": false,
+     "lrot": true
+    },
+    "hand_R": {
+     "loc": true,
+     "rot": false,
+     "stop": false,
+     "lrot": false
+    },
+    "farm_R": {
+     "loc": false,
+     "rot": true,
+     "stop": false,
+     "lrot": false
+    },
+    "spine3": {
+     "loc": false,
+     "rot": false,
+     "stop": true,
+     "lrot": false
+    },
+    "foot_L": {
+     "loc": true,
+     "rot": true,
+     "stop": false,
+     "lrot": false
+    }
+   }
+  },
+  "s11": {
+   "keys_before": 0,
+   "keys_after_drag_autokey_off": 0,
+   "keys_after_drag_autokey_on": 227,
+   "keys_after_ctrl_z": 0,
+   "pose_after_undo_vs_before": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   }
+  },
+  "s12": {
+   "click_at": [
+    1045,
+    228
+   ],
+   "reset_vs_start": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   },
+   "moved_vs_start": {
+    "joint_mm": 266.51437055258987,
+    "channel_abs": 0.3788259029388428
+   },
+   "last_operator": "PUPPET_OT_reset_pose",
+   "ctrl_z_after_reset_returns_to_moved": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   },
+   "msg": "pose reset to start"
+  },
+  "burst": {
+   "mouse_moves": 80,
+   "solved": 2,
+   "final_miss_mm": 20.590576291038737,
+   "worst_step_ms": 45.87969998829067
+  }
+ },
+ "hover_works": true,
+ "settle_ms": {
+  "median": 43.24009999982081,
+  "p95": 53.37810000492027,
+  "worst": 54.437799990409985,
+  "n": 36
+ },
+ "step_ms": {
+  "median": 23.29674999054987,
+  "p95": 35.65384000103222,
+  "worst": 47.791399993002415,
+  "n": 100
+ },
+ "autokey_off_keys": 0,
+ "drags": [
+  {
+   "label": "s9 drag 1",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 25.71834999253042,
+   "step_p95_ms": 41.301669989479706,
+   "step_worst_ms": 47.791399993002415,
+   "rounds_median": 4.0,
+   "rounds_max": 4,
+   "miss_mm": 87.22490516907312,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 70.0141999986954,
+    "keyed_channels": 0,
+    "updates": 4,
+    "settled": true,
+    "n_moves": 14,
+    "changes_besides_controls": [],
+    "controls_written": 23,
+    "overridden": [],
+    "flipped": [],
+    "unfollowed": [],
+    "substeps": 26
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "settle_calls": 11,
+   "settle_median_ms": 51.6875000030268,
+   "settle_worst_ms": 52.400800021132454,
+   "substeps_per_step_median": 1.0,
+   "unfollowed": [],
+   "_stimes": [
+    40.991000016219914,
+    52.400800021132454,
+    51.948700012871996,
+    52.324899996165186,
+    51.6875000030268,
+    52.027400000952184,
+    52.102899993769825,
+    45.88869999861345,
+    43.67770001408644,
+    43.19329999270849,
+    43.0499000067357
+   ]
+  },
+  {
+   "label": "s9 drag 2",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 26.100400005816482,
+   "step_p95_ms": 29.18276501004584,
+   "step_worst_ms": 32.1350000158418,
+   "rounds_median": 4.0,
+   "rounds_max": 4,
+   "miss_mm": 79.25899096591291,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 5.948200006969273,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 14,
+    "changes_besides_controls": [],
+    "controls_written": 23,
+    "overridden": [],
+    "flipped": [],
+    "unfollowed": [],
+    "substeps": 15
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "settle_calls": 1,
+   "settle_median_ms": 26.349300023866817,
+   "settle_worst_ms": 26.349300023866817,
+   "substeps_per_step_median": 1.0,
+   "unfollowed": [],
+   "_stimes": [
+    26.349300023866817
+   ]
+  },
+  {
+   "label": "s9 drag 3 cancelled with Esc",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 24.834000010741875,
+   "step_p95_ms": 34.21440000529401,
+   "step_worst_ms": 34.57059999345802,
+   "rounds_median": 4.0,
+   "rounds_max": 4,
+   "miss_mm": 447.2135954997685,
+   "cancelled": true,
+   "result": null,
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "settle_calls": 7,
+   "settle_median_ms": 22.08309998968616,
+   "settle_worst_ms": 26.112299994565547,
+   "substeps_per_step_median": 1.0,
+   "unfollowed": null,
+   "_stimes": [
+    16.66079999995418,
+    26.112299994565547,
+    16.456799989100546,
+    22.08309998968616,
+    23.087600013241172,
+    22.034699999494478,
+    24.007300002267584
+   ]
+  },
+  {
+   "label": "s9 drag after undo",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 16.312800013110973,
+   "step_p95_ms": 21.252125002501998,
+   "step_worst_ms": 22.12020001024939,
+   "rounds_median": 3.0,
+   "rounds_max": 4,
+   "miss_mm": 11.620238739767593,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 7.573200011393055,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 14,
+    "changes_besides_controls": [],
+    "controls_written": 23,
+    "overridden": [],
+    "flipped": [],
+    "unfollowed": [],
+    "substeps": 15
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "settle_calls": 1,
+   "settle_median_ms": 14.774100010981783,
+   "settle_worst_ms": 14.774100010981783,
+   "substeps_per_step_median": 1.0,
+   "unfollowed": [],
+   "_stimes": [
+    14.774100010981783
+   ]
+  },
+  {
+   "label": "s11 drag with auto key off",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 19.13070000591688,
+   "step_p95_ms": 21.58697500708513,
+   "step_worst_ms": 24.608500010799617,
+   "rounds_median": 3.0,
+   "rounds_max": 3,
+   "miss_mm": 20.948326171550942,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 7.1974999736994505,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 14,
+    "changes_besides_controls": [],
+    "controls_written": 23,
+    "overridden": [],
+    "flipped": [],
+    "unfollowed": [],
+    "substeps": 13
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "settle_calls": 0,
+   "settle_median_ms": null,
+   "settle_worst_ms": null,
+   "substeps_per_step_median": 1.0,
+   "unfollowed": [],
+   "_stimes": []
+  },
+  {
+   "label": "s11 drag with auto key on",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 21.423700003651902,
+   "step_p95_ms": 25.89105499064317,
+   "step_worst_ms": 26.722599985077977,
+   "rounds_median": 3.0,
+   "rounds_max": 4,
+   "miss_mm": 24.293778600191846,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 6.197300011990592,
+    "keyed_channels": 69,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 14,
+    "changes_besides_controls": [
+     [
+      "action",
+      "None -> RIG BIPED LightAction"
+     ],
+     [
+      "nfcurves",
+      "0 -> 227"
+     ],
+     [
+      "nkeys",
+      "0 -> 227"
+     ]
+    ],
+    "controls_written": 23,
+    "overridden": [],
+    "flipped": [],
+    "unfollowed": [],
+    "substeps": 15
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "settle_calls": 1,
+   "settle_median_ms": 22.546599997440353,
+   "settle_worst_ms": 22.546599997440353,
+   "substeps_per_step_median": 1.0,
+   "unfollowed": [],
+   "_stimes": [
+    22.546599997440353
+   ]
+  },
+  {
+   "label": "s12 drag before reset",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 29.668100003618747,
+   "step_p95_ms": 36.002080007165205,
+   "step_worst_ms": 36.756600020453334,
+   "rounds_median": 4.0,
+   "rounds_max": 4,
+   "miss_mm": 127.35669618977403,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 59.698900004150346,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 14,
+    "changes_besides_controls": [],
+    "controls_written": 23,
+    "overridden": [],
+    "flipped": [],
+    "unfollowed": [],
+    "substeps": 30
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "settle_calls": 12,
+   "settle_median_ms": 43.722150003304705,
+   "settle_worst_ms": 53.403900004923344,
+   "substeps_per_step_median": 1.0,
+   "unfollowed": [],
+   "_stimes": [
+    17.438100010622293,
+    26.418800000101328,
+    36.660399986431,
+    32.30779999285005,
+    53.369500004919246,
+    51.75720000988804,
+    53.403900004923344,
+    52.81630001263693,
+    43.74389999429695,
+    43.70040001231246,
+    43.28690000693314,
+    44.050500000594184
+   ]
+  },
+  {
+   "label": "burst: 80 mouse moves sent at once, nothing pinned (reachable target)",
+   "started": true,
+   "n_moves": 2,
+   "events": 80,
+   "solved": 2,
+   "step_median_ms": 24.076449990388937,
+   "step_p95_ms": 43.699374988500495,
+   "step_worst_ms": 45.87969998829067,
+   "rounds_median": 2.5,
+   "rounds_max": 4,
+   "miss_mm": 20.590576291038737,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 4.1723999893292785,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 2,
+    "changes_besides_controls": [],
+    "controls_written": 23,
+    "overridden": [],
+    "flipped": [],
+    "unfollowed": [],
+    "substeps": 11
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "settle_calls": 3,
+   "settle_median_ms": 47.369200008688495,
+   "settle_worst_ms": 54.437799990409985,
+   "substeps_per_step_median": 2.0,
+   "unfollowed": [],
+   "_stimes": [
+    47.369200008688495,
+    54.437799990409985,
+    18.601799994939938
+   ]
+  }
+ ]
+}

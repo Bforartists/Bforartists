@@ -1,0 +1,73 @@
+{
+ "kind": "rigify",
+ "blender": "5.4.0 Alpha",
+ "prepare": {
+  "tool": true,
+  "kind": "rigify",
+  "armature": "RIG BIPED Light",
+  "mode_now": "POSE",
+  "map": "<work>/window/v5_2\\code\\maps\\rigify__biped_light.json",
+  "joints": 27
+ },
+ "window": {
+  "area_px": [
+   1163,
+   743
+  ],
+  "regions": {
+   "HEADER": [
+    1163,
+    26
+   ],
+   "TOOL_HEADER": [
+    1163,
+    26
+   ],
+   "ASSET_SHELF": [
+    1,
+    1
+   ],
+   "ASSET_SHELF_HEADER": [
+    1,
+    1
+   ],
+   "TOOLS": [
+    132,
+    691
+   ],
+   "UI": [
+    220,
+    691
+   ],
+   "HUD": [
+    1,
+    1
+   ],
+   "WINDOW": [
+    1163,
+    743
+   ]
+  },
+  "tool": "puppet.tool",
+  "ui_region": [
+   [
+    945,
+    52,
+    220,
+    691
+   ]
+  ],
+  "keys": {
+   "PIN_LOC": "P",
+   "PIN_ROT": "O",
+   "LOCK_STOP": "L",
+   "LOCK_ROT": "J",
+   "LOCK_JOINT": "U",
+   "CLEAR_JOINT": "X",
+   "CLEAR_ALL": "C"
+  }
+ },
+ "scenarios": {},
+ "hover_works": true,
+ "error": "Traceback (most recent call last):\n  File \"<work>/window/v5_2\\code\\win_test.py\", line 413, in tick\n    req = next(GEN)\n  File \"<work>/window/v5_2\\code\\win_test.py\", line 375, in script\n    yield from fresh(); ob = R.ob; pb = ob.pose.bones[N[\"hand_R\"]]; cn = pb.constraints.new('COPY_ROTATION'); cn.target = ob; cn.subtarget = N[\"head\"]; R.rebind(); bpy.context.view_layer.update()\n                                        ~~~~~~~~~~~~~^^^^^^^^^^^^^\nKeyError: 'bpy_prop_collection[key]: key \"hand_R\" not found'\n"
+}

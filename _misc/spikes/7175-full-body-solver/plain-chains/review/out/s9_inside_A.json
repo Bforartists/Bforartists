@@ -1,0 +1,184 @@
+[
+ {
+  "file": "s1_drag_A_base-tester12_feet.json",
+  "target": "tester-style 0",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 98.99049252271652
+ },
+ {
+  "file": "s1_drag_A_base-tester12_feet.json",
+  "target": "tester-style 1",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 109.22589898109436
+ },
+ {
+  "file": "s1_drag_A_base-tester12_feet.json",
+  "target": "tester-style 2",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 284.77951884269714
+ },
+ {
+  "file": "s1_drag_A_base-tester12_feet.json",
+  "target": "tester-style 3",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 198.53278994560242
+ },
+ {
+  "file": "s1_drag_A_base-tester12_feet.json",
+  "target": "tester-style 4",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 72.65983521938324
+ },
+ {
+  "file": "s1_drag_A_base-tester12_feet.json",
+  "target": "tester-style 5",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 199.98782873153687
+ },
+ {
+  "file": "s1_drag_A_base-tester12_feet.json",
+  "target": "tester-style 6",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 140.44199883937836
+ },
+ {
+  "file": "s1_drag_A_base-tester12_feet.json",
+  "target": "tester-style 7",
+  "inside_by_ray": true,
+  "inside_by_normal": true,
+  "distance_to_surface_mm": 22.36551232635975
+ },
+ {
+  "file": "s1_drag_A_base-tester12_feet.json",
+  "target": "tester-style 8",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 39.027828723192215
+ },
+ {
+  "file": "s1_drag_A_base-tester12_feet.json",
+  "target": "tester-style 9",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 155.17927706241608
+ },
+ {
+  "file": "s1_drag_A_base-tester12_feet.json",
+  "target": "tester-style 10",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 219.79491412639618
+ },
+ {
+  "file": "s1_drag_A_base-tester12_feet.json",
+  "target": "tester-style 11",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 15.35976491868496
+ },
+ {
+  "file": "s1_drag_A_base_feet.json",
+  "target": "far side: right hip front",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 80.45001327991486
+ },
+ {
+  "file": "s1_drag_A_base_feet.json",
+  "target": "far side: right shoulder",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 65.48620760440826
+ },
+ {
+  "file": "s1_drag_A_base_feet.json",
+  "target": "far side: 0.45 m right of centre",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 195.99418342113495
+ },
+ {
+  "file": "s1_drag_A_base_feet.json",
+  "target": "full reach forward 97%",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 493.8215911388397
+ },
+ {
+  "file": "s1_drag_A_base_feet.json",
+  "target": "full reach up 99%",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 253.29050421714783
+ },
+ {
+  "file": "s1_drag_A_base_feet.json",
+  "target": "full reach out-down 100%",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 379.4468939304352
+ },
+ {
+  "file": "s1_drag_A_base_feet.json",
+  "target": "beyond reach forward 110%",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 568.9426064491272
+ },
+ {
+  "file": "s1_drag_A_base_feet.json",
+  "target": "behind lower back",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 92.53904968500137
+ },
+ {
+  "file": "s1_drag_A_base_feet.json",
+  "target": "behind head",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 58.79451707005501
+ },
+ {
+  "file": "s1_drag_A_base_feet.json",
+  "target": "floor in front",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 129.77653741836548
+ },
+ {
+  "file": "s1_drag_A_base_feet.json",
+  "target": "own left knee",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 52.07051336765289
+ },
+ {
+  "file": "s1_drag_A_base_feet.json",
+  "target": "over the head to the right",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 167.05378890037537
+ },
+ {
+  "file": "s1_drag_A_base_feet.json",
+  "target": "hand to mouth",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 19.801028072834015
+ },
+ {
+  "file": "s1_drag_A_base_feet.json",
+  "target": "hand on hip",
+  "inside_by_ray": false,
+  "inside_by_normal": false,
+  "distance_to_surface_mm": 5.966491065919399
+ }
+]

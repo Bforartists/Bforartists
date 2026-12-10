@@ -1,0 +1,117 @@
+--- ../../code/puppet_v57.py	2026-12-09 16:48:12.973258900 -0500
++++ code/puppet_v57.py	2026-12-09 17:23:10.636293700 -0500
+@@ -472,7 +472,7 @@
+ 
+ def remove_baked(core, rec_key=None):
+     """"Remove baked keys": delete exactly the keys the last bake wrote and put back the keys it replaced or deleted (type, value, handles); curves the bake created go too. Returns dict(removed, restored, curves_removed)"""
+-    ob = core.R.ob; removed = restored = cr = 0
++    ob = core.R.ob; removed = restored = cr = 0; kept = 0
+     for rk in ([rec_key] if rec_key else [BAKE_KEY, IK_KEY]):
+         txt = ob.get(rk)
+         if not txt: continue
+@@ -482,14 +482,21 @@
+             fc, ow = by[key]; orig = rec["orig"].get(key, {})
+             for fr_ in sorted(int(x) for x in frames):
+                 pt = next((k for k in fc.keyframe_points if abs(k.co.x - fr_) < 1e-4), None)
++                bv = frames[str(fr_)] if isinstance(frames, dict) else None
++                if pt is not None and isinstance(bv, list) and abs(pt.co.y - bv[1]) > 1e-6: kept += 1; continue   # RV57 (finding B2): the animator changed this key after the bake (edited it or keyed over it): it is his now, Remove leaves it
+                 if str(fr_) in orig:
+                     if pt is None: pt = fc.keyframe_points.insert(fr_, orig[str(fr_)]["y"], options={'FAST'}); pt.co.x = fr_
+                     _kset(pt, orig[str(fr_)]); restored += 1
+                 elif pt is not None: fc.keyframe_points.remove(pt); removed += 1
+             fc.update()
+             if key not in rec["curves"] and len(fc.keyframe_points) == 0: ow.remove(fc); cr += 1
++        if rec.get("static"):  # RV57 (finding B1): controls that had no keys before the bake keep the value of the last evaluated baked frame once their curves are gone: put back their values from before the bake
++            snap = {c: tuple(tuple(x) for x in v) for c, v in rec["static"].items() if c in core.R.pb}
++            if snap: core.R.restore(snap)
+         del ob[rk]
+-    return dict(removed=removed, restored=restored, curves_removed=cr)
++    if removed or restored:  # RV57 (finding B1): keyed channels evaluated again at this frame (the restore above wrote static values into them too)
++        sc_ = bpy.context.scene; sc_.frame_set(sc_.frame_current); core.R.rebind()
++    return dict(removed=removed, restored=restored, curves_removed=cr, kept_edited=kept)
+ 
+ 
+ def settle_all(d, limit=400):
+@@ -542,6 +549,7 @@
+     if frames[-1] != end: frames.append(end)
+     read_keys(core)
+     mode = core.mode; items = R.plan(mode); controls = [it[0] for it in items]
++    static = {c: [list(x) for x in v] for c, v in R.snapshot(controls).items() if not isinstance(c, tuple)}  # RV57 (finding B1): channel values before the bake (the un-keyed ones are what Remove must give back)
+     # pass 1: what the animation does (before anything is keyed)
+     anim = {}; t1 = time.perf_counter()
+     for f in frames: sc.frame_set(f); R.rebind(); anim[f] = R.snapshot(controls)
+@@ -580,9 +588,9 @@
+             fr_ = int(round(k.co.x))
+             if fr_ in frames and abs(k.co.x - fr_) < 1e-4 and (k.type == key_type or str(fr_) in pre["keys"].get(key, {})):
+                 if k.type != key_type: k.type = key_type                         # an original key the bake replaced: marked as baked too (the removal puts its old value and type back)
+-                fl.append(str(fr_))
+-        if fl: baked[key] = {x: 1 for x in fl}
+-    ob[BAKE_KEY] = json.dumps(dict(frames=frames, curves=pre["curves"], orig=pre["keys"], baked=baked, controls=ctl, step=int(step)))
++                fl.append((str(fr_), float(k.co.y)))
++        if fl: baked[key] = {x: ["b", y] for x, y in fl}  # RV57 (finding B2): the baked value is kept, so that Remove can tell a key the animator changed afterwards
++    ob[BAKE_KEY] = json.dumps(dict(frames=frames, curves=pre["curves"], orig=pre["keys"], baked=baked, controls=ctl, step=int(step), static={c: static[c] for c in ctl if c in static}))
+     core.wp = tuple(a.copy() for a in R.joint_world()); core.dirty = True; core.check_due = True; core.save_pins()
+     return dict(frames=frames, solved_frames=len(solved_frames), ms_per_frame=float(np.mean(per)) if per else 0.0, ms_total=(time.perf_counter() - t_all) * 1e3, controls=ctl, keys_inserted=n, fcurve_keys=sum(len(v) for v in baked.values()), fcurves_touched=len(baked), replaced_old_bake=rem, pin_slip_mm=slip, step=int(step))
+ 
+@@ -619,7 +627,7 @@
+     sc = bpy.context.scene; f0 = sc.frame_current; lm = R.limbs[ln]; ctrl = lm["ik"]["target"]["control"]
+     for r in core.tracks[jn]:
+         b = r["b"] if r["b"] is not None else max(r["a"], default_range(core)[1])
+-        for f in sorted(set([r["a"], (r["a"] + b) // 2, b])):
++        for f in range(r["a"], b + 1):  # RV57 (finding B5): every frame of the range (the first, middle and last frame missed a switch to FK inside the range: 34-55 mm slide, reported as held)
+             sc.frame_set(f); R.rebind()
+             if R.limb_mode_found(ln) != "ik": sc.frame_set(f0); R.rebind(); return False, "%s: this limb is in FK at frame %d: switch it to IK to hold without baking" % (short_(jn), f), {}
+     out = dict(ctrl=ctrl, ranges=[]); frames_all = []
+@@ -692,7 +700,7 @@
+     ob = core.R.ob
+     if ob.library is not None or ob.data.library is not None: return "the armature is linked from a library"
+     if ob.override_library is not None: return "the armature is a library override"
+-    if ("rig_id" in ob.data or "rig_ui" in ob.data or any(k.startswith("rig_ui") for k in ob.data.keys())) and not allow_generated: return "a generated (Rigify) control rig: use the rig's IK or bake, or tick Allow on generated rigs"
++    if ("rig_id" in ob.data or "rig_ui" in ob.data or any(k.startswith("rig_ui") for k in ob.data.keys())): return "a generated (Rigify) control rig: use the rig's IK or bake"  # RV57 (finding B6): always blocked; with "Allow on generated rigs" the IK went on the two DEF shin segments: the shin bent 40-52 deg in its middle and the controls stayed 301 mm away
+     return None
+ 
+ 
+@@ -767,6 +775,21 @@
+     del ob[HOLD_KEY]; core.R.vl.update(); return dict(constraints=nc, empties=ne, curves=ncu)
+ 
+ 
++def holder_miss(core, joints):
++    """RV57 (finding B4): worst distance (mm, frame) between each held joint and its held place over the frames of its ranges, with the holders in place"""
++    R = core.R; sc = bpy.context.scene; f0 = sc.frame_current; out = {}
++    try:
++        for jn in joints:
++            for r in core.tracks.get(jn, []):
++                if r["loc"] is None: continue
++                b = r["b"] if r["b"] is not None else max(r["a"], default_range(core)[1])
++                for f in range(r["a"], min(b, r["a"] + 400) + 1):
++                    sc.frame_set(f); R.rebind(); d = float(np.linalg.norm(R.to_world(R.joint_world()[0][R.S.idx[jn]]) - R.to_world(r["loc"])) * 1e3)
++                    if d > out.get(jn, (-1, 0))[0]: out[jn] = (d, f)
++    finally: sc.frame_set(f0); R.rebind()
++    return out
++
++
+ def hold_pins(core, method="AUTO", start=None, end=None, step=1, ramp=0, allow_generated=False):
+     """how to hold animated pins: AUTO = rig IK, then holders, then bake; IK = only the rig's IK; HOLDERS = holders (bake never); BAKE = bake everything.
+     Returns dict(per_joint={joint: (method used, message)}, bake=result or None, holders=report)"""
+@@ -783,6 +806,9 @@
+     if method in ("AUTO", "HOLDERS"):
+         hrep = add_holders(core, todo, ramp=ramp, allow_generated=allow_generated)
+         for jn, bone, n, en in hrep["added"]: per[jn] = ("HOLDER", "%s: holder %s: IK constraint '%s' on %s (chain of %d), target %s" % (short_(jn), en, HOLD_CON, bone, n, en))
++        miss = holder_miss(core, [x[0] for x in hrep["added"]])  # RV57 (finding B4): a holder whose chain cannot reach says so (it was reported as held when it missed by 647 mm)
++        for jn, (mm_, f_) in miss.items():
++            if mm_ > 2.0: per[jn] = ("HOLDER", "%s: holder misses by %.0f mm at frame %d (its chain cannot reach): bake it instead. " % (short_(jn), mm_, f_) + per[jn][1])
+         rest = [jn for jn, why in hrep["skipped"]]
+         for jn, why in hrep["skipped"]: per[jn] = ("none", "%s: no holder: %s" % (short_(jn), why))
+     br = None
+--- ../../code/puppet_window.py	2026-12-09 16:48:33.058223000 -0500
++++ code/puppet_window.py	2026-12-09 17:19:18.148798900 -0500
+@@ -258,6 +258,9 @@
+         self.default_budget_ms = self.budget_ms; self.carry_mode = "rigid"; self.release_cap_ms = pp.RELEASE_CAP_MS; self.last_release = None  # M53
+         self.tracks = {}; self.last_bake = None; self.hold_report = []; _orig_fc = self.R._fcurves; self.R._fcurves = lambda: [fc for fc in _orig_fc() if not (fc.data_path.startswith('["' + V57.PROP_PREFIX) or ('constraints["' + V57.HOLD_CON) in fc.data_path)]  # V57 (B1): the kit counts / lists the rig's curves for its own keying rules; the pin-range properties are not rig controls and must not change them
+         self.skin = V57.SkinMap(self.R); self.hover_sec = None; self.sec_draw = V57.SectionDraw(); self.sec_err = None  # V57 (A1): mesh sections (weights per joint, BVH, the GPU batches)
++        try:  # RV57 (finding B3): the pin ranges saved in the file come back when the tool starts on it (they were overwritten by the empty set, and the next switch deleted their Dope Sheet keys)
++            _t = bpy.data.objects[self.R.map["armature"]].get(PINS_KEY); _d = json.loads(_t) if _t else {}; V57.tracks_load(self, _d.get("tracks")); V57.apply_frame(self)
++        except Exception as e: print("puppet ranges at start:", repr(e))
+         self.set_solver(solver); self.init_snap = self.snap_all(); self.ready = True; self.dirty = True; self.save_pins(); return self  # V54: the (empty) pin set is stored, so the first undo step has it
+ 
+     def set_solver(self, name):  # W5, M52

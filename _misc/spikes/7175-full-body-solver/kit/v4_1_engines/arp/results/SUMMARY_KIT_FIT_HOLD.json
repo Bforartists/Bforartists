@@ -1,0 +1,134 @@
+{
+ "v3_best": {
+  "fit_fk": {
+   "joint_mm_max": 0.0027080193357447045,
+   "angle_deg_max": 0.03507142032518945,
+   "worst_angle": [
+    "shin_R",
+    0.04
+   ],
+   "twist_angle_rows": 0,
+   "mesh_skinned_max": 22.58119992836778,
+   "mesh_skinned_p95_max": 5.869885014340621,
+   "lag_mesh_max": 18.297226076014848,
+   "snap_release_mesh_max": 1.0017461109878512,
+   "seg_ratio_min": 0.9999960165074495,
+   "drag_miss_max": 34.57674286001551,
+   "n": 15
+  },
+  "fit_ik_found": {
+   "joint_mm_max": 0.5618314010437241,
+   "angle_deg_max": 0.1360732055566881,
+   "worst_angle": [
+    "farm_R",
+    0.14
+   ],
+   "twist_angle_rows": 0,
+   "mesh_skinned_max": 22.56753305286611,
+   "mesh_skinned_p95_max": 5.8698141422975665,
+   "lag_mesh_max": 6.88041970854862,
+   "snap_release_mesh_max": 0.2758478055062003,
+   "seg_ratio_min": 0.9999978922338094,
+   "drag_miss_max": 34.57674286001551,
+   "n": 15
+  },
+  "fit_ik_off": {
+   "joint_mm_max": 0.5618314010437241,
+   "angle_deg_max": 0.1360732055566881,
+   "worst_angle": [
+    "farm_R",
+    0.14
+   ],
+   "twist_angle_rows": 0,
+   "mesh_skinned_max": 22.56753305286611,
+   "mesh_skinned_p95_max": 5.8698141422975665,
+   "lag_mesh_max": 6.88041970854862,
+   "snap_release_mesh_max": 0.2758478055062003,
+   "seg_ratio_min": 0.9999978922338094,
+   "drag_miss_max": 34.57674286001551,
+   "n": 15
+  },
+  "fk_angles_example": [],
+  "hold": {
+   "fk": {
+    "slip": 19.00049877086601,
+    "retime_B_to_30": 19.065960455299898
+   },
+   "ik": {}
+  },
+  "hold_fk_keys": {
+   "slip": 0.009972740591370105,
+   "retime": 103.23887866494613
+  },
+  "hold_ik": {
+   "found": 0.057030970335444506,
+   "off": 0.057030970335444506
+  }
+ },
+ "v41_best": {
+  "fit_fk": {
+   "joint_mm_max": 0.016576926558894995,
+   "angle_deg_max": 0.03558242152746334,
+   "worst_angle": [
+    "shin_L",
+    0.04
+   ],
+   "twist_angle_rows": 0,
+   "mesh_skinned_max": 22.579386056025207,
+   "mesh_skinned_p95_max": 5.868994722175638,
+   "lag_mesh_max": 18.297650208358686,
+   "snap_release_mesh_max": 1.0031232152847633,
+   "seg_ratio_min": 0.9999960165074495,
+   "drag_miss_max": 34.5767428600157,
+   "n": 15
+  },
+  "fit_ik_found": {
+   "joint_mm_max": 0.5607206761538183,
+   "angle_deg_max": 0.13818617167183134,
+   "worst_angle": [
+    "farm_R",
+    0.14
+   ],
+   "twist_angle_rows": 0,
+   "mesh_skinned_max": 22.5676856908086,
+   "mesh_skinned_p95_max": 5.868936488729477,
+   "lag_mesh_max": 6.88041970854862,
+   "snap_release_mesh_max": 0.27584775600156713,
+   "seg_ratio_min": 0.9999974488208985,
+   "drag_miss_max": 34.5767428600157,
+   "n": 15
+  },
+  "fit_ik_off": {
+   "joint_mm_max": 0.5607206761538183,
+   "angle_deg_max": 0.13818617167183134,
+   "worst_angle": [
+    "farm_R",
+    0.14
+   ],
+   "twist_angle_rows": 0,
+   "mesh_skinned_max": 22.5676856908086,
+   "mesh_skinned_p95_max": 5.868936488729477,
+   "lag_mesh_max": 6.88041970854862,
+   "snap_release_mesh_max": 0.27584775600156713,
+   "seg_ratio_min": 0.9999974488208985,
+   "drag_miss_max": 34.5767428600157,
+   "n": 15
+  },
+  "fk_angles_example": [],
+  "hold": {
+   "fk": {
+    "slip": 19.000139494028126,
+    "retime_B_to_30": 19.065553279976744
+   },
+   "ik": {}
+  },
+  "hold_fk_keys": {
+   "slip": 0.020038000966391203,
+   "retime": 103.23755173378592
+  },
+  "hold_ik": {
+   "found": 0.05715741251835142,
+   "off": 0.05715741251835142
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "code": "<work>/window/v5_5/code",
+ "cases": [
+  {
+   "stretch_mm": 0.0,
+   "pins": "loc",
+   "press_offset_foot_R_mm": 0.0005566828167391367,
+   "model_foot_R_turn_deg": 24.8,
+   "foot_R_slip_mm": 0.1,
+   "foot_L_slip_mm": 0.1,
+   "hips_moved_mm": 97.7,
+   "foot_R_max_frame_mm": 0.2,
+   "predicted_lever_mm": 0.0
+  },
+  {
+   "stretch_mm": 0.0,
+   "pins": "loc+rot",
+   "press_offset_foot_R_mm": 0.0005566828167391367,
+   "model_foot_R_turn_deg": 0.0,
+   "foot_R_slip_mm": 0.1,
+   "foot_L_slip_mm": 0.1,
+   "hips_moved_mm": 97.3,
+   "foot_R_max_frame_mm": 0.2,
+   "predicted_lever_mm": 0.0
+  },
+  {
+   "stretch_mm": 50.0,
+   "pins": "loc",
+   "press_offset_foot_R_mm": 48.83777864533154,
+   "model_foot_R_turn_deg": 26.7,
+   "foot_R_slip_mm": 22.6,
+   "foot_L_slip_mm": 0.1,
+   "hips_moved_mm": 97.5,
+   "foot_R_max_frame_mm": 7.9,
+   "predicted_lever_mm": 22.6
+  },
+  {
+   "stretch_mm": 50.0,
+   "pins": "loc+rot",
+   "press_offset_foot_R_mm": 48.83777864533154,
+   "model_foot_R_turn_deg": 0.0,
+   "foot_R_slip_mm": 0.3,
+   "foot_L_slip_mm": 0.1,
+   "hips_moved_mm": 97.2,
+   "foot_R_max_frame_mm": 0.4,
+   "predicted_lever_mm": 0.0
+  },
+  {
+   "stretch_mm": 100.0,
+   "pins": "loc",
+   "press_offset_foot_R_mm": 98.82340996021071,
+   "model_foot_R_turn_deg": 26.7,
+   "foot_R_slip_mm": 45.7,
+   "foot_L_slip_mm": 0.1,
+   "hips_moved_mm": 97.5,
+   "foot_R_max_frame_mm": 15.9,
+   "predicted_lever_mm": 45.6
+  },
+  {
+   "stretch_mm": 100.0,
+   "pins": "loc+rot",
+   "press_offset_foot_R_mm": 98.82340996021071,
+   "model_foot_R_turn_deg": 0.0,
+   "foot_R_slip_mm": 0.0,
+   "foot_L_slip_mm": 0.1,
+   "hips_moved_mm": 97.2,
+   "foot_R_max_frame_mm": 0.1,
+   "predicted_lever_mm": 0.0
+  },
+  {
+   "stretch_mm": 150.0,
+   "pins": "loc",
+   "press_offset_foot_R_mm": 148.8169961821453,
+   "model_foot_R_turn_deg": 26.7,
+   "foot_R_slip_mm": 68.8,
+   "foot_L_slip_mm": 0.1,
+   "hips_moved_mm": 97.5,
+   "foot_R_max_frame_mm": 23.9,
+   "predicted_lever_mm": 68.7
+  },
+  {
+   "stretch_mm": 150.0,
+   "pins": "loc+rot",
+   "press_offset_foot_R_mm": 148.8169961821453,
+   "model_foot_R_turn_deg": 0.0,
+   "foot_R_slip_mm": 0.0,
+   "foot_L_slip_mm": 0.1,
+   "hips_moved_mm": 97.2,
+   "foot_R_max_frame_mm": 0.1,
+   "predicted_lever_mm": 0.0
+  }
+ ]
+}

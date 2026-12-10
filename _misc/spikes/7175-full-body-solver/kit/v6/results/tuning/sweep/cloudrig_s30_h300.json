@@ -1,0 +1,88 @@
+{
+ "kind": "cloudrig",
+ "code": "<work>/kit/v6/code",
+ "rows": {
+  "W1": {
+   "chest_reach_mm": 4.1,
+   "miss_mm": 95.9,
+   "head_moved_mm": 4.7,
+   "hips_moved_mm": 0.9,
+   "hand_R_moved_mm": 4.2,
+   "hand_L_moved_mm": 4.2,
+   "bends_deg": {
+    "spine1": 0.5,
+    "spine2": 0.4,
+    "neck": 0.0,
+    "head": 0.0,
+    "hips": 0.0
+   },
+   "arm_local_change_deg": [
+    0.0,
+    "LeftHand"
+   ],
+   "max_frame_mm": 0.2,
+   "unfollowed": 0
+  },
+  "W3_bow": {
+   "head_miss_mm": 2.7,
+   "bends_deg": {
+    "spine1": 10.5,
+    "spine2": 10.5,
+    "neck": 34.4,
+    "head": 34.5,
+    "hips": 0.0
+   },
+   "hips_moved_mm": 44.2,
+   "max_frame_mm": 132.8
+  },
+  "SH_shoulder_back120": {
+   "miss_mm": 1.3,
+   "spine_twist_deg": {
+    "spine1": 0.1,
+    "spine2": 18.5
+   },
+   "chest_twist_total_deg": -18.6,
+   "arm_local_change_deg": [
+    27.4,
+    "RightArm"
+   ],
+   "hand_L_moved_mm": 240.1,
+   "hand_R_moved_mm": 119.0,
+   "max_frame_mm": 12.6
+  },
+  "TW_chest_front_+40": {
+   "reached_twist_deg": 29.7,
+   "target_deg": 40,
+   "grab_miss_mm": 1.7,
+   "spine_twist_deg": {
+    "spine1": 0.1,
+    "spine2": 29.6
+   },
+   "arm_local_change_deg": [
+    0.0,
+    null
+   ],
+   "hand_moved_mm": 415.1,
+   "hips_moved_mm": 0.0,
+   "max_frame_mm": 17.7,
+   "unfollowed": 0
+  },
+  "TW_chest_front_-40": {
+   "reached_twist_deg": -29.7,
+   "target_deg": -40,
+   "grab_miss_mm": 1.7,
+   "spine_twist_deg": {
+    "spine1": -0.1,
+    "spine2": -29.6
+   },
+   "arm_local_change_deg": [
+    0.0,
+    "LeftHand"
+   ],
+   "hand_moved_mm": 415.1,
+   "hips_moved_mm": 0.0,
+   "max_frame_mm": 17.7,
+   "unfollowed": 0
+  }
+ }
+}

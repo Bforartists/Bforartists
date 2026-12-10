@@ -1,0 +1,126 @@
+{
+ "rows": [
+  {
+   "start": "rest_fk",
+   "write_mode": "ik",
+   "grab": "hand_L",
+   "flipped": 8,
+   "rig_mm": 0.0010037445435561111,
+   "mesh_mm": 0.0013627286183568663
+  },
+  {
+   "start": "rest_fk",
+   "write_mode": "ik",
+   "grab": "hips",
+   "flipped": 8,
+   "rig_mm": 0.0010037445435561111,
+   "mesh_mm": 0.0013627286183568663
+  },
+  {
+   "start": "rest_ik",
+   "write_mode": "fk",
+   "grab": "hand_L",
+   "flipped": 4,
+   "rig_mm": 0.0011766729086751478,
+   "mesh_mm": 0.0012381005334870614
+  },
+  {
+   "start": "rest_ik",
+   "write_mode": "fk",
+   "grab": "hips",
+   "flipped": 4,
+   "rig_mm": 0.0011766729086751478,
+   "mesh_mm": 0.0012381005334870614
+  },
+  {
+   "start": "clean_ik",
+   "write_mode": "fk",
+   "grab": "hand_L",
+   "flipped": 4,
+   "rig_mm": 50.021009162651396,
+   "mesh_mm": 50.68177299394313
+  },
+  {
+   "start": "clean_ik",
+   "write_mode": "fk",
+   "grab": "hips",
+   "flipped": 4,
+   "rig_mm": 50.021009162651396,
+   "mesh_mm": 50.68177299394313
+  },
+  {
+   "start": "A_fk_mixed",
+   "write_mode": "ik",
+   "grab": "hand_L",
+   "flipped": 8,
+   "rig_mm": 422.8065156299581,
+   "mesh_mm": 442.91266495013394
+  },
+  {
+   "start": "A_fk_mixed",
+   "write_mode": "ik",
+   "grab": "hips",
+   "flipped": 8,
+   "rig_mm": 422.8065156299581,
+   "mesh_mm": 442.91266495013394
+  },
+  {
+   "start": "B_ik_mixed",
+   "write_mode": "fk",
+   "grab": "hand_L",
+   "flipped": 5,
+   "rig_mm": 385.85510122608906,
+   "mesh_mm": 396.18431210302106
+  },
+  {
+   "start": "B_ik_mixed",
+   "write_mode": "fk",
+   "grab": "hips",
+   "flipped": 5,
+   "rig_mm": 385.85510122608906,
+   "mesh_mm": 396.18431210302106
+  },
+  {
+   "start": "L3_uarm_loc_fk",
+   "write_mode": "ik",
+   "grab": "hand_L",
+   "flipped": 8,
+   "rig_mm": 39.02087394637104,
+   "mesh_mm": 40.76240134900408
+  },
+  {
+   "start": "L3_uarm_loc_fk",
+   "write_mode": "ik",
+   "grab": "hips",
+   "flipped": 8,
+   "rig_mm": 39.02087394637104,
+   "mesh_mm": 40.76240134900408
+  },
+  {
+   "start": "W6_knees_bent",
+   "write_mode": "ik",
+   "grab": "hand_L",
+   "flipped": 8,
+   "rig_mm": 28.0832483677684,
+   "mesh_mm": 29.442912066213026
+  },
+  {
+   "start": "W6_knees_bent",
+   "write_mode": "ik",
+   "grab": "hips",
+   "flipped": 8,
+   "rig_mm": 28.0832483677684,
+   "mesh_mm": 29.442912066213026
+  }
+ ],
+ "info": {
+  "diag": "",
+  "ver": "v4",
+  "code": "<work>/kit/v4/code",
+  "puppet_sha256": "6dac694d465cdb797abeff324e580177c0baeb326925f173b8f8624a32873055",
+  "blender": "5.4.0 Alpha",
+  "map_sha256": "97485f04cf8b9aefe45c513045801525a7068e58c2b9158266b2ec7ed7037d51",
+  "height_m": 1.7879999428987503,
+  "K": 1.0
+ }
+}

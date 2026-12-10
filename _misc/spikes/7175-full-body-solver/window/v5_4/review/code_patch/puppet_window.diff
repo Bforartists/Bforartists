@@ -1,0 +1,28 @@
+--- code/puppet_window.py
++++ review/code_patch/puppet_window.py
+@@ -79,0 +80,3 @@
++        # REVIEW PATCH: pins live in rig space (where the marker is); the solver works in its own model of the body (clamped angles, rest lengths). The relative writer moves the rig by the
++        # solver's change since press, so a pin is held in the solver's frame at its rig place plus the press offset of its joint (solver pose at press minus rig at press)
++        R.rebind(); Prig0, Drig0 = R.joint_world(); self.offP = pose.P - Prig0; self.offR = np.einsum('nij,nkj->nik', pose.W, Drig0)   # offR[j] = W_solver[j] @ D_rig[j].T
+@@ -85,2 +88,2 @@
+-                if st["loc"] is not None: pos[j] = st["loc"]
+-                if st["rot"] is not None: rot[j] = st["rot"]
++                if st["loc"] is not None: pos[j] = st["loc"] + self.offP[j]          # REVIEW PATCH (was st["loc"])
++                if st["rot"] is not None: rot[j] = self.offR[j] @ st["rot"]          # REVIEW PATCH (was st["rot"])
+@@ -129 +132 @@
+-    def joint_world(self): return self.sess.joint_positions_world()  # M51: the puppet pose of the drag in scene units
++    def joint_world(self): return self.sess.joint_positions_world() - self.core.R.to_world(self.offP)  # M51; REVIEW PATCH: drawn where the rig is (solver pose minus the press offset), so the dots do not jump at press
+@@ -147 +150 @@
+-            if st is not None and st["loc"] is not None: sess.w5_pos[j] = st["loc"]
++            if st is not None and st["loc"] is not None: sess.w5_pos[j] = st["loc"] + self.offP[j]          # REVIEW PATCH: into the solver's frame
+@@ -149 +152 @@
+-            if st is not None and st["rot"] is not None: sess.w5_rot[j] = st["rot"]
++            if st is not None and st["rot"] is not None: sess.w5_rot[j] = self.offR[j] @ st["rot"]          # REVIEW PATCH
+@@ -223 +226 @@
+-        pose = self.mem[0].copy() if from_mem else R.read_pose(clamp=False)[0]  # V54: clamp=False (kit puppet.py:447 clamps the angles of a pose the rig really has; on Rigify that moved a foot by up to 170 mm from where the rig holds it, so pins and the solver start disagreed with the marker)
++        pose = self.mem[0].copy() if from_mem else R.read_pose()[0]  # REVIEW PATCH: clamped again (v5.3); the pins carry the press offset instead (Drag.__init__). V54 had clamp=False (kit puppet.py:447 clamps the angles of a pose the rig really has; on Rigify that moved a foot by up to 170 mm from where the rig holds it, so pins and the solver start disagreed with the marker)
+@@ -687,2 +690,2 @@
+-                t2 = view3d_utils.location_3d_to_region_2d(region, rv3d, Vector(tgt))
+-                p0 = view3d_utils.location_3d_to_region_2d(region, rv3d, Vector(R.to_world(d.pose0.P[j0])))  # M51
++                t2 = view3d_utils.location_3d_to_region_2d(region, rv3d, Vector(tgt - R.to_world(d.offP[j0])))  # REVIEW PATCH: rig frame
++                p0 = view3d_utils.location_3d_to_region_2d(region, rv3d, Vector(R.to_world(d.pose0.P[j0] - d.offP[j0])))  # M51; REVIEW PATCH: rig frame

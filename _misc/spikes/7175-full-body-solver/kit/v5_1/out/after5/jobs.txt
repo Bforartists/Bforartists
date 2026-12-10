@@ -1,0 +1,17 @@
+after5_plain_harm <work>/kit/v5_1/rigs/plain_A.blend plain harm
+after5_plain_split <work>/kit/v5_1/rigs/plain_A.blend plain split
+after5_plain_pins <work>/kit/v5_1/rigs/plain_A.blend plain pins
+after5_plain_smooth <work>/kit/v5_1/rigs/plain_A.blend plain smooth
+after5_plain_keyed <work>/kit/v5_1/rigs/plain_A.blend plain keyed
+after5_plain_diag <work>/kit/v5_1/rigs/plain_A.blend plain diag
+after5_plain_pics <work>/kit/v5_1/rigs/plain_A.blend plain pics
+after5_rigify_harm <work>/kit/v5_1/rigs/rigify_light.blend rigify harm
+after5_rigify_split <work>/kit/v5_1/rigs/rigify_light.blend rigify split
+after5_rigify_pins <work>/kit/v5_1/rigs/rigify_light.blend rigify pins
+after5_rigify_smooth <work>/kit/v5_1/rigs/rigify_light.blend rigify smooth
+after5_rigify_keyed <work>/kit/v5_1/rigs/rigify_light.blend rigify keyed
+after5_rigify_diag <work>/kit/v5_1/rigs/rigify_light.blend rigify diag
+after5_rigify_pics <work>/kit/v5_1/rigs/rigify_light.blend rigify pics
+after5_plain_scale0.01 <work>/kit/v5_1/rigs/plain_A.blend plain scale objscale=0.01 tag=scale_0.01
+after5_plain_scale1 <work>/kit/v5_1/rigs/plain_A.blend plain scale objscale=1 tag=scale_1
+after5_plain_scale100 <work>/kit/v5_1/rigs/plain_A.blend plain scale objscale=100 tag=scale_100

@@ -1,0 +1,310 @@
+{
+ "no_range": [
+  [
+   "label",
+   "Held over time",
+   false
+  ],
+  [
+   "label",
+   "Turn Auto key on, go to the frame where",
+   false
+  ],
+  [
+   "label",
+   "the foot lands and press P over it;",
+   false
+  ],
+  [
+   "label",
+   "press P again where it lifts. The pin",
+   false
+  ],
+  [
+   "label",
+   "then holds its place over those frames.",
+   false
+  ]
+ ],
+ "offer": [
+  [
+   "label",
+   "Held over time",
+   false
+  ],
+  [
+   "label",
+   "t12 tip",
+   false
+  ],
+  [
+   "label",
+   "  6-16  [loc]",
+   false
+  ],
+  [
+   "button",
+   "Start",
+   false
+  ],
+  [
+   "button",
+   "End",
+   false
+  ],
+  [
+   "button",
+   "",
+   false
+  ],
+  [
+   "label",
+   "Not held yet",
+   false
+  ],
+  [
+   "label",
+   "This t12 tip is held over frames 6-16,",
+   false
+  ],
+  [
+   "label",
+   "but the chain has no IK.",
+   false
+  ],
+  [
+   "button",
+   "Bake (recommended)",
+   false
+  ],
+  [
+   "label",
+   "Keeps the rig untouched. Writes a key on",
+   false
+  ],
+  [
+   "label",
+   "every frame.",
+   false
+  ],
+  [
+   "button",
+   "Add a holder"
+  ],
+  [
+   "label",
+   "Keeps it in place with a few keys. Adds"
+  ],
+  [
+   "label",
+   "one constraint and one target to the"
+  ],
+  [
+   "label",
+   "rig."
+  ],
+  [
+   "label",
+   "On a long chain (12 bones) Blender's IK"
+  ],
+  [
+   "label",
+   "chooses its own bend between keys; a"
+  ],
+  [
+   "label",
+   "bake keeps the shape you posed."
+  ],
+  [
+   "prop",
+   "hold_blend"
+  ]
+ ],
+ "offer_info": {
+  "word": "chain",
+  "limb": null,
+  "blocked": null,
+  "chain": 12,
+  "recommend": "BAKE",
+  "kind": "noik"
+ },
+ "held": [
+  [
+   "label",
+   "Held over time",
+   false
+  ],
+  [
+   "label",
+   "t12 tip",
+   false
+  ],
+  [
+   "label",
+   "  6-16  [loc]",
+   false
+  ],
+  [
+   "button",
+   "Start",
+   false
+  ],
+  [
+   "button",
+   "End",
+   false
+  ],
+  [
+   "button",
+   "",
+   false
+  ],
+  [
+   "label",
+   "Baked (2280 keys on frames 2-20)",
+   false
+  ],
+  [
+   "button",
+   "Go back",
+   false
+  ],
+  [
+   "button",
+   "Change method",
+   false
+  ],
+  [
+   "label",
+   "Wrote 2280 keys (small diamonds) on 12",
+   false
+  ],
+  [
+   "label",
+   "bones, frames 6-16.",
+   false
+  ],
+  [
+   "label",
+   "To change the pose inside the range: Go",
+   false
+  ],
+  [
+   "label",
+   "back, pose, hold again,",
+   false
+  ],
+  [
+   "label",
+   "or edit the baked keys directly; Go back",
+   false
+  ],
+  [
+   "label",
+   "keeps keys you edited.",
+   false
+  ],
+  [
+   "prop",
+   "hold_blend",
+   false
+  ],
+  [
+   "button",
+   "Go back on all",
+   false
+  ]
+ ],
+ "stale": [
+  [
+   "label",
+   "Held over time",
+   false
+  ],
+  [
+   "label",
+   "t12 tip",
+   false
+  ],
+  [
+   "label",
+   "  6-16  [loc]",
+   false
+  ],
+  [
+   "button",
+   "Start",
+   false
+  ],
+  [
+   "button",
+   "End",
+   false
+  ],
+  [
+   "button",
+   "",
+   false
+  ],
+  [
+   "label",
+   "Out of date: the pose or range changed since",
+   false
+  ],
+  [
+   "button",
+   "Refresh",
+   false
+  ],
+  [
+   "button",
+   "Go back",
+   false
+  ],
+  [
+   "button",
+   "Change method",
+   false
+  ],
+  [
+   "label",
+   "Wrote 2280 keys (small diamonds) on 12",
+   false
+  ],
+  [
+   "label",
+   "bones, frames 6-16.",
+   false
+  ],
+  [
+   "label",
+   "To change the pose inside the range: Go",
+   false
+  ],
+  [
+   "label",
+   "back, pose, hold again,",
+   false
+  ],
+  [
+   "label",
+   "or edit the baked keys directly; Go back",
+   false
+  ],
+  [
+   "label",
+   "keeps keys you edited.",
+   false
+  ],
+  [
+   "prop",
+   "hold_blend",
+   false
+  ],
+  [
+   "button",
+   "Go back on all",
+   false
+  ]
+ ]
+}

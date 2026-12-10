@@ -1,0 +1,411 @@
+{
+ "kind": "plain",
+ "blender": "5.4.0 Alpha",
+ "prepare": {
+  "tool": true,
+  "kind": "plain",
+  "armature": "PLAIN ARMATURE A",
+  "mode_now": "POSE",
+  "map": "<work>/window/v5_1\\tmp\\plain_map.json",
+  "joints": 30
+ },
+ "window": {
+  "area_px": [
+   1163,
+   743
+  ],
+  "regions": {
+   "HEADER": [
+    1163,
+    26
+   ],
+   "TOOL_HEADER": [
+    1163,
+    26
+   ],
+   "ASSET_SHELF": [
+    1,
+    1
+   ],
+   "ASSET_SHELF_HEADER": [
+    1,
+    1
+   ],
+   "TOOLS": [
+    132,
+    691
+   ],
+   "UI": [
+    220,
+    691
+   ],
+   "HUD": [
+    1,
+    1
+   ],
+   "WINDOW": [
+    1163,
+    743
+   ]
+  },
+  "tool": "puppet.tool",
+  "ui_region": [
+   [
+    945,
+    52,
+    220,
+    691
+   ]
+  ],
+  "keys": {
+   "PIN_LOC": "P",
+   "PIN_ROT": "O",
+   "LOCK_STOP": "L",
+   "LOCK_ROT": "J",
+   "LOCK_JOINT": "U",
+   "CLEAR_JOINT": "X",
+   "CLEAR_ALL": "C"
+  }
+ },
+ "scenarios": {
+  "s9": {
+   "esc_restores": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   },
+   "one_undo_returns_to_before_drag2": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   },
+   "two_undos_return_to_before_drag1": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   },
+   "pins_after_undo": [
+    "mixamorig:Hips",
+    "mixamorig:LeftFoot"
+   ],
+   "hips_pin_drift_after_undo_and_drag_mm": 0.0,
+   "foot_L_pin_drift_mm": 5.290751070716864e-05
+  },
+  "s10": {
+   "pins": {
+    "mixamorig:Hips": {
+     "loc": true,
+     "rot": true,
+     "stop": false,
+     "lrot": false
+    },
+    "mixamorig:Neck": {
+     "loc": false,
+     "rot": false,
+     "stop": true,
+     "lrot": true
+    },
+    "mixamorig:Head": {
+     "loc": true,
+     "rot": false,
+     "stop": false,
+     "lrot": true
+    },
+    "mixamorig:RightHand": {
+     "loc": true,
+     "rot": false,
+     "stop": false,
+     "lrot": false
+    },
+    "mixamorig:RightForeArm": {
+     "loc": false,
+     "rot": true,
+     "stop": false,
+     "lrot": false
+    },
+    "mixamorig:Spine2": {
+     "loc": false,
+     "rot": false,
+     "stop": true,
+     "lrot": false
+    },
+    "mixamorig:LeftFoot": {
+     "loc": true,
+     "rot": true,
+     "stop": false,
+     "lrot": false
+    }
+   }
+  },
+  "s11": {
+   "keys_before": 0,
+   "keys_after_drag_autokey_off": 0,
+   "keys_after_drag_autokey_on": 240,
+   "keys_after_ctrl_z": 0,
+   "pose_after_undo_vs_before": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   }
+  },
+  "s12": {
+   "click_at": [
+    1045,
+    268
+   ],
+   "reset_vs_start": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   },
+   "moved_vs_start": {
+    "joint_mm": 328.75314459276575,
+    "channel_abs": 0.40821516513824463
+   },
+   "last_operator": "PUPPET_OT_reset_pose",
+   "ctrl_z_after_reset_returns_to_moved": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   },
+   "msg": "pose reset to start"
+  },
+  "burst": {
+   "mouse_moves": 80,
+   "solved": 2,
+   "final_miss_mm": 17.96526602929953,
+   "worst_step_ms": 124.95150000904687
+  }
+ },
+ "hover_works": true,
+ "step_ms": {
+  "median": 12.66774999385234,
+  "p95": 24.778065003920346,
+  "worst": 124.95150000904687,
+  "n": 100
+ },
+ "autokey_off_keys": 0,
+ "drags": [
+  {
+   "label": "s9 drag 1",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 13.726300006965175,
+   "step_p95_ms": 24.791054998058826,
+   "step_worst_ms": 24.819199985358864,
+   "rounds_median": 1.0,
+   "rounds_max": 1,
+   "miss_mm": 18.488190128511356,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 3.719100001035258,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 14,
+    "changes_besides_controls": [],
+    "controls_written": 25,
+    "overridden": [],
+    "flipped": []
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null
+  },
+  {
+   "label": "s9 drag 2",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 12.260899995453656,
+   "step_p95_ms": 20.644690001790877,
+   "step_worst_ms": 22.024900012183934,
+   "rounds_median": 1.0,
+   "rounds_max": 1,
+   "miss_mm": 78.30158211947084,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 3.96919998456724,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 14,
+    "changes_besides_controls": [],
+    "controls_written": 25,
+    "overridden": [],
+    "flipped": []
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null
+  },
+  {
+   "label": "s9 drag 3 cancelled with Esc",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 11.154599997098558,
+   "step_p95_ms": 31.607414997415614,
+   "step_worst_ms": 37.113500002305955,
+   "rounds_median": 1.0,
+   "rounds_max": 1,
+   "miss_mm": 447.2135954999579,
+   "cancelled": true,
+   "result": null,
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null
+  },
+  {
+   "label": "s9 drag after undo",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 9.637349998229183,
+   "step_p95_ms": 20.229475003725383,
+   "step_worst_ms": 22.546399995917454,
+   "rounds_median": 1.0,
+   "rounds_max": 1,
+   "miss_mm": 11.958597878495851,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 3.9032000058796257,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 14,
+    "changes_besides_controls": [],
+    "controls_written": 25,
+    "overridden": [],
+    "flipped": []
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null
+  },
+  {
+   "label": "s11 drag with auto key off",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 10.33129999996163,
+   "step_p95_ms": 21.497215011913795,
+   "step_worst_ms": 23.974300012923777,
+   "rounds_median": 1.0,
+   "rounds_max": 1,
+   "miss_mm": 21.467167357900937,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 3.8283999892883003,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 14,
+    "changes_besides_controls": [],
+    "controls_written": 25,
+    "overridden": [],
+    "flipped": []
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null
+  },
+  {
+   "label": "s11 drag with auto key on",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 14.925249997759238,
+   "step_p95_ms": 24.683509999886155,
+   "step_worst_ms": 24.881499994080514,
+   "rounds_median": 1.0,
+   "rounds_max": 1,
+   "miss_mm": 26.742399994048856,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 3.5346999939065427,
+    "keyed_channels": 72,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 14,
+    "changes_besides_controls": [
+     [
+      "action",
+      "None -> PLAIN ARMATURE AAction"
+     ],
+     [
+      "nfcurves",
+      "0 -> 240"
+     ],
+     [
+      "nkeys",
+      "0 -> 240"
+     ]
+    ],
+    "controls_written": 25,
+    "overridden": [],
+    "flipped": []
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null
+  },
+  {
+   "label": "s12 drag before reset",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 17.600599996512756,
+   "step_p95_ms": 23.563519997696858,
+   "step_worst_ms": 23.668299982091412,
+   "rounds_median": 1.0,
+   "rounds_max": 1,
+   "miss_mm": 68.90174497642617,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 3.5145000147167593,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 14,
+    "changes_besides_controls": [],
+    "controls_written": 25,
+    "overridden": [],
+    "flipped": []
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null
+  },
+  {
+   "label": "burst: 80 mouse moves sent at once, nothing pinned (reachable target)",
+   "started": true,
+   "n_moves": 2,
+   "events": 80,
+   "solved": 2,
+   "step_median_ms": 63.03245000890456,
+   "step_p95_ms": 118.75959500903264,
+   "step_worst_ms": 124.95150000904687,
+   "rounds_median": 1.0,
+   "rounds_max": 1,
+   "miss_mm": 17.96526602929953,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 3.5134000063408166,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 2,
+    "changes_besides_controls": [],
+    "controls_written": 25,
+    "overridden": [],
+    "flipped": []
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null
+  }
+ ]
+}

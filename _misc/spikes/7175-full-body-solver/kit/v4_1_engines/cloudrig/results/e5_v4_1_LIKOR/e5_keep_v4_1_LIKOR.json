@@ -1,0 +1,21 @@
+{
+ "rig_vs_puppet_after_release_mm": 4.573558194750415,
+ "puppet_rest_of_body_moved_mm": 117.35233873193197,
+ "frame5": {
+  "dragged_arm_mm": 26.332258224487305,
+  "rest_of_body_mm": 47.085113525390625,
+  "hand_joint_mm": 26.332258224487305
+ },
+ "frame11": {
+  "dragged_arm_mm": 108.08200073242188,
+  "rest_of_body_mm": 115.55938720703125,
+  "hand_joint_mm": 108.08200073242188
+ },
+ "frame16": {
+  "dragged_arm_mm": 68.42140197753906,
+  "rest_of_body_mm": 61.72432327270508,
+  "hand_joint_mm": 68.0501937866211
+ },
+ "drag_length_mm": 107.27999657369772,
+ "hand_miss_frame11_mm": 2.2770741429125727
+}

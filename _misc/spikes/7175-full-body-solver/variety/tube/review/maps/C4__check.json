@@ -1,0 +1,180 @@
+{
+ "format": 2,
+ "engine": "plain",
+ "subject": "C4",
+ "note": "generated from the bones only (V5: translate.rotates, size.scale_m)",
+ "armature": "PLAIN ARMATURE C4",
+ "meshes": [
+  "PLAIN MESH C4"
+ ],
+ "joints": {
+  "root1": {
+   "parent": null,
+   "bone": "root1",
+   "end": "head",
+   "kind": "ball"
+  },
+  "A1": {
+   "parent": "root1",
+   "bone": "A1",
+   "end": "head",
+   "kind": "ball"
+  },
+  "A2": {
+   "parent": "A1",
+   "bone": "A2",
+   "end": "head",
+   "kind": "ball"
+  },
+  "A3": {
+   "parent": "A2",
+   "bone": "A3",
+   "end": "head",
+   "kind": "ball"
+  },
+  "B1": {
+   "parent": "root1",
+   "bone": "B1",
+   "end": "head",
+   "kind": "ball"
+  },
+  "B2": {
+   "parent": "B1",
+   "bone": "B2",
+   "end": "head",
+   "kind": "ball"
+  },
+  "B3": {
+   "parent": "B2",
+   "bone": "B3",
+   "end": "head",
+   "kind": "ball"
+  },
+  "A3.tip": {
+   "parent": "A3",
+   "bone": "A3",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "B3.tip": {
+   "parent": "B3",
+   "bone": "B3",
+   "end": "tail",
+   "kind": "tip"
+  }
+ },
+ "frame": {
+  "up": [
+   0,
+   0,
+   1.0
+  ],
+  "forward": [
+   0,
+   -1.0,
+   0
+  ]
+ },
+ "size": {
+  "root": "root1",
+  "ground": [
+   "B3.tip"
+  ],
+  "ratio": 0.925,
+  "normalise": {
+   "height_m": 1.75,
+   "accept": [
+    0.0,
+    1000000000.0
+   ]
+  },
+  "scale_m": 0.7110622787475587
+ },
+ "mesh_follow": {
+  "root1": "root1",
+  "A1": "A1",
+  "A2": "A2",
+  "A3": "A3",
+  "B1": "B1",
+  "B2": "B2",
+  "B3": "B3"
+ },
+ "fk": {
+  "A1": {
+   "control": "A1",
+   "gain": 1.0
+  },
+  "A2": {
+   "control": "A2",
+   "gain": 1.0
+  },
+  "A3": {
+   "control": "A3",
+   "gain": 1.0
+  },
+  "B1": {
+   "control": "B1",
+   "gain": 1.0
+  },
+  "B2": {
+   "control": "B2",
+   "gain": 1.0
+  },
+  "B3": {
+   "control": "B3",
+   "gain": 1.0
+  }
+ },
+ "limbs": {},
+ "pins": {
+  "default": [],
+  "parts": {
+   "pin:A3": [
+    "A2",
+    "A3",
+    "A3.tip"
+   ],
+   "pin:B3": [
+    "B2",
+    "B3",
+    "B3.tip"
+   ]
+  },
+  "orient": []
+ },
+ "solver": {},
+ "scenarios": {
+  "reach": {
+   "joint": "A3.tip",
+   "pins": [],
+   "fwd": 0.15,
+   "up": -0.1,
+   "inward": 0.0
+  },
+  "crouch": {
+   "joint": "A3",
+   "pins": [],
+   "fwd": 0.1,
+   "up": -0.05,
+   "inward": 0.0
+  },
+  "step": {
+   "joint": "A3.tip",
+   "pins": [],
+   "fwd": -0.1,
+   "up": -0.2,
+   "inward": 0.0
+  }
+ },
+ "roles": {},
+ "translate": {
+  "control": "root1",
+  "anchor": "root1",
+  "rotates": true
+ },
+ "_frame_info": {
+  "ext_z": 0.7803300619125366,
+  "diag": 1.316781997680664,
+  "rule": "up=+Z"
+ }
+}

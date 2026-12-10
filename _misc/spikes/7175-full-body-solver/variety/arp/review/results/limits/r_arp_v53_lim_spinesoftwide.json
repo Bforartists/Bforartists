@@ -1,0 +1,121 @@
+{
+ "kind": "arp",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "tag": "lim_spinesoftwide",
+  "map": "<work>/variety/arp/review/maps/arp_light_fk__spinesoftwide.json"
+ },
+ "tuning": {
+  "PUPPET_CODE": "<work>/kit/v5_3/code"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "limits": [
+  {
+   "case": "L1 crouch 450 | feet",
+   "map": "arp_light_fk__spinesoftwide.json",
+   "miss_mm": 207.1,
+   "asked_mm": 452.8,
+   "slip": 1.44,
+   "at_limits": [],
+   "pops": 1
+  },
+  {
+   "case": "L2 chest toe-touch | feet+hips",
+   "map": "arp_light_fk__spinesoftwide.json",
+   "miss_mm": 459.7,
+   "asked_mm": 461.0,
+   "slip": 1.08,
+   "at_limits": [],
+   "pops": 0
+  },
+  {
+   "case": "L3 chest back-bend | feet+hips",
+   "map": "arp_light_fk__spinesoftwide.json",
+   "miss_mm": 204.7,
+   "asked_mm": 206.2,
+   "slip": 1.09,
+   "at_limits": [],
+   "pops": 0
+  },
+  {
+   "case": "L4 chest side-bend | feet+hips",
+   "map": "arp_light_fk__spinesoftwide.json",
+   "miss_mm": 253.5,
+   "asked_mm": 255.0,
+   "slip": 1.09,
+   "at_limits": [],
+   "pops": 0
+  },
+  {
+   "case": "L5 head down | feet+hips+chest",
+   "map": "arp_light_fk__spinesoftwide.json",
+   "miss_mm": 111.4,
+   "asked_mm": 250.0,
+   "slip": 0.58,
+   "at_limits": [],
+   "pops": 5
+  },
+  {
+   "case": "L6 head back | feet+hips+chest",
+   "map": "arp_light_fk__spinesoftwide.json",
+   "miss_mm": 5.3,
+   "asked_mm": 153.0,
+   "slip": 0.03,
+   "at_limits": [],
+   "pops": 0
+  },
+  {
+   "case": "L7 hand high overhead | hips",
+   "map": "arp_light_fk__spinesoftwide.json",
+   "miss_mm": 1.2,
+   "asked_mm": 944.7,
+   "slip": 0.01,
+   "at_limits": [
+    [
+     "clav_R",
+     "box-z",
+     -22.9
+    ]
+   ],
+   "pops": 2
+  },
+  {
+   "case": "L8 hand far across | hips",
+   "map": "arp_light_fk__spinesoftwide.json",
+   "miss_mm": 0.5,
+   "asked_mm": 1220.5,
+   "slip": 0.0,
+   "at_limits": [
+    [
+     "clav_R",
+     "box+x",
+     22.9
+    ]
+   ],
+   "pops": 3
+  },
+  {
+   "case": "L9 wrist bend up | feet+elbow",
+   "map": "arp_light_fk__spinesoftwide.json",
+   "miss_mm": 1.3,
+   "asked_mm": 143.2,
+   "slip": 0.01,
+   "at_limits": [],
+   "pops": 2
+  },
+  {
+   "case": "L10 toes point (foot down-back) | hips",
+   "map": "arp_light_fk__spinesoftwide.json",
+   "miss_mm": 0.3,
+   "asked_mm": 107.7,
+   "slip": 0.0,
+   "at_limits": [],
+   "pops": 0
+  }
+ ],
+ "seconds": {
+  "limits": 6.6
+ }
+}

@@ -1,0 +1,121 @@
+{
+ "rows": [
+  {
+   "edit": "no edit",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 0.0,
+   "mesh_moved_mm": 0.0
+  },
+  {
+   "edit": "unwritten body control #0 moved 0.2 m forward",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 0.0,
+   "mesh_moved_mm": 0.0
+  },
+  {
+   "edit": "unwritten body control #0 turned 30 deg about its axis nearest to up",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 0.0,
+   "mesh_moved_mm": 0.0
+  },
+  {
+   "edit": "unwritten body control #1 moved 0.2 m forward",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 0.0,
+   "mesh_moved_mm": 0.0
+  },
+  {
+   "edit": "unwritten body control #1 turned 30 deg about its axis nearest to up",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 0.0,
+   "mesh_moved_mm": 0.0
+  },
+  {
+   "edit": "unwritten body control #2 moved 0.2 m forward",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 0.0,
+   "mesh_moved_mm": 0.0
+  },
+  {
+   "edit": "unwritten body control #2 turned 30 deg about its axis nearest to up",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 0.0,
+   "mesh_moved_mm": 0.0
+  },
+  {
+   "edit": "armature object moved 0.3 m",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 0.0,
+   "mesh_moved_mm": 0.0
+  },
+  {
+   "edit": "armature object turned 30 deg about up",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 0.0,
+   "mesh_moved_mm": 0.0
+  }
+ ],
+ "worst_rig_mm": 0.0,
+ "worst_mesh_mm": 0.0,
+ "n_edits": 9,
+ "edits_where_remembered_pose_was_still_used": [
+  "unwritten body control #1 moved 0.2 m forward",
+  "unwritten body control #1 turned 30 deg about its axis nearest to up"
+ ],
+ "outer_controls": [
+  "root",
+  "CHST-Spine",
+  "HIP-Spine"
+ ],
+ "outer_controls_found": [
+  [
+   "root",
+   "move"
+  ],
+  [
+   "root",
+   "turn"
+  ],
+  [
+   "CHST-Spine",
+   "move"
+  ],
+  [
+   "CHST-Spine",
+   "turn"
+  ],
+  [
+   "HIP-Spine",
+   "move"
+  ],
+  [
+   "HIP-Spine",
+   "turn"
+  ],
+  [
+   "ROLL-M-Foot.L",
+   "turn"
+  ],
+  [
+   "ROLL-M-Foot.R",
+   "turn"
+  ]
+ ],
+ "properties_tried": [],
+ "unwritten_controls_tried": [],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rig_copy.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/kit/v4_1/code",
+  "puppet_py_sha256": "e52bbbcf2d1574c9c624b550f8ebc72486aacbbc39307dfe9d01fd2d73a47e54",
+  "rig_tests_py_sha256": "b5e3ae0822b93ac729c743cebb698a5ba90f06671d56a68a940067aac378f674",
+  "map": "cloudrig__biped_light__T.json",
+  "map_sha256": "69706fafbcf306d6ae9f4875714144de1958b091fbf24f276014c99bac05d308",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

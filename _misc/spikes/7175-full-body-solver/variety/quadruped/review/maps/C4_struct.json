@@ -1,0 +1,149 @@
+{
+ "tag": "C4",
+ "guesses": [
+  {
+   "item": "root",
+   "what": "root1 (biggest of 1 deform roots)",
+   "certain": true
+  },
+  {
+   "item": "twist halves",
+   "what": "0 merged: []",
+   "certain": false,
+   "note": "rule R1: a zero-bend joint (< 0.2 deg) between two bent joints, equal halves, connected"
+  },
+  {
+   "item": "chest",
+   "what": "none (no path joint with 2 limb branches): stages left to the kit",
+   "certain": false,
+   "note": "rule R4: most limb branches, ties to the head end"
+  },
+  {
+   "item": "hind carrier",
+   "what": "None",
+   "certain": false,
+   "note": "the path joint nearest the root where >= 2 limbs branch; the kit v5_3 has no slot for it (one carrier: the chest)"
+  },
+  {
+   "item": "marker bones folded",
+   "what": "{}",
+   "certain": false,
+   "note": "rule R3: single leaf bones hanging from the trunk path; their vertices follow the parent joint"
+  },
+  {
+   "item": "branches",
+   "what": [],
+   "certain": false,
+   "note": "rule R6: paired = limb, midline = tail"
+  },
+  {
+   "item": "joint classes",
+   "what": {},
+   "certain": false,
+   "note": "rules R7, R8"
+  },
+  {
+   "item": "pins",
+   "what": "ground plane z=0 band 0.032 m, lowest vertex 1.000 m (NOT on the ground: no default pins); default pins []",
+   "certain": false
+  },
+  {
+   "item": "size",
+   "what": "longest dimension 1.061 m, height 0.780 m -> K 1.000, scale_m 0.742",
+   "certain": false
+  }
+ ],
+ "auto2": {
+  "N": 9,
+  "dof": 24,
+  "K": 1.0,
+  "height": 0.7803,
+  "scale": 0.7425,
+  "root": "root1",
+  "top": "A3",
+  "g4": [
+   "root1"
+  ],
+  "g3": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "g2": [],
+  "trunk": [
+   "A1",
+   "A2",
+   "A3",
+   "root1"
+  ],
+  "limbs": [
+   [
+    "B1",
+    "B2",
+    "B3",
+    0.5
+   ]
+  ],
+  "arm_roots": [],
+  "hinge": [],
+  "limited": [],
+  "default_pins": [],
+  "hinge_range_deg": {}
+ },
+ "auto1": {
+  "N": 9,
+  "dof": 24,
+  "K": 1.0,
+  "height": 0.7803,
+  "scale": 0.7111,
+  "root": "root1",
+  "top": "A3",
+  "g4": [
+   "root1"
+  ],
+  "g3": [
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "g2": [],
+  "trunk": [
+   "A1",
+   "A2",
+   "A3",
+   "root1"
+  ],
+  "limbs": [
+   [
+    "B1",
+    "B2",
+    "B3",
+    0.5
+   ]
+  ],
+  "arm_roots": [],
+  "hinge": [],
+  "limited": [],
+  "default_pins": [],
+  "hinge_range_deg": {}
+ },
+ "auto2_extra": {
+  "path": [
+   "root1",
+   "A1",
+   "A2",
+   "A3"
+  ],
+  "chest": null,
+  "hind_carrier": null,
+  "neck": [],
+  "head": null,
+  "merged": {},
+  "folded": {},
+  "classes": {},
+  "branches": [],
+  "K": 1.0,
+  "longest": 1.0606601238250732,
+  "height": 0.7803300619125366
+ }
+}

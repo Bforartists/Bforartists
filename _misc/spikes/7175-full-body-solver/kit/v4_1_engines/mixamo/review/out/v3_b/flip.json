@@ -1,0 +1,1082 @@
+{
+ "version": "v3",
+ "code": "<work>/kit/v4_1_engines/mixamo/review/frozen/v3",
+ "map": "mixamo_best.json",
+ "rows": [
+  {
+   "case": "flip|IK pose dragged in FK|hand|111.2mm|n20|fk|fNone",
+   "scale": 1.0,
+   "n": 20,
+   "mode": "fk",
+   "frame": 1,
+   "clamp_deg": 0.019372826783395917,
+   "clamp_joint": "farm_R",
+   "role": "hand",
+   "disp_mm": 111.23999565819797,
+   "from_memory": false,
+   "updates": 2,
+   "settled": true,
+   "miss_mm": 0.06225140769938355,
+   "moved_mm": 111.23277475235986,
+   "skel_miss_mm": 0.038995259166619646,
+   "pinned_mm": 0.06449321893530419,
+   "pinned_deg": 0.017671013231960835,
+   "flipped": [
+    "Ctrl_Hand_IK_Left",
+    "Ctrl_Foot_IK_Left",
+    "Ctrl_Hand_IK_Right",
+    "Ctrl_Foot_IK_Right"
+   ],
+   "key_calls": 0,
+   "written": null,
+   "at_frame": {
+    "mesh_mm": 121.97311675931815,
+    "joints_mm": 111.23277475235986,
+    "feet_mm": 0.0644932189353042,
+    "legs_mm": 0.38333856469435446,
+    "feet_turn_deg": 0.017671013231960835,
+    "body_turn_deg": 0.0,
+    "body_move_mm": 0.38437873125076294,
+    "hfree_move_mm": 0.3833463191986084,
+    "hfree_turn_deg": 0.0,
+    "poles_mm": {
+     "arm_L": 0.3870673179626465,
+     "leg_L": 0.0,
+     "arm_R": 0.3870673179626465,
+     "leg_R": 0.0
+    },
+    "iktargets_mm": {
+     "arm_L": 0.0,
+     "leg_L": 0.0,
+     "arm_R": 0.0,
+     "leg_R": 0.0
+    },
+    "iktargets_deg": {
+     "arm_L": 0.0,
+     "leg_L": 0.0,
+     "arm_R": 0.0,
+     "leg_R": 0.0
+    },
+    "mech_mm": {
+     "Foot_IK_target_Left": 0.0,
+     "Foot_IK_target_Right": 0.0
+    },
+    "fk_loc_change_mm": 0.0,
+    "fk_loc_change_ctl": "Ctrl_Hips_Free",
+    "chan_changed": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right",
+     "Ctrl_Foot_FK_Left",
+     "Ctrl_Foot_FK_Right",
+     "Ctrl_ForeArm_FK_Left",
+     "Ctrl_ForeArm_FK_Right",
+     "Ctrl_Hand_FK_Left",
+     "Ctrl_Hand_FK_Right",
+     "Ctrl_Hips",
+     "Ctrl_Hips_Free",
+     "Ctrl_Leg_FK_Left",
+     "Ctrl_Leg_FK_Right",
+     "Ctrl_Shoulder_Right",
+     "Ctrl_Spine",
+     "Ctrl_Spine1",
+     "Ctrl_Spine2",
+     "Ctrl_Toe_FK_Left",
+     "Ctrl_Toe_FK_Right",
+     "Ctrl_UpLeg_FK_Left",
+     "Ctrl_UpLeg_FK_Right"
+    ],
+    "props_changed": [
+     "Ctrl_Foot_IK_Left[ik_fk_switch]",
+     "Ctrl_Foot_IK_Right[ik_fk_switch]",
+     "Ctrl_Hand_IK_Left[ik_fk_switch]",
+     "Ctrl_Hand_IK_Right[ik_fk_switch]"
+    ],
+    "unwritten_chan_max": 0.0,
+    "unwritten_chan_ctl": []
+   },
+   "keys": {
+    "new_curves": 0,
+    "keys_added": 0,
+    "other_key_change": 0.0
+   },
+   "nkeys_before": 0,
+   "nkeys_after": 0
+  },
+  {
+   "case": "flip|IK pose dragged in FK|hips|92.7mm|n20|fk|fNone",
+   "scale": 1.0,
+   "n": 20,
+   "mode": "fk",
+   "frame": 1,
+   "clamp_deg": 0.019372826783395917,
+   "clamp_joint": "farm_R",
+   "role": "hips",
+   "disp_mm": 92.69999638199806,
+   "from_memory": false,
+   "updates": 2,
+   "settled": true,
+   "miss_mm": 0.5046414572295357,
+   "moved_mm": 92.19653053557003,
+   "skel_miss_mm": 0.5044262065128438,
+   "pinned_mm": 0.06437301678858973,
+   "pinned_deg": 0.017671043921940705,
+   "flipped": [
+    "Ctrl_Hand_IK_Left",
+    "Ctrl_Foot_IK_Left",
+    "Ctrl_Hand_IK_Right",
+    "Ctrl_Foot_IK_Right"
+   ],
+   "key_calls": 0,
+   "written": null,
+   "at_frame": {
+    "mesh_mm": 111.85278661148436,
+    "joints_mm": 102.8599268903988,
+    "feet_mm": 0.06437301678858973,
+    "legs_mm": 102.8599268903988,
+    "feet_turn_deg": 0.017671043921940705,
+    "body_turn_deg": 0.0,
+    "body_move_mm": 92.19659423828125,
+    "hfree_move_mm": 92.196533203125,
+    "hfree_turn_deg": 0.0,
+    "poles_mm": {
+     "arm_L": 92.19670867919922,
+     "leg_L": 0.0,
+     "arm_R": 92.19670867919922,
+     "leg_R": 0.0
+    },
+    "iktargets_mm": {
+     "arm_L": 0.0,
+     "leg_L": 0.0,
+     "arm_R": 0.0,
+     "leg_R": 0.0
+    },
+    "iktargets_deg": {
+     "arm_L": 0.0,
+     "leg_L": 0.0,
+     "arm_R": 0.0,
+     "leg_R": 0.0
+    },
+    "mech_mm": {
+     "Foot_IK_target_Left": 0.0,
+     "Foot_IK_target_Right": 0.0
+    },
+    "fk_loc_change_mm": 0.0,
+    "fk_loc_change_ctl": "Ctrl_Hips_Free",
+    "chan_changed": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right",
+     "Ctrl_Foot_FK_Left",
+     "Ctrl_Foot_FK_Right",
+     "Ctrl_ForeArm_FK_Left",
+     "Ctrl_ForeArm_FK_Right",
+     "Ctrl_Hand_FK_Left",
+     "Ctrl_Hand_FK_Right",
+     "Ctrl_Hips",
+     "Ctrl_Hips_Free",
+     "Ctrl_Leg_FK_Left",
+     "Ctrl_Leg_FK_Right",
+     "Ctrl_Spine",
+     "Ctrl_Toe_FK_Left",
+     "Ctrl_Toe_FK_Right",
+     "Ctrl_UpLeg_FK_Left",
+     "Ctrl_UpLeg_FK_Right"
+    ],
+    "props_changed": [
+     "Ctrl_Foot_IK_Left[ik_fk_switch]",
+     "Ctrl_Foot_IK_Right[ik_fk_switch]",
+     "Ctrl_Hand_IK_Left[ik_fk_switch]",
+     "Ctrl_Hand_IK_Right[ik_fk_switch]"
+    ],
+    "unwritten_chan_max": 0.0,
+    "unwritten_chan_ctl": []
+   },
+   "keys": {
+    "new_curves": 0,
+    "keys_added": 0,
+    "other_key_change": 0.0
+   },
+   "nkeys_before": 0,
+   "nkeys_after": 0
+  },
+  {
+   "case": "flip|IK pose dragged in FK|hand|1mm|n1|fk|fNone",
+   "scale": 0.008989572447239698,
+   "n": 1,
+   "mode": "fk",
+   "frame": 1,
+   "clamp_deg": 0.019372826783395917,
+   "clamp_joint": "farm_R",
+   "role": "hand",
+   "disp_mm": 1.0,
+   "from_memory": false,
+   "updates": 2,
+   "settled": true,
+   "miss_mm": 0.06978693713845333,
+   "moved_mm": 1.0355849238781718,
+   "skel_miss_mm": 0.00041260983556727903,
+   "pinned_mm": 0.06496760385916522,
+   "pinned_deg": 0.017671029401956872,
+   "flipped": [
+    "Ctrl_Hand_IK_Left",
+    "Ctrl_Foot_IK_Left",
+    "Ctrl_Hand_IK_Right",
+    "Ctrl_Foot_IK_Right"
+   ],
+   "key_calls": 0,
+   "written": null,
+   "at_frame": {
+    "mesh_mm": 1.138289605579406,
+    "joints_mm": 1.0355849238781718,
+    "feet_mm": 0.06496760385916522,
+    "legs_mm": 0.0942650634339281,
+    "feet_turn_deg": 0.017671029401956872,
+    "body_turn_deg": 0.0,
+    "body_move_mm": 0.0020707997027784586,
+    "hfree_move_mm": 0.0019983118399977684,
+    "hfree_turn_deg": 0.0,
+    "poles_mm": {
+     "arm_L": 0.004291534423828125,
+     "leg_L": 0.0,
+     "arm_R": 0.004291534423828125,
+     "leg_R": 0.0
+    },
+    "iktargets_mm": {
+     "arm_L": 0.0,
+     "leg_L": 0.0,
+     "arm_R": 0.0,
+     "leg_R": 0.0
+    },
+    "iktargets_deg": {
+     "arm_L": 0.0,
+     "leg_L": 0.0,
+     "arm_R": 0.0,
+     "leg_R": 0.0
+    },
+    "mech_mm": {
+     "Foot_IK_target_Left": 0.0,
+     "Foot_IK_target_Right": 0.0
+    },
+    "fk_loc_change_mm": 0.0,
+    "fk_loc_change_ctl": "Ctrl_Hips_Free",
+    "chan_changed": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right",
+     "Ctrl_Foot_FK_Left",
+     "Ctrl_Foot_FK_Right",
+     "Ctrl_ForeArm_FK_Left",
+     "Ctrl_ForeArm_FK_Right",
+     "Ctrl_Hand_FK_Left",
+     "Ctrl_Hand_FK_Right",
+     "Ctrl_Hips",
+     "Ctrl_Hips_Free",
+     "Ctrl_Leg_FK_Left",
+     "Ctrl_Leg_FK_Right",
+     "Ctrl_Shoulder_Right",
+     "Ctrl_Spine",
+     "Ctrl_Spine1",
+     "Ctrl_Spine2",
+     "Ctrl_Toe_FK_Left",
+     "Ctrl_Toe_FK_Right",
+     "Ctrl_UpLeg_FK_Left",
+     "Ctrl_UpLeg_FK_Right"
+    ],
+    "props_changed": [
+     "Ctrl_Foot_IK_Left[ik_fk_switch]",
+     "Ctrl_Foot_IK_Right[ik_fk_switch]",
+     "Ctrl_Hand_IK_Left[ik_fk_switch]",
+     "Ctrl_Hand_IK_Right[ik_fk_switch]"
+    ],
+    "unwritten_chan_max": 0.0,
+    "unwritten_chan_ctl": []
+   },
+   "keys": {
+    "new_curves": 0,
+    "keys_added": 0,
+    "other_key_change": 0.0
+   },
+   "nkeys_before": 0,
+   "nkeys_after": 0
+  },
+  {
+   "case": "flip|FK pose dragged in IK|hand|111.2mm|n20|ik|fNone",
+   "scale": 1.0,
+   "n": 20,
+   "mode": "ik",
+   "frame": 1,
+   "clamp_deg": 0.018880835983448217,
+   "clamp_joint": "farm_R",
+   "role": "hand",
+   "disp_mm": 111.23999565819797,
+   "from_memory": false,
+   "updates": 2,
+   "settled": true,
+   "miss_mm": 0.11127801528660206,
+   "moved_mm": 111.14885254805141,
+   "skel_miss_mm": 0.11685235563839247,
+   "pinned_mm": 0.061091475282105207,
+   "pinned_deg": 0.017060112368759726,
+   "flipped": [
+    "Ctrl_Hand_IK_Left",
+    "Ctrl_Foot_IK_Left",
+    "Ctrl_Hand_IK_Right",
+    "Ctrl_Foot_IK_Right"
+   ],
+   "key_calls": 0,
+   "written": null,
+   "at_frame": {
+    "mesh_mm": 149.21926443851012,
+    "joints_mm": 142.82844210112327,
+    "feet_mm": 0.061091475282105207,
+    "legs_mm": 1.1182627304542951,
+    "feet_turn_deg": 0.017060112368759726,
+    "body_turn_deg": 0.0,
+    "body_move_mm": 1.118329644203186,
+    "hfree_move_mm": 1.1185423135757446,
+    "hfree_turn_deg": 0.0,
+    "poles_mm": {
+     "arm_L": 130.36988830566406,
+     "leg_L": 157.96224975585938,
+     "arm_R": 465.27484130859375,
+     "leg_R": 0.8428630828857422
+    },
+    "iktargets_mm": {
+     "arm_L": 108.46757507324219,
+     "leg_L": 63.849212646484375,
+     "arm_R": 553.349853515625,
+     "leg_R": 0.0023888377472758293
+    },
+    "iktargets_deg": {
+     "arm_L": 15.205445857381076,
+     "leg_L": 14.999976613717926,
+     "arm_R": 85.4772197110817,
+     "leg_R": 0.0
+    },
+    "mech_mm": {
+     "Foot_IK_target_Left": 63.8468132019043,
+     "Foot_IK_target_Right": 0.004498972557485104
+    },
+    "fk_loc_change_mm": 0.0,
+    "fk_loc_change_ctl": "Ctrl_Hips_Free",
+    "chan_changed": [
+     "Ctrl_ArmPole_IK_Left",
+     "Ctrl_ArmPole_IK_Right",
+     "Ctrl_Foot_IK_Left",
+     "Ctrl_Foot_IK_Right",
+     "Ctrl_Hand_IK_Left",
+     "Ctrl_Hand_IK_Right",
+     "Ctrl_Hips",
+     "Ctrl_Hips_Free",
+     "Ctrl_LegPole_IK_Left",
+     "Ctrl_LegPole_IK_Right",
+     "Ctrl_Shoulder_Right",
+     "Ctrl_Spine",
+     "Ctrl_Spine1",
+     "Ctrl_Spine2",
+     "Ctrl_Toe_IK_Left",
+     "Ctrl_Toe_IK_Right"
+    ],
+    "props_changed": [
+     "Ctrl_Foot_IK_Left[ik_fk_switch]",
+     "Ctrl_Foot_IK_Right[ik_fk_switch]",
+     "Ctrl_Hand_IK_Left[ik_fk_switch]",
+     "Ctrl_Hand_IK_Right[ik_fk_switch]"
+    ],
+    "unwritten_chan_max": 0.0,
+    "unwritten_chan_ctl": []
+   },
+   "keys": {
+    "new_curves": 0,
+    "keys_added": 0,
+    "other_key_change": 0.0
+   },
+   "nkeys_before": 0,
+   "nkeys_after": 0
+  },
+  {
+   "case": "flip|FK pose dragged in IK|hips|92.7mm|n20|ik|fNone",
+   "scale": 1.0,
+   "n": 20,
+   "mode": "ik",
+   "frame": 1,
+   "clamp_deg": 0.018880835983448217,
+   "clamp_joint": "farm_R",
+   "role": "hips",
+   "disp_mm": 92.69999638199806,
+   "from_memory": false,
+   "updates": 2,
+   "settled": true,
+   "miss_mm": 0.9715550032107925,
+   "moved_mm": 91.72844894711847,
+   "skel_miss_mm": 0.971568180656791,
+   "pinned_mm": 0.06266602863364329,
+   "pinned_deg": 0.021519604006684585,
+   "flipped": [
+    "Ctrl_Hand_IK_Left",
+    "Ctrl_Foot_IK_Left",
+    "Ctrl_Hand_IK_Right",
+    "Ctrl_Foot_IK_Right"
+   ],
+   "key_calls": 0,
+   "written": null,
+   "at_frame": {
+    "mesh_mm": 188.38799071817988,
+    "joints_mm": 178.8097052784176,
+    "feet_mm": 0.06266602863364329,
+    "legs_mm": 178.8097052784176,
+    "feet_turn_deg": 0.021519604006684585,
+    "body_turn_deg": 0.0,
+    "body_move_mm": 91.7283706665039,
+    "hfree_move_mm": 91.72838592529297,
+    "hfree_turn_deg": 0.0,
+    "poles_mm": {
+     "arm_L": 91.59493255615234,
+     "leg_L": 235.0453338623047,
+     "arm_R": 372.56591796875,
+     "leg_R": 179.27056884765625
+    },
+    "iktargets_mm": {
+     "arm_L": 91.74334716796875,
+     "leg_L": 63.847965240478516,
+     "arm_R": 461.2412109375,
+     "leg_R": 0.004089792259037495
+    },
+    "iktargets_deg": {
+     "arm_L": 0.0,
+     "leg_L": 14.999976613717926,
+     "arm_R": 85.477315632417,
+     "leg_R": 0.0
+    },
+    "mech_mm": {
+     "Foot_IK_target_Left": 63.847816467285156,
+     "Foot_IK_target_Right": 0.005637288559228182
+    },
+    "fk_loc_change_mm": 0.0,
+    "fk_loc_change_ctl": "Ctrl_Hips_Free",
+    "chan_changed": [
+     "Ctrl_ArmPole_IK_Left",
+     "Ctrl_ArmPole_IK_Right",
+     "Ctrl_Foot_IK_Left",
+     "Ctrl_Foot_IK_Right",
+     "Ctrl_Hand_IK_Left",
+     "Ctrl_Hand_IK_Right",
+     "Ctrl_Hips",
+     "Ctrl_Hips_Free",
+     "Ctrl_LegPole_IK_Left",
+     "Ctrl_LegPole_IK_Right",
+     "Ctrl_Spine",
+     "Ctrl_Toe_IK_Left",
+     "Ctrl_Toe_IK_Right"
+    ],
+    "props_changed": [
+     "Ctrl_Foot_IK_Left[ik_fk_switch]",
+     "Ctrl_Foot_IK_Right[ik_fk_switch]",
+     "Ctrl_Hand_IK_Left[ik_fk_switch]",
+     "Ctrl_Hand_IK_Right[ik_fk_switch]"
+    ],
+    "unwritten_chan_max": 0.0,
+    "unwritten_chan_ctl": []
+   },
+   "keys": {
+    "new_curves": 0,
+    "keys_added": 0,
+    "other_key_change": 0.0
+   },
+   "nkeys_before": 0,
+   "nkeys_after": 0
+  },
+  {
+   "case": "flip|FK pose dragged in IK|hand|1mm|n1|ik|fNone",
+   "scale": 0.008989572447239698,
+   "n": 1,
+   "mode": "ik",
+   "frame": 1,
+   "clamp_deg": 0.018880835983448217,
+   "clamp_joint": "farm_R",
+   "role": "hand",
+   "disp_mm": 1.0,
+   "from_memory": false,
+   "updates": 5,
+   "settled": true,
+   "miss_mm": 0.06150671674597431,
+   "moved_mm": 1.00514369018743,
+   "skel_miss_mm": 0.0009354868986770432,
+   "pinned_mm": 0.06108957252627256,
+   "pinned_deg": 0.01705034399002535,
+   "flipped": [
+    "Ctrl_Hand_IK_Left",
+    "Ctrl_Foot_IK_Left",
+    "Ctrl_Hand_IK_Right",
+    "Ctrl_Foot_IK_Right"
+   ],
+   "key_calls": 0,
+   "written": null,
+   "at_frame": {
+    "mesh_mm": 1.315556220640336,
+    "joints_mm": 1.154278684083972,
+    "feet_mm": 0.06108957252627256,
+    "legs_mm": 0.0975442000755347,
+    "feet_turn_deg": 0.01705034399002535,
+    "body_turn_deg": 0.0,
+    "body_move_mm": 0.009784892201423645,
+    "hfree_move_mm": 0.009836752898991108,
+    "hfree_turn_deg": 0.0,
+    "poles_mm": {
+     "arm_L": 1.208451747894287,
+     "leg_L": 157.95303344726562,
+     "arm_R": 350.5304870605469,
+     "leg_R": 0.04711621627211571
+    },
+    "iktargets_mm": {
+     "arm_L": 0.9569429755210876,
+     "leg_L": 63.849212646484375,
+     "arm_R": 460.102294921875,
+     "leg_R": 0.00286111026071012
+    },
+    "iktargets_deg": {
+     "arm_L": 0.1370561110185936,
+     "leg_L": 14.999976613717926,
+     "arm_R": 85.47722656260608,
+     "leg_R": 0.0
+    },
+    "mech_mm": {
+     "Foot_IK_target_Left": 63.8468132019043,
+     "Foot_IK_target_Right": 0.004768656566739082
+    },
+    "fk_loc_change_mm": 0.0,
+    "fk_loc_change_ctl": "Ctrl_Hips_Free",
+    "chan_changed": [
+     "Ctrl_ArmPole_IK_Left",
+     "Ctrl_ArmPole_IK_Right",
+     "Ctrl_Foot_IK_Left",
+     "Ctrl_Foot_IK_Right",
+     "Ctrl_Hand_IK_Left",
+     "Ctrl_Hand_IK_Right",
+     "Ctrl_Hips",
+     "Ctrl_Hips_Free",
+     "Ctrl_LegPole_IK_Left",
+     "Ctrl_LegPole_IK_Right",
+     "Ctrl_Shoulder_Right",
+     "Ctrl_Spine",
+     "Ctrl_Spine1",
+     "Ctrl_Spine2",
+     "Ctrl_Toe_IK_Left",
+     "Ctrl_Toe_IK_Right"
+    ],
+    "props_changed": [
+     "Ctrl_Foot_IK_Left[ik_fk_switch]",
+     "Ctrl_Foot_IK_Right[ik_fk_switch]",
+     "Ctrl_Hand_IK_Left[ik_fk_switch]",
+     "Ctrl_Hand_IK_Right[ik_fk_switch]"
+    ],
+    "unwritten_chan_max": 0.0,
+    "unwritten_chan_ctl": []
+   },
+   "keys": {
+    "new_curves": 0,
+    "keys_added": 0,
+    "other_key_change": 0.0
+   },
+   "nkeys_before": 0,
+   "nkeys_after": 0
+  },
+  {
+   "case": "flip|IK pose dragged in keep (ref)|hand|111.2mm|n20|keep|fNone",
+   "scale": 1.0,
+   "n": 20,
+   "mode": "keep",
+   "frame": 1,
+   "clamp_deg": 0.019372826783395917,
+   "clamp_joint": "farm_R",
+   "role": "hand",
+   "disp_mm": 111.23999565819797,
+   "from_memory": false,
+   "updates": 2,
+   "settled": true,
+   "miss_mm": 0.033961271246044394,
+   "moved_mm": 111.20605469369774,
+   "skel_miss_mm": 0.038995259166619646,
+   "pinned_mm": 0.008082214554184411,
+   "pinned_deg": 0.0011275948575125358,
+   "flipped": [],
+   "key_calls": 0,
+   "written": null,
+   "at_frame": {
+    "mesh_mm": 121.965781881443,
+    "joints_mm": 111.20617762827757,
+    "feet_mm": 0.008082214554184413,
+    "legs_mm": 0.38333856469435446,
+    "feet_turn_deg": 0.0011275948575125358,
+    "body_turn_deg": 0.0,
+    "body_move_mm": 0.38437873125076294,
+    "hfree_move_mm": 0.3833463191986084,
+    "hfree_turn_deg": 0.0,
+    "poles_mm": {
+     "arm_L": 68.6187973022461,
+     "leg_L": 0.43127280473709106,
+     "arm_R": 114.11143493652344,
+     "leg_R": 0.39926677942276
+    },
+    "iktargets_mm": {
+     "arm_L": 90.86343383789062,
+     "leg_L": 0.0,
+     "arm_R": 111.20223999023438,
+     "leg_R": 0.0
+    },
+    "iktargets_deg": {
+     "arm_L": 9.68706015315807,
+     "leg_L": 0.0,
+     "arm_R": 0.0,
+     "leg_R": 0.0
+    },
+    "mech_mm": {
+     "Foot_IK_target_Left": 0.0,
+     "Foot_IK_target_Right": 0.0
+    },
+    "fk_loc_change_mm": 0.0,
+    "fk_loc_change_ctl": "Ctrl_Hips_Free",
+    "chan_changed": [
+     "Ctrl_ArmPole_IK_Left",
+     "Ctrl_ArmPole_IK_Right",
+     "Ctrl_Foot_IK_Left",
+     "Ctrl_Foot_IK_Right",
+     "Ctrl_Hand_IK_Left",
+     "Ctrl_Hand_IK_Right",
+     "Ctrl_Hips",
+     "Ctrl_Hips_Free",
+     "Ctrl_LegPole_IK_Left",
+     "Ctrl_LegPole_IK_Right",
+     "Ctrl_Shoulder_Right",
+     "Ctrl_Spine",
+     "Ctrl_Spine1",
+     "Ctrl_Spine2"
+    ],
+    "props_changed": [],
+    "unwritten_chan_max": 0.0,
+    "unwritten_chan_ctl": []
+   },
+   "keys": {
+    "new_curves": 0,
+    "keys_added": 0,
+    "other_key_change": 0.0
+   },
+   "nkeys_before": 0,
+   "nkeys_after": 0
+  },
+  {
+   "case": "flip|IK pose dragged in keep (ref)|hips|92.7mm|n20|keep|fNone",
+   "scale": 1.0,
+   "n": 20,
+   "mode": "keep",
+   "frame": 1,
+   "clamp_deg": 0.019372826783395917,
+   "clamp_joint": "farm_R",
+   "role": "hips",
+   "disp_mm": 92.69999638199806,
+   "from_memory": false,
+   "updates": 2,
+   "settled": true,
+   "miss_mm": 0.5046414572295357,
+   "moved_mm": 92.19653053557003,
+   "skel_miss_mm": 0.5044262065128438,
+   "pinned_mm": 0.03477893992997504,
+   "pinned_deg": 0.011656769311233701,
+   "flipped": [],
+   "key_calls": 0,
+   "written": null,
+   "at_frame": {
+    "mesh_mm": 111.83463750447535,
+    "joints_mm": 102.84488953424193,
+    "feet_mm": 0.03477893992997504,
+    "legs_mm": 102.84488953424193,
+    "feet_turn_deg": 0.011656769311233701,
+    "body_turn_deg": 0.0,
+    "body_move_mm": 92.19659423828125,
+    "hfree_move_mm": 92.196533203125,
+    "hfree_turn_deg": 0.0,
+    "poles_mm": {
+     "arm_L": 92.19837951660156,
+     "leg_L": 97.63134002685547,
+     "arm_R": 92.1981430053711,
+     "leg_R": 103.6689224243164
+    },
+    "iktargets_mm": {
+     "arm_L": 92.19718933105469,
+     "leg_L": 0.0009834766387939453,
+     "arm_R": 92.19623565673828,
+     "leg_R": 0.0015497207641601562
+    },
+    "iktargets_deg": {
+     "arm_L": 0.0,
+     "leg_L": 0.0,
+     "arm_R": 0.0,
+     "leg_R": 0.0
+    },
+    "mech_mm": {
+     "Foot_IK_target_Left": 0.0009834766387939453,
+     "Foot_IK_target_Right": 0.0015497207641601562
+    },
+    "fk_loc_change_mm": 0.0,
+    "fk_loc_change_ctl": "Ctrl_Hips_Free",
+    "chan_changed": [
+     "Ctrl_ArmPole_IK_Left",
+     "Ctrl_ArmPole_IK_Right",
+     "Ctrl_Foot_IK_Left",
+     "Ctrl_Foot_IK_Right",
+     "Ctrl_Hand_IK_Left",
+     "Ctrl_Hand_IK_Right",
+     "Ctrl_Hips",
+     "Ctrl_Hips_Free",
+     "Ctrl_LegPole_IK_Left",
+     "Ctrl_LegPole_IK_Right",
+     "Ctrl_Spine"
+    ],
+    "props_changed": [],
+    "unwritten_chan_max": 0.0,
+    "unwritten_chan_ctl": []
+   },
+   "keys": {
+    "new_curves": 0,
+    "keys_added": 0,
+    "other_key_change": 0.0
+   },
+   "nkeys_before": 0,
+   "nkeys_after": 0
+  },
+  {
+   "case": "flip|IK pose dragged in keep (ref)|hand|1mm|n1|keep|fNone",
+   "scale": 0.008989572447239698,
+   "n": 1,
+   "mode": "keep",
+   "frame": 1,
+   "clamp_deg": 0.019372826783395917,
+   "clamp_joint": "farm_R",
+   "role": "hand",
+   "disp_mm": 1.0,
+   "from_memory": false,
+   "updates": 2,
+   "settled": true,
+   "miss_mm": 0.007081081636573617,
+   "moved_mm": 1.007080085180474,
+   "skel_miss_mm": 0.00041260983556727903,
+   "pinned_mm": 0.00014901161193847656,
+   "pinned_deg": 5.074030723859823e-05,
+   "flipped": [],
+   "key_calls": 0,
+   "written": null,
+   "at_frame": {
+    "mesh_mm": 1.1231005397632596,
+    "joints_mm": 1.007080085180474,
+    "feet_mm": 0.00014901161193847656,
+    "legs_mm": 0.0019813502000087095,
+    "feet_turn_deg": 5.074030723859823e-05,
+    "body_turn_deg": 0.0,
+    "body_move_mm": 0.0020707997027784586,
+    "hfree_move_mm": 0.0019983118399977684,
+    "hfree_turn_deg": 0.0,
+    "poles_mm": {
+     "arm_L": 0.5746356844902039,
+     "leg_L": 0.004673551302403212,
+     "arm_R": 1.0024371147155762,
+     "leg_R": 0.00419948436319828
+    },
+    "iktargets_mm": {
+     "arm_L": 0.8371534943580627,
+     "leg_L": 0.0,
+     "arm_R": 0.99945068359375,
+     "leg_R": 0.0
+    },
+    "iktargets_deg": {
+     "arm_L": 0.08846932694105811,
+     "leg_L": 0.0,
+     "arm_R": 0.0,
+     "leg_R": 0.0
+    },
+    "mech_mm": {
+     "Foot_IK_target_Left": 0.0,
+     "Foot_IK_target_Right": 0.0
+    },
+    "fk_loc_change_mm": 0.0,
+    "fk_loc_change_ctl": "Ctrl_Hips_Free",
+    "chan_changed": [
+     "Ctrl_ArmPole_IK_Left",
+     "Ctrl_ArmPole_IK_Right",
+     "Ctrl_Hand_IK_Left",
+     "Ctrl_Hand_IK_Right",
+     "Ctrl_Hips",
+     "Ctrl_Hips_Free",
+     "Ctrl_LegPole_IK_Left",
+     "Ctrl_LegPole_IK_Right",
+     "Ctrl_Shoulder_Right",
+     "Ctrl_Spine",
+     "Ctrl_Spine1",
+     "Ctrl_Spine2"
+    ],
+    "props_changed": [],
+    "unwritten_chan_max": 0.0,
+    "unwritten_chan_ctl": []
+   },
+   "keys": {
+    "new_curves": 0,
+    "keys_added": 0,
+    "other_key_change": 0.0
+   },
+   "nkeys_before": 0,
+   "nkeys_after": 0
+  },
+  {
+   "case": "flip|FK pose dragged in keep (ref)|hand|111.2mm|n20|keep|fNone",
+   "scale": 1.0,
+   "n": 20,
+   "mode": "keep",
+   "frame": 1,
+   "clamp_deg": 0.018880835983448217,
+   "clamp_joint": "farm_R",
+   "role": "hand",
+   "disp_mm": 111.23999565819797,
+   "from_memory": false,
+   "updates": 2,
+   "settled": true,
+   "miss_mm": 0.11534698078472737,
+   "moved_mm": 111.15267445586855,
+   "skel_miss_mm": 0.11685235563839247,
+   "pinned_mm": 0.0002086162567138672,
+   "pinned_deg": 9.956626120759437e-06,
+   "flipped": [],
+   "key_calls": 0,
+   "written": null,
+   "at_frame": {
+    "mesh_mm": 149.22613389357917,
+    "joints_mm": 142.82844210112327,
+    "feet_mm": 0.0002086162567138672,
+    "legs_mm": 1.1182600538338776,
+    "feet_turn_deg": 9.956626120759437e-06,
+    "body_turn_deg": 0.0,
+    "body_move_mm": 1.118329644203186,
+    "hfree_move_mm": 1.1185423135757446,
+    "hfree_turn_deg": 0.0,
+    "poles_mm": {
+     "arm_L": 1.1185423135757446,
+     "leg_L": 0.0,
+     "arm_R": 1.1185423135757446,
+     "leg_R": 0.0
+    },
+    "iktargets_mm": {
+     "arm_L": 0.0,
+     "leg_L": 0.0,
+     "arm_R": 0.0,
+     "leg_R": 0.0
+    },
+    "iktargets_deg": {
+     "arm_L": 0.0,
+     "leg_L": 0.0,
+     "arm_R": 0.0,
+     "leg_R": 0.0
+    },
+    "mech_mm": {
+     "Foot_IK_target_Left": 0.0,
+     "Foot_IK_target_Right": 0.0
+    },
+    "fk_loc_change_mm": 0.0,
+    "fk_loc_change_ctl": "Ctrl_Hips_Free",
+    "chan_changed": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right",
+     "Ctrl_Foot_FK_Left",
+     "Ctrl_Foot_FK_Right",
+     "Ctrl_ForeArm_FK_Right",
+     "Ctrl_Hand_FK_Right",
+     "Ctrl_Hips",
+     "Ctrl_Hips_Free",
+     "Ctrl_Leg_FK_Left",
+     "Ctrl_Leg_FK_Right",
+     "Ctrl_Shoulder_Right",
+     "Ctrl_Spine",
+     "Ctrl_Spine1",
+     "Ctrl_Spine2",
+     "Ctrl_Toe_FK_Left",
+     "Ctrl_UpLeg_FK_Left",
+     "Ctrl_UpLeg_FK_Right"
+    ],
+    "props_changed": [],
+    "unwritten_chan_max": 0.0,
+    "unwritten_chan_ctl": []
+   },
+   "keys": {
+    "new_curves": 0,
+    "keys_added": 0,
+    "other_key_change": 0.0
+   },
+   "nkeys_before": 0,
+   "nkeys_after": 0
+  },
+  {
+   "case": "flip|FK pose dragged in keep (ref)|hips|92.7mm|n20|keep|fNone",
+   "scale": 1.0,
+   "n": 20,
+   "mode": "keep",
+   "frame": 1,
+   "clamp_deg": 0.018880835983448217,
+   "clamp_joint": "farm_R",
+   "role": "hips",
+   "disp_mm": 92.69999638199806,
+   "from_memory": false,
+   "updates": 2,
+   "settled": true,
+   "miss_mm": 0.9715550032107925,
+   "moved_mm": 91.72844894711847,
+   "skel_miss_mm": 0.971568180656791,
+   "pinned_mm": 0.003427267074584961,
+   "pinned_deg": 1.1454575462498553e-05,
+   "flipped": [],
+   "key_calls": 0,
+   "written": null,
+   "at_frame": {
+    "mesh_mm": 188.40128514580005,
+    "joints_mm": 178.82221988182883,
+    "feet_mm": 0.003427267074584961,
+    "legs_mm": 178.82221988182883,
+    "feet_turn_deg": 1.1454575462498553e-05,
+    "body_turn_deg": 0.0,
+    "body_move_mm": 91.7283706665039,
+    "hfree_move_mm": 91.72838592529297,
+    "hfree_turn_deg": 0.0,
+    "poles_mm": {
+     "arm_L": 91.72844696044922,
+     "leg_L": 0.0,
+     "arm_R": 91.72844696044922,
+     "leg_R": 0.0
+    },
+    "iktargets_mm": {
+     "arm_L": 0.0,
+     "leg_L": 0.0,
+     "arm_R": 0.0,
+     "leg_R": 0.0
+    },
+    "iktargets_deg": {
+     "arm_L": 0.0,
+     "leg_L": 0.0,
+     "arm_R": 0.0,
+     "leg_R": 0.0
+    },
+    "mech_mm": {
+     "Foot_IK_target_Left": 0.0,
+     "Foot_IK_target_Right": 0.0
+    },
+    "fk_loc_change_mm": 0.0,
+    "fk_loc_change_ctl": "Ctrl_Hips_Free",
+    "chan_changed": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right",
+     "Ctrl_Foot_FK_Left",
+     "Ctrl_Foot_FK_Right",
+     "Ctrl_ForeArm_FK_Right",
+     "Ctrl_Hand_FK_Right",
+     "Ctrl_Hips",
+     "Ctrl_Hips_Free",
+     "Ctrl_Leg_FK_Left",
+     "Ctrl_Leg_FK_Right",
+     "Ctrl_Spine",
+     "Ctrl_Toe_FK_Left",
+     "Ctrl_UpLeg_FK_Left",
+     "Ctrl_UpLeg_FK_Right"
+    ],
+    "props_changed": [],
+    "unwritten_chan_max": 0.0,
+    "unwritten_chan_ctl": []
+   },
+   "keys": {
+    "new_curves": 0,
+    "keys_added": 0,
+    "other_key_change": 0.0
+   },
+   "nkeys_before": 0,
+   "nkeys_after": 0
+  },
+  {
+   "case": "flip|FK pose dragged in keep (ref)|hand|1mm|n1|keep|fNone",
+   "scale": 0.008989572447239698,
+   "n": 1,
+   "mode": "keep",
+   "frame": 1,
+   "clamp_deg": 0.018880835983448217,
+   "clamp_joint": "farm_R",
+   "role": "hand",
+   "disp_mm": 1.0,
+   "from_memory": false,
+   "updates": 2,
+   "settled": true,
+   "miss_mm": 0.0008105676279589589,
+   "moved_mm": 0.9994508613270499,
+   "skel_miss_mm": 0.0009354868986770432,
+   "pinned_mm": 0.003815162898494067,
+   "pinned_deg": 5.7905745997743736e-06,
+   "flipped": [],
+   "key_calls": 0,
+   "written": null,
+   "at_frame": {
+    "mesh_mm": 1.3305455780993165,
+    "joints_mm": 1.1510178233671302,
+    "feet_mm": 0.0038151628984940673,
+    "legs_mm": 0.007294205923451593,
+    "feet_turn_deg": 5.7905745997743736e-06,
+    "body_turn_deg": 0.0,
+    "body_move_mm": 0.008434277027845383,
+    "hfree_move_mm": 0.007294205948710442,
+    "hfree_turn_deg": 0.0,
+    "poles_mm": {
+     "arm_L": 0.00984180811792612,
+     "leg_L": 0.0,
+     "arm_R": 0.00984180811792612,
+     "leg_R": 0.0
+    },
+    "iktargets_mm": {
+     "arm_L": 0.0,
+     "leg_L": 0.0,
+     "arm_R": 0.0,
+     "leg_R": 0.0
+    },
+    "iktargets_deg": {
+     "arm_L": 0.0,
+     "leg_L": 0.0,
+     "arm_R": 0.0,
+     "leg_R": 0.0
+    },
+    "mech_mm": {
+     "Foot_IK_target_Left": 0.0,
+     "Foot_IK_target_Right": 0.0
+    },
+    "fk_loc_change_mm": 0.0,
+    "fk_loc_change_ctl": "Ctrl_Hips_Free",
+    "chan_changed": [
+     "Ctrl_Arm_FK_Left",
+     "Ctrl_Arm_FK_Right",
+     "Ctrl_Foot_FK_Left",
+     "Ctrl_Foot_FK_Right",
+     "Ctrl_ForeArm_FK_Right",
+     "Ctrl_Hand_FK_Right",
+     "Ctrl_Hips",
+     "Ctrl_Hips_Free",
+     "Ctrl_Leg_FK_Left",
+     "Ctrl_Leg_FK_Right",
+     "Ctrl_Shoulder_Right",
+     "Ctrl_Spine",
+     "Ctrl_Spine1",
+     "Ctrl_Spine2",
+     "Ctrl_Toe_FK_Left",
+     "Ctrl_UpLeg_FK_Left",
+     "Ctrl_UpLeg_FK_Right"
+    ],
+    "props_changed": [],
+    "unwritten_chan_max": 0.0,
+    "unwritten_chan_ctl": []
+   },
+   "keys": {
+    "new_curves": 0,
+    "keys_added": 0,
+    "other_key_change": 0.0
+   },
+   "nkeys_before": 0,
+   "nkeys_after": 0
+  }
+ ]
+}

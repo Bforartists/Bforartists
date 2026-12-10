@@ -1,0 +1,79 @@
+{
+ "kind": "rigcreator",
+ "code": "<work>/kit/v5_3/code",
+ "rows": {
+  "W1": {
+   "chest_reach_mm": 1.4,
+   "miss_mm": 98.6,
+   "head_moved_mm": 2.0,
+   "hips_moved_mm": 0.9,
+   "hand_R_moved_mm": 1.5,
+   "hand_L_moved_mm": 1.5,
+   "bends_deg": {
+    "spine1": 0.0,
+    "spine2": 0.0,
+    "spine3": 0.0,
+    "neck": 0.0,
+    "head": 0.0,
+    "hips": 0.0
+   },
+   "arm_local_change_deg": [
+    0.1,
+    "RightHand"
+   ],
+   "max_frame_mm": 0.1,
+   "unfollowed": 0
+  },
+  "W2": {
+   "chest_reach_mm": 1.4,
+   "miss_mm": 98.6,
+   "head_moved_mm": 2.0,
+   "hips_moved_mm": 0.9,
+   "hand_R_moved_mm": 1.8,
+   "hand_L_moved_mm": 1.8,
+   "bends_deg": {
+    "spine1": 0.0,
+    "spine2": 0.0,
+    "spine3": 0.0,
+    "neck": 0.0,
+    "head": 0.0,
+    "hips": 0.0
+   },
+   "arm_local_change_deg": [
+    0.1,
+    "RightHand"
+   ],
+   "max_frame_mm": 0.1,
+   "unfollowed": 0
+  },
+  "W3_bow": {
+   "head_miss_mm": 2.6,
+   "bends_deg": {
+    "spine1": 7.2,
+    "spine2": 7.2,
+    "spine3": 7.2,
+    "neck": 34.4,
+    "head": 33.8,
+    "hips": 0.0
+   },
+   "hips_moved_mm": 47.4,
+   "max_frame_mm": 60.7
+  },
+  "SH_shoulder_back120": {
+   "miss_mm": 2.3,
+   "spine_twist_deg": {
+    "spine1": 0.0,
+    "spine2": 6.5,
+    "spine3": 6.5
+   },
+   "chest_twist_total_deg": -13.2,
+   "arm_local_change_deg": [
+    28.3,
+    "RightArm"
+   ],
+   "hand_L_moved_mm": 22.0,
+   "hand_R_moved_mm": 118.0,
+   "max_frame_mm": 5.9
+  }
+ }
+}

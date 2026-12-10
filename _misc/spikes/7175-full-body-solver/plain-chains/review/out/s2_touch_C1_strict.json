@@ -1,0 +1,315 @@
+{
+ "subject": "C1",
+ "variant": "strict",
+ "world_scale": 1.0,
+ "rows": [
+  {
+   "start": "rest",
+   "pinned": [],
+   "worst_mesh_mm": 0.0,
+   "worst_joint": null,
+   "median_mesh_mm": 0.0,
+   "worst_joint_move_mm": 0.0,
+   "channels_changed_at_worst": {}
+  },
+  {
+   "start": "rest",
+   "pinned": [
+    "base"
+   ],
+   "worst_mesh_mm": 0.0,
+   "worst_joint": null,
+   "median_mesh_mm": 0.0,
+   "worst_joint_move_mm": 0.0,
+   "channels_changed_at_worst": {}
+  },
+  {
+   "start": "root turned 50 deg and moved 50 mm",
+   "pinned": [],
+   "worst_mesh_mm": 256.26901997049447,
+   "worst_joint": "upper",
+   "median_mesh_mm": 256.26901997049447,
+   "worst_joint_move_mm": 253.57106018066406,
+   "channels_changed_at_worst": {
+    "upper": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.42262,
+     "loc_after": [
+      0.00273,
+      0.04993,
+      0.0
+     ]
+    },
+    "fore": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.42262,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "start": "root turned 50 deg and moved 50 mm",
+   "pinned": [
+    "base"
+   ],
+   "worst_mesh_mm": 256.26901997049447,
+   "worst_joint": "upper",
+   "median_mesh_mm": 256.26901997049447,
+   "worst_joint_move_mm": 253.57106018066406,
+   "channels_changed_at_worst": {
+    "upper": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.42262,
+     "loc_after": [
+      0.00273,
+      0.04993,
+      0.0
+     ]
+    },
+    "fore": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.42262,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "start": "elbow 70 deg, wrist twist 40 deg",
+   "pinned": [],
+   "worst_mesh_mm": 0.00035886748369909214,
+   "worst_joint": "upper",
+   "median_mesh_mm": 0.00035886748369909214,
+   "worst_joint_move_mm": 5.9605332353385165e-05,
+   "channels_changed_at_worst": {}
+  },
+  {
+   "start": "elbow 70 deg, wrist twist 40 deg",
+   "pinned": [
+    "base"
+   ],
+   "worst_mesh_mm": 0.00035886748369909214,
+   "worst_joint": "upper",
+   "median_mesh_mm": 0.00035886748369909214,
+   "worst_joint_move_mm": 5.9605332353385165e-05,
+   "channels_changed_at_worst": {}
+  },
+  {
+   "start": "root twist 120 deg, elbow 90",
+   "pinned": [],
+   "worst_mesh_mm": 69.28211099343288,
+   "worst_joint": "upper",
+   "median_mesh_mm": 69.28211099343288,
+   "worst_joint_move_mm": 1.4901161193847656e-05,
+   "channels_changed_at_worst": {
+    "upper": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.86603,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fore": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.61237,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "start": "root twist 120 deg, elbow 90",
+   "pinned": [
+    "base"
+   ],
+   "worst_mesh_mm": 69.28211099343288,
+   "worst_joint": "upper",
+   "median_mesh_mm": 69.28211099343288,
+   "worst_joint_move_mm": 1.4901161193847656e-05,
+   "channels_changed_at_worst": {
+    "upper": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.86603,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fore": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.61237,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "start": "all three",
+   "pinned": [],
+   "worst_mesh_mm": 284.8583111307911,
+   "worst_joint": "upper",
+   "median_mesh_mm": 284.8583111307911,
+   "worst_joint_move_mm": 253.5709991455078,
+   "channels_changed_at_worst": {
+    "upper": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.78489,
+     "loc_after": [
+      0.00273,
+      0.04993,
+      0.0
+     ]
+    },
+    "fore": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.97412,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "start": "all three",
+   "pinned": [
+    "base"
+   ],
+   "worst_mesh_mm": 284.8583111307911,
+   "worst_joint": "upper",
+   "median_mesh_mm": 284.8583111307911,
+   "worst_joint_move_mm": 253.5709991455078,
+   "channels_changed_at_worst": {
+    "upper": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.78489,
+     "loc_after": [
+      0.00273,
+      0.04993,
+      0.0
+     ]
+    },
+    "fore": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.97412,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "start": "hand scaled 1.2, elbow 30",
+   "pinned": [],
+   "worst_mesh_mm": 5.9604644775390625e-05,
+   "worst_joint": "upper",
+   "median_mesh_mm": 5.9604644775390625e-05,
+   "worst_joint_move_mm": 1.4901161193847656e-05,
+   "channels_changed_at_worst": {}
+  },
+  {
+   "start": "hand scaled 1.2, elbow 30",
+   "pinned": [
+    "base"
+   ],
+   "worst_mesh_mm": 5.9604644775390625e-05,
+   "worst_joint": "upper",
+   "median_mesh_mm": 5.9604644775390625e-05,
+   "worst_joint_move_mm": 1.4901161193847656e-05,
+   "channels_changed_at_worst": {}
+  },
+  {
+   "start": "root turned 200 deg",
+   "pinned": [],
+   "worst_mesh_mm": 597.1717038898607,
+   "worst_joint": "upper",
+   "median_mesh_mm": 597.1717038898607,
+   "worst_joint_move_mm": 590.884765625,
+   "channels_changed_at_worst": {
+    "upper": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.98481,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fore": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.98481,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "start": "root turned 200 deg",
+   "pinned": [
+    "base"
+   ],
+   "worst_mesh_mm": 597.1717038898607,
+   "worst_joint": "upper",
+   "median_mesh_mm": 597.1717038898607,
+   "worst_joint_move_mm": 590.884765625,
+   "channels_changed_at_worst": {
+    "upper": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.98481,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "fore": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.98481,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ ]
+}

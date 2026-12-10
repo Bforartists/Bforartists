@@ -1,0 +1,241 @@
+{
+ "kind": "mixamo",
+ "joints": 27,
+ "height_m": 1.8539999276399612,
+ "views": {
+  "fill 0.75 yaw 0": {
+   "nn_px_median": 35.9,
+   "nn_px_min": 13.7,
+   "under_36px": 15,
+   "under_18px": 6,
+   "closest": [
+    [
+     "toe_L",
+     "toe_end_L",
+     13.7
+    ],
+    [
+     "toe_end_L",
+     "toe_L",
+     13.7
+    ],
+    [
+     "toe_R",
+     "toe_end_R",
+     13.7
+    ],
+    [
+     "toe_end_R",
+     "toe_R",
+     13.7
+    ],
+    [
+     "clav_R",
+     "clav_L",
+     14.6
+    ],
+    [
+     "clav_L",
+     "clav_R",
+     14.6
+    ]
+   ],
+   "px_per_100mm": 35.9
+  },
+  "fill 0.75 yaw 28": {
+   "nn_px_median": 33.2,
+   "nn_px_min": 12.9,
+   "under_36px": 15,
+   "under_18px": 2,
+   "closest": [
+    [
+     "clav_L",
+     "clav_R",
+     12.9
+    ],
+    [
+     "clav_R",
+     "clav_L",
+     12.9
+    ],
+    [
+     "neck",
+     "clav_L",
+     19.1
+    ],
+    [
+     "hand_R",
+     "hand_end_R",
+     24.2
+    ],
+    [
+     "hand_end_R",
+     "hand_R",
+     24.2
+    ],
+    [
+     "toe_end_L",
+     "toe_L",
+     25.3
+    ]
+   ],
+   "px_per_100mm": 35.9
+  },
+  "fill 0.75 yaw 90": {
+   "nn_px_median": 13.0,
+   "nn_px_min": 0.3,
+   "under_36px": 24,
+   "under_18px": 18,
+   "closest": [
+    [
+     "clav_L",
+     "clav_R",
+     0.3
+    ],
+    [
+     "clav_R",
+     "clav_L",
+     0.3
+    ],
+    [
+     "hand_R",
+     "hand_end_R",
+     0.7
+    ],
+    [
+     "hand_end_R",
+     "hand_R",
+     0.7
+    ],
+    [
+     "hand_end_L",
+     "hand_L",
+     1.2
+    ],
+    [
+     "hand_L",
+     "hand_end_L",
+     1.2
+    ]
+   ],
+   "px_per_100mm": 36.2
+  },
+  "fill 1.50 yaw 0": {
+   "nn_px_median": 71.3,
+   "nn_px_min": 29.5,
+   "under_36px": 2,
+   "under_18px": 0,
+   "closest": [
+    [
+     "clav_L",
+     "clav_R",
+     29.5
+    ],
+    [
+     "clav_R",
+     "clav_L",
+     29.5
+    ],
+    [
+     "neck",
+     "clav_L",
+     39.6
+    ],
+    [
+     "toe_L",
+     "toe_end_L",
+     46.0
+    ],
+    [
+     "toe_end_L",
+     "toe_L",
+     46.0
+    ],
+    [
+     "toe_end_R",
+     "toe_R",
+     46.0
+    ]
+   ],
+   "px_per_100mm": 71.2
+  },
+  "fill 1.50 yaw 28": {
+   "nn_px_median": 73.1,
+   "nn_px_min": 26.1,
+   "under_36px": 2,
+   "under_18px": 0,
+   "closest": [
+    [
+     "clav_L",
+     "clav_R",
+     26.1
+    ],
+    [
+     "clav_R",
+     "clav_L",
+     26.1
+    ],
+    [
+     "neck",
+     "clav_L",
+     37.6
+    ],
+    [
+     "hand_R",
+     "hand_end_R",
+     43.2
+    ],
+    [
+     "hand_end_R",
+     "hand_R",
+     43.2
+    ],
+    [
+     "hips",
+     "thigh_L",
+     61.1
+    ]
+   ],
+   "px_per_100mm": 71.4
+  },
+  "fill 1.50 yaw 90": {
+   "nn_px_median": 25.5,
+   "nn_px_min": 2.0,
+   "under_36px": 15,
+   "under_18px": 12,
+   "closest": [
+    [
+     "clav_L",
+     "clav_R",
+     2.0
+    ],
+    [
+     "clav_R",
+     "clav_L",
+     2.0
+    ],
+    [
+     "hand_R",
+     "hand_end_R",
+     2.0
+    ],
+    [
+     "hand_end_R",
+     "hand_R",
+     2.0
+    ],
+    [
+     "hand_end_L",
+     "hand_L",
+     6.4
+    ],
+    [
+     "hand_L",
+     "hand_end_L",
+     6.4
+    ]
+   ],
+   "px_per_100mm": 72.5
+  }
+ }
+}

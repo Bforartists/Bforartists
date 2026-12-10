@@ -1,0 +1,60 @@
+{
+ "code": "<work>/puppet-round/v3_kit/code",
+ "map": "LIKOR.json",
+ "test": "hidden",
+ "opt": {},
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+ "rows": [
+  {
+   "start": "ik_rest",
+   "fk_state_chest_points_change_mm": 0.3043183386325836,
+   "fk_state_chest_turn_deg": 0.0,
+   "drag_miss_mm": 0.03026774701017603,
+   "fk_controls_turned_by_drag_deg": {
+    "FK-Spine": 0.0,
+    "FK-Chest": 0.0
+   }
+  },
+  {
+   "start": "ik_chst_x15_z-10",
+   "fk_state_chest_points_change_mm": 0.29479271173477173,
+   "fk_state_chest_turn_deg": 0.0,
+   "drag_miss_mm": 4.914918096730295,
+   "fk_controls_turned_by_drag_deg": {
+    "FK-Spine": 0.0,
+    "FK-Chest": 0.0
+   }
+  },
+  {
+   "start": "both_ik",
+   "fk_state_chest_points_change_mm": 0.2808963358402252,
+   "fk_state_chest_turn_deg": 0.0,
+   "drag_miss_mm": 0.02768387135026343,
+   "fk_controls_turned_by_drag_deg": {
+    "FK-Spine": 0.0,
+    "FK-Chest": 0.0
+   }
+  },
+  {
+   "start": "many_ik",
+   "fk_state_chest_points_change_mm": 324.8274841308594,
+   "fk_state_chest_turn_deg": 26.229389501561933,
+   "drag_miss_mm": 0.029106840736021176,
+   "fk_controls_turned_by_drag_deg": {
+    "FK-Spine": 0.0,
+    "FK-Chest": 0.0
+   }
+  },
+  {
+   "start": "mid05_both",
+   "fk_state_chest_points_change_mm": 85.3828353881836,
+   "fk_state_chest_turn_deg": 13.761600532519925,
+   "drag_miss_mm": 5.452738215016088,
+   "fk_controls_turned_by_drag_deg": {
+    "FK-Spine": 13.761591286450667,
+    "FK-Chest": 0.0
+   }
+  }
+ ]
+}

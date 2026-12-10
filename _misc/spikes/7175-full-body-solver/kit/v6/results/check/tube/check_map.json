@@ -1,0 +1,391 @@
+{
+ "problems": [],
+ "notes": [
+  "the map has no scenarios table (or not reach / crouch / step): made from the skeleton in memory (V6)"
+ ],
+ "warnings": [],
+ "overridden_in_stored_state": [],
+ "skeleton": {
+  "n_joints": 13,
+  "dof": 39,
+  "height_m": 1.0,
+  "scale": 1.08,
+  "K": 1.0,
+  "forward": [
+   0.0,
+   -1.0,
+   0.0
+  ],
+  "lateral": [
+   0.8660254037844387,
+   0.0,
+   -0.49999999999999994
+  ],
+  "tips": [
+   "t12.tip"
+  ],
+  "hinges": []
+ },
+ "rest_vs_deform_mm": {
+  "max": 0.0,
+  "worst": "t01"
+ },
+ "fk_single_joint": [
+  {
+   "joint": "t02",
+   "control": "t02",
+   "gain": 1.0,
+   "worst_mm": 0.00019876038988946566,
+   "worst_joint": "t12.tip"
+  },
+  {
+   "joint": "t03",
+   "control": "t03",
+   "gain": 1.0,
+   "worst_mm": 0.00019387835966914977,
+   "worst_joint": "t12.tip"
+  },
+  {
+   "joint": "t04",
+   "control": "t04",
+   "gain": 1.0,
+   "worst_mm": 0.0001484450497246035,
+   "worst_joint": "t12.tip"
+  },
+  {
+   "joint": "t05",
+   "control": "t05",
+   "gain": 1.0,
+   "worst_mm": 0.00017188583735047746,
+   "worst_joint": "t12.tip"
+  },
+  {
+   "joint": "t06",
+   "control": "t06",
+   "gain": 1.0,
+   "worst_mm": 0.00015100566980112527,
+   "worst_joint": "t12.tip"
+  },
+  {
+   "joint": "t07",
+   "control": "t07",
+   "gain": 1.0,
+   "worst_mm": 9.333288935217373e-05,
+   "worst_joint": "t12.tip"
+  },
+  {
+   "joint": "t08",
+   "control": "t08",
+   "gain": 1.0,
+   "worst_mm": 0.00012346483633008426,
+   "worst_joint": "t12.tip"
+  },
+  {
+   "joint": "t09",
+   "control": "t09",
+   "gain": 1.0,
+   "worst_mm": 0.00010846133398320541,
+   "worst_joint": "t12.tip"
+  },
+  {
+   "joint": "t10",
+   "control": "t10",
+   "gain": 1.0,
+   "worst_mm": 5.856441746025405e-05,
+   "worst_joint": "t12.tip"
+  },
+  {
+   "joint": "t11",
+   "control": "t11",
+   "gain": 1.0,
+   "worst_mm": 7.289410449048306e-05,
+   "worst_joint": "t12.tip"
+  },
+  {
+   "joint": "t12",
+   "control": "t12",
+   "gain": 1.0,
+   "worst_mm": 5.680067902642816e-05,
+   "worst_joint": "t12.tip"
+  }
+ ],
+ "hinge_axes": [],
+ "fixed_joints_with_control": [],
+ "switches": [],
+ "fit_fk": [
+  {
+   "pose": "reach",
+   "joint_max_mm": 0.03120760869551748,
+   "worst": "t12.tip",
+   "angle_max": 0.010434343906075878,
+   "updates": 2,
+   "settled": true,
+   "ratio_min": 1.0,
+   "control_residual_max_mm": 0.027570287498494647,
+   "residual_worst": "t12"
+  },
+  {
+   "pose": "crouch",
+   "joint_max_mm": 2.5353894026546505e-05,
+   "worst": "t04",
+   "angle_max": 2.4148365394514667e-06,
+   "updates": 2,
+   "settled": true,
+   "ratio_min": 1.0,
+   "control_residual_max_mm": 2.5353893646469127e-05,
+   "residual_worst": "t04"
+  },
+  {
+   "pose": "step",
+   "joint_max_mm": 0.042340955362577905,
+   "worst": "t12.tip",
+   "angle_max": 0.0,
+   "updates": 2,
+   "settled": true,
+   "ratio_min": 1.0,
+   "control_residual_max_mm": 0.03732399877194394,
+   "residual_worst": "t12"
+  }
+ ],
+ "switch_states": [
+  {
+   "state": "stored",
+   "limb_modes": {},
+   "overridden_controls": [],
+   "fit": [
+    {
+     "pose": "reach",
+     "joint_max_mm": 0.03120760869551748,
+     "worst": "t12.tip"
+    },
+    {
+     "pose": "crouch",
+     "joint_max_mm": 2.5353894026546505e-05,
+     "worst": "t04"
+    }
+   ]
+  },
+  {
+   "state": "all_fk",
+   "limb_modes": {},
+   "overridden_controls": [],
+   "fit": [
+    {
+     "pose": "reach",
+     "joint_max_mm": 0.03120760869551748,
+     "worst": "t12.tip"
+    },
+    {
+     "pose": "crouch",
+     "joint_max_mm": 2.5353894026546505e-05,
+     "worst": "t04"
+    }
+   ]
+  },
+  {
+   "state": "all_ik",
+   "limb_modes": {},
+   "overridden_controls": [],
+   "fit": [
+    {
+     "pose": "reach",
+     "joint_max_mm": 0.03120760869551748,
+     "worst": "t12.tip"
+    },
+    {
+     "pose": "crouch",
+     "joint_max_mm": 2.5353894026546505e-05,
+     "worst": "t04"
+    }
+   ]
+  }
+ ],
+ "written_controls_without_parent_or_with_constraints": [
+  {
+   "control": "t01",
+   "parent": null,
+   "constraints": [],
+   "local_location": true,
+   "parent_like": []
+  }
+ ],
+ "straight_at_rest": [],
+ "trunk_twist": {
+  "base_gap_mm": 0.0,
+  "rows": [
+   {
+    "control": "t01",
+    "joint": "t01",
+    "added_mm": 0.0,
+    "added_2x_mm": 0.0,
+    "verdict": "pass"
+   },
+   {
+    "control": "t02",
+    "joint": "t02",
+    "added_mm": 0.0,
+    "added_2x_mm": 0.0,
+    "verdict": "pass"
+   },
+   {
+    "control": "t03",
+    "joint": "t03",
+    "added_mm": 0.0,
+    "added_2x_mm": 0.0,
+    "verdict": "pass"
+   },
+   {
+    "control": "t04",
+    "joint": "t04",
+    "added_mm": 0.0,
+    "added_2x_mm": 0.0,
+    "verdict": "pass"
+   },
+   {
+    "control": "t05",
+    "joint": "t05",
+    "added_mm": 0.0,
+    "added_2x_mm": 0.0,
+    "verdict": "pass"
+   },
+   {
+    "control": "t06",
+    "joint": "t06",
+    "added_mm": 0.0,
+    "added_2x_mm": 0.0,
+    "verdict": "pass"
+   },
+   {
+    "control": "t07",
+    "joint": "t07",
+    "added_mm": 0.0,
+    "added_2x_mm": 0.0,
+    "verdict": "pass"
+   },
+   {
+    "control": "t08",
+    "joint": "t08",
+    "added_mm": 0.0,
+    "added_2x_mm": 0.0,
+    "verdict": "pass"
+   },
+   {
+    "control": "t09",
+    "joint": "t09",
+    "added_mm": 0.0,
+    "added_2x_mm": 0.0,
+    "verdict": "pass"
+   },
+   {
+    "control": "t10",
+    "joint": "t10",
+    "added_mm": 0.0,
+    "added_2x_mm": 0.0,
+    "verdict": "pass"
+   },
+   {
+    "control": "t11",
+    "joint": "t11",
+    "added_mm": 0.0,
+    "added_2x_mm": 0.0,
+    "verdict": "pass"
+   },
+   {
+    "control": "t12",
+    "joint": "t12",
+    "added_mm": 0.0,
+    "added_2x_mm": 0.0,
+    "verdict": "pass"
+   }
+  ],
+  "fail": [],
+  "deg": 20.0,
+  "tol_mm": 5.0
+ },
+ "roundtrip": {
+  "n": 12,
+  "seed": 1,
+  "rows": [
+   {
+    "pose": 0,
+    "rot_max_deg": 0.0,
+    "mm_max": 0.0
+   },
+   {
+    "pose": 1,
+    "rot_max_deg": 0.01,
+    "mm_max": 0.0
+   },
+   {
+    "pose": 2,
+    "rot_max_deg": 0.0,
+    "mm_max": 0.0
+   },
+   {
+    "pose": 3,
+    "rot_max_deg": 0.0,
+    "mm_max": 0.0
+   },
+   {
+    "pose": 4,
+    "rot_max_deg": 0.01,
+    "mm_max": 0.0
+   },
+   {
+    "pose": 5,
+    "rot_max_deg": 0.0,
+    "mm_max": 0.0
+   },
+   {
+    "pose": 6,
+    "rot_max_deg": 0.01,
+    "mm_max": 0.0
+   },
+   {
+    "pose": 7,
+    "rot_max_deg": 0.01,
+    "mm_max": 0.0
+   },
+   {
+    "pose": 8,
+    "rot_max_deg": 0.01,
+    "mm_max": 0.0
+   },
+   {
+    "pose": 9,
+    "rot_max_deg": 0.0,
+    "mm_max": 0.0
+   },
+   {
+    "pose": 10,
+    "rot_max_deg": 0.01,
+    "mm_max": 0.0
+   },
+   {
+    "pose": 11,
+    "rot_max_deg": 0.01,
+    "mm_max": 0.0
+   }
+  ],
+  "per_joint_bad": {},
+  "rot_max_deg": 0.01,
+  "mm_max": 0.0,
+  "verdict": "PASS"
+ },
+ "restored": true,
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rig.blend",
+  "height_m": 1.0,
+  "defaults": {
+   "w_pin": 3000.0,
+   "w_drag": 30.0,
+   "orient_w": 3000.0,
+   "mu": 0.003,
+   "max_iter": 15
+  },
+  "default_preset": "press_e",
+  "options": {}
+ }
+}

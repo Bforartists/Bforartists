@@ -1,0 +1,58 @@
+{
+ "kind": "rigify",
+ "code": "<work>/kit/v6_1/code",
+ "opt": {
+  "mode": "fk",
+  "map": "<work>/kit/v6_1/code/maps/rigify__biped_light__readorg.json",
+  "cases": "s150:side:hips:150"
+ },
+ "rows": {
+  "s150": {
+   "miss_mm": 33.6,
+   "mouse_mm": 150.0,
+   "largest_sample_move_mm": 71.5,
+   "largest_joint": "hand_end_L",
+   "samples": 31,
+   "unfollowed": 0,
+   "mesh_moved_mm": 954.34,
+   "Hips_moved_mm": 0.3,
+   "Spine2_moved_mm": 131.8,
+   "HeadTop_moved_mm": 604.3,
+   "RightHandTip_moved_mm": 776.9,
+   "LeftHandTip_moved_mm": 842.8,
+   "twist_world": {
+    "Hips": 0.0,
+    "Spine": 0.6,
+    "Spine1": 1.3,
+    "Spine2": 2.0,
+    "Neck": 2.0,
+    "Head": 2.0
+   },
+   "twist_share": {
+    "Hips": 0.0,
+    "Spine": 0.6,
+    "Spine1": 0.6,
+    "Spine2": 0.7,
+    "Neck": 0.0,
+    "Head": 0.0
+   },
+   "bend_fwd_share": {
+    "Hips": -0.0,
+    "Spine": 3.2,
+    "Spine1": 3.2,
+    "Spine2": 3.2,
+    "Neck": -0.0,
+    "Head": -0.0
+   },
+   "bend_side_share": {
+    "Hips": 0.0,
+    "Spine": 20.0,
+    "Spine1": 20.0,
+    "Spine2": 20.0,
+    "Neck": 0.0,
+    "Head": -0.0
+   },
+   "pin_slip_mm": 0.34
+  }
+ }
+}

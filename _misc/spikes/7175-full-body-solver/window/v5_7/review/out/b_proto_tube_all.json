@@ -1,0 +1,136 @@
+{
+ "kind": "tube",
+ "order": [
+  "anim",
+  "holders0",
+  "holders4",
+  "holders8",
+  "proto0"
+ ],
+ "anim": {
+  "slide_in_range_mm": 224.603,
+  "jump_end_mm": 8.4,
+  "steps_after_end": [
+   8.4,
+   6.3,
+   4.0,
+   1.4,
+   0.0,
+   0.0
+  ],
+  "in_range_diff_all_mm": 240.7,
+  "in_range_diff_mid_mm_per_frame": [
+   0.0,
+   120.3,
+   168.2,
+   191.6,
+   205.2
+  ],
+  "after_range_diff_to_bake_mm": 240.1
+ },
+ "holders0": {
+  "slide_in_range_mm": 0.037,
+  "jump_end_mm": 233.0,
+  "steps_after_end": [
+   233.0,
+   6.3,
+   4.0,
+   1.4,
+   0.0,
+   0.0
+  ],
+  "in_range_diff_all_mm": 240.7,
+  "in_range_diff_mid_mm_per_frame": [
+   0.0,
+   120.3,
+   168.2,
+   191.6,
+   205.2
+  ],
+  "after_range_diff_to_bake_mm": 240.1
+ },
+ "holders4": {
+  "slide_in_range_mm": 0.037,
+  "jump_end_mm": 46.6,
+  "steps_after_end": [
+   46.6,
+   49.1,
+   50.2,
+   49.8,
+   48.9,
+   0.0
+  ],
+  "in_range_diff_all_mm": 240.7,
+  "in_range_diff_mid_mm_per_frame": [
+   0.0,
+   120.3,
+   168.2,
+   191.6,
+   205.2
+  ],
+  "after_range_diff_to_bake_mm": 240.1
+ },
+ "holders8": {
+  "slide_in_range_mm": 0.037,
+  "jump_end_mm": 25.9,
+  "steps_after_end": [
+   25.9,
+   27.3,
+   27.9,
+   27.6,
+   27.2,
+   27.2
+  ],
+  "in_range_diff_all_mm": 240.7,
+  "in_range_diff_mid_mm_per_frame": [
+   0.0,
+   120.3,
+   168.2,
+   191.6,
+   205.2
+  ],
+  "after_range_diff_to_bake_mm": 240.1
+ },
+ "proto0": {
+  "slide_in_range_mm": 0.013,
+  "jump_end_mm": 9.5,
+  "steps_after_end": [
+   9.5,
+   7.4,
+   4.9,
+   1.7,
+   0.0,
+   0.0
+  ],
+  "in_range_diff_all_mm": 81.8,
+  "in_range_diff_mid_mm_per_frame": [
+   0.0,
+   78.1,
+   58.2,
+   18.2,
+   0.0
+  ],
+  "after_range_diff_to_bake_mm": 0.6
+ },
+ "bake": {
+  "slide_in_range_mm": null,
+  "jump_end_mm": 9.1,
+  "steps_after_end": [
+   9.1,
+   7.5,
+   5.1,
+   1.9,
+   0.0,
+   0.0
+  ],
+  "in_range_diff_all_mm": 0.0,
+  "in_range_diff_mid_mm_per_frame": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "after_range_diff_to_bake_mm": 0.0
+ }
+}

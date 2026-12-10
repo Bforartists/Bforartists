@@ -1,0 +1,91 @@
+{
+ "kind": "rigify",
+ "code": "<work>/window/v5_7/code",
+ "rot90": false,
+ "cases": {
+  "H3 loc+rot pins -> holders": {
+   "slide_in_range_max_mm": 318.361,
+   "jump_start_mm": 5.4,
+   "jump_end_mm": 10.5,
+   "steps_after_end_mm": [
+    10.5,
+    7.9,
+    4.9,
+    1.7,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": null,
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     15.3,
+     20.1
+    ],
+    "R": [
+     17.6,
+     20.2
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 24.1,
+   "constrained_bone_tail_vs_plant_mm": {
+    "foot_L (DEF-shin.L.001 tail)": 0.02,
+    "foot_R (DEF-shin.R.001 tail)": 0.02
+   },
+   "rot_error_animation_alone_deg": {
+    "foot_L": 31.49,
+    "foot_R": 31.49
+   },
+   "rot_error_in_range_deg": {
+    "foot_L": 31.489,
+    "foot_R": 31.489
+   },
+   "added": [
+    [
+     "foot_L",
+     "DEF-shin.L.001",
+     2,
+     "PuppetHold_foot_L"
+    ],
+    [
+     "foot_R",
+     "DEF-shin.R.001",
+     2,
+     "PuppetHold_foot_R"
+    ]
+   ],
+   "skipped": []
+  },
+  "H3b rotation-only pins -> holders": {
+   "rot_error_in_range_deg": {
+    "foot_L": 31.489,
+    "foot_R": 31.489
+   },
+   "added": [
+    [
+     "foot_L",
+     "DEF-shin.L.001",
+     2,
+     "PuppetHold_foot_L"
+    ],
+    [
+     "foot_R",
+     "DEF-shin.R.001",
+     2,
+     "PuppetHold_foot_R"
+    ]
+   ],
+   "skipped": [],
+   "messages": [
+    "foot_L: holder PuppetHold_foot_L: IK constraint 'Puppet Hold' on DEF-shin.L.001 (chain of 2), target PuppetHold_foot_L",
+    "foot_R: holder PuppetHold_foot_R: IK constraint 'Puppet Hold' on DEF-shin.R.001 (chain of 2), target PuppetHold_foot_R"
+   ]
+  }
+ }
+}

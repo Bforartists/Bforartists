@@ -1,0 +1,429 @@
+{
+ "a": "out/r_hl_plain/headless_plain.json",
+ "b": "out/r_hl_p_plain/headless_plain.json",
+ "leaves": 1182,
+ "compared": 951,
+ "equal": 861,
+ "differ": 90,
+ "skipped_timing": 229,
+ "only_one_side": [
+  "/11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[11]",
+  "/11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[11]"
+ ],
+ "n_only": 2,
+ "by_test": {
+  "11_flick_tick_by_tick": 21,
+  "12_far_target_release": 2,
+  "14_erratic_300": 3,
+  "14_step_ms_all": 3,
+  "15_budget_setting": 1,
+  "15_carry_modes": 8,
+  "16_release_stopped_early": 7,
+  "21_v54_pin_vs_marker_vs_rig": 38,
+  "2_pins_across_three_drags": 4,
+  "2b_pin_placed_after_drag_held_mm": 1,
+  "7_step_ms_headless_pin_hips_hand_drag": 2
+ },
+ "diffs": [
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[10]",
+   78.6,
+   33.2
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[5]",
+   648.4,
+   612.1
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[6]",
+   539.9,
+   504.2
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[7]",
+   432.5,
+   396.6
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[8]",
+   325.9,
+   289.8
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[9]",
+   219.0,
+   149.1
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[10]",
+   141.4,
+   119.0
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[5]",
+   72.7,
+   109.0
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[6]",
+   108.5,
+   107.9
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[7]",
+   107.5,
+   107.7
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[8]",
+   106.7,
+   106.9
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[9]",
+   107.1,
+   141.1
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/worst_distance_increase_mm",
+   -45.39999999999999,
+   -73.10000000000002
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/worst_dragged_jump_mm",
+   141.4,
+   141.1
+  ],
+  [
+   "/11_flick_tick_by_tick/hand_R 1200 mm free/worst_joint_jump_any_event_mm",
+   141.4,
+   141.1
+  ],
+  [
+   "/11_flick_tick_by_tick/hips 600 mm free/dist_series[0]",
+   80.9,
+   118.0
+  ],
+  [
+   "/11_flick_tick_by_tick/hips 600 mm free/jump_series[0]",
+   519.1,
+   482.0
+  ],
+  [
+   "/11_flick_tick_by_tick/hips 600 mm free/jump_series[1]",
+   80.9,
+   118.0
+  ],
+  [
+   "/11_flick_tick_by_tick/hips 600 mm free/worst_distance_increase_mm",
+   -80.9,
+   -118.0
+  ],
+  [
+   "/11_flick_tick_by_tick/hips 600 mm free/worst_dragged_jump_mm",
+   519.1,
+   482.0
+  ],
+  [
+   "/11_flick_tick_by_tick/hips 600 mm free/worst_joint_jump_any_event_mm",
+   519.1,
+   482.0
+  ],
+  [
+   "/12_far_target_release/hand_R 1.0 heights/substeps",
+   25,
+   24
+  ],
+  [
+   "/12_far_target_release/hand_R 2.5 heights/substeps",
+   24,
+   25
+  ],
+  [
+   "/14_erratic_300/hand_R/worst_jump_mm",
+   133.10258559529913,
+   133.9438888748843
+  ],
+  [
+   "/14_erratic_300/hips feet pinned/pops_gt_5x_mouse_and_3mm",
+   1,
+   0
+  ],
+  [
+   "/14_erratic_300/hips feet pinned/worst_jump_mm",
+   119.88311480057781,
+   140.87484472785889
+  ],
+  [
+   "/14_step_ms_all/median",
+   12.248799999724724,
+   11.821449999843026
+  ],
+  [
+   "/14_step_ms_all/p95",
+   26.194859998850006,
+   25.99850750084443
+  ],
+  [
+   "/14_step_ms_all/worst",
+   45.368999999482185,
+   44.83690000051865
+  ],
+  [
+   "/15_budget_setting/60.0/substeps_per_step_median",
+   3.0,
+   2.5
+  ],
+  [
+   "/15_carry_modes/differs_mm/hang_room",
+   81.88347104453051,
+   81.81603294039937
+  ],
+  [
+   "/15_carry_modes/differs_mm/rigid_hang",
+   409.4178564767622,
+   409.47300109970803
+  ],
+  [
+   "/15_carry_modes/modes/hang/hand_R_moved_mm",
+   119.84425809930883,
+   119.78364500844846
+  ],
+  [
+   "/15_carry_modes/modes/hang/hand_R_rel_hips[1]",
+   -0.027799079194664955,
+   -0.027688429690897465
+  ],
+  [
+   "/15_carry_modes/modes/hang/hand_R_rise_mm",
+   100.75235366821289,
+   100.685715675354
+  ],
+  [
+   "/15_carry_modes/modes/hang/pinned_hand_L_drift_mm",
+   0.24334683906204405,
+   0.2453751032353181
+  ],
+  [
+   "/15_carry_modes/modes/rigid/pinned_hand_L_drift_mm",
+   0.2588875646859697,
+   0.25940746661290137
+  ],
+  [
+   "/15_carry_modes/rise_mm/hang",
+   100.75235366821289,
+   100.685715675354
+  ],
+  [
+   "/16_release_stopped_early/cases/hand_R 1200 mm one event, default cap/largest_joint_move_at_release_mm",
+   763.2384331320435,
+   798.0312766369995
+  ],
+  [
+   "/16_release_stopped_early/cases/hand_R 1200 mm one event, default cap/miss_after_mm",
+   325.8514280659744,
+   291.1906926859002
+  ],
+  [
+   "/16_release_stopped_early/cases/hand_R 1200 mm one event, default cap/release/substeps",
+   21,
+   22
+  ],
+  [
+   "/16_release_stopped_early/default_solve_ms/hand_R 100 mm, 3 events, default cap",
+   16.4,
+   16.5
+  ],
+  [
+   "/16_release_stopped_early/default_solve_ms/hand_R 1200 mm one event, default cap",
+   253.6,
+   253.2
+  ],
+  [
+   "/16_release_stopped_early/default_solve_ms/hand_R 600 mm one event, default cap",
+   212.3,
+   212.4
+  ],
+  [
+   "/16_release_stopped_early/default_solve_ms/hips 600 mm one event, feet pinned, default cap",
+   254.5,
+   254.7
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_L up fwd/moved_on_screen_by_chest_drag_mm/foot_L",
+   1.666000468656264e-05,
+   0.0023746673002077775
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_L up fwd/moved_on_screen_by_chest_drag_mm/foot_R",
+   0.02906970753622826,
+   0.028481691811147132
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_L up fwd/moved_on_screen_by_chest_drag_mm/hand_L",
+   0.004520873489170887,
+   0.004760699466713032
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_L up fwd/moved_on_screen_by_chest_drag_mm/hand_R",
+   0.0073771578589951195,
+   0.0009212509262525772
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_L up fwd/moved_on_screen_by_chest_drag_mm/head",
+   1.900852004126796,
+   1.8988333480171304
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_L up fwd/slip_from_pin_after_chest_drag_mm/foot_L",
+   1.666000468656264e-05,
+   0.0023746673002077775
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_L up fwd/slip_from_pin_after_chest_drag_mm/foot_R",
+   0.02906970753622826,
+   0.028481691811147132
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_L up fwd/slip_from_pin_after_chest_drag_mm/hand_L",
+   0.004520873489170887,
+   0.004760699466713032
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_L up fwd/slip_from_pin_after_chest_drag_mm/hand_R",
+   0.0073771578589951195,
+   0.0009212509262525772
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_L up fwd/slip_from_pin_after_chest_drag_mm/head",
+   1.900852004126796,
+   1.8988333480171304
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_R up 400/moved_on_screen_by_chest_drag_mm/foot_L",
+   0.03055379999266939,
+   0.029367225908867412
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_R up 400/moved_on_screen_by_chest_drag_mm/foot_R",
+   9.453726962543666e-05,
+   0.003607343076508174
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_R up 400/moved_on_screen_by_chest_drag_mm/hand_L",
+   0.009683442852788824,
+   0.005619928409782263
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_R up 400/moved_on_screen_by_chest_drag_mm/hand_R",
+   0.006192138251861919,
+   0.007270634924563902
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_R up 400/moved_on_screen_by_chest_drag_mm/head",
+   1.9017272772769929,
+   1.8986776626858153
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_R up 400/slip_from_pin_after_chest_drag_mm/foot_L",
+   0.03055379999266939,
+   0.029367225908867412
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_R up 400/slip_from_pin_after_chest_drag_mm/foot_R",
+   9.453726962543666e-05,
+   0.003607343076508174
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_R up 400/slip_from_pin_after_chest_drag_mm/hand_L",
+   0.009683442852788824,
+   0.005619928409782263
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_R up 400/slip_from_pin_after_chest_drag_mm/hand_R",
+   0.006192138251861919,
+   0.007270634924563902
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/foot_R up 400/slip_from_pin_after_chest_drag_mm/head",
+   1.9017272772769929,
+   1.8986776626858153
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/hips down 350 (crouch)/moved_on_screen_by_chest_drag_mm/foot_L",
+   0.00045393545066499164,
+   0.0014468712918684907
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/hips down 350 (crouch)/moved_on_screen_by_chest_drag_mm/foot_R",
+   0.00045393545066499164,
+   0.0014468712918684907
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/hips down 350 (crouch)/moved_on_screen_by_chest_drag_mm/hand_L",
+   0.0012929762984170933,
+   0.001418396637302505
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/hips down 350 (crouch)/moved_on_screen_by_chest_drag_mm/hand_R",
+   0.0013534856858433116,
+   0.0015173597162399064
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/hips down 350 (crouch)/slip_from_pin_after_chest_drag_mm/foot_L",
+   0.00045393545066499164,
+   0.0014468712918684907
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/hips down 350 (crouch)/slip_from_pin_after_chest_drag_mm/foot_R",
+   0.00045393545066499164,
+   0.0014468712918684907
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/hips down 350 (crouch)/slip_from_pin_after_chest_drag_mm/hand_L",
+   0.0012929762984170933,
+   0.001418396637302505
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/hips down 350 (crouch)/slip_from_pin_after_chest_drag_mm/hand_R",
+   0.0013534856858433116,
+   0.0015173597162399064
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/hips right 150 down 100/moved_on_screen_by_chest_drag_mm/foot_L",
+   0.01662898987475003,
+   0.002420510058965233
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/hips right 150 down 100/moved_on_screen_by_chest_drag_mm/foot_R",
+   0.016866167796199195,
+   0.002383824876200564
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/hips right 150 down 100/moved_on_screen_by_chest_drag_mm/hand_L",
+   0.009207947109320998,
+   0.0013026459821764847
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/hips right 150 down 100/moved_on_screen_by_chest_drag_mm/hand_R",
+   0.0084501412571369,
+   0.001624612100063908
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/hips right 150 down 100/moved_on_screen_by_chest_drag_mm/head",
+   1.8884749533028744,
+   1.8915413902476936
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/hips right 150 down 100/slip_from_pin_after_chest_drag_mm/foot_L",
+   0.01662898987475003,
+   0.002420510058965233
+  ],
+  [
+   "/21_v54_pin_vs_marker_vs_rig/hips right 150 down 100/slip_from_pin_after_chest_drag_mm/foot_R",
+   0.016866167796199195,
+   0.002383824876200564
+  ]
+ ]
+}

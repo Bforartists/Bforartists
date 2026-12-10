@@ -1,0 +1,6 @@
+exit 0 pa_pick_plain_hidden_eye
+exit 0 pa_pick_plain_hidden_vp
+exit 0 pa_pick_plain_base
+exit 0 pa_pick_plain_missing
+exit 0 pa_pick_mixamo_base
+exit 0 pa_pick_rigify_base

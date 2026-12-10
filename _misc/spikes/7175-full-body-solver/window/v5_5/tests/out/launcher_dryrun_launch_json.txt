@@ -1,0 +1,9 @@
+{
+    "map":  "auto",
+    "fk_start":  false,
+    "blend":  "<work>/window/v5_5\\tests\\space dir\\kit copy\\session\\custom_plain_A_20261209_105602.blend",
+    "armature":  "",
+    "label":  "dry run",
+    "default_pins":  true,
+    "notes":  "a b c"
+}

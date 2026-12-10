@@ -1,0 +1,76 @@
+{
+ "name": "cloudrig",
+ "steps": {
+  "joint_drag_undo": {
+   "joint": "toe_end_L",
+   "moved_mm": 150.0,
+   "first_step_mm": 4.37,
+   "root_slip_mm": 0.0,
+   "channels_after_undo_diff": 0.0
+  },
+  "skin_drag_modes": {
+   "hand_L auto": {
+    "kind": "rot",
+    "turned_deg": 23.5,
+    "pops": 0,
+    "root_moved_mm": 0.03,
+    "max_joint_moved_mm": 94.2
+   },
+   "hand_L twist": {
+    "kind": "rot",
+    "turned_deg": -0.0,
+    "pops": 0,
+    "root_moved_mm": 0.0,
+    "max_joint_moved_mm": 0.0
+   },
+   "hand_L trackball": {
+    "kind": "rot",
+    "turned_deg": 25.6,
+    "pops": 0,
+    "root_moved_mm": 0.0,
+    "max_joint_moved_mm": 37.7
+   }
+  },
+  "ranged_pin_hold_remove": {
+   "pinned": "hand_L",
+   "slide_before_mm": 0.0,
+   "offer": {
+    "kind": "ik",
+    "blocked": null,
+    "word": "arm",
+    "auto_held": "IK"
+   },
+   "method_used": "IK",
+   "message": "hand_L: held by the rig's IK control IK-Hand.L (two keys per range)",
+   "slide_after_mm": 0.0,
+   "outside_range_pm4_change_mm": 0.0,
+   "end_steps_mm": [
+    0.0,
+    29.4,
+    65.7,
+    68.0,
+    36.5,
+    8.4,
+    6.3
+   ],
+   "anim_end_steps_mm": [
+    0.0,
+    29.4,
+    65.7,
+    68.0,
+    36.5,
+    8.4,
+    6.3
+   ],
+   "per_after_apply": {
+    "hand_L": [
+     "IK",
+     "hand_L: held by the rig's IK control IK-Hand.L (two keys per range)"
+    ]
+   },
+   "curves_differing_after_remove": 0,
+   "differing": [],
+   "holder_objects_left": 0
+  }
+ }
+}

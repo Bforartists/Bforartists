@@ -1,0 +1,49 @@
+{
+ "stage": "revert",
+ "kind": "rigify",
+ "windows_in_background": 1,
+ "spaces_at_load": [
+  {
+   "screen": "Main",
+   "show_bones": true
+  }
+ ],
+ "armatures_hidden_at_load": {
+  "META BIPED Light": false,
+  "RIG BIPED Light": false
+ },
+ "register_info": {
+  "tool": true
+ },
+ "before": {
+  "undo_handler": true,
+  "redo_handler": true,
+  "timer": true,
+  "core_ready": true
+ },
+ "after_revert": {
+  "undo_handler": false,
+  "redo_handler": false,
+  "depsgraph_handler": false,
+  "timer": true,
+  "core_ready": true,
+  "core_pins": [
+   "foot_L"
+  ],
+  "prop_on_object": null
+ },
+ "after_revert_then_drag_undo": {
+  "pin_vs_rig_mm": 149.85830574779243,
+  "foot_jump_next_drag_mm": 149.8559551891365
+ },
+ "register_again": "ValueError(\"register_class(...): already registered as a subclass 'PuppetW5Props'\")",
+ "handlers_after_register_again": {
+  "undo": 0,
+  "depsgraph": 0
+ },
+ "unregister": "ok",
+ "after_unregister": {
+  "timer_still_registered": true,
+  "core_ready": false
+ }
+}

@@ -1,0 +1,122 @@
+{
+ "rows": [
+  {
+   "case": "turning around: c_root_master.x yaw 150 -> 230 deg, FK",
+   "kind": "keys only",
+   "baseline_step_deg": 0.027976455118293345,
+   "baseline_step_mm": 0.0,
+   "step_deg": 0.027976455118293345,
+   "step_mm": 0.0,
+   "frame": 2
+  },
+  {
+   "case": "turning around: c_root_master.x yaw 150 -> 230 deg, FK",
+   "kind": "touch (zero-length drag)",
+   "baseline_step_deg": 0.027976455118293345,
+   "baseline_step_mm": 0.0,
+   "step_deg": 53.280992900939616,
+   "step_mm": 808.3439189020953,
+   "frame": 16
+  },
+  {
+   "case": "turning around: c_root_master.x yaw 150 -> 230 deg, FK",
+   "kind": "hand drag 0.06 H",
+   "baseline_step_deg": 0.027976455118293345,
+   "baseline_step_mm": 0.0,
+   "step_deg": 54.2897675100253,
+   "step_mm": 818.1199689550803,
+   "frame": 17
+  },
+  {
+   "case": "turning around: c_root_master.x yaw and both c_foot_ik yaw 150 -> 230, IK",
+   "kind": "keys only",
+   "baseline_step_deg": 0.0,
+   "baseline_step_mm": 0.0,
+   "step_deg": 0.0,
+   "step_mm": 0.0,
+   "frame": null
+  },
+  {
+   "case": "turning around: c_root_master.x yaw and both c_foot_ik yaw 150 -> 230, IK",
+   "kind": "touch (zero-length drag)",
+   "baseline_step_deg": 0.0,
+   "baseline_step_mm": 0.0,
+   "step_deg": 141.08213621653024,
+   "step_mm": 221.12039250349227,
+   "frame": 19
+  },
+  {
+   "case": "turning around: c_root_master.x yaw and both c_foot_ik yaw 150 -> 230, IK",
+   "kind": "hand drag 0.06 H",
+   "baseline_step_deg": 0.0,
+   "baseline_step_mm": 0.0,
+   "step_deg": 143.31404173955687,
+   "step_mm": 221.11765537488824,
+   "frame": 19
+  },
+  {
+   "case": "small turn: c_root_master.x yaw 10 -> 60, FK",
+   "kind": "keys only",
+   "baseline_step_deg": 0.027976455118293345,
+   "baseline_step_mm": 0.0,
+   "step_deg": 0.027976455118293345,
+   "step_mm": 0.0,
+   "frame": 2
+  },
+  {
+   "case": "small turn: c_root_master.x yaw 10 -> 60, FK",
+   "kind": "touch (zero-length drag)",
+   "baseline_step_deg": 0.027976455118293345,
+   "baseline_step_mm": 0.0,
+   "step_deg": 0.027976455118293345,
+   "step_mm": 0.15492586446378842,
+   "frame": 2
+  },
+  {
+   "case": "small turn: c_root_master.x yaw 10 -> 60, FK",
+   "kind": "hand drag 0.06 H",
+   "baseline_step_deg": 0.027976455118293345,
+   "baseline_step_mm": 0.0,
+   "step_deg": 4.140281731550443,
+   "step_mm": 65.09577030428822,
+   "frame": 18
+  },
+  {
+   "case": "head turn: c_head.x yaw 60 -> 100, FK",
+   "kind": "keys only",
+   "baseline_step_deg": 0.0,
+   "baseline_step_mm": 0.0,
+   "step_deg": 0.0,
+   "step_mm": 0.0,
+   "frame": null
+  },
+  {
+   "case": "head turn: c_head.x yaw 60 -> 100, FK",
+   "kind": "touch (zero-length drag)",
+   "baseline_step_deg": 0.0,
+   "baseline_step_mm": 0.0,
+   "step_deg": 0.0,
+   "step_mm": 1.5359765386647212e-05,
+   "frame": null
+  },
+  {
+   "case": "head turn: c_head.x yaw 60 -> 100, FK",
+   "kind": "hand drag 0.06 H",
+   "baseline_step_deg": 0.0,
+   "baseline_step_mm": 0.0,
+   "step_deg": 1.282068966816668,
+   "step_mm": 15.950599154048561,
+   "frame": 16
+  }
+ ],
+ "info": {
+  "code": "<work>/puppet-round/v3_kit/code",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "map": "arp__best_asbone.json",
+  "map_sha256": "f0ea38deccf98b35ef8ee3363af642b242e9337e1c937259fb8534e2b492a04b",
+  "section": "euler",
+  "height_m": 1.7879999428987503,
+  "live_lengths_env": null,
+  "blender": "5.4.0 Alpha"
+ }
+}

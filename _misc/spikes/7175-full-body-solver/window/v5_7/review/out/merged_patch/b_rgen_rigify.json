@@ -1,0 +1,55 @@
+{
+ "added": [],
+ "skipped": [
+  [
+   "foot_L",
+   "a generated (Rigify) control rig: use the rig's IK or bake"
+  ]
+ ],
+ "before": {
+  "3": {
+   "mesh_ankle_vertex_vs_plant_mm": 0.0,
+   "DEF_shin_tail_vs_plant_mm": 0.0,
+   "ORG_shin_tail_vs_plant_mm": 0.0,
+   "foot_fk_control_vs_plant_mm": 0.0,
+   "angle_between_the_two_DEF_shin_segments_deg": 0.0
+  },
+  "12": {
+   "mesh_ankle_vertex_vs_plant_mm": 149.6,
+   "DEF_shin_tail_vs_plant_mm": 149.61,
+   "ORG_shin_tail_vs_plant_mm": 149.6,
+   "foot_fk_control_vs_plant_mm": 149.6,
+   "angle_between_the_two_DEF_shin_segments_deg": 0.0
+  },
+  "20": {
+   "mesh_ankle_vertex_vs_plant_mm": 301.3,
+   "DEF_shin_tail_vs_plant_mm": 301.34,
+   "ORG_shin_tail_vs_plant_mm": 301.3,
+   "foot_fk_control_vs_plant_mm": 301.3,
+   "angle_between_the_two_DEF_shin_segments_deg": 0.0
+  }
+ },
+ "after": {
+  "3": {
+   "mesh_ankle_vertex_vs_plant_mm": 0.0,
+   "DEF_shin_tail_vs_plant_mm": 0.0,
+   "ORG_shin_tail_vs_plant_mm": 0.0,
+   "foot_fk_control_vs_plant_mm": 0.0,
+   "angle_between_the_two_DEF_shin_segments_deg": 0.0
+  },
+  "12": {
+   "mesh_ankle_vertex_vs_plant_mm": 149.6,
+   "DEF_shin_tail_vs_plant_mm": 149.61,
+   "ORG_shin_tail_vs_plant_mm": 149.6,
+   "foot_fk_control_vs_plant_mm": 149.6,
+   "angle_between_the_two_DEF_shin_segments_deg": 0.0
+  },
+  "20": {
+   "mesh_ankle_vertex_vs_plant_mm": 301.3,
+   "DEF_shin_tail_vs_plant_mm": 301.34,
+   "ORG_shin_tail_vs_plant_mm": 301.3,
+   "foot_fk_control_vs_plant_mm": 301.3,
+   "angle_between_the_two_DEF_shin_segments_deg": 0.0
+  }
+ }
+}

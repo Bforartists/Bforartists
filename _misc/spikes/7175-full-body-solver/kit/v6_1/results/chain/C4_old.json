@@ -1,0 +1,45 @@
+{
+ "code": "<work>/kit/v6_1/code",
+ "map": "<work>/kit/v6_1\\tmp\\cho_C4\\m_2984.json",
+ "L": 0.9999999660908809,
+ "tip": "A3.tip",
+ "mid": "A2",
+ "rows": {
+  "bend_0.5L_90": {
+   "bends_deg": [
+    103.8,
+    12.6,
+    86.0
+   ],
+   "bend_max": 103.8,
+   "bend_spread": 39.5,
+   "miss_mm": 0.6,
+   "max_frame_mm": 54.0,
+   "step_ms": null
+  },
+  "bend_0.7L_60": {
+   "bends_deg": [
+    72.4,
+    3.6,
+    66.1
+   ],
+   "bend_max": 72.4,
+   "bend_spread": 31.1,
+   "miss_mm": 0.5,
+   "max_frame_mm": 31.8,
+   "step_ms": null
+  },
+  "wide_1.5L_90": {
+   "reach_fraction": 0.873,
+   "angle_off_deg": 6.6,
+   "max_frame_mm": 95.3,
+   "pops": 15
+  },
+  "wide_1.5L_45": {
+   "reach_fraction": 0.95,
+   "angle_off_deg": 6.1,
+   "max_frame_mm": 25.1,
+   "pops": 0
+  }
+ }
+}

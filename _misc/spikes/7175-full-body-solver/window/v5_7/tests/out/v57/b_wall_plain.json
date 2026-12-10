@@ -1,0 +1,78 @@
+{
+ "kind": "plain",
+ "cases": {
+  "ranges after on at 10, off at 21": {
+   "ranges": [
+    [
+     10,
+     20
+    ]
+   ],
+   "prop_keys": [
+    [
+     9.0,
+     0.0
+    ],
+    [
+     10.0,
+     1.0
+    ],
+    [
+     20.0,
+     1.0
+    ],
+    [
+     21.0,
+     0.0
+    ]
+   ],
+   "slide_before_max_10_20": 243.09923319458932,
+   "slide_before_by_frame": {
+    "10": 0.0,
+    "15": 120.4,
+    "20": 243.1,
+    "21": 265.1,
+    "25": 336.4
+   }
+  },
+  "BAKE": {
+   "used": [
+    "BAKE"
+   ],
+   "ms": 681.089300000167,
+   "frames": 11,
+   "slide_10_20_max": 0.03178084781795897,
+   "slide_outside_range_max": null,
+   "hand_frame_to_frame_at_end_mm": 22.579413613596792,
+   "message": [
+    "RightHand: baked (11 frames, step 1)"
+   ]
+  },
+  "HOLDERS": {
+   "used": [
+    "HOLDER"
+   ],
+   "ms": 0.30780000088270754,
+   "frames": null,
+   "slide_10_20_max": 17.55198093529059,
+   "slide_outside_range_max": null,
+   "hand_frame_to_frame_at_end_mm": 247.49821727119598,
+   "message": [
+    "RightHand: holder PuppetHold_mixamorig_RightHand: IK constraint 'Puppet Hold' on mixamorig:RightForeArm (chain of 2), target PuppetHold_mixamorig_RightHand"
+   ]
+  },
+  "AUTO": {
+   "used": [
+    "HOLDER"
+   ],
+   "ms": 0.21439999909489416,
+   "frames": null,
+   "slide_10_20_max": 17.552109561431376,
+   "slide_outside_range_max": null,
+   "hand_frame_to_frame_at_end_mm": 247.49806827466873,
+   "message": [
+    "RightHand: holder PuppetHold_mixamorig_RightHand: IK constraint 'Puppet Hold' on mixamorig:RightForeArm (chain of 2), target PuppetHold_mixamorig_RightHand"
+   ]
+  }
+ }
+}

@@ -1,0 +1,93 @@
+{
+ "touch": {
+  "leaves": 5949,
+  "differing": 0,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": []
+ },
+ "pinned": {
+  "leaves": 4142,
+  "differing": 0,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": []
+ },
+ "keep": {
+  "leaves": 44,
+  "differing": 0,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": []
+ },
+ "memory": {
+  "leaves": 27,
+  "differing": 0,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": []
+ },
+ "touchkeys": {
+  "leaves": 328,
+  "differing": 0,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": []
+ },
+ "dragkeys": {
+  "leaves": 122,
+  "differing": 0,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": []
+ },
+ "repeat": {
+  "leaves": 110,
+  "differing": 0,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": []
+ },
+ "fit": {
+  "leaves": 1993,
+  "differing": 0,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": []
+ },
+ "hold": {
+  "leaves": 320,
+  "differing": 0,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": []
+ },
+ "roundtrip": {
+  "leaves": 375,
+  "differing": 0,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": []
+ },
+ "quatkeys": {
+  "leaves": 192,
+  "differing": 0,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": []
+ },
+ "smalldrag": {
+  "leaves": 120,
+  "differing": 0,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": []
+ },
+ "newcurve": {
+  "leaves": 8,
+  "differing": 0,
+  "only_v5": 0,
+  "only_v51": 0,
+  "top": []
+ }
+}

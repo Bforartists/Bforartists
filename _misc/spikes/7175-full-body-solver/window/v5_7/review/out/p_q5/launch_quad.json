@@ -1,0 +1,811 @@
+{
+ "name": "quad",
+ "launch": "<work>/variety/quadruped/review/launch_auto2.json",
+ "code": "<work>/window/v5_7/review/code_patch/code",
+ "keys": [
+  "armature",
+  "blend",
+  "default_pins",
+  "map",
+  "notes"
+ ],
+ "map": "<work>/variety/quadruped/review/maps/dog_auto2_final.json",
+ "armature": "PLAIN QUADRUPED",
+ "fk_start": false,
+ "default_pins_key": true,
+ "notes_chars": 669,
+ "sidebar_lines": 19,
+ "sidebar_chars_shown": 651,
+ "sidebar_longest_line": 38,
+ "sidebar_words_lost": 0,
+ "overlay_lines_total": 7,
+ "overlay_lines_shown": 7,
+ "map_pins_default": [
+  "foot:DEF-toe.L",
+  "foot:DEF-toe.R",
+  "foot:DEF-front_toe.L",
+  "foot:DEF-front_toe.R"
+ ],
+ "map_pins_parts": {
+  "foot:DEF-toe.L": [
+   "DEF-toe.L",
+   "DEF-toe.L.tip"
+  ],
+  "foot:DEF-toe.R": [
+   "DEF-toe.R",
+   "DEF-toe.R.tip"
+  ],
+  "foot:DEF-front_toe.L": [
+   "DEF-front_toe.L",
+   "DEF-front_toe.L.tip"
+  ],
+  "foot:DEF-front_toe.R": [
+   "DEF-front_toe.R",
+   "DEF-front_toe.R.tip"
+  ]
+ },
+ "armatures": [
+  "PLAIN QUADRUPED"
+ ],
+ "libraries": [],
+ "prepare": "ok (window_setup.prepare)",
+ "prepare_info": {
+  "tool": true,
+  "default_pins": [
+   "DEF-front_toe.L",
+   "DEF-front_toe.L.tip",
+   "DEF-front_toe.R",
+   "DEF-front_toe.R.tip",
+   "DEF-toe.L",
+   "DEF-toe.L.tip",
+   "DEF-toe.R",
+   "DEF-toe.R.tip"
+  ],
+  "kind": "custom",
+  "armature": "PLAIN QUADRUPED",
+  "mode_now": "POSE",
+  "map": "<work>/variety/quadruped/review/maps/dog_auto2_final.json",
+  "joints": 36
+ },
+ "joints": 36,
+ "pins_at_start": [
+  "DEF-front_toe.L",
+  "DEF-front_toe.L.tip",
+  "DEF-front_toe.R",
+  "DEF-front_toe.R.tip",
+  "DEF-toe.L",
+  "DEF-toe.L.tip",
+  "DEF-toe.R",
+  "DEF-toe.R.tip"
+ ],
+ "mode": "POSE",
+ "drag": {
+  "joint": "DEF-spine.011.tip",
+  "direction": "up",
+  "moved_mm": 72.31770980925401,
+  "per_move_mm": [
+   6.6,
+   13.2,
+   19.8,
+   26.4,
+   32.9,
+   39.4,
+   45.8,
+   52.1,
+   58.1,
+   63.1,
+   67.8,
+   72.3
+  ],
+  "root_pinned_moved_mm": 0.09653130018735247,
+  "unfollowed": []
+ },
+ "undo": {
+  "pose_back_mm": 0.0,
+  "pins_after_undo": [
+   "DEF-front_toe.L",
+   "DEF-front_toe.L.tip",
+   "DEF-front_toe.R",
+   "DEF-front_toe.R.tip",
+   "DEF-spine.004",
+   "DEF-toe.L",
+   "DEF-toe.L.tip",
+   "DEF-toe.R",
+   "DEF-toe.R.tip"
+  ]
+ },
+ "check_after_undo": {
+  "reason": "after undo",
+  "replanted": false,
+  "n": 0,
+  "diff_mm": 6.272628052490187e-07,
+  "diff_rot": 4.993870023924956e-10
+ },
+ "surface": {
+  "section_vertex_counts_top": {
+   "DEF-spine.005": 47
+  },
+  "which": "trunk",
+  "pins": [
+   "DEF-front_toe.L",
+   "DEF-front_toe.L.tip",
+   "DEF-front_toe.R",
+   "DEF-front_toe.R.tip",
+   "DEF-spine.004",
+   "DEF-toe.L",
+   "DEF-toe.L.tip",
+   "DEF-toe.R",
+   "DEF-toe.R.tip"
+  ],
+  "section": "DEF-spine.005",
+  "view_yaw_deg": 28.0,
+  "kind": "rot",
+  "dragged_joint": "DEF-spine.005",
+  "lever": "DEF-thigh.L",
+  "angle_reached_deg": 18.86,
+  "zero_travel_move_max_mm": 0.0,
+  "zero_travel_worst_joint": "DEF-spine.004",
+  "first_mouse_travel_mm": 1.574,
+  "first_frame_max_mm": 7.345,
+  "first_frame_worst_joint": "DEF-front_shin.R",
+  "first_frame_top3": {
+   "DEF-front_shin.R": 7.345,
+   "DEF-front_shin.L": 4.239,
+   "DEF-spine.011.tip": 3.678
+  },
+  "root_pin_slip_max_mm": 0.0,
+  "root_pinned": true,
+  "section_joint_moved_mm": 0.0,
+  "max_joint_moved_mm": 136.5,
+  "pops": 0,
+  "max_step_per_move_mm": [
+   7.3,
+   14.7,
+   16.0,
+   16.9,
+   17.8,
+   17.4,
+   16.0,
+   13.9,
+   11.4,
+   8.5,
+   5.4,
+   1.9,
+   0.7
+  ],
+  "angle_per_move_deg": [
+   0.5,
+   1.9,
+   3.8,
+   6.2,
+   8.6,
+   11.0,
+   13.2,
+   15.1,
+   16.7,
+   17.9,
+   18.6,
+   18.9
+  ],
+  "step_ms_median": 7.88,
+  "step_ms_max": 9.15,
+  "unfollowed": [],
+  "joint_drag_cmp": {
+   "joint": "DEF-spine.006",
+   "pops": 0,
+   "max_step_per_move_mm": [
+    0.9,
+    3.3,
+    4.8,
+    6.2,
+    7.2,
+    7.9,
+    8.0,
+    7.7,
+    6.2,
+    3.5,
+    1.6,
+    0.5
+   ],
+   "root_slip_mm": 0.337,
+   "max_joint_moved_mm": 55.8
+  },
+  "undo": {
+   "pose_back_mm": 0.0,
+   "pins_same": true
+  }
+ },
+ "surface_limb": {
+  "section_vertex_counts_top": {
+   "DEF-shin.L": 26,
+   "DEF-shin.R": 26,
+   "DEF-front_shin.L": 29,
+   "DEF-front_shin.R": 29,
+   "DEF-thigh.L": 23
+  },
+  "which": "limb",
+  "pins": [
+   "DEF-front_toe.L",
+   "DEF-front_toe.L.tip",
+   "DEF-front_toe.R",
+   "DEF-front_toe.R.tip",
+   "DEF-spine.004",
+   "DEF-toe.L",
+   "DEF-toe.L.tip",
+   "DEF-toe.R",
+   "DEF-toe.R.tip"
+  ],
+  "section": "DEF-shin.L",
+  "view_yaw_deg": 28.0,
+  "kind": "rot",
+  "dragged_joint": "DEF-shin.L",
+  "lever": "DEF-foot.L",
+  "angle_reached_deg": 35.51,
+  "zero_travel_move_max_mm": 0.0,
+  "zero_travel_worst_joint": "DEF-spine.004",
+  "first_mouse_travel_mm": 1.574,
+  "first_frame_max_mm": 5.792,
+  "first_frame_worst_joint": "DEF-thigh.R",
+  "first_frame_top3": {
+   "DEF-thigh.R": 5.792,
+   "DEF-thigh.L": 5.762,
+   "DEF-shin.R": 4.127
+  },
+  "root_pin_slip_max_mm": 31.049,
+  "root_pinned": true,
+  "section_joint_moved_mm": 73.34,
+  "max_joint_moved_mm": 139.8,
+  "pops": 0,
+  "max_step_per_move_mm": [
+   5.8,
+   14.6,
+   19.3,
+   21.1,
+   21.4,
+   26.5,
+   22.2,
+   20.7,
+   8.1,
+   6.4,
+   14.7,
+   3.0,
+   14.2
+  ],
+  "angle_per_move_deg": [
+   1.3,
+   4.6,
+   9.2,
+   14.3,
+   19.2,
+   23.6,
+   27.3,
+   30.3,
+   32.6,
+   34.2,
+   35.2,
+   35.5
+  ],
+  "step_ms_median": 10.64,
+  "step_ms_max": 30.93,
+  "unfollowed": [],
+  "joint_drag_cmp": {
+   "joint": "DEF-foot.L",
+   "pops": 0,
+   "max_step_per_move_mm": [
+    2.8,
+    7.2,
+    8.4,
+    8.5,
+    9.4,
+    9.2,
+    8.8,
+    8.3,
+    7.3,
+    5.8,
+    3.9,
+    1.4
+   ],
+   "root_slip_mm": 0.011,
+   "max_joint_moved_mm": 68.1
+  },
+  "undo": {
+   "pose_back_mm": 0.0,
+   "pins_same": true
+  }
+ },
+ "check_after_object_move": {
+  "reason": "press",
+  "replanted": true,
+  "n": 9,
+  "diff_mm": 100.00000186072158,
+  "diff_rot": 4.993870023924956e-10
+ },
+ "root_pin_vs_joint_after_press_mm": 0.0,
+ "first_frame_root_mm": 0.00274391845064644,
+ "overlay": [
+  {
+   "case": "idle, no pins",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 17,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 0,
+   "tints_expected": 0,
+   "blue": 0,
+   "red": 0,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "range_texts": [],
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "idle, lock joint on chain, lock stop + pin rot on branch, pin loc on leaf, lock + pin rot on non-end leaf",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 17,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 5,
+   "tints_expected": 5,
+   "blue": 3,
+   "red": 2,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "range_texts": [],
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "hover on the branching joint",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 18,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 5,
+   "tints_expected": 5,
+   "blue": 3,
+   "red": 2,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "range_texts": [],
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "hover on the leaf",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 18,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 5,
+   "tints_expected": 5,
+   "blue": 3,
+   "red": 2,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "range_texts": [],
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "during a drag (hover = dragged joint)",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 19,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 5,
+   "tints_expected": 5,
+   "blue": 3,
+   "red": 2,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "range_texts": [],
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "during a drag, pin rot switched on mid drag",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 19,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 6,
+   "tints_expected": 6,
+   "blue": 3,
+   "red": 3,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "range_texts": [],
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "pin ranges: leaf held 1-20, a free joint with a range 30-40 (not held at frame 1)",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 19,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 6,
+   "tints_expected": 6,
+   "blue": 3,
+   "red": 3,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "range_texts": [
+    "pin 30-40",
+    "held 1-20"
+   ],
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "forced error 1",
+   "err_attr": "ZeroDivisionError('forced by the review')",
+   "escaped": null,
+   "texts": 1,
+   "has_hint": false,
+   "has_legend": false,
+   "has_title": false,
+   "red_error_text": [
+    "overlay error: ZeroDivisionError (see console)"
+   ],
+   "tints": 6,
+   "tints_expected": 6,
+   "blue": 3,
+   "red": 3,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 1,
+   "range_texts": [],
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "forced error 2",
+   "err_attr": "ZeroDivisionError('forced by the review')",
+   "escaped": null,
+   "texts": 1,
+   "has_hint": false,
+   "has_legend": false,
+   "has_title": false,
+   "red_error_text": [
+    "overlay error: ZeroDivisionError (see console)"
+   ],
+   "tints": 6,
+   "tints_expected": 6,
+   "blue": 3,
+   "red": 3,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 1,
+   "range_texts": [],
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "forced error 3",
+   "err_attr": "ZeroDivisionError('forced by the review')",
+   "escaped": null,
+   "texts": 1,
+   "has_hint": false,
+   "has_legend": false,
+   "has_title": false,
+   "red_error_text": [
+    "overlay error: ZeroDivisionError (see console)"
+   ],
+   "tints": 6,
+   "tints_expected": 6,
+   "blue": 3,
+   "red": 3,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 1,
+   "range_texts": [],
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "after the error went away",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 17,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 6,
+   "tints_expected": 6,
+   "blue": 3,
+   "red": 3,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 1,
+   "range_texts": [],
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  }
+ ]
+}

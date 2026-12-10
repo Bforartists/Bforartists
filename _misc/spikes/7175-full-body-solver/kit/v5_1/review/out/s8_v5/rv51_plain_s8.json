@@ -1,0 +1,265 @@
+{
+ "kind": "plain",
+ "K": 1.0,
+ "height_m": 1.8539999276399612,
+ "code": "<work>/kit/v5/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "13c8e7767b6ec2d4",
+ "s8n6": [
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "1 big move",
+   "miss_mm": 1.6,
+   "target_from_start_mm": 424.3,
+   "start_from_file": false,
+   "n_pops": 1,
+   "max_ratio": 5.44,
+   "slip": 0.0
+  },
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "2a sweep fwd",
+   "miss_mm": 0.64,
+   "target_from_start_mm": 375.5,
+   "start_from_file": false,
+   "n_pops": 1,
+   "max_ratio": 5.0,
+   "slip": 0.0
+  },
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "2b sweep fwd-up",
+   "miss_mm": 0.14,
+   "target_from_start_mm": 366.1,
+   "start_from_file": false,
+   "n_pops": 0,
+   "max_ratio": 0.9,
+   "slip": 0.0
+  },
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "2c sweep across",
+   "miss_mm": 0.4,
+   "target_from_start_mm": 498.7,
+   "start_from_file": false,
+   "n_pops": 0,
+   "max_ratio": 1.0,
+   "slip": 0.0
+  },
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "3a place elbow-up",
+   "miss_mm": 1.4,
+   "target_from_start_mm": 511.6,
+   "start_from_file": false,
+   "n_pops": 5,
+   "max_ratio": 2.33,
+   "slip": 0.041
+  },
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "3b place elbow-fwd",
+   "miss_mm": 0.45,
+   "target_from_start_mm": 391.0,
+   "start_from_file": false,
+   "n_pops": 1,
+   "max_ratio": 1.07,
+   "slip": 0.006
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "1 big move",
+   "miss_mm": 0.19,
+   "target_from_start_mm": 424.3,
+   "start_from_file": false,
+   "n_pops": 0,
+   "max_ratio": 1.16,
+   "slip": 0.0
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "2a sweep fwd",
+   "miss_mm": 0.62,
+   "target_from_start_mm": 396.5,
+   "start_from_file": false,
+   "n_pops": 0,
+   "max_ratio": 3.41,
+   "slip": 0.02
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "2b sweep fwd-up",
+   "miss_mm": 0.07,
+   "target_from_start_mm": 366.0,
+   "start_from_file": false,
+   "n_pops": 0,
+   "max_ratio": 1.28,
+   "slip": 0.007
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "2c sweep across",
+   "miss_mm": 0.32,
+   "target_from_start_mm": 498.6,
+   "start_from_file": false,
+   "n_pops": 0,
+   "max_ratio": 1.0,
+   "slip": 0.032
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "3a place elbow-up",
+   "miss_mm": 1.43,
+   "target_from_start_mm": 498.7,
+   "start_from_file": false,
+   "n_pops": 5,
+   "max_ratio": 2.96,
+   "slip": 0.033
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "3b place elbow-fwd",
+   "miss_mm": 0.19,
+   "target_from_start_mm": 391.0,
+   "start_from_file": false,
+   "n_pops": 3,
+   "max_ratio": 33.0,
+   "slip": 0.083
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 0.5,
+   "target_mm": 72.1,
+   "miss_mm": 2.13,
+   "miss_before_release": 2.13,
+   "participation": [],
+   "slip": 0.005
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 0.75,
+   "target_mm": 108.2,
+   "miss_mm": 1.98,
+   "miss_before_release": 1.98,
+   "participation": [],
+   "slip": 0.026
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 1.0,
+   "target_mm": 144.2,
+   "miss_mm": 1.78,
+   "miss_before_release": 1.78,
+   "participation": [],
+   "slip": 0.039
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 1.25,
+   "target_mm": 180.3,
+   "miss_mm": 1.81,
+   "miss_before_release": 1.81,
+   "participation": [],
+   "slip": 0.028
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 1.5,
+   "target_mm": 216.3,
+   "miss_mm": 2.13,
+   "miss_before_release": 2.13,
+   "participation": [],
+   "slip": 0.043
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 2.0,
+   "target_mm": 288.4,
+   "miss_mm": 2.57,
+   "miss_before_release": 2.57,
+   "participation": [],
+   "slip": 0.019
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 0.5,
+   "target_mm": 72.1,
+   "miss_mm": 2.07,
+   "miss_before_release": 2.07,
+   "participation": [],
+   "slip": 0.002
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 0.75,
+   "target_mm": 108.2,
+   "miss_mm": 2.19,
+   "miss_before_release": 2.19,
+   "participation": [],
+   "slip": 0.013
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 1.0,
+   "target_mm": 144.2,
+   "miss_mm": 2.3,
+   "miss_before_release": 2.3,
+   "participation": [],
+   "slip": 0.002
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 1.25,
+   "target_mm": 180.3,
+   "miss_mm": 2.44,
+   "miss_before_release": 2.44,
+   "participation": [],
+   "slip": 0.002
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 1.5,
+   "target_mm": 216.3,
+   "miss_mm": 2.08,
+   "miss_before_release": 2.08,
+   "participation": [],
+   "slip": 0.003
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 2.0,
+   "target_mm": 288.4,
+   "miss_mm": 1.65,
+   "miss_before_release": 1.65,
+   "participation": [],
+   "slip": 0.003
+  }
+ ],
+ "seconds": {
+  "s8n6": 22.5
+ }
+}

@@ -1,0 +1,1086 @@
+{
+ "summary": {
+  "map": "<work>/variety/tube/maps/T12.json",
+  "blend": "<work>/variety\\cloudrig\\review\\tmp\\x_t12\\rig.blend",
+  "mode": "keep",
+  "deg": 20.0,
+  "tol": 5.0,
+  "K": 1.0,
+  "base": {
+   "gap_clamp": 0.0,
+   "worst_clamp": "t01",
+   "mesh_max": 0.0,
+   "mesh_regions": [
+    [
+     "t01",
+     0.0
+    ],
+    [
+     "t02",
+     0.0
+    ],
+    [
+     "t03",
+     0.0
+    ],
+    [
+     "t04",
+     0.0
+    ]
+   ],
+   "gap_raw": 0.0,
+   "worst_raw": "t01"
+  },
+  "n": 12,
+  "fail": [],
+  "limit": [],
+  "skipped": [],
+  "switches": {}
+ },
+ "rows": [
+  {
+   "control": "t01",
+   "kind": "ik_target",
+   "joint": "t01",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t05",
+       0.0
+      ],
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "-20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t05",
+       0.0
+      ],
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "+40": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t05",
+       0.0
+      ],
+      [
+       "t08",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "t02",
+   "kind": "rot",
+   "joint": "t02",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t05",
+       0.0
+      ],
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "-20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t05",
+       0.0
+      ],
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "+40": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t05",
+       0.0
+      ],
+      [
+       "t08",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "t03",
+   "kind": "rot",
+   "joint": "t03",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t05",
+       0.0
+      ],
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "-20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t05",
+       0.0
+      ],
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "+40": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t05",
+       0.0
+      ],
+      [
+       "t08",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "t04",
+   "kind": "rot",
+   "joint": "t04",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t04",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t05",
+       0.0
+      ],
+      [
+       "t07",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "-20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t04",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t05",
+       0.0
+      ],
+      [
+       "t07",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "+40": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t05",
+       0.0
+      ],
+      [
+       "t08",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "t05",
+   "kind": "rot",
+   "joint": "t05",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t05",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "-20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t05",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "+40": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t08",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t05",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "t06",
+   "kind": "rot",
+   "joint": "t06",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t06",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "-20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t06",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "+40": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t08",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t06",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "t07",
+   "kind": "rot",
+   "joint": "t07",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ],
+      [
+       "t09",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "-20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ],
+      [
+       "t09",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "+40": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t07",
+       0.0
+      ],
+      [
+       "t08",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t10",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "t08",
+   "kind": "rot",
+   "joint": "t08",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t08",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ],
+      [
+       "t09",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "-20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t08",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ],
+      [
+       "t09",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "+40": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t08",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t10",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "t09",
+   "kind": "rot",
+   "joint": "t09",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ],
+      [
+       "t09",
+       0.0
+      ],
+      [
+       "t10",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "-20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ],
+      [
+       "t09",
+       0.0
+      ],
+      [
+       "t10",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "+40": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t10",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ],
+      [
+       "t09",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "t10",
+   "kind": "rot",
+   "joint": "t10",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ],
+      [
+       "t10",
+       0.0
+      ],
+      [
+       "t09",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "-20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ],
+      [
+       "t10",
+       0.0
+      ],
+      [
+       "t09",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "+40": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t10",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ],
+      [
+       "t09",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "t11",
+   "kind": "rot",
+   "joint": "t11",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t11",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t10",
+       0.0
+      ],
+      [
+       "t01",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "-20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t11",
+       0.0
+      ],
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t10",
+       0.0
+      ],
+      [
+       "t01",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "+40": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ],
+      [
+       "t10",
+       0.0
+      ],
+      [
+       "t01",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "t12",
+   "kind": "rot",
+   "joint": "t12",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ],
+      [
+       "t01",
+       0.0
+      ],
+      [
+       "t02",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "-20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ],
+      [
+       "t01",
+       0.0
+      ],
+      [
+       "t02",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    },
+    "+40": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "t01",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "t12",
+       0.0
+      ],
+      [
+       "t11",
+       0.0
+      ],
+      [
+       "t01",
+       0.0
+      ],
+      [
+       "t02",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "t01"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  }
+ ]
+}

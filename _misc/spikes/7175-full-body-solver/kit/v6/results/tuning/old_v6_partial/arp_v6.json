@@ -1,0 +1,175 @@
+{
+ "kind": "arp",
+ "code": "<work>/kit/v6/code",
+ "rows": {
+  "W1": {
+   "chest_reach_mm": 85.4,
+   "miss_mm": 26.8,
+   "head_moved_mm": 85.4,
+   "hips_moved_mm": 0.3,
+   "hand_R_moved_mm": 85.4,
+   "hand_L_moved_mm": 85.4,
+   "bends_deg": {
+    "spine1": 24.0,
+    "spine2": 24.0,
+    "neck": 0.0,
+    "head": 0.0,
+    "hips": 0.0
+   },
+   "arm_local_change_deg": [
+    0.0,
+    null
+   ],
+   "max_frame_mm": 4.4,
+   "unfollowed": 0
+  },
+  "W2": {
+   "chest_reach_mm": 86.7,
+   "miss_mm": 23.6,
+   "head_moved_mm": 86.7,
+   "hips_moved_mm": 0.2,
+   "hand_R_moved_mm": 86.7,
+   "hand_L_moved_mm": 86.7,
+   "bends_deg": {
+    "spine1": 24.4,
+    "spine2": 24.4,
+    "neck": 0.0,
+    "head": 0.0,
+    "hips": 0.0
+   },
+   "arm_local_change_deg": [
+    0.0,
+    null
+   ],
+   "max_frame_mm": 4.4,
+   "unfollowed": 0
+  },
+  "W3_bow": {
+   "head_miss_mm": 2.1,
+   "bends_deg": {
+    "spine1": 9.1,
+    "spine2": 9.1,
+    "neck": 35.6,
+    "head": 48.6,
+    "hips": 0.0
+   },
+   "hips_moved_mm": 35.0,
+   "max_frame_mm": 26.9
+  },
+  "SH_shoulder_back120": {
+   "miss_mm": 1.2,
+   "spine_twist_deg": {
+    "spine1": 13.4,
+    "spine2": 13.4
+   },
+   "chest_twist_total_deg": -26.8,
+   "arm_local_change_deg": [
+    29.8,
+    "RightArm"
+   ],
+   "hand_L_moved_mm": 342.1,
+   "hand_R_moved_mm": 119.0,
+   "max_frame_mm": 18.4
+  },
+  "KN_left_knee_up": {
+   "knee_deg_before": 174.5,
+   "knee_deg_after": 113.9,
+   "miss_mm": 10.2,
+   "max_frame_mm": 21.4,
+   "frames_over_12mm": 25,
+   "hips_moved_mm": 189.5
+  },
+  "KN_right_knee_up": {
+   "knee_deg_before": 174.5,
+   "knee_deg_after": 113.9,
+   "miss_mm": 10.2,
+   "max_frame_mm": 21.8,
+   "frames_over_12mm": 25,
+   "hips_moved_mm": 189.5
+  },
+  "TW_chest_front_+40": {
+   "reached_twist_deg": 36.6,
+   "target_deg": 40,
+   "grab_miss_mm": 0.9,
+   "spine_twist_deg": {
+    "spine1": 18.3,
+    "spine2": 18.3
+   },
+   "arm_local_change_deg": [
+    0.0,
+    null
+   ],
+   "hand_moved_mm": 495.2,
+   "hips_moved_mm": 0.0,
+   "max_frame_mm": 21.7,
+   "unfollowed": 0
+  },
+  "TW_chest_front_-40": {
+   "reached_twist_deg": -36.6,
+   "target_deg": -40,
+   "grab_miss_mm": 0.9,
+   "spine_twist_deg": {
+    "spine1": -18.3,
+    "spine2": -18.3
+   },
+   "arm_local_change_deg": [
+    0.0,
+    null
+   ],
+   "hand_moved_mm": 495.2,
+   "hips_moved_mm": 0.0,
+   "max_frame_mm": 21.7,
+   "unfollowed": 0
+  },
+  "HD_nose_+40": {
+   "reached_twist_deg": 33.5,
+   "target_deg": 40,
+   "grab_miss_mm": 0.1,
+   "spine_twist_deg": {
+    "spine1": 0.0,
+    "spine2": 0.0
+   },
+   "arm_local_change_deg": [
+    0.0,
+    null
+   ],
+   "hand_moved_mm": 0.0,
+   "hips_moved_mm": 0.0,
+   "max_frame_mm": 3.9,
+   "unfollowed": 0
+  },
+  "HD_nose_-40": {
+   "reached_twist_deg": -33.5,
+   "target_deg": -40,
+   "grab_miss_mm": 0.1,
+   "spine_twist_deg": {
+    "spine1": 0.0,
+    "spine2": 0.0
+   },
+   "arm_local_change_deg": [
+    0.0,
+    null
+   ],
+   "hand_moved_mm": 0.0,
+   "hips_moved_mm": 0.0,
+   "max_frame_mm": 3.9,
+   "unfollowed": 0
+  },
+  "FR_forearm_roll_+60": {
+   "reached_roll_deg": 57.2,
+   "grab_miss_mm": 1.9,
+   "elbow_moved_mm": 0.0,
+   "wrist_moved_mm": 0.0,
+   "max_frame_mm": 1.9,
+   "elbow_is_hinge": true
+  },
+  "FR_forearm_roll_-60": {
+   "reached_roll_deg": -56.9,
+   "grab_miss_mm": 2.2,
+   "elbow_moved_mm": 0.0,
+   "wrist_moved_mm": 0.0,
+   "max_frame_mm": 2.2,
+   "elbow_is_hinge": true
+  }
+ }
+}

@@ -1,0 +1,378 @@
+{
+ "kind": "rigify",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "code": "<work>/kit/v5_2/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "27003bc136e78009",
+ "s8n6": [
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "1 big move",
+   "miss_mm": 3.94,
+   "target_from_start_mm": 424.3,
+   "start_from_file": false,
+   "n_pops": 0,
+   "max_ratio": 0.91,
+   "slip": 0.0
+  },
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "2a sweep fwd",
+   "miss_mm": 0.69,
+   "target_from_start_mm": 358.8,
+   "start_from_file": false,
+   "n_pops": 1,
+   "max_ratio": 5.29,
+   "slip": 0.0
+  },
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "2b sweep fwd-up",
+   "miss_mm": 68.92,
+   "target_from_start_mm": 302.1,
+   "start_from_file": false,
+   "n_pops": 0,
+   "max_ratio": 0.92,
+   "slip": 0.0
+  },
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "2c sweep across",
+   "miss_mm": 51.32,
+   "target_from_start_mm": 511.9,
+   "start_from_file": false,
+   "n_pops": 0,
+   "max_ratio": 1.0,
+   "slip": 0.0
+  },
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "3a place elbow-up",
+   "miss_mm": 53.33,
+   "target_from_start_mm": 508.8,
+   "start_from_file": false,
+   "n_pops": 6,
+   "max_ratio": 6.55,
+   "slip": 0.947
+  },
+  {
+   "scenario": "S8",
+   "solver": "puppet",
+   "step": "3b place elbow-fwd",
+   "miss_mm": 381.17,
+   "target_from_start_mm": 262.7,
+   "start_from_file": false,
+   "n_pops": 15,
+   "max_ratio": 4.47,
+   "slip": 0.166
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "1 big move",
+   "miss_mm": 4.25,
+   "target_from_start_mm": 424.3,
+   "start_from_file": false,
+   "n_pops": 8,
+   "max_ratio": 9.29,
+   "slip": 0.0
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "2a sweep fwd",
+   "miss_mm": 0.62,
+   "target_from_start_mm": 413.5,
+   "start_from_file": false,
+   "n_pops": 2,
+   "max_ratio": 5.6,
+   "slip": 0.013
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "2b sweep fwd-up",
+   "miss_mm": 2.06,
+   "target_from_start_mm": 364.7,
+   "start_from_file": false,
+   "n_pops": 0,
+   "max_ratio": 1.18,
+   "slip": 0.02
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "2c sweep across",
+   "miss_mm": 96.61,
+   "target_from_start_mm": 555.4,
+   "start_from_file": false,
+   "n_pops": 0,
+   "max_ratio": 0.99,
+   "slip": 0.043
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "3a place elbow-up",
+   "miss_mm": 205.58,
+   "target_from_start_mm": 493.5,
+   "start_from_file": false,
+   "n_pops": 11,
+   "max_ratio": 14.83,
+   "slip": 0.839
+  },
+  {
+   "scenario": "S8",
+   "solver": "old",
+   "step": "3b place elbow-fwd",
+   "miss_mm": 163.77,
+   "target_from_start_mm": 400.6,
+   "start_from_file": false,
+   "n_pops": 4,
+   "max_ratio": 13.0,
+   "slip": 49.78
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 0.5,
+   "target_mm": 72.1,
+   "miss_mm": 3.9,
+   "miss_before_release": 3.9,
+   "participation": [
+    1.0
+   ],
+   "slip": 0.278
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 0.75,
+   "target_mm": 108.2,
+   "miss_mm": 5.06,
+   "miss_before_release": 5.06,
+   "participation": [
+    1.0
+   ],
+   "slip": 0.273
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 1.0,
+   "target_mm": 144.2,
+   "miss_mm": 6.24,
+   "miss_before_release": 6.24,
+   "participation": [
+    1.0
+   ],
+   "slip": 0.292
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 1.25,
+   "target_mm": 180.3,
+   "miss_mm": 7.44,
+   "miss_before_release": 7.44,
+   "participation": [
+    1.0
+   ],
+   "slip": 0.232
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 1.5,
+   "target_mm": 216.3,
+   "miss_mm": 8.66,
+   "miss_before_release": 8.66,
+   "participation": [
+    1.0
+   ],
+   "slip": 0.293
+  },
+  {
+   "scenario": "N6",
+   "solver": "puppet",
+   "scale": 2.0,
+   "target_mm": 288.4,
+   "miss_mm": 11.15,
+   "miss_before_release": 11.15,
+   "participation": [
+    1.0
+   ],
+   "slip": 0.249
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 0.5,
+   "target_mm": 72.1,
+   "miss_mm": 7.2,
+   "miss_before_release": 7.2,
+   "participation": [],
+   "slip": 0.276
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 0.75,
+   "target_mm": 108.2,
+   "miss_mm": 10.47,
+   "miss_before_release": 10.47,
+   "participation": [],
+   "slip": 0.272
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 1.0,
+   "target_mm": 144.2,
+   "miss_mm": 13.73,
+   "miss_before_release": 13.73,
+   "participation": [],
+   "slip": 0.238
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 1.25,
+   "target_mm": 180.3,
+   "miss_mm": 16.98,
+   "miss_before_release": 16.98,
+   "participation": [],
+   "slip": 0.279
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 1.5,
+   "target_mm": 216.3,
+   "miss_mm": 20.24,
+   "miss_before_release": 20.24,
+   "participation": [],
+   "slip": 0.282
+  },
+  {
+   "scenario": "N6",
+   "solver": "old",
+   "scale": 2.0,
+   "target_mm": 288.4,
+   "miss_mm": 26.74,
+   "miss_before_release": 26.74,
+   "participation": [],
+   "slip": 0.283
+  }
+ ],
+ "seconds": {
+  "s8n6": 113.0,
+  "touch": 148.3
+ },
+ "touch": [
+  {
+   "test": "touch (step API)",
+   "dragged": "RightHandTip",
+   "pins": [],
+   "mesh_after_mm": 0.0,
+   "touch": true
+  },
+  {
+   "test": "cancel",
+   "dragged": "RightHandTip",
+   "mesh_after_mm": 0.0
+  },
+  {
+   "test": "repeat erratic 120 moves x3",
+   "dragged": "RightHandTip",
+   "rep2_mm": 0.0,
+   "rep3_mm": 0.0
+  },
+  {
+   "test": "touch (step API)",
+   "dragged": "RightHandTip",
+   "pins": [
+    "hips"
+   ],
+   "mesh_after_mm": 0.0,
+   "touch": true
+  },
+  {
+   "test": "cancel",
+   "dragged": "RightHandTip",
+   "mesh_after_mm": 0.0
+  },
+  {
+   "test": "repeat erratic 120 moves x3",
+   "dragged": "RightHandTip",
+   "rep2_mm": 0.0,
+   "rep3_mm": 0.0
+  },
+  {
+   "test": "touch (step API)",
+   "dragged": "Hips",
+   "pins": [
+    "footL",
+    "footR"
+   ],
+   "mesh_after_mm": 0.0,
+   "touch": true
+  },
+  {
+   "test": "cancel",
+   "dragged": "Hips",
+   "mesh_after_mm": 0.0
+  },
+  {
+   "test": "repeat erratic 120 moves x3",
+   "dragged": "Hips",
+   "rep2_mm": 0.0,
+   "rep3_mm": 0.0
+  },
+  {
+   "test": "touch (step API)",
+   "dragged": "Head",
+   "pins": [
+    "footL",
+    "footR"
+   ],
+   "mesh_after_mm": 0.0,
+   "touch": true
+  },
+  {
+   "test": "cancel",
+   "dragged": "Head",
+   "mesh_after_mm": 0.0
+  },
+  {
+   "test": "repeat erratic 120 moves x3",
+   "dragged": "Head",
+   "rep2_mm": 0.0,
+   "rep3_mm": 0.0
+  },
+  {
+   "test": "touch (step API)",
+   "dragged": "LeftFoot",
+   "pins": [],
+   "mesh_after_mm": 0.0,
+   "touch": true
+  },
+  {
+   "test": "cancel",
+   "dragged": "LeftFoot",
+   "mesh_after_mm": 0.0
+  },
+  {
+   "test": "repeat erratic 120 moves x3",
+   "dragged": "LeftFoot",
+   "rep2_mm": 0.0,
+   "rep3_mm": 0.0
+  }
+ ]
+}

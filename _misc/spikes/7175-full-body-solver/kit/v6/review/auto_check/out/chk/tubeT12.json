@@ -1,0 +1,420 @@
+{
+ "summary": {
+  "map": "T12.json",
+  "crashed": null,
+  "seconds": 2.1,
+  "kit_restored_flag": true,
+  "my_diff_count": 0,
+  "my_diff_max": 0.0,
+  "my_diff_first": [],
+  "problems": [],
+  "warnings": [],
+  "notes": [
+   "the map has no scenarios table (or not reach / crouch / step): made from the skeleton in memory (V6)"
+  ],
+  "stopped": null,
+  "straight_at_rest": [],
+  "roundtrip": {
+   "verdict": "PASS",
+   "n": 12,
+   "per_joint_bad": {},
+   "rot_max_deg": 0.01,
+   "mm_max": 0.001
+  },
+  "keys": [
+   "problems",
+   "notes",
+   "warnings",
+   "overridden_in_stored_state",
+   "skeleton",
+   "rest_vs_deform_mm",
+   "fk_single_joint",
+   "hinge_axes",
+   "fixed_joints_with_control",
+   "switches",
+   "fit_fk",
+   "switch_states",
+   "written_controls_without_parent_or_with_constraints",
+   "straight_at_rest",
+   "trunk_twist",
+   "roundtrip",
+   "restored"
+  ]
+ },
+ "full": {
+  "problems": [],
+  "notes": [
+   "the map has no scenarios table (or not reach / crouch / step): made from the skeleton in memory (V6)"
+  ],
+  "warnings": [],
+  "overridden_in_stored_state": [],
+  "skeleton": {
+   "n_joints": 13,
+   "dof": 39,
+   "height_m": 2.0,
+   "scale": 1.08,
+   "K": 1.0,
+   "forward": [
+    0.0,
+    -1.0,
+    0.0
+   ],
+   "lateral": [
+    0.0,
+    0.0,
+    -1.0
+   ],
+   "tips": [
+    "t12.tip"
+   ],
+   "hinges": []
+  },
+  "rest_vs_deform_mm": {
+   "max": 0.0,
+   "worst": "t01"
+  },
+  "fk_single_joint": [
+   {
+    "joint": "t02",
+    "control": "t02",
+    "gain": 1.0,
+    "worst_mm": 0.0002587385032131056,
+    "worst_joint": "t12.tip"
+   },
+   {
+    "joint": "t03",
+    "control": "t03",
+    "gain": 1.0,
+    "worst_mm": 0.00017981975867661047,
+    "worst_joint": "t12.tip"
+   },
+   {
+    "joint": "t04",
+    "control": "t04",
+    "gain": 1.0,
+    "worst_mm": 0.00014844504873371317,
+    "worst_joint": "t12.tip"
+   },
+   {
+    "joint": "t05",
+    "control": "t05",
+    "gain": 1.0,
+    "worst_mm": 0.00015518768404262665,
+    "worst_joint": "t12.tip"
+   },
+   {
+    "joint": "t06",
+    "control": "t06",
+    "gain": 1.0,
+    "worst_mm": 0.0001510056691721739,
+    "worst_joint": "t12.tip"
+   },
+   {
+    "joint": "t07",
+    "control": "t07",
+    "gain": 1.0,
+    "worst_mm": 0.0001270524552631552,
+    "worst_joint": "t12.tip"
+   },
+   {
+    "joint": "t08",
+    "control": "t08",
+    "gain": 1.0,
+    "worst_mm": 0.00015672233143268808,
+    "worst_joint": "t12.tip"
+   },
+   {
+    "joint": "t09",
+    "control": "t09",
+    "gain": 1.0,
+    "worst_mm": 0.00014072062457591415,
+    "worst_joint": "t12.tip"
+   },
+   {
+    "joint": "t10",
+    "control": "t10",
+    "gain": 1.0,
+    "worst_mm": 0.00010592928462229669,
+    "worst_joint": "t12.tip"
+   },
+   {
+    "joint": "t11",
+    "control": "t11",
+    "gain": 1.0,
+    "worst_mm": 9.844108097185524e-05,
+    "worst_joint": "t12.tip"
+   },
+   {
+    "joint": "t12",
+    "control": "t12",
+    "gain": 1.0,
+    "worst_mm": 7.226317158262869e-05,
+    "worst_joint": "t12.tip"
+   }
+  ],
+  "hinge_axes": [],
+  "fixed_joints_with_control": [],
+  "switches": [],
+  "fit_fk": [
+   {
+    "pose": "reach",
+    "joint_max_mm": 0.0031189024444865064,
+    "worst": "t12.tip",
+    "angle_max": 0.0,
+    "updates": 2,
+    "settled": true,
+    "ratio_min": 1.0,
+    "control_residual_max_mm": 0.0026340227425775656,
+    "residual_worst": "t07"
+   },
+   {
+    "pose": "crouch",
+    "joint_max_mm": 2.3809568316934815e-05,
+    "worst": "t04",
+    "angle_max": 0.0,
+    "updates": 2,
+    "settled": true,
+    "ratio_min": 1.0,
+    "control_residual_max_mm": 2.3809568316934815e-05,
+    "residual_worst": "t04"
+   },
+   {
+    "pose": "step",
+    "joint_max_mm": 0.016541719939199312,
+    "worst": "t12.tip",
+    "angle_max": 0.008446467911608673,
+    "updates": 2,
+    "settled": true,
+    "ratio_min": 1.0,
+    "control_residual_max_mm": 0.015076573791988877,
+    "residual_worst": "t12"
+   }
+  ],
+  "switch_states": [
+   {
+    "state": "stored",
+    "limb_modes": {},
+    "overridden_controls": [],
+    "fit": [
+     {
+      "pose": "reach",
+      "joint_max_mm": 0.0031189024444865064,
+      "worst": "t12.tip"
+     },
+     {
+      "pose": "crouch",
+      "joint_max_mm": 2.3809568316934815e-05,
+      "worst": "t04"
+     }
+    ]
+   },
+   {
+    "state": "all_fk",
+    "limb_modes": {},
+    "overridden_controls": [],
+    "fit": [
+     {
+      "pose": "reach",
+      "joint_max_mm": 0.0031189024444865064,
+      "worst": "t12.tip"
+     },
+     {
+      "pose": "crouch",
+      "joint_max_mm": 2.3809568316934815e-05,
+      "worst": "t04"
+     }
+    ]
+   },
+   {
+    "state": "all_ik",
+    "limb_modes": {},
+    "overridden_controls": [],
+    "fit": [
+     {
+      "pose": "reach",
+      "joint_max_mm": 0.0031189024444865064,
+      "worst": "t12.tip"
+     },
+     {
+      "pose": "crouch",
+      "joint_max_mm": 2.3809568316934815e-05,
+      "worst": "t04"
+     }
+    ]
+   }
+  ],
+  "written_controls_without_parent_or_with_constraints": [
+   {
+    "control": "t01",
+    "parent": null,
+    "constraints": [],
+    "local_location": true,
+    "parent_like": []
+   }
+  ],
+  "straight_at_rest": [],
+  "trunk_twist": {
+   "base_gap_mm": 0.0,
+   "rows": [
+    {
+     "control": "t01",
+     "joint": "t01",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    },
+    {
+     "control": "t02",
+     "joint": "t02",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    },
+    {
+     "control": "t03",
+     "joint": "t03",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    },
+    {
+     "control": "t04",
+     "joint": "t04",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    },
+    {
+     "control": "t05",
+     "joint": "t05",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    },
+    {
+     "control": "t06",
+     "joint": "t06",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    },
+    {
+     "control": "t07",
+     "joint": "t07",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    },
+    {
+     "control": "t08",
+     "joint": "t08",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    },
+    {
+     "control": "t09",
+     "joint": "t09",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    },
+    {
+     "control": "t10",
+     "joint": "t10",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    },
+    {
+     "control": "t11",
+     "joint": "t11",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    },
+    {
+     "control": "t12",
+     "joint": "t12",
+     "added_mm": 0.0,
+     "added_2x_mm": 0.0,
+     "verdict": "pass"
+    }
+   ],
+   "fail": [],
+   "deg": 20.0,
+   "tol_mm": 5.0
+  },
+  "roundtrip": {
+   "n": 12,
+   "seed": 1,
+   "rows": [
+    {
+     "pose": 0,
+     "rot_max_deg": 0.0,
+     "mm_max": 0.0
+    },
+    {
+     "pose": 1,
+     "rot_max_deg": 0.01,
+     "mm_max": 0.001
+    },
+    {
+     "pose": 2,
+     "rot_max_deg": 0.0,
+     "mm_max": 0.0
+    },
+    {
+     "pose": 3,
+     "rot_max_deg": 0.0,
+     "mm_max": 0.0
+    },
+    {
+     "pose": 4,
+     "rot_max_deg": 0.01,
+     "mm_max": 0.0
+    },
+    {
+     "pose": 5,
+     "rot_max_deg": 0.0,
+     "mm_max": 0.0
+    },
+    {
+     "pose": 6,
+     "rot_max_deg": 0.01,
+     "mm_max": 0.0
+    },
+    {
+     "pose": 7,
+     "rot_max_deg": 0.01,
+     "mm_max": 0.0
+    },
+    {
+     "pose": 8,
+     "rot_max_deg": 0.01,
+     "mm_max": 0.0
+    },
+    {
+     "pose": 9,
+     "rot_max_deg": 0.0,
+     "mm_max": 0.0
+    },
+    {
+     "pose": 10,
+     "rot_max_deg": 0.01,
+     "mm_max": 0.0
+    },
+    {
+     "pose": 11,
+     "rot_max_deg": 0.01,
+     "mm_max": 0.0
+    }
+   ],
+   "per_joint_bad": {},
+   "rot_max_deg": 0.01,
+   "mm_max": 0.001,
+   "verdict": "PASS"
+  },
+  "restored": true
+ }
+}

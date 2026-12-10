@@ -1,0 +1,73 @@
+{
+ "code": "<work>/kit/v5_3/code",
+ "map": "<work>/variety/tube/review/maps/C1.json",
+ "L": 0.699999988079071,
+ "tip": "hand.tip",
+ "mid": "fore",
+ "rows": {
+  "bend_0.5L_90": {
+   "bends_deg": [
+    113.8,
+    24.6
+   ],
+   "bend_max": 113.8,
+   "bend_spread": 44.6,
+   "miss_mm": 23.7,
+   "max_frame_mm": 36.2,
+   "step_ms": null
+  },
+  "bend_0.7L_60": {
+   "bends_deg": [
+    81.1,
+    26.8
+   ],
+   "bend_max": 81.1,
+   "bend_spread": 27.1,
+   "miss_mm": 12.9,
+   "max_frame_mm": 24.8,
+   "step_ms": null
+  },
+  "wide_1.5L_90": {
+   "reach_fraction": 0.813,
+   "angle_off_deg": 23.6,
+   "max_frame_mm": 34.3,
+   "pops": 0
+  },
+  "wide_1.5L_45": {
+   "reach_fraction": 0.955,
+   "angle_off_deg": 9.1,
+   "max_frame_mm": 16.6,
+   "pops": 0
+  },
+  "fade_wait_0": {
+   "creep_before_release_mm": 0.0,
+   "release_jump_mm": 36.1,
+   "total_mm": 36.1
+  },
+  "fade_wait_50": {
+   "creep_before_release_mm": 4.9,
+   "release_jump_mm": 31.3,
+   "total_mm": 36.1
+  },
+  "fade_wait_150": {
+   "creep_before_release_mm": 25.0,
+   "release_jump_mm": 11.2,
+   "total_mm": 36.1
+  },
+  "fade_wait_300": {
+   "creep_before_release_mm": 32.7,
+   "release_jump_mm": 3.5,
+   "total_mm": 36.1
+  },
+  "fade_wait_600": {
+   "creep_before_release_mm": 36.1,
+   "release_jump_mm": 0.0,
+   "total_mm": 36.1
+  },
+  "fade_wait_1000": {
+   "creep_before_release_mm": 36.1,
+   "release_jump_mm": 0.0,
+   "total_mm": 36.1
+  }
+ }
+}

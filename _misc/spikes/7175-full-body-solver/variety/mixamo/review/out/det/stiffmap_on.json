@@ -1,0 +1,80 @@
+[
+ {
+  "map": "stiffmap_on",
+  "case": "X05 bow head fwd350 down300, feet pinned",
+  "miss_mm": 4.4,
+  "hips_moved_mm": 71.6,
+  "spine_bend_deg": 14.0,
+  "neck_head_bend_deg": 50.7,
+  "chest_line_tilt_deg": 5.2,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 26.2,
+  "worst_joint": "shin_R",
+  "hands_moved_mm": 2.2
+ },
+ {
+  "map": "stiffmap_on",
+  "case": "X05b deep bow head fwd500 down700, feet pinned",
+  "miss_mm": 6.4,
+  "hips_moved_mm": 87.4,
+  "spine_bend_deg": 51.2,
+  "neck_head_bend_deg": 58.6,
+  "chest_line_tilt_deg": 17.6,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 32.0,
+  "worst_joint": "shin_R",
+  "hands_moved_mm": 23.7
+ },
+ {
+  "map": "stiffmap_on",
+  "case": "X06 chest sideways 150, feet+hips pinned",
+  "miss_mm": 148.5,
+  "hips_moved_mm": 0.9,
+  "spine_bend_deg": 0.0,
+  "neck_head_bend_deg": 0.0,
+  "chest_line_tilt_deg": 0.1,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 0.2,
+  "worst_joint": "head_end",
+  "hands_moved_mm": 1.7
+ },
+ {
+  "map": "stiffmap_on",
+  "case": "T12 head down fwd100 down120, feet+hips pinned",
+  "miss_mm": 21.5,
+  "hips_moved_mm": 0.2,
+  "spine_bend_deg": 41.6,
+  "neck_head_bend_deg": 62.6,
+  "chest_line_tilt_deg": 14.4,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 16.1,
+  "worst_joint": "head",
+  "hands_moved_mm": 19.6
+ },
+ {
+  "map": "stiffmap_on",
+  "case": "T11c chest forward 200, feet pinned",
+  "miss_mm": 8.9,
+  "hips_moved_mm": 198.0,
+  "spine_bend_deg": -0.0,
+  "neck_head_bend_deg": 0.0,
+  "chest_line_tilt_deg": 0.0,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 14.0,
+  "worst_joint": "shin_L",
+  "hands_moved_mm": 198.0
+ },
+ {
+  "map": "stiffmap_on",
+  "case": "TW twist: L shoulder back 150, feet+hips pinned",
+  "miss_mm": 4.9,
+  "hips_moved_mm": 0.0,
+  "spine_bend_deg": 11.9,
+  "neck_head_bend_deg": -0.7,
+  "chest_line_tilt_deg": 4.9,
+  "pelvis_tilt_deg": 0.0,
+  "worst_step_jump_mm": 10.5,
+  "worst_joint": "hand_end_L",
+  "hands_moved_mm": 145.7
+ }
+]

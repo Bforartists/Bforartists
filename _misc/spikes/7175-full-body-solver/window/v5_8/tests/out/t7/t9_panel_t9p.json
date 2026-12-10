@@ -1,0 +1,315 @@
+{
+ "no_range": [
+  [
+   "label",
+   "Held over time",
+   false
+  ],
+  [
+   "label",
+   "Turn Auto key on, go to the frame where",
+   false
+  ],
+  [
+   "label",
+   "the foot lands and press P over it;",
+   false
+  ],
+  [
+   "label",
+   "press P again where it lifts. The pin",
+   false
+  ],
+  [
+   "label",
+   "then holds its place over those frames.",
+   false
+  ]
+ ],
+ "offer": [
+  [
+   "label",
+   "Held over time",
+   false
+  ],
+  [
+   "label",
+   "LeftFoot",
+   false
+  ],
+  [
+   "label",
+   "  6-16  [loc]",
+   false
+  ],
+  [
+   "button",
+   "Start",
+   false
+  ],
+  [
+   "button",
+   "End",
+   false
+  ],
+  [
+   "button",
+   "",
+   false
+  ],
+  [
+   "label",
+   "Not held yet",
+   false
+  ],
+  [
+   "label",
+   "This LeftFoot is held over frames 6-16,",
+   false
+  ],
+  [
+   "label",
+   "but the chain has no IK.",
+   false
+  ],
+  [
+   "button",
+   "Add a holder (recommended)"
+  ],
+  [
+   "label",
+   "Keeps it in place with a few keys. Adds"
+  ],
+  [
+   "label",
+   "one constraint and one target to the"
+  ],
+  [
+   "label",
+   "rig."
+  ],
+  [
+   "button",
+   "Bake"
+  ],
+  [
+   "label",
+   "Keeps the rig untouched. Writes a key on"
+  ],
+  [
+   "label",
+   "every frame."
+  ],
+  [
+   "prop",
+   "hold_blend"
+  ]
+ ],
+ "offer_info": {
+  "word": "chain",
+  "limb": null,
+  "blocked": null,
+  "chain": 2,
+  "recommend": "HOLDER",
+  "kind": "noik"
+ },
+ "held": [
+  [
+   "label",
+   "Held over time",
+   false
+  ],
+  [
+   "label",
+   "LeftFoot",
+   false
+  ],
+  [
+   "label",
+   "  6-16  [loc]",
+   false
+  ],
+  [
+   "button",
+   "Start",
+   false
+  ],
+  [
+   "button",
+   "End",
+   false
+  ],
+  [
+   "button",
+   "",
+   false
+  ],
+  [
+   "label",
+   "Held by a holder (1 constraint + 1 target added)",
+   false
+  ],
+  [
+   "button",
+   "Go back",
+   false
+  ],
+  [
+   "button",
+   "Change method",
+   false
+  ],
+  [
+   "label",
+   "Added: target",
+   false
+  ],
+  [
+   "label",
+   "'PuppetHold_mixamorig_LeftFoot' and an",
+   false
+  ],
+  [
+   "label",
+   "IK constraint on bone LeftLeg.",
+   false
+  ],
+  [
+   "label",
+   "Between frames 6-16 Blender's IK keeps",
+   false
+  ],
+  [
+   "label",
+   "LeftFoot in place; your own keys still",
+   false
+  ],
+  [
+   "label",
+   "shape the rest.",
+   false
+  ],
+  [
+   "label",
+   "To change the pose inside the range:",
+   false
+  ],
+  [
+   "label",
+   "pose as usual, then Refresh.",
+   false
+  ],
+  [
+   "prop",
+   "hold_blend",
+   false
+  ],
+  [
+   "button",
+   "Go back on all",
+   false
+  ]
+ ],
+ "stale": [
+  [
+   "label",
+   "Held over time",
+   false
+  ],
+  [
+   "label",
+   "LeftFoot",
+   false
+  ],
+  [
+   "label",
+   "  6-16  [loc]",
+   false
+  ],
+  [
+   "button",
+   "Start",
+   false
+  ],
+  [
+   "button",
+   "End",
+   false
+  ],
+  [
+   "button",
+   "",
+   false
+  ],
+  [
+   "label",
+   "Out of date: the pose or range changed since",
+   false
+  ],
+  [
+   "button",
+   "Refresh",
+   false
+  ],
+  [
+   "button",
+   "Go back",
+   false
+  ],
+  [
+   "button",
+   "Change method",
+   false
+  ],
+  [
+   "label",
+   "Added: target",
+   false
+  ],
+  [
+   "label",
+   "'PuppetHold_mixamorig_LeftFoot' and an",
+   false
+  ],
+  [
+   "label",
+   "IK constraint on bone LeftLeg.",
+   false
+  ],
+  [
+   "label",
+   "Between frames 6-16 Blender's IK keeps",
+   false
+  ],
+  [
+   "label",
+   "LeftFoot in place; your own keys still",
+   false
+  ],
+  [
+   "label",
+   "shape the rest.",
+   false
+  ],
+  [
+   "label",
+   "To change the pose inside the range:",
+   false
+  ],
+  [
+   "label",
+   "pose as usual, then Refresh.",
+   false
+  ],
+  [
+   "prop",
+   "hold_blend",
+   false
+  ],
+  [
+   "button",
+   "Go back on all",
+   false
+  ]
+ ]
+}

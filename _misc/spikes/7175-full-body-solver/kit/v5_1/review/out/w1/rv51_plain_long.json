@@ -1,0 +1,14 @@
+{
+ "kind": "plain",
+ "K": 1.0,
+ "height_m": 1.8539999276399612,
+ "code": "<work>/kit/v5_1/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "d74950351149b2bd",
+ "errors": [
+  "long: TypeError(\"dict() got multiple values for keyword argument 'moves'\")"
+ ],
+ "seconds": {
+  "long": 19.4
+ }
+}

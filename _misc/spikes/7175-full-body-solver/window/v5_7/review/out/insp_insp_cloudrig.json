@@ -1,0 +1,67 @@
+{
+ "tag": "insp_cloudrig",
+ "objects": [
+  {
+   "name": "CLD BIPED Light",
+   "type": "MESH",
+   "parent": "CLOUD RIG BIPED Light",
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "hide_viewport": false,
+   "hide_get": false,
+   "hide_render": false,
+   "library": false,
+   "override": false,
+   "verts": 666,
+   "polys": 664,
+   "eval_verts": 666,
+   "vgroups": 29,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature",
+     null,
+     true
+    ],
+    [
+     "SUBSURF",
+     "Subdivision",
+     1,
+     false
+    ]
+   ]
+  },
+  {
+   "name": "CLOUD RIG BIPED Light",
+   "type": "ARMATURE",
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "hide_viewport": false,
+   "hide_get": false,
+   "hide_render": false,
+   "library": false,
+   "override": false,
+   "bones": 242,
+   "deform": 29,
+   "rig_id": false,
+   "constraints_ik": 4
+  },
+  {
+   "name": "CMETA BIPED Light",
+   "type": "ARMATURE",
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "hide_viewport": false,
+   "hide_get": false,
+   "hide_render": false,
+   "library": false,
+   "override": false,
+   "bones": 25,
+   "deform": 0,
+   "rig_id": false,
+   "constraints_ik": 0
+  }
+ ]
+}

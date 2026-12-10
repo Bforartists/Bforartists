@@ -1,0 +1,79 @@
+{
+ "kind": "mixamo",
+ "code": "<work>/kit/v5_3/code",
+ "rows": {
+  "W1": {
+   "chest_reach_mm": 1.4,
+   "miss_mm": 98.6,
+   "head_moved_mm": 2.1,
+   "hips_moved_mm": 0.9,
+   "hand_R_moved_mm": 1.5,
+   "hand_L_moved_mm": 1.5,
+   "bends_deg": {
+    "spine1": 0.1,
+    "spine2": 0.0,
+    "spine3": 0.0,
+    "neck": 0.0,
+    "head": 0.0,
+    "hips": 0.0
+   },
+   "arm_local_change_deg": [
+    0.0,
+    null
+   ],
+   "max_frame_mm": 0.1,
+   "unfollowed": 0
+  },
+  "W2": {
+   "chest_reach_mm": 1.4,
+   "miss_mm": 98.6,
+   "head_moved_mm": 2.1,
+   "hips_moved_mm": 0.9,
+   "hand_R_moved_mm": 1.8,
+   "hand_L_moved_mm": 1.8,
+   "bends_deg": {
+    "spine1": 0.1,
+    "spine2": 0.0,
+    "spine3": 0.0,
+    "neck": 0.0,
+    "head": 0.0,
+    "hips": 0.0
+   },
+   "arm_local_change_deg": [
+    0.0,
+    "RightForeArm"
+   ],
+   "max_frame_mm": 0.1,
+   "unfollowed": 0
+  },
+  "W3_bow": {
+   "head_miss_mm": 3.0,
+   "bends_deg": {
+    "spine1": 4.2,
+    "spine2": 4.2,
+    "spine3": 4.2,
+    "neck": 34.4,
+    "head": 34.2,
+    "hips": 0.0
+   },
+   "hips_moved_mm": 57.3,
+   "max_frame_mm": 99.7
+  },
+  "SH_shoulder_back120": {
+   "miss_mm": 1.5,
+   "spine_twist_deg": {
+    "spine1": 2.4,
+    "spine2": 2.4,
+    "spine3": 2.4
+   },
+   "chest_twist_total_deg": -7.3,
+   "arm_local_change_deg": [
+    25.7,
+    "RightArm"
+   ],
+   "hand_L_moved_mm": 22.1,
+   "hand_R_moved_mm": 118.7,
+   "max_frame_mm": 5.9
+  }
+ }
+}

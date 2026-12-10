@@ -1,0 +1,27 @@
+{
+ "level": 4,
+ "code": "<work>/window/v5_8/code",
+ "vertices": 169986,
+ "v5_7": {
+  "first_build_ms": 460.8,
+  "drag_redraw_ms_median": 135.45,
+  "drag_redraw_ms_max": 143.11,
+  "entries_drawn_per_redraw": 4,
+  "hover_redraw_after_pose_ms_median": 132.95,
+  "entries_hover": 4,
+  "hover_redraw_cached_ms_median": 0.008,
+  "pick_after_pose_change_ms_median": 87.81
+ },
+ "v5_8": {
+  "first_build_ms": 429.6,
+  "drag_redraw_ms_median": 17.67,
+  "drag_redraw_ms_max": 26.94,
+  "entries_drawn_per_redraw": 1,
+  "hover_redraw_after_pose_ms_median": 29.79,
+  "entries_hover": 4,
+  "hover_redraw_cached_ms_median": 0.008,
+  "pick_after_pose_change_ms_median": 87.47,
+  "geo_refresh_ms_median": 14.54
+ },
+ "blender_eval_ms_median": 6.76
+}

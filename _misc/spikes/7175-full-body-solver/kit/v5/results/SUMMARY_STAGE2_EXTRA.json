@@ -1,0 +1,418 @@
+{
+ "plain": {
+  "N10_hips_down_300_old": {
+   "hips": 300.0000119209352,
+   "right_hand_tip": 300.00007152558,
+   "head": 300.00007152558,
+   "foot_L": 300.0000119209352,
+   "foot_R": 300.0000119209352,
+   "miss": 6.261258880425498e-05
+  },
+  "S6_T1_old": {
+   "chest": 115.26355780370976,
+   "hips": 1.945519737674739,
+   "head": 195.55621343315633,
+   "foot_L": 222.03867576181418,
+   "foot_R": 220.04272186436768,
+   "miss": 0.1944822241770255,
+   "body": 1.945519737674739
+  },
+  "S6_T2_old": {
+   "chest": 297.3033575951829,
+   "hips": 10.366296212137483,
+   "head": 548.9297836963395,
+   "foot_L": 577.5414120651138,
+   "foot_R": 577.0963974741421,
+   "miss": 1.0367457051209965,
+   "body": 10.366296212137483
+  },
+  "N5_kick_old": {
+   "hips": 5.810866598337315,
+   "chest": 266.0345191048872,
+   "head": 641.056722397288,
+   "foot_R": 616.4788777356248,
+   "foot_L": 424.02678695547297,
+   "miss": 0.5813694329841497
+  },
+  "N10_hips_down_300_puppet": {
+   "hips": 292.0834479201344,
+   "right_hand_tip": 66.42838250646352,
+   "head": 291.85543781874844,
+   "foot_L": 293.72142538120494,
+   "foot_R": 293.72142538120494,
+   "miss": 7.91676842045943
+  },
+  "S6_T1_puppet": {
+   "chest": 97.32739609091779,
+   "hips": 0.0,
+   "head": 42.60874269472203,
+   "foot_L": 0.0,
+   "foot_R": 0.0,
+   "miss": 1.6041433655459072,
+   "body": 0.0
+  },
+  "S6_T2_puppet": {
+   "chest": 253.07963471220936,
+   "hips": 100.17183146784045,
+   "head": 100.74801822215416,
+   "foot_L": 68.1539990825218,
+   "foot_R": 26.49106348087876,
+   "miss": 3.2210599378237967,
+   "body": 100.17183146784045
+  },
+  "N5_kick_puppet": {
+   "hips": 0.0,
+   "chest": 0.0,
+   "head": 0.0,
+   "foot_R": 0.0,
+   "foot_L": 423.89377432953063,
+   "miss": 0.7511827365706363
+  },
+  "spring_sensitivity": {
+   "S5": {
+    "sp03": {
+     "miss_worst": 95.91957940429015,
+     "n_over10": 3,
+     "free_worst": 204.42377719933046,
+     "head_worst": 117.78084786362746
+    },
+    "main": {
+     "miss_worst": 95.92229501900863,
+     "n_over10": 3,
+     "free_worst": 202.43584856052033,
+     "head_worst": 115.07465362232075
+    },
+    "sp3": {
+     "miss_worst": 95.92884882309295,
+     "n_over10": 4,
+     "free_worst": 196.40918865043037,
+     "head_worst": 109.5247944868289
+    }
+   },
+   "S6": {
+    "sp03": {
+     "miss_worst": 1.913008227061756,
+     "n_over10": 0,
+     "free_worst": 295.62910772415887,
+     "head_worst": 215.72193683352552
+    },
+    "main": {
+     "miss_worst": 3.2210599378237967,
+     "n_over10": 0,
+     "free_worst": 278.3218320788442,
+     "head_worst": 100.74801822215416
+    },
+    "sp3": {
+     "miss_worst": 8.763813587772448,
+     "n_over10": 0,
+     "free_worst": 277.9103493378109,
+     "head_worst": 100.57476601166967
+    }
+   },
+   "S1": {
+    "sp03": {
+     "miss_worst": 41.01997069383901,
+     "n_over10": 1,
+     "free_worst": 407.3763190167907,
+     "head_worst": 405.6393342984996
+    },
+    "main": {
+     "miss_worst": 41.71326209763129,
+     "n_over10": 1,
+     "free_worst": 373.608930455711,
+     "head_worst": 283.8405975741652
+    },
+    "sp3": {
+     "miss_worst": 44.73918679435853,
+     "n_over10": 1,
+     "free_worst": 350.2479270390675,
+     "head_worst": 241.32599906049174
+    }
+   },
+   "S3": {
+    "sp03": {
+     "miss_worst": 0.6686994257793551,
+     "n_over10": 0,
+     "free_worst": 0.0,
+     "head_worst": 0.0
+    },
+    "main": {
+     "miss_worst": 0.6686994257793551,
+     "n_over10": 0,
+     "free_worst": 0.0,
+     "head_worst": 0.0
+    },
+    "sp3": {
+     "miss_worst": 0.6686994257793551,
+     "n_over10": 0,
+     "free_worst": 0.0,
+     "head_worst": 0.0
+    }
+   },
+   "N10": {
+    "sp03": {
+     "miss_worst": 2.5219759460360183,
+     "n_over10": 0,
+     "free_worst": 298.75460382370113,
+     "head_worst": 297.37328039052846
+    },
+    "main": {
+     "miss_worst": 7.91676842045943,
+     "n_over10": 0,
+     "free_worst": 293.72142538120494,
+     "head_worst": 291.85543781874844
+    },
+    "sp3": {
+     "miss_worst": 20.230164954728956,
+     "n_over10": 1,
+     "free_worst": 290.9284661954516,
+     "head_worst": 279.6601898342953
+    }
+   }
+  }
+ },
+ "rigify": {
+  "N10_hips_down_300_old": {
+   "hips": 300.0000715270896,
+   "right_hand_tip": 300.0000715259512,
+   "head": 300.0000715259512,
+   "foot_L": 299.9999970213434,
+   "foot_R": 300.00007152711964,
+   "miss": 0.0004956069986173753
+  },
+  "S6_T1_old": {
+   "chest": 124.63454077925834,
+   "hips": 43.539488243370116,
+   "head": 478.50716090283976,
+   "foot_L": 43.47775336707269,
+   "foot_R": 43.46907657654938,
+   "miss": 4.354101312400471,
+   "body": 43.539488243370116
+  },
+  "S6_T2_old": {
+   "chest": 283.0581121299618,
+   "hips": 165.136100988855,
+   "head": 826.5156634834924,
+   "foot_L": 164.86063276531152,
+   "foot_R": 164.83349140886943,
+   "miss": 16.53266601509167,
+   "body": 165.136100988855
+  },
+  "N5_kick_old": {
+   "hips": 7.472421102113262,
+   "chest": 7.472421102113262,
+   "head": 7.472421225193698,
+   "foot_R": 7.472421102113262,
+   "foot_L": 423.8916624812921,
+   "miss": 0.7474713313031552
+  },
+  "N10_hips_down_300_puppet": {
+   "hips": 292.15282476340496,
+   "right_hand_tip": 69.2618814744683,
+   "head": 291.9221796497565,
+   "foot_L": 293.86995321848417,
+   "foot_R": 293.8699666149016,
+   "miss": 7.847342162266416
+  },
+  "S6_T1_puppet": {
+   "chest": 86.63388816578723,
+   "hips": 69.86035782060858,
+   "head": 41.34014540606286,
+   "foot_L": 26.452593469339764,
+   "foot_R": 26.084438120694102,
+   "miss": 1.8189362176563697,
+   "body": 69.86035782060858
+  },
+  "S6_T2_puppet": {
+   "chest": 244.23126663927783,
+   "hips": 210.73135171079383,
+   "head": 128.67379138531712,
+   "foot_L": 72.45179005947595,
+   "foot_R": 71.75114571256306,
+   "miss": 4.637742827971007,
+   "body": 210.73135171079383
+  },
+  "N5_kick_puppet": {
+   "hips": 0.0,
+   "chest": 0.0,
+   "head": 0.0,
+   "foot_R": 0.0,
+   "foot_L": 423.89295528833793,
+   "miss": 0.7509809572669763
+  },
+  "spring_sensitivity": {
+   "S5": {
+    "sp03": {
+     "miss_worst": 95.92911849559115,
+     "n_over10": 3,
+     "free_worst": 204.49758474874744,
+     "head_worst": 117.42360786128184
+    },
+    "main": {
+     "miss_worst": 95.93568624007824,
+     "n_over10": 3,
+     "free_worst": 202.62781732345567,
+     "head_worst": 115.23578004409602
+    },
+    "sp3": {
+     "miss_worst": 95.9594450675763,
+     "n_over10": 4,
+     "free_worst": 196.9039948249004,
+     "head_worst": 109.97905447787542
+    }
+   },
+   "S6": {
+    "sp03": {
+     "miss_worst": 1.543071701766443,
+     "n_over10": 0,
+     "free_worst": 283.7925516092087,
+     "head_worst": 210.81212337571245
+    },
+    "main": {
+     "miss_worst": 4.637742827971007,
+     "n_over10": 0,
+     "free_worst": 285.6608187809933,
+     "head_worst": 128.67379138531712
+    },
+    "sp3": {
+     "miss_worst": 13.158212461057955,
+     "n_over10": 1,
+     "free_worst": 279.124845620358,
+     "head_worst": 104.48587855367983
+    }
+   },
+   "S1": {
+    "sp03": {
+     "miss_worst": 181.78459580240397,
+     "n_over10": 2,
+     "free_worst": 508.6705169168775,
+     "head_worst": 508.6705169168775
+    },
+    "main": {
+     "miss_worst": 184.50097109765105,
+     "n_over10": 2,
+     "free_worst": 293.5615482525183,
+     "head_worst": 253.698674789377
+    },
+    "sp3": {
+     "miss_worst": 187.07746409735788,
+     "n_over10": 2,
+     "free_worst": 186.84794260040098,
+     "head_worst": 112.06429898002838
+    }
+   },
+   "S3": {
+    "sp03": {
+     "miss_worst": 0.8320207620446948,
+     "n_over10": 0,
+     "free_worst": 0.0,
+     "head_worst": 0.0
+    },
+    "main": {
+     "miss_worst": 0.8320207620446948,
+     "n_over10": 0,
+     "free_worst": 0.0,
+     "head_worst": 0.0
+    },
+    "sp3": {
+     "miss_worst": 0.8320207620446948,
+     "n_over10": 0,
+     "free_worst": 0.0,
+     "head_worst": 0.0
+    }
+   },
+   "N10": {
+    "sp03": {
+     "miss_worst": 2.462844737583908,
+     "n_over10": 0,
+     "free_worst": 298.77376766854655,
+     "head_worst": 297.39485320951144
+    },
+    "main": {
+     "miss_worst": 7.847342162266416,
+     "n_over10": 0,
+     "free_worst": 293.8699666149016,
+     "head_worst": 291.9221796497565
+    },
+    "sp3": {
+     "miss_worst": 20.26937175422928,
+     "n_over10": 1,
+     "free_worst": 292.0595199125782,
+     "head_worst": 279.6057786741786
+    }
+   }
+  }
+ },
+ "api": {
+  "plain": [
+   {
+    "solver": "old",
+    "authored_all_off_vs_no_authored_mm": 0.0,
+    "map_on_vs_explicit_mm": 1.198551620364835e-16,
+    "toggled_at_press_vs_explicit_mm": 0.0,
+    "explicit_vs_none_mm": 229.6143106492544,
+    "toggled_mid_drag_vs_none_mm": 0.0,
+    "toggled_mid_drag_neck_frozen": [
+     "mixamorig:Head",
+     "mixamorig:HeadTop_End"
+    ],
+    "pins_in_session": 4,
+    "extra_keys": [
+     "frozen",
+     "pin_rot"
+    ]
+   },
+   {
+    "solver": "puppet",
+    "authored_all_off_vs_no_authored_mm": 0.0,
+    "map_on_vs_explicit_mm": 6.938893903907228e-15,
+    "toggled_at_press_vs_explicit_mm": 0.0,
+    "explicit_vs_none_mm": 224.4682622942486,
+    "toggled_mid_drag_vs_none_mm": 0.8359435953724013,
+    "toggled_mid_drag_neck_frozen": [
+     "mixamorig:Head",
+     "mixamorig:HeadTop_End"
+    ],
+    "pins_in_session": 4,
+    "extra_keys": [
+     "frozen",
+     "pin_rot"
+    ]
+   }
+  ],
+  "rigify": [
+   {
+    "solver": "old",
+    "authored_all_off_vs_no_authored_mm": 0.0,
+    "map_on_vs_explicit_mm": 0.0,
+    "toggled_at_press_vs_explicit_mm": 0.0,
+    "explicit_vs_none_mm": 229.62286498005162,
+    "toggled_mid_drag_vs_none_mm": 0.0,
+    "toggled_mid_drag_neck_frozen": [
+     "head"
+    ],
+    "pins_in_session": 4,
+    "extra_keys": [
+     "frozen",
+     "pin_rot"
+    ]
+   },
+   {
+    "solver": "puppet",
+    "authored_all_off_vs_no_authored_mm": 0.0,
+    "map_on_vs_explicit_mm": 0.0,
+    "toggled_at_press_vs_explicit_mm": 0.0,
+    "explicit_vs_none_mm": 224.6918625890797,
+    "toggled_mid_drag_vs_none_mm": 0.5600895529255898,
+    "toggled_mid_drag_neck_frozen": [
+     "head"
+    ],
+    "pins_in_session": 4,
+    "extra_keys": [
+     "frozen",
+     "pin_rot"
+    ]
+   }
+  ]
+ }
+}

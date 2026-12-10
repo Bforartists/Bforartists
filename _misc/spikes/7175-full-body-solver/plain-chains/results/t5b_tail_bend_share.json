@@ -1,0 +1,122 @@
+[
+ {
+  "distance_frac": 0.95,
+  "off_axis_deg": 20,
+  "pins": "root pinned",
+  "miss_mm": 31.539532586473428,
+  "bend_deg_tail1_to_6": [
+   5.8,
+   5.8,
+   5.8,
+   5.8,
+   5.8,
+   5.8
+  ],
+  "total_deg": 34.8
+ },
+ {
+  "distance_frac": 0.95,
+  "off_axis_deg": 20,
+  "pins": "root free",
+  "miss_mm": 2.898229167731152,
+  "bend_deg_tail1_to_6": [
+   5.8,
+   5.8,
+   5.8,
+   5.8,
+   5.8,
+   5.8
+  ],
+  "total_deg": 34.8
+ },
+ {
+  "distance_frac": 0.85,
+  "off_axis_deg": 45,
+  "pins": "root pinned",
+  "miss_mm": 68.18089218276856,
+  "bend_deg_tail1_to_6": [
+   13.1,
+   13.1,
+   13.2,
+   13.2,
+   13.2,
+   13.2
+  ],
+  "total_deg": 79.0
+ },
+ {
+  "distance_frac": 0.85,
+  "off_axis_deg": 45,
+  "pins": "root free",
+  "miss_mm": 6.259219599179265,
+  "bend_deg_tail1_to_6": [
+   13.1,
+   13.1,
+   13.1,
+   13.1,
+   13.1,
+   13.1
+  ],
+  "total_deg": 78.6
+ },
+ {
+  "distance_frac": 0.7,
+  "off_axis_deg": 60,
+  "pins": "root pinned",
+  "miss_mm": 149.16229712381508,
+  "bend_deg_tail1_to_6": [
+   18.1,
+   18.2,
+   18.2,
+   18.2,
+   18.2,
+   18.2
+  ],
+  "total_deg": 109.1
+ },
+ {
+  "distance_frac": 0.7,
+  "off_axis_deg": 60,
+  "pins": "root free",
+  "miss_mm": 13.628228386127693,
+  "bend_deg_tail1_to_6": [
+   18.2,
+   18.2,
+   18.2,
+   18.2,
+   18.2,
+   18.2
+  ],
+  "total_deg": 109.2
+ },
+ {
+  "distance_frac": 0.5,
+  "off_axis_deg": 90,
+  "pins": "root pinned",
+  "miss_mm": 179.61749874885354,
+  "bend_deg_tail1_to_6": [
+   28.6,
+   28.6,
+   28.6,
+   28.7,
+   28.7,
+   28.7
+  ],
+  "total_deg": 171.9
+ },
+ {
+  "distance_frac": 0.5,
+  "off_axis_deg": 90,
+  "pins": "root free",
+  "miss_mm": 16.412951827877762,
+  "bend_deg_tail1_to_6": [
+   28.6,
+   28.6,
+   28.6,
+   28.6,
+   28.6,
+   28.6
+  ],
+  "total_deg": 171.6
+ }
+]

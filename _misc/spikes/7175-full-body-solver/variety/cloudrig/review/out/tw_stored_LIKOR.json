@@ -1,0 +1,678 @@
+{
+ "summary": {
+  "map": "<work>/variety/cloudrig/maps/cloudrig__biped_light__LIKOR.json",
+  "blend": "<work>/variety\\cloudrig\\review\\tmp\\tw_stored_LIKOR\\rig.blend",
+  "mode": "keep",
+  "deg": 20.0,
+  "tol": 5.0,
+  "K": 1.0,
+  "base": {
+   "gap_clamp": 0.0,
+   "worst_clamp": "toe_R",
+   "mesh_max": 0.0,
+   "mesh_regions": [
+    [
+     "uarm_R",
+     0.0
+    ],
+    [
+     "farm_R",
+     0.0
+    ],
+    [
+     "foot_R",
+     0.0
+    ],
+    [
+     "shin_R",
+     0.0
+    ]
+   ],
+   "gap_raw": 0.0,
+   "worst_raw": "toe_R"
+  },
+  "n": 9,
+  "fail": [
+   "CHST-Spine",
+   "HipsLower-Spine",
+   "Hips"
+  ],
+  "limit": [],
+  "skipped": [
+   "FK-Chest",
+   "FK-Hips"
+  ],
+  "switches": {
+   "Properties.Spine_ik": 1.0,
+   "Properties.ik_left_arm": 1.0,
+   "Properties.ik_left_leg": 1.0,
+   "Properties.ik_right_arm": 1.0,
+   "Properties.ik_right_leg": 1.0
+  }
+ },
+ "rows": [
+  {
+   "control": "TORSO-Spine",
+   "kind": "translate",
+   "joint": "hips",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "toe_R",
+     "mesh_max": 25.6,
+     "mesh_regions": [
+      [
+       "thigh_R",
+       25.6
+      ],
+      [
+       "thigh_L",
+       25.2
+      ],
+      [
+       "hips",
+       14.6
+      ],
+      [
+       "spine1",
+       2.6
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_R"
+    },
+    "-20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "toe_R",
+     "mesh_max": 25.6,
+     "mesh_regions": [
+      [
+       "thigh_L",
+       25.6
+      ],
+      [
+       "thigh_R",
+       25.2
+      ],
+      [
+       "hips",
+       14.6
+      ],
+      [
+       "spine1",
+       2.6
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_R"
+    },
+    "+40": {
+     "gap_clamp": 0.01,
+     "worst_clamp": "toe_L",
+     "mesh_max": 51.2,
+     "mesh_regions": [
+      [
+       "thigh_R",
+       51.2
+      ],
+      [
+       "thigh_L",
+       49.3
+      ],
+      [
+       "hips",
+       29.0
+      ],
+      [
+       "spine1",
+       5.1
+      ]
+     ],
+     "gap_raw": 0.01,
+     "worst_raw": "toe_L"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.01,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "CHST-Spine",
+   "kind": "ik_target",
+   "joint": "spine2",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 8.19,
+     "worst_clamp": "hand_L",
+     "mesh_max": 34.5,
+     "mesh_regions": [
+      [
+       "spine1",
+       34.5
+      ],
+      [
+       "spine2",
+       28.1
+      ],
+      [
+       "clav_L",
+       19.1
+      ],
+      [
+       "clav_R",
+       19.0
+      ]
+     ],
+     "gap_raw": 8.19,
+     "worst_raw": "hand_end_L"
+    },
+    "-20": {
+     "gap_clamp": 8.19,
+     "worst_clamp": "hand_R",
+     "mesh_max": 34.5,
+     "mesh_regions": [
+      [
+       "spine1",
+       34.5
+      ],
+      [
+       "spine2",
+       28.1
+      ],
+      [
+       "clav_R",
+       19.1
+      ],
+      [
+       "clav_L",
+       19.0
+      ]
+     ],
+     "gap_raw": 8.19,
+     "worst_raw": "hand_end_R"
+    },
+    "+40": {
+     "gap_clamp": 214.04,
+     "worst_clamp": "hand_end_L",
+     "mesh_max": 246.6,
+     "mesh_regions": [
+      [
+       "hand_L",
+       246.6
+      ],
+      [
+       "hand_R",
+       241.8
+      ],
+      [
+       "farm_L",
+       192.5
+      ],
+      [
+       "farm_R",
+       188.6
+      ]
+     ],
+     "gap_raw": 16.13,
+     "worst_raw": "hand_L"
+    }
+   },
+   "added_raw_mm": 8.19,
+   "added_raw_2x_mm": 16.13,
+   "added_clamp_mm": 8.19,
+   "verdict": "FAIL"
+  },
+  {
+   "control": "HipsLower-Spine",
+   "kind": "rot",
+   "joint": "hips",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 16.46,
+     "worst_clamp": "foot_R",
+     "mesh_max": 41.5,
+     "mesh_regions": [
+      [
+       "thigh_R",
+       41.5
+      ],
+      [
+       "thigh_L",
+       41.5
+      ],
+      [
+       "spine1",
+       21.6
+      ],
+      [
+       "shin_L",
+       16.8
+      ]
+     ],
+     "gap_raw": 16.46,
+     "worst_raw": "foot_R"
+    },
+    "-20": {
+     "gap_clamp": 16.46,
+     "worst_clamp": "foot_L",
+     "mesh_max": 41.5,
+     "mesh_regions": [
+      [
+       "thigh_L",
+       41.5
+      ],
+      [
+       "thigh_R",
+       41.5
+      ],
+      [
+       "spine1",
+       21.6
+      ],
+      [
+       "shin_R",
+       16.8
+      ]
+     ],
+     "gap_raw": 16.46,
+     "worst_raw": "foot_L"
+    },
+    "+40": {
+     "gap_clamp": 32.8,
+     "worst_clamp": "toe_L",
+     "mesh_max": 82.0,
+     "mesh_regions": [
+      [
+       "thigh_R",
+       82.0
+      ],
+      [
+       "thigh_L",
+       81.9
+      ],
+      [
+       "spine1",
+       43.1
+      ],
+      [
+       "shin_L",
+       33.6
+      ]
+     ],
+     "gap_raw": 32.8,
+     "worst_raw": "toe_L"
+    }
+   },
+   "added_raw_mm": 16.46,
+   "added_raw_2x_mm": 32.8,
+   "added_clamp_mm": 16.46,
+   "verdict": "FAIL"
+  },
+  {
+   "control": "FK-Neck",
+   "kind": "rot",
+   "joint": "neck",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "toe_R",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "uarm_R",
+       0.0
+      ],
+      [
+       "farm_R",
+       0.0
+      ],
+      [
+       "foot_R",
+       0.0
+      ],
+      [
+       "shin_R",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_R"
+    },
+    "-20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "toe_R",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "uarm_R",
+       0.0
+      ],
+      [
+       "farm_R",
+       0.0
+      ],
+      [
+       "foot_R",
+       0.0
+      ],
+      [
+       "shin_R",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_R"
+    },
+    "+40": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "toe_R",
+     "mesh_max": 0.0,
+     "mesh_regions": [
+      [
+       "head",
+       0.0
+      ],
+      [
+       "uarm_R",
+       0.0
+      ],
+      [
+       "neck",
+       0.0
+      ],
+      [
+       "farm_R",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_R"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "FK-Chest",
+   "kind": "extra",
+   "joint": "-",
+   "rot_replaced": 1.0,
+   "skipped": "rotation replaced by a constraint in this state"
+  },
+  {
+   "control": "FK-Hips",
+   "kind": "extra",
+   "joint": "-",
+   "rot_replaced": 1.0,
+   "skipped": "rotation replaced by a constraint in this state"
+  },
+  {
+   "control": "FK-Head",
+   "kind": "extra",
+   "joint": "-",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "toe_R",
+     "mesh_max": 11.4,
+     "mesh_regions": [
+      [
+       "head",
+       11.4
+      ],
+      [
+       "neck",
+       9.8
+      ],
+      [
+       "spine2",
+       1.1
+      ],
+      [
+       "uarm_R",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_R"
+    },
+    "-20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "toe_R",
+     "mesh_max": 11.4,
+     "mesh_regions": [
+      [
+       "head",
+       11.4
+      ],
+      [
+       "neck",
+       9.8
+      ],
+      [
+       "spine2",
+       1.1
+      ],
+      [
+       "uarm_R",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_R"
+    },
+    "+40": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "toe_R",
+     "mesh_max": 22.5,
+     "mesh_regions": [
+      [
+       "head",
+       22.5
+      ],
+      [
+       "neck",
+       19.4
+      ],
+      [
+       "spine2",
+       2.1
+      ],
+      [
+       "uarm_R",
+       0.0
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_R"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  },
+  {
+   "control": "Hips",
+   "kind": "extra",
+   "joint": "-",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 32.8,
+     "worst_clamp": "toe_R",
+     "mesh_max": 58.0,
+     "mesh_regions": [
+      [
+       "thigh_R",
+       58.0
+      ],
+      [
+       "thigh_L",
+       57.6
+      ],
+      [
+       "shin_R",
+       33.1
+      ],
+      [
+       "shin_L",
+       32.9
+      ]
+     ],
+     "gap_raw": 32.8,
+     "worst_raw": "toe_R"
+    },
+    "-20": {
+     "gap_clamp": 32.8,
+     "worst_clamp": "toe_L",
+     "mesh_max": 58.0,
+     "mesh_regions": [
+      [
+       "thigh_L",
+       58.0
+      ],
+      [
+       "thigh_R",
+       57.6
+      ],
+      [
+       "shin_L",
+       33.1
+      ],
+      [
+       "shin_R",
+       32.9
+      ]
+     ],
+     "gap_raw": 32.8,
+     "worst_raw": "toe_L"
+    },
+    "+40": {
+     "gap_clamp": 64.6,
+     "worst_clamp": "toe_R",
+     "mesh_max": 114.7,
+     "mesh_regions": [
+      [
+       "thigh_R",
+       114.7
+      ],
+      [
+       "thigh_L",
+       113.2
+      ],
+      [
+       "shin_R",
+       65.4
+      ],
+      [
+       "foot_R",
+       64.7
+      ]
+     ],
+     "gap_raw": 64.6,
+     "worst_raw": "toe_R"
+    }
+   },
+   "added_raw_mm": 32.8,
+   "added_raw_2x_mm": 64.6,
+   "added_clamp_mm": 32.8,
+   "verdict": "FAIL"
+  },
+  {
+   "control": "STR-Chest1",
+   "kind": "extra",
+   "joint": "-",
+   "rot_replaced": 0.0,
+   "res": {
+    "+20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "toe_R",
+     "mesh_max": 12.3,
+     "mesh_regions": [
+      [
+       "spine2",
+       12.3
+      ],
+      [
+       "clav_L",
+       3.6
+      ],
+      [
+       "clav_R",
+       3.6
+      ],
+      [
+       "neck",
+       2.7
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_R"
+    },
+    "-20": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "toe_R",
+     "mesh_max": 12.3,
+     "mesh_regions": [
+      [
+       "spine2",
+       12.3
+      ],
+      [
+       "clav_R",
+       3.6
+      ],
+      [
+       "clav_L",
+       3.6
+      ],
+      [
+       "neck",
+       2.7
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_R"
+    },
+    "+40": {
+     "gap_clamp": 0.0,
+     "worst_clamp": "toe_R",
+     "mesh_max": 24.4,
+     "mesh_regions": [
+      [
+       "spine2",
+       24.4
+      ],
+      [
+       "clav_L",
+       7.1
+      ],
+      [
+       "clav_R",
+       7.1
+      ],
+      [
+       "neck",
+       5.4
+      ]
+     ],
+     "gap_raw": 0.0,
+     "worst_raw": "toe_R"
+    }
+   },
+   "added_raw_mm": 0.0,
+   "added_raw_2x_mm": 0.0,
+   "added_clamp_mm": 0.0,
+   "verdict": "pass"
+  }
+ ]
+}

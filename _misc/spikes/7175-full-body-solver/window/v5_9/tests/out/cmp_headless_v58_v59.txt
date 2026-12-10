@@ -1,0 +1,26 @@
+plain numeric leaves 808 differ 149 only in v5.8 3 only in v5.9 0
+    /3b_cancel_while_pending/rows/hand_R free, 2 ticks/moved_before_cancel_mm 479.038 515.4486
+    /3b_cancel_while_pending/rows/hand_R hips pinned, 1 tick/moved_before_cancel_mm 295.4984 332.0866
+    /8_switches_while_dragging/hips PIN_LOC pinned before the drag, switched OFF mid-drag/all_joints_max_jump_mm 9.8837 9.8847
+    /8_switches_while_dragging/hips PIN_LOC pinned before the drag, switched OFF mid-drag/toggled_joint_jump_mm 9.7278 9.7288
+    /8_switches_while_dragging/hips PIN_LOC pinned before the drag, switched OFF mid-drag/toggled_joint_turn_deg 0.1363 0.1363
+    /8_switches_while_dragging/hips CLEAR_JOINT mid-drag (hips pin + hips neck lock before)/all_joints_max_jump_mm 10.1981 10.1994
+    /8_switches_while_dragging/hips CLEAR_JOINT mid-drag (hips pin + hips neck lock before)/toggled_joint_jump_mm 9.7337 9.7351
+    /8_worst_any_joint_jump_mm 10.1981 10.1994
+    /10_detail/foot_R flick/immediate_joint_mm 84.7536 0.0
+    /10_detail/foot_R flick/settle_ticks 1.0 0.0
+    /10_detail/head flick/immediate_joint_mm 35.9631 0.0
+    /10_detail/head flick/settle_ticks 1.0 0.0
+rigify numeric leaves 840 differ 364 only in v5.8 0 only in v5.9 0
+    /1_toggles_do_not_move/joint_deg 0.0408 0.0317
+    /2_pins_across_three_drags/rows[0]/hand_target_miss_mm 67.2558 67.256
+    /2_pins_across_three_drags/rows[0]/pins_cap_vs_rig_mm/hips 0.6587 0.6602
+    /2_pins_across_three_drags/rows[0]/pins_cap_vs_rig_mm/foot_L 0.0041 0.0037
+    /2_pins_across_three_drags/rows[0]/pins_cap_vs_rig_mm/foot_R 0.0039 0.0034
+    /2_pins_across_three_drags/rows[0]/hand_moved_mm 385.6783 385.679
+    /2_pins_across_three_drags/rows[1]/hand_target_miss_mm 250.1878 250.1895
+    /2_pins_across_three_drags/rows[1]/pins_cap_vs_rig_mm/hips 0.9439 0.9442
+    /2_pins_across_three_drags/rows[1]/pins_cap_vs_rig_mm/foot_L 0.0032 0.0036
+    /2_pins_across_three_drags/rows[1]/pins_cap_vs_rig_mm/foot_R 0.0033 0.0038
+    /2_pins_across_three_drags/rows[1]/hand_moved_mm 315.8742 315.8996
+    /2_pins_across_three_drags/rows[2]/hand_target_miss_mm 4.6711 4.623

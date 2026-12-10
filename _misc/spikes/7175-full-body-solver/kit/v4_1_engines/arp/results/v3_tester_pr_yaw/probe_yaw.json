@@ -1,0 +1,242 @@
+{
+ "rows": [
+  {
+   "start": "bodyyaw|c_root_master.x|Y|35",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "limit_clamp_deg": 0.00022530716219427177,
+   "limit_clamp_joint": "shin_L",
+   "touch_mesh_mm": 0.00209720278808584,
+   "touch_mesh_grab": "hips",
+   "touch_rig_mm": 0.0019110703142359853,
+   "pole_world_move_mm": 321.21551513671875,
+   "pole_worst": "c_arms_pole.l",
+   "ik_target_world_move_mm": 0.0,
+   "control_loc_change_max_mm": 0.0,
+   "control_turn_max_deg": 35.00000666578804,
+   "controls_changed_mm_deg": {
+    "c_root_master.x": [
+     0.0,
+     35.0
+    ],
+    "c_root.x": [
+     0.0,
+     35.0
+    ],
+    "c_spine_01.x": [
+     0.0,
+     35.0
+    ]
+   },
+   "hand": {
+    "role": "hand",
+    "target_miss_mm": 0.1452004269501612,
+    "skeleton_miss_mm": 0.14613656721797919,
+    "pinned_foot_moved_mm": 0.0019110703142359853,
+    "pinned_foot_turned_deg": 0.0,
+    "body_control_turned_by_drag_deg": 35.00000666578804,
+    "disp_mm": 107.27999657369772
+   },
+   "hips": {
+    "role": "hips",
+    "target_miss_mm": 1.3266096271390002,
+    "skeleton_miss_mm": 1.3265740772040508,
+    "pinned_foot_moved_mm": 0.003680586814880371,
+    "pinned_foot_turned_deg": 0.0,
+    "body_control_turned_by_drag_deg": 35.00000666578804,
+    "disp_mm": 89.39999714493752
+   },
+   "yaw_deg": 35.0
+  },
+  {
+   "start": "bodyyaw|c_root_master.x|Y|90",
+   "mode": "fk",
+   "limb_modes": {
+    "arm_L": "fk",
+    "leg_L": "fk",
+    "arm_R": "fk",
+    "leg_R": "fk"
+   },
+   "limit_clamp_deg": 0.0002707800356249588,
+   "limit_clamp_joint": "shin_L",
+   "touch_mesh_mm": 0.0006251387883246848,
+   "touch_mesh_grab": "hips",
+   "touch_rig_mm": 0.00035762786865234375,
+   "pole_world_move_mm": 755.3326416015625,
+   "pole_worst": "c_arms_pole.l",
+   "ik_target_world_move_mm": 0.0,
+   "control_loc_change_max_mm": 0.0,
+   "control_turn_max_deg": 89.99998884409983,
+   "controls_changed_mm_deg": {
+    "c_root_master.x": [
+     0.0,
+     90.0
+    ],
+    "c_root.x": [
+     0.0,
+     90.0
+    ],
+    "c_spine_01.x": [
+     0.0,
+     90.0
+    ]
+   },
+   "hand": {
+    "role": "hand",
+    "target_miss_mm": 0.26865244079881756,
+    "skeleton_miss_mm": 0.27011485386769013,
+    "pinned_foot_moved_mm": 0.0010798972798511386,
+    "pinned_foot_turned_deg": 0.0,
+    "body_control_turned_by_drag_deg": 89.99998884409983,
+    "disp_mm": 107.27999657369772
+   },
+   "hips": {
+    "role": "hips",
+    "target_miss_mm": 1.326449670885627,
+    "skeleton_miss_mm": 1.3264300956859738,
+    "pinned_foot_moved_mm": 0.0033569971565157175,
+    "pinned_foot_turned_deg": 0.0,
+    "body_control_turned_by_drag_deg": 89.99998884409983,
+    "disp_mm": 89.39999714493752
+   },
+   "yaw_deg": 90.0
+  },
+  {
+   "start": "bodyyaw|c_root_master.x|Y|35",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "limit_clamp_deg": 79.38748180920892,
+   "limit_clamp_joint": "farm_R",
+   "touch_mesh_mm": 0.0021168173370743077,
+   "touch_mesh_grab": "hips",
+   "touch_rig_mm": 0.0020682038739323616,
+   "pole_world_move_mm": 0.00011920928955078125,
+   "pole_worst": "c_arms_pole.l",
+   "ik_target_world_move_mm": 0.0,
+   "control_loc_change_max_mm": 321.21599331089163,
+   "control_turn_max_deg": 35.00000666578804,
+   "controls_changed_mm_deg": {
+    "c_root_master.x": [
+     0.0,
+     35.0
+    ],
+    "c_root.x": [
+     0.0,
+     35.0
+    ],
+    "c_spine_01.x": [
+     0.0,
+     35.0
+    ],
+    "c_arms_pole.l": [
+     321.216,
+     0.0
+    ],
+    "c_arms_pole.r": [
+     321.212,
+     0.0
+    ]
+   },
+   "hand": {
+    "role": "hand",
+    "target_miss_mm": 4.892708364557132,
+    "skeleton_miss_mm": 0.03164629494689201,
+    "pinned_foot_moved_mm": 0.0037970778066664934,
+    "pinned_foot_turned_deg": 0.0,
+    "body_control_turned_by_drag_deg": 35.00000666578804,
+    "disp_mm": 107.27999657369772
+   },
+   "hips": {
+    "role": "hips",
+    "target_miss_mm": 1.4621684532085852,
+    "skeleton_miss_mm": 1.462178807687755,
+    "pinned_foot_moved_mm": 2.084967851638794,
+    "pinned_foot_turned_deg": 0.6561096082944954,
+    "body_control_turned_by_drag_deg": 35.00000666578804,
+    "disp_mm": 89.39999714493752
+   },
+   "yaw_deg": 35.0
+  },
+  {
+   "start": "bodyyaw|c_root_master.x|Y|90",
+   "mode": "ik",
+   "limb_modes": {
+    "arm_L": "ik",
+    "leg_L": "ik",
+    "arm_R": "ik",
+    "leg_R": "ik"
+   },
+   "limit_clamp_deg": 158.9156295393334,
+   "limit_clamp_joint": "farm_R",
+   "touch_mesh_mm": 0.002859014079652544,
+   "touch_mesh_grab": "hips",
+   "touch_rig_mm": 0.002910269657149911,
+   "pole_world_move_mm": 0.000476837158203125,
+   "pole_worst": "c_arms_pole.r",
+   "ik_target_world_move_mm": 0.0,
+   "control_loc_change_max_mm": 755.3326907668531,
+   "control_turn_max_deg": 89.99998884409983,
+   "controls_changed_mm_deg": {
+    "c_root_master.x": [
+     0.0,
+     90.0
+    ],
+    "c_root.x": [
+     0.0,
+     90.0
+    ],
+    "c_spine_01.x": [
+     0.0,
+     90.0
+    ],
+    "c_arms_pole.l": [
+     755.333,
+     0.0
+    ],
+    "c_arms_pole.r": [
+     755.329,
+     0.0
+    ]
+   },
+   "hand": {
+    "role": "hand",
+    "target_miss_mm": 22.356315194840224,
+    "skeleton_miss_mm": 0.04179511772509696,
+    "pinned_foot_moved_mm": 0.013575734570622444,
+    "pinned_foot_turned_deg": 0.0,
+    "body_control_turned_by_drag_deg": 89.99998884409983,
+    "disp_mm": 107.27999657369772
+   },
+   "hips": {
+    "role": "hips",
+    "target_miss_mm": 1.4167168830116759,
+    "skeleton_miss_mm": 1.416650514360716,
+    "pinned_foot_moved_mm": 11.773053169250488,
+    "pinned_foot_turned_deg": 3.4770513020353895,
+    "body_control_turned_by_drag_deg": 89.99998884409983,
+    "disp_mm": 89.39999714493752
+   },
+   "yaw_deg": 90.0
+  }
+ ],
+ "info": {
+  "code": "<work>/puppet-round/v3_kit/code",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "map": "arp__tester.json",
+  "map_sha256": "b5bbfb4fb23d537eb6e5bd30a7eb9613ff34fbc37c1dbe58da58f6607fe2c0c3",
+  "section": "yaw",
+  "height_m": 1.7879999428987503,
+  "live_lengths_env": null,
+  "blender": "5.4.0 Alpha"
+ }
+}

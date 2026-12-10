@@ -1,0 +1,128 @@
+[
+ {
+  "offset_m": 0.0,
+  "offset_axis": [
+   0,
+   0,
+   1
+  ],
+  "rig_miss_mm": 209.62241291999817
+ },
+ {
+  "offset_m": 0.0,
+  "offset_axis": [
+   0,
+   1,
+   0
+  ],
+  "rig_miss_mm": 209.62241291999817
+ },
+ {
+  "offset_m": 1e-10,
+  "offset_axis": [
+   0,
+   0,
+   1
+  ],
+  "rig_miss_mm": 0.8072884645430035
+ },
+ {
+  "offset_m": 1e-10,
+  "offset_axis": [
+   0,
+   1,
+   0
+  ],
+  "rig_miss_mm": 0.8072900796678134
+ },
+ {
+  "offset_m": 1e-09,
+  "offset_axis": [
+   0,
+   0,
+   1
+  ],
+  "rig_miss_mm": 0.8072882694468795
+ },
+ {
+  "offset_m": 1e-09,
+  "offset_axis": [
+   0,
+   1,
+   0
+  ],
+  "rig_miss_mm": 0.8072898845637896
+ },
+ {
+  "offset_m": 1e-08,
+  "offset_axis": [
+   0,
+   0,
+   1
+  ],
+  "rig_miss_mm": 0.8072863185384234
+ },
+ {
+  "offset_m": 1e-08,
+  "offset_axis": [
+   0,
+   1,
+   0
+  ],
+  "rig_miss_mm": 0.8072879335761431
+ },
+ {
+  "offset_m": 1e-07,
+  "offset_axis": [
+   0,
+   0,
+   1
+  ],
+  "rig_miss_mm": 0.8072668147128359
+ },
+ {
+  "offset_m": 1e-07,
+  "offset_axis": [
+   0,
+   1,
+   0
+  ],
+  "rig_miss_mm": 0.8072570962579648
+ },
+ {
+  "offset_m": 1e-06,
+  "offset_axis": [
+   0,
+   0,
+   1
+  ],
+  "rig_miss_mm": 0.8072493512660665
+ },
+ {
+  "offset_m": 1e-06,
+  "offset_axis": [
+   0,
+   1,
+   0
+  ],
+  "rig_miss_mm": 0.8072752160388155
+ },
+ {
+  "offset_m": 0.0001,
+  "offset_axis": [
+   0,
+   0,
+   1
+  ],
+  "rig_miss_mm": 0.8072371536318779
+ },
+ {
+  "offset_m": 0.0001,
+  "offset_axis": [
+   0,
+   1,
+   0
+  ],
+  "rig_miss_mm": 0.8072500697171998
+ }
+]

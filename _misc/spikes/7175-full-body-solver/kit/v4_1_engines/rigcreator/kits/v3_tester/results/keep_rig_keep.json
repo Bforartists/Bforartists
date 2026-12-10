@@ -1,0 +1,68 @@
+{
+ "cases": {
+  "keys made with the rig's own controls (FK)": {
+   "controls_written": 22,
+   "controls_changed": 7,
+   "frame5_pinned_limb_joints_mm": 2.3400161375280324,
+   "frame5_all_joints_mm": 35.797379018576805,
+   "frame5_mesh_mm": 40.48529115651638,
+   "frame11_pinned_limb_joints_mm": 0.2633872803628946,
+   "frame11_all_joints_mm": 105.06458292998126,
+   "frame11_mesh_mm": 105.9067401174928,
+   "frame16_pinned_limb_joints_mm": 2.7018059534577046,
+   "frame16_all_joints_mm": 53.76332824625821,
+   "frame16_mesh_mm": 54.499738130285394
+  },
+  "same keys, keys inserted at the drag frame, no drag": {
+   "controls_written": 22,
+   "controls_changed": 0,
+   "frame5_pinned_limb_joints_mm": 0.001348699152348609,
+   "frame5_all_joints_mm": 0.004291534423828125,
+   "frame5_mesh_mm": 0.004282003654399349,
+   "frame11_pinned_limb_joints_mm": 0.0,
+   "frame11_all_joints_mm": 0.0,
+   "frame11_mesh_mm": 0.0,
+   "frame16_pinned_limb_joints_mm": 0.003822140584440565,
+   "frame16_all_joints_mm": 0.003932099938981686,
+   "frame16_mesh_mm": 0.00446915610627067
+  },
+  "keys made by the puppet (FK)": {
+   "controls_written": 22,
+   "controls_changed": 7,
+   "frame5_pinned_limb_joints_mm": 1.933176877712779,
+   "frame5_all_joints_mm": 41.28063162109666,
+   "frame5_mesh_mm": 46.291353531977244,
+   "frame11_pinned_limb_joints_mm": 0.2613868033902743,
+   "frame11_all_joints_mm": 104.55869581074877,
+   "frame11_mesh_mm": 114.80376359509202,
+   "frame16_pinned_limb_joints_mm": 2.578480469385068,
+   "frame16_all_joints_mm": 46.40665691025736,
+   "frame16_mesh_mm": 49.45879435542559
+  }
+ },
+ "pinned_limb_joints": [
+  "thigh_L",
+  "shin_L",
+  "foot_L",
+  "toe_L",
+  "thigh_R",
+  "shin_R",
+  "foot_R",
+  "toe_R"
+ ],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rigcreator__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/puppet-round/v3_kit/code",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "rig_tests_py_sha256": "bbe5a33bc56a4c172068544000b3efd1aca71ac0d34b86325410745a6ea81fb9",
+  "map": "rigcreator__biped_light__tester.json",
+  "map_sha256": "b26759e5ab508bb15fb07004964eb2e19b420c44f487d0ff032b8cd0b1e72659",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

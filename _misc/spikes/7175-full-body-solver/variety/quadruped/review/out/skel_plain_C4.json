@@ -1,0 +1,177 @@
+{
+ "armature": "PLAIN ARMATURE C4",
+ "meshes": [
+  "PLAIN MESH C4"
+ ],
+ "nverts": 546,
+ "bones": [
+  {
+   "name": "root1",
+   "parent": null,
+   "head": [
+    0.0,
+    0.0,
+    1.0
+   ],
+   "tail": [
+    0.0,
+    0.0,
+    1.25
+   ],
+   "length": 0.25,
+   "connect": false,
+   "kids": [
+    "A1",
+    "B1"
+   ],
+   "nweights": 110,
+   "rotmode": "QUATERNION"
+  },
+  {
+   "name": "A1",
+   "parent": "root1",
+   "head": [
+    0.0,
+    0.0,
+    1.25
+   ],
+   "tail": [
+    0.17679999768733978,
+    0.0,
+    1.426800012588501
+   ],
+   "length": 0.25,
+   "connect": true,
+   "kids": [
+    "A2"
+   ],
+   "nweights": 141,
+   "rotmode": "QUATERNION",
+   "bend_deg": 45.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 44,
+   "overlap": 0.074
+  },
+  {
+   "name": "A2",
+   "parent": "A1",
+   "head": [
+    0.17679999768733978,
+    0.0,
+    1.426800012588501
+   ],
+   "tail": [
+    0.35359999537467957,
+    0.0,
+    1.603600025177002
+   ],
+   "length": 0.25,
+   "connect": true,
+   "kids": [
+    "A3"
+   ],
+   "nweights": 108,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 36,
+   "overlap": 0.111
+  },
+  {
+   "name": "A3",
+   "parent": "A2",
+   "head": [
+    0.35359999537467957,
+    0.0,
+    1.603600025177002
+   ],
+   "tail": [
+    0.5303000211715698,
+    0.0,
+    1.7803000211715698
+   ],
+   "length": 0.25,
+   "connect": true,
+   "kids": [],
+   "nweights": 97,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 36,
+   "overlap": 0.111
+  },
+  {
+   "name": "B1",
+   "parent": "root1",
+   "head": [
+    0.0,
+    0.0,
+    1.25
+   ],
+   "tail": [
+    -0.17679999768733978,
+    0.0,
+    1.426800012588501
+   ],
+   "length": 0.25,
+   "connect": true,
+   "kids": [
+    "B2"
+   ],
+   "nweights": 141,
+   "rotmode": "QUATERNION",
+   "bend_deg": 45.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 44,
+   "overlap": 0.074
+  },
+  {
+   "name": "B2",
+   "parent": "B1",
+   "head": [
+    -0.17679999768733978,
+    0.0,
+    1.426800012588501
+   ],
+   "tail": [
+    -0.35359999537467957,
+    0.0,
+    1.603600025177002
+   ],
+   "length": 0.25,
+   "connect": true,
+   "kids": [
+    "B3"
+   ],
+   "nweights": 108,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 36,
+   "overlap": 0.111
+  },
+  {
+   "name": "B3",
+   "parent": "B2",
+   "head": [
+    -0.35359999537467957,
+    0.0,
+    1.603600025177002
+   ],
+   "tail": [
+    -0.5303000211715698,
+    0.0,
+    1.7803000211715698
+   ],
+   "length": 0.25,
+   "connect": true,
+   "kids": [],
+   "nweights": 97,
+   "rotmode": "QUATERNION",
+   "bend_deg": 0.0,
+   "gap_from_parent_tail": 0.0,
+   "shared_verts": 36,
+   "overlap": 0.111
+  }
+ ]
+}

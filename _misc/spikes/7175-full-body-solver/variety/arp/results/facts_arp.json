@@ -1,0 +1,1843 @@
+{
+ "plan_fk": [
+  [
+   "c_root_master.x",
+   "translate"
+  ],
+  [
+   "c_root.x",
+   "rot"
+  ],
+  [
+   "c_spine_01.x",
+   "rot"
+  ],
+  [
+   "c_spine_02.x",
+   "rot"
+  ],
+  [
+   "c_neck.x",
+   "rot"
+  ],
+  [
+   "c_shoulder.l",
+   "rot"
+  ],
+  [
+   "c_thigh_fk.l",
+   "rot"
+  ],
+  [
+   "c_shoulder.r",
+   "rot"
+  ],
+  [
+   "c_thigh_fk.r",
+   "rot"
+  ],
+  [
+   "c_arm_fk.l",
+   "rot"
+  ],
+  [
+   "c_leg_fk.l",
+   "rot"
+  ],
+  [
+   "c_arm_fk.r",
+   "rot"
+  ],
+  [
+   "c_leg_fk.r",
+   "rot"
+  ],
+  [
+   "c_head.x",
+   "rot"
+  ],
+  [
+   "c_forearm_fk.l",
+   "rot"
+  ],
+  [
+   "c_forearm_fk.r",
+   "rot"
+  ],
+  [
+   "c_foot_fk.l",
+   "rot"
+  ],
+  [
+   "c_foot_fk.r",
+   "rot"
+  ],
+  [
+   "c_hand_fk.l",
+   "rot"
+  ],
+  [
+   "c_toes_fk.l",
+   "rot"
+  ],
+  [
+   "c_hand_fk.r",
+   "rot"
+  ],
+  [
+   "c_toes_fk.r",
+   "rot"
+  ]
+ ],
+ "written_controls": [
+  "c_arm_fk.l",
+  "c_arm_fk.r",
+  "c_foot_fk.l",
+  "c_foot_fk.r",
+  "c_forearm_fk.l",
+  "c_forearm_fk.r",
+  "c_hand_fk.l",
+  "c_hand_fk.r",
+  "c_head.x",
+  "c_leg_fk.l",
+  "c_leg_fk.r",
+  "c_neck.x",
+  "c_root.x",
+  "c_root_master.x",
+  "c_shoulder.l",
+  "c_shoulder.r",
+  "c_spine_01.x",
+  "c_spine_02.x",
+  "c_thigh_fk.l",
+  "c_thigh_fk.r",
+  "c_toes_fk.l",
+  "c_toes_fk.r"
+ ],
+ "controls": [
+  {
+   "control": "c_arm_fk.l",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "constraints": [
+    [
+     "COPY_LOCATION",
+     "Copy Location",
+     1.0,
+     false
+    ]
+   ],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -0.157,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_arm_fk.r",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "constraints": [
+    [
+     "COPY_LOCATION",
+     "Copy Location",
+     1.0,
+     false
+    ]
+   ],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    1.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_foot_fk.l",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_foot_fk.r",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_forearm_fk.l",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    true,
+    true,
+    false
+   ],
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     true,
+     -0.401,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_forearm_fk.r",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    true,
+    true,
+    false
+   ],
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     true,
+     -0.401,
+     2.635
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_hand_fk.l",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_hand_fk.r",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_head.x",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_leg_fk.l",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    true,
+    true,
+    false
+   ],
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     0.0
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -0.157,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_leg_fk.r",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    true,
+    true,
+    false
+   ],
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     0.0
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -0.157,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_neck.x",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "constraints": [
+    [
+     "COPY_SCALE",
+     "Copy Scale",
+     1.0,
+     true
+    ]
+   ],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_root.x",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_root_master.x",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_shoulder.l",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_shoulder.r",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_spine_01.x",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_spine_02.x",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    false,
+    false,
+    false
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_thigh_fk.l",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -0.419,
+     0.0
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_thigh_fk.r",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_toes_fk.l",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  },
+  {
+   "control": "c_toes_fk.r",
+   "rotation_mode": "XYZ",
+   "lock_rot": [
+    false,
+    false,
+    false
+   ],
+   "lock_loc": [
+    true,
+    true,
+    true
+   ],
+   "constraints": [],
+   "use_local_location": true,
+   "inherit_rot": true,
+   "ik_limits": {
+    "x": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "y": [
+     false,
+     -3.142,
+     3.142
+    ],
+    "z": [
+     false,
+     -3.142,
+     3.142
+    ]
+   },
+   "replace": [
+    0.0,
+    0.0
+   ]
+  }
+ ],
+ "n_drivers": 194,
+ "driver_paths": {
+  "influence": 54,
+  "scale": 24,
+  "rotation_euler": 14,
+  "location": 2,
+  "pole_angle": 4,
+  "custom_shape_scale_xyz": 96
+ },
+ "drivers_on_written_controls": [
+  {
+   "path": "pose.bones[\"c_arm_fk.r\"].scale",
+   "expr": "var",
+   "bone": "c_arm_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_fk.r\"][\"stretch_length\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_arm_fk.r\"].scale",
+   "expr": "var",
+   "bone": "c_arm_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_fk.r\"][\"stretch_length\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_arm_fk.r\"].scale",
+   "expr": "var",
+   "bone": "c_arm_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_fk.r\"][\"stretch_length\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_arm_fk.l\"].scale",
+   "expr": "var",
+   "bone": "c_arm_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_fk.l\"][\"stretch_length\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_arm_fk.l\"].scale",
+   "expr": "var",
+   "bone": "c_arm_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_fk.l\"][\"stretch_length\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_arm_fk.l\"].scale",
+   "expr": "var",
+   "bone": "c_arm_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_fk.l\"][\"stretch_length\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_thigh_fk.l\"].scale",
+   "expr": "var",
+   "bone": "c_thigh_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_foot_fk.l\"][\"stretch_length\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_thigh_fk.l\"].scale",
+   "expr": "var",
+   "bone": "c_thigh_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_foot_fk.l\"][\"stretch_length\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_thigh_fk.l\"].scale",
+   "expr": "var",
+   "bone": "c_thigh_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_foot_fk.l\"][\"stretch_length\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_thigh_fk.r\"].scale",
+   "expr": "var",
+   "bone": "c_thigh_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_foot_fk.r\"][\"stretch_length\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_thigh_fk.r\"].scale",
+   "expr": "var",
+   "bone": "c_thigh_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_foot_fk.r\"][\"stretch_length\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_thigh_fk.r\"].scale",
+   "expr": "var",
+   "bone": "c_thigh_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_foot_fk.r\"][\"stretch_length\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_hand_fk.l\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_hand_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_hand_fk.l\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_hand_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_hand_fk.l\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_hand_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_hand_fk.r\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_hand_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_hand_fk.r\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_hand_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_hand_fk.r\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_hand_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_foot_fk.l\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_foot_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_foot_fk.l\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_foot_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_foot_fk.l\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_foot_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_foot_ik.l\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_foot_fk.r\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_foot_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_foot_fk.r\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_foot_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_foot_fk.r\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_foot_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_arm_fk.l\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_arm_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_arm_fk.l\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_arm_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_arm_fk.l\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_arm_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_forearm_fk.l\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_forearm_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_forearm_fk.l\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_forearm_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_forearm_fk.l\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_forearm_fk.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_forearm_fk.r\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_forearm_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_forearm_fk.r\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_forearm_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_forearm_fk.r\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_forearm_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_arm_fk.r\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_arm_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_arm_fk.r\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_arm_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_arm_fk.r\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_arm_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_leg_fk.r\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_leg_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_leg_fk.r\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_leg_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_leg_fk.r\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_leg_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"c_thigh_fk.r\"].custom_shape_scale_xyz",
+   "expr": "1-var",
+   "bone": "c_thigh_fk.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_foot_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  }
+ ],
+ "drivers_sample": [
+  {
+   "path": "pose.bones[\"forearm.l\"].constraints[\"rotFK\"].influence",
+   "expr": "var",
+   "bone": "forearm.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"forearm.r\"].constraints[\"rotFK\"].influence",
+   "expr": "var",
+   "bone": "forearm.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"hand.l\"].constraints[\"rotFK\"].influence",
+   "expr": "var",
+   "bone": "hand.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"hand.l\"].constraints[\"scaleFK\"].influence",
+   "expr": "var",
+   "bone": "hand.l",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.l\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"hand.r\"].constraints[\"scaleFK\"].influence",
+   "expr": "var",
+   "bone": "hand.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  },
+  {
+   "path": "pose.bones[\"hand.r\"].constraints[\"rotFK\"].influence",
+   "expr": "var",
+   "bone": "hand.r",
+   "vars": [
+    [
+     "var",
+     "SINGLE_PROP",
+     [
+      [
+       "ARP RIG BIPED Light",
+       "pose.bones[\"c_hand_ik.r\"][\"ik_fk_switch\"]"
+      ]
+     ]
+    ]
+   ]
+  }
+ ],
+ "drivers_on_constraint_influence": 54,
+ "scene_frame": 1,
+ "shape_key_drivers": [],
+ "stored_switch": {
+  "arm_L": [
+   "c_hand_ik.l",
+   "ik_fk_switch",
+   0.0
+  ],
+  "leg_L": [
+   "c_foot_ik.l",
+   "ik_fk_switch",
+   0.0
+  ],
+  "arm_R": [
+   "c_hand_ik.r",
+   "ik_fk_switch",
+   0.0
+  ],
+  "leg_R": [
+   "c_foot_ik.r",
+   "ik_fk_switch",
+   0.0
+  ]
+ },
+ "bone_collections_visible": {
+  "Main": true,
+  "Secondary": true,
+  "Deform": false,
+  "Reference": false,
+  "internal": true,
+  "color_body.l": false,
+  "color_body.r": false,
+  "color_body.x": false,
+  "mch_01": false,
+  "mch_base": false,
+  "mch_cs_transf": false,
+  "mch_fk": false,
+  "mch_ik": false,
+  "mch_ik_nostr": false,
+  "mch_stretch": false,
+  "mch_twist": false
+ },
+ "after_hand_drag": {
+  "overridden": [],
+  "unfollowed": [],
+  "rounds_hist": {
+   "2": 8,
+   "3": 32
+  },
+  "gaps_max": 0.21738842734095368,
+  "changed": [
+   "c_arm_fk.l",
+   "c_arm_fk.r",
+   "c_foot_fk.l",
+   "c_foot_fk.r",
+   "c_forearm_fk.l",
+   "c_forearm_fk.r",
+   "c_hand_fk.l",
+   "c_hand_fk.r",
+   "c_head.x",
+   "c_leg_fk.l",
+   "c_leg_fk.r",
+   "c_neck.x",
+   "c_root_master.x",
+   "c_shoulder.l",
+   "c_shoulder.r",
+   "c_spine_01.x",
+   "c_spine_02.x",
+   "c_thigh_fk.l",
+   "c_thigh_fk.r"
+  ]
+ }
+}

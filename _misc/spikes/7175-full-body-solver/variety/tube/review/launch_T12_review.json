@@ -1,0 +1,7 @@
+{
+ "blend": "<work>/variety/tube/rig/T12.blend",
+ "map": "<work>/variety/tube/review/maps/T12__tilt30.json",
+ "armature": "PLAIN ARMATURE T12",
+ "label": "tentacle T12 (tube review)",
+ "notes": "12-bone tentacle (2 m), automatic map, no share group. Start: pin base joint t01 (loc), drag the tip t12.tip.\nThe view opens tilted 30 deg: a map trick so the frozen kit does not crash on a chain lying flat.\nExpected: stiff base, straight last bones (bell bend); a far sideways pull stops short of full length.\nPulling the tip inward from the straight start jumps the middle (up to 130 mm); sweeps can flip the bend.\nPin switched OFF: the chain creeps for about 1 s; release before it settles jumps (up to 290 mm). Wait first.\nBase pinned with orientation (both) lets the tube twist along its length (up to 95 deg at the tip)."
+}

@@ -1,0 +1,15 @@
+{
+ "subject": "A",
+ "bones": 25,
+ "deform": 25,
+ "constraints": 0,
+ "drivers": 0,
+ "verts": 666,
+ "rest_eval_vs_base_mm": 0.0002384185791015625,
+ "unweighted_verts": 0,
+ "vgroups": 24,
+ "rest_eval_vs_source_mesh_coords_mm": 0.0002384185791015625,
+ "rest_eval_vs_source_rig_evaluated_mm": 0.020891427993774414,
+ "bone_matrix_vs_source_max_mm": 0.0002980232238769531,
+ "weight_diff_max": 0.0
+}

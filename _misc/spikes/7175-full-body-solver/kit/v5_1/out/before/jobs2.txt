@@ -1,0 +1,9 @@
+before_plain_lag <work>/kit/v5_1/rigs/plain_A.blend plain lag
+before_plain_n10 <work>/kit/v5_1/rigs/plain_A.blend plain n10
+before_plain_pics51 <work>/kit/v5_1/rigs/plain_A.blend plain pics51
+before_rigify_lag <work>/kit/v5_1/rigs/rigify_light.blend rigify lag
+before_rigify_n10 <work>/kit/v5_1/rigs/rigify_light.blend rigify n10
+before_rigify_pics51 <work>/kit/v5_1/rigs/rigify_light.blend rigify pics51
+before_plain_units0.01 <work>/kit/v5_1/rigs/plain_A.blend plain units objscale=0.01 tag=units_0.01
+before_plain_units1 <work>/kit/v5_1/rigs/plain_A.blend plain units objscale=1 tag=units_1
+before_plain_units100 <work>/kit/v5_1/rigs/plain_A.blend plain units objscale=100 tag=units_100

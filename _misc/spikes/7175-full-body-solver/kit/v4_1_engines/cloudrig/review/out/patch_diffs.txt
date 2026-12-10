@@ -1,0 +1,17 @@
+== A
+550c550
+<                 Ra = rb @ Rl                                                            # V4 (5.6): children are predicted from what is really written
+---
+>                 if Cm is None: Ra = rb @ Rl                                             # REVIEW PATCH A: a constrained control keeps the v3 prediction
+== B
+498a499,500
+>             if Cm is not None and any(k.type == 'COPY_TRANSFORMS' and not k.mute and k.influence >= 0.999 for k in self.pb[c].constraints):   # REVIEW PATCH B
+>                 M_t[c] = M4(self.pb[c].matrix); continue       # REVIEW PATCH B: fully overridden: nothing to write, children follow its evaluated matrix
+== C
+462c462,463
+<         self.base = dict(pose=pose.copy(), M=M, B=Bb, flipped=flipped, anchor_off=off)
+---
+>         Cb = {c: self._constraint_effect(c) for c, kind, j, gain in items if self.has_cons[c] and any(k.type == 'COPY_TRANSFORMS' and not k.mute and k.influence > 0 for k in self.pb[c].constraints)}   # REVIEW PATCH C
+>         self.base = dict(pose=pose.copy(), M=M, B=Bb, flipped=flipped, anchor_off=off, C=Cb)
+498a500
+>             if B0 is not None and c in B0.get("C", {}): Cm, tgt = B0["C"][c]          # REVIEW PATCH C: C taken at press, not after the last update

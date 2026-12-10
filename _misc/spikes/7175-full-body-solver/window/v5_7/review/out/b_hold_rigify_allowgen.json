@@ -1,0 +1,491 @@
+{
+ "kind": "rigify",
+ "code": "<work>/window/v5_7/code",
+ "rot90": false,
+ "cases": {
+  "H1 animation alone": {
+   "slide_in_range_max_mm": 301.337,
+   "jump_start_mm": 5.3,
+   "jump_end_mm": 11.3,
+   "steps_after_end_mm": [
+    11.3,
+    8.5,
+    5.3,
+    1.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    11.3,
+    8.5,
+    5.3
+   ],
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     20.1,
+     20.1
+    ],
+    "R": [
+     20.1,
+     20.1
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 21.9
+  },
+  "H1 bake (puppet solve)": {
+   "slide_in_range_max_mm": 0.012,
+   "jump_start_mm": 5.2,
+   "jump_end_mm": 11.4,
+   "steps_after_end_mm": [
+    11.4,
+    8.7,
+    5.6,
+    2.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    11.3,
+    8.5,
+    5.3
+   ],
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     20.1,
+     136.0
+    ],
+    "R": [
+     20.1,
+     150.4
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 23.0,
+   "keys": 1634
+  },
+  "H1 holders ramp 0": {
+   "slide_in_range_max_mm": 301.337,
+   "jump_start_mm": 5.3,
+   "jump_end_mm": 11.3,
+   "steps_after_end_mm": [
+    11.3,
+    8.5,
+    5.3,
+    1.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    11.3,
+    8.5,
+    5.3
+   ],
+   "in_range_diff_to_puppet_solve_all_mm": 301.3,
+   "in_range_diff_mid_joints_mm": 135.0,
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     20.1,
+     20.1
+    ],
+    "R": [
+     20.1,
+     20.1
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 21.9,
+   "keys": 22,
+   "used": {
+    "foot_L": "HOLDER",
+    "foot_R": "HOLDER"
+   },
+   "messages": [
+    "foot_L: holder PuppetHold_foot_L: IK constraint 'Puppet Hold' on DEF-shin.L.001 (chain of 2), target PuppetHold_foot_L",
+    "foot_R: holder PuppetHold_foot_R: IK constraint 'Puppet Hold' on DEF-shin.R.001 (chain of 2), target PuppetHold_foot_R"
+   ],
+   "sidebar_60": [
+    "foot_L: holder PuppetHold_foot_L: IK constraint 'Puppet Hold",
+    "foot_R: holder PuppetHold_foot_R: IK constraint 'Puppet Hold"
+   ]
+  },
+  "H1 remove after ramp 0": {
+   "removed": {
+    "constraints": 2,
+    "empties": 2,
+    "curves": 2
+   },
+   "leftover": {
+    "constraints": [],
+    "fcurves": [],
+    "drivers": [],
+    "objects": [],
+    "collections": [],
+    "orphan_actions": [],
+    "record": false
+   },
+   "curves_differing": 0
+  },
+  "H1 holders ramp 4": {
+   "slide_in_range_max_mm": 301.337,
+   "jump_start_mm": 5.3,
+   "jump_end_mm": 11.3,
+   "steps_after_end_mm": [
+    11.3,
+    8.5,
+    5.3,
+    1.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    11.3,
+    8.5,
+    5.3
+   ],
+   "in_range_diff_to_puppet_solve_all_mm": 301.3,
+   "in_range_diff_mid_joints_mm": 135.0,
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     20.1,
+     20.1
+    ],
+    "R": [
+     20.1,
+     20.1
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 21.9,
+   "keys": 22,
+   "used": {
+    "foot_L": "HOLDER",
+    "foot_R": "HOLDER"
+   },
+   "messages": [
+    "foot_L: holder PuppetHold_foot_L: IK constraint 'Puppet Hold' on DEF-shin.L.001 (chain of 2), target PuppetHold_foot_L",
+    "foot_R: holder PuppetHold_foot_R: IK constraint 'Puppet Hold' on DEF-shin.R.001 (chain of 2), target PuppetHold_foot_R"
+   ],
+   "sidebar_60": [
+    "foot_L: holder PuppetHold_foot_L: IK constraint 'Puppet Hold",
+    "foot_R: holder PuppetHold_foot_R: IK constraint 'Puppet Hold"
+   ]
+  },
+  "H1 remove after ramp 4": {
+   "removed": {
+    "constraints": 2,
+    "empties": 2,
+    "curves": 2
+   },
+   "leftover": {
+    "constraints": [],
+    "fcurves": [],
+    "drivers": [],
+    "objects": [],
+    "collections": [],
+    "orphan_actions": [],
+    "record": false
+   },
+   "curves_differing": 0
+  },
+  "H1 holders ramp 8": {
+   "slide_in_range_max_mm": 301.337,
+   "jump_start_mm": 5.3,
+   "jump_end_mm": 11.3,
+   "steps_after_end_mm": [
+    11.3,
+    8.5,
+    5.3,
+    1.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    11.3,
+    8.5,
+    5.3
+   ],
+   "in_range_diff_to_puppet_solve_all_mm": 301.3,
+   "in_range_diff_mid_joints_mm": 135.0,
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     20.1,
+     20.1
+    ],
+    "R": [
+     20.1,
+     20.1
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 21.9,
+   "keys": 22,
+   "used": {
+    "foot_L": "HOLDER",
+    "foot_R": "HOLDER"
+   },
+   "messages": [
+    "foot_L: holder PuppetHold_foot_L: IK constraint 'Puppet Hold' on DEF-shin.L.001 (chain of 2), target PuppetHold_foot_L",
+    "foot_R: holder PuppetHold_foot_R: IK constraint 'Puppet Hold' on DEF-shin.R.001 (chain of 2), target PuppetHold_foot_R"
+   ],
+   "sidebar_60": [
+    "foot_L: holder PuppetHold_foot_L: IK constraint 'Puppet Hold",
+    "foot_R: holder PuppetHold_foot_R: IK constraint 'Puppet Hold"
+   ]
+  },
+  "H1 remove after ramp 8": {
+   "removed": {
+    "constraints": 2,
+    "empties": 2,
+    "curves": 2
+   },
+   "leftover": {
+    "constraints": [],
+    "fcurves": [],
+    "drivers": [],
+    "objects": [],
+    "collections": [],
+    "orphan_actions": [],
+    "record": false
+   },
+   "curves_differing": 0
+  },
+  "H1 prototype: FK keyed at range ends from the solve + holders (ramp 0)": {
+   "slide_in_range_max_mm": 47.089,
+   "jump_start_mm": 5.3,
+   "jump_end_mm": 11.5,
+   "steps_after_end_mm": [
+    11.5,
+    8.7,
+    5.5,
+    1.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    11.3,
+    8.5,
+    5.3
+   ],
+   "in_range_diff_to_puppet_solve_all_mm": 66.9,
+   "in_range_diff_mid_joints_mm": 66.9,
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     20.1,
+     126.1
+    ],
+    "R": [
+     20.1,
+     143.8
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 22.8,
+   "keys": 202,
+   "bake_frames": [
+    3,
+    20
+   ]
+  },
+  "H1 prototype + ramp 4": {
+   "slide_in_range_max_mm": 47.089,
+   "jump_start_mm": 5.3,
+   "jump_end_mm": 11.5,
+   "steps_after_end_mm": [
+    11.5,
+    8.7,
+    5.5,
+    1.9,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": [
+    11.3,
+    8.5,
+    5.3
+   ],
+   "in_range_diff_to_puppet_solve_all_mm": 66.9,
+   "in_range_diff_mid_joints_mm": 66.9,
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     20.1,
+     126.1
+    ],
+    "R": [
+     20.1,
+     143.8
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 22.8,
+   "keys": 202
+  },
+  "H1 Auto": {
+   "used": {
+    "foot_L": "HOLDER",
+    "foot_R": "HOLDER"
+   },
+   "messages": [
+    "foot_L: holder PuppetHold_foot_L: IK constraint 'Puppet Hold' on DEF-shin.L.001 (chain of 2), target PuppetHold_foot_L",
+    "foot_R: holder PuppetHold_foot_R: IK constraint 'Puppet Hold' on DEF-shin.R.001 (chain of 2), target PuppetHold_foot_R"
+   ],
+   "sidebar_60": [
+    "foot_L: holder PuppetHold_foot_L: IK constraint 'Puppet Hold",
+    "foot_R: holder PuppetHold_foot_R: IK constraint 'Puppet Hold",
+    "holders added: Empties named PuppetHold_* in the collection "
+   ],
+   "lost_chars": [
+    58,
+    58,
+    115
+   ]
+  },
+  "H3 loc+rot pins -> holders": {
+   "slide_in_range_max_mm": 301.337,
+   "jump_start_mm": 5.3,
+   "jump_end_mm": 11.3,
+   "steps_after_end_mm": [
+    11.3,
+    8.5,
+    5.3,
+    1.8,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "anim_alone_steps_at_end_mm": null,
+   "knee_bend_sign_flips": {
+    "L": 0,
+    "R": 0
+   },
+   "knee_bend_min_max_mm": {
+    "L": [
+     20.1,
+     20.1
+    ],
+    "R": [
+     20.1,
+     20.1
+    ]
+   },
+   "mid_joint_max_step_in_range_mm": 21.9,
+   "rot_error_in_range_deg": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "added": [
+    [
+     "foot_L",
+     "DEF-shin.L.001",
+     2,
+     "PuppetHold_foot_L"
+    ],
+    [
+     "foot_R",
+     "DEF-shin.R.001",
+     2,
+     "PuppetHold_foot_R"
+    ]
+   ],
+   "skipped": []
+  },
+  "H3b rotation-only pins -> holders": {
+   "rot_error_in_range_deg": {
+    "foot_L": 0.0,
+    "foot_R": 0.0
+   },
+   "added": [
+    [
+     "foot_L",
+     "DEF-shin.L.001",
+     2,
+     "PuppetHold_foot_L"
+    ],
+    [
+     "foot_R",
+     "DEF-shin.R.001",
+     2,
+     "PuppetHold_foot_R"
+    ]
+   ],
+   "skipped": [],
+   "messages": [
+    "foot_L: holder PuppetHold_foot_L: IK constraint 'Puppet Hold' on DEF-shin.L.001 (chain of 2), target PuppetHold_foot_L",
+    "foot_R: holder PuppetHold_foot_R: IK constraint 'Puppet Hold' on DEF-shin.R.001 (chain of 2), target PuppetHold_foot_R"
+   ]
+  },
+  "H5 two pins on one chain": {
+   "pins": [
+    "hand_L",
+    "farm_L"
+   ],
+   "slide_before": {
+    "hand_L": 200.9,
+    "farm_L": 200.9
+   },
+   "slide_after": {
+    "hand_L": 200.89,
+    "farm_L": 200.89
+   },
+   "added": [
+    [
+     "hand_L",
+     "DEF-forearm.L.001",
+     2,
+     "PuppetHold_hand_L"
+    ],
+    [
+     "farm_L",
+     "DEF-upper_arm.L.001",
+     2,
+     "PuppetHold_farm_L"
+    ]
+   ],
+   "skipped": []
+  }
+ }
+}

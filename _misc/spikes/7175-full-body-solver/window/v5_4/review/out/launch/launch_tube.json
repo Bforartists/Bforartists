@@ -1,0 +1,53 @@
+{
+ "name": "tube",
+ "launch": "<work>/window/v5_4/review/tmp/launch/tube/launch.json",
+ "blend_open": "<work>/window/v5_4\\review\\rigs\\variety_tube.blend",
+ "keys": [
+  "armature",
+  "blend",
+  "map",
+  "notes"
+ ],
+ "map": "<work>/variety/tube/maps/T12.json",
+ "armature": "PLAIN ARMATURE T12",
+ "fk_start": false,
+ "notes_chars": 442,
+ "notes_lines_total": 5,
+ "notes_lines_shown": 5,
+ "notes_chars_shown": 443,
+ "notes_cut_after": null,
+ "libraries": [],
+ "images_relative": [],
+ "texts_registering": [],
+ "armatures": [
+  "PLAIN ARMATURE T12"
+ ],
+ "map_format": 2,
+ "map_armature": "PLAIN ARMATURE T12",
+ "map_pins_default": [],
+ "armature_found": true,
+ "prepare": "ok",
+ "prepare_info": {
+  "tool": true,
+  "kind": "custom",
+  "armature": "PLAIN ARMATURE T12",
+  "mode_now": "POSE",
+  "map": "<work>/variety/tube/maps/T12.json",
+  "joints": 13
+ },
+ "joints": 13,
+ "pins_at_start": [],
+ "mode": "POSE",
+ "drag": {
+  "joint": "t12.tip",
+  "moved_mm": 0.7915496826171875,
+  "root_pinned_moved_mm": 0.7916142349131405,
+  "unfollowed": []
+ },
+ "undo": {
+  "pose_back_mm": 0.0,
+  "pins_after_undo": [
+   "t01"
+  ]
+ }
+}

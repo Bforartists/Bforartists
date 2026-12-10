@@ -1,0 +1,233 @@
+{
+ "subject": "C2",
+ "variant": "strict",
+ "world_scale": 1.0,
+ "rows": [
+  {
+   "start": "rest",
+   "pinned": [],
+   "worst_mesh_mm": 0.0,
+   "worst_joint": null,
+   "median_mesh_mm": 0.0,
+   "worst_joint_move_mm": 0.0,
+   "channels_changed_at_worst": {}
+  },
+  {
+   "start": "rest",
+   "pinned": [
+    "base"
+   ],
+   "worst_mesh_mm": 0.0,
+   "worst_joint": null,
+   "median_mesh_mm": 0.0,
+   "worst_joint_move_mm": 0.0,
+   "channels_changed_at_worst": {}
+  },
+  {
+   "start": "curl 25 deg per bone",
+   "pinned": [],
+   "worst_mesh_mm": 66.3953360608936,
+   "worst_joint": "tail1",
+   "median_mesh_mm": 66.3953360608936,
+   "worst_joint_move_mm": 64.93190002441406,
+   "channels_changed_at_worst": {
+    "tail1": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.21644,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "tail2": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.20618,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "start": "curl 25 deg per bone",
+   "pinned": [
+    "base"
+   ],
+   "worst_mesh_mm": 66.3953360608936,
+   "worst_joint": "tail1",
+   "median_mesh_mm": 66.3953360608936,
+   "worst_joint_move_mm": 64.93190002441406,
+   "channels_changed_at_worst": {
+    "tail1": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.21644,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "tail2": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.20618,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "start": "root turned 30 and moved 50 mm",
+   "pinned": [],
+   "worst_mesh_mm": 79.3956723240965,
+   "worst_joint": "tail1",
+   "median_mesh_mm": 79.3956723240965,
+   "worst_joint_move_mm": 77.64573669433594,
+   "channels_changed_at_worst": {
+    "tail1": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.25882,
+     "loc_after": [
+      0.0433,
+      0.025,
+      0.0
+     ]
+    },
+    "tail2": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.25882,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "start": "root turned 30 and moved 50 mm",
+   "pinned": [
+    "base"
+   ],
+   "worst_mesh_mm": 79.3956723240965,
+   "worst_joint": "tail1",
+   "median_mesh_mm": 79.3956723240965,
+   "worst_joint_move_mm": 77.64573669433594,
+   "channels_changed_at_worst": {
+    "tail1": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.25882,
+     "loc_after": [
+      0.0433,
+      0.025,
+      0.0
+     ]
+    },
+    "tail2": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.25882,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "start": "twist 90 in the middle, side bend",
+   "pinned": [],
+   "worst_mesh_mm": 0.00021699616132990566,
+   "worst_joint": "tail1",
+   "median_mesh_mm": 0.00021699616132990566,
+   "worst_joint_move_mm": 0.0,
+   "channels_changed_at_worst": {}
+  },
+  {
+   "start": "twist 90 in the middle, side bend",
+   "pinned": [
+    "base"
+   ],
+   "worst_mesh_mm": 0.00021699616132990566,
+   "worst_joint": "tail1",
+   "median_mesh_mm": 0.00021699616132990566,
+   "worst_joint_move_mm": 0.0,
+   "channels_changed_at_worst": {}
+  },
+  {
+   "start": "root turned 200 deg",
+   "pinned": [],
+   "worst_mesh_mm": 302.10085208086826,
+   "worst_joint": "tail1",
+   "median_mesh_mm": 302.10085208086826,
+   "worst_joint_move_mm": 295.4423828125,
+   "channels_changed_at_worst": {
+    "tail1": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.98481,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "tail2": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.98481,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  },
+  {
+   "start": "root turned 200 deg",
+   "pinned": [
+    "base"
+   ],
+   "worst_mesh_mm": 302.10085208086826,
+   "worst_joint": "tail1",
+   "median_mesh_mm": 302.10085208086826,
+   "worst_joint_move_mm": 295.4423828125,
+   "channels_changed_at_worst": {
+    "tail1": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.98481,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "tail2": {
+     "loc_change_mm": 0.0,
+     "euler_change_rad": 0.0,
+     "quat_change": 0.98481,
+     "loc_after": [
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   }
+  }
+ ]
+}

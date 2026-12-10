@@ -1,0 +1,45 @@
+{
+ "tag": "insp_plain",
+ "objects": [
+  {
+   "name": "PLAIN ARMATURE A",
+   "type": "ARMATURE",
+   "parent": null,
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "hide_viewport": false,
+   "hide_get": false,
+   "hide_render": false,
+   "library": false,
+   "override": false,
+   "bones": 25,
+   "deform": 25,
+   "rig_id": false,
+   "constraints_ik": 0
+  },
+  {
+   "name": "PLAIN MESH A",
+   "type": "MESH",
+   "parent": "PLAIN ARMATURE A",
+   "parent_type": "OBJECT",
+   "parent_bone": "",
+   "hide_viewport": false,
+   "hide_get": false,
+   "hide_render": false,
+   "library": false,
+   "override": false,
+   "verts": 666,
+   "polys": 664,
+   "eval_verts": 666,
+   "vgroups": 24,
+   "modifiers": [
+    [
+     "ARMATURE",
+     "Armature",
+     null,
+     true
+    ]
+   ]
+  }
+ ]
+}

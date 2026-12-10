@@ -1,0 +1,20 @@
+{
+ "map": "rigify__biped_light.json",
+ "drags": 40,
+ "moves": 560,
+ "unfollowed_total": 0,
+ "drags_with_unfollowed": 0,
+ "step_ms_median": 15.577549999761686,
+ "step_ms_p95": 23.470409999754327,
+ "step_ms_worst": 32.13150000010501,
+ "pinned_DEF_bone_drift_mm": {
+  "median": 0.058359102706695,
+  "p95": 1.846220664485737,
+  "worst": 3.076728704656426
+ },
+ "pinned_read_joint_drift_mm": {
+  "median": 0.058359102706695,
+  "p95": 1.846220664485737,
+  "worst": 3.076728704656426
+ }
+}

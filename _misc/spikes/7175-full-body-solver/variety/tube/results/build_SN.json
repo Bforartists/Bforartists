@@ -1,0 +1,13 @@
+{
+ "subject": "SN",
+ "bones": 19,
+ "constraints": 0,
+ "drivers": 0,
+ "verts": 1410,
+ "rest_eval_vs_base_mm": 0.00011920928955078125,
+ "unweighted": 0,
+ "vgroups": 19,
+ "root": [
+  "s01"
+ ]
+}

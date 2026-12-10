@@ -1,0 +1,136 @@
+{
+ "kind": "plain",
+ "K": 1.0,
+ "height_m": 1.8539999276399612,
+ "code": "<work>/kit/v5_1/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "d74950351149b2bd",
+ "stress": [
+  {
+   "case": "hand 0 pins 600 fwd",
+   "one_move_ms": 176.7,
+   "one_move_rounds": 1,
+   "forty_ms": {
+    "median": 8.993,
+    "p95": 18.914,
+    "max": 24.607,
+    "n": 40
+   },
+   "before_release_joints_mm": 0.485,
+   "before_release_mesh_mm": 0.594,
+   "after_release_mesh_mm": 0.594,
+   "miss_one": 2.5,
+   "miss_forty": 2.5
+  },
+  {
+   "case": "hand hips pinned 600 fwd+up",
+   "one_move_ms": 275.3,
+   "one_move_rounds": 1,
+   "forty_ms": {
+    "median": 10.791,
+    "p95": 28.218,
+    "max": 34.652,
+    "n": 40
+   },
+   "before_release_joints_mm": 6.393,
+   "before_release_mesh_mm": 5.3,
+   "after_release_mesh_mm": 5.3,
+   "miss_one": 36.4,
+   "miss_forty": 36.4
+  },
+  {
+   "case": "hand feet pinned 600 up",
+   "one_move_ms": 293.9,
+   "one_move_rounds": 1,
+   "forty_ms": {
+    "median": 11.964,
+    "p95": 26.111,
+    "max": 32.101,
+    "n": 40
+   },
+   "before_release_joints_mm": 0.971,
+   "before_release_mesh_mm": 1.0,
+   "after_release_mesh_mm": 1.0,
+   "miss_one": 8.0,
+   "miss_forty": 8.0
+  },
+  {
+   "case": "hips feet pinned 600 down",
+   "one_move_ms": 357.3,
+   "one_move_rounds": 1,
+   "forty_ms": {
+    "median": 15.82,
+    "p95": 32.471,
+    "max": 33.288,
+    "n": 40
+   },
+   "before_release_joints_mm": 0.006,
+   "before_release_mesh_mm": 0.006,
+   "after_release_mesh_mm": 0.006,
+   "miss_one": 5.4,
+   "miss_forty": 5.4
+  },
+  {
+   "case": "foot 0 pins 600 fwd+up",
+   "one_move_ms": 48.6,
+   "one_move_rounds": 1,
+   "forty_ms": {
+    "median": 3.955,
+    "p95": 4.712,
+    "max": 5.037,
+    "n": 40
+   },
+   "before_release_joints_mm": 0.0,
+   "before_release_mesh_mm": 0.0,
+   "after_release_mesh_mm": 0.0,
+   "miss_one": 0.8,
+   "miss_forty": 0.8
+  },
+  {
+   "case": "hand 0 pins 1200 fwd (flick)",
+   "one_move_ms": 414.2,
+   "one_move_rounds": 1,
+   "forty_ms": {
+    "median": 13.998,
+    "p95": 32.436,
+    "max": 44.464,
+    "n": 40
+   },
+   "before_release_joints_mm": 1.322,
+   "before_release_mesh_mm": 1.484,
+   "after_release_mesh_mm": 1.484,
+   "miss_one": 8.3,
+   "miss_forty": 8.3
+  }
+ ],
+ "noconv": [
+  {
+   "control": "mixamorig:RightForeArm",
+   "constraint": "LIMIT_ROTATION",
+   "error": "AttributeError(\"'DragSession' object has no attribute 'unfollowed'\")"
+  },
+  {
+   "control": "mixamorig:Spine1",
+   "constraint": "LIMIT_ROTATION",
+   "error": "AttributeError(\"'DragSession' object has no attribute 'unfollowed'\")"
+  },
+  {
+   "control": "mixamorig:RightArm",
+   "constraint": "COPY_ROTATION",
+   "error": "AttributeError(\"'DragSession' object has no attribute 'unfollowed'\")"
+  },
+  {
+   "control": "mixamorig:Hips",
+   "constraint": "LIMIT_LOCATION",
+   "error": "AttributeError(\"'DragSession' object has no attribute 'unfollowed'\")"
+  },
+  {
+   "control": "mixamorig:LeftLeg",
+   "constraint": "DAMPED_TRACK",
+   "error": "AttributeError(\"'DragSession' object has no attribute 'unfollowed'\")"
+  }
+ ],
+ "seconds": {
+  "stress": 10.1
+ }
+}

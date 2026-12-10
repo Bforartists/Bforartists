@@ -1,0 +1,88 @@
+{
+ "kind": "rigify",
+ "K": 1.0,
+ "height_m": 1.7879999428987503,
+ "code": "<work>/kit/v5_2/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "320406f1c742ed3e",
+ "budget": [
+  {
+   "case": "chest | feet",
+   "jump_mm": 100,
+   "first_call_ms": 31.2,
+   "pending_after_first": true,
+   "settle_calls": 1,
+   "settle_ms_max": 18.3,
+   "all_calls_max_ms": 31.2,
+   "total_ms": 49.5,
+   "worst_shown_ratio": 1.0,
+   "settled_vs_40moves_mm": 1.624,
+   "miss_settled_mm": 7.8,
+   "miss_40moves_mm": 7.79,
+   "substeps": 3
+  },
+  {
+   "case": "chest | feet",
+   "jump_mm": 200,
+   "first_call_ms": 30.4,
+   "pending_after_first": true,
+   "settle_calls": 2,
+   "settle_ms_max": 38.5,
+   "all_calls_max_ms": 38.5,
+   "total_ms": 86.2,
+   "worst_shown_ratio": 1.0,
+   "settled_vs_40moves_mm": 1.385,
+   "miss_settled_mm": 27.12,
+   "miss_40moves_mm": 27.11,
+   "substeps": 6
+  },
+  {
+   "case": "chest | feet",
+   "jump_mm": 300,
+   "first_call_ms": 29.7,
+   "pending_after_first": true,
+   "settle_calls": 3,
+   "settle_ms_max": 41.3,
+   "all_calls_max_ms": 41.3,
+   "total_ms": 132.2,
+   "worst_shown_ratio": 1.0,
+   "settled_vs_40moves_mm": 1.426,
+   "miss_settled_mm": 57.06,
+   "miss_40moves_mm": 57.06,
+   "substeps": 9
+  },
+  {
+   "case": "chest | feet",
+   "jump_mm": 450,
+   "first_call_ms": 39.8,
+   "pending_after_first": true,
+   "settle_calls": 4,
+   "settle_ms_max": 41.3,
+   "all_calls_max_ms": 41.3,
+   "total_ms": 178.8,
+   "worst_shown_ratio": 1.0,
+   "settled_vs_40moves_mm": 1.334,
+   "miss_settled_mm": 120.27,
+   "miss_40moves_mm": 120.27,
+   "substeps": 13
+  },
+  {
+   "case": "chest | feet",
+   "jump_mm": 600,
+   "first_call_ms": 30.5,
+   "pending_after_first": true,
+   "settle_calls": 6,
+   "settle_ms_max": 45.8,
+   "all_calls_max_ms": 45.8,
+   "total_ms": 258.3,
+   "worst_shown_ratio": 1.0,
+   "settled_vs_40moves_mm": 1.729,
+   "miss_settled_mm": 202.96,
+   "miss_40moves_mm": 202.95,
+   "substeps": 17
+  }
+ ],
+ "seconds": {
+  "budget": 4.6
+ }
+}

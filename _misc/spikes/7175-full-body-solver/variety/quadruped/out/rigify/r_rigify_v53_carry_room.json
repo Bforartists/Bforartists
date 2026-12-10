@@ -1,0 +1,715 @@
+{
+ "kind": "rigify",
+ "ver": "v53",
+ "code": "<work>/kit/v5_3/code",
+ "K": 1.0,
+ "opt": {
+  "map": "<work>/variety/quadruped/maps/rigify_quad_dog.json",
+  "tag": "carry_room",
+  "carry": "room"
+ },
+ "map": "<work>/variety/quadruped/maps/rigify_quad_dog.json",
+ "tuning": {},
+ "puppet_sha": "46a9062a9e9da91f",
+ "carry": [
+  {
+   "case": "C1 hips sideways 250, nothing pinned",
+   "carry": "room",
+   "dragged_target_mm": [
+    250.0,
+    0.0,
+    0.0
+   ],
+   "moved_mm": {
+    "hips": [
+     244.0,
+     -1.0,
+     0.0
+    ],
+    "chest": [
+     123.0,
+     20.0,
+     -2.0
+    ],
+    "head_end": [
+     33.0,
+     24.0,
+     -11.0
+    ],
+    "tail_end": [
+     244.0,
+     -1.0,
+     0.0
+    ],
+    "hpaw_L": [
+     244.0,
+     -1.0,
+     0.0
+    ],
+    "hpaw_R": [
+     244.0,
+     -1.0,
+     0.0
+    ],
+    "fpaw_L": [
+     -28.0,
+     -7.0,
+     5.0
+    ],
+    "fpaw_R": [
+     -23.0,
+     6.0,
+     15.0
+    ],
+    "hhock_L": [
+     244.0,
+     -1.0,
+     0.0
+    ],
+    "fel_L": [
+     41.0,
+     3.0,
+     -4.0
+    ]
+   },
+   "miss": 5.64,
+   "slip_max": 0.0,
+   "pops": 0,
+   "pop_max": 0.0,
+   "pops_in_reach": 0,
+   "bend": {
+    "hknee_L": {
+     "rest": 65.7,
+     "min": 65.7,
+     "max": 65.7,
+     "opposite_frames": 0
+    },
+    "hhock_L": {
+     "rest": -48.2,
+     "min": -48.2,
+     "max": -48.2,
+     "opposite_frames": 0
+    },
+    "fel_L": {
+     "rest": -17.2,
+     "min": -17.2,
+     "max": -16.6,
+     "opposite_frames": 0
+    },
+    "fwr_L": {
+     "rest": 4.6,
+     "min": 4.6,
+     "max": 4.7,
+     "opposite_frames": null
+    },
+    "hknee_R": {
+     "rest": 65.7,
+     "min": 65.7,
+     "max": 65.7,
+     "opposite_frames": 0
+    },
+    "hhock_R": {
+     "rest": -48.2,
+     "min": -48.2,
+     "max": -48.2,
+     "opposite_frames": 0
+    },
+    "fel_R": {
+     "rest": -17.2,
+     "min": -17.2,
+     "max": -16.2,
+     "opposite_frames": 0
+    },
+    "fwr_R": {
+     "rest": 4.6,
+     "min": 4.6,
+     "max": 4.9,
+     "opposite_frames": null
+    }
+   }
+  },
+  {
+   "case": "C2 hips forward-down 200, nothing pinned",
+   "carry": "room",
+   "dragged_target_mm": [
+    0.0,
+    -200.0,
+    -100.0
+   ],
+   "moved_mm": {
+    "hips": [
+     0.0,
+     -192.0,
+     -99.0
+    ],
+    "chest": [
+     0.0,
+     -178.0,
+     -23.0
+    ],
+    "head_end": [
+     0.0,
+     -109.0,
+     59.0
+    ],
+    "tail_end": [
+     0.0,
+     -192.0,
+     -99.0
+    ],
+    "hpaw_L": [
+     0.0,
+     -192.0,
+     -99.0
+    ],
+    "hpaw_R": [
+     0.0,
+     -192.0,
+     -99.0
+    ],
+    "fpaw_L": [
+     -1.0,
+     15.0,
+     27.0
+    ],
+    "fpaw_R": [
+     1.0,
+     15.0,
+     27.0
+    ],
+    "hhock_L": [
+     0.0,
+     -192.0,
+     -99.0
+    ],
+    "fel_L": [
+     -3.0,
+     -86.0,
+     19.0
+    ]
+   },
+   "miss": 7.91,
+   "slip_max": 0.0,
+   "pops": 0,
+   "pop_max": 0.0,
+   "pops_in_reach": 0,
+   "bend": {
+    "hknee_L": {
+     "rest": 65.7,
+     "min": 65.7,
+     "max": 65.7,
+     "opposite_frames": 0
+    },
+    "hhock_L": {
+     "rest": -48.2,
+     "min": -48.3,
+     "max": -48.1,
+     "opposite_frames": 0
+    },
+    "fel_L": {
+     "rest": -17.2,
+     "min": -17.6,
+     "max": -17.2,
+     "opposite_frames": 0
+    },
+    "fwr_L": {
+     "rest": 4.6,
+     "min": 3.6,
+     "max": 4.6,
+     "opposite_frames": null
+    },
+    "hknee_R": {
+     "rest": 65.7,
+     "min": 65.7,
+     "max": 65.7,
+     "opposite_frames": 0
+    },
+    "hhock_R": {
+     "rest": -48.2,
+     "min": -48.3,
+     "max": -48.1,
+     "opposite_frames": 0
+    },
+    "fel_R": {
+     "rest": -17.2,
+     "min": -17.6,
+     "max": -17.2,
+     "opposite_frames": 0
+    },
+    "fwr_R": {
+     "rest": 4.6,
+     "min": 3.6,
+     "max": 4.6,
+     "opposite_frames": null
+    }
+   }
+  },
+  {
+   "case": "C3 chest up-forward 250, nothing pinned",
+   "carry": "room",
+   "dragged_target_mm": [
+    0.0,
+    -100.0,
+    250.0
+   ],
+   "moved_mm": {
+    "hips": [
+     0.0,
+     -100.0,
+     250.0
+    ],
+    "chest": [
+     0.0,
+     -100.0,
+     250.0
+    ],
+    "head_end": [
+     0.0,
+     -100.0,
+     250.0
+    ],
+    "tail_end": [
+     0.0,
+     -100.0,
+     250.0
+    ],
+    "hpaw_L": [
+     0.0,
+     -100.0,
+     250.0
+    ],
+    "hpaw_R": [
+     0.0,
+     -100.0,
+     250.0
+    ],
+    "fpaw_L": [
+     0.0,
+     -100.0,
+     250.0
+    ],
+    "fpaw_R": [
+     0.0,
+     -100.0,
+     250.0
+    ],
+    "hhock_L": [
+     0.0,
+     -100.0,
+     250.0
+    ],
+    "fel_L": [
+     0.0,
+     -100.0,
+     250.0
+    ]
+   },
+   "miss": 0.0,
+   "slip_max": 0.0,
+   "pops": 0,
+   "pop_max": 0.0,
+   "pops_in_reach": 0,
+   "bend": {
+    "hknee_L": {
+     "rest": 65.7,
+     "min": 65.7,
+     "max": 65.7,
+     "opposite_frames": 0
+    },
+    "hhock_L": {
+     "rest": -48.2,
+     "min": -48.2,
+     "max": -48.2,
+     "opposite_frames": 0
+    },
+    "fel_L": {
+     "rest": -17.2,
+     "min": -17.2,
+     "max": -17.2,
+     "opposite_frames": 0
+    },
+    "fwr_L": {
+     "rest": 4.6,
+     "min": 4.6,
+     "max": 4.6,
+     "opposite_frames": null
+    },
+    "hknee_R": {
+     "rest": 65.7,
+     "min": 65.7,
+     "max": 65.7,
+     "opposite_frames": 0
+    },
+    "hhock_R": {
+     "rest": -48.2,
+     "min": -48.2,
+     "max": -48.2,
+     "opposite_frames": 0
+    },
+    "fel_R": {
+     "rest": -17.2,
+     "min": -17.2,
+     "max": -17.2,
+     "opposite_frames": 0
+    },
+    "fwr_R": {
+     "rest": 4.6,
+     "min": 4.6,
+     "max": 4.6,
+     "opposite_frames": null
+    }
+   }
+  },
+  {
+   "case": "C4 chest down 200, hind paws pinned",
+   "carry": "room",
+   "dragged_target_mm": [
+    0.0,
+    -50.0,
+    -200.0
+   ],
+   "moved_mm": {
+    "hips": [
+     0.0,
+     -51.0,
+     -144.0
+    ],
+    "chest": [
+     0.0,
+     -51.0,
+     -198.0
+    ],
+    "head_end": [
+     0.0,
+     -51.0,
+     -198.0
+    ],
+    "tail_end": [
+     0.0,
+     -61.0,
+     -167.0
+    ],
+    "hpaw_L": [
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "hpaw_R": [
+     0.0,
+     -0.0,
+     -0.0
+    ],
+    "fpaw_L": [
+     -0.0,
+     -53.0,
+     -203.0
+    ],
+    "fpaw_R": [
+     0.0,
+     -53.0,
+     -203.0
+    ],
+    "hhock_L": [
+     0.0,
+     12.0,
+     -2.0
+    ],
+    "fel_L": [
+     -0.0,
+     -53.0,
+     -203.0
+    ]
+   },
+   "miss": 2.35,
+   "slip_max": 0.19,
+   "pops": 0,
+   "pop_max": 0.0,
+   "pops_in_reach": 0,
+   "bend": {
+    "hknee_L": {
+     "rest": 65.7,
+     "min": 65.9,
+     "max": 116.9,
+     "opposite_frames": 0
+    },
+    "hhock_L": {
+     "rest": -48.2,
+     "min": -91.2,
+     "max": -48.3,
+     "opposite_frames": 0
+    },
+    "fel_L": {
+     "rest": -17.2,
+     "min": -17.2,
+     "max": -17.2,
+     "opposite_frames": 0
+    },
+    "fwr_L": {
+     "rest": 4.6,
+     "min": 4.6,
+     "max": 4.6,
+     "opposite_frames": null
+    },
+    "hknee_R": {
+     "rest": 65.7,
+     "min": 65.9,
+     "max": 116.9,
+     "opposite_frames": 0
+    },
+    "hhock_R": {
+     "rest": -48.2,
+     "min": -91.2,
+     "max": -48.3,
+     "opposite_frames": 0
+    },
+    "fel_R": {
+     "rest": -17.2,
+     "min": -17.2,
+     "max": -17.2,
+     "opposite_frames": 0
+    },
+    "fwr_R": {
+     "rest": 4.6,
+     "min": 4.6,
+     "max": 4.6,
+     "opposite_frames": null
+    }
+   }
+  },
+  {
+   "case": "C5 hips sideways 250, front paws pinned",
+   "carry": "room",
+   "dragged_target_mm": [
+    250.0,
+    0.0,
+    0.0
+   ],
+   "moved_mm": {
+    "hips": [
+     244.0,
+     -1.0,
+     -0.0
+    ],
+    "chest": [
+     118.0,
+     21.0,
+     -12.0
+    ],
+    "head_end": [
+     32.0,
+     26.0,
+     -16.0
+    ],
+    "tail_end": [
+     244.0,
+     -1.0,
+     -0.0
+    ],
+    "hpaw_L": [
+     244.0,
+     -1.0,
+     -0.0
+    ],
+    "hpaw_R": [
+     244.0,
+     -1.0,
+     -0.0
+    ],
+    "fpaw_L": [
+     -15.0,
+     -6.0,
+     -1.0
+    ],
+    "fpaw_R": [
+     -14.0,
+     8.0,
+     -2.0
+    ],
+    "hhock_L": [
+     244.0,
+     -1.0,
+     -0.0
+    ],
+    "fel_L": [
+     32.0,
+     19.0,
+     -10.0
+    ]
+   },
+   "miss": 5.86,
+   "slip_max": 16.39,
+   "pops": 0,
+   "pop_max": 0.0,
+   "pops_in_reach": 0,
+   "bend": {
+    "hknee_L": {
+     "rest": 65.7,
+     "min": 65.7,
+     "max": 65.7,
+     "opposite_frames": 0
+    },
+    "hhock_L": {
+     "rest": -48.2,
+     "min": -48.2,
+     "max": -48.2,
+     "opposite_frames": 0
+    },
+    "fel_L": {
+     "rest": -17.2,
+     "min": -21.5,
+     "max": -17.2,
+     "opposite_frames": 0
+    },
+    "fwr_L": {
+     "rest": 4.6,
+     "min": 4.6,
+     "max": 6.9,
+     "opposite_frames": null
+    },
+    "hknee_R": {
+     "rest": 65.7,
+     "min": 65.7,
+     "max": 65.7,
+     "opposite_frames": 0
+    },
+    "hhock_R": {
+     "rest": -48.2,
+     "min": -48.2,
+     "max": -48.2,
+     "opposite_frames": 0
+    },
+    "fel_R": {
+     "rest": -17.2,
+     "min": -17.2,
+     "max": -8.7,
+     "opposite_frames": 0
+    },
+    "fwr_R": {
+     "rest": 4.6,
+     "min": 3.7,
+     "max": 4.6,
+     "opposite_frames": null
+    }
+   }
+  },
+  {
+   "case": "C6 hips down 200, 4 paws pinned",
+   "carry": "room",
+   "dragged_target_mm": [
+    0.0,
+    0.0,
+    -200.0
+   ],
+   "moved_mm": {
+    "hips": [
+     0.0,
+     -2.0,
+     -192.0
+    ],
+    "chest": [
+     0.0,
+     26.0,
+     -78.0
+    ],
+    "head_end": [
+     0.0,
+     42.0,
+     -42.0
+    ],
+    "tail_end": [
+     0.0,
+     -2.0,
+     -192.0
+    ],
+    "hpaw_L": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "hpaw_R": [
+     0.0,
+     0.0,
+     -0.0
+    ],
+    "fpaw_L": [
+     0.0,
+     8.0,
+     12.0
+    ],
+    "fpaw_R": [
+     -0.0,
+     8.0,
+     12.0
+    ],
+    "hhock_L": [
+     0.0,
+     24.0,
+     -6.0
+    ],
+    "fel_L": [
+     17.0,
+     121.0,
+     -20.0
+    ]
+   },
+   "miss": 8.58,
+   "slip_max": 14.43,
+   "pops": 0,
+   "pop_max": 0.0,
+   "pops_in_reach": 0,
+   "bend": {
+    "hknee_L": {
+     "rest": 65.7,
+     "min": 65.7,
+     "max": 137.8,
+     "opposite_frames": 0
+    },
+    "hhock_L": {
+     "rest": -48.2,
+     "min": -106.6,
+     "max": -48.2,
+     "opposite_frames": 0
+    },
+    "fel_L": {
+     "rest": -17.2,
+     "min": -53.1,
+     "max": -17.2,
+     "opposite_frames": 0
+    },
+    "fwr_L": {
+     "rest": 4.6,
+     "min": 4.6,
+     "max": 8.2,
+     "opposite_frames": null
+    },
+    "hknee_R": {
+     "rest": 65.7,
+     "min": 65.7,
+     "max": 137.8,
+     "opposite_frames": 0
+    },
+    "hhock_R": {
+     "rest": -48.2,
+     "min": -106.6,
+     "max": -48.2,
+     "opposite_frames": 0
+    },
+    "fel_R": {
+     "rest": -17.2,
+     "min": -53.1,
+     "max": -17.2,
+     "opposite_frames": 0
+    },
+    "fwr_R": {
+     "rest": 4.6,
+     "min": 4.6,
+     "max": 8.2,
+     "opposite_frames": null
+    }
+   }
+  }
+ ],
+ "seconds": {
+  "carry": 4.3
+ }
+}

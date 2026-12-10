@@ -1,0 +1,199 @@
+{
+ "kind": "plain",
+ "blender": "5.4.0 Alpha",
+ "prepare": {
+  "tool": true,
+  "kind": "plain",
+  "armature": "PLAIN ARMATURE A",
+  "mode_now": "POSE",
+  "map": "<work>/window/v5_2\\tmp\\plain_map.json",
+  "joints": 30
+ },
+ "window": {
+  "area_px": [
+   1163,
+   743
+  ],
+  "regions": {
+   "HEADER": [
+    1163,
+    26
+   ],
+   "TOOL_HEADER": [
+    1163,
+    26
+   ],
+   "ASSET_SHELF": [
+    1,
+    1
+   ],
+   "ASSET_SHELF_HEADER": [
+    1,
+    1
+   ],
+   "TOOLS": [
+    132,
+    691
+   ],
+   "UI": [
+    220,
+    691
+   ],
+   "HUD": [
+    1,
+    1
+   ],
+   "WINDOW": [
+    1163,
+    743
+   ]
+  },
+  "tool": "puppet.tool",
+  "ui_region": [
+   [
+    945,
+    52,
+    220,
+    691
+   ]
+  ],
+  "keys": {
+   "PIN_LOC": "P",
+   "PIN_ROT": "O",
+   "LOCK_STOP": "L",
+   "LOCK_ROT": "J",
+   "LOCK_JOINT": "U",
+   "CLEAR_JOINT": "X",
+   "CLEAR_ALL": "C"
+  }
+ },
+ "scenarios": {
+  "s18": {
+   "R_vs_init": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   },
+   "A_vs_init": {
+    "joint_mm": 306.8307803524903,
+    "channel_abs": 0.26939260959625244
+   },
+   "D_vs_R": {
+    "joint_mm": 103.65565812895527,
+    "channel_abs": 0.08659239113330841
+   },
+   "U1_vs_R": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   },
+   "U1_vs_A": {
+    "joint_mm": 306.8307803524903,
+    "channel_abs": 0.26939260959625244
+   },
+   "U2_vs_A": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   },
+   "U2_vs_R": {
+    "joint_mm": 306.8307803524903,
+    "channel_abs": 0.26939260959625244
+   },
+   "U2_vs_init": {
+    "joint_mm": 306.8307803524903,
+    "channel_abs": 0.26939260959625244
+   }
+  }
+ },
+ "hover_works": true,
+ "settle_ms": {
+  "median": 21.26109998789616,
+  "p95": 30.52318000118248,
+  "worst": 31.55230000265874,
+  "n": 3
+ },
+ "step_ms": {
+  "median": 13.286799992783926,
+  "p95": 21.28256500000134,
+  "worst": 21.8124000239186,
+  "n": 28
+ },
+ "autokey_off_keys": 0,
+ "drags": [
+  {
+   "label": "s18 drag A",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 17.150300001958385,
+   "step_p95_ms": 21.562215010635555,
+   "step_worst_ms": 21.8124000239186,
+   "rounds_median": 1.0,
+   "rounds_max": 1,
+   "miss_mm": 19.495549174285177,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 3.5115000209771097,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 14,
+    "changes_besides_controls": [],
+    "controls_written": 25,
+    "overridden": [],
+    "flipped": [],
+    "unfollowed": [],
+    "substeps": 16
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "settle_calls": 2,
+   "settle_median_ms": 26.40669999527745,
+   "settle_worst_ms": 31.55230000265874,
+   "substeps_per_step_median": 1.0,
+   "unfollowed": [],
+   "_stimes": [
+    31.55230000265874,
+    21.26109998789616
+   ]
+  },
+  {
+   "label": "s18 drag D",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 11.024949999409728,
+   "step_p95_ms": 15.821200000937097,
+   "step_worst_ms": 16.316500026732683,
+   "rounds_median": 1.0,
+   "rounds_max": 1,
+   "miss_mm": 11.825237852332888,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 3.4665999992284924,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 14,
+    "changes_besides_controls": [],
+    "controls_written": 25,
+    "overridden": [],
+    "flipped": [],
+    "unfollowed": [],
+    "substeps": 15
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "settle_calls": 1,
+   "settle_median_ms": 9.980600007111207,
+   "settle_worst_ms": 9.980600007111207,
+   "substeps_per_step_median": 1.0,
+   "unfollowed": [],
+   "_stimes": [
+    9.980600007111207
+   ]
+  }
+ ]
+}

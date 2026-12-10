@@ -1,0 +1,45 @@
+{
+ "code": "<work>/kit/v6/code",
+ "map": "<work>/kit/v6\\tmp\\chfy_B3.tip\\m_44132.json",
+ "L": 0.9999999660908809,
+ "tip": "B3.tip",
+ "mid": "B2",
+ "rows": {
+  "bend_0.5L_90": {
+   "bends_deg": [
+    103.5,
+    12.3,
+    86.1
+   ],
+   "bend_max": 103.5,
+   "bend_spread": 39.5,
+   "miss_mm": 0.6,
+   "max_frame_mm": 82.4,
+   "step_ms": null
+  },
+  "bend_0.7L_60": {
+   "bends_deg": [
+    72.2,
+    3.6,
+    66.1
+   ],
+   "bend_max": 72.2,
+   "bend_spread": 31.0,
+   "miss_mm": 0.5,
+   "max_frame_mm": 45.7,
+   "step_ms": null
+  },
+  "wide_1.5L_90": {
+   "reach_fraction": 0.875,
+   "angle_off_deg": 6.5,
+   "max_frame_mm": 95.9,
+   "pops": 14
+  },
+  "wide_1.5L_45": {
+   "reach_fraction": 0.957,
+   "angle_off_deg": 3.8,
+   "max_frame_mm": 25.8,
+   "pops": 0
+  }
+ }
+}

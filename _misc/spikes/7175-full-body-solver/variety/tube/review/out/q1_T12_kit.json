@@ -1,0 +1,355 @@
+{
+ "subject": "T12",
+ "label": "kit",
+ "code": "<work>/kit/v5_3/code",
+ "auto_zup": {
+  "frame": {
+   "up": [
+    0,
+    0,
+    1.0
+   ],
+   "forward": [
+    0,
+    -1.0,
+    0
+   ]
+  },
+  "view": {
+   "view_from": [
+    0.467,
+    -0.878,
+    0.105
+   ],
+   "screen_up": [
+    -0.049,
+    0.092,
+    0.995
+   ],
+   "world_Z_on_screen_deg_from_up": 6.0
+  },
+  "height": 0.0,
+  "scale": 1.08,
+  "K": 1.0,
+  "tol_mm": 0.0,
+  "pin_tol_mm": 0.0,
+  "stages": {
+   "g2": [],
+   "g3": [
+    "t02",
+    "t03",
+    "t04",
+    "t05",
+    "t06",
+    "t07",
+    "t08",
+    "t09",
+    "t10",
+    "t11",
+    "t12"
+   ],
+   "g4": [
+    "t01"
+   ],
+   "trunk_set": "{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}",
+   "top": "11"
+  },
+  "drags": [
+   {
+    "case": "tip_0.5L_90_rootpin",
+    "error": "tlr.py\", line 294, in call\n    if kind == \"step\": sess.step(R.to_world(st[\"latest\"]))\n                       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<work>/kit/v5_3/code\\puppet.py\", line 1203, in step\n    self._advance(self.budget_ms if budget_ms is None else budget_ms, tight=False); self.iters.append(self.pose.iters); self.write_step(); return self.pose  # V52\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<work>/kit/v5_3/code\\puppet.py\", line 1417, in _advance\n    p = self._solve_at(nxt, deadline, final=bool(at_goal and tight)); self.n_substeps += 1  # V52\n  File \"<work>/kit/v5_3/code\\puppet.py\", line 1393, in _solve_at\n    p = self.solver.solve(self.pose, self.pins, (self.dj, t), ref=self.ref, warm=self._warm, deadline=deadline, final=final, **kw)  # V52\n  File \"<work>/kit/v5_3\\code\\solver\\solve_puppet.py\", line 916, in solve\n    X = run((\"X\", 0), 0); s0 = shortfall(X); a0 = self._c(s0); its = [X.iters]; rej = [X.info[\"rejected\"]]; ss = [s0]; a = []; k = 0  # V52\n                               ~~~~~~~~~^^^\n  File \"<work>/kit/v5_3\\code\\solver\\solve_puppet.py\", line 866, in shortfall\n    rp = pe / self.pin_tol  # V51: a pin is hard: its miss counts on a narrower ramp (from ramp[0] to pin_ramp_hi pin tolerances) than the drag's\n         ~~~^~~~~~~~~~~~~~\nZeroDivisionError: float division by zero\n"
+   },
+   {
+    "case": "tip_side_free",
+    "error": "tlr.py\", line 294, in call\n    if kind == \"step\": sess.step(R.to_world(st[\"latest\"]))\n                       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<work>/kit/v5_3/code\\puppet.py\", line 1203, in step\n    self._advance(self.budget_ms if budget_ms is None else budget_ms, tight=False); self.iters.append(self.pose.iters); self.write_step(); return self.pose  # V52\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<work>/kit/v5_3/code\\puppet.py\", line 1417, in _advance\n    p = self._solve_at(nxt, deadline, final=bool(at_goal and tight)); self.n_substeps += 1  # V52\n  File \"<work>/kit/v5_3/code\\puppet.py\", line 1393, in _solve_at\n    p = self.solver.solve(self.pose, self.pins, (self.dj, t), ref=self.ref, warm=self._warm, deadline=deadline, final=final, **kw)  # V52\n  File \"<work>/kit/v5_3\\code\\solver\\solve_puppet.py\", line 916, in solve\n    X = run((\"X\", 0), 0); s0 = shortfall(X); a0 = self._c(s0); its = [X.iters]; rej = [X.info[\"rejected\"]]; ss = [s0]; a = []; k = 0  # V52\n                               ~~~~~~~~~^^^\n  File \"<work>/kit/v5_3\\code\\solver\\solve_puppet.py\", line 866, in shortfall\n    rp = pe / self.pin_tol  # V51: a pin is hard: its miss counts on a narrower ramp (from ramp[0] to pin_ramp_hi pin tolerances) than the drag's\n         ~~~^~~~~~~~~~~~~~\nZeroDivisionError: float division by zero\n"
+   },
+   {
+    "case": "mid_up_root_tip_pinned",
+    "error": "tlr.py\", line 294, in call\n    if kind == \"step\": sess.step(R.to_world(st[\"latest\"]))\n                       ~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<work>/kit/v5_3/code\\puppet.py\", line 1203, in step\n    self._advance(self.budget_ms if budget_ms is None else budget_ms, tight=False); self.iters.append(self.pose.iters); self.write_step(); return self.pose  # V52\n    ~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<work>/kit/v5_3/code\\puppet.py\", line 1417, in _advance\n    p = self._solve_at(nxt, deadline, final=bool(at_goal and tight)); self.n_substeps += 1  # V52\n  File \"<work>/kit/v5_3/code\\puppet.py\", line 1393, in _solve_at\n    p = self.solver.solve(self.pose, self.pins, (self.dj, t), ref=self.ref, warm=self._warm, deadline=deadline, final=final, **kw)  # V52\n  File \"<work>/kit/v5_3\\code\\solver\\solve_puppet.py\", line 916, in solve\n    X = run((\"X\", 0), 0); s0 = shortfall(X); a0 = self._c(s0); its = [X.iters]; rej = [X.info[\"rejected\"]]; ss = [s0]; a = []; k = 0  # V52\n                               ~~~~~~~~~^^^\n  File \"<work>/kit/v5_3\\code\\solver\\solve_puppet.py\", line 866, in shortfall\n    rp = pe / self.pin_tol  # V51: a pin is hard: its miss counts on a narrower ramp (from ramp[0] to pin_ramp_hi pin tolerances) than the drag's\n         ~~~^~~~~~~~~~~~~~\nZeroDivisionError: float division by zero\n"
+   }
+  ]
+ },
+ "tester_frame": {
+  "frame": {
+   "up": [
+    1.0,
+    0.0,
+    0.0
+   ],
+   "forward": [
+    0.0,
+    -1.0,
+    0.0
+   ]
+  },
+  "view": {
+   "view_from": [
+    0.105,
+    -0.878,
+    -0.467
+   ],
+   "screen_up": [
+    0.995,
+    0.092,
+    0.049
+   ],
+   "world_Z_on_screen_deg_from_up": 87.2
+  },
+  "height": 2.0,
+  "scale": 1.08,
+  "K": 1.0,
+  "tol_mm": 2.2,
+  "pin_tol_mm": 1.08,
+  "stages": {
+   "g2": [],
+   "g3": [
+    "t02",
+    "t03",
+    "t04",
+    "t05",
+    "t06",
+    "t07",
+    "t08",
+    "t09",
+    "t10",
+    "t11",
+    "t12"
+   ],
+   "g4": [
+    "t01"
+   ],
+   "trunk_set": "{0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11}",
+   "top": "11"
+  },
+  "drags": [
+   {
+    "case": "tip_0.5L_90_rootpin",
+    "miss": 12.28,
+    "pops": 5,
+    "pop_max": 11.4,
+    "slip": 0.057,
+    "step_ms_med": 3.419,
+    "P1": [
+     [
+      -0.01,
+      0.0,
+      999.96
+     ],
+     [
+      254.83,
+      0.0,
+      994.61
+     ],
+     [
+      492.36,
+      0.01,
+      1019.76
+     ],
+     [
+      684.26,
+      0.02,
+      1133.0
+     ],
+     [
+      768.54,
+      0.05,
+      1321.82
+     ],
+     [
+      732.97,
+      0.08,
+      1509.21
+     ],
+     [
+      629.56,
+      0.1,
+      1650.0
+     ],
+     [
+      505.22,
+      0.1,
+      1748.52
+     ],
+     [
+      382.22,
+      0.09,
+      1820.69
+     ],
+     [
+      269.08,
+      0.07,
+      1877.41
+     ],
+     [
+      168.91,
+      0.05,
+      1924.1
+     ],
+     [
+      82.84,
+      0.02,
+      1963.04
+     ],
+     [
+      11.26,
+      -0.0,
+      1995.11
+     ]
+    ],
+    "steps": 375
+   },
+   {
+    "case": "tip_side_free",
+    "miss": 5.79,
+    "pops": 0,
+    "pop_max": 0.0,
+    "slip": 0.0,
+    "step_ms_med": 3.405,
+    "P1": [
+     [
+      58.6,
+      -6.03,
+      1000.01
+     ],
+     [
+      313.49,
+      -8.81,
+      1000.01
+     ],
+     [
+      551.05,
+      -33.62,
+      1000.0
+     ],
+     [
+      769.6,
+      -77.03,
+      999.97
+     ],
+     [
+      967.44,
+      -137.14,
+      999.95
+     ],
+     [
+      1143.0,
+      -211.69,
+      999.92
+     ],
+     [
+      1295.31,
+      -297.23,
+      999.9
+     ],
+     [
+      1424.54,
+      -389.26,
+      999.89
+     ],
+     [
+      1532.08,
+      -482.9,
+      999.89
+     ],
+     [
+      1620.34,
+      -573.61,
+      999.91
+     ],
+     [
+      1692.16,
+      -657.61,
+      999.94
+     ],
+     [
+      1750.35,
+      -732.04,
+      999.97
+     ],
+     [
+      1797.26,
+      -794.89,
+      1000.0
+     ]
+    ],
+    "steps": 162
+   },
+   {
+    "case": "mid_up_root_tip_pinned",
+    "miss": 213.95,
+    "pops": 0,
+    "pop_max": 0.0,
+    "slip": 4.791,
+    "step_ms_med": 5.039,
+    "P1": [
+     [
+      4.75,
+      0.01,
+      1000.32
+     ],
+     [
+      259.26,
+      0.25,
+      1014.44
+     ],
+     [
+      497.54,
+      0.52,
+      1030.94
+     ],
+     [
+      719.82,
+      0.76,
+      1046.47
+     ],
+     [
+      926.09,
+      0.99,
+      1060.93
+     ],
+     [
+      1116.35,
+      1.2,
+      1074.27
+     ],
+     [
+      1290.64,
+      1.4,
+      1086.06
+     ],
+     [
+      1449.28,
+      1.4,
+      1085.88
+     ],
+     [
+      1590.31,
+      1.03,
+      1064.76
+     ],
+     [
+      1715.34,
+      0.71,
+      1045.12
+     ],
+     [
+      1824.5,
+      0.44,
+      1027.86
+     ],
+     [
+      1917.81,
+      0.2,
+      1013.05
+     ],
+     [
+      1995.26,
+      0.01,
+      1000.73
+     ]
+    ],
+    "steps": 76
+   }
+  ]
+ }
+}

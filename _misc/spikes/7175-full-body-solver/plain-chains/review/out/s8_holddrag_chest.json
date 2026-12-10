@@ -1,0 +1,89 @@
+{
+ "kind": "chest",
+ "rows": [
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "chest forward 150",
+   "dist_mm": 150.0,
+   "rig_miss_mm": 15.059126557090915,
+   "pinned_moved_mm": 0.03505736216902733
+  },
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "chest back 100",
+   "dist_mm": 100.0,
+   "rig_miss_mm": 8.101014468094254,
+   "pinned_moved_mm": 0.020087433978915215
+  },
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "chest sideways 120",
+   "dist_mm": 120.0,
+   "rig_miss_mm": 12.23383445283266,
+   "pinned_moved_mm": 0.044630974531173706
+  },
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "chest down 200",
+   "dist_mm": 199.99999999999994,
+   "rig_miss_mm": 2.6513139494559335,
+   "pinned_moved_mm": 0.0028956993483006954
+  },
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "chest up 50",
+   "dist_mm": 50.00000000000004,
+   "rig_miss_mm": 48.01922154920245,
+   "pinned_moved_mm": 0.12080258131027222
+  },
+  {
+   "rule": "default (hold_dragged on)",
+   "target": "chest bow 250",
+   "dist_mm": 249.99999999999997,
+   "rig_miss_mm": 1.5466528307272052,
+   "pinned_moved_mm": 0.0018958259606733918
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "chest forward 150",
+   "dist_mm": 150.0,
+   "rig_miss_mm": 15.1516890313761,
+   "pinned_moved_mm": 0.03538477420806885
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "chest back 100",
+   "dist_mm": 100.0,
+   "rig_miss_mm": 8.197207721934637,
+   "pinned_moved_mm": 0.02023620903491974
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "chest sideways 120",
+   "dist_mm": 120.0,
+   "rig_miss_mm": 12.350994776115385,
+   "pinned_moved_mm": 0.04457516595721245
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "chest down 200",
+   "dist_mm": 199.99999999999994,
+   "rig_miss_mm": 1.7851869023891636,
+   "pinned_moved_mm": 0.002372422255575657
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "chest up 50",
+   "dist_mm": 50.00000000000004,
+   "rig_miss_mm": 48.019577992804884,
+   "pinned_moved_mm": 0.12074289470911026
+  },
+  {
+   "rule": "hold_dragged off",
+   "target": "chest bow 250",
+   "dist_mm": 249.99999999999997,
+   "rig_miss_mm": 0.7560190365899853,
+   "pinned_moved_mm": 0.0012517196591943502
+  }
+ ]
+}

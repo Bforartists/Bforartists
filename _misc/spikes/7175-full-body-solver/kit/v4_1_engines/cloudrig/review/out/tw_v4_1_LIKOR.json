@@ -1,0 +1,34 @@
+{
+ "code": "<work>/kit/v4_1/code",
+ "map": "LIKOR.json",
+ "test": "twist",
+ "opt": {},
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "e52bbbcf2d1574c9c624b550f8ebc72486aacbbc39307dfe9d01fd2d73a47e54",
+ "rows": [
+  {
+   "start": "arm_roll30_elbow60",
+   "read_error_mm": 0.002655772345458807,
+   "read_error_joint": "thigh_R",
+   "hand_miss_mm": 0.6044343736684681,
+   "foot_miss_mm": 0.5942013036861162,
+   "foot_pinned_mm": 0.004145442973822355
+  },
+  {
+   "start": "leg_roll30_knee60",
+   "read_error_mm": 0.009691359829825871,
+   "read_error_joint": "toe_L",
+   "hand_miss_mm": 0.2505122842433312,
+   "foot_miss_mm": 0.16333352600331227,
+   "foot_pinned_mm": 0.0020477036014199257
+  },
+  {
+   "start": "arm_roll-45_elbow90",
+   "read_error_mm": 0.002806680754461133,
+   "read_error_joint": "hand_R",
+   "hand_miss_mm": 0.535025273187378,
+   "foot_miss_mm": 0.5942013036861162,
+   "foot_pinned_mm": 0.004145442973822355
+  }
+ ]
+}

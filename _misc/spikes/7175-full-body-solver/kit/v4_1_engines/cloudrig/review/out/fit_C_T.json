@@ -1,0 +1,30 @@
+{
+ "code": "<work>/kit/v4_1_engines/cloudrig/review/code_C",
+ "map": "T.json",
+ "test": "fit",
+ "opt": {},
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "6cfc1cf33dd87c7a40e64d9154cebefd42ca79ba26d6bef25bed4b09c3e55b71",
+ "rows": [
+  {
+   "start": "fk_rest",
+   "size": 0.25,
+   "rig_vs_puppet_mm": 4.332856309774408
+  },
+  {
+   "start": "fk_rest",
+   "size": 0.5,
+   "rig_vs_puppet_mm": 13.62517160321876
+  },
+  {
+   "start": "ik_rest",
+   "size": 0.25,
+   "rig_vs_puppet_mm": 122.18711339881503
+  },
+  {
+   "start": "ik_rest",
+   "size": 0.5,
+   "rig_vs_puppet_mm": 169.76477774017343
+  }
+ ]
+}

@@ -1,0 +1,28 @@
+exit 0 pr_q6_plain
+exit 0 (p_plain) code=<work>/window/v5_7/review/code_patch/code
+exit 0 (p_rigify_readorg) code=<work>/window/v5_7/review/code_patch/code
+exit 0 pr_q6h_plain
+exit 0 pr_q6h_rigify
+exit 0 pr_q6_rigify
+exit 0 p_q5_quad
+exit 0 pa_drag_plain
+exit 0 pa_drag_rigify
+exit 0 p_q5_tube
+exit 0 p_q5_mixamo
+exit 0 p_q5_cloudrig
+exit 0 pa_ov_plain
+exit 0 p_q5_arp
+exit 0 p_q5_rigcreator
+exit 0 pa_var_tube
+exit 0 pa_var_mixamo
+exit 0 pa_var_quad
+exit 0 pa_var_arp
+exit 0 pa_var_cloudrig
+exit 0 pa_var_rigcreator
+exit 0 pa_spinepop_cloudrig
+exit 0 pa_spinepop_plain
+exit 0 pa_spinepop_rigify
+exit 0 pa_spinepop_arp
+exit 0 pa_spinepop_mixamo
+exit 0 pa_pick_plain_base
+ALL DONE

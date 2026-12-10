@@ -1,0 +1,200 @@
+{
+ "kind": "rigify",
+ "blender": "5.4.0 Alpha",
+ "prepare": {
+  "tool": true,
+  "kind": "rigify",
+  "armature": "RIG BIPED Light",
+  "mode_now": "POSE",
+  "map": "<work>/window/v5_4\\code\\maps\\rigify__biped_light.json",
+  "joints": 27
+ },
+ "window": {
+  "area_px": [
+   1163,
+   743
+  ],
+  "regions": {
+   "HEADER": [
+    1163,
+    26
+   ],
+   "TOOL_HEADER": [
+    1163,
+    26
+   ],
+   "ASSET_SHELF": [
+    1,
+    1
+   ],
+   "ASSET_SHELF_HEADER": [
+    1,
+    1
+   ],
+   "TOOLS": [
+    132,
+    691
+   ],
+   "UI": [
+    220,
+    691
+   ],
+   "HUD": [
+    1,
+    1
+   ],
+   "WINDOW": [
+    1163,
+    743
+   ]
+  },
+  "tool": "puppet.tool",
+  "ui_region": [
+   [
+    945,
+    52,
+    220,
+    691
+   ]
+  ],
+  "keys": {
+   "PIN_LOC": "P",
+   "PIN_ROT": "O",
+   "LOCK_STOP": "L",
+   "LOCK_ROT": "J",
+   "LOCK_JOINT": "U",
+   "CLEAR_JOINT": "X",
+   "CLEAR_ALL": "C"
+  }
+ },
+ "scenarios": {
+  "s1": {
+   "pins": [
+    "hips"
+   ],
+   "toggle_moved": {
+    "joint_mm": 0.0,
+    "channel_abs": 0.0
+   },
+   "hips_pin_drift_mm": 0.9361863372332968,
+   "drag": {
+    "label": "s1 pull right hand, hips pinned",
+    "started": true,
+    "n_moves": 14,
+    "events": 14,
+    "solved": 14,
+    "step_median_ms": 22.653149999769084,
+    "step_p95_ms": 32.883449999644654,
+    "step_worst_ms": 34.40509999927599,
+    "rounds_median": 4.0,
+    "rounds_max": 4,
+    "miss_mm": 168.73483023227544,
+    "cancelled": false,
+    "result": {
+     "fit_ms": 67.47420000010607,
+     "keyed_channels": 0,
+     "updates": 2,
+     "settled": true,
+     "n_moves": 14,
+     "changes_besides_controls": [],
+     "controls_written": 23,
+     "overridden": [],
+     "flipped": [],
+     "unfollowed": [],
+     "substeps": 26,
+     "release": {
+      "stopped_early": false,
+      "solve_ms": 60.1,
+      "cap_ms": 250.0,
+      "substeps": 1
+     }
+    },
+    "mid": [],
+    "out_and_back_error_mm": null,
+    "at_far_point_moved_mm": null,
+    "settle_calls": 0,
+    "settle_median_ms": null,
+    "settle_worst_ms": null,
+    "substeps_per_step_median": 1.0,
+    "polish_calls": 7,
+    "unfollowed": [],
+    "_times": [
+     25.579000000107044,
+     17.19039999989036,
+     22.8821999999127,
+     21.713500000259955,
+     27.624700000160374,
+     23.36379999997007,
+     32.064099999843165,
+     34.40509999927599,
+     22.42409999962547,
+     29.538599999796133,
+     19.83120000022609,
+     22.09859999948094,
+     16.425599999820406,
+     19.451500000286615
+    ],
+    "_stimes": []
+   }
+  }
+ },
+ "hover_works": true,
+ "settle_ms": {
+  "median": null,
+  "p95": null,
+  "worst": null,
+  "n": 0
+ },
+ "step_ms": {
+  "median": 22.653149999769084,
+  "p95": 32.883449999644654,
+  "worst": 34.40509999927599,
+  "n": 14
+ },
+ "autokey_off_keys": 0,
+ "drags": [
+  {
+   "label": "s1 pull right hand, hips pinned",
+   "started": true,
+   "n_moves": 14,
+   "events": 14,
+   "solved": 14,
+   "step_median_ms": 22.653149999769084,
+   "step_p95_ms": 32.883449999644654,
+   "step_worst_ms": 34.40509999927599,
+   "rounds_median": 4.0,
+   "rounds_max": 4,
+   "miss_mm": 168.73483023227544,
+   "cancelled": false,
+   "result": {
+    "fit_ms": 67.47420000010607,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 14,
+    "changes_besides_controls": [],
+    "controls_written": 23,
+    "overridden": [],
+    "flipped": [],
+    "unfollowed": [],
+    "substeps": 26,
+    "release": {
+     "stopped_early": false,
+     "solve_ms": 60.1,
+     "cap_ms": 250.0,
+     "substeps": 1
+    }
+   },
+   "mid": [],
+   "out_and_back_error_mm": null,
+   "at_far_point_moved_mm": null,
+   "settle_calls": 0,
+   "settle_median_ms": null,
+   "settle_worst_ms": null,
+   "substeps_per_step_median": 1.0,
+   "polish_calls": 7,
+   "unfollowed": [],
+   "_stimes": []
+  }
+ ]
+}

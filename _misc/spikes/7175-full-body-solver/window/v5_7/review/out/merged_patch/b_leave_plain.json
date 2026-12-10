@@ -1,0 +1,59 @@
+{
+ "kind": "plain",
+ "code": "<work>/window/v5_7/review/code_patch/code",
+ "cases": {
+  "1 pose after Remove baked keys": {
+   "Remove pressed at frame 1": {
+    "frame1_worst_joint_mm": 0.0,
+    "frame12_worst_joint_mm": 0.0,
+    "worst_joint": "mixamorig:Hips"
+   },
+   "Remove pressed at frame 12": {
+    "frame1_worst_joint_mm": 0.0,
+    "frame12_worst_joint_mm": 0.0,
+    "worst_joint": "mixamorig:Hips"
+   },
+   "Remove pressed at frame 25": {
+    "frame1_worst_joint_mm": 0.0,
+    "frame12_worst_joint_mm": 0.0,
+    "worst_joint": "mixamorig:Hips"
+   }
+  },
+  "2 bake when leaving (method = Add holders)": {
+   "first_leave": {
+    "ms": 2046,
+    "keys_added": 2626,
+    "bake_record": true,
+    "holders": [],
+    "message": "baked on leaving: 24 frames, 792 keys",
+    "last_bake_frames": 24
+   },
+   "second_leave_no_change": {
+    "ms": 2020,
+    "keys": 2640,
+    "message": "baked on leaving: 24 frames, 792 keys"
+   },
+   "ticks_while_off_ms": 0.0,
+   "undo_to_before": 110,
+   "bake_record_after_undo": true
+  },
+  "3 holders present, then leave": {
+   "holders_before": [
+    "PuppetHold_mixamorig_LeftFoot",
+    "PuppetHold_mixamorig_RightFoot"
+   ],
+   "holders_after": [
+    "PuppetHold_mixamorig_LeftFoot",
+    "PuppetHold_mixamorig_RightFoot"
+   ],
+   "baked": true,
+   "ms": 470,
+   "message": "baked on leaving: 24 frames, 288 keys"
+  },
+  "4 open-ended pin, 200-frame action, leave": {
+   "ms_blocking": 24148,
+   "frames": 200,
+   "message": "baked on leaving: 200 frames, 5400 keys"
+  }
+ }
+}

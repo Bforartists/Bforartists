@@ -1,0 +1,179 @@
+{
+ "subject": "T12",
+ "n_joints": 13,
+ "n_bones": 12,
+ "frame": {
+  "ext_z": 0.0,
+  "diag": 2.0,
+  "rule": "up=chain axis root->farthest joint"
+ },
+ "up": [
+  1.0,
+  0.0,
+  0.0
+ ],
+ "fwd": [
+  0.0,
+  -1.0,
+  0.0
+ ],
+ "height": 2.0,
+ "scale_m": 1.08,
+ "K": 1.0,
+ "root": "t01",
+ "tips": [
+  "t12.tip"
+ ],
+ "stages": {
+  "g2": [],
+  "g3": [
+   "t02",
+   "t03",
+   "t04",
+   "t05",
+   "t06",
+   "t07",
+   "t08",
+   "t09",
+   "t10",
+   "t11",
+   "t12"
+  ],
+  "g4": [
+   "t01"
+  ],
+  "trunk_set": [
+   "t01",
+   "t02",
+   "t03",
+   "t04",
+   "t05",
+   "t06",
+   "t07",
+   "t08",
+   "t09",
+   "t10",
+   "t11",
+   "t12"
+  ],
+  "top": "t12"
+ },
+ "limb_chains": [],
+ "masses": {
+  "t01": 0.1136,
+  "t02": 0.1973,
+  "t03": 0.153,
+  "t04": 0.1259,
+  "t05": 0.1024,
+  "t06": 0.0821,
+  "t07": 0.0649,
+  "t08": 0.0505,
+  "t09": 0.0385,
+  "t10": 0.0288,
+  "t11": 0.021,
+  "t12": 0.0154,
+  "t12.tip": 0.0066
+ },
+ "m_lo": [
+  3.0,
+  30.0,
+  300.0,
+  300.0
+ ],
+ "pin_parts": {
+  "pin:t12": [
+   "t11",
+   "t12",
+   "t12.tip"
+  ]
+ },
+ "default_pins": [],
+ "limbs": {},
+ "translate": {
+  "control": "t01",
+  "anchor": "t01",
+  "rotates": true
+ },
+ "n_map_lines": 202,
+ "kit_check_auto_map": "KeyError('reach')",
+ "kit_check_used": "<work>/variety/tube/code_patch\\check_map.py",
+ "kit_check": {
+  "problems": [],
+  "warnings": [],
+  "notes": [],
+  "rest_vs_deform_mm": {
+   "max": 0.0,
+   "worst": "t01"
+  },
+  "stopped": null,
+  "keys": [
+   "fit_fk",
+   "fixed_joints_with_control",
+   "fk_single_joint",
+   "hinge_axes",
+   "notes",
+   "overridden_in_stored_state",
+   "problems",
+   "rest_vs_deform_mm",
+   "skeleton",
+   "switch_states",
+   "switches",
+   "warnings",
+   "written_controls_without_parent_or_with_constraints"
+  ],
+  "fk_single_joint_worst_mm": 0.0002587385032131056,
+  "switch_states": [
+   {
+    "state": "stored",
+    "limb_modes": {},
+    "overridden_controls": [],
+    "fit": [
+     {
+      "pose": "reach",
+      "joint_max_mm": 0.00014420311641638158,
+      "worst": "t12"
+     },
+     {
+      "pose": "crouch",
+      "joint_max_mm": 7.960389988646412e-05,
+      "worst": "t12.tip"
+     }
+    ]
+   },
+   {
+    "state": "all_fk",
+    "limb_modes": {},
+    "overridden_controls": [],
+    "fit": [
+     {
+      "pose": "reach",
+      "joint_max_mm": 0.00014420311641638158,
+      "worst": "t12"
+     },
+     {
+      "pose": "crouch",
+      "joint_max_mm": 7.960389988646412e-05,
+      "worst": "t12.tip"
+     }
+    ]
+   },
+   {
+    "state": "all_ik",
+    "limb_modes": {},
+    "overridden_controls": [],
+    "fit": [
+     {
+      "pose": "reach",
+      "joint_max_mm": 0.00014420311641638158,
+      "worst": "t12"
+     },
+     {
+      "pose": "crouch",
+      "joint_max_mm": 7.960389988646412e-05,
+      "worst": "t12.tip"
+     }
+    ]
+   }
+  ]
+ }
+}

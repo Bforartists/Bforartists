@@ -1,0 +1,92 @@
+{
+ "kind": "plain",
+ "order": [
+  "proto4",
+  "holders4",
+  "proto0"
+ ],
+ "proto4": {
+  "slide_in_range_mm": 0.001,
+  "jump_end_mm": 2.3,
+  "steps_after_end": [
+   2.3,
+   5.9,
+   7.5,
+   6.8,
+   5.6,
+   0.0
+  ],
+  "in_range_diff_all_mm": 13.1,
+  "in_range_diff_mid_mm_per_frame": [
+   0.0,
+   9.2,
+   10.4,
+   5.6,
+   0.0
+  ],
+  "after_range_diff_to_bake_mm": 13.9
+ },
+ "holders4": {
+  "slide_in_range_mm": 0.032,
+  "jump_end_mm": 62.5,
+  "steps_after_end": [
+   62.5,
+   65.9,
+   67.4,
+   66.8,
+   65.6,
+   0.0
+  ],
+  "in_range_diff_all_mm": 197.3,
+  "in_range_diff_mid_mm_per_frame": [
+   0.0,
+   25.8,
+   76.1,
+   123.6,
+   150.4
+  ],
+  "after_range_diff_to_bake_mm": 300.1
+ },
+ "proto0": {
+  "slide_in_range_mm": 0.002,
+  "jump_end_mm": 11.7,
+  "steps_after_end": [
+   11.7,
+   8.9,
+   5.7,
+   2.0,
+   0.0,
+   0.0
+  ],
+  "in_range_diff_all_mm": 13.1,
+  "in_range_diff_mid_mm_per_frame": [
+   0.0,
+   9.2,
+   10.5,
+   5.6,
+   0.0
+  ],
+  "after_range_diff_to_bake_mm": 0.3
+ },
+ "bake": {
+  "slide_in_range_mm": null,
+  "jump_end_mm": 11.5,
+  "steps_after_end": [
+   11.5,
+   8.9,
+   5.8,
+   2.0,
+   0.0,
+   0.0
+  ],
+  "in_range_diff_all_mm": 0.0,
+  "in_range_diff_mid_mm_per_frame": [
+   0.0,
+   0.0,
+   0.0,
+   0.0,
+   0.0
+  ],
+  "after_range_diff_to_bake_mm": 0.0
+ }
+}

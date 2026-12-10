@@ -1,0 +1,433 @@
+{
+ "code": "<work>/window/v5_6/code",
+ "kind": "plain",
+ "cases": [
+  {
+   "case": "idle, no pins",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 13,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 0,
+   "tints_expected": 0,
+   "blue": 0,
+   "red": 0,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "joints": {
+    "branch": "mixamorig:Hips",
+    "chain": "mixamorig:Spine",
+    "leaf": "mixamorig:HeadTop_End.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "idle, lock joint on chain, lock stop + pin rot on branch, pin loc on leaf, lock + pin rot on non-end leaf",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 14,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 7,
+   "tints_expected": 7,
+   "blue": 4,
+   "red": 3,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "joints": {
+    "branch": "mixamorig:Hips",
+    "chain": "mixamorig:Spine",
+    "leaf": "mixamorig:HeadTop_End.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "hover on the branching joint",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 15,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 7,
+   "tints_expected": 7,
+   "blue": 4,
+   "red": 3,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "joints": {
+    "branch": "mixamorig:Hips",
+    "chain": "mixamorig:Spine",
+    "leaf": "mixamorig:HeadTop_End.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "hover on the leaf",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 15,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 7,
+   "tints_expected": 7,
+   "blue": 4,
+   "red": 3,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "joints": {
+    "branch": "mixamorig:Hips",
+    "chain": "mixamorig:Spine",
+    "leaf": "mixamorig:HeadTop_End.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "during a drag (hover = dragged joint)",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 16,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 7,
+   "tints_expected": 7,
+   "blue": 4,
+   "red": 3,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "joints": {
+    "branch": "mixamorig:Hips",
+    "chain": "mixamorig:Spine",
+    "leaf": "mixamorig:HeadTop_End.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "during a drag, pin rot switched on mid drag",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 16,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 8,
+   "tints_expected": 8,
+   "blue": 4,
+   "red": 4,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "joints": {
+    "branch": "mixamorig:Hips",
+    "chain": "mixamorig:Spine",
+    "leaf": "mixamorig:HeadTop_End.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "forced error 1",
+   "err_attr": "ZeroDivisionError('forced by the review')",
+   "escaped": null,
+   "texts": 1,
+   "has_hint": false,
+   "has_legend": false,
+   "has_title": false,
+   "red_error_text": [
+    "overlay error: ZeroDivisionError (see console)"
+   ],
+   "tints": 8,
+   "tints_expected": 8,
+   "blue": 4,
+   "red": 4,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 1,
+   "joints": {
+    "branch": "mixamorig:Hips",
+    "chain": "mixamorig:Spine",
+    "leaf": "mixamorig:HeadTop_End.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "forced error 2",
+   "err_attr": "ZeroDivisionError('forced by the review')",
+   "escaped": null,
+   "texts": 1,
+   "has_hint": false,
+   "has_legend": false,
+   "has_title": false,
+   "red_error_text": [
+    "overlay error: ZeroDivisionError (see console)"
+   ],
+   "tints": 8,
+   "tints_expected": 8,
+   "blue": 4,
+   "red": 4,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 1,
+   "joints": {
+    "branch": "mixamorig:Hips",
+    "chain": "mixamorig:Spine",
+    "leaf": "mixamorig:HeadTop_End.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "forced error 3",
+   "err_attr": "ZeroDivisionError('forced by the review')",
+   "escaped": null,
+   "texts": 1,
+   "has_hint": false,
+   "has_legend": false,
+   "has_title": false,
+   "red_error_text": [
+    "overlay error: ZeroDivisionError (see console)"
+   ],
+   "tints": 8,
+   "tints_expected": 8,
+   "blue": 4,
+   "red": 4,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 1,
+   "joints": {
+    "branch": "mixamorig:Hips",
+    "chain": "mixamorig:Spine",
+    "leaf": "mixamorig:HeadTop_End.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "after the error went away",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 14,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 8,
+   "tints_expected": 8,
+   "blue": 4,
+   "red": 4,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 1,
+   "joints": {
+    "branch": "mixamorig:Hips",
+    "chain": "mixamorig:Spine",
+    "leaf": "mixamorig:HeadTop_End.tip",
+    "leaf_not_end": null
+   }
+  }
+ ]
+}

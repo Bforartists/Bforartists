@@ -1,0 +1,227 @@
+{
+ "kind": "rigify",
+ "method": "AUTO",
+ "tag": "rigify_fk_AUTO",
+ "build_s": 27.7,
+ "contacts": [
+  [
+   "foot_L",
+   "loc",
+   1,
+   12,
+   "KEYS"
+  ],
+  [
+   "foot_R",
+   "loc",
+   10,
+   22,
+   "KEYS"
+  ]
+ ],
+ "rebuild_ms": 7211.1,
+ "rebuild_frames": 35,
+ "rebuild_report": {
+  "solve_ms_mean": 122.06655714295006,
+  "keys": 3033,
+  "controls": 17,
+  "miss": {
+   "foot_R": {
+    "max_mm": 0.8358173872149135,
+    "frames": []
+   },
+   "foot_L": {
+    "max_mm": 0.9713039097367695,
+    "frames": []
+   }
+  }
+ },
+ "rebuild_slices_ms": [
+  30.8,
+  123.9,
+  189.9,
+  227.0,
+  234.8,
+  227.5,
+  230.3,
+  222.5,
+  219.2,
+  220.4,
+  221.8,
+  279.1,
+  177.7,
+  219.8,
+  282.8,
+  256.8,
+  227.5,
+  185.2,
+  168.0,
+  172.6,
+  108.9,
+  72.8,
+  36.7,
+  37.0,
+  35.6,
+  32.8,
+  36.1,
+  238.0,
+  224.7,
+  231.7,
+  187.9,
+  190.7,
+  282.8,
+  291.1,
+  249.5,
+  219.6,
+  175.6,
+  112.0,
+  127.6,
+  39.2,
+  39.4,
+  5.7
+ ],
+ "methods_now": [
+  [
+   "foot_L",
+   "KEYS"
+  ],
+  [
+   "foot_R",
+   "KEYS"
+  ]
+ ],
+ "metrics": {
+  "L foot": {
+   "hold_max_mm": 0.725,
+   "hold_mean_mm": 0.108,
+   "subframe_max_mm": 1.475,
+   "subframe_mean_mm": 0.468,
+   "step_around_start": [
+    0.0,
+    0.0
+   ],
+   "step_around_end": [
+    0.1,
+    0.0,
+    32.0,
+    39.2,
+    45.9,
+    52.2,
+    57.0,
+    14.6
+   ]
+  },
+  "R foot": {
+   "hold_max_mm": 0.064,
+   "hold_mean_mm": 0.007,
+   "subframe_max_mm": 2.658,
+   "subframe_mean_mm": 0.667,
+   "step_around_start": [
+    15.5,
+    17.3,
+    20.3,
+    0.0,
+    0.0
+   ],
+   "step_around_end": [
+    0.0,
+    0.0,
+    43.0,
+    48.8,
+    54.2,
+    59.2,
+    63.2,
+    10.5
+   ]
+  },
+  "largest_jump_all_joints_mm": 64.0,
+  "jitter_max_second_diff_deg": 10.764,
+  "jitter_mean_second_diff_deg": 1.548,
+  "counts": {
+   "user": 918,
+   "generated": 3033,
+   "contact": 4
+  }
+ },
+ "playback_identical_mm": 0.0,
+ "before": {
+  "L foot": {
+   "hold_max_mm": 140.565,
+   "hold_mean_mm": 52.413,
+   "subframe_max_mm": 135.554,
+   "subframe_mean_mm": 53.816,
+   "step_around_start": [
+    1.5,
+    4.3
+   ],
+   "step_around_end": [
+    20.3,
+    20.3,
+    19.3,
+    18.2,
+    17.2,
+    16.4,
+    15.7,
+    15.2
+   ]
+  },
+  "R foot": {
+   "hold_max_mm": 200.556,
+   "hold_mean_mm": 107.012,
+   "subframe_max_mm": 196.94,
+   "subframe_mean_mm": 111.794,
+   "step_around_start": [
+    15.7,
+    17.5,
+    19.1,
+    20.3,
+    20.3
+   ],
+   "step_around_end": [
+    14.4,
+    14.4,
+    14.5,
+    14.4,
+    13.9,
+    13.1,
+    12.0,
+    10.5
+   ]
+  },
+  "largest_jump_all_joints_mm": 20.3,
+  "jitter_max_second_diff_deg": 0.0,
+  "jitter_mean_second_diff_deg": 0.0,
+  "counts": {
+   "user": 918,
+   "generated": 0,
+   "contact": 0
+  }
+ },
+ "dirA": {
+  "refresh_ms": 9471.4,
+  "solved": 26,
+  "max_slice_ms": 286.5,
+  "hold_max_mm": 0.711,
+  "msgs": [
+   "the root was moved up to 28 mm on 38 frames to keep a plant within reach (the hips / shoulder key is the animation's; see the Contacts list)",
+   "foot L contact: your key on frame 6 was adjusted 185 mm to keep the contact",
+   "foot L contact: your key on frame 10 was adjusted 119 mm to keep the contact"
+  ],
+  "playback_identical_mm": 0.0
+ },
+ "dirB": {
+  "refresh_ms": 7173.4,
+  "solved": 26,
+  "max_slice_ms": 285.9,
+  "hold_max_mm": 0.572,
+  "playback_identical_mm": 0.0
+ },
+ "solve_ms_per_frame": 167.41,
+ "final_counts": {
+  "user": 1127,
+  "generated": 2447,
+  "contact": 4
+ },
+ "scan_ms": 24.3,
+ "n_fcurves": 229
+}

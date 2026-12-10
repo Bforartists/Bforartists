@@ -1,0 +1,35 @@
+{
+ "rows": {
+  "remembered|hand": {
+   "drift_mm": 73.85404883229245,
+   "rereads": 1
+  },
+  "remembered|foot": {
+   "drift_mm": 24.845460257982676,
+   "rereads": 1
+  },
+  "re-read|hand": {
+   "drift_mm": 73.85650476941615,
+   "rereads": 400
+  },
+  "re-read|foot": {
+   "drift_mm": 24.84948619812253,
+   "rereads": 400
+  }
+ },
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "arp__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/puppet-round/v3_kit/code",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "rig_tests_py_sha256": "bbe5a33bc56a4c172068544000b3efd1aca71ac0d34b86325410745a6ea81fb9",
+  "map": "arp__best_asbone.json",
+  "map_sha256": "f0ea38deccf98b35ef8ee3363af642b242e9337e1c937259fb8534e2b492a04b",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

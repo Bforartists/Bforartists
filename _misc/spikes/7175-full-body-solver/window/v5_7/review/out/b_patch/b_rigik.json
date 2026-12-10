@@ -1,0 +1,636 @@
+{
+ "kind": "rigify",
+ "cases": {
+  "K1 leg in IK, IK foot keyed sliding 200 mm, pin 5-18": {
+   "limb_modes_at_last_frame": {
+    "arm_L": "ik",
+    "arm_R": "ik",
+    "leg_L": "ik",
+    "leg_R": "ik"
+   },
+   "used": {
+    "foot_L": [
+     "IK",
+     "foot_L: held by the rig's IK control foot_ik.L (two keys per range)"
+    ]
+   },
+   "slide_before_mm": 150.23,
+   "slide_after_mm": 0.07,
+   "per_frame_slide_after": [
+    [
+     4,
+     2.5
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     6,
+     0.0
+    ],
+    [
+     7,
+     0.0
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     9,
+     0.0
+    ],
+    [
+     10,
+     0.0
+    ],
+    [
+     11,
+     0.0
+    ],
+    [
+     12,
+     0.0
+    ],
+    [
+     13,
+     0.0
+    ],
+    [
+     14,
+     0.0
+    ],
+    [
+     15,
+     0.1
+    ],
+    [
+     16,
+     0.0
+    ],
+    [
+     17,
+     0.1
+    ],
+    [
+     18,
+     0.0
+    ],
+    [
+     19,
+     13.6
+    ],
+    [
+     20,
+     47.7
+    ]
+   ],
+   "jump_start_mm": 2.5,
+   "jump_end_mm": 13.6,
+   "anim_jumps": [
+    6.7,
+    9.5
+   ],
+   "frames_after_range_changed_mm": 146.1,
+   "remove": {
+    "removed": 20,
+    "restored": 0,
+    "curves_removed": 3,
+    "kept_edited": 0
+   },
+   "curves_differing_after_remove": 0
+  },
+  "K2 arm in IK, IK hand keyed moving, pin 5-18": {
+   "limb_modes_at_last_frame": {
+    "arm_L": "ik",
+    "arm_R": "ik",
+    "leg_L": "ik",
+    "leg_R": "ik"
+   },
+   "used": {
+    "hand_L": [
+     "IK",
+     "hand_L: held by the rig's IK control hand_ik.L (two keys per range)"
+    ]
+   },
+   "slide_before_mm": 168.03,
+   "slide_after_mm": 0.0,
+   "per_frame_slide_after": [
+    [
+     4,
+     2.8
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     6,
+     0.0
+    ],
+    [
+     7,
+     0.0
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     9,
+     0.0
+    ],
+    [
+     10,
+     0.0
+    ],
+    [
+     11,
+     0.0
+    ],
+    [
+     12,
+     0.0
+    ],
+    [
+     13,
+     0.0
+    ],
+    [
+     14,
+     0.0
+    ],
+    [
+     15,
+     0.0
+    ],
+    [
+     16,
+     0.0
+    ],
+    [
+     17,
+     0.0
+    ],
+    [
+     18,
+     0.0
+    ],
+    [
+     19,
+     15.2
+    ],
+    [
+     20,
+     53.4
+    ]
+   ],
+   "jump_start_mm": 2.8,
+   "jump_end_mm": 15.2,
+   "anim_jumps": [
+    7.5,
+    10.6
+   ],
+   "frames_after_range_changed_mm": 163.4,
+   "remove": {
+    "removed": 20,
+    "restored": 0,
+    "curves_removed": 3,
+    "kept_edited": 0
+   },
+   "curves_differing_after_remove": 0
+  },
+  "K3 leg in IK with pole on (pole keyed moving), pin 5-18": {
+   "limb_modes_at_last_frame": {
+    "arm_L": "ik",
+    "arm_R": "ik",
+    "leg_L": "ik",
+    "leg_R": "ik"
+   },
+   "used": {
+    "foot_L": [
+     "IK",
+     "foot_L: held by the rig's IK control foot_ik.L (two keys per range)"
+    ]
+   },
+   "slide_before_mm": 150.23,
+   "slide_after_mm": 0.07,
+   "per_frame_slide_after": [
+    [
+     4,
+     2.5
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     6,
+     0.0
+    ],
+    [
+     7,
+     0.0
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     9,
+     0.0
+    ],
+    [
+     10,
+     0.0
+    ],
+    [
+     11,
+     0.0
+    ],
+    [
+     12,
+     0.0
+    ],
+    [
+     13,
+     0.0
+    ],
+    [
+     14,
+     0.0
+    ],
+    [
+     15,
+     0.1
+    ],
+    [
+     16,
+     0.0
+    ],
+    [
+     17,
+     0.1
+    ],
+    [
+     18,
+     0.0
+    ],
+    [
+     19,
+     13.6
+    ],
+    [
+     20,
+     47.7
+    ]
+   ],
+   "jump_start_mm": 2.5,
+   "jump_end_mm": 13.6,
+   "anim_jumps": [
+    6.7,
+    9.5
+   ],
+   "frames_after_range_changed_mm": 146.1,
+   "knee_moved_by_hold_max_mm": 90.7,
+   "remove": {
+    "removed": 20,
+    "restored": 0,
+    "curves_removed": 3,
+    "kept_edited": 0
+   },
+   "curves_differing_after_remove": 0
+  },
+  "K4 leg in IK, body keyed 250 mm UP (beyond reach), pin 5-18": {
+   "limb_modes_at_last_frame": {
+    "arm_L": "ik",
+    "arm_R": "ik",
+    "leg_L": "ik",
+    "leg_R": "ik"
+   },
+   "used": {
+    "foot_L": [
+     "IK",
+     "foot_L: held by the rig's IK control foot_ik.L (two keys per range)"
+    ]
+   },
+   "slide_before_mm": 0.01,
+   "slide_after_mm": 0.01,
+   "per_frame_slide_after": [
+    [
+     4,
+     0.0
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     6,
+     0.0
+    ],
+    [
+     7,
+     0.0
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     9,
+     0.0
+    ],
+    [
+     10,
+     0.0
+    ],
+    [
+     11,
+     0.0
+    ],
+    [
+     12,
+     0.0
+    ],
+    [
+     13,
+     0.0
+    ],
+    [
+     14,
+     0.0
+    ],
+    [
+     15,
+     0.0
+    ],
+    [
+     16,
+     0.0
+    ],
+    [
+     17,
+     0.0
+    ],
+    [
+     18,
+     0.0
+    ],
+    [
+     19,
+     0.0
+    ],
+    [
+     20,
+     0.0
+    ]
+   ],
+   "jump_start_mm": 0.0,
+   "jump_end_mm": 0.0,
+   "anim_jumps": [
+    0.0,
+    0.0
+   ],
+   "frames_after_range_changed_mm": 0.0,
+   "ik_stretch_prop": 1.0,
+   "leg_length_rest_mm": 841.1,
+   "leg_length_max_in_range_mm": 1047.8,
+   "stretch_percent": 24.6,
+   "remove": {
+    "removed": 20,
+    "restored": 0,
+    "curves_removed": 10,
+    "kept_edited": 0
+   },
+   "curves_differing_after_remove": 0
+  },
+  "K5 leg switched to FK on frames 9-11 inside the range 5-21 (samples 5, 13, 21)": {
+   "limb_modes_at_last_frame": {
+    "arm_L": "ik",
+    "arm_R": "ik",
+    "leg_L": "ik",
+    "leg_R": "ik"
+   },
+   "used": {
+    "foot_L": [
+     "none",
+     "foot_L: this limb is in FK at frame 9: switch it to IK to hold without baking"
+    ]
+   },
+   "slide_before_mm": 174.64,
+   "slide_after_mm": 174.64,
+   "per_frame_slide_after": [
+    [
+     4,
+     6.7
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     6,
+     8.2
+    ],
+    [
+     7,
+     17.7
+    ],
+    [
+     8,
+     28.3
+    ],
+    [
+     9,
+     34.0
+    ],
+    [
+     10,
+     44.1
+    ],
+    [
+     11,
+     54.7
+    ],
+    [
+     12,
+     77.4
+    ],
+    [
+     13,
+     90.5
+    ],
+    [
+     14,
+     103.4
+    ],
+    [
+     15,
+     116.1
+    ],
+    [
+     16,
+     128.2
+    ],
+    [
+     17,
+     139.7
+    ],
+    [
+     18,
+     150.2
+    ],
+    [
+     19,
+     159.7
+    ],
+    [
+     20,
+     167.9
+    ],
+    [
+     21,
+     174.6
+    ],
+    [
+     22,
+     179.7
+    ],
+    [
+     23,
+     182.9
+    ]
+   ],
+   "jump_start_mm": 6.7,
+   "jump_end_mm": 5.0,
+   "anim_jumps": [
+    6.7,
+    5.0
+   ],
+   "frames_after_range_changed_mm": 0.0,
+   "mode_per_frame": [
+    [
+     9,
+     "fk"
+    ],
+    [
+     10,
+     "fk"
+    ],
+    [
+     11,
+     "fk"
+    ]
+   ],
+   "remove": {
+    "removed": 0,
+    "restored": 0,
+    "curves_removed": 0,
+    "kept_edited": 0
+   },
+   "curves_differing_after_remove": 0
+  },
+  "K6 leg in FK: message": {
+   "limb_modes_at_last_frame": {
+    "arm_L": "fk",
+    "arm_R": "fk",
+    "leg_L": "fk",
+    "leg_R": "fk"
+   },
+   "used": {
+    "foot_L": [
+     "none",
+     "foot_L: this limb is in FK at frame 5: switch it to IK to hold without baking"
+    ]
+   },
+   "slide_before_mm": 225.34,
+   "slide_after_mm": 225.34,
+   "per_frame_slide_after": [
+    [
+     4,
+     10.1
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     6,
+     12.3
+    ],
+    [
+     7,
+     26.5
+    ],
+    [
+     8,
+     42.4
+    ],
+    [
+     9,
+     59.6
+    ],
+    [
+     10,
+     77.8
+    ],
+    [
+     11,
+     96.8
+    ],
+    [
+     12,
+     116.2
+    ],
+    [
+     13,
+     135.7
+    ],
+    [
+     14,
+     155.1
+    ],
+    [
+     15,
+     174.1
+    ],
+    [
+     16,
+     192.3
+    ],
+    [
+     17,
+     209.5
+    ],
+    [
+     18,
+     225.3
+    ],
+    [
+     19,
+     239.6
+    ],
+    [
+     20,
+     251.9
+    ]
+   ],
+   "jump_start_mm": 10.1,
+   "jump_end_mm": 14.2,
+   "anim_jumps": [
+    10.1,
+    14.2
+   ],
+   "frames_after_range_changed_mm": 0.0,
+   "remove": {
+    "removed": 0,
+    "restored": 0,
+    "curves_removed": 0,
+    "kept_edited": 0
+   },
+   "curves_differing_after_remove": 0
+  }
+ }
+}

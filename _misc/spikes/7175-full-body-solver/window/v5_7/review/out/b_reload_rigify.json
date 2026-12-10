@@ -1,0 +1,30 @@
+{
+ "kind": "rigify",
+ "before_setup": {
+  "prop_v57": true,
+  "tracks_in_prop": [
+   "foot_L",
+   "foot_R"
+  ],
+  "curves": []
+ },
+ "after_setup": {
+  "tracks": {},
+  "prop_tracks": [],
+  "curves": [
+   "[\"puppet_pin_foot_L\"]",
+   "[\"puppet_pin_foot_R\"]"
+  ]
+ },
+ "after_explicit_load_pins": {
+  "tracks": {}
+ },
+ "after_a_toggle_with_autokey": {
+  "tracks": [
+   "hand_R"
+  ],
+  "curves": [
+   "[\"puppet_pin_hand_R\"]"
+  ]
+ }
+}

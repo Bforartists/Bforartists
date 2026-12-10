@@ -1,0 +1,252 @@
+{
+ "subject": "C1",
+ "rows": [
+  {
+   "case": "cone r=0.8L, radius 0.3L, 2 revolutions, root pinned loc",
+   "pins": [
+    "upper:loc"
+   ],
+   "dragged": "hand.tip",
+   "samples": 68,
+   "twist_local_max_deg": 0.58,
+   "twist_local_median": 0.56,
+   "tip_roll_abs_max_deg": 0.85,
+   "tip_roll_final": 0.008,
+   "per_bone_twist_step_max": 0.59,
+   "bend_total_max": 80.4,
+   "final_twist_local": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "miss_mm": 26.68,
+   "pops": 0,
+   "pop_max_mm": 0.0,
+   "pop_max_deg": 0.0,
+   "slip_mm": 0.312,
+   "final_roll": [
+    0.0,
+    0.01,
+    0.01,
+    0.0
+   ],
+   "step_ms_med": 2.833
+  },
+  {
+   "case": "cone r=0.8L, radius 0.3L, 2 revolutions, root pinned both",
+   "pins": [
+    "upper:both"
+   ],
+   "dragged": "hand.tip",
+   "samples": 68,
+   "twist_local_max_deg": 1.17,
+   "twist_local_median": 1.17,
+   "tip_roll_abs_max_deg": 1.78,
+   "tip_roll_final": 0.01,
+   "per_bone_twist_step_max": 1.18,
+   "bend_total_max": 75.1,
+   "final_twist_local": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "miss_mm": 32.39,
+   "pops": 1,
+   "pop_max_mm": 5.3,
+   "pop_max_deg": 3.6,
+   "slip_mm": 0.353,
+   "final_roll": [
+    0.0,
+    0.01,
+    0.01,
+    0.0
+   ],
+   "step_ms_med": 3.117
+  },
+  {
+   "case": "cone r=0.6L, radius 0.45L, 2 revolutions, root pinned loc",
+   "pins": [
+    "upper:loc"
+   ],
+   "dragged": "hand.tip",
+   "samples": 68,
+   "twist_local_max_deg": 0.44,
+   "twist_local_median": 0.44,
+   "tip_roll_abs_max_deg": 0.64,
+   "tip_roll_final": 0.007,
+   "per_bone_twist_step_max": 0.49,
+   "bend_total_max": 108.6,
+   "final_twist_local": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "miss_mm": 22.2,
+   "pops": 0,
+   "pop_max_mm": 0.0,
+   "pop_max_deg": 0.0,
+   "slip_mm": 0.338,
+   "final_roll": [
+    0.0,
+    0.0,
+    0.01,
+    0.0
+   ],
+   "step_ms_med": 5.054
+  },
+  {
+   "case": "cone r=0.8L, radius 0.3L, 2 revolutions, nothing pinned",
+   "pins": [],
+   "dragged": "hand.tip",
+   "samples": 67,
+   "twist_local_max_deg": 0.09,
+   "twist_local_median": 0.09,
+   "tip_roll_abs_max_deg": 0.11,
+   "tip_roll_final": 0.001,
+   "per_bone_twist_step_max": 0.09,
+   "bend_total_max": 35.7,
+   "final_twist_local": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "miss_mm": 5.67,
+   "pops": 0,
+   "pop_max_mm": 0.0,
+   "pop_max_deg": 0.0,
+   "slip_mm": 0.0,
+   "final_roll": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "step_ms_med": 2.859
+  },
+  {
+   "case": "figure eight, root pinned loc",
+   "pins": [
+    "upper:loc"
+   ],
+   "dragged": "hand.tip",
+   "samples": 58,
+   "twist_local_max_deg": 0.86,
+   "twist_local_median": 0.5,
+   "tip_roll_abs_max_deg": 1.25,
+   "tip_roll_final": 0.388,
+   "per_bone_twist_step_max": 0.92,
+   "bend_total_max": 126.0,
+   "final_twist_local": [
+    0.0,
+    0.3,
+    0.1
+   ],
+   "miss_mm": 124.76,
+   "pops": 6,
+   "pop_max_mm": 121.1,
+   "pop_max_deg": 108.0,
+   "slip_mm": 0.379,
+   "final_roll": [
+    0.0,
+    0.27,
+    0.39,
+    0.0
+   ],
+   "step_ms_med": 2.945
+  },
+  {
+   "case": "sweep over an arc to behind the base (180 deg), root pinned loc",
+   "pins": [
+    "upper:loc"
+   ],
+   "dragged": "hand.tip",
+   "samples": 38,
+   "twist_local_max_deg": 0.0,
+   "twist_local_median": 0.0,
+   "tip_roll_abs_max_deg": 0.0,
+   "tip_roll_final": 0.0,
+   "per_bone_twist_step_max": 0.0,
+   "bend_total_max": 180.8,
+   "final_twist_local": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "miss_mm": 568.8,
+   "pops": 4,
+   "pop_max_mm": 20.4,
+   "pop_max_deg": 10.9,
+   "slip_mm": 0.378,
+   "final_roll": [
+    0.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "step_ms_med": 3.932
+  },
+  {
+   "case": "spiral (3 turns) tightening toward the base, root pinned loc",
+   "pins": [
+    "upper:loc"
+   ],
+   "dragged": "hand.tip",
+   "samples": 83,
+   "twist_local_max_deg": 2.72,
+   "twist_local_median": 1.24,
+   "tip_roll_abs_max_deg": 4.5,
+   "tip_roll_final": 0.019,
+   "per_bone_twist_step_max": 3.1,
+   "bend_total_max": 166.9,
+   "final_twist_local": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "miss_mm": 33.26,
+   "pops": 151,
+   "pop_max_mm": 8.2,
+   "pop_max_deg": 6.7,
+   "slip_mm": 0.373,
+   "final_roll": [
+    0.0,
+    0.01,
+    0.02,
+    0.0
+   ],
+   "step_ms_med": 3.733
+  },
+  {
+   "case": "middle joint circle radius 0.2L x2, root pinned loc",
+   "pins": [
+    "upper:loc"
+   ],
+   "dragged": "fore",
+   "samples": 58,
+   "twist_local_max_deg": 0.03,
+   "twist_local_median": 0.03,
+   "tip_roll_abs_max_deg": 0.03,
+   "tip_roll_final": -0.0,
+   "per_bone_twist_step_max": 0.03,
+   "bend_total_max": 33.8,
+   "final_twist_local": [
+    0.0,
+    -0.0,
+    0.0
+   ],
+   "miss_mm": 53.92,
+   "pops": 0,
+   "pop_max_mm": 0.0,
+   "pop_max_deg": 0.0,
+   "slip_mm": 0.378,
+   "final_roll": [
+    0.0,
+    -0.0,
+    -0.0,
+    0.0
+   ],
+   "step_ms_med": 3.55
+  }
+ ],
+ "solver_kw": {}
+}

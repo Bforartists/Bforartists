@@ -1,0 +1,73 @@
+{
+ "code": "<work>/kit/v6/code",
+ "map": "<work>/kit/v6\\tmp\\chf_C1\\m_29060.json",
+ "L": 0.699999988079071,
+ "tip": "hand.tip",
+ "mid": "fore",
+ "rows": {
+  "bend_0.5L_90": {
+   "bends_deg": [
+    105.3,
+    37.9
+   ],
+   "bend_max": 105.3,
+   "bend_spread": 33.7,
+   "miss_mm": 16.5,
+   "max_frame_mm": 44.7,
+   "step_ms": null
+  },
+  "bend_0.7L_60": {
+   "bends_deg": [
+    76.2,
+    33.0
+   ],
+   "bend_max": 76.2,
+   "bend_spread": 21.6,
+   "miss_mm": 15.5,
+   "max_frame_mm": 29.8,
+   "step_ms": null
+  },
+  "wide_1.5L_90": {
+   "reach_fraction": 0.99,
+   "angle_off_deg": 4.0,
+   "max_frame_mm": 38.6,
+   "pops": 0
+  },
+  "wide_1.5L_45": {
+   "reach_fraction": 0.997,
+   "angle_off_deg": 2.1,
+   "max_frame_mm": 17.9,
+   "pops": 0
+  },
+  "fade_wait_0": {
+   "creep_before_release_mm": 0.0,
+   "release_jump_mm": 0.0,
+   "total_mm": 0.0
+  },
+  "fade_wait_50": {
+   "creep_before_release_mm": 1.2,
+   "release_jump_mm": 0.0,
+   "total_mm": 1.2
+  },
+  "fade_wait_150": {
+   "creep_before_release_mm": 15.4,
+   "release_jump_mm": 0.1,
+   "total_mm": 15.5
+  },
+  "fade_wait_300": {
+   "creep_before_release_mm": 36.9,
+   "release_jump_mm": 0.0,
+   "total_mm": 36.9
+  },
+  "fade_wait_600": {
+   "creep_before_release_mm": 52.8,
+   "release_jump_mm": 0.0,
+   "total_mm": 52.8
+  },
+  "fade_wait_1000": {
+   "creep_before_release_mm": 54.8,
+   "release_jump_mm": 0.0,
+   "total_mm": 54.8
+  }
+ }
+}

@@ -1,0 +1,158 @@
+{
+ "N": 36,
+ "K": 1.0,
+ "height": 0.8500000052154064,
+ "scale": 0.8626,
+ "root": "hips",
+ "names": [
+  "hips",
+  "spine1",
+  "spine2",
+  "spine3",
+  "chest",
+  "neck",
+  "neck2",
+  "head",
+  "tail1",
+  "tail2",
+  "tail3",
+  "tail4",
+  "head_end",
+  "tail_end",
+  "scap_L",
+  "fth_L",
+  "fel_L",
+  "fwr_L",
+  "fpaw_L",
+  "fpaw_end_L",
+  "hth_L",
+  "hknee_L",
+  "hhock_L",
+  "hpaw_L",
+  "hpaw_end_L",
+  "scap_R",
+  "fth_R",
+  "fel_R",
+  "fwr_R",
+  "fpaw_R",
+  "fpaw_end_R",
+  "hth_R",
+  "hknee_R",
+  "hhock_R",
+  "hpaw_R",
+  "hpaw_end_R"
+ ],
+ "stage_g2": [
+  "neck",
+  "neck2",
+  "scap_L",
+  "scap_R"
+ ],
+ "stage_g3": [
+  "spine1",
+  "spine2",
+  "spine3",
+  "chest"
+ ],
+ "stage_g4": [
+  "hips"
+ ],
+ "trunk_set": [
+  "chest",
+  "hips",
+  "neck",
+  "neck2",
+  "spine1",
+  "spine2",
+  "spine3"
+ ],
+ "top": "chest",
+ "limb_chains": [
+  [
+   "tail1",
+   "tail2",
+   "tail3",
+   0.185
+  ],
+  [
+   "fth_L",
+   "fel_L",
+   "fwr_L",
+   0.313
+  ],
+  [
+   "hth_L",
+   "hknee_L",
+   "hhock_L",
+   0.351
+  ],
+  [
+   "fth_R",
+   "fel_R",
+   "fwr_R",
+   0.313
+  ],
+  [
+   "hth_R",
+   "hknee_R",
+   "hhock_R",
+   0.351
+  ]
+ ],
+ "arm_roots": [
+  "fth_L",
+  "fth_R"
+ ],
+ "mass": {
+  "hips": 0.0054,
+  "spine1": 0.0795,
+  "spine2": 0.0588,
+  "spine3": 0.051,
+  "chest": 0.0295,
+  "neck": 0.0231,
+  "neck2": 0.0359,
+  "head": 0.057,
+  "tail1": 0.0147,
+  "tail2": 0.012,
+  "tail3": 0.014,
+  "tail4": 0.0163,
+  "head_end": 0.0403,
+  "tail_end": 0.0023,
+  "scap_L": 0.0217,
+  "fth_L": 0.0414,
+  "fel_L": 0.0374,
+  "fwr_L": 0.0204,
+  "fpaw_L": 0.014,
+  "fpaw_end_L": 0.0073,
+  "hth_L": 0.0494,
+  "hknee_L": 0.0415,
+  "hhock_L": 0.0254,
+  "hpaw_L": 0.0147,
+  "hpaw_end_L": 0.007,
+  "scap_R": 0.0217,
+  "fth_R": 0.0414,
+  "fel_R": 0.0374,
+  "fwr_R": 0.0204,
+  "fpaw_R": 0.014,
+  "fpaw_end_R": 0.0073,
+  "hth_R": 0.0494,
+  "hknee_R": 0.0415,
+  "hhock_R": 0.0254,
+  "hpaw_R": 0.0147,
+  "hpaw_end_R": 0.007
+ },
+ "mass_by_part": {},
+ "hinge": [
+  "fel_L",
+  "fpaw_L",
+  "hknee_L",
+  "hhock_L",
+  "hpaw_L",
+  "fel_R",
+  "fpaw_R",
+  "hknee_R",
+  "hhock_R",
+  "hpaw_R"
+ ],
+ "dof_joints": 30
+}

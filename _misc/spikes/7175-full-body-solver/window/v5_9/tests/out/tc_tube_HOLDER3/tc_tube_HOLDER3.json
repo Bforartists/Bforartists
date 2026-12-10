@@ -1,0 +1,122 @@
+{
+ "kind": "tube",
+ "method": "HOLDER",
+ "tag": "tube_HOLDER3",
+ "build_s": 1.2,
+ "contacts": [
+  [
+   "t12.tip",
+   "loc",
+   15,
+   40,
+   "HOLDER"
+  ]
+ ],
+ "rebuild_ms": 71.8,
+ "rebuild_frames": 30,
+ "rebuild_report": {
+  "solve_ms_mean": 0.0,
+  "keys": 0,
+  "controls": 0,
+  "miss": {}
+ },
+ "rebuild_slices_ms": [
+  4.8
+ ],
+ "methods_now": [
+  [
+   "t12.tip",
+   "HOLDER"
+  ]
+ ],
+ "metrics": {
+  "tip": {
+   "hold_max_mm": 8.46,
+   "hold_mean_mm": 1.002,
+   "subframe_max_mm": 8.675,
+   "subframe_mean_mm": 1.232,
+   "step_around_start": [
+    29.9,
+    25.5,
+    22.4,
+    0.0,
+    0.0
+   ],
+   "step_around_end": [
+    3.6,
+    4.8,
+    22.4,
+    37.1,
+    50.5,
+    62.1,
+    71.9,
+    79.8
+   ]
+  },
+  "largest_jump_all_joints_mm": 99.1,
+  "jitter_max_second_diff_deg": 5.758,
+  "jitter_mean_second_diff_deg": 3.254,
+  "counts": {
+   "user": 844,
+   "generated": 240,
+   "contact": 2
+  }
+ },
+ "playback_identical_mm": 0.0,
+ "before": {
+  "tip": {
+   "hold_max_mm": 21.458,
+   "hold_mean_mm": 9.681,
+   "subframe_max_mm": 21.747,
+   "subframe_mean_mm": 11.735,
+   "step_around_start": [
+    29.9,
+    25.5,
+    22.4,
+    15.6,
+    6.0
+   ],
+   "step_around_end": [
+    4.2,
+    11.0,
+    22.4,
+    37.1,
+    50.5,
+    62.1,
+    71.9,
+    79.8
+   ]
+  },
+  "largest_jump_all_joints_mm": 99.1,
+  "jitter_max_second_diff_deg": 5.758,
+  "jitter_mean_second_diff_deg": 3.254,
+  "counts": {
+   "user": 1080,
+   "generated": 0,
+   "contact": 0
+  }
+ },
+ "dirA": {
+  "refresh_ms": 76.2,
+  "solved": 30,
+  "max_slice_ms": 4.8,
+  "hold_max_mm": 103.424,
+  "msgs": [],
+  "playback_identical_mm": 0.0
+ },
+ "dirB": {
+  "refresh_ms": 98.9,
+  "solved": 30,
+  "max_slice_ms": 5.1,
+  "hold_max_mm": 86.007,
+  "playback_identical_mm": 0.0
+ },
+ "solve_ms_per_frame": 0.0,
+ "final_counts": {
+  "user": 964,
+  "generated": 240,
+  "contact": 2
+ },
+ "scan_ms": 7.4,
+ "n_fcurves": 122
+}

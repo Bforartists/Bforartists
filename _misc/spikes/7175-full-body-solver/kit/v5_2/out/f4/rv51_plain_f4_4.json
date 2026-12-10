@@ -1,0 +1,1592 @@
+{
+ "kind": "plain",
+ "K": 1.0,
+ "height_m": 1.8539999276399612,
+ "code": "<work>/kit/v5_2/code",
+ "V51_env": "(unset)",
+ "puppet_sha": "4e87e0521aa66481",
+ "feel": [
+  {
+   "case": "knee | 1 pin other foot",
+   "dragged": "LeftLeg",
+   "pins": [
+    "footR"
+   ],
+   "path": "erratic",
+   "return_err": [
+    {
+     "i": 20,
+     "j": 199,
+     "rig_mm": 0.793,
+     "solver_mm": 0.793
+    },
+    {
+     "i": 20,
+     "j": 299,
+     "rig_mm": 0.611,
+     "solver_mm": 0.611
+    },
+    {
+     "i": 20,
+     "j": 399,
+     "rig_mm": 0.71,
+     "solver_mm": 0.71
+    }
+   ],
+   "release_jump_joints_mm": 0.0,
+   "moves": 400,
+   "mouse": {
+    "median": 4.817,
+    "p95": 19.124,
+    "max": 395.042,
+    "n": 400
+   },
+   "ratio_moving": {
+    "median": 0.989,
+    "p95": 2.019,
+    "max": 31.288,
+    "n": 400
+   },
+   "ratio_small_steps": {
+    "median": 0.991,
+    "p95": 2.029,
+    "max": 31.288,
+    "n": 299
+   },
+   "jump_mm": {
+    "median": 5.51,
+    "p95": 26.812,
+    "max": 407.605,
+    "n": 400
+   },
+   "deg_small_steps": {
+    "median": 0.519,
+    "p95": 1.978,
+    "max": 7.042,
+    "n": 299
+   },
+   "deg_all": {
+    "median": 0.767,
+    "p95": 4.735,
+    "max": 76.536,
+    "n": 400
+   },
+   "still_change_mm": null,
+   "slip_mm": {
+    "median": 0.006,
+    "p95": 0.105,
+    "max": 0.192,
+    "n": 400
+   },
+   "rig_vs_solver_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 400
+   },
+   "step_ms": {
+    "median": 12.59,
+    "p95": 36.444,
+    "max": 363.379,
+    "n": 400
+   },
+   "rounds": {
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0,
+    "n": 400
+   },
+   "miss_mm": {
+    "median": 8.425,
+    "p95": 27.789,
+    "max": 35.65,
+    "n": 400
+   },
+   "pops": [
+    {
+     "move": 72,
+     "seg": "walk",
+     "mouse_mm": 2.256,
+     "jump_mm": 13.01,
+     "joint": "mixamorig:LeftUpLeg",
+     "deg": 2.15,
+     "deg_joint": "mixamorig:LeftUpLeg",
+     "stage": 4,
+     "part": [
+      1.0
+     ],
+     "miss_mm": 34.7
+    },
+    {
+     "move": 73,
+     "seg": "walk",
+     "mouse_mm": 3.175,
+     "jump_mm": 17.56,
+     "joint": "mixamorig:LeftUpLeg",
+     "deg": 3.14,
+     "deg_joint": "mixamorig:LeftUpLeg",
+     "stage": 4,
+     "part": [
+      1.0
+     ],
+     "miss_mm": 35.0
+    },
+    {
+     "move": 76,
+     "seg": "walk",
+     "mouse_mm": 1.227,
+     "jump_mm": 38.39,
+     "joint": "mixamorig:LeftUpLeg",
+     "deg": 7.04,
+     "deg_joint": "mixamorig:LeftUpLeg",
+     "stage": 4,
+     "part": [
+      1.0
+     ],
+     "miss_mm": 35.7
+    },
+    {
+     "move": 77,
+     "seg": "walk",
+     "mouse_mm": 1.861,
+     "jump_mm": 14.09,
+     "joint": "mixamorig:LeftUpLeg",
+     "deg": 2.62,
+     "deg_joint": "mixamorig:LeftUpLeg",
+     "stage": 4,
+     "part": [
+      1.0
+     ],
+     "miss_mm": 35.6
+    }
+   ],
+   "n_pops": 4,
+   "by_segment": {
+    "back": {
+     "n": 45,
+     "ratio_max": 1.81,
+     "jump_max": 20.22,
+     "deg_max": 2.8,
+     "ms_max": 16.9
+    },
+    "jump": {
+     "n": 13,
+     "ratio_max": 1.55,
+     "jump_max": 407.61,
+     "deg_max": 76.54,
+     "ms_max": 363.4
+    },
+    "reverse": {
+     "n": 21,
+     "ratio_max": 1.49,
+     "jump_max": 18.66,
+     "deg_max": 4.31,
+     "ms_max": 28.4
+    },
+    "walk": {
+     "n": 321,
+     "ratio_max": 31.29,
+     "jump_max": 38.39,
+     "deg_max": 8.25,
+     "ms_max": 60.6
+    }
+   }
+  },
+  {
+   "case": "knee | 1 pin other foot",
+   "dragged": "LeftLeg",
+   "pins": [
+    "footR"
+   ],
+   "path": "flick",
+   "return_err": [
+    {
+     "i": 9,
+     "j": 17,
+     "rig_mm": 0.635,
+     "solver_mm": 0.635
+    },
+    {
+     "i": 9,
+     "j": 27,
+     "rig_mm": 0.473,
+     "solver_mm": 0.473
+    }
+   ],
+   "release_jump_joints_mm": 0.0,
+   "moves": 28,
+   "mouse": {
+    "median": 3.0,
+    "p95": 100.0,
+    "max": 100.0,
+    "n": 28
+   },
+   "ratio_moving": {
+    "median": 1.0,
+    "p95": 1.333,
+    "max": 2.827,
+    "n": 18
+   },
+   "ratio_small_steps": {
+    "median": 0.864,
+    "p95": 2.036,
+    "max": 2.827,
+    "n": 10
+   },
+   "jump_mm": {
+    "median": 2.565,
+    "p95": 104.3,
+    "max": 105.473,
+    "n": 28
+   },
+   "deg_small_steps": {
+    "median": 0.231,
+    "p95": 0.623,
+    "max": 1.168,
+    "n": 20
+   },
+   "deg_all": {
+    "median": 0.477,
+    "p95": 22.602,
+    "max": 25.158,
+    "n": 28
+   },
+   "still_change_mm": {
+    "median": 0.0,
+    "p95": 0.09,
+    "max": 0.164,
+    "n": 10
+   },
+   "slip_mm": {
+    "median": 0.042,
+    "p95": 0.07,
+    "max": 0.082,
+    "n": 28
+   },
+   "rig_vs_solver_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 28
+   },
+   "step_ms": {
+    "median": 10.049,
+    "p95": 74.662,
+    "max": 85.037,
+    "n": 28
+   },
+   "rounds": {
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0,
+    "n": 28
+   },
+   "miss_mm": {
+    "median": 8.846,
+    "p95": 17.71,
+    "max": 18.887,
+    "n": 28
+   },
+   "pops": [],
+   "n_pops": 0,
+   "by_segment": {
+    "flick back": {
+     "n": 4,
+     "ratio_max": 1.05,
+     "jump_max": 105.45,
+     "deg_max": 25.16,
+     "ms_max": 74.2
+    },
+    "flick out": {
+     "n": 4,
+     "ratio_max": 1.05,
+     "jump_max": 105.47,
+     "deg_max": 25.15,
+     "ms_max": 85.0
+    },
+    "hold": {
+     "n": 10,
+     "ratio_max": null,
+     "jump_max": 0.16,
+     "deg_max": 0.05,
+     "ms_max": 6.5
+    },
+    "slow": {
+     "n": 10,
+     "ratio_max": 2.83,
+     "jump_max": 8.48,
+     "deg_max": 1.17,
+     "ms_max": 16.7
+    }
+   }
+  },
+  {
+   "case": "knee | 1 pin other foot",
+   "dragged": "LeftLeg",
+   "pins": [
+    "footR"
+   ],
+   "path": "jumps",
+   "return_err": [
+    {
+     "i": 0,
+     "j": 6,
+     "rig_mm": 1.091,
+     "solver_mm": 1.091
+    },
+    {
+     "i": 0,
+     "j": 12,
+     "rig_mm": 0.419,
+     "solver_mm": 0.419
+    },
+    {
+     "i": 0,
+     "j": 18,
+     "rig_mm": 0.664,
+     "solver_mm": 0.664
+    },
+    {
+     "i": 0,
+     "j": 24,
+     "rig_mm": 0.448,
+     "solver_mm": 0.448
+    }
+   ],
+   "release_jump_joints_mm": 0.0,
+   "moves": 25,
+   "mouse": {
+    "median": 271.208,
+    "p95": 398.242,
+    "max": 491.366,
+    "n": 25
+   },
+   "ratio_moving": {
+    "median": 0.976,
+    "p95": 1.059,
+    "max": 1.456,
+    "n": 25
+   },
+   "ratio_small_steps": null,
+   "jump_mm": {
+    "median": 275.705,
+    "p95": 388.717,
+    "max": 488.732,
+    "n": 25
+   },
+   "deg_small_steps": null,
+   "deg_all": {
+    "median": 36.104,
+    "p95": 58.416,
+    "max": 61.481,
+    "n": 25
+   },
+   "still_change_mm": null,
+   "slip_mm": {
+    "median": 0.006,
+    "p95": 0.061,
+    "max": 0.075,
+    "n": 25
+   },
+   "rig_vs_solver_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 25
+   },
+   "step_ms": {
+    "median": 151.097,
+    "p95": 316.479,
+    "max": 336.05,
+    "n": 25
+   },
+   "rounds": {
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0,
+    "n": 25
+   },
+   "miss_mm": {
+    "median": 9.22,
+    "p95": 21.622,
+    "max": 22.687,
+    "n": 25
+   },
+   "pops": [],
+   "n_pops": 0,
+   "by_segment": {
+    "jump": {
+     "n": 20,
+     "ratio_max": 1.46,
+     "jump_max": 390.02,
+     "deg_max": 55.3,
+     "ms_max": 336.1
+    },
+    "jump back": {
+     "n": 4,
+     "ratio_max": 1.03,
+     "jump_max": 488.73,
+     "deg_max": 61.48,
+     "ms_max": 276.5
+    },
+    "start": {
+     "n": 1,
+     "ratio_max": 0.94,
+     "jump_max": 18.85,
+     "deg_max": 2.86,
+     "ms_max": 23.2
+    }
+   }
+  },
+  {
+   "case": "knee | 1 pin other foot",
+   "dragged": "LeftLeg",
+   "pins": [
+    "footR"
+   ],
+   "path": "slow",
+   "return_err": [
+    {
+     "i": 0,
+     "j": 528,
+     "rig_mm": 0.0,
+     "solver_mm": 0.0
+    }
+   ],
+   "release_jump_joints_mm": 0.0,
+   "moves": 529,
+   "mouse": {
+    "median": 0.2,
+    "p95": 0.2,
+    "max": 0.2,
+    "n": 529
+   },
+   "ratio_moving": {
+    "median": 0.885,
+    "p95": 1.071,
+    "max": 9.517,
+    "n": 499
+   },
+   "ratio_small_steps": {
+    "median": 0.885,
+    "p95": 1.071,
+    "max": 9.517,
+    "n": 499
+   },
+   "jump_mm": {
+    "median": 0.176,
+    "p95": 0.212,
+    "max": 1.903,
+    "n": 529
+   },
+   "deg_small_steps": {
+    "median": 0.038,
+    "p95": 0.05,
+    "max": 0.262,
+    "n": 529
+   },
+   "deg_all": {
+    "median": 0.038,
+    "p95": 0.05,
+    "max": 0.262,
+    "n": 529
+   },
+   "still_change_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 30
+   },
+   "slip_mm": {
+    "median": 0.037,
+    "p95": 0.064,
+    "max": 0.064,
+    "n": 529
+   },
+   "rig_vs_solver_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 529
+   },
+   "step_ms": {
+    "median": 8.567,
+    "p95": 10.662,
+    "max": 11.121,
+    "n": 529
+   },
+   "rounds": {
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0,
+    "n": 529
+   },
+   "miss_mm": {
+    "median": 7.906,
+    "p95": 13.558,
+    "max": 13.558,
+    "n": 529
+   },
+   "pops": [],
+   "n_pops": 0,
+   "by_segment": {
+    "creep back": {
+     "n": 249,
+     "ratio_max": 9.52,
+     "jump_max": 1.9,
+     "deg_max": 0.26,
+     "ms_max": 11.0
+    },
+    "creep out": {
+     "n": 250,
+     "ratio_max": 9.27,
+     "jump_max": 1.85,
+     "deg_max": 0.26,
+     "ms_max": 11.1
+    },
+    "hold": {
+     "n": 30,
+     "ratio_max": null,
+     "jump_max": 0.0,
+     "deg_max": 0.0,
+     "ms_max": 0.0
+    }
+   },
+   "creep_second_diff_mm": {
+    "median": 0.001,
+    "p95": 0.087,
+    "max": 1.786,
+    "n": 248
+   },
+   "hold_spread_mm": 0.0
+  },
+  {
+   "case": "hips | 2 pins feet",
+   "dragged": "Hips",
+   "pins": [
+    "footL",
+    "footR"
+   ],
+   "path": "erratic",
+   "return_err": [
+    {
+     "i": 20,
+     "j": 199,
+     "rig_mm": 0.022,
+     "solver_mm": 0.022
+    },
+    {
+     "i": 20,
+     "j": 299,
+     "rig_mm": 0.006,
+     "solver_mm": 0.006
+    },
+    {
+     "i": 20,
+     "j": 399,
+     "rig_mm": 0.006,
+     "solver_mm": 0.006
+    }
+   ],
+   "release_jump_joints_mm": 0.0,
+   "moves": 400,
+   "mouse": {
+    "median": 4.776,
+    "p95": 25.207,
+    "max": 335.235,
+    "n": 400
+   },
+   "ratio_moving": {
+    "median": 1.0,
+    "p95": 1.712,
+    "max": 4.056,
+    "n": 400
+   },
+   "ratio_small_steps": {
+    "median": 1.0,
+    "p95": 1.75,
+    "max": 4.056,
+    "n": 327
+   },
+   "jump_mm": {
+    "median": 5.329,
+    "p95": 30.388,
+    "max": 298.645,
+    "n": 400
+   },
+   "deg_small_steps": {
+    "median": 0.507,
+    "p95": 1.374,
+    "max": 4.064,
+    "n": 327
+   },
+   "deg_all": {
+    "median": 0.594,
+    "p95": 4.089,
+    "max": 46.537,
+    "n": 400
+   },
+   "still_change_mm": null,
+   "slip_mm": {
+    "median": 0.006,
+    "p95": 0.009,
+    "max": 0.793,
+    "n": 400
+   },
+   "rig_vs_solver_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 400
+   },
+   "step_ms": {
+    "median": 15.454,
+    "p95": 40.247,
+    "max": 416.829,
+    "n": 400
+   },
+   "rounds": {
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0,
+    "n": 400
+   },
+   "miss_mm": {
+    "median": 2.429,
+    "p95": 3.683,
+    "max": 260.176,
+    "n": 400
+   },
+   "pops": [
+    {
+     "move": 5,
+     "seg": "walk",
+     "mouse_mm": 7.272,
+     "jump_mm": 29.49,
+     "joint": "mixamorig:RightLeg",
+     "deg": 4.06,
+     "deg_joint": "mixamorig:RightLeg",
+     "stage": 4,
+     "part": [
+      0.077
+     ],
+     "miss_mm": 1.9
+    }
+   ],
+   "n_pops": 1,
+   "by_segment": {
+    "back": {
+     "n": 45,
+     "ratio_max": 1.14,
+     "jump_max": 23.95,
+     "deg_max": 3.31,
+     "ms_max": 36.6
+    },
+    "jump": {
+     "n": 15,
+     "ratio_max": 1.17,
+     "jump_max": 298.64,
+     "deg_max": 46.54,
+     "ms_max": 416.8
+    },
+    "reverse": {
+     "n": 34,
+     "ratio_max": 2.12,
+     "jump_max": 32.31,
+     "deg_max": 5.08,
+     "ms_max": 53.9
+    },
+    "walk": {
+     "n": 306,
+     "ratio_max": 4.06,
+     "jump_max": 50.01,
+     "deg_max": 6.96,
+     "ms_max": 54.2
+    }
+   }
+  },
+  {
+   "case": "hips | 2 pins feet",
+   "dragged": "Hips",
+   "pins": [
+    "footL",
+    "footR"
+   ],
+   "path": "flick",
+   "return_err": [
+    {
+     "i": 9,
+     "j": 17,
+     "rig_mm": 0.036,
+     "solver_mm": 0.036
+    },
+    {
+     "i": 9,
+     "j": 27,
+     "rig_mm": 0.036,
+     "solver_mm": 0.036
+    }
+   ],
+   "release_jump_joints_mm": 0.0,
+   "moves": 28,
+   "mouse": {
+    "median": 3.0,
+    "p95": 100.0,
+    "max": 100.0,
+    "n": 28
+   },
+   "ratio_moving": {
+    "median": 2.136,
+    "p95": 4.252,
+    "max": 4.422,
+    "n": 18
+   },
+   "ratio_small_steps": {
+    "median": 2.773,
+    "p95": 4.332,
+    "max": 4.422,
+    "n": 10
+   },
+   "jump_mm": {
+    "median": 7.667,
+    "p95": 130.093,
+    "max": 142.53,
+    "n": 28
+   },
+   "deg_small_steps": {
+    "median": 0.431,
+    "p95": 1.749,
+    "max": 1.827,
+    "n": 20
+   },
+   "deg_all": {
+    "median": 1.056,
+    "p95": 17.998,
+    "max": 19.73,
+    "n": 28
+   },
+   "still_change_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 10
+   },
+   "slip_mm": {
+    "median": 0.006,
+    "p95": 0.006,
+    "max": 0.006,
+    "n": 28
+   },
+   "rig_vs_solver_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 28
+   },
+   "step_ms": {
+    "median": 19.136,
+    "p95": 122.056,
+    "max": 154.61,
+    "n": 28
+   },
+   "rounds": {
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0,
+    "n": 28
+   },
+   "miss_mm": {
+    "median": 2.213,
+    "p95": 2.606,
+    "max": 2.608,
+    "n": 28
+   },
+   "pops": [],
+   "n_pops": 0,
+   "by_segment": {
+    "flick back": {
+     "n": 4,
+     "ratio_max": 1.43,
+     "jump_max": 142.52,
+     "deg_max": 19.73,
+     "ms_max": 154.6
+    },
+    "flick out": {
+     "n": 4,
+     "ratio_max": 1.43,
+     "jump_max": 142.53,
+     "deg_max": 19.73,
+     "ms_max": 131.7
+    },
+    "hold": {
+     "n": 10,
+     "ratio_max": null,
+     "jump_max": 0.0,
+     "deg_max": 0.0,
+     "ms_max": 6.0
+    },
+    "slow": {
+     "n": 10,
+     "ratio_max": 4.42,
+     "jump_max": 13.27,
+     "deg_max": 1.83,
+     "ms_max": 31.1
+    }
+   }
+  },
+  {
+   "case": "hips | 2 pins feet",
+   "dragged": "Hips",
+   "pins": [
+    "footL",
+    "footR"
+   ],
+   "path": "jumps",
+   "return_err": [
+    {
+     "i": 0,
+     "j": 6,
+     "rig_mm": 0.01,
+     "solver_mm": 0.01
+    },
+    {
+     "i": 0,
+     "j": 12,
+     "rig_mm": 0.031,
+     "solver_mm": 0.031
+    },
+    {
+     "i": 0,
+     "j": 18,
+     "rig_mm": 0.011,
+     "solver_mm": 0.011
+    },
+    {
+     "i": 0,
+     "j": 24,
+     "rig_mm": 0.011,
+     "solver_mm": 0.011
+    }
+   ],
+   "release_jump_joints_mm": 0.0,
+   "moves": 25,
+   "mouse": {
+    "median": 248.987,
+    "p95": 424.448,
+    "max": 739.997,
+    "n": 25
+   },
+   "ratio_moving": {
+    "median": 0.722,
+    "p95": 1.085,
+    "max": 3.403,
+    "n": 25
+   },
+   "ratio_small_steps": null,
+   "jump_mm": {
+    "median": 185.287,
+    "p95": 295.86,
+    "max": 310.622,
+    "n": 25
+   },
+   "deg_small_steps": null,
+   "deg_all": {
+    "median": 16.712,
+    "p95": 36.663,
+    "max": 40.823,
+    "n": 25
+   },
+   "still_change_mm": null,
+   "slip_mm": {
+    "median": 0.191,
+    "p95": 0.472,
+    "max": 0.506,
+    "n": 25
+   },
+   "rig_vs_solver_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 25
+   },
+   "step_ms": {
+    "median": 267.281,
+    "p95": 553.154,
+    "max": 826.92,
+    "n": 25
+   },
+   "rounds": {
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0,
+    "n": 25
+   },
+   "miss_mm": {
+    "median": 58.057,
+    "p95": 421.114,
+    "max": 601.92,
+    "n": 25
+   },
+   "pops": [],
+   "n_pops": 0,
+   "by_segment": {
+    "jump": {
+     "n": 20,
+     "ratio_max": 1.11,
+     "jump_max": 297.38,
+     "deg_max": 40.82,
+     "ms_max": 566.2
+    },
+    "jump back": {
+     "n": 4,
+     "ratio_max": 0.61,
+     "jump_max": 310.62,
+     "deg_max": 29.65,
+     "ms_max": 826.9
+    },
+    "start": {
+     "n": 1,
+     "ratio_max": 3.4,
+     "jump_max": 68.06,
+     "deg_max": 9.39,
+     "ms_max": 39.0
+    }
+   }
+  },
+  {
+   "case": "hips | 2 pins feet",
+   "dragged": "Hips",
+   "pins": [
+    "footL",
+    "footR"
+   ],
+   "path": "slow",
+   "return_err": [
+    {
+     "i": 0,
+     "j": 528,
+     "rig_mm": 0.311,
+     "solver_mm": 0.311
+    }
+   ],
+   "release_jump_joints_mm": 0.0,
+   "moves": 529,
+   "mouse": {
+    "median": 0.2,
+    "p95": 0.2,
+    "max": 0.2,
+    "n": 529
+   },
+   "ratio_moving": {
+    "median": 2.202,
+    "p95": 4.43,
+    "max": 4.59,
+    "n": 499
+   },
+   "ratio_small_steps": {
+    "median": 2.202,
+    "p95": 4.43,
+    "max": 4.59,
+    "n": 499
+   },
+   "jump_mm": {
+    "median": 0.43,
+    "p95": 0.884,
+    "max": 0.918,
+    "n": 529
+   },
+   "deg_small_steps": {
+    "median": 0.059,
+    "p95": 0.122,
+    "max": 0.126,
+    "n": 529
+   },
+   "deg_all": {
+    "median": 0.059,
+    "p95": 0.122,
+    "max": 0.126,
+    "n": 529
+   },
+   "still_change_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 30
+   },
+   "slip_mm": {
+    "median": 0.005,
+    "p95": 0.006,
+    "max": 0.006,
+    "n": 529
+   },
+   "rig_vs_solver_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 529
+   },
+   "step_ms": {
+    "median": 10.804,
+    "p95": 15.516,
+    "max": 16.733,
+    "n": 529
+   },
+   "rounds": {
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0,
+    "n": 529
+   },
+   "miss_mm": {
+    "median": 2.181,
+    "p95": 2.344,
+    "max": 2.344,
+    "n": 529
+   },
+   "pops": [],
+   "n_pops": 0,
+   "by_segment": {
+    "creep back": {
+     "n": 249,
+     "ratio_max": 4.55,
+     "jump_max": 0.91,
+     "deg_max": 0.13,
+     "ms_max": 16.7
+    },
+    "creep out": {
+     "n": 250,
+     "ratio_max": 4.59,
+     "jump_max": 0.92,
+     "deg_max": 0.13,
+     "ms_max": 16.4
+    },
+    "hold": {
+     "n": 30,
+     "ratio_max": null,
+     "jump_max": 0.0,
+     "deg_max": 0.0,
+     "ms_max": 0.0
+    }
+   },
+   "creep_second_diff_mm": {
+    "median": 0.002,
+    "p95": 0.009,
+    "max": 0.113,
+    "n": 248
+   },
+   "hold_spread_mm": 0.0
+  },
+  {
+   "case": "hips | 4 pins hands+feet",
+   "dragged": "Hips",
+   "pins": [
+    "handL",
+    "handR",
+    "footL",
+    "footR"
+   ],
+   "path": "erratic",
+   "return_err": [
+    {
+     "i": 20,
+     "j": 199,
+     "rig_mm": 0.237,
+     "solver_mm": 0.237
+    },
+    {
+     "i": 20,
+     "j": 299,
+     "rig_mm": 0.401,
+     "solver_mm": 0.401
+    },
+    {
+     "i": 20,
+     "j": 399,
+     "rig_mm": 0.528,
+     "solver_mm": 0.528
+    }
+   ],
+   "release_jump_joints_mm": 0.0,
+   "moves": 400,
+   "mouse": {
+    "median": 4.644,
+    "p95": 22.583,
+    "max": 331.189,
+    "n": 400
+   },
+   "ratio_moving": {
+    "median": 0.986,
+    "p95": 2.581,
+    "max": 4.952,
+    "n": 400
+   },
+   "ratio_small_steps": {
+    "median": 1.003,
+    "p95": 2.675,
+    "max": 4.952,
+    "n": 300
+   },
+   "jump_mm": {
+    "median": 4.234,
+    "p95": 31.357,
+    "max": 338.692,
+    "n": 400
+   },
+   "deg_small_steps": {
+    "median": 0.44,
+    "p95": 1.652,
+    "max": 3.578,
+    "n": 300
+   },
+   "deg_all": {
+    "median": 0.608,
+    "p95": 4.605,
+    "max": 58.143,
+    "n": 400
+   },
+   "still_change_mm": null,
+   "slip_mm": {
+    "median": 0.074,
+    "p95": 2.307,
+    "max": 2.456,
+    "n": 400
+   },
+   "rig_vs_solver_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 400
+   },
+   "step_ms": {
+    "median": 29.324,
+    "p95": 82.749,
+    "max": 541.046,
+    "n": 400
+   },
+   "rounds": {
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0,
+    "n": 400
+   },
+   "miss_mm": {
+    "median": 18.912,
+    "p95": 161.74,
+    "max": 188.412,
+    "n": 400
+   },
+   "pops": [],
+   "n_pops": 0,
+   "by_segment": {
+    "back": {
+     "n": 45,
+     "ratio_max": 3.33,
+     "jump_max": 44.7,
+     "deg_max": 6.16,
+     "ms_max": 119.3
+    },
+    "jump": {
+     "n": 13,
+     "ratio_max": 1.16,
+     "jump_max": 338.69,
+     "deg_max": 58.14,
+     "ms_max": 541.0
+    },
+    "reverse": {
+     "n": 36,
+     "ratio_max": 2.71,
+     "jump_max": 31.06,
+     "deg_max": 4.14,
+     "ms_max": 85.3
+    },
+    "walk": {
+     "n": 306,
+     "ratio_max": 4.95,
+     "jump_max": 67.99,
+     "deg_max": 9.38,
+     "ms_max": 106.1
+    }
+   }
+  },
+  {
+   "case": "hips | 4 pins hands+feet",
+   "dragged": "Hips",
+   "pins": [
+    "handL",
+    "handR",
+    "footL",
+    "footR"
+   ],
+   "path": "flick",
+   "return_err": [
+    {
+     "i": 9,
+     "j": 17,
+     "rig_mm": 0.27,
+     "solver_mm": 0.27
+    },
+    {
+     "i": 9,
+     "j": 27,
+     "rig_mm": 0.27,
+     "solver_mm": 0.27
+    }
+   ],
+   "release_jump_joints_mm": 0.0,
+   "moves": 28,
+   "mouse": {
+    "median": 3.0,
+    "p95": 100.0,
+    "max": 100.0,
+    "n": 28
+   },
+   "ratio_moving": {
+    "median": 2.029,
+    "p95": 4.438,
+    "max": 4.67,
+    "n": 18
+   },
+   "ratio_small_steps": {
+    "median": 2.714,
+    "p95": 4.547,
+    "max": 4.67,
+    "n": 10
+   },
+   "jump_mm": {
+    "median": 6.267,
+    "p95": 88.848,
+    "max": 119.991,
+    "n": 28
+   },
+   "deg_small_steps": {
+    "median": 0.408,
+    "p95": 1.823,
+    "max": 1.93,
+    "n": 20
+   },
+   "deg_all": {
+    "median": 0.801,
+    "p95": 12.168,
+    "max": 16.947,
+    "n": 28
+   },
+   "still_change_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 10
+   },
+   "slip_mm": {
+    "median": 0.006,
+    "p95": 2.336,
+    "max": 2.349,
+    "n": 28
+   },
+   "rig_vs_solver_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 28
+   },
+   "step_ms": {
+    "median": 20.681,
+    "p95": 167.621,
+    "max": 206.574,
+    "n": 28
+   },
+   "rounds": {
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0,
+    "n": 28
+   },
+   "miss_mm": {
+    "median": 2.421,
+    "p95": 191.889,
+    "max": 291.861,
+    "n": 28
+   },
+   "pops": [],
+   "n_pops": 0,
+   "by_segment": {
+    "flick back": {
+     "n": 4,
+     "ratio_max": 1.2,
+     "jump_max": 119.99,
+     "deg_max": 16.95,
+     "ms_max": 206.6
+    },
+    "flick out": {
+     "n": 4,
+     "ratio_max": 1.2,
+     "jump_max": 119.94,
+     "deg_max": 16.84,
+     "ms_max": 168.4
+    },
+    "hold": {
+     "n": 10,
+     "ratio_max": null,
+     "jump_max": 0.0,
+     "deg_max": 0.0,
+     "ms_max": 0.0
+    },
+    "slow": {
+     "n": 10,
+     "ratio_max": 4.67,
+     "jump_max": 14.01,
+     "deg_max": 1.93,
+     "ms_max": 36.0
+    }
+   }
+  },
+  {
+   "case": "hips | 4 pins hands+feet",
+   "dragged": "Hips",
+   "pins": [
+    "handL",
+    "handR",
+    "footL",
+    "footR"
+   ],
+   "path": "jumps",
+   "return_err": [
+    {
+     "i": 0,
+     "j": 6,
+     "rig_mm": 0.399,
+     "solver_mm": 0.399
+    },
+    {
+     "i": 0,
+     "j": 12,
+     "rig_mm": 0.443,
+     "solver_mm": 0.443
+    },
+    {
+     "i": 0,
+     "j": 18,
+     "rig_mm": 0.499,
+     "solver_mm": 0.499
+    },
+    {
+     "i": 0,
+     "j": 24,
+     "rig_mm": 0.422,
+     "solver_mm": 0.422
+    }
+   ],
+   "release_jump_joints_mm": 0.0,
+   "moves": 25,
+   "mouse": {
+    "median": 261.9,
+    "p95": 395.028,
+    "max": 546.917,
+    "n": 25
+   },
+   "ratio_moving": {
+    "median": 0.775,
+    "p95": 1.137,
+    "max": 3.447,
+    "n": 25
+   },
+   "ratio_small_steps": null,
+   "jump_mm": {
+    "median": 219.951,
+    "p95": 293.463,
+    "max": 342.309,
+    "n": 25
+   },
+   "deg_small_steps": null,
+   "deg_all": {
+    "median": 32.652,
+    "p95": 49.622,
+    "max": 51.42,
+    "n": 25
+   },
+   "still_change_mm": null,
+   "slip_mm": {
+    "median": 0.281,
+    "p95": 1.97,
+    "max": 2.302,
+    "n": 25
+   },
+   "rig_vs_solver_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 25
+   },
+   "step_ms": {
+    "median": 409.791,
+    "p95": 868.991,
+    "max": 888.428,
+    "n": 25
+   },
+   "rounds": {
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0,
+    "n": 25
+   },
+   "miss_mm": {
+    "median": 70.331,
+    "p95": 248.066,
+    "max": 306.792,
+    "n": 25
+   },
+   "pops": [],
+   "n_pops": 0,
+   "by_segment": {
+    "jump": {
+     "n": 20,
+     "ratio_max": 1.14,
+     "jump_max": 342.31,
+     "deg_max": 51.42,
+     "ms_max": 888.4
+    },
+    "jump back": {
+     "n": 4,
+     "ratio_max": 0.72,
+     "jump_max": 260.27,
+     "deg_max": 38.33,
+     "ms_max": 805.6
+    },
+    "start": {
+     "n": 1,
+     "ratio_max": 3.45,
+     "jump_max": 68.94,
+     "deg_max": 9.51,
+     "ms_max": 40.8
+    }
+   }
+  },
+  {
+   "case": "hips | 4 pins hands+feet",
+   "dragged": "Hips",
+   "pins": [
+    "handL",
+    "handR",
+    "footL",
+    "footR"
+   ],
+   "path": "slow",
+   "return_err": [
+    {
+     "i": 0,
+     "j": 528,
+     "rig_mm": 0.348,
+     "solver_mm": 0.348
+    }
+   ],
+   "release_jump_joints_mm": 0.0,
+   "moves": 529,
+   "mouse": {
+    "median": 0.2,
+    "p95": 0.2,
+    "max": 0.2,
+    "n": 529
+   },
+   "ratio_moving": {
+    "median": 2.102,
+    "p95": 4.684,
+    "max": 4.886,
+    "n": 499
+   },
+   "ratio_small_steps": {
+    "median": 2.102,
+    "p95": 4.684,
+    "max": 4.886,
+    "n": 499
+   },
+   "jump_mm": {
+    "median": 0.409,
+    "p95": 0.929,
+    "max": 0.977,
+    "n": 529
+   },
+   "deg_small_steps": {
+    "median": 0.056,
+    "p95": 0.128,
+    "max": 0.135,
+    "n": 529
+   },
+   "deg_all": {
+    "median": 0.056,
+    "p95": 0.128,
+    "max": 0.135,
+    "n": 529
+   },
+   "still_change_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 30
+   },
+   "slip_mm": {
+    "median": 0.006,
+    "p95": 0.006,
+    "max": 0.006,
+    "n": 529
+   },
+   "rig_vs_solver_mm": {
+    "median": 0.0,
+    "p95": 0.0,
+    "max": 0.0,
+    "n": 529
+   },
+   "step_ms": {
+    "median": 11.086,
+    "p95": 20.213,
+    "max": 47.666,
+    "n": 529
+   },
+   "rounds": {
+    "median": 1.0,
+    "p95": 1.0,
+    "max": 1.0,
+    "n": 529
+   },
+   "miss_mm": {
+    "median": 2.375,
+    "p95": 2.622,
+    "max": 2.622,
+    "n": 529
+   },
+   "pops": [],
+   "n_pops": 0,
+   "by_segment": {
+    "creep back": {
+     "n": 249,
+     "ratio_max": 4.84,
+     "jump_max": 0.97,
+     "deg_max": 0.13,
+     "ms_max": 47.7
+    },
+    "creep out": {
+     "n": 250,
+     "ratio_max": 4.89,
+     "jump_max": 0.98,
+     "deg_max": 0.13,
+     "ms_max": 43.9
+    },
+    "hold": {
+     "n": 30,
+     "ratio_max": null,
+     "jump_max": 0.0,
+     "deg_max": 0.0,
+     "ms_max": 0.1
+    }
+   },
+   "creep_second_diff_mm": {
+    "median": 0.003,
+    "p95": 0.011,
+    "max": 0.093,
+    "n": 248
+   },
+   "hold_spread_mm": 0.0
+  }
+ ],
+ "seconds": {
+  "feel": 76.5
+ }
+}

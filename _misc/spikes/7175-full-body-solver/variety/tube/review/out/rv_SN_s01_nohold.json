@@ -1,0 +1,109 @@
+{
+ "subject": "SN",
+ "map": "SN",
+ "solver_section": {},
+ "skw": {
+  "hold_dragged": false
+ },
+ "env": null,
+ "code": "<work>/kit/v5_3/code",
+ "tests": {
+  "s01": [
+   {
+    "dragged": "jaw_up",
+    "skw": {
+     "hold_dragged": false
+    },
+    "pops": 13,
+    "pops_in_reach": 13,
+    "pop_max": 264.2,
+    "pop_max_deg": 44.9,
+    "miss": 2.61,
+    "shown_vs_exact": {
+     "median": 0.264,
+     "p95": 66.384,
+     "max": 314.326,
+     "n": 613
+    },
+    "worst": [
+     {
+      "frame": 242,
+      "kind": "step",
+      "mm": 264.2,
+      "joint": "s13",
+      "deg": 44.9,
+      "deg_joint": "jaw_low",
+      "mouse": 14.13,
+      "miss": 6.7,
+      "solver_frame_moves": {
+       "s13": 264.2,
+       "s14": 255.4,
+       "s12": 243.4,
+       "s15": 207.0
+      },
+      "vs_exact": 253.2,
+      "pending": false
+     },
+     {
+      "frame": 241,
+      "kind": "step",
+      "mm": 207.5,
+      "joint": "s13",
+      "deg": 34.2,
+      "deg_joint": "jaw_low",
+      "mouse": 13.71,
+      "miss": 6.8,
+      "solver_frame_moves": {
+       "s13": 207.5,
+       "s14": 200.7,
+       "s12": 191.1,
+       "s15": 163.0
+      },
+      "vs_exact": 314.3,
+      "pending": false
+     },
+     {
+      "frame": 243,
+      "kind": "step",
+      "mm": 196.1,
+      "joint": "s13",
+      "deg": 33.6,
+      "deg_joint": "jaw_low",
+      "mouse": 13.97,
+      "miss": 6.6,
+      "solver_frame_moves": {
+       "s13": 196.1,
+       "s14": 188.5,
+       "s12": 181.2,
+       "s11": 154.0
+      },
+      "vs_exact": 195.2,
+      "pending": false
+     },
+     {
+      "frame": 463,
+      "kind": "step",
+      "mm": 169.5,
+      "joint": "s13",
+      "deg": 28.7,
+      "deg_joint": "jaw_low",
+      "mouse": 10.84,
+      "miss": 6.7,
+      "solver_frame_moves": {
+       "s13": 169.5,
+       "s14": 163.9,
+       "s12": 156.1,
+       "s15": 133.0
+      },
+      "vs_exact": 239.2,
+      "pending": false
+     }
+    ],
+    "twist_local_max_end": 0.9
+   }
+  ]
+ },
+ "seconds": {
+  "s01": 9.6
+ }
+}

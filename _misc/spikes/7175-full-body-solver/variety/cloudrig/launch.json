@@ -1,0 +1,6 @@
+{
+  "blend": "<work>/variety/cloudrig/rig/cloudrig__biped_light_stored.blend",
+  "map": "<work>/variety/cloudrig/maps/cloudrig__biped_light__LIKORch_tw.json",
+  "armature": "CLOUD RIG BIPED Light",
+  "notes": "CloudRig light biped, the file as stored (everything IK). Changed after review: stored file instead of the FK copy, hips read from the Hips bone, wider chest twist range. Try first: drag a hand or the head top with both feet pinned, the hips down for a crouch, a knee up with the other foot pinned. Known rough: pulling the chest with the hips pinned does not bend the waist. After a hand-made arm twist the elbow can end about 50 mm off. Hips sideways with a hand pinned throws the free arm up in carry mode Rigid; use Hang or Room. Scripts in the file stay disabled; no add-on needed."
+}

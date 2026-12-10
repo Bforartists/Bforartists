@@ -1,0 +1,2 @@
+exit 0 a_drag_plain
+exit 0 a_drag_rigify

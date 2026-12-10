@@ -1,0 +1,394 @@
+{
+ "subject": "T12",
+ "rows": [
+  {
+   "case": "C1 mid dragged up, nothing pinned",
+   "modes": {
+    "rigid": {
+     "tip_moved": 493.8,
+     "tip_pos": [
+      1995.4,
+      0.0,
+      1493.8
+     ],
+     "miss": 7.78,
+     "pops": 0,
+     "pop_max_mm": 0.0,
+     "slip": 0.0,
+     "bend_total": 60.1,
+     "bend_beyond": [
+      21.9,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "hang": {
+     "tip_moved": 493.8,
+     "tip_pos": [
+      1995.4,
+      0.0,
+      1493.8
+     ],
+     "miss": 7.78,
+     "pops": 0,
+     "pop_max_mm": 0.0,
+     "slip": 0.0,
+     "bend_total": 60.1,
+     "bend_beyond": [
+      21.9,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "room": {
+     "tip_moved": 493.8,
+     "tip_pos": [
+      1995.4,
+      0.0,
+      1493.8
+     ],
+     "miss": 7.78,
+     "pops": 0,
+     "pop_max_mm": 0.0,
+     "slip": 0.0,
+     "bend_total": 60.1,
+     "bend_beyond": [
+      21.9,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "pose_difference_mm": {
+    "rigid_vs_hang": 0.0,
+    "rigid_vs_room": 0.0,
+    "hang_vs_room": 0.0
+   }
+  },
+  {
+   "case": "C2 mid dragged sideways, root pinned",
+   "modes": {
+    "rigid": {
+     "tip_moved": 380.4,
+     "tip_pos": [
+      1939.9,
+      -375.6,
+      1000.0
+     ],
+     "miss": 64.88,
+     "pops": 0,
+     "pop_max_mm": 0.0,
+     "slip": 0.641,
+     "bend_total": 41.4,
+     "bend_beyond": [
+      18.1,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "hang": {
+     "tip_moved": 380.4,
+     "tip_pos": [
+      1939.9,
+      -375.6,
+      1000.0
+     ],
+     "miss": 64.88,
+     "pops": 0,
+     "pop_max_mm": 0.0,
+     "slip": 0.641,
+     "bend_total": 41.4,
+     "bend_beyond": [
+      18.1,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "room": {
+     "tip_moved": 380.4,
+     "tip_pos": [
+      1939.9,
+      -375.6,
+      1000.0
+     ],
+     "miss": 64.88,
+     "pops": 0,
+     "pop_max_mm": 0.0,
+     "slip": 0.641,
+     "bend_total": 41.4,
+     "bend_beyond": [
+      18.1,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "pose_difference_mm": {
+    "rigid_vs_hang": 0.0,
+    "rigid_vs_room": 0.0,
+    "hang_vs_room": 0.0
+   }
+  },
+  {
+   "case": "C3 quarter joint arc, root pinned",
+   "modes": {
+    "rigid": {
+     "tip_moved": 238.7,
+     "tip_pos": [
+      1955.3,
+      -90.2,
+      783.6
+     ],
+     "miss": 51.52,
+     "pops": 0,
+     "pop_max_mm": 0.0,
+     "slip": 0.511,
+     "bend_total": 50.0,
+     "bend_beyond": [
+      23.9,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "hang": {
+     "tip_moved": 238.7,
+     "tip_pos": [
+      1955.3,
+      -90.2,
+      783.6
+     ],
+     "miss": 51.52,
+     "pops": 0,
+     "pop_max_mm": 0.0,
+     "slip": 0.511,
+     "bend_total": 50.0,
+     "bend_beyond": [
+      23.9,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "room": {
+     "tip_moved": 238.7,
+     "tip_pos": [
+      1955.3,
+      -90.2,
+      783.6
+     ],
+     "miss": 51.52,
+     "pops": 0,
+     "pop_max_mm": 0.0,
+     "slip": 0.511,
+     "bend_total": 50.0,
+     "bend_beyond": [
+      23.9,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "pose_difference_mm": {
+    "rigid_vs_hang": 0.0,
+    "rigid_vs_room": 0.0,
+    "hang_vs_room": 0.0
+   }
+  },
+  {
+   "case": "C4 root dragged up, nothing pinned (arc)",
+   "modes": {
+    "rigid": {
+     "tip_moved": 200.0,
+     "tip_pos": [
+      2000.0,
+      200.0,
+      1000.0
+     ],
+     "miss": 0.0,
+     "pops": 0,
+     "pop_max_mm": 0.0,
+     "slip": 0.0,
+     "bend_total": 0.0,
+     "bend_beyond": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "hang": {
+     "tip_moved": 200.0,
+     "tip_pos": [
+      2000.0,
+      200.0,
+      1000.0
+     ],
+     "miss": 0.0,
+     "pops": 0,
+     "pop_max_mm": 0.0,
+     "slip": 0.0,
+     "bend_total": 0.0,
+     "bend_beyond": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    },
+    "room": {
+     "tip_moved": 200.0,
+     "tip_pos": [
+      2000.0,
+      200.0,
+      1000.0
+     ],
+     "miss": 0.0,
+     "pops": 0,
+     "pop_max_mm": 0.0,
+     "slip": 0.0,
+     "bend_total": 0.0,
+     "bend_beyond": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+     ]
+    }
+   },
+   "pose_difference_mm": {
+    "rigid_vs_hang": 0.0,
+    "rigid_vs_room": 0.0,
+    "hang_vs_room": 0.0
+   }
+  },
+  {
+   "case": "C5 mid dragged, tip pinned",
+   "modes": {
+    "rigid": {
+     "tip_moved": 1.1,
+     "tip_pos": [
+      1999.1,
+      -0.3,
+      1000.5
+     ],
+     "miss": 106.76,
+     "pops": 0,
+     "pop_max_mm": 0.0,
+     "slip": 1.11,
+     "bend_total": 68.5,
+     "bend_beyond": [
+      12.7,
+      28.8,
+      4.1,
+      0.7,
+      0.2,
+      0.1
+     ]
+    },
+    "hang": {
+     "tip_moved": 1.1,
+     "tip_pos": [
+      1999.1,
+      -0.3,
+      1000.5
+     ],
+     "miss": 106.76,
+     "pops": 0,
+     "pop_max_mm": 0.0,
+     "slip": 1.11,
+     "bend_total": 68.5,
+     "bend_beyond": [
+      12.7,
+      28.8,
+      4.1,
+      0.7,
+      0.2,
+      0.1
+     ]
+    },
+    "room": {
+     "tip_moved": 1.1,
+     "tip_pos": [
+      1999.1,
+      -0.3,
+      1000.5
+     ],
+     "miss": 106.76,
+     "pops": 0,
+     "pop_max_mm": 0.0,
+     "slip": 1.11,
+     "bend_total": 68.5,
+     "bend_beyond": [
+      12.7,
+      28.8,
+      4.1,
+      0.7,
+      0.2,
+      0.1
+     ]
+    }
+   },
+   "pose_difference_mm": {
+    "rigid_vs_hang": 0.0,
+    "rigid_vs_room": 0.0,
+    "hang_vs_room": 0.0
+   }
+  }
+ ]
+}

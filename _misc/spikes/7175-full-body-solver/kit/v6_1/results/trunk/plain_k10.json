@@ -1,0 +1,118 @@
+{
+ "kind": "plain",
+ "code": "<work>/kit/v6_1/code",
+ "opt": {
+  "mode": "fk",
+  "cases": "s100h:side:hips:100,s150h:side:hips:150"
+ },
+ "rows": {
+  "s100h": {
+   "miss_mm": 10.6,
+   "mouse_mm": 100.0,
+   "largest_sample_move_mm": 32.7,
+   "largest_joint": "mixamorig:LeftHand.tip",
+   "samples": 20,
+   "unfollowed": 0,
+   "mesh_moved_mm": 634.13,
+   "Hips_moved_mm": 0.1,
+   "Spine2_moved_mm": 25.8,
+   "HeadTop_moved_mm": 31.1,
+   "RightHandTip_moved_mm": 506.4,
+   "LeftHandTip_moved_mm": 555.9,
+   "twist_world": {
+    "Hips": -0.0,
+    "Spine": -3.6,
+    "Spine1": -7.5,
+    "Spine2": -39.4,
+    "Neck": -39.4,
+    "Head": -39.4
+   },
+   "twist_share": {
+    "Hips": -0.0,
+    "Spine": -3.6,
+    "Spine1": -3.9,
+    "Spine2": -31.9,
+    "Neck": 0.0,
+    "Head": 0.0
+   },
+   "bend_fwd_share": {
+    "Hips": -0.0,
+    "Spine": -3.6,
+    "Spine1": -1.9,
+    "Spine2": 4.8,
+    "Neck": 0.0,
+    "Head": 0.0
+   },
+   "bend_side_share": {
+    "Hips": 0.0,
+    "Spine": 2.9,
+    "Spine1": 1.2,
+    "Spine2": -7.1,
+    "Neck": 0.0,
+    "Head": -0.0
+   },
+   "head_rel_chest_mm": 0.0,
+   "hands_rel_chest_mm": [
+    0.0,
+    0.0
+   ],
+   "twist_total_deg": -39.4,
+   "lean_total_deg": 3.1,
+   "pin_slip_mm": 0.11
+  },
+  "s150h": {
+   "miss_mm": 22.0,
+   "mouse_mm": 150.0,
+   "largest_sample_move_mm": 32.7,
+   "largest_joint": "mixamorig:LeftHand.tip",
+   "samples": 30,
+   "unfollowed": 0,
+   "mesh_moved_mm": 816.29,
+   "Hips_moved_mm": 0.2,
+   "Spine2_moved_mm": 50.8,
+   "HeadTop_moved_mm": 50.5,
+   "RightHandTip_moved_mm": 626.6,
+   "LeftHandTip_moved_mm": 717.3,
+   "twist_world": {
+    "Hips": -0.0,
+    "Spine": -4.9,
+    "Spine1": -11.7,
+    "Spine2": -50.4,
+    "Neck": -50.4,
+    "Head": -50.4
+   },
+   "twist_share": {
+    "Hips": -0.0,
+    "Spine": -4.9,
+    "Spine1": -6.8,
+    "Spine2": -38.8,
+    "Neck": 0.0,
+    "Head": 0.0
+   },
+   "bend_fwd_share": {
+    "Hips": -0.0,
+    "Spine": -5.8,
+    "Spine1": -3.4,
+    "Spine2": 8.6,
+    "Neck": 0.0,
+    "Head": 0.0
+   },
+   "bend_side_share": {
+    "Hips": 0.0,
+    "Spine": 7.1,
+    "Spine1": 2.8,
+    "Spine2": -14.8,
+    "Neck": 0.0,
+    "Head": -0.0
+   },
+   "head_rel_chest_mm": 0.0,
+   "hands_rel_chest_mm": [
+    0.0,
+    0.0
+   ],
+   "twist_total_deg": -50.4,
+   "lean_total_deg": 4.7,
+   "pin_slip_mm": 0.22
+  }
+ }
+}

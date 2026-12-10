@@ -1,0 +1,296 @@
+{
+ "code": "<work>/kit/v4_1/code",
+ "map": "LIKOR.json",
+ "test": "gap",
+ "opt": {},
+ "height_m": 1.7879999428987503,
+ "puppet_sha": "e52bbbcf2d1574c9c624b550f8ebc72486aacbbc39307dfe9d01fd2d73a47e54",
+ "rows": [
+  {
+   "start": "ik_rest",
+   "ik_target_to_end_mm": {
+    "arm_L": 0.0019073486328125,
+    "arm_R": 0.0019221920520067215,
+    "leg_L": 0.00047736073611304164,
+    "leg_R": 0.000479680864373222
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 0.0019073486328125,
+    "foot_R": 1.4901161193847656e-05
+   }
+  },
+  {
+   "start": "ik_chst_x15_z-10",
+   "ik_target_to_end_mm": {
+    "arm_L": 0.0019073486328125,
+    "arm_R": 38.5082893371582,
+    "leg_L": 0.00047736073611304164,
+    "leg_R": 0.000479680864373222
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 0.0019073486328125,
+    "foot_R": 1.4901161193847656e-05
+   }
+  },
+  {
+   "start": "ik_hip_y12_torso_down30",
+   "ik_target_to_end_mm": {
+    "arm_L": 0.0019073486328125,
+    "arm_R": 0.0019221920520067215,
+    "leg_L": 0.001967757474631071,
+    "leg_R": 0.000478290137834847
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 0.0019074068404734135,
+    "foot_R": 1.4901161193847656e-05
+   }
+  },
+  {
+   "start": "ik_ikchest_fwd20",
+   "ik_target_to_end_mm": {
+    "arm_L": 0.0019073486328125,
+    "arm_R": 0.0019221920520067215,
+    "leg_L": 0.00047736073611304164,
+    "leg_R": 0.000479680864373222
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 0.0019073486328125,
+    "foot_R": 1.4901161193847656e-05
+   }
+  },
+  {
+   "start": "ik_hipslower_x-10",
+   "ik_target_to_end_mm": {
+    "arm_L": 0.0019073486328125,
+    "arm_R": 0.0019221920520067215,
+    "leg_L": 5.156013488769531,
+    "leg_R": 5.156013488769531
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 5.155976295471191,
+    "foot_R": 5.15593147277832
+   }
+  },
+  {
+   "start": "both_ik",
+   "ik_target_to_end_mm": {
+    "arm_L": 30.701404571533203,
+    "arm_R": 0.0019221920520067215,
+    "leg_L": 0.00047736073611304164,
+    "leg_R": 0.000479680864373222
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 0.0019073486328125,
+    "foot_R": 1.4901161193847656e-05
+   }
+  },
+  {
+   "start": "both_fk",
+   "ik_target_to_end_mm": {
+    "arm_L": 5.143352031707764,
+    "arm_R": 19.73021697998047,
+    "leg_L": 0.00047736073611304164,
+    "leg_R": 0.000479680864373222
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 0.0019073486328125,
+    "foot_R": 1.4901161193847656e-05
+   }
+  },
+  {
+   "start": "mid03_both",
+   "ik_target_to_end_mm": {
+    "arm_L": 0.0019073486328125,
+    "arm_R": 0.0019221920520067215,
+    "leg_L": 0.00047736073611304164,
+    "leg_R": 0.000479680864373222
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 0.0019073486328125,
+    "foot_R": 1.4901161193847656e-05
+   }
+  },
+  {
+   "start": "mid05_both",
+   "ik_target_to_end_mm": {
+    "arm_L": 0.0019073486328125,
+    "arm_R": 0.0019221920520067215,
+    "leg_L": 0.00047736073611304164,
+    "leg_R": 0.000479680864373222
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 0.0019073486328125,
+    "foot_R": 1.4901161193847656e-05
+   }
+  },
+  {
+   "start": "mid07_both",
+   "ik_target_to_end_mm": {
+    "arm_L": 0.0019073486328125,
+    "arm_R": 0.0019221920520067215,
+    "leg_L": 0.00047736073611304164,
+    "leg_R": 0.000479680864373222
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 0.0019073486328125,
+    "foot_R": 1.4901161193847656e-05
+   }
+  },
+  {
+   "start": "mid05_rest",
+   "ik_target_to_end_mm": {
+    "arm_L": 0.0019073486328125,
+    "arm_R": 0.0019221920520067215,
+    "leg_L": 0.00047736073611304164,
+    "leg_R": 0.000479680864373222
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 0.0019073486328125,
+    "foot_R": 1.4901161193847656e-05
+   }
+  },
+  {
+   "start": "fk_rest",
+   "ik_target_to_end_mm": {
+    "arm_L": 0.0019073486328125,
+    "arm_R": 0.0019221920520067215,
+    "leg_L": 0.00047736073611304164,
+    "leg_R": 0.000479680864373222
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 0.0019073486328125,
+    "foot_R": 1.4901161193847656e-05
+   }
+  },
+  {
+   "start": "fk_spine_x12_chest_z8",
+   "ik_target_to_end_mm": {
+    "arm_L": 3.048464775085449,
+    "arm_R": 3.5051162242889404,
+    "leg_L": 0.00047736073611304164,
+    "leg_R": 0.000479680864373222
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 0.0019073486328125,
+    "foot_R": 1.4901161193847656e-05
+   }
+  },
+  {
+   "start": "turn40_tilt12_ik",
+   "ik_target_to_end_mm": {
+    "arm_L": 294.38507080078125,
+    "arm_R": 0.0019221920520067215,
+    "leg_L": 81.29005432128906,
+    "leg_R": 0.00048152889939956367
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 81.28999328613281,
+    "foot_R": 1.4901161193847656e-05
+   }
+  },
+  {
+   "start": "turn40_tilt12_fk",
+   "ik_target_to_end_mm": {
+    "arm_L": 294.38671875,
+    "arm_R": 0.0019221920520067215,
+    "leg_L": 81.29005432128906,
+    "leg_R": 0.00048152889939956367
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 81.28999328613281,
+    "foot_R": 1.4901161193847656e-05
+   }
+  },
+  {
+   "start": "turn-120_tilt-8_fk",
+   "ik_target_to_end_mm": {
+    "arm_L": 371.44451904296875,
+    "arm_R": 702.265869140625,
+    "leg_L": 98.05252075195312,
+    "leg_R": 230.93809509277344
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 86.55138397216797,
+    "foot_R": 89.27825164794922
+   }
+  },
+  {
+   "start": "loc_fk",
+   "ik_target_to_end_mm": {
+    "arm_L": 20.000457763671875,
+    "arm_R": 24.22836685180664,
+    "leg_L": 34.99898910522461,
+    "leg_R": 3.725290298461914e-05
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 89.39988708496094,
+    "foot_R": 89.39990234375
+   }
+  },
+  {
+   "start": "loc_ik",
+   "ik_target_to_end_mm": {
+    "arm_L": 0.0019073486328125,
+    "arm_R": 0.001164604676887393,
+    "leg_L": 0.001100922585465014,
+    "leg_R": 0.000479680864373222
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 0.0,
+    "foot_R": 1.4901161193847656e-05
+   }
+  },
+  {
+   "start": "mixed_ikspine",
+   "ik_target_to_end_mm": {
+    "arm_L": 326.76068115234375,
+    "arm_R": 5.103952884674072,
+    "leg_L": 0.0027149904053658247,
+    "leg_R": 113.7055892944336
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 0.0019075814634561539,
+    "foot_R": 89.39981079101562
+   }
+  },
+  {
+   "start": "mixed_fkspine",
+   "ik_target_to_end_mm": {
+    "arm_L": 379.76531982421875,
+    "arm_R": 0.0013914845185354352,
+    "leg_L": 0.0027149904053658247,
+    "leg_R": 113.7055892944336
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 0.0019075814634561539,
+    "foot_R": 89.39981079101562
+   }
+  },
+  {
+   "start": "many_ik",
+   "ik_target_to_end_mm": {
+    "arm_L": 188.27947998046875,
+    "arm_R": 0.0028338171541690826,
+    "leg_L": 60.1234016418457,
+    "leg_R": 0.000478290137834847
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 60.12323760986328,
+    "foot_R": 1.4901161193847656e-05
+   }
+  },
+  {
+   "start": "many_fk",
+   "ik_target_to_end_mm": {
+    "arm_L": 372.05950927734375,
+    "arm_R": 661.4563598632812,
+    "leg_L": 454.50091552734375,
+    "leg_R": 513.1492919921875
+   },
+   "rig_alone_body_down_feet_moved_mm": {
+    "foot_L": 89.4002914428711,
+    "foot_R": 89.4002914428711
+   }
+  }
+ ]
+}

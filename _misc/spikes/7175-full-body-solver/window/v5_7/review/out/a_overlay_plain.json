@@ -1,0 +1,1557 @@
+{
+ "kind": "plain",
+ "nomesh": false,
+ "cases": [
+  {
+   "case": "idle, no pins",
+   "escaped": [],
+   "texts": 9,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [],
+   "drawn": 0,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 7,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 0,
+   "cache": 0
+  },
+  {
+   "case": "idle, pins (feet loc, right hand rot) and a lock (left elbow)",
+   "escaped": [],
+   "texts": 9,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606225609779358,
+     true
+    ],
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606227099895477,
+     true
+    ],
+    [
+     "TRIS",
+     483,
+     [
+      0.1599999964237213,
+      0.3799999952316284,
+      0.949999988079071
+     ],
+     0.17954635620117188,
+     true
+    ],
+    [
+     "TRIS",
+     486,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.1797310709953308,
+     true
+    ]
+   ],
+   "drawn": 4,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 4,
+   "cache": 4
+  },
+  {
+   "case": "idle again (cache)",
+   "escaped": [],
+   "texts": 9,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [],
+   "drawn": 4,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 4,
+   "cache": 4
+  },
+  {
+   "case": "hover on a joint dot",
+   "escaped": [],
+   "texts": 10,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [
+    [
+     "TRIS",
+     486,
+     [
+      1.0,
+      0.8199999928474426,
+      0.11999999731779099
+     ],
+     0.449327677488327,
+     true
+    ]
+   ],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 5,
+   "cache": 5
+  },
+  {
+   "case": "hover on the chest section",
+   "escaped": [],
+   "texts": 9,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [
+    [
+     "TRIS",
+     342,
+     [
+      1.0,
+      0.8199999928474426,
+      0.11999999731779099
+     ],
+     0.33321401476860046,
+     true
+    ]
+   ],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 6,
+   "cache": 5
+  },
+  {
+   "case": "hover on the upper arm section",
+   "escaped": [],
+   "texts": 9,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [
+    [
+     "TRIS",
+     351,
+     [
+      1.0,
+      0.8199999928474426,
+      0.11999999731779099
+     ],
+     0.4481578469276428,
+     true
+    ]
+   ],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 7,
+   "cache": 5
+  },
+  {
+   "case": "highlight off",
+   "escaped": [],
+   "texts": 9,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [],
+   "drawn": 0,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 7,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 7,
+   "cache": 5
+  },
+  {
+   "case": "tint strength 0",
+   "escaped": [],
+   "texts": 9,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.0,
+     true
+    ],
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.0,
+     true
+    ],
+    [
+     "TRIS",
+     483,
+     [
+      0.1599999964237213,
+      0.3799999952316284,
+      0.949999988079071
+     ],
+     0.0,
+     true
+    ],
+    [
+     "TRIS",
+     486,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.0,
+     true
+    ],
+    [
+     "TRIS",
+     351,
+     [
+      1.0,
+      0.8199999928474426,
+      0.11999999731779099
+     ],
+     0.0,
+     true
+    ]
+   ],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 12,
+   "cache": 5
+  },
+  {
+   "case": "joint drag of the left hand",
+   "escaped": [],
+   "texts": 11,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606225609779358,
+     true
+    ],
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606227099895477,
+     true
+    ],
+    [
+     "TRIS",
+     483,
+     [
+      0.1599999964237213,
+      0.3799999952316284,
+      0.949999988079071
+     ],
+     0.17954635620117188,
+     true
+    ],
+    [
+     "TRIS",
+     486,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.1797310709953308,
+     true
+    ],
+    [
+     "TRIS",
+     486,
+     [
+      1.0,
+      0.550000011920929,
+      0.0
+     ],
+     0.5092380046844482,
+     true
+    ]
+   ],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 17,
+   "cache": 5
+  },
+  {
+   "case": "surface drag of the right upper arm, auto, move 1",
+   "escaped": [],
+   "texts": 11,
+   "title": true,
+   "hint": true,
+   "skin_line": [
+    "skin drag: section of RightArm   mode: swing + twist   turned 11.0 deg   (Ctrl = twist only, R = trackball)"
+   ],
+   "sec_error_text": [],
+   "tint_batches": [
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606225609779358,
+     true
+    ],
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606227099895477,
+     true
+    ],
+    [
+     "TRIS",
+     483,
+     [
+      0.1599999964237213,
+      0.3799999952316284,
+      0.949999988079071
+     ],
+     0.17954635620117188,
+     true
+    ],
+    [
+     "TRIS",
+     486,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.1797310709953308,
+     true
+    ],
+    [
+     "TRIS",
+     351,
+     [
+      1.0,
+      0.550000011920929,
+      0.0
+     ],
+     0.5079122185707092,
+     true
+    ]
+   ],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 22,
+   "cache": 5,
+   "built_this_redraw": 5
+  },
+  {
+   "case": "surface drag of the right upper arm, auto, move 2",
+   "escaped": [],
+   "texts": 11,
+   "title": true,
+   "hint": true,
+   "skin_line": [
+    "skin drag: section of RightArm   mode: swing + twist   turned 21.1 deg   (Ctrl = twist only, R = trackball)"
+   ],
+   "sec_error_text": [],
+   "tint_batches": [
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606225609779358,
+     true
+    ],
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606227099895477,
+     true
+    ],
+    [
+     "TRIS",
+     483,
+     [
+      0.1599999964237213,
+      0.3799999952316284,
+      0.949999988079071
+     ],
+     0.17954635620117188,
+     true
+    ],
+    [
+     "TRIS",
+     486,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.1797310709953308,
+     true
+    ],
+    [
+     "TRIS",
+     351,
+     [
+      1.0,
+      0.550000011920929,
+      0.0
+     ],
+     0.5079122185707092,
+     true
+    ]
+   ],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 27,
+   "cache": 5,
+   "built_this_redraw": 5
+  },
+  {
+   "case": "surface drag of the right upper arm, auto, move 3",
+   "escaped": [],
+   "texts": 11,
+   "title": true,
+   "hint": true,
+   "skin_line": [
+    "skin drag: section of RightArm   mode: swing + twist   turned 29.9 deg   (Ctrl = twist only, R = trackball)"
+   ],
+   "sec_error_text": [],
+   "tint_batches": [
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606225609779358,
+     true
+    ],
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606227099895477,
+     true
+    ],
+    [
+     "TRIS",
+     483,
+     [
+      0.1599999964237213,
+      0.3799999952316284,
+      0.949999988079071
+     ],
+     0.17954635620117188,
+     true
+    ],
+    [
+     "TRIS",
+     486,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.1797310709953308,
+     true
+    ],
+    [
+     "TRIS",
+     351,
+     [
+      1.0,
+      0.550000011920929,
+      0.0
+     ],
+     0.5079122185707092,
+     true
+    ]
+   ],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 32,
+   "cache": 5,
+   "built_this_redraw": 5
+  },
+  {
+   "case": "same, redraw without a pose change",
+   "escaped": [],
+   "texts": 11,
+   "title": true,
+   "hint": true,
+   "skin_line": [
+    "skin drag: section of RightArm   mode: swing + twist   turned 29.9 deg   (Ctrl = twist only, R = trackball)"
+   ],
+   "sec_error_text": [],
+   "tint_batches": [],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 32,
+   "cache": 5,
+   "built_this_redraw": 0
+  },
+  {
+   "case": "surface drag of the right upper arm, twist, move 1",
+   "escaped": [],
+   "texts": 11,
+   "title": true,
+   "hint": true,
+   "skin_line": [
+    "skin drag: section of RightArm   mode: twist only (Ctrl)   turned -23.1 deg   (Ctrl = twist only, R = trackball)"
+   ],
+   "sec_error_text": [],
+   "tint_batches": [
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606225609779358,
+     true
+    ],
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606227099895477,
+     true
+    ],
+    [
+     "TRIS",
+     483,
+     [
+      0.1599999964237213,
+      0.3799999952316284,
+      0.949999988079071
+     ],
+     0.17954635620117188,
+     true
+    ],
+    [
+     "TRIS",
+     486,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.1797310709953308,
+     true
+    ],
+    [
+     "TRIS",
+     351,
+     [
+      1.0,
+      0.550000011920929,
+      0.0
+     ],
+     0.5079122185707092,
+     true
+    ]
+   ],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 37,
+   "cache": 5,
+   "built_this_redraw": 5
+  },
+  {
+   "case": "surface drag of the right upper arm, twist, move 2",
+   "escaped": [],
+   "texts": 11,
+   "title": true,
+   "hint": true,
+   "skin_line": [
+    "skin drag: section of RightArm   mode: twist only (Ctrl)   turned -46.2 deg   (Ctrl = twist only, R = trackball)"
+   ],
+   "sec_error_text": [],
+   "tint_batches": [
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606225609779358,
+     true
+    ],
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606227099895477,
+     true
+    ],
+    [
+     "TRIS",
+     483,
+     [
+      0.1599999964237213,
+      0.3799999952316284,
+      0.949999988079071
+     ],
+     0.17954635620117188,
+     true
+    ],
+    [
+     "TRIS",
+     486,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.1797310709953308,
+     true
+    ],
+    [
+     "TRIS",
+     351,
+     [
+      1.0,
+      0.550000011920929,
+      0.0
+     ],
+     0.5079122185707092,
+     true
+    ]
+   ],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 42,
+   "cache": 5,
+   "built_this_redraw": 5
+  },
+  {
+   "case": "surface drag of the right upper arm, twist, move 3",
+   "escaped": [],
+   "texts": 11,
+   "title": true,
+   "hint": true,
+   "skin_line": [
+    "skin drag: section of RightArm   mode: twist only (Ctrl)   turned -69.4 deg   (Ctrl = twist only, R = trackball)"
+   ],
+   "sec_error_text": [],
+   "tint_batches": [
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606225609779358,
+     true
+    ],
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606227099895477,
+     true
+    ],
+    [
+     "TRIS",
+     483,
+     [
+      0.1599999964237213,
+      0.3799999952316284,
+      0.949999988079071
+     ],
+     0.17954635620117188,
+     true
+    ],
+    [
+     "TRIS",
+     486,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.1797310709953308,
+     true
+    ],
+    [
+     "TRIS",
+     351,
+     [
+      1.0,
+      0.550000011920929,
+      0.0
+     ],
+     0.5079122185707092,
+     true
+    ]
+   ],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 47,
+   "cache": 5,
+   "built_this_redraw": 5
+  },
+  {
+   "case": "same, redraw without a pose change",
+   "escaped": [],
+   "texts": 11,
+   "title": true,
+   "hint": true,
+   "skin_line": [
+    "skin drag: section of RightArm   mode: twist only (Ctrl)   turned -69.4 deg   (Ctrl = twist only, R = trackball)"
+   ],
+   "sec_error_text": [],
+   "tint_batches": [],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 47,
+   "cache": 5,
+   "built_this_redraw": 0
+  },
+  {
+   "case": "surface drag of the right upper arm, trackball, move 1",
+   "escaped": [],
+   "texts": 11,
+   "title": true,
+   "hint": true,
+   "skin_line": [
+    "skin drag: section of RightArm   mode: trackball (R)   turned 9.3 deg   (Ctrl = twist only, R = trackball)"
+   ],
+   "sec_error_text": [],
+   "tint_batches": [
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606225609779358,
+     true
+    ],
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606227099895477,
+     true
+    ],
+    [
+     "TRIS",
+     483,
+     [
+      0.1599999964237213,
+      0.3799999952316284,
+      0.949999988079071
+     ],
+     0.17954635620117188,
+     true
+    ],
+    [
+     "TRIS",
+     486,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.1797310709953308,
+     true
+    ],
+    [
+     "TRIS",
+     351,
+     [
+      1.0,
+      0.550000011920929,
+      0.0
+     ],
+     0.5079122185707092,
+     true
+    ]
+   ],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 52,
+   "cache": 5,
+   "built_this_redraw": 5
+  },
+  {
+   "case": "surface drag of the right upper arm, trackball, move 2",
+   "escaped": [],
+   "texts": 11,
+   "title": true,
+   "hint": true,
+   "skin_line": [
+    "skin drag: section of RightArm   mode: trackball (R)   turned 18.5 deg   (Ctrl = twist only, R = trackball)"
+   ],
+   "sec_error_text": [],
+   "tint_batches": [
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606225609779358,
+     true
+    ],
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606227099895477,
+     true
+    ],
+    [
+     "TRIS",
+     483,
+     [
+      0.1599999964237213,
+      0.3799999952316284,
+      0.949999988079071
+     ],
+     0.17954635620117188,
+     true
+    ],
+    [
+     "TRIS",
+     486,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.1797310709953308,
+     true
+    ],
+    [
+     "TRIS",
+     351,
+     [
+      1.0,
+      0.550000011920929,
+      0.0
+     ],
+     0.5079122185707092,
+     true
+    ]
+   ],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 57,
+   "cache": 5,
+   "built_this_redraw": 5
+  },
+  {
+   "case": "surface drag of the right upper arm, trackball, move 3",
+   "escaped": [],
+   "texts": 11,
+   "title": true,
+   "hint": true,
+   "skin_line": [
+    "skin drag: section of RightArm   mode: trackball (R)   turned 27.8 deg   (Ctrl = twist only, R = trackball)"
+   ],
+   "sec_error_text": [],
+   "tint_batches": [
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606225609779358,
+     true
+    ],
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606227099895477,
+     true
+    ],
+    [
+     "TRIS",
+     483,
+     [
+      0.1599999964237213,
+      0.3799999952316284,
+      0.949999988079071
+     ],
+     0.17954635620117188,
+     true
+    ],
+    [
+     "TRIS",
+     486,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.1797310709953308,
+     true
+    ],
+    [
+     "TRIS",
+     351,
+     [
+      1.0,
+      0.550000011920929,
+      0.0
+     ],
+     0.5079122185707092,
+     true
+    ]
+   ],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 62,
+   "cache": 5,
+   "built_this_redraw": 5
+  },
+  {
+   "case": "same, redraw without a pose change",
+   "escaped": [],
+   "texts": 11,
+   "title": true,
+   "hint": true,
+   "skin_line": [
+    "skin drag: section of RightArm   mode: trackball (R)   turned 27.8 deg   (Ctrl = twist only, R = trackball)"
+   ],
+   "sec_error_text": [],
+   "tint_batches": [],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 0,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 62,
+   "cache": 5,
+   "built_this_redraw": 0
+  },
+  {
+   "case": "forced section error 1",
+   "escaped": [],
+   "texts": 10,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [
+    "section highlight error (see console): ZeroDivisionError('forced by the review')"
+   ],
+   "tint_batches": [],
+   "drawn": 0,
+   "sec_err": "ZeroDivisionError('forced by the review')",
+   "tracebacks": 1,
+   "state_calls": 7,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 62,
+   "cache": 5
+  },
+  {
+   "case": "forced section error 2",
+   "escaped": [],
+   "texts": 10,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [
+    "section highlight error (see console): ZeroDivisionError('forced by the review')"
+   ],
+   "tint_batches": [],
+   "drawn": 0,
+   "sec_err": "ZeroDivisionError('forced by the review')",
+   "tracebacks": 1,
+   "state_calls": 7,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 62,
+   "cache": 5
+  },
+  {
+   "case": "forced section error 3",
+   "escaped": [],
+   "texts": 10,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [
+    "section highlight error (see console): ZeroDivisionError('forced by the review')"
+   ],
+   "tint_batches": [],
+   "drawn": 0,
+   "sec_err": "ZeroDivisionError('forced by the review')",
+   "tracebacks": 1,
+   "state_calls": 7,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 62,
+   "cache": 5
+  },
+  {
+   "case": "after the error went away",
+   "escaped": [],
+   "texts": 9,
+   "title": true,
+   "hint": true,
+   "skin_line": [],
+   "sec_error_text": [],
+   "tint_batches": [
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606225609779358,
+     true
+    ],
+    [
+     "TRIS",
+     372,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.17606227099895477,
+     true
+    ],
+    [
+     "TRIS",
+     483,
+     [
+      0.1599999964237213,
+      0.3799999952316284,
+      0.949999988079071
+     ],
+     0.17954635620117188,
+     true
+    ],
+    [
+     "TRIS",
+     486,
+     [
+      0.9300000071525574,
+      0.18000000715255737,
+      0.11999999731779099
+     ],
+     0.1797310709953308,
+     true
+    ],
+    [
+     "TRIS",
+     342,
+     [
+      1.0,
+      0.8199999928474426,
+      0.11999999731779099
+     ],
+     0.33321401476860046,
+     true
+    ]
+   ],
+   "drawn": 5,
+   "sec_err": null,
+   "tracebacks": 1,
+   "state_calls": 13,
+   "last_state": [
+    [
+     "depth",
+     "NONE"
+    ],
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "built_total": 67,
+   "cache": 5
+  },
+  {
+   "case": "hover operator with a raising pick",
+   "returned": "{'PASS_THROUGH'}",
+   "sec_err": null,
+   "escaped": []
+  }
+ ]
+}

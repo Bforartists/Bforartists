@@ -1,0 +1,9 @@
+Dry run (-DryRun, no window) of launch_user_window.ps1 copied to "tests\space dir\kit copy\" (a folder with spaces), run in PowerShell.
+
+-Launch "...\space dir\kit copy\launch test.json"  (default_pins true):
+DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 "<work>/window/v5_5\tests\space dir\kit copy\session\custom_plain_A_<stamp>.blend" --python "<work>/window/v5_5\tests\space dir\kit copy\code\launch_user.py" -- custom "...\space dir\kit copy\tmp" "...\space dir\kit copy\logs" "...\space dir\kit copy\session\launch_plain_A_<stamp>.json"
+(the written launch json holds "default_pins": true, "label": "dry run", "notes": "a b c")
+
+-Rig rigify     -> ... --python "...\space dir\kit copy\code\launch_user.py" -- rigify "...\tmp" "...\logs"
+-Rig rigify_def -> ... --python "...\space dir\kit copy\code\launch_user.py" -- rigify_def "...\tmp" "...\logs"
+All paths with spaces are quoted. The work folder comes from $PSScriptRoot.

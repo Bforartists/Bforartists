@@ -1,0 +1,562 @@
+{
+ "name": "quad_auto2",
+ "launch": "<work>/variety/quadruped/review/launch_auto2.json",
+ "code": "<work>/window/v5_6/code",
+ "keys": [
+  "armature",
+  "blend",
+  "default_pins",
+  "map",
+  "notes"
+ ],
+ "map": "<work>/variety/quadruped/review/maps/dog_auto2_final.json",
+ "armature": "PLAIN QUADRUPED",
+ "fk_start": false,
+ "default_pins_key": true,
+ "notes_chars": 669,
+ "sidebar_lines": 19,
+ "sidebar_chars_shown": 651,
+ "sidebar_longest_line": 38,
+ "sidebar_words_lost": 0,
+ "overlay_lines_total": 7,
+ "overlay_lines_shown": 7,
+ "map_pins_default": [
+  "foot:DEF-toe.L",
+  "foot:DEF-toe.R",
+  "foot:DEF-front_toe.L",
+  "foot:DEF-front_toe.R"
+ ],
+ "map_pins_parts": {
+  "foot:DEF-toe.L": [
+   "DEF-toe.L",
+   "DEF-toe.L.tip"
+  ],
+  "foot:DEF-toe.R": [
+   "DEF-toe.R",
+   "DEF-toe.R.tip"
+  ],
+  "foot:DEF-front_toe.L": [
+   "DEF-front_toe.L",
+   "DEF-front_toe.L.tip"
+  ],
+  "foot:DEF-front_toe.R": [
+   "DEF-front_toe.R",
+   "DEF-front_toe.R.tip"
+  ]
+ },
+ "armatures": [
+  "PLAIN QUADRUPED"
+ ],
+ "libraries": [],
+ "prepare": "ok (window_setup.prepare)",
+ "prepare_info": {
+  "tool": true,
+  "default_pins": [
+   "DEF-front_toe.L",
+   "DEF-front_toe.L.tip",
+   "DEF-front_toe.R",
+   "DEF-front_toe.R.tip",
+   "DEF-toe.L",
+   "DEF-toe.L.tip",
+   "DEF-toe.R",
+   "DEF-toe.R.tip"
+  ],
+  "kind": "custom",
+  "armature": "PLAIN QUADRUPED",
+  "mode_now": "POSE",
+  "map": "<work>/variety/quadruped/review/maps/dog_auto2_final.json",
+  "joints": 36
+ },
+ "joints": 36,
+ "pins_at_start": [
+  "DEF-front_toe.L",
+  "DEF-front_toe.L.tip",
+  "DEF-front_toe.R",
+  "DEF-front_toe.R.tip",
+  "DEF-toe.L",
+  "DEF-toe.L.tip",
+  "DEF-toe.R",
+  "DEF-toe.R.tip"
+ ],
+ "mode": "POSE",
+ "drag": {
+  "joint": "DEF-spine.011.tip",
+  "direction": "up",
+  "moved_mm": 72.31770980925401,
+  "per_move_mm": [
+   6.6,
+   13.2,
+   19.8,
+   26.4,
+   32.9,
+   39.4,
+   45.8,
+   52.1,
+   58.1,
+   63.1,
+   67.8,
+   72.3
+  ],
+  "root_pinned_moved_mm": 0.09653130018735247,
+  "unfollowed": []
+ },
+ "undo": {
+  "pose_back_mm": 0.0,
+  "pins_after_undo": [
+   "DEF-front_toe.L",
+   "DEF-front_toe.L.tip",
+   "DEF-front_toe.R",
+   "DEF-front_toe.R.tip",
+   "DEF-spine.004",
+   "DEF-toe.L",
+   "DEF-toe.L.tip",
+   "DEF-toe.R",
+   "DEF-toe.R.tip"
+  ]
+ },
+ "check_after_undo": {
+  "reason": "after undo",
+  "replanted": false,
+  "n": 0,
+  "diff_mm": 6.272628052490187e-07,
+  "diff_rot": 4.993870023924956e-10
+ },
+ "check_after_object_move": {
+  "reason": "press",
+  "replanted": true,
+  "n": 9,
+  "diff_mm": 100.00000186072158,
+  "diff_rot": 4.993870023924956e-10
+ },
+ "root_pin_vs_joint_after_press_mm": 0.0,
+ "first_frame_root_mm": 0.00274391845064644,
+ "overlay": [
+  {
+   "case": "idle, no pins",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 17,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 0,
+   "tints_expected": 0,
+   "blue": 0,
+   "red": 0,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "idle, lock joint on chain, lock stop + pin rot on branch, pin loc on leaf, lock + pin rot on non-end leaf",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 17,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 5,
+   "tints_expected": 5,
+   "blue": 3,
+   "red": 2,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "hover on the branching joint",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 18,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 5,
+   "tints_expected": 5,
+   "blue": 3,
+   "red": 2,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "hover on the leaf",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 18,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 5,
+   "tints_expected": 5,
+   "blue": 3,
+   "red": 2,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "during a drag (hover = dragged joint)",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 19,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 5,
+   "tints_expected": 5,
+   "blue": 3,
+   "red": 2,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "during a drag, pin rot switched on mid drag",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 19,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 6,
+   "tints_expected": 6,
+   "blue": 3,
+   "red": 3,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 0,
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "forced error 1",
+   "err_attr": "ZeroDivisionError('forced by the review')",
+   "escaped": null,
+   "texts": 1,
+   "has_hint": false,
+   "has_legend": false,
+   "has_title": false,
+   "red_error_text": [
+    "overlay error: ZeroDivisionError (see console)"
+   ],
+   "tints": 6,
+   "tints_expected": 6,
+   "blue": 3,
+   "red": 3,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 1,
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "forced error 2",
+   "err_attr": "ZeroDivisionError('forced by the review')",
+   "escaped": null,
+   "texts": 1,
+   "has_hint": false,
+   "has_legend": false,
+   "has_title": false,
+   "red_error_text": [
+    "overlay error: ZeroDivisionError (see console)"
+   ],
+   "tints": 6,
+   "tints_expected": 6,
+   "blue": 3,
+   "red": 3,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 1,
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "forced error 3",
+   "err_attr": "ZeroDivisionError('forced by the review')",
+   "escaped": null,
+   "texts": 1,
+   "has_hint": false,
+   "has_legend": false,
+   "has_title": false,
+   "red_error_text": [
+    "overlay error: ZeroDivisionError (see console)"
+   ],
+   "tints": 6,
+   "tints_expected": 6,
+   "blue": 3,
+   "red": 3,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 1,
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  },
+  {
+   "case": "after the error went away",
+   "err_attr": null,
+   "escaped": null,
+   "texts": 17,
+   "has_hint": true,
+   "has_legend": true,
+   "has_title": true,
+   "red_error_text": [],
+   "tints": 6,
+   "tints_expected": 6,
+   "blue": 3,
+   "red": 3,
+   "blue_first": true,
+   "bad_endpoints": [],
+   "tint_cols": [
+    [
+     0.45,
+     11.0
+    ],
+    [
+     0.6,
+     6.5
+    ]
+   ],
+   "state_last": [
+    [
+     "blend",
+     "NONE"
+    ],
+    [
+     "depth",
+     "LESS_EQUAL"
+    ]
+   ],
+   "tracebacks_so_far": 1,
+   "joints": {
+    "branch": "DEF-spine.004",
+    "chain": "DEF-spine.006",
+    "leaf": "DEF-spine.011.tip",
+    "leaf_not_end": null
+   }
+  }
+ ]
+}

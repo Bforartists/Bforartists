@@ -1,0 +1,90 @@
+[
+ {
+  "turned": [
+   "DEF-spine.009 z +20 deg"
+  ],
+  "read_vs_rig_mm": 0.0,
+  "worst_joint": "DEF-spine.011.tip",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "DEF-spine.011 x +15 deg"
+  ],
+  "read_vs_rig_mm": 0.0,
+  "worst_joint": "DEF-toe.R.tip",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "DEF-front_shin.L x -35 deg"
+  ],
+  "read_vs_rig_mm": 110.41,
+  "worst_joint": "DEF-front_toe.L.tip",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "DEF-front_shin.L x +35 deg"
+  ],
+  "read_vs_rig_mm": 0.0,
+  "worst_joint": "DEF-front_toe.L.tip",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "DEF-front_shin.L z +20 deg"
+  ],
+  "read_vs_rig_mm": 121.58,
+  "worst_joint": "DEF-front_toe.L.tip",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "DEF-shin.L x +30 deg"
+  ],
+  "read_vs_rig_mm": 0.0,
+  "worst_joint": "DEF-toe.L.tip",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "DEF-shin.L x -30 deg"
+  ],
+  "read_vs_rig_mm": 0.0,
+  "worst_joint": "DEF-toe.L",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "DEF-spine.002 x +25 deg"
+  ],
+  "read_vs_rig_mm": 0.0,
+  "worst_joint": "DEF-spine.tip",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "DEF-spine.004 z +8 deg"
+  ],
+  "read_vs_rig_mm": 0.0,
+  "worst_joint": "DEF-foot.R",
+  "unclamped_vs_rig_mm": 0.0
+ },
+ {
+  "turned": [
+   "DEF-spine.009 z +20 deg",
+   "DEF-spine.011 x +15 deg",
+   "DEF-front_shin.L x -35 deg",
+   "DEF-front_shin.L x +35 deg",
+   "DEF-front_shin.L z +20 deg",
+   "DEF-shin.L x +30 deg",
+   "DEF-shin.L x -30 deg",
+   "DEF-spine.002 x +25 deg",
+   "DEF-spine.004 z +8 deg"
+  ],
+  "read_vs_rig_mm": 121.58,
+  "worst_joint": "DEF-front_toe.L.tip",
+  "unclamped_vs_rig_mm": 0.0
+ }
+]

@@ -1,0 +1,169 @@
+{
+ "rows": [
+  {
+   "edit": "no edit",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 0.0019073486328125,
+   "mesh_moved_mm": 0.0018724689110683455
+  },
+  {
+   "edit": "unwritten body control #0 moved 0.2 m forward",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 0.0002665600914042443,
+   "mesh_moved_mm": 0.0003674277068954096
+  },
+  {
+   "edit": "unwritten body control #0 turned 30 deg about its axis nearest to up",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 0.0009830249473452568,
+   "mesh_moved_mm": 0.0010929775727327017
+  },
+  {
+   "edit": "unwritten body control #1 moved 0.2 m forward",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 213.4413299560547,
+   "mesh_moved_mm": 213.44138910243856
+  },
+  {
+   "edit": "unwritten body control #1 turned 30 deg about its axis nearest to up",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 0.0009610960260033607,
+   "mesh_moved_mm": 0.0009579719996717828
+  },
+  {
+   "edit": "unwritten body control #2 moved 0.2 m forward",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 42.238136291503906,
+   "mesh_moved_mm": 42.23813566404114
+  },
+  {
+   "edit": "unwritten body control #2 turned 30 deg about its axis nearest to up",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 0.0005331201828084886,
+   "mesh_moved_mm": 0.0007152557373046875
+  },
+  {
+   "edit": "armature object moved 0.3 m",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 0.0002384185791015625,
+   "mesh_moved_mm": 0.000482982127269274
+  },
+  {
+   "edit": "armature object turned 30 deg about up",
+   "remembered_pose_used": false,
+   "rig_moved_mm": 5.535156726837158,
+   "mesh_moved_mm": 5.535149084987094
+  },
+  {
+   "edit": "property neck_follow on a written control, min -> max",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 0.0019073486328125,
+   "mesh_moved_mm": 0.0018724689110683455
+  },
+  {
+   "edit": "property head_follow on a written control, min -> max",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 0.0019073486328125,
+   "mesh_moved_mm": 2.1941532822716114
+  },
+  {
+   "edit": "property torso_parent on a written control, min -> max",
+   "remembered_pose_used": true,
+   "rig_moved_mm": 0.0019073486328125,
+   "mesh_moved_mm": 0.0018724689110683455
+  }
+ ],
+ "worst_rig_mm": 213.4413299560547,
+ "worst_mesh_mm": 213.44138910243856,
+ "n_edits": 12,
+ "edits_where_remembered_pose_was_still_used": [
+  "property neck_follow on a written control, min -> max",
+  "property head_follow on a written control, min -> max",
+  "property torso_parent on a written control, min -> max"
+ ],
+ "outer_controls": [
+  "root",
+  "hips",
+  "chest"
+ ],
+ "outer_controls_found": [
+  [
+   "root",
+   "move"
+  ],
+  [
+   "root",
+   "turn"
+  ],
+  [
+   "hips",
+   "move"
+  ],
+  [
+   "hips",
+   "turn"
+  ],
+  [
+   "chest",
+   "move"
+  ],
+  [
+   "chest",
+   "turn"
+  ],
+  [
+   "tweak_spine",
+   "move"
+  ],
+  [
+   "tweak_spine",
+   "turn"
+  ],
+  [
+   "foot_tweak.L",
+   "move"
+  ],
+  [
+   "shin_tweak.L",
+   "move"
+  ],
+  [
+   "foot_tweak.R",
+   "move"
+  ],
+  [
+   "shin_tweak.R",
+   "move"
+  ]
+ ],
+ "properties_tried": [
+  [
+   "torso",
+   "neck_follow"
+  ],
+  [
+   "torso",
+   "head_follow"
+  ],
+  [
+   "torso",
+   "torso_parent"
+  ]
+ ],
+ "unwritten_controls_tried": [],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "rigify__biped_light.blend",
+  "height_m": 1.7879999428987503,
+  "height_rig_m": 1.7879999428987503,
+  "code_dir": "<work>/puppet-round/v3_kit/code",
+  "puppet_py_sha256": "4c1f254ebf878581d636411cf7ff7a7622e0a9fe217e970785db0fb7de9ca607",
+  "rig_tests_py_sha256": "bbe5a33bc56a4c172068544000b3efd1aca71ac0d34b86325410745a6ea81fb9",
+  "map": "rigify__biped_light.json",
+  "map_sha256": "97485f04cf8b9aefe45c513045801525a7068e58c2b9158266b2ec7ed7037d51",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

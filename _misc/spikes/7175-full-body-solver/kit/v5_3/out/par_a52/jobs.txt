@@ -1,0 +1,10 @@
+bash rr.sh a52_set_plain plain v52 <work>/kit/v5_3/scripts/rv53r.py <work>/kit/v5_3/out/par_a52 settle,harm52 tag=set
+bash rr.sh a52_tog_plain plain v52 <work>/kit/v5_3/scripts/rv53r.py <work>/kit/v5_3/out/par_a52 toggles tag=tog
+bash rr.sh a52_misc_plain plain v52 <work>/kit/v5_3/scripts/rv53r.py <work>/kit/v5_3/out/par_a52 pinoff,limbmid,overshoot tag=misc
+bash rr.sh a52_fee_plain plain v52 <work>/kit/v5_3/scripts/rv51.py <work>/kit/v5_3/out/par_a52 feel,revisit,cross tag=fee
+bash rr.sh a52_rvp_plain plain v52 <work>/kit/v5_3/scripts/rvp.py <work>/kit/v5_3/out/par_a52 harm tag=rvp
+bash rr.sh a52_set_rigify rigify v52 <work>/kit/v5_3/scripts/rv53r.py <work>/kit/v5_3/out/par_a52 settle,harm52 tag=set
+bash rr.sh a52_tog_rigify rigify v52 <work>/kit/v5_3/scripts/rv53r.py <work>/kit/v5_3/out/par_a52 toggles tag=tog
+bash rr.sh a52_misc_rigify rigify v52 <work>/kit/v5_3/scripts/rv53r.py <work>/kit/v5_3/out/par_a52 pinoff,limbmid,overshoot tag=misc
+bash rr.sh a52_fee_rigify rigify v52 <work>/kit/v5_3/scripts/rv51.py <work>/kit/v5_3/out/par_a52 feel,revisit,cross tag=fee
+bash rr.sh a52_rvp_rigify rigify v52 <work>/kit/v5_3/scripts/rvp.py <work>/kit/v5_3/out/par_a52 harm tag=rvp

@@ -1,0 +1,56 @@
+{
+ "name": "arp",
+ "launch": "<work>/window/v5_4/review/tmp/launch/arp/launch.json",
+ "blend_open": "<work>/window/v5_4\\review\\rigs\\variety_arp.blend",
+ "keys": [
+  "armature",
+  "blend",
+  "map",
+  "notes"
+ ],
+ "map": "<work>/variety/arp/maps/arp_light_fk.json",
+ "armature": "ARP RIG BIPED Light",
+ "fk_start": false,
+ "notes_chars": 1069,
+ "notes_lines_total": 10,
+ "notes_lines_shown": 6,
+ "notes_chars_shown": 651,
+ "notes_cut_after": "ching a limb to IK after posing (the IK controls are not snapped to the FK pose:",
+ "libraries": [],
+ "images_relative": [],
+ "texts_registering": [],
+ "armatures": [
+  "ARP RIG BIPED Light"
+ ],
+ "map_format": 2,
+ "map_armature": "ARP RIG BIPED Light",
+ "map_pins_default": [
+  "foot_L",
+  "foot_R"
+ ],
+ "armature_found": true,
+ "prepare": "ok",
+ "prepare_info": {
+  "tool": true,
+  "kind": "custom",
+  "armature": "ARP RIG BIPED Light",
+  "mode_now": "POSE",
+  "map": "<work>/variety/arp/maps/arp_light_fk.json",
+  "joints": 26
+ },
+ "joints": 26,
+ "pins_at_start": [],
+ "mode": "POSE",
+ "drag": {
+  "joint": "toe_end_R",
+  "moved_mm": 79.89592048305813,
+  "root_pinned_moved_mm": 0.0,
+  "unfollowed": []
+ },
+ "undo": {
+  "pose_back_mm": 0.0,
+  "pins_after_undo": [
+   "hips"
+  ]
+ }
+}

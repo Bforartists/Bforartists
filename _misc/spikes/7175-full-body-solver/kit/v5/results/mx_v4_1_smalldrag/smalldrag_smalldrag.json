@@ -1,0 +1,289 @@
+{
+ "rows": [
+  {
+   "start": "rest",
+   "role": "hand",
+   "size_mm": 0.0,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hand",
+   "size_mm": 0.001,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hand",
+   "size_mm": 0.1,
+   "controls_changed": 8,
+   "keys_added": 72,
+   "mesh_move_mm": 0.09978706786436839,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hand",
+   "size_mm": 1.0,
+   "controls_changed": 9,
+   "keys_added": 81,
+   "mesh_move_mm": 1.0027193891762054,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hand",
+   "size_mm": 111.23999565819797,
+   "controls_changed": 15,
+   "keys_added": 135,
+   "mesh_move_mm": 111.98025298742682,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hips",
+   "size_mm": 0.0,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hips",
+   "size_mm": 0.001,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hips",
+   "size_mm": 0.1,
+   "controls_changed": 7,
+   "keys_added": 63,
+   "mesh_move_mm": 0.5824198116360094,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hips",
+   "size_mm": 1.0,
+   "controls_changed": 7,
+   "keys_added": 63,
+   "mesh_move_mm": 6.114389954150242,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "hips",
+   "size_mm": 74.15999710559845,
+   "controls_changed": 7,
+   "keys_added": 63,
+   "mesh_move_mm": 164.85886881324714,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "foot",
+   "size_mm": 0.0,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "foot",
+   "size_mm": 0.001,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "foot",
+   "size_mm": 0.1,
+   "controls_changed": 7,
+   "keys_added": 63,
+   "mesh_move_mm": 0.19654417472873745,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "foot",
+   "size_mm": 1.0,
+   "controls_changed": 7,
+   "keys_added": 63,
+   "mesh_move_mm": 2.1437083551547063,
+   "overridden": null
+  },
+  {
+   "start": "rest",
+   "role": "foot",
+   "size_mm": 117.25725106240337,
+   "controls_changed": 7,
+   "keys_added": 63,
+   "mesh_move_mm": 152.2936639562194,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hand",
+   "size_mm": 0.0,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hand",
+   "size_mm": 0.001,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hand",
+   "size_mm": 0.1,
+   "controls_changed": 7,
+   "keys_added": 63,
+   "mesh_move_mm": 0.10387740548414855,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hand",
+   "size_mm": 1.0,
+   "controls_changed": 13,
+   "keys_added": 117,
+   "mesh_move_mm": 1.0341879006076142,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hand",
+   "size_mm": 111.23999565819797,
+   "controls_changed": 14,
+   "keys_added": 126,
+   "mesh_move_mm": 112.3074815547324,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hips",
+   "size_mm": 0.0,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hips",
+   "size_mm": 0.001,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hips",
+   "size_mm": 0.1,
+   "controls_changed": 7,
+   "keys_added": 63,
+   "mesh_move_mm": 0.6080010642697637,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hips",
+   "size_mm": 1.0,
+   "controls_changed": 7,
+   "keys_added": 63,
+   "mesh_move_mm": 6.190174488400605,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "hips",
+   "size_mm": 74.15999710559845,
+   "controls_changed": 7,
+   "keys_added": 63,
+   "mesh_move_mm": 163.77640392345606,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "foot",
+   "size_mm": 0.0,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "foot",
+   "size_mm": 0.001,
+   "controls_changed": 0,
+   "keys_added": 0,
+   "mesh_move_mm": 0.0,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "foot",
+   "size_mm": 0.1,
+   "controls_changed": 7,
+   "keys_added": 63,
+   "mesh_move_mm": 0.30966991461942284,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "foot",
+   "size_mm": 1.0,
+   "controls_changed": 7,
+   "keys_added": 63,
+   "mesh_move_mm": 3.4848849082607045,
+   "overridden": null
+  },
+  {
+   "start": "posed",
+   "role": "foot",
+   "size_mm": 117.25725106240337,
+   "controls_changed": 7,
+   "keys_added": 63,
+   "mesh_move_mm": 208.30891565030848,
+   "overridden": null
+  }
+ ],
+ "info": {
+  "blender": "5.4.0 Alpha",
+  "build": "b'daac4b00d943'",
+  "file": "mixamo__biped_light.blend",
+  "height_m": 1.8539999276399612,
+  "height_rig_m": 1.8539999276399612,
+  "code_dir": "<work>/kit/v4_1/code",
+  "puppet_py_sha256": "e52bbbcf2d1574c9c624b550f8ebc72486aacbbc39307dfe9d01fd2d73a47e54",
+  "rig_tests_py_sha256": "16af750ee334e59ab09bedc1b05a8c41df55647d9a734f3907851be26961df57",
+  "map": "mixamo_best.json",
+  "map_sha256": "8fcf1e727bdd648721a6fff42e1f4c90fa302ef0ed3021adcc957ad2093b346c",
+  "options": {},
+  "preset": "press_e",
+  "write_has_relative_mode": true
+ }
+}

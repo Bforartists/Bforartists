@@ -1,0 +1,46 @@
+./run_t.sh v4_1 rig_touch touch
+./run_cloud.sh v4_1 T moves b starts=ik_rest,fk_rest,mid05_rest
+./run_cloud.sh v4_1 LIKOR moves b starts=ik_rest,fk_rest,mid05_rest
+./run_cloud.sh v4_1 T hidden b
+./run_cloud.sh v4_1 LIKOR hidden b
+./run_cloud.sh v4_1 T anim b
+./run_cloud.sh v4_1 LIKOR anim b
+./run_cloud.sh v4_1 T switch b
+./run_cloud.sh v4_1 LIKOR switch b
+./run_cloud.sh v4_1 T k180 b
+./run_cloud.sh v4_1 LIKOR k180 b
+RIG=<rigs>/rigcreator__biped_light.blend MAP=<work>/kit/v5/maps/rc_spine1.json PREFIX=rc_v4_1 ./run_t.sh v4_1 q quatkeys
+RIG=<rigs>/rigcreator__biped_light.blend MAP=<work>/kit/v5/maps/rc_spine1.json PREFIX=rigcreator_v4_1 ./run_t.sh v4_1 touchkeys touchkeys
+RIG=<rigs>/mixamo__biped_light.blend MAP=<work>/kit/v5/maps/mixamo_best.json PREFIX=mixamo_v4_1 ./run_t.sh v4_1 touchkeys touchkeys
+RIG=<rigs>/arp__biped_light.blend MAP=<work>/kit/v5/maps/arp_best_read.json PREFIX=arp_v4_1 ./run_t.sh v4_1 touchkeys touchkeys
+RIG=<rigs>/cloudrig__biped_light.blend MAP=<work>/kit/v5/maps/cloud_LIKOR.json PREFIX=cloudrig_v4_1 ./run_t.sh v4_1 touchkeys touchkeys
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_t.sh v5 rig_touch touch
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_t.sh v5 rig_pinned pinned
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_t.sh v5 rig_keep keep
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_t.sh v5 rig_memory memory
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_t.sh v5 rig_touchkeys touchkeys
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_t.sh v5 rig_dragkeys dragkeys
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_t.sh v5 rig_repeat repeat
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_t.sh v5 rig_quatkeys quatkeys
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_t.sh v5 rig_smalldrag smalldrag
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_t.sh v5 rig_newcurve newcurve
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_h.sh v5 rig_fit fit --stretch both
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_h.sh v5 rig_hold hold --stretch both
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_h.sh v5 rig_roundtrip roundtrip --stretch both
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_cloud.sh v5 T regress b
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_cloud.sh v5 LIKOR regress b
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_cloud.sh v5 T moves b starts=ik_rest,fk_rest,mid05_rest
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_cloud.sh v5 LIKOR moves b starts=ik_rest,fk_rest,mid05_rest
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_cloud.sh v5 T hidden b
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_cloud.sh v5 LIKOR hidden b
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_cloud.sh v5 T anim b
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_cloud.sh v5 LIKOR anim b
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_cloud.sh v5 T switch b
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_cloud.sh v5 LIKOR switch b
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_cloud.sh v5 T k180 b
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 ./run_cloud.sh v5 LIKOR k180 b
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 RIG=<rigs>/rigcreator__biped_light.blend MAP=<work>/kit/v5/maps/rc_spine1.json PREFIX=rc_v5 ./run_t.sh v5 q quatkeys
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 RIG=<rigs>/rigcreator__biped_light.blend MAP=<work>/kit/v5/maps/rc_spine1.json PREFIX=rigcreator_v5 ./run_t.sh v5 touchkeys touchkeys
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 RIG=<rigs>/mixamo__biped_light.blend MAP=<work>/kit/v5/maps/mixamo_best.json PREFIX=mixamo_v5 ./run_t.sh v5 touchkeys touchkeys
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 RIG=<rigs>/arp__biped_light.blend MAP=<work>/kit/v5/maps/arp_best_read.json PREFIX=arp_v5 ./run_t.sh v5 touchkeys touchkeys
+V5CODE=<work>/kit/v5/code_stage1 CODE_TESTS=<work>/kit/v5/code_stage1 RIG=<rigs>/cloudrig__biped_light.blend MAP=<work>/kit/v5/maps/cloud_LIKOR.json PREFIX=cloudrig_v5 ./run_t.sh v5 touchkeys touchkeys

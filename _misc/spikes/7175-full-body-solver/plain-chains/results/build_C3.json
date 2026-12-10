@@ -1,0 +1,11 @@
+{
+ "subject": "C3",
+ "bones": 2,
+ "deform": 2,
+ "constraints": 0,
+ "drivers": 0,
+ "verts": 158,
+ "rest_eval_vs_base_mm": 5.9604644775390625e-05,
+ "unweighted_verts": 0,
+ "vgroups": 2
+}

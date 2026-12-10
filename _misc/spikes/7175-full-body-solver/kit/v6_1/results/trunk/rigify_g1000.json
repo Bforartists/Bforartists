@@ -1,0 +1,246 @@
+{
+ "kind": "rigify",
+ "code": "<work>/kit/v6_1/code",
+ "opt": {
+  "mode": "fk",
+  "map": "<work>/kit/v6_1/code/maps/rigify__biped_light__readorg.json",
+  "cases": "s20:side:hips:20,s100:side:hips:100,s150:side:hips:150,a40:arc:hips:40,s150f:side:feet:150"
+ },
+ "rows": {
+  "s20": {
+   "miss_mm": 1.6,
+   "mouse_mm": 20.0,
+   "largest_sample_move_mm": 32.6,
+   "largest_joint": "hand_end_L",
+   "samples": 4,
+   "unfollowed": 0,
+   "mesh_moved_mm": 148.14,
+   "Hips_moved_mm": 0.0,
+   "Spine2_moved_mm": 0.1,
+   "HeadTop_moved_mm": 0.5,
+   "RightHandTip_moved_mm": 128.9,
+   "LeftHandTip_moved_mm": 129.1,
+   "twist_world": {
+    "Hips": -0.0,
+    "Spine": -3.1,
+    "Spine1": -6.3,
+    "Spine2": -9.4,
+    "Neck": -9.4,
+    "Head": -9.4
+   },
+   "twist_share": {
+    "Hips": -0.0,
+    "Spine": -3.1,
+    "Spine1": -3.1,
+    "Spine2": -3.1,
+    "Neck": -0.0,
+    "Head": 0.0
+   },
+   "bend_fwd_share": {
+    "Hips": -0.0,
+    "Spine": -0.0,
+    "Spine1": -0.0,
+    "Spine2": -0.0,
+    "Neck": 0.0,
+    "Head": 0.0
+   },
+   "bend_side_share": {
+    "Hips": 0.0,
+    "Spine": -0.1,
+    "Spine1": -0.1,
+    "Spine2": -0.1,
+    "Neck": -0.0,
+    "Head": -0.0
+   },
+   "pin_slip_mm": 0.02
+  },
+  "s100": {
+   "miss_mm": 34.9,
+   "mouse_mm": 100.0,
+   "largest_sample_move_mm": 32.6,
+   "largest_joint": "hand_end_L",
+   "samples": 20,
+   "unfollowed": 0,
+   "mesh_moved_mm": 612.65,
+   "Hips_moved_mm": 0.3,
+   "Spine2_moved_mm": 1.3,
+   "HeadTop_moved_mm": 5.5,
+   "RightHandTip_moved_mm": 531.1,
+   "LeftHandTip_moved_mm": 534.1,
+   "twist_world": {
+    "Hips": -0.0,
+    "Spine": -13.2,
+    "Spine1": -26.4,
+    "Spine2": -39.6,
+    "Neck": -39.6,
+    "Head": -39.6
+   },
+   "twist_share": {
+    "Hips": -0.0,
+    "Spine": -13.2,
+    "Spine1": -13.2,
+    "Spine2": -13.2,
+    "Neck": -0.0,
+    "Head": 0.0
+   },
+   "bend_fwd_share": {
+    "Hips": -0.0,
+    "Spine": -0.1,
+    "Spine1": -0.1,
+    "Spine2": -0.1,
+    "Neck": 0.0,
+    "Head": 0.0
+   },
+   "bend_side_share": {
+    "Hips": 0.0,
+    "Spine": -0.3,
+    "Spine1": -0.3,
+    "Spine2": -0.3,
+    "Neck": -0.0,
+    "Head": -0.0
+   },
+   "pin_slip_mm": 0.35
+  },
+  "s150": {
+   "miss_mm": 69.6,
+   "mouse_mm": 150.0,
+   "largest_sample_move_mm": 31.5,
+   "largest_joint": "hand_end_L",
+   "samples": 31,
+   "unfollowed": 0,
+   "mesh_moved_mm": 780.16,
+   "Hips_moved_mm": 0.7,
+   "Spine2_moved_mm": 2.5,
+   "HeadTop_moved_mm": 10.1,
+   "RightHandTip_moved_mm": 674.8,
+   "LeftHandTip_moved_mm": 680.3,
+   "twist_world": {
+    "Hips": -0.0,
+    "Spine": -17.0,
+    "Spine1": -34.1,
+    "Spine2": -51.1,
+    "Neck": -51.1,
+    "Head": -51.1
+   },
+   "twist_share": {
+    "Hips": -0.0,
+    "Spine": -17.0,
+    "Spine1": -17.0,
+    "Spine2": -17.0,
+    "Neck": -0.0,
+    "Head": 0.0
+   },
+   "bend_fwd_share": {
+    "Hips": -0.0,
+    "Spine": -0.2,
+    "Spine1": -0.2,
+    "Spine2": -0.2,
+    "Neck": -0.0,
+    "Head": 0.0
+   },
+   "bend_side_share": {
+    "Hips": 0.0,
+    "Spine": -0.3,
+    "Spine1": -0.3,
+    "Spine2": -0.3,
+    "Neck": 0.0,
+    "Head": -0.0
+   },
+   "pin_slip_mm": 0.7
+  },
+  "a40": {
+   "miss_mm": 0.8,
+   "mouse_mm": 82.1,
+   "largest_sample_move_mm": 13.8,
+   "largest_joint": "hand_end_R",
+   "samples": 40,
+   "unfollowed": 0,
+   "mesh_moved_mm": 614.08,
+   "Hips_moved_mm": 0.0,
+   "Spine2_moved_mm": 0.1,
+   "HeadTop_moved_mm": 2.0,
+   "RightHandTip_moved_mm": 535.1,
+   "LeftHandTip_moved_mm": 535.1,
+   "twist_world": {
+    "Hips": 0.0,
+    "Spine": 13.3,
+    "Spine1": 26.6,
+    "Spine2": 39.8,
+    "Neck": 39.8,
+    "Head": 39.8
+   },
+   "twist_share": {
+    "Hips": 0.0,
+    "Spine": 13.3,
+    "Spine1": 13.3,
+    "Spine2": 13.3,
+    "Neck": 0.0,
+    "Head": -0.0
+   },
+   "bend_fwd_share": {
+    "Hips": -0.0,
+    "Spine": -0.0,
+    "Spine1": -0.0,
+    "Spine2": -0.0,
+    "Neck": -0.0,
+    "Head": 0.0
+   },
+   "bend_side_share": {
+    "Hips": -0.0,
+    "Spine": 0.4,
+    "Spine1": 0.4,
+    "Spine2": 0.4,
+    "Neck": -0.0,
+    "Head": 0.0
+   },
+   "pin_slip_mm": 0.01
+  },
+  "s150f": {
+   "miss_mm": 3.3,
+   "mouse_mm": 150.0,
+   "largest_sample_move_mm": 29.5,
+   "largest_joint": "hand_end_L",
+   "samples": 31,
+   "unfollowed": 0,
+   "mesh_moved_mm": 813.34,
+   "Hips_moved_mm": 69.3,
+   "Spine2_moved_mm": 69.4,
+   "HeadTop_moved_mm": 70.7,
+   "RightHandTip_moved_mm": 596.7,
+   "LeftHandTip_moved_mm": 716.8,
+   "twist_world": {
+    "Hips": -0.0,
+    "Spine": -16.4,
+    "Spine1": -32.9,
+    "Spine2": -49.3,
+    "Neck": -49.3,
+    "Head": -49.3
+   },
+   "twist_share": {
+    "Hips": -0.0,
+    "Spine": -16.4,
+    "Spine1": -16.4,
+    "Spine2": -16.4,
+    "Neck": 0.0,
+    "Head": 0.0
+   },
+   "bend_fwd_share": {
+    "Hips": -0.0,
+    "Spine": -0.0,
+    "Spine1": -0.0,
+    "Spine2": -0.0,
+    "Neck": 0.0,
+    "Head": 0.0
+   },
+   "bend_side_share": {
+    "Hips": 0.0,
+    "Spine": -0.4,
+    "Spine1": -0.5,
+    "Spine2": -0.5,
+    "Neck": 0.0,
+    "Head": -0.0
+   },
+   "pin_slip_mm": 0.01
+  }
+ }
+}

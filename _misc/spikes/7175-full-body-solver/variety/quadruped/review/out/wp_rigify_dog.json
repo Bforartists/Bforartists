@@ -1,0 +1,191 @@
+{
+ "map": "<work>/variety/quadruped/maps/rigify_quad_dog.json",
+ "label": "as_is",
+ "muted": [],
+ "unknown_constraint_bones": {
+  "MCH-spine.007": 60,
+  "MCH-spine.008": 60,
+  "MCH-ROT-neck": 60,
+  "MCH-spine.006": 60,
+  "MCH-spine.005": 60,
+  "MCH-pivot": 60,
+  "MCH-spine.004": 60
+ },
+ "moves": [
+  {
+   "move": 1,
+   "rounds": 6,
+   "gaps_per_round": [
+    69.01,
+    95.61,
+    69.81,
+    24.29,
+    3.61,
+    1.09
+   ],
+   "gap_max": 1.09,
+   "gap_joint": "scap_L",
+   "rig_pin_slip": 1.09,
+   "solver_pin_slip": 0.02,
+   "dragged_miss": 1.6
+  },
+  {
+   "move": 2,
+   "rounds": 4,
+   "gaps_per_round": [
+    27.22,
+    17.04,
+    2.18,
+    2.18
+   ],
+   "gap_max": 2.18,
+   "gap_joint": "fth_L",
+   "rig_pin_slip": 2.18,
+   "solver_pin_slip": 0.02,
+   "dragged_miss": 2.3
+  },
+  {
+   "move": 3,
+   "rounds": 6,
+   "gaps_per_round": [
+    21.19,
+    13.55,
+    3.23,
+    3.22,
+    3.22,
+    3.22
+   ],
+   "gap_max": 3.22,
+   "gap_joint": "fth_L",
+   "rig_pin_slip": 3.23,
+   "solver_pin_slip": 0.02,
+   "dragged_miss": 2.8
+  },
+  {
+   "move": 4,
+   "rounds": 6,
+   "gaps_per_round": [
+    18.01,
+    11.6,
+    4.22,
+    4.22,
+    4.22,
+    4.22
+   ],
+   "gap_max": 4.22,
+   "gap_joint": "fth_L",
+   "rig_pin_slip": 4.22,
+   "solver_pin_slip": 0.02,
+   "dragged_miss": 3.2
+  },
+  {
+   "move": 5,
+   "rounds": 6,
+   "gaps_per_round": [
+    16.72,
+    10.34,
+    5.17,
+    5.17,
+    5.17,
+    5.17
+   ],
+   "gap_max": 5.17,
+   "gap_joint": "fth_L",
+   "rig_pin_slip": 5.18,
+   "solver_pin_slip": 0.02,
+   "dragged_miss": 3.5
+  },
+  {
+   "move": 6,
+   "rounds": 6,
+   "gaps_per_round": [
+    16.39,
+    6.07,
+    6.07,
+    6.07,
+    6.07,
+    6.07
+   ],
+   "gap_max": 6.07,
+   "gap_joint": "fth_L",
+   "rig_pin_slip": 6.08,
+   "solver_pin_slip": 0.02,
+   "dragged_miss": 3.9
+  },
+  {
+   "move": 7,
+   "rounds": 6,
+   "gaps_per_round": [
+    16.57,
+    6.96,
+    6.94,
+    6.94,
+    6.94,
+    6.94
+   ],
+   "gap_max": 6.94,
+   "gap_joint": "fth_L",
+   "rig_pin_slip": 6.94,
+   "solver_pin_slip": 0.02,
+   "dragged_miss": 4.3
+  },
+  {
+   "move": 8,
+   "rounds": 6,
+   "gaps_per_round": [
+    16.57,
+    7.79,
+    7.76,
+    7.76,
+    7.76,
+    7.76
+   ],
+   "gap_max": 7.76,
+   "gap_joint": "fth_L",
+   "rig_pin_slip": 7.77,
+   "solver_pin_slip": 0.02,
+   "dragged_miss": 4.6
+  },
+  {
+   "move": 9,
+   "rounds": 6,
+   "gaps_per_round": [
+    20.31,
+    11.45,
+    8.72,
+    8.65,
+    8.65,
+    8.65
+   ],
+   "gap_max": 8.65,
+   "gap_joint": "fth_L",
+   "rig_pin_slip": 8.66,
+   "solver_pin_slip": 0.02,
+   "dragged_miss": 5.0
+  },
+  {
+   "move": 10,
+   "rounds": 6,
+   "gaps_per_round": [
+    15.34,
+    14.32,
+    13.8,
+    9.31,
+    9.31,
+    9.31
+   ],
+   "gap_max": 9.31,
+   "gap_joint": "fth_L",
+   "rig_pin_slip": 9.32,
+   "solver_pin_slip": 0.02,
+   "dragged_miss": 5.5
+  }
+ ],
+ "release_unfollowed": [
+  {
+   "joint": "fth_L",
+   "mm": 9.31
+  }
+ ],
+ "release_rig_pin_slip": 9.32
+}

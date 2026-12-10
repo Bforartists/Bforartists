@@ -1,0 +1,59 @@
+./run_s2.sh plain S main --pics
+./run_s2.sh plain N main --pics
+./run_s2.sh plain E main --pics
+./run_s2.sh rigify S main --pics
+./run_s2.sh rigify N main --pics
+./run_s2.sh rigify E main --pics
+./run_s2.sh plain E joints --joints
+./run_s2.sh rigify E joints --joints
+./run_s2.sh rigify api t1
+./run_s2.sh plain api t1
+./run_s2.sh plain S sp03 --spring 0.3 --solvers puppet
+./run_s2.sh plain S sp3 --spring 3 --solvers puppet
+./run_s2.sh plain N sp03 --spring 0.3 --solvers puppet
+./run_s2.sh plain N sp3 --spring 3 --solvers puppet
+./run_s2.sh rigify S sp03 --spring 0.3 --solvers puppet
+./run_s2.sh rigify S sp3 --spring 3 --solvers puppet
+./run_s2.sh rigify N sp03 --spring 0.3 --solvers puppet
+./run_s2.sh rigify N sp3 --spring 3 --solvers puppet
+PUPPET_PRESET=puppet PREFIX=puppet ./run_t.sh v5 rig_touch touch
+PREFIX=final ./run_t.sh v5 rig_touch touch
+PUPPET_PRESET=puppet PREFIX=puppet ./run_t.sh v5 rig_pinned pinned
+PREFIX=final ./run_t.sh v5 rig_pinned pinned
+PUPPET_PRESET=puppet PREFIX=puppet ./run_t.sh v5 rig_keep keep
+PREFIX=final ./run_t.sh v5 rig_keep keep
+PUPPET_PRESET=puppet PREFIX=puppet ./run_t.sh v5 rig_memory memory
+PREFIX=final ./run_t.sh v5 rig_memory memory
+PUPPET_PRESET=puppet PREFIX=puppet ./run_t.sh v5 rig_touchkeys touchkeys
+PREFIX=final ./run_t.sh v5 rig_touchkeys touchkeys
+PUPPET_PRESET=puppet PREFIX=puppet ./run_t.sh v5 rig_dragkeys dragkeys
+PREFIX=final ./run_t.sh v5 rig_dragkeys dragkeys
+PUPPET_PRESET=puppet PREFIX=puppet ./run_t.sh v5 rig_repeat repeat
+PREFIX=final ./run_t.sh v5 rig_repeat repeat
+PUPPET_PRESET=puppet PREFIX=puppet ./run_t.sh v5 rig_smalldrag smalldrag
+PREFIX=final ./run_t.sh v5 rig_smalldrag smalldrag
+PUPPET_PRESET=puppet PREFIX=puppet ./run_t.sh v5 rig_newcurve newcurve
+PREFIX=final ./run_t.sh v5 rig_newcurve newcurve
+PUPPET_PRESET=puppet PREFIX=puppet ./run_t.sh v5 rig_quatkeys quatkeys
+PREFIX=final ./run_t.sh v5 rig_quatkeys quatkeys
+PREFIX=final ./run_h.sh v5 rig_fit fit --stretch both
+PREFIX=final ./run_h.sh v5 rig_hold hold --stretch both
+PREFIX=final ./run_h.sh v5 rig_roundtrip roundtrip --stretch both
+PREFIX=final ./run_t.sh v5 rig_quatkeys_body quatkeys --body
+PREFIX=finalrc RIG=<rigs>/rigcreator__biped_light.blend MAP=<work>/kit/v5/maps/rc_spine1.json ./run_t.sh v5 q_body quatkeys --body
+PREFIX=finalrc RIG=<rigs>/rigcreator__biped_light.blend MAP=<work>/kit/v5/maps/rc_spine1.json ./run_t.sh v5 q quatkeys
+PREFIX=finalT RIG=<work>/kit/v5/rigs/cloudrig_light.blend MAP=<work>/kit/v5/maps/cloud_T.json ./run_h.sh v5 check check
+PREFIX=finalLIKOR RIG=<work>/kit/v5/rigs/cloudrig_light.blend MAP=<work>/kit/v5/maps/cloud_LIKOR.json ./run_h.sh v5 check check
+PREFIX=finalrigify ./run_h.sh v5 check check
+./run_cloud.sh v5 T regress final 
+./run_cloud.sh v5 T moves final starts=ik_rest,fk_rest,mid05_rest
+./run_cloud.sh v5 T hidden final 
+./run_cloud.sh v5 T anim final 
+./run_cloud.sh v5 T switch final 
+./run_cloud.sh v5 T k180 final 
+./run_cloud.sh v5 LIKOR regress final 
+./run_cloud.sh v5 LIKOR moves final starts=ik_rest,fk_rest,mid05_rest
+./run_cloud.sh v5 LIKOR hidden final 
+./run_cloud.sh v5 LIKOR anim final 
+./run_cloud.sh v5 LIKOR switch final 
+./run_cloud.sh v5 LIKOR k180 final 

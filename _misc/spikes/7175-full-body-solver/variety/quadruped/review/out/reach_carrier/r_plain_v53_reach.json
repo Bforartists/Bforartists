@@ -1,0 +1,386 @@
+{
+ "kind": "plain",
+ "ver": "v53",
+ "code": "<work>/variety/quadruped/review/code_carrier",
+ "K": 1.0,
+ "opt": {
+  "map": "<work>/variety/quadruped/maps/dog_plain.json",
+  "tag": "reach"
+ },
+ "map": "<work>/variety/quadruped/maps/dog_plain.json",
+ "tuning": {
+  "PUPPET_CODE": "<work>/variety/quadruped/review/code_carrier"
+ },
+ "puppet_sha": "46a9062a9e9da91f",
+ "reach": [
+  {
+   "case": "R1 bow: chest down-forward, 4 paws",
+   "target_off_mm": [
+    0.0,
+    -100.0,
+    -300.0
+   ],
+   "oracle": {
+    "miss_mm": 0.0,
+    "pin_err_mm": 0.0,
+    "mode": "path",
+    "limit_violation_deg": 0.0,
+    "fk_rig_vs_oracle_mm": 0.0,
+    "fk_rig_pin_mm": 0.0,
+    "trunk_bend_deg": {
+     "hips": 12.0,
+     "spine1": 11.8,
+     "spine2": 14.5,
+     "spine3": 15.7,
+     "chest": 16.1,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    },
+    "seconds": 2.6
+   },
+   "tester_target": {
+    "miss_release_mm": 106.36,
+    "slip_max_mm": 1.5,
+    "pops": 0,
+    "pop_max_mm": 0.0,
+    "trunk_vs_oracle_max_mm": 106.4,
+    "trunk_bend_deg": {
+     "hips": 1.8,
+     "spine1": 12.2,
+     "spine2": 4.0,
+     "spine3": 4.5,
+     "chest": 13.6,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    }
+   },
+   "oracle_point": {
+    "miss_release_mm": 106.36,
+    "slip_max_mm": 1.5,
+    "pops": 0,
+    "pop_max_mm": 0.0,
+    "trunk_vs_oracle_max_mm": 106.4,
+    "trunk_bend_deg": {
+     "hips": 1.8,
+     "spine1": 12.2,
+     "spine2": 4.0,
+     "spine3": 4.4,
+     "chest": 13.6,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    }
+   }
+  },
+  {
+   "case": "R1b bow deeper: chest down 0.26 fwd 0.14 left 0.06, 4 paws",
+   "target_off_mm": [
+    60.0,
+    -140.0,
+    -260.0
+   ],
+   "oracle": {
+    "miss_mm": 0.0,
+    "pin_err_mm": 0.0,
+    "mode": "direct",
+    "limit_violation_deg": 0.0,
+    "fk_rig_vs_oracle_mm": 0.0,
+    "fk_rig_pin_mm": 0.0,
+    "trunk_bend_deg": {
+     "hips": 11.3,
+     "spine1": 11.2,
+     "spine2": 21.1,
+     "spine3": 10.3,
+     "chest": 12.0,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    },
+    "seconds": 2.9
+   },
+   "tester_target": {
+    "miss_release_mm": 70.1,
+    "slip_max_mm": 0.93,
+    "pops": 0,
+    "pop_max_mm": 0.0,
+    "trunk_vs_oracle_max_mm": 70.1,
+    "trunk_bend_deg": {
+     "hips": 1.8,
+     "spine1": 12.3,
+     "spine2": 4.3,
+     "spine3": 4.2,
+     "chest": 14.0,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    }
+   },
+   "oracle_point": {
+    "miss_release_mm": 70.1,
+    "slip_max_mm": 0.93,
+    "pops": 0,
+    "pop_max_mm": 0.0,
+    "trunk_vs_oracle_max_mm": 70.1,
+    "trunk_bend_deg": {
+     "hips": 1.8,
+     "spine1": 12.3,
+     "spine2": 4.3,
+     "spine3": 4.2,
+     "chest": 14.0,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    }
+   }
+  },
+  {
+   "case": "R2 rear up: chest up 0.50 back 0.15, hind paws",
+   "target_off_mm": [
+    0.0,
+    150.0,
+    500.0
+   ],
+   "oracle": {
+    "miss_mm": 188.8,
+    "pin_err_mm": 0.12,
+    "mode": "direct",
+    "limit_violation_deg": 0.0,
+    "fk_rig_vs_oracle_mm": 0.0,
+    "fk_rig_pin_mm": 0.12,
+    "trunk_bend_deg": {
+     "hips": 15.7,
+     "spine1": 15.4,
+     "spine2": 19.6,
+     "spine3": 15.3,
+     "chest": 0.0,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    },
+    "seconds": 1.2
+   },
+   "tester_target": {
+    "miss_release_mm": 248.21,
+    "slip_max_mm": 0.22,
+    "pops": 0,
+    "pop_max_mm": 0.0,
+    "trunk_vs_oracle_max_mm": 78.9,
+    "trunk_bend_deg": {
+     "hips": 9.9,
+     "spine1": 20.0,
+     "spine2": 10.3,
+     "spine3": 20.0,
+     "chest": 20.0,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    }
+   },
+   "oracle_point": {
+    "miss_release_mm": 68.8,
+    "slip_max_mm": 0.17,
+    "pops": 0,
+    "pop_max_mm": 0.0,
+    "trunk_vs_oracle_max_mm": 97.6,
+    "trunk_bend_deg": {
+     "hips": 8.9,
+     "spine1": 20.1,
+     "spine2": 11.0,
+     "spine3": 20.1,
+     "chest": 19.8,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    }
+   }
+  },
+  {
+   "case": "R2b rear up half: chest up 0.30 back 0.05, hind paws",
+   "target_off_mm": [
+    0.0,
+    50.0,
+    300.0
+   ],
+   "oracle": {
+    "miss_mm": 37.3,
+    "pin_err_mm": 0.1,
+    "mode": "path",
+    "limit_violation_deg": 0.0,
+    "fk_rig_vs_oracle_mm": 0.0,
+    "fk_rig_pin_mm": 0.1,
+    "trunk_bend_deg": {
+     "hips": 11.2,
+     "spine1": 11.1,
+     "spine2": 20.0,
+     "spine3": 15.4,
+     "chest": 0.0,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    },
+    "seconds": 1.5
+   },
+   "tester_target": {
+    "miss_release_mm": 72.86,
+    "slip_max_mm": 0.17,
+    "pops": 0,
+    "pop_max_mm": 0.0,
+    "trunk_vs_oracle_max_mm": 68.1,
+    "trunk_bend_deg": {
+     "hips": 3.9,
+     "spine1": 19.9,
+     "spine2": 15.9,
+     "spine3": 20.1,
+     "chest": 19.6,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    }
+   },
+   "oracle_point": {
+    "miss_release_mm": 34.6,
+    "slip_max_mm": 0.07,
+    "pops": 0,
+    "pop_max_mm": 0.0,
+    "trunk_vs_oracle_max_mm": 75.4,
+    "trunk_bend_deg": {
+     "hips": 3.8,
+     "spine1": 20.0,
+     "spine2": 16.3,
+     "spine3": 20.1,
+     "chest": 20.0,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    }
+   }
+  },
+  {
+   "case": "R3 stretch: hips up 0.25 back 0.12, front paws",
+   "target_off_mm": [
+    0.0,
+    120.0,
+    250.0
+   ],
+   "oracle": {
+    "miss_mm": 0.0,
+    "pin_err_mm": 0.0,
+    "mode": "path",
+    "limit_violation_deg": 0.0,
+    "fk_rig_vs_oracle_mm": 0.0,
+    "fk_rig_pin_mm": 0.0,
+    "trunk_bend_deg": {
+     "hips": 22.4,
+     "spine1": 11.5,
+     "spine2": 1.8,
+     "spine3": 8.9,
+     "chest": 20.0,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    },
+    "seconds": 0.1
+   },
+   "tester_target": {
+    "miss_release_mm": 19.42,
+    "slip_max_mm": 0.1,
+    "pops": 0,
+    "pop_max_mm": 0.0,
+    "trunk_vs_oracle_max_mm": 61.8,
+    "trunk_bend_deg": {
+     "hips": 0.0,
+     "spine1": 20.0,
+     "spine2": 20.0,
+     "spine3": 1.6,
+     "chest": 16.5,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    }
+   },
+   "oracle_point": {
+    "miss_release_mm": 19.35,
+    "slip_max_mm": 0.1,
+    "pops": 0,
+    "pop_max_mm": 0.0,
+    "trunk_vs_oracle_max_mm": 61.9,
+    "trunk_bend_deg": {
+     "hips": 0.0,
+     "spine1": 20.0,
+     "spine2": 20.1,
+     "spine3": 1.6,
+     "chest": 16.6,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    }
+   }
+  },
+  {
+   "case": "R3b stretch: chest down 0.10 fwd 0.05, front paws (hips free)",
+   "target_off_mm": [
+    0.0,
+    -50.0,
+    -100.0
+   ],
+   "oracle": {
+    "miss_mm": 0.0,
+    "pin_err_mm": 0.0,
+    "mode": "path",
+    "limit_violation_deg": 0.0,
+    "fk_rig_vs_oracle_mm": 0.0,
+    "fk_rig_pin_mm": 0.0,
+    "trunk_bend_deg": {
+     "hips": 1.9,
+     "spine1": 2.1,
+     "spine2": 2.2,
+     "spine3": 2.4,
+     "chest": 2.5,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    },
+    "seconds": 3.1
+   },
+   "tester_target": {
+    "miss_release_mm": 4.86,
+    "slip_max_mm": 0.01,
+    "pops": 0,
+    "pop_max_mm": 0.0,
+    "trunk_vs_oracle_max_mm": 9.6,
+    "trunk_bend_deg": {
+     "hips": 0.9,
+     "spine1": 5.4,
+     "spine2": 2.0,
+     "spine3": 2.0,
+     "chest": 6.3,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    }
+   },
+   "oracle_point": {
+    "miss_release_mm": 4.86,
+    "slip_max_mm": 0.01,
+    "pops": 0,
+    "pop_max_mm": 0.0,
+    "trunk_vs_oracle_max_mm": 9.6,
+    "trunk_bend_deg": {
+     "hips": 0.9,
+     "spine1": 5.4,
+     "spine2": 2.0,
+     "spine3": 2.0,
+     "chest": 6.3,
+     "neck": 0.0,
+     "neck2": 0.0,
+     "head": 0.0
+    }
+   }
+  }
+ ],
+ "seconds": {
+  "reach": 24.8
+ }
+}

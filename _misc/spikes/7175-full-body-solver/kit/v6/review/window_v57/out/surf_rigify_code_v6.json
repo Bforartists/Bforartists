@@ -1,0 +1,49 @@
+{
+ "kind": "rigify",
+ "code": "<work>/kit/v6/review/window_v57/code_v6",
+ "auto_+0.12": {
+  "kind": "rot",
+  "chest_turn_deg": 44.81053687049866,
+  "hips_moved_mm": 0.0,
+  "unfollowed": 0,
+  "controls_written": 23,
+  "grab_point_final_vs_target_mm": 169.7056274844123,
+  "n_moves": 20
+ },
+ "auto_-0.12": {
+  "kind": "rot",
+  "chest_turn_deg": 44.81050820591984,
+  "hips_moved_mm": 0.0,
+  "unfollowed": 0,
+  "controls_written": 23,
+  "grab_point_final_vs_target_mm": 169.7056274844123,
+  "n_moves": 20
+ },
+ "auto_+0.00": {
+  "kind": "rot",
+  "chest_turn_deg": 0.0,
+  "hips_moved_mm": 0.0,
+  "unfollowed": 0,
+  "controls_written": 23,
+  "grab_point_final_vs_target_mm": 119.99999999974608,
+  "n_moves": 20
+ },
+ "twist_+0.12": {
+  "kind": "rot",
+  "chest_turn_deg": 57.0547472077969,
+  "hips_moved_mm": 0.0,
+  "unfollowed": 0,
+  "controls_written": 23,
+  "grab_point_final_vs_target_mm": 169.7056274844123,
+  "n_moves": 20
+ },
+ "trackball_+0.12": {
+  "kind": "rot",
+  "chest_turn_deg": 38.328656866806526,
+  "hips_moved_mm": 0.0,
+  "unfollowed": 0,
+  "controls_written": 23,
+  "grab_point_final_vs_target_mm": 169.7056274844123,
+  "n_moves": 20
+ }
+}

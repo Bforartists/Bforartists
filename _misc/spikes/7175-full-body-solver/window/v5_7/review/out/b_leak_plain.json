@@ -1,0 +1,154 @@
+[
+ {
+  "state": "clean 1",
+  "knee_vs_clean1_mm": 0.0,
+  "feet_vs_clean1_mm": 0.0,
+  "thigh_shin_L_quat": {
+   "mixamorig:LeftUpLeg": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mixamorig:LeftLeg": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "state": "clean 2",
+  "knee_vs_clean1_mm": 0.0,
+  "feet_vs_clean1_mm": 0.0,
+  "thigh_shin_L_quat": {
+   "mixamorig:LeftUpLeg": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mixamorig:LeftLeg": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "state": "baked",
+  "knee_vs_clean1_mm": 0.0,
+  "feet_vs_clean1_mm": 0.0,
+  "thigh_shin_L_quat": {
+   "mixamorig:LeftUpLeg": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mixamorig:LeftLeg": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "state": "after Remove (pressed at 25), no reset",
+  "knee_vs_clean1_mm": 217.3,
+  "feet_vs_clean1_mm": 300.1,
+  "thigh_shin_L_quat": {
+   "mixamorig:LeftUpLeg": [
+    0.9613,
+    0.1811,
+    -0.1031,
+    -0.1803
+   ],
+   "mixamorig:LeftLeg": [
+    0.9135,
+    -0.3818,
+    -0.1108,
+    0.0861
+   ]
+  }
+ },
+ {
+  "state": "scene() after bake+Remove",
+  "knee_vs_clean1_mm": 0.0,
+  "feet_vs_clean1_mm": 0.0,
+  "thigh_shin_L_quat": {
+   "mixamorig:LeftUpLeg": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mixamorig:LeftLeg": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "state": "holders",
+  "knee_vs_clean1_mm": 0.0,
+  "feet_vs_clean1_mm": 0.0,
+  "thigh_shin_L_quat": {
+   "mixamorig:LeftUpLeg": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mixamorig:LeftLeg": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "state": "after remove holders",
+  "knee_vs_clean1_mm": 0.0,
+  "feet_vs_clean1_mm": 0.0,
+  "thigh_shin_L_quat": {
+   "mixamorig:LeftUpLeg": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mixamorig:LeftLeg": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ },
+ {
+  "state": "scene() after holders",
+  "knee_vs_clean1_mm": 0.0,
+  "feet_vs_clean1_mm": 0.0,
+  "thigh_shin_L_quat": {
+   "mixamorig:LeftUpLeg": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ],
+   "mixamorig:LeftLeg": [
+    1.0,
+    0.0,
+    0.0,
+    0.0
+   ]
+  }
+ }
+]

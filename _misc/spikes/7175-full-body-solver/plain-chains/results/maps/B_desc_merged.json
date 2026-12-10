@@ -1,0 +1,493 @@
+{
+ "format": 2,
+ "engine": "plain",
+ "subject": "B",
+ "note": "generated from the bones only",
+ "armature": "PLAIN ARMATURE B",
+ "meshes": [
+  "PLAIN MESH B"
+ ],
+ "joints": {
+  "spine": {
+   "parent": null,
+   "bone": "spine",
+   "end": "head",
+   "kind": "ball"
+  },
+  "spine.001": {
+   "parent": "spine",
+   "bone": "spine.001",
+   "end": "head",
+   "kind": "ball"
+  },
+  "spine.002": {
+   "parent": "spine.001",
+   "bone": "spine.002",
+   "end": "head",
+   "kind": "ball"
+  },
+  "spine.003": {
+   "parent": "spine.002",
+   "bone": "spine.003",
+   "end": "head",
+   "kind": "ball"
+  },
+  "spine.004": {
+   "parent": "spine.003",
+   "bone": "spine.004",
+   "end": "head",
+   "kind": "ball"
+  },
+  "spine.005": {
+   "parent": "spine.004",
+   "bone": "spine.005",
+   "end": "head",
+   "kind": "ball"
+  },
+  "spine.006": {
+   "parent": "spine.005",
+   "bone": "spine.006",
+   "end": "head",
+   "kind": "ball"
+  },
+  "shoulder.L": {
+   "parent": "spine.003",
+   "bone": "shoulder.L",
+   "end": "head",
+   "kind": "ball"
+  },
+  "upper_arm.L": {
+   "parent": "shoulder.L",
+   "bone": "upper_arm.L",
+   "end": "head",
+   "kind": "ball"
+  },
+  "forearm.L": {
+   "parent": "upper_arm.L",
+   "bone": "forearm.L",
+   "end": "head",
+   "kind": "ball"
+  },
+  "hand.L": {
+   "parent": "forearm.L",
+   "bone": "hand.L",
+   "end": "head",
+   "kind": "ball"
+  },
+  "shoulder.R": {
+   "parent": "spine.003",
+   "bone": "shoulder.R",
+   "end": "head",
+   "kind": "ball"
+  },
+  "upper_arm.R": {
+   "parent": "shoulder.R",
+   "bone": "upper_arm.R",
+   "end": "head",
+   "kind": "ball"
+  },
+  "forearm.R": {
+   "parent": "upper_arm.R",
+   "bone": "forearm.R",
+   "end": "head",
+   "kind": "ball"
+  },
+  "hand.R": {
+   "parent": "forearm.R",
+   "bone": "hand.R",
+   "end": "head",
+   "kind": "ball"
+  },
+  "breast.L": {
+   "parent": "spine.003",
+   "bone": "breast.L",
+   "end": "head",
+   "kind": "ball"
+  },
+  "breast.R": {
+   "parent": "spine.003",
+   "bone": "breast.R",
+   "end": "head",
+   "kind": "ball"
+  },
+  "pelvis.L": {
+   "parent": "spine",
+   "bone": "pelvis.L",
+   "end": "head",
+   "kind": "ball"
+  },
+  "pelvis.R": {
+   "parent": "spine",
+   "bone": "pelvis.R",
+   "end": "head",
+   "kind": "ball"
+  },
+  "thigh.L": {
+   "parent": "spine",
+   "bone": "thigh.L",
+   "end": "head",
+   "kind": "ball"
+  },
+  "shin.L": {
+   "parent": "thigh.L",
+   "bone": "shin.L",
+   "end": "head",
+   "kind": "ball"
+  },
+  "foot.L": {
+   "parent": "shin.L",
+   "bone": "foot.L",
+   "end": "head",
+   "kind": "ball"
+  },
+  "toe.L": {
+   "parent": "foot.L",
+   "bone": "toe.L",
+   "end": "head",
+   "kind": "ball"
+  },
+  "heel.02.L": {
+   "parent": "foot.L",
+   "bone": "heel.02.L",
+   "end": "head",
+   "kind": "ball"
+  },
+  "thigh.R": {
+   "parent": "spine",
+   "bone": "thigh.R",
+   "end": "head",
+   "kind": "ball"
+  },
+  "shin.R": {
+   "parent": "thigh.R",
+   "bone": "shin.R",
+   "end": "head",
+   "kind": "ball"
+  },
+  "foot.R": {
+   "parent": "shin.R",
+   "bone": "foot.R",
+   "end": "head",
+   "kind": "ball"
+  },
+  "toe.R": {
+   "parent": "foot.R",
+   "bone": "toe.R",
+   "end": "head",
+   "kind": "ball"
+  },
+  "heel.02.R": {
+   "parent": "foot.R",
+   "bone": "heel.02.R",
+   "end": "head",
+   "kind": "ball"
+  },
+  "spine.006.tip": {
+   "parent": "spine.006",
+   "bone": "spine.006",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "hand.L.tip": {
+   "parent": "hand.L",
+   "bone": "hand.L",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "hand.R.tip": {
+   "parent": "hand.R",
+   "bone": "hand.R",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "breast.L.tip": {
+   "parent": "breast.L",
+   "bone": "breast.L",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "breast.R.tip": {
+   "parent": "breast.R",
+   "bone": "breast.R",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "pelvis.L.tip": {
+   "parent": "pelvis.L",
+   "bone": "pelvis.L",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "pelvis.R.tip": {
+   "parent": "pelvis.R",
+   "bone": "pelvis.R",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "toe.L.tip": {
+   "parent": "toe.L",
+   "bone": "toe.L",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "heel.02.L.tip": {
+   "parent": "heel.02.L",
+   "bone": "heel.02.L",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "toe.R.tip": {
+   "parent": "toe.R",
+   "bone": "toe.R",
+   "end": "tail",
+   "kind": "tip"
+  },
+  "heel.02.R.tip": {
+   "parent": "heel.02.R",
+   "bone": "heel.02.R",
+   "end": "tail",
+   "kind": "tip"
+  }
+ },
+ "frame": {
+  "up": [
+   0,
+   0,
+   1.0
+  ],
+  "forward": [
+   0,
+   -1.0,
+   0
+  ]
+ },
+ "size": {
+  "root": "spine",
+  "ground": [
+   "heel.02.R.tip"
+  ],
+  "ratio": 0.925,
+  "normalise": {
+   "height_m": 1.75,
+   "accept": [
+    0.0,
+    1000000000.0
+   ]
+  }
+ },
+ "mesh_follow": {
+  "spine": "spine",
+  "spine.001": "spine.001",
+  "spine.002": "spine.002",
+  "spine.003": "spine.003",
+  "spine.004": "spine.004",
+  "spine.005": "spine.005",
+  "spine.006": "spine.006",
+  "shoulder.L": "shoulder.L",
+  "upper_arm.L": "upper_arm.L",
+  "forearm.L": "forearm.L",
+  "hand.L": "hand.L",
+  "shoulder.R": "shoulder.R",
+  "upper_arm.R": "upper_arm.R",
+  "forearm.R": "forearm.R",
+  "hand.R": "hand.R",
+  "breast.L": "breast.L",
+  "breast.R": "breast.R",
+  "pelvis.L": "pelvis.L",
+  "pelvis.R": "pelvis.R",
+  "thigh.L": "thigh.L",
+  "shin.L": "shin.L",
+  "foot.L": "foot.L",
+  "toe.L": "toe.L",
+  "heel.02.L": "heel.02.L",
+  "thigh.R": "thigh.R",
+  "shin.R": "shin.R",
+  "foot.R": "foot.R",
+  "toe.R": "toe.R",
+  "heel.02.R": "heel.02.R"
+ },
+ "fk": {
+  "spine.001": {
+   "control": "spine.001",
+   "gain": 1.0
+  },
+  "spine.002": {
+   "control": "spine.002",
+   "gain": 1.0
+  },
+  "spine.003": {
+   "control": "spine.003",
+   "gain": 1.0
+  },
+  "spine.004": {
+   "control": "spine.004",
+   "gain": 1.0
+  },
+  "spine.005": {
+   "control": "spine.005",
+   "gain": 1.0
+  },
+  "spine.006": {
+   "control": "spine.006",
+   "gain": 1.0
+  },
+  "shoulder.L": {
+   "control": "shoulder.L",
+   "gain": 1.0
+  },
+  "upper_arm.L": {
+   "control": "upper_arm.L",
+   "gain": 1.0
+  },
+  "forearm.L": {
+   "control": "forearm.L",
+   "gain": 1.0
+  },
+  "hand.L": {
+   "control": "hand.L",
+   "gain": 1.0
+  },
+  "shoulder.R": {
+   "control": "shoulder.R",
+   "gain": 1.0
+  },
+  "upper_arm.R": {
+   "control": "upper_arm.R",
+   "gain": 1.0
+  },
+  "forearm.R": {
+   "control": "forearm.R",
+   "gain": 1.0
+  },
+  "hand.R": {
+   "control": "hand.R",
+   "gain": 1.0
+  },
+  "breast.L": {
+   "control": "breast.L",
+   "gain": 1.0
+  },
+  "breast.R": {
+   "control": "breast.R",
+   "gain": 1.0
+  },
+  "pelvis.L": {
+   "control": "pelvis.L",
+   "gain": 1.0
+  },
+  "pelvis.R": {
+   "control": "pelvis.R",
+   "gain": 1.0
+  },
+  "thigh.L": {
+   "control": "thigh.L",
+   "gain": 1.0
+  },
+  "shin.L": {
+   "control": "shin.L",
+   "gain": 1.0
+  },
+  "foot.L": {
+   "control": "foot.L",
+   "gain": 1.0
+  },
+  "toe.L": {
+   "control": "toe.L",
+   "gain": 1.0
+  },
+  "heel.02.L": {
+   "control": "heel.02.L",
+   "gain": 1.0
+  },
+  "thigh.R": {
+   "control": "thigh.R",
+   "gain": 1.0
+  },
+  "shin.R": {
+   "control": "shin.R",
+   "gain": 1.0
+  },
+  "foot.R": {
+   "control": "foot.R",
+   "gain": 1.0
+  },
+  "toe.R": {
+   "control": "toe.R",
+   "gain": 1.0
+  },
+  "heel.02.R": {
+   "control": "heel.02.R",
+   "gain": 1.0
+  }
+ },
+ "limbs": {},
+ "pins": {
+  "default": [],
+  "parts": {
+   "pin:spine.006": [
+    "spine.005",
+    "spine.006",
+    "spine.006.tip"
+   ],
+   "pin:hand.L": [
+    "forearm.L",
+    "hand.L",
+    "hand.L.tip"
+   ],
+   "pin:hand.R": [
+    "forearm.R",
+    "hand.R",
+    "hand.R.tip"
+   ],
+   "pin:breast.L": [
+    "spine.003",
+    "breast.L",
+    "breast.L.tip"
+   ],
+   "pin:breast.R": [
+    "spine.003",
+    "breast.R",
+    "breast.R.tip"
+   ],
+   "pin:pelvis.L": [
+    "spine",
+    "pelvis.L",
+    "pelvis.L.tip"
+   ],
+   "pin:pelvis.R": [
+    "spine",
+    "pelvis.R",
+    "pelvis.R.tip"
+   ],
+   "pin:toe.L": [
+    "foot.L",
+    "toe.L",
+    "toe.L.tip"
+   ],
+   "pin:heel.02.L": [
+    "foot.L",
+    "heel.02.L",
+    "heel.02.L.tip"
+   ],
+   "pin:toe.R": [
+    "foot.R",
+    "toe.R",
+    "toe.R.tip"
+   ],
+   "pin:heel.02.R": [
+    "foot.R",
+    "heel.02.R",
+    "heel.02.R.tip"
+   ]
+  },
+  "orient": []
+ },
+ "solver": {},
+ "scenarios": {},
+ "roles": {},
+ "_scale": 1.3029814338684083,
+ "plain_root": {
+  "control": "spine",
+  "joint": "spine"
+ }
+}

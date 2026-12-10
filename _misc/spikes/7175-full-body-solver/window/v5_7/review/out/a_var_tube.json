@@ -1,0 +1,229 @@
+{
+ "kind": "tube",
+ "cases": {
+  "t08 auto": {
+   "section": "t08",
+   "plan_kind": "rot",
+   "dj": "t08",
+   "lever": "t09",
+   "press_ms": 2.15,
+   "events": 16,
+   "calls": 18,
+   "steps": 16,
+   "step_ms_median": 2.9,
+   "step_ms_max": 3.57,
+   "first_frame_max_mm": 3.14,
+   "first_frame_joint": "t12.tip",
+   "first_mouse_mm": 0.53,
+   "total_moved_mm": {
+    "t01": 0.0,
+    "t02": 0.0,
+    "t03": 0.0,
+    "t04": 0.0,
+    "t05": 0.0,
+    "t06": 0.0,
+    "t07": 0.0,
+    "t08": 0.0,
+    "t09": 76.5,
+    "t10": 144.5,
+    "t11": 203.8,
+    "t12": 254.5,
+    "t12.tip": 296.6
+   },
+   "max_moved_mm": 296.59,
+   "slip_worst_mm": 0.0,
+   "pin_moved_vs_press_mm": {
+    "t01": 0.0
+   },
+   "pops": 0,
+   "pop_list": [],
+   "switches": [],
+   "angle_last": null,
+   "angles": [
+    32.38,
+    31.86,
+    31.72
+   ],
+   "result": {
+    "fit_ms": 1.4064000024518464,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 16,
+    "controls_written": 12,
+    "substeps": 18
+   },
+   "keys_added": null,
+   "section_rot_deg": 31.7,
+   "section_twist_deg": 6.2
+  },
+  "t08 twist": {
+   "section": "t08",
+   "plan_kind": "rot",
+   "dj": "t08",
+   "lever": "t09",
+   "press_ms": 2.02,
+   "events": 6,
+   "calls": 8,
+   "steps": 6,
+   "step_ms_median": 2.9,
+   "step_ms_max": 3.14,
+   "first_frame_max_mm": 0.0,
+   "first_frame_joint": "t12.tip",
+   "first_mouse_mm": 3.29,
+   "total_moved_mm": {
+    "t01": 0.0,
+    "t02": 0.0,
+    "t03": 0.0,
+    "t04": 0.0,
+    "t05": 0.0,
+    "t06": 0.0,
+    "t07": 0.0,
+    "t08": 0.0,
+    "t09": 0.0,
+    "t10": 0.0,
+    "t11": 0.0,
+    "t12": 0.0,
+    "t12.tip": 0.0
+   },
+   "max_moved_mm": 0.0,
+   "slip_worst_mm": 0.0,
+   "pin_moved_vs_press_mm": {
+    "t01": 0.0
+   },
+   "pops": 0,
+   "pop_list": [],
+   "switches": [],
+   "angle_last": null,
+   "angles": [
+    44.51,
+    42.69,
+    40.0
+   ],
+   "result": {
+    "fit_ms": 1.4131999996607192,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 6,
+    "controls_written": 12,
+    "substeps": 8
+   },
+   "keys_added": null,
+   "section_rot_deg": 40.0,
+   "section_twist_deg": 40.0
+  },
+  "t01 auto": {
+   "section": "t01",
+   "plan_kind": "rot",
+   "dj": "t01",
+   "lever": "t02",
+   "press_ms": 1.92,
+   "events": 12,
+   "calls": 14,
+   "steps": 12,
+   "step_ms_median": 3.1,
+   "step_ms_max": 3.91,
+   "first_frame_max_mm": 17.16,
+   "first_frame_joint": "t12.tip",
+   "first_mouse_mm": 1.41,
+   "total_moved_mm": {
+    "t01": 0.0,
+    "t02": 94.5,
+    "t03": 183.0,
+    "t04": 265.6,
+    "t05": 342.2,
+    "t06": 412.9,
+    "t07": 477.6,
+    "t08": 536.4,
+    "t09": 589.2,
+    "t10": 636.1,
+    "t11": 677.1,
+    "t12": 712.1,
+    "t12.tip": 741.1
+   },
+   "max_moved_mm": 741.13,
+   "slip_worst_mm": 0.0,
+   "pin_moved_vs_press_mm": {
+    "t01": 0.03
+   },
+   "pops": 0,
+   "pop_list": [],
+   "switches": [],
+   "angle_last": null,
+   "angles": [
+    23.03,
+    22.53,
+    22.31
+   ],
+   "result": {
+    "fit_ms": 1.583000001119217,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 12,
+    "controls_written": 12,
+    "substeps": 14
+   },
+   "keys_added": null,
+   "section_rot_deg": 22.3,
+   "section_twist_deg": 6.5
+  },
+  "t01 twist": {
+   "section": "t01",
+   "plan_kind": "rot",
+   "dj": "t01",
+   "lever": "t02",
+   "press_ms": 1.91,
+   "events": 7,
+   "calls": 9,
+   "steps": 7,
+   "step_ms_median": 2.93,
+   "step_ms_max": 3.25,
+   "first_frame_max_mm": 0.0,
+   "first_frame_joint": "t12.tip",
+   "first_mouse_mm": 2.96,
+   "total_moved_mm": {
+    "t01": 0.0,
+    "t02": 0.0,
+    "t03": 0.0,
+    "t04": 0.0,
+    "t05": 0.0,
+    "t06": 0.0,
+    "t07": 0.0,
+    "t08": 0.0,
+    "t09": 0.0,
+    "t10": 0.0,
+    "t11": 0.0,
+    "t12": 0.0,
+    "t12.tip": 0.0
+   },
+   "max_moved_mm": 0.0,
+   "slip_worst_mm": 0.0,
+   "pin_moved_vs_press_mm": {
+    "t01": 0.0
+   },
+   "pops": 0,
+   "pop_list": [],
+   "switches": [],
+   "angle_last": null,
+   "angles": [
+    44.51,
+    41.89,
+    40.0
+   ],
+   "result": {
+    "fit_ms": 1.59440000061295,
+    "keyed_channels": 0,
+    "updates": 2,
+    "settled": true,
+    "n_moves": 7,
+    "controls_written": 12,
+    "substeps": 9
+   },
+   "keys_added": null,
+   "section_rot_deg": 40.0,
+   "section_twist_deg": 40.0
+  }
+ }
+}

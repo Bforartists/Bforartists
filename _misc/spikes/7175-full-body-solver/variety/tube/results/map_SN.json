@@ -1,0 +1,209 @@
+{
+ "subject": "SN",
+ "n_joints": 21,
+ "n_bones": 19,
+ "frame": {
+  "ext_z": 0.06814375519752502,
+  "diag": 2.6374731063842773,
+  "rule": "up=chain axis root->farthest joint"
+ },
+ "up": [
+  0.0,
+  -0.999848619960794,
+  0.017399343737503365
+ ],
+ "fwd": [
+  1.0,
+  0.0,
+  0.0
+ ],
+ "height": 2.6369918144959197,
+ "scale_m": 1.42423547744751,
+ "K": 1.0,
+ "root": "s01",
+ "tips": [
+  "jaw_up.tip",
+  "jaw_low.tip"
+ ],
+ "stages": {
+  "g2": [
+   "jaw_up",
+   "jaw_low"
+  ],
+  "g3": [
+   "s02",
+   "s03",
+   "s04",
+   "s05",
+   "s06",
+   "s07",
+   "s08",
+   "s09",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "head"
+  ],
+  "g4": [
+   "s01"
+  ],
+  "trunk_set": [
+   "s01",
+   "s02",
+   "s03",
+   "s04",
+   "s05",
+   "s06",
+   "s07",
+   "s08",
+   "s09",
+   "s10",
+   "s11",
+   "s12",
+   "s13",
+   "s14",
+   "s15",
+   "s16",
+   "head",
+   "jaw_up"
+  ],
+  "top": "head"
+ },
+ "limb_chains": [],
+ "masses": {
+  "s01": 0.032,
+  "s02": 0.0596,
+  "s03": 0.0551,
+  "s04": 0.0552,
+  "s05": 0.0552,
+  "s06": 0.0552,
+  "s07": 0.0552,
+  "s08": 0.0552,
+  "s09": 0.0552,
+  "s10": 0.0552,
+  "s11": 0.0552,
+  "s12": 0.0552,
+  "s13": 0.0552,
+  "s14": 0.0552,
+  "s15": 0.0552,
+  "s16": 0.0548,
+  "head": 0.0569,
+  "jaw_up": 0.0276,
+  "jaw_low": 0.0271,
+  "jaw_up.tip": 0.0127,
+  "jaw_low.tip": 0.0123
+ },
+ "m_lo": [
+  3.0,
+  30.0,
+  300.0,
+  300.0
+ ],
+ "pin_parts": {
+  "pin:jaw_up": [
+   "head",
+   "jaw_up",
+   "jaw_up.tip"
+  ],
+  "pin:jaw_low": [
+   "head",
+   "jaw_low",
+   "jaw_low.tip"
+  ]
+ },
+ "default_pins": [],
+ "limbs": {},
+ "translate": {
+  "control": "s01",
+  "anchor": "s01",
+  "rotates": true
+ },
+ "n_map_lines": 290,
+ "kit_check_auto_map": "KeyError('reach')",
+ "kit_check_used": "<work>/variety/tube/code_patch\\check_map.py",
+ "kit_check": {
+  "problems": [],
+  "warnings": [],
+  "notes": [
+   "character height 2.64 m is outside 1.0 to 2.6 m and was not rescaled"
+  ],
+  "rest_vs_deform_mm": {
+   "max": 3.55271505522904e-13,
+   "worst": "jaw_low.tip"
+  },
+  "stopped": null,
+  "keys": [
+   "fit_fk",
+   "fixed_joints_with_control",
+   "fk_single_joint",
+   "hinge_axes",
+   "notes",
+   "overridden_in_stored_state",
+   "problems",
+   "rest_vs_deform_mm",
+   "skeleton",
+   "switch_states",
+   "switches",
+   "warnings",
+   "written_controls_without_parent_or_with_constraints"
+  ],
+  "fk_single_joint_worst_mm": 0.00027879978264329716,
+  "switch_states": [
+   {
+    "state": "stored",
+    "limb_modes": {},
+    "overridden_controls": [],
+    "fit": [
+     {
+      "pose": "reach",
+      "joint_max_mm": 0.00045988189170148645,
+      "worst": "jaw_up.tip"
+     },
+     {
+      "pose": "crouch",
+      "joint_max_mm": 0.00019771572316034172,
+      "worst": "jaw_low.tip"
+     }
+    ]
+   },
+   {
+    "state": "all_fk",
+    "limb_modes": {},
+    "overridden_controls": [],
+    "fit": [
+     {
+      "pose": "reach",
+      "joint_max_mm": 0.00045988189170148645,
+      "worst": "jaw_up.tip"
+     },
+     {
+      "pose": "crouch",
+      "joint_max_mm": 0.00019771572316034172,
+      "worst": "jaw_low.tip"
+     }
+    ]
+   },
+   {
+    "state": "all_ik",
+    "limb_modes": {},
+    "overridden_controls": [],
+    "fit": [
+     {
+      "pose": "reach",
+      "joint_max_mm": 0.00045988189170148645,
+      "worst": "jaw_up.tip"
+     },
+     {
+      "pose": "crouch",
+      "joint_max_mm": 0.00019771572316034172,
+      "worst": "jaw_low.tip"
+     }
+    ]
+   }
+  ]
+ }
+}
