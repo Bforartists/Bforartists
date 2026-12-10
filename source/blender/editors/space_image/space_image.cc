@@ -63,6 +63,7 @@
 
 #include "DRW_engine.hh"
 
+#include "image_bfa_layer_ops.hh"
 #include "image_intern.hh"
 
 #define LISTBASE_FOREACH(type, var, list) \
@@ -242,6 +243,8 @@ static void image_operatortypes()
   WM_operatortype_append(IMAGE_OT_open);
   /* BFA - paint layers spike: flatten operator. */
   WM_operatortype_append(IMAGE_OT_bfa_layers_flatten);
+  /* BFA - paint layers spike (layer undo): native layer operations. */
+  ed::image_layers::layer_ops_register();
   WM_operatortype_append(IMAGE_OT_file_browse);
   WM_operatortype_append(IMAGE_OT_match_movie_length);
   WM_operatortype_append(IMAGE_OT_replace);
