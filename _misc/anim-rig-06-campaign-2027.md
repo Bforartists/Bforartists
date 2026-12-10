@@ -65,6 +65,7 @@ From the maintainer, 24 November 2026.
 | Pose tools native (2 December 2026) | The pose tools are built in C++ wherever that makes them faster: the full body solver, pins, picking and highlight on the mesh. The goal for all of it is performant, integrated and compatible with Blender, gesture first: touch to pose, drag to rig. The Tier 0 solver prototype settles the method and the speed target |
 | Ideas from existing add-ons | Document and use them. See `anim-rig-07-addon-survey.md` |
 | Graph Editor layout (4 December 2026) | The Graph Editor keeps its own channel list and layout. No reorganised channel views or tabbed curves. The only addition is the planned Tool Shelf. Gizmos first: the transform box (Tier 0 interface work). Reference: AnimEasy, `anim-rig-07`, section A1 |
+| Four rigging terms (10 December 2026) | Detail levels are three show-levels on every rig, Low, Mid and High, as child collections of each part, built at any level and upgraded without losing placement. Mocap-compatible skeletons start with mesh2motion only. Bounding Bone is a niche tool, moved to `anim-rig-09-armature-edit-tools.md`. Proxy Rig Maker is a low-priority playback tool: husk pieces parented to bones, measured before promised. Task #7170 |
 
 ## 2. 🔁 How every tier is run
 
@@ -290,7 +291,8 @@ From the survey:
 - Face presets in three detail levels. Shape-key faces.
 - Fit a full rig into a mesh by template fitting. Map a rig from an existing model.
 - **Character kits**: body-part assets that carry mesh, rig and weights, and blend together when dropped.
-- Remaining Edit Mode helpers: Bounding Bone, Proxy Rig Maker.
+- Remaining Edit Mode helper: Proxy Rig Maker, as a low-priority playback tool (rigging document, 3.8).
+  Bounding Bone and the other small Armature Edit Mode tools are ideas in `anim-rig-09-armature-edit-tools.md`.
 
 From the survey:
 
@@ -331,9 +333,11 @@ From the survey:
 Ideas noted on 25 November 2026. Not designed, not placed in a tier, not decided.
 
 - **Husk proxy mesh.** Cut the character's mesh into pieces by weight and parent each piece to its
-  bone, with no deformation, as a fast stand-in for animating. This is likely what "Proxy Rig Maker"
-  in Tier 5 means. It is a speed-up under the "speed is handling" rule: the real mesh stays in the
-  file and renders. It could also serve the click targets for posing on the mesh, and the ghosts.
+  bone, with no deformation, as a fast stand-in for animating. Confirmed in #7170: this is what
+  "Proxy Rig Maker" in Tier 5 means, a low-priority tool for playback only. The planned playback
+  cache may make it unnecessary, and the rig itself is often the bottleneck, so measure first. It is a
+  speed-up under the "speed is handling" rule: the real mesh stays in the file and renders. It could
+  also serve the click targets for posing on the mesh, and the ghosts.
   To think about: where pieces are cut at a joint, how the stand-in is switched and kept up to date,
   one object or many.
 - **Quick secondary motion.** Wiggle-bone style follow-through that stays stable, applied by a short

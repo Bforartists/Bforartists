@@ -327,7 +327,7 @@ Added from the maintainer's own notes (April 2026):
 | 10 | Draw a stroke on the model to make a rig part | Rigging | None | No | Medium |
 | 11 | Map a rig from an existing model onto a new mesh | Rigging | BoneCraft marker detection, retarget mapping | No | High |
 | 12 | Better skin weights than automatic weights or voxel heat maps | Rigging | BoneCraft skin generation, to be tested | Possibly | Medium for guided weights, high for a new method |
-| 13 | Edit Mode helpers: Bounding Bone, Shapes Assignment, Proxy Rig Maker, Objects to Bones | Rigging | None | No | Low each |
+| 13 | Edit Mode helpers: Shapes Assignment, Proxy Rig Maker, Objects to Bones. Bounding Bone moved to the specialized Armature Edit Mode tools in `anim-rig-09-armature-edit-tools.md` | Rigging | None | No | Low each |
 | 14 | Motion markers to bones, from the Clip Editor, Sequencer video or webcam | Animation | None | No for tracked markers, yes or a model for markerless | Low for quick setup, very high for markerless |
 
 Added from the research and brainstorm in `anim-rig-04-research-and-puppetry.md`:
@@ -456,10 +456,10 @@ Suggested approach:
 Decisions already taken are recorded in `anim-rig-06-campaign-2027.md`, section 1. In short:
 learned features are opt-in through Coworker or optional downloads (decision 3 below), CC0 content is
 welcome as an opt-in library (decision 5), and the addons stay opt-in until beta-tested (decision 4).
-Core C++ work is now decided (1). Still open: the engine that builds the bones (2), the three notes
-that need a definition (6), and who owns the rig description (8).
+Core C++ work is now decided (1), and so are the engine that builds the bones (2, #7168), the four
+notes that needed a definition (6, #7170) and who owns the rig description (8, #7167).
 
-These need a maintainer decision before Phase 1 starts. A recommendation is given for each.
+The rest need a maintainer decision before Phase 1 starts. A recommendation is given for each.
 
 1. **Is core C++ work in scope for onion skin?** Proper onion skin needs Bforartists to evaluate the
    character at other frames without moving the playhead, the way native motion paths already do.
@@ -475,6 +475,9 @@ These need a maintainer decision before Phase 1 starts. A recommendation is give
    kept as plain data, with BoneCraft's component layer as the reference to study. Confirm with a
    short trial that builds the same arm both ways and compares bone count, driver count, depth and
    playback speed.*
+   Decided (#7168, 10 December 2026): our own part recipes, kept as plain data, built with a drag and
+   drop builder and designed for the four-level rule with IK anchoring in mind. The pose system is
+   separate and supports any rig through the rig description.
 3. **How far do we go with learned (AI) features?** Learned tweening, markerless capture and learned
    skinning each need a trained model, data we have the right to use, a runtime to ship, and a licence
    that fits a GPL application. *Recommendation: commit only to the rule-based and physics-based
@@ -484,10 +487,16 @@ These need a maintainer decision before Phase 1 starts. A recommendation is give
 5. **May we ship mocap-compatible skeletons?** Layouts published by engine and tool vendors have
    their own terms. *Recommendation: check before building any, and prefer mapping presets over
    shipping copies of the skeletons.*
-   Update: mesh2motion publishes rigs and animations under CC0, which may remove the need. See `anim-rig-04`, part A.3.
-6. **Three notes need a one-line definition** before design: Bounding Bone, Proxy Rig Maker, and the
-   "low, mid, high" collections. See the rigging document, sections 1.2 and 3.8.
+   Decided (#7170, 10 December 2026): start with mesh2motion skeleton compatibility only; its nine
+   skeletons were checked clean in #7181. No vendor or partner layouts for now. See `anim-rig-04`, part A.3.
+6. **Four notes needed a one-line definition** before design: Bounding Bone, Proxy Rig Maker, the
+   "low, mid, high" collections and the fourth mocap skeleton. Decided in #7170 (10 December 2026);
+   the definitions are in the rigging document, sections 1.2, 3.2 and 3.8. Bounding Bone turned out to be
+   one of a family of small Armature Edit Mode tools, collected in `anim-rig-09-armature-edit-tools.md`.
 7. **Five more decisions** from the research document are listed in `anim-rig-04`, part D: CC0 seed
    content, character kits, learned features as extensions, mouse puppetry (now Phase 4), and device input in the core.
 8. **Who owns the rig description format?** It will be relied on by both addons and by user files.
    *Recommendation: Bforartists maintainers own it, documented in the manual, versioned from the start.*
+   Decided (#7167, 6 and 10 December 2026): the maintainers own it, and the format is accepted as it is
+   for now: custom properties `bfa_rig_*` on the armature data, bone collections as parts, stored ids,
+   versioned from the start. See `anim-rig-08-rig-description.md`.

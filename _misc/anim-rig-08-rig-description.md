@@ -406,6 +406,10 @@ rest, and no pose-dependent data. A joint that slides is corrected by the writer
 moves the control by what the joint still lacks after the rig updates, as the spike's review did.
 The description does not carry that correction.
 
+**Follow-up from #7170 (10 December 2026):** the Low, Mid and High show-levels of a rig are child
+collections of each part collection. The format has no field for them yet. One is added with the
+feature that needs it, as #7167 decided for all later changes.
+
 **Possible later saving:** `bfa_rig_id_name` is half of the id overhead and only the third
 tie-breaker, so it could become optional.
 
