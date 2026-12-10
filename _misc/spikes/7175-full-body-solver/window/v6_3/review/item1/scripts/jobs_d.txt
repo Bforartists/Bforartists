@@ -1,0 +1,6 @@
+C tentacle 1 c1b.py C_tentacle_ortho
+C tentacle 0 c1b.py C_tentacle_persp
+C plain 0 c1b.py C_plain_persp
+C rigify 0 c1b.py C_rigify_persp
+C plain 1 c1b.py C_plain_ortho
+C rigify 1 c1b.py C_rigify_ortho

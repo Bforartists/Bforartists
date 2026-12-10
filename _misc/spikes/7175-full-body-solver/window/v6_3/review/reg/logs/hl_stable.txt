@@ -1,0 +1,90 @@
+plain leaves 1161 | unstable run-to-run in v6.2: 198, in v6.3: 227, in either: 245
+   of those, bool/str leaves unstable: []
+stable in both versions but different between v6.2 and v6.3: 0
+sections with unstable leaves: {'11_flick_tick_by_tick': 60, '16_release_stopped_early': 21, '12_far_target_release': 9, '21_v54_pin_vs_marker_vs_rig': 72, '15_budget_setting': 6, '14_erratic_300': 22, '8_switches_while_dragging': 7, '14_step_ms_all': 3, '15_carry_modes': 18, '17_pin_off_mid_drag_fades': 15, '19_rest_equals_rele
+stable in v6.2 but different from rv62_final reference: 49
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[2] 721.0 757.5
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[3] 539.9 612.1
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[4] 360.9 468.1
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[5] 219.0 325.5
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[6] 44.6 183.7
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[7] 32.5 44.6
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[8] <absent> 32.5
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[2] 183.2 146.7
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[3] 181.1 145.5
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[4] 179.1 144.1
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[5] 142.2 142.7
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[6] 176.8 142.1
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[7] 16.5 141.4
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[8] <absent> 16.5
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/n_ticks 7 8
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[5] 35.5 35.9
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/tick_ms_series[8] <absent> 11.2
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/worst_dragged_jump_mm 183.2 148.1
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/worst_joint_jump_any_event_mm 183.2 148.1
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[3] 7.7 13.2
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm free/dist_series[4] <absent> 7.7
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[3] 152.0 145.5
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm free/jump_series[4] <absent> 6.6
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm free/n_ticks 3 4
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm free/tick_ms_median 35.2 34.5
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm free/worst_distance_increase_mm -146.7 -5.499999999999999
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm free/worst_dragged_jump_mm 152.0 148.1
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm free/worst_joint_jump_any_event_mm 152.0 148.1
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm hips pinned/tick_ms_series[3] 40.7 43.3
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm hips pinned/tick_ms_worst 40.7 43.3
+   REFDIFF /14_erratic_300/foot_L/worst_jump_mm 77.43541647536331 78.73189392722027
+   REFDIFF /14_erratic_300/hand_R/worst_jump_mm 201.90842949951718 200.01078787199756
+   REFDIFF /15_budget_setting/10.0/substeps_per_step_median 2.0 1.0
+   REFDIFF /15_carry_modes/modes/hang/hips_moved_mm 275.6379892968986 275.63766418666165
+   REFDIFF /16_release_stopped_early/cases/hand_R 100 mm, 3 events, cap 1 ms (forced)/release/solve_ms 5.8 6.1
+   REFDIFF /16_release_stopped_early/cases/hand_R 1200 mm one event, default cap/release/solve_ms 253.8 254.2
+   REFDIFF /16_release_stopped_early/default_solve_ms/hand_R 1200 mm one event, default cap 253.8 254.2
+   REFDIFF /17_pin_off_mid_drag_fades/calls_until_faded/hand_L pin OFF mid-drag 109 102
+   REFDIFF /17_pin_off_mid_drag_fades/cases/hand_L pin OFF mid-drag/calls_until_faded 109 102
+   REFDIFF /20_v54_pins_through_undo_redo/C both feet pinned, right foot dragged, undo, then drag the hips/watch_after_next_drag_vs_before_first_drag_mm 0.01627358700216215 0.016344255228081445
+rigify leaves 1213 | unstable run-to-run in v6.2: 265, in v6.3: 293, in either: 336
+   of those, bool/str leaves unstable: ['/10_detail/head flick/pending_at_end', '/3b_cancel_while_pending/all_were_pending', '/3b_cancel_while_pending/rows/hand_R free, 2 ticks/pending_at_cancel']
+stable in both versions but different between v6.2 and v6.3: 0
+sections with unstable leaves: {'21_v54_pin_vs_marker_vs_rig': 99, '14_erratic_300': 23, '11_flick_tick_by_tick': 82, '16_release_stopped_early': 35, '7_step_ms_headless_pin_hips_hand_drag': 2, '10_detail': 9, '19_rest_equals_release': 5, '17_pin_off_mid_drag_fades': 21, '15_carry_modes': 2, '8_switches_while_dragging': 8, '15_b
+stable in v6.2 but different from rv62_final reference: 54
+   REFDIFF /10_detail/foot_R flick/immediate_joint_mm 2.60770320892334e-05 29.545466767324367
+   REFDIFF /10_detail/foot_R flick/pending_at_end False True
+   REFDIFF /10_detail/foot_R flick/settle_ticks 0 1
+   REFDIFF /10_detail/hand_R flick/channel_abs 7.830989261492505e-07 2.1113476122991415e-06
+   REFDIFF /10_detail/hand_R flick/immediate_joint_mm 0.0010933842052444815 0.002140927283901246
+   REFDIFF /10_detail/hand_R flick/joint_mm 0.0010933842052444815 0.002140927283901246
+   REFDIFF /10_detail/hand_R flick/mesh_mm 0.0020044277469304667 0.002348162503032873
+   REFDIFF /10_detail/head flick/channel_abs 2.3092675291991327e-06 6.471330493695859e-07
+   REFDIFF /10_immediate_joint_mm/foot_R flick 2.60770320892334e-05 29.545466767324367
+   REFDIFF /10_immediate_joint_mm/hand_R flick 0.0010933842052444815 0.002140927283901246
+   REFDIFF /10_out_and_back_joint_mm/hand_R flick 0.0010933842052444815 0.002140927283901246
+   REFDIFF /10_out_and_back_mesh_mm/hand_R flick 0.0020044277469304667 0.002348162503032873
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[0] 985.9 1021.5
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[1] 774.0 809.0
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[2] 600.3 634.8
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[3] 394.3 428.4
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[4] 189.4 257.2
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[5] 37.8 55.3
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/dist_series[6] <absent> 37.8
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[0] 214.1 178.5
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[1] 211.9 212.5
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[2] 173.7 174.2
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[3] 206.2 206.6
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[4] 205.3 171.5
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[5] 155.3 204.2
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/jump_series[6] <absent> 19.1
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/n_ticks 5 6
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/worst_distance_increase_mm -151.60000000000002 -17.5
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/worst_dragged_jump_mm 214.1 212.5
+   REFDIFF /11_flick_tick_by_tick/hand_R 1200 mm free/worst_joint_jump_any_event_mm 214.1 212.5
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[0] 386.0 421.6
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[1] 263.0 286.6
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[3] 190.1 191.1
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm hips pinned/dist_series[4] <absent> 190.1
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[0] 214.0 178.4
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[1] 127.1 135.8
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm hips pinned/jump_series[4] <absent> 15.3
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm hips pinned/n_ticks 3 4
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm hips pinned/tick_ms_series[4] <absent> 27.9
+   REFDIFF /11_flick_tick_by_tick/hand_R 600 mm hips pinned/worst_distance_increase_mm -11.800000000000011 -1.0

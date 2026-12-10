@@ -1,0 +1,17 @@
+H plain 0 c1b.py fin_plain_persp
+H rigify 0 c1b.py fin_rigify_persp
+H tentacle 0 c1b.py fin_tentacle_persp
+H plain 1 c1b.py fin_plain_ortho
+H rigify 1 c1b.py fin_rigify_ortho
+H tentacle 1 c1b.py fin_tentacle_ortho
+H plain 0 c2.py fin_c2_plain
+H rigify 0 c2.py fin_c2_rigify
+H tentacle 0 c2.py fin_c2_tentacle
+H plain 0 c7.py fin_c7_plain
+H rigify 0 c7.py fin_c7_rigify
+H tentacle 0 c7.py fin_c7_tentacle
+H plain 0 c3.py fin_c3_plain P_ANGLES=30;P_ONLY=LeftForeArm,RightLeg,LeftArm,Neck
+H rigify 0 c3.py fin_c3_rigify P_ANGLES=30;P_ONLY=farm_L,shin_R,uarm_L,neck
+H tentacle 0 c3.py fin_c3_tentacle P_ANGLES=30;P_ONLY=t07,t11
+I plain 0 c1b.py fin_I_plain_persp PUPPET_ROT_MAP=0
+I tentacle 0 c1b.py fin_I_tentacle_persp PUPPET_ROT_MAP=0

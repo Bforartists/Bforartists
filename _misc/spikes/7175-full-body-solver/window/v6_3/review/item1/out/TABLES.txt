@@ -1,0 +1,118 @@
+ITEM 1 REVIEW TABLES (A = v6.2 mapping, B = v6.3 delivered, C = v6.3 + RV63 patch); raw rows in out/<tag>/
+
+==== cameras: persp
+rig       ver  |  ctrl flips  w6deg med.err |   alt  wrong noturn   via  artf
+plain     A    |   172    64      5    32.6 |   392    177      0     0    24
+plain     B    |   196     0    196     0.9 |   392      0      0     0     0
+plain     C    |   196     0    196     0.9 |   392      0      0     0     0
+rigify    A    |   174    66      3    32.7 |   396    111      2    46    24
+rigify    B    |   198     0    192     0.8 |   396      0      0    46     0
+rigify    C    |   198     0    192     0.8 |   396      0      0    46     0
+tentacle  A    |   114    56      6    54.8 |   228    120      1     0     0
+tentacle  B    |   114     0    113     2.0 |   228      1      1     0     0
+tentacle  C    |   114     0    112     2.2 |   228      0      1     0     0
+==== cameras: ortho
+rig       ver  |  ctrl flips  w6deg med.err |   alt  wrong noturn   via  artf
+plain     A    |   107    32      2    31.5 |   242    104      4     0    26
+plain     B    |   121     0    121     0.6 |   242      0      0     0    12
+plain     C    |   121     0    121     0.6 |   242      0      0     0    12
+rigify    A    |   112    34      3    31.4 |   252     70     16    24    26
+rigify    B    |   126     0    123     0.7 |   252      0      0    26    12
+rigify    C    |   126     0    123     0.7 |   252      0      0    26    12
+tentacle  A    |    77    38      3    38.4 |   154     79      0     0     0
+tentacle  B    |    77     0     77     1.0 |   154      7      3     0     0
+tentacle  C    |    77     0     77     0.9 |   154      7      3     0     0
+
+--- press without move / Esc / undo pushes / dead zone exit (c2)
+rig       ver |  nomove    esc    undo | exit-sample jump mm (max/med) | neighbour steps after exit mm (med/max) | bone angle change in the exit sample deg (max)
+plain     A   |   875.5  0.000       0 | 117.42 / 29.43  (n= 84)    |  29.66 / 129.89                | 3.64
+plain     B   |     0.0  0.000       0 |   0.00 / 0.00   (n= 84)    |   5.67 / 34.84                 | 0.00
+plain     C   |     0.0  0.000       0 |   0.00 / 0.00   (n= 84)    |   5.76 / 34.84                 | 0.00
+rigify    A   |   871.1  0.000       0 | 112.44 / 27.41  (n= 84)    |  28.68 / 121.50                | 3.83
+rigify    B   |     0.0  0.000       0 |   0.00 / 0.00   (n= 84)    |   5.40 / 34.30                 | 0.00
+rigify    C   |     0.0  0.000       0 |   0.00 / 0.00   (n= 84)    |   5.40 / 34.30                 | 0.00
+tentacle  A   |  1119.4  0.000       0 | 263.12 / 54.15  (n= 51)    |  57.51 / 250.47                | 0.49
+tentacle  B   |     0.0  0.000       0 |   0.00 / 0.00   (n= 51)    |   7.35 / 37.85                 | 0.00
+tentacle  C   |     0.0  0.000       0 |   0.00 / 0.00   (n= 51)    |   7.35 / 37.85                 | 0.00
+
+--- pin + lock (c3, Ctrl 30 deg, camera yaw 28 pitch 6): slip mm of the pinned hips, J world turn, locked parent LOCAL turn
+=== plain (c3)
+bone         cfg       | A: slip mm, J world turn, par local turn, twist J | B: slip mm, J world turn, par local turn, twist J | C: slip mm, J world turn, par local turn, twist J
+LeftArm      pin       |    0.000   32.9  0.00  -26.8 |    0.000   29.6  0.00  -12.9 |    0.000   29.6  0.00  -12.8
+LeftArm      pin+lock  |    0.000   32.9  0.00  -26.8 |    0.000   29.6  0.00  -12.9 |    0.000   29.6  0.00  -12.8
+LeftForeArm  pin       |    0.007   34.8 31.16  -24.3 |    0.044   29.6 67.31  -15.7 |    0.035   28.4 62.36  -15.6
+LeftForeArm  pin+lock  |    0.041   34.8  0.00  -24.3 |   78.183   27.3  0.00  -15.8 |    0.388   17.0  0.00  -15.9
+RightLeg     pin       |    1.808   29.7 51.92  -28.8 |   19.166   28.0 126.34    4.7 |    0.454   10.6 10.04    3.8
+RightLeg     pin+lock  |   10.832   29.6  0.00  -28.8 |   77.999   25.1  0.00    4.6 |    0.375    8.9  0.00    2.6
+=== rigify (c3)
+bone         cfg       | A: slip mm, J world turn, par local turn, twist J | B: slip mm, J world turn, par local turn, twist J | C: slip mm, J world turn, par local turn, twist J
+uarm_L       pin       |    0.000   31.9  0.00  -26.7 |    0.000   30.0  0.00  -13.0 |    0.000   29.9  0.00  -13.0
+uarm_L       pin+lock  |    0.000   31.9  0.00  -26.7 |    0.000   30.0  0.00  -13.0 |    0.000   29.9  0.00  -13.0
+farm_L       pin       |    0.004   34.0 24.04  -23.7 |   17.055   28.6 86.22  -15.4 |    0.190   24.2 42.77  -15.4
+farm_L       pin+lock  |   19.224   33.8  0.03  -23.7 |   82.502   26.3  0.02  -15.3 |    0.349   16.4  0.02  -15.1
+shin_R       pin       |   10.620   29.8 29.83  -28.9 |   72.621   25.8 25.41    4.6 |    0.447   10.5  7.57    3.8
+shin_R       pin+lock  |   11.672   27.1  0.00  -26.2 |   65.806   23.8  0.00    4.2 |    0.066    5.5  0.00    0.0
+=== tentacle (c3)
+bone         cfg       | A: slip mm, J world turn, par local turn, twist J | B: slip mm, J world turn, par local turn, twist J | C: slip mm, J world turn, par local turn, twist J
+t07          pin       |    0.000   32.5  0.00  -24.2 |    0.000   30.8  0.00  -14.3 |    0.000   30.4  0.54  -14.3
+t07          pin+lock  |    0.000   32.5  0.00  -24.2 |    0.000   30.8  0.00  -14.3 |    0.000   30.4  0.00  -14.3
+t11          pin       |    0.000   33.7  0.00  -22.5 |    0.000   30.1  0.00  -14.0 |    0.000   30.1  0.00  -14.0
+t11          pin+lock  |    0.000   33.7  0.00  -22.5 |    0.000   30.1  0.00  -14.0 |    0.000   30.1  0.00  -14.0
+
+--- same with Alt (twist)
+=== plain (c3alt)
+bone         cfg       | B: slip mm, J world turn, par local turn, twist J | C: slip mm, J world turn, par local turn, twist J
+LeftArm      pin       |    0.000   90.2  0.00  -90.1 |    0.000   93.0  0.00  -93.0
+LeftArm      pin+lock  |    0.000   90.2  0.00  -90.1 |    0.000   93.0  0.00  -93.0
+LeftForeArm  pin       |    0.001   92.8 66.82  -92.8 |    0.001   92.7 66.69  -92.7
+LeftForeArm  pin+lock  |    0.000    0.0  0.00    0.0 |    0.000    0.0  0.00    0.0
+RightLeg     pin       |   24.828  149.8 94.13 -149.8 |    0.106  127.3 91.55 -127.2
+RightLeg     pin+lock  |    0.000    0.0  0.00    0.0 |    0.000    0.0  0.00    0.0
+=== rigify (c3alt)
+bone         cfg       | B: slip mm, J world turn, par local turn, twist J | C: slip mm, J world turn, par local turn, twist J
+uarm_L       pin       |    0.000  115.5  0.00 -115.5 |    0.000  115.3  0.00 -115.3
+uarm_L       pin+lock  |    0.000  115.5  0.00 -115.5 |    0.000  115.3  0.00 -115.3
+farm_L       pin       |    0.001   92.7 66.96  -92.7 |    0.001   92.6 66.82  -92.6
+farm_L       pin+lock  |    0.000    0.0  0.02    0.0 |    0.000    0.0  0.02    0.0
+shin_R       pin       |   46.681  140.7 50.72 -140.7 |    0.069   51.4 50.77  -51.3
+shin_R       pin+lock  |    0.000    0.0  0.00    0.0 |    0.000    0.0  0.00    0.0
+=== tentacle (c3alt)
+
+--- zoom (dead zone)
+=== plain B (cw of 30 deg sweep; 0 = nothing happened)
+  zoom 0.75x (character 675 px): 12 presses, 12 within 6 deg of 30, 0 did nothing (|turn|<3)
+  zoom 2.25x (character 2025 px): 12 presses, 9 within 6 deg of 30, 3 did nothing (|turn|<3)
+  zoom 4.50x (character 4050 px): 12 presses, 6 within 6 deg of 30, 6 did nothing (|turn|<3)
+=== plain C (cw of 30 deg sweep; 0 = nothing happened)
+  zoom 0.75x (character 675 px): 12 presses, 12 within 6 deg of 30, 0 did nothing (|turn|<3)
+  zoom 2.25x (character 2025 px): 12 presses, 12 within 6 deg of 30, 0 did nothing (|turn|<3)
+  zoom 4.50x (character 4050 px): 12 presses, 12 within 6 deg of 30, 0 did nothing (|turn|<3)
+=== rigify B (cw of 30 deg sweep; 0 = nothing happened)
+  zoom 0.75x (character 675 px): 12 presses, 12 within 6 deg of 30, 0 did nothing (|turn|<3)
+  zoom 2.25x (character 2025 px): 12 presses, 9 within 6 deg of 30, 3 did nothing (|turn|<3)
+  zoom 4.50x (character 4050 px): 12 presses, 6 within 6 deg of 30, 6 did nothing (|turn|<3)
+=== rigify C (cw of 30 deg sweep; 0 = nothing happened)
+  zoom 0.75x (character 675 px): 12 presses, 12 within 6 deg of 30, 0 did nothing (|turn|<3)
+  zoom 2.25x (character 2025 px): 12 presses, 12 within 6 deg of 30, 0 did nothing (|turn|<3)
+  zoom 4.50x (character 4050 px): 12 presses, 12 within 6 deg of 30, 0 did nothing (|turn|<3)
+=== tentacle B (cw of 30 deg sweep; 0 = nothing happened)
+  zoom 0.75x (character 675 px): 8 presses, 8 within 6 deg of 30, 0 did nothing (|turn|<3)
+  zoom 2.25x (character 2025 px): 8 presses, 7 within 6 deg of 30, 1 did nothing (|turn|<3)
+  zoom 4.50x (character 4050 px): 8 presses, 5 within 6 deg of 30, 3 did nothing (|turn|<3)
+=== tentacle C (cw of 30 deg sweep; 0 = nothing happened)
+  zoom 0.75x (character 675 px): 8 presses, 8 within 6 deg of 30, 0 did nothing (|turn|<3)
+  zoom 2.25x (character 2025 px): 8 presses, 8 within 6 deg of 30, 0 did nothing (|turn|<3)
+  zoom 4.50x (character 4050 px): 8 presses, 8 within 6 deg of 30, 0 did nothing (|turn|<3)
+out/B_plain_persp/ctrl_plain_new_persp.json alt cases 392 wrong 0
+out/B_plain_ortho/ctrl_plain_new_ortho.json alt cases 250 wrong 0
+out/B_rigify_persp/ctrl_rigify_new_persp.json alt cases 396 wrong 0
+out/B_rigify_ortho/ctrl_rigify_new_ortho.json alt cases 260 wrong 0
+out/B_tentacle_persp/ctrl_tentacle_new_persp.json alt cases 228 wrong 1
+    1 REAL wrong direction (twist -2.1)
+       3q high t03 skin -1 tw -2.1 probe None hinge False cosv -0.74 redir - lo [-3.14, -3.14, -3.14] hi [3.14, 3.14, 3.14] -> REAL wrong direction
+out/B_tentacle_ortho/ctrl_tentacle_new_ortho.json alt cases 154 wrong 7
+    2 REAL wrong direction (twist 6.1)
+    2 REAL wrong direction (twist 6.0)
+    1 REAL wrong direction (twist 6.7)
+    1 REAL wrong direction (twist -3.4)
+    1 small demand (3x travel turns -43.1)

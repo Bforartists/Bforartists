@@ -1,0 +1,109 @@
+﻿=== CASE -Launch <work>/window/v6_3\scenes\launch_tentacle_wall.json 
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<temp> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST=sentinel | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_3\session\custom_tentacle_wall_20261210_172043.blend --python <work>/window/v6_3\code\launch_user.py -- custom <work>/window/v6_3\tmp <work>/window/v6_3\logs <work>/window/v6_3\session\launch_tentacle_wall_20261210_172043.json
+OUT working copy: <work>/window/v6_3\session\custom_tentacle_wall_20261210_172043.blend
+OUT launch json: <work>/window/v6_3\session\launch_tentacle_wall_20261210_172043.json
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<temp> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST=sentinel | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL=
+  files before/after: 106 / 106; session False->False, tmp False->False, logs False->False; env identical: True
+  path exists=True  <bforartists>\bin\bforartists.exe
+  path exists=False  <work>/window/v6_3\session\custom_tentacle_wall_20261210_172043.blend
+  path exists=True  <work>/window/v6_3\code\launch_user.py
+  path exists=False  <work>/window/v6_3\tmp <work>/window/v6_3\logs <work>/window/v6_3\session\launch_tentacle_wall_20261210_172043.json
+  launch blend exists=True <work>/window/v6_3\scenes\tentacle_wall.blend
+  launch map exists=True <work>/variety/tube/review/maps/T12__tilt30.json
+=== CASE -Launch <work>/window/v6_3\scenes\launch_biped_steps.json 
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<temp> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST=sentinel | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_3\session\custom_biped_steps_20261210_172043.blend --python <work>/window/v6_3\code\launch_user.py -- custom <work>/window/v6_3\tmp <work>/window/v6_3\logs <work>/window/v6_3\session\launch_biped_steps_20261210_172043.json
+OUT working copy: <work>/window/v6_3\session\custom_biped_steps_20261210_172043.blend
+OUT launch json: <work>/window/v6_3\session\launch_biped_steps_20261210_172043.json
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<temp> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST=sentinel | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL=
+  files before/after: 106 / 106; session False->False, tmp False->False, logs False->False; env identical: True
+  path exists=True  <bforartists>\bin\bforartists.exe
+  path exists=False  <work>/window/v6_3\session\custom_biped_steps_20261210_172043.blend
+  path exists=True  <work>/window/v6_3\code\launch_user.py
+  path exists=False  <work>/window/v6_3\tmp <work>/window/v6_3\logs <work>/window/v6_3\session\launch_biped_steps_20261210_172043.json
+  launch blend exists=True <work>/window/v6_3\scenes\biped_steps.blend
+=== CASE -Rig plain 
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<temp> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST=sentinel | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_3\session\plain_20261210_172044.blend --python <work>/window/v6_3\code\launch_user.py -- plain <work>/window/v6_3\tmp <work>/window/v6_3\logs
+OUT working copy: <work>/window/v6_3\session\plain_20261210_172044.blend
+OUT launch json: 
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<temp> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST=sentinel | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL=
+  files before/after: 106 / 106; session False->False, tmp False->False, logs False->False; env identical: True
+  path exists=True  <bforartists>\bin\bforartists.exe
+  path exists=False  <work>/window/v6_3\session\plain_20261210_172044.blend
+  path exists=True  <work>/window/v6_3\code\launch_user.py
+=== CASE -Rig rigify 
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<temp> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST=sentinel | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_3\session\rigify_20261210_172044.blend --python <work>/window/v6_3\code\launch_user.py -- rigify <work>/window/v6_3\tmp <work>/window/v6_3\logs
+OUT working copy: <work>/window/v6_3\session\rigify_20261210_172044.blend
+OUT launch json: 
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<temp> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST=sentinel | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL=
+  files before/after: 106 / 106; session False->False, tmp False->False, logs False->False; env identical: True
+  path exists=True  <bforartists>\bin\bforartists.exe
+  path exists=False  <work>/window/v6_3\session\rigify_20261210_172044.blend
+  path exists=True  <work>/window/v6_3\code\launch_user.py
+=== CASE -Launch <work>/window/v6_3\scenes\launch_tentacle_wall.json -Graceful
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<temp> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST=sentinel | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_3\session\custom_tentacle_wall_20261210_172045.blend --python <work>/window/v6_3\code\launch_user.py -- custom <work>/window/v6_3\tmp <work>/window/v6_3\logs <work>/window/v6_3\session\launch_tentacle_wall_20261210_172045.json
+OUT working copy: <work>/window/v6_3\session\custom_tentacle_wall_20261210_172045.blend
+OUT launch json: <work>/window/v6_3\session\launch_tentacle_wall_20261210_172045.json
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<temp> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST=sentinel | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL=
+  files before/after: 106 / 106; session False->False, tmp False->False, logs False->False; env identical: True
+  path exists=True  <bforartists>\bin\bforartists.exe
+  path exists=False  <work>/window/v6_3\session\custom_tentacle_wall_20261210_172045.blend
+  path exists=True  <work>/window/v6_3\code\launch_user.py
+  path exists=False  <work>/window/v6_3\tmp <work>/window/v6_3\logs <work>/window/v6_3\session\launch_tentacle_wall_20261210_172045.json
+  launch blend exists=True <work>/window/v6_3\scenes\tentacle_wall.blend
+  launch map exists=True <work>/variety/tube/review/maps/T12__tilt30.json
+=== CASE -Launch <work>/window/v6_3\scenes\launch_biped_steps.json -Graceful
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<temp> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST=sentinel | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_3\session\custom_biped_steps_20261210_172045.blend --python <work>/window/v6_3\code\launch_user.py -- custom <work>/window/v6_3\tmp <work>/window/v6_3\logs <work>/window/v6_3\session\launch_biped_steps_20261210_172045.json
+OUT working copy: <work>/window/v6_3\session\custom_biped_steps_20261210_172045.blend
+OUT launch json: <work>/window/v6_3\session\launch_biped_steps_20261210_172045.json
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<temp> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST=sentinel | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL=
+  files before/after: 106 / 106; session False->False, tmp False->False, logs False->False; env identical: True
+  path exists=True  <bforartists>\bin\bforartists.exe
+  path exists=False  <work>/window/v6_3\session\custom_biped_steps_20261210_172045.blend
+  path exists=True  <work>/window/v6_3\code\launch_user.py
+  path exists=False  <work>/window/v6_3\tmp <work>/window/v6_3\logs <work>/window/v6_3\session\launch_biped_steps_20261210_172045.json
+  launch blend exists=True <work>/window/v6_3\scenes\biped_steps.blend
+=== CASE -Rig plain -Graceful
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<temp> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST=sentinel | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_3\session\plain_20261210_172045.blend --python <work>/window/v6_3\code\launch_user.py -- plain <work>/window/v6_3\tmp <work>/window/v6_3\logs
+OUT working copy: <work>/window/v6_3\session\plain_20261210_172045.blend
+OUT launch json: 
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<temp> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST=sentinel | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL=
+  files before/after: 106 / 106; session False->False, tmp False->False, logs False->False; env identical: True
+  path exists=True  <bforartists>\bin\bforartists.exe
+  path exists=False  <work>/window/v6_3\session\plain_20261210_172045.blend
+  path exists=True  <work>/window/v6_3\code\launch_user.py
+=== CASE -Rig rigify -Graceful
+ENV_BEFORE BLENDER_USER_RESOURCES= | TEMP=<temp> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST=sentinel | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL=
+OUT DRY RUN would start: <bforartists>\bin\bforartists.exe --factory-startup -p 80 60 1500 900 <work>/window/v6_3\session\rigify_20261210_172046.blend --python <work>/window/v6_3\code\launch_user.py -- rigify <work>/window/v6_3\tmp <work>/window/v6_3\logs
+OUT working copy: <work>/window/v6_3\session\rigify_20261210_172046.blend
+OUT launch json: 
+ENV_AFTER  BLENDER_USER_RESOURCES= | TEMP=<temp> | TMP=<temp> | PYTHONDONTWRITEBYTECODE= | PUPPET_W5_SELFTEST=sentinel | PUPPET_CHEST_HOLD_W= | PUPPET_TUNING= | PUPPET_GRACEFUL=
+  files before/after: 106 / 106; session False->False, tmp False->False, logs False->False; env identical: True
+  path exists=True  <bforartists>\bin\bforartists.exe
+  path exists=False  <work>/window/v6_3\session\rigify_20261210_172046.blend
+  path exists=True  <work>/window/v6_3\code\launch_user.py
+
+SUMMARY
+
+case                                                                                                 printed written en
+                                                                                                                     vs
+                                                                                                                     am
+                                                                                                                      e
+----                                                                                                 ------- ------- --
+-Launch <work>/window/v6_3\scenes\launch_tentacle_wall.json              True   False ue
+-Launch <work>/window/v6_3\scenes\launch_biped_steps.json                True   False ue
+-Rig plain                                                                                              True   False ue
+-Rig rigify                                                                                             True   False ue
+-Launch <work>/window/v6_3\scenes\launch_tentacle_wall.json -Graceful    True   False ue
+-Launch <work>/window/v6_3\scenes\launch_biped_steps.json -Graceful      True   False ue
+-Rig plain -Graceful                                                                                    True   False ue
+-Rig rigify -Graceful                                                                                   True   False ue
+
+
+

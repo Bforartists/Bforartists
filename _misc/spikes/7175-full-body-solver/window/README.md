@@ -1,4 +1,4 @@
-# Puppet Pose window tool, versions 5 to 6.2: record (tracker task #7175)
+# Puppet Pose window tool, versions 5 to 6.3: record (tracker task #7175)
 
 The window tool is the hands-on edition of the puppet kit: a Python add-on-style prototype that adds a "Puppet Pose" tool to Pose Mode (drag a joint or the skin, pins, locks, auto key). It runs on a version of the kit in `../kit/`. Each version folder is one window edition. An overview with the verdict of each independent review is in `../PUPPET_ROUNDS.md`.
 
@@ -19,6 +19,7 @@ The window tool is the hands-on edition of the puppet kit: a Python add-on-style
 | `v6_0/` | `kit/v6_1` | contacts over time as keys on the bone, held on a hidden NLA layer; one-way rule, re-entry, mouse first | `README.md`, `FIX_REPORT_V6_0.md`, `TRY_ME.md` | `review/REVIEW.md` |
 | `v6_1/` | `kit/v6_1` | skin drag restored, right-click pie menu instead of hover badges, contacts held live (no layer, no generated keys), bake only on request, flip guard | `README.md`, `FIX_REPORT_V6_1W.md`, `TRY_ME.md` | `review/REVIEW.md` |
 | `v6_2/` | `kit/v6_1` | the animator's own key wins on its frame (normal-mode keys on a held limb), the bake is muted while working and on only inside a save, state gaps closed | `README.md`, `FIX_REPORT_V6_2W.md`, `TRY_ME.md` | `review/REVIEW.md` |
+| `v6_3/` | `kit/v6_1` | Ctrl and Alt drags follow the mouse on the screen, contact pie with key, end and remove entries, shorter labels and separate colours for recorded marks; limits that give way gradually tried and left off | `README.md`, `FIX_REPORT_V6_3W.md`, `TRY_ME.md` | `review/REVIEW.md` |
 
 Each folder has `code/` (the window code only), `KIT.md` (which kit version it runs on, and which kit files are not repeated), `TRY_ME.md` (the text for the person trying it by hand), the launchers `launch_user_window.ps1` (starts one separate window for a hands-on try) and `launch_test_window.ps1`, the headless runners (`run_*.sh`), and where they exist `tests/` (test scripts and small result tables), `review/` (`REVIEW.md`, scripts, small `out/` tables, `code_patch` copies or, from 6.0 on, diffs) and `pictures/`.
 
@@ -28,7 +29,7 @@ The fix reports of window versions 5 to 5.4 were never written to disk and are l
 
 ## Paths were made relative
 
-Same rules as in `../kit/README.md`: local drive paths in text files are placeholders (`<work>`, `<rigs>`, `<bforartists>`, `<temp>`); in the Python, shell and PowerShell scripts the places are read from the environment variables `PUPPET_WORK`, `PUPPET_RIGS` and `BFORARTISTS`. The PowerShell launcher of version 5.4 and later derives its work folder from its own location. In the texts, `v5_9_window\` is `window/v5_9/` and `v6_0_window\` is `window/v6_0/` and `v6_1_window\` is `window/v6_1/` and `v6_2_window\` is `window/v6_2/`.
+Same rules as in `../kit/README.md`: local drive paths in text files are placeholders (`<work>`, `<rigs>`, `<bforartists>`, `<temp>`); in the Python, shell and PowerShell scripts the places are read from the environment variables `PUPPET_WORK`, `PUPPET_RIGS` and `BFORARTISTS`. The PowerShell launcher of version 5.4 and later derives its work folder from its own location. In the texts, `v5_9_window\` is `window/v5_9/` and `v6_0_window\` is `window/v6_0/` and `v6_1_window\` is `window/v6_1/` and `v6_2_window\` is `window/v6_2/` and `v6_3_window\` is `window/v6_3/`.
 
 ## Not included, and why
 
@@ -38,4 +39,4 @@ Same rules as in `../kit/README.md`: local drive paths in text files are placeho
 - The scene of version 5.9 (`scenes/tentacle_wall.blend`) is a Blender file and is not included; `scenes/tentacle_wall.py` builds it and `scenes/launch_tentacle_wall.json` opens it. The rig copies the TRY_ME launch lines refer to (plain biped, Rigify light biped) come from the plain-chain test (`../plain-chains/`) and the shared rig test file (`<rigs>`).
 - Each folder's `NOT_INCLUDED.md` lists what was left out and why.
 
-In the tests of versions 5.7 to 6.2, GPU drawing, sidebar layout and mouse feel were checked with stand-ins only (see the reports' "not tested" sections); a real window was seen only in the animator's hands-on tries (5.7, 5.9, 6.0, a first one with 6.1 and a round trip with 6.2 that reported no fault). The 6.0 and 6.1 tries are summarised in `v6_1/README.md`, the 6.2 try in `v6_2/README.md`.
+In the tests of versions 5.7 to 6.3, GPU drawing, sidebar layout and mouse feel were checked with stand-ins only (see the reports' "not tested" sections); a real window was seen only in the animator's hands-on tries (5.7, 5.9, 6.0, a first one with 6.1 and a round trip with 6.2 that reported no fault); for 6.3 none was recorded at staging time. The 6.0 and 6.1 tries are summarised in `v6_1/README.md`, the 6.2 try in `v6_2/README.md`.

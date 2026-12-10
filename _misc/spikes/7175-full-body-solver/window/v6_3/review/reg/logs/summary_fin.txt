@@ -1,0 +1,53 @@
+gr_both(info only)         logs   1 checks     0 failed   0 traceback-in-log 0
+gr_graceful_only(info only) logs   1 checks     0 failed   0 traceback-in-log 0
+gr_none(info only)         logs   1 checks     0 failed   0 traceback-in-log 0
+gr_tuning_only(info only)  logs   1 checks     0 failed   0 traceback-in-log 0
+hl_plain(info only)        logs   1 checks     0 failed   0 traceback-in-log 0
+hl_rigify(info only)       logs   1 checks     0 failed   0 traceback-in-log 0
+p61_acc(info only)         logs   5 checks     0 failed   0 traceback-in-log 0
+p61_ca                     logs   3 checks    36 failed  11 traceback-in-log 0
+p61_ed                     logs   2 checks    30 failed   2 traceback-in-log 0
+p61_flip                   logs   2 checks     0 failed   0 traceback-in-log 0
+p61_mi                     logs   3 checks    42 failed   0 traceback-in-log 0
+p61_nt                     logs   1 checks     3 failed   0 traceback-in-log 0
+p61_open                   logs   3 checks    24 failed   0 traceback-in-log 0
+p61_pie                    logs   3 checks   141 failed   9 traceback-in-log 0
+p61_pn                     logs   1 checks    11 failed   0 traceback-in-log 0
+p61_rg                     logs   1 checks     6 failed   0 traceback-in-log 0
+p61_rm(info only)          logs   2 checks     0 failed   0 traceback-in-log 0
+p61_skin                   logs   5 checks    40 failed   0 traceback-in-log 0
+p61_st                     logs   2 checks    36 failed   0 traceback-in-log 0
+p62_b                      logs  14 checks    70 failed   4 traceback-in-log 0
+p62_b(info only)           logs   6 checks     0 failed   0 traceback-in-log 0
+p62_base61(info only)      logs   4 checks     0 failed   0 traceback-in-log 0
+p62_base                   logs  16 checks   224 failed   0 traceback-in-log 0
+p62_ph                     logs  22 checks   344 failed   0 traceback-in-log 0
+p62_pie                    logs   2 checks    12 failed   6 traceback-in-log 0
+p62_rt(info only)          logs  20 checks     0 failed   0 traceback-in-log 0
+p62_x                      logs   4 checks    38 failed   0 traceback-in-log 0
+var_arp(info only)         logs   1 checks     0 failed   0 traceback-in-log 0
+var_cloudrig(info only)    logs   1 checks     0 failed   0 traceback-in-log 0
+var_mixamo(info only)      logs   1 checks     0 failed   0 traceback-in-log 0
+var_quadruped(info only)   logs   1 checks     0 failed   0 traceback-in-log 0
+var_rigcreator(info only)  logs   1 checks     0 failed   0 traceback-in-log 0
+var_steps(info only)       logs   1 checks     0 failed   0 traceback-in-log 0
+var_tube(info only)        logs   1 checks     0 failed   0 traceback-in-log 0
+var_wall(info only)        logs   1 checks     0 failed   0 traceback-in-log 0
+TOTAL checks 1057 failed 32
+FAIL p61_ca_plain  ['LeftArm: ctrl on the dot starts a drag that poses', 'RightUpLeg: ctrl on the dot starts a drag that poses', 'Spine1: ctrl on the dot starts a drag that poses', 'LeftHand: ctrl on the dot starts a drag that poses']
+FAIL p61_ca_rigify  ['uarm_L: ctrl on the dot starts a drag that poses', 'thigh_R: ctrl on the dot starts a drag that poses', 'spine2: ctrl on the dot starts a drag that poses', 'hand_L: ctrl on the dot starts a drag that poses']
+FAIL p61_ca_tentacle  ['t03: ctrl on the dot starts a drag that poses', 't06: ctrl on the dot starts a drag that poses', 't09: ctrl on the dot starts a drag that poses']
+FAIL p61_ed_tentacle  ['(ii) the hold is kept (contact wins)', 'hold over the whole contact after both edits <= 0.3 mm']
+FAIL p61_pie_plain  ['pie has the 7 entries without a contact', 'End contact here (Auto key OFF) ends the contact at this frame', 'after the end frame no contact entries']
+FAIL p61_pie_rigify  ['pie has the 7 entries without a contact', 'End contact here (Auto key OFF) ends the contact at this frame', 'after the end frame no contact entries']
+FAIL p61_pie_tentacle  ['pie has the 7 entries without a contact', 'End contact here (Auto key OFF) ends the contact at this frame', 'after the end frame no contact entries']
+FAIL p62_b_steps_save after the save the text says the file on disk holds this bake
+FAIL p62_b_steps_save a key after the bake: out of date, and the text says the file will not hold the contacts, and what is on disk
+FAIL p62_b_tentacle_save after the save the text says the file on disk holds this bake
+FAIL p62_b_tentacle_save a key after the bake: out of date, and the text says the file will not hold the contacts, and what is on disk
+FAIL p62_pie_steps it says what is going on (a contact holds this joint, how to end it)
+FAIL p62_pie_steps it changed nothing: no key, no pin
+FAIL p62_pie_steps Auto key on: pressing ends the contact at this frame (unchanged behaviour)
+FAIL p62_pie_tentacle it says what is going on (a contact holds this joint, how to end it)
+FAIL p62_pie_tentacle it changed nothing: no key, no pin
+FAIL p62_pie_tentacle Auto key on: pressing ends the contact at this frame (unchanged behaviour)

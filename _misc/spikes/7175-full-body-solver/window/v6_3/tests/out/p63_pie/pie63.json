@@ -1,0 +1,428 @@
+{
+ "reason1_autokey_off": {
+  "message": "LeftFoot: a contact holds this joint on frame 4 (1-11). To end it here turn Auto key on and press again, or use End contact here / Remove contact in the right-click menu",
+  "contacts_before": 3,
+  "contacts_after": 3,
+  "changed": false
+ },
+ "pie_draw": [
+  {
+   "frame": -2,
+   "entries": [
+    [
+     "Pin location",
+     "on"
+    ],
+    [
+     "Pin rotation",
+     "on"
+    ],
+    [
+     "Clear this joint",
+     "on"
+    ],
+    [
+     "Clear all",
+     "on"
+    ],
+    [
+     "Lock joint",
+     "on"
+    ],
+    [
+     "Lock stop (bend limit)",
+     "on"
+    ],
+    [
+     "Lock rotation",
+     "on"
+    ],
+    [
+     "Key contact here (location)",
+     "on"
+    ],
+    [
+     "Key contact here (rotation)",
+     "on"
+    ],
+    [
+     "End contact here  (no contact holds it on frame -2)",
+     "GREY"
+    ],
+    [
+     "Remove contact  (no contact on frame -2)",
+     "GREY"
+    ],
+    [
+     "Remove all contacts on this joint",
+     "on"
+    ],
+    [
+     "Remove all contacts (3)",
+     "on"
+    ]
+   ]
+  },
+  {
+   "frame": 1,
+   "entries": [
+    [
+     "Pin location",
+     "on"
+    ],
+    [
+     "Pin rotation",
+     "on"
+    ],
+    [
+     "Clear this joint",
+     "on"
+    ],
+    [
+     "Clear all",
+     "on"
+    ],
+    [
+     "Lock joint",
+     "on"
+    ],
+    [
+     "Lock stop (bend limit)",
+     "on"
+    ],
+    [
+     "Lock rotation",
+     "on"
+    ],
+    [
+     "Key contact here (location)  (already held on frame 1)",
+     "GREY"
+    ],
+    [
+     "Key contact here (rotation)",
+     "on"
+    ],
+    [
+     "End contact here  (it starts on this frame: remove it)",
+     "GREY"
+    ],
+    [
+     "Remove contact",
+     "on"
+    ],
+    [
+     "Remove all contacts on this joint",
+     "on"
+    ],
+    [
+     "Remove all contacts (3)",
+     "on"
+    ]
+   ]
+  },
+  {
+   "frame": 4,
+   "entries": [
+    [
+     "Pin location",
+     "on"
+    ],
+    [
+     "Pin rotation",
+     "on"
+    ],
+    [
+     "Clear this joint",
+     "on"
+    ],
+    [
+     "Clear all",
+     "on"
+    ],
+    [
+     "Lock joint",
+     "on"
+    ],
+    [
+     "Lock stop (bend limit)",
+     "on"
+    ],
+    [
+     "Lock rotation",
+     "on"
+    ],
+    [
+     "Key contact here (location)  (already held on frame 4)",
+     "GREY"
+    ],
+    [
+     "Key contact here (rotation)",
+     "on"
+    ],
+    [
+     "End contact here",
+     "on"
+    ],
+    [
+     "Remove contact",
+     "on"
+    ],
+    [
+     "Remove all contacts on this joint",
+     "on"
+    ],
+    [
+     "Remove all contacts (3)",
+     "on"
+    ]
+   ]
+  },
+  {
+   "frame": 14,
+   "entries": [
+    [
+     "Pin location",
+     "on"
+    ],
+    [
+     "Pin rotation",
+     "on"
+    ],
+    [
+     "Clear this joint",
+     "on"
+    ],
+    [
+     "Clear all",
+     "on"
+    ],
+    [
+     "Lock joint",
+     "on"
+    ],
+    [
+     "Lock stop (bend limit)",
+     "on"
+    ],
+    [
+     "Lock rotation",
+     "on"
+    ],
+    [
+     "Key contact here (location)",
+     "on"
+    ],
+    [
+     "Key contact here (rotation)",
+     "on"
+    ],
+    [
+     "End contact here  (no contact holds it on frame 14)",
+     "GREY"
+    ],
+    [
+     "Remove contact  (no contact on frame 14)",
+     "GREY"
+    ],
+    [
+     "Remove all contacts on this joint",
+     "on"
+    ],
+    [
+     "Remove all contacts (3)",
+     "on"
+    ]
+   ]
+  }
+ ],
+ "reason3_off_frame": {
+  "message": "LeftFoot: contact ends at frame 5",
+  "contacts": [
+   [
+    "LeftFoot",
+    "loc",
+    1,
+    5,
+    4
+   ],
+   [
+    "RightFoot",
+    "loc",
+    10,
+    22,
+    21
+   ],
+   [
+    "RightHand",
+    "loc",
+    5,
+    18,
+    17
+   ]
+  ],
+  "move_mm_f_minus1_to_f_before": 0.0013462685793334732,
+  "move_mm_f_minus1_to_f_after": 0.0018215955341049242,
+  "move_mm_f_to_f_plus1_after": 6.229145965420514,
+  "note": "the held frames are a .. f-1 when the off key is on f: f itself is free (the foot leaves on the pressed frame)"
+ },
+ "key_contact_autokey_off": {
+  "frame": 17,
+  "message": "LeftFoot: location contact keyed ON at frame 17 (now 17-)",
+  "again": "LeftFoot: a location contact already holds frame 17",
+  "before": [
+   [
+    "LeftFoot",
+    "loc",
+    1,
+    5,
+    4
+   ],
+   [
+    "RightFoot",
+    "loc",
+    10,
+    22,
+    21
+   ],
+   [
+    "RightHand",
+    "loc",
+    5,
+    18,
+    17
+   ]
+  ],
+  "after": [
+   [
+    "LeftFoot",
+    "loc",
+    1,
+    5,
+    4
+   ],
+   [
+    "LeftFoot",
+    "loc",
+    17,
+    null,
+    32
+   ],
+   [
+    "RightFoot",
+    "loc",
+    10,
+    22,
+    21
+   ],
+   [
+    "RightHand",
+    "loc",
+    5,
+    18,
+    17
+   ]
+  ]
+ },
+ "remove_contact": {
+  "message": "LeftFoot: contact removed",
+  "after": [
+   [
+    "LeftFoot",
+    "loc",
+    17,
+    null,
+    32
+   ],
+   [
+    "RightFoot",
+    "loc",
+    10,
+    22,
+    21
+   ],
+   [
+    "RightHand",
+    "loc",
+    5,
+    18,
+    17
+   ]
+  ]
+ },
+ "reason2_first_frame": {
+  "message": "LeftFoot: PIN location ON   Note: no end yet: it holds your 7 later key poses too (to frame 32). Press again where it lets go",
+  "contacts_before": [
+   [
+    "LeftFoot",
+    "loc",
+    17,
+    null,
+    32
+   ],
+   [
+    "RightFoot",
+    "loc",
+    10,
+    22,
+    21
+   ],
+   [
+    "RightHand",
+    "loc",
+    5,
+    18,
+    17
+   ]
+  ],
+  "contacts_after": [
+   [
+    "LeftFoot",
+    "loc",
+    1,
+    null,
+    32
+   ],
+   [
+    "RightFoot",
+    "loc",
+    10,
+    22,
+    21
+   ],
+   [
+    "RightHand",
+    "loc",
+    5,
+    18,
+    17
+   ]
+  ],
+  "whole_contact_removed": false
+ },
+ "remove_joint": {
+  "message": "LeftFoot: removed 1 contact (location 1-)",
+  "after": [
+   [
+    "RightFoot",
+    "loc",
+    10,
+    22,
+    21
+   ],
+   [
+    "RightHand",
+    "loc",
+    5,
+    18,
+    17
+   ]
+  ]
+ },
+ "remove_all": {
+  "message": "removed all 2 contacts of the rig (RightHand 5-17, RightFoot 10-21). Ctrl+Z puts them back",
+  "after": []
+ },
+ "remove_all_again": {
+  "message": "no contact in the rig"
+ }
+}

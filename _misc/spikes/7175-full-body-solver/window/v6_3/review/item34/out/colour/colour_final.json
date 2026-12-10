@@ -1,0 +1,1054 @@
+{
+ "rows": [
+  [
+   1.5,
+   2.6,
+   "drag line (white)",
+   "white outline"
+  ],
+  [
+   7.1,
+   32.1,
+   "rot live BLUE",
+   "bone tint pin-rot (blue a.6 over bg)"
+  ],
+  [
+   8.0,
+   19.2,
+   "loc live ORANGE",
+   "theme object_active ffaa40"
+  ],
+  [
+   9.9,
+   11.8,
+   "theme bone_pose 50c8ff (a 0.31 over bg)",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   10.6,
+   16.7,
+   "drag line (white)",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   12.1,
+   19.4,
+   "theme bone_solid c8c8c8",
+   "white outline"
+  ],
+  [
+   13.3,
+   16.1,
+   "view bg 666666",
+   "view bg gradient 404040"
+  ],
+  [
+   13.3,
+   24.3,
+   "lock recorded DARK GREEN",
+   "bone tint lock (green a.45 over bg)"
+  ],
+  [
+   13.4,
+   13.4,
+   "hover disc over bg (a 0.22)",
+   "view bg 666666"
+  ],
+  [
+   13.5,
+   16.3,
+   "hover disc over bg (a 0.22)",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   13.6,
+   13.4,
+   "hover disc over bg (a 0.22)",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   13.9,
+   41.4,
+   "bone tint pin-rot (blue a.6 over bg)",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   14.0,
+   72.7,
+   "rot live BLUE",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   14.3,
+   23.7,
+   "loc recorded RED",
+   "theme object_selected f15800"
+  ],
+  [
+   15.1,
+   24.1,
+   "loc live ORANGE",
+   "theme object_selected f15800"
+  ],
+  [
+   16.5,
+   18.9,
+   "theme bone_pose 50c8ff (a 0.31 over bg)",
+   "view bg 666666"
+  ],
+  [
+   18.7,
+   44.6,
+   "lock live GREEN",
+   "bone tint lock (green a.45 over bg)"
+  ],
+  [
+   18.9,
+   24.0,
+   "hover disc over bg (a 0.22)",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   19.2,
+   34.7,
+   "bone tint lock (green a.45 over bg)",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   21.0,
+   20.9,
+   "theme bone_pose_active 8cffff (a 0.31)",
+   "view bg 666666"
+  ],
+  [
+   21.0,
+   24.8,
+   "theme bone_pose_active 8cffff (a 0.31)",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   22.2,
+   38.4,
+   "theme object_selected f15800",
+   "theme object_active ffaa40"
+  ],
+  [
+   23.2,
+   40.6,
+   "hover disc over bg (a 0.22)",
+   "bone tint lock (green a.45 over bg)"
+  ],
+  [
+   23.9,
+   50.3,
+   "bone tint pin-rot (blue a.6 over bg)",
+   "view bg 666666"
+  ],
+  [
+   24.5,
+   91.6,
+   "rot recorded PURPLE",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   25.5,
+   31.6,
+   "theme bone_pose 50c8ff (a 0.31 over bg)",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   25.5,
+   51.0,
+   "hover disc over bg (a 0.22)",
+   "bone tint pin-rot (blue a.6 over bg)"
+  ],
+  [
+   25.9,
+   57.8,
+   "rot recorded PURPLE",
+   "bone tint pin-rot (blue a.6 over bg)"
+  ],
+  [
+   26.3,
+   61.9,
+   "lock recorded DARK GREEN",
+   "view bg 666666"
+  ],
+  [
+   26.6,
+   29.5,
+   "hover disc over bg (a 0.22)",
+   "view bg gradient 404040"
+  ],
+  [
+   26.6,
+   30.7,
+   "theme bone_pose 50c8ff (a 0.31 over bg)",
+   "view bg gradient 404040"
+  ],
+  [
+   26.6,
+   43.8,
+   "rot live BLUE",
+   "rot recorded PURPLE"
+  ],
+  [
+   26.6,
+   52.4,
+   "bone tint pin-rot (blue a.6 over bg)",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   26.8,
+   36.2,
+   "lock live GREEN",
+   "lock recorded DARK GREEN"
+  ],
+  [
+   27.1,
+   68.4,
+   "theme object_active ffaa40",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   27.5,
+   43.2,
+   "bone tint lock (green a.45 over bg)",
+   "view bg 666666"
+  ],
+  [
+   27.8,
+   57.3,
+   "lock recorded DARK GREEN",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   28.1,
+   62.6,
+   "lock recorded DARK GREEN",
+   "hover disc over bg (a 0.22)"
+  ],
+  [
+   28.7,
+   83.0,
+   "rot live BLUE",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   28.8,
+   80.8,
+   "lock live GREEN",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   28.9,
+   44.8,
+   "bone tint lock (green a.45 over bg)",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   29.1,
+   46.4,
+   "bone tint lock (green a.45 over bg)",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   29.1,
+   54.0,
+   "bone tint pin-rot (blue a.6 over bg)",
+   "view bg gradient 404040"
+  ],
+  [
+   29.1,
+   81.2,
+   "rot live BLUE",
+   "hover disc over bg (a 0.22)"
+  ],
+  [
+   29.2,
+   40.8,
+   "drag line (white)",
+   "hover disc over bg (a 0.22)"
+  ],
+  [
+   29.2,
+   46.9,
+   "loc live ORANGE",
+   "loc recorded RED"
+  ],
+  [
+   29.6,
+   87.9,
+   "hover disc over bg (a 0.22)",
+   "theme object_selected f15800"
+  ],
+  [
+   29.8,
+   40.0,
+   "drag line (white)",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   29.9,
+   81.5,
+   "rot live BLUE",
+   "view bg 666666"
+  ],
+  [
+   30.1,
+   88.9,
+   "loc recorded RED",
+   "view bg 666666"
+  ],
+  [
+   30.2,
+   71.4,
+   "drag line (white)",
+   "theme object_active ffaa40"
+  ],
+  [
+   30.2,
+   84.7,
+   "loc live ORANGE",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   30.3,
+   91.7,
+   "rot recorded PURPLE",
+   "view bg 666666"
+  ],
+  [
+   30.6,
+   43.4,
+   "hover disc over bg (a 0.22)",
+   "white outline"
+  ],
+  [
+   30.6,
+   89.0,
+   "loc recorded RED",
+   "hover disc over bg (a 0.22)"
+  ],
+  [
+   30.8,
+   64.7,
+   "lock recorded DARK GREEN",
+   "view bg gradient 404040"
+  ],
+  [
+   30.9,
+   72.2,
+   "theme object_active ffaa40",
+   "white outline"
+  ],
+  [
+   31.1,
+   42.5,
+   "theme bone_pose_active 8cffff (a 0.31)",
+   "white outline"
+  ],
+  [
+   31.1,
+   85.0,
+   "loc live ORANGE",
+   "hover disc over bg (a 0.22)"
+  ],
+  [
+   31.2,
+   76.6,
+   "lock live GREEN",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   31.2,
+   92.2,
+   "rot recorded PURPLE",
+   "view bg gradient 404040"
+  ],
+  [
+   31.3,
+   71.0,
+   "hover disc over bg (a 0.22)",
+   "theme object_active ffaa40"
+  ],
+  [
+   31.5,
+   83.3,
+   "lock live GREEN",
+   "drag line (white)"
+  ],
+  [
+   32.1,
+   37.4,
+   "theme bone_solid c8c8c8",
+   "view bg 666666"
+  ],
+  [
+   32.2,
+   83.9,
+   "lock live GREEN",
+   "white outline"
+  ],
+  [
+   32.7,
+   34.9,
+   "theme bone_pose_active 8cffff (a 0.31)",
+   "view bg gradient 404040"
+  ],
+  [
+   32.9,
+   89.1,
+   "theme object_selected f15800",
+   "view bg 666666"
+  ],
+  [
+   33.1,
+   83.3,
+   "lock live GREEN",
+   "hover disc over bg (a 0.22)"
+  ],
+  [
+   33.3,
+   101.0,
+   "rot recorded PURPLE",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   34.5,
+   88.5,
+   "loc live ORANGE",
+   "drag line (white)"
+  ],
+  [
+   34.5,
+   90.8,
+   "theme object_selected f15800",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   34.6,
+   46.8,
+   "drag line (white)",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   35.0,
+   91.3,
+   "loc recorded RED",
+   "view bg gradient 404040"
+  ],
+  [
+   35.0,
+   93.4,
+   "rot recorded PURPLE",
+   "hover disc over bg (a 0.22)"
+  ],
+  [
+   35.2,
+   65.8,
+   "lock recorded DARK GREEN",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   35.3,
+   89.3,
+   "loc live ORANGE",
+   "white outline"
+  ],
+  [
+   35.4,
+   57.5,
+   "loc recorded RED",
+   "theme object_active ffaa40"
+  ],
+  [
+   35.9,
+   49.3,
+   "theme bone_pose 50c8ff (a 0.31 over bg)",
+   "white outline"
+  ],
+  [
+   35.9,
+   84.7,
+   "rot live BLUE",
+   "view bg gradient 404040"
+  ],
+  [
+   36.2,
+   56.5,
+   "drag line (white)",
+   "bone tint lock (green a.45 over bg)"
+  ],
+  [
+   36.6,
+   51.1,
+   "bone tint lock (green a.45 over bg)",
+   "view bg gradient 404040"
+  ],
+  [
+   36.6,
+   60.3,
+   "bone tint pin-rot (blue a.6 over bg)",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   37.1,
+   86.0,
+   "rot live BLUE",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   37.4,
+   58.3,
+   "bone tint lock (green a.45 over bg)",
+   "white outline"
+  ],
+  [
+   37.9,
+   78.7,
+   "theme object_active ffaa40",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   38.0,
+   88.0,
+   "loc live ORANGE",
+   "view bg 666666"
+  ],
+  [
+   38.9,
+   70.6,
+   "lock recorded DARK GREEN",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   39.5,
+   94.0,
+   "loc live ORANGE",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   39.5,
+   94.1,
+   "loc recorded RED",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   39.8,
+   75.8,
+   "theme object_active ffaa40",
+   "view bg 666666"
+  ],
+  [
+   40.6,
+   93.1,
+   "theme object_selected f15800",
+   "view bg gradient 404040"
+  ],
+  [
+   40.8,
+   96.4,
+   "drag line (white)",
+   "theme object_selected f15800"
+  ],
+  [
+   40.9,
+   71.0,
+   "bone tint lock (green a.45 over bg)",
+   "theme object_active ffaa40"
+  ],
+  [
+   41.2,
+   114.2,
+   "loc recorded RED",
+   "rot recorded PURPLE"
+  ],
+  [
+   41.4,
+   87.6,
+   "lock live GREEN",
+   "view bg 666666"
+  ],
+  [
+   41.4,
+   99.2,
+   "theme object_selected f15800",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   41.8,
+   54.2,
+   "drag line (white)",
+   "view bg 666666"
+  ],
+  [
+   41.8,
+   97.5,
+   "theme object_selected f15800",
+   "white outline"
+  ],
+  [
+   42.6,
+   87.4,
+   "lock live GREEN",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   43.1,
+   56.8,
+   "view bg 666666",
+   "white outline"
+  ],
+  [
+   44.0,
+   101.1,
+   "loc live ORANGE",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   44.1,
+   86.9,
+   "theme object_active ffaa40",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   44.1,
+   93.0,
+   "rot live BLUE",
+   "drag line (white)"
+  ],
+  [
+   44.7,
+   71.0,
+   "drag line (white)",
+   "bone tint pin-rot (blue a.6 over bg)"
+  ],
+  [
+   45.0,
+   86.4,
+   "lock live GREEN",
+   "theme object_active ffaa40"
+  ],
+  [
+   45.2,
+   94.3,
+   "rot live BLUE",
+   "white outline"
+  ],
+  [
+   45.3,
+   101.7,
+   "loc recorded RED",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   45.3,
+   103.9,
+   "theme object_selected f15800",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   45.5,
+   117.1,
+   "loc recorded RED",
+   "bone tint pin-rot (blue a.6 over bg)"
+  ],
+  [
+   45.8,
+   72.9,
+   "bone tint pin-rot (blue a.6 over bg)",
+   "white outline"
+  ],
+  [
+   45.8,
+   87.3,
+   "loc live ORANGE",
+   "bone tint lock (green a.45 over bg)"
+  ],
+  [
+   46.4,
+   86.1,
+   "bone tint pin-rot (blue a.6 over bg)",
+   "bone tint lock (green a.45 over bg)"
+  ],
+  [
+   46.6,
+   80.1,
+   "lock recorded DARK GREEN",
+   "drag line (white)"
+  ],
+  [
+   46.7,
+   101.0,
+   "loc recorded RED",
+   "drag line (white)"
+  ],
+  [
+   47.4,
+   103.8,
+   "loc recorded RED",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   47.6,
+   135.0,
+   "loc recorded RED",
+   "rot live BLUE"
+  ],
+  [
+   47.8,
+   81.8,
+   "lock recorded DARK GREEN",
+   "white outline"
+  ],
+  [
+   47.8,
+   102.3,
+   "loc recorded RED",
+   "white outline"
+  ],
+  [
+   48.3,
+   101.0,
+   "rot recorded PURPLE",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   49.2,
+   81.0,
+   "lock recorded DARK GREEN",
+   "theme object_active ffaa40"
+  ],
+  [
+   49.5,
+   124.8,
+   "bone tint pin-rot (blue a.6 over bg)",
+   "theme object_selected f15800"
+  ],
+  [
+   50.4,
+   117.3,
+   "rot live BLUE",
+   "bone tint lock (green a.45 over bg)"
+  ],
+  [
+   51.1,
+   94.1,
+   "loc live ORANGE",
+   "view bg gradient 404040"
+  ],
+  [
+   51.2,
+   106.2,
+   "lock recorded DARK GREEN",
+   "bone tint pin-rot (blue a.6 over bg)"
+  ],
+  [
+   51.6,
+   53.5,
+   "theme bone_solid c8c8c8",
+   "view bg gradient 404040"
+  ],
+  [
+   52.1,
+   131.2,
+   "rot recorded PURPLE",
+   "theme object_selected f15800"
+  ],
+  [
+   52.2,
+   146.1,
+   "rot live BLUE",
+   "theme object_selected f15800"
+  ],
+  [
+   52.8,
+   133.5,
+   "rot recorded PURPLE",
+   "bone tint lock (green a.45 over bg)"
+  ],
+  [
+   53.2,
+   102.6,
+   "loc live ORANGE",
+   "lock live GREEN"
+  ],
+  [
+   53.6,
+   95.3,
+   "loc live ORANGE",
+   "lock recorded DARK GREEN"
+  ],
+  [
+   53.9,
+   99.1,
+   "bone tint lock (green a.45 over bg)",
+   "theme object_selected f15800"
+  ],
+  [
+   54.7,
+   153.5,
+   "rot recorded PURPLE",
+   "lock recorded DARK GREEN"
+  ],
+  [
+   55.2,
+   128.5,
+   "loc live ORANGE",
+   "bone tint pin-rot (blue a.6 over bg)"
+  ],
+  [
+   55.7,
+   84.1,
+   "theme object_active ffaa40",
+   "view bg gradient 404040"
+  ],
+  [
+   55.9,
+   109.1,
+   "rot recorded PURPLE",
+   "drag line (white)"
+  ],
+  [
+   56.5,
+   138.0,
+   "rot live BLUE",
+   "lock recorded DARK GREEN"
+  ],
+  [
+   56.8,
+   117.2,
+   "bone tint pin-rot (blue a.6 over bg)",
+   "theme object_active ffaa40"
+  ],
+  [
+   57.0,
+   110.6,
+   "rot recorded PURPLE",
+   "white outline"
+  ],
+  [
+   57.1,
+   95.0,
+   "lock live GREEN",
+   "view bg gradient 404040"
+  ],
+  [
+   58.6,
+   152.5,
+   "loc live ORANGE",
+   "rot live BLUE"
+  ],
+  [
+   59.9,
+   70.3,
+   "drag line (white)",
+   "view bg gradient 404040"
+  ],
+  [
+   60.1,
+   128.2,
+   "lock live GREEN",
+   "bone tint pin-rot (blue a.6 over bg)"
+  ],
+  [
+   60.3,
+   142.4,
+   "rot live BLUE",
+   "theme object_active ffaa40"
+  ],
+  [
+   61.1,
+   72.9,
+   "view bg gradient 404040",
+   "white outline"
+  ],
+  [
+   61.3,
+   108.8,
+   "lock recorded DARK GREEN",
+   "theme object_selected f15800"
+  ],
+  [
+   62.5,
+   108.6,
+   "loc recorded RED",
+   "bone tint lock (green a.45 over bg)"
+  ],
+  [
+   63.2,
+   158.3,
+   "rot live BLUE",
+   "lock live GREEN"
+  ],
+  [
+   64.3,
+   144.0,
+   "loc live ORANGE",
+   "rot recorded PURPLE"
+  ],
+  [
+   66.8,
+   121.5,
+   "lock live GREEN",
+   "theme object_selected f15800"
+  ],
+  [
+   67.4,
+   176.6,
+   "rot recorded PURPLE",
+   "lock live GREEN"
+  ],
+  [
+   68.0,
+   139.1,
+   "rot recorded PURPLE",
+   "theme object_active ffaa40"
+  ],
+  [
+   70.0,
+   120.6,
+   "loc recorded RED",
+   "lock recorded DARK GREEN"
+  ],
+  [
+   79.3,
+   137.3,
+   "loc recorded RED",
+   "lock live GREEN"
+  ]
+ ],
+ "live_vs_recorded": [
+  [
+   "loc live ORANGE",
+   "loc recorded RED",
+   29.2,
+   46.9
+  ],
+  [
+   "rot live BLUE",
+   "rot recorded PURPLE",
+   26.6,
+   43.8
+  ],
+  [
+   "lock live GREEN",
+   "lock recorded DARK GREEN",
+   26.8,
+   36.2
+  ]
+ ],
+ "marker_vs_marker_min": [
+  [
+   26.6,
+   43.8,
+   "rot live BLUE",
+   "rot recorded PURPLE"
+  ],
+  [
+   26.8,
+   36.2,
+   "lock live GREEN",
+   "lock recorded DARK GREEN"
+  ],
+  [
+   29.2,
+   46.9,
+   "loc live ORANGE",
+   "loc recorded RED"
+  ],
+  [
+   41.2,
+   114.2,
+   "loc recorded RED",
+   "rot recorded PURPLE"
+  ],
+  [
+   47.6,
+   135.0,
+   "loc recorded RED",
+   "rot live BLUE"
+  ],
+  [
+   53.2,
+   102.6,
+   "loc live ORANGE",
+   "lock live GREEN"
+  ]
+ ],
+ "all_closest": [
+  [
+   1.5,
+   2.6,
+   "drag line (white)",
+   "white outline"
+  ],
+  [
+   7.1,
+   32.1,
+   "rot live BLUE",
+   "bone tint pin-rot (blue a.6 over bg)"
+  ],
+  [
+   8.0,
+   19.2,
+   "loc live ORANGE",
+   "theme object_active ffaa40"
+  ],
+  [
+   9.9,
+   11.8,
+   "theme bone_pose 50c8ff (a 0.31 over bg)",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   10.6,
+   16.7,
+   "drag line (white)",
+   "theme bone_solid c8c8c8"
+  ],
+  [
+   12.1,
+   19.4,
+   "theme bone_solid c8c8c8",
+   "white outline"
+  ],
+  [
+   13.3,
+   16.1,
+   "view bg 666666",
+   "view bg gradient 404040"
+  ],
+  [
+   13.3,
+   24.3,
+   "lock recorded DARK GREEN",
+   "bone tint lock (green a.45 over bg)"
+  ],
+  [
+   13.4,
+   13.4,
+   "hover disc over bg (a 0.22)",
+   "view bg 666666"
+  ],
+  [
+   13.5,
+   16.3,
+   "hover disc over bg (a 0.22)",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ],
+  [
+   13.6,
+   13.4,
+   "hover disc over bg (a 0.22)",
+   "theme bone_pose_active 8cffff (a 0.31)"
+  ],
+  [
+   13.9,
+   41.4,
+   "bone tint pin-rot (blue a.6 over bg)",
+   "theme bone_pose 50c8ff (a 0.31 over bg)"
+  ]
+ ]
+}

@@ -1,0 +1,10 @@
+rigify new 1 c1b.py ortho_rigify_new
+tentacle new 1 c1b.py ortho_tentacle_new
+plain old 1 c1b.py ortho_plain_old
+rigify old 1 c1b.py ortho_rigify_old
+tentacle old 1 c1b.py ortho_tentacle_old
+plain new 0 c2.py c2_plain_new
+rigify new 0 c2.py c2_rigify_new
+plain old 0 c2.py c2_plain_old
+rigify old 0 c2.py c2_rigify_old
+tentacle old 0 c2.py c2_tentacle_old

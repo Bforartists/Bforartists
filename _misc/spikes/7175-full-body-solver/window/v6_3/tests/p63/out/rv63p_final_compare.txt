@@ -1,0 +1,6 @@
+plain: 183 boolean/string results in both runs, 0 differ
+rigify: 209 boolean/string results in both runs, 4 differ
+   /10_detail/foot_R flick/pending_at_end   v6.2 final run: False   v6.3 patched final run: True
+   /10_detail/head flick/pending_at_end   v6.2 final run: False   v6.3 patched final run: True
+   /3b_cancel_while_pending/all_were_pending   v6.2 final run: False   v6.3 patched final run: True
+   /3b_cancel_while_pending/rows/hand_R free, 2 ticks/pending_at_cancel   v6.2 final run: False   v6.3 patched final run: True

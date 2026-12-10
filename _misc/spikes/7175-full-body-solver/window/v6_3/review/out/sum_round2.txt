@@ -1,0 +1,320 @@
+plain  thigh_out_free  base       L 116 same 7 ord 1 on 0,0,0,0,0,0,0                      head   10.3 hand   32.1 foot   9.1 fol 0.56 pops  0 miss    8.1/   8.1 slip 0.00
+plain  thigh_out_free  e2         L 116 same 1 ord 0 on 3,2,1,0,1,1,4                      head   10.1 hand    8.7 foot  11.2 fol 0.70 pops  0 miss   11.6/  34.5 slip 0.00
+plain  thigh_out_free  e3         L 116 same 1 ord 0 on 2,0,1,2,1,1,2                      head    9.0 hand    3.4 foot  10.3 fol 0.64 pops  1 miss   15.4/  35.0 slip 0.00
+plain  thigh_out_free  e5         L 116 same 3 ord 1 on 0,0,0,11,4,5,1                     head   17.1 hand    2.7 foot   9.7 fol 0.56 pops  1 miss   17.9/  35.1 slip 0.00
+plain  thigh_out_free  f1         L 116 same 7 ord 1 on 0,0,0,0,0,0,0                      head    9.2 hand    6.1 foot   7.6 fol 0.51 pops  1 miss   12.1/  12.1 slip 0.00
+plain  thigh_out_free  f2         L 116 same 7 ord 1 on 0,0,0,0,0,0,0                      head   12.8 hand    2.3 foot   8.0 fol 0.44 pops  2 miss   14.6/  14.9 slip 0.00
+plain  thigh_out_free  f3         L 116 same 7 ord 1 on 0,0,0,0,0,0,0                      head   12.8 hand    2.3 foot   8.0 fol 0.44 pops  2 miss   14.6/  14.9 slip 0.00
+plain  thigh_out_free  f4         L 116 same 7 ord 1 on 0,0,0,0,0,0,0                      head   13.1 hand    2.2 foot   6.9 fol 0.37 pops  4 miss   21.8/  22.1 slip 0.00
+plain  thigh_out_free  f5         L 116 same 6 ord 1 on 0,0,0,0,0,1,0                      head    8.7 hand    2.4 foot   7.8 fol 0.31 pops  4 miss   17.8/  19.7 slip 0.00
+
+plain  thigh_out       base       L 116 same 6 ord 1 on 0,0,0,0,0,0                        head   23.7 hand    9.9 foot   0.0 fol 0.29 pops  3 miss   75.0/  75.0 slip 0.40
+plain  thigh_out       e2         L 116 same 1 ord 0 on 3,2,1,0,1,1                        head   15.5 hand   13.2 foot   0.0 fol 0.26 pops  2 miss   75.5/  75.5 slip 0.39
+plain  thigh_out       e3         L 116 same 2 ord 0 on 1,0,0,2,1,1                        head    4.9 hand    4.2 foot   0.0 fol 0.12 pops  1 miss   77.9/  77.9 slip 0.42
+plain  thigh_out       e5         L 116 same 1 ord 0 on 1,0,1,11,5,6                       head    5.1 hand    3.3 foot   0.0 fol 0.11 pops  1 miss   78.5/  78.5 slip 0.44
+plain  thigh_out       f1         L 116 same 1 ord 1 on 0,2,2,2,2,3                        head    3.7 hand    4.0 foot   0.0 fol 0.11 pops  1 miss   77.4/  77.4 slip 0.42
+plain  thigh_out       f2         L 116 same 1 ord 1 on 0,1,1,1,1,4                        head    5.2 hand    2.9 foot   0.0 fol 0.11 pops  1 miss   78.0/  78.0 slip 0.44
+plain  thigh_out       f3         L 116 same 2 ord 1 on 0,0,1,2,2,7                        head    5.4 hand    3.1 foot   0.0 fol 0.11 pops  1 miss   78.0/  78.0 slip 0.43
+plain  thigh_out       f4         L 116 same 1 ord 1 on 0,1,1,1,1,4                        head    6.6 hand    2.1 foot   0.0 fol 0.08 pops  1 miss   78.7/  78.7 slip 0.44
+plain  thigh_out       f5         L 116 same 1 ord 1 on 0,1,2,2,2,6                        head    5.0 hand    1.9 foot   0.0 fol 0.09 pops  1 miss   78.5/  78.5 slip 0.45
+
+plain  thigh_fwd       base       L 116 same 6 ord 1 on 0,0,0,0,0,0                        head   12.7 hand    9.8 foot   0.0 fol 0.24 pops  3 miss   74.5/  74.5 slip 0.42
+plain  thigh_fwd       e2         L 116 same 4 ord 0 on 3,1,0,0,0,0                        head    9.6 hand    9.2 foot   0.0 fol 0.28 pops  4 miss   74.8/  74.8 slip 0.41
+plain  thigh_fwd       e3         L 116 same 3 ord 0 on 1,0,0,1,0,1                        head    4.8 hand    6.3 foot   0.0 fol 0.11 pops  5 miss   75.8/  75.8 slip 0.49
+plain  thigh_fwd       e5         L 116 same 1 ord 0 on 1,0,1,9,3,6                        head    4.5 hand    2.1 foot   0.0 fol 0.09 pops  3 miss   76.5/  76.5 slip 0.42
+plain  thigh_fwd       f1         L 116 same 1 ord 1 on 0,1,1,1,1,2                        head    3.7 hand    3.4 foot   0.0 fol 0.10 pops  5 miss   75.8/  75.8 slip 0.43
+plain  thigh_fwd       f2         L 116 same 1 ord 1 on 0,1,1,2,1,4                        head    3.0 hand    1.7 foot   0.0 fol 0.08 pops  3 miss   76.1/  76.1 slip 0.41
+plain  thigh_fwd       f3         L 116 same 2 ord 1 on 0,0,1,3,3,7                        head    2.5 hand    1.8 foot   0.0 fol 0.08 pops  2 miss   76.2/  76.2 slip 0.42
+plain  thigh_fwd       f4         L 116 same 1 ord 1 on 0,1,1,2,1,4                        head    4.0 hand    1.3 foot   0.0 fol 0.08 pops  2 miss   76.5/  76.5 slip 0.40
+plain  thigh_fwd       f5         L 116 same 1 ord 1 on 0,1,2,2,2,6                        head    2.6 hand    1.2 foot   0.0 fol 0.08 pops  3 miss   76.4/  76.4 slip 0.60
+
+plain  thigh_back      base       L 116 same 6 ord 1 on 0,0,0,0,0,0                        head   19.6 hand    9.0 foot   0.0 fol 0.29 pops  3 miss   78.5/  78.5 slip 0.47
+plain  thigh_back      e2         L 116 same 3 ord 0 on 3,1,1,0,0,0                        head   13.6 hand    8.8 foot   0.0 fol 0.30 pops  4 miss   78.7/  78.7 slip 0.46
+plain  thigh_back      e3         L 116 same 1 ord 0 on 1,0,1,5,2,2                        head    4.9 hand    3.1 foot   0.0 fol 0.11 pops  3 miss   80.3/  80.3 slip 0.51
+plain  thigh_back      e5         L 116 same 2 ord 1 on 0,0,1,10,6,6                       head    4.7 hand    2.1 foot   0.0 fol 0.08 pops  3 miss   80.6/  80.6 slip 0.45
+plain  thigh_back      f1         L 116 same 2 ord 1 on 0,0,1,1,1,2                        head    4.0 hand    4.9 foot   0.0 fol 0.10 pops  3 miss   80.1/  80.1 slip 0.44
+plain  thigh_back      f2         L 116 same 2 ord 1 on 0,0,1,2,2,4                        head    3.6 hand    2.3 foot   0.0 fol 0.08 pops  3 miss   80.3/  80.3 slip 0.45
+plain  thigh_back      f3         L 116 same 3 ord 1 on 0,0,0,1,1,6                        head    3.5 hand    2.2 foot   0.0 fol 0.09 pops  5 miss   80.3/  80.3 slip 0.45
+plain  thigh_back      f4         L 116 same 2 ord 1 on 0,0,1,2,2,4                        head    5.6 hand    1.5 foot   0.0 fol 0.08 pops  4 miss   80.7/  80.7 slip 0.45
+plain  thigh_back      f5         L 116 same 2 ord 1 on 0,0,1,2,2,7                        head    3.2 hand    1.3 foot   0.0 fol 0.09 pops  1 miss   80.5/  80.5 slip 0.49
+
+plain  shin_back       base       L 117 same 6 ord 1 on 0,0,0,0,0,0                        head   11.3 hand   18.4 foot   0.0 fol 0.06 pops 11 miss    2.8/   6.1 slip 0.10
+plain  shin_back       e2         L 117 same 1 ord 0 on 19,15,14,0,13,1                    head    3.2 hand    1.9 foot   0.0 fol 0.07 pops 10 miss    6.4/   9.6 slip 0.02
+plain  shin_back       e3         L 117 same 4 ord 0 on 4,0,0,0,0,1                        head    0.6 hand    0.4 foot   0.0 fol 0.01 pops 10 miss    6.7/   9.7 slip 0.02
+plain  shin_back       e5         L 117 same 2 ord 0 on 4,0,0,3,1,16                       head    0.1 hand    0.3 foot   0.0 fol 0.00 pops 16 miss    6.7/   9.4 slip 0.02
+plain  shin_back       f1         L 117 same 2 ord 1 on 0,0,1,1,1,1                        head    2.5 hand    6.0 foot   0.0 fol 0.02 pops  7 miss    6.1/   6.2 slip 0.03
+plain  shin_back       f2         L 117 same 1 ord 1 on 0,1,1,1,1,1                        head    1.4 hand    4.1 foot   0.0 fol 0.01 pops  6 miss    6.3/  48.9 slip 0.03
+plain  shin_back       f3         L 117 same 1 ord 1 on 0,1,4,7,7,9                        head    3.1 hand    2.8 foot   0.0 fol 0.01 pops  9 miss    6.3/   6.4 slip 0.03
+plain  shin_back       f4         L 117 same 1 ord 1 on 0,1,1,1,1,1                        head    1.4 hand    4.1 foot   0.0 fol 0.01 pops  6 miss    6.3/  48.9 slip 0.03
+plain  shin_back       f5         L 117 same 4 ord 1 on 0,0,0,5,0,1                        head    1.9 hand    1.4 foot   0.0 fol 0.01 pops  9 miss    6.4/  13.1 slip 0.03
+
+plain  shin_fwd        base       L 114 same 6 ord 1 on 0,0,0,0,0,0                        head    9.7 hand   10.2 foot   0.0 fol 0.00 pops  4 miss   25.3/  25.3 slip 0.13
+plain  shin_fwd        e2         L 114 same 5 ord 0 on 1,0,0,0,0,0                        head   21.1 hand   17.3 foot   0.0 fol 0.00 pops  2 miss   29.4/  31.5 slip 0.17
+plain  shin_fwd        e3         L 114 same 5 ord 0 on 1,0,0,0,0,0                        head    4.8 hand    4.1 foot   0.0 fol 0.00 pops  0 miss   31.1/  31.1 slip 0.21
+plain  shin_fwd        e5         L 114 same 4 ord 0 on 1,0,0,0,0,2                        head    6.3 hand    2.8 foot   0.0 fol 0.00 pops  4 miss   31.4/  31.4 slip 0.21
+plain  shin_fwd        f1         L 114 same 3 ord 1 on 0,0,0,1,1,1                        head    7.8 hand    4.1 foot   0.0 fol 0.00 pops  2 miss   27.5/  27.5 slip 0.14
+plain  shin_fwd        f2         L 114 same 3 ord 1 on 0,0,0,1,1,1                        head    5.3 hand    3.2 foot   0.0 fol 0.00 pops  1 miss   28.3/  28.3 slip 0.14
+plain  shin_fwd        f3         L 114 same 4 ord 1 on 0,0,0,1,0,1                        head    4.8 hand    2.0 foot   0.0 fol 0.43 pops  0 miss   28.4/  28.4 slip 0.19
+plain  shin_fwd        f4         L 114 same 3 ord 1 on 0,0,0,1,1,1                        head    7.2 hand    3.0 foot   0.0 fol 0.00 pops  2 miss   30.0/  30.0 slip 0.15
+plain  shin_fwd        f5         L 114 same 1 ord 0 on 1,0,1,2,1,3                        head    5.4 hand    2.0 foot   0.0 fol 0.00 pops  0 miss   29.4/  29.4 slip 0.16
+
+plain  shin_out        base       LNone same 0 ord 1 on -,-,-,-,-,-                        head    0.0 hand    0.0 foot   0.0 fol 0.00 pops  0 miss    1.1/   1.1 slip 0.00
+plain  shin_out        e2         LNone same 0 ord 1 on -,-,-,-,-,-                        head    0.0 hand    0.0 foot   0.0 fol 0.00 pops  0 miss    1.1/   1.1 slip 0.00
+plain  shin_out        e3         LNone same 0 ord 1 on -,-,-,-,-,-                        head    0.0 hand    0.0 foot   0.0 fol 0.00 pops  0 miss    1.1/   1.1 slip 0.00
+plain  shin_out        e5         LNone same 0 ord 1 on -,-,-,-,-,-                        head    0.0 hand    0.0 foot   0.0 fol 0.00 pops  0 miss    1.1/   1.1 slip 0.00
+plain  shin_out        f1         LNone same 0 ord 1 on -,-,-,-,-,-                        head    0.0 hand    0.0 foot   0.0 fol 0.00 pops  0 miss    1.1/   1.1 slip 0.00
+plain  shin_out        f2         LNone same 0 ord 1 on -,-,-,-,-,-                        head    0.0 hand    0.0 foot   0.0 fol 0.00 pops  0 miss    1.1/   1.1 slip 0.00
+plain  shin_out        f3         LNone same 0 ord 1 on -,-,-,-,-,-                        head    0.0 hand    0.0 foot   0.0 fol 0.00 pops  0 miss    1.1/   1.1 slip 0.00
+plain  shin_out        f4         LNone same 0 ord 1 on -,-,-,-,-,-                        head    0.0 hand    0.0 foot   0.0 fol 0.00 pops  0 miss    1.1/   1.1 slip 0.00
+plain  shin_out        f5         LNone same 0 ord 1 on -,-,-,-,-,-                        head    0.0 hand    0.0 foot   0.0 fol 0.00 pops  0 miss    1.1/   1.1 slip 0.00
+
+plain  uarm_up         base       L  85 same 1 ord 0 on 16,11,6,0,3,2                      head   82.9 hand   79.8 foot   0.0 fol 0.19 pops  2 miss    1.8/   2.2 slip 0.01
+plain  uarm_up         e2         L  85 same 1 ord 0 on 18,2,1,0,1,1                       head    8.5 hand    4.7 foot   0.0 fol 0.18 pops  2 miss    1.8/   2.6 slip 0.02
+plain  uarm_up         e3         L  85 same 2 ord 0 on 17,4,2,0,1,0                       head    3.4 hand   30.1 foot   0.0 fol 0.02 pops  3 miss    1.8/   2.6 slip 0.02
+plain  uarm_up         e5         L  85 same 1 ord 0 on 21,8,4,0,2,2                       head    5.1 hand   19.9 foot   0.0 fol 0.01 pops  2 miss    1.9/   2.7 slip 0.02
+plain  uarm_up         f1         L  85 same 1 ord 0 on 9,5,3,0,2,1                        head    4.1 hand   31.7 foot   0.0 fol 0.02 pops  4 miss    1.8/   2.4 slip 0.01
+plain  uarm_up         f2         L  85 same 3 ord 0 on 6,6,2,0,0,0                        head    5.2 hand   20.1 foot   0.0 fol 0.01 pops  2 miss    1.8/   2.7 slip 0.01
+plain  uarm_up         f3         L  85 same 1 ord 0 on 37,37,30,0,30,30                   head    5.1 hand   20.1 foot   0.0 fol 0.01 pops  2 miss    1.8/   2.7 slip 0.01
+plain  uarm_up         f4         L  85 same 3 ord 0 on 6,5,2,0,0,0                        head    5.1 hand   19.4 foot   0.0 fol 0.01 pops  2 miss    1.9/   2.9 slip 0.01
+plain  uarm_up         f5         L  85 same 1 ord 0 on 16,3,3,0,2,1                       head    3.6 hand   11.2 foot   0.0 fol 0.01 pops  2 miss    1.9/   3.3 slip 0.02
+
+plain  uarm_back       base       L  76 same 1 ord 0 on 11,7,4,0,2,2                       head  116.6 hand   66.2 foot   0.0 fol 0.32 pops  3 miss    2.1/   3.1 slip 0.01
+plain  uarm_back       e2         L  76 same 3 ord 0 on 17,2,1,0,0,0                       head  120.2 hand   57.9 foot   0.0 fol 0.35 pops  3 miss    2.1/   3.0 slip 0.02
+plain  uarm_back       e3         L  76 same 3 ord 0 on 25,2,1,0,0,0                       head   46.8 hand   28.6 foot   0.0 fol 0.07 pops  2 miss    2.1/   3.9 slip 0.02
+plain  uarm_back       e5         L  76 same 3 ord 0 on 28,2,1,0,0,0                       head   40.8 hand   18.1 foot   0.0 fol 0.05 pops  6 miss    2.1/   3.9 slip 0.03
+plain  uarm_back       f1         L  76 same 1 ord 0 on 2,2,1,0,1,1                        head   46.7 hand   29.7 foot   0.0 fol 0.09 pops  3 miss    2.1/   3.8 slip 0.02
+plain  uarm_back       f2         L  76 same 1 ord 0 on 3,2,1,0,1,1                        head   40.6 hand   18.4 foot   0.0 fol 0.04 pops  6 miss    2.1/   3.8 slip 0.02
+plain  uarm_back       f3         L  76 same 1 ord 0 on 17,10,5,0,2,2                      head   40.8 hand   18.4 foot   0.0 fol 0.04 pops  6 miss    2.1/   3.9 slip 0.01
+plain  uarm_back       f4         L  76 same 1 ord 0 on 3,2,1,0,1,1                        head    9.9 hand   14.5 foot   0.0 fol 0.08 pops 12 miss    2.1/  13.8 slip 0.02
+plain  uarm_back       f5         L  76 same 4 ord 1 on 3,1,0,0,0,0                        head   26.9 hand   13.6 foot   0.0 fol 0.03 pops  6 miss    2.1/   4.5 slip 0.02
+
+plain  uarm_fwd        base       L  85 same 1 ord 0 on 11,7,3,0,1,1                       head   91.0 hand   64.2 foot   0.0 fol 0.15 pops  2 miss    1.7/   2.3 slip 0.01
+plain  uarm_fwd        e2         L  85 same 1 ord 0 on 18,2,1,0,1,1                       head   86.5 hand   56.1 foot   0.0 fol 0.15 pops  3 miss    1.7/   2.6 slip 0.02
+plain  uarm_fwd        e3         L  85 same 1 ord 0 on 20,8,1,0,1,1                       head    8.8 hand   24.1 foot   0.0 fol 0.16 pops  3 miss    1.7/   2.6 slip 0.02
+plain  uarm_fwd        e5         L  85 same 1 ord 0 on 22,4,3,0,2,2                       head    7.3 hand   15.5 foot   0.0 fol 0.08 pops  3 miss    1.7/   2.7 slip 0.02
+plain  uarm_fwd        f1         L  85 same 1 ord 0 on 8,7,6,0,4,6                        head    8.7 hand   24.7 foot   0.0 fol 0.17 pops  2 miss    1.7/   2.4 slip 0.02
+plain  uarm_fwd        f2         L  85 same 1 ord 0 on 7,6,6,0,4,5                        head    7.2 hand   15.7 foot   0.0 fol 0.08 pops  3 miss    1.7/   2.6 slip 0.02
+plain  uarm_fwd        f3         L  85 same 1 ord 0 on 17,9,4,0,2,2                       head   12.0 hand    2.3 foot   0.0 fol 0.08 pops  2 miss    1.7/   2.7 slip 0.01
+plain  uarm_fwd        f4         L  85 same 1 ord 0 on 7,6,6,0,4,5                        head    6.5 hand   14.6 foot   0.0 fol 0.02 pops  2 miss    1.8/   2.9 slip 0.02
+plain  uarm_fwd        f5         L  85 same 1 ord 0 on 7,6,5,0,4,5                        head    8.6 hand    2.4 foot   0.0 fol 0.05 pops  2 miss    1.7/   3.3 slip 0.02
+
+plain  elbow_fwd       base       L  59 same 1 ord 0 on 11,7,4,0,2,2                       head   24.3 hand   22.5 foot   0.0 fol 0.06 pops 10 miss    1.3/   2.1 slip 0.02
+plain  elbow_fwd       e2         L  59 same 1 ord 0 on -,6,3,0,2,2                        head   10.8 hand    6.1 foot   0.0 fol 0.00 pops 10 miss    1.3/   4.0 slip 0.02
+plain  elbow_fwd       e3         L  59 same 1 ord 0 on -,6,3,0,1,1                        head    1.4 hand    3.5 foot   0.0 fol 0.00 pops  9 miss    1.3/   4.3 slip 0.02
+plain  elbow_fwd       e5         L  59 same 1 ord 0 on -,8,4,0,2,2                        head    1.4 hand    2.8 foot   0.0 fol 0.00 pops 10 miss    1.3/   4.0 slip 0.02
+plain  elbow_fwd       f1         L  59 same 1 ord 0 on 7,5,3,0,2,2                        head    1.3 hand    4.7 foot   0.0 fol 0.00 pops  9 miss    1.3/   3.6 slip 0.02
+plain  elbow_fwd       f2         L  59 same 1 ord 0 on 7,5,3,0,1,1                        head    1.3 hand    3.0 foot   0.0 fol 0.00 pops 10 miss    1.3/   3.9 slip 0.02
+plain  elbow_fwd       f3         L  59 same 1 ord 0 on 15,10,5,0,3,3                      head    1.5 hand    2.6 foot   0.0 fol 0.01 pops 12 miss    1.3/   2.9 slip 0.01
+plain  elbow_fwd       f4         L  59 same 1 ord 0 on 7,5,3,0,1,1                        head    1.3 hand    3.0 foot   0.0 fol 0.00 pops 10 miss    1.3/   3.9 slip 0.02
+plain  elbow_fwd       f5         L  59 same 1 ord 0 on 9,6,4,0,2,2                        head    1.1 hand    1.8 foot   0.0 fol 0.00 pops 10 miss    1.3/   4.3 slip 0.02
+
+plain  elbow_up        base       L  69 same 1 ord 0 on 12,9,5,0,3,2                       head   10.0 hand   10.3 foot   0.0 fol 0.03 pops  7 miss    1.3/   1.9 slip 0.00
+plain  elbow_up        e2         L  69 same 2 ord 0 on -,4,1,0,0,1                        head    3.4 hand    1.5 foot   0.0 fol 0.00 pops  9 miss    1.3/   2.9 slip 0.02
+plain  elbow_up        e3         L  69 same 2 ord 0 on -,-,1,0,0,1                        head    0.2 hand    1.1 foot   0.0 fol 0.00 pops  9 miss    1.3/   2.9 slip 0.02
+plain  elbow_up        e5         L  69 same 2 ord 0 on -,4,1,0,0,1                        head    0.4 hand    1.2 foot   0.0 fol 0.00 pops  9 miss    1.3/   2.6 slip 0.02
+plain  elbow_up        f1         L  69 same 2 ord 0 on 3,2,1,0,0,1                        head    0.3 hand    2.0 foot   0.0 fol 0.00 pops 11 miss    1.3/   2.5 slip 0.02
+plain  elbow_up        f2         L  69 same 1 ord 0 on 3,2,1,0,1,1                        head    0.5 hand    1.4 foot   0.0 fol 0.00 pops  9 miss    1.3/   2.5 slip 0.02
+plain  elbow_up        f3         L  69 same 1 ord 0 on 14,10,6,0,3,3                      head    0.8 hand    1.2 foot   0.0 fol 0.00 pops  8 miss    1.3/   2.1 slip 0.02
+plain  elbow_up        f4         L  69 same 1 ord 0 on 3,2,1,0,1,1                        head    0.5 hand    1.4 foot   0.0 fol 0.00 pops  9 miss    1.3/   2.5 slip 0.02
+plain  elbow_up        f5         L  69 same 1 ord 0 on -,3,1,0,1,1                        head    0.5 hand    1.0 foot   0.0 fol 0.00 pops  9 miss    1.3/   2.6 slip 0.02
+
+plain  elbow_back      base       L  68 same 1 ord 0 on 12,9,5,0,2,2                       head   68.7 hand   67.9 foot   0.0 fol 0.41 pops  2 miss    0.3/   1.9 slip 0.02
+plain  elbow_back      e2         L  68 same 5 ord 1 on 7,0,0,0,0,0                        head   69.3 hand   60.4 foot   0.0 fol 0.10 pops  3 miss    0.3/   2.1 slip 0.02
+plain  elbow_back      e3         L  68 same 5 ord 1 on 8,0,0,0,0,0                        head   10.0 hand   18.6 foot   0.0 fol 0.14 pops  6 miss    0.3/   2.1 slip 0.03
+plain  elbow_back      e5         L  68 same 5 ord 1 on 9,0,0,0,0,0                        head    4.6 hand   10.3 foot   0.0 fol 0.08 pops  7 miss    0.3/   2.1 slip 0.02
+plain  elbow_back      f1         L  68 same 1 ord 0 on 1,1,1,0,1,1                        head    8.4 hand   16.7 foot   0.0 fol 0.15 pops  8 miss    0.3/   2.1 slip 0.02
+plain  elbow_back      f2         L  68 same 6 ord 1 on 0,0,0,0,0,0                        head    4.6 hand   10.7 foot   0.0 fol 0.08 pops  6 miss    0.3/   2.1 slip 0.02
+plain  elbow_back      f3         L  68 same 1 ord 0 on 16,11,7,0,3,3                      head    4.5 hand   10.2 foot   0.0 fol 0.05 pops  5 miss    0.3/   2.0 slip 0.02
+plain  elbow_back      f4         L  68 same 6 ord 1 on 0,0,0,0,0,0                        head   13.4 hand   20.0 foot   0.0 fol 0.02 pops  4 miss    0.3/   3.3 slip 0.02
+plain  elbow_back      f5         L  68 same 5 ord 1 on 7,0,0,0,0,0                        head    5.7 hand   11.1 foot   0.0 fol 0.03 pops  3 miss    0.3/   2.7 slip 0.02
+
+plain  spine_fwd       base       L   1 same 5 ord 1 on 0,0,0,0,0                          head   10.0 hand   10.0 foot   0.0 fol 0.98 pops  0 miss   17.4/  17.4 slip 0.01
+plain  spine_fwd       e2         L   1 same 4 ord 1 on 6,0,0,0,0                          head   10.5 hand   10.5 foot   0.0 fol 0.98 pops  0 miss   17.4/  17.4 slip 0.01
+plain  spine_fwd       e3         L   1 same 4 ord 1 on 6,0,0,0,0                          head   10.5 hand   10.5 foot   0.0 fol 0.98 pops  0 miss   17.4/  17.4 slip 0.02
+plain  spine_fwd       e5         L   1 same 4 ord 1 on 6,0,0,0,0                          head   10.4 hand   10.4 foot   0.0 fol 0.98 pops  0 miss   17.4/  17.4 slip 0.02
+plain  spine_fwd       f1         L   1 same 5 ord 1 on 0,0,0,0,0                          head   10.2 hand   10.2 foot   0.0 fol 0.98 pops  0 miss   17.4/  17.4 slip 0.02
+plain  spine_fwd       f2         L   1 same 5 ord 1 on 0,0,0,0,0                          head   10.4 hand   10.4 foot   0.0 fol 0.98 pops  0 miss   17.4/  17.4 slip 0.02
+plain  spine_fwd       f3         L   1 same 4 ord 1 on 1,0,0,0,0                          head   10.4 hand   10.4 foot   0.0 fol 0.98 pops  0 miss   17.4/  17.4 slip 0.02
+plain  spine_fwd       f4         L   1 same 5 ord 1 on 0,0,0,0,0                          head   10.2 hand   10.2 foot   0.0 fol 0.99 pops  0 miss   17.4/  17.4 slip 0.03
+plain  spine_fwd       f5         L   1 same 4 ord 1 on 1,0,0,0,0                          head   10.6 hand   10.6 foot   0.0 fol 0.98 pops  0 miss   17.4/  17.4 slip 0.02
+
+plain  spine_back      base       L   1 same 5 ord 1 on 0,0,0,0,0                          head   10.0 hand   10.0 foot   0.0 fol 0.98 pops  0 miss   18.0/  18.0 slip 0.01
+plain  spine_back      e2         L   1 same 4 ord 1 on 6,0,0,0,0                          head   10.5 hand   10.5 foot   0.0 fol 0.98 pops  0 miss   18.0/  18.0 slip 0.01
+plain  spine_back      e3         L   1 same 4 ord 1 on 6,0,0,0,0                          head   10.5 hand   10.5 foot   0.0 fol 0.98 pops  0 miss   18.0/  18.0 slip 0.01
+plain  spine_back      e5         L   1 same 4 ord 1 on 6,0,0,0,0                          head   10.4 hand   10.4 foot   0.0 fol 0.98 pops  0 miss   18.0/  18.0 slip 0.02
+plain  spine_back      f1         L   1 same 5 ord 1 on 0,0,0,0,0                          head   10.2 hand   10.2 foot   0.0 fol 0.98 pops  0 miss   18.0/  18.0 slip 0.01
+plain  spine_back      f2         L   1 same 5 ord 1 on 0,0,0,0,0                          head   10.4 hand   10.4 foot   0.0 fol 0.98 pops  0 miss   18.0/  18.0 slip 0.02
+plain  spine_back      f3         L   1 same 4 ord 1 on 1,0,0,0,0                          head   10.4 hand   10.4 foot   0.0 fol 0.98 pops  0 miss   18.0/  18.0 slip 0.02
+plain  spine_back      f4         L   1 same 5 ord 1 on 0,0,0,0,0                          head   10.1 hand   10.1 foot   0.0 fol 1.00 pops  0 miss   18.0/  18.0 slip 0.04
+plain  spine_back      f5         L   1 same 4 ord 1 on 1,0,0,0,0                          head   10.7 hand   10.7 foot   0.0 fol 0.98 pops  0 miss   18.0/  18.0 slip 0.02
+
+plain  spine_side      base       L   1 same 5 ord 1 on 0,0,0,0,0                          head   10.0 hand   10.0 foot   0.0 fol 0.98 pops  1 miss   17.4/  17.4 slip 0.01
+plain  spine_side      e2         L   1 same 4 ord 1 on 6,0,0,0,0                          head   10.5 hand   10.5 foot   0.0 fol 0.98 pops  1 miss   17.4/  17.4 slip 0.01
+plain  spine_side      e3         L   1 same 4 ord 1 on 6,0,0,0,0                          head   10.5 hand   10.5 foot   0.0 fol 0.98 pops  1 miss   17.4/  17.4 slip 0.02
+plain  spine_side      e5         L   1 same 4 ord 1 on 6,0,0,0,0                          head   10.3 hand   10.3 foot   0.0 fol 0.98 pops  1 miss   17.4/  17.4 slip 0.03
+plain  spine_side      f1         L   1 same 5 ord 1 on 0,0,0,0,0                          head   10.2 hand   10.2 foot   0.0 fol 0.98 pops  1 miss   17.4/  17.4 slip 0.02
+plain  spine_side      f2         L   1 same 5 ord 1 on 0,0,0,0,0                          head   10.3 hand   10.3 foot   0.0 fol 0.98 pops  1 miss   17.4/  17.4 slip 0.03
+plain  spine_side      f3         L   1 same 4 ord 1 on 1,0,0,0,0                          head   10.3 hand   10.3 foot   0.0 fol 0.98 pops  1 miss   17.4/  17.4 slip 0.03
+plain  spine_side      f4         L   1 same 5 ord 1 on 0,0,0,0,0                          head   10.2 hand   10.2 foot   0.0 fol 0.99 pops  1 miss   17.4/  17.4 slip 0.04
+plain  spine_side      f5         L   1 same 5 ord 1 on 0,0,0,0,0                          head   10.5 hand   10.5 foot   0.0 fol 0.98 pops  1 miss   17.4/  17.4 slip 0.04
+
+rigify thigh_out_free  base       L  68 same 7 ord 1 on 0,0,0,0,0,0,0                      head   11.9 hand   67.9 foot  12.1 fol 0.46 pops  5 miss   37.9/  37.9 slip 0.00
+rigify thigh_out_free  e2         L  68 same 7 ord 1 on 0,0,0,0,0,0,0                      head   17.6 hand   69.8 foot  17.8 fol 0.47 pops  5 miss   38.2/  40.9 slip 0.00
+rigify thigh_out_free  e3         L  68 same 7 ord 1 on 0,0,0,0,0,0,0                      head   16.7 hand   69.8 foot  16.8 fol 0.45 pops  7 miss   38.2/  41.0 slip 0.00
+rigify thigh_out_free  e5         L  68 same 7 ord 1 on 0,0,0,0,0,0,0                      head   15.9 hand   69.8 foot  16.1 fol 0.46 pops  7 miss   38.2/  41.2 slip 0.00
+rigify thigh_out_free  f1         L  68 same 7 ord 1 on 0,0,0,0,0,0,0                      head   11.5 hand   69.8 foot   9.3 fol 0.45 pops  6 miss   38.2/  38.2 slip 0.00
+rigify thigh_out_free  f2         L  68 same 7 ord 1 on 0,0,0,0,0,0,0                      head   15.6 hand   69.8 foot   9.7 fol 0.46 pops  6 miss   38.2/  38.2 slip 0.00
+rigify thigh_out_free  f3         L  68 same 7 ord 1 on 0,0,0,0,0,0,0                      head   15.6 hand   69.8 foot   9.7 fol 0.46 pops  6 miss   38.2/  38.2 slip 0.00
+rigify thigh_out_free  f4         L  68 same 7 ord 1 on 0,0,0,0,0,0,0                      head   41.7 hand   44.9 foot  25.5 fol 0.57 pops  6 miss   38.2/  38.2 slip 0.00
+rigify thigh_out_free  f5         L  68 same 7 ord 1 on 0,0,0,0,0,0,0                      head   22.5 hand   58.9 foot  20.2 fol 0.40 pops  7 miss   36.1/  36.1 slip 0.00
+
+rigify thigh_out       base       L  68 same 4 ord 1 on 0,0,0,1,0,1                        head    4.1 hand    5.0 foot   0.0 fol 0.16 pops  2 miss  650.6/ 650.6 slip 0.62
+rigify thigh_out       e2         L  68 same 6 ord 1 on 0,0,0,0,0,0                        head    3.7 hand    4.5 foot   0.0 fol 0.16 pops  2 miss  650.5/ 650.5 slip 0.58
+rigify thigh_out       e3         L  68 same 1 ord 0 on 1,0,1,2,1,1                        head    4.2 hand    5.1 foot   0.0 fol 0.17 pops  3 miss  650.6/ 650.6 slip 0.61
+rigify thigh_out       e5         L  68 same 1 ord 0 on 1,0,1,3,2,2                        head    4.2 hand    5.4 foot   0.0 fol 0.17 pops  3 miss  650.5/ 650.5 slip 0.60
+rigify thigh_out       f1         L  68 same 2 ord 1 on 0,0,2,5,2,2                        head    3.7 hand    4.6 foot   0.0 fol 0.18 pops  4 miss  602.6/ 602.6 slip 0.57
+rigify thigh_out       f2         L  68 same 2 ord 1 on 0,0,2,8,2,6                        head    3.7 hand    4.7 foot   0.0 fol 0.18 pops  4 miss  601.5/ 601.5 slip 0.58
+rigify thigh_out       f3         L  68 same 2 ord 1 on 0,0,2,8,2,6                        head    3.7 hand    4.7 foot   0.0 fol 0.18 pops  4 miss  601.5/ 601.5 slip 0.58
+rigify thigh_out       f4         L  68 same 2 ord 1 on 0,0,1,6,4,4                        head    8.7 hand   14.4 foot   0.0 fol 0.17 pops  3 miss  650.6/ 650.6 slip 0.62
+rigify thigh_out       f5         L  68 same 6 ord 1 on 0,0,0,0,0,0                        head    4.9 hand    5.9 foot   0.0 fol 0.19 pops  3 miss  592.0/ 592.0 slip 0.56
+
+rigify thigh_fwd       base       L  85 same 6 ord 1 on 0,0,0,0,0,0                        head    4.1 hand    6.5 foot   0.0 fol 0.23 pops  0 miss  480.7/ 480.7 slip 0.66
+rigify thigh_fwd       e2         L  85 same 6 ord 1 on 0,0,0,0,0,0                        head    3.8 hand    5.4 foot   0.0 fol 0.23 pops  1 miss  489.9/ 489.9 slip 1.01
+rigify thigh_fwd       e3         L  85 same 4 ord 1 on 0,0,0,1,0,1                        head    3.9 hand    4.5 foot   0.0 fol 0.23 pops  1 miss  489.9/ 489.9 slip 0.63
+rigify thigh_fwd       e5         L  85 same 3 ord 1 on 0,0,0,2,1,1                        head    4.4 hand    6.8 foot   0.0 fol 0.23 pops  1 miss  489.9/ 489.9 slip 0.63
+rigify thigh_fwd       f1         L  85 same 3 ord 1 on 0,0,0,2,1,1                        head    3.9 hand    6.6 foot   0.0 fol 0.23 pops  1 miss  480.4/ 480.4 slip 0.80
+rigify thigh_fwd       f2         L  85 same 3 ord 1 on 0,0,0,4,1,3                        head    3.5 hand    5.3 foot   0.0 fol 0.23 pops  1 miss  480.7/ 480.7 slip 0.93
+rigify thigh_fwd       f3         L  85 same 3 ord 1 on 0,0,0,4,1,3                        head    4.5 hand    7.3 foot   0.0 fol 0.23 pops  1 miss  480.3/ 480.3 slip 0.68
+rigify thigh_fwd       f4         L  85 same 3 ord 1 on 0,0,0,5,1,3                        head    3.9 hand    2.7 foot   0.0 fol 0.23 pops  1 miss  480.3/ 480.3 slip 0.65
+rigify thigh_fwd       f5         L  85 same 3 ord 1 on 0,0,0,4,2,4                        head    3.9 hand    4.8 foot   0.0 fol 0.23 pops  1 miss  480.2/ 480.2 slip 0.70
+
+rigify thigh_back      base       L  52 same 6 ord 1 on 0,0,0,0,0,0                        head    2.9 hand    5.1 foot   0.0 fol 0.09 pops  0 miss  821.9/ 821.9 slip 0.64
+rigify thigh_back      e2         L  52 same 5 ord 1 on 0,0,0,1,0,0                        head    2.9 hand    5.0 foot   0.0 fol 0.09 pops  0 miss  821.7/ 821.7 slip 0.64
+rigify thigh_back      e3         L  52 same 3 ord 1 on 0,0,0,1,1,1                        head   47.0 hand   83.6 foot   0.0 fol 0.10 pops  1 miss  412.0/ 818.8 slip 0.62
+rigify thigh_back      e5         L  52 same 3 ord 1 on 0,0,0,3,1,1                        head    2.8 hand    3.8 foot   0.0 fol 0.09 pops  1 miss  823.5/ 823.5 slip 0.63
+rigify thigh_back      f1         L  52 same 4 ord 1 on 0,0,0,2,0,1                        head   47.0 hand   83.6 foot   0.0 fol 0.10 pops  1 miss  412.0/ 818.9 slip 0.64
+rigify thigh_back      f2         L  52 same 4 ord 1 on 0,0,0,5,0,3                        head   47.0 hand   83.6 foot   0.0 fol 0.09 pops  1 miss  412.0/ 819.0 slip 0.72
+rigify thigh_back      f3         L  52 same 3 ord 1 on 0,0,0,6,1,3                        head   47.1 hand   83.6 foot   0.0 fol 0.08 pops  1 miss  412.0/ 818.3 slip 0.61
+rigify thigh_back      f4         L  52 same 4 ord 1 on 0,0,0,9,0,3                        head   47.0 hand   83.6 foot   0.0 fol 0.08 pops  1 miss  412.0/ 819.0 slip 0.72
+rigify thigh_back      f5         L  52 same 4 ord 1 on 0,0,0,5,0,6                        head   46.7 hand   83.5 foot   0.0 fol 0.09 pops  1 miss  412.0/ 821.6 slip 0.64
+
+rigify shin_back       base       L  34 same 6 ord 1 on 0,0,0,0,0,0                        head   21.4 hand   18.1 foot   0.0 fol 0.17 pops  2 miss  912.2/ 912.2 slip 0.64
+rigify shin_back       e2         L  34 same 3 ord 1 on 0,0,0,1,1,1                        head   24.9 hand   16.0 foot   0.0 fol 0.17 pops  1 miss  914.4/ 914.4 slip 0.65
+rigify shin_back       e3         L  34 same 2 ord 1 on 0,0,1,1,1,1                        head   30.9 hand   17.3 foot   0.0 fol 0.22 pops  2 miss  914.7/ 914.7 slip 0.64
+rigify shin_back       e5         L  34 same 2 ord 1 on 0,0,1,2,1,2                        head  119.1 hand   46.3 foot   0.0 fol 0.15 pops  0 miss  215.4/ 706.1 slip 0.64
+rigify shin_back       f1         L  34 same 2 ord 1 on 0,0,1,1,1,1                        head   34.8 hand   30.1 foot   0.0 fol 0.21 pops  4 miss  913.0/ 913.0 slip 0.60
+rigify shin_back       f2         L  34 same 3 ord 1 on 0,0,0,2,1,2                        head  119.2 hand   47.0 foot   0.0 fol 0.15 pops  1 miss  215.2/ 705.9 slip 0.66
+rigify shin_back       f3         L  34 same 3 ord 1 on 0,0,0,2,1,1                        head  119.2 hand   47.0 foot   0.0 fol 0.15 pops  1 miss  215.2/ 705.9 slip 0.66
+rigify shin_back       f4         L  34 same 3 ord 1 on 0,0,0,2,1,2                        head  109.7 hand   48.5 foot   0.0 fol 0.16 pops  0 miss  222.2/ 706.2 slip 0.63
+rigify shin_back       f5         L  34 same 3 ord 1 on 0,0,0,2,1,2                        head  119.2 hand   43.3 foot   0.0 fol 0.14 pops  1 miss  221.4/ 707.3 slip 0.61
+
+rigify shin_fwd        base       L  89 same 6 ord 1 on 0,0,0,0,0,0                        head   29.3 hand   11.9 foot   0.0 fol 0.16 pops  2 miss  279.6/ 279.6 slip 0.64
+rigify shin_fwd        e2         L  89 same 6 ord 1 on 0,0,0,0,0,0                        head   22.8 hand   18.0 foot   0.0 fol 0.13 pops  0 miss  283.1/ 283.1 slip 0.62
+rigify shin_fwd        e3         L  89 same 3 ord 1 on 0,0,0,1,1,1                        head   12.3 hand    5.1 foot   0.0 fol 0.17 pops  1 miss  277.7/ 277.7 slip 0.62
+rigify shin_fwd        e5         L  89 same 3 ord 1 on 0,0,0,1,1,1                        head   12.3 hand    5.0 foot   0.0 fol 0.18 pops  1 miss  280.0/ 280.0 slip 0.66
+rigify shin_fwd        f1         L  89 same 3 ord 1 on 0,0,0,3,3,3                        head   24.7 hand    9.8 foot   0.0 fol 0.15 pops  0 miss  277.7/ 277.7 slip 0.63
+rigify shin_fwd        f2         L  89 same 2 ord 1 on 0,0,2,3,3,3                        head   17.9 hand    3.6 foot   0.0 fol 0.17 pops  2 miss  283.3/ 283.3 slip 0.62
+rigify shin_fwd        f3         L  89 same 3 ord 1 on 0,0,0,3,3,3                        head   18.0 hand    3.9 foot   0.0 fol 0.17 pops  2 miss  283.3/ 283.3 slip 0.62
+rigify shin_fwd        f4         L  89 same 2 ord 1 on 0,0,2,4,3,3                        head   17.9 hand    4.0 foot   0.0 fol 0.18 pops  1 miss  277.8/ 277.8 slip 0.60
+rigify shin_fwd        f5         L  89 same 3 ord 1 on 0,0,0,2,1,2                        head   16.5 hand    2.1 foot   0.0 fol 0.15 pops  1 miss  280.1/ 280.1 slip 0.66
+
+rigify shin_out        base       L  63 same 6 ord 1 on 0,0,0,0,0,0                        head    6.6 hand    9.5 foot   0.0 fol 0.23 pops  0 miss  248.8/ 248.8 slip 0.54
+rigify shin_out        e2         L  63 same 2 ord 1 on 0,0,1,1,1,1                        head    6.2 hand    7.7 foot   0.0 fol 0.23 pops  0 miss  247.9/ 247.9 slip 0.51
+rigify shin_out        e3         L  63 same 2 ord 1 on 0,0,1,2,1,1                        head    6.8 hand   12.9 foot   0.0 fol 0.21 pops  0 miss  248.7/ 248.7 slip 0.50
+rigify shin_out        e5         L  63 same 2 ord 1 on 0,0,1,2,1,1                        head    9.4 hand   13.6 foot   0.0 fol 0.19 pops  0 miss  246.5/ 246.5 slip 0.57
+rigify shin_out        f1         L  63 same 6 ord 1 on 0,0,0,0,0,0                        head    5.2 hand   13.4 foot   0.0 fol 0.22 pops  0 miss  249.9/ 249.9 slip 0.56
+rigify shin_out        f2         L  63 same 5 ord 1 on 0,0,0,1,0,0                        head    6.3 hand   13.2 foot   0.0 fol 0.19 pops  0 miss  249.1/ 249.1 slip 0.51
+rigify shin_out        f3         L  63 same 4 ord 1 on 0,0,0,1,0,1                        head    6.3 hand   13.2 foot   0.0 fol 0.19 pops  0 miss  249.1/ 249.1 slip 0.51
+rigify shin_out        f4         L  63 same 5 ord 1 on 0,0,0,1,0,0                        head    4.7 hand   15.0 foot   0.0 fol 0.21 pops  0 miss  247.3/ 247.3 slip 0.54
+rigify shin_out        f5         L  63 same 3 ord 1 on 0,0,0,1,1,2                        head    3.9 hand   16.0 foot   0.0 fol 0.22 pops  0 miss  248.3/ 248.3 slip 0.63
+
+rigify uarm_up         base       L  61 same 6 ord 1 on 0,0,0,0,0,0                        head   14.7 hand   17.7 foot   0.0 fol 0.84 pops 10 miss   15.3/  17.1 slip 0.25
+rigify uarm_up         e2         L  61 same 4 ord 1 on 4,1,0,0,0,0                        head   67.1 hand   52.6 foot   0.0 fol 0.83 pops  0 miss   17.0/  19.7 slip 0.17
+rigify uarm_up         e3         L  61 same 4 ord 1 on 15,1,0,0,0,0                       head   33.2 hand   43.6 foot   0.0 fol 1.04 pops 16 miss   11.9/  11.9 slip 0.25
+rigify uarm_up         e5         L  61 same 4 ord 1 on 16,1,0,0,0,0                       head   30.5 hand   43.8 foot   0.0 fol 1.06 pops 14 miss   11.9/  11.9 slip 0.29
+rigify uarm_up         f1         L  61 same 6 ord 1 on 0,0,0,0,0,0                        head   35.3 hand   40.5 foot   0.0 fol 1.03 pops 15 miss   11.9/  11.9 slip 0.26
+rigify uarm_up         f2         L  61 same 5 ord 1 on 15,0,0,0,0,0                       head   30.0 hand   43.8 foot   0.0 fol 1.05 pops 14 miss   11.9/  11.9 slip 0.29
+rigify uarm_up         f3         L  61 same 5 ord 1 on 15,0,0,0,0,0                       head   30.0 hand   43.8 foot   0.0 fol 1.05 pops 14 miss   11.9/  11.9 slip 0.29
+rigify uarm_up         f4         L  61 same 5 ord 1 on 18,0,0,0,0,0                       head  111.2 hand  298.6 foot   0.0 fol 1.39 pops  4 miss   11.9/  23.2 slip 0.26
+rigify uarm_up         f5         L  61 same 4 ord 1 on 16,7,0,0,0,0                       head   43.6 hand   43.9 foot   0.0 fol 1.05 pops 13 miss   11.9/  11.9 slip 0.21
+
+rigify uarm_back       base       L  61 same 6 ord 1 on 0,0,0,0,0,0                        head   44.9 hand   47.9 foot   0.0 fol 0.63 pops  9 miss   12.9/  12.9 slip 0.26
+rigify uarm_back       e2         L  61 same 5 ord 1 on 7,0,0,0,0,0                        head   24.3 hand   59.9 foot   0.0 fol 0.62 pops  8 miss   14.7/  14.7 slip 0.29
+rigify uarm_back       e3         L  61 same 4 ord 1 on 6,1,0,0,0,0                        head   31.4 hand   56.1 foot   0.0 fol 0.87 pops 17 miss   16.1/  16.1 slip 0.28
+rigify uarm_back       e5         L  61 same 5 ord 1 on 6,0,0,0,0,0                        head   29.0 hand   57.2 foot   0.0 fol 1.00 pops 16 miss   15.3/  15.3 slip 0.32
+rigify uarm_back       f1         L  61 same 6 ord 1 on 0,0,0,0,0,0                        head   36.2 hand   64.2 foot   0.0 fol 0.97 pops 15 miss   14.9/  14.9 slip 0.26
+rigify uarm_back       f2         L  61 same 6 ord 1 on 0,0,0,0,0,0                        head   36.3 hand   64.9 foot   0.0 fol 0.95 pops 17 miss   16.2/  16.2 slip 0.27
+rigify uarm_back       f3         L  61 same 6 ord 1 on 0,0,0,0,0,0                        head   36.4 hand   58.2 foot   0.0 fol 0.96 pops 16 miss   16.4/  16.4 slip 0.28
+rigify uarm_back       f4         L  61 same 6 ord 1 on 0,0,0,0,0,0                        head   29.7 hand   11.2 foot   0.0 fol 0.84 pops 11 miss   18.1/  18.1 slip 0.25
+rigify uarm_back       f5         L  61 same 5 ord 1 on 3,0,0,0,0,0                        head   36.8 hand   71.8 foot   0.0 fol 0.95 pops 16 miss   17.6/  17.6 slip 0.28
+
+rigify uarm_fwd        base       L  61 same 6 ord 1 on 0,0,0,0,0,0                        head   44.1 hand   36.9 foot   0.0 fol 0.67 pops  9 miss    9.0/   9.0 slip 0.29
+rigify uarm_fwd        e2         L  61 same 5 ord 1 on 6,0,0,0,0,0                        head   23.3 hand   36.0 foot   0.0 fol 0.68 pops  8 miss    9.1/   9.1 slip 0.28
+rigify uarm_fwd        e3         L  61 same 5 ord 1 on 6,0,0,0,0,0                        head   12.8 hand   36.6 foot   0.0 fol 0.72 pops  9 miss    9.4/   9.4 slip 0.29
+rigify uarm_fwd        e5         L  61 same 5 ord 1 on 5,0,0,0,0,0                        head   39.2 hand   38.8 foot   0.0 fol 0.79 pops 10 miss    8.5/  12.8 slip 0.25
+rigify uarm_fwd        f1         L  61 same 6 ord 1 on 0,0,0,0,0,0                        head   13.1 hand   36.0 foot   0.0 fol 0.74 pops  8 miss    9.1/   9.1 slip 0.30
+rigify uarm_fwd        f2         L  61 same 6 ord 1 on 0,0,0,0,0,0                        head   14.1 hand   37.1 foot   0.0 fol 0.74 pops  9 miss    9.4/   9.4 slip 0.27
+rigify uarm_fwd        f3         L  61 same 6 ord 1 on 0,0,0,0,0,0                        head   14.1 hand   37.0 foot   0.0 fol 0.74 pops  9 miss    9.3/   9.3 slip 0.27
+rigify uarm_fwd        f4         L  61 same 6 ord 1 on 0,0,0,0,0,0                        head   44.6 hand   39.5 foot   0.0 fol 0.80 pops 16 miss    8.3/  16.9 slip 0.28
+rigify uarm_fwd        f5         L  61 same 6 ord 1 on 0,0,0,0,0,0                        head   60.9 hand   96.7 foot   0.0 fol 0.85 pops 10 miss    8.0/  20.6 slip 0.28
+
+rigify elbow_fwd       base       L  28 same 6 ord 1 on 0,0,0,0,0,0                        head  109.8 hand   75.6 foot   0.0 fol 0.40 pops  4 miss    1.3/   6.3 slip 0.29
+rigify elbow_fwd       e2         L  28 same 5 ord 1 on 6,0,0,0,0,0                        head  141.6 hand   86.8 foot   0.0 fol 0.54 pops  5 miss    1.3/   8.9 slip 0.29
+rigify elbow_fwd       e3         L  28 same 4 ord 1 on 7,2,0,0,0,0                        head   32.4 hand   18.8 foot   0.0 fol 0.54 pops  5 miss    1.3/  11.2 slip 0.30
+rigify elbow_fwd       e5         L  28 same 4 ord 1 on 7,2,0,0,0,0                        head   18.1 hand   27.4 foot   0.0 fol 0.37 pops  4 miss    1.3/  16.3 slip 0.26
+rigify elbow_fwd       f1         L  28 same 6 ord 1 on 0,0,0,0,0,0                        head   34.2 hand   29.2 foot   0.0 fol 0.61 pops  3 miss    1.3/  11.6 slip 0.29
+rigify elbow_fwd       f2         L  28 same 5 ord 1 on 2,0,0,0,0,0                        head   21.7 hand   16.1 foot   0.0 fol 0.47 pops  3 miss    1.3/  11.0 slip 0.29
+rigify elbow_fwd       f3         L  28 same 5 ord 1 on 2,0,0,0,0,0                        head   25.0 hand   15.8 foot   0.0 fol 0.48 pops  2 miss    1.3/  13.5 slip 0.30
+rigify elbow_fwd       f4         L  28 same 5 ord 1 on 2,0,0,0,0,0                        head   21.9 hand   22.0 foot   0.0 fol 0.13 pops  3 miss    1.3/  15.1 slip 0.30
+rigify elbow_fwd       f5         L  28 same 4 ord 1 on 6,1,0,0,0,0                        head   18.6 hand   28.4 foot   0.0 fol 0.30 pops  4 miss    1.3/  14.4 slip 0.29
+
+rigify elbow_up        base       L  61 same 1 ord 0 on 10,8,5,0,3,2                       head   32.8 hand   33.1 foot   0.0 fol 1.03 pops  1 miss   13.1/  13.1 slip 0.23
+rigify elbow_up        e2         L  61 same 5 ord 1 on 6,0,0,0,0,0                        head   31.0 hand   17.6 foot   0.0 fol 1.03 pops  1 miss   13.3/  13.3 slip 0.22
+rigify elbow_up        e3         L  61 same 4 ord 1 on 7,1,0,0,0,0                        head   11.0 hand    8.7 foot   0.0 fol 0.14 pops  8 miss    1.4/   3.9 slip 0.25
+rigify elbow_up        e5         L  61 same 4 ord 1 on 7,1,0,0,0,0                        head   15.4 hand    7.8 foot   0.0 fol 0.13 pops  9 miss    1.4/   4.0 slip 0.26
+rigify elbow_up        f1         L  61 same 1 ord 0 on 1,1,1,0,1,1                        head   19.3 hand   12.6 foot   0.0 fol 1.08 pops  1 miss   13.4/  13.4 slip 0.28
+rigify elbow_up        f2         L  61 same 1 ord 0 on 1,1,1,0,1,1                        head   16.4 hand    7.9 foot   0.0 fol 0.13 pops 10 miss    1.4/   3.9 slip 0.25
+rigify elbow_up        f3         L  61 same 1 ord 0 on 12,10,6,0,3,2                      head   17.7 hand    5.7 foot   0.0 fol 0.14 pops 11 miss    1.4/   4.1 slip 0.25
+rigify elbow_up        f4         L  61 same 1 ord 0 on 1,1,1,0,1,1                        head    3.6 hand    7.9 foot   0.0 fol 0.14 pops 10 miss    1.3/   4.6 slip 0.30
+rigify elbow_up        f5         L  61 same 5 ord 1 on 3,0,0,0,0,0                        head   15.5 hand    5.2 foot   0.0 fol 0.13 pops  8 miss    1.4/   4.0 slip 0.29
+
+rigify elbow_back      base       L  63 same 1 ord 0 on 13,11,7,0,4,3                      head   38.6 hand   30.6 foot   0.0 fol 0.91 pops  3 miss    6.0/   6.4 slip 0.26
+rigify elbow_back      e2         L  63 same 5 ord 1 on 7,0,0,0,0,0                        head   21.0 hand   10.9 foot   0.0 fol 0.76 pops  4 miss    6.0/   6.2 slip 0.24
+rigify elbow_back      e3         L  63 same 4 ord 1 on 7,1,0,0,0,0                        head   18.8 hand   16.0 foot   0.0 fol 1.17 pops  4 miss    6.3/   6.3 slip 0.26
+rigify elbow_back      e5         L  63 same 4 ord 1 on 7,1,0,0,0,0                        head   28.4 hand   26.0 foot   0.0 fol 1.29 pops  5 miss    6.6/   6.7 slip 0.29
+rigify elbow_back      f1         L  63 same 6 ord 1 on 0,0,0,0,0,0                        head   26.0 hand   43.7 foot   0.0 fol 1.20 pops  5 miss    6.5/  14.2 slip 0.24
+rigify elbow_back      f2         L  63 same 6 ord 1 on 0,0,0,0,0,0                        head   39.9 hand   36.8 foot   0.0 fol 1.23 pops  5 miss    6.5/   6.6 slip 0.29
+rigify elbow_back      f3         L  63 same 1 ord 0 on 14,12,7,0,3,3                      head   27.9 hand   24.0 foot   0.0 fol 1.23 pops  4 miss    6.8/   6.8 slip 0.29
+rigify elbow_back      f4         L  63 same 6 ord 1 on 0,0,0,0,0,0                        head   17.0 hand   31.5 foot   0.0 fol 0.67 pops  4 miss   18.9/  19.2 slip 0.24
+rigify elbow_back      f5         L  63 same 5 ord 1 on 3,0,0,0,0,0                        head   24.6 hand   16.0 foot   0.0 fol 1.32 pops  3 miss    6.7/   7.2 slip 0.27
+
+rigify spine_fwd       base       L   1 same 5 ord 1 on 0,0,0,0,0                          head   10.0 hand   10.0 foot   0.0 fol 0.04 pops  0 miss  478.2/ 478.2 slip 0.91
+rigify spine_fwd       e2         L   1 same 4 ord 1 on 6,0,0,0,0                          head   10.5 hand   10.5 foot   0.0 fol 0.04 pops  0 miss  478.9/ 478.9 slip 0.90
+rigify spine_fwd       e3         L   1 same 4 ord 1 on 6,0,0,0,0                          head   10.6 hand   10.6 foot   0.0 fol 0.04 pops  0 miss  480.5/ 480.5 slip 0.89
+rigify spine_fwd       e5         L   1 same 4 ord 1 on 6,0,0,0,0                          head   11.2 hand   11.2 foot   0.0 fol 0.04 pops  0 miss  479.1/ 479.1 slip 0.90
+rigify spine_fwd       f1         L   1 same 5 ord 1 on 0,0,0,0,0                          head   10.5 hand   10.5 foot   0.0 fol 0.04 pops  0 miss  478.0/ 478.0 slip 0.91
+rigify spine_fwd       f2         L   1 same 5 ord 1 on 0,0,0,0,0                          head   11.1 hand   11.1 foot   0.0 fol 0.04 pops  0 miss  477.5/ 477.5 slip 0.90
+rigify spine_fwd       f3         L   1 same 5 ord 1 on 0,0,0,0,0                          head   11.1 hand   11.1 foot   0.0 fol 0.04 pops  0 miss  477.5/ 477.5 slip 0.90
+rigify spine_fwd       f4         L   1 same 5 ord 1 on 0,0,0,0,0                          head   21.5 hand   21.5 foot   0.0 fol 0.00 pops  1 miss  454.8/ 454.8 slip 0.29
+rigify spine_fwd       f5         L   1 same 5 ord 1 on 0,0,0,0,0                          head   12.4 hand   12.4 foot   0.0 fol 0.04 pops  0 miss  480.3/ 480.3 slip 0.89
+
+rigify spine_back      base       L   1 same 5 ord 1 on 0,0,0,0,0                          head   35.4 hand   35.5 foot   0.0 fol 0.98 pops  0 miss   46.8/  62.4 slip 3.42
+rigify spine_back      e2         L   1 same 4 ord 1 on 6,0,0,0,0                          head   37.1 hand   37.2 foot   0.0 fol 0.98 pops  1 miss   47.2/  63.7 slip 3.46
+rigify spine_back      e3         L   1 same 4 ord 1 on 6,0,0,0,0                          head   35.6 hand   35.7 foot   0.0 fol 0.98 pops  0 miss   46.9/  62.7 slip 3.43
+rigify spine_back      e5         L   1 same 4 ord 1 on 6,0,0,0,0                          head   37.1 hand   37.2 foot   0.0 fol 0.98 pops  1 miss   47.2/  63.8 slip 3.46
+rigify spine_back      f1         L   1 same 5 ord 1 on 0,0,0,0,0                          head   37.1 hand   37.2 foot   0.0 fol 0.98 pops  1 miss   47.2/  63.7 slip 3.46
+rigify spine_back      f2         L   1 same 5 ord 1 on 0,0,0,0,0                          head   37.0 hand   37.2 foot   0.0 fol 0.98 pops  1 miss   47.1/  63.5 slip 3.45
+rigify spine_back      f3         L   1 same 5 ord 1 on 0,0,0,0,0                          head   37.0 hand   37.2 foot   0.0 fol 0.98 pops  1 miss   47.1/  63.5 slip 3.45
+rigify spine_back      f4         L   1 same 5 ord 1 on 0,0,0,0,0                          head   35.7 hand   35.8 foot   0.0 fol 0.99 pops  0 miss   45.3/  60.8 slip 3.27
+rigify spine_back      f5         L   1 same 5 ord 1 on 0,0,0,0,0                          head   36.8 hand   36.9 foot   0.0 fol 0.98 pops  1 miss   47.0/  63.1 slip 3.44
+
+rigify spine_side      base       L   1 same 5 ord 1 on 0,0,0,0,0                          head   87.2 hand   87.3 foot   0.0 fol 0.98 pops  0 miss   41.3/ 146.7 slip 5.45
+rigify spine_side      e2         L   1 same 4 ord 1 on 6,0,0,0,0                          head   94.8 hand   94.9 foot   0.0 fol 0.96 pops  1 miss   38.5/ 152.5 slip 5.45
+rigify spine_side      e3         L   1 same 4 ord 1 on 6,0,0,0,0                          head   84.6 hand   84.7 foot   0.0 fol 0.96 pops  2 miss   38.4/ 150.3 slip 5.59
+rigify spine_side      e5         L   1 same 4 ord 1 on 6,0,0,0,0                          head   50.1 hand   50.4 foot   0.0 fol 0.97 pops  1 miss   36.6/ 130.3 slip 5.31
+rigify spine_side      f1         L   1 same 5 ord 1 on 0,0,0,0,0                          head   36.5 hand   36.5 foot   0.0 fol 0.98 pops  0 miss   65.3/ 120.3 slip 5.28
+rigify spine_side      f2         L   1 same 5 ord 1 on 0,0,0,0,0                          head  131.0 hand  131.2 foot   0.0 fol 0.96 pops  1 miss   36.2/ 150.5 slip 5.48
+rigify spine_side      f3         L   1 same 4 ord 1 on 1,0,0,0,0                          head  131.0 hand  131.2 foot   0.0 fol 0.96 pops  1 miss   36.2/ 150.5 slip 5.48
+rigify spine_side      f4         L   1 same 5 ord 1 on 0,0,0,0,0                          head   96.0 hand   96.1 foot   0.0 fol 0.91 pops  1 miss   44.8/ 209.7 slip 2.08
+rigify spine_side      f5         L   1 same 4 ord 1 on 1,0,0,0,0                          head   91.9 hand   91.9 foot   0.0 fol 0.96 pops  0 miss   41.1/ 147.7 slip 5.44
+

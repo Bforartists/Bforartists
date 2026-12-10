@@ -1,0 +1,3 @@
+C plain 0 c2.py c2C_plain
+C rigify 0 c2.py c2C_rigify
+C tentacle 0 c2.py c2C_tentacle

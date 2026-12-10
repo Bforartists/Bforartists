@@ -1,0 +1,2 @@
+G plain 0 c1b.py G_plain_persp
+G tentacle 0 c1b.py G_tentacle_persp

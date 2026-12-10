@@ -1,0 +1,23 @@
+{
+ "pin_live ~ loc_rec": 76.3,
+ "pin_live ~ rot_rec": 117.3,
+ "pin_live ~ lock_live": 137.3,
+ "pin_live ~ lock_rec": 126.6,
+ "pin_live ~ hover_yellow": 91.1,
+ "pin_live ~ drag_orange": 42.5,
+ "loc_rec ~ rot_rec": 41.6,
+ "loc_rec ~ lock_live": 71.7,
+ "loc_rec ~ lock_rec": 117.2,
+ "loc_rec ~ hover_yellow": 140.2,
+ "loc_rec ~ drag_orange": 106.5,
+ "rot_rec ~ lock_live": 42.6,
+ "rot_rec ~ lock_rec": 124.0,
+ "rot_rec ~ hover_yellow": 170.8,
+ "rot_rec ~ drag_orange": 143.9,
+ "lock_live ~ lock_rec": 100.8,
+ "lock_live ~ hover_yellow": 171.3,
+ "lock_live ~ drag_orange": 155.0,
+ "lock_rec ~ hover_yellow": 99.9,
+ "lock_rec ~ drag_orange": 113.7,
+ "hover_yellow ~ drag_orange": 50.2
+}
