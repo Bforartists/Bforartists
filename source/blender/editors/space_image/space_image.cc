@@ -241,10 +241,9 @@ static void image_operatortypes()
 
   WM_operatortype_append(IMAGE_OT_new);
   WM_operatortype_append(IMAGE_OT_open);
-  /* BFA - paint layers: register the flatten operator and all `image.bfa_layer_*` operators, the
-   * refresh/lazy-refresh operators and the save/render/load callbacks. Lost in a merge: the Layers
-   * panel has no operators to call. */
-  WM_operatortype_append(IMAGE_OT_bfa_layers_flatten);
+  /* BFA - paint layers: one call registers all paint layer operators (`image.bfa_layer_*`, flatten,
+   * refresh) and the save/render/load callbacks. Lost in a merge: the Layers panel has no
+   * operators to call and a saved file loses its layers. */
   ed::image_layers::layer_ops_register();
   /* BFA - end */
   WM_operatortype_append(IMAGE_OT_file_browse);

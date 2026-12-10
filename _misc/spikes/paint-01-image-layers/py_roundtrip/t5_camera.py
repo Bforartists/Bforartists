@@ -10,7 +10,7 @@ bpy.ops.bfa_paint.paint_over_render()
 flat = [i for i in bpy.data.images if stack_min.is_stack(i)][0]
 P = stack_min.layer(flat, 1)["image"]
 art = np.zeros((270, 480, 4), np.float32); art[50:100, 50:150] = (1, 0, 0, 1)
-stack_min.set_pixels(P, art)
+tl.paint_layer(flat, 1, art)           # like a stroke: the flat is refreshed by the add-on, not by the test
 cd = s.camera.data
 print("before: show_background_images", cd.show_background_images, "n", len(cd.background_images))
 for _ in range(2):

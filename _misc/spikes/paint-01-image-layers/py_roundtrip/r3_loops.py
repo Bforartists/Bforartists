@@ -19,8 +19,8 @@ def paint(flat, rect=(slice(60, 120), slice(80, 200)), color=(1.0, 0.8, 0.0, 1.0
     ai = stack_min.layer(flat, flat["bfa_paint"]["active"])
     a = stack_min.get_pixels(ai["image"]).copy()
     a[rect] = color
-    stack_min.set_pixels(ai["image"], a)
-    stack_min.flatten(flat)
+    tl.set_pixels(ai["image"], a)
+    tl.flatten(flat)
     click("paint")
 
 
@@ -91,6 +91,7 @@ def loop_3d_2d_3d():
     click("Render (F12)")
     bpy.ops.bfa_paint.refresh_render_layer(image_name=flat.name)
     click("Refresh Render")
+    ref, pnt = stack_min.layer(flat, 0), stack_min.layer(flat, 1)     # the native operators replaced the layer: old views are stale
     ref_after = stack_min.get_pixels(ref["image"])
     check("again 3D: Refresh Render swapped the reference, paint untouched",
           np.abs(ref_after - ref_before).max() > 0.05 and np.array_equal(stack_min.get_pixels(pnt["image"]), paint_before),

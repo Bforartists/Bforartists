@@ -2,9 +2,10 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later */
 
-/* BFA - paint layers: draws the composited layer stack (accumulator written by image_engine_layer_frag.glsl) (premultiplied, sRGB encoded for 8 bit
- * sRGB stacks) into the editor like `image_engine_image_frag.glsl` draws a single image: same
- * image parameters (alpha, channel shuffling), same depth values outside the image. */
+/* BFA - paint layers: draws the composited layer stack (the accumulator written by
+ * image_engine_layer_frag.glsl; premultiplied, sRGB encoded for 8 bit sRGB stacks) into the editor
+ * like `image_engine_image_frag.glsl` draws a single image: same image parameters (alpha, channel
+ * shuffling), same depth values outside the image. */
 
 #include "infos/engine_image_infos.hh"
 

@@ -2,12 +2,17 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later */
 
-/* composites one layer of a paint layer stack into the screen-sized
+/* BFA - paint layers: composites one layer of a paint layer stack into the screen-sized
  * accumulation buffer. The accumulator holds premultiplied colour. For 8 bit sRGB stacks the
  * accumulator holds sRGB encoded values (the GPU decodes the sRGB texture, this shader encodes it
  * again) so the blending matches the CPU flatten, which blends the stored bytes. The formulas
- * mirror `blend_channel` and `flatten` in `image_bfa_layers.cc` (W3C source-over with a separable
- * blend function). Blend mode numbers are IMB_BlendMode values. */
+ * mirror `blend_channel` and `blend_srcs` in `image_bfa_layers.cc` (W3C source-over with a
+ * separable blend function). Blend mode numbers are IMB_BlendMode values.
+ *
+ * Sampling: every screen pixel is snapped to the centre of the flat image pixel it lies in BEFORE
+ * the layer matrix is applied, so a layer is sampled where the CPU flatten samples it (flat pixel
+ * centres) and a filtered (moved, scaled, rotated) layer is not half a pixel off. Zoomed out this
+ * equals nearest sampling of the flat result, zoomed in each flat pixel shows one value. */
 
 #include "infos/engine_image_infos.hh"
 
@@ -63,7 +68,9 @@ float blend_channel(int mode, float cb_in, float cs_in)
 
 void main()
 {
-  const float2 uv = transform_point(to_float3x3(layer_matrix), screen_uv);
+  float2 flat_uv = transform_point(to_float3x3(flat_matrix), screen_uv);
+  flat_uv = (floor(flat_uv * flat_size) + 0.5f) / flat_size;
+  const float2 uv = transform_point(to_float3x3(layer_matrix), flat_uv);
   const bool use_dst = (layer_flags & LAYER_FLAG_USE_DST) != 0;
   float4 dst = use_dst ? texelFetch(dst_tx, int2(gl_FragCoord.xy), 0) : float4(0.0f);
 

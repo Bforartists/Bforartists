@@ -82,17 +82,31 @@ def set_layer(flat, index, **kw):
     return 'FINISHED' in r
 
 
+def _modal_running():
+    """True while any window runs a modal operator of the user (a brush stroke, a transform...). The native
+    lazy refresh is a modal operator too and does not count. This is only a hint to wait: the native layer
+    operators refuse to run while an undo step is being built, and a refused edit stays pending."""
+    return any(not op.bl_idname.endswith("bfa_layers_lazy_refresh")
+               for w in bpy.context.window_manager.windows for op in w.modal_operators)
+
+
 def commit_pending(force=False):
     """Send the debounced opacity changes to the native operator."""
     if not _state["pending"]:
         return
     if not force and time.time() - _state["pending_t"] < COMMIT_DELAY:
         return
+    if _modal_running():
+        return          # a stroke (or any modal operator) is running: a layer operator would replace its undo step; stay pending
     pend, _state["pending"] = _state["pending"], {}
     for (fname, idx), kw in pend.items():
         flat = bpy.data.images.get(fname)
         if stack.is_layered(flat) and not stack.linked_reason(flat):
-            set_layer(flat, idx, **kw)
+            if not set_layer(flat, idx, **kw):
+                # refused (a stroke or tool owns the undo step): keep the change, the timer retries
+                _state["pending"].setdefault((fname, idx), {}).update(kw)
+    if _state["pending"]:
+        return
     sync(force=True)
 
 
@@ -116,19 +130,24 @@ def _item_update(prop):
             _state["sig"] = None
             return
         idx = self.stack_index
-        if prop == "opacity":
-            v = float(self.opacity)
-            _live_write(flat, idx, "opacity", v)
-            _state["pending"][(flat.name, idx)] = {"opacity": v}
+        if prop in ("opacity", "depth"):
+            v = float(getattr(self, prop))
+            _live_write(flat, idx, prop, v)
+            _state["pending"].setdefault((flat.name, idx), {})[prop] = v
             _state["pending_t"] = time.time()
             return
         commit_pending(force=True)             # keep the order of user actions
         if prop == "blend":
-            set_layer(flat, idx, blend=int(self.blend))
+            kw = {"blend": int(self.blend)}
         elif prop == "name":
-            set_layer(flat, idx, name=self.name)
+            kw = {"name": self.name}
         else:
-            set_layer(flat, idx, **{prop: bool(getattr(self, prop))})
+            kw = {prop: bool(getattr(self, prop))}
+        # One undo step per edit. While a stroke runs the native operator refuses: keep it pending.
+        _state["pending"].setdefault((flat.name, idx), {}).update(kw)
+        _state["pending_t"] = time.time()
+        if not _modal_running():
+            commit_pending(force=True)
     return update
 
 
@@ -154,6 +173,8 @@ class BFAPL_Item(PropertyGroup):
                             description="Seen in the editor, left out of the flat result")
     opacity: FloatProperty(min=0.0, max=1.0, default=1.0, subtype='FACTOR', update=_item_update("opacity"))
     blend: EnumProperty(items=stack.BLEND_ITEMS, default=str(stack.MIX), update=_item_update("blend"))
+    depth: FloatProperty(min=0.0, soft_max=1000.0, default=0.0, update=_item_update("depth"),
+                         description="Distance from the camera for 3D views of the stack, 0 = automatic")
 
 
 def sync(context=None, force=False):
@@ -182,6 +203,7 @@ def sync(context=None, force=False):
             it.stack_index = L.index
             it.name, it.visible, it.locked = L.name, bool(L.visible), bool(L.locked)
             it.reference, it.opacity, it.blend = bool(L.reference), L.opacity, str(L.blend)
+            it.depth = float(L.depth)
             if L.index == act:
                 pos = len(wm.bfa_pl_items) - 1
         wm.bfa_pl_index = pos
@@ -304,13 +326,22 @@ classes = (BFAPL_Item, BFAPL_OT_add_image, BFAPL_OT_export_ora, BFAPL_OT_import_
 # ---------------------------------------------------------------------------------------------
 
 @bpy.app.handlers.persistent
-def _save_pre(_dummy, *_a):
-    """The native save-pre callback already refreshed the flat pictures. Generated, unpacked images lose
-    painted pixels on save, so pack them (the rule found in test_datamodel)."""
+def _undo_pre(_dummy, *_a):
+    """Ctrl+Z right after a slider drag: the drag becomes its own undo step first, so the undo goes back to
+    the value from before the drag and not past the previous user action."""
     commit_pending(force=True)
-    for img in bpy.data.images:
-        if stack.is_layered(img):
-            stack.pack_all(img)
+
+
+@bpy.app.handlers.persistent
+def _load_pre(_dummy, *_a):
+    _state["pending"] = {}
+
+
+@bpy.app.handlers.persistent
+def _save_pre(_dummy, *_a):
+    """Send a debounced edit before the file is written. The native save-pre callback refreshes the flat pictures and packs the
+    generated images (a test checks that an edit committed here is in the saved file)."""
+    commit_pending(force=True)
 
 
 @bpy.app.handlers.persistent
@@ -333,6 +364,9 @@ def register():
     bpy.app.handlers.load_post.append(_load_post)
     bpy.app.handlers.undo_post.append(_undo_post)
     bpy.app.handlers.redo_post.append(_undo_post)
+    bpy.app.handlers.undo_pre.append(_undo_pre)
+    bpy.app.handlers.redo_pre.append(_undo_pre)
+    bpy.app.handlers.load_pre.append(_load_pre)
     if not bpy.app.timers.is_registered(_tick):
         bpy.app.timers.register(_tick, first_interval=0.5, persistent=True)
 
@@ -341,7 +375,9 @@ def unregister():
     if bpy.app.timers.is_registered(_tick):
         bpy.app.timers.unregister(_tick)
     for lst, f in ((bpy.app.handlers.save_pre, _save_pre), (bpy.app.handlers.load_post, _load_post),
-                   (bpy.app.handlers.undo_post, _undo_post), (bpy.app.handlers.redo_post, _undo_post)):
+                   (bpy.app.handlers.undo_post, _undo_post), (bpy.app.handlers.redo_post, _undo_post),
+                   (bpy.app.handlers.undo_pre, _undo_pre), (bpy.app.handlers.redo_pre, _undo_pre),
+                   (bpy.app.handlers.load_pre, _load_pre)):
         if f in lst:
             lst.remove(f)
     del bpy.types.WindowManager.bfa_pl_items

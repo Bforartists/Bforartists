@@ -5,7 +5,9 @@
 
 - painting (flat Image):   ``["bfa_near"]``, ``["bfa_far"]``, ``["bfa_bias"]``   (direct custom properties,
                            so ``layout.prop(flat, '["bfa_near"]')`` draws them)
-- layer image:             ``["bfa_depth"]``   0 = automatic from near / far / bias, else this distance
+- layer (stack key):       ``depth``   0 = automatic from near / far / bias, else this distance. A native key of
+                           the layer group, set with ``image.bfa_layer_set(depth=...)`` (one undo step) and
+                           drawn under Blend Mode and Opacity in the Layers panel (ui.layers_panel_rows)
 
 Both ways back to 3D read them: the camera planes (planes_gn / planes_drivers) and the depth composite
 (compositor Z Combine chain, below). Nothing else stores a depth.
@@ -28,7 +30,6 @@ from bpy.app.handlers import persistent
 from . import stack_min, planes_drivers, planes_gn
 
 NEAR, FAR, BIAS = "bfa_near", "bfa_far", "bfa_bias"
-LAYER_DEPTH = "bfa_depth"
 INCLUDE_REF = "bfa_planes_reference"
 ZC_PREFIX = "BFA Depth "          # node names of the depth composite chain
 
@@ -65,16 +66,13 @@ def bias_curve(u, bias, near, far):
 
 
 def layer_override(L):
-    img = L["image"]
-    return float(img.get(LAYER_DEPTH, 0.0)) if img is not None else 0.0
+    """Depth of one layer, 0 = automatic: the stack key ``depth`` (absent = 0)."""
+    return float(L.get("depth", 0.0))
 
 
-def set_layer_depth(L, depth):
-    # BFA - prototype: the native layer item would own a ``depth`` field; until then it is a custom property of the layer image.
-    img = L["image"]
-    img[LAYER_DEPTH] = float(depth)
-    img.id_properties_ui(LAYER_DEPTH).update(min=0.0, soft_max=1000.0,
-                                             description="Distance from the camera, 0 = automatic from Near, Far and Bias")
+def set_layer_depth(flat, index, depth):
+    """Store a depth: ``image.bfa_layer_set(depth=...)``, one undo step."""
+    bpy.ops.image.bfa_layer_set(image=flat.name, index=index, depth=float(depth))
 
 
 def depth_layers(flat):
@@ -92,6 +90,13 @@ def depths(flat, layers=None):
         u = k / (n - 1) if n > 1 else 0.0
         out.append(ov if ov > 0.0 else near + (far - near) * bias_curve(u, bias, near, far))
     return out
+
+
+def blend_ignored(flat):
+    """Names of the layers that take part in planes / depth composite but have a blend mode other than
+    Normal: both ways back to 3D draw every layer as a plain "over", so these look different there than
+    in the Image Editor. (A flattened single plane would keep the look but loses the depth per layer.)"""
+    return [L["name"] for key, L in depth_layers(flat) if int(L.get("blend", 0)) != 0]
 
 
 def ordered(flat, method):
@@ -168,20 +173,38 @@ def refresh(flat, scene=None):
     return touched
 
 
-def ensure_layer_props(flat):
-    """Give every layer image its depth property (0 = automatic) so the sidebar can draw it. Layers made by
-    other code (the native layer operators later) do not know about depth."""
-    for i in range(stack_min.layer_count(flat)):
-        img = stack_min.layer(flat, i)["image"]
-        if img is not None and LAYER_DEPTH not in img.keys():
-            set_layer_depth(stack_min.layer(flat, i), 0.0)
+_undoing = {"on": False}
 
 
 @persistent
-def _depsgraph_post(scene, depsgraph=None):
-    # Runs after every dependency graph update: keep it cheap (one dict compare per active painting).
+def _undo_pre(*args):
+    _undoing["on"] = True
+
+
+@persistent
+def _undo_post(*args):
+    """The memfile undo of a native layer operator finishes in several stages (layer step, memfile step, pixel
+    restore). Rebuilding planes / materials from a depsgraph handler in the middle of that corrupted the
+    undo (BLI_assert in BLI_vector.hh, then a hang), so handlers wait until the undo is over and the refresh
+    runs from a timer."""
+    _undoing["on"] = False
+    if not bpy.app.timers.is_registered(_after_undo):
+        bpy.app.timers.register(_after_undo, first_interval=0.1)
+
+
+def _after_undo():
+    _signatures.clear()          # whatever the undo restored: compare against the data as it is now
+    try:
+        for flat in stack_min.all_stacks():
+            if planes_shown(flat) or depth_comp_shown(flat, bpy.context.scene):
+                refresh(flat, bpy.context.scene)
+    except Exception as e:      # a timer must never raise
+        print("bfa_paint_roundtrip_spike: refresh after undo:", e)
+    return None
+
+
+def _check_all(scene):
     for flat in stack_min.all_stacks():
-        ensure_layer_props(flat)
         try:
             active = planes_shown(flat) or depth_comp_shown(flat, scene)
         except Exception:
@@ -192,6 +215,28 @@ def _depsgraph_post(scene, depsgraph=None):
         if _signatures.get(flat.name) != sig:
             _signatures[flat.name] = sig
             refresh(flat, scene)
+
+
+def _deferred_check():
+    if not _undoing["on"]:
+        try:
+            _check_all(bpy.context.scene)
+        except Exception as e:      # a timer must never raise
+            print("bfa_paint_roundtrip_spike: sync:", e)
+    return None
+
+
+@persistent
+def _depsgraph_post(scene, depsgraph=None):
+    """Runs after every dependency graph update. In a window the work is deferred to a timer: rebuilding a
+    Geometry Nodes tree inside this handler, while the depsgraph of the same update still builds its relations,
+    ended in an assert in the node tree cache (BLI_vector.hh) and a hang. Without a window (tests) it runs here."""
+    if _undoing["on"]:
+        return
+    if bpy.app.background:
+        _check_all(scene)
+    elif not bpy.app.timers.is_registered(_deferred_check):
+        bpy.app.timers.register(_deferred_check, first_interval=0.0)
 
 
 # ---------------------------------------------------------------- depth composite

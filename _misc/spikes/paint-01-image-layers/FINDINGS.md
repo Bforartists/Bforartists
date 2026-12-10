@@ -258,3 +258,48 @@ caching, layer tools and transform tools. Adapt to Blender's multi-layer images 
 `texture-stack` (37 commits, 178 files, +21.6k lines, 1 commit on main so far): `ImageLayer` and
 `ImagePass` in DNA, generated passes float only, undo keyed by tile, layer and pass name, all
 layering in shader nodes. `img-refactor-gpu` and `img-refactor-partial-update` are mostly on main.
+
+---
+
+# 🎨 Prototype (merged)
+
+## 🔭 Overview
+
+The prototype is one build in which an image in the Image Editor can have layers. You paint on a layer, the editor shows all layers at once, and Ctrl+Z undoes a stroke or a layer operation exactly. No file format changed: a layered image is an ordinary image that carries a small list of its layers, so vanilla Blender opens the file and shows the flattened picture. The same build contains the Paint Over loop (render, paint over it, send the painting back to the camera, the compositor or as planes), one undo step per button. It is a research prototype: single images only (no UDIM), the editor draws the layers on the graphics card, and the stored flattened picture is refreshed a moment after a change, before a save and before a render.
+
+## 🧑‍🎨 What works, and what does not
+
+**Works**
+- Make an image layered, add, duplicate, delete, move, merge down, hide, lock, set opacity and one of ten blend modes, add an image file as a layer, set a layer's position, scale and rotation. Every action is one Ctrl+Z.
+- Strokes, fills and gradients go to the active layer. A locked, hidden or reference layer refuses the stroke with a message. While a stroke is running, layer actions say "Finish the running stroke or tool first", and an edit made in the Layers panel during a stroke is applied right after it.
+- Saving keeps everything without any add-on: layers, painting, flattened picture. A file written by a script that bypasses the save (`bpy.data.libraries.write`) is detected on load and the picture is rebuilt from the layers.
+- Paint Over Render / Composite / Viewport make the painting in one step (the render stays as a locked reference layer, an empty layer called Paint on top). Refresh Render swaps the reference layer's pixels and keeps the paint, in one step.
+- A layer can have a depth number (0 = automatic) that the Layers panel shows when the painting is sent to the camera as planes or as a depth composite; it is saved with the layer.
+- F12, Save, Save As, Save Sequence, Pack and autosave all use the up to date picture.
+
+**Does not**
+- Painting a layered image in the 3D View is refused (the next refresh would erase it). Invert, Flip, Rotate, Resize and Reload in the Image menu are refused on a layered image. Replace is not.
+- Painting directly on a layer image in a 3D View is not noticed by its stack.
+- Blend modes beyond the ten listed (dodge, burn, soft light, hue, ...) draw and flatten as Mix. UDIM images cannot be layered. A layer must have the same byte/float type as the image.
+- `Image.copy()` of a layered image gives a second layered image that shares the same layer images.
+- Zoomed in, a moved, scaled or rotated layer shows hard pixels (it is sampled where the flattened picture is sampled); zoomed out it is not averaged (no mip maps).
+
+## 🔧 Technical details
+
+### Hooks in upstream files (each marked `BFA - paint layers` ... `BFA - end`)
+`image_instance.hh` (one call, `LayersDrawingMode::try_create`), `image_shader.hh` (two shaders), `shaders/infos/engine_image_infos.hh` (two shader infos), `draw/CMakeLists.txt`, `space_image/CMakeLists.txt`, `space_image.cc` (one `layer_ops_register()` call), `image_ops.cc` (shared poll of Invert/Flip/Rotate/Resize, Reload poll, refresh in Save, Save As, Save All, Pack, Save Sequence and the autosave flush), `image_undo.cc` (restored tiles noted, flushed), `memfile_undo.cc` and `undo_system_types.cc` (one call each), `render_internal.cc` (refresh in both render operators, on the main thread), `paint_image_2d.cc` (stroke redirect, region flatten at stroke end, `layer_image_edited` for a layer painted on its own), `paint_image_proj.cc` (refuse projection painting), `rna_image_api.cc` (Image.save, save_render, pack). Everything else is BFA-only: `image_bfa_layers.cc`, `image_bfa_layer_ops.{cc,hh}`, `ED_image_bfa_layers.hh`, `image_drawing_mode_layers.{cc,hh}`, `image_engine_layer*_frag.glsl`.
+
+### The out of date rule
+The flat picture is only an output. A whole-image `flatten` records a runtime signature (layer image session ids, visibility, reference, opacity, blend, transform) plus a pixel token per layer (the ImBuf id, which every whole-buffer write replaces, and its dirty flag) and tags the flat's buffer. `is_out_of_date` compares them; a layer that was not loaded when the flat was refreshed (a file just loaded) adopts its first loaded state unless it is already edited. Parameter changes, memfile undo and Python pixel writes only mark the flat out of date. It is refreshed before save, autosave, render, image save and pack, shortly after the last change by a modal timer (`image.bfa_layers_lazy_refresh`), and at once in background mode. A stroke blends only its rectangle at its end. The stored `signature` string (layer image names and parameters) is written when the flat is packed (`pack_stack`, from the save callback and the Pack operator): on load a flat is trusted only if it is packed and the signature matches, else it is re-blended. Runtime maps are keyed by session uid and cleared before a file load. A failed refresh stays out of date and is reported once per state of the stack. The group has one reader and one writer; keys the code does not know are written back.
+
+### Undo design
+A layer operation is one user step made of two stack entries: a skipped `BFA_LAYER_OP` step holding sparse tile snapshots of the layer images the operation created, deleted or rewrote, and the memfile step it requests (datablocks and the `bfa_paint` group). Decoding the first only queues pixels, applied after the memfile decode (the memfile read re-creates image datablocks with blank buffers). Operators refuse while an undo step is being built (`step_init`). Buttons stay at one step through combined operators: `bfa_make_layered(as_reference, paint_layer)` and `bfa_layer_replace_pixels(source, delete_source)`. Layer images are only created and deleted inside an operator's own step, so an undo never removes an image that something references from another state. The one way to a dangling pointer is a script that links a flat to a camera background, material or node without an undo step and then undoes past the flat's creation (the add-on operators that link all carry OPTYPE_UNDO).
+
+### Tests (this build; run with `BLENDER_USER_RESOURCES` under `tmp_join`)
+`proto/run_all.sh`, byte / float: panel actions + undo/redo 89 / 86 pass (incl. depth row, unknown keys kept), out of date rule 25 / 25, flatten vs GPU 33 / 33 (interior within 2/255, 2 px band at layer outlines excluded), layer operator during a real stroke 15 / 15, projection and Image menu refusal 10 / 10, F12 through the invoke path 7 / 7, background save without add-on and stale flat on load 4 steps, 14 checks each, merge down vs flatten (HDR float, Add/Multiply/Screen/Difference/Mix) and locked refusal 24 / 24, saved file verify 16 / 16, undo walks mixing strokes and layer operations (walk, history, save) 0 mismatches in 6 runs. Undo states are also compared against an independent numpy blend of the layer pixels, without a refresh. `py_roundtrip/run_all.sh` (r1 79, r2 5, r3 18, r5 19, t1 12, t4 29, t5 5, t5b 8, t6 67, t7 6 pass, 0 fail), `run_gui.sh` r4 5, r6 113 (every button 1 undo, 1 redo, exact restore), r7 5. `py_layers` old plain-Blender tests (datamodel, undo bisect, undo measure) still run clean.
+
+### Open defects
+- `bpy.data.libraries.write` has no save hook (repaired on load); `Image.copy()` shares layer images; 3D texture painting on a layer image itself and `IMAGE_OT_replace` on a layered image are not covered.
+- The first stroke on a layer after a load or a save marks the flat out of date once (the buffer turns dirty): one whole-image refresh (from reading the code, not measured).
+- The accumulator is two screen-sized RGBA16F textures per draw (pooled); no mip maps.
+- Not verified: the depth row was driven through the add-on's item (`bfa_pl_items[...].depth`), not by clicking the drawn field; the projection refusal was checked on one plane in one view; layout only at one display scale.

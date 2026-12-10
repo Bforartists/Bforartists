@@ -5,8 +5,8 @@
 /** \file
  * \ingroup draw_engine
  *
- * BFA - paint layers: GPU drawing of a layer stack (see the header). Compositing happens in a screen sized RGBA16F accumulator, layer by
- * layer, bottom to top:
+ * BFA - paint layers: GPU drawing of a layer stack (see the header). Compositing happens in a
+ * screen sized RGBA16F accumulator, layer by layer, bottom to top:
  *
  * - Mix layers use fixed function premultiplied "over" blending into the current accumulator.
  * - Every other blend mode reads the accumulator (ping-pong between two textures) and blends in
@@ -16,6 +16,14 @@
  *   blends the stored bytes. Float stacks are accumulated in scene linear.
  * - The final pass draws the accumulator into the editor like a single image: same alpha, channel
  *   and depth handling, so the colour management view transform is applied afterwards as usual.
+ *
+ * Sampling happens in SCREEN space: the accumulator has one texel per screen pixel, each layer is
+ * evaluated per screen pixel. The shader first snaps the screen pixel to the centre of the flat
+ * image pixel under it, then applies the layer placement (see image_engine_layer_frag.glsl), so at
+ * any zoom a layer is sampled where the CPU flatten samples it. Consequence: zoomed in, a filtered
+ * (moved, scaled, rotated) layer shows the same values as the flat picture, not a smoothed
+ * magnification; zoomed out the result is the nearest flat pixel, not an average.
+ * The two accumulator textures come from the draw texture pool for the duration of one draw.
  */
 
 #include "BLI_math_matrix.hh"
@@ -48,10 +56,7 @@ enum {
 
 bool LayersDrawingMode::is_layered(blender::Image *flat, ed::image_layers::Stack &r_stack)
 {
-  /* TEMPORARY test aid: env BFA_LAYERS_GPU=0 shows the flat picture instead of the stack. */
-  static const bool disabled = getenv("BFA_LAYERS_GPU") != nullptr &&
-                               getenv("BFA_LAYERS_GPU")[0] == '0';
-  if (disabled || flat == nullptr || !ed::image_layers::stack_read(flat, r_stack)) {
+  if (flat == nullptr || !ed::image_layers::stack_read(flat, r_stack)) {
     return false;
   }
   for (const ed::image_layers::Layer &l : r_stack.layers) {
@@ -60,6 +65,19 @@ bool LayersDrawingMode::is_layered(blender::Image *flat, ed::image_layers::Stack
     }
   }
   return false;
+}
+
+std::unique_ptr<AbstractDrawingMode> LayersDrawingMode::try_create(Instance &instance)
+{
+  State &state = instance.state;
+  if (state.image->source == IMA_SRC_TILED || state.flags.do_tile_drawing) {
+    return nullptr;
+  }
+  ed::image_layers::Stack stack;
+  if (!is_layered(state.image, stack)) {
+    return nullptr;
+  }
+  return std::make_unique<LayersDrawingMode>(instance, state.image, std::move(stack));
 }
 
 static float3x3 rotation_matrix(const float angle)
@@ -92,15 +110,21 @@ void LayersDrawingMode::draw_viewport() const
     BKE_image_release_ibuf(flat_, fb, nullptr);
   }
 
-  /* Accumulation targets. */
+  /* Accumulation targets (ping-pong pair), valid for this draw only. */
   const eGPUTextureUsage usage = GPU_TEXTURE_USAGE_SHADER_READ | GPU_TEXTURE_USAGE_ATTACHMENT;
-  bool realloc = state.layers_tx[0].ensure_2d(gpu::TextureFormat::SFLOAT_16_16_16_16, size, usage);
-  realloc |= state.layers_tx[1].ensure_2d(gpu::TextureFormat::SFLOAT_16_16_16_16, size, usage);
-  if (realloc || state.layers_fb[0] == nullptr) {
-    state.layers_fb[0].ensure(GPU_ATTACHMENT_NONE, GPU_ATTACHMENT_TEXTURE(state.layers_tx[0]));
-    state.layers_fb[1].ensure(GPU_ATTACHMENT_NONE, GPU_ATTACHMENT_TEXTURE(state.layers_tx[1]));
+  draw::TextureFromPool acc_tx[2] = {{"Image.Layers.A"}, {"Image.Layers.B"}};
+  draw::Framebuffer acc_fb[2] = {{"Image.Layers.A"}, {"Image.Layers.B"}};
+  for (int i = 0; i < 2; i++) {
+    acc_tx[i].acquire_2d(size, gpu::TextureFormat::SFLOAT_16_16_16_16, usage);
+    acc_fb[i].ensure(GPU_ATTACHMENT_NONE, GPU_ATTACHMENT_TEXTURE(acc_tx[i]));
   }
-  gpu::FrameBuffer *fbs[2] = {state.layers_fb[0], state.layers_fb[1]};
+  gpu::FrameBuffer *fbs[2] = {acc_fb[0], acc_fb[1]};
+
+  /* No filtering (GPU_SAMPLER_FILTERING_DEFAULT is point sampling), no mip maps, edge clamped. The
+   * filtering of moved/scaled/rotated layers is done by hand in the shader. */
+  const GPUSamplerState point_sampler = {.filtering = GPU_SAMPLER_FILTERING_DEFAULT,
+                                         .extend_x = GPU_SAMPLER_EXTEND_MODE_EXTEND,
+                                         .extend_yz = GPU_SAMPLER_EXTEND_MODE_EXTEND};
 
   PassSimple pass = {"Image.Layers"};
   pass.init();
@@ -136,8 +160,9 @@ void LayersDrawingMode::draw_viewport() const
     }
     owned_textures.append(tex);
 
-    /* Screen uv -> layer uv. Default placement: lower left corner on the image origin. */
-    float3x3 m = ss_to_flat_uv;
+    /* Flat uv -> layer uv (the shader maps screen -> flat uv with #ss_to_flat_uv and snaps to flat
+     * pixel centres first). Default placement: lower left corner on the image origin. */
+    float3x3 m = float3x3::identity();
     const bool transformed = l.has_transform() || layer_size != flat_size;
     if (transformed) {
       const float2 centre = layer_size / 2.0f;
@@ -145,7 +170,7 @@ void LayersDrawingMode::draw_viewport() const
       m = math::from_scale<float3x3, 2>(float2(1.0f) / layer_size) *
           math::from_location<float3x3>(centre) * rotation_matrix(-l.rotation) *
           math::from_scale<float3x3, 2>(float2(1.0f / l.scale)) *
-          math::from_location<float3x3>(-placed_centre) * flat_uv_to_px * ss_to_flat_uv;
+          math::from_location<float3x3>(-placed_centre) * flat_uv_to_px;
     }
 
     const bool use_dst = l.blend != IMB_BLEND_MIX;
@@ -166,29 +191,26 @@ void LayersDrawingMode::draw_viewport() const
     if (transformed && !pixel_aligned) {
       flags |= LAYER_FLAG_BILINEAR;
     }
-    const GPUSamplerState nearest = {.filtering = GPU_SAMPLER_FILTERING_DEFAULT,
-                                     .extend_x = GPU_SAMPLER_EXTEND_MODE_EXTEND,
-                                     .extend_yz = GPU_SAMPLER_EXTEND_MODE_EXTEND};
-    const GPUSamplerState sampler = nearest;
-
     pass.shader_set(shaders.layer.get());
+    pass.push_constant("flat_matrix", float4x4(ss_to_flat_uv));
     pass.push_constant("layer_matrix", float4x4(m));
+    pass.push_constant("flat_size", flat_size);
     pass.push_constant("opacity", l.opacity);
     pass.push_constant("blend_mode", int(l.blend));
     pass.push_constant("layer_flags", flags);
-    pass.bind_texture("layer_tx", tex, sampler);
+    pass.bind_texture("layer_tx", tex, point_sampler);
     if (use_dst) {
       const int next = 1 - cur;
       pass.framebuffer_set(&fbs[next]);
       pass.state_set(DRW_STATE_WRITE_COLOR);
-      pass.bind_texture("dst_tx", state.layers_tx[cur], nearest);
+      pass.bind_texture("dst_tx", acc_tx[cur], point_sampler);
       pass.draw_procedural(GPU_PRIM_TRIS, 1, 3);
       cur = next;
     }
     else {
       pass.framebuffer_set(&fbs[cur]);
       pass.state_set(DRW_STATE_WRITE_COLOR | DRW_STATE_BLEND_ALPHA_PREMUL);
-      pass.bind_texture("dst_tx", tex, nearest);
+      pass.bind_texture("dst_tx", tex, point_sampler); /* unused without a destination read */
       pass.draw_procedural(GPU_PRIM_TRIS, 1, 3);
     }
   }
@@ -203,13 +225,13 @@ void LayersDrawingMode::draw_viewport() const
   pass.push_constant("shuffle", state.sh_params.shuffle);
   pass.push_constant("draw_flags", int32_t(state.sh_params.flags));
   pass.push_constant("is_srgb_encoded", srgb_stack);
-  const GPUSamplerState final_sampler = {.filtering = GPU_SAMPLER_FILTERING_DEFAULT,
-                                         .extend_x = GPU_SAMPLER_EXTEND_MODE_EXTEND,
-                                         .extend_yz = GPU_SAMPLER_EXTEND_MODE_EXTEND};
-  pass.bind_texture("acc_tx", state.layers_tx[cur], final_sampler);
+  pass.bind_texture("acc_tx", acc_tx[cur], point_sampler);
   pass.draw_procedural(GPU_PRIM_TRIS, 1, 3);
 
   instance_.manager->submit(pass, state.view);
+
+  acc_tx[0].release();
+  acc_tx[1].release();
 
   for (gpu::Texture *tex : owned_textures) {
     GPU_texture_free(tex);

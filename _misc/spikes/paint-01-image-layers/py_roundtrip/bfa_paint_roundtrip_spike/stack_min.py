@@ -1,11 +1,22 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# BFA - prototype: research spike, not shippable. Minimal helpers for the layer stack format in FORMAT.md.
-# Every caller of this module should later call the native ``image.bfa_*`` layer operators instead.
-"""Create a stack, add layers, flatten with numpy. Float images only are expected to be exact.
+# BFA - prototype: research spike, not shippable. The roundtrip's view on the layer stack.
+"""Reading the layer stack, and the few writes the roundtrip needs, all through the NATIVE operators.
 
-Pixel convention: Blender float image buffers are *premultiplied* (associated alpha). Everything
-here reads and writes the buffer as is, so a layer is premultiplied and "over" is
-out = top + bottom * (1 - top_alpha). Opacity scales colour and alpha of the layer.
+Purpose: the Paint Over loop never edits a stack by hand. It reads the stack (the ``bfa_paint`` ID property
+group of the flat image, format in FORMAT.md) and creates / changes it only through ``image.bfa_*``
+(image_bfa_layer_ops.cc), so every painting is exactly what the Layers panel and native undo expect:
+dot-prefixed layer images (``.<flat>.<layer>``), stack keys, one undo step per native operator.
+
+Connections: __init__.py (creating a painting, Refresh Render), sync.py / planes_*.py / ui.py / toolshelf.py
+(read layers, call ``refresh``). Layer buffers are float, scene-linear, premultiplied (see __init__.py).
+
+Limits
+- Writing the group from Python is not done anywhere: it would skip the native undo steps and the
+  out-of-date signature of the native code.
+- The stored flat picture is refreshed lazily by the native code (about 0.35 s after the last change, or on
+  save / render / pack). Whoever needs correct flat pixels right now calls ``refresh`` first (Send to Camera,
+  Send to Compositor, exports). The toggles and sliders of the add-on never read the flat's pixels.
+- Per-layer depth is the native stack key ``depth`` (sync.py: ``layer_override``, ``set_layer_depth``).
 """
 
 import bpy
@@ -22,100 +33,64 @@ def get_pixels(img):
     return a.reshape(h, w, 4)
 
 
-def set_pixels(img, arr, update=True):
-    img.pixels.foreach_set(np.ascontiguousarray(arr, np.float32).reshape(-1))
-    if update:
-        img.update()
-
-
-def _new_image(name, w, h, float_buffer):
-    img = bpy.data.images.new(name, w, h, alpha=True, float_buffer=float_buffer)
-    img.generated_color = (0.0, 0.0, 0.0, 0.0)   # images.new() fills opaque black otherwise
-    img.alpha_mode = 'PREMUL'
-    return img
-
-
 def is_stack(img):
     return img is not None and PROP in img.keys()
-
-
-def stack(flat):
-    return flat[PROP]
-
-
-def layer_keys(flat):
-    """Layer keys bottom first."""
-    return sorted(flat[PROP]["layers"].keys())
-
-
-def layer(flat, index):
-    return flat[PROP]["layers"]["L%03d" % index]
 
 
 def layer_count(flat):
     return int(flat[PROP]["count"])
 
 
-def create_stack(name, w, h, float_buffer=True):
-    flat = _new_image(name, w, h, float_buffer)
-    flat[PROP] = {"version": 1, "active": -1, "count": 0, "layers": {}}
-    # Nothing else uses the flat, so without a user it is dropped on save and the stack with it.
-    flat.use_fake_user = True
-    return flat
-
-
-def add_layer(flat, name, pixels=None, visible=1, locked=0, opacity=1.0, blend=0,
-              reference=0, make_active=True):
-    """Add a layer on top. pixels: (h, w, 4) array or None for transparent."""
-    w, h = flat.size
-    n = layer_count(flat)
-    # leading dot: layer images stay out of image pickers, the display name is the "name" key below
-    img = _new_image(".%s.%s" % (flat.name, name), w, h, flat.is_float)
-    if pixels is not None:
-        set_pixels(img, pixels, update=False)
-    flat[PROP]["layers"]["L%03d" % n] = {
-        "image": img, "name": name, "visible": int(visible), "locked": int(locked),
-        "opacity": float(opacity), "blend": int(blend), "reference": int(reference),
-        "offset_x": 0, "offset_y": 0,
-    }
-    flat[PROP]["count"] = n + 1
-    if make_active:
-        flat[PROP]["active"] = n
-    return n
-
-
-def flatten_array(flat, include_reference=False, only_layer=None):
-    """Blend visible layers (non-reference unless asked) bottom to top. Mix blend only."""
-    w, h = flat.size
-    out = np.zeros((h, w, 4), np.float32)
-    for i in range(layer_count(flat)):
-        L = layer(flat, i)
-        if only_layer is not None and i != only_layer:
-            continue
-        if not L["visible"]:
-            continue
-        if L["reference"] and not include_reference:
-            continue
-        top = get_pixels(L["image"]) * np.float32(L["opacity"])
-        out = top + out * (1.0 - top[..., 3:4])
-    return out
-
-
-def flatten(flat, include_reference=False):
-    """Write the flat result into the flat image and return it."""
-    out = flatten_array(flat, include_reference)
-    set_pixels(flat, out)
-    return out
+def layer(flat, index):
+    return flat[PROP]["layers"]["L%03d" % index]
 
 
 def all_stacks():
     return [i for i in bpy.data.images if is_stack(i)]
 
 
-def pack_all(flat):
-    """Pack the flat and every layer image so the pixels are written into the .blend."""
-    for i in range(layer_count(flat)):
-        img = layer(flat, i)["image"]
-        if img is not None:
-            img.pack()
-    flat.pack()
+def refresh(flat=None):
+    """Bring the stored flat picture up to date NOW (native image.bfa_layers_refresh). With a flat, mark
+    it out of date first, so pixels a script wrote into a layer image (the stack signature cannot see
+    those) are blended too."""
+    if flat is None:
+        bpy.ops.image.bfa_layers_refresh()
+    else:
+        bpy.ops.image.bfa_layers_refresh(force=True, image=flat.name)
+
+
+def new_painting(name, pixels, props=None, reference_name="Render"):
+    """Make a layered painting from a picture: the picture becomes a locked reference layer, and an empty
+    active layer above it is the one to paint on. props: custom properties to put on the flat first (the
+    first undo step then contains them). One native operator (make_layered with as_reference and
+    paint_layer) = one undo step.
+
+    pixels: (h, w, 4) float32, premultiplied. The flat keeps alpha_mode PREMUL, or the compositor and the
+    camera background would multiply colour by alpha a second time."""
+    h, w = pixels.shape[:2]
+    flat = bpy.data.images.new(name, w, h, alpha=True, float_buffer=True)
+    flat.generated_color = (0.0, 0.0, 0.0, 0.0)
+    flat.alpha_mode = 'PREMUL'
+    flat.pixels.foreach_set(np.ascontiguousarray(pixels, np.float32).reshape(-1))
+    flat.update()
+    for k, v in (props or {}).items():
+        flat[k] = v
+    bpy.ops.image.bfa_make_layered(image=flat.name, name=reference_name, as_reference=True, paint_layer=True)
+    refresh()       # the stored picture is the paint only (the reference layer is not part of it)
+    return flat
+
+
+def replace_layer(flat, index, pixels):
+    """Give layer ``index`` new pixels (a new render for the reference layer) without touching the others.
+    Native only, so undo restores the old pixels exactly (a script writing the layer image's buffer would not
+    be undoable: the memfile step regenerates generated images). One operator, one undo step."""
+    w, h = flat.size
+    tmp = bpy.data.images.new("bfa_replace_tmp", w, h, alpha=True, float_buffer=True)
+    tmp.alpha_mode = 'PREMUL'
+    tmp.pixels.foreach_set(np.ascontiguousarray(pixels, np.float32).reshape(-1))
+    try:
+        bpy.ops.image.bfa_layer_replace_pixels(image=flat.name, index=index, source=tmp.name, delete_source=True)
+    finally:
+        if bpy.data.images.get("bfa_replace_tmp") is not None:      # the operator refused: do not leave it
+            bpy.data.images.remove(bpy.data.images["bfa_replace_tmp"])
+    refresh()

@@ -17,7 +17,7 @@ py_layers/test_*.py scripts use them. Delete them when those tests are retired.
 
 Invariants worth knowing (found by the data model tests, see py_layers/test_datamodel.py):
   * the flat image needs a fake user, else it is not saved (and its layers go with it);
-  * generated, unpacked, painted images lose their pixels on save -> pack_all() runs in save_pre;
+  * generated, unpacked, painted images lose their pixels on save -> the native save-pre callback packs them;
   * Image.copy() of a generated, painted image loses the pixels -> layers are cloned through pixels;
   * flat.copy() shares the layer images -> duplicate_flat() clones them;
   * alpha follows the buffer: float buffers premultiplied, byte straight (FORMAT.md). Float images are
@@ -49,7 +49,7 @@ BLEND_ITEMS = [
     ("19", "Exclusion", "Exclusion with the layers below"),
 ]
 DEFAULTS = {"name": "Layer", "visible": 1, "locked": 0, "opacity": 1.0, "blend": MIX,
-            "reference": 0, "offset_x": 0, "offset_y": 0}
+            "reference": 0, "offset_x": 0, "offset_y": 0, "depth": 0.0}
 
 
 class StackError(Exception):
@@ -137,7 +137,7 @@ def signature(flat):
     if not is_layered(flat):
         return None
     return (flat.name, active_index(flat), tuple(
-        (L.key, L.image.name if L.image else None, L.name, L.visible, L.locked, round(L.opacity, 4), L.blend, L.reference)
+        (L.key, L.image.name if L.image else None, L.name, L.visible, L.locked, round(L.opacity, 4), L.blend, L.reference, round(float(L.depth), 4))
         for L in layers(flat)))
 
 
@@ -469,24 +469,3 @@ def add_image_file(flat, filepath, mode="FIT"):
         return layer_from_image(flat, src, os.path.splitext(os.path.basename(filepath))[0], mode)
     finally:
         bpy.data.images.remove(src)
-
-
-# ----------------------------------------------------------------------------- saving rules
-
-def pack_all(flat, only_if_needed=True):
-    """Generated or dirty images lose their pixels on save unless packed. Returns number packed.
-    An external FILE image that is not packed (a flat or layer that is a file on disk) is never packed
-    here: packing would turn a file reference into a copy inside the .blend."""
-    n = 0
-    if not is_layered(flat) or linked_reason(flat):
-        return 0
-    imgs = [flat] + [L.image for L in layers(flat) if L.image]
-    for im in imgs:
-        if not im.size[0] or im.library is not None:
-            continue
-        if im.source == 'FILE' and im.packed_file is None:
-            continue
-        if im.source in {'GENERATED', 'FILE'} and (not only_if_needed or im.is_dirty or im.packed_file is None):
-            im.pack()
-            n += 1
-    return n

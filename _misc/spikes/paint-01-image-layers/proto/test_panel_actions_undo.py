@@ -136,6 +136,40 @@ def gen():
     redo()
     e = diff_states(state(), after)
     T.check("slider drag: redo restores", not e, e)
+    # depth row of the Layers panel (native stack key `depth`): a drag is one undo step
+    pops.sync(force=True)
+    n0 = undo_step_count()
+    before = state()
+    row = wm.bfa_pl_items[1]
+    for v in (1.0, 2.0, 3.5):
+        row.depth = v
+    yield 0.6
+    n1 = undo_step_count()
+    flat = bpy.data.images["flat"]
+    gkey = flat["bfa_paint"]["layers"]["L%03d" % row.stack_index]
+    T.check("depth row drag: the native key depth is 3.5", abs(float(gkey.get("depth", 0)) - 3.5) < 1e-6, gkey.get("depth"))
+    T.check("depth row drag of 3 updates: one undo step", n1 - n0 == 2, "%d -> %d" % (n0, n1))
+    after = state()
+    undo()
+    g2 = bpy.data.images["flat"]["bfa_paint"]["layers"]["L%03d" % row.stack_index]
+    T.check("depth row: undo goes back to automatic (0)", float(g2.get("depth", 0)) == 0.0, g2.get("depth"))
+    redo()
+    g3 = bpy.data.images["flat"]["bfa_paint"]["layers"]["L%03d" % row.stack_index]
+    T.check("depth row: redo restores 3.5", abs(float(g3.get("depth", 0)) - 3.5) < 1e-6, g3.get("depth"))
+    # native key survives a layer operation (stack rewrite keeps unknown and known keys)
+    op("bfa_layer_new")
+    flat = bpy.data.images["flat"]
+    keep = [flat["bfa_paint"]["layers"]["L%03d" % i].get("depth", 0) for i in range(flat["bfa_paint"]["count"])]
+    T.check("depth kept when the stack is rewritten by another operator", any(abs(float(k) - 3.5) < 1e-6 for k in keep), keep)
+    flat["bfa_paint"]["layers"]["L000"]["bfa_future_key"] = "x"
+    op("bfa_layer_set", index=0, opacity=0.9)
+    T.check("an unknown key of a layer survives a rewrite by the native writer",
+            bpy.data.images["flat"]["bfa_paint"]["layers"]["L000"].get("bfa_future_key") == "x")
+    flat = bpy.data.images["flat"]
+    flat["bfa_paint"]["bfa_future_root"] = 7
+    op("bfa_layer_set", index=0, opacity=0.8)
+    T.check("an unknown key of the group survives a rewrite by the native writer",
+            bpy.data.images["flat"]["bfa_paint"].get("bfa_future_root") == 7)
     # panel draws without error: redraw with the sidebar open
     S["area"].tag_redraw()
     yield 0.5

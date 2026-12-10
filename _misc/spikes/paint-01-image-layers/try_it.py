@@ -1,15 +1,43 @@
-"""Open the merged paint layers prototype by hand.
+"""Open the merged paint layers prototype by hand: a 3D scene with a camera next to the layered demo painting.
 
     bforartists.exe --python try_it.py        (try_it.bat in the worktree does exactly this)
 
-Needs the prototype build (native stroke redirect, GPU stack drawing, image.bfa_* layer operators).
-Loads both prototype add-ons from the source folders without installing them, builds the layered
-demo picture "Matte_01" THROUGH THE NATIVE OPERATORS (image.bfa_make_layered, image.bfa_layer_new_from_image,
-image.bfa_layer_set, image.bfa_layer_new) and shows it in the Image Editor with the sidebar open (tab "Layers").
+Needs the prototype build (native stroke redirect, GPU stack drawing, image.bfa_* layer operators). Loads both
+prototype add-ons from the source folders without installing them. Narrow area: the 3D View in camera view (a cube, a
+sphere, a floor; F12 was already pressed for you). Wide area: the Image Editor in paint mode with the demo painting
+"Matte_01" (five layers made through the native operators), the sidebar tab "Layers" and the tool shelf tab
+"Paint Over" (click the tab strip at the left edge of the Image Editor once).
+
+WHAT TO CLICK
+ Layers (Image Editor sidebar > Layers)
+   + / - / arrows / dropdown   new, delete, move, duplicate, merge down, add image, export OpenRaster
+   Blend Mode, Opacity         per layer. Under them a Depth row shows up once the painting is sent As Planes or By
+                               Depth (0 = automatic from Near / Far / Bias)
+   Paint with the brush        the active layer is the one highlighted in the list; Ctrl+Z undoes a stroke
+ Loop 1, 3D -> 2D (make a painting from the scene)
+   3D View header "Paint Over"                         camera view into a new painting
+   Tool shelf > Paint Over > From 3D                   Paint Over Render (the F12 render), Paint Over Composite
+                                                       (render + compositor), Paint Over Viewport (snapshot),
+                                                       Refresh Render (move the cube, F12, click: new render in the
+                                                       reference layer, your paint stays)
+ Loop 2, 2D -> 3D (send the painting back)
+   Image Editor header "Paint Over" popover            four checkboxes: In Camera, In Compositor, As Planes, By Depth.
+                                                       Opacity and Near / Far / Bias show up there when they apply, and
+                                                       a warning names layers whose blend mode is lost on the way
+   Tool shelf > Paint Over > Back to 3D                the same as buttons: Send to Camera, Send to Compositor,
+                                                       Layers to Planes (Adjust Last Operation: Near, Far, Bias,
+                                                       Geometry Nodes or Drivers)
+   Paint in the Image Editor and watch the 3D View     with In Camera or As Planes on, the stroke shows up by itself
+                                                       (a fraction of a second, no button)
+ Every button above is exactly one undo step: Ctrl+Z / Ctrl+Shift+Z (Paint Over and Refresh Render included).
 Set BFA_SPIKE_ORA to a file path to only write the demo as OpenRaster (works headless with -b) and quit.
+
+The user's own add-ons and extensions are not part of this: the .bat starts with its own user resources folder
+(BLENDER_USER_RESOURCES), so nothing of the user's config is loaded, changed or deleted.
 """
 import os
 import sys
+import warnings
 
 import bpy
 import numpy as np
@@ -100,13 +128,76 @@ if ora_path:
     print("Wrote", ora_path)
     bpy.ops.wm.quit_blender()
 elif not bpy.app.background:
+    def scene():
+        """A simple 3D scene with a camera at the demo's size, rendered once so Paint Over Render works."""
+        for o in list(bpy.data.objects):
+            bpy.data.objects.remove(o)
+        sc = bpy.context.scene
+        sc.render.engine = 'BLENDER_EEVEE'
+        sc.eevee.taa_render_samples = 16
+        sc.render.resolution_x, sc.render.resolution_y, sc.render.resolution_percentage = W, H, 100
+        world = bpy.data.worlds.new("Demo World")
+        world.color = (0.2, 0.2, 0.25)
+        sc.world = world
+
+        def material(name, color, strength):
+            m = bpy.data.materials.new(name)
+            with warnings.catch_warnings():
+                warnings.simplefilter("ignore")       # BFA - prototype: use_nodes is deprecated in 5.4, the node tree is needed
+                m.use_nodes = True
+            nt = m.node_tree
+            nt.nodes.clear()
+            em = nt.nodes.new('ShaderNodeEmission')
+            em.inputs[0].default_value = color
+            em.inputs[1].default_value = strength
+            out = nt.nodes.new('ShaderNodeOutputMaterial')
+            nt.links.new(em.outputs[0], out.inputs[0])
+            return m
+        bpy.ops.mesh.primitive_cube_add(size=1.5, location=(-1.2, 0, 0))
+        bpy.context.object.name = "Cube"
+        bpy.context.object.data.materials.append(material("Bright", (1.0, 0.5, 0.2, 1.0), 5.0))
+        bpy.ops.mesh.primitive_uv_sphere_add(radius=1.0, location=(1.3, 0, 0))
+        bpy.context.object.name = "Ball"
+        bpy.ops.mesh.primitive_plane_add(size=30, location=(0, 0, -1.0))
+        bpy.context.object.name = "Floor"
+        sun = bpy.data.lights.new("Sun", 'SUN')
+        sun.energy = 3.0
+        so = bpy.data.objects.new("Sun", sun)
+        so.rotation_euler = (0.8, 0.2, 0.5)
+        sc.collection.objects.link(so)
+        cam = bpy.data.objects.new("Camera", bpy.data.cameras.new("Camera"))
+        sc.collection.objects.link(cam)
+        cam.location = (0, -7, 0.5)
+        cam.rotation_euler = (1.5708, 0, 0)
+        sc.camera = cam
+        bpy.ops.render.render()
+
     def show():
         win = bpy.context.window_manager.windows[0]
-        area = max(win.screen.areas, key=lambda a: a.width * a.height)
-        area.type = 'IMAGE_EDITOR'
-        space = area.spaces.active
+        ws = next((w for n in ("Main", "Layout") for w in bpy.data.workspaces if w.name == n), None) or next(
+            w for w in bpy.data.workspaces if any(a.type == 'VIEW_3D' for a in w.screens[0].areas))
+        win.workspace = ws
+        scene()
+        v3 = max((a for a in win.screen.areas if a.type == 'VIEW_3D'), key=lambda a: a.width * a.height)
+        region = next(r for r in v3.regions if r.type == 'WINDOW')
+        with bpy.context.temp_override(window=win, screen=win.screen, area=v3, region=region):
+            bpy.ops.screen.area_split(direction='VERTICAL', factor=0.4)
+        # The split gives two 3D Views: the wide one (60 %) becomes the Image Editor, because its sidebar and tool
+        # shelf need the room; the narrow one shows the camera.
+        views = sorted((a for a in win.screen.areas if a.type == 'VIEW_3D'), key=lambda a: a.width)
+        left, editor = views[0], views[-1]
+        left.spaces.active.region_3d.view_perspective = 'CAMERA'
+        left.spaces.active.shading.type = 'MATERIAL'
+        editor.type = 'IMAGE_EDITOR'
+        space = editor.spaces.active
         space.image = flat
+        space.mode = 'PAINT'
         space.show_region_ui = True
+        space.show_region_toolbar = True
+        try:
+            space.show_toolshelf_tabs = True
+        except AttributeError:
+            pass
         ops._state["flat"] = flat.name
         ops.sync(force=True)
         return None

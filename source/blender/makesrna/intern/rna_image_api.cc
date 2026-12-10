@@ -68,6 +68,10 @@ static void rna_Image_save_render(Image *image,
                                   const int quality)
 {
   Main *bmain = CTX_data_main(C);
+  /* BFA - paint layers: refresh out of date layered pictures before they are written (see
+   * rna_Image_save). */
+  ed::image_layers::reflatten_all(bmain);
+  /* BFA - end */
 
   if (scene == nullptr) {
     scene = CTX_data_scene(C);

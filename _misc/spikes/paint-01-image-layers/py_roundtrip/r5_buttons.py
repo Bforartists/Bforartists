@@ -46,8 +46,8 @@ if __name__ == "__main__":
     paintimg = stack_min.layer(flat, 1)["image"]
     a = np.zeros((270, 480, 4), np.float32)
     a[40:100, 60:180] = (0.0, 0.6, 0.0, 0.6)
-    stack_min.set_pixels(paintimg, a)
-    stack_min.flatten(flat)
+    tl.set_pixels(paintimg, a)
+    tl.flatten(flat)
     # --- each button twice
     for _ in range(2):
         bpy.ops.bfa_paint.show_in_camera(image_name=flat.name, opacity=0.7)

@@ -34,7 +34,7 @@
 #include "DEG_depsgraph.hh"
 
 #include "ED_image.hh"
-#include "ED_image_bfa_layers.hh"
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #include "ED_paint.hh"
 #include "ED_screen.hh"
 
@@ -1679,6 +1679,8 @@ void *paint_2d_new_stroke(bContext *C, wmOperator *op, const BrushStrokeMode mod
   s->brush_type = brush->image_brush_type;
   s->blend = brush->blend;
 
+  /* BFA - paint layers: anticipates upstream commit e9fe99dd457 (blender PR 167202), can be dropped
+   * when that lands. */
   s->image = ED_space_image(s->sima);
   s->symmetry = settings->imapaint.paint.symmetry_flags;
 
@@ -1809,6 +1811,11 @@ void paint_2d_redraw(const bContext *C, void *ps, bool final)
     if (s->flat != s->image) {
       ed::image_layers::layer_region_painted(const_cast<bContext *>(C), s->flat, s->image, s->flat_dirty);
     }
+    else {
+      /* A stroke on an image that is itself a layer of another stack (opened on its own): that
+       * stack's stored picture is out of date. */
+      ed::image_layers::layer_image_edited(const_cast<bContext *>(C), s->image);
+    }
     /* BFA - end */
 
     /* Ideally, we shouldn't have to tag the object as needing to be recalculated if using this
@@ -1920,12 +1927,15 @@ void paint_2d_bucket_fill(const bContext *C,
   Paint *paint = BKE_paint_get_active_from_context(C);
   /* BFA - paint layers: this tool paints the active layer image of a layered image, never the flat
    * picture. Lost in a merge: the fill lands on the flat and vanishes at the next refresh. */
+  /* BFA - paint layers: anticipates upstream commit e9fe99dd457 (blender PR 167202), can be dropped
+   * when that lands. */
   Image *flat_ima = ED_space_image(sima);
   const char *layer_error = nullptr;
   Image *ima = ed::image_layers::paint_target(flat_ima, &layer_error);
   if (layer_error != nullptr) {
     BKE_report(CTX_wm_reports(C), RPT_WARNING, layer_error);
   }
+  /* BFA - end */
 
   ImagePaintState *s = static_cast<ImagePaintState *>(ps);
 
@@ -2132,12 +2142,15 @@ void paint_2d_gradient_fill(
   SpaceImage *sima = CTX_wm_space_image(C);
   /* BFA - paint layers: this tool paints the active layer image of a layered image, never the flat
    * picture. Lost in a merge: the fill lands on the flat and vanishes at the next refresh. */
+  /* BFA - paint layers: anticipates upstream commit e9fe99dd457 (blender PR 167202), can be dropped
+   * when that lands. */
   Image *flat_ima = ED_space_image(sima);
   const char *layer_error = nullptr;
   Image *ima = ed::image_layers::paint_target(flat_ima, &layer_error);
   if (layer_error != nullptr) {
     BKE_report(CTX_wm_reports(C), RPT_WARNING, layer_error);
   }
+  /* BFA - end */
   ImagePaintState *s = static_cast<ImagePaintState *>(ps);
 
   ImBuf *ibuf;

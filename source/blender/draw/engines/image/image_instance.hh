@@ -82,11 +82,8 @@ class Instance : public DrawEngine {
      * compositing its layers on the GPU, reference layers included, instead of showing the flat
      * image (which leaves them out and may be out of date). Lost in a merge: the editor shows the
      * stale flat picture and no reference layers. */
-    if (this->state.image->source != IMA_SRC_TILED && !this->state.flags.do_tile_drawing) {
-      ed::image_layers::Stack stack;
-      if (LayersDrawingMode::is_layered(this->state.image, stack)) {
-        return std::make_unique<LayersDrawingMode>(*this, this->state.image, std::move(stack));
-      }
+    if (std::unique_ptr<AbstractDrawingMode> layers_mode = LayersDrawingMode::try_create(*this)) {
+      return layers_mode;
     }
     /* BFA - end */
     if (this->state.image->source != IMA_SRC_TILED) {

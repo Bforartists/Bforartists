@@ -1,0 +1,187 @@
+# SPDX-License-Identifier: GPL-2.0-or-later
+# BFA - research spike test helpers for the windowed tests r6 / r7 / r8
+"""Shared harness of the windowed Paint Over tests. Run a test with
+
+    bforartists.exe --factory-startup --enable-event-simulate --python <test>.py     (windowed, quits itself)
+
+It builds on proto/pcommon.py (the harness of the layer undo tests: generator steps run from a timer, real
+``ed.undo`` / ``ed.redo`` through a context override of an Image Editor area, real brush strokes through
+``paint.image_paint``, undo stack dump) and adds: a window with a 3D View and an Image Editor, the demo scene, the
+Paint Over add-ons, and ``snapshot`` / ``diff_snapshots`` that capture everything a Paint Over button can touch
+(objects, data blocks, camera backgrounds, compositor, layer stacks and every layer's pixels).
+"""
+import hashlib
+import os
+import sys
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+PL = os.path.dirname(HERE)
+for p in (HERE, os.path.join(PL, "py_layers"), os.path.join(PL, "proto")):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+
+import bpy                      # noqa: E402
+import numpy as np              # noqa: E402
+
+import pcommon                  # noqa: E402
+from pcommon import S, ctx, run_gen, stroke, setup_paint_brush, undo_step_count, pix   # noqa: E402,F401
+
+import bfa_paint_layers_spike as layers_addon                    # noqa: E402
+import bfa_paint_roundtrip_spike as spike                        # noqa: E402
+from bfa_paint_roundtrip_spike import stack_min, sync, ui, planes_gn   # noqa: E402,F401
+import layer_test_util as tl                                     # noqa: E402,F401
+
+TMP = r"D:\bfa_wt\paint-spike\tmp_join"
+os.makedirs(TMP, exist_ok=True)
+
+
+class Test(pcommon.Test):
+    def __init__(self, name):
+        super().__init__(name)
+        self.out = os.path.join(TMP, "%s.txt" % name)
+        open(self.out, "w").close()
+
+
+def register_addons():
+    for addon in (layers_addon, spike):
+        try:
+            addon.unregister()
+        except Exception:
+            pass
+        addon.register()
+
+
+def setup_window():
+    """A workspace with a 3D View; the Outliner area becomes the Image Editor (sidebar open, paint mode)."""
+    win = bpy.context.window_manager.windows[0]
+    ws = next(w for w in bpy.data.workspaces if w.name == "Layout")
+    win.workspace = ws
+    return win
+
+
+def find_areas():
+    win = bpy.context.window_manager.windows[0]
+    v3 = max((a for a in win.screen.areas if a.type == 'VIEW_3D'), key=lambda a: a.width * a.height)
+    other = max((a for a in win.screen.areas if a.type in {'OUTLINER', 'PROPERTIES', 'TIMELINE', 'IMAGE_EDITOR'}),
+                key=lambda a: a.width * a.height)
+    other.type = 'IMAGE_EDITOR'
+    S.update(win=win, area=other, space=other.spaces.active, v3=v3,
+             region=next(r for r in other.regions if r.type == 'WINDOW'),
+             v3region=next(r for r in v3.regions if r.type == 'WINDOW'))
+    other.spaces.active.mode = 'PAINT'
+    other.spaces.active.show_region_ui = True
+    return win, other, v3
+
+
+def ctx3d():
+    return bpy.context.temp_override(window=S["win"], area=S["v3"], region=S["v3region"])
+
+
+def build_scene():
+    """Demo scene (rcommon.make_scene) in the window's own scene: objects, camera, EEVEE. 480x270."""
+    from common import make_scene
+    for o in list(bpy.data.objects):
+        bpy.data.objects.remove(o)
+    with ctx3d():
+        return make_scene()
+
+
+# ------------------------------------------------------------------ snapshots
+
+SKIP_IMAGES = {"Render Result", "Viewer Node"}
+
+
+def _md5(a):
+    return hashlib.md5(np.ascontiguousarray(a).tobytes()).hexdigest()[:10]
+
+
+def snapshot(scene=None, pixels=True):
+    """Everything a Paint Over button can touch, as plain comparable values. Refreshes the flat pictures
+    first (native, no undo step), so the comparison is not about the lazy refresh."""
+    stack_min.refresh()
+    s = scene or bpy.context.scene
+    st = {}
+    st["objects"] = sorted((o.name, o.type, tuple(m.type for m in o.modifiers), o.parent.name if o.parent else "",
+                            o.hide_render, o.hide_viewport) for o in bpy.data.objects)
+    for coll in ("meshes", "materials", "node_groups", "cameras", "curves", "lights", "worlds"):
+        st[coll] = sorted(x.name for x in getattr(bpy.data, coll))
+    st["images"] = sorted(i.name for i in bpy.data.images if i.name not in SKIP_IMAGES)
+    cam = s.camera
+    st["camera"] = cam.name if cam else ""
+    st["backgrounds"] = [(b.image.name if b.image else "", round(b.alpha, 4), b.display_depth)
+                         for b in cam.data.background_images] if cam else []
+    st["effects"] = sorted(e.name for e in s.compositor_effects)
+    ng = s.compositing_node_group
+    st["compositor"] = (sorted(n.name for n in ng.nodes), len(ng.links)) if ng else None
+    st["use_compositing"] = bool(s.render.use_compositing)
+    stacks = {}
+    for flat in stack_min.all_stacks():
+        layers = []
+        for i in range(stack_min.layer_count(flat)):
+            L = stack_min.layer(flat, i)
+            img = L["image"]
+            layers.append((img.name if img else "", L["name"], int(L["visible"]), int(L["locked"]),
+                           round(float(L["opacity"]), 5), int(L["blend"]), int(L["reference"]),
+                           _md5(pix(img)) if (pixels and img) else "",
+                           round(float(sync.layer_override(L)), 5)))
+        stacks[flat.name] = {"active": int(flat["bfa_paint"]["active"]), "layers": layers,
+                             "flat": _md5(pix(flat)) if pixels else "",
+                             "depth_settings": tuple(round(float(flat.get(k, -1)), 5) for k in (sync.NEAR, sync.FAR, sync.BIAS))}
+    st["stacks"] = stacks
+    planes = {}
+    for ob in bpy.data.objects:
+        if ob.get(spike.PLANE_PROP) and ob.type == 'MESH' and ob.get(spike.planes_drivers.PLANE_METHOD) == 'NODES':
+            a = ob.data.attributes.get("bfa_depth")
+            planes[ob.name] = [round(d.value, 4) for d in a.data] if a is not None else None
+    st["plane_depths"] = planes
+    return st
+
+
+def diff_snapshots(got, exp):
+    """List of readable differences between two snapshots (empty = identical)."""
+    out = []
+    for k in exp:
+        if got.get(k) == exp[k]:
+            continue
+        a, b = got.get(k), exp[k]
+        if isinstance(a, list) and isinstance(b, list):
+            out.append("%s: only now %s, only before %s" % (k, [x for x in a if x not in b][:4], [x for x in b if x not in a][:4]))
+        elif isinstance(a, dict) and isinstance(b, dict):
+            for kk in sorted(set(a) | set(b)):
+                if a.get(kk) != b.get(kk):
+                    out.append("%s[%s]: now %s, before %s" % (k, kk, str(a.get(kk))[:200], str(b.get(kk))[:200]))
+        else:
+            out.append("%s: now %s, before %s" % (k, str(a)[:200], str(b)[:200]))
+    return out
+
+
+def undo():
+    with ctx():
+        return bpy.ops.ed.undo()
+
+
+def redo():
+    with ctx():
+        return bpy.ops.ed.redo()
+
+
+def undo_push(msg):
+    with ctx():
+        return bpy.ops.ed.undo_push(message=msg)
+
+
+def over(fn, **kw):
+    """Call an operator the way a button does: with the Image Editor area as context and, like the UI, with
+    the undo push (a script call of bpy.ops without ``undo=True`` pushes NO step for a Python operator with the
+    UNDO flag; changes made that way sit outside the undo stack and undo can crash or lose them)."""
+    with ctx():
+        return fn('EXEC_DEFAULT', True, **kw)
+
+
+def sleep_until(pred, timeout=3.0, step=0.05):
+    """Generator helper: yield from sleep_until(...) waits until pred() or the timeout, returns the time waited."""
+    t = 0.0
+    while t < timeout and not pred():
+        yield step
+        t += step
+    return t

@@ -11,7 +11,7 @@ for method in ('EFFECT', 'SPLICE'):
     flat = [i for i in bpy.data.images if stack_min.is_stack(i)][0]
     P = stack_min.layer(flat, 1)["image"]
     art = np.zeros((270, 480, 4), np.float32); art[50:100, 50:150] = (1, 0, 0, 1)
-    stack_min.set_pixels(P, art); stack_min.flatten(flat)
+    tl.paint_layer(flat, 1, art)
     bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, method=method)
     bpy.ops.render.render()          # composited render now in Render Result
     R = stack_min.layer(flat, 0)["image"]
@@ -19,7 +19,7 @@ for method in ('EFFECT', 'SPLICE'):
     comp = render_pixels.composited_pixels(s)
     print("composited save_render route: red area", comp[60:90, 60:140, :3].mean((0, 1)), "(paint IS in it)")
     # (b) refresh with the old route (reproduce)
-    stack_min.set_pixels(R, comp)
+    tl.set_pixels(R, comp)
     rep("REPRODUCED: old route puts the paint into the Render layer", np.abs(stack_min.get_pixels(R)[60:90, 60:140, :3] - (1, 0, 0)).max() < 1e-3)
     # (c) workaround tried: mute the node, save_render again without re-render
     if method == 'SPLICE':
@@ -28,8 +28,9 @@ for method in ('EFFECT', 'SPLICE'):
         print("mute node + save_render without re-render: red area", m[60:90, 60:140, :3].mean((0, 1)), "-> still baked, save_render does NOT re-run the compositor")
         s.compositing_node_group.nodes["BFA Paint Over"].mute = False
     # (d) the fix: Combined pass of the view layer from a multilayer EXR
-    stack_min.set_pixels(R, plain)  # reset
+    tl.set_pixels(R, plain)  # reset
     r = bpy.ops.bfa_paint.refresh_render_layer(image_name=flat.name)
+    R = stack_min.layer(flat, 0)["image"]      # the native operators replaced the layer image
     got = stack_min.get_pixels(R)
     d = np.abs(got - plain).max()
     rep("Refresh Render Layer (Combined pass route) does not bake the paint", d < 1e-6, "max diff to plain render %.3g" % d)

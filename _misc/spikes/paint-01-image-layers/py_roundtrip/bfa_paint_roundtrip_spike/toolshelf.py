@@ -1,6 +1,9 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - prototype: research spike, not shippable. Tool shelf tab "Paint Over" in the Image Editor.
-"""Follows the Bforartists tool shelf standard (space_image_uv_toolbar_tabs.py):
+"""The only place with operator buttons (From 3D, Back to 3D). Values and toggles live in the Image Editor
+header popover (ui.py); there is no settings panel here, sliders do not fit a narrow icon shelf.
+
+Follows the Bforartists tool shelf standard (space_image_uv_toolbar_tabs.py):
 
 - region 'TOOLS', ``bl_category`` makes the tab, panels with HIDE_BG,
 - buttons are entries drawn by draw_entries(): text buttons (scale_y 2) when the shelf is wide,
@@ -134,6 +137,8 @@ class IMAGE_PT_bfa_paint_over_from3d(Panel):
     def draw(self, context):
         entries = [
             OperatorEntry("bfa_paint.paint_over_render", text="Paint Over Render", icon='RENDER_RESULT'),
+            OperatorEntry("bfa_paint.paint_over_render", text="Paint Over Composite", icon='NODE_COMPOSITING',
+                          props={"source": 'COMPOSITE'}),
             OperatorEntry("bfa_paint.paint_over_viewport", text="Paint Over Viewport", icon='VIEW3D'),
             Separator,
             OperatorEntry("bfa_paint.refresh_render_layer", text="Refresh Render", icon='FILE_REFRESH'),
@@ -177,48 +182,9 @@ class IMAGE_PT_bfa_paint_over_to3d(Panel):
         draw_entries(self.layout, context, [cam, comp, Separator, planes])
 
 
-class IMAGE_PT_bfa_paint_over_settings(Panel):
-    """Live settings of what was sent. Nothing here until something was sent."""
-    bl_label = "Settings"
-    bl_space_type = 'IMAGE_EDITOR'
-    bl_region_type = 'TOOLS'
-    bl_category = "Paint Over"
-    bl_options = {'HIDE_BG'}
-
-    @classmethod
-    def poll(cls, context):
-        if not _tab_poll(context):
-            return False
-        # Sliders do not fit the icon-only shelf (labels are cut): narrow shelf -> use the header popover or sidebar.
-        if toolsystem_column_count(context.region) != 4:
-            return False
-        flat = _flat(context)
-        return flat is not None and bool(_settings(flat, context.scene))
-
-    def draw(self, context):
-        layout = self.layout
-        for label, owner, path in _settings(_flat(context), context.scene):
-            layout.prop(owner, path, text=label, slider=(label in ("Opacity", "Bias")))
-
-
-def _settings(flat, scene):
-    pkg = _pkg()
-    out = []
-    cam = scene.camera
-    if cam is not None:
-        for b in cam.data.background_images:
-            if b.image == flat:
-                out.append(("Opacity", b, "alpha"))
-    if pkg.find_planes(flat.name) or pkg.sync.depth_comp_shown(flat, scene):
-        out.extend((("Near", flat, '["bfa_near"]'), ("Far", flat, '["bfa_far"]'),
-                    ("Bias", flat, '["bfa_bias"]')))
-    return out
-
-
 classes = (
     IMAGE_PT_bfa_paint_over_from3d,
     IMAGE_PT_bfa_paint_over_to3d,
-    IMAGE_PT_bfa_paint_over_settings,
 )
 
 # Vanilla Blender has no HIDE_BG panel option (the Bforartists tool shelf tabs): fall back to the sidebar

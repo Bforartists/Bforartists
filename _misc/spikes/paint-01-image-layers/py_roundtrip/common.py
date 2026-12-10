@@ -14,6 +14,7 @@ sys.path.insert(0, HERE)
 
 import bfa_paint_roundtrip_spike as spike                       # noqa: E402
 from bfa_paint_roundtrip_spike import stack_min, render_pixels  # noqa: E402
+import layer_test_util as tl  # noqa: E402
 
 
 def reset():

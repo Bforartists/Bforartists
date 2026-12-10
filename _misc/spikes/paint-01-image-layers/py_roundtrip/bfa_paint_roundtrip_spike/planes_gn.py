@@ -91,12 +91,15 @@ def get_group(flat_name, materials):
     """One tree per painting: the plane materials are fixed in Set Material nodes (one per layer), because
     the Geometry Nodes output mesh does not keep the host object's material slots in Cycles."""
     name = group_name(flat_name)
+    # The tree is rebuilt IN PLACE: deleting it and making a new one on every layer change broke undo (an
+    # assert in the node tree cache while the depsgraph of the undo rebuilt its relations, then a hang).
     ng = bpy.data.node_groups.get(name)
-    if ng is not None:
-        bpy.data.node_groups.remove(ng)
-    ng = bpy.data.node_groups.new(name, 'GeometryNodeTree')
+    if ng is None:
+        ng = bpy.data.node_groups.new(name, 'GeometryNodeTree')
+        _interface(ng)
+    else:
+        ng.nodes.clear()
     ng["bfa_version"] = VERSION
-    _interface(ng)
     b = _B(ng)
     gin = ng.nodes.new("NodeGroupInput")
     gout = ng.nodes.new("NodeGroupOutput")

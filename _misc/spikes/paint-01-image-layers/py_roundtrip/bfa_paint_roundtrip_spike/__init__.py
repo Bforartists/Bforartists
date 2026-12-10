@@ -3,8 +3,10 @@
 """3D -> 2D -> 3D paint-over loop: operators and the glue between the other modules.
 
 Data model (see ../../FORMAT.md): a *painting* is a "flat" Image carrying the ID property group ``bfa_paint``
-(stack_min.py) that lists one Image per layer. The flat holds the blended result of the visible,
-non-reference layers; the reference layer (the render) is never part of it.
+that lists one Image per layer. The flat holds the blended result of the visible, non-reference layers; the
+reference layer (the render) is never part of it. The stack is created and changed ONLY by the native
+``image.bfa_*`` operators (stack_min.py reads it), so the Layers panel and native undo see what Paint Over made.
+The flat is refreshed lazily by native code: code that needs its pixels now calls ``stack_min.refresh()``.
 
 Colour and alpha invariants (every pixel path here relies on them)
 - Painting and layer buffers are float, scene-linear (Linear Rec.709), *premultiplied* alpha.
@@ -13,7 +15,7 @@ Colour and alpha invariants (every pixel path here relies on them)
   PREMUL so the Image Texture node returns straight colour.
 
 Files
-- stack_min.py      layer stack helpers (BFA - prototype: replaced by the native ``image.bfa_*`` operators)
+- stack_min.py      reads the layer stack, makes a painting and refreshes the flat through the native operators
 - render_pixels.py  get the render / viewport pixels out of Blender (Render Result.pixels is empty)
 - sync.py           depth settings (one source of truth), refresh of planes and depth composite, depth composite
 - planes_gn.py      camera planes as one Geometry Nodes object        planes_drivers.py  as driver-placed objects
@@ -38,6 +40,7 @@ bl_info = {
 }
 
 import math
+import warnings
 
 import bpy
 from bpy.app.handlers import persistent
@@ -149,25 +152,16 @@ def _reference_index(flat):
     return -1
 
 
-def _fill_render_layers(flat, scene):
+def _render_notes(scene):
     """Remember where the reference layer came from, so Refresh Render can render the same scene again."""
-    flat["bfa_scene"] = scene.name
-    flat["bfa_camera"] = scene.camera.name if scene.camera else ""
-    flat["bfa_frame"] = scene.frame_current
+    return {"bfa_scene": scene.name, "bfa_camera": scene.camera.name if scene.camera else "",
+            "bfa_frame": scene.frame_current}
 
 
 @persistent
 def _render_post(scene, *args):
     # Remember which scene rendered last: Render Result is shared by all scenes.
     render_pixels.last_rendered_scene = scene.name
-
-
-@persistent
-def _save_pre(*args):
-    # Generated float images lose their pixels on save unless packed (FINDINGS: pixel lifetime).
-    # BFA - prototype: the native layer stack saves its own buffers.
-    for flat in stack_min.all_stacks():
-        stack_min.pack_all(flat)
 
 
 def _render_scene_problem(scene):
@@ -179,18 +173,12 @@ def _render_scene_problem(scene):
 
 
 def _make_paint_over(context, arr, label):
-    """New painting: the picture as a locked reference layer plus an empty active Paint layer.
-    BFA - prototype: create_stack / add_layer / flatten / pack_all become native ``image.bfa_*`` operators."""
+    """New painting: the picture as a locked reference layer plus an empty active layer on top (native
+    operators, see stack_min.new_painting). The scene / camera / frame notes go onto the flat first, so they
+    belong to the first undo step."""
     scene = context.scene
-    h, w = arr.shape[:2]
     name = bpy.path.clean_name("%s %s f%d" % (label, scene.name, scene.frame_current))
-    flat = stack_min.create_stack(name, w, h, float_buffer=True)
-    stack_min.add_layer(flat, "Render", arr, locked=1, reference=1, make_active=False)
-    stack_min.add_layer(flat, "Paint", None, make_active=True)
-    _fill_render_layers(flat, scene)
-    stack_min.flatten(flat)
-    stack_min.pack_all(flat)
-    return flat
+    return stack_min.new_painting(name, arr, props=_render_notes(scene))
 
 
 # ---------------------------------------------------------------- 1, 2, 3 pull
@@ -199,7 +187,7 @@ class BFA_OT_paint_over_render(bpy.types.Operator):
     bl_idname = "bfa_paint.paint_over_render"
     bl_label = "Paint Over Render"
     bl_description = "Copy the current render into a new layered image with an empty Paint layer"
-    bl_options = {'REGISTER', 'UNDO'}
+    bl_options = {'REGISTER'}      # no UNDO: the native operators it calls push the undo steps
 
     @classmethod
     def poll(cls, context):
@@ -230,7 +218,7 @@ class BFA_OT_paint_over_viewport(bpy.types.Operator):
     bl_idname = "bfa_paint.paint_over_viewport"
     bl_label = "Paint Over Viewport"
     bl_description = "Same as Paint Over Render, from a viewport snapshot through the camera"
-    bl_options = {'REGISTER', 'UNDO'}
+    bl_options = {'REGISTER'}      # no UNDO: the native operators it calls push the undo steps
 
     @classmethod
     def poll(cls, context):
@@ -253,7 +241,7 @@ class BFA_OT_refresh_render_layer(bpy.types.Operator):
     bl_idname = "bfa_paint.refresh_render_layer"
     bl_label = "Refresh Render"
     bl_description = "Replace the reference layer with the latest render, keep the paint"
-    bl_options = {'REGISTER', 'UNDO'}
+    bl_options = {'REGISTER'}      # no UNDO: the native operators it calls push the undo steps
 
     @classmethod
     def poll(cls, context):
@@ -296,10 +284,9 @@ class BFA_OT_refresh_render_layer(bpy.types.Operator):
             self.report({'ERROR'}, "Render size changed (%dx%d), make a new Paint Over" %
                         (arr.shape[1], arr.shape[0]))
             return {'CANCELLED'}
-        stack_min.set_pixels(L["image"], arr)       # only this layer's buffer is touched
-        _fill_render_layers(flat, scene)
-        stack_min.flatten(flat)                      # reference is left out, so flat is unchanged
-        stack_min.pack_all(flat)
+        for k, v in _render_notes(scene).items():
+            flat[k] = v
+        stack_min.replace_layer(flat, ri, arr)       # only this layer is touched, paint layers stay
         return {'FINISHED'}
 
 
@@ -461,8 +448,7 @@ class BFA_OT_composite_over_render(bpy.types.Operator):
             self.report({'ERROR'}, "No layered image")
             return {'CANCELLED'}
         scene = context.scene
-        stack_min.flatten(flat)
-        stack_min.pack_all(flat)
+        stack_min.refresh()                 # the stored picture is what the compositor shows
         if self.by_depth:
             _fx_remove(scene)
             _unsplice(scene)
@@ -528,7 +514,7 @@ class BFA_OT_show_in_camera(bpy.types.Operator):
         if flat is None or cam is None:
             self.report({'ERROR'}, "Need a layered image and a scene camera")
             return {'CANCELLED'}
-        stack_min.flatten(flat)
+        stack_min.refresh()                 # the stored picture is what the camera shows
         cd = cam.data
         cd.show_background_images = True
         bg = next((b for b in cd.background_images if b.image == flat), None)
@@ -659,9 +645,11 @@ def _plane_material(name, image):
     return mat
 
 
+# Geometry Nodes is the default: one object, follows the active camera (camera switches and camera markers
+# included, tested in r1), draws every layer in one go. Drivers stay as an option in Adjust Last Operation.
 METHODS = (('NODES', "Geometry Nodes", "One object with a Geometry Nodes modifier, follows the active camera"),
            ('DRIVERS', "Drivers", "One object per layer, parented to the camera and placed by drivers"))
-DEFAULT_METHOD = 'DRIVERS'
+DEFAULT_METHOD = 'NODES'
 
 
 def find_planes(flat_name):
@@ -814,23 +802,43 @@ def _load_post(*args):
 
 def register():
     global registered
+    # BFA - prototype: Scene.compositing_node_group is deprecated in 5.4 but is the only compositor tree the
+    # viewport and render use here; the warning would print once per Python session, so it is silenced.
+    warnings.filterwarnings("ignore", message=".*compositing_node_group.*", category=DeprecationWarning)
     registered = True
     for c in classes:
         bpy.utils.register_class(c)
     bpy.app.handlers.render_post.append(_render_post)
-    bpy.app.handlers.save_pre.append(_save_pre)
     bpy.app.handlers.load_post.append(_load_post)
     bpy.app.handlers.depsgraph_update_post.append(sync._depsgraph_post)
+    for lst in (bpy.app.handlers.undo_pre, bpy.app.handlers.redo_pre):
+        lst.append(sync._undo_pre)
+    for lst in (bpy.app.handlers.undo_post, bpy.app.handlers.redo_post):
+        lst.append(sync._undo_post)
     ui.register_headers()
+    try:
+        from bfa_paint_layers_spike import ui as layers_ui
+        if ui.layers_panel_rows not in layers_ui.extra_rows:
+            layers_ui.extra_rows.append(ui.layers_panel_rows)      # the depth row of the Layers panel
+    except ImportError:
+        pass                                                       # no Layers add-on: no depth row, planes still work
 
 
 def unregister():
     global registered
     registered = False
+    try:
+        from bfa_paint_layers_spike import ui as layers_ui
+        if ui.layers_panel_rows in layers_ui.extra_rows:
+            layers_ui.extra_rows.remove(ui.layers_panel_rows)
+    except ImportError:
+        pass
     ui.unregister_headers()
-    for h, f in ((bpy.app.handlers.render_post, _render_post), (bpy.app.handlers.save_pre, _save_pre),
+    for h, f in ((bpy.app.handlers.render_post, _render_post),
                  (bpy.app.handlers.load_post, _load_post),
-                 (bpy.app.handlers.depsgraph_update_post, sync._depsgraph_post)):
+                 (bpy.app.handlers.depsgraph_update_post, sync._depsgraph_post),
+                 (bpy.app.handlers.undo_pre, sync._undo_pre), (bpy.app.handlers.redo_pre, sync._undo_pre),
+                 (bpy.app.handlers.undo_post, sync._undo_post), (bpy.app.handlers.redo_post, sync._undo_post)):
         if f in h:
             h.remove(f)
     for c in reversed(classes):

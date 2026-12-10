@@ -10,17 +10,19 @@ flat["bfa_paint"] = {
     "version": 1,
     "active": 1,            # index of the active layer, 0 = bottom
     "count": 3,             # number of layers
+    "signature": "0f3a...", # optional, string: see "v1.2" below
     "layers": {             # a group of groups, keys "L000", "L001", ... bottom first
         "L000": {
             "image": <bpy.types.Image>,  # ID pointer. The layer's pixels. Same size as flat in v1
-            "name": "Render",
+            "name": "Render",    # display name, optional (default "Layer")
             "visible": 1,        # int 0/1
             "locked": 0,         # int 0/1, strokes refused
             "opacity": 1.0,      # float 0..1
             "blend": 0,          # int, value of IMB_BlendMode (0 = IMB_BLEND_MIX, 1 = ADD, ...)
             "reference": 0,      # int 0/1: seen in the editor, left out of the flat result
-            "offset_x": 0,       # int pixels, v1 readers may ignore (treat as 0)
+            "offset_x": 0,       # int pixels, see v1.1
             "offset_y": 0,
+            "depth": 0.0,        # optional float, 0 = automatic: see v1.2
         },
         "L001": {...},
     },
@@ -30,28 +32,45 @@ flat["bfa_paint"] = {
 Rules:
 
 - Nested groups keyed `L%03d` are used instead of a list of dicts because ID pointers inside
-  nested groups are certain to work. Whether a list of dicts also works is a question for the
-  Python spike.
-- Layer images are named `<flat name>.<layer name>`.
+  nested groups are certain to work.
+- Layer images created by the native operators are named `.<flat name>.<layer name>` (leading dot:
+  hidden from image pickers, so a painting shows as one image). The display name is the `name` key
+  and is never written back to the datablock name. The older Python prototypes named layer images
+  `<flat name>.<layer name>`: readers must not rely on either, the ID pointer is the link.
 - Flat result = visible, non-reference layers blended bottom to top over transparent black, each
-  with its blend mode and opacity ("over" for mix).
+  with its blend mode and opacity ("over" for mix). The CPU flatten and the GPU drawing of the
+  Image Editor use the same formulas and the same placement of transformed layers (v1.1).
 - Alpha follows the buffer type, as Blender stores it: **float buffers are premultiplied, byte
   buffers are straight**. `Image.pixels` of a float image therefore holds premultiplied values.
-  (Added after the round trip review: the first draft said "straight over", which is wrong for
-  float images and made two prototypes disagree.)
 - A new image from `bpy.data.images.new(alpha=True)` is opaque black, not transparent. Empty
   layers must be cleared to (0, 0, 0, 0).
 - Generated layer images hold their pixels only in memory. They must be packed, and the flat
-  image must keep a user, or a save and reload loses the painting.
-- v1 readers may refuse (do nothing) when a layer image differs in size or float/byte type from
-  the flat image.
+  image must keep a user, or a save and reload loses the painting. The native code packs on save
+  by itself (the flat and every layer image that is generated, or packed and changed), no add-on
+  is needed for that.
+- A visible layer must have the same float/byte type as the flat image, else the flat cannot be
+  refreshed (reported once).
 - No DNA changes anywhere in this spike.
 
-## v1.1 optional keys, GPU display only
+## Reading and writing (C++)
 
-Per layer, all optional (absent = default). They are read by the Image Editor's GPU drawing only.
-The CPU flatten ignores them, so **for a transformed layer the editor display and the flat image
-differ** (the flat keeps the layer untransformed at the image origin).
+There is one reader and one writer of the group (`stack_read`, `stack_write`):
+
+- Not layered (the image counts as a plain image): no group, `version` is not 1, `count` outside
+  1..512, `layers` or one of the `L%03d` groups missing, or a layer without an `image` ID pointer.
+  A null pointer stays as an empty slot.
+- Every other value that is missing or has a non-numeric type reads as its default; ints, bools,
+  floats and doubles are interchangeable for numeric keys.
+- **Unknown keys are preserved**: keys of the group or of a layer group that the writer does not
+  know are copied back when the native code rewrites the stack (a newer version, the Python
+  add-on's own per-layer data). `version` is written back as read. The `signature` key is dropped
+  by every rewrite (a change makes it wrong) and written again by the next whole refresh.
+
+## v1.1 optional keys: layer placement
+
+Per layer, all optional (absent = default). Used by the GPU drawing of the Image Editor **and** by
+the CPU flatten, which place a layer the same way (the flat image shows moved, scaled or rotated
+layers like the editor does):
 
 ```python
 "offset_x": 0,       # pixels in flat image space, int or float. Default placement: the layer's lower left
@@ -61,4 +80,43 @@ differ** (the flat keeps the layer untransformed at the image origin).
 ```
 
 Layer images may have a different size than the flat for display. Integer offsets with scale 1 and
-rotation 0 sample point-wise (pixel exact); anything else is filtered bilinearly (not mip-mapped).
+rotation 0 sample point-wise (pixel exact); anything else is filtered bilinearly (not mip-mapped),
+sampled at the centres of the flat's pixels. Strokes are refused on a layer that is moved, scaled
+or rotated (they would land somewhere else than the cursor), and so is merging it.
+
+## v1.2 optional keys: depth and signature
+
+```python
+"depth": 0.0,        # per layer, float, 0 = automatic
+"signature": "...",  # in bfa_paint, string
+```
+
+- **depth**: for clients that place layers in space (the Python add-on, 3D views of a stack). No
+  native code reads it; it is stored and written back by the native operators so it need not be a
+  custom property on the layer image. `image.bfa_layer_set(depth=...)` sets it.
+- **signature**: a 16 digit hex string, a hash of the layer image *names* and of every parameter
+  that changes the flat result (visibility, reference, blend, opacity, offsets, scale, rotation) in
+  stack order. Not pointers, so it survives a save. It is written when the flat picture was last
+  refreshed from the whole stack. On load the native code trusts the stored flat picture only when
+  the signature equals the one computed from the loaded stack **and** the flat's pixels were saved
+  in the file (packed); otherwise the flat is re-blended at once. Vanilla Blender ignores the key.
+  A writer that changes the stack without refreshing the flat may leave the key: a mismatch is
+  detected, a missing key means "refresh".
+
+## The flat picture is refreshed lazily
+
+The editor draws the stack on the GPU, so the flat only has to be right when somebody else reads it.
+After a change it is marked out of date and refreshed (a) before the file is saved or autosaved,
+(b) before a render starts (on the main thread, in the render operators; for background renders in
+the render-init callback), before the image is saved, saved as render, saved as a sequence or
+packed, (c) lazily a short time after the last change, by a timer in the editor, (d) immediately in
+background mode, where no timer runs. A change of a layer's pixels outside an editor stroke (Python
+`pixels` writes, undo) is noticed by a per-layer token (the image buffer's full-update id); pixel
+changes by 3D texture painting on a layer image itself are not.
+
+Not covered: `bpy.data.libraries.write` (no hook before it), and `Image.copy()` of a layered flat
+creates a second flat that shares the same layer images (strip `bfa_paint` from the copy if that
+matters).
+
+Image menu operators that change the pixels of the stored picture (Invert, Flip, Rotate, Resize,
+Reload) are refused on a layered image, and so is projection painting in 3D.

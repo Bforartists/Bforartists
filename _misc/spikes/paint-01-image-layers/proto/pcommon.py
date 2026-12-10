@@ -159,7 +159,7 @@ def undo_push(msg):
 def undo_step_count():
     path = os.environ["BFA_LAYERS_LOG"]
     with ctx():
-        bpy.ops.image.bfa_undo_dump(tag="n")
+        bpy.ops.image.bfa_undo_dump(tag="n", filepath=os.environ["BFA_LAYERS_LOG"])
     lines = open(path).read().splitlines()
     start = max(i for i, l in enumerate(lines) if l.startswith("UNDODUMP"))
     return len([l for l in lines[start + 1:] if l.startswith("UNDOSTEP")])
@@ -193,6 +193,14 @@ def state(flat_name="flat", do_refresh=True):
         for t in d["layers"]:
             im = bpy.data.images.get(t[0])
             st["layers"].append(pix(im).copy() if im else None)
+    # What the user sees (the editor draws the stack, never the stored picture) computed by the numpy
+    # reference from the layer pixels and the stack alone: no native flatten, no refresh involved.
+    st["ref"] = None
+    st["refreshed"] = do_refresh
+    if flat and d and all(t[7] == 0 and t[8] == 0 and t[9] == 1.0 and t[10] == 0 for t in d["layers"]) \
+            and all(bpy.data.images.get(t[0]) is not None and tuple(bpy.data.images[t[0]].size) == tuple(flat.size)
+                    for t in d["layers"]):
+        st["ref"] = reference_flat(flat)
     return st
 
 
@@ -212,6 +220,14 @@ def diff_states(got, exp):
             n = int((a != b).any(axis=2).sum())
             if n:
                 errs.append("layer %d: %d px differ (max %.5f)" % (i, n, float(np.abs(a - b).max())))
+    if got.get("ref") is not None and exp.get("ref") is not None and got["ref"].shape == exp["ref"].shape:
+        worst = float(np.abs(got["ref"] - exp["ref"]).max())
+        if worst > 0.0:
+            errs.append("what the user sees (numpy reference of the stack): max diff %.6f" % worst)
+    if got.get("refreshed") and got.get("ref") is not None and got["flat"] is not None:
+        n, m = ref_diff(got["flat"], got["ref"])
+        if n:
+            errs.append("flat after refresh differs from the numpy reference: %d px (max %.5f)" % (n, m))
     if got["flat"] is not None and exp["flat"] is not None and got["flat"].shape == exp["flat"].shape:
         n = int((got["flat"] != exp["flat"]).any(axis=2).sum())
         if n:

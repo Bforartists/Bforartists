@@ -1,4 +1,4 @@
-# Windowed run: tool shelf at wide / 1 / 2 / 3 columns, header popovers, camera planes in the 3D view, undo/redo.
+# Windowed run: tool shelf at wide / 1 / 2 / 3 columns, header popovers, camera planes in the 3D view.
 # Run: bforartists --factory-startup --python r4_gui.py     (quits by itself; screenshots go to pictures/)
 import os
 import sys
@@ -114,8 +114,7 @@ def steps():
     a = np.zeros((270, 480, 4), np.float32)
     a[60:140, 60:200] = (1, 0.7, 0, 1)
     a[120:200, 260:420] = (0, 0.4, 1, 0.7)
-    stack_min.set_pixels(P, a)
-    stack_min.flatten(flat)
+    tl.paint_layer(flat, 1, a)
     with bpy.context.temp_override(window=win, area=ie, region=region_of(ie)):
         bpy.ops.bfa_paint.show_in_camera(image_name=flat.name)
         bpy.ops.bfa_paint.composite_over_render(image_name=flat.name)
@@ -169,52 +168,24 @@ def steps():
     yield 1.0
     shot(win, v3, "camera_planes_3d_view_camera_lens24.png")
     result("lens change keeps planes on the frame", corner_dev(flat, s)[0] < 1e-4)
-    # Undo/redo is NOT tested here: operators called from this script are not undo steps, and simulated
-    # Ctrl+Z reverted past the script's own setup (see the report). It needs a hand test.
     # ---- 3D view header button: camera view -> new painting in the Image Editor
     n0 = len(stack_min.all_stacks())
     with bpy.context.temp_override(window=win, area=v3, region=region_of(v3)):
         r = bpy.ops.bfa_paint.paint_over_here()
-    flat2 = stack_min.all_stacks()[-1]
+    flat2 = sd.image
     result("3D View header Paint Over: new painting opened in the Image Editor (paint mode)", len(stack_min.all_stacks()) == n0 + 1 and sd.image == flat2 and sd.ui_mode == 'PAINT',
            "%s, stacks %d -> %d, editor shows %s" % (r, n0, len(stack_min.all_stacks()), sd.image.name if sd.image else None))
     yield 0.5
-    # ---- Compositor header: a small area becomes a compositor
-    small = next(a for a in win.screen.areas if a.type == 'IMAGE_EDITOR' and a != ie)
-    small.type = 'NODE_EDITOR'
-    small.spaces.active.tree_type = 'CompositorNodeTree'
-    yield 0.8
-    n0 = len(stack_min.all_stacks())
-    with bpy.context.temp_override(window=win, area=small, region=region_of(small)):
-        r = bpy.ops.bfa_paint.paint_over_here()
-    result("Compositor header Paint Over: composite taken into a new painting", len(stack_min.all_stacks()) == n0 + 1 and sd.image == stack_min.all_stacks()[-1], str(r))
-    shot(win, small, "header_compositor.png")
-    # ---- loop D: 2D -> compositor while watching the 3D view (rendered view with the compositor on)
-    flat = [i for i in bpy.data.images if stack_min.is_stack(i)][0]
-    sp.shading.type = 'RENDERED'
-    try:
-        sp.shading.use_compositor = 'ALWAYS'
-    except Exception as e:
-        log("use_compositor not settable:", e)
-    sp.overlay.show_overlays = False
-    r3.view_perspective = 'CAMERA'
+    # ---- no Compositor header entry any more: the composite comes in through the tool shelf button
+    before = set(i.name for i in stack_min.all_stacks())
     with bpy.context.temp_override(window=win, area=ie, region=region_of(ie)):
-        if ui.target_state(flat, s, 'COMPOSITOR'):
-            bpy.ops.bfa_paint.toggle_target(target='COMPOSITOR')
-    s.render.use_compositing = True
-    for _ in range(3):
-        yield 1.0
-    shot(win, v3, "loop_d_3d_view_without_paint.png")
-    im = bpy.data.images.load(os.path.join(PICS, "loop_d_3d_view_without_paint.png")); a0 = stack_min.get_pixels(im).copy(); bpy.data.images.remove(im)
-    with bpy.context.temp_override(window=win, area=ie, region=region_of(ie)):
-        bpy.ops.bfa_paint.toggle_target(target='COMPOSITOR')
-    for _ in range(3):
-        yield 1.0
-    shot(win, v3, "loop_d_3d_view_with_paint_in_compositor.png")
-    im = bpy.data.images.load(os.path.join(PICS, "loop_d_3d_view_with_paint_in_compositor.png")); a1 = stack_min.get_pixels(im).copy(); bpy.data.images.remove(im)
-    diff = int((np.abs(a1[..., :3] - a0[..., :3]).max(-1) > 0.1).sum())
-    log("INFO loop D: rendered 3D view with 'Use Compositor' always, painting sent to the compositor: %d pixels changed in the view "
-        "(informative, the viewport compositor does not show the effect reliably)" % diff)
+        r = bpy.ops.bfa_paint.paint_over_render(source='COMPOSITE')
+    new = [i for i in stack_min.all_stacks() if i.name not in before]
+    result("tool shelf Paint Over Composite: composite taken into a new painting", len(new) == 1 and sd.image == new[0], str(r))
+    result("no Compositor header entry, no 3D View popover, no depth sidebar panel",
+           not hasattr(bpy.types, "NODE_EDITOR_PT_bfa_paint_over_popover") and not hasattr(bpy.types, "VIEW_3D_PT_bfa_paint_over_popover")
+           and not hasattr(bpy.types, "IMAGE_PT_bfa_paint_over_depth"))
+    # the watch-3D loop (camera background, planes, viewport compositor) is r7_watch_3d.py, undo and redo r6_undo_buttons.py
     toolshelf.FORCE_COLUMNS = None
     log("done")
     finish("r4")

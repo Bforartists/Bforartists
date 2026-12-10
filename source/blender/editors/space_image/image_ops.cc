@@ -270,11 +270,26 @@ static bool image_from_context_editable_has_data_poll_active_tile(bContext *C)
     CTX_wm_operator_poll_msg_set(C, "Image is not editable");
     return false;
   }
+  /* BFA - paint layers: this poll is shared by Invert, Flip, Rotate and Resize. Their pixel change
+   * on the stored picture of a layered image would be erased by its next refresh from the layers.
+   * Lost in a merge: those operators silently lose their result on layered images. */
+  if (!ed::image_layers::poll_not_layered(C, ima)) {
+    return false;
+  }
+  /* BFA - end */
 
   ImageUser iuser = image_user_from_context_and_active_tile(C, ima);
 
   return BKE_image_has_ibuf(ima, &iuser);
 }
+
+/* BFA - paint layers: poll of Reload, which would replace the stored picture of a layered image
+ * (see #image_from_context_editable_has_data_poll_active_tile). */
+static bool image_not_layered_poll(bContext *C)
+{
+  return ed::image_layers::poll_not_layered(C, image_from_context(C));
+}
+/* BFA - end */
 
 static bool image_not_packed_poll(bContext *C)
 {
@@ -2397,6 +2412,10 @@ void IMAGE_OT_save(wmOperatorType *ot)
 
 static wmOperatorStatus image_save_sequence_exec(bContext *C, wmOperator *op)
 {
+  /* BFA - paint layers: refresh out of date layered pictures before they are written (see
+   * image_save_exec). */
+  ed::image_layers::reflatten_all(CTX_data_main(C));
+  /* BFA - end */
   Image *image = image_from_context(C);
   ImBuf *ibuf, *first_ibuf = nullptr;
   int tot = 0;
@@ -2617,6 +2636,10 @@ bool ED_image_save_all_modified(const bContext *C, ReportList *reports)
 
 void ED_image_internal_autosave_flush(const Main *bmain)
 {
+  /* BFA - paint layers: refresh out of date layered pictures first, so they are autosaved with the
+   * current layers. Lost in a merge: an autosave holds stale flat pictures of layered images. */
+  ed::image_layers::reflatten_all(const_cast<Main *>(bmain));
+  /* BFA - end */
   for (Image *ima = bmain->images.first(); ima; ima = static_cast<Image *>(ima->id.next)) {
     bool is_format_writable;
 
@@ -2696,6 +2719,7 @@ void IMAGE_OT_reload(wmOperatorType *ot)
 
   /* API callbacks. */
   ot->exec = image_reload_exec;
+  ot->poll = image_not_layered_poll; /* BFA - paint layers: see the poll */
 
   /* flags */
   ot->flag = OPTYPE_REGISTER; /* no undo, image buffer is not handled by undo */

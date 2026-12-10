@@ -6,11 +6,17 @@
 The panel has no mode poll, so it is identical in View and Paint mode.
 Panel title and labels are plain text. Operators and menu entries carry icons, the sub-menu entry none.
 Every button calls a native image.bfa_* operator (image_bfa_layer_ops.cc), each one undo step.
+
+Other add-ons add rows under Opacity through ``extra_rows``: callables ``f(layout, context, flat, layer_image)``
+called for the active layer (the Paint Over round trip adds the layer's depth this way).
 """
 import bpy
 from bpy.types import Menu, Panel, UIList
 
 from . import stack, ops
+
+
+extra_rows = []
 
 
 class BFAPL_UL_layers(UIList):
@@ -88,6 +94,13 @@ class IMAGE_PT_bfapl_layers(Panel):
             row.prop(act, "blend", text="Blend Mode")
             row = layout.row(align=True)
             row.prop(act, "opacity", text="Opacity", slider=True)
+            if extra_rows:
+                try:
+                    image = stack.layer(flat, act.stack_index).image
+                except stack.StackError:
+                    image = None
+                for fn in extra_rows:
+                    fn(layout, context, flat, image)
 
 
 classes = (BFAPL_UL_layers, BFAPL_MT_layer_specials, IMAGE_PT_bfapl_layers)

@@ -71,9 +71,9 @@ s.view_settings.view_transform = 'Standard'
 
 # Item 2: refresh. paint something, change scene, re-render, refresh
 arr = np.zeros((270, 480, 4), np.float32); arr[50:100, 50:150] = (1, 0, 0, 1)
-stack_min.set_pixels(L1["image"], arr)
+tl.set_pixels(L1["image"], arr)
 paint_before = stack_min.get_pixels(L1["image"]).copy()
-stack_min.flatten(flat)
+tl.flatten(flat)
 flat_before = stack_min.get_pixels(flat).copy()
 bpy.data.objects["Sun"].data.energy = 0.5
 bpy.data.materials["Bright"].node_tree.nodes["Emission"].inputs[0].default_value = (0.1, 1.0, 0.1, 1.0)
@@ -82,6 +82,7 @@ new = render_pixels.composited_pixels(s)
 rep("scene change changed the render", np.abs(new - a).max() > 0.1, "max diff %.3f" % np.abs(new - a).max())
 r = bpy.ops.bfa_paint.refresh_render_layer(image_name=flat.name)
 print("refresh ->", r)
+L0, L1 = stack_min.layer(flat, 0), stack_min.layer(flat, 1)      # native operators replaced the layer: old views are stale
 l0n = stack_min.get_pixels(L0["image"])
 rep("reference layer now equals new render", np.abs(l0n - new).max() <= 1e-6, "max diff %.3g" % np.abs(l0n - new).max())
 rep("paint layer untouched", np.array_equal(stack_min.get_pixels(L1["image"]), paint_before))

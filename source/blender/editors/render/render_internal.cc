@@ -48,6 +48,7 @@
 #include "WM_api.hh"
 #include "WM_types.hh"
 
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #include "ED_render.hh"
 #include "ED_screen.hh"
 #include "ED_util.hh"
@@ -179,6 +180,13 @@ static wmOperatorStatus screen_render_exec(bContext *C, wmOperator *op)
   const bool use_sequencer_scene = RNA_boolean_get(op->ptr, "use_sequencer_scene");
 
   Scene *scene = use_sequencer_scene ? CTX_data_sequencer_scene(C) : CTX_data_scene(C);
+
+  /* BFA - paint layers: refresh out of date layered pictures here, on the main thread, before the
+   * render starts: materials read them as textures. The RENDER_INIT callback runs on the render
+   * job thread and is only used for background renders. Lost in a merge: a render shows stale
+   * layered pictures. */
+  ed::image_layers::reflatten_all(mainp, op->reports);
+  /* BFA - end */
 
   if (scene == nullptr) {
     BKE_report(op->reports,
@@ -813,6 +821,13 @@ static wmOperatorStatus screen_render_invoke(bContext *C, wmOperator *op, const 
 
   View3D *v3d = use_viewport ? CTX_wm_view3d(C) : nullptr;
   Scene *scene = use_sequencer_scene ? CTX_data_sequencer_scene(C) : CTX_data_scene(C);
+
+  /* BFA - paint layers: refresh out of date layered pictures here, on the main thread, before the
+   * render starts: materials read them as textures. The RENDER_INIT callback runs on the render
+   * job thread and is only used for background renders. Lost in a merge: a render shows stale
+   * layered pictures. */
+  ed::image_layers::reflatten_all(bmain, op->reports);
+  /* BFA - end */
 
   if (scene == nullptr) {
     BKE_report(op->reports,

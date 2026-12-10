@@ -17,20 +17,31 @@
 
 #pragma once
 
+#include <memory>
+#include <string>
+#include <vector>
+
 #include "BLI_rect.hh"
 #include "BLI_vector.hh"
 
 namespace blender {
 
+struct IDProperty;
 struct Image;
 struct Main;
+struct ReportList;
+struct UndoType;
 struct bContext;
 
 namespace ed::image_layers {
 
+/** One layer of a stack as stored in the group `bfa_paint` (FORMAT.md). */
 struct Layer {
   /** May be null (layer image deleted): the slot stays in the stack but is skipped. */
   Image *image = nullptr;
+  /** Display name (the key `name`). The datablock name of the layer image is `.<flat>.<name>` at
+   * creation and never changes afterwards. */
+  std::string name = "Layer";
   bool visible = true;
   bool locked = false;
   bool reference = false;
@@ -43,6 +54,13 @@ struct Layer {
   float offset_y = 0.0f;
   float scale = 1.0f;
   float rotation = 0.0f;
+  /** Optional key `depth` (FORMAT.md), 0 = automatic. Stored for clients that place layers in
+   * space (the Python add-on); no native code reads it. */
+  float depth = 0.0f;
+  /** Keys of the layer group this code does not know. Copies, written back by #stack_write so a
+   * rewrite never drops data of a newer or foreign writer. */
+  std::vector<std::shared_ptr<IDProperty>> extra;
+
   bool has_transform() const
   {
     return offset_x != 0.0f || offset_y != 0.0f || scale != 1.0f || rotation != 0.0f;
@@ -52,13 +70,39 @@ struct Layer {
 struct Stack {
   Vector<Layer> layers; /* Bottom first. */
   int active = 0;
+  /** Value of the key `version`, written back unchanged. Only 1 is readable. */
+  int version = 1;
+  /** Value of the key `signature` as read (see #persistent_signature), empty when absent. #stack_write
+   * does NOT write it back: any stack change makes it wrong, #flatten stores a new one. */
+  std::string signature;
+  /** Keys of the group `bfa_paint` this code does not know (see #Layer::extra). */
+  std::vector<std::shared_ptr<IDProperty>> extra;
 };
 
-/** Returns false when the image is not layered (or the data is ill-typed). */
+/**
+ * The one reader of the group `bfa_paint` (used by the operators, the CPU flatten, the draw engine
+ * and the paint tools). Returns false when the image is not layered: no group, `version` is not 1,
+ * `count` outside 1..512, or the `layers` group / one `L%03d` group / its `image` pointer is
+ * missing or ill-typed. A null image pointer stays as an empty slot. An ill-typed value of an
+ * optional or scalar key (visible, opacity, blend, offsets, name ...) reads as its default.
+ */
 bool stack_read(const Image *flat, Stack &r_stack);
+
+/**
+ * The one writer: replaces the group `bfa_paint` of \a flat by \a stack. Keys the code does not know
+ * (group level and per layer, see #Stack::extra, #Layer::extra) are preserved, `version` is kept.
+ * The stored `signature` is dropped (the flat picture is out of date after any write).
+ */
+void stack_write(Image *flat, const Stack &stack);
 
 /** True when layer image has the same size and byte/float type as the flat image. */
 bool layer_compatible(Image *flat, Image *layer);
+
+/** True when \a image carries a readable layer stack. */
+bool is_layered(const Image *image);
+
+/** Blend modes this code does not implement composite as Mix, see image_bfa_layers.cc. */
+bool composites_as_mix(int blend_mode);
 
 /**
  * Image strokes and fills go to. \a flat itself when it is not layered, the active layer image
@@ -72,39 +116,103 @@ Image *paint_target(Image *flat, const char **r_error);
  * Re-blend the stack into the flat ImBuf. \a rect is in pixels, null = whole image.
  * Leaves the flat untouched and returns false (with \a r_error) when it is not layered or a
  * visible, non-reference layer cannot be read. Does not tag the depsgraph (callers do, once).
+ * A whole image flatten also records the runtime signature (not the stored one, see #pack_stack).
  */
 bool flatten(Image *flat, const rcti *rect, const char **r_error = nullptr);
+
+/**
+ * Merge \a top into \a low (the layer below it): writes the blend of the two, with each layer's
+ * opacity and blend mode, into the pixels of low's image. Uses the same blend code as #flatten,
+ * so the result is what the flat picture showed for these two layers. Both layers must be
+ * compatible with \a flat and have no transform. The caller sets low's opacity/blend to Mix and
+ * removes \a top. Returns false with \a r_error when a buffer cannot be read.
+ */
+bool merge_layers(Image *flat, const Layer &low, const Layer &top, const char **r_error);
 
 /** Flatten every layered image (other than \a exclude) that uses \a layer as a layer. */
 void flatten_users(Main *bmain, Image *layer, Image *exclude, const rcti *rect);
 
 /**
  * Refresh (whole image) every layered image that is out of date, see #is_out_of_date. Returns the
- * number of images re-blended.
+ * number of images re-blended. A flat that cannot be flattened stays out of date and is reported
+ * once per stack state (to \a reports when given, else to stderr).
  */
-int reflatten_all(Main *bmain);
+int reflatten_all(Main *bmain, ReportList *reports = nullptr);
 
-/* "out of date" rule for the stored (flat) picture: a change to the stack
- * parameters (opacity, visibility, blend, order, layer images, transforms) or a memfile undo only
- * marks the flat as out of date. The editor keeps drawing the stack on the GPU. The flat is
- * refreshed (a) before the file is saved, (b) before a render starts and before the image is
- * packed or saved as an image file, (c) lazily, a short time after the last change. */
+/**
+ * Before a file is written: refresh the flats, then memory-pack the flat and every layer image that
+ * has no file of its own (generated) or that is packed but changed, so the file keeps the pixels.
+ * Without the add-on this is the only thing that makes a saved file complete.
+ */
+void prepare_for_save(Main *bmain);
+
+/**
+ * #prepare_for_save for one layered image: refresh the flat, pack it and its layer images as above,
+ * then store the signature that tells a later load that the packed flat belongs to this stack.
+ */
+void pack_stack(Image *flat);
+
+/**
+ * "Out of date" rule for the stored (flat) picture: a change to the stack parameters (opacity,
+ * visibility, blend, order, layer images, transforms), a change of a layer's pixels outside a
+ * stroke of the editor (Python writes, undo, reload: see #layer_image_edited) or a memfile undo
+ * only marks the flat as out of date. The editor keeps drawing the stack on the GPU. The flat is
+ * refreshed (a) before the file is saved or autosaved, (b) before a render starts and before the
+ * image is packed or saved as an image file, (c) lazily, a short time after the last change
+ * (immediately in background mode, where no timer runs).
+ */
 
 /** True when \a flat is layered and its pixels no longer match its stack (parameters or buffer). */
 bool is_out_of_date(Image *flat);
 /** Mark \a flat as out of date (forget the stack signature of its last flatten). */
 void mark_out_of_date(Image *flat);
-/** Ask for a lazy refresh (a modal operator with a timer) a short time after the last request. */
+/** A layer image was painted outside the redirect of a stack (opened on its own, 3D, a tool that
+ * does not know stacks): the stacks that use it become out of date and a lazy refresh is requested. */
+void layer_image_edited(bContext *C, Image *layer);
+/** Ask for a lazy refresh (a modal operator with a timer) a short time after the last request.
+ * Without a window (background mode) the refresh happens at once. Does nothing when the file has no
+ * layered image. */
 void request_lazy_refresh(bContext *C);
 /** TEMPORARY test aid: env BFA_LAYERS_EAGER=1 makes every change re-flatten at once (the behaviour
  * before the out of date rule), so old tests and before/after measurements can run on one build. */
 bool eager_mode();
-/** After loading a file: the flat images stored in it are trusted (the file was refreshed on save). */
+/**
+ * After loading a file: a stored flat is trusted only when its stored signature matches the stack
+ * and its pixels were saved (packed). Every other flat is re-blended at once.
+ */
 void adopt_loaded_flats(Main *bmain);
-/** Register the callbacks that refresh before saving the file and before a render starts. */
+/** Forget all session state (signatures, undo notes, queued pixels): called before a file loads. */
+void forget_session_state();
+/** Register the callbacks that refresh before saving the file, before a background render starts
+ * and around file loading. */
 void register_refresh_callbacks();
 /** After memfile undo/redo: only mark what changed, the refresh is lazy (or immediate when eager). */
 void after_memfile_undo(bContext *C, Main *bmain);
+
+/**
+ * The one call of the memfile undo decode (memfile_undo.cc): first applies the layer pixels queued
+ * by the layer operation step this memfile step belongs to (the memfile read re-creates image
+ * datablocks with blank buffers), then marks the layered flats that are out of date, see
+ * #after_memfile_undo.
+ */
+void after_memfile_decode(bContext *C, Main *bmain);
+
+/** Undo type of the layer operation steps (pixel snapshots), registered in #ED_undosys_type_init. */
+void layer_ops_undosys_type(UndoType *ut);
+
+/**
+ * True (poll message set) when a layer operation or a pixel changing image operator must not run
+ * now: an undo step is being built (a brush stroke or other modal tool is running), starting a
+ * second one would replace it.
+ */
+bool undo_step_busy(bContext *C);
+
+/**
+ * Poll helper of the Image menu operators that change pixels (Invert, Flip, Rotate, Resize,
+ * Reload): false with a poll message when \a image is layered, their result would be erased by the
+ * next refresh of the flat picture.
+ */
+bool poll_not_layered(bContext *C, const Image *image);
 
 /** Image undo: remember that \a image had \a rect restored; flushed by #flush_restored. */
 void note_restored(Image *image, const rcti &rect);

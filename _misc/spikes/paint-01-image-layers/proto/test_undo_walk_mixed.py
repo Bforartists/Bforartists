@@ -181,7 +181,7 @@ def count():
 
 def dump(tag):
     with ctx():
-        bpy.ops.image.bfa_undo_dump(tag=tag)
+        bpy.ops.image.bfa_undo_dump(tag=tag, filepath=os.environ["BFA_LAYERS_LOG"])
 
 
 def undo():

@@ -22,8 +22,7 @@
 #include "ED_text.hh"
 #include "ED_undo.hh"
 
-/* BFA - paint layers: header of the layer operation undo type. */
-#include "../space_image/image_bfa_layer_ops.hh"
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers: undo type of the layer operations */
 
 #include "undo_intern.hh"
 

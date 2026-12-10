@@ -5,32 +5,29 @@
 /** \file
  * \ingroup spimage
  *
- * BFA - paint layers: native layer operations (`image.bfa_*`) with exact undo/redo. Implemented in
- * image_bfa_layer_ops.cc, registered from space_image.cc; hooked into the undo system by
- * undo_system_types.cc (undo type) and memfile_undo.cc (after every memfile decode).
+ * BFA - paint layers: registration of the native layer operators (`image.bfa_*`), implemented in
+ * image_bfa_layer_ops.cc. The undo type and the memfile hook they need are declared in
+ * ED_image_bfa_layers.hh, so that no upstream file includes this private header.
  */
 
 #pragma once
 
 namespace blender {
 
-struct Main;
-struct UndoType;
 struct wmOperatorType;
+
+/** Operator that re-blends a layered image into its stored picture (image_bfa_layers.cc). */
+void IMAGE_OT_bfa_layers_flatten(wmOperatorType *ot);
 
 namespace ed::image_layers {
 
-/** Register the `image.bfa_layer_*` operators. */
-void layer_ops_register();
-
-/** Undo type of the layer operation steps (registered in #ED_undosys_type_init). */
-void layer_ops_undosys_type(UndoType *ut);
-
 /**
- * Called after every memfile undo/redo decode: applies the pixel snapshots of layer images the
- * memfile read re-created (or regenerated), then re-flattens every layered image unconditionally.
+ * Register everything the layered image feature needs in the window manager: the
+ * `image.bfa_layer_*` / `image.bfa_make_layered` / `image.bfa_layers_pack` operators, the flatten,
+ * refresh and lazy refresh operators and the callbacks (save, render, load). One call from
+ * space_image.cc.
  */
-void layer_ops_after_memfile_decode(Main *bmain);
+void layer_ops_register();
 
 }  // namespace ed::image_layers
 }  // namespace blender

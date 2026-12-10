@@ -3,20 +3,18 @@ import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
 
-mode = os.environ.get("T7_MODE", "handler")   # handler | nohandler | nofake
+mode = os.environ.get("T7_MODE", "native")   # native (the native SAVE_PRE packs, no Python handler) | nofake
 reset(); s = make_scene()
 bpy.ops.render.render(); bpy.ops.bfa_paint.paint_over_render()
 flat = [i for i in bpy.data.images if stack_min.is_stack(i)][0]
 P = stack_min.layer(flat, 1)["image"]
 art = np.zeros((270, 480, 4), np.float32); art[50:100, 50:150] = (1, 0, 0, 1); art[150:200, 250:350] = (0, 0.5, 0, 0.5)
-stack_min.set_pixels(P, art)          # paint written after the operator packed (so packed copy is stale)
-stack_min.add_layer(flat, "Extra", art[::-1].copy(), opacity=0.5)
-stack_min.flatten(flat)
+tl.set_pixels(P, art)          # paint written after the operator packed (so packed copy is stale)
+tl.add_layer(flat, "Extra", art[::-1].copy(), opacity=0.5)
+tl.flatten(flat)
 want = {i: stack_min.get_pixels(stack_min.layer(flat, i)["image"]).copy() for i in range(3)}
 wflat = stack_min.get_pixels(flat).copy()
 name = flat.name
-if mode == "nohandler":
-    bpy.app.handlers.save_pre.remove(spike._save_pre)
 if mode == "nofake":
     flat.use_fake_user = False
 path = os.path.join(TMP, "persist_%s.blend" % mode)

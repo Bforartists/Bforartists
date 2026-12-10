@@ -14,8 +14,8 @@ def setup():
     art = np.zeros((270, 480, 4), np.float32)
     art[50:100, 50:150] = (1, 0, 0, 1)
     art[150:200, 250:350] = (0, 0.5, 0, 0.5)       # green at 50 %, premultiplied
-    stack_min.set_pixels(P, art)
-    stack_min.flatten(flat)
+    tl.set_pixels(P, art)
+    tl.flatten(flat)
     return s, plain, flat, art
 
 MASK = np.ones((270, 480), bool); MASK[50:100, 50:150] = False; MASK[150:200, 250:350] = False

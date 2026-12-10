@@ -15,9 +15,9 @@ def frame(color, fill):
     a[:, :] = np.array(fill, np.float32)
     a[:14, :] = a[-14:, :] = a[:, :14] = a[:, -14:] = color
     return a
-stack_min.set_pixels(stack_min.layer(flat, 1)["image"], frame((1, 0.1, 0.1, 1), (0.25, 0, 0, 0.25)))
-stack_min.add_layer(flat, "Green", frame((0.1, 1, 0.1, 1), (0, 0.25, 0, 0.25)))
-stack_min.add_layer(flat, "Blue", frame((0.2, 0.4, 1, 1), (0, 0, 0.3, 0.3)))
+tl.set_pixels(stack_min.layer(flat, 1)["image"], frame((1, 0.1, 0.1, 1), (0.25, 0, 0, 0.25)))
+tl.add_layer(flat, "Green", frame((0.1, 1, 0.1, 1), (0, 0.25, 0, 0.25)))
+tl.add_layer(flat, "Blue", frame((0.2, 0.4, 1, 1), (0, 0, 0.3, 0.3)))
 bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=1.5, far=5.5, bias=0.0)
 # camera marker
 bpy.ops.mesh.primitive_cone_add(radius1=0.5, depth=0.9, location=(0, -7.5, 0.5), rotation=(-math.pi / 2, 0, 0))

@@ -107,6 +107,20 @@ def gen():
         T.check("%s: GPU drawing and flatten agree (mean <= 1/255, <= 0.5%% of px off by > 24/255)" % label,
                 inner.mean() <= 1.0 and big <= 0.005 * inner.size,
                 "max %.1f mean %.4f px>3: %d px>24: %d" % (inner.max(), inner.mean(), bad, big))
+        # tight criterion: away from the edges of the layer (a 2 px band around its outline is excluded: a
+        # coverage decision there can differ by one pixel) every pixel agrees within 2/255
+        cov = (np.abs(pix(flat) - base_only).max(axis=2) > 0)
+        def shift_or(m, k, fn):
+            out = m.copy()
+            for dy in range(-k, k + 1):
+                for dx in range(-k, k + 1):
+                    out = fn(out, np.roll(np.roll(m, dy, 0), dx, 1))
+            return out
+        near_edge = shift_or(cov, 2, np.logical_or) & ~shift_or(cov, 2, np.logical_and)
+        keep = ~near_edge[3:-3, 3:-3]
+        worst = float(inner[keep].max()) if keep.any() else 0.0
+        T.check("%s: interior (2 px band at the layer outline excluded) agrees within 2/255" % label, worst <= 2.0,
+                "worst %.1f/255 over %d px, %d px excluded" % (worst, int(keep.sum()), int((~keep).sum())))
         T.check("%s: flat contains the layer" % label, moved > 100, "%d px differ from the base alone" % moved)
 
 

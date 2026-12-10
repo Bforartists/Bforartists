@@ -50,12 +50,6 @@ struct State {
   Framebuffer depth_fb = {"Image.Depth"};
   Framebuffer color_fb = {"Image.Color"};
 
-  /* BFA - paint layers: screen sized accumulation targets of the GPU layer compositing (ping-pong
-   * pair). Used only by image_drawing_mode_layers.cc. */
-  Texture layers_tx[2] = {{"Image.Layers.A"}, {"Image.Layers.B"}};
-  Framebuffer layers_fb[2] = {{"Image.Layers.A"}, {"Image.Layers.B"}};
-  /* BFA - end */
-
   PassSimple depth_ps = {"Image.Depth"};
   PassSimple image_ps = {"Image.Color"};
 

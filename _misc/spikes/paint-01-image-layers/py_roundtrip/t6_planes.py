@@ -1,4 +1,7 @@
 # Item 6: Layers to Camera Planes (reference left out, scaled camera, exponential bias, render checks)
+# Geometry Nodes is the default method; the per-plane object checks below need one object per layer, so they run
+# with method='DRIVERS' (the option in Adjust Last Operation). The GN planes are measured in r1 (corners, depths,
+# renders, camera switch), the default itself is asserted right here.
 import os, sys, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 from common import *
@@ -23,10 +26,10 @@ def make_stack(s, npaint=3, border=False):
         else:
             a[h // 5:h // 2, w // 10:w // 3] = cols[k]
         if k == 0:
-            stack_min.set_pixels(stack_min.layer(flat, 1)["image"], a)
+            tl.set_pixels(stack_min.layer(flat, 1)["image"], a)
         else:
-            stack_min.add_layer(flat, "P%d" % k, a)
-    stack_min.flatten(flat)
+            tl.add_layer(flat, "P%d" % k, a)
+    tl.flatten(flat)
     return flat
 
 def corner_check(label, s, flat):
@@ -43,7 +46,7 @@ def render_check(label, s, flat, near=1.5, far=5.5, bias=0.0):
     """Render-based check independent of view_frame: planes over the scene vs flat over scene."""
     s.render.filter_size = 0.01
     bpy.data.objects["Plane"].location.z = -40     # wide planes would otherwise cut through the floor
-    bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=near, far=far, bias=bias)
+    bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=near, far=far, bias=bias, method='DRIVERS')
     pl = spike.find_planes(flat.name)
     for o in pl: o.hide_render = True
     bg = render_file_array(s, "bg")
@@ -56,6 +59,15 @@ def render_check(label, s, flat, near=1.5, far=5.5, bias=0.0):
     edge = np.zeros((h, w), bool); edge[:3] = edge[-3:] = True; edge[:, :3] = edge[:, -3:] = True
     rep("%s: planes render == flat over scene" % label, d.max() < 2e-3, "max %.4f, border strip max %.4f, mean %.2e" % (d.max(), d[edge].max(), d.mean()))
     return out
+
+# the default method is Geometry Nodes: one object, one quad per paint layer
+reset(); s = make_scene(); flat = make_stack(s, 3)
+bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=1.5, far=5.5, bias=0.0)
+pl = spike.find_planes(flat.name)
+rep("default method is Geometry Nodes: one object", spike.DEFAULT_METHOD == 'NODES' and len(pl) == 1 and pl[0].get(spike.planes_drivers.PLANE_METHOD) == 'NODES' and any(m.type == 'NODES' for m in pl[0].modifiers))
+from rcommon import plane_quads
+rep("default method: 3 paint quads, reference left out", len(plane_quads(flat, s)) == 3, str(len(plane_quads(flat, s))))
+bpy.ops.bfa_paint.camera_planes_remove(image_name=flat.name)
 
 cases = [("35mm 16:9", dict(w=480, h=270, lens=35), {}),
          ("85mm 16:9", dict(w=480, h=270, lens=85), {}),
@@ -75,7 +87,7 @@ for label, kw, mods in cases:
         if k == 'scale': s.camera.scale = (v, v, v)
         else: setattr(cd, k, v)
     flat = make_stack(s, 3, border=True)
-    bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=1.5, far=5.5, bias=0.0)
+    bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=1.5, far=5.5, bias=0.0, method='DRIVERS')
     pl = spike.find_planes(flat.name)
     rep("%s: reference layer has no plane (3 paint planes)" % label, len(pl) == 3 and not any("Render" in o.name for o in pl))
     corner_check(label, s, flat)
@@ -90,9 +102,9 @@ for label, kw, mods in cases:
 
 # include_reference option
 reset(); s = make_scene(); flat = make_stack(s, 2)
-bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=1, far=5, bias=0, include_reference=True)
+bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=1, far=5, bias=0, include_reference=True, method='DRIVERS')
 rep("include_reference=True adds the reference plane", len(spike.find_planes(flat.name)) == 3)
-bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=1, far=5, bias=0, include_reference=False)
+bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=1, far=5, bias=0, include_reference=False, method='DRIVERS')
 rep("re-run without it removes it again", len(spike.find_planes(flat.name)) == 2)
 
 # bias spacing, 4 and 8 layers
@@ -105,7 +117,7 @@ for n in (4, 8):
     near, far = 1.0, 9.0
     res = {}
     for bias in (-1.0, 0.0, 1.0, -0.5, 0.5):
-        bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=near, far=far, bias=bias)
+        bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=near, far=far, bias=bias, method='DRIVERS')
         got, pl = dist(s, flat)
         res[bias] = got
         gaps = np.diff(got)
@@ -123,13 +135,13 @@ for n in (4, 8):
     names = [ob.name for ob in sorted(spike.find_planes(flat.name), key=lambda o: world_to_camera_view(s, s.camera, o.matrix_world.translation).z)]
     rep("n=%d top layer nearest" % n, names[0].endswith("P%d Plane" % (n - 1)) or n == 1, names[0])
     # a=0 edge: near == far
-    bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=3.0, far=3.0, bias=0.7)
+    bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=3.0, far=3.0, bias=0.7, method='DRIVERS')
     got, _ = dist(s, flat); rep("n=%d near==far works (a=0)" % n, np.allclose(got, 3.0, atol=1e-4))
 
 # re-run, hide, remove
 rep("no duplicates after many calls", len([o for o in bpy.data.objects if o.get(spike.PLANE_PROP)]) == 8)
-stack_min.layer(flat, 3)["visible"] = 0
-bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=1.0, far=9.0, bias=0.0)
+bpy.ops.image.bfa_layer_set(image=flat.name, index=3, visible=False)
+bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=1.0, far=9.0, bias=0.0, method='DRIVERS')
 rep("hidden layer has no plane", len(spike.find_planes(flat.name)) == 7)
 bpy.ops.bfa_paint.camera_planes_remove(image_name=flat.name)
 rep("remove deletes planes", len(spike.find_planes(flat.name)) == 0)
@@ -137,9 +149,9 @@ rep("remove deletes planes", len(spike.find_planes(flat.name)) == 0)
 # painting later updates the plane without re-running
 reset(); s = make_scene(); flat = make_stack(s, 2, border=True)
 s.render.filter_size = 0.01
-bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=2, far=6, bias=0)
+bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=2, far=6, bias=0, method='DRIVERS')
 P = stack_min.layer(flat, 1)["image"]
 art = stack_min.get_pixels(P).copy(); art[30:70, 60:100] = (1, 1, 0, 1)
-stack_min.set_pixels(P, art)
+tl.paint_layer(flat, 1, art)
 out2 = render_file_array(s, "planes2")
 rep("painting the layer later updates the plane", np.abs(out2[35:65, 65:95, :3] - (1, 1, 0)).max() < 0.01)

@@ -45,10 +45,10 @@ def make_stack(s, npaint=3, border=True, render=True):
         else:
             a[h // 5:h // 2, w // 10:w // 3] = c
         if k == 0:
-            stack_min.set_pixels(stack_min.layer(flat, 1)["image"], a)
+            tl.set_pixels(stack_min.layer(flat, 1)["image"], a)
         else:
-            stack_min.add_layer(flat, "P%d" % k, a)
-    stack_min.flatten(flat)
+            tl.add_layer(flat, "P%d" % k, a)
+    tl.flatten(flat)
     return flat
 
 
@@ -96,7 +96,7 @@ def render_both(s, flat, label, tol=2.5e-3, hide=None):
     for o in pl:
         o.hide_render = False
     out = render_file_array(s, "pl")
-    fl = stack_min.flatten_array(flat)
+    fl = tl.flatten_array(flat)
     exp = fl[..., :3] + bg[..., :3] * (1 - fl[..., 3:4])
     d = np.abs(out[..., :3] - exp)
     if ROBUST:      # Cycles noise: the scene behind the paint differs by sampling, so judge opaque paint pixels only

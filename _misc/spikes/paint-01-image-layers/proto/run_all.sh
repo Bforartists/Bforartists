@@ -1,12 +1,23 @@
 #!/bin/bash
 # Runs every prototype test against the build of the worktree; prints the PASS/FAIL/SUMMARY lines.
 cd /d/bfa_wt/paint-spike
+# Own user resources: bpy.ops.wm.read_factory_settings (tests call it) disables the add-ons and extensions of the user config
+# and deletes the wheels they installed (extensions/.local/.../site-packages, e.g. networkx of node_arrange), shared by every 5.4 build.
+export BLENDER_USER_RESOURCES=D:/bfa_wt/paint-spike/tmp_join/user_res
 E=bfa_build_windows_Lite_x64_vc17_Release/bin/bforartists.exe
 P=D:/bfa_wt/paint-spike/src/_misc/spikes/paint-01-image-layers/proto
 mkdir -p tmp/proto tmp/gpu
 for fl in 0 1; do
   for t in test_panel_actions_undo test_out_of_date test_flatten_vs_gpu; do
     FLOAT=$fl timeout 600 $E --factory-startup --enable-event-simulate --python $P/$t.py > tmp/proto/$t.$fl.log 2>&1
+    grep -a "RESULT SUMMARY\|RESULT FAIL" tmp/proto/$t.$fl.log
+  done
+  for t in test_stroke_refusal test_refuse_edits test_render_refresh; do
+    FLOAT=$fl timeout 600 $E --factory-startup --enable-event-simulate --python $P/$t.py > tmp/proto/$t.$fl.log 2>&1
+    grep -a "RESULT SUMMARY\|RESULT FAIL" tmp/proto/$t.$fl.log
+  done
+  for t in test_save_no_addon test_merge_down; do
+    FLOAT=$fl timeout 600 $E -b --factory-startup --python $P/$t.py > tmp/proto/$t.$fl.log 2>&1
     grep -a "RESULT SUMMARY\|RESULT FAIL" tmp/proto/$t.$fl.log
   done
   k=$([ $fl = 1 ] && echo float || echo byte)

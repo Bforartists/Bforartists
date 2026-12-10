@@ -1,7 +1,8 @@
 # Image Editor Painting 2027: Pieces, Layers, Render Round Trip, Camera Planes
 
-Draft 4, 2026-11-27. Status: proposal, decisions in section 7 recorded. Sizes are estimates made
-without measuring the work. Draft 3 reorders the tiers around the goal in section 0.
+Draft 5, 2026-12-10. Status: proposal, decisions in section 7 recorded. Sizes are estimates made
+without measuring the work. Draft 3 reorders the tiers around the goal in section 0. Draft 5 adds
+section 4.1, the layer and pixel tools modelled on tools Bforartists already has.
 
 This is the design note for making the Image Editor's paint mode a place where real 2D work can be
 finished: texture editing, matte painting over a render, and concept bashing from the 3D viewport.
@@ -370,6 +371,64 @@ To do before the design is final: confirm the name and the inputs of the camera 
 A search of the library files on 27 November 2026 found a `UV Project` group in `G_Primitives.blend`
 described as relative to an object, and no asset with "camera" in its name.
 
+## 4.1 🧰 Layer and pixel tools: borrow what artists already know
+
+From the maintainer, 10 December 2026. Other paint programs have layer transform, selection and
+filter tools, and we will need them. They are not invented new. Each one copies a tool that already
+exists somewhere in Bforartists, so it looks, sits and behaves the same. The tiers in section 4 say
+when a tool arrives. This section says what it has to feel like.
+
+| Tool | Behaves like | What that means here | Tier |
+|---|---|---|---|
+| ✏️ **Shape drawing** (line, box, circle, arc, curve) | Grease Pencil primitives | Drag the shape out, adjust it with a quick gizmo (ends, corners, subdivision), then confirm and it is applied to the layer with the active brush | 3 |
+| ✋ **Layer transform** | Grease Pencil layer transform | Move, rotate, scale a whole layer, or only part of it (the selected pixels) | 1 |
+| ⭕ **Select pixels** (box, circle, lasso, magic wand, by colour) | 3D View select tools | Same tools, same keys, same add and subtract modifiers. Details below. The selection belongs to the active layer. It can be **isolated** (only this is shown and painted) or **transformed** | 1 minimal, 6 full |
+| 🎛️ **Transform gizmo overlay** | Compositor transform gizmos (Transform, Crop, Corner Pin) | The selection, or the whole layer when nothing is selected, gets a gizmo overlay in the editor: handles for move, rotate, scale and the four corners | 1 |
+| 🪄 **Filters** | Sculpt mode Mesh Filter and Color Filter, the Vertex Paint colour operators | Global operators on the layer or the selection: blur, sharpen, levels, hue and saturation, brightness and contrast, invert, and so on. Strength by dragging, as the sculpt filters do | 1 basic, 6 full |
+
+**How they fit together**
+
+- One rule for scope: a tool acts on the **selection** when there is one, and on the **whole active
+  layer** when there is none. This is the same for transform, gizmo and filters.
+- Transforms stay as numbers on the layer and nothing is resampled until it has to be (Tier 1,
+  "Move them"). Transforming a selection lifts the selected pixels into a floating piece first, so
+  the same rule holds for it.
+- Isolate is a view state, like Local View in the 3D viewport. It changes nothing in the file.
+- The gizmo overlay and the tools are on in View mode and in Paint mode, the same as the Layers panel.
+
+**Pixel selection in full**
+
+From the maintainer, 10 December 2026. What every paint program has, and what ours needs too:
+
+| Part | Behaves like | What it does |
+|---|---|---|
+| ⭕ Box, circle, lasso | 3D View select tools | Draw the area |
+| 🪄 **Magic wand** | Paint programs. Nearest twin here: the Fill tool's threshold | Click a pixel, select the connected area of similar colour. Setting: **Threshold**, and whether it reads the active layer or all visible layers |
+| 🎨 **Select by colour** | Select Similar | The same, but everywhere in the layer, connected or not. Same threshold |
+| ➕ **Add, subtract, intersect** | 3D View select modes (the Set, Extend, Subtract, Intersect buttons in the tool settings, `Shift` and `Ctrl` while dragging) | Every select tool can add to, take from or cut down the selection |
+| ↔️ **Grow, shrink** | Select More and Less (`Ctrl Numpad +` and `-`) | Expand or shrink the selection by pixels |
+| 🌫️ **Feather**, **border**, **invert**, **all**, **none** | Select menu entries | Soft edge, outline only, the usual `Ctrl I`, `A`, `Alt A` |
+| 〰️ **Dotted outline** | Paint programs ("marching ants") | The selection edge is drawn as a moving dotted line in the editor, in View mode and Paint mode |
+
+- The selection is a greyscale mask, so soft edges and partly selected pixels work. The dotted line
+  is drawn where the mask crosses half.
+- All of this lives in a **Select** menu in the Image Editor header and as tools in the toolbar,
+  with the mode buttons in the tool settings, the same places as in the 3D View.
+- A selection can be saved to and loaded from a layer mask (Tier 5), so it survives in the file.
+
+**Filters: live or applied?**
+
+OpenRaster stores pictures, opacity, visibility and blend mode. It has no place for a filter that
+stays editable, so a live filter cannot travel in an `.ora` file as a live filter.
+
+| Way | In the `.blend` | In the `.ora` | Verdict |
+|---|---|---|---|
+| **Operator, applied** | Pixels change. Adjust Last Operation and undo give a second chance | Nothing special, the pixels are just there | First. Simple, always exports |
+| **Live filter on the layer** | Stays editable | Baked into the layer's pixels on export. Opened again, it is an ordinary layer | Later (Tier 6), built on the same filter code |
+
+So the filter operators come first and are written so a live version can reuse them. Whether live
+filters are wanted at all is open decision 15.
+
 ## 5. The hard parts
 
 ### 5.1 Speed while painting
@@ -448,9 +507,11 @@ From the maintainer, 27 November 2026.
 | 10 | Getting paint alone back onto the render | Reference layers, yes. Also any single layer can be sent to the compositor or shown over the camera by itself |
 | 11 | Selection | Minimal cut (box and lasso to a new layer) in Tier 1, full selections in Tier 6. Selection here means pixels in a layer, or whole layers. There are no strokes to select, this is raster. Selecting strokes stays a Grease Pencil thing |
 | 13 | Projection onto geometry (Tier 6) | Camera UV map on the meshes in frame, filled with the shipped camera UV project asset or Project from View, then one shared node group in every material that blends the painting in as emission, with one slider for all |
+| 14 | Layer transform, selection, gizmo, shape and filter tools | Needed, as in other paint programs. Each is modelled on a tool Bforartists already has: Grease Pencil shapes and layer transform, 3D View select tools, compositor transform gizmos, sculpt and vertex paint filters (section 4.1). Selection includes magic wand and select by colour with a threshold, add, subtract and intersect, grow and shrink, and a dotted outline. 10 December 2026 |
 
 Still open:
 
 | # | Question | Suggested answer |
 |---|---|---|
 | 12 | Hotkeys for the new image paint tools: the same as their Grease Pencil twins? | Yes where the key is free in the Image Editor. Not part of decision 9 |
+| 15 | Filters that stay live on a layer, although OpenRaster cannot store them? | Operators first. Live filters later, baked into the pixels on OpenRaster export (section 4.1) |

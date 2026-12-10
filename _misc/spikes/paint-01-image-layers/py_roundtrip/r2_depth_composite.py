@@ -28,11 +28,11 @@ def scene_with_paint(depths=(9.0, 5.0)):
     back[60:200, 80:400] = (0.0, 0.5, 0.5, 0.5)            # translucent cyan across cube and sphere, premultiplied
     front = np.zeros((h, w, 4), np.float32)
     front[100:230, 300:380] = (1.0, 0.0, 0.0, 1.0)         # opaque red over the sphere
-    stack_min.set_pixels(stack_min.layer(flat, 1)["image"], back)
-    stack_min.add_layer(flat, "Front", front)
-    stack_min.flatten(flat)
-    spike.sync.set_layer_depth(stack_min.layer(flat, 1), depths[0])
-    spike.sync.set_layer_depth(stack_min.layer(flat, 2), depths[1])
+    tl.set_pixels(stack_min.layer(flat, 1)["image"], back)
+    tl.add_layer(flat, "Front", front)
+    tl.flatten(flat)
+    spike.sync.set_layer_depth(flat, 1, depths[0])
+    spike.sync.set_layer_depth(flat, 2, depths[1])
     return s, flat
 
 
@@ -123,7 +123,7 @@ if __name__ == "__main__":
           "cube region mean %s vs plain %s, sphere pixel %s" % (o[cube + (slice(0, 3),)].mean((0, 1)).round(2),
                                                            plain[cube + (slice(0, 3),)].mean((0, 1)).round(2), o[150, 340, :3].round(2)))
     # same depth source: change a layer depth and both ways follow
-    spike.sync.set_layer_depth(stack_min.layer(flat, 2), 8.5)      # red now behind the sphere (sphere at ~7)
+    spike.sync.set_layer_depth(flat, 2, 8.5)      # red now behind the sphere (sphere at ~7)
     flat.update_tag()
     bpy.context.view_layer.update()
     o2 = render_file_array(s, "r2_z_moved")

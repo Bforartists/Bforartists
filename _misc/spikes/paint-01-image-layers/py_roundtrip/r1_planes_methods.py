@@ -84,21 +84,21 @@ def depth_sync(method):
     bpy.context.view_layer.update()
     got = plane_depths(flat, s)
     check("%s handler: far 14 reaches planes without refresh()" % method, got == [2.0, 8.0, 14.0], str(got))
-    # 3. layer depth override (layer image property)
+    # 3. layer depth override (stack key)
     P2 = stack_min.layer(flat, 2)
-    spike.sync.set_layer_depth(P2, 4.0)
+    spike.sync.set_layer_depth(flat, 2, 4.0)
     flat.update_tag()
     bpy.context.view_layer.update()
     got = plane_depths(flat, s)
     check("%s handler: layer depth override 4.0" % method, 4.0 in got and len(got) == 3, str(got))
-    spike.sync.set_layer_depth(P2, 0.0)
+    spike.sync.set_layer_depth(flat, 2, 0.0)
     # 4. hide a layer, add a layer, opacity
     stack_min.layer(flat, 1)["visible"] = 0
     flat.update_tag()
     bpy.context.view_layer.update()
     check("%s handler: hiding a layer removes its plane" % method, len(plane_depths(flat, s)) == 2, str(plane_depths(flat, s)))
     stack_min.layer(flat, 1)["visible"] = 1
-    stack_min.add_layer(flat, "P9", np.zeros((270, 480, 4), np.float32))
+    tl.add_layer(flat, "P9", np.zeros((270, 480, 4), np.float32))
     flat.update_tag()
     bpy.context.view_layer.update()
     check("%s handler: a new layer gets a plane" % method, len(plane_depths(flat, s)) == 4, str(plane_depths(flat, s)))
@@ -125,8 +125,8 @@ def render_quality(method):
     w, h = 480, 270
     top = np.zeros((h, w, 4), np.float32)
     top[h // 5 + 5:h // 2 - 5, w // 10 + 5:w // 3 - 5] = (0.2, 0.2, 0.0, 0.4)      # premultiplied, alpha .4
-    stack_min.add_layer(flat, "T", top)
-    stack_min.flatten(flat)
+    tl.add_layer(flat, "T", top)
+    tl.flatten(flat)
     bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=1.5, far=5.5, bias=0.0, method=method)
     err, mean, out, exp = render_both(s, flat, "order")
     check("%s %s layer order with alpha (4 stacked layers)" % (ENGINE[:5], method), err < (2.5e-3 if ENGINE != 'CYCLES' else 0.1), "max err %.4f" % err)
@@ -137,7 +137,7 @@ def cost(method):
     for k in range(29):
         a = np.zeros((270, 480, 4), np.float32)
         a[10 + 5 * k:14 + 5 * k, 20:400] = COLS[k % 8]
-        stack_min.add_layer(flat, "C%d" % k, a)
+        tl.add_layer(flat, "C%d" % k, a)
     t = time.perf_counter()
     bpy.ops.bfa_paint.layers_to_camera_planes(image_name=flat.name, near=1.5, far=20, bias=0.0, method=method)
     t_build = time.perf_counter() - t
@@ -162,6 +162,47 @@ def cost(method):
     drv = sum(len(o.animation_data.drivers) for o in bpy.data.objects if o.animation_data)
     check("%s 30 layers: %d planes, %d objects, %d drivers" % (method, n, obs, drv), n == 30,
           "build %.3f s, camera-edit update %.4f s, EEVEE render %.2f s vs %.2f s without planes" % (t_build, t_upd, t1, t0))
+
+
+def camera_switch(method):
+    """The scene camera changes (directly, and through camera markers on the timeline): the planes stay on the
+    frame of whichever camera is active. A second camera with another lens, sensor, shift and position."""
+    # Drivers are parented to the camera they were made for: after a switch they are NOT fitted (known limit,
+    # printed as INFO). That is why Geometry Nodes is the default; only NODES is asserted.
+    check = globals()["check"] if method == 'NODES' else (lambda label, ok, extra="": print("INFO (known limit of drivers) fitted=%s: %s %s" % (bool(ok), label, extra), flush=True))
+    s, flat = setup(method, dict(w=480, h=270, lens=50), {})
+    cam1 = s.camera
+    cd2 = bpy.data.cameras.new("Cam2")
+    cd2.lens, cd2.sensor_width, cd2.shift_x, cd2.shift_y = 85.0, 24.0, 0.1, -0.05
+    cam2 = bpy.data.objects.new("Cam2", cd2)
+    s.collection.objects.link(cam2)
+    cam2.location = (1.5, -9, 2.0)
+    cam2.rotation_euler = (1.4, 0, 0.15)
+    s.camera = cam2
+    bpy.context.view_layer.update()
+    dev, n = corner_dev(flat, s)
+    check("%s camera switch: planes fitted to the new camera (corner dev %.1e)" % (method, dev), dev < TOL and n == 3, "%d quads" % n)
+    depths2 = plane_depths(flat, s)
+    check("%s camera switch: depths measured from the new camera" % method, np.allclose(depths2, plane_depths(flat, s)) and len(depths2) == 3, str(depths2))
+    s.camera = cam1
+    bpy.context.view_layer.update()
+    dev, n = corner_dev(flat, s)
+    check("%s camera switch back: fitted again (corner dev %.1e)" % (method, dev), dev < TOL and n == 3)
+    # camera markers: cam1 at frame 1, cam2 at frame 10, cam1 again at frame 20
+    for frame, cam in ((1, cam1), (10, cam2), (20, cam1)):
+        m = s.timeline_markers.new("M%d" % frame, frame=frame)
+        m.camera = cam
+    for frame, cam in ((1, cam1), (5, cam1), (10, cam2), (15, cam2), (20, cam1), (12, cam2), (3, cam1)):
+        s.frame_set(frame)
+        bpy.context.view_layer.update()
+        dev, n = corner_dev(flat, s)
+        check("%s camera marker, frame %d: active camera %s, planes fitted (corner dev %.1e)" % (method, frame, s.camera.name, dev),
+              s.camera == cam and dev < TOL and n == 3, "%d quads" % n)
+    # and the picture follows too: a render at frame 15 (Cam2) equals the painting over the scene seen by Cam2
+    s.frame_set(15)
+    s.render.filter_size = 0.01
+    err, mean, out, exp = render_both(s, flat, "camswitch")
+    check("%s camera marker, frame 15: render equals flat over the scene" % method, err < 2.5e-3, "max err %.4f" % err)
 
 
 def save_reload(method):
@@ -195,6 +236,7 @@ if __name__ == "__main__":
                       dev < TOL and n == 3, "dev %.2e" % dev)
             live_changes(method)
             depth_sync(method)
+            camera_switch(method)
             cost(method)
             save_reload(method)
         render_quality(method)

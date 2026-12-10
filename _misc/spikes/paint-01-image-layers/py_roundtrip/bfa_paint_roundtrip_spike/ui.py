@@ -1,19 +1,22 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - prototype: interface arrangement for the 3D -> 2D -> 3D paint-over loop (spike paint-01).
-"""Where the controls live, besides the Image Editor tool shelf tab (toolshelf.py):
+"""Where the controls live (the minimal set), besides the Image Editor tool shelf tab (toolshelf.py):
 
-- Image Editor header, right side: a "Paint Over" popover (like the Overlays dropdown) showing where the
-  active painting is shown and its few live settings.
-- Image Editor sidebar (right): the painting's depth range and a depth value per layer.
-- 3D View header and Compositor header, right side: a "Paint Over" button that takes the current camera
-  view (3D) or the composite (Compositor) into the Image Editor, plus the same popover.
+- Image Editor header, right side: a "Paint Over" popover (like the Overlays dropdown) with the four state
+  toggles (camera, compositor, planes, depth composite), the live values of what was sent (camera opacity,
+  Near / Far / Bias) and a warning line when a layer's blend mode is lost on the way back to 3D.
+- 3D View header, right side: a "Paint Over" button that takes the camera view into the Image Editor.
+- The depth of each layer is NOT here: it is a row under Blend Mode and Opacity in the Layers panel
+  (bfa_paint_layers_spike/ui.py), added through its ``extra_rows`` hook (see ``layers_panel_rows``).
+- No Compositor header entry: the composite comes into the Image Editor with the tool shelf button
+  "Paint Over Composite", which is as many clicks (one) and sits where the user already is.
 
 All four toggles act through ONE operator, ``bfa_paint.toggle_target`` (send or remove), so the popover,
 the tool shelf and scripts share one code path. State is read from the data (camera background images,
 compositor nodes, plane objects), nothing is stored in the UI.
 
 Limits: the header draw functions are appended from Python (``*_HT_header.append``). BFA - prototype: the
-built-in version would put these entries into space_image.py / space_view3d.py / space_node.py headers.
+built-in version would put these entries into space_image.py / space_view3d.py headers.
 """
 
 import sys
@@ -94,8 +97,23 @@ class BFA_OT_toggle_target(Operator):
         return {'FINISHED'}
 
 
+def settings_rows(flat, scene):
+    """[(label, owner, path)] the live values of what was sent: camera opacity, and the depth range."""
+    pkg = _pkg()
+    out = []
+    cam = scene.camera
+    if cam is not None:
+        for b in cam.data.background_images:
+            if b.image == flat:
+                out.append(("Opacity", b, "alpha"))
+    if pkg.find_planes(flat.name) or pkg.sync.depth_comp_shown(flat, scene):
+        out.extend((("Near", flat, '["bfa_near"]'), ("Far", flat, '["bfa_far"]'),
+                    ("Bias", flat, '["bfa_bias"]')))
+    return out
+
+
 def draw_popover_body(layout, context):
-    """The state toggles (checkbox icon left of the label) and the live settings."""
+    """The state toggles (checkbox icon left of the label), the live settings and the blend mode warning."""
     pkg = _pkg()
     flat = pkg._flat_for_poll(context)
     if flat is None:
@@ -108,20 +126,45 @@ def draw_popover_body(layout, context):
         op = col.operator("bfa_paint.toggle_target", text=label, icon='CHECKBOX_HLT' if on else 'CHECKBOX_DEHLT')
         op.target = key
         op.image_name = flat.name
-    from .toolshelf import _settings
-    rows = _settings(flat, scene)
+    rows = settings_rows(flat, scene)
     if rows:
         layout.separator()
         col = layout.column(align=True)
         for label, owner, path in rows:
             col.prop(owner, path, text=label, slider=(label in ("Opacity", "Bias")))
+    if target_state(flat, scene, 'PLANES') or target_state(flat, scene, 'DEPTH'):
+        names = pkg.sync.blend_ignored(flat)
+        if names:
+            layout.separator()
+            col = layout.column(align=True)
+            col.label(text="Blend mode is ignored for:", icon='ERROR')
+            for n in names:
+                col.label(text=n)
 
 
-def _popover_class(space_type):
+def layers_panel_rows(layout, context, flat, layer_image):
+    """Hook of the Layers panel (extra_rows): the depth of the active layer, under Blend Mode and Opacity.
+
+    Shown only when the painting is sent as planes or depth composite: that is the only time the number does
+    anything, an always-visible slider with no effect would be noise. It is the native layer key ``depth``: the
+    Layers add-on's item for the layer mirrors it and an edit goes through ``image.bfa_layer_set(depth=...)``, one
+    undo step per edit. 0 means automatic from Near / Far / Bias (the
+    header popover)."""
+    pkg = _pkg()
+    if layer_image is None or not (target_state(flat, context.scene, 'PLANES')
+                                   or target_state(flat, context.scene, 'DEPTH')):
+        return
+    wm = context.window_manager
+    items = wm.bfa_pl_items
+    if 0 <= wm.bfa_pl_index < len(items):
+        layout.prop(items[wm.bfa_pl_index], "depth", text="Depth")
+
+
+def _popover_class():
     class P(Panel):
-        bl_idname = "%s_PT_bfa_paint_over_popover" % space_type
+        bl_idname = "IMAGE_EDITOR_PT_bfa_paint_over_popover"
         bl_label = "Paint Over"
-        bl_space_type = space_type
+        bl_space_type = 'IMAGE_EDITOR'
         bl_region_type = 'HEADER'
         bl_ui_units_x = 12
 
@@ -131,45 +174,7 @@ def _popover_class(space_type):
     return P
 
 
-POPOVERS = {st: _popover_class(st) for st in ('IMAGE_EDITOR', 'VIEW_3D', 'NODE_EDITOR')}
-
-
-# ---------------------------------------------------------------- sidebar: depth values
-
-class IMAGE_PT_bfa_paint_over_depth(Panel):
-    """Depth range of the painting and one depth per layer, shared by the planes and the depth composite."""
-    bl_label = "Depth"
-    bl_space_type = 'IMAGE_EDITOR'
-    bl_region_type = 'UI'
-    bl_category = "Paint Over"
-
-    @classmethod
-    def poll(cls, context):
-        sd = context.space_data
-        return sd is not None and sd.type == 'IMAGE_EDITOR' and stack_min.is_stack(sd.image)
-
-    def draw(self, context):
-        pkg = _pkg()
-        flat = context.space_data.image
-        layout = self.layout
-        if pkg.sync.NEAR not in flat.keys():
-            layout.label(text="Not set yet: Layers to Planes or By Depth creates it")
-            return
-        col = layout.column(align=True)
-        col.prop(flat, '["bfa_near"]', text="Near")
-        col.prop(flat, '["bfa_far"]', text="Far")
-        col.prop(flat, '["bfa_bias"]', text="Bias", slider=True)
-        layout.label(text="Depth per layer (0 = automatic)")
-        col = layout.column(align=True)
-        for i in reversed(range(stack_min.layer_count(flat))):
-            L = stack_min.layer(flat, i)
-            img = L["image"]
-            if img is None or L["reference"]:
-                continue
-            if pkg.sync.LAYER_DEPTH in img.keys():
-                col.prop(img, '["%s"]' % pkg.sync.LAYER_DEPTH, text=L["name"])
-            else:
-                col.label(text="%s: automatic" % L["name"])
+POPOVER = _popover_class()
 
 
 # ---------------------------------------------------------------- header entries
@@ -191,36 +196,28 @@ def find_image_editor(context):
 
 
 class BFA_OT_open_in_image_editor(Operator):
-    """Make a painting from this editor's current picture and open it in the Image Editor"""
+    """Make a painting from the camera view and open it in the Image Editor"""
     bl_idname = "bfa_paint.paint_over_here"
     bl_label = "Paint Over"
-    bl_description = ("Take what this editor shows (the camera view, or the composite) into a new layered painting "
-                      "in the Image Editor")
-    bl_options = {'REGISTER', 'UNDO'}
+    bl_description = "Take the camera view into a new layered painting in the Image Editor"
+    bl_options = {'REGISTER'}      # no UNDO: paint_over_viewport's native operators push the undo steps
 
     @classmethod
     def poll(cls, context):
-        if context.scene.camera is None and context.space_data.type == 'VIEW_3D':
+        if context.scene.camera is None:
             cls.poll_message_set("The scene has no camera")
-            return False
-        if context.space_data.type == 'NODE_EDITOR' and not _pkg().has_render(context.scene):
-            cls.poll_message_set("Render the scene first (F12)")
             return False
         return True
 
     def execute(self, context):
-        pkg = _pkg()
         area = find_image_editor(context)
         if area is None:
             self.report({'ERROR'}, "No Image Editor in this window")
             return {'CANCELLED'}
-        if context.space_data.type == 'VIEW_3D':
-            r = bpy.ops.bfa_paint.paint_over_viewport()
-        else:
-            r = bpy.ops.bfa_paint.paint_over_render(source='COMPOSITE')
-        if 'FINISHED' not in r:
+        before = {i.name for i in stack_min.all_stacks()}
+        if 'FINISHED' not in bpy.ops.bfa_paint.paint_over_viewport():
             return {'CANCELLED'}
-        flat = stack_min.all_stacks()[-1]        # the one just made
+        flat = next(i for i in stack_min.all_stacks() if i.name not in before)      # the one just made
         sd = area.spaces.active
         sd.image = flat
         try:
@@ -241,26 +238,13 @@ def _image_header(self, context):
 
 def _view3d_header(self, context):
     # BFA - prototype: becomes part of VIEW3D_HT_header next to the overlay and shading popovers.
-    layout = self.layout
-    row = layout.row(align=True)
-    row.operator("bfa_paint.paint_over_here", text="", icon='RENDER_RESULT')
-    row.popover(panel="VIEW_3D_PT_bfa_paint_over_popover", text="")
-
-
-def _node_header(self, context):
-    # BFA - prototype: becomes part of NODE_HT_header, compositor only, next to the viewer / overlay controls.
-    if context.space_data.tree_type != 'CompositorNodeTree':
-        return
-    row = self.layout.row(align=True)
-    row.operator("bfa_paint.paint_over_here", text="", icon='RENDER_RESULT')
-    row.popover(panel="NODE_EDITOR_PT_bfa_paint_over_popover", text="")
+    self.layout.operator("bfa_paint.paint_over_here", text="Paint Over", icon='RENDER_RESULT')
 
 
 HEADERS = ((lambda: bpy.types.IMAGE_HT_header, _image_header),
-           (lambda: bpy.types.VIEW3D_HT_header, _view3d_header),
-           (lambda: bpy.types.NODE_HT_header, _node_header))
+           (lambda: bpy.types.VIEW3D_HT_header, _view3d_header))
 
-classes = (BFA_OT_toggle_target, BFA_OT_open_in_image_editor, IMAGE_PT_bfa_paint_over_depth) + tuple(POPOVERS.values())
+classes = (BFA_OT_toggle_target, BFA_OT_open_in_image_editor, POPOVER)
 
 
 def register_headers():

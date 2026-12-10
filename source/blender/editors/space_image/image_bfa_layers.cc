@@ -20,19 +20,29 @@
  * buffers are STRAIGHT, exactly as Blender stores them. Byte sRGB stacks are blended on the stored
  * (sRGB encoded) bytes, float stacks in scene linear.
  *
- * Out of date rule: #flatten records, for a whole-image flatten, a signature of the stack
- * (layer images, visibility, reference, opacity, blend, transform) and tags the ImBuf with
- * #FLATTENED_FLAG. #is_out_of_date compares both. Parameter changes and memfile undo never flatten,
- * they only make the signature differ; #reflatten_all (lazy timer, before save, render, image save
- * and pack) refreshes. A partial flatten (stroke end) never records the signature.
+ * Out of date rule: a whole-image #flatten records a runtime signature of the stack (layer image
+ * session ids, visibility, reference, opacity, blend, transform) plus a per-layer pixel token (the
+ * ImBuf id, which changes on every whole-buffer write such as Python pixel writes, undo snapshots,
+ * resize, and the buffer's dirty flag) and tags the ImBuf with #FLATTENED_FLAG. #is_out_of_date compares both.
+ * Parameter changes and memfile undo never flatten, they only make the signature differ;
+ * #reflatten_all (lazy timer, before save, render, image save and pack) refreshes. A partial
+ * flatten (stroke end) never records the signature. Strokes of the editor change a layer by
+ * regions only (no full-update id), the stroke end flattens the region itself.
  *
- * Callers: paint_image_2d.cc (stroke redirect, #layer_region_painted), image_undo.cc,
- * memfile_undo.cc, image_ops.cc / rna_image_api.cc (refresh before save/pack), the draw engine
- * (#stack_read) and image_bfa_layer_ops.cc (layer operations).
+ * The pointer-free `signature` string in the group (names and parameters, see
+ * #persistent_signature) is stored when the flat is packed for saving (#pack_stack). After a file
+ * load a flat is trusted only when that string matches the stack and the flat's pixels were saved
+ * (packed), see #adopt_loaded_flats.
+ *
+ * Callers: paint_image_2d.cc (stroke redirect, #layer_region_painted, #layer_image_edited),
+ * image_undo.cc, memfile_undo.cc, image_ops.cc / rna_image_api.cc / render_internal.cc (refresh
+ * before save, pack, render), the draw engine (#stack_read) and image_bfa_layer_ops.cc (layer
+ * operations, callbacks).
  *
  * Known limits: single tile (no UDIM) images only; a visible layer must have the same float/byte
- * type as the flat; blend modes other than the ten listed below composite as Mix; the signature map
- * is keyed by Image pointer and is rebuilt on file load (#adopt_loaded_flats).
+ * type as the flat; blend modes other than the ten listed below composite as Mix; the runtime maps
+ * are keyed by session uid and are cleared before a file load; pixel changes of a layer image by
+ * 3D texture painting on that layer image itself are not noticed (paint it in the Image Editor).
  */
 
 #include "BLI_math_base.hh"
@@ -68,14 +78,12 @@
 #include "WM_api.hh"
 #include "WM_types.hh"
 
-#include "image_intern.hh"
+#include "image_bfa_layer_ops.hh"
 
 #include "BLI_array.hh"
 #include "BLI_map.hh"
 
 #include <algorithm>
-#include <atomic>
-#include <chrono>
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
@@ -83,9 +91,10 @@
 namespace blender::ed::image_layers {
 
 /* -------------------------------------------------------------------- */
-/** \name Stack reader
+/** \name Stack reader and writer
  * \{ */
 
+/** Child \a name of \a group when it has exactly \a type, else null (also for a null or non-group \a group). */
 static const IDProperty *group_child(const IDProperty *group, const char *name, char type)
 {
   if (group == nullptr || group->type != IDP_GROUP) {
@@ -98,53 +107,95 @@ static const IDProperty *group_child(const IDProperty *group, const char *name, 
   return p;
 }
 
-static bool read_int(const IDProperty *group, const char *name, int fallback, int &r_val)
+/** Integer key \a name of \a group; \a fallback when absent or of a type that is not numeric.
+ * Python writes ints, bools or doubles for the same key, all read the same. */
+static int read_int(const IDProperty *group, const char *name, const int fallback)
 {
   const IDProperty *p = IDP_GetPropertyFromGroup_null(group, name);
   if (p == nullptr) {
-    r_val = fallback;
-    return true;
+    return fallback;
   }
-  if (p->type == IDP_INT) {
-    r_val = IDP_int_get(p);
-    return true;
+  switch (p->type) {
+    case IDP_INT:
+      return IDP_int_get(p);
+    case IDP_BOOLEAN:
+      return IDP_bool_get(p) ? 1 : 0;
+    case IDP_DOUBLE:
+      return int(IDP_double_get(p));
+    case IDP_FLOAT:
+      return int(IDP_float_get(p));
+    default:
+      return fallback;
   }
-  if (p->type == IDP_BOOLEAN) {
-    r_val = IDP_bool_get(p) ? 1 : 0;
-    return true;
+}
+
+/** Float key \a name of \a group; \a fallback when absent or not numeric (Python writes doubles). */
+static float read_float(const IDProperty *group, const char *name, const float fallback)
+{
+  const IDProperty *p = IDP_GetPropertyFromGroup_null(group, name);
+  if (p == nullptr) {
+    return fallback;
+  }
+  switch (p->type) {
+    case IDP_DOUBLE:
+      return float(IDP_double_get(p));
+    case IDP_FLOAT:
+      return IDP_float_get(p);
+    case IDP_INT:
+      return float(IDP_int_get(p));
+    case IDP_BOOLEAN:
+      return IDP_bool_get(p) ? 1.0f : 0.0f;
+    default:
+      return fallback;
+  }
+}
+
+static bool key_in(const char *key, const char *const *list)
+{
+  for (; *list; list++) {
+    if (STREQ(key, *list)) {
+      return true;
+    }
   }
   return false;
 }
 
-static bool read_float(const IDProperty *group, const char *name, float fallback, float &r_val)
+static const char *const ROOT_KEYS[] = {
+    "version", "active", "count", "layers", "signature", nullptr};
+static const char *const LAYER_KEYS[] = {"image",
+                                         "name",
+                                         "visible",
+                                         "locked",
+                                         "opacity",
+                                         "blend",
+                                         "reference",
+                                         "offset_x",
+                                         "offset_y",
+                                         "scale",
+                                         "rotation",
+                                         "depth",
+                                         nullptr};
+
+/** Deep copies of the children of \a group whose key is not in \a known. */
+static void copy_unknown_keys(const IDProperty *group,
+                              const char *const *known,
+                              std::vector<std::shared_ptr<IDProperty>> &r_out)
 {
-  const IDProperty *p = IDP_GetPropertyFromGroup_null(group, name);
-  if (p == nullptr) {
-    r_val = fallback;
-    return true;
-  }
-  switch (p->type) {
-    case IDP_DOUBLE:
-      r_val = float(IDP_double_get(p));
-      return true;
-    case IDP_FLOAT:
-      r_val = IDP_float_get(p);
-      return true;
-    case IDP_INT:
-      r_val = float(IDP_int_get(p));
-      return true;
-    default:
-      return false;
+  r_out.clear();
+  for (const IDProperty &child : group->data.group) {
+    if (!key_in(child.name, known)) {
+      r_out.push_back(std::shared_ptr<IDProperty>(IDP_CopyProperty(&child),
+                                                   [](IDProperty *p) { IDP_FreeProperty(p); }));
+    }
   }
 }
 
-/* Read the `bfa_paint` group of \a flat. Strict on purpose: any ill-typed or missing key makes the
- * image count as "not layered" (the GPU path and the paint redirect then treat it as a plain image),
- * a layer whose Image pointer is null stays as an empty slot. */
 bool stack_read(const Image *flat, Stack &r_stack)
 {
   r_stack.layers.clear();
   r_stack.active = 0;
+  r_stack.signature.clear();
+  r_stack.extra.clear();
   if (flat == nullptr || flat->id.properties == nullptr) {
     return false;
   }
@@ -152,14 +203,9 @@ bool stack_read(const Image *flat, Stack &r_stack)
   if (root == nullptr) {
     return false;
   }
-  int version = 0, count = 0, active = 0;
-  if (!read_int(root, "version", 0, version) || version != 1) {
-    return false;
-  }
-  if (!read_int(root, "count", 0, count) || count <= 0 || count > 512) {
-    return false;
-  }
-  if (!read_int(root, "active", 0, active)) {
+  r_stack.version = read_int(root, "version", 0);
+  const int count = read_int(root, "count", 0);
+  if (r_stack.version != 1 || count <= 0 || count > 512) {
     return false;
   }
   const IDProperty *layers = group_child(root, "layers", IDP_GROUP);
@@ -170,10 +216,6 @@ bool stack_read(const Image *flat, Stack &r_stack)
     char key[16];
     SNPRINTF(key, "L%03d", i);
     const IDProperty *lg = group_child(layers, key, IDP_GROUP);
-    if (lg == nullptr) {
-      r_stack.layers.clear();
-      return false;
-    }
     const IDProperty *img = group_child(lg, "image", IDP_ID);
     /* A null ID pointer (layer image deleted) stays in the stack as an empty slot. */
     if (img == nullptr || (IDP_ID_get(img) != nullptr && GS(IDP_ID_get(img)->name) != ID_IM)) {
@@ -182,32 +224,101 @@ bool stack_read(const Image *flat, Stack &r_stack)
     }
     Layer l;
     l.image = reinterpret_cast<Image *>(IDP_ID_get(img));
-    int vis, lock, ref;
-    if (!read_int(lg, "visible", 1, vis) || !read_int(lg, "locked", 0, lock) ||
-        !read_int(lg, "reference", 0, ref) || !read_int(lg, "blend", 0, l.blend) ||
-        !read_float(lg, "opacity", 1.0f, l.opacity))
-    {
-      r_stack.layers.clear();
-      return false;
+    if (const IDProperty *nm = group_child(lg, "name", IDP_STRING)) {
+      l.name = IDP_string_get(nm);
     }
-    if (!read_float(lg, "offset_x", 0.0f, l.offset_x) ||
-        !read_float(lg, "offset_y", 0.0f, l.offset_y) ||
-        !read_float(lg, "scale", 1.0f, l.scale) || !read_float(lg, "rotation", 0.0f, l.rotation))
-    {
-      r_stack.layers.clear();
-      return false;
-    }
+    l.visible = read_int(lg, "visible", 1) != 0;
+    l.locked = read_int(lg, "locked", 0) != 0;
+    l.reference = read_int(lg, "reference", 0) != 0;
+    l.blend = read_int(lg, "blend", 0);
+    l.opacity = math::clamp(read_float(lg, "opacity", 1.0f), 0.0f, 1.0f);
+    l.offset_x = read_float(lg, "offset_x", 0.0f);
+    l.offset_y = read_float(lg, "offset_y", 0.0f);
+    l.scale = read_float(lg, "scale", 1.0f);
+    l.rotation = read_float(lg, "rotation", 0.0f);
+    l.depth = read_float(lg, "depth", 0.0f);
     if (!(l.scale > 1e-6f) || !std::isfinite(l.scale)) {
       l.scale = 1.0f;
     }
-    l.visible = vis != 0;
-    l.locked = lock != 0;
-    l.reference = ref != 0;
-    l.opacity = math::clamp(l.opacity, 0.0f, 1.0f);
-    r_stack.layers.append(l);
+    copy_unknown_keys(lg, LAYER_KEYS, l.extra);
+    r_stack.layers.append(std::move(l));
   }
-  r_stack.active = math::clamp(active, 0, count - 1);
+  r_stack.active = math::clamp(read_int(root, "active", 0), 0, count - 1);
+  if (const IDProperty *sig = group_child(root, "signature", IDP_STRING)) {
+    r_stack.signature = IDP_string_get(sig);
+  }
+  copy_unknown_keys(root, ROOT_KEYS, r_stack.extra);
   return true;
+}
+
+void stack_write(Image *flat, const Stack &st)
+{
+  IDProperty *props = IDP_EnsureProperties(&flat->id);
+  IDPropertyTemplate val = {};
+  IDProperty *bfa = IDP_New(IDP_GROUP, &val, "bfa_paint");
+  IDP_AddToGroup(bfa, IDP_NewInt(st.version, "version"));
+  IDP_AddToGroup(bfa, IDP_NewInt(st.active, "active"));
+  IDP_AddToGroup(bfa, IDP_NewInt(int(st.layers.size()), "count"));
+  IDProperty *layers = IDP_New(IDP_GROUP, &val, "layers");
+  for (const int64_t i : st.layers.index_range()) {
+    const Layer &en = st.layers[i];
+    char key[16];
+    SNPRINTF(key, "L%03d", int(i));
+    IDProperty *lg = IDP_New(IDP_GROUP, &val, key);
+    IDPropertyTemplate idv = {};
+    idv.id = en.image ? &en.image->id : nullptr;
+    IDP_AddToGroup(lg, IDP_New(IDP_ID, &idv, "image"));
+    IDP_AddToGroup(lg, IDP_NewString(en.name.c_str(), "name"));
+    IDP_AddToGroup(lg, IDP_NewInt(en.visible ? 1 : 0, "visible"));
+    IDP_AddToGroup(lg, IDP_NewInt(en.locked ? 1 : 0, "locked"));
+    IDPropertyTemplate dv = {};
+    dv.d = double(en.opacity);
+    IDP_AddToGroup(lg, IDP_New(IDP_DOUBLE, &dv, "opacity"));
+    IDP_AddToGroup(lg, IDP_NewInt(en.blend, "blend"));
+    IDP_AddToGroup(lg, IDP_NewInt(en.reference ? 1 : 0, "reference"));
+    /* Whole numbers stay ints (as the Python side writes them), anything else is a double. */
+    auto add_num = [&](float v, const char *k) {
+      if (v == std::round(v) && std::abs(v) < 1e9f) {
+        IDP_AddToGroup(lg, IDP_NewInt(int(v), k));
+      }
+      else {
+        IDPropertyTemplate nv = {};
+        nv.d = double(v);
+        IDP_AddToGroup(lg, IDP_New(IDP_DOUBLE, &nv, k));
+      }
+    };
+    add_num(en.offset_x, "offset_x");
+    add_num(en.offset_y, "offset_y");
+    if (en.scale != 1.0f) {
+      add_num(en.scale, "scale");
+    }
+    if (en.rotation != 0.0f) {
+      add_num(en.rotation, "rotation");
+    }
+    if (en.depth != 0.0f) {
+      add_num(en.depth, "depth");
+    }
+    for (const std::shared_ptr<IDProperty> &x : en.extra) {
+      IDP_AddToGroup(lg, IDP_CopyProperty(x.get()));
+    }
+    IDP_AddToGroup(layers, lg);
+  }
+  IDP_AddToGroup(bfa, layers);
+  for (const std::shared_ptr<IDProperty> &x : st.extra) {
+    IDP_AddToGroup(bfa, IDP_CopyProperty(x.get()));
+  }
+  /* New group first (takes its user counts), then drop the old one. */
+  IDProperty *old = IDP_GetPropertyFromGroup(props, "bfa_paint");
+  if (old) {
+    IDP_FreeFromGroup(props, old);
+  }
+  IDP_AddToGroup(props, bfa);
+}
+
+bool is_layered(const Image *image)
+{
+  Stack stack;
+  return stack_read(image, stack);
 }
 
 /** \} */
@@ -275,7 +386,7 @@ Image *paint_target(Image *flat, const char **r_error)
 /** \} */
 
 /* -------------------------------------------------------------------- */
-/** \name Flatten (W3C compositing: source-over with a separable blend function)
+/** \name Blend (W3C compositing: source-over with a separable blend function)
  *
  * Mapped #IMB_BlendMode values: MIX(0), ADD(1), SUB(2), MUL(3), LIGHTEN(4), DARKEN(5),
  * OVERLAY(8), HARDLIGHT(9), SCREEN(13), DIFFERENCE(18), EXCLUSION(19). Every other value
@@ -283,10 +394,10 @@ Image *paint_target(Image *flat, const char **r_error)
  * is NOT implemented and composites as MIX.
  * \{ */
 
-/* scene-linear float layers can hold values above 1 (and below 0), so
- * multiply, add, subtract, lighten, darken and difference are not clamped. Only screen, overlay,
- * hard light and exclusion have formulas that need operands in 0..1, so they clamp the blend term
- * operands. The GPU shader (image_engine_layer_frag.glsl) uses the same functions. */
+/* Scene-linear float layers can hold values above 1 (and below 0), so multiply, add, subtract,
+ * lighten, darken and difference are not clamped. Only screen, overlay, hard light and exclusion
+ * have formulas that need operands in 0..1, so they clamp the blend term operands. The GPU shader
+ * (image_engine_layer_frag.glsl) uses the same functions. */
 static float blend_channel(const int mode, const float cb_in, const float cs_in)
 {
   switch (mode) {
@@ -321,7 +432,9 @@ static float blend_channel(const int mode, const float cb_in, const float cs_in)
   }
 }
 
-static bool mode_is_mix(const int mode)
+/** True for Mix and for every mode that is not implemented (those composite as Mix, see above):
+ * plain source-over, no blend function. */
+bool composites_as_mix(const int mode)
 {
   switch (mode) {
     case IMB_BLEND_ADD:
@@ -346,43 +459,157 @@ static bool mode_is_mix(const int mode)
  * avoid rebuilding everything that includes it; move it there when this leaves the prototype. */
 static constexpr int FLATTENED_FLAG = 1 << 20;
 
-/* Hash of everything in the stack that changes the flattened result except pixel content (pixel
- * changes are handled by the partial flatten at stroke end and by undo). */
-
-static uint64_t stack_signature(const Stack &stack)
-{
+/** FNV-1a style mixing of 64 bit words. */
+struct Hasher {
   uint64_t h = 1469598103934665603ull;
-  auto mix = [&](uint64_t v) { h = (h ^ v) * 1099511628211ull; };
-  auto bits = [](float f) {
+  void mix(const uint64_t v)
+  {
+    h = (h ^ v) * 1099511628211ull;
+  }
+  void mix_bytes(const char *s)
+  {
+    for (; *s; s++) {
+      mix(uint64_t(uchar(*s)));
+    }
+    mix(0xffu);
+  }
+  static uint64_t bits(const float f)
+  {
     uint32_t b;
     memcpy(&b, &f, sizeof(b));
     return uint64_t(b);
-  };
-  for (const Layer &l : stack.layers) {
-    mix(uint64_t(reinterpret_cast<uintptr_t>(l.image)));
+  }
+  void mix_layer_params(const Layer &l)
+  {
     mix(uint64_t(l.visible) | uint64_t(l.reference) << 1 | uint64_t(l.blend) << 8 |
         bits(l.opacity) << 32);
-    /* the transform is part of the flat result now. */
     mix(bits(l.offset_x) | bits(l.offset_y) << 32);
     mix(bits(l.scale) | bits(l.rotation) << 32);
   }
-  return h;
+};
+
+/** Pointer-free signature of a stack: layer image NAMES and every parameter that changes the
+ * flattened result (not pixels, not locked/active/display names). Stored in the group so a loaded
+ * file can tell whether its flat picture belongs to its stack. Hex string of a 64 bit hash. */
+static std::string persistent_signature(const Stack &stack)
+{
+  Hasher h;
+  h.mix_bytes("bfa_paint v1");
+  for (const Layer &l : stack.layers) {
+    h.mix_bytes(l.image ? l.image->id.name + 2 : "");
+    h.mix_layer_params(l);
+  }
+  char buf[20];
+  SNPRINTF(buf, "%016llx", static_cast<unsigned long long>(h.h));
+  return buf;
 }
 
-/** Signature of the stack at the last successful flatten of each flat image. */
-static Map<const Image *, uint64_t> &flatten_signatures()
+/** What is known about the pixels of one layer image at the last whole flatten. #id is the unique
+ * id every ImBuf gets when it is allocated (ImBuf::full_update_changeset_id) and that every whole
+ * buffer write (Python pixels, undo snapshot, resize) replaces by a new one: -1 = the buffer was not
+ * loaded. #dirty is the buffer's "edited since loaded or packed" flag. */
+struct PixelToken {
+  int64_t id = -1;
+  bool dirty = false;
+};
+
+static PixelToken pixel_token(Image *image)
 {
-  static Map<const Image *, uint64_t> map;
+  PixelToken t;
+  if (image == nullptr || !BKE_image_has_loaded_ibuf(image)) {
+    return t;
+  }
+  ImBuf *ib = BKE_image_acquire_ibuf(image, nullptr, nullptr);
+  if (ib) {
+    t.id = ib->full_update_changeset_id.load();
+    t.dirty = (ib->userflags & IB_BITMAPDIRTY) != 0;
+  }
+  BKE_image_release_ibuf(image, ib, nullptr);
+  return t;
+}
+
+static Vector<PixelToken> pixel_tokens(const Stack &stack)
+{
+  Vector<PixelToken> tokens;
+  for (const Layer &l : stack.layers) {
+    tokens.append(pixel_token(l.image));
+  }
+  return tokens;
+}
+
+/** Session signature of a stack: the persistent parameters plus layer image session ids. Only
+ * meaningful inside this session (see #forget_session_state). The pixel tokens are compared apart
+ * (#tokens_changed): a buffer that was not loaded when the flat was refreshed (a file just loaded)
+ * must be allowed to load without making the flat out of date. */
+static uint64_t runtime_signature(const Stack &stack)
+{
+  Hasher h;
+  for (const Layer &l : stack.layers) {
+    h.mix(l.image ? uint64_t(l.image->id.session_uid) : 0);
+    h.mix_layer_params(l);
+  }
+  return h.h;
+}
+
+/** Pixel tokens of the layers at the last whole flatten of each flat image (by session uid). */
+static Map<uint32_t, Vector<PixelToken>> &flatten_tokens()
+{
+  static Map<uint32_t, Vector<PixelToken>> map;
+  return map;
+}
+
+/** True when a layer buffer was replaced or edited since the tokens were recorded. A buffer that was
+ * not loaded then adopts its first loaded state, unless that already has edits (dirty). A buffer that is
+ * not loaded now cannot have changed. A buffer that turned dirty is a stroke or a script write. */
+static bool tokens_changed(const Stack &stack, Vector<PixelToken> &recorded)
+{
+  const Vector<PixelToken> now = pixel_tokens(stack);
+  if (recorded.size() != now.size()) {
+    return true;
+  }
+  for (const int64_t i : now.index_range()) {
+    const PixelToken &c = now[i];
+    PixelToken &o = recorded[i];
+    if (c.id == -1) {
+      continue;
+    }
+    if (o.id == -1) {
+      if (c.dirty) {
+        return true;
+      }
+      o = c;
+    }
+    else if (c.id != o.id || (c.dirty && !o.dirty)) {
+      return true;
+    }
+  }
+  return false;
+}
+
+/** Runtime signature of the stack at the last whole flatten of each flat image (by session uid). */
+static Map<uint32_t, uint64_t> &flatten_signatures()
+{
+  static Map<uint32_t, uint64_t> map;
+  return map;
+}
+
+/** Flats whose last refresh failed: session uid -> runtime signature of the failed state, so a
+ * failure is reported once per state and not at every save/render. */
+static Map<uint32_t, uint64_t> &reported_failures()
+{
+  static Map<uint32_t, uint64_t> map;
   return map;
 }
 
 bool eager_mode()
 {
+  /* TEMPORARY test aid, see the header. */
   static const bool eager = getenv("BFA_LAYERS_EAGER") != nullptr &&
                             getenv("BFA_LAYERS_EAGER")[0] == '1';
   return eager;
 }
 
+/** One visible layer prepared for blending. */
 struct Src {
   ImBuf *ibuf;
   Image *image;
@@ -396,9 +623,7 @@ struct Src {
   /* 8 bit sRGB layer in an sRGB stack: filtered in linear light, like the GPU path. */
   bool decode_srgb = false;
   int lw = 0, lh = 0;
-  /* Flat pixel position (continuous, centre of pixel x is x + 0.5) -> layer pixel position. The
-   * same placement as the GPU path (image_drawing_mode_layers.cc): lower left corner on the flat's
-   * origin, offset in flat pixels, scale and rotation about the layer centre. */
+  /* Flat pixel position (continuous, centre of pixel x is x + 0.5) -> layer pixel position. */
   double m[2][3] = {{1, 0, 0}, {0, 1, 0}};
 };
 
@@ -426,6 +651,10 @@ static const float *srgb_decode_table()
   return table;
 }
 
+/* Fills Src::m: the matrix from a flat pixel position to the layer pixel position, the INVERSE of
+ * the placement the GPU path applies to the layer (image_drawing_mode_layers.cc builds the matrix
+ * from flat uv to layer uv by the same chain: lower left corner on the flat's origin, offset in flat
+ * pixels, scale and rotation about the layer centre). */
 static void src_setup_transform(Src &s, const Layer &l, const ImBuf *fb, const bool srgb_stack)
 {
   s.lw = s.ibuf->x;
@@ -542,10 +771,185 @@ static bool sample_layer(
   return true;
 }
 
-/* CPU blend of the whole stack (or only \a rect_in, in flat pixels) into the flat's buffer, W3C
- * source-over on a premultiplied accumulator. Layers are placed exactly as the GPU path places them
- * (#src_setup_transform). Leaves the flat untouched and returns false when a visible layer cannot be
- * read. Does not tag the depsgraph or notify (callers do, once). */
+static void release_srcs(Vector<Src> &srcs)
+{
+  for (Src &s : srcs) {
+    BKE_image_release_ibuf(s.image, s.ibuf, nullptr);
+  }
+  srcs.clear();
+}
+
+/** Acquire and prepare the visible, non-reference layers of \a layers (bottom first). Returns
+ * false with \a r_error when one cannot be read, then \a r_srcs is empty. \a r_non_null counts the
+ * layers that have an image (other than the flat), visible or not. */
+static bool build_srcs(Image *flat,
+                       const ImBuf *fb,
+                       Span<Layer> layers,
+                       Vector<Src> &r_srcs,
+                       int &r_non_null,
+                       const char **r_error)
+{
+  const bool is_float = fb->float_data() != nullptr;
+  const bool srgb_stack = !is_float &&
+                          IMB_colormanagement_space_is_scene_linear_srgb(fb->byte_buffer.colorspace);
+  r_non_null = 0;
+  for (const Layer &l : layers) {
+    if (l.image == nullptr || l.image == flat) {
+      continue;
+    }
+    r_non_null++;
+    if (!l.visible || l.reference || l.opacity <= 0.0f) {
+      continue;
+    }
+    ImBuf *lb = BKE_image_acquire_ibuf(l.image, nullptr, nullptr);
+    /* A layer may differ in size (it is placed like the GPU path places it), it still has to have
+     * the same byte/float type as the flat image. */
+    if (lb == nullptr || lb->x < 1 || lb->y < 1 || lb->channels != 4 ||
+        (lb->float_data() != nullptr) != is_float ||
+        (lb->float_data() == nullptr && lb->byte_data() == nullptr))
+    {
+      BKE_image_release_ibuf(l.image, lb, nullptr);
+      release_srcs(r_srcs);
+      *r_error = "A visible layer cannot be read (byte/float type or buffer differs)";
+      return false;
+    }
+    Src s;
+    s.ibuf = lb;
+    s.image = l.image;
+    s.opacity = l.opacity;
+    s.mode = l.blend;
+    s.mix = composites_as_mix(l.blend);
+    src_setup_transform(s, l, fb, srgb_stack);
+    r_srcs.append(s);
+  }
+  return true;
+}
+
+/** THE blend code: W3C source-over of \a srcs (bottom first) on a premultiplied accumulator into
+ * the rectangle \a rect (flat pixels, inside \a dst) of \a dst. Used by #flatten and
+ * #merge_layers. \a dst may be the buffer of the first source (rows are accumulated before they
+ * are stored). Marks the region changed. */
+static void blend_srcs(ImBuf *dst, const Vector<Src> &srcs, const rcti &rect, const bool is_float)
+{
+  const int width = dst->x;
+  const int x0 = rect.xmin, x1 = rect.xmax;
+  const size_t n = size_t(x1 - x0);
+  uchar *dst_b = is_float ? nullptr : dst->byte_data_for_write();
+  float *dst_f = is_float ? dst->float_data_for_write() : nullptr;
+
+  threading::parallel_for(IndexRange(rect.ymin, BLI_rcti_size_y(&rect)), 4, [&](IndexRange yr) {
+    Array<float> acc(n * 4);
+    for (const int y : yr) {
+      std::fill(acc.begin(), acc.end(), 0.0f); /* Premultiplied accumulator. */
+      for (const Src &s : srcs) {
+        const size_t off = (size_t(y) * width + x0) * 4;
+        const float op = s.opacity;
+        const uchar *sb = (is_float || !s.direct) ? nullptr : s.ibuf->byte_data() + off;
+        const float *sf = (is_float && s.direct) ? s.ibuf->float_data() + off : nullptr;
+        for (size_t i = 0; i < n; i++) {
+          float ps[3], a_l, cs[3];
+          if (!s.direct) {
+            /* moved, scaled, rotated or other-size layer. */
+            if (!sample_layer(s, is_float, double(x0 + i) + 0.5, double(y) + 0.5, cs, a_l)) {
+              continue;
+            }
+            for (int c = 0; c < 3; c++) {
+              ps[c] = cs[c] * a_l * op;
+            }
+          }
+          else if (is_float) {
+            a_l = sf[i * 4 + 3];
+            if (a_l <= 0.0f) {
+              continue;
+            }
+            const float inv = 1.0f / a_l;
+            for (int c = 0; c < 3; c++) {
+              ps[c] = sf[i * 4 + c] * op;
+              cs[c] = sf[i * 4 + c] * inv;
+            }
+          }
+          else {
+            if (sb[i * 4 + 3] == 0) {
+              continue;
+            }
+            a_l = sb[i * 4 + 3] * (1.0f / 255.0f);
+            for (int c = 0; c < 3; c++) {
+              cs[c] = sb[i * 4 + c] * (1.0f / 255.0f);
+              ps[c] = cs[c] * a_l * op;
+            }
+          }
+          const float as = a_l * op;
+          if (as <= 0.0f) {
+            continue;
+          }
+          float *p = &acc[i * 4];
+          const float ab = p[3];
+          if (s.mix || ab <= 0.0f) {
+            for (int c = 0; c < 3; c++) {
+              p[c] = ps[c] + (1.0f - as) * p[c];
+            }
+          }
+          else {
+            const float invb = 1.0f / ab;
+            for (int c = 0; c < 3; c++) {
+              /* no clamp here, see blend_channel. */
+              const float B = blend_channel(s.mode, p[c] * invb, cs[c]);
+              p[c] = (1.0f - as) * p[c] + (1.0f - ab) * ps[c] + as * ab * B;
+            }
+          }
+          p[3] = as + ab - as * ab;
+        }
+      }
+      /* Store. */
+      const size_t off = (size_t(y) * width + x0) * 4;
+      if (is_float) {
+        memcpy(dst_f + off, acc.data(), n * 4 * sizeof(float));
+      }
+      else {
+        for (size_t i = 0; i < n; i++) {
+          const float *p = &acc[i * 4];
+          uchar *d = dst_b + off + i * 4;
+          if (p[3] <= 0.0f) {
+            d[0] = d[1] = d[2] = d[3] = 0;
+            continue;
+          }
+          const float inv = 1.0f / p[3];
+          for (int c = 0; c < 3; c++) {
+            d[c] = uchar(math::clamp(p[c] * inv, 0.0f, 1.0f) * 255.0f + 0.5f);
+          }
+          d[3] = uchar(math::clamp(p[3], 0.0f, 1.0f) * 255.0f + 0.5f);
+        }
+      }
+    }
+  });
+
+  IMB_partial_update_mark_region(dst, rect);
+  IMB_mark_dirty(dst);
+}
+
+/** Store the persistent signature of \a stack in the group (no undo, no tagging: it describes the
+ * packed pixels of the flat, which are not undoable state either). */
+static void store_signature(Image *flat, const Stack &stack)
+{
+  IDProperty *root = flat->id.properties ?
+                         IDP_GetPropertyFromGroup(flat->id.properties, "bfa_paint") :
+                         nullptr;
+  if (root == nullptr || root->type != IDP_GROUP) {
+    return;
+  }
+  IDP_ReplaceInGroup(root, IDP_NewString(persistent_signature(stack).c_str(), "signature"));
+}
+
+/** \} */
+
+/* -------------------------------------------------------------------- */
+/** \name Flatten
+ * \{ */
+
+/* CPU blend of the whole stack (or only \a rect_in, in flat pixels) into the flat's buffer.
+ * Layers are placed exactly as the GPU path places them (#src_setup_transform). Leaves the flat
+ * untouched and returns false when a visible layer cannot be read. Does not tag the depsgraph or
+ * notify (callers do, once). */
 bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
 {
   const char *dummy_err = nullptr;
@@ -564,43 +968,13 @@ bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
     return false;
   }
   const bool is_float = fb->float_data() != nullptr;
-  const bool srgb_stack = !is_float &&
-                          IMB_colormanagement_space_is_scene_linear_srgb(fb->byte_buffer.colorspace);
 
   /* Validate every visible, non-reference layer first: the flat is left untouched on failure. */
   Vector<Src> srcs;
   int non_null_layers = 0;
-  for (const Layer &l : stack.layers) {
-    if (l.image == nullptr || l.image == flat) {
-      continue;
-    }
-    non_null_layers++;
-    if (!l.visible || l.reference || l.opacity <= 0.0f) {
-      continue;
-    }
-    ImBuf *lb = BKE_image_acquire_ibuf(l.image, nullptr, nullptr);
-    /* a layer may differ in size (it is placed like the GPU path does),
-     * it still has to have the same byte/float type as the flat image. */
-    if (lb == nullptr || lb->x < 1 || lb->y < 1 || lb->channels != 4 ||
-        (lb->float_data() != nullptr) != is_float ||
-        (lb->float_data() == nullptr && lb->byte_data() == nullptr))
-    {
-      BKE_image_release_ibuf(l.image, lb, nullptr);
-      for (Src &s : srcs) {
-        BKE_image_release_ibuf(s.image, s.ibuf, nullptr);
-      }
-      BKE_image_release_ibuf(flat, fb, nullptr);
-      err = "A visible layer cannot be read (byte/float type or buffer differs)";
-      return false;
-    }
-    Src s;
-    s.ibuf = lb;
-    s.image = l.image;
-    s.opacity = l.opacity;
-    s.mode = l.blend;
-    s.mix = mode_is_mix(l.blend);
-    src_setup_transform(s, l, fb, srgb_stack);
-    srcs.append(s);
+  if (!build_srcs(flat, fb, stack.layers.as_span(), srcs, non_null_layers, &err)) {
+    BKE_image_release_ibuf(flat, fb, nullptr);
+    return false;
   }
   if (non_null_layers == 0) {
     BKE_image_release_ibuf(flat, fb, nullptr);
@@ -617,100 +991,7 @@ bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
     }
   }
   if (!BLI_rcti_is_empty(&rect)) {
-    const int width = fb->x;
-    const int x0 = rect.xmin, x1 = rect.xmax;
-    const size_t n = size_t(x1 - x0);
-    uchar *dst_b = is_float ? nullptr : fb->byte_data_for_write();
-    float *dst_f = is_float ? fb->float_data_for_write() : nullptr;
-
-    threading::parallel_for(IndexRange(rect.ymin, BLI_rcti_size_y(&rect)), 4, [&](IndexRange yr) {
-      Array<float> acc(n * 4);
-      for (const int y : yr) {
-        std::fill(acc.begin(), acc.end(), 0.0f); /* Premultiplied accumulator. */
-        for (const Src &s : srcs) {
-          const size_t off = (size_t(y) * width + x0) * 4;
-          const float op = s.opacity;
-          const uchar *sb = (is_float || !s.direct) ? nullptr : s.ibuf->byte_data() + off;
-          const float *sf = (is_float && s.direct) ? s.ibuf->float_data() + off : nullptr;
-          for (size_t i = 0; i < n; i++) {
-            float ps[3], a_l, cs[3];
-            if (!s.direct) {
-              /* moved, scaled, rotated or other-size layer. */
-              if (!sample_layer(s, is_float, double(x0 + i) + 0.5, double(y) + 0.5, cs, a_l)) {
-                continue;
-              }
-              for (int c = 0; c < 3; c++) {
-                ps[c] = cs[c] * a_l * op;
-              }
-            }
-            else if (is_float) {
-              a_l = sf[i * 4 + 3];
-              if (a_l <= 0.0f) {
-                continue;
-              }
-              const float inv = 1.0f / a_l;
-              for (int c = 0; c < 3; c++) {
-                ps[c] = sf[i * 4 + c] * op;
-                cs[c] = sf[i * 4 + c] * inv;
-              }
-            }
-            else {
-              if (sb[i * 4 + 3] == 0) {
-                continue;
-              }
-              a_l = sb[i * 4 + 3] * (1.0f / 255.0f);
-              for (int c = 0; c < 3; c++) {
-                cs[c] = sb[i * 4 + c] * (1.0f / 255.0f);
-                ps[c] = cs[c] * a_l * op;
-              }
-            }
-            const float as = a_l * op;
-            if (as <= 0.0f) {
-              continue;
-            }
-            float *p = &acc[i * 4];
-            const float ab = p[3];
-            if (s.mix || ab <= 0.0f) {
-              for (int c = 0; c < 3; c++) {
-                p[c] = ps[c] + (1.0f - as) * p[c];
-              }
-            }
-            else {
-              const float invb = 1.0f / ab;
-              for (int c = 0; c < 3; c++) {
-                /* no clamp here, see blend_channel. */
-                const float B = blend_channel(s.mode, p[c] * invb, cs[c]);
-                p[c] = (1.0f - as) * p[c] + (1.0f - ab) * ps[c] + as * ab * B;
-              }
-            }
-            p[3] = as + ab - as * ab;
-          }
-        }
-        /* Store. */
-        const size_t off = (size_t(y) * width + x0) * 4;
-        if (is_float) {
-          memcpy(dst_f + off, acc.data(), n * 4 * sizeof(float));
-        }
-        else {
-          for (size_t i = 0; i < n; i++) {
-            const float *p = &acc[i * 4];
-            uchar *d = dst_b + off + i * 4;
-            if (p[3] <= 0.0f) {
-              d[0] = d[1] = d[2] = d[3] = 0;
-              continue;
-            }
-            const float inv = 1.0f / p[3];
-            for (int c = 0; c < 3; c++) {
-              d[c] = uchar(math::clamp(p[c] * inv, 0.0f, 1.0f) * 255.0f + 0.5f);
-            }
-            d[3] = uchar(math::clamp(p[3], 0.0f, 1.0f) * 255.0f + 0.5f);
-          }
-        }
-      }
-    });
-
-    IMB_partial_update_mark_region(fb, rect);
-    IMB_mark_dirty(fb);
+    blend_srcs(fb, srcs, rect, is_float);
   }
   const bool whole = BLI_rcti_size_x(&rect) >= fb->x && BLI_rcti_size_y(&rect) >= fb->y;
   if (whole) {
@@ -718,19 +999,47 @@ bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
     fb->userflags |= FLATTENED_FLAG;
   }
 
-  for (Src &s : srcs) {
-    BKE_image_release_ibuf(s.image, s.ibuf, nullptr);
-  }
+  release_srcs(srcs);
   BKE_image_release_ibuf(flat, fb, nullptr);
 
-  /* a partial flatten (stroke end, undo of a stroke) refreshes only its
-   * rectangle. It must not turn an out of date flat into an up to date one, so the signature is
-   * only recorded by a whole image flatten, or kept when it already matched. */
+  /* A partial flatten (stroke end, undo of a stroke) refreshes only its rectangle. It must not turn
+   * an out of date flat into an up to date one, so the signatures are only recorded by a whole
+   * image flatten. */
   if (whole) {
-    flatten_signatures().add_overwrite(flat, stack_signature(stack));
+    flatten_signatures().add_overwrite(flat->id.session_uid, runtime_signature(stack));
+    flatten_tokens().add_overwrite(flat->id.session_uid, pixel_tokens(stack));
+    reported_failures().remove(flat->id.session_uid);
   }
 
   return true;
+}
+
+bool merge_layers(Image *flat, const Layer &low, const Layer &top, const char **r_error)
+{
+  *r_error = nullptr;
+  ImBuf *fb = BKE_image_acquire_ibuf(flat, nullptr, nullptr);
+  ImBuf *dst = BKE_image_acquire_ibuf(low.image, nullptr, nullptr);
+  bool ok = false;
+  if (fb == nullptr || dst == nullptr || fb->channels != 4 || dst->channels != 4 ||
+      (fb->float_data() == nullptr && fb->byte_data() == nullptr))
+  {
+    *r_error = "No pixels";
+  }
+  else {
+    const Layer pair[2] = {low, top};
+    Vector<Src> srcs;
+    int non_null = 0;
+    if (build_srcs(flat, fb, Span<Layer>(pair, 2), srcs, non_null, r_error)) {
+      rcti rect;
+      BLI_rcti_init(&rect, 0, dst->x, 0, dst->y);
+      blend_srcs(dst, srcs, rect, dst->float_data() != nullptr);
+      release_srcs(srcs);
+      ok = true;
+    }
+  }
+  BKE_image_release_ibuf(low.image, dst, nullptr);
+  BKE_image_release_ibuf(flat, fb, nullptr);
+  return ok;
 }
 
 /* Another stack may use the same layer image: re-blend those flats too (rectangle in layer pixels). */
@@ -749,8 +1058,8 @@ void flatten_users(Main *bmain, Image *layer, Image *exclude, const rcti *rect)
     }
     for (const Layer &l : stack.layers) {
       if (l.image == layer) {
-        /* the rectangle is in the layer's pixels. A user that moves,
-         * scales, rotates or resizes the layer needs the whole image. */
+        /* The rectangle is in the layer's pixels. A user that moves, scales, rotates or resizes
+         * the layer needs the whole image. */
         const bool plain = !l.has_transform() && layer_compatible(&flat, layer);
         flatten(&flat, plain ? rect : nullptr);
         DEG_id_tag_update(&flat.id, 0);
@@ -768,8 +1077,11 @@ bool is_out_of_date(Image *flat)
   if (flat == nullptr || flat->id.properties == nullptr || !stack_read(flat, stack)) {
     return false;
   }
-  const uint64_t *old_sig = flatten_signatures().lookup_ptr(flat);
-  if (old_sig == nullptr || *old_sig != stack_signature(stack)) {
+  const uint64_t *old_sig = flatten_signatures().lookup_ptr(flat->id.session_uid);
+  Vector<PixelToken> *tokens = flatten_tokens().lookup_ptr(flat->id.session_uid);
+  if (old_sig == nullptr || tokens == nullptr || *old_sig != runtime_signature(stack) ||
+      tokens_changed(stack, *tokens))
+  {
     return true;
   }
   /* The buffer must be the one the last flatten wrote (a regenerated buffer lacks the flag). */
@@ -782,12 +1094,13 @@ bool is_out_of_date(Image *flat)
 /* Forget the recorded signature: the next #is_out_of_date call says yes. */
 void mark_out_of_date(Image *flat)
 {
-  flatten_signatures().remove(flat);
+  flatten_signatures().remove(flat->id.session_uid);
+  flatten_tokens().remove(flat->id.session_uid);
 }
 
 /* The one place that actually refreshes stale flats. Called by the lazy timer, before save, render,
  * image save and pack. */
-int reflatten_all(Main *bmain)
+int reflatten_all(Main *bmain, ReportList *reports)
 {
   if (bmain == nullptr) {
     return 0;
@@ -797,21 +1110,98 @@ int reflatten_all(Main *bmain)
     if (flat.id.properties == nullptr || !is_out_of_date(&flat)) {
       continue;
     }
-    if (flatten(&flat, nullptr)) {
+    const char *err = nullptr;
+    if (flatten(&flat, nullptr, &err)) {
       DEG_id_tag_update(&flat.id, 0);
       n++;
+      continue;
+    }
+    /* Stays out of date (no signature recorded). Say so once per state of the stack. */
+    Stack stack;
+    if (!stack_read(&flat, stack)) {
+      continue;
+    }
+    const uint64_t sig = runtime_signature(stack);
+    const uint64_t *seen = reported_failures().lookup_ptr(flat.id.session_uid);
+    if (seen == nullptr || *seen != sig) {
+      reported_failures().add_overwrite(flat.id.session_uid, sig);
+      if (reports) {
+        BKE_reportf(reports,
+                    RPT_WARNING,
+                    "Layered image '%s' cannot be refreshed: %s",
+                    flat.id.name + 2,
+                    err ? err : "unknown error");
+      }
+      else {
+        fprintf(stderr,
+                "BFA paint layers: layered image '%s' cannot be refreshed: %s\n",
+                flat.id.name + 2,
+                err ? err : "unknown error");
+      }
     }
   }
   return n;
 }
 
-/* After a file load: trust the flats stored in the file (a file written through this code was
- * refreshed before saving), record their signatures and tag their buffers. Without this every load
- * would re-blend every layered picture. The map is keyed by pointer, so it is cleared first. */
+/** Pack \a im when saving it would lose its pixels: generated (no file) or packed but changed. */
+static void pack_for_save(Image *im)
+{
+  if (im == nullptr || !BKE_image_has_loaded_ibuf(im)) {
+    return;
+  }
+  const bool packed = BKE_image_has_packedfile(im);
+  if ((!packed && im->source != IMA_SRC_GENERATED) || (packed && !BKE_image_is_dirty(im))) {
+    return;
+  }
+  BKE_image_memorypack(im);
+}
+
+void pack_stack(Image *flat)
+{
+  Stack stack;
+  if (!stack_read(flat, stack)) {
+    return;
+  }
+  if (is_out_of_date(flat)) {
+    flatten(flat, nullptr);
+  }
+  pack_for_save(flat);
+  for (const Layer &l : stack.layers) {
+    if (l.image != flat) {
+      pack_for_save(l.image);
+    }
+  }
+  /* The signature says "the packed pixels of the flat belong to this stack". It is stored here, when
+   * the pixels are serialised, and not at every flatten: a flat that is flattened after it was packed
+   * and then written without a pack (no save hook, e.g. bpy.data.libraries.write) has no matching
+   * signature and is re-blended on load. A flat that could not be refreshed gets none. */
+  if (!is_out_of_date(flat)) {
+    store_signature(flat, stack);
+  }
+}
+
+void prepare_for_save(Main *bmain)
+{
+  if (bmain == nullptr) {
+    return;
+  }
+  for (Image &flat : bmain->images) {
+    if (flat.id.properties != nullptr) {
+      pack_stack(&flat);
+    }
+  }
+}
+
+/* After a file load. A flat picture is trusted when the signature stored with it matches its stack
+ * (so the pixels packed with it belong to this very stack) and its pixels come from the file (packed): its
+ * runtime signature is recorded and its buffer tagged, without it every load would re-blend every
+ * layered picture. Every other flat (no or different signature: written by a script, an older
+ * file, edited by vanilla Blender; or a generated picture, whose pixels are blank after a load) is
+ * re-blended at once. */
 void adopt_loaded_flats(Main *bmain)
 {
-  /* The map is keyed by pointer: forget everything of the previous file. */
-  flatten_signatures().clear();
+  /* The maps are keyed by session uids of the previous file. */
+  forget_session_state();
   if (bmain == nullptr) {
     return;
   }
@@ -820,46 +1210,89 @@ void adopt_loaded_flats(Main *bmain)
     if (flat.id.properties == nullptr || !stack_read(&flat, stack)) {
       continue;
     }
+    const bool trusted = !stack.signature.empty() &&
+                         stack.signature == persistent_signature(stack) &&
+                         BKE_image_has_packedfile(&flat);
+    if (!trusted) {
+      const char *err = nullptr;
+      if (!flatten(&flat, nullptr, &err)) {
+        fprintf(stderr,
+                "BFA paint layers: layered image '%s' cannot be refreshed after loading: %s\n",
+                flat.id.name + 2,
+                err ? err : "unknown error");
+      }
+      continue;
+    }
     ImBuf *fb = BKE_image_acquire_ibuf(&flat, nullptr, nullptr);
     if (fb) {
       fb->userflags |= FLATTENED_FLAG;
-      flatten_signatures().add_overwrite(&flat, stack_signature(stack));
+      flatten_signatures().add_overwrite(flat.id.session_uid, runtime_signature(stack));
+      flatten_tokens().add_overwrite(flat.id.session_uid, pixel_tokens(stack));
     }
     BKE_image_release_ibuf(&flat, fb, nullptr);
   }
 }
 
-static Map<Image *, rcti> &restored_map()
+/** Rectangle of each layer image that image undo restored since the last #flush_restored, by
+ * session uid of the layer image. */
+static Map<uint32_t, rcti> &restored_map()
 {
-  static Map<Image *, rcti> map;
+  static Map<uint32_t, rcti> map;
   return map;
+}
+
+void forget_session_state()
+{
+  flatten_signatures().clear();
+  flatten_tokens().clear();
+  reported_failures().clear();
+  restored_map().clear();
 }
 
 /* Image undo restored \a rect of \a image: remembered until #flush_restored. */
 void note_restored(Image *image, const rcti &rect)
 {
-  rcti &r = restored_map().lookup_or_add(image, rect);
+  rcti &r = restored_map().lookup_or_add(image->id.session_uid, rect);
   BLI_rcti_do_minmax_rcti(&r, &rect);
 }
 
 /* After an image undo step decoded: partial flatten of the users of every restored layer image. */
 void flush_restored(Main *bmain)
 {
-  Map<Image *, rcti> &map = restored_map();
-  /* Image pointers may be stale after a memfile undo, only look at ones still in bmain. */
-  for (auto item : map.items()) {
-    bool exists = false;
-    for (Image &im : bmain->images) {
-      if (&im == item.key) {
-        exists = true;
-        break;
-      }
-    }
-    if (exists) {
-      flatten_users(bmain, item.key, nullptr, &item.value);
+  Map<uint32_t, rcti> &map = restored_map();
+  if (map.is_empty()) {
+    return;
+  }
+  /* An Image may be gone after a memfile undo: only the ones still in bmain are looked up. */
+  for (Image &im : bmain->images) {
+    if (const rcti *r = map.lookup_ptr(im.id.session_uid)) {
+      flatten_users(bmain, &im, nullptr, r);
     }
   }
   map.clear();
+}
+
+void layer_image_edited(bContext *C, Image *layer)
+{
+  Main *bmain = CTX_data_main(C);
+  bool any = false;
+  for (Image &flat : bmain->images) {
+    Stack stack;
+    if (&flat == layer || flat.id.properties == nullptr || !stack_read(&flat, stack)) {
+      continue;
+    }
+    for (const Layer &l : stack.layers) {
+      if (l.image == layer) {
+        mark_out_of_date(&flat);
+        DEG_id_tag_update(&flat.id, 0);
+        any = true;
+        break;
+      }
+    }
+  }
+  if (any) {
+    request_lazy_refresh(C);
+  }
 }
 
 /** \} */
@@ -883,6 +1316,7 @@ void layer_region_painted(bContext *C, Image *flat, Image *layer, const rcti &re
   request_lazy_refresh(C);
 }
 
+/** Test operator: re-blend the named (or the editor's) layered image, whole or only a rectangle. */
 static wmOperatorStatus bfa_layers_flatten_exec(bContext *C, wmOperator *op)
 {
   Image *flat = nullptr;
@@ -924,9 +1358,11 @@ void IMAGE_OT_bfa_layers_flatten(wmOperatorType *ot)
 {
   ot->name = "Flatten Paint Layers";
   ot->idname = "IMAGE_OT_bfa_layers_flatten";
-  ot->description = "Spike: re-blend the bfa_paint layer stack into the flat image";
+  ot->description =
+      "Re-blend the layers of a layered image into its stored picture (the whole picture, or only "
+      "a rectangle). The picture refreshes itself when needed, this is a test and script aid";
   ot->exec = ed::image_layers::bfa_layers_flatten_exec;
-  ot->flag = OPTYPE_REGISTER;
+  ot->flag = OPTYPE_INTERNAL;
   RNA_def_string(ot->srna, "image", nullptr, MAX_ID_NAME, "Image", "Name of the flat image");
   RNA_def_int(ot->srna, "x", 0, 0, INT_MAX, "X", "", 0, INT_MAX);
   RNA_def_int(ot->srna, "y", 0, 0, INT_MAX, "Y", "", 0, INT_MAX);
