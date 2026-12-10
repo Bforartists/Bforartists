@@ -1356,7 +1356,7 @@ static ModifierData *modifier_replace_with_fluid(BlendDataReader *reader,
 static size_t modifier_struct_size(const ModifierType type)
 {
   switch (type) {
-    /* Deprecated modifier types without typeinfo, still needed for versioning. */
+    /* Deprecated modifier types without type-info, still needed for versioning. */
     case eModifierType_Fluidsim:
       return sizeof(FluidsimModifierData);
     case eModifierType_Smoke:
@@ -1510,7 +1510,7 @@ void BKE_modifier_blend_read_data(BlendDataReader *reader, ListBaseT<ModifierDat
           fmd->flow->mesh = nullptr;
           fmd->flow->verts_old = nullptr;
           fmd->flow->numverts = 0;
-          BLO_read_struct(reader, ParticleSystem, &fmd->flow->psys);
+          BLO_read_struct_multi_users(reader, ParticleSystem, &fmd->flow->psys);
 
           fmd->flow->flags &= ~FLUID_FLOW_NEEDS_UPDATE;
         }
@@ -1558,7 +1558,7 @@ void BKE_modifier_blend_read_data(BlendDataReader *reader, ListBaseT<ModifierDat
       }
       if (BLO_read_struct_nonnull(reader, DynamicPaintBrushSettings, &pmd->brush)) {
         pmd->brush->pmd = pmd;
-        BLO_read_struct(reader, ParticleSystem, &pmd->brush->psys);
+        BLO_read_struct_multi_users(reader, ParticleSystem, &pmd->brush->psys);
         BLO_read_struct(reader, ColorBand, &pmd->brush->paint_ramp);
         BLO_read_struct(reader, ColorBand, &pmd->brush->vel_ramp);
       }

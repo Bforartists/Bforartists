@@ -38,7 +38,7 @@
 using namespace mem_guarded::internal;
 
 /* Only for debugging:
- * store original buffer's name when doing MEM_dupalloc_void
+ * store original buffer's name when doing MEM_dupalloc
  * helpful to profile issues with non-freed "dup_alloc" buffers,
  * but this introduces some overhead to memory header and makes
  * things slower a bit, so better to keep disabled by default
@@ -331,7 +331,7 @@ void *MEM_guarded_dupallocN(const void *vmemh)
 
     if ((memh->flag & MEMHEAD_FLAG_NONTRIVIAL_DESTRUCTOR) != 0) {
       report_error_on_address(vmemh,
-                              "Attempt to use C-style MEM_dupalloc_void on a pointer created with "
+                              "Attempt to use MEM_dupalloc on a pointer created with "
                               "CPP-style MEM_new or new\n");
     }
 
@@ -446,6 +446,15 @@ void *MEM_guarded_mallocN(size_t len, const char *str)
   PRF_scope(blender::ProfileCategory::Core);
   MemHead *memh;
 
+  if (!MEM_size_fits_with_overhead(len, sizeof(MemHead) + sizeof(MemTail))) [[unlikely]] {
+    print_error("Malloc returns null due to integer overflow: len=" SIZET_FORMAT
+                " in %s, total " SIZET_FORMAT "\n",
+                SIZET_ARG(len),
+                str,
+                mem_in_use);
+    return nullptr;
+  }
+
 #ifdef WITH_MEM_VALGRIND
   const size_t len_unaligned = len;
 #endif
@@ -533,6 +542,17 @@ void *MEM_guarded_mallocN_aligned(size_t len,
    */
   size_t extra_padding = MEMHEAD_ALIGN_PADDING(alignment);
 
+  if (!MEM_size_fits_with_overhead(len, extra_padding + sizeof(MemHead) + sizeof(MemTail)))
+      [[unlikely]]
+  {
+    print_error("aligned_malloc returns null due to integer overflow: len=" SIZET_FORMAT
+                " in %s, total " SIZET_FORMAT "\n",
+                SIZET_ARG(len),
+                str,
+                mem_in_use);
+    return nullptr;
+  }
+
 #ifdef WITH_MEM_VALGRIND
   const size_t len_unaligned = len;
 #endif
@@ -584,6 +604,15 @@ void *MEM_guarded_callocN(size_t len, const char *str)
 {
   PRF_scope(blender::ProfileCategory::Core);
   MemHead *memh;
+
+  if (!MEM_size_fits_with_overhead(len, sizeof(MemHead) + sizeof(MemTail))) [[unlikely]] {
+    print_error("Calloc returns null due to integer overflow: len=" SIZET_FORMAT
+                " in %s, total " SIZET_FORMAT "\n",
+                SIZET_ARG(len),
+                str,
+                mem_in_use);
+    return nullptr;
+  }
 
   len = SIZET_ALIGN_4(len);
 

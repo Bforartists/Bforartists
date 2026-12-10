@@ -402,16 +402,19 @@ static std::string PAINT_OT_face_select_loop_get_descriptions(struct bContext * 
   const bool select = RNA_boolean_get(ptr, "select");
   const bool extend = RNA_boolean_get(ptr, "extend");
 
+  /* BFA - wrap the descriptions in TIP_() so they are translated, not only the fallback. */
   if (select && !extend) {
-    return "Select face loop under the cursor\nMouse Operator, please use the mouse";
+    return TIP_("Select face loop under the cursor\nMouse Operator, please use the mouse");
   }
   else if (select && extend) {
-    return "Select face loop under the cursor and add it to the current selection\nMouse "
-           "Operator, please use the mouse";
+    return TIP_(
+        "Select face loop under the cursor and add it to the current selection\nMouse "
+        "Operator, please use the mouse");
   }
   else if (!select && extend) {
-    return "Remove the face loop under the cursor from the selection\nMouse Operator, please use "
-           "the mouse";
+    return TIP_(
+        "Remove the face loop under the cursor from the selection\nMouse Operator, please use "
+        "the mouse");
   }
   return "";
 }

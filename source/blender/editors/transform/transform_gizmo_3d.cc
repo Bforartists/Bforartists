@@ -10,12 +10,12 @@
  * Used for 3D View
  */
 
-#include "BLI_array_utils_c.hh"
 #include "BLI_bounds.hh"
 #include "BLI_function_ref.hh"
 #include "BLI_listbase.hh"
 #include "BLI_math_geom_c.hh"
 #include "BLI_math_matrix_c.hh"
+#include "BLI_span.hh"
 
 #include "DNA_armature_types.h"
 #include "DNA_lattice_types.h"
@@ -785,8 +785,12 @@ static int gizmo_3d_foreach_selected(const bContext *C,
         run_points(deformation.positions, ".selection");
 
         if (curves.has_curve_with_type(CURVE_TYPE_BEZIER)) {
-          run_points(*curves.handle_positions_left(), ".selection_handle_left");
-          run_points(*curves.handle_positions_right(), ".selection_handle_right");
+          if (const std::optional<Span<float3>> handles = curves.handle_positions_left()) {
+            run_points(*handles, ".selection_handle_left");
+          }
+          if (const std::optional<Span<float3>> handles = curves.handle_positions_right()) {
+            run_points(*handles, ".selection_handle_right");
+          }
         }
       }
       FOREACH_EDIT_OBJECT_END();
@@ -857,8 +861,12 @@ static int gizmo_3d_foreach_selected(const bContext *C,
               run_points(deformation.positions, ".selection");
 
               if (curves.has_curve_with_type(CURVE_TYPE_BEZIER)) {
-                run_points(*curves.handle_positions_left(), ".selection_handle_left");
-                run_points(*curves.handle_positions_right(), ".selection_handle_right");
+                if (const std::optional<Span<float3>> handles = curves.handle_positions_left()) {
+                  run_points(*handles, ".selection_handle_left");
+                }
+                if (const std::optional<Span<float3>> handles = curves.handle_positions_right()) {
+                  run_points(*handles, ".selection_handle_right");
+                }
               }
             });
       }
@@ -957,8 +965,12 @@ static int gizmo_3d_foreach_selected(const bContext *C,
       run_points(deformation.positions, ".selection");
 
       if (curves.has_curve_with_type(CURVE_TYPE_BEZIER)) {
-        run_points(*curves.handle_positions_left(), ".selection_handle_left");
-        run_points(*curves.handle_positions_right(), ".selection_handle_right");
+        if (const std::optional<Span<float3>> handles = curves.handle_positions_left()) {
+          run_points(*handles, ".selection_handle_left");
+        }
+        if (const std::optional<Span<float3>> handles = curves.handle_positions_right()) {
+          run_points(*handles, ".selection_handle_right");
+        }
       }
     });
   }
@@ -1845,7 +1857,7 @@ static wmOperatorStatus gizmo_modal(bContext *C,
 
     if (op != nullptr) {
       GizmoGroup *ggd = static_cast<GizmoGroup *>(gzgroup->customdata);
-      const int axis_idx = BLI_array_findindex(ggd->gizmos, ARRAY_SIZE(ggd->gizmos), &widget);
+      const int axis_idx = Span(ggd->gizmos, ARRAY_SIZE(ggd->gizmos)).first_index_try(widget);
       const short axis_type = gizmo_get_axis_type(axis_idx);
 
       float twmat[4][4];
@@ -2536,7 +2548,7 @@ static void WIDGETGROUP_gizmo_invoke_prepare(const bContext *C,
                                              const wmEvent *event)
 {
   GizmoGroup *ggd = static_cast<GizmoGroup *>(gzgroup->customdata);
-  const int axis_idx = BLI_array_findindex(ggd->gizmos, ARRAY_SIZE(ggd->gizmos), &gz);
+  const int axis_idx = Span(ggd->gizmos, ARRAY_SIZE(ggd->gizmos)).first_index_try(gz);
 
   const float mval[2] = {float(event->mval[0]), float(event->mval[1])};
   gizmo_3d_draw_invoke(gzgroup, CTX_wm_region(C), axis_idx, mval);

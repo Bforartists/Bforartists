@@ -1828,6 +1828,7 @@ void RNA_def_nodes_geometry(BlenderRNA *brna)
   define("GeometryNode", "GeometryNodeForeachGeometryElementOutput", def_geo_foreach_geometry_element_output, ICON_FOR_EACH);
   define("GeometryNode", "GeometryNodeGeometryToInstance", nullptr, ICON_GEOMETRY_INSTANCE);
   define("GeometryNode", "GeometryNodeGetAttributeNames", nullptr, ICON_GET_ATTRIBUTE_NAMES); /*BFA - icon*/
+  define("GeometryNode", "GeometryNodeGetBoneNames", nullptr, ICON_NONE); /* BFA - WIP, needs icon */
   define("GeometryNode", "GeometryNodeGetGeometryBundle", nullptr, ICON_NODE_BUNDLE_GET);
   define("GeometryNode", "GeometryNodeGetGeometryComponent", nullptr, ICON_NODE_GETGEOMETRYCOMPONENT);
   define("GeometryNode", "GeometryNodeGetGridNames", nullptr, ICON_NODE_GET_GRID_NAMES); /*BFA - icon*/

@@ -155,7 +155,7 @@ static void node_declare(NodeDeclarationBuilder &b)
       .description("Adjusts the saturation of the glare");
   mix_panel.add_input<decl::Color>("Tint"_ustr)
       .default_value({1.0f, 1.0f, 1.0f, 1.0f})
-      .description("Tints the glare. Consider desaturating the glare to more accurate tinting");
+      .description("Tints the glare. Consider desaturating the glare for more accurate tinting");
 
   PanelDeclarationBuilder &glare_panel = b.add_panel("Glare"_ustr);
   glare_panel.add_input<decl::Float>("Size"_ustr)
@@ -2837,8 +2837,10 @@ static void node_register()
   ntype.initfunc = node_init;
   ntype.labelfunc = node_update_glare_label;
   ntype.gather_link_search_ops = gather_link_searches;
-  bke::node_type_storage(
-      ntype, "NodeGlare", node_free_standard_storage, node_copy_standard_storage);
+  bke::node_type_storage(ntype,
+                         "NodeGlare",
+                         node_free_standard_storage<NodeGlare>,
+                         node_copy_standard_storage<NodeGlare>);
   ntype.get_compositor_operation = get_compositor_operation;
 
   bke::node_register_type(ntype);

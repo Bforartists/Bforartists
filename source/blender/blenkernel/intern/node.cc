@@ -1049,7 +1049,7 @@ static void write_legacy_properties(bNodeTree &ntree, Map<ID **, ID *> &r_ids_to
 
 /* The NodeImageLayer storage for the output sockets were removed, so they need to be allocated
  * again and their pass name set to the identifier. Those need to be freed again after writing by
- * calling free_legacy_socket_storage. */
+ * calling #node_free_legacy_socket_storage. */
 static void initialize_legacy_socket_storage(bNode &node)
 {
   if (ELEM(node.type_legacy, CMP_NODE_R_LAYERS, CMP_NODE_IMAGE)) {
@@ -1062,19 +1062,6 @@ static void initialize_legacy_socket_storage(bNode &node)
       }
       else {
         STRNCPY_UTF8(storage->pass_name, output.identifier);
-      }
-    }
-  }
-}
-
-/* See initialize_legacy_socket_storage. */
-static void free_legacy_socket_storage(bNode &node)
-{
-  if (ELEM(node.type_legacy, CMP_NODE_R_LAYERS, CMP_NODE_IMAGE)) {
-    for (bNodeSocket &output : node.outputs) {
-      if (output.storage) {
-        MEM_delete(static_cast<NodeImageLayer *>(output.storage));
-        output.storage = nullptr;
       }
     }
   }
@@ -1155,6 +1142,18 @@ static void pixel_subtype_forward_compat(BlendWriter *writer, const bNodeSocket 
 }
 
 }  // namespace forward_compat
+
+void node_free_legacy_socket_storage(bNode &node)
+{
+  if (ELEM(node.type_legacy, CMP_NODE_R_LAYERS, CMP_NODE_IMAGE)) {
+    for (bNodeSocket &output : node.outputs) {
+      if (output.storage) {
+        MEM_delete(static_cast<NodeImageLayer *>(output.storage));
+        output.storage = nullptr;
+      }
+    }
+  }
+}
 
 static void write_node_socket_default_value(BlendWriter *writer, const bNodeSocket *sock)
 {
@@ -1440,7 +1439,7 @@ void node_tree_blend_write(BlendWriter *writer, bNodeTree *ntree)
    * same ID. */
   if (!writer->is_undo()) {
     for (bNode *node : ntree->all_nodes()) {
-      forward_compat::free_legacy_socket_storage(*node);
+      node_free_legacy_socket_storage(*node);
     }
     for (const auto &item : ids_to_restore.items()) {
       *item.key = item.value;
@@ -1959,7 +1958,7 @@ static void direct_link_node_socket(BlendDataReader *reader, const bNode *node, 
   BLO_read_struct(reader, IDProperty, &sock->prop);
   IDP_BlendDataRead(reader, &sock->prop);
 
-  BLO_read_struct(reader, bNodeLink, &sock->link);
+  BLO_read_struct_multi_users(reader, bNodeLink, &sock->link);
   sock->typeinfo = nullptr;
 
   direct_link_node_socket_storage(reader, node, sock);
@@ -2143,7 +2142,7 @@ void node_tree_blend_read_data(BlendDataReader *reader, bNodeTree *ntree)
 
   /* and we connect the rest */
   for (bNode &node : ntree->nodes) {
-    BLO_read_struct(reader, bNode, &node.parent);
+    BLO_read_struct_multi_users(reader, bNode, &node.parent);
 
     for (bNodeSocket &sock : node.inputs.items_mutable()) {
       direct_link_node_socket(reader, &node, &sock);
@@ -2166,10 +2165,10 @@ void node_tree_blend_read_data(BlendDataReader *reader, bNodeTree *ntree)
   ntree->tree_interface.read_data(reader);
 
   for (bNodeLink &link : ntree->links) {
-    BLO_read_struct(reader, bNode, &link.fromnode);
-    BLO_read_struct(reader, bNode, &link.tonode);
-    BLO_read_struct(reader, bNodeSocket, &link.fromsock);
-    BLO_read_struct(reader, bNodeSocket, &link.tosock);
+    BLO_read_struct_multi_users(reader, bNode, &link.fromnode);
+    BLO_read_struct_multi_users(reader, bNode, &link.tonode);
+    BLO_read_struct_multi_users(reader, bNodeSocket, &link.fromsock);
+    BLO_read_struct_multi_users(reader, bNodeSocket, &link.tosock);
   }
 
   for (bNode &node : ntree->nodes) {
@@ -2530,6 +2529,7 @@ IDTypeInfo IDType_ID_NT = {
     .init_data = bke::ntree_init_data,
     .copy_data = bke::ntree_copy_data,
     .free_data = bke::ntree_free_data,
+    .sanitize_data = nullptr,
     .make_local = nullptr,
     .foreach_id = bke::node_foreach_id,
     .foreach_cache = nullptr,

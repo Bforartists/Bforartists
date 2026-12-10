@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2026-08-25 20:13+0000\n"
 "Last-Translator: \"Mattis V.\" <mattis@users.noreply.translate.blender.org>\n"
 "Language-Team: German <https://translate.blender.org/projects/blender-ui/ui/de/>\n"
@@ -14799,6 +14799,7 @@ msgid "Display As"
 msgstr "Anzeigen als"
 
 
+# BFA - reworded, Blender: "How to display object in viewport"
 msgid "How to display object in the viewport (has no effect in Rendered shading)"
 msgstr "Wie die Masche im Ansichtsfenster angezeigt werden soll"
 
@@ -19331,12 +19332,32 @@ msgid "Material slot name"
 msgstr "Materialsteckplatzname"
 
 
+msgid "Metaball"
+msgstr "Metaball"
+
+
+msgid "Instances"
+msgstr "Instanzen"
+
+
+msgid "Show/Hide"
+msgstr "Zeigen/Verbergen"
+
+
+msgid "Read"
+msgstr "Lesen"
+
+
+msgid "Sample"
+msgstr "Beispiel"
+
+
+msgid "Names"
+msgstr "Namen"
+
+
 msgid "Write"
 msgstr "Schreiben"
-
-
-msgid "Merge"
-msgstr "Zusammenführen"
 
 
 msgid "Primitives"
@@ -19347,24 +19368,12 @@ msgid "Import"
 msgstr "Importieren"
 
 
-msgid "Show/Hide"
-msgstr "Zeigen/Verbergen"
-
-
 msgid "Clean Up"
 msgstr "Aufräumen"
 
 
-msgid "Special Characters"
-msgstr "Sonderzeichen"
-
-
-msgid "Kerning"
-msgstr "Kerning"
-
-
-msgid "Metaball"
-msgstr "Metaball"
+msgid "Stroke"
+msgstr "Pinselstrich"
 
 
 msgid "Math"
@@ -19373,22 +19382,6 @@ msgstr "Mathe"
 
 msgid "UV"
 msgstr "UV"
-
-
-msgid "Read"
-msgstr "Lesen"
-
-
-msgid "Names"
-msgstr "Namen"
-
-
-msgid "Sample"
-msgstr "Beispiel"
-
-
-msgid "Stroke"
-msgstr "Pinselstrich"
 
 
 msgid "Pivot Point"
@@ -19409,14 +19402,6 @@ msgstr "Maskenbearbeitung"
 
 msgid "Vertex Group Locks"
 msgstr "Punktgruppen sperren"
-
-
-msgid "Linked"
-msgstr "Verknüpft"
-
-
-msgid "Layout"
-msgstr "Layout"
 
 
 msgid "Mirror"
@@ -19459,24 +19444,32 @@ msgid "Select All by Trait"
 msgstr "Alles nach Merkmal auswählen"
 
 
-msgid "Keying"
-msgstr "Schlüsselbilder"
-
-
 msgid "Select Linked"
 msgstr "Verknüpfte auswählen"
-
-
-msgid "Tracking"
-msgstr "Verfolgen"
 
 
 msgid "Select Loops"
 msgstr "Schleifen auswählen"
 
 
+msgid "Linked"
+msgstr "Verknüpft"
+
+
+msgid "Layout"
+msgstr "Layout"
+
+
 msgid "Assign Material"
 msgstr "Material zuweisen"
+
+
+msgid "Keying"
+msgstr "Schlüsselbilder"
+
+
+msgid "Tracking"
+msgstr "Verfolgen"
 
 
 msgid "Light"
@@ -19559,8 +19552,16 @@ msgid "Face Data"
 msgstr "Flächendaten"
 
 
-msgid "Instances"
-msgstr "Instanzen"
+msgid "Merge"
+msgstr "Zusammenführen"
+
+
+msgid "Special Characters"
+msgstr "Sonderzeichen"
+
+
+msgid "Kerning"
+msgstr "Kerning"
 
 
 msgid "Assets"
@@ -34436,6 +34437,10 @@ msgid "New Collection"
 msgstr "Neue Sammlung"
 
 
+msgid "Rename"
+msgstr "Umbenennen"
+
+
 msgctxt "Operator"
 msgid "Deselect Objects"
 msgstr "Objekte abwählen"
@@ -34575,10 +34580,6 @@ msgstr "Unechten Benutzer hinzufügen"
 
 msgid "Clear Fake User"
 msgstr "Unechten Benutzer löschen"
-
-
-msgid "Rename"
-msgstr "Umbenennen"
 
 
 msgctxt "Operator"
@@ -38564,6 +38565,30 @@ msgid "Allow .blend file to execute scripts automatically, default available fro
 msgstr "Automatische Ausführung von Skripten in .blend-Datei erlauben, Standard verfügbar in Systemeinstellungen"
 
 
+msgid "Positive X axis"
+msgstr "Positive X Achse"
+
+
+msgid "Positive Y axis"
+msgstr "Positive Y Achse"
+
+
+msgid "Positive Z axis"
+msgstr "Positive ZAchse"
+
+
+msgid "Negative X axis"
+msgstr "Negative X Achse"
+
+
+msgid "Negative Y axis"
+msgstr "Negative Y Achse"
+
+
+msgid "Negative Z axis"
+msgstr "Negative Z Achse"
+
+
 msgctxt "Operator"
 msgid "Export to PDF"
 msgstr "Export zu PDF"
@@ -38629,30 +38654,6 @@ msgstr "Materialien exportieren"
 
 msgid "Export UVs"
 msgstr "UVs exportieren"
-
-
-msgid "Positive X axis"
-msgstr "Positive X Achse"
-
-
-msgid "Positive Y axis"
-msgstr "Positive Y Achse"
-
-
-msgid "Positive Z axis"
-msgstr "Positive ZAchse"
-
-
-msgid "Negative X axis"
-msgstr "Negative X Achse"
-
-
-msgid "Negative Y axis"
-msgstr "Negative Y Achse"
-
-
-msgid "Negative Z axis"
-msgstr "Negative Z Achse"
 
 
 msgid "Import OBJ groups as vertex groups"
@@ -46296,6 +46297,10 @@ msgid "Color balance modifier for sequence strip"
 msgstr "Farbbalance-Modifikator für Sequenzstreifen"
 
 
+msgid "Release"
+msgstr "Loslassen"
+
+
 msgid "RGB curves modifier for sequence strip"
 msgstr "RGB-Kurven-Modifikator für Sequenzstreifen"
 
@@ -48275,10 +48280,6 @@ msgstr "Haptische Dauer"
 
 msgid "Press"
 msgstr "Drücken"
-
-
-msgid "Release"
-msgstr "Loslassen"
 
 
 msgid "Operator Mode"
@@ -51085,8 +51086,8 @@ msgstr "Interpolationsmodus"
 
 
 msgctxt "Operator"
-msgid "Easing Mode"
-msgstr "Lockerungsmodus"
+msgid "Easing Type"
+msgstr "Lockerungstyp"
 
 
 msgid "Grease Pencil Objects"
@@ -51210,11 +51211,6 @@ msgid "Folders"
 msgstr "Ordner"
 
 
-msgctxt "Operator"
-msgid "Cleanup"
-msgstr "Aufräumen"
-
-
 msgid "Source List"
 msgstr "Quellliste"
 
@@ -51314,11 +51310,6 @@ msgstr "Asset Katalog:"
 
 msgid "Simple Name"
 msgstr "Einfacher Name"
-
-
-msgctxt "Operator"
-msgid "Easing Type"
-msgstr "Lockerungstyp"
 
 
 msgctxt "Operator"
@@ -51552,11 +51543,6 @@ msgstr "Vertikal Aufteilung"
 msgctxt "Operator"
 msgid "Sound"
 msgstr "Klang"
-
-
-msgctxt "Operator"
-msgid "Rename..."
-msgstr "Umbenennen..."
 
 
 msgctxt "Operator"
@@ -51816,6 +51802,11 @@ msgstr "Interaktiver Spiegel"
 msgctxt "Operator"
 msgid "Swap Data"
 msgstr "Tauschdaten"
+
+
+msgctxt "Operator"
+msgid "Rename..."
+msgstr "Umbenennen..."
 
 
 msgid "Raw"
@@ -53473,16 +53464,6 @@ msgstr "Scharfe Ecke"
 
 
 msgctxt "Operator"
-msgid "Delete Segment"
-msgstr "Segment löschen"
-
-
-msgctxt "Operator"
-msgid "Delete Point"
-msgstr "Punkt löschen"
-
-
-msgctxt "Operator"
 msgid "Previous Character"
 msgstr "Vorheriger Buchstabe"
 
@@ -53626,11 +53607,6 @@ msgstr "Kanten löschen"
 
 
 msgctxt "Operator"
-msgid "Bridge Faces"
-msgstr "Oberflächen überbrücken"
-
-
-msgctxt "Operator"
 msgid "Delete Faces"
 msgstr "Oberfläche löschen"
 
@@ -53687,11 +53663,6 @@ msgstr "Objektlage"
 msgctxt "Operator"
 msgid "Scale Radius"
 msgstr "Radius skalieren"
-
-
-msgctxt "Operator"
-msgid "DOF Distance (Pick)"
-msgstr "Flieh-Distanz (auswählen)"
 
 
 msgctxt "Operator"
@@ -55582,6 +55553,10 @@ msgid "Constructive modifier cannot be applied to multi-res data in sculpt mode"
 msgstr "Konstruktive Modifikatoren können nicht auf Mehrfach-Auflösungsdaten im Skulpturmodus angewandt werden"
 
 
+msgid "No frames to bake"
+msgstr "Keine Einzelbilder zum Backen"
+
+
 msgid "Modifier '%s' not in object '%s'"
 msgstr "Modifikator '%s' nicht in Objekt '%s'"
 
@@ -55684,10 +55659,6 @@ msgstr "Eckgruppe ist gesperrt"
 
 msgid "No active editable object"
 msgstr "Kein aktives editierbares Objekt"
-
-
-msgid "No frames to bake"
-msgstr "Keine Einzelbilder zum Backen"
 
 
 msgid "Bake failed: no Dynamic Paint modifier found"
@@ -57950,16 +57921,20 @@ msgid "Random Roughness"
 msgstr "Zufällige Rauheit"
 
 
+msgid "Transmission Depth"
+msgstr "Transmissionstiefe"
+
+
+msgid "Emission Color"
+msgstr "Emissionsfarbe"
+
+
 msgid "Subsurface IOR"
 msgstr "Oberfläche IOR"
 
 
 msgid "Anisotropic Rotation"
 msgstr "Anisotropische Rotation"
-
-
-msgid "Emission Color"
-msgstr "Emissionsfarbe"
 
 
 msgid "View Vector"
@@ -58064,10 +58039,6 @@ msgstr "Glanztiefe"
 
 msgid "Transparent Depth"
 msgstr "Transparenztiefe"
-
-
-msgid "Transmission Depth"
-msgstr "Transmissionstiefe"
 
 
 msgid "From Min"
@@ -74217,6 +74188,133 @@ msgstr "Keine Bereiche"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}: {:d}"
+
+# BFA - reworded, Blender: "Pick DOF Distance"
+msgctxt "Operator"
+msgid "DOF Distance (Pick)"
+msgstr "Flieh-Distanz (auswählen)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_view3d.py
+msgctxt "Operator"
+msgid "Delete Segment"
+msgstr "Segment löschen"
+
+# BFA - reworded, Blender: "Evaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgid "Console Autocomplete\nEvaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgstr "Namensraum bis zum Cursor auswerten und eine Liste von Optionen ausgeben oder den Namen vervollständigen, wenn es nur einen gibt"
+
+# BFA - reworded, Blender: "Print a message when the terminal initializes"
+msgid "Console Banner\nPrint a message when the terminal initializes"
+msgstr "Meldung ausgeben, wenn sich die Konsole initialisiert"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr "Aktuelle Sprache für diese Konsole festlegen"
+
+# BFA - reworded, Blender: "Edit image in an external application"
+msgid "Image Edit Externally\nEdit image in an external application"
+msgstr "Bild in einem externen Programm bearbeiten"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "Gerenderte Einzelbilder/Filme mit einem externen Programm abspielen"
+
+# BFA - reworded, Blender: "Enable F-Curve modifiers"
+msgid "Enable F-Curve modifiers\nEnables or disables existing F-Curve modifiers"
+msgstr "Aktiviere F-Kurven Modifikator"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "Ausgewählte Objekte an aktives Objekt anschließen"
+
+# BFA - reworded, Blender: "Hide unselected rather than selected curves"
+msgid "Unselected\nHide unselected rather than selected curves"
+msgstr "Nicht ausgewählte statt ausgewählte Kurven ausblenden"
+
+# BFA - reworded, Blender: "Color strength for new strokes (affect alpha factor of color)"
+msgid "Color strength for new strokes (affect alpha factor of color)\nHotkey in the default keymap: C"
+msgstr "Farbstärke für neue Striche (Beeinflusst den Alphafaktors der Farbe)"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "Wie stark der Effekt des Pinsels beim Anwenden ist"
+
+# BFA - reworded, Blender: "Weight to assign in vertex groups"
+msgid "Weight to assign in vertex groups\nHotkey in default keymap: V"
+msgstr "Gewicht in Knotengruppen bestimmen"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "Pinselradius in Pixeln"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "Pinselstärke"
+
+# BFA - reworded, Blender: "Show material color"
+msgid "Show material color\nExclusive to Eevee and Cycles, not Workspace"
+msgstr "Materialfarbe anzeigen"
+
+# BFA - reworded, Blender: "Display faces over the image"
+msgid "Display faces over the image\nDoes not work when Display Stretch is active"
+msgstr "Zeigt Flächen über dem Bild an"
+
+# BFA - reworded, Blender: "Number of subdivisions between grid lines"
+msgid "Number of subdivisions between grid lines\nJust active with a Unit System of None"
+msgstr "Anzahl der Unterteilungen zwischen den Rasterlinien"
+
+# BFA - reworded, Blender: "Refine tangential coefficients of distortion model during camera solving"
+msgid "Refine tangential coefficients of distortion model during camera solving\nActivates with camera lens distortion model Brown\nSee sidebar > Track > Camera > Lens Distortion "
+msgstr "Verfeinern Sie tangentiale Koeffizienten des Verzerrungsmodells während der Kameralösung"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Extrude region together along the average normal"
+msgid "Extrude Region\nExtrude region together along the average normal\nHotkey Only Tool! Please use the hotkey to use this tool"
+msgstr "Region extrudieren\nRegion gemeinsam entlang der durchschnittlichen Normalen extrudieren\nNur per Tastenkürzel! Bitte das Tastenkürzel verwenden, um dieses Werkzeug zu benutzen"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Select face loop under the cursor"
+msgid "Select face loop under the cursor\nMouse Operator, please use the mouse"
+msgstr "Flächenschleife unter dem Cursor auswählen\nMaus-Operator, bitte die Maus verwenden"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set 2D cursor location"
+msgid "Set 2D cursor location\nHotkey only Tool. Please use the hotkey in the 2D View"
+msgstr "Position des 2D-Cursors festlegen\nNur per Tastenkürzel. Bitte das Tastenkürzel in der 2D Ansicht verwenden"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set the location of the 3D cursor"
+msgid "Set the location of the 3D cursor\nHotkey Only Tool. Please use the hotkey in the 3D View"
+msgstr "Position des 3D-Cursors festlegen\nNur per Tastenkürzel. Bitte das Tastenkürzel in der 3D Ansicht verwenden"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set 2D cursor location"
+msgid "Set 2D cursor location\nHotkey Only Tool. Please use the hotkey in the 2D View"
+msgstr "Position des 2D-Cursors festlegen\nNur per Tastenkürzel. Bitte das Tastenkürzel in der 2D Ansicht verwenden"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Affect only vertices connected to the active vertex under the brush"
+msgid "Affect only vertices connected to the active vertex under the brush \nGlobal Auto Masking from Header will override brush settings"
+msgstr "Nur Vertices beeinflussen, die mit dem aktiven Vertex unter dem Pinsel verbunden sind\nGlobale Automaskierung aus der Kopfleiste überschreibt die Pinseleinstellungen"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Do not affect vertices on peaks, based on the surface curvature"
+msgid "Do not affect vertices on peaks, based on the surface curvature \nGlobal Auto Masking from Header will override brush settings"
+msgstr "Vertices auf Spitzen nicht beeinflussen, basierend auf der Oberflächenkrümmung\nGlobale Automaskierung aus der Kopfleiste überschreibt die Pinseleinstellungen"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Do not affect vertices within crevices, based on the surface curvature"
+msgid "Do not affect vertices within crevices, based on the surface curvature \nGlobal Auto Masking from Header will override brush settings"
+msgstr "Vertices in Vertiefungen nicht beeinflussen, basierend auf der Oberflächenkrümmung\nGlobale Automaskierung aus der Kopfleiste überschreibt die Pinseleinstellungen"
+
+# BFA - machine translated, please review
+msgid "Remove \nShift + Click to set users to zero, data will then not be saved\nTo delete the file completely make sure it has no Fake User assigned\nThen either restart Bforartists, or Purge the file"
+msgstr "Entfernen\nUmschalt + Klick setzt die Benutzer auf null, die Daten werden dann nicht gespeichert\nUm die Datei vollständig zu löschen, sicherstellen, dass kein unechter Benutzer zugewiesen ist\nDanach entweder Bforartists neu starten oder die Datei bereinigen"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "Aufräumen"
 
 # BFA - machine translated, please review
 msgid "Tear Off Panel"

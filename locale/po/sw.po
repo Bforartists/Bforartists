@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2026-09-15 16:12+0000\n"
 "Last-Translator: Isaac Gicheha <shwaky3@gmail.com>\n"
 "Language-Team: Swahili <https://translate.blender.org/projects/blender-ui/ui/sw/>\n"
@@ -10947,10 +10947,6 @@ msgid "True if the curve contributes no animation due to lack of keyframes or us
 msgstr "Ni kweli ikiwa curve haichangii uhuishaji kwa sababu ya ukosefu wa fremu muhimu au virekebishaji muhimu, na inapaswa kufutwa."
 
 
-msgid "False when F-Curve could not be evaluated in past, so should be skipped when evaluating"
-msgstr "Si kweli wakati F-Curve haikuweza kutathminiwa hapo awali, kwa hivyo inafaa kurukwa wakati wa kutathmini"
-
-
 msgid "Keyframes"
 msgstr "Fremu muhimu"
 
@@ -21161,6 +21157,7 @@ msgid "Display As"
 msgstr "Onyesha Kama"
 
 
+# BFA - reworded, Blender: "How to display object in viewport"
 msgid "How to display object in the viewport (has no effect in Rendered shading)"
 msgstr "Jinsi ya kuonyesha kitu kwenye kituo cha kutazama"
 
@@ -23547,6 +23544,10 @@ msgstr "Sampuli ya faili ya sauti inayotumiwa na kizuizi hiki cha data cha Sauti
 
 msgid "Sample rate of the audio in Hz"
 msgstr "Kiwango cha sampuli ya sauti katika Hz"
+
+
+msgid "Track Index"
+msgstr "Kielezo cha Wimbo"
 
 
 msgid "Caching"
@@ -28285,44 +28286,16 @@ msgid "Editor menu containing buttons"
 msgstr "Menyu ya mhariri iliyo na vitufe"
 
 
-msgid "Write"
-msgstr "Andika"
-
-
-msgid "Merge"
-msgstr "Unganisha"
-
-
-msgid "Primitives"
-msgstr "Watu wa kwanza"
-
-
-msgid "Import"
-msgstr "Ingiza"
-
-
-msgid "Show/Hide"
-msgstr "Onyesha/Ficha"
-
-
-msgid "Clean Up"
-msgstr "Safisha"
-
-
-msgid "Utilities"
-msgstr "Huduma"
-
-
-msgid "Deprecated"
-msgstr "Imeacha kutumika"
-
-
 msgid "Metaball"
 msgstr "Mpira wa miguu"
 
 
-msgid "Math"
-msgstr "Hisabati"
+msgid "Instances"
+msgstr "Matukio"
+
+
+msgid "Show/Hide"
+msgstr "Onyesha/Ficha"
 
 
 msgid "Read"
@@ -28333,8 +28306,36 @@ msgid "Sample"
 msgstr "Mfano"
 
 
+msgid "Write"
+msgstr "Andika"
+
+
+msgid "Primitives"
+msgstr "Watu wa kwanza"
+
+
+msgid "Import"
+msgstr "Ingiza"
+
+
+msgid "Clean Up"
+msgstr "Safisha"
+
+
 msgid "Stroke"
 msgstr "Kiharusi"
+
+
+msgid "Utilities"
+msgstr "Huduma"
+
+
+msgid "Deprecated"
+msgstr "Imeacha kutumika"
+
+
+msgid "Math"
+msgstr "Hisabati"
 
 
 msgid "Pivot Point"
@@ -28345,14 +28346,6 @@ msgid "Snap"
 msgstr "Picha"
 
 
-msgid "Linked"
-msgstr "Imeunganishwa"
-
-
-msgid "Layout"
-msgstr "Mpangilio"
-
-
 msgid "Mirror"
 msgstr "Kioo"
 
@@ -28361,16 +28354,24 @@ msgid "Navigation"
 msgstr "Urambazaji"
 
 
+msgid "Select Linked"
+msgstr "Chagua Imeunganishwa"
+
+
+msgid "Linked"
+msgstr "Imeunganishwa"
+
+
+msgid "Layout"
+msgstr "Mpangilio"
+
+
 msgid "Adjust"
 msgstr "Rekebisha"
 
 
 msgid "Keying"
 msgstr "Kuweka"
-
-
-msgid "Select Linked"
-msgstr "Chagua Imeunganishwa"
 
 
 msgid "Tracking"
@@ -28397,8 +28398,8 @@ msgid "Bone Collections"
 msgstr "Mikusanyo ya Mifupa"
 
 
-msgid "Instances"
-msgstr "Matukio"
+msgid "Merge"
+msgstr "Unganisha"
 
 
 msgid "Keyframe Insert Pie"
@@ -57172,10 +57173,6 @@ msgid "Push action down onto the top of the NLA stack as a new strip"
 msgstr "Shinikiza kitendo chini juu ya safu ya NLA kama ukanda mpya"
 
 
-msgid "Track Index"
-msgstr "Kielezo cha Wimbo"
-
-
 msgid "Index of NLA action track to perform pushdown operation on"
 msgstr "Faharasa ya wimbo wa hatua wa NLA wa kutekeleza operesheni ya kusukuma chini"
 
@@ -61577,8 +61574,8 @@ msgid "Nested"
 msgstr "Kiota"
 
 
-msgid "Add as child of selected collection"
-msgstr "Ongeza kama mtoto wa mkusanyiko uliochaguliwa"
+msgid "Rename"
+msgstr "Badilisha jina"
 
 
 msgctxt "Operator"
@@ -61764,10 +61761,6 @@ msgstr "Hakikisha kizuizi cha data kinahifadhiwa hata kama hakitumiki (k.m. kwa 
 
 msgid "Clear Fake User"
 msgstr "Futa Mtumiaji Bandia"
-
-
-msgid "Rename"
-msgstr "Badilisha jina"
 
 
 msgctxt "Operator"
@@ -70422,6 +70415,30 @@ msgid "Operator that allows file handlers to receive file drops"
 msgstr "Opereta ambayo inaruhusu vidhibiti vya faili kupokea matone ya faili"
 
 
+msgid "Positive X axis"
+msgstr "Mhimili wa X chanya"
+
+
+msgid "Positive Y axis"
+msgstr "Mhimili wa Y chanya"
+
+
+msgid "Positive Z axis"
+msgstr "Mhimili wa Z chanya"
+
+
+msgid "Negative X axis"
+msgstr "Mhimili wa X hasi"
+
+
+msgid "Negative Y axis"
+msgstr "Mhimili Y hasi"
+
+
+msgid "Negative Z axis"
+msgstr "Mhimili wa Z hasi"
+
+
 msgid "Vertex colors in the file are in sRGB color space"
 msgstr "Rangi za Vertex kwenye faili ziko kwenye nafasi ya rangi ya sRGB"
 
@@ -70666,30 +70683,6 @@ msgstr "Hamisha Vikundi vya Kipeo"
 
 msgid "Export the name of the vertex group of a face. It is approximated by choosing the vertex group with the most members among the vertices of a face"
 msgstr "Hamisha jina la kikundi cha kipeo cha uso."
-
-
-msgid "Positive X axis"
-msgstr "Mhimili wa X chanya"
-
-
-msgid "Positive Y axis"
-msgstr "Mhimili wa Y chanya"
-
-
-msgid "Positive Z axis"
-msgstr "Mhimili wa Z chanya"
-
-
-msgid "Negative X axis"
-msgstr "Mhimili wa X hasi"
-
-
-msgid "Negative Y axis"
-msgstr "Mhimili Y hasi"
-
-
-msgid "Negative Z axis"
-msgstr "Mhimili wa Z hasi"
 
 
 msgid "Write filename only"
@@ -84642,6 +84635,10 @@ msgid "Multiply the intensity of each pixel"
 msgstr "Zidisha ukubwa wa kila pikseli"
 
 
+msgid "Release"
+msgstr "Kutolewa"
+
+
 msgid "RGB curves modifier for sequence strip"
 msgstr "Kirekebishaji cha mikondo ya RGB kwa ukanda wa mfuatano"
 
@@ -89179,10 +89176,6 @@ msgstr "Vyombo vya habari"
 
 msgid "Apply haptics on button press"
 msgstr "Weka haptics kwenye kubonyeza kitufe"
-
-
-msgid "Release"
-msgstr "Kutolewa"
 
 
 msgid "Apply haptics on button release"
@@ -95100,8 +95093,8 @@ msgstr "Njia ya Ukalimani"
 
 
 msgctxt "Operator"
-msgid "Easing Mode"
-msgstr "Njia ya Urahisishaji"
+msgid "Easing Type"
+msgstr "Aina ya Kurahisisha"
 
 
 msgctxt "Operator"
@@ -95228,11 +95221,6 @@ msgstr "Panga Kwa"
 
 msgid "Folders"
 msgstr "Folda"
-
-
-msgctxt "Operator"
-msgid "Cleanup"
-msgstr "Kusafisha"
 
 
 msgctxt "Operator"
@@ -95408,11 +95396,6 @@ msgstr "Laini (Gaussian)"
 msgctxt "Operator"
 msgid "Smooth (Legacy)"
 msgstr "Laini (Urithi)"
-
-
-msgctxt "Operator"
-msgid "Easing Type"
-msgstr "Aina ya Kurahisisha"
 
 
 msgctxt "Operator"
@@ -95744,18 +95727,8 @@ msgstr "Sogea Chini"
 
 
 msgctxt "Operator"
-msgid "Rename..."
-msgstr "Badilisha jina..."
-
-
-msgctxt "Operator"
 msgid "Add Above Selected"
 msgstr "Ongeza Juu Iliyochaguliwa"
-
-
-msgctxt "Operator"
-msgid "Linked Duplicate"
-msgstr "Nakala Iliyounganishwa"
 
 
 # BFA - reworded, Blender: "Stop Tweaking Strip Actions"
@@ -96168,13 +96141,13 @@ msgstr "Kioo Kiingiliano"
 
 
 msgctxt "Operator"
-msgid "Change Path/Files"
-msgstr "Badilisha Njia/Faili"
+msgid "Swap Data"
+msgstr "Badilisha Data"
 
 
 msgctxt "Operator"
-msgid "Swap Data"
-msgstr "Badilisha Data"
+msgid "Rename..."
+msgstr "Badilisha jina..."
 
 
 msgid "Raw"
@@ -97981,16 +97954,6 @@ msgstr "Vipeo Vikali"
 
 
 msgctxt "Operator"
-msgid "Delete Segment"
-msgstr "Futa Sehemu"
-
-
-msgctxt "Operator"
-msgid "Delete Point"
-msgstr "Futa Pointi"
-
-
-msgctxt "Operator"
 msgid "Copyright ©"
 msgstr "Hakimiliki ©"
 
@@ -98296,11 +98259,6 @@ msgstr "Futa Kingo"
 
 
 msgctxt "Operator"
-msgid "Bridge Faces"
-msgstr "Nyuso za Daraja"
-
-
-msgctxt "Operator"
 msgid "Delete Faces"
 msgstr "Futa Nyuso"
 
@@ -98406,11 +98364,6 @@ msgstr "Urefu wa Kuzingatia Kamera: %.1fmm"
 
 msgid "Camera Focal Length: %.1f°"
 msgstr "Urefu wa Kuzingatia Kamera: %.1f°"
-
-
-msgctxt "Operator"
-msgid "DOF Distance (Pick)"
-msgstr "Umbali wa DOF (Chagua)"
 
 
 msgctxt "Operator"
@@ -102416,6 +102369,10 @@ msgid "Modifier is disabled"
 msgstr "Kirekebishaji kimezimwa"
 
 
+msgid "No frames to bake"
+msgstr "Hakuna fremu za kuoka"
+
+
 msgid "Modifiers cannot be added to object '%s'"
 msgstr "Virekebishaji haviwezi kuongezwa kwa kitu '%s'"
 
@@ -102862,10 +102819,6 @@ msgstr "Volume \"%s\" imeshindwa kupakia: %s"
 
 msgid "Volume \"%s\" contains points, only voxel grids are supported"
 msgstr "Volume \"%s\" ina pointi, gridi za voxel pekee ndizo zinazotumika"
-
-
-msgid "No frames to bake"
-msgstr "Hakuna fremu za kuoka"
 
 
 msgid "Bake failed: no Dynamic Paint modifier found"
@@ -106462,10 +106415,6 @@ msgstr "Uhamishaji wa USD: haikuweza kunakili kigae cha maandishi kutoka %s hadi
 
 msgid "USD export: could not copy texture from %s to %s"
 msgstr "Uhamishaji wa USD: haikuweza kunakili maandishi kutoka %s hadi %s"
-
-
-msgid "USD export: Simple subdivision not supported, exporting subdivided mesh"
-msgstr "Usafirishaji wa USD: Mgawanyiko rahisi hautumiki, unasafirisha matundu yaliyogawanywa"
 
 
 msgid "USD Export: failed to resolve .vdb file for object: %s"
@@ -110304,12 +110253,40 @@ msgid "Optional factor for modulating the component which is transmitted into th
 msgstr "Kipengele cha hiari cha kurekebisha kijenzi ambacho hupitishwa kwenye nywele, huakisiwa upande wa nyuma wa nywele na kisha kupitishwa nje ya nywele."
 
 
+msgid "Transmission Weight"
+msgstr "Uzito wa Usambazaji"
+
+
+msgid "Transmission Depth"
+msgstr "Kina cha Usambazaji"
+
+
 msgid "Subsurface Weight"
 msgstr "Uzito wa uso wa chini"
 
 
 msgid "Subsurface Radius"
 msgstr "Upeo wa Sehemu ndogo"
+
+
+msgid "Coat Weight"
+msgstr "Uzito wa Kanzu"
+
+
+msgid "Coat Roughness"
+msgstr "Ukali wa Kanzu"
+
+
+msgid "Coat IOR"
+msgstr "Kanzu IOR"
+
+
+msgid "Emission Color"
+msgstr "Rangi ya Utoaji hewa"
+
+
+msgid "Subsurface"
+msgstr "Uso"
 
 
 msgid "Subsurface Scale"
@@ -110328,22 +110305,6 @@ msgid "Anisotropic Rotation"
 msgstr "Mzunguko wa Anisotropiki"
 
 
-msgid "Transmission Weight"
-msgstr "Uzito wa Usambazaji"
-
-
-msgid "Coat Weight"
-msgstr "Uzito wa Kanzu"
-
-
-msgid "Coat Roughness"
-msgstr "Ukali wa Kanzu"
-
-
-msgid "Coat IOR"
-msgstr "Kanzu IOR"
-
-
 msgid "Coat Normal"
 msgstr "Kanzu ya Kawaida"
 
@@ -110354,10 +110315,6 @@ msgstr "Uzito wa Sheen"
 
 msgid "Sheen Roughness"
 msgstr "Ukali wa Sheen"
-
-
-msgid "Emission Color"
-msgstr "Rangi ya Utoaji hewa"
 
 
 msgctxt "NodeTree"
@@ -110396,10 +110353,6 @@ msgstr "Huongeza tint ya rangi kwenye safu ya koti kwa kuiga unyonyaji kwenye sa
 
 msgid "IOR Level"
 msgstr "Kiwango cha IOR"
-
-
-msgid "Subsurface"
-msgstr "Uso"
 
 
 msgid "View Vector"
@@ -110508,10 +110461,6 @@ msgstr "Kina Kinang'aa"
 
 msgid "Transparent Depth"
 msgstr "Kina Kina Uwazi"
-
-
-msgid "Transmission Depth"
-msgstr "Kina cha Usambazaji"
 
 
 msgid "From Min"
@@ -112727,3 +112676,228 @@ msgstr "Kusasisha hadi toleo la hivi karibuni la macOS kunaweza kuboresha usaidi
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "Onyesha au ficha maeneo ya kihariri (upau wa zana, upau wa pembeni, njia)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_nla.py
+msgctxt "Operator"
+msgid "Linked Duplicate"
+msgstr "Nakala Iliyounganishwa"
+
+# BFA - reworded, Blender: "Change Path/Files..."
+msgctxt "Operator"
+msgid "Change Path/Files"
+msgstr "Badilisha Njia/Faili"
+
+# BFA - reworded, Blender: "Pick DOF Distance"
+msgctxt "Operator"
+msgid "DOF Distance (Pick)"
+msgstr "Umbali wa DOF (Chagua)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_view3d.py
+msgctxt "Operator"
+msgid "Delete Segment"
+msgstr "Futa Sehemu"
+
+# BFA - reworded, Blender: "Export Keying Set to a Python script"
+msgid "Export Keying Set\nExport Keying Set to a Python script\nImport goes across Text Editor. Open, then run the Python file"
+msgstr "Hamisha Ufunguo Umewekwa kwa hati ya Python"
+
+# BFA - reworded, Blender: "Mark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgid "Clear Useless Actions\nMark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgstr "Weka alama kwa vitendo bila F-Curve kwa kufutwa baada ya kuhifadhi na kupakia upya faili inayohifadhi \"maktaba za vitendo\""
+
+# BFA - reworded, Blender: "Execute the current console line as a Python expression"
+msgid "Console Execute\nExecute the current console line as a Python expression"
+msgstr "Tekeleza laini ya sasa ya kiweko kama msemo wa Python"
+
+# BFA - reworded, Blender: "Evaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgid "Console Autocomplete\nEvaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgstr "Tathmini nafasi ya majina hadi kielekezi na utoe orodha ya chaguo au ukamilishe jina ikiwa kuna moja tu."
+
+# BFA - reworded, Blender: "Print a message when the terminal initializes"
+msgid "Console Banner\nPrint a message when the terminal initializes"
+msgstr "Chapisha ujumbe wakati terminal inapoanzisha"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr "Weka lugha ya sasa ya kiweko hiki"
+
+# BFA - reworded, Blender: "Fill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgid "Fill Range by Selection\nFill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgstr "Jaza maingizo ya Kiwango cha chini/Upeo kwa umbali wa min/upeo kati ya vitu vilivyochaguliwa vya wavu na chanzo (ama ni kitu kilichoainishwa na mtumiaji au kamera inayotumika)"
+
+# BFA - reworded, Blender: "Edit image in an external application"
+msgid "Image Edit Externally\nEdit image in an external application"
+msgstr "Hariri picha katika programu tumizi ya nje"
+
+# BFA - reworded, Blender: "Edit a snapshot of the 3D Viewport in an external image editor"
+msgid "Project Edit\nEdit a snapshot of the 3D Viewport in an external image editor"
+msgstr "Hariri taswira ya 3D Viewport katika kihariri cha picha cha nje"
+
+# BFA - reworded, Blender: "Project edited image back onto the object"
+msgid "Project Apply\nProject edited image back onto the object"
+msgstr "Picha iliyohaririwa ya mradi kurudi kwenye kitu"
+
+# BFA - reworded, Blender: "Sets a Subdivision Surface level (1 to 5)"
+msgid "Subdivision Set\nSets a Subdivision Surface Level (1 to 5)"
+msgstr "Inaweka kiwango cha uso wa Mgawanyiko (1 hadi 5)"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "Cheza tena fremu/filamu zilizotolewa kwa kutumia kichezaji cha nje"
+
+# BFA - reworded, Blender: "Deinterlace all selected movie sources"
+msgid "Deinterlace Movies\nDeinterlace all selected movie sources"
+msgstr "Deinterlace vyanzo vyote vya filamu vilivyochaguliwa"
+
+# BFA - reworded, Blender: "Follow UVs from active quads along continuous face loops"
+msgid "Follow Active Quads\nFollow UVs from active quads along continuous face loops"
+msgstr "Fuata UV kutoka kwa quadi amilifu pamoja na vitanzi vya uso vinavyoendelea"
+
+# BFA - reworded, Blender: "Pack each face's UVs into the UV bounds"
+msgid "Lightmap Pack\nPack each face's UV's into the UV bounds"
+msgstr "Pakia UV za kila uso kwenye mipaka ya UV"
+
+# BFA - reworded, Blender: "Extrude each individual face separately along local normals"
+msgid "Extrude Individual\nExtrude each individual face separately along local normals"
+msgstr "Onyesha kila uso wa mtu binafsi kando kulingana na kanuni za kawaida"
+
+# BFA - reworded, Blender: "Open online reference docs in a web browser"
+msgid "View Documentation\nOpen online reference docs in a web browser"
+msgstr "Fungua hati za marejeleo mtandaoni katika kivinjari cha wavuti"
+
+# BFA - reworded, Blender: "F-Curve visibility in Graph Editor"
+msgid "Visibility\nF-Curve visibility in Graph Editor"
+msgstr "Mwonekano wa F-Curve katika Kihariri cha Grafu"
+
+# BFA - reworded, Blender: "Grease Pencil layer is visible in the viewport"
+msgid "Visibility\nGrease Pencil layer is visible in the viewport"
+msgstr "Safu ya Penseli ya Grisi inaonekana kwenye kituo cha kutazama"
+
+# BFA - reworded, Blender: "Toggle visibility of Channels in Graph Editor for editing"
+msgid "Visibility\nToggle visibility of Channels in Graph Editor for editing"
+msgstr "Geuza mwonekano wa Idhaa katika Kihariri Grafu ili kuhaririwa"
+
+# BFA - reworded, Blender: "Enable F-Curve modifiers"
+msgid "Enable F-Curve modifiers\nEnables or disables existing F-Curve modifiers"
+msgstr "Washa virekebishaji vya F-Curve"
+
+# BFA - reworded, Blender: "Make channels grouped under this channel visible"
+msgid "Expand\nMake channels grouped under this channel visible"
+msgstr "Fanya chaneli zilizowekwa chini ya chaneli hii zionekane"
+
+# BFA - reworded, Blender: "NLA Track is the only one evaluated in this animation data-block, with all others muted"
+msgid "Solo\nNLA Track is the only one evaluated in this animation data, with all others muted"
+msgstr "Wimbo wa NLA ndio pekee uliotathminiwa katika kizuizi hiki cha data cha uhuishaji, na zingine zote zimenyamazishwa."
+
+# BFA - reworded, Blender: "Does F-Curve contribute to result"
+msgid "Mute Channel\nDoes F-Curve contribute to result"
+msgstr "Je, F-Curve inachangia matokeo"
+
+# BFA - reworded, Blender: "Temporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgid "Mute\nTemporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgstr "Zima kwa muda tathmini ya rafu ya NLA (yaani kitendo amilifu pekee ndicho kinachotathminiwa)"
+
+# BFA - reworded, Blender: "Do channels contribute to result (toggle channel muting)"
+msgid "Mute Channel\nDo channels contribute to result (toggle channel muting)"
+msgstr "Je, vituo vinachangia matokeo (geuza unyamazishaji wa kituo)"
+
+# BFA - reworded, Blender: "Display action without any time remapping (when unpinned)"
+msgid "Pin\nDisplay action without any time remapping (when unpinned)"
+msgstr "Onyesha kitendo bila kuweka upya wakati wowote (wakati umebanduliwa)"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "Jiunge na vitu vilivyochaguliwa kuwa kitu amilifu"
+
+# BFA - reworded, Blender: "Set easing type for the F-Curve segments starting from the selected keyframes"
+msgid "Easing Mode\nSet easing type for the F-Curve segments starting from the selected keyframes"
+msgstr "Weka aina ya kurahisisha kwa sehemu za F-Curve kuanzia fremu muhimu zilizochaguliwa"
+
+# BFA - reworded, Blender: "Set type of keyframe for the selected keyframes"
+msgid "Keyframe Type\nSet type of keyframe for the selected keyframes"
+msgstr "Weka aina ya fremu muhimu kwa fremu muhimu zilizochaguliwa"
+
+# BFA - reworded, Blender: "Hide unselected rather than selected curves"
+msgid "Unselected\nHide unselected rather than selected curves"
+msgstr "Ficha ambazo hazijachaguliwa badala ya mikunjo iliyochaguliwa"
+
+# BFA - reworded, Blender: "Transparent scene display. Allow selecting through items"
+msgid "Transparent scene display. Allow selecting through items\nAlternative shortcut: Alt Y"
+msgstr "Onyesho la onyesho la uwazi."
+
+# BFA - reworded, Blender: "Color strength for new strokes (affect alpha factor of color)"
+msgid "Color strength for new strokes (affect alpha factor of color)\nHotkey in the default keymap: C"
+msgstr "Nguvu ya rangi kwa mipigo mipya (huathiri kipengele cha alpha cha rangi)"
+
+# BFA - reworded, Blender: "Vertex weight when brush is applied"
+msgid "Vertex weight when brush is applied\nHotkey in the default keymap: V"
+msgstr "Uzito wa Vertex wakati brashi inatumiwa"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "Athari ya brashi ina nguvu kiasi gani inapowekwa"
+
+# BFA - reworded, Blender: "Show the parallax correction volume in the 3D view"
+msgid "Show the parallax correction volume in the 3D view\nThe Parallax checkbox turns active when Custom Parallax is activated"
+msgstr "Onyesha kiasi cha kusahihisha parallax katika mwonekano wa 3D"
+
+# BFA - reworded, Blender: "The node group is used as a tool"
+msgid "The node group is used as a tool\nOnly relevant for marked nodegroups as assets"
+msgstr "Kikundi cha nodi kinatumika kama zana"
+
+# BFA - reworded, Blender: "The node group is used as a geometry modifier"
+msgid "The node group is used as a geometry modifier\nOnly relevant for marked nodegroups as assets"
+msgstr "Kikundi cha nodi kinatumika kama kirekebishaji cha jiometri"
+
+# BFA - reworded, Blender: "Create a simple stroke with basic colors"
+msgid "Create a simple stroke with basic colors\nSwitch to Draw mode to draw grease pencil strokes"
+msgstr "Unda kiharusi rahisi na rangi msingi"
+
+# BFA - reworded, Blender: "Weight to assign in vertex groups"
+msgid "Weight to assign in vertex groups\nHotkey in default keymap: V"
+msgstr "Uzito wa kugawa katika vikundi vya kipeo"
+
+# BFA - reworded, Blender: "Maximum edge length for dynamic topology sculpting (in pixels)"
+msgid "Maximum edge length for dynamic topology sculpting (in pixels)\nHotkey in the default keymap: S"
+msgstr "Upeo wa juu wa urefu wa uchongaji wa topolojia ya nguvu (katika saizi)"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "Upenyo wa brashi katika saizi"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "Nguvu ya brashi"
+
+# BFA - reworded, Blender: "Partial overlay on top of the sequencer with a frame offset"
+msgid "Partial overlay on top of the sequencer with a frame offset\nHotkey in the default keymap: Shift o"
+msgstr "Uwekeleaji kiasi juu ya kifuatiliaji na mkato wa fremu"
+
+# BFA - reworded, Blender: "Show material color"
+msgid "Show material color\nExclusive to Eevee and Cycles, not Workspace"
+msgstr "Onyesha rangi ya nyenzo"
+
+# BFA - reworded, Blender: "Display faces over the image"
+msgid "Display faces over the image\nDoes not work when Display Stretch is active"
+msgstr "Onyesha nyuso juu ya picha"
+
+# BFA - reworded, Blender: "Show the grid over the image"
+msgid "Show the grid over the image\nRequires an image to be active and loaded"
+msgstr "Onyesha gridi ya taifa juu ya picha"
+
+# BFA - reworded, Blender: "Number of subdivisions between grid lines"
+msgid "Number of subdivisions between grid lines\nJust active with a Unit System of None"
+msgstr "Idadi ya migawanyiko kati ya mistari ya gridi ya taifa"
+
+# BFA - reworded, Blender: "Vertex Paint mix factor"
+msgid "Vertex Paint mix factor\nNot in wireframe or render shading mode"
+msgstr "Sababu ya mchanganyiko wa Rangi ya Vertex"
+
+# BFA - reworded, Blender: "Refine tangential coefficients of distortion model during camera solving"
+msgid "Refine tangential coefficients of distortion model during camera solving\nActivates with camera lens distortion model Brown\nSee sidebar > Track > Camera > Lens Distortion "
+msgstr "Chuja misimbo tangential ya muundo wa upotoshaji wakati wa utatuzi wa kamera"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "Safisha"

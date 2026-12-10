@@ -527,15 +527,20 @@ TimeMapping ANIM_nla_time_mapping_get(bAnimListElem &ale)
 short ANIM_get_normalization_flags(SpaceLink *space_link)
 {
   if (space_link->spacetype == SPACE_GRAPH) {
-    SpaceGraph *sipo = reinterpret_cast<SpaceGraph *>(space_link);
-    bool use_normalization = (sipo->flag & SIPO_NORMALIZE) != 0;
-    bool freeze_normalization = (sipo->flag & SIPO_NORMALIZE_FREEZE) != 0;
-    return use_normalization ? (ANIM_UNITCONV_NORMALIZE |
-                                (freeze_normalization ? ANIM_UNITCONV_NORMALIZE_FREEZE : 0)) :
-                               0;
+    const SpaceGraph *sipo = reinterpret_cast<SpaceGraph *>(space_link);
+    return ANIM_get_normalization_flags(sipo);
   }
 
   return 0;
+}
+
+short ANIM_get_normalization_flags(const SpaceGraph *space_graph)
+{
+  bool use_normalization = (space_graph->flag & SIPO_NORMALIZE) != 0;
+  bool freeze_normalization = (space_graph->flag & SIPO_NORMALIZE_FREEZE) != 0;
+  return use_normalization ? (ANIM_UNITCONV_NORMALIZE |
+                              (freeze_normalization ? ANIM_UNITCONV_NORMALIZE_FREEZE : 0)) :
+                             0;
 }
 
 static void fcurve_scene_coord_range_get(Scene *scene,
@@ -773,7 +778,7 @@ UnitMapping ANIM_unit_mapping_get(Scene *scene, ID *id, FCurve *fcu, short flag)
       break;
     /* Units that BKE_unit_value_scale() also scales by the scene's unit scale.
      * Assumption: BKE_unit_value_scale() is linear and zero maps to zero for these
-     * unit types, so the scaled value can be used as a scaler factor. */
+     * unit types, so the scaled value can be used as a scalar factor. */
     case PROP_UNIT_LENGTH:
     case PROP_UNIT_MASS: {
       unit_conversion = BKE_unit_preferred_conversion_get(scene->unit, b_unit);

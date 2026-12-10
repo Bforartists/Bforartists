@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2026-02-24 05:12+0000\n"
 "Last-Translator: தமிழ்நேரம் <anishprabu.t@gmail.com>\n"
 "Language-Team: Tamil <https://translate.blender.org/projects/blender-ui/ui/ta/>\n"
@@ -12907,10 +12907,6 @@ msgid "True if the curve contributes no animation due to lack of keyframes or us
 msgstr "கீஃப்ரேம்கள் அல்லது பயனுள்ள மாற்றியமைப்பாளர்கள் இல்லாததால் வளைவு எந்த அனிமேசனையும் பங்களிக்கவில்லை என்றால் உண்மை, நீக்கப்பட வேண்டும்"
 
 
-msgid "False when F-Curve could not be evaluated in past, so should be skipped when evaluating"
-msgstr "கடந்த காலங்களில் எஃப்-வளைவை மதிப்பீடு செய்ய முடியாதபோது தவறு, எனவே மதிப்பீடு செய்யும் போது தவிர்க்கப்பட வேண்டும்"
-
-
 msgid "Keyframes"
 msgstr "கீஃப்ரேம்கள்"
 
@@ -25775,6 +25771,7 @@ msgid "Display As"
 msgstr "எனக் காண்பி"
 
 
+# BFA - reworded, Blender: "How to display object in viewport"
 msgid "How to display object in the viewport (has no effect in Rendered shading)"
 msgstr "வியூபோர்ட்டில் பொருளை எவ்வாறு காண்பிப்பது"
 
@@ -28429,6 +28426,10 @@ msgstr "இந்த ஒலி தரவு-தொகுதி பயன்ப�
 
 msgid "Sample rate of the audio in Hz"
 msgstr "hz இல் ஆடியோவின் மாதிரி வீதம்"
+
+
+msgid "Track Index"
+msgstr "டிராக் இன்டெக்ச்"
 
 
 msgid "Caching"
@@ -34877,12 +34878,40 @@ msgid "Editor menu containing buttons"
 msgstr "பொத்தான்களைக் கொண்ட திருத்தி பட்டியல்"
 
 
+msgid "Gizmo"
+msgstr "கிச்மோ"
+
+
+msgid "Metaball"
+msgstr "வளர்சிதை மாற்ற"
+
+
+msgid "Instances"
+msgstr "நிகழ்வுகள்"
+
+
+msgid "Show/Hide"
+msgstr "காட்டு/மறைக்க"
+
+
+msgid "Read"
+msgstr "படி"
+
+
+msgid "Sample"
+msgstr "மாதிரி"
+
+
+msgid "Names"
+msgstr "பெயர்கள்"
+
+
 msgid "Write"
 msgstr "எழுதுங்கள்"
 
 
-msgid "Merge"
-msgstr "ஒன்றிணைக்கவும்"
+msgid "Bone Roll"
+msgstr "எலும்பு ரோல்"
 
 
 msgid "Primitives"
@@ -34893,12 +34922,12 @@ msgid "Import"
 msgstr "இறக்குமதி"
 
 
-msgid "Show/Hide"
-msgstr "காட்டு/மறைக்க"
-
-
 msgid "Clean Up"
 msgstr "தூய்மை செய்"
+
+
+msgid "Stroke"
+msgstr "வீச்சு"
 
 
 msgid "Utilities"
@@ -34909,48 +34938,12 @@ msgid "Deprecated"
 msgstr "மதிப்பிடப்பட்டது"
 
 
-msgid "Special Characters"
-msgstr "சிறப்பு எழுத்துக்கள்"
-
-
-msgid "Kerning"
-msgstr "கெர்னிங்"
-
-
-msgid "Metaball"
-msgstr "வளர்சிதை மாற்ற"
-
-
 msgid "Math"
 msgstr "கணிதம்"
 
 
 msgid "UV"
 msgstr "புறஊதா"
-
-
-msgid "Read"
-msgstr "படி"
-
-
-msgid "Names"
-msgstr "பெயர்கள்"
-
-
-msgid "Render Preview"
-msgstr "வழங்குதல் முன்னோட்டம்"
-
-
-msgid "Sample"
-msgstr "மாதிரி"
-
-
-msgid "Bone Roll"
-msgstr "எலும்பு ரோல்"
-
-
-msgid "Stroke"
-msgstr "வீச்சு"
 
 
 msgid "Pivot Point"
@@ -34969,6 +34962,10 @@ msgid "Mask Edit"
 msgstr "முகமூடி திருத்து"
 
 
+msgid "Render Preview"
+msgstr "வழங்குதல் முன்னோட்டம்"
+
+
 msgid "Automasking"
 msgstr "ஆட்டோமேச்கிங்"
 
@@ -34979,14 +34976,6 @@ msgstr "முகம் தொகுப்புகள் திருத்த�
 
 msgid "Vertex Group Locks"
 msgstr "வெர்டெக்ச் குழு பூட்டுகள்"
-
-
-msgid "Linked"
-msgstr "இணைக்கப்பட்ட"
-
-
-msgid "Layout"
-msgstr "தளவமைப்பு"
 
 
 msgid "Mirror"
@@ -35025,10 +35014,6 @@ msgid "Select More/Less"
 msgstr "மேலும்/குறைவாக தேர்ந்தெடுக்கவும்"
 
 
-msgid "Adjust"
-msgstr "சரிசெய்யவும்"
-
-
 msgid "Select Similar"
 msgstr "ஒத்ததைத் தேர்ந்தெடுக்கவும்"
 
@@ -35037,28 +35022,36 @@ msgid "Select All by Trait"
 msgstr "அனைத்தையும் பண்பின் மூலம் தேர்ந்தெடுக்கவும்"
 
 
-msgid "Keying"
-msgstr "கீயிங்"
-
-
 msgid "Select Linked"
 msgstr "இணைக்கப்பட்டதைத் தேர்ந்தெடுக்கவும்"
-
-
-msgid "Tracking"
-msgstr "கண்காணிப்பு"
 
 
 msgid "Select Loops"
 msgstr "சுழல்களைத் தேர்ந்தெடுக்கவும்"
 
 
-msgid "Creative"
-msgstr "படைப்பாற்றல்"
+msgid "Linked"
+msgstr "இணைக்கப்பட்ட"
+
+
+msgid "Layout"
+msgstr "தளவமைப்பு"
 
 
 msgid "Assign Material"
 msgstr "மூலப்பொருள் ஒதுக்க"
+
+
+msgid "Adjust"
+msgstr "சரிசெய்யவும்"
+
+
+msgid "Keying"
+msgstr "கீயிங்"
+
+
+msgid "Tracking"
+msgstr "கண்காணிப்பு"
 
 
 msgid "Light"
@@ -35067,6 +35060,10 @@ msgstr "ஒளி"
 
 msgid "Light Probe"
 msgstr "ஒளி ஆய்வு"
+
+
+msgid "Creative"
+msgstr "படைப்பாற்றல்"
 
 
 msgid "Add Image"
@@ -35169,16 +35166,20 @@ msgid "Select by Face Strength"
 msgstr "முக வலிமையால் தேர்ந்தெடுக்கவும்"
 
 
-msgid "Gizmo"
-msgstr "கிச்மோ"
-
-
 msgid "Set Face Strength"
 msgstr "முக வலிமையை அமைக்கவும்"
 
 
-msgid "Instances"
-msgstr "நிகழ்வுகள்"
+msgid "Merge"
+msgstr "ஒன்றிணைக்கவும்"
+
+
+msgid "Special Characters"
+msgstr "சிறப்பு எழுத்துக்கள்"
+
+
+msgid "Kerning"
+msgstr "கெர்னிங்"
 
 
 msgid "Keyframe Insert Pie"
@@ -71638,10 +71639,6 @@ msgid "Push action down onto the top of the NLA stack as a new strip"
 msgstr "ஒரு புதிய துண்டாக என்எல்ஏ அடுக்கின் மேற்புறத்தில் நடவடிக்கையை கீழே தள்ளுங்கள்"
 
 
-msgid "Track Index"
-msgstr "டிராக் இன்டெக்ச்"
-
-
 msgid "Index of NLA action track to perform pushdown operation on"
 msgstr "புச் பேரூர் செயல்பாட்டைச் செய்ய என்எல்ஏ அதிரடி பாதையின் அட்டவணை"
 
@@ -77338,8 +77335,8 @@ msgid "Nested"
 msgstr "கூடு"
 
 
-msgid "Add as child of selected collection"
-msgstr "தேர்ந்தெடுக்கப்பட்ட சேகரிப்பின் குழந்தையாக சேர்க்கவும்"
+msgid "Rename"
+msgstr "மறுபெயரிடுங்கள்"
 
 
 msgctxt "Operator"
@@ -77534,10 +77531,6 @@ msgstr "பயன்பாட்டில் இல்லாவிட்டா�
 
 msgid "Clear Fake User"
 msgstr "போலி பயனரை அழிக்கவும்"
-
-
-msgid "Rename"
-msgstr "மறுபெயரிடுங்கள்"
 
 
 msgctxt "Operator"
@@ -88687,6 +88680,30 @@ msgid "Offset to apply to animation timestamps, in frames"
 msgstr "அனிமேசன் நேர முத்திரைகளுக்கு, பிரேம்களில் விண்ணப்பிக்க ஆஃப்செட்"
 
 
+msgid "Positive X axis"
+msgstr "நேர்மறை ஃச் அச்சு"
+
+
+msgid "Positive Y axis"
+msgstr "நேர்மறை ஒய் அச்சு"
+
+
+msgid "Positive Z axis"
+msgstr "நேர்மறை சட் அச்சு"
+
+
+msgid "Negative X axis"
+msgstr "எதிர்மறை ஃச் அச்சு"
+
+
+msgid "Negative Y axis"
+msgstr "எதிர்மறை ஒய் அச்சு"
+
+
+msgid "Negative Z axis"
+msgstr "எதிர்மறை சட் அச்சு"
+
+
 msgid "Vertex colors in the file are in sRGB color space"
 msgstr "கோப்பில் உள்ள வெர்டெக்ச் வண்ணங்கள் srgb வண்ண இடத்தில் உள்ளன"
 
@@ -88992,30 +89009,6 @@ msgstr "வெர்டெக்ச் குழுக்களை ஏற்ற�
 
 msgid "Export the name of the vertex group of a face. It is approximated by choosing the vertex group with the most members among the vertices of a face"
 msgstr "ஒரு முகத்தின் வெர்டெக்ச் குழுவின் பெயரை ஏற்றுமதி செய்யுங்கள். இது ஒரு முகத்தின் செங்குத்துகளில் அதிக உறுப்பினர்களைக் கொண்ட வெர்டெக்ச் குழுவைத் தேர்ந்தெடுப்பதன் மூலம் தோராயமாக மதிப்பிடப்படுகிறது"
-
-
-msgid "Positive X axis"
-msgstr "நேர்மறை ஃச் அச்சு"
-
-
-msgid "Positive Y axis"
-msgstr "நேர்மறை ஒய் அச்சு"
-
-
-msgid "Positive Z axis"
-msgstr "நேர்மறை சட் அச்சு"
-
-
-msgid "Negative X axis"
-msgstr "எதிர்மறை ஃச் அச்சு"
-
-
-msgid "Negative Y axis"
-msgstr "எதிர்மறை ஒய் அச்சு"
-
-
-msgid "Negative Z axis"
-msgstr "எதிர்மறை சட் அச்சு"
 
 
 msgid "Write filename only"
@@ -90246,10 +90239,6 @@ msgstr "திட்டம் = எதுவுமில்லை. ஏற்ற�
 
 msgid "Best Match"
 msgstr "சிறந்த போட்டி"
-
-
-msgid "Scheme = Catmull-Clark, when possible. Reverts to exporting the subdivided mesh for the Simple subdivision type"
-msgstr "திட்டம் = கேட்மல்-கிளார்க், முடிந்தவரை. எளிய துணைப்பிரிவு வகைக்கு உட்பட்ட கண்ணி ஏற்றுமதி செய்வதற்கு மாற்றுகிறது"
 
 
 msgid "Export Textures"
@@ -91743,6 +91732,18 @@ msgid "Panel containing UI elements"
 msgstr "இடைமுகம் கூறுகளைக் கொண்ட குழு"
 
 
+msgid "glTF Material Variants"
+msgstr "GLTF பொருள் மாறுபாடுகள்"
+
+
+msgid "glTF"
+msgstr "gltf"
+
+
+msgid "glTF Animations"
+msgstr "GLTF அனிமேசன்கள்"
+
+
 msgid "Active Tool"
 msgstr "செயலில் உள்ள கருவி"
 
@@ -91855,14 +91856,6 @@ msgid "Viewport Debug"
 msgstr "வியூபோர்ட் பிழைத்திருத்தம்"
 
 
-msgid "glTF Variants"
-msgstr "gltf வகைகள்"
-
-
-msgid "glTF Material Variants"
-msgstr "GLTF பொருள் மாறுபாடுகள்"
-
-
 msgid "VR"
 msgstr "வி.ஆர்"
 
@@ -91871,12 +91864,8 @@ msgid "VR Info"
 msgstr "வி.ஆர் செய்தி"
 
 
-msgid "glTF"
-msgstr "gltf"
-
-
-msgid "glTF Animations"
-msgstr "GLTF அனிமேசன்கள்"
+msgid "glTF Variants"
+msgstr "gltf வகைகள்"
 
 
 msgid "Import Settings"
@@ -97155,10 +97144,6 @@ msgstr "மொழி குறியீடு: nb. மொழிபெயர்�
 
 msgid "Persian - ﯽﺳﺭﺎﻓ"
 msgstr "பாரசீக - முன்னேற்றம்"
-
-
-msgid "Locale code: fa_IR. Translation progress: 3%"
-msgstr "மொழி குறியீடு: fa_IR. மொழிபெயர்ப்பு முன்னேற்றம்: 3%"
 
 
 msgid "Polish - Polski"
@@ -107980,10 +107965,6 @@ msgid "Content Duration"
 msgstr "உள்ளடக்க காலம்"
 
 
-msgid "Length of the underlying strip source in frames, excluding handles"
-msgstr "கைப்பிடிகளைத் தவிர்த்து ஃப்ரேம்களில் உள்ள அடிப்படை உரி மூலத்தின் நீளம்"
-
-
 msgid "Content End"
 msgstr "உள்ளடக்க முடிவு"
 
@@ -109105,6 +109086,10 @@ msgstr "வரிசை துண்டுக்கான வண்ண இரு
 
 msgid "Multiply the intensity of each pixel"
 msgstr "ஒவ்வொரு பிக்சலின் தீவிரத்தையும் பெருக்கவும்"
+
+
+msgid "Release"
+msgstr "வெளியீடு"
 
 
 msgid "RGB curves modifier for sequence strip"
@@ -115011,10 +114996,6 @@ msgstr "அச்சகம்"
 
 msgid "Apply haptics on button press"
 msgstr "பொத்தானை அழுத்தவும்"
-
-
-msgid "Release"
-msgstr "வெளியீடு"
 
 
 msgid "Apply haptics on button release"
@@ -124807,8 +124788,8 @@ msgstr "இடைக்கணிப்பு முறை"
 
 
 msgctxt "Operator"
-msgid "Easing Mode"
-msgstr "தளர்த்தும் பயன்முறை"
+msgid "Easing Type"
+msgstr "தளர்த்தும் வகை"
 
 
 msgctxt "Operator"
@@ -124945,11 +124926,6 @@ msgstr "மூலம் வரிசைப்படுத்து"
 
 msgid "Folders"
 msgstr "கோப்புறைகள்"
-
-
-msgctxt "Operator"
-msgid "Cleanup"
-msgstr "துடைப்பு"
 
 
 msgctxt "Operator"
@@ -125137,11 +125113,6 @@ msgstr "மென்மையான (காசியன்)"
 msgctxt "Operator"
 msgid "Smooth (Legacy)"
 msgstr "மென்மையான (மரபு)"
-
-
-msgctxt "Operator"
-msgid "Easing Type"
-msgstr "தளர்த்தும் வகை"
 
 
 msgctxt "Operator"
@@ -125550,11 +125521,6 @@ msgstr "கீழே நகர்த்தவும்"
 
 
 msgctxt "Operator"
-msgid "Rename..."
-msgstr "மறுபெயரிட..."
-
-
-msgctxt "Operator"
 msgid "Track Ordering"
 msgstr "ட்ராக் ஆர்டர்"
 
@@ -125562,11 +125528,6 @@ msgstr "ட்ராக் ஆர்டர்"
 msgctxt "Operator"
 msgid "Add Above Selected"
 msgstr "மேலே சேர்க்கவும் தேர்ந்தெடுக்கப்பட்டது"
-
-
-msgctxt "Operator"
-msgid "Linked Duplicate"
-msgstr "இணைக்கப்பட்ட நகல்"
 
 
 # BFA - reworded, Blender: "Stop Tweaking Strip Actions"
@@ -126071,11 +126032,6 @@ msgstr "ஊடாடும் கண்ணாடி"
 
 
 msgctxt "Operator"
-msgid "Change Path/Files"
-msgstr "பாதை / கோப்புகளை மாற்று"
-
-
-msgctxt "Operator"
 msgid "Swap Data"
 msgstr "இடமாற்று தரவு"
 
@@ -126088,6 +126044,11 @@ msgstr "தேர்ந்தெடுக்கப்பட்ட கீற்�
 msgctxt "Operator"
 msgid "Show Retiming Keys"
 msgstr "ரெடைமிங் கீகளைக் காட்டு"
+
+
+msgctxt "Operator"
+msgid "Rename..."
+msgstr "மறுபெயரிட..."
 
 
 msgid "Raw"
@@ -126344,17 +126305,17 @@ msgstr "இடைவெளிகளை அகற்று (அனைத்து
 
 
 msgctxt "Operator"
+msgid "Toggle Meta"
+msgstr "மேவுவை மாற்று"
+
+
+msgctxt "Operator"
 msgid "Delete Strip & Data"
 msgstr "துண்டு & தரவை நீக்கு"
 
 
 msgid "Add Transition"
 msgstr "மாற்றத்தைச் சேர்க்கவும்"
-
-
-msgctxt "Operator"
-msgid "Toggle Meta"
-msgstr "மேவுவை மாற்று"
 
 
 msgid "Custom Proxy"
@@ -128913,16 +128874,6 @@ msgstr "நிரப்புகிறது மட்டுமே"
 
 
 msgctxt "Operator"
-msgid "Delete Segment"
-msgstr "பிரிவு நீக்கு"
-
-
-msgctxt "Operator"
-msgid "Delete Point"
-msgstr "புள்ளியை நீக்கு"
-
-
-msgctxt "Operator"
 msgid "Copyright ©"
 msgstr "பதிப்புரிமை ©"
 
@@ -129290,11 +129241,6 @@ msgstr "விளிம்புகளை நீக்கு"
 
 
 msgctxt "Operator"
-msgid "Bridge Faces"
-msgstr "பாலம் முகங்கள்"
-
-
-msgctxt "Operator"
 msgid "Delete Faces"
 msgstr "முகங்களை நீக்கு"
 
@@ -129404,11 +129350,6 @@ msgstr "கேமரா குவிய நீளம்: %.1fmm"
 
 msgid "Camera Focal Length: %.1f°"
 msgstr "கேமரா குவிய நீளம்: %.1f °"
-
-
-msgctxt "Operator"
-msgid "DOF Distance (Pick)"
-msgstr "dof தூரம் (தேர்வு)"
 
 
 msgctxt "Operator"
@@ -129652,13 +129593,13 @@ msgstr "நகல் சொத்து ..."
 
 
 msgctxt "Operator"
-msgid "Delete Asset"
-msgstr "சொத்தை நீக்கு"
+msgid "Save As Asset..."
+msgstr "சொத்தாக சேமிக்கவும் ..."
 
 
 msgctxt "Operator"
-msgid "Save As Asset..."
-msgstr "சொத்தாக சேமிக்கவும் ..."
+msgid "Delete Asset"
+msgstr "சொத்தை நீக்கு"
 
 
 msgid "UV Map Needed"
@@ -131154,14 +131095,6 @@ msgstr "படிக்க முடியவில்லை"
 
 msgid "Unable to open"
 msgstr "திறக்க முடியவில்லை"
-
-
-msgid "Data-block '%s' had an invalid embedded node group, which has not been read"
-msgstr "தரவுத் தொகுதி '%s' ஆனது தவறான உட்பொதிக்கப்பட்ட முனைக் குழுவைக் கொண்டிருந்தது, அது படிக்கப்படவில்லை"
-
-
-msgid "Scene '%s' had an invalid root collection, which has not been read"
-msgstr "காட்சி '%s' இல் தவறான ரூட் சேகரிப்பு இருந்தது, அது படிக்கப்படவில்லை"
 
 
 msgid "Library '%s', '%s' had multiple instances, save and reload!"
@@ -135935,6 +135868,10 @@ msgid "Modifier is disabled"
 msgstr "மாற்றியமைப்பாளர் முடக்கப்பட்டுள்ளது"
 
 
+msgid "No frames to bake"
+msgstr "சுட பிரேம்கள் இல்லை"
+
+
 msgid "Modifiers cannot be added to object '%s'"
 msgstr "மாற்றியமைப்பாளர்களை பொருள் '%s' இல் சேர்க்க முடியாது"
 
@@ -136481,10 +136418,6 @@ msgstr "தொகுதி \" %s\" ஏற்றுவதில் தோல்�
 
 msgid "Volume \"%s\" contains points, only voxel grids are supported"
 msgstr "\"%s\" தொகுதி புள்ளிகளைக் கொண்டுள்ளது, வோக்சல் கட்டங்கள் மட்டுமே ஆதரிக்கப்படுகின்றன"
-
-
-msgid "No frames to bake"
-msgstr "சுட பிரேம்கள் இல்லை"
 
 
 msgid "Bake failed: no Dynamic Paint modifier found"
@@ -142378,10 +142311,6 @@ msgid "Mesh '%s', Attribute '%s' (domain %d, type %d) cannot be converted to USD
 msgstr "கண்ணி ' %s', ' %s' (டொமைன் %d, வகை %d) ஐ அமெரிக்க டாலராக மாற்ற முடியாது"
 
 
-msgid "USD export: Simple subdivision not supported, exporting subdivided mesh"
-msgstr "யு.எச்.டி ஏற்றுமதி: எளிய உட்பிரிவு ஆதரிக்கப்படவில்லை, துணைப்பிரிவு மெச் ஏற்றுமதி செய்கிறது"
-
-
 msgid "Instances number '%d' does not match transforms size '%d'"
 msgstr "நேர்வுகள் எண் '%d' ஆனது உருமாற்ற அளவு '%d' உடன் பொருந்தவில்லை"
 
@@ -145950,10 +145879,6 @@ msgstr "கண்ணை கூசும் பிரகாசத்தை சர
 
 msgid "Adjusts the saturation of the glare"
 msgstr "கண்ணை கூசும் செறிவூட்டலை சரிசெய்கிறது"
-
-
-msgid "Tints the glare. Consider desaturating the glare to more accurate tinting"
-msgstr "கண்ணை கூசும். கண்ணை கூசுவதை மிகவும் துல்லியமான சாயலுக்காகக் கருதுங்கள்"
 
 
 msgid "The size of the glare relative to the image. 1 means the glare covers the entire image, 0.5 means the glare covers half the image, and so on"
@@ -150323,8 +150248,12 @@ msgid "Amount of anisotropy for reflection. Higher values give elongated highlig
 msgstr "பிரதிபலிப்புக்கான அனிசோட்ரோபியின் அளவு. உயர் மதிப்புகள் தொடுகோடு திசையில் நீளமான சிறப்பம்சங்களை அளிக்கின்றன"
 
 
-msgid "Diffuse Roughness"
-msgstr "பரவாயில்லை கடினத்தன்மை"
+msgid "Transmission Weight"
+msgstr "பரிமாற்ற எடை"
+
+
+msgid "Transmission Depth"
+msgstr "பரிமாற்ற ஆழம்"
 
 
 msgid "Subsurface Weight"
@@ -150333,6 +150262,34 @@ msgstr "மேற்பரப்பு எடை"
 
 msgid "Subsurface Radius"
 msgstr "மேற்பரப்பு ஆரம்"
+
+
+msgid "Coat Weight"
+msgstr "கோட் எடை"
+
+
+msgid "Coat Roughness"
+msgstr "கோட் கடினத்தன்மை"
+
+
+msgid "Coat IOR"
+msgstr "கோட் ior"
+
+
+msgid "Emission Color"
+msgstr "உமிழ்வு நிறம்"
+
+
+msgid "Color of light emission from the surface"
+msgstr "மேற்பரப்பில் இருந்து ஒளி உமிழ்வின் நிறம்"
+
+
+msgid "Subsurface"
+msgstr "மேற்பரப்பு"
+
+
+msgid "Diffuse Roughness"
+msgstr "பரவாயில்லை கடினத்தன்மை"
 
 
 msgid "Subsurface Scale"
@@ -150351,22 +150308,6 @@ msgid "Anisotropic Rotation"
 msgstr "அனிசோட்ரோபிக் சுழற்சி"
 
 
-msgid "Transmission Weight"
-msgstr "பரிமாற்ற எடை"
-
-
-msgid "Coat Weight"
-msgstr "கோட் எடை"
-
-
-msgid "Coat Roughness"
-msgstr "கோட் கடினத்தன்மை"
-
-
-msgid "Coat IOR"
-msgstr "கோட் ior"
-
-
 msgid "Coat Normal"
 msgstr "கோட் இயல்பானது"
 
@@ -150377,10 +150318,6 @@ msgstr "சீன் எடை"
 
 msgid "Sheen Roughness"
 msgstr "சீன் கடினத்தன்மை"
-
-
-msgid "Emission Color"
-msgstr "உமிழ்வு நிறம்"
 
 
 msgctxt "NodeTree"
@@ -150491,20 +150428,12 @@ msgid "Color of the sheen reflection"
 msgstr "சீன் பிரதிபலிப்பின் நிறம்"
 
 
-msgid "Color of light emission from the surface"
-msgstr "மேற்பரப்பில் இருந்து ஒளி உமிழ்வின் நிறம்"
-
-
 msgid "Strength of the emitted light. A value of 1.0 ensures that the object in the image has the exact same color as the Emission Color"
 msgstr "உமிழும் ஒளியின் வலிமை. 1.0 இன் மதிப்பு படத்தில் உள்ள பொருள் உமிழ்வு நிறத்தின் அதே நிறத்தைக் கொண்டிருப்பதை உறுதி செய்கிறது"
 
 
 msgid "IOR Level"
 msgstr "ior நிலை"
-
-
-msgid "Subsurface"
-msgstr "மேற்பரப்பு"
 
 
 msgid "Sheen"
@@ -150722,10 +150651,6 @@ msgstr "பளபளப்பான ஆழம்"
 
 msgid "Transparent Depth"
 msgstr "வெளிப்படையான ஆழம்"
-
-
-msgid "Transmission Depth"
-msgstr "பரிமாற்ற ஆழம்"
 
 
 msgid "Portal Depth"
@@ -152959,6 +152884,10 @@ msgstr "படப்புள்ளி கலை"
 
 msgid "Utility"
 msgstr "பயன்பாடு"
+
+
+msgid "Tints the glare. Consider desaturating the glare to more accurate tinting"
+msgstr "கண்ணை கூசும். கண்ணை கூசுவதை மிகவும் துல்லியமான சாயலுக்காகக் கருதுங்கள்"
 
 
 msgid "Chromatic Aberration"
@@ -155546,3 +155475,236 @@ msgstr "முன்னோட்ட படத்தைத் திருத்�
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "தொகுப்பாளர் பகுதிகளைக் காட்டு அல்லது மறை (கருவிப்பட்டை, பக்கப்பட்டை, சேனல்கள்)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_nla.py
+msgctxt "Operator"
+msgid "Linked Duplicate"
+msgstr "இணைக்கப்பட்ட நகல்"
+
+# BFA - reworded, Blender: "Change Path/Files..."
+msgctxt "Operator"
+msgid "Change Path/Files"
+msgstr "பாதை / கோப்புகளை மாற்று"
+
+# BFA - reworded, Blender: "Pick DOF Distance"
+msgctxt "Operator"
+msgid "DOF Distance (Pick)"
+msgstr "dof தூரம் (தேர்வு)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_view3d.py
+msgctxt "Operator"
+msgid "Delete Segment"
+msgstr "பிரிவு நீக்கு"
+
+# BFA - reworded, Blender: "Export Keying Set to a Python script"
+msgid "Export Keying Set\nExport Keying Set to a Python script\nImport goes across Text Editor. Open, then run the Python file"
+msgstr "பைதான் ச்கிரிப்டுக்கு அமைக்கப்பட்ட கீயிங் கீயிங்"
+
+# BFA - reworded, Blender: "Mark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgid "Clear Useless Actions\nMark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgstr "\"செயல் நூலகங்களை\" பாதுகாக்கும் கோப்பை சேமித்து மீண்டும் ஏற்றப்பட்ட பிறகு நீக்குவதற்கு எஃப்-வளைவுகள் இல்லாத செயல்களைக் குறிக்கவும்"
+
+# BFA - reworded, Blender: "Connect active node to the active output node of the node tree"
+msgid "Connect active node to the active output node of the node tree. \nOnly works under mouse cursor"
+msgstr "முனை மரத்தின் செயலில் வெளியீட்டு முனைக்கு செயலில் உள்ள முனையை இணைக்கவும்"
+
+# BFA - reworded, Blender: "Execute the current console line as a Python expression"
+msgid "Console Execute\nExecute the current console line as a Python expression"
+msgstr "தற்போதைய கன்சோல் வரியை பைதான் வெளிப்பாடாக இயக்கவும்"
+
+# BFA - reworded, Blender: "Evaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgid "Console Autocomplete\nEvaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgstr "கர்சர் வரை பெயர்வெளியை மதிப்பிட்டு, விருப்பங்களின் பட்டியலைக் கொடுங்கள் அல்லது ஒன்று இருந்தால் பெயரை முடிக்கவும்"
+
+# BFA - reworded, Blender: "Print a message when the terminal initializes"
+msgid "Console Banner\nPrint a message when the terminal initializes"
+msgstr "முனையம் துவக்கும்போது ஒரு செய்தியை அச்சிடுங்கள்"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr "இந்த கன்சோலுக்கான தற்போதைய மொழியை அமைக்கவும்"
+
+# BFA - reworded, Blender: "Fill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgid "Fill Range by Selection\nFill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgstr "தேர்ந்தெடுக்கப்பட்ட கண்ணி பொருள்களுக்கும் மூலப் பொருளுக்கும் இடையிலான நிமிடம்/அதிகபட்ச தூரத்தால் (பயனர் குறிப்பிட்ட பொருள் அல்லது செயலில் உள்ள கேமரா) வரம்பு மின்/அதிகபட்ச உள்ளீடுகளை நிரப்பவும்"
+
+# BFA - reworded, Blender: "Edit image in an external application"
+msgid "Image Edit Externally\nEdit image in an external application"
+msgstr "வெளிப்புற பயன்பாட்டில் படத்தைத் திருத்தவும்"
+
+# BFA - reworded, Blender: "Edit a snapshot of the 3D Viewport in an external image editor"
+msgid "Project Edit\nEdit a snapshot of the 3D Viewport in an external image editor"
+msgstr "வெளிப்புற பட திருத்தியில் 3d வியாபோர்ட்டின் ச்னாப்சாட்டைத் திருத்தவும்"
+
+# BFA - reworded, Blender: "Project edited image back onto the object"
+msgid "Project Apply\nProject edited image back onto the object"
+msgstr "திட்டம் திருத்தப்பட்ட படத்தை மீண்டும் பொருளின் மீது"
+
+# BFA - reworded, Blender: "Sets a Subdivision Surface level (1 to 5)"
+msgid "Subdivision Set\nSets a Subdivision Surface Level (1 to 5)"
+msgstr "ஒரு துணைப்பிரிவு மேற்பரப்பு அளவை அமைக்கிறது (1 முதல் 5 வரை)"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "வெளிப்புற பிளேயரைப் பயன்படுத்தி பிரேம்கள்/திரைப்படங்களை மீண்டும் இயக்கவும்"
+
+# BFA - reworded, Blender: "Deinterlace all selected movie sources"
+msgid "Deinterlace Movies\nDeinterlace all selected movie sources"
+msgstr "தேர்ந்தெடுக்கப்பட்ட அனைத்து திரைப்பட ஆதாரங்களும்"
+
+# BFA - reworded, Blender: "Follow UVs from active quads along continuous face loops"
+msgid "Follow Active Quads\nFollow UVs from active quads along continuous face loops"
+msgstr "தொடர்ச்சியான முக சுழல்களுடன் செயலில் உள்ள குவாட்களிலிருந்து uv களைப் பின்தொடரவும்"
+
+# BFA - reworded, Blender: "Pack each face's UVs into the UV bounds"
+msgid "Lightmap Pack\nPack each face's UV's into the UV bounds"
+msgstr "ஒவ்வொரு முகத்தின் uv களையும் புறஊதா எல்லைகளில் பேக் செய்யுங்கள்"
+
+# BFA - reworded, Blender: "Extrude each individual face separately along local normals"
+msgid "Extrude Individual\nExtrude each individual face separately along local normals"
+msgstr "ஒவ்வொரு தனிப்பட்ட முகத்தையும் உள்ளக இயல்புகளுடன் தனித்தனியாக வெளியேற்றவும்"
+
+# BFA - reworded, Blender: "Open online reference docs in a web browser"
+msgid "View Documentation\nOpen online reference docs in a web browser"
+msgstr "வலை உலாவியில் நிகழ்நிலை குறிப்பு ஆவணங்களைத் திறக்கவும்"
+
+# BFA - reworded, Blender: "F-Curve visibility in Graph Editor"
+msgid "Visibility\nF-Curve visibility in Graph Editor"
+msgstr "வரைபட திருத்தியில் எஃப்-வளைவு தெரிவுநிலை"
+
+# BFA - reworded, Blender: "Grease Pencil layer is visible in the viewport"
+msgid "Visibility\nGrease Pencil layer is visible in the viewport"
+msgstr "பசை எழுதுகோல் அடுக்கு காட்சியமைப்பில் தெரியும்"
+
+# BFA - reworded, Blender: "Toggle visibility of Channels in Graph Editor for editing"
+msgid "Visibility\nToggle visibility of Channels in Graph Editor for editing"
+msgstr "திருத்துதல் செய்வதற்கான வரைபட திருத்தியில் சேனல்களின் தெரிவுநிலையை மாற்றவும்"
+
+# BFA - reworded, Blender: "Enable F-Curve modifiers"
+msgid "Enable F-Curve modifiers\nEnables or disables existing F-Curve modifiers"
+msgstr "f-curve மாற்றியமைப்பாளர்களை இயக்கவும்"
+
+# BFA - reworded, Blender: "Make channels grouped under this channel visible"
+msgid "Expand\nMake channels grouped under this channel visible"
+msgstr "இந்த சேனலின் கீழ் தொகுக்கப்பட்ட சேனல்களைத் தெரியும்"
+
+# BFA - reworded, Blender: "NLA Track is the only one evaluated in this animation data-block, with all others muted"
+msgid "Solo\nNLA Track is the only one evaluated in this animation data, with all others muted"
+msgstr "இந்த அனிமேசன் தரவு-தடுப்பில் என்எல்ஏ டிராக் மட்டுமே மதிப்பீடு செய்யப்படுகிறது, மற்றவர்கள் அனைவரும் முடக்கினர்"
+
+# BFA - reworded, Blender: "Does F-Curve contribute to result"
+msgid "Mute Channel\nDoes F-Curve contribute to result"
+msgstr "எஃப்-வளைவு முடிவுக்கு பங்களிக்கிறது"
+
+# BFA - reworded, Blender: "Temporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgid "Mute\nTemporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgstr "என்எல்ஏ அடுக்கு மதிப்பீட்டை தற்காலிகமாக முடக்கு (அதாவது செயலில் உள்ள நடவடிக்கை மட்டுமே மதிப்பீடு செய்யப்படுகிறது)"
+
+# BFA - reworded, Blender: "Do channels contribute to result (toggle channel muting)"
+msgid "Mute Channel\nDo channels contribute to result (toggle channel muting)"
+msgstr "டூ சேனல்கள் முடிவுக்கு பங்களிக்கின்றன (சேனல் முடிச்சு மாற்றவும்)"
+
+# BFA - reworded, Blender: "Display action without any time remapping (when unpinned)"
+msgid "Pin\nDisplay action without any time remapping (when unpinned)"
+msgstr "எந்த நேரமும் இல்லாமல் செயலைக் காண்பி (கட்டப்படாதபோது)"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "தேர்ந்தெடுக்கப்பட்ட பொருள்களை செயலில் உள்ள பொருளில் சேரவும்"
+
+# BFA - reworded, Blender: "Set easing type for the F-Curve segments starting from the selected keyframes"
+msgid "Easing Mode\nSet easing type for the F-Curve segments starting from the selected keyframes"
+msgstr "தேர்ந்தெடுக்கப்பட்ட கீஃப்ரேம்களிலிருந்து தொடங்கி எஃப்-வளைவு பிரிவுகளுக்கு தளர்த்தும் வகையை அமைக்கவும்"
+
+# BFA - reworded, Blender: "Set type of keyframe for the selected keyframes"
+msgid "Keyframe Type\nSet type of keyframe for the selected keyframes"
+msgstr "தேர்ந்தெடுக்கப்பட்ட கீஃப்ரேம்களுக்கான கீஃப்ரேமின் வகையை அமைக்கவும்"
+
+# BFA - reworded, Blender: "Hide unselected rather than selected curves"
+msgid "Unselected\nHide unselected rather than selected curves"
+msgstr "தேர்ந்தெடுக்கப்பட்ட வளைவுகளை விட தேர்வு செய்யப்படாததை மறைக்கவும்"
+
+# BFA - reworded, Blender: "Transparent scene display. Allow selecting through items"
+msgid "Transparent scene display. Allow selecting through items\nAlternative shortcut: Alt Y"
+msgstr "வெளிப்படையான காட்சி காட்சி. உருப்படிகளைத் தேர்ந்தெடுக்க அனுமதிக்கவும்"
+
+# BFA - reworded, Blender: "Color strength for new strokes (affect alpha factor of color)"
+msgid "Color strength for new strokes (affect alpha factor of color)\nHotkey in the default keymap: C"
+msgstr "புதிய வீச்சுகள் வண்ண வலிமை (வண்ணத்தின் ஆல்பா காரணியை பாதிக்கும்)"
+
+# BFA - reworded, Blender: "Vertex weight when brush is applied"
+msgid "Vertex weight when brush is applied\nHotkey in the default keymap: V"
+msgstr "தூரிகை பயன்படுத்தப்படும்போது வெர்டெக்ச் எடை"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "பயன்படுத்தும்போது தூரிகையின் விளைவு எவ்வளவு ஆற்றல் வாய்ந்தது"
+
+# BFA - reworded, Blender: "Show the parallax correction volume in the 3D view"
+msgid "Show the parallax correction volume in the 3D view\nThe Parallax checkbox turns active when Custom Parallax is activated"
+msgstr "3d பார்வையில் இடமாறு திருத்தம் அளவைக் காட்டு"
+
+# BFA - reworded, Blender: "The node group is used as a tool"
+msgid "The node group is used as a tool\nOnly relevant for marked nodegroups as assets"
+msgstr "முனை குழு ஒரு கருவியாக பயன்படுத்தப்படுகிறது"
+
+# BFA - reworded, Blender: "The node group is used as a geometry modifier"
+msgid "The node group is used as a geometry modifier\nOnly relevant for marked nodegroups as assets"
+msgstr "முனை குழு வடிவியல் மாற்றியாக பயன்படுத்தப்படுகிறது"
+
+# BFA - reworded, Blender: "Create a simple stroke with basic colors"
+msgid "Create a simple stroke with basic colors\nSwitch to Draw mode to draw grease pencil strokes"
+msgstr "அடிப்படை வண்ணங்களுடன் எளிய பக்கவாதத்தை உருவாக்கவும்"
+
+# BFA - reworded, Blender: "Weight to assign in vertex groups"
+msgid "Weight to assign in vertex groups\nHotkey in default keymap: V"
+msgstr "வெர்டெக்ச் குழுக்களில் ஒதுக்க எடை"
+
+# BFA - reworded, Blender: "Maximum edge length for dynamic topology sculpting (in pixels)"
+msgid "Maximum edge length for dynamic topology sculpting (in pixels)\nHotkey in the default keymap: S"
+msgstr "மாறும் டோபாலசி சிற்பத்திற்கான அதிகபட்ச விளிம்பு நீளம் (பிக்சல்களில்)"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "பிக்சல்களில் தூரிகையின் ஆரம்"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "தூரிகை வலிமை"
+
+# BFA - reworded, Blender: "Partial overlay on top of the sequencer with a frame offset"
+msgid "Partial overlay on top of the sequencer with a frame offset\nHotkey in the default keymap: Shift o"
+msgstr "ஒரு பிரேம் ஆஃப்செட்டுடன் சீக்வென்சரின் மேல் பகுதியளவு மேலடுக்கை"
+
+# BFA - reworded, Blender: "Show material color"
+msgid "Show material color\nExclusive to Eevee and Cycles, not Workspace"
+msgstr "மூலப்பொருள் நிறத்தைக் காட்டு"
+
+# BFA - reworded, Blender: "Synchronize the visible timeline range with other time-based editors"
+msgid "Synchronize the visible timeline range with other time-based editors\nEach editor to sync needs to have Sync Visible Range on"
+msgstr "புலப்படும் காலவரிசை வரம்பை மற்ற நேர அடிப்படையிலான ஆசிரியர்களுடன் ஒத்திசைக்கவும்"
+
+# BFA - reworded, Blender: "Display faces over the image"
+msgid "Display faces over the image\nDoes not work when Display Stretch is active"
+msgstr "படத்தின் மீது முகங்களைக் காண்பி"
+
+# BFA - reworded, Blender: "Show the grid over the image"
+msgid "Show the grid over the image\nRequires an image to be active and loaded"
+msgstr "படத்தின் மீது கட்டத்தைக் காட்டுங்கள்"
+
+# BFA - reworded, Blender: "Number of subdivisions between grid lines"
+msgid "Number of subdivisions between grid lines\nJust active with a Unit System of None"
+msgstr "கட்டம் கோடுகளுக்கு இடையிலான துணைப்பிரிவுகளின் எண்ணிக்கை"
+
+# BFA - reworded, Blender: "Vertex Paint mix factor"
+msgid "Vertex Paint mix factor\nNot in wireframe or render shading mode"
+msgstr "வெர்டெக்ச் பெயிண்ட் கலவை காரணி"
+
+# BFA - reworded, Blender: "Refine tangential coefficients of distortion model during camera solving"
+msgid "Refine tangential coefficients of distortion model during camera solving\nActivates with camera lens distortion model Brown\nSee sidebar > Track > Camera > Lens Distortion "
+msgstr "கேமரா தீர்க்கும் போது விலகல் மாதிரியின் உறுதியான குணகங்களை செம்மைப்படுத்துங்கள்"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "தூய்மை செய்"

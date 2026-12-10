@@ -9,8 +9,8 @@
  * only be moved, rotated and scaled with hotkeys, which are hard to discover. These gizmo groups
  * put a 2D cage on the stencil, one for the brush texture and one for the mask texture, in the
  * 3D View (sculpt, vertex and texture paint) and in the Image Editor (paint mode). They read and
- * write the existing brush settings (`stencil_pos`, `stencil_dimension`, `mtex.rot` and the mask
- * counterparts), so nothing changes in the file format, and the hotkeys of
+ * write the existing brush settings (`stencil_pos`, `stencil_dimension`, `mtex.stencil_angle` and
+ * the mask counterparts), so nothing changes in the file format, and the hotkeys of
  * `BRUSH_OT_stencil_control` keep working.
  *
  * Texture paint in the 3D View and paint mode in the Image Editor share one brush, but the stencil
@@ -27,9 +27,10 @@
  *   the brush, after which both editors show the same stencil.
  * - What is saved to the file or the brush asset is the 3D View stencil, unless the mouse is in a
  *   paint mode Image Editor at that moment.
- * - The angle is only kept per editor while the mapping is Stencil. When the mapping is changed
- *   to another mode and back, the editor where Stencil is switched on again takes the current
- *   texture angle, and the other editor the angle it had when it was last entered.
+ * - The stencil angle (`MTex::stencil_angle`, "Rotation" in the UI) is only swapped between the
+ *   editors while the mapping is Stencil. When the mapping is changed to another mode and back,
+ *   the editor where Stencil is switched on again takes the current stencil angle, and the other
+ *   editor the angle it had when it was last entered.
  *
  * The stencil is stored in region pixels (see `paint_draw_tex_overlay`), so the gizmo space is the
  * region space and the view zoom or pan does not move the cage.
@@ -216,9 +217,9 @@ struct StencilInactive {
   /** Position and size of the editor kind that is not active (`rot` is not used, see below). */
   StencilTransform slot[2];
   /**
-   * Angle of both kinds, `[slot][kind index]`. Kept per kind (not swapped with the position) since
-   * the angle only swaps in Stencil mapping: in the other modes it is a shared texture setting
-   * that must stay untouched. The entry of the active kind is outdated, the brush holds it.
+   * Stencil angle of both kinds, `[slot][kind index]`. Kept per kind (not swapped with the
+   * position) since the angle only swaps in Stencil mapping, in the other modes it stays
+   * untouched. The entry of the active kind is outdated, the brush holds it.
    */
   float rot_by_kind[2][2];
 };
@@ -238,7 +239,9 @@ StencilTransform stencil_brush_transform_get(const Brush &brush, const bool prim
   StencilTransform transform;
   copy_v2_v2(transform.pos, primary ? brush.stencil_pos : brush.mask_stencil_pos);
   copy_v2_v2(transform.dim, primary ? brush.stencil_dimension : brush.mask_stencil_dimension);
-  transform.rot = primary ? brush.mtex.rot : brush.mask_mtex.rot;
+  /* BFA - c08d0f00529 renamed MTex::rot to rot_legacy, the stencil uses MTex::stencil_angle now
+   * (same field as BRUSH_OT_stencil_control). */
+  transform.rot = primary ? brush.mtex.stencil_angle : brush.mask_mtex.stencil_angle;
   return transform;
 }
 
@@ -246,7 +249,8 @@ void stencil_brush_transform_set(Brush &brush, const bool primary, const Stencil
 {
   copy_v2_v2(primary ? brush.stencil_pos : brush.mask_stencil_pos, t.pos);
   copy_v2_v2(primary ? brush.stencil_dimension : brush.mask_stencil_dimension, t.dim);
-  (primary ? brush.mtex.rot : brush.mask_mtex.rot) = t.rot;
+  /* BFA - see stencil_brush_transform_get (c08d0f00529). */
+  (primary ? brush.mtex.stencil_angle : brush.mask_mtex.stencil_angle) = t.rot;
 }
 
 bool stencil_transform_equal(const StencilTransform &a, const StencilTransform &b)
@@ -283,8 +287,7 @@ bool stencil_swap_brush(Brush &brush, const int old_kind, const int new_kind)
       next.rot = inactive.rot_by_kind[i][stencil_kind_index(new_kind)];
     }
     else {
-      /* The angle is a normal texture setting for the other mapping modes, shared by both. Leave
-       * it alone in the brush and in the store. */
+      /* Not in Stencil mapping: leave the stencil angle alone in the brush and in the store. */
       next.rot = current.rot;
     }
 
@@ -318,7 +321,7 @@ void stencil_activate_kind(Main *bmain, const int kind)
   }
 
   if (changed) {
-    /* Not an edit, so no unsaved changes tag. Redraws the sidebar fields (Angle). */
+    /* Not an edit, so no unsaved changes tag. Redraws the sidebar fields (Rotation). */
     WM_main_add_notifier(NC_BRUSH | NA_EDITED, nullptr);
   }
 }
@@ -404,7 +407,8 @@ void stencil_prop_matrix_set(const wmGizmo * /*gz*/, wmGizmoProperty *gz_prop, c
         group->area_size[1] + dim[1] - STENCIL_PIXEL_MARGIN);
 
   /* Rotation can't be extracted when the cage is collapsed, keep the angle then. */
-  float angle = slot->primary ? brush->mtex.rot : brush->mask_mtex.rot;
+  /* BFA - c08d0f00529: the stencil angle is MTex::stencil_angle now. */
+  float angle = slot->primary ? brush->mtex.stencil_angle : brush->mask_mtex.stencil_angle;
   if (len_v2(matrix[0]) > 1e-6f) {
     angle = atan2f(matrix[0][1], matrix[0][0]);
     /* The brush stores the angle in the 0..2pi range. */
@@ -423,7 +427,7 @@ void stencil_prop_matrix_set(const wmGizmo * /*gz*/, wmGizmoProperty *gz_prop, c
   stencil_brush_transform_set(*brush, slot->primary, transform);
 
   BKE_brush_tag_unsaved_changes(brush);
-  /* Updates the sidebar fields (e.g. Angle) while dragging. */
+  /* Updates the sidebar fields (e.g. Rotation) while dragging. */
   WM_main_add_notifier(NC_BRUSH | NA_EDITED, brush);
 
   /* The stencil overlay is drawn by the paint cursor, which redraws with the region
@@ -591,7 +595,7 @@ void stencil_draw_prepare(const bContext *C, wmGizmoGroup *gzgroup)
     unit_m4(gz->matrix_space);
 
     /* Read the matrix back on every draw: the stencil hotkeys, Reset Transform, Fit Image Aspect
-     * and the texture Angle slider change the brush without a gizmo refresh, and a clamped drag
+     * and the stencil Rotation field change the brush without a gizmo refresh, and a clamped drag
      * leaves the unclamped matrix in the cage. */
     wmGizmoProperty *gz_prop = WM_gizmo_target_property_find(gz, "matrix");
     if (WM_gizmo_target_property_is_valid(gz_prop)) {
@@ -616,7 +620,7 @@ void stencil_message_subscribe(const bContext *C, wmGizmoGroup * /*gzgroup*/, wm
     return;
   }
 
-  /* Changes through RNA (Python, the sidebar Angle field, Reset and aspect buttons) only tag a
+  /* Changes through RNA (Python, the sidebar Rotation field, Reset and aspect buttons) only tag a
    * cursor redraw in the 3D View listener, so the cage would lag behind the overlay. Redraw the
    * whole region so that `stencil_draw_prepare` reads the stencil back. */
   wmMsgSubscribeValue msg_sub_value_region_tag_redraw{};
@@ -629,7 +633,9 @@ void stencil_message_subscribe(const bContext *C, wmGizmoGroup * /*gzgroup*/, wm
   WM_msg_subscribe_rna_anon_prop(mbus, Brush, mask_stencil_pos, &msg_sub_value_region_tag_redraw);
   WM_msg_subscribe_rna_anon_prop(
       mbus, Brush, mask_stencil_dimension, &msg_sub_value_region_tag_redraw);
-  WM_msg_subscribe_rna_anon_prop(mbus, BrushTextureSlot, angle, &msg_sub_value_region_tag_redraw);
+  /* BFA - c08d0f00529: the stencil Rotation field is stencil_angle now, angle is legacy. */
+  WM_msg_subscribe_rna_anon_prop(
+      mbus, BrushTextureSlot, stencil_angle, &msg_sub_value_region_tag_redraw);
 }
 
 void stencil_gizmo_group_init(wmGizmoGroupType *gzgt)

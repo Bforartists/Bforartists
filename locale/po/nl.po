@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2026-07-08 11:12+0000\n"
 "Last-Translator: Timo Hoetmer <timo@timohoetmer.nl>\n"
 "Language-Team: Dutch <https://translate.blender.org/projects/blender-ui/ui/nl/>\n"
@@ -5799,10 +5799,6 @@ msgid "Dots"
 msgstr "Stippen"
 
 
-msgid "Import"
-msgstr "Importeren"
-
-
 msgid "Show/Hide"
 msgstr "Toon/Verberg"
 
@@ -5811,12 +5807,8 @@ msgid "Names"
 msgstr "Namen"
 
 
-msgid "Linked"
-msgstr "Gekoppeld"
-
-
-msgid "Layout"
-msgstr "Indeling"
+msgid "Import"
+msgstr "Importeren"
 
 
 msgid "Mirror"
@@ -5837,6 +5829,14 @@ msgstr "Selecteer Vergelijkbaar"
 
 msgid "Select Linked"
 msgstr "Selecteer Aaneengesloten"
+
+
+msgid "Linked"
+msgstr "Gekoppeld"
+
+
+msgid "Layout"
+msgstr "Indeling"
 
 
 msgid "Light"
@@ -8353,6 +8353,10 @@ msgid "Delete Hierarchy"
 msgstr "Verwijder Hiërarchie"
 
 
+msgid "Rename"
+msgstr "Hernoemen"
+
+
 msgid "Delete selected objects and collections"
 msgstr "Verwijder geselecteerde objecten en collecties"
 
@@ -8372,10 +8376,6 @@ msgstr "Maak Lokaal"
 
 msgid "Paste"
 msgstr "Plakken"
-
-
-msgid "Rename"
-msgstr "Hernoemen"
 
 
 msgid "Reload"
@@ -10978,11 +10978,6 @@ msgstr "Verberg Niet Geselecteerde Curven"
 
 
 msgctxt "Operator"
-msgid "Cleanup"
-msgstr "Maak Schoon"
-
-
-msgctxt "Operator"
 msgid "Back"
 msgstr "Terug"
 
@@ -11111,11 +11106,6 @@ msgstr "Geluid"
 
 
 msgctxt "Operator"
-msgid "Rename..."
-msgstr "Hernoem..."
-
-
-msgctxt "Operator"
 msgid "Fit"
 msgstr "Passend"
 
@@ -11168,6 +11158,11 @@ msgstr "Maak Sleutelframes Leeg..."
 msgctxt "Operator"
 msgid "Interactive Mirror"
 msgstr "Interactieve Spiegel"
+
+
+msgctxt "Operator"
+msgid "Rename..."
+msgstr "Hernoem..."
 
 
 msgctxt "Operator"
@@ -11699,16 +11694,6 @@ msgstr "Op Geselecteerde Sleutelframes"
 
 msgid "Mirror Vertices"
 msgstr "Spiegel Punten"
-
-
-msgctxt "Operator"
-msgid "Delete Segment"
-msgstr "Verwijder Segment"
-
-
-msgctxt "Operator"
-msgid "Delete Point"
-msgstr "Verwijder Punt"
 
 
 msgctxt "Operator"
@@ -12676,3 +12661,24 @@ msgstr "Bforartists Render"
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "Editorgebieden tonen of verbergen (werkbalk, zijbalk, kanalen)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_view3d.py
+msgctxt "Operator"
+msgid "Delete Segment"
+msgstr "Verwijder Segment"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "Speel gerenderde frames af in een externe speler"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "Voeg geslecteerde obecten samen in actief object"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "Straal van de borstel in pixels"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "Borstel sterkte"
