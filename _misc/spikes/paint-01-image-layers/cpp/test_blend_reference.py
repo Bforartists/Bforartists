@@ -7,8 +7,8 @@ rng = np.random.default_rng(11)
 res = []
 
 def B(mode, cb, cs):
-    if mode == 1: return np.minimum(1, cb + cs)
-    if mode == 2: return np.maximum(0, cb - cs)
+    if mode == 1: return cb + cs   # ADAPTED (blend clamp defect fix): add/subtract no longer clamp
+    if mode == 2: return cb - cs
     if mode == 3: return cb * cs
     if mode == 4: return np.maximum(cb, cs)
     if mode == 5: return np.minimum(cb, cs)
@@ -32,13 +32,18 @@ def ref(layers, flt):
         if mode in (0,) or mode not in (1,2,3,4,5,8,9,13,18,19):
             pr = ps + (1 - as_) * pb
         else:
-            cb = np.clip(np.where(ab > 0, pb / np.maximum(ab, 1e-12), 0), 0, 1)
-            pr = (1 - as_) * pb + (1 - ab) * ps + as_ * ab * B(mode, cb, np.clip(cs, 0, 1))
+            cb = np.where(ab > 0, pb / np.maximum(ab, 1e-12), 0)
+            if mode in (8, 9, 13, 19):   # ADAPTED: only these need operands in 0..1
+                cb = np.clip(cb, 0, 1); cs_b = np.clip(cs, 0, 1)
+            else:
+                cs_b = cs
+            pr = (1 - as_) * pb + (1 - ab) * ps + as_ * ab * B(mode, cb, cs_b)
         ar = as_ + ab - as_ * ab
         acc = np.concatenate([pr, ar], -1)
     if flt:
         return acc
     out = np.where(acc[..., 3:4] > 0, acc[..., :3] / np.maximum(acc[..., 3:4], 1e-12), 0)
+    out = np.clip(out, 0, 1)   # ADAPTED: the byte store clamps; the accumulator itself is unclamped
     return np.concatenate([out, acc[..., 3:4]], -1)
 
 def rand_layer(flt):

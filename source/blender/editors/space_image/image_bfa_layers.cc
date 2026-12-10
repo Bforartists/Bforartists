@@ -48,6 +48,7 @@
 #include <algorithm>
 #include <atomic>
 #include <chrono>
+#include <cmath>
 #include <cstdio>
 #include <cstdlib>
 
@@ -158,6 +159,16 @@ bool stack_read(const Image *flat, Stack &r_stack)
       r_stack.layers.clear();
       return false;
     }
+    if (!read_float(lg, "offset_x", 0.0f, l.offset_x) ||
+        !read_float(lg, "offset_y", 0.0f, l.offset_y) ||
+        !read_float(lg, "scale", 1.0f, l.scale) || !read_float(lg, "rotation", 0.0f, l.rotation))
+    {
+      r_stack.layers.clear();
+      return false;
+    }
+    if (!(l.scale > 1e-6f) || !std::isfinite(l.scale)) {
+      l.scale = 1.0f;
+    }
     l.visible = vis != 0;
     l.locked = lock != 0;
     l.reference = ref != 0;
@@ -233,27 +244,37 @@ Image *paint_target(Image *flat, const char **r_error)
  * is NOT implemented and composites as MIX.
  * \{ */
 
-static float blend_channel(const int mode, const float cb, const float cs)
+/* BFA - paint layers spike: scene-linear float layers can hold values above 1 (and below 0), so
+ * multiply, add, subtract, lighten, darken and difference are not clamped. Only screen, overlay,
+ * hard light and exclusion have formulas that need operands in 0..1, so they clamp the blend term
+ * operands. The GPU shader (image_engine_layer_frag.glsl) uses the same functions. */
+static float blend_channel(const int mode, const float cb_in, const float cs_in)
 {
   switch (mode) {
     case IMB_BLEND_ADD:
-      return std::min(1.0f, cb + cs);
+      return cb_in + cs_in;
     case IMB_BLEND_SUB:
-      return std::max(0.0f, cb - cs);
+      return cb_in - cs_in;
     case IMB_BLEND_MUL:
-      return cb * cs;
+      return cb_in * cs_in;
     case IMB_BLEND_LIGHTEN:
-      return std::max(cb, cs);
+      return std::max(cb_in, cs_in);
     case IMB_BLEND_DARKEN:
-      return std::min(cb, cs);
+      return std::min(cb_in, cs_in);
+    case IMB_BLEND_DIFFERENCE:
+      return std::abs(cb_in - cs_in);
+    default:
+      break;
+  }
+  const float cb = math::clamp(cb_in, 0.0f, 1.0f);
+  const float cs = math::clamp(cs_in, 0.0f, 1.0f);
+  switch (mode) {
     case IMB_BLEND_SCREEN:
       return cb + cs - cb * cs;
     case IMB_BLEND_OVERLAY: /* hard light with the operands swapped */
       return (cb <= 0.5f) ? 2.0f * cb * cs : (cs + (2.0f * cb - 1.0f) - cs * (2.0f * cb - 1.0f));
     case IMB_BLEND_HARDLIGHT:
       return (cs <= 0.5f) ? 2.0f * cb * cs : (cb + (2.0f * cs - 1.0f) - cb * (2.0f * cs - 1.0f));
-    case IMB_BLEND_DIFFERENCE:
-      return std::abs(cb - cs);
     case IMB_BLEND_EXCLUSION:
       return cb + cs - 2.0f * cb * cs;
     default:
@@ -309,6 +330,12 @@ void stats_print_reset(const char *tag)
 }
 
 /** Hash of everything in the stack that changes the flattened result except pixel content. */
+/* BFA - paint layers spike: bit in ImBuf::userflags set on a flat buffer by #flatten. A regenerated
+ * buffer (colour space change, reload, undo) is a new ImBuf and does not carry it, so
+ * #reflatten_all re-blends it even when the stack hash is unchanged. Not in IMB_imbuf_types.hh to
+ * avoid a full rebuild in the spike. */
+static constexpr int FLATTENED_FLAG = 1 << 20;
+
 static uint64_t stack_signature(const Stack &stack)
 {
   uint64_t h = 1469598103934665603ull;
@@ -450,8 +477,8 @@ bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
             else {
               const float invb = 1.0f / ab;
               for (int c = 0; c < 3; c++) {
-                const float cb = math::clamp(p[c] * invb, 0.0f, 1.0f);
-                const float B = blend_channel(s.mode, cb, math::clamp(cs[c], 0.0f, 1.0f));
+                /* BFA - paint layers spike: no clamp here, see blend_channel. */
+                const float B = blend_channel(s.mode, p[c] * invb, cs[c]);
                 p[c] = (1.0f - as) * p[c] + (1.0f - ab) * ps[c] + as * ab * B;
               }
             }
@@ -483,6 +510,10 @@ bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
 
     IMB_partial_update_mark_region(fb, rect);
     IMB_mark_dirty(fb);
+  }
+  if (BLI_rcti_size_x(&rect) >= fb->x && BLI_rcti_size_y(&rect) >= fb->y) {
+    /* Only a whole-image flatten makes the buffer a valid flatten. */
+    fb->userflags |= FLATTENED_FLAG;
   }
 
   for (Src &s : srcs) {
@@ -545,7 +576,13 @@ void reflatten_all(Main *bmain)
      * the layers are handled by the image undo path, not here). */
     const uint64_t *old_sig = flatten_signatures().lookup_ptr(&flat);
     if (old_sig != nullptr && *old_sig == stack_signature(stack)) {
-      continue;
+      /* BFA - paint layers spike: only skip when the flat's current buffer carries the flag. */
+      ImBuf *fb = BKE_image_acquire_ibuf(&flat, nullptr, nullptr);
+      const bool valid = fb != nullptr && (fb->userflags & FLATTENED_FLAG) != 0;
+      BKE_image_release_ibuf(&flat, fb, nullptr);
+      if (valid) {
+        continue;
+      }
     }
     if (flatten(&flat, nullptr)) {
       DEG_id_tag_update(&flat.id, 0);

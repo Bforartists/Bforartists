@@ -20,6 +20,7 @@
 #include "BLI_math_color_blend.hh"
 #include "BLI_math_color_c.hh"
 #include "BLI_stack_c.hh"
+#include "BLI_time.hh" /* BFA - paint layers spike: throttled flatten timing. */
 #include "BLI_task_c.hh"
 
 #include "BKE_brush.hh"
@@ -142,6 +143,10 @@ struct ImagePaintState {
   Image *flat;
   /** Union of the pixel regions re-blended into the flat image during this stroke. */
   rcti flat_dirty;
+  /* BFA - paint layers spike: part of #flat_dirty not yet flattened, and the time of the last
+   * flatten (throttled mode). */
+  rcti flat_pending;
+  double flat_last_time;
   ImBuf *clonecanvas;
 
   bool do_masking;
@@ -1693,6 +1698,8 @@ void *paint_2d_new_stroke(bContext *C, wmOperator *op, const BrushStrokeMode mod
     }
   }
   BLI_rcti_init_minmax(&s->flat_dirty);
+  BLI_rcti_init_minmax(&s->flat_pending);
+  s->flat_last_time = 0.0;
   ed::image_layers::stats_print_reset("before-stroke");
 
   if (s->image == nullptr) {
@@ -1774,12 +1781,25 @@ void paint_2d_redraw(const bContext *C, void *ps, bool final)
 
       imapaint_image_update(ibuf);
 
-      /* BFA - paint layers spike: re-blend the dirty region into the flat image. */
+      /* BFA - paint layers spike: the Image Editor draws the layer stack on the GPU, so the flat
+       * image is an output. By default it is re-blended once, at stroke end, over the whole
+       * accumulated dirty rectangle. BFA_LAYERS_FLATTEN_PER_DAB=1 restores the old behaviour (every
+       * redraw), BFA_LAYERS_FLATTEN_MS=<n> flattens at most every n milliseconds. */
       if (s->flat != s->image) {
         const rcti dirty = get_imapaintpartial()->dirty_region;
         if (!BLI_rcti_is_empty(&dirty)) {
-          ed::image_layers::flatten(s->flat, &dirty);
           BLI_rcti_do_minmax_rcti(&s->flat_dirty, &dirty);
+          BLI_rcti_do_minmax_rcti(&s->flat_pending, &dirty);
+          static const bool per_dab = getenv("BFA_LAYERS_FLATTEN_PER_DAB") != nullptr;
+          static const double throttle_ms = getenv("BFA_LAYERS_FLATTEN_MS") ?
+                                                atof(getenv("BFA_LAYERS_FLATTEN_MS")) :
+                                                0.0;
+          const double now = BLI_time_now_seconds();
+          if (per_dab || (throttle_ms > 0.0 && (now - s->flat_last_time) * 1000.0 >= throttle_ms)) {
+            ed::image_layers::flatten(s->flat, &s->flat_pending);
+            BLI_rcti_init_minmax(&s->flat_pending);
+            s->flat_last_time = now;
+          }
         }
       }
 
@@ -1805,6 +1825,11 @@ void paint_2d_redraw(const bContext *C, void *ps, bool final)
     WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, s->image);
     DEG_id_tag_update(&s->image->id, 0);
     if (s->flat != s->image) {
+      if (!BLI_rcti_is_empty(&s->flat_pending)) {
+        /* BFA - paint layers spike: the one flatten of the stroke (default mode). */
+        ed::image_layers::flatten(s->flat, &s->flat_pending);
+        BLI_rcti_init_minmax(&s->flat_pending);
+      }
       /* BFA - paint layers spike: the flat image is what the rest of the file sees. The depsgraph
        * is tagged once, here, and other stacks sharing this layer image are re-blended now. */
       WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, s->flat);

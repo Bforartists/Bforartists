@@ -50,6 +50,10 @@ struct State {
   Framebuffer depth_fb = {"Image.Depth"};
   Framebuffer color_fb = {"Image.Color"};
 
+  /* BFA - paint layers spike: screen sized accumulation targets for the GPU layer compositing. */
+  Texture layers_tx[2] = {{"Image.Layers.A"}, {"Image.Layers.B"}};
+  Framebuffer layers_fb[2] = {{"Image.Layers.A"}, {"Image.Layers.B"}};
+
   PassSimple depth_ps = {"Image.Depth"};
   PassSimple image_ps = {"Image.Color"};
 

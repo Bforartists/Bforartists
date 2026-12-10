@@ -36,6 +36,9 @@ class ShaderModule {
   ShaderPtr color = shader("image_engine_color_shader");
   ShaderPtr image = shader("image_engine_image_shader");
   ShaderPtr image_tiled = shader("image_engine_image_tiled_shader");
+  /* BFA - paint layers spike: GPU compositing of a layer stack. */
+  ShaderPtr layer = shader("image_engine_layer_shader");
+  ShaderPtr layers_final = shader("image_engine_layers_final_shader");
 
   /** Module */
   /** Only to be used by Instance constructor. */

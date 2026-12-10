@@ -46,3 +46,19 @@ Rules:
 - v1 readers may refuse (do nothing) when a layer image differs in size or float/byte type from
   the flat image.
 - No DNA changes anywhere in this spike.
+
+## v1.1 optional keys, GPU display only
+
+Per layer, all optional (absent = default). They are read by the Image Editor's GPU drawing only.
+The CPU flatten ignores them, so **for a transformed layer the editor display and the flat image
+differ** (the flat keeps the layer untransformed at the image origin).
+
+```python
+"offset_x": 0,       # pixels in flat image space, int or float. Default placement: the layer's lower left
+"offset_y": 0,       #   corner on the flat's origin; the offset moves the layer from there
+"scale": 1.0,        # float > 0, about the layer centre
+"rotation": 0.0,     # radians, counter-clockwise on screen (y up), about the layer centre
+```
+
+Layer images may have a different size than the flat for display. Integer offsets with scale 1 and
+rotation 0 sample point-wise (pixel exact); anything else is filtered bilinearly (not mip-mapped).

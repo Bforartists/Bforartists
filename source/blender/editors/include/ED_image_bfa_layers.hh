@@ -30,6 +30,17 @@ struct Layer {
   bool reference = false;
   float opacity = 1.0f;
   int blend = 0; /* IMB_BlendMode */
+  /* BFA - paint layers spike v1.1: optional transform keys, used by the GPU display only (the CPU
+   * flatten ignores them, so display and flat differ for transformed layers). Offset in flat image
+   * pixels, scale about the layer centre, rotation in radians (counter-clockwise, y up). */
+  float offset_x = 0.0f;
+  float offset_y = 0.0f;
+  float scale = 1.0f;
+  float rotation = 0.0f;
+  bool has_transform() const
+  {
+    return offset_x != 0.0f || offset_y != 0.0f || scale != 1.0f || rotation != 0.0f;
+  }
 };
 
 struct Stack {
