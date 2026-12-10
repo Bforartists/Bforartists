@@ -5,6 +5,7 @@
     Opacity
 The panel has no mode poll, so it is identical in View and Paint mode.
 Panel title and labels are plain text. Operators and menu entries carry icons, the sub-menu entry none.
+Every button calls a native image.bfa_* operator (image_bfa_layer_ops.cc), each one undo step.
 """
 import bpy
 from bpy.types import Menu, Panel, UIList
@@ -29,18 +30,19 @@ class BFAPL_MT_layer_specials(Menu):
 
     def draw(self, context):
         layout = self.layout
-        layout.operator("bfa_pl.duplicate", text="Duplicate Layer", icon='DUPLICATE')
-        layout.operator("bfa_pl.merge_down", text="Merge Down", icon='MERGE')
+        flat = ops.find_flat(context)
+        name = flat.name if flat else ""
+        layout.operator("image.bfa_layer_duplicate", text="Duplicate Layer", icon='DUPLICATE').image = name
+        layout.operator("image.bfa_layer_merge_down", text="Merge Down", icon='MERGE').image = name
         layout.separator()
         layout.operator("bfa_pl.add_image", text="Add Image as Layer", icon='FILE_IMAGE')
-        layout.operator("bfa_pl.paste", text="Paste as Layer", icon='PASTEDOWN')
         layout.separator()
-        layout.operator("bfa_pl.flatten", text="Flatten", icon='FILE_REFRESH')
+        op = layout.operator("image.bfa_layers_refresh", text="Update Flat Picture", icon='FILE_REFRESH')
+        op.force = True
+        op.image = name
         layout.separator()
         layout.operator("bfa_pl.export_ora", text="Export OpenRaster", icon='EXPORT')
         layout.operator("bfa_pl.import_ora", text="Import OpenRaster", icon='IMPORT')
-        layout.separator()
-        layout.operator("bfa_pl.make_plain", text="Make Plain", icon='X')
 
 
 class IMAGE_PT_bfapl_layers(Panel):
@@ -54,7 +56,9 @@ class IMAGE_PT_bfapl_layers(Panel):
         wm = context.window_manager
         flat = ops.find_flat(context)
         if flat is None:
-            layout.operator("bfa_pl.make_layered", text="Make Layered", icon='RENDERLAYERS')
+            img = getattr(context.space_data, "image", None)
+            if img is not None and img.size[0] and img.source != 'TILED':
+                layout.operator("image.bfa_make_layered", text="Make Layered", icon='RENDERLAYERS').image = img.name
             layout.operator("bfa_pl.import_ora", text="Import OpenRaster", icon='IMPORT')
             return
         reason = stack.linked_reason(flat)
@@ -67,12 +71,14 @@ class IMAGE_PT_bfapl_layers(Panel):
 
         col = row.column()
         sub = col.column(align=True)
-        sub.operator("bfa_pl.new", icon='ADD', text="")
-        sub.operator("bfa_pl.delete", icon='REMOVE', text="")
+        sub.operator("image.bfa_layer_new", icon='ADD', text="").image = flat.name
+        sub.operator("image.bfa_layer_delete", icon='REMOVE', text="").image = flat.name
         col.menu("BFAPL_MT_layer_specials", icon='DOWNARROW_HLT', text="")
         sub = col.column(align=True)
-        sub.operator("bfa_pl.move", icon='TRIA_UP', text="").direction = 'UP'
-        sub.operator("bfa_pl.move", icon='TRIA_DOWN', text="").direction = 'DOWN'
+        op = sub.operator("image.bfa_layer_move", icon='TRIA_UP', text="")
+        op.image, op.direction = flat.name, 1
+        op = sub.operator("image.bfa_layer_move", icon='TRIA_DOWN', text="")
+        op.image, op.direction = flat.name, -1
 
         if 0 <= wm.bfa_pl_index < len(items):
             act = items[wm.bfa_pl_index]
@@ -84,28 +90,7 @@ class IMAGE_PT_bfapl_layers(Panel):
             row.prop(act, "opacity", text="Opacity", slider=True)
 
 
-class IMAGE_PT_bfapl_spike(Panel):
-    bl_space_type = 'IMAGE_EDITOR'
-    bl_region_type = 'UI'
-    bl_category = "Layers"
-    bl_label = "Spike only"
-    bl_parent_id = "IMAGE_PT_bfapl_layers"
-    bl_options = {'DEFAULT_CLOSED'}
-
-    @classmethod
-    def poll(cls, context):
-        return ops.find_flat(context) is not None
-
-    def draw(self, context):
-        layout = self.layout
-        painting = bool(context.window_manager.bfa_pl_paint)
-        layout.label(text="Workaround without the C++ stroke redirect.")
-        layout.label(text="The editor shows only the active layer.")
-        layout.operator("bfa_pl.paint_toggle", text="Stop Painting Layer" if painting else "Paint Active Layer",
-                        icon='BRUSH_DATA', depress=painting)
-
-
-classes = (BFAPL_UL_layers, BFAPL_MT_layer_specials, IMAGE_PT_bfapl_layers, IMAGE_PT_bfapl_spike)
+classes = (BFAPL_UL_layers, BFAPL_MT_layer_specials, IMAGE_PT_bfapl_layers)
 
 
 def register():

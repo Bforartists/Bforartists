@@ -1,12 +1,12 @@
-"""Open the paint layers spike by hand.
+"""Open the merged paint layers prototype by hand.
 
-Run with the spike build (native stroke redirect) so that Paint mode paints the active layer:
+    bforartists.exe --python try_it.py        (try_it.bat in the worktree does exactly this)
 
-    bforartists.exe --python try_it.py
-
-Loads both prototype add-ons without installing them, builds the layered demo picture "Matte_01"
-and shows it in the Image Editor with the sidebar open. Set BFA_SPIKE_ORA to a file path to only
-write the demo as OpenRaster (works headless with -b) and quit.
+Needs the prototype build (native stroke redirect, GPU stack drawing, image.bfa_* layer operators).
+Loads both prototype add-ons from the source folders without installing them, builds the layered
+demo picture "Matte_01" THROUGH THE NATIVE OPERATORS (image.bfa_make_layered, image.bfa_layer_new_from_image,
+image.bfa_layer_set, image.bfa_layer_new) and shows it in the Image Editor with the sidebar open (tab "Layers").
+Set BFA_SPIKE_ORA to a file path to only write the demo as OpenRaster (works headless with -b) and quit.
 """
 import os
 import sys
@@ -72,18 +72,23 @@ def pixels(fn):
 
 
 def build():
+    """Sky is the picture itself, made layered (it becomes layer "Sky"); every other layer starts as a
+    temporary image named like the layer and is copied in by the native operator."""
     flat = bpy.data.images.new("Matte_01", W, H, alpha=True)
-    stack.set_pixels(flat, np.zeros((H, W, 4), np.float32))
-    stack.make_layered(flat, "Sky")
-    stack.set_pixels(stack.layer(flat, 0).image, pixels(sky))
-    stack.add_layer(flat, "Hills", pixels=pixels(hills))
-    stack.add_layer(flat, "Sun", pixels=pixels(sun))
-    stack.add_layer(flat, "Glow", pixels=pixels(glow)).set(blend=stack.ADD, opacity=0.7)
-    stack.add_layer(flat, "Trees", pixels=pixels(tree))
-    # An empty layer on top to paint on.
-    stack.add_layer(flat, "Paint", pixels=np.zeros((H, W, 4), np.float32))
-    stack.set_active(flat, 5)
-    stack.flatten(flat)
+    stack.set_pixels(flat, pixels(sky))
+    bpy.ops.image.bfa_make_layered(image=flat.name)
+    bpy.ops.image.bfa_layer_set(image=flat.name, index=0, name="Sky")
+    for i, (name, fn, settings) in enumerate((("Hills", hills, {}), ("Sun", sun, {}), ("Glow", glow, {"blend": 1, "opacity": 0.7}),
+                                              ("Trees", tree, {}))):
+        tmp = bpy.data.images.new(name, W, H, alpha=True)
+        stack.set_pixels(tmp, pixels(fn))
+        bpy.ops.image.bfa_layer_new_from_image(image=flat.name, source=tmp.name)
+        bpy.ops.image.bfa_layer_set(image=flat.name, index=i + 1, name=name, **settings)
+        bpy.data.images.remove(tmp)
+    # An empty layer on top to paint on (new layers start transparent and become the active layer).
+    bpy.ops.image.bfa_layer_new(image=flat.name)
+    bpy.ops.image.bfa_layer_set(image=flat.name, index=5, name="Paint")
+    bpy.ops.image.bfa_layers_refresh()
     return flat
 
 

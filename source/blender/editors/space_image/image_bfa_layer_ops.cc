@@ -5,7 +5,19 @@
 /** \file
  * \ingroup spimage
  *
- * BFA - paint layers spike (layer undo). Prototype to find a workable design, not shippable code.
+ * BFA - paint layers: the layer operators of the Layers panel (`image.bfa_make_layered`,
+ * `bfa_layer_new`, `_new_from_image`, `_duplicate`, `_delete`, `_merge_down`, `_move`, `_set`,
+ * `bfa_layers_pack`), their undo step type, and the refresh machinery (refresh/lazy refresh
+ * operators, save/render/load callbacks).
+ *
+ * Data model: FORMAT.md in `_misc/spikes/paint-01-image-layers/`; the stack is read and written here
+ * as a #FullStack (all keys including names and transform) and as a #Stack (image_bfa_layers.cc) for
+ * blending. Layer images are named `.<flat name>.<layer name>`; the layer's display name is only the
+ * `name` key. Operators carry no OPTYPE_UNDO: each pushes its own undo step (below).
+ * Known limits: snapshots are keyed by datablock NAME (a layer image renamed outside the panel
+ * is not restored), full-layer copies for dense layers, a layer operation in sculpt mode may lose
+ * pixels, mixed byte/float images are refused. Env vars BFA_LAYERS_LOG and BFA_LAYERS_NEG are TEMPORARY
+ * test aids (log file, negative control) to be removed with the prototype.
  *
  * Design ("B+"): a layer operation is ONE user visible undo step made of two stack entries:
  *
@@ -37,11 +49,16 @@
 #include "BKE_lib_id.hh"
 #include "BKE_main.hh"
 #include "BKE_report.hh"
+#include "BKE_callbacks.hh"
+#include "BKE_global.hh"
 #include "BKE_undo_system.hh"
+#include "BLI_path_utils.hh"
+#include "BLI_time.hh"
 
 #include "DNA_ID.h"
 #include "DNA_image_types.h"
 #include "DNA_space_types.h"
+#include "DNA_windowmanager_types.h"
 
 #include "IMB_imbuf.hh"
 #include "IMB_imbuf_types.hh"
@@ -59,9 +76,12 @@
 #include "WM_api.hh"
 #include "WM_types.hh"
 
+#include "ED_screen.hh"
+
 #include "image_bfa_layer_ops.hh"
 
 #include <algorithm>
+#include <cmath>
 #include <chrono>
 #include <cstdio>
 #include <cstdlib>
@@ -80,8 +100,15 @@ namespace blender::ed::image_layers {
 struct Entry {
   Image *image = nullptr;
   std::string name;
-  int visible = 1, locked = 0, blend = 0, reference = 0, offset_x = 0, offset_y = 0;
+  int visible = 1, locked = 0, blend = 0, reference = 0;
   float opacity = 1.0f;
+  /* the transform keys (FORMAT.md v1.1) were dropped by the stack writer
+   * before, so any layer operation reset them. They are kept now. */
+  float offset_x = 0.0f, offset_y = 0.0f, scale = 1.0f, rotation = 0.0f;
+  bool has_transform() const
+  {
+    return offset_x != 0.0f || offset_y != 0.0f || scale != 1.0f || rotation != 0.0f;
+  }
 };
 
 struct FullStack {
@@ -162,8 +189,13 @@ static bool stack_read_full(const Image *flat, FullStack &r)
     en.locked = idp_int(lg, "locked", 0);
     en.reference = idp_int(lg, "reference", 0);
     en.blend = idp_int(lg, "blend", 0);
-    en.offset_x = idp_int(lg, "offset_x", 0);
-    en.offset_y = idp_int(lg, "offset_y", 0);
+    en.offset_x = idp_float(lg, "offset_x", 0.0f);
+    en.offset_y = idp_float(lg, "offset_y", 0.0f);
+    en.scale = idp_float(lg, "scale", 1.0f);
+    en.rotation = idp_float(lg, "rotation", 0.0f);
+    if (!(en.scale > 1e-6f)) {
+      en.scale = 1.0f;
+    }
     en.opacity = math::clamp(idp_float(lg, "opacity", 1.0f), 0.0f, 1.0f);
     r.e.push_back(std::move(en));
   }
@@ -196,8 +228,25 @@ static void stack_write_full(Image *flat, const FullStack &st)
     IDP_AddToGroup(lg, IDP_New(IDP_DOUBLE, &dv, "opacity"));
     IDP_AddToGroup(lg, IDP_NewInt(en.blend, "blend"));
     IDP_AddToGroup(lg, IDP_NewInt(en.reference, "reference"));
-    IDP_AddToGroup(lg, IDP_NewInt(en.offset_x, "offset_x"));
-    IDP_AddToGroup(lg, IDP_NewInt(en.offset_y, "offset_y"));
+    /* Whole numbers stay ints (as the Python side writes them), anything else is a double. */
+    auto add_num = [&](float v, const char *key) {
+      if (v == std::round(v) && std::abs(v) < 1e9f) {
+        IDP_AddToGroup(lg, IDP_NewInt(int(v), key));
+      }
+      else {
+        IDPropertyTemplate nv = {};
+        nv.d = double(v);
+        IDP_AddToGroup(lg, IDP_New(IDP_DOUBLE, &nv, key));
+      }
+    };
+    add_num(en.offset_x, "offset_x");
+    add_num(en.offset_y, "offset_y");
+    if (en.scale != 1.0f) {
+      add_num(en.scale, "scale");
+    }
+    if (en.rotation != 0.0f) {
+      add_num(en.rotation, "rotation");
+    }
     IDP_AddToGroup(layers, lg);
   }
   IDP_AddToGroup(bfa, layers);
@@ -532,12 +581,21 @@ void layer_ops_after_memfile_decode(Main *bmain)
       fclose(f);
     }
   }
+  const bool applied_pixels = !g_pending.empty();
   for (const Pending &p : g_pending) {
     Image *im = reinterpret_cast<Image *>(BKE_libblock_find_name(bmain, ID_IM, p.name.c_str()));
     if (im && p.snap) {
       if (!image_apply_snap(im, *p.snap)) {
         fprintf(stderr, "BFA layer undo: could not apply snapshot to '%s'\n", p.name.c_str());
       }
+    }
+    else if (im == nullptr && p.snap) {
+      /* the snapshots are keyed by datablock name (known weakness). A layer
+       * image renamed from outside the panel (Outliner, Python) cannot be found any more. */
+      fprintf(stderr,
+              "BFA layer undo: no image named '%s' (renamed since the step was recorded?), its "
+              "pixels are not restored\n",
+              p.name.c_str());
     }
   }
   g_pending.clear();
@@ -556,8 +614,12 @@ void layer_ops_after_memfile_decode(Main *bmain)
       }
     }
   }
-  /* Unconditional re-flatten: the flat's own buffer may have been regenerated or kept stale, which
-   * a stack hash cannot tell. */
+  /* this used to re-flatten every layered image unconditionally after
+   * EVERY memfile decode (157 ms with 30 layers at 4K, on any undo). Now the flats are only marked
+   * out of date when it matters: when layer pixels were put back here the stack signature cannot
+   * tell, so every layered flat is marked. Changed parameters or a regenerated buffer are found by
+   * #is_out_of_date in #after_memfile_undo. The refresh is lazy. BFA_LAYERS_EAGER=1 restores the
+   * unconditional flatten. */
   for (Image &flat : bmain->images) {
     if (flat.id.properties == nullptr) {
       continue;
@@ -566,7 +628,13 @@ void layer_ops_after_memfile_decode(Main *bmain)
     if (!stack_read(&flat, stack)) {
       continue;
     }
-    if (flatten(&flat, nullptr)) {
+    if (eager_mode()) {
+      if (flatten(&flat, nullptr)) {
+        DEG_id_tag_update(&flat.id, 0);
+      }
+    }
+    else if (applied_pixels) {
+      mark_out_of_date(&flat);
       DEG_id_tag_update(&flat.id, 0);
     }
   }
@@ -687,7 +755,11 @@ static Image *new_layer_image(Main *bmain, const Image *flat, const std::string 
   if (w <= 0 || h <= 0) {
     return nullptr;
   }
-  const std::string name = std::string(flat->id.name + 2) + "." + layer_name;
+  /* the leading dot hides the layer images from every image picker
+   * (OPTIONS.md, option B), so a painting shows as one image. The layer's display name is the
+   * `name` key of the stack and is never written to the datablock name afterwards: the undo
+   * snapshots are keyed by datablock name, so the panel renames only the key. */
+  const std::string name = "." + std::string(flat->id.name + 2) + "." + layer_name;
   const float transparent[4] = {0.0f, 0.0f, 0.0f, 0.0f};
   Image *im = BKE_image_add_generated(
       bmain, w, h, name.c_str(), 32, is_float, IMA_GENTYPE_BLANK, transparent, false, false, false);
@@ -756,9 +828,17 @@ static bool copy_pixels(Image *dst, Image *src, const bool nearest_resample, con
 static wmOperatorStatus op_finish(bContext *C, wmOperator *op, OpCtx &c, const bool push)
 {
   stack_write_full(c.flat, c.st);
-  const char *err = nullptr;
-  if (!flatten(c.flat, nullptr, &err)) {
-    BKE_report(op->reports, RPT_WARNING, err ? err : "Flatten failed");
+  /* the stored (flat) picture is only marked out of date here and
+   * refreshed lazily, before save, render and pack (see ED_image_bfa_layers.hh). The editor draws
+   * the stack on the GPU meanwhile. BFA_LAYERS_EAGER=1 restores the immediate flatten. */
+  if (eager_mode()) {
+    const char *err = nullptr;
+    if (!flatten(c.flat, nullptr, &err)) {
+      BKE_report(op->reports, RPT_WARNING, err ? err : "Flatten failed");
+    }
+  }
+  else {
+    mark_out_of_date(c.flat);
   }
   DEG_id_tag_update(&c.flat->id, 0);
   WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, c.flat);
@@ -768,6 +848,7 @@ static wmOperatorStatus op_finish(bContext *C, wmOperator *op, OpCtx &c, const b
   }
   const double ms = std::chrono::duration<double, std::milli>(Clock::now() - c.t0).count();
   log_stat(op->type->idname, ms, bytes);
+  request_lazy_refresh(C);
   return OPERATOR_FINISHED;
 }
 
@@ -817,19 +898,48 @@ static wmOperatorStatus layer_new_from_image_exec(bContext *C, wmOperator *op)
   }
   char sname[MAX_ID_NAME];
   RNA_string_get(op->ptr, "source", sname);
-  Image *src = sname[0] ? find_image(c.bmain, sname) : nullptr;
+  /* "Add Image as Layer" gives a file path. The file is loaded into a
+   * temporary image datablock that is deleted again before the undo step is pushed. */
+  char filepath[FILE_MAX] = "";
+  if (RNA_struct_find_property(op->ptr, "filepath")) {
+    RNA_string_get(op->ptr, "filepath", filepath);
+  }
+  Image *src = nullptr;
+  Image *tmp_loaded = nullptr;
+  std::string base_name;
+  if (sname[0]) {
+    src = find_image(c.bmain, sname);
+    base_name = sname;
+  }
+  else if (filepath[0]) {
+    char abs[FILE_MAX];
+    STRNCPY(abs, filepath);
+    BLI_path_abs(abs, BKE_main_blendfile_path(c.bmain));
+    src = tmp_loaded = BKE_image_load(c.bmain, abs, false);
+    char file[FILE_MAX];
+    STRNCPY(file, BLI_path_basename(abs));
+    BLI_path_extension_strip(file);
+    base_name = file;
+  }
   if (src == nullptr || src == c.flat) {
     BKE_report(op->reports, RPT_ERROR, "Source image not found");
     return OPERATOR_CANCELLED;
   }
-  const std::string name = unique_name(c.st, src->id.name + 2);
+  const std::string name = unique_name(c.st, base_name);
   Image *im = new_layer_image(c.bmain, c.flat, name);
   if (im == nullptr) {
+    if (tmp_loaded) {
+      BKE_id_delete(c.bmain, tmp_loaded);
+    }
     BKE_report(op->reports, RPT_ERROR, "Image has no pixels");
     return OPERATOR_CANCELLED;
   }
   const char *err = nullptr;
-  if (!copy_pixels(im, src, true, &err)) {
+  const bool copied = copy_pixels(im, src, true, &err);
+  if (tmp_loaded) {
+    BKE_id_delete(c.bmain, tmp_loaded);
+  }
+  if (!copied) {
     BKE_id_delete(c.bmain, im);
     BKE_report(op->reports, RPT_ERROR, err);
     return OPERATOR_CANCELLED;
@@ -1076,6 +1186,10 @@ static wmOperatorStatus layer_merge_down_exec(bContext *C, wmOperator *op)
     BKE_report(op->reports, RPT_ERROR, "Merge needs two visible, non-reference layers");
     return OPERATOR_CANCELLED;
   }
+  if (low.has_transform() || top.has_transform()) {
+    BKE_report(op->reports, RPT_ERROR, "Layer is moved, scaled or rotated: merge would lose the placement");
+    return OPERATOR_CANCELLED;
+  }
   if (low.image == top.image || low.image == c.flat || top.image == c.flat) {
     BKE_report(op->reports, RPT_ERROR, "Layers share an image");
     return OPERATOR_CANCELLED;
@@ -1177,6 +1291,18 @@ static wmOperatorStatus layer_set_exec(bContext *C, wmOperator *op)
     RNA_string_get(op->ptr, "name", nm);
     e.name = nm;
   }
+  if (RNA_struct_property_is_set(op->ptr, "offset_x")) {
+    e.offset_x = RNA_float_get(op->ptr, "offset_x");
+  }
+  if (RNA_struct_property_is_set(op->ptr, "offset_y")) {
+    e.offset_y = RNA_float_get(op->ptr, "offset_y");
+  }
+  if (RNA_struct_property_is_set(op->ptr, "scale")) {
+    e.scale = RNA_float_get(op->ptr, "scale");
+  }
+  if (RNA_struct_property_is_set(op->ptr, "rotation")) {
+    e.rotation = RNA_float_get(op->ptr, "rotation");
+  }
   if (RNA_struct_property_is_set(op->ptr, "make_active") && RNA_boolean_get(op->ptr, "make_active"))
   {
     c.st.active = i;
@@ -1223,7 +1349,7 @@ static wmOperatorStatus make_layered_exec(bContext *C, wmOperator *op)
   return op_finish(C, op, c, true);
 }
 
-/** Pack every layer image and the flat (spike helper for saving; not undoable). */
+/** Pack every layer image and the flat so a saved file keeps generated pixels (not undoable). */
 static wmOperatorStatus layers_pack_exec(bContext *C, wmOperator *op)
 {
   OpCtx c;
@@ -1231,6 +1357,10 @@ static wmOperatorStatus layers_pack_exec(bContext *C, wmOperator *op)
     return OPERATOR_CANCELLED;
   }
   int n = 0;
+  /* the flat is refreshed before it is packed. */
+  if (is_out_of_date(c.flat)) {
+    flatten(c.flat, nullptr);
+  }
   for (const Entry &e : c.st.e) {
     if (e.image) {
       n += BKE_image_memorypack(e.image) ? 1 : 0;
@@ -1239,6 +1369,96 @@ static wmOperatorStatus layers_pack_exec(bContext *C, wmOperator *op)
   n += BKE_image_memorypack(c.flat) ? 1 : 0;
   UNUSED_VARS(C, n);
   return OPERATOR_FINISHED;
+}
+
+/** Test helper and Flatten command: refresh the flat pictures that are out of date. With
+ * `check_only` nothing is changed and the result says whether any flat is out of date:
+ * FINISHED = at least one is, CANCELLED = all are up to date. */
+static wmOperatorStatus layers_refresh_exec(bContext *C, wmOperator *op)
+{
+  Main *bmain = CTX_data_main(C);
+  if (RNA_boolean_get(op->ptr, "check_only")) {
+    for (Image &flat : bmain->images) {
+      if (flat.id.properties && is_out_of_date(&flat)) {
+        return OPERATOR_FINISHED;
+      }
+    }
+    return OPERATOR_CANCELLED;
+  }
+  if (RNA_boolean_get(op->ptr, "force")) {
+    char name[MAX_ID_NAME];
+    RNA_string_get(op->ptr, "image", name);
+    Image *flat = name[0] ? find_image(bmain, name) : nullptr;
+    if (flat) {
+      mark_out_of_date(flat);
+    }
+  }
+  const int n = reflatten_all(bmain);
+  if (n > 0) {
+    WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, nullptr);
+  }
+  return OPERATOR_FINISHED;
+}
+
+/* lazy refresh. A modal operator with a timer, started by
+ * #request_lazy_refresh, that refreshes the out of date flats once nothing was changed for a
+ * short while and then ends. Nothing runs while the user keeps changing things. */
+static constexpr double LAZY_REFRESH_DELAY = 0.35;
+
+struct LazyState {
+  double last_change = 0.0;
+  double last_tick = 0.0;
+  bool running = false;
+};
+static LazyState g_lazy;
+
+static wmOperatorStatus lazy_refresh_invoke(bContext *C, wmOperator *op, const wmEvent * /*event*/)
+{
+  wmWindowManager *wm = CTX_wm_manager(C);
+  wmWindow *win = CTX_wm_window(C);
+  if (win == nullptr && wm) {
+    win = wm->windows.first();
+  }
+  if (wm == nullptr || win == nullptr) {
+    return OPERATOR_CANCELLED;
+  }
+  op->customdata = WM_event_timer_add(wm, win, TIMER, 0.1);
+  g_lazy.running = true;
+  g_lazy.last_tick = BLI_time_now_seconds();
+  WM_event_add_modal_handler(C, op);
+  return OPERATOR_RUNNING_MODAL;
+}
+
+static void lazy_refresh_end(bContext *C, wmOperator *op)
+{
+  wmTimer *timer = static_cast<wmTimer *>(op->customdata);
+  if (timer) {
+    WM_event_timer_remove(CTX_wm_manager(C), timer->win, timer);
+    op->customdata = nullptr;
+  }
+  g_lazy.running = false;
+}
+
+static wmOperatorStatus lazy_refresh_modal(bContext *C, wmOperator *op, const wmEvent *event)
+{
+  if (event->type != TIMER || event->customdata != op->customdata) {
+    return OPERATOR_PASS_THROUGH;
+  }
+  const double now = BLI_time_now_seconds();
+  g_lazy.last_tick = now;
+  if (now - g_lazy.last_change < LAZY_REFRESH_DELAY) {
+    return OPERATOR_RUNNING_MODAL | OPERATOR_PASS_THROUGH;
+  }
+  if (reflatten_all(CTX_data_main(C)) > 0) {
+    WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, nullptr);
+  }
+  lazy_refresh_end(C, op);
+  return OPERATOR_FINISHED;
+}
+
+static void lazy_refresh_cancel(bContext *C, wmOperator *op)
+{
+  lazy_refresh_end(C, op);
 }
 
 /** Test helper: write the undo stack (index, type, skip, active, name) to BFA_LAYERS_LOG. */
@@ -1294,8 +1514,8 @@ BFA_LAYER_OT(OT_layer_new,
              0)
 BFA_LAYER_OT(OT_layer_new_from_image,
              "IMAGE_OT_bfa_layer_new_from_image",
-             "New Paint Layer From Image",
-             "Spike: new layer with the pixels of another image",
+             "Add Image as Layer",
+             "New layer with the pixels of an image or image file, resampled to the canvas size",
              ed::image_layers::layer_new_from_image_exec,
              0)
 BFA_LAYER_OT(OT_layer_duplicate,
@@ -1347,8 +1567,81 @@ BFA_LAYER_OT(OT_layers_pack,
              ed::image_layers::layers_pack_exec,
              0)
 
+void ed::image_layers::request_lazy_refresh(bContext *C)
+{
+  const double now = BLI_time_now_seconds();
+  g_lazy.last_change = now;
+  if (C == nullptr || eager_mode() || CTX_wm_manager(C) == nullptr) {
+    return;
+  }
+  if (g_lazy.running && now - g_lazy.last_tick < 1.0) {
+    return;
+  }
+  if (G.background || CTX_wm_window(C) == nullptr) {
+    /* No window to run the timer in (background mode, or called from a script before the window
+     * exists): the refresh then happens before save, render, pack, or on the next request. */
+    return;
+  }
+  WM_operator_name_call(
+      C, "IMAGE_OT_bfa_layers_lazy_refresh", wm::OpCallContext::InvokeDefault, nullptr, nullptr);
+}
+
+void ed::image_layers::after_memfile_undo(bContext *C, Main *bmain)
+{
+  if (eager_mode()) {
+    reflatten_all(bmain);
+    return;
+  }
+  for (Image &flat : bmain->images) {
+    if (flat.id.properties && is_out_of_date(&flat)) {
+      request_lazy_refresh(C);
+      return;
+    }
+  }
+}
+
+static bCallbackFuncStore g_cb_save_pre = {};
+static bCallbackFuncStore g_cb_render_init = {};
+static bCallbackFuncStore g_cb_load_post = {};
+
+void ed::image_layers::register_refresh_callbacks()
+{
+  /* refresh the out of date flats before the file is written and before a
+   * render starts (the render reads the flat as a texture), and trust the flats of a loaded file. */
+  g_cb_save_pre.func = [](Main *bmain, PointerRNA **, int, void *) { reflatten_all(bmain); };
+  /* The Main passed to RENDER_INIT is the previous render's (null on the first one): use the global. */
+  g_cb_render_init.func = [](Main *, PointerRNA **, int, void *) { reflatten_all(G_MAIN); };
+  g_cb_load_post.func = [](Main *bmain, PointerRNA **, int, void *) { adopt_loaded_flats(bmain); };
+  BKE_callback_add(&g_cb_save_pre, BKE_CB_EVT_SAVE_PRE);
+  BKE_callback_add(&g_cb_render_init, BKE_CB_EVT_RENDER_INIT);
+  BKE_callback_add(&g_cb_load_post, BKE_CB_EVT_LOAD_POST);
+}
+
 void ed::image_layers::layer_ops_register()
 {
+  register_refresh_callbacks();
+  {
+    WM_operatortype_append([](wmOperatorType *ot) {
+      ot->name = "Refresh Paint Layers Picture";
+      ot->idname = "IMAGE_OT_bfa_layers_refresh";
+      ot->description =
+          "Re-blend the stored picture of every layered image whose layers changed since";
+      ot->exec = ed::image_layers::layers_refresh_exec;
+      ot->flag = 0;
+      RNA_def_boolean(ot->srna, "check_only", false, "Check Only", "Test helper: FINISHED when any picture is out of date, CANCELLED when none is");
+      RNA_def_boolean(ot->srna, "force", false, "Force", "Mark the named image out of date first");
+      RNA_def_string(ot->srna, "image", nullptr, MAX_ID_NAME, "Image", "Name of the flat image for force");
+    });
+    WM_operatortype_append([](wmOperatorType *ot) {
+      ot->name = "Lazy Refresh Paint Layers Picture";
+      ot->idname = "IMAGE_OT_bfa_layers_lazy_refresh";
+      ot->description = "Refresh the stored picture shortly after the last change";
+      ot->invoke = ed::image_layers::lazy_refresh_invoke;
+      ot->modal = ed::image_layers::lazy_refresh_modal;
+      ot->cancel = ed::image_layers::lazy_refresh_cancel;
+      ot->flag = 0;
+    });
+  }
   wmOperatorType *ot;
   auto add = [&](void (*fn)(wmOperatorType *), const char *idname, bool index) {
     WM_operatortype_append(fn);
@@ -1361,6 +1654,7 @@ void ed::image_layers::layer_ops_register()
   add(OT_layer_new, "IMAGE_OT_bfa_layer_new", false);
   ot = add(OT_layer_new_from_image, "IMAGE_OT_bfa_layer_new_from_image", false);
   RNA_def_string(ot->srna, "source", nullptr, MAX_ID_NAME, "Source", "Name of the image to copy");
+  RNA_def_string_file_path(ot->srna, "filepath", nullptr, FILE_MAX, "File Path", "Image file to load as the layer (used when no source is given)");
   add(OT_layer_duplicate, "IMAGE_OT_bfa_layer_duplicate", true);
   add(OT_layer_delete, "IMAGE_OT_bfa_layer_delete", true);
   add(OT_layer_merge_down, "IMAGE_OT_bfa_layer_merge_down", true);
@@ -1374,6 +1668,10 @@ void ed::image_layers::layer_ops_register()
   RNA_def_boolean(ot->srna, "reference", false, "Reference", "");
   RNA_def_string(ot->srna, "name", nullptr, 64, "Name", "");
   RNA_def_boolean(ot->srna, "make_active", false, "Make Active", "");
+  RNA_def_float(ot->srna, "offset_x", 0.0f, -1e6f, 1e6f, "Offset X", "Pixels", -1e4f, 1e4f);
+  RNA_def_float(ot->srna, "offset_y", 0.0f, -1e6f, 1e6f, "Offset Y", "Pixels", -1e4f, 1e4f);
+  RNA_def_float(ot->srna, "scale", 1.0f, 1e-3f, 1e3f, "Scale", "About the layer centre", 0.01f, 10.0f);
+  RNA_def_float(ot->srna, "rotation", 0.0f, -1e3f, 1e3f, "Rotation", "Radians, counter-clockwise", -6.3f, 6.3f);
   add(OT_make_layered, "IMAGE_OT_bfa_make_layered", false);
   add(OT_layers_pack, "IMAGE_OT_bfa_layers_pack", false);
   ot = add(OT_undo_dump, "IMAGE_OT_bfa_undo_dump", false);

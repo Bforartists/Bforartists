@@ -1,5 +1,6 @@
 # SPDX-License-Identifier: GPL-2.0-or-later
-# BFA - research spike, not shippable. Minimal helpers for the layer stack format in FORMAT.md.
+# BFA - prototype: research spike, not shippable. Minimal helpers for the layer stack format in FORMAT.md.
+# Every caller of this module should later call the native ``image.bfa_*`` layer operators instead.
 """Create a stack, add layers, flatten with numpy. Float images only are expected to be exact.
 
 Pixel convention: Blender float image buffers are *premultiplied* (associated alpha). Everything
@@ -68,7 +69,8 @@ def add_layer(flat, name, pixels=None, visible=1, locked=0, opacity=1.0, blend=0
     """Add a layer on top. pixels: (h, w, 4) array or None for transparent."""
     w, h = flat.size
     n = layer_count(flat)
-    img = _new_image("%s.%s" % (flat.name, name), w, h, flat.is_float)
+    # leading dot: layer images stay out of image pickers, the display name is the "name" key below
+    img = _new_image(".%s.%s" % (flat.name, name), w, h, flat.is_float)
     if pixels is not None:
         set_pixels(img, pixels, update=False)
     flat[PROP]["layers"]["L%03d" % n] = {

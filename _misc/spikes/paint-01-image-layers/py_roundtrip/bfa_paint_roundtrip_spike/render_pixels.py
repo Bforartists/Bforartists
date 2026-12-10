@@ -24,7 +24,7 @@ import numpy as np
 from . import stack_min
 
 # BFA spike: the C: drive is nearly full on the dev machine, so temp files go to D:.
-SPIKE_TMP = r"D:\bfa_wt\paint-spike\tmp\py_roundtrip"
+SPIKE_TMP = r"D:\bfa_wt\paint-spike\tmp_roundtrip"
 
 # Name of the scene that rendered last (Render Result is global before PR 167202).
 last_rendered_scene = None

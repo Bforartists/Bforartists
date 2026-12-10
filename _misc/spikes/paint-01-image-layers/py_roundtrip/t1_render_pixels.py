@@ -99,5 +99,5 @@ try:
     r = bpy.ops.bfa_paint.refresh_render_layer(image_name=flat.name)
     rep("refresh refuses when another scene rendered last", False, str(r))
 except RuntimeError as e:
-    rep("refresh refuses when another scene rendered last", "last render was of scene" in str(e), str(e).strip()[:90])
+    rep("refresh refuses when another scene rendered last (the button is disabled by its poll now)", "last render was of scene" in str(e) or "Render scene" in str(e), str(e).strip()[:90])
 

@@ -97,8 +97,10 @@ void IMAGE_OT_clear_render_border(wmOperatorType *ot);
 void IMAGE_OT_tile_add(wmOperatorType *ot);
 void IMAGE_OT_tile_remove(wmOperatorType *ot);
 void IMAGE_OT_tile_fill(wmOperatorType *ot);
-/* BFA - paint layers spike */
+/* BFA - paint layers: declaration of the flatten operator defined in image_bfa_layers.cc, registered
+ * in space_image.cc. */
 void IMAGE_OT_bfa_layers_flatten(wmOperatorType *ot);
+/* BFA - end */
 
 /**
  * Gets active viewer user.

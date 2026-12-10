@@ -5,9 +5,14 @@
 /** \file
  * \ingroup draw_engine
  *
- * BFA - paint layers spike: draw a layered image (the `bfa_paint` stack, see
- * `_misc/spikes/paint-01-image-layers/FORMAT.md`) by compositing every visible layer, reference
- * layers included, on the GPU. Prototype, not shippable code.
+ * BFA - paint layers: drawing mode of the Image Editor for a layered image. The image has the
+ * ID property group `bfa_paint` (FORMAT.md in `_misc/spikes/paint-01-image-layers/`), whose layers
+ * are composited on the GPU, reference layers included. Why: the stored flat picture leaves
+ * reference layers out and is only refreshed lazily, the editor must show the true stack at once.
+ * Chosen in image_instance.hh (`get_drawing_mode`); layer reading and placement rules are shared
+ * with the CPU flatten in `editors/space_image/image_bfa_layers.cc`, keep both in step.
+ * Known limits: not mip-mapped (minifying more than 2x aliases), graphics memory grows with the
+ * layer count, a float layer in a byte stack and non-sRGB byte colour spaces draw wrongly.
  */
 
 #pragma once

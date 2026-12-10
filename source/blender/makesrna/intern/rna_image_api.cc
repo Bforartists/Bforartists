@@ -46,6 +46,7 @@
 
 #  include "MEM_guardedalloc.h"
 
+#  include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #  include "WM_api.hh"
 
 namespace blender {
@@ -105,6 +106,10 @@ static void rna_Image_save(Image *image,
 {
   Scene *scene = CTX_data_scene(C);
   ImageSaveOptions opts;
+  /* BFA - paint layers: refresh out of date layered pictures before they are written or packed. A
+   * stale flat would be saved as it was before the last layer change. */
+  ed::image_layers::reflatten_all(bmain);
+  /* BFA - end */
 
   if (BKE_image_save_options_init(&opts, bmain, scene, image, nullptr, false, false)) {
     if (path && path[0]) {
@@ -134,6 +139,9 @@ static void rna_Image_save(Image *image,
 static void rna_Image_pack(
     Image *image, Main *bmain, bContext *C, ReportList *reports, const char *data, int data_len)
 {
+  /* BFA - paint layers: refresh out of date layered pictures before packing (see image_ops.cc). */
+  ed::image_layers::reflatten_all(bmain);
+  /* BFA - end */
   BKE_image_packfile_ensure(bmain, image, reports, data, data_len);
   WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, image);
 }

@@ -7,7 +7,7 @@ import bpy
 import numpy as np
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-TMP = r"D:\bfa_wt\paint-spike\tmp\py_roundtrip"
+TMP = r"D:\bfa_wt\paint-spike\tmp_roundtrip"
 os.makedirs(TMP, exist_ok=True)
 os.environ["BFA_SPIKE_TMP"] = TMP
 sys.path.insert(0, HERE)
@@ -18,7 +18,7 @@ from bfa_paint_roundtrip_spike import stack_min, render_pixels  # noqa: E402
 
 def reset():
     bpy.ops.wm.read_factory_settings(use_empty=True)
-    if not hasattr(bpy.types.WindowManager, "bfa_paint_spike"):
+    if not spike.registered:
         spike.register()
 
 

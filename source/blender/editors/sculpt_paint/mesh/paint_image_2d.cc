@@ -20,7 +20,6 @@
 #include "BLI_math_color_blend.hh"
 #include "BLI_math_color_c.hh"
 #include "BLI_stack_c.hh"
-#include "BLI_time.hh" /* BFA - paint layers spike: throttled flatten timing. */
 #include "BLI_task_c.hh"
 
 #include "BKE_brush.hh"
@@ -138,15 +137,12 @@ struct ImagePaintState {
   Brush *brush;
   short brush_type, blend;
   Image *image;
-  /* BFA - paint layers spike: the image shown in the editor (the flat result). Equal to `image`
-   * unless strokes are redirected to the active layer image. */
+  /* BFA - paint layers: the image shown in the editor (the flat picture of a layered image). Equal
+   * to `image` unless strokes are redirected to the active layer image. `flat_dirty` is the union of
+   * the pixels painted during the stroke, re-blended into the flat once at stroke end. */
   Image *flat;
-  /** Union of the pixel regions re-blended into the flat image during this stroke. */
   rcti flat_dirty;
-  /* BFA - paint layers spike: part of #flat_dirty not yet flattened, and the time of the last
-   * flatten (throttled mode). */
-  rcti flat_pending;
-  double flat_last_time;
+  /* BFA - end */
   ImBuf *clonecanvas;
 
   bool do_masking;
@@ -1686,9 +1682,10 @@ void *paint_2d_new_stroke(bContext *C, wmOperator *op, const BrushStrokeMode mod
   s->image = ED_space_image(s->sima);
   s->symmetry = settings->imapaint.paint.symmetry_flags;
 
-  /* BFA - paint layers spike: strokes go to the active layer image of a layered image. The flat
-   * image of a layered image is never painted (the next flatten would erase the stroke), so the
-   * stroke is refused when the active layer cannot be painted. */
+  /* BFA - paint layers: strokes go to the active layer image of a layered image. The flat picture of
+   * a layered image is never painted (the next flatten would erase the stroke), so the stroke is
+   * refused with a warning when the active layer cannot be painted. Lost in a merge: strokes paint
+   * the flat picture and vanish at the next refresh. */
   s->flat = s->image;
   if (s->image != nullptr) {
     const char *layer_error = nullptr;
@@ -1698,9 +1695,7 @@ void *paint_2d_new_stroke(bContext *C, wmOperator *op, const BrushStrokeMode mod
     }
   }
   BLI_rcti_init_minmax(&s->flat_dirty);
-  BLI_rcti_init_minmax(&s->flat_pending);
-  s->flat_last_time = 0.0;
-  ed::image_layers::stats_print_reset("before-stroke");
+  /* BFA - end */
 
   if (s->image == nullptr) {
     MEM_delete(s);
@@ -1781,27 +1776,12 @@ void paint_2d_redraw(const bContext *C, void *ps, bool final)
 
       imapaint_image_update(ibuf);
 
-      /* BFA - paint layers spike: the Image Editor draws the layer stack on the GPU, so the flat
-       * image is an output. By default it is re-blended once, at stroke end, over the whole
-       * accumulated dirty rectangle. BFA_LAYERS_FLATTEN_PER_DAB=1 restores the old behaviour (every
-       * redraw), BFA_LAYERS_FLATTEN_MS=<n> flattens at most every n milliseconds. */
+      /* BFA - paint layers: the editor draws the layer stack on the GPU, so the flat picture is only
+       * brought up to date once, at stroke end, over the accumulated dirty rectangle. */
       if (s->flat != s->image) {
-        const rcti dirty = get_imapaintpartial()->dirty_region;
-        if (!BLI_rcti_is_empty(&dirty)) {
-          BLI_rcti_do_minmax_rcti(&s->flat_dirty, &dirty);
-          BLI_rcti_do_minmax_rcti(&s->flat_pending, &dirty);
-          static const bool per_dab = getenv("BFA_LAYERS_FLATTEN_PER_DAB") != nullptr;
-          static const double throttle_ms = getenv("BFA_LAYERS_FLATTEN_MS") ?
-                                                atof(getenv("BFA_LAYERS_FLATTEN_MS")) :
-                                                0.0;
-          const double now = BLI_time_now_seconds();
-          if (per_dab || (throttle_ms > 0.0 && (now - s->flat_last_time) * 1000.0 >= throttle_ms)) {
-            ed::image_layers::flatten(s->flat, &s->flat_pending);
-            BLI_rcti_init_minmax(&s->flat_pending);
-            s->flat_last_time = now;
-          }
-        }
+        BLI_rcti_do_minmax_rcti(&s->flat_dirty, &get_imapaintpartial()->dirty_region);
       }
+      /* BFA - end */
 
       BKE_image_release_ibuf(s->image, ibuf, nullptr);
 
@@ -1824,21 +1804,12 @@ void paint_2d_redraw(const bContext *C, void *ps, bool final)
     /* compositor listener deals with updating */
     WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, s->image);
     DEG_id_tag_update(&s->image->id, 0);
+    /* BFA - paint layers: re-blend the painted rectangle into the flat picture, tag it, update the
+     * other stacks that use this layer image and schedule the lazy refresh of the rest. */
     if (s->flat != s->image) {
-      if (!BLI_rcti_is_empty(&s->flat_pending)) {
-        /* BFA - paint layers spike: the one flatten of the stroke (default mode). */
-        ed::image_layers::flatten(s->flat, &s->flat_pending);
-        BLI_rcti_init_minmax(&s->flat_pending);
-      }
-      /* BFA - paint layers spike: the flat image is what the rest of the file sees. The depsgraph
-       * is tagged once, here, and other stacks sharing this layer image are re-blended now. */
-      WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, s->flat);
-      DEG_id_tag_update(&s->flat->id, 0);
-      if (!BLI_rcti_is_empty(&s->flat_dirty)) {
-        ed::image_layers::flatten_users(CTX_data_main(C), s->image, s->flat, &s->flat_dirty);
-      }
+      ed::image_layers::layer_region_painted(const_cast<bContext *>(C), s->flat, s->image, s->flat_dirty);
     }
-    ed::image_layers::stats_print_reset(s->flat != s->image ? "layered-stroke" : "plain-stroke");
+    /* BFA - end */
 
     /* Ideally, we shouldn't have to tag the object as needing to be recalculated if using this
      * paint mode, however, because the image isn't connected as part of the shader nodes, the draw
@@ -1947,7 +1918,8 @@ void paint_2d_bucket_fill(const bContext *C,
 {
   SpaceImage *sima = CTX_wm_space_image(C);
   Paint *paint = BKE_paint_get_active_from_context(C);
-  /* BFA - paint layers spike: fill the active layer image of a layered image, never the flat. */
+  /* BFA - paint layers: this tool paints the active layer image of a layered image, never the flat
+   * picture. Lost in a merge: the fill lands on the flat and vanishes at the next refresh. */
   Image *flat_ima = ED_space_image(sima);
   const char *layer_error = nullptr;
   Image *ima = ed::image_layers::paint_target(flat_ima, &layer_error);
@@ -2141,14 +2113,12 @@ void paint_2d_bucket_fill(const bContext *C,
   }
 
   imapaint_image_update(ibuf);
-  /* BFA - paint layers spike: re-blend the dirty region into the flat image. */
+  /* BFA - paint layers: re-blend the painted rectangle into the flat picture (see paint_2d_redraw). */
   if (flat_ima != ima && !BLI_rcti_is_empty(&get_imapaintpartial()->dirty_region)) {
-    const rcti dirty = get_imapaintpartial()->dirty_region;
-    ed::image_layers::flatten(flat_ima, &dirty);
-    DEG_id_tag_update(&flat_ima->id, 0);
-    ed::image_layers::flatten_users(CTX_data_main(C), ima, flat_ima, &dirty);
-    WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, flat_ima);
+    ed::image_layers::layer_region_painted(
+        const_cast<bContext *>(C), flat_ima, ima, get_imapaintpartial()->dirty_region);
   }
+  /* BFA - end */
   ED_imapaint_clear_partial_redraw();
 
   BKE_image_release_ibuf(ima, ibuf, nullptr);
@@ -2160,7 +2130,8 @@ void paint_2d_gradient_fill(
     const bContext *C, Brush *br, const float mouse_init[2], const float mouse_final[2], void *ps)
 {
   SpaceImage *sima = CTX_wm_space_image(C);
-  /* BFA - paint layers spike: gradient goes to the active layer image of a layered image, never the flat. */
+  /* BFA - paint layers: this tool paints the active layer image of a layered image, never the flat
+   * picture. Lost in a merge: the fill lands on the flat and vanishes at the next refresh. */
   Image *flat_ima = ED_space_image(sima);
   const char *layer_error = nullptr;
   Image *ima = ed::image_layers::paint_target(flat_ima, &layer_error);
@@ -2279,14 +2250,12 @@ void paint_2d_gradient_fill(
   }
 
   imapaint_image_update(ibuf);
-  /* BFA - paint layers spike: re-blend the dirty region into the flat image. */
+  /* BFA - paint layers: re-blend the painted rectangle into the flat picture (see paint_2d_redraw). */
   if (flat_ima != ima && !BLI_rcti_is_empty(&get_imapaintpartial()->dirty_region)) {
-    const rcti dirty = get_imapaintpartial()->dirty_region;
-    ed::image_layers::flatten(flat_ima, &dirty);
-    DEG_id_tag_update(&flat_ima->id, 0);
-    ed::image_layers::flatten_users(CTX_data_main(C), ima, flat_ima, &dirty);
-    WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, flat_ima);
+    ed::image_layers::layer_region_painted(
+        const_cast<bContext *>(C), flat_ima, ima, get_imapaintpartial()->dirty_region);
   }
+  /* BFA - end */
   ED_imapaint_clear_partial_redraw();
 
   BKE_image_release_ibuf(ima, ibuf, nullptr);

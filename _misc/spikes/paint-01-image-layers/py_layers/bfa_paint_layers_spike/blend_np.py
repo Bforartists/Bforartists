@@ -1,4 +1,9 @@
-"""Numpy blending core. Alpha follows the buffer type (FORMAT.md): float buffers are PREMULTIPLIED,
+"""PROTOTYPE SCAFFOLDING. The panel and the editor no longer use this module for blending (the native flatten does,
+image_bfa_layers.cc). What stays used: premultiply/unpremultiply and the sRGB conversions (OpenRaster file
+conversion in ora.py). The blend function itself remains only for the older py_layers tests and as an
+independent cross-check; it implements Mix, Add and Multiply only.
+
+Numpy blending core. Alpha follows the buffer type (FORMAT.md): float buffers are PREMULTIPLIED,
 byte buffers STRAIGHT. `premul` tells flatten() which of the two the layers and the result use.
 
 Definitions (W3C compositing, computed on a premultiplied accumulator):

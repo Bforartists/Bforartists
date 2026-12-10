@@ -5,7 +5,7 @@ bl_info = {
     "version": (0, 1, 0),
     "blender": (5, 0, 0),
     "location": "Image Editor > Sidebar > Layers",
-    "description": "Prototype layer stack for images, stored as custom properties (see FORMAT.md)",
+    "description": "Layers panel of the paint layers prototype: a thin UI on the native image.bfa_* operators (see FORMAT.md)",
     "category": "Image",
 }
 

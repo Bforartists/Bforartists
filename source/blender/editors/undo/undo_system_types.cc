@@ -22,7 +22,7 @@
 #include "ED_text.hh"
 #include "ED_undo.hh"
 
-/* BFA - paint layers spike (layer undo): undo type of the layer operations. */
+/* BFA - paint layers: header of the layer operation undo type. */
 #include "../space_image/image_bfa_layer_ops.hh"
 
 #include "undo_intern.hh"
@@ -55,8 +55,10 @@ void ED_undosys_type_init()
 
   BKE_UNDOSYS_TYPE_PAINTCURVE = BKE_undosys_type_append(ED_paintcurve_undosys_type);
 
-  /* BFA - paint layers spike (layer undo): layer operations hold pixels + request a memfile step. */
+  /* BFA - paint layers: undo type `BFA_LAYER_OP` (pixel snapshots of layer operations). Lost in a
+   * merge: layer operations are no longer undoable (the pixels of created/deleted layers are lost). */
   BKE_undosys_type_append(ed::image_layers::layer_ops_undosys_type);
+  /* BFA - end */
 
   /* Text editor */
   BKE_UNDOSYS_TYPE_TEXT = BKE_undosys_type_append(ED_text_undosys_type);

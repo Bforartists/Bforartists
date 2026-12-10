@@ -5,8 +5,9 @@
 /** \file
  * \ingroup spimage
  *
- * BFA - paint layers spike (layer undo): native layer operations with exact undo/redo.
- * Prototype, not shippable code. See `_misc/spikes/paint-01-image-layers/undo/`.
+ * BFA - paint layers: native layer operations (`image.bfa_*`) with exact undo/redo. Implemented in
+ * image_bfa_layer_ops.cc, registered from space_image.cc; hooked into the undo system by
+ * undo_system_types.cc (undo type) and memfile_undo.cc (after every memfile decode).
  */
 
 #pragma once

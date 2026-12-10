@@ -94,7 +94,7 @@ set(SRC
   intern/draw_volume.cc
   engines/compositor/compositor_engine.cc
   engines/image/image_drawing_mode_image_space.cc
-  engines/image/image_drawing_mode_layers.cc # BFA - paint layers spike
+  engines/image/image_drawing_mode_layers.cc # BFA - paint layers: GPU drawing of a layer stack (without it the build fails to link the image engine)
   engines/image/image_drawing_mode_screen_space.cc
   engines/image/image_engine.cc
   engines/image/image_shader.cc
@@ -237,7 +237,7 @@ set(SRC
   engines/image/image_batches.hh
   engines/image/image_buffer_cache.hh
   engines/image/image_drawing_mode_image_space.hh
-  engines/image/image_drawing_mode_layers.hh
+  engines/image/image_drawing_mode_layers.hh # BFA - paint layers
   engines/image/image_drawing_mode_screen_space.hh
   engines/image/image_engine.h
   engines/image/image_instance.hh
@@ -637,8 +637,8 @@ set(SHADER_SRC_IMAGE
   engines/image/shaders/image_engine_depth_vert.glsl
   engines/image/shaders/image_engine_image_frag.glsl
   engines/image/shaders/image_engine_image_tiled_frag.glsl
-  engines/image/shaders/image_engine_layer_frag.glsl
-  engines/image/shaders/image_engine_layers_final_frag.glsl
+  engines/image/shaders/image_engine_layer_frag.glsl # BFA - paint layers: the two layer stack shaders
+  engines/image/shaders/image_engine_layers_final_frag.glsl # BFA - paint layers
   engines/image/shaders/image_engine_lib.glsl
 
   engines/image/image_shader_shared.hh

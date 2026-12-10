@@ -5,7 +5,7 @@
 /** \file
  * \ingroup draw_engine
  *
- * BFA - paint layers spike. Compositing happens in a screen sized RGBA16F accumulator, layer by
+ * BFA - paint layers: GPU drawing of a layer stack (see the header). Compositing happens in a screen sized RGBA16F accumulator, layer by
  * layer, bottom to top:
  *
  * - Mix layers use fixed function premultiplied "over" blending into the current accumulator.
@@ -48,6 +48,7 @@ enum {
 
 bool LayersDrawingMode::is_layered(blender::Image *flat, ed::image_layers::Stack &r_stack)
 {
+  /* TEMPORARY test aid: env BFA_LAYERS_GPU=0 shows the flat picture instead of the stack. */
   static const bool disabled = getenv("BFA_LAYERS_GPU") != nullptr &&
                                getenv("BFA_LAYERS_GPU")[0] == '0';
   if (disabled || flat == nullptr || !ed::image_layers::stack_read(flat, r_stack)) {

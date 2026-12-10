@@ -61,7 +61,7 @@
 
 #include "DEG_depsgraph.hh"
 
-#include "ED_image_bfa_layers.hh"
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #include "ED_object.hh"
 #include "ED_paint.hh"
 #include "ED_undo.hh"
@@ -639,8 +639,10 @@ static void uhandle_restore_list(ListBaseT<UndoImageHandle> *undo_handles,
           if (restore_all || ubuf->tiles[i] != ubuf_other->tiles[i]) {
             utile_restore(ubuf->tiles[i], x_tile, y_tile, ibuf);
             IMB_partial_update_mark_region(ibuf, calc_tile_region(*ibuf, x_tile, y_tile));
-            /* BFA - paint layers spike: remember the restored rectangle for the flat images. */
+            /* BFA - paint layers: remember the restored rectangle so the flats that use this layer
+             * image are re-blended there after the undo (see flush_restored below). */
             ed::image_layers::note_restored(image, calc_tile_region(*ibuf, x_tile, y_tile));
+            /* BFA - end */
             changed = true;
           }
           i += 1;
@@ -1028,9 +1030,12 @@ static void image_undosys_step_decode(
     uhandle_restore_list(&us->handles, false, RestoreMode::FullUpdateChanged);
   }
 
-  /* BFA - paint layers spike: undo tiles are keyed by the layer image, so the flat image of a
-   * layered images using a restored layer are re-blended, only over the restored tiles. */
+  /* BFA - paint layers: image undo tiles belong to the layer image, so re-blend the flats using it
+   * over the restored tiles only, and let a lazy refresh catch up any flat that was out of date.
+   * Lost in a merge: undoing a stroke on a layer leaves the stored flat picture with the stroke. */
   ed::image_layers::flush_restored(bmain);
+  ed::image_layers::request_lazy_refresh(C);
+  /* BFA - end */
 
   if (us->paint_mode == PaintMode::Texture3D) {
     ed::object::mode_set_ex(C, OB_MODE_TEXTURE_PAINT, false, nullptr);

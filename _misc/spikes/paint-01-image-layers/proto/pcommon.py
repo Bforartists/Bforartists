@@ -1,0 +1,320 @@
+"""Shared helpers of the prototype tests. Run a test with
+
+    bforartists.exe --factory-startup --enable-event-simulate --python <test>.py     (windowed, quits itself)
+
+Every check prints a line "PASS <label> | <numbers>" or "FAIL <label> | <numbers>", the last line is
+"SUMMARY <test>: <n> pass, <m> fail". Output also goes to D:\\bfa_wt\\paint-spike\\tmp\\proto\\<test>.txt.
+"""
+import bpy, numpy as np, os, sys, time, traceback
+
+PL = r"D:\bfa_wt\paint-spike\src\_misc\spikes\paint-01-image-layers"
+TMP = r"D:\bfa_wt\paint-spike\tmp\proto"
+os.makedirs(TMP, exist_ok=True)
+for p in (PL + r"\py_layers", PL + r"\gpu"):
+    if p not in sys.path:
+        sys.path.insert(0, p)
+os.environ.setdefault("BFA_LAYERS_LOG", os.path.join(TMP, "oplog.txt"))
+
+FLT = os.environ.get("FLOAT", "0") == "1"
+MODE = os.environ.get("MODE", "")
+
+
+class Test:
+    def __init__(self, name):
+        self.name = name + ("_float" if FLT else "_byte") + (("_" + MODE) if MODE else "")
+        self.out = os.path.join(TMP, self.name + ".txt")
+        open(self.out, "w").close()
+        self.npass = 0
+        self.nfail = 0
+        if os.path.exists(os.environ["BFA_LAYERS_LOG"]):
+            os.remove(os.environ["BFA_LAYERS_LOG"])
+
+    def log(self, *a):
+        s = " ".join(str(x) for x in a)
+        print("RESULT", s, flush=True)
+        with open(self.out, "a") as f:
+            f.write(s + "\n")
+
+    def check(self, label, ok, detail=""):
+        ok = bool(ok)
+        if ok:
+            self.npass += 1
+        else:
+            self.nfail += 1
+        self.log("%s %s%s" % ("PASS" if ok else "FAIL", label, (" | " + str(detail)) if detail != "" else ""))
+        return ok
+
+    def done(self):
+        self.log("SUMMARY %s: %d pass, %d fail" % (self.name, self.npass, self.nfail))
+
+
+S = {}
+
+
+def ctx():
+    return bpy.context.temp_override(window=S["win"], area=S["area"], region=S["region"])
+
+
+def setup_editor(mode='VIEW', ui=False):
+    win = bpy.context.window_manager.windows[0]
+    area = next(a for a in win.screen.areas if a.type == 'VIEW_3D')
+    area.type = 'IMAGE_EDITOR'
+    sp = area.spaces.active
+    sp.mode = mode
+    sp.show_region_ui = ui
+    S.update(win=win, area=area, space=sp, region=next(r for r in area.regions if r.type == 'WINDOW'))
+    return sp
+
+
+def run_gen(test, gen_fn):
+    """Run a generator test function: every `yield seconds` waits (the editor keeps running), the
+    function finishing ends the test, the window quits."""
+    g = gen_fn()
+    st = {"splash": False}
+
+    def tick():
+        if not st["splash"]:
+            st["splash"] = True
+            w = bpy.context.window_manager.windows[0]
+            w.event_simulate(type='MOUSEMOVE', value='NOTHING', x=5, y=5)
+            w.event_simulate(type='ESC', value='PRESS', x=5, y=5)
+            w.event_simulate(type='ESC', value='RELEASE', x=5, y=5)
+            return 1.0
+        try:
+            return max(float(next(g)), 0.02)
+        except StopIteration:
+            pass
+        except Exception:
+            test.check("test script exception", False, traceback.format_exc().replace("\n", " | "))
+        test.done()
+        bpy.ops.wm.quit_blender()
+        return None
+
+    bpy.app.timers.register(tick, first_interval=1.0)
+
+
+# ---- images ---------------------------------------------------------------------------------------
+def pix(img):
+    p = np.empty(img.size[0] * img.size[1] * 4, dtype=np.float32)
+    img.pixels.foreach_get(p)
+    return p.reshape(img.size[1], img.size[0], 4)
+
+
+def set_pix(img, arr):
+    img.pixels.foreach_set(np.ascontiguousarray(arr, np.float32).ravel())
+    img.update()
+
+
+def make_img(name, w, h, flt=None):
+    return bpy.data.images.new(name, w, h, alpha=True, float_buffer=FLT if flt is None else flt)
+
+
+def gradient(w, h, seed=0):
+    yy, xx = np.mgrid[0:h, 0:w].astype(np.float32)
+    px = np.stack([xx / w, yy / h, 0.5 + 0.25 * np.sin(seed + xx / 9.0), np.ones_like(xx)], -1).astype(np.float32)
+    return px
+
+
+def random_layer(w, h, seed, hole=0.4, alpha=0.8):
+    """Byte-exact random content with transparent holes. float images get premultiplied pixels."""
+    rng = np.random.default_rng(seed)
+    a = ((rng.random((h, w, 1)) > hole) * alpha).astype(np.float32)
+    a = np.round(a * 255) / 255
+    c = np.round(rng.random((h, w, 3)) * 255) / 255
+    c = c.astype(np.float32)
+    return np.concatenate([c * a if FLT else c, a], -1).astype(np.float32)
+
+
+def op(_n, _flat="flat", **kw):
+    with ctx():
+        return getattr(bpy.ops.image, _n)(image=_flat, **kw)
+
+
+def refresh():
+    with ctx():
+        return bpy.ops.image.bfa_layers_refresh()
+
+
+def is_stale():
+    """True when any layered flat is out of date (test helper operator: FINISHED = stale)."""
+    with ctx():
+        return 'FINISHED' in bpy.ops.image.bfa_layers_refresh(check_only=True)
+
+
+def undo():
+    with ctx():
+        return bpy.ops.ed.undo()
+
+
+def redo():
+    with ctx():
+        return bpy.ops.ed.redo()
+
+
+def undo_push(msg):
+    with ctx():
+        return bpy.ops.ed.undo_push(message=msg)
+
+
+def undo_step_count():
+    path = os.environ["BFA_LAYERS_LOG"]
+    with ctx():
+        bpy.ops.image.bfa_undo_dump(tag="n")
+    lines = open(path).read().splitlines()
+    start = max(i for i, l in enumerate(lines) if l.startswith("UNDODUMP"))
+    return len([l for l in lines[start + 1:] if l.startswith("UNDOSTEP")])
+
+
+# ---- stack description and state snapshots -------------------------------------------------------
+def describe(flat):
+    p = flat.get("bfa_paint")
+    if p is None:
+        return None
+    out = []
+    for i in range(p["count"]):
+        g = p["layers"]["L%03d" % i]
+        im = g["image"]
+        out.append((im.name if im else None, g["name"], int(g["visible"]), int(g["locked"]),
+                    round(float(g["opacity"]), 6), int(g["blend"]), int(g["reference"]),
+                    round(float(g.get("offset_x", 0)), 5), round(float(g.get("offset_y", 0)), 5),
+                    round(float(g.get("scale", 1.0)), 5), round(float(g.get("rotation", 0.0)), 5)))
+    return {"active": int(p["active"]), "layers": out}
+
+
+def state(flat_name="flat", do_refresh=True):
+    if do_refresh:
+        refresh()
+    flat = bpy.data.images.get(flat_name)
+    st = {"stack": None, "layers": [], "flat": pix(flat).copy() if flat else None,
+          "images": sorted(im.name for im in bpy.data.images)}
+    d = describe(flat) if flat else None
+    st["stack"] = d
+    if d:
+        for t in d["layers"]:
+            im = bpy.data.images.get(t[0])
+            st["layers"].append(pix(im).copy() if im else None)
+    return st
+
+
+def diff_states(got, exp):
+    errs = []
+    if got["stack"] != exp["stack"]:
+        errs.append("stack %s != %s" % (got["stack"], exp["stack"]))
+    if got["images"] != exp["images"]:
+        errs.append("images got-only %s missing %s" % (sorted(set(got["images"]) - set(exp["images"])),
+                                                         sorted(set(exp["images"]) - set(got["images"]))))
+    if len(got["layers"]) == len(exp["layers"]):
+        for i, (a, b) in enumerate(zip(got["layers"], exp["layers"])):
+            if a is None or b is None or a.shape != b.shape:
+                if not (a is None and b is None):
+                    errs.append("layer %d missing/shape" % i)
+                continue
+            n = int((a != b).any(axis=2).sum())
+            if n:
+                errs.append("layer %d: %d px differ (max %.5f)" % (i, n, float(np.abs(a - b).max())))
+    if got["flat"] is not None and exp["flat"] is not None and got["flat"].shape == exp["flat"].shape:
+        n = int((got["flat"] != exp["flat"]).any(axis=2).sum())
+        if n:
+            errs.append("flat: %d px differ (max %.5f)" % (n, float(np.abs(got["flat"] - exp["flat"]).max())))
+    return errs
+
+
+# ---- numpy reference blend (independent of the C++ code) ----------------------------------------------
+def _blend(mode, cb, cs):
+    if mode == 1: return cb + cs
+    if mode == 2: return cb - cs
+    if mode == 3: return cb * cs
+    if mode == 4: return np.maximum(cb, cs)
+    if mode == 5: return np.minimum(cb, cs)
+    if mode == 18: return np.abs(cb - cs)
+    cb = np.clip(cb, 0, 1); cs = np.clip(cs, 0, 1)
+    if mode == 13: return cb + cs - cb * cs
+    if mode == 8: return np.where(cb <= 0.5, 2 * cb * cs, cs + (2 * cb - 1) - cs * (2 * cb - 1))
+    if mode == 9: return np.where(cs <= 0.5, 2 * cb * cs, cb + (2 * cs - 1) - cb * (2 * cs - 1))
+    if mode == 19: return cb + cs - 2 * cb * cs
+    return cs
+
+
+def reference_flat(flat, is_float=None):
+    """Blend the stack of `flat` bottom to top in float64 (same layer sizes, no transforms).
+    Returns an array in the storage convention of the flat (float premultiplied / byte straight)."""
+    fl = FLT if is_float is None else is_float
+    p = flat["bfa_paint"]
+    h, w = flat.size[1], flat.size[0]
+    acc = np.zeros((h, w, 4))
+    for i in range(p["count"]):
+        g = p["layers"]["L%03d" % i]
+        if not int(g["visible"]) or int(g.get("reference", 0)) or float(g["opacity"]) <= 0 or g["image"] is None:
+            continue
+        px = pix(g["image"]).astype(np.float64)
+        a = px[..., 3:4]
+        op_ = float(g["opacity"])
+        cs = np.where(a > 0, px[..., :3] / np.maximum(a, 1e-30), 0) if fl else px[..., :3]
+        as_ = a * op_
+        ps = cs * as_
+        ab = acc[..., 3:4]
+        pp = acc[..., :3]
+        if int(g["blend"]) == 0:
+            newp = ps + (1 - as_) * pp
+        else:
+            cb = np.where(ab > 0, pp / np.maximum(ab, 1e-30), 0)
+            B = _blend(int(g["blend"]), cb, cs)
+            newp = np.where(ab > 0, (1 - as_) * pp + (1 - ab) * ps + as_ * ab * B, ps + (1 - as_) * pp)
+        acc = np.concatenate([newp, as_ + ab - as_ * ab], -1)
+    if fl:
+        return acc
+    a = acc[..., 3:4]
+    rgb = np.where(a > 0, acc[..., :3] / np.maximum(a, 1e-30), 0)
+    return np.concatenate([np.clip(rgb, 0, 1), np.clip(a, 0, 1)], -1)
+
+
+def ref_diff(flat_px, ref):
+    """(count of pixels off by more than the rounding of the storage type, max abs diff)."""
+    tol = 1.5 / 255 if not FLT else 2e-4
+    d = np.abs(flat_px.astype(np.float64) - ref)
+    return int((d.max(axis=2) > tol).sum()), float(d.max())
+
+
+# ---- painting ----------------------------------------------------------------------------------------
+def setup_paint_brush(size=40):
+    ts = bpy.context.scene.tool_settings
+    ts.image_paint.mode = 'IMAGE'
+    S["space"].mode = 'PAINT'
+    with ctx():
+        bpy.ops.wm.tool_set_by_id(name="builtin.brush")
+        bpy.ops.brush.asset_activate(asset_library_type='ESSENTIALS', asset_library_identifier="",
+                                     relative_asset_identifier="brushes/essentials_brushes-mesh_texture.blend/Brush/Paint Hard")
+        bpy.ops.image.view_all(fit_view=True)
+    br = ts.image_paint.brush
+    br.size = size
+    br.strength = 1.0
+
+
+def stroke(vc, color):
+    v2d = S["region"].view2d
+    br = bpy.context.scene.tool_settings.image_paint.brush
+    br.color = color
+    pts = []
+    for i in range(30):
+        t = i / 29.0
+        pts.append(v2d.view_to_region(0.15 + 0.7 * t, vc + 0.2 * np.sin(t * 12.0), clip=False))
+    elems = [{"name": "", "is_start": i == 0, "location": (0, 0, 0), "mouse": p, "mouse_event": p,
+              "pressure": 1.0, "size": 24.0, "time": i * 0.01, "x_tilt": 0.0, "y_tilt": 0.0}
+             for i, p in enumerate(pts)]
+    with ctx():
+        return bpy.ops.paint.image_paint(stroke=elems)
+
+
+def build_painting(flat_name="flat", size=256, nlayers=3, src_name="src_img"):
+    """A layered painting made ONLY by native operators: make_layered, then new / new_from_image."""
+    flat = make_img(flat_name, size, size)
+    set_pix(flat, gradient(size, size))
+    src = make_img(src_name, size, size)
+    set_pix(src, random_layer(size, size, 3))
+    op("bfa_make_layered", flat_name)
+    for i in range(nlayers - 1):
+        if i % 2 == 0:
+            op("bfa_layer_new_from_image", flat_name, source=src_name)
+        else:
+            op("bfa_layer_new", flat_name)
+    return flat

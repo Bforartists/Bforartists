@@ -2,7 +2,7 @@
  *
  * SPDX-License-Identifier: GPL-2.0-or-later */
 
-/* BFA - paint layers spike: composites one layer of a paint layer stack into the screen-sized
+/* composites one layer of a paint layer stack into the screen-sized
  * accumulation buffer. The accumulator holds premultiplied colour. For 8 bit sRGB stacks the
  * accumulator holds sRGB encoded values (the GPU decodes the sRGB texture, this shader encodes it
  * again) so the blending matches the CPU flatten, which blends the stored bytes. The formulas

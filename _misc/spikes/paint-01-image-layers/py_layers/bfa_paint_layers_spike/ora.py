@@ -28,7 +28,9 @@ import bpy
 from . import stack
 from . import blend_np
 
-OP_TO_BLEND = {"svg:src-over": stack.MIX, "svg:plus": stack.ADD, "svg:multiply": stack.MUL}
+OP_TO_BLEND = {"svg:src-over": stack.MIX, "svg:plus": stack.ADD, "svg:multiply": stack.MUL,
+               "svg:lighten": 4, "svg:darken": 5, "svg:screen": 13, "svg:overlay": 8,
+               "svg:hard-light": 9, "svg:difference": 18, "svg:exclusion": 19}
 BLEND_TO_OP = {v: k for k, v in OP_TO_BLEND.items()}
 TMP_ROOT = None   # tests set this to keep temp files on a known drive
 
@@ -105,9 +107,10 @@ def export_ora(flat, filepath):
             if L.reference:
                 at["bfa-reference"] = "1"
             ET.SubElement(st, "layer", at)
-        merged = blend_np.flatten([{"px": stack.get_pixels(L.image), "opacity": L.opacity, "blend": L.blend}
-                                   for L in ls if L.visible and not L.reference], (h, w), premul=flat.is_float)
-        merged = _to_png_px(merged, flat)
+        # BFA - paint layers spike: the merged image is the natively refreshed flat (same result as the
+        # editor shows), not a second blend in numpy.
+        bpy.ops.image.bfa_layers_refresh()
+        merged = _to_png_px(stack.get_pixels(flat), flat)
         merged_png = _png_bytes(merged, tmp, "merged")
         # thumbnail <= 256 px
         s = min(1.0, 256 / max(w, h))
@@ -173,7 +176,7 @@ def import_ora(filepath, name=None, float_buffer=False):
                 "blend": OP_TO_BLEND.get(el.get("composite-op", "svg:src-over"), stack.MIX),
             })
         stack._write(flat, ents, len(ents) - 1)
-        stack.flatten(flat)
+        stack.flatten(flat)      # native flatten; also records the stack so the picture counts as up to date
         return flat
     finally:
         shutil.rmtree(tmp, ignore_errors=True)

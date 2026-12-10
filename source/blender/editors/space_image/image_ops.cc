@@ -72,6 +72,7 @@
 #include "RNA_prototypes.hh"
 
 #include "ED_image.hh"
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #include "ED_mask.hh"
 #include "ED_paint.hh"
 #include "ED_render.hh"
@@ -2065,6 +2066,10 @@ static void image_save_as_free(wmOperator *op)
 static wmOperatorStatus image_save_as_exec(bContext *C, wmOperator *op)
 {
   Main *bmain = CTX_data_main(C);
+  /* BFA - paint layers: refresh out of date layered pictures before they are written or packed. A
+   * stale flat would be saved as it was before the last layer change. */
+  ed::image_layers::reflatten_all(bmain);
+  /* BFA - end */
   ImageSaveData *isd;
 
   if (op->customdata) {
@@ -2309,6 +2314,10 @@ static bool image_save_poll(bContext *C)
 static wmOperatorStatus image_save_exec(bContext *C, wmOperator *op)
 {
   Main *bmain = CTX_data_main(C);
+  /* BFA - paint layers: refresh out of date layered pictures before they are written or packed. A
+   * stale flat would be saved as it was before the last layer change. */
+  ed::image_layers::reflatten_all(bmain);
+  /* BFA - end */
   Image *image = image_from_context(C);
   ImageUser *iuser = image_user_from_context(C);
   Scene *scene = CTX_data_scene(C);
@@ -2574,6 +2583,10 @@ int ED_image_save_all_modified_info(const Main *bmain, ReportList *reports)
 bool ED_image_save_all_modified(const bContext *C, ReportList *reports)
 {
   Main *bmain = CTX_data_main(C);
+  /* BFA - paint layers: refresh out of date layered pictures before they are written or packed. A
+   * stale flat would be saved as it was before the last layer change. */
+  ed::image_layers::reflatten_all(bmain);
+  /* BFA - end */
 
   ED_image_save_all_modified_info(bmain, reports);
 
@@ -3539,6 +3552,10 @@ static bool image_pack_poll(bContext *C)
 static wmOperatorStatus image_pack_exec(bContext *C, wmOperator *op)
 {
   Main *bmain = CTX_data_main(C);
+  /* BFA - paint layers: refresh out of date layered pictures before they are written or packed. A
+   * stale flat would be saved as it was before the last layer change. */
+  ed::image_layers::reflatten_all(bmain);
+  /* BFA - end */
   Image *ima = image_from_context(C);
 
   const char *error_message = nullptr;

@@ -77,7 +77,9 @@ FRAGMENT_SOURCE("image_engine_image_tiled_frag.glsl")
 DO_STATIC_COMPILATION()
 GPU_SHADER_CREATE_END()
 
-/* BFA - paint layers spike: GPU compositing of a paint layer stack. */
+/* BFA - paint layers: shader create infos of the GPU layer stack drawing, next to the sources
+ * image_engine_layer_frag.glsl and image_engine_layers_final_frag.glsl. Lost in a merge: the image
+ * engine cannot build its two layer shaders. */
 GPU_SHADER_CREATE_INFO(image_engine_layer_shader)
 FRAGMENT_OUT(0, float4, out_color)
 PUSH_CONSTANT(float4x4, layer_matrix)
@@ -104,3 +106,4 @@ DEPTH_WRITE(DepthWrite::ANY)
 FRAGMENT_SOURCE("image_engine_layers_final_frag.glsl")
 DO_STATIC_COMPILATION()
 GPU_SHADER_CREATE_END()
+/* BFA - end */

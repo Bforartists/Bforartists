@@ -34,8 +34,8 @@
 #include "WM_api.hh"
 #include "WM_types.hh"
 
-#include "ED_image_bfa_layers.hh"
-#include "../space_image/image_bfa_layer_ops.hh"
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
+#include "../space_image/image_bfa_layer_ops.hh" /* BFA - paint layers */
 #include "ED_render.hh"
 #include "ED_undo.hh"
 #include "ED_util.hh"
@@ -207,12 +207,13 @@ static void memfile_undosys_step_decode(
   bmain = CTX_data_main(C);
   ED_editors_init_for_undo(bmain);
 
-  /* BFA - paint layers spike: layer properties (opacity, visibility...) live in the memfile but the
-   * flat image pixels do not, so re-blend every layered image after a memfile undo or redo. */
-  /* BFA - paint layers spike (layer undo): put back the pixels of layer images the memfile read
-   * re-created, then re-flatten every layered image (stack hash comparison is not enough). */
+  /* BFA - paint layers: layer parameters (opacity, visibility...) live in the memfile but layer pixels
+   * and the flat picture do not. First put back the layer pixels of the layer operation step that
+   * this memfile step belongs to, then mark stale flats out of date (refreshed lazily, so an ordinary
+   * undo stays cheap). Lost in a merge: undoing a layer operation leaves blank or wrong layers. */
   ed::image_layers::layer_ops_after_memfile_decode(bmain);
-  ed::image_layers::reflatten_all(bmain);
+  ed::image_layers::after_memfile_undo(C, bmain);
+  /* BFA - end */
 
   /* Cancelled preview jobs set this on the old bmain, carry it over to
    * restart previews that were interrupted. */

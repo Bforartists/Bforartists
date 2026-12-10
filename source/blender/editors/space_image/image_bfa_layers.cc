@@ -5,7 +5,34 @@
 /** \file
  * \ingroup spimage
  *
- * BFA - paint layers spike. Prototype to measure feasibility, not shippable code.
+ * BFA - paint layers (research prototype, not shippable).
+ *
+ * Purpose: read a layer stack stored on an Image and blend it into that image's own pixels.
+ *
+ * Data model (see `_misc/spikes/paint-01-image-layers/FORMAT.md`): a "flat" Image carries the
+ * ID property group `bfa_paint` that lists its layers; every layer is an ordinary Image datablock.
+ * The flat's own buffer is the blended RESULT of the stack, kept so that materials, the compositor,
+ * renders and plain Blender (which ignores `bfa_paint`) see the picture. The editor itself draws
+ * the stack on the GPU (draw/engines/image/image_drawing_mode_layers.cc), so the flat only has to
+ * be right when somebody other than the editor reads it. That gives the "out of date" rule below.
+ *
+ * Alpha convention (invariant everywhere in these files): float buffers are PREMULTIPLIED, byte
+ * buffers are STRAIGHT, exactly as Blender stores them. Byte sRGB stacks are blended on the stored
+ * (sRGB encoded) bytes, float stacks in scene linear.
+ *
+ * Out of date rule: #flatten records, for a whole-image flatten, a signature of the stack
+ * (layer images, visibility, reference, opacity, blend, transform) and tags the ImBuf with
+ * #FLATTENED_FLAG. #is_out_of_date compares both. Parameter changes and memfile undo never flatten,
+ * they only make the signature differ; #reflatten_all (lazy timer, before save, render, image save
+ * and pack) refreshes. A partial flatten (stroke end) never records the signature.
+ *
+ * Callers: paint_image_2d.cc (stroke redirect, #layer_region_painted), image_undo.cc,
+ * memfile_undo.cc, image_ops.cc / rna_image_api.cc (refresh before save/pack), the draw engine
+ * (#stack_read) and image_bfa_layer_ops.cc (layer operations).
+ *
+ * Known limits: single tile (no UDIM) images only; a visible layer must have the same float/byte
+ * type as the flat; blend modes other than the ten listed below composite as Mix; the signature map
+ * is keyed by Image pointer and is rebuilt on file load (#adopt_loaded_flats).
  */
 
 #include "BLI_math_base.hh"
@@ -25,6 +52,7 @@
 #include "DNA_image_types.h"
 #include "DNA_space_types.h"
 
+#include "IMB_colormanagement.hh"
 #include "IMB_imbuf.hh"
 #include "IMB_imbuf_types.hh"
 #include "IMB_partial_update.hh"
@@ -110,6 +138,9 @@ static bool read_float(const IDProperty *group, const char *name, float fallback
   }
 }
 
+/* Read the `bfa_paint` group of \a flat. Strict on purpose: any ill-typed or missing key makes the
+ * image count as "not layered" (the GPU path and the paint redirect then treat it as a plain image),
+ * a layer whose Image pointer is null stays as an empty slot. */
 bool stack_read(const Image *flat, Stack &r_stack)
 {
   r_stack.layers.clear();
@@ -185,6 +216,7 @@ bool stack_read(const Image *flat, Stack &r_stack)
 /** \name Target / compatibility
  * \{ */
 
+/* A layer can be painted (and merged) only when it matches the flat in size and byte/float type. */
 bool layer_compatible(Image *flat, Image *layer)
 {
   if (flat == nullptr || layer == nullptr || flat == layer) {
@@ -204,6 +236,8 @@ bool layer_compatible(Image *flat, Image *layer)
   return ok;
 }
 
+/* Where a stroke or fill must go. The flat of a layered image is never a target (the next flatten
+ * would erase the stroke), a plain image paints itself. */
 Image *paint_target(Image *flat, const char **r_error)
 {
   *r_error = nullptr;
@@ -230,6 +264,11 @@ Image *paint_target(Image *flat, const char **r_error)
   else if (!layer_compatible(flat, l.image)) {
     *r_error = "Active layer differs in size or type from the image";
   }
+  else if (l.has_transform()) {
+    /* Strokes land in the layer's own pixels, the editor shows the layer moved/scaled/rotated:
+     * painting would put the stroke somewhere else than the cursor. */
+    *r_error = "Active layer is moved, scaled or rotated";
+  }
   return *r_error ? nullptr : l.image;
 }
 
@@ -244,7 +283,7 @@ Image *paint_target(Image *flat, const char **r_error)
  * is NOT implemented and composites as MIX.
  * \{ */
 
-/* BFA - paint layers spike: scene-linear float layers can hold values above 1 (and below 0), so
+/* scene-linear float layers can hold values above 1 (and below 0), so
  * multiply, add, subtract, lighten, darken and difference are not clamped. Only screen, overlay,
  * hard light and exclusion have formulas that need operands in 0..1, so they clamp the blend term
  * operands. The GPU shader (image_engine_layer_frag.glsl) uses the same functions. */
@@ -301,50 +340,31 @@ static bool mode_is_mix(const int mode)
   }
 }
 
-/* Temporary measuring counters. */
-static std::atomic<int> g_stat_calls{0};
-static std::atomic<int64_t> g_stat_us{0};
-static std::atomic<int64_t> g_stat_max_area{0};
-static std::atomic<int> g_stat_whole{0};
-
-static std::chrono::steady_clock::time_point g_stat_start;
-
-void stats_print_reset(const char *tag)
-{
-  const auto now = std::chrono::steady_clock::now();
-  if (getenv("BFA_LAYERS_STATS") != nullptr) {
-    printf("BFASTATS %s wall_ms_since_last_reset=%.1f flatten calls=%d total_ms=%.2f max_rect_px=%lld whole_image_calls=%d\n",
-           tag,
-           std::chrono::duration<double, std::milli>(now - g_stat_start).count(),
-           g_stat_calls.load(),
-           double(g_stat_us.load()) / 1000.0,
-           (long long)g_stat_max_area.load(),
-           g_stat_whole.load());
-    fflush(stdout);
-  }
-  g_stat_start = now;
-  g_stat_calls = 0;
-  g_stat_us = 0;
-  g_stat_max_area = 0;
-  g_stat_whole = 0;
-}
-
-/** Hash of everything in the stack that changes the flattened result except pixel content. */
-/* BFA - paint layers spike: bit in ImBuf::userflags set on a flat buffer by #flatten. A regenerated
- * buffer (colour space change, reload, undo) is a new ImBuf and does not carry it, so
- * #reflatten_all re-blends it even when the stack hash is unchanged. Not in IMB_imbuf_types.hh to
- * avoid a full rebuild in the spike. */
+/* Bit in ImBuf::userflags set on a flat buffer by a whole-image #flatten. A regenerated buffer
+ * (colour space change, reload, undo) is a new ImBuf and does not carry it, so #is_out_of_date says
+ * "stale" even when the stack signature is unchanged. Defined here and not in IMB_imbuf_types.hh to
+ * avoid rebuilding everything that includes it; move it there when this leaves the prototype. */
 static constexpr int FLATTENED_FLAG = 1 << 20;
+
+/* Hash of everything in the stack that changes the flattened result except pixel content (pixel
+ * changes are handled by the partial flatten at stroke end and by undo). */
 
 static uint64_t stack_signature(const Stack &stack)
 {
   uint64_t h = 1469598103934665603ull;
   auto mix = [&](uint64_t v) { h = (h ^ v) * 1099511628211ull; };
+  auto bits = [](float f) {
+    uint32_t b;
+    memcpy(&b, &f, sizeof(b));
+    return uint64_t(b);
+  };
   for (const Layer &l : stack.layers) {
-    uint32_t op;
-    memcpy(&op, &l.opacity, sizeof(op));
     mix(uint64_t(reinterpret_cast<uintptr_t>(l.image)));
-    mix(uint64_t(l.visible) | uint64_t(l.reference) << 1 | uint64_t(l.blend) << 8 | uint64_t(op) << 32);
+    mix(uint64_t(l.visible) | uint64_t(l.reference) << 1 | uint64_t(l.blend) << 8 |
+        bits(l.opacity) << 32);
+    /* the transform is part of the flat result now. */
+    mix(bits(l.offset_x) | bits(l.offset_y) << 32);
+    mix(bits(l.scale) | bits(l.rotation) << 32);
   }
   return h;
 }
@@ -356,20 +376,181 @@ static Map<const Image *, uint64_t> &flatten_signatures()
   return map;
 }
 
+bool eager_mode()
+{
+  static const bool eager = getenv("BFA_LAYERS_EAGER") != nullptr &&
+                            getenv("BFA_LAYERS_EAGER")[0] == '1';
+  return eager;
+}
+
 struct Src {
   ImBuf *ibuf;
   Image *image;
   float opacity;
   int mode;
   bool mix;
+  /* same size, no transform: the layer is read pixel for pixel. */
+  bool direct = true;
+  /* Filtered (4 taps, premultiplied, edge clamped) instead of point sampled, like the GPU path. */
+  bool bilinear = false;
+  /* 8 bit sRGB layer in an sRGB stack: filtered in linear light, like the GPU path. */
+  bool decode_srgb = false;
+  int lw = 0, lh = 0;
+  /* Flat pixel position (continuous, centre of pixel x is x + 0.5) -> layer pixel position. The
+   * same placement as the GPU path (image_drawing_mode_layers.cc): lower left corner on the flat's
+   * origin, offset in flat pixels, scale and rotation about the layer centre. */
+  double m[2][3] = {{1, 0, 0}, {0, 1, 0}};
 };
 
+static float srgb_to_linear_f(const float c)
+{
+  return (c <= 0.04045f) ? c / 12.92f : std::pow((c + 0.055f) / 1.055f, 2.4f);
+}
+
+static float linear_to_srgb_f(float c)
+{
+  c = std::max(c, 0.0f);
+  return (c <= 0.0031308f) ? c * 12.92f : 1.055f * std::pow(c, 1.0f / 2.4f) - 0.055f;
+}
+
+static const float *srgb_decode_table()
+{
+  static float table[256];
+  static const bool init = [] {
+    for (int i = 0; i < 256; i++) {
+      table[i] = srgb_to_linear_f(float(i) / 255.0f);
+    }
+    return true;
+  }();
+  (void)init;
+  return table;
+}
+
+static void src_setup_transform(Src &s, const Layer &l, const ImBuf *fb, const bool srgb_stack)
+{
+  s.lw = s.ibuf->x;
+  s.lh = s.ibuf->y;
+  s.direct = s.lw == fb->x && s.lh == fb->y && !l.has_transform();
+  if (s.direct) {
+    return;
+  }
+  const double cx = s.lw * 0.5, cy = s.lh * 0.5;
+  const double pcx = cx + l.offset_x, pcy = cy + l.offset_y;
+  const double c = std::cos(double(l.rotation)), sn = std::sin(double(l.rotation));
+  const double inv = 1.0 / double(l.scale);
+  s.m[0][0] = inv * c;
+  s.m[0][1] = inv * sn;
+  s.m[0][2] = cx - inv * (c * pcx + sn * pcy);
+  s.m[1][0] = -inv * sn;
+  s.m[1][1] = inv * c;
+  s.m[1][2] = cy - inv * (-sn * pcx + c * pcy);
+  /* Pixel aligned placements (integer offset, no scale or rotation) use plain point sampling. */
+  const bool pixel_aligned = l.scale == 1.0f && l.rotation == 0.0f &&
+                             l.offset_x == std::round(l.offset_x) &&
+                             l.offset_y == std::round(l.offset_y);
+  s.bilinear = !pixel_aligned;
+  s.decode_srgb = s.bilinear && srgb_stack && s.ibuf->float_data() == nullptr &&
+                  IMB_colormanagement_space_is_scene_linear_srgb(s.ibuf->byte_buffer.colorspace);
+}
+
+/** One texel as premultiplied RGBA (linear light for #Src::decode_srgb layers), edge clamped. */
+static inline void fetch_tap_premul(const Src &s, const bool is_float, int x, int y, float r_t[4])
+{
+  x = math::clamp(x, 0, s.lw - 1);
+  y = math::clamp(y, 0, s.lh - 1);
+  const size_t i = (size_t(y) * s.lw + x) * 4;
+  if (is_float) {
+    memcpy(r_t, s.ibuf->float_data() + i, sizeof(float) * 4);
+    return;
+  }
+  const uchar *p = s.ibuf->byte_data() + i;
+  const float a = p[3] * (1.0f / 255.0f);
+  if (s.decode_srgb) {
+    const float *lut = srgb_decode_table();
+    for (int c = 0; c < 3; c++) {
+      r_t[c] = lut[p[c]] * a;
+    }
+  }
+  else {
+    for (int c = 0; c < 3; c++) {
+      r_t[c] = p[c] * (1.0f / 255.0f) * a;
+    }
+  }
+  r_t[3] = a;
+}
+
+/** Layer colour (straight, in the stack's blend space) and alpha at a flat pixel centre. False
+ * when the layer does not cover it or is transparent there. */
+static bool sample_layer(
+    const Src &s, const bool is_float, const double px, const double py, float r_cs[3], float &r_a)
+{
+  const double lx = s.m[0][0] * px + s.m[0][1] * py + s.m[0][2];
+  const double ly = s.m[1][0] * px + s.m[1][1] * py + s.m[1][2];
+  if (!(lx >= 0.0 && ly >= 0.0 && lx < s.lw && ly < s.lh)) {
+    return false;
+  }
+  if (!s.bilinear) {
+    const int ix = int(lx), iy = int(ly);
+    const size_t i = (size_t(iy) * s.lw + ix) * 4;
+    if (is_float) {
+      const float *f = s.ibuf->float_data() + i;
+      if (f[3] <= 0.0f) {
+        return false;
+      }
+      r_a = f[3];
+      const float inv = 1.0f / r_a;
+      for (int c = 0; c < 3; c++) {
+        r_cs[c] = f[c] * inv;
+      }
+    }
+    else {
+      const uchar *b = s.ibuf->byte_data() + i;
+      if (b[3] == 0) {
+        return false;
+      }
+      r_a = b[3] * (1.0f / 255.0f);
+      for (int c = 0; c < 3; c++) {
+        r_cs[c] = b[c] * (1.0f / 255.0f);
+      }
+    }
+    return true;
+  }
+  const double qx = lx - 0.5, qy = ly - 0.5;
+  const int x0 = int(std::floor(qx)), y0 = int(std::floor(qy));
+  const float fx = float(qx - x0), fy = float(qy - y0);
+  float t00[4], t10[4], t01[4], t11[4], t[4];
+  fetch_tap_premul(s, is_float, x0, y0, t00);
+  fetch_tap_premul(s, is_float, x0 + 1, y0, t10);
+  fetch_tap_premul(s, is_float, x0, y0 + 1, t01);
+  fetch_tap_premul(s, is_float, x0 + 1, y0 + 1, t11);
+  for (int c = 0; c < 4; c++) {
+    const float a = t00[c] + (t10[c] - t00[c]) * fx;
+    const float b = t01[c] + (t11[c] - t01[c]) * fx;
+    t[c] = a + (b - a) * fy;
+  }
+  if (t[3] <= 0.0f) {
+    return false;
+  }
+  r_a = t[3];
+  const float inv = 1.0f / r_a;
+  for (int c = 0; c < 3; c++) {
+    r_cs[c] = t[c] * inv;
+    if (s.decode_srgb) {
+      r_cs[c] = linear_to_srgb_f(r_cs[c]);
+    }
+  }
+  return true;
+}
+
+/* CPU blend of the whole stack (or only \a rect_in, in flat pixels) into the flat's buffer, W3C
+ * source-over on a premultiplied accumulator. Layers are placed exactly as the GPU path places them
+ * (#src_setup_transform). Leaves the flat untouched and returns false when a visible layer cannot be
+ * read. Does not tag the depsgraph or notify (callers do, once). */
 bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
 {
   const char *dummy_err = nullptr;
   const char *&err = r_error ? *r_error : dummy_err;
   err = nullptr;
-  const auto t0 = std::chrono::steady_clock::now();
 
   Stack stack;
   if (!stack_read(flat, stack)) {
@@ -383,6 +564,8 @@ bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
     return false;
   }
   const bool is_float = fb->float_data() != nullptr;
+  const bool srgb_stack = !is_float &&
+                          IMB_colormanagement_space_is_scene_linear_srgb(fb->byte_buffer.colorspace);
 
   /* Validate every visible, non-reference layer first: the flat is left untouched on failure. */
   Vector<Src> srcs;
@@ -396,7 +579,9 @@ bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
       continue;
     }
     ImBuf *lb = BKE_image_acquire_ibuf(l.image, nullptr, nullptr);
-    if (lb == nullptr || lb->x != fb->x || lb->y != fb->y || lb->channels != 4 ||
+    /* a layer may differ in size (it is placed like the GPU path does),
+     * it still has to have the same byte/float type as the flat image. */
+    if (lb == nullptr || lb->x < 1 || lb->y < 1 || lb->channels != 4 ||
         (lb->float_data() != nullptr) != is_float ||
         (lb->float_data() == nullptr && lb->byte_data() == nullptr))
     {
@@ -405,10 +590,17 @@ bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
         BKE_image_release_ibuf(s.image, s.ibuf, nullptr);
       }
       BKE_image_release_ibuf(flat, fb, nullptr);
-      err = "A visible layer cannot be read (size, byte/float type or buffer differs)";
+      err = "A visible layer cannot be read (byte/float type or buffer differs)";
       return false;
     }
-    srcs.append({lb, l.image, l.opacity, l.blend, mode_is_mix(l.blend)});
+    Src s;
+    s.ibuf = lb;
+    s.image = l.image;
+    s.opacity = l.opacity;
+    s.mode = l.blend;
+    s.mix = mode_is_mix(l.blend);
+    src_setup_transform(s, l, fb, srgb_stack);
+    srcs.append(s);
   }
   if (non_null_layers == 0) {
     BKE_image_release_ibuf(flat, fb, nullptr);
@@ -438,11 +630,20 @@ bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
         for (const Src &s : srcs) {
           const size_t off = (size_t(y) * width + x0) * 4;
           const float op = s.opacity;
-          const uchar *sb = is_float ? nullptr : s.ibuf->byte_data() + off;
-          const float *sf = is_float ? s.ibuf->float_data() + off : nullptr;
+          const uchar *sb = (is_float || !s.direct) ? nullptr : s.ibuf->byte_data() + off;
+          const float *sf = (is_float && s.direct) ? s.ibuf->float_data() + off : nullptr;
           for (size_t i = 0; i < n; i++) {
             float ps[3], a_l, cs[3];
-            if (is_float) {
+            if (!s.direct) {
+              /* moved, scaled, rotated or other-size layer. */
+              if (!sample_layer(s, is_float, double(x0 + i) + 0.5, double(y) + 0.5, cs, a_l)) {
+                continue;
+              }
+              for (int c = 0; c < 3; c++) {
+                ps[c] = cs[c] * a_l * op;
+              }
+            }
+            else if (is_float) {
               a_l = sf[i * 4 + 3];
               if (a_l <= 0.0f) {
                 continue;
@@ -477,7 +678,7 @@ bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
             else {
               const float invb = 1.0f / ab;
               for (int c = 0; c < 3; c++) {
-                /* BFA - paint layers spike: no clamp here, see blend_channel. */
+                /* no clamp here, see blend_channel. */
                 const float B = blend_channel(s.mode, p[c] * invb, cs[c]);
                 p[c] = (1.0f - as) * p[c] + (1.0f - ab) * ps[c] + as * ab * B;
               }
@@ -511,7 +712,8 @@ bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
     IMB_partial_update_mark_region(fb, rect);
     IMB_mark_dirty(fb);
   }
-  if (BLI_rcti_size_x(&rect) >= fb->x && BLI_rcti_size_y(&rect) >= fb->y) {
+  const bool whole = BLI_rcti_size_x(&rect) >= fb->x && BLI_rcti_size_y(&rect) >= fb->y;
+  if (whole) {
     /* Only a whole-image flatten makes the buffer a valid flatten. */
     fb->userflags |= FLATTENED_FLAG;
   }
@@ -521,21 +723,17 @@ bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
   }
   BKE_image_release_ibuf(flat, fb, nullptr);
 
-  flatten_signatures().add_overwrite(flat, stack_signature(stack));
+  /* a partial flatten (stroke end, undo of a stroke) refreshes only its
+   * rectangle. It must not turn an out of date flat into an up to date one, so the signature is
+   * only recorded by a whole image flatten, or kept when it already matched. */
+  if (whole) {
+    flatten_signatures().add_overwrite(flat, stack_signature(stack));
+  }
 
-  const auto t1 = std::chrono::steady_clock::now();
-  g_stat_calls++;
-  g_stat_us += std::chrono::duration_cast<std::chrono::microseconds>(t1 - t0).count();
-  const int64_t area = int64_t(BLI_rcti_size_x(&rect)) * BLI_rcti_size_y(&rect);
-  if (area > g_stat_max_area) {
-    g_stat_max_area = area;
-  }
-  if (!rect_in) {
-    g_stat_whole++;
-  }
   return true;
 }
 
+/* Another stack may use the same layer image: re-blend those flats too (rectangle in layer pixels). */
 void flatten_users(Main *bmain, Image *layer, Image *exclude, const rcti *rect)
 {
   if (bmain == nullptr || layer == nullptr) {
@@ -551,7 +749,10 @@ void flatten_users(Main *bmain, Image *layer, Image *exclude, const rcti *rect)
     }
     for (const Layer &l : stack.layers) {
       if (l.image == layer) {
-        flatten(&flat, rect);
+        /* the rectangle is in the layer's pixels. A user that moves,
+         * scales, rotates or resizes the layer needs the whole image. */
+        const bool plain = !l.has_transform() && layer_compatible(&flat, layer);
+        flatten(&flat, plain ? rect : nullptr);
         DEG_id_tag_update(&flat.id, 0);
         break;
       }
@@ -559,34 +760,72 @@ void flatten_users(Main *bmain, Image *layer, Image *exclude, const rcti *rect)
   }
 }
 
-void reflatten_all(Main *bmain)
+/* Out of date = never flattened, or the stack differs from the last whole flatten, or the buffer is
+ * not the one that flatten wrote (undo/reload regenerated it). Cheap: a hash and a flag test. */
+bool is_out_of_date(Image *flat)
 {
+  Stack stack;
+  if (flat == nullptr || flat->id.properties == nullptr || !stack_read(flat, stack)) {
+    return false;
+  }
+  const uint64_t *old_sig = flatten_signatures().lookup_ptr(flat);
+  if (old_sig == nullptr || *old_sig != stack_signature(stack)) {
+    return true;
+  }
+  /* The buffer must be the one the last flatten wrote (a regenerated buffer lacks the flag). */
+  ImBuf *fb = BKE_image_acquire_ibuf(flat, nullptr, nullptr);
+  const bool valid = fb != nullptr && (fb->userflags & FLATTENED_FLAG) != 0;
+  BKE_image_release_ibuf(flat, fb, nullptr);
+  return !valid;
+}
+
+/* Forget the recorded signature: the next #is_out_of_date call says yes. */
+void mark_out_of_date(Image *flat)
+{
+  flatten_signatures().remove(flat);
+}
+
+/* The one place that actually refreshes stale flats. Called by the lazy timer, before save, render,
+ * image save and pack. */
+int reflatten_all(Main *bmain)
+{
+  if (bmain == nullptr) {
+    return 0;
+  }
+  int n = 0;
+  for (Image &flat : bmain->images) {
+    if (flat.id.properties == nullptr || !is_out_of_date(&flat)) {
+      continue;
+    }
+    if (flatten(&flat, nullptr)) {
+      DEG_id_tag_update(&flat.id, 0);
+      n++;
+    }
+  }
+  return n;
+}
+
+/* After a file load: trust the flats stored in the file (a file written through this code was
+ * refreshed before saving), record their signatures and tag their buffers. Without this every load
+ * would re-blend every layered picture. The map is keyed by pointer, so it is cleared first. */
+void adopt_loaded_flats(Main *bmain)
+{
+  /* The map is keyed by pointer: forget everything of the previous file. */
+  flatten_signatures().clear();
   if (bmain == nullptr) {
     return;
   }
   for (Image &flat : bmain->images) {
-    if (flat.id.properties == nullptr) {
-      continue;
-    }
     Stack stack;
-    if (!stack_read(&flat, stack)) {
+    if (flat.id.properties == nullptr || !stack_read(&flat, stack)) {
       continue;
     }
-    /* Skip flats whose stack parameters are unchanged since their last flatten (pixel changes of
-     * the layers are handled by the image undo path, not here). */
-    const uint64_t *old_sig = flatten_signatures().lookup_ptr(&flat);
-    if (old_sig != nullptr && *old_sig == stack_signature(stack)) {
-      /* BFA - paint layers spike: only skip when the flat's current buffer carries the flag. */
-      ImBuf *fb = BKE_image_acquire_ibuf(&flat, nullptr, nullptr);
-      const bool valid = fb != nullptr && (fb->userflags & FLATTENED_FLAG) != 0;
-      BKE_image_release_ibuf(&flat, fb, nullptr);
-      if (valid) {
-        continue;
-      }
+    ImBuf *fb = BKE_image_acquire_ibuf(&flat, nullptr, nullptr);
+    if (fb) {
+      fb->userflags |= FLATTENED_FLAG;
+      flatten_signatures().add_overwrite(&flat, stack_signature(stack));
     }
-    if (flatten(&flat, nullptr)) {
-      DEG_id_tag_update(&flat.id, 0);
-    }
+    BKE_image_release_ibuf(&flat, fb, nullptr);
   }
 }
 
@@ -596,12 +835,14 @@ static Map<Image *, rcti> &restored_map()
   return map;
 }
 
+/* Image undo restored \a rect of \a image: remembered until #flush_restored. */
 void note_restored(Image *image, const rcti &rect)
 {
   rcti &r = restored_map().lookup_or_add(image, rect);
   BLI_rcti_do_minmax_rcti(&r, &rect);
 }
 
+/* After an image undo step decoded: partial flatten of the users of every restored layer image. */
 void flush_restored(Main *bmain)
 {
   Map<Image *, rcti> &map = restored_map();
@@ -624,8 +865,23 @@ void flush_restored(Main *bmain)
 /** \} */
 
 /* -------------------------------------------------------------------- */
-/** \name Operator
+/** \name Operator and paint tool hook
  * \{ */
+
+/* Hook of the 2D paint tools (see paint_image_2d.cc): the flat picture gets the painted rectangle
+ * only once the tool is done, never per dab. */
+void layer_region_painted(bContext *C, Image *flat, Image *layer, const rcti &rect)
+{
+  if (BLI_rcti_is_empty(&rect)) {
+    return;
+  }
+  flatten(flat, &rect);
+  WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, flat);
+  DEG_id_tag_update(&flat->id, 0);
+  flatten_users(CTX_data_main(C), layer, flat, &rect);
+  /* A partial flatten does not make an out of date flat up to date: let the lazy refresh do it. */
+  request_lazy_refresh(C);
+}
 
 static wmOperatorStatus bfa_layers_flatten_exec(bContext *C, wmOperator *op)
 {

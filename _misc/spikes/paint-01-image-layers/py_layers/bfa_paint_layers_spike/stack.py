@@ -1,7 +1,21 @@
-"""Layer stack logic for the spike, one module, no UI. Follows ../../FORMAT.md (version 1).
+"""Python access to the layer stack (data model: `_misc/spikes/paint-01-image-layers/FORMAT.md`, version 1).
 
-The stack lives in flat["bfa_paint"] (custom properties). All functions take the flat Image.
-Findings from the data model tests that shaped this file (see test_datamodel.py):
+The stack lives in flat["bfa_paint"] (custom properties of the flat Image). The NATIVE code
+(editors/space_image/image_bfa_layers.cc and image_bfa_layer_ops.cc) is the source of truth for editing it:
+new / duplicate / delete / merge / move / set / make layered are the operators image.bfa_*, and blending is
+image.bfa_layers_flatten. What this module is for now:
+  * READING the stack for the panel and the tests (is_layered, layers, active_index, signature, owner_of);
+  * writing a whole stack in one go for file import (OpenRaster): _new_image + _write, then flatten() which
+    calls the native flatten. Such a stack must be in the state the native code expects: layer images named
+    ".<flat name>.<layer name>", same size and float/byte type as the flat, float images PREMUL, the flat
+    with a fake user;
+  * file conversion helpers (get/set pixels, colour space conversion, resampling) used by ora.py.
+PROTOTYPE SCAFFOLDING to be replaced: make_layered, add_layer, duplicate_layer, remove_layer, move_layer, merge_down,
+make_plain and duplicate_flat are the original numpy implementations of what the native operators do now. The
+panel no longer calls them (they would not be undoable and re-blend in Python); they stay only because the older
+py_layers/test_*.py scripts use them. Delete them when those tests are retired.
+
+Invariants worth knowing (found by the data model tests, see py_layers/test_datamodel.py):
   * the flat image needs a fake user, else it is not saved (and its layers go with it);
   * generated, unpacked, painted images lose their pixels on save -> pack_all() runs in save_pre;
   * Image.copy() of a generated, painted image loses the pixels -> layers are cloned through pixels;
@@ -20,10 +34,19 @@ from . import blend_np
 KEY = "bfa_paint"
 VERSION = 1
 MIX, ADD, MUL = blend_np.MIX, blend_np.ADD, blend_np.MUL
+# IMB_BlendMode values the native flatten and the GPU drawing implement (image_bfa_layers.cc).
 BLEND_ITEMS = [
     (str(MIX), "Mix", "Normal, straight over"),
     (str(ADD), "Add", "Add to the layers below"),
+    ("2", "Subtract", "Subtract from the layers below"),
     (str(MUL), "Multiply", "Multiply with the layers below"),
+    ("4", "Lighten", "Keep the lighter of the two"),
+    ("5", "Darken", "Keep the darker of the two"),
+    ("13", "Screen", "Screen with the layers below"),
+    ("8", "Overlay", "Overlay on the layers below"),
+    ("9", "Hard Light", "Hard light on the layers below"),
+    ("18", "Difference", "Absolute difference to the layers below"),
+    ("19", "Exclusion", "Exclusion with the layers below"),
 ]
 DEFAULTS = {"name": "Layer", "visible": 1, "locked": 0, "opacity": 1.0, "blend": MIX,
             "reference": 0, "offset_x": 0, "offset_y": 0}
@@ -159,7 +182,9 @@ def convert_pixels(px, src, dst):
 
 def _new_image(flat, name, pixels=None):
     w, h = flat.size
-    img = bpy.data.images.new("%s.%s" % (flat.name, name), w, h, alpha=True, float_buffer=flat.is_float)
+    # BFA - paint layers spike: the leading dot hides layer images from every image picker (OPTIONS.md),
+    # same name the native operators give them. The layer's display name is the "name" key.
+    img = bpy.data.images.new(".%s.%s" % (flat.name, name), w, h, alpha=True, float_buffer=flat.is_float)
     # Assign only when different: merely writing colorspace_settings.name (even the same value) makes a global
     # undo throw away the pixels of an unpacked generated image (measured, see test_undo_stack.py).
     if img.colorspace_settings.name != flat.colorspace_settings.name:
@@ -347,36 +372,17 @@ def duplicate_flat(flat):
 # ----------------------------------------------------------------------------- flatten
 
 def flatten(flat, rect=None, cache=None):
-    """Composite visible, non-reference layers into the flat image. rect = (x0, y0, x1, y1) pixels,
-    row 0 at the bottom like Image.pixels. cache: dict image name -> ndarray, reused when given
-    (the caller keeps it valid). Returns the result array of the region."""
+    """Re-blend the stack into the flat image with the native flatten (the same code and the same layer
+    placement the editor's GPU drawing uses). rect = (x0, y0, x1, y1) pixels, row 0 at the bottom.
+    `cache` is accepted for old callers and ignored."""
     _need(flat)
-    w, h = flat.size
-    ls = []
-    for L in layers(flat):
-        img = L.image
-        if img is None or not L.visible or L.reference:
-            continue
-        if tuple(img.size) != (w, h):
-            raise StackError("layer '%s' differs in size from the flat image (v1 refuses)" % L.name)
-        if cache is not None and img.name in cache:
-            px = cache[img.name]
-        else:
-            px = get_pixels(img)
-            if cache is not None:
-                cache[img.name] = px
-        ls.append({"px": px, "opacity": L.opacity, "blend": L.blend})
-    res = blend_np.flatten(ls, (h, w), rect, premul=flat.is_float)
-    if not flat.is_float:
-        np.clip(res, 0.0, 1.0, out=res)
-    if rect is None:
-        set_pixels(flat, res)
-    else:
+    kw = {}
+    if rect is not None:
         x0, y0, x1, y1 = rect
-        full = get_pixels(flat)       # no partial write exists in the Python API: whole get + whole set
-        full[y0:y1, x0:x1] = res
-        set_pixels(flat, full)
-    return res
+        kw = dict(x=x0, y=y0, width=x1 - x0, height=y1 - y0)
+    r = bpy.ops.image.bfa_layers_flatten(image=flat.name, **kw)
+    if 'FINISHED' not in r:
+        raise StackError("native flatten refused the stack")
 
 
 def _check_compatible(flat, img):

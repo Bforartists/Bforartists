@@ -15,7 +15,7 @@ set(INC_SYS
 )
 
 set(SRC
-  image_bfa_layers.cc
+  image_bfa_layers.cc # BFA - paint layers: stack reader, flatten, out of date rule
   image_bfa_layer_ops.cc
   image_bfa_layer_ops.hh
   image_buttons.cc
