@@ -1,0 +1,60 @@
+{
+ "case": "locked",
+ "code": "<work>/window/v6_0/code",
+ "hold_before": [
+  0.209,
+  7.75
+ ],
+ "layer_before": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 380,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "layer_keys_on_locked_rotation": 76,
+ "locked_bone_turned_by_layer_deg": 0.14,
+ "pose_s": 0.74,
+ "msg": "",
+ "report_methods": [
+  "LAYER"
+ ],
+ "layer_after_pose": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 924,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "hold_after_pose": [
+  0.139,
+  9.25
+ ],
+ "counts_after_pose": {
+  "EXTREME": 460,
+  "KEYFRAME": 250,
+  "contact-prop KEYFRAME": 2
+ }
+}

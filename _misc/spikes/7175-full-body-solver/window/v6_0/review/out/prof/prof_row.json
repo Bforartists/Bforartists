@@ -1,0 +1,24 @@
+{
+ "case": "row",
+ "total_s": 35.18,
+ "finish_s": 35.07,
+ "solve_at_calls": 62,
+ "solve_at_s": 34.73,
+ "per_solve_ms": 560.1,
+ "scope": [
+  [
+   "mixamorig:LeftFoot",
+   "loc",
+   3,
+   null
+  ]
+ ],
+ "samples": 62,
+ "solved_samples": 62,
+ "protected": [
+  3,
+  6,
+  40
+ ],
+ "layer_keys": 3520
+}

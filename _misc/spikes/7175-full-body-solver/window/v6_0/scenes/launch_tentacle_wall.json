@@ -1,0 +1,7 @@
+{
+ "blend": "tentacle_wall.blend",
+ "map": "<work>/variety/tube/review/maps/T12__tilt30.json",
+ "armature": "PLAIN ARMATURE T12",
+ "label": "tentacle wall (contacts v6.0)",
+ "notes": "Tentacle T12 with the animation already in it: 60 frames, the tip touches the wall (the wire plane) at frame 15, stays on it while the base moves in until frame 40 (free from 40), then curls off until frame 55.\nYour pose keys are large diamonds with a ring (Extreme). What the puppet generated to hold the tip is a small diamond (Generated) or sits in a separate layer / on the IK holder; the contact row is on bone t12 (property 'contact').\nTry: turn Auto key on, go to frame 28, drag a middle joint, let go: the contact is held again by itself. In normal Pose Mode the puppet changes nothing: rotate t06 and key it, the hold changes only where that bone's keys say; back in the tool the Contacts list shows 'loose by N mm' if the hold moved.\nThe view opens tilted 30 deg."
+}

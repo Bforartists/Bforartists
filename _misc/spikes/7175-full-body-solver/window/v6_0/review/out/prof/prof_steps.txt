@@ -1,0 +1,38 @@
+         1894965 function calls (1886934 primitive calls) in 2.521 seconds
+
+   Ordered by: cumulative time
+   List reduced from 429 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000    2.521    2.521 <work>/window/v6_0\review\scripts\rv.py:78(drag)
+     63/1    0.003    0.000    2.353    2.353 <work>/window/v6_0/review/code_patch\puppet_window.py:261(finish)
+        1    0.000    0.000    2.334    2.334 <work>/window/v6_0\review\code_patch\puppet_v60.py:467(after_action)
+        1    0.003    0.003    2.334    2.334 <work>/window/v6_0\review\code_patch\puppet_v60_build.py:282(write_down)
+        1    0.011    0.011    2.253    2.253 <work>/window/v6_0\review\code_patch\puppet_v60_layer.py:156(build)
+        3    0.000    0.000    1.863    0.621 <work>/window/v6_0\review\code_patch\puppet_v60_layer.py:236(solve_set)
+       63    0.000    0.000    1.863    0.030 <work>/window/v6_0\review\code_patch\puppet_v60_layer.py:193(dense_fn)
+       63    0.000    0.000    1.862    0.030 <work>/window/v6_0\review\scripts\prof.py:10(_solve_at)
+       63    0.005    0.000    1.861    0.030 <work>/window/v6_0\review\code_patch\puppet_v60_build.py:61(solve_at)
+       62    0.013    0.000    1.730    0.028 <work>/window/v6_0\review\code_patch\puppet_v60_build.py:75(attempt)
+      135    0.003    0.000    0.775    0.006 <work>/window/v6_0/review/code_patch\puppet.py:1443(_advance)
+      135    0.002    0.000    0.768    0.006 <work>/window/v6_0/review/code_patch\puppet.py:1434(_solve_at)
+      135    0.004    0.000    0.766    0.006 <work>/window/v6_0\review\code_patch\solver\solve_puppet.py:1019(solve)
+      146    0.005    0.000    0.747    0.005 <work>/window/v6_0\review\code_patch\solver\solve_puppet.py:1073(run)
+      146    0.159    0.001    0.722    0.005 <work>/window/v6_0\review\code_patch\solver\solve_puppet.py:414(solve)
+       72    0.001    0.000    0.664    0.009 <work>/window/v6_0/review/code_patch\puppet_window.py:132(move)
+       72    0.001    0.000    0.663    0.009 <work>/window/v6_0/review/code_patch\puppet.py:1229(step)
+     1075    0.318    0.000    0.507    0.000 <work>/window/v6_0/review/code_patch\puppet.py:454(joint_world)
+       63    0.001    0.000    0.418    0.007 <work>/window/v6_0/review/code_patch\puppet_window.py:221(polish)
+       63    0.000    0.000    0.417    0.007 <work>/window/v6_0/review/code_patch\puppet.py:1254(polish)
+       62    0.000    0.000    0.398    0.006 <work>/window/v6_0\review\code_patch\puppet_v57.py:592(settle_all)
+      261    0.121    0.000    0.371    0.001 <work>/window/v6_0/review/code_patch\puppet.py:701(write)
+      135    0.001    0.000    0.303    0.002 <work>/window/v6_0/review/code_patch\puppet.py:1500(write_step)
+      135    0.002    0.000    0.303    0.002 <work>/window/v6_0/review/code_patch\puppet.py:914(step_converged)
+       63    0.000    0.000    0.271    0.004 <work>/window/v6_0/review/code_patch\puppet_window.py:77(release)
+       63    0.002    0.000    0.270    0.004 <work>/window/v6_0/review/code_patch\puppet.py:1511(release)
+    57355    0.158    0.000    0.260    0.000 <bforartists>\bin\5.4\python\Lib\site-packages\numpy\linalg\_linalg.py:2623(norm)
+       63    0.001    0.000    0.215    0.003 <work>/window/v6_0/review/code_patch\puppet.py:945(fit)
+       63    0.002    0.000    0.200    0.003 <work>/window/v6_0/review/code_patch\puppet_window.py:95(__init__)
+        3    0.070    0.023    0.191    0.064 <work>/window/v6_0\review\code_patch\puppet_v60_layer.py:241(write_group)
+
+

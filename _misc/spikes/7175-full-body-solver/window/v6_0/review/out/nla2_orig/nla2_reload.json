@@ -1,0 +1,92 @@
+{
+ "case": "reload",
+ "code": "<work>/window/v6_0/code",
+ "hold_before": [
+  0.209,
+  7.75
+ ],
+ "layer_before": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 380,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "after_reload_actions": [
+  [
+   "PLAIN ARMATURE A Puppet Contacts",
+   2,
+   true
+  ],
+  [
+   "PLAIN ARMATURE AAction",
+   1,
+   false
+  ]
+ ],
+ "hold_after_reload": [
+  0.209,
+  7.75
+ ],
+ "layer_after_reload": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 380,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "pose_s": 0.87,
+ "msg": "",
+ "report_methods": [
+  "LAYER"
+ ],
+ "layer_after_pose": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 968,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "hold_after_pose": [
+  0.302,
+  7.25
+ ],
+ "counts_after_pose": {
+  "EXTREME": 470,
+  "KEYFRAME": 250,
+  "contact-prop KEYFRAME": 2
+ }
+}

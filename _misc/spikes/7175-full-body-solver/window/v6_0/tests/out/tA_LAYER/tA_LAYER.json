@@ -1,0 +1,175 @@
+{
+ "method": "LAYER",
+ "build_s": 6.1,
+ "counts": {
+  "user": 1080,
+  "generated": 0,
+  "contact": 2,
+  "extreme": 960,
+  "layer": 3060
+ },
+ "contact": [
+  15,
+  40,
+  39,
+  "LAYER"
+ ],
+ "writedown_ms": [
+  [
+   15,
+   26.1
+  ],
+  [
+   22,
+   354.4
+  ],
+  [
+   28,
+   419.3
+  ],
+  [
+   34,
+   812.3
+  ],
+  [
+   40,
+   933.2
+  ],
+  [
+   48,
+   970.3
+  ],
+  [
+   55,
+   943.7
+  ]
+ ],
+ "last_report": {
+  "LAYER": {
+   "keys": 0,
+   "protected": [
+    15,
+    22,
+    28,
+    34,
+    40
+   ],
+   "visible_vs_solve_max_mm": 0.018181492929242392,
+   "layer_keys": 3060
+  }
+ },
+ "hold_whole_max_mm": 0.0993,
+ "hold_whole_mean_mm": 0.0154,
+ "hold_sub_max_mm": 0.2479,
+ "pop_in_mm": 15.545,
+ "pop_out_mm": 78.47,
+ "largest_step_mm": 98.81,
+ "largest_step_raw_mm": 98.81,
+ "outside_vs_raw_max_mm": 0.78,
+ "held_vs_raw_in_contact_max_mm": 88.0,
+ "jitter_max_step_diff_deg": 3.099,
+ "jitter_mean_deg": 1.306,
+ "keypose_change_by_write_down_mm": {
+  "8": 0.0,
+  "8_self": 0.0,
+  "15": 0.114,
+  "15_self": 0.0104,
+  "22": 0.005,
+  "22_self": 0.0046,
+  "28": 0.005,
+  "28_self": 0.0046,
+  "34": 0.005,
+  "34_self": 0.0004,
+  "40": 0.005,
+  "40_self": 0.0,
+  "48": 0.005,
+  "48_self": 0.0001,
+  "55": 0.005,
+  "55_self": 0.0
+ },
+ "idempotent_curve_values_differ": 0,
+ "counts_after_rebuild": {
+  "user": 1080,
+  "generated": 0,
+  "contact": 2,
+  "extreme": 960,
+  "layer": 3060
+ },
+ "playback_identical_mm": 0.0,
+ "objects": [],
+ "constraints": 0,
+ "item1_other_curve_values_differ": 0,
+ "item1_layer_values_differ": 0,
+ "item8_breakdown_hold_after_mm": 116.85,
+ "item8_breakdown_max_joint_change_mm": 166.8,
+ "item8_breakdown_frames_changed": [
+  16,
+  17,
+  18,
+  "..",
+  36
+ ],
+ "item8_after_next_puppet_action_hold_mm": 0.064,
+ "tip_dist_whole": [
+  530.3292,
+  525.5193,
+  511.3301,
+  484.6416,
+  443.8086,
+  389.735,
+  326.8682,
+  262.8512,
+  204.7722,
+  154.1967,
+  111.3089,
+  75.3933,
+  45.561,
+  20.7993,
+  0.0516,
+  0.0121,
+  0.0083,
+  0.0043,
+  0.0058,
+  0.0071,
+  0.0161,
+  0.0641,
+  0.0111,
+  0.0124,
+  0.0058,
+  0.0122,
+  0.0091,
+  0.0587,
+  0.0132,
+  0.0066,
+  0.0091,
+  0.0101,
+  0.0045,
+  0.0142,
+  0.0026,
+  0.0063,
+  0.0051,
+  0.0073,
+  0.0092,
+  92.3387,
+  91.4717,
+  96.747,
+  120.4254,
+  165.3335,
+  226.8179,
+  300.1049,
+  381.8738,
+  469.9276,
+  564.773,
+  663.276,
+  758.3436,
+  843.0911,
+  911.0406,
+  956.1664,
+  972.5755,
+  972.5755,
+  972.5755,
+  972.5755,
+  972.5755,
+  972.5755
+ ]
+}

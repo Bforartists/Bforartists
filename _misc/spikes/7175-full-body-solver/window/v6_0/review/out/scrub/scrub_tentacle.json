@@ -1,0 +1,16 @@
+{
+ "scene": "tentacle",
+ "tick_ms_median_max": [
+  0.38,
+  0.51
+ ],
+ "read_ms_median_max": [
+  0.1,
+  0.13
+ ],
+ "pins_same_both_orders": true,
+ "frames_with_contact_pins": 25,
+ "markers_mm": [
+  0.046
+ ]
+}

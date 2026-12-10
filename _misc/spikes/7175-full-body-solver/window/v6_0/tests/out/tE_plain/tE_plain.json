@@ -1,0 +1,60 @@
+{
+ "kind": "plain",
+ "double_click_result": [
+  "FINISHED"
+ ],
+ "curves_changed": {
+  "('pose.bones[\"mixamorig:LeftFoot\"][\"contact\"]', 0)": [
+   0,
+   1
+  ]
+ },
+ "non_contact_curves_changed": [],
+ "counts_before_after": [
+  {
+   "user": 500,
+   "generated": 0,
+   "contact": 0,
+   "extreme": 0,
+   "layer": 0
+  },
+  {
+   "user": 500,
+   "generated": 0,
+   "contact": 1,
+   "extreme": 0,
+   "layer": 0
+  }
+ ],
+ "menu_PIN_ROT": [
+  "rot"
+ ],
+ "menu_LOCK_STOP": [
+  "stop"
+ ],
+ "menu_LOCK_ROT": [
+  "lrot"
+ ],
+ "menu_LOCK_JOINT": [],
+ "undo": "not run: bpy.ops.ed.undo has no window context in background mode here",
+ "badges": {
+  "1.0": {
+   "joints": 30,
+   "row_length_px": 122.0,
+   "pairs_where_a_row_covers_another_joint_dot": 20,
+   "pairs_of_rows_overlapping": 29,
+   "smallest_joint_distance_px": 0.0,
+   "hit_area_px": 18.0,
+   "gap_between_badges_px": 2.0
+  },
+  "1.5": {
+   "joints": 30,
+   "row_length_px": 183.0,
+   "pairs_where_a_row_covers_another_joint_dot": 31,
+   "pairs_of_rows_overlapping": 48,
+   "smallest_joint_distance_px": 0.0,
+   "hit_area_px": 27.0,
+   "gap_between_badges_px": 3.0
+  }
+ }
+}

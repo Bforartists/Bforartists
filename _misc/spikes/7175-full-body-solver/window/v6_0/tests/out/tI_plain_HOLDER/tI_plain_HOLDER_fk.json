@@ -1,0 +1,151 @@
+{
+ "kind": "plain",
+ "method": "HOLDER",
+ "start": "fk",
+ "steps": {
+  "1_pin_left_foot": {
+   "LeftFoot@1": {
+    "frames": [
+     1,
+     40
+    ],
+    "whole": 0.001,
+    "method": "HOLDER"
+   }
+  },
+  "2_hips_moving": {
+   "LeftFoot@1": {
+    "frames": [
+     1,
+     40
+    ],
+    "whole": 0.002,
+    "method": "HOLDER"
+   }
+  },
+  "3_swap_feet": {
+   "LeftFoot@1": {
+    "frames": [
+     1,
+     11
+    ],
+    "whole": 0.003,
+    "method": "HOLDER"
+   },
+   "RightFoot@12": {
+    "frames": [
+     12,
+     21
+    ],
+    "whole": 24.756,
+    "method": "HOLDER"
+   }
+  },
+  "4_leave_tool_edits": {
+   "curve_values_differ_vs_before": 265,
+   "layer_keys_unchanged": true
+  },
+  "4b_hold_after_edits_before_entry": {
+   "LeftFoot@1": {
+    "frames": [
+     1,
+     15
+    ],
+    "whole": 0.003,
+    "method": "HOLDER"
+   },
+   "RightFoot@16": {
+    "frames": [
+     16,
+     25
+    ],
+    "whole": 52.356,
+    "method": null
+   }
+  },
+  "5_reentry": {
+   "contacts": [
+    [
+     "LeftFoot",
+     1,
+     16,
+     15
+    ],
+    [
+     "RightFoot",
+     16,
+     26,
+     25
+    ]
+   ],
+   "animator_curve_values_changed_by_entering": 0,
+   "holds_after_entry": {
+    "LeftFoot@1": {
+     "frames": [
+      1,
+      15
+     ],
+     "whole": 0.002,
+     "method": "HOLDER"
+    },
+    "RightFoot@16": {
+     "frames": [
+      16,
+      25
+     ],
+     "whole": 52.356,
+     "method": "HOLDER"
+    }
+   },
+   "loose": {
+    "('mixamorig:RightFoot', 'loc', 16)": 52.36
+   },
+   "marker_vs_joint_mm": 0.0
+  },
+  "6_two_more_poses": {
+   "earlier_key_pose_change_mm": {
+    "1": 0.0,
+    "6": 0.0,
+    "12": 8.973,
+    "18": 13.651,
+    "26": 0.052
+   },
+   "holds": {
+    "LeftFoot@1": {
+     "frames": [
+      1,
+      15
+     ],
+     "whole": 0.007,
+     "method": "HOLDER"
+    },
+    "RightFoot@16": {
+     "frames": [
+      16,
+      25
+     ],
+     "whole": 38.826,
+     "method": "HOLDER"
+    },
+    "LeftFoot@30": {
+     "frames": [
+      30,
+      33
+     ],
+     "whole": 0.529,
+     "method": "HOLDER"
+    }
+   },
+   "generated_and_layer_keys_after_repeat_rebuild": [
+    9,
+    0,
+    9,
+    0,
+    9,
+    0
+   ]
+  }
+ },
+ "build_s_steps_1_to_3": 1.2,
+ "playback_identical_mm": 0.0
+}

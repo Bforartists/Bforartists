@@ -1,12 +1,12 @@
 # Puppet posing, rounds 4 to 6.1: index and summary (tracker task #7175)
 
-This file is the index of the later puppet work: the puppet kit versions 4 to 6.1, the window tool versions 5 to 5.9, the plain-chain study, the pins and locks study and the rig variety round. The earlier rounds (kit versions 1 to 3 and the first engine runs) are in [`puppet-round/`](puppet-round/README.md). Every number below names the file it comes from; nothing here was measured again.
+This file is the index of the later puppet work: the puppet kit versions 4 to 6.1, the window tool versions 5 to 6.0, the plain-chain study, the pins and locks study and the rig variety round. The earlier rounds (kit versions 1 to 3 and the first engine runs) are in [`puppet-round/`](puppet-round/README.md). Every number below names the file it comes from; nothing here was measured again.
 
 Three levels: [1. Overview](#1-overview), [2. For artists](#2-for-artists), [3. Technical details](#3-technical-details).
 
 ## 1. Overview
 
-Puppet posing is a research prototype of a full-body pose tool for Pose Mode: the animator drags a joint (or the skin), a solver poses a plain skeleton of the main joints in memory, a JSON map says which of the rig's own controls receive the result, and ordinary keys are written. Pins hold other parts in the world while one part is pulled, locks keep joints rigid. In these rounds the kit went from version 4 to 6.1 and the window tool from 5 to 5.9; each step was checked by an independent review and, from version 4.1 on, on rigs from other engines (Auto-Rig Pro, CloudRig, Mixamo control rig, Rig Creator, Rigify), on a plain dog and on plain tubes. The result: on the Rigify and plain bipeds the tool is fit for a hands-on try with written warnings; the write-back into the rig's controls is solid (touch, cancel, repeat and keys hold); the remaining faults are in the solver's feel (pops, out-of-reach route dependence, a chest that does not bend the waist on some maps) and in the map: the tool needs a short list of rig facts that it cannot yet find alone. An animator tried versions 5.3, 5.6, 5.7 and 5.9 by hand in a window; the automated tests of 5.7 and later used stand-ins for drawing.
+Puppet posing is a research prototype of a full-body pose tool for Pose Mode: the animator drags a joint (or the skin), a solver poses a plain skeleton of the main joints in memory, a JSON map says which of the rig's own controls receive the result, and ordinary keys are written. Pins hold other parts in the world while one part is pulled, locks keep joints rigid. In these rounds the kit went from version 4 to 6.1 and the window tool from 5 to 6.0; each step was checked by an independent review and, from version 4.1 on, on rigs from other engines (Auto-Rig Pro, CloudRig, Mixamo control rig, Rig Creator, Rigify), on a plain dog and on plain tubes. The result: on the Rigify and plain bipeds the tool is fit for a hands-on try with written warnings; the write-back into the rig's controls is solid (touch, cancel, repeat and keys hold); the remaining faults are in the solver's feel (pops, out-of-reach route dependence, a chest that does not bend the waist on some maps) and in the map: the tool needs a short list of rig facts that it cannot yet find alone. An animator tried versions 5.3, 5.6, 5.7 and 5.9 by hand in a window; the automated tests of 5.7 and later used stand-ins for drawing.
 
 ## 2. For artists
 
@@ -83,6 +83,7 @@ Sources: [`variety/*/review/REVIEW.md`](variety/README.md), "Verdict" of each.
 | [5.7](window/v5_7/FIX_REPORT_V5_7.md) | kit 5.3 | mesh sections, drag by the skin, frame ranges for pins, how to hold animated pins (rig IK, holders, bake) | not ready as delivered (five faults, e.g. Ctrl or R mid-drag throws the body 770 mm); ready with warnings with the patch ([`window/v5_7/review/REVIEW.md`](window/v5_7/review/REVIEW.md)) |
 | [5.8](window/v5_8/FIX_REPORT_V5_8.md) | kit 6 plus the review patch | grab point, automap, holds with blend, plant follows edits, heavy meshes, modifier scheme | no window review on disk; builder: items PASS except the range-end pop in the hard scene |
 | [5.9](window/v5_9/FIX_REPORT_V5_9.md) | kit 6 plus the review patch | contacts: one track, derived plant, automatic in-betweens, method chosen by the tool | no window review on disk; builder: tip holds to 0.165 mm on the tentacle wall, not met: cache bends the neighbouring animation, 70 to 170 ms per frame on bipeds |
+| [6.0](window/v6_0/README.md) | kit 6.1 | contacts over time as keys on the bone, held on a hidden NLA layer; one-way rule, re-entry, mouse first | not ready as delivered (the layer left the animation 328 to 332 mm from the animator's keys on frames with no contact; a first contact on a rig with NLA tracks moved it by up to 398 mm); ready with warnings with the review patch ([`window/v6_0/review/REVIEW.md`](window/v6_0/review/REVIEW.md)); no hands-on result is recorded yet |
 
 ### 3.3 Rig variety round (folder [`variety/`](variety/README.md))
 
@@ -146,7 +147,7 @@ Collected from the "what the rig description must carry" sections of the six var
 | Contacts: cache bends neighbouring animation (14 to 23 mm on the tentacle), 70 to 170 ms per frame on bipeds, drift 1 to 3 mm between whole frames, rig IK from an FK start and object-following contacts not built | [`window/v5_9/FIX_REPORT_V5_9.md`](window/v5_9/FIX_REPORT_V5_9.md) overview |
 | Range-end pop in the hard scene (v5.8 hold) | [`window/v5_8/FIX_REPORT_V5_8.md`](window/v5_8/FIX_REPORT_V5_8.md) overview, "Not met" |
 | Rig Creator: one hips-and-head-pinned twist breaks the following drags; Rigify dog drift through a Copy Transforms the map cannot express | [`variety/rigcreator/review/REVIEW.md`](variety/rigcreator/review/REVIEW.md), [`variety/quadruped/review/REVIEW.md`](variety/quadruped/review/REVIEW.md) |
-| Not tried in a real window: window 5.7 to 5.9 | the fix reports' "not tested" sections |
+| Not tried in a real window: window 5.7 to 6.0 | the fix reports' "not tested" sections; for 6.0 also [`window/v6_0/review/REVIEW.md`](window/v6_0/review/REVIEW.md), "Not tested" |
 
 ### 3.8 Not archived
 
@@ -155,14 +156,14 @@ These reports were never written to disk. They are listed as not archived and ar
 - Kit v5.1 fix report (its review is [`kit/v5_1/review/REVIEW.md`](kit/v5_1/review/REVIEW.md)).
 - Window v5, v5.1, v5.2, v5.3, v5.4 fix reports.
 - Tester reports of the variety subjects quadruped, mixamo, arp and cloudrig (the reviews quote the claims they checked).
-- Independent reviews of kit v6.1 and of window v5.8 and v5.9: none on disk.
+- Independent reviews of window v5.8 and v5.9: none on disk. Kit v6.1 has no review of its own; the window v6.0 review measured it ([`window/v6_0/review/kit/KIT_RESULTS.md`](window/v6_0/review/kit/KIT_RESULTS.md)).
 
 ### 3.9 Where everything is
 
 | Folder | Content |
 |---|---|
 | [`kit/`](kit/README.md) | kit versions 4, 4.1 (with four engine runs), 5, 5.1, 5.2, 5.3, 6, 6.1: code, reports, reviews, result tables |
-| [`window/`](window/README.md) | window tool versions 5 to 5.9: window code, `TRY_ME.md`, fix reports, reviews, tests, launchers |
+| [`window/`](window/README.md) | window tool versions 5 to 6.0: window code, `TRY_ME.md`, fix reports, reviews, tests, launchers |
 | [`variety/`](variety/README.md) | rig variety round: `BRIEF.md`, `REVIEWER.md`, six subjects |
 | [`plain-chains/`](plain-chains/README.md) | plain-chain study |
 | [`pins/`](pins/README.md) | pins and locks study |

@@ -1,0 +1,486 @@
+{
+ "kind": "tentacle",
+ "height_px": 700,
+ "rows": [
+  {
+   "yaw": 0.0,
+   "scale": 1.0,
+   "joint": "t12.tip",
+   "works": 1,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "t12.tip",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": null,
+     "section": null,
+     "works": false
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 0.0,
+   "scale": 1.0,
+   "joint": "t09",
+   "works": 1,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "t09",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "t10",
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": null,
+     "section": null,
+     "works": false
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 0.0,
+   "scale": 1.0,
+   "joint": "t06",
+   "works": 0,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": null,
+     "section": "t06",
+     "works": false
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": null,
+     "section": null,
+     "works": false
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 0.0,
+   "scale": 1.5,
+   "joint": "t12.tip",
+   "works": 0,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": null,
+     "section": null,
+     "works": false
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 0.0,
+   "scale": 1.5,
+   "joint": "t09",
+   "works": 0,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "t10",
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": null,
+     "section": null,
+     "works": false
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 0.0,
+   "scale": 1.5,
+   "joint": "t06",
+   "works": 0,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": null,
+     "section": "t06",
+     "works": false
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": null,
+     "section": null,
+     "works": false
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 28.0,
+   "scale": 1.0,
+   "joint": "t12.tip",
+   "works": 1,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "t12.tip",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": null,
+     "section": null,
+     "works": false
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 28.0,
+   "scale": 1.0,
+   "joint": "t09",
+   "works": 1,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "t09",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "t10",
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": null,
+     "section": null,
+     "works": false
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 28.0,
+   "scale": 1.0,
+   "joint": "t06",
+   "works": 0,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": null,
+     "section": "t06",
+     "works": false
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": null,
+     "section": null,
+     "works": false
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 28.0,
+   "scale": 1.5,
+   "joint": "t12.tip",
+   "works": 0,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": null,
+     "section": null,
+     "works": false
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 28.0,
+   "scale": 1.5,
+   "joint": "t09",
+   "works": 0,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": null,
+     "section": null,
+     "works": false
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 28.0,
+   "scale": 1.5,
+   "joint": "t06",
+   "works": 0,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": null,
+     "section": null,
+     "works": false
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": null,
+     "section": null,
+     "works": false
+    }
+   ],
+   "joints_under_row": []
+  }
+ ]
+}

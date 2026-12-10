@@ -1,0 +1,20 @@
+{
+ "tag": "tube",
+ "prepare_s": 0.01,
+ "joints": 13,
+ "joint_drag": "ok (t08)",
+ "skin_drag": "not run: needs a region and a mouse ray (window)",
+ "contact": [
+  [
+   3,
+   12,
+   11,
+   "LAYER"
+  ]
+ ],
+ "hold_max_mm": 3.76,
+ "layer_keys": 1734,
+ "after_removal_layer_track_present": false,
+ "animator_curve_values_differ_after_removal_vs_before_contact": 330,
+ "blend_type_restored": "COMBINE"
+}

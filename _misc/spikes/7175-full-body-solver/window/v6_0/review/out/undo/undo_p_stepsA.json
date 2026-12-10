@@ -1,0 +1,202 @@
+{
+ "summary": {
+  "kind": "steps",
+  "code": "<work>/window/v6_0/review/code_patch",
+  "policy": "ALWAYS",
+  "sequences": 2,
+  "undo_redo_checks": 5,
+  "mismatches": 3,
+  "kinds": {
+   "pins": 3
+  }
+ },
+ "runs": [
+  {
+   "seq": 0,
+   "n_undo": 4,
+   "bad": [
+    {
+     "n": 2,
+     "op": "undo",
+     "to": "P LeftHand@12: LeftHand: PIN location ON",
+     "diff": [
+      [
+       "pins",
+       "('mixamorig:LeftHand', 'mixamorig:RightFoot', 'mixamorig:RightHand')",
+       "('mixamorig:Hips', 'mixamorig:LeftHand', 'mixamorig:RightFoot', 'mixamorig:Right"
+      ]
+     ]
+    },
+    {
+     "n": 10,
+     "op": "undo",
+     "to": "drag Hips@11",
+     "diff": [
+      [
+       "pins",
+       "('mixamorig:Hips', 'mixamorig:LeftFoot', 'mixamorig:RightFoot', 'mixamorig:Right",
+       "('mixamorig:Hips', 'mixamorig:LeftFoot', 'mixamorig:LeftHand', 'mixamorig:RightF"
+      ]
+     ]
+    },
+    {
+     "n": 16,
+     "op": "undo",
+     "to": "drag LeftHand@7",
+     "diff": [
+      [
+       "pins",
+       "('mixamorig:Hips', 'mixamorig:LeftFoot', 'mixamorig:RightHand')",
+       "('mixamorig:LeftFoot', 'mixamorig:RightHand')"
+      ]
+     ]
+    }
+   ],
+   "log": [
+    {
+     "op": "P LeftHand@12: LeftHand: PIN location ON"
+    },
+    {
+     "op": "P LeftHand@8: LeftHand: PIN location ON"
+    },
+    {
+     "op": "undo",
+     "to": "P LeftHand@12: LeftHand: PIN location ON",
+     "diff": [
+      [
+       "pins",
+       "('mixamorig:LeftHand', 'mixamorig:RightFoot', 'mixamorig:RightHand')",
+       "('mixamorig:Hips', 'mixamorig:LeftHand', 'mixamorig:RightFoot', 'mixamorig:Right"
+      ]
+     ]
+    },
+    {
+     "op": "drag LeftHand@14"
+    },
+    {
+     "op": "drag LeftHand@23"
+    },
+    {
+     "op": "P LeftFoot@25: LeftFoot: PIN location ON"
+    },
+    {
+     "op": "normal-mode key Spine@12"
+    },
+    {
+     "op": "undo",
+     "to": "P LeftFoot@25: LeftFoot: PIN location ON",
+     "diff": []
+    },
+    {
+     "op": "drag Hips@11"
+    },
+    {
+     "op": "rebuild all"
+    },
+    {
+     "op": "undo",
+     "to": "drag Hips@11",
+     "diff": [
+      [
+       "pins",
+       "('mixamorig:Hips', 'mixamorig:LeftFoot', 'mixamorig:RightFoot', 'mixamorig:Right",
+       "('mixamorig:Hips', 'mixamorig:LeftFoot', 'mixamorig:LeftHand', 'mixamorig:RightF"
+      ]
+     ]
+    },
+    {
+     "op": "rebuild all"
+    },
+    {
+     "op": "normal-mode key LeftLeg@19"
+    },
+    {
+     "op": "P RightFoot@24: RightFoot: PIN location ON"
+    },
+    {
+     "op": "drag LeftHand@7"
+    },
+    {
+     "op": "normal-mode key LeftLeg@32"
+    },
+    {
+     "op": "undo",
+     "to": "drag LeftHand@7",
+     "diff": [
+      [
+       "pins",
+       "('mixamorig:Hips', 'mixamorig:LeftFoot', 'mixamorig:RightHand')",
+       "('mixamorig:LeftFoot', 'mixamorig:RightHand')"
+      ]
+     ]
+    },
+    {
+     "op": "P RightFoot@4: RightFoot: PIN location ON"
+    }
+   ]
+  },
+  {
+   "seq": 1,
+   "n_undo": 1,
+   "bad": [],
+   "log": [
+    {
+     "op": "drag RightHand@23"
+    },
+    {
+     "op": "P RightFoot@14: RightFoot: PIN location off"
+    },
+    {
+     "op": "drag Spine2@13"
+    },
+    {
+     "op": "P RightFoot@26: RightFoot: PIN location off"
+    },
+    {
+     "op": "undo",
+     "to": "drag Spine2@13",
+     "diff": []
+    },
+    {
+     "op": "P LeftHand@8: LeftHand: PIN location ON"
+    },
+    {
+     "op": "normal-mode key Spine1@18"
+    },
+    {
+     "op": "drag Hips@27"
+    },
+    {
+     "op": "P LeftFoot@24: LeftFoot: PIN location ON"
+    },
+    {
+     "op": "delete contact LeftFoot 1"
+    },
+    {
+     "op": "drag RightHand@10"
+    },
+    {
+     "op": "P LeftHand@32: LeftHand: PIN location off"
+    },
+    {
+     "op": "delete contact RightFoot 24"
+    },
+    {
+     "op": "drag Hips@6"
+    },
+    {
+     "op": "delete contact RightFoot 4"
+    },
+    {
+     "op": "normal-mode key LeftUpLeg@30"
+    },
+    {
+     "op": "drag Spine2@29"
+    },
+    {
+     "op": "drag RightHand@23"
+    }
+   ]
+  }
+ ]
+}

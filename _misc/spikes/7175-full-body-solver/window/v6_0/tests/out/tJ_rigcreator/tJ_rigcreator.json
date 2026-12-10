@@ -1,0 +1,20 @@
+{
+ "tag": "rigcreator",
+ "prepare_s": 0.03,
+ "joints": 27,
+ "joint_drag": "ok (foot_L)",
+ "skin_drag": "not run: needs a region and a mouse ray (window)",
+ "contact": [
+  [
+   3,
+   12,
+   11,
+   "LAYER"
+  ]
+ ],
+ "hold_max_mm": 0.05,
+ "layer_keys": 341,
+ "after_removal_layer_track_present": false,
+ "animator_curve_values_differ_after_removal_vs_before_contact": 660,
+ "blend_type_restored": "REPLACE"
+}

@@ -1,0 +1,95 @@
+{
+ "scenario": "steps",
+ "patched": true,
+ "opt": {
+  "budget": "0",
+  "fast": "0",
+  "tag": "off"
+ },
+ "actions": [
+  {
+   "label": "pose spine",
+   "frame": 8,
+   "return_s": 1.78,
+   "near_hold_mm": 0.07,
+   "cache": {
+    "hit": 0,
+    "solved": 63,
+    "deferred": 0
+   },
+   "pending": false,
+   "slices": 0,
+   "slice_max_s": 0,
+   "slices_total_s": 0,
+   "final_hold_mm": 0.6
+  },
+  {
+   "label": "pose spine again",
+   "frame": 8,
+   "return_s": 1.96,
+   "near_hold_mm": 0.07,
+   "cache": {
+    "hit": 0,
+    "solved": 64,
+    "deferred": 0
+   },
+   "pending": false,
+   "slices": 0,
+   "slice_max_s": 0,
+   "slices_total_s": 0,
+   "final_hold_mm": 0.38
+  },
+  {
+   "label": "pose chest",
+   "frame": 14,
+   "return_s": 1.94,
+   "near_hold_mm": 0.08,
+   "cache": {
+    "hit": 0,
+    "solved": 68,
+    "deferred": 0
+   },
+   "pending": false,
+   "slices": 0,
+   "slice_max_s": 0,
+   "slices_total_s": 0,
+   "final_hold_mm": 0.38
+  },
+  {
+   "label": "pose head",
+   "frame": 20,
+   "return_s": 1.88,
+   "near_hold_mm": 0.18,
+   "cache": {
+    "hit": 0,
+    "solved": 70,
+    "deferred": 0
+   },
+   "pending": false,
+   "slices": 0,
+   "slice_max_s": 0,
+   "slices_total_s": 0,
+   "final_hold_mm": 0.38
+  },
+  {
+   "label": "pose hips",
+   "frame": 16,
+   "return_s": 2.29,
+   "near_hold_mm": 0.29,
+   "cache": {
+    "hit": 0,
+    "solved": 73,
+    "deferred": 0
+   },
+   "pending": false,
+   "slices": 0,
+   "slice_max_s": 0,
+   "slices_total_s": 0,
+   "final_hold_mm": 0.38
+  }
+ ],
+ "full_rebuild_s": 1.81,
+ "vs_full_rebuild_visible_max_mm": 0.003,
+ "vs_full_rebuild_layer_values": 2,
+ "holds_after_full": 0.38
+}

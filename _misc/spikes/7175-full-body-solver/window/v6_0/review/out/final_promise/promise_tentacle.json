@@ -1,0 +1,168 @@
+{
+ "scene": "tentacle",
+ "mode": "main",
+ "file_layer": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE T12 Puppet Contacts",
+  "keys": 3060,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE T12 Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "file_counts": {
+  "KEYFRAME": 120,
+  "EXTREME": 960,
+  "contact-prop KEYFRAME": 2
+ },
+ "entry_s": 0.015,
+ "entry_changed_animator_values": 0,
+ "entry_changed_layer_values": 0,
+ "entry_rebuild_report": null,
+ "contacts": [
+  [
+   "t12.tip",
+   "loc",
+   15,
+   40,
+   39
+  ]
+ ],
+ "loose_on_entry": {},
+ "holds_file": {
+  "t12.tip 15-40": {
+   "whole": 0.124,
+   "at": 28,
+   "quarter": 0.25,
+   "qat": 27.25
+  }
+ },
+ "pops_file": {
+  "t12.tip 15-40": {
+   "pop_in_vs_anim": 15.58,
+   "pop_out_vs_anim": 78.47,
+   "joint_step_into_off_frame": 92.33
+  }
+ },
+ "rebuild1_s": 0.04,
+ "rebuild2_s": 0.04,
+ "rebuild1_vs_file": {
+  "animator": 0,
+  "layer": 0
+ },
+ "rebuild2_vs_rebuild1": {
+  "animator": 0,
+  "layer": 0
+ },
+ "holds_after_rebuild": {
+  "t12.tip 15-40": {
+   "whole": 0.124,
+   "at": 28,
+   "quarter": 0.25,
+   "qat": 27.25
+  }
+ },
+ "animator_key_frames": [
+  1.0,
+  8.0,
+  15.0,
+  22.0,
+  28.0,
+  34.0,
+  40.0,
+  48.0,
+  55.0
+ ],
+ "pose_inside": {
+  "frame": 28,
+  "joint": "t08",
+  "finish_incl_writedown_s": 0.97,
+  "report_ms": 965.0,
+  "scope": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40
+   ]
+  ],
+  "other_key_poses_changed_mm": {},
+  "worst_other_key_pose_mm": 0.0
+ },
+ "holds_after_pose_inside": {
+  "t12.tip 15-40": {
+   "whole": 0.03,
+   "at": 22,
+   "quarter": 0.245,
+   "qat": 38.25
+  }
+ },
+ "pose_outside": {
+  "frame": 50,
+  "joint": "t06",
+  "finish_incl_writedown_s": 0.56,
+  "scope": [
+   [
+    "t12.tip",
+    "loc",
+    15,
+    40
+   ]
+  ],
+  "worst_other_key_pose_mm": 0.0
+ },
+ "counts_after_session": {
+  "KEYFRAME": 120,
+  "EXTREME": 1020,
+  "contact-prop KEYFRAME": 2
+ },
+ "generated_in_animator_action": 0,
+ "removal_s": 0.02,
+ "layer_after_removal": {
+  "track": false,
+  "mute": null,
+  "strip": null,
+  "action": null,
+  "keys": 0,
+  "blend": "COMBINE",
+  "tracks": [],
+  "puppet_actions": []
+ },
+ "removal_animator_rows": {
+  "n": 2,
+  "non_contact": []
+ },
+ "after_removal_vs_file": {
+  "n": 182,
+  "by_kind": {
+   "ADDED": 60,
+   "REMOVED": 2,
+   "VALUE": 51,
+   "HANDLE": 69
+  }
+ },
+ "key_poses_after_removal_vs_seen_mm": {
+  "1.0": 0.0,
+  "8.0": 0.1,
+  "15.0": 0.0,
+  "22.0": 0.0,
+  "28.0": 0.0,
+  "34.0": 0.0,
+  "40.0": 0.0,
+  "48.0": 0.0,
+  "50.0": 0.0,
+  "55.0": 0.0
+ },
+ "saved_actions": [
+  "PLAIN ARMATURE T12Action"
+ ]
+}

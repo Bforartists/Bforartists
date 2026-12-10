@@ -1,0 +1,37 @@
+--- ../code/puppet_v60_build.py	2026-12-10 09:46:03.234196800 -0500
++++ code_patch/puppet_v60_build.py	2026-12-10 11:10:38.829942400 -0500
+@@ -288,7 +288,7 @@
+         match_records(st, cons)
+         # contacts the keys no longer say: what the tool built for them goes
+         live = {rec_key(k) for k in cons}; stale = [rk for rk in st["rec"] if rk not in live]
+-        ctx = make_ctx(core, frame, cons, [], locks)
++        ctx = make_ctx(core, frame, cons, [], locks); ctx.what = what  # RV60 (finding 3)
+         for rk in stale: IKM.remove_record(ctx, st, rk); rep.setdefault("removed_records", []).append(rk)
+         E.compute_plants(cons, force=False)
+         for k in cons: E.methods[k.key()] = E.methods.get(k.key()) or E.choose_method(k)
+@@ -338,15 +338,25 @@
+         st["created"] = [list(x) for x in {tuple(x) for x in (list(map(tuple, st.get("created", []))) + ctx.created)}]
+         E.save(st)
+     finally:
++        core.seen_snap = None  # RV60 (finding 1): used once, by the write-down of the action that made it
++        E._all_dirty = False  # RV60 (finding 10): every write-down includes every dirty contact (all of them after an undo): clean again
+         if ctx is not None: restore_view(ctx)
+         E.in_build = False
+     # after the write: plants of the rebuilt contacts (their place on the first frame, unchanged by construction), no loose notes for them, selection
+     try:
+         for k in scope: E.loose.pop(k.key(), None)
++        for k in scope:   # RV60 (finding 6): a contact the write-down could not hold says so at once ("loose by N mm"; was: only on re-entry, and never for the contacts just built: 57 mm unreported on the tentacle)
++            if k["kind"] == "loc" and E.plants.get(k.key()) is not None:  # RV60 (finding 6)
++                w_, f_ = E.distance_to_plant(k, list(range(k["a"], k["e"] + 1)))  # RV60 (finding 6)
++                if w_ > 0.5 + E.hold_tol: E.loose[k.key()] = (w_, f_)  # RV60 (finding 6)
+     except Exception: pass
+     bones = {k["bone"] for k in scope if k["bone"] in R.pb}
+     V60.select_after_write(core, frame, list(controls), extra_bones=bones)
+     rep["ms"] = (time.perf_counter() - t0) * 1e3; rep["scope"] = [(k["jn"], k["kind"], k["a"], k["b"]) for k in scope]
++    if getattr(E, "_rv_pending", False):  # RV60 (finding 3): frames left over by the budget are finished by a timer, slice by slice (never during a drag, playback or a modal operator)
++        try:  # RV60 (finding 3)
++            if not bpy.app.timers.is_registered(V60._rv_continue): bpy.app.timers.register(V60._rv_continue, first_interval=0.05)  # RV60 (finding 3)
++        except Exception as ex: print("puppet continue:", repr(ex))  # RV60 (finding 3)
+     E.last_report = rep; E.msgs = list(rep["msgs"]) + list(getattr(ctx, "msgs", [])); core.contact_msgs = list(E.msgs)
+     if E.msgs: core.say(E.msgs[0])
+     core.dirty = True

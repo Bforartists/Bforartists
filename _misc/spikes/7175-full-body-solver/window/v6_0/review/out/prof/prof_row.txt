@@ -1,0 +1,38 @@
+         20124143 function calls (20114893 primitive calls) in 35.181 seconds
+
+   Ordered by: cumulative time
+   List reduced from 385 to 30 due to restriction <30>
+
+   ncalls  tottime  percall  cumtime  percall filename:lineno(function)
+        1    0.000    0.000   35.182   35.182 <work>/window/v6_0\review\scripts\rv.py:78(drag)
+    216/1    0.008    0.000   35.074   35.074 <work>/window/v6_0/review/code_patch\puppet_window.py:261(finish)
+        1    0.000    0.000   35.063   35.063 <work>/window/v6_0\review\code_patch\puppet_v60.py:467(after_action)
+        1    0.002    0.002   35.063   35.063 <work>/window/v6_0\review\code_patch\puppet_v60_build.py:282(write_down)
+        1    0.009    0.009   35.022   35.022 <work>/window/v6_0\review\code_patch\puppet_v60_layer.py:156(build)
+        3    0.000    0.000   34.726   11.575 <work>/window/v6_0\review\code_patch\puppet_v60_layer.py:236(solve_set)
+       62    0.000    0.000   34.726    0.560 <work>/window/v6_0\review\code_patch\puppet_v60_layer.py:193(dense_fn)
+       62    0.001    0.000   34.726    0.560 <work>/window/v6_0\review\scripts\prof.py:10(_solve_at)
+       62    0.007    0.000   34.725    0.560 <work>/window/v6_0\review\code_patch\puppet_v60_build.py:61(solve_at)
+       87    0.049    0.001   34.598    0.398 <work>/window/v6_0\review\code_patch\puppet_v60_build.py:75(attempt)
+     1230    0.022    0.000   28.958    0.024 <work>/window/v6_0/review/code_patch\puppet.py:1443(_advance)
+     1230    0.014    0.000   28.905    0.024 <work>/window/v6_0/review/code_patch\puppet.py:1434(_solve_at)
+     1230    0.044    0.000   28.889    0.023 <work>/window/v6_0\review\code_patch\solver\solve_puppet.py:1019(solve)
+     3005    0.085    0.000   28.738    0.010 <work>/window/v6_0\review\code_patch\solver\solve_puppet.py:1073(run)
+      215    0.004    0.000   28.571    0.133 <work>/window/v6_0\review\code_patch\puppet_v57.py:592(settle_all)
+     3005    7.337    0.002   28.278    0.009 <work>/window/v6_0\review\code_patch\solver\solve_puppet.py:414(solve)
+      988    0.010    0.000   28.275    0.029 <work>/window/v6_0/review/code_patch\puppet_window.py:221(polish)
+      988    0.005    0.000   28.260    0.029 <work>/window/v6_0/review/code_patch\puppet.py:1254(polish)
+    28533    1.252    0.000    6.344    0.000 <work>/window/v6_0\review\code_patch\solver\solve_puppet.py:290(_apply)
+   198393    3.716    0.000    4.928    0.000 <work>/window/v6_0\review\code_patch\solver\solve_puppet.py:31(exp_b)
+    57620    2.479    0.000    3.762    0.000 <work>/window/v6_0\review\code_patch\solver\solve_puppet.py:270(_jac)
+      225    0.002    0.000    3.266    0.015 <work>/window/v6_0/review/code_patch\puppet_window.py:132(move)
+      225    0.002    0.000    3.261    0.014 <work>/window/v6_0/review/code_patch\puppet.py:1229(step)
+    17410    0.217    0.000    2.947    0.000 <work>/window/v6_0\review\code_patch\solver\solve_puppet.py:592(cost)
+     1230    0.005    0.000    2.849    0.002 <work>/window/v6_0/review/code_patch\puppet.py:1500(write_step)
+     1230    0.021    0.000    2.844    0.002 <work>/window/v6_0/review/code_patch\puppet.py:914(step_converged)
+     1662    0.911    0.001    2.651    0.002 <work>/window/v6_0/review/code_patch\puppet.py:701(write)
+    90074    1.215    0.000    2.077    0.000 <work>/window/v6_0\review\code_patch\solver\skel_gen.py:34(log_b)
+    20631    1.381    0.000    1.992    0.000 <work>/window/v6_0\review\code_patch\solver\solve_puppet.py:81(fk_fast)
+    17410    0.323    0.000    1.767    0.000 <work>/window/v6_0\review\code_patch\solver\solve_puppet.py:322(_prior_cost)
+
+

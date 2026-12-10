@@ -1,0 +1,94 @@
+{
+ "method": "KEYS",
+ "kind": "plain",
+ "build_s": 34.7,
+ "contacts": [
+  [
+   "LeftFoot",
+   1,
+   12,
+   11,
+   "KEYS"
+  ],
+  [
+   "RightHand",
+   5,
+   18,
+   17,
+   "KEYS"
+  ],
+  [
+   "RightFoot",
+   10,
+   22,
+   21,
+   "KEYS"
+  ]
+ ],
+ "counts": {
+  "user": 1560,
+  "generated": 2250,
+  "contact": 6,
+  "extreme": 1310,
+  "layer": 0
+ },
+ "hold": {
+  "LeftFoot": {
+   "whole_max": 1.694,
+   "sub_max": 1.998
+  },
+  "RightHand": {
+   "whole_max": 0.512,
+   "sub_max": 1.635
+  },
+  "RightFoot": {
+   "whole_max": 0.27,
+   "sub_max": 2.795
+  }
+ },
+ "pops": {
+  "LeftFoot": {
+   "pop_in": 0.52,
+   "pop_out": 14.23
+  },
+  "RightHand": {
+   "pop_in": 23.61,
+   "pop_out": 12.13
+  },
+  "RightFoot": {
+   "pop_in": 31.77,
+   "pop_out": 35.79
+  }
+ },
+ "held_vs_raw_in_contact_max_mm": 392.0,
+ "jitter_max_deg": 9.946,
+ "keypose_change_by_write_down_mm": {
+  "1": 0.0,
+  "1_self": 0.0,
+  "5": 0.0,
+  "5_self": 0.0,
+  "10": 0.0,
+  "10_self": 0.0,
+  "12": 0.048,
+  "12_self": 0.0,
+  "18": 0.0,
+  "18_self": 0.0,
+  "22": 0.0,
+  "22_self": 0.0,
+  "32": 0.0,
+  "32_self": 0.0
+ },
+ "idempotent_curve_values_differ": 0,
+ "playback_identical_mm": 0.0,
+ "objects": [],
+ "counts_final": {
+  "user": 1560,
+  "generated": 2250,
+  "contact": 6,
+  "extreme": 1310,
+  "layer": 0
+ },
+ "item1_other_curve_values_differ": 0,
+ "item1_layer_values_differ": 0,
+ "item1_left_foot_drift_mm": 144.42
+}

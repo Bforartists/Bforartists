@@ -1,0 +1,7 @@
+{
+ "blend": "biped_steps.blend",
+ "map": "auto",
+ "armature": "PLAIN ARMATURE A",
+ "label": "biped steps (contacts v6.0)",
+ "notes": "The plain biped with a short animation made by the tool: the hips move forward over 32 frames; the left foot is stuck on the ground from frame 1 to 11 (free from 12), the right hand on a wall from 5 to 17, the right foot from 10 to 21. The legs and the hand are held by the layer (NLA track Puppet Contacts: your own keys stay sparse).\nTurn Auto key on and pose a frame inside a contact: the hold follows by itself. In normal Pose Mode the puppet changes nothing."
+}

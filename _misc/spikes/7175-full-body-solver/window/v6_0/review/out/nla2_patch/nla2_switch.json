@@ -1,0 +1,70 @@
+{
+ "case": "switch",
+ "code": "<work>/window/v6_0/review/code_patch",
+ "hold_before": [
+  0.216,
+  6.5
+ ],
+ "layer_before": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 224,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "after_switch": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 224,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "contacts_seen": 0,
+ "pose_s": 0.08,
+ "msg": "Puppet contacts: the active action is not PLAIN ARMATURE AAction, the one the contacts were made in (nothing written)",
+ "report_methods": [],
+ "layer_after_pose": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 224,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "hold_after_pose": null,
+ "counts_after_pose": {
+  "EXTREME": 120
+ }
+}

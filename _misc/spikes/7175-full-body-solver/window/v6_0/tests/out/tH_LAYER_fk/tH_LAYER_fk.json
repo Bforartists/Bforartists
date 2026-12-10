@@ -1,0 +1,35 @@
+{
+ "method": "LAYER",
+ "start": "fk",
+ "build_s": 4.7,
+ "contact": [
+  1,
+  12,
+  11,
+  "LAYER"
+ ],
+ "hold_whole_max_mm": 0.193,
+ "hold_sub_max_mm": 0.269,
+ "counts": {
+  "user": 781,
+  "generated": 0,
+  "contact": 2,
+  "extreme": 554,
+  "layer": 468
+ },
+ "limb_mode_found": {
+  "arm_L": "fk",
+  "arm_R": "fk",
+  "leg_L": "fk",
+  "leg_R": "fk"
+ },
+ "last_report": {
+  "LAYER": {
+   "keys": 0,
+   "visible_vs_solve_max_mm": 0.3505481145324114,
+   "layer_keys": 468
+  }
+ },
+ "held_vs_raw_max_mm": 9.8,
+ "playback_identical_mm": 0.0
+}

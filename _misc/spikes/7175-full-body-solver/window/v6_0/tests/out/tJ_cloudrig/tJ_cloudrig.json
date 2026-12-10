@@ -1,0 +1,20 @@
+{
+ "tag": "cloudrig",
+ "prepare_s": 0.02,
+ "joints": 26,
+ "joint_drag": "ok (foot_L)",
+ "skin_drag": "not run: needs a region and a mouse ray (window)",
+ "contact": [
+  [
+   3,
+   12,
+   11,
+   "LAYER"
+  ]
+ ],
+ "hold_max_mm": 0.012,
+ "layer_keys": 297,
+ "after_removal_layer_track_present": false,
+ "animator_curve_values_differ_after_removal_vs_before_contact": 432,
+ "blend_type_restored": "COMBINE"
+}

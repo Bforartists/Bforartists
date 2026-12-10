@@ -1,0 +1,14 @@
+{
+ "kind": "tube",
+ "generated_keys_left": 0,
+ "frame_set_ms_off": 0.079,
+ "hold_off_max_mm": 41.62,
+ "frame_set_ms_live": 26.88,
+ "live_solve_ms_per_solved_frame": 53.23,
+ "hold_live_max_mm": 0.091,
+ "scrub_order_max_diff_mm": 0.0,
+ "tip_raw_vs_live_at_12_mm": 15.04,
+ "keyed_value_is_live_not_raw": false,
+ "render": "ran, frames seen by render_pre: [(10, 2.2431), (11, 2.2431), (12, 2.2431)]",
+ "plain_blender_hold_max_mm": 41.62
+}

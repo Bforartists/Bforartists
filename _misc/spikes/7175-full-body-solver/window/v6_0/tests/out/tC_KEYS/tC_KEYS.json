@@ -1,0 +1,53 @@
+{
+ "method": "KEYS",
+ "start": {
+  "contact": [
+   15,
+   40
+  ],
+  "hold_mm": 0.839,
+  "counts": {
+   "user": 1050,
+   "generated": 867,
+   "contact": 2,
+   "extreme": 930,
+   "layer": 0
+  }
+ },
+ "retime_keys_moved": 1388,
+ "after_retime_contact": [
+  21,
+  46,
+  45
+ ],
+ "retime_hold_vs_old_plant_new_frames_mm_before_reentry": 0.843,
+ "reentry_msgs": [],
+ "plant_moved_mm": 0.0,
+ "after_reentry_hold_mm_vs_reread_plant": 0.843,
+ "marker_vs_joint_at_first_frame_mm": 0.0,
+ "loose_note": {
+  "('t12.tip', 'loc', 21)": [
+   0.8434620159633857,
+   44
+  ]
+ },
+ "enter_rebuild": false,
+ "after_reentry_counts": {
+  "user": 1050,
+  "generated": 867,
+  "contact": 2,
+  "extreme": 930,
+  "layer": 0
+ },
+ "after_next_puppet_action_hold_mm": 0.695,
+ "breakdown_hold_mm": 119.406,
+ "breakdown_joint_change_max_mm": 135.7,
+ "breakdown_loose_after_reentry": {
+  "('t12.tip', 'loc', 21)": [
+   119.4,
+   28
+  ]
+ },
+ "keys_per_bone_t06": 158,
+ "keys_per_bone_t12_generated": 68
+}

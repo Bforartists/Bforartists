@@ -1,0 +1,319 @@
+{
+ "kind": "plain",
+ "scenario": "overlap",
+ "code": "<work>/window/v6_0/code",
+ "mech": "KEYS",
+ "joints": {
+  "hips": "mixamorig:Hips",
+  "chest": "mixamorig:Spine2",
+  "head": "mixamorig:Head",
+  "lhand": "mixamorig:LeftHand",
+  "rhand": "mixamorig:RightHand",
+  "lfoot": "mixamorig:LeftFoot",
+  "rfoot": "mixamorig:RightFoot"
+ },
+ "log": [
+  {
+   "label": "PIN_LOC LeftFoot",
+   "frame": 1,
+   "s": 1.81,
+   "other_key_poses_worst_mm": 0.0,
+   "at": 40.0,
+   "scope": [
+    [
+     "mixamorig:LeftFoot",
+     "loc",
+     1,
+     null
+    ]
+   ],
+   "out": "LeftFoot: PIN location ON"
+  },
+  {
+   "label": "pose Hips",
+   "frame": 5,
+   "s": 1.86,
+   "other_key_poses_worst_mm": 0.0,
+   "at": 1.0,
+   "scope": [
+    [
+     "mixamorig:LeftFoot",
+     "loc",
+     1,
+     null
+    ]
+   ],
+   "out": "1.7780762000038521"
+  },
+  {
+   "label": "PIN_LOC RightFoot",
+   "frame": 8,
+   "s": 6.43,
+   "other_key_poses_worst_mm": 77.61,
+   "at": 40.0,
+   "scope": [
+    [
+     "mixamorig:LeftFoot",
+     "loc",
+     1,
+     null
+    ],
+    [
+     "mixamorig:RightFoot",
+     "loc",
+     8,
+     null
+    ]
+   ],
+   "out": "RightFoot: PIN location ON"
+  },
+  {
+   "label": "pose Hips",
+   "frame": 11,
+   "s": 4.71,
+   "other_key_poses_worst_mm": 83.31,
+   "at": 18.5,
+   "scope": [
+    [
+     "mixamorig:LeftFoot",
+     "loc",
+     1,
+     null
+    ],
+    [
+     "mixamorig:RightFoot",
+     "loc",
+     8,
+     null
+    ]
+   ],
+   "out": "4.587011999989045"
+  },
+  {
+   "label": "PIN_LOC LeftFoot",
+   "frame": 14,
+   "s": 3.14,
+   "other_key_poses_worst_mm": 58.68,
+   "at": 7.5,
+   "scope": [
+    [
+     "mixamorig:LeftFoot",
+     "loc",
+     1,
+     14
+    ],
+    [
+     "mixamorig:RightFoot",
+     "loc",
+     8,
+     null
+    ]
+   ],
+   "out": "LeftFoot: PIN location off"
+  },
+  {
+   "label": "pose LeftFoot",
+   "frame": 17,
+   "s": 2.74,
+   "other_key_poses_worst_mm": 63.22,
+   "at": 14.0,
+   "scope": [
+    [
+     "mixamorig:RightFoot",
+     "loc",
+     8,
+     null
+    ],
+    [
+     "mixamorig:LeftFoot",
+     "loc",
+     1,
+     14
+    ]
+   ],
+   "out": "2.680760299990652"
+  },
+  {
+   "label": "pose Hips",
+   "frame": 19,
+   "s": 3.86,
+   "other_key_poses_worst_mm": 58.23,
+   "at": 17.0,
+   "scope": [
+    [
+     "mixamorig:RightFoot",
+     "loc",
+     8,
+     null
+    ],
+    [
+     "mixamorig:LeftFoot",
+     "loc",
+     1,
+     14
+    ]
+   ],
+   "out": "3.78303639999649"
+  },
+  {
+   "label": "PIN_LOC RightFoot",
+   "frame": 22,
+   "s": 1.43,
+   "other_key_poses_worst_mm": 5.9,
+   "at": 7.0,
+   "scope": [
+    [
+     "mixamorig:RightFoot",
+     "loc",
+     8,
+     22
+    ],
+    [
+     "mixamorig:LeftFoot",
+     "loc",
+     1,
+     14
+    ]
+   ],
+   "out": "RightFoot: PIN location off"
+  },
+  {
+   "label": "pose Spine2",
+   "frame": 26,
+   "s": 0.12,
+   "other_key_poses_worst_mm": 97.77,
+   "at": 23.0,
+   "scope": [],
+   "out": "0.03629830000863876"
+  }
+ ],
+ "contacts": [
+  [
+   "LeftFoot",
+   "loc",
+   1,
+   14,
+   13
+  ],
+  [
+   "RightFoot",
+   "loc",
+   8,
+   22,
+   21
+  ]
+ ],
+ "holds": {
+  "LeftFoot loc 1-14": {
+   "whole": [
+    0.737,
+    3
+   ],
+   "quarter": [
+    1.527,
+    5.25
+   ]
+  },
+  "RightFoot loc 8-22": {
+   "whole": [
+    0.391,
+    20
+   ],
+   "quarter": [
+    0.64,
+    13.75
+   ]
+  }
+ },
+ "pops": {
+  "LeftFoot loc out@14": {
+   "step": 39.6,
+   "median_around": 39.8
+  },
+  "RightFoot loc in@8": {
+   "step": 12.3,
+   "median_around": 13.7
+  },
+  "RightFoot loc out@22": {
+   "step": 12.3,
+   "median_around": 12.1
+  }
+ },
+ "counts": {
+  "GENERATED": 1520,
+  "KEYFRAME": 480,
+  "EXTREME": 484,
+  "contact-prop KEYFRAME": 4
+ },
+ "layer": {
+  "track": false,
+  "mute": null,
+  "strip": null,
+  "action": null,
+  "keys": 0,
+  "blend": "COMBINE",
+  "tracks": [],
+  "puppet_actions": []
+ },
+ "rebuild_s": 1.41,
+ "repeat_changes": {
+  "animator": 454,
+  "layer": 0
+ },
+ "repeat_visible_change_mm": 3.397,
+ "removal": {
+  "layer": {
+   "track": false,
+   "mute": null,
+   "strip": null,
+   "action": null,
+   "keys": 0,
+   "blend": "COMBINE",
+   "tracks": [],
+   "puppet_actions": []
+  },
+  "animator_rows": 4,
+  "non_contact_rows": [],
+  "key_poses_vs_seen_mm": {
+   "0.0": 0.0,
+   "1.0": 0.0,
+   "2.5": 0.0,
+   "3.5": 0.0,
+   "4.5": 0.0,
+   "5.0": 0.0,
+   "5.5": 0.0,
+   "6.0": 0.0,
+   "6.5": 0.0,
+   "7.0": 0.0,
+   "8.0": 0.0,
+   "9.0": 0.0,
+   "9.5": 0.0,
+   "10.0": 0.0,
+   "10.5": 0.0,
+   "11.0": 0.0,
+   "12.0": 0.0,
+   "12.5": 0.0,
+   "13.0": 0.0,
+   "13.5": 0.0,
+   "14.0": 0.0,
+   "14.5": 0.0,
+   "16.5": 0.0,
+   "17.0": 0.0,
+   "19.0": 0.0,
+   "21.0": 0.0,
+   "22.0": 0.0,
+   "23.0": 0.0,
+   "26.0": 0.0,
+   "28.5": 0.0,
+   "31.0": 0.0,
+   "34.0": 0.0,
+   "35.5": 0.0,
+   "37.0": 0.0,
+   "39.0": 0.0,
+   "39.5": 0.0,
+   "40.0": 0.0,
+   "45.0": 0.0,
+   "46.0": 0.0
+  }
+ }
+}

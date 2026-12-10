@@ -1,0 +1,827 @@
+{
+ "kind": "plain",
+ "height_px": 700,
+ "rows": [
+  {
+   "yaw": 0.0,
+   "scale": 1.0,
+   "joint": "Head",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 0.0,
+   "scale": 1.0,
+   "joint": "LeftHand",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": [
+    "LeftHand.tip"
+   ]
+  },
+  {
+   "yaw": 0.0,
+   "scale": 1.0,
+   "joint": "RightHand",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": [
+    "RightForeArm"
+   ]
+  },
+  {
+   "yaw": 0.0,
+   "scale": 1.0,
+   "joint": "LeftFoot",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 0.0,
+   "scale": 1.0,
+   "joint": "RightFoot",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": [
+    "LeftFoot"
+   ]
+  },
+  {
+   "yaw": 0.0,
+   "scale": 1.5,
+   "joint": "Head",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 0.0,
+   "scale": 1.5,
+   "joint": "LeftHand",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 0.0,
+   "scale": 1.5,
+   "joint": "RightHand",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": [
+    "RightForeArm"
+   ]
+  },
+  {
+   "yaw": 0.0,
+   "scale": 1.5,
+   "joint": "LeftFoot",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 0.0,
+   "scale": 1.5,
+   "joint": "RightFoot",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": [
+    "LeftFoot"
+   ]
+  },
+  {
+   "yaw": 28.0,
+   "scale": 1.0,
+   "joint": "Head",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 28.0,
+   "scale": 1.0,
+   "joint": "LeftHand",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": [
+    "LeftHand.tip"
+   ]
+  },
+  {
+   "yaw": 28.0,
+   "scale": 1.0,
+   "joint": "RightHand",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": [
+    "RightForeArm"
+   ]
+  },
+  {
+   "yaw": 28.0,
+   "scale": 1.0,
+   "joint": "LeftFoot",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 28.0,
+   "scale": 1.0,
+   "joint": "RightFoot",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": [
+    "LeftFoot"
+   ]
+  },
+  {
+   "yaw": 28.0,
+   "scale": 1.5,
+   "joint": "Head",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "Head",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 28.0,
+   "scale": 1.5,
+   "joint": "LeftHand",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "LeftHand",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 28.0,
+   "scale": 1.5,
+   "joint": "RightHand",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "RightHand",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": [
+    "RightArm",
+    "RightForeArm"
+   ]
+  },
+  {
+   "yaw": 28.0,
+   "scale": 1.5,
+   "joint": "LeftFoot",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "LeftFoot",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": []
+  },
+  {
+   "yaw": 28.0,
+   "scale": 1.5,
+   "joint": "RightFoot",
+   "works": 5,
+   "of": 5,
+   "badges": [
+    {
+     "badge": "PIN_LOC",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "PIN_ROT",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_STOP",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "LOCK_ROT",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    },
+    {
+     "badge": "CLEAR_JOINT",
+     "hover": "RightFoot",
+     "section": null,
+     "works": true
+    }
+   ],
+   "joints_under_row": [
+    "LeftFoot"
+   ]
+  }
+ ]
+}

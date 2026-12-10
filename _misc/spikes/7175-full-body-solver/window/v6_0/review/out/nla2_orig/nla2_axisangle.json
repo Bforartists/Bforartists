@@ -1,0 +1,64 @@
+{
+ "case": "axisangle",
+ "code": "<work>/window/v6_0/code",
+ "hold_before": [
+  49.319,
+  8.75
+ ],
+ "layer_before": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 216,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "layer_curves_axis_angle": 0,
+ "chain_rotation_modes": {
+  "mixamorig:LeftUpLeg": "AXIS_ANGLE",
+  "mixamorig:LeftLeg": "AXIS_ANGLE",
+  "mixamorig:LeftFoot": "AXIS_ANGLE"
+ },
+ "pose_s": 0.75,
+ "msg": "",
+ "report_methods": [
+  "LAYER"
+ ],
+ "layer_after_pose": {
+  "track": true,
+  "mute": false,
+  "strip": "Puppet Contacts",
+  "action": "PLAIN ARMATURE A Puppet Contacts",
+  "keys": 864,
+  "blend": "COMBINE",
+  "tracks": [
+   "Puppet Contacts"
+  ],
+  "puppet_actions": [
+   [
+    "PLAIN ARMATURE A Puppet Contacts",
+    2,
+    true
+   ]
+  ]
+ },
+ "hold_after_pose": [
+  77.373,
+  11
+ ],
+ "counts_after_pose": {
+  "EXTREME": 470,
+  "KEYFRAME": 250,
+  "contact-prop KEYFRAME": 2
+ }
+}
