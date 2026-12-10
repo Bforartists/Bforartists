@@ -16,7 +16,7 @@ Companion documents:
 
 | | Group | Tools | Cost range |
 |---|---|---|---|
-| 🦴 | **Chains and shapes** | Bounding Bone, Quick Bendy Bone, Curve to Bones, Shapes Assignment | Low to medium |
+| 🦴 | **Chains and shapes** | Draw Bone Chain, Bounding Bone, Quick Bendy Bone, Curve to Bones, Shapes Assignment | Low to medium |
 | 🧲 | **Attaching things** | Bone for Selected Objects, Quick Prop Attachment, Objects to Bones | Low to medium |
 | 🏃 | **Motion helpers** | Foot Placement on Path, Quick Jiggle, Quick Bone Cloth, physics from Geometry Nodes as an open question | Medium to high |
 | 🧹 | **Clean-up** | Remove Rig, Reset Stretch | Low |
@@ -80,10 +80,15 @@ several rigs, **high** needs research or a solver. These are rough guesses, not 
 |---|---|---|---|---|---|
 | **Bounding Bone** (chain master) | Selects the bones of a tail or chain, presses the button | One parent bone spanning the chain from first head to last tail. The chain is parented to it. It is the master control | Bones can be added and parented by hand. Armature Edit Mode has no single step for a spanning parent *(to check)* | One click, a bone sized to the chain, correct roll, placed in the matching collection. Niche, for tails and chains | Low |
 | **Quick Bendy Bone** | Selects a chain, presses the button | One or a few bendy bones, with handles and a sensible segment count for the length | B-Bone segments and handle settings exist per bone. Armature > Fill Between Joints and Subdivide exist | Chain in, bendy bones out, with handle type, segments and ease set in one pass. Optional handle controls in the High level | Medium |
-| **Curve to Bones** | Selects a curve, or draws a stroke in the viewport, presses the button | A chain of bones along the curve, with a chosen bone count. Optionally a Spline IK setup | Spline IK and Follow Path constraints exist. A curve-to-armature conversion in the menus is *to check* | Bones placed evenly along the curve, with Spline IK set up when asked. Links to "draw a stroke on the model" in `anim-rig-02` section 3.4 | Medium |
+| **Draw Bone Chain** | Picks the tool in the Tool Shelf, draws a stroke in the viewport. While the stroke is live, the mouse wheel or an on-screen gizmo adds or removes bones along it. If a bone is active, the new chain is parented to it | A chain of bones along the stroke, growing or shrinking in bone count as the wheel turns, then placed on release. With a mesh under the stroke, the chain can sit at the centre of the mesh | Click-extrude (Ctrl+click) adds one bone at a time. Extrude and Subdivide exist. There is no draw tool for bones *(to check for community add-ons)* | Tails, tentacles, spines and odd limbs drawn in one gesture. Bone count changed while drawing, not afterwards. Parent chosen by what is active when drawing starts. Same stroke code as "draw it" in `anim-rig-02` section 3.4 and the centre of thickness in 3.5, so the gesture feels the same with and without the kit | Medium |
+| **Curve to Bones** | Selects a curve, presses the button | A chain of bones along the curve, with a chosen bone count. Optionally a Spline IK setup | Spline IK and Follow Path constraints exist. A curve-to-armature conversion in the menus is *to check* | Bones placed evenly along the curve, with Spline IK set up when asked. Links to "draw a stroke on the model" in `anim-rig-02` section 3.4 | Medium |
 | **Shapes Assignment** | See `anim-rig-02-rigging-addon.md`, section 3.8 | | | Already planned there. Not repeated here | |
 
 Bounding Bone moves out of the rigging add-on plan into this document as one entry.
+
+Draw Bone Chain is a Tool Shelf tool with a modal stroke, not a one-click operator, so it is the one
+entry here that needs a gizmo. It is the Edit Mode mirror of the rigging kit's "draw it" gesture: the kit
+turns a stroke into a part, this tool turns it into plain bones.
 
 ### 2.2 🧲 Attaching things
 
@@ -152,10 +157,15 @@ The tools sit in the native menus, grouped by what they do. Names are suggestion
 |     [icon] Remove Rig                       |
 +---------------------------------------------+
 | Tool Shelf (Edit Mode)   | Redo panel       |
-|   [Bounding Bone]        |   Bone count  5  |
-|   [Quick Bendy Bone]     |   Segments    8  |
-|   [Curve to Bones]       |   [x] Spline IK  |
+|   [Draw Bone Chain]      |   Bones       6  |
+|   [Bounding Bone]        |   [x] Parent to  |
+|   [Quick Bendy Bone]     |       active     |
+|   [Curve to Bones]       |   [x] Centre in  |
+|                          |       mesh       |
 +---------------------------------------------+
+
+  Draw Bone Chain while drawing:   o---o---o---o---o---o~~~>   wheel up: more bones,
+                                   ^ active bone = parent      wheel down: fewer
 ```
 
 Checkboxes in the redo panel float left. Panel titles stay plain text.
@@ -168,6 +178,7 @@ Checkboxes in the redo panel float left. Panel titles stay plain text.
 | Quick Prop Attachment | High: props change hands often | Medium | Yes | Add-on prototype first, for the constraint and jump logic |
 | Quick Bendy Bone | High: tails, tentacles, rubber-hose limbs | Medium | Yes | Add-on prototype first, for segment defaults |
 | Bounding Bone | Medium: niche, tails and chains | Low | No | C++ straight away |
+| Draw Bone Chain | High: the fastest way to make a tail or tentacle | Medium | No, right after it | C++ as a Tool Shelf tool with a gizmo, sharing the stroke code with the rigging kit |
 | Curve to Bones | Medium | Medium | No | Add-on prototype first |
 | Quick Jiggle | High, but needs a stable method | High | No | Add-on prototype, after the method is chosen |
 | Quick Bone Cloth | Medium | High | No | Add-on prototype |
@@ -186,6 +197,8 @@ still being chosen start as a temporary prototype in `bfa_rigging` and move to C
 ## 5. ❓ Open questions
 
 - Which of these belong in Tier 5, which in an earlier tier, or in a tier of their own? Nothing is placed yet.
+- Draw Bone Chain and Curve to Bones: one tool with two inputs, or two tools?
+- Draw Bone Chain: does the wheel set the bone count, or the bone length? Both are useful; the gizmo could offer the other.
 - Can Geometry Nodes read and write bones well enough to carry jiggle or cloth? Not checked.
 - For Quick Jiggle: a native cloth stand-in, a simple spring we write, or the community approach? The result must be baked to keys in every case.
 - How does a tool choose the detail level (Low, Mid, High) of the bones it creates? As an option, from the rig description, or always Mid?
