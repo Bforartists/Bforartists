@@ -19,6 +19,7 @@ Companion documents:
 | 🦴 | **Chains and shapes** | Bounding Bone, Quick Bendy Bone, Curve to Bones, Shapes Assignment | Low to medium |
 | 🧲 | **Attaching things** | Bone for Selected Objects, Quick Prop Attachment, Objects to Bones | Low to medium |
 | 🏃 | **Motion helpers** | Foot Placement on Path, Quick Jiggle, Quick Bone Cloth, physics from Geometry Nodes as an open question | Medium to high |
+| 🧹 | **Clean-up** | Remove Rig, Reset Stretch | Low |
 | 🎬 | **Playback** | Proxy Rig Maker (related, lives in `anim-rig-02-rigging-addon.md`) | Low priority |
 
 **The rule:** each tool does one setup, leaves ordinary bones, constraints and keys, and nothing else
@@ -35,7 +36,9 @@ native Blender, and each is easy to get slightly wrong.
 The Bounding Bone helper of `anim-rig-02-rigging-addon.md` turned out to be one niche tool of this
 family. The maintainer's examples, on 10 December 2026: a quick Bendy Bone setup, curves to bones,
 physics on bones from geometry, quick jiggle, quick bone cloth, one bone that moves all selected
-objects, quick prop attachment, and foot placement on a path.
+objects, quick prop attachment, and foot placement on a path. Added the same day: small clean-up
+operators that help while adjusting a rig, such as Remove Rig and Reset Stretch. They can be simple,
+and they may ship as part of the rigging addon as well as here.
 
 These tools are **setup**, in the sense of `anim-rig-01` section 3.3. They build native data and step away.
 
@@ -104,7 +107,16 @@ Quick Jiggle and Quick Bone Cloth relate to the bookmark "Quick secondary motion
 cloth, baked. The result must be the same on every playback and not drift after scrubbing. Baking
 is what guarantees it, under "speed is handling" in `anim-rig-01` section 3.3.
 
-### 2.4 🎬 Playback
+### 2.4 🧹 Clean-up
+
+Small operators that help while a rig is being adjusted and rebuilt. Each undoes a setup in one step.
+
+| Tool | What the artist does | What appears | What exists in Blender today | What the tool adds | Cost |
+|---|---|---|---|---|---|
+| **Remove Rig** | Selects the armature, or a mesh bound to it, presses the button | The armature is gone, and the meshes are clean: no Armature modifier pointing to it, no vertex groups of its bones, no parent to it. The mesh stays where it was | Deleting the armature leaves the Armature modifier and every vertex group behind. Vertex Groups > Delete All and removing the modifier are separate steps per mesh | One click for all of it, on every mesh the rig deforms. Redo panel: keep vertex groups used by other modifiers, keep the rig description (`anim-rig-08`, "Remove description" does the opposite half). Handy before fitting a rig again | Low |
+| **Reset Stretch** | Selects the armature, presses the button | Every bone is back at its rest length and scale. Stretched limbs and squashed spines snap back | Pose > Clear Transform > Scale works on the selected bones only. A Stretch To constraint has its own Reset Original Length button, one constraint at a time | All bones at once, hidden collections included: clear scale, reset every Stretch To rest length, and the same for IK stretch *(to check which stretch settings need a reset)*. Redo panel: selected only, keep keyed scale | Low |
+
+### 2.5 🎬 Playback
 
 | Tool | Note |
 |---|---|
@@ -135,6 +147,9 @@ The tools sit in the native menus, grouped by what they do. Names are suggestion
 |     [icon] Foot Placement on Path           |
 |     [icon] Quick Jiggle                     |
 |     [icon] Quick Bone Cloth                 |
+|   Clean-up                                  |
+|     [icon] Reset Stretch                    |
+|     [icon] Remove Rig                       |
 +---------------------------------------------+
 | Tool Shelf (Edit Mode)   | Redo panel       |
 |   [Bounding Bone]        |   Bone count  5  |
@@ -157,10 +172,13 @@ Checkboxes in the redo panel float left. Panel titles stay plain text.
 | Quick Jiggle | High, but needs a stable method | High | No | Add-on prototype, after the method is chosen |
 | Quick Bone Cloth | Medium | High | No | Add-on prototype |
 | Foot Placement on Path | Medium | High | No | Add-on prototype |
+| Remove Rig | High while fitting and rebuilding rigs | Low | Yes | C++ straight away, or in the rigging addon next to Build and Rebuild |
+| Reset Stretch | Medium: fixes a common mess in one click | Low | Yes | C++ straight away |
 | Proxy Rig Maker | Low until measured | Low | No | See `anim-rig-02-rigging-addon.md` |
 
-**Suggested first batch:** Bone for Selected Objects, Quick Prop Attachment and Quick Bendy Bone. They
-are the most used, need no solver, and end in plain native data.
+**Suggested first batch:** Bone for Selected Objects, Quick Prop Attachment and Quick Bendy Bone, plus the
+two clean-up operators Remove Rig and Reset Stretch. They are the most used, need no solver, and end in
+plain native data. The clean-up pair is also the cheapest to write.
 
 Tools that only create bones and parenting go to C++ straight away. Tools that depend on a method
 still being chosen start as a temporary prototype in `bfa_rigging` and move to C++ once the method is settled.
@@ -175,3 +193,5 @@ still being chosen start as a temporary prototype in `bfa_rigging` and move to C
 - With mesh2motion skeleton compatibility only, should Foot Placement on Path know the human layout, or work only through the rig description?
 - Which tools need the rig description, and which must work without it?
 - If the playback cache lands, is Proxy Rig Maker still worth building? Measure first.
+- Do the clean-up operators live here, in the rigging addon next to Build and Rebuild, or in both places?
+- Remove Rig on a mesh shared by two rigs: remove only this rig's groups, or ask?
