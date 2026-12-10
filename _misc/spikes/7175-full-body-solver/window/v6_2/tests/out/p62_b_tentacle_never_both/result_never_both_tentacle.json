@@ -1,0 +1,37 @@
+{
+ "name": "never_both_tentacle",
+ "results": [
+  {
+   "test": "the bake was made and is up to date",
+   "ok": true,
+   "info": "('baked', {'track': True, 'mute': True, 'strip': 'Puppet Contacts', 'action': 'PLAIN ARMATURE T12 Puppet Contacts', 'keys': 3060, 'blend': 'COMBINE', 'tracks': ['Puppet Contacts'], 'puppet_actions': [('PLAIN ARMATURE T12 Puppet Contacts', 2, True)]})"
+  },
+  {
+   "test": "the bake layer is muted on every quarter frame (Live drives the display)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Live solves while a bake is up to date (solves counted on the held frames)",
+   "ok": true,
+   "info": "(0, 94)"
+  },
+  {
+   "test": "the hold with the bake present (muted): <= 0.3 mm over every quarter frame",
+   "ok": true,
+   "info": "0.078"
+  },
+  {
+   "test": "display with the muted bake = display without any bake on every quarter frame (Live and baked never both act: 0.0 mm)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "the layer was never on while working",
+   "ok": true,
+   "info": "{'muted_all': True}"
+  }
+ ],
+ "failed": [],
+ "extra": {}
+}

@@ -1,0 +1,102 @@
+{
+ "name": "rigify_edit_blind_plain",
+ "results": [
+  {
+   "test": "contact / chain controls",
+   "ok": true,
+   "info": "('mixamorig:LeftFoot', 1, 13, ['mixamorig:LeftUpLeg', 'mixamorig:LeftLeg', 'mixamorig:LeftFoot'])"
+  },
+  {
+   "test": "edit mixamorig:LeftUpLeg",
+   "ok": true,
+   "info": "{'ctrl_value_diff': 0.0, 'tail_springback_mm': 116.957, 'all_joints_vs_rotated_mm': 295.0041, 'contact_err_mm': 0.3103, 'explicit_active': True, 'breaks': {}, 'line': 'Live: not baked'}"
+  },
+  {
+   "test": "mixamorig:LeftUpLeg: control exactly as keyed",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "mixamorig:LeftUpLeg: recorded as the animator's edit",
+   "ok": true,
+   "info": "[('mixamorig:LeftUpLeg', 7.0)]"
+  },
+  {
+   "test": "mixamorig:LeftUpLeg: hold met, or the break is said",
+   "ok": true,
+   "info": "(0.3103, {})"
+  },
+  {
+   "test": "mixamorig:LeftUpLeg: same pose on every visit",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "mixamorig:LeftUpLeg: 0 animator values changed by the tool (no rows removed or changed)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "edit mixamorig:LeftLeg",
+   "ok": true,
+   "info": "{'ctrl_value_diff': 0.0, 'tail_springback_mm': 144.39, 'all_joints_vs_rotated_mm': 144.8603, 'contact_err_mm': 0.4504, 'explicit_active': True, 'breaks': {}, 'line': 'Live: not baked'}"
+  },
+  {
+   "test": "mixamorig:LeftLeg: control exactly as keyed",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "mixamorig:LeftLeg: recorded as the animator's edit",
+   "ok": true,
+   "info": "[('mixamorig:LeftLeg', 7.0)]"
+  },
+  {
+   "test": "mixamorig:LeftLeg: hold met, or the break is said",
+   "ok": true,
+   "info": "(0.4504, {})"
+  },
+  {
+   "test": "mixamorig:LeftLeg: same pose on every visit",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "mixamorig:LeftLeg: 0 animator values changed by the tool (no rows removed or changed)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "edit mixamorig:LeftFoot",
+   "ok": true,
+   "info": "{'ctrl_value_diff': 0.0, 'tail_springback_mm': 0.0, 'all_joints_vs_rotated_mm': 0.0, 'contact_err_mm': 0.0141, 'explicit_active': True, 'breaks': {}, 'line': 'Live: not baked'}"
+  },
+  {
+   "test": "mixamorig:LeftFoot: control exactly as keyed",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "mixamorig:LeftFoot: recorded as the animator's edit",
+   "ok": true,
+   "info": "[('mixamorig:LeftFoot', 7.0)]"
+  },
+  {
+   "test": "mixamorig:LeftFoot: hold met, or the break is said",
+   "ok": true,
+   "info": "(0.0141, {})"
+  },
+  {
+   "test": "mixamorig:LeftFoot: same pose on every visit",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "mixamorig:LeftFoot: 0 animator values changed by the tool (no rows removed or changed)",
+   "ok": true,
+   "info": "[]"
+  }
+ ],
+ "failed": [],
+ "extra": {}
+}

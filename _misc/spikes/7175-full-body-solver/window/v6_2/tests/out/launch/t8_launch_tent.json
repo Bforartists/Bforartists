@@ -1,0 +1,39 @@
+{
+ "name": "tent",
+ "steps": {
+  "joint_drag_undo": {
+   "joint": "t12.tip",
+   "moved_mm": 69.9,
+   "first_step_mm": 2.09,
+   "root_slip_mm": 1.08,
+   "channels_after_undo_diff": 0.0
+  },
+  "skin_drag_modes": {
+   "t12 auto": {
+    "kind": "rot",
+    "turned_deg": 25.9,
+    "pops": 0,
+    "root_moved_mm": 0.66,
+    "max_joint_moved_mm": 47.2
+   },
+   "t12 twist": {
+    "kind": "rot",
+    "turned_deg": 57.3,
+    "pops": 0,
+    "root_moved_mm": 0.0,
+    "max_joint_moved_mm": 0.0
+   },
+   "t12 trackball": {
+    "kind": "rot",
+    "turned_deg": 45.8,
+    "pops": 0,
+    "root_moved_mm": 0.0,
+    "max_joint_moved_mm": 53.0
+   }
+  },
+  "ranged_pin_hold_remove": {
+   "pinned": "t12.tip",
+   "error": "no range"
+  }
+ }
+}

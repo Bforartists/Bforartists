@@ -1,0 +1,17 @@
+{
+ "kind": "tentacle",
+ "case": "other_nla",
+ "code": "<work>/window/v6_2/code",
+ "hold_live_with_other_track": 0.078,
+ "bake": [
+  false,
+  "Bake refused: the rig already has NLA tracks (animator layer): the Layer method would change how your action blends with them. The Live holds still work"
+ ],
+ "tracks": [
+  "animator layer"
+ ],
+ "state": [
+  "live",
+  "Live: contacts are solved by the puppet. Not baked: plain Blender and exports will not see the holds"
+ ]
+}

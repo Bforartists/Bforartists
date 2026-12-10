@@ -1,0 +1,144 @@
+{
+ "name": "steps_RightUpLeg_14_15_autokey_move",
+ "results": [
+  {
+   "test": "the frame is inside a contact",
+   "ok": true,
+   "info": "[('mixamorig:LeftFoot', 1, 11), ('mixamorig:RightHand', 5, 17), ('mixamorig:RightFoot', 10, 21)]"
+  },
+  {
+   "test": "after the key (two ticks)",
+   "ok": true,
+   "info": "{'ctrl_value_diff': 0.0, 'tail_springback_mm': 104.265, 'all_joints_vs_rotated_mm': 217.8077, 'contact_err_mm': 0.3918, 'explicit_active': True, 'breaks': {}, 'line': 'Live: not baked'}"
+  },
+  {
+   "test": "the keyed control is exactly as keyed (value difference 0)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "the edit was recorded as the animator's (explicit) edit",
+   "ok": true,
+   "info": "{(1, 2): 0.005362261086702347, (1, 1): 0.18127824366092682, (1, 3): -0.013356073759496212, (1, 0): 0.9833264946937561}"
+  },
+  {
+   "test": "the hold is met, or the break is said",
+   "ok": true,
+   "info": "(0.3918, {}, 'Live: not baked')"
+  },
+  {
+   "test": "the same frame shows the same pose on every visit (forward / backward / random, puppet and normal mode)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "0 values of the animator's action changed by the tool after the key (scrubs, ticks)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "rows added after the key (must be 0)",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "test": "pops around the edit (largest step, largest second difference, mm): live after the edit / live before the edit / the animator's keys alone",
+   "ok": true,
+   "info": "{'whole': {'jerk_live': 104.249, 'jerk_raw': 134.583, 'max_step_live': 104.6985, 'max_step_raw': 159.0482, 'jerk_before_edit': 54.614, 'max_step_before_edit': 59.4547}, 'half': {'jerk_live': 33.59, 'jerk_raw': 49.047, 'max_step_live': 59.7192, 'max_step_raw': 80.4589, 'jerk_before_edit': 20.36, 'max_step_before_edit': 38.9445}, 'quarter': {'jerk_live': 9.26, 'jerk_raw': 16.388, 'max_step_live': 30"
+  },
+  {
+   "test": "no pop next to the edited frame on whole frames: largest second difference with the edit <= 1.5 x what the animator's own keys or the live solve before the edit give, + 5 mm",
+   "ok": true,
+   "info": "{'jerk_live': 104.249, 'jerk_raw': 134.583, 'max_step_live': 104.6985, 'max_step_raw': 159.0482, 'jerk_before_edit': 54.614, 'max_step_before_edit': 59.4547}"
+  },
+  {
+   "test": "no pop next to the edited frame on half frames: largest second difference with the edit <= 1.5 x what the animator's own keys or the live solve before the edit give, + 5 mm",
+   "ok": true,
+   "info": "{'jerk_live': 33.59, 'jerk_raw': 49.047, 'max_step_live': 59.7192, 'max_step_raw': 80.4589, 'jerk_before_edit': 20.36, 'max_step_before_edit': 38.9445}"
+  },
+  {
+   "test": "quarter frames (reported, not a pass criterion: a free arm can take another solution on one quarter frame)",
+   "ok": true,
+   "info": "{'jerk_live': 9.26, 'jerk_raw': 16.388, 'max_step_live': 30.0873, 'max_step_raw': 41.0088, 'jerk_before_edit': 8.117, 'max_step_before_edit': 21.1698}"
+  },
+  {
+   "test": "frames next to the edit: contact error (mm)",
+   "ok": true,
+   "info": "{13: 0.4509, 13.5: 0.4509, 14: 0.4509, 14.5: 0.4509, 15: 0.4509}"
+  },
+  {
+   "test": "the record moved with the key",
+   "ok": true,
+   "info": "[('mixamorig:RightUpLeg', 17.0)]"
+  },
+  {
+   "test": "on the new frame the control is exactly as keyed (the key's own value)",
+   "ok": true,
+   "info": "see next"
+  },
+  {
+   "test": "control value on the new frame = the key (0.0)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "contact met or break said on the new frame",
+   "ok": true,
+   "info": "(0.1673, {})"
+  },
+  {
+   "test": "old frame: pose now vs shown before the edit (mm; not locked any more)",
+   "ok": true,
+   "info": "34.0704"
+  },
+  {
+   "test": "old frame: no explicit lock left",
+   "ok": true,
+   "info": "[('mixamorig:RightUpLeg', 17.0)]"
+  },
+  {
+   "test": "after the move: same pose on every visit",
+   "ok": true,
+   "info": "0.0"
+  }
+ ],
+ "failed": [],
+ "extra": {
+  "base": {
+   "ctrl_value_diff": 0.0,
+   "tail_springback_mm": 104.265,
+   "all_joints_vs_rotated_mm": 217.8077,
+   "contact_err_mm": 0.3918,
+   "explicit_active": true,
+   "breaks": {},
+   "line": "Live: not baked"
+  },
+  "pop": {
+   "whole": {
+    "jerk_live": 104.249,
+    "jerk_raw": 134.583,
+    "max_step_live": 104.6985,
+    "max_step_raw": 159.0482,
+    "jerk_before_edit": 54.614,
+    "max_step_before_edit": 59.4547
+   },
+   "half": {
+    "jerk_live": 33.59,
+    "jerk_raw": 49.047,
+    "max_step_live": 59.7192,
+    "max_step_raw": 80.4589,
+    "jerk_before_edit": 20.36,
+    "max_step_before_edit": 38.9445
+   },
+   "quarter": {
+    "jerk_live": 9.26,
+    "jerk_raw": 16.388,
+    "max_step_live": 30.0873,
+    "max_step_raw": 41.0088,
+    "jerk_before_edit": 8.117,
+    "max_step_before_edit": 21.1698
+   }
+  },
+  "repeat": 0.0
+ }
+}

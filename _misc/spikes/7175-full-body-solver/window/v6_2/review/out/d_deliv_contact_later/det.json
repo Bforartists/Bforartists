@@ -1,0 +1,31 @@
+{
+ "case": "contact_later",
+ "code": "<work>/window/v6_2/code",
+ "rule": "a",
+ "explicit_after_key": [],
+ "contacts": [
+  [
+   "mixamorig:LeftFoot",
+   1,
+   11
+  ],
+  [
+   "mixamorig:RightHand",
+   5,
+   17
+  ],
+  [
+   "mixamorig:RightFoot",
+   10,
+   21
+  ],
+  [
+   "mixamorig:RightFoot",
+   23,
+   27
+  ]
+ ],
+ "shin_vs_key_25": 0.070743,
+ "line": "Live: not baked",
+ "tool_changed_rows_after": 0
+}

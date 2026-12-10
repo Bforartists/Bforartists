@@ -1,0 +1,64 @@
+leave_steps                                          checks   6 failed 0
+modifier_steps                                       checks   4 failed 0
+never_both_steps                                     checks   6 failed 0
+reload_steps                                         checks   6 failed 0
+remap_steps_0                                        checks   2 failed 0
+remap_steps_1                                        checks   2 failed 0
+save_steps                                           checks   9 failed 0
+leave_tentacle                                       checks   6 failed 0
+modifier_tentacle                                    checks   4 failed 0
+never_both_tentacle                                  checks   6 failed 0
+reload_tentacle                                      checks   6 failed 0
+remap_tentacle_0                                     checks   2 failed 0
+remap_tentacle_1                                     checks   2 failed 0
+save_tentacle                                        checks   9 failed 0
+steps_RightForeArm_11_15_autokey_base                checks  13 failed 0 | ctrl diff 0.0e+00  tail    60.2 mm  all joints    69.0 mm  contact err   0.001 mm
+steps_RightForeArm_11_15_whole_base                  checks  13 failed 0 | ctrl diff 0.0e+00  tail    60.2 mm  all joints    68.9 mm  contact err   0.000 mm
+steps_RightForeArm_11_45_autokey_base                checks  13 failed 0 | ctrl diff 0.0e+00  tail   176.4 mm  all joints   196.9 mm  contact err   0.012 mm
+steps_RightForeArm_11_45_whole_base                  checks  13 failed 0 | ctrl diff 0.0e+00  tail   176.4 mm  all joints   196.6 mm  contact err   0.005 mm
+steps_RightLeg_15_15_autokey_base                    checks  13 failed 0 | ctrl diff 0.0e+00  tail   108.6 mm  all joints   108.9 mm  contact err   0.451 mm
+steps_RightLeg_15_15_whole_base                      checks  13 failed 0 | ctrl diff 0.0e+00  tail   108.6 mm  all joints   108.7 mm  contact err   0.451 mm
+steps_RightLeg_15_45_autokey_base                    checks  13 failed 0 | ctrl diff 0.0e+00  tail   318.2 mm  all joints   318.2 mm  contact err   0.546 mm
+steps_RightLeg_15_45_whole_base                      checks  13 failed 0 | ctrl diff 0.0e+00  tail   318.2 mm  all joints   318.2 mm  contact err   0.546 mm
+steps_RightUpLeg_15_15_autokey_base                  checks  13 failed 0 | ctrl diff 0.0e+00  tail   103.2 mm  all joints   218.4 mm  contact err   0.387 mm
+steps_RightUpLeg_15_15_whole_base                    checks  13 failed 0 | ctrl diff 0.0e+00  tail   103.2 mm  all joints   218.4 mm  contact err   0.387 mm
+steps_RightUpLeg_15_45_autokey_base                  checks  13 failed 0 | ctrl diff 0.0e+00  tail   327.5 mm  all joints   637.3 mm  contact err   0.083 mm
+steps_RightUpLeg_15_45_whole_base                    checks  13 failed 0 | ctrl diff 0.0e+00  tail   327.5 mm  all joints   637.4 mm  contact err   0.083 mm
+tentacle_t10_27_15_autokey_base                      checks  13 failed 0 | ctrl diff 0.0e+00  tail    52.8 mm  all joints    70.7 mm  contact err   0.001 mm
+tentacle_t10_27_15_whole_base                        checks  13 failed 0 | ctrl diff 0.0e+00  tail    52.5 mm  all joints    70.7 mm  contact err   0.001 mm
+tentacle_t10_27_45_autokey_base                      checks  13 failed 0 | ctrl diff 0.0e+00  tail   160.5 mm  all joints   207.2 mm  contact err   0.002 mm
+tentacle_t10_27_45_whole_base                        checks  13 failed 0 | ctrl diff 0.0e+00  tail   159.7 mm  all joints   207.2 mm  contact err   0.002 mm
+cost_steps                                           checks   1 failed 0
+cost_tentacle                                        checks   1 failed 0
+modal_steps_key                                      checks   7 failed 0
+modal_steps_nokey                                    checks   6 failed 0
+modal_tentacle_key                                   checks   7 failed 0
+modal_tentacle_nokey                                 checks   6 failed 0
+steps_RightUpLeg_15_15_autokey_delete                checks  18 failed 0 | ctrl diff 0.0e+00  tail   103.2 mm  all joints   218.4 mm  contact err   0.387 mm
+steps_RightUpLeg_15_15_autokey_graph                 checks  17 failed 0 | ctrl diff 0.0e+00  tail   103.2 mm  all joints   218.4 mm  contact err   0.387 mm
+steps_RightUpLeg_14_15_autokey_move                  checks  20 failed 0 | ctrl diff 0.0e+00  tail   104.3 mm  all joints   217.8 mm  contact err   0.392 mm
+steps_RightUpLeg_15_15_autokey_puppet_next           checks  16 failed 0 | ctrl diff 0.0e+00  tail   103.2 mm  all joints   218.4 mm  contact err   0.387 mm
+steps_RightUpLeg_15_15_autokey_puppet_same           checks  16 failed 0 | ctrl diff 0.0e+00  tail   103.2 mm  all joints   218.4 mm  contact err   0.387 mm
+steps_RightUpLeg_15_15_autokey_reenter               checks  17 failed 0 | ctrl diff 0.0e+00  tail   103.2 mm  all joints   218.4 mm  contact err   0.387 mm
+reopen_steps                                         checks   5 failed 0
+steps_RightUpLeg_15_15_autokey_save                  checks  16 failed 0 | ctrl diff 0.0e+00  tail   103.2 mm  all joints   218.4 mm  contact err   0.387 mm
+steps_RightUpLeg_15_15_autokey_undo                  checks  26 failed 0 | ctrl diff 0.0e+00  tail   103.2 mm  all joints   218.4 mm  contact err   0.387 mm
+tentacle_t10_27_15_autokey_delete                    checks  18 failed 0 | ctrl diff 0.0e+00  tail    52.8 mm  all joints    70.7 mm  contact err   0.001 mm
+tentacle_t10_27_15_autokey_graph                     checks  17 failed 0 | ctrl diff 0.0e+00  tail    52.8 mm  all joints    70.7 mm  contact err   0.001 mm
+tentacle_t10_27_15_autokey_move                      checks  20 failed 0 | ctrl diff 0.0e+00  tail    52.8 mm  all joints    70.7 mm  contact err   0.001 mm
+tentacle_t10_27_15_autokey_puppet_next               checks  16 failed 0 | ctrl diff 0.0e+00  tail    52.8 mm  all joints    70.7 mm  contact err   0.001 mm
+tentacle_t10_27_15_autokey_puppet_same               checks  16 failed 0 | ctrl diff 0.0e+00  tail    52.8 mm  all joints    70.7 mm  contact err   0.001 mm
+tentacle_t10_27_15_autokey_reenter                   checks  17 failed 0 | ctrl diff 0.0e+00  tail    52.8 mm  all joints    70.7 mm  contact err   0.001 mm
+reopen_tentacle                                      checks   5 failed 0
+tentacle_t10_27_15_autokey_save                      checks  16 failed 0 | ctrl diff 0.0e+00  tail    52.8 mm  all joints    70.7 mm  contact err   0.001 mm
+tentacle_t10_27_15_autokey_undo                      checks  26 failed 0 | ctrl diff 0.0e+00  tail    52.8 mm  all joints    70.7 mm  contact err   0.001 mm
+pie_steps                                            checks   6 failed 0
+pie_tentacle                                         checks   6 failed 0
+rigify_edit_blind_plain                              checks  19 failed 0
+rigify_edit_blind_rigify                             checks  19 failed 0
+extra_bake_edit_steps_RightUpLeg_30                  checks   8 failed 0
+extra_bake_edit_tentacle_t10_30                      checks   8 failed 0
+extra_break_steps_Hips_250                           checks  11 failed 0
+extra_break_steps_RightLeg_90                        checks  11 failed 0
+
+total checks 696, failed 0

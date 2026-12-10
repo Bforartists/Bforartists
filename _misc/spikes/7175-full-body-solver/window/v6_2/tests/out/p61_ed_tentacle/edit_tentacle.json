@@ -1,0 +1,80 @@
+{
+ "results": [
+  {
+   "test": "a chain bone was found",
+   "ok": true,
+   "info": "['t07', 't08', 't09', 't10', 't11', 't12']"
+  },
+  {
+   "test": "(i) key as shown: only that bone's curves changed (new key at this frame; Blender's own auto handles of its neighbour keys)",
+   "ok": true,
+   "info": "[('ADDED', 't12', 27.0), ('HANDLE', 't12', 28.0)]"
+  },
+  {
+   "test": "(i) re-evaluate: same pose joint by joint (no drift, no doubling)",
+   "ok": true,
+   "info": "0.10223"
+  },
+  {
+   "test": "(i) the joint on the plant did not move (hold exact)",
+   "ok": true,
+   "info": "0.0007"
+  },
+  {
+   "test": "(i) every control keyed as shown, 5 rounds: the first round settles (< 0.1 mm), then 0.0: no creep, no doubling",
+   "ok": true,
+   "info": "[0.0, 0.0, 0.0, 0.0, 0.0]"
+  },
+  {
+   "test": "(i) info: only the chain bones keyed as shown, 5 rounds: change per round in mm",
+   "ok": true,
+   "info": "[0.9418, 0.2365, 0.5261, 0.3551, 0.2584]"
+  },
+  {
+   "test": "(i) info: ONE chain bone keyed as shown, 5 rounds: change per round in mm",
+   "ok": true,
+   "info": "[0.1011, 0.0998, 0.0986, 0.0969, 0.0961]"
+  },
+  {
+   "test": "(i) evaluating twice gives the same pose",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "(i) no key value of any bone changed or removed (only added, plus Blender's auto handles of this bone)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "(ii) rotate + key, re-evaluate from another frame: stable (0.0 mm between evaluations)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "(ii) the hold is kept (contact wins)",
+   "ok": true,
+   "info": "0.0345"
+  },
+  {
+   "test": "hold over the whole contact after both edits <= 0.3 mm",
+   "ok": true,
+   "info": "0.0776"
+  },
+  {
+   "test": "add-on disabled: animator action unchanged (0 rows)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "add-on disabled: no live handler left",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "add-on disabled: the tool's object property is gone",
+   "ok": true,
+   "info": "['_puppet_pins_v57']"
+  }
+ ],
+ "failed": []
+}

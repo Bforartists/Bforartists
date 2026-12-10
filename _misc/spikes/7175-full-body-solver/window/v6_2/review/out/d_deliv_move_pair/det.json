@@ -1,0 +1,13 @@
+{
+ "case": "move_pair",
+ "code": "<work>/window/v6_2/code",
+ "rule": "a",
+ "explicit_after_key": [
+  "RightUpLeg@15"
+ ],
+ "explicit_after_move": [
+  "RightUpLeg@16"
+ ],
+ "thigh_vs_key_16": 0.0,
+ "tool_changed_rows_after": 0
+}

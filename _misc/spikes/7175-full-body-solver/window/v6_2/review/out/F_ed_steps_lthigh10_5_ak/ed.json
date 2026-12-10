@@ -1,0 +1,222 @@
+{
+ "kind": "steps",
+ "ctrl": "mixamorig:LeftUpLeg",
+ "frame": 10,
+ "deg": 5.0,
+ "axis": "x",
+ "how": "autokey",
+ "rule": "b",
+ "code": "<work>/window/v6_2/review/code_patch_full",
+ "joint": "mixamorig:LeftUpLeg",
+ "n_distal": 5,
+ "distal": [
+  "mixamorig:LeftLeg",
+  "mixamorig:LeftFoot",
+  "mixamorig:LeftToeBase",
+  "mixamorig:LeftToe_End",
+  "mixamorig:LeftToe_End.tip"
+ ],
+ "contacts": [
+  [
+   "mixamorig:LeftFoot",
+   1,
+   11
+  ],
+  [
+   "mixamorig:RightHand",
+   5,
+   17
+  ],
+  [
+   "mixamorig:RightFoot",
+   10,
+   21
+  ]
+ ],
+ "inside": true,
+ "after_key": {
+  "key_changes_display_mm": 0.0,
+  "first_tick_ms": 10.8,
+  "moved_after_key": {
+   "all": 0.0,
+   "body": 0.0,
+   "body_top": [
+    [
+     0.0,
+     "mixamorig:Spine2"
+    ],
+    [
+     0.0,
+     "mixamorig:Spine1"
+    ],
+    [
+     0.0,
+     "mixamorig:Spine"
+    ],
+    [
+     0.0,
+     "mixamorig:RightUpLeg"
+    ]
+   ],
+   "body_n_over_1mm": 0,
+   "distal": 0.0,
+   "distal_top": [
+    [
+     0.0,
+     "mixamorig:LeftToe_End.tip"
+    ],
+    [
+     0.0,
+     "mixamorig:LeftToe_End"
+    ]
+   ],
+   "root": 0.0
+  },
+  "moved_vs_seen_before_edit": {
+   "all": 80.09,
+   "body": 0.0,
+   "body_top": [
+    [
+     0.0,
+     "mixamorig:Spine2"
+    ],
+    [
+     0.0,
+     "mixamorig:Spine1"
+    ],
+    [
+     0.0,
+     "mixamorig:Spine"
+    ],
+    [
+     0.0,
+     "mixamorig:RightUpLeg"
+    ]
+   ],
+   "body_n_over_1mm": 0,
+   "distal": 80.09,
+   "distal_top": [
+    [
+     80.09,
+     "mixamorig:LeftToe_End.tip"
+    ],
+    [
+     79.42,
+     "mixamorig:LeftToe_End"
+    ]
+   ],
+   "root": 0.0
+  },
+  "second_tick_extra_mm": 0.0,
+  "ctrl_value_diff": 1.862645149230957e-09,
+  "contact_err_seen": 0.0524,
+  "contact_err_at_release": 73.3628,
+  "contact_err_after": 73.3628,
+  "explicit": [
+   [
+    "mixamorig:LeftUpLeg",
+    "10.0"
+   ]
+  ],
+  "breaks": {
+   "10": 73.36283008552019
+  },
+  "line": "Live: not baked   -   your key at frame 10 breaks the contact by 73 mm (puppet mode plants it again)"
+ },
+ "ctrl_key_frames": [
+  1.0,
+  5.0,
+  10.0,
+  12.0,
+  18.0,
+  22.0,
+  32.0
+ ],
+ "pre": {
+  "(1, 0)": 0.9977299571037292,
+  "(1, 2)": -3.3973312383750454e-05,
+  "(1, 1)": -0.06636916100978851
+ },
+ "repeat_mm": 0.0,
+ "pops": {
+  "whole": {
+   "jerk_raw_after_edit": 73.878,
+   "jerk_before": 104.61,
+   "jerk_after": 104.378,
+   "max_step_before": 72.9801,
+   "max_step_after": [
+    72.4567,
+    8.0
+   ],
+   "worst_step_increase": [
+    0.65,
+    9.0
+   ]
+  },
+  "half": {
+   "jerk_raw_after_edit": 26.278,
+   "jerk_before": 34.892,
+   "jerk_after": 34.763,
+   "max_step_before": 44.5418,
+   "max_step_after": [
+    44.8203,
+    10.5
+   ],
+   "worst_step_increase": [
+    0.54,
+    9.0
+   ]
+  },
+  "quarter": {
+   "jerk_raw_after_edit": 9.55,
+   "jerk_before": 13.0,
+   "jerk_after": 11.367,
+   "max_step_before": 22.9168,
+   "max_step_after": [
+    22.9168,
+    10.75
+   ],
+   "worst_step_increase": [
+    0.51,
+    9.0
+   ]
+  }
+ },
+ "changed_vs_before_by_time": {
+  "6.0": 9.29,
+  "6.5": 18.71,
+  "7.0": 30.0,
+  "7.5": 42.13,
+  "8.0": 54.07,
+  "8.5": 64.82,
+  "9.0": 73.39,
+  "9.5": 78.67,
+  "10.0": 80.09,
+  "10.5": 67.01,
+  "11.0": 39.92,
+  "11.5": 16.87,
+  "12.0": 0.0,
+  "12.5": 8.85,
+  "13.0": 14.95,
+  "13.5": 18.65,
+  "14.0": 20.28
+ },
+ "contact_err_after_by_frame": {
+  "6.0": 7.6195,
+  "7.0": 25.7709,
+  "8.0": 47.4271,
+  "9.0": 65.6215,
+  "10.0": 73.3628,
+  "11.0": 36.6835,
+  "12.0": 0.0147,
+  "13.0": 0.0005,
+  "14.0": 0.0006
+ },
+ "animator_rows_changed": 0,
+ "rows_added": 0,
+ "cost_ms": {
+  "first_mean": 31.8,
+  "first_max": 54.0,
+  "second_mean": 1.65
+ }
+}

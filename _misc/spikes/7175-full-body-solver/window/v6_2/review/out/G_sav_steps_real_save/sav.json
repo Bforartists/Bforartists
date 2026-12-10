@@ -1,0 +1,30 @@
+{
+ "kind": "steps",
+ "case": "real_save",
+ "code": "<work>/window/v6_2/review/code_patch_full",
+ "state_after_bake": [
+  "baked",
+  "Baked: up to date, but not saved yet: the file on disk does not hold this bake. Saving writes it, so plain Blender plays the holds. Here the puppet keeps solving live from your keys"
+ ],
+ "dirty_right_after_save": false,
+ "layer_muted_after": true,
+ "dirty_after_2_ticks": false,
+ "dirty_after_scrub": false,
+ "state_after_save": [
+  "baked",
+  "Baked: up to date, and the file on disk holds this bake (plain Blender plays the holds). Here the puppet keeps solving live from your keys"
+ ],
+ "pose_after_vs_before_mm": 0.0,
+ "dirty_after_ctrl_s": false,
+ "seen_mute_in_handlers": {
+  "pre": [
+   false,
+   false
+  ],
+  "post": [
+   true,
+   true
+  ]
+ },
+ "hold_live_after": 0.061
+}

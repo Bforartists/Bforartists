@@ -1,0 +1,18 @@
+{
+ "label": "plain_stale",
+ "hold_max_mm": 19.264,
+ "tracks": [
+  [
+   "Puppet Contacts",
+   true
+  ]
+ ],
+ "blend": "COMBINE",
+ "props": [
+  "_puppet_pins_v57",
+  "_puppet_v60",
+  "_puppet_live",
+  "_puppet_edits"
+ ],
+ "handlers": 1
+}

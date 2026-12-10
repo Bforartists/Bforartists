@@ -1,0 +1,47 @@
+{
+ "name": "extra_bake_edit_tentacle_t10_30",
+ "results": [
+  {
+   "test": "after the key",
+   "ok": true,
+   "info": "{'ctrl_value_diff': 0.0, 'tail_springback_mm': 106.506, 'all_joints_vs_rotated_mm': 140.1213, 'contact_err_mm': 0.0011, 'explicit_active': True, 'breaks': {}, 'line': 'Live: not baked'}"
+  },
+  {
+   "test": "the keyed control is exactly as keyed",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "explicit edit recorded",
+   "ok": true,
+   "info": "[('t10', 27.0)]"
+  },
+  {
+   "test": "baked",
+   "ok": true,
+   "info": "baked"
+  },
+  {
+   "test": "bake (layer on) vs Live, whole frames around the edit (mm)",
+   "ok": true,
+   "info": "{23: 0.001, 24: 0.0017, 25: 0.0117, 26: 0.0111, 27: 0.0117, 28: 0.1025, 29: 0.0177, 30: 0.0065, 31: 0.0127}"
+  },
+  {
+   "test": "at the edited frame the bake shows what Live shows (<= 1.5 mm)",
+   "ok": true,
+   "info": "0.0117"
+  },
+  {
+   "test": "on every whole frame around it (<= 5 mm)",
+   "ok": true,
+   "info": "0.1025"
+  },
+  {
+   "test": "Live still keeps the control as keyed after the bake",
+   "ok": true,
+   "info": ""
+  }
+ ],
+ "failed": [],
+ "extra": {}
+}

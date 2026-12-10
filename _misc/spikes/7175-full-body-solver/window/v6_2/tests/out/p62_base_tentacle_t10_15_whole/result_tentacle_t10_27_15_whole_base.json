@@ -1,0 +1,109 @@
+{
+ "name": "tentacle_t10_27_15_whole_base",
+ "results": [
+  {
+   "test": "the frame is inside a contact",
+   "ok": true,
+   "info": "[('t12.tip', 15, 39)]"
+  },
+  {
+   "test": "after the key (two ticks)",
+   "ok": true,
+   "info": "{'ctrl_value_diff': 0.0, 'tail_springback_mm': 52.504, 'all_joints_vs_rotated_mm': 70.6653, 'contact_err_mm': 0.0006, 'explicit_active': True, 'breaks': {}, 'line': 'Live: not baked'}"
+  },
+  {
+   "test": "the keyed control is exactly as keyed (value difference 0)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "explicit controls of the whole-pose key (those the animator really changed)",
+   "ok": true,
+   "info": "['t10']"
+  },
+  {
+   "test": "the hold is met, or the break is said",
+   "ok": true,
+   "info": "(0.0006, {}, 'Live: not baked')"
+  },
+  {
+   "test": "the same frame shows the same pose on every visit (forward / backward / random, puppet and normal mode)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "0 values of the animator's action changed by the tool after the key (scrubs, ticks)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "rows added after the key (must be 0)",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "test": "pops around the edit (largest step, largest second difference, mm): live after the edit / live before the edit / the animator's keys alone",
+   "ok": true,
+   "info": "{'whole': {'jerk_live': 45.053, 'jerk_raw': 78.067, 'max_step_live': 45.5417, 'max_step_raw': 70.6453, 'jerk_before_edit': 8.82, 'max_step_before_edit': 26.3421}, 'half': {'jerk_live': 21.374, 'jerk_raw': 37.902, 'max_step_live': 23.4788, 'max_step_raw': 35.4975, 'jerk_before_edit': 2.654, 'max_step_before_edit': 13.2194}, 'quarter': {'jerk_live': 7.673, 'jerk_raw': 13.951, 'max_step_live': 15.367"
+  },
+  {
+   "test": "no pop next to the edited frame on whole frames: largest second difference with the edit <= 1.5 x what the animator's own keys or the live solve before the edit give, + 5 mm",
+   "ok": true,
+   "info": "{'jerk_live': 45.053, 'jerk_raw': 78.067, 'max_step_live': 45.5417, 'max_step_raw': 70.6453, 'jerk_before_edit': 8.82, 'max_step_before_edit': 26.3421}"
+  },
+  {
+   "test": "no pop next to the edited frame on half frames: largest second difference with the edit <= 1.5 x what the animator's own keys or the live solve before the edit give, + 5 mm",
+   "ok": true,
+   "info": "{'jerk_live': 21.374, 'jerk_raw': 37.902, 'max_step_live': 23.4788, 'max_step_raw': 35.4975, 'jerk_before_edit': 2.654, 'max_step_before_edit': 13.2194}"
+  },
+  {
+   "test": "quarter frames (reported, not a pass criterion: a free arm can take another solution on one quarter frame)",
+   "ok": true,
+   "info": "{'jerk_live': 7.673, 'jerk_raw': 13.951, 'max_step_live': 15.3672, 'max_step_raw': 24.6033, 'jerk_before_edit': 0.726, 'max_step_before_edit': 6.6159}"
+  },
+  {
+   "test": "frames next to the edit: contact error (mm)",
+   "ok": true,
+   "info": "{26: 0.0776, 26.5: 0.0776, 27: 0.0776, 27.5: 0.0776, 28: 0.0776}"
+  }
+ ],
+ "failed": [],
+ "extra": {
+  "base": {
+   "ctrl_value_diff": 0.0,
+   "tail_springback_mm": 52.504,
+   "all_joints_vs_rotated_mm": 70.6653,
+   "contact_err_mm": 0.0006,
+   "explicit_active": true,
+   "breaks": {},
+   "line": "Live: not baked"
+  },
+  "pop": {
+   "whole": {
+    "jerk_live": 45.053,
+    "jerk_raw": 78.067,
+    "max_step_live": 45.5417,
+    "max_step_raw": 70.6453,
+    "jerk_before_edit": 8.82,
+    "max_step_before_edit": 26.3421
+   },
+   "half": {
+    "jerk_live": 21.374,
+    "jerk_raw": 37.902,
+    "max_step_live": 23.4788,
+    "max_step_raw": 35.4975,
+    "jerk_before_edit": 2.654,
+    "max_step_before_edit": 13.2194
+   },
+   "quarter": {
+    "jerk_live": 7.673,
+    "jerk_raw": 13.951,
+    "max_step_live": 15.3672,
+    "max_step_raw": 24.6033,
+    "jerk_before_edit": 0.726,
+    "max_step_before_edit": 6.6159
+   }
+  },
+  "repeat": 0.0
+ }
+}

@@ -1,0 +1,32 @@
+{
+ "name": "reopen_steps",
+ "results": [
+  {
+   "test": "edit record loaded from the file",
+   "ok": true,
+   "info": "[('mixamorig:RightUpLeg', 15.0)]"
+  },
+  {
+   "test": "the control is exactly as keyed at the edited frame",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "every saved frame shows the same pose after the reload (<= 0.01 mm)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "contact held or the break is said",
+   "ok": true,
+   "info": "(0.0311, {})"
+  },
+  {
+   "test": "same pose on every visit after the reload",
+   "ok": true,
+   "info": "0.0"
+  }
+ ],
+ "failed": [],
+ "extra": {}
+}

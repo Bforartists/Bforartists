@@ -1,0 +1,181 @@
+{
+ "name": "steps_RightUpLeg_15_15_autokey_undo",
+ "results": [
+  {
+   "test": "the frame is inside a contact",
+   "ok": true,
+   "info": "[('mixamorig:LeftFoot', 1, 11), ('mixamorig:RightHand', 5, 17), ('mixamorig:RightFoot', 10, 21)]"
+  },
+  {
+   "test": "after the key (two ticks)",
+   "ok": true,
+   "info": "{'ctrl_value_diff': 0.0, 'tail_springback_mm': 0.0, 'all_joints_vs_rotated_mm': 0.0005, 'contact_err_mm': 216.9931, 'explicit_active': True, 'breaks': {15: 216.99310486573904}, 'line': 'Live: not baked   -   your key at frame 15 breaks the contact by 217 mm (puppet mode plants it again)'}"
+  },
+  {
+   "test": "the keyed control is exactly as keyed (value difference 0)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "the edit was recorded as the animator's (explicit) edit",
+   "ok": true,
+   "info": "{(1, 1): 0.16032475233078003, (1, 3): -0.015285424888134003, (1, 0): 0.9869372844696045, (1, 2): 0.004143181722611189}"
+  },
+  {
+   "test": "the hold is met, or the break is said",
+   "ok": true,
+   "info": "(216.9931, {15: 216.99310486573904}, 'Live: not baked   -   your key at frame 15 breaks the contact by 217 mm (puppet mode plants it again)')"
+  },
+  {
+   "test": "the message names the frame and the millimetres",
+   "ok": true,
+   "info": "Live: not baked   -   your key at frame 15 breaks the contact by 217 mm (puppet mode plants it again)"
+  },
+  {
+   "test": "the same frame shows the same pose on every visit (forward / backward / random, puppet and normal mode)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "0 values of the animator's action changed by the tool after the key (scrubs, ticks)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "rows added after the key (must be 0)",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "test": "pops around the edit (largest step, largest second difference, mm): live after the edit / live before the edit / the animator's keys alone",
+   "ok": true,
+   "info": "{'whole': {'jerk_live': 123.181, 'jerk_raw': 104.099, 'max_step_live': 116.7153, 'max_step_raw': 127.9903, 'jerk_before_edit': 11.871, 'max_step_before_edit': 44.4343}, 'half': {'jerk_live': 35.636, 'jerk_raw': 35.615, 'max_step_live': 58.4178, 'max_step_raw': 66.5867, 'jerk_before_edit': 26.871, 'max_step_before_edit': 22.3477}, 'quarter': {'jerk_live': 21.873, 'jerk_raw': 10.773, 'max_step_live'"
+  },
+  {
+   "test": "no pop next to the edited frame on whole frames: largest second difference with the edit <= 1.5 x what the animator's own keys or the live solve before the edit give, + 5 mm",
+   "ok": true,
+   "info": "{'jerk_live': 123.181, 'jerk_raw': 104.099, 'max_step_live': 116.7153, 'max_step_raw': 127.9903, 'jerk_before_edit': 11.871, 'max_step_before_edit': 44.4343}"
+  },
+  {
+   "test": "no pop next to the edited frame on half frames: largest second difference with the edit <= 1.5 x what the animator's own keys or the live solve before the edit give, + 5 mm",
+   "ok": true,
+   "info": "{'jerk_live': 35.636, 'jerk_raw': 35.615, 'max_step_live': 58.4178, 'max_step_raw': 66.5867, 'jerk_before_edit': 26.871, 'max_step_before_edit': 22.3477}"
+  },
+  {
+   "test": "quarter frames (reported, not a pass criterion: a free arm can take another solution on one quarter frame)",
+   "ok": true,
+   "info": "{'jerk_live': 21.873, 'jerk_raw': 10.773, 'max_step_live': 30.0603, 'max_step_raw': 33.6316, 'jerk_before_edit': 21.895, 'max_step_before_edit': 17.8694}"
+  },
+  {
+   "test": "frames next to the edit: contact error (mm)",
+   "ok": true,
+   "info": "{14: 161.2975, 14.5: 161.2975, 15: 161.2975, 15.5: 161.2975, 16: 161.2975}"
+  },
+  {
+   "test": "round 1 undo: the key is gone (the action is as before the edit)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "round 1 undo: no explicit lock",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "round 1 undo: pose = the pose shown before the edit (<= 0.01 mm)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "round 1 redo: the key is back (same rows as after the edit)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "round 1 redo: the explicit edit is active again (kept by value)",
+   "ok": true,
+   "info": "[('mixamorig:RightUpLeg', 15.0)]"
+  },
+  {
+   "test": "round 1 redo: control exactly as keyed, pose as after the edit (<= 0.01 mm)",
+   "ok": true,
+   "info": "(0.0, 0.0)"
+  },
+  {
+   "test": "round 2 undo: the key is gone (the action is as before the edit)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "round 2 undo: no explicit lock",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "round 2 undo: pose = the pose shown before the edit (<= 0.01 mm)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "round 2 redo: the key is back (same rows as after the edit)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "round 2 redo: the explicit edit is active again (kept by value)",
+   "ok": true,
+   "info": "[('mixamorig:RightUpLeg', 15.0)]"
+  },
+  {
+   "test": "round 2 redo: control exactly as keyed, pose as after the edit (<= 0.01 mm)",
+   "ok": true,
+   "info": "(0.0, 0.0)"
+  },
+  {
+   "test": "after undo / redo: same pose on every visit",
+   "ok": true,
+   "info": "0.0"
+  }
+ ],
+ "failed": [],
+ "extra": {
+  "base": {
+   "ctrl_value_diff": 0.0,
+   "tail_springback_mm": 0.0,
+   "all_joints_vs_rotated_mm": 0.0005,
+   "contact_err_mm": 216.9931,
+   "explicit_active": true,
+   "breaks": {
+    "15": 216.99310486573904
+   },
+   "line": "Live: not baked   -   your key at frame 15 breaks the contact by 217 mm (puppet mode plants it again)"
+  },
+  "pop": {
+   "whole": {
+    "jerk_live": 123.181,
+    "jerk_raw": 104.099,
+    "max_step_live": 116.7153,
+    "max_step_raw": 127.9903,
+    "jerk_before_edit": 11.871,
+    "max_step_before_edit": 44.4343
+   },
+   "half": {
+    "jerk_live": 35.636,
+    "jerk_raw": 35.615,
+    "max_step_live": 58.4178,
+    "max_step_raw": 66.5867,
+    "jerk_before_edit": 26.871,
+    "max_step_before_edit": 22.3477
+   },
+   "quarter": {
+    "jerk_live": 21.873,
+    "jerk_raw": 10.773,
+    "max_step_live": 30.0603,
+    "max_step_raw": 33.6316,
+    "jerk_before_edit": 21.895,
+    "max_step_before_edit": 17.8694
+   }
+  },
+  "repeat": 0.0
+ }
+}

@@ -1,0 +1,835 @@
+[
+ {
+  "t": 8.0,
+  "step_mm": 0.0,
+  "before_step": 0.0,
+  "solves": [
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.01,
+    "hand": [
+     640.6,
+     -12.8,
+     1371.4
+    ],
+    "root": [
+     -12.6,
+     -35.4,
+     857.2
+    ]
+   }
+  ]
+ },
+ {
+  "t": 8.25,
+  "step_mm": 12.1,
+  "before_step": 12.1,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.01,
+    "hand": [
+     636.2,
+     -13.1,
+     1382.6
+    ],
+    "root": [
+     -11.6,
+     -40.6,
+     857.0
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     636.2,
+     -13.1,
+     1382.6
+    ],
+    "root": [
+     -11.6,
+     -40.6,
+     857.0
+    ]
+   }
+  ]
+ },
+ {
+  "t": 8.5,
+  "step_mm": 13.1,
+  "before_step": 13.1,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.01,
+    "hand": [
+     630.9,
+     -13.7,
+     1394.6
+    ],
+    "root": [
+     -10.6,
+     -45.8,
+     856.7
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     630.9,
+     -13.7,
+     1394.6
+    ],
+    "root": [
+     -10.6,
+     -45.8,
+     856.7
+    ]
+   }
+  ]
+ },
+ {
+  "t": 8.75,
+  "step_mm": 13.6,
+  "before_step": 13.6,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.01,
+    "hand": [
+     625.1,
+     -14.8,
+     1406.9
+    ],
+    "root": [
+     -9.5,
+     -51.1,
+     856.4
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     625.1,
+     -14.8,
+     1406.9
+    ],
+    "root": [
+     -9.5,
+     -51.1,
+     856.4
+    ]
+   }
+  ]
+ },
+ {
+  "t": 9.0,
+  "step_mm": 13.5,
+  "before_step": 13.5,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.01,
+    "hand": [
+     618.9,
+     -16.5,
+     1418.8
+    ],
+    "root": [
+     -8.6,
+     -56.3,
+     856.1
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     618.9,
+     -16.5,
+     1418.8
+    ],
+    "root": [
+     -8.6,
+     -56.3,
+     856.1
+    ]
+   }
+  ]
+ },
+ {
+  "t": 9.25,
+  "step_mm": 12.6,
+  "before_step": 12.6,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.01,
+    "hand": [
+     612.9,
+     -17.4,
+     1429.8
+    ],
+    "root": [
+     -7.7,
+     -61.5,
+     855.8
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     612.9,
+     -17.4,
+     1429.8
+    ],
+    "root": [
+     -7.7,
+     -61.5,
+     855.8
+    ]
+   }
+  ]
+ },
+ {
+  "t": 9.5,
+  "step_mm": 10.1,
+  "before_step": 10.1,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.01,
+    "hand": [
+     608.1,
+     -19.7,
+     1438.4
+    ],
+    "root": [
+     -6.9,
+     -66.6,
+     855.4
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     608.1,
+     -19.7,
+     1438.4
+    ],
+    "root": [
+     -6.9,
+     -66.6,
+     855.4
+    ]
+   }
+  ]
+ },
+ {
+  "t": 9.75,
+  "step_mm": 6.6,
+  "before_step": 6.6,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     605.0,
+     -21.4,
+     1444.0
+    ],
+    "root": [
+     -6.1,
+     -71.7,
+     855.1
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.01,
+    "hand": [
+     605.0,
+     -21.4,
+     1444.0
+    ],
+    "root": [
+     -6.1,
+     -71.7,
+     855.1
+    ]
+   }
+  ]
+ },
+ {
+  "t": 10.0,
+  "step_mm": 2.3,
+  "before_step": 2.3,
+  "solves": []
+ },
+ {
+  "t": 10.25,
+  "step_mm": 7.4,
+  "before_step": 6.8,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.02,
+    "hand": [
+     607.7,
+     -28.2,
+     1441.2
+    ],
+    "root": [
+     -5.0,
+     -81.3,
+     854.3
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.01,
+    "hand": [
+     607.4,
+     -27.6,
+     1441.5
+    ],
+    "root": [
+     -5.0,
+     -81.3,
+     854.3
+    ]
+   }
+  ]
+ },
+ {
+  "t": 10.5,
+  "step_mm": 32.4,
+  "before_step": 15.9,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.02,
+    "hand": [
+     594.7,
+     -53.6,
+     1457.5
+    ],
+    "root": [
+     -4.5,
+     -85.9,
+     853.8
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.01,
+    "hand": [
+     594.1,
+     -52.0,
+     1458.2
+    ],
+    "root": [
+     -4.5,
+     -85.9,
+     853.8
+    ]
+   }
+  ]
+ },
+ {
+  "t": 10.75,
+  "step_mm": 149.9,
+  "before_step": 19.7,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.15,
+    "hand": [
+     498.9,
+     -113.8,
+     1555.8
+    ],
+    "root": [
+     -4.2,
+     -90.5,
+     853.2
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.15,
+    "hand": [
+     498.8,
+     -113.9,
+     1555.9
+    ],
+    "root": [
+     -4.2,
+     -90.5,
+     853.2
+    ]
+   }
+  ]
+ },
+ {
+  "t": 11.0,
+  "step_mm": 213.0,
+  "before_step": 20.8,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.01,
+    "hand": [
+     620.3,
+     -54.0,
+     1391.1
+    ],
+    "root": [
+     -3.9,
+     -95.0,
+     852.5
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.01,
+    "hand": [
+     619.7,
+     -52.4,
+     1391.7
+    ],
+    "root": [
+     -3.9,
+     -95.0,
+     852.5
+    ]
+   }
+  ]
+ },
+ {
+  "t": 11.25,
+  "step_mm": 78.1,
+  "before_step": 19.2,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.03,
+    "hand": [
+     588.4,
+     -90.5,
+     1452.2
+    ],
+    "root": [
+     -3.6,
+     -99.5,
+     851.8
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     587.7,
+     -88.6,
+     1453.0
+    ],
+    "root": [
+     -3.6,
+     -99.5,
+     851.8
+    ]
+   }
+  ]
+ },
+ {
+  "t": 11.5,
+  "step_mm": 98.8,
+  "before_step": 16.2,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.01,
+    "hand": [
+     637.4,
+     -56.4,
+     1373.2
+    ],
+    "root": [
+     -3.4,
+     -104.1,
+     851.0
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     636.4,
+     -53.9,
+     1374.4
+    ],
+    "root": [
+     -3.4,
+     -104.1,
+     851.0
+    ]
+   }
+  ]
+ },
+ {
+  "t": 11.75,
+  "step_mm": 36.2,
+  "before_step": 12.3,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     648.8,
+     -37.6,
+     1344.3
+    ],
+    "root": [
+     -3.2,
+     -108.8,
+     850.3
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     648.4,
+     -36.8,
+     1344.8
+    ],
+    "root": [
+     -3.2,
+     -108.8,
+     850.3
+    ]
+   }
+  ]
+ },
+ {
+  "t": 12.0,
+  "step_mm": 4.6,
+  "before_step": 7.9,
+  "solves": []
+ },
+ {
+  "t": 12.25,
+  "step_mm": 6.2,
+  "before_step": 6.2,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     649.3,
+     -41.5,
+     1338.5
+    ],
+    "root": [
+     -2.6,
+     -118.6,
+     848.8
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     649.3,
+     -41.5,
+     1338.5
+    ],
+    "root": [
+     -2.6,
+     -118.6,
+     848.8
+    ]
+   }
+  ]
+ },
+ {
+  "t": 12.5,
+  "step_mm": 6.3,
+  "before_step": 6.3,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     649.8,
+     -47.6,
+     1337.4
+    ],
+    "root": [
+     -2.3,
+     -123.8,
+     848.1
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     649.8,
+     -47.7,
+     1337.4
+    ],
+    "root": [
+     -2.3,
+     -123.8,
+     848.1
+    ]
+   }
+  ]
+ },
+ {
+  "t": 12.75,
+  "step_mm": 6.9,
+  "before_step": 6.9,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     650.1,
+     -54.5,
+     1336.9
+    ],
+    "root": [
+     -1.9,
+     -129.2,
+     847.5
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     650.2,
+     -54.6,
+     1336.9
+    ],
+    "root": [
+     -1.9,
+     -129.2,
+     847.5
+    ]
+   }
+  ]
+ },
+ {
+  "t": 13.0,
+  "step_mm": 6.7,
+  "before_step": 6.8,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     650.2,
+     -61.2,
+     1337.2
+    ],
+    "root": [
+     -1.5,
+     -134.6,
+     846.8
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     650.3,
+     -61.3,
+     1337.1
+    ],
+    "root": [
+     -1.5,
+     -134.6,
+     846.8
+    ]
+   }
+  ]
+ },
+ {
+  "t": 13.25,
+  "step_mm": 7.0,
+  "before_step": 7.0,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     650.2,
+     -68.2,
+     1338.0
+    ],
+    "root": [
+     -1.1,
+     -140.2,
+     846.3
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     650.2,
+     -68.2,
+     1337.9
+    ],
+    "root": [
+     -1.1,
+     -140.2,
+     846.3
+    ]
+   }
+  ]
+ },
+ {
+  "t": 13.5,
+  "step_mm": 7.2,
+  "before_step": 7.2,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     649.9,
+     -75.3,
+     1339.4
+    ],
+    "root": [
+     -0.6,
+     -145.9,
+     845.7
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     649.9,
+     -75.3,
+     1339.3
+    ],
+    "root": [
+     -0.6,
+     -145.9,
+     845.7
+    ]
+   }
+  ]
+ },
+ {
+  "t": 13.75,
+  "step_mm": 7.4,
+  "before_step": 7.4,
+  "solves": [
+   {
+    "noedit": true,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     649.4,
+     -82.4,
+     1341.3
+    ],
+    "root": [
+     -0.1,
+     -151.6,
+     845.2
+    ]
+   },
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.02,
+    "hand": [
+     649.4,
+     -82.4,
+     1341.3
+    ],
+    "root": [
+     -0.1,
+     -151.6,
+     845.2
+    ]
+   }
+  ]
+ },
+ {
+  "t": 14.0,
+  "step_mm": 7.7,
+  "before_step": 7.7,
+  "solves": [
+   {
+    "noedit": false,
+    "root_gave": false,
+    "miss": 0.0,
+    "hand": [
+     648.8,
+     -89.7,
+     1343.7
+    ],
+    "root": [
+     0.3,
+     -157.3,
+     844.7
+    ]
+   }
+  ]
+ }
+]

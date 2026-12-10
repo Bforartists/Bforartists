@@ -1,0 +1,14 @@
+{
+ "case": "two_bones",
+ "code": "<work>/window/v6_2/code",
+ "rule": "a",
+ "after_second_key_moved_mm": 72.9603,
+ "explicit": [
+  "RightLeg@15",
+  "RightUpLeg@15"
+ ],
+ "thigh_vs_key": 0.0,
+ "shin_vs_key": 0.0,
+ "repeat_mm": 0.0,
+ "tool_changed_rows_after": 0
+}

@@ -1,0 +1,170 @@
+{
+ "kind": "plain",
+ "scene": "dense",
+ "contacts_made": [
+  [
+   "lfoot loc",
+   1,
+   14,
+   "from frame 1"
+  ],
+  [
+   "rfoot loc",
+   8,
+   22,
+   "overlaps"
+  ],
+  [
+   "lfoot loc row",
+   14,
+   24,
+   "second contact in a row (1->2)"
+  ],
+  [
+   "head rot",
+   10,
+   20,
+   "rotation"
+  ],
+  [
+   "rhand loc",
+   30,
+   null,
+   "open to the end"
+  ]
+ ],
+ "contacts": [
+  [
+   "mixamorig:LeftFoot",
+   "loc",
+   1,
+   13,
+   14
+  ],
+  [
+   "mixamorig:RightFoot",
+   "loc",
+   8,
+   21,
+   22
+  ],
+  [
+   "mixamorig:Head",
+   "rot",
+   10,
+   19,
+   20
+  ],
+  [
+   "mixamorig:LeftFoot",
+   "loc",
+   14,
+   23,
+   24
+  ],
+  [
+   "mixamorig:RightHand",
+   "loc",
+   30,
+   40,
+   null
+  ]
+ ],
+ "raw_err": {
+  "LeftFoot loc 1-13": {
+   "whole": 128.634,
+   "quarter": 128.634,
+   "unit": "mm"
+  },
+  "RightFoot loc 8-21": {
+   "whole": 130.364,
+   "quarter": 130.364,
+   "unit": "mm"
+  },
+  "Head rot 10-19": {
+   "whole": 0.0,
+   "quarter": 0.0,
+   "unit": "deg"
+  },
+  "LeftFoot loc 14-23": {
+   "whole": 73.568,
+   "quarter": 73.568,
+   "unit": "mm"
+  },
+  "RightHand loc 30-40": {
+   "whole": 49.152,
+   "quarter": 49.152,
+   "unit": "mm"
+  }
+ },
+ "live_collect_s": 12.81,
+ "live_err": {
+  "LeftFoot loc 1-13": {
+   "whole": 96.901,
+   "quarter": 96.901,
+   "unit": "mm"
+  },
+  "RightFoot loc 8-21": {
+   "whole": 122.882,
+   "quarter": 122.882,
+   "unit": "mm"
+  },
+  "Head rot 10-19": {
+   "whole": 0.0,
+   "quarter": 0.0,
+   "unit": "deg"
+  },
+  "LeftFoot loc 14-23": {
+   "whole": 51.94,
+   "quarter": 51.94,
+   "unit": "mm"
+  },
+  "RightHand loc 30-40": {
+   "whole": 49.152,
+   "quarter": 49.152,
+   "unit": "mm"
+  }
+ },
+ "scrub_random_vs_fwd_mm": 0.0,
+ "scrub_back_vs_fwd_mm": 0.0,
+ "scrub_jumps_vs_fwd_mm": 0.0,
+ "frame_set_back_whole_vs_fwd_mm": 0.0,
+ "slow_clock_vs_normal_mm": 0.0,
+ "slow_clock_err": {
+  "LeftFoot loc 1-13": {
+   "whole": 96.901,
+   "quarter": 96.901,
+   "unit": "mm"
+  },
+  "RightFoot loc 8-21": {
+   "whole": 122.882,
+   "quarter": 122.882,
+   "unit": "mm"
+  },
+  "Head rot 10-19": {
+   "whole": 0.0,
+   "quarter": 0.0,
+   "unit": "deg"
+  },
+  "LeftFoot loc 14-23": {
+   "whole": 51.94,
+   "quarter": 51.94,
+   "unit": "mm"
+  },
+  "RightHand loc 30-40": {
+   "whole": 49.152,
+   "quarter": 49.152,
+   "unit": "mm"
+  }
+ },
+ "cost": {
+  "off_ms": 0.13,
+  "on_ms_mean": 44.03,
+  "on_ms_max": 395.0,
+  "solved": 64,
+  "frames": 80,
+  "per_solved_ms": 54.9,
+  "second_loop_ms_mean": 2.12
+ },
+ "action_rows_changed": 0
+}

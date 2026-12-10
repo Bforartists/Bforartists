@@ -1,0 +1,170 @@
+{
+ "kind": "rigify",
+ "scene": "dense",
+ "contacts_made": [
+  [
+   "lfoot loc",
+   1,
+   14,
+   "from frame 1"
+  ],
+  [
+   "rfoot loc",
+   8,
+   22,
+   "overlaps"
+  ],
+  [
+   "lfoot loc row",
+   14,
+   24,
+   "second contact in a row (1->2)"
+  ],
+  [
+   "head rot",
+   10,
+   20,
+   "rotation"
+  ],
+  [
+   "rhand loc",
+   30,
+   null,
+   "open to the end"
+  ]
+ ],
+ "contacts": [
+  [
+   "foot_L",
+   "loc",
+   1,
+   13,
+   14
+  ],
+  [
+   "foot_R",
+   "loc",
+   8,
+   21,
+   22
+  ],
+  [
+   "head",
+   "rot",
+   10,
+   19,
+   20
+  ],
+  [
+   "foot_L",
+   "loc",
+   14,
+   23,
+   24
+  ],
+  [
+   "hand_R",
+   "loc",
+   30,
+   40,
+   null
+  ]
+ ],
+ "raw_err": {
+  "foot_L loc 1-13": {
+   "whole": 124.432,
+   "quarter": 124.432,
+   "unit": "mm"
+  },
+  "foot_R loc 8-21": {
+   "whole": 125.765,
+   "quarter": 125.765,
+   "unit": "mm"
+  },
+  "head rot 10-19": {
+   "whole": 0.0,
+   "quarter": 0.0,
+   "unit": "deg"
+  },
+  "foot_L loc 14-23": {
+   "whole": 70.956,
+   "quarter": 70.956,
+   "unit": "mm"
+  },
+  "hand_R loc 30-40": {
+   "whole": 47.041,
+   "quarter": 47.041,
+   "unit": "mm"
+  }
+ },
+ "live_collect_s": 25.18,
+ "live_err": {
+  "foot_L loc 1-13": {
+   "whole": 0.081,
+   "quarter": 0.835,
+   "unit": "mm"
+  },
+  "foot_R loc 8-21": {
+   "whole": 0.005,
+   "quarter": 0.014,
+   "unit": "mm"
+  },
+  "head rot 10-19": {
+   "whole": 0.0,
+   "quarter": 0.0,
+   "unit": "deg"
+  },
+  "foot_L loc 14-23": {
+   "whole": 0.008,
+   "quarter": 0.008,
+   "unit": "mm"
+  },
+  "hand_R loc 30-40": {
+   "whole": 0.004,
+   "quarter": 0.005,
+   "unit": "mm"
+  }
+ },
+ "scrub_random_vs_fwd_mm": 0.0,
+ "scrub_back_vs_fwd_mm": 0.0,
+ "scrub_jumps_vs_fwd_mm": 0.0,
+ "frame_set_back_whole_vs_fwd_mm": 0.0,
+ "slow_clock_vs_normal_mm": 0.0,
+ "slow_clock_err": {
+  "foot_L loc 1-13": {
+   "whole": 0.081,
+   "quarter": 0.835,
+   "unit": "mm"
+  },
+  "foot_R loc 8-21": {
+   "whole": 0.005,
+   "quarter": 0.014,
+   "unit": "mm"
+  },
+  "head rot 10-19": {
+   "whole": 0.0,
+   "quarter": 0.0,
+   "unit": "deg"
+  },
+  "foot_L loc 14-23": {
+   "whole": 0.008,
+   "quarter": 0.008,
+   "unit": "mm"
+  },
+  "hand_R loc 30-40": {
+   "whole": 0.004,
+   "quarter": 0.005,
+   "unit": "mm"
+  }
+ },
+ "cost": {
+  "off_ms": 1.45,
+  "on_ms_mean": 73.8,
+  "on_ms_max": 520.6,
+  "solved": 64,
+  "frames": 80,
+  "per_solved_ms": 90.4,
+  "second_loop_ms_mean": 3.4
+ },
+ "action_rows_changed": 0
+}

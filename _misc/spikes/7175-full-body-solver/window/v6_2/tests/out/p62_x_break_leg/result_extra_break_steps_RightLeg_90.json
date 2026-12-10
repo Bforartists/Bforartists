@@ -1,0 +1,62 @@
+{
+ "name": "extra_break_steps_RightLeg_90",
+ "results": [
+  {
+   "test": "after the key",
+   "ok": true,
+   "info": "{'ctrl_value_diff': 0.0, 'tail_springback_mm': 563.237, 'all_joints_vs_rotated_mm': 563.2373, 'contact_err_mm': 46.6602, 'explicit_active': True, 'breaks': {15: 46.66019504422684}, 'line': 'Live: not baked   -   your key at frame 15 breaks the contact by 47 mm'}"
+  },
+  {
+   "test": "the keyed control is exactly as keyed",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "explicit edit recorded",
+   "ok": true,
+   "info": "[('mixamorig:RightLeg', 15.0)]"
+  },
+  {
+   "test": "the contact is broken by the key (N mm > 1)",
+   "ok": true,
+   "info": "46.6602"
+  },
+  {
+   "test": "the viewport line says it plainly: frame and millimetres",
+   "ok": true,
+   "info": "('Live: not baked   -   your key at frame 15 breaks the contact by 47 mm', 46.6602)"
+  },
+  {
+   "test": "the break is listed (S[breaks]) for the sidebar",
+   "ok": true,
+   "info": "{15: 46.66019504422684}"
+  },
+  {
+   "test": "the next frame does not say it (the break is only at the keyed frame)",
+   "ok": true,
+   "info": "Live: not baked"
+  },
+  {
+   "test": "back on the frame: the line again",
+   "ok": true,
+   "info": "Live: not baked   -   your key at frame 15 breaks the contact by 47 mm"
+  },
+  {
+   "test": "same pose on every visit",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "the bone itself never moved: the control shows the key on every visit (0.0)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "the sidebar text",
+   "ok": true,
+   "info": "Your key at frame 15 breaks the contact by 47 mm"
+  }
+ ],
+ "failed": [],
+ "extra": {}
+}

@@ -1,0 +1,52 @@
+{
+ "name": "save_steps",
+ "results": [
+  {
+   "test": "live, nothing baked: the state text says Not baked and no bake is on disk",
+   "ok": true,
+   "info": "('live', 'Live: contacts are solved by the puppet. Not baked: plain Blender and exports will not see the holds')"
+  },
+  {
+   "test": "baked, not saved yet: the text says the file on disk does not hold it",
+   "ok": true,
+   "info": "Baked: up to date, but not saved yet: the file on disk does not hold this bake. Saving writes it, so plain Blender plays the holds. Here the puppet keeps solving live from your keys"
+  },
+  {
+   "test": "save_pre: the up-to-date bake layer is ON while the file is written",
+   "ok": true,
+   "info": "{'pre_mute': False, 'post_mute': True}"
+  },
+  {
+   "test": "save_post: the layer is muted again (the session stays live)",
+   "ok": true,
+   "info": "{'pre_mute': False, 'post_mute': True}"
+  },
+  {
+   "test": "after the save the text says the file on disk holds this bake",
+   "ok": true,
+   "info": "Baked: up to date, and the file on disk holds this bake (plain Blender plays the holds). Here the puppet keeps solving live from your keys"
+  },
+  {
+   "test": "the pose after the save is the pose before it (0.0 mm) and the channels too",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "a key after the bake: out of date, and the text says the file will not hold the contacts, and what is on disk",
+   "ok": true,
+   "info": "Baked: out of date (keys changed since the bake). The file will not hold the contacts for plain Blender: bake again. The file on disk still holds an older bake until you save"
+  },
+  {
+   "test": "saving a stale bake: the layer is NOT switched on",
+   "ok": true,
+   "info": "{'pre_mute': True, 'post_mute': True}"
+  },
+  {
+   "test": "after saving the stale state the disk holds no up-to-date bake",
+   "ok": true,
+   "info": "Baked: out of date (keys changed since the bake). The file will not hold the contacts for plain Blender: bake again"
+  }
+ ],
+ "failed": [],
+ "extra": {}
+}

@@ -1,0 +1,119 @@
+{
+ "kind": "tentacle",
+ "play_1": {
+  "calls": 60,
+  "solved": 22,
+  "refreshes": 0,
+  "hits": 0,
+  "dg": 66,
+  "act": 22,
+  "frames": 60,
+  "ms": 6.81
+ },
+ "play_2": {
+  "calls": 60,
+  "solved": 22,
+  "refreshes": 0,
+  "hits": 22,
+  "dg": 22,
+  "act": 22,
+  "frames": 60,
+  "ms": 0.48
+ },
+ "idle_50_ticks_normal": {
+  "calls": 0,
+  "solved": 0,
+  "refreshes": 0,
+  "hits": 0,
+  "dg": 0,
+  "act": 0,
+  "ms_per_tick": 0.08
+ },
+ "idle_50_ticks_tool": {
+  "calls": 0,
+  "solved": 0,
+  "refreshes": 0,
+  "hits": 0,
+  "dg": 0,
+  "act": 0,
+  "ms_per_tick": 0.08
+ },
+ "idle_20_ticks_at_16": {
+  "calls": 0,
+  "solved": 0,
+  "refreshes": 0,
+  "hits": 0,
+  "dg": 0,
+  "act": 0
+ },
+ "idle_20_ticks_at_18": {
+  "calls": 0,
+  "solved": 0,
+  "refreshes": 0,
+  "hits": 0,
+  "dg": 0,
+  "act": 0
+ },
+ "idle_20_ticks_at_20": {
+  "calls": 0,
+  "solved": 0,
+  "refreshes": 0,
+  "hits": 0,
+  "dg": 0,
+  "act": 0
+ },
+ "key_value_edit_from_python": {
+  "calls": 1,
+  "solved": 1,
+  "refreshes": 1,
+  "hits": 0,
+  "dg": 4,
+  "act": 1,
+  "dirty_after_edit": true
+ },
+ "fcurve_modifier_added": {
+  "calls": 1,
+  "solved": 1,
+  "refreshes": 1,
+  "hits": 0,
+  "dg": 3,
+  "act": 0,
+  "dirty_after_edit": false
+ },
+ "handlers": {
+  "frame_change_post": 2,
+  "depsgraph_update_post": 2,
+  "save_pre": 2,
+  "save_post": 2,
+  "save_post_fail": 1,
+  "load_post": 2,
+  "undo_post": 2,
+  "redo_post": 2
+ },
+ "persistent": {
+  "_frame_change": false,
+  "frame_handler": false,
+  "_depsgraph": false,
+  "depsgraph_handler": false,
+  "_load_post": false,
+  "load_post": false
+ },
+ "undo_note": "headless: undo stack length not readable; see rt61 / pie61 for undo exactness",
+ "handlers_after_unregister": {
+  "frame_change_post": 0,
+  "depsgraph_update_post": 0,
+  "save_pre": 0,
+  "save_post": 0,
+  "save_post_fail": 0,
+  "load_post": 0,
+  "undo_post": 0,
+  "redo_post": 0
+ },
+ "timers_after_unregister": [
+  false,
+  false
+ ],
+ "action_rows_changed_by_disable": 0,
+ "prop_left": [],
+ "after_disable_stable_mm": 0.0
+}

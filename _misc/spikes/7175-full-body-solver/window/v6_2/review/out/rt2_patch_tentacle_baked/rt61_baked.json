@@ -1,0 +1,141 @@
+{
+ "kind": "tentacle",
+ "scenario": "baked",
+ "seed": 1,
+ "steps": [
+  {
+   "step": "start",
+   "state": "live",
+   "scrub": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "puppet drag",
+   "frame": 27,
+   "joint": "t07",
+   "s": 0.07,
+   "state": "live",
+   "scrub_puppet": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "bake",
+   "s": 2.39,
+   "state": "baked",
+   "layer": {
+    "track": true,
+    "mute": true,
+    "strip": "Puppet Contacts",
+    "action": "PLAIN ARMATURE T12 Puppet Contacts",
+    "keys": 3672,
+    "blend": "COMBINE",
+    "tracks": [
+     "Puppet Contacts"
+    ],
+    "puppet_actions": [
+     [
+      "PLAIN ARMATURE T12 Puppet Contacts",
+      2,
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "baked",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 0.14
+   },
+   "hold_worst": 0.14,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "baked"
+  },
+  {
+   "step": "normal key",
+   "how": "autokey",
+   "frame": 38,
+   "ctrl": "t10",
+   "deg": 8,
+   "inside_contact": true,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 38.086,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 0.0,
+   "second_tick_vs_first": 0.0,
+   "state": "stale",
+   "ctrl_value_diff": 0.0,
+   "bone_tail_springback_mm": 0.0,
+   "explicit_active": true,
+   "contact_err_mm": 38.085,
+   "breaks": {
+    "38": 38.08454195908446
+   },
+   "line": "Baked: out of date   -   your key at frame 38 breaks the contact by 38 mm (puppet mode plants it again)",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "after key under bake",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 38.085
+   },
+   "hold_worst": 38.085,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "stale"
+  }
+ ],
+ "contacts": [
+  [
+   "t12.tip",
+   "loc",
+   15,
+   39
+  ]
+ ],
+ "ctrl": "t10",
+ "keyed_under_bake_shown_now_vs_rotated_mm": 0.0,
+ "worst_repeat_mm": 0.0,
+ "worst_hold_mm": 38.085,
+ "worst_free_vs_raw_mm": 0.0,
+ "worst_jump_after_key_mm": 0.0,
+ "worst_ctrl_value_diff": 0.0,
+ "worst_bone_tail_springback_mm": 0.0
+}

@@ -1,0 +1,205 @@
+{
+ "kind": "steps",
+ "scenario": "stale",
+ "seed": 1,
+ "steps": [
+  {
+   "step": "start",
+   "state": "live",
+   "scrub": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "puppet drag",
+   "frame": 6,
+   "joint": "mixamorig:LeftUpLeg",
+   "s": 0.13,
+   "state": "live",
+   "scrub_puppet": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "bake",
+   "s": 5.77,
+   "state": "baked",
+   "layer": {
+    "track": true,
+    "mute": true,
+    "strip": "Puppet Contacts",
+    "action": "PLAIN ARMATURE A Puppet Contacts",
+    "keys": 3172,
+    "blend": "COMBINE",
+    "tracks": [
+     "Puppet Contacts"
+    ],
+    "puppet_actions": [
+     [
+      "PLAIN ARMATURE A Puppet Contacts",
+      2,
+      true
+     ]
+    ]
+   }
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "baked",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "LeftFoot 1-11": 0.234,
+    "RightHand 5-17": 0.015,
+    "RightFoot 10-21": 0.004
+   },
+   "hold_worst": 0.234,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "baked"
+  },
+  {
+   "step": "normal key",
+   "how": "autokey",
+   "frame": 6,
+   "ctrl": "mixamorig:LeftUpLeg",
+   "deg": 15,
+   "inside_contact": true,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 242.853,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 222.206,
+   "second_tick_vs_first": 0.0,
+   "state": "stale",
+   "ctrl_value_diff": 0.0,
+   "bone_tail_springback_mm": 80.731,
+   "explicit_active": true,
+   "contact_err_mm": 0.497,
+   "breaks": {},
+   "line": "Baked: out of date",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "after key (stale)",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "LeftFoot 1-11": 0.548,
+    "RightHand 5-17": 0.016,
+    "RightFoot 10-21": 0.004
+   },
+   "hold_worst": 0.548,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "stale"
+  },
+  {
+   "step": "normal key",
+   "how": "autokey",
+   "frame": 10,
+   "ctrl": "mixamorig:LeftUpLeg",
+   "deg": 8,
+   "inside_contact": true,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 128.073,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 119.613,
+   "second_tick_vs_first": 0.0,
+   "state": "stale",
+   "ctrl_value_diff": 0.0,
+   "bone_tail_springback_mm": 37.235,
+   "explicit_active": true,
+   "contact_err_mm": 0.395,
+   "breaks": {},
+   "line": "Baked: out of date",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "after key near end (stale)",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "LeftFoot 1-11": 0.548,
+    "RightHand 5-17": 0.018,
+    "RightFoot 10-21": 0.021
+   },
+   "hold_worst": 0.548,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "stale"
+  }
+ ],
+ "contacts": [
+  [
+   "mixamorig:LeftFoot",
+   "loc",
+   1,
+   11
+  ],
+  [
+   "mixamorig:RightHand",
+   "loc",
+   5,
+   17
+  ],
+  [
+   "mixamorig:RightFoot",
+   "loc",
+   10,
+   21
+  ]
+ ],
+ "ctrl": "mixamorig:LeftUpLeg",
+ "worst_repeat_mm": 0.0,
+ "worst_hold_mm": 0.548,
+ "worst_free_vs_raw_mm": 0.0,
+ "worst_jump_after_key_mm": 222.206,
+ "worst_ctrl_value_diff": 0.0,
+ "worst_bone_tail_springback_mm": 80.731
+}

@@ -1,0 +1,95 @@
+{
+ "results": [
+  {
+   "test": "start: live, no layer, not baked",
+   "ok": true,
+   "info": "live"
+  },
+  {
+   "test": "bake runs in slices and ends up to date",
+   "ok": true,
+   "info": "(8, 1.7606146000034641)"
+  },
+  {
+   "test": "baked: layer muted, Live drives the display (V62 item 2: the layer is on only while the file is written)",
+   "ok": true,
+   "info": "mute=True"
+  },
+  {
+   "test": "baked: the live evaluation runs at every frame (V62 item 2)",
+   "ok": true,
+   "info": "25"
+  },
+  {
+   "test": "animator's action untouched by the bake (0 changed rows)",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "test": "blend type is Combine while baked",
+   "ok": true,
+   "info": "COMBINE"
+  },
+  {
+   "test": "repeat bake changes 0 layer values",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "test": "repeat bake changes 0 animator values",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "after a key edit the depsgraph handler flags the keys",
+   "ok": true,
+   "info": "(False, 'stale')"
+  },
+  {
+   "test": "state turns out of date, layer muted (never both at once)",
+   "ok": true,
+   "info": "('stale', True)"
+  },
+  {
+   "test": "out of date: the live evaluation is running again at every frame (it solves where the pose does not hold already)",
+   "ok": true,
+   "info": "(25, 22)"
+  },
+  {
+   "test": "no doubling: out-of-date display equals live-only display (layer muted vs removed)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "hold after the edit still within live accuracy",
+   "ok": true,
+   "info": "0.0776"
+  },
+  {
+   "test": "bake again: up to date",
+   "ok": true,
+   "info": "baked"
+  },
+  {
+   "test": "Remove bake: layer track and action are gone",
+   "ok": true,
+   "info": "['PLAIN ARMATURE T12Action']"
+  },
+  {
+   "test": "Remove bake: animator values unchanged (0 rows)",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "Remove bake: blend type back to what it was",
+   "ok": true,
+   "info": "('COMBINE', 'COMBINE')"
+  },
+  {
+   "test": "Remove bake: state is live",
+   "ok": true,
+   "info": "live"
+  }
+ ],
+ "failed": []
+}

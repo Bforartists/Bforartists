@@ -1,0 +1,37 @@
+{
+ "name": "reload_tentacle",
+ "results": [
+  {
+   "test": "the saved file comes with the bake layer present",
+   "ok": true,
+   "info": ""
+  },
+  {
+   "test": "after the first read the layer is muted (Live)",
+   "ok": true,
+   "info": "True"
+  },
+  {
+   "test": "state baked, and the file on disk holds this bake",
+   "ok": true,
+   "info": "Baked: up to date, and the file on disk holds this bake (plain Blender plays the holds). Here the puppet keeps solving live from your keys"
+  },
+  {
+   "test": "every frame saved shows the same pose after the reload (<= 0.01 mm)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "the hold after the reload <= 0.3 mm",
+   "ok": true,
+   "info": "0.078"
+  },
+  {
+   "test": "same pose on every visit after the reload",
+   "ok": true,
+   "info": "0.0"
+  }
+ ],
+ "failed": [],
+ "extra": {}
+}

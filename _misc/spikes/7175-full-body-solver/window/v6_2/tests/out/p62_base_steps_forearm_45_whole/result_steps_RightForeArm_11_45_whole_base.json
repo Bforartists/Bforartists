@@ -1,0 +1,109 @@
+{
+ "name": "steps_RightForeArm_11_45_whole_base",
+ "results": [
+  {
+   "test": "the frame is inside a contact",
+   "ok": true,
+   "info": "[('mixamorig:LeftFoot', 1, 11), ('mixamorig:RightHand', 5, 17), ('mixamorig:RightFoot', 10, 21)]"
+  },
+  {
+   "test": "after the key (two ticks)",
+   "ok": true,
+   "info": "{'ctrl_value_diff': 0.0, 'tail_springback_mm': 176.408, 'all_joints_vs_rotated_mm': 196.6419, 'contact_err_mm': 0.0052, 'explicit_active': True, 'breaks': {}, 'line': 'Live: not baked'}"
+  },
+  {
+   "test": "the keyed control is exactly as keyed (value difference 0)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "explicit controls of the whole-pose key (those the animator really changed)",
+   "ok": true,
+   "info": "['mixamorig:RightForeArm']"
+  },
+  {
+   "test": "the hold is met, or the break is said",
+   "ok": true,
+   "info": "(0.0052, {}, 'Live: not baked')"
+  },
+  {
+   "test": "the same frame shows the same pose on every visit (forward / backward / random, puppet and normal mode)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "0 values of the animator's action changed by the tool after the key (scrubs, ticks)",
+   "ok": true,
+   "info": "[]"
+  },
+  {
+   "test": "rows added after the key (must be 0)",
+   "ok": true,
+   "info": "0"
+  },
+  {
+   "test": "pops around the edit (largest step, largest second difference, mm): live after the edit / live before the edit / the animator's keys alone",
+   "ok": true,
+   "info": "{'whole': {'jerk_live': 218.845, 'jerk_raw': 481.173, 'max_step_live': 120.0921, 'max_step_raw': 241.5895, 'jerk_before_edit': 104.61, 'max_step_before_edit': 72.9801}, 'half': {'jerk_live': 132.308, 'jerk_raw': 249.77, 'max_step_live': 81.5787, 'max_step_raw': 128.3578, 'jerk_before_edit': 34.892, 'max_step_before_edit': 44.5418}, 'quarter': {'jerk_live': 402.117, 'jerk_raw': 77.626, 'max_step_li"
+  },
+  {
+   "test": "no pop next to the edited frame on whole frames: largest second difference with the edit <= 1.5 x what the animator's own keys or the live solve before the edit give, + 5 mm",
+   "ok": true,
+   "info": "{'jerk_live': 218.845, 'jerk_raw': 481.173, 'max_step_live': 120.0921, 'max_step_raw': 241.5895, 'jerk_before_edit': 104.61, 'max_step_before_edit': 72.9801}"
+  },
+  {
+   "test": "no pop next to the edited frame on half frames: largest second difference with the edit <= 1.5 x what the animator's own keys or the live solve before the edit give, + 5 mm",
+   "ok": true,
+   "info": "{'jerk_live': 132.308, 'jerk_raw': 249.77, 'max_step_live': 81.5787, 'max_step_raw': 128.3578, 'jerk_before_edit': 34.892, 'max_step_before_edit': 44.5418}"
+  },
+  {
+   "test": "quarter frames (reported, not a pass criterion: a free arm can take another solution on one quarter frame)",
+   "ok": true,
+   "info": "{'jerk_live': 402.117, 'jerk_raw': 77.626, 'max_step_live': 238.6052, 'max_step_raw': 87.7531, 'jerk_before_edit': 13.0, 'max_step_before_edit': 22.9168}"
+  },
+  {
+   "test": "frames next to the edit: contact error (mm)",
+   "ok": true,
+   "info": "{10: 0.0255, 10.5: 0.0255, 11: 0.0255, 11.5: 0.0147, 12: 0.0147}"
+  }
+ ],
+ "failed": [],
+ "extra": {
+  "base": {
+   "ctrl_value_diff": 0.0,
+   "tail_springback_mm": 176.408,
+   "all_joints_vs_rotated_mm": 196.6419,
+   "contact_err_mm": 0.0052,
+   "explicit_active": true,
+   "breaks": {},
+   "line": "Live: not baked"
+  },
+  "pop": {
+   "whole": {
+    "jerk_live": 218.845,
+    "jerk_raw": 481.173,
+    "max_step_live": 120.0921,
+    "max_step_raw": 241.5895,
+    "jerk_before_edit": 104.61,
+    "max_step_before_edit": 72.9801
+   },
+   "half": {
+    "jerk_live": 132.308,
+    "jerk_raw": 249.77,
+    "max_step_live": 81.5787,
+    "max_step_raw": 128.3578,
+    "jerk_before_edit": 34.892,
+    "max_step_before_edit": 44.5418
+   },
+   "quarter": {
+    "jerk_live": 402.117,
+    "jerk_raw": 77.626,
+    "max_step_live": 238.6052,
+    "max_step_raw": 87.7531,
+    "jerk_before_edit": 13.0,
+    "max_step_before_edit": 22.9168
+   }
+  },
+  "repeat": 0.0
+ }
+}

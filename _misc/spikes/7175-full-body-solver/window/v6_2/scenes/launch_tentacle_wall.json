@@ -1,0 +1,7 @@
+{
+ "blend": "tentacle_wall.blend",
+ "map": "<work>/variety/tube/review/maps/T12__tilt30.json",
+ "armature": "PLAIN ARMATURE T12",
+ "label": "tentacle wall (v6.2)",
+ "notes": "Tentacle T12 with the animation already in it: 60 frames, the tip touches the wall (the wire plane) at frame 15, stays on it while the base moves in until frame 40 (free from 40), then curls off until frame 55.\nThe contact is held LIVE: scrub or play and the tip stays on the wall; nothing is generated in your keys (the sidebar says 'Live ... Not baked'). Press 'Bake holds to the rig' only when you export or open the file in plain Blender.\nPress and drag on the SKIN of the tentacle to pose it; right-click a joint or the skin for the pie menu; double-click pins.\nTry: turn Auto key on, go to frame 28, drag a middle joint, let go: the tip stays on the wall. The view opens tilted 30 deg.\nTry (v6.2): in normal mode (another tool, Pose Mode) turn Auto key on, go to frame 27, rotate t10 15 degrees and let go: nothing else moves, ever (the tip leaves the wall with it, as in plain Blender), and the sidebar and the viewport line say how many mm your key moves it off the wall. To put it back on the wall, pose that frame in puppet mode."
+}

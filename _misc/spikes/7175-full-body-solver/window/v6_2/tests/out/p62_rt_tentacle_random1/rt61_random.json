@@ -1,0 +1,311 @@
+{
+ "kind": "tentacle",
+ "scenario": "random",
+ "seed": 1,
+ "steps": [
+  {
+   "step": "start",
+   "state": "live",
+   "scrub": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "puppet drag",
+   "frame": 55,
+   "joint": "t07",
+   "s": 0.09,
+   "state": "live",
+   "scrub_puppet": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "R0",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 0.078
+   },
+   "hold_worst": 0.078,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "normal key",
+   "how": "autokey",
+   "frame": 9,
+   "ctrl": "t10",
+   "deg": 1.4572157046886467,
+   "inside_contact": false,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 7.082,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 0.0,
+   "second_tick_vs_first": 0.0,
+   "state": "live",
+   "ctrl_value_diff": 0.0,
+   "bone_tail_springback_mm": 0.0,
+   "explicit_active": false,
+   "contact_err_mm": 0.0,
+   "breaks": {},
+   "line": "Live: not baked",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "R1",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 0.127
+   },
+   "hold_worst": 0.127,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "normal key",
+   "how": "whole",
+   "frame": 47,
+   "ctrl": "t10",
+   "deg": 6.713842806113124,
+   "inside_contact": false,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 32.729,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 0.0,
+   "second_tick_vs_first": 0.0,
+   "state": "live",
+   "ctrl_value_diff": 0.0,
+   "bone_tail_springback_mm": 0.0,
+   "explicit_active": false,
+   "contact_err_mm": 0.0,
+   "breaks": {},
+   "line": "Live: not baked",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "R2",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 0.127
+   },
+   "hold_worst": 0.127,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "normal key",
+   "how": "autokey",
+   "frame": 34,
+   "ctrl": "t10",
+   "deg": -3.3738712323563043,
+   "inside_contact": true,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 16.107,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 16.108,
+   "second_tick_vs_first": 0.0,
+   "state": "live",
+   "ctrl_value_diff": 0.0,
+   "bone_tail_springback_mm": 12.07,
+   "explicit_active": true,
+   "contact_err_mm": 0.0,
+   "breaks": {},
+   "line": "Live: not baked",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "R3",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 0.295
+   },
+   "hold_worst": 0.295,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "normal key",
+   "how": "whole",
+   "frame": 16,
+   "ctrl": "t10",
+   "deg": -10.555581702961028,
+   "inside_contact": true,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 50.324,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 50.323,
+   "second_tick_vs_first": 0.0,
+   "state": "live",
+   "ctrl_value_diff": 0.0,
+   "bone_tail_springback_mm": 34.508,
+   "explicit_active": true,
+   "contact_err_mm": 0.0,
+   "breaks": {},
+   "line": "Live: not baked",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "R4",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 0.295
+   },
+   "hold_worst": 0.295,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  },
+  {
+   "step": "normal key",
+   "how": "whole",
+   "frame": 53,
+   "ctrl": "t12",
+   "deg": 2.466464572542648,
+   "inside_contact": false,
+   "handler_flagged_dirty": true,
+   "rotate_moved": 3.376,
+   "right_after_key_vs_rotated": 0.0,
+   "after_tick_vs_rotated": 0.0,
+   "second_tick_vs_first": 0.0,
+   "state": "live",
+   "ctrl_value_diff": 0.0,
+   "bone_tail_springback_mm": 0.0,
+   "explicit_active": false,
+   "contact_err_mm": 0.0,
+   "breaks": {},
+   "line": "Live: not baked",
+   "scrub_normal": [
+    0.0,
+    null
+   ]
+  },
+  {
+   "step": "re-enter + scrub",
+   "label": "R5",
+   "repeat_fwd": [
+    0.0,
+    null
+   ],
+   "repeat_back": [
+    0.0,
+    null
+   ],
+   "repeat_normal_random": [
+    0.0,
+    null
+   ],
+   "holds": {
+    "t12.tip 15-39": 0.295
+   },
+   "hold_worst": 0.295,
+   "free_vs_raw": [
+    0.0,
+    null
+   ],
+   "state": "live"
+  }
+ ],
+ "contacts": [
+  [
+   "t12.tip",
+   "loc",
+   15,
+   39
+  ]
+ ],
+ "ctrl": "t10",
+ "worst_repeat_mm": 0.0,
+ "worst_hold_mm": 0.295,
+ "worst_free_vs_raw_mm": 0.0,
+ "worst_jump_after_key_mm": 50.323,
+ "worst_ctrl_value_diff": 0.0,
+ "worst_bone_tail_springback_mm": 34.508
+}

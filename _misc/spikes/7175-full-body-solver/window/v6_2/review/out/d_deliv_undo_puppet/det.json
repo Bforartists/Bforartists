@@ -1,0 +1,13 @@
+{
+ "case": "undo_puppet",
+ "code": "<work>/window/v6_2/code",
+ "rule": "a",
+ "explicit_after_key": [
+  "RightUpLeg@15"
+ ],
+ "explicit_after_puppet": [],
+ "explicit_after_undo": [],
+ "thigh_vs_key_15_after_undo": 0.130146,
+ "pose_vs_after_edit_mm": 131.0815,
+ "tool_changed_rows_after": 0
+}

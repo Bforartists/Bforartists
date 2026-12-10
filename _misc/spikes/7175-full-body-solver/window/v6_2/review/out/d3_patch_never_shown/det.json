@@ -1,0 +1,15 @@
+{
+ "case": "never_shown",
+ "code": "<work>/window/v6_2/review/code_patch_full",
+ "rule": "b",
+ "19_shown_before": false,
+ "explicit": [
+  "RightLeg@19",
+  "RightUpLeg@19",
+  "Spine1@19"
+ ],
+ "thigh_shown_vs_key_19": 0.0,
+ "contact_err_19": 176.9962,
+ "line_19": "Live: not baked   -   your key at frame 19 breaks the contact by 177 mm (puppet mode plants it again)",
+ "tool_changed_rows_after": 0
+}

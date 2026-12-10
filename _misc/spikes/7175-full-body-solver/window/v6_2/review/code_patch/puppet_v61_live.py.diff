@@ -1,0 +1,57 @@
+--- ../../code/puppet_v61_live.py	2026-12-10 15:01:07.509346800 -0500
++++ puppet_v61_live.py	2026-12-10 16:26:15.620957800 -0500
+@@ -11,7 +11,7 @@
+  * BAKE ON REQUEST. "Bake holds to the rig" writes the NLA layer of v6.0 (puppet_v60_layer) in slices from a timer with a progress meter. While the bake is up to date the layer is on and the live solve is idle; the moment the
+    animator changes a key or a contact the state is "out of date": the layer is muted and the live solve takes over. Never both at once.
+  * The tool leaves nothing behind: unregistering puts the channels it wrote over back, the saved file never carries the live values of channels without an f-curve."""
+-import json, math, time
++import json, math, time, os  # RV62 (finding 8)
+ import numpy as np
+ import bpy
+ from bpy.app.handlers import persistent
+@@ -145,6 +145,7 @@
+             if m: an.add((m.group(1), SLOTS.index(m.group(2))))
+         S["anim"] = an
+         EDIT.update(c, S["hold"], S["controls"]); S["modsig"] = modifiers_signature(c)  # V62 (items 1, 3): explicit edits of the animator are found by comparing the keys with the last read; the F-curve modifiers are remembered
++        S["breaks"] = {fb: mm for fb, mm in S["breaks"].items() if any(abs(fb - fx) < 1e-6 for fx in EDIT.frames_of_edits())}  # RV62 (finding 9): a key deleted, moved or undone took its "breaks the contact" line along only when its frame was shown again (the sidebar kept it)
+         if not S["loaded"]:  # V62 (item 1)
+             tr0 = LAY.layer_parts(c)[0]  # V62 (item 2)
+             if tr0 is not None and not tr0.mute and S["state"] == "baked": S["disk"] = bake_digest(c)   # V62 (item 2): the file came with an up-to-date bake switched on: that is what the disk holds (the window opens a file before the add-on starts, so no load_post runs for it)
+@@ -245,6 +246,7 @@
+     cons = [k for k in S["hold"] if k["a"] <= f <= k["e"] + 1e-9]
+     if not cons: S["breaks"].pop(int(round(f)), None) if abs(f - round(f)) < 1e-6 else None; return None  # V62 (item 1)
+     if any(k.key() not in E.plants for k in S["hold"]): E.compute_plants(S["hold"], force=False, raw=True)
++    EDIT.record_raw(f, c.R.snapshot(S["controls"]))  # RV62 (finding 1): the animator's own pose of this frame before the solve: what a key made here next replaces
+     xs = EDIT.at(c, f)  # V62 (item 1): the animator's explicit edits that act on this frame
+     if holds_already(c, cons):   # the animator's pose already holds every contact of this frame (a pose keyed as shown, a frame the animator posed on the plant): nothing to correct, so nothing moves and re-evaluating never creeps  # V62 (item 3)
+         EDIT.record_shown(f, c.R.snapshot(S["controls"])); _note_break(f, xs, 0.0); return None  # V62 (item 1)
+@@ -352,11 +354,19 @@
+             saved_bake = S["saving"]; S["saving"] = False  # V62 (item 2)
+             tr = LAY.layer_parts(c)[0]  # V62 (item 2)
+             if tr is not None and not tr.mute: tr.mute = True; c.R.ob.update_tag(); c.R.vl.update(); restore_statics(c)   # V62 (item 2): back to Live (the channels the layer animated without an f-curve get the animator's values again)
+-            S["disk"] = bake_digest(c) if saved_bake else None   # V62 (item 2): what the file on disk holds now
++            fp_ = a[0] if (a and isinstance(a[0], str)) else ""  # RV62 (finding 8)
++            if not (fp_ and bpy.data.filepath and os.path.normcase(os.path.abspath(fp_)) != os.path.normcase(os.path.abspath(bpy.data.filepath))):  # RV62 (finding 8): "Save a copy" writes another file: the session's file on disk is unchanged (the state said "the file on disk holds this bake" after a copy)
++                S["disk"] = bake_digest(c) if saved_bake else None   # V62 (item 2): what the file on disk holds now  # RV62 (finding 8): only when the session's own file was written
+             S["dirty"] = True; evaluate_now(c)  # V62 (item 1)
+         except Exception as e: print("puppet live save_post:", repr(e))
+ 
+ 
++@persistent  # RV62 (finding 6)
++def save_post_fail(*a):  # RV62 (finding 6)
++    """the write failed (read-only file, missing folder, full disk): Blender runs save_post_fail, not save_post. The layer that save_pre switched on goes off at once and the frame is shown live again (it stayed on until the next tick, then the frame showed a pose 12-36 mm off the live one until the frame changed)"""  # RV62 (finding 6)
++    keep = S["disk"]; save_post(); S["disk"] = keep  # RV62 (finding 6): nothing was written, so the disk holds what it held
++
++
+ @persistent
+ def load_post(*a):
+     S["loaded"] = False; S["static"] = {}; S["lw"] = {}; S["dirty"] = True; S["persisted"] = None; S["bake"] = None; S["breaks"] = {}; S["saving"] = False; S["nothing"] = None; S["modsig"] = None  # V62 (item 3)
+@@ -530,7 +540,7 @@
+ # register
+ # ======================================================================================================================================================
+ _H = [(frame_handler, bpy.app.handlers.frame_change_post), (depsgraph_handler, bpy.app.handlers.depsgraph_update_post), (save_pre, bpy.app.handlers.save_pre),
+-      (save_post, bpy.app.handlers.save_post), (load_post, bpy.app.handlers.load_post)]
++      (save_post, bpy.app.handlers.save_post), (load_post, bpy.app.handlers.load_post), (save_post_fail, bpy.app.handlers.save_post_fail)]  # RV62 (finding 6)
+ 
+ 
+ def register(c):

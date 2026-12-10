@@ -1,0 +1,13 @@
+{
+ "kind": "tentacle",
+ "case": "reopen",
+ "code": "<work>/window/v6_2/review/code_patch_full",
+ "layer_in_file_muted": true,
+ "layer_muted_after_first_read": true,
+ "state": [
+  "baked",
+  "Baked: up to date, and the file on disk holds this bake (plain Blender plays the holds). Here the puppet keeps solving live from your keys"
+ ],
+ "hold": 0.078,
+ "repeat_mm": 0.0
+}

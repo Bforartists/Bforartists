@@ -1,0 +1,17 @@
+{
+ "name": "remap_tentacle_1",
+ "results": [
+  {
+   "test": "bake up to date: True; stored key vs the rotation the animator made (degrees)",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "the stored key equals what the animator made (< 0.001 deg), with or without an up-to-date bake",
+   "ok": true,
+   "info": "0.0"
+  }
+ ],
+ "failed": [],
+ "extra": {}
+}

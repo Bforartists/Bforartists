@@ -1,0 +1,47 @@
+{
+ "name": "extra_bake_edit_steps_RightUpLeg_30",
+ "results": [
+  {
+   "test": "after the key",
+   "ok": true,
+   "info": "{'ctrl_value_diff': 0.0, 'tail_springback_mm': 215.023, 'all_joints_vs_rotated_mm': 432.3214, 'contact_err_mm': 0.1051, 'explicit_active': True, 'breaks': {}, 'line': 'Live: not baked'}"
+  },
+  {
+   "test": "the keyed control is exactly as keyed",
+   "ok": true,
+   "info": "0.0"
+  },
+  {
+   "test": "explicit edit recorded",
+   "ok": true,
+   "info": "[('mixamorig:RightUpLeg', 15.0)]"
+  },
+  {
+   "test": "baked",
+   "ok": true,
+   "info": "baked"
+  },
+  {
+   "test": "bake (layer on) vs Live, whole frames around the edit (mm)",
+   "ok": true,
+   "info": "{11: 0.0933, 12: 0.0163, 13: 0.0153, 14: 0.0163, 15: 0.0574, 16: 0.0306, 17: 0.0197, 18: 0.8197, 19: 0.0209}"
+  },
+  {
+   "test": "at the edited frame the bake shows what Live shows (<= 1.5 mm)",
+   "ok": true,
+   "info": "0.0574"
+  },
+  {
+   "test": "on every whole frame around it (<= 5 mm)",
+   "ok": true,
+   "info": "0.8197"
+  },
+  {
+   "test": "Live still keeps the control as keyed after the bake",
+   "ok": true,
+   "info": ""
+  }
+ ],
+ "failed": [],
+ "extra": {}
+}

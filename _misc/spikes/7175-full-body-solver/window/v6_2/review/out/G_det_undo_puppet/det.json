@@ -1,0 +1,15 @@
+{
+ "case": "undo_puppet",
+ "code": "<work>/window/v6_2/review/code_patch_full",
+ "rule": "b",
+ "explicit_after_key": [
+  "RightUpLeg@15"
+ ],
+ "explicit_after_puppet": [],
+ "explicit_after_undo": [
+  "RightUpLeg@15"
+ ],
+ "thigh_vs_key_15_after_undo": 0.0,
+ "pose_vs_after_edit_mm": 0.0,
+ "tool_changed_rows_after": 0
+}
