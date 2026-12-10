@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2026-11-04 01:08+0000\n"
 "Last-Translator: Damien Picard <dam.pic@free.fr>\n"
 "Language-Team: French <https://translate.blender.org/projects/blender-ui/ui/fr/>\n"
@@ -14097,10 +14097,6 @@ msgid "True if the curve contributes no animation due to lack of keyframes or us
 msgstr "Vrai si la courbe n’apporte aucune animation car elle n’a pas d’images clés ou de modificateurs utiles, et devrait être supprimée"
 
 
-msgid "False when F-Curve could not be evaluated in past, so should be skipped when evaluating"
-msgstr "Faux quand la F-courbe n’a pu être évaluée dans le passé, et ne devrait donc pas l’être à l’évaluation"
-
-
 msgid "Keyframes"
 msgstr "Images clés"
 
@@ -27340,6 +27336,7 @@ msgid "Display As"
 msgstr "Afficher comme"
 
 
+# BFA - reworded, Blender: "How to display object in viewport"
 msgid "How to display object in the viewport (has no effect in Rendered shading)"
 msgstr "Comment afficher l’objet dans les vues 3D"
 
@@ -30106,6 +30103,10 @@ msgstr "Fichier de son utilisé par ce bloc de données Son"
 
 msgid "Sample rate of the audio in Hz"
 msgstr "Taux d’échantillonnage de l’audio en Hz"
+
+
+msgid "Track Index"
+msgstr "Indice de la piste"
 
 
 msgid "Caching"
@@ -36714,12 +36715,40 @@ msgid "Editor menu containing buttons"
 msgstr "Menu d’éditeur contenant des boutons"
 
 
+msgid "Gizmo"
+msgstr "Gizmo"
+
+
+msgid "Metaball"
+msgstr "Métaballe"
+
+
+msgid "Instances"
+msgstr "Instances"
+
+
+msgid "Show/Hide"
+msgstr "Afficher/cacher"
+
+
+msgid "Read"
+msgstr "Lecture"
+
+
+msgid "Sample"
+msgstr "Échantillonner"
+
+
+msgid "Names"
+msgstr "Noms"
+
+
 msgid "Write"
 msgstr "Écriture"
 
 
-msgid "Merge"
-msgstr "Fusionner"
+msgid "Bone Roll"
+msgstr "Roulis de l’os"
 
 
 msgid "Primitives"
@@ -36730,12 +36759,12 @@ msgid "Import"
 msgstr "Importer"
 
 
-msgid "Show/Hide"
-msgstr "Afficher/cacher"
-
-
 msgid "Clean Up"
 msgstr "Nettoyer"
+
+
+msgid "Stroke"
+msgstr "Trait"
 
 
 msgid "Utilities"
@@ -36746,48 +36775,12 @@ msgid "Deprecated"
 msgstr "Obsolète"
 
 
-msgid "Special Characters"
-msgstr "Caractères spéciaux"
-
-
-msgid "Kerning"
-msgstr "Approche"
-
-
-msgid "Metaball"
-msgstr "Métaballe"
-
-
 msgid "Math"
 msgstr "Maths"
 
 
 msgid "UV"
 msgstr "UV"
-
-
-msgid "Read"
-msgstr "Lecture"
-
-
-msgid "Names"
-msgstr "Noms"
-
-
-msgid "Render Preview"
-msgstr "Rendu de prévisualisation"
-
-
-msgid "Sample"
-msgstr "Échantillonner"
-
-
-msgid "Bone Roll"
-msgstr "Roulis de l’os"
-
-
-msgid "Stroke"
-msgstr "Trait"
 
 
 msgid "Pivot Point"
@@ -36806,6 +36799,10 @@ msgid "Mask Edit"
 msgstr "Édition du masque"
 
 
+msgid "Render Preview"
+msgstr "Rendu de prévisualisation"
+
+
 msgid "Automasking"
 msgstr "Masquage auto"
 
@@ -36816,14 +36813,6 @@ msgstr "Édition des ensembles de faces"
 
 msgid "Vertex Group Locks"
 msgstr "Verrouillages des groupes de sommets"
-
-
-msgid "Linked"
-msgstr "Liés"
-
-
-msgid "Layout"
-msgstr "Disposition"
 
 
 msgid "Mirror"
@@ -36862,10 +36851,6 @@ msgid "Select More/Less"
 msgstr "Sélectionner plus ou moins"
 
 
-msgid "Adjust"
-msgstr "Ajuster"
-
-
 msgid "Select Similar"
 msgstr "Sélectionner similaires"
 
@@ -36874,28 +36859,36 @@ msgid "Select All by Trait"
 msgstr "Tout sélectionner par caractéristiques"
 
 
-msgid "Keying"
-msgstr "Incrustation"
-
-
 msgid "Select Linked"
 msgstr "Sélectionner liés"
-
-
-msgid "Tracking"
-msgstr "Suivi"
 
 
 msgid "Select Loops"
 msgstr "Sélectionner les boucles"
 
 
-msgid "Creative"
-msgstr "Créatif"
+msgid "Linked"
+msgstr "Liés"
+
+
+msgid "Layout"
+msgstr "Disposition"
 
 
 msgid "Assign Material"
 msgstr "Assigner un matériau"
+
+
+msgid "Adjust"
+msgstr "Ajuster"
+
+
+msgid "Keying"
+msgstr "Incrustation"
+
+
+msgid "Tracking"
+msgstr "Suivi"
 
 
 msgid "Light"
@@ -36904,6 +36897,10 @@ msgstr "Éclairage"
 
 msgid "Light Probe"
 msgstr "Sonde d’éclairage"
+
+
+msgid "Creative"
+msgstr "Créatif"
 
 
 msgid "Add Image"
@@ -37006,16 +37003,20 @@ msgid "Select by Face Strength"
 msgstr "Sélectionner par force de face"
 
 
-msgid "Gizmo"
-msgstr "Gizmo"
-
-
 msgid "Set Face Strength"
 msgstr "Définir la force de face"
 
 
-msgid "Instances"
-msgstr "Instances"
+msgid "Merge"
+msgstr "Fusionner"
+
+
+msgid "Special Characters"
+msgstr "Caractères spéciaux"
+
+
+msgid "Kerning"
+msgstr "Approche"
 
 
 msgid "Keyframe Insert Pie"
@@ -75284,10 +75285,6 @@ msgid "Push action down onto the top of the NLA stack as a new strip"
 msgstr "Ajouter l’action au sommet de la pile NLA, comme une nouvelle bande"
 
 
-msgid "Track Index"
-msgstr "Indice de la piste"
-
-
 msgid "Index of NLA action track to perform pushdown operation on"
 msgstr "Indice de la piste d’action NLA dans laquelle effectuer l’opération d’ajout"
 
@@ -81145,8 +81142,8 @@ msgid "Nested"
 msgstr "Imbriquée"
 
 
-msgid "Add as child of selected collection"
-msgstr "Ajouter en tant qu’enfant de la collection sélectionnée"
+msgid "Rename"
+msgstr "Renommer"
 
 
 msgctxt "Operator"
@@ -81345,10 +81342,6 @@ msgstr "S’assurer que le bloc de données est enregistré même s’il n’est
 
 msgid "Clear Fake User"
 msgstr "Effacer l’utilisateur factice"
-
-
-msgid "Rename"
-msgstr "Renommer"
 
 
 # BFA - reworded, Blender: "Embed data-blocks into the .blend file"
@@ -93438,6 +93431,30 @@ msgid "Offset to apply to animation timestamps, in frames"
 msgstr "Décalage à appliquer aux horodatages d’animations, en frames"
 
 
+msgid "Positive X axis"
+msgstr "Axe X positif"
+
+
+msgid "Positive Y axis"
+msgstr "Axe Y positif"
+
+
+msgid "Positive Z axis"
+msgstr "Axe Z positif"
+
+
+msgid "Negative X axis"
+msgstr "Axe X négatif"
+
+
+msgid "Negative Y axis"
+msgstr "Axe Y négatif"
+
+
+msgid "Negative Z axis"
+msgstr "Axe Z négatif"
+
+
 msgid "Vertex colors in the file are in sRGB color space"
 msgstr "Les couleurs de sommets dans le fichier sont dans l’espace de couleur sRGB"
 
@@ -93751,30 +93768,6 @@ msgstr "Exporter les groupes de sommets"
 
 msgid "Export the name of the vertex group of a face. It is approximated by choosing the vertex group with the most members among the vertices of a face"
 msgstr "Exporter le nom du groupe de sommets d’une face. Il est approximé en choisissant le groupe de sommets qui compte le plus de sommets dans la face"
-
-
-msgid "Positive X axis"
-msgstr "Axe X positif"
-
-
-msgid "Positive Y axis"
-msgstr "Axe Y positif"
-
-
-msgid "Positive Z axis"
-msgstr "Axe Z positif"
-
-
-msgid "Negative X axis"
-msgstr "Axe X négatif"
-
-
-msgid "Negative Y axis"
-msgstr "Axe Y négatif"
-
-
-msgid "Negative Z axis"
-msgstr "Axe Z négatif"
 
 
 msgid "Write filename only"
@@ -95061,10 +95054,6 @@ msgstr "Scheme = None. Exporter le maillage subdivisé"
 
 msgid "Best Match"
 msgstr "Meilleure correspondance"
-
-
-msgid "Scheme = Catmull-Clark, when possible. Reverts to exporting the subdivided mesh for the Simple subdivision type"
-msgstr "Scheme = Catmull-Clark, si possible. Se rabat sur un export du maillage subdivisé pour le type de subdivision Simple"
 
 
 msgid "Export Textures"
@@ -96578,6 +96567,18 @@ msgid "Panel containing UI elements"
 msgstr "Panneau contenant des éléments d’interface"
 
 
+msgid "glTF Material Variants"
+msgstr "Variantes de matériaux glTF"
+
+
+msgid "glTF"
+msgstr "glTF"
+
+
+msgid "glTF Animations"
+msgstr "Animations glTF"
+
+
 msgid "Active Tool"
 msgstr "Outil actif"
 
@@ -96690,14 +96691,6 @@ msgid "Viewport Debug"
 msgstr "Débugage vue 3D"
 
 
-msgid "glTF Variants"
-msgstr "Variantes glTF"
-
-
-msgid "glTF Material Variants"
-msgstr "Variantes de matériaux glTF"
-
-
 msgid "VR"
 msgstr "VR"
 
@@ -96706,12 +96699,8 @@ msgid "VR Info"
 msgstr "Infos VR"
 
 
-msgid "glTF"
-msgstr "glTF"
-
-
-msgid "glTF Animations"
-msgstr "Animations glTF"
+msgid "glTF Variants"
+msgstr "Variantes glTF"
 
 
 msgid "Import Settings"
@@ -102222,10 +102211,6 @@ msgid "English (UK)"
 msgstr "Anglais (UK) – English (UK)"
 
 
-msgid "Locale code: en_GB. Translation progress: 92%"
-msgstr "Identificateur de culture : en_GB. Progrès de la traduction : 92%"
-
-
 msgid "English (US)"
 msgstr "Anglais (USA) – English (US)"
 
@@ -102244,10 +102229,6 @@ msgstr "Identificateur de culture : eo. Progrès de la traduction : 0%"
 
 msgid "Finnish - Suomi"
 msgstr "Finnois – Suomi"
-
-
-msgid "Locale code: fi_FI. Translation progress: 10%"
-msgstr "Identificateur de culture : fi_FI. Progrès de la traduction : 10%"
 
 
 msgid "French - Français"
@@ -102350,10 +102331,6 @@ msgid "Persian - ﯽﺳﺭﺎﻓ"
 msgstr "Persan – ﯽﺳﺭﺎﻓ"
 
 
-msgid "Locale code: fa_IR. Translation progress: 3%"
-msgstr "Identificateur de culture : fa_IR. Progrès de la traduction : 3%"
-
-
 msgid "Polish - Polski"
 msgstr "Polonais – Polski"
 
@@ -102442,10 +102419,6 @@ msgid "Swedish - Svenska"
 msgstr "Suédois – Svenska"
 
 
-msgid "Locale code: sv_SE. Translation progress: 100%"
-msgstr "Identificateur de culture : sv_SE. Progrès de la traduction : 100%"
-
-
 msgid "Tamil - தமிழ்"
 msgstr "Tamoul – தமிழ்"
 
@@ -102476,10 +102449,6 @@ msgstr "Identificateur de culture : uk_UA. Progrès de la traduction : 53%"
 
 msgid "Urdu - وُدرُا"
 msgstr "Ourdou – وُدرُا"
-
-
-msgid "Locale code: ur. Translation progress: 80%"
-msgstr "Identificateur de culture : ur. Progrès de la traduction : 80%"
 
 
 msgid "Vietnamese - Tiếng Việt"
@@ -114062,10 +114031,6 @@ msgid "Content Duration"
 msgstr "Durée du contenu"
 
 
-msgid "Length of the underlying strip source in frames, excluding handles"
-msgstr "Longueur de la source de la bande en frames, en excluant les poignées"
-
-
 msgid "Content End"
 msgstr "Fin du contenu"
 
@@ -115227,6 +115192,10 @@ msgstr "Modificateur de balance des couleurs pour une bande de séquence"
 
 msgid "Multiply the intensity of each pixel"
 msgstr "Multiplier l’intensité de chaque pixel"
+
+
+msgid "Release"
+msgstr "Relâcher"
 
 
 msgid "RGB curves modifier for sequence strip"
@@ -121302,10 +121271,6 @@ msgstr "Pression"
 
 msgid "Apply haptics on button press"
 msgstr "Appliquer l’haptique lors de l’appui"
-
-
-msgid "Release"
-msgstr "Relâcher"
 
 
 msgid "Apply haptics on button release"
@@ -132161,8 +132126,8 @@ msgstr "Mode d’interpolation"
 
 
 msgctxt "Operator"
-msgid "Easing Mode"
-msgstr "Mode d’amorti"
+msgid "Easing Type"
+msgstr "Type d’amorti"
 
 
 msgctxt "Operator"
@@ -132299,11 +132264,6 @@ msgstr "Trier par"
 
 msgid "Folders"
 msgstr "Dossiers"
-
-
-msgctxt "Operator"
-msgid "Cleanup"
-msgstr "Nettoyer"
 
 
 msgctxt "Operator"
@@ -132506,11 +132466,6 @@ msgstr "Adoucir (gaussien)"
 msgctxt "Operator"
 msgid "Smooth (Legacy)"
 msgstr "Adoucir (héritage)"
-
-
-msgctxt "Operator"
-msgid "Easing Type"
-msgstr "Type d’amorti"
 
 
 msgctxt "Operator"
@@ -132939,8 +132894,8 @@ msgstr "Vers le bas"
 
 
 msgctxt "Operator"
-msgid "Rename..."
-msgstr "Renommer…"
+msgid "Rename Active Strip..."
+msgstr "Renommer la bande active…"
 
 
 msgctxt "Operator"
@@ -132951,11 +132906,6 @@ msgstr "Ordre des pistes"
 msgctxt "Operator"
 msgid "Add Above Selected"
 msgstr "Ajouter au-dessus de la sélection"
-
-
-msgctxt "Operator"
-msgid "Linked Duplicate"
-msgstr "Dupliquer liées"
 
 
 # BFA - reworded, Blender: "Stop Tweaking Strip Actions"
@@ -133024,6 +132974,11 @@ msgstr "Retirer du cadre"
 msgctxt "Operator"
 msgid "Join Group Inputs"
 msgstr "Fusionner les entrées du groupe"
+
+
+msgctxt "Operator"
+msgid "Rename Active Node..."
+msgstr "Renommer le nœud actif…"
 
 
 msgctxt "Operator"
@@ -133520,11 +133475,6 @@ msgstr "Miroir interactif"
 
 
 msgctxt "Operator"
-msgid "Change Path/Files"
-msgstr "Changer les chemin / fichiers"
-
-
-msgctxt "Operator"
 msgid "Swap Data"
 msgstr "Intervertir les données"
 
@@ -133542,6 +133492,11 @@ msgstr "Afficher les clés de reminutage"
 msgctxt "Operator"
 msgid "Ripple Delete"
 msgstr "Suppression propagée"
+
+
+msgctxt "Operator"
+msgid "Rename..."
+msgstr "Renommer…"
 
 
 msgid "Raw"
@@ -133761,11 +133716,6 @@ msgid "Stretch To Fill"
 msgstr "Étirer pour remplir"
 
 
-msgctxt "Operator"
-msgid "Rename Active Strip..."
-msgstr "Renommer la bande active…"
-
-
 msgctxt "Sequence"
 msgid "Split"
 msgstr "Diviser"
@@ -133836,17 +133786,17 @@ msgstr "Division dure"
 
 
 msgctxt "Operator"
+msgid "Toggle Meta"
+msgstr "(Dés)activer méta"
+
+
+msgctxt "Operator"
 msgid "Delete Strip & Data"
 msgstr "Supprimer bande et données"
 
 
 msgid "Add Transition"
 msgstr "Ajouter une transition"
-
-
-msgctxt "Operator"
-msgid "Toggle Meta"
-msgstr "(Dés)activer méta"
 
 
 msgid "Custom Proxy"
@@ -135855,6 +135805,11 @@ msgstr "Mettre à jour tous les chemins de mouvement"
 
 
 msgctxt "Operator"
+msgid "Set Attribute..."
+msgstr "Définir l’attribut…"
+
+
+msgctxt "Operator"
 msgid "Sort Elements"
 msgstr "Trier les éléments"
 
@@ -136033,11 +135988,6 @@ msgstr "Convertir le type"
 msgctxt "Operator"
 msgid "Set Resolution"
 msgstr "Définir la résolution"
-
-
-msgctxt "Operator"
-msgid "Set Attribute..."
-msgstr "Définir l’attribut…"
 
 
 msgctxt "Operator"
@@ -136564,16 +136514,6 @@ msgstr "Seulement les remplissages"
 
 
 msgctxt "Operator"
-msgid "Delete Segment"
-msgstr "Supprimer le segment"
-
-
-msgctxt "Operator"
-msgid "Delete Point"
-msgstr "Supprimer le point"
-
-
-msgctxt "Operator"
 msgid "Copyright ©"
 msgstr "Copyright ©"
 
@@ -136941,11 +136881,6 @@ msgstr "Supprimer les arêtes"
 
 
 msgctxt "Operator"
-msgid "Bridge Faces"
-msgstr "Relier les faces"
-
-
-msgctxt "Operator"
 msgid "Delete Faces"
 msgstr "Supprimer les faces"
 
@@ -137055,11 +136990,6 @@ msgstr "Focale de la caméra : %.1fmm"
 
 msgid "Camera Focal Length: %.1f°"
 msgstr "Focale de la caméra : %.1f°"
-
-
-msgctxt "Operator"
-msgid "DOF Distance (Pick)"
-msgstr "Choisir la profondeur de champ"
 
 
 msgctxt "Operator"
@@ -137327,13 +137257,13 @@ msgstr "Dupliquer l’asset…"
 
 
 msgctxt "Operator"
-msgid "Delete Asset"
-msgstr "Supprimer l’asset"
+msgid "Save As Asset..."
+msgstr "Enregistrer comme asset…"
 
 
 msgctxt "Operator"
-msgid "Save As Asset..."
-msgstr "Enregistrer comme asset…"
+msgid "Delete Asset"
+msgstr "Supprimer l’asset"
 
 
 msgid "UV Map Needed"
@@ -139018,14 +138948,6 @@ msgstr "Impossible de lire"
 
 msgid "Unable to open"
 msgstr "Impossible d’ouvrir"
-
-
-msgid "Data-block '%s' had an invalid embedded node group, which has not been read"
-msgstr "Le bloc de données « %s » a un groupe de nœuds intégré invalide. Il n’a pas été lu"
-
-
-msgid "Scene '%s' had an invalid root collection, which has not been read"
-msgstr "La scène « %s » a une collection racine invalide. Elle n’a pas été lue"
 
 
 msgid "Library '%s', '%s' had multiple instances, save and reload!"
@@ -144702,6 +144624,10 @@ msgid "Modifier is disabled"
 msgstr "Le modificateur est désactivé"
 
 
+msgid "No frames to bake"
+msgstr "Aucune frame à précalculer"
+
+
 msgid "Modifiers cannot be added to object '%s'"
 msgstr "Impossible d’ajouter de modificateurs à l’objet « %s »"
 
@@ -145276,10 +145202,6 @@ msgstr "Volume « %s » : impossible de charger %s"
 
 msgid "Volume \"%s\" contains points, only voxel grids are supported"
 msgstr "Le volume « %s » contient des points, seules les grilles de voxels sont prises en charge"
-
-
-msgid "No frames to bake"
-msgstr "Aucune frame à précalculer"
 
 
 msgid "Bake failed: no Dynamic Paint modifier found"
@@ -152159,10 +152081,6 @@ msgid "Mesh '%s', Attribute '%s' (domain %d, type %d) cannot be converted to USD
 msgstr "Le maillage « %s », attribut « %s » (domaine %d, type %d) ne peut pas être converti en USD"
 
 
-msgid "USD export: Simple subdivision not supported, exporting subdivided mesh"
-msgstr "Export USD : subdivision Simple non prise en charge, export du maillage subdivisé"
-
-
 msgid "Instances number '%d' does not match transforms size '%d'"
 msgstr "Le nombre d’instances « %d » ne correspond pas à la taille des transformations « %d »"
 
@@ -155964,10 +155882,6 @@ msgstr "Ajuster la luminosité de l’éblouissement"
 
 msgid "Adjusts the saturation of the glare"
 msgstr "Ajuster la saturation des couleurs de l’éblouissement"
-
-
-msgid "Tints the glare. Consider desaturating the glare to more accurate tinting"
-msgstr "Teinter l’éblouissement. Essayer de désaturer l’éblouissement pour obtenir une teinte plus juste"
 
 
 msgid "The size of the glare relative to the image. 1 means the glare covers the entire image, 0.5 means the glare covers half the image, and so on"
@@ -161319,12 +161233,20 @@ msgid "Amount of anisotropy for reflection. Higher values give elongated highlig
 msgstr "Quantité d’anisotropie pour la réflexion. Des valeurs plus élevées donnent des hautes lumières allongées dans la direction tangente"
 
 
-msgid "Thin Wall"
-msgstr "Paroi fine"
+msgid "Transmission Weight"
+msgstr "Poids de transmission"
 
 
-msgid "Diffuse Roughness"
-msgstr "Rugosité de diffuse"
+msgid "Transmission Depth"
+msgstr "Profondeur de transmission"
+
+
+msgid "Transmission Dispersion Scale"
+msgstr "Échelle de dispersion de transmission"
+
+
+msgid "Transmission Dispersion Abbe Number"
+msgstr "Nombre d’Abbe de la dispersion de transmission"
 
 
 msgid "Subsurface Weight"
@@ -161333,6 +161255,42 @@ msgstr "Poids de subsurface"
 
 msgid "Subsurface Radius"
 msgstr "Rayon de subsurface"
+
+
+msgid "Coat Weight"
+msgstr "Poids de vernis"
+
+
+msgid "Coat Roughness"
+msgstr "Rugosité de vernis"
+
+
+msgid "Coat IOR"
+msgstr "IDR de vernis"
+
+
+msgid "Emission Color"
+msgstr "Couleur d’émission"
+
+
+msgid "Abbe number of the base dielectric medium. Smaller number gives stronger dispersion"
+msgstr "Nombre d’Abbe du médium diélectrique de base. Une valeur plus petite donne une dispersion plus forte"
+
+
+msgid "Color of light emission from the surface"
+msgstr "Couleur de l’émission lumineuse depuis la surface"
+
+
+msgid "Subsurface"
+msgstr "Subsurface"
+
+
+msgid "Thin Wall"
+msgstr "Paroi fine"
+
+
+msgid "Diffuse Roughness"
+msgstr "Rugosité de diffuse"
 
 
 msgid "Subsurface Scale"
@@ -161351,30 +161309,6 @@ msgid "Anisotropic Rotation"
 msgstr "Rotation anisotrope"
 
 
-msgid "Transmission Weight"
-msgstr "Poids de transmission"
-
-
-msgid "Transmission Dispersion Scale"
-msgstr "Échelle de dispersion de transmission"
-
-
-msgid "Transmission Dispersion Abbe Number"
-msgstr "Nombre d’Abbe de la dispersion de transmission"
-
-
-msgid "Coat Weight"
-msgstr "Poids de vernis"
-
-
-msgid "Coat Roughness"
-msgstr "Rugosité de vernis"
-
-
-msgid "Coat IOR"
-msgstr "IDR de vernis"
-
-
 msgid "Coat Normal"
 msgstr "Normale de vernis"
 
@@ -161385,10 +161319,6 @@ msgstr "Poids de lustre"
 
 msgid "Sheen Roughness"
 msgstr "Rugosité de lustre"
-
-
-msgid "Emission Color"
-msgstr "Couleur d’émission"
 
 
 msgctxt "NodeTree"
@@ -161483,10 +161413,6 @@ msgid "Linearly scales the amount of dispersion"
 msgstr "Multiplier linéairement la quantité de dispersion"
 
 
-msgid "Abbe number of the base dielectric medium. Smaller number gives stronger dispersion"
-msgstr "Nombre d’Abbe du médium diélectrique de base. Une valeur plus petite donne une dispersion plus forte"
-
-
 msgid "Controls the intensity of the coat layer, both the reflection and the tinting. Typically should be zero or one for physically-based materials"
 msgstr "Contrôle l’intensité de la couche de vernis, à la fois la réflexion et la teinte. Une valeur typique devrait être de zéro ou un pour les matériaux à base physique"
 
@@ -161515,20 +161441,12 @@ msgid "Color of the sheen reflection"
 msgstr "Couleur de réflexion du lustre"
 
 
-msgid "Color of light emission from the surface"
-msgstr "Couleur de l’émission lumineuse depuis la surface"
-
-
 msgid "Strength of the emitted light. A value of 1.0 ensures that the object in the image has the exact same color as the Emission Color"
 msgstr "Intensité de la lumière émise. Une valeur de 1.0 garantit que l’objet dans l’image ait la même couleur que la couleur d’émission"
 
 
 msgid "IOR Level"
 msgstr "Niveau IDR"
-
-
-msgid "Subsurface"
-msgstr "Subsurface"
 
 
 msgid "Sheen"
@@ -161808,10 +161726,6 @@ msgstr "Profondeur de brillance"
 
 msgid "Transparent Depth"
 msgstr "Profondeur de transparence"
-
-
-msgid "Transmission Depth"
-msgstr "Profondeur de transmission"
 
 
 msgid "Portal Depth"
@@ -164712,6 +164626,10 @@ msgstr "Coordonnées 2D dans l’intervalle [0, 1], en espace écran"
 
 msgid "Input 3D coordinates in world space"
 msgstr "Coordonnées 3D en entrée, en espace monde"
+
+
+msgid "Tints the glare. Consider desaturating the glare to more accurate tinting"
+msgstr "Teinter l’éblouissement. Essayer de désaturer l’éblouissement pour obtenir une teinte plus juste"
 
 
 msgid "Chromatic Aberration"
@@ -182851,3 +182769,296 @@ msgstr "Aucune section"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s} : {:d}"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_nla.py
+msgctxt "Operator"
+msgid "Linked Duplicate"
+msgstr "Dupliquer liées"
+
+# BFA - reworded, Blender: "Change Path/Files..."
+msgctxt "Operator"
+msgid "Change Path/Files"
+msgstr "Changer les chemin / fichiers"
+
+# BFA - reworded, Blender: "Pick DOF Distance"
+msgctxt "Operator"
+msgid "DOF Distance (Pick)"
+msgstr "Choisir la profondeur de champ"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_view3d.py
+msgctxt "Operator"
+msgid "Delete Segment"
+msgstr "Supprimer le segment"
+
+# BFA - reworded, Blender: "Export Keying Set to a Python script"
+msgid "Export Keying Set\nExport Keying Set to a Python script\nImport goes across Text Editor. Open, then run the Python file"
+msgstr "Exporter l’ensemble de clés vers un script Python"
+
+# BFA - reworded, Blender: "Mark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgid "Clear Useless Actions\nMark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgstr "Marquer les actions sans F-courbes pour suppression après enregistrement et rechargement du fichier, en conservant les « bibliothèques d’actions »"
+
+# BFA - reworded, Blender: "Connect active node to the active output node of the node tree"
+msgid "Connect active node to the active output node of the node tree. \nOnly works under mouse cursor"
+msgstr "Connecter le nœud actif au nœud de sortie actif de l’arborescence de nœuds"
+
+# BFA - reworded, Blender: "Execute the current console line as a Python expression"
+msgid "Console Execute\nExecute the current console line as a Python expression"
+msgstr "Exécuter la ligne actuelle de la console comme une expression Python"
+
+# BFA - reworded, Blender: "Evaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgid "Console Autocomplete\nEvaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgstr "Évaluer l’espace de nom jusqu’au curseur et proposer une liste d’options, ou compléter le nom s’il n’y en a qu’une"
+
+# BFA - reworded, Blender: "Print a message when the terminal initializes"
+msgid "Console Banner\nPrint a message when the terminal initializes"
+msgstr "Afficher un message à l’initialisation du terminal"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr "Définir le langage actuel pour cette console"
+
+# BFA - reworded, Blender: "Fill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgid "Fill Range by Selection\nFill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgstr "Définir les entrées min/max de l’intervalle d’après les distances min/max entre les objets sélectionnés et l’objet source (soit un objet choisi par l’utilisateur, soit la caméra active)"
+
+# BFA - reworded, Blender: "Edit image in an external application"
+msgid "Image Edit Externally\nEdit image in an external application"
+msgstr "Éditer l’image dans une application externe"
+
+# BFA - reworded, Blender: "Edit a snapshot of the 3D Viewport in an external image editor"
+msgid "Project Edit\nEdit a snapshot of the 3D Viewport in an external image editor"
+msgstr "Éditer une capture de la vue 3D dans un éditeur d’images externe"
+
+# BFA - reworded, Blender: "Project edited image back onto the object"
+msgid "Project Apply\nProject edited image back onto the object"
+msgstr "Reprojeter une image éditée sur l’objet"
+
+# BFA - reworded, Blender: "Sets a Subdivision Surface level (1 to 5)"
+msgid "Subdivision Set\nSets a Subdivision Surface Level (1 to 5)"
+msgstr "Définir le niveau de surface de subdivision (1 à 5)"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "Lire les images/vidéos rendues avec un lecteur externe"
+
+# BFA - reworded, Blender: "Deinterlace all selected movie sources"
+msgid "Deinterlace Movies\nDeinterlace all selected movie sources"
+msgstr "Désentrelacer toutes les sources vidéo sélectionnées"
+
+# BFA - reworded, Blender: "Follow UVs from active quads along continuous face loops"
+msgid "Follow Active Quads\nFollow UVs from active quads along continuous face loops"
+msgstr "Suivre les UV depuis les quads actifs le long de boucles de faces continues"
+
+# BFA - reworded, Blender: "Pack each face's UVs into the UV bounds"
+msgid "Lightmap Pack\nPack each face's UV's into the UV bounds"
+msgstr "Empiler les UV de chaque face à l’intérieur des limites UV"
+
+# BFA - reworded, Blender: "Extrude each individual face separately along local normals"
+msgid "Extrude Individual\nExtrude each individual face separately along local normals"
+msgstr "Extruder chaque face individuelle séparément le long des normales locales"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Extrude region together along the average normal"
+msgid "Extrude Region\nExtrude region together along the average normal\nHotkey Only Tool! Please use the hotkey to use this tool"
+msgstr "Extruder la région\nExtruder l’ensemble de la région le long de la normale moyenne\nOutil uniquement par raccourci ! Veuillez utiliser le raccourci pour utiliser cet outil"
+
+# BFA - reworded, Blender: "Open online reference docs in a web browser"
+msgid "View Documentation\nOpen online reference docs in a web browser"
+msgstr "Ouvrir la documentation de référence en ligne dans un navigateur web"
+
+# BFA - reworded, Blender: "F-Curve visibility in Graph Editor"
+msgid "Visibility\nF-Curve visibility in Graph Editor"
+msgstr "Visibilité F-courbes dans l’éditeur de graphes"
+
+# BFA - reworded, Blender: "Grease Pencil layer is visible in the viewport"
+msgid "Visibility\nGrease Pencil layer is visible in the viewport"
+msgstr "Le calque de Grease Pencil est visible dans la vue 3D"
+
+# BFA - reworded, Blender: "Toggle visibility of Channels in Graph Editor for editing"
+msgid "Visibility\nToggle visibility of Channels in Graph Editor for editing"
+msgstr "(Dés)activer la visibilité des canaux dans l’éditeur de graphes pour l’édition"
+
+# BFA - reworded, Blender: "Enable F-Curve modifiers"
+msgid "Enable F-Curve modifiers\nEnables or disables existing F-Curve modifiers"
+msgstr "Activer les modificateurs de F-courbe"
+
+# BFA - reworded, Blender: "Make channels grouped under this channel visible"
+msgid "Expand\nMake channels grouped under this channel visible"
+msgstr "Rendre visibles les canaux regroupés sous ce canal"
+
+# BFA - reworded, Blender: "NLA Track is the only one evaluated in this animation data-block, with all others muted"
+msgid "Solo\nNLA Track is the only one evaluated in this animation data, with all others muted"
+msgstr "La piste NLA est la seule évaluée dans ce bloc de données d’animation, toutes les autres sont suspendues"
+
+# BFA - reworded, Blender: "Does F-Curve contribute to result"
+msgid "Mute Channel\nDoes F-Curve contribute to result"
+msgstr "La F-courbe contribue-t-elle au résultat"
+
+# BFA - reworded, Blender: "Temporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgid "Mute\nTemporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgstr "Désactiver temporairement l’évaluation de la pile NLA (c’est-à-dire que seule l’action active est évaluée)"
+
+# BFA - reworded, Blender: "Do channels contribute to result (toggle channel muting)"
+msgid "Mute Channel\nDo channels contribute to result (toggle channel muting)"
+msgstr "Les canaux contribuent-ils au résultat ((dés)activer le canal)"
+
+# BFA - reworded, Blender: "Display action without any time remapping (when unpinned)"
+msgid "Pin\nDisplay action without any time remapping (when unpinned)"
+msgstr "Afficher l’action sans aucune conversion de temps (si non-épinglée)"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "Combiner les objets sélectionnés dans l’objet actif"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Select face loop under the cursor"
+msgid "Select face loop under the cursor\nMouse Operator, please use the mouse"
+msgstr "Sélectionner la boucle de faces sous le curseur\nOpérateur souris, veuillez utiliser la souris"
+
+# BFA - reworded, Blender: "Set easing type for the F-Curve segments starting from the selected keyframes"
+msgid "Easing Mode\nSet easing type for the F-Curve segments starting from the selected keyframes"
+msgstr "Définir le type d’amorti pour les segments de F-courbe débutant aux images clés sélectionnées"
+
+# BFA - reworded, Blender: "Set type of keyframe for the selected keyframes"
+msgid "Keyframe Type\nSet type of keyframe for the selected keyframes"
+msgstr "Définir le type d’image clé pour les images clés sélectionnées"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set 2D cursor location"
+msgid "Set 2D cursor location\nHotkey only Tool. Please use the hotkey in the 2D View"
+msgstr "Définir la position du curseur 2D\nOutil uniquement par raccourci. Veuillez utiliser le raccourci dans la vue 2D"
+
+# BFA - reworded, Blender: "Hide unselected rather than selected curves"
+msgid "Unselected\nHide unselected rather than selected curves"
+msgstr "Cacher les courbes non-sélectionnées au lieu de celles sélectionnées"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set the location of the 3D cursor"
+msgid "Set the location of the 3D cursor\nHotkey Only Tool. Please use the hotkey in the 3D View"
+msgstr "Définir la position du curseur 3D\nOutil uniquement par raccourci. Veuillez utiliser le raccourci dans la vue 3D"
+
+# BFA - reworded, Blender: "Transparent scene display. Allow selecting through items"
+msgid "Transparent scene display. Allow selecting through items\nAlternative shortcut: Alt Y"
+msgstr "Affichage transparent de la scène. Permet de sélectionner à travers les éléments"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set 2D cursor location"
+msgid "Set 2D cursor location\nHotkey Only Tool. Please use the hotkey in the 2D View"
+msgstr "Définir la position du curseur 2D\nOutil uniquement par raccourci. Veuillez utiliser le raccourci dans la vue 2D"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Affect only vertices connected to the active vertex under the brush"
+msgid "Affect only vertices connected to the active vertex under the brush \nGlobal Auto Masking from Header will override brush settings"
+msgstr "N’affecter que les sommets connectés au sommet actif sous la brosse\nLe masquage auto global de l’en-tête remplacera les réglages de la brosse"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Do not affect vertices on peaks, based on the surface curvature"
+msgid "Do not affect vertices on peaks, based on the surface curvature \nGlobal Auto Masking from Header will override brush settings"
+msgstr "Ne pas affecter les sommets sur les pics, d’après la courbure de la surface\nLe masquage auto global de l’en-tête remplacera les réglages de la brosse"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Do not affect vertices within crevices, based on the surface curvature"
+msgid "Do not affect vertices within crevices, based on the surface curvature \nGlobal Auto Masking from Header will override brush settings"
+msgstr "Ne pas affecter les sommets dans les creux, d’après la courbure de la surface\nLe masquage auto global de l’en-tête remplacera les réglages de la brosse"
+
+# BFA - reworded, Blender: "Color strength for new strokes (affect alpha factor of color)"
+msgid "Color strength for new strokes (affect alpha factor of color)\nHotkey in the default keymap: C"
+msgstr "Force de couleur des nouveaux traits (affecte la composante alpha de la couleur)"
+
+# BFA - reworded, Blender: "Vertex weight when brush is applied"
+msgid "Vertex weight when brush is applied\nHotkey in the default keymap: V"
+msgstr "Poids des sommets quand la brosse est appliquée"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "À quel point l’effet de la brosse est puissant quand il est appliqué"
+
+# BFA - reworded, Blender: "Show the parallax correction volume in the 3D view"
+msgid "Show the parallax correction volume in the 3D view\nThe Parallax checkbox turns active when Custom Parallax is activated"
+msgstr "Afficher le volume de correction de parallaxe dans la vue 3D"
+
+# BFA - reworded, Blender: "The node group is used as a tool"
+msgid "The node group is used as a tool\nOnly relevant for marked nodegroups as assets"
+msgstr "Le groupe de nœuds est utilisé comme outil"
+
+# BFA - reworded, Blender: "The node group is used as a geometry modifier"
+msgid "The node group is used as a geometry modifier\nOnly relevant for marked nodegroups as assets"
+msgstr "Le groupe de nœuds est utilisé comme modificateur de géométrie"
+
+# BFA - reworded, Blender: "Create a simple stroke with basic colors"
+msgid "Create a simple stroke with basic colors\nSwitch to Draw mode to draw grease pencil strokes"
+msgstr "Créer un simple trait avec des couleurs simples"
+
+# BFA - reworded, Blender: "Weight to assign in vertex groups"
+msgid "Weight to assign in vertex groups\nHotkey in default keymap: V"
+msgstr "Poids à assigner aux groupes de sommets"
+
+# BFA - reworded, Blender: "Maximum edge length for dynamic topology sculpting (in pixels)"
+msgid "Maximum edge length for dynamic topology sculpting (in pixels)\nHotkey in the default keymap: S"
+msgstr "Longueur maximale des arêtes pour la sculpture à topologie dynamique (en pixels)"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "Rayon de la brosse, en pixels"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "Force de la brosse"
+
+# BFA - reworded, Blender: "Partial overlay on top of the sequencer with a frame offset"
+msgid "Partial overlay on top of the sequencer with a frame offset\nHotkey in the default keymap: Shift o"
+msgstr "Afficher un rectangle par-dessus le séquenceur avec un décalage dans le temps"
+
+# BFA - reworded, Blender: "Show material color"
+msgid "Show material color\nExclusive to Eevee and Cycles, not Workspace"
+msgstr "Afficher la couleur du matériau"
+
+# BFA - reworded, Blender: "Synchronize the visible timeline range with other time-based editors"
+msgid "Synchronize the visible timeline range with other time-based editors\nEach editor to sync needs to have Sync Visible Range on"
+msgstr "Synchroniser l’intervalle de frames visible dans la timeline avec les autres éditeurs"
+
+# BFA - reworded, Blender: "Display faces over the image"
+msgid "Display faces over the image\nDoes not work when Display Stretch is active"
+msgstr "Afficher les faces par-dessus l’image"
+
+# BFA - reworded, Blender: "Show the grid over the image"
+msgid "Show the grid over the image\nRequires an image to be active and loaded"
+msgstr "Afficher la grille par-dessus l’image"
+
+# BFA - reworded, Blender: "Number of subdivisions between grid lines"
+msgid "Number of subdivisions between grid lines\nJust active with a Unit System of None"
+msgstr "Nombre de subdivisions entre les lignes de la grille"
+
+# BFA - reworded, Blender: "Vertex Paint mix factor"
+msgid "Vertex Paint mix factor\nNot in wireframe or render shading mode"
+msgstr "Facteur de mélange pour peinture de sommets"
+
+# BFA - reworded, Blender: "Refine tangential coefficients of distortion model during camera solving"
+msgid "Refine tangential coefficients of distortion model during camera solving\nActivates with camera lens distortion model Brown\nSee sidebar > Track > Camera > Lens Distortion "
+msgstr "Affiner les coefficients tangentiels du modèle de distorsion pendant la résolution de la caméra"
+
+# BFA - machine translated, please review
+msgid "Remove \nShift + Click to set users to zero, data will then not be saved\nTo delete the file completely make sure it has no Fake User assigned\nThen either restart Bforartists, or Purge the file"
+msgstr "Supprimer\nShift + clic pour mettre les utilisateurs à zéro, les données ne seront alors pas enregistrées\nPour supprimer complètement le fichier, assurez-vous qu’aucun utilisateur factice n’est assigné\nEnsuite, redémarrez Bforartists ou purgez le fichier"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "Nettoyer"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Détacher le panneau"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Détacher la pile"
+
+# BFA - machine translated, please review
+msgid "Show the key maps that are in no other entry of the tree"
+msgstr "Afficher les configurations de touches qui ne sont dans aucune autre entrée de l'arborescence"
+
+# BFA - machine translated, please review
+msgid "Not used by any tool"
+msgstr "Utilisé par aucun outil"

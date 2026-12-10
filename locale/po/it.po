@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2026-05-04 00:12+0000\n"
 "Last-Translator: Alessandro Vecchio <alessandrovecchio1907@gmail.com>\n"
 "Language-Team: Italian <https://translate.blender.org/projects/blender-ui/ui/it/>\n"
@@ -10639,10 +10639,6 @@ msgid "F-Curve and its keyframes are hidden in the Graph Editor graphs"
 msgstr "La Curva Funzione ed i suoi keyframes sono nascosti nei grafici dell'Editor Grafi"
 
 
-msgid "False when F-Curve could not be evaluated in past, so should be skipped when evaluating"
-msgstr "Falso quando la Curva-F non può essere valutata nel passato, per cui dovrebbe essere saltata nella valutazione"
-
-
 msgid "Keyframes"
 msgstr "Keyframes"
 
@@ -18080,6 +18076,7 @@ msgid "Display As"
 msgstr "Mostra Come"
 
 
+# BFA - reworded, Blender: "How to display object in viewport"
 msgid "How to display object in the viewport (has no effect in Rendered shading)"
 msgstr "Come visualizzare l'oggetto nel viewport"
 
@@ -24530,12 +24527,36 @@ msgid "Material slot name"
 msgstr "Nome dello slot materiale"
 
 
+msgid "Metaball"
+msgstr "Metaball"
+
+
+msgid "Instances"
+msgstr "Istanze"
+
+
+msgid "Show/Hide"
+msgstr "Mostra/Nascondi"
+
+
+msgid "Read"
+msgstr "Lettura"
+
+
+msgid "Sample"
+msgstr "Campione"
+
+
+msgid "Names"
+msgstr "Nomi"
+
+
 msgid "Write"
 msgstr "Scrittura"
 
 
-msgid "Merge"
-msgstr "Unisci"
+msgid "Bone Roll"
+msgstr "Rollio Osso"
 
 
 msgid "Primitives"
@@ -24546,28 +24567,16 @@ msgid "Import"
 msgstr "Importa"
 
 
-msgid "Show/Hide"
-msgstr "Mostra/Nascondi"
-
-
 msgid "Clean Up"
 msgstr "Ripulisci"
 
 
+msgid "Stroke"
+msgstr "Tratto"
+
+
 msgid "Utilities"
 msgstr "Utilità"
-
-
-msgid "Special Characters"
-msgstr "Caratteri Speciali"
-
-
-msgid "Kerning"
-msgstr "Crenatura"
-
-
-msgid "Metaball"
-msgstr "Metaball"
 
 
 msgid "Math"
@@ -24576,26 +24585,6 @@ msgstr "Matematica"
 
 msgid "UV"
 msgstr "UV"
-
-
-msgid "Read"
-msgstr "Lettura"
-
-
-msgid "Names"
-msgstr "Nomi"
-
-
-msgid "Sample"
-msgstr "Campione"
-
-
-msgid "Bone Roll"
-msgstr "Rollio Osso"
-
-
-msgid "Stroke"
-msgstr "Tratto"
 
 
 msgid "Pivot Point"
@@ -24624,14 +24613,6 @@ msgstr "Modifica Sets di Facce"
 
 msgid "Vertex Group Locks"
 msgstr "Blocchi del Gruppo di Vertici"
-
-
-msgid "Linked"
-msgstr "Collegato"
-
-
-msgid "Layout"
-msgstr "Layout"
 
 
 msgid "Mirror"
@@ -24670,10 +24651,6 @@ msgid "Select More/Less"
 msgstr "Seleziona Più/Meno"
 
 
-msgid "Adjust"
-msgstr "Regola"
-
-
 msgid "Select Similar"
 msgstr "Seleziona Simili"
 
@@ -24682,24 +24659,36 @@ msgid "Select All by Trait"
 msgstr "Seleziona Tutto per Caratteristica"
 
 
-msgid "Keying"
-msgstr "Keying"
-
-
 msgid "Select Linked"
 msgstr "Seleziona Collegati"
-
-
-msgid "Tracking"
-msgstr "Tracciamento"
 
 
 msgid "Select Loops"
 msgstr "Seleziona Anelli"
 
 
+msgid "Linked"
+msgstr "Collegato"
+
+
+msgid "Layout"
+msgstr "Layout"
+
+
 msgid "Assign Material"
 msgstr "Assegna Materiale"
+
+
+msgid "Adjust"
+msgstr "Regola"
+
+
+msgid "Keying"
+msgstr "Keying"
+
+
+msgid "Tracking"
+msgstr "Tracciamento"
 
 
 msgid "Light"
@@ -24806,8 +24795,16 @@ msgid "Set Face Strength"
 msgstr "Imposta Intensità Faccia"
 
 
-msgid "Instances"
-msgstr "Istanze"
+msgid "Merge"
+msgstr "Unisci"
+
+
+msgid "Special Characters"
+msgstr "Caratteri Speciali"
+
+
+msgid "Kerning"
+msgstr "Crenatura"
 
 
 msgid "Keyframe Insert Pie"
@@ -44081,6 +44078,10 @@ msgid "Nested"
 msgstr "Nidificato"
 
 
+msgid "Rename"
+msgstr "Rinomina"
+
+
 msgctxt "Operator"
 msgid "Deselect Objects"
 msgstr "Deseleziona Oggetti"
@@ -44199,10 +44200,6 @@ msgstr "Garantisce che il blocco-dati viene salvato anche se non è in uso (es. 
 
 msgid "Clear Fake User"
 msgstr "Pulisci Utilizzatore Fittizio"
-
-
-msgid "Rename"
-msgstr "Rinomina"
 
 
 msgid "New ID"
@@ -57273,6 +57270,10 @@ msgid "Color balance modifier for sequence strip"
 msgstr "Modificatore bilanciamento colore di uno spezzone sequenza"
 
 
+msgid "Release"
+msgstr "Rilascio"
+
+
 msgid "RGB curves modifier for sequence strip"
 msgstr "Modificatore curve RGB di uno spzzone sequenza"
 
@@ -59457,10 +59458,6 @@ msgstr "Legature"
 
 msgid "Press"
 msgstr "Pressione"
-
-
-msgid "Release"
-msgstr "Rilascio"
 
 
 msgid "Operator Properties"
@@ -61738,6 +61735,11 @@ msgstr "Modo Interpolazione"
 
 
 msgctxt "Operator"
+msgid "Easing Type"
+msgstr "Tipo Curva di Raccordo"
+
+
+msgctxt "Operator"
 msgid "Discontinuity (Euler) Filter"
 msgstr "Filtro di Discontinuità (Eulero)"
 
@@ -61807,11 +61809,6 @@ msgstr "Ordina Per"
 
 msgid "Folders"
 msgstr "Cartelle"
-
-
-msgctxt "Operator"
-msgid "Cleanup"
-msgstr "Ripulisci"
 
 
 msgctxt "Operator"
@@ -61903,11 +61900,6 @@ msgstr "Spingere Tirare"
 msgctxt "Operator"
 msgid "Time Offset"
 msgstr "Offset Tempo"
-
-
-msgctxt "Operator"
-msgid "Easing Type"
-msgstr "Tipo Curva di Raccordo"
 
 
 msgctxt "Operator"
@@ -62151,11 +62143,6 @@ msgstr "Divisione Verticale"
 msgctxt "Operator"
 msgid "Sound"
 msgstr "Suono"
-
-
-msgctxt "Operator"
-msgid "Rename..."
-msgstr "Rinomina..."
 
 
 msgctxt "Operator"
@@ -62409,11 +62396,6 @@ msgstr "Specchio Interattivo"
 
 
 msgctxt "Operator"
-msgid "Change Path/Files"
-msgstr "Cambia Percorso/Files"
-
-
-msgctxt "Operator"
 msgid "Swap Data"
 msgstr "Scambia Dati"
 
@@ -62421,6 +62403,11 @@ msgstr "Scambia Dati"
 msgctxt "Operator"
 msgid "Copy to Selected Strips..."
 msgstr "Copia agli Spezzoni Selezionati..."
+
+
+msgctxt "Operator"
+msgid "Rename..."
+msgstr "Rinomina..."
 
 
 msgid "Storage"
@@ -63834,16 +63821,6 @@ msgstr "Vertici Netti"
 
 
 msgctxt "Operator"
-msgid "Delete Segment"
-msgstr "Cancella Segmento"
-
-
-msgctxt "Operator"
-msgid "Delete Point"
-msgstr "Cancella Punto"
-
-
-msgctxt "Operator"
 msgid "Copyright ©"
 msgstr "Copyright ©"
 
@@ -64170,11 +64147,6 @@ msgstr "Scala Distanza Inviluppo"
 msgctxt "Operator"
 msgid "Scale Radius"
 msgstr "Scala Raggio"
-
-
-msgctxt "Operator"
-msgid "DOF Distance (Pick)"
-msgstr "Distanza PdC (Prendi)"
 
 
 msgctxt "Operator"
@@ -66087,6 +66059,10 @@ msgid "Modifier is disabled"
 msgstr "Il Modificatore è disabilitato"
 
 
+msgid "No frames to bake"
+msgstr "Nessun fotogramma da precalcolare"
+
+
 msgid "Modifiers cannot be added to object '%s'"
 msgstr "Non possono essere aggiunti modificatori all'oggetto '%s'"
 
@@ -66185,10 +66161,6 @@ msgstr "Il gruppo vertici è bloccato"
 
 msgid "%d vertex weights limited"
 msgstr "%d pesi vertice limitati"
-
-
-msgid "No frames to bake"
-msgstr "Nessun fotogramma da precalcolare"
 
 
 msgid "Bake failed: no Dynamic Paint modifier found"
@@ -68748,8 +68720,16 @@ msgid "Random Roughness"
 msgstr "Rugosità Casuale"
 
 
+msgid "Transmission Depth"
+msgstr "Profondità Trasmissione"
+
+
 msgid "Subsurface Radius"
 msgstr "Raggio Subsuperficie"
+
+
+msgid "Emission Color"
+msgstr "Colore Emissione"
 
 
 msgid "Anisotropic Rotation"
@@ -68762,10 +68742,6 @@ msgstr "Peso Lucentezza"
 
 msgid "Sheen Roughness"
 msgstr "Rugosità della lucentezza"
-
-
-msgid "Emission Color"
-msgstr "Colore Emissione"
 
 
 msgctxt "NodeTree"
@@ -68871,10 +68847,6 @@ msgstr "Profondità Lucido"
 
 msgid "Transparent Depth"
 msgstr "Profondità Trasparenza"
-
-
-msgid "Transmission Depth"
-msgstr "Profondità Trasmissione"
 
 
 msgid "From Min"
@@ -85168,3 +85140,183 @@ msgstr "Nessuna sezione"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}: {:d}"
+
+# BFA - reworded, Blender: "Change Path/Files..."
+msgctxt "Operator"
+msgid "Change Path/Files"
+msgstr "Cambia Percorso/Files"
+
+# BFA - reworded, Blender: "Pick DOF Distance"
+msgctxt "Operator"
+msgid "DOF Distance (Pick)"
+msgstr "Distanza PdC (Prendi)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_view3d.py
+msgctxt "Operator"
+msgid "Delete Segment"
+msgstr "Cancella Segmento"
+
+# BFA - reworded, Blender: "Print a message when the terminal initializes"
+msgid "Console Banner\nPrint a message when the terminal initializes"
+msgstr "Mostra un messaggio quando il terminale viene inizializzato"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr "Imposta il linguaggio corrente per questa console"
+
+# BFA - reworded, Blender: "Edit image in an external application"
+msgid "Image Edit Externally\nEdit image in an external application"
+msgstr "Modifica l'immagine in un'applicazione esterna"
+
+# BFA - reworded, Blender: "Project edited image back onto the object"
+msgid "Project Apply\nProject edited image back onto the object"
+msgstr "Proietta di nuovo l'immagine modificata sull'oggetto"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "Riproduce fotogrammi e filmati renderizzati con un programma esterno"
+
+# BFA - reworded, Blender: "Deinterlace all selected movie sources"
+msgid "Deinterlace Movies\nDeinterlace all selected movie sources"
+msgstr "Deinterlaccia tutte le sorgenti di filmato selezionate"
+
+# BFA - reworded, Blender: "Follow UVs from active quads along continuous face loops"
+msgid "Follow Active Quads\nFollow UVs from active quads along continuous face loops"
+msgstr "Deriva le UV dalle quads attive lungo i face loops continui"
+
+# BFA - reworded, Blender: "Make channels grouped under this channel visible"
+msgid "Expand\nMake channels grouped under this channel visible"
+msgstr "Rende visibili i canali raggruppati sotto questo canale"
+
+# BFA - reworded, Blender: "Does F-Curve contribute to result"
+msgid "Mute Channel\nDoes F-Curve contribute to result"
+msgstr "Dà il contributo della Curva-Funz. al risultato"
+
+# BFA - reworded, Blender: "Temporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgid "Mute\nTemporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgstr "Disabilita temporaneamente la valutazione della pila NLA (cioè è valutata solo l'azione attiva)"
+
+# BFA - reworded, Blender: "Do channels contribute to result (toggle channel muting)"
+msgid "Mute Channel\nDo channels contribute to result (toggle channel muting)"
+msgstr "Dà il contributo dei canali al risultato (alterna abilitazione canale)"
+
+# BFA - reworded, Blender: "Display action without any time remapping (when unpinned)"
+msgid "Pin\nDisplay action without any time remapping (when unpinned)"
+msgstr "Mostra l'azione senza nessuna rimappatura tempo (quando disappuntato)"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "Unisce gli oggetti selezionati all'oggetto attivo"
+
+# BFA - reworded, Blender: "Set easing type for the F-Curve segments starting from the selected keyframes"
+msgid "Easing Mode\nSet easing type for the F-Curve segments starting from the selected keyframes"
+msgstr "Imposta il metodo di raccordo dei segmenti di Curva-F iniziando dai keyframes selezionati"
+
+# BFA - reworded, Blender: "Set type of keyframe for the selected keyframes"
+msgid "Keyframe Type\nSet type of keyframe for the selected keyframes"
+msgstr "Imposta il tipo di keyframes per i keyframes selezionati"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set 2D cursor location"
+msgid "Set 2D cursor location\nHotkey only Tool. Please use the hotkey in the 2D View"
+msgstr "Imposta la posizione del cursore 2D\nStrumento solo da tasto rapido. Usa il tasto rapido nella Vista 2D"
+
+# BFA - reworded, Blender: "Hide unselected rather than selected curves"
+msgid "Unselected\nHide unselected rather than selected curves"
+msgstr "Nasconde le curve non selezionate anziché le selezionate"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set the location of the 3D cursor"
+msgid "Set the location of the 3D cursor\nHotkey Only Tool. Please use the hotkey in the 3D View"
+msgstr "Imposta la posizione del cursore 3D\nStrumento solo da tasto rapido. Usa il tasto rapido nella Vista 3D"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set 2D cursor location"
+msgid "Set 2D cursor location\nHotkey Only Tool. Please use the hotkey in the 2D View"
+msgstr "Imposta la posizione del cursore 2D\nStrumento solo da tasto rapido. Usa il tasto rapido nella Vista 2D"
+
+# BFA - reworded, Blender: "Color strength for new strokes (affect alpha factor of color)"
+msgid "Color strength for new strokes (affect alpha factor of color)\nHotkey in the default keymap: C"
+msgstr "Intensità del colore per i nuovi tratti (influisce sul fattore alpha del colore)"
+
+# BFA - reworded, Blender: "Vertex weight when brush is applied"
+msgid "Vertex weight when brush is applied\nHotkey in the default keymap: V"
+msgstr "Peso vertici quando viene applicato il pennello"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "Quanto è forte l'effetto del pennello quando viene applicato"
+
+# BFA - reworded, Blender: "Weight to assign in vertex groups"
+msgid "Weight to assign in vertex groups\nHotkey in default keymap: V"
+msgstr "Peso da assegnare ai gruppi di vertici"
+
+# BFA - reworded, Blender: "Maximum edge length for dynamic topology sculpting (in pixels)"
+msgid "Maximum edge length for dynamic topology sculpting (in pixels)\nHotkey in the default keymap: S"
+msgstr "Massima lunghezza dello spigolo per la scultura dinamica (in pixel)"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "Raggio del Pennello in pixels"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "Intensità Pennello"
+
+# BFA - reworded, Blender: "Display faces over the image"
+msgid "Display faces over the image\nDoes not work when Display Stretch is active"
+msgstr "Visualizza le facce sopra l'immagine"
+
+# BFA - reworded, Blender: "Number of subdivisions between grid lines"
+msgid "Number of subdivisions between grid lines\nJust active with a Unit System of None"
+msgstr "Numero di suddivisioni tra le linee della griglia"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Extrude region together along the average normal"
+msgid "Extrude Region\nExtrude region together along the average normal\nHotkey Only Tool! Please use the hotkey to use this tool"
+msgstr "Estrudi Regione\nEstrude la regione insieme lungo la normale media\nStrumento solo da tasto rapido! Usa il tasto rapido per usare questo strumento"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Select face loop under the cursor"
+msgid "Select face loop under the cursor\nMouse Operator, please use the mouse"
+msgstr "Seleziona il loop di facce sotto il cursore\nOperatore del mouse, usa il mouse"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Affect only vertices connected to the active vertex under the brush"
+msgid "Affect only vertices connected to the active vertex under the brush \nGlobal Auto Masking from Header will override brush settings"
+msgstr "Influenza solo i vertici collegati al vertice attivo sotto il pennello\nIl Mascheramento Automatico Globale dall'Intestazione sovrascriverà le impostazioni del pennello"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Do not affect vertices on peaks, based on the surface curvature"
+msgid "Do not affect vertices on peaks, based on the surface curvature \nGlobal Auto Masking from Header will override brush settings"
+msgstr "Non influenzare i vertici sui picchi, in base alla curvatura della superficie\nIl Mascheramento Automatico Globale dall'Intestazione sovrascriverà le impostazioni del pennello"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Do not affect vertices within crevices, based on the surface curvature"
+msgid "Do not affect vertices within crevices, based on the surface curvature \nGlobal Auto Masking from Header will override brush settings"
+msgstr "Non influenzare i vertici nelle fessure, in base alla curvatura della superficie\nIl Mascheramento Automatico Globale dall'Intestazione sovrascriverà le impostazioni del pennello"
+
+# BFA - machine translated, please review
+msgid "Remove \nShift + Click to set users to zero, data will then not be saved\nTo delete the file completely make sure it has no Fake User assigned\nThen either restart Bforartists, or Purge the file"
+msgstr "Rimuovi\nShift + clic per impostare gli utilizzatori a zero, i dati non verranno poi salvati\nPer eliminare completamente il file assicurati che non abbia un utilizzatore fittizio assegnato\nPoi riavvia Bforartists oppure ripulisci il file"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "Ripulisci"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Stacca pannello"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Stacca pila"
+
+# BFA - machine translated, please review
+msgid "Show the key maps that are in no other entry of the tree"
+msgstr "Mostra le mappe tasti che non sono in nessun'altra voce dell'albero"
+
+# BFA - machine translated, please review
+msgid "Not used by any tool"
+msgstr "Non usato da nessuno strumento"

@@ -586,18 +586,17 @@ static char *font_select_to_buffer(Object *obedit)
 static wmOperatorStatus paste_from_file(bContext *C, ReportList *reports, const char *filepath)
 {
   Object *obedit = CTX_data_edit_object(C);
-  char *strp;
-  size_t filelen;
   wmOperatorStatus retval;
 
-  strp = BLI_file_read_text_as_mem(filepath, 1, &filelen);
-  if (strp == nullptr) {
+  std::optional<Vector<char>> buffer = BLI_file_read_text_as_mem(filepath, 1);
+  if (!buffer) {
     BKE_reportf(reports, RPT_ERROR, "Failed to open file '%s'", filepath);
     return OPERATOR_CANCELLED;
   }
-  strp[filelen] = 0;
+  const size_t filelen = buffer->size();
+  buffer->append('\0');
 
-  if (font_paste_utf8(C, strp, filelen)) {
+  if (font_paste_utf8(C, buffer->data(), filelen)) {
     text_update_edited(C, obedit, FO_EDIT);
     retval = OPERATOR_FINISHED;
   }
@@ -605,8 +604,6 @@ static wmOperatorStatus paste_from_file(bContext *C, ReportList *reports, const 
     BKE_reportf(reports, RPT_ERROR, "File too long %s", filepath);
     retval = OPERATOR_CANCELLED;
   }
-
-  MEM_delete(strp);
 
   return retval;
 }
@@ -686,7 +683,7 @@ static void text_insert_unicode_confirm(bContext *C, void *arg_block, void *arg_
   }
 
   uint val = strtoul(edit_string, nullptr, 16);
-  if (val > 31 && val < 0x10FFFF) {
+  if (val > 31 && BLI_str_utf32_char_is_valid(val)) {
     Object *obedit = CTX_data_edit_object(C);
     if (obedit) {
       const char32_t utf32[2] = {val, 0};

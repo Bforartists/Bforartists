@@ -2241,8 +2241,8 @@ NODE_DEFINE(MetallicBsdfNode)
 
   static NodeEnum distribution_enum;
   distribution_enum.insert("beckmann", CLOSURE_BSDF_MICROFACET_BECKMANN_ID);
-  distribution_enum.insert("ggx", CLOSURE_BSDF_MICROFACET_GGX_ID);
-  distribution_enum.insert("multi_ggx", CLOSURE_BSDF_MICROFACET_MULTI_GGX_ID);
+  distribution_enum.insert("single_ggx", CLOSURE_BSDF_MICROFACET_GGX_ID);
+  distribution_enum.insert("ggx", CLOSURE_BSDF_MICROFACET_MULTI_GGX_ID);
   SOCKET_ENUM(
       distribution, "Distribution", distribution_enum, CLOSURE_BSDF_MICROFACET_MULTI_GGX_ID);
 
@@ -2345,9 +2345,9 @@ NODE_DEFINE(GlossyBsdfNode)
 
   static NodeEnum distribution_enum;
   distribution_enum.insert("beckmann", CLOSURE_BSDF_MICROFACET_BECKMANN_ID);
-  distribution_enum.insert("ggx", CLOSURE_BSDF_MICROFACET_GGX_ID);
+  distribution_enum.insert("single_ggx", CLOSURE_BSDF_MICROFACET_GGX_ID);
   distribution_enum.insert("ashikhmin_shirley", CLOSURE_BSDF_ASHIKHMIN_SHIRLEY_ID);
-  distribution_enum.insert("multi_ggx", CLOSURE_BSDF_MICROFACET_MULTI_GGX_ID);
+  distribution_enum.insert("ggx", CLOSURE_BSDF_MICROFACET_MULTI_GGX_ID);
   SOCKET_ENUM(distribution, "Distribution", distribution_enum, CLOSURE_BSDF_MICROFACET_GGX_ID);
 
   SOCKET_IN_VECTOR(tangent, "Tangent", zero_float3(), SocketType::LINK_TANGENT);
@@ -2428,8 +2428,8 @@ NODE_DEFINE(GlassBsdfNode)
 
   static NodeEnum distribution_enum;
   distribution_enum.insert("beckmann", CLOSURE_BSDF_MICROFACET_BECKMANN_GLASS_ID);
-  distribution_enum.insert("ggx", CLOSURE_BSDF_MICROFACET_GGX_GLASS_ID);
-  distribution_enum.insert("multi_ggx", CLOSURE_BSDF_MICROFACET_MULTI_GGX_GLASS_ID);
+  distribution_enum.insert("single_ggx", CLOSURE_BSDF_MICROFACET_GGX_GLASS_ID);
+  distribution_enum.insert("ggx", CLOSURE_BSDF_MICROFACET_MULTI_GGX_GLASS_ID);
   SOCKET_ENUM(
       distribution, "Distribution", distribution_enum, CLOSURE_BSDF_MICROFACET_GGX_GLASS_ID);
 
@@ -2513,7 +2513,7 @@ NODE_DEFINE(RefractionBsdfNode)
 
   static NodeEnum distribution_enum;
   distribution_enum.insert("beckmann", CLOSURE_BSDF_MICROFACET_BECKMANN_REFRACTION_ID);
-  distribution_enum.insert("ggx", CLOSURE_BSDF_MICROFACET_GGX_REFRACTION_ID);
+  distribution_enum.insert("single_ggx", CLOSURE_BSDF_MICROFACET_GGX_REFRACTION_ID);
   SOCKET_ENUM(
       distribution, "Distribution", distribution_enum, CLOSURE_BSDF_MICROFACET_GGX_REFRACTION_ID);
 
@@ -2930,8 +2930,14 @@ void OpenPBRBsdfNode::simplify_settings(Scene * /* scene */)
     disconnect_unused_input("Subsurface Radius Scale");
   }
   else if (!has_surface_bssrdf()) {
-    disconnect_unused_input("Subsurface Weight");
-    disconnect_unused_input("Subsurface Color");
+    /* The has_surface_bssrdf function checks for the subsurface weight, radius and scale to be all
+     * greater zero. When radius or scale are zero and weight is greater zero the BSSRDF closure,
+     * inernally, becomes a diffuse one. Therefore, we still need the sursurface weight and color.
+     */
+    if (!is_possibly_nonzero("Subsurface Weight")) {
+      disconnect_unused_input("Subsurface Weight");
+      disconnect_unused_input("Subsurface Color");
+    }
     disconnect_unused_input("Subsurface Radius");
     disconnect_unused_input("Subsurface Radius Scale");
     disconnect_unused_input("Subsurface Scatter Anisotropy");
@@ -3178,8 +3184,8 @@ NODE_DEFINE(PrincipledBsdfNode)
   NodeType *type = NodeType::add("principled_bsdf", create, NodeType::SHADER);
 
   static NodeEnum distribution_enum;
-  distribution_enum.insert("ggx", CLOSURE_BSDF_MICROFACET_GGX_GLASS_ID);
-  distribution_enum.insert("multi_ggx", CLOSURE_BSDF_MICROFACET_MULTI_GGX_GLASS_ID);
+  distribution_enum.insert("single_ggx", CLOSURE_BSDF_MICROFACET_GGX_GLASS_ID);
+  distribution_enum.insert("ggx", CLOSURE_BSDF_MICROFACET_MULTI_GGX_GLASS_ID);
   SOCKET_ENUM(
       distribution, "Distribution", distribution_enum, CLOSURE_BSDF_MICROFACET_MULTI_GGX_GLASS_ID);
 
@@ -6102,7 +6108,7 @@ bool MixNode::is_linear_operation()
     default:
       return false;
   }
-  return use_clamp == false && input("Factor")->link == nullptr;
+  return use_clamp == false && input("Fac")->link == nullptr;
 }
 
 /* Mix Color */

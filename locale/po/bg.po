@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2025-07-23 15:34+0000\n"
 "Last-Translator: Just Adam <adam.abbas2009@gmail.com>\n"
 "Language-Team: Bulgarian <https://translate.blender.org/projects/blender-ui/ui/bg/>\n"
@@ -1143,10 +1143,6 @@ msgid "ID Type"
 msgstr "ID тип"
 
 
-msgid "Merge"
-msgstr "Слей"
-
-
 msgid "Import"
 msgstr "Внеси"
 
@@ -1177,6 +1173,10 @@ msgstr "Куки"
 
 msgid "In-Betweens"
 msgstr "Междинни Кадри"
+
+
+msgid "Merge"
+msgstr "Слей"
 
 
 msgid "Cache"
@@ -2228,16 +2228,16 @@ msgid "Chroma Vectorscope"
 msgstr "Цветен Векторскоп"
 
 
+msgid "Release"
+msgstr "Освобождаване"
+
+
 msgid "Stencil"
 msgstr "Шаблон"
 
 
 msgid "Animated"
 msgstr "Анимирани"
-
-
-msgid "Release"
-msgstr "Освобождаване"
 
 
 msgid "Cancel"

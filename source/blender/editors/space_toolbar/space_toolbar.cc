@@ -54,7 +54,8 @@ static SpaceLink *toolbar_create(const ScrArea * /*area*/, const Scene * /*scene
 
 static SpaceLink *toolbar_duplicate(SpaceLink *sl)
 {
-  SpaceToolbar *stoolbarn = static_cast<SpaceToolbar *>(MEM_dupalloc_void(sl));
+  /* BFA - typed duplication, upstream 198e55627d5d removed MEM_dupalloc_void */
+  SpaceToolbar *stoolbarn = MEM_dupalloc(reinterpret_cast<SpaceToolbar *>(sl));
 
   /* clear or remove stuff from old */
 

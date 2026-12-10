@@ -1,18 +1,18 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
-"PO-Revision-Date: 2025-07-23 14:56+0000\n"
-"Last-Translator: Anonymous <noreply@weblate.org>\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
+"PO-Revision-Date: 2026-11-26 23:21+0000\n"
+"Last-Translator: Domspodar <domjotebit@gmail.com>\n"
 "Language-Team: Serbian (Latin script) <https://translate.blender.org/projects/blender-ui/ui/sr_Latn/>\n"
 "Language: sr@latin\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<10 || n%100>=20) ? 1 : 2;\n"
-"X-Generator: Weblate 5.12.1"
+"X-Generator: Weblate 2026.6.1"
 
 
 msgid "Valid"
@@ -8471,32 +8471,12 @@ msgid "Material slot name"
 msgstr "Naziv slota materijala"
 
 
-msgid "Merge"
-msgstr "Sjedini"
-
-
-msgid "Import"
-msgstr "Uvoz"
-
-
-msgid "Show/Hide"
-msgstr "Prikaži/sakrij"
-
-
-msgid "Special Characters"
-msgstr "Specijalni znaci"
-
-
 msgid "Metaball"
 msgstr "Meta lopta"
 
 
-msgid "Math"
-msgstr "Matematika"
-
-
-msgid "UV"
-msgstr "UV"
+msgid "Show/Hide"
+msgstr "Prikaži/sakrij"
 
 
 msgid "Names"
@@ -8507,16 +8487,24 @@ msgid "Bone Roll"
 msgstr "Rolna kostiju"
 
 
+msgid "Import"
+msgstr "Uvoz"
+
+
 msgid "Stroke"
 msgstr "Potez"
 
 
+msgid "Math"
+msgstr "Matematika"
+
+
+msgid "UV"
+msgstr "UV"
+
+
 msgid "Snap"
 msgstr "Lepljenje"
-
-
-msgid "Linked"
-msgstr "Povezano"
 
 
 msgid "Mirror"
@@ -8539,12 +8527,16 @@ msgid "Align View"
 msgstr "Poravnaj pogled"
 
 
-msgid "Keying"
-msgstr "Zbirka tastera"
-
-
 msgid "Select Linked"
 msgstr "Izaberi povezano"
+
+
+msgid "Linked"
+msgstr "Povezano"
+
+
+msgid "Keying"
+msgstr "Zbirka tastera"
 
 
 msgid "Tracking"
@@ -8605,6 +8597,14 @@ msgstr "Onemogući opcije kostiju"
 
 msgid "Mesh Select Mode"
 msgstr "Mod izbora mreže"
+
+
+msgid "Merge"
+msgstr "Sjedini"
+
+
+msgid "Special Characters"
+msgstr "Specijalni znaci"
 
 
 msgid "Basic"
@@ -16396,6 +16396,10 @@ msgid "Set Action"
 msgstr "Nova akcija"
 
 
+msgid "Rename"
+msgstr "Preimenuj"
+
+
 msgctxt "Operator"
 msgid "Expand/Collapse All"
 msgstr "Proširi/skupi sve"
@@ -16424,10 +16428,6 @@ msgstr "Dodaj lažnog korisnika"
 
 msgid "Clear Fake User"
 msgstr "Obriši lažnog korisnika"
-
-
-msgid "Rename"
-msgstr "Preimenuj"
 
 
 msgid "Reload"
@@ -21472,6 +21472,10 @@ msgid "Curves"
 msgstr "Krive"
 
 
+msgid "Release"
+msgstr "Otpuštanje"
+
+
 msgid "Adaptation"
 msgstr "Adaptacija"
 
@@ -22246,10 +22250,6 @@ msgstr "Koristi maglu"
 
 msgid "Press"
 msgstr "Pritisak"
-
-
-msgid "Release"
-msgstr "Otpuštanje"
 
 
 msgid "Operator Properties"
@@ -24309,6 +24309,10 @@ msgid "No active mesh object"
 msgstr "Bez aktivnog meš objekta"
 
 
+msgid "No frames to bake"
+msgstr "Bez kadrova za pečenje"
+
+
 msgid "Object (Keep Transform)"
 msgstr "Objekat (zadrži transformaciju)"
 
@@ -24319,10 +24323,6 @@ msgstr "Bez aktivne kosti"
 
 msgid "Vertex group is locked"
 msgstr "Grupa temena je zaključana"
-
-
-msgid "No frames to bake"
-msgstr "Bez kadrova za pečenje"
 
 
 msgid "Acrylic"
@@ -25261,6 +25261,9 @@ msgid "Import-Export"
 msgstr "Uvoz-izvoz"
 
 
+msgid "Replace Length"
+msgstr "Zameni dužinu"
+
 # BFA - Bforartists strings Blender has no entry for (#5701). Keep this section at the end
 # BFA - of the file; on a merge conflict here keep both sides, Blender's entries first.
 
@@ -25364,3 +25367,23 @@ msgstr "Bforartists-ov pregled datoteka"
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "Prikaži ili sakrij oblasti uređivača (alatna traka, bočna traka, kanali)"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr "Postavlja podrazumevani jezik konzole"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "Reprodukuje renderovane kadrove/filmove pomoću spoljašnjeg programa za njihovo puštanje."
+
+# BFA - reworded, Blender: "Deinterlace all selected movie sources"
+msgid "Deinterlace Movies\nDeinterlace all selected movie sources"
+msgstr "Rasplati sve izabrane filmove"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "Spoj izabrane objekte u aktivan objekat"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "Poluprečnik četkice u piksele"

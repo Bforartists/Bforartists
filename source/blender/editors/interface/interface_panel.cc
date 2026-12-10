@@ -1228,17 +1228,28 @@ void draw_layout_panels_backdrop(const ARegion *region,
                                  const Panel *panel,
                                  const float radius,
                                  float subpanel_backcolor[4],
-                                 const float inset) /* BFA - Tear-Off Menu/Panel */
+                                 const float inset,      /* BFA - Tear-Off Menu/Panel */
+                                 const TearOffPass pass) /* BFA - Tear-Off Menu/Panel */
 {
   /* Draw backdrops for layout panels. */
   const float aspect = block_is_popup_any(panel->runtime->block) ? panel->runtime->block->aspect :
                                                                    1.0f;
 
-  for (const LayoutPanelBody &body : panel->runtime->layout_panels.bodies) {
+  for (const int body_index : panel->runtime->layout_panels.bodies.index_range()) {
+    const LayoutPanelBody &body = panel->runtime->layout_panels.bodies[body_index];
+    /* BFA - Tear-Off Menu/Panel: the body of an entry of a stack is the body of a panel, not of a
+     * sub-panel, and has the color of the box. The held entry is drawn in a pass of its own. */
+    if (tear_off_stack_body_is_entry(panel->runtime->block, body) ||
+        !tear_off_stack_body_in_pass(panel->runtime->block, body_index, pass))
+    {
+      continue;
+    }
 
     rctf panel_blockspace = panel->runtime->block->rect;
     panel_blockspace.ymax = panel->runtime->block->rect.ymax + body.end_y;
     panel_blockspace.ymin = panel->runtime->block->rect.ymax + body.start_y;
+    /* BFA - Tear-Off Menu/Panel: a sub-panel of an entry has the extent of a region's. */
+    tear_off_stack_body_backdrop_trim(panel->runtime->block, body, &panel_blockspace);
 
     if (panel_blockspace.ymax <= panel->runtime->block->rect.ymin) {
       /* Layout panels no longer fits in block rectangle, stop drawing backdrops. */
@@ -1528,8 +1539,7 @@ void panel_category_tabs_draw_all(const bContext *C,
   View2D *v2d = &region->v2d;
   const uiStyle *style = style_get();
   const uiFontStyle *fstyle = &style->widget;
-  fontstyle_set(fstyle);
-  const int fontid = fstyle->uifont_id;
+  BLFStyle blf_style = fontstyle_blf(fstyle);
   const float aspect = BLI_rctf_size_y(&region->v2d.cur) /
                        (BLI_rcti_size_y(&region->v2d.mask) + 1);
   const float zoom = 1.0f / aspect;
@@ -1621,7 +1631,7 @@ void panel_category_tabs_draw_all(const bContext *C,
   }
   float fstyle_points = fstyle->points;
   fontscale(&fstyle_points, aspect);
-  BLF_size(fontid, fstyle_points * UI_SCALE_FAC);
+  blf_style.size = fstyle_points * UI_SCALE_FAC;
 
   PointerRNA ptr = RNA_pointer_create_discrete(
       reinterpret_cast<ID *>(CTX_wm_screen(C)), RNA_Region, region);
@@ -1630,8 +1640,8 @@ void panel_category_tabs_draw_all(const bContext *C,
     Button *button = nullptr;
     const char *category_id = pc_dyn.idname;
     const char *category_id_draw = IFACE_(category_id);
-    const int category_width = round_fl_to_int(
-        compact ? 0 : BLF_width(fontid, category_id_draw, BLF_DRAW_STR_DUMMY_MAX));
+    const int category_width = round_fl_to_int(compact ? 0 :
+                                                         BLF_width(blf_style, category_id_draw));
 
     const int h = compact ? w + align_pad : category_width + tab_v_pad_text * 2;
 
@@ -1642,7 +1652,7 @@ void panel_category_tabs_draw_all(const bContext *C,
     else {
       std::string title = category_id_draw;
       if (compact) {
-        size_t category_draw_len = BLF_DRAW_STR_DUMMY_MAX;
+        const size_t category_draw_len = strlen(category_id_draw);
 
         int char_offset1 = BLI_str_utf8_offset_from_index(category_id_draw, category_draw_len, 1);
         if (char_offset1 > 2) {
@@ -2463,24 +2473,29 @@ static void handle_panel_header(const bContext *C,
   }
 }
 
-/* BFA - Tear-Off Menu/Panel */
-bool panel_can_be_torn_off(const ARegion *region, const Panel *panel)
+/* BFA - Tear-Off Menu/Panel: what a tear-off of this panel shows. A panel that needs data of its
+ * own, an entry of a stack (a modifier, a constraint, ...) or one of its sub-panels, can't tear
+ * off alone, but the stack as a whole can, see #instanced_stack_holder_stamp. */
+const char *panel_tear_off_idname_get(const ARegion *region, const Panel *panel)
 {
   if (!tear_off_enabled() || panel == nullptr || panel->type == nullptr) {
-    return false;
+    return nullptr;
   }
   /* The redo panel shows the last operator and can't outlive it. */
   if (region->alignment == RGN_ALIGN_FLOAT) {
-    return false;
+    return nullptr;
   }
   /* Instanced panels need per-instance data. Their subpanels don't carry the flag, see
    * #modifier_subpanel_register, so check the whole chain and the data itself. */
+  bool needs_data = panel->runtime->custom_data_ptr != nullptr;
   for (const PanelType *pt = panel->type; pt; pt = pt->parent) {
-    if (pt->flag & PANEL_TYPE_INSTANCED) {
-      return false;
-    }
+    needs_data |= (pt->flag & PANEL_TYPE_INSTANCED) != 0;
   }
-  return panel->runtime->custom_data_ptr == nullptr;
+  if (!needs_data) {
+    return panel->type->idname;
+  }
+  const std::string &holder_idname = panel->runtime->tear_off_holder_idname;
+  return holder_idname.empty() ? nullptr : holder_idname.c_str();
 }
 
 /* BFA - Tear-Off Menu/Panel: Shift+press on a header waits, because it can still become a click
@@ -2489,6 +2504,8 @@ struct PanelTearOffGesture {
   /** Null once the region has exited, see #panel_tear_off_gesture_region_exit. */
   ARegion *region;
   Panel *panel;
+  /** What to tear off: the panel's own type, or the holder of the stack it belongs to. */
+  char idname[MAX_NAME];
   int press_xy[2];
   /** Panel space, for replaying the click. */
   int press_mx;
@@ -2561,10 +2578,12 @@ static int panel_tear_off_gesture_handler(bContext *C, const wmEvent *event, voi
     if (abs(event->xy[0] - gesture->press_xy[0]) > gesture->drag_threshold ||
         abs(event->xy[1] - gesture->press_xy[1]) > gesture->drag_threshold)
     {
-      const PanelType *pt = block->panel->type;
+      /* Copied, the gesture is freed by the end. */
+      char idname[MAX_NAME];
+      STRNCPY(idname, gesture->idname);
       panel_tear_off_gesture_end(C, gesture);
       PointerRNA props = WM_operator_properties_create("WM_OT_panel_tear_off");
-      RNA_string_set(&props, "panel_idname", pt->idname);
+      RNA_string_set(&props, "panel_idname", idname);
       RNA_boolean_set(&props, "from_region_panel", true);
       RNA_boolean_set(&props, "use_grab", true);
       WM_operator_name_call(
@@ -2609,12 +2628,14 @@ static void panel_tear_off_gesture_begin(bContext *C,
                                          const wmEvent *event,
                                          ARegion *region,
                                          Panel *panel,
+                                         const char *idname,
                                          const int mx)
 {
   wmWindow *win = CTX_wm_window(C);
   PanelTearOffGesture *gesture = MEM_new<PanelTearOffGesture>(__func__);
   gesture->region = region;
   gesture->panel = panel;
+  STRNCPY(gesture->idname, idname);
   copy_v2_v2_int(gesture->press_xy, event->xy);
   gesture->press_mx = mx;
   /* Not #WM_event_drag_threshold. A queued press still has the previous press in prev_press_type,
@@ -2986,10 +3007,14 @@ int handler_panel_region(bContext *C,
         /* BFA - Tear-Off Menu/Panel: exactly Shift, so Ctrl+Shift+click keeps its meaning. A
          * double-click counts as a press, or a fast second Shift+click would pin immediately and
          * the two clicks would no longer behave alike. */
-        if (event->type == LEFTMOUSE && ELEM(event->val, KM_PRESS, KM_DBL_CLICK) &&
-            event->modifier == KM_SHIFT && panel_can_be_torn_off(region, panel))
-        {
-          panel_tear_off_gesture_begin(C, event, region, panel, mx);
+        /* BFA - Tear-Off Menu/Panel: the idname, so an entry of a stack tears off its holder. */
+        const char *tear_off_idname = (event->type == LEFTMOUSE &&
+                                       ELEM(event->val, KM_PRESS, KM_DBL_CLICK) &&
+                                       event->modifier == KM_SHIFT) ?
+                                          panel_tear_off_idname_get(region, panel) :
+                                          nullptr;
+        if (tear_off_idname) {
+          panel_tear_off_gesture_begin(C, event, region, panel, tear_off_idname, mx);
         }
         else {
           handle_panel_header(

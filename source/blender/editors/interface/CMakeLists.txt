@@ -56,6 +56,7 @@ set(SRC
   regions/interface_region_popup.cc
   regions/interface_region_search.cc
   regions/interface_region_tear_off_enum.cc
+  regions/interface_region_tear_off_stack.cc
   regions/interface_region_tear_off_store.cc
   regions/interface_region_tooltip.cc
   regions/interface_regions.cc
@@ -78,6 +79,7 @@ set(SRC
   templates/interface_template_grease_pencil_layer_tree.cc
   templates/interface_template_icon.cc
   templates/interface_template_id.cc
+  templates/interface_template_instanced_stack.cc
   templates/interface_template_keymap.cc
   templates/interface_template_layers.cc
   templates/interface_template_light_linking.cc

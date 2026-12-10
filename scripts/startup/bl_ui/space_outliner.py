@@ -407,11 +407,15 @@ class OUTLINER_MT_collection(Menu):
 
         space = context.space_data
 
-        layout.operator("outliner.collection_new", text="New", icon='COLLECTION_NEW', text_ctxt=i18n_contexts.id_collection)
+        # BFA - nested is set explicitly: Blender changed the default to True (week 49), our "New"
+        # entries create the collection in the scene collection, only the "Nested" ones nest.
+        layout.operator("outliner.collection_new", text="New", icon='COLLECTION_NEW', text_ctxt=i18n_contexts.id_collection).nested = False
         layout.operator("outliner.collection_new", text="New Nested", icon='COLLECTION_NEW', text_ctxt=i18n_contexts.id_collection).nested = True
         # BFA - move_selected: new collection that also receives the selected Outliner objects.
         # No "Collection" in the labels, the menu title already says it.
-        layout.operator("outliner.collection_new", text="New from Selection", icon='COLLECTION_NEW_SELECTED').move_selected = True
+        props = layout.operator("outliner.collection_new", text="New from Selection", icon='COLLECTION_NEW_SELECTED')
+        props.nested = False  # BFA - not nested, Blender's default is True now
+        props.move_selected = True
         props = layout.operator("outliner.collection_new", text="New Nested from Selection", icon='COLLECTION_NEW_SELECTED')
         props.nested = True
         props.move_selected = True
@@ -472,17 +476,21 @@ class OUTLINER_MT_collection_new(Menu):
     def draw_without_context_menu(_context, layout):
         layout.operator("outliner.collection_new", text="New Collection", icon = "GROUP").nested = False
         # BFA - move_selected: new collection that also receives the selected Outliner objects
-        layout.operator("outliner.collection_new", text="New Collection from Selection", icon='COLLECTION_NEW_SELECTED').move_selected = True
+        props = layout.operator("outliner.collection_new", text="New Collection from Selection", icon='COLLECTION_NEW_SELECTED')
+        props.nested = False  # BFA - not nested, Blender's default is True now
+        props.move_selected = True
         layout.operator("outliner.id_paste", text="Paste Data-Blocks", icon='PASTEDOWN')
 
     def draw(self, context):
         layout = self.layout
 		# BFA - exposed hidden operators
         layout.operator("outliner.collection_new", text="New Nested", icon='COLLECTION_NEW').nested = True
-        layout.operator("outliner.collection_new", text="New", icon='COLLECTION_NEW')
+        layout.operator("outliner.collection_new", text="New", icon='COLLECTION_NEW').nested = False  # BFA - not nested, Blender's default is True now
         # BFA - move_selected: new collection that also receives the selected Outliner objects.
         # No "Collection" in the labels, the menu title already says it.
-        layout.operator("outliner.collection_new", text="New from Selection", icon='COLLECTION_NEW_SELECTED').move_selected = True
+        props = layout.operator("outliner.collection_new", text="New from Selection", icon='COLLECTION_NEW_SELECTED')
+        props.nested = False  # BFA - not nested, Blender's default is True now
+        props.move_selected = True
         props = layout.operator("outliner.collection_new", text="New Nested from Selection", icon='COLLECTION_NEW_SELECTED')
         props.nested = True
         props.move_selected = True

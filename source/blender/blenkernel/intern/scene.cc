@@ -111,6 +111,7 @@
 
 #include "IMB_colormanagement.hh"
 #include "IMB_imbuf.hh"
+#include "IMB_imbuf_types.hh"
 
 #include "DRW_engine.hh"
 
@@ -869,11 +870,20 @@ static bool strip_foreach_member_id_cb(Strip *strip, void *user_data)
 static void scene_foreach_embedded_id(ID *id, IDTypeForeachEmbeddedIDFunctionCallback fn)
 {
   Scene *scene = id_cast<Scene *>(id);
+
   /* Only used in files. When there is a compositing node group, the node tree was written for
-   * forward compatibility only and is ignored, see #scene_blend_read_data. */
-  if (scene->compositing_node_group == nullptr) {
-    fn(reinterpret_cast<ID **>(&scene->nodetree), ID_NT, "node_tree");
-  }
+   * forward compatibility only and is ignored, see #scene_blend_read_data. Pass a null slot
+   * pointer then, to keep the same slots for all scenes.
+   *
+   * Within readfile context, the only case when this pointer should be processed is for versioning
+   * of older blendfiles, i.e. when there is a legacy embedded `nodetree`, but no modern
+   * `compositing_node_group`. */
+  const bool do_embedded_nodetree = (scene->compositing_node_group == nullptr &&
+                                     scene->nodetree != nullptr);
+  fn(do_embedded_nodetree ? reinterpret_cast<ID **>(&scene->nodetree) : nullptr,
+     ID_NT,
+     "node_tree");
+
   fn(reinterpret_cast<ID **>(&scene->master_collection), ID_GR, "collection");
 }
 
@@ -1399,9 +1409,13 @@ static void scene_blend_read_data(BlendDataReader *reader, ID *id)
   BLO_read_struct_list(reader, KeyingSet, &sce->keyingsets);
   BKE_keyingsets_blend_read_data(reader, &sce->keyingsets);
 
-  BLO_read_struct(reader, Base, &sce->basact);
+  BLO_read_struct_multi_users(reader, Base, &sce->basact);
 
   BLO_read_struct(reader, ToolSettings, &sce->toolsettings);
+  /* Tool settings are required, except in old files where versioning adds them. */
+  if (sce->toolsettings == nullptr && BLO_read_fileversion_get(reader) > 238) [[unlikely]] {
+    BLO_read_data_invalidate(reader, "Corrupt .blend file, missing scene tool settings");
+  }
   if (sce->toolsettings) {
     UnifiedPaintSettings *ups = &sce->toolsettings->unified_paint_settings;
 
@@ -1511,7 +1525,7 @@ static void scene_blend_read_data(BlendDataReader *reader, ID *id)
     BLO_read_struct_list(reader, MetaStack, &(ed->metastack));
 
     for (MetaStack &ms : ed->metastack) {
-      BLO_read_struct(reader, Strip, &ms.parent_strip);
+      BLO_read_struct_multi_users(reader, Strip, &ms.parent_strip);
 
       BLO_read_struct_no_us(reader, Strip, &ms.old_strip);
     }
@@ -1581,7 +1595,7 @@ static void scene_blend_read_data(BlendDataReader *reader, ID *id)
   BKE_curvemapping_blend_read(reader, &sce->r.mblur_shutter_curve);
 
   /* insert into global old-new map for reading without UI (link_global accesses it again) */
-  BLO_read_glob_list(reader, &sce->view_layers);
+  BLO_read_glob_list(reader, ViewLayer, &sce->view_layers);
   for (ViewLayer &view_layer : sce->view_layers) {
     BKE_view_layer_blend_read_data(reader, &view_layer);
   }
@@ -1677,6 +1691,7 @@ IDTypeInfo IDType_ID_SCE = {
     .init_data = scene_init_data,
     .copy_data = scene_copy_data,
     .free_data = scene_free_data,
+    .sanitize_data = nullptr,
     /* For now default `BKE_lib_id_make_local_generic()` should work, may need more work though to
      * support all possible corner cases. */
     .make_local = nullptr,
@@ -2819,7 +2834,7 @@ static void scene_graph_update_tagged(Depsgraph *depsgraph, Main *bmain, bool on
   /* Cannot limit this to the currently evaluated scene/view layer, as the depsgraph may have
    * dependencies on others, see e.g. #158225, which pulls in another scene. */
   /* TODO: If this becomes a performance issue, we'll likely have to find a way in the depsgraph
-   * itself to gather all 'known' scenes, and ensure that their viewlayers / collections
+   * itself to gather all 'known' scenes, and ensure that their view layers / collections
    * hierarchies are in sync. */
   BKE_main_view_layers_synced_ensure(bmain);
 
@@ -2901,7 +2916,7 @@ void BKE_scene_graph_update_for_newframe_ex(Depsgraph *depsgraph, const bool cle
   /* Cannot limit this to the currently evaluated scene/view layer, as the depsgraph may have
    * dependencies on others, see e.g. #158225, which pulls in another scene. */
   /* TODO: If this becomes a performance issue, we'll likely have to find a way in the depsgraph
-   * itself to gather all 'known' scenes, and ensure that their viewlayers / collections
+   * itself to gather all 'known' scenes, and ensure that their view layers / collections
    * hierarchies are in sync. */
   BKE_main_view_layers_synced_ensure(bmain);
 
@@ -3523,6 +3538,13 @@ void BKE_scene_ppm_get(const RenderData *rd, double r_ppm[2])
 
   r_ppm[0] = (ppm_factor / ppm_base) * xasp;
   r_ppm[1] = (ppm_factor / ppm_base) * yasp;
+}
+
+void BKE_scene_image_metadata_get(const RenderData *rd, ImBufMetadata *meta)
+{
+  BKE_scene_ppm_get(rd, meta->ppm);
+  meta->frs_sec = rd->frs_sec;
+  meta->frs_sec_base = rd->frs_sec_base;
 }
 
 /* Manipulation of depsgraph storage. */

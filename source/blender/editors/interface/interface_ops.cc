@@ -744,11 +744,15 @@ static wmOperatorStatus override_remove_button_exec(bContext *C, wmOperator *op)
   ID *id = ptr.owner_id;
   IDOverrideLibraryProperty *oprop = RNA_property_override_property_find(bmain, &ptr, prop, &id);
   BLI_assert(oprop != nullptr);
-  BLI_assert(id != nullptr && id->override_library != nullptr);
+  BLI_assert(id != nullptr && ID_IS_OVERRIDE_LIBRARY_REAL(id));
 
   /* The source (i.e. linked data) is required to restore values of deleted overrides. */
   PropertyRNA *src_prop;
-  PointerRNA id_refptr = RNA_id_pointer_create(id->override_library->reference);
+  /* Use the RNA subtype of the local ID (e.g. an overridden light type), so that subtype specific
+   * properties resolve. Similar logic as in #RNA_struct_override_matches and
+   * #RNA_struct_override_apply, see comments there for details. */
+  ID *reference_id = id->override_library->reference;
+  PointerRNA id_refptr{reference_id, RNA_id_pointer_create(id).type, reference_id};
   if (!RNA_path_resolve_property(&id_refptr, oprop->rna_path, &src, &src_prop)) {
     BLI_assert_msg(0, "Failed to create matching source (linked data) RNA pointer");
   }
@@ -2874,7 +2878,7 @@ static wmOperatorStatus uilist_start_filter_invoke(bContext *C,
   if (uilist_unhide_filter_options(list)) {
     ED_region_tag_redraw(region);
   }
-  ED_region_activate_rna_prop(C, region, list, "filter_name");
+  ED_region_activate_rna_prop(C, CTX_wm_area(C), region, list, "filter_name");
 
   return OPERATOR_FINISHED;
 }
@@ -3141,6 +3145,33 @@ static void UI_OT_view_item_rename(wmOperatorType *ot)
  *
  * \{ */
 
+/** Prefer the next selected item after \a clicked_item, otherwise the previous one. */
+static AbstractViewItem *find_selected_neighbor_view_item(const AbstractView &view,
+                                                          const AbstractViewItem &clicked_item)
+{
+  AbstractViewItem *prev_selected = nullptr;
+  AbstractViewItem *next_selected = nullptr;
+  bool found_clicked_item = false;
+
+  view.foreach_view_item([&](AbstractViewItem &item) {
+    if (!item.is_selected() || !item.is_filtered_visible()) {
+      return;
+    }
+    if (&item == &clicked_item) {
+      found_clicked_item = true;
+      return;
+    }
+    if (!found_clicked_item) {
+      prev_selected = &item;
+    }
+    else if (next_selected == nullptr) {
+      next_selected = &item;
+    }
+  });
+
+  return next_selected ? next_selected : prev_selected;
+}
+
 static wmOperatorStatus view_item_click_select(bContext &C,
                                                AbstractViewItem *clicked_item,
                                                const AbstractView &view,
@@ -3156,6 +3187,15 @@ static wmOperatorStatus view_item_click_select(bContext &C,
 
   if (clicked_item && already_selected && wait_to_deselect_others) {
     return OPERATOR_RUNNING_MODAL;
+  }
+
+  /* Ctrl-Click on the active item to deselect it and activate another selected item. */
+  if (extend && already_selected && clicked_item->is_active()) {
+    if (AbstractViewItem *next_item = find_selected_neighbor_view_item(view, *clicked_item)) {
+      clicked_item->set_selected(C, false);
+      next_item->activate(C);
+      return OPERATOR_FINISHED;
+    }
   }
 
   if (!extend) {
@@ -3564,7 +3604,7 @@ static wmOperatorStatus region_start_filter_exec(bContext *C, wmOperator * /*op*
   if (ui::panel_region_visible_width_ensure(region)) {
     WM_event_add_notifier(C, NC_SCREEN | NA_EDITED, nullptr);
   }
-  ED_region_activate_rna_prop(C, region, region, "search_filter");
+  ED_region_activate_rna_prop(C, CTX_wm_area(C), region, region, "search_filter");
   return OPERATOR_FINISHED;
 }
 

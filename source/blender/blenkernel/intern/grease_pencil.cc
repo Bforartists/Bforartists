@@ -185,7 +185,7 @@ static void grease_pencil_set_runtime_visibilities(ID &id_dst, GreasePencil &gre
  *
  * They can't be created anymore, but older versions could write them. Replace them with regular
  * frames using an empty drawing, instead of treating them as corrupt, since there could exist
- * valid blendfiles containing them.
+ * valid blend-files containing them.
  */
 static void grease_pencil_replace_end_frames_after_read(GreasePencil &grease_pencil)
 {
@@ -436,6 +436,7 @@ IDTypeInfo IDType_ID_GP = {
     .init_data = grease_pencil_init_data,
     .copy_data = grease_pencil_copy_data,
     .free_data = grease_pencil_free_data,
+    .sanitize_data = nullptr,
     .make_local = nullptr,
     .foreach_id = grease_pencil_foreach_id,
     .foreach_cache = nullptr,
@@ -4139,7 +4140,6 @@ std::optional<Bounds<float3>> GreasePencil::bounds_min_max(const int frame,
       bounds = bounds::merge(bounds, drawing_bounds);
       continue;
     }
-    curves.ensure_can_interpolate_to_evaluated();
     Array<float> radii_eval(curves.evaluated_points_num());
     curves.interpolate_to_evaluated(radius_span, radii_eval.as_mutable_span());
     const Bounds<float3> drawing_bounds = *bounds::min_max_with_radii(positions_world.as_span(),
@@ -5178,7 +5178,7 @@ static void read_layer_tree(GreasePencil &grease_pencil, BlendDataReader *reader
   }
   read_layer_tree_group(reader, grease_pencil.root_group_ptr, nullptr);
   /* Read active layer after the tree, so it is null if its node failed to read. */
-  BLO_read_struct(reader, GreasePencilLayerTreeNode, &grease_pencil.active_node);
+  BLO_read_struct_multi_users(reader, GreasePencilLayerTreeNode, &grease_pencil.active_node);
 
   grease_pencil.root_group_ptr->wrap().update_from_dna_read();
 }

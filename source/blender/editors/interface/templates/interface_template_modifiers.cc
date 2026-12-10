@@ -21,6 +21,7 @@
 
 #include "UI_interface.hh"
 #include "UI_interface_layout.hh"
+#include "interface_templates_intern.hh" /* BFA - Tear-Off Menu/Panel: instanced stacks. */
 
 namespace blender::ui {
 
@@ -30,8 +31,24 @@ static void modifier_panel_id(void *md_link, char *r_name)
   BKE_modifier_type_panel_id(md->type, r_name);
 }
 
-void template_modifiers(Layout * /*layout*/, bContext *C)
+void template_modifiers(Layout *layout, bContext *C)
 {
+  /* BFA - Tear-Off Menu/Panel: a tear-off draws the entries itself, the region's panels are the
+   * editor's. */
+  if (instanced_stack_is_inline(layout)) {
+    Object *ob = ed::object::context_active_object(C);
+    instanced_stack_draw_list<ModifierData>(
+        C,
+        layout,
+        ob ? &ob->modifiers : nullptr,
+        modifier_panel_id,
+        [&](ModifierData &md) { return RNA_pointer_create_id_subdata(ob->id, RNA_Modifier, &md); },
+        [](const ModifierData &md) {
+          return BKE_modifier_get_info(md.type)->panel_register != nullptr;
+        });
+    return;
+  }
+
   ARegion *region = CTX_wm_region(C);
 
   Object *ob = ed::object::context_active_object(C);
@@ -80,6 +97,8 @@ void template_modifiers(Layout * /*layout*/, bContext *C)
       panel = panel->next;
     }
   }
+  /* BFA - Tear-Off Menu/Panel: an entry's header tears off the stack, which is this panel. */
+  instanced_stack_holder_stamp(layout, region);
 }
 
 }  // namespace blender::ui

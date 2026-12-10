@@ -1,10 +1,10 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
-"PO-Revision-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
+"PO-Revision-Date: 2026-12-06 08:29+0000\n"
 "Last-Translator: Alexandr Fatih <radix83@rambler.ru>\n"
 "Language-Team: Russian <https://translate.blender.org/projects/blender-ui/ui/ru/>\n"
 "Language: ru\n"
@@ -12,7 +12,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%10==1 && n%100!=11 ? 0 : n%10>=2 && n%10<=4 && (n%100<12 || n%100>14) ? 1 : n%10==0 || (n%10>=5 && n%10<=9) || (n%100>=11 && n%100<=14)? 2 : 3);\n"
-"X-Generator: Weblate 2026.6.1"
+"X-Generator: Weblate 2026.12"
 
 
 msgid "Shader AOV"
@@ -14127,10 +14127,6 @@ msgid "True if the curve contributes no animation due to lack of keyframes or us
 msgstr "Истинно, если кривая не участвует в анимации, поскольку в ней нет ни ключевых кадров, ни полезных модификаторов, и, следовательно, должна быть удалена"
 
 
-msgid "False when F-Curve could not be evaluated in past, so should be skipped when evaluating"
-msgstr "Ложно, если F-кривая не могла быть рассчитана ранее и поэтому должна быть пропущена при расчёте"
-
-
 msgid "Keyframes"
 msgstr "Ключевые кадры"
 
@@ -14476,6 +14472,30 @@ msgid "A smaller Constant Rate Factor (CRF) results in better video quality but 
 msgstr "Меньшее значение \"коэффициента постоянной передачи данных\" (CRF) обеспечивает более высокое качество видео, но с этим и бо́льший размер файла. Диапазон допустимых значений CRF зависит от используемого кодека."
 
 
+msgid "Encoder"
+msgstr "Кодировщик"
+
+
+msgid "Video encoding device"
+msgstr "Устройство кодирования видео"
+
+
+msgid "Software"
+msgstr "Программный"
+
+
+msgid "Encode video on the CPU. This is usually slowest, but can be better quality or smaller file size"
+msgstr "Кодировать видео на CPU. Обычно это самый медленный способ, но он может обеспечить более высокое качество или меньший размер файла"
+
+
+msgid "Hardware"
+msgstr "Аппаратный"
+
+
+msgid "Encode video using hardware acceleration when available. This is usually faster, but can result in lower quality or larger file size"
+msgstr "Кодировать видео с использованием аппаратного ускорения, если оно доступно. Обычно это быстрее, но может привести к снижению качества или увеличению размера файла"
+
+
 msgid "Encoding Speed"
 msgstr "Скорость кодирования"
 
@@ -14582,6 +14602,14 @@ msgstr "Шаг ключ. кадров"
 
 msgid "Distance between key frames, also known as GOP size; influences file size and seekability"
 msgstr "Расстояние между ключевыми кадрами, также известное как GOP-размер; влияет на размер и перемещение по файлу"
+
+
+msgid "Hardware Encoder Available"
+msgstr "Аппаратный кодировщик доступен"
+
+
+msgid "Whether hardware video encoding is likely to be available for the current codec, bit depth, quality and resolution settings"
+msgstr "Доступно ли с высокой вероятностью аппаратное кодирование видео для текущих настроек кодека, глубины цвета, качества и разрешения"
 
 
 msgid "Max B-Frames"
@@ -20123,7 +20151,7 @@ msgstr "Заставляет Rigify удалить и заново создат�
 
 
 msgid "Mirror Widgets"
-msgstr "Отзеркалить виджеты"
+msgstr "Отразить виджеты"
 
 
 msgid "Generate symmetrical left/right widgets as linked duplicates. Widgets on the Right side will be scaled by -1 on the x axis"
@@ -26691,7 +26719,7 @@ msgstr "Использовать симметрию, основанную на �
 
 
 msgid "Mirror Vertex Groups"
-msgstr "Отзеркалить группы вершин"
+msgstr "Отразить группы вершин"
 
 
 msgid "Mirror the left/right vertex groups when painting. The symmetry axis is determined by the symmetry settings."
@@ -27386,6 +27414,7 @@ msgid "Display As"
 msgstr "Отображать как"
 
 
+# BFA - reworded, Blender: "How to display object in viewport"
 msgid "How to display object in the viewport (has no effect in Rendered shading)"
 msgstr "Способ отображения объекта во вьюпорте"
 
@@ -30152,6 +30181,14 @@ msgstr "Звуковой файл, используемый этим датаб�
 
 msgid "Sample rate of the audio in Hz"
 msgstr "Частота дискретизации звука в Гц"
+
+
+msgid "Track Index"
+msgstr "Индекс трека"
+
+
+msgid "For files with several audio tracks, use the track with the given index"
+msgstr "Для файлов с несколькими звуковыми треками использовать трек с указанным индексом"
 
 
 msgid "Caching"
@@ -36788,12 +36825,40 @@ msgid "Editor menu containing buttons"
 msgstr "Меню редактора, содержащее кнопки"
 
 
+msgid "Gizmo"
+msgstr "Гизмо"
+
+
+msgid "Metaball"
+msgstr "Метасфера"
+
+
+msgid "Instances"
+msgstr "Экземпляры"
+
+
+msgid "Show/Hide"
+msgstr "Показать/скрыть"
+
+
+msgid "Read"
+msgstr "Прочитать"
+
+
+msgid "Sample"
+msgstr "Сэмплировать"
+
+
+msgid "Names"
+msgstr "Имена"
+
+
 msgid "Write"
 msgstr "Записать"
 
 
-msgid "Merge"
-msgstr "Объединить"
+msgid "Bone Roll"
+msgstr "Крен кости"
 
 
 msgid "Primitives"
@@ -36804,12 +36869,12 @@ msgid "Import"
 msgstr "Импортировать"
 
 
-msgid "Show/Hide"
-msgstr "Показать/скрыть"
-
-
 msgid "Clean Up"
 msgstr "Привести в порядок"
+
+
+msgid "Stroke"
+msgstr "Штрих"
 
 
 msgid "Utilities"
@@ -36820,48 +36885,12 @@ msgid "Deprecated"
 msgstr "Устаревшие"
 
 
-msgid "Special Characters"
-msgstr "Специальные символы"
-
-
-msgid "Kerning"
-msgstr "Кернинг"
-
-
-msgid "Metaball"
-msgstr "Метасфера"
-
-
 msgid "Math"
 msgstr "Математика"
 
 
 msgid "UV"
 msgstr "UV"
-
-
-msgid "Read"
-msgstr "Прочитать"
-
-
-msgid "Names"
-msgstr "Имена"
-
-
-msgid "Render Preview"
-msgstr "Превью рендера"
-
-
-msgid "Sample"
-msgstr "Сэмплировать"
-
-
-msgid "Bone Roll"
-msgstr "Крен кости"
-
-
-msgid "Stroke"
-msgstr "Штрих"
 
 
 msgid "Pivot Point"
@@ -36880,6 +36909,10 @@ msgid "Mask Edit"
 msgstr "Редактировать маску"
 
 
+msgid "Render Preview"
+msgstr "Превью рендера"
+
+
 msgid "Automasking"
 msgstr "Автомаски́рование"
 
@@ -36890,14 +36923,6 @@ msgstr "Редактировать наборы граней"
 
 msgid "Vertex Group Locks"
 msgstr "Блокировки групп вершин"
-
-
-msgid "Linked"
-msgstr "Связанные"
-
-
-msgid "Layout"
-msgstr "Разметка"
 
 
 msgid "Mirror"
@@ -36936,10 +36961,6 @@ msgid "Select More/Less"
 msgstr "Выделить больше/меньше"
 
 
-msgid "Adjust"
-msgstr "Коррекция"
-
-
 msgid "Select Similar"
 msgstr "Выделить по схожести"
 
@@ -36948,28 +36969,36 @@ msgid "Select All by Trait"
 msgstr "Выделить всё по признаку"
 
 
-msgid "Keying"
-msgstr "Кеинг"
-
-
 msgid "Select Linked"
 msgstr "Выделить связанные"
-
-
-msgid "Tracking"
-msgstr "Трекинг"
 
 
 msgid "Select Loops"
 msgstr "Выделить петли"
 
 
-msgid "Creative"
-msgstr "Художественные"
+msgid "Linked"
+msgstr "Связанные"
+
+
+msgid "Layout"
+msgstr "Разметка"
 
 
 msgid "Assign Material"
 msgstr "Назначить материал"
+
+
+msgid "Adjust"
+msgstr "Коррекция"
+
+
+msgid "Keying"
+msgstr "Кеинг"
+
+
+msgid "Tracking"
+msgstr "Трекинг"
 
 
 msgid "Light"
@@ -36978,6 +37007,10 @@ msgstr "Свет"
 
 msgid "Light Probe"
 msgstr "Зонд освещения"
+
+
+msgid "Creative"
+msgstr "Художественные"
 
 
 msgid "Add Image"
@@ -37080,16 +37113,20 @@ msgid "Select by Face Strength"
 msgstr "Выделить по твёрдости грани"
 
 
-msgid "Gizmo"
-msgstr "Гизмо"
-
-
 msgid "Set Face Strength"
 msgstr "Установить твёрдость грани"
 
 
-msgid "Instances"
-msgstr "Экземпляры"
+msgid "Merge"
+msgstr "Объединить"
+
+
+msgid "Special Characters"
+msgstr "Специальные символы"
+
+
+msgid "Kerning"
+msgstr "Кернинг"
 
 
 msgid "Keyframe Insert Pie"
@@ -37109,11 +37146,11 @@ msgstr "Инструменты коллекции костей"
 
 
 msgid "Add -> Armature -> Rigify Meta-Rigs."
-msgstr "Добавить -> Арматура -> Мета-Риги Rigify."
+msgstr "Добавить -> Арматура -> Мета-риги Rigify."
 
 
 msgid "Rigify Meta-Rigs"
-msgstr "Мета-Риги Rigify"
+msgstr "Мета-риги Rigify"
 
 
 msgid "Rename Asset"
@@ -52363,6 +52400,14 @@ msgid "An approximation of the Fresnel conductor curve based on the colors at pe
 msgstr "Приблизительное значение кривой Френеля на основе цветов под перпендикулярными и почти касательными углами (примерно 82°)"
 
 
+msgid "OpenPBR BSDF"
+msgstr "OpenPBR BSDF"
+
+
+msgid "OpenPBR Surface ueber-shader for general-purpose CG materials (spec v1.1.2)."
+msgstr "Универсальный убер-шейдер OpenPBR Surface для создания материалов компьютерной графики общего назначения (спецификация v1.1.2)."
+
+
 msgid "Principled BSDF"
 msgstr "Принципиальный BSDF"
 
@@ -55518,6 +55563,14 @@ msgstr "Максимальное значение"
 
 msgid "Minimum value"
 msgstr "Минимальное значение"
+
+
+msgid "Number of decimal places to display"
+msgstr "Количество отображаемых знаков после запятой"
+
+
+msgid "Step size for incrementing/decrementing the value"
+msgstr "Размер шага для увеличения или уменьшения значения"
 
 
 msgctxt "Unit"
@@ -64898,15 +64951,15 @@ msgstr "Вперёд по −Z"
 
 
 msgid "X Up"
-msgstr "Вверх по X"
+msgstr "Ось X вверх"
 
 
 msgid "Y Up"
-msgstr "Вверх по Y"
+msgstr "Ось Y вверх"
 
 
 msgid "Z Up"
-msgstr "Вверх по Z"
+msgstr "Ось Z вверх"
 
 
 msgid "-X Up"
@@ -65305,7 +65358,7 @@ msgstr "Использовать мировое начало координат 
 
 
 msgid "Center of Mass"
-msgstr "Центр массы"
+msgstr "Центр масс"
 
 
 msgid "Export at Collection center of mass of root objects of the collection"
@@ -65349,7 +65402,7 @@ msgstr "Если на объекте нет материала, экспорти
 
 
 msgid "Include All Bone Influences"
-msgstr "Включить влияния всех костей"
+msgstr "Включить все влияния костей"
 
 
 msgid "Allow export of all joint vertex influences. Models may appear incorrectly in many viewers"
@@ -65445,7 +65498,7 @@ msgstr "Экспортировать атрибуты (если они начи�
 
 
 msgid "Bake All Objects Animations"
-msgstr "Запечь анимацию всех объектов"
+msgstr "Запечь анимации всех объектов"
 
 
 msgid "Force exporting animation on every object. Can be useful when using constraints or driver. Also useful when exporting only selection"
@@ -65497,7 +65550,7 @@ msgstr "Условия использования модели"
 
 
 msgid "Use Current Frame as Object Rest Transformations"
-msgstr "Использовать текущий кадр как исходную трансформацию объектов"
+msgstr "Использовать текущий кадр как исходные трансформации объектов"
 
 
 msgid "Export the scene in the current animation frame. When off, frame 0 is used as rest transformations for objects"
@@ -65825,7 +65878,7 @@ msgstr "Интенсивность освещения Blender без преоб�
 
 
 msgid "Bone Influences"
-msgstr "Влияние костей"
+msgstr "Влияния костей"
 
 
 msgid "Choose how many Bone influences to export"
@@ -65846,6 +65899,14 @@ msgstr "Сохранить оригинал"
 
 msgid "Keep original textures files if possible. WARNING: if you use more than one texture, where pbr standard requires only one, only one texture will be used. This can lead to unexpected results"
 msgstr "По возможности сохранить оригинальные файлы текстур. ВНИМАНИЕ: если вы используете более одной текстуры, тогда как стандарт pbr требует только одну, будет использоваться только одна текстура. Это может привести к неожиданным результатам"
+
+
+msgid "KHR Node Visibility"
+msgstr "Видимость узлов KHR"
+
+
+msgid "Export node visibility using KHR_node_visibility extension"
+msgstr "Экспортировать видимость узлов с использованием расширения KHR_node_visibility"
 
 
 msgid "Zstandard Compression Level"
@@ -66073,7 +66134,7 @@ msgstr "Экспортировать материал, анимацию свет
 
 
 msgid "Reset Pose Bones Between Actions"
-msgstr "Сбросить позовые кости между действиями"
+msgstr "Сбрасывать позу костей между действиями"
 
 
 msgid "Reset pose bones between each action exported. This is needed when some bones are not keyed on some animations"
@@ -66137,23 +66198,23 @@ msgstr "Папка, в которой будут размещены файлы �
 
 
 msgid "Omitting Sparse Accessor if Data is Empty"
-msgstr "Если данные пусты, частичный метод доступа опускается"
+msgstr "Пропускать разреженный аксессор, если данные пусты"
 
 
 msgid "Omitting Sparse Accessor if data is empty"
-msgstr "Пропустить частичный метод доступа если данные пусты"
+msgstr "Не записывать разреженный аксессор при экспорте, если данные ключей формы пусты"
 
 
 msgid "Use Sparse Accessor if Better"
-msgstr "Используйте частичный метод доступа, если он работает лучше"
+msgstr "Исп. разреженный аксессор, если выгоднее"
 
 
 msgid "Try using Sparse Accessor if it saves space"
-msgstr "Пробовать использовать частичный метод доступа, если это позволит сэкономить место"
+msgstr "Пробовать использовать разреженный аксессор, если это экономит место"
 
 
 msgid "Unused Images"
-msgstr "Неиспользованные изображения"
+msgstr "Неиспользуемые изображения"
 
 
 msgid "Export images not assigned to any material"
@@ -71459,7 +71520,7 @@ msgstr "Масштабный коэффициент для формы косте
 
 
 msgid "Disable Bone Shape"
-msgstr "Отключить форму кости"
+msgstr "Отключить формы костей"
 
 
 msgid "Do not create bone shapes"
@@ -72485,6 +72546,22 @@ msgstr "Перемещать вершины относительно общег�
 
 msgid "Flatten the circle, instead of projecting it on the mesh"
 msgstr "Расправить окружность в плоскость, вместо того чтобы проецировать её на меше"
+
+
+msgid "Inner Falloff"
+msgstr "Внутренний спад"
+
+
+msgid "Falloff curve for inner edge loops based on distance to the center"
+msgstr "Кривая спада для внутренних петель рёбер в зависимости от расстояния до центра"
+
+
+msgid "Inner Strength"
+msgstr "Внутреннее влияние"
+
+
+msgid "Circularization factor for inner edge loops"
+msgstr "Коэффициент скругления для внутренних петель рёбер"
 
 
 msgid "Lock editing of the axis"
@@ -75466,10 +75543,6 @@ msgstr "Удалить исходные грани"
 
 msgid "Push action down onto the top of the NLA stack as a new strip"
 msgstr "Выдвинуть действие в начало стека НЛА в виде новой дорожки"
-
-
-msgid "Track Index"
-msgstr "Индекс трека"
 
 
 msgid "Index of NLA action track to perform pushdown operation on"
@@ -80812,11 +80885,11 @@ msgstr "Применить противоположность функции \"�
 
 msgctxt "Operator"
 msgid "Mirror Vertex Group"
-msgstr "Отзеркалить группу вершин"
+msgstr "Отразить группу вершин"
 
 
 msgid "Mirror vertex group, flip weights and/or names, editing only selected vertices, flipping when both sides are selected otherwise copy from unselected"
-msgstr "Отзеркалить группу вершин, перевернуть веса и/или имена, редактируя только выделенные вершины, если выделены обе стороны или скопировать с невыделенного"
+msgstr "Отразить группу вершин, перевернуть веса и/или имена, редактируя только выделенные вершины, если выделены обе стороны или скопировать с невыделенного"
 
 
 msgid "All Groups"
@@ -80824,7 +80897,7 @@ msgstr "Все группы"
 
 
 msgid "Mirror all vertex groups weights"
-msgstr "Отзеркалить все веса групп вершин"
+msgstr "Отразить все веса групп вершин"
 
 
 msgid "Flip Group Names"
@@ -81325,16 +81398,24 @@ msgid "New Collection"
 msgstr "Новая коллекция"
 
 
-msgid "Add a new collection"
-msgstr "Добавить новую коллекцию"
+msgid "Add a new collection as a child of the active collection"
+msgstr "Добавить новую коллекцию как дочернюю к активной коллекции"
 
 
 msgid "Nested"
 msgstr "Вложенные"
 
 
-msgid "Add as child of selected collection"
-msgstr "Добавить как потомка выбранной коллекции"
+msgid "Add as child of the active collection"
+msgstr "Добавить как дочернюю к активной коллекции"
+
+
+msgid "Rename"
+msgstr "Переименовать"
+
+
+msgid "Rename collection on creation"
+msgstr "Переименовать коллекцию при создании"
 
 
 msgctxt "Operator"
@@ -81533,10 +81614,6 @@ msgstr "Убедиться, что датаблок будет сохранен,
 
 msgid "Clear Fake User"
 msgstr "Очистить фиктивного пользователя"
-
-
-msgid "Rename"
-msgstr "Переименовать"
 
 
 # BFA - reworded, Blender: "Embed data-blocks into the .blend file"
@@ -87865,6 +87942,38 @@ msgid "Play at normal speed regardless of scene FPS"
 msgstr "Воспроизводить на нормальной скорости независимо от FPS сцены"
 
 
+msgid "Audio Track Index"
+msgstr "Индекс звукового трека"
+
+
+msgid "Index of the audio track to add"
+msgstr "Индекс добавляемого звукового трека"
+
+
+msgid "Audio Tracks"
+msgstr "Звуковые треки"
+
+
+msgid "Which audio tracks to add from the movie"
+msgstr "Какие звуковые треки следует добавить из видеофайла"
+
+
+msgid "All Tracks"
+msgstr "Все треки"
+
+
+msgid "Add a sound strip for every audio track"
+msgstr "Добавить звуковую дорожку для каждого аудиотрека"
+
+
+msgid "Single Track"
+msgstr "Один трек"
+
+
+msgid "Only add the audio track with the given index"
+msgstr "Добавить только аудиотрек с указанным индексом"
+
+
 msgid "Load sound with the movie"
 msgstr "Загрузить звук с фильмом"
 
@@ -93676,6 +93785,34 @@ msgid "Offset to apply to animation timestamps, in frames"
 msgstr "Смещение, применяемое к временны́м меткам анимации, в кадрах"
 
 
+msgid "Auto Bone Orientation"
+msgstr "Автоориентация костей"
+
+
+msgid "Positive X axis"
+msgstr "Положительная ось X"
+
+
+msgid "Positive Y axis"
+msgstr "Положительная ось Y"
+
+
+msgid "Positive Z axis"
+msgstr "Положительная ось Z"
+
+
+msgid "Negative X axis"
+msgstr "Отрицательная ось X"
+
+
+msgid "Negative Y axis"
+msgstr "Отрицательная ось Y"
+
+
+msgid "Negative Z axis"
+msgstr "Отрицательная ось Z"
+
+
 msgid "Vertex colors in the file are in sRGB color space"
 msgstr "Цвета вершин в файле находятся в цветовом пространстве sRGB"
 
@@ -93989,30 +94126,6 @@ msgstr "Экспортировать группы вершин"
 
 msgid "Export the name of the vertex group of a face. It is approximated by choosing the vertex group with the most members among the vertices of a face"
 msgstr "Экспортировать имя группы вершин грани. Оно аппроксимируется путём выбора группы вершин с наибольшим количеством членов среди вершин грани"
-
-
-msgid "Positive X axis"
-msgstr "Положительная ось X"
-
-
-msgid "Positive Y axis"
-msgstr "Положительная ось Y"
-
-
-msgid "Positive Z axis"
-msgstr "Положительная ось Z"
-
-
-msgid "Negative X axis"
-msgstr "Отрицательная ось X"
-
-
-msgid "Negative Y axis"
-msgstr "Отрицательная ось Y"
-
-
-msgid "Negative Z axis"
-msgstr "Отрицательная ось Z"
 
 
 msgid "Write filename only"
@@ -95286,7 +95399,7 @@ msgstr "Выбрать, как модификаторы подразделени
 
 
 msgid "Scheme = None. Export base mesh without subdivision"
-msgstr "Схема = Нет. Экспортировать базовый меш без подразделения"
+msgstr "Схема = None. Экспортировать базовый меш без подразделения"
 
 
 msgid "Tessellate"
@@ -95294,15 +95407,15 @@ msgstr "Замощение"
 
 
 msgid "Scheme = None. Export subdivided mesh"
-msgstr "Схема = Нет. Экспортировать подразделённый меш"
+msgstr "Схема = None. Экспортировать подразделённый меш"
 
 
 msgid "Best Match"
 msgstr "Наилучшее соответствие"
 
 
-msgid "Scheme = Catmull-Clark, when possible. Reverts to exporting the subdivided mesh for the Simple subdivision type"
-msgstr "Схема = Catmull-Clark, когда это возможно. Возвращается к экспорту подразделённого меша для типа \"простого\" подразделения"
+msgid "Scheme = Catmull-Clark or Bilinear, matching the subdivision type, when possible"
+msgstr "Схема = Catmull-Clark или Bilinear, по возможности совпадающая с типом подразделения"
 
 
 msgid "Export Textures"
@@ -96829,6 +96942,18 @@ msgid "Panel containing UI elements"
 msgstr "Панель содержит элементы интерфейса"
 
 
+msgid "glTF Material Variants"
+msgstr "Варианты материалов glTF"
+
+
+msgid "glTF"
+msgstr "glTF"
+
+
+msgid "glTF Animations"
+msgstr "Анимации glTF"
+
+
 msgid "Active Tool"
 msgstr "Активный инструмент"
 
@@ -96941,14 +97066,6 @@ msgid "Viewport Debug"
 msgstr "Отладка вьюпорта"
 
 
-msgid "glTF Variants"
-msgstr "Варианты glTF"
-
-
-msgid "glTF Material Variants"
-msgstr "Варианты материалов glTF"
-
-
 msgid "VR"
 msgstr "VR"
 
@@ -96957,12 +97074,8 @@ msgid "VR Info"
 msgstr "Информация о VR"
 
 
-msgid "glTF"
-msgstr "glTF"
-
-
-msgid "glTF Animations"
-msgstr "Анимации glTF"
+msgid "glTF Variants"
+msgstr "Варианты glTF"
 
 
 msgid "Import Settings"
@@ -100655,6 +100768,14 @@ msgid "Enable additional features for the new curves data block"
 msgstr "Включить дополнительные функции для нового блока данных кривых"
 
 
+msgid "Use New Data-Block ID Selector"
+msgstr "Использовать новый селектор ID блоков данных"
+
+
+msgid "Uses the new data-block ID selector that has a drop-down menu with extended options, but removes quick access buttons"
+msgstr "Использовать новый селектор ID блоков данных с выпадающим меню расширенных параметров (без кнопок быстрого доступа)"
+
+
 msgid "Paint Debug"
 msgstr "Отладка рисования"
 
@@ -102397,10 +102518,6 @@ msgid "Azerbaijani - Azərbaycan dili"
 msgstr "Азербайджанский - Azərbaycan dili"
 
 
-msgid "Locale code: az. Translation progress: 100%"
-msgstr "Код локали: az. Прогресс перевода: 100%"
-
-
 msgid "Basque - Euskara"
 msgstr "Баскский - Euskara"
 
@@ -102485,8 +102602,8 @@ msgid "English (UK)"
 msgstr "Английский (Великобритания) - English (UK)"
 
 
-msgid "Locale code: en_GB. Translation progress: 92%"
-msgstr "Код локали: en_GB. Прогресс перевода: 92%"
+msgid "Locale code: en_GB. Translation progress: 91%"
+msgstr "Код локали: en_GB. Прогресс перевода: 91%"
 
 
 msgid "English (US)"
@@ -102509,24 +102626,28 @@ msgid "Finnish - Suomi"
 msgstr "Финский - Suomi"
 
 
-msgid "Locale code: fi_FI. Translation progress: 10%"
-msgstr "Код локали: fi_FI. Прогресс перевода: 10%"
+msgid "Locale code: fi_FI. Translation progress: 12%"
+msgstr "Код локали: fi_FI. Прогресс перевода: 12%"
 
 
 msgid "French - Français"
 msgstr "Французский - Français"
 
 
-msgid "Locale code: fr_FR. Translation progress: 100%"
-msgstr "Код локали: fr_FR. Прогресс перевода: 100%"
-
-
 msgid "Georgian - ქართული"
 msgstr "Грузинский - ქართული"
 
 
+msgid "Locale code: ka. Translation progress: 98%"
+msgstr "Код локали: ka. Прогресс перевода: 98%"
+
+
 msgid "German - Deutsch"
 msgstr "Немецкий - Deutsch"
+
+
+msgid "Locale code: de_DE. Translation progress: 34%"
+msgstr "Код локали: de_DE. Прогресс перевода: 34%"
 
 
 msgid "Greek - Ελληνικά"
@@ -102581,12 +102702,12 @@ msgid "Japanese - 日本語"
 msgstr "Японский - 日本語"
 
 
-msgid "Locale code: ja_JP. Translation progress: 100%"
-msgstr "Код локали: ja_JP. Прогресс перевода: 100%"
-
-
 msgid "Korean - 한국어"
 msgstr "Корейский - 한국어"
+
+
+msgid "Locale code: ko_KR. Translation progress: 90%"
+msgstr "Код локали: ko_KR. Прогресс перевода: 90%"
 
 
 msgid "Kyrgyz - Кыргыз тили"
@@ -102625,8 +102746,8 @@ msgid "Persian - ﯽﺳﺭﺎﻓ"
 msgstr "Персидский - ﯽﺳﺭﺎﻓ"
 
 
-msgid "Locale code: fa_IR. Translation progress: 3%"
-msgstr "Код локали: fa_IR. Прогресс перевода: 3%"
+msgid "Locale code: fa_IR. Translation progress: 100%"
+msgstr "Код локали: fa_IR. Прогресс перевода: 100%"
 
 
 msgid "Polish - Polski"
@@ -102647,6 +102768,10 @@ msgstr "Код локали: pt_BR. Прогресс перевода: 40%"
 
 msgid "Portuguese (Portugal) - Português europeu"
 msgstr "Португальский (Португалия) - Português europeu"
+
+
+msgid "Locale code: pt_PT. Translation progress: 83%"
+msgstr "Код локали: pt_PT. Прогресс перевода: 83%"
 
 
 msgid "Romanian - Român"
@@ -102717,10 +102842,6 @@ msgid "Swedish - Svenska"
 msgstr "Шведский - Svenska"
 
 
-msgid "Locale code: sv_SE. Translation progress: 100%"
-msgstr "Код локали: sv_SE. Прогресс перевода: 100%"
-
-
 msgid "Tamil - தமிழ்"
 msgstr "Тамильский - தமிழ்"
 
@@ -102741,6 +102862,10 @@ msgid "Turkish - Türkçe"
 msgstr "Турецкий - Türkçe"
 
 
+msgid "Locale code: tr_TR. Translation progress: 72%"
+msgstr "Код локали: tr_TR. Прогресс перевода: 72%"
+
+
 msgid "Ukrainian - Українська"
 msgstr "Украинский - Українська"
 
@@ -102751,10 +102876,6 @@ msgstr "Код локали: uk_UA. Прогресс перевода: 53%"
 
 msgid "Urdu - وُدرُا"
 msgstr "Урду - وُدرُا"
-
-
-msgid "Locale code: ur. Translation progress: 80%"
-msgstr "Код локали: ur. Прогресс перевода: 80%"
 
 
 msgid "Vietnamese - Tiếng Việt"
@@ -103780,6 +103901,11 @@ msgstr "Частота"
 
 
 msgctxt "Unit"
+msgid "Wavelength (um)"
+msgstr "Длина волны (мкм)"
+
+
+msgctxt "Unit"
 msgid "Linear Color"
 msgstr "Линейный цвет"
 
@@ -103930,6 +104056,11 @@ msgstr "Вращение"
 msgctxt "Unit"
 msgid "Camera"
 msgstr "Камера"
+
+
+msgctxt "Unit"
+msgid "Audio Level"
+msgstr "Уровень звука"
 
 
 msgid "ID Property Group"
@@ -114366,8 +114497,8 @@ msgid "Content Duration"
 msgstr "Продолжительность содержимого"
 
 
-msgid "Length of the underlying strip source in frames, excluding handles"
-msgstr "Длина контента, лежащего в основе дорожки в кадрах, без учёта установленных ручек, обозначающих начало и конец воспроизведения"
+msgid "Number of timeline frames spanned by the underlying strip source, after adjusting for frame rate differences and retiming, excluding handles"
+msgstr "Количество кадров временной шкалы, занимаемых исходником дорожки с учётом разницы частот кадров и ретайминга, без учёта ручек"
 
 
 msgid "Content End"
@@ -115531,6 +115662,10 @@ msgstr "Модификатор цветового баланса для доро
 
 msgid "Multiply the intensity of each pixel"
 msgstr "Умножить интенсивность каждого пикселя"
+
+
+msgid "Release"
+msgstr "Отпускание"
 
 
 msgid "RGB curves modifier for sequence strip"
@@ -121648,10 +121783,6 @@ msgid "Apply haptics on button press"
 msgstr "Применять тактильную обратную связь при нажатии кнопки"
 
 
-msgid "Release"
-msgstr "Отпускание"
-
-
 msgid "Apply haptics on button release"
 msgstr "Применять тактильную обратную связь при отпускании кнопки"
 
@@ -126988,6 +127119,10 @@ msgid "Scene Graph"
 msgstr "Граф сцены"
 
 
+msgid "Scene Graph Extensions"
+msgstr "Расширения графа сцены"
+
+
 msgid "Draco Compression"
 msgstr "Сжатие Draco"
 
@@ -127086,7 +127221,7 @@ msgstr "Экспортирует один файл, содержащий все 
 
 
 msgid "glTF Separate (.gltf + .bin + textures)"
-msgstr "Разделённый glTF (.gltf + .bin + текстуры)"
+msgstr "Раздельный glTF (.gltf + .bin + текстуры)"
 
 
 msgid "Exports multiple files, with separate JSON, binary and texture data. Easiest to edit later"
@@ -128569,6 +128704,10 @@ msgid "Built without VR/OpenXR features"
 msgstr "Версия программы без поддержки функций VR/OpenXR"
 
 
+msgid "Disconnected"
+msgstr "Отключено"
+
+
 msgctxt "Operator"
 msgid "Review VR Captures"
 msgstr "Просмотреть VR-снимки"
@@ -128585,6 +128724,10 @@ msgstr "Начать сеанс VR"
 
 msgid "Stop VR Session"
 msgstr "Остановить сеанс VR"
+
+
+msgid "Connected:"
+msgstr "Подключено:"
 
 
 msgid "* Missing Paths *"
@@ -128877,7 +129020,7 @@ msgstr "Для этой сцены нужна камера"
 
 
 msgid "Unable to mirror, no mirror object/bone configured"
-msgstr "Невозможно отзеркалить, не был указан ни объект симметрии ни кость симметрии"
+msgstr "Невозможно отразить, не был указан ни объект симметрии ни кость симметрии"
 
 
 msgid "Unsupported mode: {!r}"
@@ -130493,7 +130636,7 @@ msgstr "Сортировать по иерархии костей"
 
 msgctxt "Operator"
 msgid "Mirror Vertex Group (Topology)"
-msgstr "Отзеркалить группу вершин (топологически)"
+msgstr "Отразить группу вершин (топологически)"
 
 
 msgctxt "Operator"
@@ -132523,8 +132666,8 @@ msgstr "Режим интерполяции"
 
 
 msgctxt "Operator"
-msgid "Easing Mode"
-msgstr "Режим ослабления"
+msgid "Easing Type"
+msgstr "Тип ослабления"
 
 
 msgctxt "Operator"
@@ -132664,8 +132807,8 @@ msgstr "Папки"
 
 
 msgctxt "Operator"
-msgid "Cleanup"
-msgstr "Очистить"
+msgid "Delete Invalid Bookmarks"
+msgstr "Удалить недействительные закладки"
 
 
 msgctxt "Operator"
@@ -132871,11 +133014,6 @@ msgstr "Сгладить (устарело)"
 
 
 msgctxt "Operator"
-msgid "Easing Type"
-msgstr "Тип ослабления"
-
-
-msgctxt "Operator"
 msgid "Cursor to Selection"
 msgstr "Курсор к выделению"
 
@@ -133001,6 +133139,11 @@ msgid "Follow Active Quads..."
 msgstr "Следовать активным граням..."
 
 
+msgctxt "Operator"
+msgid "Rip UVs and Move"
+msgstr "Разорвать UV и переместить"
+
+
 msgid "Island"
 msgstr "Остров"
 
@@ -133031,6 +133174,11 @@ msgstr "Редактировать во внешнем редакторе"
 msgctxt "Operator"
 msgid "Save As..."
 msgstr "Сохранить как…"
+
+
+msgctxt "Operator"
+msgid "Resize..."
+msgstr "Изменить размер..."
 
 
 msgctxt "Operator"
@@ -133301,8 +133449,8 @@ msgstr "Переместить вниз"
 
 
 msgctxt "Operator"
-msgid "Rename..."
-msgstr "Переименовать…"
+msgid "Rename Active Strip..."
+msgstr "Переименовать активную дорожку…"
 
 
 msgctxt "Operator"
@@ -133313,11 +133461,6 @@ msgstr "Порядок треков"
 msgctxt "Operator"
 msgid "Add Above Selected"
 msgstr "Добавить выше выделенного"
-
-
-msgctxt "Operator"
-msgid "Linked Duplicate"
-msgstr "Дубликат (связанный)"
 
 
 # BFA - reworded, Blender: "Stop Tweaking Strip Actions"
@@ -133386,6 +133529,11 @@ msgstr "Удалить из рамки"
 msgctxt "Operator"
 msgid "Join Group Inputs"
 msgstr "Объединить входы группы"
+
+
+msgctxt "Operator"
+msgid "Rename Active Node..."
+msgstr "Переименовать активную ноду…"
 
 
 msgctxt "Operator"
@@ -133890,8 +134038,8 @@ msgstr "Интерактивная симметрия"
 
 
 msgctxt "Operator"
-msgid "Change Path/Files"
-msgstr "Поменять директории/файлы"
+msgid "Change Path/Files..."
+msgstr "Изменить путь/файлы…"
 
 
 msgctxt "Operator"
@@ -133912,6 +134060,11 @@ msgstr "Показать ключи ретайминга"
 msgctxt "Operator"
 msgid "Ripple Delete"
 msgstr "Удалить со сдвигом"
+
+
+msgctxt "Operator"
+msgid "Rename..."
+msgstr "Переименовать…"
 
 
 msgid "Raw"
@@ -134131,11 +134284,6 @@ msgid "Stretch To Fill"
 msgstr "Растянуть для заполнения"
 
 
-msgctxt "Operator"
-msgid "Rename Active Strip..."
-msgstr "Переименовать активную дорожку…"
-
-
 msgctxt "Sequence"
 msgid "Split"
 msgstr "Разделить"
@@ -134206,17 +134354,17 @@ msgstr "Разделить жёстко"
 
 
 msgctxt "Operator"
+msgid "Toggle Meta"
+msgstr "Переключить мета"
+
+
+msgctxt "Operator"
 msgid "Delete Strip & Data"
 msgstr "Удалить дорожку и Данные"
 
 
 msgid "Add Transition"
 msgstr "Добавить переход"
-
-
-msgctxt "Operator"
-msgid "Toggle Meta"
-msgstr "Переключить мета"
 
 
 msgid "Custom Proxy"
@@ -134710,7 +134858,7 @@ msgstr "Рендеринг изображения"
 # BFA - reworded, Blender: "Operator Search..."
 msgctxt "Operator"
 msgid "Operator Search"
-msgstr "Поиск операции…"
+msgstr "Поиск операторов..."
 
 
 msgctxt "Operator"
@@ -135547,6 +135695,26 @@ msgstr "Границы выделенного"
 
 
 msgctxt "Operator"
+msgid "Bridge"
+msgstr "Соединить мостом"
+
+
+msgctxt "Operator"
+msgid "Curve Between Selected"
+msgstr "Изогнуть между выделенным"
+
+
+msgctxt "Operator"
+msgid "Space Evenly"
+msgstr "Распределить равномерно"
+
+
+msgctxt "Operator"
+msgid "Fit to Annotation"
+msgstr "Подогнать по аннотации"
+
+
+msgctxt "Operator"
 msgid "Sharp Edges"
 msgstr "Острые рёбра"
 
@@ -136275,6 +136443,11 @@ msgstr "Обновить все траектории движения"
 
 
 msgctxt "Operator"
+msgid "Set Attribute..."
+msgstr "Установить атрибут..."
+
+
+msgctxt "Operator"
 msgid "Sort Elements"
 msgstr "Сортировать элементы"
 
@@ -136406,6 +136579,11 @@ msgstr "Плоские грани"
 
 
 msgctxt "Operator"
+msgid "Duplicate and Rename..."
+msgstr "Дублировать и переименовать..."
+
+
+msgctxt "Operator"
 msgid "Move to Bone Collection"
 msgstr "Переместить в коллекцию костей"
 
@@ -136453,11 +136631,6 @@ msgstr "Преобразовать тип"
 msgctxt "Operator"
 msgid "Set Resolution"
 msgstr "Установить разрешение"
-
-
-msgctxt "Operator"
-msgid "Set Attribute..."
-msgstr "Установить атрибут..."
 
 
 msgctxt "Operator"
@@ -136984,13 +137157,13 @@ msgstr "Только заполнения"
 
 
 msgctxt "Operator"
-msgid "Delete Segment"
-msgstr "Удалить сегмент"
+msgid "Delete Segments"
+msgstr "Удалить сегменты"
 
 
 msgctxt "Operator"
-msgid "Delete Point"
-msgstr "Удалить точку"
+msgid "Delete Points"
+msgstr "Удалить точки"
 
 
 msgctxt "Operator"
@@ -137361,11 +137534,6 @@ msgstr "Удалить рёбра"
 
 
 msgctxt "Operator"
-msgid "Bridge Faces"
-msgstr "Мост из граней"
-
-
-msgctxt "Operator"
 msgid "Delete Faces"
 msgstr "Удалить грани"
 
@@ -137478,13 +137646,13 @@ msgstr "Фокусное расстояние камеры: %.1f°"
 
 
 msgctxt "Operator"
-msgid "DOF Distance (Pick)"
-msgstr "Расстояние глубины резкости (выбрать)"
+msgid "Pick DOF Distance"
+msgstr "Указать фокусное расстояние"
 
 
 msgctxt "Operator"
 msgid "Adjust Focus Distance"
-msgstr "Регулировка фокусного расстояния"
+msgstr "Настроить фокусное расстояние"
 
 
 msgid "Focus Distance: %.3f"
@@ -137747,13 +137915,13 @@ msgstr "Дублировать ассет..."
 
 
 msgctxt "Operator"
-msgid "Delete Asset"
-msgstr "Удалить ассет"
+msgid "Save As Asset..."
+msgstr "Сохранить как ассет…"
 
 
 msgctxt "Operator"
-msgid "Save As Asset..."
-msgstr "Сохранить как ассет…"
+msgid "Delete Asset"
+msgstr "Удалить ассет"
 
 
 msgid "UV Map Needed"
@@ -138175,6 +138343,10 @@ msgstr "Связанные данные"
 
 msgid "Appended Data"
 msgstr "Добавленные данные"
+
+
+msgid "ID '%s' from library '%s' usage of the local ID '%s' has been cleared"
+msgstr "ID \"%s\" из библиотеки \"%s\": использование локального ID \"%s\" очищено"
 
 
 msgid "Linking or appending from a very old .blend file format (%d.%d), no animation conversion will be done! You may want to re-save your lib file with current Blender"
@@ -138628,6 +138800,10 @@ msgstr "Шаблоны переопределения библиотеки бы�
 
 msgid "Data corruption: data-block '%s' is using itself as library override reference, removing all override data"
 msgstr "Повреждение данных: блок данных \"%s\" использует себя в качестве ссылки переопределения библиотеки, удаляя все данные переопределения"
+
+
+msgid "Library override '%s' referencing data in current Blendfile, removing all override data"
+msgstr "Переопределение библиотеки \"%s\" ссылается на данные в текущем blend-файле, удаление всех данных переопределения"
 
 
 msgid "Data corruption: data-block '%s' is using another local data-block ('%s') as library override reference, removing all override data"
@@ -139339,6 +139515,10 @@ msgid "Kilohertz"
 msgstr "Килогерц"
 
 
+msgid "Decibels"
+msgstr "Децибелы"
+
+
 msgid "fonts"
 msgstr "шрифты"
 
@@ -139444,12 +139624,8 @@ msgid "Unable to open"
 msgstr "Не удаётся открыть"
 
 
-msgid "Data-block '%s' had an invalid embedded node group, which has not been read"
-msgstr "Блок данных \"%s\" содержал недопустимую вложенную группу нод, которую невозможно прочитать"
-
-
-msgid "Scene '%s' had an invalid root collection, which has not been read"
-msgstr "Сцена \"%s\" содержала недопустимую корневую коллекцию, которую невозможно прочитать"
+msgid "Data-block '%s' had an invalid embedded %s, which has not been read"
+msgstr "Блок данных \"%s\" содержал недопустимый встроенный элемент (%s), который не был прочитан"
 
 
 msgid "Library '%s', '%s' had multiple instances, save and reload!"
@@ -139458,6 +139634,10 @@ msgstr "Библиотека \"%s\", \"%s\" имеет несколько экз
 
 msgid "Library '%s' ('%s') is an archive storage for packed data, but has no real library parent."
 msgstr "Библиотека \"%s\" (\"%s\") представляет собой архивное хранилище для упакованных данных, но она не имеет реальной родительской библиотеки."
+
+
+msgid "LIB: Data referring to main .blend file was not found in current Main: '%s' from %s"
+msgstr "LIB: Данные со ссылкой на основной файл .blend не найдены в текущем Main: \"%s\" из %s"
 
 
 msgid "LIB: Data refers to main .blend file: '%s' from %s"
@@ -139469,7 +139649,7 @@ msgstr "LIB: файл .blend %s, по-видимому, повреждён, дл
 
 
 msgid "LIB: .blend file %s seems corrupted, no owner 'Library' data found for the packed linked data-block %s. Try saving the file again."
-msgstr "LIB: файл .blend %s, по-видимому, повреждён, для упакованного и связанного блока данных %s не найдены проприетарные данные 'Библиотеки'. Попробуйте сохранить файл ещё раз."
+msgstr "LIB: файл .blend %s, по-видимому, повреждён, для упакованного и связанного блока данных %s не найдены проприетарные данные \"Библиотеки\". Попробуйте сохранить файл ещё раз."
 
 
 msgid "LIB: %s: '%s' is directly linked from '%s' (parent '%s'), but is a non-linkable data type"
@@ -142264,6 +142444,14 @@ msgid "Autocomplete"
 msgstr "Автодополнение"
 
 
+msgid "Edit Color"
+msgstr "Изменить цвет"
+
+
+msgid "Add Stop"
+msgstr "Добавить остановку"
+
+
 msgid "Expected an array of numbers: [n, n, ...]"
 msgstr "Необходим массив чисел: [n, n, ...]"
 
@@ -142913,8 +143101,20 @@ msgid "Delete Grease Pencil Group"
 msgstr "Удалить группу Grease Pencil"
 
 
+msgid "Unlink All Users"
+msgstr "Отсоединить от всех пользователей"
+
+
 msgid "ID-Block:"
 msgstr "ID-блок:"
+
+
+msgid "Make a copy of the Data-block"
+msgstr "Создать копию блока данных"
+
+
+msgid "Unlink data-block"
+msgstr "Отсоединить блок данных"
 
 
 msgid "Packed library data-block, click to unpack and make local"
@@ -143081,6 +143281,34 @@ msgid "Browse ID data to be linked"
 msgstr "Выбор связываемых данных идентификаторов"
 
 
+msgid "This property is not editable"
+msgstr "Это свойство нельзя редактировать"
+
+
+msgid "Data-block already has a single user"
+msgstr "У блока данных уже только один пользователь"
+
+
+msgid "Data-block has zero users. Purge unused data or save and reload the file to remove it completely"
+msgstr "У блока данных 0 пользователей. Очистите неиспользуемые данные или сохраните и перезагрузите файл, чтобы удалить его полностью"
+
+
+msgid "This property can't be unset"
+msgstr "Это свойство нельзя оставить без значения"
+
+
+msgid "Data-block has zero users"
+msgstr "У блока данных 0 пользователей"
+
+
+msgid "This ID can't be unlinked"
+msgstr "Этот идентификатор нельзя отсоединить"
+
+
+msgid "ID menu"
+msgstr "Меню ID"
+
+
 msgid "Material is assigned to the object data, which is linked/packed and therefore not editable. Change to link this material slot to the object instead, or make the object data local."
 msgstr "Материал назначен к объектным данным, которые являются связанными/упакованными и, следовательно, не подлежат редактированию. Измените назначение на сам объект, чтобы связать этот слот материала, или сделайте объектные данные локальными."
 
@@ -143100,6 +143328,10 @@ msgstr "Тип блока данных %s ещё не реализован"
 
 msgid "The data-block %s could not be overridden"
 msgstr "Блок данных %s не может быть переопределён"
+
+
+msgid "template_id_unlinkop"
+msgstr "template_id_unlinkop"
 
 
 msgctxt "Action"
@@ -144769,6 +145001,10 @@ msgid "File handler '%s' not found"
 msgstr "Обработчик для файла \"%s\" не найден"
 
 
+msgid "File handler '%s' does not support collection import"
+msgstr "Обработчик файлов \"%s\" не поддерживает импорт коллекций"
+
+
 msgid "File handler operator '%s' not found"
 msgstr "Оператор обработчика файлов \"%s\" не найден"
 
@@ -145212,6 +145448,10 @@ msgstr "Применённый модификатор был не первым �
 
 msgid "Modifier is disabled"
 msgstr "Модификатор отключён"
+
+
+msgid "No frames to bake"
+msgstr "Нет кадров для запекания"
 
 
 msgid "Modifiers cannot be added to object '%s'"
@@ -145790,10 +146030,6 @@ msgid "Volume \"%s\" contains points, only voxel grids are supported"
 msgstr "Объём \"%s\" содержит точки, поддерживаются только сетки вокселей"
 
 
-msgid "No frames to bake"
-msgstr "Нет кадров для запекания"
-
-
 msgid "Bake failed: no Dynamic Paint modifier found"
 msgstr "Запекание не удалось: модификатор динамического рисования не найден"
 
@@ -146332,6 +146568,10 @@ msgstr "Материал скопирован в буфер обмена"
 
 msgid "Cannot paste without a material"
 msgstr "Невозможно вставить без материала"
+
+
+msgid "Cannot paste into a library linked or non-editable override material"
+msgstr "Невозможно вставить данные в связанный с библиотекой или нередактируемый переопределённый материал"
 
 
 msgid "Internal clipboard is not from a material"
@@ -147788,6 +148028,10 @@ msgid "Unable to open or write bookmark file \"%s\""
 msgstr "Невозможно открыть или сохранить файл закладки \"%s\""
 
 
+msgid "Already bookmarked: \"%s\""
+msgstr "Уже в закладках: \"%s\""
+
+
 msgid "Failure to perform external file operation on \"%s\""
 msgstr "Не удалось выполнить внешнюю файловую операцию для \"%s\""
 
@@ -149189,6 +149433,10 @@ msgid "Add Group Input"
 msgstr "Добавить входы группы"
 
 
+msgid "Add a new collection as a child of the scene collection"
+msgstr "Добавить новую коллекцию как дочернюю к коллекции сцены"
+
+
 msgid "Remove Color Tag"
 msgstr "Удалить цветовой тег"
 
@@ -150224,6 +150472,10 @@ msgstr "Тип дорожки не установлен."
 
 msgid "Filename '%s' too long (max length %zu, was %zu)"
 msgstr "Имя файла \"%s\" слишком длинное (максимальная длина %zu, было %zu)"
+
+
+msgid "File '%s' has no audio track with index %d"
+msgstr "В файле \"%s\" нет звукового трека с индексом %d"
 
 
 msgid "File '%s' has no streams to load"
@@ -152025,6 +152277,10 @@ msgid "Error writing video frame: %s"
 msgstr "Ошибка записи видеокадра: %s"
 
 
+msgid "Hardware video encoding is not available (%s), using software encoding"
+msgstr "Аппаратное кодирование видео недоступно (%s), используется программное кодирование"
+
+
 msgid "Audio sample format unsupported"
 msgstr "Формат аудиообразца не поддерживается"
 
@@ -152731,10 +152987,6 @@ msgid "Mesh '%s', Attribute '%s' (domain %d, type %d) cannot be converted to USD
 msgstr "Меш \"%s\", Атрибут \"%s\" (домен %d, тип %d) не могут быть преобразованы в USD"
 
 
-msgid "USD export: Simple subdivision not supported, exporting subdivided mesh"
-msgstr "Экспорт USD: простое подразделение не поддерживается, экспортируется подразделённый меш"
-
-
 msgid "Instances number '%d' does not match transforms size '%d'"
 msgstr "Количество экземпляров '%d' не соответствует размеру трансформаций '%d'"
 
@@ -152889,6 +153141,10 @@ msgstr "\"%s\" не имеет буквенно-цифрового суффик�
 
 msgid "%s: expected %s type, not %s"
 msgstr "%s: ожидался тип %s, а не %s"
+
+
+msgid "%s: cannot assign to struct '%s'"
+msgstr "%s: невозможно присвоить значение структуре \"%s\""
 
 
 msgid "%s: expected ID type, not %s"
@@ -156558,8 +156814,8 @@ msgid "Adjusts the saturation of the glare"
 msgstr "Регулирует насыщенность бликов"
 
 
-msgid "Tints the glare. Consider desaturating the glare to more accurate tinting"
-msgstr "Придаёт оттенок бликам. Рассматривать возможность обесцвечивания бликов для более точного придания оттенка"
+msgid "Tints the glare. Consider desaturating the glare for more accurate tinting"
+msgstr "Придаёт бликам оттенок. Для более точного тонирования рекомендуется снизить насыщенность бликов"
 
 
 msgid "The size of the glare relative to the image. 1 means the glare covers the entire image, 0.5 means the glare covers half the image, and so on"
@@ -161856,7 +162112,7 @@ msgstr "Коэффициент преломления"
 
 
 msgid "Thin Film Thickness"
-msgstr "Толщина тонкой плёнки"
+msgstr "Толщина"
 
 
 msgid "Thin Film IOR"
@@ -162011,12 +162267,56 @@ msgid "Amount of anisotropy for reflection. Higher values give elongated highlig
 msgstr "Величина анизотропии для отражения. Более высокие значения дают удлинённые блики вдоль направления касательной"
 
 
-msgid "Thin Wall"
-msgstr "Тонкая стенка"
+msgid "Base Weight"
+msgstr "Вес"
 
 
-msgid "Diffuse Roughness"
+msgid "Base Metalness"
+msgstr "Металличность"
+
+
+msgid "Base Diffuse Roughness"
 msgstr "Шероховатость рассеяния"
+
+
+msgid "Specular Weight"
+msgstr "Вес"
+
+
+msgid "Specular Roughness"
+msgstr "Шероховатость"
+
+
+msgid "Specular Roughness Anisotropy"
+msgstr "Анизотропия шероховатости"
+
+
+msgid "Specular IOR"
+msgstr "Коэффициент преломления"
+
+
+msgid "Transmission Weight"
+msgstr "Вес пропускания"
+
+
+msgid "Transmission Depth"
+msgstr "Глубина трансмиссии"
+
+
+msgid "Transmission Scatter"
+msgstr "Рассеивание"
+
+
+msgid "Transmission Scatter Anisotropy"
+msgstr "Анизотропия рассеивания"
+
+
+msgid "Transmission Dispersion Scale"
+msgstr "Масштаб дисперсии"
+
+
+msgid "Transmission Dispersion Abbe Number"
+msgstr "Число Аббе дисперсии"
 
 
 msgid "Subsurface Weight"
@@ -162025,6 +162325,302 @@ msgstr "Вес подповерхностного рассеивания"
 
 msgid "Subsurface Radius"
 msgstr "Радиус подповерхностного рассеивания"
+
+
+msgid "Subsurface Radius Scale"
+msgstr "Масштаб радиуса"
+
+
+msgid "Subsurface Scatter Anisotropy"
+msgstr "Анизотропия рассеивания"
+
+
+msgid "Coat Weight"
+msgstr "Вес верхнего слоя"
+
+
+msgid "Coat Color"
+msgstr "Цвет"
+
+
+msgid "Coat Roughness"
+msgstr "Шероховатость верхнего слоя"
+
+
+msgid "Coat Roughness Anisotropy"
+msgstr "Анизотропия шероховатости"
+
+
+msgid "Coat IOR"
+msgstr "Коэффициент преломления"
+
+
+msgid "Coat Darkening"
+msgstr "Затемнение"
+
+
+msgid "Fuzz Weight"
+msgstr "Вес"
+
+
+msgid "Fuzz Color"
+msgstr "Цвет"
+
+
+msgid "Fuzz Roughness"
+msgstr "Шероховатость"
+
+
+msgid "Emission Luminance"
+msgstr "Яркость"
+
+
+msgid "Emission Color"
+msgstr "Цвет излучения"
+
+
+msgid "Thin Film Weight"
+msgstr "Вес"
+
+
+msgid "Geometry Opacity"
+msgstr "Непрозрачность"
+
+
+msgid "Geometry Thin Walled"
+msgstr "Тонкостенная"
+
+
+msgid "Geometry Normal"
+msgstr "Нормаль"
+
+
+msgid "Geometry Tangent"
+msgstr "Тангенс"
+
+
+msgid "Geometry Coat Normal"
+msgstr "Нормаль покрытия"
+
+
+msgid "Geometry Coat Tangent"
+msgstr "Касательная покрытия"
+
+
+msgid "The bulk material structure, consisting of a mix of metal and dielectric components"
+msgstr "Основная структура материала, состоящая из смеси металлического и диэлектрического компонентов"
+
+
+msgid "Scalar multiplier of the Base Color"
+msgstr "Скалярный множитель основного цвета"
+
+
+msgid "Color of the diffuse component, and the metallic reflection at normal incidence"
+msgstr "Цвет диффузного компонента и металлического отражения при падении лучей по нормали к поверхности"
+
+
+msgid "Blends between dielectric and metallic components. At 0.0 the material is fully dielectric, at 1.0 it is fully metallic"
+msgstr "Смешивает диэлектрический и металлический компоненты. При \"0.0\" материал полностью диэлектрический, при \"1.0\" – полностью металлический"
+
+
+msgid "Roughness of the diffuse component. 0.0 is perfect Lambertian reflection, 1.0 is fully Oren-Nayar"
+msgstr "Шероховатость диффузного компонента. \"0.0\" – идеальное ламбертово отражение, \"1.0\" – полностью модель Орена-Наяра"
+
+
+msgid "Controls the primary specular reflection component of the base dielectric"
+msgstr "Управляет основным компонентом зеркального отражения базового диэлектрика"
+
+
+msgid "Modulates the dielectric reflectivity at normal incidence, and the metallic reflection. When it is 0.0, the specular reflection disappears entirely; when above 1.0, the reflectivity is increased above the level specified by Specular IOR"
+msgstr "Модулирует коэффициент отражения диэлектрика при падении по нормали и металлическое отражение. При значении \"0.0\" зеркальное отражение полностью исчезает; при значении выше \"1.0\" отражательная способность увеличивается сверх уровня, заданного параметром \"Коэффициента преломления бликов (Specular - IOR)\""
+
+
+msgid "Tints the metallic reflection at near-grazing incidence, and the whole dielectric reflection"
+msgstr "Окрашивает металлическое отражение при углах, близких к скользящим, и всё диэлектрическое отражение"
+
+
+msgid "Specifies microfacet roughness for both dielectric and metallic components. 0.0 is perfect mirror reflection, 1.0 is completely rough"
+msgstr "Задаёт шероховатость микрограней как для диэлектрического, так и для металлического компонентов. \"0.0\" – идеальное зеркальное отражение, \"1.0\" – полная шероховатость"
+
+
+msgid "Amount of anisotropy for glossy, transmission and metallic components. Higher values give elongated highlights along the tangent direction"
+msgstr "Степень анизотропии для глянцевого, пропускающего и металлического компонентов. Более высокие значения вытягивают блики вдоль касательного направления"
+
+
+msgid "Controls the refractive index of the dielectric. For most materials, the IOR is between 1.0 (vacuum and air) and 4.0 (germanium). The default value of 1.5 is a good approximation for glass"
+msgstr "Управляет коэффициентом преломления диэлектрика. Для большинства материалов IOR находится в диапазоне от \"1.0\" (вакуум и воздух) до \"4.0\" (германий). Значение по умолчанию \"1.5\" является хорошим приближением для стекла"
+
+
+msgid "For modeling materials that transmit and refract light into the object interior, ranging from clear or colored glass and liquids to translucent materials with significant scattering such as fruit juice, murky water, and opalescent glass"
+msgstr "Для моделирования материалов, пропускающих и преломляющих свет внутрь объекта: от прозрачного или цветного стекла и жидкостей до полупрозрачных материалов со значительным рассеиванием, таких как фруктовый сок, мутная вода и опалесцирующее стекло"
+
+
+msgid "Blends between transmission and other opaque components (glossy-diffuse and subsurface)"
+msgstr "Смешивает пропускание и другие непрозрачные компоненты (глянцево-диффузный и подповерхностный)"
+
+
+msgid "Tint the dielectric refraction"
+msgstr "Придаёт оттенок преломлению диэлектрика"
+
+
+msgid "Controls the depth into the medium at which the transmission color is realized; if zero, interior medium is absent, and transmission color acts as a constant (on-surface) transmission tint"
+msgstr "Управляет глубиной проникновения в среду, на которой достигается цвет пропускания; если значение равно нулю, внутренняя среда отсутствует, а цвет пропускания действует как постоянный (поверхностный) оттенок пропускания"
+
+
+msgid "Scattering coefficient of the interior medium"
+msgstr "Коэффициент рассеивания внутренней среды"
+
+
+msgid "Directionality of the scattering of the interior medium. Zero is isotropic, negative is backward, positive is forward"
+msgstr "Направленность рассеивания внутренней среды. Ноль – изотропное рассеивание, отрицательные значения – назад, положительные – вперёд"
+
+
+msgid "Scales the amount of dispersion"
+msgstr "Масштабирует величину дисперсии"
+
+
+msgid "Abbe number of the base dielectric medium. Smaller number gives stronger dispersion"
+msgstr "Число Аббе базовой диэлектрической среды. Меньшие значения усиливают дисперсию"
+
+
+msgid "Generates a soft appearance due to light scattering under the surface. Used to render materials such as skin, milk and wax"
+msgstr "Создаёт мягкий вид за счёт рассеивания света под поверхностью. Используется для рендеринга таких материалов, как кожа, молоко и воск"
+
+
+msgid "Blends between diffuse-glossy and subsurface components"
+msgstr "Смешивает диффузно-глянцевый и подповерхностный компоненты"
+
+
+msgid "The observed reflection albedo color of the subsurface"
+msgstr "Наблюдаемый цвет альбедо отражения подповерхностного слоя"
+
+
+msgid "The average distance that a ray travels through the medium before being absorbed or scattered. Together with Subsurface Radius Scale, this controls the apparent density of the medium"
+msgstr "Среднее расстояние, которое луч проходит сквозь среду до поглощения или рассеивания. Вместе с параметром \"Масштаб радиуса подповерхностного рассеивания (Subsurface - Radius Scale)\" это определяет кажущуюся плотность среды"
+
+
+msgid "Multiplier to Subsurface Radius per color channel. The default value approximates Rayleigh scattering"
+msgstr "Множитель для радиуса подповерхностного рассеивания по каждому цветовому каналу. Значение по умолчанию приближённо соответствует рэлеевскому рассеиванию"
+
+
+msgid "Directionality of scattering within the subsurface medium. Zero scatters uniformly in all directions, positive values scatter more in the forward direction, and negative values scatter more backwards. For example, skin has been measured to have an anisotropy of 0.8"
+msgstr "Направленность рассеивания внутри подповерхностной среды. При нулевом значении свет рассеивается равномерно во всех направлениях, при положительных – преимущественно вперёд, при отрицательных – преимущественно назад. Например, для кожи измеренное значение анизотропии составляет \"0.8\""
+
+
+msgid "A layer of coat on top of the material that transmits and possibly absorbs light, to simulate the appearance of objects with colored varnish or lacquer"
+msgstr "Слой покрытия поверх материала, который пропускает и может поглощать свет, имитируя вид объектов, покрытых цветным или прозрачным лаком"
+
+
+msgid "Coverage weight of the coat layer"
+msgstr "Вес покрытия верхнего слоя"
+
+
+msgid "Observed tint color of the underlying base at normal incidence due to absorption in the coat"
+msgstr "Наблюдаемый оттенок нижележащей основы при падении лучей по нормали, возникающий из-за поглощения света в слое покрытия"
+
+
+msgid "Roughness of the coat layer"
+msgstr "Шероховатость слоя покрытия"
+
+
+msgid "Anisotropy of the coat layer"
+msgstr "Анизотропия слоя покрытия"
+
+
+msgid "Refractive index of the coat layer"
+msgstr "Коэффициент преломления слоя покрытия"
+
+
+msgid "Default to 1 for physically correct darkening effect due to internal reflections in the coat. When set to 0, the base albedo is boosted so that the observed coated color matches the specified base layer color"
+msgstr "По умолчанию установлено значение \"1\" для физически корректного эффекта затемнения из-за внутренних отражений в слое покрытия. При значении \"0\" альбедо основы усиливается так, чтобы наблюдаемый цвет с покрытием соответствовал заданному цвету базового слоя"
+
+
+msgid "The topmost scattering layer simulating fuzzy or dusty appearance, producing a specular highlight at grazing angles"
+msgstr "Самый верхний рассеивающий слой, имитирующий ворсистую или запылённую поверхность и создающий блик на скользящих углах"
+
+
+msgid "Coverage weight of the fuzz layer"
+msgstr "Вес покрытия слоя ворса"
+
+
+msgid "Color of the fuzz reflection"
+msgstr "Цвет отражения ворса"
+
+
+msgid "Controls how fiber-like the fuzz layer is. At low roughness the fuzz produces a high-sheen fabric appearance, while at high roughness it produces a dusty appearance"
+msgstr "Управляет тем, насколько волокнистым выглядит слой ворса. При низкой шероховатости ворс придаёт вид ткани с сильным отливом, а при высокой – вид запылённой поверхности"
+
+
+msgid "Light emission from the base layer"
+msgstr "Излучение света от базового слоя"
+
+
+msgid "Emission luminance"
+msgstr "Яркость"
+
+
+msgid "Color of light emission from the surface"
+msgstr "Цвет светового излучения от поверхности"
+
+
+msgid "Simulates the effect of rainbow-like color fringes due to interference of a thin film sitting on top of the material"
+msgstr "Имитирует эффект радужных цветовых полос, возникающий из-за интерференции света в тонкой плёнке поверх материала"
+
+
+msgid "Coverage weight of the thin film"
+msgstr "Вес покрытия тонкой плёнки"
+
+
+msgid "Thickness of the thin film in micrometers"
+msgstr "Толщина тонкой плёнки в микрометрах"
+
+
+msgid "Refractive index of the thin film"
+msgstr "Коэффициент преломления тонкой плёнки"
+
+
+msgid "Geometry-related properties"
+msgstr "Геометрические свойства"
+
+
+msgid "Controls the transparency of the material, at 0.0 it is fully transparent, and at 1.0 fully opaque"
+msgstr "Управляет прозрачностью материала: при \"0.0\" он полностью прозрачен, а при \"1.0\" – полностью непрозрачен"
+
+
+msgid "When enabled, the geometry becomes a thin structure with the same material on both sides. Useful for modeling thin objects such as window, papers and leaves"
+msgstr "При включении геометрия становится тонкой структурой с одинаковым материалом с обеих сторон. Полезно для моделирования тонких объектов, таких как оконные стёкла, бумага и листья"
+
+
+msgid "Shading normal of the base layer"
+msgstr "Нормаль затенения базового слоя"
+
+
+msgid "Tangent direction of the anisotropy on the base layer"
+msgstr "Направление касательной для анизотропии базового слоя"
+
+
+msgid "Shading normal of the coat layer"
+msgstr "Нормаль затенения слоя покрытия"
+
+
+msgid "Tangent direction of the anisotropy on the coat layer"
+msgstr "Направление касательной для анизотропии слоя покрытия"
+
+
+msgid "Subsurface"
+msgstr "Подповерхность"
+
+
+msgid "Fuzz"
+msgstr "Ворс"
+
+
+msgid "Thin Wall"
+msgstr "Тонкая стенка"
+
+
+msgid "Diffuse Roughness"
+msgstr "Шероховатость рассеяния"
 
 
 msgid "Subsurface Scale"
@@ -162043,30 +162639,6 @@ msgid "Anisotropic Rotation"
 msgstr "Поворот анизотропии"
 
 
-msgid "Transmission Weight"
-msgstr "Вес пропускания"
-
-
-msgid "Transmission Dispersion Scale"
-msgstr "Масштаб дисперсии"
-
-
-msgid "Transmission Dispersion Abbe Number"
-msgstr "Число Аббе дисперсии"
-
-
-msgid "Coat Weight"
-msgstr "Вес верхнего слоя"
-
-
-msgid "Coat Roughness"
-msgstr "Шероховатость верхнего слоя"
-
-
-msgid "Coat IOR"
-msgstr "IOR верхнего слоя"
-
-
 msgid "Coat Normal"
 msgstr "Нормаль верхнего слоя"
 
@@ -162077,10 +162649,6 @@ msgstr "Вес эффекта лоска"
 
 msgid "Sheen Roughness"
 msgstr "Шероховатость эффекта лоска"
-
-
-msgid "Emission Color"
-msgstr "Цвет излучения"
 
 
 msgctxt "NodeTree"
@@ -162128,7 +162696,7 @@ msgstr "Тонкая структура, состоящая из одинако�
 
 
 msgid "Specifies microfacet roughness of the diffuse base (0.0 is perfect lambertian reflection, 1.0 is completely rough)"
-msgstr "Определяет шероховатость микрограней рассеивающей основы (\"0.0\" — идеальное ламбертовское отражение, \"1.0\" — полностью шероховатая)"
+msgstr "Определяет шероховатость микрограней рассеивающей основы (\"0.0\" — идеальное ламбертово отражение, \"1.0\" — полностью шероховатая)"
 
 
 msgid "Blend between diffuse surface and subsurface scattering. Typically should be zero or one (either fully diffuse or subsurface)"
@@ -162175,10 +162743,6 @@ msgid "Linearly scales the amount of dispersion"
 msgstr "Линейное масштабирование величины дисперсии"
 
 
-msgid "Abbe number of the base dielectric medium. Smaller number gives stronger dispersion"
-msgstr "Число Аббе базовой диэлектрической среды. Меньшие значения усиливают дисперсию"
-
-
 msgid "Controls the intensity of the coat layer, both the reflection and the tinting. Typically should be zero or one for physically-based materials"
 msgstr "Управляет интенсивностью слоя покрытия, как отражением, так и оттенком. Обычно должно быть равно нулю или единице для материалов, основанных на физике"
 
@@ -162207,20 +162771,12 @@ msgid "Color of the sheen reflection"
 msgstr "Цвет отражения лоска"
 
 
-msgid "Color of light emission from the surface"
-msgstr "Цвет светового излучения от поверхности"
-
-
 msgid "Strength of the emitted light. A value of 1.0 ensures that the object in the image has the exact same color as the Emission Color"
 msgstr "Сила излучаемого света. Значение \"1.0\" гарантирует, что объект на изображении имеет тот же цвет, что и цвет излучения"
 
 
 msgid "IOR Level"
 msgstr "Уровень IOR"
-
-
-msgid "Subsurface"
-msgstr "Подповерхность"
 
 
 msgid "Sheen"
@@ -162500,10 +163056,6 @@ msgstr "Глубина глянца"
 
 msgid "Transparent Depth"
 msgstr "Глубина прозрачности"
-
-
-msgid "Transmission Depth"
-msgstr "Глубина трансмиссии"
 
 
 msgid "Portal Depth"
@@ -163173,6 +163725,14 @@ msgstr "Перемещённая дорожка является родител�
 
 msgid "Cannot move strip to different scene"
 msgstr "Невозможно переместить дорожку в другую сцену"
+
+
+msgid "Effect chain of moved strip includes provided meta strip or its parent"
+msgstr "Цепочка эффектов перемещаемой дорожки включает указанную мета-дорожку или её родительскую дорожку"
+
+
+msgid "Effect chain of moved strip is not in the same meta strip"
+msgstr "Цепочка эффектов перемещаемой дорожки не находится в той же мета-дорожке"
 
 
 msgid "Recursion detected in video sequencer. Strip %s at frame %d will not be rendered"
@@ -165408,6 +165968,10 @@ msgstr "2D-Координаты экранного пространства в �
 
 msgid "Input 3D coordinates in world space"
 msgstr "Входные 3D-координаты в пространстве мира"
+
+
+msgid "Tints the glare. Consider desaturating the glare to more accurate tinting"
+msgstr "Придаёт оттенок бликам. Рассматривать возможность обесцвечивания бликов для более точного придания оттенка"
 
 
 msgid "Chromatic Aberration"
@@ -176336,11 +176900,6 @@ msgstr "Удалить штрихи GPencil"
 
 # BFA - machine translated, please review
 msgctxt "Operator"
-msgid "Bridge"
-msgstr "Мост"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
 msgid "Loft"
 msgstr "Лофт"
 
@@ -182550,7 +183109,7 @@ msgstr "Создать файл"
 
 # BFA - reworded, Blender: "Operator Search..."
 msgid "Operator Search"
-msgstr "Поиск операции…"
+msgstr "Поиск операторов..."
 
 # BFA - reworded, Blender: "Orientation"
 msgid "Orientation:"
@@ -182979,31 +183538,6 @@ msgstr "Кадры, по которым вычисляется диапазон"
 # BFA - machine translated, please review
 msgid "Bake Clipping"
 msgstr "Запекание отсечки"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Delete Invalid Bookmarks"
-msgstr "Удалить недействительные закладки"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Rip UVs and Move"
-msgstr "Разорвать UV и переместить"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Pick DOF Distance"
-msgstr "Выбрать расстояние глубины резкости"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Curve Between Selected"
-msgstr "Изогнуть между выделенными"
-
-# BFA - machine translated, please review
-msgctxt "Operator"
-msgid "Fit to Annotation"
-msgstr "Подогнать по аннотации"
 
 # BFA - machine translated, please review
 msgid "Gizmo Modes"
@@ -183697,3 +184231,300 @@ msgstr "Нет разделов"
 # BFA - machine translated, please review
 msgid "{:s}: {:d}"
 msgstr "{:s}: {:d}"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_nla.py
+msgctxt "Operator"
+msgid "Linked Duplicate"
+msgstr "Дубликат (связанный)"
+
+# BFA - kept, Blender dropped this string, still used in source/blender/editors/space_outliner/outliner_collections.cc
+msgid "Add a new collection"
+msgstr "Добавить новую коллекцию"
+
+# BFA - reworded, Blender: "Change Path/Files..."
+msgctxt "Operator"
+msgid "Change Path/Files"
+msgstr "Поменять директории/файлы"
+
+# BFA - reworded, Blender: "Pick DOF Distance"
+msgctxt "Operator"
+msgid "DOF Distance (Pick)"
+msgstr "Расстояние глубины резкости (выбрать)"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_view3d.py
+msgctxt "Operator"
+msgid "Delete Segment"
+msgstr "Удалить сегмент"
+
+# BFA - reworded, Blender: "Export Keying Set to a Python script"
+msgid "Export Keying Set\nExport Keying Set to a Python script\nImport goes across Text Editor. Open, then run the Python file"
+msgstr "Экспортировать набор ключей в скрипт Python"
+
+# BFA - reworded, Blender: "Mark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgid "Clear Useless Actions\nMark actions with no F-Curves for deletion after save and reload of file preserving \"action libraries\""
+msgstr "Отметить действия без F-кривых для удаления после сохранения и перезагрузки файла с сохранением \"библиотек действий\""
+
+# BFA - reworded, Blender: "Connect active node to the active output node of the node tree"
+msgid "Connect active node to the active output node of the node tree. \nOnly works under mouse cursor"
+msgstr "Подключить активную ноду к активной выходной ноде дерева нод"
+
+# BFA - reworded, Blender: "Execute the current console line as a Python expression"
+msgid "Console Execute\nExecute the current console line as a Python expression"
+msgstr "Выполнить текущую строку консоли как выражение Python"
+
+# BFA - reworded, Blender: "Evaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgid "Console Autocomplete\nEvaluate the namespace up until the cursor and give a list of options or complete the name if there is only one"
+msgstr "Вычислить пространство имён перед курсором и предложить список вариантов имени или дополнить автоматически, если вариант всего один"
+
+# BFA - reworded, Blender: "Print a message when the terminal initializes"
+msgid "Console Banner\nPrint a message when the terminal initializes"
+msgstr "Вывести сообщение при инициализации терминала"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr "Установить текущий язык этой консоли"
+
+# BFA - reworded, Blender: "Fill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgid "Fill Range by Selection\nFill the Range Min/Max entries by the min/max distance between selected mesh objects and the source object (either a user-specified object or the active camera)"
+msgstr "Заполните записи диапазона Min/Max минимальным/максимальным расстоянием между выделенными меш-объектами и исходным объектом (либо указанным пользователем объектом, либо активной камерой)"
+
+# BFA - reworded, Blender: "Edit image in an external application"
+msgid "Image Edit Externally\nEdit image in an external application"
+msgstr "Редактировать изображение во внешнем редакторе"
+
+# BFA - reworded, Blender: "Edit a snapshot of the 3D Viewport in an external image editor"
+msgid "Project Edit\nEdit a snapshot of the 3D Viewport in an external image editor"
+msgstr "Редактировать снимок 3D-вьюпорта во внешнем редакторе изображений"
+
+# BFA - reworded, Blender: "Project edited image back onto the object"
+msgid "Project Apply\nProject edited image back onto the object"
+msgstr "Проецировать отредактированное изображение назад на объект"
+
+# BFA - reworded, Blender: "Sets a Subdivision Surface level (1 to 5)"
+msgid "Subdivision Set\nSets a Subdivision Surface Level (1 to 5)"
+msgstr "Устанавливает уровень подразделения поверхности (от 1 до 5)"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "Воспроизвести кадры или видео рендера во внешнем проигрывателе"
+
+# BFA - reworded, Blender: "Deinterlace all selected movie sources"
+msgid "Deinterlace Movies\nDeinterlace all selected movie sources"
+msgstr "Удалить чересстрочную развёртку для выбранных видеоисточников"
+
+# BFA - reworded, Blender: "Follow UVs from active quads along continuous face loops"
+msgid "Follow Active Quads\nFollow UVs from active quads along continuous face loops"
+msgstr "Следовать UV-вершинам активных четырёхугольных граней вдоль непрерывных петель граней"
+
+# BFA - reworded, Blender: "Pack each face's UVs into the UV bounds"
+msgid "Lightmap Pack\nPack each face's UV's into the UV bounds"
+msgstr "Упаковать UV-развёртку для каждой грани в UV-границы"
+
+# BFA - reworded, Blender: "Extrude each individual face separately along local normals"
+msgid "Extrude Individual\nExtrude each individual face separately along local normals"
+msgstr "Экструдировать каждую грань индивидуально и переместить каждую вдоль своей нормали"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Extrude region together along the average normal"
+msgid "Extrude Region\nExtrude region together along the average normal\nHotkey Only Tool! Please use the hotkey to use this tool"
+msgstr "Экструдировать участок\nЭкструдировать и переместить вдоль среднего значения их нормалей\nИнструмент только для горячей клавиши! Используйте горячую клавишу, чтобы использовать этот инструмент"
+
+# BFA - reworded, Blender: "Open online reference docs in a web browser"
+msgid "View Documentation\nOpen online reference docs in a web browser"
+msgstr "Открыть документацию из онлайн-справочника в браузере"
+
+# BFA - reworded, Blender: "F-Curve visibility in Graph Editor"
+msgid "Visibility\nF-Curve visibility in Graph Editor"
+msgstr "Видимость F-кривой в редакторе графов"
+
+# BFA - reworded, Blender: "Grease Pencil layer is visible in the viewport"
+msgid "Visibility\nGrease Pencil layer is visible in the viewport"
+msgstr "Слой Grease Pencil показывается во вьюпорте"
+
+# BFA - reworded, Blender: "Toggle visibility of Channels in Graph Editor for editing"
+msgid "Visibility\nToggle visibility of Channels in Graph Editor for editing"
+msgstr "Переключить видимость каналов в редакторе графов для возможности редактирования"
+
+# BFA - reworded, Blender: "Enable F-Curve modifiers"
+msgid "Enable F-Curve modifiers\nEnables or disables existing F-Curve modifiers"
+msgstr "Включить модификаторы F-кривых"
+
+# BFA - reworded, Blender: "Make channels grouped under this channel visible"
+msgid "Expand\nMake channels grouped under this channel visible"
+msgstr "Сделать видимыми все каналы, сгруппированные под этим каналом"
+
+# BFA - reworded, Blender: "NLA Track is the only one evaluated in this animation data-block, with all others muted"
+msgid "Solo\nNLA Track is the only one evaluated in this animation data, with all others muted"
+msgstr "Выполняется только НЛА-трек в этом датаблоке анимации, все остальные выключены"
+
+# BFA - reworded, Blender: "Does F-Curve contribute to result"
+msgid "Mute Channel\nDoes F-Curve contribute to result"
+msgstr "Влияет ли F-кривая на результат"
+
+# BFA - reworded, Blender: "Temporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgid "Mute\nTemporarily disable NLA stack evaluation (i.e. only the active action is evaluated)"
+msgstr "Временно отключить расчёт стека НЛА (т. е. рассчитывать только активное действие)"
+
+# BFA - reworded, Blender: "Do channels contribute to result (toggle channel muting)"
+msgid "Mute Channel\nDo channels contribute to result (toggle channel muting)"
+msgstr "Включить влияние каналов на результат (переключить заглушение каналов)"
+
+# BFA - reworded, Blender: "Display action without any time remapping (when unpinned)"
+msgid "Pin\nDisplay action without any time remapping (when unpinned)"
+msgstr "Показывать действие без преобразования времени (если незакреплено)"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "Присоединить выделенные объекты к активному объекту"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Select face loop under the cursor"
+msgid "Select face loop under the cursor\nMouse Operator, please use the mouse"
+msgstr "Выделить петлю граней под курсором\nОперация мышкой, пожалуйста, используйте мышку"
+
+# BFA - reworded, Blender: "Set easing type for the F-Curve segments starting from the selected keyframes"
+msgid "Easing Mode\nSet easing type for the F-Curve segments starting from the selected keyframes"
+msgstr "Установить тип ослабления для сегментов F-кривых, начинающихся с выделенных ключевых кадров"
+
+# BFA - reworded, Blender: "Set type of keyframe for the selected keyframes"
+msgid "Keyframe Type\nSet type of keyframe for the selected keyframes"
+msgstr "Установить тип ключевых кадров для выделенных ключевых кадров"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set 2D cursor location"
+msgid "Set 2D cursor location\nHotkey only Tool. Please use the hotkey in the 2D View"
+msgstr "Установить положение 2D-курсора\nИнструмент только для горячей клавиши. Используйте горячую клавишу в 2D-виде"
+
+# BFA - reworded, Blender: "Hide unselected rather than selected curves"
+msgid "Unselected\nHide unselected rather than selected curves"
+msgstr "Скрыть невыделенные кривые"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set the location of the 3D cursor"
+msgid "Set the location of the 3D cursor\nHotkey Only Tool. Please use the hotkey in the 3D View"
+msgstr "Установить положение 3D-курсора\nИнструмент только для горячей клавиши. Используйте горячую клавишу в 3D-виде"
+
+# BFA - reworded, Blender: "Transparent scene display. Allow selecting through items"
+msgid "Transparent scene display. Allow selecting through items\nAlternative shortcut: Alt Y"
+msgstr "Прозрачное отображение сцены. Возможность выделения сквозь элементы"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Set 2D cursor location"
+msgid "Set 2D cursor location\nHotkey Only Tool. Please use the hotkey in the 2D View"
+msgstr "Установить положение 2D-курсора\nИнструмент только для горячей клавиши. Используйте горячую клавишу в 2D-виде"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Affect only vertices connected to the active vertex under the brush"
+msgid "Affect only vertices connected to the active vertex under the brush \nGlobal Auto Masking from Header will override brush settings"
+msgstr "Влияние кисти распространяется только на точки, соединённые с ближайшей к кисти\nГлобальное автомаскирование из заголовка переопределит настройки кисти"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Do not affect vertices on peaks, based on the surface curvature"
+msgid "Do not affect vertices on peaks, based on the surface curvature \nGlobal Auto Masking from Header will override brush settings"
+msgstr "Не затрагивать вершины в пике, исходя из кривизны поверхности\nГлобальное автомаскирование из заголовка переопределит настройки кисти"
+
+# BFA - machine translated, please review
+# BFA - reworded, Blender: "Do not affect vertices within crevices, based on the surface curvature"
+msgid "Do not affect vertices within crevices, based on the surface curvature \nGlobal Auto Masking from Header will override brush settings"
+msgstr "Не затрагивать вершины внутри углублений, исходя из кривизны поверхности\nГлобальное автомаскирование из заголовка переопределит настройки кисти"
+
+# BFA - reworded, Blender: "Color strength for new strokes (affect alpha factor of color)"
+msgid "Color strength for new strokes (affect alpha factor of color)\nHotkey in the default keymap: C"
+msgstr "Интенсивность цвета для новых штрихов (влияет на альфа-канал цвета)"
+
+# BFA - reworded, Blender: "Vertex weight when brush is applied"
+msgid "Vertex weight when brush is applied\nHotkey in the default keymap: V"
+msgstr "Вес вершины после применения кисти"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "Сила эффекта применения кисти"
+
+# BFA - reworded, Blender: "Show the parallax correction volume in the 3D view"
+msgid "Show the parallax correction volume in the 3D view\nThe Parallax checkbox turns active when Custom Parallax is activated"
+msgstr "Показать корректирующий объём параллакса в 3D-виде"
+
+# BFA - reworded, Blender: "The node group is used as a tool"
+msgid "The node group is used as a tool\nOnly relevant for marked nodegroups as assets"
+msgstr "Группа нод используется как инструмент"
+
+# BFA - reworded, Blender: "The node group is used as a geometry modifier"
+msgid "The node group is used as a geometry modifier\nOnly relevant for marked nodegroups as assets"
+msgstr "Группа нод используется как модификатор геометрии"
+
+# BFA - reworded, Blender: "Create a simple stroke with basic colors"
+msgid "Create a simple stroke with basic colors\nSwitch to Draw mode to draw grease pencil strokes"
+msgstr "Создать простой штрих с базовыми цветами"
+
+# BFA - reworded, Blender: "Weight to assign in vertex groups"
+msgid "Weight to assign in vertex groups\nHotkey in default keymap: V"
+msgstr "Вес, назначаемый для группы вершин"
+
+# BFA - reworded, Blender: "Maximum edge length for dynamic topology sculpting (in pixels)"
+msgid "Maximum edge length for dynamic topology sculpting (in pixels)\nHotkey in the default keymap: S"
+msgstr "Максимальная длина рёбер в скульптинге с динамической топологией (в пикселях)"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "Радиус кисти в пикселях"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "Интенсивность кисти"
+
+# BFA - reworded, Blender: "Partial overlay on top of the sequencer with a frame offset"
+msgid "Partial overlay on top of the sequencer with a frame offset\nHotkey in the default keymap: Shift o"
+msgstr "Частичное наложение поверх секвенсора со смещением кадра"
+
+# BFA - reworded, Blender: "Show material color"
+msgid "Show material color\nExclusive to Eevee and Cycles, not Workspace"
+msgstr "Показывать цвет материалов"
+
+# BFA - reworded, Blender: "Synchronize the visible timeline range with other time-based editors"
+msgid "Synchronize the visible timeline range with other time-based editors\nEach editor to sync needs to have Sync Visible Range on"
+msgstr "Синхронизировать видимый диапазон временной шкалы с другими временными редакторами"
+
+# BFA - reworded, Blender: "Display faces over the image"
+msgid "Display faces over the image\nDoes not work when Display Stretch is active"
+msgstr "Рисовать грани поверх изображения"
+
+# BFA - reworded, Blender: "Show the grid over the image"
+msgid "Show the grid over the image\nRequires an image to be active and loaded"
+msgstr "Отображать сетку поверх изображения"
+
+# BFA - reworded, Blender: "Number of subdivisions between grid lines"
+msgid "Number of subdivisions between grid lines\nJust active with a Unit System of None"
+msgstr "Количество подразделений между линиями сетки"
+
+# BFA - reworded, Blender: "Vertex Paint mix factor"
+msgid "Vertex Paint mix factor\nNot in wireframe or render shading mode"
+msgstr "Коэффициент смеси цветов вершин"
+
+# BFA - reworded, Blender: "Refine tangential coefficients of distortion model during camera solving"
+msgid "Refine tangential coefficients of distortion model during camera solving\nActivates with camera lens distortion model Brown\nSee sidebar > Track > Camera > Lens Distortion "
+msgstr "Уточнить тангенциальные коэффициенты модели искажения расчёте движения камеры"
+
+# BFA - machine translated, please review
+msgid "Remove \nShift + Click to set users to zero, data will then not be saved\nTo delete the file completely make sure it has no Fake User assigned\nThen either restart Bforartists, or Purge the file"
+msgstr "Удалить\nShift + щелчок устанавливает число пользователей в ноль, данные после этого не будут сохранены\nЧтобы полностью удалить файл, убедитесь, что ему не назначен фиктивный пользователь\nЗатем перезапустите Bforartists или очистите файл"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "Привести в порядок"
+
+# BFA - machine translated, please review
+msgid "Tear Off Panel"
+msgstr "Отделить панель"
+
+# BFA - machine translated, please review
+msgid "Tear Off Stack"
+msgstr "Отделить стек"
+
+# BFA - machine translated, please review
+msgid "Show the key maps that are in no other entry of the tree"
+msgstr "Показывать карты клавиш, которых нет ни в одной другой записи дерева"
+
+# BFA - machine translated, please review
+msgid "Not used by any tool"
+msgstr "Не используется ни одним инструментом"

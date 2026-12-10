@@ -1,9 +1,9 @@
 
 msgid ""
 msgstr ""
-"Project-Id-Version: Blender 5.4.0 Alpha (b'6c6f527b5ffb')\n"
+"Project-Id-Version: Blender 5.4.0 Alpha (b'b7e0de734d8e')\n"
 "Report-Msgid-Bugs-To: \n"
-"POT-Creation-Date: 2026-11-23 08:41+0000\n"
+"POT-Creation-Date: 2026-12-07 10:03+0000\n"
 "PO-Revision-Date: 2025-12-01 09:17+0000\n"
 "Last-Translator: Matt Mitacek <mattmitacek@gmail.com>\n"
 "Language-Team: Czech <https://translate.blender.org/projects/blender-ui/ui/cs/>\n"
@@ -13809,36 +13809,16 @@ msgid "Material slot name"
 msgstr "Název okénka materiálu"
 
 
-msgid "Merge"
-msgstr "Sloučit"
-
-
-msgid "Import"
-msgstr "Importovat"
-
-
-msgid "Show/Hide"
-msgstr "Zobrazit/skrýt"
-
-
-msgid "Clean Up"
-msgstr "Vyčistit"
-
-
-msgid "Utilities"
-msgstr "Nástroje"
-
-
-msgid "Special Characters"
-msgstr "Speciální Znaky"
-
-
 msgid "Metaball"
 msgstr "Meta objekt"
 
 
-msgid "Math"
-msgstr "Matematika"
+msgid "Instances"
+msgstr "Instance"
+
+
+msgid "Show/Hide"
+msgstr "Zobrazit/skrýt"
 
 
 msgid "Names"
@@ -13849,8 +13829,24 @@ msgid "Bone Roll"
 msgstr "Kost"
 
 
+msgid "Import"
+msgstr "Importovat"
+
+
+msgid "Clean Up"
+msgstr "Vyčistit"
+
+
 msgid "Stroke"
 msgstr "Tah"
+
+
+msgid "Utilities"
+msgstr "Nástroje"
+
+
+msgid "Math"
+msgstr "Matematika"
 
 
 msgid "Pivot Point"
@@ -13863,14 +13859,6 @@ msgstr "Přichytit"
 
 msgid "Proportional Editing Falloff"
 msgstr "Způsob útlumu"
-
-
-msgid "Linked"
-msgstr "Propojené"
-
-
-msgid "Layout"
-msgstr "Rozložení"
 
 
 msgid "Mirror"
@@ -13893,20 +13881,28 @@ msgid "Align View"
 msgstr "Zarovnat pohled"
 
 
-msgid "Keying"
-msgstr "Klíčovací sestava"
-
-
 msgid "Select Linked"
 msgstr "Vybrat Propojené"
 
 
-msgid "Tracking"
-msgstr "Sledování"
+msgid "Linked"
+msgstr "Propojené"
+
+
+msgid "Layout"
+msgstr "Rozložení"
 
 
 msgid "Assign Material"
 msgstr "Přiřadit Materiál"
+
+
+msgid "Keying"
+msgstr "Klíčovací sestava"
+
+
+msgid "Tracking"
+msgstr "Sledování"
 
 
 msgid "Light"
@@ -13957,8 +13953,12 @@ msgid "Face Data"
 msgstr "Data Ploch"
 
 
-msgid "Instances"
-msgstr "Instance"
+msgid "Merge"
+msgstr "Sloučit"
+
+
+msgid "Special Characters"
+msgstr "Speciální Znaky"
 
 
 msgid "Basic"
@@ -25918,6 +25918,10 @@ msgid "New Collection"
 msgstr "Nová Kolekce"
 
 
+msgid "Rename"
+msgstr "Zobrazit jméno"
+
+
 msgctxt "Operator"
 msgid "Deselect Objects"
 msgstr "Odznačit Objekty"
@@ -25997,10 +26001,6 @@ msgstr "Prohlížeč obrázků"
 
 msgid "Clear Fake User"
 msgstr "Prohlížeč obrázků"
-
-
-msgid "Rename"
-msgstr "Zobrazit jméno"
 
 
 msgid "New ID"
@@ -35225,6 +35225,10 @@ msgid "Color balance modifier for sequence strip"
 msgstr "První frame animace"
 
 
+msgid "Release"
+msgstr "Pustit"
+
+
 msgid "RGB curves modifier for sequence strip"
 msgstr "První frame animace"
 
@@ -36619,10 +36623,6 @@ msgstr "Limity"
 
 msgid "Press"
 msgstr "Stisknout"
-
-
-msgid "Release"
-msgstr "Pustit"
 
 
 msgid "Operator Properties"
@@ -38210,11 +38210,6 @@ msgid "Folders"
 msgstr "Složky"
 
 
-msgctxt "Operator"
-msgid "Cleanup"
-msgstr "Vyčistit"
-
-
 msgid "Source List"
 msgstr "Seznam Zdrojů"
 
@@ -38474,11 +38469,6 @@ msgid "Sound"
 msgstr "Zvuk"
 
 
-msgctxt "Operator"
-msgid "Rename..."
-msgstr "Přejmenovat..."
-
-
 # BFA - reworded, Blender: "Stop Tweaking Strip Actions"
 msgctxt "Operator"
 msgid "Stop Tweaking Action"
@@ -38624,13 +38614,13 @@ msgstr "Interaktivní zrcadlení"
 
 
 msgctxt "Operator"
-msgid "Change Path/Files"
-msgstr "Změna cesty/souborů"
+msgid "Swap Data"
+msgstr "Zaměnit data"
 
 
 msgctxt "Operator"
-msgid "Swap Data"
-msgstr "Zaměnit data"
+msgid "Rename..."
+msgstr "Přejmenovat..."
 
 
 msgid "Storage"
@@ -39818,16 +39808,6 @@ msgstr "Přepočítat vnitřní"
 msgctxt "Operator"
 msgid "Smooth Edges"
 msgstr "Vyhladit hrany"
-
-
-msgctxt "Operator"
-msgid "Delete Segment"
-msgstr "Odstranit segmenth"
-
-
-msgctxt "Operator"
-msgid "Delete Point"
-msgstr "Odstranit bod"
 
 
 msgctxt "Operator"
@@ -41306,6 +41286,10 @@ msgid "Modifier is disabled"
 msgstr "Modifikátor je zakázán"
 
 
+msgid "No frames to bake"
+msgstr "Klíčové snímky"
+
+
 msgid "Modifier '%s' not in object '%s'"
 msgstr "Modifikátor %s není v objektu %s."
 
@@ -41400,10 +41384,6 @@ msgstr "Všechny skupiny jsou uzamčeny"
 
 msgid "No active editable object"
 msgstr "Žádný aktivní upravitelný objekt"
-
-
-msgid "No frames to bake"
-msgstr "Klíčové snímky"
 
 
 msgid "Bake failed: no Dynamic Paint modifier found"
@@ -42884,3 +42864,74 @@ msgstr "Bforartists render"
 # BFA - machine translated, please review
 msgid "Show or hide the editor regions (toolbar, sidebar, channels)"
 msgstr "Zobrazit nebo skrýt oblasti editoru (panel nástrojů, postranní panel, kanály)"
+
+# BFA - reworded, Blender: "Change Path/Files..."
+msgctxt "Operator"
+msgid "Change Path/Files"
+msgstr "Změna cesty/souborů"
+
+# BFA - kept, Blender dropped this string, still used in scripts/startup/bl_ui/space_view3d.py
+msgctxt "Operator"
+msgid "Delete Segment"
+msgstr "Odstranit segmenth"
+
+# BFA - reworded, Blender: "Set the current language for this console"
+msgid "Console Language\nSet the current language for this console"
+msgstr "Nastavit současný jazyk pro tuto konzoli"
+
+# BFA - reworded, Blender: "Play back rendered frames/movies using an external player"
+msgid "Play Rendered Animation\nPlay back rendered frames/movies using an external player"
+msgstr "Přehrát vykreslené snímky/videa použitím externího přehravače"
+
+# BFA - reworded, Blender: "Deinterlace all selected movie sources"
+msgid "Deinterlace Movies\nDeinterlace all selected movie sources"
+msgstr "Odstranit označené Objekt(y)"
+
+# BFA - reworded, Blender: "Extrude each individual face separately along local normals"
+msgid "Extrude Individual\nExtrude each individual face separately along local normals"
+msgstr "Vysunutí každé jednotlivé plochy samostatně podél místních normál"
+
+# BFA - reworded, Blender: "Open online reference docs in a web browser"
+msgid "View Documentation\nOpen online reference docs in a web browser"
+msgstr "Otevřít online referenční dokumenty v prohlížeči"
+
+# BFA - reworded, Blender: "Join selected objects into active object"
+msgid "Join selected objects into active object\nSelect first object, hold down shift, select second object\nThen perform the join tool"
+msgstr "Spojí vybrané objekty do aktivního objektu"
+
+# BFA - reworded, Blender: "Set type of keyframe for the selected keyframes"
+msgid "Keyframe Type\nSet type of keyframe for the selected keyframes"
+msgstr "Vyrovná úhly označených plošek"
+
+# BFA - reworded, Blender: "Transparent scene display. Allow selecting through items"
+msgid "Transparent scene display. Allow selecting through items\nAlternative shortcut: Alt Y"
+msgstr "Průhledné zobrazení scény. Umožňuje vybrání skrz předměty"
+
+# BFA - reworded, Blender: "Vertex weight when brush is applied"
+msgid "Vertex weight when brush is applied\nHotkey in the default keymap: V"
+msgstr "Žádné skupiny vertexů"
+
+# BFA - reworded, Blender: "How powerful the effect of the brush is when applied"
+msgid "How powerful the effect of the brush is when applied\nHotkey in the default keymap: C"
+msgstr "Jak silný je efekt štětce když je aplikován"
+
+# BFA - reworded, Blender: "Weight to assign in vertex groups"
+msgid "Weight to assign in vertex groups\nHotkey in default keymap: V"
+msgstr "Odstranit skupinu vertexů"
+
+# BFA - reworded, Blender: "Radius of the brush in pixels"
+msgid "Radius of the brush in pixels\nHotkey in the default keymap: X"
+msgstr "Poloměr štětce v pixelech"
+
+# BFA - reworded, Blender: "Brush strength"
+msgid "Brush strength\nHotkey in the default keymap: C"
+msgstr "Síla štětce"
+
+# BFA - reworded, Blender: "Number of subdivisions between grid lines"
+msgid "Number of subdivisions between grid lines\nJust active with a Unit System of None"
+msgstr "Počet dělení plošek v 3D pohledu"
+
+# BFA - kept, same text as the default context entry, used in scripts/startup/bl_ui/space_outliner.py
+msgctxt "Operator"
+msgid "Clean Up"
+msgstr "Vyčistit"

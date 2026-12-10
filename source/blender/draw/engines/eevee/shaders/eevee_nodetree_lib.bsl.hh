@@ -4,7 +4,6 @@
 
 #pragma once
 
-#include "draw_gsplat_lib.bsl.hh"
 #include "draw_intersect.bsl.hh"
 #include "draw_model.bsl.hh"
 #include "draw_view.bsl.hh"
@@ -30,6 +29,7 @@
 #include "eevee_utility_tx.bsl.hh"
 #include "gpu_shader_codegen_lib.glsl"
 #include "gpu_shader_math_base.bsl.hh"
+#include "gpu_shader_sampling.bsl.hh"
 #include "gpu_shader_utildefines.bsl.hh"
 
 namespace eevee {
@@ -365,7 +365,7 @@ Closure closure_eval(KernelGlobals &kg, ShadingData &sd, ClosureReflection refle
       }
       else {
         /* Clearcoat should always have at least 2 bins. */
-        assert(0);
+        assert(false);
       }
       sd.closure_reflection_bin = !sd.closure_reflection_bin;
     }
@@ -574,7 +574,7 @@ float ambient_occlusion_eval(const KernelGlobals &kg,
                                                  max_distance,
                                                  uni.uniform_buf.ao.angle_bias,
                                                  2,
-                                                 int(sample_count / 2.0f),
+                                                 int(sample_count),
                                                  inverted != 0.0f,
                                                  true);
 
@@ -1009,7 +1009,15 @@ Coordinates coordinate_impl(KernelGlobals &kg, const ShadingData &sd, float3 P, 
         coords.screen.xy = eevee::camera::uv_from_world(cam, P) * cam.uv_scale + cam.uv_bias;
       }
       else {
-        coords.screen.xy = view.point_world_to_screen(P + view.position()).xy;
+        if (kg.pipe.is_volume_pipe) [[static_branch]] {
+          /* World volume: P is the froxel position and N is zero. */
+          coords.screen.xy = view.point_world_to_screen(P).xy;
+        }
+        else {
+          /* World background: P is the view direction, transform it as a direction for
+           * precision when the camera is far from the origin. */
+          coords.screen.xy = view.point_view_to_screen(view.normal_world_to_view(P)).xy;
+        }
         coords.screen.xy = coords.screen.xy * cam.uv_scale + cam.uv_bias;
       }
     }

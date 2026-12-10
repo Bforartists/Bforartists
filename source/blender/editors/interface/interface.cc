@@ -540,14 +540,14 @@ static void block_bounds_calc_text(Block *block, float offset)
   std::unique_ptr<Button> *col_bt;
   int i = 0, j, x1addval = offset;
 
-  fontstyle_set(&style->widget);
+  const BLFStyle blf_style = fontstyle_blf(&style->widget);
   std::unique_ptr<Button> *end = block->buttons_ptrs.end();
 
   std::unique_ptr<Button> *init_col_bt = block->buttons_ptrs.begin();
   init_col_bt = block_tear_off_header_skip(block, offset); /* BFA - Tear-Off Menu/Panel */
   for (std::unique_ptr<Button> *bt = init_col_bt; bt < end; bt++) {
     if (!ELEM((*bt)->type, ButtonType::Sepr, ButtonType::SeprLine, ButtonType::SeprSpacer)) {
-      j = BLF_width(style->widget.uifont_id, (*bt)->drawstr.c_str(), (*bt)->drawstr.size());
+      j = BLF_width(blf_style, (*bt)->drawstr);
 
       i = std::max(j, i);
     }
@@ -942,7 +942,7 @@ static bool but_equals_old(const Button *but, const Button *oldbut)
 
   /* various properties are being compared here, hopefully sufficient
    * to catch all cases, but it is simple to add more checks later */
-  if (but->retval != oldbut->retval) {
+  if (but->enum_value != oldbut->enum_value) {
     return false;
   }
   if (!button_rna_equals(but, oldbut)) {
@@ -1716,7 +1716,7 @@ static std::optional<std::string> but_event_property_operator_string(const bCont
              def_but_rna__panel_type,
              def_but_rna__menu_type))
     {
-      prop_enum_value = but->retval;
+      prop_enum_value = but->enum_value;
       ptr = &but_parent->rnapoin;
       prop = but_parent->rnaprop;
       prop_enum_value_ok = true;
@@ -2478,6 +2478,9 @@ static bool but_pixelrect_in_view(const ARegion *region, const rcti *rect)
 
 void block_draw(const bContext *C, Block *block)
 {
+  /* BFA - Tear-Off Menu/Panel: the entries of a stack follow a drag. */
+  tear_off_stack_drag_offsets_apply(block);
+
   uiStyle style = *style_get_dpi(); /* XXX pass on as arg */
 
   /* get menu region or area region */
@@ -2528,6 +2531,9 @@ void block_draw(const bContext *C, Block *block)
   else if (block->flag & BLOCK_POPOVER) {
     draw_popover_back(region, &style, block, &rect);
     draw_tear_off_panel_header_back(region, block); /* BFA - Tear-Off Menu/Panel */
+    /* BFA - Tear-Off Menu/Panel: the held entry of a stack is drawn last, over the others. */
+    draw_tear_off_stack_backdrop(
+        region, block, tear_off_stack_held(block) == -1 ? TearOffPass::All : TearOffPass::Others);
   }
   else if (block->flag & BLOCK_LOOP) {
     draw_menu_back(&style, block, &rect);
@@ -2541,6 +2547,9 @@ void block_draw(const bContext *C, Block *block)
                        panel_should_show_background(region, block->panel->type),
                        region->flag & RGN_FLAG_SEARCH_FILTER_ACTIVE);
   }
+  /* BFA - Tear-Off Menu/Panel: with an entry of a stack held, the others come first. */
+  const int held = tear_off_stack_held(block);
+  const TearOffPass pass = held == -1 ? TearOffPass::All : TearOffPass::Others;
   /* Shared layout panel backdrop style between redo region and popups. */
   if (block->panel && ELEM(region->regiontype, RGN_TYPE_HUD, RGN_TYPE_TEMPORARY)) {
     /* TODO: Add as theme color. */
@@ -2560,16 +2569,23 @@ void block_draw(const bContext *C, Block *block)
                   BLI_rcti_size_x(&content_px),
                   std::max(BLI_rcti_size_y(&content_px), 0));
     }
-    /* BFA - Tear-Off Menu/Panel: see the inset's comment. */
-    draw_layout_panels_backdrop(region,
-                                block->panel,
-                                radius,
-                                subpanel_backcolor,
-                                block_has_tear_off_panel_colors(block) ? U.pixelsize : 0.0f);
+    /* BFA - Tear-Off Menu/Panel: see the inset's comment. The outlines of a stack are drawn over
+     * the content, so its sub-panels reach the edge a region gives them. */
+    draw_layout_panels_backdrop(
+        region,
+        block->panel,
+        radius,
+        subpanel_backcolor,
+        (block_has_tear_off_panel_colors(block) && block->tear_off_stack.is_empty()) ?
+            U.pixelsize :
+            0.0f,
+        pass);
     if (sticky) {
       GPU_scissor(scissor[0], scissor[1], scissor[2], scissor[3]);
     }
   }
+  /* BFA - Tear-Off Menu/Panel: the arrows and grips of a stack, over its sub-panel backdrops. */
+  draw_tear_off_stack_marks(region, block, pass);
 
   /* BFA - Tear-Off Menu/Panel: in its own pass, flushed before the content's scissor applies. */
   if (sticky) {
@@ -2603,8 +2619,17 @@ void block_draw(const bContext *C, Block *block)
     GPU_scissor(
         rect.xmin, ymin, BLI_rcti_size_x(&rect), sticky ? std::max(ymax - ymin, 0) : ymax - ymin);
   }
+  /* BFA - Tear-Off Menu/Panel: the held entry of a stack is drawn over the rest, from its first
+   * button on. */
+  bool held_drawn = held == -1;
   /* widgets */
+  int but_index = -1;
   for (Button &but : block->buttons()) {
+    but_index++;
+    if (!held_drawn && tear_off_stack_button_is_held(block, but_index)) {
+      held_drawn = true;
+      tear_off_stack_draw_held_layer(region, block);
+    }
     if (but.flag & (UI_HIDDEN | UI_SCROLLED)) {
       continue;
     }
@@ -2642,6 +2667,9 @@ void block_draw(const bContext *C, Block *block)
     }
   }
 
+  if (!held_drawn) {
+    tear_off_stack_draw_held_layer(region, block);
+  }
   widgetbase_draw_cache_end();
   BLF_batch_draw_end();
   block_views_draw_overlays(region, block);
@@ -2650,6 +2678,7 @@ void block_draw(const bContext *C, Block *block)
   /* BFA - Tear-Off Menu/Panel: after the content, because a grip reaches into its edge. */
   if (block->handle && block->handle->is_tear_off && !block->handle->tear_off_collapsed) {
     draw_tear_off_edges(region, block);
+    draw_tear_off_stack_overlay(region, block, held == -1 ? TearOffPass::All : TearOffPass::Held);
   }
 
   /* restore matrix */
@@ -3039,11 +3068,9 @@ bool button_is_unit(const Button *but)
     return false;
   }
 
-  if (unit->system == USER_UNIT_NONE) {
-    /* These types have units irrespective of scene units. */
-    if (!ELEM(unit_type, PROP_UNIT_ROTATION, PROP_UNIT_TIME_ABSOLUTE)) {
-      return false;
-    }
+  /* The natural system (#USER_UNIT_NONE) only has units that don't depend on the scene. */
+  if (!BKE_unit_system_has_type(unit->system, RNA_SUBTYPE_UNIT_VALUE(unit_type))) {
+    return false;
   }
 
   return true;
@@ -4752,7 +4779,7 @@ static Button *def_but(Block *block,
   but->bit = flag_is_set(but_and_ptr_type.pointer_type, ButPointerType::Bit);
   but->bitnr = but_and_ptr_type.bit_index;
 
-  but->retval = 0;
+  but->enum_value = 0;
 
   but->str = str;
 
@@ -4930,7 +4957,7 @@ void enum_menu_draw(bContext *C, Layout *layout, const EnumMenuDrawParams &param
   const int max_rows = std::max(int(vertical_space / row_height) - 1, 1);
 
   float text_width = 0.0f;
-  BLF_size(BLF_default(), style_get()->widget.points * UI_SCALE_FAC);
+  const BLFStyle blf_style = fontstyle_blf(&style_get()->widget);
   int col_rows = 0;
   float col_width = 0.0f;
 
@@ -4951,7 +4978,7 @@ void enum_menu_draw(bContext *C, Layout *layout, const EnumMenuDrawParams &param
       has_item_with_icon = true;
     }
     if (item->name && item->name[0]) {
-      float item_width = BLF_width(BLF_default(), item->name, BLF_DRAW_STR_DUMMY_MAX);
+      float item_width = BLF_width(blf_style, item->name);
       col_width = std::max(col_width, item_width + (100.0f * UI_SCALE_FAC));
     }
     rows = std::max(rows, col_rows);
@@ -5567,12 +5594,12 @@ Button *uiDefButAlert(Block *block, AlertIcon icon, int x, int y, short width, s
 
 void button_enum_prop_value_set(Button *but, int retval)
 {
-  but->retval = retval;
+  but->enum_value = retval;
 }
 
-void button_retval_set(Button *but, int retval)
+void button_interaction_id_set(Button *but, int id)
 {
-  but->retval = retval;
+  but->enum_value = id;
 }
 
 /** \} */
@@ -6149,11 +6176,6 @@ void button_type_set_menu_from_pulldown(Button *but)
   button_drawflag_enable(but, BUT_TEXT_LEFT);
 }
 
-int button_return_value_get(Button *but)
-{
-  return but->retval;
-}
-
 PointerRNA *button_operator_ptr_ensure(Button *but)
 {
   if (but->optype && !but->opptr) {
@@ -6392,7 +6414,7 @@ void button_func_pushed_state_set(Button *but, std::function<bool(const Button &
  * \{ */
 
 Button *uiDefBlockBut(Block *block,
-                      BlockCreateFunc func,
+                      PopupBlockCreateFunc func,
                       void *arg,
                       const StringRef str,
                       int x,
@@ -6408,7 +6430,7 @@ Button *uiDefBlockBut(Block *block,
 }
 
 Button *uiDefBlockButN(Block *block,
-                       BlockCreateFunc func,
+                       PopupBlockCreateFunc func,
                        void *argN,
                        const StringRef str,
                        int x,
@@ -6494,7 +6516,7 @@ Button *uiDefIconMenuBut(Block *block,
 }
 
 Button *uiDefIconBlockBut(Block *block,
-                          BlockCreateFunc func,
+                          PopupBlockCreateFunc func,
                           void *arg,
                           int icon,
                           int x,
@@ -7135,20 +7157,28 @@ void init_userdef()
 void reinit_font()
 {
   style_init();
+  label_markdown_layout_invalidate();
 }
 
 void update_text_styles()
 {
-  if (BLF_has_variable_weight(0)) {
+  const int fontid = BLF_default_style().fontid;
+  if (BLF_has_variable_weight(fontid)) {
     return;
   }
 
   uiStyle *style = U.uistyles.first();
-  const int weight = BLF_default_weight(0);
+  const int weight = BLF_default_weight(fontid);
+  const bool widget_weight_changed = (style->widget.character_weight != weight);
   style->paneltitle.character_weight = weight;
   style->grouplabel.character_weight = weight;
   style->widget.character_weight = weight;
   style->tooltip.character_weight = weight;
+
+  /* The default style takes its weight from the widget style. */
+  if (widget_weight_changed) {
+    reinit_font();
+  }
 }
 
 void exit()
