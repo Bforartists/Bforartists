@@ -1,0 +1,43 @@
+{
+ "file": "arm_noscript.blend",
+ "objects": [
+  {
+   "name": "Arm",
+   "type": "ARMATURE",
+   "in_scene": true,
+   "loc": [
+    4.5,
+    8.0,
+    0.0
+   ],
+   "rot_scale_identity": true,
+   "modifiers": [],
+   "parent": null,
+   "bones": 17,
+   "data_props": [
+    "bfa_rig_version",
+    "bfa_rig_prov",
+    "bfa_rig_source",
+    "bfa_rig_body"
+   ]
+  },
+  {
+   "name": "Arm mesh",
+   "type": "MESH",
+   "in_scene": true,
+   "loc": [
+    0.0,
+    0.0,
+    0.0
+   ],
+   "rot_scale_identity": true,
+   "modifiers": [
+    "ARMATURE",
+    "SUBSURF"
+   ],
+   "parent": "Arm",
+   "verts_base": 234,
+   "verts_eval": 234
+  }
+ ]
+}

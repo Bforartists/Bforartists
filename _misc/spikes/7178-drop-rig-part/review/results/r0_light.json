@@ -1,0 +1,22 @@
+{
+ "file": "mesh__biped_light.blend",
+ "objects": [
+  {
+   "name": "BIPED Light",
+   "type": "MESH",
+   "in_scene": true,
+   "loc": [
+    4.5,
+    0.0,
+    0.0
+   ],
+   "rot_scale_identity": true,
+   "modifiers": [
+    "SUBSURF"
+   ],
+   "parent": null,
+   "verts_base": 666,
+   "verts_eval": 666
+  }
+ ]
+}

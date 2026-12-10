@@ -1,0 +1,78 @@
+{
+ "release mode, ESC": {
+  "returns": [
+   [
+    "CANCELLED"
+   ]
+  ],
+  "handlers_left": 0,
+  "reports": []
+ },
+ "release mode, right button": {
+  "returns": [
+   [
+    "CANCELLED"
+   ]
+  ],
+  "handlers_left": 0,
+  "reports": []
+ },
+ "release mode, left release (nothing under the mouse)": {
+  "returns": [
+   [
+    "CANCELLED"
+   ]
+  ],
+  "handlers_left": 0,
+  "reports": [
+   "Drop the part on a mesh: nothing placed"
+  ]
+ },
+ "release mode, left press is ignored": {
+  "returns": [
+   [
+    "RUNNING_MODAL"
+   ]
+  ],
+  "handlers_left": 1,
+  "reports": []
+ },
+ "click mode, left release is ignored": {
+  "returns": [
+   [
+    "RUNNING_MODAL"
+   ]
+  ],
+  "handlers_left": 1,
+  "reports": []
+ },
+ "click mode, left press confirms (nothing under the mouse)": {
+  "returns": [
+   [
+    "CANCELLED"
+   ]
+  ],
+  "handlers_left": 0,
+  "reports": [
+   "Drop the part on a mesh: nothing placed"
+  ]
+ },
+ "wheel passes through": {
+  "returns": [
+   [
+    "PASS_THROUGH"
+   ]
+  ],
+  "handlers_left": 1,
+  "reports": []
+ },
+ "mouse move": {
+  "returns": [
+   [
+    "RUNNING_MODAL"
+   ]
+  ],
+  "handlers_left": 1,
+  "reports": []
+ }
+}

@@ -1,0 +1,206 @@
+{
+ "subject": "heavy",
+ "body": "BIPED Heavy",
+ "body_world_offset": [
+  6.5,
+  0.0,
+  0.0
+ ],
+ "rows": [
+  {
+   "segment": "upper_arm",
+   "t": 0.15,
+   "hits": 6,
+   "hit_objects": [
+    "BIPED Heavy Shirt",
+    "BIPED Heavy Shirt",
+    "BIPED Heavy",
+    "BIPED Heavy",
+    "BIPED Heavy Shirt",
+    "BIPED Heavy Shirt"
+   ],
+   "rule_body": "BIPED Heavy",
+   "confident": true,
+   "thickness_mm": 97.79831090209117,
+   "body_rule_centre_to_segment_mm": 1.0368339166403941,
+   "outermost_rule_centre_to_segment_mm": 1.0789933549223167,
+   "outermost_thickness_mm": 127.86241029056941
+  },
+  {
+   "segment": "upper_arm",
+   "t": 0.35,
+   "hits": 6,
+   "hit_objects": [
+    "BIPED Heavy Shirt",
+    "BIPED Heavy Shirt",
+    "BIPED Heavy",
+    "BIPED Heavy",
+    "BIPED Heavy Shirt",
+    "BIPED Heavy Shirt"
+   ],
+   "rule_body": "BIPED Heavy",
+   "confident": true,
+   "thickness_mm": 92.25904004358208,
+   "body_rule_centre_to_segment_mm": 1.8862798051204404,
+   "outermost_rule_centre_to_segment_mm": 1.9333447109117123,
+   "outermost_thickness_mm": 122.24882805712076
+  },
+  {
+   "segment": "upper_arm",
+   "t": 0.5,
+   "hits": 6,
+   "hit_objects": [
+    "BIPED Heavy Shirt",
+    "BIPED Heavy Shirt",
+    "BIPED Heavy",
+    "BIPED Heavy",
+    "BIPED Heavy Shirt",
+    "BIPED Heavy Shirt"
+   ],
+   "rule_body": "BIPED Heavy",
+   "confident": true,
+   "thickness_mm": 87.21651269219106,
+   "body_rule_centre_to_segment_mm": 2.1864189673165044,
+   "outermost_rule_centre_to_segment_mm": 2.22722230090389,
+   "outermost_thickness_mm": 117.08182895263529
+  },
+  {
+   "segment": "upper_arm",
+   "t": 0.65,
+   "hits": 6,
+   "hit_objects": [
+    "BIPED Heavy Shirt",
+    "BIPED Heavy Shirt",
+    "BIPED Heavy",
+    "BIPED Heavy",
+    "BIPED Heavy Shirt",
+    "BIPED Heavy Shirt"
+   ],
+   "rule_body": "BIPED Heavy",
+   "confident": true,
+   "thickness_mm": 82.46702013210715,
+   "body_rule_centre_to_segment_mm": 2.266276993208297,
+   "outermost_rule_centre_to_segment_mm": 2.306000125365074,
+   "outermost_thickness_mm": 112.2838705921206
+  },
+  {
+   "segment": "upper_arm",
+   "t": 0.85,
+   "hits": 6,
+   "hit_objects": [
+    "BIPED Heavy Shirt",
+    "BIPED Heavy Shirt",
+    "BIPED Heavy",
+    "BIPED Heavy",
+    "BIPED Heavy Shirt",
+    "BIPED Heavy Shirt"
+   ],
+   "rule_body": "BIPED Heavy",
+   "confident": true,
+   "thickness_mm": 76.52849079444836,
+   "body_rule_centre_to_segment_mm": 2.1860724330333197,
+   "outermost_rule_centre_to_segment_mm": 2.237291493528615,
+   "outermost_thickness_mm": 106.33994495748699
+  },
+  {
+   "segment": "forearm",
+   "t": 0.15,
+   "hits": 2,
+   "hit_objects": [
+    "BIPED Heavy",
+    "BIPED Heavy"
+   ],
+   "rule_body": "BIPED Heavy",
+   "confident": true,
+   "thickness_mm": 70.23294902495367,
+   "body_rule_centre_to_segment_mm": 2.0270929752192997,
+   "outermost_rule_centre_to_segment_mm": 2.0270929752192997,
+   "outermost_thickness_mm": 70.23294902495367
+  },
+  {
+   "segment": "forearm",
+   "t": 0.35,
+   "hits": 2,
+   "hit_objects": [
+    "BIPED Heavy",
+    "BIPED Heavy"
+   ],
+   "rule_body": "BIPED Heavy",
+   "confident": true,
+   "thickness_mm": 67.22263288123452,
+   "body_rule_centre_to_segment_mm": 1.969107517460226,
+   "outermost_rule_centre_to_segment_mm": 1.969107517460226,
+   "outermost_thickness_mm": 67.22263288123452
+  },
+  {
+   "segment": "forearm",
+   "t": 0.5,
+   "hits": 2,
+   "hit_objects": [
+    "BIPED Heavy",
+    "BIPED Heavy"
+   ],
+   "rule_body": "BIPED Heavy",
+   "confident": true,
+   "thickness_mm": 64.06748885989143,
+   "body_rule_centre_to_segment_mm": 1.7643995553532097,
+   "outermost_rule_centre_to_segment_mm": 1.7643995553532097,
+   "outermost_thickness_mm": 64.06748885989143
+  },
+  {
+   "segment": "forearm",
+   "t": 0.65,
+   "hits": 2,
+   "hit_objects": [
+    "BIPED Heavy",
+    "BIPED Heavy"
+   ],
+   "rule_body": "BIPED Heavy",
+   "confident": true,
+   "thickness_mm": 60.21103276477473,
+   "body_rule_centre_to_segment_mm": 1.3164956677812867,
+   "outermost_rule_centre_to_segment_mm": 1.3164956677812867,
+   "outermost_thickness_mm": 60.21103276477473
+  },
+  {
+   "segment": "forearm",
+   "t": 0.85,
+   "hits": 2,
+   "hit_objects": [
+    "BIPED Heavy",
+    "BIPED Heavy"
+   ],
+   "rule_body": "BIPED Heavy",
+   "confident": true,
+   "thickness_mm": 55.65999459577767,
+   "body_rule_centre_to_segment_mm": 0.4358124351525969,
+   "outermost_rule_centre_to_segment_mm": 0.4358124351525969,
+   "outermost_thickness_mm": 55.65999459577767
+  }
+ ],
+ "summary": {
+  "rays": 10,
+  "hit_counts": [
+   2,
+   6
+  ],
+  "rays_with_more_than_two_hits": 5,
+  "body_rule_mm": {
+   "n": 10,
+   "median": 1.9276936612903333,
+   "max": 2.266276993208297,
+   "min": 0.4358124351525969,
+   "mean": 1.7074790266285576
+  },
+  "outermost_rule_mm": {
+   "n": 10,
+   "median": 1.9512261141859693,
+   "max": 2.306000125365074,
+   "min": 0.4358124351525969,
+   "mean": 1.7295760136598226
+  },
+  "body_rule_chose": [
+   "BIPED Heavy"
+  ]
+ }
+}
