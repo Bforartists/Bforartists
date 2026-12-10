@@ -1,0 +1,75 @@
+{
+ "build": "<step1>/review/build/patched_checked",
+ "trials": 4000,
+ "chunks": [
+  [
+   1,
+   500,
+   0
+  ],
+  [
+   2,
+   500,
+   0
+  ],
+  [
+   3,
+   500,
+   3221225620
+  ],
+  [
+   4,
+   500,
+   3221225620
+  ],
+  [
+   5,
+   500,
+   0
+  ],
+  [
+   6,
+   500,
+   0
+  ],
+  [
+   7,
+   500,
+   3221225620
+  ],
+  [
+   8,
+   500,
+   0
+  ]
+ ],
+ "crashes": [
+  {
+   "seed": 3,
+   "n": 500,
+   "exit": "0xc0000094",
+   "tail": ""
+  },
+  {
+   "seed": 4,
+   "n": 500,
+   "exit": "0xc0000094",
+   "tail": ""
+  },
+  {
+   "seed": 7,
+   "n": 500,
+   "exit": "0xc0000094",
+   "tail": ""
+  }
+ ],
+ "agg": {
+  "ok": 191,
+  "init_err": 1401,
+  "ValueError": 754,
+  "TypeError": 137,
+  "FloatingPointError": 12,
+  "NotImplementedError": 5
+ },
+ "secs": 3.0
+}

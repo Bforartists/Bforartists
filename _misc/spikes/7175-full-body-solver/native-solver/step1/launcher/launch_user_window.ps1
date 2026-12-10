@@ -1,0 +1,105 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Authors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+# Puppet Pose research prototype: starts ONE Bforartists window for you to try by hand.
+#   .\launch_user_window.ps1 -Rig plain                     the plain biped
+#   .\launch_user_window.ps1 -Rig rigify                    the Rigify light biped (through its control rig)
+#   V54, generic form (any prepared .blend):
+#   .\launch_user_window.ps1 -Blend <file.blend> -Map <map.json | auto> [-Armature <object name>] [-Label <short text>] [-Notes <text>] [-FkStart]
+#   .\launch_user_window.ps1 -Launch <launch.json>          the same, from a file with the keys: blend, map, armature, label, notes, fk_start (all but blend optional; map defaults to "auto")
+#   RVS1 (finding 9): -Native 1 = the C++ solver answers the inner solves (about 3x faster drag on light rigs); -Native shadow = Python answers, C++ runs beside it and the differences go to logs\native_*.log;
+#                     -Native 0 (default) = exactly as before. -NativeDir = folder of puppet_native.pyd, -NativeShim = folder of native_shim.py, -NativeBoot = native_boot.py
+# R55 (item 4): -DryRun only prints (no copy, no folder, no Bforartists); the environment of the caller's PowerShell session is restored after the window was started.
+# What it does: copies the rig file to a fresh working copy in v6_2_window\session\ (the originals are never opened), starts a separate Bforartists
+# instance with its own settings folder (--factory-startup), loads the add-on code with --python, and returns. No event simulation, no time limit,
+# no watchdog; it never stops or touches any other Bforartists or Blender process. Close the window yourself when you are done.
+# -Map auto: the automatic plain-rig map (from the bones alone, Z up, character facing -Y), as the plain biped uses. -FkStart: for a Rigify-like blend stored in IK, start in FK rest.
+# The label and the notes text are shown in the title area of the overlay (bottom left of the 3D view).
+# Test flag (off by default, for the builder's check only): -SelfTestSeconds N lets the window write a status file, take a screenshot and quit after N seconds.
+param([ValidateSet("plain","rigify","rigify_def","")][string]$Rig = "", [string]$Blend = "", [string]$Map = "", [string]$Armature = "", [string]$Label = "", [string]$Notes = "", [switch]$FkStart, [string]$Launch = "", [double]$SelfTestSeconds = 0, [switch]$DryRun,
+      [ValidateSet("0","1","shadow")][string]$Native = "0",                                                                   # RVS1 (finding 9)
+      [string]$NativeDir = "",                                                                                          # RVS1 (finding 9): folder of the reviewed puppet_native.pyd (required with -Native 1|shadow)
+      [string]$NativeShim = "",                                                                                         # RVS1 (finding 9): folder of native_shim.py (required with -Native 1|shadow)
+      [string]$NativeBoot = "")                                                                                         # RVS1 (finding 9): native_boot.py (required with -Native 1|shadow)
+$ErrorActionPreference = "Stop"
+$Work = $PSScriptRoot   # R54 (review of v5.4, finding 8): derived from the script's own folder (the folder may have spaces or be copied elsewhere); it was a hard-coded path
+$exe = $env:PUPPET_BFA_EXE   # set PUPPET_BFA_EXE to the bforartists executable (it was a fixed local path)
+if (-not $exe -or -not (Test-Path $exe)) { throw "Bforartists not found: set PUPPET_BFA_EXE to the bforartists executable" }
+$stamp = Get-Date -Format "yyyyMMdd_HHmmss"
+$Sess = Join-Path $Work "session"   # R55 (item 4): the folder is made after the dry-run check below (a dry run must not write anything)
+$LaunchJson = ""
+if ($Rig -ne "" -and ($Blend -ne "" -or $Launch -ne "")) { throw "use either -Rig plain|rigify or the generic form (-Blend / -Launch), not both" }
+if ($Rig -eq "" -and $Blend -eq "" -and $Launch -eq "") { throw "give -Rig plain|rigify, or -Blend <file.blend> -Map <map.json|auto>, or -Launch <launch.json>" }
+if ($Rig -ne "") {
+    $Kind = $Rig; $Tag = $Rig
+    if ($Rig -eq "plain") { $Src = $env:PUPPET_PLAIN_BLEND } else { $Src = $env:PUPPET_RIGIFY_BLEND }   # R54 (finding G): rigify = the map that reads the ORG bones, rigify_def = the v5.4 map (deform bones); same rig file
+    if (-not $Src) { throw "rig file not set: set PUPPET_PLAIN_BLEND (-Rig plain) or PUPPET_RIGIFY_BLEND (-Rig rigify|rigify_def) to the .blend (it was a fixed local path)" }
+} else {
+    $Kind = "custom"
+    $cfg = @{ blend = $Blend; map = $Map; armature = $Armature; label = $Label; notes = $Notes; fk_start = [bool]$FkStart; default_pins = $false }
+    if ($Launch -ne "") {
+        if (-not (Test-Path -LiteralPath $Launch)) { throw "launch file not found: $Launch" }
+        $LaunchFull = (Resolve-Path -LiteralPath $Launch).Path
+        $j = Get-Content -LiteralPath $LaunchFull -Raw -Encoding UTF8 | ConvertFrom-Json
+        foreach ($k in "blend","map","armature","label","notes") { if (($j.PSObject.Properties.Name -contains $k) -and ($null -ne $j.$k)) { $cfg[$k] = [string]$j.$k } }
+        if ($j.PSObject.Properties.Name -contains "fk_start") { $cfg["fk_start"] = [bool]$j.fk_start }
+        if ($j.PSObject.Properties.Name -contains "default_pins") { $cfg["default_pins"] = [bool]$j.default_pins }   # R54 (finding 8): true = start with the map's default pins (quadruped: the four paws)
+        $base = Split-Path -Parent $LaunchFull                                          # relative paths in the file are relative to the file
+        foreach ($k in "blend","map") { if ($cfg[$k] -ne "" -and $cfg[$k] -ne "auto" -and -not [System.IO.Path]::IsPathRooted($cfg[$k])) { $cfg[$k] = Join-Path $base $cfg[$k] } }
+    }
+    if ($cfg["map"] -eq "") { $cfg["map"] = "auto" }
+    if ($cfg["blend"] -eq "" -or -not (Test-Path -LiteralPath $cfg["blend"])) { throw "blend file not found: $($cfg['blend'])" }
+    if ($cfg["map"] -ne "auto") { if (-not (Test-Path -LiteralPath $cfg["map"])) { throw "map file not found: $($cfg['map'])" }; $cfg["map"] = (Resolve-Path -LiteralPath $cfg["map"]).Path }
+    $Src = (Resolve-Path -LiteralPath $cfg["blend"]).Path
+    $stem = [System.IO.Path]::GetFileNameWithoutExtension($Src) -replace '[^A-Za-z0-9_-]', '_'
+    $Tag = "custom_" + $stem
+    $LaunchJson = Join-Path $Sess ("launch_{0}_{1}.json" -f $stem, $stamp)
+}
+if (-not (Test-Path -LiteralPath $Src)) { throw "rig file not found: $Src" }
+$Blendcopy = Join-Path $Sess ("{0}_{1}.blend" -f $Tag, $stamp)
+$Tmp = Join-Path $Work "tmp"; $Logs = Join-Path $Work "logs"
+$ResName = if ($Kind -eq "custom") { "generic" } else { $Rig }
+$UserRes = Join-Path $Work ("userres_user_" + $ResName)                                     # own settings folder
+$script = Join-Path $Work "code\launch_user.py"
+$a = @("--factory-startup","-p","80","60","1500","900",$Blendcopy)
+if ($Native -ne "0") {                                                                                          # RVS1 (finding 9): the shim is imported before the window's script registers the add-on
+    if ($NativeDir -eq "" -or $NativeShim -eq "" -or $NativeBoot -eq "") { throw "-Native 1|shadow needs -NativeDir, -NativeShim and -NativeBoot (folder of puppet_native.pyd, folder of native_shim.py, native_boot.py)" }
+    if (-not (Test-Path -LiteralPath (Join-Path $NativeDir "puppet_native.pyd"))) { throw "puppet_native.pyd not found in $NativeDir" }
+    if (-not (Test-Path -LiteralPath (Join-Path $NativeShim "native_shim.py"))) { throw "native_shim.py not found in $NativeShim" }
+    $a += @("--python",$NativeBoot)
+}
+$a += @("--python",$script,"--",$Kind,$Tmp,$Logs)
+if ($LaunchJson -ne "") { $a += $LaunchJson }
+# R54 (finding 8): every argument that has a space or a quote is quoted (Start-Process joins an array with spaces and no quotes: a folder with spaces broke the paths)
+$argLine = ($a | ForEach-Object { if ($_ -match '[\s"]') { '"' + ($_ -replace '"','\"') + '"' } else { $_ } }) -join " "
+if ($DryRun) { "DRY RUN would start: $exe $argLine"; "working copy: $Blendcopy"; "launch json: $LaunchJson"; "native: $Native ($NativeDir)"; return }   # R55 (item 4): the dry run comes BEFORE anything is written (v5.5 copied the blend, wrote the launch json, made the settings folder and ran one Bforartists first)
+New-Item -ItemType Directory -Force -Path $Sess, $Tmp, $Logs, $UserRes | Out-Null
+Copy-Item -LiteralPath $Src -Destination $Blendcopy
+if ($LaunchJson -ne "") { $cfg["blend"] = $Blendcopy; [System.IO.File]::WriteAllText($LaunchJson, ($cfg | ConvertTo-Json), (New-Object System.Text.UTF8Encoding($false))) }
+# R55 (item 4): remember the caller's environment and restore it once the window was started (v5.5 left BLENDER_USER_RESOURCES, TEMP and TMP set in the console: a Bforartists started later from it used the puppet's settings folder)
+$envNames = "BLENDER_USER_RESOURCES","TEMP","TMP","PYTHONDONTWRITEBYTECODE","PUPPET_W5_SELFTEST","PUPPET_CHEST_HOLD_W","PUPPET_NATIVE","PUPPET_NATIVE_DIR","PUPPET_NATIVE_LOG","PUPPET_NATIVE_CODE","PUPPET_SHIM","PUPPET_NATIVE_BUDGET"   # RVS1 (finding 9)
+$envOld = @{}; foreach ($n in $envNames) { $envOld[$n] = [System.Environment]::GetEnvironmentVariable($n, "Process") }
+try {
+    $env:BLENDER_USER_RESOURCES = $UserRes
+    $env:TEMP = $Tmp; $env:TMP = $Tmp; $env:PYTHONDONTWRITEBYTECODE = "1"
+    if (-not $env:PUPPET_CHEST_HOLD_W) { $env:PUPPET_CHEST_HOLD_W = "0.01" }  # RV60: reviewer-recommended chest hold (less head throw)
+    if ($Native -ne "0") {                                                                                      # RVS1 (finding 9)
+        $env:PUPPET_NATIVE = $Native; $env:PUPPET_NATIVE_DIR = $NativeDir; $env:PUPPET_SHIM = $NativeShim; $env:PUPPET_NATIVE_CODE = Join-Path $Work "code"
+        $nativeLog = Join-Path $Logs ("native_{0}_{1}.log" -f $Tag, $stamp); $env:PUPPET_NATIVE_LOG = $nativeLog; $env:PUPPET_NATIVE_BUDGET = "none"
+    } else { foreach ($n in "PUPPET_NATIVE","PUPPET_NATIVE_DIR","PUPPET_SHIM","PUPPET_NATIVE_CODE","PUPPET_NATIVE_LOG","PUPPET_NATIVE_BUDGET") { Remove-Item "Env:\$n" -ErrorAction SilentlyContinue } }   # RVS1 (finding 9): -Native 0 is exactly the old start
+    if ($SelfTestSeconds -gt 0) { $env:PUPPET_W5_SELFTEST = "$SelfTestSeconds" } else { Remove-Item Env:\PUPPET_W5_SELFTEST -ErrorAction SilentlyContinue }
+    # first start with a fresh settings folder: write the settings once in the background so that the first-run "Quick Setup" splash does not cover the window
+    $userpref = Join-Path $UserRes "config\userpref.blend"
+    if (-not (Test-Path $userpref)) { & $exe -b --factory-startup --python-expr "import bpy; bpy.ops.wm.save_userpref()" | Out-Null }
+    $out = Join-Path $Logs ("user_{0}_{1}.out.txt" -f $Tag, $stamp); $err = Join-Path $Logs ("user_{0}_{1}.err.txt" -f $Tag, $stamp)
+    $p = Start-Process -FilePath $exe -ArgumentList $argLine -PassThru -RedirectStandardOutput $out -RedirectStandardError $err
+} finally {
+    foreach ($n in $envNames) { [System.Environment]::SetEnvironmentVariable($n, $envOld[$n], "Process") }   # R55 (item 4): the started window keeps its own copy of the environment
+}
+$p.Id | Out-File (Join-Path $Sess ("last_user_pid_{0}.txt" -f $Tag))
+"Puppet Pose research prototype: started PID $($p.Id), working copy $Blendcopy" + $(if ($Native -ne "0") { " (native solver: $Native, log $nativeLog)" } else { "" })   # RVS1 (finding 9)
+if ($SelfTestSeconds -gt 0) {                                  # test flag only: wait for the window to quit by itself; stop only this PID if it hangs
+    $ok = $p.WaitForExit([int](($SelfTestSeconds + 90) * 1000))
+    if (-not $ok) { "self test: still running, stopping exactly PID $($p.Id)"; Stop-Process -Id $p.Id -Force }
+    "self test finished, exit code $($p.ExitCode)"
+}

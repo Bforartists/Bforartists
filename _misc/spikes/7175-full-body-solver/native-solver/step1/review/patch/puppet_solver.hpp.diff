@@ -1,0 +1,27 @@
+--- <step1>/src/puppet_solver.hpp	2026-12-10 14:58:19.064992200 -0500
++++ <step1>/review/patch/src/puppet_solver.hpp	2026-12-10 16:09:25.222051200 -0500
+@@ -650,12 +650,15 @@
+       for (int attempt = 0; attempt < n_pass; attempt++) {
+         Jf = Jw_.topRows(r);
+         for (int q = 0; q < nd_; q++) if (!free_[q]) Jf.col(q).setZero();
++        if (r == 0) { A.setZero(); b.setZero(); }  // RVS1 (finding 4): no task row at all (no drag, no pin, no hold, no spring): Eigen's rank update with depth 0 divides by zero (integer) for 48 or more columns: crash 0xC0000094. Python: J^T J = 0
++        else {
+ #if PUPPET_LU
+         A.noalias() = Jf.transpose() * Jf;
+ #else
+         A.setZero(); A.template selfadjointView<Eigen::Lower>().rankUpdate(Jf.transpose()); A.template triangularView<Eigen::StrictlyUpper>() = A.transpose();  // REVIEW (fast): symmetric product
+ #endif
+         b.noalias() = Jf.transpose() * ew_.head(r);
++        }  // RVS1 (finding 4)
+         for (int q = 0; q < nd_; q++) A(q, q) += lam;
+         for (int q = 3; q < nd_; q++) {
+           A(q, q) += c_.mu * pk * kvec[q - 3];
+@@ -698,7 +701,7 @@
+         for (int j : hit) for (int q = 0; q < jk_[j]; q++) free_[jcol_[j] + q] = 0;
+         n_as++;
+       }
+-      T m = d.cwiseAbs().tail(nd_ - 3).maxCoeff();
++      T m = nd_ > 3 ? T(d.cwiseAbs().tail(nd_ - 3).maxCoeff()) : T(0);  // RVS1 (finding 3): maxCoeff of an empty block read past the end of d (Eigen assert in the checked build); the loader refuses such a skeleton too
+       if (m > T(0.35)) d *= T(0.35) / m;
+       V3 root2; std::vector<V3> rv2;
+       if (have_pre && m <= T(0.35)) { root2 = pre_root; rv2 = pre_rv; }

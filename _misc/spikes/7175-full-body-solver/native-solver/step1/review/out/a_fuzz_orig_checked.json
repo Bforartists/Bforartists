@@ -1,0 +1,230 @@
+{
+ "build": "<step1>/review/build/checked",
+ "trials": 20000,
+ "chunks": [
+  [
+   1,
+   1000,
+   3
+  ],
+  [
+   2,
+   1000,
+   3
+  ],
+  [
+   3,
+   1000,
+   3221225477
+  ],
+  [
+   4,
+   1000,
+   3221225477
+  ],
+  [
+   5,
+   1000,
+   3
+  ],
+  [
+   6,
+   1000,
+   3
+  ],
+  [
+   7,
+   1000,
+   3221225477
+  ],
+  [
+   8,
+   1000,
+   3221225477
+  ],
+  [
+   9,
+   1000,
+   3
+  ],
+  [
+   10,
+   1000,
+   3221225620
+  ],
+  [
+   11,
+   1000,
+   3
+  ],
+  [
+   12,
+   1000,
+   3
+  ],
+  [
+   13,
+   1000,
+   3221225477
+  ],
+  [
+   14,
+   1000,
+   3
+  ],
+  [
+   15,
+   1000,
+   3
+  ],
+  [
+   16,
+   1000,
+   3221225477
+  ],
+  [
+   17,
+   1000,
+   3221225620
+  ],
+  [
+   18,
+   1000,
+   3
+  ],
+  [
+   19,
+   1000,
+   3
+  ],
+  [
+   20,
+   1000,
+   3221225477
+  ]
+ ],
+ "crashes": [
+  {
+   "seed": 1,
+   "n": 1000,
+   "exit": "0x3",
+   "tail": "EIGEN ASSERT FAILED: this->rows() > 0 && this->cols() > 0 && \"you are using an empty matrix\" (<bforartists>\\lib\\windows_x64\\eigen\\include\\eigen3\\Eigen\\src/Core/Redux.h:445)\n"
+  },
+  {
+   "seed": 2,
+   "n": 1000,
+   "exit": "0x3",
+   "tail": "EIGEN ASSERT FAILED: this->rows() > 0 && this->cols() > 0 && \"you are using an empty matrix\" (<bforartists>\\lib\\windows_x64\\eigen\\include\\eigen3\\Eigen\\src/Core/Redux.h:445)\n"
+  },
+  {
+   "seed": 3,
+   "n": 1000,
+   "exit": "0xc0000005",
+   "tail": ""
+  },
+  {
+   "seed": 4,
+   "n": 1000,
+   "exit": "0xc0000005",
+   "tail": ""
+  },
+  {
+   "seed": 5,
+   "n": 1000,
+   "exit": "0x3",
+   "tail": "EIGEN ASSERT FAILED: this->rows() > 0 && this->cols() > 0 && \"you are using an empty matrix\" (<bforartists>\\lib\\windows_x64\\eigen\\include\\eigen3\\Eigen\\src/Core/Redux.h:445)\n"
+  },
+  {
+   "seed": 6,
+   "n": 1000,
+   "exit": "0x3",
+   "tail": "EIGEN ASSERT FAILED: this->rows() > 0 && this->cols() > 0 && \"you are using an empty matrix\" (<bforartists>\\lib\\windows_x64\\eigen\\include\\eigen3\\Eigen\\src/Core/Redux.h:445)\n"
+  },
+  {
+   "seed": 7,
+   "n": 1000,
+   "exit": "0xc0000005",
+   "tail": ""
+  },
+  {
+   "seed": 8,
+   "n": 1000,
+   "exit": "0xc0000005",
+   "tail": ""
+  },
+  {
+   "seed": 9,
+   "n": 1000,
+   "exit": "0x3",
+   "tail": "EIGEN ASSERT FAILED: this->rows() > 0 && this->cols() > 0 && \"you are using an empty matrix\" (<bforartists>\\lib\\windows_x64\\eigen\\include\\eigen3\\Eigen\\src/Core/Redux.h:445)\n"
+  },
+  {
+   "seed": 10,
+   "n": 1000,
+   "exit": "0xc0000094",
+   "tail": ""
+  },
+  {
+   "seed": 11,
+   "n": 1000,
+   "exit": "0x3",
+   "tail": "EIGEN ASSERT FAILED: this->rows() > 0 && this->cols() > 0 && \"you are using an empty matrix\" (<bforartists>\\lib\\windows_x64\\eigen\\include\\eigen3\\Eigen\\src/Core/Redux.h:445)\n"
+  },
+  {
+   "seed": 12,
+   "n": 1000,
+   "exit": "0x3",
+   "tail": "EIGEN ASSERT FAILED: this->rows() > 0 && this->cols() > 0 && \"you are using an empty matrix\" (<bforartists>\\lib\\windows_x64\\eigen\\include\\eigen3\\Eigen\\src/Core/Redux.h:445)\n"
+  },
+  {
+   "seed": 13,
+   "n": 1000,
+   "exit": "0xc0000005",
+   "tail": ""
+  },
+  {
+   "seed": 14,
+   "n": 1000,
+   "exit": "0x3",
+   "tail": "EIGEN ASSERT FAILED: this->rows() > 0 && this->cols() > 0 && \"you are using an empty matrix\" (<bforartists>\\lib\\windows_x64\\eigen\\include\\eigen3\\Eigen\\src/Core/Redux.h:445)\n"
+  },
+  {
+   "seed": 15,
+   "n": 1000,
+   "exit": "0x3",
+   "tail": "EIGEN ASSERT FAILED: this->rows() > 0 && this->cols() > 0 && \"you are using an empty matrix\" (<bforartists>\\lib\\windows_x64\\eigen\\include\\eigen3\\Eigen\\src/Core/Redux.h:445)\n"
+  },
+  {
+   "seed": 16,
+   "n": 1000,
+   "exit": "0xc0000005",
+   "tail": ""
+  },
+  {
+   "seed": 17,
+   "n": 1000,
+   "exit": "0xc0000094",
+   "tail": ""
+  },
+  {
+   "seed": 18,
+   "n": 1000,
+   "exit": "0x3",
+   "tail": "EIGEN ASSERT FAILED: this->rows() > 0 && this->cols() > 0 && \"you are using an empty matrix\" (<bforartists>\\lib\\windows_x64\\eigen\\include\\eigen3\\Eigen\\src/Core/Redux.h:445)\n"
+  },
+  {
+   "seed": 19,
+   "n": 1000,
+   "exit": "0x3",
+   "tail": "EIGEN ASSERT FAILED: this->rows() > 0 && this->cols() > 0 && \"you are using an empty matrix\" (<bforartists>\\lib\\windows_x64\\eigen\\include\\eigen3\\Eigen\\src/Core/Redux.h:445)\n"
+  },
+  {
+   "seed": 20,
+   "n": 1000,
+   "exit": "0xc0000005",
+   "tail": ""
+  }
+ ],
+ "agg": {},
+ "secs": 22.7
+}

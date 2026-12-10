@@ -1,0 +1,12 @@
+{
+ "mode": "shadow",
+ "solve_calls_seen": 0,
+ "native_answered": 0,
+ "shadow_compared": 0,
+ "fallbacks": 0,
+ "fallback_reasons": {},
+ "native_build": [
+  "rvs_default",
+  "LDLT, symmetric product"
+ ]
+}

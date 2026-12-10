@@ -1,0 +1,229 @@
+plain N = 30
+PASS baseline solve works iters 4
+PASS bad argument: root shape (4,) ValueError: root: expected shape (3,), got (4,)
+PASS bad argument: root shape (3,1) ValueError: root: expected 1 dimension(s) (3,), got 2
+PASS bad argument: rv shape (N+1,3) ValueError: rv: expected shape (30, 3), got (31, 3)
+PASS bad argument: rv transposed (3,N) ValueError: rv: expected shape (30, 3), got (3, 30)
+PASS bad argument: rv flat ValueError: rv: expected 2 dimension(s) (30, 3), got 1
+PASS bad argument: ref_rv wrong ValueError: ref_rv: expected shape (30, 3), got (30, 2)
+PASS bad argument: ref_W (N,3) ValueError: ref_W: expected 3 dimension(s) (30, 3, 3), got 2
+PASS bad argument: ref_W (N,3,3,1) ValueError: ref_W: expected 3 dimension(s) (30, 3, 3), got 4
+PASS bad argument: ref_P (N-1,3) ValueError: ref_P: expected shape (30, 3), got (29, 3)
+PASS bad argument: rv string TypeError: rv: expected numbers
+PASS bad argument: rv None TypeError: rv: expected a number or a sequence of numbers
+PASS bad argument: rv dict ValueError: rv: expected 90 numbers for shape (30, 3), got 0
+PASS bad argument: root list of strings TypeError: root: expected numbers
+PASS bad argument: rv object array ValueError: rv: unsupported array element type 'O'
+PASS bad argument: pins not a sequence TypeError: pins: expected a sequence of (joint, xyz[, (child, t)])
+PASS bad argument: pin with 1 entry ValueError: pins: each pin needs 2 or 3 entries
+PASS bad argument: pin joint N ValueError: pin joint: index 30 out of range [0, 30)
+PASS bad argument: pin joint -1 ValueError: pin joint: index -1 out of range [0, 30)
+PASS bad argument: pin joint float TypeError: pin joint: expected an integer
+PASS bad argument: pin xyz (2,) ValueError: pin xyz: expected shape (3,), got (2,)
+PASS bad argument: pin xyz nan ValueError: pin xyz: contains NaN or inf
+PASS bad argument: pin along child N ValueError: pin along: child joint out of range
+PASS bad argument: pin along inf t ValueError: pin along: contains NaN or inf
+PASS bad argument: drag joint N ValueError: drag joint: index 30 out of range [0, 30)
+PASS bad argument: drag 4 entries ValueError: drag: needs 2 or 3 entries
+PASS bad argument: drag xyz inf ValueError: drag xyz: contains NaN or inf
+PASS bad argument: drag grab (2,) ValueError: drag grab: expected shape (3,), got (2,)
+PASS bad argument: drag not a tuple TypeError: drag: expected (joint, xyz[, grab])
+PASS bad keyword: pin_rot='[30]' ValueError: pin_rot: index 30.000000 out of range [0, 30) or not an integer
+PASS bad keyword: pin_rot_w='{30: array([[1., 0., 0.],\n    ' ValueError: pin_rot_w joint: index 30 out of range [0, 30)
+PASS bad keyword: frozen='[-1]' ValueError: frozen: index -1.000000 out of range [0, 30) or not an integer
+PASS bad keyword: carry_mode='foo' ValueError: carry_mode: expected 'rigid', 'hang' or 'room'
+PASS bad keyword: tol='x' TypeError: tol: expected a number
+PASS bad keyword: lam0='nan' ValueError: lam0: not finite
+PASS bad keyword: max_iter='1000000000' ValueError: max_iter: need 0 <= max_iter <= 100000
+PASS bad keyword: max_iter='-1' ValueError: max_iter: need 0 <= max_iter <= 100000
+PASS bad keyword: stop_rel='inf' ValueError: stop_rel: not finite
+PASS bad keyword: dcost='nan' ValueError: dcost: not finite
+PASS bad keyword: kscale='[1. 1. 1. 1. 1. 1. 1. 1. 1. 1.' ValueError: kscale: expected shape (30,), got (31,)
+PASS bad keyword: root_k='nan' ValueError: root_k: not finite
+PASS bad keyword: frame_carry='{30: 0}' ValueError: frame_carry joint: index 30 out of range [0, 30)
+PASS bad keyword: arm_roots='[35]' ValueError: arm_roots: index 35.000000 out of range [0, 30) or not an integer
+PASS bad keyword: soft_pins='[(0, array([0., 0., 0.]), None' ValueError: soft_pins: each entry needs 4 items
+PASS bad keyword: soft_rot='{0: (array([[1., 0.],\n       [' ValueError: soft_rot matrix: expected shape (3, 3), got (2, 2)
+PASS bad keyword: bend_k='[[1. 1. 1.]\n [1. 1. 1.]\n [1. 1' ValueError: bend_k: expected 1 dimension(s) (30,), got 2
+PASS bad keyword: budget='-3' ValueError: budget: need 0 <= budget <= 100000
+PASS bad keyword: budget='1000000000' ValueError: budget: need 0 <= budget <= 100000
+PASS bad keyword: bogus_kw='1' TypeError: this function got an unexpected keyword argument 'bogus_kw'
+PASS unsupported call: prior_to given NotImplementedError: prior_to (the polish after a blend) is not ported
+PASS unsupported call: tol None NotImplementedError: tol=None (the v3 stop rules)
+PASS unsupported call: soft_reach > 0 NotImplementedError: soft_reach is not ported
+PASS unsupported call: straight_k > 0 NotImplementedError: straight_k is not ported
+PASS unsupported call: deadline given ValueError: deadline: the native solver never reads the clock, pass an iteration budget (budget=)
+PASS calls with no arguments / too few 
+PASS solve() without arguments TypeError: function missing required argument 'root' (pos 1)
+PASS solve with 4 positionals TypeError: function missing required argument 'ref_P' (pos 5)
+PASS root contains nan ValueError: root: contains NaN or inf
+PASS root contains inf ValueError: root: contains NaN or inf
+PASS root contains -inf ValueError: root: contains NaN or inf
+PASS rv contains nan ValueError: rv: contains NaN or inf
+PASS rv contains inf ValueError: rv: contains NaN or inf
+PASS rv contains -inf ValueError: rv: contains NaN or inf
+PASS ref_rv contains nan ValueError: ref_rv: contains NaN or inf
+PASS ref_rv contains inf ValueError: ref_rv: contains NaN or inf
+PASS ref_rv contains -inf ValueError: ref_rv: contains NaN or inf
+PASS ref_W contains nan ValueError: ref_W: contains NaN or inf
+PASS ref_W contains inf ValueError: ref_W: contains NaN or inf
+PASS ref_W contains -inf ValueError: ref_W: contains NaN or inf
+PASS ref_P contains nan ValueError: ref_P: contains NaN or inf
+PASS ref_P contains inf ValueError: ref_P: contains NaN or inf
+PASS ref_P contains -inf ValueError: ref_P: contains NaN or inf
+PASS accepted form: lists of lists 
+PASS accepted form: non contiguous (Fortran order) 
+PASS accepted form: read only 
+PASS accepted form: memoryview 
+PASS accepted form: strided view 
+PASS accepted form: int64 array for a float input 
+PASS constructor: skeleton entry 'N' missing ValueError: missing entry 'N'
+PASS constructor: skeleton entry 'parent' missing ValueError: missing entry 'parent'
+PASS constructor: skeleton entry 'P0' missing ValueError: missing entry 'P0'
+PASS constructor: skeleton entry 'Q' missing ValueError: missing entry 'Q'
+PASS constructor: skeleton entry 'kind' missing ValueError: missing entry 'kind'
+PASS constructor: skeleton entry 'hinge_axis_loc' missing ValueError: missing entry 'hinge_axis_loc'
+PASS constructor: skeleton entry 'lo' missing ValueError: missing entry 'lo'
+PASS constructor: skeleton entry 'hi' missing ValueError: missing entry 'hi'
+PASS constructor: skeleton entry 'hlo' missing ValueError: missing entry 'hlo'
+PASS constructor: skeleton entry 'hhi' missing ValueError: missing entry 'hhi'
+PASS constructor: skeleton entry 'anc' missing ValueError: missing entry 'anc'
+PASS constructor: skeleton entry 'rules_j' missing ValueError: missing entry 'rules_j'
+PASS constructor: skeleton entry 'rules_A' missing ValueError: missing entry 'rules_A'
+PASS constructor: skeleton entry 'rules_lo' missing ValueError: missing entry 'rules_lo'
+PASS constructor: skeleton entry 'rules_hi' missing ValueError: missing entry 'rules_hi'
+PASS constructor: skeleton entry 'rules_act' missing ValueError: missing entry 'rules_act'
+PASS constructor: skeleton entry 'off' missing ValueError: missing entry 'off'
+PASS constructor: skeleton entry 'rest_len' missing ValueError: missing entry 'rest_len'
+PASS constructor: settings entry 'prior_press' missing ValueError: missing entry 'prior_press'
+PASS constructor: settings entry 'orient_ref_press' missing ValueError: missing entry 'orient_ref_press'
+PASS constructor: settings entry 'w_pin' missing ValueError: missing entry 'w_pin'
+PASS constructor: settings entry 'w_drag' missing ValueError: missing entry 'w_drag'
+PASS constructor: settings entry 'orient_w' missing ValueError: missing entry 'orient_w'
+PASS constructor: settings entry 'mu' missing ValueError: missing entry 'mu'
+PASS constructor: settings entry 'lam_min' missing ValueError: missing entry 'lam_min'
+PASS constructor: settings entry 'lam_max' missing ValueError: missing entry 'lam_max'
+PASS constructor: settings entry 'max_iter' missing ValueError: missing entry 'max_iter'
+PASS constructor: settings entry 'drag_clamp' missing ValueError: missing entry 'drag_clamp'
+PASS constructor: settings entry 'hold_w' missing ValueError: missing entry 'hold_w'
+PASS constructor: settings entry 'share_w' missing ValueError: missing entry 'share_w'
+PASS constructor: settings entry 'swivel_w' missing ValueError: missing entry 'swivel_w'
+PASS constructor: settings entry 'limit_w' missing ValueError: missing entry 'limit_w'
+PASS constructor: settings entry 'limit_w_hinge' missing ValueError: missing entry 'limit_w_hinge'
+PASS constructor: settings entry 'root_w' missing ValueError: missing entry 'root_w'
+PASS constructor: settings entry 'ori_w' missing ValueError: missing entry 'ori_w'
+PASS constructor: settings entry 'hpos_w' missing ValueError: missing entry 'hpos_w'
+PASS constructor: settings entry 'dir_w' missing ValueError: missing entry 'dir_w'
+PASS constructor: settings entry 'reach_margin' missing ValueError: missing entry 'reach_margin'
+PASS constructor: settings entry 'hinge_prior' missing ValueError: missing entry 'hinge_prior'
+PASS constructor: settings entry 'use_rules' missing ValueError: missing entry 'use_rules'
+PASS constructor: settings entry 'use_stiff' missing ValueError: missing entry 'use_stiff'
+PASS constructor: settings entry 'hold_dragged' missing ValueError: missing entry 'hold_dragged'
+PASS constructor: settings entry 'hold_when_dragged' missing ValueError: missing entry 'hold_when_dragged'
+PASS constructor: settings entry 'hold_when_pinned' missing ValueError: missing entry 'hold_when_pinned'
+PASS constructor: settings entry 'use_share' missing ValueError: missing entry 'use_share'
+PASS constructor: settings entry 'use_swivel' missing ValueError: missing entry 'use_swivel'
+PASS constructor: settings entry 'swivel_constrained_only' missing ValueError: missing entry 'swivel_constrained_only'
+PASS constructor: settings entry 'soft' missing ValueError: missing entry 'soft'
+PASS constructor: settings entry 'lim_mode' missing ValueError: missing entry 'lim_mode'
+PASS constructor: settings entry 'has_pos_spring' missing ValueError: missing entry 'has_pos_spring'
+PASS constructor: settings entry 'pos_spring' missing ValueError: missing entry 'pos_spring'
+PASS constructor: settings entry 'k_all' missing ValueError: missing entry 'k_all'
+PASS constructor: settings entry 'kcol' missing ValueError: missing entry 'kcol'
+PASS constructor: settings entry 'twist_k' missing ValueError: missing entry 'twist_k'
+PASS constructor: settings entry 'orient_joints' missing ValueError: missing entry 'orient_joints'
+PASS constructor: settings entry 'hold_joints' missing ValueError: missing entry 'hold_joints'
+PASS constructor: settings entry 'tw_joints' missing ValueError: missing entry 'tw_joints'
+PASS constructor: settings entry 'share_groups_flat' missing ValueError: missing entry 'share_groups_flat'
+PASS constructor: settings entry 'share_groups_off' missing ValueError: missing entry 'share_groups_off'
+PASS constructor: settings entry 'swivel_chains' missing ValueError: missing entry 'swivel_chains'
+PASS constructor: settings entry 'cost_clamped' missing ValueError: missing entry 'cost_clamped'
+PASS constructor: globals entry 'NPASS' missing ValueError: missing entry 'NPASS'
+PASS constructor: globals entry 'STOP_KEEP' missing ValueError: missing entry 'STOP_KEEP'
+PASS constructor: globals entry 'STOP_ABS' missing ValueError: missing entry 'STOP_ABS'
+PASS constructor: globals entry 'EXPAND' missing ValueError: missing entry 'EXPAND'
+PASS constructor: globals entry 'STOP_ROW_W' missing ValueError: missing entry 'STOP_ROW_W'
+PASS constructor: globals entry 'HOLD_SKIP_SHARED' missing ValueError: missing entry 'HOLD_SKIP_SHARED'
+PASS constructor: globals entry 'HOLD_DRAGGED_W' missing ValueError: missing entry 'HOLD_DRAGGED_W'
+PASS constructor: globals entry 'SHARED_DRAG' missing ValueError: missing entry 'SHARED_DRAG'
+PASS constructor: globals entry 'CHEST_HOLD_W' missing ValueError: missing entry 'CHEST_HOLD_W'
+PASS constructor: globals entry 'CHEST_SHARE' missing ValueError: missing entry 'CHEST_SHARE'
+PASS constructor: globals entry 'STOP_REL' missing ValueError: missing entry 'STOP_REL'
+PASS constructor: globals entry 'DCOST_TOL' missing ValueError: missing entry 'DCOST_TOL'
+PASS constructor: globals entry 'SW_SKIP_PINNED' missing ValueError: missing entry 'SW_SKIP_PINNED'
+PASS constructor: N = 0 ValueError: N: need 1 <= N <= 4096
+PASS constructor: N too large ValueError: N: need 1 <= N <= 4096
+PASS constructor: N does not match arrays ValueError: parent: expected shape (29,), got (30,)
+PASS constructor: parent[0] != -1 ValueError: parent[0] must be -1 (joint 0 is the root)
+PASS constructor: parent after child ValueError: parent[2] must be a joint with a smaller index (parents before children)
+PASS constructor: parent out of range ValueError: parent: index 33.000000 out of range [-1, 30) or not an integer
+PASS constructor: kind 9 ValueError: kind: index 9.000000 out of range [0, 4) or not an integer
+PASS constructor: anc not the ancestor matrix ValueError: anc is not the ancestor matrix of parent (anc[t, p] = p is a strict ancestor of t)
+PASS constructor: anc wrong shape ValueError: anc: expected shape (30, 30), got (30, 29)
+PASS constructor: Q NaN ValueError: Q: contains NaN or inf
+PASS constructor: P0 shape ValueError: P0: expected shape (30, 3), got (30, 2)
+PASS constructor: rules_j out of range ValueError: rules_j: index 31.000000 out of range [0, 30) or not an integer
+PASS constructor: rules arrays disagree ValueError: rules_A: expected shape (0, 3, 3), got (7, 3, 3)
+PASS constructor: limit mode 'stopsc' NotImplementedError: limit mode other than 'stops' (v53 / stopsc / stopsr / hinge / soft)
+PASS constructor: limit mode 'soft' NotImplementedError: limit mode other than 'stops' (v53 / stopsc / stopsr / hinge / soft)
+PASS constructor: soft limits off NotImplementedError: soft_limits off (the V5.3 hard clamp)
+PASS constructor: dir_w > 0 NotImplementedError: dir / ori / held position priors and the reach rule are not ported
+PASS constructor: ori_w > 0 NotImplementedError: dir / ori / held position priors and the reach rule are not ported
+PASS constructor: hpos_w > 0 NotImplementedError: dir / ori / held position priors and the reach rule are not ported
+PASS constructor: reach_margin > 0 NotImplementedError: dir / ori / held position priors and the reach rule are not ported
+PASS constructor: max_iter < 0 ValueError: max_iter: need an integer in [0, 100000]
+PASS constructor: lam_min 0 ValueError: need 0 < lam_min <= lam_max
+PASS constructor: mu NaN ValueError: mu: not finite
+PASS constructor: kcol wrong length ValueError: kcol: expected shape (63,), got (3,)
+PASS constructor: twist_k wrong length ValueError: twist_k: expected shape (30,), got (32,)
+PASS constructor: share group with a hinge joint ValueError: share_groups: joint 9 is not a ball joint
+PASS constructor: share group offsets do not fit ValueError: share_groups: offsets do not fit the flat list
+PASS constructor: tw_joints with a hinge ValueError: tw_joints: joint 9 is not a ball joint
+PASS constructor: swivel chain out of range ValueError: swivel_chains: index 30.000000 out of range [0, 30) or not an integer
+PASS constructor: hold_joints out of range ValueError: hold_joints: index -2.000000 out of range [0, 30) or not an integer
+PASS constructor: swivel_chains wrong shape ValueError: swivel_chains: expected shape (n, 3), got (2, 4)
+PASS constructor: EXPAND on NotImplementedError: EXPAND (step expansion) is not ported
+PASS constructor: NPASS 0 ValueError: NPASS: need 1..16
+PASS constructor: not dicts TypeError: skeleton, settings and globals must be dicts
+PASS constructor: no arguments TypeError: function missing required argument 'skeleton' (pos 1)
+PASS a failed constructor leaves an object that refuses to solve RuntimeError: solver is not initialised
+PASS set_geometry wrong shape ValueError: off: expected shape (30, 3), got (30, 2)
+PASS set_geometry NaN ValueError: off: contains NaN or inf
+PASS all bones zero length (off = 0, rest_len = 0) finite result, iters 2
+PASS one bone of zero length finite result, iters 3
+PASS bones 1e12 times too long finite result, iters 9
+PASS bones 1e-12 times as long finite result, iters 2
+PASS after the degenerate geometries the original geometry gives the original result again 
+PASS ref_W all zero finite result, iters 4
+PASS rv of 1e6 rad finite result, iters 6
+PASS drag target 1e300 exception FloatingPointError: the solve produced a non finite result (degenerate input)
+PASS drag target 1e30 finite result, iters 4
+PASS call with max_iter 0 finite result, iters 0
+PASS call with max_iter 1 finite result, iters 1
+PASS call with budget 0 finite result, iters 1
+PASS call with budget 1 finite result, iters 1
+PASS call with tol 0 finite result, iters 4
+PASS call with tol 1e300 finite result, iters 2
+PASS call with no drag no pins finite result, iters 8
+PASS max_iter=0 returns the start pose with 0 iterations (0, 0, 0, True)
+PASS budget cut: iters <= budget and deadline_hit set when cut (3, 0, 0, False, True)
+PASS skeleton with 1 joint(s): solves, finite, drag target reached iters 2, miss 5.55e-09
+PASS skeleton with 2 joint(s): solves, finite, drag target reached iters 2, miss 2.24e-08
+PASS skeleton with 3 joint(s): solves, finite, drag target reached iters 2, miss 9.73e-08
+PASS 10000 solves in a row: memory steady private bytes 87.39 MB -> 87.39 MB (+0 KB), workspace 210008 bytes constant, 193.0 us per call, series MB [87.39, 87.39, 87.39, 87.39, 87.39, 87.39, 87.39, 87.39, 87.39, 87.39]
+PASS stats counters {'N': 30, 'ndof': 66, 'calls': 10500, 'iterations': 42000, 'errors': 0, 'budget_cuts': 0, 'workspace_bytes': 210008}
+PASS 3000 failing calls: memory steady +0 KB
+PASS results are independent buffers (writing one does not touch the next) 
+PASS two solver objects (N=30 and N=27) interleaved give the same bytes as run apart 
+PASS repeated identical calls give identical bytes (workspaces carry no state) 
+PASS 124 + 124 recorded calls (plain / Rigify) alternated between two objects == each alone (bytes) 
+PASS import twice returns the same module 
+PASS importlib.reload works same module object: True, same type: True
+PASS after reload: an object made before and an object made after solve identically 
+PASS module removed from sys.modules and imported again: new module works, the old object still works new module object: True
+PASS 20 reloads in a row 
+PASS 4 threads, 4 objects: wall time of 4x the work vs 1x (GIL released: well under 4x) one thread 0.283 s, four threads each 0.302 s, wall 0.303 s -> 1.07x for 4x the work
+PASS results computed in 4 threads are identical to the single thread result 
+PASS one object used by 4 threads at once: every answer is right, a concurrent call is refused with RuntimeError {'ok': 1500, 'busy': 4500, 'other': 0, 'bad': 0}
+PASS a Python thread keeps running while another thread solves (GIL released) 8476366 ticks of the second thread in 2.25 s of solving
+ROBUST 227 cases, 0 failed []

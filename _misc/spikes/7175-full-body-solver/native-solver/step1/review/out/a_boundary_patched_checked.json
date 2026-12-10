@@ -1,0 +1,92 @@
+{
+ "control": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "ok iters 5",
+  "secs": 0.2
+ },
+ "flatten_list_cleared_by_float": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "returned (no crash)",
+  "secs": 0.2
+ },
+ "pin_list_cleared_by_index": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "returned (no crash)",
+  "secs": 0.3
+ },
+ "drag_list_cleared_by_index": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "returned (no crash)",
+  "secs": 0.2
+ },
+ "frame_carry_dict_entry_deleted": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "returned (no crash)",
+  "secs": 0.1
+ },
+ "soft_rot_dict_entry_deleted": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "returned (no crash)",
+  "secs": 0.2
+ },
+ "reinit_during_parse": {
+  "exit": 1,
+  "exit_hex": "0x1",
+  "out": "ys.argv[3]); sys.exit(0)\n                                ~~~~^^^^^^^^^^^^^\n  File \"<step1>\\review\\scripts\\boundary_poc.py\", line 92, in case\n    sv.solve([EvilF(), 0.0, 0.0], rv, rrv, rW, rP, [], (N - 1, tgt), tol=1e-4); print(\"returned (no crash)\"); return\n    ~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n  File \"<step1>\\review\\scripts\\boundary_poc.py\", line 91, in __float__\n    def __float__(self): sv.__init__(sk2, st2, gl2); return 0.0\n                         ~~~~~~~~~~~^^^^^^^^^^^^^^^\nRuntimeError: this NativePuppetSolver is running a solve: it cannot be re-initialised now",
+  "secs": 0.2
+ },
+ "reinit_from_other_thread": {
+  "exit": 1,
+  "exit_hex": "0x1",
+  "out": "Traceback (most recent call last):\n  File \"<step1>\\review\\scripts\\boundary_poc.py\", line 168, in <module>\n    if sys.argv[2] == \"--case\": case(sys.argv[3]); sys.exit(0)\n                                ~~~~^^^^^^^^^^^^^\n  File \"<step1>\\review\\scripts\\boundary_poc.py\", line 103, in case\n    big.__init__(*skel_settings(N=5)); n += 1; time.sleep(0.002)\n    ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^\nRuntimeError: this NativePuppetSolver is running a solve: it cannot be re-initialised now",
+  "secs": 0.8
+ },
+ "no_rotating_joint": {
+  "exit": 1,
+  "exit_hex": "0x1",
+  "out": "Traceback (most recent call last):\n  File \"<step1>\\review\\scripts\\boundary_poc.py\", line 168, in <module>\n    if sys.argv[2] == \"--case\": case(sys.argv[3]); sys.exit(0)\n                                ~~~~^^^^^^^^^^^^^\n  File \"<step1>\\review\\scripts\\boundary_poc.py\", line 106, in case\n    sk1, st1, gl1 = skel_settings(N=1, kinds=[2]); s1 = PN.NativePuppetSolver(sk1, st1, gl1)\n                                                        ~~~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^\nValueError: the skeleton has no ball or hinge joint (Python's solve fails on it too)",
+  "secs": 0.2
+ },
+ "globals_huge_int": {
+  "exit": 1,
+  "exit_hex": "0x1",
+  "out": "Traceback (most recent call last):\n  File \"<step1>\\review\\scripts\\boundary_poc.py\", line 168, in <module>\n    if sys.argv[2] == \"--case\": case(sys.argv[3]); sys.exit(0)\n                                ~~~~^^^^^^^^^^^^^\n  File \"<step1>\\review\\scripts\\boundary_poc.py\", line 110, in case\n    s = PN.NativePuppetSolver(sk, st, g); print(\"accepted SHARED_DRAG=1e300, SW_SKIP_PINNED=-1e300 without an error\"); return\nValueError: SHARED_DRAG: need an integer in [0, 2]",
+  "secs": 0.1
+ },
+ "two_threads_one_object": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "[38, 38, 38, 38]",
+  "secs": 0.2
+ },
+ "parallel_objects_equal_serial": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "parallel == serial: [True, True, True, True]",
+  "secs": 0.3
+ },
+ "input_mutated_by_other_thread": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "serial repeat equal 30 / 30; with writer: results are one of the two inputs' answers (no torn read inside the solve): 1 distinct",
+  "secs": 1.6
+ },
+ "error_paths_no_leak": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "errors 12000 refcounts equal: True {'pins': 4, 'drag': 4, 'soft': 4, 'sr': 4, 'fc': 4} {'pins': 4, 'drag': 4, 'soft': 4, 'sr': 4, 'fc': 4}",
+  "secs": 0.3
+ },
+ "shutdown_with_live_solve": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "exiting with a live solve",
+  "secs": 0.4
+ }
+}

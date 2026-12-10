@@ -1,0 +1,31 @@
+{
+ "mode": "shadow",
+ "solve_calls_seen": 16059,
+ "native_answered": 0,
+ "shadow_compared": 16059,
+ "fallbacks": 0,
+ "fallback_reasons": {},
+ "native_build": [
+  "default",
+  "LDLT, symmetric product"
+ ],
+ "max_pos_mm": 25.902649556870816,
+ "p99_pos_mm": 1.621790889795179e-08,
+ "median_pos_mm": 1.6844164951734797e-12,
+ "max_rot_deg": 7.160720946271736,
+ "p99_rot_deg": 4.598254179019952e-09,
+ "over_0p01_mm": 9,
+ "over_0p01_deg": 9,
+ "iteration_count_differs": 1569,
+ "itdiff_max_pos_mm": 25.902649556870816,
+ "itdiff_max_rot_deg": 7.160720946271736,
+ "itdiff_over_0p01_mm": 9,
+ "median_python_ms": 3.121900008409284,
+ "median_native_ms": 0.22330001229420304,
+ "clock_cut_calls": 699,
+ "cut_replay_max_pos_mm": 8.173915658102442e-07,
+ "cut_free_max_pos_mm": 567.9231115554704,
+ "cut_free_max_rot_deg": 89.71099393865305,
+ "cut_free_n": 699,
+ "K": 1.0
+}

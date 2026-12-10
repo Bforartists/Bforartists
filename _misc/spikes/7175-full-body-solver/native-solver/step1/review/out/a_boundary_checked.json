@@ -1,0 +1,14 @@
+{
+ "no_rotating_joint": {
+  "exit": 3,
+  "exit_hex": "0x3",
+  "out": "EIGEN ASSERT FAILED: this->rows() > 0 && this->cols() > 0 && \"you are using an empty matrix\" (<bforartists>\\lib\\windows_x64\\eigen\\include\\eigen3\\Eigen\\src/Core/Redux.h:445)",
+  "secs": 0.1
+ },
+ "control": {
+  "exit": 0,
+  "exit_hex": "0x0",
+  "out": "ok iters 5",
+  "secs": 0.1
+ }
+}
