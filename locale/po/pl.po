@@ -184418,3 +184418,11 @@ msgstr "Oderwij panel"
 # BFA - machine translated, please review
 msgid "Tear Off Stack"
 msgstr "Oderwij stos"
+
+# BFA - machine translated, please review
+msgid "Show the key maps that are in no other entry of the tree"
+msgstr "Pokaż mapy klawiszy, których nie ma w żadnym innym wpisie drzewa"
+
+# BFA - machine translated, please review
+msgid "Not used by any tool"
+msgstr "Nieużywane przez żadne narzędzie"

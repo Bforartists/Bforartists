@@ -137325,3 +137325,11 @@ msgstr "Paneli ayır"
 # BFA - machine translated, please review
 msgid "Tear Off Stack"
 msgstr "Yığını ayır"
+
+# BFA - machine translated, please review
+msgid "Show the key maps that are in no other entry of the tree"
+msgstr "Ağaçtaki başka hiçbir girişte olmayan tuş haritalarını göster"
+
+# BFA - machine translated, please review
+msgid "Not used by any tool"
+msgstr "Hiçbir araç tarafından kullanılmıyor"

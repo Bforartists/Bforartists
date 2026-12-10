@@ -183054,3 +183054,11 @@ msgstr "Détacher le panneau"
 # BFA - machine translated, please review
 msgid "Tear Off Stack"
 msgstr "Détacher la pile"
+
+# BFA - machine translated, please review
+msgid "Show the key maps that are in no other entry of the tree"
+msgstr "Afficher les configurations de touches qui ne sont dans aucune autre entrée de l'arborescence"
+
+# BFA - machine translated, please review
+msgid "Not used by any tool"
+msgstr "Utilisé par aucun outil"

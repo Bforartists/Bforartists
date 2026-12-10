@@ -184513,3 +184513,11 @@ msgstr "分离面板"
 # BFA - machine translated, please review
 msgid "Tear Off Stack"
 msgstr "分离堆栈"
+
+# BFA - machine translated, please review
+msgid "Show the key maps that are in no other entry of the tree"
+msgstr "显示不在树中任何其他条目里的键位映射"
+
+# BFA - machine translated, please review
+msgid "Not used by any tool"
+msgstr "没有任何工具使用"

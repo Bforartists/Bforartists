@@ -85312,3 +85312,11 @@ msgstr "Stacca pannello"
 # BFA - machine translated, please review
 msgid "Tear Off Stack"
 msgstr "Stacca pila"
+
+# BFA - machine translated, please review
+msgid "Show the key maps that are in no other entry of the tree"
+msgstr "Mostra le mappe tasti che non sono in nessun'altra voce dell'albero"
+
+# BFA - machine translated, please review
+msgid "Not used by any tool"
+msgstr "Non usato da nessuno strumento"

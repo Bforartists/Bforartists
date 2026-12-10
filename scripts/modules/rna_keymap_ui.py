@@ -154,6 +154,7 @@ _KEYMAP_ICONS = {
     "Markers": 'MARKER_HLT',
     "Animation": 'ANIM',
     "Animation Channels": 'ANIM_DATA',
+    "Asset Shelf": 'ASSET_MANAGER',  # BFA - it is in the tree now, see `keymap_hierarchy` (#7252).
 }
 # For groups that share the start of their name.
 _KEYMAP_ICONS_PREFIX = (
@@ -239,13 +240,15 @@ def _keymap_icon(km):
 # The top level entries of the key map tree (Window, Screen, 3D View, ...) are put into groups of editors, one tick
 # each in the Filters dropdown: `WindowManager.keymap_section_<id>`. A key map is in the groups of the top level
 # entries the tree lists it under, so one the tree lists twice ("Image Paint") is in two groups, and one that is
-# in no entry (such as "Asset Shelf") is in the group "other". It is shown when any of its groups is ticked.
+# in no entry (the tree lists it under "Other", see `_draw_other`) is in the group "other" and in the group of its
+# editor when it has one. It is shown when any of its groups is ticked.
 # (id, name, icon, description, the top level entries of the tree). A top level entry that is in no list goes to
 # "other", so an entry that a new Blender adds is not lost.
 SECTION_GROUPS = (
     ("window", "Window & Interface", 'WINDOW',
      "Shortcuts of the window, the screen, the interface, view navigation and the preferences",
-     ("Window", "Screen", "View2D", "View2D Buttons List", "User Interface", "Toolbar Popup", "Preferences")),
+     ("Window", "Screen", "View2D", "View2D Buttons List", "User Interface", "Toolbar Popup", "Preferences",
+      "Asset Shelf")),  # BFA - "Asset Shelf" is in the tree now (#7252).
     ("view3d", "3D View", 'VIEW3D', "Shortcuts of the 3D View and its modes and tools", ("3D View",)),
     ("animation", "Animation", 'ANIM',
      "Shortcuts of the Graph Editor, Dopesheet, NLA Editor, timeline, markers and animation channels",
@@ -313,11 +316,11 @@ def _sections():
 def keymap_in_sections(km, sections):
     """
     Whether any of the groups (a set of ids) holds the key map: below its top level entry. One that is in no entry
-    is in the group of its editor, or in 'other'.
+    is in 'other', as the entry "Other" of the tree shows it, and in the group of its editor when it has one.
     """
     groups = _sections()[0].get(_km_key(km))
     if groups is None:
-        return _SECTION_OF_SPACE.get(km.space_type, SECTION_OTHER) in sections
+        return SECTION_OTHER in sections or _SECTION_OF_SPACE.get(km.space_type, SECTION_OTHER) in sections
     return not groups.isdisjoint(sections)
 
 
@@ -835,6 +838,36 @@ def keymap_item_search_text(km, kmi, title=None, km_text=None):
 # BFA - end of the readable shortcut titles.
 
 
+# BFA - key maps that no tool uses, they get the note "Not used by any tool" on their row, so that nobody changes a
+# shortcut there and wonders why nothing happens. The same names are skipped by `tests/python/bl_keymap_completeness.py`
+# of Blender (`ALLOW_MISSING_FROM_HIERARCHY`). Remove a name here when Blender makes its tool (#7252).
+_KEYMAPS_NO_TOOL = frozenset({
+    # The "Spin Duplicates" tool was merged into "Spin".
+    "3D View Tool: Edit Mesh, Spin Duplicates",
+    # The mask editor shares the cursor tool of the UV editor, which uses "Image Editor Tool: Uv, Cursor".
+    "Image Editor Tool: Mask, Cursor",
+    # This tool is gizmo only, it has no default action on purpose.
+    "Image Editor Tool: Mask, Transform",
+    # The mask primitive tools are disabled, see the TODO in `space_toolsystem_toolbar.py`.
+    "Image Editor Tool: Mask, Box",
+    "Image Editor Tool: Mask, Circle",
+})
+
+
+def _keymap_no_tool(km):
+    """BFA - whether the key map gets the note: named above and still in no entry of the tree, so the note goes
+    away by itself when Blender makes the tool and lists the key map (#7252)."""
+    return km.name in _KEYMAPS_NO_TOOL and _km_key(km) not in _sections()[0]
+
+
+def _draw_no_tool_note(row, km):
+    """BFA - the note on the row of a key map that no tool uses, greyed out and right of its name (#7252)."""
+    if _keymap_no_tool(km):
+        note = row.row()
+        note.active = False
+        note.label(text="Not used by any tool")
+
+
 def draw_entry(display_keymaps, entry, col, level=0):
     idname, spaceid, regionid, children = entry
 
@@ -862,7 +895,13 @@ def draw_km(display_keymaps, kc, km, children, layout, level):
     row = subcol.row(align=True)
     row.prop(km, "show_expanded_children", text="", emboss=False)
     # BFA - icon on the group, to find an editor or mode at a glance (#7150).
-    row.label(text=km.name, text_ctxt=i18n_contexts.id_windowmanager, icon=_keymap_icon(km))
+    # BFA - the name and the note of a key map that no tool uses stay together, the other rows are as before (#7252).
+    head = row
+    if _keymap_no_tool(km):
+        head = row.row()
+        head.alignment = 'LEFT'
+    head.label(text=km.name, text_ctxt=i18n_contexts.id_windowmanager, icon=_keymap_icon(km))
+    _draw_no_tool_note(head, km)
 
     if km.is_user_modified or km.is_modal:
         subrow = row.row()
@@ -1378,11 +1417,16 @@ def draw_filtered(
             col = layout.column()
 
             row = col.row(align=True)
-            row.label(
+            head = row
+            if _keymap_no_tool(km):  # BFA - name and note together (#7252).
+                head = row.row()
+                head.alignment = 'LEFT'
+            head.label(
                 text=km.name,
                 icon=_keymap_icon(km),  # BFA - group icon instead of a dot (#7150).
                 text_ctxt=i18n_contexts.id_windowmanager,
             )
+            _draw_no_tool_note(head, km)
             if km.is_user_modified:
                 subrow = row.row()
                 subrow.alignment = 'RIGHT'
@@ -3348,6 +3392,43 @@ def _draw_quick_shortcuts(context, layout):
 # BFA - end of Quick Shortcuts.
 
 
+# BFA - the entry "Other" at the end of the tree: the key maps of the shown key config that are in no other entry, so
+# that no key map is hidden, for example one that a later Blender adds to the default key config. A key map of an
+# add-on with a name that is new does not get this far, it never reaches the user key config. Today the five key maps
+# of tools that no tool uses are what lands here ("3D View Tool: Edit Mesh, Spin Duplicates" was merged into Spin,
+# "Image Editor Tool: Mask, Cursor/Transform/Circle/Box" belong to tools that are gizmo only or not made yet): they
+# are not put among the tools by hand, so that they are not shown as tools that exist, and not listed twice when
+# Blender makes the tools. It is a parent row like the groups of the tree, with the key maps below it, and it is not
+# drawn when there is none. With `sections` only the key maps in a ticked group count. Returns whether it was drawn
+# (#7252).
+def _draw_other(display_keymaps, layout, sections):
+    in_tree = _sections()[0]
+    others = [
+        (km, kc) for km, kc in display_keymaps
+        if _km_key(km) not in in_tree and (sections is None or keymap_in_sections(km, sections))
+    ]
+    if not others:
+        return False
+    wm = bpy.context.window_manager
+    is_open = wm.keymap_other_open
+    row = _indented_layout(layout, 0).row(align=True)
+    # Like the arrow of the Quick Shortcuts, since there is no key map to hold the state.
+    row.prop(
+        wm,
+        "keymap_other_open",
+        text="",
+        icon='DISCLOSURE_TRI_DOWN' if is_open else 'DISCLOSURE_TRI_RIGHT',
+        emboss=False,
+    )
+    row.label(text="Other", icon='THREE_DOTS')
+    if is_open:
+        col = layout.column()
+        for km, kc in others:
+            draw_km(display_keymaps, kc, km, [], col, 1)
+        col.separator()
+    return True
+
+
 # BFA - `sections`: the ids of the ticked groups, only the top level entries of the tree in them are drawn, with their
 # children (#7243).
 def draw_hierarchy(display_keymaps, layout, sections=None):
@@ -3355,6 +3436,7 @@ def draw_hierarchy(display_keymaps, layout, sections=None):
     if sections is None:
         for entry in keymap_hierarchy.generate():
             draw_entry(display_keymaps, entry, layout)
+        _draw_other(display_keymaps, layout, None)
         return
     # BFA - the way back, in a line of its own like the one of the filtered lists (#7243).
     _draw_breadcrumb(layout.row(), False, _filter_list_name(False, False, sections), 'FILTER')
@@ -3364,8 +3446,9 @@ def draw_hierarchy(display_keymaps, layout, sections=None):
         if group_of.get(entry[0]) in sections:
             draw_entry(display_keymaps, entry, layout)
             drawn = True
-    # The key maps that are in no entry are not in the tree, as in Blender, the lists show them. So the tree is
-    # also empty when only the group "Other" is ticked.
+    # The entry "Other" is drawn when one of its key maps is in a ticked group.
+    if _draw_other(display_keymaps, layout, sections):
+        drawn = True
     if not drawn:
         layout.label(text="No shortcut matches the filters", icon='INFO')
 
