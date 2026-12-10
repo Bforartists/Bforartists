@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Part A: does "flat Image + custom property group of Image pointers" hold?
 # Run: bforartists.exe --factory-startup -b --python test_datamodel.py
 import bpy, os, sys, time, glob, subprocess, shutil, json

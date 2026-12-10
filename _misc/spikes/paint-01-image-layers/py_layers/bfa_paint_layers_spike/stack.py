@@ -1,19 +1,23 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Python access to the layer stack (data model: `_misc/spikes/paint-01-image-layers/FORMAT.md`, version 1).
 
 The stack lives in flat["bfa_paint"] (custom properties of the flat Image). The NATIVE code
-(editors/space_image/image_bfa_layers.cc and image_bfa_layer_ops.cc) is the source of truth for editing it:
-new / duplicate / delete / merge / move / set / make layered are the operators image.bfa_*, and blending is
-image.bfa_layers_flatten. What this module is for now:
+(editors/space_image/image_bfa_layers.cc and image_bfa_layer_ops.cc) edits it through the operators image.bfa_*
+(new / duplicate / delete / merge / move / set / make layered) and blends through image.bfa_layers_flatten.
+This module is used for:
   * READING the stack for the panel and the tests (is_layered, layers, active_index, signature, owner_of);
   * writing a whole stack in one go for file import (OpenRaster): _new_image + _write, then flatten() which
     calls the native flatten. Such a stack must be in the state the native code expects: layer images named
     ".<flat name>.<layer name>", same size and float/byte type as the flat, float images PREMUL, the flat
-    with a fake user;
+    with a fake user. _write replaces the whole group, so it drops the stored `signature` and every key the
+    caller does not pass (the native writer keeps unknown keys, this one does not);
   * file conversion helpers (get/set pixels, colour space conversion, resampling) used by ora.py.
 PROTOTYPE SCAFFOLDING to be replaced: make_layered, add_layer, duplicate_layer, remove_layer, move_layer, merge_down,
-make_plain and duplicate_flat are the original numpy implementations of what the native operators do now. The
-panel no longer calls them (they would not be undoable and re-blend in Python); they stay only because the older
-py_layers/test_*.py scripts use them. Delete them when those tests are retired.
+make_plain and duplicate_flat are numpy implementations of what the native operators do. The panel does not call
+them (they are not undoable and re-blend in Python); only the plain-Blender tests py_layers/test_*.py use them.
+Delete them when those tests are retired.
 
 Invariants worth knowing (found by the data model tests, see py_layers/test_datamodel.py):
   * the flat image needs a fake user, else it is not saved (and its layers go with it);
@@ -374,7 +378,7 @@ def duplicate_flat(flat):
 def flatten(flat, rect=None, cache=None):
     """Re-blend the stack into the flat image with the native flatten (the same code and the same layer
     placement the editor's GPU drawing uses). rect = (x0, y0, x1, y1) pixels, row 0 at the bottom.
-    `cache` is accepted for old callers and ignored."""
+    `cache` is ignored (kept so existing callers keep working)."""
     _need(flat)
     kw = {}
     if rect is not None:

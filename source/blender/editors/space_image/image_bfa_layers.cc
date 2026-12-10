@@ -20,19 +20,28 @@
  * buffers are STRAIGHT, exactly as Blender stores them. Byte sRGB stacks are blended on the stored
  * (sRGB encoded) bytes, float stacks in scene linear.
  *
- * Out of date rule: a whole-image #flatten records a runtime signature of the stack (layer image
- * session ids, visibility, reference, opacity, blend, transform) plus a per-layer pixel token (the
- * ImBuf id, which changes on every whole-buffer write such as Python pixel writes, undo snapshots,
- * resize, and the buffer's dirty flag) and tags the ImBuf with #FLATTENED_FLAG. #is_out_of_date compares both.
+ * Out of date rule: a whole-image #flatten records, for the flat, (1) a runtime signature of the
+ * stack (layer image session ids, visibility, reference, opacity, blend, transform), (2) a pixel
+ * token per layer image, (3) the full update id of the flat's own buffer, and tags that buffer with
+ * #FLATTENED_FLAG. #is_out_of_date compares all of it. The pixel token is the ImBuf's full update id
+ * (replaced by every whole-buffer write: Python pixel writes, undo snapshots, resize) and its dirty
+ * flag. The dirty flag is what notices a Python write into a layer image: the write leaves the
+ * buffer dirty, a token recorded earlier says clean. A Python write into the flat itself replaces
+ * the flat's full update id. A regenerated flat buffer (colour space change, reload, undo) has no
+ * #FLATTENED_FLAG.
  * Parameter changes and memfile undo never flatten, they only make the signature differ;
  * #reflatten_all (lazy timer, before save, render, image save and pack) refreshes. A partial
- * flatten (stroke end) never records the signature. Strokes of the editor change a layer by
- * regions only (no full-update id), the stroke end flattens the region itself.
+ * flatten (stroke end) never records anything. Strokes of the editor change a layer by regions
+ * only (no full-update id), the stroke end flattens the region itself.
  *
- * The pointer-free `signature` string in the group (names and parameters, see
- * #persistent_signature) is stored when the flat is packed for saving (#pack_stack). After a file
- * load a flat is trusted only when that string matches the stack and the flat's pixels were saved
- * (packed), see #adopt_loaded_flats.
+ * The pointer-free `signature` string in the group (layer image names, parameters and a checksum of
+ * the packed bytes of every layer image and of the flat, see #persistent_signature) is written only
+ * by #pack_stack: from the save callback, from the Layers panel's pack operator and from nothing
+ * else. #IMAGE_OT_pack and Image.pack() store no signature (a flat packed that way and written
+ * without the save callback is re-blended on load, which is always correct). After a file load a
+ * flat is trusted only when the string matches the stack as loaded and the flat's pixels were saved
+ * (packed), see #adopt_loaded_flats. Pixels changed by vanilla Blender (a layer painted and packed,
+ * or the flat painted) change the checksum, so such a flat is re-blended.
  *
  * Callers: paint_image_2d.cc (stroke redirect, #layer_region_painted, #layer_image_edited),
  * image_undo.cc, memfile_undo.cc, image_ops.cc / rna_image_api.cc / render_internal.cc (refresh
@@ -60,6 +69,7 @@
 
 #include "DNA_ID.h"
 #include "DNA_image_types.h"
+#include "DNA_packedFile_types.h"
 #include "DNA_space_types.h"
 
 #include "IMB_colormanagement.hh"
@@ -87,6 +97,7 @@
 #include <cmath>
 #include <cstdio>
 #include <cstdlib>
+#include <cstring>
 
 namespace blender::ed::image_layers {
 
@@ -473,6 +484,23 @@ struct Hasher {
     }
     mix(0xffu);
   }
+  /** Mix a byte range, eight bytes per step (the packed bytes of a 4K image are tens of MB). */
+  void mix_bytes_range(const void *data, const size_t size)
+  {
+    const uint8_t *p = static_cast<const uint8_t *>(data);
+    size_t i = 0;
+    for (; i + 8 <= size; i += 8) {
+      uint64_t w;
+      memcpy(&w, p + i, sizeof(w));
+      mix(w);
+    }
+    uint64_t tail = 0;
+    for (size_t k = 0; i + k < size; k++) {
+      tail |= uint64_t(p[i + k]) << (8 * k);
+    }
+    mix(tail);
+    mix(uint64_t(size));
+  }
   static uint64_t bits(const float f)
   {
     uint32_t b;
@@ -488,16 +516,37 @@ struct Hasher {
   }
 };
 
-/** Pointer-free signature of a stack: layer image NAMES and every parameter that changes the
- * flattened result (not pixels, not locked/active/display names). Stored in the group so a loaded
- * file can tell whether its flat picture belongs to its stack. Hex string of a 64 bit hash. */
-static std::string persistent_signature(const Stack &stack)
+/** Hash of the packed bytes of \a image (every view and tile), 0 when it has none. Detects pixels that
+ * changed while the stack parameters did not: vanilla Blender painted a layer or the flat and packed it. */
+static uint64_t packed_checksum(const Image *image)
+{
+  if (image == nullptr) {
+    return 0;
+  }
+  Hasher h;
+  bool any = false;
+  for (const ImagePackedFile &ipf : image->packedfiles) {
+    if (ipf.packedfile != nullptr && ipf.packedfile->data != nullptr) {
+      h.mix_bytes_range(ipf.packedfile->data, size_t(ipf.packedfile->size));
+      any = true;
+    }
+  }
+  return any ? h.h : 0;
+}
+
+/** Pointer-free signature of a stack: layer image NAMES, every parameter that changes the flattened
+ * result (not locked/active/display names) and the checksum of the packed bytes of the flat and of
+ * each layer image. Stored in the group so a loaded file can tell whether its flat picture belongs
+ * to its stack and to those very pixels. Hex string of a 64 bit hash. */
+static std::string persistent_signature(const Image *flat, const Stack &stack)
 {
   Hasher h;
   h.mix_bytes("bfa_paint v1");
+  h.mix(packed_checksum(flat));
   for (const Layer &l : stack.layers) {
     h.mix_bytes(l.image ? l.image->id.name + 2 : "");
     h.mix_layer_params(l);
+    h.mix(packed_checksum(l.image));
   }
   char buf[20];
   SNPRINTF(buf, "%016llx", static_cast<unsigned long long>(h.h));
@@ -586,6 +635,14 @@ static bool tokens_changed(const Stack &stack, Vector<PixelToken> &recorded)
   return false;
 }
 
+/** Full update id of the flat's own buffer after the last whole flatten (by session uid): a Python
+ * `pixels` write into the flat itself replaces it, which makes the flat out of date. */
+static Map<uint32_t, int64_t> &flatten_flat_ids()
+{
+  static Map<uint32_t, int64_t> map;
+  return map;
+}
+
 /** Runtime signature of the stack at the last whole flatten of each flat image (by session uid). */
 static Map<uint32_t, uint64_t> &flatten_signatures()
 {
@@ -599,14 +656,6 @@ static Map<uint32_t, uint64_t> &reported_failures()
 {
   static Map<uint32_t, uint64_t> map;
   return map;
-}
-
-bool eager_mode()
-{
-  /* TEMPORARY test aid, see the header. */
-  static const bool eager = getenv("BFA_LAYERS_EAGER") != nullptr &&
-                            getenv("BFA_LAYERS_EAGER")[0] == '1';
-  return eager;
 }
 
 /** One visible layer prepared for blending. */
@@ -937,7 +986,7 @@ static void store_signature(Image *flat, const Stack &stack)
   if (root == nullptr || root->type != IDP_GROUP) {
     return;
   }
-  IDP_ReplaceInGroup(root, IDP_NewString(persistent_signature(stack).c_str(), "signature"));
+  IDP_ReplaceInGroup(root, IDP_NewString(persistent_signature(flat, stack).c_str(), "signature"));
 }
 
 /** \} */
@@ -994,9 +1043,11 @@ bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
     blend_srcs(fb, srcs, rect, is_float);
   }
   const bool whole = BLI_rcti_size_x(&rect) >= fb->x && BLI_rcti_size_y(&rect) >= fb->y;
+  int64_t flat_id = -1;
   if (whole) {
     /* Only a whole-image flatten makes the buffer a valid flatten. */
     fb->userflags |= FLATTENED_FLAG;
+    flat_id = fb->full_update_changeset_id.load();
   }
 
   release_srcs(srcs);
@@ -1008,6 +1059,7 @@ bool flatten(Image *flat, const rcti *rect_in, const char **r_error)
   if (whole) {
     flatten_signatures().add_overwrite(flat->id.session_uid, runtime_signature(stack));
     flatten_tokens().add_overwrite(flat->id.session_uid, pixel_tokens(stack));
+    flatten_flat_ids().add_overwrite(flat->id.session_uid, flat_id);
     reported_failures().remove(flat->id.session_uid);
   }
 
@@ -1079,14 +1131,17 @@ bool is_out_of_date(Image *flat)
   }
   const uint64_t *old_sig = flatten_signatures().lookup_ptr(flat->id.session_uid);
   Vector<PixelToken> *tokens = flatten_tokens().lookup_ptr(flat->id.session_uid);
-  if (old_sig == nullptr || tokens == nullptr || *old_sig != runtime_signature(stack) ||
-      tokens_changed(stack, *tokens))
+  const int64_t *flat_id = flatten_flat_ids().lookup_ptr(flat->id.session_uid);
+  if (old_sig == nullptr || tokens == nullptr || flat_id == nullptr ||
+      *old_sig != runtime_signature(stack) || tokens_changed(stack, *tokens))
   {
     return true;
   }
-  /* The buffer must be the one the last flatten wrote (a regenerated buffer lacks the flag). */
+  /* The buffer must be the one the last flatten wrote (a regenerated buffer lacks the flag) and
+   * nobody replaced its content since (a Python write into the flat itself). */
   ImBuf *fb = BKE_image_acquire_ibuf(flat, nullptr, nullptr);
-  const bool valid = fb != nullptr && (fb->userflags & FLATTENED_FLAG) != 0;
+  const bool valid = fb != nullptr && (fb->userflags & FLATTENED_FLAG) != 0 &&
+                     fb->full_update_changeset_id.load() == *flat_id;
   BKE_image_release_ibuf(flat, fb, nullptr);
   return !valid;
 }
@@ -1096,6 +1151,7 @@ void mark_out_of_date(Image *flat)
 {
   flatten_signatures().remove(flat->id.session_uid);
   flatten_tokens().remove(flat->id.session_uid);
+  flatten_flat_ids().remove(flat->id.session_uid);
 }
 
 /* The one place that actually refreshes stale flats. Called by the lazy timer, before save, render,
@@ -1141,6 +1197,13 @@ int reflatten_all(Main *bmain, ReportList *reports)
     }
   }
   return n;
+}
+
+bool refresh_failed(Image *flat)
+{
+  Stack stack;
+  const uint64_t *seen = reported_failures().lookup_ptr(flat->id.session_uid);
+  return seen != nullptr && stack_read(flat, stack) && *seen == runtime_signature(stack);
 }
 
 /** Pack \a im when saving it would lose its pixels: generated (no file) or packed but changed. */
@@ -1195,9 +1258,9 @@ void prepare_for_save(Main *bmain)
 /* After a file load. A flat picture is trusted when the signature stored with it matches its stack
  * (so the pixels packed with it belong to this very stack) and its pixels come from the file (packed): its
  * runtime signature is recorded and its buffer tagged, without it every load would re-blend every
- * layered picture. Every other flat (no or different signature: written by a script, an older
- * file, edited by vanilla Blender; or a generated picture, whose pixels are blank after a load) is
- * re-blended at once. */
+ * layered picture. Every other flat (no or different signature: written by a script, saved without
+ * the save callback, packed pixels changed by vanilla Blender; or a generated picture, whose pixels
+ * are blank after a load) is re-blended at once. */
 void adopt_loaded_flats(Main *bmain)
 {
   /* The maps are keyed by session uids of the previous file. */
@@ -1211,7 +1274,7 @@ void adopt_loaded_flats(Main *bmain)
       continue;
     }
     const bool trusted = !stack.signature.empty() &&
-                         stack.signature == persistent_signature(stack) &&
+                         stack.signature == persistent_signature(&flat, stack) &&
                          BKE_image_has_packedfile(&flat);
     if (!trusted) {
       const char *err = nullptr;
@@ -1228,6 +1291,7 @@ void adopt_loaded_flats(Main *bmain)
       fb->userflags |= FLATTENED_FLAG;
       flatten_signatures().add_overwrite(flat.id.session_uid, runtime_signature(stack));
       flatten_tokens().add_overwrite(flat.id.session_uid, pixel_tokens(stack));
+      flatten_flat_ids().add_overwrite(flat.id.session_uid, fb->full_update_changeset_id.load());
     }
     BKE_image_release_ibuf(&flat, fb, nullptr);
   }
@@ -1245,6 +1309,7 @@ void forget_session_state()
 {
   flatten_signatures().clear();
   flatten_tokens().clear();
+  flatten_flat_ids().clear();
   reported_failures().clear();
   restored_map().clear();
 }
@@ -1300,6 +1365,21 @@ void layer_image_edited(bContext *C, Image *layer)
 /* -------------------------------------------------------------------- */
 /** \name Operator and paint tool hook
  * \{ */
+
+Image *paint_target_for_editor(SpaceImage *sima, ReportList *reports, Image **r_flat)
+{
+  Image *flat = sima ? ED_space_image(sima) : nullptr;
+  *r_flat = flat;
+  if (flat == nullptr) {
+    return nullptr;
+  }
+  const char *error = nullptr;
+  Image *target = paint_target(flat, &error);
+  if (error != nullptr && reports != nullptr) {
+    BKE_report(reports, RPT_WARNING, error);
+  }
+  return target;
+}
 
 /* Hook of the 2D paint tools (see paint_image_2d.cc): the flat picture gets the painted rectangle
  * only once the tool is done, never per dab. */

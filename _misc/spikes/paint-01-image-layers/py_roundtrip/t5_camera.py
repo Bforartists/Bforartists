@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Item 5: Show in Camera
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

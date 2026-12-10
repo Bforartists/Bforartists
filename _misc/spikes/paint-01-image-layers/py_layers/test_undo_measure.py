@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Item 7 (measure, not fix): which image states lose their Python-written pixels in a global undo?
 # NOTE: expected values come from the source arrays; reading an image back before the undo (gp()) changes the outcome!
 # Plain bpy only (no add-on needed), so it runs in Bforartists and in vanilla Blender:

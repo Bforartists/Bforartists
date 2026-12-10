@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Windowed run: does the 3D view show a changed camera background image at once?
 import os, sys, traceback
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

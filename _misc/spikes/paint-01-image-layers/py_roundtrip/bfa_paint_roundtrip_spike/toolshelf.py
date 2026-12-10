@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - prototype: research spike, not shippable. Tool shelf tab "Paint Over" in the Image Editor.
 """The only place with operator buttons (From 3D, Back to 3D). Values and toggles live in the Image Editor

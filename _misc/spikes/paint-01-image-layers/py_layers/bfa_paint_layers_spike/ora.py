@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 """OpenRaster (.ora) export and import for a layered image. Spec: openraster.org (stack.xml 0.0.3).
 
 Colour and alpha: PNG layers are straight alpha in sRGB. Float layers (premultiplied scene linear) are

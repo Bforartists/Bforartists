@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - research spike, not shippable. Camera planes, option (b): one Geometry Nodes modifier.
 """Camera planes, option (b): ONE object with ONE Geometry Nodes modifier, one quad per layer.

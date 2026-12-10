@@ -54,7 +54,12 @@ Rules:
 
 ## Reading and writing (C++)
 
-There is one reader and one writer of the group (`stack_read`, `stack_write`):
+The native code reads and writes the group through one reader and one writer (`stack_read`,
+`stack_write`). Python writes it in two places that bypass the native writer: the Layers add-on
+writes `opacity` / `depth` into the group while a slider is dragged (`ops.py` `_live_write`, undone
+or committed by `image.bfa_layer_set` right after), and its OpenRaster import builds a whole new
+group (`stack.py` `_write`, which keeps no unknown keys and no signature). The native reader accepts
+what they write:
 
 - Not layered (the image counts as a plain image): no group, `version` is not 1, `count` outside
   1..512, `layers` or one of the `L%03d` groups missing, or a layer without an `image` ID pointer.
@@ -64,7 +69,7 @@ There is one reader and one writer of the group (`stack_read`, `stack_write`):
 - **Unknown keys are preserved**: keys of the group or of a layer group that the writer does not
   know are copied back when the native code rewrites the stack (a newer version, the Python
   add-on's own per-layer data). `version` is written back as read. The `signature` key is dropped
-  by every rewrite (a change makes it wrong) and written again by the next whole refresh.
+  by every rewrite (a change makes it wrong) and written again only by `pack_stack` (see v1.2).
 
 ## v1.1 optional keys: layer placement
 
@@ -94,13 +99,17 @@ or rotated (they would land somewhere else than the cursor), and so is merging i
 - **depth**: for clients that place layers in space (the Python add-on, 3D views of a stack). No
   native code reads it; it is stored and written back by the native operators so it need not be a
   custom property on the layer image. `image.bfa_layer_set(depth=...)` sets it.
-- **signature**: a 16 digit hex string, a hash of the layer image *names* and of every parameter
+- **signature**: a 16 digit hex string, a hash of the layer image *names*, of every parameter
   that changes the flat result (visibility, reference, blend, opacity, offsets, scale, rotation) in
-  stack order. Not pointers, so it survives a save. It is written when the flat picture was last
-  refreshed from the whole stack. On load the native code trusts the stored flat picture only when
-  the signature equals the one computed from the loaded stack **and** the flat's pixels were saved
-  in the file (packed); otherwise the flat is re-blended at once. Vanilla Blender ignores the key.
-  A writer that changes the stack without refreshing the flat may leave the key: a mismatch is
+  stack order, and of a checksum of the *packed bytes* of the flat and of every layer image (0 for
+  an image without packed data). Not pointers, so it survives a save. It is written by
+  `pack_stack` only: when a file is saved (the save callback), and by the Layers panel's pack
+  operator `image.bfa_layers_pack`. `IMAGE_OT_pack` and `Image.pack()` pack the flat without it.
+  On load the native code trusts the stored flat picture only when the signature equals the one
+  computed from the loaded stack and packed bytes **and** the flat's pixels were saved in the file
+  (packed); otherwise the flat is re-blended at once. A layer or the flat that vanilla Blender
+  painted and packed has other packed bytes, so it is re-blended too. Vanilla Blender ignores the
+  key. A writer that changes the stack without refreshing the flat may leave the key: a mismatch is
   detected, a missing key means "refresh".
 
 ## The flat picture is refreshed lazily
@@ -111,8 +120,13 @@ After a change it is marked out of date and refreshed (a) before the file is sav
 the render-init callback), before the image is saved, saved as render, saved as a sequence or
 packed, (c) lazily a short time after the last change, by a timer in the editor, (d) immediately in
 background mode, where no timer runs. A change of a layer's pixels outside an editor stroke (Python
-`pixels` writes, undo) is noticed by a per-layer token (the image buffer's full-update id); pixel
-changes by 3D texture painting on a layer image itself are not.
+`pixels` writes, undo) is noticed by a per-layer pixel token: the image buffer's full-update id,
+which every whole-buffer write replaces, and its dirty flag, which any edit sets (a token recorded
+at the last flatten says "clean", a Python write leaves the buffer "dirty"). A write into the
+flat's own buffer is noticed by the flat's full-update id. When an Image Editor is open, a change
+notifier makes it check the stacks and request the lazy refresh, so a stale flat refreshes by
+itself even when the change did not go through a layer operator. Pixel changes by 3D texture
+painting on a layer image itself are not noticed.
 
 Not covered: `bpy.data.libraries.write` (no hook before it), and `Image.copy()` of a layered flat
 creates a second flat that shares the same layer images (strip `bfa_paint` from the copy if that

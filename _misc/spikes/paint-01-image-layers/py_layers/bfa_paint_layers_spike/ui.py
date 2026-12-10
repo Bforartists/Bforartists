@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Image Editor sidebar tab "Layers", laid out like the Grease Pencil Layers panel
 (properties_data_grease_pencil.py, DATA_PT_grease_pencil_layers):
     [ list (name left, toggles right) | column: add, remove / dropdown menu / up, down ]
@@ -5,7 +8,8 @@
     Opacity
 The panel has no mode poll, so it is identical in View and Paint mode.
 Panel title and labels are plain text. Operators and menu entries carry icons, the sub-menu entry none.
-Every button calls a native image.bfa_* operator (image_bfa_layer_ops.cc), each one undo step.
+Every layer button is the wrapper bfa_pl.layer_action: it first commits an edit still queued by the panel (ops.py),
+then calls the native image.bfa_* operator (image_bfa_layer_ops.cc), which pushes one undo step.
 
 Other add-ons add rows under Opacity through ``extra_rows``: callables ``f(layout, context, flat, layer_image)``
 called for the active layer (the Paint Over round trip adds the layer's depth this way).
@@ -17,6 +21,12 @@ from . import stack, ops
 
 
 extra_rows = []
+
+
+def _action(layout, action, image_name, text="", icon='NONE'):
+    op = layout.operator("bfa_pl.layer_action", text=text, icon=icon)
+    op.action, op.image = action, image_name
+    return op
 
 
 class BFAPL_UL_layers(UIList):
@@ -38,14 +48,12 @@ class BFAPL_MT_layer_specials(Menu):
         layout = self.layout
         flat = ops.find_flat(context)
         name = flat.name if flat else ""
-        layout.operator("image.bfa_layer_duplicate", text="Duplicate Layer", icon='DUPLICATE').image = name
-        layout.operator("image.bfa_layer_merge_down", text="Merge Down", icon='MERGE').image = name
+        _action(layout, "DUPLICATE", name, text="Duplicate Layer", icon='DUPLICATE')
+        _action(layout, "MERGE_DOWN", name, text="Merge Down", icon='MERGE')
         layout.separator()
         layout.operator("bfa_pl.add_image", text="Add Image as Layer", icon='FILE_IMAGE')
         layout.separator()
-        op = layout.operator("image.bfa_layers_refresh", text="Update Flat Picture", icon='FILE_REFRESH')
-        op.force = True
-        op.image = name
+        _action(layout, "REFRESH", name, text="Update Flat Picture", icon='FILE_REFRESH')
         layout.separator()
         layout.operator("bfa_pl.export_ora", text="Export OpenRaster", icon='EXPORT')
         layout.operator("bfa_pl.import_ora", text="Import OpenRaster", icon='IMPORT')
@@ -77,14 +85,12 @@ class IMAGE_PT_bfapl_layers(Panel):
 
         col = row.column()
         sub = col.column(align=True)
-        sub.operator("image.bfa_layer_new", icon='ADD', text="").image = flat.name
-        sub.operator("image.bfa_layer_delete", icon='REMOVE', text="").image = flat.name
+        _action(sub, "NEW", flat.name, icon='ADD')
+        _action(sub, "DELETE", flat.name, icon='REMOVE')
         col.menu("BFAPL_MT_layer_specials", icon='DOWNARROW_HLT', text="")
         sub = col.column(align=True)
-        op = sub.operator("image.bfa_layer_move", icon='TRIA_UP', text="")
-        op.image, op.direction = flat.name, 1
-        op = sub.operator("image.bfa_layer_move", icon='TRIA_DOWN', text="")
-        op.image, op.direction = flat.name, -1
+        _action(sub, "MOVE_UP", flat.name, icon='TRIA_UP')
+        _action(sub, "MOVE_DOWN", flat.name, icon='TRIA_DOWN')
 
         if 0 <= wm.bfa_pl_index < len(items):
             act = items[wm.bfa_pl_index]

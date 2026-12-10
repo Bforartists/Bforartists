@@ -1,10 +1,13 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - research spike test helpers: edit a painting the way a user does, through the native operators.
 """What the r*/t* tests need to build and change paintings.
 
 - ``add_layer``    new layer on top with given pixels (native ``image.bfa_layer_new_from_image`` + ``bfa_layer_set``)
-- ``set_pixels``   write pixels into a layer image like a brush stroke would (a script write is invisible to
-                   the native out-of-date check, so the helper marks the picture out of date: ``paint_layer``)
+- ``set_pixels``   write pixels into a layer image (a script write is noticed by the native pixel token: the
+                   flat turns out of date and refreshes itself when an editor is open; ``paint_layer`` forces
+                   the refresh at once so a test reads the result without waiting)
 - ``flatten``      bring the stored flat picture up to date now (native ``image.bfa_layers_refresh``)
 - ``flatten_array``  independent numpy blend of the stack (Mix only) used as the expected value
 """

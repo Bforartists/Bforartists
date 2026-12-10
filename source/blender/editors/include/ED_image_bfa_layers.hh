@@ -9,9 +9,10 @@
  *
  * A layered "flat" Image keeps its stack in the ID property group `bfa_paint` (FORMAT.md next to
  * `_misc/spikes/paint-01-image-layers/`), each layer being another Image. No DNA changes. This header
- * is included by the draw engine, the image paint code, undo code and image save/pack code; the
- * implementation (reader, CPU flatten, out of date rule) is in
- * `editors/space_image/image_bfa_layers.cc`, the layer operators are in `image_bfa_layer_ops.cc`.
+ * is included by the draw engine, the image paint code, undo code and image save/pack code and
+ * by the Python API glue (rna_image_api.cc); the implementation (reader, CPU flatten, out of date
+ * rule) is in `editors/space_image/image_bfa_layers.cc`, the layer operators are in
+ * `image_bfa_layer_ops.cc`.
  * Pixel convention: float premultiplied, byte straight.
  */
 
@@ -30,6 +31,7 @@ struct IDProperty;
 struct Image;
 struct Main;
 struct ReportList;
+struct SpaceImage;
 struct UndoType;
 struct bContext;
 
@@ -72,16 +74,19 @@ struct Stack {
   int active = 0;
   /** Value of the key `version`, written back unchanged. Only 1 is readable. */
   int version = 1;
-  /** Value of the key `signature` as read (see #persistent_signature), empty when absent. #stack_write
-   * does NOT write it back: any stack change makes it wrong, #flatten stores a new one. */
+  /** Value of the key `signature` as read, empty when absent. #stack_write does NOT write it back:
+   * any stack change makes it wrong. Only #pack_stack stores a new one (it hashes the layer names,
+   * the parameters and the packed bytes, see image_bfa_layers.cc). */
   std::string signature;
   /** Keys of the group `bfa_paint` this code does not know (see #Layer::extra). */
   std::vector<std::shared_ptr<IDProperty>> extra;
 };
 
 /**
- * The one reader of the group `bfa_paint` (used by the operators, the CPU flatten, the draw engine
- * and the paint tools). Returns false when the image is not layered: no group, `version` is not 1,
+ * The reader of the group `bfa_paint` used by all native code (operators, CPU flatten, draw engine,
+ * paint tools). Python reads it too and writes it in two places: the Layers add-on writes opacity /
+ * depth while a slider is dragged, and its OpenRaster import writes a whole new group (ops.py,
+ * stack.py). Returns false when the image is not layered: no group, `version` is not 1,
  * `count` outside 1..512, or the `layers` group / one `L%03d` group / its `image` pointer is
  * missing or ill-typed. A null image pointer stays as an empty slot. An ill-typed value of an
  * optional or scalar key (visible, opacity, blend, offsets, name ...) reads as its default.
@@ -89,9 +94,9 @@ struct Stack {
 bool stack_read(const Image *flat, Stack &r_stack);
 
 /**
- * The one writer: replaces the group `bfa_paint` of \a flat by \a stack. Keys the code does not know
- * (group level and per layer, see #Stack::extra, #Layer::extra) are preserved, `version` is kept.
- * The stored `signature` is dropped (the flat picture is out of date after any write).
+ * The native writer: replaces the group `bfa_paint` of \a flat by \a stack. Keys the code does not
+ * know (group level and per layer, see #Stack::extra, #Layer::extra) are preserved, `version` is
+ * kept. The stored `signature` is dropped (the flat picture is out of date after any write).
  */
 void stack_write(Image *flat, const Stack &stack);
 
@@ -148,18 +153,23 @@ void prepare_for_save(Main *bmain);
 
 /**
  * #prepare_for_save for one layered image: refresh the flat, pack it and its layer images as above,
- * then store the signature that tells a later load that the packed flat belongs to this stack.
+ * then store the signature that tells a later load that the packed flat belongs to this stack and to
+ * these very packed bytes. This is the only place that writes the signature; #IMAGE_OT_pack and
+ * Image.pack() pack the flat without it (such a file is re-blended on load).
  */
 void pack_stack(Image *flat);
 
 /**
  * "Out of date" rule for the stored (flat) picture: a change to the stack parameters (opacity,
  * visibility, blend, order, layer images, transforms), a change of a layer's pixels outside a
- * stroke of the editor (Python writes, undo, reload: see #layer_image_edited) or a memfile undo
- * only marks the flat as out of date. The editor keeps drawing the stack on the GPU. The flat is
- * refreshed (a) before the file is saved or autosaved, (b) before a render starts and before the
- * image is packed or saved as an image file, (c) lazily, a short time after the last change
- * (immediately in background mode, where no timer runs).
+ * stroke of the editor (a Python pixel write leaves the layer's buffer dirty and replaces its full
+ * update id, see PixelToken in image_bfa_layers.cc; undo, reload; 3D painting on the layer image is
+ * reported by #layer_image_edited), a write into the flat's own buffer, or a memfile undo only marks
+ * the flat as out of date. The editor keeps drawing the stack on the GPU. The flat is refreshed
+ * (a) before the file is saved or autosaved, (b) before a render starts and before the image is
+ * packed or saved as an image file, (c) lazily, a short time after the last change, requested by
+ * the layer operators, the paint tools, undo and #refresh_if_stale (immediately in background mode,
+ * where no timer runs).
  */
 
 /** True when \a flat is layered and its pixels no longer match its stack (parameters or buffer). */
@@ -173,12 +183,17 @@ void layer_image_edited(bContext *C, Image *layer);
  * Without a window (background mode) the refresh happens at once. Does nothing when the file has no
  * layered image. */
 void request_lazy_refresh(bContext *C);
-/** TEMPORARY test aid: env BFA_LAYERS_EAGER=1 makes every change re-flatten at once (the behaviour
- * before the out of date rule), so old tests and before/after measurements can run on one build. */
-bool eager_mode();
+/** True when the last refresh of \a flat failed for its current stack state (reported once): asking
+ * again would fail again. */
+bool refresh_failed(Image *flat);
+/** When any layered image is out of date, ask for a lazy refresh. Called when the Image Editor is
+ * told that an image changed (a Python pixel write into a layer, a layer image deleted in the
+ * Outliner): nothing else schedules the refresh for changes made outside the layer operators. */
+void refresh_if_stale(bContext *C);
 /**
  * After loading a file: a stored flat is trusted only when its stored signature matches the stack
- * and its pixels were saved (packed). Every other flat is re-blended at once.
+ * and the packed bytes of the flat and its layers, and its pixels were saved (packed). Every other
+ * flat is re-blended at once.
  */
 void adopt_loaded_flats(Main *bmain);
 /** Forget all session state (signatures, undo notes, queued pixels): called before a file loads. */
@@ -186,7 +201,7 @@ void forget_session_state();
 /** Register the callbacks that refresh before saving the file, before a background render starts
  * and around file loading. */
 void register_refresh_callbacks();
-/** After memfile undo/redo: only mark what changed, the refresh is lazy (or immediate when eager). */
+/** After memfile undo/redo: only mark what changed, the refresh is lazy. */
 void after_memfile_undo(bContext *C, Main *bmain);
 
 /**
@@ -218,6 +233,14 @@ bool poll_not_layered(bContext *C, const Image *image);
 void note_restored(Image *image, const rcti &rect);
 /** Image undo: flatten the users of every image noted since the last flush (only that rect). */
 void flush_restored(Main *bmain);
+
+/**
+ * One call for the 2D paint tools (stroke start, bucket fill, gradient): the image the tool paints into.
+ * \a r_flat receives the image shown in \a sima (what #ED_space_image returns); the result is that image
+ * itself unless it is layered, then the active layer image. Null (with a warning in \a reports when
+ * the cause is a layer that cannot be painted) when there is nothing to paint on.
+ */
+Image *paint_target_for_editor(SpaceImage *sima, ReportList *reports, Image **r_flat);
 
 /**
  * Called by the 2D paint tools after they painted \a rect (pixels of \a layer): re-blend the rectangle

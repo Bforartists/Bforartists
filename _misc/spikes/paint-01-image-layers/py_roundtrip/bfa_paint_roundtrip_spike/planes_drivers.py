@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - prototype: research spike, not shippable. Camera planes, option (a): drivers.
 """One plane object per layer, parented to the camera, placed by drivers.

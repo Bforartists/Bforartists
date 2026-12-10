@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - research spike. Ways to get the render pixels out of Python.
 """Reliable ways found (Blender 5.4, headless and windowed):
@@ -177,17 +179,33 @@ def combined_pixels(scene, tmp_name="bfa_spike_combined", view_layer=None):
         return read_exr_layer(path, vl + ".Combined")
     except (ValueError, KeyError) as e:
         print("combined pass read failed:", e)
+        problem["combined"] = str(e)
         return None
     finally:
         os.remove(path)
 
 
-def render_pixels(scene, tmp_name="bfa_spike_render", raw=True):
-    """Pixels to copy into the Render layer: the Combined pass when readable, else composited."""
+# What the last render_pixels() call returned: "COMBINED" or "COMPOSITE", and why the Combined pass was not used.
+last_source = None
+problem = {}
+
+
+def render_pixels(scene, tmp_name="bfa_spike_render", raw=True, strict=False):
+    """Pixels to copy into the Render layer: the Combined pass (raw) or the composited picture.
+    The source that was really read is in ``last_source``. When the Combined pass is asked for and cannot be
+    read, the composited picture is used and ``problem["combined"]`` says why (callers report it), unless
+    ``strict``: then None is returned, so a test fails instead of comparing the wrong picture."""
+    global last_source
+    problem.clear()
     if raw:
         a = combined_pixels(scene)
         if a is not None:
+            last_source = "COMBINED"
             return a
+        if strict:
+            last_source = None
+            return None
+    last_source = "COMPOSITE"
     return composited_pixels(scene, tmp_name)
 
 

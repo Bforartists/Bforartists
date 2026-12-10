@@ -206,10 +206,11 @@ static void memfile_undosys_step_decode(
   bmain = CTX_data_main(C);
   ED_editors_init_for_undo(bmain);
 
-  /* BFA - paint layers: layer parameters (opacity, visibility...) live in the memfile but layer pixels
-   * and the flat picture do not. One call puts back the layer pixels of the layer operation step
-   * this memfile step belongs to and marks stale flats out of date (refreshed lazily, so an ordinary
-   * undo stays cheap). Lost in a merge: undoing a layer operation leaves blank or wrong layers. */
+  /* BFA - paint layers: layer parameters (opacity, visibility...) live in the memfile but layer
+   * pixels and the flat picture do not. One call puts back the layer pixels of the layer operation
+   * step this memfile step belongs to and marks stale flats out of date (refreshed lazily, so an
+   * ordinary undo stays cheap). Lost in a merge: undoing a layer operation leaves blank or wrong
+   * layers. */
   ed::image_layers::after_memfile_decode(C, bmain);
   /* BFA - end */
 

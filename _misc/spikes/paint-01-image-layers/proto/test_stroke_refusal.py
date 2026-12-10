@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 """A layer operator called while a brush stroke runs is refused (poll fails with a message) and nothing
 crashes. The stroke is a real one: event_simulate presses, drags and releases the mouse in the Image Editor
 and the test calls every layer operator from the timer while the stroke is running. Afterwards the stroke is

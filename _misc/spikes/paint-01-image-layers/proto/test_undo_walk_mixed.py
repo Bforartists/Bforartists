@@ -1,4 +1,10 @@
-# (copy of undo/test_layer_ops_undo.py for the prototype: flats are refreshed before every snapshot, a rename step added)
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+# (copy of undo/test_layer_ops_undo.py for the prototype, a rename step added)
+# Every state is read twice: first WITHOUT any refresh call (the test waits for the native lazy refresh and
+# compares the stored flat with the independent numpy blend of the layers), then after an explicit refresh
+# (compared with the state recorded when it was made).
 # Acceptance test: native layer operations, undo / redo exactness (windowed, brush strokes).
 #
 #   bforartists --factory-startup --enable-event-simulate --python test_layer_ops_undo.py
@@ -91,12 +97,26 @@ def composite(layers):
     return acc
 
 
+def stale_now():
+    with ctx():
+        return 'FINISHED' in bpy.ops.image.bfa_layers_refresh(check_only=True)
+
+
 def snap():
-    # The stored picture is refreshed lazily now (out of date rule): bring it up to date before reading it.
+    """Generator (use `yield from snap()`). The stored picture is refreshed lazily (out of date rule). First the
+    lazy refresh is awaited without calling refresh, the stored flat is read as it is (`flat_lazy`); then an
+    explicit refresh makes `flat` the comparison value of the recorded states."""
+    waited = 0.0
+    while stale_now() and waited < 3.0:
+        yield 0.05
+        waited += 0.05
+    lazy_ok = not stale_now()
+    flat = bpy.data.images.get(FLAT)
+    flat_lazy = pix(flat).copy() if flat else None
     with ctx():
         bpy.ops.image.bfa_layers_refresh()
-    flat = bpy.data.images.get(FLAT)
-    st = {"stack": None, "layers": [], "flat": pix(flat).copy() if flat else None}
+    st = {"stack": None, "layers": [], "flat": pix(flat).copy() if flat else None,
+          "flat_lazy": flat_lazy, "lazy_ok": lazy_ok}
     s = stack_of(flat) if flat else None
     st["stack"] = s
     comp_in = []
@@ -139,7 +159,14 @@ def compare(got, exp, label):
         ct = 1.5 / 255 if not FLT else 2e-4
         n = ndiff(got["flat"], got["comp"], ct)
         if n:
-            errs.append("flat vs numpy composite of its layers: %d px differ (tol %g)" % (n, ct))
+            errs.append("flat (after refresh) vs numpy composite of its layers: %d px differ (tol %g)" % (n, ct))
+        # no refresh call: what the lazy refresh alone produced
+        if not got["lazy_ok"]:
+            errs.append("the stored flat was still out of date 3 s after the change (lazy refresh did not run)")
+        elif got["flat_lazy"] is not None:
+            n = ndiff(got["flat_lazy"], got["comp"], ct)
+            if n:
+                errs.append("flat (lazy refresh only, no refresh call) vs numpy composite: %d px differ (tol %g)" % (n, ct))
     return errs
 
 
@@ -290,7 +317,7 @@ def run():
     # state 0
     with ctx():
         bpy.ops.ed.undo_push(message="state0")
-    STATES.append(snap())
+    STATES.append((yield from snap()))
     LAST_IDX.append(last_raw_index())
     t_ops = []
     for k, f in enumerate(STEPS, 1):
@@ -300,12 +327,12 @@ def run():
         if "FINISHED" not in r and "RUNNING_MODAL" not in r:
             log("step %d (%s) returned %s" % (k, f.__name__, r))
             FAILS.append(("step %d" % k, "returned %s" % r))
-        STATES.append(snap())
+        STATES.append((yield from snap()))
         LAST_IDX.append(last_raw_index())
         if MODE == "save" and k == 9:
             save_with_pack(FILE_SAVE)
             log("-- saved (packed) after step 9, continuing")
-            STATES[-1] = snap()  # packing may change nothing visible; compare against the post-save state
+            STATES[-1] = (yield from snap())  # packing may change nothing visible; compare against the post-save state
     n = len(STEPS)
     log("recorded %d states; op times ms: %s" % (len(STATES), ", ".join("%.0f" % x for x in t_ops)))
     dump("after_record")
@@ -314,11 +341,11 @@ def run():
         log("== undo walk")
         for k in range(n, 0, -1):
             undo()
-            check("undo -> state %d (before %s)" % (k - 1, STEPS[k - 1].__name__), snap(), STATES[k - 1])
+            check("undo -> state %d (before %s)" % (k - 1, STEPS[k - 1].__name__), (yield from snap()), STATES[k - 1])
         log("== redo walk")
         for k in range(1, n + 1):
             redo()
-            check("redo -> state %d (after %s)" % (k, STEPS[k - 1].__name__), snap(), STATES[k])
+            check("redo -> state %d (after %s)" % (k, STEPS[k - 1].__name__), (yield from snap()), STATES[k])
         log("== random walk (60 moves, seed 7)")
         rnd = random.Random(7)
         pos = n
@@ -331,11 +358,11 @@ def run():
                 d = rnd.choice((-1, 1))
             (redo if d > 0 else undo)()
             pos += d
-            check("random %02d %s -> state %d" % (m, "redo" if d > 0 else "undo", pos), snap(), STATES[pos])
+            check("random %02d %s -> state %d" % (m, "redo" if d > 0 else "undo", pos), (yield from snap()), STATES[pos])
         # go to the end
         while pos < n:
             redo(); pos += 1
-        check("end of random walk at state %d" % n, snap(), STATES[n])
+        check("end of random walk at state %d" % n, (yield from snap()), STATES[n])
     elif MODE == "history":
         log("== undo history jumps (40 random, seed 11); raw indices %s" % LAST_IDX)
         rnd = random.Random(11)
@@ -344,13 +371,13 @@ def run():
             tgt = rnd.randrange(0, n + 1)
             with ctx():
                 bpy.ops.ed.undo_history(item=LAST_IDX[tgt])
-            check("history jump %02d state %d -> %d" % (m, pos, tgt), snap(), STATES[tgt])
+            check("history jump %02d state %d -> %d" % (m, pos, tgt), (yield from snap()), STATES[tgt])
             pos = tgt
         while pos < n:
             with ctx():
                 bpy.ops.ed.undo_history(item=LAST_IDX[n])
             pos = n
-        check("history back to end state %d" % n, snap(), STATES[n])
+        check("history back to end state %d" % n, (yield from snap()), STATES[n])
     # final state to disk
     final = STATES[n]
     save_with_pack(os.path.join(OUTDIR, "final_%s.blend" % TAG))
@@ -364,20 +391,34 @@ def run():
         log("   FAIL", l, "|", e)
 
 
-def phase():
-    i = S["i"]
-    S["i"] += 1
+def gen():
     try:
-        if i == 0:
-            setup()
-            return 0.5
-        if i == 1:
-            run()
+        setup()
+        yield 0.5
+        yield from run()
     except Exception as e:
         import traceback
         log("EXCEPTION", repr(e), traceback.format_exc().replace("\n", " | "))
+        FAILS.append(("exception", repr(e)))
+
+
+def drive():
+    if "g" not in S:
+        S["g"] = gen()
+        S["splash"] = False
+    if not S["splash"]:
+        S["splash"] = True
+        w = bpy.context.window_manager.windows[0]
+        w.event_simulate(type='MOUSEMOVE', value='NOTHING', x=5, y=5)
+        w.event_simulate(type='ESC', value='PRESS', x=5, y=5)
+        w.event_simulate(type='ESC', value='RELEASE', x=5, y=5)
+        return 1.0
+    try:
+        return max(float(next(S["g"])), 0.02)
+    except StopIteration:
+        pass
     bpy.ops.wm.quit_blender()
     return None
 
 
-bpy.app.timers.register(phase, first_interval=1.0)
+bpy.app.timers.register(drive, first_interval=1.0)

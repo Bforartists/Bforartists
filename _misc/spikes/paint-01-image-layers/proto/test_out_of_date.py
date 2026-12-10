@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 """The "out of date" rule for the stored (flat) picture.
  * a parameter change only marks the flat out of date, it does not re-blend (stale pixels stay);
  * the lazy timer refreshes it shortly after the last change;

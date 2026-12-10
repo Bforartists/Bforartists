@@ -2719,7 +2719,11 @@ void IMAGE_OT_reload(wmOperatorType *ot)
 
   /* API callbacks. */
   ot->exec = image_reload_exec;
-  ot->poll = image_not_layered_poll; /* BFA - paint layers: see the poll */
+  /* BFA - paint layers: see the poll. Lost in a merge: Reload frees the buffer of a layered
+   * image's stored picture, and a generated picture is not read again, so it stays blank until the
+   * stack changes. */
+  ot->poll = image_not_layered_poll;
+  /* BFA - end */
 
   /* flags */
   ot->flag = OPTYPE_REGISTER; /* no undo, image buffer is not handled by undo */

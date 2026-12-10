@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Open the merged paint layers prototype by hand: a 3D scene with a camera next to the layered demo painting.
 
     bforartists.exe --python try_it.py        (try_it.bat in the worktree does exactly this)
@@ -34,6 +37,7 @@ Set BFA_SPIKE_ORA to a file path to only write the demo as OpenRaster (works hea
 
 The user's own add-ons and extensions are not part of this: the .bat starts with its own user resources folder
 (BLENDER_USER_RESOURCES), so nothing of the user's config is loaded, changed or deleted.
+Undo: the first undo step is "Demo scene" (the finished demo). Do not undo past it.
 """
 import os
 import sys
@@ -200,6 +204,11 @@ elif not bpy.app.background:
             pass
         ops._state["flat"] = flat.name
         ops.sync(force=True)
+        # The demo scene and painting were built outside undo. One undo step with everything in it, so that
+        # Ctrl+Z walks back to the finished demo and no further than "Demo scene" removes nothing of it. (Undoing
+        # past that step goes back to the empty startup file: Blender cannot clear its undo history from a script.)
+        with bpy.context.temp_override(window=win):
+            bpy.ops.ed.undo_push(message="Demo scene")
         return None
 
     bpy.app.timers.register(show, first_interval=0.5)

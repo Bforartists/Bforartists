@@ -1,6 +1,9 @@
-"""PROTOTYPE SCAFFOLDING. The panel and the editor no longer use this module for blending (the native flatten does,
-image_bfa_layers.cc). What stays used: premultiply/unpremultiply and the sRGB conversions (OpenRaster file
-conversion in ora.py). The blend function itself remains only for the older py_layers tests and as an
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
+"""PROTOTYPE SCAFFOLDING. The panel and the editor do not blend with this module (the native flatten does,
+image_bfa_layers.cc). Used here: premultiply/unpremultiply and the sRGB conversions (OpenRaster file
+conversion in ora.py). The blend function itself serves the plain-Blender py_layers tests and is an
 independent cross-check; it implements Mix, Add and Multiply only.
 
 Numpy blending core. Alpha follows the buffer type (FORMAT.md): float buffers are PREMULTIPLIED,

@@ -36,9 +36,9 @@ class ShaderModule {
   ShaderPtr color = shader("image_engine_color_shader");
   ShaderPtr image = shader("image_engine_image_shader");
   ShaderPtr image_tiled = shader("image_engine_image_tiled_shader");
-  /* BFA - paint layers: shaders of the GPU layer stack drawing (image_drawing_mode_layers.cc). They
-   * live here and not in the BFA-only drawing mode because this module is the one owner that is
-   * freed with the GPU context (#module_free). Lost in a merge: the image engine no longer
+  /* BFA - paint layers: shaders of the GPU layer stack drawing (image_drawing_mode_layers.cc).
+   * They live here and not in the BFA-only drawing mode because this module is the one owner that
+   * is freed with the GPU context (#module_free). Lost in a merge: the image engine no longer
    * compiles. */
   ShaderPtr layer = shader("image_engine_layer_shader");
   ShaderPtr layers_final = shader("image_engine_layers_final_shader");

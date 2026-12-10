@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Real Grease Pencil Layers panel for comparison: Grease Pencil object in draw mode, Properties editor on Object Data.
 # bforartists.exe --factory-startup --enable-event-simulate --window-geometry 0 0 1600 900 --python screenshot_gp.py
 import os, bpy

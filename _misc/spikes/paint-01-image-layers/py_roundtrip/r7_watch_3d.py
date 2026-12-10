@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - research spike test: the loop "paint in 2D, watch the result in the 3D view", without pressing any button.
 """Paint a real brush stroke in the Image Editor and watch the 3D View (camera view) change by itself:
@@ -206,6 +208,7 @@ def gen():
     c0 = capture(name="watch_c_compositor_before.png", force=True)
     yield 0.3
     c0 = capture(force=True)
+    compositor_runs = []
     for method in ('EFFECT', 'SPLICE'):
         over(bpy.ops.bfa_paint.composite_over_render, image_name=flat.name, method=method)
         yield 2.0
@@ -217,9 +220,14 @@ def gen():
         res = yield from watch("(c) viewport compositor %s, brush stroke" % method, c1, lambda: stroke(0.6, (0.1, 0.9, 0.9)),
                                max_wait=4.0)
         verdict("(c) viewport compositor %s, brush stroke" % method, res, must_work=False)
+        compositor_runs.append(res)
         over(bpy.ops.bfa_paint.composite_remove)
         yield 1.0
-    T.check("viewport compositor measurements ran", True)
+    # the compositor view is informational (must_work=False above): what is checked is that both methods were
+    # measured, i.e. captures of the view exist before and after the stroke
+    T.check("viewport compositor measurements ran for both methods", len(compositor_runs) == 2 and all(
+        r["after"] is not None and r["pixels"] is not None for r in compositor_runs),
+        "%d runs" % len(compositor_runs))
 
 
 run_gen(T, gen)

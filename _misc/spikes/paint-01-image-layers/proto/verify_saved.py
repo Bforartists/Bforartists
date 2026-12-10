@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Check a .blend written by test_out_of_date.py (background run):
   bforartists.exe -b D:\\bfa_wt\\paint-spike\\tmp\\proto\\ood_saved_<byte|float>.blend --factory-startup --python verify_saved.py -- <byte|float>
  * the stack reloads identical (names, order, flags, opacity, blend, transform, active);
@@ -28,7 +31,8 @@ T.check("stored flat equals the reference blend of the stack at save time", n ==
 T.check("layer image names are dot-prefixed", all(t[0].startswith(".flat.") for t in d["layers"]), [t[0] for t in d["layers"]])
 T.check("flat name is not dot-prefixed", not flat.name.startswith("."))
 T.check("flat has a fake user (else it would not be saved)", flat.use_fake_user)
-T.check("layer images are packed (pixels live in the file)", all(bpy.data.images[t[0]].has_data and (len(bpy.data.images[t[0]].packed_files) > 0 or bpy.data.images[t[0]].source == "GENERATED") for t in d["layers"]), [(t[0], bpy.data.images[t[0]].source, len(bpy.data.images[t[0]].packed_files)) for t in d["layers"]])
+T.check("layer images are packed (pixels live in the file)", all(bpy.data.images[t[0]].has_data and len(bpy.data.images[t[0]].packed_files) > 0 for t in d["layers"]), [(t[0], bpy.data.images[t[0]].source, len(bpy.data.images[t[0]].packed_files)) for t in d["layers"]])
+T.check("the flat is packed too", len(flat.packed_files) > 0, len(flat.packed_files))
 # pickers (OPTIONS.md, option B)
 hide = not bpy.context.preferences.show_hidden_ids
 listed = [im.name for im in bpy.data.images if not (hide and im.name.startswith("."))]

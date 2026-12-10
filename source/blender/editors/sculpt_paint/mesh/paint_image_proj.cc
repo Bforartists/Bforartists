@@ -6366,8 +6366,9 @@ void *paint_proj_new_stroke(bContext *C,
 
   /* BFA - paint layers: the stored picture of a layered image is re-blended from its layers, so a
    * projected stroke on it would vanish at the next refresh. Painting a layered image in 3D is
-   * refused (the stroke has to go to the active layer, which the projection cannot do: the material
-   * shows the stored picture). Lost in a merge: 3D strokes on layered images are silently erased. */
+   * refused (the stroke has to go to the active layer, which the projection cannot do: the
+   * material shows the stored picture). Lost in a merge: 3D strokes on layered images are silently
+   * erased. */
   for (int i = 0; i < ps_handle->ps_views[0]->image_tot; i++) {
     if (ed::image_layers::is_layered(ps_handle->ps_views[0]->projImages[i].ima)) {
       WM_global_report(RPT_WARNING, "Layered image: paint it in the Image Editor");

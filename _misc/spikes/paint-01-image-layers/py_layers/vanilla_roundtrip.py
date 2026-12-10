@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Run inside VANILLA Blender: python blender.exe --factory-startup -b --python vanilla_roundtrip.py -- in.blend out.blend flatname
 import bpy, sys
 args = sys.argv[sys.argv.index("--") + 1:]

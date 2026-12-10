@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - prototype: research spike, not shippable. The roundtrip's view on the layer stack.
 """Reading the layer stack, and the few writes the roundtrip needs, all through the NATIVE operators.
@@ -11,13 +13,15 @@ Connections: __init__.py (creating a painting, Refresh Render), sync.py / planes
 (read layers, call ``refresh``). Layer buffers are float, scene-linear, premultiplied (see __init__.py).
 
 Limits
-- Writing the group from Python is not done anywhere: it would skip the native undo steps and the
-  out-of-date signature of the native code.
+- This module never writes the group `bfa_paint`: that would skip the native undo steps. (The Layers add-on
+  writes it in two places, see its ops.py.)
 - The stored flat picture is refreshed lazily by the native code (about 0.35 s after the last change, or on
   save / render / pack). Whoever needs correct flat pixels right now calls ``refresh`` first (Send to Camera,
   Send to Compositor, exports). The toggles and sliders of the add-on never read the flat's pixels.
 - Per-layer depth is the native stack key ``depth`` (sync.py: ``layer_override``, ``set_layer_depth``).
 """
+
+import sys
 
 import bpy
 import numpy as np
@@ -34,7 +38,7 @@ def get_pixels(img):
 
 
 def is_stack(img):
-    return img is not None and PROP in img.keys()
+    return img is not None and PROP in img
 
 
 def layer_count(flat):
@@ -49,10 +53,19 @@ def all_stacks():
     return [i for i in bpy.data.images if is_stack(i)]
 
 
+def commit_panel_edits():
+    """Send an edit the Layers panel still holds (a slider just moved) to the native operator first, so it is
+    applied to its own layer and its undo step comes before the step this add-on is about to push. No-op when
+    the Layers add-on is not loaded."""
+    ops = sys.modules.get("bfa_paint_layers_spike.ops")
+    if ops is not None:
+        ops.commit_pending(force=True)
+
+
 def refresh(flat=None):
-    """Bring the stored flat picture up to date NOW (native image.bfa_layers_refresh). With a flat, mark
-    it out of date first, so pixels a script wrote into a layer image (the stack signature cannot see
-    those) are blended too."""
+    """Bring the stored flat picture up to date NOW (native image.bfa_layers_refresh). With a flat the
+    refresh is forced: the stored picture is re-blended even when nothing was marked out of date."""
+    commit_panel_edits()
     if flat is None:
         bpy.ops.image.bfa_layers_refresh()
     else:
@@ -75,7 +88,11 @@ def new_painting(name, pixels, props=None, reference_name="Render"):
     flat.update()
     for k, v in (props or {}).items():
         flat[k] = v
-    bpy.ops.image.bfa_make_layered(image=flat.name, name=reference_name, as_reference=True, paint_layer=True)
+    try:
+        bpy.ops.image.bfa_make_layered(image=flat.name, name=reference_name, as_reference=True, paint_layer=True)
+    except RuntimeError:
+        bpy.data.images.remove(flat)        # refused (a stroke runs): leave no half made painting behind
+        raise
     refresh()       # the stored picture is the paint only (the reference layer is not part of it)
     return flat
 
@@ -84,6 +101,7 @@ def replace_layer(flat, index, pixels):
     """Give layer ``index`` new pixels (a new render for the reference layer) without touching the others.
     Native only, so undo restores the old pixels exactly (a script writing the layer image's buffer would not
     be undoable: the memfile step regenerates generated images). One operator, one undo step."""
+    commit_panel_edits()
     w, h = flat.size
     tmp = bpy.data.images.new("bfa_replace_tmp", w, h, alpha=True, float_buffer=True)
     tmp.alpha_mode = 'PREMUL'

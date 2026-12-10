@@ -39,6 +39,7 @@
 
 #include "ED_asset_shelf.hh"
 #include "ED_image.hh"
+#include "ED_image_bfa_layers.hh" /* BFA - paint layers */
 #include "ED_mask.hh"
 #include "ED_node.hh"
 #include "ED_paint.hh"
@@ -241,8 +242,8 @@ static void image_operatortypes()
 
   WM_operatortype_append(IMAGE_OT_new);
   WM_operatortype_append(IMAGE_OT_open);
-  /* BFA - paint layers: one call registers all paint layer operators (`image.bfa_layer_*`, flatten,
-   * refresh) and the save/render/load callbacks. Lost in a merge: the Layers panel has no
+  /* BFA - paint layers: one call registers all paint layer operators (`image.bfa_layer_*`,
+   * flatten, refresh) and the save/render/load callbacks. Lost in a merge: the Layers panel has no
    * operators to call and a saved file loses its layers. */
   ed::image_layers::layer_ops_register();
   /* BFA - end */
@@ -304,6 +305,13 @@ static void image_refresh(const bContext *C, ScrArea *area)
   if (sima->iuser.flag & (IMA_ANIM_ALWAYS | IMA_NEED_FRAME_RECALC)) {
     BKE_image_user_frame_calc(ima, &sima->iuser, scene->r.cfra);
   }
+  /* BFA - paint layers: the listener asked for this refresh because some image changed. A stack
+   * whose layers changed outside the layer operators (a Python pixel write, a layer image deleted
+   * in the Outliner) is stale now and nothing else would schedule its refresh. Lost in a merge:
+   * such a change leaves the stored flat picture out of date until a save, a render or the next
+   * layer operation. */
+  ed::image_layers::refresh_if_stale(const_cast<bContext *>(C));
+  /* BFA - end */
 }
 
 static void image_listener(const wmSpaceTypeListenerParams *params)
@@ -360,6 +368,13 @@ static void image_listener(const wmSpaceTypeListenerParams *params)
           ED_area_tag_redraw(area);
         }
       }
+      /* BFA - paint layers: any image may be a layer of a stack, so every image change asks for
+       * the refresh pass of #image_refresh, which checks the stacks. Lost in a merge: see
+       * #image_refresh. */
+      else if (wmn->action != NA_PAINTING) {
+        ED_area_tag_refresh(area);
+      }
+      /* BFA - end */
       break;
     case NC_SPACE:
       if (wmn->data == ND_SPACE_IMAGE) {
@@ -443,6 +458,12 @@ static void image_listener(const wmSpaceTypeListenerParams *params)
       if (wmn->action == NA_RENAME) {
         ED_area_tag_redraw(area);
       }
+      /* BFA - paint layers: an image deleted from the Outliner may be a layer of a stack, see
+       * #image_refresh. */
+      else if (wmn->action == NA_REMOVED) {
+        ED_area_tag_refresh(area);
+      }
+      /* BFA - end */
       break;
     }
     case NC_WM:

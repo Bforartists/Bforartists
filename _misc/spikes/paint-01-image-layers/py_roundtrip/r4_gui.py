@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Windowed run: tool shelf at wide / 1 / 2 / 3 columns, header popovers, camera planes in the 3D view.
 # Run: bforartists --factory-startup --python r4_gui.py     (quits by itself; screenshots go to pictures/)
 import os

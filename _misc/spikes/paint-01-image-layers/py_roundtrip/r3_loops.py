@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 # The whole loops as scripted walks. Every user action is one numbered "click"; paint strokes count as "paint".
 # Run: bforartists -b --factory-startup --python r3_loops.py
 import os

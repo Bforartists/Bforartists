@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Camera planes: drivers vs geometry nodes. Run: bforartists -b --factory-startup --python r1_planes_methods.py
 # Optional env R1_ENGINE=CYCLES to repeat the render checks with Cycles.
 import os
@@ -183,7 +186,11 @@ def camera_switch(method):
     dev, n = corner_dev(flat, s)
     check("%s camera switch: planes fitted to the new camera (corner dev %.1e)" % (method, dev), dev < TOL and n == 3, "%d quads" % n)
     depths2 = plane_depths(flat, s)
-    check("%s camera switch: depths measured from the new camera" % method, np.allclose(depths2, plane_depths(flat, s)) and len(depths2) == 3, str(depths2))
+    # expected: the depths the painting asks for (sync.depths: Near / Far / Bias and the layers' own depth),
+    # measured along the new camera's axis; never a comparison of the measurement with itself
+    expected = sorted(round(d, 4) for d in spike.sync.depths(flat))
+    check("%s camera switch: depths measured from the new camera equal the painting's depths" % method,
+          len(depths2) == 3 and np.allclose(depths2, expected, atol=2e-3), "measured %s expected %s" % (depths2, expected))
     s.camera = cam1
     bpy.context.view_layer.update()
     dev, n = corner_dev(flat, s)

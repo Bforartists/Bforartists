@@ -69,7 +69,8 @@ static void rna_Image_save_render(Image *image,
 {
   Main *bmain = CTX_data_main(C);
   /* BFA - paint layers: refresh out of date layered pictures before they are written (see
-   * rna_Image_save). */
+   * rna_Image_save). Lost in a merge: Image.save_render() of a layered image writes the picture as
+   * it was before the last layer change. */
   ed::image_layers::reflatten_all(bmain);
   /* BFA - end */
 
@@ -143,7 +144,10 @@ static void rna_Image_save(Image *image,
 static void rna_Image_pack(
     Image *image, Main *bmain, bContext *C, ReportList *reports, const char *data, int data_len)
 {
-  /* BFA - paint layers: refresh out of date layered pictures before packing (see image_ops.cc). */
+  /* BFA - paint layers: refresh out of date layered pictures before packing (see image_ops.cc).
+   * Lost in a merge: Image.pack() of a layered image stores the picture as it was before the last
+   * layer change. This path stores no signature (see #pack_stack), the file is re-blended on load.
+   */
   ed::image_layers::reflatten_all(bmain);
   /* BFA - end */
   BKE_image_packfile_ensure(bmain, image, reports, data, data_len);

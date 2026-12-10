@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - research spike: pictures of the Layers panel (View and Paint mode, with the depth row), the tool shelf,
 # the header popover and the 3D view with planes.

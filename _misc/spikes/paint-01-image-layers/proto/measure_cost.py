@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Cost of a layer parameter change and of an ordinary (non-layer) undo with a big layered painting in the file.
 #   bforartists.exe --factory-startup --python measure_cost.py        (windowed, quits by itself)
 # env: OUT=<result file>  SIZE=4096  NLAYERS=30  FLOAT=0|1

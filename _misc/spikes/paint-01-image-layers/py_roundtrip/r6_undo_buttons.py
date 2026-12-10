@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - research spike test: undo and redo of every Paint Over button, with real Ctrl+Z / Ctrl+Shift+Z operators.
 """Every Paint Over button: run it, undo it, redo it, and compare EVERYTHING it can touch (scene objects, data
@@ -50,6 +52,8 @@ def case(label, action, prep=None, max_steps=1, changes=True, settle=0.45):
         return
     ms = (time.time() - t0) * 1000
     yield settle
+    errs = yield from G.lazy_flat_errors()       # no refresh call: only the native lazy refresh ran
+    T.check(label + ": stored flat is current without a refresh call", not errs, "; ".join(errs[:2]))
     s1 = snapshot()
     n1 = undo_step_count()
     d = diff_snapshots(s1, s0)
@@ -106,10 +110,18 @@ def gen():
 
     # ---- the three buttons that make a painting; each is run, undone, redone
     yield from case("Paint Over Render", lambda: over(bpy.ops.bfa_paint.paint_over_render, source='COMBINED'), max_steps=1)
+    T.check("Paint Over Render read the Combined pass (no silent fallback to the composited picture)",
+            spike.render_pixels.last_source == 'COMBINED' and not spike.render_pixels.problem, spike.render_pixels.last_source)
     yield from case("Paint Over Composite", lambda: over(bpy.ops.bfa_paint.paint_over_render, source='COMPOSITE'), max_steps=1)
     yield from case("Paint Over Viewport (3D View header button)", _from_3d_header, max_steps=1)
-    # a painting to work with: made for real, kept
+    # a painting to work with: made for real, kept. The viewport snapshot above replaced Render Result by an OpenGL
+    # render that has no view layer pass, so the scene is rendered again first.
+    with ctx():
+        bpy.ops.render.render()
+    yield 0.5
     over(bpy.ops.bfa_paint.paint_over_render, source='COMBINED')
+    T.check("the painting for the next cases was made from the Combined pass", spike.render_pixels.last_source == 'COMBINED',
+            "%s %s" % (spike.render_pixels.last_source, spike.render_pixels.problem))
     flat = [i for i in stack_min.all_stacks()][-1]
     S["space"].image = flat
     yield 0.4
@@ -160,6 +172,7 @@ def gen():
 
     yield from case("Refresh Render", lambda: over(bpy.ops.bfa_paint.refresh_render_layer, image_name=current_flat().name),
                     prep=prep_refresh, max_steps=1)
+    T.check("Refresh Render read the Combined pass", spike.render_pixels.last_source == 'COMBINED', spike.render_pixels.last_source)
 
     # ---- mixing with native layer operators while the painting is shown
     over(bpy.ops.bfa_paint.toggle_target, target='PLANES', image_name=current_flat().name)

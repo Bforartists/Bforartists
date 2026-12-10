@@ -1032,7 +1032,8 @@ static void image_undosys_step_decode(
 
   /* BFA - paint layers: image undo tiles belong to the layer image, so re-blend the flats using it
    * over the restored tiles only, and let a lazy refresh catch up any flat that was out of date.
-   * Lost in a merge: undoing a stroke on a layer leaves the stored flat picture with the stroke. */
+   * Lost in a merge: undoing a stroke on a layer leaves the stored flat picture with the stroke.
+   */
   ed::image_layers::flush_restored(bmain);
   ed::image_layers::request_lazy_refresh(C);
   /* BFA - end */

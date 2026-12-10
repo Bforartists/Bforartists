@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Depth composite (Z Combine chain in the compositor) vs camera planes of the same painting.
 # Run: bforartists -b --factory-startup --python r2_depth_composite.py   (R2_ENGINE=CYCLES in a Blender with Cycles)
 import os

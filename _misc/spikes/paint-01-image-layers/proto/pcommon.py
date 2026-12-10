@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Shared helpers of the prototype tests. Run a test with
 
     bforartists.exe --factory-startup --enable-event-simulate --python <test>.py     (windowed, quits itself)
@@ -181,6 +184,39 @@ def describe(flat):
     return {"active": int(p["active"]), "layers": out}
 
 
+def wait_not_stale(timeout=3.0, step=0.05):
+    """Generator: wait for the lazy refresh (poll `check_only` until no flat is out of date), at most
+    `timeout` seconds. `ok = yield from wait_not_stale()` gives True when the flat caught up by itself."""
+    waited = 0.0
+    while is_stale() and waited < timeout:
+        yield step
+        waited += step
+    return not is_stale()
+
+
+def state_lazy(flat_name="flat"):
+    """Generator: state of the painting WITHOUT calling refresh. Waits for the lazy refresh to finish (the
+    native timer, nothing else), then reads the stored flat as it is. `lazy_ok` is False when the flat was
+    still out of date after the timeout. The numpy reference is computed from the layers like in `state`."""
+    ok = yield from wait_not_stale()
+    st = state(flat_name, do_refresh=False)
+    st["lazy_ok"] = ok
+    return st
+
+
+def lazy_errors(st):
+    """What a non-refreshing state says about itself: the lazy refresh finished, and the stored flat equals
+    the numpy blend of its layers (only checkable where `reference_flat` can place the layers)."""
+    errs = []
+    if not st.get("lazy_ok", True):
+        errs.append("stored flat still out of date after the wait: the lazy refresh did not run")
+    if st.get("ref") is not None and st["flat"] is not None:
+        n, m = ref_diff(st["flat"], st["ref"])
+        if n:
+            errs.append("stored flat (no refresh call) differs from the numpy blend of its layers: %d px (max %.5f)" % (n, m))
+    return errs
+
+
 def state(flat_name="flat", do_refresh=True):
     if do_refresh:
         refresh()
@@ -195,11 +231,13 @@ def state(flat_name="flat", do_refresh=True):
             st["layers"].append(pix(im).copy() if im else None)
     # What the user sees (the editor draws the stack, never the stored picture) computed by the numpy
     # reference from the layer pixels and the stack alone: no native flatten, no refresh involved.
+    # The reference places layers by whole pixel offsets only (scale 1, rotation 0, any layer size);
+    # a stack with a scaled, rotated or fractionally moved layer has no numpy reference here (the GPU
+    # drawing against the flatten covers those: test_flatten_vs_gpu.py).
     st["ref"] = None
     st["refreshed"] = do_refresh
-    if flat and d and all(t[7] == 0 and t[8] == 0 and t[9] == 1.0 and t[10] == 0 for t in d["layers"]) \
-            and all(bpy.data.images.get(t[0]) is not None and tuple(bpy.data.images[t[0]].size) == tuple(flat.size)
-                    for t in d["layers"]):
+    if flat and d and all(t[9] == 1.0 and t[10] == 0 and t[7] == int(t[7]) and t[8] == int(t[8])
+                          and bpy.data.images.get(t[0]) is not None for t in d["layers"]):
         st["ref"] = reference_flat(flat)
     return st
 
@@ -251,6 +289,20 @@ def _blend(mode, cb, cs):
     return cs
 
 
+def place(px, ox, oy, w, h):
+    """Layer pixels pasted into a transparent (h, w) canvas: lower left corner at (ox, oy) in flat pixels,
+    anything outside the canvas is cut. Whole pixel offsets only."""
+    if px.shape[:2] == (h, w) and ox == 0 and oy == 0:
+        return px
+    out = np.zeros((h, w, 4))
+    lh, lw = px.shape[:2]
+    x0, y0 = max(ox, 0), max(oy, 0)
+    x1, y1 = min(ox + lw, w), min(oy + lh, h)
+    if x1 > x0 and y1 > y0:
+        out[y0:y1, x0:x1] = px[y0 - oy:y1 - oy, x0 - ox:x1 - ox]
+    return out
+
+
 def reference_flat(flat, is_float=None):
     """Blend the stack of `flat` bottom to top in float64 (same layer sizes, no transforms).
     Returns an array in the storage convention of the flat (float premultiplied / byte straight)."""
@@ -262,7 +314,7 @@ def reference_flat(flat, is_float=None):
         g = p["layers"]["L%03d" % i]
         if not int(g["visible"]) or int(g.get("reference", 0)) or float(g["opacity"]) <= 0 or g["image"] is None:
             continue
-        px = pix(g["image"]).astype(np.float64)
+        px = place(pix(g["image"]).astype(np.float64), int(g.get("offset_x", 0)), int(g.get("offset_y", 0)), w, h)
         a = px[..., 3:4]
         op_ = float(g["opacity"])
         cs = np.where(a > 0, px[..., :3] / np.maximum(a, 1e-30), 0) if fl else px[..., :3]

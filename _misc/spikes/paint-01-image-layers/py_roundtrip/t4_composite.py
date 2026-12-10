@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Item 4 and 6: Composite Over Render end to end, both methods (EFFECT and SPLICE)
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -98,7 +101,8 @@ bpy.ops.bfa_paint.composite_remove()
 s, flat, plain2 = run('SPLICE')
 # Group Output unlinked: must still feed through
 bpy.ops.bfa_paint.composite_remove()
-ng = s.compositing_node_group
+rep("remove gives back the compositor tree the add-on made (none existed before)", s.compositing_node_group is None)
+ng = spike._ensure_comp_tree(s)       # from here on the "user" has a compositor tree
 for l in list(ng.nodes["Group Output"].inputs[0].links): ng.links.remove(l)
 bpy.ops.bfa_paint.composite_over_render(image_name=flat.name, method='SPLICE')
 go = ng.nodes["Group Output"]

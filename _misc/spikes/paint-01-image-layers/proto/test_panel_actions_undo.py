@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Every Layers panel action, then undo and redo: layer pixels, stack and flat must come back exactly.
 Also drives the panel's mirror (the path a click in the list takes) and counts undo steps.
 env FLOAT=0|1."""

@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - prototype: interface arrangement for the 3D -> 2D -> 3D paint-over loop (spike paint-01).
 """Where the controls live (the minimal set), besides the Image Editor tool shelf tab (toolshelf.py):

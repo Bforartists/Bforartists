@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Item 7 bisect, plain bpy: which image setting makes a global undo drop the pixels of an unpacked generated image.
 # Result: only writing colorspace_settings.name (even the same value). Run in Bforartists or vanilla Blender.
 import numpy as np, bpy

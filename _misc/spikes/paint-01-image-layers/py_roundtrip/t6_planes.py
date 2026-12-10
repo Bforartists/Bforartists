@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Item 6: Layers to Camera Planes (reference left out, scaled camera, exponential bias, render checks)
 # Geometry Nodes is the default method; the per-plane object checks below need one object per layer, so they run
 # with method='DRIVERS' (the option in Adjust Last Operation). The GN planes are measured in r1 (corners, depths,

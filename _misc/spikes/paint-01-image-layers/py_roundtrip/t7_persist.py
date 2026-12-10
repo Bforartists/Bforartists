@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Item 4: survive save and reload
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
@@ -13,6 +16,7 @@ tl.set_pixels(P, art)          # paint written after the operator packed (so pac
 tl.add_layer(flat, "Extra", art[::-1].copy(), opacity=0.5)
 tl.flatten(flat)
 want = {i: stack_min.get_pixels(stack_min.layer(flat, i)["image"]).copy() for i in range(3)}
+want_active = int(flat["bfa_paint"]["active"])
 wflat = stack_min.get_pixels(flat).copy()
 name = flat.name
 if mode == "nofake":
@@ -26,7 +30,8 @@ if f2 is None or not stack_min.is_stack(f2):
     rep("stack survived", False)
 else:
     st = f2["bfa_paint"]
-    rep("stack description back", st["count"] == 3 and st["active"] == 2 or st["count"] == 3, "count %d active %d" % (st["count"], st["active"]))
+    rep("stack description back (three layers, the same active layer)", st["count"] == 3 and int(st["active"]) == want_active,
+        "count %d active %d, active before saving %d" % (st["count"], st["active"], want_active))
     names = [stack_min.layer(f2, i)["name"] for i in range(3)]
     flags = [(stack_min.layer(f2, i)["reference"], stack_min.layer(f2, i)["locked"], stack_min.layer(f2, i)["opacity"]) for i in range(3)]
     rep("layer names and flags back", names == ["Render", "Paint", "Extra"] and flags[0] == (1, 1, 1.0) and flags[2][2] == 0.5, "%s %s" % (names, flags))

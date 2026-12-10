@@ -6,8 +6,9 @@
  * \ingroup spimage
  *
  * BFA - paint layers: registration of the native layer operators (`image.bfa_*`), implemented in
- * image_bfa_layer_ops.cc. The undo type and the memfile hook they need are declared in
- * ED_image_bfa_layers.hh, so that no upstream file includes this private header.
+ * image_bfa_layer_ops.cc. Included by space_image.cc (the one registration call) and by
+ * image_bfa_layers.cc (the flatten operator). The undo type and the memfile hook the operators need
+ * are declared in ED_image_bfa_layers.hh, which is what the other upstream files include.
  */
 
 #pragma once

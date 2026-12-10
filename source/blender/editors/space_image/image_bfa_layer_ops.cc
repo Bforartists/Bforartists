@@ -11,7 +11,9 @@
  * operators, save/render/load callbacks).
  *
  * Data model: FORMAT.md in `_misc/spikes/paint-01-image-layers/`; the stack is read and written
- * through #stack_read / #stack_write (image_bfa_layers.cc), the only reader and writer. Layer images
+ * through #stack_read / #stack_write (image_bfa_layers.cc), the native reader and writer. Python
+ * writes the group in two places (the Layers add-on while an opacity slider is dragged, and its
+ * OpenRaster import); the reader accepts what they write. Layer images
  * are named `.<flat name>.<layer name>`; the layer's display name is only the `name` key. Operators
  * carry no OPTYPE_UNDO: each pushes its own undo step (below). Every layer operator refuses to run
  * while another undo step is being built (a brush stroke or other modal tool): starting a second
@@ -427,7 +429,7 @@ static void layer_ops_after_memfile_decode(Main *bmain)
     }
     else if (im == nullptr && p.snap && !p.from_undo) {
       /* The snapshots are keyed by datablock name (known weakness). A layer image renamed from
-       * outside the panel (Outliner, Python) cannot be found any more. */
+       * outside the panel (Outliner, Python) cannot be found. */
       fprintf(stderr,
               "BFA layer undo: no image named '%s' (renamed since the step was recorded?), its "
               "pixels are not restored\n",
@@ -451,20 +453,13 @@ static void layer_ops_after_memfile_decode(Main *bmain)
     }
   }
   /* The flats are only marked out of date (refreshed lazily): re-blending every layered image after
-   * every undo would make an ordinary undo cost a full flatten per image. BFA_LAYERS_EAGER=1
-   * re-blends at once (test aid). */
-  for (Image &flat : bmain->images) {
-    if (flat.id.properties == nullptr || !is_layered(&flat)) {
-      continue;
-    }
-    if (eager_mode()) {
-      if (flatten(&flat, nullptr)) {
+   * every undo would make an ordinary undo cost a full flatten per image. */
+  if (applied_pixels) {
+    for (Image &flat : bmain->images) {
+      if (flat.id.properties != nullptr && is_layered(&flat)) {
+        mark_out_of_date(&flat);
         DEG_id_tag_update(&flat.id, 0);
       }
-    }
-    else if (applied_pixels) {
-      mark_out_of_date(&flat);
-      DEG_id_tag_update(&flat.id, 0);
     }
   }
 }
@@ -683,17 +678,8 @@ static wmOperatorStatus op_finish(bContext *C, wmOperator *op, OpCtx &c, const b
 {
   stack_write(c.flat, c.st);
   /* The stored (flat) picture is only marked out of date here and refreshed lazily, before save,
-   * render and pack (see ED_image_bfa_layers.hh). The editor draws the stack on the GPU meanwhile.
-   * BFA_LAYERS_EAGER=1 flattens at once (test aid). */
-  if (eager_mode()) {
-    const char *err = nullptr;
-    if (!flatten(c.flat, nullptr, &err)) {
-      BKE_report(op->reports, RPT_WARNING, err ? err : "Flatten failed");
-    }
-  }
-  else {
-    mark_out_of_date(c.flat);
-  }
+   * render and pack (see ED_image_bfa_layers.hh). The editor draws the stack on the GPU meanwhile. */
+  mark_out_of_date(c.flat);
   DEG_id_tag_update(&c.flat->id, 0);
   WM_event_add_notifier(C, NC_IMAGE | NA_EDITED, c.flat);
   if (push) {
@@ -1398,7 +1384,7 @@ void ed::image_layers::request_lazy_refresh(bContext *C)
   const double now = BLI_time_now_seconds();
   g_lazy.last_change = now;
   Main *bmain = C ? CTX_data_main(C) : nullptr;
-  if (bmain == nullptr || eager_mode() || !any_layered_image(bmain)) {
+  if (bmain == nullptr || !any_layered_image(bmain)) {
     return;
   }
   if (G.background || CTX_wm_window(C) == nullptr) {
@@ -1415,18 +1401,21 @@ void ed::image_layers::request_lazy_refresh(bContext *C)
       C, "IMAGE_OT_bfa_layers_lazy_refresh", wm::OpCallContext::InvokeDefault, nullptr, nullptr);
 }
 
-void ed::image_layers::after_memfile_undo(bContext *C, Main *bmain)
+void ed::image_layers::refresh_if_stale(bContext *C)
 {
-  if (eager_mode()) {
-    reflatten_all(bmain);
-    return;
-  }
+  Main *bmain = CTX_data_main(C);
   for (Image &flat : bmain->images) {
-    if (flat.id.properties && is_out_of_date(&flat)) {
+    if (flat.id.properties && is_out_of_date(&flat) && !refresh_failed(&flat)) {
       request_lazy_refresh(C);
       return;
     }
   }
+}
+
+void ed::image_layers::after_memfile_undo(bContext *C, Main *bmain)
+{
+  UNUSED_VARS(bmain);
+  refresh_if_stale(C);
 }
 
 void ed::image_layers::after_memfile_decode(bContext *C, Main *bmain)

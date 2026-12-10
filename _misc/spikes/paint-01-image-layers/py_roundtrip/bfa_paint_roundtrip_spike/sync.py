@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - research spike, not shippable. One source of truth for depth, and the sync that keeps
 # planes and the depth composite following the painting.
@@ -16,6 +18,13 @@ Staying up to date without a button
 - A ``depsgraph_update_post`` handler compares a small signature of every painting that is shown as
   planes or as depth composite (layer list, visibility, opacity, depth, near/far/bias, camera, size) and
   calls ``refresh`` when it changed. Edits made in the UI tag the datablock, so the handler runs.
+  Which paintings are shown that way is kept in ``_active`` (names), maintained by build / remove and rebuilt by
+  ``rescan`` after a file load or an undo. The handler never looks for the plane objects: finding an object by name
+  is a linear search in this Blender (0.4 ms for 10000 objects), so a scene with thousands of objects would pay
+  that on every update. It cannot use ``depsgraph.updates`` to skip work either: a painting that nothing in the
+  scene uses is not in the dependency graph, so a layer change tags it without it appearing in the list.
+- The same pass moves a painting's camera background entry to the scene camera after a camera switch
+  (``follow_camera``).
 - A change made by a Python script to a custom property does not tag anything: call ``refresh`` or
   ``image.update_tag()`` afterwards (tests do).
 - Layer pixels need no sync at all: planes and compositor read the layer image directly.
@@ -34,6 +43,7 @@ INCLUDE_REF = "bfa_planes_reference"
 ZC_PREFIX = "BFA Depth "          # node names of the depth composite chain
 
 _signatures = {}
+_active = set()        # names of the paintings shown as planes or as depth composite, see the docstring
 
 
 def _pkg():
@@ -72,6 +82,7 @@ def layer_override(L):
 
 def set_layer_depth(flat, index, depth):
     """Store a depth: ``image.bfa_layer_set(depth=...)``, one undo step."""
+    stack_min.commit_panel_edits()
     bpy.ops.image.bfa_layer_set(image=flat.name, index=index, depth=float(depth))
 
 
@@ -119,8 +130,8 @@ def planes_shown(flat):
 
 def depth_comp_shown(flat, scene):
     ng = scene.compositing_node_group
-    return ng is not None and any(n.name.startswith(ZC_PREFIX) for n in ng.nodes) \
-        and ng.nodes.get(ZC_PREFIX + "Out") is not None and ng.nodes[ZC_PREFIX + "Out"].get("flat") == flat.name
+    out = ng.nodes.get(ZC_PREFIX + "Out") if ng is not None else None     # the marker node, a dict lookup
+    return out is not None and out.get("flat") == flat.name
 
 
 def signature(flat, scene):
@@ -195,25 +206,115 @@ def _undo_post(*args):
 def _after_undo():
     _signatures.clear()          # whatever the undo restored: compare against the data as it is now
     try:
-        for flat in stack_min.all_stacks():
-            if planes_shown(flat) or depth_comp_shown(flat, bpy.context.scene):
-                refresh(flat, bpy.context.scene)
+        note_camera(bpy.context.scene)
+        rescan(bpy.context.scene)
+        for name in list(_active):
+            refresh(bpy.data.images[name], bpy.context.scene)
     except Exception as e:      # a timer must never raise
         print("bfa_paint_roundtrip_spike: refresh after undo:", e)
     return None
 
 
-def _check_all(scene):
+def remove_camera_entry(cam_data, flat):
+    """Remove the background image entries of this painting from a camera (other backgrounds stay)."""
+    for b in list(cam_data.background_images):
+        if b.image == flat:
+            cam_data.background_images.remove(b)
+
+
+_BG_PROPS = ("source", "display_depth", "frame_method", "alpha", "show_background_image", "show_on_foreground",
+             "rotation", "scale", "offset", "use_flip_x", "use_flip_y")
+
+
+def _push_undo(message):
+    """One undo step of the state a handler just changed. Data changed by a handler or timer without it is
+    invisible to memfile undo (an unchanged datablock is not read again, the change then survives an undo of an
+    earlier step and the history no longer matches the data). Not called while an undo runs: a push there would
+    cut the redo history."""
+    try:
+        win = bpy.context.window_manager.windows[0]
+    except (IndexError, AttributeError):
+        return
+    try:
+        with bpy.context.temp_override(window=win):
+            bpy.ops.ed.undo_push(message=message)
+    except RuntimeError:
+        pass
+
+
+_seen_camera = {}      # scene name -> name of the scene camera at the last look
+
+
+def note_camera(scene):
+    """Remember the scene camera without following it (after an undo, redo or load: that state is shown as it was)."""
+    _seen_camera[scene.name] = scene.camera.name if scene.camera else None
+
+
+def follow_camera(scene):
+    """Send to Camera follows the scene camera: when the scene camera has changed since the last look, a painting
+    whose entry sits on another camera gets it moved to the new scene camera (settings copied), as one undo step
+    of its own after the switch. Only a change seen here triggers it, never the state after an undo or redo (see
+    _push_undo): an undone state is shown as it was recorded."""
+    cam = scene.camera
+    if cam is None:
+        return
+    prev = _seen_camera.get(scene.name)
+    _seen_camera[scene.name] = cam.name
+    if prev is None or prev == cam.name:
+        return
+    moved = False
     for flat in stack_min.all_stacks():
-        try:
-            active = planes_shown(flat) or depth_comp_shown(flat, scene)
-        except Exception:
+        holders = [c for c in bpy.data.cameras if any(b.image == flat for b in c.background_images)]
+        if not holders or cam.data in holders:
             continue
-        if not active:
+        src = next(b for b in holders[0].background_images if b.image == flat)
+        cam.data.show_background_images = True
+        dst = cam.data.background_images.new()
+        dst.image = flat
+        for k in _BG_PROPS:
+            try:
+                setattr(dst, k, getattr(src, k))
+            except (AttributeError, TypeError):
+                pass
+        for old in holders:
+            remove_camera_entry(old, flat)
+        flat.gl_free()      # (not flat.update(): it would mark the picture out of date, see Send to Camera)
+        moved = True
+    if moved:
+        _push_undo("Camera Background Follows Scene Camera")
+
+
+def rescan(scene=None):
+    """Rebuild ``_active`` from the data (a loop over all objects: after a load, an undo and at registration only)
+    and write the plane object names on paintings that have planes but no name list (files made before it existed)."""
+    scene = scene or bpy.context.scene
+    pkg = _pkg()
+    _active.clear()
+    for flat in stack_min.all_stacks():
+        if pkg.PLANE_OBJECTS not in flat:
+            pkg._store_plane_objects(flat)          # [] when it has no planes: later calls need no scan
+        if planes_shown(flat) or depth_comp_shown(flat, scene):
+            _active.add(flat.name)
+
+
+def activate(flat_name, on=True):
+    """Tell the handler that a painting is (not) shown as planes or depth composite any more."""
+    if on:
+        _active.add(flat_name)
+    else:
+        _active.discard(flat_name)
+
+
+def _check_all(scene):
+    follow_camera(scene)
+    for name in list(_active):
+        flat = bpy.data.images.get(name)
+        if flat is None or not stack_min.is_stack(flat):
+            _active.discard(name)
             continue
         sig = signature(flat, scene)
-        if _signatures.get(flat.name) != sig:
-            _signatures[flat.name] = sig
+        if _signatures.get(name) != sig:
+            _signatures[name] = sig
             refresh(flat, scene)
 
 
@@ -230,7 +331,10 @@ def _deferred_check():
 def _depsgraph_post(scene, depsgraph=None):
     """Runs after every dependency graph update. In a window the work is deferred to a timer: rebuilding a
     Geometry Nodes tree inside this handler, while the depsgraph of the same update still builds its relations,
-    ended in an assert in the node tree cache (BLI_vector.hh) and a hang. Without a window (tests) it runs here."""
+    ended in an assert in the node tree cache (BLI_vector.hh) and a hang. Without a window (tests) it runs here.
+    The handler cannot look at ``depsgraph.updates`` to skip work: a painting that nothing in the scene uses is
+    not in the dependency graph, so a layer change tags it without it showing up in the list. What keeps it cheap
+    is that the plane objects are found by the names stored on the painting (no loop over all objects)."""
     if _undoing["on"]:
         return
     if bpy.app.background:
@@ -325,6 +429,7 @@ def build_depth_comp(scene, flat):
     marker = ng.nodes.new("NodeReroute")
     marker.name = ZC_PREFIX + "Out"
     marker["flat"] = flat.name
+    _active.add(flat.name)
     marker["src_node"] = src_node.name
     marker["src_out"] = src_idx
     marker.location = (out.location.x - 100, out.location.y)
@@ -341,6 +446,7 @@ def remove_depth_comp(scene):
     out = ng.nodes.get(ZC_PREFIX + "Out")
     if out is None:
         return
+    flat_name = out.get("flat", "")
     src = ng.nodes.get(out.get("src_node", ""))
     src_idx = out.get("src_out", 0)
     targets = [l.to_socket for l in out.outputs[0].links]
@@ -349,3 +455,5 @@ def remove_depth_comp(scene):
     if src is not None:
         for t in targets:
             ng.links.new(src.outputs[src_idx], t)
+    if flat_name and not _pkg().find_planes(flat_name):
+        _active.discard(flat_name)

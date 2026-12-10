@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Background mode, no Python add-on: save keeps layers and the flat (the native SAVE_PRE packs), and a
 stale flat in a file is detected on load.
  1. native operators build a painting, layer pixels written by Python, save_as_mainfile, reload in a
@@ -81,11 +84,18 @@ if STEP == "0":
         env["STEP"] = step
         r = subprocess.run([bpy.app.binary_path, "-b", "--factory-startup", "--python", __file__],
                            env=env, capture_output=True, text=True, timeout=300)
-        for line in r.stdout.splitlines():
-            if line.startswith(("PASS", "FAIL", "RESULT")):
-                print(line)
-                T.npass += line.startswith("PASS")
-                T.nfail += line.startswith("FAIL")
+        # The child prints its checks as "RESULT PASS ..." / "RESULT FAIL ..." / "RESULT SUMMARY ...".
+        lines = [l[len("RESULT "):] for l in r.stdout.splitlines() if l.startswith("RESULT ")]
+        passed = [l for l in lines if l.startswith("PASS")]
+        failed = [l for l in lines if l.startswith("FAIL")]
+        for l in passed + failed:
+            T.log(l)                       # keep the child's lines in this log
+        T.npass += len(passed)
+        T.nfail += len(failed)
+        # the step itself must have run to its end: exit code 0, a SUMMARY line, at least one check
+        T.check("sub-process step %s ran to the end (exit %d, %d checks, %d failed)" % (step, r.returncode, len(passed) + len(failed), len(failed)),
+                r.returncode == 0 and any(l.startswith("SUMMARY") for l in lines) and len(passed) > 0 and not failed,
+                r.stderr[-300:] if r.returncode else "")
     T.done()
     sys.exit(0)
 

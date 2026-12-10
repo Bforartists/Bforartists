@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Merge Down uses the code of the flatten, and refuses locked layers.
  * HDR float layers (values above 1) with Add / Multiply / Screen / Difference: the picture of the stack
    before and after the merge is identical (bit for bit for float, 2/255 for bytes), and the merged layer equals an independent numpy

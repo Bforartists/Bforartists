@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Every button: poll states, run twice (no duplicates), remove, save + reload. Undo/redo needs a window: r4_gui.py.
 # Run: bforartists -b --factory-startup --python r5_buttons.py
 import os

@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Part B: numpy flatten baseline for the FORMAT.md layer stack.
 
 Run (correctness + timings): bforartists.exe --factory-startup -b --python flatten_np.py [-- quick]

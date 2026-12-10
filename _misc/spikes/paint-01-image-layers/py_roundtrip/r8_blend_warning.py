@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - research spike test: the blend mode warning of the Paint Over popover (planes and depth composite ignore blend modes).
 # Run: bforartists -b --factory-startup --python r8_blend_warning.py

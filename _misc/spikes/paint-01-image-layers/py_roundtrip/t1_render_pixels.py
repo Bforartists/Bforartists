@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 # Items 1 and 2: render pixels, colour, Paint Over Render, Refresh Render Layer
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))

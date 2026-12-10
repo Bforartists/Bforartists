@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 """F12 through the real operator invoke path (a render job): the stored picture of a layered image is
 refreshed on the main thread BEFORE the job starts, and the render shows the refreshed picture.
 A plane shows the flat as a texture (Workbench, flat lighting, texture colours, Standard view transform).

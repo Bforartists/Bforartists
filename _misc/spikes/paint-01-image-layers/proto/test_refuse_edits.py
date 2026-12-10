@@ -1,3 +1,6 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
+# SPDX-License-Identifier: GPL-2.0-or-later
 """Edits that would bypass the stack are refused on a layered image:
  * the Image menu operators that change pixels (Invert, Flip, Rotate, Resize, Reload) fail their poll with a
    message, on a plain image they work (control);

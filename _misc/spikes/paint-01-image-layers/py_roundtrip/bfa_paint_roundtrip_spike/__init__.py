@@ -1,3 +1,5 @@
+# SPDX-FileCopyrightText: 2026 Bforartists Contributors
+#
 # SPDX-License-Identifier: GPL-2.0-or-later
 # BFA - prototype: research spike paint-01, not shippable. Paint over a render and send the paint back.
 """3D -> 2D -> 3D paint-over loop: operators and the glue between the other modules.
@@ -24,6 +26,14 @@ Files
 Operators send the painting to a target (camera background, compositor, planes). They are pairs (send / remove)
 so the tool shelf shows one button per target. Their options live in the operator (Adjust Last Operation);
 anything that must stay editable afterwards lives on the painting (sync.py) and is drawn by toolshelf.py / ui.py.
+
+Every operator refuses (poll false, message "Finish the running stroke or tool first") while the native layer operators
+refuse, i.e. while a stroke owns the undo step. The Layers panel's queued edit is committed before an operator calls a
+native layer operator (stack_min.commit_panel_edits).
+
+Things this add-on changes outside its own datablocks are remembered and given back when the last target is removed:
+render.use_compositing and the view layer's Z pass (scene["bfa_paint_compositor_prev"]), and the compositor tree
+when the add-on created it.
 
 Known limits: only view layer 0 is read for the render; Multiview is not handled; Render Result is global
 before PR 167202 (a render of another scene is refused); camera planes ignore a layer's blend mode.
@@ -87,8 +97,22 @@ def _flat_for_poll(context):
     return stacks[-1] if stacks else None
 
 
+def _native_idle(cls):
+    """False (with a tooltip) while a stroke or tool owns the undo step: the native layer operators this add-on
+    calls refuse then, and a half-done Paint Over would leave data behind."""
+    try:
+        idle = bool(bpy.ops.image.bfa_layer_set.poll())
+    except Exception:
+        idle = True         # no image editor context to ask in: the operator itself reports a refusal
+    if not idle:
+        cls.poll_message_set("Finish the running stroke or tool first")
+    return idle
+
+
 def _poll_stack(cls, context, need_camera=False):
     """Shared poll: a painting must be open, optionally a scene camera. Sets the tooltip for the disabled button."""
+    if not _native_idle(cls):
+        return False
     flat = _flat_for_poll(context)
     if flat is None:
         cls.poll_message_set("Open a layered painting in the Image Editor first")
@@ -114,6 +138,8 @@ def has_render(scene):
 
 def _poll_render(cls, context):
     """Poll for 'copy the render': there must be a render of the current scene."""
+    if not _native_idle(cls):
+        return False
     scene = context.scene
     last = render_pixels.last_rendered_scene
     if last is None or render_pixels.render_image(scene) is None:
@@ -125,10 +151,16 @@ def _poll_render(cls, context):
     return True
 
 
+def camera_holders(flat):
+    """Camera datablocks that show the painting as a background image. Every camera is looked at, not only the
+    scene camera: after a camera switch the entry may still sit on the old camera until sync.follow_camera moved
+    it, and Remove must find it there too."""
+    return [c for c in bpy.data.cameras if any(b.image == flat for b in c.background_images)]
+
+
 def in_camera(flat, scene=None):
-    """Is the painting one of the scene camera's background images? (state of the Camera toggle)"""
-    cam = (scene or bpy.context.scene).camera
-    return cam is not None and any(b.image == flat for b in cam.data.background_images)
+    """Is the painting a background image of any camera? (state of the Camera toggle)"""
+    return bool(camera_holders(flat))
 
 
 def in_compositor(flat, scene=None):
@@ -178,7 +210,7 @@ def _make_paint_over(context, arr, label):
     belong to the first undo step."""
     scene = context.scene
     name = bpy.path.clean_name("%s %s f%d" % (label, scene.name, scene.frame_current))
-    return stack_min.new_painting(name, arr, props=_render_notes(scene))
+    return stack_min.new_painting(name, arr, props=_render_notes(scene))     # raises RuntimeError, nothing left behind
 
 
 # ---------------------------------------------------------------- 1, 2, 3 pull
@@ -208,7 +240,14 @@ class BFA_OT_paint_over_render(bpy.types.Operator):
         if arr is None:
             self.report({'ERROR'}, "No render to copy")
             return {'CANCELLED'}
-        flat = _make_paint_over(context, arr, "Paint Over")
+        if self.source == 'COMBINED' and render_pixels.last_source != 'COMBINED':
+            self.report({'WARNING'}, "The Combined pass could not be read (%s): the composited picture was "
+                                     "used" % render_pixels.problem.get("combined", "unknown reason"))
+        try:
+            flat = _make_paint_over(context, arr, "Paint Over")
+        except RuntimeError as e:
+            self.report({'ERROR'}, str(e).strip().splitlines()[-1])
+            return {'CANCELLED'}
         _show_in_editor(context, flat)
         self.report({'INFO'}, "Created %s" % flat.name)
         return {'FINISHED'}
@@ -222,6 +261,8 @@ class BFA_OT_paint_over_viewport(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
+        if not _native_idle(cls):
+            return False
         if context.scene.camera is None:
             cls.poll_message_set("The scene has no camera")
             return False
@@ -232,7 +273,11 @@ class BFA_OT_paint_over_viewport(bpy.types.Operator):
         if arr is None:
             self.report({'ERROR'}, "Viewport snapshot failed")
             return {'CANCELLED'}
-        flat = _make_paint_over(context, arr, "Paint Over View")
+        try:
+            flat = _make_paint_over(context, arr, "Paint Over View")
+        except RuntimeError as e:
+            self.report({'ERROR'}, str(e).strip().splitlines()[-1])
+            return {'CANCELLED'}
         _show_in_editor(context, flat)
         return {'FINISHED'}
 
@@ -245,6 +290,8 @@ class BFA_OT_refresh_render_layer(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
+        if not _native_idle(cls):
+            return False
         flat = _flat_for_poll(context)
         if flat is None:
             cls.poll_message_set("Open a layered painting in the Image Editor first")
@@ -278,6 +325,9 @@ class BFA_OT_refresh_render_layer(bpy.types.Operator):
         if arr is None:
             self.report({'ERROR'}, "No render to copy")
             return {'CANCELLED'}
+        if render_pixels.last_source != 'COMBINED':
+            self.report({'WARNING'}, "The Combined pass could not be read (%s): the composited picture was "
+                                     "used" % render_pixels.problem.get("combined", "unknown reason"))
         L = stack_min.layer(flat, ri)
         if tuple(L["image"].size) != (arr.shape[1], arr.shape[0]):
             # BFA spike: v1 format wants same-size layers, resizing is out of scope
@@ -286,7 +336,11 @@ class BFA_OT_refresh_render_layer(bpy.types.Operator):
             return {'CANCELLED'}
         for k, v in _render_notes(scene).items():
             flat[k] = v
-        stack_min.replace_layer(flat, ri, arr)       # only this layer is touched, paint layers stay
+        try:
+            stack_min.replace_layer(flat, ri, arr)       # only this layer is touched, paint layers stay
+        except RuntimeError as e:
+            self.report({'ERROR'}, str(e).strip().splitlines()[-1])
+            return {'CANCELLED'}
         return {'FINISHED'}
 
 
@@ -300,6 +354,44 @@ class BFA_OT_refresh_render_layer(bpy.types.Operator):
 #          Scene.compositing_node_group (deprecated in 5.4).
 
 FX_NAME = "BFA Paint Over"
+
+
+PREV_KEY = "bfa_paint_compositor_prev"
+
+
+def _comp_enter(scene):
+    """Remember what the compositor targets are about to change (use_compositing, the Z pass, a compositor
+    tree that does not exist yet) before the first one is switched on. Later targets keep the first record."""
+    if PREV_KEY in scene:
+        return
+    scene[PREV_KEY] = {"use_compositing": int(scene.render.use_compositing),
+                       "use_pass_z": int(scene.view_layers[0].use_pass_z),
+                       "had_tree": int(scene.compositing_node_group is not None)}
+
+
+def _comp_in_use(scene):
+    """Is anything of this add-on still in the compositor (effect, spliced nodes, depth chain)?"""
+    if _fx_find(scene) is not None:
+        return True
+    ng = scene.compositing_node_group
+    return ng is not None and any(n.name in (NODE_IMAGE, NODE_OVER) or n.name.startswith(sync.ZC_PREFIX)
+                                  for n in ng.nodes)
+
+
+def _comp_leave(scene):
+    """After a remove: when no target is left, give back use_compositing, the Z pass and (when this add-on made
+    it) the compositor tree."""
+    prev = scene.get(PREV_KEY)
+    if prev is None or _comp_in_use(scene):
+        return
+    scene.render.use_compositing = bool(prev["use_compositing"])
+    scene.view_layers[0].use_pass_z = bool(prev["use_pass_z"])
+    ng = scene.compositing_node_group
+    if not prev["had_tree"] and ng is not None:
+        scene.compositing_node_group = None
+        if ng.users == 0:
+            bpy.data.node_groups.remove(ng)
+    del scene[PREV_KEY]
 
 
 def _ensure_comp_tree(scene):
@@ -449,6 +541,7 @@ class BFA_OT_composite_over_render(bpy.types.Operator):
             return {'CANCELLED'}
         scene = context.scene
         stack_min.refresh()                 # the stored picture is what the compositor shows
+        _comp_enter(scene)
         if self.by_depth:
             _fx_remove(scene)
             _unsplice(scene)
@@ -478,6 +571,8 @@ class BFA_OT_composite_remove(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
+        if not _native_idle(cls):
+            return False
         scene = context.scene
         ng = scene.compositing_node_group
         if (_fx_find(scene) is None and (ng is None or ng.nodes.get(NODE_OVER) is None)
@@ -490,6 +585,7 @@ class BFA_OT_composite_remove(bpy.types.Operator):
         sync.remove_depth_comp(context.scene)
         _fx_remove(context.scene)
         _unsplice(context.scene)
+        _comp_leave(context.scene)
         return {'FINISHED'}
 
 
@@ -516,6 +612,9 @@ class BFA_OT_show_in_camera(bpy.types.Operator):
             return {'CANCELLED'}
         stack_min.refresh()                 # the stored picture is what the camera shows
         cd = cam.data
+        for old in camera_holders(flat):
+            if old != cd:                   # the entry of an earlier scene camera: one entry only, on this camera
+                sync.remove_camera_entry(old, flat)
         cd.show_background_images = True
         bg = next((b for b in cd.background_images if b.image == flat), None)
         if bg is None:
@@ -526,7 +625,8 @@ class BFA_OT_show_in_camera(bpy.types.Operator):
         bg.frame_method = 'FIT'
         bg.alpha = self.opacity
         bg.show_background_image = True
-        flat.update()
+        # No flat.update() here: it replaces the flat's buffer id, which the native code reads as "somebody wrote
+        # into the flat" and marks the picture out of date. The refresh above made the pixels current.
         flat.gl_free()      # drop the GPU texture so the 3D view re-uploads it
         for win in context.window_manager.windows:
             for area in win.screen.areas:
@@ -543,6 +643,8 @@ class BFA_OT_show_in_camera_remove(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
+        if not _native_idle(cls):
+            return False
         flat = _flat_for_poll(context)
         if flat is None or not in_camera(flat, context.scene):
             cls.poll_message_set("The painting is not shown in the camera")
@@ -552,14 +654,11 @@ class BFA_OT_show_in_camera_remove(bpy.types.Operator):
     image_name: StringProperty(default="", options={'SKIP_SAVE'})
 
     def execute(self, context):
-        cam = context.scene.camera
         flat = _flat_from(context, self.image_name)
-        if cam is None or flat is None:
+        if flat is None:
             return {'CANCELLED'}
-        cd = cam.data
-        for b in list(cd.background_images):
-            if b.image == flat:             # only this painting's entry, not other backgrounds
-                cd.background_images.remove(b)
+        for cd in camera_holders(flat):     # every camera that has the entry, not only the scene camera
+            sync.remove_camera_entry(cd, flat)
         return {'FINISHED'}
 
 
@@ -652,8 +751,37 @@ METHODS = (('NODES', "Geometry Nodes", "One object with a Geometry Nodes modifie
 DEFAULT_METHOD = 'NODES'
 
 
+PLANE_OBJECTS = "bfa_plane_objects"     # on the painting: names of its plane objects, [] = none (authoritative)
+
+
 def find_planes(flat_name):
+    """The plane objects of a painting. The names are kept on the painting (a lookup by name is a linear search
+    in this Blender, but a scan of every object is a lot worse); a stale list (renamed or deleted object) falls
+    back to the scan. Read only, so it is safe in a poll or a draw."""
+    flat = bpy.data.images.get(flat_name)
+    names = flat.get(PLANE_OBJECTS) if flat is not None else None
+    if names is None:
+        return []           # never had planes (files that have planes without the list are given one by sync.rescan)
+    obs = [bpy.data.objects.get(n) for n in names]
+    if all(o is not None and o.get(PLANE_PROP) == flat_name for o in obs):
+        return obs
+    return scan_planes(flat_name)       # a plane object was renamed or deleted: look at every object
+
+
+def scan_planes(flat_name):
     return [o for o in bpy.data.objects if o.get(PLANE_PROP) == flat_name]
+
+
+def _store_plane_objects(flat):
+    """Write the plane object names on the painting (after planes were built or removed, and by sync.rescan)."""
+    flat[PLANE_OBJECTS] = [o.name for o in scan_planes(flat.name)]
+
+
+def _purge_plane_materials(flat_name):
+    """Plane materials (".<flat>.<layer>.Plane") that nothing uses any more: left by a removed layer or removed planes."""
+    prefix = ".%s." % flat_name
+    for m in [m for m in bpy.data.materials if m.users == 0 and m.name.startswith(prefix) and m.name.endswith(".Plane")]:
+        bpy.data.materials.remove(m)
 
 
 def plane_method(flat_name):
@@ -684,6 +812,12 @@ def plane_layer_keys(flat_name):
 def remove_planes(flat_name):
     planes_drivers.remove(flat_name)
     planes_gn.remove(flat_name)
+    flat = bpy.data.images.get(flat_name)
+    if flat is not None:
+        _store_plane_objects(flat)
+        if not sync.depth_comp_shown(flat, bpy.context.scene):
+            sync.activate(flat_name, False)
+    _purge_plane_materials(flat_name)
 
 
 def build_planes(context, flat, near=None, far=None, bias=None, include_reference=None, method=None):
@@ -716,6 +850,9 @@ def build_planes(context, flat, near=None, far=None, bias=None, include_referenc
             ob["bfa_paint_img"] = L["image"].name
         for ob in existing.values():               # layers that are gone or hidden now
             bpy.data.objects.remove(ob)
+    _store_plane_objects(flat)
+    _purge_plane_materials(flat.name)
+    sync.activate(flat.name)
     sync._set_opacity(layers)
     sync._signatures[flat.name] = sync.signature(flat, scene)
     for ob in result:
@@ -770,6 +907,8 @@ class BFA_OT_camera_planes_remove(bpy.types.Operator):
 
     @classmethod
     def poll(cls, context):
+        if not _native_idle(cls):
+            return False
         flat = _flat_for_poll(context)
         if flat is None or not find_planes(flat.name):
             cls.poll_message_set("There are no planes for this painting")
@@ -798,6 +937,9 @@ registered = False
 @persistent
 def _load_post(*args):
     render_pixels.last_rendered_scene = None      # Render Result is gone after a file load
+    sync._signatures.clear()
+    sync._seen_camera.clear()
+    sync.rescan()                                 # which paintings are shown as planes or depth composite
 
 
 def register():
@@ -816,6 +958,10 @@ def register():
     for lst in (bpy.app.handlers.undo_post, bpy.app.handlers.redo_post):
         lst.append(sync._undo_post)
     ui.register_headers()
+    try:
+        sync.rescan()
+    except AttributeError:
+        pass                # add-on enabled at startup: no scene in the restricted context, the load handler rescans
     try:
         from bfa_paint_layers_spike import ui as layers_ui
         if ui.layers_panel_rows not in layers_ui.extra_rows:
