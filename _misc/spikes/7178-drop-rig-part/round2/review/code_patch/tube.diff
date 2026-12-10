@@ -1,0 +1,11 @@
+--- a/code/tube.py	2026-12-10 16:56:05.985069600 -0500
++++ b/code/tube.py	2026-12-10 17:23:29.132752300 -0500
+@@ -273,6 +273,8 @@
+             picked.append((s, a))
+     if n_el == 1 and not picked:
+         elbows = [elbow_frac * s_w]
++    elif not picked:        # review patch: no bend found: N elbows evenly (bisecting the largest gap gave 1/4, 1/2 for two elbows)
++        elbows = [s_w * (k + 1) / (n_el + 1) for k in range(n_el)]
+     else:
+         elbows = sorted(q for q, _a in picked)
+         while len(elbows) < n_el:           # the rest evenly: into the largest gap

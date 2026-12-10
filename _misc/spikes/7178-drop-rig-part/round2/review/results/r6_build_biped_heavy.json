@@ -1,0 +1,86 @@
+{
+ "case": [
+  "build",
+  "biped_heavy"
+ ],
+ "builds": [
+  {
+   "perp_dir_world": [
+    0.007,
+    0.997,
+    -0.079
+   ],
+   "perp_mm": 165.0,
+   "backward_component": 0.997,
+   "rest_elbow_off_line_mm": 8.92,
+   "side": "L",
+   "view": "front",
+   "bends": 0
+  },
+  {
+   "perp_dir_world": [
+    0.01,
+    0.992,
+    -0.122
+   ],
+   "perp_mm": 158.3,
+   "backward_component": 0.992,
+   "rest_elbow_off_line_mm": 7.68,
+   "side": "L",
+   "view": "top",
+   "bends": 0
+  },
+  {
+   "perp_dir_world": [
+    0.011,
+    0.997,
+    -0.073
+   ],
+   "perp_mm": 159.0,
+   "backward_component": 0.997,
+   "rest_elbow_off_line_mm": 9.45,
+   "side": "L",
+   "view": "turn30",
+   "bends": 0
+  },
+  {
+   "perp_dir_world": [
+    -0.007,
+    0.997,
+    -0.079
+   ],
+   "perp_mm": 165.0,
+   "backward_component": 0.997,
+   "rest_elbow_off_line_mm": 8.92,
+   "side": "R",
+   "view": "front",
+   "bends": 0
+  },
+  {
+   "perp_dir_world": [
+    -0.01,
+    0.992,
+    -0.122
+   ],
+   "perp_mm": 158.3,
+   "backward_component": 0.992,
+   "rest_elbow_off_line_mm": 7.7,
+   "side": "R",
+   "view": "top",
+   "bends": 0
+  },
+  {
+   "perp_dir_world": [
+    -0.011,
+    0.997,
+    -0.073
+   ],
+   "perp_mm": 159.0,
+   "backward_component": 0.997,
+   "rest_elbow_off_line_mm": 9.45,
+   "side": "R",
+   "view": "turn30",
+   "bends": 0
+  }
+ ]
+}

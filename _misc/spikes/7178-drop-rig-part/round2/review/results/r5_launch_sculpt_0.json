@@ -1,0 +1,44 @@
+{
+ "subject": "sculpt",
+ "with_rig": "0",
+ "replaced": {
+  "timer": 1,
+  "gpu": 2
+ },
+ "setup_returned": null,
+ "scene_objects": [
+  "Camera",
+  "Mirrored skin modifier mesh.001__0.001",
+  "Mirrored skin modifier mesh__0.001"
+ ],
+ "part_in_data": true,
+ "part_users_collection": 0,
+ "part_in_scene": false,
+ "part_is_asset": true,
+ "part_fake_user": true,
+ "active": "Mirrored skin modifier mesh__0.001",
+ "shelf_shown": true,
+ "sidebar_shown": true,
+ "max_radius": 0.2,
+ "libraries": [
+  [
+   "User Library",
+   "Assets"
+  ],
+  [
+   "Rig Parts",
+   "assets"
+  ]
+ ],
+ "operators": [
+  true,
+  true,
+  true
+ ],
+ "shelf_class": true,
+ "log_tail": [
+  "part objects linked into the scene (must be empty): []",
+  "could not open the Rig tab: bpy_struct: attribute \"active_panel_category\" from \"Region\" is read-only",
+  "DROP READY subject=sculpt backend=(headless, not queried)"
+ ]
+}

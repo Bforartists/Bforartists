@@ -1,0 +1,26 @@
+{
+ "raised": "forced error in the bind step",
+ "mode": "OBJECT",
+ "bones_added": [
+  "DEF-forearm.R",
+  "DEF-forearm.twist.R",
+  "DEF-hand.R",
+  "DEF-upper_arm.R",
+  "DEF-upper_arm.twist.R",
+  "fk_forearm.R",
+  "fk_hand.R",
+  "fk_upper_arm.R",
+  "ik_arm_pole.R",
+  "ik_forearm.R",
+  "ik_hand.R",
+  "ik_hand_m.R",
+  "ik_upper_arm.R"
+ ],
+ "collections_added": [
+  "Arm.R"
+ ],
+ "groups_added": [],
+ "description_errors": [],
+ "drivers_before": 6,
+ "drivers_after": 9
+}

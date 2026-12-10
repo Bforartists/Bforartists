@@ -16,6 +16,10 @@ The rigging kit stands on one gesture: drag a part from the asset shelf onto the
 
 ![Placement error per view, light biped](pictures/placement_error_light.png)
 
+## 🔁 Round 2
+
+After the first hands-on the gesture was redefined (drag to a glowing target, build on release, no markers). Round 2 is in [`round2/`](round2/README.md): a limb finder under the cursor, a live ghost of the bones, variants on the wheel, a build on release into the socket's armature. It works end to end on the torso stand with a socket; on A-posed bodies the finder is not usable yet. Its review and numbers are in `round2/FINDINGS.md` and `round2/review/REVIEW.md`.
+
 ## 🔧 Where to read
 
 | file | what |

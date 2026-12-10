@@ -1,0 +1,46 @@
+{
+ "program": "5.4.0 Alpha",
+ "file": "socket_arm.blend",
+ "texts": 0,
+ "objects": [
+  "Arm",
+  "BIPED Light"
+ ],
+ "armatures": [
+  {
+   "name": "Arm",
+   "version": 1,
+   "parts": [
+    [
+     "Spine",
+     "spine"
+    ],
+    [
+     "Arm.L",
+     "arm"
+    ],
+    [
+     "Arm.R",
+     "arm"
+    ]
+   ],
+   "bones": 30,
+   "ids": 22,
+   "ids_unique": true,
+   "controls": 13,
+   "controls_with_known_part": 13,
+   "sockets": [
+    [
+     "spine_3",
+     "limb_root"
+    ],
+    [
+     "DEF-hand.R",
+     "digit_root"
+    ]
+   ],
+   "constraints": 21,
+   "drivers": 9
+  }
+ ]
+}

@@ -1,0 +1,86 @@
+{
+ "case": [
+  "build",
+  "body_male_stylized"
+ ],
+ "builds": [
+  {
+   "perp_dir_world": [
+    0.527,
+    0.826,
+    0.2
+   ],
+   "perp_mm": 132.1,
+   "backward_component": 0.826,
+   "rest_elbow_off_line_mm": 43.78,
+   "side": "L",
+   "view": "front",
+   "bends": 1
+  },
+  {
+   "perp_dir_world": [
+    0.674,
+    -0.021,
+    0.739
+   ],
+   "perp_mm": 32.1,
+   "backward_component": -0.021,
+   "rest_elbow_off_line_mm": 21.13,
+   "side": "L",
+   "view": "top",
+   "bends": 1
+  },
+  {
+   "perp_dir_world": [
+    0.794,
+    0.526,
+    0.304
+   ],
+   "perp_mm": 32.6,
+   "backward_component": 0.526,
+   "rest_elbow_off_line_mm": 31.96,
+   "side": "L",
+   "view": "turn30",
+   "bends": 1
+  },
+  {
+   "perp_dir_world": [
+    -0.527,
+    0.826,
+    0.2
+   ],
+   "perp_mm": 132.1,
+   "backward_component": 0.826,
+   "rest_elbow_off_line_mm": 43.78,
+   "side": "R",
+   "view": "front",
+   "bends": 1
+  },
+  {
+   "perp_dir_world": [
+    -0.674,
+    -0.021,
+    0.739
+   ],
+   "perp_mm": 32.1,
+   "backward_component": -0.021,
+   "rest_elbow_off_line_mm": 21.13,
+   "side": "R",
+   "view": "top",
+   "bends": 1
+  },
+  {
+   "perp_dir_world": [
+    -0.783,
+    0.546,
+    0.299
+   ],
+   "perp_mm": 36.6,
+   "backward_component": 0.546,
+   "rest_elbow_off_line_mm": 32.84,
+   "side": "R",
+   "view": "turn30",
+   "bends": 1
+  }
+ ]
+}

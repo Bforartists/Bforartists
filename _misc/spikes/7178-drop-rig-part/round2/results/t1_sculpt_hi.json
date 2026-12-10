@@ -1,0 +1,1365 @@
+{
+ "subject": "sculpt_hi",
+ "vertices": 198122,
+ "drops": 48,
+ "found": 33,
+ "missed": [
+  "no limb found (tube 0 cm)",
+  "no limb found (tube 0 cm)",
+  "too thick for a limb (48 cm along the ray)",
+  "too thick for a limb (81 cm along the ray)",
+  "no limb found (tube 16 cm)"
+ ],
+ "root_clusters": [
+  {
+   "n": 16,
+   "at": [
+    0.763,
+    -2.26,
+    0.049
+   ]
+  },
+  {
+   "n": 6,
+   "at": [
+    0.764,
+    -1.923,
+    0.028
+   ]
+  },
+  {
+   "n": 5,
+   "at": [
+    0.607,
+    -1.713,
+    -0.05
+   ]
+  },
+  {
+   "n": 4,
+   "at": [
+    0.467,
+    -1.347,
+    0.134
+   ]
+  }
+ ],
+ "root_in_main_cluster": 16,
+ "root_end_kinds": {
+  "body": 18,
+  "thicker end": 15
+ },
+ "points_inside": [
+  716,
+  716
+ ],
+ "joints_inside": [
+  132,
+  132
+ ],
+ "with_bend": 24,
+ "ms": {
+  "n": 48,
+  "median": 10.603750000882428,
+  "max": 49.414399996749125,
+  "min": 1.9232000049669296,
+  "mean": 15.96837708378492
+ },
+ "casts": {
+  "n": 48,
+  "median": 1514.5,
+  "max": 7896,
+  "min": 226,
+  "mean": 2367.8125
+ },
+ "ms_over_20": 12,
+ "rows": [
+  {
+   "view": "front",
+   "persp": false,
+   "t": 0.15,
+   "ok": false,
+   "reason": "no limb found (tube 0 cm)",
+   "ms": 49.414399996749125,
+   "casts": 2206,
+   "snapped": null
+  },
+  {
+   "view": "front",
+   "persp": false,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 1.9232000049669296,
+   "casts": 226,
+   "snapped": null,
+   "root": [
+    0.7627453207969666,
+    -2.2600135803222656,
+    0.04919901490211487
+   ],
+   "tip": [
+    0.7487933039665222,
+    -2.4092259407043457,
+    0.17918550968170166
+   ],
+   "root_end": "thicker end",
+   "length": 0.20804777304249467,
+   "bends": [],
+   "points_inside": [
+    7,
+    7
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "front",
+   "persp": false,
+   "t": 0.5,
+   "ok": true,
+   "reason": "",
+   "ms": 16.847899998538196,
+   "casts": 3037,
+   "snapped": 2.0,
+   "root": [
+    0.653810977935791,
+    -2.155026435852051,
+    -0.0028207600116729736
+   ],
+   "tip": [
+    0.5802229642868042,
+    -2.301593780517578,
+    0.16192114353179932
+   ],
+   "root_end": "thicker end",
+   "length": 0.2559369092569347,
+   "bends": [
+    35.81961570581123
+   ],
+   "points_inside": [
+    21,
+    21
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "back",
+   "persp": false,
+   "t": 0.15,
+   "ok": false,
+   "reason": "no limb found (tube 0 cm)",
+   "ms": 24.070300001767464,
+   "casts": 2871,
+   "snapped": null
+  },
+  {
+   "view": "back",
+   "persp": false,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 11.353099995176308,
+   "casts": 1655,
+   "snapped": 2.0,
+   "root": [
+    0.7644401788711548,
+    -1.9228770732879639,
+    0.028282254934310913
+   ],
+   "tip": [
+    0.823131799697876,
+    -1.9977710247039795,
+    0.28187504410743713
+   ],
+   "root_end": "thicker end",
+   "length": 0.4526506012284949,
+   "bends": [
+    134.53662664795067
+   ],
+   "points_inside": [
+    14,
+    14
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "back",
+   "persp": false,
+   "t": 0.5,
+   "ok": false,
+   "reason": "too thick for a limb (48 cm along the ray)",
+   "ms": 10.493599998881109,
+   "casts": 1283,
+   "snapped": null
+  },
+  {
+   "view": "low_front_up",
+   "persp": false,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 26.857000004383735,
+   "casts": 4690,
+   "snapped": 2.0,
+   "root": [
+    0.7341960668563843,
+    -2.0976459980010986,
+    0.01617652177810669
+   ],
+   "tip": [
+    0.5814064741134644,
+    -2.3097305297851562,
+    0.16223084926605225
+   ],
+   "root_end": "thicker end",
+   "length": 0.3815656397089058,
+   "bends": [
+    56.45552622629277
+   ],
+   "points_inside": [
+    32,
+    32
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "low_front_up",
+   "persp": false,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 2.481799994711764,
+   "casts": 292,
+   "snapped": null,
+   "root": [
+    0.7497255802154541,
+    -1.9514704942703247,
+    -0.006703764200210571
+   ],
+   "tip": [
+    0.8830840587615967,
+    -2.3124303817749023,
+    0.16438919305801392
+   ],
+   "root_end": "body",
+   "length": 0.49808280761796364,
+   "bends": [
+    62.231403980927766
+   ],
+   "points_inside": [
+    10,
+    10
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "low_front_up",
+   "persp": false,
+   "t": 0.5,
+   "ok": false,
+   "reason": "too thick for a limb (81 cm along the ray)",
+   "ms": 6.566199997905642,
+   "casts": 968,
+   "snapped": null
+  },
+  {
+   "view": "top",
+   "persp": false,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 8.603600013884716,
+   "casts": 1465,
+   "snapped": null,
+   "root": [
+    0.6533122062683105,
+    -2.205970287322998,
+    -0.004485726356506348
+   ],
+   "tip": [
+    0.5637187361717224,
+    -2.307054281234741,
+    0.14061492681503296
+   ],
+   "root_end": "body",
+   "length": 0.21061947309800105,
+   "bends": [],
+   "points_inside": [
+    21,
+    21
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "top",
+   "persp": false,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 9.3466999969678,
+   "casts": 1333,
+   "snapped": null,
+   "root": [
+    0.46698975563049316,
+    -1.3474647998809814,
+    0.134406179189682
+   ],
+   "tip": [
+    0.48881542682647705,
+    -2.199582099914551,
+    0.09938013553619385
+   ],
+   "root_end": "body",
+   "length": 1.256753654524475,
+   "bends": [
+    64.22278661458
+   ],
+   "points_inside": [
+    41,
+    41
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "top",
+   "persp": false,
+   "t": 0.5,
+   "ok": true,
+   "reason": "",
+   "ms": 9.601700003258884,
+   "casts": 1279,
+   "snapped": null,
+   "root": [
+    0.4704510569572449,
+    -1.3555313348770142,
+    0.12932553887367249
+   ],
+   "tip": [
+    0.5859628915786743,
+    -2.306635856628418,
+    0.1351187825202942
+   ],
+   "root_end": "body",
+   "length": 1.1271811020643476,
+   "bends": [
+    20.110561397828132
+   ],
+   "points_inside": [
+    40,
+    40
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "three_q_fl",
+   "persp": false,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 3.2744000054663047,
+   "casts": 497,
+   "snapped": null,
+   "root": [
+    0.6503599286079407,
+    -2.209348678588867,
+    0.0055183470249176025
+   ],
+   "tip": [
+    0.5921647548675537,
+    -2.300687313079834,
+    0.16132119297981262
+   ],
+   "root_end": "thicker end",
+   "length": 0.19527714406931876,
+   "bends": [],
+   "points_inside": [
+    13,
+    13
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "three_q_fl",
+   "persp": false,
+   "t": 0.3,
+   "ok": false,
+   "reason": "no limb found (tube 16 cm)",
+   "ms": 23.916199992527254,
+   "casts": 4739,
+   "snapped": null
+  },
+  {
+   "view": "three_q_fl",
+   "persp": false,
+   "t": 0.5,
+   "ok": false,
+   "reason": "too long for a limb (184 cm: the line ran on into the body)",
+   "ms": 48.55370000586845,
+   "casts": 6710,
+   "snapped": null
+  },
+  {
+   "view": "three_q_fr",
+   "persp": false,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 4.9377000104868785,
+   "casts": 740,
+   "snapped": null,
+   "root": [
+    0.7332687377929688,
+    -2.1378607749938965,
+    0.009822368621826172
+   ],
+   "tip": [
+    0.7414202690124512,
+    -2.4252266883850098,
+    0.1716231107711792
+   ],
+   "root_end": "body",
+   "length": 0.3593127347134453,
+   "bends": [
+    29.48990523213658
+   ],
+   "points_inside": [
+    23,
+    23
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "three_q_fr",
+   "persp": false,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 3.2810999982757494,
+   "casts": 410,
+   "snapped": null,
+   "root": [
+    0.7994556427001953,
+    -1.9904770851135254,
+    0.025877296924591064
+   ],
+   "tip": [
+    0.8180510997772217,
+    -1.9932610988616943,
+    0.27031949162483215
+   ],
+   "root_end": "body",
+   "length": 0.35266467249878164,
+   "bends": [
+    72.96446569552336
+   ],
+   "points_inside": [
+    8,
+    8
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "three_q_fr",
+   "persp": false,
+   "t": 0.5,
+   "ok": true,
+   "reason": "",
+   "ms": 15.90139999461826,
+   "casts": 2043,
+   "snapped": 7.000000000000001,
+   "root": [
+    0.6066240668296814,
+    -1.7127618789672852,
+    -0.050317734479904175
+   ],
+   "tip": [
+    0.5100416541099548,
+    -2.1950650215148926,
+    0.06870409846305847
+   ],
+   "root_end": "thicker end",
+   "length": 0.5838516835755057,
+   "bends": [
+    21.88466034605663
+   ],
+   "points_inside": [
+    9,
+    9
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "deg60_arm",
+   "persp": false,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 5.812200004584156,
+   "casts": 893,
+   "snapped": null,
+   "root": [
+    0.7204416990280151,
+    -2.127072811126709,
+    -0.0033653080463409424
+   ],
+   "tip": [
+    0.7438598275184631,
+    -2.426218032836914,
+    0.17024078965187073
+   ],
+   "root_end": "body",
+   "length": 0.3799376409208416,
+   "bends": [
+    28.687620966943125
+   ],
+   "points_inside": [
+    29,
+    29
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "deg60_arm",
+   "persp": false,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 6.790100000216626,
+   "casts": 861,
+   "snapped": null,
+   "root": [
+    0.666435956954956,
+    -1.8065862655639648,
+    -0.03647121787071228
+   ],
+   "tip": [
+    0.5858397483825684,
+    -2.3158798217773438,
+    0.16507917642593384
+   ],
+   "root_end": "body",
+   "length": 0.808395160702332,
+   "bends": [
+    92.57343336863138
+   ],
+   "points_inside": [
+    26,
+    26
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "deg60_arm",
+   "persp": false,
+   "t": 0.5,
+   "ok": true,
+   "reason": "",
+   "ms": 17.81059999484569,
+   "casts": 2256,
+   "snapped": 4.0,
+   "root": [
+    0.5768011808395386,
+    -1.6338673830032349,
+    -0.022503674030303955
+   ],
+   "tip": [
+    0.5805338621139526,
+    -2.3122472763061523,
+    0.15779653191566467
+   ],
+   "root_end": "body",
+   "length": 0.8230722302987075,
+   "bends": [
+    28.45915967694266
+   ],
+   "points_inside": [
+    15,
+    15
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "left_side",
+   "persp": false,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 6.928600007086061,
+   "casts": 1206,
+   "snapped": null,
+   "root": [
+    0.758986234664917,
+    -2.204576015472412,
+    0.012779802083969116
+   ],
+   "tip": [
+    0.7526304125785828,
+    -2.426378011703491,
+    0.17225566506385803
+   ],
+   "root_end": "body",
+   "length": 0.28667688722982415,
+   "bends": [
+    27.26253273247123
+   ],
+   "points_inside": [
+    30,
+    30
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "left_side",
+   "persp": false,
+   "t": 0.3,
+   "ok": false,
+   "reason": "too long for a limb (237 cm: the line ran on into the body)",
+   "ms": 48.54950000299141,
+   "casts": 7896,
+   "snapped": null
+  },
+  {
+   "view": "left_side",
+   "persp": false,
+   "t": 0.5,
+   "ok": false,
+   "reason": "too long for a limb (219 cm: the line ran on into the body)",
+   "ms": 35.012400010600686,
+   "casts": 5602,
+   "snapped": null
+  },
+  {
+   "view": "front",
+   "persp": true,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 11.864400003105402,
+   "casts": 1960,
+   "snapped": 2.0,
+   "root": [
+    0.6509987711906433,
+    -2.21589994430542,
+    0.005798816680908203
+   ],
+   "tip": [
+    0.5822182893753052,
+    -2.298722267150879,
+    0.159284770488739
+   ],
+   "root_end": "thicker end",
+   "length": 0.19598026549813977,
+   "bends": [],
+   "points_inside": [
+    16,
+    16
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "front",
+   "persp": true,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 10.713900002883747,
+   "casts": 1894,
+   "snapped": 2.0,
+   "root": [
+    0.7656471729278564,
+    -2.2658114433288574,
+    0.04780113697052002
+   ],
+   "tip": [
+    0.7468016743659973,
+    -2.4041504859924316,
+    0.17169657349586487
+   ],
+   "root_end": "thicker end",
+   "length": 0.19528179323108863,
+   "bends": [],
+   "points_inside": [
+    8,
+    8
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "front",
+   "persp": true,
+   "t": 0.5,
+   "ok": true,
+   "reason": "",
+   "ms": 17.824099995777942,
+   "casts": 3624,
+   "snapped": 2.0,
+   "root": [
+    0.6502595543861389,
+    -2.202545642852783,
+    0.005699604749679565
+   ],
+   "tip": [
+    0.5766420364379883,
+    -2.2989912033081055,
+    0.16290372610092163
+   ],
+   "root_end": "thicker end",
+   "length": 0.20881134286334407,
+   "bends": [],
+   "points_inside": [
+    35,
+    35
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "back",
+   "persp": true,
+   "t": 0.15,
+   "ok": false,
+   "reason": "no limb found (tube 0 cm)",
+   "ms": 19.746300007682294,
+   "casts": 2800,
+   "snapped": null
+  },
+  {
+   "view": "back",
+   "persp": true,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 9.380199990118854,
+   "casts": 1356,
+   "snapped": 2.0,
+   "root": [
+    0.7628181576728821,
+    -1.9247534275054932,
+    0.026717036962509155
+   ],
+   "tip": [
+    0.817792534828186,
+    -2.0006933212280273,
+    0.26672032475471497
+   ],
+   "root_end": "thicker end",
+   "length": 0.4248326528000321,
+   "bends": [
+    91.36360879113619
+   ],
+   "points_inside": [
+    14,
+    14
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "back",
+   "persp": true,
+   "t": 0.5,
+   "ok": false,
+   "reason": "too thick for a limb (56 cm along the ray)",
+   "ms": 6.262499999138527,
+   "casts": 704,
+   "snapped": null
+  },
+  {
+   "view": "low_front_up",
+   "persp": true,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 24.843400009558536,
+   "casts": 4626,
+   "snapped": 2.0,
+   "root": [
+    0.7070074081420898,
+    -2.148994207382202,
+    -0.00866970419883728
+   ],
+   "tip": [
+    0.5810399055480957,
+    -2.3107025623321533,
+    0.16522470116615295
+   ],
+   "root_end": "thicker end",
+   "length": 0.32424735666066956,
+   "bends": [
+    40.09949761710585
+   ],
+   "points_inside": [
+    30,
+    30
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "low_front_up",
+   "persp": true,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 11.158199995406903,
+   "casts": 1465,
+   "snapped": 2.0,
+   "root": [
+    0.7456648349761963,
+    -2.133059024810791,
+    0.015151172876358032
+   ],
+   "tip": [
+    0.7488826513290405,
+    -2.419769287109375,
+    0.17598497867584229
+   ],
+   "root_end": "thicker end",
+   "length": 0.3540991338744103,
+   "bends": [
+    31.04651558926624
+   ],
+   "points_inside": [
+    14,
+    14
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "low_front_up",
+   "persp": true,
+   "t": 0.5,
+   "ok": false,
+   "reason": "too thick for a limb (81 cm along the ray)",
+   "ms": 5.87969999469351,
+   "casts": 837,
+   "snapped": null
+  },
+  {
+   "view": "top",
+   "persp": true,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 8.476699993479997,
+   "casts": 1564,
+   "snapped": null,
+   "root": [
+    0.6521350145339966,
+    -2.2115490436553955,
+    -0.0010938942432403564
+   ],
+   "tip": [
+    0.5697587728500366,
+    -2.314944267272949,
+    0.14657056331634521
+   ],
+   "root_end": "body",
+   "length": 0.20729114514011673,
+   "bends": [],
+   "points_inside": [
+    25,
+    25
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "top",
+   "persp": true,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 9.54309999360703,
+   "casts": 1316,
+   "snapped": null,
+   "root": [
+    0.4860681891441345,
+    -1.3995213508605957,
+    0.108193039894104
+   ],
+   "tip": [
+    0.4884395897388458,
+    -2.20184326171875,
+    0.10385766625404358
+   ],
+   "root_end": "body",
+   "length": 1.2184279847088701,
+   "bends": [
+    71.23046508036471
+   ],
+   "points_inside": [
+    39,
+    39
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "top",
+   "persp": true,
+   "t": 0.5,
+   "ok": true,
+   "reason": "",
+   "ms": 8.401200000662357,
+   "casts": 1271,
+   "snapped": null,
+   "root": [
+    0.47887614369392395,
+    -1.3794052600860596,
+    0.11567878723144531
+   ],
+   "tip": [
+    0.5869245529174805,
+    -2.3065264225006104,
+    0.13311457633972168
+   ],
+   "root_end": "body",
+   "length": 1.0965629487598054,
+   "bends": [
+    20.088957509483382
+   ],
+   "points_inside": [
+    39,
+    39
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "three_q_fl",
+   "persp": true,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 3.1621000089216977,
+   "casts": 499,
+   "snapped": null,
+   "root": [
+    0.6542637348175049,
+    -2.200331926345825,
+    -0.0036781728267669678
+   ],
+   "tip": [
+    0.594854474067688,
+    -2.299116373062134,
+    0.1595514416694641
+   ],
+   "root_end": "thicker end",
+   "length": 0.20608737488991738,
+   "bends": [],
+   "points_inside": [
+    13,
+    13
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "three_q_fl",
+   "persp": true,
+   "t": 0.3,
+   "ok": false,
+   "reason": "no limb found (tube 16 cm)",
+   "ms": 21.156500006327406,
+   "casts": 4419,
+   "snapped": null
+  },
+  {
+   "view": "three_q_fl",
+   "persp": true,
+   "t": 0.5,
+   "ok": false,
+   "reason": "too long for a limb (200 cm: the line ran on into the body)",
+   "ms": 47.70490000373684,
+   "casts": 7121,
+   "snapped": null
+  },
+  {
+   "view": "three_q_fr",
+   "persp": true,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 4.829599987715483,
+   "casts": 733,
+   "snapped": null,
+   "root": [
+    0.7280681133270264,
+    -2.1320576667785645,
+    0.008394956588745117
+   ],
+   "tip": [
+    0.7407262325286865,
+    -2.4178197383880615,
+    0.16532167792320251
+   ],
+   "root_end": "body",
+   "length": 0.3622911767059707,
+   "bends": [
+    30.858733198415077
+   ],
+   "points_inside": [
+    22,
+    22
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "three_q_fr",
+   "persp": true,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 13.475599989760667,
+   "casts": 1866,
+   "snapped": 2.0,
+   "root": [
+    0.7947032451629639,
+    -1.9599664211273193,
+    0.03887513279914856
+   ],
+   "tip": [
+    0.8177179098129272,
+    -2.009451389312744,
+    0.26018857955932617
+   ],
+   "root_end": "thicker end",
+   "length": 0.35323018707084797,
+   "bends": [
+    85.93882666550195
+   ],
+   "points_inside": [
+    10,
+    10
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "three_q_fr",
+   "persp": true,
+   "t": 0.5,
+   "ok": true,
+   "reason": "",
+   "ms": 13.011799994274043,
+   "casts": 2176,
+   "snapped": 7.000000000000001,
+   "root": [
+    0.7501969933509827,
+    -1.9227174520492554,
+    0.05378046631813049
+   ],
+   "tip": [
+    0.8181008100509644,
+    -2.0114047527313232,
+    0.268616646528244
+   ],
+   "root_end": "thicker end",
+   "length": 0.28370742708799657,
+   "bends": [
+    47.85533451400623
+   ],
+   "points_inside": [
+    14,
+    14
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "deg60_arm",
+   "persp": true,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 5.569100001594052,
+   "casts": 913,
+   "snapped": null,
+   "root": [
+    0.7579416632652283,
+    -2.1895899772644043,
+    0.010460764169692993
+   ],
+   "tip": [
+    0.7430238723754883,
+    -2.4315223693847656,
+    0.17049133777618408
+   ],
+   "root_end": "body",
+   "length": 0.30455597711057797,
+   "bends": [
+    26.646622131612624
+   ],
+   "points_inside": [
+    27,
+    27
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "deg60_arm",
+   "persp": true,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 7.057199996779673,
+   "casts": 900,
+   "snapped": null,
+   "root": [
+    0.6396359205245972,
+    -1.751465082168579,
+    -0.030808329582214355
+   ],
+   "tip": [
+    0.5857369899749756,
+    -2.3095319271087646,
+    0.1604662835597992
+   ],
+   "root_end": "body",
+   "length": 0.8626813832293263,
+   "bends": [
+    112.96057132406813
+   ],
+   "points_inside": [
+    30,
+    30
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "deg60_arm",
+   "persp": true,
+   "t": 0.5,
+   "ok": true,
+   "reason": "",
+   "ms": 17.683300000499003,
+   "casts": 2300,
+   "snapped": 2.0,
+   "root": [
+    0.6022427082061768,
+    -1.6537635326385498,
+    -0.01653936505317688
+   ],
+   "tip": [
+    0.5870362520217896,
+    -2.293008804321289,
+    0.13449105620384216
+   ],
+   "root_end": "body",
+   "length": 0.7728788875593292,
+   "bends": [
+    25.449464139933223
+   ],
+   "points_inside": [
+    14,
+    14
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "left_side",
+   "persp": true,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 5.958600013400428,
+   "casts": 1082,
+   "snapped": null,
+   "root": [
+    0.8492746353149414,
+    -2.1635351181030273,
+    0.06399714946746826
+   ],
+   "tip": [
+    0.8818504810333252,
+    -2.343907356262207,
+    0.17896369099617004
+   ],
+   "root_end": "body",
+   "length": 0.2224952460921155,
+   "bends": [],
+   "points_inside": [
+    27,
+    27
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "left_side",
+   "persp": true,
+   "t": 0.3,
+   "ok": false,
+   "reason": "too long for a limb (238 cm: the line ran on into the body)",
+   "ms": 45.78840000613127,
+   "casts": 7405,
+   "snapped": null
+  },
+  {
+   "view": "left_side",
+   "persp": true,
+   "t": 0.5,
+   "ok": false,
+   "reason": "too long for a limb (218 cm: the line ran on into the body)",
+   "ms": 38.66389999166131,
+   "casts": 5666,
+   "snapped": null
+  }
+ ]
+}

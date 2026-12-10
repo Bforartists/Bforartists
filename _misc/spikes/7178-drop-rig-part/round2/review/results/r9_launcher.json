@@ -1,0 +1,160 @@
+﻿{
+    "parser_errors":  0,
+    "files_before":  114,
+    "files_after":  114,
+    "runs":  [
+                 {
+                     "backend":  "opengl",
+                     "subject":  "light",
+                     "withrig":  false,
+                     "ok":  true,
+                     "has_backend":  true,
+                     "has_subject":  true,
+                     "rig_flag":  false,
+                     "uses_torso":  false,
+                     "out":  "DRY RUN would start: <bforartists> --factory-startup --gpu-backend opengl -p 80 60 1500 900 \u003cwork\u003e\\session\\light_opengl_20261210_172250.blend --python \u003cwork\u003e\\code\\launch_user.py -- light 0 \u003cwork\u003e\\logs\r\nworking copy: \u003cwork\u003e\\session\\light_opengl_20261210_172250.blend\r\nsettings folder: \u003cwork\u003e\\userres_user_opengl"
+                 },
+                 {
+                     "backend":  "opengl",
+                     "subject":  "light",
+                     "withrig":  true,
+                     "ok":  true,
+                     "has_backend":  true,
+                     "has_subject":  true,
+                     "rig_flag":  true,
+                     "uses_torso":  false,
+                     "out":  "DRY RUN would start: <bforartists> --factory-startup --gpu-backend opengl -p 80 60 1500 900 \u003cwork\u003e\\session\\light_opengl_20261210_172250.blend --python \u003cwork\u003e\\code\\launch_user.py -- light 1 \u003cwork\u003e\\logs\r\nworking copy: \u003cwork\u003e\\session\\light_opengl_20261210_172250.blend\r\nsettings folder: \u003cwork\u003e\\userres_user_opengl"
+                 },
+                 {
+                     "backend":  "opengl",
+                     "subject":  "heavy",
+                     "withrig":  false,
+                     "ok":  true,
+                     "has_backend":  true,
+                     "has_subject":  true,
+                     "rig_flag":  false,
+                     "uses_torso":  false,
+                     "out":  "DRY RUN would start: <bforartists> --factory-startup --gpu-backend opengl -p 80 60 1500 900 \u003cwork\u003e\\session\\heavy_opengl_20261210_172250.blend --python \u003cwork\u003e\\code\\launch_user.py -- heavy 0 \u003cwork\u003e\\logs\r\nworking copy: \u003cwork\u003e\\session\\heavy_opengl_20261210_172250.blend\r\nsettings folder: \u003cwork\u003e\\userres_user_opengl"
+                 },
+                 {
+                     "backend":  "opengl",
+                     "subject":  "heavy",
+                     "withrig":  true,
+                     "ok":  false,
+                     "out":  "-WithRig works with -Subject light only (the torso stand is built for the light biped)"
+                 },
+                 {
+                     "backend":  "opengl",
+                     "subject":  "apose",
+                     "withrig":  false,
+                     "ok":  true,
+                     "has_backend":  true,
+                     "has_subject":  true,
+                     "rig_flag":  false,
+                     "uses_torso":  false,
+                     "out":  "DRY RUN would start: <bforartists> --factory-startup --gpu-backend opengl -p 80 60 1500 900 \u003cwork\u003e\\session\\apose_opengl_20261210_172250.blend --python \u003cwork\u003e\\code\\launch_user.py -- apose 0 \u003cwork\u003e\\logs\r\nworking copy: \u003cwork\u003e\\session\\apose_opengl_20261210_172250.blend\r\nsettings folder: \u003cwork\u003e\\userres_user_opengl"
+                 },
+                 {
+                     "backend":  "opengl",
+                     "subject":  "apose",
+                     "withrig":  true,
+                     "ok":  false,
+                     "out":  "-WithRig works with -Subject light only (the torso stand is built for the light biped)"
+                 },
+                 {
+                     "backend":  "opengl",
+                     "subject":  "sculpt",
+                     "withrig":  false,
+                     "ok":  true,
+                     "has_backend":  true,
+                     "has_subject":  true,
+                     "rig_flag":  false,
+                     "uses_torso":  false,
+                     "out":  "DRY RUN would start: <bforartists> --factory-startup --gpu-backend opengl -p 80 60 1500 900 \u003cwork\u003e\\session\\sculpt_opengl_20261210_172250.blend --python \u003cwork\u003e\\code\\launch_user.py -- sculpt 0 \u003cwork\u003e\\logs\r\nworking copy: \u003cwork\u003e\\session\\sculpt_opengl_20261210_172250.blend\r\nsettings folder: \u003cwork\u003e\\userres_user_opengl"
+                 },
+                 {
+                     "backend":  "opengl",
+                     "subject":  "sculpt",
+                     "withrig":  true,
+                     "ok":  false,
+                     "out":  "-WithRig works with -Subject light only (the torso stand is built for the light biped)"
+                 },
+                 {
+                     "backend":  "vulkan",
+                     "subject":  "light",
+                     "withrig":  false,
+                     "ok":  true,
+                     "has_backend":  true,
+                     "has_subject":  true,
+                     "rig_flag":  false,
+                     "uses_torso":  false,
+                     "out":  "DRY RUN would start: <bforartists> --factory-startup --gpu-backend vulkan -p 80 60 1500 900 \u003cwork\u003e\\session\\light_vulkan_20261210_172250.blend --python \u003cwork\u003e\\code\\launch_user.py -- light 0 \u003cwork\u003e\\logs\r\nworking copy: \u003cwork\u003e\\session\\light_vulkan_20261210_172250.blend\r\nsettings folder: \u003cwork\u003e\\userres_user_vulkan"
+                 },
+                 {
+                     "backend":  "vulkan",
+                     "subject":  "light",
+                     "withrig":  true,
+                     "ok":  true,
+                     "has_backend":  true,
+                     "has_subject":  true,
+                     "rig_flag":  true,
+                     "uses_torso":  false,
+                     "out":  "DRY RUN would start: <bforartists> --factory-startup --gpu-backend vulkan -p 80 60 1500 900 \u003cwork\u003e\\session\\light_vulkan_20261210_172250.blend --python \u003cwork\u003e\\code\\launch_user.py -- light 1 \u003cwork\u003e\\logs\r\nworking copy: \u003cwork\u003e\\session\\light_vulkan_20261210_172250.blend\r\nsettings folder: \u003cwork\u003e\\userres_user_vulkan"
+                 },
+                 {
+                     "backend":  "vulkan",
+                     "subject":  "heavy",
+                     "withrig":  false,
+                     "ok":  true,
+                     "has_backend":  true,
+                     "has_subject":  true,
+                     "rig_flag":  false,
+                     "uses_torso":  false,
+                     "out":  "DRY RUN would start: <bforartists> --factory-startup --gpu-backend vulkan -p 80 60 1500 900 \u003cwork\u003e\\session\\heavy_vulkan_20261210_172250.blend --python \u003cwork\u003e\\code\\launch_user.py -- heavy 0 \u003cwork\u003e\\logs\r\nworking copy: \u003cwork\u003e\\session\\heavy_vulkan_20261210_172250.blend\r\nsettings folder: \u003cwork\u003e\\userres_user_vulkan"
+                 },
+                 {
+                     "backend":  "vulkan",
+                     "subject":  "heavy",
+                     "withrig":  true,
+                     "ok":  false,
+                     "out":  "-WithRig works with -Subject light only (the torso stand is built for the light biped)"
+                 },
+                 {
+                     "backend":  "vulkan",
+                     "subject":  "apose",
+                     "withrig":  false,
+                     "ok":  true,
+                     "has_backend":  true,
+                     "has_subject":  true,
+                     "rig_flag":  false,
+                     "uses_torso":  false,
+                     "out":  "DRY RUN would start: <bforartists> --factory-startup --gpu-backend vulkan -p 80 60 1500 900 \u003cwork\u003e\\session\\apose_vulkan_20261210_172250.blend --python \u003cwork\u003e\\code\\launch_user.py -- apose 0 \u003cwork\u003e\\logs\r\nworking copy: \u003cwork\u003e\\session\\apose_vulkan_20261210_172250.blend\r\nsettings folder: \u003cwork\u003e\\userres_user_vulkan"
+                 },
+                 {
+                     "backend":  "vulkan",
+                     "subject":  "apose",
+                     "withrig":  true,
+                     "ok":  false,
+                     "out":  "-WithRig works with -Subject light only (the torso stand is built for the light biped)"
+                 },
+                 {
+                     "backend":  "vulkan",
+                     "subject":  "sculpt",
+                     "withrig":  false,
+                     "ok":  true,
+                     "has_backend":  true,
+                     "has_subject":  true,
+                     "rig_flag":  false,
+                     "uses_torso":  false,
+                     "out":  "DRY RUN would start: <bforartists> --factory-startup --gpu-backend vulkan -p 80 60 1500 900 \u003cwork\u003e\\session\\sculpt_vulkan_20261210_172250.blend --python \u003cwork\u003e\\code\\launch_user.py -- sculpt 0 \u003cwork\u003e\\logs\r\nworking copy: \u003cwork\u003e\\session\\sculpt_vulkan_20261210_172250.blend\r\nsettings folder: \u003cwork\u003e\\userres_user_vulkan"
+                 },
+                 {
+                     "backend":  "vulkan",
+                     "subject":  "sculpt",
+                     "withrig":  true,
+                     "ok":  false,
+                     "out":  "-WithRig works with -Subject light only (the torso stand is built for the light biped)"
+                 }
+             ],
+    "bad_backend":  "refused: Cannot validate argument on parameter \u0027Backend\u0027. The argument \"metal\" does not belong to the set \"opengl,vulkan\" specifi"
+}

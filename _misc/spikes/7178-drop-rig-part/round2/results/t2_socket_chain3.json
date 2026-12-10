@@ -1,0 +1,93 @@
+{
+ "case": "socket",
+ "variant": "chain3",
+ "program": "5.4.0 Alpha",
+ "socket_vs_reference_shoulder_mm": 0.0,
+ "tube_ok": true,
+ "tube_reason": "",
+ "tube_ms": 7.668899997952394,
+ "tube_casts": 1985,
+ "planned_joint_error_mm": {
+  "shoulder": 0.0
+ },
+ "side": "R",
+ "build_ms": 14.180099999066442,
+ "report": {
+  "part": "chain3",
+  "variant": "chain3",
+  "suffix": ".R",
+  "new_armature": false,
+  "fits": [],
+  "bones": [
+   "seg1.R",
+   "seg2.R",
+   "seg3.R",
+   "seg4.R",
+   "hand.R"
+  ],
+  "deform_bones": [
+   "seg1.R",
+   "seg2.R",
+   "seg3.R",
+   "seg4.R",
+   "hand.R"
+  ],
+  "sockets_out": [
+   "hand.R"
+  ],
+  "part_collection": "Chain3.R",
+  "bind": {
+   "mode": "region (new bones only, blended; the rest of the mesh is untouched)",
+   "vertices_changed": 114,
+   "vertices": 666,
+   "region_share": 0.1712,
+   "vertices_without_heat_weights_fixed": 0,
+   "size_ratio": 3.96,
+   "ms": 11.770099998102523
+  },
+  "ms": 14.162099992972799,
+  "armature": "Arm"
+ },
+ "parent_of_root_bones": {
+  "seg1.R": "spine_3"
+ },
+ "bones_inside_mesh": {
+  "seg1.R": true,
+  "seg2.R": true,
+  "seg3.R": true,
+  "seg4.R": true,
+  "hand.R": true
+ },
+ "groups_total": 13,
+ "new_objects": [],
+ "objects_after": [
+  "Arm",
+  "BIPED Light"
+ ],
+ "asset_armature_in_scene": false,
+ "description_check": {
+  "duplicates": 0,
+  "part_found": true,
+  "controls": 5,
+  "deform_resolves": true,
+  "all_ids_unique": true
+ },
+ "sockets_on_rig": {
+  "spine_3": [
+   "limb_root",
+   [
+    -0.19500000774860382,
+    0.07530581951141357,
+    0.004244676325470209
+   ]
+  ],
+  "hand.R": [
+   "digit_root",
+   [
+    0,
+    0,
+    0
+   ]
+  ]
+ }
+}
