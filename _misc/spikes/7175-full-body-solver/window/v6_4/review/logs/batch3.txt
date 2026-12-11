@@ -1,0 +1,20 @@
+exit 0 fin_panel
+exit 0 fin_rv64_tentacle
+exit 0 fin_rv64_steps
+exit 0 fin_ctx_tentacle
+exit 0 fin_ctx_steps
+exit 0 fin_pie_plain
+exit 0 fin_pie_rigify
+exit 0 fin_pie_tentacle
+exit 0 fin_pie63
+P64DONE
+exit 0 var_fin_mixamo
+exit 0 var_fin_cloudrig
+exit 0 var_fin_arp
+exit 0 var_fin_rigcreator
+exit 0 var_fin_tube
+exit 0 var_fin_quadruped
+exit 0 var_fin_wall
+exit 0 var_fin_steps
+VARDONE
+exit 0 deliv_rv64_steps

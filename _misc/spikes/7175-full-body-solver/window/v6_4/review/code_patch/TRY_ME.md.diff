@@ -1,0 +1,32 @@
+--- ../TRY_ME.md	2026-12-11 08:22:15.560030200 -0500
++++ code_patch/TRY_ME.md	2026-12-11 08:35:15.239852300 -0500
+@@ -10,7 +10,7 @@
+ <work>/window/v6_4\launch_user_window.ps1 -Rig plain
+ <work>/window/v6_4\launch_user_window.ps1 -Rig rigify
+ ```
+-Same four with the C++ solver (about 3x faster drag on light rigs; `-Native shadow` = Python answers and C++ runs beside it, differences go to `logs\native_*.log`):
++With the C++ solver, for example these two (add `-Native 1` to any of the four above; about 3x faster drag on light rigs; `-Native shadow` = Python answers and C++ runs beside it, differences go to `logs\native_*.log`):
+ ```
+ <work>/window/v6_4\launch_user_window.ps1 -Rig plain -Native 1
+ <work>/window/v6_4\launch_user_window.ps1 -Launch <work>/window/v6_4\scenes\launch_tentacle_wall.json -Native 1
+@@ -20,9 +20,9 @@
+ 
+ ## What changed since v6.3 (v6.4)
+ 
+-1. **Right-click is a context menu now, not a pie.** Click (press and release, no drag) the right button on a **joint dot** or on the **skin** and a normal drop-down menu opens at the mouse. Its first line is the joint's name (plain text, the joint you clicked, also on the skin). Then, with separators: *Pin location, Pin rotation, Lock stop (bend limit), Lock rotation, Lock joint* | *Key contact here (location), Key contact here (rotation), End contact here* | *Remove contact, Remove all contacts on this joint, Remove all contacts (n)* | *Clear this joint, Clear all*. Same entries, same words, same greying with the reason in brackets, same status line, one undo step each as in the pie. <!-- V64 (item 1) -->
++1. **Right-click is a context menu now, not a pie.** Click (press and release, no drag) the right button on a **joint dot** or on the **skin** and a normal drop-down menu opens at the mouse **when you let go** (not on the press). Its title line is the joint's name (plain text, the joint you clicked, also on the skin; shown once, RV64 finding 2). If the mouse moves more than 3 pixels between press and release, Blender counts it as a drag and orbits instead (the drag threshold of this window's own fresh settings). An entry that is on (a pin or lock that is set) is drawn as a filled, highlighted row. Then, with separators: *Pin location, Pin rotation, Lock stop (bend limit), Lock rotation, Lock joint* | *Key contact here (location), Key contact here (rotation), End contact here* | *Remove contact, Remove all contacts on this joint, Remove all contacts (n)* | *Clear this joint, Clear all*. Same entries, same words, same greying with the reason in brackets, same status line, one undo step each as in the pie. <!-- V64 (item 1) -->
+ 2. **Right-drag no longer triggers anything.** With the context menu the tool takes no right-button press at all: a right press-and-drag is left to Bforartists (orbit, as everywhere else). Only a click opens the menu. Right-click on empty space is not taken either: Bforartists' own right-click answers (in Pose Mode its Pose context menu). <!-- V64 (item 1) -->
+-3. **The setting.** Sidebar > Puppet > **Right-click**: *Context Menu* (default) or *Pie Menu*. With *Pie Menu* the v6.3 pie behaves exactly as in v6.3 (it opens on the press, so a right-drag over a joint or the skin does not orbit; that is the "too triggering" part, now your choice). The hint line in the viewport follows the setting. The setting is per session (back to Context Menu at the next start); for tests, start with the environment variable `PUPPET_RMB=pie` (or `menu`). A native version would put this in Preferences > Keymap (the tool's right-click entry) or in the tool's settings; here it is only a panel setting. <!-- V64 (item 1) -->
++3. **The setting.** Sidebar > Puppet > **Right-click**: *Context Menu* (default) or *Pie Menu*. With *Pie Menu* the v6.3 pie behaves exactly as in v6.3 (it opens on the press, so a right-drag over a joint or the skin does not orbit; that is the "too triggering" part, now your choice). The hint line in the viewport follows the setting; the status bar line follows at your next mouse move in the 3D view (RV64 finding 4). The setting is per session (back to Context Menu at the next start); for tests, start with the environment variable `PUPPET_RMB=pie` (or `menu`). A native version would put this in Preferences > Keymap (the tool's right-click entry) or in the tool's settings; here it is only a panel setting. <!-- V64 (item 1) -->
+ 4. P / O / L / J / U (and X, C, double-click) work as before.
+ 5. **Launcher: `-Native 0|1|shadow`** (see above): the C++ solver switch of the v6.2 native launcher. <!-- V64 (item 2) -->
+ 
+@@ -69,7 +69,7 @@
+ 
+ ## What to tell us
+ 
+-Right-click a joint and the skin: does the menu open where you expect, is the right-drag orbit back, is the menu too long or in the wrong order? Is the Pie Menu setting something you want to keep? <!-- V64 (item 1) -->
++Right-click a joint and the skin: does the menu open where you expect, is the right-drag orbit back, is the menu too long or in the wrong order? Is the Pie Menu setting something you want to keep? <!-- V64 (item 1) --> Please also tell us if a right-click on a joint ever opens **no** menu, the **Pose** context menu, or **two** menus, and if a normal right-click often turns into a small orbit instead (then the 3-pixel drag threshold is too tight for you). The title at the bottom left of the viewport now says v6.4. <!-- RV64 (findings 1, 6) -->
+ 
+ Rotate a bone of a held leg or tentacle in normal mode, with Auto key on: does it stay, and does nothing else move when you let go? Is the "breaks the contact" line clear, and is puppet mode the place you would go to plant it again? <!-- RV62 (finding 1) --> Is the state line clear about what is in the file?
+ 

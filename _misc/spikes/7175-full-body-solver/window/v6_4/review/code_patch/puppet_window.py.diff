@@ -1,0 +1,57 @@
+--- ../code/puppet_window.py	2026-12-11 08:10:08.820020400 -0500
++++ code_patch/puppet_window.py	2026-12-11 08:35:34.305152300 -0500
+@@ -39,7 +39,7 @@
+ import puppet_v60 as V60  # V60 (item 1): contacts, ONE-WAY: the keys of a property on the joint's bone; the write-down happens only after the animator's own puppet action; no handler, no timer, no refresh of the animation
+ import puppet_v60_ik as IKM  # V60 (item 3): the IK methods (rig IK, holder, long chain)
+ 
+-TITLE = "Puppet Pose research prototype (v6.2, your edit wins)"  # V62: version text (was V61w)  # W5, M52, M53, V54, R54
++TITLE = "Puppet Pose research prototype (v6.4, right-click menu)"  # RV64 (finding 6): the status line and the overlay title still said v6.2 in the v6.4 window, so the animator could not tell which build was open;  V62: version text (was V61w)  # W5, M52, M53, V54, R54
+ PINS_KEY = "_puppet_pins_v57"; PINS_KEY_OLD = "_puppet_pins_v56"  # V57 (B1): the pin property now also carries the frame ranges; a file of v5.6 is read from the old key  # R54 (review of v5.4, finding 6): leading underscore, so the pin text no longer shows in Object Properties > Custom Properties. V54: name of the ID property on the armature object that holds the pins and locks (so that Blender's undo snapshots them with the pose)
+ BONES_TICK_S = 0.2  # V54: how often the timer looks at the active tool
+ NOTES_OPEN_MAX = 8  # R55 (item 3): notes longer than this many sidebar lines start folded
+@@ -62,6 +62,13 @@
+ 
+ 
+ def hint_text(context=None): return HINT if rmb_mode(context) == "PIE" else HINT_MENU  # V64 (item 1)
++
++
++def _rmb_changed(self, context):  # RV64 (finding 4): the status line is written once per hover start (C.status_set), so after switching Right-click it kept the old hint; clearing the flag lets the next mouse move write the new one
++    CORE.status_set = False
++    if context.area is not None: context.area.tag_redraw()
++
++
+ SURF_HINT = "Puppet skin drag: PULL by the touched point (Ctrl: rotate the section, Alt: twist only; R = Ctrl)   release = done (one undo step)   Esc / RMB = cancel"  # V57 (A3)
+ DRAG_HINT = "Puppet drag: release = done (one undo step)   Esc / RMB = cancel   P O L J U X C over a joint also work while you hold"  # M51
+ RED = (0.93, 0.18, 0.12, 1.0); BLUE = (0.16, 0.38, 0.95, 1.0); ORANGE = (1.0, 0.55, 0.0, 1.0); YELLOW = (1.0, 0.9, 0.2, 1.0)  # W5
+@@ -1130,7 +1137,7 @@
+     hold_tol_mm: bpy.props.FloatProperty(name="Hold tolerance (mm)", description="Reduced keys keep a held joint within this distance of its plant on every whole and half frame", default=1.0, min=0.05, max=20.0, update=lambda self, c: setattr(CORE.contacts, "hold_tol", self.hold_tol_mm))  # V60 (item 3, M3)
+     contact_method: bpy.props.EnumProperty(name="Contact method (test)", items=[("AUTO", "Automatic", ""), ("KEYS", "In-between keys", ""), ("HOLDER", "IK holder", ""), ("RIG_IK", "Rig IK", "")], default="AUTO", options={'HIDDEN'}, update=lambda self, c: V60.set_force(self.contact_method))  # V59 (item 8): hidden, for the tests: the method is chosen by the tool, never by the animator
+     right_click: bpy.props.EnumProperty(name="Right-click", items=[("MENU", "Context Menu", "Right-click (press and release, no drag) on a joint or on the skin opens a drop-down menu at the mouse. A right press-and-drag is left to Bforartists (orbit)"),
+-                                                                 ("PIE", "Pie Menu", "Right-click on a joint or on the skin opens the pie menu (as in v6.3). Right-drag is taken by the tool's press, so it does not orbit over a joint or the skin")], default=RMB_DEFAULT)  # V64 (item 1): the animator's setting; a native version would put it in Preferences > Keymap (the tool's right-click entry) or in the tool's settings
++                                                                 ("PIE", "Pie Menu", "Right-click on a joint or on the skin opens the pie menu (as in v6.3). Right-drag is taken by the tool's press, so it does not orbit over a joint or the skin")], default=RMB_DEFAULT, update=_rmb_changed)  # RV64 (finding 4): update refreshes the status-line hint;  V64 (item 1): the animator's setting; a native version would put it in Preferences > Keymap (the tool's right-click entry) or in the tool's settings
+     show_overlay: bpy.props.BoolProperty(name="Show overlay", default=True)
+     show_skeleton: bpy.props.BoolProperty(name="Show puppet skeleton", default=True)
+     hide_bones: bpy.props.BoolProperty(name="Hide rig bones while the tool is active", description="While the Puppet Pose tool is the active tool, hide the rig's own bones (and the other armatures) in the 3D view so only the puppet skeleton shows. Another tool gives them back, so the normal controls can be selected and posed. Only acts when Show puppet skeleton is on", default=True)  # V54
+@@ -1611,7 +1618,7 @@
+ 
+ 
+ class PUPPET_OT_pie_action(bpy.types.Operator):  # V61w (item 2)
+-    bl_idname = "puppet.pie_action"; bl_label = "Puppet pie entry"; bl_description = "Act on the joint the pie menu was opened on"; bl_options = {'INTERNAL', 'UNDO'}
++    bl_idname = "puppet.pie_action"; bl_label = "Puppet joint menu entry"; bl_description = "Act on the joint the right-click menu was opened on"; bl_options = {'INTERNAL', 'UNDO'}  # RV64 (finding 3): label and tooltip said "pie" although the default right-click is now the context menu; the label is also the undo step name (Edit > Undo History). idname unchanged: the pie and the menu share this operator
+     what: bpy.props.EnumProperty(items=[(k, PIE_TEXT[k], "") for k in PIE_WHAT], default="PIN_LOC")
+     joint: bpy.props.StringProperty(default="", options={'SKIP_SAVE'})
+ 
+@@ -1650,11 +1657,11 @@
+ # stored at the click (C.pie_joint, shared with the pie). The pie code above is untouched: the Right-click setting picks which of the two operators answers the keymap.
+ # ======================================================================================================================================================
+ def draw_context_menu(layout, C, jn):  # V64 (item 1)
+-    """entries of the context menu for joint jn. Title line (plain label, no icon) is the joint name; the order is pins and locks, contacts (make / end), remove, clear. Texts and greying are those of PUPPET_MT_pie.draw (kept in step by the p64 test that draws both and compares)"""
++    """entries of the context menu for joint jn (RV64 finding 2: the title row, the joint name without icon, is drawn by wm.popup_menu, not here); the order is pins and locks, contacts (make / end), remove, clear. Texts and greying are those of PUPPET_MT_pie.draw (kept in step by the p64 test that draws both and compares)"""
+     if jn is None or not C.ready or jn not in C.R.S.idx: layout.label(text="no joint"); return
+     on, here = pie_state(C, jn); f = bpy.context.scene.frame_current; end_pt = C.R.S.is_end[C.R.S.idx[jn]]
+     allc = [c for c in C.contacts.read() if c["kind"] in ("loc", "rot")]; mine = [c for c in allc if c["jn"] == jn]
+-    layout.label(text=V57.pretty(jn))   # title: the joint name, plain text, no icon
++    # RV64 (finding 2): no label here. wm.popup_menu(title=...) already draws the joint name as the title row plus a separator (create_title_button in interface_region_menu_popup.cc), so a label here showed the name twice
+     def entry(what):   # pins and locks: pressed when on; an end point takes only Pin location (the four others are greyed, as in the pie, RV61 finding 10)
+         col = layout.column(); col.enabled = not (end_pt and what in ("PIN_ROT", "LOCK_JOINT", "LOCK_STOP", "LOCK_ROT"))
+         o = col.operator("puppet.pie_action", text=PIE_TEXT[what], icon=PIE_ICON[what], depress=bool(on[what])); o.what = what; o.joint = jn

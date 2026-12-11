@@ -1,0 +1,278 @@
+{
+ "launch": "<work>/window/v6_4/scenes/launch_tentacle_wall.json",
+ "code": "<work>/window/v6_4/review/run_code",
+ "steps": {
+  "b_joint_drag_50mm": {
+   "joint": "t07",
+   "moved_mm": 49.12,
+   "finish_s": 0.002,
+   "res": "{'fit_ms': 1.6345000003639143, 'keyed_channels': 0, 'updates': 2, 'settled': True, 'n_moves': 10, 'changes_besides_contr"
+  },
+  "c_skin_drag": {
+   "hit": true,
+   "aim": [
+    "t07",
+    "fwd"
+   ],
+   "hit_joint": "t07",
+   "plan_kind": "rot",
+   "drag_joint": "t07",
+   "max_joint_move_mm": 57.6
+  },
+  "d_pie_pin": {
+   "joint": "t12.tip",
+   "pin_set": true,
+   "cleared": true
+  },
+  "e_live_contact": {
+   "joint": "t12.tip",
+   "toggle_on": "t12.tip: PIN location ON",
+   "toggle_off": "t12.tip: location contact ends at frame 12 (now 3-12)",
+   "contacts": [
+    [
+     "loc",
+     3,
+     12,
+     13
+    ],
+    [
+     "loc",
+     15,
+     39,
+     40
+    ]
+   ],
+   "state": "live",
+   "per_frame": [
+    [
+     3,
+     0.0
+    ],
+    [
+     3.25,
+     0.155
+    ],
+    [
+     3.5,
+     0.053
+    ],
+    [
+     3.75,
+     0.084
+    ],
+    [
+     4,
+     0.006
+    ],
+    [
+     4.25,
+     0.008
+    ],
+    [
+     4.5,
+     0.01
+    ],
+    [
+     4.75,
+     0.013
+    ],
+    [
+     5,
+     0.017
+    ],
+    [
+     5.25,
+     0.02
+    ],
+    [
+     5.5,
+     0.005
+    ],
+    [
+     5.75,
+     0.005
+    ],
+    [
+     6,
+     0.006
+    ],
+    [
+     6.25,
+     0.006
+    ],
+    [
+     6.5,
+     0.006
+    ],
+    [
+     6.75,
+     25.755
+    ],
+    [
+     7,
+     26.917
+    ],
+    [
+     7.25,
+     27.94
+    ],
+    [
+     7.5,
+     28.671
+    ],
+    [
+     7.75,
+     56.95
+    ],
+    [
+     8,
+     57.231
+    ],
+    [
+     8.25,
+     28.987
+    ],
+    [
+     8.5,
+     28.037
+    ],
+    [
+     8.75,
+     55.333
+    ],
+    [
+     9,
+     0.007
+    ],
+    [
+     9.25,
+     0.006
+    ],
+    [
+     9.5,
+     0.005
+    ],
+    [
+     9.75,
+     0.005
+    ],
+    [
+     10,
+     0.004
+    ],
+    [
+     10.25,
+     0.003
+    ],
+    [
+     10.5,
+     0.003
+    ],
+    [
+     10.75,
+     0.018
+    ],
+    [
+     11,
+     0.012
+    ],
+    [
+     11.25,
+     0.061
+    ],
+    [
+     11.5,
+     0.03
+    ],
+    [
+     11.75,
+     0.334
+    ],
+    [
+     12,
+     0.258
+    ]
+   ],
+   "frames": 37,
+   "hold_err_mm": 57.231,
+   "worst_frame": 8,
+   "solved": 36,
+   "calls": 38,
+   "ms_per_frame_mean": 102.4,
+   "ms_per_frame_max": 141.4
+  },
+  "f_bake": {
+   "status": "up to date",
+   "bake_info": {
+    "done": true,
+    "cancelled": false,
+    "pct": 100,
+    "slices": 25,
+    "total": 35,
+    "seconds": 7.065081600000212
+   },
+   "ok": "True",
+   "seconds": 7.08,
+   "state": "baked",
+   "state_text": [
+    "baked",
+    "Baked: up to date, but not saved yet: the file on disk does not hold this bake. Saving writes it, so plain Blender plays the holds. Here the puppet keeps solving live from your keys"
+   ],
+   "nothing_needed": false,
+   "layer": {
+    "track": true,
+    "mute": true,
+    "strip": "Puppet Contacts",
+    "action": "PLAIN ARMATURE T12 Puppet Contacts",
+    "keys": 5304,
+    "blend": "COMBINE",
+    "tracks": [
+     "Puppet Contacts"
+    ],
+    "puppet_actions": [
+     [
+      "PLAIN ARMATURE T12 Puppet Contacts",
+      2,
+      true
+     ]
+    ]
+   },
+   "hold_err_baked_mm": 57.231,
+   "worst_frame": 8
+  },
+  "g_remove_bake": {
+   "msg": "bake removed",
+   "layer_track_gone": true,
+   "tracks": [],
+   "blend_before": "COMBINE",
+   "blend_after": "COMBINE",
+   "blend_same": true,
+   "adiff_rows": 0,
+   "rows": [],
+   "state": "live",
+   "puppet_actions": []
+  }
+ },
+ "errors": [],
+ "prepare_s": 0.02,
+ "joints": 13,
+ "frame_start": 1,
+ "pre_existing_contacts": [
+  [
+   "t12.tip",
+   "loc",
+   15,
+   39,
+   40
+  ]
+ ],
+ "picked": {
+  "hips": "t01",
+  "foot_or_tip": "t12.tip",
+  "mid": "t07",
+  "frames": [
+   3,
+   12
+  ]
+ }
+}

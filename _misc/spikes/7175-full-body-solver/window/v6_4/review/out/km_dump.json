@@ -1,0 +1,110 @@
+{
+ "active": "Blender",
+ "default": "Blender",
+ "n_default": 108,
+ "names": [
+  "Blender",
+  "Blender addon",
+  "Blender user"
+ ],
+ "prefs_select_mouse": null,
+ "drag_threshold_mouse": 3,
+ "drag_threshold": 30,
+ "drag_threshold_tablet": 10,
+ "kc_prefs": null,
+ "rmb": [
+  {
+   "kc": "active",
+   "km": "Generic Gizmo Tweak Modal Map",
+   "space": "EMPTY",
+   "region": "WINDOW",
+   "modal": true,
+   "idname": "",
+   "value": "PRESS",
+   "any": true,
+   "shift": -1,
+   "ctrl": -1,
+   "alt": -1,
+   "oskey": -1,
+   "keymod": "NONE",
+   "active": true,
+   "props": {}
+  },
+  {
+   "kc": "default",
+   "km": "Generic Gizmo Tweak Modal Map",
+   "space": "EMPTY",
+   "region": "WINDOW",
+   "modal": true,
+   "idname": "",
+   "value": "PRESS",
+   "any": true,
+   "shift": -1,
+   "ctrl": -1,
+   "alt": -1,
+   "oskey": -1,
+   "keymod": "NONE",
+   "active": true,
+   "props": {}
+  },
+  {
+   "kc": "user",
+   "km": "Generic Gizmo Tweak Modal Map",
+   "space": "EMPTY",
+   "region": "WINDOW",
+   "modal": true,
+   "idname": "",
+   "value": "PRESS",
+   "any": true,
+   "shift": -1,
+   "ctrl": -1,
+   "alt": -1,
+   "oskey": -1,
+   "keymod": "NONE",
+   "active": true,
+   "props": {}
+  },
+  {
+   "kc": "user",
+   "km": "Text",
+   "space": "TEXT_EDITOR",
+   "region": "WINDOW",
+   "modal": false,
+   "idname": "wm.call_panel",
+   "value": "PRESS",
+   "any": false,
+   "shift": 1,
+   "ctrl": 0,
+   "alt": 0,
+   "oskey": 0,
+   "keymod": "NONE",
+   "active": true,
+   "props": {
+    "name": "BFA_PT_FIND_AND_REPLACE",
+    "keep_open": "True",
+    "auto_keymap": "False"
+   }
+  },
+  {
+   "kc": "addon",
+   "km": "Text",
+   "space": "TEXT_EDITOR",
+   "region": "WINDOW",
+   "modal": false,
+   "idname": "wm.call_panel",
+   "value": "PRESS",
+   "any": false,
+   "shift": 1,
+   "ctrl": 0,
+   "alt": 0,
+   "oskey": 0,
+   "keymod": "NONE",
+   "active": true,
+   "props": {
+    "name": "BFA_PT_FIND_AND_REPLACE",
+    "keep_open": "True",
+    "auto_keymap": "False"
+   }
+  }
+ ]
+}

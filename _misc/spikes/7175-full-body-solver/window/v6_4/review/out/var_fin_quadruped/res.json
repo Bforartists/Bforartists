@@ -1,0 +1,264 @@
+{
+ "launch": "<work>/variety/quadruped/review/launch_auto2.json",
+ "code": "<work>/window/v6_4/review/run_code",
+ "steps": {
+  "b_joint_drag_50mm": {
+   "joint": "DEF-thigh.L",
+   "moved_mm": 48.27,
+   "finish_s": 0.006,
+   "res": "{'fit_ms': 4.320400000324298, 'keyed_channels': 0, 'updates': 2, 'settled': True, 'n_moves': 10, 'changes_besides_contro"
+  },
+  "c_skin_drag": {
+   "hit": true,
+   "aim": [
+    "DEF-thigh.L",
+    "fwd"
+   ],
+   "hit_joint": "DEF-front_thigh.L",
+   "plan_kind": "rot",
+   "drag_joint": "DEF-front_thigh.L",
+   "max_joint_move_mm": 107.42
+  },
+  "d_pie_pin": {
+   "joint": "DEF-front_foot.L",
+   "pin_set": true,
+   "cleared": true
+  },
+  "e_live_contact": {
+   "joint": "DEF-front_foot.L",
+   "toggle_on": "DEF-front_foot.L: PIN location ON",
+   "toggle_off": "DEF-front_foot.L: location contact ends at frame 12 (now 3-12)",
+   "contacts": [
+    [
+     "loc",
+     3,
+     12,
+     13
+    ]
+   ],
+   "state": "live",
+   "per_frame": [
+    [
+     3,
+     0.0
+    ],
+    [
+     3.25,
+     0.004
+    ],
+    [
+     3.5,
+     0.015
+    ],
+    [
+     3.75,
+     0.032
+    ],
+    [
+     4,
+     0.055
+    ],
+    [
+     4.25,
+     0.082
+    ],
+    [
+     4.5,
+     0.0
+    ],
+    [
+     4.75,
+     0.0
+    ],
+    [
+     5,
+     0.0
+    ],
+    [
+     5.25,
+     0.0
+    ],
+    [
+     5.5,
+     0.0
+    ],
+    [
+     5.75,
+     0.0
+    ],
+    [
+     6,
+     0.0
+    ],
+    [
+     6.25,
+     0.0
+    ],
+    [
+     6.5,
+     0.0
+    ],
+    [
+     6.75,
+     0.0
+    ],
+    [
+     7,
+     0.0
+    ],
+    [
+     7.25,
+     0.0
+    ],
+    [
+     7.5,
+     0.0
+    ],
+    [
+     7.75,
+     0.0
+    ],
+    [
+     8,
+     0.0
+    ],
+    [
+     8.25,
+     0.0
+    ],
+    [
+     8.5,
+     0.0
+    ],
+    [
+     8.75,
+     0.0
+    ],
+    [
+     9,
+     0.0
+    ],
+    [
+     9.25,
+     0.0
+    ],
+    [
+     9.5,
+     0.0
+    ],
+    [
+     9.75,
+     0.0
+    ],
+    [
+     10,
+     0.0
+    ],
+    [
+     10.25,
+     0.0
+    ],
+    [
+     10.5,
+     0.0
+    ],
+    [
+     10.75,
+     0.07
+    ],
+    [
+     11,
+     0.042
+    ],
+    [
+     11.25,
+     0.021
+    ],
+    [
+     11.5,
+     0.011
+    ],
+    [
+     11.75,
+     0.015
+    ],
+    [
+     12,
+     0.018
+    ]
+   ],
+   "frames": 37,
+   "hold_err_mm": 0.082,
+   "worst_frame": 4.25,
+   "solved": 25,
+   "calls": 38,
+   "ms_per_frame_mean": 18.9,
+   "ms_per_frame_max": 38.0
+  },
+  "f_bake": {
+   "status": "up to date",
+   "bake_info": {
+    "done": true,
+    "cancelled": false,
+    "pct": 100,
+    "slices": 2,
+    "total": 10,
+    "seconds": 0.3597463000000971
+   },
+   "ok": "True",
+   "seconds": 0.37,
+   "state": "baked",
+   "state_text": [
+    "baked",
+    "Baked: up to date, but not saved yet: the file on disk does not hold this bake. Saving writes it, so plain Blender plays the holds. Here the puppet keeps solving live from your keys"
+   ],
+   "nothing_needed": false,
+   "layer": {
+    "track": true,
+    "mute": true,
+    "strip": "Puppet Contacts",
+    "action": "PLAIN QUADRUPED Puppet Contacts",
+    "keys": 480,
+    "blend": "COMBINE",
+    "tracks": [
+     "Puppet Contacts"
+    ],
+    "puppet_actions": [
+     [
+      "PLAIN QUADRUPED Puppet Contacts",
+      2,
+      true
+     ]
+    ]
+   },
+   "hold_err_baked_mm": 0.082,
+   "worst_frame": 4.25
+  },
+  "g_remove_bake": {
+   "msg": "bake removed",
+   "layer_track_gone": true,
+   "tracks": [],
+   "blend_before": "COMBINE",
+   "blend_after": "COMBINE",
+   "blend_same": true,
+   "adiff_rows": 0,
+   "rows": [],
+   "state": "live",
+   "puppet_actions": []
+  }
+ },
+ "errors": [],
+ "prepare_s": 0.05,
+ "joints": 36,
+ "frame_start": 1,
+ "pre_existing_contacts": [],
+ "picked": {
+  "hips": "DEF-spine.004",
+  "foot_or_tip": "DEF-front_foot.L",
+  "mid": "DEF-thigh.L",
+  "frames": [
+   3,
+   12
+  ]
+ }
+}

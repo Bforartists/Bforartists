@@ -1,0 +1,256 @@
+{
+ "launch": "<work>/variety/tube/review/launch_T12_review.json",
+ "code": "<work>/window/v6_4/review/run_code",
+ "steps": {
+  "b_joint_drag_50mm": {
+   "joint": "t07",
+   "moved_mm": 49.12,
+   "finish_s": 0.002,
+   "res": "{'fit_ms': 1.6310999999404885, 'keyed_channels': 0, 'updates': 2, 'settled': True, 'n_moves': 10, 'changes_besides_contr"
+  },
+  "c_skin_drag": {
+   "hit": true,
+   "aim": [
+    "t07",
+    "fwd"
+   ],
+   "hit_joint": "t07",
+   "plan_kind": "rot",
+   "drag_joint": "t07",
+   "max_joint_move_mm": 57.6
+  },
+  "d_pie_pin": {
+   "joint": "t12.tip",
+   "pin_set": true,
+   "cleared": true
+  },
+  "e_live_contact": {
+   "joint": "t12.tip",
+   "toggle_on": "t12.tip: PIN location ON",
+   "toggle_off": "t12.tip: location contact ends at frame 12 (now 3-12)",
+   "contacts": [
+    [
+     "loc",
+     3,
+     12,
+     13
+    ]
+   ],
+   "state": "live",
+   "per_frame": [
+    [
+     3,
+     0.0
+    ],
+    [
+     3.25,
+     0.001
+    ],
+    [
+     3.5,
+     0.004
+    ],
+    [
+     3.75,
+     0.009
+    ],
+    [
+     4,
+     0.015
+    ],
+    [
+     4.25,
+     0.023
+    ],
+    [
+     4.5,
+     0.031
+    ],
+    [
+     4.75,
+     0.04
+    ],
+    [
+     5,
+     0.05
+    ],
+    [
+     5.25,
+     0.06
+    ],
+    [
+     5.5,
+     0.069
+    ],
+    [
+     5.75,
+     0.079
+    ],
+    [
+     6,
+     0.087
+    ],
+    [
+     6.25,
+     0.095
+    ],
+    [
+     6.5,
+     0.101
+    ],
+    [
+     6.75,
+     0.106
+    ],
+    [
+     7,
+     0.11
+    ],
+    [
+     7.25,
+     0.112
+    ],
+    [
+     7.5,
+     0.113
+    ],
+    [
+     7.75,
+     0.111
+    ],
+    [
+     8,
+     0.109
+    ],
+    [
+     8.25,
+     0.105
+    ],
+    [
+     8.5,
+     0.099
+    ],
+    [
+     8.75,
+     0.093
+    ],
+    [
+     9,
+     0.085
+    ],
+    [
+     9.25,
+     0.076
+    ],
+    [
+     9.5,
+     0.067
+    ],
+    [
+     9.75,
+     0.057
+    ],
+    [
+     10,
+     0.047
+    ],
+    [
+     10.25,
+     0.037
+    ],
+    [
+     10.5,
+     0.027
+    ],
+    [
+     10.75,
+     0.018
+    ],
+    [
+     11,
+     0.011
+    ],
+    [
+     11.25,
+     0.004
+    ],
+    [
+     11.5,
+     0.001
+    ],
+    [
+     11.75,
+     0.004
+    ],
+    [
+     12,
+     0.005
+    ]
+   ],
+   "frames": 37,
+   "hold_err_mm": 0.113,
+   "worst_frame": 7.5,
+   "solved": 8,
+   "calls": 38,
+   "ms_per_frame_mean": 4.2,
+   "ms_per_frame_max": 18.6
+  },
+  "f_bake": {
+   "status": "up to date",
+   "bake_info": {
+    "done": true,
+    "cancelled": false,
+    "pct": 100,
+    "slices": 3,
+    "total": 10,
+    "seconds": 0.5306493999996746
+   },
+   "ok": "True",
+   "seconds": 0.54,
+   "state": "baked",
+   "state_text": [
+    "baked",
+    "Baked: nothing was needed, your keys already hold the contacts, so plain Blender sees the holds too"
+   ],
+   "nothing_needed": true,
+   "layer": {
+    "track": false,
+    "mute": null,
+    "strip": null,
+    "action": null,
+    "keys": 0,
+    "blend": "COMBINE",
+    "tracks": [],
+    "puppet_actions": []
+   },
+   "hold_err_baked_mm": 0.113,
+   "worst_frame": 7.5
+  },
+  "g_remove_bake": {
+   "msg": "There is no bake",
+   "layer_track_gone": true,
+   "tracks": [],
+   "blend_before": "COMBINE",
+   "blend_after": "COMBINE",
+   "blend_same": true,
+   "adiff_rows": 0,
+   "rows": [],
+   "state": "baked",
+   "puppet_actions": []
+  }
+ },
+ "errors": [],
+ "prepare_s": 0.02,
+ "joints": 13,
+ "frame_start": 1,
+ "pre_existing_contacts": [],
+ "picked": {
+  "hips": "t01",
+  "foot_or_tip": "t12.tip",
+  "mid": "t07",
+  "frames": [
+   3,
+   12
+  ]
+ }
+}
