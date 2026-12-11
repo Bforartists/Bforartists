@@ -1,0 +1,98 @@
+{
+ "case": "miss",
+ "args": [
+  "miss"
+ ],
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "stand": {
+  "body_parent": "Arm",
+  "modifiers": [
+   [
+    "SUBSURF",
+    null
+   ],
+   [
+    "ARMATURE",
+    "Arm"
+   ]
+  ],
+  "groups": 8,
+  "bones": 17,
+  "parts": [
+   "Arm.L",
+   "Spine"
+  ],
+  "vertices": 666
+ },
+ "socket_vs_mirrored_left_shoulder_mm": 9000.0,
+ "socket_vs_rigify_right_shoulder_mm": 0.0,
+ "stand_valid_before": {
+  "errors": [],
+  "parts": [
+   "Arm.L",
+   "Spine"
+  ],
+  "controls": 8,
+  "ids": 15,
+  "sockets": {
+   "spine_3": [
+    "limb_root",
+    [
+     -0.19500000774860382,
+     0.07530581951141357,
+     0.004244676325470209
+    ]
+   ]
+  }
+ },
+ "release_ms": 7.0,
+ "state": {
+  "kind": "doubtful",
+  "reason": "the mesh is already bound to Arm: drop on a socket",
+  "socket": null,
+  "tube_ms": 6.6,
+  "casts": 1670,
+  "joints": [
+   [
+    "shoulder",
+    [
+     4.277135848999023,
+     8.000068664550781,
+     1.4134068489074707
+    ]
+   ],
+   [
+    "elbow",
+    [
+     4.019984722137451,
+     8.00936508178711,
+     1.409996747970581
+    ]
+   ],
+   [
+    "wrist",
+    [
+     3.80535888671875,
+     7.997304439544678,
+     1.4099997282028198
+    ]
+   ],
+   [
+    "hand_tip",
+    [
+     3.682884693145752,
+     7.902423858642578,
+     1.3957206010818481
+    ]
+   ]
+  ]
+ },
+ "new_objects": [],
+ "objects_after": [
+  "Arm",
+  "BIPED Light"
+ ],
+ "part_asset_in_data": [],
+ "text_blocks": 0
+}

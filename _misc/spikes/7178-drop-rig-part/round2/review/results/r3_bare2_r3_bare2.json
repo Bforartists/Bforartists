@@ -1,0 +1,137 @@
+{
+ "case": "bare2",
+ "args": [
+  "bare2",
+  "r3_bare2.blend"
+ ],
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "drops": [
+  {
+   "side": "L",
+   "armature": "BIPED Light Rig",
+   "suffix": ".L",
+   "new_armature": true,
+   "bind": {
+    "mode": "whole mesh",
+    "ms": 9.711000006063841,
+    "vertices_without_heat_weights_fixed": 0
+   },
+   "deform_error_mm": {
+    "shoulder": 27.9,
+    "elbow": 10.4,
+    "wrist": 5.4
+   },
+   "description": {
+    "errors": [
+     "armature: bfa_rig_body missing (required in the note)"
+    ],
+    "parts": [
+     "Arm.L"
+    ],
+    "controls": 5,
+    "ids": 10,
+    "sockets": {
+     "DEF-hand.L": [
+      "digit_root",
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   "far_motion": {
+    "far_vertices": 489,
+    "moved_over_1mm": 489,
+    "max_mm": 718.0
+   }
+  },
+  {
+   "side": "R",
+   "armature": "BIPED Light Rig.001",
+   "suffix": ".R",
+   "new_armature": true,
+   "bind": {
+    "mode": "whole mesh",
+    "ms": 9.654299996327609,
+    "vertices_without_heat_weights_fixed": 0
+   },
+   "deform_error_mm": {
+    "shoulder": 27.9,
+    "elbow": 10.4,
+    "wrist": 5.4
+   },
+   "description": {
+    "errors": [
+     "armature: bfa_rig_body missing (required in the note)"
+    ],
+    "parts": [
+     "Arm.R"
+    ],
+    "controls": 5,
+    "ids": 10,
+    "sockets": {
+     "DEF-hand.R": [
+      "digit_root",
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   "far_motion": {
+    "far_vertices": 489,
+    "moved_over_1mm": 489,
+    "max_mm": 718.0
+   }
+  }
+ ],
+ "body": {
+  "parent": "BIPED Light Rig.001",
+  "modifiers": [
+   [
+    "SUBSURF",
+    null
+   ],
+   [
+    "ARMATURE",
+    "BIPED Light Rig"
+   ],
+   [
+    "ARMATURE",
+    "BIPED Light Rig.001"
+   ]
+  ],
+  "groups": [
+   "DEF-forearm.L",
+   "DEF-forearm.R",
+   "DEF-forearm.twist.L",
+   "DEF-forearm.twist.R",
+   "DEF-hand.L",
+   "DEF-hand.R",
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.R",
+   "DEF-upper_arm.twist.L",
+   "DEF-upper_arm.twist.R"
+  ]
+ },
+ "vertices_with_weights_from_both_rigs": 666,
+ "legs_vertices_weighted_to_arm_bones": 226,
+ "legs_vertices": 226,
+ "new_objects": [
+  "BIPED Light Rig",
+  "BIPED Light Rig.001"
+ ],
+ "objects_after": [
+  "BIPED Light",
+  "BIPED Light Rig",
+  "BIPED Light Rig.001"
+ ],
+ "part_asset_in_data": [],
+ "text_blocks": 0,
+ "saved": "r3_bare2.blend"
+}

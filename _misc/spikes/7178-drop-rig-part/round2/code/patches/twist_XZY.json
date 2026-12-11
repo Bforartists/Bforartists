@@ -1,0 +1,23 @@
+{
+ "doc": "7179 F5 experiment: read the twist as the XZY Euler angle instead of the automatic order",
+ "only_parts": [
+  "arm_L",
+  "arm_R"
+ ],
+ "set_constraint": [
+  [
+   "DEF-upper_arm.twist{s}",
+   "twist",
+   {
+    "euler_order": "XZY"
+   }
+  ],
+  [
+   "DEF-forearm.twist{s}",
+   "twist",
+   {
+    "euler_order": "XZY"
+   }
+  ]
+ ]
+}

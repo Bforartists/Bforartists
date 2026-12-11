@@ -1,0 +1,118 @@
+{
+ "file_views": [
+  {
+   "screen": "Animation",
+   "clip_start": 0.01,
+   "clip_end": 1000.0,
+   "use_auto_clip": false,
+   "lens": 50.0,
+   "persp": "PERSP",
+   "view_distance": 14.9888
+  },
+  {
+   "screen": "Animation",
+   "clip_start": 0.01,
+   "clip_end": 1000.0,
+   "use_auto_clip": false,
+   "lens": 50.0,
+   "persp": "CAMERA",
+   "view_distance": 14.9888
+  },
+  {
+   "screen": "Assets",
+   "clip_start": 0.01,
+   "clip_end": 1000.0,
+   "use_auto_clip": false,
+   "lens": 50.0,
+   "persp": "PERSP",
+   "view_distance": 15.0
+  },
+  {
+   "screen": "Main",
+   "clip_start": 0.01,
+   "clip_end": 1000.0,
+   "use_auto_clip": false,
+   "lens": 50.0,
+   "persp": "PERSP",
+   "view_distance": 15.0
+  },
+  {
+   "screen": "Nodes",
+   "clip_start": 0.01,
+   "clip_end": 1000.0,
+   "use_auto_clip": false,
+   "lens": 50.0,
+   "persp": "PERSP",
+   "view_distance": 14.9888
+  },
+  {
+   "screen": "Scripting",
+   "clip_start": 0.01,
+   "clip_end": 1000.0,
+   "use_auto_clip": false,
+   "lens": 50.0,
+   "persp": "PERSP",
+   "view_distance": 10.0
+  },
+  {
+   "screen": "Shading",
+   "clip_start": 0.01,
+   "clip_end": 1000.0,
+   "use_auto_clip": false,
+   "lens": 50.0,
+   "persp": "PERSP",
+   "view_distance": 17.9866
+  },
+  {
+   "screen": "UV Editing",
+   "clip_start": 0.01,
+   "clip_end": 1000.0,
+   "use_auto_clip": false,
+   "lens": 50.0,
+   "persp": "PERSP",
+   "view_distance": 15.0
+  }
+ ],
+ "ortho": {
+  "clip_end 1000 (Blender default)": {
+   "operator_place_state": "miss",
+   "origin_behind_eye_m": 500.0,
+   "origin_to_shoulder_m": 503.0,
+   "state_default_max_dist_20m": "miss",
+   "state_max_dist_10km": "ok",
+   "shoulder_err_mm_10km": 0.2277
+  },
+  "clip_end 100": {
+   "operator_place_state": "miss",
+   "origin_behind_eye_m": 50.0,
+   "origin_to_shoulder_m": 53.0,
+   "state_default_max_dist_20m": "miss",
+   "state_max_dist_10km": "ok",
+   "shoulder_err_mm_10km": 0.2305
+  },
+  "clip_end 40": {
+   "operator_place_state": "miss",
+   "origin_behind_eye_m": 20.0,
+   "origin_to_shoulder_m": 23.0,
+   "state_default_max_dist_20m": "miss",
+   "state_max_dist_10km": "ok",
+   "shoulder_err_mm_10km": 0.2267
+  },
+  "auto clip, view distance 3 m (far_auto >= 300 m)": {
+   "operator_place_state": "miss",
+   "origin_behind_eye_m": 300.0,
+   "origin_to_shoulder_m": 303.0,
+   "state_default_max_dist_20m": "miss",
+   "state_max_dist_10km": "ok",
+   "shoulder_err_mm_10km": 0.2343
+  },
+  "auto clip, view distance 0.5 m (far_auto >= 50 m)": {
+   "operator_place_state": "miss",
+   "origin_behind_eye_m": 50.0,
+   "origin_to_shoulder_m": 50.5,
+   "state_default_max_dist_20m": "miss",
+   "state_max_dist_10km": "ok",
+   "shoulder_err_mm_10km": 0.2286
+  }
+ }
+}

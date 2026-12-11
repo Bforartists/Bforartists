@@ -1,0 +1,93 @@
+# Not included
+
+Left out of the published record, and why.
+
+- brief or backup: 2 item(s)
+  - `BRIEF_7178_V3.md`
+  - `review/REVIEW_BRIEF.md`
+- dir blend: 2 item(s)
+  - `blend`
+  - `review/launcher_check/blend`
+- dir logs: 4 item(s)
+  - `logs`
+  - `results/review_rerun/logs`
+  - `review/logs`
+  - `review/launcher_check/logs`
+- dir session: 1 item(s)
+  - `session`
+- dir tmp: 4 item(s)
+  - `tmp`
+  - `results/review_rerun/tmp`
+  - `review/tmp`
+  - `review/launcher_check/tmp`
+- dir userres: 2 item(s)
+  - `results/review_rerun/userres`
+  - `review/userres`
+- dir userres_head: 1 item(s)
+  - `userres_head`
+- dir userres_live: 1 item(s)
+  - `userres_live`
+- dir userres_probe: 1 item(s)
+  - `userres_probe`
+- dir userres_user_opengl: 2 item(s)
+  - `userres_user_opengl`
+  - `review/launcher_check/userres_user_opengl`
+- dir userres_user_vulkan: 2 item(s)
+  - `userres_user_vulkan`
+  - `review/launcher_check/userres_user_vulkan`
+- ext .blend: 3 item(s)
+  - `bfa_rigging/parts.blend`
+  - `review/code_patched/bfa_rigging/parts.blend`
+  - `review/launcher_check/bfa_rigging/parts.blend`
+- ext .png: 321 item(s)
+  - `bfa_rigging/part_arm_preview.png`
+  - `probe/p0_shelf.png`
+  - `results/review_rerun/screens/r1_opengl_00_start.png`
+  - `results/review_rerun/screens/r1_opengl_01_kit_on.png`
+  - `results/review_rerun/screens/r1_opengl_02_mid_socket.png`
+  - `results/review_rerun/screens/r1_opengl_03_after_release.png`
+  - `results/review_rerun/screens/r1_opengl_04_after_redo.png`
+  - `results/review_rerun/screens/r1_opengl_05_kit_off.png`
+  - `results/review_rerun/screens/r1_vulkan_00_start.png`
+  - `results/review_rerun/screens/r1_vulkan_01_kit_on.png`
+  - `results/review_rerun/screens/r1_vulkan_02_mid_socket.png`
+  - `results/review_rerun/screens/r1_vulkan_03_after_release.png`
+  - `results/review_rerun/screens/r1_vulkan_04_after_redo.png`
+  - `results/review_rerun/screens/r1_vulkan_05_kit_off.png`
+  - `results/review_rerun/screens/r5_opengl_01_wheel_socket.png`
+  - `results/review_rerun/screens/r5_opengl_02_wrist_mid.png`
+  - `results/review_rerun/screens/r5_opengl_03_wrist_built.png`
+  - `results/review_rerun/screens/r5_opengl_04_wrist_zoom.png`
+  - `results/review_rerun/screens/r5_opengl_05_click_follow.png`
+  - `results/review_rerun/screens/r5_opengl_06_pose_mid.png`
+  - `results/review_rerun/screens/r5_opengl_07_pose_after.png`
+  - `results/review_rerun/screens/r5_opengl_08_socket_alone_mid.png`
+  - `results/review_rerun/screens/r5_opengl_09_socket_alone_after.png`
+  - `results/review_rerun/screens/r5_opengl_10_two_views_mid.png`
+  - `results/review_rerun/screens/r5_opengl_11_edit_mode_kit_on.png`
+  - `results/review_rerun/screens/r5_opengl_12_unregistered.png`
+  - `results/review_rerun/screens/r6_opengl_01_after_reregister.png`
+  - `results/review_rerun/screens/r6_opengl_02_after_reregister_3s.png`
+  - `results/review_rerun/screens/r6_opengl_03_after_reload.png`
+  - `results/review_rerun/screens/r6_opengl_04_end.png`
+  - `results/review_rerun/screens/r7female_opengl_arm_front_after.png`
+  - `results/review_rerun/screens/r7female_opengl_arm_front_mid.png`
+  - `results/review_rerun/screens/r7female_opengl_arm_q34_after.png`
+  - `results/review_rerun/screens/r7female_opengl_arm_q34_mid.png`
+  - `results/review_rerun/screens/r7female_opengl_arm_side_ortho_after.png`
+  - `results/review_rerun/screens/r7female_opengl_arm_side_ortho_mid.png`
+  - `results/review_rerun/screens/r7female_opengl_forearm_top_ortho_after.png`
+  - `results/review_rerun/screens/r7female_opengl_forearm_top_ortho_mid.png`
+  - `results/review_rerun/screens/r7female_opengl_hand_front_after.png`
+  - `results/review_rerun/screens/r7female_opengl_hand_front_mid.png`
+- json over 60 KB: 8 item(s)
+  - `results/m1_female_ortho.json`
+  - `results/m1_female_persp.json`
+  - `results/m1_heavy_ortho.json`
+  - `results/m1_heavy_persp.json`
+  - `results/m1_light_ortho.json`
+  - `results/m1_light_persp.json`
+  - `results/m1_male_ortho.json`
+  - `results/m1_male_persp.json`
+
+Rules: no Blender files (`.blend`), no settings, temp, log or session folders, no JSON over 60 KB, no builder briefs. The built `.blend` files are reproduced by the scripts.

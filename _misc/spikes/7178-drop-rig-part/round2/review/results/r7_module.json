@@ -1,0 +1,126 @@
+{
+ "region_view_rays": [
+  {
+   "mode": "persp",
+   "angle_deg": 0.0,
+   "point_to_module_ray_mm": 0.016,
+   "origin_depth_m": 5.0
+  },
+  {
+   "mode": "persp",
+   "angle_deg": 0.0,
+   "point_to_module_ray_mm": 0.021,
+   "origin_depth_m": 5.1
+  },
+  {
+   "mode": "persp",
+   "angle_deg": 0.0,
+   "point_to_module_ray_mm": 0.018,
+   "origin_depth_m": 5.0
+  },
+  {
+   "mode": "ortho",
+   "angle_deg": 0.0,
+   "point_to_module_ray_mm": 0.0,
+   "origin_depth_m": 505.0
+  },
+  {
+   "mode": "ortho",
+   "angle_deg": 0.0,
+   "point_to_module_ray_mm": 0.0,
+   "origin_depth_m": 505.0
+  },
+  {
+   "mode": "ortho",
+   "angle_deg": 0.0,
+   "point_to_module_ray_mm": 0.0,
+   "origin_depth_m": 505.0
+  }
+ ],
+ "checks": {
+  "over the socket: state ok, socket hot": [
+   "ok",
+   0
+  ],
+  "mouse over the shelf: outside": "outside",
+  "mouse over the sidebar: outside": "outside",
+  "release over the shelf: result, bones added, cursor restored": [
+   [
+    "CANCELLED"
+   ],
+   0,
+   null,
+   0
+  ],
+  "throttle: two moves within the last search's cost run no search, the timer runs one": [
+   0,
+   true,
+   1,
+   false
+  ],
+  "cheap last search: the next move searches at once": 1,
+  "F press flips, press again flips back, release does nothing": [
+   true,
+   false,
+   false
+  ],
+  "wheel: variant and planned joints": [
+   [
+    "chain2",
+    5
+   ],
+   [
+    "chain3",
+    6
+   ],
+   [
+    "arm",
+    4
+   ]
+  ],
+  "release on the forearm (no socket): result, new objects, body modifiers": [
+   [
+    "FINISHED"
+   ],
+   1,
+   [
+    "SUBSURF",
+    "ARMATURE",
+    "ARMATURE"
+   ],
+   [
+    [
+     [
+      "INFO"
+     ],
+     "Built Arm.R: 14 bones, 5 deform, on BIPED Light Rig, mesh bound (whole mesh)"
+    ]
+   ]
+  ],
+  "after remove last: body parent (was Arm)": null,
+  "Esc: result, cursor, handlers": [
+   [
+    "CANCELLED"
+   ],
+   null,
+   0
+  ],
+  "error inside the build: result, objects left behind (no undo step is pushed for CANCELLED)": [
+   [
+    "CANCELLED"
+   ],
+   [
+    "BIPED Light Rig"
+   ],
+   [
+    [
+     [
+      "ERROR"
+     ],
+     "Rig part: missing landmark root for part chain2"
+    ]
+   ]
+  ]
+ },
+ "handlers_after_unregister": 0
+}

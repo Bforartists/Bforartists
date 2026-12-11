@@ -1,0 +1,92 @@
+{
+ "Mirrored skin modifier mesh__0.001": {
+  "vertices": 2990,
+  "drops": [
+   {
+    "kind": "ok",
+    "reason": "",
+    "total_ms": 10.8,
+    "search_ms": 6.9,
+    "cache_ms": 3.1,
+    "visited": 192,
+    "patch": 114,
+    "hit": "Mirrored skin modifier mesh__0.001"
+   },
+   {
+    "kind": "ok",
+    "reason": "",
+    "total_ms": 7.0,
+    "search_ms": 4.2,
+    "cache_ms": 2.7,
+    "visited": 386,
+    "patch": 357,
+    "hit": "Mirrored skin modifier mesh__0.001"
+   },
+   {
+    "kind": "ok",
+    "reason": "",
+    "total_ms": 3.6,
+    "search_ms": 1.1,
+    "cache_ms": 2.5,
+    "visited": 71,
+    "patch": 38,
+    "hit": "Mirrored skin modifier mesh__0.001"
+   },
+   {
+    "kind": "ok",
+    "reason": "",
+    "total_ms": 6.6,
+    "search_ms": 4.1,
+    "cache_ms": 2.4,
+    "visited": 386,
+    "patch": 363,
+    "hit": "Mirrored skin modifier mesh__0.001"
+   }
+  ]
+ },
+ "Mirrored skin modifier mesh.001__0.001": {
+  "vertices": 198122,
+  "drops": [
+   {
+    "kind": "ok",
+    "reason": "",
+    "total_ms": 1011.0,
+    "search_ms": 772.3,
+    "cache_ms": 198.6,
+    "visited": 58537,
+    "patch": 57268,
+    "hit": "Mirrored skin modifier mesh.001__0.001"
+   },
+   {
+    "kind": "ok",
+    "reason": "",
+    "total_ms": 829.7,
+    "search_ms": 641.4,
+    "cache_ms": 188.0,
+    "visited": 47227,
+    "patch": 45812,
+    "hit": "Mirrored skin modifier mesh.001__0.001"
+   },
+   {
+    "kind": "doubtful",
+    "reason": "no limb here: the patch grew over the whole mesh",
+    "total_ms": 2005.1,
+    "search_ms": 1815.1,
+    "cache_ms": 189.9,
+    "visited": 195077,
+    "patch": 0,
+    "hit": "Mirrored skin modifier mesh.001__0.001"
+   },
+   {
+    "kind": "doubtful",
+    "reason": "no limb here: the patch grew over the whole mesh",
+    "total_ms": 2003.1,
+    "search_ms": 1819.4,
+    "cache_ms": 183.6,
+    "visited": 195077,
+    "patch": 0,
+    "hit": "Mirrored skin modifier mesh.001__0.001"
+   }
+  ]
+ }
+}

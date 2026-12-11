@@ -1,0 +1,29 @@
+{
+ "sculpt198k": {
+  "verts": 198122,
+  "area_local": 9.401,
+  "real_bvh_ms": 27.6,
+  "voxel": {
+   "verts": 6772,
+   "tris": 13540,
+   "build_ms": 66.3,
+   "voxel_local": 0.0455,
+   "dist_mean_mm": 1.6,
+   "dist_max_mm": 37.74,
+   "open_edges": 0,
+   "edges": 20310,
+   "fit_sample_ms": 17.9
+  },
+  "decimate": {
+   "verts": 6001,
+   "tris": 11998,
+   "build_ms": 1959.0,
+   "voxel_local": null,
+   "dist_mean_mm": 0.31,
+   "dist_max_mm": 1.99,
+   "open_edges": 0,
+   "edges": 17997,
+   "fit_sample_ms": 15.9
+  }
+ }
+}

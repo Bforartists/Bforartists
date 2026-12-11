@@ -1,0 +1,93 @@
+{
+ "case": "bare2",
+ "args": [
+  "bare2",
+  "r3_bare2.blend"
+ ],
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "drops": [
+  {
+   "side": "L",
+   "armature": "BIPED Light Rig",
+   "suffix": ".L",
+   "new_armature": true,
+   "bind": {
+    "mode": "region (new bones only, blended; the rest of the mesh is untouched)",
+    "vertices_changed": 111,
+    "vertices": 666,
+    "region_share": 0.1667,
+    "vertices_without_heat_weights_fixed": 0,
+    "size_ratio": 4.1,
+    "ms": 11.29870000295341
+   },
+   "deform_error_mm": {
+    "shoulder": 27.9,
+    "elbow": 10.4,
+    "wrist": 5.4
+   },
+   "description": {
+    "errors": [],
+    "parts": [
+     "Arm.L"
+    ],
+    "controls": 5,
+    "ids": 11,
+    "sockets": {
+     "DEF-hand.L": [
+      "digit_root",
+      [
+       0,
+       0,
+       0
+      ]
+     ]
+    }
+   },
+   "far_motion": {
+    "far_vertices": 489,
+    "moved_over_1mm": 0,
+    "max_mm": 0.0
+   }
+  },
+  {
+   "side": "R",
+   "built": false,
+   "kind": "doubtful",
+   "reason": "the mesh is already bound to BIPED Light Rig: drop on a socket"
+  }
+ ],
+ "body": {
+  "parent": "BIPED Light Rig",
+  "modifiers": [
+   [
+    "SUBSURF",
+    null
+   ],
+   [
+    "ARMATURE",
+    "BIPED Light Rig"
+   ]
+  ],
+  "groups": [
+   "DEF-forearm.L",
+   "DEF-forearm.twist.L",
+   "DEF-hand.L",
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.twist.L"
+  ]
+ },
+ "vertices_with_weights_from_both_rigs": 0,
+ "legs_vertices_weighted_to_arm_bones": 0,
+ "legs_vertices": 226,
+ "new_objects": [
+  "BIPED Light Rig"
+ ],
+ "objects_after": [
+  "BIPED Light",
+  "BIPED Light Rig"
+ ],
+ "part_asset_in_data": [],
+ "text_blocks": 0,
+ "saved": "r3_bare2.blend"
+}

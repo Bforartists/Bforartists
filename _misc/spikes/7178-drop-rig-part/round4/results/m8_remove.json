@@ -1,0 +1,11 @@
+{
+ "message": "removed",
+ "bones_before": 15,
+ "bones_after": 15,
+ "max_weight_difference": 0.0,
+ "parents_equal": true,
+ "parents_diff": {},
+ "button_offered_after_removal": false,
+ "button_offered_after_build": true,
+ "button_offered_after_rig_gone": false
+}

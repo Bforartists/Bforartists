@@ -1,0 +1,167 @@
+{
+ "t1_ms_per_body_incl_exact": {
+  "light": {
+   "n": 352,
+   "median": 6.6,
+   "p95": 26.5,
+   "max": 49.4,
+   "over20": 31
+  },
+  "heavy": {
+   "n": 352,
+   "median": 10.9,
+   "p95": 59.8,
+   "max": 87.8,
+   "over20": 59
+  },
+  "body_female_stylized": {
+   "n": 352,
+   "median": 6.2,
+   "p95": 34.0,
+   "max": 42.5,
+   "over20": 20
+  },
+  "body_male_stylized": {
+   "n": 352,
+   "median": 5.5,
+   "p95": 31.0,
+   "max": 34.6,
+   "over20": 34
+  }
+ },
+ "t1_searches_total": 1408,
+ "t1_over20_total": 144,
+ "t1_sculpt.json_keys": [
+  "subject",
+  "vertices",
+  "drops",
+  "found",
+  "missed",
+  "root_clusters",
+  "root_in_main_cluster",
+  "root_end_kinds",
+  "points_inside",
+  "joints_inside",
+  "with_bend",
+  "ms",
+  "casts",
+  "ms_over_20",
+  "rows"
+ ],
+ "t1_sculpt_hi.json_keys": [
+  "subject",
+  "vertices",
+  "drops",
+  "found",
+  "missed",
+  "root_clusters",
+  "root_in_main_cluster",
+  "root_end_kinds",
+  "points_inside",
+  "joints_inside",
+  "with_bend",
+  "ms",
+  "casts",
+  "ms_over_20",
+  "rows"
+ ],
+ "t3": {
+  "passed": 34,
+  "total": 34,
+  "make_state": [
+   6.654900003923103,
+   7.409799989545718
+  ]
+ },
+ "t2_socket_build_ms": 52.78540001017973,
+ "t2_socket_bind_changed": {
+  "mode": "new bones only, blended",
+  "vertices_changed": 114,
+  "vertices": 666,
+  "ms": 11.932699999306351
+ },
+ "t2_sculpt3k_arm.json": {
+  "build_ms": 65.56709999858867,
+  "bind": {
+   "mode": "whole mesh",
+   "ms": 35.96570000809152,
+   "vertices_without_heat_weights_fixed": 772
+  },
+  "unweighted": 0,
+  "inside": {
+   "DEF-upper_arm.L": true,
+   "DEF-upper_arm.twist.L": true,
+   "DEF-forearm.L": false,
+   "DEF-forearm.twist.L": false,
+   "DEF-hand.L": false
+  },
+  "ops": {
+   "snap_fk_to_ik": {
+    "deform_residual_mm": 0.001723388707018013,
+    "deform_residual_deg": 0.0,
+    "operator_reported": [
+     0.0014551348228137137,
+     0.0
+    ]
+   },
+   "snap_ik_to_fk": {
+    "deform_residual_mm": 0.009616503369685732,
+    "deform_residual_deg": 0.0,
+    "operator_reported": [
+     0.006232320486811143,
+     0.0
+    ]
+   },
+   "switch_to_FK_deform_residual_mm_deg": [
+    0.0011449678368746366,
+    0.0
+   ],
+   "switch_back_to_IK_deform_residual_mm_deg": [
+    0.011283554409279618,
+    0.0
+   ]
+  }
+ },
+ "t2_sculpt198k_arm.json": {
+  "build_ms": 20771.183700009715,
+  "bind": {
+   "mode": "whole mesh",
+   "ms": 20573.136000006343,
+   "vertices_without_heat_weights_fixed": 0
+  },
+  "unweighted": 0,
+  "inside": {
+   "DEF-upper_arm.L": true,
+   "DEF-upper_arm.twist.L": true,
+   "DEF-forearm.L": true,
+   "DEF-forearm.twist.L": true,
+   "DEF-hand.L": true
+  },
+  "ops": {
+   "snap_fk_to_ik": {
+    "deform_residual_mm": 0.0007633118912497578,
+    "deform_residual_deg": 0.0,
+    "operator_reported": [
+     0.0007152557373046875,
+     0.0
+    ]
+   },
+   "snap_ik_to_fk": {
+    "deform_residual_mm": 0.016204134119809904,
+    "deform_residual_deg": 0.0,
+    "operator_reported": [
+     0.009888624337859387,
+     0.0
+    ]
+   },
+   "switch_to_FK_deform_residual_mm_deg": [
+    0.0010460572704544214,
+    0.0
+   ],
+   "switch_back_to_IK_deform_residual_mm_deg": [
+    0.016250985324813817,
+    0.0
+   ]
+  }
+ }
+}

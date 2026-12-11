@@ -1,0 +1,460 @@
+{
+ "tag": "n6",
+ "backend": "vulkan",
+ "checks": [
+  {
+   "name": "spine: a trunk is found under the cursor",
+   "ok": true,
+   "kind": "ok",
+   "reason": ""
+  },
+  {
+   "name": "spine: the trunk is painted green (mid-drag screenshot)",
+   "ok": true,
+   "green_ready": 240,
+   "green_mid": 7213
+  },
+  {
+   "name": "spine: the planned socket rings are drawn (light blue ring pixels)",
+   "ok": true,
+   "ring_ready": 16,
+   "ring_mid": 787
+  },
+  {
+   "name": "spine: the armature was built",
+   "ok": true
+  },
+  {
+   "name": "spine: five sockets exist (shoulders, hips, neck)",
+   "ok": true,
+   "sockets": [
+    "SOCK-hip.L",
+    "SOCK-hip.R",
+    "SOCK-neck",
+    "SOCK-shoulder.L",
+    "SOCK-shoulder.R"
+   ]
+  },
+  {
+   "name": "arm.L: the hot socket is SOCK-shoulder.L and the part is built from the mesh under it",
+   "ok": true,
+   "kind": "ok",
+   "reason": "",
+   "socket": "BIPED Light Rig:SOCK-shoulder.L",
+   "finder": "limb",
+   "mesh_found": true,
+   "length": 0.69,
+   "seed_reason": null
+  },
+  {
+   "name": "arm.R: the hot socket is SOCK-shoulder.R and the part is built from the mesh under it",
+   "ok": true,
+   "kind": "ok",
+   "reason": "",
+   "socket": "BIPED Light Rig:SOCK-shoulder.R",
+   "finder": "limb",
+   "mesh_found": true,
+   "length": 0.69,
+   "seed_reason": null
+  },
+  {
+   "name": "leg.L: the hot socket is SOCK-hip.L and the part is built from the mesh under it",
+   "ok": true,
+   "kind": "ok",
+   "reason": "",
+   "socket": "BIPED Light Rig:SOCK-hip.L",
+   "finder": "limb",
+   "mesh_found": true,
+   "length": 1.0,
+   "seed_reason": null
+  },
+  {
+   "name": "leg.R: the hot socket is SOCK-hip.R and the part is built from the mesh under it",
+   "ok": true,
+   "kind": "ok",
+   "reason": "",
+   "socket": "BIPED Light Rig:SOCK-hip.R",
+   "finder": "limb",
+   "mesh_found": true,
+   "length": 1.0,
+   "seed_reason": null
+  },
+  {
+   "name": "one armature",
+   "ok": true,
+   "armatures": [
+    "BIPED Light Rig"
+   ]
+  },
+  {
+   "name": "five parts: spine, two arms, two legs",
+   "ok": true,
+   "parts": [
+    "Arm.L",
+    "Arm.R",
+    "Leg.L",
+    "Leg.R",
+    "Spine"
+   ]
+  },
+  {
+   "name": "the rig description is valid (no errors)",
+   "ok": true,
+   "errors": []
+  },
+  {
+   "name": "pose ik_hand.L: near vertices follow (at least 80 percent), vertices 30 cm away move at most 20 mm",
+   "ok": true,
+   "bone": "ik_hand.L",
+   "near_vertices": 91,
+   "near_followed_over_5mm": 90,
+   "near_max_mm": 199.5,
+   "far_vertices": 478,
+   "far_moved_over_1mm": 24,
+   "far_max_mm": 13.5,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "legs_max_mm": 0.0
+  },
+  {
+   "name": "pose ik_foot.L: near vertices follow (at least 80 percent), vertices 30 cm away move at most 20 mm",
+   "ok": true,
+   "bone": "ik_foot.L",
+   "near_vertices": 47,
+   "near_followed_over_5mm": 47,
+   "near_max_mm": 205.9,
+   "far_vertices": 383,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "legs_max_mm": 0.0
+  },
+  {
+   "name": "pose ik_hand.R: near vertices follow (at least 80 percent), vertices 30 cm away move at most 20 mm",
+   "ok": true,
+   "bone": "ik_hand.R",
+   "near_vertices": 91,
+   "near_followed_over_5mm": 90,
+   "near_max_mm": 199.5,
+   "far_vertices": 478,
+   "far_moved_over_1mm": 20,
+   "far_max_mm": 14.0,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "legs_max_mm": 0.0
+  },
+  {
+   "name": "pose ik_foot.R: near vertices follow (at least 80 percent), vertices 30 cm away move at most 20 mm",
+   "ok": true,
+   "bone": "ik_foot.R",
+   "near_vertices": 47,
+   "near_followed_over_5mm": 47,
+   "near_max_mm": 210.6,
+   "far_vertices": 383,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "legs_max_mm": 0.0
+  },
+  {
+   "name": "pose spine_1: vertices near it follow, the legs (below z 0.7) move at most 60 mm (the hip region)",
+   "ok": true,
+   "bone": "spine_1",
+   "near_vertices": 50,
+   "near_followed_over_5mm": 50,
+   "near_max_mm": 197.4,
+   "far_vertices": 390,
+   "far_moved_over_1mm": 196,
+   "far_max_mm": 145.0,
+   "legs_vertices": 218,
+   "legs_moved_over_1mm": 20,
+   "legs_max_mm": 8.1
+  },
+  {
+   "name": "posing tears nothing badly: edges over 4x at most 0, largest stretch 1.5x",
+   "ok": true,
+   "tears": [
+    {
+     "pose": "hand L forward+up",
+     "edges_over_2x": 0,
+     "edges_over_4x": 0,
+     "max_stretch": 1.5
+    },
+    {
+     "pose": "foot R lifted",
+     "edges_over_2x": 0,
+     "edges_over_4x": 0,
+     "max_stretch": 1.4
+    },
+    {
+     "pose": "foot L forward",
+     "edges_over_2x": 0,
+     "edges_over_4x": 0,
+     "max_stretch": 1.1
+    },
+    {
+     "pose": "chest turned",
+     "edges_over_2x": 0,
+     "edges_over_4x": 0,
+     "max_stretch": 1.1
+    },
+    {
+     "pose": "hips turned",
+     "edges_over_2x": 0,
+     "edges_over_4x": 0,
+     "max_stretch": 1.1
+    }
+   ]
+  },
+  {
+   "name": "no draw handler left",
+   "ok": true
+  }
+ ],
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 3.1559295654296875
+  }
+ },
+ "chest_px": [
+  499.99993896484375,
+  498.4951477050781
+ ],
+ "drag_wiggles": [
+  1,
+  1,
+  1,
+  1,
+  1
+ ],
+ "spine_state": {
+  "kind": "ok",
+  "reason": "",
+  "length": 0.65,
+  "sockets": [
+   [
+    "neck",
+    [
+     4.5,
+     -0.004,
+     1.535
+    ],
+    false
+   ],
+   [
+    "shoulder_L",
+    [
+     4.696,
+     -0.0,
+     1.413
+    ],
+    false
+   ],
+   [
+    "shoulder_R",
+    [
+     4.304,
+     -0.0,
+     1.413
+    ],
+    false
+   ],
+   [
+    "hip_L",
+    [
+     4.603,
+     -0.003,
+     0.89
+    ],
+    false
+   ],
+   [
+    "hip_R",
+    [
+     4.397,
+     -0.003,
+     0.89
+    ],
+    false
+   ]
+  ]
+ },
+ "sockets_after_spine": {
+  "SOCK-shoulder.L": [
+   4.696,
+   -0.0,
+   1.413
+  ],
+  "SOCK-shoulder.R": [
+   4.304,
+   -0.0,
+   1.413
+  ],
+  "SOCK-neck": [
+   4.5,
+   -0.004,
+   1.535
+  ],
+  "SOCK-hip.L": [
+   4.603,
+   -0.003,
+   0.89
+  ],
+  "SOCK-hip.R": [
+   4.397,
+   -0.003,
+   0.89
+  ]
+ },
+ "state_arm.L": {
+  "kind": "ok",
+  "reason": "",
+  "socket": "BIPED Light Rig:SOCK-shoulder.L",
+  "finder": "limb",
+  "mesh_found": true,
+  "length": 0.69,
+  "seed_reason": null
+ },
+ "state_arm.R": {
+  "kind": "ok",
+  "reason": "",
+  "socket": "BIPED Light Rig:SOCK-shoulder.R",
+  "finder": "limb",
+  "mesh_found": true,
+  "length": 0.69,
+  "seed_reason": null
+ },
+ "state_leg.L": {
+  "kind": "ok",
+  "reason": "",
+  "socket": "BIPED Light Rig:SOCK-hip.L",
+  "finder": "limb",
+  "mesh_found": true,
+  "length": 1.0,
+  "seed_reason": null
+ },
+ "state_leg.R": {
+  "kind": "ok",
+  "reason": "",
+  "socket": "BIPED Light Rig:SOCK-hip.R",
+  "finder": "limb",
+  "mesh_found": true,
+  "length": 1.0,
+  "seed_reason": null
+ },
+ "validate": {
+  "parts": [
+   "Arm.L",
+   "Arm.R",
+   "Leg.L",
+   "Leg.R",
+   "Spine"
+  ],
+  "errors": [],
+  "controls": 24,
+  "bones": 78
+ },
+ "pose_probes": {
+  "ik_hand.L": {
+   "bone": "ik_hand.L",
+   "near_vertices": 91,
+   "near_followed_over_5mm": 90,
+   "near_max_mm": 199.5,
+   "far_vertices": 478,
+   "far_moved_over_1mm": 24,
+   "far_max_mm": 13.5,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "legs_max_mm": 0.0
+  },
+  "ik_foot.L": {
+   "bone": "ik_foot.L",
+   "near_vertices": 47,
+   "near_followed_over_5mm": 47,
+   "near_max_mm": 205.9,
+   "far_vertices": 383,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "legs_max_mm": 0.0
+  },
+  "ik_hand.R": {
+   "bone": "ik_hand.R",
+   "near_vertices": 91,
+   "near_followed_over_5mm": 90,
+   "near_max_mm": 199.5,
+   "far_vertices": 478,
+   "far_moved_over_1mm": 20,
+   "far_max_mm": 14.0,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "legs_max_mm": 0.0
+  },
+  "ik_foot.R": {
+   "bone": "ik_foot.R",
+   "near_vertices": 47,
+   "near_followed_over_5mm": 47,
+   "near_max_mm": 210.6,
+   "far_vertices": 383,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "legs_max_mm": 0.0
+  },
+  "spine_1": {
+   "bone": "spine_1",
+   "near_vertices": 50,
+   "near_followed_over_5mm": 50,
+   "near_max_mm": 197.4,
+   "far_vertices": 390,
+   "far_moved_over_1mm": 196,
+   "far_max_mm": 145.0,
+   "legs_vertices": 218,
+   "legs_moved_over_1mm": 20,
+   "legs_max_mm": 8.1
+  }
+ },
+ "tears": [
+  {
+   "pose": "hand L forward+up",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.5
+  },
+  {
+   "pose": "foot R lifted",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.4
+  },
+  {
+   "pose": "foot L forward",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.1
+  },
+  {
+   "pose": "chest turned",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.1
+  },
+  {
+   "pose": "hips turned",
+   "edges_over_2x": 0,
+   "edges_over_4x": 0,
+   "max_stretch": 1.1
+  }
+ ],
+ "saved": "<work>\\7178_drop_part_v4\\tmp\\live_flow_light_vulkan.blend",
+ "elapsed_s": 28.5,
+ "all_ok": true
+}

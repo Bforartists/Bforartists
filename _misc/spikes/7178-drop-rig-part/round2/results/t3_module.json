@@ -1,0 +1,152 @@
+{
+ "program": "5.4.0 Alpha",
+ "passed": 40,
+ "total": 40,
+ "checks": {
+  "asset object loaded and not linked to any scene/collection": true,
+  "local asset resolves, 3 variants, recipes travel with the asset": true,
+  "file asset resolves without leaving an object or armature behind": true,
+  "custom-library route fails cleanly with no library registered": true,
+  "wheel up cycles arm > chain2 > chain3 > arm": true,
+  "wheel down goes back": true,
+  "F flips the root and back": true,
+  "review patch: a key repeat of F does nothing": true,
+  "one socket (limb_root on spine_3) found on the stand before anything is built": true,
+  "tube case: state ok, fields present (centre line, rings, root, tip, joint dots, ghost bones, socket ring)": true,
+  "tube case: socket ring is not hot (cursor is on the forearm, far from the socket)": true,
+  "ghost changes with the variant (bones: arm 3, chain2 4, chain3 5)": true,
+  "review patch: chain2 on a straight arm spaces its elbows evenly (3 segments within 25 % of each other)": true,
+  "flip moves the root to the other end": true,
+  "socket case: the socket is hot and the tube root sits on it": true,
+  "doubtful case (aim at the chest, limb radius limit 4 cm): flagged, message given, only seed marks and sockets drawn": true,
+  "release in the doubtful case builds nothing (raises, objects and bones unchanged)": true,
+  "a ray that hits nothing: doubtful, 'no mesh' message": true,
+  "session: begin adds handler, cursor and timer; end (twice) removes them": true,
+  "finish: confirm builds, returns FINISHED, handler/cursor/timer gone": true,
+  "cancel (release with no limb): CANCELLED, nothing left behind": true,
+  "exception in modal: CANCELLED, handler/cursor/timer gone": true,
+  "cancel() from outside after end is safe": true,
+  "review patch: a drop without a socket on a mesh an armature already deforms is doubtful and refused": true,
+  "review patch: a new armature carries bfa_rig_body (the root bone)": true,
+  "remove last built part (new armature on the mesh): armature, modifier and groups gone": true,
+  "operator build: bones added, part collection added": true,
+  "the build runs inside one operator with the UNDO flag": true,
+  "the part built through the operator is removed again (bones and collection back)": true,
+  "the built arm exposes a digit_root socket at its wrist, and the shelf part can plug into it": true,
+  "aim at the wrist socket: it is the hot one": true,
+  "second part built on the wrist: its first bone is parented to DEF-hand.R, names are new, ids unique, no duplicate description ids": true,
+  "both parts removed again (bones back to the stand's)": true,
+  "remove last built part (chain2 at the socket): bones, collection and groups gone": true,
+  "weights of the body are back as before the part was built (max difference)": true,
+  "scene objects unchanged after all builds on the stand": true,
+  "part asset armature not in the scene": true,
+  "one undo step takes the whole built part away (bones, groups, collections back)": true,
+  "after the undo 'Remove Last Built Part' is disabled (the stored part is gone)": true,
+  "unregister leaves no handler": true
+ },
+ "info": {
+  "asset object loaded and not linked to any scene/collection": 0,
+  "local asset resolves, 3 variants, recipes travel with the asset": [
+   "arm",
+   "chain2",
+   "chain3"
+  ],
+  "file asset resolves without leaving an object or armature behind": [
+   "Arm",
+   "Part Arm"
+  ],
+  "custom-library route fails cleanly with no library registered": "'no asset to place'",
+  "wheel up cycles arm > chain2 > chain3 > arm": [
+   "chain2",
+   "chain3",
+   "arm",
+   "chain2"
+  ],
+  "wheel down goes back": "arm",
+  "one socket (limb_root on spine_3) found on the stand before anything is built": [
+   "Arm:spine_3"
+  ],
+  "make_state_ms_tube": 7.080600000335835,
+  "tube case: state ok, fields present (centre line, rings, root, tip, joint dots, ghost bones, socket ring)": {
+   "n": 34,
+   "joints": [
+    "joint:shoulder",
+    "joint:elbow",
+    "joint:wrist",
+    "joint:hand_tip"
+   ]
+  },
+  "ghost changes with the variant (bones: arm 3, chain2 4, chain3 5)": {
+   "arm": 3,
+   "chain2": 4,
+   "chain3": 5
+  },
+  "review patch: chain2 on a straight arm spaces its elbows evenly (3 segments within 25 % of each other)": [
+   0.157,
+   0.157,
+   0.157
+  ],
+  "flip moves the root to the other end": 0.602,
+  "make_state_ms_socket": 7.855499992729165,
+  "socket case: the socket is hot and the tube root sits on it": 0.0,
+  "doubtful case (aim at the chest, limb radius limit 4 cm): flagged, message given, only seed marks and sockets drawn": [
+   "doubtful",
+   "too thick for a limb (21 cm along the ray)"
+  ],
+  "a ray that hits nothing: doubtful, 'no mesh' message": "the ray hits no mesh",
+  "session: begin adds handler, cursor and timer; end (twice) removes them": [
+   1,
+   "CROSSHAIR",
+   1
+  ],
+  "reports": [
+   "Built Arm.R: 14 bones, 5 deform, on Bare Copy Rig, mesh bound (region (new bones only, blended; the rest of the mesh is untouched))",
+   "Rig part: boom"
+  ],
+  "finish: confirm builds, returns FINISHED, handler/cursor/timer gone": [
+   "{'FINISHED'}",
+   [
+    "Bare Copy Rig"
+   ]
+  ],
+  "review patch: a drop without a socket on a mesh an armature already deforms is doubtful and refused": "the mesh is already bound to Arm: drop on a socket",
+  "review patch: a new armature carries bfa_rig_body (the root bone)": [
+   "bfa_rig_version",
+   "bfa_rig_prov",
+   "bfa_rig_source",
+   "bfa_rig_body"
+  ],
+  "remove last built part (new armature on the mesh): armature, modifier and groups gone": "removed",
+  "operator build: bones added, part collection added": 13,
+  "the built arm exposes a digit_root socket at its wrist, and the shelf part can plug into it": [
+   "Arm:spine_3",
+   "Arm:DEF-hand.R"
+  ],
+  "aim at the wrist socket: it is the hot one": 1,
+  "second part built on the wrist: its first bone is parented to DEF-hand.R, names are new, ids unique, no duplicate description ids": [
+   [
+    "seg1.R",
+    "seg2.R",
+    "seg3.R",
+    "hand.R"
+   ],
+   "DEF-hand.R"
+  ],
+  "remove last built part (chain2 at the socket): bones, collection and groups gone": [
+   "removed",
+   12,
+   8
+  ],
+  "weights of the body are back as before the part was built (max difference)": 0.0,
+  "scene objects unchanged after all builds on the stand": [
+   "Arm",
+   "BIPED Light"
+  ],
+  "one undo step takes the whole built part away (bones, groups, collections back)": [
+   17,
+   30,
+   17,
+   true
+  ]
+ }
+}

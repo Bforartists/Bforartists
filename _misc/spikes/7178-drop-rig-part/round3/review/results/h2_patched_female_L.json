@@ -1,0 +1,86 @@
+{
+ "case": "female",
+ "side": "L",
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "socket": null,
+  "hinted": false
+ },
+ "build_ms": 285.5,
+ "report_bind": {
+  "mode": "around the part: 1752 of 12502 vertices",
+  "ms": 186.91279999984545,
+  "vertices_without_heat_weights_fixed": 0,
+  "vertices_unweighted_beyond_mask": 10750
+ },
+ "joint_err_mm": {
+  "shoulder": 10.7,
+  "elbow": 10.6,
+  "wrist": 12.5
+ },
+ "user_group": {
+  "vertices": 12502,
+  "kept_at_1": 12502,
+  "changed": 0,
+  "removed": 0
+ },
+ "weights": {
+  "vertices": 12502,
+  "with_new_weight": 1752,
+  "full": 428
+ },
+ "ik_bend": {
+  "elbow_moved_mm": 142.5,
+  "backward_share": 0.615,
+  "down_share": -0.716
+ },
+ "far_vertices": {
+  "far": 6158,
+  "moved_over_1mm": 0,
+  "max_mm": 0.0
+ },
+ "arm_vertices_moved_mm_median": 45.0,
+ "clothes": {
+  "GEO-body_female_stylized.eye.L": {
+   "vertices": 802,
+   "moved_over_1mm": 0,
+   "bound": false
+  },
+  "GEO-body_female_stylized.eye.R": {
+   "vertices": 802,
+   "moved_over_1mm": 0,
+   "bound": false
+  }
+ },
+ "description": {
+  "version": 1,
+  "ids": 10,
+  "duplicate_ids": [],
+  "unresolved": [],
+  "parts": [
+   "Arm.L"
+  ]
+ },
+ "ops_7179": {
+  "switch_to_fk": {
+   "result": [
+    "FINISHED"
+   ],
+   "residual_mm_deg": [
+    0.0,
+    0.0
+   ]
+  },
+  "switch_to_ik": {
+   "result": [
+    "FINISHED"
+   ],
+   "residual_mm_deg": [
+    0.002,
+    6.48
+   ]
+  }
+ },
+ "saved": "h2_female_L.blend"
+}

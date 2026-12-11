@@ -1,0 +1,117 @@
+# Not included
+
+Left out of the published record, and why.
+
+- brief or backup: 2 item(s)
+  - `BRIEF_7178_V4.md`
+  - `review/REVIEW_BRIEF.md`
+- dir __pycache__: 3 item(s)
+  - `review/work/tests/__pycache__`
+  - `rr/work/tests/__pycache__`
+  - `tests/__pycache__`
+- dir blend: 4 item(s)
+  - `blend`
+  - `review/work/blend`
+  - `review/work_patched/blend`
+  - `rr/work/blend`
+- dir logs: 7 item(s)
+  - `logs`
+  - `results/review_rerun/logs`
+  - `review/logs`
+  - `review/work/logs`
+  - `review/work_patched/logs`
+  - `rr/logs`
+  - `rr/work/logs`
+- dir session: 4 item(s)
+  - `session`
+  - `review/work/session`
+  - `review/work_patched/session`
+  - `rr/work/session`
+- dir tmp: 5 item(s)
+  - `tmp`
+  - `review/tmp`
+  - `review/work/tmp`
+  - `review/work_patched/tmp`
+  - `rr/tmp`
+- dir userres: 2 item(s)
+  - `review/userres`
+  - `rr/userres`
+- dir userres_head: 1 item(s)
+  - `userres_head`
+- dir userres_live: 1 item(s)
+  - `userres_live`
+- dir userres_user_opengl: 2 item(s)
+  - `userres_user_opengl`
+  - `review/work/userres_user_opengl`
+- dir userres_user_vulkan: 2 item(s)
+  - `userres_user_vulkan`
+  - `review/work_patched/userres_user_vulkan`
+- ext .blend: 8 item(s)
+  - `baseline_v3/bfa_rigging/parts.blend`
+  - `bfa_rigging/parts.blend`
+  - `review/code_patched/bfa_rigging/parts.blend`
+  - `review/work/baseline_v3/bfa_rigging/parts.blend`
+  - `review/work/bfa_rigging/parts.blend`
+  - `review/work_patched/bfa_rigging/parts.blend`
+  - `rr/work/baseline_v3/bfa_rigging/parts.blend`
+  - `rr/work/bfa_rigging/parts.blend`
+- ext .png: 695 item(s)
+  - `baseline_v3/bfa_rigging/part_arm_preview.png`
+  - `bfa_rigging/part_arm_preview.png`
+  - `bfa_rigging/part_leg_preview.png`
+  - `bfa_rigging/part_spine_preview.png`
+  - `probe/sc_198k.png`
+  - `probe/sc_3k.png`
+  - `probe/trunk_female.png`
+  - `probe/trunk_heavy.png`
+  - `probe/trunk_light.png`
+  - `probe/trunk_male.png`
+  - `review/code_patched/bfa_rigging/part_arm_preview.png`
+  - `review/code_patched/bfa_rigging/part_leg_preview.png`
+  - `review/code_patched/bfa_rigging/part_spine_preview.png`
+  - `review/work/baseline_v3/bfa_rigging/part_arm_preview.png`
+  - `review/work/bfa_rigging/part_arm_preview.png`
+  - `review/work/bfa_rigging/part_leg_preview.png`
+  - `review/work/bfa_rigging/part_spine_preview.png`
+  - `review/work/screens/launcher_apose_OPENGL.png`
+  - `review/work/screens/launcher_flow_OPENGL.png`
+  - `review/work/screens/launcher_light_OPENGL.png`
+  - `review/work/screens/launcher_sculpt_OPENGL.png`
+  - `review/work/screens/launcher_stand_OPENGL.png`
+  - `review/work/screens/launcher_two_OPENGL.png`
+  - `review/work/screens/rbind_female_opengl_01_posed_front_left_auto_right_proxy.png`
+  - `review/work/screens/rbind_female_opengl_02_posed_shoulders_closeup.png`
+  - `review/work/screens/rbind_female_opengl_03_auto_side.png`
+  - `review/work/screens/rbind_female_opengl_04_proxy_side.png`
+  - `review/work/screens/rbind_sculpt3k_opengl_01_posed_front_left_auto_right_proxy.png`
+  - `review/work/screens/rbind_sculpt3k_opengl_03_auto_side.png`
+  - `review/work/screens/rbind_sculpt3k_opengl_04_proxy_side.png`
+  - `review/work/screens/rflow_female_opengl_00_ready.png`
+  - `review/work/screens/rflow_female_opengl_01_spine_mid.png`
+  - `review/work/screens/rflow_female_opengl_02_armL_mid.png`
+  - `review/work/screens/rflow_female_opengl_02_armR_mid.png`
+  - `review/work/screens/rflow_female_opengl_02_legL_mid.png`
+  - `review/work/screens/rflow_female_opengl_02_legR_mid.png`
+  - `review/work/screens/rflow_female_opengl_03_built_front.png`
+  - `review/work/screens/rflow_female_opengl_04_posed_front.png`
+  - `review/work/screens/rflow_female_opengl_05_posed_side.png`
+  - `review/work/screens/rflow_female_opengl_06_posed_shoulders_closeup.png`
+- json over 60 KB: 16 item(s)
+  - `results/m1_female_ortho.json`
+  - `results/m1_female_persp.json`
+  - `results/m1_female_persp_always.json`
+  - `results/m1_female_persp_never.json`
+  - `results/m1_heavy_ortho.json`
+  - `results/m1_heavy_persp.json`
+  - `results/m1_heavy_persp_always.json`
+  - `results/m1_heavy_persp_never.json`
+  - `results/m1_light_ortho.json`
+  - `results/m1_light_persp.json`
+  - `results/m1_light_persp_always.json`
+  - `results/m1_light_persp_never.json`
+  - `results/m1_male_ortho.json`
+  - `results/m1_male_persp.json`
+  - `results/m1_male_persp_always.json`
+  - `results/m1_male_persp_never.json`
+
+Rules: no Blender files (`.blend`), no settings, temp, log or session folders, no JSON over 60 KB, no builder briefs. The built `.blend` files are reproduced by the scripts.

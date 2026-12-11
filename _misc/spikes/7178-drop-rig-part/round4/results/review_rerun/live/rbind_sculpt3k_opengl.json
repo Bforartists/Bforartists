@@ -1,0 +1,44 @@
+{
+ "tag": "rbind_sculpt3k",
+ "backend": "opengl",
+ "checks": [],
+ "builds": {
+  "auto": {
+   "kind": "ok",
+   "ms": 109.9,
+   "bind": "around the part: 2988 of 2990 vertices",
+   "armature": "Mirrored skin modifier mesh__0.001 Rig"
+  },
+  "proxy": {
+   "kind": "ok",
+   "ms": 205.4,
+   "bind": "from proxy (5844 vertices): 2988 of 2990 real vertices weighted",
+   "armature": "Mirrored skin modifier mesh__0.001 PROXYBIND Rig"
+  }
+ },
+ "posed_difference_mm": {
+  "max": 33.5,
+  "p99": 21.1,
+  "median": 5.16,
+  "over_10mm": 764,
+  "vertices": 2990
+ },
+ "frame": {
+  "FRONT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 1.217167615890503
+  },
+  "RIGHT": {
+   "centre_px": [
+    542.0,
+    398.5
+   ],
+   "distance": 1.2171674966812134
+  }
+ },
+ "elapsed_s": 9.9,
+ "all_ok": true
+}

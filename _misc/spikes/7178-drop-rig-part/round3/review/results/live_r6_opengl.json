@@ -1,0 +1,34 @@
+{
+ "tag": "r6",
+ "backend": "opengl",
+ "checks": [],
+ "notes": {
+  "rereg_shot": "r6_opengl_01_after_reregister.png",
+  "rereg_shot2": "r6_opengl_02_after_reregister_3s.png",
+  "reload_shot": "r6_opengl_03_after_reload.png",
+  "end_shot": "r6_opengl_04_end.png",
+  "results": {
+   "before": true,
+   "shelf_after_unregister": "VIEW3D_AST_object",
+   "kit_value_after_register": true,
+   "shelf_after_register": "VIEW3D_AST_bfa_rig_parts",
+   "libraries": [
+    "User Library",
+    "Rig Kit Parts"
+   ],
+   "drag_after_register_1": false,
+   "drag_after_register_2": false,
+   "drag_after_register_3": false,
+   "shelf_after_reload": "VIEW3D_AST_bfa_rig_parts",
+   "drag_after_reload": false,
+   "saved_after_reload_without_unregister": [],
+   "unregister_after_reload": "RuntimeError(\"unregister_class(...):, missing bl_rna attribute from '_RNAMeta' instance (may not be registered)\")",
+   "object_poll_after": "_make_poll.<locals>.poll",
+   "object_asset_poll_after": "_make_asset_poll.<locals>.asset_poll",
+   "shelf_end": "VIEW3D_AST_bfa_rig_parts"
+  }
+ },
+ "gpu_backend": "OPENGL",
+ "elapsed_s": 28.4,
+ "all_ok": true
+}

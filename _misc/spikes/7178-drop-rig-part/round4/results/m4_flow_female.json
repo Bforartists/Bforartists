@@ -1,0 +1,313 @@
+{
+ "subject": "female",
+ "steps": [
+  {
+   "label": "spine",
+   "kind": "ok",
+   "reason": "",
+   "socket_seed_reason": null,
+   "finder": "trunk",
+   "target": "GEO-body_female_stylized",
+   "search_ms": 71.4,
+   "socket": null,
+   "attach": null,
+   "built": true,
+   "build_ms": 337.9,
+   "bones": 10,
+   "bind": "around the part: 5216 of 12502 vertices",
+   "attach_text": "new armature",
+   "joints": {
+    "pelvis": [
+     -4.495,
+     0.068,
+     0.858
+    ],
+    "spine_1": [
+     -4.495,
+     0.059,
+     0.955
+    ],
+    "spine_2": [
+     -4.495,
+     0.04,
+     1.064
+    ],
+    "chest": [
+     -4.495,
+     0.066,
+     1.185
+    ],
+    "neck_base": [
+     -4.495,
+     0.071,
+     1.295
+    ]
+   }
+  },
+  {
+   "label": "arm.L",
+   "kind": "ok",
+   "reason": "",
+   "socket_seed_reason": null,
+   "finder": "limb",
+   "target": "GEO-body_female_stylized",
+   "search_ms": 32.4,
+   "socket": "GEO-body_female_stylized Rig:SOCK-shoulder.L",
+   "attach": null,
+   "built": true,
+   "build_ms": 424.2,
+   "bones": 13,
+   "bind": "new bones only, blended",
+   "attach_text": "socket GEO-body_female_stylized Rig:SOCK-shoulder.L",
+   "joints": {
+    "shoulder": [
+     -4.378,
+     0.1,
+     1.234
+    ],
+    "elbow": [
+     -4.253,
+     0.103,
+     1.05
+    ],
+    "wrist": [
+     -4.168,
+     0.071,
+     0.885
+    ],
+    "hand_tip": [
+     -4.158,
+     0.064,
+     0.729
+    ]
+   }
+  },
+  {
+   "label": "arm.R",
+   "kind": "ok",
+   "reason": "",
+   "socket_seed_reason": null,
+   "finder": "limb",
+   "target": "GEO-body_female_stylized",
+   "search_ms": 23.1,
+   "socket": "GEO-body_female_stylized Rig:SOCK-shoulder.R",
+   "attach": null,
+   "built": true,
+   "build_ms": 480.4,
+   "bones": 13,
+   "bind": "new bones only, blended",
+   "attach_text": "socket GEO-body_female_stylized Rig:SOCK-shoulder.R",
+   "joints": {
+    "shoulder": [
+     -4.612,
+     0.1,
+     1.234
+    ],
+    "elbow": [
+     -4.736,
+     0.103,
+     1.05
+    ],
+    "wrist": [
+     -4.821,
+     0.071,
+     0.885
+    ],
+    "hand_tip": [
+     -4.832,
+     0.064,
+     0.729
+    ]
+   }
+  },
+  {
+   "label": "leg.L",
+   "kind": "ok",
+   "reason": "",
+   "socket_seed_reason": null,
+   "finder": "limb",
+   "target": "GEO-body_female_stylized",
+   "search_ms": 14.3,
+   "socket": "GEO-body_female_stylized Rig:SOCK-hip.L",
+   "attach": null,
+   "built": true,
+   "build_ms": 567.8,
+   "bones": 21,
+   "bind": "new bones only, blended",
+   "attach_text": "socket GEO-body_female_stylized Rig:SOCK-hip.L",
+   "joints": {
+    "hip": [
+     -4.429,
+     0.068,
+     0.858
+    ],
+    "knee": [
+     -4.419,
+     0.056,
+     0.493
+    ],
+    "ankle": [
+     -4.424,
+     0.087,
+     0.106
+    ],
+    "toe_tip": [
+     -4.389,
+     -0.05,
+     0.011
+    ]
+   }
+  },
+  {
+   "label": "leg.R",
+   "kind": "ok",
+   "reason": "",
+   "socket_seed_reason": null,
+   "finder": "limb",
+   "target": "GEO-body_female_stylized",
+   "search_ms": 14.6,
+   "socket": "GEO-body_female_stylized Rig:SOCK-hip.R",
+   "attach": null,
+   "built": true,
+   "build_ms": 637.2,
+   "bones": 21,
+   "bind": "new bones only, blended",
+   "attach_text": "socket GEO-body_female_stylized Rig:SOCK-hip.R",
+   "joints": {
+    "hip": [
+     -4.564,
+     0.068,
+     0.858
+    ],
+    "knee": [
+     -4.57,
+     0.056,
+     0.494
+    ],
+    "ankle": [
+     -4.565,
+     0.087,
+     0.106
+    ],
+    "toe_tip": [
+     -4.601,
+     -0.05,
+     0.011
+    ]
+   }
+  }
+ ],
+ "rig_after_spine": true,
+ "sockets": {
+  "SOCK-shoulder.L": [
+   -4.378,
+   0.1,
+   1.234
+  ],
+  "SOCK-shoulder.R": [
+   -4.612,
+   0.1,
+   1.234
+  ],
+  "SOCK-neck": [
+   -4.495,
+   0.071,
+   1.295
+  ],
+  "SOCK-hip.L": [
+   -4.429,
+   0.068,
+   0.858
+  ],
+  "SOCK-hip.R": [
+   -4.564,
+   0.068,
+   0.858
+  ]
+ },
+ "armatures": [
+  "GEO-body_female_stylized Rig"
+ ],
+ "validate": {
+  "errors": [],
+  "parts": [
+   "Arm.L",
+   "Arm.R",
+   "Leg.L",
+   "Leg.R",
+   "Spine"
+  ],
+  "controls": 24
+ },
+ "bones": 78,
+ "armature_modifiers_on_mesh": [
+  [
+   "Armature",
+   "GEO-body_female_stylized Rig"
+  ]
+ ],
+ "pose": [
+  {
+   "label": "ik_hand.L",
+   "legs_below_z": null,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "near_vertices": 1602,
+   "near_moved_over_5mm": 1596,
+   "near_max_mm": 216.6,
+   "far_vertices": 6386,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0
+  },
+  {
+   "label": "ik_foot.L",
+   "legs_below_z": null,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "near_vertices": 1713,
+   "near_moved_over_5mm": 1700,
+   "near_max_mm": 263.0,
+   "far_vertices": 6308,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0
+  },
+  {
+   "label": "ik_hand.R",
+   "legs_below_z": null,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "near_vertices": 1602,
+   "near_moved_over_5mm": 1596,
+   "near_max_mm": 216.6,
+   "far_vertices": 6386,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0
+  },
+  {
+   "label": "ik_foot.R",
+   "legs_below_z": null,
+   "legs_vertices": 0,
+   "legs_moved_over_1mm": 0,
+   "near_vertices": 1712,
+   "near_moved_over_5mm": 1711,
+   "near_max_mm": 264.6,
+   "far_vertices": 6304,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0
+  },
+  {
+   "label": "spine_1 turn",
+   "legs_below_z": 0.7,
+   "legs_vertices": 3810,
+   "legs_moved_over_1mm": 0,
+   "near_vertices": 2069,
+   "near_moved_over_5mm": 2015,
+   "near_max_mm": 156.9,
+   "far_vertices": 3076,
+   "far_moved_over_1mm": 0,
+   "far_max_mm": 0.0
+  }
+ ],
+ "saved": "m4_female",
+ "text_blocks": 0
+}

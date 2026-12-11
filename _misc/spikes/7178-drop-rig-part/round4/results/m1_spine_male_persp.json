@@ -1,0 +1,230 @@
+{
+ "subject": "male",
+ "mode": "persp",
+ "is_proxy": false,
+ "drops": [
+  {
+   "view": "front",
+   "aim": "chest",
+   "found": true,
+   "reason": "",
+   "ms": 19.7,
+   "patch": 1452,
+   "length": 0.596,
+   "err": {
+    "pelvis": 83.8,
+    "neck": 29.2,
+    "shoulder_L": 34.1,
+    "shoulder_R": 34.1,
+    "hip_L": 44.4,
+    "hip_R": 57.3
+   },
+   "estimated": [],
+   "crotch": false
+  },
+  {
+   "view": "front",
+   "aim": "belly",
+   "found": true,
+   "reason": "",
+   "ms": 6.8,
+   "patch": 1565,
+   "length": 0.583,
+   "err": {
+    "pelvis": 97.0,
+    "neck": 29.2,
+    "shoulder_L": 34.1,
+    "shoulder_R": 34.1,
+    "hip_L": 56.2,
+    "hip_R": 60.5
+   },
+   "estimated": [],
+   "crotch": true
+  },
+  {
+   "view": "back",
+   "aim": "chest",
+   "found": true,
+   "reason": "",
+   "ms": 6.4,
+   "patch": 1437,
+   "length": 0.595,
+   "err": {
+    "pelvis": 83.8,
+    "neck": 29.2,
+    "shoulder_L": 33.5,
+    "shoulder_R": 33.5,
+    "hip_L": 44.4,
+    "hip_R": 57.3
+   },
+   "estimated": [],
+   "crotch": false
+  },
+  {
+   "view": "back",
+   "aim": "belly",
+   "found": true,
+   "reason": "",
+   "ms": 7.3,
+   "patch": 1628,
+   "length": 0.585,
+   "err": {
+    "pelvis": 94.8,
+    "neck": 29.2,
+    "shoulder_L": 34.6,
+    "shoulder_R": 34.4,
+    "hip_L": 53.7,
+    "hip_R": 58.0
+   },
+   "estimated": [],
+   "crotch": true
+  },
+  {
+   "view": "three_q_fl",
+   "aim": "chest",
+   "found": false,
+   "reason": "too short for a trunk (25 cm, expected about 55 cm): a part of a limb or a head (the kit assumes the object's own frame: Z up, shoulders along X, facing -Y; a mesh turned in its data is not found)",
+   "ms": 1.1,
+   "patch": 109,
+   "length": 0.0
+  },
+  {
+   "view": "three_q_fl",
+   "aim": "belly",
+   "found": true,
+   "reason": "",
+   "ms": 6.8,
+   "patch": 1625,
+   "length": 0.588,
+   "err": {
+    "pelvis": 91.7,
+    "neck": 29.3,
+    "shoulder_L": 34.1,
+    "shoulder_R": 35.2,
+    "hip_L": 50.8,
+    "hip_R": 50.8
+   },
+   "estimated": [],
+   "crotch": true
+  },
+  {
+   "view": "three_q_fr",
+   "aim": "chest",
+   "found": false,
+   "reason": "too short for a trunk (25 cm, expected about 55 cm): a part of a limb or a head (the kit assumes the object's own frame: Z up, shoulders along X, facing -Y; a mesh turned in its data is not found)",
+   "ms": 1.1,
+   "patch": 109,
+   "length": 0.0
+  },
+  {
+   "view": "three_q_fr",
+   "aim": "belly",
+   "found": true,
+   "reason": "",
+   "ms": 7.6,
+   "patch": 1625,
+   "length": 0.588,
+   "err": {
+    "pelvis": 92.0,
+    "neck": 29.3,
+    "shoulder_L": 35.2,
+    "shoulder_R": 34.1,
+    "hip_L": 50.8,
+    "hip_R": 54.9
+   },
+   "estimated": [],
+   "crotch": true
+  },
+  {
+   "view": "three_q_bl",
+   "aim": "chest",
+   "found": true,
+   "reason": "",
+   "ms": 6.2,
+   "patch": 1420,
+   "length": 0.559,
+   "err": {
+    "pelvis": 120.1,
+    "neck": 29.8,
+    "shoulder_L": 33.8,
+    "shoulder_R": 31.2,
+    "hip_L": 91.7,
+    "hip_R": 93.3
+   },
+   "estimated": [],
+   "crotch": true
+  },
+  {
+   "view": "three_q_bl",
+   "aim": "belly",
+   "found": true,
+   "reason": "",
+   "ms": 6.8,
+   "patch": 1641,
+   "length": 0.586,
+   "err": {
+    "pelvis": 93.4,
+    "neck": 29.1,
+    "shoulder_L": 34.4,
+    "shoulder_R": 34.6,
+    "hip_L": 52.8,
+    "hip_R": 51.7
+   },
+   "estimated": [],
+   "crotch": true
+  },
+  {
+   "view": "low_front_up",
+   "aim": "chest",
+   "found": true,
+   "reason": "",
+   "ms": 6.1,
+   "patch": 1455,
+   "length": 0.596,
+   "err": {
+    "pelvis": 83.8,
+    "neck": 29.2,
+    "shoulder_L": 34.1,
+    "shoulder_R": 34.1,
+    "hip_L": 44.4,
+    "hip_R": 57.3
+   },
+   "estimated": [],
+   "crotch": false
+  },
+  {
+   "view": "low_front_up",
+   "aim": "belly",
+   "found": true,
+   "reason": "",
+   "ms": 7.5,
+   "patch": 1718,
+   "length": 0.579,
+   "err": {
+    "pelvis": 100.3,
+    "neck": 29.5,
+    "shoulder_L": 35.2,
+    "shoulder_R": 35.2,
+    "hip_L": 55.9,
+    "hip_R": 56.8
+   },
+   "estimated": [],
+   "crotch": true
+  }
+ ],
+ "found": 10,
+ "n": 12,
+ "median_err_mm": {
+  "pelvis": 92.7,
+  "neck": 29.2,
+  "shoulder_L": 34.1,
+  "shoulder_R": 34.1,
+  "hip_L": 51.8,
+  "hip_R": 57.3
+ },
+ "ms_med": 6.8,
+ "estimated_counts": {},
+ "refusals": {
+  "too short for a trunk (25 cm, expected about 55 cm): a part of a limb ": 2
+ }
+}

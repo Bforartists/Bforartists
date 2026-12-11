@@ -1,0 +1,210 @@
+{
+ "tag": "r2",
+ "backend": "opengl",
+ "checks": [
+  {
+   "name": "right button cancels: nothing built",
+   "ok": true,
+   "bones": 17,
+   "variant": "arm"
+  },
+  {
+   "name": "release over any non-viewport place builds nothing",
+   "ok": true,
+   "rel": {
+    "shelf_header": {
+     "invoked": true,
+     "state_before_release": "outside",
+     "bones": 17,
+     "objects_same": true,
+     "handlers": 0
+    },
+    "toolbar": {
+     "invoked": true,
+     "state_before_release": "outside",
+     "bones": 17,
+     "objects_same": true,
+     "handlers": 0
+    },
+    "header": {
+     "invoked": true,
+     "state_before_release": "outside",
+     "bones": 17,
+     "objects_same": true,
+     "handlers": 0
+    },
+    "sidebar": {
+     "invoked": true,
+     "state_before_release": "outside",
+     "bones": 17,
+     "objects_same": true,
+     "handlers": 0
+    },
+    "outliner_editor": {
+     "invoked": true,
+     "state_before_release": "outside",
+     "bones": 17,
+     "objects_same": true,
+     "handlers": 0
+    },
+    "properties_editor": {
+     "invoked": true,
+     "state_before_release": "outside",
+     "bones": 17,
+     "objects_same": true,
+     "handlers": 0
+    },
+    "timeline_editor": {
+     "invoked": true,
+     "state_before_release": "outside",
+     "bones": 17,
+     "objects_same": true,
+     "handlers": 0
+    },
+    "navigation_gizmo": {
+     "invoked": true,
+     "state_before_release": "doubtful",
+     "bones": 17,
+     "objects_same": true,
+     "handlers": 0
+    }
+   }
+  },
+  {
+   "name": "first arm built, it has a wrist socket",
+   "ok": false,
+   "bones": 17
+  },
+  {
+   "name": "click on the tile starts the drop",
+   "ok": true,
+   "inv": [
+    {
+     "type": "LEFTMOUSE",
+     "value": "RELEASE",
+     "context_asset": false,
+     "library_type": "CUSTOM",
+     "library_id": "Rig Kit Parts",
+     "relative_id": "parts.blend\\Object\\Part Arm",
+     "mouse": [
+      42,
+      87
+     ]
+    }
+   ]
+  },
+  {
+   "name": "second click builds",
+   "ok": false,
+   "before": 17,
+   "after": 17
+  },
+  {
+   "name": "click mode then Esc builds nothing",
+   "ok": true,
+   "bones": 17
+  }
+ ],
+ "notes": {
+  "drag_patterns_2": {
+   "one_jump_then_1px": {
+    "invoked": false,
+    "state": null,
+    "bones": 17
+   },
+   "first_move_80px_up_then_target": {
+    "invoked": true,
+    "state": "ok",
+    "bones": 17
+   },
+   "first_move_150px_then_target": {
+    "invoked": true,
+    "state": "ok",
+    "bones": 17
+   },
+   "one_jump_again": {
+    "invoked": true,
+    "state": "ok",
+    "bones": 17
+   },
+   "two_moves_inside_tile_then_jump": {
+    "invoked": true,
+    "state": "ok",
+    "bones": 17
+   }
+  },
+  "wheel_variant": "arm",
+  "wheel_shot": "r2_opengl_01_wheel_on_socket.png",
+  "release_over": {
+   "shelf_header": {
+    "invoked": true,
+    "state_before_release": "outside",
+    "bones": 17,
+    "objects_same": true,
+    "handlers": 0
+   },
+   "toolbar": {
+    "invoked": true,
+    "state_before_release": "outside",
+    "bones": 17,
+    "objects_same": true,
+    "handlers": 0
+   },
+   "header": {
+    "invoked": true,
+    "state_before_release": "outside",
+    "bones": 17,
+    "objects_same": true,
+    "handlers": 0
+   },
+   "sidebar": {
+    "invoked": true,
+    "state_before_release": "outside",
+    "bones": 17,
+    "objects_same": true,
+    "handlers": 0
+   },
+   "outliner_editor": {
+    "invoked": true,
+    "state_before_release": "outside",
+    "bones": 17,
+    "objects_same": true,
+    "handlers": 0
+   },
+   "properties_editor": {
+    "invoked": true,
+    "state_before_release": "outside",
+    "bones": 17,
+    "objects_same": true,
+    "handlers": 0
+   },
+   "timeline_editor": {
+    "invoked": true,
+    "state_before_release": "outside",
+    "bones": 17,
+    "objects_same": true,
+    "handlers": 0
+   },
+   "navigation_gizmo": {
+    "invoked": true,
+    "state_before_release": "doubtful",
+    "bones": 17,
+    "objects_same": true,
+    "handlers": 0
+   }
+  },
+  "sockets_after_first": [
+   [
+    "Arm:spine_3",
+    "limb_root"
+   ]
+  ],
+  "click_follow_state": "doubtful",
+  "click_follow_shot": "r2_opengl_05_click_follow.png",
+  "selected_after_click_build": [],
+  "end_shot": "r2_opengl_06_end.png"
+ },
+ "gpu_backend": "OPENGL",
+ "elapsed_s": 50.3,
+ "all_ok": false
+}

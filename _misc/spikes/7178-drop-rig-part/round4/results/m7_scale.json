@@ -1,0 +1,78 @@
+{
+ "scaled_1.3": [
+  [
+   "spine",
+   "ok",
+   ""
+  ],
+  [
+   "arm.L",
+   "ok",
+   "",
+   0.9
+  ],
+  [
+   "arm.R",
+   "ok",
+   "",
+   0.9
+  ],
+  [
+   "leg.L",
+   "ok",
+   "",
+   1.3
+  ],
+  [
+   "leg.R",
+   "ok",
+   "",
+   1.3
+  ]
+ ],
+ "scaled_0.5": [
+  [
+   "spine",
+   "ok",
+   ""
+  ],
+  [
+   "arm.L",
+   "ok",
+   "",
+   0.35
+  ],
+  [
+   "arm.R",
+   "ok",
+   "",
+   0.35
+  ],
+  [
+   "leg.L",
+   "ok",
+   "",
+   0.5
+  ],
+  [
+   "leg.R",
+   "ok",
+   "",
+   0.5
+  ]
+ ],
+ "data_turned_90": [
+  [
+   "spine",
+   "doubtful",
+   "too short for a trunk (19 cm, expected about 55 cm): a part of a limb or a head (the kit assumes the object's own frame: Z up, shoulders along X, facing -Y; a m"
+  ]
+ ],
+ "mirror_modifier": [
+  [
+   "spine",
+   "doubtful",
+   "this mesh has a Mirror modifier: the rig would deform only the base half. Apply the modifier (or build on the applied copy) first"
+  ]
+ ]
+}

@@ -1,0 +1,60 @@
+{
+ "subject": "light",
+ "first": {
+  "side": "L",
+  "kind": "ok",
+  "reason": "",
+  "attach": null,
+  "target": "BIPED Light",
+  "bones": 14,
+  "suffix": ".L",
+  "attach_text": "new armature",
+  "new_armature": true,
+  "bind": "around the part: 137 of 666 vertices"
+ },
+ "second": {
+  "side": "R",
+  "kind": "ok",
+  "reason": "",
+  "attach": {
+   "kind": "bone",
+   "rig": "BIPED Light Rig",
+   "bone": "root",
+   "dist": 1.6314680596830826,
+   "why": "the rig's root bone (it has no spine)"
+  },
+  "target": "BIPED Light",
+  "bones": 13,
+  "suffix": ".R",
+  "attach_text": "parented to bone root of BIPED Light Rig (the rig's root bone (it has no spine), 1631 mm from the part's root)",
+  "new_armature": false,
+  "bind": "new bones only, blended"
+ },
+ "armatures": [
+  "BIPED Light Rig"
+ ],
+ "parts": [
+  "Arm.L",
+  "Arm.R"
+ ],
+ "errors": [
+  "armature: bfa_rig_body missing (required in the note)"
+ ],
+ "first_arm_weight_change_outside_0.30m": {
+  "values": 2315,
+  "max": 0.0,
+  "changed": 0
+ },
+ "pose_L": {
+  "near": 117,
+  "near_moved_over_5mm": 117,
+  "far": 463,
+  "far_moved_over_1mm": 10
+ },
+ "pose_R": {
+  "near": 117,
+  "near_moved_over_5mm": 117,
+  "far": 463,
+  "far_moved_over_1mm": 0
+ }
+}

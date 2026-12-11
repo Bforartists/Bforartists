@@ -1,0 +1,12 @@
+{
+ "code": "code_patched",
+ "lookup": {
+  "viewport centre": "viewport",
+  "over the asset shelf": "none",
+  "over the shelf header": "none",
+  "over the sidebar": "none",
+  "over the toolbar": "none",
+  "over the header": "none",
+  "outside the area": "none"
+ }
+}

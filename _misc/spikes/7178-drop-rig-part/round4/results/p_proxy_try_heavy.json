@@ -1,0 +1,29 @@
+{
+ "heavy": {
+  "verts": 4466,
+  "area_local": 1.667,
+  "real_bvh_ms": 0.7,
+  "voxel": {
+   "verts": 6018,
+   "tris": 12016,
+   "build_ms": 15.6,
+   "voxel_local": 0.0192,
+   "dist_mean_mm": 0.86,
+   "dist_max_mm": 10.6,
+   "open_edges": 0,
+   "edges": 18024,
+   "fit_sample_ms": 3.3
+  },
+  "decimate": {
+   "verts": 4466,
+   "tris": 8928,
+   "build_ms": 0.6,
+   "voxel_local": null,
+   "dist_mean_mm": 0.0,
+   "dist_max_mm": 0.0,
+   "open_edges": 0,
+   "edges": 13392,
+   "fit_sample_ms": 3.4
+  }
+ }
+}

@@ -1,0 +1,1217 @@
+{
+ "subject": "sculpt",
+ "vertices": 2990,
+ "drops": 48,
+ "found": 27,
+ "missed": [
+  "the seed is not inside the mesh",
+  "too thick for a limb (53 cm along the ray)",
+  "the seed is not inside the mesh",
+  "too thick for a limb (53 cm along the ray)",
+  "no limb found (tube 10 cm)"
+ ],
+ "root_clusters": [
+  {
+   "n": 9,
+   "at": [
+    -0.152,
+    -1.935,
+    0.02
+   ]
+  },
+  {
+   "n": 8,
+   "at": [
+    -0.143,
+    -2.216,
+    0.012
+   ]
+  },
+  {
+   "n": 3,
+   "at": [
+    -0.326,
+    -1.661,
+    -0.007
+   ]
+  },
+  {
+   "n": 2,
+   "at": [
+    -0.014,
+    -1.996,
+    0.246
+   ]
+  }
+ ],
+ "root_in_main_cluster": 9,
+ "root_end_kinds": {
+  "thicker end": 22,
+  "body": 5
+ },
+ "points_inside": [
+  577,
+  739
+ ],
+ "joints_inside": [
+  79,
+  108
+ ],
+ "with_bend": 19,
+ "ms": {
+  "n": 48,
+  "median": 3.673999999591615,
+  "max": 23.6161000066204,
+  "min": 0.9958000009646639,
+  "mean": 6.29510416820267
+ },
+ "casts": {
+  "n": 48,
+  "median": 808.5,
+  "max": 5571,
+  "min": 201,
+  "mean": 1422.7916666666667
+ },
+ "ms_over_20": 6,
+ "rows": [
+  {
+   "view": "front",
+   "persp": false,
+   "t": 0.15,
+   "ok": false,
+   "reason": "the seed is not inside the mesh",
+   "ms": 2.0185000030323863,
+   "casts": 282,
+   "snapped": null
+  },
+  {
+   "view": "front",
+   "persp": false,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 11.42549999349285,
+   "casts": 2508,
+   "snapped": 2.0,
+   "root": [
+    -0.15151900053024292,
+    -1.9352582693099976,
+    0.01956877112388611
+   ],
+   "tip": [
+    -0.002365410327911377,
+    -1.9904491901397705,
+    0.25219786167144775
+   ],
+   "root_end": "thicker end",
+   "length": 0.3203170105579375,
+   "bends": [
+    22.689695469938307
+   ],
+   "points_inside": [
+    13,
+    18
+   ],
+   "joints_inside": [
+    false,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "front",
+   "persp": false,
+   "t": 0.5,
+   "ok": false,
+   "reason": "too thick for a limb (53 cm along the ray)",
+   "ms": 3.384900002856739,
+   "casts": 739,
+   "snapped": null
+  },
+  {
+   "view": "back",
+   "persp": false,
+   "t": 0.15,
+   "ok": false,
+   "reason": "the seed is not inside the mesh",
+   "ms": 1.3460000045597553,
+   "casts": 278,
+   "snapped": null
+  },
+  {
+   "view": "back",
+   "persp": false,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 5.947300000116229,
+   "casts": 1315,
+   "snapped": 2.0,
+   "root": [
+    -0.014361143112182617,
+    -1.9964280128479004,
+    0.2460111677646637
+   ],
+   "tip": [
+    -0.1347702145576477,
+    -1.9430193901062012,
+    0.0005264878273010254
+   ],
+   "root_end": "thicker end",
+   "length": 0.360414301699486,
+   "bends": [
+    20.171071751232567
+   ],
+   "points_inside": [
+    15,
+    19
+   ],
+   "joints_inside": [
+    true,
+    true,
+    false,
+    false
+   ]
+  },
+  {
+   "view": "back",
+   "persp": false,
+   "t": 0.5,
+   "ok": false,
+   "reason": "too thick for a limb (53 cm along the ray)",
+   "ms": 0.9958000009646639,
+   "casts": 201,
+   "snapped": null
+  },
+  {
+   "view": "low_front_up",
+   "persp": false,
+   "t": 0.15,
+   "ok": false,
+   "reason": "no limb found (tube 10 cm)",
+   "ms": 4.415900009917095,
+   "casts": 980,
+   "snapped": null
+  },
+  {
+   "view": "low_front_up",
+   "persp": false,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 1.5015000099083409,
+   "casts": 318,
+   "snapped": null,
+   "root": [
+    -0.14316710829734802,
+    -2.2157552242279053,
+    0.012139469385147095
+   ],
+   "tip": [
+    -0.07044804096221924,
+    -2.4478282928466797,
+    0.05779355764389038
+   ],
+   "root_end": "thicker end",
+   "length": 0.25233500288870025,
+   "bends": [],
+   "points_inside": [
+    10,
+    10
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "low_front_up",
+   "persp": false,
+   "t": 0.5,
+   "ok": false,
+   "reason": "the seed is not inside the mesh",
+   "ms": 1.035499997669831,
+   "casts": 212,
+   "snapped": null
+  },
+  {
+   "view": "top",
+   "persp": false,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 20.04399998986628,
+   "casts": 4707,
+   "snapped": 4.0,
+   "root": [
+    -0.19103938341140747,
+    -2.096937656402588,
+    0.014771103858947754
+   ],
+   "tip": [
+    -0.07364118099212646,
+    -2.47902250289917,
+    0.030794143676757812
+   ],
+   "root_end": "thicker end",
+   "length": 0.44540460751683664,
+   "bends": [],
+   "points_inside": [
+    40,
+    46
+   ],
+   "joints_inside": [
+    false,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "top",
+   "persp": false,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 2.0555000082822517,
+   "casts": 442,
+   "snapped": null,
+   "root": [
+    -0.0929948091506958,
+    -1.9824819564819336,
+    0.01897341012954712
+   ],
+   "tip": [
+    -0.3581770956516266,
+    -2.106470823287964,
+    -0.07134354114532471
+   ],
+   "root_end": "thicker end",
+   "length": 0.31328650066277053,
+   "bends": [],
+   "points_inside": [
+    13,
+    17
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "view": "top",
+   "persp": false,
+   "t": 0.5,
+   "ok": true,
+   "reason": "",
+   "ms": 4.296400002203882,
+   "casts": 1001,
+   "snapped": null,
+   "root": [
+    -0.4331427812576294,
+    -1.3904145956039429,
+    0.10425868630409241
+   ],
+   "tip": [
+    -0.27409082651138306,
+    -2.4330854415893555,
+    -0.029419362545013428
+   ],
+   "root_end": "body",
+   "length": 1.1475460371934167,
+   "bends": [
+    36.874972140131995
+   ],
+   "points_inside": [
+    27,
+    38
+   ],
+   "joints_inside": [
+    true,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "view": "three_q_fl",
+   "persp": false,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 2.7883000002475455,
+   "casts": 614,
+   "snapped": null,
+   "root": [
+    -0.28120625019073486,
+    -2.0934066772460938,
+    -0.04785442352294922
+   ],
+   "tip": [
+    -0.2517337203025818,
+    -2.4188740253448486,
+    -0.01875939965248108
+   ],
+   "root_end": "thicker end",
+   "length": 0.39866120867469884,
+   "bends": [
+    18.967932221387528
+   ],
+   "points_inside": [
+    19,
+    28
+   ],
+   "joints_inside": [
+    false,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "three_q_fl",
+   "persp": false,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 3.3823999983724207,
+   "casts": 642,
+   "snapped": null,
+   "root": [
+    -0.003306567668914795,
+    -2.0224857330322266,
+    0.23761102557182312
+   ],
+   "tip": [
+    -0.16273975372314453,
+    -1.9236233234405518,
+    0.01913180947303772
+   ],
+   "root_end": "thicker end",
+   "length": 0.37347756630247164,
+   "bends": [
+    19.63013613689319
+   ],
+   "points_inside": [
+    21,
+    26
+   ],
+   "joints_inside": [
+    true,
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "view": "three_q_fl",
+   "persp": false,
+   "t": 0.5,
+   "ok": false,
+   "reason": "too long for a limb (161 cm: the line ran on into the body)",
+   "ms": 22.204900000360794,
+   "casts": 5318,
+   "snapped": null
+  },
+  {
+   "view": "three_q_fr",
+   "persp": false,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 2.3699000012129545,
+   "casts": 480,
+   "snapped": null,
+   "root": [
+    -0.1405964493751526,
+    -2.104092836380005,
+    -0.00426068902015686
+   ],
+   "tip": [
+    -0.10973715782165527,
+    -2.460435390472412,
+    0.0355854332447052
+   ],
+   "root_end": "thicker end",
+   "length": 0.4265216518825025,
+   "bends": [
+    20.02214630656961
+   ],
+   "points_inside": [
+    13,
+    22
+   ],
+   "joints_inside": [
+    false,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "three_q_fr",
+   "persp": false,
+   "t": 0.3,
+   "ok": false,
+   "reason": "the ray hits no mesh",
+   "ms": 3.9265000086743385,
+   "casts": 841,
+   "snapped": null
+  },
+  {
+   "view": "three_q_fr",
+   "persp": false,
+   "t": 0.5,
+   "ok": false,
+   "reason": "the seed is not inside the mesh",
+   "ms": 1.037300011375919,
+   "casts": 218,
+   "snapped": null
+  },
+  {
+   "view": "deg60_arm",
+   "persp": false,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 3.0939999996917322,
+   "casts": 682,
+   "snapped": null,
+   "root": [
+    -0.1506924033164978,
+    -2.1944050788879395,
+    0.009226471185684204
+   ],
+   "tip": [
+    -0.10473507642745972,
+    -2.474055290222168,
+    0.03031069040298462
+   ],
+   "root_end": "thicker end",
+   "length": 0.29143880832036007,
+   "bends": [],
+   "points_inside": [
+    22,
+    22
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "deg60_arm",
+   "persp": false,
+   "t": 0.3,
+   "ok": false,
+   "reason": "the ray hits no mesh",
+   "ms": 3.588899999158457,
+   "casts": 811,
+   "snapped": null
+  },
+  {
+   "view": "deg60_arm",
+   "persp": false,
+   "t": 0.5,
+   "ok": true,
+   "reason": "",
+   "ms": 2.100300000165589,
+   "casts": 462,
+   "snapped": null,
+   "root": [
+    -0.3262433409690857,
+    -1.6614744663238525,
+    -0.007128238677978516
+   ],
+   "tip": [
+    -0.2773922383785248,
+    -2.3925318717956543,
+    -0.022579073905944824
+   ],
+   "root_end": "body",
+   "length": 0.7893090038690064,
+   "bends": [
+    50.56394506711776
+   ],
+   "points_inside": [
+    9,
+    15
+   ],
+   "joints_inside": [
+    true,
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "left_side",
+   "persp": false,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 5.360499999369495,
+   "casts": 1199,
+   "snapped": null,
+   "root": [
+    -0.15510785579681396,
+    -2.0926034450531006,
+    -0.003655463457107544
+   ],
+   "tip": [
+    -0.08200991153717041,
+    -2.4798474311828613,
+    0.02866673469543457
+   ],
+   "root_end": "thicker end",
+   "length": 0.4576543695424145,
+   "bends": [
+    21.545357038657908
+   ],
+   "points_inside": [
+    35,
+    43
+   ],
+   "joints_inside": [
+    false,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "left_side",
+   "persp": false,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 13.587099994765595,
+   "casts": 3212,
+   "snapped": 2.0,
+   "root": [
+    -0.14151531457901,
+    -1.9165096282958984,
+    0.0415322482585907
+   ],
+   "tip": [
+    -0.04208874702453613,
+    -2.0161192417144775,
+    0.25138235092163086
+   ],
+   "root_end": "thicker end",
+   "length": 0.29186406683286115,
+   "bends": [
+    16.84022071944913
+   ],
+   "points_inside": [
+    24,
+    31
+   ],
+   "joints_inside": [
+    false,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "left_side",
+   "persp": false,
+   "t": 0.5,
+   "ok": false,
+   "reason": "too long for a limb (207 cm: the line ran on into the body)",
+   "ms": 21.592000004602596,
+   "casts": 5199,
+   "snapped": null
+  },
+  {
+   "view": "front",
+   "persp": true,
+   "t": 0.15,
+   "ok": false,
+   "reason": "the seed is not inside the mesh",
+   "ms": 1.309600003878586,
+   "casts": 260,
+   "snapped": null
+  },
+  {
+   "view": "front",
+   "persp": true,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 13.018799989367835,
+   "casts": 2636,
+   "snapped": 2.0,
+   "root": [
+    -0.33313098549842834,
+    -1.896643877029419,
+    -0.10240161418914795
+   ],
+   "tip": [
+    -0.004065334796905518,
+    -1.9921224117279053,
+    0.25040796399116516
+   ],
+   "root_end": "thicker end",
+   "length": 0.5803335964675195,
+   "bends": [
+    38.32343328194367
+   ],
+   "points_inside": [
+    13,
+    29
+   ],
+   "joints_inside": [
+    false,
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "front",
+   "persp": true,
+   "t": 0.5,
+   "ok": false,
+   "reason": "too thick for a limb (47 cm along the ray)",
+   "ms": 4.567500000121072,
+   "casts": 1043,
+   "snapped": null
+  },
+  {
+   "view": "back",
+   "persp": true,
+   "t": 0.15,
+   "ok": false,
+   "reason": "the seed is not inside the mesh",
+   "ms": 1.3867000088794157,
+   "casts": 272,
+   "snapped": null
+  },
+  {
+   "view": "back",
+   "persp": true,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 9.71630000276491,
+   "casts": 2092,
+   "snapped": 2.0,
+   "root": [
+    -0.08604437112808228,
+    -1.9307563304901123,
+    0.08003205060958862
+   ],
+   "tip": [
+    -0.16212141513824463,
+    -1.9222300052642822,
+    0.018939942121505737
+   ],
+   "root_end": "thicker end",
+   "length": 0.20188220778423993,
+   "bends": [],
+   "points_inside": [
+    8,
+    10
+   ],
+   "joints_inside": [
+    true,
+    true,
+    false,
+    true
+   ]
+  },
+  {
+   "view": "back",
+   "persp": true,
+   "t": 0.5,
+   "ok": false,
+   "reason": "too thick for a limb (62 cm along the ray)",
+   "ms": 1.2375999940559268,
+   "casts": 241,
+   "snapped": null
+  },
+  {
+   "view": "low_front_up",
+   "persp": true,
+   "t": 0.15,
+   "ok": false,
+   "reason": "the seed is not inside the mesh",
+   "ms": 1.1014000046998262,
+   "casts": 222,
+   "snapped": null
+  },
+  {
+   "view": "low_front_up",
+   "persp": true,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 7.992500002728775,
+   "casts": 1690,
+   "snapped": 2.0,
+   "root": [
+    -0.14270401000976562,
+    -2.2410526275634766,
+    0.009811729192733765
+   ],
+   "tip": [
+    -0.06661134958267212,
+    -2.4485666751861572,
+    0.055567026138305664
+   ],
+   "root_end": "thicker end",
+   "length": 0.23105083273070612,
+   "bends": [],
+   "points_inside": [
+    14,
+    14
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "low_front_up",
+   "persp": true,
+   "t": 0.5,
+   "ok": false,
+   "reason": "the seed is not inside the mesh",
+   "ms": 1.131800003349781,
+   "casts": 228,
+   "snapped": null
+  },
+  {
+   "view": "top",
+   "persp": true,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 23.6161000066204,
+   "casts": 5571,
+   "snapped": 4.0,
+   "root": [
+    -0.2051188051700592,
+    -2.0756659507751465,
+    -0.0111541748046875
+   ],
+   "tip": [
+    -0.0762062668800354,
+    -2.4729084968566895,
+    0.034221798181533813
+   ],
+   "root_end": "body",
+   "length": 0.48932669552954927,
+   "bends": [
+    45.972630435332654
+   ],
+   "points_inside": [
+    42,
+    49
+   ],
+   "joints_inside": [
+    true,
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "top",
+   "persp": true,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 2.183999997214414,
+   "casts": 490,
+   "snapped": null,
+   "root": [
+    -0.09266597032546997,
+    -1.987973690032959,
+    0.02205541729927063
+   ],
+   "tip": [
+    -0.3597359359264374,
+    -2.102993965148926,
+    -0.07322272658348083
+   ],
+   "root_end": "thicker end",
+   "length": 0.31662735660054275,
+   "bends": [],
+   "points_inside": [
+    14,
+    18
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    false
+   ]
+  },
+  {
+   "view": "top",
+   "persp": true,
+   "t": 0.5,
+   "ok": true,
+   "reason": "",
+   "ms": 4.11589999566786,
+   "casts": 999,
+   "snapped": null,
+   "root": [
+    -0.4338470995426178,
+    -1.3905091285705566,
+    0.10391965508460999
+   ],
+   "tip": [
+    -0.27434104681015015,
+    -2.434415340423584,
+    -0.02987879514694214
+   ],
+   "root_end": "body",
+   "length": 1.1485983275091336,
+   "bends": [
+    36.50996683088651
+   ],
+   "points_inside": [
+    27,
+    38
+   ],
+   "joints_inside": [
+    true,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "view": "three_q_fl",
+   "persp": true,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 4.6535000001313165,
+   "casts": 1081,
+   "snapped": null,
+   "root": [
+    -0.2541831135749817,
+    -2.16766357421875,
+    -0.04147365689277649
+   ],
+   "tip": [
+    -0.253825843334198,
+    -2.428680658340454,
+    -0.02902945876121521
+   ],
+   "root_end": "thicker end",
+   "length": 0.2669271694138718,
+   "bends": [],
+   "points_inside": [
+    35,
+    35
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "three_q_fl",
+   "persp": true,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 3.1469999958062544,
+   "casts": 701,
+   "snapped": null,
+   "root": [
+    -0.151704341173172,
+    -1.9120299816131592,
+    0.04389163851737976
+   ],
+   "tip": [
+    -0.012609899044036865,
+    -2.020676612854004,
+    0.23816663026809692
+   ],
+   "root_end": "thicker end",
+   "length": 0.31948732617679565,
+   "bends": [
+    20.755332963024628
+   ],
+   "points_inside": [
+    20,
+    27
+   ],
+   "joints_inside": [
+    false,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "three_q_fl",
+   "persp": true,
+   "t": 0.5,
+   "ok": true,
+   "reason": "",
+   "ms": 22.892499997396953,
+   "casts": 5427,
+   "snapped": 2.0,
+   "root": [
+    -0.2804402709007263,
+    -1.7611501216888428,
+    -0.022739291191101074
+   ],
+   "tip": [
+    -0.7433058619499207,
+    -1.031998634338379,
+    0.8274521827697754
+   ],
+   "root_end": "thicker end",
+   "length": 1.350513446153122,
+   "bends": [
+    26.19020157051569
+   ],
+   "points_inside": [
+    47,
+    47
+   ],
+   "joints_inside": [
+    true,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "three_q_fr",
+   "persp": true,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 2.644799998961389,
+   "casts": 529,
+   "snapped": null,
+   "root": [
+    -0.09269434213638306,
+    -2.05804181098938,
+    0.04591149091720581
+   ],
+   "tip": [
+    -0.10694742202758789,
+    -2.457703113555908,
+    0.03394845128059387
+   ],
+   "root_end": "thicker end",
+   "length": 0.5126451660115708,
+   "bends": [
+    91.72578640206528
+   ],
+   "points_inside": [
+    12,
+    24
+   ],
+   "joints_inside": [
+    false,
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "three_q_fr",
+   "persp": true,
+   "t": 0.3,
+   "ok": false,
+   "reason": "the ray hits no mesh",
+   "ms": 4.919700004393235,
+   "casts": 1055,
+   "snapped": null
+  },
+  {
+   "view": "three_q_fr",
+   "persp": true,
+   "t": 0.5,
+   "ok": false,
+   "reason": "the seed is not inside the mesh",
+   "ms": 1.1377000046195462,
+   "casts": 236,
+   "snapped": null
+  },
+  {
+   "view": "deg60_arm",
+   "persp": true,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 3.759100000024773,
+   "casts": 806,
+   "snapped": null,
+   "root": [
+    -0.10017257928848267,
+    -2.0504982471466064,
+    0.05369195342063904
+   ],
+   "tip": [
+    -0.09785687923431396,
+    -2.471078872680664,
+    0.031191706657409668
+   ],
+   "root_end": "thicker end",
+   "length": 0.5392079187705007,
+   "bends": [
+    91.6919837958629
+   ],
+   "points_inside": [
+    23,
+    37
+   ],
+   "joints_inside": [
+    false,
+    false,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "deg60_arm",
+   "persp": true,
+   "t": 0.3,
+   "ok": false,
+   "reason": "the ray hits no mesh",
+   "ms": 3.817499993601814,
+   "casts": 829,
+   "snapped": null
+  },
+  {
+   "view": "deg60_arm",
+   "persp": true,
+   "t": 0.5,
+   "ok": true,
+   "reason": "",
+   "ms": 2.0989000040572137,
+   "casts": 463,
+   "snapped": null,
+   "root": [
+    -0.3590761721134186,
+    -1.588287591934204,
+    0.014614284038543701
+   ],
+   "tip": [
+    -0.3089367747306824,
+    -2.067103385925293,
+    -0.10002952814102173
+   ],
+   "root_end": "body",
+   "length": 0.5487415209306035,
+   "bends": [
+    54.17829334568633
+   ],
+   "points_inside": [
+    4,
+    10
+   ],
+   "joints_inside": [
+    true,
+    false,
+    false,
+    true
+   ]
+  },
+  {
+   "view": "left_side",
+   "persp": true,
+   "t": 0.15,
+   "ok": true,
+   "reason": "",
+   "ms": 5.480799998622388,
+   "casts": 1229,
+   "snapped": null,
+   "root": [
+    -0.173933744430542,
+    -2.1267170906066895,
+    0.003315865993499756
+   ],
+   "tip": [
+    -0.07849669456481934,
+    -2.4799771308898926,
+    0.02925419807434082
+   ],
+   "root_end": "thicker end",
+   "length": 0.41405998407019995,
+   "bends": [
+    20.49680688784506
+   ],
+   "points_inside": [
+    35,
+    38
+   ],
+   "joints_inside": [
+    false,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "left_side",
+   "persp": true,
+   "t": 0.3,
+   "ok": true,
+   "reason": "",
+   "ms": 10.520200012251735,
+   "casts": 2359,
+   "snapped": 2.0,
+   "root": [
+    -0.14338341355323792,
+    -1.9154798984527588,
+    0.04486429691314697
+   ],
+   "tip": [
+    -0.04315149784088135,
+    -2.0239052772521973,
+    0.25087499618530273
+   ],
+   "root_end": "thicker end",
+   "length": 0.28919071830133397,
+   "bends": [
+    17.28536463822637
+   ],
+   "points_inside": [
+    22,
+    28
+   ],
+   "joints_inside": [
+    false,
+    true,
+    true,
+    true
+   ]
+  },
+  {
+   "view": "left_side",
+   "persp": true,
+   "t": 0.5,
+   "ok": false,
+   "reason": "too long for a limb (182 cm: the line ran on into the body)",
+   "ms": 22.216200013644993,
+   "casts": 5174,
+   "snapped": null
+  }
+ ]
+}

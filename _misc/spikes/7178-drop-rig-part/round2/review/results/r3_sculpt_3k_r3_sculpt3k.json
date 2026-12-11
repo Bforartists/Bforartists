@@ -1,0 +1,159 @@
+{
+ "case": "sculpt",
+ "args": [
+  "sculpt",
+  "3k",
+  "r3_sculpt3k.blend"
+ ],
+ "program": "5.4.0 Alpha",
+ "asset_left_in_data": [],
+ "visible_meshes": [
+  "Mirrored skin modifier mesh.001__0.001",
+  "Mirrored skin modifier mesh__0.001"
+ ],
+ "release_ms": 100.1,
+ "state": {
+  "kind": "ok",
+  "reason": "",
+  "body": "Mirrored skin modifier mesh__0.001",
+  "tube_ms": 35.8,
+  "length": 0.6020293157627307,
+  "root_end": "body",
+  "bends": [
+   {
+    "s": 0.2115857032119752,
+    "angle_deg": 38.411689571303995
+   }
+  ]
+ },
+ "report": {
+  "part": "arm",
+  "variant": "arm",
+  "suffix": ".L",
+  "new_armature": true,
+  "fits": [
+   {
+    "bone": "ik_forearm.L",
+    "pole_angle_deg": -90.0,
+    "rest_error_mm": 0.00063
+   }
+  ],
+  "deform_bones": [
+   "DEF-upper_arm.L",
+   "DEF-upper_arm.twist.L",
+   "DEF-forearm.L",
+   "DEF-forearm.twist.L",
+   "DEF-hand.L"
+  ],
+  "sockets_out": [
+   "DEF-hand.L"
+  ],
+  "part_collection": "Arm.L",
+  "bind": {
+   "mode": "whole mesh",
+   "ms": 35.763699997914955,
+   "vertices_without_heat_weights_fixed": 386
+  },
+  "ms": 64.17369999689981,
+  "armature": "Mirrored skin modifier mesh__0.001 Rig"
+ },
+ "deform_heads_inside": {
+  "DEF-upper_arm.L": true,
+  "DEF-upper_arm.twist.L": true,
+  "DEF-forearm.L": false,
+  "DEF-forearm.twist.L": false,
+  "DEF-hand.L": false
+ },
+ "description": {
+  "errors": [
+   "armature: bfa_rig_body missing (required in the note)"
+  ],
+  "parts": [
+   "Arm.L"
+  ],
+  "controls": 5,
+  "ids": 10,
+  "sockets": {
+   "DEF-hand.L": [
+    "digit_root",
+    [
+     0,
+     0,
+     0
+    ]
+   ]
+  }
+ },
+ "ops_7179": {
+  "snap_fk_to_ik": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0005,
+    0.0243
+   ],
+   "operator": [
+    0.0011055014724130278,
+    0.0
+   ]
+  },
+  "snap_ik_to_fk": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0054,
+    7.881
+   ],
+   "operator": [
+    0.011732277646367162,
+    7.880887415319568
+   ]
+  },
+  "switch_to_fk": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0004,
+    0.0273
+   ]
+  },
+  "switch_to_ik": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0053,
+    0.0296
+   ]
+  }
+ },
+ "ik_bend": [
+  [
+   0.334,
+   0.57,
+   0.751
+  ],
+  287.8
+ ],
+ "other_mesh_modifiers": [
+  [
+   "Mirrored skin modifier mesh.001__0.001",
+   []
+  ]
+ ],
+ "new_objects": [
+  "Mirrored skin modifier mesh__0.001 Rig"
+ ],
+ "objects_after": [
+  "Camera",
+  "Mirrored skin modifier mesh.001__0.001",
+  "Mirrored skin modifier mesh__0.001",
+  "Mirrored skin modifier mesh__0.001 Rig"
+ ],
+ "part_asset_in_data": [],
+ "text_blocks": 0,
+ "saved": "r3_sculpt3k.blend"
+}

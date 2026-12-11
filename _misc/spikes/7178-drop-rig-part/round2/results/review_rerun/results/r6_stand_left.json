@@ -1,0 +1,61 @@
+{
+ "case": [
+  "stand_left"
+ ],
+ "left_arm_bend": {
+  "perp_dir_world": [
+   0.004,
+   0.986,
+   -0.165
+  ],
+  "perp_mm": 176.8,
+  "backward_component": 0.986,
+  "rest_elbow_off_line_mm": 13.82
+ },
+ "ops_7179_left_arm": {
+  "snap_fk_to_ik": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0005,
+    0.0197
+   ],
+   "operator": [
+    0.0005497296674757217,
+    0.0
+   ]
+  },
+  "snap_ik_to_fk": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0197,
+    10.0485
+   ],
+   "operator": [
+    0.019533680724014433,
+    10.04844197200759
+   ]
+  },
+  "switch_to_fk": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0005,
+    0.021
+   ]
+  },
+  "switch_to_ik": {
+   "result": [
+    "FINISHED"
+   ],
+   "deform_residual_mm_deg": [
+    0.0193,
+    0.0149
+   ]
+  }
+ }
+}

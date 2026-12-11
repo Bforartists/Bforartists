@@ -1,0 +1,102 @@
+{
+ "case": "proxybind",
+ "flow": {
+  "spine": {
+   "kind": "ok",
+   "reason": "",
+   "sockets": {
+    "neck": [
+     4.5,
+     -0.004,
+     1.535
+    ],
+    "shoulder_L": [
+     4.696,
+     -0.0,
+     1.413
+    ],
+    "shoulder_R": [
+     4.304,
+     -0.0,
+     1.413
+    ],
+    "hip_L": [
+     4.603,
+     -0.003,
+     0.89
+    ],
+    "hip_R": [
+     4.397,
+     -0.003,
+     0.89
+    ]
+   }
+  },
+  "socket_names": [
+   "SOCK-hip.L",
+   "SOCK-hip.R",
+   "SOCK-shoulder.L",
+   "SOCK-shoulder.R"
+  ],
+  "arm_L": {
+   "kind": "ok",
+   "reason": "",
+   "socket": "SOCK-shoulder.L",
+   "attach": "SOCK-shoulder.L",
+   "joints": {
+    "shoulder": [
+     4.696,
+     -0.0,
+     1.413
+    ],
+    "elbow": [
+     4.968,
+     0.007,
+     1.41
+    ],
+    "wrist": [
+     5.195,
+     -0.013,
+     1.409
+    ],
+    "hand_tip": [
+     5.383,
+     -0.007,
+     1.405
+    ]
+   },
+   "built": "Arm.L",
+   "bind": "from proxy (6114 vertices): 131 of 666 real vertices weighted"
+  },
+  "arm_R": {
+   "kind": "ok",
+   "reason": "",
+   "socket": "SOCK-shoulder.R",
+   "attach": "SOCK-shoulder.R",
+   "joints": {
+    "shoulder": [
+     4.304,
+     -0.0,
+     1.413
+    ],
+    "elbow": [
+     4.032,
+     0.007,
+     1.41
+    ],
+    "wrist": [
+     3.805,
+     -0.013,
+     1.409
+    ],
+    "hand_tip": [
+     3.617,
+     -0.007,
+     1.405
+    ]
+   },
+   "built": "Arm.R",
+   "bind": "from proxy (6114 vertices): 131 of 666 real vertices weighted"
+  }
+ }
+}

@@ -1,0 +1,416 @@
+{
+ "part": "arm",
+ "format": 2,
+ "doc": "Arm v2. Same structure as the leg without foot roll and toe. The hand continues the forearm axis, so the forearm twist reads the hand's own Y rotation. 7178v2: sockets_out declares the part's own sockets; description.plug names the socket kind this part plugs into.",
+ "landmarks": [
+  "shoulder",
+  "elbow",
+  "wrist",
+  "hand_tip"
+ ],
+ "sockets": {
+  "shoulder": "limb root: parent of the FK chain, the IK chain and the upper deform bone"
+ },
+ "derive": {
+  "wx": "V(1,0,0)",
+  "axis": "norm(wrist - shoulder)",
+  "bend": "norm((elbow - shoulder) - axis * dot(elbow - shoulder, axis))",
+  "hinge": "norm(cross(bend, axis))",
+  "L": "length(elbow - shoulder) + length(wrist - elbow)",
+  "pole": "elbow + bend * 0.55 * L"
+ },
+ "bones": [
+  {
+   "name": "root",
+   "shared": true,
+   "head": "ground(wrist)",
+   "tail": "ground(wrist) + V(0,0.1,0)",
+   "parent": null,
+   "x": "wx",
+   "coll": "Controls"
+  },
+  {
+   "name": "fk_upper_arm{s}",
+   "head": "shoulder",
+   "tail": "elbow",
+   "parent": "@shoulder",
+   "coll": "FK"
+  },
+  {
+   "name": "fk_forearm{s}",
+   "head": "elbow",
+   "tail": "wrist",
+   "parent": "fk_upper_arm{s}",
+   "connect": true,
+   "coll": "FK"
+  },
+  {
+   "name": "fk_hand{s}",
+   "head": "wrist",
+   "tail": "hand_tip",
+   "parent": "fk_forearm{s}",
+   "connect": true,
+   "coll": "FK"
+  },
+  {
+   "name": "ik_upper_arm{s}",
+   "head": "shoulder",
+   "tail": "elbow",
+   "parent": "@shoulder",
+   "coll": "Mechanism"
+  },
+  {
+   "name": "ik_forearm{s}",
+   "head": "elbow",
+   "tail": "wrist",
+   "parent": "ik_upper_arm{s}",
+   "connect": true,
+   "coll": "Mechanism"
+  },
+  {
+   "name": "ik_hand_m{s}",
+   "head": "wrist",
+   "tail": "hand_tip",
+   "parent": "ik_forearm{s}",
+   "connect": true,
+   "coll": "Mechanism",
+   "set": {
+    "inherit_scale": "NONE"
+   }
+  },
+  {
+   "name": "ik_arm_pole{s}",
+   "head": "pole",
+   "tail": "pole + V(0,0,0.05)",
+   "parent": "root",
+   "x": "wx",
+   "coll": "IK"
+  },
+  {
+   "name": "ik_hand{s}",
+   "head": "wrist",
+   "tail": "hand_tip",
+   "parent": "root",
+   "coll": "IK",
+   "roll_from": "fk_hand{s}"
+  },
+  {
+   "name": "DEF-upper_arm{s}",
+   "head": "shoulder",
+   "tail": "mid(shoulder, elbow)",
+   "parent": "@shoulder",
+   "deform": true,
+   "coll": "Deform"
+  },
+  {
+   "name": "DEF-upper_arm.twist{s}",
+   "head": "mid(shoulder, elbow)",
+   "tail": "elbow",
+   "parent": "DEF-upper_arm{s}",
+   "deform": true,
+   "coll": "Deform"
+  },
+  {
+   "name": "DEF-forearm{s}",
+   "head": "elbow",
+   "tail": "mid(elbow, wrist)",
+   "parent": "DEF-upper_arm{s}",
+   "deform": true,
+   "coll": "Deform"
+  },
+  {
+   "name": "DEF-forearm.twist{s}",
+   "head": "mid(elbow, wrist)",
+   "tail": "wrist",
+   "parent": "DEF-forearm{s}",
+   "deform": true,
+   "coll": "Deform"
+  },
+  {
+   "name": "DEF-hand{s}",
+   "head": "wrist",
+   "tail": "hand_tip",
+   "parent": "DEF-forearm{s}",
+   "deform": true,
+   "coll": "Deform"
+  }
+ ],
+ "pose": {
+  "ik_forearm{s}": {
+   "lock_ik_y": true,
+   "lock_ik_z": true,
+   "use_ik_limit_x": true,
+   "ik_min_x": {
+    "deg": 0
+   },
+   "ik_max_x": {
+    "deg": 160
+   },
+   "ik_stretch": 0.1
+  },
+  "ik_upper_arm{s}": {
+   "ik_stretch": 0.1
+  }
+ },
+ "constraints": [
+  {
+   "bone": "ik_forearm{s}",
+   "type": "IK",
+   "name": "IK",
+   "subtarget": "ik_hand{s}",
+   "pole_subtarget": "ik_arm_pole{s}",
+   "set": {
+    "chain_count": 2,
+    "use_tail": true,
+    "use_stretch": false,
+    "use_rotation": false,
+    "iterations": 500
+   }
+  },
+  {
+   "bone": "ik_hand_m{s}",
+   "type": "COPY_ROTATION",
+   "name": "hand_follows_target",
+   "subtarget": "ik_hand{s}",
+   "set": {
+    "target_space": "WORLD",
+    "owner_space": "WORLD"
+   }
+  },
+  {
+   "bone": "DEF-upper_arm{s}",
+   "type": "COPY_TRANSFORMS",
+   "name": "FK",
+   "subtarget": "fk_upper_arm{s}"
+  },
+  {
+   "bone": "DEF-upper_arm{s}",
+   "type": "COPY_TRANSFORMS",
+   "name": "IKFK",
+   "subtarget": "ik_upper_arm{s}",
+   "switch": true
+  },
+  {
+   "bone": "DEF-forearm{s}",
+   "type": "COPY_TRANSFORMS",
+   "name": "FK",
+   "subtarget": "fk_forearm{s}"
+  },
+  {
+   "bone": "DEF-forearm{s}",
+   "type": "COPY_TRANSFORMS",
+   "name": "IKFK",
+   "subtarget": "ik_forearm{s}",
+   "switch": true
+  },
+  {
+   "bone": "DEF-hand{s}",
+   "type": "COPY_TRANSFORMS",
+   "name": "FK",
+   "subtarget": "fk_hand{s}"
+  },
+  {
+   "bone": "DEF-hand{s}",
+   "type": "COPY_TRANSFORMS",
+   "name": "IKFK",
+   "subtarget": "ik_hand_m{s}",
+   "switch": true
+  },
+  {
+   "bone": "DEF-upper_arm.twist{s}",
+   "type": "COPY_ROTATION",
+   "name": "twist",
+   "subtarget": "DEF-forearm{s}",
+   "set": {
+    "use_x": false,
+    "use_z": false,
+    "use_y": true,
+    "target_space": "LOCAL",
+    "owner_space": "LOCAL",
+    "mix_mode": "ADD",
+    "influence": 0.5
+   }
+  },
+  {
+   "bone": "DEF-forearm.twist{s}",
+   "type": "COPY_ROTATION",
+   "name": "twist",
+   "subtarget": "DEF-hand{s}",
+   "set": {
+    "use_x": false,
+    "use_z": false,
+    "use_y": true,
+    "target_space": "LOCAL",
+    "owner_space": "LOCAL",
+    "mix_mode": "ADD",
+    "influence": 0.5
+   }
+  }
+ ],
+ "props": [
+  {
+   "bone": "ik_hand{s}",
+   "name": "ik",
+   "value": 1.0,
+   "min": 0.0,
+   "max": 1.0,
+   "doc": "IK/FK slider, 1 = IK, 0 = FK",
+   "only": "driver"
+  }
+ ],
+ "drivers": [
+  {
+   "bone": "DEF-upper_arm{s}",
+   "constraint": "IKFK",
+   "path": "influence",
+   "prop_bone": "ik_hand{s}",
+   "prop": "ik",
+   "only": "driver"
+  },
+  {
+   "bone": "DEF-forearm{s}",
+   "constraint": "IKFK",
+   "path": "influence",
+   "prop_bone": "ik_hand{s}",
+   "prop": "ik",
+   "only": "driver"
+  },
+  {
+   "bone": "DEF-hand{s}",
+   "constraint": "IKFK",
+   "path": "influence",
+   "prop_bone": "ik_hand{s}",
+   "prop": "ik",
+   "only": "driver"
+  }
+ ],
+ "fit": [
+  {
+   "kind": "pole_angle",
+   "bone": "ik_forearm{s}",
+   "constraint": "IK",
+   "match": [
+    [
+     "ik_forearm{s}",
+     "head",
+     "elbow"
+    ],
+    [
+     "ik_hand_m{s}",
+     "head",
+     "wrist"
+    ]
+   ]
+  }
+ ],
+ "snap": {
+  "ik_to_fk": [
+   [
+    "fk_upper_arm{s}",
+    "DEF-upper_arm{s}"
+   ],
+   [
+    "fk_forearm{s}",
+    "DEF-forearm{s}"
+   ],
+   [
+    "fk_hand{s}",
+    "DEF-hand{s}"
+   ]
+  ],
+  "fk_to_ik": {
+   "matrix": [
+    [
+     "ik_hand{s}",
+     "fk_hand{s}",
+     null
+    ]
+   ],
+   "zero": [],
+   "pole": {
+    "control": "ik_arm_pole{s}",
+    "knee": "fk_forearm{s}",
+    "hip": "fk_upper_arm{s}",
+    "ankle": "fk_hand{s}"
+   }
+  }
+ },
+ "checks": {
+  "deform_rest": true
+ },
+ "description": {
+  "doc": "7179: the rig description of this part (note anim-rig-08, version 1). Bones are named here; the builder turns them into stored ids.",
+  "kind": "arm",
+  "side": "{S}",
+  "collection": "Arm.{S}",
+  "pin": "ik_hand{s}",
+  "switch": {
+   "bone": "ik_hand{s}",
+   "path": "[\"ik\"]",
+   "fk": 0.0,
+   "reset": 1.0,
+   "only": "driver"
+  },
+  "controls": [
+   {
+    "bone": "fk_upper_arm{s}",
+    "joint": "shoulder",
+    "deform": "DEF-upper_arm{s}",
+    "index": 0,
+    "takes": "rot",
+    "mode": "fk",
+    "role": "joint"
+   },
+   {
+    "bone": "fk_forearm{s}",
+    "joint": "elbow",
+    "deform": "DEF-forearm{s}",
+    "index": 1,
+    "takes": "rot",
+    "mode": "fk",
+    "role": "joint"
+   },
+   {
+    "bone": "fk_hand{s}",
+    "joint": "wrist",
+    "deform": "DEF-hand{s}",
+    "index": 2,
+    "takes": "rot",
+    "mode": "fk",
+    "role": "joint"
+   },
+   {
+    "bone": "ik_hand{s}",
+    "joint": "wrist",
+    "deform": "DEF-hand{s}",
+    "index": 2,
+    "takes": "both",
+    "mode": "ik",
+    "role": "joint",
+    "ik_target": "ik_hand_m{s}"
+   },
+   {
+    "bone": "ik_arm_pole{s}",
+    "joint": "elbow",
+    "deform": "DEF-forearm{s}",
+    "index": 1,
+    "takes": "loc",
+    "mode": "ik",
+    "role": "pole"
+   }
+  ],
+  "plug": "limb_root"
+ },
+ "sockets_out": [
+  {
+   "bone": "DEF-hand{s}",
+   "kind": "digit_root",
+   "offset": [
+    0,
+    0,
+    0
+   ],
+   "doc": "the wrist: a hand or a digit part plugs in here"
+  }
+ ]
+}

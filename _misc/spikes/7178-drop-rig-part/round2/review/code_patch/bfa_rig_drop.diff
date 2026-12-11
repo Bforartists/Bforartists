@@ -1,0 +1,117 @@
+--- a/code/bfa_rig_drop.py	2026-12-10 16:57:28.988154700 -0500
++++ b/code/bfa_rig_drop.py	2026-12-10 17:25:09.706561800 -0500
+@@ -300,9 +300,22 @@
+     if i is not None and t["ok"]:
+         st["socket_index"] = i
+         st["tube"] = tube.with_root(t, sockets[i]["pos"], variant)       # the root joint goes to the socket
++    elif t["ok"] and _bound_to(t["obj"]):
++        # review patch: without a socket the release makes a new armature and binds the whole mesh to it; a mesh that an armature
++        # already deforms would get a second Armature modifier and weights on every vertex (the body follows the new part)
++        st["kind"] = "doubtful"
++        st["reason"] = "the mesh is already bound to %s: drop on a socket" % _bound_to(t["obj"])
+     return st
+ 
+ 
++def _bound_to(obj):
++    """review patch: name of an armature that already deforms obj, else None"""
++    for m in getattr(obj, "modifiers", ()):
++        if m.type == 'ARMATURE' and m.object is not None:
++            return m.object.name
++    return None
++
++
+ def landmarks_of(state):
+     return {n: p for n, p, _s in state["tube"]["joints"]}
+ 
+@@ -331,16 +344,29 @@
+         s = state["sockets"][i]
+         rig, bone = bpy.data.objects.get(s["armature"]), s["bone"]
+     r_med = sorted(t["radii"])[len(t["radii"]) // 2]
++    if rig is None and body is not None and _bound_to(body):       # review patch: never bind a bound mesh a second time
++        raise RuntimeError("nothing to build: the mesh is already bound to %s: drop on a socket" % _bound_to(body))
+     before = set(o.name for o in bpy.data.objects)
++    before_arm = set(bpy.data.armatures.keys())
++    bones_before = set(rig.data.bones.keys()) if rig is not None else set()
++    colls_before = set(rig.data.collections_all.keys()) if rig is not None else set()
++    groups_before = set(body.vertex_groups.keys()) if body is not None else set()
++    parent_before = (body.parent.name if body is not None and body.parent else None, body.parent_type if body is not None else None,
++                     [list(r) for r in body.matrix_parent_inverse] if body is not None else None)
+     weights_before = None
+     if rig is not None and body is not None:
+         weights_before = {v.index: {body.vertex_groups[g.group].name: g.weight for g in v.groups} for v in body.data.vertices} if len(body.data.vertices) <= 60000 else None
+-    rep = build_part.build_part(rec if rec is not None else variant, landmarks_of(state), armature=rig, socket_bone=bone, side=side_of(state, body), mesh=body,
+-                                variant=variant, mask_radius=1.5 * r_med, name=(body.name + " Rig") if body is not None else None)
++    try:
++        rep = build_part.build_part(rec if rec is not None else variant, landmarks_of(state), armature=rig, socket_bone=bone, side=side_of(state, body), mesh=body,
++                                    variant=variant, mask_radius=1.5 * r_med, name=(body.name + " Rig") if body is not None else None)
++    except Exception:
++        # review patch: a failed build leaves nothing behind (the operator returns CANCELLED, so no undo step would hold the remains)
++        _clean_failed_build(context, before, before_arm, rig, bones_before, colls_before, body, groups_before, weights_before)
++        raise
+     LAST_BUILT.clear()
+     LAST_BUILT.update(dict(armature=rep["armature"], new_armature=rep["new_armature"], bones=rep["bones"], collection=rep["part_collection"],
+                            mesh=body.name if body is not None else None, deform_bones=rep["deform_bones"], weights_before=weights_before,
+-                           new_objects=sorted(set(o.name for o in bpy.data.objects) - before)))
++                           new_objects=sorted(set(o.name for o in bpy.data.objects) - before), parent_before=parent_before))
+     out = bpy.data.objects[rep["armature"]]
+     for o in context.view_layer.objects:
+         o.select_set(False)
+@@ -349,6 +375,43 @@
+     return rep
+ 
+ 
++def _clean_failed_build(context, before, before_arm, rig, bones_before, colls_before, body, groups_before, weights_before):
++    """review patch: undo what a build that raised has made so far: new objects and armatures, new bones, collections and groups"""
++    try:
++        if context.object is not None and context.object.mode != 'OBJECT':
++            bpy.ops.object.mode_set(mode='OBJECT')
++    except Exception:
++        pass
++    for n in set(o.name for o in bpy.data.objects) - before:
++        bpy.data.objects.remove(bpy.data.objects[n])
++    for n in set(bpy.data.armatures.keys()) - before_arm:
++        if bpy.data.armatures[n].users == 0:
++            bpy.data.armatures.remove(bpy.data.armatures[n])
++    if rig is not None:
++        new_bones = set(rig.data.bones.keys()) - bones_before
++        if new_bones:
++            context.view_layer.objects.active = rig
++            bpy.ops.object.mode_set(mode='EDIT')
++            for n in new_bones:
++                if n in rig.data.edit_bones:
++                    rig.data.edit_bones.remove(rig.data.edit_bones[n])
++            bpy.ops.object.mode_set(mode='OBJECT')
++        for n in set(rig.data.collections_all.keys()) - colls_before:
++            c = rig.data.collections_all.get(n)
++            if c is not None:
++                rig.data.collections.remove(c)
++        if rig.animation_data and new_bones:
++            for fc in [f for f in rig.animation_data.drivers if any(('"%s"' % n) in f.data_path for n in new_bones)]:
++                rig.animation_data.drivers.remove(fc)
++    if body is not None:
++        for n in set(body.vertex_groups.keys()) - groups_before:
++            body.vertex_groups.remove(body.vertex_groups[n])
++        for vi, ws in (weights_before or {}).items():
++            for g, w in ws.items():
++                if g in body.vertex_groups:
++                    body.vertex_groups[g].add([vi], w, 'REPLACE')
++
++
+ def remove_last_built():
+     """Takes the last built part out again. A new armature is deleted with the mesh's modifier and groups; a part added to an
+     armature loses its bones, collection and groups, and the weights it blended in are restored (kept at build time)."""
+@@ -362,7 +425,13 @@
+             mesh.modifiers.remove(m)
+         if L["new_armature"] and mesh.parent == rig:
+             mw = mesh.matrix_world.copy()
+-            mesh.parent = None
++            pb_ = L.get("parent_before") or (None, None, None)      # review patch: give the mesh its old parent back (it was lost)
++            old = bpy.data.objects.get(pb_[0]) if pb_[0] else None
++            mesh.parent = old
++            if old is not None:
++                from mathutils import Matrix
++                mesh.parent_type = pb_[1]
++                mesh.matrix_parent_inverse = Matrix(pb_[2])
+             mesh.matrix_world = mw
+         for n in L["deform_bones"]:
+             if n in mesh.vertex_groups:

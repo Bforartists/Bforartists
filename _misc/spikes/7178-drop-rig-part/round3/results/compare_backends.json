@@ -1,0 +1,135 @@
+[
+ {
+  "shot": "l2_01_mid_drag.png",
+  "green_opengl": 1677,
+  "green_vulkan": 1677,
+  "pixels_differing_over_40": 0,
+  "of": 374400
+ },
+ {
+  "shot": "l3_apose_hand_01_mid_drag.png",
+  "green_opengl": 1166,
+  "green_vulkan": 1165,
+  "pixels_differing_over_40": 48,
+  "of": 374400
+ },
+ {
+  "shot": "l3_apose_01_mid_drag.png",
+  "green_opengl": 1238,
+  "green_vulkan": 1238,
+  "pixels_differing_over_40": 48,
+  "of": 374400
+ },
+ {
+  "shot": "l3_light_front_01_mid_drag.png",
+  "green_opengl": 1435,
+  "green_vulkan": 1435,
+  "pixels_differing_over_40": 22,
+  "of": 374400
+ },
+ {
+  "shot": "l3_light_hand_01_mid_drag.png",
+  "green_opengl": 1460,
+  "green_vulkan": 1460,
+  "pixels_differing_over_40": 22,
+  "of": 374400
+ },
+ {
+  "shot": "l3_light_q34_01_mid_drag.png",
+  "green_opengl": 1292,
+  "green_vulkan": 1298,
+  "pixels_differing_over_40": 12,
+  "of": 374400
+ },
+ {
+  "shot": "l3_sculpt_01_mid_drag.png",
+  "green_opengl": 19298,
+  "green_vulkan": 19286,
+  "pixels_differing_over_40": 74,
+  "of": 374400
+ },
+ {
+  "shot": "l4_a_arm.png",
+  "green_opengl": 1435,
+  "green_vulkan": 1435,
+  "pixels_differing_over_40": 22,
+  "of": 374400
+ },
+ {
+  "shot": "l4_b_wheel_chain2.png",
+  "green_opengl": 1487,
+  "green_vulkan": 1487,
+  "pixels_differing_over_40": 22,
+  "of": 374400
+ },
+ {
+  "shot": "l4_c_flip.png",
+  "green_opengl": 1472,
+  "green_vulkan": 1472,
+  "pixels_differing_over_40": 22,
+  "of": 374400
+ },
+ {
+  "shot": "l4_e_over_shelf.png",
+  "green_opengl": 240,
+  "green_vulkan": 240,
+  "pixels_differing_over_40": 23,
+  "of": 374400
+ },
+ {
+  "shot": "l4_f_over_sidebar.png",
+  "green_opengl": 240,
+  "green_vulkan": 240,
+  "pixels_differing_over_40": 23,
+  "of": 374400
+ },
+ {
+  "shot": "l5_01_second_mid_drag.png",
+  "green_opengl": 294,
+  "green_vulkan": 294,
+  "pixels_differing_over_40": 0,
+  "of": 374400
+ },
+ {
+  "shot": "l5_01_second_mid_drag.png",
+  "green_opengl": 294,
+  "green_vulkan": 294,
+  "pixels_differing_over_40": 0,
+  "of": 374400
+ },
+ {
+  "shot": "l5_03_click_following.png",
+  "green_opengl": 1572,
+  "green_vulkan": 1572,
+  "pixels_differing_over_40": 0,
+  "of": 374400
+ },
+ {
+  "shot": "l7_01_mid_empty.png",
+  "green_opengl": 240,
+  "green_vulkan": 240,
+  "pixels_differing_over_40": 51,
+  "of": 374400
+ },
+ {
+  "shot": "l7_01_mid_empty.png",
+  "green_opengl": 240,
+  "green_vulkan": 240,
+  "pixels_differing_over_40": 51,
+  "of": 374400
+ },
+ {
+  "shot": "l7_01_mid_shoulder.png",
+  "green_opengl": 240,
+  "green_vulkan": 240,
+  "pixels_differing_over_40": 51,
+  "of": 374400
+ },
+ {
+  "shot": "l7_01_mid_shoulder.png",
+  "green_opengl": 240,
+  "green_vulkan": 240,
+  "pixels_differing_over_40": 51,
+  "of": 374400
+ }
+]
